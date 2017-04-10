@@ -4,9 +4,30 @@
 .mtj.tmp/
 
 # Package Files #
-*.jar
+#*.jar
 *.war
 *.ear
+*.idea
+/infra/concourse/credentials.yml
 
 # virtual machine crash logs, see http://www.java.com/en/download/help/error_hotspot.xml
 hs_err_pid*
+/lib/*
+.gradle/*
+
+/build/
+/out/*
+/node_modules/*
+/aml/target/*
+/aml/apiproxy/resources/node/node_modules/*
+npm-debug.log
+/keyrings/live/pubring.gpg~
+/keyrings/live/pubring.kbx~
+/keyrings/live/secring.gpg
+/src/main/resources/application.yml
+/infra/k8s/dev-kubeconfig.yaml
+/infra/k8s/platform-kubeconfig.yaml
+/infra/k8s/test-kubeconfig.yaml
+/keystore.p12
+/infra/concourse/gpg-public.key
+/infra/concourse/gpg_private.key

@@ -1,0 +1,18 @@
+{
+  "products": {
+    "listing": [
+      {
+        "productId": "1234",
+        "name": "Black Dress",
+        "description": "Lovely black dress",
+        "department": "Womenswear"
+      },
+      {
+        "productId": "7845",
+        "name": "Blue Trousers",
+        "description": "Suave blue trousers",
+        "department": "Menswear"
+      }
+    ]
+  }
+}

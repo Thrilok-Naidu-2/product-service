@@ -1,0 +1,60 @@
+import hudson.AbortException
+
+@NonCPS
+def bash(script) {
+    "#!/bin/bash\n${script}"
+}
+
+@NonCPS
+def collectParam(params){
+    params.collect { test -> "-x ${test}"}.join(' ')
+}
+
+def gradleDockerImage = "sbeliakou/gradle"
+def finalParams = collectParam(env.Exclude_Tests.split(','))
+def artefactName = "gs-accessing-data-mongodb-${env.BUILD_NUMBER}.tar.gz"
+def nexusRepo = 'product-service-releases/product-service'
+
+node ('HostNode') {
+    //deleteDir()
+    //def test = wrap([$class: 'EnvInjectBuildWrapper']) { env.GITLAB_URL }
+   // println test
+   stage('Preparation') { 
+      // Get some code from a GitHub repository
+      git 'git@github.com:DigitalInnovation/product-service.git'
+      
+      checkout([
+                $class: 'GitSCM',
+                branches: [[name: 'master']],
+                extensions: [[
+                    $class: 'RelativeTargetDirectory',
+                    relativeTargetDir: 'scripts']], 
+                    userRemoteConfigs: [[url: "${env.GITLAB_URL}:ci/jenkins-scripts.git"]]
+            ])
+
+   }
+   stage("Build Application") {
+         timestamps {
+             if (env.Action == 'Build with excluding tests'){
+                println env.Action
+                println "Excluded tests: " + finalParams
+                sh bash("docker run --rm -v ${WORKSPACE}:/workspace ${gradleDockerImage} gradle build ${finalParams}") //
+          
+             }             
+             if (env.Action == 'Build with all tests'){
+                println env.Action 
+                sh bash("docker run --rm -v ${WORKSPACE}:/workspace ${gradleDockerImage} gradle build ")
+             }
+        }
+   }
+   stage('Archiving jar file') {
+       sh bash("docker run --rm -v ${WORKSPACE}:/workspace ${gradleDockerImage} chown -R 1000:497 ./") 
+       sh "tar -czf ${artefactName} --xform \"s,build/libs/,,\" build/libs/*jar"
+
+   }
+   stage('Pushing to the Nexus'){
+       withCredentials([string(credentialsId: 'NEXUS_CREDS', variable: 'NEXUS_CREDS')]) {
+            sh "${WORKSPACE}/scripts/util/nx.sh push  ${nexusRepo} ${artefactName} || exit 1"
+         }
+   }
+}

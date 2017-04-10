@@ -1,0 +1,29 @@
+{
+  "mockDirectory": "./mock",
+  "quiet": false,
+  "latency": 50,
+  "logRequestHeaders": false,
+  "webServices": {
+    "mock/listing": {
+      "latency": 20,
+      "verbs": ["get"],
+      "responses": {
+        "get": {"httpStatus": 200, "mockFile": "product_listing.json"}
+      }
+    },
+    "mock/:name": {
+      "latency": 20,
+      "verbs": ["get"],
+      "responses": {
+        "get": {"httpStatus": 200, "mockFile": "product_detail.json"}
+      }
+    },
+    "mock": {
+      "latency": 20,
+      "verbs": ["put"],
+      "responses": {
+        "put": {"httpStatus": 200, "mockFile": "product_insert.json"}
+      }
+    }
+  }
+}
