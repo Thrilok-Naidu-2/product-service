@@ -31,3 +31,4 @@ webservice/infra/k8s/test-kubeconfig.yaml
 /keystore.p12
 webservice/infra/concourse/gpg-public.key
 webservice/infra/concourse/gpg_private.key
+/extractor/src/main/resources/application.yml
