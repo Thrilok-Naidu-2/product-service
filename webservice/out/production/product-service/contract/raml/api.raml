@@ -1,0 +1,129 @@
+#%RAML 1.0
+title: product-service
+version: v1
+baseUri: http://api.marksandspencer.com/api/products/{apiversion}
+#baseUri: https://mocksvc.mulesoft.com/mocks/1719cf19-7993-4c48-b949-bf7b24995cfb/product/{apiversion}
+description: This is the parent resource for all enterprise services on the product
+baseUriParameters:
+ apiversion:
+   displayName: ApiVersion
+   description: string
+   enum: [ "1" ]
+mediaType: application/json
+securitySchemes:
+  basic:
+    description: |
+      This API supports Basic Authentication.
+    description: Basic Authentication
+securedBy: [basic]
+schemas: 
+  common-error-response-json: !include common-error-response.schema.json
+  common-error-response-xml: !include common-error-response.schema.xsd
+documentation:
+  - title: Home
+    content: This is the **product service Frontend RESTful web service API**.
+resourceTypes: 
+  general-types: !include header-resourcetypes-trait.yaml
+traits: !include common-traits.yaml
+/listing:
+  description: listing of products
+  description: general-types
+  get:
+    description: This will return a collection list of all the products and the hypermedia
+    securedBy: basic
+    is: [with-common-error-responses-json,with-common-error-responses-xml]
+    responses:
+      200:
+        body:
+          application/json:
+            schema: !include get-products-schema.json
+            example: !include get-products-200.example.json
+          application/xml:
+            schema: !include get-products-schema.xsd
+            example: !include get-products-200.example.xml
+/{productId}:
+  description: Interact with a specific product
+  description: general-types
+  displayName: Product details
+  uriParameters: 
+    productId:
+      displayName: productId
+      description: unique ID of the product
+      example: "1234"
+      required: true
+  get:
+    displayName: Get Product
+    description: This will return an object of the product details and the hypermedia
+    securedBy: basic
+    is: [with-common-error-responses-json,with-common-error-responses-xml]
+    responses:
+      200:
+        body:
+          application/json:
+            schema: !include get-products-productId.schema.json
+            example: !include get-products-productId-200.example.json
+          application/xml:
+            schema: !include get-products-productId.schema.xsd
+            example: !include get-products-productId-200.example.xml
+  put:
+    description: This will create a new product entry
+    securedBy: basic
+    is: [with-common-error-responses-json,with-common-error-responses-xml]
+    body:
+      application/json:
+        schema: !include put-products-productId.schema.json
+        example: !include put-products-productId-200.example.json
+      application/xml:
+        schema: !include put-products-productId.schema.xsd
+        example: !include put-products-productId-200.example.xml
+    responses:
+      201:
+        description: Successful creation of product
+        body: 
+          application/json:
+            schema: common-error-response-json
+            example: |
+              { "message":"Successfully added product"}
+          application/xml:
+            schema: common-error-response-xml
+            example: |
+              <message>Successfully added product</message>
+  post:
+    description: This will updateProduct an existing product entry
+    securedBy: basic
+    is: [with-common-error-responses-json,with-common-error-responses-xml]
+    body:
+      application/json:
+        schema: !include post-products-productId.schema.json
+        example: !include post-products-productId-200.example.json
+      application/xml:
+        schema: !include post-products-productId.schema.xsd
+        example: !include post-products-productId-200.example.xml
+    responses:
+      200:
+        description: Successful edit of product
+        body: 
+          application/json:
+            schema: common-error-response-json
+            example: |
+              { "message":"Successfully edited product"}
+          application/xml:
+            schema: common-error-response-xml
+            example: |
+              <message>Successfully edited product</message>
+  delete:
+    description: This will delete the given product
+    securedBy: basic
+    is: [with-common-error-responses-json,with-common-error-responses-xml]
+    responses:
+      200:
+        description: Successful deletion of product
+        body: 
+          application/json:
+            schema: common-error-response-json
+            example: |
+              { "message":"Successfully deleted product"}
+          application/xml:
+            schema: common-error-response-xml
+            example: |
+              <message>Successfully deleted product</message>

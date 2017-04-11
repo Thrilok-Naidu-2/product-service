@@ -1,0 +1,33 @@
+{
+  "$schema": "http://json-schema.org/draft-04/schema#",
+  "type": "object",
+  "properties": {
+    "locations": {
+      "type": "object",
+      "properties": {
+        "listing": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "locationId": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              },
+              "type": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "locationId",
+              "name",
+              "type"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

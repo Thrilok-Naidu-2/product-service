@@ -1,0 +1,16 @@
+{
+  "locations": {
+    "listing": [
+      {
+        "locationId": "1234",
+        "name": "Marble Arch",
+        "type": "Store"
+      },
+      {
+        "locationId": "7845",
+        "name": "Bradford NDC",
+        "type": "Depot"
+      }
+    ]
+  }
+}
