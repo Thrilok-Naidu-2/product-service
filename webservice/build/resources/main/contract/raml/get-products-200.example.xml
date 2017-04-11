@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<products>
+	<listing>
+		<productId>1234</productId>
+		<name>Black Dress</name>
+		<description>Lovely black dress</description>
+		<department>Womenswear</department>
+	</listing>
+	<listing>
+		<productId>7845</productId>
+		<name>Blue Trousers</name>
+		<description>Suave blue trousers</description>
+		<department>Menswear</department>
+	</listing>
+</products>

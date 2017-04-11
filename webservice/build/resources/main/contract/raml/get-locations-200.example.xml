@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<locations>
+	<listing>
+		<locationId>1234</locationId>
+		<name>Marble Arch</name>
+		<type>Store</type>
+	</listing>
+	<listing>
+		<locationId>7845</locationId>
+		<name>Bradford NDC</name>
+		<type>Depot</type>
+	</listing>
+</locations>
