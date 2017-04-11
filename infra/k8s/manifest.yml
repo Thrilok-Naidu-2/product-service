@@ -29,7 +29,7 @@ metadata:
     app: product-service
 data:
   .dockerconfigjson: eyJhdXRocyI6eyJyZWdpc3RyeS5wdWxwLmRldm9wcy5tbnNjb3JwLm5ldCI6eyJhdXRoIjoiWVdSdGFXNDZaREJqYTJWeWN6QmphM009In19fQ==
-description: kubernetes.io/dockerconfigjson
+type: kubernetes.io/dockerconfigjson
 
 
 ---

@@ -1,54 +1,54 @@
 resource_types:
 
-  # the gradle-cache resource description
+  # the gradle-cache resource type
   - name: gradle-cache
-    description: docker-image
+    type: docker-image
     source: {repository: projectfalcon/gradle-cache-resource, tag: latest}
 
   - name: old-cache
-    description: docker-image
+    type: docker-image
     source:
       repository: marksandspencer/gradle-cache-resource
       tag: '1.0.2'
 
   - name: slack-notification
-    description: docker-image
+    type: docker-image
     source:
       repository: cfcommunity/slack-notification-resource
       tag: 'v1.0.1'
 
   - name: teams-notification
-    description: docker-image
+    type: docker-image
     source:
       repository: navicore/teams-notification-resource
       tag: latest
 
   - name: pull-request
-    description: docker-image
+    type: docker-image
     source:
       repository: jtarchie/pr
       tag: 'v20'
 
   - name: pull-request-test
-    description: docker-image
+    type: docker-image
     source:
       repository: jtarchie/pr
       tag: test
 
   - name: http-api
-    description: docker-image
+    type: docker-image
     source:
       repository: aequitas/http-api-resource
       tag: latest
 
   - name: build-metadata
-    description: docker-image
+    type: docker-image
     source:
       repository: mastertinner/build-metadata-resource
 
 resources:
   - name: docker-java-builder
-    description: docker-image
+    type: docker-image
     source:
       repository: >-
         registry.pulp.devops.mnscorp.net/build-infra/build-using-java-docker
@@ -57,7 +57,7 @@ resources:
       tag: 1.0.37
 
   - name: pull-request
-    description: pull-request
+    type: pull-request
     source: &git-repo-source
       access_token: {{GIT_ACCESS_TOKEN}}
       private_key: {{GIT_PRIVATE_KEY}}
@@ -66,7 +66,7 @@ resources:
       base: {{GIT_BRANCH}}
 
   - name: merge-pull-requests
-    description: pull-request-test
+    type: pull-request-test
     source:
       access_token: {{GIT_ACCESS_TOKEN}}
       private_key: {{GIT_PRIVATE_KEY}}
@@ -75,14 +75,14 @@ resources:
       uri: {{GIT_REPO}}
 
   - name: gradle-dependencies-cache
-    description: gradle-cache
+    type: gradle-cache
     source:
       <<: *git-repo-source
       paths:
         - build.gradle
 
   - name: git-repo
-    description: git
+    type: git
     source: &spring-repo-source # apply a YAML anchor so we can refer to this in the cache resource
       uri: {{GIT_REPO}}
       branch: {{GIT_BRANCH}}
@@ -92,24 +92,24 @@ resources:
         - aml/*.*
 
   - name: git-repo-cache
-    description: gradle-cache
+    type: gradle-cache
     source:
       <<: *spring-repo-source
       paths:
         - build.gradle
 
   - name: slack-alert
-    description: slack-notification
+    type: slack-notification
     source:
       url: {{SLACK_HOOK}}
 
   - name: teams-alert
-    description: teams-notification
+    type: teams-notification
     source:
       url: {{TEAMS_HOOK}}
 
   - name: version
-    description: semver
+    type: semver
     source:
       driver: git
       uri: {{GIT_REPO}}
@@ -119,14 +119,14 @@ resources:
       private_key: {{GIT_PRIVATE_KEY}}
 
   - name: soapui-dependencies-cache
-    description: gradle-cache
+    type: gradle-cache
     source:
       <<: *spring-repo-source
       paths:
         - soapui/build.gradle
 
   - name: metadata
-    description: build-metadata
+    type: build-metadata
 
 jobs:
 ### Job to Test Pull Request and set the status of the Pull Request
@@ -153,7 +153,7 @@ jobs:
           config:
             platform: linux
             image_resource:
-              description: docker-image
+              type: docker-image
               source: {repository: java, tag: '8u111-jdk'}
             inputs:
              - name: git-repo-prepared
@@ -172,7 +172,7 @@ jobs:
           config:
             platform: linux
             image_resource:
-              description: docker-image
+              type: docker-image
               source: {repository: java, tag: '8u111-jdk'}
             inputs:
              - name: git-repo-prepared
@@ -275,7 +275,7 @@ jobs:
         config:
           platform: linux
           image_resource:
-            description: docker-image
+            type: docker-image
             source: {repository: java, tag: '8u111-jdk'}
           inputs:
             - name: git-repo-prepared
@@ -311,7 +311,7 @@ jobs:
           config:
             platform: linux
             image_resource:
-              description: docker-image
+              type: docker-image
               source:
                 repository: >-
                          registry.pulp.devops.mnscorp.net/build-infra/build-using-java-docker
@@ -337,7 +337,7 @@ jobs:
           config:
             platform: linux
             image_resource:
-              description: docker-image
+              type: docker-image
               source:
                 repository: >-
                          registry.pulp.devops.mnscorp.net/build-infra/build-using-java-docker
@@ -379,7 +379,7 @@ jobs:
         config:
           platform: linux
           image_resource:
-            description: docker-image
+            type: docker-image
             source: {repository: java, tag: '8u111-jdk'}
           inputs:
             - name: git-repo-prepared
@@ -415,7 +415,7 @@ jobs:
           config:
             platform: linux
             image_resource:
-              description: docker-image
+              type: docker-image
               source:
                 repository: >-
                          registry.pulp.devops.mnscorp.net/build-infra/build-using-java-docker
@@ -460,7 +460,7 @@ jobs:
         config:
           platform: linux
           image_resource:
-            description: docker-image
+            type: docker-image
             source:
               repository: >-
                        registry.pulp.devops.mnscorp.net/build-infra/build-using-java-docker
@@ -528,7 +528,7 @@ jobs:
         config:
           platform: linux
           image_resource:
-            description: docker-image
+            type: docker-image
             source:
               repository: >-
                       registry.pulp.devops.mnscorp.net/build-infra/helm-bash
@@ -576,7 +576,7 @@ jobs:
           config:
             platform: linux
             image_resource:
-              description: docker-image
+              type: docker-image
               source:
                 repository: >-
                         registry.pulp.devops.mnscorp.net/build-infra/build-using-java-docker
@@ -616,7 +616,7 @@ jobs:
         config:
           platform: linux
           image_resource:
-            description: docker-image
+            type: docker-image
             source: {repository: java, tag: '8u111-jdk'}
           inputs:
             - name: git-repo-prepared
@@ -645,7 +645,7 @@ jobs:
             config:
               platform: linux
               image_resource:
-                description: docker-image
+                type: docker-image
                 source:
                   repository: >-
                           registry.pulp.devops.mnscorp.net/build-infra/build-using-java-docker
@@ -683,7 +683,7 @@ jobs:
           config:
             platform: linux
             image_resource:
-              description: docker-image
+              type: docker-image
               source:
                 repository: >-
                         registry.pulp.devops.mnscorp.net/build-infra/build-using-java-docker
@@ -723,7 +723,7 @@ jobs:
         config:
           platform: linux
           image_resource:
-            description: docker-image
+            type: docker-image
             source:
               repository: >-
                       registry.pulp.devops.mnscorp.net/build-infra/helm-bash
@@ -759,7 +759,7 @@ jobs:
             config:
               platform: linux
               image_resource:
-                description: docker-image
+                type: docker-image
                 source:
                   repository: >-
                           registry.pulp.devops.mnscorp.net/build-infra/build-using-java-docker
@@ -797,7 +797,7 @@ jobs:
           config:
             platform: linux
             image_resource:
-              description: docker-image
+              type: docker-image
               source:
                 repository: >-
                         registry.pulp.devops.mnscorp.net/build-infra/build-using-java-docker
@@ -837,7 +837,7 @@ jobs:
         config:
           platform: linux
           image_resource:
-            description: docker-image
+            type: docker-image
             source: {repository: java, tag: '8u111-jdk'}
           inputs:
             - name: git-repo-prepared
@@ -866,7 +866,7 @@ jobs:
             config:
               platform: linux
               image_resource:
-                description: docker-image
+                type: docker-image
                 source:
                   repository: >-
                           registry.pulp.devops.mnscorp.net/build-infra/build-using-java-docker
@@ -904,7 +904,7 @@ jobs:
           config:
             platform: linux
             image_resource:
-              description: docker-image
+              type: docker-image
               source:
                 repository: >-
                         registry.pulp.devops.mnscorp.net/build-infra/build-using-java-docker

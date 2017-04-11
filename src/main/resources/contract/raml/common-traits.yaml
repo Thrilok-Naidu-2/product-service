@@ -18,7 +18,7 @@ with-common-params:
         description: |
           (fl3x common api wrapper property.)
           The created timestamp is held to provide the timestamp when the message wrapper is created by the sending application.
-        description: string
+        type: string
         pattern: "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(.[0-9]+)?(?:(Z)?|((?:\\+|\\-)[0-9]{2}:[0-9]{2})?)$"
       clientApplication:
         description: |
@@ -115,7 +115,7 @@ with-common-error-responses-json:
           application/json: 
             schema: common-error-response-json
             example: |
-              { "message": "Unsupported media description" }
+              { "message": "Unsupported media type" }
       500:
         description: |
           Internal Server Error:
@@ -203,7 +203,7 @@ with-common-error-responses-xml:
           application/xml: 
             schema: common-error-response-xml
             example: |
-              <message>Unsupported media description</message>
+              <message>Unsupported media type</message>
       500:
         description: |
           Internal Server Error:

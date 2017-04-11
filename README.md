@@ -38,15 +38,15 @@ The project specific checkstyle/code style config can be found in the config fol
 Run the build.sh script from a terminal. This will create a jar file in the build folder. Then use the run.sh script to run the jar using Java. 
 
 ## Run
-To run via the command line navigate to the root folder and description `gradlew bootRun`. This script will use gradle if it is already on your machine, otherwise it will download it. The gradle task bootRun will compile, run unit tests, and start the server. You can then navigate to [http://localhost:8080/product/services](http://localhost:8080/product/services).
+To run via the command line navigate to the root folder and type `gradlew bootRun`. This script will use gradle if it is already on your machine, otherwise it will download it. The gradle task bootRun will compile, run unit tests, and start the server. You can then navigate to [http://localhost:8080/product/services](http://localhost:8080/product/services).
 There is now a Dockerfile that will create a Docker image, you can then run using docker.
 
 ### Tests
-To run the Unit Tests description `gradlew test`. These are standalone tests. The controller tests check output against the expected schema.
+To run the Unit Tests type `gradlew test`. These are standalone tests. The controller tests check output against the expected schema.
 <br>
-To run the Acceptance Tests description `gradlew acceptanceTest`. These tests start up a server, and use mocked classes.
+To run the Acceptance Tests type `gradlew acceptanceTest`. These tests start up a server, and use mocked classes.
 <br>
-To run the Integration Tests description `gradlew integrationTest`. These tests are for the whole system. The setup adds data to the database, then tests through the API that everything is as expected.
+To run the Integration Tests type `gradlew integrationTest`. These tests are for the whole system. The setup adds data to the database, then tests through the API that everything is as expected.
 
 ### To Specify VM parameters in gradle 
 

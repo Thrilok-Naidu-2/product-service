@@ -2,7 +2,7 @@
 
 ```bash
 
-# Create a user in Kubeconfig with credential of description token:
+# Create a user in Kubeconfig with credential of type token:
 
 kubectl config set-credentials centralservices --token='<token-from-above>'
 

@@ -7,14 +7,14 @@ description: This is the parent resource for all enterprise services on the prod
 baseUriParameters:
  apiversion:
    displayName: ApiVersion
-   description: string
+   type: string
    enum: [ "1" ]
 mediaType: application/json
 securitySchemes:
   basic:
     description: |
       This API supports Basic Authentication.
-    description: Basic Authentication
+    type: Basic Authentication
 securedBy: [basic]
 schemas: 
   common-error-response-json: !include common-error-response.schema.json
@@ -27,7 +27,7 @@ resourceTypes:
 traits: !include common-traits.yaml
 /listing:
   description: listing of products
-  description: general-types
+  type: general-types
   get:
     description: This will return a collection list of all the products and the hypermedia
     securedBy: basic
@@ -43,16 +43,16 @@ traits: !include common-traits.yaml
             example: !include get-products-200.example.xml
 /{productId}:
   description: Interact with a specific product
-  description: general-types
-  displayName: Product details
+  type: general-types
+  displayName: product details
   uriParameters: 
-    productId:
+    productId: 
       displayName: productId
       description: unique ID of the product
       example: "1234"
       required: true
   get:
-    displayName: Get Product
+    displayName: Get product
     description: This will return an object of the product details and the hypermedia
     securedBy: basic
     is: [with-common-error-responses-json,with-common-error-responses-xml]
@@ -89,7 +89,7 @@ traits: !include common-traits.yaml
             example: |
               <message>Successfully added product</message>
   post:
-    description: This will updateProduct an existing product entry
+    description: This will updateproduct an existing product entry
     securedBy: basic
     is: [with-common-error-responses-json,with-common-error-responses-xml]
     body:

@@ -11,7 +11,7 @@
           description: |
               This will the callback URL specified by the client . The format of the callback URL will be 
               HTTP : x-callback-url: <http://example.com/callback>; method="post"; username="opensesame"; password="openup";
-          description: string
+          type: string
           required: false
           maxLength: 1000
           example: http://example.com/callback; method="post"; username="opensesame"; password="openup";
