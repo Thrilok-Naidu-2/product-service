@@ -1,3 +1,4 @@
+extractor/src/main/resources/application.yml
 webservice/infra/concourse/credentials.yml
 webservice/infra/concourse/gpg-public.key
 webservice/infra/concourse/gpg_private.key
