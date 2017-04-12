@@ -113,7 +113,7 @@ resources:
     source:
       driver: git
       uri: {{GIT_REPO}}
-      branch: version
+      branch: version-extractor
       file: version
       initial_version: 1.0.0
       private_key: {{GIT_PRIVATE_KEY}}
