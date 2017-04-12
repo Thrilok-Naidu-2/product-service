@@ -17,13 +17,27 @@ import javax.xml.bind.annotation.XmlType;
 		"productId",
 		"name",
 		"description",
-		"department"
+		"department",
+        "productType",
+        "dimensions",
+        "productHierarchy",
+        "barcode",
+        "merchandisingHierarchy",
+        "status",
+        "otherProducts"
 		})
 @XmlType(propOrder = {
 		"productId",
 		"name",
 		"description",
-		"department"
+		"department",
+        "productType",
+        "dimensions",
+        "productHierarchy",
+        "barcode",
+        "merchandisingHierarchy",
+        "status",
+        "otherProducts"
 		})
 @XmlRootElement(name = "product")
 // This is the annotation for MongoDB
@@ -34,80 +48,204 @@ public class Product {
 	@Id
 	private String productId;
 
-	/**
-	 * Please note the attributes below are used here for examples
-	 * They are not (necessarily) representative of actual product attributes
-	 */
 	@JsonProperty
 	private String name;
 
 	@JsonProperty
 	private String description;
 
-	@JsonProperty
-	private String department;
+    @JsonProperty
+    private String department;
 
-	public String getProductId() {
-		return productId;
-	}
+    @JsonProperty
+     private String productType;
 
-	public void setProductId(final String productId) {
-		this.productId = productId;
-	}
+    @JsonProperty
+     private String dimensions;
 
-	public String getName() {
-		return name;
-	}
+    @JsonProperty 
+    private String productHierarchy;
 
-	public void setName(final String name) {
-		this.name = name;
-	}
+    @JsonProperty 
+    private String barcode;
 
-	public String getDescription() {
-		return description;
-	}
+    @JsonProperty
+     private String merchandisingHierarchy;
 
-	public void setDescription(final String description) {
-		this.description = description;
-	}
+    @JsonProperty
+     private String status;
 
-	public String getDepartment() {
-		return department;
-	}
+    @JsonProperty 
+    private String otherProducts;
 
-	public void setDepartment(final String department) {
-		this.department = department;
-	}
+    public String getProductId() {
+        return productId;
+    }
 
-	@Override
-	public String toString() {
-		return "Product{"
-				+ "productId='" + productId + '\''
-				+ ", name='" + name + '\''
-				+ ", description='" + description + '\''
-				+ ", department='" + department + '\''
-				+ '}';
-	}
+    public void setProductId(String productId) {
+        this.productId = productId;
+    }
 
-	@Override
-	public boolean equals(final Object o) {
-		if (this == o) return true;
-		if (o == null || getClass() != o.getClass()) return false;
+    public String getName() {
+        return name;
+    }
 
-		final Product product = (Product) o;
+    public void setName(String name) {
+        this.name = name;
+    }
 
-		if (!productId.equals(product.productId)) return false;
-		if (!name.equals(product.name)) return false;
-		if (!description.equals(product.description)) return false;
-		return department.equals(product.department);
-	}
+    public String getDescription() {
+        return description;
+    }
 
-	@Override
-	public int hashCode() {
-		int result = productId.hashCode();
-		result = 31 * result + name.hashCode();
-		result = 31 * result + description.hashCode();
-		result = 31 * result + department.hashCode();
-		return result;
-	}
+    public void setDescription(String description) {
+        this.description = description;
+    }
+
+    public String getDepartment() {
+        return department;
+    }
+
+    public void setDepartment(String department) {
+        this.department = department;
+    }
+
+    public String getProductType() {
+        return productType;
+    }
+
+    public void setProductType(String productType) {
+        this.productType = productType;
+    }
+
+    public String getDimensions() {
+        return dimensions;
+    }
+
+    public void setDimensions(String dimensions) {
+        this.dimensions = dimensions;
+    }
+
+    public String getProductHierarchy() {
+        return productHierarchy;
+    }
+
+    public void setProductHierarchy(String productHierarchy) {
+        this.productHierarchy = productHierarchy;
+    }
+
+    public String getBarcode() {
+        return barcode;
+    }
+
+    public void setBarcode(String barcode) {
+        this.barcode = barcode;
+    }
+
+    public String getMerchandisingHierarchy() {
+        return merchandisingHierarchy;
+    }
+
+    public void setMerchandisingHierarchy(String merchandisingHierarchy) {
+        this.merchandisingHierarchy = merchandisingHierarchy;
+    }
+
+    public String getStatus() {
+        return status;
+    }
+
+    public void setStatus(String status) {
+        this.status = status;
+    }
+
+    public String getOtherProducts() {
+        return otherProducts;
+    }
+
+    public void setOtherProducts(String otherProducts) {
+        this.otherProducts = otherProducts;
+    }
+
+    public boolean equals(Object object) {
+        if (this == object) {
+            return true;
+        }
+        if (object == null || getClass() != object.getClass()) {
+            return false;
+        }
+        if (!super.equals(object)) {
+            return false;
+        }
+
+        Product product = (Product) object;
+
+        if (productId != null ? !productId.equals(product.productId) : product.productId != null) {
+            return false;
+        }
+        if (name != null ? !name.equals(product.name) : product.name != null) {
+            return false;
+        }
+        if (description != null ? !description.equals(product.description) : product.description != null) {
+            return false;
+        }
+        if (department != null ? !department.equals(product.department) : product.department != null) {
+            return false;
+        }
+        if (productType != null ? !productType.equals(product.productType) : product.productType != null) {
+            return false;
+        }
+        if (dimensions != null ? !dimensions.equals(product.dimensions) : product.dimensions != null) {
+            return false;
+        }
+        if (productHierarchy != null ? !productHierarchy.equals(product.productHierarchy) : product.productHierarchy != null) {
+            return false;
+        }
+        if (barcode != null ? !barcode.equals(product.barcode) : product.barcode != null) {
+            return false;
+        }
+        if (merchandisingHierarchy != null ? !merchandisingHierarchy.equals(product.merchandisingHierarchy) : product.merchandisingHierarchy != null) {
+            return false;
+        }
+        if (status != null ? !status.equals(product.status) : product.status != null) {
+            return false;
+        }
+        if (otherProducts != null ? !otherProducts.equals(product.otherProducts) : product.otherProducts != null) {
+            return false;
+        }
+
+        return true;
+    }
+
+    public int hashCode() {
+        int result = super.hashCode();
+        result = 31 * result + (productId != null ? productId.hashCode() : 0);
+        result = 31 * result + (name != null ? name.hashCode() : 0);
+        result = 31 * result + (description != null ? description.hashCode() : 0);
+        result = 31 * result + (department != null ? department.hashCode() : 0);
+        result = 31 * result + (productType != null ? productType.hashCode() : 0);
+        result = 31 * result + (dimensions != null ? dimensions.hashCode() : 0);
+        result = 31 * result + (productHierarchy != null ? productHierarchy.hashCode() : 0);
+        result = 31 * result + (barcode != null ? barcode.hashCode() : 0);
+        result = 31 * result + (merchandisingHierarchy != null ? merchandisingHierarchy.hashCode() : 0);
+        result = 31 * result + (status != null ? status.hashCode() : 0);
+        result = 31 * result + (otherProducts != null ? otherProducts.hashCode() : 0);
+        return result;
+    }
+
+    @java.lang.Override
+    public java.lang.String toString() {
+        return "Product{" +
+                "productId='" + productId + '\'' +
+                ", name='" + name + '\'' +
+                ", description='" + description + '\'' +
+                ", department='" + department + '\'' +
+                ", productType='" + productType + '\'' +
+                ", dimensions='" + dimensions + '\'' +
+                ", productHierarchy='" + productHierarchy + '\'' +
+                ", barcode='" + barcode + '\'' +
+                ", merchandisingHierarchy='" + merchandisingHierarchy + '\'' +
+                ", status='" + status + '\'' +
+                ", otherProducts='" + otherProducts + '\'' +
+                '}';
+    }
 }

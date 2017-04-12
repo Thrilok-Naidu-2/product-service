@@ -5,11 +5,25 @@
 		<name>Black Dress</name>
 		<description>Lovely black dress</description>
 		<department>Womenswear</department>
+		<productType>General</productType>
+		<dimensions>small</dimensions>
+		<productHierarchy>In pants section</productHierarchy>
+		<barcode>12346</barcode>
+		<merchandisingHierarchy>High End</merchandisingHierarchy>
+		<status>Active</status>
+		<otherProducts>ladies Boots</otherProducts>
 	</listing>
 	<listing>
 		<productId>7845</productId>
 		<name>Blue Trousers</name>
 		<description>Suave blue trousers</description>
 		<department>Menswear</department>
+		<productType>General</productType>
+		<dimensions>large</dimensions>
+		<productHierarchy>In pants section</productHierarchy>
+		<barcode>12346</barcode>
+		<merchandisingHierarchy>Mid Range</merchandisingHierarchy>
+		<status>Active</status>
+		<otherProducts>mens shoes</otherProducts>
 	</listing>
 </products>

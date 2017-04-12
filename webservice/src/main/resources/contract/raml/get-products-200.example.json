@@ -2,16 +2,30 @@
   "products": {
     "listing": [
       {
-        "productId": "1234",
-        "name": "Black Dress",
-        "description": "Lovely black dress",
-        "department": "Womenswear"
+        "productId": "7845",
+        "name": "Blue Trousers",
+        "description": "Suave blue trousers",
+        "department": "Womanswear",
+        "productType" : "General",
+        "dimensions" : "small",
+        "productHierarchy" : "In pants section",
+        "barcode" : "12346",
+        "merchandisingHierarchy" : "High End",
+        "status" : "Active",
+        "otherProducts" : "ladies Boots"
       },
       {
         "productId": "7845",
         "name": "Blue Trousers",
         "description": "Suave blue trousers",
-        "department": "Menswear"
+        "department": "Menswear",
+        "productType" : "General",
+        "dimensions" : "large",
+        "productHierarchy" : "In pants section",
+        "barcode" : "12346",
+        "merchandisingHierarchy" : "Mid Range",
+        "status" : "Active",
+        "otherProducts" : "mens shoes"
       }
     ]
   }
