@@ -26,10 +26,8 @@ public class Listener {
 
     private CountDownLatch latch = new CountDownLatch(1);
 
-    @KafkaListener(topics = "topic1")
+    @KafkaListener(topics = "${kafka.topic}")
     public void listen(final ConsumerRecord<?, ?> record) {
-        System.out.println("Found record");
-        System.out.println((String) record.value());
         final Product product = (Product) FileUtils.convertXMLToObject((String) record.value(), Product.class);
         repository.save(product);
         latch.countDown();
