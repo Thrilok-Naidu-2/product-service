@@ -326,7 +326,8 @@ jobs:
               REPORTS_SERVER_RSA: {{REPORTS_SERVER_RSA}}
               TEST_NAME_IN: test
               TEST_NAME_OUT: ut
-              SERVICE_NAME: {{RELEASE_NAME}}-webservice
+              SERVICE_NAME: >-
+                {{RELEASE_NAME}}-webservice
             run:
               dir: git-repo-prepared-reports
               path: bash
@@ -352,7 +353,8 @@ jobs:
               REPORTS_SERVER_RSA: {{REPORTS_SERVER_RSA}}
               TEST_NAME_IN: acceptanceTest
               TEST_NAME_OUT: at
-              SERVICE_NAME: {{RELEASE_NAME}}-webservice
+              SERVICE_NAME: >-
+                {{RELEASE_NAME}}-webservice
             run:
               dir: git-repo-prepared-reports
               path: bash
@@ -430,7 +432,8 @@ jobs:
               REPORTS_SERVER_RSA: {{REPORTS_SERVER_RSA}}
               TEST_NAME_IN: integrationTest
               TEST_NAME_OUT: it
-              SERVICE_NAME: {{RELEASE_NAME}}-webservice
+              SERVICE_NAME: >-
+                {{RELEASE_NAME}}-webservice
             run:
               dir: git-repo-prepared-reports
               path: bash
