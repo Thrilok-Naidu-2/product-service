@@ -47,6 +47,9 @@ fly unpause-pipeline -t dachs --pipeline product-service-webservice
 
 ## make pipeline public in order to have icons on the root README
 fly -t dachs expose-pipeline --pipeline product-service-webservice
+fly -t dachs expose-pipeline --pipeline product-service-extractor
+fly -t dachs expose-pipeline --pipeline product-service-dataextract
+fly -t dachs expose-pipeline --pipeline product-service-flume
 
 # extractor, flume, dataextract pipeline creation
 fly set-pipeline --target dachs --config pipeline-extractor.yml --pipeline product-service-extractor --load-vars-from credentials.yml --load-vars-from params.yml --non-interactive
