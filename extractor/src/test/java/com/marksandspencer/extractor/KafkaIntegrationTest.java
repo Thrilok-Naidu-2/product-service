@@ -61,8 +61,8 @@ public class KafkaIntegrationTest {
     @BeforeClass
     public static void setUpBeforeClass() throws Exception {
         System.setProperty("kafka.bootstrap-server", embeddedKafka.getBrokersAsString());
-        Map<String, Object> senderProps = KafkaTestUtils.senderProps(embeddedKafka.getBrokersAsString());
-        DefaultKafkaProducerFactory<Product, String> pf = new DefaultKafkaProducerFactory<>(senderProps);
+        final Map<String, Object> senderProps = KafkaTestUtils.senderProps(embeddedKafka.getBrokersAsString());
+        final DefaultKafkaProducerFactory<Product, String> pf = new DefaultKafkaProducerFactory<>(senderProps);
         template = new KafkaTemplate<>(pf);
     }
 
@@ -80,9 +80,9 @@ public class KafkaIntegrationTest {
         repository.delete(findByProductId(productId));
     }
 
-    private void putMessageOnKafka(String topic, String message) throws Exception {
+    private void putMessageOnKafka(final String topic, final String message) throws Exception {
         if (!slept) {
-            Thread.sleep(1000);
+            Thread.sleep(2000);
             slept = true;
         }
         template.send(topic, message);

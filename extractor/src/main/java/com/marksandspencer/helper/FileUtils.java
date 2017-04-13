@@ -39,20 +39,20 @@ public class FileUtils {
         }
     }
 
-    public static Object convertXMLToObject(final String xml, final Class className) {
+    public static Object convertXmlToObject(final String xml, final Class className) {
         final XStream xStream = new XStream(new StaxDriver());
         xStream.processAnnotations(className);
         xStream.ignoreUnknownElements();
         xStream.alias("Product", Product.class);
 
-        LocalDateConverter dateConverter = new LocalDateConverter();
+        final LocalDateConverter dateConverter = new LocalDateConverter();
         xStream.registerConverter(dateConverter);
 
         return xStream.fromXML(xml);
     }
 
     public static Object convertXmlFileToObject(final String fileName, final Class className) {
-        String xml = readFile(fileName);
-        return convertXMLToObject(xml, className);
+        final String xml = readFile(fileName);
+        return convertXmlToObject(xml, className);
     }
 }
