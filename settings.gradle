@@ -1,1 +1,5 @@
-rootProject.name = 'product-service'
+include 'extractor'
+include 'webservice'
+include 'dataextract'
+include 'flume'
+

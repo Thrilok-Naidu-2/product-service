@@ -262,8 +262,8 @@ jobs:
     plan:
       - get: git-repo
         trigger: true
-      - get: git-repo-cache
       - get: docker-java-builder
+      - get: git-repo-cache
       - task: decrypt-files
         image: docker-java-builder
         file: git-repo/infra/concourse/decrypt-files.yml

@@ -16,6 +16,8 @@ hs_err_pid*
 .gradle/*
 
 /build/
+/webservice/build/
+/webservice/out/
 /out/*
 /node_modules/*
 /aml/target/*
@@ -24,10 +26,11 @@ npm-debug.log
 /keyrings/live/pubring.gpg~
 /keyrings/live/pubring.kbx~
 /keyrings/live/secring.gpg
-/src/main/resources/application.yml
+/webservice/src/main/resources/application.yml
 /infra/k8s/dev-kubeconfig.yaml
 /infra/k8s/platform-kubeconfig.yaml
 /infra/k8s/test-kubeconfig.yaml
 /keystore.p12
 /infra/concourse/gpg-public.key
 /infra/concourse/gpg_private.key
+/extractor/src/main/resources/application.yml
