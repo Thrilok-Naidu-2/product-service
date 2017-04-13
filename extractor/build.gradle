@@ -28,10 +28,6 @@ jar {
     }
 }
 
-repositories {
-    mavenCentral()
-}
-
 bootRun {
     // This line loads all command line arguments into gradle
     systemProperties = System.properties

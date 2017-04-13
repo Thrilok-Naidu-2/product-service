@@ -18,11 +18,6 @@ mainClassName = "com.marksandspencer.product.Application"
 project.version = project.hasProperty("projVersion") ? project["projVersion"] : "1.0.0"
 def registry = "registry.pulp.devops.mnscorp.net"
 
-
-repositories {
-    mavenCentral()
-}
-
 springBoot {
     mainClass = "com.marksandspencer.product.Application"
 }
