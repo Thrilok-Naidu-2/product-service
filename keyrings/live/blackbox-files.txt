@@ -1,8 +1,8 @@
 extractor/src/main/resources/application.yml
-webservice/infra/concourse/credentials.yml
-webservice/infra/concourse/gpg-public.key
-webservice/infra/concourse/gpg_private.key
-webservice/infra/k8s/dev-kubeconfig.yaml
-webservice/infra/k8s/platform-kubeconfig.yaml
-webservice/infra/k8s/test-kubeconfig.yaml
+infra/concourse/credentials.yml
+infra/concourse/gpg-public.key
+infra/concourse/gpg_private.key
+infra/k8s/dev-kubeconfig.yaml
+infra/k8s/platform-kubeconfig.yaml
+infra/k8s/test-kubeconfig.yaml
 webservice/src/main/resources/application.yml

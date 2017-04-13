@@ -43,7 +43,7 @@ public class FileUtils {
         final XStream xStream = new XStream(new StaxDriver());
         xStream.processAnnotations(className);
         xStream.ignoreUnknownElements();
-        xStream.alias("Site", Product.class);
+        xStream.alias("Product", Product.class);
 
         LocalDateConverter dateConverter = new LocalDateConverter();
         xStream.registerConverter(dateConverter);
