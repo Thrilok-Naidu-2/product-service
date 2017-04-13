@@ -1,8 +1,6 @@
 //Product-Service-gradle
 plugins {
     id "com.marksandspencer.spring-boot" version "1.0"
-    id "com.marksandspencer.acceptance-test" version "1.0.2"
-    id "com.marksandspencer.integration-test" version "1.0.1"
     id "java"
     id "checkstyle"
 }
@@ -10,7 +8,7 @@ plugins {
 apply plugin: "application"
 
 group = "services"
-mainClassName = "com.marksandspencer.extractor.Application"
+mainClassName = "com.marksandspencer.extractor.ExtractorApplication"
 project.version = project.hasProperty("projVersion") ? project["projVersion"] : "1.0.0"
 
 repositories {
@@ -18,7 +16,7 @@ repositories {
 }
 
 springBoot {
-    mainClass = "com.marksandspencer.product.Application"
+    mainClass = mainClassName
 }
 
 jar {
@@ -37,18 +35,9 @@ repositories {
 bootRun {
     // This line loads all command line arguments into gradle
     systemProperties = System.properties
-//    systemProperty "spring.profiles.active", "prod"
 }
 
 test {
-    systemProperties = System.properties
-}
-
-acceptanceTest {
-    systemProperties = System.properties
-}
-
-integrationTest {
     systemProperties = System.properties
 }
 
@@ -66,12 +55,7 @@ dependencies {
     compile "com.thoughtworks.xstream:xstream:1.4.9"
 
     testCompile "org.springframework.boot:spring-boot-starter-test"
-    testCompile "io.rest-assured:spring-mock-mvc:3.0.2"
-    testCompile "io.rest-assured:json-schema-validator:3.0.2"
     testCompile "junit:junit:4.12"
-
-    acceptanceTestCompile "io.rest-assured:rest-assured:3.0.2"
-    integrationTestCompile "com.github.tomakehurst:wiremock:2.3.1"
 }
 
 checkstyle {
@@ -84,16 +68,10 @@ checkstyle {
     // Use own project checkstyle config, is found at the default checkstyle path config/checkstyle/checkstyle.xml
 }
 
-
 // Disabling all checkstyle - SHAME
-checkstyleAcceptanceTest.enabled = true
-checkstyleIntegrationTest.enabled = true
 checkstyleMain.enabled = true
 checkstyleTest.enabled = true
 
-
 //This is adding the checkstyle tasks to the task test.
-check.dependsOn checkstyleMain, checkstyleTest, checkstyleAcceptanceTest, checkstyleIntegrationTest
+check.dependsOn checkstyleMain, checkstyleTest
 test.dependsOn checkstyleMain, checkstyleTest
-acceptanceTest.dependsOn checkstyleAcceptanceTest
-integrationTest.dependsOn checkstyleIntegrationTest

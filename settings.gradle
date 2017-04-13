@@ -1,2 +1,5 @@
-include ':extractor'
-include ':webservice'
+include 'extractor'
+include 'webservice'
+include 'dataextract'
+include 'flume'
+
