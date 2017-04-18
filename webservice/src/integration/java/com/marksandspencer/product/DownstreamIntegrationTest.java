@@ -108,61 +108,6 @@ public class DownstreamIntegrationTest {
 				.body(matchesJsonSchemaInClasspath("contract/raml/get-products-productId.schema.json"));
 	}
 
-	@Test
-	public void putProductSuccess() {
-		final ObjectNode objectNode = (ObjectNode) getJsonObjectFromFile("put-products-productId-200.example.json");
-		final String mockedProductId = "1546234";
-		objectNode.set("productId", new TextNode(mockedProductId));
-
-		given().config(relaxedValidationConfig).body(objectNode).contentType(ContentType.JSON)
-				.when().put(path + V1 + mockedProductId)
-				.then().assertThat().statusCode(HttpStatus.SC_CREATED);
-
-		final Product createdProduct = productRepository.findByProductId(mockedProductId);
-		if (createdProduct != null) {
-			newlyCreatedProducts.add(createdProduct);
-		}
-
-		given().config(relaxedValidationConfig).get(path  + V1 + mockedProductId)
-				.then().statusCode(200).body(matchesJsonSchemaInClasspath("contract/raml/get-products-productId.schema.json"));
-	}
-
-	@Test
-	public void putProductForExistingResourceReturningError() {
-		given().config(relaxedValidationConfig).body(testService).contentType(ContentType.JSON)
-				.when().put(path + V1 + testService.getProductId())
-				.then().assertThat().statusCode(HttpStatus.SC_BAD_REQUEST);
-	}
-
-	@Test
-	public void postProductSuccess() {
-		final String mockedPostcode = "MOCKED";
-		testService.setDepartment("MOCKED");
-		given().config(relaxedValidationConfig).body(testService).contentType(ContentType.JSON)
-				.when().post(path + V1 + testService.getProductId())
-				.then().assertThat().statusCode(HttpStatus.SC_OK);
-
-		final String postcodeFromDb = productRepository.findByProductId(testService.getProductId()).getDepartment();
-		assertEquals("The new value given in the post body is not updated in the database", mockedPostcode, postcodeFromDb);
-	}
-
-	@Test
-	public void deleteProductSuccess() {
-		given().config(relaxedValidationConfig).contentType(ContentType.JSON)
-				.when().delete(path + V1 + testService.getProductId())
-				.then().assertThat().statusCode(HttpStatus.SC_OK);
-
-		newlyCreatedProducts.remove(testService);
-	}
-
-	@Test
-	public void deleteProductResourceDoesNotExists() {
-		final String nonExistingResourceId = "9966775533";
-		given().config(relaxedValidationConfig).contentType(ContentType.JSON)
-				.when().delete(path + V1 + nonExistingResourceId)
-				.then().assertThat().statusCode(HttpStatus.SC_BAD_REQUEST);
-	}
-
 	private JsonNode getJsonObjectFromFile(final String fileName) {
 		final JsonNode jsonNode;
 		try {

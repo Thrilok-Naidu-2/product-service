@@ -66,7 +66,7 @@ public class ProductWebControllerTest {
     }
 
 	@Test
-	public void shouldDeleteService() throws Exception {
+	public void shouldDeleteProduct() throws Exception {
 		mockMvc.perform(post("/delete/{productId}", "8A9B001"))
 				.andExpect(status().is3xxRedirection());
 		verify(productServiceMock, atLeastOnce()).deleteByProductId("8A9B001");

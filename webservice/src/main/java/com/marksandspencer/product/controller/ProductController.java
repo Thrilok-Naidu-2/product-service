@@ -37,16 +37,16 @@ public class ProductController {
 
 	@RequestMapping(value = "/v1/listing", method = RequestMethod.GET)
 	public ResponseEntity<ProductList> getAllProducts() {
-		return new ResponseEntity<ProductList>(new ProductList(productService.getProductsListings()), HttpStatus.OK);
+		return new ResponseEntity<>(new ProductList(productService.getProductsListings()), HttpStatus.OK);
 	}
 
 	@RequestMapping(value = "/v1/{productId}", method = RequestMethod.GET)
 	public ResponseEntity<Product> getProductByProductId(@PathVariable final String productId) {
-		return new ResponseEntity<Product>(productService.getProductById(productId), HttpStatus.OK);
+		return new ResponseEntity<>(productService.getProductById(productId), HttpStatus.OK);
 	}
 
 	@ExceptionHandler(NoProductFoundException.class)
 	public ResponseEntity<MessageResponse> noServiceFoundExceptionHandler(final NoProductFoundException ex) {
-		return new ResponseEntity<MessageResponse>(new MessageResponse(ex.getMessage()), HttpStatus.BAD_REQUEST);
+		return new ResponseEntity<>(new MessageResponse(ex.getMessage()), HttpStatus.BAD_REQUEST);
 	}
 }

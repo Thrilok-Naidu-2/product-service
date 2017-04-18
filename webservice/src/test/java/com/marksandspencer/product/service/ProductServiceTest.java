@@ -144,6 +144,5 @@ public class ProductServiceTest {
 		} catch (NoProductFoundException e) {
 			assertTrue(e.getMessage().equalsIgnoreCase("Unable to find the given Product:1234"));
 		}
-
 	}
 }

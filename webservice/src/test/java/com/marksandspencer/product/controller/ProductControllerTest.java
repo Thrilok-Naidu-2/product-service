@@ -18,7 +18,7 @@ public class ProductControllerTest {
 	private final String mockedProductId = "1234";
 
 	@Test
-	public void shouldGetRegistryListingForJson() {
+	public void shouldGetProductListingForJson() {
 		final ProductServiceImpl productService = mock(ProductServiceImpl.class);
 		when(productService.getProductsListings()).thenReturn(ProductFactory.getProductList());
 
@@ -27,7 +27,7 @@ public class ProductControllerTest {
 	}
 
 	@Test
-	public void shouldGetRegistryListingForXml() {
+	public void shouldGetProductListingForXml() {
 		final ProductServiceImpl productService = mock(ProductServiceImpl.class);
 		when(productService.getProductsListings()).thenReturn(ProductFactory.getProductList());
 
@@ -36,7 +36,7 @@ public class ProductControllerTest {
 	}
 
 	@Test
-	public void shouldGetServiceByNameForJson() {
+	public void shouldGetProductByNameForJson() {
 		final ProductServiceImpl productService = mock(ProductServiceImpl.class);
 		when(productService.getProductById(mockedProductId)).thenReturn(ProductFactory.getProduct());
 
@@ -46,7 +46,7 @@ public class ProductControllerTest {
 	}
 
 	@Test
-	public void shouldGetServiceByNameForXml() {
+	public void shouldGetProductByNameForXml() {
 		final ProductServiceImpl productService = mock(ProductServiceImpl.class);
 		when(productService.getProductById(mockedProductId)).thenReturn(ProductFactory.getProduct());
 
