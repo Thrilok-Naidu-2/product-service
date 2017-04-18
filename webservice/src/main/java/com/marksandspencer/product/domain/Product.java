@@ -44,196 +44,190 @@ import javax.xml.bind.annotation.XmlType;
 @Document(collection = "Product")
 public class Product {
 
-	@JsonProperty
+	@JsonProperty("productId")
 	@Id
 	private String productId;
 
-	@JsonProperty
+	@JsonProperty("name")
 	private String name;
 
-	@JsonProperty
+	@JsonProperty("description")
 	private String description;
 
-    @JsonProperty
+    @JsonProperty("department")
     private String department;
 
-    @JsonProperty
-     private String productType;
+    @JsonProperty("productType")
+    private String productType;
 
-    @JsonProperty
-     private String dimensions;
+    @JsonProperty("dimensions")
+    private String dimensions;
 
-    @JsonProperty 
+    @JsonProperty("productHierarchy")
     private String productHierarchy;
 
-    @JsonProperty 
+    @JsonProperty("barcode")
     private String barcode;
 
-    @JsonProperty
-     private String merchandisingHierarchy;
+    @JsonProperty("merchandisingHierarchy")
+    private String merchandisingHierarchy;
 
-    @JsonProperty
-     private String status;
+    @JsonProperty("status")
+    private String status;
 
-    @JsonProperty 
+    @JsonProperty("otherProducts")
     private String otherProducts;
 
-    public String getProductId() {
-        return productId;
-    }
+	public String getProductId() {
+		return productId;
+	}
 
-    public void setProductId(String productId) {
-        this.productId = productId;
-    }
+	public void setProductId(String productId) {
+		this.productId = productId;
+	}
 
-    public String getName() {
-        return name;
-    }
+	public String getName() {
+		return name;
+	}
 
-    public void setName(String name) {
-        this.name = name;
-    }
+	public void setName(String name) {
+		this.name = name;
+	}
 
-    public String getDescription() {
-        return description;
-    }
+	public String getDescription() {
+		return description;
+	}
 
-    public void setDescription(String description) {
-        this.description = description;
-    }
+	public void setDescription(String description) {
+		this.description = description;
+	}
 
-    public String getDepartment() {
-        return department;
-    }
+	public String getDepartment() {
+		return department;
+	}
 
-    public void setDepartment(String department) {
-        this.department = department;
-    }
+	public void setDepartment(String department) {
+		this.department = department;
+	}
 
-    public String getProductType() {
-        return productType;
-    }
+	public String getProductType() {
+		return productType;
+	}
 
-    public void setProductType(String productType) {
-        this.productType = productType;
-    }
+	public void setProductType(String productType) {
+		this.productType = productType;
+	}
 
-    public String getDimensions() {
-        return dimensions;
-    }
+	public String getDimensions() {
+		return dimensions;
+	}
 
-    public void setDimensions(String dimensions) {
-        this.dimensions = dimensions;
-    }
+	public void setDimensions(String dimensions) {
+		this.dimensions = dimensions;
+	}
 
-    public String getProductHierarchy() {
-        return productHierarchy;
-    }
+	public String getProductHierarchy() {
+		return productHierarchy;
+	}
 
-    public void setProductHierarchy(String productHierarchy) {
-        this.productHierarchy = productHierarchy;
-    }
+	public void setProductHierarchy(String productHierarchy) {
+		this.productHierarchy = productHierarchy;
+	}
 
-    public String getBarcode() {
-        return barcode;
-    }
+	public String getBarcode() {
+		return barcode;
+	}
 
-    public void setBarcode(String barcode) {
-        this.barcode = barcode;
-    }
+	public void setBarcode(String barcode) {
+		this.barcode = barcode;
+	}
 
-    public String getMerchandisingHierarchy() {
-        return merchandisingHierarchy;
-    }
+	public String getMerchandisingHierarchy() {
+		return merchandisingHierarchy;
+	}
 
-    public void setMerchandisingHierarchy(String merchandisingHierarchy) {
-        this.merchandisingHierarchy = merchandisingHierarchy;
-    }
+	public void setMerchandisingHierarchy(String merchandisingHierarchy) {
+		this.merchandisingHierarchy = merchandisingHierarchy;
+	}
 
-    public String getStatus() {
-        return status;
-    }
+	public String getStatus() {
+		return status;
+	}
 
-    public void setStatus(String status) {
-        this.status = status;
-    }
+	public void setStatus(String status) {
+		this.status = status;
+	}
 
-    public String getOtherProducts() {
-        return otherProducts;
-    }
+	public String getOtherProducts() {
+		return otherProducts;
+	}
 
-    public void setOtherProducts(String otherProducts) {
-        this.otherProducts = otherProducts;
-    }
+	public void setOtherProducts(String otherProducts) {
+		this.otherProducts = otherProducts;
+	}
 
-    public boolean equals(Object object) {
-        if (this == object) {
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) {
             return true;
         }
-        if (object == null || getClass() != object.getClass()) {
-            return false;
-        }
-        if (!super.equals(object)) {
+        if (o == null || getClass() != o.getClass()) {
             return false;
         }
 
-        Product product = (Product) object;
+        Product product = (Product) o;
 
-        if (productId != null ? !productId.equals(product.productId) : product.productId != null) {
+        if (getProductId() != null ? !getProductId().equals(product.getProductId()) : product.getProductId() != null) {
             return false;
         }
-        if (name != null ? !name.equals(product.name) : product.name != null) {
+        if (getName() != null ? !getName().equals(product.getName()) : product.getName() != null) {
             return false;
         }
-        if (description != null ? !description.equals(product.description) : product.description != null) {
+        if (getDescription() != null ? !getDescription().equals(product.getDescription()) : product.getDescription() != null) {
             return false;
         }
-        if (department != null ? !department.equals(product.department) : product.department != null) {
+        if (getDepartment() != null ? !getDepartment().equals(product.getDepartment()) : product.getDepartment() != null) {
             return false;
         }
-        if (productType != null ? !productType.equals(product.productType) : product.productType != null) {
+        if (getProductType() != null ? !getProductType().equals(product.getProductType()) : product.getProductType() != null) {
             return false;
         }
-        if (dimensions != null ? !dimensions.equals(product.dimensions) : product.dimensions != null) {
+        if (getDimensions() != null ? !getDimensions().equals(product.getDimensions()) : product.getDimensions() != null) {
             return false;
         }
-        if (productHierarchy != null ? !productHierarchy.equals(product.productHierarchy) : product.productHierarchy != null) {
+        if (getProductHierarchy() != null ? !getProductHierarchy().equals(product.getProductHierarchy()) : product.getProductHierarchy() != null) {
             return false;
         }
-        if (barcode != null ? !barcode.equals(product.barcode) : product.barcode != null) {
+        if (getBarcode() != null ? !getBarcode().equals(product.getBarcode()) : product.getBarcode() != null) {
             return false;
         }
-        if (merchandisingHierarchy != null ? !merchandisingHierarchy.equals(product.merchandisingHierarchy) : product.merchandisingHierarchy != null) {
+        if (getMerchandisingHierarchy() != null ? !getMerchandisingHierarchy().equals(product.getMerchandisingHierarchy()) : product.getMerchandisingHierarchy() != null) {
             return false;
         }
-        if (status != null ? !status.equals(product.status) : product.status != null) {
+        if (getStatus() != null ? !getStatus().equals(product.getStatus()) : product.getStatus() != null) {
             return false;
         }
-        if (otherProducts != null ? !otherProducts.equals(product.otherProducts) : product.otherProducts != null) {
-            return false;
-        }
-
-        return true;
+        return getOtherProducts() != null ? getOtherProducts().equals(product.getOtherProducts()) : product.getOtherProducts() == null;
     }
 
+    @Override
     public int hashCode() {
-        int result = super.hashCode();
-        result = 31 * result + (productId != null ? productId.hashCode() : 0);
-        result = 31 * result + (name != null ? name.hashCode() : 0);
-        result = 31 * result + (description != null ? description.hashCode() : 0);
-        result = 31 * result + (department != null ? department.hashCode() : 0);
-        result = 31 * result + (productType != null ? productType.hashCode() : 0);
-        result = 31 * result + (dimensions != null ? dimensions.hashCode() : 0);
-        result = 31 * result + (productHierarchy != null ? productHierarchy.hashCode() : 0);
-        result = 31 * result + (barcode != null ? barcode.hashCode() : 0);
-        result = 31 * result + (merchandisingHierarchy != null ? merchandisingHierarchy.hashCode() : 0);
-        result = 31 * result + (status != null ? status.hashCode() : 0);
-        result = 31 * result + (otherProducts != null ? otherProducts.hashCode() : 0);
+        int result = getProductId() != null ? getProductId().hashCode() : 0;
+        result = 31 * result + (getName() != null ? getName().hashCode() : 0);
+        result = 31 * result + (getDescription() != null ? getDescription().hashCode() : 0);
+        result = 31 * result + (getDepartment() != null ? getDepartment().hashCode() : 0);
+        result = 31 * result + (getProductType() != null ? getProductType().hashCode() : 0);
+        result = 31 * result + (getDimensions() != null ? getDimensions().hashCode() : 0);
+        result = 31 * result + (getProductHierarchy() != null ? getProductHierarchy().hashCode() : 0);
+        result = 31 * result + (getBarcode() != null ? getBarcode().hashCode() : 0);
+        result = 31 * result + (getMerchandisingHierarchy() != null ? getMerchandisingHierarchy().hashCode() : 0);
+        result = 31 * result + (getStatus() != null ? getStatus().hashCode() : 0);
+        result = 31 * result + (getOtherProducts() != null ? getOtherProducts().hashCode() : 0);
         return result;
     }
 
-    @java.lang.Override
-    public java.lang.String toString() {
+    @Override
+    public String toString() {
         return "Product{" +
                 "productId='" + productId + '\'' +
                 ", name='" + name + '\'' +

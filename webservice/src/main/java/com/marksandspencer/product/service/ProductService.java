@@ -7,7 +7,6 @@ import java.util.ArrayList;
 
 public interface ProductService {
 
-
 	ArrayList<ProductListing> getProductsListings();
 
 	Product getProductById(final String productId);

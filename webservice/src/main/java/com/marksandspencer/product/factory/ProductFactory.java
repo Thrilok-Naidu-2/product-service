@@ -49,8 +49,6 @@ public class ProductFactory {
 		service.setName("Black Dress");
 		service.setDescription("Lovely black dress");
 		service.setDepartment("Womenswear");
-		service.
-
 		return service;
 	}
 
