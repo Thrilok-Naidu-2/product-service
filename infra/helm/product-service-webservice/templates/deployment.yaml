@@ -21,7 +21,7 @@ spec:
         chart: {{.Chart.Name}}-{{.Chart.Version}}
     spec:
       containers:
-      - name: product-service
+      - name: product-service-webservice
         image: {{ template "docker-image" . }}
         imagePullPolicy: IfNotPresent
         env:
