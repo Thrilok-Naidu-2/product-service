@@ -37,8 +37,8 @@ public class Product {
 	private String productId;
 
 	/**
-	 * Please note the attributes below are used here for examples
-	 * They are not (necessarily) representative of actual product attributes
+	 * Please note the attributes below are used here for examples.
+	 * They are not (necessarily) representative of actual product attributes.
 	 */
 	@JsonProperty
 	@XStreamAlias("Name")

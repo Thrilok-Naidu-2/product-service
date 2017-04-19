@@ -28,7 +28,7 @@ public class Listener {
 
     @KafkaListener(topics = "${kafka.topic}")
     public void listen(final ConsumerRecord<?, ?> record) {
-        final Product product = (Product) FileUtils.convertXMLToObject((String) record.value(), Product.class);
+        final Product product = (Product) FileUtils.convertXmlToObject((String) record.value(), Product.class);
         repository.save(product);
         latch.countDown();
     }
