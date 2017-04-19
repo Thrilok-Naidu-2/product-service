@@ -82,7 +82,7 @@ public class Product {
 		return productId;
 	}
 
-	public void setProductId(String productId) {
+	public void setProductId(final String productId) {
 		this.productId = productId;
 	}
 
@@ -90,7 +90,7 @@ public class Product {
 		return name;
 	}
 
-	public void setName(String name) {
+	public void setName(final String name) {
 		this.name = name;
 	}
 
@@ -98,7 +98,7 @@ public class Product {
 		return description;
 	}
 
-	public void setDescription(String description) {
+	public void setDescription(final String description) {
 		this.description = description;
 	}
 
@@ -106,7 +106,7 @@ public class Product {
 		return department;
 	}
 
-	public void setDepartment(String department) {
+	public void setDepartment(final String department) {
 		this.department = department;
 	}
 
@@ -114,7 +114,7 @@ public class Product {
 		return productType;
 	}
 
-	public void setProductType(String productType) {
+	public void setProductType(final String productType) {
 		this.productType = productType;
 	}
 
@@ -122,7 +122,7 @@ public class Product {
 		return dimensions;
 	}
 
-	public void setDimensions(String dimensions) {
+	public void setDimensions(final String dimensions) {
 		this.dimensions = dimensions;
 	}
 
@@ -130,7 +130,7 @@ public class Product {
 		return productHierarchy;
 	}
 
-	public void setProductHierarchy(String productHierarchy) {
+	public void setProductHierarchy(final String productHierarchy) {
 		this.productHierarchy = productHierarchy;
 	}
 
@@ -138,7 +138,7 @@ public class Product {
 		return barcode;
 	}
 
-	public void setBarcode(String barcode) {
+	public void setBarcode(final String barcode) {
 		this.barcode = barcode;
 	}
 
@@ -146,7 +146,7 @@ public class Product {
 		return merchandisingHierarchy;
 	}
 
-	public void setMerchandisingHierarchy(String merchandisingHierarchy) {
+	public void setMerchandisingHierarchy(final String merchandisingHierarchy) {
 		this.merchandisingHierarchy = merchandisingHierarchy;
 	}
 
@@ -154,7 +154,7 @@ public class Product {
 		return status;
 	}
 
-	public void setStatus(String status) {
+	public void setStatus(final String status) {
 		this.status = status;
 	}
 
@@ -162,12 +162,12 @@ public class Product {
 		return otherProducts;
 	}
 
-	public void setOtherProducts(String otherProducts) {
+	public void setOtherProducts(final String otherProducts) {
 		this.otherProducts = otherProducts;
 	}
 
     @Override
-    public boolean equals(Object o) {
+    public boolean equals(final Object o) {
         if (this == o) {
             return true;
         }
@@ -175,7 +175,7 @@ public class Product {
             return false;
         }
 
-        Product product = (Product) o;
+        final Product product = (Product) o;
 
         if (getProductId() != null ? !getProductId().equals(product.getProductId()) : product.getProductId() != null) {
             return false;
@@ -228,18 +228,18 @@ public class Product {
 
     @Override
     public String toString() {
-        return "Product{" +
-                "productId='" + productId + '\'' +
-                ", name='" + name + '\'' +
-                ", description='" + description + '\'' +
-                ", department='" + department + '\'' +
-                ", productType='" + productType + '\'' +
-                ", dimensions='" + dimensions + '\'' +
-                ", productHierarchy='" + productHierarchy + '\'' +
-                ", barcode='" + barcode + '\'' +
-                ", merchandisingHierarchy='" + merchandisingHierarchy + '\'' +
-                ", status='" + status + '\'' +
-                ", otherProducts='" + otherProducts + '\'' +
-                '}';
+        return "Product{"
+		        + "productId='" + productId + '\''
+		        + ", name='" + name + '\''
+		        + ", description='" + description + '\''
+		        + ", department='" + department + '\''
+		        + ", productType='" + productType + '\''
+		        + ", dimensions='" + dimensions + '\''
+		        + ", productHierarchy='" + productHierarchy + '\''
+		        + ", barcode='" + barcode + '\''
+		        + ", merchandisingHierarchy='" + merchandisingHierarchy + '\''
+		        + ", status='" + status + '\''
+		        + ", otherProducts='" + otherProducts + '\''
+		        + '}';
     }
 }
