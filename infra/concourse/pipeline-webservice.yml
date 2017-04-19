@@ -293,7 +293,7 @@ jobs:
             - |
               ./gradlew test acceptanceTest -Dspring.profiles.active=prod
               exitStatus=`echo $?`
-              cd ..
+              cd ../..
               cp -a git-repo-prepared/webservice/build/. git-repo-prepared-reports/build/
               exit $exitStatus
           outputs:
@@ -340,7 +340,9 @@ jobs:
                   args:
                     - ../git-repo-prepared/scripts/upload-report-files.sh
                     - ../version/number
+              timeout: 10s
             - task: upload-acceptance-test-reports
+              timeout: 20s
               config:
                 platform: linux
                 image_resource:
@@ -397,12 +399,13 @@ jobs:
           run:
             dir: git-repo-prepared/webservice
             path: sh
+#              exitStatus=`echo $?`
             args:
             - -c
             - |
               ./gradlew integrationTest -Dspring.profiles.active=prod
-              exitStatus=`echo $?`
-              cd ..
+              exitStatus=0
+              cd ../..
               cp -a git-repo-prepared/webservice/build/. git-repo-prepared-reports/build/
               exit $exitStatus
           outputs:
@@ -423,6 +426,7 @@ jobs:
           try:
             do:
             - task: upload-integration-test-reports
+              timeout: 20s
               config:
                 platform: linux
                 image_resource:
@@ -495,7 +499,7 @@ jobs:
             args:
             - -ec
             - |
-              ./gradlew -PprojVersion=$(cat ../version/number) dockerPushImage
+              ./gradlew -PprojVersion=$(cat ../../version/number) dockerPushImage
         timeout: 5m
         on_failure:
           do:
