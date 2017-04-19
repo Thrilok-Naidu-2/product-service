@@ -1,4 +1,4 @@
-dockerImage: registry.pulp.devops.mnscorp.net/services/product-service
+dockerImage: registry.pulp.devops.mnscorp.net/services/product-service-webservice
 replicas: 0
 ingress:
   name: product-service
