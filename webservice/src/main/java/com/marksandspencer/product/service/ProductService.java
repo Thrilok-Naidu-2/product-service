@@ -19,4 +19,5 @@ public interface ProductService {
 
 	void deleteByProductId(final String productId);
 
+	String getProductId(final String barcode, final String status);
 }

@@ -64,6 +64,11 @@ public class ProductServiceImpl implements ProductService {
 		productRepository.delete(productRepository.findByProductId(productId).getProductId());
 	}
 
+	@Override
+	public String getProductId(String barcode, String status) {
+		return null;
+	}
+
 	private void save(final Product Product) {
         productRepository.save(Product);
     }

@@ -38,6 +38,10 @@ public class ProductServiceMockImpl implements ProductService {
 
 	@Override
 	public void deleteByProductId(final String productId) {
+	}
 
+	@Override
+	public String getProductId(String barcode, String status) {
+		return null;
 	}
 }

@@ -14,12 +14,7 @@ import com.marksandspencer.product.exception.NoProductFoundException;
 import com.marksandspencer.product.service.ProductService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.ExceptionHandler;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestMethod;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import javax.validation.Valid;
 import java.io.IOException;
@@ -43,6 +38,12 @@ public class ProductController {
 	@RequestMapping(value = "/v1/{productId}", method = RequestMethod.GET)
 	public ResponseEntity<Product> getProductByProductId(@PathVariable final String productId) {
 		return new ResponseEntity<>(productService.getProductById(productId), HttpStatus.OK);
+	}
+
+	@RequestMapping(value = "/v1/details", method = RequestMethod.GET)
+	public ResponseEntity<String> getProductId(@RequestParam(value = "barcode", required = false ) final String barcode,
+                                               @RequestParam(value = "status", required = false ) final String status) {
+		return new ResponseEntity<>(productService.getProductId(barcode, status), HttpStatus.OK);
 	}
 
 	@ExceptionHandler(NoProductFoundException.class)
