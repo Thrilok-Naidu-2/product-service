@@ -29,12 +29,12 @@ If you want to see what Helm is going to deploy, before committing to actually a
 
 ###### To run a deployment to a specific environment
 
-`helm upgrade product-service --install ./infra/helm/product-service --values=./infra/helm/product-service/values_dev.yaml --set dockerTag=2.0.48 --debug`
+`helm upgrade product-service-webservice --install ./infra/helm/product-service-webservice --values=./infra/helm/product-service-webservice/values_dev.yaml --set dockerTag=1.0.29 --debug`
 
 
 ###### To delete and purge
 
-`helm delete product-service purge`
+`helm delete product-service-webservice purge`
 
 
 ### To run the deploy script. 
