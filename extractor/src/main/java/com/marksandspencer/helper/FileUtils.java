@@ -2,6 +2,7 @@ package com.marksandspencer.helper;
 
 import com.marksandspencer.extractor.domain.Product;
 import com.marksandspencer.helper.date.LocalDateConverter;
+import com.marksandspencer.helper.date.LocalDateTimeConverter;
 import com.thoughtworks.xstream.XStream;
 import com.thoughtworks.xstream.io.xml.StaxDriver;
 
@@ -47,6 +48,9 @@ public class FileUtils {
 
         final LocalDateConverter dateConverter = new LocalDateConverter();
         xStream.registerConverter(dateConverter);
+
+        final LocalDateTimeConverter dateTimeConverter = new LocalDateTimeConverter();
+        xStream.registerConverter(dateTimeConverter);
 
         return xStream.fromXML(xml);
     }

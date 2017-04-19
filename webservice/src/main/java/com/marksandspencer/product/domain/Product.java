@@ -3,243 +3,233 @@ package com.marksandspencer.product.domain;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
+import com.thoughtworks.xstream.annotations.XStreamAlias;
+import org.apache.commons.lang3.builder.EqualsBuilder;
+import org.apache.commons.lang3.builder.HashCodeBuilder;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.mapping.Document;
 
 import javax.xml.bind.annotation.XmlRootElement;
 import javax.xml.bind.annotation.XmlType;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
 
 /**
  * This class holds the full details of the product objects.
  */
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @JsonPropertyOrder({
-		"productId",
-		"name",
-		"description",
-		"department",
-        "productType",
-        "dimensions",
-        "productHierarchy",
-        "barcode",
-        "merchandisingHierarchy",
-        "status",
-        "otherProducts"
+		"parentArticleNo",
+		"articleType",
+		"merchandiseCat",
+		"articleNo",
+		"articleCategory",
+		"createdTimestamp",
+		"createdOn",
+		"lastChange",
+		"weight",
+		"articleDescription"
 		})
 @XmlType(propOrder = {
-		"productId",
-		"name",
-		"description",
-		"department",
-        "productType",
-        "dimensions",
-        "productHierarchy",
-        "barcode",
-        "merchandisingHierarchy",
-        "status",
-        "otherProducts"
+		"parentArticleNo",
+		"articleType",
+		"merchandiseCat",
+		"articleNo",
+		"articleCategory",
+		"createdTimestamp",
+		"createdOn",
+		"lastChange",
+		"weight",
+		"articleDescription"
 		})
-@XmlRootElement(name = "product")
+@XmlRootElement(name = "Article")
 // This is the annotation for MongoDB
 @Document(collection = "Product")
 public class Product {
 
-	@JsonProperty("productId")
+	/**
+	 * Please note the attributes below are used here for examples.
+	 * They are not (necessarily) representative of actual product attributes.
+	 */
+	@JsonProperty
+	@XStreamAlias("ParentArticleNo")
+	private String parentArticleNo;
+
+	@JsonProperty
+	@XStreamAlias("ArticleType")
+	private String articleType;
+
+	@JsonProperty
+	@XStreamAlias("MerchandiseCat")
+	private String merchandiseCat;
+
+	@JsonProperty
+	@XStreamAlias("ArticleNo")
+
 	@Id
-	private String productId;
+	private String articleNo;
 
-	@JsonProperty("name")
-	private String name;
+	@JsonProperty
+	@XStreamAlias("ArticleCategory")
+	private String articleCategory;
 
-	@JsonProperty("description")
-	private String description;
+	@JsonProperty
+	@XStreamAlias("CreatedTimestamp")
+	private LocalDateTime createdTimestamp;
 
-    @JsonProperty("department")
-    private String department;
+	@JsonProperty
+	@XStreamAlias("CreatedOn")
+	private LocalDate createdOn;
 
-    @JsonProperty("productType")
-    private String productType;
+	@JsonProperty
+	@XStreamAlias("LastChange")
+	private LocalDate lastChange;
 
-    @JsonProperty("dimensions")
-    private String dimensions;
+	@JsonProperty
+	@XStreamAlias("Weight")
+	private String weight;
 
-    @JsonProperty("productHierarchy")
-    private String productHierarchy;
+	@JsonProperty
+	@XStreamAlias("ArticleDescription")
+	private ArticleDescription articleDescription;
 
-    @JsonProperty("barcode")
-    private String barcode;
-
-    @JsonProperty("merchandisingHierarchy")
-    private String merchandisingHierarchy;
-
-    @JsonProperty("status")
-    private String status;
-
-    @JsonProperty("otherProducts")
-    private String otherProducts;
-
-	public String getProductId() {
-		return productId;
+	public String getParentArticleNo() {
+		return parentArticleNo;
 	}
 
-	public void setProductId(String productId) {
-		this.productId = productId;
+	public void setParentArticleNo(final String parentArticleNo) {
+		this.parentArticleNo = parentArticleNo;
 	}
 
-	public String getName() {
-		return name;
+	public String getArticleType() {
+		return articleType;
 	}
 
-	public void setName(String name) {
-		this.name = name;
+	public void setArticleType(final String articleType) {
+		this.articleType = articleType;
 	}
 
-	public String getDescription() {
-		return description;
+	public String getMerchandiseCat() {
+		return merchandiseCat;
 	}
 
-	public void setDescription(String description) {
-		this.description = description;
+	public void setMerchandiseCat(final String merchandiseCat) {
+		this.merchandiseCat = merchandiseCat;
 	}
 
-	public String getDepartment() {
-		return department;
+	public String getArticleNo() {
+		return articleNo;
 	}
 
-	public void setDepartment(String department) {
-		this.department = department;
+	public void setArticleNo(final String articleNo) {
+		this.articleNo = articleNo;
 	}
 
-	public String getProductType() {
-		return productType;
+	public String getArticleCategory() {
+		return articleCategory;
 	}
 
-	public void setProductType(String productType) {
-		this.productType = productType;
+	public void setArticleCategory(final String articleCategory) {
+		this.articleCategory = articleCategory;
 	}
 
-	public String getDimensions() {
-		return dimensions;
+	public LocalDateTime getCreatedTimestamp() {
+		return createdTimestamp;
 	}
 
-	public void setDimensions(String dimensions) {
-		this.dimensions = dimensions;
+	public void setCreatedTimestamp(final LocalDateTime createdTimestamp) {
+		this.createdTimestamp = createdTimestamp;
 	}
 
-	public String getProductHierarchy() {
-		return productHierarchy;
+	public LocalDate getCreatedOn() {
+		return createdOn;
 	}
 
-	public void setProductHierarchy(String productHierarchy) {
-		this.productHierarchy = productHierarchy;
+	public void setCreatedOn(final LocalDate createdOn) {
+		this.createdOn = createdOn;
 	}
 
-	public String getBarcode() {
-		return barcode;
+	public LocalDate getLastChange() {
+		return lastChange;
 	}
 
-	public void setBarcode(String barcode) {
-		this.barcode = barcode;
+	public void setLastChange(final LocalDate lastChange) {
+		this.lastChange = lastChange;
 	}
 
-	public String getMerchandisingHierarchy() {
-		return merchandisingHierarchy;
+	public String getWeight() {
+		return weight;
 	}
 
-	public void setMerchandisingHierarchy(String merchandisingHierarchy) {
-		this.merchandisingHierarchy = merchandisingHierarchy;
+	public void setWeight(final String weight) {
+		this.weight = weight;
 	}
 
-	public String getStatus() {
-		return status;
+	public ArticleDescription getArticleDescription() {
+		return articleDescription;
 	}
 
-	public void setStatus(String status) {
-		this.status = status;
+	public void setArticleDescription(final ArticleDescription articleDescription) {
+		this.articleDescription = articleDescription;
 	}
 
-	public String getOtherProducts() {
-		return otherProducts;
+	@Override
+	public String toString() {
+		return "Product{"
+				+ "parentArticleNo='" + parentArticleNo + '\''
+				+ "articleType='" + articleType + '\''
+				+ "merchandiseCat='" + merchandiseCat + '\''
+				+ "articleNo='" + articleNo + '\''
+				+ "articleCategory='" + articleCategory + '\''
+				+ "createdTimestamp='" + createdTimestamp + '\''
+				+ "createdOn='" + createdOn + '\''
+				+ "lastChange='" + lastChange + '\''
+				+ "weight='" + weight + '\''
+				+ "articleDescription='" + articleDescription + '\''
+				+ '}';
 	}
 
-	public void setOtherProducts(String otherProducts) {
-		this.otherProducts = otherProducts;
+
+	@Override
+	public boolean equals(final Object o) {
+		if (this == o) {
+			return true;
+		}
+
+		if (o == null || getClass() != o.getClass()) {
+			return false;
+		}
+
+		final Product product = (Product) o;
+
+		return new EqualsBuilder()
+				.append(parentArticleNo, product.parentArticleNo)
+				.append(articleType, product.articleType)
+				.append(merchandiseCat, product.merchandiseCat)
+				.append(articleNo, product.articleNo)
+				.append(articleCategory, product.articleCategory)
+				.append(createdTimestamp, product.createdTimestamp)
+				.append(createdOn, product.createdOn)
+				.append(lastChange, product.lastChange)
+				.append(weight, product.weight)
+				.append(articleDescription, product.articleDescription)
+				.isEquals();
 	}
 
-    @Override
-    public boolean equals(Object o) {
-        if (this == o) {
-            return true;
-        }
-        if (o == null || getClass() != o.getClass()) {
-            return false;
-        }
+	@Override
+	public int hashCode() {
+		return new HashCodeBuilder(17, 37)
+				.append(parentArticleNo)
+				.append(articleType)
+				.append(merchandiseCat)
+				.append(articleNo)
+				.append(articleCategory)
+				.append(createdTimestamp)
+				.append(createdOn)
+				.append(lastChange)
+				.append(weight)
+				.append(articleDescription)
+				.toHashCode();
+	}
 
-        Product product = (Product) o;
-
-        if (getProductId() != null ? !getProductId().equals(product.getProductId()) : product.getProductId() != null) {
-            return false;
-        }
-        if (getName() != null ? !getName().equals(product.getName()) : product.getName() != null) {
-            return false;
-        }
-        if (getDescription() != null ? !getDescription().equals(product.getDescription()) : product.getDescription() != null) {
-            return false;
-        }
-        if (getDepartment() != null ? !getDepartment().equals(product.getDepartment()) : product.getDepartment() != null) {
-            return false;
-        }
-        if (getProductType() != null ? !getProductType().equals(product.getProductType()) : product.getProductType() != null) {
-            return false;
-        }
-        if (getDimensions() != null ? !getDimensions().equals(product.getDimensions()) : product.getDimensions() != null) {
-            return false;
-        }
-        if (getProductHierarchy() != null ? !getProductHierarchy().equals(product.getProductHierarchy()) : product.getProductHierarchy() != null) {
-            return false;
-        }
-        if (getBarcode() != null ? !getBarcode().equals(product.getBarcode()) : product.getBarcode() != null) {
-            return false;
-        }
-        if (getMerchandisingHierarchy() != null ? !getMerchandisingHierarchy().equals(product.getMerchandisingHierarchy()) : product.getMerchandisingHierarchy() != null) {
-            return false;
-        }
-        if (getStatus() != null ? !getStatus().equals(product.getStatus()) : product.getStatus() != null) {
-            return false;
-        }
-        return getOtherProducts() != null ? getOtherProducts().equals(product.getOtherProducts()) : product.getOtherProducts() == null;
-    }
-
-    @Override
-    public int hashCode() {
-        int result = getProductId() != null ? getProductId().hashCode() : 0;
-        result = 31 * result + (getName() != null ? getName().hashCode() : 0);
-        result = 31 * result + (getDescription() != null ? getDescription().hashCode() : 0);
-        result = 31 * result + (getDepartment() != null ? getDepartment().hashCode() : 0);
-        result = 31 * result + (getProductType() != null ? getProductType().hashCode() : 0);
-        result = 31 * result + (getDimensions() != null ? getDimensions().hashCode() : 0);
-        result = 31 * result + (getProductHierarchy() != null ? getProductHierarchy().hashCode() : 0);
-        result = 31 * result + (getBarcode() != null ? getBarcode().hashCode() : 0);
-        result = 31 * result + (getMerchandisingHierarchy() != null ? getMerchandisingHierarchy().hashCode() : 0);
-        result = 31 * result + (getStatus() != null ? getStatus().hashCode() : 0);
-        result = 31 * result + (getOtherProducts() != null ? getOtherProducts().hashCode() : 0);
-        return result;
-    }
-
-    @Override
-    public String toString() {
-        return "Product{" +
-                "productId='" + productId + '\'' +
-                ", name='" + name + '\'' +
-                ", description='" + description + '\'' +
-                ", department='" + department + '\'' +
-                ", productType='" + productType + '\'' +
-                ", dimensions='" + dimensions + '\'' +
-                ", productHierarchy='" + productHierarchy + '\'' +
-                ", barcode='" + barcode + '\'' +
-                ", merchandisingHierarchy='" + merchandisingHierarchy + '\'' +
-                ", status='" + status + '\'' +
-                ", otherProducts='" + otherProducts + '\'' +
-                '}';
-    }
 }
