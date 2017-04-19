@@ -2,4 +2,4 @@ include 'extractor'
 include 'webservice'
 include 'dataextract'
 include 'flume'
-
+rootProject.name = 'product-service'
