@@ -84,23 +84,4 @@ public class ExceptionControllerTest {
                 .statusCode(HttpStatus.NOT_FOUND.value())
                 .body(matchesXsdInClasspath("contract/raml/common-error-response.schema.xsd"));
     }
-
-    @Test
-    public void testNoMethodTypeJson() {
-        given().config(relaxedValidationConfig).accept(MediaType.APPLICATION_JSON_VALUE).patch(path + "/products/v1/locId")
-                .then()
-                .statusCode(HttpStatus.METHOD_NOT_ALLOWED.value())
-                .body(matchesJsonSchemaInClasspath("contract/raml/common-error-response.schema.json"))
-                .header("Allow", allOf(containsString("POST"), containsString("DELETE"), containsString("PUT"), containsString("GET")));
-    }
-
-    @Test
-    public void testNoMethodTypeXml() {
-        given().config(relaxedValidationConfig).accept(MediaType.APPLICATION_XML_VALUE).patch(path + "/products/v1/locId")
-                .then()
-                .statusCode(HttpStatus.METHOD_NOT_ALLOWED.value())
-                .body(matchesXsdInClasspath("contract/raml/common-error-response.schema.xsd"))
-                .header("Allow", allOf(containsString("POST"), containsString("DELETE"), containsString("PUT"), containsString("GET")));
-    }
-
 }

@@ -69,7 +69,6 @@ public class AcceptanceTest {
 
 	private final RestAssuredConfig relaxedValidationConfig = RestAssured.config().sslConfig(new SSLConfig().relaxedHTTPSValidation());
 
-
 	@Test
 	public void shouldGetProduct() {
 		final String path = baseUrl + port + productServiceUri + mockProductId;
@@ -79,98 +78,4 @@ public class AcceptanceTest {
 				.get(path).then().statusCode(HttpStatus.SC_OK).body("productId", equalTo(mockProductId));
 		verify(mockProductService, times(1)).getProductById(any());
 	}
-
-	@Test
-	public void putNewProductSuccess() {
-		final String path = baseUrl + port + productServiceUri + mockedProductIdForPut;
-		final ObjectNode objectNode = (ObjectNode) getJsonObjectFromFile(PUT_PRODUCTS_PRODUCTID_200_EXAMPLE_JSON);
-		objectNode.set("productId", new TextNode(mockedProductIdForPut));
-		when(mockProductService.existsByProductId(any())).thenReturn(false);
-
-		given().config(relaxedValidationConfig)
-				.body(objectNode).contentType(ContentType.JSON).when().put(path)
-				.then().statusCode(HttpStatus.SC_CREATED).body("message", containsString("Success"));
-	}
-
-	@Test
-	public void putNewProductWithNullProductId() {
-		final String path = baseUrl + port + productServiceUri + mockedProductIdForPut;
-		final ObjectNode objectNode = (ObjectNode) getJsonObjectFromFile(PUT_PRODUCTS_PRODUCTID_200_EXAMPLE_JSON);
-		objectNode.putNull("productId");
-
-		given().config(relaxedValidationConfig).body(objectNode).contentType(ContentType.JSON).when().put(path)
-				.then().statusCode(HttpStatus.SC_BAD_REQUEST);
-	}
-
-	@Test
-	public void putNewProductDuplicateResource() {
-		final String path = baseUrl + port + productServiceUri + mockedProductIdForPut;
-		final ObjectNode objectNode = (ObjectNode) getJsonObjectFromFile(PUT_PRODUCTS_PRODUCTID_200_EXAMPLE_JSON);
-		doThrow(new ProductAlreadyExistsException("test message")).when(mockProductService).addProduct(any());
-
-		given().config(relaxedValidationConfig).body(objectNode).contentType(ContentType.JSON).when().put(path)
-				.then().statusCode(HttpStatus.SC_BAD_REQUEST);
-	}
-
-	@Test
-	public void postProductSuccess() {
-		final String path =  baseUrl + port + productServiceUri + mockedProductIdForPost;
-		final Product mockedProduct = ProductFactory.getProduct();
-		mockedProduct.setProductId(mockedProductIdForPost);
-		final ObjectNode objectNode = (ObjectNode) getJsonObjectFromFile(POST_PRODUCTS_PRODUCTID_200_EXAMPLE_JSON);
-		objectNode.set("productId", new TextNode(mockedProductIdForPost));
-		when(mockProductService.existsByProductId(any())).thenReturn(true);
-		when(mockProductService.getProductById(mockedProductIdForPost)).thenReturn(mockedProduct);
-
-		given().config(relaxedValidationConfig).body(objectNode).contentType(ContentType.JSON)
-				.when().post(path)
-				.then().statusCode(HttpStatus.SC_OK).body("message", containsString("Success"));
-	}
-
-	@Test
-	public void postProductWhenResourceDoesNotExist() {
-		final String path =  baseUrl + port + productServiceUri + mockedProductIdForPost;
-		final ObjectNode objectNode = (ObjectNode) getJsonObjectFromFile(POST_PRODUCTS_PRODUCTID_200_EXAMPLE_JSON);
-		when(mockProductService.existsByProductId(any())).thenReturn(false);
-		doThrow(new ProductAlreadyExistsException("test message")).when(mockProductService).updateProduct(any());
-
-		given().config(relaxedValidationConfig).body(objectNode).contentType(ContentType.JSON).when()
-				.post(path)
-				.then().statusCode(HttpStatus.SC_BAD_REQUEST);
-	}
-
-	@Test
-	public void deleteProductSuccess() {
-		final String path =  baseUrl + port + productServiceUri + mockedProductIdForDelete;
-		when(mockProductService.existsByProductId(mockedProductIdForDelete)).thenReturn(true);
-		doNothing().when(mockProductService).deleteByProductId(mockedProductIdForDelete);
-
-		given().config(relaxedValidationConfig).contentType(ContentType.JSON).when().delete(path)
-				.then().statusCode(HttpStatus.SC_OK).body("message", containsString("success"));
-		verify(mockProductService, times(1)).deleteByProductId(mockedProductIdForDelete);
-	}
-
-	@Test
-	public void deleteProductWhenResourceDoesNotExist() {
-		final String path =  baseUrl + port + productServiceUri + mockedProductIdForDelete;
-
-		when(mockProductService.existsByProductId(mockedProductIdForDelete)).thenReturn(false);
-
-		given().config(relaxedValidationConfig).contentType(ContentType.JSON).when().delete(path)
-				.then().statusCode(HttpStatus.SC_BAD_REQUEST);
-		verify(mockProductService, never()).deleteByProductId(mockedProductIdForDelete);
-		verify(mockProductService, times(1)).existsByProductId(any());
-	}
-
-	private JsonNode getJsonObjectFromFile(final String fileName) {
-		final JsonNode jsonNode;
-		try {
-			jsonNode = JsonLoader.fromResource("/" + fileName);
-			return jsonNode;
-		} catch (IOException e) {
-			e.printStackTrace();
-		}
-		return null;
-	}
-
 }

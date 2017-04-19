@@ -43,14 +43,20 @@ public class ProductFactory {
 	 */
 	public static Product getProduct() {
 
-		final Product service = new Product();
+		final Product product = new Product();
+		product.setProductId("1234");
+		product.setName("Black Dress");
+		product.setDescription("Lovely black dress");
+		product.setDepartment("Womenswear");
+		product.setBarcode("1234");
+		product.setDimensions("XXL");
+		product.setMerchandisingHierarchy("High End");
+		product.setOtherProducts("ladies Boots");
+		product.setProductHierarchy("High End");
+		product.setProductType("General");
+		product.setStatus("Active");
 
-		service.setProductId("1234");
-		service.setName("Black Dress");
-		service.setDescription("Lovely black dress");
-		service.setDepartment("Womenswear");
-
-		return service;
+		return product;
 	}
 
 	public static Product createProduct(final ProductForm productForm) {
@@ -64,7 +70,14 @@ public class ProductFactory {
 		}
 		product.setName(productForm.getName());
 		product.setDescription(productForm.getDescription());
-		product.setDepartment("");
+		product.setDepartment("Womenswear");
+		product.setBarcode("1234");
+		product.setDimensions("XXL");
+		product.setMerchandisingHierarchy("High End");
+		product.setOtherProducts("ladies Boots");
+		product.setProductHierarchy("In pants section");
+		product.setProductType("General");
+		product.setStatus("Active");
 
 		return product;
 	}

@@ -10,15 +10,11 @@
     },
     "description": {
       "type": "string"
-    },
-    "department": {
-      "type": "string"
     }
   },
   "required": [
     "productId",
     "name",
-    "description",
-    "department"
+    "description"
   ]
 }

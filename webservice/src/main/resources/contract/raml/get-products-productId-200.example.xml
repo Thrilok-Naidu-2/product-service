@@ -1,7 +1,14 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <product>
-	<productId>1234</productId>
-	<name>Black Dress</name>
-	<description>Lovely black dress</description>
-	<department>Womenswear</department>
+	<productId>7845</productId>
+	<name>Blue Trousers</name>
+	<description>Suave blue trousers</description>
+	<department>Menswear</department>
+	<productType>General</productType>
+	<dimensions>large</dimensions>
+	<productHierarchy>In pants section</productHierarchy>
+	<barcode>12346</barcode>
+	<merchandisingHierarchy>Mid Range</merchandisingHierarchy>
+	<status>Active</status>
+	<otherProducts>mens shoes</otherProducts>
 </product>

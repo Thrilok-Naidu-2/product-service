@@ -37,86 +37,16 @@ public class ProductController {
 
 	@RequestMapping(value = "/v1/listing", method = RequestMethod.GET)
 	public ResponseEntity<ProductList> getAllProducts() {
-		return new ResponseEntity<ProductList>(new ProductList(productService.getProductsListings()), HttpStatus.OK);
+		return new ResponseEntity<>(new ProductList(productService.getProductsListings()), HttpStatus.OK);
 	}
 
 	@RequestMapping(value = "/v1/{productId}", method = RequestMethod.GET)
 	public ResponseEntity<Product> getProductByProductId(@PathVariable final String productId) {
-		return new ResponseEntity<Product>(productService.getProductById(productId), HttpStatus.OK);
-	}
-
-	/**
-	 * This controller method is to post a new service into the database.  It checks the json against our contracted json.
-	 *
-	 * @param product attempted json of a new service
-	 * @return A success or failure message.
-	 */
-	@RequestMapping(value = "/v1/{productId}", method = RequestMethod.PUT, consumes = {"application/json", "application/xml"})
-	public ResponseEntity<MessageResponse> addProduct(@PathVariable final String productId, @Valid @RequestBody final Product product) {
-		final MessageResponse msg = new MessageResponse();
-		try {
-			final ProcessingReport report = getJsonValidationReport(product, ProductService.class.getResource("/contract/raml/put-products-productId.schema.json"));
-			if (report.isSuccess()) {
-				productService.addProduct(product);
-				msg.setMessage("Successful Addition");
-				return new ResponseEntity<MessageResponse>(msg, HttpStatus.CREATED);
-			} else {
-				msg.setMessage(report.toString());
-				return new ResponseEntity<MessageResponse>(msg, HttpStatus.BAD_REQUEST);
-			}
-		} catch (final IOException ex) {
-        	msg.setMessage("Unable to load json schema");
-			return new ResponseEntity<MessageResponse>(msg, HttpStatus.BAD_REQUEST);
-		}
-	}
-
-	@RequestMapping(value = "/v1/{productId}", method = RequestMethod.POST , consumes = {"application/json", "application/xml"})
-	public ResponseEntity<MessageResponse> update(@PathVariable final String productId, @Valid @RequestBody final Product product) {
-		final MessageResponse msg = new MessageResponse();
-		try {
-			final ProcessingReport report = getJsonValidationReport(product, ProductService.class.getResource("/contract/raml/post-products-productId.schema.json"));
-			if (report.isSuccess()) {
-				productService.updateProduct(product);
-				msg.setMessage("Successfully updated Product");
-				return new ResponseEntity<MessageResponse>(msg, HttpStatus.OK);
-			} else {
-				msg.setMessage(report.toString());
-				return new ResponseEntity<MessageResponse>(msg, HttpStatus.BAD_REQUEST);
-			}
-		} catch (IOException e) {
-			msg.setMessage("Unable to load json schema");
-			return new ResponseEntity<MessageResponse>(msg, HttpStatus.BAD_REQUEST);
-		}
-	}
-
-	@RequestMapping(value = "/v1/{productId}", method = RequestMethod.DELETE )
-	public ResponseEntity<MessageResponse> delete(@PathVariable final String productId) {
-		final MessageResponse msg = new MessageResponse();
-		if (productService.existsByProductId(productId)) {
-			productService.deleteByProductId(productId);
-			msg.setMessage("Service has been successfully deleted");
-			return new ResponseEntity<MessageResponse>(msg, HttpStatus.OK);
-		} else {
-			msg.setMessage("Unable to find the given Product Id for deletion:" + productId);
-			return new ResponseEntity<MessageResponse>(msg, HttpStatus.BAD_REQUEST);
-		}
-	}
-
-	private ProcessingReport getJsonValidationReport(final Object product, final URL schemaUrl) throws IOException {
-		final ObjectMapper mapper = new ObjectMapper();
-		final JsonNode schema = JsonLoader.fromURL(schemaUrl);
-		final JsonNode node = mapper.valueToTree(product);
-		final JsonValidator validator = JsonSchemaFactory.byDefault().getValidator();
-		return validator.validateUnchecked(schema, node, true);
-	}
-
-	@ExceptionHandler(ProductAlreadyExistsException.class)
-	public ResponseEntity<MessageResponse> serviceAlreadyExistsExceptionHandler(final ProductAlreadyExistsException ex) {
-		return new ResponseEntity<MessageResponse>(new MessageResponse(ex.getMessage()), HttpStatus.BAD_REQUEST);
+		return new ResponseEntity<>(productService.getProductById(productId), HttpStatus.OK);
 	}
 
 	@ExceptionHandler(NoProductFoundException.class)
 	public ResponseEntity<MessageResponse> noServiceFoundExceptionHandler(final NoProductFoundException ex) {
-		return new ResponseEntity<MessageResponse>(new MessageResponse(ex.getMessage()), HttpStatus.BAD_REQUEST);
+		return new ResponseEntity<>(new MessageResponse(ex.getMessage()), HttpStatus.BAD_REQUEST);
 	}
 }

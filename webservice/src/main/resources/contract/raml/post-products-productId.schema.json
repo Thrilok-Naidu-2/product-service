@@ -13,12 +13,40 @@
     },
     "department": {
       "type": "string"
+    },
+    "productType": {
+      "type": "string"
+    },
+    "dimensions": {
+      "type": "string"
+    },
+    "productHierarchy": {
+      "type": "string"
+    },
+    "barcode": {
+      "type": "string"
+    },
+    "merchandisingHierarchy": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string"
+    },
+    "otherProducts": {
+      "type": "string"
     }
   },
   "required": [
     "productId",
     "name",
     "description",
-    "department"
+    "department",
+    "productType",
+    "dimensions",
+    "productHierarchy",
+    "barcode",
+    "merchandisingHierarchy",
+    "status",
+    "otherProducts"
   ]
 }
