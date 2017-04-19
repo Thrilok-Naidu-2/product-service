@@ -87,12 +87,8 @@ resources:
       uri: {{GIT_REPO}}
       branch: {{GIT_BRANCH}}
       private_key: {{GIT_PRIVATE_KEY}}
-      ignore_paths:
-        - README.md
-        - aml/*.*
-        - webservice/*.*
-        - extractor/*.*
-        - flume/*.*
+      paths:
+        - dataextract/*.*
 
 #  - name: git-repo-cache
 #    type: gradle-cache
