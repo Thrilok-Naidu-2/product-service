@@ -137,7 +137,7 @@ docker {
         maintainer = "Mainframe Services team 'grp-mainframeservicesteam@mnscorp.onmicrosoft.com'"
         ports = [8080]
         // serviceName = lookupServiceName()
-        tag = "${registry}/${group}/${parent}-${name}:${project.version}"
+        tag = "${registry}/${group}/${rootProject}-${name}:${project.version}"
     }
 }
 
