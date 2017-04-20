@@ -7,7 +7,7 @@ import java.time.format.DateTimeFormatter;
 
 public class LocalDateConverter extends AbstractSingleValueConverter {
     public boolean canConvert(final Class type) {
-        return (type != null) && LocalDate.class.getPackage().equals(type.getPackage());
+        return (type != null) && type.equals(LocalDate.class);
     }
 
     public String toString(final Object source) {
@@ -15,6 +15,6 @@ public class LocalDateConverter extends AbstractSingleValueConverter {
     }
 
     public Object fromString(final String str) {
-        return LocalDate.parse(str, DateTimeFormatter.ISO_DATE);
+        return LocalDate.parse(str, DateTimeFormatter.BASIC_ISO_DATE);
     }
 }

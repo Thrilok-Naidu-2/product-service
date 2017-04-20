@@ -8,6 +8,11 @@ import com.marksandspencer.product.service.ProductService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.bind.annotation.ExceptionHandler;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestMethod;
+import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 @RequestMapping(value = "/api/products", produces = {"application/json", "application/xml"})
@@ -15,9 +20,9 @@ public class ProductController {
 
 	private final ProductService productService;
 
-    public ProductController(final ProductService productService) {
-        this.productService = productService;
-    }
+	ProductController(final ProductService productService) {
+		this.productService = productService;
+	}
 
     /**
      * Get Product Listing

@@ -1,7 +1,7 @@
 package com.marksandspencer.helper;
 
-import com.marksandspencer.extractor.domain.Product;
 import com.marksandspencer.helper.date.LocalDateConverter;
+import com.marksandspencer.helper.date.LocalDateTimeConverter;
 import com.thoughtworks.xstream.XStream;
 import com.thoughtworks.xstream.io.xml.StaxDriver;
 
@@ -16,6 +16,7 @@ import java.net.URL;
  * Created by b8966378 on 28/03/2017.
  */
 public class FileUtils {
+
     public static File getFile(final String fileName) {
         final URL resource = FileUtils.class.getClassLoader().getResource(fileName);
         if (resource == null) {
@@ -43,10 +44,13 @@ public class FileUtils {
         final XStream xStream = new XStream(new StaxDriver());
         xStream.processAnnotations(className);
         xStream.ignoreUnknownElements();
-        xStream.alias("Product", Product.class);
+        xStream.alias("Product", className);
 
         final LocalDateConverter dateConverter = new LocalDateConverter();
         xStream.registerConverter(dateConverter);
+
+        final LocalDateTimeConverter dateTimeConverter = new LocalDateTimeConverter();
+        xStream.registerConverter(dateTimeConverter);
 
         return xStream.fromXML(xml);
     }
