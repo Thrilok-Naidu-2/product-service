@@ -34,3 +34,4 @@ npm-debug.log
 /infra/concourse/gpg-public.key
 /infra/concourse/gpg_private.key
 /extractor/src/main/resources/application.yml
+application.yml

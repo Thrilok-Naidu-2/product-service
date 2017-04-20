@@ -561,8 +561,8 @@ jobs:
             args:
               - git-repo-prepared/infra/helm/helm_deploy.sh
               - -i version/number
-              - -r product-service
-              - -c product-service
+              - -r product-service-webservice
+              - -c product-service-webservice
               - -v values_dev.yaml
               - -e dev
         timeout: 5m
@@ -759,8 +759,8 @@ jobs:
             args:
               - git-repo-prepared/infra/helm/helm_deploy.sh
               - -i version/number
-              - -r product-service
-              - -c product-service
+              - -r product-service-webservice
+              - -c product-service-webservice
               - -v values_dev.yaml
               - -e dev
         timeout: 5m

@@ -8,7 +8,7 @@ import org.springframework.test.context.junit4.SpringRunner;
 
 import javax.annotation.Resource;
 
-import static org.junit.Assert.assertNotEquals;
+import static org.junit.Assert.assertNotNull;
 import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
 
 /**
@@ -23,7 +23,7 @@ public class MongoConnectionTest {
 
 	@Test
 	public void testConnection() {
-		assertNotEquals("Checking that there is at least one document in the collection", 0, repo.findAll().size());
+		assertNotNull("Checking that there is at least one document in the collection", repo.findAll().size());
 		// final RegisteredService doc = repo.findByName("test-service");
 		// assertTrue("test service for testing purposes".equals(doc.getDescription()));
 	}
