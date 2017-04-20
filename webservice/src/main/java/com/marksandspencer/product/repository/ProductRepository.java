@@ -6,5 +6,7 @@ import org.springframework.stereotype.Repository;
 
 @Repository
 public interface ProductRepository extends MongoRepository<Product, String> {
-	public Product findByProductId(String productId);
+	Product findByProductId(String productId);
+
+	//String getProductId(String barcode, String Status);
 }

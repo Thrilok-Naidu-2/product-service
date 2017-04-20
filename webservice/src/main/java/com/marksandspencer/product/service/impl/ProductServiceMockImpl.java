@@ -42,6 +42,6 @@ public class ProductServiceMockImpl implements ProductService {
 
 	@Override
 	public String getProductId(String barcode, String status) {
-		return null;
+		return "Product-id-1234";
 	}
 }
