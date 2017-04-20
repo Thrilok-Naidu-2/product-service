@@ -5,6 +5,7 @@ import com.marksandspencer.extractor.kafka.Listener;
 import com.marksandspencer.extractor.repository.ProductRepository;
 import com.marksandspencer.helper.FileUtils;
 import org.junit.After;
+import org.junit.AfterClass;
 import org.junit.BeforeClass;
 import org.junit.ClassRule;
 import org.junit.Test;
@@ -52,7 +53,7 @@ public class KafkaIntegrationTest {
 
     private final Product product = (Product) FileUtils.convertXmlFileToObject(productFileName, Product.class);
 
-    private final String productId = product.getProductId();
+    private final String articleNo = product.getArticleNo();
 
     private final String productMessage = FileUtils.readFile(productFileName);
 
@@ -66,18 +67,23 @@ public class KafkaIntegrationTest {
         template = new KafkaTemplate<>(pf);
     }
 
+    @AfterClass
+    public static void tearDownAfterClass() throws Exception {
+        Thread.sleep(10000);
+    }
+
     @Test
     public void addKafkaMessageSuccess() throws Exception {
         putMessageOnKafka(topic, productMessage);
         listener.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
         assertThat(listener.getLatch().getCount()).isEqualTo(0);
-        assertThat(findByProductId(productId)).isNotNull();
+        assertThat(findByArticleNo(articleNo)).isNotNull();
     }
 
     @After
     public void tearDown() {
         listener.resetLatch();
-        repository.delete(findByProductId(productId));
+        repository.delete(findByArticleNo(articleNo));
     }
 
     private void putMessageOnKafka(final String topic, final String message) throws Exception {
@@ -88,7 +94,7 @@ public class KafkaIntegrationTest {
         template.send(topic, message);
     }
 
-    private Product findByProductId(final String locationId) {
-        return repository.findByProductId(productId);
+    private Product findByArticleNo(final String articleNo) {
+        return repository.findByArticleNo(articleNo);
     }
 }
