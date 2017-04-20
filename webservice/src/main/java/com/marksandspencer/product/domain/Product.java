@@ -48,9 +48,14 @@ import java.time.LocalDateTime;
 public class Product {
 
 	/**
-	 * Please note the attributes below are used here for examples.
-	 * They are not (necessarily) representative of actual product attributes.
+	 * Please note the attributes below are currently not comprehensive of
+	 * the entire product object.
 	 */
+	@JsonProperty
+	@XStreamAlias("ArticleNo")
+	@Id
+	private String articleNo;
+
 	@JsonProperty
 	@XStreamAlias("ParentArticleNo")
 	private String parentArticleNo;
@@ -62,12 +67,6 @@ public class Product {
 	@JsonProperty
 	@XStreamAlias("MerchandiseCat")
 	private String merchandiseCat;
-
-	@JsonProperty
-	@XStreamAlias("ArticleNo")
-
-	@Id
-	private String articleNo;
 
 	@JsonProperty
 	@XStreamAlias("ArticleCategory")
@@ -93,6 +92,14 @@ public class Product {
 	@XStreamAlias("ArticleDescription")
 	private ArticleDescription articleDescription;
 
+	public String getArticleNo() {
+		return articleNo;
+	}
+
+	public void setArticleNo(final String articleNo) {
+		this.articleNo = articleNo;
+	}
+
 	public String getParentArticleNo() {
 		return parentArticleNo;
 	}
@@ -115,14 +122,6 @@ public class Product {
 
 	public void setMerchandiseCat(final String merchandiseCat) {
 		this.merchandiseCat = merchandiseCat;
-	}
-
-	public String getArticleNo() {
-		return articleNo;
-	}
-
-	public void setArticleNo(final String articleNo) {
-		this.articleNo = articleNo;
 	}
 
 	public String getArticleCategory() {
