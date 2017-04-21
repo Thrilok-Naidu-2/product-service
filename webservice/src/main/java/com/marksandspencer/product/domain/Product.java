@@ -264,8 +264,8 @@ public class Product {
 
     @Override
     public String toString() {
-        return "Product{" +
-                "articleNo='" + articleNo + '\''
+        return "Product{"
+                + "articleNo='" + articleNo + '\''
                 + ", parentArticleNo='" + parentArticleNo + '\''
                 + ", articleType='" + articleType + '\''
                 + ", merchandiseCat='" + merchandiseCat + '\''
