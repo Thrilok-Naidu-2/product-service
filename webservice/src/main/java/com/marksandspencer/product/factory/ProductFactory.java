@@ -4,10 +4,13 @@ import com.marksandspencer.product.domain.Product;
 import com.marksandspencer.product.domain.ProductListing;
 import com.marksandspencer.product.domain.ProductForm;
 import org.apache.commons.lang3.StringUtils;
+import org.joda.time.format.DateTimeFormat;
 
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.UUID;
-
 
 public class ProductFactory {
 
@@ -21,14 +24,14 @@ public class ProductFactory {
 		final ArrayList<ProductListing> productList = new ArrayList<ProductListing>();
 
 		final ProductListing list_one = new ProductListing();
-		list_one.setProductId("1234");
-		list_one.setName("Black Dress");
-		list_one.setDescription("Lovely black dress");
+		list_one.setArticleNo("1234");
+		list_one.setArticleDescription("Lovely black dress");
+		list_one.setArticleType("Dress");
 
 		final ProductListing list_two = new ProductListing();
-		list_two.setProductId("78945");
-		list_two.setName("Blue Trousers");
-		list_two.setDescription("Suave blue trousers");
+		list_two.setArticleNo("78945");
+		list_two.setArticleDescription("Suave blue trousers");
+		list_two.setArticleType("Trousers");
 
 		productList.add(list_one);
 		productList.add(list_two);
@@ -41,21 +44,18 @@ public class ProductFactory {
 	 *
 	 * @return mocked product object
 	 */
+
 	public static Product getProduct() {
-
 		final Product product = new Product();
-		product.setProductId("1234");
-		product.setName("Black Dress");
-		product.setDescription("Lovely black dress");
-		product.setDepartment("Womenswear");
-		product.setBarcode("1234");
-		product.setDimensions("XXL");
-		product.setMerchandisingHierarchy("High End");
-		product.setOtherProducts("ladies Boots");
-		product.setProductHierarchy("High End");
-		product.setProductType("General");
-		product.setStatus("Active");
-
+		product.setArticleNo("1234");
+		product.setArticleDescription("Trousers");
+		product.setArticleCategory("Casual Wear");
+		product.setWeight("2 kg");
+		product.setParentArticleNo("1-2-1");
+		product.setMerchandiseCat("Womenswear");
+		product.setUoM("1234");
+		product.setCreationStatus("Active");
+		product.setArticleType("General");
 		return product;
 	}
 
@@ -63,21 +63,24 @@ public class ProductFactory {
 
 		final Product product = new Product();
 
-		if (StringUtils.isNotEmpty(productForm.getProductId())) {
-			product.setProductId(productForm.getProductId());
+		if (StringUtils.isNotEmpty(productForm.getArticleNo())) {
+			product.setArticleNo(productForm.getArticleNo());
 		} else {
-			product.setName(("ID : " + UUID.randomUUID()));
+			product.setArticleNo("ID : " + UUID.randomUUID());
 		}
-		product.setName(productForm.getName());
-		product.setDescription(productForm.getDescription());
-		product.setDepartment("Womenswear");
-		product.setBarcode("1234");
-		product.setDimensions("XXL");
-		product.setMerchandisingHierarchy("High End");
-		product.setOtherProducts("ladies Boots");
-		product.setProductHierarchy("In pants section");
-		product.setProductType("General");
-		product.setStatus("Active");
+		//ArticleDescription articleDescription = new ArticleDescription();
+		//articleDescription.setArticleDesc("Trousers");
+		product.setArticleDescription(productForm.getArticleDescription());
+		product.setArticleCategory("Casual Wear");
+		product.setWeight("2 kg");
+		product.setParentArticleNo("1-2-1");
+		product.setMerchandiseCat("Womenswear");
+		product.setUoM("1234");
+		product.setCreationStatus("Active");
+		product.setArticleType(productForm.getArticleType());
+		product.setCreatedOn(LocalDate.now());
+		product.setLastChange(LocalDate.now());
+		product.setCreatedTimestamp(LocalDateTime.now());
 
 		return product;
 	}

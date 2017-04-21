@@ -34,25 +34,25 @@ public class ProductController {
 	}
 
     /**
-     * Get Product based on productId
-     * @param productId is id of product
+     * Get Product based on articleNo
+     * @param articleNo is id of product
      * @return {@link Product}
      */
-	@RequestMapping(value = "/v1/{productId}", method = RequestMethod.GET)
-	public ResponseEntity<Product> getProductByProductId(@PathVariable final String productId) {
-		return new ResponseEntity<>(productService.getProductById(productId), HttpStatus.OK);
+	@RequestMapping(value = "/v1/{articleNo}", method = RequestMethod.GET)
+	public ResponseEntity<Product> getProductByArticleNo(@PathVariable final String articleNo) {
+		return new ResponseEntity<>(productService.getProductByArticleNo(articleNo), HttpStatus.OK);
 	}
 
     /**
-     * Get ProductId based on barcode or status
-     * @param barcode is a string identifer
-     * @param status is product active
+     * Get ProductId based on UoM (barcode) or creationStatus
+     * @param UoM is a product identifier
+     * @param creationStatus is product active
      * @return
      */
 	@RequestMapping(value = "/v1/details", method = RequestMethod.GET)
-	public ResponseEntity<String> getProductId(@RequestParam(value = "barcode", required = false ) final String barcode,
-                                               @RequestParam(value = "status", required = false ) final String status) {
-		return new ResponseEntity<>(productService.getProductId(barcode, status), HttpStatus.OK);
+	public ResponseEntity<String> getProductId(@RequestParam(value = "UoM", required = false ) final String UoM,
+                                               @RequestParam(value = "creationStatus", required = false ) final String creationStatus) {
+		return new ResponseEntity<>(productService.getArticleNoByUoM(UoM, creationStatus), HttpStatus.OK);
 	}
 
 	@ExceptionHandler(NoProductFoundException.class)

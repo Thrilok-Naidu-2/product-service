@@ -12,87 +12,95 @@ import javax.xml.bind.annotation.XmlType;
  */
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @JsonPropertyOrder({
-		"productId",
-		"name",
-		"description"
+		"articleNo",
+		"articleDescription",
+        "articleType"
 		})
 @XmlType(propOrder = {
-		"productId",
-		"name",
-		"description"
+		"articleNo",
+		"articleDescription",
+        "articleType"
 		})
 @JsonRootName(value = "listing")
 //@XmlRootElement(name = "listing")
 public class ProductListing {
 
 	@JsonProperty
-	private String productId;
+	private String articleNo;
 
 	@JsonProperty
-	private String name;
+	private String articleDescription;
 
-	@JsonProperty
-	private String description;
+    @JsonProperty
+    private String articleType;
 
 	public ProductListing() {
 	}
 
-	public ProductListing(final String productId, final String name, final String description) {
-		this.productId = productId;
-		this.name = name;
-		this.description = description;
-	}
+    public ProductListing(String articleNo, String articleDescription, String articleType) {
+        this.articleNo = articleNo;
+        this.articleDescription = articleDescription;
+        this.articleType = articleType;
+    }
 
-	public String getProductId() {
-		return productId;
-	}
+    public String getArticleNo() {
+        return articleNo;
+    }
 
-	public void setProductId(final String productId) {
-		this.productId = productId;
-	}
+    public void setArticleNo(String articleNo) {
+        this.articleNo = articleNo;
+    }
 
-	public String getName() {
-		return name;
-	}
+    public String getArticleDescription() {
+        return articleDescription;
+    }
 
-	public void setName(final String name) {
-		this.name = name;
-	}
+    public void setArticleDescription(String articleDescription) {
+        this.articleDescription = articleDescription;
+    }
 
-	public String getDescription() {
-		return description;
-	}
+    public String getArticleType() {
+        return articleType;
+    }
 
-	public void setDescription(final String description) {
-		this.description = description;
-	}
+    public void setArticleType(String articleType) {
+        this.articleType = articleType;
+    }
 
-	@Override
-	public boolean equals(final Object o) {
-		if (this == o) return true;
-		if (o == null || getClass() != o.getClass()) return false;
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) {
+            return true;
+        }
+        if (o == null || getClass() != o.getClass()) {
+            return false;
+        }
 
-		final ProductListing that = (ProductListing) o;
+        ProductListing that = (ProductListing) o;
 
-		if (!productId.equals(that.productId)) return false;
-		if (!name.equals(that.name)) return false;
-		return description.equals(that.description);
-	}
+        if (getArticleNo() != null ? !getArticleNo().equals(that.getArticleNo()) : that.getArticleNo() != null) {
+            return false;
+        }
+        if (getArticleDescription() != null ? !getArticleDescription().equals(that.getArticleDescription()) : that.getArticleDescription() != null) {
+            return false;
+        }
+        return getArticleType() != null ? getArticleType().equals(that.getArticleType()) : that.getArticleType() == null;
+    }
 
-	@Override
-	public int hashCode() {
-		int result = productId.hashCode();
-		result = 31 * result + name.hashCode();
-		result = 31 * result + description.hashCode();
-		return result;
-	}
+    @Override
+    public int hashCode() {
+        int result = getArticleNo() != null ? getArticleNo().hashCode() : 0;
+        result = 31 * result + (getArticleDescription() != null ? getArticleDescription().hashCode() : 0);
+        result = 31 * result + (getArticleType() != null ? getArticleType().hashCode() : 0);
+        return result;
+    }
 
-	@Override
-	public String toString() {
-		return "ProductListing{"
-				+ "productId='" + productId + '\''
-				+ ", name='" + name + '\''
-				+ ", description='" + description + '\''
-				+ '}';
-	}
+    @Override
+    public String toString() {
+        return "ProductListing{" +
+                "articleNo='" + articleNo + '\'' +
+                ", articleDescription='" + articleDescription + '\'' +
+                ", articleType='" + articleType + '\'' +
+                '}';
+    }
 }

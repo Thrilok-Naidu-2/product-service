@@ -2,14 +2,14 @@
   "products": {
     "listing": [
       {
-        "productId": "7845",
-        "name": "Blue Trousers",
-        "description": "Suave blue trousers"
+        "articleNo": "7845",
+        "articleDescription": "Blue Trousers",
+        "articleType": "Trousers"
       },
       {
-        "productId": "7845",
-        "name": "Blue Trousers",
-        "description": "Suave blue trousers"
+        "articleNo": "6845",
+        "articleDescription": "Red Trousers",
+        "articleType": "Pants"
       }
     ]
   }

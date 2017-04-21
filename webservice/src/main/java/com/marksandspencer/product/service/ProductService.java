@@ -9,15 +9,15 @@ public interface ProductService {
 
 	ArrayList<ProductListing> getProductsListings();
 
-	Product getProductById(final String productId);
+	Product getProductByArticleNo(final String articleNo);
 
 	Product addProduct(final Product product);
 
 	Product updateProduct(final Product product);
 
-	boolean existsByProductId(final String productId);
+	boolean existsByArticleNo(final String articleNo);
 
-	void deleteByProductId(final String productId);
+	void deleteByArticleNo(final String articleNo);
 
-	String getProductId(final String barcode, final String status);
+	String getArticleNoByUoM(final String UoM, final String creationStatus);
 }

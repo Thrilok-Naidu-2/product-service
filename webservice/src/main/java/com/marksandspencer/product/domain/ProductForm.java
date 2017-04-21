@@ -2,34 +2,33 @@ package com.marksandspencer.product.domain;
 
 public class ProductForm {
 
-    private String productId;
+    private String articleNo;
 
-    private String name;
+    private String articleDescription;
 
-    private String description;
+    private String articleType;
 
-    public String getProductId() {
-        return productId;
+    public String getArticleNo() {
+        return articleNo;
     }
 
-    public void setProductId(final String productId) {
-        this.productId = productId;
+    public void setArticleNo(String articleNo) {
+        this.articleNo = articleNo;
     }
 
-    public String getDescription() {
-        return description;
+    public String getArticleDescription() {
+        return articleDescription;
     }
 
-    public void setDescription(final String description) {
-        this.description = description;
+    public void setArticleDescription(String articleDescription) {
+        this.articleDescription = articleDescription;
     }
 
-    public String getName() {
-        return name;
+    public String getArticleType() {
+        return articleType;
     }
 
-    public void setName(final String name) {
-        this.name = name;
+    public void setArticleType(String articleType) {
+        this.articleType = articleType;
     }
-
 }

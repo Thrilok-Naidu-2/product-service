@@ -58,25 +58,25 @@ public class ProductWebControllerTest {
 		final ProductForm productForm = getProductForm();
 		final Product product = ProductFactory.createProduct(productForm);
         given(productServiceMock.addProduct(any())).willReturn(product);
-        mockMvc.perform(post("/save/").param("productId", productForm.getProductId())
-                .param("name", productForm.getName())
-                .param("type", productForm.getDescription()))
+        mockMvc.perform(post("/save/").param("articleNo", productForm.getArticleNo())
+                .param("articleType", productForm.getArticleType())
+                .param("articleDescription", productForm.getArticleDescription()))
                 .andExpect(status().is3xxRedirection());
         verify(productServiceMock, atLeastOnce()).addProduct(any());
     }
 
 	@Test
 	public void shouldDeleteProduct() throws Exception {
-		mockMvc.perform(post("/delete/{productId}", "8A9B001"))
+		mockMvc.perform(post("/delete/{articleNo}", "8A9B001"))
 				.andExpect(status().is3xxRedirection());
-		verify(productServiceMock, atLeastOnce()).deleteByProductId("8A9B001");
+		verify(productServiceMock, atLeastOnce()).deleteByArticleNo("8A9B001");
 	}
 
 	private ProductForm getProductForm() {
 		final ProductForm productForm = new ProductForm();
-		productForm.setProductId("8A9B001");
-		productForm.setName("Marble Arch");
-		productForm.setDescription("Store");
+		productForm.setArticleNo("8A9B001");
+		productForm.setArticleType("Shoes");
+		productForm.setArticleDescription("Sporting shoes");
 		return productForm;
 	}
 }
