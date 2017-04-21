@@ -68,7 +68,7 @@ public class ProductListing {
     }
 
     @Override
-    public boolean equals(Object o) {
+    public boolean equals(final Object o) {
         if (this == o) {
             return true;
         }
@@ -76,7 +76,7 @@ public class ProductListing {
             return false;
         }
 
-        ProductListing that = (ProductListing) o;
+        final ProductListing that = (ProductListing) o;
 
         if (getArticleNo() != null ? !getArticleNo().equals(that.getArticleNo()) : that.getArticleNo() != null) {
             return false;

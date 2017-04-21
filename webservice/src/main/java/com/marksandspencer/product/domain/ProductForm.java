@@ -12,7 +12,7 @@ public class ProductForm {
         return articleNo;
     }
 
-    public void setArticleNo(String articleNo) {
+    public void setArticleNo(final String articleNo) {
         this.articleNo = articleNo;
     }
 
@@ -20,7 +20,7 @@ public class ProductForm {
         return articleDescription;
     }
 
-    public void setArticleDescription(String articleDescription) {
+    public void setArticleDescription(final String articleDescription) {
         this.articleDescription = articleDescription;
     }
 
@@ -28,7 +28,7 @@ public class ProductForm {
         return articleType;
     }
 
-    public void setArticleType(String articleType) {
+    public void setArticleType(final String articleType) {
         this.articleType = articleType;
     }
 }
