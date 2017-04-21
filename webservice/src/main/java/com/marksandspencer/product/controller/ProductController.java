@@ -7,6 +7,7 @@ import com.marksandspencer.product.exception.NoProductFoundException;
 import com.marksandspencer.product.service.ProductService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -23,14 +24,35 @@ public class ProductController {
 		this.productService = productService;
 	}
 
+    /**
+     * Get Product Listing.
+     * @return {@link ProductList}
+     */
 	@RequestMapping(value = "/v1/listing", method = RequestMethod.GET)
 	public ResponseEntity<ProductList> getAllProducts() {
 		return new ResponseEntity<>(new ProductList(productService.getProductsListings()), HttpStatus.OK);
 	}
 
-	@RequestMapping(value = "/v1/{productId}", method = RequestMethod.GET)
-	public ResponseEntity<Product> getProductByProductId(@PathVariable final String productId) {
-		return new ResponseEntity<>(productService.getProductById(productId), HttpStatus.OK);
+    /**
+     * Get Product based on articleNo.
+     * @param articleNo is id of product.
+     * @return {@link Product}
+     */
+	@RequestMapping(value = "/v1/{articleNo}", method = RequestMethod.GET)
+	public ResponseEntity<Product> getProductByArticleNo(@PathVariable final String articleNo) {
+		return new ResponseEntity<>(productService.getProductByArticleNo(articleNo), HttpStatus.OK);
+	}
+
+    /**
+     * Get ProductId based on UoM (barcode) or creationStatus.
+     * @param UoM is a product identifier.
+     * @param creationStatus is product active.
+     * @return the Artilce No of the product.
+     */
+	@RequestMapping(value = "/v1/details", method = RequestMethod.GET)
+	public ResponseEntity<String> getProductId(@RequestParam(value = "UoM", required = false ) final String UoM,
+                                               @RequestParam(value = "creationStatus", required = false ) final String creationStatus) {
+		return new ResponseEntity<>(productService.getArticleNoByUoM(UoM, creationStatus), HttpStatus.OK);
 	}
 
 	@ExceptionHandler(NoProductFoundException.class)

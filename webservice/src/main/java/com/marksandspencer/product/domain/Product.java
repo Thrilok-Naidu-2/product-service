@@ -4,8 +4,6 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.thoughtworks.xstream.annotations.XStreamAlias;
-import org.apache.commons.lang3.builder.EqualsBuilder;
-import org.apache.commons.lang3.builder.HashCodeBuilder;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.mapping.Document;
 
@@ -19,28 +17,32 @@ import java.time.LocalDateTime;
  */
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @JsonPropertyOrder({
-		"parentArticleNo",
-		"articleType",
-		"merchandiseCat",
-		"articleNo",
-		"articleCategory",
-		"createdTimestamp",
-		"createdOn",
-		"lastChange",
-		"weight",
-		"articleDescription"
+        "articleNo",
+        "articleDescription",
+        "articleCategory",
+        "weight",
+        "parentArticleNo",
+        "merchandiseCat",
+        "UoM",
+        "creationStatus",
+        "articleType",
+        "createdTimestamp",
+        "createdOn",
+        "lastChange"
 		})
 @XmlType(propOrder = {
-		"parentArticleNo",
-		"articleType",
-		"merchandiseCat",
-		"articleNo",
-		"articleCategory",
-		"createdTimestamp",
-		"createdOn",
-		"lastChange",
-		"weight",
-		"articleDescription"
+        "articleNo",
+        "articleDescription",
+        "articleCategory",
+        "weight",
+        "parentArticleNo",
+        "merchandiseCat",
+        "uoM",
+        "creationStatus",
+        "articleType",
+        "createdTimestamp",
+        "createdOn",
+        "lastChange"
 		})
 @XmlRootElement(name = "Article")
 // This is the annotation for MongoDB
@@ -90,145 +92,191 @@ public class Product {
 
 	@JsonProperty
 	@XStreamAlias("ArticleDescription")
-	private ArticleDescription articleDescription;
+	private String articleDescription;
 
-	public String getArticleNo() {
-		return articleNo;
-	}
+    @JsonProperty
+    @XStreamAlias("UoM")
+	private String uoM;
 
-	public void setArticleNo(final String articleNo) {
-		this.articleNo = articleNo;
-	}
+    @JsonProperty
+    @XStreamAlias("CreationStatus")
+	private String creationStatus;
 
-	public String getParentArticleNo() {
-		return parentArticleNo;
-	}
+    public String getArticleNo() {
+        return articleNo;
+    }
 
-	public void setParentArticleNo(final String parentArticleNo) {
-		this.parentArticleNo = parentArticleNo;
-	}
+    public void setArticleNo(final String articleNo) {
+        this.articleNo = articleNo;
+    }
 
-	public String getArticleType() {
-		return articleType;
-	}
+    public String getParentArticleNo() {
+        return parentArticleNo;
+    }
 
-	public void setArticleType(final String articleType) {
-		this.articleType = articleType;
-	}
+    public void setParentArticleNo(final String parentArticleNo) {
+        this.parentArticleNo = parentArticleNo;
+    }
 
-	public String getMerchandiseCat() {
-		return merchandiseCat;
-	}
+    public String getArticleType() {
+        return articleType;
+    }
 
-	public void setMerchandiseCat(final String merchandiseCat) {
-		this.merchandiseCat = merchandiseCat;
-	}
+    public void setArticleType(final String articleType) {
+        this.articleType = articleType;
+    }
 
-	public String getArticleCategory() {
-		return articleCategory;
-	}
+    public String getMerchandiseCat() {
+        return merchandiseCat;
+    }
 
-	public void setArticleCategory(final String articleCategory) {
-		this.articleCategory = articleCategory;
-	}
+    public void setMerchandiseCat(final String merchandiseCat) {
+        this.merchandiseCat = merchandiseCat;
+    }
 
-	public LocalDateTime getCreatedTimestamp() {
-		return createdTimestamp;
-	}
+    public String getArticleCategory() {
+        return articleCategory;
+    }
 
-	public void setCreatedTimestamp(final LocalDateTime createdTimestamp) {
-		this.createdTimestamp = createdTimestamp;
-	}
+    public void setArticleCategory(final String articleCategory) {
+        this.articleCategory = articleCategory;
+    }
 
-	public LocalDate getCreatedOn() {
-		return createdOn;
-	}
+    public LocalDateTime getCreatedTimestamp() {
+        return createdTimestamp;
+    }
 
-	public void setCreatedOn(final LocalDate createdOn) {
-		this.createdOn = createdOn;
-	}
+    public void setCreatedTimestamp(final LocalDateTime createdTimestamp) {
+        this.createdTimestamp = createdTimestamp;
+    }
 
-	public LocalDate getLastChange() {
-		return lastChange;
-	}
+    public LocalDate getCreatedOn() {
+        return createdOn;
+    }
 
-	public void setLastChange(final LocalDate lastChange) {
-		this.lastChange = lastChange;
-	}
+    public void setCreatedOn(final LocalDate createdOn) {
+        this.createdOn = createdOn;
+    }
 
-	public String getWeight() {
-		return weight;
-	}
+    public LocalDate getLastChange() {
+        return lastChange;
+    }
 
-	public void setWeight(final String weight) {
-		this.weight = weight;
-	}
+    public void setLastChange(final LocalDate lastChange) {
+        this.lastChange = lastChange;
+    }
 
-	public ArticleDescription getArticleDescription() {
-		return articleDescription;
-	}
+    public String getWeight() {
+        return weight;
+    }
 
-	public void setArticleDescription(final ArticleDescription articleDescription) {
-		this.articleDescription = articleDescription;
-	}
+    public void setWeight(final String weight) {
+        this.weight = weight;
+    }
 
-	@Override
-	public String toString() {
-		return "Product{"
-				+ "parentArticleNo='" + parentArticleNo + '\''
-				+ "articleType='" + articleType + '\''
-				+ "merchandiseCat='" + merchandiseCat + '\''
-				+ "articleNo='" + articleNo + '\''
-				+ "articleCategory='" + articleCategory + '\''
-				+ "createdTimestamp='" + createdTimestamp + '\''
-				+ "createdOn='" + createdOn + '\''
-				+ "lastChange='" + lastChange + '\''
-				+ "weight='" + weight + '\''
-				+ "articleDescription='" + articleDescription + '\''
-				+ '}';
-	}
+    public String getArticleDescription() {
+        return articleDescription;
+    }
 
+    public void setArticleDescription(final String articleDescription) {
+        this.articleDescription = articleDescription;
+    }
 
-	@Override
-	public boolean equals(final Object o) {
-		if (this == o) {
-			return true;
-		}
+    public String getUoM() {
+        return uoM;
+    }
 
-		if (o == null || getClass() != o.getClass()) {
-			return false;
-		}
+    public void setUoM(final String uoM) {
+        this.uoM = uoM;
+    }
 
-		final Product product = (Product) o;
+    public String getCreationStatus() {
+        return creationStatus;
+    }
 
-		return new EqualsBuilder()
-				.append(parentArticleNo, product.parentArticleNo)
-				.append(articleType, product.articleType)
-				.append(merchandiseCat, product.merchandiseCat)
-				.append(articleNo, product.articleNo)
-				.append(articleCategory, product.articleCategory)
-				.append(createdTimestamp, product.createdTimestamp)
-				.append(createdOn, product.createdOn)
-				.append(lastChange, product.lastChange)
-				.append(weight, product.weight)
-				.append(articleDescription, product.articleDescription)
-				.isEquals();
-	}
+    public void setCreationStatus(final String creationStatus) {
+        this.creationStatus = creationStatus;
+    }
 
-	@Override
-	public int hashCode() {
-		return new HashCodeBuilder(17, 37)
-				.append(parentArticleNo)
-				.append(articleType)
-				.append(merchandiseCat)
-				.append(articleNo)
-				.append(articleCategory)
-				.append(createdTimestamp)
-				.append(createdOn)
-				.append(lastChange)
-				.append(weight)
-				.append(articleDescription)
-				.toHashCode();
-	}
+    @Override
+    public boolean equals(final Object o) {
+        if (this == o) {
+            return true;
+        }
+        if (o == null || getClass() != o.getClass()) {
+            return false;
+        }
 
+        final Product product = (Product) o;
+
+        if (getArticleNo() != null ? !getArticleNo().equals(product.getArticleNo()) : product.getArticleNo() != null) {
+            return false;
+        }
+        if (getParentArticleNo() != null ? !getParentArticleNo().equals(product.getParentArticleNo()) : product.getParentArticleNo() != null) {
+            return false;
+        }
+        if (getArticleType() != null ? !getArticleType().equals(product.getArticleType()) : product.getArticleType() != null) {
+            return false;
+        }
+        if (getMerchandiseCat() != null ? !getMerchandiseCat().equals(product.getMerchandiseCat()) : product.getMerchandiseCat() != null) {
+            return false;
+        }
+        if (getArticleCategory() != null ? !getArticleCategory().equals(product.getArticleCategory()) : product.getArticleCategory() != null) {
+            return false;
+        }
+        if (getCreatedTimestamp() != null ? !getCreatedTimestamp().equals(product.getCreatedTimestamp()) : product.getCreatedTimestamp() != null) {
+            return false;
+        }
+        if (getCreatedOn() != null ? !getCreatedOn().equals(product.getCreatedOn()) : product.getCreatedOn() != null) {
+            return false;
+        }
+        if (getLastChange() != null ? !getLastChange().equals(product.getLastChange()) : product.getLastChange() != null) {
+            return false;
+        }
+        if (getWeight() != null ? !getWeight().equals(product.getWeight()) : product.getWeight() != null) {
+            return false;
+        }
+        if (getArticleDescription() != null ? !getArticleDescription().equals(product.getArticleDescription()) : product.getArticleDescription() != null) {
+            return false;
+        }
+        if (getUoM() != null ? !getUoM().equals(product.getUoM()) : product.getUoM() != null) {
+            return false;
+        }
+        return getCreationStatus() != null ? getCreationStatus().equals(product.getCreationStatus()) : product.getCreationStatus() == null;
+    }
+
+    @Override
+    public int hashCode() {
+        int result = getArticleNo() != null ? getArticleNo().hashCode() : 0;
+        result = 31 * result + (getParentArticleNo() != null ? getParentArticleNo().hashCode() : 0);
+        result = 31 * result + (getArticleType() != null ? getArticleType().hashCode() : 0);
+        result = 31 * result + (getMerchandiseCat() != null ? getMerchandiseCat().hashCode() : 0);
+        result = 31 * result + (getArticleCategory() != null ? getArticleCategory().hashCode() : 0);
+        result = 31 * result + (getCreatedTimestamp() != null ? getCreatedTimestamp().hashCode() : 0);
+        result = 31 * result + (getCreatedOn() != null ? getCreatedOn().hashCode() : 0);
+        result = 31 * result + (getLastChange() != null ? getLastChange().hashCode() : 0);
+        result = 31 * result + (getWeight() != null ? getWeight().hashCode() : 0);
+        result = 31 * result + (getArticleDescription() != null ? getArticleDescription().hashCode() : 0);
+        result = 31 * result + (getUoM() != null ? getUoM().hashCode() : 0);
+        result = 31 * result + (getCreationStatus() != null ? getCreationStatus().hashCode() : 0);
+        return result;
+    }
+
+    @Override
+    public String toString() {
+        return "Product{"
+                + "articleNo='" + articleNo + '\''
+                + ", parentArticleNo='" + parentArticleNo + '\''
+                + ", articleType='" + articleType + '\''
+                + ", merchandiseCat='" + merchandiseCat + '\''
+                + ", articleCategory='" + articleCategory + '\''
+                + ", createdTimestamp=" + createdTimestamp
+                + ", createdOn=" + createdOn
+                + ", lastChange=" + lastChange
+                + ", weight='" + weight + '\''
+                + ", articleDescription='" + articleDescription + '\''
+                + ", UoM='" + uoM + '\''
+                + ", creationStatus='" + creationStatus + '\''
+                + '}';
+    }
 }

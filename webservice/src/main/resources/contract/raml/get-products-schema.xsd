@@ -7,9 +7,9 @@
                 <xs:element name="listing" maxOccurs="unbounded">
                     <xs:complexType>
                         <xs:sequence>
-                            <xs:element name="productId" type="xs:string" minOccurs="1"/>
-                            <xs:element name="name" type="xs:string" minOccurs="1"/>
-                            <xs:element name="description" type="xs:string" minOccurs="1"/>
+                            <xs:element name="articleNo" type="xs:string" minOccurs="1"/>
+                            <xs:element name="articleDescription" type="xs:string" minOccurs="1"/>
+                            <xs:element name="articleType" type="xs:string" minOccurs="1"/>
                         </xs:sequence>
                     </xs:complexType>
                 </xs:element>
