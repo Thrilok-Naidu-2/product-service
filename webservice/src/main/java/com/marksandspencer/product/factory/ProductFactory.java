@@ -4,11 +4,9 @@ import com.marksandspencer.product.domain.Product;
 import com.marksandspencer.product.domain.ProductListing;
 import com.marksandspencer.product.domain.ProductForm;
 import org.apache.commons.lang3.StringUtils;
-import org.joda.time.format.DateTimeFormat;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
-import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.UUID;
 

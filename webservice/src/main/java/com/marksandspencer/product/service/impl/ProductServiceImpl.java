@@ -1,6 +1,5 @@
 package com.marksandspencer.product.service.impl;
 
-
 import com.marksandspencer.product.domain.Product;
 import com.marksandspencer.product.domain.ProductListing;
 import com.marksandspencer.product.exception.NoProductFoundException;
@@ -65,7 +64,7 @@ public class ProductServiceImpl implements ProductService {
 	}
 
 	@Override
-	public String getArticleNoByUoM(String UoM, String creationStatus) {
+	public String getArticleNoByUoM(final String UoM, final String creationStatus) {
 		return "Product-id-1234";
 	}
 

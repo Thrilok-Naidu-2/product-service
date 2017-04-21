@@ -41,7 +41,7 @@ public class ProductServiceMockImpl implements ProductService {
 	}
 
 	@Override
-	public String getArticleNoByUoM(String UoM, String creationStatus) {
+	public String getArticleNoByUoM(final String UoM, final String creationStatus) {
 		return "Product-id-1234";
 	}
 }

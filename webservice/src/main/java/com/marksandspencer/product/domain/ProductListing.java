@@ -37,7 +37,7 @@ public class ProductListing {
 	public ProductListing() {
 	}
 
-    public ProductListing(String articleNo, String articleDescription, String articleType) {
+    public ProductListing(final String articleNo, final String articleDescription, final String articleType) {
         this.articleNo = articleNo;
         this.articleDescription = articleDescription;
         this.articleType = articleType;
@@ -47,7 +47,7 @@ public class ProductListing {
         return articleNo;
     }
 
-    public void setArticleNo(String articleNo) {
+    public void setArticleNo(final String articleNo) {
         this.articleNo = articleNo;
     }
 
@@ -55,7 +55,7 @@ public class ProductListing {
         return articleDescription;
     }
 
-    public void setArticleDescription(String articleDescription) {
+    public void setArticleDescription(final String articleDescription) {
         this.articleDescription = articleDescription;
     }
 
@@ -63,7 +63,7 @@ public class ProductListing {
         return articleType;
     }
 
-    public void setArticleType(String articleType) {
+    public void setArticleType(final String articleType) {
         this.articleType = articleType;
     }
 
@@ -97,10 +97,10 @@ public class ProductListing {
 
     @Override
     public String toString() {
-        return "ProductListing{" +
-                "articleNo='" + articleNo + '\'' +
-                ", articleDescription='" + articleDescription + '\'' +
-                ", articleType='" + articleType + '\'' +
-                '}';
+        return "ProductListing{"
+                + "articleNo='" + articleNo + '\''
+                + ", articleDescription='" + articleDescription + '\''
+                + ", articleType='" + articleType + '\''
+                + '}';
     }
 }

@@ -7,7 +7,7 @@ import com.marksandspencer.product.exception.NoProductFoundException;
 import com.marksandspencer.product.service.ProductService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.*;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -25,7 +25,7 @@ public class ProductController {
 	}
 
     /**
-     * Get Product Listing
+     * Get Product Listing.
      * @return {@link ProductList}
      */
 	@RequestMapping(value = "/v1/listing", method = RequestMethod.GET)
@@ -34,8 +34,8 @@ public class ProductController {
 	}
 
     /**
-     * Get Product based on articleNo
-     * @param articleNo is id of product
+     * Get Product based on articleNo.
+     * @param articleNo is id of product.
      * @return {@link Product}
      */
 	@RequestMapping(value = "/v1/{articleNo}", method = RequestMethod.GET)
@@ -44,10 +44,10 @@ public class ProductController {
 	}
 
     /**
-     * Get ProductId based on UoM (barcode) or creationStatus
-     * @param UoM is a product identifier
-     * @param creationStatus is product active
-     * @return
+     * Get ProductId based on UoM (barcode) or creationStatus.
+     * @param UoM is a product identifier.
+     * @param creationStatus is product active.
+     * @return the Artilce No of the product.
      */
 	@RequestMapping(value = "/v1/details", method = RequestMethod.GET)
 	public ResponseEntity<String> getProductId(@RequestParam(value = "UoM", required = false ) final String UoM,
