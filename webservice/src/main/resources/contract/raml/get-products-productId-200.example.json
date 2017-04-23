@@ -1,13 +1,14 @@
 {
-  "productId": "7845",
-  "name": "Blue Trousers",
-  "description": "Suave blue trousers",
-  "department": "Menswear",
-  "productType" : "General",
-  "dimensions" : "small",
-  "productHierarchy" : "In pants section",
-  "barcode" : "12346",
-  "merchandisingHierarchy" : "High End",
-  "status" : "Active",
-  "otherProducts" : "ladies Boots"
+  "articleNo": "7845",
+  "articleDescription": "Suave blue trousers",
+  "UoM": "123-123",
+  "creationStatus" : "05",
+  "parentArticleNo" : "12309",
+  "articleType" : "Trousers",
+  "merchandiseCat" : "Pants",
+  "articleCategory" : "Womenswear",
+  "createdTimestamp" : "21-04-2017",
+  "createdOn" : "21-04-2017",
+  "lastChange" : "21-04-2017",
+  "weight" : "1kg"
 }

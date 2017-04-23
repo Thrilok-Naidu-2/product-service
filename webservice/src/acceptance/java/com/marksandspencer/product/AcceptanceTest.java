@@ -32,10 +32,6 @@ import static org.springframework.boot.test.context.SpringBootTest.WebEnvironmen
 @TestPropertySource(properties = {"security.basic.enabled = false"})
 public class AcceptanceTest {
 
-	private static final String PUT_PRODUCTS_PRODUCTID_200_EXAMPLE_JSON = "put-products-productId-200.example.json";
-
-	private static final String POST_PRODUCTS_PRODUCTID_200_EXAMPLE_JSON = "post-products-productId-200.example.json";
-
 	@LocalServerPort
 	private int port;
 
@@ -46,23 +42,17 @@ public class AcceptanceTest {
 	@MockBean(name = "productService")
 	private ProductService mockProductService;
 
-	private final String mockProductId = "1234";
-
-	private final String mockedProductIdForPut = "11111";
-
-	private final String mockedProductIdForPost = "222222";
-
-	private final String mockedProductIdForDelete = "333333";
+	private final String articleNo = "1234";
 
 	private final RestAssuredConfig relaxedValidationConfig = RestAssured.config().sslConfig(new SSLConfig().relaxedHTTPSValidation());
 
 	@Test
 	public void shouldGetProduct() {
-		final String path = baseUrl + port + productServiceUri + mockProductId;
-		when(mockProductService.getProductById(mockProductId)).thenReturn(ProductFactory.getProduct());
+		final String path = baseUrl + port + productServiceUri + articleNo;
+		when(mockProductService.getProductByArticleNo(articleNo)).thenReturn(ProductFactory.getProduct());
 
 		given().config(relaxedValidationConfig).contentType(ContentType.JSON)
-				.get(path).then().statusCode(HttpStatus.SC_OK).body("productId", equalTo(mockProductId));
-		verify(mockProductService, times(1)).getProductById(any());
+				.get(path).then().statusCode(HttpStatus.SC_OK).body("articleNo", equalTo(articleNo));
+		verify(mockProductService, times(1)).getProductByArticleNo(any());
 	}
 }

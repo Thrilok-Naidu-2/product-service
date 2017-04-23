@@ -1,6 +1,5 @@
 package com.marksandspencer.product.service.impl;
 
-
 import com.marksandspencer.product.domain.Product;
 import com.marksandspencer.product.domain.ProductListing;
 import com.marksandspencer.product.exception.NoProductFoundException;
@@ -25,18 +24,18 @@ public class ProductServiceImpl implements ProductService {
 	@Override
 	public ArrayList<ProductListing> getProductsListings() {
 		return productRepository.findAll().stream()
-				.map(r -> new ProductListing(r.getProductId(), r.getName(), r.getDescription()))
+				.map(r -> new ProductListing(r.getArticleNo(), r.getArticleDescription(), r.getArticleType()))
 				.collect(Collectors.toCollection(ArrayList::new));
 	}
 
 	@Override
-	public Product getProductById(final String productId) {
-		return productRepository.findByProductId(productId);
+	public Product getProductByArticleNo(final String articleNo) {
+		return productRepository.findByArticleNo(articleNo);
 	}
 
 	@Override
 	public Product addProduct(final Product product) {
-		if (this.existsByProductId(product.getProductId())) {
+		if (this.existsByArticleNo(product.getArticleNo())) {
 			throw new ProductAlreadyExistsException("The given product already exists");
 		}
 		save(product);
@@ -45,23 +44,28 @@ public class ProductServiceImpl implements ProductService {
 
 	@Override
 	public Product updateProduct(final Product product) {
-		if (this.existsByProductId(product.getProductId())) {
-			product.setProductId(this.getProductById(product.getProductId()).getProductId());
+		if (this.existsByArticleNo(product.getArticleNo())) {
+			product.setArticleNo(this.getProductByArticleNo(product.getArticleNo()).getArticleNo());
 			save(product);
 		} else {
-			throw new NoProductFoundException("Unable to find the given Product:" + product.getProductId());
+			throw new NoProductFoundException("Unable to find the given Product:" + product.getArticleNo());
 		}
 		return product;
 	}
 
 	@Override
-	public boolean existsByProductId(final String productId) {
-		return productRepository.findByProductId(productId) != null && StringUtils.isNotEmpty(productRepository.findByProductId(productId).getProductId());
+	public boolean existsByArticleNo(final String articleNo) {
+		return productRepository.findByArticleNo(articleNo) != null && StringUtils.isNotEmpty(productRepository.findByArticleNo(articleNo).getArticleNo());
 	}
 
 	@Override
-	public void deleteByProductId(final String productId) {
-		productRepository.delete(productRepository.findByProductId(productId).getProductId());
+	public void deleteByArticleNo(final String articleNo) {
+		productRepository.delete(productRepository.findByArticleNo(articleNo).getArticleNo());
+	}
+
+	@Override
+	public String getArticleNoByUoM(final String UoM, final String creationStatus) {
+		return "Product-id-1234";
 	}
 
 	private void save(final Product Product) {

@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <products>
 	<listing>
-		<productId>1234</productId>
-		<name>Black Dress</name>
+		<articleNo>1234</articleNo>
+		<articleDescription>Black Dress</articleDescription>
 		<description>Lovely black dress</description>
 	</listing>
 	<listing>
-		<productId>7845</productId>
-		<name>Blue Trousers</name>
-		<description>Suave blue trousers</description>
+		<articleNo>7845</articleNo>
+		<articleDescription>Blue Trousers</articleDescription>
+		<articleType>Suave blue trousers</articleType>
 	</listing>
 </products>

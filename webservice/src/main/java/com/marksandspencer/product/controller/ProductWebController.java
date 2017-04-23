@@ -33,9 +33,9 @@ public class ProductWebController {
 		return "redirect:/";
 	}
 
-	@RequestMapping(value = "/delete/{productId}", method = RequestMethod.POST)
-	public String deleteProduct(@PathVariable final String productId) {
-		productService.deleteByProductId(productId);
+	@RequestMapping(value = "/delete/{articleNo}", method = RequestMethod.POST)
+	public String deleteProduct(@PathVariable final String articleNo) {
+		productService.deleteByArticleNo(articleNo);
 		return "redirect:/";
 	}
 }
