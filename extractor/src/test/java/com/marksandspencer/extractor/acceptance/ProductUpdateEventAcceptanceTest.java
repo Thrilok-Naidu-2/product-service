@@ -87,7 +87,7 @@ public class ProductUpdateEventAcceptanceTest {
 
         putMessageOnKafka(topic, messageForProdUpdate);
         listener.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
-        Thread.sleep(3000);
+        Thread.sleep(300);
 
         verify(eventHubService).sendEvent(anyString());
     }
@@ -98,7 +98,7 @@ public class ProductUpdateEventAcceptanceTest {
         when(productRepository.findByArticleNo(product.getArticleNo())).thenReturn(product);
         putMessageOnKafka(topic, productMessage);
         listener.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
-        Thread.sleep(2000);
+        Thread.sleep(200);
 
         verify(eventHubService, never()).sendEvent(anyString());
     }

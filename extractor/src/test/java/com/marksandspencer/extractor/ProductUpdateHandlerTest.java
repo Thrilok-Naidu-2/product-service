@@ -28,7 +28,7 @@ public class ProductUpdateHandlerTest {
     private static final String UPDATE_EVENT_MESSAGE = "changed attributes";
 
     @Test
-    public void testHandlerIfProductIsUpdated() throws Exception{
+    public void testHandlerIfProductIsUpdatedInDb() throws Exception{
         ProductRepository productRepository = mock(ProductRepository.class);
         EventHubService eventHubService = mock(EventHubService.class);
         ProductUpdateHandler productUpdateHandler = new ProductUpdateHandler();
@@ -63,7 +63,7 @@ public class ProductUpdateHandlerTest {
     }
 
     @Test
-    public void testHandlerIfNoEventIsEmittedWhenNoValuesAreChanged() throws Exception{
+    public void testHandlerIfNoEventIsEmittedWhenValuesAreNotChanged() throws Exception{
         ProductRepository productRepository = mock(ProductRepository.class);
         EventHubService eventHubService = mock(EventHubService.class);
         ProductUpdateHandler productUpdateHandler = new ProductUpdateHandler();
@@ -80,7 +80,7 @@ public class ProductUpdateHandlerTest {
     }
 
     @Test
-    public void testHandlerIfEventObjectHasMandatoryAttributesWhenTheProductIsChanged() throws Exception{
+    public void testHandlerIfEventHasMandatoryAttributesWhenTheProductIsChanged() throws Exception{
         ProductRepository productRepository = mock(ProductRepository.class);
         EventHubService eventHubService = mock(EventHubService.class);
         ProductUpdateHandler productUpdateHandler = new ProductUpdateHandler();
@@ -103,7 +103,7 @@ public class ProductUpdateHandlerTest {
     }
 
     @Test
-    public void testHandlerIfEventObjectHasValidAttributesWhenTheProductIsChanged() throws Exception{
+    public void testHandlerIfEventAttributesAreValidWhenTheProductIsChanged() throws Exception{
         ProductRepository productRepository = mock(ProductRepository.class);
         EventHubService eventHubService = mock(EventHubService.class);
         ProductUpdateHandler productUpdateHandler = new ProductUpdateHandler();
@@ -122,7 +122,7 @@ public class ProductUpdateHandlerTest {
     }
 
     @Test
-    public void testHandlerIfChangedAttributesAreValidWhenTheProductIsChanged() throws Exception{
+    public void testHandlerIfEventMetaDataHasValidChangeAttributesWhenTheProductIsChanged() throws Exception{
         ProductRepository productRepository = mock(ProductRepository.class);
         EventHubService eventHubService = mock(EventHubService.class);
         ProductUpdateHandler productUpdateHandler = new ProductUpdateHandler();

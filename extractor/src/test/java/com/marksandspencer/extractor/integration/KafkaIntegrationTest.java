@@ -1,7 +1,6 @@
 package com.marksandspencer.extractor.integration;
 
 import com.marksandspencer.extractor.domain.Product;
-import com.marksandspencer.extractor.handler.ProductUpdateHandler;
 import com.marksandspencer.extractor.kafka.Listener;
 import com.marksandspencer.extractor.repository.ProductRepository;
 import com.marksandspencer.helper.FileUtils;
@@ -39,8 +38,6 @@ public class KafkaIntegrationTest {
     @Autowired
     private Listener listener;
 
-    @Autowired
-    ProductUpdateHandler productUpdateHandler;
 
     private static KafkaTemplate<Product, String> template;
 
