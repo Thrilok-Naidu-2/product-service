@@ -1,6 +1,7 @@
-package com.marksandspencer.extractor;
+package com.marksandspencer.extractor.integration;
 
 import com.marksandspencer.extractor.domain.Product;
+import com.marksandspencer.extractor.handler.ProductUpdateHandler;
 import com.marksandspencer.extractor.kafka.Listener;
 import com.marksandspencer.extractor.repository.ProductRepository;
 import com.marksandspencer.helper.FileUtils;
@@ -38,6 +39,9 @@ public class KafkaIntegrationTest {
     @Autowired
     private Listener listener;
 
+    @Autowired
+    ProductUpdateHandler productUpdateHandler;
+
     private static KafkaTemplate<Product, String> template;
 
     @ClassRule
@@ -50,6 +54,8 @@ public class KafkaIntegrationTest {
     private int kafkaTimeout;
 
     private final String productFileName = "sample-product.xml";
+
+    private final String updatedProductFileName = "sample-product-updated.xml";
 
     private final Product product = (Product) FileUtils.convertXmlFileToObject(productFileName, Product.class);
 
@@ -76,8 +82,23 @@ public class KafkaIntegrationTest {
     public void addKafkaMessageSuccess() throws Exception {
         putMessageOnKafka(topic, productMessage);
         listener.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
-        assertThat(listener.getLatch().getCount()).isEqualTo(0);
         assertThat(findByArticleNo(articleNo)).isNotNull();
+    }
+
+    @Test
+    public void updateKafkaMessageSuccess() throws Exception {
+        putMessageOnKafka(topic, productMessage );
+        listener.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
+        Thread.sleep(100);
+        Product updatedProduct = (Product) FileUtils.convertXmlFileToObject(updatedProductFileName, Product.class);
+        String messageForProdUpdate = FileUtils.readFile(updatedProductFileName);
+
+        putMessageOnKafka(topic, messageForProdUpdate );
+        listener.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
+        Thread.sleep(100);
+        Product productFromDb = findByArticleNo(articleNo);
+        assertThat(productFromDb).isNotNull();
+        assertThat(productFromDb.getArticleType()).isEqualTo(updatedProduct.getArticleType());
     }
 
     @After

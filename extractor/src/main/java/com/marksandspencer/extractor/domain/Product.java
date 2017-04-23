@@ -6,6 +6,7 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.thoughtworks.xstream.annotations.XStreamAlias;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
+import org.javers.core.metamodel.annotation.DiffIgnore;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.mapping.Document;
 
@@ -74,14 +75,17 @@ public class Product {
 
 	@JsonProperty
 	@XStreamAlias("CreatedTimestamp")
+	@DiffIgnore
 	private LocalDateTime createdTimestamp;
 
 	@JsonProperty
 	@XStreamAlias("CreatedOn")
+	@DiffIgnore
 	private LocalDate createdOn;
 
 	@JsonProperty
 	@XStreamAlias("LastChange")
+	@DiffIgnore
 	private LocalDate lastChange;
 
 	@JsonProperty
@@ -90,6 +94,7 @@ public class Product {
 
 	@JsonProperty
 	@XStreamAlias("ArticleDescription")
+	@DiffIgnore
 	private ArticleDescription articleDescription;
 
 	public String getArticleNo() {
