@@ -4,7 +4,6 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 import com.fasterxml.jackson.databind.node.POJONode;
 
-import com.marksandspencer.extractor.configuration.ProductConfig;
 import com.marksandspencer.extractor.domain.Product;
 import com.marksandspencer.extractor.domain.event.EventMetaData;
 import com.marksandspencer.extractor.domain.event.ProductUpdateEvent;
@@ -42,8 +41,7 @@ public class ProductUpdateHandler {
     @Autowired
     private EventHubService eventHubService;
 
-    @Autowired
-    private ProductConfig productConfig;
+
 
 
     @Value("${kafka.handler.baseProductUrl}")
