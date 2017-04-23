@@ -8,8 +8,7 @@ import org.apache.kafka.clients.consumer.ConsumerRecord;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.kafka.annotation.KafkaListener;
 
-import java.io.BufferedReader;
-import java.io.FileReader;
+
 import java.util.concurrent.CountDownLatch;
 
 /**
@@ -44,27 +43,6 @@ public class Listener {
         latch.countDown();
     }
 
-    public Product buildLocaiton() {
-        Product location = null ;
-        try {
-
-            final FileReader fileReader = new FileReader("/Users/c2072347/Reka/example1.xml");
-            final BufferedReader br = new BufferedReader(fileReader);
-            String currentLine;
-            final StringBuilder builder = new StringBuilder();
-            while ((currentLine = br.readLine()) != null) {
-                builder.append(currentLine);
-            }
-
-            final String fileContent = builder.toString();
-            location = (Product) FileUtils.convertXmlToObject(fileContent, Product.class);
-
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
-        return location;
-    }
-
     public ProductRepository getRepository() {
         return repository;
     }
@@ -80,4 +58,5 @@ public class Listener {
     public void setProductUpdateHandler(final ProductUpdateHandler productUpdateHandler) {
         this.productUpdateHandler = productUpdateHandler;
     }
+
 }
