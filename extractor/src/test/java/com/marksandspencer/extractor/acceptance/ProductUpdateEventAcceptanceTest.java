@@ -32,16 +32,13 @@ import static org.springframework.boot.test.context.SpringBootTest.WebEnvironmen
 @SpringBootTest(webEnvironment = RANDOM_PORT)
 public class ProductUpdateEventAcceptanceTest {
 
-
-
     @Autowired
     private Listener listener;
-
 
     @MockBean(name = "eventHubService")
     EventHubService eventHubService;
 
-    @MockBean(name="productRepository")
+    @MockBean(name = "productRepository")
     ProductRepository productRepository;
 
     private static KafkaTemplate<Product, String> template;
@@ -54,10 +51,6 @@ public class ProductUpdateEventAcceptanceTest {
 
     @Value("${kafka.timeout}")
     private int kafkaTimeout;
-
-
-
-
 
     private final String productFileName = "sample-product.xml";
 
@@ -88,7 +81,6 @@ public class ProductUpdateEventAcceptanceTest {
         putMessageOnKafka(topic, messageForProdUpdate);
         listener.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
         Thread.sleep(300);
-
         verify(eventHubService).sendEvent(anyString());
     }
 
@@ -99,15 +91,11 @@ public class ProductUpdateEventAcceptanceTest {
         putMessageOnKafka(topic, productMessage);
         listener.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
         Thread.sleep(200);
-
         verify(eventHubService, never()).sendEvent(anyString());
     }
 
 
-
-
-
-  private void putMessageOnKafka(final String topic, final String message) throws Exception {
+    private void putMessageOnKafka(final String topic, final String message) throws Exception {
         if (!slept) {
             Thread.sleep(2000);
             slept = true;

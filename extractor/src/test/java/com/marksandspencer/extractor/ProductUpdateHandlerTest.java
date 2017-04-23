@@ -37,7 +37,7 @@ public class ProductUpdateHandlerTest {
 
         Product existingProduct = ProductFactory.getProduct_001();
         Product newProduct = ProductFactory.getProduct_001_Changed();
-        ReflectionTestUtils.setField(productUpdateHandler ,"baseUrl" , "devk8");
+        ReflectionTestUtils.setField(productUpdateHandler ,"baseUrl" , "location-service.devk8s.mnsdigital.io");
         productUpdateHandler.processMessage(newProduct, existingProduct);
 
         verify(productRepository , times(1)).save(newProduct);
@@ -55,7 +55,7 @@ public class ProductUpdateHandlerTest {
 
         Product existingProduct = ProductFactory.getProduct_001();
         Product newProduct = ProductFactory.getProduct_001_Changed();
-        ReflectionTestUtils.setField(productUpdateHandler ,"baseUrl" , "devk8");
+        ReflectionTestUtils.setField(productUpdateHandler ,"baseUrl" , "location-service.devk8s.mnsdigital.io");
         productUpdateHandler.processMessage(newProduct, existingProduct);
 
         verify(eventHubService , times(1)).sendEvent(anyString());
@@ -72,7 +72,7 @@ public class ProductUpdateHandlerTest {
 
         Product existingProduct = ProductFactory.getProduct_001();
         Product newProduct = ProductFactory.getProduct_001_Changed();
-        ReflectionTestUtils.setField(productUpdateHandler ,"baseUrl" , "devk8");
+        ReflectionTestUtils.setField(productUpdateHandler ,"baseUrl" , "location-service.devk8s.mnsdigital.io");
         productUpdateHandler.processMessage(existingProduct, existingProduct);
 
         verify(eventHubService , never()).sendEvent(anyString());
@@ -89,7 +89,7 @@ public class ProductUpdateHandlerTest {
 
         Product existingProduct = ProductFactory.getProduct_001();
         Product newProduct = ProductFactory.getProduct_001_Changed();
-        ReflectionTestUtils.setField(productUpdateHandler ,"baseUrl" , "devk8");
+        ReflectionTestUtils.setField(productUpdateHandler ,"baseUrl" , "location-service.devk8s.mnsdigital.io");
         ProductUpdateEvent event = productUpdateHandler.buildUpdateEvent(existingProduct, newProduct);
         assertNotNull(event.getEventHash());
         assertNotNull(event.getEventMetaData());
@@ -112,7 +112,7 @@ public class ProductUpdateHandlerTest {
 
         Product existingProduct = ProductFactory.getProduct_001();
         Product newProduct = ProductFactory.getProduct_001_Changed();
-        ReflectionTestUtils.setField(productUpdateHandler ,"baseUrl" , "devk8");
+        ReflectionTestUtils.setField(productUpdateHandler ,"baseUrl" , "location-service.devk8s.mnsdigital.io");
         ProductUpdateEvent event = productUpdateHandler.buildUpdateEvent(existingProduct, newProduct);
 
         assertEquals("Event Type should be "+UPDATE_EVENT_TYPE, UPDATE_EVENT_TYPE , event.getEventType());
@@ -131,7 +131,7 @@ public class ProductUpdateHandlerTest {
 
         Product existingProduct = ProductFactory.getProduct_001();
         Product newProduct = ProductFactory.getProduct_001_Changed();
-        ReflectionTestUtils.setField(productUpdateHandler ,"baseUrl" , "devk8");
+        ReflectionTestUtils.setField(productUpdateHandler ,"baseUrl" , "location-service.devk8s.mnsdigital.io");
         ProductUpdateEvent event = productUpdateHandler.buildUpdateEvent(existingProduct, newProduct);
 
         assertTrue("Changed Attributes in eventmetadata should not be empty",event.getEventMetaData().getChangedAttributes().size() > 0);
