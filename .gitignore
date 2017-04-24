@@ -35,3 +35,4 @@ npm-debug.log
 /infra/concourse/gpg_private.key
 /extractor/src/main/resources/application.yml
 application.yml
+/extractor/gradle.properties

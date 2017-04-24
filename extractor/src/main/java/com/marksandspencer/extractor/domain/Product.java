@@ -4,6 +4,7 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.thoughtworks.xstream.annotations.XStreamAlias;
+import org.javers.core.metamodel.annotation.DiffIgnore;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.mapping.Document;
 
@@ -13,7 +14,8 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
-@JsonPropertyOrder({
+@JsonPropertyOrder(
+        {
         "articleNo",
         "articleDescription",
         "articleCategory",
@@ -26,8 +28,9 @@ import java.time.LocalDateTime;
         "createdTimestamp",
         "createdOn",
         "lastChange"
-})
-@XmlType(propOrder = {
+        })
+@XmlType(propOrder =
+        {
         "articleNo",
         "articleDescription",
         "articleCategory",
@@ -40,7 +43,7 @@ import java.time.LocalDateTime;
         "createdTimestamp",
         "createdOn",
         "lastChange"
-})
+        })
 @XmlRootElement(name = "Article")
 // This is the annotation for MongoDB
 @Document(collection = "Product")
@@ -71,21 +74,24 @@ public class Product {
     @XStreamAlias("ArticleCategory")
     private String articleCategory;
 
-    @JsonProperty
-    @XStreamAlias("CreatedTimestamp")
-    private LocalDateTime createdTimestamp;
+	@JsonProperty
+	@XStreamAlias("CreatedTimestamp")
+	@DiffIgnore
+	private LocalDateTime createdTimestamp;
 
-    @JsonProperty
-    @XStreamAlias("CreatedOn")
-    private LocalDate createdOn;
+	@JsonProperty
+	@XStreamAlias("CreatedOn")
+	@DiffIgnore
+	private LocalDate createdOn;
 
-    @JsonProperty
-    @XStreamAlias("LastChange")
-    private LocalDate lastChange;
+	@JsonProperty
+	@XStreamAlias("LastChange")
+	@DiffIgnore
+	private LocalDate lastChange;
 
-    @JsonProperty
-    @XStreamAlias("Weight")
-    private String weight;
+	@JsonProperty
+	@XStreamAlias("Weight")
+	private String weight;
 
     @JsonProperty
     @XStreamAlias("ArticleDescription")
@@ -183,7 +189,7 @@ public class Product {
         return uoM;
     }
 
-    public void setUoM(String uoM) {
+    public void setUoM(final String uoM) {
         this.uoM = uoM;
     }
 
@@ -191,12 +197,12 @@ public class Product {
         return creationStatus;
     }
 
-    public void setCreationStatus(String creationStatus) {
+    public void setCreationStatus(final String creationStatus) {
         this.creationStatus = creationStatus;
     }
 
     @Override
-    public boolean equals(Object o) {
+    public boolean equals(final Object o) {
         if (this == o) {
             return true;
         }
@@ -204,7 +210,7 @@ public class Product {
             return false;
         }
 
-        Product product = (Product) o;
+		final Product product = (Product) o;
 
         if (getArticleNo() != null ? !getArticleNo().equals(product.getArticleNo()) : product.getArticleNo() != null) {
             return false;
@@ -261,19 +267,19 @@ public class Product {
 
     @Override
     public String toString() {
-        return "Product{" +
-                "articleNo='" + articleNo + '\'' +
-                ", parentArticleNo='" + parentArticleNo + '\'' +
-                ", articleType='" + articleType + '\'' +
-                ", merchandiseCat='" + merchandiseCat + '\'' +
-                ", articleCategory='" + articleCategory + '\'' +
-                ", createdTimestamp=" + createdTimestamp +
-                ", createdOn=" + createdOn +
-                ", lastChange=" + lastChange +
-                ", weight='" + weight + '\'' +
-                ", articleDescription='" + articleDescription + '\'' +
-                ", UoM='" + uoM + '\'' +
-                ", creationStatus='" + creationStatus + '\'' +
-                '}';
+        return "Product{"
+                + "articleNo='" + articleNo + '\''
+                + ", parentArticleNo='" + parentArticleNo + '\''
+                + ", articleType='" + articleType + '\''
+                + ", merchandiseCat='" + merchandiseCat + '\''
+                + ", articleCategory='" + articleCategory + '\''
+                + ", createdTimestamp=" + createdTimestamp
+                + ", createdOn=" + createdOn
+                + ", lastChange=" + lastChange
+                + ", weight='" + weight + '\''
+                + ", articleDescription='" + articleDescription + '\''
+                + ", UoM='" + uoM + '\''
+                + ", creationStatus='" + creationStatus + '\''
+                + '}';
     }
 }

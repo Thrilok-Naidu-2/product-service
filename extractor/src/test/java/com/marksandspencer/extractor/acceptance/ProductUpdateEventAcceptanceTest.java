@@ -1,11 +1,10 @@
-package com.marksandspencer.extractor;
+package com.marksandspencer.extractor.acceptance;
 
 import com.marksandspencer.extractor.domain.Product;
 import com.marksandspencer.extractor.kafka.Listener;
 import com.marksandspencer.extractor.repository.ProductRepository;
 import com.marksandspencer.helper.FileUtils;
-import org.junit.After;
-import org.junit.AfterClass;
+import com.marksandspencer.location.service.EventHubService;
 import org.junit.BeforeClass;
 import org.junit.ClassRule;
 import org.junit.Test;
@@ -13,30 +12,34 @@ import org.junit.runner.RunWith;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.boot.test.mock.mockito.MockBean;
 import org.springframework.kafka.core.DefaultKafkaProducerFactory;
 import org.springframework.kafka.core.KafkaTemplate;
 import org.springframework.kafka.test.rule.KafkaEmbedded;
 import org.springframework.kafka.test.utils.KafkaTestUtils;
 import org.springframework.test.context.junit4.SpringRunner;
 
-import javax.annotation.Resource;
 import java.util.Map;
 import java.util.concurrent.TimeUnit;
 
-import static org.assertj.core.api.Assertions.assertThat;
+import static org.mockito.Mockito.*;
 import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
 
 /**
- * Tests for the Kafka -> MongoDB connection.
+ * Created by c2072347 on 20/04/2017.
  */
 @RunWith(SpringRunner.class)
 @SpringBootTest(webEnvironment = RANDOM_PORT)
-public class KafkaIntegrationTest {
-    @Resource
-    private ProductRepository repository;
+public class ProductUpdateEventAcceptanceTest {
 
     @Autowired
     private Listener listener;
+
+    @MockBean(name = "eventHubService")
+    EventHubService eventHubService;
+
+    @MockBean(name = "productRepository")
+    ProductRepository productRepository;
 
     private static KafkaTemplate<Product, String> template;
 
@@ -51,9 +54,11 @@ public class KafkaIntegrationTest {
 
     private final String productFileName = "sample-product.xml";
 
+    private final String updatedProductFileName = "sample-product-updated.xml";
+
     private final Product product = (Product) FileUtils.convertXmlFileToObject(productFileName, Product.class);
 
-    private final String articleNo = product.getArticleNo();
+    private final String mockedProductId = product.getArticleNo();
 
     private final String productMessage = FileUtils.readFile(productFileName);
 
@@ -62,29 +67,33 @@ public class KafkaIntegrationTest {
     @BeforeClass
     public static void setUpBeforeClass() throws Exception {
         System.setProperty("kafka.bootstrap-server", embeddedKafka.getBrokersAsString());
+        String brokerUrl = embeddedKafka.getBrokersAsString();
         final Map<String, Object> senderProps = KafkaTestUtils.senderProps(embeddedKafka.getBrokersAsString());
         final DefaultKafkaProducerFactory<Product, String> pf = new DefaultKafkaProducerFactory<>(senderProps);
         template = new KafkaTemplate<>(pf);
     }
 
-    @AfterClass
-    public static void tearDownAfterClass() throws Exception {
-        Thread.sleep(10000);
+    @Test
+    public void processKafkaMessageForExistingProductShouldEmitEvents() throws Exception {
+        String messageForProdUpdate = FileUtils.readFile(updatedProductFileName);
+        when(productRepository.findByArticleNo(mockedProductId)).thenReturn(product);
+
+        putMessageOnKafka(topic, messageForProdUpdate);
+        listener.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
+        Thread.sleep(300);
+        verify(eventHubService).sendEvent(anyString());
     }
 
     @Test
-    public void addKafkaMessageSuccess() throws Exception {
+    public void processKafkaMessageForNewProductShouldNotEmitEvents() throws Exception {
+
+        when(productRepository.findByArticleNo(product.getArticleNo())).thenReturn(product);
         putMessageOnKafka(topic, productMessage);
         listener.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
-        assertThat(listener.getLatch().getCount()).isEqualTo(0);
-        assertThat(findByArticleNo(articleNo)).isNotNull();
+        Thread.sleep(200);
+        verify(eventHubService, never()).sendEvent(anyString());
     }
 
-    @After
-    public void tearDown() {
-        listener.resetLatch();
-        repository.delete(findByArticleNo(articleNo));
-    }
 
     private void putMessageOnKafka(final String topic, final String message) throws Exception {
         if (!slept) {
@@ -94,7 +103,6 @@ public class KafkaIntegrationTest {
         template.send(topic, message);
     }
 
-    private Product findByArticleNo(final String articleNo) {
-        return repository.findByArticleNo(articleNo);
-    }
+
 }
+
