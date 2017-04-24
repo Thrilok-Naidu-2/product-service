@@ -37,6 +37,7 @@ public class ProductFactory {
 		return productList;
 	}
 
+
 	/**
 	 * The fields of Product with mock data added in.
 	 *
