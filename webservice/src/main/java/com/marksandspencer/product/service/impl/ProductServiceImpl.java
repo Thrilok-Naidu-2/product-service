@@ -68,18 +68,15 @@ public class ProductServiceImpl implements ProductService {
 	}
 
 	@Override
-	public ArrayList<ProductListing> searchProducts(final String productDescription, final String productCode){
+	public ArrayList<ProductListing> searchProducts(final String productDescription, final String productCode) {
 
-		if(StringUtils.isNotEmpty(productDescription) && StringUtils.isNotEmpty(productCode)) {
+		if (StringUtils.isNotEmpty(productDescription) && StringUtils.isNotEmpty(productCode)) {
 			return getProductListings(new ArrayList<>(productRepository.findByArticleDescriptionMatchesRegexAndArticleNoMatchesRegex(productDescription, productCode)));
-		}
-		else if (StringUtils.isNotEmpty(productDescription) && StringUtils.isEmpty(productCode)) {
+		} else if (StringUtils.isNotEmpty(productDescription) && StringUtils.isEmpty(productCode)) {
 			return getProductListings(new ArrayList<>(productRepository.findByArticleDescriptionMatchesRegex(productDescription)));
-		}
-		else if (StringUtils.isEmpty(productDescription) && StringUtils.isNotEmpty(productCode)) {
+		} else if (StringUtils.isEmpty(productDescription) && StringUtils.isNotEmpty(productCode)) {
 			return getProductListings(new ArrayList<>(productRepository.findByArticleNoMatchesRegex(productCode)));
-		}
-		else return new ArrayList<ProductListing>();
+		} else return new ArrayList<ProductListing>();
 
 	}
 
