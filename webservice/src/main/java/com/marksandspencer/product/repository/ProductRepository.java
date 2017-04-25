@@ -17,5 +17,4 @@ public interface ProductRepository extends MongoRepository<Product, String> {
 
 	public ArrayList<Product> findByArticleDescriptionMatchesRegexAndArticleNoMatchesRegex(String descriptionRegex, String articleNoRegex);
 
-//	String getArticleByUoM(String uoM, String creationStatus);
 }
