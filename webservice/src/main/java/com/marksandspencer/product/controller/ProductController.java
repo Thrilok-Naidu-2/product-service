@@ -55,6 +55,15 @@ public class ProductController {
 		return new ResponseEntity<>(productService.getProductByBarcodeAndStatus(barcode, status), HttpStatus.OK);
 	}
 
+	/**
+	 * Search Product.
+	 * @return {@link ProductList}
+	 */
+	@RequestMapping(value = "/v1/search", method = RequestMethod.GET)
+	public ResponseEntity<ProductList> searchProducts(@RequestParam(value = "productDescription", required = false) final String descriptionRegex, @RequestParam(value = "productCode", required = false) final String codeRegex) {
+		return new ResponseEntity<>(new ProductList(productService.searchProducts(descriptionRegex, codeRegex)), HttpStatus.OK);
+	}
+
 	@ExceptionHandler(NoProductFoundException.class)
 	public ResponseEntity<MessageResponse> noServiceFoundExceptionHandler(final NoProductFoundException ex) {
 		return new ResponseEntity<>(new MessageResponse(ex.getMessage()), HttpStatus.BAD_REQUEST);

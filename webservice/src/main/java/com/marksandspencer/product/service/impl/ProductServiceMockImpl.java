@@ -44,4 +44,8 @@ public class ProductServiceMockImpl implements ProductService {
     public Product getProductByBarcodeAndStatus(final String barcode, final String status) {
 		return ProductFactory.getProduct();
 	}
+
+	public ArrayList<ProductListing> searchProducts(final String productDescription, final String productCode) {
+		return ProductFactory.getProductList();
+	}
 }

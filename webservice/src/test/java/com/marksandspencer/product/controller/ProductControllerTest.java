@@ -10,6 +10,8 @@ import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInC
 import static io.restassured.module.mockmvc.RestAssuredMockMvc.given;
 import static io.restassured.module.mockmvc.matcher.RestAssuredMockMvcMatchers.matchesXsdInClasspath;
 import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.times;
+import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 public class ProductControllerTest {
@@ -21,6 +23,10 @@ public class ProductControllerTest {
     private static final String active = "Active";
 
     private static final String barcode = "999999";
+
+	private final String descriptionRegex = "ous";
+
+	private final String codeRegex = "234";
 
 	@Test
 	public void shouldGetProductListingForJson() {
@@ -52,14 +58,36 @@ public class ProductControllerTest {
                 .body(matchesJsonSchemaInClasspath("contract/raml/get-products-productId.schema.json"));
 	}
 
-	@Test
-	public void shouldGetProductByByArticleNoForXml() {
-		final ProductServiceImpl productService = mock(ProductServiceImpl.class);
-		when(productService.getProductByArticleNo(articleNo)).thenReturn(ProductFactory.getProduct());
+    @Test
+    public void shouldGetProductByArticleNoForXml() {
+        final ProductServiceImpl productService = mock(ProductServiceImpl.class);
+        when(productService.getProductByArticleNo(articleNo)).thenReturn(ProductFactory.getProduct());
 
-		given().accept(MediaType.APPLICATION_XML_VALUE).standaloneSetup(new ProductController(productService))
+        given().accept(MediaType.APPLICATION_XML_VALUE).standaloneSetup(new ProductController(productService))
                 .when().get(PRODUCT_PATH + articleNo).then().statusCode(200).assertThat()
                 .body(matchesXsdInClasspath("contract/raml/get-products-productId.schema.xsd"));
+    }
+
+	@Test
+	public void shouldFindProductByDescriptionAndCodeRegexForJson() {
+		final ProductServiceImpl productService = mock(ProductServiceImpl.class);
+		when(productService.searchProducts(descriptionRegex, codeRegex)).thenReturn(ProductFactory.getProductList());
+
+		given().accept(MediaType.APPLICATION_JSON_VALUE).standaloneSetup(new ProductController(productService))
+				.when().get(PRODUCT_PATH + "search?productDescription=" + descriptionRegex + "&productCode=" + codeRegex).then().statusCode(200).assertThat()
+				.body(matchesJsonSchemaInClasspath("contract/raml/get-products-schema.json"));
+		verify(productService, times(1)).searchProducts(descriptionRegex, codeRegex);
+	}
+
+	@Test
+	public void shouldFindProductByDescriptionAndCodeRegexForXml() {
+		final ProductServiceImpl productService = mock(ProductServiceImpl.class);
+		when(productService.searchProducts(descriptionRegex, codeRegex)).thenReturn(ProductFactory.getProductList());
+
+		given().accept(MediaType.APPLICATION_XML_VALUE).standaloneSetup(new ProductController(productService))
+				.when().get(PRODUCT_PATH + "search?productDescription=" + descriptionRegex + "&productCode=" + codeRegex).then().statusCode(200).assertThat()
+				.body(matchesXsdInClasspath("contract/raml/get-products-schema.xsd"));
+		verify(productService, times(1)).searchProducts(descriptionRegex, codeRegex);
 	}
 
 	@Test
