@@ -11,10 +11,11 @@ public interface ProductRepository extends MongoRepository<Product, String> {
 
 	Product findByArticleNo(String articleNo);
 
-	public ArrayList<Product> findByArticleDescriptionMatchesRegex(String regex);
+	Product findProductByBarcodeAndStatus(String barcode, String status);
 
-	public ArrayList<Product> findByArticleNoMatchesRegex(String regex);
+	ArrayList<Product> findByArticleDescriptionMatchesRegex(String regex);
 
-	public ArrayList<Product> findByArticleDescriptionMatchesRegexAndArticleNoMatchesRegex(String descriptionRegex, String articleNoRegex);
+    ArrayList<Product> findByArticleNoMatchesRegex(String regex);
 
+	ArrayList<Product> findByArticleDescriptionMatchesRegexAndArticleNoMatchesRegex(String descriptionRegex, String articleNoRegex);
 }

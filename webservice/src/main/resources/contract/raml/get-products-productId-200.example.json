@@ -1,8 +1,8 @@
 {
   "articleNo": "7845",
   "articleDescription": "Suave blue trousers",
-  "UoM": "123-123",
-  "creationStatus" : "05",
+  "barcode": "123-123",
+  "status" : "05",
   "parentArticleNo" : "12309",
   "articleType" : "Trousers",
   "merchandiseCat" : "Pants",
