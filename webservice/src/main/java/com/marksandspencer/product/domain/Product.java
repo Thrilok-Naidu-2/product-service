@@ -207,7 +207,7 @@ public class Product {
             return false;
         }
 
-       final Product product = (Product) o;
+        final Product product = (Product) o;
 
         if (getArticleNo() != null ? !getArticleNo().equals(product.getArticleNo()) : product.getArticleNo() != null) {
             return false;
