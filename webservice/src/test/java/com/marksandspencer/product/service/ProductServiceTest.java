@@ -180,7 +180,7 @@ public class ProductServiceTest {
 		final String description = "myProduct";
 		final String code = "";
 
-		final ArrayList<ProductListing> listing = productService.searchProducts(description,code);
+		final ArrayList<ProductListing> listing = productService.searchProducts(description, code);
 
 		verify(productRepository, times(1)).findByArticleDescriptionMatchesRegex(description);
 
@@ -193,7 +193,7 @@ public class ProductServiceTest {
 		final String description = "";
 		final String code = "123";
 
-		final ArrayList<ProductListing> listing = productService.searchProducts(description,code);
+		final ArrayList<ProductListing> listing = productService.searchProducts(description, code);
 
 		verify(productRepository, times(1)).findByArticleNoMatchesRegex(code);
 
@@ -206,7 +206,7 @@ public class ProductServiceTest {
 		final String description = "";
 		final String code = "";
 
-		final ArrayList<ProductListing> listing = productService.searchProducts(description,code);
+		final ArrayList<ProductListing> listing = productService.searchProducts(description, code);
 
 		assertTrue(listing.size() == 0);
 
