@@ -22,6 +22,7 @@ import static org.mockito.Mockito.atLeastOnce;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.verifyZeroInteractions;
 import static org.mockito.Mockito.when;
 
 public class ProductServiceTest {
@@ -157,5 +158,59 @@ public class ProductServiceTest {
 		} catch (NoProductFoundException e) {
 			assertTrue(e.getMessage().equalsIgnoreCase("Unable to find the given Product:1234"));
 		}
+	}
+
+	@Test
+	public void shouldGetProductListingForDescriptionAndCodeRegex() {
+		final ProductRepository productRepository = mock(ProductRepository.class);
+		final ProductServiceImpl productService = new ProductServiceImpl(productRepository);
+		final String description = "myProduct";
+		final String code = "123";
+
+		final ArrayList<ProductListing> listing = productService.searchProducts(description, code);
+
+		verify(productRepository, times(1)).findByArticleDescriptionMatchesRegexAndArticleNoMatchesRegex(description, code);
+
+	}
+
+	@Test
+	public void shouldGetProductListingForDescriptionRegex() {
+		final ProductRepository productRepository = mock(ProductRepository.class);
+		final ProductServiceImpl productService = new ProductServiceImpl(productRepository);
+		final String description = "myProduct";
+		final String code = "";
+
+		final ArrayList<ProductListing> listing = productService.searchProducts(description, code);
+
+		verify(productRepository, times(1)).findByArticleDescriptionMatchesRegex(description);
+
+	}
+
+	@Test
+	public void shouldGetProductListingForCodeRegex() {
+		final ProductRepository productRepository = mock(ProductRepository.class);
+		final ProductServiceImpl productService = new ProductServiceImpl(productRepository);
+		final String description = "";
+		final String code = "123";
+
+		final ArrayList<ProductListing> listing = productService.searchProducts(description, code);
+
+		verify(productRepository, times(1)).findByArticleNoMatchesRegex(code);
+
+	}
+
+	@Test
+	public void shouldGetProductListingForEmptyDescriptionAndCodeRegex() {
+		final ProductRepository productRepository = mock(ProductRepository.class);
+		final ProductServiceImpl productService = new ProductServiceImpl(productRepository);
+		final String description = "";
+		final String code = "";
+
+		final ArrayList<ProductListing> listing = productService.searchProducts(description, code);
+
+		assertTrue(listing.size() == 0);
+
+		verifyZeroInteractions(productRepository);
+
 	}
 }

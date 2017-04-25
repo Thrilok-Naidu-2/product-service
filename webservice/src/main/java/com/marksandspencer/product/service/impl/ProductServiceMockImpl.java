@@ -44,4 +44,8 @@ public class ProductServiceMockImpl implements ProductService {
 	public String getArticleNoByUoM(final String UoM, final String creationStatus) {
 		return "Product-id-1234";
 	}
+
+	public ArrayList<ProductListing> searchProducts(final String productDescription, final String productCode) {
+		return ProductFactory.getProductList();
+	}
 }

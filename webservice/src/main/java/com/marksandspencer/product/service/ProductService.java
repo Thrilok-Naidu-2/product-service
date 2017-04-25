@@ -20,4 +20,6 @@ public interface ProductService {
 	void deleteByArticleNo(final String articleNo);
 
 	String getArticleNoByUoM(final String UoM, final String creationStatus);
+
+	ArrayList<ProductListing> searchProducts(final String productDescription, final String productCode);
 }
