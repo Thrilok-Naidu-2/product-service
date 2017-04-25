@@ -167,7 +167,7 @@ public class ProductServiceTest {
 		final String description = "myProduct";
 		final String code = "123";
 
-		final ArrayList<ProductListing> listing = productService.searchProducts(description,code);
+		final ArrayList<ProductListing> listing = productService.searchProducts(description, code);
 
 		verify(productRepository, times(1)).findByArticleDescriptionMatchesRegexAndArticleNoMatchesRegex(description, code);
 
