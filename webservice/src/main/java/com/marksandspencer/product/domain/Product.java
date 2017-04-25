@@ -23,8 +23,8 @@ import java.time.LocalDateTime;
         "weight",
         "parentArticleNo",
         "merchandiseCat",
-        "UoM",
-        "creationStatus",
+        "barcode",
+        "status",
         "articleType",
         "createdTimestamp",
         "createdOn",
@@ -37,8 +37,8 @@ import java.time.LocalDateTime;
         "weight",
         "parentArticleNo",
         "merchandiseCat",
-        "uoM",
-        "creationStatus",
+        "barcode",
+        "status",
         "articleType",
         "createdTimestamp",
         "createdOn",
@@ -95,18 +95,18 @@ public class Product {
 	private String articleDescription;
 
     @JsonProperty
-    @XStreamAlias("UoM")
-	private String uoM;
+    @XStreamAlias("barcode")
+	private String barcode;
 
     @JsonProperty
-    @XStreamAlias("CreationStatus")
-	private String creationStatus;
+    @XStreamAlias("status")
+	private String status;
 
     public String getArticleNo() {
         return articleNo;
     }
 
-    public void setArticleNo(final String articleNo) {
+    public void setArticleNo(String articleNo) {
         this.articleNo = articleNo;
     }
 
@@ -114,7 +114,7 @@ public class Product {
         return parentArticleNo;
     }
 
-    public void setParentArticleNo(final String parentArticleNo) {
+    public void setParentArticleNo(String parentArticleNo) {
         this.parentArticleNo = parentArticleNo;
     }
 
@@ -122,7 +122,7 @@ public class Product {
         return articleType;
     }
 
-    public void setArticleType(final String articleType) {
+    public void setArticleType(String articleType) {
         this.articleType = articleType;
     }
 
@@ -130,7 +130,7 @@ public class Product {
         return merchandiseCat;
     }
 
-    public void setMerchandiseCat(final String merchandiseCat) {
+    public void setMerchandiseCat(String merchandiseCat) {
         this.merchandiseCat = merchandiseCat;
     }
 
@@ -138,7 +138,7 @@ public class Product {
         return articleCategory;
     }
 
-    public void setArticleCategory(final String articleCategory) {
+    public void setArticleCategory(String articleCategory) {
         this.articleCategory = articleCategory;
     }
 
@@ -146,7 +146,7 @@ public class Product {
         return createdTimestamp;
     }
 
-    public void setCreatedTimestamp(final LocalDateTime createdTimestamp) {
+    public void setCreatedTimestamp(LocalDateTime createdTimestamp) {
         this.createdTimestamp = createdTimestamp;
     }
 
@@ -154,7 +154,7 @@ public class Product {
         return createdOn;
     }
 
-    public void setCreatedOn(final LocalDate createdOn) {
+    public void setCreatedOn(LocalDate createdOn) {
         this.createdOn = createdOn;
     }
 
@@ -162,7 +162,7 @@ public class Product {
         return lastChange;
     }
 
-    public void setLastChange(final LocalDate lastChange) {
+    public void setLastChange(LocalDate lastChange) {
         this.lastChange = lastChange;
     }
 
@@ -170,7 +170,7 @@ public class Product {
         return weight;
     }
 
-    public void setWeight(final String weight) {
+    public void setWeight(String weight) {
         this.weight = weight;
     }
 
@@ -178,28 +178,28 @@ public class Product {
         return articleDescription;
     }
 
-    public void setArticleDescription(final String articleDescription) {
+    public void setArticleDescription(String articleDescription) {
         this.articleDescription = articleDescription;
     }
 
-    public String getUoM() {
-        return uoM;
+    public String getBarcode() {
+        return barcode;
     }
 
-    public void setUoM(final String uoM) {
-        this.uoM = uoM;
+    public void setBarcode(String barcode) {
+        this.barcode = barcode;
     }
 
-    public String getCreationStatus() {
-        return creationStatus;
+    public String getStatus() {
+        return status;
     }
 
-    public void setCreationStatus(final String creationStatus) {
-        this.creationStatus = creationStatus;
+    public void setStatus(String status) {
+        this.status = status;
     }
 
     @Override
-    public boolean equals(final Object o) {
+    public boolean equals(Object o) {
         if (this == o) {
             return true;
         }
@@ -207,7 +207,7 @@ public class Product {
             return false;
         }
 
-        final Product product = (Product) o;
+        Product product = (Product) o;
 
         if (getArticleNo() != null ? !getArticleNo().equals(product.getArticleNo()) : product.getArticleNo() != null) {
             return false;
@@ -239,10 +239,10 @@ public class Product {
         if (getArticleDescription() != null ? !getArticleDescription().equals(product.getArticleDescription()) : product.getArticleDescription() != null) {
             return false;
         }
-        if (getUoM() != null ? !getUoM().equals(product.getUoM()) : product.getUoM() != null) {
+        if (getBarcode() != null ? !getBarcode().equals(product.getBarcode()) : product.getBarcode() != null) {
             return false;
         }
-        return getCreationStatus() != null ? getCreationStatus().equals(product.getCreationStatus()) : product.getCreationStatus() == null;
+        return getStatus() != null ? getStatus().equals(product.getStatus()) : product.getStatus() == null;
     }
 
     @Override
@@ -257,26 +257,26 @@ public class Product {
         result = 31 * result + (getLastChange() != null ? getLastChange().hashCode() : 0);
         result = 31 * result + (getWeight() != null ? getWeight().hashCode() : 0);
         result = 31 * result + (getArticleDescription() != null ? getArticleDescription().hashCode() : 0);
-        result = 31 * result + (getUoM() != null ? getUoM().hashCode() : 0);
-        result = 31 * result + (getCreationStatus() != null ? getCreationStatus().hashCode() : 0);
+        result = 31 * result + (getBarcode() != null ? getBarcode().hashCode() : 0);
+        result = 31 * result + (getStatus() != null ? getStatus().hashCode() : 0);
         return result;
     }
 
     @Override
     public String toString() {
-        return "Product{"
-                + "articleNo='" + articleNo + '\''
-                + ", parentArticleNo='" + parentArticleNo + '\''
-                + ", articleType='" + articleType + '\''
-                + ", merchandiseCat='" + merchandiseCat + '\''
-                + ", articleCategory='" + articleCategory + '\''
-                + ", createdTimestamp=" + createdTimestamp
-                + ", createdOn=" + createdOn
-                + ", lastChange=" + lastChange
-                + ", weight='" + weight + '\''
-                + ", articleDescription='" + articleDescription + '\''
-                + ", UoM='" + uoM + '\''
-                + ", creationStatus='" + creationStatus + '\''
-                + '}';
+        return "Product{" +
+                "articleNo='" + articleNo + '\'' +
+                ", parentArticleNo='" + parentArticleNo + '\'' +
+                ", articleType='" + articleType + '\'' +
+                ", merchandiseCat='" + merchandiseCat + '\'' +
+                ", articleCategory='" + articleCategory + '\'' +
+                ", createdTimestamp=" + createdTimestamp +
+                ", createdOn=" + createdOn +
+                ", lastChange=" + lastChange +
+                ", weight='" + weight + '\'' +
+                ", articleDescription='" + articleDescription + '\'' +
+                ", barcode='" + barcode + '\'' +
+                ", status='" + status + '\'' +
+                '}';
     }
 }

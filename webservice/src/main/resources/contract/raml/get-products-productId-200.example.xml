@@ -2,8 +2,8 @@
 <product>
 	<articleNo>7845</articleNo>
 	<articleDescription>Blue Trousers</articleDescription>
-	<UoM>Suave blue trousers</UoM>
-	<creationStatus>Menswear</creationStatus>
+	<barcode>Suave blue trousers</barcode>
+	<status>Menswear</status>
 	<parentArticleNo>General</parentArticleNo>
 	<articleType>large</articleType>
 	<merchandiseCat>In pants section</merchandiseCat>

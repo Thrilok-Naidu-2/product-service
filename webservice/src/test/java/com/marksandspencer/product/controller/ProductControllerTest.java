@@ -18,13 +18,18 @@ public class ProductControllerTest {
 
 	private final String articleNo = "1234";
 
+    private static final String active = "Active";
+
+    private static final String barcode = "999999";
+
 	@Test
 	public void shouldGetProductListingForJson() {
 		final ProductServiceImpl productService = mock(ProductServiceImpl.class);
 		when(productService.getProductsListings()).thenReturn(ProductFactory.getProductList());
 
 		given().accept(MediaType.APPLICATION_JSON_VALUE).standaloneSetup(new ProductController(productService))
-				.when().get(PRODUCT_PATH + "listing").then().statusCode(200).assertThat().body(matchesJsonSchemaInClasspath("contract/raml/get-products-schema.json"));
+				.when().get(PRODUCT_PATH + "listing").then().statusCode(200)
+                .assertThat().body(matchesJsonSchemaInClasspath("contract/raml/get-products-schema.json"));
 	}
 
 	@Test
@@ -33,11 +38,12 @@ public class ProductControllerTest {
 		when(productService.getProductsListings()).thenReturn(ProductFactory.getProductList());
 
 		given().accept(MediaType.APPLICATION_XML_VALUE).standaloneSetup(new ProductController(productService))
-                .when().get(PRODUCT_PATH + "listing").then().statusCode(200).assertThat().body(matchesXsdInClasspath("contract/raml/get-products-schema.xsd"));
+                .when().get(PRODUCT_PATH + "listing").then().statusCode(200)
+                .assertThat().body(matchesXsdInClasspath("contract/raml/get-products-schema.xsd"));
 	}
 
 	@Test
-	public void shouldGetProductByNameForJson() {
+	public void shouldGetProductByArticleNoForJson() {
 		final ProductServiceImpl productService = mock(ProductServiceImpl.class);
 		when(productService.getProductByArticleNo(articleNo)).thenReturn(ProductFactory.getProduct());
 
@@ -47,7 +53,7 @@ public class ProductControllerTest {
 	}
 
 	@Test
-	public void shouldGetProductByNameForXml() {
+	public void shouldGetProductByByArticleNoForXml() {
 		final ProductServiceImpl productService = mock(ProductServiceImpl.class);
 		when(productService.getProductByArticleNo(articleNo)).thenReturn(ProductFactory.getProduct());
 
@@ -56,14 +62,23 @@ public class ProductControllerTest {
                 .body(matchesXsdInClasspath("contract/raml/get-products-productId.schema.xsd"));
 	}
 
-	@Ignore
 	@Test
-	public void shouldGetProductArticleNo() {
+	public void shouldGetProductByBarcodeAndStatusForJson() {
 		final ProductServiceImpl productService = mock(ProductServiceImpl.class);
-		when(productService.getArticleNoByUoM("123", "05")).thenReturn("product-no-123");
+		when(productService.getProductByBarcodeAndStatus(barcode, active)).thenReturn(ProductFactory.getProduct());
+
+        given().accept(MediaType.APPLICATION_JSON_VALUE).standaloneSetup(new ProductController(productService))
+                .when().get(PRODUCT_PATH + "details?barcode=999999&status=Active").then().statusCode(200)
+                .assertThat().body(matchesJsonSchemaInClasspath("contract/raml/get-products-productId.schema.json"));
+	}
+
+    @Test
+    public void shouldGetProductByBarcodeAndStatusForXml() {
+        final ProductServiceImpl productService = mock(ProductServiceImpl.class);
+        when(productService.getProductByBarcodeAndStatus(barcode, active)).thenReturn(ProductFactory.getProduct());
 
         given().accept(MediaType.APPLICATION_XML_VALUE).standaloneSetup(new ProductController(productService))
-                .when().get(PRODUCT_PATH + "details").then().statusCode(200).assertThat().body(matchesXsdInClasspath("contract/raml/get-products-schema.xsd"));
-
-	}
+                .when().get(PRODUCT_PATH + "details?barcode=999999&status=Active").then().statusCode(200)
+                .assertThat().body(matchesXsdInClasspath("contract/raml/get-products-productId.schema.xsd"));
+    }
 }

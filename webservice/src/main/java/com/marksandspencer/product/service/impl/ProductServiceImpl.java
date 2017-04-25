@@ -64,8 +64,8 @@ public class ProductServiceImpl implements ProductService {
 	}
 
 	@Override
-	public String getArticleNoByUoM(final String UoM, final String creationStatus) {
-		return "Product-id-1234";
+	public Product getProductByBarcodeAndStatus(final String barcode, final String status) {
+		return productRepository.findProductByBarcodeAndStatus(barcode, status);
 	}
 
 	private void save(final Product Product) {

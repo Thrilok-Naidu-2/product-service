@@ -8,6 +8,24 @@
     "articleDescription": {
       "type": "string"
     },
+    "articleCategory": {
+      "type": "string"
+    },
+    "weight": {
+      "type": "string"
+    },
+    "parentArticleNo": {
+      "type": "string"
+    },
+    "merchandiseCat": {
+      "type": "string"
+    },
+    "barcode": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string"
+    },
     "articleType": {
       "type": "string"
     }
@@ -15,6 +33,12 @@
   "required": [
     "articleNo",
     "articleDescription",
+    "articleCategory",
+    "weight",
+    "parentArticleNo",
+    "merchandiseCat",
+    "barcode",
+    "status",
     "articleType"
   ]
 }

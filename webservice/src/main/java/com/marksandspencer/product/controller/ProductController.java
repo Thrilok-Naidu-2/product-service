@@ -44,15 +44,15 @@ public class ProductController {
 	}
 
     /**
-     * Get ProductId based on UoM (barcode) or creationStatus.
-     * @param UoM is a product identifier.
-     * @param creationStatus is product active.
-     * @return the Artilce No of the product.
+     * Get Product based on barcode and status.
+     * @param barcode is a product identifier.
+     * @param status is product active.
+     * @return {@link Product}
      */
 	@RequestMapping(value = "/v1/details", method = RequestMethod.GET)
-	public ResponseEntity<String> getProductId(@RequestParam(value = "UoM", required = false ) final String UoM,
-                                               @RequestParam(value = "creationStatus", required = false ) final String creationStatus) {
-		return new ResponseEntity<>(productService.getArticleNoByUoM(UoM, creationStatus), HttpStatus.OK);
+	public ResponseEntity<Product> getArticleNo(@RequestParam(value = "barcode", required = false ) final String barcode,
+                                               @RequestParam(value = "status", required = false ) final String status) {
+		return new ResponseEntity<>(productService.getProductByBarcodeAndStatus(barcode, status), HttpStatus.OK);
 	}
 
 	@ExceptionHandler(NoProductFoundException.class)
