@@ -7,7 +7,6 @@ import com.marksandspencer.product.exception.NoProductFoundException;
 import com.marksandspencer.product.factory.ProductFactory;
 import com.marksandspencer.product.repository.ProductRepository;
 import com.marksandspencer.product.service.impl.ProductServiceImpl;
-import org.junit.Ignore;
 import org.junit.Test;
 
 import java.util.ArrayList;
@@ -215,6 +214,5 @@ public class ProductServiceTest {
 		assertTrue(listing.size() == 0);
 
 		verifyZeroInteractions(productRepository);
-
 	}
 }
