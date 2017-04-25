@@ -2,7 +2,6 @@ package com.marksandspencer.product.repository;
 
 import com.marksandspencer.product.domain.Product;
 import org.springframework.data.mongodb.repository.MongoRepository;
-import org.springframework.data.mongodb.repository.Query;
 import org.springframework.stereotype.Repository;
 
 @Repository

@@ -106,7 +106,7 @@ public class Product {
         return articleNo;
     }
 
-    public void setArticleNo(String articleNo) {
+    public void setArticleNo(final String articleNo) {
         this.articleNo = articleNo;
     }
 
@@ -114,7 +114,7 @@ public class Product {
         return parentArticleNo;
     }
 
-    public void setParentArticleNo(String parentArticleNo) {
+    public void setParentArticleNo(final String parentArticleNo) {
         this.parentArticleNo = parentArticleNo;
     }
 
@@ -122,7 +122,7 @@ public class Product {
         return articleType;
     }
 
-    public void setArticleType(String articleType) {
+    public void setArticleType(final String articleType) {
         this.articleType = articleType;
     }
 
@@ -130,7 +130,7 @@ public class Product {
         return merchandiseCat;
     }
 
-    public void setMerchandiseCat(String merchandiseCat) {
+    public void setMerchandiseCat(final String merchandiseCat) {
         this.merchandiseCat = merchandiseCat;
     }
 
@@ -138,7 +138,7 @@ public class Product {
         return articleCategory;
     }
 
-    public void setArticleCategory(String articleCategory) {
+    public void setArticleCategory(final String articleCategory) {
         this.articleCategory = articleCategory;
     }
 
@@ -146,7 +146,7 @@ public class Product {
         return createdTimestamp;
     }
 
-    public void setCreatedTimestamp(LocalDateTime createdTimestamp) {
+    public void setCreatedTimestamp(final LocalDateTime createdTimestamp) {
         this.createdTimestamp = createdTimestamp;
     }
 
@@ -154,7 +154,7 @@ public class Product {
         return createdOn;
     }
 
-    public void setCreatedOn(LocalDate createdOn) {
+    public void setCreatedOn(final LocalDate createdOn) {
         this.createdOn = createdOn;
     }
 
@@ -162,7 +162,7 @@ public class Product {
         return lastChange;
     }
 
-    public void setLastChange(LocalDate lastChange) {
+    public void setLastChange(final LocalDate lastChange) {
         this.lastChange = lastChange;
     }
 
@@ -170,7 +170,7 @@ public class Product {
         return weight;
     }
 
-    public void setWeight(String weight) {
+    public void setWeight(final String weight) {
         this.weight = weight;
     }
 
@@ -178,7 +178,7 @@ public class Product {
         return articleDescription;
     }
 
-    public void setArticleDescription(String articleDescription) {
+    public void setArticleDescription(final String articleDescription) {
         this.articleDescription = articleDescription;
     }
 
@@ -186,7 +186,7 @@ public class Product {
         return barcode;
     }
 
-    public void setBarcode(String barcode) {
+    public void setBarcode(final String barcode) {
         this.barcode = barcode;
     }
 
@@ -194,12 +194,12 @@ public class Product {
         return status;
     }
 
-    public void setStatus(String status) {
+    public void setStatus(final String status) {
         this.status = status;
     }
 
     @Override
-    public boolean equals(Object o) {
+    public boolean equals(final Object o) {
         if (this == o) {
             return true;
         }
@@ -207,7 +207,7 @@ public class Product {
             return false;
         }
 
-        Product product = (Product) o;
+       final Product product = (Product) o;
 
         if (getArticleNo() != null ? !getArticleNo().equals(product.getArticleNo()) : product.getArticleNo() != null) {
             return false;
@@ -264,19 +264,19 @@ public class Product {
 
     @Override
     public String toString() {
-        return "Product{" +
-                "articleNo='" + articleNo + '\'' +
-                ", parentArticleNo='" + parentArticleNo + '\'' +
-                ", articleType='" + articleType + '\'' +
-                ", merchandiseCat='" + merchandiseCat + '\'' +
-                ", articleCategory='" + articleCategory + '\'' +
-                ", createdTimestamp=" + createdTimestamp +
-                ", createdOn=" + createdOn +
-                ", lastChange=" + lastChange +
-                ", weight='" + weight + '\'' +
-                ", articleDescription='" + articleDescription + '\'' +
-                ", barcode='" + barcode + '\'' +
-                ", status='" + status + '\'' +
-                '}';
+        return "Product{"
+                + "articleNo='" + articleNo + '\''
+                + ", parentArticleNo='" + parentArticleNo + '\''
+                + ", articleType='" + articleType + '\''
+                + ", merchandiseCat='" + merchandiseCat + '\''
+                + ", articleCategory='" + articleCategory + '\''
+                + ", createdTimestamp=" + createdTimestamp
+                + ", createdOn=" + createdOn
+                + ", lastChange=" + lastChange
+                + ", weight='" + weight + '\''
+                + ", articleDescription='" + articleDescription + '\''
+                + ", barcode='" + barcode + '\''
+                + ", status='" + status + '\''
+                + '}';
     }
 }
