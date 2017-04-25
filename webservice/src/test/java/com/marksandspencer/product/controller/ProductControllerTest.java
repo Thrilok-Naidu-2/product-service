@@ -2,7 +2,6 @@ package com.marksandspencer.product.controller;
 
 import com.marksandspencer.product.factory.ProductFactory;
 import com.marksandspencer.product.service.impl.ProductServiceImpl;
-import org.junit.Ignore;
 import org.junit.Test;
 import org.springframework.http.MediaType;
 
