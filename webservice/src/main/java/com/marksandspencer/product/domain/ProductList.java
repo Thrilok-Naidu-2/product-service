@@ -6,9 +6,12 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.fasterxml.jackson.annotation.JsonRootName;
 import com.fasterxml.jackson.annotation.JsonTypeInfo;
 import com.fasterxml.jackson.annotation.JsonTypeName;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageImpl;
 
+import javax.xml.bind.annotation.XmlElement;
 import javax.xml.bind.annotation.XmlRootElement;
-import java.util.List;
+
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @JsonPropertyOrder( {
@@ -21,28 +24,29 @@ import java.util.List;
 @XmlRootElement(name = "products")
 public class ProductList {
 
-	@JsonProperty("listing")
-	private List<ProductListing> listing;
+	@JsonProperty("boblisting")
+	@XmlElement
+	private PageImpl<ProductListing> boblisting;
 
 	public ProductList() {
 	}
 
-	public ProductList(final List<ProductListing> listing) {
-		this.listing = listing;
+	public ProductList(final PageImpl<ProductListing> listing) {
+		this.boblisting = listing;
 	}
 
-	public List<ProductListing> getListing() {
-		return listing;
+	public PageImpl<ProductListing> getListing() {
+		return boblisting;
 	}
 
-	public void setListing(final List<ProductListing> listing) {
-		this.listing = listing;
+	public void setListing(final PageImpl<ProductListing> listing) {
+		this.boblisting = listing;
 	}
 
 	@Override
 	public String toString() {
 		return "ProductList{"
-				+ "listing=" + listing
+				+ "listing=" + boblisting
 				+ '}';
 	}
 }

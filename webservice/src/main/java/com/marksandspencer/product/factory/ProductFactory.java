@@ -18,6 +18,7 @@ public class ProductFactory {
 	 * @return list of mocked products
 	 */
 	public static ArrayList<ProductListing> getProductList() {
+		//TODO - return a pageable object
 
 		final ArrayList<ProductListing> productList = new ArrayList<ProductListing>();
 

@@ -38,7 +38,7 @@ public class ProductServiceTest {
 		final ProductServiceImpl productService = new ProductServiceImpl(productRepository);
 		when(productRepository.findAll()).thenReturn(Collections.singletonList(ProductFactory.getProduct()));
 
-		final ArrayList<ProductListing> listing = productService.getProductsListings();
+		final ArrayList<ProductListing> listing = productService.getProductsListings(pageable);
 
 		assertThat(listing.size(), is(1));
 		assertThat(listing.get(0).getArticleNo(), is(articleNo));

@@ -45,7 +45,7 @@ public class ProductWebControllerTest {
     @Test
     public void shouldGetProductListing() throws Exception {
 		final ArrayList<ProductListing> listing = ProductFactory.getProductList();
-        given(productServiceMock.getProductsListings()).willReturn(ProductFactory.getProductList());
+        given(productServiceMock.getProductsListings(pageable)).willReturn(ProductFactory.getProductList());
         mockMvc.perform(get("/"))
                 .andExpect(status().isOk())
                 .andExpect(forwardedUrl("productRegistry"))

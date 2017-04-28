@@ -3,6 +3,7 @@ package com.marksandspencer.product.controller;
 import com.marksandspencer.product.domain.ProductForm;
 import com.marksandspencer.product.factory.ProductFactory;
 import com.marksandspencer.product.service.ProductService;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -20,8 +21,8 @@ public class ProductWebController {
 	}
 
 	@RequestMapping(value = "/", method = RequestMethod.GET)
-	public ModelAndView getAllProducts(final ModelAndView mv) {
-		mv.addObject("listing", productService.getProductsListings());
+	public ModelAndView getAllProducts(final ModelAndView mv, final Pageable pageable) {
+		mv.addObject("listing", productService.getProductsListings(pageable));
 		mv.addObject("product", new ProductForm());
 		mv.setViewName("productRegistry");
 		return mv;

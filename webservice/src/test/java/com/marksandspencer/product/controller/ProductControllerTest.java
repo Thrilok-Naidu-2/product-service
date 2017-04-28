@@ -30,7 +30,7 @@ public class ProductControllerTest {
 	@Test
 	public void shouldGetProductListingForJson() {
 		final ProductServiceImpl productService = mock(ProductServiceImpl.class);
-		when(productService.getProductsListings()).thenReturn(ProductFactory.getProductList());
+		when(productService.getProductsListings(pageable)).thenReturn(ProductFactory.getProductList());
 
 		given().accept(MediaType.APPLICATION_JSON_VALUE).standaloneSetup(new ProductController(productService))
 				.when().get(PRODUCT_PATH + "listing").then().statusCode(200)
@@ -40,7 +40,7 @@ public class ProductControllerTest {
 	@Test
 	public void shouldGetProductListingForXml() {
 		final ProductServiceImpl productService = mock(ProductServiceImpl.class);
-		when(productService.getProductsListings()).thenReturn(ProductFactory.getProductList());
+		when(productService.getProductsListings(pageable)).thenReturn(ProductFactory.getProductList());
 
 		given().accept(MediaType.APPLICATION_XML_VALUE).standaloneSetup(new ProductController(productService))
                 .when().get(PRODUCT_PATH + "listing").then().statusCode(200)

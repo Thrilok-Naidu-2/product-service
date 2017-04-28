@@ -4,6 +4,8 @@ import com.marksandspencer.product.domain.Product;
 import com.marksandspencer.product.domain.ProductListing;
 import com.marksandspencer.product.factory.ProductFactory;
 import com.marksandspencer.product.service.ProductService;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
@@ -12,8 +14,9 @@ import java.util.ArrayList;
 public class ProductServiceMockImpl implements ProductService {
 
 	@Override
-	public ArrayList<ProductListing> getProductsListings() {
-		return ProductFactory.getProductList();
+	public Page<ProductListing> getProductsListings(final Pageable pageable) {
+		//return ProductFactory.getProductList();
+		return null; //TODO fix this
 	}
 
 	@Override
@@ -45,7 +48,7 @@ public class ProductServiceMockImpl implements ProductService {
 		return ProductFactory.getProduct();
 	}
 
-	public ArrayList<ProductListing> searchProducts(final String productDescription, final String productCode) {
-		return ProductFactory.getProductList();
+	public Page<ProductListing> searchProducts(final String productDescription, final String productCode, final Pageable pageable) {
+		return null;
 	}
 }
