@@ -82,10 +82,10 @@ public class ProductController {
 	 * @return {@link ProductList}
 	 */
 	@RequestMapping(value = "/v1/search", method = RequestMethod.GET)
-	public ResponseEntity<Page<ProductListing>> searchProducts(final Pageable pageable , @RequestParam(value = "productDescription", required = false) final String descriptionRegex, @RequestParam(value = "productCode", required = false) final String codeRegex) {
+	public ResponseEntity<ProductList> searchProducts(final Pageable pageable , @RequestParam(value = "productDescription", required = false) final String descriptionRegex, @RequestParam(value = "productCode", required = false) final String codeRegex) {
 		//return new ResponseEntity<ProductList>()
 		 //return new ResponseEntity<Page<ProductListing>>(productService.searchProducts(descriptionRegex, codeRegex, pageable), HttpStatus.OK);
-		return new ResponseEntity<>(productService.searchProducts(descriptionRegex, codeRegex, pageable), HttpStatus.OK);
+		return new ResponseEntity(productService.searchProducts(descriptionRegex, codeRegex, pageable), HttpStatus.OK);
 	}
 
 	@ExceptionHandler(NoProductFoundException.class)

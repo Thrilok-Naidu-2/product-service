@@ -2,6 +2,7 @@ package com.marksandspencer.product.repository;
 
 import com.marksandspencer.product.domain.Product;
 import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.repository.PagingAndSortingRepository;
 import org.springframework.stereotype.Repository;
@@ -15,9 +16,9 @@ public interface ProductRepository extends PagingAndSortingRepository<Product, S
 
 	Product findProductByBarcodeAndStatus(String barcode, String status);
 
-	ArrayList<Product> findByArticleDescriptionMatchesRegex(String regex);
+	PageImpl<Product> findByArticleDescriptionMatchesRegex(Pageable pageable, String regex);
 
-    ArrayList<Product> findByArticleNoMatchesRegex(String regex);
+    PageImpl<Product> findByArticleNoMatchesRegex(Pageable pageable, String regex);
 
-	Page<Product> findByArticleDescriptionMatchesRegexAndArticleNoMatchesRegex(Pageable pageable, String descriptionRegex, String articleNoRegex);
+	PageImpl<Product> findByArticleDescriptionMatchesRegexAndArticleNoMatchesRegex(Pageable pageable, String descriptionRegex, String articleNoRegex);
 }

@@ -88,19 +88,18 @@ public class ProductServiceImpl implements ProductService {
 	}*/
 
 	@Override
-	public Page<ProductListing> searchProducts(final String productDescription, final String productCode, final Pageable pageable) {
+	public PageImpl<ProductListing> searchProducts(final String productDescription, final String productCode, final Pageable pageable) {
 
-		Page<Product> pageProduct = null;
+		PageImpl<Product> pageProduct = null;
 		if (StringUtils.isNotEmpty(productDescription) && StringUtils.isNotEmpty(productCode)) {
 			pageProduct = productRepository.findByArticleDescriptionMatchesRegexAndArticleNoMatchesRegex(pageable, productDescription, productCode);
+		} else if (StringUtils.isNotEmpty(productDescription) && StringUtils.isEmpty(productCode)) {
+			pageProduct = productRepository.findByArticleDescriptionMatchesRegex(pageable, productDescription);
+		} else if (StringUtils.isEmpty(productDescription) && StringUtils.isNotEmpty(productCode)) {
+			pageProduct = productRepository.findByArticleNoMatchesRegex(pageable, productCode);
 		}
 		final Page<ProductListing> pageProductListing = pageProduct.map(r -> new ProductListing(r.getArticleNo(), r.getArticleDescription(), r.getArticleType()));
-		return pageProductListing;
-		/*} else if (StringUtils.isNotEmpty(productDescription) && StringUtils.isEmpty(productCode)) {
-			return getProductListings(new ArrayList<>(productRepository.findByArticleDescriptionMatchesRegex(productDescription)));
-		} else if (StringUtils.isEmpty(productDescription) && StringUtils.isNotEmpty(productCode)) {
-			return getProductListings(new ArrayList<>(productRepository.findByArticleNoMatchesRegex(productCode)));
-		} else return new ArrayList<ProductListing>();*/
+		return (PageImpl<ProductListing>) pageProductListing;
 
 	}
 
