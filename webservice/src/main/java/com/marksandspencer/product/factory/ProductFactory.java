@@ -8,6 +8,7 @@ import org.apache.commons.lang3.StringUtils;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
+import java.util.List;
 import java.util.UUID;
 
 public class ProductFactory {
@@ -37,15 +38,31 @@ public class ProductFactory {
 		return productList;
 	}
 
+	public static List<Product> getProductsList() {
+		List list = new ArrayList();
+		list.add(ProductFactory.getProduct("1234"));
+		list.add(ProductFactory.getProduct("5678"));
+		return list;
+	}
+
+	/**
+	 * Default Product
+	 *
+	 * @return default mock product object
+	 */
+	public static Product getProduct() {
+		return ProductFactory.getProduct("1234");
+	}
+
 	/**
 	 * The fields of Product with mock data added in.
 	 *
 	 * @return mocked product object
 	 */
 
-	public static Product getProduct() {
+	public static Product getProduct(String articleNo) {
 		final Product product = new Product();
-		product.setArticleNo("1234");
+		product.setArticleNo(articleNo);
 		product.setArticleDescription("Trousers");
 		product.setArticleCategory("Casual Wear");
 		product.setWeight("2 kg");
