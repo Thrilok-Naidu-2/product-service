@@ -18,6 +18,8 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.util.List;
+
 @RestController
 @RequestMapping(value = "/api/products", produces = {"application/json", "application/xml"})
 public class ProductController {
@@ -41,7 +43,16 @@ public class ProductController {
 	@RequestMapping(value = "/v1/listing", method = RequestMethod.GET)
 	public ResponseEntity<ProductList> getAllProducts(final Pageable pageable) {
 		//return new ResponseEntity<Page<ProductListing>>(productService.getProductsListings(pageable),  HttpStatus.OK);
-		return new ResponseEntity<>(new ProductList((PageImpl<ProductListing>) productService.getProductsListings(pageable)),  HttpStatus.OK);
+		PageImpl pageImpl = (PageImpl<ProductListing>) productService.getProductsListings(pageable);
+		//final List<ProductListing> bobProductList = pageImpl.getContent();
+
+		final ProductList productList = new ProductList(pageImpl);
+		System.out.println("product list is :" + productList.toString());
+		System.out.println("Page content is :" + pageImpl.getContent());
+		final ResponseEntity responseEntity = new ResponseEntity(productList, HttpStatus.OK);
+		return responseEntity;
+
+		//return new ResponseEntity<>(new ProductList((PageImpl<ProductListing>) productService.getProductsListings(pageable)),  HttpStatus.OK);
 	}
 
     /**

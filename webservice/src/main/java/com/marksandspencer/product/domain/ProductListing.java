@@ -5,6 +5,7 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.fasterxml.jackson.annotation.JsonRootName;
 
+import javax.xml.bind.annotation.XmlElement;
 import javax.xml.bind.annotation.XmlRootElement;
 import javax.xml.bind.annotation.XmlType;
 
@@ -23,7 +24,7 @@ import javax.xml.bind.annotation.XmlType;
         "articleType"
 		})
 @JsonRootName(value = "listing")
-//@XmlRootElement(name = "listing")
+@XmlRootElement(name = "listing")
 public class ProductListing {
 
 	@JsonProperty
