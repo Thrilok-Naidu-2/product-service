@@ -155,6 +155,7 @@ public class ProductServiceTest {
 			productService.updateProduct(product);
 			fail("Expected an exception to be thrown as unable to find the service" );
 		} catch (NoProductFoundException e) {
+			System.out.print(e);
 			assertTrue(e.getMessage().equalsIgnoreCase("Unable to find the given Product:1234"));
 		}
 	}
