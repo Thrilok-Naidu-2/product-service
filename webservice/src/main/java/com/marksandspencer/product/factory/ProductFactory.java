@@ -13,6 +13,8 @@ import java.util.UUID;
 
 public class ProductFactory {
 
+	static final String DEFAULT_ARTICLE_NUMBER = "1234";
+
 	/**
 	 * Create a mock list of products.
 	 *
@@ -23,7 +25,7 @@ public class ProductFactory {
 		final ArrayList<ProductListing> productList = new ArrayList<ProductListing>();
 
 		final ProductListing list_one = new ProductListing();
-		list_one.setArticleNo("1234");
+		list_one.setArticleNo(DEFAULT_ARTICLE_NUMBER);
 		list_one.setArticleDescription("Lovely black dress");
 		list_one.setArticleType("Dress");
 
@@ -39,19 +41,19 @@ public class ProductFactory {
 	}
 
 	public static List<Product> getProductsList() {
-		List list = new ArrayList();
-		list.add(ProductFactory.getProduct("1234"));
+		final List list = new ArrayList();
+		list.add(ProductFactory.getProduct(DEFAULT_ARTICLE_NUMBER));
 		list.add(ProductFactory.getProduct("5678"));
 		return list;
 	}
 
 	/**
-	 * Default Product
+	 * Default Product.
 	 *
 	 * @return default mock product object
 	 */
 	public static Product getProduct() {
-		return ProductFactory.getProduct("1234");
+		return ProductFactory.getProduct(DEFAULT_ARTICLE_NUMBER);
 	}
 
 	/**
@@ -60,7 +62,7 @@ public class ProductFactory {
 	 * @return mocked product object
 	 */
 
-	public static Product getProduct(String articleNo) {
+	public static Product getProduct(final String articleNo) {
 		final Product product = new Product();
 		product.setArticleNo(articleNo);
 		product.setArticleDescription("Trousers");

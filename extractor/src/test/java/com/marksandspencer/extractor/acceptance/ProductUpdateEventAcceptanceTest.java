@@ -22,7 +22,10 @@ import org.springframework.test.context.junit4.SpringRunner;
 import java.util.Map;
 import java.util.concurrent.TimeUnit;
 
-import static org.mockito.Mockito.*;
+import static org.mockito.Matchers.anyString;
+import static org.mockito.Mockito.never;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.when;
 import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
 
 /**
@@ -67,7 +70,6 @@ public class ProductUpdateEventAcceptanceTest {
     @BeforeClass
     public static void setUpBeforeClass() throws Exception {
         System.setProperty("kafka.bootstrap-server", embeddedKafka.getBrokersAsString());
-        String brokerUrl = embeddedKafka.getBrokersAsString();
         final Map<String, Object> senderProps = KafkaTestUtils.senderProps(embeddedKafka.getBrokersAsString());
         final DefaultKafkaProducerFactory<Product, String> pf = new DefaultKafkaProducerFactory<>(senderProps);
         template = new KafkaTemplate<>(pf);
@@ -75,7 +77,7 @@ public class ProductUpdateEventAcceptanceTest {
 
     @Test
     public void processKafkaMessageForExistingProductShouldEmitEvents() throws Exception {
-        String messageForProdUpdate = FileUtils.readFile(updatedProductFileName);
+        final String messageForProdUpdate = FileUtils.readFile(updatedProductFileName);
         when(productRepository.findByArticleNo(mockedProductId)).thenReturn(product);
 
         putMessageOnKafka(topic, messageForProdUpdate);

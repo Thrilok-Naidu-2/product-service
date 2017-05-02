@@ -148,14 +148,13 @@ public class ProductServiceTest {
 	public void shouldThrowProductNotFoundException() {
 		final ProductRepository productRepository = mock(ProductRepository.class);
 		final ProductServiceImpl productService = new ProductServiceImpl(productRepository);
-		Product product = new Product();
+		final Product product = new Product();
 		product.setArticleNo(articleNo);
 		when(productRepository.findByArticleNo(articleNo)).thenReturn(null);
 		try {
 			productService.updateProduct(product);
 			fail("Expected an exception to be thrown as unable to find the service" );
 		} catch (NoProductFoundException e) {
-			System.out.print(e);
 			assertTrue(e.getMessage().equalsIgnoreCase("Unable to find the given Product:1234"));
 		}
 	}
