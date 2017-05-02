@@ -18,15 +18,14 @@ public class ProductServiceImpl implements ProductService {
 
 	private final ProductRepository productRepository;
 
+
 	public ProductServiceImpl(final ProductRepository productRepository) {
 		this.productRepository = productRepository;
 	}
 
 	@Override
 	public ArrayList<ProductListing> getProductsListings() {
-		return productRepository.findAll().stream()
-				.map(r -> new ProductListing(r.getArticleNo(), r.getArticleDescription(), r.getArticleType()))
-				.collect(Collectors.toCollection(ArrayList::new));
+		return getProductListings(new ArrayList<>(productRepository.findAll()));
 	}
 
 	@Override
@@ -70,11 +69,30 @@ public class ProductServiceImpl implements ProductService {
 	}
 
 	@Override
-	public String getArticleNoByUoM(final String UoM, final String creationStatus) {
-		return "Product-id-1234";
+	public Product getProductByBarcodeAndStatus(final String barcode, final String status) {
+		return productRepository.findProductByBarcodeAndStatus(barcode, status);
+	}
+
+	@Override
+	public ArrayList<ProductListing> searchProducts(final String productDescription, final String productCode) {
+
+		if (StringUtils.isNotEmpty(productDescription) && StringUtils.isNotEmpty(productCode)) {
+			return getProductListings(new ArrayList<>(productRepository.findByArticleDescriptionMatchesRegexAndArticleNoMatchesRegex(productDescription, productCode)));
+		} else if (StringUtils.isNotEmpty(productDescription) && StringUtils.isEmpty(productCode)) {
+			return getProductListings(new ArrayList<>(productRepository.findByArticleDescriptionMatchesRegex(productDescription)));
+		} else if (StringUtils.isEmpty(productDescription) && StringUtils.isNotEmpty(productCode)) {
+			return getProductListings(new ArrayList<>(productRepository.findByArticleNoMatchesRegex(productCode)));
+		} else return new ArrayList<ProductListing>();
+
 	}
 
 	private void save(final Product Product) {
         productRepository.save(Product);
     }
+
+	private ArrayList<ProductListing> getProductListings(final ArrayList<Product> products) {
+		return products.stream()
+				.map(r -> new ProductListing(r.getArticleNo(), r.getArticleDescription(), r.getArticleType()))
+				.collect(Collectors.toCollection(ArrayList::new));
+	}
 }

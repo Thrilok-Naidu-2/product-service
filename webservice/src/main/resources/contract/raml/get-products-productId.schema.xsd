@@ -10,8 +10,8 @@
                 <xs:element name="weight" type="xs:string" minOccurs="1"/>
                 <xs:element name="parentArticleNo" type="xs:string" minOccurs="1"/>
                 <xs:element name="merchandiseCat" type="xs:string" minOccurs="1"/>
-                <xs:element name="uoM" type="xs:string" minOccurs="1"/>
-                <xs:element name="creationStatus" type="xs:string" minOccurs="1"/>
+                <xs:element name="barcode" type="xs:string" minOccurs="1"/>
+                <xs:element name="status" type="xs:string" minOccurs="1"/>
                 <xs:element name="articleType" type="xs:string" minOccurs="1"/>
             </xs:sequence>
         </xs:complexType>

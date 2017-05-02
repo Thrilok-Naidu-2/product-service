@@ -23,8 +23,8 @@ import java.time.LocalDateTime;
         "weight",
         "parentArticleNo",
         "merchandiseCat",
-        "UoM",
-        "creationStatus",
+        "barcode",
+        "status",
         "articleType",
         "createdTimestamp",
         "createdOn",
@@ -37,8 +37,8 @@ import java.time.LocalDateTime;
         "weight",
         "parentArticleNo",
         "merchandiseCat",
-        "uoM",
-        "creationStatus",
+        "barcode",
+        "status",
         "articleType",
         "createdTimestamp",
         "createdOn",
@@ -95,12 +95,12 @@ public class Product {
 	private String articleDescription;
 
     @JsonProperty
-    @XStreamAlias("UoM")
-	private String uoM;
+    @XStreamAlias("barcode")
+	private String barcode;
 
     @JsonProperty
-    @XStreamAlias("CreationStatus")
-	private String creationStatus;
+    @XStreamAlias("status")
+	private String status;
 
     public String getArticleNo() {
         return articleNo;
@@ -182,20 +182,20 @@ public class Product {
         this.articleDescription = articleDescription;
     }
 
-    public String getUoM() {
-        return uoM;
+    public String getBarcode() {
+        return barcode;
     }
 
-    public void setUoM(final String uoM) {
-        this.uoM = uoM;
+    public void setBarcode(final String barcode) {
+        this.barcode = barcode;
     }
 
-    public String getCreationStatus() {
-        return creationStatus;
+    public String getStatus() {
+        return status;
     }
 
-    public void setCreationStatus(final String creationStatus) {
-        this.creationStatus = creationStatus;
+    public void setStatus(final String status) {
+        this.status = status;
     }
 
     @Override
@@ -239,10 +239,10 @@ public class Product {
         if (getArticleDescription() != null ? !getArticleDescription().equals(product.getArticleDescription()) : product.getArticleDescription() != null) {
             return false;
         }
-        if (getUoM() != null ? !getUoM().equals(product.getUoM()) : product.getUoM() != null) {
+        if (getBarcode() != null ? !getBarcode().equals(product.getBarcode()) : product.getBarcode() != null) {
             return false;
         }
-        return getCreationStatus() != null ? getCreationStatus().equals(product.getCreationStatus()) : product.getCreationStatus() == null;
+        return getStatus() != null ? getStatus().equals(product.getStatus()) : product.getStatus() == null;
     }
 
     @Override
@@ -257,8 +257,8 @@ public class Product {
         result = 31 * result + (getLastChange() != null ? getLastChange().hashCode() : 0);
         result = 31 * result + (getWeight() != null ? getWeight().hashCode() : 0);
         result = 31 * result + (getArticleDescription() != null ? getArticleDescription().hashCode() : 0);
-        result = 31 * result + (getUoM() != null ? getUoM().hashCode() : 0);
-        result = 31 * result + (getCreationStatus() != null ? getCreationStatus().hashCode() : 0);
+        result = 31 * result + (getBarcode() != null ? getBarcode().hashCode() : 0);
+        result = 31 * result + (getStatus() != null ? getStatus().hashCode() : 0);
         return result;
     }
 
@@ -275,8 +275,8 @@ public class Product {
                 + ", lastChange=" + lastChange
                 + ", weight='" + weight + '\''
                 + ", articleDescription='" + articleDescription + '\''
-                + ", UoM='" + uoM + '\''
-                + ", creationStatus='" + creationStatus + '\''
+                + ", barcode='" + barcode + '\''
+                + ", status='" + status + '\''
                 + '}';
     }
 }

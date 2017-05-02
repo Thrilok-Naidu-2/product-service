@@ -70,8 +70,8 @@ public class ProductFactory {
 		product.setWeight("2 kg");
 		product.setParentArticleNo("1-2-1");
 		product.setMerchandiseCat("Womenswear");
-		product.setUoM("1234");
-		product.setCreationStatus("Active");
+		product.setBarcode("1234");
+		product.setStatus("Active");
 		product.setArticleType("General");
 		return product;
 	}
@@ -92,8 +92,8 @@ public class ProductFactory {
 		product.setWeight("2 kg");
 		product.setParentArticleNo("1-2-1");
 		product.setMerchandiseCat("Womenswear");
-		product.setUoM("1234");
-		product.setCreationStatus("Active");
+		product.setBarcode("1234");
+		product.setStatus("Active");
 		product.setArticleType(productForm.getArticleType());
 		product.setCreatedOn(LocalDate.now());
 		product.setLastChange(LocalDate.now());
