@@ -148,7 +148,7 @@ public class ProductServiceTest {
 	public void shouldThrowProductNotFoundException() {
 		final ProductRepository productRepository = mock(ProductRepository.class);
 		final ProductServiceImpl productService = new ProductServiceImpl(productRepository);
-		final Product product = new Product();
+		Product product = new Product();
 		product.setArticleNo(articleNo);
 		when(productRepository.findByArticleNo(articleNo)).thenReturn(null);
 		try {
