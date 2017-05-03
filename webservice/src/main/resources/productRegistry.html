@@ -126,43 +126,32 @@
     </div>
 </div>
 
-<div class='pagination'>
-    <ul>
-        <li><a href='#'>Prev</a></li>
-        <li><a href='#'>1</a></li>
-        <li><a href='#'>2</a></li>
-        <li><a href='#'>3</a></li>
-        <li><a href='#'>4</a></li>
-        <li><a href='#'>5</a></li>
-        <li><a href='#'>Next</a></li>
-    </ul>
-    11
-</div>
 
 
 <!-- Pagination Bar -->
-<div th:fragment='paginationbar'>
-    <div class='pagination pagination-centered'>
-        <ul>
-            <li th:class='${listing.firstPage} ? "disabled" : ""'>
-            <span th:if='${listing.firstPage}'>← First</span>
-            <a th:if='${not page.firstPage}' th:href='@{${page.url}(page.page=1,page.size=${page.size})}'>← First</a>
+<div class="row">
+    <!--div class="form-group col-md-1">
+        <select class="form-control pagination" id="pageSizeSelect">
+            <option th:each="pageSize : ${pageSizes}" th:text="${pageSize}" th:value="${pageSize}" th:selected="${pageSize} == ${selectedPageSize}"></option>
+        </select>
+    </div-->
+    <div th:if="${listing.totalPages != 1}" class="form-group col-md-11 pagination-centered">
+        <ul class="pagination">
+            <li th:class="${listing.number == 0} ? disabled">
+                <a class="pageLink" th:href="@{/(pageSize=${selectedPageSize}, page=0)}">&laquo;</a>
             </li>
-            <li th:class='${page.hasPreviousPage} ? "" : "disabled"'>
-            <span th:if='${not page.hasPreviousPage}'>«</span>
-            <a th:if='${page.hasPreviousPage}' th:href='@{${page.url}(page.page=${page.number-1},page.size=${page.size})}' title='Go to previous page'>«</a>
+            <li th:class="${listing.number == 0} ? disabled">
+                <a class="pageLink" th:href="@{/(pageSize=${selectedPageSize}, page=${listing.number -1})}">&larr;</a>
             </li>
-            <li th:each='item : ${page.items}' th:class='${item.current} ? "active" : ""'>
-            <span th:if='${item.current}' th:text='${item.number}'>1</span>
-            <a th:if='${not item.current}' th:href='@{${page.url}(page.page=${item.number},page.size=${page.size})}'><span th:text='${item.number}'>1</span></a>
+            <li th:class="${listing.number == (page - 1)} ? 'active pointer-disabled'"
+                th:each="page : ${#numbers.sequence(0,{listing.totalPages - 1})}">
+                <a class="pageLink" th:href="@{/(pageSize=${selectedPageSize}, page=${page})}" th:text="${page}"></a>
             </li>
-            <li th:class='${page.hasNextPage} ? "" : "disabled"'>
-            <span th:if='${not page.hasNextPage}'>»</span>
-            <a th:if='${page.hasNextPage}' th:href='@{${page.url}(page.page=${page.number+1},page.size=${page.size})}' title='Go to next page'>»</a>
+            <li th:class="${listing.number + 1 == listing.totalPages} ? disabled">
+                <a class="pageLink" th:href="@{/(pageSize=${selectedPageSize}, page=${listing.number + 1})}">&rarr;</a>
             </li>
-            <li th:class='${page.lastPage} ? "disabled" : ""'>
-            <span th:if='${page.lastPage}'>Last →</span>
-            <a th:if='${not page.lastPage}' th:href='@{${page.url}(page.page=${page.totalPages},page.size=${page.size})}'>Last →</a>
+            <li th:class="${listing.number + 1 == listing.totalPages} ? disabled">
+                <a class="pageLink" th:href="@{/(pageSize=${selectedPageSize}, page=${listing.totalPages - 1})}">&raquo;</a>
             </li>
         </ul>
     </div>

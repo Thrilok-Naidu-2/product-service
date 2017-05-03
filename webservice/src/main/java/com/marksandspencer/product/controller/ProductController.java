@@ -36,34 +36,10 @@ public class ProductController {
      * Get Product Listing.
      * @return {@link ProductList}
      */
-	/*@RequestMapping(value = "/v1/listing", method = RequestMethod.GET)
-	public ResponseEntity<Page<ProductListing>> getAllProducts(final Pageable pageable) {
-		return new ResponseEntity<Page<ProductListing>>(productService.getProductsListings(pageable),  HttpStatus.OK);
-		//return new ResponseEntity<>(new ProductList(productService.getProductsListings(pageable)),  HttpStatus.OK);
-	}*/
 
 	@RequestMapping(value = "/v1/listing", method = RequestMethod.GET)
-	public ResponseEntity<ProductListing> getAllProducts(final Pageable pageable) {
-		//return new ResponseEntity<Page<ProductListing>>(productService.getProductsListings(pageable),  HttpStatus.OK);
-		//PageImpl pageImpl = (PageImpl<ProductListing>) productService.getProductsListings(pageable);
-		//final List<ProductListing> bobProductList = pageImpl.getContent();
-
-		//final ProductList productList = new ProductList(pageImpl);
-		//System.out.println("product list is :" + productList.toString());
-		//System.out.println("Page content is :" + pageImpl.getContent());
-		//final ResponseEntity responseEntity = new ResponseEntity(productList, HttpStatus.OK);
-		//return responseEntity;
-
-
-		// new bit for xml page issue
-		final PageWrapper<ProductListing> pagewrapper;
-		//pagewrapper = productService.getProductsListings(pageable);
-		//PageWrapper<ProductListing> page = new PageWrapper<ProductListing>  (productService.getProductsListings(pageable), "");
-
-		return new ResponseEntity(new PageWrapper<ProductListing>  ( productService.getProductsListings(pageable), ""),  HttpStatus.OK);
-
-
-		//return new ResponseEntity<>(new ProductList((PageImpl<ProductListing>) productService.getProductsListings(pageable)),  HttpStatus.OK);
+	public ResponseEntity<ProductList> getAllProducts(final Pageable pageable) {
+		return new ResponseEntity(new ProductList((PageImpl<ProductListing>) productService.getProductsListings(pageable)),  HttpStatus.OK);
 	}
 
     /**
