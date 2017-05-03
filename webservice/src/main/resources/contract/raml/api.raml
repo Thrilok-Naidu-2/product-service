@@ -61,26 +61,26 @@ traits: !include common-traits.yaml
       200:
         body:
           application/json:
-            schema: !include get-products-productId.schema.json
-            example: !include get-products-productId-200.example.json
+            schema: !include get-products-articleNo.schema.json
+            example: !include get-products-articleNo-200.example.json
           application/xml:
-            schema: !include get-products-productId.schema.xsd
-            example: !include get-products-productId-200.example.xml
+            schema: !include get-products-articleNo.schema.xsd
+            example: !include get-products-articleNo-200.example.xml
   post:
     description: This will updateproduct an existing product entry
     securedBy: basic
     is: [with-common-error-responses-json,with-common-error-responses-xml]
     body:
       application/json:
-        schema: !include post-products-productId.schema.json
-        example: !include post-products-productId-200.example.json
+        schema: !include post-products-articleNo.schema.json
+        example: !include post-products-articleNo-200.example.json
       application/xml:
-        schema: !include post-products-productId.schema.xsd
-        example: !include post-products-productId-200.example.xml
+        schema: !include post-products-articleNo.schema.xsd
+        example: !include post-products-articleNo-200.example.xml
     responses:
       200:
         description: Successful edit of product
-        body: 
+        body:
           application/json:
             schema: common-error-response-json
             example: |
@@ -99,11 +99,11 @@ traits: !include common-traits.yaml
       200:
         body:
           application/json:
-            schema: !include get-products-productId.schema.json
-            example: !include get-products-productId-200.example.json
+            schema: !include get-products-articleNo.schema.json
+            example: !include get-products-articleNo-200.example.json
           application/xml:
-            schema: !include get-products-productId.schema.xsd
-            example: !include get-products-productId-200.example.xml
+            schema: !include get-products-articleNo.schema.xsd
+            example: !include get-products-articleNo-200.example.xml
 
 /search:
   description: listing of products matching regex from query parameters
