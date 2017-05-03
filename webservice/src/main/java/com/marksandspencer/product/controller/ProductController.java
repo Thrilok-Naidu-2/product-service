@@ -1,5 +1,6 @@
 package com.marksandspencer.product.controller;
 
+import com.marksandspencer.product.domain.PageWrapper;
 import com.marksandspencer.product.domain.Product;
 import com.marksandspencer.product.domain.ProductList;
 import com.marksandspencer.product.domain.ProductListing;
@@ -11,6 +12,7 @@ import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -41,16 +43,25 @@ public class ProductController {
 	}*/
 
 	@RequestMapping(value = "/v1/listing", method = RequestMethod.GET)
-	public ResponseEntity<ProductList> getAllProducts(final Pageable pageable) {
+	public ResponseEntity<ProductListing> getAllProducts(final Pageable pageable) {
 		//return new ResponseEntity<Page<ProductListing>>(productService.getProductsListings(pageable),  HttpStatus.OK);
-		PageImpl pageImpl = (PageImpl<ProductListing>) productService.getProductsListings(pageable);
+		//PageImpl pageImpl = (PageImpl<ProductListing>) productService.getProductsListings(pageable);
 		//final List<ProductListing> bobProductList = pageImpl.getContent();
 
-		final ProductList productList = new ProductList(pageImpl);
-		System.out.println("product list is :" + productList.toString());
-		System.out.println("Page content is :" + pageImpl.getContent());
-		final ResponseEntity responseEntity = new ResponseEntity(productList, HttpStatus.OK);
-		return responseEntity;
+		//final ProductList productList = new ProductList(pageImpl);
+		//System.out.println("product list is :" + productList.toString());
+		//System.out.println("Page content is :" + pageImpl.getContent());
+		//final ResponseEntity responseEntity = new ResponseEntity(productList, HttpStatus.OK);
+		//return responseEntity;
+
+
+		// new bit for xml page issue
+		final PageWrapper<ProductListing> pagewrapper;
+		//pagewrapper = productService.getProductsListings(pageable);
+		//PageWrapper<ProductListing> page = new PageWrapper<ProductListing>  (productService.getProductsListings(pageable), "");
+
+		return new ResponseEntity(new PageWrapper<ProductListing>  ( productService.getProductsListings(pageable), ""),  HttpStatus.OK);
+
 
 		//return new ResponseEntity<>(new ProductList((PageImpl<ProductListing>) productService.getProductsListings(pageable)),  HttpStatus.OK);
 	}
@@ -87,6 +98,7 @@ public class ProductController {
 		 //return new ResponseEntity<Page<ProductListing>>(productService.searchProducts(descriptionRegex, codeRegex, pageable), HttpStatus.OK);
 		return new ResponseEntity(productService.searchProducts(descriptionRegex, codeRegex, pageable), HttpStatus.OK);
 	}
+
 
 	@ExceptionHandler(NoProductFoundException.class)
 	public ResponseEntity<MessageResponse> noServiceFoundExceptionHandler(final NoProductFoundException ex) {

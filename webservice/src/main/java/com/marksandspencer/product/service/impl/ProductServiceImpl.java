@@ -1,5 +1,6 @@
 package com.marksandspencer.product.service.impl;
 
+import com.marksandspencer.product.domain.PageWrapper;
 import com.marksandspencer.product.domain.Product;
 import com.marksandspencer.product.domain.ProductListing;
 import com.marksandspencer.product.exception.NoProductFoundException;
@@ -26,12 +27,13 @@ public class ProductServiceImpl implements ProductService {
 	}
 
 	@Override
-	public PageImpl<ProductListing> getProductsListings(final Pageable pageable) {
+	public Page<ProductListing> getProductsListings(final Pageable pageable) {
 		final Page<Product> pageProduct = productRepository.findAll(pageable);
 		// now make the page ProductListing object
 		final Page<ProductListing> pageProductListing = pageProduct.map(r -> new ProductListing(r.getArticleNo(), r.getArticleDescription(), r.getArticleType()));
-		final PageImpl pageImpl = (PageImpl<ProductListing>) pageProductListing;
-		return pageImpl;
+		//final PageImpl pageImpl = (PageImpl<ProductListing>) pageProductListing;
+		//final PageWrapper pageImpl = (PageWrapper<ProductListing>) pageProductListing;
+		return pageProductListing;
 	}
 
 	@Override
