@@ -9,6 +9,7 @@ import com.github.fge.jsonschema.main.JsonValidator;
 import com.marksandspencer.product.domain.Product;
 import com.marksandspencer.product.domain.ProductIds;
 import com.marksandspencer.product.domain.ProductList;
+import com.marksandspencer.product.domain.ProductsList;
 import com.marksandspencer.product.domain.response.MessageResponse;
 import com.marksandspencer.product.exception.NoProductFoundException;
 import com.marksandspencer.product.service.ProductService;
@@ -85,7 +86,7 @@ public class ProductController {
 		try {
 			final ProcessingReport report = getJsonValidationReport(productIds);
 			if (report.isSuccess()) {
-				return new ResponseEntity<>(productService.getProductByArticleNo(productIds.getProductId()), HttpStatus.OK);
+				return new ResponseEntity<>(new ProductsList(productService.getProductByArticleNo(productIds.getProductId())), HttpStatus.OK);
 			} else {
 				msg.setMessage(report.toString());
 				return new ResponseEntity<>(msg, HttpStatus.BAD_REQUEST);

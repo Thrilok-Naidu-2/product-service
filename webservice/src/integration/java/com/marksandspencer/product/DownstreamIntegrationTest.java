@@ -110,7 +110,7 @@ public class DownstreamIntegrationTest {
 				.post(path + V1 + "details")
 				.then()
 				.statusCode(200)
-				.body("products.size()", equalTo(initialData.size()));
+				.body("products.listing.size()", equalTo(initialData.size()));
 	}
 
 	private JsonNode getJsonObjectFromFile(final String fileName) {

@@ -73,7 +73,7 @@ public class AcceptanceTest {
 		when(mockProductService.getProductByArticleNo(articleNos)).thenReturn(ProductFactory.getProductsList());
 
 		given().config(relaxedValidationConfig).contentType(ContentType.JSON).body("{\"productId\":[\""+articleNo+"\",\""+articleNo2+"\"]" + "\n}")
-				.post(path).then().statusCode(HttpStatus.SC_OK).body("articleNo", equalTo(Arrays.asList(articleNo, articleNo2)));
+				.post(path).then().statusCode(HttpStatus.SC_OK).body("products.listing.articleNo", equalTo(Arrays.asList(articleNo, articleNo2)));
 		verify(mockProductService, times(1)).getProductByArticleNo(anyList());
 	}
 }

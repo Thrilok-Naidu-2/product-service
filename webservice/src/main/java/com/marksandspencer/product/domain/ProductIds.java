@@ -20,8 +20,6 @@ import java.util.List;
         "productId"
         })
 @XmlRootElement(name = "service")
-// This is the annotation for MongoDB
-@Document(collection = "ProductIds")
 public class ProductIds {
 
     @JsonProperty("productId")
