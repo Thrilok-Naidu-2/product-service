@@ -2,18 +2,13 @@ package com.marksandspencer.product.controller;
 
 import com.marksandspencer.product.factory.ProductFactory;
 import com.marksandspencer.product.service.impl.ProductServiceImpl;
-import io.restassured.http.ContentType;
 import org.junit.Test;
 import org.springframework.http.MediaType;
-
-
-import java.util.Arrays;
 
 
 import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInClasspath;
 import static io.restassured.module.mockmvc.RestAssuredMockMvc.given;
 import static io.restassured.module.mockmvc.matcher.RestAssuredMockMvcMatchers.matchesXsdInClasspath;
-
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
