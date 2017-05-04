@@ -1,18 +1,15 @@
 package com.marksandspencer.product.controller;
 
-import com.marksandspencer.product.domain.PageWrapper;
 import com.marksandspencer.product.domain.Product;
 import com.marksandspencer.product.domain.ProductList;
 import com.marksandspencer.product.domain.ProductListing;
 import com.marksandspencer.product.domain.response.MessageResponse;
 import com.marksandspencer.product.exception.NoProductFoundException;
 import com.marksandspencer.product.service.ProductService;
-import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -20,7 +17,6 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RestController;
 
-import java.util.List;
 
 @RestController
 @RequestMapping(value = "/api/products", produces = {"application/json", "application/xml"})
@@ -70,9 +66,7 @@ public class ProductController {
 	 */
 	@RequestMapping(value = "/v1/search", method = RequestMethod.GET)
 	public ResponseEntity<ProductList> searchProducts(final Pageable pageable , @RequestParam(value = "productDescription", required = false) final String descriptionRegex, @RequestParam(value = "productCode", required = false) final String codeRegex) {
-		//return new ResponseEntity<ProductList>()
-		 //return new ResponseEntity<Page<ProductListing>>(productService.searchProducts(descriptionRegex, codeRegex, pageable), HttpStatus.OK);
-		return new ResponseEntity(productService.searchProducts(descriptionRegex, codeRegex, pageable), HttpStatus.OK);
+		return new ResponseEntity(new ProductList((PageImpl<ProductListing>) productService.searchProducts(descriptionRegex, codeRegex, pageable)), HttpStatus.OK);
 	}
 
 

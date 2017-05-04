@@ -24,7 +24,7 @@ import javax.xml.bind.annotation.XmlType;
         "articleType"
 		})
 @JsonRootName(value = "listing")
-@XmlRootElement(name = "listing")
+//@XmlRootElement(name = "listing")
 public class ProductListing {
 
 	@JsonProperty

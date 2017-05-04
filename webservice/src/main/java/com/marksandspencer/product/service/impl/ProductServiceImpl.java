@@ -1,6 +1,5 @@
 package com.marksandspencer.product.service.impl;
 
-import com.marksandspencer.product.domain.PageWrapper;
 import com.marksandspencer.product.domain.Product;
 import com.marksandspencer.product.domain.ProductListing;
 import com.marksandspencer.product.exception.NoProductFoundException;
@@ -29,10 +28,7 @@ public class ProductServiceImpl implements ProductService {
 	@Override
 	public Page<ProductListing> getProductsListings(final Pageable pageable) {
 		final Page<Product> pageProduct = productRepository.findAll(pageable);
-		// now make the page ProductListing object
 		final Page<ProductListing> pageProductListing = pageProduct.map(r -> new ProductListing(r.getArticleNo(), r.getArticleDescription(), r.getArticleType()));
-		//final PageImpl pageImpl = (PageImpl<ProductListing>) pageProductListing;
-		//final PageWrapper pageImpl = (PageWrapper<ProductListing>) pageProductListing;
 		return pageProductListing;
 	}
 
@@ -75,19 +71,6 @@ public class ProductServiceImpl implements ProductService {
 	public Product getProductByBarcodeAndStatus(final String barcode, final String status) {
 		return productRepository.findProductByBarcodeAndStatus(barcode, status);
 	}
-
-	/*@Override
-	public ArrayList<ProductListing> searchProducts(final Pageable pageable, final String productDescription, final String productCode) {
-
-		if (StringUtils.isNotEmpty(productDescription) && StringUtils.isNotEmpty(productCode)) {
-			return getProductListings(new ArrayList<>(productRepository.findByArticleDescriptionMatchesRegexAndArticleNoMatchesRegex(productDescription, productCode)));
-		} else if (StringUtils.isNotEmpty(productDescription) && StringUtils.isEmpty(productCode)) {
-			return getProductListings(new ArrayList<>(productRepository.findByArticleDescriptionMatchesRegex(productDescription)));
-		} else if (StringUtils.isEmpty(productDescription) && StringUtils.isNotEmpty(productCode)) {
-			return getProductListings(new ArrayList<>(productRepository.findByArticleNoMatchesRegex(productCode)));
-		} else return new ArrayList<ProductListing>();
-
-	}*/
 
 	@Override
 	public PageImpl<ProductListing> searchProducts(final String productDescription, final String productCode, final Pageable pageable) {
