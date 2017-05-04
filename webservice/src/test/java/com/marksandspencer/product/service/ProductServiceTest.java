@@ -10,7 +10,9 @@ import com.marksandspencer.product.service.impl.ProductServiceImpl;
 import org.junit.Test;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collections;
+import java.util.List;
 
 import static org.hamcrest.CoreMatchers.is;
 import static org.junit.Assert.assertNotNull;
@@ -31,6 +33,10 @@ public class ProductServiceTest {
     private static final String active = "Active";
 
     private static final String barcode = "999999";
+
+	private final String articleNo2 = "5678";
+
+	private final List<String> articleNos =  Arrays.asList(articleNo, articleNo2);
 
 	@Test
 	public void shouldGetProductListing() {
@@ -214,5 +220,16 @@ public class ProductServiceTest {
 		assertTrue(listing.size() == 0);
 
 		verifyZeroInteractions(productRepository);
+	}
+
+	@Test
+	public void shouldGetProductByProductId() {
+		final ProductRepository productRepository = mock(ProductRepository.class);
+		final ProductServiceImpl productService = new ProductServiceImpl(productRepository);
+		when(productRepository.findByArticleNoIn(articleNos)).thenReturn(ProductFactory.getProductsList());
+
+		final List<Product> listing = productService.getProductByArticleNo(articleNos);
+
+		assertTrue(listing.size() == 2);
 	}
 }
