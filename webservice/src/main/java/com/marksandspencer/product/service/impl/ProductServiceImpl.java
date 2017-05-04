@@ -10,6 +10,7 @@ import org.apache.commons.lang.StringUtils;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
+import java.util.List;
 import java.util.stream.Collectors;
 
 @Service
@@ -30,6 +31,11 @@ public class ProductServiceImpl implements ProductService {
 	@Override
 	public Product getProductByArticleNo(final String articleNo) {
 		return productRepository.findByArticleNo(articleNo);
+	}
+
+	@Override
+	public List<Product> getProductByArticleNo(final List<String> articleNos) {
+		return productRepository.findByArticleNoIn(articleNos);
 	}
 
 	@Override

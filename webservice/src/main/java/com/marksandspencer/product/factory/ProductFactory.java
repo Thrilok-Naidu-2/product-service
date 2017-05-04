@@ -8,9 +8,12 @@ import org.apache.commons.lang3.StringUtils;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
+import java.util.List;
 import java.util.UUID;
 
 public class ProductFactory {
+
+	static final String DEFAULT_ARTICLE_NUMBER = "1234";
 
 	/**
 	 * Create a mock list of products.
@@ -22,7 +25,7 @@ public class ProductFactory {
 		final ArrayList<ProductListing> productList = new ArrayList<ProductListing>();
 
 		final ProductListing list_one = new ProductListing();
-		list_one.setArticleNo("1234");
+		list_one.setArticleNo(DEFAULT_ARTICLE_NUMBER);
 		list_one.setArticleDescription("Lovely black dress");
 		list_one.setArticleType("Dress");
 
@@ -37,6 +40,21 @@ public class ProductFactory {
 		return productList;
 	}
 
+	public static List<Product> getProductsList() {
+		final List list = new ArrayList();
+		list.add(ProductFactory.getProduct(DEFAULT_ARTICLE_NUMBER));
+		list.add(ProductFactory.getProduct("5678"));
+		return list;
+	}
+
+	/**
+	 * Default Product.
+	 *
+	 * @return default mock product object
+	 */
+	public static Product getProduct() {
+		return ProductFactory.getProduct(DEFAULT_ARTICLE_NUMBER);
+	}
 
 	/**
 	 * The fields of Product with mock data added in.
@@ -44,9 +62,9 @@ public class ProductFactory {
 	 * @return mocked product object
 	 */
 
-	public static Product getProduct() {
+	public static Product getProduct(final String articleNo) {
 		final Product product = new Product();
-		product.setArticleNo("1234");
+		product.setArticleNo(articleNo);
 		product.setArticleDescription("Trousers");
 		product.setArticleCategory("Casual Wear");
 		product.setWeight("2 kg");

@@ -15,9 +15,13 @@ import org.springframework.boot.test.mock.mockito.MockBean;
 import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.context.junit4.SpringRunner;
 
+import java.util.Arrays;
+import java.util.List;
+
 import static io.restassured.RestAssured.given;
 import static org.hamcrest.core.IsEqual.equalTo;
-import static org.mockito.Matchers.any;
+import static org.mockito.Matchers.anyList;
+import static org.mockito.Matchers.anyString;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
@@ -44,6 +48,12 @@ public class AcceptanceTest {
 
 	private final String articleNo = "1234";
 
+	private final String articleNo2 = "5678";
+
+	private final List<String> articleNos =  Arrays.asList(articleNo, articleNo2);
+
+	private final String getProductByProductId = "details";
+
 	private final RestAssuredConfig relaxedValidationConfig = RestAssured.config().sslConfig(new SSLConfig().relaxedHTTPSValidation());
 
 	@Test
@@ -53,6 +63,21 @@ public class AcceptanceTest {
 
 		given().config(relaxedValidationConfig).contentType(ContentType.JSON)
 				.get(path).then().statusCode(HttpStatus.SC_OK).body("articleNo", equalTo(articleNo));
-		verify(mockProductService, times(1)).getProductByArticleNo(any());
+		verify(mockProductService, times(1)).getProductByArticleNo(anyString());
+	}
+
+	@Test
+	public void shouldGetProducts() {
+		final String path = baseUrl + port + productServiceUri + getProductByProductId;
+		when(mockProductService.getProductByArticleNo(articleNos)).thenReturn(ProductFactory.getProductsList());
+
+		given().config(relaxedValidationConfig).contentType(ContentType.JSON).body("{\"productId\":[\""
+				+ articleNo
+				+ "\",\""
+				+ articleNo2
+				+ "\"]"
+				+ "\n}")
+				.post(path).then().statusCode(HttpStatus.SC_OK).body("products.listing.articleNo", equalTo(Arrays.asList(articleNo, articleNo2)));
+		verify(mockProductService, times(1)).getProductByArticleNo(anyList());
 	}
 }
