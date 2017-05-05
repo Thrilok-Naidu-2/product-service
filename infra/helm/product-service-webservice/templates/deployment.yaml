@@ -12,7 +12,7 @@ spec:
   replicas: {{default 1 .Values.replicas }}
   template:
     metadata:
-      name: {{ .Values.name }}-app
+      name: {{ template "fullname" . }}-app
       namespace: {{ .Values.namespace }}
       labels:
         app: {{ template "fullname" . }}
