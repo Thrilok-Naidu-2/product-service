@@ -71,16 +71,9 @@ public class ProductControllerTest {
 
 	@Before
 	public void setup() {
-		RestAssuredMockMvcConfig config = new RestAssuredMockMvcConfig();
-		//config.s
-
+		final RestAssuredMockMvcConfig config = new RestAssuredMockMvcConfig();
 		MockMvcBuilders.standaloneSetup(productController).setCustomArgumentResolvers(new PageableHandlerMethodArgumentResolver());
 		MockitoAnnotations.initMocks(this);
-
-		//standaloneSetup(productController);
-		//RestAssuredMockMvcBuilders.
-		//productController.
-				//.setCustomArgumentResolvers(new PageableHandlerMethodArgumentResolver()).build();
 	}
 
 
@@ -127,7 +120,7 @@ public class ProductControllerTest {
     @Ignore
 	@Test
 	public void shouldFindProductByDescriptionAndCodeRegexForJson() {
-		PageRequest pReq = new PageRequest(0, 7);
+		final PageRequest pReq = new PageRequest(0, 7);
 
 
 		final ProductServiceImpl productService = mock(ProductServiceImpl.class);
