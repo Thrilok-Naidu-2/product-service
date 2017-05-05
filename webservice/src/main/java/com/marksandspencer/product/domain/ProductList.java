@@ -19,7 +19,7 @@ import java.util.List;
 		})
 @XmlType(propOrder = {
 		"listing"
-})
+		})
 @JsonRootName(value = "products")
 // the below two lines put a wrapper around the json
 @JsonTypeInfo(use = JsonTypeInfo.Id.NAME, include = JsonTypeInfo.As.WRAPPER_OBJECT)
