@@ -15,8 +15,7 @@ public class ProductServiceMockImpl implements ProductService {
 
 	@Override
 	public Page<ProductListing> getProductsListings(final Pageable pageable) {
-		//return ProductFactory.getProductList();
-		return ProductFactory.getProductList(); //TODO fix this
+		return ProductFactory.getProductList(); 
 	}
 
 	@Override
