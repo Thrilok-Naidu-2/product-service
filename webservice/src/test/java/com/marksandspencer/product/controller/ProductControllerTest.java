@@ -118,7 +118,7 @@ public class ProductControllerTest {
     }
 
     @Ignore
-	@Test
+	@Test 
 	public void shouldFindProductByDescriptionAndCodeRegexForJson() {
 		final PageRequest pReq = new PageRequest(0, 7);
 
