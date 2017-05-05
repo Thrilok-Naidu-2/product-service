@@ -2,3 +2,4 @@
 
 * Making a change for docker practice again
 * Concourse test 02
+* Fixed product service deployment
