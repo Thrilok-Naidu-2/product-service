@@ -34,6 +34,7 @@ import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.context.WebApplicationContext;
 
 
+
 import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInClasspath;
 import static io.restassured.module.mockmvc.RestAssuredMockMvc.given;
 import static io.restassured.module.mockmvc.RestAssuredMockMvc.standaloneSetup;
@@ -168,5 +169,17 @@ public class ProductControllerTest {
                 .when().get(PRODUCT_PATH + "details?barcode=999999&status=Active").then().statusCode(200)
                 .assertThat().body(matchesJsonSchemaInClasspath("contract/raml/get-products-productId.schema.json"));
 	}
+
+
+    @Test
+    public void shouldGetProductByBarcodeAndStatusForXml() {
+        final ProductServiceImpl productService = mock(ProductServiceImpl.class);
+        when(productService.getProductByBarcodeAndStatus(barcode, active)).thenReturn(ProductFactory.getProduct());
+
+        given().accept(MediaType.APPLICATION_XML_VALUE).standaloneSetup(new ProductController(productService))
+                .when().get(PRODUCT_PATH + "details?barcode=999999&status=Active").then().statusCode(200)
+                .assertThat().body(matchesXsdInClasspath("contract/raml/get-products-productId.schema.xsd"));
+    }
+
 
 }

@@ -7,6 +7,7 @@ import com.marksandspencer.product.service.ProductService;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
+import java.util.List;
 
 
 @Service
@@ -19,6 +20,10 @@ public class ProductServiceMockImpl implements ProductService {
 	}
 
 	@Override
+	public List<Product> getProductByArticleNo(final List<String> articleNo) {
+		return ProductFactory.getProductsList();
+	}
+
 	public Product getProductByArticleNo(final String articleNo) {
 		return ProductFactory.getProduct();
 	}

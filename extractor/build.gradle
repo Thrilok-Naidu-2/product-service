@@ -1,6 +1,8 @@
 //Product-Service-gradle
 plugins {
     id "com.marksandspencer.spring-boot" version "1.0"
+    id "com.marksandspencer.acceptance-test" version "1.0.2"
+    id "com.marksandspencer.integration-test" version "1.0.1"
     id "java"
 }
 
@@ -47,7 +49,6 @@ test {
 
 dependencies {
     compile "com.marksandspencer:mands-springboot-logging:1.0.0"
-    compile "com.marksandspencer:mands-springboot-hystrix:1.0.0"
     compile "org.springframework.boot:spring-boot-starter-data-mongodb:1.4.3.RELEASE"
     compile "com.github.fge:json-schema-validator:2.2.6"
     compile "org.apache.tomcat.embed:tomcat-embed-core"

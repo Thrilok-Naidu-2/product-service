@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Product>
+    <ParentArticleNo>000000000021200085</ParentArticleNo>
+    <ArticleType>Z002</ArticleType>
+    <MerchandiseCat>A51020102</MerchandiseCat>
+    <ArticleNo>000000021200085001</ArticleNo>
+    <ArticleCategory>02</ArticleCategory>
+    <CreatedTimestamp>2017-03-14T13:23:03</CreatedTimestamp>
+    <CreatedOn>20110217</CreatedOn>
+    <LastChange>20170314</LastChange>
+    <Weight>100.00</Weight>
+    <ArticleDescription>
+        <Function>005</Function>
+        <ArticleDesc>1136  PANA PTX60 H/THEA  Y0, 1SIZE</ArticleDesc>
+    </ArticleDescription>
+</Product>

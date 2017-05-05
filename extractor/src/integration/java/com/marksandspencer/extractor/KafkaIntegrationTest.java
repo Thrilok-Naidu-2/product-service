@@ -1,4 +1,4 @@
-package com.marksandspencer.extractor.integration;
+package com.marksandspencer.extractor;
 
 import com.marksandspencer.extractor.domain.Product;
 import com.marksandspencer.extractor.kafka.Listener;
@@ -87,13 +87,13 @@ public class KafkaIntegrationTest {
         putMessageOnKafka(topic, productMessage );
         listener.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
         Thread.sleep(100);
-        Product updatedProduct = (Product) FileUtils.convertXmlFileToObject(updatedProductFileName, Product.class);
-        String messageForProdUpdate = FileUtils.readFile(updatedProductFileName);
+        final Product updatedProduct = (Product) FileUtils.convertXmlFileToObject(updatedProductFileName, Product.class);
+        final String messageForProdUpdate = FileUtils.readFile(updatedProductFileName);
 
         putMessageOnKafka(topic, messageForProdUpdate );
         listener.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
         Thread.sleep(100);
-        Product productFromDb = findByArticleNo(articleNo);
+        final Product productFromDb = findByArticleNo(articleNo);
         assertThat(productFromDb).isNotNull();
         assertThat(productFromDb.getArticleType()).isEqualTo(updatedProduct.getArticleType());
     }

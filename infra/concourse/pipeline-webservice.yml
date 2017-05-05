@@ -647,7 +647,7 @@ jobs:
             path: ../gradlew
             args:
               - soaptest
-              - -Phost=registry-service.devk8s.mnsdigital.io
+              - -Phost=product-service.devk8s.mnsdigital.io
         on_failure:
           try:
             do:
@@ -872,7 +872,7 @@ jobs:
             path: ../gradlew
             args:
               - soaptest
-              - -Phost=registry-service.testk8s.mnsdigital.io
+              - -Phost=product-service.testk8s.mnsdigital.io
         on_failure:
           try:
             do:

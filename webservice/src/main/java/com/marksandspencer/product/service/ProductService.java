@@ -7,12 +7,15 @@ import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 
 import java.util.ArrayList;
+import java.util.List;
 
 public interface ProductService {
 
 	Page<ProductListing> getProductsListings(final Pageable pageable);
 
 	Product getProductByArticleNo(final String articleNo);
+
+	List<Product> getProductByArticleNo(final List<String> articleNos);
 
 	Product addProduct(final Product product);
 

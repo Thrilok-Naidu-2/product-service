@@ -7,12 +7,16 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.data.repository.PagingAndSortingRepository;
 import org.springframework.stereotype.Repository;
 
+import java.util.List;
+
 import java.util.ArrayList;
 
 @Repository
 public interface ProductRepository extends PagingAndSortingRepository<Product, String> {
 
 	Product findByArticleNo(String articleNo);
+
+	List<Product> findByArticleNoIn(List<String> articleNos);
 
 	Product findProductByBarcodeAndStatus(String barcode, String status);
 
