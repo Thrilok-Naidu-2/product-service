@@ -16,8 +16,6 @@ import org.springframework.data.web.PageableHandlerMethodArgumentResolver;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.setup.MockMvcBuilders;
 
-import java.util.ArrayList;
-
 import static org.hamcrest.Matchers.is;
 import static org.mockito.BDDMockito.given;
 import static org.mockito.Matchers.any;
@@ -48,7 +46,7 @@ public class ProductWebControllerTest {
     @Test
     public void shouldGetProductListing() throws Exception {
 		final Page<ProductListing> listing = ProductFactory.getProductList();
-		PageRequest pageRequest = new PageRequest(0,7);
+		final PageRequest pageRequest = new PageRequest(0, 7);
         given(productServiceMock.getProductsListings(any())).willReturn(ProductFactory.getProductList());
         mockMvc.perform(get("/"))
                 .andExpect(status().isOk())

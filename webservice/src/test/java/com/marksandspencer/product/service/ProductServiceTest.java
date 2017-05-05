@@ -12,7 +12,6 @@ import org.junit.Test;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.Pageable;
 
-import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
@@ -187,7 +186,7 @@ public class ProductServiceTest {
 
 		final PageImpl<ProductListing> listing = productService.searchProducts(description, code, null);
 
-		verify(productRepository, times(1)).findByArticleDescriptionMatchesRegexAndArticleNoMatchesRegex(null,description, code);
+		verify(productRepository, times(1)).findByArticleDescriptionMatchesRegexAndArticleNoMatchesRegex(null, description, code);
 
 	}
 
@@ -201,7 +200,7 @@ public class ProductServiceTest {
 
 		final PageImpl<ProductListing> listing = productService.searchProducts(description, code, null);
 
-		verify(productRepository, times(1)).findByArticleDescriptionMatchesRegex(null,description);
+		verify(productRepository, times(1)).findByArticleDescriptionMatchesRegex(null, description);
 
 	}
 
@@ -215,7 +214,7 @@ public class ProductServiceTest {
 
 		final PageImpl<ProductListing> listing = productService.searchProducts(description, code, null);
 
-		verify(productRepository, times(1)).findByArticleNoMatchesRegex(null,code);
+		verify(productRepository, times(1)).findByArticleNoMatchesRegex(null, code);
 
 	}
 
