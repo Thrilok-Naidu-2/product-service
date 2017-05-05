@@ -23,26 +23,6 @@ public class ProductFactory {
 	 * @return list of mocked products
 	 */
 	public static PageImpl<ProductListing> getProductList() {
-		//TODO - return a pageable object
-
-		/*final ArrayList<ProductListing> productList = new ArrayList<ProductListing>();
-
-		final ProductListing list_one = new ProductListing();
-		list_one.setArticleNo(DEFAULT_ARTICLE_NUMBER);
-		list_one.setArticleDescription("Lovely black dress");
-		list_one.setArticleType("Dress");
-
-		final ProductListing list_two = new ProductListing();
-		list_two.setArticleNo("78945");
-		list_two.setArticleDescription("Suave blue trousers");
-		list_two.setArticleType("Trousers");
-
-		productList.add(list_one);
-		productList.add(list_two);
-
-		return productList;*/
-
-
 
 		final List<ProductListing> productListings  = new ArrayList<ProductListing>();
 
