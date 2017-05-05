@@ -8,7 +8,6 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
-import java.util.ArrayList;
 
 @Service
 public class ProductServiceMockImpl implements ProductService {
@@ -16,7 +15,7 @@ public class ProductServiceMockImpl implements ProductService {
 	@Override
 	public Page<ProductListing> getProductsListings(final Pageable pageable) {
 		//return ProductFactory.getProductList();
-		return null; //TODO fix this
+		return ProductFactory.getProductList(); //TODO fix this
 	}
 
 	@Override

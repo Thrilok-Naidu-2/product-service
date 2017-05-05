@@ -4,10 +4,13 @@ import com.marksandspencer.product.domain.Product;
 import com.marksandspencer.product.domain.ProductListing;
 import com.marksandspencer.product.domain.ProductForm;
 import org.apache.commons.lang3.StringUtils;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageImpl;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
+import java.util.List;
 import java.util.UUID;
 
 public class ProductFactory {
@@ -17,10 +20,10 @@ public class ProductFactory {
 	 *
 	 * @return list of mocked products
 	 */
-	public static ArrayList<ProductListing> getProductList() {
+	public static PageImpl<ProductListing> getProductList() {
 		//TODO - return a pageable object
 
-		final ArrayList<ProductListing> productList = new ArrayList<ProductListing>();
+		/*final ArrayList<ProductListing> productList = new ArrayList<ProductListing>();
 
 		final ProductListing list_one = new ProductListing();
 		list_one.setArticleNo("1234");
@@ -35,7 +38,29 @@ public class ProductFactory {
 		productList.add(list_one);
 		productList.add(list_two);
 
-		return productList;
+		return productList;*/
+
+
+
+		final List<ProductListing> productListings  = new ArrayList<ProductListing>();
+
+		final ProductListing list_one = new ProductListing();
+		list_one.setArticleNo("1234");
+		list_one.setArticleDescription("Lovely black dress");
+		list_one.setArticleType("Dress");
+
+		final ProductListing list_two = new ProductListing();
+		list_two.setArticleNo("78945");
+		list_two.setArticleDescription("Suave blue trousers");
+		list_two.setArticleType("Trousers");
+
+		productListings.add(list_one);
+		productListings.add(list_two);
+
+		final PageImpl<ProductListing> pageProductListings;
+		pageProductListings = new PageImpl<ProductListing>(productListings);
+
+		return pageProductListings;
 	}
 
 

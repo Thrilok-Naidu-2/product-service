@@ -130,11 +130,6 @@
 
 <!-- Pagination Bar -->
 <div class="row">
-    <!--div class="form-group col-md-1">
-        <select class="form-control pagination" id="pageSizeSelect">
-            <option th:each="pageSize : ${pageSizes}" th:text="${pageSize}" th:value="${pageSize}" th:selected="${pageSize} == ${selectedPageSize}"></option>
-        </select>
-    </div-->
     <div th:if="${listing.totalPages != 1}" class="form-group col-md-11 pagination-centered">
         <ul class="pagination">
             <li th:class="${listing.number == 0} ? disabled">

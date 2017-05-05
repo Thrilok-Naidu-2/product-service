@@ -8,6 +8,8 @@ import com.marksandspencer.product.factory.ProductFactory;
 import com.marksandspencer.product.repository.ProductRepository;
 import com.marksandspencer.product.service.impl.ProductServiceImpl;
 import org.junit.Test;
+import org.springframework.data.domain.PageImpl;
+import org.springframework.data.domain.Pageable;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -32,18 +34,20 @@ public class ProductServiceTest {
 
     private static final String barcode = "999999";
 
+    private static final Pageable pageable = null;
+
 	@Test
 	public void shouldGetProductListing() {
 		final ProductRepository productRepository = mock(ProductRepository.class);
 		final ProductServiceImpl productService = new ProductServiceImpl(productRepository);
 		when(productRepository.findAll()).thenReturn(Collections.singletonList(ProductFactory.getProduct()));
 
-		final ArrayList<ProductListing> listing = productService.getProductsListings(pageable);
+		final PageImpl<ProductListing> listing = (PageImpl<ProductListing>) productService.getProductsListings(pageable);
 
-		assertThat(listing.size(), is(1));
-		assertThat(listing.get(0).getArticleNo(), is(articleNo));
-		assertThat(listing.get(0).getArticleType(), is("General"));
-		assertThat(listing.get(0).getArticleDescription(), is("Trousers"));
+		assertThat(listing.getSize(), is(1));
+		assertThat(listing.getContent().get(0).getArticleNo(), is(articleNo));
+		assertThat(listing.getContent().get(0).getArticleType(), is("General"));
+		assertThat(listing.getContent().get(0).getArticleDescription(), is("Trousers"));
 	}
 
 	@Test
@@ -170,9 +174,9 @@ public class ProductServiceTest {
 		final String description = "myProduct";
 		final String code = "123";
 
-		final ArrayList<ProductListing> listing = productService.searchProducts(description, code);
+		final PageImpl<ProductListing> listing = productService.searchProducts(description, code, null);
 
-		verify(productRepository, times(1)).findByArticleDescriptionMatchesRegexAndArticleNoMatchesRegex(description, code);
+		verify(productRepository, times(1)).findByArticleDescriptionMatchesRegexAndArticleNoMatchesRegex(null,description, code);
 
 	}
 
@@ -183,9 +187,9 @@ public class ProductServiceTest {
 		final String description = "myProduct";
 		final String code = "";
 
-		final ArrayList<ProductListing> listing = productService.searchProducts(description, code);
+		final PageImpl<ProductListing> listing = productService.searchProducts(description, code, null);
 
-		verify(productRepository, times(1)).findByArticleDescriptionMatchesRegex(description);
+		verify(productRepository, times(1)).findByArticleDescriptionMatchesRegex(null,description);
 
 	}
 
@@ -196,9 +200,9 @@ public class ProductServiceTest {
 		final String description = "";
 		final String code = "123";
 
-		final ArrayList<ProductListing> listing = productService.searchProducts(description, code);
+		final PageImpl<ProductListing> listing = productService.searchProducts(description, code, null);
 
-		verify(productRepository, times(1)).findByArticleNoMatchesRegex(code);
+		verify(productRepository, times(1)).findByArticleNoMatchesRegex(null,code);
 
 	}
 
@@ -209,9 +213,9 @@ public class ProductServiceTest {
 		final String description = "";
 		final String code = "";
 
-		final ArrayList<ProductListing> listing = productService.searchProducts(description, code);
+		final PageImpl<ProductListing> listing = productService.searchProducts(description, code, null);
 
-		assertTrue(listing.size() == 0);
+		assertTrue(listing.getContent().size() == 0);
 
 		verifyZeroInteractions(productRepository);
 	}

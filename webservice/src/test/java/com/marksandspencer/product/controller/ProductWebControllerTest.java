@@ -10,6 +10,9 @@ import org.junit.Test;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.web.PageableHandlerMethodArgumentResolver;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.setup.MockMvcBuilders;
 
@@ -39,18 +42,20 @@ public class ProductWebControllerTest {
 	@Before
 	public void setup() {
 		MockitoAnnotations.initMocks(this);
-		this.mockMvc = MockMvcBuilders.standaloneSetup(productWebController).build();
+		this.mockMvc = MockMvcBuilders.standaloneSetup(productWebController).setCustomArgumentResolvers(new PageableHandlerMethodArgumentResolver()).build();
 	}
 
     @Test
     public void shouldGetProductListing() throws Exception {
-		final ArrayList<ProductListing> listing = ProductFactory.getProductList();
-        given(productServiceMock.getProductsListings(pageable)).willReturn(ProductFactory.getProductList());
+		final Page<ProductListing> listing = ProductFactory.getProductList();
+		PageRequest pageRequest = new PageRequest(0,7);
+        given(productServiceMock.getProductsListings(any())).willReturn(ProductFactory.getProductList());
         mockMvc.perform(get("/"))
                 .andExpect(status().isOk())
                 .andExpect(forwardedUrl("productRegistry"))
-                .andExpect(model().attributeExists("listing"))
-                .andExpect(model().attribute("listing", is(listing)));
+				.andExpect(model().attribute("listing", is(listing)))
+                .andExpect(model().attributeExists("listing"));
+
     }
 
     @Test
