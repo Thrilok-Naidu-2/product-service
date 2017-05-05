@@ -28,7 +28,7 @@ soapui {
         outputFolder = 'output'
         username='mfs'
         password='demo'
-        host='product-service.k8s.mnsdigital.io'
+        host='product-service.devk8s.mnsdigital.io'
 
     }
 }   
