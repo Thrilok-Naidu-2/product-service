@@ -117,8 +117,8 @@ public class ProductControllerTest {
                 .body(matchesXsdInClasspath("contract/raml/get-products-productId.schema.xsd"));
     }
 
-    @Ignore
-	@Test 
+	@Test
+	@Ignore
 	public void shouldFindProductByDescriptionAndCodeRegexForJson() {
 		final PageRequest pReq = new PageRequest(0, 7);
 
