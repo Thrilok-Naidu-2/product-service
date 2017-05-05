@@ -10,6 +10,7 @@ import com.marksandspencer.product.repository.ProductRepository;
 import io.restassured.RestAssured;
 import io.restassured.config.RestAssuredConfig;
 import io.restassured.config.SSLConfig;
+import io.restassured.http.ContentType;
 import org.junit.After;
 import org.junit.Before;
 import org.junit.Test;
@@ -101,6 +102,15 @@ public class DownstreamIntegrationTest {
 				.then()
 				.statusCode(200)
 				.body(matchesJsonSchemaInClasspath("contract/raml/get-products-productId.schema.json"));
+	}
+
+	@Test
+	public void getsProductsByProductIds() {
+		given().config(relaxedValidationConfig).contentType(ContentType.JSON).body("{\"productId\":[\"1\",\"2\"]" + "\n}")
+				.post(path + V1 + "details")
+				.then()
+				.statusCode(200)
+				.body("products.listing.size()", equalTo(initialData.size()));
 	}
 
 	private JsonNode getJsonObjectFromFile(final String fileName) {
