@@ -58,3 +58,5 @@ at `/tmp/data`
 when you do the `sudo docker run` - research running a command in docker - so that way , we could make a script in github , mount that
 drive as part of docker run and specify the command as the /path/<script> for the docker run (and that would create a bindings ) , which would be available in the s
 same mounted drive and we could commit directly. !
+
+### comments
