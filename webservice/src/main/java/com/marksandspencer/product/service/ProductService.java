@@ -2,13 +2,14 @@ package com.marksandspencer.product.service;
 
 import com.marksandspencer.product.domain.Product;
 import com.marksandspencer.product.domain.ProductListing;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 
-import java.util.ArrayList;
 import java.util.List;
 
 public interface ProductService {
 
-	ArrayList<ProductListing> getProductsListings();
+	Page<ProductListing> getProductsListings(final Pageable pageable);
 
 	Product getProductByArticleNo(final String articleNo);
 
@@ -24,5 +25,5 @@ public interface ProductService {
 
 	Product getProductByBarcodeAndStatus(final String barcode, final String status);
 
-	ArrayList<ProductListing> searchProducts(final String productDescription, final String productCode);
+	Page<ProductListing> searchProducts(final String productDescription, final String productCode, final Pageable pageable);
 }

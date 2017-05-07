@@ -7,6 +7,9 @@ import com.marksandspencer.product.exception.ProductAlreadyExistsException;
 import com.marksandspencer.product.repository.ProductRepository;
 import com.marksandspencer.product.service.ProductService;
 import org.apache.commons.lang.StringUtils;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageImpl;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
@@ -24,8 +27,10 @@ public class ProductServiceImpl implements ProductService {
 	}
 
 	@Override
-	public ArrayList<ProductListing> getProductsListings() {
-		return getProductListings(new ArrayList<>(productRepository.findAll()));
+	public Page<ProductListing> getProductsListings(final Pageable pageable) {
+		final Page<Product> pageProduct = productRepository.findAll(pageable);
+		final Page<ProductListing> pageProductListing = pageProduct.map(r -> new ProductListing(r.getArticleNo(), r.getArticleDescription(), r.getArticleType()));
+		return pageProductListing;
 	}
 
 	@Override
@@ -74,15 +79,18 @@ public class ProductServiceImpl implements ProductService {
 	}
 
 	@Override
-	public ArrayList<ProductListing> searchProducts(final String productDescription, final String productCode) {
+	public PageImpl<ProductListing> searchProducts(final String productDescription, final String productCode, final Pageable pageable) {
 
+		PageImpl<Product> pageProduct = null;
 		if (StringUtils.isNotEmpty(productDescription) && StringUtils.isNotEmpty(productCode)) {
-			return getProductListings(new ArrayList<>(productRepository.findByArticleDescriptionMatchesRegexAndArticleNoMatchesRegex(productDescription, productCode)));
+			pageProduct = productRepository.findByArticleDescriptionMatchesRegexAndArticleNoMatchesRegex(pageable, productDescription, productCode);
 		} else if (StringUtils.isNotEmpty(productDescription) && StringUtils.isEmpty(productCode)) {
-			return getProductListings(new ArrayList<>(productRepository.findByArticleDescriptionMatchesRegex(productDescription)));
+			pageProduct = productRepository.findByArticleDescriptionMatchesRegex(pageable, productDescription);
 		} else if (StringUtils.isEmpty(productDescription) && StringUtils.isNotEmpty(productCode)) {
-			return getProductListings(new ArrayList<>(productRepository.findByArticleNoMatchesRegex(productCode)));
-		} else return new ArrayList<ProductListing>();
+			pageProduct = productRepository.findByArticleNoMatchesRegex(pageable, productCode);
+		}
+		final Page<ProductListing> pageProductListing = pageProduct.map(r -> new ProductListing(r.getArticleNo(), r.getArticleDescription(), r.getArticleType()));
+		return (PageImpl<ProductListing>) pageProductListing;
 
 	}
 
