@@ -53,7 +53,7 @@ public class DownstreamIntegrationTest {
 
 	private String path;
 
-	private List<Product> initialData;
+	private int initialData;
 
 	private List<Product> newlyCreatedProducts;
 
@@ -76,7 +76,7 @@ public class DownstreamIntegrationTest {
 		RestAssured.authentication = basic(user.getName(), user.getPassword());
 		newlyCreatedProducts = new ArrayList<Product>();
 
-		initialData = productRepository.findAll();
+		initialData = (int) productRepository.count();
 		productRepository.save(testService);
 		newlyCreatedProducts.add(testService);
 	}
@@ -93,7 +93,7 @@ public class DownstreamIntegrationTest {
 		given().config(relaxedValidationConfig).get(path + V1 + "listing")
 				.then()
 				.statusCode(200)
-				.body("products.listing.size()", equalTo(initialData.size() + 1));
+				.body("products.listing.content.size()", equalTo(initialData + newlyCreatedProducts.size()));
 	}
 
 	@Test
@@ -110,7 +110,7 @@ public class DownstreamIntegrationTest {
 				.post(path + V1 + "details")
 				.then()
 				.statusCode(200)
-				.body("products.listing.size()", equalTo(initialData.size()));
+				.body("products.listing.size()", equalTo(initialData));
 	}
 
 	private JsonNode getJsonObjectFromFile(final String fileName) {

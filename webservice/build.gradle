@@ -22,16 +22,12 @@ springBoot {
 }
 
 jar {
-    baseName = 'product-service'
+    baseName = 'product-service-webservice'
     version = project.hasProperty("projVersion") ? project["projVersion"] : "1.0.0"
     manifest {
-        attributes 'Implementation-Title': 'Product-Service',
+        attributes 'Implementation-Title': 'Product-Service-Webservice',
                 'Implementation-Version': version
     }
-}
-
-repositories {
-    mavenCentral()
 }
 
 bootRun {
