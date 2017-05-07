@@ -30,7 +30,7 @@ resources:
       branch: {{GIT_BRANCH}}
       private_key: {{GIT_PRIVATE_KEY}}
       paths:
-        - flume/*.*
+        - flume/**
         - pr.md
 
   - name: slack-alert
