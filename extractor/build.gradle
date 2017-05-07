@@ -10,9 +10,6 @@ group = "services"
 mainClassName = "com.marksandspencer.extractor.ExtractorApplication"
 project.version = project.hasProperty("projVersion") ? project["projVersion"] : "1.0.0"
 
-repositories {
-    mavenCentral()
-}
 
 springBoot {
     mainClass = mainClassName
@@ -24,17 +21,6 @@ jar {
     manifest {
         attributes 'Implementation-Title': 'Product-Service-Extractor',
                 'Implementation-Version': version
-    }
-}
-
-repositories {
-    mavenCentral()
-    maven{
-        credentials {
-            username nexusUser
-            password nexusPassword
-        }
-        url "http://nexus.devops.mnscorp.net/content/repositories/enterprise-services-releases"
     }
 }
 

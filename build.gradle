@@ -2,6 +2,21 @@ subprojects {
     apply plugin: 'checkstyle'
     apply plugin: 'application'
 
+    repositories {
+        mavenCentral()
+        flatDir {
+            dirs "$rootDir/gradle/dependencies"
+        }
+        // We currently are having issues connecting to nexus from concourse so this is jar is held here for now
+//    maven{
+//        credentials {
+//            username nexusUser
+//            password nexusPassword
+//        }
+//        url "http://nexus.devops.mnscorp.net/content/repositories/enterprise-services-releases"
+//    }
+    }
+
     checkstyle {
         configFile = rootProject.file('config/checkstyle/checkstyle.xml')
         // Change this boolean to see or not see violations in the console
