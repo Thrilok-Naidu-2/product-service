@@ -9,10 +9,13 @@ import com.github.fge.jsonschema.main.JsonValidator;
 import com.marksandspencer.product.domain.Product;
 import com.marksandspencer.product.domain.ProductIds;
 import com.marksandspencer.product.domain.ProductList;
+import com.marksandspencer.product.domain.ProductListing;
 import com.marksandspencer.product.domain.ProductsList;
 import com.marksandspencer.product.domain.response.MessageResponse;
 import com.marksandspencer.product.exception.NoProductFoundException;
 import com.marksandspencer.product.service.ProductService;
+import org.springframework.data.domain.PageImpl;
+import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.ExceptionHandler;
@@ -22,8 +25,6 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
-
-
 import javax.validation.Valid;
 import java.io.IOException;
 import java.net.URL;
@@ -44,9 +45,10 @@ public class ProductController {
      * Get Product Listing.
      * @return {@link ProductList}
      */
+
 	@RequestMapping(value = "/v1/listing", method = RequestMethod.GET)
-	public ResponseEntity<ProductList> getAllProducts() {
-		return new ResponseEntity<>(new ProductList(productService.getProductsListings()), HttpStatus.OK);
+	public ResponseEntity<ProductList> getAllProducts(final Pageable pageable) {
+		return new ResponseEntity(new ProductList((PageImpl<ProductListing>) productService.getProductsListings(pageable)),  HttpStatus.OK);
 	}
 
     /**
@@ -76,8 +78,8 @@ public class ProductController {
 	 * @return {@link ProductList}
 	 */
 	@RequestMapping(value = "/v1/search", method = RequestMethod.GET)
-	public ResponseEntity<ProductList> searchProducts(@RequestParam(value = "productDescription", required = false) final String descriptionRegex, @RequestParam(value = "productCode", required = false) final String codeRegex) {
-		return new ResponseEntity<>(new ProductList(productService.searchProducts(descriptionRegex, codeRegex)), HttpStatus.OK);
+	public ResponseEntity<ProductList> searchProducts(final Pageable pageable , @RequestParam(value = "productDescription", required = false) final String descriptionRegex, @RequestParam(value = "productCode", required = false) final String codeRegex) {
+		return new ResponseEntity(new ProductList((PageImpl<ProductListing>) productService.searchProducts(descriptionRegex, codeRegex, pageable)), HttpStatus.OK);
 	}
 
 	@RequestMapping(value = "/v1/details", method = RequestMethod.POST , consumes = {"application/json", "application/xml"})

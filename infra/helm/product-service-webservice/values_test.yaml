@@ -5,13 +5,9 @@ ingress:
   domain: k8s.mnsdigital.io
   ssl: true
 namespace: mf-services-test
-resources:
-  requests:
-    memory: 64Mi
-    cpu: 10m
 pullsecret: servicesimagepullsecret
 svcPort: http
 resources:
   requests:
-    memory: 512Mi
-    cpu: 500m
+    memory: 1Gi
+    cpu: 1

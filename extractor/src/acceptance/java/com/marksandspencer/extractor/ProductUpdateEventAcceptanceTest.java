@@ -1,4 +1,4 @@
-package com.marksandspencer.extractor.acceptance;
+package com.marksandspencer.extractor;
 
 import com.marksandspencer.extractor.domain.Product;
 import com.marksandspencer.extractor.kafka.Listener;

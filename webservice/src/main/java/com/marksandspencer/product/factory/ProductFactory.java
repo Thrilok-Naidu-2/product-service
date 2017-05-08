@@ -4,6 +4,7 @@ import com.marksandspencer.product.domain.Product;
 import com.marksandspencer.product.domain.ProductListing;
 import com.marksandspencer.product.domain.ProductForm;
 import org.apache.commons.lang3.StringUtils;
+import org.springframework.data.domain.PageImpl;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
@@ -20,12 +21,12 @@ public class ProductFactory {
 	 *
 	 * @return list of mocked products
 	 */
-	public static ArrayList<ProductListing> getProductList() {
+	public static PageImpl<ProductListing> getProductList() {
 
-		final ArrayList<ProductListing> productList = new ArrayList<ProductListing>();
+		final List<ProductListing> productListings  = new ArrayList<ProductListing>();
 
 		final ProductListing list_one = new ProductListing();
-		list_one.setArticleNo(DEFAULT_ARTICLE_NUMBER);
+		list_one.setArticleNo("1234");
 		list_one.setArticleDescription("Lovely black dress");
 		list_one.setArticleType("Dress");
 
@@ -34,10 +35,13 @@ public class ProductFactory {
 		list_two.setArticleDescription("Suave blue trousers");
 		list_two.setArticleType("Trousers");
 
-		productList.add(list_one);
-		productList.add(list_two);
+		productListings.add(list_one);
+		productListings.add(list_two);
 
-		return productList;
+		final PageImpl<ProductListing> pageProductListings;
+		pageProductListings = new PageImpl<ProductListing>(productListings);
+
+		return pageProductListings;
 	}
 
 	public static List<Product> getProductsList() {
