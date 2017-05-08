@@ -1,3 +1,4 @@
+dataextract/gradle.properties
 extractor/gradle.properties
 extractor/src/main/resources/application.yml
 infra/concourse/credentials.yml
