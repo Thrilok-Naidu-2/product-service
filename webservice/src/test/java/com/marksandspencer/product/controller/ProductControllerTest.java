@@ -78,21 +78,21 @@ public class ProductControllerTest {
 
 
 
-	@Ignore
+	//@Ignore
 	@Test
 	public void shouldGetProductListingForJson() {
 		standaloneSetup(MockMvcBuilders.standaloneSetup(productController).setCustomArgumentResolvers(new PageableHandlerMethodArgumentResolver()).setCustomArgumentResolvers(new PageableHandlerMethodArgumentResolver()));
 		MockitoAnnotations.initMocks(this);
 		final ProductServiceImpl productService = mock(ProductServiceImpl.class);
-		//when(productService.getProductsListings(any())).thenReturn(ProductFactory.getProductList());
+		when(productService.getProductsListings(any())).thenReturn(ProductFactory.getProductList());
 
-
+		PageRequest pr = new PageRequest(0, 5);
 
 		when(productService.getProductsListings(any())).thenReturn(ProductFactory.getProductList());
 		//ProductController productController = new ProductController(productService);
 
 		given().accept(MediaType.APPLICATION_JSON_VALUE).standaloneSetup(productController)
-				.when().get(PRODUCT_PATH + "listing").then().statusCode(200)
+				.when().get(PRODUCT_PATH + "listing" + "?page=0&size=2").then().statusCode(200)
                 .assertThat().body(matchesJsonSchemaInClasspath("contract/raml/get-products-schema.json"));
 	}
 
