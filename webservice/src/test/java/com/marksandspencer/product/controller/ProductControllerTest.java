@@ -17,7 +17,7 @@ public class ProductControllerTest {
 
 	private static final String PRODUCT_PATH = "/api/products/v1/";
 
-	private final String articleNo = "1234";
+	private final String productId = "1234";
 
     private static final String active = "Active";
 
@@ -34,7 +34,7 @@ public class ProductControllerTest {
 
 		given().accept(MediaType.APPLICATION_JSON_VALUE).standaloneSetup(new ProductController(productService))
 				.when().get(PRODUCT_PATH + "listing").then().statusCode(200)
-                .assertThat().body(matchesJsonSchemaInClasspath("contract/raml/get-products-schema.json"));
+                .assertThat().body(matchesJsonSchemaInClasspath("contract/raml/get-products-200.schema.json"));
 	}
 
 	@Test
@@ -44,27 +44,27 @@ public class ProductControllerTest {
 
 		given().accept(MediaType.APPLICATION_XML_VALUE).standaloneSetup(new ProductController(productService))
                 .when().get(PRODUCT_PATH + "listing").then().statusCode(200)
-                .assertThat().body(matchesXsdInClasspath("contract/raml/get-products-schema.xsd"));
+                .assertThat().body(matchesXsdInClasspath("contract/raml/get-products-200.schema.xsd"));
 	}
 
 	@Test
-	public void shouldGetProductByArticleNoForJson() {
+	public void shouldGetProductByProductIdForJson() {
 		final ProductServiceImpl productService = mock(ProductServiceImpl.class);
-		when(productService.getProductByArticleNo(articleNo)).thenReturn(ProductFactory.getProduct());
+		when(productService.getProductByProductId(productId)).thenReturn(ProductFactory.getProduct());
 
 		given().accept(MediaType.APPLICATION_JSON_VALUE).standaloneSetup(new ProductController(productService))
-                .when().get(PRODUCT_PATH + articleNo).then().statusCode(200).assertThat()
-                .body(matchesJsonSchemaInClasspath("contract/raml/get-products-productId.schema.json"));
+                .when().get(PRODUCT_PATH + productId).then().statusCode(200).assertThat()
+                .body(matchesJsonSchemaInClasspath("contract/raml/get-products-productId-200.schema.json"));
 	}
 
     @Test
-    public void shouldGetProductByArticleNoForXml() {
+    public void shouldGetProductByProductIdForXml() {
         final ProductServiceImpl productService = mock(ProductServiceImpl.class);
-        when(productService.getProductByArticleNo(articleNo)).thenReturn(ProductFactory.getProduct());
+        when(productService.getProductByProductId(productId)).thenReturn(ProductFactory.getProduct());
 
         given().accept(MediaType.APPLICATION_XML_VALUE).standaloneSetup(new ProductController(productService))
-                .when().get(PRODUCT_PATH + articleNo).then().statusCode(200).assertThat()
-                .body(matchesXsdInClasspath("contract/raml/get-products-productId.schema.xsd"));
+                .when().get(PRODUCT_PATH + productId).then().statusCode(200).assertThat()
+                .body(matchesXsdInClasspath("contract/raml/get-products-productId-200.schema.xsd"));
     }
 
 	@Test
@@ -73,8 +73,8 @@ public class ProductControllerTest {
 		when(productService.searchProducts(descriptionRegex, codeRegex)).thenReturn(ProductFactory.getProductList());
 
 		given().accept(MediaType.APPLICATION_JSON_VALUE).standaloneSetup(new ProductController(productService))
-				.when().get(PRODUCT_PATH + "search?productDescription=" + descriptionRegex + "&productCode=" + codeRegex).then().statusCode(200).assertThat()
-				.body(matchesJsonSchemaInClasspath("contract/raml/get-products-schema.json"));
+				.when().get(PRODUCT_PATH + "search?productDescription=" + descriptionRegex + "&productId=" + codeRegex).then().statusCode(200).assertThat()
+				.body(matchesJsonSchemaInClasspath("contract/raml/get-products-200.schema.json"));
 		verify(productService, times(1)).searchProducts(descriptionRegex, codeRegex);
 	}
 
@@ -84,8 +84,8 @@ public class ProductControllerTest {
 		when(productService.searchProducts(descriptionRegex, codeRegex)).thenReturn(ProductFactory.getProductList());
 
 		given().accept(MediaType.APPLICATION_XML_VALUE).standaloneSetup(new ProductController(productService))
-				.when().get(PRODUCT_PATH + "search?productDescription=" + descriptionRegex + "&productCode=" + codeRegex).then().statusCode(200).assertThat()
-				.body(matchesXsdInClasspath("contract/raml/get-products-schema.xsd"));
+				.when().get(PRODUCT_PATH + "search?productDescription=" + descriptionRegex + "&productId=" + codeRegex).then().statusCode(200).assertThat()
+				.body(matchesXsdInClasspath("contract/raml/get-products-200.schema.xsd"));
 		verify(productService, times(1)).searchProducts(descriptionRegex, codeRegex);
 	}
 
@@ -96,7 +96,7 @@ public class ProductControllerTest {
 
         given().accept(MediaType.APPLICATION_JSON_VALUE).standaloneSetup(new ProductController(productService))
                 .when().get(PRODUCT_PATH + "details?barcode=999999&status=Active").then().statusCode(200)
-                .assertThat().body(matchesJsonSchemaInClasspath("contract/raml/get-products-productId.schema.json"));
+                .assertThat().body(matchesJsonSchemaInClasspath("contract/raml/get-products-productId-200.schema.json"));
 	}
 
     @Test
@@ -106,6 +106,6 @@ public class ProductControllerTest {
 
         given().accept(MediaType.APPLICATION_XML_VALUE).standaloneSetup(new ProductController(productService))
                 .when().get(PRODUCT_PATH + "details?barcode=999999&status=Active").then().statusCode(200)
-                .assertThat().body(matchesXsdInClasspath("contract/raml/get-products-productId.schema.xsd"));
+                .assertThat().body(matchesXsdInClasspath("contract/raml/get-products-productId-200.schema.xsd"));
     }
 }

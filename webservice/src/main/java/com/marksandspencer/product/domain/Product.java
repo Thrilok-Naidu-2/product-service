@@ -3,7 +3,6 @@ package com.marksandspencer.product.domain;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
-import com.thoughtworks.xstream.annotations.XStreamAlias;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.mapping.Document;
 
@@ -17,34 +16,34 @@ import java.time.LocalDateTime;
  */
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @JsonPropertyOrder({
-        "articleNo",
-        "articleDescription",
-        "articleCategory",
+        "productId",
+        "productDescription",
+        "productCategory",
         "weight",
-        "parentArticleNo",
+        "parentProductId",
         "merchandiseCat",
         "barcode",
         "status",
-        "articleType",
+        "productType",
         "createdTimestamp",
         "createdOn",
         "lastChange"
 		})
 @XmlType(propOrder = {
-        "articleNo",
-        "articleDescription",
-        "articleCategory",
+        "productId",
+        "productDescription",
+        "productCategory",
         "weight",
-        "parentArticleNo",
+        "parentProductId",
         "merchandiseCat",
         "barcode",
         "status",
-        "articleType",
+        "productType",
         "createdTimestamp",
         "createdOn",
         "lastChange"
 		})
-@XmlRootElement(name = "Article")
+@XmlRootElement(name = "product")
 // This is the annotation for MongoDB
 @Document(collection = "Product")
 public class Product {
@@ -54,76 +53,64 @@ public class Product {
 	 * the entire product object.
 	 */
 	@JsonProperty
-	@XStreamAlias("ArticleNo")
 	@Id
-	private String articleNo;
+	private String productId;
 
 	@JsonProperty
-	@XStreamAlias("ParentArticleNo")
-	private String parentArticleNo;
+	private String parentProductId;
 
 	@JsonProperty
-	@XStreamAlias("ArticleType")
-	private String articleType;
+	private String productType;
 
 	@JsonProperty
-	@XStreamAlias("MerchandiseCat")
 	private String merchandiseCat;
 
 	@JsonProperty
-	@XStreamAlias("ArticleCategory")
-	private String articleCategory;
+	private String productCategory;
 
 	@JsonProperty
-	@XStreamAlias("CreatedTimestamp")
 	private LocalDateTime createdTimestamp;
 
 	@JsonProperty
-	@XStreamAlias("CreatedOn")
 	private LocalDate createdOn;
 
 	@JsonProperty
-	@XStreamAlias("LastChange")
 	private LocalDate lastChange;
 
 	@JsonProperty
-	@XStreamAlias("Weight")
 	private String weight;
 
 	@JsonProperty
-	@XStreamAlias("ArticleDescription")
-	private String articleDescription;
+	private String productDescription;
 
     @JsonProperty
-    @XStreamAlias("barcode")
 	private String barcode;
 
     @JsonProperty
-    @XStreamAlias("status")
 	private String status;
 
-    public String getArticleNo() {
-        return articleNo;
+    public String getProductId() {
+        return productId;
     }
 
-    public void setArticleNo(final String articleNo) {
-        this.articleNo = articleNo;
+    public void setProductId(final String productId) {
+        this.productId = productId;
     }
 
-    public String getParentArticleNo() {
-        return parentArticleNo;
+    public String getParentProductId() {
+        return parentProductId;
     }
 
-    public void setParentArticleNo(final String parentArticleNo) {
-        this.parentArticleNo = parentArticleNo;
+    public void setParentProductId(final String parentProductId) {
+        this.parentProductId = parentProductId;
     }
 
-    public String getArticleType() {
-        return articleType;
+    public String getProductType() {
+        return productType;
     }
 
-    public void setArticleType(final String articleType) {
-        this.articleType = articleType;
+    public void setProductType(final String productType) {
+        this.productType = productType;
     }
 
     public String getMerchandiseCat() {
@@ -134,12 +121,12 @@ public class Product {
         this.merchandiseCat = merchandiseCat;
     }
 
-    public String getArticleCategory() {
-        return articleCategory;
+    public String getProductCategory() {
+        return productCategory;
     }
 
-    public void setArticleCategory(final String articleCategory) {
-        this.articleCategory = articleCategory;
+    public void setProductCategory(final String productCategory) {
+        this.productCategory = productCategory;
     }
 
     public LocalDateTime getCreatedTimestamp() {
@@ -174,12 +161,12 @@ public class Product {
         this.weight = weight;
     }
 
-    public String getArticleDescription() {
-        return articleDescription;
+    public String getProductDescription() {
+        return productDescription;
     }
 
-    public void setArticleDescription(final String articleDescription) {
-        this.articleDescription = articleDescription;
+    public void setProductDescription(final String productDescription) {
+        this.productDescription = productDescription;
     }
 
     public String getBarcode() {
@@ -209,19 +196,19 @@ public class Product {
 
         final Product product = (Product) o;
 
-        if (getArticleNo() != null ? !getArticleNo().equals(product.getArticleNo()) : product.getArticleNo() != null) {
+        if (getProductId() != null ? !getProductId().equals(product.getProductId()) : product.getProductId() != null) {
             return false;
         }
-        if (getParentArticleNo() != null ? !getParentArticleNo().equals(product.getParentArticleNo()) : product.getParentArticleNo() != null) {
+        if (getParentProductId() != null ? !getParentProductId().equals(product.getParentProductId()) : product.getParentProductId() != null) {
             return false;
         }
-        if (getArticleType() != null ? !getArticleType().equals(product.getArticleType()) : product.getArticleType() != null) {
+        if (getProductType() != null ? !getProductType().equals(product.getProductType()) : product.getProductType() != null) {
             return false;
         }
         if (getMerchandiseCat() != null ? !getMerchandiseCat().equals(product.getMerchandiseCat()) : product.getMerchandiseCat() != null) {
             return false;
         }
-        if (getArticleCategory() != null ? !getArticleCategory().equals(product.getArticleCategory()) : product.getArticleCategory() != null) {
+        if (getProductCategory() != null ? !getProductCategory().equals(product.getProductCategory()) : product.getProductCategory() != null) {
             return false;
         }
         if (getCreatedTimestamp() != null ? !getCreatedTimestamp().equals(product.getCreatedTimestamp()) : product.getCreatedTimestamp() != null) {
@@ -236,7 +223,7 @@ public class Product {
         if (getWeight() != null ? !getWeight().equals(product.getWeight()) : product.getWeight() != null) {
             return false;
         }
-        if (getArticleDescription() != null ? !getArticleDescription().equals(product.getArticleDescription()) : product.getArticleDescription() != null) {
+        if (getProductDescription() != null ? !getProductDescription().equals(product.getProductDescription()) : product.getProductDescription() != null) {
             return false;
         }
         if (getBarcode() != null ? !getBarcode().equals(product.getBarcode()) : product.getBarcode() != null) {
@@ -247,16 +234,16 @@ public class Product {
 
     @Override
     public int hashCode() {
-        int result = getArticleNo() != null ? getArticleNo().hashCode() : 0;
-        result = 31 * result + (getParentArticleNo() != null ? getParentArticleNo().hashCode() : 0);
-        result = 31 * result + (getArticleType() != null ? getArticleType().hashCode() : 0);
+        int result = getProductId() != null ? getProductId().hashCode() : 0;
+        result = 31 * result + (getParentProductId() != null ? getParentProductId().hashCode() : 0);
+        result = 31 * result + (getProductType() != null ? getProductType().hashCode() : 0);
         result = 31 * result + (getMerchandiseCat() != null ? getMerchandiseCat().hashCode() : 0);
-        result = 31 * result + (getArticleCategory() != null ? getArticleCategory().hashCode() : 0);
+        result = 31 * result + (getProductCategory() != null ? getProductCategory().hashCode() : 0);
         result = 31 * result + (getCreatedTimestamp() != null ? getCreatedTimestamp().hashCode() : 0);
         result = 31 * result + (getCreatedOn() != null ? getCreatedOn().hashCode() : 0);
         result = 31 * result + (getLastChange() != null ? getLastChange().hashCode() : 0);
         result = 31 * result + (getWeight() != null ? getWeight().hashCode() : 0);
-        result = 31 * result + (getArticleDescription() != null ? getArticleDescription().hashCode() : 0);
+        result = 31 * result + (getProductDescription() != null ? getProductDescription().hashCode() : 0);
         result = 31 * result + (getBarcode() != null ? getBarcode().hashCode() : 0);
         result = 31 * result + (getStatus() != null ? getStatus().hashCode() : 0);
         return result;
@@ -265,16 +252,16 @@ public class Product {
     @Override
     public String toString() {
         return "Product{"
-                + "articleNo='" + articleNo + '\''
-                + ", parentArticleNo='" + parentArticleNo + '\''
-                + ", articleType='" + articleType + '\''
+                + "productId='" + productId + '\''
+                + ", parentProductId='" + parentProductId + '\''
+                + ", productType='" + productType + '\''
                 + ", merchandiseCat='" + merchandiseCat + '\''
-                + ", articleCategory='" + articleCategory + '\''
+                + ", productCategory='" + productCategory + '\''
                 + ", createdTimestamp=" + createdTimestamp
                 + ", createdOn=" + createdOn
                 + ", lastChange=" + lastChange
                 + ", weight='" + weight + '\''
-                + ", articleDescription='" + articleDescription + '\''
+                + ", productDescription='" + productDescription + '\''
                 + ", barcode='" + barcode + '\''
                 + ", status='" + status + '\''
                 + '}';

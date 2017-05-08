@@ -17,7 +17,7 @@ public class ProductServiceMockImpl implements ProductService {
 	}
 
 	@Override
-	public Product getProductByArticleNo(final String articleNo) {
+	public Product getProductByProductId(final String productId) {
 		return ProductFactory.getProduct();
 	}
 
@@ -32,12 +32,12 @@ public class ProductServiceMockImpl implements ProductService {
 	}
 
 	@Override
-	public boolean existsByArticleNo(final String articleNo) {
+	public boolean existsByProductId(final String productId) {
 		return true;
 	}
 
 	@Override
-	public void deleteByArticleNo(final String articleNo) {
+	public void deleteByProductId(final String productId) {
 	}
 
 	@Override
@@ -45,7 +45,7 @@ public class ProductServiceMockImpl implements ProductService {
 		return ProductFactory.getProduct();
 	}
 
-	public ArrayList<ProductListing> searchProducts(final String productDescription, final String productCode) {
+	public ArrayList<ProductListing> searchProducts(final String productDescription, final String productId) {
 		return ProductFactory.getProductList();
 	}
 }

@@ -2,19 +2,19 @@
   "$schema": "http://json-schema.org/draft-04/schema#",
   "type": "object",
   "properties": {
-    "articleNo": {
+    "productId": {
       "type": "string"
     },
-    "articleDescription": {
+    "productDescription": {
       "type": "string"
     },
-    "articleCategory": {
+    "productCategory": {
       "type": "string"
     },
     "weight": {
       "type": "string"
     },
-    "parentArticleNo": {
+    "parentProductId": {
       "type": "string"
     },
     "merchandiseCat": {
@@ -26,19 +26,19 @@
     "status": {
       "type": "string"
     },
-    "articleType": {
+    "productType": {
       "type": "string"
     }
   },
   "required": [
-    "articleNo",
-    "articleDescription",
-    "articleCategory",
+    "productId",
+    "productDescription",
+    "productCategory",
     "weight",
-    "parentArticleNo",
+    "parentProductId",
     "merchandiseCat",
     "barcode",
     "status",
-    "articleType"
+    "productType"
   ]
 }

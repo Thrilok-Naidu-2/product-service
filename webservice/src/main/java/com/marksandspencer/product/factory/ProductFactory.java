@@ -22,14 +22,14 @@ public class ProductFactory {
 		final ArrayList<ProductListing> productList = new ArrayList<ProductListing>();
 
 		final ProductListing list_one = new ProductListing();
-		list_one.setArticleNo("1234");
-		list_one.setArticleDescription("Lovely black dress");
-		list_one.setArticleType("Dress");
+		list_one.setProductId("1234");
+		list_one.setProductDescription("Lovely black dress");
+		list_one.setProductType("Dress");
 
 		final ProductListing list_two = new ProductListing();
-		list_two.setArticleNo("78945");
-		list_two.setArticleDescription("Suave blue trousers");
-		list_two.setArticleType("Trousers");
+		list_two.setProductId("78945");
+		list_two.setProductDescription("Suave blue trousers");
+		list_two.setProductType("Trousers");
 
 		productList.add(list_one);
 		productList.add(list_two);
@@ -46,15 +46,18 @@ public class ProductFactory {
 
 	public static Product getProduct() {
 		final Product product = new Product();
-		product.setArticleNo("1234");
-		product.setArticleDescription("Trousers");
-		product.setArticleCategory("Casual Wear");
+		product.setProductId("1234");
+		product.setProductDescription("Trousers");
+		product.setProductCategory("Casual Wear");
 		product.setWeight("2 kg");
-		product.setParentArticleNo("1-2-1");
+		product.setParentProductId("1-2-1");
 		product.setMerchandiseCat("Womenswear");
 		product.setBarcode("1234");
 		product.setStatus("Active");
-		product.setArticleType("General");
+		product.setProductType("General");
+		product.setCreatedOn(LocalDate.now());
+		product.setLastChange(LocalDate.now());
+		product.setCreatedTimestamp(LocalDateTime.now());
 		return product;
 	}
 
@@ -62,21 +65,21 @@ public class ProductFactory {
 
 		final Product product = new Product();
 
-		if (StringUtils.isNotEmpty(productForm.getArticleNo())) {
-			product.setArticleNo(productForm.getArticleNo());
+		if (StringUtils.isNotEmpty(productForm.getProductId())) {
+			product.setProductId(productForm.getProductId());
 		} else {
-			product.setArticleNo("ID : " + UUID.randomUUID());
+			product.setProductId("ID : " + UUID.randomUUID());
 		}
-		//ArticleDescription articleDescription = new ArticleDescription();
-		//articleDescription.setArticleDesc("Trousers");
-		product.setArticleDescription(productForm.getArticleDescription());
-		product.setArticleCategory("Casual Wear");
+		//ProductDescription productDescription = new ProductDescription();
+		//productDescription.setProductDesc("Trousers");
+		product.setProductDescription(productForm.getProductDescription());
+		product.setProductCategory("Casual Wear");
 		product.setWeight("2 kg");
-		product.setParentArticleNo("1-2-1");
+		product.setParentProductId("1-2-1");
 		product.setMerchandiseCat("Womenswear");
 		product.setBarcode("1234");
 		product.setStatus("Active");
-		product.setArticleType(productForm.getArticleType());
+		product.setProductType(productForm.getProductType());
 		product.setCreatedOn(LocalDate.now());
 		product.setLastChange(LocalDate.now());
 		product.setCreatedTimestamp(LocalDateTime.now());

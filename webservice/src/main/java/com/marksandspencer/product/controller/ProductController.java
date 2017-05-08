@@ -34,13 +34,13 @@ public class ProductController {
 	}
 
     /**
-     * Get Product based on articleNo.
-     * @param articleNo is id of product.
+     * Get Product based on productId.
+     * @param productId is id of product.
      * @return {@link Product}
      */
-	@RequestMapping(value = "/v1/{articleNo}", method = RequestMethod.GET)
-	public ResponseEntity<Product> getProductByArticleNo(@PathVariable final String articleNo) {
-		return new ResponseEntity<>(productService.getProductByArticleNo(articleNo), HttpStatus.OK);
+	@RequestMapping(value = "/v1/{productId}", method = RequestMethod.GET)
+	public ResponseEntity<Product> getProductByProductId(@PathVariable final String productId) {
+		return new ResponseEntity<>(productService.getProductByProductId(productId), HttpStatus.OK);
 	}
 
     /**
@@ -50,7 +50,7 @@ public class ProductController {
      * @return {@link Product}
      */
 	@RequestMapping(value = "/v1/details", method = RequestMethod.GET)
-	public ResponseEntity<Product> getArticleNo(@RequestParam(value = "barcode", required = false ) final String barcode,
+	public ResponseEntity<Product> getProductId(@RequestParam(value = "barcode", required = false ) final String barcode,
                                                @RequestParam(value = "status", required = false ) final String status) {
 		return new ResponseEntity<>(productService.getProductByBarcodeAndStatus(barcode, status), HttpStatus.OK);
 	}
@@ -60,8 +60,8 @@ public class ProductController {
 	 * @return {@link ProductList}
 	 */
 	@RequestMapping(value = "/v1/search", method = RequestMethod.GET)
-	public ResponseEntity<ProductList> searchProducts(@RequestParam(value = "productDescription", required = false) final String descriptionRegex, @RequestParam(value = "productCode", required = false) final String codeRegex) {
-		return new ResponseEntity<>(new ProductList(productService.searchProducts(descriptionRegex, codeRegex)), HttpStatus.OK);
+	public ResponseEntity<ProductList> searchProducts(@RequestParam(value = "productDescription", required = false) final String descriptionRegex, @RequestParam(value = "productId", required = false) final String idRegex) {
+		return new ResponseEntity<>(new ProductList(productService.searchProducts(descriptionRegex, idRegex)), HttpStatus.OK);
 	}
 
 	@ExceptionHandler(NoProductFoundException.class)

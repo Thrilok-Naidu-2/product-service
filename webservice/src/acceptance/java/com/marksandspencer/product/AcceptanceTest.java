@@ -42,17 +42,17 @@ public class AcceptanceTest {
 	@MockBean(name = "productService")
 	private ProductService mockProductService;
 
-	private final String articleNo = "1234";
+	private final String productId = "1234";
 
 	private final RestAssuredConfig relaxedValidationConfig = RestAssured.config().sslConfig(new SSLConfig().relaxedHTTPSValidation());
 
 	@Test
 	public void shouldGetProduct() {
-		final String path = baseUrl + port + productServiceUri + articleNo;
-		when(mockProductService.getProductByArticleNo(articleNo)).thenReturn(ProductFactory.getProduct());
+		final String path = baseUrl + port + productServiceUri + productId;
+		when(mockProductService.getProductByProductId(productId)).thenReturn(ProductFactory.getProduct());
 
 		given().config(relaxedValidationConfig).contentType(ContentType.JSON)
-				.get(path).then().statusCode(HttpStatus.SC_OK).body("articleNo", equalTo(articleNo));
-		verify(mockProductService, times(1)).getProductByArticleNo(any());
+				.get(path).then().statusCode(HttpStatus.SC_OK).body("productId", equalTo(productId));
+		verify(mockProductService, times(1)).getProductByProductId(any());
 	}
 }

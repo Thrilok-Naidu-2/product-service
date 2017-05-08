@@ -28,13 +28,13 @@ public class ProductServiceImpl implements ProductService {
 	}
 
 	@Override
-	public Product getProductByArticleNo(final String articleNo) {
-		return productRepository.findByArticleNo(articleNo);
+	public Product getProductByProductId(final String productId) {
+		return productRepository.findByProductId(productId);
 	}
 
 	@Override
 	public Product addProduct(final Product product) {
-		if (this.existsByArticleNo(product.getArticleNo())) {
+		if (this.existsByProductId(product.getProductId())) {
 			throw new ProductAlreadyExistsException("The given product already exists");
 		}
 		save(product);
@@ -43,23 +43,23 @@ public class ProductServiceImpl implements ProductService {
 
 	@Override
 	public Product updateProduct(final Product product) {
-		if (this.existsByArticleNo(product.getArticleNo())) {
-			product.setArticleNo(this.getProductByArticleNo(product.getArticleNo()).getArticleNo());
+		if (this.existsByProductId(product.getProductId())) {
+			product.setProductId(this.getProductByProductId(product.getProductId()).getProductId());
 			save(product);
 		} else {
-			throw new NoProductFoundException("Unable to find the given Product:" + product.getArticleNo());
+			throw new NoProductFoundException("Unable to find the given Product:" + product.getProductId());
 		}
 		return product;
 	}
 
 	@Override
-	public boolean existsByArticleNo(final String articleNo) {
-		return productRepository.findByArticleNo(articleNo) != null && StringUtils.isNotEmpty(productRepository.findByArticleNo(articleNo).getArticleNo());
+	public boolean existsByProductId(final String productId) {
+		return productRepository.findByProductId(productId) != null && StringUtils.isNotEmpty(productRepository.findByProductId(productId).getProductId());
 	}
 
 	@Override
-	public void deleteByArticleNo(final String articleNo) {
-		productRepository.delete(productRepository.findByArticleNo(articleNo).getArticleNo());
+	public void deleteByProductId(final String productId) {
+		productRepository.delete(productRepository.findByProductId(productId).getProductId());
 	}
 
 	@Override
@@ -68,14 +68,14 @@ public class ProductServiceImpl implements ProductService {
 	}
 
 	@Override
-	public ArrayList<ProductListing> searchProducts(final String productDescription, final String productCode) {
+	public ArrayList<ProductListing> searchProducts(final String productDescription, final String productId) {
 
-		if (StringUtils.isNotEmpty(productDescription) && StringUtils.isNotEmpty(productCode)) {
-			return getProductListings(new ArrayList<>(productRepository.findByArticleDescriptionMatchesRegexAndArticleNoMatchesRegex(productDescription, productCode)));
-		} else if (StringUtils.isNotEmpty(productDescription) && StringUtils.isEmpty(productCode)) {
-			return getProductListings(new ArrayList<>(productRepository.findByArticleDescriptionMatchesRegex(productDescription)));
-		} else if (StringUtils.isEmpty(productDescription) && StringUtils.isNotEmpty(productCode)) {
-			return getProductListings(new ArrayList<>(productRepository.findByArticleNoMatchesRegex(productCode)));
+		if (StringUtils.isNotEmpty(productDescription) && StringUtils.isNotEmpty(productId)) {
+			return getProductListings(new ArrayList<>(productRepository.findByProductDescriptionMatchesRegexAndProductIdMatchesRegex(productDescription, productId)));
+		} else if (StringUtils.isNotEmpty(productDescription) && StringUtils.isEmpty(productId)) {
+			return getProductListings(new ArrayList<>(productRepository.findByProductDescriptionMatchesRegex(productDescription)));
+		} else if (StringUtils.isEmpty(productDescription) && StringUtils.isNotEmpty(productId)) {
+			return getProductListings(new ArrayList<>(productRepository.findByProductIdMatchesRegex(productId)));
 		} else return new ArrayList<ProductListing>();
 
 	}
@@ -86,7 +86,7 @@ public class ProductServiceImpl implements ProductService {
 
 	private ArrayList<ProductListing> getProductListings(final ArrayList<Product> products) {
 		return products.stream()
-				.map(r -> new ProductListing(r.getArticleNo(), r.getArticleDescription(), r.getArticleType()))
+				.map(r -> new ProductListing(r.getProductId(), r.getProductDescription(), r.getProductType()))
 				.collect(Collectors.toCollection(ArrayList::new));
 	}
 }

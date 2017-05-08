@@ -2,7 +2,7 @@
   "$schema": "http://json-schema.org/draft-04/schema#",
   "type": "object",
   "properties": {
-    "products" : {
+    "products": {
       "type": "object",
       "properties": {
         "listing": {
@@ -10,24 +10,30 @@
           "items": {
             "type": "object",
             "properties": {
-              "articleNo": {
+              "productId": {
                 "type": "string"
               },
-              "articleDescription": {
+              "productDescription": {
                 "type": "string"
               },
-              "articleType": {
+              "productType": {
                 "type": "string"
               }
             },
             "required": [
-              "articleNo",
-              "articleDescription",
-              "articleType"
+              "productId",
+              "productDescription",
+              "productType"
             ]
-          }
+          },
+          "required": [
+            "listing"
+          ]
         }
       }
     }
-  }
+  },
+  "required": [
+    "products"
+  ]
 }

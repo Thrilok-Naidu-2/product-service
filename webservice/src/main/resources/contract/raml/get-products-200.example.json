@@ -2,14 +2,14 @@
   "products": {
     "listing": [
       {
-        "articleNo": "7845",
-        "articleDescription": "Blue Trousers",
-        "articleType": "Trousers"
+        "productId": "7845",
+        "productDescription": "Blue Trousers",
+        "productType": "Trousers"
       },
       {
-        "articleNo": "6845",
-        "articleDescription": "Red Trousers",
-        "articleType": "Pants"
+        "productId": "6845",
+        "productDescription": "Red Trousers",
+        "productType": "Pants"
       }
     ]
   }

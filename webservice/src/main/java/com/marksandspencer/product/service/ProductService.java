@@ -9,17 +9,17 @@ public interface ProductService {
 
 	ArrayList<ProductListing> getProductsListings();
 
-	Product getProductByArticleNo(final String articleNo);
+	Product getProductByProductId(final String productId);
 
 	Product addProduct(final Product product);
 
 	Product updateProduct(final Product product);
 
-	boolean existsByArticleNo(final String articleNo);
+	boolean existsByProductId(final String productId);
 
-	void deleteByArticleNo(final String articleNo);
+	void deleteByProductId(final String productId);
 
 	Product getProductByBarcodeAndStatus(final String barcode, final String status);
 
-	ArrayList<ProductListing> searchProducts(final String productDescription, final String productCode);
+	ArrayList<ProductListing> searchProducts(final String productDescription, final String productId);
 }
