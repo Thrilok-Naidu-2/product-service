@@ -54,7 +54,7 @@ public class ProductControllerTest {
 
 		given().accept(MediaType.APPLICATION_JSON_VALUE).standaloneSetup(new ProductController(productService))
                 .when().get(PRODUCT_PATH + articleNo).then().statusCode(200).assertThat()
-                .body(matchesJsonSchemaInClasspath("contract/raml/get-products-articleNo.schema.json"));
+                .body(matchesJsonSchemaInClasspath("contract/raml/get-products-productId.schema.json"));
 	}
 
     @Test
@@ -64,7 +64,7 @@ public class ProductControllerTest {
 
         given().accept(MediaType.APPLICATION_XML_VALUE).standaloneSetup(new ProductController(productService))
                 .when().get(PRODUCT_PATH + articleNo).then().statusCode(200).assertThat()
-                .body(matchesXsdInClasspath("contract/raml/get-products-articleNo.schema.xsd"));
+                .body(matchesXsdInClasspath("contract/raml/get-products-productId.schema.xsd"));
     }
 
 	@Test
@@ -96,7 +96,7 @@ public class ProductControllerTest {
 
         given().accept(MediaType.APPLICATION_JSON_VALUE).standaloneSetup(new ProductController(productService))
                 .when().get(PRODUCT_PATH + "details?barcode=999999&status=Active").then().statusCode(200)
-                .assertThat().body(matchesJsonSchemaInClasspath("contract/raml/get-products-articleNo.schema.json"));
+                .assertThat().body(matchesJsonSchemaInClasspath("contract/raml/get-products-productId.schema.json"));
 	}
 
     @Test
@@ -106,6 +106,6 @@ public class ProductControllerTest {
 
         given().accept(MediaType.APPLICATION_XML_VALUE).standaloneSetup(new ProductController(productService))
                 .when().get(PRODUCT_PATH + "details?barcode=999999&status=Active").then().statusCode(200)
-                .assertThat().body(matchesXsdInClasspath("contract/raml/get-products-articleNo.schema.xsd"));
+                .assertThat().body(matchesXsdInClasspath("contract/raml/get-products-productId.schema.xsd"));
     }
 }

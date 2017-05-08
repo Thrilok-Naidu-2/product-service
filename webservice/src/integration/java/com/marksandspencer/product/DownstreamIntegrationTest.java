@@ -100,7 +100,7 @@ public class DownstreamIntegrationTest {
 		given().config(relaxedValidationConfig).get(path + V1 + testService.getArticleNo())
 				.then()
 				.statusCode(200)
-				.body(matchesJsonSchemaInClasspath("contract/raml/get-products-articleNo.schema.json"));
+				.body(matchesJsonSchemaInClasspath("contract/raml/get-products-productId.schema.json"));
 	}
 
 	private JsonNode getJsonObjectFromFile(final String fileName) {
