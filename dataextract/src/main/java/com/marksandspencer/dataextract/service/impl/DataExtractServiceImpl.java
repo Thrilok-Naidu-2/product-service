@@ -5,9 +5,9 @@ import com.marksandspencer.dataextract.configuration.Constant;
 import com.marksandspencer.dataextract.domain.DataExtractStatus;
 import com.marksandspencer.dataextract.domain.Product;
 import com.marksandspencer.dataextract.exception.NoExtractCreatedException;
+import com.marksandspencer.dataextract.helper.CsvExtractUtility;
 import com.marksandspencer.dataextract.repository.DataExtractStatusRepository;
 import com.marksandspencer.dataextract.repository.ProductRepository;
-import com.marksandspencer.dataextract.service.CsvExtractCreationService;
 import com.marksandspencer.dataextract.service.DataExtractService;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.scheduling.annotation.Async;
@@ -28,7 +28,6 @@ public class DataExtractServiceImpl implements DataExtractService{
 
     private ProductRepository productRepository;
     private DataExtractStatusRepository dataExtractStatusRepository;
-    private CsvExtractCreationService csvExtractCreationService;
 
     @Value("${blob.extractInterval}")
     private int extractInterval;
@@ -36,10 +35,9 @@ public class DataExtractServiceImpl implements DataExtractService{
     private CloudBlobService cloudBlobService;
 
     public DataExtractServiceImpl(ProductRepository productRepository, DataExtractStatusRepository dataExtractStatusRepository,
-                                  CsvExtractCreationService csvExtractCreationService,CloudBlobService cloudBlobService){
+                                  CloudBlobService cloudBlobService){
         this.productRepository = productRepository;
         this.dataExtractStatusRepository = dataExtractStatusRepository;
-        this.csvExtractCreationService = csvExtractCreationService;
         this.cloudBlobService = cloudBlobService;
     }
 
@@ -53,8 +51,8 @@ public class DataExtractServiceImpl implements DataExtractService{
     public Future<String> extractData() {
         try {
             setExtractionStatus(Constant.STARTED);
-            List<Product> location = getProductListing();
-            String csvExtractName = csvExtractCreationService.createCsv(location);
+            List<Product> productList = getProductListing();
+            String csvExtractName = CsvExtractUtility.createCsv(productList);
             setExtractionStatus(Constant.COMPLETED);
             cloudBlobService.uploadDataExtract(csvExtractName);
 
@@ -66,7 +64,7 @@ public class DataExtractServiceImpl implements DataExtractService{
 
     public boolean isDataExtractionRunning(){
         DataExtractStatus dataExtractStatus = getDataExtractStatus();
-        if (dataExtractStatus != null && dataExtractStatus.getExtractStatus().equalsIgnoreCase("started")) {
+        if (dataExtractStatus != null && dataExtractStatus.getExtractStatus().equalsIgnoreCase(Constant.STARTED)) {
             return true;
         }
         else {
@@ -107,7 +105,7 @@ public class DataExtractServiceImpl implements DataExtractService{
             Instant lastExtractDateTime = dataExtractStatus.getExtractTime();
             Instant currentDate = Instant.now();
 
-            if (ChronoUnit.HOURS.between(lastExtractDateTime, currentDate) < extractInterval)
+            if (ChronoUnit.HOURS.between(lastExtractDateTime, currentDate) < 8)
                 status = false;
         }
         return status;

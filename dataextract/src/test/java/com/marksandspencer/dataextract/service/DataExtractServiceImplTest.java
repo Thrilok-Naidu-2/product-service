@@ -41,10 +41,6 @@ public class DataExtractServiceImplTest {
     @Mock
     private ProductRepository mockProductRepository;
 
-
-    @Mock
-    private CsvExtractCreationService mockCsvExtractCreationService;
-
     @Mock
     private CloudBlobService mockCloudBlobService;
 
@@ -58,11 +54,10 @@ public class DataExtractServiceImplTest {
 
     @Test
     public void extractData() throws IOException {
-        when(mockDataExtractRepository.findByExtractName("location")).thenReturn(mockDataExtractStatus);
+        when(mockDataExtractRepository.findByExtractName("product")).thenReturn(mockDataExtractStatus);
         when(mockProductRepository.findAll()).thenReturn(productList);
         dataExtractService.extractData();
         verify(mockDataExtractStatus,times(1)).setExtractStatus("started");
-        verify(mockCsvExtractCreationService,times(1)).createCsv(anyList());
         verify(mockDataExtractStatus,times(1)).setExtractStatus("completed");
         verify(mockDataExtractRepository,times(2)).save(mockDataExtractStatus);
         verify(mockCloudBlobService,times(1)).uploadDataExtract(anyString());
@@ -70,16 +65,16 @@ public class DataExtractServiceImplTest {
 
     @Test
     public void isExtractLatest() {
-        DataExtractStatus dataExtractStatus = new DataExtractStatus("location",Instant.now().minus(9,ChronoUnit.HOURS),"completed");
-        when(mockDataExtractRepository.findByExtractName("location")).thenReturn(dataExtractStatus);
+        DataExtractStatus dataExtractStatus = new DataExtractStatus("product",Instant.now().minus(9,ChronoUnit.HOURS),"completed");
+        when(mockDataExtractRepository.findByExtractName("product")).thenReturn(dataExtractStatus);
         boolean flag = dataExtractService.getLatestExtract();
         Assert.assertTrue("Extract has expired",flag);
     }
 
     @Test
     public void isExtractExpired() {
-        DataExtractStatus dataExtractStatus = new DataExtractStatus("location",Instant.now().minus(7,ChronoUnit.HOURS),"completed");
-        when(mockDataExtractRepository.findByExtractName("location")).thenReturn(dataExtractStatus);
+        DataExtractStatus dataExtractStatus = new DataExtractStatus("product",Instant.now().minus(7,ChronoUnit.HOURS),"completed");
+        when(mockDataExtractRepository.findByExtractName("product")).thenReturn(dataExtractStatus);
         boolean flag = dataExtractService.getLatestExtract();
         Assert.assertFalse(flag);
     }
