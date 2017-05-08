@@ -11,12 +11,14 @@ import org.junit.Ignore;
 import org.junit.Test;
 import org.mockito.InjectMocks;
 import org.mockito.MockitoAnnotations;
+import org.picocontainer.annotations.Inject;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Import;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.web.PageableHandlerMethodArgumentResolver;
 import org.springframework.data.web.config.HateoasAwareSpringDataWebConfiguration;
 import org.springframework.http.MediaType;
+import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.setup.MockMvcBuilders;
 import org.springframework.web.context.WebApplicationContext;
 
@@ -29,9 +31,13 @@ import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.forwardedUrl;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.model;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 
 
-@Import(HateoasAwareSpringDataWebConfiguration.class)
+//@Import(HateoasAwareSpringDataWebConfiguration.class)
 
 public class ProductControllerTest {
 
@@ -56,44 +62,32 @@ public class ProductControllerTest {
 	@InjectMocks
 	private ProductController productController;
 
+	@Inject
+	private PageableHandlerMethodArgumentResolver pageableArgumentResolver;
+
+
 	@Autowired
 	private WebApplicationContext context;
 
 	private MockMvcRequestSpecification given;
 
-	@Before
+	/*@Before
 	public void setUp() {
 		this.given = given().mockMvc(
 				MockMvcBuilders.standaloneSetup(productController).setCustomArgumentResolvers(new PageableHandlerMethodArgumentResolver())
 				.build());
-	}
+	}*/
 
-
-	@Before
-	public void setup() {
-		final RestAssuredMockMvcConfig config = new RestAssuredMockMvcConfig();
-		MockMvcBuilders.standaloneSetup(productController).setCustomArgumentResolvers(new PageableHandlerMethodArgumentResolver());
-		MockitoAnnotations.initMocks(this);
-	}
-
-
-
-	//@Ignore
 	@Test
-	public void shouldGetProductListingForJson() {
-		standaloneSetup(MockMvcBuilders.standaloneSetup(productController).setCustomArgumentResolvers(new PageableHandlerMethodArgumentResolver()).setCustomArgumentResolvers(new PageableHandlerMethodArgumentResolver()));
-		MockitoAnnotations.initMocks(this);
+	public void shouldGetProductListingForJson() throws Exception{
 		final ProductServiceImpl productService = mock(ProductServiceImpl.class);
 		when(productService.getProductsListings(any())).thenReturn(ProductFactory.getProductList());
-
-		PageRequest pr = new PageRequest(0, 5);
-
-		when(productService.getProductsListings(any())).thenReturn(ProductFactory.getProductList());
-		//ProductController productController = new ProductController(productService);
-
-		given().accept(MediaType.APPLICATION_JSON_VALUE).standaloneSetup(productController)
-				.when().get(PRODUCT_PATH + "listing" + "?page=0&size=2").then().statusCode(200)
-                .assertThat().body(matchesJsonSchemaInClasspath("contract/raml/get-products-schema.json"));
+		given().accept(MediaType.APPLICATION_JSON_VALUE)
+				.standaloneSetup(MockMvcBuilders.standaloneSetup(new ProductController(productService)).setCustomArgumentResolvers(new PageableHandlerMethodArgumentResolver()))
+				.when().get(PRODUCT_PATH + "listing" + "?page=0&size=2")
+				.then().statusCode(200)
+				.assertThat().body(matchesJsonSchemaInClasspath("contract/raml/get-products-schema.json"));
+		verify(productService, times(1)).getProductsListings(any());
 	}
 
 
@@ -118,7 +112,20 @@ public class ProductControllerTest {
     }
 
 	@Test
-	@Ignore
+	public void shouldFindProductByDescriptionAndCodeRegexForJson() {
+		final ProductServiceImpl productService = mock(ProductServiceImpl.class);
+		PageRequest pr = new PageRequest(0,2);
+		when(productService.searchProducts(any(), any(), any())).thenReturn(ProductFactory.getProductList());
+
+		given().accept(MediaType.APPLICATION_JSON_VALUE)
+				.standaloneSetup(MockMvcBuilders.standaloneSetup(new ProductController(productService)).setCustomArgumentResolvers(new PageableHandlerMethodArgumentResolver()))
+				.when().get(PRODUCT_PATH + "search?productDescription=" + descriptionRegex + "&productCode=" + codeRegex + "&page=0&size=2")
+				.then().statusCode(200)
+				.assertThat().body(matchesJsonSchemaInClasspath("contract/raml/get-products-200.example.json"));
+		verify(productService, times(1)).searchProducts(descriptionRegex, codeRegex, pr);
+	}
+
+	/*@Test
 	public void shouldFindProductByDescriptionAndCodeRegexForJson() {
 		final PageRequest pReq = new PageRequest(0, 7);
 
@@ -132,7 +139,7 @@ public class ProductControllerTest {
 				.when().get(PRODUCT_PATH + "search?productDescription=" + descriptionRegex + "&productCode=" + codeRegex + "&page=0&size=7").then().statusCode(200).assertThat()
 				.body(matchesJsonSchemaInClasspath("contract/raml/get-products-schema.json"));
 		verify(productService, times(1)).searchProducts(descriptionRegex, codeRegex, pReq);
-	}
+	}*/
 
 
 	@Test

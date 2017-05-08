@@ -39,7 +39,7 @@ public class ProductFactory {
 		productListings.add(list_two);
 
 		final PageImpl<ProductListing> pageProductListings;
-		pageProductListings = new PageImpl<ProductListing>(productListings);
+		pageProductListings = new PageImpl<>(productListings);
 
 		return pageProductListings;
 	}
