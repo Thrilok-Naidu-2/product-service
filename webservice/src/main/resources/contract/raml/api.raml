@@ -110,6 +110,9 @@ traits: !include common-traits.yaml
       200:
         body:
           application/json:
+            schema: !include get-products-productIds.schema.json
+           application/xml:
+            schema: !include get-products-productIds.schema.xsd
 
 /search:
   description: listing of products matching regex from query parameters
