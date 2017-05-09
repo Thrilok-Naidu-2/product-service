@@ -103,16 +103,20 @@ traits: !include common-traits.yaml
     body:
       application/json:
         schema: !include details-products-productIds.schema.json
+        example: !include details-products-productIds.example.json
       application/xml:
         schema: !include details-products-productIds.schema.xsd
+        example: !include details-products-productIds.example.xml
     is: [with-common-error-responses-json, with-common-error-responses-xml]
     responses:
       200:
         body:
           application/json:
             schema: !include get-products-productIds.schema.json
+            example: !include get-products-productIds.example.json
            application/xml:
             schema: !include get-products-productIds.schema.xsd
+            example: !include get-products-productIds.example.xml
 
 /search:
   description: listing of products matching regex from query parameters
