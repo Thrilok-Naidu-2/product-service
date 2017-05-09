@@ -39,7 +39,7 @@ public class ProductFactory {
 		productListings.add(list_two);
 
 		final PageImpl<ProductListing> pageProductListings;
-		pageProductListings = new PageImpl<ProductListing>(productListings);
+		pageProductListings = new PageImpl<>(productListings);
 
 		return pageProductListings;
 	}
@@ -49,6 +49,13 @@ public class ProductFactory {
 		list.add(ProductFactory.getProduct(DEFAULT_ARTICLE_NUMBER));
 		list.add(ProductFactory.getProduct("5678"));
 		return list;
+	}
+
+	public static PageImpl<Product> getPageProductsList() {
+		final List list = new ArrayList();
+		list.add(ProductFactory.getProduct(DEFAULT_ARTICLE_NUMBER));
+		list.add(ProductFactory.getProduct("5678"));
+		return new PageImpl<Product>(list);
 	}
 
 	/**
