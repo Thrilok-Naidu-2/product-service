@@ -28,12 +28,12 @@ public class I0016Parser {
                     final Product product = new Product();
                     product.setArticleType(articleHeader.getArticleType());
                     product.setArticleNo(article.getArticleNo());
-                    product.setArticleCategory(article.getArticleCategory());
+                    product.setArticleCategory(ProductConstants.articleCategoryMap.get(article.getArticleCategory()));
                     product.setArticleDescription(article.getArticleDescription() != null ? article.getArticleDescription().getArticleDesc() : null);
                     product.setWeight(article.getNetWeight());
                     product.setParentArticleNo(articleHeader.getParentArticleNo());
                     product.setMerchandiseCat(articleHeader.getMerchandiseCat());
-                    product.setArticleType(articleHeader.getArticleType());
+                    product.setArticleType(ProductConstants.articleTypeMap.get(articleHeader.getArticleType()));
                     product.setCreatedTimestamp(i0016Message.getHeader() != null ? i0016Message.getHeader().getCreatedAt() : null);
                     product.setCreatedOn(article.getCreatedOn());
                     product.setLastChange(article.getLastChange());
