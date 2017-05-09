@@ -1,0 +1,116 @@
+{
+  "products": {
+    "listing": [
+      {
+        "articleNo": "000000000010008565",
+        "articleDescription": "*HEAVILY SALTED TORTILLA",
+        "articleCategory": "02",
+        "weight": "0.000",
+        "parentArticleNo": "000000000010008563",
+        "merchandiseCat": "A11020210",
+        "barcode": "00414210",
+        "status": "Production",
+        "articleType": "Z004",
+        "createdTimestamp": {
+          "hour": 13,
+          "minute": 22,
+          "second": 58,
+          "nano": 0,
+          "dayOfYear": 73,
+          "dayOfWeek": "TUESDAY",
+          "month": "MARCH",
+          "dayOfMonth": 14,
+          "year": 2017,
+          "monthValue": 3,
+          "chronology": {
+            "calendarType": "iso8601",
+            "id": "ISO"
+          }
+        },
+        "createdOn": {
+          "year": 2010,
+          "month": "AUGUST",
+          "chronology": {
+            "calendarType": "iso8601",
+            "id": "ISO"
+          },
+          "era": "CE",
+          "dayOfYear": 218,
+          "dayOfWeek": "FRIDAY",
+          "leapYear": false,
+          "dayOfMonth": 6,
+          "monthValue": 8
+        },
+        "lastChange": {
+          "year": 2017,
+          "month": "MARCH",
+          "chronology": {
+            "calendarType": "iso8601",
+            "id": "ISO"
+          },
+          "era": "CE",
+          "dayOfYear": 73,
+          "dayOfWeek": "TUESDAY",
+          "leapYear": false,
+          "dayOfMonth": 14,
+          "monthValue": 3
+        }
+      },
+      {
+        "articleNo": "000000000010009125",
+        "articleDescription": "*LIGHTLY SALTED TORTILLA",
+        "articleCategory": "02",
+        "weight": "0.000",
+        "parentArticleNo": "000000000010009120",
+        "merchandiseCat": "A22020910",
+        "barcode": "01278991",
+        "status": "Production",
+        "articleType": "Z002",
+        "createdTimestamp": {
+          "hour": 13,
+          "minute": 23,
+          "second": 3,
+          "nano": 0,
+          "dayOfYear": 73,
+          "dayOfWeek": "TUESDAY",
+          "month": "MARCH",
+          "dayOfMonth": 14,
+          "year": 2017,
+          "monthValue": 3,
+          "chronology": {
+            "calendarType": "iso8601",
+            "id": "ISO"
+          }
+        },
+        "createdOn": {
+          "year": 2011,
+          "month": "FEBRUARY",
+          "chronology": {
+            "calendarType": "iso8601",
+            "id": "ISO"
+          },
+          "era": "CE",
+          "dayOfYear": 48,
+          "dayOfWeek": "THURSDAY",
+          "leapYear": false,
+          "dayOfMonth": 17,
+          "monthValue": 2
+        },
+        "lastChange": {
+          "year": 2017,
+          "month": "MARCH",
+          "chronology": {
+            "calendarType": "iso8601",
+            "id": "ISO"
+          },
+          "era": "CE",
+          "dayOfYear": 73,
+          "dayOfWeek": "TUESDAY",
+          "leapYear": false,
+          "dayOfMonth": 14,
+          "monthValue": 3
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<products>
+    <listing>
+        <articleNo>000000000010008565</articleNo>
+        <articleDescription>*HEAVILY SALTED TORTILLA</articleDescription>
+        <articleCategory>02</articleCategory>
+        <weight>0.000</weight>
+        <parentArticleNo>000000000010008563</parentArticleNo>
+        <merchandiseCat>A11020210</merchandiseCat>
+        <barcode>00414210</barcode>
+        <status>Production</status>
+        <articleType>Z004</articleType>
+        <createdTimestamp/>
+        <createdOn/>
+        <lastChange/>
+    </listing>
+    <listing>
+        <articleNo>000000000010009125</articleNo>
+        <articleDescription>*LIGHTLY SALTED TORTILLA</articleDescription>
+        <articleCategory>02</articleCategory>
+        <weight>0.000</weight>
+        <parentArticleNo>000000000010009120</parentArticleNo>
+        <merchandiseCat>A22020910</merchandiseCat>
+        <barcode>01278991</barcode>
+        <status>Production</status>
+        <articleType>Z002</articleType>
+        <createdTimestamp/>
+        <createdOn/>
+        <lastChange/>
+    </listing>
+</products>
