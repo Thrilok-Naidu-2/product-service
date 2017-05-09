@@ -26,6 +26,9 @@
               "articleType"
             ]
           }
+        },
+        "totalPages": {
+          "type": "integer"
         }
       }
     }

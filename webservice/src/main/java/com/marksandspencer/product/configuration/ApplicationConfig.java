@@ -16,6 +16,7 @@ import org.springframework.context.annotation.PropertySource;
 import org.springframework.core.annotation.Order;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.web.PageableHandlerMethodArgumentResolver;
+import org.springframework.data.web.config.EnableSpringDataWebSupport;
 import org.springframework.oxm.jaxb.Jaxb2Marshaller;
 import org.springframework.web.method.support.HandlerMethodArgumentResolver;
 import org.springframework.web.servlet.config.annotation.EnableWebMvc;
@@ -30,6 +31,7 @@ import java.util.List;
 @Configuration
 @EnableWebMvc
 @EnableCaching
+@EnableSpringDataWebSupport
 @PropertySource(value = "classpath:/product.properties", ignoreResourceNotFound = true)
 @Order(0)
 public class ApplicationConfig extends WebMvcConfigurerAdapter {
