@@ -96,6 +96,21 @@ traits: !include common-traits.yaml
           application/xml:
             schema: !include get-products-productId-200.schema.xsd
             example: !include get-products-productId-200.example.xml
+  post:
+    displayName: POST_product_details_list
+    description: Post a list of product Ids and get a list of products back
+    securedBy: basic
+    body:
+      application/json:
+        schema: !include details-products-productIds.schema.json
+      application/xml:
+        schema: !include details-products-productIds.schema.xsd
+    is: [with-common-error-responses-json, with-common-error-responses-xml]
+    responses:
+      200:
+        body:
+          application/json:
+
 /search:
   description: listing of products matching regex from query parameters
   type: general-types

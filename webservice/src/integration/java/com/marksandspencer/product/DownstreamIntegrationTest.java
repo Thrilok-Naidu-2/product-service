@@ -10,6 +10,7 @@ import com.marksandspencer.product.repository.ProductRepository;
 import io.restassured.RestAssured;
 import io.restassured.config.RestAssuredConfig;
 import io.restassured.config.SSLConfig;
+import io.restassured.http.ContentType;
 import org.junit.After;
 import org.junit.Before;
 import org.junit.Test;
@@ -52,7 +53,7 @@ public class DownstreamIntegrationTest {
 
 	private String path;
 
-	private List<Product> initialData;
+	private int initialData;
 
 	private List<Product> newlyCreatedProducts;
 
@@ -75,7 +76,7 @@ public class DownstreamIntegrationTest {
 		RestAssured.authentication = basic(user.getName(), user.getPassword());
 		newlyCreatedProducts = new ArrayList<Product>();
 
-		initialData = productRepository.findAll();
+		initialData = (int) productRepository.count();
 		productRepository.save(testService);
 		newlyCreatedProducts.add(testService);
 	}
@@ -92,7 +93,7 @@ public class DownstreamIntegrationTest {
 		given().config(relaxedValidationConfig).get(path + V1 + "listing")
 				.then()
 				.statusCode(200)
-				.body("products.listing.size()", equalTo(initialData.size() + 1));
+				.body("products.listing.content.size()", equalTo(initialData + newlyCreatedProducts.size()));
 	}
 
 	@Test
@@ -101,6 +102,15 @@ public class DownstreamIntegrationTest {
 				.then()
 				.statusCode(200)
 				.body(matchesJsonSchemaInClasspath("contract/raml/get-products-productId-200.schema.json"));
+	}
+
+	@Test
+	public void getsProductsByProductIds() {
+		given().config(relaxedValidationConfig).contentType(ContentType.JSON).body("{\"productId\":[\"1\",\"2\"]" + "\n}")
+				.post(path + V1 + "details")
+				.then()
+				.statusCode(200)
+				.body("products.listing.size()", equalTo(initialData));
 	}
 
 	private JsonNode getJsonObjectFromFile(final String fileName) {

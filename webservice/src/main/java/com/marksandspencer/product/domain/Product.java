@@ -5,6 +5,7 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.mapping.Document;
+import org.springframework.data.mongodb.core.mapping.Field;
 
 import javax.xml.bind.annotation.XmlRootElement;
 import javax.xml.bind.annotation.XmlType;
@@ -44,6 +45,9 @@ import java.time.LocalDateTime;
         "lastChange"
 		})
 @XmlRootElement(name = "product")
+/*
+ The @Field annotations are the field names in the Mongo database we want to interact with.
+ */
 // This is the annotation for MongoDB
 @Document(collection = "Product")
 public class Product {
@@ -54,18 +58,22 @@ public class Product {
 	 */
 	@JsonProperty
 	@Id
+    @Field(value = "_id")
 	private String productId;
 
 	@JsonProperty
+    @Field(value = "parentArticleNo")
 	private String parentProductId;
 
 	@JsonProperty
+    @Field(value = "articleType")
 	private String productType;
 
 	@JsonProperty
 	private String merchandiseCat;
 
 	@JsonProperty
+    @Field(value = "articleCategory")
 	private String productCategory;
 
 	@JsonProperty
@@ -81,6 +89,7 @@ public class Product {
 	private String weight;
 
 	@JsonProperty
+    @Field(value = "articleDescription")
 	private String productDescription;
 
     @JsonProperty

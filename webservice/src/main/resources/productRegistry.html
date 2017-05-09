@@ -98,5 +98,31 @@
     </div>
 </div>
 
+
+
+<!-- Pagination Bar -->
+<div class="row">
+    <div th:if="${listing.totalPages != 1}" class="form-group col-md-11 pagination-centered">
+        <ul class="pagination">
+            <li th:class="${listing.number == 0} ? disabled">
+                <a class="pageLink" th:href="@{/(pageSize=${selectedPageSize}, page=0)}">&laquo;</a>
+            </li>
+            <li th:class="${listing.number == 0} ? disabled">
+                <a class="pageLink" th:href="@{/(pageSize=${selectedPageSize}, page=${listing.number -1})}">&larr;</a>
+            </li>
+            <li th:class="${listing.number == (page - 1)} ? 'active pointer-disabled'"
+                th:each="page : ${#numbers.sequence(0,{listing.totalPages - 1})}">
+                <a class="pageLink" th:href="@{/(pageSize=${selectedPageSize}, page=${page})}" th:text="${page + 1}"></a>
+            </li>
+            <li th:class="${listing.number + 1 == listing.totalPages} ? disabled">
+                <a class="pageLink" th:href="@{/(pageSize=${selectedPageSize}, page=${listing.number + 1})}">&rarr;</a>
+            </li>
+            <li th:class="${listing.number + 1 == listing.totalPages} ? disabled">
+                <a class="pageLink" th:href="@{/(pageSize=${selectedPageSize}, page=${listing.totalPages - 1})}">&raquo;</a>
+            </li>
+        </ul>
+    </div>
+</div>
+
 </body>
 </html>

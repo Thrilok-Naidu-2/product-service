@@ -7,9 +7,13 @@ import com.marksandspencer.product.exception.ProductAlreadyExistsException;
 import com.marksandspencer.product.repository.ProductRepository;
 import com.marksandspencer.product.service.ProductService;
 import org.apache.commons.lang.StringUtils;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageImpl;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
+import java.util.List;
 import java.util.stream.Collectors;
 
 @Service
@@ -23,13 +27,20 @@ public class ProductServiceImpl implements ProductService {
 	}
 
 	@Override
-	public ArrayList<ProductListing> getProductsListings() {
-		return getProductListings(new ArrayList<>(productRepository.findAll()));
+	public Page<ProductListing> getProductsListings(final Pageable pageable) {
+		final Page<Product> pageProduct = productRepository.findAll(pageable);
+		final Page<ProductListing> pageProductListing = pageProduct.map(r -> new ProductListing(r.getProductId(), r.getProductDescription(), r.getProductType()));
+		return pageProductListing;
 	}
 
 	@Override
 	public Product getProductByProductId(final String productId) {
 		return productRepository.findByProductId(productId);
+	}
+
+	@Override
+	public List<Product> getProductByProductId(final List<String> productIds) {
+		return productRepository.findByProductIdIn(productIds);
 	}
 
 	@Override
@@ -68,15 +79,18 @@ public class ProductServiceImpl implements ProductService {
 	}
 
 	@Override
-	public ArrayList<ProductListing> searchProducts(final String productDescription, final String productId) {
+	public PageImpl<ProductListing> searchProducts(final String productDescription, final String productId, final Pageable pageable) {
 
+		PageImpl<Product> pageProduct = null;
 		if (StringUtils.isNotEmpty(productDescription) && StringUtils.isNotEmpty(productId)) {
-			return getProductListings(new ArrayList<>(productRepository.findByProductDescriptionMatchesRegexAndProductIdMatchesRegex(productDescription, productId)));
+			pageProduct = productRepository.findByProductDescriptionMatchesRegexAndProductIdMatchesRegex(pageable, productDescription, productId);
 		} else if (StringUtils.isNotEmpty(productDescription) && StringUtils.isEmpty(productId)) {
-			return getProductListings(new ArrayList<>(productRepository.findByProductDescriptionMatchesRegex(productDescription)));
+			pageProduct = productRepository.findByProductDescriptionMatchesRegex(pageable, productDescription);
 		} else if (StringUtils.isEmpty(productDescription) && StringUtils.isNotEmpty(productId)) {
-			return getProductListings(new ArrayList<>(productRepository.findByProductIdMatchesRegex(productId)));
-		} else return new ArrayList<ProductListing>();
+			pageProduct = productRepository.findByProductIdMatchesRegex(pageable, productId);
+		}
+		final Page<ProductListing> pageProductListing = pageProduct.map(r -> new ProductListing(r.getProductId(), r.getProductDescription(), r.getProductType()));
+		return (PageImpl<ProductListing>) pageProductListing;
 
 	}
 

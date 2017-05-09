@@ -6,12 +6,18 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.fasterxml.jackson.annotation.JsonRootName;
 import com.fasterxml.jackson.annotation.JsonTypeInfo;
 import com.fasterxml.jackson.annotation.JsonTypeName;
+import org.springframework.data.domain.PageImpl;
 
 import javax.xml.bind.annotation.XmlRootElement;
+import javax.xml.bind.annotation.XmlType;
 import java.util.List;
+
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @JsonPropertyOrder( {
+		"listing"
+		})
+@XmlType(propOrder = {
 		"listing"
 		})
 @JsonRootName(value = "products")
@@ -22,27 +28,30 @@ import java.util.List;
 public class ProductList {
 
 	@JsonProperty("listing")
-	private List<ProductListing> listing;
+	private PageImpl<ProductListing> listing;
 
 	public ProductList() {
 	}
 
-	public ProductList(final List<ProductListing> listing) {
+	public ProductList(final PageImpl<ProductListing> listing) {
 		this.listing = listing;
 	}
 
-	public List<ProductListing> getListing() {
-		return listing;
+	public PageImpl<ProductListing> getListing() {
+		final List<ProductListing> productListings = listing.getContent();
+		System.out.println("getListing :" + productListings.toString());
+		return this.listing;
 	}
 
-	public void setListing(final List<ProductListing> listing) {
+
+	public void setListing(final PageImpl<ProductListing> listing) {
 		this.listing = listing;
 	}
 
 	@Override
 	public String toString() {
 		return "ProductList{"
-				+ "listing=" + listing
+				+ "listing=" + listing.toString() + this.getListing()
 				+ '}';
 	}
 }
