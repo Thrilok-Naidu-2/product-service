@@ -31,6 +31,19 @@ traits: !include common-traits.yaml
   get:
     displayName: GET_products_listing
     description: This will return a collection list of all the products and the hypermedia
+    queryParameters:
+      page:
+        displayName: Page number
+        description: Page to be retrieved
+        type: number
+        required: false
+        example: 0
+      size:
+        displayName: Page size
+        description: Page size of page to be retrieved
+        type: number
+        required: false
+        example: 7
     securedBy: basic
     is: [with-common-error-responses-json,with-common-error-responses-xml]
     responses:
@@ -39,9 +52,6 @@ traits: !include common-traits.yaml
           application/json:
             schema: !include get-products-200.schema.json
             example: !include get-products-200.example.json
-          application/xml:
-            schema: !include get-products-200.schema.xsd
-            example: !include get-products-200.example.xml
 /{productId}:
   description: Interact with a specific product
   type: general-types
@@ -137,6 +147,18 @@ traits: !include common-traits.yaml
           type: string
           required: false
           example: "234"
+        page:
+          displayName: Page number
+          description: Page to be retrieved
+          type: number
+          required: false
+          example: 0
+        size:
+          displayName: Page size
+          description: Page size of page to be retrieved
+          type: number
+          required: false
+          example: 7
     securedBy: basic
     is: [with-common-error-responses-json,with-common-error-responses-xml]
     responses:

@@ -8,7 +8,7 @@
         "listing": {
           "type": "array",
           "items": {
-            "$ref": "file://get-products-productId-200.schema.json"
+            "$ref": "product.schema.json"
           }
         }
       },
