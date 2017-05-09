@@ -46,7 +46,7 @@ public class ProductController {
      * @return {@link ProductList}
      */
 
-	@RequestMapping(value = "/v1/listing", method = RequestMethod.GET)
+	@RequestMapping(value = "/v1/listing", method = RequestMethod.GET, produces = "application/json")
 	public ResponseEntity<ProductList> getAllProducts(final Pageable pageable) {
 		return new ResponseEntity(new ProductList((PageImpl<ProductListing>) productService.getProductsListings(pageable)),  HttpStatus.OK);
 	}
@@ -77,7 +77,7 @@ public class ProductController {
 	 * Search Product.
 	 * @return {@link ProductList}
 	 */
-	@RequestMapping(value = "/v1/search", method = RequestMethod.GET)
+	@RequestMapping(value = "/v1/search", method = RequestMethod.GET, produces = "application/json")
 	public ResponseEntity<ProductList> searchProducts(final Pageable pageable , @RequestParam(value = "productDescription", required = false) final String descriptionRegex, @RequestParam(value = "productCode", required = false) final String codeRegex) {
 		return new ResponseEntity(new ProductList((PageImpl<ProductListing>) productService.searchProducts(descriptionRegex, codeRegex, pageable)), HttpStatus.OK);
 	}
