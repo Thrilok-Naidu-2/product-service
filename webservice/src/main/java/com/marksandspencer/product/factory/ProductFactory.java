@@ -51,6 +51,13 @@ public class ProductFactory {
 		return list;
 	}
 
+	public static PageImpl<Product> getPageProductsList() {
+		final List list = new ArrayList();
+		list.add(ProductFactory.getProduct(DEFAULT_ARTICLE_NUMBER));
+		list.add(ProductFactory.getProduct("5678"));
+		return new PageImpl<Product>(list);
+	}
+
 	/**
 	 * Default Product.
 	 *
