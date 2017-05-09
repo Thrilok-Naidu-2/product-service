@@ -52,7 +52,7 @@ public class ProductControllerTest {
 				.standaloneSetup(MockMvcBuilders.standaloneSetup(new ProductController(productService)).setCustomArgumentResolvers(new PageableHandlerMethodArgumentResolver()))
 				.when().get(PRODUCT_PATH + "listing" + "?page=0&size=2")
 				.then().statusCode(200)
-				.assertThat().body(matchesJsonSchemaInClasspath("contract/raml/get-products-schema.json"));
+				.assertThat().body(matchesJsonSchemaInClasspath("contract/raml/get-products-200.example.json"));
 		verify(productService, times(1)).getProductsListings(any());
 	}
 
