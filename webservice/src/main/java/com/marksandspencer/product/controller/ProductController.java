@@ -16,7 +16,6 @@ import com.marksandspencer.product.exception.NoProductFoundException;
 import com.marksandspencer.product.service.ProductService;
 import io.swagger.annotations.ApiImplicitParam;
 import io.swagger.annotations.ApiImplicitParams;
-import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
@@ -55,14 +54,13 @@ public class ProductController {
 			@ApiImplicitParam(name = "size", dataType = "integer", paramType = "query",
 					value = "Number of records per page."),
 			@ApiImplicitParam(name = "sort", allowMultiple = true, dataType = "string", paramType = "query",
-					value = "Sorting criteria in the format: property(,asc|desc). " +
-							"Default sort order is ascending. " +
-							"Multiple sort criteria are supported.")
-	})
+					value = "Sorting criteria in the format: property(,asc|desc). "
+							+ "Default sort order is ascending. "
+							+ "Multiple sort criteria are supported.")
+			})
 	@RequestMapping(value = "/v1/listing", method = RequestMethod.GET)
 	public ResponseEntity<ProductList> getAllProducts(final Pageable pageable) {
-		final Page<ProductListing> pl =  productService.getProductsListings(pageable);
-		return new ResponseEntity(pl,  HttpStatus.OK);
+		return new ResponseEntity(new ProductList((PageImpl<ProductListing>) productService.getProductsListings(pageable)),  HttpStatus.OK);
 	}
 
     /**
@@ -97,15 +95,13 @@ public class ProductController {
 			@ApiImplicitParam(name = "size", dataType = "integer", paramType = "query",
 					value = "Number of records per page."),
 			@ApiImplicitParam(name = "sort", allowMultiple = true, dataType = "string", paramType = "query",
-					value = "Sorting criteria in the format: property(,asc|desc). " +
-							"Default sort order is ascending. " +
-							"Multiple sort criteria are supported.")
-	})
+					value = "Sorting criteria in the format: property(,asc|desc). "
+							+ "Default sort order is ascending. "
+							+ "Multiple sort criteria are supported.")
+			})
 	@RequestMapping(value = "/v1/search", method = RequestMethod.GET)
 	public ResponseEntity<ProductList> searchProducts(final Pageable pageable , @RequestParam(value = "productDescription", required = false) final String descriptionRegex, @RequestParam(value = "productCode", required = false) final String codeRegex) {
-
-		final Page<ProductListing> pl = productService.searchProducts(descriptionRegex, codeRegex, pageable);
-		return new ResponseEntity(new ProductList((PageImpl<ProductListing>) pl), HttpStatus.OK);
+		return new ResponseEntity(new ProductList((PageImpl<ProductListing>) productService.searchProducts(descriptionRegex, codeRegex, pageable)), HttpStatus.OK);
 	}
 
 	@RequestMapping(value = "/v1/details", method = RequestMethod.POST , consumes = {"application/json", "application/xml"})

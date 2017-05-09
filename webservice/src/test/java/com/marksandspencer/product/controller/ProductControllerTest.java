@@ -4,16 +4,13 @@ package com.marksandspencer.product.controller;
 import com.marksandspencer.product.factory.ProductFactory;
 import com.marksandspencer.product.service.impl.ProductServiceImpl;
 import io.restassured.module.mockmvc.RestAssuredMockMvc;
-import io.restassured.module.mockmvc.specification.MockMvcRequestSpecification;
 import org.junit.Test;
 import org.mockito.InjectMocks;
 import org.picocontainer.annotations.Inject;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.web.PageableHandlerMethodArgumentResolver;
 import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.setup.MockMvcBuilders;
-import org.springframework.web.context.WebApplicationContext;
 
 import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInClasspath;
 import static io.restassured.module.mockmvc.RestAssuredMockMvc.given;
@@ -39,10 +36,6 @@ public class ProductControllerTest {
 
 	private final String codeRegex = "234";
 
-	@Autowired
-	protected PageableHandlerMethodArgumentResolver phmr;
-
-
 	private RestAssuredMockMvc mockMvc;
 
 	@InjectMocks
@@ -50,12 +43,6 @@ public class ProductControllerTest {
 
 	@Inject
 	private PageableHandlerMethodArgumentResolver pageableArgumentResolver;
-
-
-	@Autowired
-	private WebApplicationContext context;
-
-	private MockMvcRequestSpecification given;
 
 	@Test
 	public void shouldGetProductListingForJson() throws Exception {
