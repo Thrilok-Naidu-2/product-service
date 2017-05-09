@@ -1,6 +1,6 @@
 package com.marksandspencer.extractor;
 
-import com.marksandspencer.extractor.domain.Product;
+import com.marksandspencer.extractor.domain.persistence.Product;
 import com.marksandspencer.extractor.domain.event.ProductUpdateEvent;
 import com.marksandspencer.extractor.factory.ProductFactory;
 import com.marksandspencer.extractor.handler.ProductUpdateHandler;
