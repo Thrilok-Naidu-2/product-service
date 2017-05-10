@@ -1,6 +1,6 @@
 package com.marksandspencer.extractor.factory;
 
-import com.marksandspencer.extractor.domain.Product;
+import com.marksandspencer.extractor.domain.persistence.Product;
 import org.springframework.stereotype.Component;
 
 /**

@@ -4,7 +4,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 import com.fasterxml.jackson.databind.node.POJONode;
 
-import com.marksandspencer.extractor.domain.Product;
+import com.marksandspencer.extractor.domain.persistence.Product;
 import com.marksandspencer.extractor.domain.event.EventMetaData;
 import com.marksandspencer.extractor.domain.event.ProductUpdateEvent;
 import com.marksandspencer.extractor.repository.ProductRepository;
@@ -18,8 +18,6 @@ import org.javers.core.diff.changetype.ValueChange;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
-
-
 
 import java.util.HashMap;
 import java.util.Map;
@@ -42,18 +40,12 @@ public class ProductUpdateHandler {
     private EventHubService eventHubService;
 
 
-
-
     @Value("${kafka.handler.baseProductUrl}")
     private String baseUrl;
 
     public static final String pathToResource = "/api/products/";
 
     public static final String version = "v1/";
-
-
-
-
 
     public void processMessage(final Product product, final Product existingProduct) {
         productRepository.save(product);
@@ -149,5 +141,8 @@ public class ProductUpdateHandler {
     public void setEventHubService(final EventHubService eventHubService) {
         this.eventHubService = eventHubService;
     }
+
+
+
 }
 
