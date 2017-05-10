@@ -83,7 +83,7 @@ public class ProductUpdateEventAcceptanceTest {
 
     @Test
     public void processKafkaMessageForNewProductShouldNotEmitEvents() throws Exception {
-        when(productRepository.findByArticleNo(product.getArticleNo())).thenReturn(product);
+        when(productRepository.findByArticleNo(product.getArticleNo())).thenReturn(null);
         putMessageOnKafka(topic, productMessage);
         listener.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
         Thread.sleep(500);
