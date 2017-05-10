@@ -42,11 +42,13 @@ public class ProductServiceTest {
 
     private static final String barcode = "999999";
 
+
     private static final Pageable pageable = null;
 
 	private final String productNo2 = "5678";
 
 	private final List<String> productNos =  Arrays.asList(productId, productNo2);
+
 
 	@Ignore
 	@Test
@@ -100,7 +102,7 @@ public class ProductServiceTest {
         final Product product = ProductFactory.getProduct();
         when(productRepository.findByProductId(productId)).thenReturn(product);
 
-        productService.updateProduct(ProductFactory.getProduct());
+        productService.updateProduct(product);
 		verify(productRepository, times(1)).save(product);
     }
 
