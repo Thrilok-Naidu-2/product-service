@@ -28,6 +28,9 @@
     },
     "productType": {
       "type": "string"
+    },
+    "strokeNumber": {
+      "type": "string"
     }
   },
   "required": [
@@ -39,6 +42,7 @@
     "merchandiseCat",
     "barcode",
     "status",
-    "productType"
+    "productType",
+    "strokeNumber"
   ]
 }

@@ -14,7 +14,6 @@ import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.stream.Collectors;
 
 @Service
 public class ProductServiceImpl implements ProductService {
@@ -79,15 +78,15 @@ public class ProductServiceImpl implements ProductService {
 	}
 
 	@Override
-	public PageImpl<ProductListing> searchProducts(final String productDescription, final String productId, final Pageable pageable) {
+	public PageImpl<ProductListing> searchProducts(final String productDescription, final String productCode, final Pageable pageable) {
 
 		PageImpl<Product> pageProduct = new PageImpl<>(new ArrayList<>());
-		if (StringUtils.isNotEmpty(productDescription) && StringUtils.isNotEmpty(productId)) {
-			pageProduct = productRepository.findByProductDescriptionMatchesRegexAndProductIdMatchesRegex(pageable, productDescription, productId);
-		} else if (StringUtils.isNotEmpty(productDescription) && StringUtils.isEmpty(productId)) {
+		if (StringUtils.isNotEmpty(productDescription) && StringUtils.isNotEmpty(productCode)) {
+			pageProduct = productRepository.findByProductDescriptionMatchesRegexAndProductIdMatchesRegex(pageable, productDescription, productCode);
+		} else if (StringUtils.isNotEmpty(productDescription) && StringUtils.isEmpty(productCode)) {
 			pageProduct = productRepository.findByProductDescriptionMatchesRegex(pageable, productDescription);
-		} else if (StringUtils.isEmpty(productDescription) && StringUtils.isNotEmpty(productId)) {
-			pageProduct = productRepository.findByProductIdMatchesRegex(pageable, productId);
+		} else if (StringUtils.isEmpty(productDescription) && StringUtils.isNotEmpty(productCode)) {
+			pageProduct = productRepository.findByProductIdMatchesRegex(pageable, productCode);
 		}
 		final Page<ProductListing> pageProductListing = pageProduct.map(r -> new ProductListing(r.getProductId(), r.getProductDescription(), r.getProductType()));
 		return (PageImpl<ProductListing>) pageProductListing;
@@ -97,10 +96,4 @@ public class ProductServiceImpl implements ProductService {
 	private void save(final Product Product) {
         productRepository.save(Product);
     }
-
-	private ArrayList<ProductListing> getProductListings(final ArrayList<Product> products) {
-		return products.stream()
-				.map(r -> new ProductListing(r.getProductId(), r.getProductDescription(), r.getProductType()))
-				.collect(Collectors.toCollection(ArrayList::new));
-	}
 }

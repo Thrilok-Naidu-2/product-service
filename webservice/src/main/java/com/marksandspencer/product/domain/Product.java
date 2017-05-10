@@ -3,6 +3,7 @@ package com.marksandspencer.product.domain;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
+import com.thoughtworks.xstream.annotations.XStreamAlias;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.mapping.Document;
 import org.springframework.data.mongodb.core.mapping.Field;
@@ -28,7 +29,8 @@ import java.time.LocalDateTime;
         "productType",
         "createdTimestamp",
         "createdOn",
-        "lastChange"
+        "lastChange",
+        "strokeNumber"
 		})
 @XmlType(propOrder = {
         "productId",
@@ -42,7 +44,8 @@ import java.time.LocalDateTime;
         "productType",
         "createdTimestamp",
         "createdOn",
-        "lastChange"
+        "lastChange",
+        "strokeNumber"
 		})
 @XmlRootElement(name = "product")
 /*
@@ -101,6 +104,10 @@ public class Product {
     public String getProductId() {
         return productId;
     }
+
+    @JsonProperty
+    @XStreamAlias("strokeNumber")
+    private String strokeNumber;
 
     public void setProductId(final String productId) {
         this.productId = productId;
@@ -194,51 +201,34 @@ public class Product {
         this.status = status;
     }
 
+    public String getStrokeNumber() {
+        return strokeNumber;
+    }
+
+    public void setStrokeNumber(final String strokeNumber) {
+        this.strokeNumber = strokeNumber;
+    }
+
     @Override
     public boolean equals(final Object o) {
-        if (this == o) {
-            return true;
-        }
-        if (o == null || getClass() != o.getClass()) {
-            return false;
-        }
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;
 
         final Product product = (Product) o;
-
-        if (getProductId() != null ? !getProductId().equals(product.getProductId()) : product.getProductId() != null) {
-            return false;
-        }
-        if (getParentProductId() != null ? !getParentProductId().equals(product.getParentProductId()) : product.getParentProductId() != null) {
-            return false;
-        }
-        if (getProductType() != null ? !getProductType().equals(product.getProductType()) : product.getProductType() != null) {
-            return false;
-        }
-        if (getMerchandiseCat() != null ? !getMerchandiseCat().equals(product.getMerchandiseCat()) : product.getMerchandiseCat() != null) {
-            return false;
-        }
-        if (getProductCategory() != null ? !getProductCategory().equals(product.getProductCategory()) : product.getProductCategory() != null) {
-            return false;
-        }
-        if (getCreatedTimestamp() != null ? !getCreatedTimestamp().equals(product.getCreatedTimestamp()) : product.getCreatedTimestamp() != null) {
-            return false;
-        }
-        if (getCreatedOn() != null ? !getCreatedOn().equals(product.getCreatedOn()) : product.getCreatedOn() != null) {
-            return false;
-        }
-        if (getLastChange() != null ? !getLastChange().equals(product.getLastChange()) : product.getLastChange() != null) {
-            return false;
-        }
-        if (getWeight() != null ? !getWeight().equals(product.getWeight()) : product.getWeight() != null) {
-            return false;
-        }
-        if (getProductDescription() != null ? !getProductDescription().equals(product.getProductDescription()) : product.getProductDescription() != null) {
-            return false;
-        }
-        if (getBarcode() != null ? !getBarcode().equals(product.getBarcode()) : product.getBarcode() != null) {
-            return false;
-        }
-        return getStatus() != null ? getStatus().equals(product.getStatus()) : product.getStatus() == null;
+        
+        if (getProductId() != null ? !getProductId().equals(product.getProductId()) : product.getProductId() != null) return false;
+        if (getParentProductId() != null ? !getParentProductId().equals(product.getParentProductId()) : product.getParentProductId() != null) return false;
+        if (getProductType() != null ? !getProductType().equals(product.getProductType()) : product.getProductType() != null) return false;
+        if (getMerchandiseCat() != null ? !getMerchandiseCat().equals(product.getMerchandiseCat()) : product.getMerchandiseCat() != null) return false;
+        if (getProductCategory() != null ? !getProductCategory().equals(product.getProductCategory()) : product.getProductCategory() != null) return false;
+        if (getCreatedTimestamp() != null ? !getCreatedTimestamp().equals(product.getCreatedTimestamp()) : product.getCreatedTimestamp() != null) return false;
+        if (getCreatedOn() != null ? !getCreatedOn().equals(product.getCreatedOn()) : product.getCreatedOn() != null) return false;
+        if (getLastChange() != null ? !getLastChange().equals(product.getLastChange()) : product.getLastChange() != null) return false;
+        if (getWeight() != null ? !getWeight().equals(product.getWeight()) : product.getWeight() != null) return false;
+        if (getProductDescription() != null ? !getProductDescription().equals(product.getProductDescription()) : product.getProductDescription() != null) return false;
+        if (getBarcode() != null ? !getBarcode().equals(product.getBarcode()) : product.getBarcode() != null) return false;
+        if (getStatus() != null ? !getStatus().equals(product.getStatus()) : product.getStatus() != null) return false;
+        return getStrokeNumber() != null ? getStrokeNumber().equals(product.getStrokeNumber()) : product.getStrokeNumber() == null;
     }
 
     @Override
@@ -255,6 +245,7 @@ public class Product {
         result = 31 * result + (getProductDescription() != null ? getProductDescription().hashCode() : 0);
         result = 31 * result + (getBarcode() != null ? getBarcode().hashCode() : 0);
         result = 31 * result + (getStatus() != null ? getStatus().hashCode() : 0);
+        result = 31 * result + (getStrokeNumber() != null ? getStrokeNumber().hashCode() : 0);
         return result;
     }
 
@@ -273,6 +264,7 @@ public class Product {
                 + ", productDescription='" + productDescription + '\''
                 + ", barcode='" + barcode + '\''
                 + ", status='" + status + '\''
+                + ", strokeNumber='" + strokeNumber + '\''
                 + '}';
     }
 }

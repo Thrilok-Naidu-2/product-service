@@ -55,7 +55,7 @@ public class ProductFactory {
 		final List list = new ArrayList();
 		list.add(ProductFactory.getProduct(DEFAULT_PRODUCT_ID));
 		list.add(ProductFactory.getProduct("5678"));
-		return new PageImpl<Product>(list);
+		return new PageImpl<>(list);
 	}
 
 	/**
@@ -84,6 +84,7 @@ public class ProductFactory {
 		product.setBarcode("1234");
 		product.setStatus("Active");
 		product.setProductType("General");
+		product.setStrokeNumber("100");
 		product.setCreatedOn(LocalDate.now());
 		product.setLastChange(LocalDate.now());
 		product.setCreatedTimestamp(LocalDateTime.now());
@@ -109,10 +110,11 @@ public class ProductFactory {
 		product.setBarcode("1234");
 		product.setStatus("Active");
 		product.setProductType(productForm.getProductType());
+		product.setStrokeNumber("100");
+		product.setProductType(productForm.getProductType());
 		product.setCreatedOn(LocalDate.now());
 		product.setLastChange(LocalDate.now());
 		product.setCreatedTimestamp(LocalDateTime.now());
-
 		return product;
 	}
 }
