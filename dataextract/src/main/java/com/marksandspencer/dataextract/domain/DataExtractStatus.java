@@ -12,7 +12,7 @@ import java.time.Instant;
 @Document(collection = "DataExtractStatus")
 public class DataExtractStatus {
 
-    public DataExtractStatus(String extractName, Instant extractTime, String extractStatus){
+    public DataExtractStatus(final String extractName, final Instant extractTime, final String extractStatus) {
         this.extractName = extractName;
         this.extractTime = extractTime;
         this.extractStatus = extractStatus;
@@ -31,7 +31,7 @@ public class DataExtractStatus {
         return id;
     }
 
-    public void setId(String id) {
+    public void setId(final String id) {
         this.id = id;
     }
 
@@ -47,15 +47,15 @@ public class DataExtractStatus {
         return extractStatus;
     }
 
-    public void setExtractName(String extractName) {
+    public void setExtractName(final String extractName) {
         this.extractName = extractName;
     }
 
-    public void setExtractTime(Instant extractTime) {
+    public void setExtractTime(final Instant extractTime) {
         this.extractTime = extractTime;
     }
 
-    public void setExtractStatus(String extractStatus) {
+    public void setExtractStatus(final String extractStatus) {
         this.extractStatus = extractStatus;
     }
 }

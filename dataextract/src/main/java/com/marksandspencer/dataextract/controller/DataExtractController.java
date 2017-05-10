@@ -16,27 +16,26 @@ import org.springframework.web.bind.annotation.RestController;
 public class DataExtractController {
 
     private final DataExtractService dataExtractService;
+
     private final CloudBlobService cloudBlobService;
 
-    public DataExtractController(final DataExtractService dataExtractService,CloudBlobService cloudBlobService) {
+    public DataExtractController(final DataExtractService dataExtractService, final CloudBlobService cloudBlobService) {
         this.dataExtractService = dataExtractService;
         this.cloudBlobService = cloudBlobService;
     }
 
-    @RequestMapping(value="/api/product/v1/extractdata", method= RequestMethod.GET)
+    @RequestMapping(value = "/api/product/v1/extractdata", method = RequestMethod.GET)
     public ResponseEntity<String> extractData()  {
         String message = Constant.DATA_EXTRACTION_HAS_STARTED_MESSAGE;
 
         if (!dataExtractService.isDataExtractionRunning()) {
             if (dataExtractService.getLatestExtract()) {
                 dataExtractService.extractData();
-            }
-            else {
-                String sasUri = cloudBlobService.getSharedAccessSignatureUriWithPolicy();
+            } else {
+                final String sasUri = cloudBlobService.getSharedAccessSignatureUriWithPolicy();
                 message = sasUri;
             }
-        }
-        else {
+        } else {
             message = Constant.DATA_EXTRACTION_NOT_COMPLETED_MESSAGE;
         }
         return new ResponseEntity<>(message, HttpStatus.CREATED);

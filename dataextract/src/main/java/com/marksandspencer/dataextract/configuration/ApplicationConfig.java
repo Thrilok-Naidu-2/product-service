@@ -20,9 +20,9 @@ public class ApplicationConfig {
                                              @Value("${blob.endPointSuffix}") final String endPointSuffix,
                                              @Value("${blob.blobName}") final String blobName,
                                              @Value("${blob.storageAccessPolicyName}") final String storageAccessPolicyName,
-                                             @Value("${blob.containerName}") final String containerName){
+                                             @Value("${blob.containerName}") final String containerName) {
 
-        return new CloudBlobService(defaultEndPoint,accountName,accountKey,endPointSuffix,blobName,storageAccessPolicyName,containerName);
+        return new CloudBlobService(defaultEndPoint, accountName, accountKey, endPointSuffix, blobName, storageAccessPolicyName, containerName);
 
     }
 

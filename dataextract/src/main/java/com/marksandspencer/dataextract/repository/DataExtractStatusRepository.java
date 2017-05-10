@@ -9,7 +9,7 @@ import org.springframework.stereotype.Repository;
  */
 
 @Repository
-public interface DataExtractStatusRepository extends MongoRepository<DataExtractStatus,String> {
+public interface DataExtractStatusRepository extends MongoRepository<DataExtractStatus, String> {
 
     DataExtractStatus findByExtractName(String extractName);
 
