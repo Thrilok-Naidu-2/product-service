@@ -13,6 +13,7 @@
             <xs:element name="barcode" type="xs:string" minOccurs="1"/>
             <xs:element name="status" type="xs:string" minOccurs="1"/>
             <xs:element name="articleType" type="xs:string" minOccurs="1"/>
+            <xs:element name="strokeNumber" type="xs:string" minOccurs="1"/>
         </xs:sequence>
     </xs:complexType>
 </xs:schema>

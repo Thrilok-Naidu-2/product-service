@@ -23,7 +23,6 @@ public class ProductWebController {
 
 	@RequestMapping(value = "/", method = RequestMethod.GET)
 	public ModelAndView getAllProducts(final ModelAndView mv, final Pageable pageable) {
-
 		mv.addObject("listing", productService.getProductsListings(pageable));
 		mv.addObject("product", new ProductForm());
 		mv.setViewName("productRegistry");
