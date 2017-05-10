@@ -208,12 +208,12 @@ public class Product {
         return strokeNumber;
     }
 
-    public void setStrokeNumber(String strokeNumber) {
+    public void setStrokeNumber(final String strokeNumber) {
         this.strokeNumber = strokeNumber;
     }
 
     @Override
-    public boolean equals(Object o) {
+    public boolean equals(final Object o) {
         if (this == o) return true;
         if (o == null || getClass() != o.getClass()) return false;
 
