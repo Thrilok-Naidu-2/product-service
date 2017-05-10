@@ -97,10 +97,4 @@ public class ProductServiceImpl implements ProductService {
 	private void save(final Product Product) {
         productRepository.save(Product);
     }
-
-	private ArrayList<ProductListing> getProductListings(final ArrayList<Product> products) {
-		return products.stream()
-				.map(r -> new ProductListing(r.getArticleNo(), r.getArticleDescription(), r.getArticleType()))
-				.collect(Collectors.toCollection(ArrayList::new));
-	}
 }

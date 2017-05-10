@@ -28,7 +28,8 @@ import java.time.LocalDateTime;
         "articleType",
         "createdTimestamp",
         "createdOn",
-        "lastChange"
+        "lastChange",
+        "strokeNumber"
 		})
 @XmlType(propOrder = {
         "articleNo",
@@ -42,7 +43,8 @@ import java.time.LocalDateTime;
         "articleType",
         "createdTimestamp",
         "createdOn",
-        "lastChange"
+        "lastChange",
+        "strokeNumber"
 		})
 @XmlRootElement(name = "Article")
 // This is the annotation for MongoDB
@@ -101,6 +103,10 @@ public class Product {
     @JsonProperty
     @XStreamAlias("status")
 	private String status;
+
+    @JsonProperty
+    @XStreamAlias("strokeNumber")
+    private String strokeNumber;
 
     public String getArticleNo() {
         return articleNo;
@@ -198,51 +204,34 @@ public class Product {
         this.status = status;
     }
 
+    public String getStrokeNumber() {
+        return strokeNumber;
+    }
+
+    public void setStrokeNumber(String strokeNumber) {
+        this.strokeNumber = strokeNumber;
+    }
+
     @Override
-    public boolean equals(final Object o) {
-        if (this == o) {
-            return true;
-        }
-        if (o == null || getClass() != o.getClass()) {
-            return false;
-        }
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;
 
         final Product product = (Product) o;
 
-        if (getArticleNo() != null ? !getArticleNo().equals(product.getArticleNo()) : product.getArticleNo() != null) {
-            return false;
-        }
-        if (getParentArticleNo() != null ? !getParentArticleNo().equals(product.getParentArticleNo()) : product.getParentArticleNo() != null) {
-            return false;
-        }
-        if (getArticleType() != null ? !getArticleType().equals(product.getArticleType()) : product.getArticleType() != null) {
-            return false;
-        }
-        if (getMerchandiseCat() != null ? !getMerchandiseCat().equals(product.getMerchandiseCat()) : product.getMerchandiseCat() != null) {
-            return false;
-        }
-        if (getArticleCategory() != null ? !getArticleCategory().equals(product.getArticleCategory()) : product.getArticleCategory() != null) {
-            return false;
-        }
-        if (getCreatedTimestamp() != null ? !getCreatedTimestamp().equals(product.getCreatedTimestamp()) : product.getCreatedTimestamp() != null) {
-            return false;
-        }
-        if (getCreatedOn() != null ? !getCreatedOn().equals(product.getCreatedOn()) : product.getCreatedOn() != null) {
-            return false;
-        }
-        if (getLastChange() != null ? !getLastChange().equals(product.getLastChange()) : product.getLastChange() != null) {
-            return false;
-        }
-        if (getWeight() != null ? !getWeight().equals(product.getWeight()) : product.getWeight() != null) {
-            return false;
-        }
-        if (getArticleDescription() != null ? !getArticleDescription().equals(product.getArticleDescription()) : product.getArticleDescription() != null) {
-            return false;
-        }
-        if (getBarcode() != null ? !getBarcode().equals(product.getBarcode()) : product.getBarcode() != null) {
-            return false;
-        }
-        return getStatus() != null ? getStatus().equals(product.getStatus()) : product.getStatus() == null;
+        if (getArticleNo() != null ? !getArticleNo().equals(product.getArticleNo()) : product.getArticleNo() != null) return false;
+        if (getParentArticleNo() != null ? !getParentArticleNo().equals(product.getParentArticleNo()) : product.getParentArticleNo() != null) return false;
+        if (getArticleType() != null ? !getArticleType().equals(product.getArticleType()) : product.getArticleType() != null) return false;
+        if (getMerchandiseCat() != null ? !getMerchandiseCat().equals(product.getMerchandiseCat()) : product.getMerchandiseCat() != null) return false;
+        if (getArticleCategory() != null ? !getArticleCategory().equals(product.getArticleCategory()) : product.getArticleCategory() != null) return false;
+        if (getCreatedTimestamp() != null ? !getCreatedTimestamp().equals(product.getCreatedTimestamp()) : product.getCreatedTimestamp() != null) return false;
+        if (getCreatedOn() != null ? !getCreatedOn().equals(product.getCreatedOn()) : product.getCreatedOn() != null) return false;
+        if (getLastChange() != null ? !getLastChange().equals(product.getLastChange()) : product.getLastChange() != null) return false;
+        if (getWeight() != null ? !getWeight().equals(product.getWeight()) : product.getWeight() != null) return false;
+        if (getArticleDescription() != null ? !getArticleDescription().equals(product.getArticleDescription()) : product.getArticleDescription() != null) return false;
+        if (getBarcode() != null ? !getBarcode().equals(product.getBarcode()) : product.getBarcode() != null) return false;
+        if (getStatus() != null ? !getStatus().equals(product.getStatus()) : product.getStatus() != null) return false;
+        return getStrokeNumber() != null ? getStrokeNumber().equals(product.getStrokeNumber()) : product.getStrokeNumber() == null;
     }
 
     @Override
@@ -259,6 +248,7 @@ public class Product {
         result = 31 * result + (getArticleDescription() != null ? getArticleDescription().hashCode() : 0);
         result = 31 * result + (getBarcode() != null ? getBarcode().hashCode() : 0);
         result = 31 * result + (getStatus() != null ? getStatus().hashCode() : 0);
+        result = 31 * result + (getStrokeNumber() != null ? getStrokeNumber().hashCode() : 0);
         return result;
     }
 
@@ -277,6 +267,7 @@ public class Product {
                 + ", articleDescription='" + articleDescription + '\''
                 + ", barcode='" + barcode + '\''
                 + ", status='" + status + '\''
+                + ", strokeNumber='" + strokeNumber + '\''
                 + '}';
     }
 }
