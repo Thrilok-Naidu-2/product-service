@@ -2,15 +2,15 @@
   "products": {
     "listing": [
       {
-        "articleNo": "000000000010008565",
-        "articleDescription": "*HEAVILY SALTED TORTILLA",
-        "articleCategory": "02",
+        "productId": "000000000010008565",
+        "productDescription": "*HEAVILY SALTED TORTILLA",
+        "productCategory": "02",
         "weight": "0.000",
-        "parentArticleNo": "000000000010008563",
+        "parentProductId": "000000000010008563",
         "merchandiseCat": "A11020210",
         "barcode": "00414210",
         "status": "Production",
-        "articleType": "Z004",
+        "productType": "Z004",
         "createdTimestamp": {
           "hour": 13,
           "minute": 22,
@@ -57,15 +57,15 @@
         }
       },
       {
-        "articleNo": "000000000010009125",
-        "articleDescription": "*LIGHTLY SALTED TORTILLA",
-        "articleCategory": "02",
+        "productId": "000000000010009125",
+        "productDescription": "*LIGHTLY SALTED TORTILLA",
+        "productCategory": "02",
         "weight": "0.000",
-        "parentArticleNo": "000000000010009120",
+        "parentProductId": "000000000010009120",
         "merchandiseCat": "A22020910",
         "barcode": "01278991",
         "status": "Production",
-        "articleType": "Z002",
+        "productType": "Z002",
         "createdTimestamp": {
           "hour": 13,
           "minute": 23,
