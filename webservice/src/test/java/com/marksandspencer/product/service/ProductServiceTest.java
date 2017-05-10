@@ -38,6 +38,10 @@ public class ProductServiceTest {
 
     private static final String productDescription = "Trousers";
 
+    private static final String articleType = "General";
+
+    private static final String articleDescription = "Trousers";
+
     private static final String active = "Active";
 
     private static final String barcode = "999999";
