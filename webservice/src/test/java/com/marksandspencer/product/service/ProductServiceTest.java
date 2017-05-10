@@ -38,21 +38,15 @@ public class ProductServiceTest {
 
     private static final String productDescription = "Trousers";
 
-    private static final String articleType = "General";
-
-    private static final String articleDescription = "Trousers";
-
     private static final String active = "Active";
 
     private static final String barcode = "999999";
-
 
     private static final Pageable pageable = null;
 
 	private final String productNo2 = "5678";
 
 	private final List<String> productNos =  Arrays.asList(productId, productNo2);
-
 
 	@Ignore
 	@Test
