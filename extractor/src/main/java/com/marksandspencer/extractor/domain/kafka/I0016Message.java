@@ -1,0 +1,240 @@
+package com.marksandspencer.extractor.domain.kafka;
+
+import com.thoughtworks.xstream.annotations.XStreamAlias;
+import com.thoughtworks.xstream.annotations.XStreamImplicit;
+
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.util.List;
+
+/**
+ * Created by c2072347 on 08/05/2017.
+ */
+
+@XStreamAlias("MnSDocument")
+public class I0016Message {
+
+    @XStreamAlias("Header")
+    private Header header;
+
+    @XStreamAlias("Payload")
+    private Payload payload;
+
+    public static class Header {
+        @XStreamAlias("CreatedTimestamp")
+        private LocalDateTime createdAt;
+
+        public LocalDateTime getCreatedAt() {
+            return createdAt;
+        }
+
+        public void setCreatedAt(final LocalDateTime createdAt) {
+            this.createdAt = createdAt;
+        }
+    }
+
+    public static class Payload {
+        @XStreamAlias("ArticleHeader")
+        private ArticleHeader articleHeader;
+
+
+        public ArticleHeader getArticleHeader() {
+            return articleHeader;
+        }
+
+        public void setArticleHeader(final ArticleHeader articleHeader) {
+            this.articleHeader = articleHeader;
+        }
+    }
+
+    public static class ArticleHeader {
+        @XStreamAlias("ParentArticleNo")
+        private String parentArticleNo;
+
+        @XStreamAlias("ArticleType")
+        private String articleType;
+
+        @XStreamAlias("ArticleCategory")
+        private String articleCategory;
+
+        @XStreamAlias("MerchandiseCat")
+        private String merchandiseCat;
+
+        @XStreamImplicit(itemFieldName = "Article")
+        private List<Article> article;
+
+
+        public String getParentArticleNo() {
+            return parentArticleNo;
+        }
+
+        public void setParentArticleNo(final String parentArticleNo) {
+            this.parentArticleNo = parentArticleNo;
+        }
+
+        public String getArticleType() {
+            return articleType;
+        }
+
+        public void setArticleType(final String articleType) {
+            this.articleType = articleType;
+        }
+
+        public String getArticleCategory() {
+            return articleCategory;
+        }
+
+        public void setArticleCategory(final String articleCategory) {
+            this.articleCategory = articleCategory;
+        }
+
+        public String getMerchandiseCat() {
+            return merchandiseCat;
+        }
+
+        public void setMerchandiseCat(final String merchandiseCat) {
+            this.merchandiseCat = merchandiseCat;
+        }
+
+        public List<Article> getArticle() {
+            return article;
+        }
+
+        public void setArticle(final List<Article> article) {
+            this.article = article;
+        }
+    }
+
+    public static class Article {
+
+        @XStreamAlias("ArticleNo")
+        private String articleNo;
+
+        @XStreamAlias("ArticleCategory")
+        private String articleCategory;
+
+        @XStreamAlias("NetWeight")
+        private String netWeight;
+
+        @XStreamAlias("CreationStatus")
+        private String creationStatus;
+
+        @XStreamAlias("ArticleDescription")
+        private ArticleDescription articleDescription;
+
+        @XStreamAlias("CreatedOn")
+        private LocalDate createdOn;
+
+        @XStreamAlias("LastChange")
+        private LocalDate lastChange;
+
+        @XStreamAlias("EAN")
+        private Ean ean;
+
+        public String getArticleNo() {
+            return articleNo;
+        }
+
+        public void setArticleNo(final String articleNo) {
+            this.articleNo = articleNo;
+        }
+
+        public String getArticleCategory() {
+            return articleCategory;
+        }
+
+        public void setArticleCategory(final String articleCategory) {
+            this.articleCategory = articleCategory;
+        }
+
+        public String getNetWeight() {
+            return netWeight;
+        }
+
+        public void setNetWeight(final String netWeight) {
+            this.netWeight = netWeight;
+        }
+
+        public String getCreationStatus() {
+            return creationStatus;
+        }
+
+        public void setCreationStatus(final String creationStatus) {
+            this.creationStatus = creationStatus;
+        }
+
+        public ArticleDescription getArticleDescription() {
+            return articleDescription;
+        }
+
+        public void setArticleDescription(final ArticleDescription articleDescription) {
+            this.articleDescription = articleDescription;
+        }
+
+        public LocalDate getCreatedOn() {
+            return createdOn;
+        }
+
+        public void setCreatedOn(final LocalDate createdOn) {
+            this.createdOn = createdOn;
+        }
+
+        public LocalDate getLastChange() {
+            return lastChange;
+        }
+
+        public void setLastChange(final LocalDate lastChange) {
+            this.lastChange = lastChange;
+        }
+
+        public Ean getEan() {
+            return ean;
+        }
+
+        public void setEan(final Ean ean) {
+            this.ean = ean;
+        }
+    }
+
+    public static class Ean {
+        @XStreamAlias("IntlArticleNo")
+        private String intlArticleNo;
+
+        public String getIntlArticleNo() {
+            return intlArticleNo;
+        }
+
+        public void setIntlArticleNo(final String intlArticleNo) {
+            this.intlArticleNo = intlArticleNo;
+        }
+    }
+
+    public static class ArticleDescription {
+        @XStreamAlias("ArticleDesc")
+        private String articleDesc;
+
+        public String getArticleDesc() {
+            return articleDesc;
+        }
+
+        public void setArticleDesc(final String articleDesc) {
+            this.articleDesc = articleDesc;
+        }
+    }
+
+    public Header getHeader() {
+        return header;
+    }
+
+    public void setHeader(final Header header) {
+        this.header = header;
+    }
+
+    public Payload getPayload() {
+        return payload;
+    }
+
+    public void setPayload(final Payload payload) {
+        this.payload = payload;
+    }
+}

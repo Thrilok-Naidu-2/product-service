@@ -1,7 +1,10 @@
 package com.marksandspencer.extractor;
 
-import com.marksandspencer.extractor.domain.Product;
+import com.marksandspencer.extractor.domain.kafka.I0016Message;
+import com.marksandspencer.extractor.domain.persistence.Product;
+import com.marksandspencer.extractor.handler.ProductUpdateHandler;
 import com.marksandspencer.extractor.kafka.Listener;
+import com.marksandspencer.extractor.parser.I0016Parser;
 import com.marksandspencer.extractor.repository.ProductRepository;
 import com.marksandspencer.helper.FileUtils;
 import org.junit.After;
@@ -20,6 +23,8 @@ import org.springframework.kafka.test.utils.KafkaTestUtils;
 import org.springframework.test.context.junit4.SpringRunner;
 
 import javax.annotation.Resource;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 import java.util.Map;
 import java.util.concurrent.TimeUnit;
 
@@ -38,6 +43,12 @@ public class KafkaIntegrationTest {
     @Autowired
     private Listener listener;
 
+    @Autowired
+    private ProductUpdateHandler productUpdateHandler;
+
+    @Autowired
+    I0016Parser i0016Parser;
+
 
     private static KafkaTemplate<Product, String> template;
 
@@ -54,9 +65,9 @@ public class KafkaIntegrationTest {
 
     private final String updatedProductFileName = "sample-product-updated.xml";
 
-    private final Product product = (Product) FileUtils.convertXmlFileToObject(productFileName, Product.class);
+    private final I0016Message i0016Message = (I0016Message) FileUtils.convertXmlFileToObject(productFileName, I0016Message.class);
 
-    private final String articleNo = product.getArticleNo();
+    private final String mockedArticleNo = "000000021200085001";
 
     private final String productMessage = FileUtils.readFile(productFileName);
 
@@ -79,30 +90,34 @@ public class KafkaIntegrationTest {
     public void addKafkaMessageSuccess() throws Exception {
         putMessageOnKafka(topic, productMessage);
         listener.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
-        assertThat(findByArticleNo(articleNo)).isNotNull();
+        assertThat(findByArticleNo(mockedArticleNo)).isNotNull();
     }
 
     @Test
     public void updateKafkaMessageSuccess() throws Exception {
         putMessageOnKafka(topic, productMessage );
         listener.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
-        Thread.sleep(100);
-        final Product updatedProduct = (Product) FileUtils.convertXmlFileToObject(updatedProductFileName, Product.class);
+        Thread.sleep(1000);
+        final I0016Message i0016Message = (I0016Message) FileUtils.convertXmlFileToObject(updatedProductFileName, I0016Message.class);
+
         final String messageForProdUpdate = FileUtils.readFile(updatedProductFileName);
 
         putMessageOnKafka(topic, messageForProdUpdate );
         listener.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
-        Thread.sleep(100);
-        final Product productFromDb = findByArticleNo(articleNo);
+        Thread.sleep(1000);
+        final Product productFromDb = findByArticleNo(mockedArticleNo);
         assertThat(productFromDb).isNotNull();
-        assertThat(productFromDb.getArticleType()).isEqualTo(updatedProduct.getArticleType());
+        final DateTimeFormatter format = DateTimeFormatter.ofPattern("yyyyMMdd");
+        final LocalDate lDate = LocalDate.parse("20100217", format);
+        assertThat(productFromDb.getCreatedOn()).isEqualTo(lDate);
     }
 
     @After
     public void tearDown() {
         listener.resetLatch();
-        repository.delete(findByArticleNo(articleNo));
+        repository.delete(findByArticleNo(mockedArticleNo));
     }
+
 
     private void putMessageOnKafka(final String topic, final String message) throws Exception {
         if (!slept) {
@@ -115,4 +130,8 @@ public class KafkaIntegrationTest {
     private Product findByArticleNo(final String articleNo) {
         return repository.findByArticleNo(articleNo);
     }
+
+
+
+
 }
