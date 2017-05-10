@@ -74,7 +74,7 @@ public class DownstreamIntegrationTest {
 		path = productConfig.getEndpoint() + ":" + port + "/api/products/";
 		final SecurityConfig.User user = securityConfig.getUser();
 		RestAssured.authentication = basic(user.getName(), user.getPassword());
-		newlyCreatedProducts = new ArrayList<Product>();
+		newlyCreatedProducts = new ArrayList<>();
 
 		initialData = (int) productRepository.count();
 		productRepository.save(testService);

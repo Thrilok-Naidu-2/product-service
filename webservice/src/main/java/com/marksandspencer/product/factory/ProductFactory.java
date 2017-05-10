@@ -55,7 +55,7 @@ public class ProductFactory {
 		final List list = new ArrayList();
 		list.add(ProductFactory.getProduct(DEFAULT_ARTICLE_NUMBER));
 		list.add(ProductFactory.getProduct("5678"));
-		return new PageImpl<Product>(list);
+		return new PageImpl<>(list);
 	}
 
 	/**
@@ -84,6 +84,7 @@ public class ProductFactory {
 		product.setBarcode("1234");
 		product.setStatus("Active");
 		product.setArticleType("General");
+		product.setStrokeNumber("100");
 		return product;
 	}
 
@@ -96,8 +97,6 @@ public class ProductFactory {
 		} else {
 			product.setArticleNo("ID : " + UUID.randomUUID());
 		}
-		//ArticleDescription articleDescription = new ArticleDescription();
-		//articleDescription.setArticleDesc("Trousers");
 		product.setArticleDescription(productForm.getArticleDescription());
 		product.setArticleCategory("Casual Wear");
 		product.setWeight("2 kg");
@@ -105,11 +104,11 @@ public class ProductFactory {
 		product.setMerchandiseCat("Womenswear");
 		product.setBarcode("1234");
 		product.setStatus("Active");
+		product.setStrokeNumber("100");
 		product.setArticleType(productForm.getArticleType());
 		product.setCreatedOn(LocalDate.now());
 		product.setLastChange(LocalDate.now());
 		product.setCreatedTimestamp(LocalDateTime.now());
-
 		return product;
 	}
 }
