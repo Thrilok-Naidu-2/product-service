@@ -10,11 +10,13 @@ import com.marksandspencer.product.service.impl.ProductServiceImpl;
 import org.junit.Ignore;
 import org.junit.Test;
 import org.springframework.data.domain.PageImpl;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
+
 
 import static org.hamcrest.CoreMatchers.is;
 import static org.junit.Assert.assertNotNull;
@@ -31,6 +33,10 @@ import static org.mockito.Mockito.when;
 public class ProductServiceTest {
 	
     private static final String productId = "1234";
+
+    private static final String productType = "General";
+
+    private static final String productDescription = "Trousers";
 
     private static final String active = "Active";
 
@@ -55,8 +61,8 @@ public class ProductServiceTest {
 
 		assertThat(listing.getSize(), is(1));
 		assertThat(listing.getContent().get(0).getProductId(), is(productId));
-		assertThat(listing.getContent().get(0).getProductType(), is("General"));
-		assertThat(listing.getContent().get(0).getProductDescription(), is("Trousers"));
+		assertThat(listing.getContent().get(0).getProductType(), is(productType));
+		assertThat(listing.getContent().get(0).getProductDescription(), is(productDescription));
 	}
 
 	@Test
@@ -69,8 +75,8 @@ public class ProductServiceTest {
 
 		assertNotNull(product);
         assertThat(product.getProductId(), is(productId));
-        assertThat(product.getProductType(), is("General"));
-        assertThat(product.getProductDescription(), is("Trousers"));
+        assertThat(product.getProductType(), is(productType));
+        assertThat(product.getProductDescription(), is(productDescription));
         assertThat(product.getProductCategory(), is("Casual Wear"));
     }
 
@@ -84,8 +90,8 @@ public class ProductServiceTest {
 
         assertNotNull(product);
         assertThat(product.getProductId(), is(productId));
-        assertThat(product.getProductType(), is("General"));
-        assertThat(product.getProductDescription(), is("Trousers"));
+        assertThat(product.getProductType(), is(productType));
+        assertThat(product.getProductDescription(), is(productDescription));
         assertThat(product.getProductCategory(), is("Casual Wear"));
 	}
 
@@ -176,57 +182,72 @@ public class ProductServiceTest {
 		}
 	}
 
-	@Ignore
 	@Test
 	public void shouldGetProductListingForDescriptionAndCodeRegex() {
 		final ProductRepository productRepository = mock(ProductRepository.class);
 		final ProductServiceImpl productService = new ProductServiceImpl(productRepository);
 		final String description = "myProduct";
 		final String code = "123";
+		final PageRequest pageRequest = new PageRequest(0, 2);
+		when(productRepository.findByProductDescriptionMatchesRegexAndProductIdMatchesRegex(pageRequest, description, code)).thenReturn(ProductFactory.getPageProductsList());
 
-		final PageImpl<ProductListing> listing = productService.searchProducts(description, code, null);
+		final PageImpl<ProductListing> listing = productService.searchProducts(description, code, pageRequest);
 
-		verify(productRepository, times(1)).findByProductDescriptionMatchesRegexAndProductIdMatchesRegex(null, description, code);
+		verify(productRepository, times(1)).findByProductDescriptionMatchesRegexAndProductIdMatchesRegex(pageRequest, description, code);
+		assertThat(listing.getContent().size(), is(2));
+		assertThat(listing.getContent().get(0).getProductId(), is(productId));
+		assertThat(listing.getContent().get(0).getProductType(), is(productType));
+		assertThat(listing.getContent().get(0).getProductDescription(), is(productDescription));
 
 	}
 
-	@Ignore
 	@Test
 	public void shouldGetProductListingForDescriptionRegex() {
 		final ProductRepository productRepository = mock(ProductRepository.class);
 		final ProductServiceImpl productService = new ProductServiceImpl(productRepository);
 		final String description = "myProduct";
 		final String code = "";
+		final PageRequest pageRequest = new PageRequest(0, 2);
+		when(productRepository.findByProductDescriptionMatchesRegex(pageRequest, description)).thenReturn(ProductFactory.getPageProductsList());
 
-		final PageImpl<ProductListing> listing = productService.searchProducts(description, code, null);
+		final PageImpl<ProductListing> listing = productService.searchProducts(description, code, pageRequest);
 
-		verify(productRepository, times(1)).findByProductDescriptionMatchesRegex(null, description);
+		verify(productRepository, times(1)).findByProductDescriptionMatchesRegex(pageRequest, description);
+		assertThat(listing.getContent().size(), is(2));
+		assertThat(listing.getContent().get(0).getProductId(), is(productId));
+		assertThat(listing.getContent().get(0).getProductType(), is(productType));
+		assertThat(listing.getContent().get(0).getProductDescription(), is(productDescription));
 
 	}
 
-	@Ignore
 	@Test
 	public void shouldGetProductListingForCodeRegex() {
 		final ProductRepository productRepository = mock(ProductRepository.class);
 		final ProductServiceImpl productService = new ProductServiceImpl(productRepository);
 		final String description = "";
 		final String code = "123";
+		final PageRequest pageRequest = new PageRequest(0, 2);
+		when(productRepository.findByProductIdMatchesRegex(pageRequest, code)).thenReturn(ProductFactory.getPageProductsList());
 
-		final PageImpl<ProductListing> listing = productService.searchProducts(description, code, null);
+		final PageImpl<ProductListing> listing = productService.searchProducts(description, code, pageRequest);
 
-		verify(productRepository, times(1)).findByProductIdMatchesRegex(null, code);
+		verify(productRepository, times(1)).findByProductIdMatchesRegex(pageRequest, code);
+		assertThat(listing.getContent().size(), is(2));
+		assertThat(listing.getContent().get(0).getProductId(), is(productId));
+		assertThat(listing.getContent().get(0).getProductType(), is(productType));
+		assertThat(listing.getContent().get(0).getProductDescription(), is(productDescription));
 
 	}
 
-	@Ignore
 	@Test
 	public void shouldGetProductListingForEmptyDescriptionAndCodeRegex() {
 		final ProductRepository productRepository = mock(ProductRepository.class);
 		final ProductServiceImpl productService = new ProductServiceImpl(productRepository);
 		final String description = "";
 		final String code = "";
+		final PageRequest pageRequest = new PageRequest(0, 2);
 
-		final PageImpl<ProductListing> listing = productService.searchProducts(description, code, null);
+		final PageImpl<ProductListing> listing = productService.searchProducts(description, code, pageRequest);
 
 		assertTrue(listing.getContent().size() == 0);
 

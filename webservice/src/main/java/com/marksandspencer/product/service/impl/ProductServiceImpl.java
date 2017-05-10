@@ -81,7 +81,7 @@ public class ProductServiceImpl implements ProductService {
 	@Override
 	public PageImpl<ProductListing> searchProducts(final String productDescription, final String productId, final Pageable pageable) {
 
-		PageImpl<Product> pageProduct = null;
+		PageImpl<Product> pageProduct = new PageImpl<>(new ArrayList<>());
 		if (StringUtils.isNotEmpty(productDescription) && StringUtils.isNotEmpty(productId)) {
 			pageProduct = productRepository.findByProductDescriptionMatchesRegexAndProductIdMatchesRegex(pageable, productDescription, productId);
 		} else if (StringUtils.isNotEmpty(productDescription) && StringUtils.isEmpty(productId)) {

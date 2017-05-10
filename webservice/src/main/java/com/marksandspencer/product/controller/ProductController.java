@@ -14,6 +14,8 @@ import com.marksandspencer.product.domain.ProductsList;
 import com.marksandspencer.product.domain.response.MessageResponse;
 import com.marksandspencer.product.exception.NoProductFoundException;
 import com.marksandspencer.product.service.ProductService;
+import io.swagger.annotations.ApiImplicitParam;
+import io.swagger.annotations.ApiImplicitParams;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
@@ -45,7 +47,18 @@ public class ProductController {
      * Get Product Listing.
      * @return {@link ProductList}
      */
-	@RequestMapping(value = "/v1/listing", method = RequestMethod.GET)
+
+	@RequestMapping(value = "/v1/listing", method = RequestMethod.GET, produces = "application/json")
+	@ApiImplicitParams({
+			@ApiImplicitParam(name = "page", dataType = "integer", paramType = "query",
+					value = "Results page you want to retrieve (0..N)"),
+			@ApiImplicitParam(name = "size", dataType = "integer", paramType = "query",
+					value = "Number of records per page."),
+			@ApiImplicitParam(name = "sort", allowMultiple = true, dataType = "string", paramType = "query",
+					value = "Sorting criteria in the format: property(,asc|desc). "
+							+ "Default sort order is ascending. "
+							+ "Multiple sort criteria are supported.")
+			})
 	public ResponseEntity<ProductList> getAllProducts(final Pageable pageable) {
 		return new ResponseEntity(new ProductList((PageImpl<ProductListing>) productService.getProductsListings(pageable)),  HttpStatus.OK);
 	}
@@ -60,15 +73,6 @@ public class ProductController {
 		return new ResponseEntity<>(productService.getProductByProductId(productId), HttpStatus.OK);
 	}
 
-	/**
-	 * Search Product.
-	 * @return {@link ProductList}
-	 */
-	@RequestMapping(value = "/v1/search", method = RequestMethod.GET)
-	public ResponseEntity<ProductList> searchProducts(final Pageable pageable, @RequestParam(value = "productDescription", required = false) final String descriptionRegex, @RequestParam(value = "productId", required = false) final String idRegex) {
-		return new ResponseEntity(new ProductList((PageImpl<ProductListing>) productService.searchProducts(descriptionRegex, idRegex, pageable)), HttpStatus.OK);
-	}
-
     /**
      * Get Product based on barcode and status.
      * @param barcode is a product identifier.
@@ -76,9 +80,28 @@ public class ProductController {
      * @return {@link Product}
      */
 	@RequestMapping(value = "/v1/details", method = RequestMethod.GET)
-	public ResponseEntity<Product> getProductId(@RequestParam(value = "barcode", required = false ) final String barcode,
+	public ResponseEntity<Product> getProductByBarcodeAndStatus(@RequestParam(value = "barcode", required = false ) final String barcode,
                                                @RequestParam(value = "status", required = false ) final String status) {
 		return new ResponseEntity<>(productService.getProductByBarcodeAndStatus(barcode, status), HttpStatus.OK);
+	}
+
+	/**
+	 * Search Product.
+	 * @return {@link ProductList}
+	 */
+	@RequestMapping(value = "/v1/search", method = RequestMethod.GET, produces = "application/json")
+	@ApiImplicitParams({
+			@ApiImplicitParam(name = "page", dataType = "integer", paramType = "query",
+					value = "Results page you want to retrieve (0..N)"),
+			@ApiImplicitParam(name = "size", dataType = "integer", paramType = "query",
+					value = "Number of records per page."),
+			@ApiImplicitParam(name = "sort", allowMultiple = true, dataType = "string", paramType = "query",
+					value = "Sorting criteria in the format: property(,asc|desc). "
+							+ "Default sort order is ascending. "
+							+ "Multiple sort criteria are supported.")
+			})
+	public ResponseEntity<ProductList> searchProducts(final Pageable pageable , @RequestParam(value = "productDescription", required = false) final String descriptionRegex, @RequestParam(value = "productCode", required = false) final String codeRegex) {
+		return new ResponseEntity(new ProductList((PageImpl<ProductListing>) productService.searchProducts(descriptionRegex, codeRegex, pageable)), HttpStatus.OK);
 	}
 
 	@RequestMapping(value = "/v1/details", method = RequestMethod.POST , consumes = {"application/json", "application/xml"})
