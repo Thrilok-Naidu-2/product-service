@@ -62,7 +62,7 @@ public class ExtractIntegrationTest {
     public void extractionStarted() throws InterruptedException {
 
         final String path = baseUrl + port + extractServiceUri;
-        DataExtractStatus dataExtractStatus  = dataExtractStatusRepository.findByExtractName("location");
+        final DataExtractStatus dataExtractStatus  = dataExtractStatusRepository.findByExtractName("product");
         dataExtractStatus.setExtractTime(Instant.now().minus(9, ChronoUnit.HOURS));
         dataExtractStatusRepository.save(dataExtractStatus);
         given().when().get(path).then().body(CoreMatchers.containsString(Constant.DATA_EXTRACTION_HAS_STARTED_MESSAGE)).statusCode(201);
@@ -72,10 +72,10 @@ public class ExtractIntegrationTest {
     public void downloadExtract() throws UnsupportedEncodingException, InterruptedException {
 
         final String path = baseUrl + port + extractServiceUri;
-        List<Product> productList = dataExtractService.getProductListing();
-        String sasUri = given().when().get(path).then().extract().response().asString();
-        String decodedSasUri = URLDecoder.decode(sasUri,"UTF-8");
-        String blobContent = given().when().get(decodedSasUri).then().extract().asString();
+        final List<Product> productList = dataExtractService.getProductListing();
+        final String sasUri = given().when().get(path).then().extract().response().asString();
+        final String decodedSasUri = URLDecoder.decode(sasUri, "UTF-8");
+        final String blobContent = given().when().get(decodedSasUri).then().extract().asString();
         Assert.assertTrue(blobContent.contains(productList.get(0).getArticleNo()));
     }
 
@@ -84,25 +84,25 @@ public class ExtractIntegrationTest {
     public void checkDownloadExtractContent() throws UnsupportedEncodingException, InterruptedException {
         final String path = baseUrl + port + extractServiceUri;
 
-       Product product = new Product();
-       product.setArticleNo("Test001");
-       product.setArticleDescription("TestDescription");
-       product.setArticleCategory("TestCategory");
-       product.setCreatedTimestamp("2014-01-22T14:56:59.301Z");
-       product.setCreatedOn("2014-01-22T14:56:59.301Z");
-       product.setLastChange("2014-01-22T14:56:59.301Z");
+        final Product product = new Product();
+        product.setArticleNo("Test001");
+        product.setArticleDescription("TestDescription");
+        product.setArticleCategory("TestCategory");
+        product.setCreatedTimestamp("2014-01-22T14:56:59.301Z");
+        product.setCreatedOn("2014-01-22T14:56:59.301Z");
+        product.setLastChange("2014-01-22T14:56:59.301Z");
 
         productRepository.save(product);
-        DataExtractStatus dataExtractStatus  = dataExtractStatusRepository.findByExtractName("location");
-        dataExtractStatus.setExtractTime(Instant.now().minus(9,ChronoUnit.HOURS));
+        final DataExtractStatus dataExtractStatus  = dataExtractStatusRepository.findByExtractName("product");
+        dataExtractStatus.setExtractTime(Instant.now().minus(9, ChronoUnit.HOURS));
         dataExtractStatusRepository.save(dataExtractStatus);
 
         given().when().get(path).then().body(CoreMatchers.containsString(Constant.DATA_EXTRACTION_HAS_STARTED_MESSAGE)).statusCode(201);
         Thread.sleep(100);
 
-        String sasUri = given().when().get(path).then().extract().response().asString();
-        String decodedSasUri = URLDecoder.decode(sasUri, "UTF-8");
-        String blobContent = given().when().get(decodedSasUri).then().extract().asString();
+        final String sasUri = given().when().get(path).then().extract().response().asString();
+        final String decodedSasUri = URLDecoder.decode(sasUri, "UTF-8");
+        final String blobContent = given().when().get(decodedSasUri).then().extract().asString();
         Assert.assertTrue(blobContent.contains(product.getArticleNo()));
         productRepository.delete(product.getArticleNo());
     }
