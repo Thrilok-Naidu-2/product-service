@@ -67,7 +67,7 @@ public class ProductControllerTest {
 	}
 
     @Test
-    public void shouldGetProductByArticleNoForXml() {
+    public void shouldGetProductByProductIdForXml() {
         final ProductServiceImpl productService = mock(ProductServiceImpl.class);
         when(productService.getProductByProductId(productId)).thenReturn(ProductFactory.getProduct());
 
