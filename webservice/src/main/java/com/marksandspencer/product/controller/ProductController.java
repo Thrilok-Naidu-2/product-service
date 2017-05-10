@@ -48,6 +48,7 @@ public class ProductController {
      * @return {@link ProductList}
      */
 
+	@RequestMapping(value = "/v1/listing", method = RequestMethod.GET, produces = "application/json")
 	@ApiImplicitParams({
 			@ApiImplicitParam(name = "page", dataType = "integer", paramType = "query",
 					value = "Results page you want to retrieve (0..N)"),
@@ -58,7 +59,6 @@ public class ProductController {
 							+ "Default sort order is ascending. "
 							+ "Multiple sort criteria are supported.")
 			})
-	@RequestMapping(value = "/v1/listing", method = RequestMethod.GET)
 	public ResponseEntity<ProductList> getAllProducts(final Pageable pageable) {
 		return new ResponseEntity(new ProductList((PageImpl<ProductListing>) productService.getProductsListings(pageable)),  HttpStatus.OK);
 	}
@@ -89,6 +89,7 @@ public class ProductController {
 	 * Search Product.
 	 * @return {@link ProductList}
 	 */
+	@RequestMapping(value = "/v1/search", method = RequestMethod.GET, produces = "application/json")
 	@ApiImplicitParams({
 			@ApiImplicitParam(name = "page", dataType = "integer", paramType = "query",
 					value = "Results page you want to retrieve (0..N)"),
@@ -99,7 +100,6 @@ public class ProductController {
 							+ "Default sort order is ascending. "
 							+ "Multiple sort criteria are supported.")
 			})
-	@RequestMapping(value = "/v1/search", method = RequestMethod.GET)
 	public ResponseEntity<ProductList> searchProducts(final Pageable pageable , @RequestParam(value = "productDescription", required = false) final String descriptionRegex, @RequestParam(value = "productCode", required = false) final String codeRegex) {
 		return new ResponseEntity(new ProductList((PageImpl<ProductListing>) productService.searchProducts(descriptionRegex, codeRegex, pageable)), HttpStatus.OK);
 	}
