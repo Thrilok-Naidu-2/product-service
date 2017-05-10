@@ -128,8 +128,9 @@ public class I0016Message {
         @XStreamAlias("LastChange")
         private LocalDate lastChange;
 
-        @XStreamAlias("EAN")
-        private Ean ean;
+        @XStreamImplicit(itemFieldName = "UOM")
+        private List<Uom> uomList;
+
 
         public String getArticleNo() {
             return articleNo;
@@ -187,12 +188,12 @@ public class I0016Message {
             this.lastChange = lastChange;
         }
 
-        public Ean getEan() {
-            return ean;
+        public List<Uom> getUomList() {
+            return uomList;
         }
 
-        public void setEan(final Ean ean) {
-            this.ean = ean;
+        public void setUomList(final List<Uom> uomList) {
+            this.uomList = uomList;
         }
     }
 
@@ -206,6 +207,20 @@ public class I0016Message {
 
         public void setIntlArticleNo(final String intlArticleNo) {
             this.intlArticleNo = intlArticleNo;
+        }
+    }
+
+    public static class Uom {
+
+        @XStreamAlias("EAN")
+        private Ean ean;
+
+        public Ean getEan() {
+            return ean;
+        }
+
+        public void setEan(final Ean ean) {
+            this.ean = ean;
         }
     }
 

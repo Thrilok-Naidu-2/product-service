@@ -1,12 +1,11 @@
 package com.marksandspencer.extractor;
 
-import com.marksandspencer.extractor.domain.kafka.I0016Message;
 import com.marksandspencer.extractor.domain.persistence.Product;
+import com.marksandspencer.extractor.factory.ProductFactory;
 import com.marksandspencer.extractor.handler.ProductUpdateHandler;
 import com.marksandspencer.extractor.kafka.Listener;
 import com.marksandspencer.extractor.parser.I0016Parser;
 import com.marksandspencer.extractor.repository.ProductRepository;
-import com.marksandspencer.helper.FileUtils;
 import org.junit.After;
 import org.junit.AfterClass;
 import org.junit.BeforeClass;
@@ -21,10 +20,7 @@ import org.springframework.kafka.core.KafkaTemplate;
 import org.springframework.kafka.test.rule.KafkaEmbedded;
 import org.springframework.kafka.test.utils.KafkaTestUtils;
 import org.springframework.test.context.junit4.SpringRunner;
-
 import javax.annotation.Resource;
-import java.time.LocalDate;
-import java.time.format.DateTimeFormatter;
 import java.util.Map;
 import java.util.concurrent.TimeUnit;
 
@@ -61,17 +57,10 @@ public class KafkaIntegrationTest {
     @Value("${kafka.timeout}")
     private int kafkaTimeout;
 
-    private final String productFileName = "sample-product.xml";
+    private final String mockedArticleNo = ProductFactory.getProduct_001().getArticleNo();
 
-    private final String updatedProductFileName = "sample-product-updated.xml";
+    private final String productMessage = ProductFactory.getI0016Message_SingleArticle_001();
 
-    private final I0016Message i0016Message = (I0016Message) FileUtils.convertXmlFileToObject(productFileName, I0016Message.class);
-
-    private final String mockedArticleNo = "000000021200085001";
-
-    private final String productMessage = FileUtils.readFile(productFileName);
-
-    private boolean slept = false;
 
     @BeforeClass
     public static void setUpBeforeClass() throws Exception {
@@ -90,6 +79,7 @@ public class KafkaIntegrationTest {
     public void addKafkaMessageSuccess() throws Exception {
         putMessageOnKafka(topic, productMessage);
         listener.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
+        Thread.sleep(1000);
         assertThat(findByArticleNo(mockedArticleNo)).isNotNull();
     }
 
@@ -97,19 +87,15 @@ public class KafkaIntegrationTest {
     public void updateKafkaMessageSuccess() throws Exception {
         putMessageOnKafka(topic, productMessage );
         listener.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
-        Thread.sleep(1000);
-        final I0016Message i0016Message = (I0016Message) FileUtils.convertXmlFileToObject(updatedProductFileName, I0016Message.class);
+        Thread.sleep(500);
 
-        final String messageForProdUpdate = FileUtils.readFile(updatedProductFileName);
-
-        putMessageOnKafka(topic, messageForProdUpdate );
+        putMessageOnKafka(topic, ProductFactory.getI0016Message_SingleArticle_001_Changed() );
         listener.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
         Thread.sleep(1000);
-        final Product productFromDb = findByArticleNo(mockedArticleNo);
+        final Product product001Changed = ProductFactory.getProduct_001_Changed();
+        final Product productFromDb = findByArticleNo(product001Changed.getArticleNo());
         assertThat(productFromDb).isNotNull();
-        final DateTimeFormatter format = DateTimeFormatter.ofPattern("yyyyMMdd");
-        final LocalDate lDate = LocalDate.parse("20100217", format);
-        assertThat(productFromDb.getCreatedOn()).isEqualTo(lDate);
+        assertThat(productFromDb.getCreatedOn()).isEqualTo(product001Changed.getCreatedOn());
     }
 
     @After
@@ -118,20 +104,14 @@ public class KafkaIntegrationTest {
         repository.delete(findByArticleNo(mockedArticleNo));
     }
 
-
     private void putMessageOnKafka(final String topic, final String message) throws Exception {
-        if (!slept) {
-            Thread.sleep(2000);
-            slept = true;
-        }
+        Thread.sleep(2000);
         template.send(topic, message);
+
     }
 
     private Product findByArticleNo(final String articleNo) {
         return repository.findByArticleNo(articleNo);
     }
-
-
-
 
 }
