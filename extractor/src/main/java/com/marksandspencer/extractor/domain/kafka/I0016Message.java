@@ -131,6 +131,9 @@ public class I0016Message {
         @XStreamAlias("EAN")
         private Ean ean;
 
+        @XStreamAlias("Stroke")
+        private String strokeNumber;
+
         public String getArticleNo() {
             return articleNo;
         }
@@ -193,6 +196,14 @@ public class I0016Message {
 
         public void setEan(final Ean ean) {
             this.ean = ean;
+        }
+
+        public String getStrokeNumber() {
+            return strokeNumber;
+        }
+
+        public void setStrokeNumber(final String strokeNumber) {
+            this.strokeNumber = strokeNumber;
         }
     }
 
