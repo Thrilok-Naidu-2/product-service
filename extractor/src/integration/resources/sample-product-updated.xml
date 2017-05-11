@@ -656,7 +656,7 @@
             </Article>
             <Article>
                 <Function>005</Function>
-                <ArticleNo>000000021200085001</ArticleNo>
+                <ArticleNo>000000021200085999</ArticleNo>
                 <ArticleCategory>02</ArticleCategory>
                 <CreatedOn>20100217</CreatedOn>
                 <CreatedBy>P1190726</CreatedBy>
@@ -790,7 +790,7 @@
                     <Function>005</Function>
                     <LangKey>E</LangKey>
                     <LangKeyISO>EN</LangKeyISO>
-                    <ArticleDesc>1136  PANA PTX60 H/THEA  Y0, 1SIZE</ArticleDesc>
+                    <ArticleDesc>1136  PANA PTX60 H/THEA  Y0, 1SIZE_CHG</ArticleDesc>
                 </ArticleDescription>
                 <UOM>
                     <Function>005</Function>
@@ -845,7 +845,7 @@
                         <IntlArticleNoCat>Z1</IntlArticleNoCat>
                     </EAN>
                     <UoMArtText>
-                        <ArticleNo>000000021200085001</ArticleNo>
+                        <ArticleNo>000000021200085999</ArticleNo>
                         <Function>005</Function>
                         <LangKey>E</LangKey>
                         <LangKeyISO>EN</LangKeyISO>

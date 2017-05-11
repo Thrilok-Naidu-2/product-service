@@ -36,7 +36,7 @@ public class ProductConstants {
 
         final Map<String, String> articleTypes = new HashMap<String, String>();
         articleTypes.put("Z001", "Fashion");
-        articleTypes.put("Z001", "Hard Goods");
+        articleTypes.put("Z002", "Hard Goods");
         articleTypeMap = Collections.unmodifiableMap(articleTypes);
 
 
