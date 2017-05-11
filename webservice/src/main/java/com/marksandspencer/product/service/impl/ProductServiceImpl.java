@@ -14,7 +14,6 @@ import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.stream.Collectors;
 
 @Service
 public class ProductServiceImpl implements ProductService {
@@ -29,23 +28,23 @@ public class ProductServiceImpl implements ProductService {
 	@Override
 	public Page<ProductListing> getProductsListings(final Pageable pageable) {
 		final Page<Product> pageProduct = productRepository.findAll(pageable);
-		final Page<ProductListing> pageProductListing = pageProduct.map(r -> new ProductListing(r.getArticleNo(), r.getArticleDescription(), r.getArticleType()));
+		final Page<ProductListing> pageProductListing = pageProduct.map(r -> new ProductListing(r.getProductId(), r.getProductDescription(), r.getProductType()));
 		return pageProductListing;
 	}
 
 	@Override
-	public Product getProductByArticleNo(final String articleNo) {
-		return productRepository.findByArticleNo(articleNo);
+	public Product getProductByProductId(final String productId) {
+		return productRepository.findByProductId(productId);
 	}
 
 	@Override
-	public List<Product> getProductByArticleNo(final List<String> articleNos) {
-		return productRepository.findByArticleNoIn(articleNos);
+	public List<Product> getProductByProductId(final List<String> productIds) {
+		return productRepository.findByProductIdIn(productIds);
 	}
 
 	@Override
 	public Product addProduct(final Product product) {
-		if (this.existsByArticleNo(product.getArticleNo())) {
+		if (this.existsByProductId(product.getProductId())) {
 			throw new ProductAlreadyExistsException("The given product already exists");
 		}
 		save(product);
@@ -54,23 +53,23 @@ public class ProductServiceImpl implements ProductService {
 
 	@Override
 	public Product updateProduct(final Product product) {
-		if (this.existsByArticleNo(product.getArticleNo())) {
-			product.setArticleNo(this.getProductByArticleNo(product.getArticleNo()).getArticleNo());
+		if (this.existsByProductId(product.getProductId())) {
+			product.setProductId(this.getProductByProductId(product.getProductId()).getProductId());
 			save(product);
 		} else {
-			throw new NoProductFoundException("Unable to find the given Product:" + product.getArticleNo());
+			throw new NoProductFoundException("Unable to find the given Product:" + product.getProductId());
 		}
 		return product;
 	}
 
 	@Override
-	public boolean existsByArticleNo(final String articleNo) {
-		return productRepository.findByArticleNo(articleNo) != null && StringUtils.isNotEmpty(productRepository.findByArticleNo(articleNo).getArticleNo());
+	public boolean existsByProductId(final String productId) {
+		return productRepository.findByProductId(productId) != null && StringUtils.isNotEmpty(productRepository.findByProductId(productId).getProductId());
 	}
 
 	@Override
-	public void deleteByArticleNo(final String articleNo) {
-		productRepository.delete(productRepository.findByArticleNo(articleNo).getArticleNo());
+	public void deleteByProductId(final String productId) {
+		productRepository.delete(productRepository.findByProductId(productId).getProductId());
 	}
 
 	@Override
@@ -83,13 +82,13 @@ public class ProductServiceImpl implements ProductService {
 
 		PageImpl<Product> pageProduct = new PageImpl<>(new ArrayList<>());
 		if (StringUtils.isNotEmpty(productDescription) && StringUtils.isNotEmpty(productCode)) {
-			pageProduct = productRepository.findByArticleDescriptionMatchesRegexAndArticleNoMatchesRegex(pageable, productDescription, productCode);
+			pageProduct = productRepository.findByProductDescriptionMatchesRegexAndProductIdMatchesRegex(pageable, productDescription, productCode);
 		} else if (StringUtils.isNotEmpty(productDescription) && StringUtils.isEmpty(productCode)) {
-			pageProduct = productRepository.findByArticleDescriptionMatchesRegex(pageable, productDescription);
+			pageProduct = productRepository.findByProductDescriptionMatchesRegex(pageable, productDescription);
 		} else if (StringUtils.isEmpty(productDescription) && StringUtils.isNotEmpty(productCode)) {
-			pageProduct = productRepository.findByArticleNoMatchesRegex(pageable, productCode);
+			pageProduct = productRepository.findByProductIdMatchesRegex(pageable, productCode);
 		}
-		final Page<ProductListing> pageProductListing = pageProduct.map(r -> new ProductListing(r.getArticleNo(), r.getArticleDescription(), r.getArticleType()));
+		final Page<ProductListing> pageProductListing = pageProduct.map(r -> new ProductListing(r.getProductId(), r.getProductDescription(), r.getProductType()));
 		return (PageImpl<ProductListing>) pageProductListing;
 
 	}
@@ -97,10 +96,4 @@ public class ProductServiceImpl implements ProductService {
 	private void save(final Product Product) {
         productRepository.save(Product);
     }
-
-	private ArrayList<ProductListing> getProductListings(final ArrayList<Product> products) {
-		return products.stream()
-				.map(r -> new ProductListing(r.getArticleNo(), r.getArticleDescription(), r.getArticleType()))
-				.collect(Collectors.toCollection(ArrayList::new));
-	}
 }

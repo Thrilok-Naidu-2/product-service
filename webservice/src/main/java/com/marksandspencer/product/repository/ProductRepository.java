@@ -12,15 +12,15 @@ import java.util.List;
 @Repository
 public interface ProductRepository extends PagingAndSortingRepository<Product, String> {
 
-	Product findByArticleNo(String articleNo);
+	Product findByProductId(String productId);
 
-	List<Product> findByArticleNoIn(List<String> articleNos);
+	List<Product> findByProductIdIn(List<String> productIds);
 
 	Product findProductByBarcodeAndStatus(String barcode, String status);
 
-	PageImpl<Product> findByArticleDescriptionMatchesRegex(Pageable pageable, String regex);
+	PageImpl<Product> findByProductDescriptionMatchesRegex(Pageable pageable, String regex);
 
-    PageImpl<Product> findByArticleNoMatchesRegex(Pageable pageable, String regex);
+    PageImpl<Product> findByProductIdMatchesRegex(Pageable pageable, String regex);
 
-	PageImpl<Product> findByArticleDescriptionMatchesRegexAndArticleNoMatchesRegex(Pageable pageable, String descriptionRegex, String articleNoRegex);
+	PageImpl<Product> findByProductDescriptionMatchesRegexAndProductIdMatchesRegex(Pageable pageable, String descriptionRegex, String productIdRegex);
 }

@@ -1,4 +1,4 @@
-package com.marksandspencer.product.domain;
+package com.marksandspencer.dataextract.domain;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
