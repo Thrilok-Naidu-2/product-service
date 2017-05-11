@@ -132,6 +132,9 @@ public class I0016Message {
         private List<Uom> uomList;
 
 
+        @XStreamAlias("Stroke")
+        private String strokeNumber;
+
         public String getArticleNo() {
             return articleNo;
         }
@@ -194,6 +197,14 @@ public class I0016Message {
 
         public void setUomList(final List<Uom> uomList) {
             this.uomList = uomList;
+        }
+
+        public String getStrokeNumber() {
+            return strokeNumber;
+        }
+
+        public void setStrokeNumber(final String strokeNumber) {
+            this.strokeNumber = strokeNumber;
         }
     }
 
