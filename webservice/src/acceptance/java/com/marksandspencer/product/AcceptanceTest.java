@@ -46,11 +46,11 @@ public class AcceptanceTest {
 	@MockBean(name = "productService")
 	private ProductService mockProductService;
 
-	private final String articleNo = "1234";
+	private final String productId = "1234";
 
-	private final String articleNo2 = "5678";
+	private final String productId2 = "5678";
 
-	private final List<String> articleNos =  Arrays.asList(articleNo, articleNo2);
+	private final List<String> productIds =  Arrays.asList(productId, productId2);
 
 	private final String getProductByProductId = "details";
 
@@ -58,26 +58,26 @@ public class AcceptanceTest {
 
 	@Test
 	public void shouldGetProduct() {
-		final String path = baseUrl + port + productServiceUri + articleNo;
-		when(mockProductService.getProductByArticleNo(articleNo)).thenReturn(ProductFactory.getProduct());
+		final String path = baseUrl + port + productServiceUri + productId;
+		when(mockProductService.getProductByProductId(productId)).thenReturn(ProductFactory.getProduct());
 
 		given().config(relaxedValidationConfig).contentType(ContentType.JSON)
-				.get(path).then().statusCode(HttpStatus.SC_OK).body("articleNo", equalTo(articleNo));
-		verify(mockProductService, times(1)).getProductByArticleNo(anyString());
+				.get(path).then().statusCode(HttpStatus.SC_OK).body("productId", equalTo(productId));
+		verify(mockProductService, times(1)).getProductByProductId(anyString());
 	}
 
 	@Test
 	public void shouldGetProducts() {
 		final String path = baseUrl + port + productServiceUri + getProductByProductId;
-		when(mockProductService.getProductByArticleNo(articleNos)).thenReturn(ProductFactory.getProductsList());
+		when(mockProductService.getProductByProductId(productIds)).thenReturn(ProductFactory.getProductsList());
 
 		given().config(relaxedValidationConfig).contentType(ContentType.JSON).body("{\"productId\":[\""
-				+ articleNo
+				+ productId
 				+ "\",\""
-				+ articleNo2
+				+ productId2
 				+ "\"]"
 				+ "\n}")
-				.post(path).then().statusCode(HttpStatus.SC_OK).body("products.listing.articleNo", equalTo(Arrays.asList(articleNo, articleNo2)));
-		verify(mockProductService, times(1)).getProductByArticleNo(anyList());
+				.post(path).then().statusCode(HttpStatus.SC_OK).body("products.listing.productId", equalTo(Arrays.asList(productId, productId2)));
+		verify(mockProductService, times(1)).getProductByProductId(anyList());
 	}
 }

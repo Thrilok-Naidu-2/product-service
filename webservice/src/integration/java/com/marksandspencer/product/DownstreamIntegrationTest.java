@@ -98,10 +98,10 @@ public class DownstreamIntegrationTest {
 
 	@Test
 	public void getsProductByName() {
-		given().config(relaxedValidationConfig).get(path + V1 + testService.getArticleNo())
+		given().config(relaxedValidationConfig).get(path + V1 + testService.getProductId())
 				.then()
 				.statusCode(200)
-				.body(matchesJsonSchemaInClasspath("contract/raml/get-products-productId.schema.json"));
+				.body(matchesJsonSchemaInClasspath("contract/raml/get-products-productId-200.schema.json"));
 	}
 
 	@Test
