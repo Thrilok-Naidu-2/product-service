@@ -10,20 +10,20 @@
           "items": {
             "type": "object",
             "properties": {
-              "articleNo": {
+              "productId": {
                 "type": "string"
               },
-              "articleDescription": {
+              "productDescription": {
                 "type": "string"
               },
-              "articleType": {
+              "productType": {
                 "type": "string"
               }
             },
             "required": [
-              "articleNo",
-              "articleDescription",
-              "articleType"
+              "productId",
+              "productDescription",
+              "productType"
             ]
           }
         },

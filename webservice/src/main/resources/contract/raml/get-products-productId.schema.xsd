@@ -4,15 +4,15 @@
     <xs:element name="Article" type="Article"/>
     <xs:complexType name="Article">
         <xs:sequence>
-            <xs:element name="articleNo" type="xs:string" minOccurs="1"/>
-            <xs:element name="articleDescription" type="xs:string" minOccurs="1"/>
-            <xs:element name="articleCategory" type="xs:string" minOccurs="1"/>
+            <xs:element name="productId" type="xs:string" minOccurs="1"/>
+            <xs:element name="productDescription" type="xs:string" minOccurs="1"/>
+            <xs:element name="productCategory" type="xs:string" minOccurs="1"/>
             <xs:element name="weight" type="xs:string" minOccurs="1"/>
-            <xs:element name="parentArticleNo" type="xs:string" minOccurs="1"/>
+            <xs:element name="parentProductId" type="xs:string" minOccurs="1"/>
             <xs:element name="merchandiseCat" type="xs:string" minOccurs="1"/>
             <xs:element name="barcode" type="xs:string" minOccurs="1"/>
             <xs:element name="status" type="xs:string" minOccurs="1"/>
-            <xs:element name="articleType" type="xs:string" minOccurs="1"/>
+            <xs:element name="productType" type="xs:string" minOccurs="1"/>
             <xs:element name="strokeNumber" type="xs:string" minOccurs="1"/>
         </xs:sequence>
     </xs:complexType>

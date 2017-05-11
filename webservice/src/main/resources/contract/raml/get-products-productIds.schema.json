@@ -1,0 +1,23 @@
+{
+  "$schema": "http://json-schema.org/draft-04/schema#",
+  "type": "object",
+  "properties": {
+    "products": {
+      "type": "object",
+      "properties": {
+        "listing": {
+          "type": "array",
+          "items": {
+            "$ref": "product.schema.json"
+          }
+        }
+      },
+      "required": [
+        "listing"
+      ]
+    }
+  },
+  "required": [
+    "products"
+  ]
+}
