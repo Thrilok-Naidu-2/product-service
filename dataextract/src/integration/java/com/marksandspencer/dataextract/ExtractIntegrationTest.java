@@ -44,19 +44,12 @@ public class ExtractIntegrationTest {
     @Autowired
     private DataExtractService dataExtractService;
 
-
     @Autowired
     private DataExtractStatusRepository dataExtractStatusRepository;
 
     @Autowired
     private ProductRepository productRepository;
 
-
-    @Before
-    public void setup(){
-
-
-    }
 
     @Test
     public void extractionStarted() throws InterruptedException {
@@ -70,7 +63,6 @@ public class ExtractIntegrationTest {
 
     @Test
     public void downloadExtract() throws UnsupportedEncodingException, InterruptedException {
-
         final String path = baseUrl + port + extractServiceUri;
         final List<Product> productList = dataExtractService.getProductListing();
         final String sasUri = given().when().get(path).then().extract().response().asString();
