@@ -108,7 +108,7 @@ public class Product {
     private String status;
 
     @JsonProperty
-    @XStreamAlias("strokeNumber")
+    @XStreamAlias("Stroke")
     private String strokeNumber;
 
     public String getArticleNo() {
