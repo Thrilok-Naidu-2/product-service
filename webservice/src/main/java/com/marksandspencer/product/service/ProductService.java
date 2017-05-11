@@ -11,19 +11,19 @@ public interface ProductService {
 
 	Page<ProductListing> getProductsListings(final Pageable pageable);
 
-	Product getProductByArticleNo(final String articleNo);
+	Product getProductByProductId(final String productId);
 
-	List<Product> getProductByArticleNo(final List<String> articleNos);
+	List<Product> getProductByProductId(final List<String> productIds);
 
 	Product addProduct(final Product product);
 
 	Product updateProduct(final Product product);
 
-	boolean existsByArticleNo(final String articleNo);
+	boolean existsByProductId(final String productId);
 
-	void deleteByArticleNo(final String articleNo);
+	void deleteByProductId(final String productId);
 
 	Product getProductByBarcodeAndStatus(final String barcode, final String status);
 
-	Page<ProductListing> searchProducts(final String productDescription, final String productCode, final Pageable pageable);
+	Page<ProductListing> searchProducts(final String productDescription, final String productId, final Pageable pageable);
 }

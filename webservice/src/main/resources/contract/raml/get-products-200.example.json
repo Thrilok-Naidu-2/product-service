@@ -1,16 +1,26 @@
 {
   "products": {
-    "listing": [
-      {
-        "articleNo": "7845",
-        "articleDescription": "Blue Trousers",
-        "articleType": "Trousers"
-      },
-      {
-        "articleNo": "6845",
-        "articleDescription": "Red Trousers",
-        "articleType": "Pants"
-      }
-    ]
+    "listing": {
+      "content": [
+        {
+          "productId": "000000000010008565",
+          "productDescription": "*HEAVILY SALTED TORTILLA",
+          "productType": "Z004"
+        },
+        {
+          "productId": "000000000010009125",
+          "productDescription": "*LIGHTLY SALTED TORTILLA",
+          "productType": "Z002"
+        }
+      ],
+      "totalElements": 2,
+      "totalPages": 1,
+      "last": true,
+      "sort": null,
+      "first": true,
+      "numberOfElements": 2,
+      "size": 7,
+      "number": 0
+    }
   }
 }
