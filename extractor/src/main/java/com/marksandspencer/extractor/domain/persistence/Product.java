@@ -27,7 +27,8 @@ import java.time.LocalDateTime;
         "articleType",
         "createdTimestamp",
         "createdOn",
-        "lastChange"
+        "lastChange",
+        "strokeNumber"
         })
 @XmlType(propOrder =
         {
@@ -42,7 +43,8 @@ import java.time.LocalDateTime;
         "articleType",
         "createdTimestamp",
         "createdOn",
-        "lastChange"
+        "lastChange",
+        "strokeNumber"
         })
 @XmlRootElement(name = "Article")
 // This is the annotation for MongoDB
@@ -104,6 +106,10 @@ public class Product {
     @JsonProperty
     @XStreamAlias("Status")
     private String status;
+
+    @JsonProperty
+    @XStreamAlias("strokeNumber")
+    private String strokeNumber;
 
     public String getArticleNo() {
         return articleNo;
@@ -201,6 +207,14 @@ public class Product {
         this.status = status;
     }
 
+    public String getStrokeNumber() {
+        return strokeNumber;
+    }
+
+    public void setStrokeNumber(final String strokeNumber) {
+        this.strokeNumber = strokeNumber;
+    }
+
     @Override
     public boolean equals(final Object o) {
         if (this == o) {
@@ -245,7 +259,8 @@ public class Product {
         if (getBarcode() != null ? !getBarcode().equals(product.getBarcode()) : product.getBarcode() != null) {
             return false;
         }
-        return getStatus() != null ? getStatus().equals(product.getStatus()) : product.getStatus() == null;
+        if (getStatus() != null ? !getStatus().equals(product.getStatus()) : product.getStatus() != null) return false;
+        return getStrokeNumber() != null ? getStrokeNumber().equals(product.getStrokeNumber()) : product.getStrokeNumber() == null;
     }
 
     @Override
@@ -262,6 +277,7 @@ public class Product {
         result = 31 * result + (getArticleDescription() != null ? getArticleDescription().hashCode() : 0);
         result = 31 * result + (getBarcode() != null ? getBarcode().hashCode() : 0);
         result = 31 * result + (getStatus() != null ? getStatus().hashCode() : 0);
+        result = 31 * result + (getStrokeNumber() != null ? getStrokeNumber().hashCode() : 0);
         return result;
     }
 
@@ -280,6 +296,7 @@ public class Product {
                 + ", articleDescription='" + articleDescription + '\''
                 + ", barcode='" + barcode + '\''
                 + ", status='" + status + '\''
+                + ", strokeNumber='" + strokeNumber + '\''
                 + '}';
     }
 }
