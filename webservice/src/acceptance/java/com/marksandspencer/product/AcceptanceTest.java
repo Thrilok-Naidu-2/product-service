@@ -52,7 +52,7 @@ public class AcceptanceTest {
 
 	private final List<String> productIds =  Arrays.asList(productId, productId2);
 
-	private final String getProduct = "product/";
+	private final String getProductPath = "id/";
 
 	private final String getProductByProductId = "details";
 
@@ -60,7 +60,7 @@ public class AcceptanceTest {
 
 	@Test
 	public void shouldGetProduct() {
-		final String path = baseUrl + port + productServiceUri + getProduct + productId;
+		final String path = baseUrl + port + productServiceUri + getProductPath + productId;
 		when(mockProductService.getProductByProductId(productId)).thenReturn(ProductFactory.getProduct());
 
 		given().config(relaxedValidationConfig).contentType(ContentType.JSON)
