@@ -6,9 +6,10 @@ import com.marksandspencer.product.domain.ProductForm;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.data.domain.PageImpl;
 
-import java.time.LocalDate;
-import java.time.LocalDateTime;
+import java.text.SimpleDateFormat;
+import java.time.Instant;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
 import java.util.UUID;
 
@@ -16,6 +17,9 @@ public class ProductFactory {
 
 	static final String DEFAULT_PRODUCT_ID = "1234";
 
+    private static final String TIMESTAMP_FORMAT = "yyyy-mm-dd hh:mm:ss";
+
+    private static final String DATE_FORMAT = "yyyy-mm-dd";
 	/**
 	 * Create a mock list of products.
 	 *
@@ -85,23 +89,19 @@ public class ProductFactory {
 		product.setStatus("Active");
 		product.setProductType("General");
 		product.setStrokeNumber("100");
-		product.setCreatedOn(LocalDate.now());
-		product.setLastChange(LocalDate.now());
-		product.setCreatedTimestamp(LocalDateTime.now());
+        product.setCreatedOn(getFormattedDate());
+        product.setLastChange(getFormattedDate());
+        product.setCreatedTimestamp(getFormattedTimestamp());
 		return product;
 	}
 
 	public static Product createProduct(final ProductForm productForm) {
-
 		final Product product = new Product();
-
 		if (StringUtils.isNotEmpty(productForm.getProductId())) {
 			product.setProductId(productForm.getProductId());
 		} else {
 			product.setProductId("ID : " + UUID.randomUUID());
 		}
-		//ProductDescription productDescription = new ProductDescription();
-		//productDescription.setProductDesc("Trousers");
 		product.setProductDescription(productForm.getProductDescription());
 		product.setProductCategory("Casual Wear");
 		product.setWeight("2 kg");
@@ -112,9 +112,21 @@ public class ProductFactory {
 		product.setProductType(productForm.getProductType());
 		product.setStrokeNumber("100");
 		product.setProductType(productForm.getProductType());
-		product.setCreatedOn(LocalDate.now());
-		product.setLastChange(LocalDate.now());
-		product.setCreatedTimestamp(LocalDateTime.now());
+		product.setCreatedOn(getFormattedDate());
+		product.setLastChange(getFormattedDate());
+		product.setCreatedTimestamp(getFormattedTimestamp());
 		return product;
 	}
+
+    public static String getFormattedTimestamp() {
+        Date date = Date.from(Instant.now());
+        SimpleDateFormat timestampFormatter = new SimpleDateFormat(TIMESTAMP_FORMAT);
+        return timestampFormatter.format(date);
+    }
+
+    public static String getFormattedDate(){
+        Date date = Date.from(Instant.now());
+        SimpleDateFormat formatter = new SimpleDateFormat(DATE_FORMAT);
+        return formatter.format(date);
+    }
 }
