@@ -52,7 +52,7 @@ traits: !include common-traits.yaml
           application/json:
             schema: !include get-products-200.schema.json
             example: !include get-products-200.example.json
-/{productId}:
+/product/{productId}:
   description: Interact with a specific product
   type: general-types
   displayName: product details
