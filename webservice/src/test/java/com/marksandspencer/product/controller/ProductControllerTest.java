@@ -26,6 +26,8 @@ public class ProductControllerTest {
 
 	private static final String PRODUCT_PATH = "/api/products/v1/";
 
+	private static final String getProductPath = "product/";
+
 	private final String productId = "1234";
 
     private static final String active = "Active";
@@ -62,7 +64,7 @@ public class ProductControllerTest {
 		when(productService.getProductByProductId(productId)).thenReturn(ProductFactory.getProduct());
 
 		given().accept(MediaType.APPLICATION_JSON_VALUE).standaloneSetup(new ProductController(productService))
-                .when().get(PRODUCT_PATH + productId).then().statusCode(200).assertThat()
+                .when().get(PRODUCT_PATH + getProductPath + productId).then().statusCode(HttpStatus.OK.value()).assertThat()
                 .body(matchesJsonSchemaInClasspath("contract/raml/get-products-productId-200.schema.json"));
 	}
 
@@ -72,7 +74,7 @@ public class ProductControllerTest {
         when(productService.getProductByProductId(productId)).thenReturn(ProductFactory.getProduct());
 
         given().accept(MediaType.APPLICATION_XML_VALUE).standaloneSetup(new ProductController(productService))
-                .when().get(PRODUCT_PATH + productId).then().statusCode(200).assertThat()
+                .when().get(PRODUCT_PATH + getProductPath + productId).then().statusCode(HttpStatus.OK.value()).assertThat()
                 .body(matchesXsdInClasspath("contract/raml/get-products-productId-200.schema.xsd"));
     }
 
