@@ -52,13 +52,15 @@ public class AcceptanceTest {
 
 	private final List<String> productIds =  Arrays.asList(productId, productId2);
 
+	private final String getProduct = "product/";
+
 	private final String getProductByProductId = "details";
 
 	private final RestAssuredConfig relaxedValidationConfig = RestAssured.config().sslConfig(new SSLConfig().relaxedHTTPSValidation());
 
 	@Test
 	public void shouldGetProduct() {
-		final String path = baseUrl + port + productServiceUri + productId;
+		final String path = baseUrl + port + productServiceUri + getProduct + productId;
 		when(mockProductService.getProductByProductId(productId)).thenReturn(ProductFactory.getProduct());
 
 		given().config(relaxedValidationConfig).contentType(ContentType.JSON)

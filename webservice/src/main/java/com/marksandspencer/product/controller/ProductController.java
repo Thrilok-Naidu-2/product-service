@@ -68,7 +68,7 @@ public class ProductController {
      * @param productId is id of product.
      * @return {@link Product}
      */
-	@RequestMapping(value = "/v1/{productId}", method = RequestMethod.GET)
+	@RequestMapping(value = "/v1/product/{productId}", method = RequestMethod.GET)
 	public ResponseEntity<Product> getProductByProductId(@PathVariable final String productId) {
 		return new ResponseEntity<>(productService.getProductByProductId(productId), HttpStatus.OK);
 	}
@@ -123,8 +123,8 @@ public class ProductController {
 	}
 
 	@ExceptionHandler(NoProductFoundException.class)
-	public ResponseEntity<MessageResponse> noServiceFoundExceptionHandler(final NoProductFoundException ex) {
-		return new ResponseEntity<>(new MessageResponse(ex.getMessage()), HttpStatus.BAD_REQUEST);
+	public ResponseEntity<MessageResponse> noProductFoundExceptionHandler(final NoProductFoundException ex) {
+		return new ResponseEntity<>(new MessageResponse(ex.getMessage()), HttpStatus.NOT_FOUND);
 	}
 
 	private ProcessingReport getJsonValidationReport(final Object productIds) throws IOException {
