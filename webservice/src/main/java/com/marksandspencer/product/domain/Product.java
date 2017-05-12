@@ -7,11 +7,9 @@ import com.thoughtworks.xstream.annotations.XStreamAlias;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.mapping.Document;
 import org.springframework.data.mongodb.core.mapping.Field;
-
+import org.springframework.format.annotation.DateTimeFormat;
 import javax.xml.bind.annotation.XmlRootElement;
 import javax.xml.bind.annotation.XmlType;
-import java.time.LocalDate;
-import java.time.LocalDateTime;
 
 /**
  * This class holds the full details of the product objects.
@@ -80,13 +78,13 @@ public class Product {
 	private String productCategory;
 
 	@JsonProperty
-	private LocalDateTime createdTimestamp;
+	private String createdTimestamp;
 
 	@JsonProperty
-	private LocalDate createdOn;
+	private String createdOn;
 
 	@JsonProperty
-	private LocalDate lastChange;
+	private String lastChange;
 
 	@JsonProperty
 	private String weight;
@@ -101,13 +99,13 @@ public class Product {
     @JsonProperty
 	private String status;
 
-    public String getProductId() {
-        return productId;
-    }
-
     @JsonProperty
     @XStreamAlias("strokeNumber")
     private String strokeNumber;
+
+    public String getProductId() {
+        return productId;
+    }
 
     public void setProductId(final String productId) {
         this.productId = productId;
@@ -145,27 +143,27 @@ public class Product {
         this.productCategory = productCategory;
     }
 
-    public LocalDateTime getCreatedTimestamp() {
+    public String getCreatedTimestamp() {
         return createdTimestamp;
     }
 
-    public void setCreatedTimestamp(final LocalDateTime createdTimestamp) {
+    public void setCreatedTimestamp(String createdTimestamp) {
         this.createdTimestamp = createdTimestamp;
     }
 
-    public LocalDate getCreatedOn() {
+    public String getCreatedOn() {
         return createdOn;
     }
 
-    public void setCreatedOn(final LocalDate createdOn) {
+    public void setCreatedOn(String createdOn) {
         this.createdOn = createdOn;
     }
 
-    public LocalDate getLastChange() {
+    public String getLastChange() {
         return lastChange;
     }
 
-    public void setLastChange(final LocalDate lastChange) {
+    public void setLastChange(String lastChange) {
         this.lastChange = lastChange;
     }
 
