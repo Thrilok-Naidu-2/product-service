@@ -98,9 +98,9 @@ public class ProductControllerTest {
 
 		given().accept(MediaType.APPLICATION_JSON_VALUE)
 				.standaloneSetup(MockMvcBuilders.standaloneSetup(new ProductController(productService)).setCustomArgumentResolvers(new PageableHandlerMethodArgumentResolver()))
-				.when().get(PRODUCT_PATH + "search?productDescription=" + descriptionRegex + "&productCode=" + codeRegex + "&page=0&size=2")
+				.when().get(PRODUCT_PATH + "search?productDescription=" + descriptionRegex + "&productId=" + codeRegex + "&page=0&size=2")
 				.then().statusCode(HttpStatus.SC_OK)
-				.assertThat().body(matchesJsonSchemaInClasspath("contract/raml/get-products-200.example.json"));
+				.assertThat().body(matchesJsonSchemaInClasspath("contract/raml/get-products-schema.json"));
 		verify(productService, times(1)).searchProducts(descriptionRegex, codeRegex, pageRequest);
 	}
 
