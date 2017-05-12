@@ -36,7 +36,7 @@ public class ProductServiceImpl implements ProductService {
 	public Product getProductByProductId(final String productId) {
 		final Product product = productRepository.findByProductId(productId);
 		if (product == null) {
-			throw new NoProductFoundException("Unable to find a product with ID: " + productId);
+			throw new NoProductFoundException("Product with id " + productId + " could not be found.");
 		}
 		return product;
 	}

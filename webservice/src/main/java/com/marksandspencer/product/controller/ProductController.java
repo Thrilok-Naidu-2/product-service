@@ -69,7 +69,7 @@ public class ProductController {
      * @param productId is id of product.
      * @return {@link Product}
      */
-	@RequestMapping(value = "/v1/product/{productId}", method = RequestMethod.GET)
+	@RequestMapping(value = "/v1/id/{productId}", method = RequestMethod.GET)
 	public ResponseEntity<Product> getProductByProductId(@PathVariable final String productId) {
 		return new ResponseEntity<>(productService.getProductByProductId(productId), HttpStatus.OK);
 	}
