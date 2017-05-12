@@ -7,7 +7,6 @@ import com.thoughtworks.xstream.annotations.XStreamAlias;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.mapping.Document;
 import org.springframework.data.mongodb.core.mapping.Field;
-import org.springframework.format.annotation.DateTimeFormat;
 import javax.xml.bind.annotation.XmlRootElement;
 import javax.xml.bind.annotation.XmlType;
 
@@ -147,7 +146,7 @@ public class Product {
         return createdTimestamp;
     }
 
-    public void setCreatedTimestamp(String createdTimestamp) {
+    public void setCreatedTimestamp(final String createdTimestamp) {
         this.createdTimestamp = createdTimestamp;
     }
 
@@ -155,7 +154,7 @@ public class Product {
         return createdOn;
     }
 
-    public void setCreatedOn(String createdOn) {
+    public void setCreatedOn(final String createdOn) {
         this.createdOn = createdOn;
     }
 
@@ -163,7 +162,7 @@ public class Product {
         return lastChange;
     }
 
-    public void setLastChange(String lastChange) {
+    public void setLastChange(final String lastChange) {
         this.lastChange = lastChange;
     }
 

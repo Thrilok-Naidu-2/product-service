@@ -20,6 +20,7 @@ public class ProductFactory {
     private static final String TIMESTAMP_FORMAT = "yyyy-mm-dd hh:mm:ss";
 
     private static final String DATE_FORMAT = "yyyy-mm-dd";
+
 	/**
 	 * Create a mock list of products.
 	 *
@@ -119,14 +120,14 @@ public class ProductFactory {
 	}
 
     public static String getFormattedTimestamp() {
-        Date date = Date.from(Instant.now());
-        SimpleDateFormat timestampFormatter = new SimpleDateFormat(TIMESTAMP_FORMAT);
+        final Date date = Date.from(Instant.now());
+        final SimpleDateFormat timestampFormatter = new SimpleDateFormat(TIMESTAMP_FORMAT);
         return timestampFormatter.format(date);
     }
 
-    public static String getFormattedDate(){
-        Date date = Date.from(Instant.now());
-        SimpleDateFormat formatter = new SimpleDateFormat(DATE_FORMAT);
+    public static String getFormattedDate() {
+        final Date date = Date.from(Instant.now());
+        final SimpleDateFormat formatter = new SimpleDateFormat(DATE_FORMAT);
         return formatter.format(date);
     }
 }
