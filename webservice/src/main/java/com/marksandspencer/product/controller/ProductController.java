@@ -123,8 +123,8 @@ public class ProductController {
 	}
 
 	@ExceptionHandler(NoProductFoundException.class)
-	public ResponseEntity<MessageResponse> noServiceFoundExceptionHandler(final NoProductFoundException ex) {
-		return new ResponseEntity<>(new MessageResponse(ex.getMessage()), HttpStatus.BAD_REQUEST);
+	public ResponseEntity<MessageResponse> noProductFoundExceptionHandler(final NoProductFoundException ex) {
+		return new ResponseEntity<>(new MessageResponse(ex.getMessage()), HttpStatus.NOT_FOUND);
 	}
 
 	private ProcessingReport getJsonValidationReport(final Object productIds) throws IOException {
