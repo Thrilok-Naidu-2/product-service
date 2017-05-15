@@ -40,18 +40,17 @@ git config --add checkstyle.checkfile config/checkstyle/checkstyle.xml
 The project specific checkstyle/code style config can be found in the config folder.  For help on how to apply this in your IDE use [this](https://confluence.devops.mnscorp.net/display/EE/Checkstyle+with+IDEA) page. 
 
 ## Build & Deploy
-Run the build.sh script from a terminal. This will create a jar file in the build folder. Then use the run.sh script to run the jar using Java. 
+Kick off the build for all submodules (from the root folder) as `./gradlew <module>:build`. Example: `./gradlew webservice:build`
 
-## Run
-To run via the command line navigate to the root folder and type `gradlew bootRun`. This script will use gradle if it is already on your machine, otherwise it will download it. The gradle task bootRun will compile, run unit tests, and start the server. You can then navigate to [http://localhost:8080/product/services](http://localhost:8080/product/services).
-There is now a Dockerfile that will create a Docker image, you can then run using docker.
+## Run (web service)
+To run the web service via the command line navigate to the root folder and type `./gradlew webservice:bootRun`. This script will use gradle if it is already on your machine, otherwise it will download it. The gradle task bootRun will compile, run unit tests, and start the server. You can then navigate to [http://localhost:8080](http://localhost:8080).
 
-### Tests
-To run the Unit Tests type `gradlew test`. These are standalone tests. The controller tests check output against the expected schema.
+### Tests (web service)
+To run the Unit Tests type `./gradlew webservice:test`. These are standalone tests. The controller tests check output against the expected schema.
 <br>
-To run the Acceptance Tests type `gradlew acceptanceTest`. These tests start up a server, and use mocked classes.
+To run the Acceptance Tests type `./gradlew webservice:acceptanceTest`. These tests start up a server, and use mocked classes.
 <br>
-To run the Integration Tests type `gradlew integrationTest`. These tests are for the whole system. The setup adds data to the database, then tests through the API that everything is as expected.
+To run the Integration Tests type `./gradlew webservice:integrationTest`. These tests are for the whole system. They require a locally running MongoDb instance. The setup adds data to the database, then tests through the API that everything is as expected.
 
 ### To Specify VM parameters in gradle 
 

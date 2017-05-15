@@ -81,6 +81,21 @@ public class ProductServiceTest {
     }
 
 	@Test
+	public void shouldThrowNoProductFoundException() {
+		final ProductRepository productRepository = mock(ProductRepository.class);
+		final ProductServiceImpl productService = new ProductServiceImpl(productRepository);
+		final String id = ProductFactory.getProduct().getProductId();
+		when(productRepository.findByProductId(id)).thenReturn(null);
+
+		try {
+			productService.getProductByProductId(id);
+			fail("Expected an exception to be thrown as the product does not exist" );
+		} catch (NoProductFoundException e) {
+			assertTrue(e.getMessage().equalsIgnoreCase("Product with id " + id + " could not be found."));
+		}
+	}
+
+	@Test
 	public void shouldAddProductToRepository() {
         final ProductRepository productRepository = mock(ProductRepository.class);
         final ProductServiceImpl productService = new ProductServiceImpl(productRepository);

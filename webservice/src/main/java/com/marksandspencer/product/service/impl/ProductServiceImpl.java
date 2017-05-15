@@ -34,7 +34,11 @@ public class ProductServiceImpl implements ProductService {
 
 	@Override
 	public Product getProductByProductId(final String productId) {
-		return productRepository.findByProductId(productId);
+		final Product product = productRepository.findByProductId(productId);
+		if (product == null) {
+			throw new NoProductFoundException("Product with id " + productId + " could not be found.");
+		}
+		return product;
 	}
 
 	@Override

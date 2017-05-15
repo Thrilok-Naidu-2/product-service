@@ -16,6 +16,7 @@ import com.marksandspencer.product.exception.NoProductFoundException;
 import com.marksandspencer.product.service.ProductService;
 import io.swagger.annotations.ApiImplicitParam;
 import io.swagger.annotations.ApiImplicitParams;
+import org.apache.commons.lang.StringUtils;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
@@ -68,7 +69,7 @@ public class ProductController {
      * @param productId is id of product.
      * @return {@link Product}
      */
-	@RequestMapping(value = "/v1/{productId}", method = RequestMethod.GET)
+	@RequestMapping(value = "/v1/id/{productId}", method = RequestMethod.GET)
 	public ResponseEntity<Product> getProductByProductId(@PathVariable final String productId) {
 		return new ResponseEntity<>(productService.getProductByProductId(productId), HttpStatus.OK);
 	}
@@ -100,8 +101,12 @@ public class ProductController {
 							+ "Default sort order is ascending. "
 							+ "Multiple sort criteria are supported.")
 			})
-	public ResponseEntity<ProductList> searchProducts(final Pageable pageable , @RequestParam(value = "productDescription", required = false) final String descriptionRegex, @RequestParam(value = "productCode", required = false) final String codeRegex) {
-		return new ResponseEntity(new ProductList((PageImpl<ProductListing>) productService.searchProducts(descriptionRegex, codeRegex, pageable)), HttpStatus.OK);
+	public ResponseEntity<ProductList> searchProducts(final Pageable pageable , @RequestParam(value = "productDescription", required = false) final String descriptionRegex, @RequestParam(value = "productId", required = false) final String idRegex) {
+		if (StringUtils.isEmpty(descriptionRegex) && StringUtils.isEmpty(idRegex)) {
+			return getAllProducts(pageable);
+		} else {
+			return new ResponseEntity(new ProductList((PageImpl<ProductListing>) productService.searchProducts(descriptionRegex, idRegex, pageable)), HttpStatus.OK);
+		}
 	}
 
 	@RequestMapping(value = "/v1/details", method = RequestMethod.POST , consumes = {"application/json", "application/xml"})
@@ -123,8 +128,8 @@ public class ProductController {
 	}
 
 	@ExceptionHandler(NoProductFoundException.class)
-	public ResponseEntity<MessageResponse> noServiceFoundExceptionHandler(final NoProductFoundException ex) {
-		return new ResponseEntity<>(new MessageResponse(ex.getMessage()), HttpStatus.BAD_REQUEST);
+	public ResponseEntity<MessageResponse> noProductFoundExceptionHandler(final NoProductFoundException ex) {
+		return new ResponseEntity<>(new MessageResponse(ex.getMessage()), HttpStatus.NOT_FOUND);
 	}
 
 	private ProcessingReport getJsonValidationReport(final Object productIds) throws IOException {

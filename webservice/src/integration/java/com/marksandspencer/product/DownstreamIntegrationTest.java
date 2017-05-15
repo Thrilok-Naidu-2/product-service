@@ -39,6 +39,8 @@ public class DownstreamIntegrationTest {
 
 	public static final String V1 = "v1/";
 
+	public static final String getProductPath = "id/";
+
 	@Autowired
 	private ProductRepository productRepository;
 
@@ -98,7 +100,7 @@ public class DownstreamIntegrationTest {
 
 	@Test
 	public void getsProductByName() {
-		given().config(relaxedValidationConfig).get(path + V1 + testService.getProductId())
+		given().config(relaxedValidationConfig).get(path + V1 + getProductPath + testService.getProductId())
 				.then()
 				.statusCode(200)
 				.body(matchesJsonSchemaInClasspath("contract/raml/get-products-productId-200.schema.json"));

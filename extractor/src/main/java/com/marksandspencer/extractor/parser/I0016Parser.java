@@ -38,6 +38,12 @@ public class I0016Parser {
                     product.setCreatedOn(article.getCreatedOn());
                     product.setLastChange(article.getLastChange());
                     product.setStatus(ProductConstants.statusCodeMap.get(article.getCreationStatus()));
+
+                    for (I0016Message.Uom uom : article.getUomList()) {
+                        if (uom.getEan() != null) {
+                            product.setBarcode(uom.getEan().getIntlArticleNo());
+                        }
+                    }
                     productList.add(product);
                 }
             }
