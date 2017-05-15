@@ -57,6 +57,8 @@ dependencies {
     compile "com.marksandspencer:blob-framework:0.1"
     compile "net.logstash.logback:logstash-logback-encoder:4.8"
     compile "ch.qos.logback:logback-access:1.2.1"
+    compile "com.microsoft.azure:azure-storage:5.0.0"
+
 
     compile "com.marksandspencer:mands-springboot-logging:1.0.0"
     compile "com.marksandspencer:mands-springboot-hystrix:1.0.0"
@@ -67,3 +69,8 @@ dependencies {
     testCompile "org.springframework.boot:spring-boot-starter-test"
 
 }
+
+
+check.dependsOn checkstyleMain, checkstyleTest, checkstyleAcceptanceTest, checkstyleIntegrationTest
+acceptanceTest.dependsOn checkstyleAcceptanceTest
+integrationTest.dependsOn checkstyleIntegrationTest
