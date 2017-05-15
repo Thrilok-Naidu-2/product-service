@@ -8,7 +8,6 @@ import com.marksandspencer.dataextract.repository.ProductRepository;
 import com.marksandspencer.dataextract.service.DataExtractService;
 import org.hamcrest.CoreMatchers;
 import org.junit.Assert;
-import org.junit.Before;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.springframework.beans.factory.annotation.Autowired;

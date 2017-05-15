@@ -13,7 +13,10 @@ import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.MvcResult;
 import org.springframework.test.web.servlet.request.MockMvcRequestBuilders;
 import org.springframework.test.web.servlet.setup.MockMvcBuilders;
-import static org.mockito.Mockito.*;
+
+import static org.mockito.Mockito.when;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.times;
 
 
 /**
@@ -35,48 +38,48 @@ public class DataExtractControllerTest {
     private CloudBlobService mockCloudBlobService;
 
     @Before
-    public void setup(){
+    public void setup() {
         MockitoAnnotations.initMocks(this);
-       this.mockMvc = MockMvcBuilders.standaloneSetup(mockDataExtractController).build();
+        this.mockMvc = MockMvcBuilders.standaloneSetup(mockDataExtractController).build();
     }
 
 
     @Test
     public void whenNoExtractIsRunning() throws Exception {
-        String result = Constant.DATA_EXTRACTION_HAS_STARTED_MESSAGE;
+        final String result = Constant.DATA_EXTRACTION_HAS_STARTED_MESSAGE;
         when(mockDataExtractService.isDataExtractionRunning()).thenReturn(false);
         when(mockDataExtractService.getLatestExtract()).thenReturn(true);
-        MvcResult mvcResult = mockMvc.perform(MockMvcRequestBuilders.get(LOCATION_PATH)).andReturn();
-        Assert.assertEquals(mvcResult.getResponse().getContentAsString(),result);
+        final MvcResult mvcResult = mockMvc.perform(MockMvcRequestBuilders.get(LOCATION_PATH)).andReturn();
+        Assert.assertEquals(mvcResult.getResponse().getContentAsString(), result);
     }
 
     @Test
     public void whenExtractIsRunning() throws Exception {
-        String result = Constant.DATA_EXTRACTION_NOT_COMPLETED_MESSAGE;
+        final String result = Constant.DATA_EXTRACTION_NOT_COMPLETED_MESSAGE;
         when(mockDataExtractService.isDataExtractionRunning()).thenReturn(true);
         when(mockDataExtractService.getLatestExtract()).thenReturn(true);
-        MvcResult mvcResult = mockMvc.perform(MockMvcRequestBuilders.get(LOCATION_PATH)).andReturn();
-        Assert.assertEquals(mvcResult.getResponse().getContentAsString(),result);
+        final MvcResult mvcResult = mockMvc.perform(MockMvcRequestBuilders.get(LOCATION_PATH)).andReturn();
+        Assert.assertEquals(mvcResult.getResponse().getContentAsString(), result);
     }
 
     @Test
     public void whenSharedAccessSignatureisCreated() throws Exception {
-        String sharedAccessSignature = "https://devdataextractblob.blob.core.windows.net/productextractcontainer/product.csv?sig=C4gtKgjw3qsQM4FdiJYq7nagKuAm%2BNBqEYNVDfhmJnc%3D&sv=2016-05-31&si=productExtractSasPolicy&sr=b";
+        final String sharedAccessSignature = "https://devdataextractblob.blob.core.windows.net/productextractcontainer/product.csv?sig=C4gtKgjw3qsQM4FdiJYq7nagKuAm%2BNBqEYNVDfhmJnc%3D&sv=2016-05-31&si=productExtractSasPolicy&sr=b";
         when(mockDataExtractService.isDataExtractionRunning()).thenReturn(false);
         when(mockDataExtractService.getLatestExtract()).thenReturn(false);
         when(mockCloudBlobService.getSharedAccessSignatureUriWithPolicy()).thenReturn(sharedAccessSignature);
 
-        MvcResult mvcResult = mockMvc.perform(MockMvcRequestBuilders.get(LOCATION_PATH)).andReturn();
+        final MvcResult mvcResult = mockMvc.perform(MockMvcRequestBuilders.get(LOCATION_PATH)).andReturn();
         System.out.println(mvcResult.getResponse().getContentAsString());
-        Assert.assertEquals(mvcResult.getResponse().getContentAsString(),sharedAccessSignature);
-        verify(mockCloudBlobService,times(1)).getSharedAccessSignatureUriWithPolicy();
+        Assert.assertEquals(mvcResult.getResponse().getContentAsString(), sharedAccessSignature);
+        verify(mockCloudBlobService, times(1)).getSharedAccessSignatureUriWithPolicy();
     }
 
     @Test
     public void whenDataIsExtracted() throws Exception {
         when(mockDataExtractService.isDataExtractionRunning()).thenReturn(false);
         when(mockDataExtractService.getLatestExtract()).thenReturn(true);
-        MvcResult mvcResult = mockMvc.perform(MockMvcRequestBuilders.get(LOCATION_PATH)).andReturn();
-        verify(mockDataExtractService,times(1)).extractData();
+        final MvcResult mvcResult = mockMvc.perform(MockMvcRequestBuilders.get(LOCATION_PATH)).andReturn();
+        verify(mockDataExtractService, times(1)).extractData();
     }
 }

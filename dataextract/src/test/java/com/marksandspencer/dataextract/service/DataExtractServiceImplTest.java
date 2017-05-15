@@ -1,6 +1,7 @@
 package com.marksandspencer.dataextract.service;
 
 import com.marksandspencer.blob.service.CloudBlobService;
+import com.marksandspencer.dataextract.configuration.Constant;
 import com.marksandspencer.dataextract.domain.DataExtractStatus;
 import com.marksandspencer.dataextract.domain.Product;
 import com.marksandspencer.dataextract.repository.DataExtractStatusRepository;
@@ -20,7 +21,10 @@ import java.util.ArrayList;
 import java.util.List;
 
 
-import static org.mockito.Mockito.*;
+import static org.mockito.Mockito.when;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.times;
+import static org.mockito.Mockito.anyString;
 
 
 /**
@@ -47,35 +51,35 @@ public class DataExtractServiceImplTest {
     private List<Product> productList = new ArrayList<>();
 
     @Before
-    public void setup(){
+    public void setup() {
         MockitoAnnotations.initMocks(this);
     }
 
 
     @Test
     public void extractData() throws IOException {
-        when(mockDataExtractRepository.findByExtractName("product")).thenReturn(mockDataExtractStatus);
+        when(mockDataExtractRepository.findByExtractName(Constant.EXTRACT_NAME)).thenReturn(mockDataExtractStatus);
         when(mockProductRepository.findAll()).thenReturn(productList);
         dataExtractService.extractData();
-        verify(mockDataExtractStatus,times(1)).setExtractStatus("started");
-        verify(mockDataExtractStatus,times(1)).setExtractStatus("completed");
-        verify(mockDataExtractRepository,times(2)).save(mockDataExtractStatus);
-        verify(mockCloudBlobService,times(1)).uploadDataExtract(anyString());
+        verify(mockDataExtractStatus, times(1)).setExtractStatus("started");
+        verify(mockDataExtractStatus, times(1)).setExtractStatus("completed");
+        verify(mockDataExtractRepository, times(2)).save(mockDataExtractStatus);
+        verify(mockCloudBlobService, times(1)).uploadDataExtract(anyString());
     }
 
     @Test
     public void isExtractLatest() {
-        DataExtractStatus dataExtractStatus = new DataExtractStatus("product",Instant.now().minus(9,ChronoUnit.HOURS),"completed");
+        final DataExtractStatus dataExtractStatus = new DataExtractStatus(Constant.EXTRACT_NAME, Instant.now().minus(9, ChronoUnit.HOURS), "completed");
         when(mockDataExtractRepository.findByExtractName("product")).thenReturn(dataExtractStatus);
-        boolean flag = dataExtractService.getLatestExtract();
-        Assert.assertTrue("Extract has expired",flag);
+        final boolean flag = dataExtractService.getLatestExtract();
+        Assert.assertTrue("Extract has expired", flag);
     }
 
     @Test
     public void isExtractExpired() {
-        DataExtractStatus dataExtractStatus = new DataExtractStatus("product",Instant.now().minus(7,ChronoUnit.HOURS),"completed");
+        final DataExtractStatus dataExtractStatus = new DataExtractStatus(Constant.EXTRACT_NAME, Instant.now().minus(7, ChronoUnit.HOURS), "completed");
         when(mockDataExtractRepository.findByExtractName("product")).thenReturn(dataExtractStatus);
-        boolean flag = dataExtractService.getLatestExtract();
+        final boolean flag = dataExtractService.getLatestExtract();
         Assert.assertFalse(flag);
     }
 }
