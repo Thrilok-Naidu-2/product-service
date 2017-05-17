@@ -3,14 +3,10 @@ package com.marksandspencer.dataextract.domain;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
-import com.thoughtworks.xstream.annotations.XStreamAlias;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.mapping.Document;
-
-import javax.xml.bind.annotation.XmlRootElement;
-import javax.xml.bind.annotation.XmlType;
 
 /**
  * This class holds the full details of the product objects.
@@ -31,22 +27,6 @@ import javax.xml.bind.annotation.XmlType;
         "lastChange",
         "strokeNumber"
 		})
-@XmlType(propOrder = {
-		"productId",
-		"productDescription",
-		"productCategory",
-        "weight",
-		"parentProductId",
-        "merchandiseCat",
-        "barcode",
-        "status",
-		"productType",
-        "createdTimestamp",
-        "createdOn",
-        "lastChange",
-        "strokeNumber"
-		})
-@XmlRootElement(name = "Article")
 // This is the annotation for MongoDB
 @Document(collection = "Product")
 public class Product {
@@ -56,56 +36,43 @@ public class Product {
 	 * the entire product object.
 	 */
 	@JsonProperty
-	@XStreamAlias("ArticleNo")
 	@Id
 	private String productId;
 
 	@JsonProperty
-	@XStreamAlias("ParentArticleNo")
 	private String parentProductId;
 
 	@JsonProperty
-	@XStreamAlias("ArticleType")
 	private String productType;
 
 	@JsonProperty
-	@XStreamAlias("MerchandiseCat")
 	private String merchandiseCat;
 
 	@JsonProperty
-	@XStreamAlias("ArticleCategory")
 	private String productCategory;
 
 	@JsonProperty
-	@XStreamAlias("CreatedTimestamp")
 	private String createdTimestamp;
 
 	@JsonProperty
-	@XStreamAlias("CreatedOn")
 	private String createdOn;
 
 	@JsonProperty
-	@XStreamAlias("LastChange")
 	private String lastChange;
 
 	@JsonProperty
-	@XStreamAlias("Weight")
 	private String weight;
 
 	@JsonProperty
-	@XStreamAlias("ArticleDescription")
 	private String productDescription;
 
     @JsonProperty
-    @XStreamAlias("barcode")
 	private String barcode;
 
     @JsonProperty
-    @XStreamAlias("status")
 	private String status;
 
     @JsonProperty
-    @XStreamAlias("strokeNumber")
     private String strokeNumber;
 
     public String getProductId() {
