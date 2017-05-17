@@ -57,7 +57,7 @@ public class KafkaIntegrationTest {
     @Value("${kafka.timeout}")
     private int kafkaTimeout;
 
-    private final String mockedArticleNo = ProductFactory.getProduct_001().getArticleNo();
+    private final String mockedProductId = ProductFactory.getProduct_001().getProductId();
 
     private final String productMessage = ProductFactory.getI0016Message_SingleArticle_001();
 
@@ -80,7 +80,7 @@ public class KafkaIntegrationTest {
         putMessageOnKafka(topic, productMessage);
         listener.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
         Thread.sleep(1000);
-        assertThat(findByArticleNo(mockedArticleNo)).isNotNull();
+        assertThat(findByProductId(mockedProductId)).isNotNull();
     }
 
     @Test
@@ -93,7 +93,7 @@ public class KafkaIntegrationTest {
         listener.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
         Thread.sleep(1000);
         final Product product001Changed = ProductFactory.getProduct_001_Changed();
-        final Product productFromDb = findByArticleNo(product001Changed.getArticleNo());
+        final Product productFromDb = findByProductId(product001Changed.getProductId());
         assertThat(productFromDb).isNotNull();
         assertThat(productFromDb.getCreatedOn()).isEqualTo(product001Changed.getCreatedOn());
     }
@@ -101,7 +101,7 @@ public class KafkaIntegrationTest {
     @After
     public void tearDown() {
         listener.resetLatch();
-        repository.delete(findByArticleNo(mockedArticleNo));
+        repository.delete(findByProductId(mockedProductId));
     }
 
     private void putMessageOnKafka(final String topic, final String message) throws Exception {
@@ -110,8 +110,8 @@ public class KafkaIntegrationTest {
 
     }
 
-    private Product findByArticleNo(final String articleNo) {
-        return repository.findByArticleNo(articleNo);
+    private Product findByProductId(final String productId) {
+        return repository.findByProductId(productId);
     }
 
 }
