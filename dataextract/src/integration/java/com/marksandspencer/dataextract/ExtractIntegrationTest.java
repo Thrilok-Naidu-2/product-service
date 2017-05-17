@@ -67,7 +67,7 @@ public class ExtractIntegrationTest {
         final String sasUri = given().when().get(path).then().extract().response().asString();
         final String decodedSasUri = URLDecoder.decode(sasUri, "UTF-8");
         final String blobContent = given().when().get(decodedSasUri).then().extract().asString();
-        Assert.assertTrue(blobContent.contains(productList.get(0).getArticleNo()));
+        Assert.assertTrue(blobContent.contains(productList.get(0).getProductId()));
     }
 
 
@@ -76,9 +76,9 @@ public class ExtractIntegrationTest {
         final String path = baseUrl + port + extractServiceUri;
 
         final Product product = new Product();
-        product.setArticleNo("Test001");
-        product.setArticleDescription("TestDescription");
-        product.setArticleCategory("TestCategory");
+        product.setProductId("Test001");
+        product.setProductDescription("TestDescription");
+        product.setProductCategory("TestCategory");
         product.setCreatedTimestamp("2014-01-22T14:56:59.301Z");
         product.setCreatedOn("2014-01-22T14:56:59.301Z");
         product.setLastChange("2014-01-22T14:56:59.301Z");
@@ -94,8 +94,8 @@ public class ExtractIntegrationTest {
         final String sasUri = given().when().get(path).then().extract().response().asString();
         final String decodedSasUri = URLDecoder.decode(sasUri, "UTF-8");
         final String blobContent = given().when().get(decodedSasUri).then().extract().asString();
-        Assert.assertTrue(blobContent.contains(product.getArticleNo()));
-        productRepository.delete(product.getArticleNo());
+        Assert.assertTrue(blobContent.contains(product.getProductId()));
+        productRepository.delete(product.getProductId());
     }
 
 }
