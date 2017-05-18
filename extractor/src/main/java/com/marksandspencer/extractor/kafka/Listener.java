@@ -14,9 +14,6 @@ import org.springframework.kafka.annotation.KafkaListener;
 import java.util.List;
 import java.util.concurrent.CountDownLatch;
 
-/**
- * Created by b8966378 on 16/03/2017.
- */
 public class Listener {
     @Autowired
     private ProductRepository repository;
@@ -42,7 +39,7 @@ public class Listener {
         final I0016Message i0016Message = (I0016Message) FileUtils.convertXmlStringToObject((String) record.value(), I0016Message.class);
         final List<Product> productList = i0016Parser.parse(i0016Message);
         for (Product product : productList) {
-            final Product existingProduct = repository.findByArticleNo(product.getArticleNo());
+            final Product existingProduct = repository.findByProductId(product.getProductId());
             if (existingProduct != null) {
                 productUpdateHandler.processMessage(product, existingProduct);
             } else {

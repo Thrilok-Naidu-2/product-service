@@ -8,10 +8,6 @@ import org.springframework.stereotype.Component;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * Created by c2072347 on 08/05/2017.
- */
-
 @Component
 public class I0016Parser {
 
@@ -26,14 +22,14 @@ public class I0016Parser {
             for ( I0016Message.Article article : articleHeader.getArticle()) {
                 if (! article.getArticleCategory().equals("01")) {
                     final Product product = new Product();
-                    product.setArticleType(articleHeader.getArticleType());
-                    product.setArticleNo(article.getArticleNo());
-                    product.setArticleCategory(ProductConstants.articleCategoryMap.get(article.getArticleCategory()));
-                    product.setArticleDescription(article.getArticleDescription() != null ? article.getArticleDescription().getArticleDesc() : null);
+                    product.setProductType(articleHeader.getArticleType());
+                    product.setProductId(article.getArticleNo());
+                    product.setProductCategory(ProductConstants.productCategoryMap.get(article.getArticleCategory()));
+                    product.setProductDescription(article.getArticleDescription() != null ? article.getArticleDescription().getArticleDesc() : null);
                     product.setWeight(article.getNetWeight());
-                    product.setParentArticleNo(articleHeader.getParentArticleNo());
+                    product.setParentProductId(articleHeader.getParentArticleNo());
                     product.setMerchandiseCat(articleHeader.getMerchandiseCat());
-                    product.setArticleType(ProductConstants.articleTypeMap.get(articleHeader.getArticleType()));
+                    product.setProductType(ProductConstants.productTypeMap.get(articleHeader.getArticleType()));
                     product.setCreatedTimestamp(i0016Message.getHeader() != null ? i0016Message.getHeader().getCreatedAt() : null);
                     product.setCreatedOn(article.getCreatedOn());
                     product.setLastChange(article.getLastChange());

@@ -22,10 +22,6 @@ import org.springframework.stereotype.Component;
 import java.util.HashMap;
 import java.util.Map;
 
-/**
- * Created by c2072347 on 18/04/2017.
- */
-
 @Component
 public class ProductUpdateHandler {
 
@@ -71,7 +67,7 @@ public class ProductUpdateHandler {
 
         final EventMetaData eventMetaData = new EventMetaData();
         eventMetaData.setEventMessage(UPDATE_EVENT_MESSAGE);
-        eventMetaData.setProductId(product.getArticleNo());
+        eventMetaData.setProductId(product.getProductId());
         final Map changedAttributes = new HashMap();
 
         final Diff diff = findDelta(product, existingProduct);
@@ -119,7 +115,7 @@ public class ProductUpdateHandler {
     }
 
     private String generateUri(final Product product) {
-        final String apiKey = baseUrl + pathToResource + version + product.getArticleNo();
+        final String apiKey = baseUrl + pathToResource + version + product.getProductId();
         return apiKey;
     }
 

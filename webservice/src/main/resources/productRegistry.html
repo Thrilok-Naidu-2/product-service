@@ -111,9 +111,9 @@
             <div class="rTableRow1">
                 <form th:action="@{/save}" th:object="${product}" method="post">
                     <div align="center" class="rTableCell1">
-                        Article No: <input type="text" th:field="*{productId}" th:maxlength="25"/>
-                        Article Description: <input pattern=".{3,50}" type="text" th:field="*{productDescription}"/>
-                        Article Type: <input pattern=".{3,150}"  type="text" th:field="*{productType}"/>
+                        Product No: <input type="text" th:field="*{productId}" th:maxlength="25"/>
+                        Product Description: <input pattern=".{3,50}" type="text" th:field="*{productDescription}"/>
+                        Product Type: <input pattern=".{3,150}"  type="text" th:field="*{productType}"/>
                         <button class="btn btn-large btn-success">Add Product</button>
                     </div>
                 </form>

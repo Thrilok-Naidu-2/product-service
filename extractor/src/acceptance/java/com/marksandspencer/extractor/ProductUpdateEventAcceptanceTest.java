@@ -55,7 +55,7 @@ public class ProductUpdateEventAcceptanceTest {
 
     private final Product product = ProductFactory.getProduct_001();
 
-    private final String mockedProductId = product.getArticleNo();
+    private final String mockedProductId = product.getProductId();
 
     private final String productMessage = ProductFactory.getI0016Message_SingleArticle_001();
 
@@ -72,7 +72,7 @@ public class ProductUpdateEventAcceptanceTest {
     @Ignore //TODO: This test is brittle, with eventual failures. Needs to be fixed/refactored
     public void processKafkaMessageForExistingProductShouldEmitEvents() throws Exception {
         final String messageForProdUpdate = ProductFactory.getI0016Message_SingleArticle_001_Changed();
-        when(productRepository.findByArticleNo(mockedProductId)).thenReturn(product);
+        when(productRepository.findByProductId(mockedProductId)).thenReturn(product);
 
         putMessageOnKafka(topic, messageForProdUpdate);
         listener.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
@@ -83,7 +83,7 @@ public class ProductUpdateEventAcceptanceTest {
     @Test
     @Ignore //TODO: This test is brittle, with eventual failures. Needs to be fixed/refactored
     public void processKafkaMessageForNewProductShouldNotEmitEvents() throws Exception {
-        when(productRepository.findByArticleNo(product.getArticleNo())).thenReturn(null);
+        when(productRepository.findByProductId(product.getProductId())).thenReturn(null);
         putMessageOnKafka(topic, productMessage);
         listener.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
         Thread.sleep(500);
