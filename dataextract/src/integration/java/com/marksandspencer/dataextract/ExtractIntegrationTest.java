@@ -7,7 +7,9 @@ import com.marksandspencer.dataextract.repository.DataExtractStatusRepository;
 import com.marksandspencer.dataextract.repository.ProductRepository;
 import com.marksandspencer.dataextract.service.DataExtractService;
 import org.hamcrest.CoreMatchers;
+import org.junit.After;
 import org.junit.Assert;
+import org.junit.Before;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -25,9 +27,6 @@ import java.util.List;
 import static io.restassured.RestAssured.given;
 import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
 
-/**
- * Created by b8569616_Sachin_Shetty on 04/05/2017.
- */
 @RunWith(SpringRunner.class)
 @SpringBootTest(webEnvironment = RANDOM_PORT)
 @TestPropertySource(properties = {"security.basic.enabled = false"})
@@ -49,14 +48,30 @@ public class ExtractIntegrationTest {
     @Autowired
     private ProductRepository productRepository;
 
+    final Product product = new Product();
+
+    @Before
+    public void setup() {
+        product.setArticleNo("Test001");
+        product.setArticleDescription("TestDescription");
+        product.setArticleCategory("TestCategory");
+        product.setCreatedTimestamp("2014-01-22T14:56:59.301Z");
+        product.setCreatedOn("2014-01-22T14:56:59.301Z");
+        product.setLastChange("2014-01-22T14:56:59.301Z");
+
+        productRepository.save(product);
+
+    }
+
 
     @Test
     public void extractionStarted() throws InterruptedException {
-
         final String path = baseUrl + port + extractServiceUri;
         final DataExtractStatus dataExtractStatus  = dataExtractStatusRepository.findByExtractName("product");
-        dataExtractStatus.setExtractTime(Instant.now().minus(9, ChronoUnit.HOURS));
-        dataExtractStatusRepository.save(dataExtractStatus);
+        if (dataExtractStatus != null) {
+            dataExtractStatus.setExtractTime(Instant.now().minus(9, ChronoUnit.HOURS));
+            dataExtractStatusRepository.save(dataExtractStatus);
+        }
         given().when().get(path).then().body(CoreMatchers.containsString(Constant.DATA_EXTRACTION_HAS_STARTED_MESSAGE)).statusCode(201);
     }
 
@@ -74,16 +89,6 @@ public class ExtractIntegrationTest {
     @Test
     public void checkDownloadExtractContent() throws UnsupportedEncodingException, InterruptedException {
         final String path = baseUrl + port + extractServiceUri;
-
-        final Product product = new Product();
-        product.setArticleNo("Test001");
-        product.setArticleDescription("TestDescription");
-        product.setArticleCategory("TestCategory");
-        product.setCreatedTimestamp("2014-01-22T14:56:59.301Z");
-        product.setCreatedOn("2014-01-22T14:56:59.301Z");
-        product.setLastChange("2014-01-22T14:56:59.301Z");
-
-        productRepository.save(product);
         final DataExtractStatus dataExtractStatus  = dataExtractStatusRepository.findByExtractName("product");
         dataExtractStatus.setExtractTime(Instant.now().minus(9, ChronoUnit.HOURS));
         dataExtractStatusRepository.save(dataExtractStatus);
@@ -95,7 +100,12 @@ public class ExtractIntegrationTest {
         final String decodedSasUri = URLDecoder.decode(sasUri, "UTF-8");
         final String blobContent = given().when().get(decodedSasUri).then().extract().asString();
         Assert.assertTrue(blobContent.contains(product.getArticleNo()));
+    }
+
+    @After
+    public void teardown() {
         productRepository.delete(product.getArticleNo());
+
     }
 
 }
