@@ -95,9 +95,10 @@ public class StackTest {
 	private void simpleSend(final String editedMessage) {
 		System.out.println("Sending message");
 		jmsTemplate.send(new MessageCreator() {
-			public Message createMessage(Session session) throws JMSException {
+			public Message createMessage(final Session session) throws JMSException {
 				return session.createTextMessage(editedMessage);
-			}});
+			}
+		});
 	}
 
 	private String getModifiedXmlFile() {
