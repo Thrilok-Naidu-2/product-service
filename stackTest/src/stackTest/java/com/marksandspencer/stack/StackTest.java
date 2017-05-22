@@ -13,12 +13,15 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.jms.core.JmsTemplate;
+import org.springframework.jms.core.MessageCreator;
 import org.springframework.test.context.junit4.SpringRunner;
 import org.w3c.dom.Document;
 import org.w3c.dom.NodeList;
 import org.xml.sax.SAXException;
 
 import javax.jms.JMSException;
+import javax.jms.Message;
+import javax.jms.Session;
 import javax.xml.parsers.DocumentBuilder;
 import javax.xml.parsers.DocumentBuilderFactory;
 import javax.xml.parsers.ParserConfigurationException;
@@ -90,7 +93,11 @@ public class StackTest {
 	}
 
 	private void simpleSend(final String editedMessage) {
-		jmsTemplate.send(session -> session.createTextMessage(editedMessage));
+		System.out.println("Sending message");
+		jmsTemplate.send(new MessageCreator() {
+			public Message createMessage(Session session) throws JMSException {
+				return session.createTextMessage(editedMessage);
+			}});
 	}
 
 	private String getModifiedXmlFile() {
@@ -115,7 +122,9 @@ public class StackTest {
 
 	private void timeWait() {
 		try {
-			Thread.sleep(750);
+			System.out.println("Sleeping");
+			Thread.sleep(800);
+			System.out.println("Awake");
 		} catch (InterruptedException e) {
 			e.printStackTrace();
 			TestCase.fail();

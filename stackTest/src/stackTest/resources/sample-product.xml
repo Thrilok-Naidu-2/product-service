@@ -38,7 +38,7 @@
             <ParentArticleNo>000000000021200085</ParentArticleNo>
             <ArticleType>Z002</ArticleType>
             <MerchandiseCat>A51020102</MerchandiseCat>
-            <ArticleCategory>01</ArticleCategory>
+            <ArticleCategory>02</ArticleCategory>
             <CharProf>ZSDIML</CharProf>
             <BasicViewInd>X</BasicViewInd>
             <ListingViewInd>X</ListingViewInd>
@@ -49,7 +49,7 @@
             <Article>
                 <Function>005</Function>
                 <ArticleNo>000000065544332211</ArticleNo>
-                <ArticleCategory>01</ArticleCategory>
+                <ArticleCategory>02</ArticleCategory>
                 <CreatedOn>20110217</CreatedOn>
                 <CreatedBy>P1190726</CreatedBy>
                 <LastChange>20170314</LastChange>

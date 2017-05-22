@@ -569,8 +569,8 @@ jobs:
             args:
               - git-repo-prepared/infra/helm/helm_deploy.sh
               - -i version/number
-              - -r location-service-extractor
-              - -c location-service-extractor
+              - -r product-service-extractor
+              - -c product-service-extractor
               - -v values_dev.yaml
               - -e dev
         timeout: 5m
