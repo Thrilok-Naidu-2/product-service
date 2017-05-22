@@ -29,45 +29,41 @@ traits: !include common-traits.yaml
   description: listing of products
   type: general-types
   get:
+    displayName: GET_products_listing
     description: This will return a collection list of all the products and the hypermedia
+    queryParameters:
+      page:
+        displayName: Page number
+        description: Page to be retrieved
+        type: number
+        required: false
+        example: 0
+      size:
+        displayName: Page size
+        description: Page size of page to be retrieved
+        type: number
+        required: false
+        example: 7
     securedBy: basic
     is: [with-common-error-responses-json,with-common-error-responses-xml]
     responses:
       200:
         body:
           application/json:
-            schema: !include get-products-schema.json
+            schema: !include get-products-200.schema.json
             example: !include get-products-200.example.json
-          application/xml:
-            schema: !include get-products-schema.xsd
-            example: !include get-products-200.example.xml
-
-/{productId}:
+/id/{productId}:
   description: Interact with a specific product
   type: general-types
   displayName: product details
-  uriParameters: 
-    productId: 
+  uriParameters:
+    productId:
       displayName: productId
       description: unique ID of the product
       example: "1234"
       required: true
-/details?barcode=xxx&status=xx:
-    description: Get product based on barcode and status
-      type: general-types
-      uriParameters: barcode which is a product identifier and status
-        is: [with-common-error-responses-json,with-common-error-responses-xml]
-        responses:
-          200:
-            body:
-              application/json:
-                schema: !include get-products-productId.schema.json
-                example: !include get-products-productId-200.example.json
-              application/xml:
-                schema: !include get-products-productId.schema.xsd
-                example: !include get-products-productId-200.example.xml
   get:
-    displayName: Get product
+    displayName: GET_product_details_id
     description: This will return an object of the product details and the hypermedia
     securedBy: basic
     is: [with-common-error-responses-json,with-common-error-responses-xml]
@@ -75,90 +71,99 @@ traits: !include common-traits.yaml
       200:
         body:
           application/json:
-            schema: !include get-products-productId.schema.json
+            schema: !include get-products-productId-200.schema.json
             example: !include get-products-productId-200.example.json
           application/xml:
-            schema: !include get-products-productId.schema.xsd
+            schema: !include get-products-productId-200.schema.xsd
             example: !include get-products-productId-200.example.xml
-  put:
-    description: This will create a new product entry
+/details:
+  description: Get product based on barcode and status
+  type: general-types
+  get:
+    displayName: GET_product_barcode_status
+    description: Get a product from searching barcode or status
     securedBy: basic
+    queryParameters:
+      barcode:
+        displayName: barcode parameter
+        description: Also known as UPC, EAN
+        type: string
+        required: false
+        example: "865724"
+      status:
+        displayName: SAP status
+        description: Status of product set in SAP
+        type: string
+        required: false
+        example: "Active"
     is: [with-common-error-responses-json,with-common-error-responses-xml]
-    body:
-      application/json:
-        schema: !include put-products-productId.schema.json
-        example: !include put-products-productId-200.example.json
-      application/xml:
-        schema: !include put-products-productId.schema.xsd
-        example: !include put-products-productId-200.example.xml
     responses:
-      201:
-        description: Successful creation of product
-        body: 
+      200:
+        body:
           application/json:
-            schema: common-error-response-json
-            example: |
-              { "message":"Successfully added product"}
+            schema: !include get-products-productId-200.schema.json
+            example: !include get-products-productId-200.example.json
           application/xml:
-            schema: common-error-response-xml
-            example: |
-              <message>Successfully added product</message>
+            schema: !include get-products-productId-200.schema.xsd
+            example: !include get-products-productId-200.example.xml
   post:
-    description: This will updateproduct an existing product entry
+    displayName: POST_product_details_list
+    description: Post a list of product Ids and get a list of products back
     securedBy: basic
-    is: [with-common-error-responses-json,with-common-error-responses-xml]
     body:
       application/json:
-        schema: !include post-products-productId.schema.json
-        example: !include post-products-productId-200.example.json
+        schema: !include details-products-productIds.schema.json
+        example: !include details-products-productIds.example.json
       application/xml:
-        schema: !include post-products-productId.schema.xsd
-        example: !include post-products-productId-200.example.xml
+        schema: !include details-products-productIds.schema.xsd
+        example: !include details-products-productIds.example.xml
+    is: [with-common-error-responses-json, with-common-error-responses-xml]
     responses:
       200:
-        description: Successful edit of product
-        body: 
+        body:
           application/json:
-            schema: common-error-response-json
-            example: |
-              { "message":"Successfully edited product"}
+            schema: !include get-products-productIds.schema.json
+            example: !include get-products-productIds.example.json
           application/xml:
-            schema: common-error-response-xml
-            example: |
-              <message>Successfully edited product</message>
-  delete:
-    description: This will delete the given product
-    securedBy: basic
-    is: [with-common-error-responses-json,with-common-error-responses-xml]
-    responses:
-      200:
-        description: Successful deletion of product
-        body: 
-          application/json:
-            schema: common-error-response-json
-            example: |
-              { "message":"Successfully deleted product"}
-          application/xml:
-            schema: common-error-response-xml
-            example: |
-              <message>Successfully deleted product</message>
+            schema: !include get-products-productIds.schema.xsd
+            example: !include get-products-productIds.example.xml
 
 /search:
   description: listing of products matching regex from query parameters
   type: general-types
   get:
-    description: This will return a collection list of all the products and the hypermedia
+    displayName: GET_products_search_regex
+    description: This will return a collection list of all the products that contain a match from the regex
     queryParameters:
-        productDescription?: string
-        productCode?: string
+        productDescription:
+          displayName: Product name
+          description: Partial/Full name of product set in SAP
+          type: string
+          required: false
+          example: "cake"
+        productId:
+          displayName: Product Id
+          description: Unique Product Id
+          type: string
+          required: false
+          example: "234"
+        page:
+          displayName: Page number
+          description: Page to be retrieved
+          type: number
+          required: false
+          example: 0
+        size:
+          displayName: Page size
+          description: Page size of page to be retrieved
+          type: number
+          required: false
+          example: 7
     securedBy: basic
     is: [with-common-error-responses-json,with-common-error-responses-xml]
     responses:
       200:
         body:
           application/json:
-            schema: !include get-products-schema.json
+            schema: !include get-products-200.schema.json
             example: !include get-products-200.example.json
-          application/xml:
-            schema: !include get-products-schema.xsd
-            example: !include get-products-200.example.xml

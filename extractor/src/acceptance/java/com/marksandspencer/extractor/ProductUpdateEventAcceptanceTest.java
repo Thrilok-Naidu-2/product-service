@@ -1,9 +1,9 @@
 package com.marksandspencer.extractor;
 
 import com.marksandspencer.extractor.domain.persistence.Product;
+import com.marksandspencer.extractor.factory.ProductFactory;
 import com.marksandspencer.extractor.kafka.Listener;
 import com.marksandspencer.extractor.repository.ProductRepository;
-import com.marksandspencer.helper.FileUtils;
 import com.marksandspencer.location.service.EventHubService;
 import org.junit.BeforeClass;
 import org.junit.ClassRule;
@@ -29,16 +29,12 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
 
-/**
- * Created by c2072347 on 20/04/2017.
- */
 @RunWith(SpringRunner.class)
 @SpringBootTest(webEnvironment = RANDOM_PORT)
 public class ProductUpdateEventAcceptanceTest {
 
     @Autowired
     private Listener listener;
-
 
     @MockBean(name = "eventHubService")
     EventHubService eventHubService;
@@ -57,17 +53,12 @@ public class ProductUpdateEventAcceptanceTest {
     @Value("${kafka.timeout}")
     private int kafkaTimeout;
 
-    private final String productFileName = "sample-product.xml";
+    private final Product product = ProductFactory.getProduct_001();
 
-    private final String updatedProductFileName = "sample-product-updated.xml";
+    private final String mockedProductId = product.getProductId();
 
-    private final Product product = (Product) FileUtils.convertXmlFileToObject(productFileName, Product.class);
+    private final String productMessage = ProductFactory.getI0016Message_SingleArticle_001();
 
-    private final String mockedProductId = product.getArticleNo();
-
-    private final String productMessage = FileUtils.readFile(productFileName);
-
-    private boolean slept = false;
 
     @BeforeClass
     public static void setUpBeforeClass() throws Exception {
@@ -77,42 +68,32 @@ public class ProductUpdateEventAcceptanceTest {
         template = new KafkaTemplate<>(pf);
     }
 
-    //TODO - To be fixed soon
-    @Ignore
     @Test
+    @Ignore //TODO: This test is brittle, with eventual failures. Needs to be fixed/refactored
     public void processKafkaMessageForExistingProductShouldEmitEvents() throws Exception {
-        final String messageForProdUpdate = FileUtils.readFile(updatedProductFileName);
-        when(productRepository.findByArticleNo(mockedProductId)).thenReturn(product);
+        final String messageForProdUpdate = ProductFactory.getI0016Message_SingleArticle_001_Changed();
+        when(productRepository.findByProductId(mockedProductId)).thenReturn(product);
 
         putMessageOnKafka(topic, messageForProdUpdate);
         listener.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
-        Thread.sleep(300);
+        Thread.sleep(500);
         verify(eventHubService).sendEvent(anyString());
     }
 
-    //TODO - TO be fixed soon
-    @Ignore
     @Test
+    @Ignore //TODO: This test is brittle, with eventual failures. Needs to be fixed/refactored
     public void processKafkaMessageForNewProductShouldNotEmitEvents() throws Exception {
-
-        when(productRepository.findByArticleNo(product.getArticleNo())).thenReturn(product);
+        when(productRepository.findByProductId(product.getProductId())).thenReturn(null);
         putMessageOnKafka(topic, productMessage);
         listener.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
-        Thread.sleep(200);
+        Thread.sleep(500);
         verify(eventHubService, never()).sendEvent(anyString());
     }
 
-
-
-
     private void putMessageOnKafka(final String topic, final String message) throws Exception {
-        if (!slept) {
-            Thread.sleep(2000);
-            slept = true;
-        }
+        Thread.sleep(2000);
         template.send(topic, message);
     }
-
 
 }
 

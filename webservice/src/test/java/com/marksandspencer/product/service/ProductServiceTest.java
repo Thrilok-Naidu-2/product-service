@@ -32,11 +32,11 @@ import static org.mockito.Mockito.when;
 
 public class ProductServiceTest {
 	
-    private static final String articleNo = "1234";
+    private static final String productId = "1234";
 
-    private static final String articleType = "General";
+    private static final String productType = "General";
 
-    private static final String articleDescription = "Trousers";
+    private static final String productDescription = "Trousers";
 
     private static final String active = "Active";
 
@@ -45,9 +45,9 @@ public class ProductServiceTest {
 
     private static final Pageable pageable = null;
 
-	private final String articleNo2 = "5678";
+	private final String productNo2 = "5678";
 
-	private final List<String> articleNos =  Arrays.asList(articleNo, articleNo2);
+	private final List<String> productNos =  Arrays.asList(productId, productNo2);
 
 
 	@Ignore
@@ -60,25 +60,40 @@ public class ProductServiceTest {
 		final PageImpl<ProductListing> listing = (PageImpl<ProductListing>) productService.getProductsListings(pageable);
 
 		assertThat(listing.getSize(), is(1));
-		assertThat(listing.getContent().get(0).getArticleNo(), is(articleNo));
-		assertThat(listing.getContent().get(0).getArticleType(), is(articleType));
-		assertThat(listing.getContent().get(0).getArticleDescription(), is("Trousers"));
+		assertThat(listing.getContent().get(0).getProductId(), is(productId));
+		assertThat(listing.getContent().get(0).getProductType(), is(productType));
+		assertThat(listing.getContent().get(0).getProductDescription(), is(productDescription));
 	}
 
 	@Test
-	public void shouldGetProductByArticleNo() {
+	public void shouldGetProductByProductId() {
 		final ProductRepository productRepository = mock(ProductRepository.class);
 		final ProductServiceImpl productService = new ProductServiceImpl(productRepository);
-		when(productRepository.findByArticleNo(articleNo)).thenReturn(ProductFactory.getProduct());
+		when(productRepository.findByProductId(productId)).thenReturn(ProductFactory.getProduct());
 
-		final Product product = productService.getProductByArticleNo(articleNo);
+		final Product product = productService.getProductByProductId(productId);
 
 		assertNotNull(product);
-        assertThat(product.getArticleNo(), is(articleNo));
-        assertThat(product.getArticleType(), is(articleType));
-        assertThat(product.getArticleDescription(), is(articleDescription));
-        assertThat(product.getArticleCategory(), is("Casual Wear"));
+        assertThat(product.getProductId(), is(productId));
+        assertThat(product.getProductType(), is(productType));
+        assertThat(product.getProductDescription(), is(productDescription));
+        assertThat(product.getProductCategory(), is("Casual Wear"));
     }
+
+	@Test
+	public void shouldThrowNoProductFoundException() {
+		final ProductRepository productRepository = mock(ProductRepository.class);
+		final ProductServiceImpl productService = new ProductServiceImpl(productRepository);
+		final String id = ProductFactory.getProduct().getProductId();
+		when(productRepository.findByProductId(id)).thenReturn(null);
+
+		try {
+			productService.getProductByProductId(id);
+			fail("Expected an exception to be thrown as the product does not exist" );
+		} catch (NoProductFoundException e) {
+			assertTrue(e.getMessage().equalsIgnoreCase("Product with id " + id + " could not be found."));
+		}
+	}
 
 	@Test
 	public void shouldAddProductToRepository() {
@@ -89,10 +104,10 @@ public class ProductServiceTest {
         final Product product = productService.addProduct(ProductFactory.getProduct());
 
         assertNotNull(product);
-        assertThat(product.getArticleNo(), is(articleNo));
-        assertThat(product.getArticleType(), is(articleType));
-        assertThat(product.getArticleDescription(), is(articleDescription));
-        assertThat(product.getArticleCategory(), is("Casual Wear"));
+        assertThat(product.getProductId(), is(productId));
+        assertThat(product.getProductType(), is(productType));
+        assertThat(product.getProductDescription(), is(productDescription));
+        assertThat(product.getProductCategory(), is("Casual Wear"));
 	}
 
 	@Test
@@ -100,9 +115,9 @@ public class ProductServiceTest {
         final ProductRepository productRepository = mock(ProductRepository.class);
         final ProductServiceImpl productService = new ProductServiceImpl(productRepository);
         final Product product = ProductFactory.getProduct();
-        when(productRepository.findByArticleNo(articleNo)).thenReturn(product);
+        when(productRepository.findByProductId(productId)).thenReturn(product);
 
-        productService.updateProduct(ProductFactory.getProduct());
+        productService.updateProduct(product);
 		verify(productRepository, times(1)).save(product);
     }
 
@@ -110,20 +125,20 @@ public class ProductServiceTest {
 	public void shouldDeleteProductByProductId() {
         final ProductRepository productRepository = mock(ProductRepository.class);
         final ProductServiceImpl productService = new ProductServiceImpl(productRepository);
-        when(productRepository.findByArticleNo(articleNo)).thenReturn(ProductFactory.getProduct());
+        when(productRepository.findByProductId(productId)).thenReturn(ProductFactory.getProduct());
 
-        productService.deleteByArticleNo(articleNo);
+        productService.deleteByProductId(productId);
 
-        verify(productRepository, atLeastOnce()).delete(articleNo);
+        verify(productRepository, atLeastOnce()).delete(productId);
 	}
 
 	@Test
 	public void shouldCheckIfProductExistsByProductId_IsTrue() {
 	    final ProductRepository productRepository = mock(ProductRepository.class);
         final ProductServiceImpl productService = new ProductServiceImpl(productRepository);
-        when(productRepository.findByArticleNo(articleNo)).thenReturn(ProductFactory.getProduct());
+        when(productRepository.findByProductId(productId)).thenReturn(ProductFactory.getProduct());
 
-        final boolean exists = productService.existsByArticleNo(articleNo);
+        final boolean exists = productService.existsByProductId(productId);
 
         assertThat(exists, is(true));
     }
@@ -132,9 +147,9 @@ public class ProductServiceTest {
     public void shouldCheckIfProductExistsByProductId_IsFalse() {
         final ProductRepository productRepository = mock(ProductRepository.class);
         final ProductServiceImpl productService = new ProductServiceImpl(productRepository);
-        when(productRepository.findByArticleNo(articleNo)).thenReturn(null);
+        when(productRepository.findByProductId(productId)).thenReturn(null);
 
-        final boolean exists = productService.existsByArticleNo(articleNo);
+        final boolean exists = productService.existsByProductId(productId);
 
         assertThat(exists, is(false));
     }
@@ -156,8 +171,8 @@ public class ProductServiceTest {
 		final ProductRepository productRepository = mock(ProductRepository.class);
 		final ProductServiceImpl productService = new ProductServiceImpl(productRepository);
 		final Product product = new Product();
-		product.setArticleNo(articleNo);
-		when(productRepository.findByArticleNo(articleNo)).thenReturn(product);
+		product.setProductId(productId);
+		when(productRepository.findByProductId(productId)).thenReturn(product);
 		try {
 			productService.addProduct(product);
 			fail("Expected an exception to be thrown as the service already exists" );
@@ -172,8 +187,8 @@ public class ProductServiceTest {
 		final ProductRepository productRepository = mock(ProductRepository.class);
 		final ProductServiceImpl productService = new ProductServiceImpl(productRepository);
 		final Product product = new Product();
-		product.setArticleNo(articleNo);
-		when(productRepository.findByArticleNo(articleNo)).thenReturn(null);
+		product.setProductId(productId);
+		when(productRepository.findByProductId(productId)).thenReturn(null);
 		try {
 			productService.updateProduct(product);
 			fail("Expected an exception to be thrown as unable to find the service" );
@@ -189,17 +204,15 @@ public class ProductServiceTest {
 		final String description = "myProduct";
 		final String code = "123";
 		final PageRequest pageRequest = new PageRequest(0, 2);
-		when(productRepository.findByArticleDescriptionMatchesRegexAndArticleNoMatchesRegex(pageRequest, description, code)).thenReturn(ProductFactory.getPageProductsList());
+		when(productRepository.findByProductDescriptionMatchesRegexAndProductIdMatchesRegex(pageRequest, description, code)).thenReturn(ProductFactory.getPageProductsList());
 
 		final PageImpl<ProductListing> listing = productService.searchProducts(description, code, pageRequest);
 
-		verify(productRepository, times(1)).findByArticleDescriptionMatchesRegexAndArticleNoMatchesRegex(pageRequest, description, code);
+		verify(productRepository, times(1)).findByProductDescriptionMatchesRegexAndProductIdMatchesRegex(pageRequest, description, code);
 		assertThat(listing.getContent().size(), is(2));
-		assertThat(listing.getContent().get(0).getArticleNo(), is(articleNo));
-		assertThat(listing.getContent().get(0).getArticleType(), is(articleType));
-		assertThat(listing.getContent().get(0).getArticleDescription(), is(articleDescription));
-
-
+		assertThat(listing.getContent().get(0).getProductId(), is(productId));
+		assertThat(listing.getContent().get(0).getProductType(), is(productType));
+		assertThat(listing.getContent().get(0).getProductDescription(), is(productDescription));
 
 	}
 
@@ -210,16 +223,15 @@ public class ProductServiceTest {
 		final String description = "myProduct";
 		final String code = "";
 		final PageRequest pageRequest = new PageRequest(0, 2);
-		when(productRepository.findByArticleDescriptionMatchesRegex(pageRequest, description)).thenReturn(ProductFactory.getPageProductsList());
-
+		when(productRepository.findByProductDescriptionMatchesRegex(pageRequest, description)).thenReturn(ProductFactory.getPageProductsList());
 
 		final PageImpl<ProductListing> listing = productService.searchProducts(description, code, pageRequest);
 
-		verify(productRepository, times(1)).findByArticleDescriptionMatchesRegex(pageRequest, description);
+		verify(productRepository, times(1)).findByProductDescriptionMatchesRegex(pageRequest, description);
 		assertThat(listing.getContent().size(), is(2));
-		assertThat(listing.getContent().get(0).getArticleNo(), is(articleNo));
-		assertThat(listing.getContent().get(0).getArticleType(), is(articleType));
-		assertThat(listing.getContent().get(0).getArticleDescription(), is("Trousers"));
+		assertThat(listing.getContent().get(0).getProductId(), is(productId));
+		assertThat(listing.getContent().get(0).getProductType(), is(productType));
+		assertThat(listing.getContent().get(0).getProductDescription(), is(productDescription));
 
 	}
 
@@ -230,15 +242,15 @@ public class ProductServiceTest {
 		final String description = "";
 		final String code = "123";
 		final PageRequest pageRequest = new PageRequest(0, 2);
-		when(productRepository.findByArticleNoMatchesRegex(pageRequest, code)).thenReturn(ProductFactory.getPageProductsList());
+		when(productRepository.findByProductIdMatchesRegex(pageRequest, code)).thenReturn(ProductFactory.getPageProductsList());
 
 		final PageImpl<ProductListing> listing = productService.searchProducts(description, code, pageRequest);
 
-		verify(productRepository, times(1)).findByArticleNoMatchesRegex(pageRequest, code);
+		verify(productRepository, times(1)).findByProductIdMatchesRegex(pageRequest, code);
 		assertThat(listing.getContent().size(), is(2));
-		assertThat(listing.getContent().get(0).getArticleNo(), is(articleNo));
-		assertThat(listing.getContent().get(0).getArticleType(), is(articleType));
-		assertThat(listing.getContent().get(0).getArticleDescription(), is("Trousers"));
+		assertThat(listing.getContent().get(0).getProductId(), is(productId));
+		assertThat(listing.getContent().get(0).getProductType(), is(productType));
+		assertThat(listing.getContent().get(0).getProductDescription(), is(productDescription));
 
 	}
 
@@ -258,12 +270,12 @@ public class ProductServiceTest {
 	}
 
 	@Test
-	public void shouldGetProductByProductId() {
+	public void shouldGetProductByProductIdList() {
 		final ProductRepository productRepository = mock(ProductRepository.class);
 		final ProductServiceImpl productService = new ProductServiceImpl(productRepository);
-		when(productRepository.findByArticleNoIn(articleNos)).thenReturn(ProductFactory.getProductsList());
+		when(productRepository.findByProductIdIn(productNos)).thenReturn(ProductFactory.getProductsList());
 
-		final List<Product> listing = productService.getProductByArticleNo(articleNos);
+		final List<Product> listing = productService.getProductByProductId(productNos);
 
 		assertTrue(listing.size() == 2);
 	}

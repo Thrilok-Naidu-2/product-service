@@ -8,7 +8,8 @@ import org.springframework.test.context.junit4.SpringRunner;
 
 import javax.annotation.Resource;
 
-import static org.junit.Assert.assertNotNull;
+import static org.hamcrest.MatcherAssert.assertThat;
+import static org.hamcrest.Matchers.greaterThanOrEqualTo;
 import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
 
 /**
@@ -23,8 +24,8 @@ public class MongoConnectionTest {
 
 	@Test
 	public void testConnection() {
-		assertNotNull("Checking that there is at least one document in the collection", repo.count());
-		// final RegisteredService doc = repo.findByName("test-service");
-		// assertTrue("test service for testing purposes".equals(doc.getDescription()));
+		//TODO Not an ideal health check. Try to find a more robust way or consider removing the test.
+		//Fails with Exception in case of broken connection, simply passes otherwise. Can be slow, due to timeouts, in case of broken connection.
+		assertThat(repo.count(), greaterThanOrEqualTo(0L));
 	}
 }

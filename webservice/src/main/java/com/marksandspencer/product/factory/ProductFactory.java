@@ -6,15 +6,20 @@ import com.marksandspencer.product.domain.ProductForm;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.data.domain.PageImpl;
 
-import java.time.LocalDate;
-import java.time.LocalDateTime;
+import java.text.SimpleDateFormat;
+import java.time.Instant;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
 import java.util.UUID;
 
 public class ProductFactory {
 
-	static final String DEFAULT_ARTICLE_NUMBER = "1234";
+	static final String DEFAULT_PRODUCT_ID = "1234";
+
+    private static final String TIMESTAMP_FORMAT = "yyyy-mm-dd hh:mm:ss";
+
+    private static final String DATE_FORMAT = "yyyy-mm-dd";
 
 	/**
 	 * Create a mock list of products.
@@ -26,14 +31,14 @@ public class ProductFactory {
 		final List<ProductListing> productListings  = new ArrayList<ProductListing>();
 
 		final ProductListing list_one = new ProductListing();
-		list_one.setArticleNo("1234");
-		list_one.setArticleDescription("Lovely black dress");
-		list_one.setArticleType("Dress");
+		list_one.setProductId("1234");
+		list_one.setProductDescription("Lovely black dress");
+		list_one.setProductType("Dress");
 
 		final ProductListing list_two = new ProductListing();
-		list_two.setArticleNo("78945");
-		list_two.setArticleDescription("Suave blue trousers");
-		list_two.setArticleType("Trousers");
+		list_two.setProductId("78945");
+		list_two.setProductDescription("Suave blue trousers");
+		list_two.setProductType("Trousers");
 
 		productListings.add(list_one);
 		productListings.add(list_two);
@@ -46,16 +51,16 @@ public class ProductFactory {
 
 	public static List<Product> getProductsList() {
 		final List list = new ArrayList();
-		list.add(ProductFactory.getProduct(DEFAULT_ARTICLE_NUMBER));
+		list.add(ProductFactory.getProduct(DEFAULT_PRODUCT_ID));
 		list.add(ProductFactory.getProduct("5678"));
 		return list;
 	}
 
 	public static PageImpl<Product> getPageProductsList() {
 		final List list = new ArrayList();
-		list.add(ProductFactory.getProduct(DEFAULT_ARTICLE_NUMBER));
+		list.add(ProductFactory.getProduct(DEFAULT_PRODUCT_ID));
 		list.add(ProductFactory.getProduct("5678"));
-		return new PageImpl<Product>(list);
+		return new PageImpl<>(list);
 	}
 
 	/**
@@ -64,7 +69,7 @@ public class ProductFactory {
 	 * @return default mock product object
 	 */
 	public static Product getProduct() {
-		return ProductFactory.getProduct(DEFAULT_ARTICLE_NUMBER);
+		return ProductFactory.getProduct(DEFAULT_PRODUCT_ID);
 	}
 
 	/**
@@ -73,43 +78,56 @@ public class ProductFactory {
 	 * @return mocked product object
 	 */
 
-	public static Product getProduct(final String articleNo) {
+	public static Product getProduct(final String productId) {
 		final Product product = new Product();
-		product.setArticleNo(articleNo);
-		product.setArticleDescription("Trousers");
-		product.setArticleCategory("Casual Wear");
+		product.setProductId(productId);
+		product.setProductDescription("Trousers");
+		product.setProductCategory("Casual Wear");
 		product.setWeight("2 kg");
-		product.setParentArticleNo("1-2-1");
+		product.setParentProductId("1-2-1");
 		product.setMerchandiseCat("Womenswear");
 		product.setBarcode("1234");
 		product.setStatus("Active");
-		product.setArticleType("General");
+		product.setProductType("General");
+		product.setStrokeNumber("100");
+        product.setCreatedOn(getFormattedDate());
+        product.setLastChange(getFormattedDate());
+        product.setCreatedTimestamp(getFormattedTimestamp());
 		return product;
 	}
 
 	public static Product createProduct(final ProductForm productForm) {
-
 		final Product product = new Product();
-
-		if (StringUtils.isNotEmpty(productForm.getArticleNo())) {
-			product.setArticleNo(productForm.getArticleNo());
+		if (StringUtils.isNotEmpty(productForm.getProductId())) {
+			product.setProductId(productForm.getProductId());
 		} else {
-			product.setArticleNo("ID : " + UUID.randomUUID());
+			product.setProductId("ID : " + UUID.randomUUID());
 		}
-		//ArticleDescription articleDescription = new ArticleDescription();
-		//articleDescription.setArticleDesc("Trousers");
-		product.setArticleDescription(productForm.getArticleDescription());
-		product.setArticleCategory("Casual Wear");
+		product.setProductDescription(productForm.getProductDescription());
+		product.setProductCategory("Casual Wear");
 		product.setWeight("2 kg");
-		product.setParentArticleNo("1-2-1");
+		product.setParentProductId("1-2-1");
 		product.setMerchandiseCat("Womenswear");
 		product.setBarcode("1234");
 		product.setStatus("Active");
-		product.setArticleType(productForm.getArticleType());
-		product.setCreatedOn(LocalDate.now());
-		product.setLastChange(LocalDate.now());
-		product.setCreatedTimestamp(LocalDateTime.now());
-
+		product.setProductType(productForm.getProductType());
+		product.setStrokeNumber("100");
+		product.setProductType(productForm.getProductType());
+		product.setCreatedOn(getFormattedDate());
+		product.setLastChange(getFormattedDate());
+		product.setCreatedTimestamp(getFormattedTimestamp());
 		return product;
 	}
+
+    public static String getFormattedTimestamp() {
+        final Date date = Date.from(Instant.now());
+        final SimpleDateFormat timestampFormatter = new SimpleDateFormat(TIMESTAMP_FORMAT);
+        return timestampFormatter.format(date);
+    }
+
+    public static String getFormattedDate() {
+        final Date date = Date.from(Instant.now());
+        final SimpleDateFormat formatter = new SimpleDateFormat(DATE_FORMAT);
+        return formatter.format(date);
+    }
 }

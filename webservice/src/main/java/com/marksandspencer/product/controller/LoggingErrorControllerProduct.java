@@ -21,13 +21,13 @@ import java.util.Map;
 @Controller
 @ControllerAdvice
 @RequestMapping("${server.error.path:${error.path:/error}}")
-public class ProductErrorControllerLocation implements ErrorController {
+public class LoggingErrorControllerProduct implements ErrorController {
 
 	private final ErrorAttributes errorAttributes;
 
 	private final ServerProperties serverProperties;
 
-	public ProductErrorControllerLocation(final ServerProperties serverProperties, final ErrorAttributes errorAttributes) {
+	public LoggingErrorControllerProduct(final ServerProperties serverProperties, final ErrorAttributes errorAttributes) {
 		this.errorAttributes = errorAttributes;
 		this.serverProperties = serverProperties;
 	}

@@ -1,9 +1,11 @@
 package com.marksandspencer.product.controller;
 
 
+import com.marksandspencer.product.exception.NoProductFoundException;
 import com.marksandspencer.product.factory.ProductFactory;
 import com.marksandspencer.product.service.impl.ProductServiceImpl;
 import io.restassured.module.mockmvc.RestAssuredMockMvc;
+import org.apache.http.HttpStatus;
 import org.junit.Test;
 import org.mockito.InjectMocks;
 import org.picocontainer.annotations.Inject;
@@ -26,7 +28,9 @@ public class ProductControllerTest {
 
 	private static final String PRODUCT_PATH = "/api/products/v1/";
 
-	private final String articleNo = "1234";
+	private static final String getProductPath = "id/";
+
+	private final String productId = "1234";
 
     private static final String active = "Active";
 
@@ -51,30 +55,40 @@ public class ProductControllerTest {
 		given().accept(MediaType.APPLICATION_JSON_VALUE)
 				.standaloneSetup(MockMvcBuilders.standaloneSetup(new ProductController(productService)).setCustomArgumentResolvers(new PageableHandlerMethodArgumentResolver()))
 				.when().get(PRODUCT_PATH + "listing" + "?page=0&size=2")
-				.then().statusCode(200)
+				.then().statusCode(HttpStatus.SC_OK)
 				.assertThat().body(matchesJsonSchemaInClasspath("contract/raml/get-products-200.example.json"));
 		verify(productService, times(1)).getProductsListings(any());
 	}
 
 	@Test
-	public void shouldGetProductByArticleNoForJson() {
+	public void shouldGetProductByProductIdForJson() {
 		final ProductServiceImpl productService = mock(ProductServiceImpl.class);
-		when(productService.getProductByArticleNo(articleNo)).thenReturn(ProductFactory.getProduct());
+		when(productService.getProductByProductId(productId)).thenReturn(ProductFactory.getProduct());
 
 		given().accept(MediaType.APPLICATION_JSON_VALUE).standaloneSetup(new ProductController(productService))
-                .when().get(PRODUCT_PATH + articleNo).then().statusCode(200).assertThat()
-                .body(matchesJsonSchemaInClasspath("contract/raml/get-products-productId.schema.json"));
+                .when().get(PRODUCT_PATH + getProductPath + productId).then().statusCode(HttpStatus.SC_OK).assertThat()
+                .body(matchesJsonSchemaInClasspath("contract/raml/get-products-productId-200.schema.json"));
 	}
 
     @Test
-    public void shouldGetProductByArticleNoForXml() {
+    public void shouldGetProductByProductIdForXml() {
         final ProductServiceImpl productService = mock(ProductServiceImpl.class);
-        when(productService.getProductByArticleNo(articleNo)).thenReturn(ProductFactory.getProduct());
+        when(productService.getProductByProductId(productId)).thenReturn(ProductFactory.getProduct());
 
         given().accept(MediaType.APPLICATION_XML_VALUE).standaloneSetup(new ProductController(productService))
-                .when().get(PRODUCT_PATH + articleNo).then().statusCode(200).assertThat()
-                .body(matchesXsdInClasspath("contract/raml/get-products-productId.schema.xsd"));
+                .when().get(PRODUCT_PATH + getProductPath + productId).then().statusCode(HttpStatus.SC_OK).assertThat()
+                .body(matchesXsdInClasspath("contract/raml/get-products-productId-200.schema.xsd"));
     }
+
+    @Test
+	public void shouldGet404ForUnavailableProductByProductId() {
+		final ProductServiceImpl productService = mock(ProductServiceImpl.class);
+		when(productService.getProductByProductId(productId)).thenThrow(new NoProductFoundException("No product with product ID " + productId + " found."));
+
+		given().accept(MediaType.APPLICATION_JSON_VALUE).standaloneSetup(new ProductController(productService))
+				.when().get(PRODUCT_PATH + getProductPath + productId).then().statusCode(HttpStatus.SC_NOT_FOUND).assertThat()
+				.body(matchesJsonSchemaInClasspath("contract/raml/common-error-response.schema.json"));
+	}
 
 	@Test
 	public void shouldFindProductByDescriptionAndCodeRegexForJson() {
@@ -84,9 +98,9 @@ public class ProductControllerTest {
 
 		given().accept(MediaType.APPLICATION_JSON_VALUE)
 				.standaloneSetup(MockMvcBuilders.standaloneSetup(new ProductController(productService)).setCustomArgumentResolvers(new PageableHandlerMethodArgumentResolver()))
-				.when().get(PRODUCT_PATH + "search?productDescription=" + descriptionRegex + "&productCode=" + codeRegex + "&page=0&size=2")
-				.then().statusCode(200)
-				.assertThat().body(matchesJsonSchemaInClasspath("contract/raml/get-products-200.example.json"));
+				.when().get(PRODUCT_PATH + "search?productDescription=" + descriptionRegex + "&productId=" + codeRegex + "&page=0&size=2")
+				.then().statusCode(HttpStatus.SC_OK)
+				.assertThat().body(matchesJsonSchemaInClasspath("contract/raml/get-products-schema.json"));
 		verify(productService, times(1)).searchProducts(descriptionRegex, codeRegex, pageRequest);
 	}
 
@@ -97,8 +111,8 @@ public class ProductControllerTest {
 		when(productService.getProductByBarcodeAndStatus(barcode, active)).thenReturn(ProductFactory.getProduct());
 
         given().accept(MediaType.APPLICATION_JSON_VALUE).standaloneSetup(new ProductController(productService))
-                .when().get(PRODUCT_PATH + "details?barcode=999999&status=Active").then().statusCode(200)
-                .assertThat().body(matchesJsonSchemaInClasspath("contract/raml/get-products-productId.schema.json"));
+                .when().get(PRODUCT_PATH + "details?barcode=999999&status=Active").then().statusCode(HttpStatus.SC_OK)
+                .assertThat().body(matchesJsonSchemaInClasspath("contract/raml/get-products-productId-200.schema.json"));
 	}
 
 
@@ -108,8 +122,8 @@ public class ProductControllerTest {
         when(productService.getProductByBarcodeAndStatus(barcode, active)).thenReturn(ProductFactory.getProduct());
 
         given().accept(MediaType.APPLICATION_XML_VALUE).standaloneSetup(new ProductController(productService))
-                .when().get(PRODUCT_PATH + "details?barcode=999999&status=Active").then().statusCode(200)
-                .assertThat().body(matchesXsdInClasspath("contract/raml/get-products-productId.schema.xsd"));
+                .when().get(PRODUCT_PATH + "details?barcode=999999&status=Active").then().statusCode(HttpStatus.SC_OK)
+                .assertThat().body(matchesXsdInClasspath("contract/raml/get-products-productId-200.schema.xsd"));
     }
 
 

@@ -1,16 +1,17 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <product>
-	<articleNo>7845</articleNo>
-	<articleDescription>Blue Trousers</articleDescription>
+	<productId>7845</productId>
+	<productDescription>Blue Trousers</productDescription>
 	<barcode>Suave blue trousers</barcode>
 	<status>Menswear</status>
-	<parentArticleNo>General</parentArticleNo>
-	<articleType>large</articleType>
+	<parentProductId>General</parentProductId>
+	<productType>large</productType>
 	<merchandiseCat>In pants section</merchandiseCat>
-	<articleCategory>12346</articleCategory>
+	<productCategory>12346</productCategory>
 	<merchandisingHierarchy>Mid Range</merchandisingHierarchy>
 	<createdTimestamp>12-12-2017</createdTimestamp>
 	<createdOn>12-12-2017</createdOn>
 	<lastChange>12-12-2017</lastChange>
 	<weight>mens shoes</weight>
+	<strokeNumber>100</strokeNumber>
 </product>

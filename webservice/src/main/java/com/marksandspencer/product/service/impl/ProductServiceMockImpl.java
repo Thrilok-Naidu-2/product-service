@@ -7,8 +7,8 @@ import com.marksandspencer.product.service.ProductService;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
-import java.util.List;
 
+import java.util.List;
 
 @Service
 public class ProductServiceMockImpl implements ProductService {
@@ -19,11 +19,11 @@ public class ProductServiceMockImpl implements ProductService {
 	}
 
 	@Override
-	public List<Product> getProductByArticleNo(final List<String> articleNo) {
+	public List<Product> getProductByProductId(final List<String> productIds) {
 		return ProductFactory.getProductsList();
 	}
 
-	public Product getProductByArticleNo(final String articleNo) {
+	public Product getProductByProductId(final String productId) {
 		return ProductFactory.getProduct();
 	}
 
@@ -38,12 +38,12 @@ public class ProductServiceMockImpl implements ProductService {
 	}
 
 	@Override
-	public boolean existsByArticleNo(final String articleNo) {
+	public boolean existsByProductId(final String productId) {
 		return true;
 	}
 
 	@Override
-	public void deleteByArticleNo(final String articleNo) {
+	public void deleteByProductId(final String productId) {
 	}
 
 	@Override
@@ -51,7 +51,7 @@ public class ProductServiceMockImpl implements ProductService {
 		return ProductFactory.getProduct();
 	}
 
-	public Page<ProductListing> searchProducts(final String productDescription, final String productCode, final Pageable pageable) {
+	public Page<ProductListing> searchProducts(final String productDescription, final String productId, final Pageable pageable) {
 		return null;
 	}
 }

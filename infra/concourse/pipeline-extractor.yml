@@ -73,6 +73,8 @@ resources:
       base: {{GIT_BRANCH}}
       repo: {{GIT_PROJECT}}
       uri: {{GIT_REPO}}
+      paths:
+        - extractor/**
 
 #  - name: gradle-dependencies-cache
 #    type: gradle-cache

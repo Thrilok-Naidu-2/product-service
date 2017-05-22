@@ -39,6 +39,8 @@ public class DownstreamIntegrationTest {
 
 	public static final String V1 = "v1/";
 
+	public static final String getProductPath = "id/";
+
 	@Autowired
 	private ProductRepository productRepository;
 
@@ -74,7 +76,7 @@ public class DownstreamIntegrationTest {
 		path = productConfig.getEndpoint() + ":" + port + "/api/products/";
 		final SecurityConfig.User user = securityConfig.getUser();
 		RestAssured.authentication = basic(user.getName(), user.getPassword());
-		newlyCreatedProducts = new ArrayList<Product>();
+		newlyCreatedProducts = new ArrayList<>();
 
 		initialData = (int) productRepository.count();
 		productRepository.save(testService);
@@ -98,10 +100,10 @@ public class DownstreamIntegrationTest {
 
 	@Test
 	public void getsProductByName() {
-		given().config(relaxedValidationConfig).get(path + V1 + testService.getArticleNo())
+		given().config(relaxedValidationConfig).get(path + V1 + getProductPath + testService.getProductId())
 				.then()
 				.statusCode(200)
-				.body(matchesJsonSchemaInClasspath("contract/raml/get-products-productId.schema.json"));
+				.body(matchesJsonSchemaInClasspath("contract/raml/get-products-productId-200.schema.json"));
 	}
 
 	@Test

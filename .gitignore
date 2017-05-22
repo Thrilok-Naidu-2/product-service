@@ -37,6 +37,8 @@ npm-debug.log
 /extractor/src/main/resources/application.yml
 application.yml
 /extractor/gradle.properties
+/dataextract/gradle.properties
+/dataextract/src/main/resources/application.yml
 /dataextract/build/*
 /stackTest/src/stackTest/resources/application.yml
 classes

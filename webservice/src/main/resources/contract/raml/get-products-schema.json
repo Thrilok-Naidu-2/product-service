@@ -6,25 +6,30 @@
       "type": "object",
       "properties": {
         "listing": {
-          "type": "array",
-          "items": {
-            "type": "object",
-            "properties": {
-              "articleNo": {
-                "type": "string"
-              },
-              "articleDescription": {
-                "type": "string"
-              },
-              "articleType": {
-                "type": "string"
+          "type": "object",
+          "properties": {
+            "content": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "productId": {
+                    "type": "string"
+                  },
+                  "productDescription": {
+                    "type": "string"
+                  },
+                  "productType": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "productId",
+                  "productDescription",
+                  "productType"
+                ]
               }
-            },
-            "required": [
-              "articleNo",
-              "articleDescription",
-              "articleType"
-            ]
+            }
           }
         },
         "totalPages": {
