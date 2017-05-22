@@ -13,7 +13,6 @@
 | webservice | [![ci.dachs.dog](https://ci.dachs.dog/api/v1/teams/mainframe-services/pipelines/product-service-webservice/jobs/test-prs/badge)](https://ci.dachs.dog/?groups=mainframe-services) |
 | extractor | [![ci.dachs.dog](https://ci.dachs.dog/api/v1/teams/mainframe-services/pipelines/product-service-extractor/jobs/test-prs/badge)](https://ci.dachs.dog/?groups=mainframe-services) |
 | dataextract | [![ci.dachs.dog](https://ci.dachs.dog/api/v1/teams/mainframe-services/pipelines/product-service-dataextract/jobs/test-prs/badge)](https://ci.dachs.dog/?groups=mainframe-services) |
-| flume | [![ci.dachs.dog](https://ci.dachs.dog/api/v1/teams/mainframe-services/pipelines/product-service-flume/jobs/test-prs/badge)](https://ci.dachs.dog/?groups=mainframe-services) |
 
 ###### Merge Status
 [![ci.dachs.dog](https://ci.dachs.dog/api/v1/teams/mainframe-services/pipelines/product-service-webservice/jobs/test-pr-merge/badge)](https://ci.dachs.dog/?groups=mainframe-services)
