@@ -16,7 +16,7 @@ import com.marksandspencer.product.exception.NoProductFoundException;
 import com.marksandspencer.product.service.ProductService;
 import io.swagger.annotations.ApiImplicitParam;
 import io.swagger.annotations.ApiImplicitParams;
-import org.apache.commons.lang.StringUtils;
+import org.apache.commons.lang3.StringUtils;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
@@ -28,9 +28,12 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
+
 import javax.validation.Valid;
 import java.io.IOException;
 import java.net.URL;
+
+import static java.util.Arrays.stream;
 
 @RestController
 @RequestMapping(value = "/api/products", produces = {"application/json", "application/xml"})
@@ -101,12 +104,20 @@ public class ProductController {
 							+ "Default sort order is ascending. "
 							+ "Multiple sort criteria are supported.")
 			})
-	public ResponseEntity<ProductList> searchProducts(final Pageable pageable , @RequestParam(value = "productDescription", required = false) final String descriptionRegex, @RequestParam(value = "productId", required = false) final String idRegex) {
-		if (StringUtils.isEmpty(descriptionRegex) && StringUtils.isEmpty(idRegex)) {
+	public ResponseEntity<ProductList> searchProducts(
+			final Pageable pageable,
+			@RequestParam(value = "productId", required = false) final String idRegex,
+			@RequestParam(value = "productDescription", required = false) final String descriptionRegex) {
+
+		if (noQueryParamterSet(idRegex, descriptionRegex)) {
 			return getAllProducts(pageable);
 		} else {
 			return new ResponseEntity(new ProductList((PageImpl<ProductListing>) productService.searchProducts(descriptionRegex, idRegex, pageable)), HttpStatus.OK);
 		}
+	}
+
+	private boolean noQueryParamterSet(final String... parameters) {
+		return stream(parameters).allMatch(StringUtils::isBlank);
 	}
 
 	@RequestMapping(value = "/v1/details", method = RequestMethod.POST , consumes = {"application/json", "application/xml"})
