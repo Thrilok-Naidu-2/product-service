@@ -4,6 +4,8 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.thoughtworks.xstream.annotations.XStreamAlias;
+import org.apache.commons.lang3.builder.EqualsBuilder;
+import org.apache.commons.lang3.builder.HashCodeBuilder;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.mapping.Document;
 import org.springframework.data.mongodb.core.mapping.Field;
@@ -62,18 +64,15 @@ public class Product {
 	private String productId;
 
 	@JsonProperty
-    @Field(value = "parentArticleNo")
 	private String parentProductId;
 
 	@JsonProperty
-    @Field(value = "articleType")
 	private String productType;
 
 	@JsonProperty
 	private String merchandiseCat;
 
 	@JsonProperty
-    @Field(value = "articleCategory")
 	private String productCategory;
 
 	@JsonProperty
@@ -89,7 +88,6 @@ public class Product {
 	private String weight;
 
 	@JsonProperty
-    @Field(value = "articleDescription")
 	private String productDescription;
 
     @JsonProperty
@@ -206,47 +204,55 @@ public class Product {
         this.strokeNumber = strokeNumber;
     }
 
-    @Override
-    public boolean equals(final Object o) {
-        if (this == o) return true;
-        if (o == null || getClass() != o.getClass()) return false;
+	@Override
+	public boolean equals(final Object o) {
+		if (this == o) {
+			return true;
+		}
 
-        final Product product = (Product) o;
-        
-        if (getProductId() != null ? !getProductId().equals(product.getProductId()) : product.getProductId() != null) return false;
-        if (getParentProductId() != null ? !getParentProductId().equals(product.getParentProductId()) : product.getParentProductId() != null) return false;
-        if (getProductType() != null ? !getProductType().equals(product.getProductType()) : product.getProductType() != null) return false;
-        if (getMerchandiseCat() != null ? !getMerchandiseCat().equals(product.getMerchandiseCat()) : product.getMerchandiseCat() != null) return false;
-        if (getProductCategory() != null ? !getProductCategory().equals(product.getProductCategory()) : product.getProductCategory() != null) return false;
-        if (getCreatedTimestamp() != null ? !getCreatedTimestamp().equals(product.getCreatedTimestamp()) : product.getCreatedTimestamp() != null) return false;
-        if (getCreatedOn() != null ? !getCreatedOn().equals(product.getCreatedOn()) : product.getCreatedOn() != null) return false;
-        if (getLastChange() != null ? !getLastChange().equals(product.getLastChange()) : product.getLastChange() != null) return false;
-        if (getWeight() != null ? !getWeight().equals(product.getWeight()) : product.getWeight() != null) return false;
-        if (getProductDescription() != null ? !getProductDescription().equals(product.getProductDescription()) : product.getProductDescription() != null) return false;
-        if (getBarcode() != null ? !getBarcode().equals(product.getBarcode()) : product.getBarcode() != null) return false;
-        if (getStatus() != null ? !getStatus().equals(product.getStatus()) : product.getStatus() != null) return false;
-        return getStrokeNumber() != null ? getStrokeNumber().equals(product.getStrokeNumber()) : product.getStrokeNumber() == null;
-    }
+		if (o == null || getClass() != o.getClass()) {
+			return false;
+		}
 
-    @Override
-    public int hashCode() {
-        int result = getProductId() != null ? getProductId().hashCode() : 0;
-        result = 31 * result + (getParentProductId() != null ? getParentProductId().hashCode() : 0);
-        result = 31 * result + (getProductType() != null ? getProductType().hashCode() : 0);
-        result = 31 * result + (getMerchandiseCat() != null ? getMerchandiseCat().hashCode() : 0);
-        result = 31 * result + (getProductCategory() != null ? getProductCategory().hashCode() : 0);
-        result = 31 * result + (getCreatedTimestamp() != null ? getCreatedTimestamp().hashCode() : 0);
-        result = 31 * result + (getCreatedOn() != null ? getCreatedOn().hashCode() : 0);
-        result = 31 * result + (getLastChange() != null ? getLastChange().hashCode() : 0);
-        result = 31 * result + (getWeight() != null ? getWeight().hashCode() : 0);
-        result = 31 * result + (getProductDescription() != null ? getProductDescription().hashCode() : 0);
-        result = 31 * result + (getBarcode() != null ? getBarcode().hashCode() : 0);
-        result = 31 * result + (getStatus() != null ? getStatus().hashCode() : 0);
-        result = 31 * result + (getStrokeNumber() != null ? getStrokeNumber().hashCode() : 0);
-        return result;
-    }
+		final Product product = (Product) o;
 
-    @Override
+		return new EqualsBuilder()
+				.append(productId, product.productId)
+				.append(parentProductId, product.parentProductId)
+				.append(productType, product.productType)
+				.append(merchandiseCat, product.merchandiseCat)
+				.append(productCategory, product.productCategory)
+				.append(createdTimestamp, product.createdTimestamp)
+				.append(createdOn, product.createdOn)
+				.append(lastChange, product.lastChange)
+				.append(weight, product.weight)
+				.append(productDescription, product.productDescription)
+				.append(barcode, product.barcode)
+				.append(status, product.status)
+				.append(strokeNumber, product.strokeNumber)
+				.isEquals();
+	}
+
+	@Override
+	public int hashCode() {
+		return new HashCodeBuilder(17, 37)
+				.append(productId)
+				.append(parentProductId)
+				.append(productType)
+				.append(merchandiseCat)
+				.append(productCategory)
+				.append(createdTimestamp)
+				.append(createdOn)
+				.append(lastChange)
+				.append(weight)
+				.append(productDescription)
+				.append(barcode)
+				.append(status)
+				.append(strokeNumber)
+				.toHashCode();
+	}
+
+	@Override
     public String toString() {
         return "Product{"
                 + "productId='" + productId + '\''

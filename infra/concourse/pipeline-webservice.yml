@@ -64,6 +64,8 @@ resources:
       repo: {{GIT_PROJECT}}
       uri: {{GIT_REPO}}
       base: {{GIT_BRANCH}}
+      paths:
+        - webservice/**
 
   - name: merge-pull-requests
     type: pull-request-test
@@ -726,6 +728,46 @@ jobs:
                   JIRA_PWD: {{JIRA_PWD}}
                   JIRA_URL: {{JIRA_URL}}
                   ID_PATH: JIRA_ID.txt
+
+## Job to Run Stack test post the deploy
+  - name: StackTest-dev
+    plan:
+      - get: git-repo
+        passed: [deploy-to-kube-dev]
+        trigger: true
+      - get: docker-java-builder
+      - task: decrypt-files
+        image: docker-java-builder
+        file: git-repo/infra/concourse/decrypt-files.yml
+        params:
+          GPG_PRIVATE_KEY: {{GPG_PRIVATE_KEY}}
+      - task: StackTest # this task is basically the same as the check task above
+        config:
+          platform: linux
+          image_resource:
+            type: docker-image
+            source: {repository: java, tag: '8u111-jdk'}
+          inputs:
+            - name: git-repo-prepared
+          params:
+            GRADLE_USER_HOME: ../git-repo-prepared/.gradle
+          run:
+            dir: git-repo-prepared/stackTest
+            path: ../gradlew
+            args:
+              - stackTest
+        on_failure:
+          do:
+          - put: slack-alert
+            params:
+              silent: true
+              text: StackTest Failed post the deploy - $BUILD_PIPELINE_NAME on $BUILD_JOB_NAME job. <$ATC_EXTERNAL_URL/teams/mainframe-services/pipelines/$BUILD_PIPELINE_NAME/jobs/$BUILD_JOB_NAME/builds/$BUILD_NAME|Click here> for details!
+              username: mf
+              icon_emoji: ":facepalm:"
+          - put: teams-alert
+            params:
+              title: $BUILD_PIPELINE_NAME - $BUILD_JOB_NAME - FAIL
+              text: StackTest Failed post the deploy - $BUILD_PIPELINE_NAME on $BUILD_JOB_NAME job. [Click here]($ATC_EXTERNAL_URL/teams/mainframe-services/pipelines/$BUILD_PIPELINE_NAME/jobs/$BUILD_JOB_NAME/builds/$BUILD_NAME) for details!
 
   - name: deploy-to-kube-test
     plan:

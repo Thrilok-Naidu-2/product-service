@@ -10,21 +10,18 @@ import java.time.ZoneOffset;
 import java.time.format.DateTimeFormatter;
 
 
-/**
- * Created by c2072347 on 21/04/2017.
- */
 @Component
 public class ProductFactory {
 
     public  static Product getProduct_001() {
         final Product product = new Product();
-        product.setArticleNo("000000021200085999");
-        product.setParentArticleNo("000000000021200085");
-        product.setArticleType("Hard Goods");
+        product.setProductId("000000021200085999");
+        product.setParentProductId("000000000021200085");
+        product.setProductType("Hard Goods");
         product.setMerchandiseCat("A51020102");
-        product.setArticleCategory("Variant");
+        product.setProductCategory("Variant");
         product.setWeight("0.000");
-        product.setArticleDescription("1136  PANA PTX60 H/THEA  Y0, 1SIZE");
+        product.setProductDescription("1136  PANA PTX60 H/THEA  Y0, 1SIZE");
         product.setStatus("Production");
         final DateTimeFormatter format = DateTimeFormatter.ofPattern("yyyyMMdd");
         final LocalDate lDate = LocalDate.parse("20110217", format);
@@ -39,13 +36,13 @@ public class ProductFactory {
 
     public static Product getProduct_001_Changed() {
         final Product product = new Product();
-        product.setArticleNo("000000021200085999");
-        product.setParentArticleNo("000000000021200085");
-        product.setArticleType("Hard Goods");
+        product.setProductId("000000021200085999");
+        product.setParentProductId("000000000021200085");
+        product.setProductType("Hard Goods");
         product.setMerchandiseCat("A51020102");
-        product.setArticleCategory("Variant");
+        product.setProductCategory("Variant");
         product.setWeight("0.000");
-        product.setArticleDescription("1136  PANA PTX60 H/THEA  Y0, 1SIZE_CHG");
+        product.setProductDescription("1136  PANA PTX60 H/THEA  Y0, 1SIZE_CHG");
         product.setStatus("Production");
         final DateTimeFormatter format = DateTimeFormatter.ofPattern("yyyyMMdd");
         final LocalDate lDate = LocalDate.parse("20100217", format);
