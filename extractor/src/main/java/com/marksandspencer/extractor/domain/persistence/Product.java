@@ -113,6 +113,14 @@ public class Product {
     @XStreamAlias("Stroke")
     private String strokeNumber;
 
+    @JsonProperty
+    @XStreamAlias("ItemId")
+    private String itemId;
+
+    @JsonProperty
+    @XStreamAlias("ColourCode")
+    private String colourCode;
+
     public String getProductId() {
         return productId;
     }
@@ -217,6 +225,21 @@ public class Product {
         this.strokeNumber = strokeNumber;
     }
 
+    public String getItemId() {
+        return itemId;
+    }
+
+    public void setItemId(final String itemId) {
+        this.itemId = itemId;
+    }
+
+    public String getColourCode() {
+        return colourCode;
+    }
+
+    public void setColourCode(final String colourCode) {
+        this.colourCode = colourCode;
+    }
 
     @Override
     public boolean equals(final Object o) {
@@ -244,6 +267,8 @@ public class Product {
                 .append(barcode, product.barcode)
                 .append(status, product.status)
                 .append(strokeNumber, product.strokeNumber)
+                .append(itemId, product.itemId)
+                .append(colourCode, product.colourCode)
                 .isEquals();
     }
 
@@ -263,6 +288,8 @@ public class Product {
                 .append(barcode)
                 .append(status)
                 .append(strokeNumber)
+                .append(itemId)
+                .append(colourCode)
                 .toHashCode();
     }
 
@@ -282,6 +309,8 @@ public class Product {
                 + ", barcode='" + barcode + '\''
                 + ", status='" + status + '\''
                 + ", strokeNumber='" + strokeNumber + '\''
+                + ", itemId='" + itemId + '\''
+                + ", colourCode='" + colourCode + '\''
                 + '}';
     }
 }

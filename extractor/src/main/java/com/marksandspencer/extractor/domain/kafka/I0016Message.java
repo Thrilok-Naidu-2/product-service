@@ -131,9 +131,14 @@ public class I0016Message {
         @XStreamImplicit(itemFieldName = "UOM")
         private List<Uom> uomList;
 
-
         @XStreamAlias("Stroke")
         private String strokeNumber;
+
+        @XStreamImplicit(itemFieldName = "HierarchyLevel")
+        private List<HierarchyLevel> hierarchyLevel;
+
+        @XStreamAlias("ColourCode")
+        private String colourCode;
 
         public String getArticleNo() {
             return articleNo;
@@ -206,6 +211,22 @@ public class I0016Message {
         public void setStrokeNumber(final String strokeNumber) {
             this.strokeNumber = strokeNumber;
         }
+
+        public List<HierarchyLevel> getHierarchyLevel() {
+            return hierarchyLevel;
+        }
+
+        public void setHierarchyLevel(final List<HierarchyLevel> hierarchyLevel) {
+            this.hierarchyLevel = hierarchyLevel;
+        }
+
+        public String getColourCode() {
+            return colourCode;
+        }
+
+        public void setColourCode(final String colourCode) {
+            this.colourCode = colourCode;
+        }
     }
 
     public static class Ean {
@@ -232,6 +253,30 @@ public class I0016Message {
 
         public void setEan(final Ean ean) {
             this.ean = ean;
+        }
+    }
+
+    public static class HierarchyLevel {
+        @XStreamAlias("HierarchyLevel")
+        private String hierarchyLevel;
+
+        @XStreamAlias("HierarchyNode")
+        private String itemId;
+
+        public String getHierarchyLevel() {
+            return hierarchyLevel;
+        }
+
+        public void setHierarchyLevel(final String hierarchyLevel) {
+            this.hierarchyLevel = hierarchyLevel;
+        }
+
+        public String getItemId() {
+            return itemId;
+        }
+
+        public void setItemId(final String itemId) {
+            this.itemId = itemId;
         }
     }
 

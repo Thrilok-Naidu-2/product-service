@@ -34,10 +34,18 @@ public class I0016Parser {
                     product.setCreatedOn(article.getCreatedOn());
                     product.setLastChange(article.getLastChange());
                     product.setStatus(ProductConstants.statusCodeMap.get(article.getCreationStatus()));
+                    product.setStrokeNumber(article.getStrokeNumber());
+                    product.setColourCode(article.getColourCode());
 
                     for (I0016Message.Uom uom : article.getUomList()) {
                         if (uom.getEan() != null) {
                             product.setBarcode(uom.getEan().getIntlArticleNo());
+                        }
+                    }
+
+                    for (I0016Message.HierarchyLevel hierarchyLevel : article.getHierarchyLevel()) {
+                        if (hierarchyLevel.getHierarchyLevel().equals("08")) {
+                            product.setItemId(hierarchyLevel.getItemId());
                         }
                     }
                     productList.add(product);
