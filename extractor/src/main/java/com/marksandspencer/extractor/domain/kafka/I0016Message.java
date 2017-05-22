@@ -261,7 +261,7 @@ public class I0016Message {
         private String hierarchyLevel;
 
         @XStreamAlias("HierarchyNode")
-        private String itemId;
+        private String hierarchyNode;
 
         public String getHierarchyLevel() {
             return hierarchyLevel;
@@ -271,12 +271,12 @@ public class I0016Message {
             this.hierarchyLevel = hierarchyLevel;
         }
 
-        public String getItemId() {
-            return itemId;
+        public String getHierarchyNode() {
+            return hierarchyNode;
         }
 
-        public void setItemId(final String itemId) {
-            this.itemId = itemId;
+        public void setHierarchyNode(final String hierarchyNode) {
+            this.hierarchyNode = hierarchyNode;
         }
     }
 

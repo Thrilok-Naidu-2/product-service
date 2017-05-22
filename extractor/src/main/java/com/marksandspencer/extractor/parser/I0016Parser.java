@@ -3,6 +3,7 @@ package com.marksandspencer.extractor.parser;
 import com.marksandspencer.extractor.domain.kafka.I0016Message;
 import com.marksandspencer.extractor.domain.kafka.ProductConstants;
 import com.marksandspencer.extractor.domain.persistence.Product;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
 import java.util.ArrayList;
@@ -10,6 +11,9 @@ import java.util.List;
 
 @Component
 public class I0016Parser {
+    @Value("${parser.I0016.itemIdHierarchyLevel}")
+    private String itemIdHierarchyLevel;
+
 
     public List<Product> parse(final I0016Message i0016Message) {
         final List<Product> productList = new ArrayList<>();
@@ -44,8 +48,8 @@ public class I0016Parser {
                     }
 
                     for (I0016Message.HierarchyLevel hierarchyLevel : article.getHierarchyLevel()) {
-                        if (hierarchyLevel.getHierarchyLevel().equals("08")) {
-                            product.setItemId(hierarchyLevel.getItemId());
+                        if (hierarchyLevel.getHierarchyLevel().equals(itemIdHierarchyLevel)) {
+                            product.setItemId(hierarchyLevel.getHierarchyNode());
                         }
                     }
                     productList.add(product);
