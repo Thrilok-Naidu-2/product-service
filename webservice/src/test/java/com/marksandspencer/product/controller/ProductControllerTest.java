@@ -61,7 +61,7 @@ public class ProductControllerTest {
 
 	private static final String PARAMETER_BARCODE = "barcode";
 
-	private static final String PARAMETER_STROKE = "stroke";
+	private static final String PARAMETER_STROKE = "strokeNumber";
 
 	private static final String PARAMETER_COLOUR_CODE = "colourCode";
 
