@@ -11,6 +11,9 @@
         "barcode": "00414210",
         "status": "Production",
         "productType": "Z004",
+        "strokeNumber" : "100",
+        "itemId": "G8-T0114V",
+        "colourCode": "Y0",
         "createdTimestamp": {
           "hour": 13,
           "minute": 22,
@@ -66,6 +69,9 @@
         "barcode": "01278991",
         "status": "Production",
         "productType": "Z002",
+        "strokeNumber" : "200",
+        "itemId": "G8-T4110V",
+        "colourCode": "Y1",
         "createdTimestamp": {
           "hour": 13,
           "minute": 23,
