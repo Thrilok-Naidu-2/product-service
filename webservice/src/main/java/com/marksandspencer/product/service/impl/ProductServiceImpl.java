@@ -41,9 +41,8 @@ public class ProductServiceImpl implements ProductService {
 		return product;
 	}
 
-	@Override
-	public List<Product> getProductByProductId(final List<String> productIds) {
-		return productRepository.findByProductIdIn(productIds);
+	public List<Product> getProductByAttribute(final String attribute, final List<String> values) {
+		return productRepository.findByAttributeIn(attribute, values);
 	}
 
 	@Override

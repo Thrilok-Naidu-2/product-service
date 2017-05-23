@@ -13,7 +13,9 @@ public interface ProductService {
 
 	Product getProductByProductId(final String productId);
 
-	List<Product> getProductByProductId(final List<String> productIds);
+	//List<Product> getProductByProductId(final List<String> productIds);
+
+	List<Product> getProductByAttribute(final String attribute, final List<String> values);
 
 	Product addProduct(final Product product);
 

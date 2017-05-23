@@ -18,8 +18,13 @@ public class ProductServiceMockImpl implements ProductService {
 		return ProductFactory.getProductList();
 	}
 
+//	@Override
+//	public List<Product> getProductByProductId(final List<String> productIds) {
+//		return ProductFactory.getProductsList();
+//	}
+
 	@Override
-	public List<Product> getProductByProductId(final List<String> productIds) {
+	public List<Product> getProductByAttribute(final String attribute, final List<String> ids) {
 		return ProductFactory.getProductsList();
 	}
 

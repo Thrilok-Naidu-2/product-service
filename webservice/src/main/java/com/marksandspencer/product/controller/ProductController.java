@@ -6,8 +6,8 @@ import com.github.fge.jackson.JsonLoader;
 import com.github.fge.jsonschema.core.report.ProcessingReport;
 import com.github.fge.jsonschema.main.JsonSchemaFactory;
 import com.github.fge.jsonschema.main.JsonValidator;
+import com.marksandspencer.product.domain.AttributeValues;
 import com.marksandspencer.product.domain.Product;
-import com.marksandspencer.product.domain.ProductIds;
 import com.marksandspencer.product.domain.ProductList;
 import com.marksandspencer.product.domain.ProductListing;
 import com.marksandspencer.product.domain.ProductsList;
@@ -28,6 +28,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
+
 import javax.validation.Valid;
 import java.io.IOException;
 import java.net.URL;
@@ -110,12 +111,21 @@ public class ProductController {
 	}
 
 	@RequestMapping(value = "/v1/details", method = RequestMethod.POST , consumes = {"application/json", "application/xml"})
-	public ResponseEntity getProductId(@Valid @RequestBody final ProductIds productIds) {
+	public ResponseEntity getProductId(@Valid @RequestBody final AttributeValues values) {
+		return getProductsByAttributeValues("productId", values);
+	}
+
+	@RequestMapping(value = "/v1/details/item", method = RequestMethod.POST , consumes = {"application/json", "application/xml"})
+	public ResponseEntity getProductsByItemId(@Valid @RequestBody final AttributeValues values) {
+		return getProductsByAttributeValues("itemId", values);
+	}
+
+	public ResponseEntity getProductsByAttributeValues(final String attribute, final AttributeValues values) {
 		final MessageResponse msg = new MessageResponse();
 		try {
-			final ProcessingReport report = getJsonValidationReport(productIds);
+			final ProcessingReport report = getJsonValidationReport(values);
 			if (report.isSuccess()) {
-				return new ResponseEntity<>(new ProductsList(productService.getProductByProductId(productIds.getProductId())), HttpStatus.OK);
+				return new ResponseEntity<>(new ProductsList(productService.getProductByAttribute(attribute, values.getAttributeValues())), HttpStatus.OK);
 			} else {
 				msg.setMessage(report.toString());
 				return new ResponseEntity<>(msg, HttpStatus.BAD_REQUEST);
@@ -132,11 +142,11 @@ public class ProductController {
 		return new ResponseEntity<>(new MessageResponse(ex.getMessage()), HttpStatus.NOT_FOUND);
 	}
 
-	private ProcessingReport getJsonValidationReport(final Object productIds) throws IOException {
-		final URL schemaUrl =  ProductIds.class.getResource(this.schemaUrl);
+	private ProcessingReport getJsonValidationReport(final Object attributeValues) throws IOException {
+		final URL schemaUrl =  AttributeValues.class.getResource(this.schemaUrl);
 		final ObjectMapper mapper = new ObjectMapper();
 		final JsonNode schema = JsonLoader.fromURL(schemaUrl);
-		final JsonNode node = mapper.valueToTree(productIds);
+		final JsonNode node = mapper.valueToTree(attributeValues);
 		final JsonValidator validator = JsonSchemaFactory.byDefault().getValidator();
 		return validator.validateUnchecked(schema, node, true);
 	}
