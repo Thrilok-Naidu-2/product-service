@@ -2,16 +2,15 @@
 <product>
 	<productId>7845</productId>
 	<productDescription>Blue Trousers</productDescription>
-	<barcode>Suave blue trousers</barcode>
-	<status>Menswear</status>
-	<parentProductId>General</parentProductId>
-	<productType>large</productType>
-	<merchandiseCat>In pants section</merchandiseCat>
 	<productCategory>12346</productCategory>
-	<merchandisingHierarchy>Mid Range</merchandisingHierarchy>
+	<weight>mens shoes</weight>
+	<parentProductId>General</parentProductId>
+	<merchandiseCat>In pants section</merchandiseCat>
+	<barcode>596032</barcode>
+	<status>Menswear</status>
+	<productType>large</productType>
 	<createdTimestamp>12-12-2017</createdTimestamp>
 	<createdOn>12-12-2017</createdOn>
 	<lastChange>12-12-2017</lastChange>
-	<weight>mens shoes</weight>
-	<strokeNumber>100</strokeNumber>
+	<strokeNumber>10330</strokeNumber>
 </product>

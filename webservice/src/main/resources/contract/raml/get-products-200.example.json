@@ -1,26 +1,34 @@
 {
-  "products": {
-    "listing": {
-      "content": [
-        {
-          "productId": "000000000010008565",
-          "productDescription": "*HEAVILY SALTED TORTILLA",
-          "productType": "Z004"
-        },
-        {
-          "productId": "000000000010009125",
-          "productDescription": "*LIGHTLY SALTED TORTILLA",
-          "productType": "Z002"
-        }
-      ],
-      "totalElements": 2,
-      "totalPages": 1,
-      "last": true,
-      "sort": null,
-      "first": true,
-      "numberOfElements": 2,
-      "size": 7,
-      "number": 0
+  "products": [
+    {
+      "productId": "000000000010008565",
+      "productDescription": "*HEAVILY SALTED TORTILLA",
+      "productCategory": "02",
+      "weight": "0.000",
+      "parentProductId": "000000000010008563",
+      "merchandiseCat": "A11020210",
+      "barcode": "00414210",
+      "status": "Production",
+      "productType": "Z004",
+      "createdTimestamp": "2001-05-03T18:24:22",
+      "createdOn": "2001-05-03",
+      "lastChange": "2017-05-12",
+      "strokeNumber": "2104"
+    },
+    {
+      "productId": "000000000010009125",
+      "productDescription": "*LIGHTLY SALTED TORTILLA",
+      "productCategory": "02",
+      "weight": "0.000",
+      "parentProductId": "000000000010009120",
+      "merchandiseCat": "A22020910",
+      "barcode": "01278991",
+      "status": "Production",
+      "productType": "Z002",
+      "createdTimestamp": "2001-05-14T18:24:22",
+      "createdOn": "2001-05-03",
+      "lastChange": "2017-05-13",
+      "strokeNumber": "10784"
     }
-  }
+  ]
 }

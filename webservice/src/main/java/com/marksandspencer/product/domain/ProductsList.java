@@ -13,7 +13,7 @@ import java.util.List;
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @JsonPropertyOrder( {
-		"listing"
+		"products"
 		})
 @JsonRootName(value = "products")
 // the below two lines put a wrapper around the json
@@ -22,28 +22,28 @@ import java.util.List;
 @XmlRootElement(name = "products")
 public class ProductsList {
 
-	@JsonProperty("listing")
-	private List<Product> listing;
+	@JsonProperty("products")
+	private List<Product> products;
 
 	public ProductsList() {
 	}
 
-	public ProductsList(final List<Product> listing) {
-		this.listing = listing;
+	public ProductsList(final List<Product> products) {
+		this.products = products;
 	}
 
-	public List<Product> getListing() {
-		return listing;
+	public List<Product> getProducts() {
+		return products;
 	}
 
-	public void setListing(final List<Product> listing) {
-		this.listing = listing;
+	public void setProducts(final List<Product> products) {
+		this.products = products;
 	}
 
 	@Override
 	public String toString() {
 		return "ProductList{"
-				+ "listing=" + listing
+				+ "products=" + products
 				+ '}';
 	}
 }

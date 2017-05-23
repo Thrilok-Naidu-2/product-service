@@ -38,7 +38,7 @@ public class ProductController {
 
 	private final ProductService productService;
 
-	private final String schemaUrl = "/contract/raml/details-products-productIds.schema.json";
+	private final String schemaUrl = "/contract/raml/requests/request-details-products-productIds.schema.json";
 
 	ProductController(final ProductService productService) {
 		this.productService = productService;

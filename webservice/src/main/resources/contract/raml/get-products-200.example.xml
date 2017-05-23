@@ -1,13 +1,33 @@
-<?xml version="1.0" encoding="UTF-8" ?>
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <products>
-	<listing>
-		<productId>1234</productId>
-		<productDescription>Black Dress</productDescription>
-		<productType>Lovely black dress</productType>
-	</listing>
-	<listing>
-		<productId>7845</productId>
-		<productDescription>Blue Trousers</productDescription>
-		<productType>Suave blue trousers</productType>
-	</listing>
+    <product>
+        <productId>000000000010008565</productId>
+        <productDescription>*HEAVILY SALTED TORTILLA</productDescription>
+        <productCategory>02</productCategory>
+        <weight>0.000</weight>
+        <parentProductId>000000000010008563</parentProductId>
+        <merchandiseCat>A11020210</merchandiseCat>
+        <barcode>00414210</barcode>
+        <status>Production</status>
+        <productType>Z004</productType>
+        <createdTimestamp/>
+        <createdOn/>
+        <lastChange/>
+        <strokeNumber>5467</strokeNumber>
+    </product>
+    <product>
+        <productId>000000000010009125</productId>
+        <productDescription>*LIGHTLY SALTED TORTILLA</productDescription>
+        <productCategory>02</productCategory>
+        <weight>0.000</weight>
+        <parentProductId>000000000010009120</parentProductId>
+        <merchandiseCat>A22020910</merchandiseCat>
+        <barcode>01278991</barcode>
+        <status>Production</status>
+        <productType>Z002</productType>
+        <createdTimestamp/>
+        <createdOn/>
+        <lastChange/>
+        <strokeNumber>5467</strokeNumber>
+    </product>
 </products>
