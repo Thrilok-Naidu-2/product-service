@@ -25,7 +25,7 @@ public interface ProductService {
 
 	Product getProductByBarcodeAndStatus(final String barcode, final String status);
 
-	Page<ProductListing> searchProductsByParamValueRegex(final String productIdRegex, final String productDescriptionRegex, final String barcodeRegex, final String strokeRegex, final Pageable pageable);
+	Page<ProductListing> searchProductsByParamValueRegex(final String productIdRegex, final String productDescriptionRegex, final String barcodeRegex, final String strokeRegex, final String colourCodeRegex, final Pageable pageable);
 
 
 }

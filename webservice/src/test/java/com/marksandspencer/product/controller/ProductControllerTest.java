@@ -63,25 +63,29 @@ public class ProductControllerTest {
 
 	private static final String PARAMETER_STROKE = "stroke";
 
+	private static final String PARAMETER_COLOUR_CODE = "colourCode";
+
 	private static final String PARAMETER_STATUS = "status";
 
 	private static final String BARCODE = "999999";
 
 	private static final String STATUS = "Active";
 
+	private static final String PRODUCT_ID_REGEX = "dummyRegex1";
+
+	private static final String DESCRIPTION_REGEX = "dummyRegex2";
+
+	private static final String BARCODE_REGEX = "dummyRegex3";
+
+	private static final String STROKE_REGEX = "dummyRegex4";
+
+	private static final String COLOUR_CODE_REGEX = "dummyRegex5";
+
 	private final Product defaultProduct = ProductFactory.getProduct();
 
 	private final PageImpl<ProductListing> defaultProductList = ProductFactory.getProductList();
 
 	private final ProductService productService = mock(ProductServiceImpl.class);
-
-	public static final String PRODUCT_ID_REGEX = "dummyRegex1";
-
-	public static final String DESCRIPTION_REGEX = "dummyRegex2";
-
-	public static final String BARCODE_REGEX = "dummyRegex3";
-
-	public static final String STROKE_REGEX = "dummyRegex4";
 
 	@Before
 	public void setup() {
@@ -156,7 +160,7 @@ public class ProductControllerTest {
 		final PageRequest pageRequest = new PageRequest(pageNo, pageSize);
 		final PageImpl<ProductListing> productList = new PageImpl<>(defaultProductList.getContent(), pageRequest, totalElements);
 
-		when(productService.searchProductsByParamValueRegex(eq(PRODUCT_ID_REGEX), eq(DESCRIPTION_REGEX), eq(BARCODE_REGEX), eq(STROKE_REGEX), eq(pageRequest))).thenReturn(productList);
+		when(productService.searchProductsByParamValueRegex(eq(PRODUCT_ID_REGEX), eq(DESCRIPTION_REGEX), eq(BARCODE_REGEX), eq(STROKE_REGEX), eq(COLOUR_CODE_REGEX), eq(pageRequest))).thenReturn(productList);
 
 		given()
 				.accept(APPLICATION_JSON_VALUE)
@@ -164,6 +168,7 @@ public class ProductControllerTest {
 				.queryParam(PARAMETER_PRODUCT_DESCRIPTION, DESCRIPTION_REGEX)
 				.queryParam(PARAMETER_BARCODE, BARCODE_REGEX)
 				.queryParam(PARAMETER_STROKE, STROKE_REGEX)
+				.queryParam(PARAMETER_COLOUR_CODE, COLOUR_CODE_REGEX)
 				.queryParam(PARAMETER_PAGE_NO, pageNo)
 				.queryParam(PARAMETER_PAGE_SIZE, pageSize)
 		.when()
@@ -181,7 +186,7 @@ public class ProductControllerTest {
 	public void shouldGetEmptyProductListWhenSearchFoundNoProduct() {
 		final Page<ProductListing> noProductResult = new PageImpl<>(Collections.emptyList());
 
-		when(productService.searchProductsByParamValueRegex(eq(PRODUCT_ID_REGEX), eq(DESCRIPTION_REGEX), eq(BARCODE_REGEX), eq(STROKE_REGEX), any(Pageable.class))).thenReturn(noProductResult);
+		when(productService.searchProductsByParamValueRegex(eq(PRODUCT_ID_REGEX), eq(DESCRIPTION_REGEX), eq(BARCODE_REGEX), eq(STROKE_REGEX), eq(COLOUR_CODE_REGEX), any(Pageable.class))).thenReturn(noProductResult);
 
 		given()
 				.accept(APPLICATION_JSON_VALUE)
@@ -189,6 +194,7 @@ public class ProductControllerTest {
 				.queryParam(PARAMETER_PRODUCT_DESCRIPTION, DESCRIPTION_REGEX)
 				.queryParam(PARAMETER_BARCODE, BARCODE_REGEX)
 				.queryParam(PARAMETER_STROKE, STROKE_REGEX)
+				.queryParam(PARAMETER_COLOUR_CODE, COLOUR_CODE_REGEX)
 		.when()
 				.get(SEARCH_PATH)
 		.then()
@@ -199,7 +205,7 @@ public class ProductControllerTest {
 
 	@Test
 	public void searchShouldHandleOptionalParamRegex() {
-		when(productService.searchProductsByParamValueRegex(isNull(String.class), isNull(String.class), isNull(String.class), isNull(String.class), any(Pageable.class))).thenReturn(defaultProductList);
+		when(productService.searchProductsByParamValueRegex(isNull(String.class), isNull(String.class), isNull(String.class), isNull(String.class), isNull(String.class), any(Pageable.class))).thenReturn(defaultProductList);
 
 		given()
 				.accept(APPLICATION_JSON_VALUE)

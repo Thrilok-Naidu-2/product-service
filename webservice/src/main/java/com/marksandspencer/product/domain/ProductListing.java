@@ -18,14 +18,16 @@ import javax.xml.bind.annotation.XmlType;
 		"productDescription",
         "productType",
         "barcode",
-        "strokeNumber"
-		})
+        "strokeNumber",
+        "colourCode"
+        })
 @XmlType(propOrder = {
 		"productId",
 		"productDescription",
         "productType",
         "barcode",
-        "strokeNumber"
+        "strokeNumber",
+        "colourCode"
 		})
 @JsonRootName(value = "listing")
 //@XmlRootElement(name = "listing")
@@ -46,6 +48,9 @@ public class ProductListing {
     @JsonProperty
     private String strokeNumber;
 
+    @JsonProperty
+    private String colourCode;
+
     public ProductListing() {
 	}
 
@@ -55,6 +60,7 @@ public class ProductListing {
         this.productType = product.getProductType();
         this.barcode = product.getBarcode();
         this.strokeNumber = product.getStrokeNumber();
+        this.colourCode = product.getColourCode();
     }
 
     public String getProductId() {
@@ -97,6 +103,14 @@ public class ProductListing {
         this.strokeNumber = strokeNumber;
     }
 
+    public String getColourCode() {
+        return colourCode;
+    }
+
+    public void setColourCode(final String colourCode) {
+        this.colourCode = colourCode;
+    }
+
     @Override
     public boolean equals(final Object o) {
         if (this == o) {
@@ -115,6 +129,7 @@ public class ProductListing {
                 .append(productType, that.productType)
                 .append(barcode, that.barcode)
                 .append(strokeNumber, that.strokeNumber)
+                .append(colourCode, that.colourCode)
                 .isEquals();
     }
 
@@ -126,6 +141,7 @@ public class ProductListing {
                 .append(productType)
                 .append(barcode)
                 .append(strokeNumber)
+                .append(colourCode)
                 .toHashCode();
     }
 
@@ -137,6 +153,7 @@ public class ProductListing {
                 + ", productType='" + productType + '\''
                 + ", barcode='" + barcode + '\''
                 + ", strokeNumber='" + strokeNumber + '\''
+                + ", colourCode='" + colourCode + '\''
                 + '}';
     }
 }

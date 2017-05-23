@@ -36,6 +36,7 @@ public class ProductFactory {
 		list_one.setProductType("Dress");
 		list_one.setBarcode("06478637");
 		list_one.setStrokeNumber("1137");
+		list_one.setColourCode("Y0");
 
 		final ProductListing list_two = new ProductListing();
 		list_two.setProductId("78945");
@@ -43,6 +44,7 @@ public class ProductFactory {
 		list_two.setProductType("Trousers");
 		list_two.setBarcode("06478638");
 		list_two.setStrokeNumber("1138");
+		list_two.setColourCode("Y1");
 
 		productListings.add(list_one);
 		productListings.add(list_two);

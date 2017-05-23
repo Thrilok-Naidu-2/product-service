@@ -42,8 +42,6 @@ public class ProductServiceTest {
 
     private static final String BARCODE = "999999";
 
-	private static final String STROKE = "123456";
-
 	private static final String PRODUCT_ID_REGEX = "dummyRegex1";
 
 	private static final String PRODUCT_DESCRIPTION_REGEX = "dummyRegex2";
@@ -51,6 +49,8 @@ public class ProductServiceTest {
 	private static final String BARCODE_REGEX = "dummyRegex3";
 
 	private static final String STROKE_REGEX = "dummyRegex4";
+
+	private static final String COLOUR_CODE_REGEX = "dummyRegex5";
 
 	private static final String PRODUCT_CATEGORY = "Casual Wear";
 
@@ -203,18 +203,18 @@ public class ProductServiceTest {
 
 	@Test
 	public void shouldGetProductListingForParameterValuesRegex() {
-		when(productRepository.findByParamsMatchRegex(PRODUCT_ID_REGEX, PRODUCT_DESCRIPTION_REGEX, BARCODE_REGEX, STROKE_REGEX, defaultPageRequest)).thenReturn(defaultPageProductsList);
+		when(productRepository.findByParamsMatchRegex(PRODUCT_ID_REGEX, PRODUCT_DESCRIPTION_REGEX, BARCODE_REGEX, STROKE_REGEX, COLOUR_CODE_REGEX, defaultPageRequest)).thenReturn(defaultPageProductsList);
 
-		final Page<ProductListing> listing = productService.searchProductsByParamValueRegex(PRODUCT_ID_REGEX, PRODUCT_DESCRIPTION_REGEX, BARCODE_REGEX, STROKE_REGEX, defaultPageRequest);
+		final Page<ProductListing> listing = productService.searchProductsByParamValueRegex(PRODUCT_ID_REGEX, PRODUCT_DESCRIPTION_REGEX, BARCODE_REGEX, STROKE_REGEX, COLOUR_CODE_REGEX, defaultPageRequest);
 
 		assertPagedListingSimilarToPagedList(listing, defaultPageProductsList);
 	}
 
 	@Test
 	public void shouldReplaceNullParamValuesWithEmtyStringWhenSearchProductsByParamValueRegex() {
-		when(productRepository.findByParamsMatchRegex("", "", "", "", defaultPageRequest)).thenReturn(defaultPageProductsList);
+		when(productRepository.findByParamsMatchRegex("", "", "", "", "", defaultPageRequest)).thenReturn(defaultPageProductsList);
 
-		final Page<ProductListing> listing = productService.searchProductsByParamValueRegex(null, null, null, null, defaultPageRequest);
+		final Page<ProductListing> listing = productService.searchProductsByParamValueRegex(null, null, null, null, null, defaultPageRequest);
 
 		assertPagedListingSimilarToPagedList(listing, defaultPageProductsList);
 	}
@@ -242,6 +242,7 @@ public class ProductServiceTest {
 			assertThat(pagedListing.getContent().get(i).getProductDescription(), is(pagedProductsList.getContent().get(i).getProductDescription()));
 			assertThat(pagedListing.getContent().get(i).getBarcode(), is(pagedProductsList.getContent().get(i).getBarcode()));
 			assertThat(pagedListing.getContent().get(i).getStrokeNumber(), is(pagedProductsList.getContent().get(i).getStrokeNumber()));
+			assertThat(pagedListing.getContent().get(i).getColourCode(), is(pagedProductsList.getContent().get(i).getColourCode()));
 		}
 	}
 

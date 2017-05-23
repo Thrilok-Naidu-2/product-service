@@ -105,9 +105,10 @@ public class ProductController {
 			@RequestParam(value = "productId", required = false) final String idRegex,
 			@RequestParam(value = "productDescription", required = false) final String descriptionRegex,
 			@RequestParam(value = "barcode", required = false) final String barcodeRegex,
-			@RequestParam(value = "stroke", required = false) final String strokeRegex) {
+			@RequestParam(value = "strokeNumber", required = false) final String strokeRegex,
+			@RequestParam(value = "colourCode", required = false) final String colourCodeRegex) {
 
-		final ProductList productList = new ProductList((PageImpl<ProductListing>) productService.searchProductsByParamValueRegex(idRegex, descriptionRegex, barcodeRegex, strokeRegex, pageable));
+		final ProductList productList = new ProductList((PageImpl<ProductListing>) productService.searchProductsByParamValueRegex(idRegex, descriptionRegex, barcodeRegex, strokeRegex, colourCodeRegex, pageable));
 
 		return new ResponseEntity(productList, HttpStatus.OK);
 	}
