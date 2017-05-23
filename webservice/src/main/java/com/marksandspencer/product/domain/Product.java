@@ -3,12 +3,12 @@ package com.marksandspencer.product.domain;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
-import com.thoughtworks.xstream.annotations.XStreamAlias;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.mapping.Document;
 import org.springframework.data.mongodb.core.mapping.Field;
+
 import javax.xml.bind.annotation.XmlRootElement;
 import javax.xml.bind.annotation.XmlType;
 
@@ -29,8 +29,10 @@ import javax.xml.bind.annotation.XmlType;
         "createdTimestamp",
         "createdOn",
         "lastChange",
-        "strokeNumber"
-		})
+        "strokeNumber",
+        "itemId",
+        "colourCode"
+        })
 @XmlType(propOrder = {
         "productId",
         "productDescription",
@@ -44,8 +46,10 @@ import javax.xml.bind.annotation.XmlType;
         "createdTimestamp",
         "createdOn",
         "lastChange",
-        "strokeNumber"
-		})
+        "strokeNumber",
+        "itemId",
+        "colourCode"
+        })
 @XmlRootElement(name = "product")
 /*
  The @Field annotations are the field names in the Mongo database we want to interact with.
@@ -54,51 +58,56 @@ import javax.xml.bind.annotation.XmlType;
 @Document(collection = "Product")
 public class Product {
 
-	/**
-	 * Please note the attributes below are currently not comprehensive of
-	 * the entire product object.
-	 */
-	@JsonProperty
-	@Id
+    /**
+     * Please note the attributes below are currently not comprehensive of
+     * the entire product object.
+     */
+    @JsonProperty
+    @Id
     @Field(value = "_id")
-	private String productId;
-
-	@JsonProperty
-	private String parentProductId;
-
-	@JsonProperty
-	private String productType;
-
-	@JsonProperty
-	private String merchandiseCat;
-
-	@JsonProperty
-	private String productCategory;
-
-	@JsonProperty
-	private String createdTimestamp;
-
-	@JsonProperty
-	private String createdOn;
-
-	@JsonProperty
-	private String lastChange;
-
-	@JsonProperty
-	private String weight;
-
-	@JsonProperty
-	private String productDescription;
+    private String productId;
 
     @JsonProperty
-	private String barcode;
+    private String parentProductId;
 
     @JsonProperty
-	private String status;
+    private String productType;
 
     @JsonProperty
-    @XStreamAlias("strokeNumber")
+    private String merchandiseCat;
+
+    @JsonProperty
+    private String productCategory;
+
+    @JsonProperty
+    private String createdTimestamp;
+
+    @JsonProperty
+    private String createdOn;
+
+    @JsonProperty
+    private String lastChange;
+
+    @JsonProperty
+    private String weight;
+
+    @JsonProperty
+    private String productDescription;
+
+    @JsonProperty
+    private String barcode;
+
+    @JsonProperty
+    private String status;
+
+    @JsonProperty
     private String strokeNumber;
+
+    @JsonProperty
+    private String itemId;
+
+    @JsonProperty
+    private String colourCode;
 
     public String getProductId() {
         return productId;
@@ -204,55 +213,75 @@ public class Product {
         this.strokeNumber = strokeNumber;
     }
 
-	@Override
-	public boolean equals(final Object o) {
-		if (this == o) {
-			return true;
-		}
+    public String getItemId() {
+        return itemId;
+    }
 
-		if (o == null || getClass() != o.getClass()) {
-			return false;
-		}
+    public void setItemId(final String itemId) {
+        this.itemId = itemId;
+    }
 
-		final Product product = (Product) o;
+    public String getColourCode() {
+        return colourCode;
+    }
 
-		return new EqualsBuilder()
-				.append(productId, product.productId)
-				.append(parentProductId, product.parentProductId)
-				.append(productType, product.productType)
-				.append(merchandiseCat, product.merchandiseCat)
-				.append(productCategory, product.productCategory)
-				.append(createdTimestamp, product.createdTimestamp)
-				.append(createdOn, product.createdOn)
-				.append(lastChange, product.lastChange)
-				.append(weight, product.weight)
-				.append(productDescription, product.productDescription)
-				.append(barcode, product.barcode)
-				.append(status, product.status)
-				.append(strokeNumber, product.strokeNumber)
-				.isEquals();
-	}
+    public void setColourCode(final String colourCode) {
+        this.colourCode = colourCode;
+    }
 
-	@Override
-	public int hashCode() {
-		return new HashCodeBuilder(17, 37)
-				.append(productId)
-				.append(parentProductId)
-				.append(productType)
-				.append(merchandiseCat)
-				.append(productCategory)
-				.append(createdTimestamp)
-				.append(createdOn)
-				.append(lastChange)
-				.append(weight)
-				.append(productDescription)
-				.append(barcode)
-				.append(status)
-				.append(strokeNumber)
-				.toHashCode();
-	}
+    @Override
+    public boolean equals(final Object o) {
+        if (this == o) {
+            return true;
+        }
 
-	@Override
+        if (o == null || getClass() != o.getClass()) {
+            return false;
+        }
+
+        final Product product = (Product) o;
+
+        return new EqualsBuilder()
+                .append(productId, product.productId)
+                .append(parentProductId, product.parentProductId)
+                .append(productType, product.productType)
+                .append(merchandiseCat, product.merchandiseCat)
+                .append(productCategory, product.productCategory)
+                .append(createdTimestamp, product.createdTimestamp)
+                .append(createdOn, product.createdOn)
+                .append(lastChange, product.lastChange)
+                .append(weight, product.weight)
+                .append(productDescription, product.productDescription)
+                .append(barcode, product.barcode)
+                .append(status, product.status)
+                .append(strokeNumber, product.strokeNumber)
+                .append(itemId, product.itemId)
+                .append(colourCode, product.colourCode)
+                .isEquals();
+    }
+
+    @Override
+    public int hashCode() {
+        return new HashCodeBuilder(17, 37)
+                .append(productId)
+                .append(parentProductId)
+                .append(productType)
+                .append(merchandiseCat)
+                .append(productCategory)
+                .append(createdTimestamp)
+                .append(createdOn)
+                .append(lastChange)
+                .append(weight)
+                .append(productDescription)
+                .append(barcode)
+                .append(status)
+                .append(strokeNumber)
+                .append(itemId)
+                .append(colourCode)
+                .toHashCode();
+    }
+
+    @Override
     public String toString() {
         return "Product{"
                 + "productId='" + productId + '\''
@@ -268,6 +297,8 @@ public class Product {
                 + ", barcode='" + barcode + '\''
                 + ", status='" + status + '\''
                 + ", strokeNumber='" + strokeNumber + '\''
+                + ", itemId='" + itemId + '\''
+                + ", colourCode='" + colourCode + '\''
                 + '}';
     }
 }
