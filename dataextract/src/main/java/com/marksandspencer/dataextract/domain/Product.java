@@ -25,7 +25,9 @@ import org.springframework.data.mongodb.core.mapping.Document;
         "createdTimestamp",
         "createdOn",
         "lastChange",
-        "strokeNumber"
+        "strokeNumber",
+        "itemId",
+        "colourCode"
 		})
 // This is the annotation for MongoDB
 @Document(collection = "Product")
@@ -74,6 +76,12 @@ public class Product {
 
     @JsonProperty
     private String strokeNumber;
+
+    @JsonProperty
+    private String itemId;
+
+    @JsonProperty
+    private String colourCode;
 
     public String getProductId() {
         return productId;
@@ -179,6 +187,22 @@ public class Product {
         this.strokeNumber = strokeNumber;
     }
 
+    public String getItemId() {
+        return itemId;
+    }
+
+    public void setItemId(final String itemId) {
+        this.itemId = itemId;
+    }
+
+    public String getColourCode() {
+        return colourCode;
+    }
+
+    public void setColourCode(final String colourCode) {
+        this.colourCode = colourCode;
+    }
+
 	@Override
 	public boolean equals(final Object o) {
 		if (this == o) {
@@ -205,6 +229,8 @@ public class Product {
 				.append(barcode, product.barcode)
 				.append(status, product.status)
 				.append(strokeNumber, product.strokeNumber)
+                .append(itemId, product.itemId)
+                .append(colourCode, product.colourCode)
 				.isEquals();
 	}
 
@@ -224,6 +250,8 @@ public class Product {
 				.append(barcode)
 				.append(status)
 				.append(strokeNumber)
+                .append(itemId)
+                .append(colourCode)
 				.toHashCode();
 	}
 
@@ -243,6 +271,8 @@ public class Product {
                 + ", barcode='" + barcode + '\''
                 + ", status='" + status + '\''
                 + ", strokeNumber='" + strokeNumber + '\''
+                + ", itemId='" + itemId + '\''
+                + ", colourCode='" + colourCode + '\''
                 + '}';
     }
 }

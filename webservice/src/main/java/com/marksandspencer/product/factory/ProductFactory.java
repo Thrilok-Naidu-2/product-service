@@ -90,6 +90,8 @@ public class ProductFactory {
 		product.setStatus("Active");
 		product.setProductType("General");
 		product.setStrokeNumber("100");
+		product.setItemId("G10-1000T");
+		product.setColourCode("Y0");
         product.setCreatedOn(getFormattedDate());
         product.setLastChange(getFormattedDate());
         product.setCreatedTimestamp(getFormattedTimestamp());
@@ -112,6 +114,8 @@ public class ProductFactory {
 		product.setStatus("Active");
 		product.setProductType(productForm.getProductType());
 		product.setStrokeNumber("100");
+		product.setItemId("G10-1000T");
+		product.setColourCode("Y0");
 		product.setProductType(productForm.getProductType());
 		product.setCreatedOn(getFormattedDate());
 		product.setLastChange(getFormattedDate());
