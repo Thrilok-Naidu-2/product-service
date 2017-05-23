@@ -2,21 +2,19 @@ package com.marksandspencer.product.service;
 
 import com.marksandspencer.product.domain.Product;
 import com.marksandspencer.product.domain.ProductListing;
-import com.marksandspencer.product.exception.ProductAlreadyExistsException;
 import com.marksandspencer.product.exception.NoProductFoundException;
+import com.marksandspencer.product.exception.ProductAlreadyExistsException;
 import com.marksandspencer.product.factory.ProductFactory;
 import com.marksandspencer.product.repository.ProductRepository;
 import com.marksandspencer.product.service.impl.ProductServiceImpl;
-import org.junit.Ignore;
 import org.junit.Test;
+import org.mockito.Matchers;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 
 import java.util.Arrays;
-import java.util.Collections;
 import java.util.List;
-
 
 import static org.hamcrest.CoreMatchers.is;
 import static org.junit.Assert.assertNotNull;
@@ -42,24 +40,21 @@ public class ProductServiceTest {
 
     private static final String barcode = "999999";
 
-
     private static final Pageable pageable = null;
 
 	private final String productNo2 = "5678";
 
 	private final List<String> productNos =  Arrays.asList(productId, productNo2);
 
-
-	@Ignore
 	@Test
 	public void shouldGetProductListing() {
 		final ProductRepository productRepository = mock(ProductRepository.class);
 		final ProductServiceImpl productService = new ProductServiceImpl(productRepository);
-		when(productRepository.findAll()).thenReturn(Collections.singletonList(ProductFactory.getProduct()));
+		when(productRepository.findAll((Pageable) Matchers.any())).thenReturn(ProductFactory.getPageProductsList());
 
 		final PageImpl<ProductListing> listing = (PageImpl<ProductListing>) productService.getProductsListings(pageable);
 
-		assertThat(listing.getSize(), is(1));
+		assertThat(listing.getTotalElements(), is(2L));
 		assertThat(listing.getContent().get(0).getProductId(), is(productId));
 		assertThat(listing.getContent().get(0).getProductType(), is(productType));
 		assertThat(listing.getContent().get(0).getProductDescription(), is(productDescription));

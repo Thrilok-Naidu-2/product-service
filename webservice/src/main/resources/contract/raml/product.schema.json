@@ -8,13 +8,53 @@
     "productDescription": {
       "type": "string"
     },
+    "productCategory": {
+      "type": "string"
+    },
+    "weight": {
+      "type": "string"
+    },
+    "parentProductId": {
+      "type": "string"
+    },
+    "merchandiseCat": {
+      "type": "string"
+    },
+    "createdTimestamp": {
+      "type": "string"
+    },
+    "createdOn": {
+      "type": "string"
+    },
+    "lastChange": {
+      "type": "string"
+    },
+    "barcode": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string"
+    },
     "productType": {
+      "type": "string"
+    },
+    "strokeNumber": {
       "type": "string"
     }
   },
   "required": [
     "productId",
     "productDescription",
-    "productType"
+    "productCategory",
+    "weight",
+    "parentProductId",
+    "merchandiseCat",
+    "createdTimestamp",
+    "createdOn",
+    "lastChange",
+    "barcode",
+    "status",
+    "productType",
+    "strokeNumber"
   ]
 }

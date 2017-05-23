@@ -1,0 +1,14 @@
+{
+  "products": [
+    {
+      "productId": "000000000010008565",
+      "productDescription": "*HEAVILY SALTED TORTILLA",
+      "productType": "Z004"
+    },
+    {
+      "productId": "000000000010109125",
+      "productDescription": "*LIGHTLY SALTED TORTILLA",
+      "productType": "Z002"
+    }
+  ]
+}

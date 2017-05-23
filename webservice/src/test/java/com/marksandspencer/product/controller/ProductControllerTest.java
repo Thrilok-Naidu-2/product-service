@@ -56,7 +56,7 @@ public class ProductControllerTest {
 				.standaloneSetup(MockMvcBuilders.standaloneSetup(new ProductController(productService)).setCustomArgumentResolvers(new PageableHandlerMethodArgumentResolver()))
 				.when().get(PRODUCT_PATH + "listing" + "?page=0&size=2")
 				.then().statusCode(HttpStatus.SC_OK)
-				.assertThat().body(matchesJsonSchemaInClasspath("contract/raml/get-products-200.example.json"));
+				.assertThat().body(matchesJsonSchemaInClasspath("contract/raml/get-products-listings-paging-200.example.json"));
 		verify(productService, times(1)).getProductsListings(any());
 	}
 
@@ -67,7 +67,7 @@ public class ProductControllerTest {
 
 		given().accept(MediaType.APPLICATION_JSON_VALUE).standaloneSetup(new ProductController(productService))
                 .when().get(PRODUCT_PATH + getProductPath + productId).then().statusCode(HttpStatus.SC_OK).assertThat()
-                .body(matchesJsonSchemaInClasspath("contract/raml/get-products-productId-200.schema.json"));
+                .body(matchesJsonSchemaInClasspath("contract/raml/get-product-200.schema.json"));
 	}
 
     @Test
@@ -77,7 +77,7 @@ public class ProductControllerTest {
 
         given().accept(MediaType.APPLICATION_XML_VALUE).standaloneSetup(new ProductController(productService))
                 .when().get(PRODUCT_PATH + getProductPath + productId).then().statusCode(HttpStatus.SC_OK).assertThat()
-                .body(matchesXsdInClasspath("contract/raml/get-products-productId-200.schema.xsd"));
+                .body(matchesXsdInClasspath("contract/raml/get-product-200.schema.xsd"));
     }
 
     @Test
@@ -87,7 +87,7 @@ public class ProductControllerTest {
 
 		given().accept(MediaType.APPLICATION_JSON_VALUE).standaloneSetup(new ProductController(productService))
 				.when().get(PRODUCT_PATH + getProductPath + productId).then().statusCode(HttpStatus.SC_NOT_FOUND).assertThat()
-				.body(matchesJsonSchemaInClasspath("contract/raml/common-error-response.schema.json"));
+				.body(matchesJsonSchemaInClasspath("contract/raml/common/common-error-response.schema.json"));
 	}
 
 	@Test
@@ -100,7 +100,7 @@ public class ProductControllerTest {
 				.standaloneSetup(MockMvcBuilders.standaloneSetup(new ProductController(productService)).setCustomArgumentResolvers(new PageableHandlerMethodArgumentResolver()))
 				.when().get(PRODUCT_PATH + "search?productDescription=" + descriptionRegex + "&productId=" + codeRegex + "&page=0&size=2")
 				.then().statusCode(HttpStatus.SC_OK)
-				.assertThat().body(matchesJsonSchemaInClasspath("contract/raml/get-products-schema.json"));
+				.assertThat().body(matchesJsonSchemaInClasspath("contract/raml/get-products-listings-200.schema.json"));
 		verify(productService, times(1)).searchProducts(descriptionRegex, codeRegex, pageRequest);
 	}
 
@@ -112,7 +112,7 @@ public class ProductControllerTest {
 
         given().accept(MediaType.APPLICATION_JSON_VALUE).standaloneSetup(new ProductController(productService))
                 .when().get(PRODUCT_PATH + "details?barcode=999999&status=Active").then().statusCode(HttpStatus.SC_OK)
-                .assertThat().body(matchesJsonSchemaInClasspath("contract/raml/get-products-productId-200.schema.json"));
+                .assertThat().body(matchesJsonSchemaInClasspath("contract/raml/get-product-200.schema.json"));
 	}
 
 
@@ -123,7 +123,7 @@ public class ProductControllerTest {
 
         given().accept(MediaType.APPLICATION_XML_VALUE).standaloneSetup(new ProductController(productService))
                 .when().get(PRODUCT_PATH + "details?barcode=999999&status=Active").then().statusCode(HttpStatus.SC_OK)
-                .assertThat().body(matchesXsdInClasspath("contract/raml/get-products-productId-200.schema.xsd"));
+                .assertThat().body(matchesXsdInClasspath("contract/raml/get-product-200.schema.xsd"));
     }
 
 
