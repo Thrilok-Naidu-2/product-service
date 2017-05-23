@@ -7,7 +7,9 @@ import com.marksandspencer.dataextract.repository.DataExtractStatusRepository;
 import com.marksandspencer.dataextract.repository.ProductRepository;
 import com.marksandspencer.dataextract.service.DataExtractService;
 import org.hamcrest.CoreMatchers;
+import org.junit.After;
 import org.junit.Assert;
+import org.junit.Before;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -46,14 +48,30 @@ public class ExtractIntegrationTest {
     @Autowired
     private ProductRepository productRepository;
 
+    final Product product = new Product();
+
+    @Before
+    public void setup() {
+        product.setProductId("Test001");
+        product.setProductDescription("TestDescription");
+        product.setProductCategory("TestCategory");
+        product.setCreatedTimestamp("2014-01-22T14:56:59.301Z");
+        product.setCreatedOn("2014-01-22T14:56:59.301Z");
+        product.setLastChange("2014-01-22T14:56:59.301Z");
+
+        productRepository.save(product);
+
+    }
+
 
     @Test
     public void extractionStarted() throws InterruptedException {
-
         final String path = baseUrl + port + extractServiceUri;
         final DataExtractStatus dataExtractStatus  = dataExtractStatusRepository.findByExtractName("product");
-        dataExtractStatus.setExtractTime(Instant.now().minus(9, ChronoUnit.HOURS));
-        dataExtractStatusRepository.save(dataExtractStatus);
+        if (dataExtractStatus != null) {
+            dataExtractStatus.setExtractTime(Instant.now().minus(9, ChronoUnit.HOURS));
+            dataExtractStatusRepository.save(dataExtractStatus);
+        }
         given().when().get(path).then().body(CoreMatchers.containsString(Constant.DATA_EXTRACTION_HAS_STARTED_MESSAGE)).statusCode(201);
     }
 
@@ -71,16 +89,6 @@ public class ExtractIntegrationTest {
     @Test
     public void checkDownloadExtractContent() throws UnsupportedEncodingException, InterruptedException {
         final String path = baseUrl + port + extractServiceUri;
-
-        final Product product = new Product();
-        product.setProductId("Test001");
-        product.setProductDescription("TestDescription");
-        product.setProductCategory("TestCategory");
-        product.setCreatedTimestamp("2014-01-22T14:56:59.301Z");
-        product.setCreatedOn("2014-01-22T14:56:59.301Z");
-        product.setLastChange("2014-01-22T14:56:59.301Z");
-
-        productRepository.save(product);
         final DataExtractStatus dataExtractStatus  = dataExtractStatusRepository.findByExtractName("product");
         dataExtractStatus.setExtractTime(Instant.now().minus(9, ChronoUnit.HOURS));
         dataExtractStatusRepository.save(dataExtractStatus);
@@ -92,6 +100,10 @@ public class ExtractIntegrationTest {
         final String decodedSasUri = URLDecoder.decode(sasUri, "UTF-8");
         final String blobContent = given().when().get(decodedSasUri).then().extract().asString();
         Assert.assertTrue(blobContent.contains(product.getProductId()));
+    }
+
+    @After
+    public void teardown() {
         productRepository.delete(product.getProductId());
     }
 
