@@ -28,17 +28,21 @@ public class ProductFactory {
 	 */
 	public static PageImpl<ProductListing> getProductList() {
 
-		final List<ProductListing> productListings  = new ArrayList<ProductListing>();
+		final List<ProductListing> productListings  = new ArrayList<>();
 
 		final ProductListing list_one = new ProductListing();
 		list_one.setProductId("1234");
 		list_one.setProductDescription("Lovely black dress");
 		list_one.setProductType("Dress");
+		list_one.setBarcode("06478637");
+		list_one.setStrokeNumber("1137");
 
 		final ProductListing list_two = new ProductListing();
 		list_two.setProductId("78945");
 		list_two.setProductDescription("Suave blue trousers");
 		list_two.setProductType("Trousers");
+		list_two.setBarcode("06478638");
+		list_two.setStrokeNumber("1138");
 
 		productListings.add(list_one);
 		productListings.add(list_two);

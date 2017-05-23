@@ -34,6 +34,7 @@ public class I0016Parser {
                     product.setCreatedOn(article.getCreatedOn());
                     product.setLastChange(article.getLastChange());
                     product.setStatus(ProductConstants.statusCodeMap.get(article.getCreationStatus()));
+                    product.setStrokeNumber(article.getStrokeNumber());
 
                     for (I0016Message.Uom uom : article.getUomList()) {
                         if (uom.getEan() != null) {

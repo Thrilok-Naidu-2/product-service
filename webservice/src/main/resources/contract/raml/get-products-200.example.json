@@ -5,12 +5,16 @@
         {
           "productId": "000000000010008565",
           "productDescription": "*HEAVILY SALTED TORTILLA",
-          "productType": "Z004"
+          "productType": "Z004",
+          "barcode": "06478637",
+          "strokeNumber": "1137"
         },
         {
           "productId": "000000000010009125",
           "productDescription": "*LIGHTLY SALTED TORTILLA",
-          "productType": "Z002"
+          "productType": "Z002",
+          "barcode": "06478638",
+          "strokeNumber": "1138"
         }
       ],
       "totalElements": 2,

@@ -10,6 +10,7 @@ import com.marksandspencer.product.service.impl.ProductServiceImpl;
 import io.restassured.module.mockmvc.RestAssuredMockMvc;
 import org.junit.Before;
 import org.junit.Test;
+import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
@@ -28,6 +29,7 @@ import static org.apache.http.HttpStatus.SC_OK;
 import static org.hamcrest.Matchers.equalTo;
 import static org.mockito.Matchers.any;
 import static org.mockito.Matchers.eq;
+import static org.mockito.Matchers.isNull;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
@@ -59,6 +61,8 @@ public class ProductControllerTest {
 
 	private static final String PARAMETER_BARCODE = "barcode";
 
+	private static final String PARAMETER_STROKE = "stroke";
+
 	private static final String PARAMETER_STATUS = "status";
 
 	private static final String BARCODE = "999999";
@@ -70,6 +74,14 @@ public class ProductControllerTest {
 	private final PageImpl<ProductListing> defaultProductList = ProductFactory.getProductList();
 
 	private final ProductService productService = mock(ProductServiceImpl.class);
+
+	public static final String PRODUCT_ID_REGEX = "dummyRegex1";
+
+	public static final String DESCRIPTION_REGEX = "dummyRegex2";
+
+	public static final String BARCODE_REGEX = "dummyRegex3";
+
+	public static final String STROKE_REGEX = "dummyRegex4";
 
 	@Before
 	public void setup() {
@@ -137,46 +149,21 @@ public class ProductControllerTest {
 	}
 
 	@Test
-	public void searchShouldFindAllProductsIfNoQueryParameterSet() {
-		when(productService.getProductsListings(any(Pageable.class))).thenReturn(defaultProductList);
-
-		given()
-				.accept(APPLICATION_JSON_VALUE)
-		.when()
-				.get(SEARCH_PATH)
-		.then()
-				.statusCode(SC_OK)
-				.body(matchesJsonSchemaInClasspath("contract/raml/get-products-schema.json"))
-				.body("products.listing.content.size()", equalTo(defaultProductList.getContent().size()));
-	}
-
-	@Test
-	public void searchResultHasEmptyProductListWhenNoProductFound() {
-		final PageImpl<ProductListing> noProductResult = new PageImpl<>(Collections.emptyList());
-
-		when(productService.getProductsListings(any(Pageable.class))).thenReturn(noProductResult);
-
-		given()
-				.accept(APPLICATION_JSON_VALUE)
-		.when()
-				.get(SEARCH_PATH)
-		.then()
-				.statusCode(SC_OK).body(matchesJsonSchemaInClasspath("contract/raml/get-products-schema.json"))
-				.body("products.listing.content.size()", equalTo(0));
-	}
-
-	@Test
-	public void searchIsPaginated() {
+	public void shouldGetPaginatedProductListWhenSearchByParamValueRegex() {
 		final int pageNo = 0;
 		final int pageSize = 2;
 		final int totalElements = 10;
 		final PageRequest pageRequest = new PageRequest(pageNo, pageSize);
 		final PageImpl<ProductListing> productList = new PageImpl<>(defaultProductList.getContent(), pageRequest, totalElements);
 
-		when(productService.getProductsListings(pageRequest)).thenReturn(productList);
+		when(productService.searchProductsByParamValueRegex(eq(PRODUCT_ID_REGEX), eq(DESCRIPTION_REGEX), eq(BARCODE_REGEX), eq(STROKE_REGEX), eq(pageRequest))).thenReturn(productList);
 
 		given()
 				.accept(APPLICATION_JSON_VALUE)
+				.queryParam(PARAMETER_PRODUCT_ID, PRODUCT_ID_REGEX)
+				.queryParam(PARAMETER_PRODUCT_DESCRIPTION, DESCRIPTION_REGEX)
+				.queryParam(PARAMETER_BARCODE, BARCODE_REGEX)
+				.queryParam(PARAMETER_STROKE, STROKE_REGEX)
 				.queryParam(PARAMETER_PAGE_NO, pageNo)
 				.queryParam(PARAMETER_PAGE_SIZE, pageSize)
 		.when()
@@ -184,22 +171,38 @@ public class ProductControllerTest {
 		.then()
 				.statusCode(SC_OK)
 				.body(matchesJsonSchemaInClasspath("contract/raml/get-products-schema.json"))
+				.body("products.listing.content.size()", equalTo(productList.getContent().size()))
 				.body("products.listing.size",  equalTo(pageSize))
 				.body("products.listing.number",  equalTo(pageNo))
 				.body("products.listing.totalElements",  equalTo(totalElements));
 	}
 
 	@Test
-	public void shouldFindProductByDescriptionAndCodeRegex() {
-		final String descriptionRegex = "dummy1";
-		final String productIdRegex = "dummy2";
+	public void shouldGetEmptyProductListWhenSearchFoundNoProduct() {
+		final Page<ProductListing> noProductResult = new PageImpl<>(Collections.emptyList());
 
-		when(productService.searchProducts(eq(descriptionRegex), eq(productIdRegex), any(Pageable.class))).thenReturn(defaultProductList);
+		when(productService.searchProductsByParamValueRegex(eq(PRODUCT_ID_REGEX), eq(DESCRIPTION_REGEX), eq(BARCODE_REGEX), eq(STROKE_REGEX), any(Pageable.class))).thenReturn(noProductResult);
 
 		given()
 				.accept(APPLICATION_JSON_VALUE)
-				.queryParam(PARAMETER_PRODUCT_DESCRIPTION, descriptionRegex)
-				.queryParam(PARAMETER_PRODUCT_ID, productIdRegex)
+				.queryParam(PARAMETER_PRODUCT_ID, PRODUCT_ID_REGEX)
+				.queryParam(PARAMETER_PRODUCT_DESCRIPTION, DESCRIPTION_REGEX)
+				.queryParam(PARAMETER_BARCODE, BARCODE_REGEX)
+				.queryParam(PARAMETER_STROKE, STROKE_REGEX)
+		.when()
+				.get(SEARCH_PATH)
+		.then()
+				.statusCode(SC_OK)
+				.body(matchesJsonSchemaInClasspath("contract/raml/get-products-schema.json"))
+				.body("products.listing.content.size()", equalTo(0));
+	}
+
+	@Test
+	public void searchShouldHandleOptionalParamRegex() {
+		when(productService.searchProductsByParamValueRegex(isNull(String.class), isNull(String.class), isNull(String.class), isNull(String.class), any(Pageable.class))).thenReturn(defaultProductList);
+
+		given()
+				.accept(APPLICATION_JSON_VALUE)
 		.when()
 				.get(SEARCH_PATH)
 		.then()

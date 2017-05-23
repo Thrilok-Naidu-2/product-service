@@ -8,11 +8,9 @@ import com.marksandspencer.product.repository.ProductRepository;
 import com.marksandspencer.product.service.ProductService;
 import org.apache.commons.lang.StringUtils;
 import org.springframework.data.domain.Page;
-import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
-import java.util.ArrayList;
 import java.util.List;
 
 @Service
@@ -28,7 +26,7 @@ public class ProductServiceImpl implements ProductService {
 	@Override
 	public Page<ProductListing> getProductsListings(final Pageable pageable) {
 		final Page<Product> pageProduct = productRepository.findAll(pageable);
-		final Page<ProductListing> pageProductListing = pageProduct.map(r -> new ProductListing(r.getProductId(), r.getProductDescription(), r.getProductType()));
+		final Page<ProductListing> pageProductListing = pageProduct.map(product -> new ProductListing(product));
 		return pageProductListing;
 	}
 
@@ -82,22 +80,28 @@ public class ProductServiceImpl implements ProductService {
 	}
 
 	@Override
-	public PageImpl<ProductListing> searchProducts(final String productDescription, final String productCode, final Pageable pageable) {
+	public Page<ProductListing> searchProductsByParamValueRegex(final String productIdRegex, final String productDescriptionRegex, final String barcodeRegex, final String strokeRegex, final Pageable pageable) {
+		final Page<Product> pageProduct = findByParamsMatchRegex(productIdRegex, productDescriptionRegex, barcodeRegex, strokeRegex, pageable);
+		final Page<ProductListing> pageProductListing = pageProduct.map(product -> new ProductListing(product));
+		return pageProductListing;
+	}
 
-		PageImpl<Product> pageProduct = new PageImpl<>(new ArrayList<>());
-		if (StringUtils.isNotEmpty(productDescription) && StringUtils.isNotEmpty(productCode)) {
-			pageProduct = productRepository.findByProductDescriptionMatchesRegexAndProductIdMatchesRegex(pageable, productDescription, productCode);
-		} else if (StringUtils.isNotEmpty(productDescription) && StringUtils.isEmpty(productCode)) {
-			pageProduct = productRepository.findByProductDescriptionMatchesRegex(pageable, productDescription);
-		} else if (StringUtils.isEmpty(productDescription) && StringUtils.isNotEmpty(productCode)) {
-			pageProduct = productRepository.findByProductIdMatchesRegex(pageable, productCode);
-		}
-		final Page<ProductListing> pageProductListing = pageProduct.map(r -> new ProductListing(r.getProductId(), r.getProductDescription(), r.getProductType()));
-		return (PageImpl<ProductListing>) pageProductListing;
+	/**
+	 * Adapter method to the repository #findByParamsMatchRegex(...) method to handle null parameter values to mach the requirements. The repository method fails on null regex values while we want it to be interpreted as
+	 * an 'all' wildcard. Replacing null values with empty string ensures this.
+	 * ideally this transformation should be in the repository layer but this trade-off was made to keep the architecture simple, using the spring data interface directly instead of
+	 * introducing a proxy class.
+	 */
+	private Page<Product> findByParamsMatchRegex(final String productIdRegex, final String productDescriptionRegex, final String barcodeRegex, final String strokeRegex, final Pageable pageable) {
+		return productRepository.findByParamsMatchRegex(nullAsEmptyStr(productIdRegex), nullAsEmptyStr(productDescriptionRegex), nullAsEmptyStr(barcodeRegex), nullAsEmptyStr(strokeRegex), pageable);
+	}
 
+    private static String nullAsEmptyStr(final String parameter) {
+		return parameter != null ? parameter : "";
 	}
 
 	private void save(final Product Product) {
-        productRepository.save(Product);
-    }
+		productRepository.save(Product);
+	}
+
 }
