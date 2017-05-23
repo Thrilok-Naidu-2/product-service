@@ -31,6 +31,12 @@
     },
     "strokeNumber": {
       "type": "string"
+    },
+    "itemId": {
+      "type": "string"
+    },
+    "colourCode": {
+      "type": "string"
     }
   },
   "required": [
@@ -43,6 +49,8 @@
     "barcode",
     "status",
     "productType",
-    "strokeNumber"
+    "strokeNumber",
+    "itemId",
+    "colourCode"
   ]
 }

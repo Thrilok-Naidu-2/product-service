@@ -17,6 +17,8 @@
                 <xs:element type="xs:string" name="createdOn" minOccurs="1"/>
                 <xs:element type="xs:string" name="lastChange" minOccurs="1"/>
                 <xs:element name="strokeNumber" type="xs:string" minOccurs="1"/>
+                <xs:element name="itemId" type="xs:string" minOccurs="1"/>
+                <xs:element name="colourCode" type="xs:string" minOccurs="1"/>
             </xs:sequence>
         </xs:complexType>
     </xs:element>
