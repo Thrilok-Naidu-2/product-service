@@ -247,4 +247,19 @@ public class ProductControllerTest {
 				.body(matchesXsdInClasspath("contract/raml/get-products-productId-200.schema.xsd"));
     }
 
+	@Test
+	public void shouldGet404ForUnavailableProductByBarcodeAndStatus() {
+		when(productService.getProductByBarcodeAndStatus(BARCODE, STATUS)).thenThrow(new NoProductFoundException("No product with barcode " + BARCODE + " and " + STATUS + " found."));
+
+		given()
+				.accept(MediaType.APPLICATION_JSON_VALUE)
+				.queryParam(PARAMETER_BARCODE, BARCODE)
+				.queryParam(PARAMETER_STATUS, STATUS)
+		.when()
+				.get(DETAILS_PATH)
+		.then()
+				.statusCode(SC_NOT_FOUND)
+				.body(matchesJsonSchemaInClasspath("contract/raml/common-error-response.schema.json"));
+	}
+
 }

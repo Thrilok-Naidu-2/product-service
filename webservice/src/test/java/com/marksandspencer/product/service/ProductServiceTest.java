@@ -202,6 +202,20 @@ public class ProductServiceTest {
 	}
 
 	@Test
+	public void shouldThrowNoProductFoundExceptionForBarcodeAndStatus() {
+		final Product product = ProductFactory.getProduct();
+		final String barcode = product.getBarcode();
+		final String status = product.getStatus();
+		when(productRepository.findProductByBarcodeAndStatus(barcode, status)).thenReturn(null);
+		try {
+			productService.getProductByBarcodeAndStatus(barcode, status);
+			fail("Expected an exception to be thrown as the product does not exist" );
+		} catch (NoProductFoundException e) {
+			assertTrue(e.getMessage().equalsIgnoreCase("Product with barcode " + barcode + " and status " + status + " could not be found."));
+		}
+	}
+
+	@Test
 	public void shouldGetProductListingForParameterValuesRegex() {
 		when(productRepository.findByParamsMatchRegex(PRODUCT_ID_REGEX, PRODUCT_DESCRIPTION_REGEX, BARCODE_REGEX, STROKE_REGEX, COLOUR_CODE_REGEX, defaultPageRequest)).thenReturn(defaultPageProductsList);
 

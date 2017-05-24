@@ -76,7 +76,11 @@ public class ProductServiceImpl implements ProductService {
 
 	@Override
 	public Product getProductByBarcodeAndStatus(final String barcode, final String status) {
-		return productRepository.findProductByBarcodeAndStatus(barcode, status);
+		final Product product = productRepository.findProductByBarcodeAndStatus(barcode, status);
+		if (product == null) {
+			throw new NoProductFoundException("Product with barcode " + barcode + " and status " + status + " could not be found.");
+		}
+		return product;
 	}
 
 	@Override
