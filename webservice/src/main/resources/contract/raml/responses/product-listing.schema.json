@@ -10,11 +10,23 @@
     },
     "productType": {
       "type": "string"
+    },
+    "barcode": {
+      "type": "string"
+    },
+    "strokeNumber": {
+      "type": "string"
+    },
+    "colourCode": {
+      "type": "string"
     }
   },
   "required": [
     "productId",
     "productDescription",
-    "productType"
+    "productType",
+    "barcode",
+    "strokeNumber",
+    "colourCode"
   ]
 }

@@ -10,6 +10,9 @@
                             <xs:element name="productId" type="xs:string" minOccurs="1"/>
                             <xs:element name="productDescription" type="xs:string" minOccurs="1"/>
                             <xs:element name="productType" type="xs:string" minOccurs="1"/>
+                            <xs:element name="barcode" type="xs:string" minOccurs="1"/>
+                            <xs:element name="strokeNumber" type="xs:string" minOccurs="1"/>
+                            <xs:element name="colourCode" type="xs:string" minOccurs="1"/>
                         </xs:sequence>
                     </xs:complexType>
                 </xs:element>
