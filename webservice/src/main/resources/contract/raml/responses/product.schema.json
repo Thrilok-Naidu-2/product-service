@@ -1,0 +1,68 @@
+{
+  "$schema": "http://json-schema.org/draft-04/schema#",
+  "type": "object",
+  "properties": {
+    "productId": {
+      "type": "string"
+    },
+    "productDescription": {
+      "type": "string"
+    },
+    "productCategory": {
+      "type": "string"
+    },
+    "weight": {
+      "type": "string"
+    },
+    "parentProductId": {
+      "type": "string"
+    },
+    "merchandiseCat": {
+      "type": "string"
+    },
+    "createdTimestamp": {
+      "type": "string"
+    },
+    "createdOn": {
+      "type": "string"
+    },
+    "lastChange": {
+      "type": "string"
+    },
+    "barcode": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string"
+    },
+    "productType": {
+      "type": "string"
+    },
+    "strokeNumber": {
+      "type": "string"
+    },
+    "itemId": {
+      "type": "string"
+    },
+    "colourCode": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "productId",
+    "productDescription",
+    "productCategory",
+    "weight",
+    "parentProductId",
+    "merchandiseCat",
+    "createdTimestamp",
+    "createdOn",
+    "lastChange",
+    "barcode",
+    "status",
+    "productType",
+    "strokeNumber",
+    "itemId",
+    "colourCode"
+  ]
+}

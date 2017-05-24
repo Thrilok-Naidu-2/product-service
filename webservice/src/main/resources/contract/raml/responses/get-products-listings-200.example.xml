@@ -4,10 +4,16 @@
 		<productId>1234</productId>
 		<productDescription>Black Dress</productDescription>
 		<productType>Lovely black dress</productType>
+		<barcode>596032</barcode>
+		<strokeNumber>10330</strokeNumber>
+		<colourCode>Y0</colourCode>
 	</listing>
 	<listing>
 		<productId>7845</productId>
 		<productDescription>Blue Trousers</productDescription>
 		<productType>Suave blue trousers</productType>
+		<barcode>596032</barcode>
+		<strokeNumber>10330</strokeNumber>
+		<colourCode>Y0</colourCode>
 	</listing>
 </products>
