@@ -56,7 +56,7 @@ public class ProductFactory {
 	}
 
 	public static List<Product> getProductsList() {
-		final List list = new ArrayList();
+		final List<Product> list = new ArrayList<Product>();
 		list.add(ProductFactory.getProduct(DEFAULT_PRODUCT_ID));
 		list.add(ProductFactory.getProduct("5678"));
 		return list;

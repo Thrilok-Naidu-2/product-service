@@ -7,6 +7,7 @@ import com.marksandspencer.product.exception.NoProductFoundException;
 import com.marksandspencer.product.factory.ProductFactory;
 import com.marksandspencer.product.service.ProductService;
 import com.marksandspencer.product.service.impl.ProductServiceImpl;
+import io.restassured.http.ContentType;
 import io.restassured.module.mockmvc.RestAssuredMockMvc;
 import org.junit.Before;
 import org.junit.Test;
@@ -19,6 +20,7 @@ import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvcBuilder;
 import org.springframework.test.web.servlet.setup.MockMvcBuilders;
 
+import java.util.Arrays;
 import java.util.Collections;
 
 import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInClasspath;
@@ -108,7 +110,7 @@ public class ProductControllerTest {
 				.get(LISTING_PATH)
 		.then()
 				.statusCode(SC_OK)
-				.body(matchesJsonSchemaInClasspath("contract/raml/get-products-200.example.json"));
+				.body(matchesJsonSchemaInClasspath("contract/raml/responses/get-products-listings-paging-200.schema.json"));
 
 		verify(productService, times(1)).getProductsListings(any(Pageable.class));
 	}
@@ -123,7 +125,7 @@ public class ProductControllerTest {
 				.get(SINGLE_RESOURCE_PATH)
 		.then()
 				.statusCode(SC_OK)
-				.body(matchesJsonSchemaInClasspath("contract/raml/get-products-productId-200.schema.json"));
+				.body(matchesJsonSchemaInClasspath("contract/raml/responses/get-product-200.schema.json"));
 	}
 
     @Test
@@ -136,7 +138,7 @@ public class ProductControllerTest {
 				.get(SINGLE_RESOURCE_PATH)
 		.then()
 				.statusCode(SC_OK)
-				.body(matchesXsdInClasspath("contract/raml/get-products-productId-200.schema.xsd"));
+				.body(matchesXsdInClasspath("contract/raml/responses/get-product-200.schema.xsd"));
     }
 
     @Test
@@ -149,7 +151,7 @@ public class ProductControllerTest {
 				.get(SINGLE_RESOURCE_PATH)
 		.then()
 				.statusCode(SC_NOT_FOUND)
-				.body(matchesJsonSchemaInClasspath("contract/raml/common-error-response.schema.json"));
+				.body(matchesJsonSchemaInClasspath("contract/raml/common/common-error-response.schema.json"));
 	}
 
 	@Test
@@ -175,7 +177,7 @@ public class ProductControllerTest {
 				.get(SEARCH_PATH)
 		.then()
 				.statusCode(SC_OK)
-				.body(matchesJsonSchemaInClasspath("contract/raml/get-products-schema.json"))
+				.body(matchesJsonSchemaInClasspath("contract/raml/responses/get-products-listings-paging-200.schema.json"))
 				.body("products.listing.content.size()", equalTo(productList.getContent().size()))
 				.body("products.listing.size",  equalTo(pageSize))
 				.body("products.listing.number",  equalTo(pageNo))
@@ -185,7 +187,6 @@ public class ProductControllerTest {
 	@Test
 	public void shouldGetEmptyProductListWhenSearchFoundNoProduct() {
 		final Page<ProductListing> noProductResult = new PageImpl<>(Collections.emptyList());
-
 		when(productService.searchProductsByParamValueRegex(eq(PRODUCT_ID_REGEX), eq(DESCRIPTION_REGEX), eq(BARCODE_REGEX), eq(STROKE_REGEX), eq(COLOUR_CODE_REGEX), any(Pageable.class))).thenReturn(noProductResult);
 
 		given()
@@ -199,7 +200,7 @@ public class ProductControllerTest {
 				.get(SEARCH_PATH)
 		.then()
 				.statusCode(SC_OK)
-				.body(matchesJsonSchemaInClasspath("contract/raml/get-products-schema.json"))
+				.body(matchesJsonSchemaInClasspath("contract/raml/responses/get-products-listings-paging-200.schema.json"))
 				.body("products.listing.content.size()", equalTo(0));
 	}
 
@@ -213,7 +214,7 @@ public class ProductControllerTest {
 				.get(SEARCH_PATH)
 		.then()
 				.statusCode(SC_OK)
-				.body(matchesJsonSchemaInClasspath("contract/raml/get-products-schema.json"))
+				.body(matchesJsonSchemaInClasspath("contract/raml/responses/get-products-listings-paging-200.schema.json"))
 				.body("products.listing.content.size()", equalTo(defaultProductList.getContent().size()));
 	}
 
@@ -229,22 +230,47 @@ public class ProductControllerTest {
 				.get(DETAILS_PATH)
 		.then()
 				.statusCode(SC_OK)
-				.body(matchesJsonSchemaInClasspath("contract/raml/get-products-productId-200.schema.json"));
+				.body(matchesJsonSchemaInClasspath("contract/raml/responses/get-product-200.schema.json"));
 	}
 
     @Test
     public void shouldGetProductByBarcodeAndStatusForXml() {
-        when(productService.getProductByBarcodeAndStatus(BARCODE, STATUS)).thenReturn(defaultProduct);
+	    when(productService.getProductByBarcodeAndStatus(BARCODE, STATUS)).thenReturn(defaultProduct);
 
-        given()
-				.accept(MediaType.APPLICATION_XML_VALUE)
-				.queryParam(PARAMETER_BARCODE, BARCODE)
-				.queryParam(PARAMETER_STATUS, STATUS)
-		.when()
-				.get(DETAILS_PATH)
-		.then()
-				.statusCode(SC_OK)
-				.body(matchesXsdInClasspath("contract/raml/get-products-productId-200.schema.xsd"));
+	    given()
+			    .accept(MediaType.APPLICATION_XML_VALUE)
+			    .queryParam(PARAMETER_BARCODE, BARCODE)
+			    .queryParam(PARAMETER_STATUS, STATUS)
+			    .when()
+			    .get(DETAILS_PATH)
+			    .then()
+			    .statusCode(SC_OK)
+			    .body(matchesXsdInClasspath("contract/raml/responses/get-product-200.schema.xsd"));
     }
+
+	@Test
+	public void shouldGetProductsByPostProductIdsForJson() {
+		when(productService.getProductByProductId(Arrays.asList(new String[] {"1234", "5678"}))).thenReturn(ProductFactory.getProductsList());
+
+		given().accept(MediaType.APPLICATION_JSON_VALUE)
+				.contentType(ContentType.JSON).body("{ \"productId\": [\"1234\", \"5678\"]}")
+				.when().post(DETAILS_PATH).then().statusCode(SC_OK)
+				.assertThat().body(matchesJsonSchemaInClasspath("contract/raml/responses/get-products-200.schema.json"));
+	}
+
+	@Test
+	public void shouldGetProductsByPostProductIdsForXml() {
+		when(productService.getProductByProductId(Arrays.asList(new String[] {"1234", "5678"}))).thenReturn(ProductFactory.getProductsList());
+
+		given().accept(MediaType.APPLICATION_XML_VALUE)
+				.contentType(ContentType.XML).body("<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n"
+				+ "<products>\n"
+				+ "    <productId>1234</productId>\n"
+				+ "    <productId>5678</productId>\n"
+				+ "</products>")
+				.when().post(DETAILS_PATH).then().statusCode(SC_OK)
+				.assertThat().body(matchesXsdInClasspath("contract/raml/responses/get-products-200.schema.xsd"));
+	}
+
 
 }
