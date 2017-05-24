@@ -24,7 +24,7 @@
               "type": "boolean"
             },
             "sort": {
-              "type": "string"
+              "type": ["object", "null"]
             },
             "first": {
               "type": "boolean"

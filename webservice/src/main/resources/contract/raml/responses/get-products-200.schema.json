@@ -7,9 +7,9 @@
       "items": {
         "$ref": "product.schema.json"
       }
-    },
-    "required": [
-      "products"
-    ]
-  }
+    }},
+  "required": [
+    "products"
+  ]
+
 }
