@@ -250,7 +250,7 @@ public class ProductControllerTest {
 
 	@Test
 	public void shouldGetProductsByPostProductIdsForJson() {
-		when(productService.getProductByProductId(Arrays.asList(new String[] {"1234", "5678"}))).thenReturn(ProductFactory.getProductsList());
+		when(productService.getProductByAttribute("productId", Arrays.asList(new String[] {"1234", "5678"}))).thenReturn(ProductFactory.getProductsList());
 
 		given().accept(MediaType.APPLICATION_JSON_VALUE)
 				.contentType(ContentType.JSON).body("{ \"productId\": [\"1234\", \"5678\"]}")
@@ -260,7 +260,7 @@ public class ProductControllerTest {
 
 	@Test
 	public void shouldGetProductsByPostProductIdsForXml() {
-		when(productService.getProductByProductId(Arrays.asList(new String[] {"1234", "5678"}))).thenReturn(ProductFactory.getProductsList());
+		when(productService.getProductByAttribute("productId", Arrays.asList(new String[] {"1234", "5678"}))).thenReturn(ProductFactory.getProductsList());
 
 		given().accept(MediaType.APPLICATION_XML_VALUE)
 				.contentType(ContentType.XML).body("<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n"

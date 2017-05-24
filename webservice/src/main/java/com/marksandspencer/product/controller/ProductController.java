@@ -6,11 +6,13 @@ import com.github.fge.jackson.JsonLoader;
 import com.github.fge.jsonschema.core.report.ProcessingReport;
 import com.github.fge.jsonschema.main.JsonSchemaFactory;
 import com.github.fge.jsonschema.main.JsonValidator;
-import com.marksandspencer.product.domain.AttributeValues;
+import com.marksandspencer.product.domain.ItemIds;
 import com.marksandspencer.product.domain.Product;
+import com.marksandspencer.product.domain.ProductIds;
 import com.marksandspencer.product.domain.ProductList;
 import com.marksandspencer.product.domain.ProductListing;
 import com.marksandspencer.product.domain.ProductsList;
+import com.marksandspencer.product.domain.SearchableValues;
 import com.marksandspencer.product.domain.response.MessageResponse;
 import com.marksandspencer.product.exception.NoProductFoundException;
 import com.marksandspencer.product.service.ProductService;
@@ -38,7 +40,11 @@ public class ProductController {
 
 	private final ProductService productService;
 
-	private final String schemaUrl = "/contract/raml/requests/request-details-products-productIds.schema.json";
+	private final String RAML_REQUEST_PATH = "/contract/raml/requests";
+
+	private final String RAML_POST_PRODUCT_IDS_PATH = RAML_REQUEST_PATH + "/request-details-products-productIds.schema.json";
+
+	private final String RAML_POST_ITEM_IDS_PATH = RAML_REQUEST_PATH + "/request-details-products-itemIds.schema.json";
 
 	ProductController(final ProductService productService) {
 		this.productService = productService;
@@ -114,21 +120,21 @@ public class ProductController {
 	}
 
 	@RequestMapping(value = "/v1/details", method = RequestMethod.POST , consumes = {"application/json", "application/xml"})
-	public ResponseEntity getProductId(@Valid @RequestBody final AttributeValues values) {
-		return getProductsByAttributeValues("productId", values);
+	public ResponseEntity getProductId(@Valid @RequestBody final ProductIds productIds) {
+		return getProductsByAttributeValues(ItemIds.class, RAML_POST_PRODUCT_IDS_PATH, "productId", productIds);
 	}
 
 	@RequestMapping(value = "/v1/details/item", method = RequestMethod.POST , consumes = {"application/json", "application/xml"})
-	public ResponseEntity getProductsByItemId(@Valid @RequestBody final AttributeValues values) {
-		return getProductsByAttributeValues("itemId", values);
+	public ResponseEntity getProductsByItemId(@Valid @RequestBody final ItemIds itemIds) {
+		return getProductsByAttributeValues(ItemIds.class, RAML_POST_ITEM_IDS_PATH, "itemId", itemIds);
 	}
 
-	public ResponseEntity getProductsByAttributeValues(final String attribute, final AttributeValues values) {
+	public ResponseEntity getProductsByAttributeValues(final Class schemaClass, final String schemaUrl, final String attribute, final SearchableValues searchValues) {
 		final MessageResponse msg = new MessageResponse();
 		try {
-			final ProcessingReport report = getJsonValidationReport(values);
+			final ProcessingReport report = getJsonValidationReport(schemaClass, schemaUrl, searchValues);
 			if (report.isSuccess()) {
-				return new ResponseEntity<>(new ProductsList(productService.getProductByAttribute(attribute, values.getAttributeValues())), HttpStatus.OK);
+				return new ResponseEntity<>(new ProductsList(productService.getProductByAttribute(attribute, searchValues.getSearchValues())), HttpStatus.OK);
 			} else {
 				msg.setMessage(report.toString());
 				return new ResponseEntity<>(msg, HttpStatus.BAD_REQUEST);
@@ -145,11 +151,11 @@ public class ProductController {
 		return new ResponseEntity<>(new MessageResponse(ex.getMessage()), HttpStatus.NOT_FOUND);
 	}
 
-	private ProcessingReport getJsonValidationReport(final Object attributeValues) throws IOException {
-		final URL schemaUrl =  AttributeValues.class.getResource(this.schemaUrl);
+	private ProcessingReport getJsonValidationReport(final Class schemaClass, final String schemaPath, final Object values) throws IOException {
+		final URL schemaUrl =  schemaClass.getResource(schemaPath);
 		final ObjectMapper mapper = new ObjectMapper();
 		final JsonNode schema = JsonLoader.fromURL(schemaUrl);
-		final JsonNode node = mapper.valueToTree(attributeValues);
+		final JsonNode node = mapper.valueToTree(values);
 		final JsonValidator validator = JsonSchemaFactory.byDefault().getValidator();
 		return validator.validateUnchecked(schema, node, true);
 	}

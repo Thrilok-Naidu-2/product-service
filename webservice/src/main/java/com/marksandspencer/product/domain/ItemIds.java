@@ -5,29 +5,34 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
+
 import javax.xml.bind.annotation.XmlRootElement;
 import javax.xml.bind.annotation.XmlType;
 import java.util.List;
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @JsonPropertyOrder({
-        "attributeValues"
+        "itemId"
         })
 @XmlType(propOrder = {
-        "attributeValues"
+        "itemId"
         })
-@XmlRootElement(name = "service")
-public class AttributeValues {
+@XmlRootElement(name = "products")
+public class ItemIds implements SearchableValues {
 
-    @JsonProperty("attributeValues")
-    private List<String> attributeValues;
+    @JsonProperty("itemId")
+    private List<String> itemId;
 
-    public List<String> getAttributeValues() {
-        return attributeValues;
+    public List<String> getItemId() {
+        return itemId;
     }
 
-    public void setAttributeValues(final List<String> attributeValues) {
-        this.attributeValues = attributeValues;
+    public void setItemId(final List<String> itemId) {
+        this.itemId = itemId;
+    }
+
+    public List<String> getSearchValues() {
+        return getItemId();
     }
 
     @Override
@@ -36,25 +41,25 @@ public class AttributeValues {
 
         if (o == null || getClass() != o.getClass()) return false;
 
-        final AttributeValues that = (AttributeValues) o;
+        final ItemIds that = (ItemIds) o;
 
         return new EqualsBuilder()
-                .append(attributeValues, that.attributeValues)
+                .append(itemId, that.itemId)
                 .isEquals();
     }
 
     @Override
     public int hashCode() {
         return new HashCodeBuilder(17, 37)
-                .append(attributeValues)
+                .append(itemId)
                 .toHashCode();
     }
 
     @Override
     public String toString() {
-        return "AttributeValues{"
-                + "attributeValues="
-                + attributeValues
+        return "ItemIds{"
+                + "itemId="
+                + itemId
                 + '}';
     }
 }

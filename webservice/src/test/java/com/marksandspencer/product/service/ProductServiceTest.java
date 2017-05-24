@@ -222,7 +222,7 @@ public class ProductServiceTest {
 	public void shouldGetProductByProductIdList() {
 		when(productRepository.findByProductIdIn(productIds)).thenReturn(ProductFactory.getProductsList());
 
-		final List<Product> listing = productService.getProductByProductId(productIds);
+		final List<Product> listing = productService.getProductByAttribute("productId", productIds);
 
 		assertTrue(listing.size() == 2);
 	}
