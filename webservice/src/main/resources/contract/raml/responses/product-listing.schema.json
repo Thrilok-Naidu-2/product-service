@@ -8,31 +8,13 @@
     "productDescription": {
       "type": "string"
     },
-    "productCategory": {
-      "type": "string"
-    },
-    "weight": {
-      "type": "string"
-    },
-    "parentProductId": {
-      "type": "string"
-    },
-    "merchandiseCat": {
+    "productType": {
       "type": "string"
     },
     "barcode": {
       "type": "string"
     },
-    "status": {
-      "type": "string"
-    },
-    "productType": {
-      "type": "string"
-    },
     "strokeNumber": {
-      "type": "string"
-    },
-    "itemId": {
       "type": "string"
     },
     "colourCode": {
@@ -42,15 +24,9 @@
   "required": [
     "productId",
     "productDescription",
-    "productCategory",
-    "weight",
-    "parentProductId",
-    "merchandiseCat",
-    "barcode",
-    "status",
     "productType",
+    "barcode",
     "strokeNumber",
-    "itemId",
     "colourCode"
   ]
 }

@@ -1,17 +1,17 @@
 package com.marksandspencer.product.repository;
 
 import com.marksandspencer.product.domain.Product;
-import org.springframework.data.domain.PageImpl;
+import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.mongodb.repository.MongoRepository;
 import org.springframework.data.mongodb.repository.Query;
-import org.springframework.data.repository.PagingAndSortingRepository;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
 
 
 @Repository
-public interface ProductRepository extends PagingAndSortingRepository<Product, String> {
+public interface ProductRepository extends MongoRepository<Product, String> {
 
 	Product findByProductId(String productId);
 
@@ -22,9 +22,6 @@ public interface ProductRepository extends PagingAndSortingRepository<Product, S
 
 	Product findProductByBarcodeAndStatus(String barcode, String status);
 
-	PageImpl<Product> findByProductDescriptionMatchesRegex(Pageable pageable, String regex);
-
-    PageImpl<Product> findByProductIdMatchesRegex(Pageable pageable, String regex);
-
-	PageImpl<Product> findByProductDescriptionMatchesRegexAndProductIdMatchesRegex(Pageable pageable, String descriptionRegex, String productIdRegex);
+	@Query(value = "{_id : {$regex: ?0}, productDescription : {$regex: ?1}, barcode : {$regex: ?2}, strokeNumber : {$regex: ?3}, colourCode : {$regex: ?4}}")
+	Page<Product> findByParamsMatchRegex(String productIdRegex, String descriptionRegex, String barcodeRegex, String strokeNumberRegex, String colourCodeRegex, Pageable pageable);
 }

@@ -103,7 +103,7 @@ public class DownstreamIntegrationTest {
 		given().config(relaxedValidationConfig).get(path + V1 + getProductPath + testService.getProductId())
 				.then()
 				.statusCode(200)
-				.body(matchesJsonSchemaInClasspath("contract/raml/get-products-productId-200.schema.json"));
+				.body(matchesJsonSchemaInClasspath("contract/raml/responses/get-product-200.schema.json"));
 	}
 
 	@Test
@@ -112,7 +112,8 @@ public class DownstreamIntegrationTest {
 				.post(path + V1 + "details")
 				.then()
 				.statusCode(200)
-				.body("products.listing.size()", equalTo(initialData));
+				.body("products.listing.size()", equalTo(initialData))
+				.and().body(matchesJsonSchemaInClasspath("contract/raml/responses/get-products-200.schema.json"));
 	}
 
 	private JsonNode getJsonObjectFromFile(final String fileName) {

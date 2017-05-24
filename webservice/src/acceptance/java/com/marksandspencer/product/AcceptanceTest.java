@@ -79,7 +79,7 @@ public class AcceptanceTest {
 				+ productId2
 				+ "\"]"
 				+ "\n}")
-				.post(path).then().statusCode(HttpStatus.SC_OK).body("products.listing.productId", equalTo(Arrays.asList(productId, productId2)));
+				.post(path).then().statusCode(HttpStatus.SC_OK).body("products.productId", equalTo(Arrays.asList(productId, productId2)));
 		verify(mockProductService, times(1)).getProductByProductId(anyList());
 	}
 }
