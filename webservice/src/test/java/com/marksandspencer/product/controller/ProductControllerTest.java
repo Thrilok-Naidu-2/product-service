@@ -4,6 +4,7 @@ package com.marksandspencer.product.controller;
 import com.marksandspencer.product.exception.NoProductFoundException;
 import com.marksandspencer.product.factory.ProductFactory;
 import com.marksandspencer.product.service.impl.ProductServiceImpl;
+import io.restassured.http.ContentType;
 import io.restassured.module.mockmvc.RestAssuredMockMvc;
 import org.apache.http.HttpStatus;
 import org.junit.Test;
@@ -13,6 +14,8 @@ import org.springframework.data.domain.PageRequest;
 import org.springframework.data.web.PageableHandlerMethodArgumentResolver;
 import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.setup.MockMvcBuilders;
+
+import java.util.Arrays;
 
 import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInClasspath;
 import static io.restassured.module.mockmvc.RestAssuredMockMvc.given;
@@ -126,5 +129,30 @@ public class ProductControllerTest {
                 .assertThat().body(matchesXsdInClasspath("contract/raml/responses/get-product-200.schema.xsd"));
     }
 
+	@Test
+	public void shouldGetProductsByPostProductIdsForJson() {
+		final ProductServiceImpl productService = mock(ProductServiceImpl.class);
+		when(productService.getProductByProductId(Arrays.asList(new String[] {"1234", "5678"}))).thenReturn(ProductFactory.getProductsList());
+
+		given().accept(MediaType.APPLICATION_JSON_VALUE).standaloneSetup(new ProductController(productService))
+				.contentType(ContentType.JSON).body("{ \"productId\": [\"1234\", \"5678\"]}")
+				.when().post(PRODUCT_PATH + "details").then().statusCode(HttpStatus.SC_OK)
+				.assertThat().body(matchesJsonSchemaInClasspath("contract/raml/responses/get-products-200.schema.json"));
+	}
+
+	@Test
+	public void shouldGetProductsByPostProductIdsForXml() {
+		final ProductServiceImpl productService = mock(ProductServiceImpl.class);
+		when(productService.getProductByProductId(Arrays.asList(new String[] {"1234", "5678"}))).thenReturn(ProductFactory.getProductsList());
+
+		given().accept(MediaType.APPLICATION_XML_VALUE).standaloneSetup(new ProductController(productService))
+				.contentType(ContentType.XML).body("<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n"
+				+ "<products>\n"
+				+ "    <productId>1234</productId>\n"
+				+ "    <productId>5678</productId>\n"
+				+ "</products>")
+				.when().post(PRODUCT_PATH + "details").then().statusCode(HttpStatus.SC_OK)
+				.assertThat().body(matchesXsdInClasspath("contract/raml/responses/get-products-200.schema.xsd"));
+	}
 
 }
