@@ -20,6 +20,9 @@ public interface ProductRepository extends MongoRepository<Product, String> {
 	@Query("{?0:{$in:?1}}")
 	List<Product> findByAttributeIn(String attribute, List<String> values);
 
+	@Query("{?0:{$in:?1}}")
+	Page<Product> findByAttributeIn(Pageable pageable, String attribute, List<String> values);
+
 	Product findProductByBarcodeAndStatus(String barcode, String status);
 
 	@Query(value = "{_id : {$regex: ?0}, productDescription : {$regex: ?1}, barcode : {$regex: ?2}, strokeNumber : {$regex: ?3}, colourCode : {$regex: ?4}}")

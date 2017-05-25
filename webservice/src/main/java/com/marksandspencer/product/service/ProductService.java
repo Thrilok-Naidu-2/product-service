@@ -17,6 +17,8 @@ public interface ProductService {
 
 	List<Product> getProductByAttribute(final String attribute, final List<String> values);
 
+	Page<ProductListing> getProductListingByAttribute(final Pageable pageable, final String attribute, final List<String> values);
+
 	Product addProduct(final Product product);
 
 	Product updateProduct(final Product product);

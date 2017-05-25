@@ -124,9 +124,37 @@ public class ProductController {
 		return getProductsByAttributeValues(RAML_POST_PRODUCT_IDS_PATH, productIds);
 	}
 
-	@RequestMapping(value = "/v1/details/item", method = RequestMethod.POST , consumes = {"application/json", "application/xml"})
-	public ResponseEntity getProductsByItemId(@Valid @RequestBody final ItemIds itemIds) {
-		return getProductsByAttributeValues(RAML_POST_ITEM_IDS_PATH, itemIds);
+	@RequestMapping(value = "/v1/details/item", method = RequestMethod.POST , consumes = {"application/json", "application/xml"}, produces = {"application/json"})
+	@ApiImplicitParams({
+			@ApiImplicitParam(name = "page", dataType = "integer", paramType = "query",
+					value = "Results page you want to retrieve (0..N)"),
+			@ApiImplicitParam(name = "size", dataType = "integer", paramType = "query",
+					value = "Number of records per page."),
+			@ApiImplicitParam(name = "sort", allowMultiple = true, dataType = "string", paramType = "query",
+					value = "Sorting criteria in the format: property(,asc|desc). "
+							+ "Default sort order is ascending. "
+							+ "Multiple sort criteria are supported.")})
+	public ResponseEntity getProductsByItemId(final Pageable pageable, @Valid @RequestBody final ItemIds itemIds) {
+		return getProductListingByAttributeValues(pageable, RAML_POST_ITEM_IDS_PATH, itemIds);
+	}
+
+	public ResponseEntity getProductListingByAttributeValues(final Pageable pageable, final String schemaPath, final SearchableValues searchValues) {
+		final MessageResponse msg = new MessageResponse();
+		try {
+			final ProcessingReport report = getJsonValidationReport(schemaPath, searchValues);
+			if (report.isSuccess()) {
+				//return new ResponseEntity(new ProductList((PageImpl<ProductListing>) productService.getProductsListings(pageable)),  HttpStatus.OK);
+				PageImpl<ProductListing> listings = (PageImpl<ProductListing>) productService.getProductListingByAttribute(pageable, searchValues.getSearchAttribute(), searchValues.getSearchValues());
+				return new ResponseEntity(new ProductList(listings), HttpStatus.OK);
+			} else {
+				msg.setMessage(report.toString());
+				return new ResponseEntity<>(msg, HttpStatus.BAD_REQUEST);
+			}
+
+		} catch (IOException e) {
+			msg.setMessage("Unable to load json schema");
+			return new ResponseEntity<>(msg, HttpStatus.BAD_REQUEST);
+		}
 	}
 
 	public ResponseEntity getProductsByAttributeValues(final String schemaPath, final SearchableValues searchValues) {

@@ -28,6 +28,11 @@ public class ProductServiceMockImpl implements ProductService {
 		return ProductFactory.getProductsList();
 	}
 
+	@Override
+	public Page<ProductListing> getProductListingByAttribute(final Pageable pageable, final String attribute, final List<String> ids) {
+		return ProductFactory.getProductList();
+	}
+
 	public Product getProductByProductId(final String productId) {
 		return ProductFactory.getProduct();
 	}

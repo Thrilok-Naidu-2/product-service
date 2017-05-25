@@ -43,6 +43,11 @@ public class ProductServiceImpl implements ProductService {
 		return productRepository.findByAttributeIn(attribute, values);
 	}
 
+	public Page<ProductListing> getProductListingByAttribute(final Pageable pageable, final String attribute, final List<String> values) {
+		final Page<Product> pageProduct = productRepository.findByAttributeIn(pageable, attribute, values);
+		return pageProduct.map(product -> new ProductListing(product));
+	}
+
 	@Override
 	public Product addProduct(final Product product) {
 		if (this.existsByProductId(product.getProductId())) {
