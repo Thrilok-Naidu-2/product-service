@@ -2,11 +2,13 @@ package com.marksandspencer.product;
 
 import com.marksandspencer.product.factory.ProductFactory;
 import com.marksandspencer.product.service.ProductService;
+import com.netflix.hystrix.Hystrix;
 import io.restassured.RestAssured;
 import io.restassured.config.RestAssuredConfig;
 import io.restassured.config.SSLConfig;
 import io.restassured.http.ContentType;
 import org.apache.http.HttpStatus;
+import org.junit.AfterClass;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.springframework.boot.context.embedded.LocalServerPort;
@@ -57,6 +59,11 @@ public class AcceptanceTest {
 	private final String getProductByProductId = "details";
 
 	private final RestAssuredConfig relaxedValidationConfig = RestAssured.config().sslConfig(new SSLConfig().relaxedHTTPSValidation());
+
+	@AfterClass
+	public static void tearDownAfterClass() {
+		Hystrix.reset();
+	}
 
 	@Test
 	public void shouldGetProduct() {

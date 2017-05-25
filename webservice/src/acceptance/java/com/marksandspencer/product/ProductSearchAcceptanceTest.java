@@ -6,8 +6,6 @@ import com.marksandspencer.product.domain.Product;
 import com.marksandspencer.product.factory.ProductFactory;
 import com.marksandspencer.product.repository.ProductRepository;
 import io.restassured.RestAssured;
-import io.restassured.config.RestAssuredConfig;
-import io.restassured.config.SSLConfig;
 import io.restassured.response.ValidatableResponse;
 import org.junit.After;
 import org.junit.Assert;
@@ -108,8 +106,6 @@ public class ProductSearchAcceptanceTest {
 	private static final String REGEX_COLOUR_CODE_3 = "B.";
 
 	private static final String SUCCESS_RESPONSE_JSON_SCHEMA = "contract/raml/get-products-schema.json";
-
-	private final RestAssuredConfig relaxedValidationConfig = RestAssured.config().sslConfig(new SSLConfig().relaxedHTTPSValidation());
 
 	@Autowired
 	private ProductRepository productRepository;
@@ -363,7 +359,6 @@ public class ProductSearchAcceptanceTest {
 		final int expectedTotalItems = 3;
 
 		given()
-				.config(relaxedValidationConfig)
 				.queryParam(PARAMETER_PAGE_NO, pageNo)
 				.queryParam(PARAMETER_PAGE_SIZE, pageSize)
 				.queryParam(PARAMETER_DESCRIPTION, "ProductSearchAcceptanceTestProductDescription")
@@ -445,7 +440,6 @@ public class ProductSearchAcceptanceTest {
 	private ValidatableResponse searchAndAssertSuccess(final Map<String, ?> parametersMap) {
 		return
 				given()
-						.config(relaxedValidationConfig)
 						.params(parametersMap)
 				.when()
 						.get(getSearchPath())
