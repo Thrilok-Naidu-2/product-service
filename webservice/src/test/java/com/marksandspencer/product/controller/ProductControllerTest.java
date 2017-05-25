@@ -53,6 +53,8 @@ public class ProductControllerTest {
 
 	private static final String DETAILS_PATH = PRODUCT_SERVICE_PATH + "details";
 
+	private static final String DETAILS_ITEMID_PATH = DETAILS_PATH + "/item";
+
 	private static final String PARAMETER_PAGE_NO = "page";
 
 	private static final String PARAMETER_PAGE_SIZE = "size";
@@ -269,6 +271,30 @@ public class ProductControllerTest {
 				+ "    <productId>5678</productId>\n"
 				+ "</products>")
 				.when().post(DETAILS_PATH).then().statusCode(SC_OK)
+				.assertThat().body(matchesXsdInClasspath("contract/raml/responses/get-products-200.schema.xsd"));
+	}
+
+	@Test
+	public void shouldGetProductsByPostItemIdsForJson() {
+		when(productService.getProductByAttribute("itemId", Arrays.asList(new String[] {"G8-T0441V", "G8-T1440V"}))).thenReturn(ProductFactory.getProductsList());
+
+		given().accept(MediaType.APPLICATION_JSON_VALUE)
+				.contentType(ContentType.JSON).body("{ \"itemId\": [\"G8-T0441V\", \"G8-T1440V\"]}")
+				.when().post(DETAILS_ITEMID_PATH).then().statusCode(SC_OK)
+				.assertThat().body(matchesJsonSchemaInClasspath("contract/raml/responses/get-products-200.schema.json"));
+	}
+
+	@Test
+	public void shouldGetProductsByPostItemIdsForXml() {
+		when(productService.getProductByAttribute("itemId", Arrays.asList(new String[] {"G8-T0441V", "G8-T1440V"}))).thenReturn(ProductFactory.getProductsList());
+
+		given().accept(MediaType.APPLICATION_XML_VALUE)
+				.contentType(ContentType.XML).body("<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n"
+				+ "<products>\n"
+				+ "    <itemId>G8-T0441V</itemId>\n"
+				+ "    <itemId>G8-T1440V</itemId>\n"
+				+ "</products>")
+				.when().post(DETAILS_ITEMID_PATH).then().statusCode(SC_OK)
 				.assertThat().body(matchesXsdInClasspath("contract/raml/responses/get-products-200.schema.xsd"));
 	}
 
