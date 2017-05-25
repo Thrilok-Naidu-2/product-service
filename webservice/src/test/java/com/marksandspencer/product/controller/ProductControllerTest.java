@@ -249,6 +249,20 @@ public class ProductControllerTest {
     }
 
 	@Test
+	public void shouldGet404ForUnavailableProductByBarcodeAndStatus() {
+		when(productService.getProductByBarcodeAndStatus(BARCODE, STATUS)).thenThrow(new NoProductFoundException("No product with barcode " + BARCODE + " and " + STATUS + " found."));
+
+		given()
+				.accept(MediaType.APPLICATION_JSON_VALUE)
+				.queryParam(PARAMETER_BARCODE, BARCODE)
+				.queryParam(PARAMETER_STATUS, STATUS)
+		.when()
+				.get(DETAILS_PATH)
+		.then()
+				.statusCode(SC_NOT_FOUND)
+				.body(matchesJsonSchemaInClasspath("contract/raml/common/common-error-response.schema.json"));
+	}
+
 	public void shouldGetProductsByPostProductIdsForJson() {
 		when(productService.getProductByProductId(Arrays.asList(new String[] {"1234", "5678"}))).thenReturn(ProductFactory.getProductsList());
 
@@ -271,6 +285,5 @@ public class ProductControllerTest {
 				.when().post(DETAILS_PATH).then().statusCode(SC_OK)
 				.assertThat().body(matchesXsdInClasspath("contract/raml/responses/get-products-200.schema.xsd"));
 	}
-
 
 }
