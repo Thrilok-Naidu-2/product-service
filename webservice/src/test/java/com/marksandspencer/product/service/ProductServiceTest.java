@@ -235,12 +235,15 @@ public class ProductServiceTest {
 
 	@Test
 	public void shouldGetProductByItemIdList() {
-		when(productRepository.findByAttributeIn("itemId", itemIds)).thenReturn(ProductFactory.getProductsList());
+		final Page<Product> pageProduct = new PageImpl<>(Collections.singletonList(defaultProduct));
+		when(productRepository.findByAttributeIn(defaultPageRequest,"itemId", itemIds)).thenReturn(pageProduct);
 
-		final List<Product> listing = productService.getProductByAttribute("itemId", itemIds);
+		final Page<ProductListing> listing = productService.getProductListingByAttribute(defaultPageRequest, "itemId", itemIds);
 
-		assertTrue(listing.size() == 2);
-	}
+		assertThat(listing.getContent().size(), is(1));
+		assertThat(listing.getContent().get(0).getProductId(), is(PRODUCT_ID));
+		assertThat(listing.getContent().get(0).getProductType(), is(PRODUCT_TYPE));
+		assertThat(listing.getContent().get(0).getProductDescription(), is(PRODUCT_DESCRIPTION));	}
 
 	private void assertPagedListingSimilarToPagedList(final Page<ProductListing> pagedListing, final Page<Product> pagedProductsList) {
 		assertThat(pagedListing.getNumber(), is(pagedProductsList.getNumber()));

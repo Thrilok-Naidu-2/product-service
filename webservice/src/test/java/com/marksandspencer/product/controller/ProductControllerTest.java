@@ -30,6 +30,8 @@ import static org.apache.http.HttpStatus.SC_NOT_FOUND;
 import static org.apache.http.HttpStatus.SC_OK;
 import static org.hamcrest.Matchers.equalTo;
 import static org.mockito.Matchers.any;
+import static org.mockito.Matchers.anyList;
+import static org.mockito.Matchers.anyString;
 import static org.mockito.Matchers.eq;
 import static org.mockito.Matchers.isNull;
 import static org.mockito.Mockito.mock;
@@ -276,27 +278,12 @@ public class ProductControllerTest {
 
 	@Test
 	public void shouldGetProductsByPostItemIdsForJson() {
-		when(productService.getProductByAttribute("itemId", Arrays.asList(new String[] {"G8-T0441V", "G8-T1440V"}))).thenReturn(ProductFactory.getProductsList());
+		when(productService.getProductListingByAttribute(any(Pageable.class), anyString(), anyList())).thenReturn(defaultProductList);
 
 		given().accept(MediaType.APPLICATION_JSON_VALUE)
 				.contentType(ContentType.JSON).body("{ \"itemId\": [\"G8-T0441V\", \"G8-T1440V\"]}")
 				.when().post(DETAILS_ITEMID_PATH).then().statusCode(SC_OK)
-				.assertThat().body(matchesJsonSchemaInClasspath("contract/raml/responses/get-products-200.schema.json"));
+				.assertThat().body(matchesJsonSchemaInClasspath("contract/raml/responses/get-products-listings-paging-200.schema.json"));
 	}
-
-	@Test
-	public void shouldGetProductsByPostItemIdsForXml() {
-		when(productService.getProductByAttribute("itemId", Arrays.asList(new String[] {"G8-T0441V", "G8-T1440V"}))).thenReturn(ProductFactory.getProductsList());
-
-		given().accept(MediaType.APPLICATION_XML_VALUE)
-				.contentType(ContentType.XML).body("<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n"
-				+ "<products>\n"
-				+ "    <itemId>G8-T0441V</itemId>\n"
-				+ "    <itemId>G8-T1440V</itemId>\n"
-				+ "</products>")
-				.when().post(DETAILS_ITEMID_PATH).then().statusCode(SC_OK)
-				.assertThat().body(matchesXsdInClasspath("contract/raml/responses/get-products-200.schema.xsd"));
-	}
-
 
 }

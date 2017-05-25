@@ -143,14 +143,12 @@ public class ProductController {
 		try {
 			final ProcessingReport report = getJsonValidationReport(schemaPath, searchValues);
 			if (report.isSuccess()) {
-				//return new ResponseEntity(new ProductList((PageImpl<ProductListing>) productService.getProductsListings(pageable)),  HttpStatus.OK);
-				PageImpl<ProductListing> listings = (PageImpl<ProductListing>) productService.getProductListingByAttribute(pageable, searchValues.getSearchAttribute(), searchValues.getSearchValues());
-				return new ResponseEntity(new ProductList(listings), HttpStatus.OK);
+				PageImpl<ProductListing> productListings = (PageImpl<ProductListing>) productService.getProductListingByAttribute(pageable, searchValues.getSearchAttribute(), searchValues.getSearchValues());
+				return new ResponseEntity(new ProductList(productListings), HttpStatus.OK);
 			} else {
 				msg.setMessage(report.toString());
 				return new ResponseEntity<>(msg, HttpStatus.BAD_REQUEST);
 			}
-
 		} catch (IOException e) {
 			msg.setMessage("Unable to load json schema");
 			return new ResponseEntity<>(msg, HttpStatus.BAD_REQUEST);
