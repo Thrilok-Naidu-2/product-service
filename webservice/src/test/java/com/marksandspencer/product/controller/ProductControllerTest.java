@@ -53,6 +53,8 @@ public class ProductControllerTest {
 
 	private static final String DETAILS_PATH = PRODUCT_SERVICE_PATH + "details";
 
+	private static final String BARCODES_PATH = DETAILS_PATH + "/barcodes";
+
 	private static final String PARAMETER_PAGE_NO = "page";
 
 	private static final String PARAMETER_PAGE_SIZE = "size";
@@ -72,6 +74,8 @@ public class ProductControllerTest {
 	private static final String BARCODE = "999999";
 
 	private static final String STATUS = "Active";
+
+	private static final String STROKE = "1145";
 
 	private static final String PRODUCT_ID_REGEX = "dummyRegex1";
 
@@ -272,5 +276,100 @@ public class ProductControllerTest {
 				.assertThat().body(matchesXsdInClasspath("contract/raml/responses/get-products-200.schema.xsd"));
 	}
 
+	@Test
+	public void shouldGetProductsByPostBarcodesForJson() {
+		when(productService.getProductsByBarcodes(Arrays.asList("1234", "5678"))).thenReturn(ProductFactory.getProductsList());
+
+		given().accept(MediaType.APPLICATION_JSON_VALUE)
+				.contentType(ContentType.JSON).body("{ \"barcodes\": [\"1234\", \"5678\"]}")
+				.when().post(BARCODES_PATH).then().statusCode(SC_OK)
+				.assertThat().body(matchesJsonSchemaInClasspath("contract/raml/responses/get-products-200.schema.json"));
+	}
+
+	@Test
+	public void shouldGetProductsByPostBarcodesForXml() {
+		when(productService.getProductsByBarcodes(Arrays.asList("1234", "5678"))).thenReturn(ProductFactory.getProductsList());
+
+		given().accept(MediaType.APPLICATION_XML_VALUE)
+				.contentType(ContentType.XML).body("<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n"
+				+ "<barcodes>\n"
+				+ "    <barcode>1234</barcode>\n"
+				+ "    <barcode>5678</barcode>\n"
+				+ "</barcodes>")
+				.when().post(BARCODES_PATH).then().statusCode(SC_OK)
+				.assertThat().body(matchesXsdInClasspath("contract/raml/responses/get-products-200.schema.xsd"));
+	}
+
+	@Test
+	public void shouldGetProductsByPostBarcodesAndStrokeForJson() {
+		when(productService.getProductsByBarcodes(Arrays.asList("1234", "5678"))).thenReturn(ProductFactory.getProductsList());
+
+		given().accept(MediaType.APPLICATION_JSON_VALUE)
+				.contentType(ContentType.JSON).body("{ \"barcodes\": [\"1234\", \"5678\"]}")
+				.queryParam(PARAMETER_STROKE, STROKE)
+				.when().post(BARCODES_PATH)
+				.then().statusCode(SC_OK)
+				.assertThat().body(matchesJsonSchemaInClasspath("contract/raml/responses/get-products-200.schema.json"));
+	}
+
+	@Test
+	public void shouldGetProductsByPostBarcodesAndStrokeForXml() {
+		when(productService.getProductsByBarcodes(Arrays.asList("1234", "5678"))).thenReturn(ProductFactory.getProductsList());
+
+		given().accept(MediaType.APPLICATION_XML_VALUE)
+				.contentType(ContentType.XML).body("<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n"
+				+ "<barcodes>\n"
+				+ "    <barcode>1234</barcode>\n"
+				+ "    <barcode>5678</barcode>\n"
+				+ "</barcodes>")
+				.when().post(BARCODES_PATH).then().statusCode(SC_OK)
+				.assertThat().body(matchesXsdInClasspath("contract/raml/responses/get-products-200.schema.xsd"));
+	}
+	@Test
+	public void shouldGetProductsByPostBarcodesAndColourCodeForJson() {
+		when(productService.getProductsByBarcodes(Arrays.asList("1234", "5678"))).thenReturn(ProductFactory.getProductsList());
+
+		given().accept(MediaType.APPLICATION_JSON_VALUE)
+				.contentType(ContentType.JSON).body("{ \"barcodes\": [\"1234\", \"5678\"]}")
+				.when().post(BARCODES_PATH).then().statusCode(SC_OK)
+				.assertThat().body(matchesJsonSchemaInClasspath("contract/raml/responses/get-products-200.schema.json"));
+	}
+
+	@Test
+	public void shouldGetProductsByPostBarcodesAndColourCodeForXml() {
+		when(productService.getProductsByBarcodes(Arrays.asList("1234", "5678"))).thenReturn(ProductFactory.getProductsList());
+
+		given().accept(MediaType.APPLICATION_XML_VALUE)
+				.contentType(ContentType.XML).body("<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n"
+				+ "<barcodes>\n"
+				+ "    <barcode>1234</barcode>\n"
+				+ "    <barcode>5678</barcode>\n"
+				+ "</barcodes>")
+				.when().post(BARCODES_PATH).then().statusCode(SC_OK)
+				.assertThat().body(matchesXsdInClasspath("contract/raml/responses/get-products-200.schema.xsd"));
+	}
+	@Test
+	public void shouldGetProductsByPostBarcodesAndStrokeAndColourCodeForJson() {
+		when(productService.getProductsByBarcodes(Arrays.asList("1234", "5678"))).thenReturn(ProductFactory.getProductsList());
+
+		given().accept(MediaType.APPLICATION_JSON_VALUE)
+				.contentType(ContentType.JSON).body("{ \"barcodes\": [\"1234\", \"5678\"]}")
+				.when().post(BARCODES_PATH).then().statusCode(SC_OK)
+				.assertThat().body(matchesJsonSchemaInClasspath("contract/raml/responses/get-products-200.schema.json"));
+	}
+
+	@Test
+	public void shouldGetProductsByPostBarcodesAndStrokeAndColourCodeForXml() {
+		when(productService.getProductsByBarcodes(Arrays.asList("1234", "5678"))).thenReturn(ProductFactory.getProductsList());
+
+		given().accept(MediaType.APPLICATION_XML_VALUE)
+				.contentType(ContentType.XML).body("<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n"
+				+ "<barcodes>\n"
+				+ "    <barcode>1234</barcode>\n"
+				+ "    <barcode>5678</barcode>\n"
+				+ "</barcodes>")
+				.when().post(BARCODES_PATH).then().statusCode(SC_OK)
+				.assertThat().body(matchesXsdInClasspath("contract/raml/responses/get-products-200.schema.xsd"));
+	}
 
 }

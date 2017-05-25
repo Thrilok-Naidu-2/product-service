@@ -55,4 +55,9 @@ public class ProductServiceMockImpl implements ProductService {
 	public Page<ProductListing> searchProductsByParamValueRegex(final String productIdRegex, final String productDescriptionRegex, final String barcodeRegex, final String strokeRegex, final String colourCodeRegex, final Pageable pageable) {
 		return null;
 	}
+
+	@Override
+	public List<Product> getProductsByBarcodes(final List<String> barcodes) {
+		return ProductFactory.getProductsList();
+	}
 }

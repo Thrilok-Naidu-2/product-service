@@ -17,6 +17,8 @@ public interface ProductRepository extends MongoRepository<Product, String> {
 
 	List<Product> findByProductIdIn(List<String> productIds);
 
+	List<Product> findByBarcodeIn(List<String> barcodes);
+
 	Product findProductByBarcodeAndStatus(String barcode, String status);
 
 	@Query(value = "{_id : {$regex: ?0}, productDescription : {$regex: ?1}, barcode : {$regex: ?2}, strokeNumber : {$regex: ?3}, colourCode : {$regex: ?4}}")
