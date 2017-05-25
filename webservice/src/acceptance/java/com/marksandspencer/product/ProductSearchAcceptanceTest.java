@@ -6,6 +6,9 @@ import com.marksandspencer.product.domain.Product;
 import com.marksandspencer.product.factory.ProductFactory;
 import com.marksandspencer.product.repository.ProductRepository;
 import io.restassured.RestAssured;
+import io.restassured.config.RestAssuredConfig;
+import io.restassured.config.SSLConfig;
+import io.restassured.response.ValidatableResponse;
 import org.junit.After;
 import org.junit.Assert;
 import org.junit.Before;
@@ -14,30 +17,37 @@ import org.junit.runner.RunWith;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.context.embedded.LocalServerPort;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.context.junit4.SpringRunner;
 
-import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
+import java.util.stream.Collectors;
 
 import static io.restassured.RestAssured.basic;
 import static io.restassured.RestAssured.given;
-import static io.restassured.RestAssured.when;
+import static io.restassured.RestAssured.withArgs;
+import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInClasspath;
+import static java.util.Arrays.stream;
+import static org.assertj.core.util.Arrays.isNullOrEmpty;
+import static org.hamcrest.Matchers.greaterThanOrEqualTo;
+import static org.hamcrest.Matchers.hasItem;
 import static org.hamcrest.Matchers.is;
 import static org.hamcrest.core.IsEqual.equalTo;
 import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
 
-/**
- * These tests are to check the whole pipeline, from populating the database to what the API returns.
- */
 @RunWith(SpringRunner.class)
 @SpringBootTest(webEnvironment = RANDOM_PORT)
+@TestPropertySource(properties = {"security.basic.enabled = false"})
 public class ProductSearchAcceptanceTest {
 
 	private static final String ID_1 = "000000021200085001";
 
 	private static final String TYPE_1 = "Hard Goods 1";
 
-	private static final String DESCRIPTION_1 = "description1";
+	private static final String DESCRIPTION_1 = "ProductSearchAcceptanceTestProductDescription1";
 
 	private static final String BARCODE_1 = "06478636";
 
@@ -49,7 +59,7 @@ public class ProductSearchAcceptanceTest {
 
 	private static final String TYPE_2 = "Hard Goods 2";
 
-	private static final String DESCRIPTION_2 = "description2";
+	private static final String DESCRIPTION_2 = "ProductSearchAcceptanceTestProductDescription2";
 
 	private static final String BARCODE_2 = "06478637";
 
@@ -61,13 +71,13 @@ public class ProductSearchAcceptanceTest {
 
 	private static final String TYPE_3 = "Hard Goods 3";
 
-	private static final String DESCRIPTION_3 = "description3";
+	private static final String DESCRIPTION_3 = "ProductSearchAcceptanceTestProductDescription3";
 
 	private static final String BARCODE_3 = "06478638";
 
 	private static final String STROKE_NUMBER_3 = "1138";
 
-	private static final String COLOUR_CODE_3 = "Y3";
+	private static final String COLOUR_CODE_3 = "B3";
 
 	private static final String SEARCH_PATH = "/api/products/v1/search";
 
@@ -75,9 +85,9 @@ public class ProductSearchAcceptanceTest {
 
 	private static final String PARAMETER_PAGE_SIZE = "size";
 
-	private static final String PARAMETER_PRODUCT_ID = "productId";
+	private static final String PARAMETER_ID = "productId";
 
-	private static final String PARAMETER_PRODUCT_DESCRIPTION = "productDescription";
+	private static final String PARAMETER_DESCRIPTION = "productDescription";
 
 	private static final String PARAMETER_BARCODE = "barcode";
 
@@ -85,6 +95,21 @@ public class ProductSearchAcceptanceTest {
 
 	private static final String PARAMETER_COLOUR_CODE = "colourCode";
 
+	private static final String UNMATCHING_REGEX = "[x]{10000}";
+
+	private static final String REGEX_ID_3 = "^000000021200085003$";
+
+	private static final String REGEX_DESCRIPTION_3 = ".*Prod.*Sear.*Ac.*Te.*Des.*ion3";
+
+	private static final String REGEX_BARCODE_3 = "[\\d]+8$";
+
+	private static final String REGEX_STROKE_NUMBER_3 = "[1][1][3][8]";
+
+	private static final String REGEX_COLOUR_CODE_3 = "B.";
+
+	private static final String SUCCESS_RESPONSE_JSON_SCHEMA = "contract/raml/get-products-schema.json";
+
+	private final RestAssuredConfig relaxedValidationConfig = RestAssured.config().sslConfig(new SSLConfig().relaxedHTTPSValidation());
 
 	@Autowired
 	private ProductRepository productRepository;
@@ -98,13 +123,18 @@ public class ProductSearchAcceptanceTest {
 	@LocalServerPort
 	private int port;
 
+	/**
+	 * This is needed only until we run the test agains isolated, in-memory mongo instance.
+	 * TODO remove it once not needed.
+	 */
 	private int initialData;
 
-	private List<Product> newlyCreatedProducts = new ArrayList<>();
+	private Map<String, Product> newlyCreatedProducts = new HashMap<>();
 
-	/**
-	 * Pre-test method to prepare the database for the tests.
-	 */
+	private Map<String, Object> parameters = new HashMap<>();
+
+	private List<Product> expectedProducts;
+
 	@Before
 	public void setup() {
 		final SecurityConfig.User user = securityConfig.getUser();
@@ -115,50 +145,242 @@ public class ProductSearchAcceptanceTest {
 
 	@After
 	public void tearDown() {
-		productRepository.delete(newlyCreatedProducts);
+		productRepository.delete(newlyCreatedProducts.values());
 	}
 
 	@Test
-	public void getsProducts() {
-		final String response =
-				when()
-						.get(productConfig.getEndpoint() + ":" + port + "/api/products/v1/listing")
-				.then()
-						.statusCode(200)
-						.body("products.listing.content.size()", equalTo(initialData + newlyCreatedProducts.size()))
-				.extract().response().asString();
+	public void shouldReturnAllProductsIfNoRegexParameterSet() {
+		withNoParameter();
 
-		System.out.println("\nresponse" + response);
+		expectAllProducts();
+
+		searchAndAssertResponseContainsExpectedProducts();
 	}
 
 	@Test
-	public void returnsAllProductsIfNoRegexParamterSet() {
+	public void shouldReturnAllProductsIfEmptyRegexParameterValuesSet() {
+		withParameter(PARAMETER_ID, "");
+		withParameter(PARAMETER_DESCRIPTION, "");
+		withParameter(PARAMETER_BARCODE, "");
+		withParameter(PARAMETER_STROKE, "");
+		withParameter(PARAMETER_COLOUR_CODE, "");
 
-		final int expectedNumberOfReturnedProducts = initialData + newlyCreatedProducts.size();
+		expectAllProducts();
 
-		when()
+		searchAndAssertResponseContainsExpectedProducts();
+	}
+
+	@Test
+	public void shouldReturnAllProductsThatHaveCommonMatchingValues() {
+		withParameter(PARAMETER_ID, "00000002120008500"); //Matching for ID_1, ID_2 & ID_3
+		withParameter(PARAMETER_DESCRIPTION, "Description"); //Matching for ID_1, ID_2 & ID_3
+		withParameter(PARAMETER_BARCODE, "0647863"); //Matching for ID_1, ID_2 & ID_3
+		withParameter(PARAMETER_STROKE, "113"); //Matching for ID_1, ID_2 & ID_3
+		withParameter(PARAMETER_COLOUR_CODE, "Y"); //Matching for ID_1, ID_2 only
+
+		expectProducts(ID_1, ID_2);
+
+		searchAndAssertResponseContainsOnlyExpectedProducts();
+	}
+
+	@Test
+	public void shouldReturnProductForExactUniqueId() {
+		withParameter(PARAMETER_ID, ID_1);
+
+		expectProducts(ID_1);
+
+		searchAndAssertResponseContainsOnlyExpectedProducts();
+	}
+
+	@Test
+	public void shouldReturnProductForExactUniqueDescription() {
+		withParameter(PARAMETER_DESCRIPTION, DESCRIPTION_1);
+
+		expectProducts(ID_1);
+
+		searchAndAssertResponseContainsOnlyExpectedProducts();
+	}
+
+	@Test
+	public void shouldReturnProductForExactUniqueBarcode() {
+		withParameter(PARAMETER_BARCODE, BARCODE_2);
+
+		expectProducts(ID_2);
+
+		searchAndAssertResponseContainsOnlyExpectedProducts();
+	}
+
+	@Test
+	public void shouldReturnProductForExactUniqueStroke() {
+		withParameter(PARAMETER_STROKE, STROKE_NUMBER_2);
+
+		expectProducts(ID_2);
+
+		searchAndAssertResponseContainsOnlyExpectedProducts();
+	}
+
+	@Test
+	public void shouldReturnProductForExactUniqueColourCode() {
+		withParameter(PARAMETER_COLOUR_CODE, COLOUR_CODE_3);
+
+		expectProducts(ID_3);
+
+		searchAndAssertResponseContainsOnlyExpectedProducts();
+	}
+
+	@Test
+	public void shouldReturnProductForExactUniqueAllParameters() {
+		withParameter(PARAMETER_ID, ID_1);
+		withParameter(PARAMETER_DESCRIPTION, DESCRIPTION_1);
+		withParameter(PARAMETER_BARCODE, BARCODE_1);
+		withParameter(PARAMETER_STROKE, STROKE_NUMBER_1);
+		withParameter(PARAMETER_COLOUR_CODE, COLOUR_CODE_1);
+
+		expectProducts(ID_1);
+
+		searchAndAssertResponseContainsOnlyExpectedProducts();
+	}
+
+	@Test
+	public void shouldNotReturnAnyProductIfIdDoesNotMatch() {
+		withParameter(PARAMETER_ID, UNMATCHING_REGEX);
+
+		withParameter(PARAMETER_DESCRIPTION, DESCRIPTION_1);
+		withParameter(PARAMETER_BARCODE, BARCODE_1);
+		withParameter(PARAMETER_STROKE, STROKE_NUMBER_1);
+		withParameter(PARAMETER_COLOUR_CODE, COLOUR_CODE_1);
+
+		expectProducts();
+
+		searchAndAssertResponseContainsOnlyExpectedProducts();
+	}
+
+	@Test
+	public void shouldNotReturnAnyProductIfDescriptionDoesNotMatch() {
+		withParameter(PARAMETER_DESCRIPTION, UNMATCHING_REGEX);
+
+		withParameter(PARAMETER_ID, ID_1);
+		withParameter(PARAMETER_BARCODE, BARCODE_1);
+		withParameter(PARAMETER_STROKE, STROKE_NUMBER_1);
+		withParameter(PARAMETER_COLOUR_CODE, COLOUR_CODE_1);
+
+		expectProducts();
+
+		searchAndAssertResponseContainsOnlyExpectedProducts();
+	}
+
+	@Test
+	public void shouldNotReturnAnyProductIfBarcodeDoesNotMatch() {
+		withParameter(PARAMETER_BARCODE, UNMATCHING_REGEX);
+
+		withParameter(PARAMETER_ID, ID_1);
+		withParameter(PARAMETER_DESCRIPTION, DESCRIPTION_1);
+		withParameter(PARAMETER_STROKE, STROKE_NUMBER_1);
+		withParameter(PARAMETER_COLOUR_CODE, COLOUR_CODE_1);
+
+		expectProducts();
+
+		searchAndAssertResponseContainsOnlyExpectedProducts();
+	}
+
+	@Test
+	public void shouldNotReturnAnyProductIfStrokeDoesNotMatch() {
+		withParameter(PARAMETER_STROKE, UNMATCHING_REGEX);
+
+		withParameter(PARAMETER_ID, ID_1);
+		withParameter(PARAMETER_DESCRIPTION, DESCRIPTION_1);
+		withParameter(PARAMETER_BARCODE, BARCODE_1);
+		withParameter(PARAMETER_COLOUR_CODE, COLOUR_CODE_1);
+
+		expectProducts();
+
+		searchAndAssertResponseContainsOnlyExpectedProducts();
+	}
+
+	@Test
+	public void shouldNotReturnAnyProductIfColourCodeDoesNotMatch() {
+		withParameter(PARAMETER_COLOUR_CODE, UNMATCHING_REGEX);
+
+		withParameter(PARAMETER_ID, ID_1);
+		withParameter(PARAMETER_DESCRIPTION, DESCRIPTION_1);
+		withParameter(PARAMETER_BARCODE, BARCODE_1);
+		withParameter(PARAMETER_STROKE, STROKE_NUMBER_1);
+
+		expectProducts();
+
+		searchAndAssertResponseContainsOnlyExpectedProducts();
+	}
+
+	@Test
+	public void shouldReturnProductForUniqueIdRegex() {
+		withParameter(PARAMETER_ID, REGEX_ID_3);
+
+		expectProducts(ID_3);
+
+		searchAndAssertResponseContainsOnlyExpectedProducts();
+	}
+
+	@Test
+	public void shouldReturnProductForUniqueDescriptionRegex() {
+		withParameter(PARAMETER_DESCRIPTION, REGEX_DESCRIPTION_3);
+
+		expectProducts(ID_3);
+
+		searchAndAssertResponseContainsOnlyExpectedProducts();
+	}
+
+	@Test
+	public void shouldReturnProductForUniqueBarcodeRegex() {
+		withParameter(PARAMETER_BARCODE, REGEX_BARCODE_3);
+
+		expectProducts(ID_3);
+
+		searchAndAssertResponseContainsOnlyExpectedProducts();
+	}
+
+	@Test
+	public void shouldReturnProductForUniqueStrokeRegex() {
+		withParameter(PARAMETER_STROKE, REGEX_STROKE_NUMBER_3);
+
+		expectProducts(ID_3);
+
+		searchAndAssertResponseContainsOnlyExpectedProducts();
+	}
+
+	@Test
+	public void shouldReturnProductForUniqueColourCodeRegex() {
+		withParameter(PARAMETER_COLOUR_CODE, REGEX_COLOUR_CODE_3);
+
+		expectProducts(ID_3);
+
+		searchAndAssertResponseContainsOnlyExpectedProducts();
+	}
+
+	@Test
+	public void shouldBePagenated() {
+		final int pageNo = 0;
+		final int pageSize = 2;
+		final int expectedTotalItems = 3;
+
+		given()
+				.config(relaxedValidationConfig)
+				.queryParam(PARAMETER_PAGE_NO, pageNo)
+				.queryParam(PARAMETER_PAGE_SIZE, pageSize)
+				.queryParam(PARAMETER_DESCRIPTION, "ProductSearchAcceptanceTestProductDescription")
+		.when()
 				.get(getSearchPath())
 		.then()
 				.statusCode(200)
-				.body("products.listing.content.size()", equalTo(expectedNumberOfReturnedProducts))
-				.body("products.listing.totalElements", equalTo(expectedNumberOfReturnedProducts));
+				.body(matchesJsonSchemaInClasspath(SUCCESS_RESPONSE_JSON_SCHEMA))
+				.root("products.listing")
+				.body("totalElements", is(expectedTotalItems))
+				.body("number", is(pageNo))
+				.body("size", is(pageSize))
+				.body("totalPages", is(2))
+				.body("numberOfElements", is(2))
+				.body("first", is(true))
+				.body("last", is(false));
 	}
-
-	@Test
-	public void returnsAllProductsIfEmptyRegexParamterValuesSet() {
-
-		final int expectedNumberOfReturnedProducts = initialData + newlyCreatedProducts.size();
-
-		given()
-				.queryParam()
-				.when()
-				.get(getSearchPath())
-				.then()
-				.statusCode(200)
-				.body("products.listing.content.size()", equalTo(expectedNumberOfReturnedProducts))
-				.body("products.listing.totalElements", equalTo(expectedNumberOfReturnedProducts));
-	}
-
 
 	private void buildTestFixure() {
 		initialData = (int) productRepository.count();
@@ -173,7 +395,7 @@ public class ProductSearchAcceptanceTest {
 
 	private void createAndAddProduct(final String productId, final String productType, final String productDescription, final String barcode, final String strokeNumber, final String colourCode) {
 		final Product product = createProduct(productId, productType, productDescription, barcode, strokeNumber, colourCode);
-		newlyCreatedProducts.add(product);
+		newlyCreatedProducts.put(productId, product);
 		productRepository.save(product);
 	}
 
@@ -193,5 +415,84 @@ public class ProductSearchAcceptanceTest {
 	private String getSearchPath() {
 		return productConfig.getEndpoint() + ":" + port + SEARCH_PATH;
 	}
+
+	private void withParameter(final String parameterName, final Object value) {
+		parameters.put(parameterName, value);
+	}
+
+	private void withNoParameter() {
+		parameters.clear();
+	}
+
+	private void expectAllProducts() {
+		expectProducts(ID_1, ID_2, ID_3);
+	}
+
+	private void expectProducts(final String... ids) {
+		this.expectedProducts = getProducts(ids);
+	}
+
+	private void searchAndAssertResponseContainsExpectedProducts() {
+		final ValidatableResponse response = searchAndAssertSuccess(parameters);
+		assertResponseContains(response, expectedProducts);
+	}
+
+	private void searchAndAssertResponseContainsOnlyExpectedProducts() {
+		final ValidatableResponse response = searchAndAssertSuccess(parameters);
+		assertResponseIs(response, expectedProducts);
+	}
+
+	private ValidatableResponse searchAndAssertSuccess(final Map<String, ?> parametersMap) {
+		return
+				given()
+						.config(relaxedValidationConfig)
+						.params(parametersMap)
+				.when()
+						.get(getSearchPath())
+				.then()
+						.statusCode(200)
+						.body(matchesJsonSchemaInClasspath(SUCCESS_RESPONSE_JSON_SCHEMA));
+	}
+
+	private void assertResponseIs(final ValidatableResponse response, final List<Product> productList) {
+
+		response.body("products.listing.totalElements", is(expectedProducts.size()));
+
+		final ValidatableResponse contentRoot = response.root("products.listing.content");
+		contentRoot.body("size()", equalTo(productList.size()));
+
+		int i = 0;
+		for (Product product : productList) {
+			contentRoot.body("[%d].productId", withArgs(i), is(product.getProductId()));
+			contentRoot.body("[%d].productDescription", withArgs(i), is(product.getProductDescription()));
+			contentRoot.body("[%d].productType", withArgs(i), is(product.getProductType()));
+			contentRoot.body("[%d].barcode", withArgs(i), is(product.getBarcode()));
+			contentRoot.body("[%d].strokeNumber", withArgs(i), is(product.getStrokeNumber()));
+			contentRoot.body("[%d].colourCode", withArgs(i), is(product.getColourCode()));
+			i++;
+		}
+	}
+
+	private void assertResponseContains(final ValidatableResponse response, final List<Product> productList) {
+
+		response.body("products.listing.totalElements", greaterThanOrEqualTo(expectedProducts.size()));
+
+		final ValidatableResponse contentRoot = response.root("products.listing.content");
+		contentRoot.body("size()", greaterThanOrEqualTo(productList.size()));
+
+		for (Product product : productList) {
+			contentRoot.body("productId", hasItem(product.getProductId()));
+			contentRoot.body("productDescription", hasItem(product.getProductDescription()));
+			contentRoot.body("productType", hasItem(product.getProductType()));
+			contentRoot.body("barcode", hasItem(product.getBarcode()));
+			contentRoot.body("strokeNumber", hasItem(product.getStrokeNumber()));
+			contentRoot.body("colourCode", hasItem(product.getColourCode()));
+		}
+	}
+
+	private List<Product> getProducts(final String... ids) {
+		return isNullOrEmpty(ids) ? Collections.emptyList() : stream(ids).map(newlyCreatedProducts::get).collect(Collectors.toList());
+	}
+
 
 }
