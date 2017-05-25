@@ -121,20 +121,20 @@ public class ProductController {
 
 	@RequestMapping(value = "/v1/details", method = RequestMethod.POST , consumes = {"application/json", "application/xml"})
 	public ResponseEntity getProductId(@Valid @RequestBody final ProductIds productIds) {
-		return getProductsByAttributeValues(ItemIds.class, RAML_POST_PRODUCT_IDS_PATH, "productId", productIds);
+		return getProductsByAttributeValues(RAML_POST_PRODUCT_IDS_PATH, productIds);
 	}
 
 	@RequestMapping(value = "/v1/details/item", method = RequestMethod.POST , consumes = {"application/json", "application/xml"})
 	public ResponseEntity getProductsByItemId(@Valid @RequestBody final ItemIds itemIds) {
-		return getProductsByAttributeValues(ItemIds.class, RAML_POST_ITEM_IDS_PATH, "itemId", itemIds);
+		return getProductsByAttributeValues(RAML_POST_ITEM_IDS_PATH, itemIds);
 	}
 
-	public ResponseEntity getProductsByAttributeValues(final Class schemaClass, final String schemaUrl, final String attribute, final SearchableValues searchValues) {
+	public ResponseEntity getProductsByAttributeValues(final String schemaPath, final SearchableValues searchValues) {
 		final MessageResponse msg = new MessageResponse();
 		try {
-			final ProcessingReport report = getJsonValidationReport(schemaClass, schemaUrl, searchValues);
+			final ProcessingReport report = getJsonValidationReport(schemaPath, searchValues);
 			if (report.isSuccess()) {
-				return new ResponseEntity<>(new ProductsList(productService.getProductByAttribute(attribute, searchValues.getSearchValues())), HttpStatus.OK);
+				return new ResponseEntity<>(new ProductsList(productService.getProductByAttribute(searchValues.getSearchAttribute(), searchValues.getSearchValues())), HttpStatus.OK);
 			} else {
 				msg.setMessage(report.toString());
 				return new ResponseEntity<>(msg, HttpStatus.BAD_REQUEST);
@@ -151,8 +151,8 @@ public class ProductController {
 		return new ResponseEntity<>(new MessageResponse(ex.getMessage()), HttpStatus.NOT_FOUND);
 	}
 
-	private ProcessingReport getJsonValidationReport(final Class schemaClass, final String schemaPath, final Object values) throws IOException {
-		final URL schemaUrl =  schemaClass.getResource(schemaPath);
+	private ProcessingReport getJsonValidationReport(final String schemaPath, final Object values) throws IOException {
+		final URL schemaUrl =  ProductService.class.getResource(schemaPath);
 		final ObjectMapper mapper = new ObjectMapper();
 		final JsonNode schema = JsonLoader.fromURL(schemaUrl);
 		final JsonNode node = mapper.valueToTree(values);
