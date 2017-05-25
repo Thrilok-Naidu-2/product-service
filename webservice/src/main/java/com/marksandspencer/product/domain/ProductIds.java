@@ -7,6 +7,7 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
+
 import javax.xml.bind.annotation.XmlRootElement;
 import javax.xml.bind.annotation.XmlType;
 import java.util.List;
@@ -18,7 +19,7 @@ import java.util.List;
 @XmlType(propOrder = {
         "productId"
         })
-@XmlRootElement(name = "service")
+@XmlRootElement(name = "products")
 public class ProductIds {
 
     @JsonProperty("productId")

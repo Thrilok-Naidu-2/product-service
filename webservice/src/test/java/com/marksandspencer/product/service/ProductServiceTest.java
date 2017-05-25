@@ -80,7 +80,6 @@ public class ProductServiceTest {
 	@Test
 	public void shouldGetProductListing() {
 		final Page<Product> pageProduct = new PageImpl<>(Collections.singletonList(defaultProduct));
-
 		when(productRepository.findAll(defaultPageRequest)).thenReturn(pageProduct);
 
 		final Page<ProductListing> listing = productService.getProductsListings(defaultPageRequest);

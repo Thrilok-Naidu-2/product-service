@@ -120,7 +120,7 @@ public class DownstreamIntegrationTest {
 				.get(path + V1 + PRODUCT_PATH + testService.getProductId())
 		.then()
 				.statusCode(200)
-				.body(matchesJsonSchemaInClasspath("contract/raml/get-products-productId-200.schema.json"));
+				.body(matchesJsonSchemaInClasspath("contract/raml/responses/get-product-200.schema.json"));
 	}
 
 	@Test
