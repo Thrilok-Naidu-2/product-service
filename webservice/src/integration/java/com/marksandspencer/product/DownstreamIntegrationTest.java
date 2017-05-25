@@ -27,6 +27,7 @@ import java.util.List;
 import static io.restassured.RestAssured.basic;
 import static io.restassured.RestAssured.given;
 import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInClasspath;
+import static org.hamcrest.Matchers.is;
 import static org.hamcrest.core.IsEqual.equalTo;
 import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
 
@@ -37,9 +38,19 @@ import static org.springframework.boot.test.context.SpringBootTest.WebEnvironmen
 @SpringBootTest(webEnvironment = RANDOM_PORT)
 public class DownstreamIntegrationTest {
 
-	public static final String V1 = "v1/";
+	private static final String V1 = "v1/";
 
-	public static final String getProductPath = "id/";
+	private static final String PRODUCT_PATH = "id/";
+
+	private static final String PRODUCT_ID = "1234";
+
+	private static final String PRODUCT_ID_REGEX = "^1234$";
+
+	private static final String PARAMETER_PAGE_NO = "page";
+
+	private static final String PARAMETER_PAGE_SIZE = "size";
+
+	private static final String PARAMETER_ID = "productId";
 
 	@Autowired
 	private ProductRepository productRepository;
@@ -92,29 +103,68 @@ public class DownstreamIntegrationTest {
 
 	@Test
 	public void getsProducts() {
-		given().config(relaxedValidationConfig).get(path + V1 + "listing")
-				.then()
+		given()
+				.config(relaxedValidationConfig)
+		.when()
+				.get(path + V1 + "listing")
+		.then()
 				.statusCode(200)
 				.body("products.listing.content.size()", equalTo(initialData + newlyCreatedProducts.size()));
 	}
 
 	@Test
 	public void getsProductByName() {
-		given().config(relaxedValidationConfig).get(path + V1 + getProductPath + testService.getProductId())
-				.then()
+		given()
+				.config(relaxedValidationConfig)
+		.when()
+				.get(path + V1 + PRODUCT_PATH + testService.getProductId())
+		.then()
 				.statusCode(200)
 				.body(matchesJsonSchemaInClasspath("contract/raml/responses/get-product-200.schema.json"));
 	}
 
 	@Test
 	public void getsProductsByProductIds() {
-		given().config(relaxedValidationConfig).contentType(ContentType.JSON).body("{\"productId\":[\"1\",\"2\"]" + "\n}")
+		given()
+				.config(relaxedValidationConfig)
+				.contentType(ContentType.JSON)
+				.body("{\"productId\":[" + PRODUCT_ID + ",\"23213809bbbbdsdiadyh98hdahd\"]" + "\n}")
+		.when()
 				.post(path + V1 + "details")
-				.then()
+		.then()
 				.statusCode(200)
-				.body("products.listing.size()", equalTo(initialData))
-				.and().body(matchesJsonSchemaInClasspath("contract/raml/responses/get-products-200.schema.json"));
+				.body(matchesJsonSchemaInClasspath("contract/raml/responses/get-products-200.schema.json"))
+				.body("products.size()", equalTo(1))
+				.body("products[0].productId", equalTo(PRODUCT_ID));
 	}
+
+	@Test
+	public void searchProducts() {
+		final int pageNo = 0;
+		final int pageSize = 2;
+
+		given()
+				.config(relaxedValidationConfig)
+				.queryParam(PARAMETER_ID, PRODUCT_ID_REGEX)
+				.queryParam(PARAMETER_PAGE_NO, pageNo)
+				.queryParam(PARAMETER_PAGE_SIZE, pageSize)
+		.when()
+				.get(path + V1 + "search")
+		.then()
+				.statusCode(200)
+				.body(matchesJsonSchemaInClasspath("contract/raml/responses/get-products-listings-paging-200.schema.json"))
+				.root("products.listing")
+				.body("content.size()", equalTo(1))
+				.body("content[0].productId", is(PRODUCT_ID))
+				.body("totalElements", is(1))
+				.body("number", is(pageNo))
+				.body("size", is(pageSize))
+				.body("totalPages", is(1))
+				.body("numberOfElements", is(1))
+				.body("first", is(true))
+				.body("last", is(true));
+	}
+
 
 	private JsonNode getJsonObjectFromFile(final String fileName) {
 		final JsonNode jsonNode;
