@@ -133,8 +133,9 @@ public class DownstreamIntegrationTest {
 				.post(path + V1 + "details")
 		.then()
 				.statusCode(200)
-				.body("products.listing.size()", equalTo(1))
-				.body("products.listing[0].productId", equalTo(PRODUCT_ID));
+				.body(matchesJsonSchemaInClasspath("contract/raml/responses/get-products-200.schema.json"))
+				.body("products.size()", equalTo(1))
+				.body("products[0].productId", equalTo(PRODUCT_ID));
 	}
 
 	@Test
@@ -151,7 +152,7 @@ public class DownstreamIntegrationTest {
 				.get(path + V1 + "search")
 		.then()
 				.statusCode(200)
-				.body(matchesJsonSchemaInClasspath("contract/raml/get-products-schema.json"))
+				.body(matchesJsonSchemaInClasspath("contract/raml/responses/get-products-listings-paging-200.schema.json"))
 				.root("products.listing")
 				.body("content.size()", equalTo(1))
 				.body("content[0].productId", is(PRODUCT_ID))

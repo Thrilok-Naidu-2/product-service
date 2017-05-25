@@ -105,7 +105,7 @@ public class ProductSearchAcceptanceTest {
 
 	private static final String REGEX_COLOUR_CODE_3 = "B.";
 
-	private static final String SUCCESS_RESPONSE_JSON_SCHEMA = "contract/raml/get-products-schema.json";
+	private static final String SUCCESS_RESPONSE_JSON_SCHEMA = "contract/raml/responses/get-products-listings-paging-200.schema.json";
 
 	@Autowired
 	private ProductRepository productRepository;
