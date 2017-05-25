@@ -18,7 +18,9 @@ import com.marksandspencer.product.exception.NoProductFoundException;
 import com.marksandspencer.product.service.ProductService;
 import io.swagger.annotations.ApiImplicitParam;
 import io.swagger.annotations.ApiImplicitParams;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.data.domain.PageImpl;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -39,6 +41,9 @@ import java.net.URL;
 public class ProductController {
 
 	private final ProductService productService;
+
+	@Value("${paging.postItemIds.size.max}")
+	private int maximumPageSizePostItemIds;
 
 	private final String RAML_REQUEST_PATH = "/contract/raml/requests";
 
@@ -135,7 +140,8 @@ public class ProductController {
 							+ "Default sort order is ascending. "
 							+ "Multiple sort criteria are supported.")})
 	public ResponseEntity getProductsByItemId(final Pageable pageable, @Valid @RequestBody final ItemIds itemIds) {
-		return getProductListingByAttributeValues(pageable, RAML_POST_ITEM_IDS_PATH, itemIds);
+		final Pageable limitedPageable = new PageRequest(pageable.getPageNumber(), Math.min(pageable.getPageSize(), maximumPageSizePostItemIds), pageable.getSort());
+		return getProductListingByAttributeValues(limitedPageable, RAML_POST_ITEM_IDS_PATH, itemIds);
 	}
 
 	public ResponseEntity getProductListingByAttributeValues(final Pageable pageable, final String schemaPath, final SearchableValues searchValues) {
@@ -143,7 +149,7 @@ public class ProductController {
 		try {
 			final ProcessingReport report = getJsonValidationReport(schemaPath, searchValues);
 			if (report.isSuccess()) {
-				PageImpl<ProductListing> productListings = (PageImpl<ProductListing>) productService.getProductListingByAttribute(pageable, searchValues.getSearchAttribute(), searchValues.getSearchValues());
+				final PageImpl<ProductListing> productListings = (PageImpl<ProductListing>) productService.getProductListingByAttribute(pageable, searchValues.getSearchAttribute(), searchValues.getSearchValues());
 				return new ResponseEntity(new ProductList(productListings), HttpStatus.OK);
 			} else {
 				msg.setMessage(report.toString());
