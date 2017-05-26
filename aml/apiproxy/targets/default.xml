@@ -13,6 +13,6 @@
     </PostFlow>
     <HTTPTargetConnection>
         <Properties/>
-        <URL>http://product-service.k8s.mnsdigital.io/product</URL>
+        <URL>https://product-service.dev.platform.mnscorp.net/product</URL>
     </HTTPTargetConnection>
 </TargetEndpoint>

@@ -9,7 +9,10 @@ import org.springframework.stereotype.Repository;
 
 import java.util.List;
 
-
+/**
+ * This class is the list of mongo queries that return Product objects.
+ * NOTE: The @Query annotations will stop working if the attribute name changes in the database.
+ */
 @Repository
 public interface ProductRepository extends MongoRepository<Product, String> {
 
@@ -17,8 +20,58 @@ public interface ProductRepository extends MongoRepository<Product, String> {
 
 	List<Product> findByProductIdIn(List<String> productIds);
 
+	/**
+	 * Get a list of products from a list of barcodes.
+	 *
+	 * @param barcodes
+	 * 		list of barcodes to search for
+	 * @return list of products that contain the barcodes
+	 */
+	List<Product> findByBarcodeIn(List<String> barcodes);
+
 	Product findProductByBarcodeAndStatus(String barcode, String status);
 
 	@Query(value = "{_id : {$regex: ?0}, productDescription : {$regex: ?1}, barcode : {$regex: ?2}, strokeNumber : {$regex: ?3}, colourCode : {$regex: ?4}}")
 	Page<Product> findByParamsMatchRegex(String productIdRegex, String descriptionRegex, String barcodeRegex, String strokeNumberRegex, String colourCodeRegex, Pageable pageable);
+
+	/**
+	 * Get a list of products that match a barcode and the stroke passed.
+	 *
+	 * @param barcodes
+	 * 		a list of barcodes to search for
+	 * @param stroke
+	 * 		the stroke to filter by
+	 * @return products that match barcode and stroke
+	 */
+	@Query(value = "{ barcode: { $in: ?0 }, strokeNumber: { $eq: ?1 } }")
+	List<Product> findByBarcodeInAndStrokeNumber(List<String> barcodes, String stroke);
+
+	/**
+	 * Get a list of products that match a barcode and the colourCode passed.
+	 * NOTE: the colourCode is regex due to dodgy codes in the MongoDB. Expect this to be fixed, see ticket MFS-344
+	 *
+	 * @param barcodes
+	 * 		a list of barcodes to search for
+	 * @param colourCode
+	 * 		the colourCode to filter by
+	 * @return products that match barcode and stroke
+	 */
+	@Query(value = "{ barcode: { $in: ?0 }, colourCode: { $regex: ?1 } }")
+	List<Product> findByBarcodeInAndColourCode(List<String> barcodes, String colourCode);
+
+	/**
+	 * Get a list of products that match a barcode and the stroke and the colourCode passed.
+	 * NOTE: the colourCode is regex due to dodgy codes in the MongoDB. Expect this to be fixed, see ticket MFS-344
+	 *
+	 * @param barcodes
+	 * 		a list of barcodes to search for
+	 * @param stroke
+	 * 		the stroke to filter by
+	 * @param colourCode
+	 * 		the colourCode to filter by
+	 * @return products that match barcode and stroke
+	 */
+	@Query(value = "{ barcode: { $in: ?0 }, strokeNumber: { $eq: ?1 }, colourCode: { $regex: ?2 } }")
+	List<Product> findByBarcodeInAndStrokeNumberAndColourCode(List<String> barcodes, String stroke, String colourCode);
+
 }

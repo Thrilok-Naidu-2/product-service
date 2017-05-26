@@ -22,6 +22,8 @@ import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertThat;
 import static org.junit.Assert.assertTrue;
 import static org.junit.Assert.fail;
+import static org.mockito.Matchers.anyList;
+import static org.mockito.Matchers.anyString;
 import static org.mockito.Mockito.atLeastOnce;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.times;
@@ -41,6 +43,12 @@ public class ProductServiceTest {
     private static final String ACTIVE = "Active";
 
     private static final String BARCODE = "999999";
+
+    private static final String BARCODE_2 = "999999";
+
+    private static final String STROKE = "123455";
+
+    private static final String COLOUR_CODE = "Y0";
 
 	private static final String PRODUCT_ID_REGEX = "dummyRegex1";
 
@@ -65,6 +73,8 @@ public class ProductServiceTest {
 	private final Page<Product> defaultPageProductsList = new PageImpl<>(ProductFactory.getPageProductsList().getContent(), defaultPageRequest, PAGE_TOTAL_ELEMENTS);
 
 	private final List<String> productIds =  Arrays.asList(PRODUCT_ID, PRODUCT_ID_2);
+
+	private final List<String> barcodes =  Arrays.asList(BARCODE, BARCODE_2);
 
 	private final Product defaultProduct = ProductFactory.getProduct();
 
@@ -239,6 +249,42 @@ public class ProductServiceTest {
 		final List<Product> listing = productService.getProductByProductId(productIds);
 
 		assertTrue(listing.size() == 2);
+	}
+
+	@Test
+	public void shouldGetProductsByBarcodeList() {
+		when(productRepository.findByBarcodeIn(barcodes)).thenReturn(ProductFactory.getProductsList());
+		final List<Product> products = productService.getProductsByBarcodesFilterStrokeColourCode(barcodes, "", "");
+
+		verify(productRepository, times(1)).findByBarcodeIn(anyList());
+		assertTrue(products.size() == 2);
+	}
+
+	@Test
+	public void shouldGetProductsByBarcodeListAndStroke() {
+		when(productRepository.findByBarcodeInAndStrokeNumber(barcodes, STROKE)).thenReturn(ProductFactory.getProductsList());
+		final List<Product> products = productService.getProductsByBarcodesFilterStrokeColourCode(barcodes, STROKE, "");
+
+		verify(productRepository, times(1)).findByBarcodeInAndStrokeNumber(anyList(), anyString());
+		assertTrue(products.size() == 2);
+	}
+
+	@Test
+	public void shouldGetProductsByBarcodeListAndColourCode() {
+		when(productRepository.findByBarcodeInAndColourCode(barcodes, COLOUR_CODE)).thenReturn(ProductFactory.getProductsList());
+		final List<Product> products = productService.getProductsByBarcodesFilterStrokeColourCode(barcodes, "", COLOUR_CODE);
+
+		verify(productRepository, times(1)).findByBarcodeInAndColourCode(anyList(), anyString());
+		assertTrue(products.size() == 2);
+	}
+
+	@Test
+	public void shouldGetProductsByBarcodeListAndStrokeAndColourCode() {
+		when(productRepository.findByBarcodeInAndStrokeNumberAndColourCode(barcodes, STROKE, COLOUR_CODE)).thenReturn(ProductFactory.getProductsList());
+		final List<Product> products = productService.getProductsByBarcodesFilterStrokeColourCode(barcodes, STROKE, COLOUR_CODE);
+
+		verify(productRepository, times(1)).findByBarcodeInAndStrokeNumberAndColourCode(anyList(), anyString(), anyString());
+		assertTrue(products.size() == 2);
 	}
 
 	private void assertPagedListingSimilarToPagedList(final Page<ProductListing> pagedListing, final Page<Product> pagedProductsList) {
