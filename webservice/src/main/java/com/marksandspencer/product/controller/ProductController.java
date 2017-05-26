@@ -15,6 +15,8 @@ import com.marksandspencer.product.domain.ProductsList;
 import com.marksandspencer.product.domain.SearchableValues;
 import com.marksandspencer.product.domain.response.MessageResponse;
 import com.marksandspencer.product.exception.NoProductFoundException;
+import com.marksandspencer.product.exception.ValidationException;
+import com.marksandspencer.product.exception.ServerException;
 import com.marksandspencer.product.service.ProductService;
 import io.swagger.annotations.ApiImplicitParam;
 import io.swagger.annotations.ApiImplicitParams;
@@ -145,42 +147,41 @@ public class ProductController {
 	}
 
 	public ResponseEntity getProductListingByAttributeValues(final Pageable pageable, final String schemaPath, final SearchableValues searchValues) {
-		final MessageResponse msg = new MessageResponse();
-		try {
-			final ProcessingReport report = getJsonValidationReport(schemaPath, searchValues);
-			if (report.isSuccess()) {
-				final PageImpl<ProductListing> productListings = (PageImpl<ProductListing>) productService.getProductListingByAttribute(pageable, searchValues.getSearchAttribute(), searchValues.getSearchValues());
-				return new ResponseEntity(new ProductList(productListings), HttpStatus.OK);
-			} else {
-				msg.setMessage(report.toString());
-				return new ResponseEntity<>(msg, HttpStatus.BAD_REQUEST);
-			}
-		} catch (IOException e) {
-			msg.setMessage("Unable to load json schema");
-			return new ResponseEntity<>(msg, HttpStatus.BAD_REQUEST);
-		}
+		validateSearchRequest(schemaPath, searchValues);
+		final PageImpl<ProductListing> productListings = (PageImpl<ProductListing>) productService.getProductListingByAttribute(pageable, searchValues.getSearchAttribute(), searchValues.getSearchValues());
+		return new ResponseEntity(new ProductList(productListings), HttpStatus.OK);
 	}
 
 	public ResponseEntity getProductsByAttributeValues(final String schemaPath, final SearchableValues searchValues) {
-		final MessageResponse msg = new MessageResponse();
-		try {
-			final ProcessingReport report = getJsonValidationReport(schemaPath, searchValues);
-			if (report.isSuccess()) {
-				return new ResponseEntity<>(new ProductsList(productService.getProductByAttribute(searchValues.getSearchAttribute(), searchValues.getSearchValues())), HttpStatus.OK);
-			} else {
-				msg.setMessage(report.toString());
-				return new ResponseEntity<>(msg, HttpStatus.BAD_REQUEST);
-			}
-
-		} catch (IOException e) {
-			msg.setMessage("Unable to load json schema");
-			return new ResponseEntity<>(msg, HttpStatus.BAD_REQUEST);
-		}
+		validateSearchRequest(schemaPath, searchValues);
+		return new ResponseEntity<>(new ProductsList(productService.getProductByAttribute(searchValues.getSearchAttribute(), searchValues.getSearchValues())), HttpStatus.OK);
 	}
 
 	@ExceptionHandler(NoProductFoundException.class)
 	public ResponseEntity<MessageResponse> noProductFoundExceptionHandler(final NoProductFoundException ex) {
 		return new ResponseEntity<>(new MessageResponse(ex.getMessage()), HttpStatus.NOT_FOUND);
+	}
+
+	@ExceptionHandler(ValidationException.class)
+	public ResponseEntity<MessageResponse> validationExceptionHandler(final ValidationException ex) {
+		return new ResponseEntity<>(new MessageResponse(ex.getMessage()), HttpStatus.BAD_REQUEST);
+	}
+
+	@ExceptionHandler(ServerException.class)
+	public ResponseEntity<MessageResponse> serverExceptionHandler(final ValidationException ex) {
+		return new ResponseEntity<>(new MessageResponse(ex.getMessage()), HttpStatus.INTERNAL_SERVER_ERROR);
+	}
+
+	public void validateSearchRequest(final String schemaPath, final SearchableValues searchValues) {
+		final MessageResponse msg = new MessageResponse();
+		try {
+			final ProcessingReport report = getJsonValidationReport(schemaPath, searchValues);
+			if (!report.isSuccess()) {
+				throw new ValidationException(report.toString());
+			}
+		} catch (IOException e) {
+			throw new ServerException("Unable to load json schema");
+		}
 	}
 
 	private ProcessingReport getJsonValidationReport(final String schemaPath, final Object values) throws IOException {
