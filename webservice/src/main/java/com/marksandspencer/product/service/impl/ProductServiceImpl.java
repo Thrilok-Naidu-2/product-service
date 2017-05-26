@@ -87,8 +87,12 @@ public class ProductServiceImpl implements ProductService {
 	}
 
 	@Override
-	public List<Product> getProductsByBarcodes(final List<String> barcodes) {
-		return productRepository.findByBarcodeIn(barcodes);
+	public List<Product> getProductsByBarcodesFilterStroke(final List<String> barcodes, final String stroke) {
+		if (!stroke.isEmpty()) {
+			return productRepository.findByBarcodeInAndStrokeNumber(barcodes, stroke);
+		} else {
+			return productRepository.findByBarcodeIn(barcodes);
+		}
 	}
 
 	/**

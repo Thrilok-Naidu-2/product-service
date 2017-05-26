@@ -18,6 +18,7 @@ import org.junit.runner.RunWith;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.context.embedded.LocalServerPort;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.http.MediaType;
 import org.springframework.test.context.junit4.SpringRunner;
 
 import java.io.IOException;
@@ -27,6 +28,8 @@ import java.util.List;
 import static io.restassured.RestAssured.basic;
 import static io.restassured.RestAssured.given;
 import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInClasspath;
+import static io.restassured.module.mockmvc.matcher.RestAssuredMockMvcMatchers.matchesXsdInClasspath;
+import static org.apache.http.HttpStatus.SC_OK;
 import static org.hamcrest.core.IsEqual.equalTo;
 import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
 
@@ -114,6 +117,60 @@ public class DownstreamIntegrationTest {
 				.statusCode(200)
 				.body("products.listing.size()", equalTo(initialData))
 				.and().body(matchesJsonSchemaInClasspath("contract/raml/responses/get-products-200.schema.json"));
+	}
+
+	@Test
+	public void shouldGetProductsByPostBarcodesForJson() {
+		given().config(relaxedValidationConfig).contentType(ContentType.JSON)
+				.body("{ \"barcodes\": [\"03771471\", \"03771662\", \"03435823\"]}")
+				.queryParam("stroke", "")
+				.when().post(path + V1 + "details/barcodes")
+				.then().statusCode(SC_OK)//.extract().response().prettyPeek();
+				.assertThat().body(matchesJsonSchemaInClasspath("contract/raml/responses/get-products-200.schema.json"))
+				.body("products.size()", equalTo(3));
+	}
+
+	@Test
+	public void shouldGetProductsByPostBarcodesAndStrokeForJson() {
+		given().config(relaxedValidationConfig).contentType(ContentType.JSON)
+				.body("{ \"barcodes\": [\"03771471\", \"03771662\", \"03435823\"]}")
+				.queryParam("stroke", "6078Q")
+				.when().post(path + V1 + "details/barcodes")
+				.then().statusCode(SC_OK)//.extract().response().prettyPeek();
+				.assertThat().body(matchesJsonSchemaInClasspath("contract/raml/responses/get-products-200.schema.json"))
+		.body("products.size()", equalTo(2));
+	}
+
+	@Test
+	public void shouldGetProductsByPostBarcodesForXml() {
+		given().config(relaxedValidationConfig).accept(MediaType.APPLICATION_XML_VALUE).contentType(ContentType.XML)
+				.body("<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n"
+						+ "<barcodes>\n"
+						+ "    <barcode>03771471</barcode>\n"
+						+ "    <barcode>03771662</barcode>\n"
+						+ "    <barcode>03435823</barcode>\n"
+						+ "</barcodes>")
+				.when().post(path + V1 + "details/barcodes")
+				.then().statusCode(SC_OK)//.extract().response().prettyPeek();
+				.assertThat().body(matchesXsdInClasspath("contract/raml/responses/get-products-200.schema.xsd"))
+				// for xml the size is counting the number of product objects inside products
+				.body("products.product.size()", equalTo(3));
+	}
+
+	@Test
+	public void shouldGetProductsByPostBarcodesAndStrokeForXml() {
+		given().config(relaxedValidationConfig).accept(MediaType.APPLICATION_XML_VALUE).contentType(ContentType.XML)
+				.body("<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n"
+						+ "<barcodes>\n"
+						+ "    <barcode>03771471</barcode>\n"
+						+ "    <barcode>03771662</barcode>\n"
+						+ "    <barcode>03435823</barcode>\n"
+						+ "</barcodes>")
+				.queryParam("stroke", "6078Q")
+				.when().post(path + V1 + "details/barcodes")
+				.then().statusCode(SC_OK)//.extract().response().prettyPeek();
+				.assertThat().body(matchesXsdInClasspath("contract/raml/responses/get-products-200.schema.xsd"))
+				.body("products.product.size()", equalTo(2));
 	}
 
 	private JsonNode getJsonObjectFromFile(final String fileName) {
