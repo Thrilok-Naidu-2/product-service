@@ -10,7 +10,6 @@ import com.marksandspencer.product.service.impl.ProductServiceImpl;
 import io.restassured.http.ContentType;
 import io.restassured.module.mockmvc.RestAssuredMockMvc;
 import org.junit.Before;
-import org.junit.Ignore;
 import org.junit.Test;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
@@ -81,6 +80,8 @@ public class ProductControllerTest {
 	private static final String STATUS = "Active";
 
 	private static final String STROKE = "1145";
+
+	private static final String COLOUR_CODE = "Y0";
 
 	private static final String PRODUCT_ID_REGEX = "dummyRegex1";
 
@@ -302,7 +303,7 @@ public class ProductControllerTest {
 
 	@Test
 	public void shouldGetProductsByPostBarcodesForJson() {
-		when(productService.getProductsByBarcodesFilterStroke(Arrays.asList(BARCODE_1, BARCODE_2), null)).thenReturn(ProductFactory.getProductsList());
+		when(productService.getProductsByBarcodesFilterStrokeColourCode(Arrays.asList(BARCODE_1, BARCODE_2), "", "")).thenReturn(ProductFactory.getProductsList());
 
 		given().accept(MediaType.APPLICATION_JSON_VALUE)
 				.contentType(ContentType.JSON).body("{ \"barcodes\": [\"1234\", \"5678\"]}")
@@ -312,7 +313,7 @@ public class ProductControllerTest {
 
 	@Test
 	public void shouldGetProductsByPostBarcodesForXml() {
-		when(productService.getProductsByBarcodesFilterStroke(Arrays.asList(BARCODE_1, BARCODE_2), "")).thenReturn(ProductFactory.getProductsList());
+		when(productService.getProductsByBarcodesFilterStrokeColourCode(Arrays.asList(BARCODE_1, BARCODE_2), "", "")).thenReturn(ProductFactory.getProductsList());
 
 		given().accept(MediaType.APPLICATION_XML_VALUE)
 				.contentType(ContentType.XML).body("<barcodes>\n"
@@ -325,7 +326,7 @@ public class ProductControllerTest {
 
 	@Test
 	public void shouldGetProductsByPostBarcodesAndStrokeForJson() {
-		when(productService.getProductsByBarcodesFilterStroke(Arrays.asList(BARCODE_1, BARCODE_2), STROKE)).thenReturn(ProductFactory.getProductsList());
+		when(productService.getProductsByBarcodesFilterStrokeColourCode(Arrays.asList(BARCODE_1, BARCODE_2), STROKE, "")).thenReturn(ProductFactory.getProductsList());
 
 		given().accept(MediaType.APPLICATION_JSON_VALUE)
 				.contentType(ContentType.JSON).body("{ \"barcodes\": [\"1234\", \"5678\"]}")
@@ -337,7 +338,7 @@ public class ProductControllerTest {
 
 	@Test
 	public void shouldGetProductsByPostBarcodesAndStrokeForXml() {
-		when(productService.getProductsByBarcodesFilterStroke(Arrays.asList(BARCODE_1, BARCODE_2), STROKE)).thenReturn(ProductFactory.getProductsList());
+		when(productService.getProductsByBarcodesFilterStrokeColourCode(Arrays.asList(BARCODE_1, BARCODE_2), STROKE, "")).thenReturn(ProductFactory.getProductsList());
 
 		given().accept(MediaType.APPLICATION_XML_VALUE)
 				.contentType(ContentType.XML).body("<barcodes>\n"
@@ -349,56 +350,54 @@ public class ProductControllerTest {
 				.assertThat().body(matchesXsdInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCTS_200_SCHEMA_XSD));
 	}
 
-	// Ignored temporarily until implement methods
-	@Ignore
 	@Test
 	public void shouldGetProductsByPostBarcodesAndColourCodeForJson() {
-		when(productService.getProductsByBarcodesFilterStroke(Arrays.asList(BARCODE_1, BARCODE_2), null)).thenReturn(ProductFactory.getProductsList());
+		when(productService.getProductsByBarcodesFilterStrokeColourCode(Arrays.asList(BARCODE_1, BARCODE_2), "", COLOUR_CODE)).thenReturn(ProductFactory.getProductsList());
 
 		given().accept(MediaType.APPLICATION_JSON_VALUE)
 				.contentType(ContentType.JSON).body("{ \"barcodes\": [\"1234\", \"5678\"]}")
+				.queryParam(PARAMETER_COLOUR_CODE, COLOUR_CODE)
 				.when().post(BARCODES_PATH).then().statusCode(SC_OK)
 				.assertThat().body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCTS_200_SCHEMA_JSON));
 	}
 
-	// Ignored temporarily until implement methods
-	@Ignore
 	@Test
 	public void shouldGetProductsByPostBarcodesAndColourCodeForXml() {
-		when(productService.getProductsByBarcodesFilterStroke(Arrays.asList(BARCODE_1, BARCODE_2), null)).thenReturn(ProductFactory.getProductsList());
+		when(productService.getProductsByBarcodesFilterStrokeColourCode(Arrays.asList(BARCODE_1, BARCODE_2), "", COLOUR_CODE)).thenReturn(ProductFactory.getProductsList());
 
 		given().accept(MediaType.APPLICATION_XML_VALUE)
 				.contentType(ContentType.XML).body("<barcodes>\n"
 				+ "    <barcode>1234</barcode>\n"
 				+ "    <barcode>5678</barcode>\n"
 				+ "</barcodes>")
+				.queryParam(PARAMETER_COLOUR_CODE, COLOUR_CODE)
 				.when().post(BARCODES_PATH).then().statusCode(SC_OK)
 				.assertThat().body(matchesXsdInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCTS_200_SCHEMA_XSD));
 	}
 
-	// Ignored temporarily until implement methods
-	@Ignore
 	@Test
 	public void shouldGetProductsByPostBarcodesAndStrokeAndColourCodeForJson() {
-		when(productService.getProductsByBarcodesFilterStroke(Arrays.asList(BARCODE_1, BARCODE_2), null)).thenReturn(ProductFactory.getProductsList());
+		when(productService.getProductsByBarcodesFilterStrokeColourCode(Arrays.asList(BARCODE_1, BARCODE_2), STROKE, COLOUR_CODE)).thenReturn(ProductFactory.getProductsList());
 
 		given().accept(MediaType.APPLICATION_JSON_VALUE)
 				.contentType(ContentType.JSON).body("{ \"barcodes\": [\"1234\", \"5678\"]}")
+				.queryParam(PARAMETER_STROKE, STROKE)
+				.queryParam(PARAMETER_COLOUR_CODE, COLOUR_CODE)
 				.when().post(BARCODES_PATH).then().statusCode(SC_OK)
 				.assertThat().body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCTS_200_SCHEMA_JSON));
 	}
 
-	// Ignored temporarily until implement methods
-	@Ignore
 	@Test
 	public void shouldGetProductsByPostBarcodesAndStrokeAndColourCodeForXml() {
-		when(productService.getProductsByBarcodesFilterStroke(Arrays.asList(BARCODE_1, BARCODE_2), null)).thenReturn(ProductFactory.getProductsList());
+		when(productService.getProductsByBarcodesFilterStrokeColourCode(Arrays.asList(BARCODE_1, BARCODE_2), STROKE, COLOUR_CODE)).thenReturn(ProductFactory.getProductsList());
 
 		given().accept(MediaType.APPLICATION_XML_VALUE)
 				.contentType(ContentType.XML).body("<barcodes>\n"
 				+ "    <barcode>1234</barcode>\n"
 				+ "    <barcode>5678</barcode>\n"
 				+ "</barcodes>")
+				.queryParam(PARAMETER_STROKE, STROKE)
+				.queryParam(PARAMETER_COLOUR_CODE, COLOUR_CODE)
 				.when().post(BARCODES_PATH).then().statusCode(SC_OK)
 				.assertThat().body(matchesXsdInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCTS_200_SCHEMA_XSD));
 	}

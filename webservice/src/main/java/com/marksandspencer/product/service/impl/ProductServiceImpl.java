@@ -91,9 +91,13 @@ public class ProductServiceImpl implements ProductService {
 	}
 
 	@Override
-	public List<Product> getProductsByBarcodesFilterStroke(final List<String> barcodes, final String stroke) {
-		if (!stroke.isEmpty()) {
+	public List<Product> getProductsByBarcodesFilterStrokeColourCode(final List<String> barcodes, final String stroke, final String colourCode) {
+		if (!stroke.isEmpty() && !colourCode.isEmpty()) {
+			return productRepository.findByBarcodeInAndStrokeNumberAndColourCode(barcodes, stroke, colourCode);
+		} else if (!stroke.isEmpty()) {
 			return productRepository.findByBarcodeInAndStrokeNumber(barcodes, stroke);
+		} else if (!colourCode.isEmpty()) {
+			return productRepository.findByBarcodeInAndColourCode(barcodes, colourCode);
 		} else {
 			return productRepository.findByBarcodeIn(barcodes);
 		}
