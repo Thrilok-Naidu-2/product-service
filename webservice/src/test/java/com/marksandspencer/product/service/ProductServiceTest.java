@@ -285,7 +285,6 @@ public class ProductServiceTest {
 		assertTrue(products.size() == 2);
 	}
 
-	@Test
 	private void assertPagedListingSimilarToPagedList(final Page<ProductListing> pagedListing, final Page<Product> pagedProductsList) {
 		assertThat(pagedListing.getNumber(), is(pagedProductsList.getNumber()));
 		assertThat(pagedListing.getSize(), is(pagedProductsList.getSize()));
