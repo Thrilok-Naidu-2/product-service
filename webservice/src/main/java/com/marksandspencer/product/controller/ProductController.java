@@ -135,12 +135,12 @@ public class ProductController {
 	}
 
 	@RequestMapping(value = "/v1/details/barcodes", method = RequestMethod.POST , consumes = {"application/json", "application/xml"})
-	public ResponseEntity getProductsByBarcodes(@Valid @RequestBody final BarcodesListWrapper barcodes, @RequestParam(required = false, value = "stroke", defaultValue = "") final String stroke) {
+	public ResponseEntity getProductsByBarcodes(@Valid @RequestBody final BarcodesListWrapper barcodes, @RequestParam(required = false, value = "stroke", defaultValue = "") final String stroke, @RequestParam(required = false, value = "colourCode", defaultValue = "") final String colourCode) {
 		final MessageResponse msg = new MessageResponse();
 		try {
 			final ProcessingReport report = getJsonValidationReport(barcodes, schemaBarcodesRequestPath);
 			if (report.isSuccess()) {
-				return new ResponseEntity<>(new ProductsList(productService.getProductsByBarcodesFilterStroke(barcodes.getBarcode(), stroke)), HttpStatus.OK);
+				return new ResponseEntity<>(new ProductsList(productService.getProductsByBarcodesFilterStrokeColourCode(barcodes.getBarcode(), stroke, colourCode)), HttpStatus.OK);
 			} else {
 				msg.setMessage(report.toString());
 				return new ResponseEntity<>(msg, HttpStatus.BAD_REQUEST);
