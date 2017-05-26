@@ -280,10 +280,34 @@ public class ProductControllerTest {
 	public void shouldGetProductsByPostItemIdsForJson() {
 		when(productService.getProductListingByAttribute(any(Pageable.class), anyString(), anyList())).thenReturn(defaultProductList);
 
-		given().accept(MediaType.APPLICATION_JSON_VALUE)
-				.contentType(ContentType.JSON).body("{ \"itemId\": [\"G8-T0441V\", \"G8-T1440V\"]}")
-				.when().post(DETAILS_ITEMID_PATH).then().statusCode(SC_OK)
-				.assertThat().body(matchesJsonSchemaInClasspath("contract/raml/responses/get-products-listings-paging-200.schema.json"));
+		given()
+				.accept(MediaType.APPLICATION_JSON_VALUE)
+				.contentType(ContentType.JSON)
+				.body("{ \"itemId\": [\"G8-T0441V\", \"G8-T1440V\"]}")
+		.when()
+				.post(DETAILS_ITEMID_PATH)
+		.then()
+				.statusCode(SC_OK)
+				.body(matchesJsonSchemaInClasspath("contract/raml/responses/get-products-listings-paging-200.schema.json"));
+	}
+
+	@Test
+	public void shouldGetProductsByPostItemIdsForXml() {
+		when(productService.getProductListingByAttribute(any(Pageable.class), anyString(), anyList())).thenReturn(defaultProductList);
+
+		given()
+				.accept(MediaType.APPLICATION_JSON_VALUE)
+				.contentType(ContentType.XML)
+				.body("<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n"
+						+ "<products>\n"
+						+ "    <itemId>1234</itemId>\n"
+						+ "    <itemId>5678</itemId>\n"
+						+ "</products>")
+		.when()
+				.post(DETAILS_ITEMID_PATH)
+		.then()
+				.statusCode(SC_OK)
+				.body(matchesJsonSchemaInClasspath("contract/raml/responses/get-products-listings-paging-200.schema.json"));
 	}
 
 }

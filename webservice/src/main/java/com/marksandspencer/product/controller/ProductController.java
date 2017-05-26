@@ -45,7 +45,7 @@ public class ProductController {
 	private final ProductService productService;
 
 	@Value("${paging.postItemIds.size.max}")
-	private int maximumPageSizePostItemIds;
+	private int maximumPageSizePostItemIds = 100;
 
 	private final String RAML_REQUEST_PATH = "/contract/raml/requests";
 
