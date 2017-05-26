@@ -28,6 +28,6 @@ soapui {
         outputFolder = 'output'
         username='mfs'
         password='demo'
-        host=project.hasProperty("host") ? project["host"] :'product-service.testk8s.mnsdigital.io'
+        host=project.hasProperty("host") ? project["host"] :'product-service.test.platform.mnscorp.net'
     }
 }   
