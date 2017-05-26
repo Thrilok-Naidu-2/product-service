@@ -90,6 +90,15 @@ public class ProductServiceImpl implements ProductService {
 		return pageProductListing;
 	}
 
+	@Override
+	public List<Product> getProductsByBarcodesFilterStroke(final List<String> barcodes, final String stroke) {
+		if (!stroke.isEmpty()) {
+			return productRepository.findByBarcodeInAndStrokeNumber(barcodes, stroke);
+		} else {
+			return productRepository.findByBarcodeIn(barcodes);
+		}
+	}
+
 	/**
 	 * Adapter method to the repository #findByParamsMatchRegex(...) method to handle null parameter values to mach the requirements. The repository method fails on null regex values while we want it to be interpreted as
 	 * an 'all' wildcard. Replacing null values with empty string ensures this.

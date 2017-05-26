@@ -7,11 +7,12 @@ import com.github.fge.jsonschema.core.report.ProcessingReport;
 import com.github.fge.jsonschema.main.JsonSchemaFactory;
 import com.github.fge.jsonschema.main.JsonValidator;
 import com.marksandspencer.product.domain.Product;
-import com.marksandspencer.product.domain.ProductIds;
-import com.marksandspencer.product.domain.ProductList;
 import com.marksandspencer.product.domain.ProductListing;
-import com.marksandspencer.product.domain.ProductsList;
 import com.marksandspencer.product.domain.response.MessageResponse;
+import com.marksandspencer.product.domain.wrappers.request.BarcodesListWrapper;
+import com.marksandspencer.product.domain.wrappers.request.ProductIds;
+import com.marksandspencer.product.domain.wrappers.response.ProductList;
+import com.marksandspencer.product.domain.wrappers.response.ProductsList;
 import com.marksandspencer.product.exception.NoProductFoundException;
 import com.marksandspencer.product.service.ProductService;
 import io.swagger.annotations.ApiImplicitParam;
@@ -38,7 +39,9 @@ public class ProductController {
 
 	private final ProductService productService;
 
-	private final String schemaUrl = "/contract/raml/requests/request-details-products-productIds.schema.json";
+	private final String schemaProductIdsRequestPath = "/contract/raml/requests/request-details-products-productIds.schema.json";
+
+	private final String schemaBarcodesRequestPath = "/contract/raml/requests/request-details-products-barcodes.schema.json";
 
 	ProductController(final ProductService productService) {
 		this.productService = productService;
@@ -117,9 +120,27 @@ public class ProductController {
 	public ResponseEntity getProductId(@Valid @RequestBody final ProductIds productIds) {
 		final MessageResponse msg = new MessageResponse();
 		try {
-			final ProcessingReport report = getJsonValidationReport(productIds);
+			final ProcessingReport report = getJsonValidationReport(productIds, schemaProductIdsRequestPath);
 			if (report.isSuccess()) {
 				return new ResponseEntity<>(new ProductsList(productService.getProductByProductId(productIds.getProductId())), HttpStatus.OK);
+			} else {
+				msg.setMessage(report.toString());
+				return new ResponseEntity<>(msg, HttpStatus.BAD_REQUEST);
+			}
+
+		} catch (IOException e) {
+			msg.setMessage("Unable to load json schema");
+			return new ResponseEntity<>(msg, HttpStatus.BAD_REQUEST);
+		}
+	}
+
+	@RequestMapping(value = "/v1/details/barcodes", method = RequestMethod.POST , consumes = {"application/json", "application/xml"})
+	public ResponseEntity getProductsByBarcodes(@Valid @RequestBody final BarcodesListWrapper barcodes, @RequestParam(required = false, value = "stroke", defaultValue = "") final String stroke) {
+		final MessageResponse msg = new MessageResponse();
+		try {
+			final ProcessingReport report = getJsonValidationReport(barcodes, schemaBarcodesRequestPath);
+			if (report.isSuccess()) {
+				return new ResponseEntity<>(new ProductsList(productService.getProductsByBarcodesFilterStroke(barcodes.getBarcode(), stroke)), HttpStatus.OK);
 			} else {
 				msg.setMessage(report.toString());
 				return new ResponseEntity<>(msg, HttpStatus.BAD_REQUEST);
@@ -136,11 +157,11 @@ public class ProductController {
 		return new ResponseEntity<>(new MessageResponse(ex.getMessage()), HttpStatus.NOT_FOUND);
 	}
 
-	private ProcessingReport getJsonValidationReport(final Object productIds) throws IOException {
-		final URL schemaUrl =  ProductIds.class.getResource(this.schemaUrl);
+	private ProcessingReport getJsonValidationReport(final Object jsonObj, final String schemaPath) throws IOException {
+		final URL schemaUrl =  ProductController.class.getResource(schemaPath);
 		final ObjectMapper mapper = new ObjectMapper();
 		final JsonNode schema = JsonLoader.fromURL(schemaUrl);
-		final JsonNode node = mapper.valueToTree(productIds);
+		final JsonNode node = mapper.valueToTree(jsonObj);
 		final JsonValidator validator = JsonSchemaFactory.byDefault().getValidator();
 		return validator.validateUnchecked(schema, node, true);
 	}
