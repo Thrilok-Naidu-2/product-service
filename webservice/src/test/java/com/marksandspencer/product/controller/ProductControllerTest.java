@@ -42,7 +42,7 @@ import static org.springframework.http.MediaType.APPLICATION_JSON_VALUE;
 
 public class ProductControllerTest {
 
-	public static final String BARCODE_1 = "1234";
+	private static final String BARCODE_1 = "1234";
 
 	private static final String PRODUCT_ID = BARCODE_1;
 
@@ -94,7 +94,7 @@ public class ProductControllerTest {
 
 	private static final String CONTRACT_RAML_RESPONSES_GET_PRODUCTS_200_SCHEMA_XSD = "contract/raml/responses/get-products-200.schema.xsd";
 
-	public static final String BARCODE_2 = "5678";
+	private static final String BARCODE_2 = "5678";
 
 	private final Product defaultProduct = ProductFactory.getProduct();
 
@@ -262,6 +262,20 @@ public class ProductControllerTest {
     }
 
 	@Test
+	public void shouldGet404ForUnavailableProductByBarcodeAndStatus() {
+		when(productService.getProductByBarcodeAndStatus(BARCODE, STATUS)).thenThrow(new NoProductFoundException("No product with barcode " + BARCODE + " and " + STATUS + " found."));
+
+		given()
+				.accept(MediaType.APPLICATION_JSON_VALUE)
+				.queryParam(PARAMETER_BARCODE, BARCODE)
+				.queryParam(PARAMETER_STATUS, STATUS)
+		.when()
+				.get(DETAILS_PATH)
+		.then()
+				.statusCode(SC_NOT_FOUND)
+				.body(matchesJsonSchemaInClasspath("contract/raml/common/common-error-response.schema.json"));
+	}
+
 	public void shouldGetProductsByPostProductIdsForJson() {
 		when(productService.getProductByProductId(Arrays.asList(new String[] {BARCODE_1, BARCODE_2}))).thenReturn(ProductFactory.getProductsList());
 
