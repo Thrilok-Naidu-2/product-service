@@ -70,6 +70,8 @@ public class ProductControllerTest {
 
 	private static final String PARAMETER_STROKE = "stroke";
 
+	private static final String PARAMETER_STROKENUMBER = "strokeNumber";
+
 	private static final String PARAMETER_COLOUR_CODE = "colourCode";
 
 	private static final String PARAMETER_STATUS = "status";
@@ -182,7 +184,7 @@ public class ProductControllerTest {
 				.queryParam(PARAMETER_PRODUCT_ID, PRODUCT_ID_REGEX)
 				.queryParam(PARAMETER_PRODUCT_DESCRIPTION, DESCRIPTION_REGEX)
 				.queryParam(PARAMETER_BARCODE, BARCODE_REGEX)
-				.queryParam(PARAMETER_STROKE, STROKE_REGEX)
+				.queryParam(PARAMETER_STROKENUMBER, STROKE_REGEX)
 				.queryParam(PARAMETER_COLOUR_CODE, COLOUR_CODE_REGEX)
 				.queryParam(PARAMETER_PAGE_NO, pageNo)
 				.queryParam(PARAMETER_PAGE_SIZE, pageSize)
@@ -207,7 +209,7 @@ public class ProductControllerTest {
 				.queryParam(PARAMETER_PRODUCT_ID, PRODUCT_ID_REGEX)
 				.queryParam(PARAMETER_PRODUCT_DESCRIPTION, DESCRIPTION_REGEX)
 				.queryParam(PARAMETER_BARCODE, BARCODE_REGEX)
-				.queryParam(PARAMETER_STROKE, STROKE_REGEX)
+				.queryParam(PARAMETER_STROKENUMBER, STROKE_REGEX)
 				.queryParam(PARAMETER_COLOUR_CODE, COLOUR_CODE_REGEX)
 		.when()
 				.get(SEARCH_PATH)
@@ -310,7 +312,7 @@ public class ProductControllerTest {
 
 	@Test
 	public void shouldGetProductsByPostBarcodesForXml() {
-		when(productService.getProductsByBarcodesFilterStroke(Arrays.asList(BARCODE_1, BARCODE_2), null)).thenReturn(ProductFactory.getProductsList());
+		when(productService.getProductsByBarcodesFilterStroke(Arrays.asList(BARCODE_1, BARCODE_2), "")).thenReturn(ProductFactory.getProductsList());
 
 		given().accept(MediaType.APPLICATION_XML_VALUE)
 				.contentType(ContentType.XML).body("<barcodes>\n"
