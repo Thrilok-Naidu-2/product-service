@@ -127,6 +127,43 @@ traits: !include common/common-traits.yaml
           application/xml:
             schema: !include responses/get-products-200.schema.xsd
             example: !include responses/get-products-200.example.xml
+  /barcodes:
+    displayName: Get products from barcode Id
+    type: general-types
+    post:
+      displayName: POST_product_details_barcode_list
+      description: Post a list of barcodes to get a list of products back
+      securedBy: basic
+      is: [with-common-error-responses-json,with-common-error-responses-xml]
+      queryParameters:
+        stroke:
+          displayName: Stroke number
+          description: Stroke number of the product
+          required: false
+          example: "12234"
+          type: string
+        colourCode:
+          displayName: colour Code
+          description: Unique code of the colour
+          required: false
+          example: "Y0"
+          type: string
+      body:
+        application/json:
+          schema: !include requests/request-details-products-barcodes.schema.json
+          example: !include requests/request-details-products-barcodes.example.json
+        application/xml:
+          schema: !include requests/request-details-products-barcodes.schema.xsd
+          example: !include requests/request-details-products-barcodes.example.xml
+      responses:
+        200:
+          body:
+            application/json:
+              schema: !include responses/get-products-200.schema.json
+              example: !include responses/get-products-200.example.json
+            application/xml:
+              schema: !include responses/get-products-200.schema.xsd
+              example: !include responses/get-products-200.example.xml
 /search:
   description: listing of products matching regex from query parameters
   type: general-types
