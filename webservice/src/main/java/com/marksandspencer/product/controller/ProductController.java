@@ -6,14 +6,15 @@ import com.github.fge.jackson.JsonLoader;
 import com.github.fge.jsonschema.core.report.ProcessingReport;
 import com.github.fge.jsonschema.main.JsonSchemaFactory;
 import com.github.fge.jsonschema.main.JsonValidator;
-import com.marksandspencer.product.domain.ItemIds;
+import com.marksandspencer.product.domain.wrappers.request.ItemIds;
 import com.marksandspencer.product.domain.Product;
-import com.marksandspencer.product.domain.ProductIds;
-import com.marksandspencer.product.domain.ProductList;
 import com.marksandspencer.product.domain.ProductListing;
-import com.marksandspencer.product.domain.ProductsList;
-import com.marksandspencer.product.domain.SearchableValues;
+import com.marksandspencer.product.domain.wrappers.request.SearchableValues;
 import com.marksandspencer.product.domain.response.MessageResponse;
+import com.marksandspencer.product.domain.wrappers.request.BarcodesListWrapper;
+import com.marksandspencer.product.domain.wrappers.request.ProductIds;
+import com.marksandspencer.product.domain.wrappers.response.ProductList;
+import com.marksandspencer.product.domain.wrappers.response.ProductsList;
 import com.marksandspencer.product.exception.NoProductFoundException;
 import com.marksandspencer.product.exception.ValidationException;
 import com.marksandspencer.product.exception.ServerException;
@@ -52,6 +53,8 @@ public class ProductController {
 	private final String RAML_POST_PRODUCT_IDS_PATH = RAML_REQUEST_PATH + "/request-details-products-productIds.schema.json";
 
 	private final String RAML_POST_ITEM_IDS_PATH = RAML_REQUEST_PATH + "/request-details-products-itemIds.schema.json";
+
+	private final String schemaBarcodesRequestPath = "/contract/raml/requests/request-details-products-barcodes.schema.json";
 
 	ProductController(final ProductService productService) {
 		this.productService = productService;
@@ -146,6 +149,12 @@ public class ProductController {
 		validateSearchRequest(RAML_POST_ITEM_IDS_PATH, itemIds);
 		final Pageable limitedPageable = new PageRequest(pageable.getPageNumber(), Math.min(pageable.getPageSize(), maximumPageSizePostItemIds), pageable.getSort());
 		return getProductListingByAttributeValues(limitedPageable, itemIds);
+	}
+
+	@RequestMapping(value = "/v1/details/barcodes", method = RequestMethod.POST , consumes = {"application/json", "application/xml"})
+	public ResponseEntity getProductsByBarcodes(@Valid @RequestBody final BarcodesListWrapper barcodes, @RequestParam(required = false, value = "stroke", defaultValue = "") final String stroke) {
+		validateSearchRequest(schemaBarcodesRequestPath, barcodes);
+		return new ResponseEntity<>(new ProductsList(productService.getProductsByBarcodesFilterStroke(barcodes.getBarcode(), stroke)), HttpStatus.OK);
 	}
 
 	public ResponseEntity getProductListingByAttributeValues(final Pageable pageable, final SearchableValues searchValues) {

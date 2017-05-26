@@ -33,7 +33,7 @@ public class ProductUpdateHandlerTest {
 
     private static final String BASE_URL = "baseUrl";
 
-    private static final String URL = "location-service.devk8s.mnsdigital.io";
+    private static final String URL = "product-service.dev.platform.mnscorp.net";
 
     @Test
     public void testHandlerIfProductIsUpdatedInDb() throws Exception {

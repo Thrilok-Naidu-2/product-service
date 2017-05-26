@@ -22,6 +22,8 @@ import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertThat;
 import static org.junit.Assert.assertTrue;
 import static org.junit.Assert.fail;
+import static org.mockito.Matchers.anyList;
+import static org.mockito.Matchers.anyString;
 import static org.mockito.Mockito.atLeastOnce;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.times;
@@ -45,6 +47,10 @@ public class ProductServiceTest {
     private static final String ACTIVE = "Active";
 
     private static final String BARCODE = "999999";
+
+    private static final String BARCODE_2 = "999999";
+
+    private static final String STROKE = "123455";
 
 	private static final String PRODUCT_ID_REGEX = "dummyRegex1";
 
@@ -71,6 +77,8 @@ public class ProductServiceTest {
 	private final List<String> productIds =  Arrays.asList(PRODUCT_ID, PRODUCT_ID_2);
 
 	private final List<String> itemIds = Arrays.asList(ITEM_ID, ITEM_ID_2);
+
+	private final List<String> barcodes =  Arrays.asList(BARCODE, BARCODE_2);
 
 	private final Product defaultProduct = ProductFactory.getProduct();
 
@@ -207,6 +215,20 @@ public class ProductServiceTest {
 	}
 
 	@Test
+	public void shouldThrowNoProductFoundExceptionForBarcodeAndStatus() {
+		final Product product = ProductFactory.getProduct();
+		final String barcode = product.getBarcode();
+		final String status = product.getStatus();
+		when(productRepository.findProductByBarcodeAndStatus(barcode, status)).thenReturn(null);
+		try {
+			productService.getProductByBarcodeAndStatus(barcode, status);
+			fail("Expected an exception to be thrown as the product does not exist" );
+		} catch (NoProductFoundException e) {
+			assertTrue(e.getMessage().equalsIgnoreCase("Product with barcode " + barcode + " and status " + status + " could not be found."));
+		}
+	}
+
+	@Test
 	public void shouldGetProductListingForParameterValuesRegex() {
 		when(productRepository.findByParamsMatchRegex(PRODUCT_ID_REGEX, PRODUCT_DESCRIPTION_REGEX, BARCODE_REGEX, STROKE_REGEX, COLOUR_CODE_REGEX, defaultPageRequest)).thenReturn(defaultPageProductsList);
 
@@ -245,6 +267,25 @@ public class ProductServiceTest {
 		assertThat(listing.getContent().get(0).getProductType(), is(PRODUCT_TYPE));
 		assertThat(listing.getContent().get(0).getProductDescription(), is(PRODUCT_DESCRIPTION));	}
 
+	@Test
+	public void shouldGetProductsByBarcodeList() {
+		when(productRepository.findByBarcodeIn(barcodes)).thenReturn(ProductFactory.getProductsList());
+		final List<Product> products = productService.getProductsByBarcodesFilterStroke(barcodes, "");
+
+		verify(productRepository, times(1)).findByBarcodeIn(anyList());
+		assertTrue(products.size() == 2);
+	}
+
+	@Test
+	public void shouldGetProductsByBarcodeListAndStroke() {
+		when(productRepository.findByBarcodeInAndStrokeNumber(barcodes, STROKE)).thenReturn(ProductFactory.getProductsList());
+		final List<Product> products = productService.getProductsByBarcodesFilterStroke(barcodes, STROKE);
+
+		verify(productRepository, times(1)).findByBarcodeInAndStrokeNumber(anyList(), anyString());
+		assertTrue(products.size() == 2);
+	}
+
+	@Test
 	private void assertPagedListingSimilarToPagedList(final Page<ProductListing> pagedListing, final Page<Product> pagedProductsList) {
 		assertThat(pagedListing.getNumber(), is(pagedProductsList.getNumber()));
 		assertThat(pagedListing.getSize(), is(pagedProductsList.getSize()));

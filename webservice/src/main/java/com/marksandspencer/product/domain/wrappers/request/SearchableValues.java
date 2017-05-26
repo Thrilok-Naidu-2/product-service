@@ -1,4 +1,4 @@
-package com.marksandspencer.product.domain;
+package com.marksandspencer.product.domain.wrappers.request;
 
 import java.util.List;
 

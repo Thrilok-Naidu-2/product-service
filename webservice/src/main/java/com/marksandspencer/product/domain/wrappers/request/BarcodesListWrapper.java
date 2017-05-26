@@ -1,4 +1,6 @@
-package com.marksandspencer.product.domain;
+package com.marksandspencer.product.domain.wrappers.request;
+
+
 
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
@@ -12,24 +14,24 @@ import java.util.List;
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @JsonPropertyOrder({
-        "itemId"
+        "barcodes"
         })
 @XmlType(propOrder = {
-        "itemId"
+        "barcode"
         })
-@XmlRootElement(name = "products")
-public class ItemIds implements SearchableValues {
-    private final String SEARCH_ATTRIBUTE = "itemId";
+@XmlRootElement(name = "barcodes")
+public class BarcodesListWrapper implements SearchableValues {
+    private final String SEARCH_ATTRIBUTE = "barcodes";
 
-    @JsonProperty("itemId")
-    private List<String> itemId;
+    @JsonProperty("barcodes")
+    private List<String> barcode;
 
-    public List<String> getItemId() {
-        return itemId;
+    public List<String> getBarcode() {
+        return barcode;
     }
 
-    public void setItemId(final List<String> itemId) {
-        this.itemId = itemId;
+    public void setBarcode(final List<String> barcode) {
+        this.barcode = barcode;
     }
 
     public String getSearchAttribute() {
@@ -37,7 +39,7 @@ public class ItemIds implements SearchableValues {
     }
 
     public List<String> getSearchValues() {
-        return getItemId();
+        return getBarcode();
     }
 
     @Override
@@ -46,25 +48,25 @@ public class ItemIds implements SearchableValues {
 
         if (o == null || getClass() != o.getClass()) return false;
 
-        final ItemIds that = (ItemIds) o;
+        final BarcodesListWrapper that = (BarcodesListWrapper) o;
 
         return new EqualsBuilder()
-                .append(itemId, that.itemId)
+                .append(barcode, that.barcode)
                 .isEquals();
     }
 
     @Override
     public int hashCode() {
         return new HashCodeBuilder(17, 37)
-                .append(itemId)
+                .append(barcode)
                 .toHashCode();
     }
 
     @Override
     public String toString() {
-        return "ItemIds{"
-                + "itemId="
-                + itemId
+        return "Barcodes{"
+                + "barcode="
+                + barcode
                 + '}';
     }
 }

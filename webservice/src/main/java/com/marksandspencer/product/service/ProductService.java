@@ -31,5 +31,15 @@ public interface ProductService {
 
 	Page<ProductListing> searchProductsByParamValueRegex(final String productIdRegex, final String productDescriptionRegex, final String barcodeRegex, final String strokeRegex, final String colourCodeRegex, final Pageable pageable);
 
+	/**
+	 * Get a list of products from the barcodes and optional stroke filter.
+	 *
+	 * @param barcodes
+	 * 		required list of barcodes to search for
+	 * @param stroke
+	 * 		optional filter by strokenumber
+	 * @return list of products that match the requirements
+	 */
+	List<Product> getProductsByBarcodesFilterStroke(final List<String> barcodes, final String stroke);
 
 }

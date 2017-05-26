@@ -2,8 +2,9 @@ dockerImage: registry.pulp.devops.mnscorp.net/services/product-service-webservic
 replicas: 0
 ingress:
   name: product-service
-  domain: devk8s.mnsdigital.io
+  domain: dev.platform.mnscorp.net
   ssl: true
+  access_policy: 'public'
 namespace: centralservices
 pullsecret: servicesimagepullsecret
 svcPort: http

@@ -80,7 +80,11 @@ public class ProductServiceImpl implements ProductService {
 
 	@Override
 	public Product getProductByBarcodeAndStatus(final String barcode, final String status) {
-		return productRepository.findProductByBarcodeAndStatus(barcode, status);
+		final Product product = productRepository.findProductByBarcodeAndStatus(barcode, status);
+		if (product == null) {
+			throw new NoProductFoundException("Product with barcode " + barcode + " and status " + status + " could not be found.");
+		}
+		return product;
 	}
 
 	@Override
@@ -88,6 +92,15 @@ public class ProductServiceImpl implements ProductService {
 		final Page<Product> pageProduct = findByParamsMatchRegex(productIdRegex, productDescriptionRegex, barcodeRegex, strokeRegex, colourCodeRegex, pageable);
 		final Page<ProductListing> pageProductListing = pageProduct.map(product -> new ProductListing(product));
 		return pageProductListing;
+	}
+
+	@Override
+	public List<Product> getProductsByBarcodesFilterStroke(final List<String> barcodes, final String stroke) {
+		if (!stroke.isEmpty()) {
+			return productRepository.findByBarcodeInAndStrokeNumber(barcodes, stroke);
+		} else {
+			return productRepository.findByBarcodeIn(barcodes);
+		}
 	}
 
 	/**
