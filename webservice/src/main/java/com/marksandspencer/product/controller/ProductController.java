@@ -128,7 +128,8 @@ public class ProductController {
 
 	@RequestMapping(value = "/v1/details", method = RequestMethod.POST , consumes = {"application/json", "application/xml"})
 	public ResponseEntity getProductId(@Valid @RequestBody final ProductIds productIds) {
-		return getProductsByAttributeValues(RAML_POST_PRODUCT_IDS_PATH, productIds);
+		validateSearchRequest(RAML_POST_PRODUCT_IDS_PATH, productIds);
+		return getProductsByAttributeValues(productIds);
 	}
 
 	@RequestMapping(value = "/v1/details/item", method = RequestMethod.POST , consumes = {"application/json", "application/xml"}, produces = {"application/json"})
@@ -142,18 +143,17 @@ public class ProductController {
 							+ "Default sort order is ascending. "
 							+ "Multiple sort criteria are supported.")})
 	public ResponseEntity getProductsByItemId(final Pageable pageable, @Valid @RequestBody final ItemIds itemIds) {
+		validateSearchRequest(RAML_POST_ITEM_IDS_PATH, itemIds);
 		final Pageable limitedPageable = new PageRequest(pageable.getPageNumber(), Math.min(pageable.getPageSize(), maximumPageSizePostItemIds), pageable.getSort());
-		return getProductListingByAttributeValues(limitedPageable, RAML_POST_ITEM_IDS_PATH, itemIds);
+		return getProductListingByAttributeValues(limitedPageable, itemIds);
 	}
 
-	public ResponseEntity getProductListingByAttributeValues(final Pageable pageable, final String schemaPath, final SearchableValues searchValues) {
-		validateSearchRequest(schemaPath, searchValues);
+	public ResponseEntity getProductListingByAttributeValues(final Pageable pageable, final SearchableValues searchValues) {
 		final PageImpl<ProductListing> productListings = (PageImpl<ProductListing>) productService.getProductListingByAttribute(pageable, searchValues.getSearchAttribute(), searchValues.getSearchValues());
 		return new ResponseEntity(new ProductList(productListings), HttpStatus.OK);
 	}
 
-	public ResponseEntity getProductsByAttributeValues(final String schemaPath, final SearchableValues searchValues) {
-		validateSearchRequest(schemaPath, searchValues);
+	public ResponseEntity getProductsByAttributeValues(final SearchableValues searchValues) {
 		return new ResponseEntity<>(new ProductsList(productService.getProductByAttribute(searchValues.getSearchAttribute(), searchValues.getSearchValues())), HttpStatus.OK);
 	}
 
