@@ -6,18 +6,18 @@ import com.github.fge.jackson.JsonLoader;
 import com.github.fge.jsonschema.core.report.ProcessingReport;
 import com.github.fge.jsonschema.main.JsonSchemaFactory;
 import com.github.fge.jsonschema.main.JsonValidator;
-import com.marksandspencer.product.domain.wrappers.request.ItemIds;
 import com.marksandspencer.product.domain.Product;
 import com.marksandspencer.product.domain.ProductListing;
-import com.marksandspencer.product.domain.wrappers.request.SearchableValues;
 import com.marksandspencer.product.domain.response.MessageResponse;
 import com.marksandspencer.product.domain.wrappers.request.BarcodesListWrapper;
+import com.marksandspencer.product.domain.wrappers.request.ItemIds;
 import com.marksandspencer.product.domain.wrappers.request.ProductIds;
+import com.marksandspencer.product.domain.wrappers.request.SearchableValues;
 import com.marksandspencer.product.domain.wrappers.response.ProductList;
 import com.marksandspencer.product.domain.wrappers.response.ProductsList;
 import com.marksandspencer.product.exception.NoProductFoundException;
-import com.marksandspencer.product.exception.ValidationException;
 import com.marksandspencer.product.exception.ServerException;
+import com.marksandspencer.product.exception.ValidationException;
 import com.marksandspencer.product.service.ProductService;
 import io.swagger.annotations.ApiImplicitParam;
 import io.swagger.annotations.ApiImplicitParams;
@@ -145,10 +145,10 @@ public class ProductController {
 					value = "Sorting criteria in the format: property(,asc|desc). "
 							+ "Default sort order is ascending. "
 							+ "Multiple sort criteria are supported.")})
-	public ResponseEntity getProductsByItemId(final Pageable pageable, @Valid @RequestBody final ItemIds itemIds) {
+	public ResponseEntity getProductsByItemIdWithStrokeFilter(final Pageable pageable, @Valid @RequestBody final ItemIds itemIds, @RequestParam(required = false, value = "stroke", defaultValue = "") final String strokeNumber) {
 		validateSearchRequest(RAML_POST_ITEM_IDS_PATH, itemIds);
 		final Pageable limitedPageable = new PageRequest(pageable.getPageNumber(), Math.min(pageable.getPageSize(), maximumPageSizePostItemIds), pageable.getSort());
-		return getProductListingByAttributeValues(limitedPageable, itemIds);
+		return getProductListingByAttributeValuesWithOptionalFilter(limitedPageable, itemIds, "strokeNumber", strokeNumber);
 	}
 
 	@RequestMapping(value = "/v1/details/barcodes", method = RequestMethod.POST , consumes = {"application/json", "application/xml"})
@@ -157,8 +157,8 @@ public class ProductController {
 		return new ResponseEntity<>(new ProductsList(productService.getProductsByBarcodesFilterStrokeColourCode(barcodes.getBarcode(), stroke, colourCode)), HttpStatus.OK);
 	}
 
-	public ResponseEntity getProductListingByAttributeValues(final Pageable pageable, final SearchableValues searchValues) {
-		final PageImpl<ProductListing> productListings = (PageImpl<ProductListing>) productService.getProductListingByAttribute(pageable, searchValues.getSearchAttribute(), searchValues.getSearchValues());
+	public ResponseEntity getProductListingByAttributeValuesWithOptionalFilter(final Pageable pageable, final SearchableValues searchValues, final String filter, final String filterValue) {
+		final PageImpl<ProductListing> productListings = (PageImpl<ProductListing>) productService.getProductListingByAttributeWithOptionalFilter(pageable, searchValues.getSearchAttribute(), searchValues.getSearchValues(), filter, filterValue);
 		return new ResponseEntity(new ProductList(productListings), HttpStatus.OK);
 	}
 
