@@ -67,7 +67,8 @@ public class ProductServiceMockImpl implements ProductService {
 	}
 
 	@Override
-	public List<Product> getProductsByBarcodesFilterStroke(final List<String> barcodes, final String stroke) {
+	public List<Product> getProductsByBarcodesFilterStrokeColourCode(final List<String> barcodes, final String stroke, final String colourCode) {
 		return ProductFactory.getProductsList();
 	}
+
 }

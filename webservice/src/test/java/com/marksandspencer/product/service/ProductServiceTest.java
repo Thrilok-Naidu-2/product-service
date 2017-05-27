@@ -52,6 +52,8 @@ public class ProductServiceTest {
 
     private static final String STROKE = "123455";
 
+    private static final String COLOUR_CODE = "Y0";
+
 	private static final String PRODUCT_ID_REGEX = "dummyRegex1";
 
 	private static final String PRODUCT_DESCRIPTION_REGEX = "dummyRegex2";
@@ -267,10 +269,9 @@ public class ProductServiceTest {
 		assertThat(listing.getContent().get(0).getProductType(), is(PRODUCT_TYPE));
 		assertThat(listing.getContent().get(0).getProductDescription(), is(PRODUCT_DESCRIPTION));	}
 
-	@Test
 	public void shouldGetProductsByBarcodeList() {
 		when(productRepository.findByBarcodeIn(barcodes)).thenReturn(ProductFactory.getProductsList());
-		final List<Product> products = productService.getProductsByBarcodesFilterStroke(barcodes, "");
+		final List<Product> products = productService.getProductsByBarcodesFilterStrokeColourCode(barcodes, "", "");
 
 		verify(productRepository, times(1)).findByBarcodeIn(anyList());
 		assertTrue(products.size() == 2);
@@ -279,9 +280,27 @@ public class ProductServiceTest {
 	@Test
 	public void shouldGetProductsByBarcodeListAndStroke() {
 		when(productRepository.findByBarcodeInAndStrokeNumber(barcodes, STROKE)).thenReturn(ProductFactory.getProductsList());
-		final List<Product> products = productService.getProductsByBarcodesFilterStroke(barcodes, STROKE);
+		final List<Product> products = productService.getProductsByBarcodesFilterStrokeColourCode(barcodes, STROKE, "");
 
 		verify(productRepository, times(1)).findByBarcodeInAndStrokeNumber(anyList(), anyString());
+		assertTrue(products.size() == 2);
+	}
+
+	@Test
+	public void shouldGetProductsByBarcodeListAndColourCode() {
+		when(productRepository.findByBarcodeInAndColourCode(barcodes, COLOUR_CODE)).thenReturn(ProductFactory.getProductsList());
+		final List<Product> products = productService.getProductsByBarcodesFilterStrokeColourCode(barcodes, "", COLOUR_CODE);
+
+		verify(productRepository, times(1)).findByBarcodeInAndColourCode(anyList(), anyString());
+		assertTrue(products.size() == 2);
+	}
+
+	@Test
+	public void shouldGetProductsByBarcodeListAndStrokeAndColourCode() {
+		when(productRepository.findByBarcodeInAndStrokeNumberAndColourCode(barcodes, STROKE, COLOUR_CODE)).thenReturn(ProductFactory.getProductsList());
+		final List<Product> products = productService.getProductsByBarcodesFilterStrokeColourCode(barcodes, STROKE, COLOUR_CODE);
+
+		verify(productRepository, times(1)).findByBarcodeInAndStrokeNumberAndColourCode(anyList(), anyString(), anyString());
 		assertTrue(products.size() == 2);
 	}
 

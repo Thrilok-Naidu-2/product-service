@@ -49,7 +49,35 @@ public interface ProductRepository extends MongoRepository<Product, String> {
 	 * 		the stroke to filter by
 	 * @return products that match barcode and stroke
 	 */
-	@Query(value = "{ barcode: { $in: ?0 } , strokeNumber: { $regex: ?1 } }")
+	@Query(value = "{ barcode: { $in: ?0 }, strokeNumber: { $eq: ?1 } }")
 	List<Product> findByBarcodeInAndStrokeNumber(List<String> barcodes, String stroke);
+
+	/**
+	 * Get a list of products that match a barcode and the colourCode passed.
+	 * NOTE: the colourCode is regex due to dodgy codes in the MongoDB. Expect this to be fixed, see ticket MFS-344
+	 *
+	 * @param barcodes
+	 * 		a list of barcodes to search for
+	 * @param colourCode
+	 * 		the colourCode to filter by
+	 * @return products that match barcode and stroke
+	 */
+	@Query(value = "{ barcode: { $in: ?0 }, colourCode: { $regex: ?1 } }")
+	List<Product> findByBarcodeInAndColourCode(List<String> barcodes, String colourCode);
+
+	/**
+	 * Get a list of products that match a barcode and the stroke and the colourCode passed.
+	 * NOTE: the colourCode is regex due to dodgy codes in the MongoDB. Expect this to be fixed, see ticket MFS-344
+	 *
+	 * @param barcodes
+	 * 		a list of barcodes to search for
+	 * @param stroke
+	 * 		the stroke to filter by
+	 * @param colourCode
+	 * 		the colourCode to filter by
+	 * @return products that match barcode and stroke
+	 */
+	@Query(value = "{ barcode: { $in: ?0 }, strokeNumber: { $eq: ?1 }, colourCode: { $regex: ?2 } }")
+	List<Product> findByBarcodeInAndStrokeNumberAndColourCode(List<String> barcodes, String stroke, String colourCode);
 
 }
