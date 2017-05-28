@@ -363,6 +363,42 @@ public class ProductControllerTest {
 	}
 
 	@Test
+	public void shouldGetProductsByPostItemIdsAndStrokeForJson() {
+		when(productService.getProductListingByAttributeWithOptionalFilter(any(Pageable.class), anyString(), anyList(), anyString(), anyString())).thenReturn(defaultProductList);
+
+		given()
+				.accept(MediaType.APPLICATION_JSON_VALUE)
+				.contentType(ContentType.JSON)
+				.queryParam(PARAMETER_STROKE, STROKE)
+				.body("{ \"itemId\": [\"G8-T0441V\", \"G8-T1440V\"]}")
+		.when()
+				.post(DETAILS_ITEMID_PATH)
+		.then()
+				.statusCode(SC_OK)
+				.body(matchesJsonSchemaInClasspath("contract/raml/responses/get-products-listings-paging-200.schema.json"));
+	}
+
+	@Test
+	public void shouldGetProductsByPostItemIdsAndStrokeForXml() {
+		when(productService.getProductListingByAttributeWithOptionalFilter(any(Pageable.class), anyString(), anyList(), anyString(), anyString())).thenReturn(defaultProductList);
+
+		given()
+				.accept(MediaType.APPLICATION_JSON_VALUE)
+				.contentType(ContentType.XML)
+				.queryParam(PARAMETER_STROKE, STROKE)
+				.body("<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n"
+						+ "<products>\n"
+						+ "    <itemId>1234</itemId>\n"
+						+ "    <itemId>5678</itemId>\n"
+						+ "</products>")
+		.when()
+				.post(DETAILS_ITEMID_PATH)
+		.then()
+				.statusCode(SC_OK)
+				.body(matchesJsonSchemaInClasspath("contract/raml/responses/get-products-listings-paging-200.schema.json"));
+	}
+
+	@Test
 	public void shouldGetProductsByPostBarcodesAndStrokeForJson() {
 		when(productService.getProductsByBarcodesFilterStrokeColourCode(Arrays.asList(BARCODE_1, BARCODE_2), STROKE, "")).thenReturn(ProductFactory.getProductsList());
 

@@ -50,7 +50,7 @@ public class ProductServiceTest {
 
     private static final String BARCODE_2 = "999999";
 
-    private static final String STROKE = "123455";
+    private static final String STROKE = "100";
 
     private static final String COLOUR_CODE = "Y0";
 
@@ -259,16 +259,24 @@ public class ProductServiceTest {
 
 	@Test
 	public void shouldGetProductByItemIdList() {
-		final Page<Product> pageProduct = new PageImpl<>(Collections.singletonList(defaultProduct));
-		when(productRepository.findByAttributeIn(defaultPageRequest,"itemId", itemIds)).thenReturn(pageProduct);
+		when(productRepository.findByAttributeIn(defaultPageRequest,"itemId", itemIds)).thenReturn(defaultPageProductsList);
 
 		final Page<ProductListing> listing = productService.getProductListingByAttribute(defaultPageRequest, "itemId", itemIds);
 
-		assertThat(listing.getContent().size(), is(1));
-		assertThat(listing.getContent().get(0).getProductId(), is(PRODUCT_ID));
-		assertThat(listing.getContent().get(0).getProductType(), is(PRODUCT_TYPE));
-		assertThat(listing.getContent().get(0).getProductDescription(), is(PRODUCT_DESCRIPTION));	}
+		assertPagedListingSimilarToPagedList(listing, defaultPageProductsList);
+	}
 
+
+	@Test
+	public void shouldGetProductByItemIdListAndStroke() {
+		when(productRepository.findByFilteredAttributeIn(defaultPageRequest,"itemId", itemIds, "strokeNumber", STROKE)).thenReturn(defaultPageProductsList);
+
+		final Page<ProductListing> listing = productService.getProductListingByAttributeWithOptionalFilter(defaultPageRequest, "itemId", itemIds, "strokeNumber", STROKE);
+
+		assertPagedListingSimilarToPagedList(listing, defaultPageProductsList);
+	}
+
+	@Test
 	public void shouldGetProductsByBarcodeList() {
 		when(productRepository.findByBarcodeIn(barcodes)).thenReturn(ProductFactory.getProductsList());
 		final List<Product> products = productService.getProductsByBarcodesFilterStrokeColourCode(barcodes, "", "");

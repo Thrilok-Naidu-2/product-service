@@ -46,7 +46,9 @@ public class DownstreamIntegrationTest {
 	private static final String PRODUCT_PATH = "id/";
 	
 	private static final String DETAILS_PATH = "details/";
-	
+
+	private static final String ITEMIDS_PATH = DETAILS_PATH + "item/";
+
 	private static final String BARCODES_PATH = DETAILS_PATH + "barcodes/";
 
 	private static final String PRODUCT_ID = "1234";
@@ -59,6 +61,8 @@ public class DownstreamIntegrationTest {
 
 	private static final String PARAMETER_ID = "productId";
 
+	public static final String CONTRACT_RAML_RESPONSES_GET_PRODUCTS_LISTINGS_PAGED_200_SCHEMA_JSON = "contract/raml/responses/get-products-listings-paging-200.schema.json";
+
 	public static final String CONTRACT_RAML_RESPONSES_GET_PRODUCTS_200_SCHEMA_JSON = "contract/raml/responses/get-products-200.schema.json";
 
 	public static final String CONTRACT_RAML_RESPONSES_GET_PRODUCTS_200_SCHEMA_XSD = "contract/raml/responses/get-products-200.schema.xsd";
@@ -70,6 +74,8 @@ public class DownstreamIntegrationTest {
 	public static final String MATCHER_COUNT_PRODUCTS_FROM_LIST_JSON = "products.size()";
 
 	public static final String MATCHER_COUNT_PRODUCTS_FROM_LIST_XML = "products.product.size()";
+
+	public static final String MATCHER_COUNT_PRODUCT_LISTINGS_FROM_PAGED_LIST_JSON = "products.listing.content.size()";
 
 	@Autowired
 	private ProductRepository productRepository;
@@ -155,6 +161,74 @@ public class DownstreamIntegrationTest {
 				.body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCTS_200_SCHEMA_JSON))
 				.body(MATCHER_COUNT_PRODUCTS_FROM_LIST_JSON, equalTo(1))
 				.body("products[0].productId", equalTo(PRODUCT_ID));
+	}
+
+	@Test
+	public void shouldGetProductsByPostItemIdsForJson() {
+		given()
+				.config(relaxedValidationConfig)
+				.contentType(ContentType.JSON)
+				.body("{ \"itemId\": [\"G8-T8141P\", \"G8-T1606\", \"G8-T0762\"]}")
+		.when()
+				.post(path + V1 + ITEMIDS_PATH)
+		.then()
+				.statusCode(SC_OK)
+				.body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCTS_LISTINGS_PAGED_200_SCHEMA_JSON))
+				.body(MATCHER_COUNT_PRODUCT_LISTINGS_FROM_PAGED_LIST_JSON, equalTo(7));
+	}
+
+	@Test
+	public void shouldGetProductsByPostItemIdsForXml() {
+		given()
+				.config(relaxedValidationConfig)
+				.contentType(ContentType.XML)
+				.body("<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n"
+						+ "<products>\n"
+						+ "    <itemId>G8-T8141P</itemId>\n"
+						+ "    <itemId>G8-T1606</itemId>\n"
+						+ "    <itemId>G8-T0762</itemId>\n"
+						+ "</products>")
+		.when()
+				.post(path + V1 + ITEMIDS_PATH)
+		.then()
+				.statusCode(SC_OK)
+				.body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCTS_LISTINGS_PAGED_200_SCHEMA_JSON))
+				.body(MATCHER_COUNT_PRODUCT_LISTINGS_FROM_PAGED_LIST_JSON, equalTo(7));
+	}
+
+	@Test
+	public void shouldGetProductsByPostItemIdsWithStrokeForJson() {
+		given()
+				.config(relaxedValidationConfig)
+				.contentType(ContentType.JSON)
+				.queryParam(PARAMETER_STROKE, "6078Q")
+				.body("{ \"itemId\": [\"G8-T8141P\", \"G8-T1606\", \"G8-T0762\"]}")
+		.when()
+				.post(path + V1 + ITEMIDS_PATH)
+		.then()
+				.statusCode(SC_OK)
+				.body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCTS_LISTINGS_PAGED_200_SCHEMA_JSON))
+				.body(MATCHER_COUNT_PRODUCT_LISTINGS_FROM_PAGED_LIST_JSON, equalTo(7));
+	}
+
+	@Test
+	public void shouldGetProductsByPostItemIdsWithStrokeForXml() {
+		given()
+				.config(relaxedValidationConfig)
+				.contentType(ContentType.XML)
+				.queryParam(PARAMETER_STROKE, "6078Q")
+				.body("<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n"
+						+ "<products>\n"
+						+ "    <itemId>G8-T8141P</itemId>\n"
+						+ "    <itemId>G8-T1606</itemId>\n"
+						+ "    <itemId>G8-T0762</itemId>\n"
+						+ "</products>")
+		.when()
+				.post(path + V1 + ITEMIDS_PATH)
+		.then()
+				.statusCode(SC_OK)
+				.body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCTS_LISTINGS_PAGED_200_SCHEMA_JSON))
+				.body(MATCHER_COUNT_PRODUCT_LISTINGS_FROM_PAGED_LIST_JSON, equalTo(7));
 	}
 
 	@Test
