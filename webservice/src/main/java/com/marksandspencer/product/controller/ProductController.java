@@ -21,7 +21,6 @@ import com.marksandspencer.product.exception.ValidationException;
 import com.marksandspencer.product.service.ProductService;
 import io.swagger.annotations.ApiImplicitParam;
 import io.swagger.annotations.ApiImplicitParams;
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
@@ -45,7 +44,7 @@ public class ProductController {
 
 	private final ProductService productService;
 
-	@Value("${paging.postItemIds.size.max}")
+	//@Value("${paging.postItemIds.size.max}")
 	private int maximumPageSizePostItemIds = 100;
 
 	private final String ramlRequestPath = "/contract/raml/requests";
