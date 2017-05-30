@@ -21,7 +21,7 @@ import java.util.List;
         })
 @XmlRootElement(name = "barcodes")
 public class BarcodesListWrapper implements SearchableValues {
-    private final String SEARCH_ATTRIBUTE = "barcodes";
+    private final String searchAttribute = "barcodes";
 
     @JsonProperty("barcodes")
     private List<String> barcode;
@@ -35,7 +35,7 @@ public class BarcodesListWrapper implements SearchableValues {
     }
 
     public String getSearchAttribute() {
-        return SEARCH_ATTRIBUTE;
+        return searchAttribute;
     }
 
     public List<String> getSearchValues() {

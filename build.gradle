@@ -32,5 +32,5 @@ subprojects {
     checkstyleTest.enabled = true
 
     check.dependsOn checkstyleMain, checkstyleTest
-    //test.dependsOn checkstyleMain, checkstyleTest
+    test.dependsOn checkstyleMain, checkstyleTest
 }

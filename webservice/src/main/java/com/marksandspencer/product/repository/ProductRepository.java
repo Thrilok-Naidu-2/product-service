@@ -27,7 +27,7 @@ public interface ProductRepository extends MongoRepository<Product, String> {
 	Page<Product> findByAttributeIn(Pageable pageable, String attribute, List<String> values);
 
 	@Query(value = "{?0 : {$in : ?1}, ?2: {$eq : ?3}}")
-	Page<Product> findByFilteredAttributeIn(Pageable pageable, String attribute1, List<String> values, String attribute2, String value);
+	Page<Product> findByFilteredAttributeIn(Pageable pageable, String attribute, List<String> values, String filterAttribute, String filterValue);
 
 	/**
 	 * Get a list of products from a list of barcodes.

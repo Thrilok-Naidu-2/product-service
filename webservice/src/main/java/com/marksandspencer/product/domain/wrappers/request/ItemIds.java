@@ -19,7 +19,7 @@ import java.util.List;
         })
 @XmlRootElement(name = "products")
 public class ItemIds implements SearchableValues {
-    private final String SEARCH_ATTRIBUTE = "itemId";
+    private final String searchAttribute = "itemId";
 
     @JsonProperty("itemId")
     private List<String> itemId;
@@ -33,7 +33,7 @@ public class ItemIds implements SearchableValues {
     }
 
     public String getSearchAttribute() {
-        return SEARCH_ATTRIBUTE;
+        return searchAttribute;
     }
 
     public List<String> getSearchValues() {

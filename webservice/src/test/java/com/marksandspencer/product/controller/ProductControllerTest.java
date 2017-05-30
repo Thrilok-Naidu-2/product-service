@@ -107,6 +107,8 @@ public class ProductControllerTest {
 
 	private static final String CONTRACT_RAML_RESPONSES_GET_PRODUCTS_200_SCHEMA_XSD = "contract/raml/responses/get-products-200.schema.xsd";
 
+	private static final String CONTRACT_RAML_RESPONSES_GET_PRODUCTS_LISTING_PAGED_200_SCHEMA_JSON = "contract/raml/responses/get-products-listings-paging-200.schema.json";
+
 	private static final String BARCODE_2 = "5678";
 
 	private static final int PAGE_NO = 0;
@@ -143,7 +145,7 @@ public class ProductControllerTest {
 				.get(LISTING_PATH)
 		.then()
 				.statusCode(SC_OK)
-				.body(matchesJsonSchemaInClasspath("contract/raml/responses/get-products-listings-paging-200.schema.json"));
+				.body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCTS_LISTING_PAGED_200_SCHEMA_JSON));
 
 		verify(productService, times(1)).getProductsListings(any(Pageable.class));
 	}
@@ -204,7 +206,7 @@ public class ProductControllerTest {
 				.get(SEARCH_PATH)
 		.then()
 				.statusCode(SC_OK)
-				.body(matchesJsonSchemaInClasspath("contract/raml/responses/get-products-listings-paging-200.schema.json"))
+				.body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCTS_LISTING_PAGED_200_SCHEMA_JSON))
 				.body("products.listing.content.size()", equalTo(pagedProductList.getContent().size()))
 				.body("products.listing.size",  equalTo(PAGE_SIZE))
 				.body("products.listing.number",  equalTo(PAGE_NO))
@@ -227,7 +229,7 @@ public class ProductControllerTest {
 				.get(SEARCH_PATH)
 		.then()
 				.statusCode(SC_OK)
-				.body(matchesJsonSchemaInClasspath("contract/raml/responses/get-products-listings-paging-200.schema.json"))
+				.body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCTS_LISTING_PAGED_200_SCHEMA_JSON))
 				.body("products.listing.content.size()", equalTo(0));
 	}
 
@@ -241,7 +243,7 @@ public class ProductControllerTest {
 				.get(SEARCH_PATH)
 		.then()
 				.statusCode(SC_OK)
-				.body(matchesJsonSchemaInClasspath("contract/raml/responses/get-products-listings-paging-200.schema.json"))
+				.body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCTS_LISTING_PAGED_200_SCHEMA_JSON))
 				.body("products.listing.content.size()", equalTo(defaultProductList.getContent().size()));
 	}
 
@@ -349,7 +351,7 @@ public class ProductControllerTest {
 				.post(DETAILS_ITEMID_PATH)
 		.then()
 				.statusCode(SC_OK)
-				.body(matchesJsonSchemaInClasspath("contract/raml/responses/get-products-listings-paging-200.schema.json"));
+				.body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCTS_LISTING_PAGED_200_SCHEMA_JSON));
 	}
 
 	@Test
@@ -370,7 +372,7 @@ public class ProductControllerTest {
 				.post(DETAILS_ITEMID_PATH)
 		.then()
 				.statusCode(SC_OK)
-				.body(matchesJsonSchemaInClasspath("contract/raml/responses/get-products-listings-paging-200.schema.json"));
+				.body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCTS_LISTING_PAGED_200_SCHEMA_JSON));
 	}
 
 	@Test
@@ -388,7 +390,7 @@ public class ProductControllerTest {
 				.post(DETAILS_ITEMID_PATH)
 		.then()
 				.statusCode(SC_OK)
-				.body(matchesJsonSchemaInClasspath("contract/raml/responses/get-products-listings-paging-200.schema.json"));
+				.body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCTS_LISTING_PAGED_200_SCHEMA_JSON));
 	}
 
 	@Test
@@ -410,7 +412,7 @@ public class ProductControllerTest {
 				.post(DETAILS_ITEMID_PATH)
 		.then()
 				.statusCode(SC_OK)
-				.body(matchesJsonSchemaInClasspath("contract/raml/responses/get-products-listings-paging-200.schema.json"));
+				.body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCTS_LISTING_PAGED_200_SCHEMA_JSON));
 	}
 
 	@Test
