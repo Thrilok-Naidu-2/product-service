@@ -5,9 +5,11 @@ import com.marksandspencer.product.configuration.SecurityConfig;
 import com.marksandspencer.product.domain.Product;
 import com.marksandspencer.product.factory.ProductFactory;
 import com.marksandspencer.product.repository.ProductRepository;
+import com.netflix.hystrix.Hystrix;
 import io.restassured.RestAssured;
 import io.restassured.response.ValidatableResponse;
 import org.junit.After;
+import org.junit.AfterClass;
 import org.junit.Assert;
 import org.junit.Before;
 import org.junit.Ignore;
@@ -144,6 +146,11 @@ public class ProductSearchAcceptanceTest {
 	@After
 	public void tearDown() {
 		productRepository.delete(newlyCreatedProducts.values());
+	}
+
+	@AfterClass
+	public static void tearDownAfterClass() {
+		Hystrix.reset();
 	}
 
 	@Test
