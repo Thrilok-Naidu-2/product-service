@@ -48,13 +48,13 @@ public class ProductController {
 	@Value("${paging.postItemIds.size.max}")
 	private int maximumPageSizePostItemIds = 100;
 
-	private final String RAML_REQUEST_PATH = "/contract/raml/requests";
+	private final String ramlRequestPath = "/contract/raml/requests";
 
-	private final String RAML_POST_PRODUCT_IDS_PATH = RAML_REQUEST_PATH + "/request-details-products-productIds.schema.json";
+	private final String schemaProductIdsRequestPath = ramlRequestPath + "/request-details-products-productIds.schema.json";
 
-	private final String RAML_POST_ITEM_IDS_PATH = RAML_REQUEST_PATH + "/request-details-products-itemIds.schema.json";
+	private final String schemaItemIdsRequestPath = ramlRequestPath + "/request-details-products-itemIds.schema.json";
 
-	private final String schemaBarcodesRequestPath = "/contract/raml/requests/request-details-products-barcodes.schema.json";
+	private final String schemaBarcodesRequestPath = ramlRequestPath + "/request-details-products-barcodes.schema.json";
 
 	ProductController(final ProductService productService) {
 		this.productService = productService;
@@ -131,7 +131,7 @@ public class ProductController {
 
 	@RequestMapping(value = "/v1/details", method = RequestMethod.POST , consumes = {"application/json", "application/xml"})
 	public ResponseEntity getProductId(@Valid @RequestBody final ProductIds productIds) {
-		validateSearchRequest(RAML_POST_PRODUCT_IDS_PATH, productIds);
+		validateSearchRequest(schemaProductIdsRequestPath, productIds);
 		return getProductsByAttributeValues(productIds);
 	}
 
@@ -146,7 +146,7 @@ public class ProductController {
 							+ "Default sort order is ascending. "
 							+ "Multiple sort criteria are supported.")})
 	public ResponseEntity getProductsByItemIdWithStrokeFilter(final Pageable pageable, @Valid @RequestBody final ItemIds itemIds, @RequestParam(required = false, value = "stroke", defaultValue = "") final String strokeNumber) {
-		validateSearchRequest(RAML_POST_ITEM_IDS_PATH, itemIds);
+		validateSearchRequest(schemaItemIdsRequestPath, itemIds);
 		final Pageable limitedPageable = new PageRequest(pageable.getPageNumber(), Math.min(pageable.getPageSize(), maximumPageSizePostItemIds), pageable.getSort());
 		return getProductListingByAttributeValuesWithOptionalFilter(limitedPageable, itemIds, "strokeNumber", strokeNumber);
 	}
