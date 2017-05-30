@@ -69,6 +69,8 @@ public class DownstreamIntegrationTest {
 
 	public static final String PARAMETER_STROKE = "stroke";
 
+	public static final String STROKE = "6078Q";
+
 	public static final String PARAMETER_COLOUR_CODE = "colourCode";
 
 	public static final String MATCHER_COUNT_PRODUCTS_FROM_LIST_JSON = "products.size()";
@@ -76,6 +78,8 @@ public class DownstreamIntegrationTest {
 	public static final String MATCHER_COUNT_PRODUCTS_FROM_LIST_XML = "products.product.size()";
 
 	public static final String MATCHER_COUNT_PRODUCT_LISTINGS_FROM_PAGED_LIST_JSON = "products.listing.content.size()";
+
+	public static final String XML_HEADER = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n";
 
 	@Autowired
 	private ProductRepository productRepository;
@@ -182,7 +186,7 @@ public class DownstreamIntegrationTest {
 		given()
 				.config(relaxedValidationConfig)
 				.contentType(ContentType.XML)
-				.body("<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n"
+				.body(XML_HEADER
 						+ "<products>\n"
 						+ "    <itemId>G8-T8141P</itemId>\n"
 						+ "    <itemId>G8-T1606</itemId>\n"
@@ -201,7 +205,7 @@ public class DownstreamIntegrationTest {
 		given()
 				.config(relaxedValidationConfig)
 				.contentType(ContentType.JSON)
-				.queryParam(PARAMETER_STROKE, "6078Q")
+				.queryParam(PARAMETER_STROKE, STROKE)
 				.body("{ \"itemId\": [\"G8-T8141P\", \"G8-T1606\", \"G8-T0762\"]}")
 		.when()
 				.post(path + V1 + ITEMIDS_PATH)
@@ -216,8 +220,8 @@ public class DownstreamIntegrationTest {
 		given()
 				.config(relaxedValidationConfig)
 				.contentType(ContentType.XML)
-				.queryParam(PARAMETER_STROKE, "6078Q")
-				.body("<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n"
+				.queryParam(PARAMETER_STROKE, STROKE)
+				.body(XML_HEADER
 						+ "<products>\n"
 						+ "    <itemId>G8-T8141P</itemId>\n"
 						+ "    <itemId>G8-T1606</itemId>\n"
@@ -245,7 +249,7 @@ public class DownstreamIntegrationTest {
 	@Test
 	public void shouldGetProductsByPostBarcodesForXml() {
 		given().config(relaxedValidationConfig).accept(MediaType.APPLICATION_XML_VALUE).contentType(ContentType.XML)
-				.body("<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n"
+				.body(XML_HEADER
 						+ "<barcodes>\n"
 						+ "    <barcode>03771471</barcode>\n"
 						+ "    <barcode>03771662</barcode>\n"
@@ -262,7 +266,7 @@ public class DownstreamIntegrationTest {
 	public void shouldGetProductsByPostBarcodesAndStrokeForJson() {
 		given().config(relaxedValidationConfig).contentType(ContentType.JSON)
 				.body("{ \"barcodes\": [\"03771471\", \"03771662\", \"03435823\"]}")
-				.queryParam(PARAMETER_STROKE, "6078Q")
+				.queryParam(PARAMETER_STROKE, STROKE)
 				.when().post(path + V1 + BARCODES_PATH)
 				.then().statusCode(SC_OK)//.extract().response().prettyPeek();
 				.assertThat().body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCTS_200_SCHEMA_JSON))
@@ -272,13 +276,13 @@ public class DownstreamIntegrationTest {
 	@Test
 	public void shouldGetProductsByPostBarcodesAndStrokeForXml() {
 		given().config(relaxedValidationConfig).accept(MediaType.APPLICATION_XML_VALUE).contentType(ContentType.XML)
-				.body("<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n"
+				.body(XML_HEADER
 						+ "<barcodes>\n"
 						+ "    <barcode>03771471</barcode>\n"
 						+ "    <barcode>03771662</barcode>\n"
 						+ "    <barcode>03435823</barcode>\n"
 						+ "</barcodes>")
-				.queryParam(PARAMETER_STROKE, "6078Q")
+				.queryParam(PARAMETER_STROKE, STROKE)
 				.when().post(path + V1 + BARCODES_PATH)
 				.then().statusCode(SC_OK)//.extract().response().prettyPeek();
 				.assertThat().body(matchesXsdInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCTS_200_SCHEMA_XSD))
@@ -299,7 +303,7 @@ public class DownstreamIntegrationTest {
 	@Test
 	public void shouldGetProductsByPostBarcodesAndColourCodeForXml() {
 		given().config(relaxedValidationConfig).accept(MediaType.APPLICATION_XML_VALUE).contentType(ContentType.XML)
-				.body("<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n"
+				.body(XML_HEADER
 						+ "<barcodes>\n"
 						+ "    <barcode>03771471</barcode>\n"
 						+ "    <barcode>03771662</barcode>\n"
@@ -316,7 +320,7 @@ public class DownstreamIntegrationTest {
 	public void shouldGetProductsByPostBarcodesAndStrokeAndColourCodeForJson() {
 		given().config(relaxedValidationConfig).contentType(ContentType.JSON)
 				.body("{ \"barcodes\": [\"03771471\", \"03771662\", \"03435823\"]}")
-				.queryParam(PARAMETER_STROKE, "6078Q")
+				.queryParam(PARAMETER_STROKE, STROKE)
 				.queryParam(PARAMETER_COLOUR_CODE, "Y0")
 				.when().post(path + V1 + BARCODES_PATH)
 				.then().statusCode(SC_OK)//.extract().response().prettyPeek();
@@ -327,13 +331,13 @@ public class DownstreamIntegrationTest {
 	@Test
 	public void shouldGetProductsByPostBarcodesAndStrokeAndColourCodeForXml() {
 		given().config(relaxedValidationConfig).accept(MediaType.APPLICATION_XML_VALUE).contentType(ContentType.XML)
-				.body("<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n"
+				.body(XML_HEADER
 						+ "<barcodes>\n"
 						+ "    <barcode>03771471</barcode>\n"
 						+ "    <barcode>03771662</barcode>\n"
 						+ "    <barcode>03435823</barcode>\n"
 						+ "</barcodes>")
-				.queryParam(PARAMETER_STROKE, "6078Q")
+				.queryParam(PARAMETER_STROKE, STROKE)
 				.queryParam(PARAMETER_COLOUR_CODE, "Y0")
 				.when().post(path + V1 + BARCODES_PATH)
 				.then().statusCode(SC_OK)//.extract().response().prettyPeek();

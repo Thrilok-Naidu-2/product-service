@@ -30,8 +30,6 @@ import static org.apache.http.HttpStatus.SC_NOT_FOUND;
 import static org.apache.http.HttpStatus.SC_OK;
 import static org.hamcrest.Matchers.equalTo;
 import static org.mockito.Matchers.any;
-import static org.mockito.Matchers.anyList;
-import static org.mockito.Matchers.anyString;
 import static org.mockito.Matchers.eq;
 import static org.mockito.Matchers.isNull;
 import static org.mockito.Mockito.mock;
@@ -79,6 +77,10 @@ public class ProductControllerTest {
 
 	private static final String PARAMETER_STATUS = "status";
 
+	private static final String ATTRIBUTE_ITEM_ID = "itemId";
+
+	private static final String ATTRIBUTE_STROKE_NUMBER = "strokeNumber";
+
 	private static final String BARCODE = "999999";
 
 	private static final String STATUS = "Active";
@@ -86,6 +88,10 @@ public class ProductControllerTest {
 	private static final String STROKE = "1145";
 
 	private static final String COLOUR_CODE = "Y0";
+
+	private static final String ITEM_ID_1 = "G8-T0441V";
+
+	private static final String ITEM_ID_2 = "G8-T1440V";
 
 	private static final String PRODUCT_ID_REGEX = "dummyRegex1";
 
@@ -103,9 +109,19 @@ public class ProductControllerTest {
 
 	private static final String BARCODE_2 = "5678";
 
+	private static final int PAGE_NO = 0;
+
+	private static final int PAGE_SIZE = 2;
+
+	private static final int PAGE_TOTAL_ELEMENTS = 10;
+
 	private final Product defaultProduct = ProductFactory.getProduct();
 
 	private final PageImpl<ProductListing> defaultProductList = ProductFactory.getProductList();
+
+	private final PageRequest pageRequest = new PageRequest(PAGE_NO, PAGE_SIZE);
+
+	final PageImpl<ProductListing> pagedProductList = new PageImpl<>(defaultProductList.getContent(), pageRequest, PAGE_TOTAL_ELEMENTS);
 
 	private final ProductService productService = mock(ProductServiceImpl.class);
 
@@ -117,15 +133,12 @@ public class ProductControllerTest {
 
 	@Test
 	public void shouldGetProductListingForJson() throws Exception {
-		final int pageNo = 0;
-		final int pageSize = 2;
-
 		when(productService.getProductsListings(any(Pageable.class))).thenReturn(defaultProductList);
 
 		given()
 				.accept(APPLICATION_JSON_VALUE)
-				.queryParam(PARAMETER_PAGE_NO, pageNo)
-				.queryParam(PARAMETER_PAGE_SIZE, pageSize)
+				.queryParam(PARAMETER_PAGE_NO, PAGE_NO)
+				.queryParam(PARAMETER_PAGE_SIZE, PAGE_SIZE)
 		.when()
 				.get(LISTING_PATH)
 		.then()
@@ -176,13 +189,7 @@ public class ProductControllerTest {
 
 	@Test
 	public void shouldGetPaginatedProductListWhenSearchByParamValueRegex() {
-		final int pageNo = 0;
-		final int pageSize = 2;
-		final int totalElements = 10;
-		final PageRequest pageRequest = new PageRequest(pageNo, pageSize);
-		final PageImpl<ProductListing> productList = new PageImpl<>(defaultProductList.getContent(), pageRequest, totalElements);
-
-		when(productService.searchProductsByParamValueRegex(eq(PRODUCT_ID_REGEX), eq(DESCRIPTION_REGEX), eq(BARCODE_REGEX), eq(STROKE_REGEX), eq(COLOUR_CODE_REGEX), eq(pageRequest))).thenReturn(productList);
+		when(productService.searchProductsByParamValueRegex(eq(PRODUCT_ID_REGEX), eq(DESCRIPTION_REGEX), eq(BARCODE_REGEX), eq(STROKE_REGEX), eq(COLOUR_CODE_REGEX), eq(pageRequest))).thenReturn(pagedProductList);
 
 		given()
 				.accept(APPLICATION_JSON_VALUE)
@@ -191,17 +198,17 @@ public class ProductControllerTest {
 				.queryParam(PARAMETER_BARCODE, BARCODE_REGEX)
 				.queryParam(PARAMETER_STROKENUMBER, STROKE_REGEX)
 				.queryParam(PARAMETER_COLOUR_CODE, COLOUR_CODE_REGEX)
-				.queryParam(PARAMETER_PAGE_NO, pageNo)
-				.queryParam(PARAMETER_PAGE_SIZE, pageSize)
+				.queryParam(PARAMETER_PAGE_NO, PAGE_NO)
+				.queryParam(PARAMETER_PAGE_SIZE, PAGE_SIZE)
 		.when()
 				.get(SEARCH_PATH)
 		.then()
 				.statusCode(SC_OK)
 				.body(matchesJsonSchemaInClasspath("contract/raml/responses/get-products-listings-paging-200.schema.json"))
-				.body("products.listing.content.size()", equalTo(productList.getContent().size()))
-				.body("products.listing.size",  equalTo(pageSize))
-				.body("products.listing.number",  equalTo(pageNo))
-				.body("products.listing.totalElements",  equalTo(totalElements));
+				.body("products.listing.content.size()", equalTo(pagedProductList.getContent().size()))
+				.body("products.listing.size",  equalTo(PAGE_SIZE))
+				.body("products.listing.number",  equalTo(PAGE_NO))
+				.body("products.listing.totalElements",  equalTo(PAGE_TOTAL_ELEMENTS));
 	}
 
 	@Test
@@ -330,12 +337,14 @@ public class ProductControllerTest {
 
 	@Test
 	public void shouldGetProductsByPostItemIdsForJson() {
-		when(productService.getProductListingByAttribute(any(Pageable.class), anyString(), anyList())).thenReturn(defaultProductList);
+		when(productService.getProductListingByAttributeWithOptionalFilter(pageRequest, ATTRIBUTE_ITEM_ID, Arrays.asList(ITEM_ID_1, ITEM_ID_2), ATTRIBUTE_STROKE_NUMBER, "")).thenReturn(pagedProductList);
 
 		given()
 				.accept(MediaType.APPLICATION_JSON_VALUE)
 				.contentType(ContentType.JSON)
-				.body("{ \"itemId\": [\"G8-T0441V\", \"G8-T1440V\"]}")
+				.queryParam(PARAMETER_PAGE_NO, PAGE_NO)
+				.queryParam(PARAMETER_PAGE_SIZE, PAGE_SIZE)
+				.body("{ \"itemId\": [\"" + ITEM_ID_1 + "\", \"" + ITEM_ID_2 + "\"]}")
 		.when()
 				.post(DETAILS_ITEMID_PATH)
 		.then()
@@ -345,15 +354,17 @@ public class ProductControllerTest {
 
 	@Test
 	public void shouldGetProductsByPostItemIdsForXml() {
-		when(productService.getProductListingByAttribute(any(Pageable.class), anyString(), anyList())).thenReturn(defaultProductList);
+		when(productService.getProductListingByAttributeWithOptionalFilter(pageRequest, ATTRIBUTE_ITEM_ID, Arrays.asList(ITEM_ID_1, ITEM_ID_2), ATTRIBUTE_STROKE_NUMBER, "")).thenReturn(pagedProductList);
 
 		given()
 				.accept(MediaType.APPLICATION_JSON_VALUE)
 				.contentType(ContentType.XML)
+				.queryParam(PARAMETER_PAGE_NO, PAGE_NO)
+				.queryParam(PARAMETER_PAGE_SIZE, PAGE_SIZE)
 				.body("<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n"
 						+ "<products>\n"
-						+ "    <itemId>1234</itemId>\n"
-						+ "    <itemId>5678</itemId>\n"
+						+ "    <itemId>" + ITEM_ID_1 + "</itemId>\n"
+						+ "    <itemId>" + ITEM_ID_2 + "</itemId>\n"
 						+ "</products>")
 		.when()
 				.post(DETAILS_ITEMID_PATH)
@@ -364,13 +375,15 @@ public class ProductControllerTest {
 
 	@Test
 	public void shouldGetProductsByPostItemIdsAndStrokeForJson() {
-		when(productService.getProductListingByAttributeWithOptionalFilter(any(Pageable.class), anyString(), anyList(), anyString(), anyString())).thenReturn(defaultProductList);
+		when(productService.getProductListingByAttributeWithOptionalFilter(pageRequest, ATTRIBUTE_ITEM_ID, Arrays.asList(ITEM_ID_1, ITEM_ID_2), ATTRIBUTE_STROKE_NUMBER, STROKE)).thenReturn(pagedProductList);
 
 		given()
 				.accept(MediaType.APPLICATION_JSON_VALUE)
 				.contentType(ContentType.JSON)
 				.queryParam(PARAMETER_STROKE, STROKE)
-				.body("{ \"itemId\": [\"G8-T0441V\", \"G8-T1440V\"]}")
+				.queryParam(PARAMETER_PAGE_NO, PAGE_NO)
+				.queryParam(PARAMETER_PAGE_SIZE, PAGE_SIZE)
+				.body("{ \"itemId\": [\"" + ITEM_ID_1 + "\", \"" + ITEM_ID_2 + "\"]}")
 		.when()
 				.post(DETAILS_ITEMID_PATH)
 		.then()
@@ -380,16 +393,18 @@ public class ProductControllerTest {
 
 	@Test
 	public void shouldGetProductsByPostItemIdsAndStrokeForXml() {
-		when(productService.getProductListingByAttributeWithOptionalFilter(any(Pageable.class), anyString(), anyList(), anyString(), anyString())).thenReturn(defaultProductList);
+		when(productService.getProductListingByAttributeWithOptionalFilter(pageRequest, ATTRIBUTE_ITEM_ID, Arrays.asList(ITEM_ID_1, ITEM_ID_2), ATTRIBUTE_STROKE_NUMBER, STROKE)).thenReturn(pagedProductList);
 
 		given()
 				.accept(MediaType.APPLICATION_JSON_VALUE)
 				.contentType(ContentType.XML)
 				.queryParam(PARAMETER_STROKE, STROKE)
+				.queryParam(PARAMETER_PAGE_NO, PAGE_NO)
+				.queryParam(PARAMETER_PAGE_SIZE, PAGE_SIZE)
 				.body("<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n"
 						+ "<products>\n"
-						+ "    <itemId>1234</itemId>\n"
-						+ "    <itemId>5678</itemId>\n"
+						+ "    <itemId>" + ITEM_ID_1 + "</itemId>\n"
+						+ "    <itemId>" + ITEM_ID_2 + "</itemId>\n"
 						+ "</products>")
 		.when()
 				.post(DETAILS_ITEMID_PATH)
