@@ -30,7 +30,8 @@ import java.time.LocalDateTime;
         "createdTimestamp",
         "createdOn",
         "lastChange",
-        "strokeNumber"
+        "strokeNumber",
+        "outletProduct"
         })
 @XmlType(propOrder =
         {
@@ -46,7 +47,8 @@ import java.time.LocalDateTime;
         "createdTimestamp",
         "createdOn",
         "lastChange",
-        "strokeNumber"
+        "strokeNumber",
+        "outletProduct"
         })
 @XmlRootElement(name = "Article")
 // This is the annotation for MongoDB
@@ -120,6 +122,13 @@ public class Product {
     @JsonProperty
     @XStreamAlias("ColourCode")
     private String colourCode;
+
+    /**
+     * Will set the default as 'N', aka products are not outlet unless they have any value in this SAP field.
+     */
+    @JsonProperty
+    @XStreamAlias("ARMethodOutlets")
+    private String outletProduct;
 
     public String getProductId() {
         return productId;
@@ -241,6 +250,14 @@ public class Product {
         this.colourCode = colourCode;
     }
 
+    public String getOutletProduct() {
+        return outletProduct;
+    }
+
+    public void setOutletProduct(final String outletProduct) {
+        this.outletProduct = outletProduct;
+    }
+
     @Override
     public boolean equals(final Object o) {
         if (this == o) {
@@ -269,6 +286,7 @@ public class Product {
                 .append(strokeNumber, product.strokeNumber)
                 .append(itemId, product.itemId)
                 .append(colourCode, product.colourCode)
+                .append(outletProduct, product.outletProduct)
                 .isEquals();
     }
 
@@ -290,6 +308,7 @@ public class Product {
                 .append(strokeNumber)
                 .append(itemId)
                 .append(colourCode)
+                .append(outletProduct)
                 .toHashCode();
     }
 
@@ -311,6 +330,7 @@ public class Product {
                 + ", strokeNumber='" + strokeNumber + '\''
                 + ", itemId='" + itemId + '\''
                 + ", colourCode='" + colourCode + '\''
+                + ", outletProduct='" + outletProduct + '\''
                 + '}';
     }
 }

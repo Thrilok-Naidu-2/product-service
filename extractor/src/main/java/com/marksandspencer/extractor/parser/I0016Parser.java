@@ -38,6 +38,9 @@ public class I0016Parser {
                     product.setStatus(ProductConstants.statusCodeMap.get(article.getCreationStatus()));
                     product.setStrokeNumber(article.getStrokeNumber());
                     product.setColourCode(article.getColourCode());
+                    // If the article AnR field contains any value then set outlets to Y, otherwise it will be N
+                    product.setOutletProduct(article.getAllocationReplenishmentMethodOutlets() != null && !article.getAllocationReplenishmentMethodOutlets().isEmpty() ? "Y" : "N");
+
 
                     for (I0016Message.Uom uom : article.getUomList()) {
                         if (uom.getEan() != null) {

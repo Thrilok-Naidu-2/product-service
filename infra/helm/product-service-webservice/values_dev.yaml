@@ -3,7 +3,7 @@ replicas: 0
 ingress:
   name: product-service
   domain: dev.platform.mnscorp.net
-  ssl: true
+  ssl: false
   access_policy: 'public'
 namespace: centralservices
 pullsecret: servicesimagepullsecret
