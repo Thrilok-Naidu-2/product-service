@@ -43,3 +43,21 @@ If you want to see what Helm is going to deploy, before committing to actually a
 needs to be present - This is to emulate the concourse pipeline of fetching the dockerTag
 
     `product-service/infra/helm/helm_deploy.sh -i version/number -r product-service -c product-service -v values_test.yaml -e test`
+    
+ 
+### To run the install instead of upgrade
+
+``helm install ./infra/helm/product-service-webservice --name=product-service-webservice --values=./infra/helm/product-service-webservice/values_dev.yaml --set dockerTag=1.0.73 --debug``
+
+> sometimes the helm deploy fails with the error , for which there is no inference
+
+```
++ helm upgrade product-service-webservice --install git-repo-prepared/infra/helm/product-service-webservice --values=git-repo-prepared/infra/helm/product-service-webservice/values_dev.yaml --set dockerTag=1.0.73 --debug
+E0529 19:31:48.591684      16 portforward.go:209] Unable to create listener: Error listen tcp6 [::1]:33655: socket: address family not supported by protocol
+Created tunnel using local port: '33655'
+SERVER: "localhost:33655"
+Error: UPGRADE FAILED: Unable to lock release product-service-webservice: release not found
+
+
+
+```
