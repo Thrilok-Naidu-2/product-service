@@ -140,6 +140,9 @@ public class I0016Message {
         @XStreamAlias("ColourCode")
         private String colourCode;
 
+        @XStreamAlias("ARMethodOutlets")
+        private String aRMethodOutlets;
+
         public String getArticleNo() {
             return articleNo;
         }
@@ -226,6 +229,14 @@ public class I0016Message {
 
         public void setColourCode(final String colourCode) {
             this.colourCode = colourCode;
+        }
+
+        public String getAllocationReplenishmentMethodOutlets() {
+            return aRMethodOutlets;
+        }
+
+        public void setAllocationReplenishmentMethodOutlets(final String aRMethodOutlets) {
+            this.aRMethodOutlets = aRMethodOutlets;
         }
     }
 
