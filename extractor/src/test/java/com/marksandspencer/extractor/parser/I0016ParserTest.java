@@ -1,0 +1,128 @@
+package com.marksandspencer.extractor.parser;
+
+import com.marksandspencer.extractor.domain.kafka.I0016Message;
+import com.marksandspencer.extractor.domain.persistence.Product;
+import org.junit.Test;
+
+import java.util.ArrayList;
+import java.util.List;
+
+import static org.junit.Assert.assertTrue;
+
+/**
+ * Created by b8605521 on 30/05/2017.
+ */
+public class I0016ParserTest {
+
+	private static final String Y_STRING = "Y";
+
+	private static final String N_STRING = "N";
+
+	private static final String NON_EMPTY_STRING = "Description here";
+
+	private I0016Parser i0016Parser = new I0016Parser();
+
+//	@BeforeClass
+//	public void setup() {
+//		i0016Parser = new I0016Parser();
+//	}
+
+	@Test
+	public void checkOutletIsNFromEmpty() {
+		final I0016Message sapMessage = createBareMinimumI0016Message();
+		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setAllocationReplenishmentMethodOutlets("");
+		final List<Product> resultProductList = i0016Parser.parse(sapMessage);
+		assertTrue("Outlet product should be N instead of Y.", N_STRING.equals(resultProductList.get(0).getOutletProduct()));
+	}
+
+	@Test
+	public void checkOutletIsNFromNull() {
+		final I0016Message sapMessage = createBareMinimumI0016Message();
+		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setAllocationReplenishmentMethodOutlets(null);
+		final List<Product> resultProductList = i0016Parser.parse(sapMessage);
+		assertTrue("Outlet product should be N instead Y.", N_STRING.equals(resultProductList.get(0).getOutletProduct()));
+	}
+
+	@Test
+	public void checkOutletIsNFromNoField() {
+		final I0016Message sapMessage = createBareMinimumI0016Message();
+		final List<Product> resultProductList = i0016Parser.parse(sapMessage);
+		assertTrue("Outlet product should be N instead Y.", N_STRING.equals(resultProductList.get(0).getOutletProduct()));
+	}
+
+	@Test
+	public void checkOutletIsYFromString() {
+		final I0016Message sapMessage = createBareMinimumI0016Message();
+		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setAllocationReplenishmentMethodOutlets(NON_EMPTY_STRING);
+		final List<Product> resultProductList = i0016Parser.parse(sapMessage);
+		assertTrue("Outlet product should be Y not N.", Y_STRING.equals(resultProductList.get(0).getOutletProduct()));
+	}
+
+	@Test
+	public void checkOutletIsNandN() {
+		final I0016Message sapMessage = createBareMinimumI0016Message();
+		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setAllocationReplenishmentMethodOutlets("");
+		final I0016Message.Article article = createBareMinimumArticle();
+		article.setAllocationReplenishmentMethodOutlets("");
+		sapMessage.getPayload().getArticleHeader().getArticle().add(article);
+		final List<Product> resultProductList = i0016Parser.parse(sapMessage);
+		assertTrue("Outlet product should be N not Y.", N_STRING.equals(resultProductList.get(0).getOutletProduct()));
+		assertTrue("Outlet product should be N not Y.", N_STRING.equals(resultProductList.get(1).getOutletProduct()));
+	}
+
+	@Test
+	public void checkOutletIsYandY() {
+		final I0016Message sapMessage = createBareMinimumI0016Message();
+		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setAllocationReplenishmentMethodOutlets(NON_EMPTY_STRING);
+		final I0016Message.Article article = createBareMinimumArticle();
+		article.setAllocationReplenishmentMethodOutlets(NON_EMPTY_STRING);
+		sapMessage.getPayload().getArticleHeader().getArticle().add(article);
+		final List<Product> resultProductList = i0016Parser.parse(sapMessage);
+		assertTrue("Outlet product should be Y instead of N.", Y_STRING.equals(resultProductList.get(0).getOutletProduct()));
+		assertTrue("Outlet product should be Y instead of N.", Y_STRING.equals(resultProductList.get(1).getOutletProduct()));
+	}
+
+	@Test
+	public void checkOutletIsNandY() {
+		final I0016Message sapMessage = createBareMinimumI0016Message();
+		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setAllocationReplenishmentMethodOutlets("");
+		final I0016Message.Article article = createBareMinimumArticle();
+		article.setAllocationReplenishmentMethodOutlets(NON_EMPTY_STRING);
+		sapMessage.getPayload().getArticleHeader().getArticle().add(article);
+		final List<Product> resultProductList = i0016Parser.parse(sapMessage);
+		assertTrue("Outlet product should be N not Y.", N_STRING.equals(resultProductList.get(0).getOutletProduct()));
+		assertTrue("Outlet product should be Y instead of N.", Y_STRING.equals(resultProductList.get(1).getOutletProduct()));
+	}
+
+	@Test
+	public void checkOutletIsYandN() {
+		final I0016Message sapMessage = createBareMinimumI0016Message();
+		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setAllocationReplenishmentMethodOutlets(NON_EMPTY_STRING);
+		final I0016Message.Article article = createBareMinimumArticle();
+		sapMessage.getPayload().getArticleHeader().getArticle().add(article);
+		final List<Product> resultProductList = i0016Parser.parse(sapMessage);
+		assertTrue("Outlet product should be Y not N.", Y_STRING.equals(resultProductList.get(0).getOutletProduct()));
+		assertTrue("Outlet product should be N not Y.", N_STRING.equals(resultProductList.get(1).getOutletProduct()));
+	}
+
+	private I0016Message createBareMinimumI0016Message() {
+		final I0016Message message = new I0016Message();
+		final I0016Message.Payload payload = new I0016Message.Payload();
+		final I0016Message.ArticleHeader articleHeader = new I0016Message.ArticleHeader();
+		final List<I0016Message.Article> articleList = new ArrayList<I0016Message.Article>();
+		final I0016Message.Article article = createBareMinimumArticle();
+		articleList.add(article);
+		articleHeader.setArticle(articleList);
+		payload.setArticleHeader(articleHeader);
+		message.setPayload(payload);
+		return message;
+	}
+
+	private I0016Message.Article createBareMinimumArticle() {
+		final I0016Message.Article article = new I0016Message.Article();
+		article.setArticleCategory("02");
+		article.setUomList(new ArrayList<I0016Message.Uom>());
+		article.setHierarchyLevel(new ArrayList<I0016Message.HierarchyLevel>());
+		return article;
+	}
+}
