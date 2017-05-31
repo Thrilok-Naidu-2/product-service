@@ -10,14 +10,20 @@ import com.marksandspencer.product.domain.Product;
 import com.marksandspencer.product.domain.ProductListing;
 import com.marksandspencer.product.domain.response.MessageResponse;
 import com.marksandspencer.product.domain.wrappers.request.BarcodesListWrapper;
+import com.marksandspencer.product.domain.wrappers.request.ItemIds;
 import com.marksandspencer.product.domain.wrappers.request.ProductIds;
+import com.marksandspencer.product.domain.wrappers.request.SearchableValues;
 import com.marksandspencer.product.domain.wrappers.response.ProductList;
 import com.marksandspencer.product.domain.wrappers.response.ProductsList;
 import com.marksandspencer.product.exception.NoProductFoundException;
+import com.marksandspencer.product.exception.ServerException;
+import com.marksandspencer.product.exception.ValidationException;
 import com.marksandspencer.product.service.ProductService;
 import io.swagger.annotations.ApiImplicitParam;
 import io.swagger.annotations.ApiImplicitParams;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.data.domain.PageImpl;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -39,9 +45,16 @@ public class ProductController {
 
 	private final ProductService productService;
 
-	private final String schemaProductIdsRequestPath = "/contract/raml/requests/request-details-products-productIds.schema.json";
+	@Value("${paging.postItemIds.size.max}")
+	private int maximumPageSizePostItemIds = 100;
 
-	private final String schemaBarcodesRequestPath = "/contract/raml/requests/request-details-products-barcodes.schema.json";
+	private final String ramlRequestPath = "/contract/raml/requests";
+
+	private final String schemaProductIdsRequestPath = ramlRequestPath + "/request-details-products-productIds.schema.json";
+
+	private final String schemaItemIdsRequestPath = ramlRequestPath + "/request-details-products-itemIds.schema.json";
+
+	private final String schemaBarcodesRequestPath = ramlRequestPath + "/request-details-products-barcodes.schema.json";
 
 	ProductController(final ProductService productService) {
 		this.productService = productService;
@@ -118,38 +131,39 @@ public class ProductController {
 
 	@RequestMapping(value = "/v1/details", method = RequestMethod.POST , consumes = {"application/json", "application/xml"})
 	public ResponseEntity getProductId(@Valid @RequestBody final ProductIds productIds) {
-		final MessageResponse msg = new MessageResponse();
-		try {
-			final ProcessingReport report = getJsonValidationReport(productIds, schemaProductIdsRequestPath);
-			if (report.isSuccess()) {
-				return new ResponseEntity<>(new ProductsList(productService.getProductByProductId(productIds.getProductId())), HttpStatus.OK);
-			} else {
-				msg.setMessage(report.toString());
-				return new ResponseEntity<>(msg, HttpStatus.BAD_REQUEST);
-			}
+		validateSearchRequest(schemaProductIdsRequestPath, productIds);
+		return getProductsByAttributeValues(productIds);
+	}
 
-		} catch (IOException e) {
-			msg.setMessage("Unable to load json schema");
-			return new ResponseEntity<>(msg, HttpStatus.BAD_REQUEST);
-		}
+	@RequestMapping(value = "/v1/details/item", method = RequestMethod.POST , consumes = {"application/json", "application/xml"}, produces = {"application/json"})
+	@ApiImplicitParams({
+			@ApiImplicitParam(name = "page", dataType = "integer", paramType = "query",
+					value = "Results page you want to retrieve (0..N)"),
+			@ApiImplicitParam(name = "size", dataType = "integer", paramType = "query",
+					value = "Number of records per page."),
+			@ApiImplicitParam(name = "sort", allowMultiple = true, dataType = "string", paramType = "query",
+					value = "Sorting criteria in the format: property(,asc|desc). "
+							+ "Default sort order is ascending. "
+							+ "Multiple sort criteria are supported.")})
+	public ResponseEntity getProductsByItemIdWithStrokeFilter(final Pageable pageable, @Valid @RequestBody final ItemIds itemIds, @RequestParam(required = false, value = "stroke", defaultValue = "") final String strokeNumber) {
+		validateSearchRequest(schemaItemIdsRequestPath, itemIds);
+		final Pageable limitedPageable = new PageRequest(pageable.getPageNumber(), Math.min(pageable.getPageSize(), maximumPageSizePostItemIds), pageable.getSort());
+		return getProductListingByAttributeValuesWithOptionalFilter(limitedPageable, itemIds, "strokeNumber", strokeNumber);
 	}
 
 	@RequestMapping(value = "/v1/details/barcodes", method = RequestMethod.POST , consumes = {"application/json", "application/xml"})
 	public ResponseEntity getProductsByBarcodes(@Valid @RequestBody final BarcodesListWrapper barcodes, @RequestParam(required = false, value = "stroke", defaultValue = "") final String stroke, @RequestParam(required = false, value = "colourCode", defaultValue = "") final String colourCode) {
-		final MessageResponse msg = new MessageResponse();
-		try {
-			final ProcessingReport report = getJsonValidationReport(barcodes, schemaBarcodesRequestPath);
-			if (report.isSuccess()) {
-				return new ResponseEntity<>(new ProductsList(productService.getProductsByBarcodesFilterStrokeColourCode(barcodes.getBarcode(), stroke, colourCode)), HttpStatus.OK);
-			} else {
-				msg.setMessage(report.toString());
-				return new ResponseEntity<>(msg, HttpStatus.BAD_REQUEST);
-			}
+		validateSearchRequest(schemaBarcodesRequestPath, barcodes);
+		return new ResponseEntity<>(new ProductsList(productService.getProductsByBarcodesFilterStrokeColourCode(barcodes.getBarcode(), stroke, colourCode)), HttpStatus.OK);
+	}
 
-		} catch (IOException e) {
-			msg.setMessage("Unable to load json schema");
-			return new ResponseEntity<>(msg, HttpStatus.BAD_REQUEST);
-		}
+	public ResponseEntity getProductListingByAttributeValuesWithOptionalFilter(final Pageable pageable, final SearchableValues searchValues, final String filter, final String filterValue) {
+		final PageImpl<ProductListing> productListings = (PageImpl<ProductListing>) productService.getProductListingByAttributeWithOptionalFilter(pageable, searchValues.getSearchAttribute(), searchValues.getSearchValues(), filter, filterValue);
+		return new ResponseEntity(new ProductList(productListings), HttpStatus.OK);
+	}
+
+	public ResponseEntity getProductsByAttributeValues(final SearchableValues searchValues) {
+		return new ResponseEntity<>(new ProductsList(productService.getProductByAttribute(searchValues.getSearchAttribute(), searchValues.getSearchValues())), HttpStatus.OK);
 	}
 
 	@ExceptionHandler(NoProductFoundException.class)
@@ -157,11 +171,33 @@ public class ProductController {
 		return new ResponseEntity<>(new MessageResponse(ex.getMessage()), HttpStatus.NOT_FOUND);
 	}
 
-	private ProcessingReport getJsonValidationReport(final Object jsonObj, final String schemaPath) throws IOException {
-		final URL schemaUrl =  ProductController.class.getResource(schemaPath);
+	@ExceptionHandler(ValidationException.class)
+	public ResponseEntity<MessageResponse> validationExceptionHandler(final ValidationException ex) {
+		return new ResponseEntity<>(new MessageResponse(ex.getMessage()), HttpStatus.BAD_REQUEST);
+	}
+
+	@ExceptionHandler(ServerException.class)
+	public ResponseEntity<MessageResponse> serverExceptionHandler(final ValidationException ex) {
+		return new ResponseEntity<>(new MessageResponse(ex.getMessage()), HttpStatus.INTERNAL_SERVER_ERROR);
+	}
+
+	public void validateSearchRequest(final String schemaPath, final SearchableValues searchValues) {
+		final MessageResponse msg = new MessageResponse();
+		try {
+			final ProcessingReport report = getJsonValidationReport(schemaPath, searchValues);
+			if (!report.isSuccess()) {
+				throw new ValidationException(report.toString());
+			}
+		} catch (IOException e) {
+			throw new ServerException("Unable to load json schema");
+		}
+	}
+
+	private ProcessingReport getJsonValidationReport(final String schemaPath, final Object values) throws IOException {
+		final URL schemaUrl =  ProductService.class.getResource(schemaPath);
 		final ObjectMapper mapper = new ObjectMapper();
 		final JsonNode schema = JsonLoader.fromURL(schemaUrl);
-		final JsonNode node = mapper.valueToTree(jsonObj);
+		final JsonNode node = mapper.valueToTree(values);
 		final JsonValidator validator = JsonSchemaFactory.byDefault().getValidator();
 		return validator.validateUnchecked(schema, node, true);
 	}

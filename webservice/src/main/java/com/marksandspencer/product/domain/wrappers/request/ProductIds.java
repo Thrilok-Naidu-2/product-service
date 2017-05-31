@@ -20,7 +20,8 @@ import java.util.List;
         "productId"
         })
 @XmlRootElement(name = "products")
-public class ProductIds {
+public class ProductIds implements SearchableValues {
+    private final String searchAttribute = "productId";
 
     @JsonProperty("productId")
     private List<String> productId;
@@ -31,6 +32,14 @@ public class ProductIds {
 
     public void setProductId(final List<String> productId) {
         this.productId = productId;
+    }
+
+    public String getSearchAttribute() {
+        return searchAttribute;
+    }
+
+    public List<String> getSearchValues() {
+        return getProductId();
     }
 
     @Override

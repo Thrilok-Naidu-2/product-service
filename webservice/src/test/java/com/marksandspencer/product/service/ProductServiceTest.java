@@ -36,6 +36,10 @@ public class ProductServiceTest {
 
 	private static final String PRODUCT_ID_2 = "5678";
 
+	private static final String ITEM_ID = "G8-T0441V";
+
+	private static final String ITEM_ID_2 = "G8-T1440V";
+
 	private static final String PRODUCT_TYPE = "General";
 
     private static final String PRODUCT_DESCRIPTION = "Trousers";
@@ -46,7 +50,7 @@ public class ProductServiceTest {
 
     private static final String BARCODE_2 = "999999";
 
-    private static final String STROKE = "123455";
+    private static final String STROKE = "100";
 
     private static final String COLOUR_CODE = "Y0";
 
@@ -73,6 +77,8 @@ public class ProductServiceTest {
 	private final Page<Product> defaultPageProductsList = new PageImpl<>(ProductFactory.getPageProductsList().getContent(), defaultPageRequest, PAGE_TOTAL_ELEMENTS);
 
 	private final List<String> productIds =  Arrays.asList(PRODUCT_ID, PRODUCT_ID_2);
+
+	private final List<String> itemIds = Arrays.asList(ITEM_ID, ITEM_ID_2);
 
 	private final List<String> barcodes =  Arrays.asList(BARCODE, BARCODE_2);
 
@@ -244,11 +250,30 @@ public class ProductServiceTest {
 
 	@Test
 	public void shouldGetProductByProductIdList() {
-		when(productRepository.findByProductIdIn(productIds)).thenReturn(ProductFactory.getProductsList());
+		when(productRepository.findByAttributeIn("productId", productIds)).thenReturn(ProductFactory.getProductsList());
 
-		final List<Product> listing = productService.getProductByProductId(productIds);
+		final List<Product> listing = productService.getProductByAttribute("productId", productIds);
 
 		assertTrue(listing.size() == 2);
+	}
+
+	@Test
+	public void shouldGetProductByItemIdList() {
+		when(productRepository.findByAttributeIn(defaultPageRequest, "itemId", itemIds)).thenReturn(defaultPageProductsList);
+
+		final Page<ProductListing> listing = productService.getProductListingByAttribute(defaultPageRequest, "itemId", itemIds);
+
+		assertPagedListingSimilarToPagedList(listing, defaultPageProductsList);
+	}
+
+
+	@Test
+	public void shouldGetProductByItemIdListAndStroke() {
+		when(productRepository.findByFilteredAttributeIn(defaultPageRequest, "itemId", itemIds, "strokeNumber", STROKE)).thenReturn(defaultPageProductsList);
+
+		final Page<ProductListing> listing = productService.getProductListingByAttributeWithOptionalFilter(defaultPageRequest, "itemId", itemIds, "strokeNumber", STROKE);
+
+		assertPagedListingSimilarToPagedList(listing, defaultPageProductsList);
 	}
 
 	@Test

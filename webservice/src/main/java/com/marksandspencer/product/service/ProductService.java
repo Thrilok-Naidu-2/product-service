@@ -13,7 +13,13 @@ public interface ProductService {
 
 	Product getProductByProductId(final String productId);
 
-	List<Product> getProductByProductId(final List<String> productIds);
+	//List<Product> getProductByProductId(final List<String> productIds);
+
+	List<Product> getProductByAttribute(final String attribute, final List<String> values);
+
+	Page<ProductListing> getProductListingByAttribute(final Pageable pageable, final String attribute, final List<String> values);
+
+	Page<ProductListing> getProductListingByAttributeWithOptionalFilter(final Pageable pageable, final String attribute, final List<String> values, final String filter, final String filterValue);
 
 	Product addProduct(final Product product);
 
@@ -39,7 +45,5 @@ public interface ProductService {
 	 * @return list of products that match the requirements
 	 */
 	List<Product> getProductsByBarcodesFilterStrokeColourCode(final List<String> barcodes, final String stroke, final String colourCode);
-
-
 
 }

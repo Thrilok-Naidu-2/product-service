@@ -39,9 +39,26 @@ public class ProductServiceImpl implements ProductService {
 		return product;
 	}
 
-	@Override
-	public List<Product> getProductByProductId(final List<String> productIds) {
-		return productRepository.findByProductIdIn(productIds);
+	public List<Product> getProductByAttribute(final String attribute, final List<String> values) {
+		return productRepository.findByAttributeIn(attribute, values);
+	}
+
+	public Page<ProductListing> getProductListingByAttribute(final Pageable pageable, final String attribute, final List<String> values) {
+		final Page<Product> pageProduct = productRepository.findByAttributeIn(pageable, attribute, values);
+		return pageProduct.map(product -> new ProductListing(product));
+	}
+
+	public Page<ProductListing> getProductListingByFilteredAttribute(final Pageable pageable, final String attribute, final List<String> values, final String filter, final String filterValue) {
+		final Page<Product> pageProduct = productRepository.findByFilteredAttributeIn(pageable, attribute, values, filter, filterValue);
+		return pageProduct.map(product -> new ProductListing(product));
+	}
+
+	public Page<ProductListing> getProductListingByAttributeWithOptionalFilter(final Pageable pageable, final String attribute, final List<String> values, final String filter, final String filterValue) {
+		if (filterValue.isEmpty()) {
+			return getProductListingByAttribute(pageable, attribute, values);
+		} else {
+			return getProductListingByFilteredAttribute(pageable, attribute, values, filter, filterValue);
+		}
 	}
 
 	@Override

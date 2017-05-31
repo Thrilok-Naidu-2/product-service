@@ -20,7 +20,8 @@ import java.util.List;
         "barcode"
         })
 @XmlRootElement(name = "barcodes")
-public class BarcodesListWrapper {
+public class BarcodesListWrapper implements SearchableValues {
+    private final String searchAttribute = "barcodes";
 
     @JsonProperty("barcodes")
     private List<String> barcode;
@@ -31,6 +32,14 @@ public class BarcodesListWrapper {
 
     public void setBarcode(final List<String> barcode) {
         this.barcode = barcode;
+    }
+
+    public String getSearchAttribute() {
+        return searchAttribute;
+    }
+
+    public List<String> getSearchValues() {
+        return getBarcode();
     }
 
     @Override
