@@ -105,7 +105,7 @@ public class KafkaIntegrationTest {
     }
 
     private void putMessageOnKafka(final String topic, final String message) throws Exception {
-        Thread.sleep(2000);
+        Thread.sleep(5000);
         template.send(topic, message);
 
     }
