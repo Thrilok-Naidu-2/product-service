@@ -5,6 +5,5 @@ import com.marksandspencer.product.domain.wrappers.response.UnnamedGroupedProduc
 import java.util.List;
 
 public interface ProductRepositoryCustom {
-
-    List<UnnamedGroupedProductId> aggregateIn(String grouping, List<String> strokeIds);
+    List<UnnamedGroupedProductId> findGroupedProductIdsForAttributeIn(String grouping, String attribute, List<String> values);
 }

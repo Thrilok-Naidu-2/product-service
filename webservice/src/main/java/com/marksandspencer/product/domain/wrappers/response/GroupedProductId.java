@@ -70,7 +70,6 @@ public class GroupedProductId {
                     jgen.writeObject(e);
                 }
                 jgen.writeEndArray();
-                //jgen.writeNumberField("length", o.length());
                 jgen.writeEndObject();
             }
         }
