@@ -14,7 +14,7 @@ import java.util.List;
  * NOTE: The @Query annotations will stop working if the attribute name changes in the database.
  */
 @Repository
-public interface ProductRepository extends MongoRepository<Product, String> {
+public interface ProductRepository extends MongoRepository<Product, String>, ProductRepositoryCustom {
 
 	Product findByProductId(String productId);
 

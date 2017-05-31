@@ -2,6 +2,7 @@ package com.marksandspencer.product.service;
 
 import com.marksandspencer.product.domain.Product;
 import com.marksandspencer.product.domain.ProductListing;
+import com.marksandspencer.product.domain.wrappers.response.GroupedProductId;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 
@@ -20,6 +21,8 @@ public interface ProductService {
 	Page<ProductListing> getProductListingByAttribute(final Pageable pageable, final String attribute, final List<String> values);
 
 	Page<ProductListing> getProductListingByAttributeWithOptionalFilter(final Pageable pageable, final String attribute, final List<String> values, final String filter, final String filterValue);
+
+	List<GroupedProductId> getProductIdsByGroup(final String group, final List<String> strokeIds);
 
 	Product addProduct(final Product product);
 

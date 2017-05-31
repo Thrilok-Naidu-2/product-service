@@ -13,6 +13,8 @@ import com.marksandspencer.product.domain.wrappers.request.BarcodesListWrapper;
 import com.marksandspencer.product.domain.wrappers.request.ItemIds;
 import com.marksandspencer.product.domain.wrappers.request.ProductIds;
 import com.marksandspencer.product.domain.wrappers.request.SearchableValues;
+import com.marksandspencer.product.domain.wrappers.request.StrokeIds;
+import com.marksandspencer.product.domain.wrappers.response.GroupedProductId;
 import com.marksandspencer.product.domain.wrappers.response.ProductList;
 import com.marksandspencer.product.domain.wrappers.response.ProductsList;
 import com.marksandspencer.product.exception.NoProductFoundException;
@@ -38,6 +40,7 @@ import org.springframework.web.bind.annotation.RestController;
 import javax.validation.Valid;
 import java.io.IOException;
 import java.net.URL;
+import java.util.List;
 
 @RestController
 @RequestMapping(value = "/api/products", produces = {"application/json", "application/xml"})
@@ -127,6 +130,13 @@ public class ProductController {
 		final ProductList productList = new ProductList((PageImpl<ProductListing>) productService.searchProductsByParamValueRegex(idRegex, descriptionRegex, barcodeRegex, strokeRegex, colourCodeRegex, pageable));
 
 		return new ResponseEntity(productList, HttpStatus.OK);
+	}
+
+	@RequestMapping(value = "/v1/listing/items", method = RequestMethod.POST, produces = "application/json")
+	public ResponseEntity<List<GroupedProductId>> getProductIdsByGroup(
+			@RequestParam(value = "grouping", required = true) final String grouping, @Valid @RequestBody final StrokeIds strokeIds) {
+		final List<GroupedProductId> groupedProductIds = productService.getProductIdsByGroup(grouping, strokeIds.getStrokeId());
+		return new ResponseEntity(groupedProductIds, HttpStatus.OK);
 	}
 
 	@RequestMapping(value = "/v1/details", method = RequestMethod.POST , consumes = {"application/json", "application/xml"})

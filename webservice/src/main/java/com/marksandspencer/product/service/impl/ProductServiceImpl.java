@@ -2,6 +2,7 @@ package com.marksandspencer.product.service.impl;
 
 import com.marksandspencer.product.domain.Product;
 import com.marksandspencer.product.domain.ProductListing;
+import com.marksandspencer.product.domain.wrappers.response.GroupedProductId;
 import com.marksandspencer.product.exception.NoProductFoundException;
 import com.marksandspencer.product.exception.ProductAlreadyExistsException;
 import com.marksandspencer.product.repository.ProductRepository;
@@ -12,6 +13,7 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.stream.Collectors;
 
 @Service
 public class ProductServiceImpl implements ProductService {
@@ -105,6 +107,11 @@ public class ProductServiceImpl implements ProductService {
 		final Page<Product> pageProduct = findByParamsMatchRegex(productIdRegex, productDescriptionRegex, barcodeRegex, strokeRegex, colourCodeRegex, pageable);
 		final Page<ProductListing> pageProductListing = pageProduct.map(product -> new ProductListing(product));
 		return pageProductListing;
+	}
+
+	@Override
+	public List<GroupedProductId> getProductIdsByGroup(final String group, final List<String> strokeIds) {
+		return productRepository.aggregateIn(group, strokeIds).stream().map(groupedProductId -> new GroupedProductId(groupedProductId, group)).collect(Collectors.toList());
 	}
 
 	@Override
