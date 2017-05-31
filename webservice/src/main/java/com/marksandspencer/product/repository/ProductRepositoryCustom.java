@@ -1,9 +1,9 @@
 package com.marksandspencer.product.repository;
 
-import com.marksandspencer.product.domain.wrappers.response.UnnamedGroupedProductId;
+import com.marksandspencer.product.domain.wrappers.response.GroupedProductIds;
 
 import java.util.List;
 
 public interface ProductRepositoryCustom {
-    List<UnnamedGroupedProductId> findGroupedProductIdsForAttributeIn(String grouping, String attribute, List<String> values);
+    List<GroupedProductIds> findGroupedProductIdsForAttributeIn(String grouping, String attribute, List<String> values);
 }

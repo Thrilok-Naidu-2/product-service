@@ -11,24 +11,29 @@ import java.util.List;
 @JsonSerialize(using = GroupedProductIds.CustomSerializer.class)
 public class GroupedProductIds {
 
-    private List<GroupedProductId> groupedProductIds;
+    private String group;
+
+    private List<String> productIds;
 
     private String groupName;
 
     public GroupedProductIds() {
     }
 
-    public GroupedProductIds(final List<GroupedProductId> groupedProductIds, final String groupName) {
-        this.groupedProductIds = groupedProductIds;
-        this.groupName = groupName;
+    public String getGroup() {
+        return group;
     }
 
-    public List<GroupedProductId> getGroupedProductIds() {
-        return groupedProductIds;
+    public void setGroup(final String group) {
+        this.group = group;
     }
 
-    public void setGroupedProductIds(final List<GroupedProductId> groupedProductId) {
-        this.groupedProductIds = groupedProductIds;
+    public List<String> getProductIds() {
+        return productIds;
+    }
+
+    public void setProductIds(final List<String> productIds) {
+        this.productIds = productIds;
     }
 
     public String getGroupName() {
@@ -42,7 +47,8 @@ public class GroupedProductIds {
     @Override
     public String toString() {
         return "GroupedProductIds{"
-                + "groupedProductIds=" + groupedProductIds
+                + "group=" + group
+                + "productIds" + productIds
                 + "groupName=" + groupName
                 + '}';
     }
@@ -52,7 +58,13 @@ public class GroupedProductIds {
             if (value instanceof GroupedProductIds) {
                 final GroupedProductIds o = (GroupedProductIds) value;
                 jgen.writeStartObject();
-                jgen.writeObjectField(o.getGroupName(), o.getGroupedProductIds());
+
+                jgen.writeObjectField(o.getGroupName(), o.getGroup());
+                jgen.writeArrayFieldStart("productIds");
+                for (String e : o.getProductIds()) {
+                    jgen.writeObject(e);
+                }
+                jgen.writeEndArray();
                 jgen.writeEndObject();
             }
         }

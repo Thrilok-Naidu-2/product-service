@@ -1,7 +1,7 @@
 package com.marksandspencer.product.repository;
 
 import com.marksandspencer.product.domain.Product;
-import com.marksandspencer.product.domain.wrappers.response.UnnamedGroupedProductId;
+import com.marksandspencer.product.domain.wrappers.response.GroupedProductIds;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.mongodb.core.MongoTemplate;
 import org.springframework.data.mongodb.core.aggregation.Aggregation;
@@ -32,7 +32,7 @@ public class ProductRepositoryImpl implements ProductRepositoryCustom {
     }
 
     @Override
-    public List<UnnamedGroupedProductId> findGroupedProductIdsForAttributeIn(final String group, final String attribute, final List<String> values) {
+    public List<GroupedProductIds> findGroupedProductIdsForAttributeIn(final String group, final String attribute, final List<String> values) {
         final MatchOperation matchOperation = getMatchOperation(attribute, values);
         final GroupOperation groupOperation = getGroupOperation(group);
         final ProjectionOperation projectionOperation = getProjectOperation();
@@ -41,7 +41,7 @@ public class ProductRepositoryImpl implements ProductRepositoryCustom {
                 matchOperation,
                 groupOperation,
                 projectionOperation
-        ), Product.class, UnnamedGroupedProductId.class).getMappedResults();
+        ), Product.class, GroupedProductIds.class).getMappedResults();
     }
 
     private MatchOperation getMatchOperation(final String attribute, final List<String> values) {

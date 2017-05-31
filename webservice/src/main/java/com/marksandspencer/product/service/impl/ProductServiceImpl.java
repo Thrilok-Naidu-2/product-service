@@ -2,8 +2,8 @@ package com.marksandspencer.product.service.impl;
 
 import com.marksandspencer.product.domain.Product;
 import com.marksandspencer.product.domain.ProductListing;
-import com.marksandspencer.product.domain.wrappers.response.GroupedProductId;
 import com.marksandspencer.product.domain.wrappers.response.GroupedProductIds;
+import com.marksandspencer.product.domain.wrappers.response.GroupedProductIdsList;
 import com.marksandspencer.product.exception.NoProductFoundException;
 import com.marksandspencer.product.exception.ProductAlreadyExistsException;
 import com.marksandspencer.product.repository.ProductRepository;
@@ -14,7 +14,6 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
-import java.util.stream.Collectors;
 
 @Service
 public class ProductServiceImpl implements ProductService {
@@ -111,9 +110,10 @@ public class ProductServiceImpl implements ProductService {
 	}
 
 	@Override
-	public GroupedProductIds getGroupedProductIdsForAttributeIn(final String group, final String attribute, final List<String> values) {
-		final List<GroupedProductId> groupedProductIds = productRepository.findGroupedProductIdsForAttributeIn(group, attribute, values).stream().map(groupedProductId -> new GroupedProductId(groupedProductId, group)).collect(Collectors.toList());
-		return new GroupedProductIds(groupedProductIds, group);
+	public GroupedProductIdsList getGroupedProductIdsForAttributeIn(final String group, final String attribute, final List<String> values) {
+		final List<GroupedProductIds> groupedProductIdsList = productRepository.findGroupedProductIdsForAttributeIn(group, attribute, values);
+		groupedProductIdsList.forEach(groupedProductIds -> groupedProductIds.setGroupName(group));
+		return new GroupedProductIdsList(groupedProductIdsList, group);
 	}
 
 	@Override

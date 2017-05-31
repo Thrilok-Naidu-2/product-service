@@ -14,7 +14,7 @@ import com.marksandspencer.product.domain.wrappers.request.ItemIds;
 import com.marksandspencer.product.domain.wrappers.request.ProductIds;
 import com.marksandspencer.product.domain.wrappers.request.SearchableValues;
 import com.marksandspencer.product.domain.wrappers.request.StrokeIds;
-import com.marksandspencer.product.domain.wrappers.response.GroupedProductIds;
+import com.marksandspencer.product.domain.wrappers.response.GroupedProductIdsList;
 import com.marksandspencer.product.domain.wrappers.response.ProductList;
 import com.marksandspencer.product.domain.wrappers.response.ProductsList;
 import com.marksandspencer.product.exception.NoProductFoundException;
@@ -132,10 +132,10 @@ public class ProductController {
 	}
 
 	@RequestMapping(value = "/v1/listing/items", method = RequestMethod.POST, produces = "application/json")
-	public ResponseEntity<GroupedProductIds> getGroupedProductIdsForStrokeNumbers(
+	public ResponseEntity<GroupedProductIdsList> getGroupedProductIdsForStrokeNumbers(
 			@RequestParam(value = "grouping", required = true) final String grouping, @Valid @RequestBody final StrokeIds strokeIds) {
-		final GroupedProductIds groupedProductIds = productService.getGroupedProductIdsForAttributeIn(grouping, "strokeNumber", strokeIds.getStrokeId());
-		return new ResponseEntity(groupedProductIds, HttpStatus.OK);
+		final GroupedProductIdsList groupedProductIdsList = productService.getGroupedProductIdsForAttributeIn(grouping, "strokeNumber", strokeIds.getStrokeId());
+		return new ResponseEntity(groupedProductIdsList, HttpStatus.OK);
 	}
 
 	@RequestMapping(value = "/v1/details", method = RequestMethod.POST , consumes = {"application/json", "application/xml"})
