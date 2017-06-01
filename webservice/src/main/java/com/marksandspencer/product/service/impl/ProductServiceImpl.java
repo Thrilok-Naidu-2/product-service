@@ -2,13 +2,16 @@ package com.marksandspencer.product.service.impl;
 
 import com.marksandspencer.product.domain.Product;
 import com.marksandspencer.product.domain.ProductListing;
+import com.marksandspencer.product.domain.wrappers.request.Grouping;
 import com.marksandspencer.product.domain.wrappers.response.GroupedProductIds;
 import com.marksandspencer.product.domain.wrappers.response.GroupedProductIdsList;
 import com.marksandspencer.product.exception.NoProductFoundException;
 import com.marksandspencer.product.exception.ProductAlreadyExistsException;
+import com.marksandspencer.product.exception.ValidationException;
 import com.marksandspencer.product.repository.ProductRepository;
 import com.marksandspencer.product.service.ProductService;
 import org.apache.commons.lang.StringUtils;
+import org.apache.commons.lang3.EnumUtils;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
@@ -111,6 +114,9 @@ public class ProductServiceImpl implements ProductService {
 
 	@Override
 	public GroupedProductIdsList getGroupedProductIdsForAttributeIn(final String group, final String attribute, final List<String> values) {
+		if (!EnumUtils.isValidEnum(Grouping.class, group)) {
+			throw new ValidationException(group + " is not a supported grouping.");
+		}
 		final List<GroupedProductIds> groupedProductIdsList = productRepository.findGroupedProductIdsForAttributeIn(group, attribute, values);
 		groupedProductIdsList.forEach(groupedProductIds -> groupedProductIds.setGroupName(group));
 		return new GroupedProductIdsList(groupedProductIdsList, group);
