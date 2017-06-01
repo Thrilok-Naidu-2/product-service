@@ -37,7 +37,7 @@ public class I0016Parser {
                     product.setLastChange(article.getLastChange());
                     product.setStatus(ProductConstants.statusCodeMap.get(article.getCreationStatus()));
                     product.setStrokeNumber(article.getStrokeNumber());
-                    product.setColourCode(article.getColourCode());
+                    product.setColourCode(getColourCode(article));
                     // If the article AnR field contains any value then set outlets to Y, otherwise it will be N
                     product.setOutletProduct(article.getAllocationReplenishmentMethodOutlets() != null && !article.getAllocationReplenishmentMethodOutlets().isEmpty() ? "Y" : "N");
 
@@ -58,6 +58,13 @@ public class I0016Parser {
             }
         }
         return productList;
+    }
+
+    private String getColourCode( final I0016Message.Article article) {
+        if ( article.getColourCode() != null) {
+            return article.getColourCode().trim();
+        }
+        return null;
     }
 
 }
