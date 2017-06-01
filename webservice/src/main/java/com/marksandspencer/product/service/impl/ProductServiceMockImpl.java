@@ -50,7 +50,7 @@ public class ProductServiceMockImpl implements ProductService {
 	}
 
 	@Override
-	public List<GroupedProductIdsWrapper> getGroupedProductIdsByColourCodeForAttributeIn(final String group, final String attribute, final List<String> values) {
+	public List<GroupedProductIdsWrapper> getGroupedProductIdsByGroupedAttributeForAttributeIn(final String group, final String attribute, final List<String> values, final String groupedAttribute) {
 		return null;
 	}
 

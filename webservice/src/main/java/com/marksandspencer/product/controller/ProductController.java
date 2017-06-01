@@ -136,7 +136,7 @@ public class ProductController {
 	@RequestMapping(value = "/v1/listing/items/colours", method = RequestMethod.POST, produces = "application/json")
 	public ResponseEntity<List<GroupedProductIdsWrapper>> getGroupedProductIdsWithColoursForStrokeNumbers(
 			@Valid @RequestBody final StrokeIds strokeIds) {
-		final List<GroupedProductIdsWrapper> groupedProductIdsList = productService.getGroupedProductIdsByColourCodeForAttributeIn("strokeNumber", "strokeNumber", strokeIds.getStrokeId());
+		final List<GroupedProductIdsWrapper> groupedProductIdsList = productService.getGroupedProductIdsByGroupedAttributeForAttributeIn("strokeNumber", "strokeNumber", strokeIds.getStrokeId(), "colourCode");
 		return new ResponseEntity(groupedProductIdsList, HttpStatus.OK);
 	}
 

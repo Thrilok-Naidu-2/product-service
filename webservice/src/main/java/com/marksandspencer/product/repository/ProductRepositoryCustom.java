@@ -8,5 +8,5 @@ import java.util.List;
 public interface ProductRepositoryCustom {
     List<GroupedProductIds> findGroupedProductIdsForAttributeIn(String grouping, String attribute, List<String> values);
 
-    List<GroupedProductIdsWrapper> findGroupedProductIdsByColourCodeForAttributeIn(String grouping, String attribute, List<String> values);
+    List<GroupedProductIdsWrapper> findGroupedProductIdsByGroupedAttributeForAttributeIn(String grouping, String attribute, List<String> values, String groupedAttribute);
 }

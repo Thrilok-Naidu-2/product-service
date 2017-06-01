@@ -25,7 +25,7 @@ public interface ProductService {
 
 	GroupedProductIdsList getGroupedProductIdsForAttributeIn(final String group, final String attribute, final List<String> values);
 
-	List<GroupedProductIdsWrapper> getGroupedProductIdsByColourCodeForAttributeIn(final String group, final String attribute, final List<String> values);
+	List<GroupedProductIdsWrapper> getGroupedProductIdsByGroupedAttributeForAttributeIn(final String group, final String attribute, final List<String> values, final String groupedAttribute);
 
 	Product addProduct(final Product product);
 

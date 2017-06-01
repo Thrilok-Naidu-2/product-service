@@ -55,33 +55,37 @@ public class ProductRepositoryImpl implements ProductRepositoryCustom {
     }
 
     @Override
-    public List<GroupedProductIdsWrapper> findGroupedProductIdsByColourCodeForAttributeIn(final String group, final String attribute, final List<String> values) {
+    public List<GroupedProductIdsWrapper> findGroupedProductIdsByGroupedAttributeForAttributeIn(final String group, final String attribute, final List<String> values, final String groupedAttribute) {
         List<DBObject> aggregation = Arrays.asList(
                 dbObj("$match", dbObj(
                         attribute, dbObj("$in", values)
                 )),
                 dbObj("$group", dbObj(
-                        "_id", dbObj("strokeNumber", "$strokeNumber", "colourCode", "$colourCode"),
+                        "_id", dbObj(group, "$" + group, groupedAttribute, "$" + groupedAttribute),
                         "productIds", dbObj("$addToSet", "$_id")
                 )),
                 dbObj("$group", dbObj(
-                        "_id", "$_id.strokeNumber",
-                        "group", dbObj("$first", "$_id.strokeNumber"),
-                        "groupedProductIds", dbObj("$addToSet", dbObj("group", "$_id.colourCode", "productIds", "$productIds"))
+                        "_id", "$_id." + group,
+                        "group", dbObj("$first", "$_id." + group),
+                        "groupedProductIds", dbObj("$addToSet", dbObj("group", "$_id." + groupedAttribute, "productIds", "$productIds"))
                 ))
         );
 
-        DBCollection collection = mongoTemplate.getCollection("Product");
-        AggregationOutput output = collection.aggregate (aggregation);
+        AggregationOutput queryOutput = runAggregation(aggregation);
 
-        List<GroupedProductIdsWrapper> ret = StreamSupport.stream(output.results().spliterator(), false).map(result -> mongoTemplate.getConverter().read(GroupedProductIdsWrapper.class, result)).collect(Collectors.toList());
+        List<GroupedProductIdsWrapper> ret = StreamSupport.stream(queryOutput.results().spliterator(), false).map(result -> mongoTemplate.getConverter().read(GroupedProductIdsWrapper.class, result)).collect(Collectors.toList());
 
         for (GroupedProductIdsWrapper groupedProductId : ret) {
-            groupedProductId.setGroupName("strokeNumber");
-            groupedProductId.getGroupedProductIds().forEach(groupedProd -> groupedProd.setGroupName("colourCode"));
+            groupedProductId.setGroupName(group);
+            groupedProductId.getGroupedProductIds().forEach(groupedProd -> groupedProd.setGroupName(groupedAttribute));
         }
 
         return ret;
+    }
+
+    private AggregationOutput runAggregation(List<DBObject> aggregation) {
+        DBCollection collection = mongoTemplate.getCollection("Product");
+        return collection.aggregate(aggregation);
     }
 
     private MatchOperation getMatchOperation(final String attribute, final List<String> values) {

@@ -60,7 +60,7 @@ public class GroupedProductIdsWrapper {
                 jgen.writeStartObject();
 
                 jgen.writeObjectField(o.getGroupName(), o.getGroup());
-                jgen.writeArrayFieldStart("colour");
+                jgen.writeArrayFieldStart("colourCodes");
                 for (GroupedProductIds e : o.getGroupedProductIds()) {
                     jgen.writeObject(e);
                 }

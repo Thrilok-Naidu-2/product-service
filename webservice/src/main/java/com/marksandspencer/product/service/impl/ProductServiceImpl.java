@@ -124,11 +124,11 @@ public class ProductServiceImpl implements ProductService {
 	}
 
 	@Override
-	public List<GroupedProductIdsWrapper> getGroupedProductIdsByColourCodeForAttributeIn(final String group, final String attribute, final List<String> values) {
+	public List<GroupedProductIdsWrapper> getGroupedProductIdsByGroupedAttributeForAttributeIn(final String group, final String attribute, final List<String> values, final String groupedAttribute) {
 		if (!EnumUtils.isValidEnum(Grouping.class, group)) {
 			throw new ValidationException(group + " is not a supported grouping.");
 		}
-		final List<GroupedProductIdsWrapper> groupedProductIdsListWrappers = productRepository.findGroupedProductIdsByColourCodeForAttributeIn(group, attribute, values);
+		final List<GroupedProductIdsWrapper> groupedProductIdsListWrappers = productRepository.findGroupedProductIdsByGroupedAttributeForAttributeIn(group, attribute, values, groupedAttribute);
 		return groupedProductIdsListWrappers;
 	}
 
