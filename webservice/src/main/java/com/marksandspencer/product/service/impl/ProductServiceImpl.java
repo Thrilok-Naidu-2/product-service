@@ -5,6 +5,7 @@ import com.marksandspencer.product.domain.ProductListing;
 import com.marksandspencer.product.domain.wrappers.request.Grouping;
 import com.marksandspencer.product.domain.wrappers.response.GroupedProductIds;
 import com.marksandspencer.product.domain.wrappers.response.GroupedProductIdsList;
+import com.marksandspencer.product.domain.wrappers.response.GroupedProductIdsWrapper;
 import com.marksandspencer.product.exception.NoProductFoundException;
 import com.marksandspencer.product.exception.ProductAlreadyExistsException;
 import com.marksandspencer.product.exception.ValidationException;
@@ -120,6 +121,15 @@ public class ProductServiceImpl implements ProductService {
 		final List<GroupedProductIds> groupedProductIdsList = productRepository.findGroupedProductIdsForAttributeIn(group, attribute, values);
 		groupedProductIdsList.forEach(groupedProductIds -> groupedProductIds.setGroupName(group));
 		return new GroupedProductIdsList(groupedProductIdsList, group);
+	}
+
+	@Override
+	public List<GroupedProductIdsWrapper> getGroupedProductIdsByColourCodeForAttributeIn(final String group, final String attribute, final List<String> values) {
+		if (!EnumUtils.isValidEnum(Grouping.class, group)) {
+			throw new ValidationException(group + " is not a supported grouping.");
+		}
+		final List<GroupedProductIdsWrapper> groupedProductIdsListWrappers = productRepository.findGroupedProductIdsByColourCodeForAttributeIn(group, attribute, values);
+		return groupedProductIdsListWrappers;
 	}
 
 	@Override

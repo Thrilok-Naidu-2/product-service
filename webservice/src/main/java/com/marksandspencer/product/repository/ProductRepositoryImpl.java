@@ -2,6 +2,12 @@ package com.marksandspencer.product.repository;
 
 import com.marksandspencer.product.domain.Product;
 import com.marksandspencer.product.domain.wrappers.response.GroupedProductIds;
+import com.marksandspencer.product.domain.wrappers.response.GroupedProductIdsWrapper;
+import com.mongodb.AggregationOutput;
+import com.mongodb.BasicDBList;
+import com.mongodb.BasicDBObject;
+import com.mongodb.DBCollection;
+import com.mongodb.DBObject;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.mongodb.core.MongoTemplate;
 import org.springframework.data.mongodb.core.aggregation.Aggregation;
@@ -10,7 +16,10 @@ import org.springframework.data.mongodb.core.aggregation.MatchOperation;
 import org.springframework.data.mongodb.core.aggregation.ProjectionOperation;
 import org.springframework.data.mongodb.core.query.Criteria;
 
+import java.util.Arrays;
 import java.util.List;
+import java.util.stream.Collectors;
+import java.util.stream.StreamSupport;
 
 import static org.springframework.data.mongodb.core.aggregation.Aggregation.group;
 import static org.springframework.data.mongodb.core.aggregation.Aggregation.match;
@@ -34,14 +43,45 @@ public class ProductRepositoryImpl implements ProductRepositoryCustom {
     @Override
     public List<GroupedProductIds> findGroupedProductIdsForAttributeIn(final String group, final String attribute, final List<String> values) {
         final MatchOperation matchOperation = getMatchOperation(attribute, values);
-        final GroupOperation groupOperation = getGroupOperation(group);
+        final GroupOperation groupOperation = getGroupOperation(group, ID_ATTRIBUTE, ID_LABEL);
         final ProjectionOperation projectionOperation = getProjectOperation();
 
         return mongoTemplate.aggregate(Aggregation.newAggregation(
                 matchOperation,
                 groupOperation,
+                groupOperation,
                 projectionOperation
         ), Product.class, GroupedProductIds.class).getMappedResults();
+    }
+
+    @Override
+    public List<GroupedProductIdsWrapper> findGroupedProductIdsByColourCodeForAttributeIn(final String group, final String attribute, final List<String> values) {
+        List<DBObject> aggregation = Arrays.asList(
+                dbObj("$match", dbObj(
+                        attribute, dbObj("$in", values)
+                )),
+                dbObj("$group", dbObj(
+                        "_id", dbObj("strokeNumber", "$strokeNumber", "colourCode", "$colourCode"),
+                        "productIds", dbObj("$addToSet", "$_id")
+                )),
+                dbObj("$group", dbObj(
+                        "_id", "$_id.strokeNumber",
+                        "group", dbObj("$first", "$_id.strokeNumber"),
+                        "groupedProductIds", dbObj("$addToSet", dbObj("group", "$_id.colourCode", "productIds", "$productIds"))
+                ))
+        );
+
+        DBCollection collection = mongoTemplate.getCollection("Product");
+        AggregationOutput output = collection.aggregate (aggregation);
+
+        List<GroupedProductIdsWrapper> ret = StreamSupport.stream(output.results().spliterator(), false).map(result -> mongoTemplate.getConverter().read(GroupedProductIdsWrapper.class, result)).collect(Collectors.toList());
+
+        for (GroupedProductIdsWrapper groupedProductId : ret) {
+            groupedProductId.setGroupName("strokeNumber");
+            groupedProductId.getGroupedProductIds().forEach(groupedProd -> groupedProd.setGroupName("colourCode"));
+        }
+
+        return ret;
     }
 
     private MatchOperation getMatchOperation(final String attribute, final List<String> values) {
@@ -49,13 +89,35 @@ public class ProductRepositoryImpl implements ProductRepositoryCustom {
         return match(criteria);
     }
 
-    private GroupOperation getGroupOperation(final String group) {
+    private GroupOperation getGroupOperation(final String group, final String listId, final String listLabel) {
         return group(group)
                 .first(group).as(GROUP_ATTRIBUTE)
-                .addToSet(ID_ATTRIBUTE).as(ID_LABEL);
+                .addToSet(listId).as(listLabel);
     }
 
     private ProjectionOperation getProjectOperation() {
         return project(GROUP_ATTRIBUTE, ID_LABEL);
+    }
+
+    protected DBObject dbObj (String key, Object value) {
+        return new BasicDBObject(key, value);
+    }
+
+    protected DBObject dbObj (Object ... objs) {
+        DBObject dbObj = new BasicDBObject();
+        if (objs.length % 2 == 0) {
+            for (int i = 0; i < objs.length; i+=2) {
+                dbObj.put((String)objs[i], objs[i+1]);
+            }
+        }
+        return dbObj;
+    }
+
+    protected DBObject dbList (Object ... objs) {
+        BasicDBList dbList = new BasicDBList();
+        for (Object obj : objs) {
+            dbList.add(obj);
+        }
+        return (DBObject)dbList;
     }
 }
