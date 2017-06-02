@@ -40,7 +40,7 @@ public class ProductRepositoryImpl implements ProductRepositoryCustom {
 
     public List<GroupedProductIds> findProductIdsInGroup(final String group, final List<AggregationOperation> aggregationOperations) {
         aggregationOperations.add(getGroupingOperation(group));
-        return getAggregationResults(aggregationOperations);
+        return getGroupedAggregationResults(aggregationOperations, group, null);
     }
 
     @Override
@@ -54,8 +54,7 @@ public class ProductRepositoryImpl implements ProductRepositoryCustom {
         final List<GroupOperation> groupingOperations = getNestedGroupingOperations(topGroup, nestedGroup);
         aggregationOperations.addAll(groupingOperations);
 
-        return mongoTemplate.aggregate(Aggregation.newAggregation(aggregationOperations),
-                Product.class, GroupedProductIds.class).getMappedResults();
+        return getGroupedAggregationResults(aggregationOperations, topGroup, nestedGroup);
     }
 
     @Override
@@ -90,6 +89,18 @@ public class ProductRepositoryImpl implements ProductRepositoryCustom {
         operations.add(getNestedGroupingOperation(topGroup, nestedGroup));
 
         return operations;
+    }
+
+    private List<GroupedProductIds> getGroupedAggregationResults(final List<AggregationOperation> aggregationOperations, final String topGroup, final String nestedGroup) {
+        final List<GroupedProductIds> groupedProductIdsList = getAggregationResults(aggregationOperations);
+        for (GroupedProductIds groupedProductIds : groupedProductIdsList) {
+            groupedProductIds.setGroupName(topGroup);
+            final List<GroupedProductIds> nestedGroupedProductIdsList = groupedProductIds.getNestedGroups();
+            if (nestedGroupedProductIdsList != null && nestedGroup != null) {
+                nestedGroupedProductIdsList.forEach(nestedGroupedProductIds -> nestedGroupedProductIds.setGroupName(nestedGroup));
+            }
+        }
+        return groupedProductIdsList;
     }
 
     private List<GroupedProductIds> getAggregationResults(final List<AggregationOperation> aggregationOperations) {

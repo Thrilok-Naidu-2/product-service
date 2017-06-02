@@ -116,7 +116,6 @@ public class ProductServiceImpl implements ProductService {
 	public GroupedProductIdsList getProductIdsWithAttributeInGroups(final String group, final String filterAttribute, final List<String> filterValues) {
 		checkValidEnum(Grouping.class, group);
 		final List<GroupedProductIds> groupedProductIdsList = productRepository.findProductIdsWithAttributeInGroups(group, filterAttribute, filterValues);
-		groupedProductIdsList.forEach(groupedProductIds -> groupedProductIds.setGroupName(group));
 		return new GroupedProductIdsList(groupedProductIdsList, group);
 	}
 
@@ -124,10 +123,6 @@ public class ProductServiceImpl implements ProductService {
 	public GroupedProductIdsList getProductIdsWithAttributeInNestedGroups(final String topGroup, final String nestedGroup, final String searchAttribute, final List<String> searchValues) {
 		checkValidEnum(Grouping.class, topGroup);
 		final List<GroupedProductIds> groupedProductIdsList = productRepository.findProductIdsWithAttributeInNestedGroups(topGroup, nestedGroup, searchAttribute, searchValues);
-		for (GroupedProductIds groupedProductId : groupedProductIdsList) {
-            groupedProductId.setGroupName(topGroup);
-            groupedProductId.getNestedGroups().forEach(nestedGroupedProduct -> nestedGroupedProduct.setGroupName(nestedGroup));
-        }
 		return new GroupedProductIdsList(groupedProductIdsList, nestedGroup);
 	}
 
