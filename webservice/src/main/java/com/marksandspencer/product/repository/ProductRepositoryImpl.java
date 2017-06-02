@@ -21,15 +21,13 @@ import static org.springframework.data.mongodb.core.query.Criteria.where;
 public class ProductRepositoryImpl implements ProductRepositoryCustom {
     private final MongoTemplate mongoTemplate;
 
+    private static final String DOLLAR = "$";
+
+    private static final String PARENT_QUERY_ATTRIBUTE_PREFIX = "_id.";
+
     private static final String GROUP_ATTRIBUTE = "group";
 
-    private static final String GROUPS_ATTRIBUTE = "groups";
-
-    private static final String GROUPED_VALUES_ATTRIBUTE = "groupValues";
-
-    private static final String NESTED_VALUES_PARENT = "_id.";
-
-    private static final String DOLLAR = "$";
+    private static final String NESTED_GROUPS_ATTRIBUTE = "nestedGroups";
 
     private static final String PRODUCT_ID_ATTRIBUTE = "productId";
 
@@ -75,15 +73,15 @@ public class ProductRepositoryImpl implements ProductRepositoryCustom {
     private GroupOperation getGroupingOperation(final String... groups) {
         return group(groups)
                 .first(groups[0]).as(GROUP_ATTRIBUTE)
-                .addToSet(PRODUCT_ID_ATTRIBUTE).as(GROUPED_VALUES_ATTRIBUTE);
+                .addToSet(PRODUCT_ID_ATTRIBUTE).as(PRODUCT_IDS_LABEL);
     }
 
     private GroupOperation getNestedGroupingOperation(final String topGroup, final String nestedGroup) {
-        return group(NESTED_VALUES_PARENT + topGroup)
-                .first(NESTED_VALUES_PARENT + topGroup).as(GROUP_ATTRIBUTE)
-                .addToSet(new BasicDBObject(GROUP_ATTRIBUTE, DOLLAR + NESTED_VALUES_PARENT + nestedGroup)
-                        .append(GROUPED_VALUES_ATTRIBUTE, DOLLAR + GROUPED_VALUES_ATTRIBUTE))
-                        .as(GROUPS_ATTRIBUTE);
+        return group(PARENT_QUERY_ATTRIBUTE_PREFIX + topGroup)
+                .first(PARENT_QUERY_ATTRIBUTE_PREFIX + topGroup).as(GROUP_ATTRIBUTE)
+                .addToSet(new BasicDBObject(GROUP_ATTRIBUTE, DOLLAR + PARENT_QUERY_ATTRIBUTE_PREFIX + nestedGroup)
+                        .append(PRODUCT_IDS_LABEL, DOLLAR + PRODUCT_IDS_LABEL))
+                        .as(NESTED_GROUPS_ATTRIBUTE);
     }
 
     private List<GroupOperation> getNestedGroupingOperations(final String topGroup, final String nestedGroup) {

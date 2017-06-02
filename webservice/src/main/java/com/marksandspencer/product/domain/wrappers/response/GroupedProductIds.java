@@ -13,9 +13,9 @@ public class GroupedProductIds {
 
     private String group;
 
-    private List<GroupedProductIds> groups;
+    private List<GroupedProductIds> nestedGroups;
 
-    private List<String> groupValues;
+    private List<String> productIds;
 
     private String groupName;
 
@@ -30,20 +30,20 @@ public class GroupedProductIds {
         this.group = group;
     }
 
-    public List<GroupedProductIds> getGroups() {
-        return groups;
+    public List<GroupedProductIds> getNestedGroups() {
+        return nestedGroups;
     }
 
-    public void setGroups(final List<GroupedProductIds> groups) {
-        this.groups = groups;
+    public void setNestedGroups(final List<GroupedProductIds> nestedGroups) {
+        this.nestedGroups = nestedGroups;
     }
 
-    public List<String> getGroupValues() {
-        return groupValues;
+    public List<String> getProductIds() {
+        return productIds;
     }
 
-    public void setGroupValues(final List<String> groupValues) {
-        this.groupValues = groupValues;
+    public void setProductIds(final List<String> productIds) {
+        this.productIds = productIds;
     }
 
     public String getGroupName() {
@@ -58,8 +58,8 @@ public class GroupedProductIds {
     public String toString() {
         return "GroupedProductIds{"
                 + "group=" + group
-                + "groups=" + groups
-                + "groupValues=" + groupValues
+                + "nestedGroups=" + nestedGroups
+                + "productIds=" + productIds
                 + "groupName=" + groupName
                 + '}';
     }
@@ -71,14 +71,14 @@ public class GroupedProductIds {
                 jgen.writeStartObject();
 
                 jgen.writeObjectField(o.getGroupName(), o.getGroup());
-                final String arrayFieldName = o.getGroups() == null ? "groupValues" : "colourCodes";
+                final String arrayFieldName = o.getNestedGroups() == null ? "productIds" : "colourCodes";
                 jgen.writeArrayFieldStart(arrayFieldName);
-                if (o.getGroups() == null) {
-                    for (String e : o.getGroupValues()) {
+                if (o.getNestedGroups() == null) {
+                    for (String e : o.getProductIds()) {
                         jgen.writeObject(e);
                     }
                 } else {
-                    for (GroupedProductIds e : o.getGroups()) {
+                    for (GroupedProductIds e : o.getNestedGroups()) {
                         jgen.writeObject(e);
                     }
                 }

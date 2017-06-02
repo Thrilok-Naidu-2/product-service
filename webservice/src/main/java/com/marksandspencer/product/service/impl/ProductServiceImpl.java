@@ -114,9 +114,7 @@ public class ProductServiceImpl implements ProductService {
 
 	@Override
 	public GroupedProductIdsList getProductIdsWithAttributeInGroups(final String group, final String filterAttribute, final List<String> filterValues) {
-		if (!EnumUtils.isValidEnum(Grouping.class, group)) {
-			throw new ValidationException(group + " is not a supported grouping.");
-		}
+		checkValidEnum(Grouping.class, group);
 		final List<GroupedProductIds> groupedProductIdsList = productRepository.findProductIdsWithAttributeInGroups(group, filterAttribute, filterValues);
 		groupedProductIdsList.forEach(groupedProductIds -> groupedProductIds.setGroupName(group));
 		return new GroupedProductIdsList(groupedProductIdsList, group);
@@ -124,13 +122,11 @@ public class ProductServiceImpl implements ProductService {
 
 	@Override
 	public GroupedProductIdsList getProductIdsWithAttributeInNestedGroups(final String topGroup, final String nestedGroup, final String searchAttribute, final List<String> searchValues) {
-		if (!EnumUtils.isValidEnum(Grouping.class, topGroup)) {
-			throw new ValidationException(topGroup + " is not a supported grouping.");
-		}
+		checkValidEnum(Grouping.class, topGroup);
 		final List<GroupedProductIds> groupedProductIdsList = productRepository.findProductIdsWithAttributeInNestedGroups(topGroup, nestedGroup, searchAttribute, searchValues);
 		for (GroupedProductIds groupedProductId : groupedProductIdsList) {
             groupedProductId.setGroupName(topGroup);
-            groupedProductId.getGroups().forEach(groupedProd -> groupedProd.setGroupName(nestedGroup));
+            groupedProductId.getNestedGroups().forEach(nestedGroupedProduct -> nestedGroupedProduct.setGroupName(nestedGroup));
         }
 		return new GroupedProductIdsList(groupedProductIdsList, nestedGroup);
 	}
@@ -156,6 +152,12 @@ public class ProductServiceImpl implements ProductService {
 	 */
 	private Page<Product> findByParamsMatchRegex(final String productIdRegex, final String productDescriptionRegex, final String barcodeRegex, final String strokeRegex, final String colourCodeRegex, final Pageable pageable) {
 		return productRepository.findByParamsMatchRegex(nullAsEmptyStr(productIdRegex), nullAsEmptyStr(productDescriptionRegex), nullAsEmptyStr(barcodeRegex), nullAsEmptyStr(strokeRegex), nullAsEmptyStr(colourCodeRegex), pageable);
+	}
+
+	private static void checkValidEnum(final Class enumName, final String enumValue) {
+		if (!EnumUtils.isValidEnum(enumName, enumValue)) {
+			throw new ValidationException(enumValue + " is not supported.");
+		}
 	}
 
     private static String nullAsEmptyStr(final String parameter) {
