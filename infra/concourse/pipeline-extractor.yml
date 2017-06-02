@@ -64,6 +64,8 @@ resources:
       repo: {{GIT_PROJECT}}
       uri: {{GIT_REPO}}
       base: {{GIT_BRANCH}}
+      paths:
+        - extractor/**
 
   - name: merge-pull-requests
     type: pull-request-test
@@ -407,16 +409,15 @@ jobs:
           params:
             GRADLE_USER_HOME: ../git-repo-prepared/.gradle
           run:
-            dir: git-repo-prepared/webservice
+            dir: git-repo-prepared/extractor
             path: sh
-#              exitStatus=`echo $?`
             args:
             - -c
             - |
               ./gradlew integrationTest -Dspring.profiles.active=prod
-              exitStatus=0
+              exitStatus=`echo $?`
               cd ../..
-              cp -a git-repo-prepared/webservice/build/. git-repo-prepared-reports/build/
+              cp -a git-repo-prepared/extractor/build/. git-repo-prepared-reports/build/
               exit $exitStatus
           outputs:
             - name: git-repo-prepared-reports
@@ -456,7 +457,7 @@ jobs:
                   TEST_NAME_IN: integrationTest
                   TEST_NAME_OUT: it
                   SERVICE_NAME: >-
-                    {{RELEASE_NAME}}-webservice
+                    {{RELEASE_NAME}}-extractor
                 run:
                   dir: git-repo-prepared-reports
                   path: bash

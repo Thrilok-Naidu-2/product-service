@@ -401,12 +401,11 @@ jobs:
           run:
             dir: git-repo-prepared/webservice
             path: sh
-#              exitStatus=`echo $?`
             args:
             - -c
             - |
               ./gradlew integrationTest -Dspring.profiles.active=prod
-              exitStatus=0
+              exitStatus=`echo $?`
               cd ../..
               cp -a git-repo-prepared/webservice/build/. git-repo-prepared-reports/build/
               exit $exitStatus
