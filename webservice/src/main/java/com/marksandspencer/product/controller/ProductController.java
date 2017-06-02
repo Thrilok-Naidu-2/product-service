@@ -140,8 +140,8 @@ public class ProductController {
 
 	@RequestMapping(value = "/v1/listing/items", method = RequestMethod.POST, produces = "application/json")
 	public ResponseEntity<GroupedProductIdsList> getProductIdsWithStrokeGroupedByAttribute(
-			@RequestParam(value = "grouping", required = true) final String group, @Valid @RequestBody final StrokeIds strokeIds) {
-		final GroupedProductIdsList groupedProductIdsList = productService.getProductIdsWithAttributeInGroups(group, "strokeNumber", strokeIds.getStrokeId());
+			@RequestParam(value = "grouping", required = true) final String group, @Valid @RequestBody final ItemIds itemIds) {
+		final GroupedProductIdsList groupedProductIdsList = productService.getProductIdsWithAttributeInGroups(group, "itemId", itemIds.getItemId());
 		return new ResponseEntity(groupedProductIdsList, HttpStatus.OK);
 	}
 
