@@ -71,7 +71,7 @@ public class GroupedProductIds {
                 jgen.writeStartObject();
 
                 jgen.writeObjectField(o.getGroupName(), o.getGroup());
-                String arrayFieldName = o.getGroups() == null ? "groupValues" : "colourCodes";
+                final String arrayFieldName = o.getGroups() == null ? "groupValues" : "colourCodes";
                 jgen.writeArrayFieldStart(arrayFieldName);
                 if (o.getGroups() == null) {
                     for (String e : o.getGroupValues()) {
