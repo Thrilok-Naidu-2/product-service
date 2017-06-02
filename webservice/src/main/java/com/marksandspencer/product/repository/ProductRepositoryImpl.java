@@ -3,10 +3,7 @@ package com.marksandspencer.product.repository;
 import com.marksandspencer.product.domain.Product;
 import com.marksandspencer.product.domain.wrappers.response.GroupedProductIds;
 import com.marksandspencer.product.domain.wrappers.response.NestedGroupedProductIds;
-import com.mongodb.AggregationOutput;
 import com.mongodb.BasicDBObject;
-import com.mongodb.DBCollection;
-import com.mongodb.DBObject;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.mongodb.core.MongoTemplate;
 import org.springframework.data.mongodb.core.aggregation.Aggregation;
@@ -25,11 +22,15 @@ public class ProductRepositoryImpl implements ProductRepositoryCustom {
 
     private static final String GROUP_ATTRIBUTE = "group";
 
+    private static final String NESTED_VALUES_ATTRIBUTE = "groupedProductIds";
+
+    private static final String NESTED_VALUES_PARENT = "_id.";
+
+    private static final String DOLLAR = "$";
+
     private static final String PRODUCT_ID_ATTRIBUTE = "productId";
 
     private static final String PRODUCT_IDS_LABEL = "productIds";
-
-    private static final String COLLECTION_NAME = "Product";
 
     @Autowired
     public ProductRepositoryImpl(final MongoTemplate mongoTemplate) {
@@ -39,7 +40,9 @@ public class ProductRepositoryImpl implements ProductRepositoryCustom {
     @Override
     public List<GroupedProductIds> findGroupedProductIdsForAttributeIn(final String group, final String attribute, final List<String> values) {
         final MatchOperation matchAttributeInListOperation = getMatchAttributeInListOperation(attribute, values);
-        final GroupOperation groupOperation = getGroupOperation(group, PRODUCT_ID_ATTRIBUTE, PRODUCT_IDS_LABEL);
+        final GroupOperation groupOperation = group(group)
+                .first(group).as(GROUP_ATTRIBUTE)
+                .addToSet(PRODUCT_ID_ATTRIBUTE).as(PRODUCT_IDS_LABEL);
 
         return mongoTemplate.aggregate(Aggregation.newAggregation(
                 matchAttributeInListOperation,
@@ -54,11 +57,11 @@ public class ProductRepositoryImpl implements ProductRepositoryCustom {
         final GroupOperation groupOperation = group(group, groupedAttribute)
                 .addToSet(PRODUCT_ID_ATTRIBUTE).as(PRODUCT_IDS_LABEL);
 
-        final GroupOperation nestingGroupOperation = group("_id." + group)
-                .first("_id." + group).as(GROUP_ATTRIBUTE)
-                .addToSet(new BasicDBObject(GROUP_ATTRIBUTE, "$_id." + groupedAttribute)
-                        .append(PRODUCT_IDS_LABEL, "$" + PRODUCT_IDS_LABEL))
-                        .as("groupedProductIds");
+        final GroupOperation nestingGroupOperation = group(NESTED_VALUES_PARENT + group)
+                .first(NESTED_VALUES_PARENT + group).as(GROUP_ATTRIBUTE)
+                .addToSet(new BasicDBObject(GROUP_ATTRIBUTE, DOLLAR + NESTED_VALUES_PARENT + groupedAttribute)
+                        .append(PRODUCT_IDS_LABEL, DOLLAR + PRODUCT_IDS_LABEL))
+                        .as(NESTED_VALUES_ATTRIBUTE);
 
         return mongoTemplate.aggregate(Aggregation.newAggregation(
                 matchOperation,
@@ -67,19 +70,8 @@ public class ProductRepositoryImpl implements ProductRepositoryCustom {
         ), Product.class, NestedGroupedProductIds.class).getMappedResults();
     }
 
-    private AggregationOutput runAggregation(final List<DBObject> aggregation) {
-        final DBCollection collection = mongoTemplate.getCollection(COLLECTION_NAME);
-        return collection.aggregate(aggregation);
-    }
-
     private MatchOperation getMatchAttributeInListOperation(final String attribute, final List<String> values) {
         final Criteria criteria = where(attribute).in(values);
         return match(criteria);
-    }
-
-    private GroupOperation getGroupOperation(final String group, final String listId, final String listLabel) {
-        return group(group)
-                .first(group).as(GROUP_ATTRIBUTE)
-                .addToSet(listId).as(listLabel);
     }
 }
