@@ -44,12 +44,12 @@ public class ProductServiceMockImpl implements ProductService {
 	}
 
 	@Override
-	public GroupedProductIdsList getGroupedProductIdsForAttributeIn(final String group, final String attribute, final List<String> values) {
+	public GroupedProductIdsList getProductIdsWithAttributeInGroups(final String group, final String searchAttribute, final List<String> searchValues) {
 		return null;
 	}
 
 	@Override
-	public GroupedProductIdsList getGroupedProductIdsByGroupedAttributeForAttributeIn(final String group, final String attribute, final List<String> values, final String groupedAttribute) {
+	public GroupedProductIdsList getProductIdsWithAttributeInNestedGroups(final String topGroup, final String nestedGroup, final String searchAttribute, final List<String> searchValues) {
 		return null;
 	}
 

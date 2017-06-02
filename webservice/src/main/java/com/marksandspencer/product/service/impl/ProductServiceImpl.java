@@ -113,26 +113,26 @@ public class ProductServiceImpl implements ProductService {
 	}
 
 	@Override
-	public GroupedProductIdsList getGroupedProductIdsForAttributeIn(final String group, final String attribute, final List<String> values) {
+	public GroupedProductIdsList getProductIdsWithAttributeInGroups(final String group, final String filterAttribute, final List<String> filterValues) {
 		if (!EnumUtils.isValidEnum(Grouping.class, group)) {
 			throw new ValidationException(group + " is not a supported grouping.");
 		}
-		final List<GroupedProductIds> groupedProductIdsList = productRepository.findGroupedProductIdsForAttributeIn(group, attribute, values);
+		final List<GroupedProductIds> groupedProductIdsList = productRepository.findProductIdsWithAttributeInGroups(group, filterAttribute, filterValues);
 		groupedProductIdsList.forEach(groupedProductIds -> groupedProductIds.setGroupName(group));
 		return new GroupedProductIdsList(groupedProductIdsList, group);
 	}
 
 	@Override
-	public GroupedProductIdsList getGroupedProductIdsByGroupedAttributeForAttributeIn(final String group, final String attribute, final List<String> values, final String groupedAttribute) {
-		if (!EnumUtils.isValidEnum(Grouping.class, group)) {
-			throw new ValidationException(group + " is not a supported grouping.");
+	public GroupedProductIdsList getProductIdsWithAttributeInNestedGroups(final String topGroup, final String nestedGroup, final String searchAttribute, final List<String> searchValues) {
+		if (!EnumUtils.isValidEnum(Grouping.class, topGroup)) {
+			throw new ValidationException(topGroup + " is not a supported grouping.");
 		}
-		final List<GroupedProductIds> groupedProductIdsList = productRepository.findGroupedProductIdsByGroupedAttributeForAttributeIn(group, attribute, values, groupedAttribute);
+		final List<GroupedProductIds> groupedProductIdsList = productRepository.findProductIdsWithAttributeInNestedGroups(topGroup, nestedGroup, searchAttribute, searchValues);
 		for (GroupedProductIds groupedProductId : groupedProductIdsList) {
-            groupedProductId.setGroupName(group);
-            groupedProductId.getGroups().forEach(groupedProd -> groupedProd.setGroupName(groupedAttribute));
+            groupedProductId.setGroupName(topGroup);
+            groupedProductId.getGroups().forEach(groupedProd -> groupedProd.setGroupName(nestedGroup));
         }
-		return new GroupedProductIdsList(groupedProductIdsList, groupedAttribute);
+		return new GroupedProductIdsList(groupedProductIdsList, nestedGroup);
 	}
 
 	@Override

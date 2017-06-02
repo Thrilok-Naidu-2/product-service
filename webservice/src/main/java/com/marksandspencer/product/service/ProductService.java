@@ -22,9 +22,9 @@ public interface ProductService {
 
 	Page<ProductListing> getProductListingByAttributeWithOptionalFilter(final Pageable pageable, final String attribute, final List<String> values, final String filter, final String filterValue);
 
-	GroupedProductIdsList getGroupedProductIdsForAttributeIn(final String group, final String attribute, final List<String> values);
+	GroupedProductIdsList getProductIdsWithAttributeInGroups(final String group, final String searchAttribute, final List<String> searchValues);
 
-	GroupedProductIdsList getGroupedProductIdsByGroupedAttributeForAttributeIn(final String group, final String attribute, final List<String> values, final String groupedAttribute);
+	GroupedProductIdsList getProductIdsWithAttributeInNestedGroups(final String topGroup, final String nestedGroup, final String searchAttribute, final List<String> searchValues);
 
 	Product addProduct(final Product product);
 
