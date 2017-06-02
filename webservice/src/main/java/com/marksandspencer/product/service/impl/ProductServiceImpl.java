@@ -149,6 +149,10 @@ public class ProductServiceImpl implements ProductService {
 		return productRepository.findByParamsMatchRegex(nullAsEmptyStr(productIdRegex), nullAsEmptyStr(productDescriptionRegex), nullAsEmptyStr(barcodeRegex), nullAsEmptyStr(strokeRegex), nullAsEmptyStr(colourCodeRegex), pageable);
 	}
 
+	/**
+	 * Check that the provided enum value is a valid value of the enum with the provided name.
+	 * @throws ValidationException if the provided enum value is invalid.
+	 */
 	private static void checkValidEnum(final Class enumName, final String enumValue) {
 		if (!EnumUtils.isValidEnum(enumName, enumValue)) {
 			throw new ValidationException(enumValue + " is not supported.");

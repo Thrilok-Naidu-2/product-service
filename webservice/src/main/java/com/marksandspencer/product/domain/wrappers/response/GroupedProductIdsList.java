@@ -8,11 +8,23 @@ import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import java.io.IOException;
 import java.util.List;
 
+/**
+ * Wrapper for grouped product IDs.
+ */
 @JsonSerialize(using = GroupedProductIdsList.CustomSerializer.class)
 public class GroupedProductIdsList {
 
+    /**
+     * The grouped product IDs.
+     * The custom serializer for this class essentially plugs in a
+     * @JsonProperty(groupName) here.
+     */
     private List<GroupedProductIds> groupedProductIds;
 
+    /**
+     * The name of the top-level group the product IDs are sorted into.
+     * Used in serialization.
+     */
     private String groupName;
 
     public GroupedProductIdsList() {
