@@ -64,6 +64,8 @@ resources:
       repo: {{GIT_PROJECT}}
       uri: {{GIT_REPO}}
       base: {{GIT_BRANCH}}
+      paths:
+        - dataextract/**
 
   - name: merge-pull-requests
     type: pull-request-test
@@ -559,8 +561,8 @@ jobs:
             args:
               - git-repo-prepared/infra/helm/helm_deploy.sh
               - -i version/number
-              - -r product-service
-              - -c product-service
+              - -r product-service-dataextract
+              - -c product-service-dataextract
               - -v values_dev.yaml
               - -e dev
         timeout: 5m
@@ -645,7 +647,7 @@ jobs:
             path: ../gradlew
             args:
               - soaptest
-              - -Phost=registry-service.devk8s.mnsdigital.io
+              - -Phost=product-service.dev.platform.mnscorp.net
         on_failure:
           try:
             do:
@@ -757,8 +759,8 @@ jobs:
             args:
               - git-repo-prepared/infra/helm/helm_deploy.sh
               - -i version/number
-              - -r product-service
-              - -c product-service
+              - -r product-service-dataextract
+              - -c product-service-dataextract
               - -v values_dev.yaml
               - -e dev
         timeout: 5m
@@ -870,7 +872,7 @@ jobs:
             path: ../gradlew
             args:
               - soaptest
-              - -Phost=registry-service.testk8s.mnsdigital.io
+              - -Phost=product-service.dev.platform.mnscorp.net
         on_failure:
           try:
             do:
