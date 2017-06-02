@@ -1,7 +1,7 @@
 package com.marksandspencer.product.repository;
 
 import com.marksandspencer.product.domain.Product;
-import com.marksandspencer.product.domain.wrappers.response.GroupedProductIds;
+import com.marksandspencer.product.domain.GroupedProductIds;
 import com.mongodb.BasicDBObject;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.mongodb.core.MongoTemplate;

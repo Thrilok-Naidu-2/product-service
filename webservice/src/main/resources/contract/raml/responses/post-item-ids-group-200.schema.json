@@ -1,0 +1,15 @@
+{
+  "$schema": "http://json-schema.org/draft-04/schema#",
+  "type": "object",
+  "patternProperties": {
+    "[a-zA-Z]+": {
+      "type": "array",
+      "items": {
+        "$ref": "grouped-product-ids.schema.json"
+      }
+    }
+  },
+  "additionalProperties": false,
+  "minProperties": 1,
+  "maxProperties": 1
+}

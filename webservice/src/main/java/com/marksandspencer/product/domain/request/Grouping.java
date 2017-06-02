@@ -1,4 +1,4 @@
-package com.marksandspencer.product.domain.wrappers.request;
+package com.marksandspencer.product.domain.request;
 
 public enum Grouping {
     parentProductId, colourCode, strokeNumber

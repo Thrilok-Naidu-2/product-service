@@ -1,8 +1,10 @@
 package com.marksandspencer.product.factory;
 
+import com.marksandspencer.product.domain.GroupedProductIds;
 import com.marksandspencer.product.domain.Product;
-import com.marksandspencer.product.domain.ProductListing;
 import com.marksandspencer.product.domain.ProductForm;
+import com.marksandspencer.product.domain.ProductListing;
+import com.marksandspencer.product.domain.wrappers.response.GroupedProductIdsList;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.data.domain.PageImpl;
 
@@ -16,6 +18,8 @@ import java.util.UUID;
 public class ProductFactory {
 
 	static final String DEFAULT_PRODUCT_ID = "1234";
+
+	static final String DEFAULT_PRODUCT_ID_2 = "5678";
 
     private static final String TIMESTAMP_FORMAT = "yyyy-mm-dd hh:mm:ss";
 
@@ -67,6 +71,32 @@ public class ProductFactory {
 		list.add(ProductFactory.getProduct(DEFAULT_PRODUCT_ID));
 		list.add(ProductFactory.getProduct("5678"));
 		return new PageImpl<>(list);
+	}
+
+	public static List<String> getProductIdList(final String prefix) {
+		final List<String> productIds = new ArrayList<>();
+		productIds.add(prefix + "0");
+		productIds.add(prefix + "1");
+		return productIds;
+	}
+
+	public static GroupedProductIdsList getGroupedProductIdsList() {
+		final List<GroupedProductIds> groupedProductIdsList = new ArrayList<>();
+
+		final GroupedProductIds groupedProductIds1 = new GroupedProductIds();
+		groupedProductIds1.setGroupName("strokeNumber");
+		groupedProductIds1.setGroup("1111");
+		groupedProductIds1.setProductIds(getProductIdList(DEFAULT_PRODUCT_ID));
+
+		final GroupedProductIds groupedProductIds2 = new GroupedProductIds();
+		groupedProductIds2.setGroupName("strokeNumber");
+		groupedProductIds2.setGroup("2222");
+		groupedProductIds2.setProductIds(getProductIdList(DEFAULT_PRODUCT_ID_2));
+
+		groupedProductIdsList.add(groupedProductIds1);
+		groupedProductIdsList.add(groupedProductIds2);
+
+		return new GroupedProductIdsList(groupedProductIdsList, "strokeNumber");
 	}
 
 	/**

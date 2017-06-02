@@ -13,7 +13,6 @@ import com.marksandspencer.product.domain.wrappers.request.BarcodesListWrapper;
 import com.marksandspencer.product.domain.wrappers.request.ItemIds;
 import com.marksandspencer.product.domain.wrappers.request.ProductIds;
 import com.marksandspencer.product.domain.wrappers.request.SearchableValues;
-import com.marksandspencer.product.domain.wrappers.request.StrokeIds;
 import com.marksandspencer.product.domain.wrappers.response.GroupedProductIdsList;
 import com.marksandspencer.product.domain.wrappers.response.ProductList;
 import com.marksandspencer.product.domain.wrappers.response.ProductsList;
@@ -132,14 +131,14 @@ public class ProductController {
 	}
 
 	@RequestMapping(value = "/v1/listing/items/colours", method = RequestMethod.POST, produces = "application/json")
-	public ResponseEntity<GroupedProductIdsList> getProductIdsWithStrokeGroupedByColourCodeAndStroke(
-			@Valid @RequestBody final StrokeIds strokeIds) {
-		final GroupedProductIdsList groupedProductIdsList = productService.getProductIdsWithAttributeInNestedGroups("strokeNumber", "colourCode", "strokeNumber", strokeIds.getStrokeId());
+	public ResponseEntity<GroupedProductIdsList> getProductIdsGroupedByColourCodeAndStrokeByItemId(
+			@Valid @RequestBody final ItemIds itemIds) {
+		final GroupedProductIdsList groupedProductIdsList = productService.getProductIdsWithAttributeInNestedGroups("strokeNumber", "colourCode", "itemId", itemIds.getItemId());
 		return new ResponseEntity(groupedProductIdsList, HttpStatus.OK);
 	}
 
 	@RequestMapping(value = "/v1/listing/items", method = RequestMethod.POST, produces = "application/json")
-	public ResponseEntity<GroupedProductIdsList> getProductIdsWithStrokeGroupedByAttribute(
+	public ResponseEntity<GroupedProductIdsList> getProductIdsGroupedByAttributeByItemId(
 			@RequestParam(value = "grouping", required = true) final String group, @Valid @RequestBody final ItemIds itemIds) {
 		final GroupedProductIdsList groupedProductIdsList = productService.getProductIdsWithAttributeInGroups(group, "itemId", itemIds.getItemId());
 		return new ResponseEntity(groupedProductIdsList, HttpStatus.OK);

@@ -3,7 +3,9 @@ package com.marksandspencer.product.controller;
 
 import com.marksandspencer.product.domain.Product;
 import com.marksandspencer.product.domain.ProductListing;
+import com.marksandspencer.product.domain.wrappers.response.GroupedProductIdsList;
 import com.marksandspencer.product.exception.NoProductFoundException;
+import com.marksandspencer.product.exception.ValidationException;
 import com.marksandspencer.product.factory.ProductFactory;
 import com.marksandspencer.product.service.ProductService;
 import com.marksandspencer.product.service.impl.ProductServiceImpl;
@@ -26,6 +28,7 @@ import java.util.Collections;
 import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInClasspath;
 import static io.restassured.module.mockmvc.RestAssuredMockMvc.given;
 import static io.restassured.module.mockmvc.matcher.RestAssuredMockMvcMatchers.matchesXsdInClasspath;
+import static org.apache.http.HttpStatus.SC_BAD_REQUEST;
 import static org.apache.http.HttpStatus.SC_NOT_FOUND;
 import static org.apache.http.HttpStatus.SC_OK;
 import static org.hamcrest.Matchers.equalTo;
@@ -59,6 +62,8 @@ public class ProductControllerTest {
 
 	private static final String BARCODES_PATH = DETAILS_PATH + "/barcodes";
 
+	private static final String GROUPED_PRODUCT_IDS_PATH = LISTING_PATH + "/items";
+
 	private static final String PARAMETER_PAGE_NO = "page";
 
 	private static final String PARAMETER_PAGE_SIZE = "size";
@@ -77,15 +82,23 @@ public class ProductControllerTest {
 
 	private static final String PARAMETER_STATUS = "status";
 
+	private static final String PARAMETER_GROUPING = "grouping";
+
 	private static final String ATTRIBUTE_ITEM_ID = "itemId";
 
 	private static final String ATTRIBUTE_STROKE_NUMBER = "strokeNumber";
+
+	private static final String ATTRIBUTE_PARENT_PRODUCT_ID = "parentProductId";
+
+	private static final String ATTRIBUTE_WEIGHT = "weight";
 
 	private static final String BARCODE = "999999";
 
 	private static final String STATUS = "Active";
 
 	private static final String STROKE = "1145";
+
+	private static final String STROKE_2 = "2245";
 
 	private static final String COLOUR_CODE = "Y0";
 
@@ -103,11 +116,15 @@ public class ProductControllerTest {
 
 	private static final String COLOUR_CODE_REGEX = "dummyRegex5";
 
-	private static final String CONTRACT_RAML_RESPONSES_GET_PRODUCTS_200_SCHEMA_JSON = "contract/raml/responses/get-products-200.schema.json";
+	private static final String CONTRACT_RAML_RESPONSES_PATH = "contract/raml/responses/";
 
-	private static final String CONTRACT_RAML_RESPONSES_GET_PRODUCTS_200_SCHEMA_XSD = "contract/raml/responses/get-products-200.schema.xsd";
+	private static final String CONTRACT_RAML_RESPONSES_GET_PRODUCTS_200_SCHEMA_JSON = CONTRACT_RAML_RESPONSES_PATH + "/get-products-200.schema.json";
 
-	private static final String CONTRACT_RAML_RESPONSES_GET_PRODUCTS_LISTING_PAGED_200_SCHEMA_JSON = "contract/raml/responses/get-products-listings-paging-200.schema.json";
+	private static final String CONTRACT_RAML_RESPONSES_GET_PRODUCTS_200_SCHEMA_XSD = CONTRACT_RAML_RESPONSES_PATH + "/get-products-200.schema.xsd";
+
+	private static final String CONTRACT_RAML_RESPONSES_GET_PRODUCTS_LISTING_PAGED_200_SCHEMA_JSON = CONTRACT_RAML_RESPONSES_PATH + "/get-products-listings-paging-200.schema.json";
+
+	private static final String CONTRACT_RAML_RESPONSES_POST_ITEM_IDS_GROUP_200_SCHEMA_JSON = CONTRACT_RAML_RESPONSES_PATH + "post-item-ids-group-200.schema.json";
 
 	private static final String BARCODE_2 = "5678";
 
@@ -124,6 +141,8 @@ public class ProductControllerTest {
 	private final PageRequest pageRequest = new PageRequest(PAGE_NO, PAGE_SIZE);
 
 	final PageImpl<ProductListing> pagedProductList = new PageImpl<>(defaultProductList.getContent(), pageRequest, PAGE_TOTAL_ELEMENTS);
+
+	final GroupedProductIdsList groupedProductIdsList = ProductFactory.getGroupedProductIdsList();
 
 	private final ProductService productService = mock(ProductServiceImpl.class);
 
@@ -491,6 +510,54 @@ public class ProductControllerTest {
 				.queryParam(PARAMETER_COLOUR_CODE, COLOUR_CODE)
 				.when().post(BARCODES_PATH).then().statusCode(SC_OK)
 				.assertThat().body(matchesXsdInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCTS_200_SCHEMA_XSD));
+	}
+
+	@Test
+	public void shouldGetProductIdsGroupedByStrokeByPostItemIdsForJson() {
+		when(productService.getProductIdsWithAttributeInGroups(ATTRIBUTE_STROKE_NUMBER, ATTRIBUTE_ITEM_ID, Arrays.asList(ITEM_ID_1, ITEM_ID_2))).thenReturn(groupedProductIdsList);
+
+		given()
+				.accept(MediaType.APPLICATION_JSON_VALUE)
+				.contentType(ContentType.JSON)
+				.queryParam(PARAMETER_GROUPING, ATTRIBUTE_STROKE_NUMBER)
+				.body("{\"itemId\": [\"" + ITEM_ID_1 + "\", \"" + ITEM_ID_2 + "\"]}")
+		.when()
+				.post(GROUPED_PRODUCT_IDS_PATH)
+		.then()
+				.statusCode(SC_OK)
+				.body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_POST_ITEM_IDS_GROUP_200_SCHEMA_JSON));
+	}
+
+	@Test
+	public void shouldGetProductIdsGroupedByParentProductIdByPostItemIdsForJson() {
+		when(productService.getProductIdsWithAttributeInGroups(ATTRIBUTE_PARENT_PRODUCT_ID, ATTRIBUTE_ITEM_ID, Arrays.asList(ITEM_ID_1, ITEM_ID_2))).thenReturn(groupedProductIdsList);
+
+		given()
+				.accept(MediaType.APPLICATION_JSON_VALUE)
+				.contentType(ContentType.JSON)
+				.queryParam(PARAMETER_GROUPING, ATTRIBUTE_PARENT_PRODUCT_ID)
+				.body("{\"itemId\": [\"" + ITEM_ID_1 + "\", \"" + ITEM_ID_2 + "\"]}")
+		.when()
+				.post(GROUPED_PRODUCT_IDS_PATH)
+		.then()
+				.statusCode(SC_OK)
+				.body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_POST_ITEM_IDS_GROUP_200_SCHEMA_JSON));
+	}
+
+	@Test
+	public void shouldGet400ForProductIdsGroupedByUnsupportedGroupByPostItemIdsForJson() {
+		when(productService.getProductIdsWithAttributeInGroups(ATTRIBUTE_WEIGHT, ATTRIBUTE_ITEM_ID, Arrays.asList(ITEM_ID_1, ITEM_ID_2))).thenThrow(new ValidationException(ATTRIBUTE_WEIGHT + " is not supported."));
+
+		given()
+				.accept(MediaType.APPLICATION_JSON_VALUE)
+				.contentType(ContentType.JSON)
+				.queryParam(PARAMETER_GROUPING, ATTRIBUTE_WEIGHT)
+				.body("{\"itemId\": [\"" + ITEM_ID_1 + "\", \"" + ITEM_ID_2 + "\"]}")
+		.when()
+				.post(GROUPED_PRODUCT_IDS_PATH)
+		.then()
+				.statusCode(SC_BAD_REQUEST)
+				.body(matchesJsonSchemaInClasspath("contract/raml/common/common-error-response.schema.json"));
 	}
 
 }

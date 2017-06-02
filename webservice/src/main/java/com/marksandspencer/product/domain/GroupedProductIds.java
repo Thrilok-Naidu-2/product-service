@@ -1,4 +1,4 @@
-package com.marksandspencer.product.domain.wrappers.response;
+package com.marksandspencer.product.domain;
 
 import com.fasterxml.jackson.core.JsonGenerator;
 import com.fasterxml.jackson.databind.JsonSerializer;

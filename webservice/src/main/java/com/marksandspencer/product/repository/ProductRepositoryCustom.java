@@ -1,6 +1,6 @@
 package com.marksandspencer.product.repository;
 
-import com.marksandspencer.product.domain.wrappers.response.GroupedProductIds;
+import com.marksandspencer.product.domain.GroupedProductIds;
 
 import java.util.List;
 

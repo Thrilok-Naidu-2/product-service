@@ -2,8 +2,8 @@ package com.marksandspencer.product.service.impl;
 
 import com.marksandspencer.product.domain.Product;
 import com.marksandspencer.product.domain.ProductListing;
-import com.marksandspencer.product.domain.wrappers.request.Grouping;
-import com.marksandspencer.product.domain.wrappers.response.GroupedProductIds;
+import com.marksandspencer.product.domain.request.Grouping;
+import com.marksandspencer.product.domain.GroupedProductIds;
 import com.marksandspencer.product.domain.wrappers.response.GroupedProductIdsList;
 import com.marksandspencer.product.exception.NoProductFoundException;
 import com.marksandspencer.product.exception.ProductAlreadyExistsException;
