@@ -2,7 +2,7 @@ package com.marksandspencer.product.repository;
 
 import com.marksandspencer.product.domain.Product;
 import com.marksandspencer.product.domain.wrappers.response.GroupedProductIds;
-import com.marksandspencer.product.domain.wrappers.response.GroupedProductIdsWrapper;
+import com.marksandspencer.product.domain.wrappers.response.NestedGroupedProductIds;
 import com.mongodb.AggregationOutput;
 import com.mongodb.BasicDBObject;
 import com.mongodb.DBCollection;
@@ -55,7 +55,7 @@ public class ProductRepositoryImpl implements ProductRepositoryCustom {
     }
 
     @Override
-    public List<GroupedProductIdsWrapper> findGroupedProductIdsByGroupedAttributeForAttributeIn(final String group, final String attribute, final List<String> values, final String groupedAttribute) {
+    public List<NestedGroupedProductIds> findGroupedProductIdsByGroupedAttributeForAttributeIn(final String group, final String attribute, final List<String> values, final String groupedAttribute) {
         List<DBObject> aggregation = Arrays.asList(
                 dbObj("$match", dbObj(
                         attribute, dbObj("$in", values)
@@ -74,7 +74,7 @@ public class ProductRepositoryImpl implements ProductRepositoryCustom {
         AggregationOutput queryOutput = runAggregation(aggregation);
 
         return StreamSupport.stream(queryOutput.results().spliterator(), false)
-                .map(result -> mongoTemplate.getConverter().read(GroupedProductIdsWrapper.class, result))
+                .map(result -> mongoTemplate.getConverter().read(NestedGroupedProductIds.class, result))
                 .collect(Collectors.toList());
     }
 

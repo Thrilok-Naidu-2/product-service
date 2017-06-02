@@ -8,8 +8,8 @@ import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import java.io.IOException;
 import java.util.List;
 
-@JsonSerialize(using = GroupedProductIdsWrapper.CustomSerializer.class)
-public class GroupedProductIdsWrapper {
+@JsonSerialize(using = NestedGroupedProductIds.CustomSerializer.class)
+public class NestedGroupedProductIds {
 
     private String group;
 
@@ -17,7 +17,7 @@ public class GroupedProductIdsWrapper {
 
     private String groupName;
 
-    public GroupedProductIdsWrapper() {
+    public NestedGroupedProductIds() {
     }
 
     public String getGroup() {
@@ -46,7 +46,7 @@ public class GroupedProductIdsWrapper {
 
     @Override
     public String toString() {
-        return "GroupedProductIdsWrapper{"
+        return "NestedGroupedProductIds{"
                 + "group=" + group
                 + "groupedProductIds" + groupedProductIds
                 + "groupName=" + groupName
@@ -55,8 +55,8 @@ public class GroupedProductIdsWrapper {
 
     public static class CustomSerializer extends JsonSerializer<Object> {
         public void serialize(final Object value, final JsonGenerator jgen, final SerializerProvider provider) throws IOException {
-            if (value instanceof GroupedProductIdsWrapper) {
-                final GroupedProductIdsWrapper o = (GroupedProductIdsWrapper) value;
+            if (value instanceof NestedGroupedProductIds) {
+                final NestedGroupedProductIds o = (NestedGroupedProductIds) value;
                 jgen.writeStartObject();
 
                 jgen.writeObjectField(o.getGroupName(), o.getGroup());

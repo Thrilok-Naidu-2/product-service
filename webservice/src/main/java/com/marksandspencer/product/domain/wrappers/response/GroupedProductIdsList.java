@@ -18,8 +18,8 @@ public class GroupedProductIdsList {
     public GroupedProductIdsList() {
     }
 
-    public GroupedProductIdsList(final List<GroupedProductIds> groupedProductIdss, final String groupName) {
-        this.groupedProductIds = groupedProductIdss;
+    public GroupedProductIdsList(final List<GroupedProductIds> groupedProductIds, final String groupName) {
+        this.groupedProductIds = groupedProductIds;
         this.groupName = groupName;
     }
 

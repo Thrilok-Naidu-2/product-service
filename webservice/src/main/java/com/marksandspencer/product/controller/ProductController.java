@@ -15,7 +15,7 @@ import com.marksandspencer.product.domain.wrappers.request.ProductIds;
 import com.marksandspencer.product.domain.wrappers.request.SearchableValues;
 import com.marksandspencer.product.domain.wrappers.request.StrokeIds;
 import com.marksandspencer.product.domain.wrappers.response.GroupedProductIdsList;
-import com.marksandspencer.product.domain.wrappers.response.GroupedProductIdsWrapper;
+import com.marksandspencer.product.domain.wrappers.response.NestedGroupedProductIdsList;
 import com.marksandspencer.product.domain.wrappers.response.ProductList;
 import com.marksandspencer.product.domain.wrappers.response.ProductsList;
 import com.marksandspencer.product.exception.NoProductFoundException;
@@ -41,7 +41,6 @@ import org.springframework.web.bind.annotation.RestController;
 import javax.validation.Valid;
 import java.io.IOException;
 import java.net.URL;
-import java.util.List;
 
 @RestController
 @RequestMapping(value = "/api/products", produces = {"application/json", "application/xml"})
@@ -134,10 +133,10 @@ public class ProductController {
 	}
 
 	@RequestMapping(value = "/v1/listing/items/colours", method = RequestMethod.POST, produces = "application/json")
-	public ResponseEntity<List<GroupedProductIdsWrapper>> getGroupedProductIdsWithColoursForStrokeNumbers(
+	public ResponseEntity<NestedGroupedProductIdsList> getGroupedProductIdsWithColoursForStrokeNumbers(
 			@Valid @RequestBody final StrokeIds strokeIds) {
-		final List<GroupedProductIdsWrapper> groupedProductIdsList = productService.getGroupedProductIdsByGroupedAttributeForAttributeIn("strokeNumber", "strokeNumber", strokeIds.getStrokeId(), "colourCode");
-		return new ResponseEntity(groupedProductIdsList, HttpStatus.OK);
+		final NestedGroupedProductIdsList nestedGroupedProductIdsList = productService.getGroupedProductIdsByGroupedAttributeForAttributeIn("strokeNumber", "strokeNumber", strokeIds.getStrokeId(), "colourCode");
+		return new ResponseEntity(nestedGroupedProductIdsList, HttpStatus.OK);
 	}
 
 	@RequestMapping(value = "/v1/listing/items", method = RequestMethod.POST, produces = "application/json")
