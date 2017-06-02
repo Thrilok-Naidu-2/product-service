@@ -129,6 +129,10 @@ public class ProductServiceImpl implements ProductService {
 			throw new ValidationException(group + " is not a supported grouping.");
 		}
 		final List<GroupedProductIdsWrapper> groupedProductIdsListWrappers = productRepository.findGroupedProductIdsByGroupedAttributeForAttributeIn(group, attribute, values, groupedAttribute);
+		for (GroupedProductIdsWrapper groupedProductId : groupedProductIdsListWrappers) {
+            groupedProductId.setGroupName(group);
+            groupedProductId.getGroupedProductIds().forEach(groupedProd -> groupedProd.setGroupName(groupedAttribute));
+        }
 		return groupedProductIdsListWrappers;
 	}
 
