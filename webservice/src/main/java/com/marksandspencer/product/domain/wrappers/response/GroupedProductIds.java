@@ -19,6 +19,8 @@ public class GroupedProductIds {
 
     private String groupName;
 
+    private String nestedGroupName;
+
     public GroupedProductIds() {
     }
 
@@ -54,6 +56,14 @@ public class GroupedProductIds {
         this.groupName = groupName;
     }
 
+    public String getNestedGroupName() {
+        return nestedGroupName;
+    }
+
+    public void setNestedGroupName(final String nestedGroupName) {
+        this.nestedGroupName = nestedGroupName;
+    }
+
     @Override
     public String toString() {
         return "GroupedProductIds{"
@@ -61,6 +71,7 @@ public class GroupedProductIds {
                 + "nestedGroups=" + nestedGroups
                 + "productIds=" + productIds
                 + "groupName=" + groupName
+                + "nestedGroupName=" + nestedGroupName
                 + '}';
     }
 
@@ -71,7 +82,7 @@ public class GroupedProductIds {
                 jgen.writeStartObject();
 
                 jgen.writeObjectField(o.getGroupName(), o.getGroup());
-                final String arrayFieldName = o.getNestedGroups() == null ? "productIds" : "colourCodes";
+                final String arrayFieldName = o.getNestedGroups() == null ? "productIds" : o.getNestedGroupName();
                 jgen.writeArrayFieldStart(arrayFieldName);
                 if (o.getNestedGroups() == null) {
                     for (String e : o.getProductIds()) {

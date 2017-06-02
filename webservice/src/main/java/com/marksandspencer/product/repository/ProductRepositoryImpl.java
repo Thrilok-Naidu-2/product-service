@@ -97,6 +97,7 @@ public class ProductRepositoryImpl implements ProductRepositoryCustom {
             groupedProductIds.setGroupName(topGroup);
             final List<GroupedProductIds> nestedGroupedProductIdsList = groupedProductIds.getNestedGroups();
             if (nestedGroupedProductIdsList != null && nestedGroup != null) {
+                groupedProductIds.setNestedGroupName(nestedGroup);
                 nestedGroupedProductIdsList.forEach(nestedGroupedProductIds -> nestedGroupedProductIds.setGroupName(nestedGroup));
             }
         }
