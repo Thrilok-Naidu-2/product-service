@@ -12,17 +12,12 @@ import org.springframework.data.mongodb.core.MongoTemplate;
 import org.springframework.data.mongodb.core.aggregation.Aggregation;
 import org.springframework.data.mongodb.core.aggregation.GroupOperation;
 import org.springframework.data.mongodb.core.aggregation.MatchOperation;
-import org.springframework.data.mongodb.core.aggregation.ProjectionOperation;
 import org.springframework.data.mongodb.core.query.Criteria;
 
-import java.util.Arrays;
 import java.util.List;
-import java.util.stream.Collectors;
-import java.util.stream.StreamSupport;
 
 import static org.springframework.data.mongodb.core.aggregation.Aggregation.group;
 import static org.springframework.data.mongodb.core.aggregation.Aggregation.match;
-import static org.springframework.data.mongodb.core.aggregation.Aggregation.project;
 import static org.springframework.data.mongodb.core.query.Criteria.where;
 
 public class ProductRepositoryImpl implements ProductRepositoryCustom {
@@ -43,47 +38,41 @@ public class ProductRepositoryImpl implements ProductRepositoryCustom {
 
     @Override
     public List<GroupedProductIds> findGroupedProductIdsForAttributeIn(final String group, final String attribute, final List<String> values) {
-        final MatchOperation matchOperation = getMatchOperation(attribute, values);
+        final MatchOperation matchAttributeInListOperation = getMatchAttributeInListOperation(attribute, values);
         final GroupOperation groupOperation = getGroupOperation(group, PRODUCT_ID_ATTRIBUTE, PRODUCT_IDS_LABEL);
-        final ProjectionOperation projectionOperation = getProjectOperation(PRODUCT_IDS_LABEL);
 
         return mongoTemplate.aggregate(Aggregation.newAggregation(
-                matchOperation,
-                groupOperation,
-                projectionOperation
+                matchAttributeInListOperation,
+                groupOperation
         ), Product.class, GroupedProductIds.class).getMappedResults();
     }
 
     @Override
     public List<NestedGroupedProductIds> findGroupedProductIdsByGroupedAttributeForAttributeIn(final String group, final String attribute, final List<String> values, final String groupedAttribute) {
-        List<DBObject> aggregation = Arrays.asList(
-                dbObj("$match", dbObj(
-                        attribute, dbObj("$in", values)
-                )),
-                dbObj("$group", dbObj(
-                        "_id", dbObj(group, "$" + group, groupedAttribute, "$" + groupedAttribute),
-                        PRODUCT_IDS_LABEL, dbObj("$addToSet", "$_id")
-                )),
-                dbObj("$group", dbObj(
-                        "_id", "$_id." + group,
-                        GROUP_ATTRIBUTE, dbObj("$first", "$_id." + group),
-                        "groupedProductIds", dbObj("$addToSet", dbObj(GROUP_ATTRIBUTE, "$_id." + groupedAttribute, PRODUCT_IDS_LABEL, "$" + PRODUCT_IDS_LABEL))
-                ))
-        );
+        final MatchOperation matchOperation = getMatchAttributeInListOperation(attribute, values);
 
-        AggregationOutput queryOutput = runAggregation(aggregation);
+        final GroupOperation groupOperation = group(group, groupedAttribute)
+                .addToSet(PRODUCT_ID_ATTRIBUTE).as(PRODUCT_IDS_LABEL);
 
-        return StreamSupport.stream(queryOutput.results().spliterator(), false)
-                .map(result -> mongoTemplate.getConverter().read(NestedGroupedProductIds.class, result))
-                .collect(Collectors.toList());
+        final GroupOperation nestingGroupOperation = group("_id." + group)
+                .first("_id." + group).as(GROUP_ATTRIBUTE)
+                .addToSet(new BasicDBObject(GROUP_ATTRIBUTE, "$_id." + groupedAttribute)
+                        .append(PRODUCT_IDS_LABEL, "$" + PRODUCT_IDS_LABEL))
+                        .as("groupedProductIds");
+
+        return mongoTemplate.aggregate(Aggregation.newAggregation(
+                matchOperation,
+                groupOperation,
+                nestingGroupOperation
+        ), Product.class, NestedGroupedProductIds.class).getMappedResults();
     }
 
-    private AggregationOutput runAggregation(List<DBObject> aggregation) {
-        DBCollection collection = mongoTemplate.getCollection(COLLECTION_NAME);
+    private AggregationOutput runAggregation(final List<DBObject> aggregation) {
+        final DBCollection collection = mongoTemplate.getCollection(COLLECTION_NAME);
         return collection.aggregate(aggregation);
     }
 
-    private MatchOperation getMatchOperation(final String attribute, final List<String> values) {
+    private MatchOperation getMatchAttributeInListOperation(final String attribute, final List<String> values) {
         final Criteria criteria = where(attribute).in(values);
         return match(criteria);
     }
@@ -92,23 +81,5 @@ public class ProductRepositoryImpl implements ProductRepositoryCustom {
         return group(group)
                 .first(group).as(GROUP_ATTRIBUTE)
                 .addToSet(listId).as(listLabel);
-    }
-
-    private ProjectionOperation getProjectOperation(final String idsLabel) {
-        return project(GROUP_ATTRIBUTE, idsLabel);
-    }
-
-    protected DBObject dbObj (String key, Object value) {
-        return new BasicDBObject(key, value);
-    }
-
-    protected DBObject dbObj (Object ... objs) {
-        DBObject dbObj = new BasicDBObject();
-        if (objs.length % 2 == 0) {
-            for (int i = 0; i < objs.length; i+=2) {
-                dbObj.put((String)objs[i], objs[i+1]);
-            }
-        }
-        return dbObj;
     }
 }
