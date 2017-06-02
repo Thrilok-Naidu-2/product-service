@@ -5,8 +5,6 @@ import com.marksandspencer.product.domain.ProductListing;
 import com.marksandspencer.product.domain.wrappers.request.Grouping;
 import com.marksandspencer.product.domain.wrappers.response.GroupedProductIds;
 import com.marksandspencer.product.domain.wrappers.response.GroupedProductIdsList;
-import com.marksandspencer.product.domain.wrappers.response.NestedGroupedProductIds;
-import com.marksandspencer.product.domain.wrappers.response.NestedGroupedProductIdsList;
 import com.marksandspencer.product.exception.NoProductFoundException;
 import com.marksandspencer.product.exception.ProductAlreadyExistsException;
 import com.marksandspencer.product.exception.ValidationException;
@@ -125,16 +123,16 @@ public class ProductServiceImpl implements ProductService {
 	}
 
 	@Override
-	public NestedGroupedProductIdsList getGroupedProductIdsByGroupedAttributeForAttributeIn(final String group, final String attribute, final List<String> values, final String groupedAttribute) {
+	public GroupedProductIdsList getGroupedProductIdsByGroupedAttributeForAttributeIn(final String group, final String attribute, final List<String> values, final String groupedAttribute) {
 		if (!EnumUtils.isValidEnum(Grouping.class, group)) {
 			throw new ValidationException(group + " is not a supported grouping.");
 		}
-		final List<NestedGroupedProductIds> groupedProductIdsListWrappers = productRepository.findGroupedProductIdsByGroupedAttributeForAttributeIn(group, attribute, values, groupedAttribute);
-		for (NestedGroupedProductIds groupedProductId : groupedProductIdsListWrappers) {
+		final List<GroupedProductIds> groupedProductIdsList = productRepository.findGroupedProductIdsByGroupedAttributeForAttributeIn(group, attribute, values, groupedAttribute);
+		for (GroupedProductIds groupedProductId : groupedProductIdsList) {
             groupedProductId.setGroupName(group);
-            groupedProductId.getGroupedProductIds().forEach(groupedProd -> groupedProd.setGroupName(groupedAttribute));
+            groupedProductId.getGroups().forEach(groupedProd -> groupedProd.setGroupName(groupedAttribute));
         }
-		return new NestedGroupedProductIdsList(groupedProductIdsListWrappers, groupedAttribute);
+		return new GroupedProductIdsList(groupedProductIdsList, groupedAttribute);
 	}
 
 	@Override

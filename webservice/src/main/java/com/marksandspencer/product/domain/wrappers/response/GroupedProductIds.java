@@ -13,7 +13,9 @@ public class GroupedProductIds {
 
     private String group;
 
-    private List<String> productIds;
+    private List<GroupedProductIds> groups;
+
+    private List<String> groupValues;
 
     private String groupName;
 
@@ -28,12 +30,20 @@ public class GroupedProductIds {
         this.group = group;
     }
 
-    public List<String> getProductIds() {
-        return productIds;
+    public List<GroupedProductIds> getGroups() {
+        return groups;
     }
 
-    public void setProductIds(final List<String> productIds) {
-        this.productIds = productIds;
+    public void setGroups(final List<GroupedProductIds> groups) {
+        this.groups = groups;
+    }
+
+    public List<String> getGroupValues() {
+        return groupValues;
+    }
+
+    public void setGroupValues(final List<String> groupValues) {
+        this.groupValues = groupValues;
     }
 
     public String getGroupName() {
@@ -48,7 +58,8 @@ public class GroupedProductIds {
     public String toString() {
         return "GroupedProductIds{"
                 + "group=" + group
-                + "productIds" + productIds
+                + "groups=" + groups
+                + "groupValues=" + groupValues
                 + "groupName=" + groupName
                 + '}';
     }
@@ -60,9 +71,16 @@ public class GroupedProductIds {
                 jgen.writeStartObject();
 
                 jgen.writeObjectField(o.getGroupName(), o.getGroup());
-                jgen.writeArrayFieldStart("productIds");
-                for (String e : o.getProductIds()) {
-                    jgen.writeObject(e);
+                String arrayFieldName = o.getGroups() == null ? "groupValues" : "colourCodes";
+                jgen.writeArrayFieldStart(arrayFieldName);
+                if (o.getGroups() == null) {
+                    for (String e : o.getGroupValues()) {
+                        jgen.writeObject(e);
+                    }
+                } else {
+                    for (GroupedProductIds e : o.getGroups()) {
+                        jgen.writeObject(e);
+                    }
                 }
                 jgen.writeEndArray();
                 jgen.writeEndObject();
