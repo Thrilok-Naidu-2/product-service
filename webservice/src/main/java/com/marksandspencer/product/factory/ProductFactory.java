@@ -80,7 +80,7 @@ public class ProductFactory {
 		return productIds;
 	}
 
-	public static GroupedProductIdsList getGroupedProductIdsList() {
+	public static List<GroupedProductIds> getGroupedProductIds() {
 		final List<GroupedProductIds> groupedProductIdsList = new ArrayList<>();
 
 		final GroupedProductIds groupedProductIds1 = new GroupedProductIds();
@@ -96,6 +96,11 @@ public class ProductFactory {
 		groupedProductIdsList.add(groupedProductIds1);
 		groupedProductIdsList.add(groupedProductIds2);
 
+		return groupedProductIdsList;
+	}
+
+	public static GroupedProductIdsList getGroupedProductIdsList() {
+		List<GroupedProductIds> groupedProductIdsList = getGroupedProductIds();
 		return new GroupedProductIdsList(groupedProductIdsList, "strokeNumber");
 	}
 

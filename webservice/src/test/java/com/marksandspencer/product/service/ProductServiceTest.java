@@ -1,7 +1,9 @@
 package com.marksandspencer.product.service;
 
+import com.marksandspencer.product.domain.GroupedProductIds;
 import com.marksandspencer.product.domain.Product;
 import com.marksandspencer.product.domain.ProductListing;
+import com.marksandspencer.product.domain.wrappers.response.GroupedProductIdsList;
 import com.marksandspencer.product.exception.NoProductFoundException;
 import com.marksandspencer.product.exception.ProductAlreadyExistsException;
 import com.marksandspencer.product.factory.ProductFactory;
@@ -65,6 +67,10 @@ public class ProductServiceTest {
 	private static final String COLOUR_CODE_REGEX = "dummyRegex5";
 
 	private static final String PRODUCT_CATEGORY = "Casual Wear";
+
+	private static final String ATTRIBUTE_STROKE = "strokeNumber";
+
+	private static final String ATTRIBUTE_ITEM_ID = "itemId";
 
 	private static final int PAGE_NO = 0;
 
@@ -310,6 +316,26 @@ public class ProductServiceTest {
 
 		verify(productRepository, times(1)).findByBarcodeInAndStrokeNumberAndColourCode(anyList(), anyString(), anyString());
 		assertTrue(products.size() == 2);
+	}
+
+	@Test
+	public void shouldGetProductIdsGroupedByStrokeByPostItemIdsForJson() {
+		List<GroupedProductIds> groupedProductIds = ProductFactory.getGroupedProductIds();
+		when(productRepository.findProductIdsWithAttributeInGroups(ATTRIBUTE_STROKE, ATTRIBUTE_ITEM_ID, itemIds)).thenReturn(groupedProductIds);
+		final GroupedProductIdsList groupedProductIdsList = productService.getProductIdsWithAttributeInGroups(ATTRIBUTE_STROKE, ATTRIBUTE_ITEM_ID, itemIds);
+
+		verify(productRepository, times(1)).findProductIdsWithAttributeInGroups(anyString(), anyString(), anyList());
+		assertThat(groupedProductIdsList.getGroupName(), is(ATTRIBUTE_STROKE));
+		assertGroupedProductIdsListMatchesListOfGroupedProductIds(groupedProductIdsList, groupedProductIds);
+	}
+
+	private void assertGroupedProductIdsListMatchesListOfGroupedProductIds(GroupedProductIdsList groupedProductIdsList, List<GroupedProductIds> groupedProductIds) {
+		final List<GroupedProductIds> actualGroupedProductIdsList = groupedProductIdsList.getGroupedProductIds();
+		final int actualGroupedProductIdsListSize = actualGroupedProductIdsList.size();
+		assertThat(actualGroupedProductIdsListSize, is(groupedProductIds.size()));
+		for (int i = 0; i < actualGroupedProductIdsListSize; i++) {
+			assertThat(actualGroupedProductIdsList.get(i), is(groupedProductIds.get(i)));
+		}
 	}
 
 	private void assertPagedListingSimilarToPagedList(final Page<ProductListing> pagedListing, final Page<Product> pagedProductsList) {
