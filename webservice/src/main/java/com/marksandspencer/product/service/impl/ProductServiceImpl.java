@@ -113,16 +113,16 @@ public class ProductServiceImpl implements ProductService {
 	}
 
 	@Override
-	public GroupedProductIdsList getProductIdsWithAttributeInGroups(final String group, final String filterAttribute, final List<String> filterValues) {
+	public GroupedProductIdsList getProductIdsWithAttributeInGroupsWithStrokeFilter(final String group, final String searchAttribute, final List<String> searchValues, final String strokeNumber) {
 		checkValidEnum(Grouping.class, group);
-		final List<GroupedProductIds> groupedProductIdsList = productRepository.findProductIdsWithAttributeInGroups(group, filterAttribute, filterValues);
+		final List<GroupedProductIds> groupedProductIdsList = productRepository.findProductIdsWithAttributeInGroupsWithStrokeFilter(group, searchAttribute, searchValues, strokeNumber);
 		return new GroupedProductIdsList(groupedProductIdsList, group);
 	}
 
 	@Override
-	public GroupedProductIdsList getProductIdsWithAttributeInNestedGroups(final String topGroup, final String nestedGroup, final String searchAttribute, final List<String> searchValues) {
+	public GroupedProductIdsList getProductIdsWithAttributeInNestedGroupsWithStrokeFilter(final String topGroup, final String nestedGroup, final String searchAttribute, final List<String> searchValues, final String strokeNumber) {
 		checkValidEnum(Grouping.class, topGroup);
-		final List<GroupedProductIds> groupedProductIdsList = productRepository.findProductIdsWithAttributeInNestedGroups(topGroup, nestedGroup, searchAttribute, searchValues);
+		final List<GroupedProductIds> groupedProductIdsList = productRepository.findProductIdsWithAttributeInNestedGroupsWithStrokeFilter(topGroup, nestedGroup, searchAttribute, searchValues, strokeNumber);
 		return new GroupedProductIdsList(groupedProductIdsList, nestedGroup);
 	}
 

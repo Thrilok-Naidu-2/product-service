@@ -40,6 +40,8 @@ public class ProductRepositoryImpl implements ProductRepositoryCustom {
 
     private static final String NESTED_GROUPS_ATTRIBUTE = "nestedGroups";
 
+    private static final String STROKE_NUMBER_ATTRIBUTE = "strokeNumber";
+
     private static final String PRODUCT_ID_ATTRIBUTE = "productId";
 
     private static final String PRODUCT_IDS_LABEL = "productIds";
@@ -67,9 +69,8 @@ public class ProductRepositoryImpl implements ProductRepositoryCustom {
      * @param searchValues The list of values to match a product with the given attribute against.
      */
     @Override
-    public List<GroupedProductIds> findProductIdsWithAttributeInGroups(final String group, final String searchAttribute, final List<String> searchValues) {
-        final List<AggregationOperation> aggregationOperations = new ArrayList<>();
-        aggregationOperations.add(getMatchAttributeInListOperation(searchAttribute, searchValues));
+    public List<GroupedProductIds> findProductIdsWithAttributeInGroupsWithStrokeFilter(final String group, final String searchAttribute, final List<String> searchValues, final String strokeNumber) {
+        final List<AggregationOperation> aggregationOperations = getMatchOperations(searchAttribute, searchValues, STROKE_NUMBER_ATTRIBUTE, strokeNumber);
         return findProductIdsInGroup(group, aggregationOperations);
     }
 
@@ -95,10 +96,23 @@ public class ProductRepositoryImpl implements ProductRepositoryCustom {
      * @param searchValues The list of values to match a product with the given attribute against.
      */
     @Override
-    public List<GroupedProductIds> findProductIdsWithAttributeInNestedGroups(final String topGroup, final String nestedGroup, final String searchAttribute, final List<String> searchValues) {
-        final List<AggregationOperation> aggregationOperations = new ArrayList<>();
-        aggregationOperations.add(getMatchAttributeInListOperation(searchAttribute, searchValues));
+    public List<GroupedProductIds> findProductIdsWithAttributeInNestedGroupsWithStrokeFilter(final String topGroup, final String nestedGroup, final String searchAttribute, final List<String> searchValues, final String strokeNumber) {
+        final List<AggregationOperation> aggregationOperations = getMatchOperations(searchAttribute, searchValues, STROKE_NUMBER_ATTRIBUTE, strokeNumber);
         return findProductIdsInNestedGroups(topGroup, nestedGroup, aggregationOperations);
+    }
+
+    private List<AggregationOperation> getMatchOperations(final String searchAttribute, final List<String> searchValues, final String filterAttribute, final String filterValue) {
+        final List<AggregationOperation> aggregationOperations = new ArrayList<>();
+        if (!filterAttribute.isEmpty()) {
+            aggregationOperations.add(getMatchAttributeValueOperation(filterAttribute, filterValue));
+        }
+        aggregationOperations.add(getMatchAttributeInListOperation(searchAttribute, searchValues));
+        return aggregationOperations;
+    }
+
+    private MatchOperation getMatchAttributeValueOperation(final String searchAttribute, final String searchValue) {
+        final Criteria criteria = where(searchAttribute).is(searchValue);
+        return match(criteria);
     }
 
     private MatchOperation getMatchAttributeInListOperation(final String searchAttribute, final List<String> searchValues) {

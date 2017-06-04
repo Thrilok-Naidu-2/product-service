@@ -321,10 +321,10 @@ public class ProductServiceTest {
 	@Test
 	public void shouldGetProductIdsGroupedByStrokeByPostItemIdsForJson() {
 		List<GroupedProductIds> groupedProductIds = ProductFactory.getGroupedProductIds();
-		when(productRepository.findProductIdsWithAttributeInGroups(ATTRIBUTE_STROKE, ATTRIBUTE_ITEM_ID, itemIds)).thenReturn(groupedProductIds);
-		final GroupedProductIdsList groupedProductIdsList = productService.getProductIdsWithAttributeInGroups(ATTRIBUTE_STROKE, ATTRIBUTE_ITEM_ID, itemIds);
+		when(productRepository.findProductIdsWithAttributeInGroupsWithStrokeFilter(ATTRIBUTE_STROKE, ATTRIBUTE_ITEM_ID, itemIds, "")).thenReturn(groupedProductIds);
+		final GroupedProductIdsList groupedProductIdsList = productService.getProductIdsWithAttributeInGroupsWithStrokeFilter(ATTRIBUTE_STROKE, ATTRIBUTE_ITEM_ID, itemIds, "");
 
-		verify(productRepository, times(1)).findProductIdsWithAttributeInGroups(anyString(), anyString(), anyList());
+		verify(productRepository, times(1)).findProductIdsWithAttributeInGroupsWithStrokeFilter(anyString(), anyString(), anyList(), anyString());
 		assertThat(groupedProductIdsList.getGroupName(), is(ATTRIBUTE_STROKE));
 		assertGroupedProductIdsListMatchesListOfGroupedProductIds(groupedProductIdsList, groupedProductIds);
 	}

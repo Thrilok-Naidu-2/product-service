@@ -6,9 +6,9 @@ import java.util.List;
 
 public interface ProductRepositoryCustom {
 
-    List<GroupedProductIds> findProductIdsWithAttributeInGroups(final String group, final String filterAttribute, final List<String> filterValues);
+    List<GroupedProductIds> findProductIdsWithAttributeInGroupsWithStrokeFilter(final String group, final String searchAttribute, final List<String> searchValues, final String strokeNumber);
 
-    List<GroupedProductIds> findProductIdsWithAttributeInNestedGroups(final String topGroup, final String nestedGroup, final String filterAttribute, final List<String> filterValues);
+    List<GroupedProductIds> findProductIdsWithAttributeInNestedGroupsWithStrokeFilter(final String topGroup, final String nestedGroup, final String searchAttribute, final List<String> searchValues, final String strokeNumber);
 
 }
 

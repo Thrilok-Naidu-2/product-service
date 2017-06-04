@@ -514,7 +514,7 @@ public class ProductControllerTest {
 
 	@Test
 	public void shouldGetProductIdsGroupedByStrokeByPostItemIdsForJson() {
-		when(productService.getProductIdsWithAttributeInGroups(ATTRIBUTE_STROKE_NUMBER, ATTRIBUTE_ITEM_ID, Arrays.asList(ITEM_ID_1, ITEM_ID_2))).thenReturn(groupedProductIdsList);
+		when(productService.getProductIdsWithAttributeInGroupsWithStrokeFilter(ATTRIBUTE_STROKE_NUMBER, ATTRIBUTE_ITEM_ID, Arrays.asList(ITEM_ID_1, ITEM_ID_2), "")).thenReturn(groupedProductIdsList);
 
 		given()
 				.accept(MediaType.APPLICATION_JSON_VALUE)
@@ -530,7 +530,7 @@ public class ProductControllerTest {
 
 	@Test
 	public void shouldGetProductIdsGroupedByParentProductIdByPostItemIdsForJson() {
-		when(productService.getProductIdsWithAttributeInGroups(ATTRIBUTE_PARENT_PRODUCT_ID, ATTRIBUTE_ITEM_ID, Arrays.asList(ITEM_ID_1, ITEM_ID_2))).thenReturn(groupedProductIdsList);
+		when(productService.getProductIdsWithAttributeInGroupsWithStrokeFilter(ATTRIBUTE_PARENT_PRODUCT_ID, ATTRIBUTE_ITEM_ID, Arrays.asList(ITEM_ID_1, ITEM_ID_2), "")).thenReturn(groupedProductIdsList);
 
 		given()
 				.accept(MediaType.APPLICATION_JSON_VALUE)
@@ -546,7 +546,7 @@ public class ProductControllerTest {
 
 	@Test
 	public void shouldGet400ForProductIdsGroupedByUnsupportedGroupByPostItemIdsForJson() {
-		when(productService.getProductIdsWithAttributeInGroups(ATTRIBUTE_WEIGHT, ATTRIBUTE_ITEM_ID, Arrays.asList(ITEM_ID_1, ITEM_ID_2))).thenThrow(new ValidationException(ATTRIBUTE_WEIGHT + " is not supported."));
+		when(productService.getProductIdsWithAttributeInGroupsWithStrokeFilter(ATTRIBUTE_WEIGHT, ATTRIBUTE_ITEM_ID, Arrays.asList(ITEM_ID_1, ITEM_ID_2), "")).thenThrow(new ValidationException(ATTRIBUTE_WEIGHT + " is not supported."));
 
 		given()
 				.accept(MediaType.APPLICATION_JSON_VALUE)

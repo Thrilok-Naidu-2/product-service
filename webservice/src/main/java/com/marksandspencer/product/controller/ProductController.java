@@ -132,15 +132,15 @@ public class ProductController {
 
 	@RequestMapping(value = "/v1/listing/items/colours", method = RequestMethod.POST, produces = "application/json")
 	public ResponseEntity<GroupedProductIdsList> getProductIdsGroupedByColourCodeAndStrokeByItemId(
-			@Valid @RequestBody final ItemIds itemIds) {
-		final GroupedProductIdsList groupedProductIdsList = productService.getProductIdsWithAttributeInNestedGroups("strokeNumber", "colourCode", "itemId", itemIds.getItemId());
+			@RequestParam(required = false, value = "stroke", defaultValue = "") final String strokeNumber, @Valid @RequestBody final ItemIds itemIds) {
+		final GroupedProductIdsList groupedProductIdsList = productService.getProductIdsWithAttributeInNestedGroupsWithStrokeFilter("strokeNumber", "colourCode", "itemId", itemIds.getItemId(), strokeNumber);
 		return new ResponseEntity(groupedProductIdsList, HttpStatus.OK);
 	}
 
 	@RequestMapping(value = "/v1/listing/items", method = RequestMethod.POST, produces = "application/json")
-	public ResponseEntity<GroupedProductIdsList> getProductIdsGroupedByAttributeByItemId(
-			@RequestParam(value = "grouping", required = true) final String group, @Valid @RequestBody final ItemIds itemIds) {
-		final GroupedProductIdsList groupedProductIdsList = productService.getProductIdsWithAttributeInGroups(group, "itemId", itemIds.getItemId());
+	public ResponseEntity<GroupedProductIdsList> getProductIdsGroupedByAttributeByItemIdWithStrokeFilter(
+			@RequestParam(value = "grouping", required = true) final String group, @RequestParam(required = false, value = "stroke", defaultValue = "") final String strokeNumber, @Valid @RequestBody final ItemIds itemIds) {
+		final GroupedProductIdsList groupedProductIdsList = productService.getProductIdsWithAttributeInGroupsWithStrokeFilter(group, "itemId", itemIds.getItemId(), strokeNumber);
 		return new ResponseEntity(groupedProductIdsList, HttpStatus.OK);
 	}
 

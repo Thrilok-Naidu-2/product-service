@@ -100,7 +100,7 @@ public class ProductFactory {
 	}
 
 	public static GroupedProductIdsList getGroupedProductIdsList() {
-		List<GroupedProductIds> groupedProductIdsList = getGroupedProductIds();
+		final List<GroupedProductIds> groupedProductIdsList = getGroupedProductIds();
 		return new GroupedProductIdsList(groupedProductIdsList, "strokeNumber");
 	}
 
