@@ -76,6 +76,8 @@ public class ProductGroupingAcceptanceTest {
 
     private static final String PARAMETER_GROUPING = "grouping";
 
+    private static final String PARAMETER_STROKE = "stroke";
+
     private static final String ATTRIBUTE_STROKE_NUMBER = "strokeNumber";
 
     private static final String ATTRIBUTE_PARENT_PRODUCT_ID = "parentProductId";
@@ -184,6 +186,18 @@ public class ProductGroupingAcceptanceTest {
         expectGroupingBy(ATTRIBUTE_STROKE_NUMBER);
         expectGroup(STROKE_NUMBER_1, Arrays.asList(ID_1, ID_3));
         expectGroup(STROKE_NUMBER_2, Arrays.asList(ID_2, ID_5));
+
+        postAndAssertResponseContainsExpectedGroups();
+    }
+
+    @Test
+    public void shouldReturnGroupByParentProductIdFilteredByStrokeNumber() {
+        withParameter(PARAMETER_GROUPING, ATTRIBUTE_PARENT_PRODUCT_ID);
+        withParameter(PARAMETER_STROKE, STROKE_NUMBER_2);
+        withItemIdBody(Arrays.asList(ITEM_ID_1, ITEM_ID_4));
+
+        expectGroupingBy(ATTRIBUTE_PARENT_PRODUCT_ID);
+        expectGroup(PARENT_PRODUCT_ID_2, Arrays.asList(ID_5));
 
         postAndAssertResponseContainsExpectedGroups();
     }

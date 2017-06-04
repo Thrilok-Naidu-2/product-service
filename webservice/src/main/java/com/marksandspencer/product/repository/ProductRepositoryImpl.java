@@ -103,7 +103,7 @@ public class ProductRepositoryImpl implements ProductRepositoryCustom {
 
     private List<AggregationOperation> getMatchOperations(final String searchAttribute, final List<String> searchValues, final String filterAttribute, final String filterValue) {
         final List<AggregationOperation> aggregationOperations = new ArrayList<>();
-        if (!filterAttribute.isEmpty()) {
+        if (!filterValue.isEmpty()) {
             aggregationOperations.add(getMatchAttributeValueOperation(filterAttribute, filterValue));
         }
         aggregationOperations.add(getMatchAttributeInListOperation(searchAttribute, searchValues));
