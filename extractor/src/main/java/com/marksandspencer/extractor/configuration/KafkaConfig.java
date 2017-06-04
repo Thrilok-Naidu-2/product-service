@@ -28,10 +28,14 @@ public class KafkaConfig {
     @Value("${kafka.group}")
     private String groupId;
 
+    @Value("${kafka.concurrency}")
+    private int concurrency;
+
     @Bean
     KafkaListenerContainerFactory<ConcurrentMessageListenerContainer<String, String>> kafkaListenerContainerFactory() {
         final ConcurrentKafkaListenerContainerFactory<String, String> factory = new ConcurrentKafkaListenerContainerFactory<>();
         factory.setConsumerFactory(consumerFactory());
+        factory.setConcurrency(concurrency);
         factory.getContainerProperties().setPollTimeout(10000);
         return factory;
     }
