@@ -545,6 +545,23 @@ public class ProductControllerTest {
 	}
 
 	@Test
+	public void shouldGetProductIdsGroupedByParentProductIdWithStrokeFilterByPostItemIdsForJson() {
+		when(productService.getProductIdsWithAttributeInGroupsWithStrokeFilter(ATTRIBUTE_PARENT_PRODUCT_ID, ATTRIBUTE_ITEM_ID, Arrays.asList(ITEM_ID_1, ITEM_ID_2), STROKE)).thenReturn(groupedProductIdsList);
+
+		given()
+				.accept(MediaType.APPLICATION_JSON_VALUE)
+				.contentType(ContentType.JSON)
+				.queryParam(PARAMETER_GROUPING, ATTRIBUTE_PARENT_PRODUCT_ID)
+				.queryParam(PARAMETER_STROKE, STROKE)
+				.body("{\"itemId\": [\"" + ITEM_ID_1 + "\", \"" + ITEM_ID_2 + "\"]}")
+		.when()
+				.post(GROUPED_PRODUCT_IDS_PATH)
+		.then()
+				.statusCode(SC_OK)
+				.body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_POST_ITEM_IDS_GROUP_200_SCHEMA_JSON));
+	}
+
+	@Test
 	public void shouldGet400ForProductIdsGroupedByUnsupportedGroupByPostItemIdsForJson() {
 		when(productService.getProductIdsWithAttributeInGroupsWithStrokeFilter(ATTRIBUTE_WEIGHT, ATTRIBUTE_ITEM_ID, Arrays.asList(ITEM_ID_1, ITEM_ID_2), "")).thenThrow(new ValidationException(ATTRIBUTE_WEIGHT + " is not supported."));
 

@@ -70,6 +70,8 @@ public class ProductServiceTest {
 
 	private static final String ATTRIBUTE_STROKE = "strokeNumber";
 
+	private static final String ATTRIBUTE_PARENT_PRODUCT_ID = "parentProductId";
+
 	private static final String ATTRIBUTE_ITEM_ID = "itemId";
 
 	private static final int PAGE_NO = 0;
@@ -326,6 +328,17 @@ public class ProductServiceTest {
 
 		verify(productRepository, times(1)).findProductIdsWithAttributeInGroupsWithStrokeFilter(anyString(), anyString(), anyList(), anyString());
 		assertThat(groupedProductIdsList.getGroupName(), is(ATTRIBUTE_STROKE));
+		assertGroupedProductIdsListMatchesListOfGroupedProductIds(groupedProductIdsList, groupedProductIds);
+	}
+
+	@Test
+	public void shouldGetProductIdsGroupedByParentProductIdWithStrokeFilterByPostItemIdsForJson() {
+		List<GroupedProductIds> groupedProductIds = ProductFactory.getGroupedProductIds();
+		when(productRepository.findProductIdsWithAttributeInGroupsWithStrokeFilter(ATTRIBUTE_PARENT_PRODUCT_ID, ATTRIBUTE_ITEM_ID, itemIds, STROKE)).thenReturn(groupedProductIds);
+		final GroupedProductIdsList groupedProductIdsList = productService.getProductIdsWithAttributeInGroupsWithStrokeFilter(ATTRIBUTE_PARENT_PRODUCT_ID, ATTRIBUTE_ITEM_ID, itemIds, STROKE);
+
+		verify(productRepository, times(1)).findProductIdsWithAttributeInGroupsWithStrokeFilter(anyString(), anyString(), anyList(), anyString());
+		assertThat(groupedProductIdsList.getGroupName(), is(ATTRIBUTE_PARENT_PRODUCT_ID));
 		assertGroupedProductIdsListMatchesListOfGroupedProductIds(groupedProductIdsList, groupedProductIds);
 	}
 
