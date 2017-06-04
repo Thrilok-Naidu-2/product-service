@@ -56,6 +56,8 @@ public class ProductGroupingAcceptanceTest {
 
     private static final String STROKE_NUMBER_2 = "mfsTest1137";
 
+    private static final String STROKE_NUMBER_ZERO_RESULTS = "mfsTest6311";
+
     private static final String COLOUR_CODE_1 = "mfsTestY0";
 
     private static final String COLOUR_CODE_2 = "mfsTestY1";
@@ -71,6 +73,8 @@ public class ProductGroupingAcceptanceTest {
     private static final String ITEM_ID_3 = "mfsTestG8-T0443V";
 
     private static final String ITEM_ID_4 = "mfsTestG8-T0444V";
+
+    private static final String ITEM_ID_ZERO_RESULTS = "mfsTestG8-T1440V";
 
     private static final String GROUP_PATH = "/api/products/v1/listing/items";
 
@@ -202,6 +206,27 @@ public class ProductGroupingAcceptanceTest {
         postAndAssertResponseContainsExpectedGroups();
     }
 
+    @Test
+    public void shouldReturnNoGroups() {
+        withParameter(PARAMETER_GROUPING, ATTRIBUTE_STROKE_NUMBER);
+        withItemIdBody(Arrays.asList(ITEM_ID_ZERO_RESULTS));
+
+        expectGroupingBy(ATTRIBUTE_STROKE_NUMBER);
+
+        postAndAssertResponseContainsNoGroups();
+    }
+
+    @Test
+    public void shouldReturnNoGroupsByParentProductIdFilteredByStrokeNumber() {
+        withParameter(PARAMETER_GROUPING, ATTRIBUTE_PARENT_PRODUCT_ID);
+        withParameter(PARAMETER_STROKE, STROKE_NUMBER_ZERO_RESULTS);
+        withItemIdBody(Arrays.asList(ITEM_ID_1, ITEM_ID_4));
+
+        expectGroupingBy(ATTRIBUTE_PARENT_PRODUCT_ID);
+
+        postAndAssertResponseContainsNoGroups();
+    }
+
     private void buildTestFixure() {
         initialData = (int) productRepository.count();
 
@@ -258,6 +283,11 @@ public class ProductGroupingAcceptanceTest {
         assertResponseHasExpectedGroups(response);
     }
 
+    private void postAndAssertResponseContainsNoGroups() {
+        final ValidatableResponse response = postAndAssertSuccess(parameters, body);
+        assertResponseHasNoGroups(response);
+    }
+
     private ValidatableResponse postAndAssertSuccess(final Map<String, ?> parametersMap, final Object postBody) {
         return
                 given()
@@ -283,6 +313,10 @@ public class ProductGroupingAcceptanceTest {
             groups.body("[%d].productIds", withArgs(i), containsInAnyOrder(expectedGroupValues.toArray(new String[expectedGroupValues.size()])));
             i++;
         }
+    }
+
+    private void assertResponseHasNoGroups(final ValidatableResponse response) {
+        response.body(expectedGroupingBy + ".size()", is(0));
     }
 
 }

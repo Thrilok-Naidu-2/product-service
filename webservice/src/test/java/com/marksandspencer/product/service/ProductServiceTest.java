@@ -267,9 +267,9 @@ public class ProductServiceTest {
 
 	@Test
 	public void shouldGetProductByItemIdList() {
-		when(productRepository.findByAttributeIn(defaultPageRequest, "itemId", itemIds)).thenReturn(defaultPageProductsList);
+		when(productRepository.findByAttributeIn(defaultPageRequest, ATTRIBUTE_ITEM_ID, itemIds)).thenReturn(defaultPageProductsList);
 
-		final Page<ProductListing> listing = productService.getProductListingByAttribute(defaultPageRequest, "itemId", itemIds);
+		final Page<ProductListing> listing = productService.getProductListingByAttribute(defaultPageRequest, ATTRIBUTE_ITEM_ID, itemIds);
 
 		assertPagedListingSimilarToPagedList(listing, defaultPageProductsList);
 	}
@@ -277,9 +277,9 @@ public class ProductServiceTest {
 
 	@Test
 	public void shouldGetProductByItemIdListAndStroke() {
-		when(productRepository.findByFilteredAttributeIn(defaultPageRequest, "itemId", itemIds, "strokeNumber", STROKE)).thenReturn(defaultPageProductsList);
+		when(productRepository.findByFilteredAttributeIn(defaultPageRequest, ATTRIBUTE_ITEM_ID, itemIds, ATTRIBUTE_STROKE, STROKE)).thenReturn(defaultPageProductsList);
 
-		final Page<ProductListing> listing = productService.getProductListingByAttributeWithOptionalFilter(defaultPageRequest, "itemId", itemIds, "strokeNumber", STROKE);
+		final Page<ProductListing> listing = productService.getProductListingByAttributeWithOptionalFilter(defaultPageRequest, ATTRIBUTE_ITEM_ID, itemIds, ATTRIBUTE_STROKE, STROKE);
 
 		assertPagedListingSimilarToPagedList(listing, defaultPageProductsList);
 	}
@@ -322,7 +322,7 @@ public class ProductServiceTest {
 
 	@Test
 	public void shouldGetProductIdsGroupedByStrokeByPostItemIdsForJson() {
-		List<GroupedProductIds> groupedProductIds = ProductFactory.getGroupedProductIds();
+		final List<GroupedProductIds> groupedProductIds = ProductFactory.getGroupedProductIds();
 		when(productRepository.findProductIdsWithAttributeInGroupsWithStrokeFilter(ATTRIBUTE_STROKE, ATTRIBUTE_ITEM_ID, itemIds, "")).thenReturn(groupedProductIds);
 		final GroupedProductIdsList groupedProductIdsList = productService.getProductIdsWithAttributeInGroupsWithStrokeFilter(ATTRIBUTE_STROKE, ATTRIBUTE_ITEM_ID, itemIds, "");
 
@@ -333,7 +333,7 @@ public class ProductServiceTest {
 
 	@Test
 	public void shouldGetProductIdsGroupedByParentProductIdWithStrokeFilterByPostItemIdsForJson() {
-		List<GroupedProductIds> groupedProductIds = ProductFactory.getGroupedProductIds();
+		final List<GroupedProductIds> groupedProductIds = ProductFactory.getGroupedProductIds();
 		when(productRepository.findProductIdsWithAttributeInGroupsWithStrokeFilter(ATTRIBUTE_PARENT_PRODUCT_ID, ATTRIBUTE_ITEM_ID, itemIds, STROKE)).thenReturn(groupedProductIds);
 		final GroupedProductIdsList groupedProductIdsList = productService.getProductIdsWithAttributeInGroupsWithStrokeFilter(ATTRIBUTE_PARENT_PRODUCT_ID, ATTRIBUTE_ITEM_ID, itemIds, STROKE);
 
@@ -342,7 +342,7 @@ public class ProductServiceTest {
 		assertGroupedProductIdsListMatchesListOfGroupedProductIds(groupedProductIdsList, groupedProductIds);
 	}
 
-	private void assertGroupedProductIdsListMatchesListOfGroupedProductIds(GroupedProductIdsList groupedProductIdsList, List<GroupedProductIds> groupedProductIds) {
+	private void assertGroupedProductIdsListMatchesListOfGroupedProductIds(final GroupedProductIdsList groupedProductIdsList, final List<GroupedProductIds> groupedProductIds) {
 		final List<GroupedProductIds> actualGroupedProductIdsList = groupedProductIdsList.getGroupedProductIds();
 		final int actualGroupedProductIdsListSize = actualGroupedProductIdsList.size();
 		assertThat(actualGroupedProductIdsListSize, is(groupedProductIds.size()));

@@ -134,6 +134,12 @@ public class ProductControllerTest {
 
 	private static final int PAGE_TOTAL_ELEMENTS = 10;
 
+	// request bodies should probably be extracted into their own files
+	// in the meantime, these are required to pass checkstyle
+	private static final String JSON_LIST_OBJECT_END = "\"]}";
+
+	private static final String JSON_LIST_SEPARATOR = "\", \"";
+
 	private final Product defaultProduct = ProductFactory.getProduct();
 
 	private final PageImpl<ProductListing> defaultProductList = ProductFactory.getProductList();
@@ -365,7 +371,7 @@ public class ProductControllerTest {
 				.contentType(ContentType.JSON)
 				.queryParam(PARAMETER_PAGE_NO, PAGE_NO)
 				.queryParam(PARAMETER_PAGE_SIZE, PAGE_SIZE)
-				.body("{ \"itemId\": [\"" + ITEM_ID_1 + "\", \"" + ITEM_ID_2 + "\"]}")
+				.body("{ \"itemId\": [\"" + ITEM_ID_1 + JSON_LIST_SEPARATOR + ITEM_ID_2 + JSON_LIST_OBJECT_END)
 		.when()
 				.post(DETAILS_ITEMID_PATH)
 		.then()
@@ -404,7 +410,7 @@ public class ProductControllerTest {
 				.queryParam(PARAMETER_STROKE, STROKE)
 				.queryParam(PARAMETER_PAGE_NO, PAGE_NO)
 				.queryParam(PARAMETER_PAGE_SIZE, PAGE_SIZE)
-				.body("{ \"itemId\": [\"" + ITEM_ID_1 + "\", \"" + ITEM_ID_2 + "\"]}")
+				.body("{ \"itemId\": [\"" + ITEM_ID_1 + JSON_LIST_SEPARATOR + ITEM_ID_2 + JSON_LIST_OBJECT_END)
 		.when()
 				.post(DETAILS_ITEMID_PATH)
 		.then()
@@ -520,7 +526,7 @@ public class ProductControllerTest {
 				.accept(MediaType.APPLICATION_JSON_VALUE)
 				.contentType(ContentType.JSON)
 				.queryParam(PARAMETER_GROUPING, ATTRIBUTE_STROKE_NUMBER)
-				.body("{\"itemId\": [\"" + ITEM_ID_1 + "\", \"" + ITEM_ID_2 + "\"]}")
+				.body("{\"itemId\": [\"" + ITEM_ID_1 + JSON_LIST_SEPARATOR + ITEM_ID_2 + JSON_LIST_OBJECT_END)
 		.when()
 				.post(GROUPED_PRODUCT_IDS_PATH)
 		.then()
@@ -536,7 +542,7 @@ public class ProductControllerTest {
 				.accept(MediaType.APPLICATION_JSON_VALUE)
 				.contentType(ContentType.JSON)
 				.queryParam(PARAMETER_GROUPING, ATTRIBUTE_PARENT_PRODUCT_ID)
-				.body("{\"itemId\": [\"" + ITEM_ID_1 + "\", \"" + ITEM_ID_2 + "\"]}")
+				.body("{\"itemId\": [\"" + ITEM_ID_1 + JSON_LIST_SEPARATOR + ITEM_ID_2 + JSON_LIST_OBJECT_END)
 		.when()
 				.post(GROUPED_PRODUCT_IDS_PATH)
 		.then()
@@ -553,7 +559,7 @@ public class ProductControllerTest {
 				.contentType(ContentType.JSON)
 				.queryParam(PARAMETER_GROUPING, ATTRIBUTE_PARENT_PRODUCT_ID)
 				.queryParam(PARAMETER_STROKE, STROKE)
-				.body("{\"itemId\": [\"" + ITEM_ID_1 + "\", \"" + ITEM_ID_2 + "\"]}")
+				.body("{\"itemId\": [\"" + ITEM_ID_1 + JSON_LIST_SEPARATOR + ITEM_ID_2 + JSON_LIST_OBJECT_END)
 		.when()
 				.post(GROUPED_PRODUCT_IDS_PATH)
 		.then()
@@ -569,7 +575,7 @@ public class ProductControllerTest {
 				.accept(MediaType.APPLICATION_JSON_VALUE)
 				.contentType(ContentType.JSON)
 				.queryParam(PARAMETER_GROUPING, ATTRIBUTE_WEIGHT)
-				.body("{\"itemId\": [\"" + ITEM_ID_1 + "\", \"" + ITEM_ID_2 + "\"]}")
+				.body("{\"itemId\": [\"" + ITEM_ID_1 + JSON_LIST_SEPARATOR + ITEM_ID_2 + JSON_LIST_OBJECT_END)
 		.when()
 				.post(GROUPED_PRODUCT_IDS_PATH)
 		.then()
