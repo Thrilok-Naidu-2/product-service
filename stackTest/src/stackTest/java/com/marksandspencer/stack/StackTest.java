@@ -5,6 +5,7 @@ import io.restassured.config.RestAssuredConfig;
 import io.restassured.config.SSLConfig;
 import junit.framework.TestCase;
 import org.joda.time.DateTime;
+import org.joda.time.DateTimeZone;
 import org.junit.Before;
 import org.junit.Test;
 import org.junit.runner.RunWith;
@@ -73,7 +74,7 @@ public class StackTest {
 		final SecurityConfig.User user = securityConfig.getUser();
 		RestAssured.authentication = basic(user.getName(), user.getPassword());
 		sampleResourceUri = StackTest.class.getClassLoader().getResource("sample-product.xml");
-		dynamicAttributeValue = DateTime.now().toString();
+		dynamicAttributeValue = DateTime.now(DateTimeZone.UTC).toString();
 	}
 
 	@Test
@@ -93,7 +94,6 @@ public class StackTest {
 	}
 
 	private void simpleSend(final String editedMessage) {
-		System.out.println("Sending message");
 		jmsTemplate.send(new MessageCreator() {
 			public Message createMessage(final Session session) throws JMSException {
 				return session.createTextMessage(editedMessage);
@@ -124,7 +124,7 @@ public class StackTest {
 	private void timeWait() {
 		try {
 			System.out.println("Sleeping");
-			Thread.sleep(800);
+			Thread.sleep(15000);
 			System.out.println("Awake");
 		} catch (InterruptedException e) {
 			e.printStackTrace();

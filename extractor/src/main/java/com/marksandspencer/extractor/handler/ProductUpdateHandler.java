@@ -41,6 +41,8 @@ public class ProductUpdateHandler {
 
     public static final String pathToResource = "/api/products/";
 
+    public static final String pathToProduct = "id/";
+
     public static final String version = "v1/";
 
     public void processMessage(final Product product, final Product existingProduct) {
@@ -105,7 +107,7 @@ public class ProductUpdateHandler {
             objectNode.set("event" , new POJONode(event));
 
             final String eventString = mapper.writeValueAsString(objectNode);
-            eventHubService.sendEvent(eventString);
+//            eventHubService.sendEvent(eventString);
 
 
         } catch (Exception e) {
@@ -115,7 +117,7 @@ public class ProductUpdateHandler {
     }
 
     private String generateUri(final Product product) {
-        final String apiKey = baseUrl + pathToResource + version + product.getProductId();
+        final String apiKey = baseUrl + pathToResource + version + pathToProduct + product.getProductId();
         return apiKey;
     }
 
