@@ -323,44 +323,44 @@ public class ProductServiceTest {
 	}
 
 	@Test
-	public void shouldGetProductIdsGroupedByStrokeByPostItemIdsForJson() {
-		final List<Group> groupedProductIds = ProductFactory.getGroups();
-		when(productRepository.findGroupsByGroupingWithAttributeWithOptionalFilter(ATTRIBUTE_STROKE, ATTRIBUTE_ITEM_ID, itemIds, ATTRIBUTE_STROKE, "")).thenReturn(groupedProductIds);
+	public void shouldGetProductIdsWithItemIdGroupedByStrokeByPostItemIdsForJson() {
+		final List<Group> groups = ProductFactory.getGroups();
+		when(productRepository.findGroupsByGroupingWithAttributeWithOptionalFilter(ATTRIBUTE_STROKE, ATTRIBUTE_ITEM_ID, itemIds, ATTRIBUTE_STROKE, "")).thenReturn(groups);
 		final GroupList groupList = productService.getGroupsByGroupingWithAttributeWithOptionalFilter(ATTRIBUTE_STROKE, ATTRIBUTE_ITEM_ID, itemIds, ATTRIBUTE_STROKE, "");
 
 		verify(productRepository, times(1)).findGroupsByGroupingWithAttributeWithOptionalFilter(anyString(), anyString(), anyList(), anyString(), anyString());
 		assertThat(groupList.getGroupName(), is(ATTRIBUTE_STROKE));
-		assertGroupedProductIdsListMatchesListOfGroupedProductIds(groupList, groupedProductIds);
+		assertGroupsMatchesListOfGroups(groupList, groups);
 	}
 
 	@Test
-	public void shouldGetProductIdsGroupedByParentProductIdWithOptionalFilterByPostItemIdsForJson() {
+	public void shouldGetGroupsGroupedByParentProductIdWithItemIdWithStrokeByPostItemIdsForJson() {
 		final List<Group> groupedProductIds = ProductFactory.getGroups();
 		when(productRepository.findGroupsByGroupingWithAttributeWithOptionalFilter(ATTRIBUTE_PARENT_PRODUCT_ID, ATTRIBUTE_ITEM_ID, itemIds, ATTRIBUTE_STROKE, STROKE)).thenReturn(groupedProductIds);
 		final GroupList groupList = productService.getGroupsByGroupingWithAttributeWithOptionalFilter(ATTRIBUTE_PARENT_PRODUCT_ID, ATTRIBUTE_ITEM_ID, itemIds, ATTRIBUTE_STROKE, STROKE);
 
 		verify(productRepository, times(1)).findGroupsByGroupingWithAttributeWithOptionalFilter(anyString(), anyString(), anyList(), anyString(), anyString());
 		assertThat(groupList.getGroupName(), is(ATTRIBUTE_PARENT_PRODUCT_ID));
-		assertGroupedProductIdsListMatchesListOfGroupedProductIds(groupList, groupedProductIds);
+		assertGroupsMatchesListOfGroups(groupList, groupedProductIds);
 	}
 
 	@Test
-	public void shouldGetNestedGroupedProductIdsWithByPostItemIdsForJson() {
-		final List<Group> nestedGroupedProductIds = ProductFactory.getNestedGroups();
-		when(productRepository.findNestedGroupsByGroupingsWithAttributeWithOptionalFilter(ATTRIBUTE_STROKE, ATTRIBUTE_COLOUR_CODE, ATTRIBUTE_ITEM_ID, itemIds, ATTRIBUTE_STROKE, STROKE)).thenReturn(nestedGroupedProductIds);
+	public void shouldGetNestedGroupsForJson() {
+		final List<Group> nestedGroups = ProductFactory.getNestedGroups();
+		when(productRepository.findNestedGroupsByGroupingsWithAttributeWithOptionalFilter(ATTRIBUTE_STROKE, ATTRIBUTE_COLOUR_CODE, ATTRIBUTE_ITEM_ID, itemIds, ATTRIBUTE_STROKE, STROKE)).thenReturn(nestedGroups);
 		final GroupList groupList = productService.getGroupsByGroupingWithAttributeWithOptionalFilter(ATTRIBUTE_COLOUR_CODE, ATTRIBUTE_ITEM_ID, itemIds, ATTRIBUTE_STROKE, STROKE);
 
 		verify(productRepository, times(1)).findNestedGroupsByGroupingsWithAttributeWithOptionalFilter(anyString(), anyString(), anyString(), anyList(), anyString(), anyString());
 		assertThat(groupList.getGroupName(), is(ATTRIBUTE_COLOUR_CODE));
-		assertGroupedProductIdsListMatchesListOfGroupedProductIds(groupList, nestedGroupedProductIds);
+		assertGroupsMatchesListOfGroups(groupList, nestedGroups);
 	}
 
-	private void assertGroupedProductIdsListMatchesListOfGroupedProductIds(final GroupList groupList, final List<Group> groupedProductIds) {
-		final List<Group> actualGroupList = groupList.getGroups();
-		final int actualGroupedProductIdsListSize = actualGroupList.size();
-		assertThat(actualGroupedProductIdsListSize, is(groupedProductIds.size()));
-		for (int i = 0; i < actualGroupedProductIdsListSize; i++) {
-			assertThat(actualGroupList.get(i), is(groupedProductIds.get(i)));
+	private void assertGroupsMatchesListOfGroups(final GroupList actualGroups, final List<Group> expectedGroups) {
+		final List<Group> actualGroupList = actualGroups.getGroups();
+		final int actualGroupsSize = actualGroupList.size();
+		assertThat(actualGroupsSize, is(expectedGroups.size()));
+		for (int i = 0; i < actualGroupsSize; i++) {
+			assertThat(actualGroupList.get(i), is(expectedGroups.get(i)));
 		}
 	}
 
