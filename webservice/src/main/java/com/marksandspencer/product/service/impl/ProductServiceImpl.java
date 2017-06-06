@@ -1,10 +1,10 @@
 package com.marksandspencer.product.service.impl;
 
+import com.marksandspencer.product.domain.Group;
 import com.marksandspencer.product.domain.Product;
 import com.marksandspencer.product.domain.ProductListing;
 import com.marksandspencer.product.domain.request.Grouping;
-import com.marksandspencer.product.domain.GroupedProductIds;
-import com.marksandspencer.product.domain.wrappers.response.GroupedProductIdsList;
+import com.marksandspencer.product.domain.wrappers.response.GroupList;
 import com.marksandspencer.product.exception.NoProductFoundException;
 import com.marksandspencer.product.exception.ProductAlreadyExistsException;
 import com.marksandspencer.product.exception.ValidationException;
@@ -113,28 +113,30 @@ public class ProductServiceImpl implements ProductService {
 	}
 
 	@Override
-	public GroupedProductIdsList getProductIdsWithAttributeInGroupsWithOptionalFilter(final String group, final String searchAttribute, final List<String> searchValues, final String filter, final String filterValue) {
-		checkValidEnum(Grouping.class, group);
-		final List<GroupedProductIds> groupedProductIdsList;
-		if (Grouping.colourCode.name().equals(group)) {
-			groupedProductIdsList = getProductIdsWithAttributeInNestedGroupsWithOptionalFilter("strokeNumber", group, searchAttribute, searchValues, filter, filterValue);
+	public GroupList getGroupsByGroupingWithAttributeWithOptionalFilter(final String grouping, final String searchAttribute, final List<String> searchValues, final String filter, final String filterValue) {
+		checkValidEnum(Grouping.class, grouping);
+		final List<Group> groups;
+		if (groupingIsNested(grouping)) {
+			groups = getNestedGroupsByGroupingsWithAttributeWithOptionalFilter("strokeNumber", grouping, searchAttribute, searchValues, filter, filterValue);
 		} else {
-			groupedProductIdsList = getProductIdsWithAttributeInSingleGroupsWithOptionalFilter(group, searchAttribute, searchValues, filter, filterValue);
+			groups = getSingleGroupsByGroupingWithAttributeWithOptionalFilter(grouping, searchAttribute, searchValues, filter, filterValue);
 		}
-		if (groupedProductIdsList.size() == 0) {
+		if (groups.size() == 0) {
 			throw new NoProductFoundException("Unable to find products with provided attribute values");
 		}
-		return new GroupedProductIdsList(groupedProductIdsList, group);
+		return new GroupList(groups, grouping);
 	}
 
-	public List<GroupedProductIds> getProductIdsWithAttributeInSingleGroupsWithOptionalFilter(final String group, final String searchAttribute, final List<String> searchValues, final String filter, final String filterValue) {
-		checkValidEnum(Grouping.class, group);
-		return productRepository.findProductIdsWithAttributeInGroupsWithOptionalFilter(group, searchAttribute, searchValues, filter, filterValue);
+	private boolean groupingIsNested(final String grouping) {
+		return Grouping.colourCode.name().equals(grouping);
 	}
 
-	public List<GroupedProductIds> getProductIdsWithAttributeInNestedGroupsWithOptionalFilter(final String topGroup, final String nestedGroup, final String searchAttribute, final List<String> searchValues, final String filter, final String filterValue) {
-		checkValidEnum(Grouping.class, topGroup);
-		return productRepository.findProductIdsWithAttributeInNestedGroupsWithOptionalFilter(topGroup, nestedGroup, searchAttribute, searchValues, filter, filterValue);
+	private List<Group> getSingleGroupsByGroupingWithAttributeWithOptionalFilter(final String grouping, final String searchAttribute, final List<String> searchValues, final String filter, final String filterValue) {
+		return productRepository.findGroupsByGroupingWithAttributeWithOptionalFilter(grouping, searchAttribute, searchValues, filter, filterValue);
+	}
+
+	private List<Group> getNestedGroupsByGroupingsWithAttributeWithOptionalFilter(final String topGrouping, final String nestedGrouping, final String searchAttribute, final List<String> searchValues, final String filter, final String filterValue) {
+		return productRepository.findNestedGroupsByGroupingsWithAttributeWithOptionalFilter(topGrouping, nestedGrouping, searchAttribute, searchValues, filter, filterValue);
 	}
 
 	@Override

@@ -11,8 +11,8 @@ import java.util.List;
 /**
  * A set of product IDs, or grouped product IDs, grouped by an attribute.
  */
-@JsonSerialize(using = GroupedProductIds.CustomSerializer.class)
-public class GroupedProductIds {
+@JsonSerialize(using = Group.CustomSerializer.class)
+public class Group {
     /**
      * The group of these product IDs.
      * The custom serializer for this class essentially plugs in a
@@ -25,7 +25,7 @@ public class GroupedProductIds {
      * The custom serializer for this class essentially plugs in a
      * @JsonProperty(nestedGroupName) here.
      */
-    private List<GroupedProductIds> nestedGroups;
+    private List<Group> nestedGroups;
 
     /**
      * All product IDs for products that are sorted into this group.
@@ -37,15 +37,15 @@ public class GroupedProductIds {
      * The name of the group the product IDs are sorted into.
      * Used in serialization.
      */
-    private String groupName;
+    private String grouping;
 
     /**
      * The name of the nested group the product IDs are sorted into.
      * Used in serialization.
      */
-    private String nestedGroupName;
+    private String nestedGrouping;
 
-    public GroupedProductIds() {
+    public Group() {
     }
 
     public String getGroup() {
@@ -56,11 +56,11 @@ public class GroupedProductIds {
         this.group = group;
     }
 
-    public List<GroupedProductIds> getNestedGroups() {
+    public List<Group> getNestedGroups() {
         return nestedGroups;
     }
 
-    public void setNestedGroups(final List<GroupedProductIds> nestedGroups) {
+    public void setNestedGroups(final List<Group> nestedGroups) {
         this.nestedGroups = nestedGroups;
     }
 
@@ -72,51 +72,51 @@ public class GroupedProductIds {
         this.productIds = productIds;
     }
 
-    public String getGroupName() {
-        return groupName;
+    public String getGrouping() {
+        return grouping;
     }
 
-    public void setGroupName(final String groupName) {
-        this.groupName = groupName;
+    public void setGrouping(final String grouping) {
+        this.grouping = grouping;
     }
 
-    public String getNestedGroupName() {
-        return nestedGroupName;
+    public String getNestedGrouping() {
+        return nestedGrouping;
     }
 
-    public void setNestedGroupName(final String nestedGroupName) {
-        this.nestedGroupName = nestedGroupName;
+    public void setNestedGrouping(final String nestedGrouping) {
+        this.nestedGrouping = nestedGrouping;
     }
 
     @Override
     public String toString() {
-        return "GroupedProductIds{"
+        return "Group{"
                 + "group=" + group
                 + "nestedGroups=" + nestedGroups
                 + "productIds=" + productIds
-                + "groupName=" + groupName
-                + "nestedGroupName=" + nestedGroupName
+                + "grouping=" + grouping
+                + "nestedGrouping=" + nestedGrouping
                 + '}';
     }
 
     public static class CustomSerializer extends JsonSerializer<Object> {
         public void serialize(final Object value, final JsonGenerator jgen, final SerializerProvider provider) throws IOException {
-            if (value instanceof GroupedProductIds) {
-                final GroupedProductIds o = (GroupedProductIds) value;
+            if (value instanceof Group) {
+                final Group o = (Group) value;
                 jgen.writeStartObject();
 
                 // use the value of group name as the label for the group these product IDs are in
-                jgen.writeObjectField(o.getGroupName(), o.getGroup());
+                jgen.writeObjectField(o.getGrouping(), o.getGroup());
                 // if we have nested groups, use that nested group's name as the label
                 // otherwise we can just display the product IDs in this group
-                final String arrayFieldName = o.getNestedGroups() == null ? "productIds" : o.getNestedGroupName();
+                final String arrayFieldName = o.getNestedGroups() == null ? "productIds" : o.getNestedGrouping();
                 jgen.writeArrayFieldStart(arrayFieldName);
                 if (o.getNestedGroups() == null) {
                     for (String e : o.getProductIds()) {
                         jgen.writeObject(e);
                     }
                 } else {
-                    for (GroupedProductIds e : o.getNestedGroups()) {
+                    for (Group e : o.getNestedGroups()) {
                         jgen.writeObject(e);
                     }
                 }

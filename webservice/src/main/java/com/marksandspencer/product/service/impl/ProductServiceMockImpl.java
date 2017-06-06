@@ -2,7 +2,7 @@ package com.marksandspencer.product.service.impl;
 
 import com.marksandspencer.product.domain.Product;
 import com.marksandspencer.product.domain.ProductListing;
-import com.marksandspencer.product.domain.wrappers.response.GroupedProductIdsList;
+import com.marksandspencer.product.domain.wrappers.response.GroupList;
 import com.marksandspencer.product.factory.ProductFactory;
 import com.marksandspencer.product.service.ProductService;
 import org.springframework.data.domain.Page;
@@ -44,8 +44,8 @@ public class ProductServiceMockImpl implements ProductService {
 	}
 
 	@Override
-	public GroupedProductIdsList getProductIdsWithAttributeInGroupsWithOptionalFilter(final String group, final String searchAttribute, final List<String> searchValues, final String filter, final String filterValue) {
-		return ProductFactory.getGroupedProductIdsList();
+	public GroupList getGroupsByGroupingWithAttributeWithOptionalFilter(final String group, final String searchAttribute, final List<String> searchValues, final String filter, final String filterValue) {
+		return ProductFactory.getGroupList();
 	}
 
 	@Override

@@ -3,7 +3,7 @@ package com.marksandspencer.product.controller;
 
 import com.marksandspencer.product.domain.Product;
 import com.marksandspencer.product.domain.ProductListing;
-import com.marksandspencer.product.domain.wrappers.response.GroupedProductIdsList;
+import com.marksandspencer.product.domain.wrappers.response.GroupList;
 import com.marksandspencer.product.exception.NoProductFoundException;
 import com.marksandspencer.product.exception.ValidationException;
 import com.marksandspencer.product.factory.ProductFactory;
@@ -152,9 +152,9 @@ public class ProductControllerTest {
 
 	final PageImpl<ProductListing> pagedProductList = new PageImpl<>(defaultProductList.getContent(), pageRequest, PAGE_TOTAL_ELEMENTS);
 
-	final GroupedProductIdsList groupedProductIdsList = ProductFactory.getGroupedProductIdsList();
+	final GroupList groupList = ProductFactory.getGroupList();
 
-	final GroupedProductIdsList nestedGroupedProductIdsList = ProductFactory.getNestedGroupedProductIdsList();
+	final GroupList nestedGroupList = ProductFactory.getNestedGroupList();
 
 	private final ProductService productService = mock(ProductServiceImpl.class);
 
@@ -526,7 +526,7 @@ public class ProductControllerTest {
 
 	@Test
 	public void shouldGetProductIdsGroupedByStrokeByPostItemIdsForJson() {
-		when(productService.getProductIdsWithAttributeInGroupsWithOptionalFilter(ATTRIBUTE_STROKE_NUMBER, ATTRIBUTE_ITEM_ID, Arrays.asList(ITEM_ID_1, ITEM_ID_2), ATTRIBUTE_STROKE_NUMBER, "")).thenReturn(groupedProductIdsList);
+		when(productService.getGroupsByGroupingWithAttributeWithOptionalFilter(ATTRIBUTE_STROKE_NUMBER, ATTRIBUTE_ITEM_ID, Arrays.asList(ITEM_ID_1, ITEM_ID_2), ATTRIBUTE_STROKE_NUMBER, "")).thenReturn(groupList);
 
 		given()
 				.accept(MediaType.APPLICATION_JSON_VALUE)
@@ -542,7 +542,7 @@ public class ProductControllerTest {
 
 	@Test
 	public void shouldGetProductIdsGroupedByParentProductIdByPostItemIdsForJson() {
-		when(productService.getProductIdsWithAttributeInGroupsWithOptionalFilter(ATTRIBUTE_PARENT_PRODUCT_ID, ATTRIBUTE_ITEM_ID, Arrays.asList(ITEM_ID_1, ITEM_ID_2), ATTRIBUTE_STROKE_NUMBER, "")).thenReturn(groupedProductIdsList);
+		when(productService.getGroupsByGroupingWithAttributeWithOptionalFilter(ATTRIBUTE_PARENT_PRODUCT_ID, ATTRIBUTE_ITEM_ID, Arrays.asList(ITEM_ID_1, ITEM_ID_2), ATTRIBUTE_STROKE_NUMBER, "")).thenReturn(groupList);
 
 		given()
 				.accept(MediaType.APPLICATION_JSON_VALUE)
@@ -558,7 +558,7 @@ public class ProductControllerTest {
 
 	@Test
 	public void shouldGetProductIdsGroupedByParentProductIdwithOptionalFilterByPostItemIdsForJson() {
-		when(productService.getProductIdsWithAttributeInGroupsWithOptionalFilter(ATTRIBUTE_PARENT_PRODUCT_ID, ATTRIBUTE_ITEM_ID, Arrays.asList(ITEM_ID_1, ITEM_ID_2), ATTRIBUTE_STROKE_NUMBER, STROKE)).thenReturn(groupedProductIdsList);
+		when(productService.getGroupsByGroupingWithAttributeWithOptionalFilter(ATTRIBUTE_PARENT_PRODUCT_ID, ATTRIBUTE_ITEM_ID, Arrays.asList(ITEM_ID_1, ITEM_ID_2), ATTRIBUTE_STROKE_NUMBER, STROKE)).thenReturn(groupList);
 
 		given()
 				.accept(MediaType.APPLICATION_JSON_VALUE)
@@ -575,7 +575,7 @@ public class ProductControllerTest {
 
 	@Test
 	public void shouldGet400ForProductIdsGroupedByUnsupportedGroupByPostItemIdsForJson() {
-		when(productService.getProductIdsWithAttributeInGroupsWithOptionalFilter(ATTRIBUTE_WEIGHT, ATTRIBUTE_ITEM_ID, Arrays.asList(ITEM_ID_1, ITEM_ID_2), ATTRIBUTE_STROKE_NUMBER, "")).thenThrow(new ValidationException(ATTRIBUTE_WEIGHT + " is not supported."));
+		when(productService.getGroupsByGroupingWithAttributeWithOptionalFilter(ATTRIBUTE_WEIGHT, ATTRIBUTE_ITEM_ID, Arrays.asList(ITEM_ID_1, ITEM_ID_2), ATTRIBUTE_STROKE_NUMBER, "")).thenThrow(new ValidationException(ATTRIBUTE_WEIGHT + " is not supported."));
 
 		given()
 				.accept(MediaType.APPLICATION_JSON_VALUE)
@@ -591,7 +591,7 @@ public class ProductControllerTest {
 
 	@Test
 	public void shouldGetNestedProductIdsByPostItemIdsForJson() {
-		when(productService.getProductIdsWithAttributeInGroupsWithOptionalFilter(ATTRIBUTE_COLOUR_CODE, ATTRIBUTE_ITEM_ID, Arrays.asList(ITEM_ID_1, ITEM_ID_2), ATTRIBUTE_STROKE_NUMBER, "")).thenReturn(nestedGroupedProductIdsList);
+		when(productService.getGroupsByGroupingWithAttributeWithOptionalFilter(ATTRIBUTE_COLOUR_CODE, ATTRIBUTE_ITEM_ID, Arrays.asList(ITEM_ID_1, ITEM_ID_2), ATTRIBUTE_STROKE_NUMBER, "")).thenReturn(nestedGroupList);
 
 		given()
 				.accept(MediaType.APPLICATION_JSON_VALUE)

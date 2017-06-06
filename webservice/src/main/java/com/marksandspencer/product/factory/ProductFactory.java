@@ -1,10 +1,10 @@
 package com.marksandspencer.product.factory;
 
-import com.marksandspencer.product.domain.GroupedProductIds;
+import com.marksandspencer.product.domain.Group;
 import com.marksandspencer.product.domain.Product;
 import com.marksandspencer.product.domain.ProductForm;
 import com.marksandspencer.product.domain.ProductListing;
-import com.marksandspencer.product.domain.wrappers.response.GroupedProductIdsList;
+import com.marksandspencer.product.domain.wrappers.response.GroupList;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.data.domain.PageImpl;
 
@@ -80,50 +80,50 @@ public class ProductFactory {
 		return productIds;
 	}
 
-	public static List<GroupedProductIds> getGroupedProductIds() {
-		final List<GroupedProductIds> groupedProductIdsList = new ArrayList<>();
+	public static List<Group> getGroups() {
+		final List<Group> groupList = new ArrayList<>();
 
-		final GroupedProductIds groupedProductIds1 = new GroupedProductIds();
-		groupedProductIds1.setGroupName("strokeNumber");
-		groupedProductIds1.setGroup("1111");
-		groupedProductIds1.setProductIds(getProductIdList(DEFAULT_PRODUCT_ID));
+		final Group group1 = new Group();
+		group1.setGrouping("strokeNumber");
+		group1.setGroup("1111");
+		group1.setProductIds(getProductIdList(DEFAULT_PRODUCT_ID));
 
-		final GroupedProductIds groupedProductIds2 = new GroupedProductIds();
-		groupedProductIds2.setGroupName("strokeNumber");
-		groupedProductIds2.setGroup("2222");
-		groupedProductIds2.setProductIds(getProductIdList(DEFAULT_PRODUCT_ID_2));
+		final Group group2 = new Group();
+		group2.setGrouping("strokeNumber");
+		group2.setGroup("2222");
+		group2.setProductIds(getProductIdList(DEFAULT_PRODUCT_ID_2));
 
-		groupedProductIdsList.add(groupedProductIds1);
-		groupedProductIdsList.add(groupedProductIds2);
+		groupList.add(group1);
+		groupList.add(group2);
 
-		return groupedProductIdsList;
+		return groupList;
 	}
 
-	public static GroupedProductIds nestGroupedProductIds(final List<GroupedProductIds> groupedProductIdsList, final String group) {
-		final GroupedProductIds topLevelGroup = new GroupedProductIds();
-		topLevelGroup.setGroupName("strokeNumber");
-		topLevelGroup.setNestedGroupName("colourCode");
+	public static Group nestGroups(final List<Group> groups, final String group) {
+		final Group topLevelGroup = new Group();
+		topLevelGroup.setGrouping("strokeNumber");
+		topLevelGroup.setNestedGrouping("colourCode");
 		topLevelGroup.setGroup(group);
-		topLevelGroup.setNestedGroups(groupedProductIdsList);
+		topLevelGroup.setNestedGroups(groups);
 		return topLevelGroup;
 	}
 
-	public static List<GroupedProductIds> getNestedGroupedProductIds() {
-		final List<GroupedProductIds> groupedProductIdsList = getGroupedProductIds();
-		final List<GroupedProductIds> nestedGroupedProductIdsList = new ArrayList<>();
-		nestedGroupedProductIdsList.add(nestGroupedProductIds(groupedProductIdsList, "Y0"));
-		nestedGroupedProductIdsList.add(nestGroupedProductIds(groupedProductIdsList, "Y1"));
-		return nestedGroupedProductIdsList;
+	public static List<Group> getNestedGroups() {
+		final List<Group> groupList = getGroups();
+		final List<Group> nestedGroupList = new ArrayList<>();
+		nestedGroupList.add(nestGroups(groupList, "Y0"));
+		nestedGroupList.add(nestGroups(groupList, "Y1"));
+		return nestedGroupList;
 	}
 
-	public static GroupedProductIdsList getGroupedProductIdsList() {
-		final List<GroupedProductIds> groupedProductIdsList = getGroupedProductIds();
-		return new GroupedProductIdsList(groupedProductIdsList, "strokeNumber");
+	public static GroupList getGroupList() {
+		final List<Group> groupList = getGroups();
+		return new GroupList(groupList, "strokeNumber");
 	}
 
-	public static GroupedProductIdsList getNestedGroupedProductIdsList() {
-		final List<GroupedProductIds> nestedGroupedProductIdsList = getNestedGroupedProductIds();
-		return new GroupedProductIdsList(nestedGroupedProductIdsList, "colourCode");
+	public static GroupList getNestedGroupList() {
+		final List<Group> nestedGroupList = getNestedGroups();
+		return new GroupList(nestedGroupList, "colourCode");
 	}
 
 	/**
