@@ -95,6 +95,8 @@ public class ProductGroupingAcceptanceTest {
 
     private static final String ATTRIBUTE_COLOUR_CODE = "colourCode";
 
+    private static final String LABEL_IDS = "productIds";
+
     private static final String SUCCESS_RESPONSE_JSON_SCHEMA = "contract/raml/responses/post-item-ids-group-200.schema.json";
 
     @Autowired
@@ -121,9 +123,11 @@ public class ProductGroupingAcceptanceTest {
 
     private ItemIds body = new ItemIds();
 
-    private String expectedGroupingBy;
+    private static final int EXPECTED_GROUPING_TOP_LEVEL = 1;
 
-    private String expectedNestedGroupingBy;
+    private static final int EXPECTED_GROUPING_NESTED_LEVEL = 2;
+
+    private HashMap<Integer, String> expectedGroupings = new HashMap<>();
 
     private HashMap<String, List<String>> expectedGroups = new HashMap<>();
 
@@ -154,7 +158,7 @@ public class ProductGroupingAcceptanceTest {
         withParameter(PARAMETER_GROUPING, ATTRIBUTE_STROKE_NUMBER);
         withItemIdBody(Arrays.asList(ITEM_ID_1));
 
-        expectGroupingBy(ATTRIBUTE_STROKE_NUMBER);
+        expectGrouping(EXPECTED_GROUPING_TOP_LEVEL, ATTRIBUTE_STROKE_NUMBER);
         expectGroup(STROKE_NUMBER_1, Arrays.asList(ID_1));
 
         postAndAssertResponseContainsExpectedGroups();
@@ -165,7 +169,7 @@ public class ProductGroupingAcceptanceTest {
         withParameter(PARAMETER_GROUPING, ATTRIBUTE_PARENT_PRODUCT_ID);
         withItemIdBody(Arrays.asList(ITEM_ID_1));
 
-        expectGroupingBy(ATTRIBUTE_PARENT_PRODUCT_ID);
+        expectGrouping(EXPECTED_GROUPING_TOP_LEVEL, ATTRIBUTE_PARENT_PRODUCT_ID);
         expectGroup(PARENT_PRODUCT_ID_1, Arrays.asList(ID_1));
 
         postAndAssertResponseContainsExpectedGroups();
@@ -176,7 +180,7 @@ public class ProductGroupingAcceptanceTest {
         withParameter(PARAMETER_GROUPING, ATTRIBUTE_PARENT_PRODUCT_ID);
         withItemIdBody(Arrays.asList(ITEM_ID_1, ITEM_ID_3));
 
-        expectGroupingBy(ATTRIBUTE_PARENT_PRODUCT_ID);
+        expectGrouping(EXPECTED_GROUPING_TOP_LEVEL, ATTRIBUTE_PARENT_PRODUCT_ID);
         expectGroup(PARENT_PRODUCT_ID_1, Arrays.asList(ID_1));
         expectGroup(PARENT_PRODUCT_ID_2, Arrays.asList(ID_4));
 
@@ -188,7 +192,7 @@ public class ProductGroupingAcceptanceTest {
         withParameter(PARAMETER_GROUPING, ATTRIBUTE_STROKE_NUMBER);
         withItemIdBody(Arrays.asList(ITEM_ID_1, ITEM_ID_2));
 
-        expectGroupingBy(ATTRIBUTE_STROKE_NUMBER);
+        expectGrouping(EXPECTED_GROUPING_TOP_LEVEL, ATTRIBUTE_STROKE_NUMBER);
         expectGroup(STROKE_NUMBER_1, Arrays.asList(ID_1, ID_3));
         expectGroup(STROKE_NUMBER_2, Arrays.asList(ID_2));
 
@@ -200,7 +204,7 @@ public class ProductGroupingAcceptanceTest {
         withParameter(PARAMETER_GROUPING, ATTRIBUTE_STROKE_NUMBER);
         withItemIdBody(Arrays.asList(ITEM_ID_1, ITEM_ID_2, ITEM_ID_4));
 
-        expectGroupingBy(ATTRIBUTE_STROKE_NUMBER);
+        expectGrouping(EXPECTED_GROUPING_TOP_LEVEL, ATTRIBUTE_STROKE_NUMBER);
         expectGroup(STROKE_NUMBER_1, Arrays.asList(ID_1, ID_3));
         expectGroup(STROKE_NUMBER_2, Arrays.asList(ID_2, ID_5));
 
@@ -213,7 +217,7 @@ public class ProductGroupingAcceptanceTest {
         withParameter(PARAMETER_STROKE, STROKE_NUMBER_2);
         withItemIdBody(Arrays.asList(ITEM_ID_1, ITEM_ID_4));
 
-        expectGroupingBy(ATTRIBUTE_PARENT_PRODUCT_ID);
+        expectGrouping(EXPECTED_GROUPING_TOP_LEVEL, ATTRIBUTE_PARENT_PRODUCT_ID);
         expectGroup(PARENT_PRODUCT_ID_2, Arrays.asList(ID_5));
 
         postAndAssertResponseContainsExpectedGroups();
@@ -223,8 +227,8 @@ public class ProductGroupingAcceptanceTest {
     public void shouldReturnNestedGroup() {
         withItemIdBody(Arrays.asList(ITEM_ID_1));
 
-        expectGroupingBy(ATTRIBUTE_STROKE_NUMBER);
-        expectNestedGroupingBy(ATTRIBUTE_COLOUR_CODE);
+        expectGrouping(EXPECTED_GROUPING_TOP_LEVEL, ATTRIBUTE_STROKE_NUMBER);
+        expectGrouping(EXPECTED_GROUPING_NESTED_LEVEL, ATTRIBUTE_COLOUR_CODE);
         expectGroup(STROKE_NUMBER_1, COLOUR_CODE_1, Arrays.asList(ID_1));
 
         postAndAssertResponseContainsExpectedNestedGroups();
@@ -234,8 +238,9 @@ public class ProductGroupingAcceptanceTest {
     public void shouldReturnNestedGroupsUnderOneGroup() {
         withItemIdBody(Arrays.asList(ITEM_ID_1, ITEM_ID_5));
 
-        expectGroupingBy(ATTRIBUTE_STROKE_NUMBER);
-        expectNestedGroupingBy(ATTRIBUTE_COLOUR_CODE);
+        expectGrouping(EXPECTED_GROUPING_TOP_LEVEL, ATTRIBUTE_STROKE_NUMBER);
+        expectGrouping(EXPECTED_GROUPING_NESTED_LEVEL, ATTRIBUTE_COLOUR_CODE);
+
         expectGroup(STROKE_NUMBER_1, COLOUR_CODE_1, Arrays.asList(ID_1));
         expectGroup(STROKE_NUMBER_1, COLOUR_CODE_2, Arrays.asList(ID_6));
 
@@ -246,8 +251,9 @@ public class ProductGroupingAcceptanceTest {
     public void shouldReturnNestedGroupsUnderMultipleGroups() {
         withItemIdBody(Arrays.asList(ITEM_ID_1, ITEM_ID_2, ITEM_ID_3, ITEM_ID_4, ITEM_ID_5));
 
-        expectGroupingBy(ATTRIBUTE_STROKE_NUMBER);
-        expectNestedGroupingBy(ATTRIBUTE_COLOUR_CODE);
+        expectGrouping(EXPECTED_GROUPING_TOP_LEVEL, ATTRIBUTE_STROKE_NUMBER);
+        expectGrouping(EXPECTED_GROUPING_NESTED_LEVEL, ATTRIBUTE_COLOUR_CODE);
+
         expectGroup(STROKE_NUMBER_1, COLOUR_CODE_1, Arrays.asList(ID_1, ID_4));
         expectGroup(STROKE_NUMBER_1, COLOUR_CODE_2, Arrays.asList(ID_3, ID_6));
         expectGroup(STROKE_NUMBER_2, COLOUR_CODE_1, Arrays.asList(ID_2));
@@ -261,7 +267,7 @@ public class ProductGroupingAcceptanceTest {
         withParameter(PARAMETER_GROUPING, ATTRIBUTE_STROKE_NUMBER);
         withItemIdBody(Arrays.asList(ITEM_ID_ZERO_RESULTS));
 
-        expectGroupingBy(ATTRIBUTE_STROKE_NUMBER);
+        expectGrouping(EXPECTED_GROUPING_TOP_LEVEL, ATTRIBUTE_STROKE_NUMBER);
 
         postAndAssertResponseContainsNoGroups();
     }
@@ -272,7 +278,7 @@ public class ProductGroupingAcceptanceTest {
         withParameter(PARAMETER_STROKE, STROKE_NUMBER_ZERO_RESULTS);
         withItemIdBody(Arrays.asList(ITEM_ID_1, ITEM_ID_4));
 
-        expectGroupingBy(ATTRIBUTE_PARENT_PRODUCT_ID);
+        expectGrouping(EXPECTED_GROUPING_TOP_LEVEL, ATTRIBUTE_PARENT_PRODUCT_ID);
 
         postAndAssertResponseContainsNoGroups();
     }
@@ -281,9 +287,10 @@ public class ProductGroupingAcceptanceTest {
     public void shouldReturnNoNestedGroups() {
         withItemIdBody(Arrays.asList(ITEM_ID_ZERO_RESULTS));
 
-        expectNestedGroupingBy(ATTRIBUTE_COLOUR_CODE);
+        expectGrouping(EXPECTED_GROUPING_TOP_LEVEL, ATTRIBUTE_STROKE_NUMBER);
+        expectGrouping(EXPECTED_GROUPING_NESTED_LEVEL, ATTRIBUTE_COLOUR_CODE);
 
-        postAndAssertResponseContainsNoNestedGroups();
+        postAndAssertResponseContainsNoGroups();
     }
 
     private void buildTestFixure() {
@@ -334,12 +341,8 @@ public class ProductGroupingAcceptanceTest {
         body.setItemId(itemIds);
     }
 
-    private void expectGroupingBy(final String expectedGroupingBy) {
-        this.expectedGroupingBy = expectedGroupingBy;
-    }
-
-    private void expectNestedGroupingBy(final String expectedNestedGroupingBy) {
-        this.expectedNestedGroupingBy = expectedNestedGroupingBy;
+    private void expectGrouping(final int level, final String expectedGrouping) {
+        expectedGroupings.put(level, expectedGrouping);
     }
 
     private void expectGroup(final String group, final List<String> ids) {
@@ -360,19 +363,19 @@ public class ProductGroupingAcceptanceTest {
         assertResponseHasExpectedGroups(response);
     }
 
-    private void postAndAssertResponseContainsNoGroups() {
-        final ValidatableResponse response = postAndAssertSuccess(parameters, body);
-        assertResponseHasNoGroups(response);
-    }
-
     private void postAndAssertResponseContainsExpectedNestedGroups() {
         final ValidatableResponse response = postAndAssertSuccessForNestedGroups(parameters, body);
         assertResponseHasExpectedNestedGroups(response);
     }
 
-    private void postAndAssertResponseContainsNoNestedGroups() {
-        final ValidatableResponse response = postAndAssertSuccessForNestedGroups(parameters, body);
-        assertResponseHasNoNestedGroups(response);
+    private void postAndAssertResponseContainsNoGroups() {
+        final ValidatableResponse response = hasNestedGroups() ? postAndAssertSuccessForNestedGroups(parameters, body) : postAndAssertSuccess(parameters, body);
+        final String grouping = expectedGroupings.get(expectedGroupings.size());
+        assertResponseHasNoGroups(grouping, response);
+    }
+
+    private boolean hasNestedGroups() {
+        return expectedGroupings.size() > 1;
     }
 
     private ValidatableResponse postAndAssertSuccess(final Map<String, ?> parametersMap, final Object postBody) {
@@ -394,61 +397,63 @@ public class ProductGroupingAcceptanceTest {
                         .contentType(ContentType.JSON)
                         .queryParams(parametersMap)
                         .body(postBody)
-                        .when()
+                .when()
                         .post(getNestedGroupPath())
-                        .then()
+                .then()
                         .statusCode(200);
                         //.body(matchesJsonSchemaInClasspath(SUCCESS_RESPONSE_JSON_SCHEMA));
     }
     private void assertResponseHasExpectedGroups(final ValidatableResponse response) {
-        response.body(expectedGroupingBy + ".size()", greaterThan(0));
+        final String groupingAttribute = expectedGroupings.get(EXPECTED_GROUPING_TOP_LEVEL);
+        response.body(groupingAttribute + ".size()", greaterThan(0));
 
-        final ValidatableResponse groups = response.root(expectedGroupingBy);
+        final ValidatableResponse groups = response.root(groupingAttribute);
 
         int i = 0;
         for (String expectedGroup : expectedGroups.keySet()) {
             final List<String> expectedGroupValues = expectedGroups.get(expectedGroup);
-            groups.body("[%d].%s", withArgs(i, expectedGroupingBy), is(expectedGroup));
+            groups.body("[%d].%s", withArgs(i, groupingAttribute), is(expectedGroup));
             groups.body("[%d].productIds", withArgs(i), containsInAnyOrder(expectedGroupValues.toArray(new String[expectedGroupValues.size()])));
             i++;
         }
     }
 
     private void assertResponseHasExpectedNestedGroups(final ValidatableResponse response) {
+        final String groupingAttribute = expectedGroupings.get(EXPECTED_GROUPING_NESTED_LEVEL);
         // check there are the expected number of top-level groups
-        response.body("%s.size()", withArgs(expectedNestedGroupingBy), is(expectedNestedGroups.size()));
+        response.body("%s.size()", withArgs(groupingAttribute), is(expectedNestedGroups.size()));
 
         String responseString = response.extract().response().body().asString();
-        List<HashMap<String, Object>> actualGroups = from(responseString).getList(expectedNestedGroupingBy);
+        List<HashMap<String, Object>> actualGroups = from(responseString).getList(groupingAttribute);
         // for each top-level group...
         actualGroups.forEach(actualGroup -> assertNestedGroupsAreExpected(actualGroup));
     }
 
     private void assertNestedGroupsAreExpected(HashMap<String, Object> group) {
-        String grouping = (String) group.get(expectedGroupingBy);
+        final String groupingAttribute = expectedGroupings.get(EXPECTED_GROUPING_TOP_LEVEL);
+        final String nestedGroupingAttribute = expectedGroupings.get(EXPECTED_GROUPING_NESTED_LEVEL);
+
+        String grouping = (String) group.get(groupingAttribute);
         // grab the expected nested groups for the group values
         HashMap<String, List<String>> expectedNestedGroupsForGrouping = expectedNestedGroups.get(grouping);
-        List<HashMap<String, Object>> actualNestedGroupsForGrouping = (List<HashMap<String, Object>>) group.get(expectedNestedGroupingBy);
+        List<HashMap<String, Object>> actualNestedGroupsForGrouping = (List<HashMap<String, Object>>) group.get(nestedGroupingAttribute);
         // check we have the same number of nested groups
         Assert.assertThat(actualNestedGroupsForGrouping.size(), is(expectedNestedGroupsForGrouping.size()));
 
         // check that each nested group matches
-        actualNestedGroupsForGrouping.forEach(actualNestedGroup -> assertNestedGroupIsExpected(actualNestedGroup, expectedNestedGroupsForGrouping));
+        actualNestedGroupsForGrouping.forEach(actualNestedGroup -> assertNestedGroupIsExpected(nestedGroupingAttribute, actualNestedGroup, expectedNestedGroupsForGrouping));
     }
 
-    private void assertNestedGroupIsExpected(HashMap<String, Object> group, HashMap<String, List<String>> expectedGroups) {
-        String groupValue = (String) group.get(expectedNestedGroupingBy);
+    private void assertNestedGroupIsExpected(String groupingAttribute, HashMap<String, Object> group, HashMap<String, List<String>> expectedGroups) {
+        String groupValue = (String) group.get(groupingAttribute);
         List<String> expectedProductIds = expectedGroups.get(groupValue);
-        List<String> actualProductIds = (List<String>) group.get("productIds");
+        List<String> actualProductIds = (List<String>) group.get(LABEL_IDS);
         Assert.assertThat(actualProductIds, containsInAnyOrder(expectedProductIds.toArray(new String[expectedProductIds.size()])));
     }
 
-    private void assertResponseHasNoGroups(final ValidatableResponse response) {
-        response.body(expectedGroupingBy + ".size()", is(0));
-    }
-
-    private void assertResponseHasNoNestedGroups(final ValidatableResponse response) {
-        response.body(expectedNestedGroupingBy + ".size()", is(0));
+    private void assertResponseHasNoGroups(final String groupingAttribute, final ValidatableResponse response) {
+        String responseString = response.extract().response().body().asString();
+        response.body(groupingAttribute + ".size()", is(0));
     }
 
 }
