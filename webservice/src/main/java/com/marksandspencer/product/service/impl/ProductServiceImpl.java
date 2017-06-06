@@ -115,23 +115,26 @@ public class ProductServiceImpl implements ProductService {
 	@Override
 	public GroupedProductIdsList getProductIdsWithAttributeInGroupsWithOptionalFilter(final String group, final String searchAttribute, final List<String> searchValues, final String filter, final String filterValue) {
 		checkValidEnum(Grouping.class, group);
+		final List<GroupedProductIds> groupedProductIdsList;
 		if (Grouping.colourCode.name().equals(group)) {
-			return getProductIdsWithAttributeInNestedGroupsWithOptionalFilter("strokeNumber", group, searchAttribute, searchValues, filter, filterValue);
+			groupedProductIdsList = getProductIdsWithAttributeInNestedGroupsWithOptionalFilter("strokeNumber", group, searchAttribute, searchValues, filter, filterValue);
 		} else {
-			return getProductIdsWithAttributeInSingleGroupsWithOptionalFilter(group, searchAttribute, searchValues, filter, filterValue);
+			groupedProductIdsList = getProductIdsWithAttributeInSingleGroupsWithOptionalFilter(group, searchAttribute, searchValues, filter, filterValue);
 		}
-	}
-
-	public GroupedProductIdsList getProductIdsWithAttributeInSingleGroupsWithOptionalFilter(final String group, final String searchAttribute, final List<String> searchValues, final String filter, final String filterValue) {
-		checkValidEnum(Grouping.class, group);
-		final List<GroupedProductIds> groupedProductIdsList = productRepository.findProductIdsWithAttributeInGroupsWithOptionalFilter(group, searchAttribute, searchValues, filter, filterValue);
+		if (groupedProductIdsList.size() == 0) {
+			throw new NoProductFoundException("Unable to find products with provided attribute values");
+		}
 		return new GroupedProductIdsList(groupedProductIdsList, group);
 	}
 
-	public GroupedProductIdsList getProductIdsWithAttributeInNestedGroupsWithOptionalFilter(final String topGroup, final String nestedGroup, final String searchAttribute, final List<String> searchValues, final String filter, final String filterValue) {
+	public List<GroupedProductIds> getProductIdsWithAttributeInSingleGroupsWithOptionalFilter(final String group, final String searchAttribute, final List<String> searchValues, final String filter, final String filterValue) {
+		checkValidEnum(Grouping.class, group);
+		return productRepository.findProductIdsWithAttributeInGroupsWithOptionalFilter(group, searchAttribute, searchValues, filter, filterValue);
+	}
+
+	public List<GroupedProductIds> getProductIdsWithAttributeInNestedGroupsWithOptionalFilter(final String topGroup, final String nestedGroup, final String searchAttribute, final List<String> searchValues, final String filter, final String filterValue) {
 		checkValidEnum(Grouping.class, topGroup);
-		final List<GroupedProductIds> groupedProductIdsList = productRepository.findProductIdsWithAttributeInNestedGroupsWithOptionalFilter(topGroup, nestedGroup, searchAttribute, searchValues, filter, filterValue);
-		return new GroupedProductIdsList(groupedProductIdsList, nestedGroup);
+		return productRepository.findProductIdsWithAttributeInNestedGroupsWithOptionalFilter(topGroup, nestedGroup, searchAttribute, searchValues, filter, filterValue);
 	}
 
 	@Override
