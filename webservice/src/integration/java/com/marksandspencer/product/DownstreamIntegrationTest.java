@@ -89,6 +89,8 @@ public class DownstreamIntegrationTest {
 
 	public static final String CONTRACT_RAML_RESPONSES_POST_ITEM_IDS_GROUPED_PRODUCTS_SCHEMA_JSON = CONTRACT_RAML_RESPONSES_PATH + "post-item-ids-group-200.schema.json";
 
+	public static final String CONTRACT_RAML_RESPONSES_POST_ITEM_IDS_NESTED_GROUPED_PRODUCTS_SCHEMA_JSON = CONTRACT_RAML_RESPONSES_PATH + "post-item-ids-nested-group-200.schema.json";
+
 	public static final String STROKE = "6078Q";
 
 	public static final String MATCHER_COUNT_PRODUCTS_FROM_LIST_JSON = "products.size()";
@@ -424,7 +426,7 @@ public class DownstreamIntegrationTest {
 				.post(path + V1 + NESTED_GROUPING_PATH)
 		.then()
 				.statusCode(200)
-				//.body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_POST_ITEM_IDS_GROUPED_PRODUCTS_SCHEMA_JSON))
+				.body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_POST_ITEM_IDS_NESTED_GROUPED_PRODUCTS_SCHEMA_JSON))
 				.body(groupCountMatcher, equalTo(1))
 				.body(nestedGroupCountMatcher, equalTo(1));
 	}

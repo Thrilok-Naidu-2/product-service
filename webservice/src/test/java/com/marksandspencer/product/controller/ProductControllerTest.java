@@ -130,6 +130,8 @@ public class ProductControllerTest {
 
 	private static final String CONTRACT_RAML_RESPONSES_POST_ITEM_IDS_GROUP_200_SCHEMA_JSON = CONTRACT_RAML_RESPONSES_PATH + "post-item-ids-group-200.schema.json";
 
+	private static final String CONTRACT_RAML_RESPONSES_POST_ITEM_IDS_NESTED_GROUP_200_SCHEMA_JSON = CONTRACT_RAML_RESPONSES_PATH + "post-item-ids-nested-group-200.schema.json";
+
 	private static final String BARCODE_2 = "5678";
 
 	private static final int PAGE_NO = 0;
@@ -140,6 +142,8 @@ public class ProductControllerTest {
 
 	// request bodies should probably be extracted into their own files
 	// in the meantime, these are required to pass checkstyle
+	private static final String JSON_ITEM_ID_LIST_START = "{\"itemId\": [\"";
+
 	private static final String JSON_LIST_OBJECT_END = "\"]}";
 
 	private static final String JSON_LIST_SEPARATOR = "\", \"";
@@ -377,7 +381,7 @@ public class ProductControllerTest {
 				.contentType(ContentType.JSON)
 				.queryParam(PARAMETER_PAGE_NO, PAGE_NO)
 				.queryParam(PARAMETER_PAGE_SIZE, PAGE_SIZE)
-				.body("{ \"itemId\": [\"" + ITEM_ID_1 + JSON_LIST_SEPARATOR + ITEM_ID_2 + JSON_LIST_OBJECT_END)
+				.body(JSON_ITEM_ID_LIST_START + ITEM_ID_1 + JSON_LIST_SEPARATOR + ITEM_ID_2 + JSON_LIST_OBJECT_END)
 		.when()
 				.post(DETAILS_ITEMID_PATH)
 		.then()
@@ -416,7 +420,7 @@ public class ProductControllerTest {
 				.queryParam(PARAMETER_STROKE, STROKE)
 				.queryParam(PARAMETER_PAGE_NO, PAGE_NO)
 				.queryParam(PARAMETER_PAGE_SIZE, PAGE_SIZE)
-				.body("{ \"itemId\": [\"" + ITEM_ID_1 + JSON_LIST_SEPARATOR + ITEM_ID_2 + JSON_LIST_OBJECT_END)
+				.body(JSON_ITEM_ID_LIST_START + ITEM_ID_1 + JSON_LIST_SEPARATOR + ITEM_ID_2 + JSON_LIST_OBJECT_END)
 		.when()
 				.post(DETAILS_ITEMID_PATH)
 		.then()
@@ -532,7 +536,7 @@ public class ProductControllerTest {
 				.accept(MediaType.APPLICATION_JSON_VALUE)
 				.contentType(ContentType.JSON)
 				.queryParam(PARAMETER_GROUPING, ATTRIBUTE_STROKE_NUMBER)
-				.body("{\"itemId\": [\"" + ITEM_ID_1 + JSON_LIST_SEPARATOR + ITEM_ID_2 + JSON_LIST_OBJECT_END)
+				.body(JSON_ITEM_ID_LIST_START + ITEM_ID_1 + JSON_LIST_SEPARATOR + ITEM_ID_2 + JSON_LIST_OBJECT_END)
 		.when()
 				.post(GROUPED_PRODUCT_IDS_PATH)
 		.then()
@@ -548,7 +552,7 @@ public class ProductControllerTest {
 				.accept(MediaType.APPLICATION_JSON_VALUE)
 				.contentType(ContentType.JSON)
 				.queryParam(PARAMETER_GROUPING, ATTRIBUTE_PARENT_PRODUCT_ID)
-				.body("{\"itemId\": [\"" + ITEM_ID_1 + JSON_LIST_SEPARATOR + ITEM_ID_2 + JSON_LIST_OBJECT_END)
+				.body(JSON_ITEM_ID_LIST_START + ITEM_ID_1 + JSON_LIST_SEPARATOR + ITEM_ID_2 + JSON_LIST_OBJECT_END)
 		.when()
 				.post(GROUPED_PRODUCT_IDS_PATH)
 		.then()
@@ -565,7 +569,7 @@ public class ProductControllerTest {
 				.contentType(ContentType.JSON)
 				.queryParam(PARAMETER_GROUPING, ATTRIBUTE_PARENT_PRODUCT_ID)
 				.queryParam(PARAMETER_STROKE, STROKE)
-				.body("{\"itemId\": [\"" + ITEM_ID_1 + JSON_LIST_SEPARATOR + ITEM_ID_2 + JSON_LIST_OBJECT_END)
+				.body(JSON_ITEM_ID_LIST_START + ITEM_ID_1 + JSON_LIST_SEPARATOR + ITEM_ID_2 + JSON_LIST_OBJECT_END)
 		.when()
 				.post(GROUPED_PRODUCT_IDS_PATH)
 		.then()
@@ -581,7 +585,7 @@ public class ProductControllerTest {
 				.accept(MediaType.APPLICATION_JSON_VALUE)
 				.contentType(ContentType.JSON)
 				.queryParam(PARAMETER_GROUPING, ATTRIBUTE_WEIGHT)
-				.body("{\"itemId\": [\"" + ITEM_ID_1 + JSON_LIST_SEPARATOR + ITEM_ID_2 + JSON_LIST_OBJECT_END)
+				.body(JSON_ITEM_ID_LIST_START + ITEM_ID_1 + JSON_LIST_SEPARATOR + ITEM_ID_2 + JSON_LIST_OBJECT_END)
 		.when()
 				.post(GROUPED_PRODUCT_IDS_PATH)
 		.then()
@@ -591,17 +595,17 @@ public class ProductControllerTest {
 
 	@Test
 	public void shouldGetNestedProductIdsByPostItemIdsForJson() {
-		when(productService.getProductIdsWithAttributeInNestedGroupsWithStrokeFilter(ATTRIBUTE_STROKE_NUMBER, ATTRIBUTE_COLOUR_CODE, ATTRIBUTE_ITEM_ID, Arrays.asList(ITEM_ID_1, ITEM_ID_2), "")).thenReturn(groupedProductIdsList);
+		when(productService.getProductIdsWithAttributeInNestedGroupsWithStrokeFilter(ATTRIBUTE_STROKE_NUMBER, ATTRIBUTE_COLOUR_CODE, ATTRIBUTE_ITEM_ID, Arrays.asList(ITEM_ID_1, ITEM_ID_2), "")).thenReturn(nestedGroupedProductIdsList);
 
 		given()
 				.accept(MediaType.APPLICATION_JSON_VALUE)
 				.contentType(ContentType.JSON)
-				.body("{\"itemId\": [\"" + ITEM_ID_1 + JSON_LIST_SEPARATOR + ITEM_ID_2 + JSON_LIST_OBJECT_END)
+				.body(JSON_ITEM_ID_LIST_START + ITEM_ID_1 + JSON_LIST_SEPARATOR + ITEM_ID_2 + JSON_LIST_OBJECT_END)
 		.when()
 				.post(NESTED_GROUPED_PRODUCT_IDS_PATH)
 				.then()
-				.statusCode(SC_OK);
-				//.body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_POST_ITEM_IDS_GROUP_200_SCHEMA_JSON));
+				.statusCode(SC_OK)
+				.body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_POST_ITEM_IDS_NESTED_GROUP_200_SCHEMA_JSON));
 	}
 
 }

@@ -403,6 +403,7 @@ public class ProductGroupingAcceptanceTest {
                         .statusCode(200);
                         //.body(matchesJsonSchemaInClasspath(SUCCESS_RESPONSE_JSON_SCHEMA));
     }
+
     private void assertResponseHasExpectedGroups(final ValidatableResponse response) {
         final String groupingAttribute = expectedGroupings.get(EXPECTED_GROUPING_TOP_LEVEL);
         response.body(groupingAttribute + ".size()", greaterThan(0));
@@ -423,20 +424,20 @@ public class ProductGroupingAcceptanceTest {
         // check there are the expected number of top-level groups
         response.body("%s.size()", withArgs(groupingAttribute), is(expectedNestedGroups.size()));
 
-        String responseString = response.extract().response().body().asString();
-        List<HashMap<String, Object>> actualGroups = from(responseString).getList(groupingAttribute);
+        final String responseString = response.extract().response().body().asString();
+        final List<HashMap<String, Object>> actualGroups = from(responseString).getList(groupingAttribute);
         // for each top-level group...
         actualGroups.forEach(actualGroup -> assertNestedGroupsAreExpected(actualGroup));
     }
 
-    private void assertNestedGroupsAreExpected(HashMap<String, Object> group) {
+    private void assertNestedGroupsAreExpected(final HashMap<String, Object> group) {
         final String groupingAttribute = expectedGroupings.get(EXPECTED_GROUPING_TOP_LEVEL);
         final String nestedGroupingAttribute = expectedGroupings.get(EXPECTED_GROUPING_NESTED_LEVEL);
 
-        String grouping = (String) group.get(groupingAttribute);
+        final String grouping = (String) group.get(groupingAttribute);
         // grab the expected nested groups for the group values
-        HashMap<String, List<String>> expectedNestedGroupsForGrouping = expectedNestedGroups.get(grouping);
-        List<HashMap<String, Object>> actualNestedGroupsForGrouping = (List<HashMap<String, Object>>) group.get(nestedGroupingAttribute);
+        final HashMap<String, List<String>> expectedNestedGroupsForGrouping = expectedNestedGroups.get(grouping);
+        final List<HashMap<String, Object>> actualNestedGroupsForGrouping = (List<HashMap<String, Object>>) group.get(nestedGroupingAttribute);
         // check we have the same number of nested groups
         Assert.assertThat(actualNestedGroupsForGrouping.size(), is(expectedNestedGroupsForGrouping.size()));
 
@@ -444,15 +445,15 @@ public class ProductGroupingAcceptanceTest {
         actualNestedGroupsForGrouping.forEach(actualNestedGroup -> assertNestedGroupIsExpected(nestedGroupingAttribute, actualNestedGroup, expectedNestedGroupsForGrouping));
     }
 
-    private void assertNestedGroupIsExpected(String groupingAttribute, HashMap<String, Object> group, HashMap<String, List<String>> expectedGroups) {
-        String groupValue = (String) group.get(groupingAttribute);
-        List<String> expectedProductIds = expectedGroups.get(groupValue);
-        List<String> actualProductIds = (List<String>) group.get(LABEL_IDS);
+    private void assertNestedGroupIsExpected(final String groupingAttribute, final HashMap<String, Object> group, final HashMap<String, List<String>> expectedGroups) {
+        final String groupValue = (String) group.get(groupingAttribute);
+        final List<String> expectedProductIds = expectedGroups.get(groupValue);
+        final List<String> actualProductIds = (List<String>) group.get(LABEL_IDS);
         Assert.assertThat(actualProductIds, containsInAnyOrder(expectedProductIds.toArray(new String[expectedProductIds.size()])));
     }
 
     private void assertResponseHasNoGroups(final String groupingAttribute, final ValidatableResponse response) {
-        String responseString = response.extract().response().body().asString();
+        final String responseString = response.extract().response().body().asString();
         response.body(groupingAttribute + ".size()", is(0));
     }
 

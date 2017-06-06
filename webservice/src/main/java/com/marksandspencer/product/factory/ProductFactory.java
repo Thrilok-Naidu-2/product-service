@@ -99,9 +99,10 @@ public class ProductFactory {
 		return groupedProductIdsList;
 	}
 
-	public static GroupedProductIds nestGroupedProductIds(List<GroupedProductIds> groupedProductIdsList, String group) {
+	public static GroupedProductIds nestGroupedProductIds(final List<GroupedProductIds> groupedProductIdsList, final String group) {
 		final GroupedProductIds topLevelGroup = new GroupedProductIds();
-		topLevelGroup.setGroupName("colourCode");
+		topLevelGroup.setGroupName("strokeNumber");
+		topLevelGroup.setNestedGroupName("colourCode");
 		topLevelGroup.setGroup(group);
 		topLevelGroup.setNestedGroups(groupedProductIdsList);
 		return topLevelGroup;
