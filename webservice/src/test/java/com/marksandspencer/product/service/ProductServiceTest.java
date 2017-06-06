@@ -312,6 +312,42 @@ public class ProductServiceTest {
 		assertTrue(products.size() == 2);
 	}
 
+	@Test
+	public void shouldGetProductsByProductIdList() {
+		when(productRepository.findByProductIdIn(productIds)).thenReturn(ProductFactory.getProductsList());
+		final List<Product> products = productService.getProductsByProductIdsFilterStrokeColourCode(productIds, "", "");
+
+		verify(productRepository, times(1)).findByProductIdIn(anyList());
+		assertTrue(products.size() == 2);
+	}
+
+	@Test
+	public void shouldGetProductsByProductIdListAndStroke() {
+		when(productRepository.findByProductIdInAndStrokeNumber(productIds, STROKE)).thenReturn(ProductFactory.getProductsList());
+		final List<Product> products = productService.getProductsByProductIdsFilterStrokeColourCode(productIds, STROKE, "");
+
+		verify(productRepository, times(1)).findByProductIdInAndStrokeNumber(anyList(), anyString());
+		assertTrue(products.size() == 2);
+	}
+
+	@Test
+	public void shouldGetProductsByProductIdListAndColourCode() {
+		when(productRepository.findByProductIdInAndColourCode(productIds, COLOUR_CODE)).thenReturn(ProductFactory.getProductsList());
+		final List<Product> products = productService.getProductsByProductIdsFilterStrokeColourCode(productIds, "", COLOUR_CODE);
+
+		verify(productRepository, times(1)).findByProductIdInAndColourCode(anyList(), anyString());
+		assertTrue(products.size() == 2);
+	}
+
+	@Test
+	public void shouldGetProductsByProductIdListAndStrokeAndColourCode() {
+		when(productRepository.findByProductIdInAndStrokeNumberAndColourCode(productIds, STROKE, COLOUR_CODE)).thenReturn(ProductFactory.getProductsList());
+		final List<Product> products = productService.getProductsByProductIdsFilterStrokeColourCode(productIds, STROKE, COLOUR_CODE);
+
+		verify(productRepository, times(1)).findByProductIdInAndStrokeNumberAndColourCode(anyList(), anyString(), anyString());
+		assertTrue(products.size() == 2);
+	}
+
 	private void assertPagedListingSimilarToPagedList(final Page<ProductListing> pagedListing, final Page<Product> pagedProductsList) {
 		assertThat(pagedListing.getNumber(), is(pagedProductsList.getNumber()));
 		assertThat(pagedListing.getSize(), is(pagedProductsList.getSize()));

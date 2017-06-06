@@ -46,4 +46,17 @@ public interface ProductService {
 	 */
 	List<Product> getProductsByBarcodesFilterStrokeColourCode(final List<String> barcodes, final String stroke, final String colourCode);
 
+	/**
+	 * Get a list of products from the productIds and optional stroke and/or colourCode filter.
+	 *
+	 * @param productIds
+	 * 		required list of productIds to search for
+	 * @param stroke
+	 * 		optional filter by strokenumber
+	 * @param colourCode
+	 * 		optional filter by colourCode
+	 * @return list of products that match the requirements
+	 */
+	List<Product> getProductsByProductIdsFilterStrokeColourCode(final List<String> productIds, final String stroke, final String colourCode);
+
 }

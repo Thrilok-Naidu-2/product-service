@@ -130,9 +130,9 @@ public class ProductController {
 	}
 
 	@RequestMapping(value = "/v1/details", method = RequestMethod.POST , consumes = {"application/json", "application/xml"})
-	public ResponseEntity getProductId(@Valid @RequestBody final ProductIds productIds) {
+	public ResponseEntity getProductId(@Valid @RequestBody final ProductIds productIds, @RequestParam(required = false, value = "stroke", defaultValue = "") final String stroke, @RequestParam(required = false, value = "colourCode", defaultValue = "") final String colourCode) {
 		validateSearchRequest(schemaProductIdsRequestPath, productIds);
-		return getProductsByAttributeValues(productIds);
+		return new ResponseEntity<>(new ProductsList(productService.getProductsByProductIdsFilterStrokeColourCode(productIds.getProductId(), stroke, colourCode)), HttpStatus.OK);
 	}
 
 	@RequestMapping(value = "/v1/details/item", method = RequestMethod.POST , consumes = {"application/json", "application/xml"}, produces = {"application/json"})
