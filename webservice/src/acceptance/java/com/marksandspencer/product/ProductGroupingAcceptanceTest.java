@@ -83,8 +83,6 @@ public class ProductGroupingAcceptanceTest {
 
     private static final String GROUP_PATH = "/api/products/v1/listing/items";
 
-    private static final String NESTED_GROUP_PATH = GROUP_PATH + "/colours";
-
     private static final String PARAMETER_GROUPING = "grouping";
 
     private static final String PARAMETER_STROKE = "stroke";
@@ -225,6 +223,7 @@ public class ProductGroupingAcceptanceTest {
 
     @Test
     public void shouldReturnNestedGroup() {
+        withParameter(PARAMETER_GROUPING, ATTRIBUTE_COLOUR_CODE);
         withItemIdBody(Arrays.asList(ITEM_ID_1));
 
         expectGrouping(EXPECTED_GROUPING_TOP_LEVEL, ATTRIBUTE_STROKE_NUMBER);
@@ -236,6 +235,7 @@ public class ProductGroupingAcceptanceTest {
 
     @Test
     public void shouldReturnNestedGroupsUnderOneGroup() {
+        withParameter(PARAMETER_GROUPING, ATTRIBUTE_COLOUR_CODE);
         withItemIdBody(Arrays.asList(ITEM_ID_1, ITEM_ID_5));
 
         expectGrouping(EXPECTED_GROUPING_TOP_LEVEL, ATTRIBUTE_STROKE_NUMBER);
@@ -249,6 +249,7 @@ public class ProductGroupingAcceptanceTest {
 
     @Test
     public void shouldReturnNestedGroupsUnderMultipleGroups() {
+        withParameter(PARAMETER_GROUPING, ATTRIBUTE_COLOUR_CODE);
         withItemIdBody(Arrays.asList(ITEM_ID_1, ITEM_ID_2, ITEM_ID_3, ITEM_ID_4, ITEM_ID_5));
 
         expectGrouping(EXPECTED_GROUPING_TOP_LEVEL, ATTRIBUTE_STROKE_NUMBER);
@@ -285,6 +286,7 @@ public class ProductGroupingAcceptanceTest {
 
     @Test
     public void shouldReturnNoNestedGroups() {
+        withParameter(PARAMETER_GROUPING, ATTRIBUTE_COLOUR_CODE);
         withItemIdBody(Arrays.asList(ITEM_ID_ZERO_RESULTS));
 
         expectGrouping(EXPECTED_GROUPING_TOP_LEVEL, ATTRIBUTE_STROKE_NUMBER);
@@ -329,10 +331,6 @@ public class ProductGroupingAcceptanceTest {
         return productConfig.getEndpoint() + ":" + port + GROUP_PATH;
     }
 
-    private String getNestedGroupPath() {
-        return productConfig.getEndpoint() + ":" + port + NESTED_GROUP_PATH;
-    }
-
     private void withParameter(final String parameterName, final Object value) {
         parameters.put(parameterName, value);
     }
@@ -364,18 +362,14 @@ public class ProductGroupingAcceptanceTest {
     }
 
     private void postAndAssertResponseContainsExpectedNestedGroups() {
-        final ValidatableResponse response = postAndAssertSuccessForNestedGroups(parameters, body);
+        final ValidatableResponse response = postAndAssertSuccess(parameters, body);
         assertResponseHasExpectedNestedGroups(response);
     }
 
     private void postAndAssertResponseContainsNoGroups() {
-        final ValidatableResponse response = hasNestedGroups() ? postAndAssertSuccessForNestedGroups(parameters, body) : postAndAssertSuccess(parameters, body);
+        final ValidatableResponse response = postAndAssertSuccess(parameters, body);
         final String grouping = expectedGroupings.get(expectedGroupings.size());
         assertResponseHasNoGroups(grouping, response);
-    }
-
-    private boolean hasNestedGroups() {
-        return expectedGroupings.size() > 1;
     }
 
     private ValidatableResponse postAndAssertSuccess(final Map<String, ?> parametersMap, final Object postBody) {
@@ -389,19 +383,6 @@ public class ProductGroupingAcceptanceTest {
                 .then()
                         .statusCode(200)
                         .body(matchesJsonSchemaInClasspath(SUCCESS_RESPONSE_JSON_SCHEMA));
-    }
-
-    private ValidatableResponse postAndAssertSuccessForNestedGroups(final Map<String, ?> parametersMap, final Object postBody) {
-        return
-                given()
-                        .contentType(ContentType.JSON)
-                        .queryParams(parametersMap)
-                        .body(postBody)
-                .when()
-                        .post(getNestedGroupPath())
-                .then()
-                        .statusCode(200);
-                        //.body(matchesJsonSchemaInClasspath(SUCCESS_RESPONSE_JSON_SCHEMA));
     }
 
     private void assertResponseHasExpectedGroups(final ValidatableResponse response) {
@@ -453,7 +434,6 @@ public class ProductGroupingAcceptanceTest {
     }
 
     private void assertResponseHasNoGroups(final String groupingAttribute, final ValidatableResponse response) {
-        final String responseString = response.extract().response().body().asString();
         response.body(groupingAttribute + ".size()", is(0));
     }
 

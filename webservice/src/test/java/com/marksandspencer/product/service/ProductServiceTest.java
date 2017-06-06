@@ -348,7 +348,7 @@ public class ProductServiceTest {
 	public void shouldGetNestedGroupedProductIdsWithByPostItemIdsForJson() {
 		final List<GroupedProductIds> nestedGroupedProductIds = ProductFactory.getNestedGroupedProductIds();
 		when(productRepository.findProductIdsWithAttributeInNestedGroupsWithStrokeFilter(ATTRIBUTE_STROKE, ATTRIBUTE_COLOUR_CODE, ATTRIBUTE_ITEM_ID, itemIds, STROKE)).thenReturn(nestedGroupedProductIds);
-		final GroupedProductIdsList groupedProductIdsList = productService.getProductIdsWithAttributeInNestedGroupsWithStrokeFilter(ATTRIBUTE_STROKE, ATTRIBUTE_COLOUR_CODE, ATTRIBUTE_ITEM_ID, itemIds, STROKE);
+		final GroupedProductIdsList groupedProductIdsList = productService.getProductIdsWithAttributeInGroupsWithStrokeFilter(ATTRIBUTE_COLOUR_CODE, ATTRIBUTE_ITEM_ID, itemIds, STROKE);
 
 		verify(productRepository, times(1)).findProductIdsWithAttributeInNestedGroupsWithStrokeFilter(anyString(), anyString(), anyString(), anyList(), anyString());
 		assertThat(groupedProductIdsList.getGroupName(), is(ATTRIBUTE_COLOUR_CODE));

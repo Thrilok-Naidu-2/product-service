@@ -24,6 +24,8 @@ public interface ProductService {
 
 	GroupedProductIdsList getProductIdsWithAttributeInGroupsWithStrokeFilter(final String group, final String searchAttribute, final List<String> searchValues, final String strokeNumber);
 
+	GroupedProductIdsList getProductIdsWithAttributeInSingleGroupsWithStrokeFilter(final String group, final String searchAttribute, final List<String> searchValues, final String strokeNumber);
+
 	GroupedProductIdsList getProductIdsWithAttributeInNestedGroupsWithStrokeFilter(final String topGroup, final String nestedGroup, final String searchAttribute, final List<String> searchValues, final String strokeNumber);
 
 	Product addProduct(final Product product);

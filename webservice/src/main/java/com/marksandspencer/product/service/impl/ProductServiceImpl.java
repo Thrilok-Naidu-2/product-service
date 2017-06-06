@@ -115,6 +115,16 @@ public class ProductServiceImpl implements ProductService {
 	@Override
 	public GroupedProductIdsList getProductIdsWithAttributeInGroupsWithStrokeFilter(final String group, final String searchAttribute, final List<String> searchValues, final String strokeNumber) {
 		checkValidEnum(Grouping.class, group);
+		if (Grouping.colourCode.name().equals(group)) {
+			return getProductIdsWithAttributeInNestedGroupsWithStrokeFilter("strokeNumber", group, searchAttribute, searchValues, strokeNumber);
+		} else {
+			return getProductIdsWithAttributeInSingleGroupsWithStrokeFilter(group, searchAttribute, searchValues, strokeNumber);
+		}
+	}
+
+	@Override
+	public GroupedProductIdsList getProductIdsWithAttributeInSingleGroupsWithStrokeFilter(final String group, final String searchAttribute, final List<String> searchValues, final String strokeNumber) {
+		checkValidEnum(Grouping.class, group);
 		final List<GroupedProductIds> groupedProductIdsList = productRepository.findProductIdsWithAttributeInGroupsWithStrokeFilter(group, searchAttribute, searchValues, strokeNumber);
 		return new GroupedProductIdsList(groupedProductIdsList, group);
 	}

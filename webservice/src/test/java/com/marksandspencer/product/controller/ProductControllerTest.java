@@ -64,8 +64,6 @@ public class ProductControllerTest {
 
 	private static final String GROUPED_PRODUCT_IDS_PATH = LISTING_PATH + "/items";
 
-	private static final String NESTED_GROUPED_PRODUCT_IDS_PATH = GROUPED_PRODUCT_IDS_PATH + "/colours";
-
 	private static final String PARAMETER_PAGE_NO = "page";
 
 	private static final String PARAMETER_PAGE_SIZE = "size";
@@ -129,8 +127,6 @@ public class ProductControllerTest {
 	private static final String CONTRACT_RAML_RESPONSES_GET_PRODUCTS_LISTING_PAGED_200_SCHEMA_JSON = CONTRACT_RAML_RESPONSES_PATH + "/get-products-listings-paging-200.schema.json";
 
 	private static final String CONTRACT_RAML_RESPONSES_POST_ITEM_IDS_GROUP_200_SCHEMA_JSON = CONTRACT_RAML_RESPONSES_PATH + "post-item-ids-group-200.schema.json";
-
-	private static final String CONTRACT_RAML_RESPONSES_POST_ITEM_IDS_NESTED_GROUP_200_SCHEMA_JSON = CONTRACT_RAML_RESPONSES_PATH + "post-item-ids-nested-group-200.schema.json";
 
 	private static final String BARCODE_2 = "5678";
 
@@ -595,17 +591,18 @@ public class ProductControllerTest {
 
 	@Test
 	public void shouldGetNestedProductIdsByPostItemIdsForJson() {
-		when(productService.getProductIdsWithAttributeInNestedGroupsWithStrokeFilter(ATTRIBUTE_STROKE_NUMBER, ATTRIBUTE_COLOUR_CODE, ATTRIBUTE_ITEM_ID, Arrays.asList(ITEM_ID_1, ITEM_ID_2), "")).thenReturn(nestedGroupedProductIdsList);
+		when(productService.getProductIdsWithAttributeInGroupsWithStrokeFilter(ATTRIBUTE_COLOUR_CODE, ATTRIBUTE_ITEM_ID, Arrays.asList(ITEM_ID_1, ITEM_ID_2), "")).thenReturn(nestedGroupedProductIdsList);
 
 		given()
 				.accept(MediaType.APPLICATION_JSON_VALUE)
 				.contentType(ContentType.JSON)
+				.queryParam(PARAMETER_GROUPING, ATTRIBUTE_COLOUR_CODE)
 				.body(JSON_ITEM_ID_LIST_START + ITEM_ID_1 + JSON_LIST_SEPARATOR + ITEM_ID_2 + JSON_LIST_OBJECT_END)
 		.when()
-				.post(NESTED_GROUPED_PRODUCT_IDS_PATH)
+				.post(GROUPED_PRODUCT_IDS_PATH)
 				.then()
 				.statusCode(SC_OK)
-				.body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_POST_ITEM_IDS_NESTED_GROUP_200_SCHEMA_JSON));
+				.body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_POST_ITEM_IDS_GROUP_200_SCHEMA_JSON));
 	}
 
 }
