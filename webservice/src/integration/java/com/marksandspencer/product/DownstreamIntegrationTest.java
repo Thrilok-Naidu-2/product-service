@@ -55,6 +55,8 @@ public class DownstreamIntegrationTest {
 
 	private static final String GROUPING_PATH = LISTING_PATH + "items";
 
+	private static final String NESTED_GROUPING_PATH = GROUPING_PATH + "/colours";
+
 	private static final String PRODUCT_ID = "1234";
 
 	private static final String PRODUCT_ID_REGEX = "^1234$";
@@ -72,6 +74,10 @@ public class DownstreamIntegrationTest {
 	private static final String PARAMETER_GROUPING = "grouping";
 
 	private static final String ATTRIBUTE_PARENT_PRODUCT_ID = "parentProductId";
+
+	private static final String ATTRIBUTE_COLOUR_CODE = "colourCode";
+
+	private static final String ATTRIBUTE_STROKE_NUMBER = "strokeNumber";
 
 	public static final String CONTRACT_RAML_RESPONSES_PATH = "contract/raml/responses/";
 
@@ -404,8 +410,31 @@ public class DownstreamIntegrationTest {
 				.body(groupCountMatcher, equalTo(1));
 	}
 
+	@Test
+	public void getNestedProductGroups() {
+		String groupCountMatcher = getGroupCountMatcher(ATTRIBUTE_COLOUR_CODE);
+		String nestedGroupCountMatcher = getNestedGroupCountMatcher(ATTRIBUTE_COLOUR_CODE);
+
+		given()
+				.config(relaxedValidationConfig)
+				.contentType(ContentType.JSON)
+				.queryParam(PARAMETER_STROKE, STROKE)
+				.body("{ \"itemId\": [\"G8-T8141P\", \"G8-T1606\", \"G8-T0762\"]}")
+		.when()
+				.post(path + V1 + NESTED_GROUPING_PATH)
+		.then()
+				.statusCode(200)
+				//.body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_POST_ITEM_IDS_GROUPED_PRODUCTS_SCHEMA_JSON))
+				.body(groupCountMatcher, equalTo(1))
+				.body(nestedGroupCountMatcher, equalTo(1));
+	}
+
 	private String getGroupCountMatcher(String grouping) {
 		return grouping + MATCHER_COUNT_GROUPS_JSON;
+	}
+
+	private String getNestedGroupCountMatcher(String topLevelGrouping) {
+		return topLevelGrouping + "[0]." + topLevelGrouping + MATCHER_COUNT_GROUPS_JSON;
 	}
 
 	private JsonNode getJsonObjectFromFile(final String fileName) {

@@ -64,6 +64,8 @@ public class ProductControllerTest {
 
 	private static final String GROUPED_PRODUCT_IDS_PATH = LISTING_PATH + "/items";
 
+	private static final String NESTED_GROUPED_PRODUCT_IDS_PATH = GROUPED_PRODUCT_IDS_PATH + "/colours";
+
 	private static final String PARAMETER_PAGE_NO = "page";
 
 	private static final String PARAMETER_PAGE_SIZE = "size";
@@ -89,6 +91,8 @@ public class ProductControllerTest {
 	private static final String ATTRIBUTE_STROKE_NUMBER = "strokeNumber";
 
 	private static final String ATTRIBUTE_PARENT_PRODUCT_ID = "parentProductId";
+
+	private static final String ATTRIBUTE_COLOUR_CODE = "colourCode";
 
 	private static final String ATTRIBUTE_WEIGHT = "weight";
 
@@ -149,6 +153,8 @@ public class ProductControllerTest {
 	final PageImpl<ProductListing> pagedProductList = new PageImpl<>(defaultProductList.getContent(), pageRequest, PAGE_TOTAL_ELEMENTS);
 
 	final GroupedProductIdsList groupedProductIdsList = ProductFactory.getGroupedProductIdsList();
+
+	final GroupedProductIdsList nestedGroupedProductIdsList = ProductFactory.getNestedGroupedProductIdsList();
 
 	private final ProductService productService = mock(ProductServiceImpl.class);
 
@@ -581,6 +587,21 @@ public class ProductControllerTest {
 		.then()
 				.statusCode(SC_BAD_REQUEST)
 				.body(matchesJsonSchemaInClasspath("contract/raml/common/common-error-response.schema.json"));
+	}
+
+	@Test
+	public void shouldGetNestedProductIdsByPostItemIdsForJson() {
+		when(productService.getProductIdsWithAttributeInNestedGroupsWithStrokeFilter(ATTRIBUTE_STROKE_NUMBER, ATTRIBUTE_COLOUR_CODE, ATTRIBUTE_ITEM_ID, Arrays.asList(ITEM_ID_1, ITEM_ID_2), "")).thenReturn(groupedProductIdsList);
+
+		given()
+				.accept(MediaType.APPLICATION_JSON_VALUE)
+				.contentType(ContentType.JSON)
+				.body("{\"itemId\": [\"" + ITEM_ID_1 + JSON_LIST_SEPARATOR + ITEM_ID_2 + JSON_LIST_OBJECT_END)
+		.when()
+				.post(NESTED_GROUPED_PRODUCT_IDS_PATH)
+				.then()
+				.statusCode(SC_OK);
+				//.body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_POST_ITEM_IDS_GROUP_200_SCHEMA_JSON));
 	}
 
 }

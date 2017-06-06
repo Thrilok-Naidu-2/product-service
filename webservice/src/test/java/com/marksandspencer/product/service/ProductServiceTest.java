@@ -74,6 +74,8 @@ public class ProductServiceTest {
 
 	private static final String ATTRIBUTE_ITEM_ID = "itemId";
 
+	private static final String ATTRIBUTE_COLOUR_CODE = "colourCode";
+
 	private static final int PAGE_NO = 0;
 
 	private static final int PAGE_SIZE = 2;
@@ -340,6 +342,17 @@ public class ProductServiceTest {
 		verify(productRepository, times(1)).findProductIdsWithAttributeInGroupsWithStrokeFilter(anyString(), anyString(), anyList(), anyString());
 		assertThat(groupedProductIdsList.getGroupName(), is(ATTRIBUTE_PARENT_PRODUCT_ID));
 		assertGroupedProductIdsListMatchesListOfGroupedProductIds(groupedProductIdsList, groupedProductIds);
+	}
+
+	@Test
+	public void shouldGetNestedGroupedProductIdsWithByPostItemIdsForJson() {
+		final List<GroupedProductIds> nestedGroupedProductIds = ProductFactory.getNestedGroupedProductIds();
+		when(productRepository.findProductIdsWithAttributeInNestedGroupsWithStrokeFilter(ATTRIBUTE_STROKE, ATTRIBUTE_COLOUR_CODE, ATTRIBUTE_ITEM_ID, itemIds, STROKE)).thenReturn(nestedGroupedProductIds);
+		final GroupedProductIdsList groupedProductIdsList = productService.getProductIdsWithAttributeInNestedGroupsWithStrokeFilter(ATTRIBUTE_STROKE, ATTRIBUTE_COLOUR_CODE, ATTRIBUTE_ITEM_ID, itemIds, STROKE);
+
+		verify(productRepository, times(1)).findProductIdsWithAttributeInNestedGroupsWithStrokeFilter(anyString(), anyString(), anyString(), anyList(), anyString());
+		assertThat(groupedProductIdsList.getGroupName(), is(ATTRIBUTE_COLOUR_CODE));
+		assertGroupedProductIdsListMatchesListOfGroupedProductIds(groupedProductIdsList, nestedGroupedProductIds);
 	}
 
 	private void assertGroupedProductIdsListMatchesListOfGroupedProductIds(final GroupedProductIdsList groupedProductIdsList, final List<GroupedProductIds> groupedProductIds) {

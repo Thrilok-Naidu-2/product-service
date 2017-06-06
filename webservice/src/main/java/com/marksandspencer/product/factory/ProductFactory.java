@@ -99,9 +99,30 @@ public class ProductFactory {
 		return groupedProductIdsList;
 	}
 
+	public static GroupedProductIds nestGroupedProductIds(List<GroupedProductIds> groupedProductIdsList, String group) {
+		final GroupedProductIds topLevelGroup = new GroupedProductIds();
+		topLevelGroup.setGroupName("colourCode");
+		topLevelGroup.setGroup(group);
+		topLevelGroup.setNestedGroups(groupedProductIdsList);
+		return topLevelGroup;
+	}
+
+	public static List<GroupedProductIds> getNestedGroupedProductIds() {
+		final List<GroupedProductIds> groupedProductIdsList = getGroupedProductIds();
+		final List<GroupedProductIds> nestedGroupedProductIdsList = new ArrayList<>();
+		nestedGroupedProductIdsList.add(nestGroupedProductIds(groupedProductIdsList, "Y0"));
+		nestedGroupedProductIdsList.add(nestGroupedProductIds(groupedProductIdsList, "Y1"));
+		return nestedGroupedProductIdsList;
+	}
+
 	public static GroupedProductIdsList getGroupedProductIdsList() {
 		final List<GroupedProductIds> groupedProductIdsList = getGroupedProductIds();
 		return new GroupedProductIdsList(groupedProductIdsList, "strokeNumber");
+	}
+
+	public static GroupedProductIdsList getNestedGroupedProductIdsList() {
+		final List<GroupedProductIds> nestedGroupedProductIdsList = getNestedGroupedProductIds();
+		return new GroupedProductIdsList(nestedGroupedProductIdsList, "colourCode");
 	}
 
 	/**
