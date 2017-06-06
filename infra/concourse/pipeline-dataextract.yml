@@ -499,7 +499,7 @@ jobs:
             args:
             - -ec
             - |
-              ./gradlew -PprojVersion=$(cat ../version/number) dockerPushImage
+              ./gradlew -PprojVersion=$(cat ../../version/number) dockerPushImage
         timeout: 5m
         on_failure:
           do:
