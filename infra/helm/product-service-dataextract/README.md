@@ -4,7 +4,7 @@ To deploy the app using Helm, simply run the following:
 
 
 ```
-git clone https://github.com/DigitalInnovation/location-service.git
+git clone https://github.com/DigitalInnovation/product-service.git
 cd product-service
 helm upgrade product-service-dataextract --install .infra/helm
 
