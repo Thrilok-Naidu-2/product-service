@@ -40,8 +40,6 @@ public class ProductRepositoryImpl implements ProductRepositoryCustom {
 
     private static final String NESTED_GROUPS_ATTRIBUTE = "nestedGroups";
 
-    private static final String STROKE_NUMBER_ATTRIBUTE = "strokeNumber";
-
     private static final String PRODUCT_ID_ATTRIBUTE = "productId";
 
     private static final String PRODUCT_IDS_LABEL = "productIds";
@@ -69,8 +67,8 @@ public class ProductRepositoryImpl implements ProductRepositoryCustom {
      * @param searchValues The list of values to match a product with the given attribute against.
      */
     @Override
-    public List<GroupedProductIds> findProductIdsWithAttributeInGroupsWithStrokeFilter(final String group, final String searchAttribute, final List<String> searchValues, final String strokeNumber) {
-        final List<AggregationOperation> aggregationOperations = getMatchOperations(searchAttribute, searchValues, STROKE_NUMBER_ATTRIBUTE, strokeNumber);
+    public List<GroupedProductIds> findProductIdsWithAttributeInGroupsWithOptionalFilter(final String group, final String searchAttribute, final List<String> searchValues, final String filter, final String filterValue) {
+        final List<AggregationOperation> aggregationOperations = getMatchOperations(searchAttribute, searchValues, filter, filterValue);
         return findProductIdsInGroup(group, aggregationOperations);
     }
 
@@ -96,8 +94,8 @@ public class ProductRepositoryImpl implements ProductRepositoryCustom {
      * @param searchValues The list of values to match a product with the given attribute against.
      */
     @Override
-    public List<GroupedProductIds> findProductIdsWithAttributeInNestedGroupsWithStrokeFilter(final String topGroup, final String nestedGroup, final String searchAttribute, final List<String> searchValues, final String strokeNumber) {
-        final List<AggregationOperation> aggregationOperations = getMatchOperations(searchAttribute, searchValues, STROKE_NUMBER_ATTRIBUTE, strokeNumber);
+    public List<GroupedProductIds> findProductIdsWithAttributeInNestedGroupsWithOptionalFilter(final String topGroup, final String nestedGroup, final String searchAttribute, final List<String> searchValues, final String filter, final String filterValue) {
+        final List<AggregationOperation> aggregationOperations = getMatchOperations(searchAttribute, searchValues, filter, filterValue);
         return findProductIdsInNestedGroups(topGroup, nestedGroup, aggregationOperations);
     }
 

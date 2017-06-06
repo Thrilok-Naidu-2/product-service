@@ -131,8 +131,6 @@ public class ProductGroupingAcceptanceTest {
 
     private HashMap<String, HashMap<String, List<String>>> expectedNestedGroups = new HashMap<>();
 
-    private List<Product> expectedProducts;
-
     @Before
     public void setup() {
         final SecurityConfig.User user = securityConfig.getUser();

@@ -6,28 +6,22 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 
-import javax.xml.bind.annotation.XmlRootElement;
-import javax.xml.bind.annotation.XmlType;
 import java.util.List;
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @JsonPropertyOrder({
-        "strokeId"
+        "strokeNumber"
         })
-@XmlType(propOrder = {
-        "strokeId"
-        })
-@XmlRootElement(name = "products")
-public class StrokeIds {
-    @JsonProperty("strokeId")
-    private List<String> strokeId;
+public class StrokeNumbers {
+    @JsonProperty("strokeNumber")
+    private List<String> strokeNumbers;
 
-    public List<String> getStrokeId() {
-        return strokeId;
+    public List<String> getStrokeNumbers() {
+        return strokeNumbers;
     }
 
-    public void setStrokeId(final List<String> strokeId) {
-        this.strokeId = strokeId;
+    public void setStrokeNumbers(final List<String> strokeNumbers) {
+        this.strokeNumbers = strokeNumbers;
     }
 
     @Override
@@ -36,25 +30,25 @@ public class StrokeIds {
 
         if (o == null || getClass() != o.getClass()) return false;
 
-        final StrokeIds that = (StrokeIds) o;
+        final StrokeNumbers that = (StrokeNumbers) o;
 
         return new EqualsBuilder()
-                .append(strokeId, that.strokeId)
+                .append(strokeNumbers, that.strokeNumbers)
                 .isEquals();
     }
 
     @Override
     public int hashCode() {
         return new HashCodeBuilder(17, 37)
-                .append(strokeId)
+                .append(strokeNumbers)
                 .toHashCode();
     }
 
     @Override
     public String toString() {
-        return "StrokeIds{"
-                + "strokeId="
-                + strokeId
+        return "StrokeNumbers{"
+                + "strokeNumbers="
+                + strokeNumbers
                 + '}';
     }
 }

@@ -44,18 +44,8 @@ public class ProductServiceMockImpl implements ProductService {
 	}
 
 	@Override
-	public GroupedProductIdsList getProductIdsWithAttributeInGroupsWithStrokeFilter(final String group, final String searchAttribute, final List<String> searchValues, final String strokeNumber) {
-		return null;
-	}
-
-	@Override
-	public GroupedProductIdsList getProductIdsWithAttributeInSingleGroupsWithStrokeFilter(final String group, final String searchAttribute, final List<String> searchValues, final String strokeNumber) {
-		return null;
-	}
-
-	@Override
-	public GroupedProductIdsList getProductIdsWithAttributeInNestedGroupsWithStrokeFilter(final String topGroup, final String nestedGroup, final String searchAttribute, final List<String> searchValues, final String strokeNumber) {
-		return null;
+	public GroupedProductIdsList getProductIdsWithAttributeInGroupsWithOptionalFilter(final String group, final String searchAttribute, final List<String> searchValues, final String filter, final String filterValue) {
+		return ProductFactory.getGroupedProductIdsList();
 	}
 
 	@Override

@@ -325,21 +325,21 @@ public class ProductServiceTest {
 	@Test
 	public void shouldGetProductIdsGroupedByStrokeByPostItemIdsForJson() {
 		final List<GroupedProductIds> groupedProductIds = ProductFactory.getGroupedProductIds();
-		when(productRepository.findProductIdsWithAttributeInGroupsWithStrokeFilter(ATTRIBUTE_STROKE, ATTRIBUTE_ITEM_ID, itemIds, "")).thenReturn(groupedProductIds);
-		final GroupedProductIdsList groupedProductIdsList = productService.getProductIdsWithAttributeInGroupsWithStrokeFilter(ATTRIBUTE_STROKE, ATTRIBUTE_ITEM_ID, itemIds, "");
+		when(productRepository.findProductIdsWithAttributeInGroupsWithOptionalFilter(ATTRIBUTE_STROKE, ATTRIBUTE_ITEM_ID, itemIds, ATTRIBUTE_STROKE, "")).thenReturn(groupedProductIds);
+		final GroupedProductIdsList groupedProductIdsList = productService.getProductIdsWithAttributeInGroupsWithOptionalFilter(ATTRIBUTE_STROKE, ATTRIBUTE_ITEM_ID, itemIds, ATTRIBUTE_STROKE, "");
 
-		verify(productRepository, times(1)).findProductIdsWithAttributeInGroupsWithStrokeFilter(anyString(), anyString(), anyList(), anyString());
+		verify(productRepository, times(1)).findProductIdsWithAttributeInGroupsWithOptionalFilter(anyString(), anyString(), anyList(), anyString(), anyString());
 		assertThat(groupedProductIdsList.getGroupName(), is(ATTRIBUTE_STROKE));
 		assertGroupedProductIdsListMatchesListOfGroupedProductIds(groupedProductIdsList, groupedProductIds);
 	}
 
 	@Test
-	public void shouldGetProductIdsGroupedByParentProductIdWithStrokeFilterByPostItemIdsForJson() {
+	public void shouldGetProductIdsGroupedByParentProductIdWithOptionalFilterByPostItemIdsForJson() {
 		final List<GroupedProductIds> groupedProductIds = ProductFactory.getGroupedProductIds();
-		when(productRepository.findProductIdsWithAttributeInGroupsWithStrokeFilter(ATTRIBUTE_PARENT_PRODUCT_ID, ATTRIBUTE_ITEM_ID, itemIds, STROKE)).thenReturn(groupedProductIds);
-		final GroupedProductIdsList groupedProductIdsList = productService.getProductIdsWithAttributeInGroupsWithStrokeFilter(ATTRIBUTE_PARENT_PRODUCT_ID, ATTRIBUTE_ITEM_ID, itemIds, STROKE);
+		when(productRepository.findProductIdsWithAttributeInGroupsWithOptionalFilter(ATTRIBUTE_PARENT_PRODUCT_ID, ATTRIBUTE_ITEM_ID, itemIds, ATTRIBUTE_STROKE, STROKE)).thenReturn(groupedProductIds);
+		final GroupedProductIdsList groupedProductIdsList = productService.getProductIdsWithAttributeInGroupsWithOptionalFilter(ATTRIBUTE_PARENT_PRODUCT_ID, ATTRIBUTE_ITEM_ID, itemIds, ATTRIBUTE_STROKE, STROKE);
 
-		verify(productRepository, times(1)).findProductIdsWithAttributeInGroupsWithStrokeFilter(anyString(), anyString(), anyList(), anyString());
+		verify(productRepository, times(1)).findProductIdsWithAttributeInGroupsWithOptionalFilter(anyString(), anyString(), anyList(), anyString(), anyString());
 		assertThat(groupedProductIdsList.getGroupName(), is(ATTRIBUTE_PARENT_PRODUCT_ID));
 		assertGroupedProductIdsListMatchesListOfGroupedProductIds(groupedProductIdsList, groupedProductIds);
 	}
@@ -347,10 +347,10 @@ public class ProductServiceTest {
 	@Test
 	public void shouldGetNestedGroupedProductIdsWithByPostItemIdsForJson() {
 		final List<GroupedProductIds> nestedGroupedProductIds = ProductFactory.getNestedGroupedProductIds();
-		when(productRepository.findProductIdsWithAttributeInNestedGroupsWithStrokeFilter(ATTRIBUTE_STROKE, ATTRIBUTE_COLOUR_CODE, ATTRIBUTE_ITEM_ID, itemIds, STROKE)).thenReturn(nestedGroupedProductIds);
-		final GroupedProductIdsList groupedProductIdsList = productService.getProductIdsWithAttributeInGroupsWithStrokeFilter(ATTRIBUTE_COLOUR_CODE, ATTRIBUTE_ITEM_ID, itemIds, STROKE);
+		when(productRepository.findProductIdsWithAttributeInNestedGroupsWithOptionalFilter(ATTRIBUTE_STROKE, ATTRIBUTE_COLOUR_CODE, ATTRIBUTE_ITEM_ID, itemIds, ATTRIBUTE_STROKE, STROKE)).thenReturn(nestedGroupedProductIds);
+		final GroupedProductIdsList groupedProductIdsList = productService.getProductIdsWithAttributeInGroupsWithOptionalFilter(ATTRIBUTE_COLOUR_CODE, ATTRIBUTE_ITEM_ID, itemIds, ATTRIBUTE_STROKE, STROKE);
 
-		verify(productRepository, times(1)).findProductIdsWithAttributeInNestedGroupsWithStrokeFilter(anyString(), anyString(), anyString(), anyList(), anyString());
+		verify(productRepository, times(1)).findProductIdsWithAttributeInNestedGroupsWithOptionalFilter(anyString(), anyString(), anyString(), anyList(), anyString(), anyString());
 		assertThat(groupedProductIdsList.getGroupName(), is(ATTRIBUTE_COLOUR_CODE));
 		assertGroupedProductIdsListMatchesListOfGroupedProductIds(groupedProductIdsList, nestedGroupedProductIds);
 	}
