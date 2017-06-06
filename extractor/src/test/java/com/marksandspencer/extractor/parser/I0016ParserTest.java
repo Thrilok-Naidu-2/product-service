@@ -9,9 +9,6 @@ import java.util.List;
 
 import static org.junit.Assert.assertTrue;
 
-/**
- * Created by b8605521 on 30/05/2017.
- */
 public class I0016ParserTest {
 
 	private static final String Y_STRING = "Y";
@@ -105,11 +102,23 @@ public class I0016ParserTest {
 		assertTrue("Outlet product should be N not Y.", N_STRING.equals(resultProductList.get(1).getOutletProduct()));
 	}
 
+	@Test
+	public void checkWhitespaceIsRemovedFromColourCode() {
+		final I0016Message sapMessage = createBareMinimumI0016Message();
+		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setAllocationReplenishmentMethodOutlets(NON_EMPTY_STRING);
+		final I0016Message.Article article = createBareMinimumArticle();
+		article.setColourCode(" Y0 ");
+		sapMessage.getPayload().getArticleHeader().getArticle().add(article);
+		final List<Product> resultProductList = i0016Parser.parse(sapMessage);
+		assertTrue("ColourCode should not have any whitespace.", "Y0".equals(resultProductList.get(1).getColourCode()));
+
+	}
+
 	private I0016Message createBareMinimumI0016Message() {
 		final I0016Message message = new I0016Message();
 		final I0016Message.Payload payload = new I0016Message.Payload();
 		final I0016Message.ArticleHeader articleHeader = new I0016Message.ArticleHeader();
-		final List<I0016Message.Article> articleList = new ArrayList<I0016Message.Article>();
+		final List<I0016Message.Article> articleList = new ArrayList<>();
 		final I0016Message.Article article = createBareMinimumArticle();
 		articleList.add(article);
 		articleHeader.setArticle(articleList);
@@ -121,8 +130,8 @@ public class I0016ParserTest {
 	private I0016Message.Article createBareMinimumArticle() {
 		final I0016Message.Article article = new I0016Message.Article();
 		article.setArticleCategory("02");
-		article.setUomList(new ArrayList<I0016Message.Uom>());
-		article.setHierarchyLevel(new ArrayList<I0016Message.HierarchyLevel>());
+		article.setUomList(new ArrayList<>());
+		article.setHierarchyLevel(new ArrayList<>());
 		return article;
 	}
 }

@@ -152,7 +152,7 @@ public class DownstreamIntegrationTest {
 				.get(path + V1 + "listing")
 		.then()
 				.statusCode(200)
-				.body("products.listing.content.size()", equalTo(initialData + newlyCreatedProducts.size()));
+				.body("products.listing.totalElements", equalTo(initialData + newlyCreatedProducts.size()));
 	}
 
 	@Test
