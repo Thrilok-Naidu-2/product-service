@@ -13,6 +13,7 @@ import io.restassured.config.SSLConfig;
 import io.restassured.http.ContentType;
 import org.junit.After;
 import org.junit.Before;
+import org.junit.Ignore;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -51,6 +52,10 @@ public class DownstreamIntegrationTest {
 
 	private static final String BARCODES_PATH = DETAILS_PATH + "barcodes/";
 
+	private static final String LISTING_PATH = "listing/";
+
+	private static final String GROUPING_PATH = LISTING_PATH + "items";
+
 	private static final String PRODUCT_ID = "1234";
 
 	private static final String PRODUCT_ID_REGEX = "^1234$";
@@ -61,23 +66,35 @@ public class DownstreamIntegrationTest {
 
 	private static final String PARAMETER_ID = "productId";
 
-	public static final String CONTRACT_RAML_RESPONSES_GET_PRODUCTS_LISTINGS_PAGED_200_SCHEMA_JSON = "contract/raml/responses/get-products-listings-paging-200.schema.json";
+	private static final String PARAMETER_STROKE = "stroke";
 
-	public static final String CONTRACT_RAML_RESPONSES_GET_PRODUCTS_200_SCHEMA_JSON = "contract/raml/responses/get-products-200.schema.json";
+	private static final String PARAMETER_COLOUR_CODE = "colourCode";
 
-	public static final String CONTRACT_RAML_RESPONSES_GET_PRODUCTS_200_SCHEMA_XSD = "contract/raml/responses/get-products-200.schema.xsd";
+	private static final String PARAMETER_GROUPING = "grouping";
 
-	public static final String PARAMETER_STROKE = "stroke";
+	private static final String ATTRIBUTE_PARENT_PRODUCT_ID = "parentProductId";
+
+	private static final String ATTRIBUTE_COLOUR_CODE = "colourCode";
+
+	public static final String CONTRACT_RAML_RESPONSES_PATH = "contract/raml/responses/";
+
+	public static final String CONTRACT_RAML_RESPONSES_GET_PRODUCTS_LISTINGS_PAGED_200_SCHEMA_JSON = CONTRACT_RAML_RESPONSES_PATH + "get-products-listings-paging-200.schema.json";
+
+	public static final String CONTRACT_RAML_RESPONSES_GET_PRODUCTS_200_SCHEMA_JSON = CONTRACT_RAML_RESPONSES_PATH + "get-products-200.schema.json";
+
+	public static final String CONTRACT_RAML_RESPONSES_GET_PRODUCTS_200_SCHEMA_XSD = CONTRACT_RAML_RESPONSES_PATH + "get-products-200.schema.xsd";
+
+	public static final String CONTRACT_RAML_RESPONSES_POST_ITEM_IDS_GROUPED_PRODUCTS_SCHEMA_JSON = CONTRACT_RAML_RESPONSES_PATH + "post-item-ids-group-200.schema.json";
 
 	public static final String STROKE = "6078Q";
-
-	public static final String PARAMETER_COLOUR_CODE = "colourCode";
 
 	public static final String MATCHER_COUNT_PRODUCTS_FROM_LIST_JSON = "products.size()";
 
 	public static final String MATCHER_COUNT_PRODUCTS_FROM_LIST_XML = "products.product.size()";
 
 	public static final String MATCHER_COUNT_PRODUCT_LISTINGS_FROM_PAGED_LIST_JSON = "products.listing.content.size()";
+
+	public static final String MATCHER_COUNT_GROUPS_JSON = ".size()";
 
 	public static final String XML_HEADER = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n";
 
@@ -370,6 +387,54 @@ public class DownstreamIntegrationTest {
 				.body("numberOfElements", is(1))
 				.body("first", is(true))
 				.body("last", is(true));
+	}
+
+	@Test
+	@Ignore
+	public void getProductGroups() {
+		final String groupCountMatcher = getGroupCountMatcher(ATTRIBUTE_PARENT_PRODUCT_ID);
+
+		given()
+				.config(relaxedValidationConfig)
+				.contentType(ContentType.JSON)
+				.queryParam(PARAMETER_GROUPING, ATTRIBUTE_PARENT_PRODUCT_ID)
+				.queryParam(PARAMETER_STROKE, STROKE)
+				.body("{ \"itemId\": [\"G8-T8141P\", \"G8-T1606\", \"G8-T0762\"]}")
+		.when()
+				.post(path + V1 + GROUPING_PATH)
+		.then()
+				.statusCode(200)
+				.body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_POST_ITEM_IDS_GROUPED_PRODUCTS_SCHEMA_JSON))
+				.body(groupCountMatcher, equalTo(1));
+	}
+
+	@Test
+	@Ignore
+	public void getNestedProductGroups() {
+		final String groupCountMatcher = getGroupCountMatcher(ATTRIBUTE_COLOUR_CODE);
+		final String nestedGroupCountMatcher = getNestedGroupCountMatcher(ATTRIBUTE_COLOUR_CODE);
+
+		given()
+				.config(relaxedValidationConfig)
+				.contentType(ContentType.JSON)
+				.queryParam(PARAMETER_GROUPING, ATTRIBUTE_COLOUR_CODE)
+				.queryParam(PARAMETER_STROKE, STROKE)
+				.body("{ \"itemId\": [\"G8-T8141P\", \"G8-T1606\", \"G8-T0762\"]}")
+		.when()
+				.post(path + V1 + GROUPING_PATH)
+		.then()
+				.statusCode(200)
+				.body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_POST_ITEM_IDS_GROUPED_PRODUCTS_SCHEMA_JSON))
+				.body(groupCountMatcher, equalTo(1))
+				.body(nestedGroupCountMatcher, equalTo(1));
+	}
+
+	private String getGroupCountMatcher(final String grouping) {
+		return grouping + MATCHER_COUNT_GROUPS_JSON;
+	}
+
+	private String getNestedGroupCountMatcher(final String topLevelGrouping) {
+		return topLevelGrouping + "[0]." + topLevelGrouping + MATCHER_COUNT_GROUPS_JSON;
 	}
 
 	private JsonNode getJsonObjectFromFile(final String fileName) {

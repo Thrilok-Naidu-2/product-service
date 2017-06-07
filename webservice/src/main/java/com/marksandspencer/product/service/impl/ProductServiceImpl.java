@@ -1,12 +1,17 @@
 package com.marksandspencer.product.service.impl;
 
+import com.marksandspencer.product.domain.Group;
 import com.marksandspencer.product.domain.Product;
 import com.marksandspencer.product.domain.ProductListing;
+import com.marksandspencer.product.domain.request.Grouping;
+import com.marksandspencer.product.domain.wrappers.response.GroupList;
 import com.marksandspencer.product.exception.NoProductFoundException;
 import com.marksandspencer.product.exception.ProductAlreadyExistsException;
+import com.marksandspencer.product.exception.ValidationException;
 import com.marksandspencer.product.repository.ProductRepository;
 import com.marksandspencer.product.service.ProductService;
 import org.apache.commons.lang.StringUtils;
+import org.apache.commons.lang3.EnumUtils;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
@@ -108,6 +113,33 @@ public class ProductServiceImpl implements ProductService {
 	}
 
 	@Override
+	public GroupList getGroupsByGroupingWithAttributeWithOptionalFilter(final String grouping, final String searchAttribute, final List<String> searchValues, final String filter, final String filterValue) {
+		checkValidEnum(Grouping.class, grouping);
+		final List<Group> groups;
+		if (groupingIsNested(grouping)) {
+			groups = getNestedGroupsByGroupingsWithAttributeWithOptionalFilter("strokeNumber", grouping, searchAttribute, searchValues, filter, filterValue);
+		} else {
+			groups = getSingleGroupsByGroupingWithAttributeWithOptionalFilter(grouping, searchAttribute, searchValues, filter, filterValue);
+		}
+		if (groups.size() == 0) {
+			throw new NoProductFoundException("Unable to find products with provided attribute values");
+		}
+		return new GroupList(groups, grouping);
+	}
+
+	private boolean groupingIsNested(final String grouping) {
+		return Grouping.colourCode.name().equals(grouping);
+	}
+
+	private List<Group> getSingleGroupsByGroupingWithAttributeWithOptionalFilter(final String grouping, final String searchAttribute, final List<String> searchValues, final String filter, final String filterValue) {
+		return productRepository.findGroupsByGroupingWithAttributeWithOptionalFilter(grouping, searchAttribute, searchValues, filter, filterValue);
+	}
+
+	private List<Group> getNestedGroupsByGroupingsWithAttributeWithOptionalFilter(final String topGrouping, final String nestedGrouping, final String searchAttribute, final List<String> searchValues, final String filter, final String filterValue) {
+		return productRepository.findNestedGroupsByGroupingsWithAttributeWithOptionalFilter(topGrouping, nestedGrouping, searchAttribute, searchValues, filter, filterValue);
+	}
+
+	@Override
 	public List<Product> getProductsByBarcodesFilterStrokeColourCode(final List<String> barcodes, final String stroke, final String colourCode) {
 		if (!stroke.isEmpty() && !colourCode.isEmpty()) {
 			return productRepository.findByBarcodeInAndStrokeNumberAndColourCode(barcodes, stroke, colourCode);
@@ -128,6 +160,16 @@ public class ProductServiceImpl implements ProductService {
 	 */
 	private Page<Product> findByParamsMatchRegex(final String productIdRegex, final String productDescriptionRegex, final String barcodeRegex, final String strokeRegex, final String colourCodeRegex, final Pageable pageable) {
 		return productRepository.findByParamsMatchRegex(nullAsEmptyStr(productIdRegex), nullAsEmptyStr(productDescriptionRegex), nullAsEmptyStr(barcodeRegex), nullAsEmptyStr(strokeRegex), nullAsEmptyStr(colourCodeRegex), pageable);
+	}
+
+	/**
+	 * Check that the provided enum value is a valid value of the enum with the provided name.
+	 * @throws ValidationException if the provided enum value is invalid.
+	 */
+	private static void checkValidEnum(final Class enumName, final String enumValue) {
+		if (!EnumUtils.isValidEnum(enumName, enumValue)) {
+			throw new ValidationException(enumValue + " is not supported.");
+		}
 	}
 
     private static String nullAsEmptyStr(final String parameter) {
