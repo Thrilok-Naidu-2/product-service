@@ -1,7 +1,9 @@
 package com.marksandspencer.product.service;
 
+import com.marksandspencer.product.domain.Group;
 import com.marksandspencer.product.domain.Product;
 import com.marksandspencer.product.domain.ProductListing;
+import com.marksandspencer.product.domain.wrappers.response.GroupList;
 import com.marksandspencer.product.exception.NoProductFoundException;
 import com.marksandspencer.product.exception.ProductAlreadyExistsException;
 import com.marksandspencer.product.factory.ProductFactory;
@@ -36,9 +38,9 @@ public class ProductServiceTest {
 
 	private static final String PRODUCT_ID_2 = "5678";
 
-	private static final String ITEM_ID = "G8-T0441V";
+	private static final String HIERARCHY_LEVEL_8_1 = "G8-T0441V";
 
-	private static final String ITEM_ID_2 = "G8-T1440V";
+	private static final String HIERARCHY_LEVEL_8_2 = "G8-T1440V";
 
 	private static final String PRODUCT_TYPE = "General";
 
@@ -66,6 +68,14 @@ public class ProductServiceTest {
 
 	private static final String PRODUCT_CATEGORY = "Casual Wear";
 
+	private static final String ATTRIBUTE_STROKE = "strokeNumber";
+
+	private static final String ATTRIBUTE_PARENT_PRODUCT_ID = "parentProductId";
+
+	private static final String ATTRIBUTE_HIERARCHY_LEVEL_8 = "hierarchyLevel8";
+
+	private static final String ATTRIBUTE_COLOUR_CODE = "colourCode";
+
 	private static final int PAGE_NO = 0;
 
 	private static final int PAGE_SIZE = 2;
@@ -78,7 +88,7 @@ public class ProductServiceTest {
 
 	private final List<String> productIds =  Arrays.asList(PRODUCT_ID, PRODUCT_ID_2);
 
-	private final List<String> itemIds = Arrays.asList(ITEM_ID, ITEM_ID_2);
+	private final List<String> hierarchyLevel8Values = Arrays.asList(HIERARCHY_LEVEL_8_1, HIERARCHY_LEVEL_8_2);
 
 	private final List<String> barcodes =  Arrays.asList(BARCODE, BARCODE_2);
 
@@ -259,9 +269,9 @@ public class ProductServiceTest {
 
 	@Test
 	public void shouldGetProductByItemIdList() {
-		when(productRepository.findByAttributeIn(defaultPageRequest, "itemId", itemIds)).thenReturn(defaultPageProductsList);
+		when(productRepository.findByAttributeIn(defaultPageRequest, ATTRIBUTE_HIERARCHY_LEVEL_8, hierarchyLevel8Values)).thenReturn(defaultPageProductsList);
 
-		final Page<ProductListing> listing = productService.getProductListingByAttribute(defaultPageRequest, "itemId", itemIds);
+		final Page<ProductListing> listing = productService.getProductListingByAttribute(defaultPageRequest, ATTRIBUTE_HIERARCHY_LEVEL_8, hierarchyLevel8Values);
 
 		assertPagedListingSimilarToPagedList(listing, defaultPageProductsList);
 	}
@@ -269,9 +279,9 @@ public class ProductServiceTest {
 
 	@Test
 	public void shouldGetProductByItemIdListAndStroke() {
-		when(productRepository.findByFilteredAttributeIn(defaultPageRequest, "itemId", itemIds, "strokeNumber", STROKE)).thenReturn(defaultPageProductsList);
+		when(productRepository.findByFilteredAttributeIn(defaultPageRequest, ATTRIBUTE_HIERARCHY_LEVEL_8, hierarchyLevel8Values, ATTRIBUTE_STROKE, STROKE)).thenReturn(defaultPageProductsList);
 
-		final Page<ProductListing> listing = productService.getProductListingByAttributeWithOptionalFilter(defaultPageRequest, "itemId", itemIds, "strokeNumber", STROKE);
+		final Page<ProductListing> listing = productService.getProductListingByAttributeWithOptionalFilter(defaultPageRequest, ATTRIBUTE_HIERARCHY_LEVEL_8, hierarchyLevel8Values, ATTRIBUTE_STROKE, STROKE);
 
 		assertPagedListingSimilarToPagedList(listing, defaultPageProductsList);
 	}
@@ -310,6 +320,48 @@ public class ProductServiceTest {
 
 		verify(productRepository, times(1)).findByBarcodeInAndStrokeNumberAndColourCode(anyList(), anyString(), anyString());
 		assertTrue(products.size() == 2);
+	}
+
+	@Test
+	public void shouldGetProductIdsWithItemIdGroupedByStrokeByPostItemIdsForJson() {
+		final List<Group> groups = ProductFactory.getGroups();
+		when(productRepository.findGroupsByGroupingWithAttributeWithOptionalFilter(ATTRIBUTE_STROKE, ATTRIBUTE_HIERARCHY_LEVEL_8, hierarchyLevel8Values, ATTRIBUTE_STROKE, "")).thenReturn(groups);
+		final GroupList groupList = productService.getGroupsByGroupingWithAttributeWithOptionalFilter(ATTRIBUTE_STROKE, ATTRIBUTE_HIERARCHY_LEVEL_8, hierarchyLevel8Values, ATTRIBUTE_STROKE, "");
+
+		verify(productRepository, times(1)).findGroupsByGroupingWithAttributeWithOptionalFilter(anyString(), anyString(), anyList(), anyString(), anyString());
+		assertThat(groupList.getGroupName(), is(ATTRIBUTE_STROKE));
+		assertGroupsMatchesListOfGroups(groupList, groups);
+	}
+
+	@Test
+	public void shouldGetGroupsGroupedByParentProductIdWithItemIdWithStrokeByPostItemIdsForJson() {
+		final List<Group> groupedProductIds = ProductFactory.getGroups();
+		when(productRepository.findGroupsByGroupingWithAttributeWithOptionalFilter(ATTRIBUTE_PARENT_PRODUCT_ID, ATTRIBUTE_HIERARCHY_LEVEL_8, hierarchyLevel8Values, ATTRIBUTE_STROKE, STROKE)).thenReturn(groupedProductIds);
+		final GroupList groupList = productService.getGroupsByGroupingWithAttributeWithOptionalFilter(ATTRIBUTE_PARENT_PRODUCT_ID, ATTRIBUTE_HIERARCHY_LEVEL_8, hierarchyLevel8Values, ATTRIBUTE_STROKE, STROKE);
+
+		verify(productRepository, times(1)).findGroupsByGroupingWithAttributeWithOptionalFilter(anyString(), anyString(), anyList(), anyString(), anyString());
+		assertThat(groupList.getGroupName(), is(ATTRIBUTE_PARENT_PRODUCT_ID));
+		assertGroupsMatchesListOfGroups(groupList, groupedProductIds);
+	}
+
+	@Test
+	public void shouldGetNestedGroupsForJson() {
+		final List<Group> nestedGroups = ProductFactory.getNestedGroups();
+		when(productRepository.findNestedGroupsByGroupingsWithAttributeWithOptionalFilter(ATTRIBUTE_STROKE, ATTRIBUTE_COLOUR_CODE, ATTRIBUTE_HIERARCHY_LEVEL_8, hierarchyLevel8Values, ATTRIBUTE_STROKE, STROKE)).thenReturn(nestedGroups);
+		final GroupList groupList = productService.getGroupsByGroupingWithAttributeWithOptionalFilter(ATTRIBUTE_COLOUR_CODE, ATTRIBUTE_HIERARCHY_LEVEL_8, hierarchyLevel8Values, ATTRIBUTE_STROKE, STROKE);
+
+		verify(productRepository, times(1)).findNestedGroupsByGroupingsWithAttributeWithOptionalFilter(anyString(), anyString(), anyString(), anyList(), anyString(), anyString());
+		assertThat(groupList.getGroupName(), is(ATTRIBUTE_COLOUR_CODE));
+		assertGroupsMatchesListOfGroups(groupList, nestedGroups);
+	}
+
+	private void assertGroupsMatchesListOfGroups(final GroupList actualGroups, final List<Group> expectedGroups) {
+		final List<Group> actualGroupList = actualGroups.getGroups();
+		final int actualGroupsSize = actualGroupList.size();
+		assertThat(actualGroupsSize, is(expectedGroups.size()));
+		for (int i = 0; i < actualGroupsSize; i++) {
+			assertThat(actualGroupList.get(i), is(expectedGroups.get(i)));
+		}
 	}
 
 	private void assertPagedListingSimilarToPagedList(final Page<ProductListing> pagedListing, final Page<Product> pagedProductsList) {

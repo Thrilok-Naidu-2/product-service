@@ -30,7 +30,7 @@ import javax.xml.bind.annotation.XmlType;
         "createdOn",
         "lastChange",
         "strokeNumber",
-        "itemId",
+        "hierarchyLevel8",
         "colourCode"
         })
 @XmlType(propOrder = {
@@ -47,7 +47,7 @@ import javax.xml.bind.annotation.XmlType;
         "createdOn",
         "lastChange",
         "strokeNumber",
-        "itemId",
+        "hierarchyLevel8",
         "colourCode"
         })
 @XmlRootElement(name = "product")
@@ -104,7 +104,7 @@ public class Product {
     private String strokeNumber;
 
     @JsonProperty
-    private String itemId;
+    private String hierarchyLevel8;
 
     @JsonProperty
     private String colourCode;
@@ -213,12 +213,12 @@ public class Product {
         this.strokeNumber = strokeNumber;
     }
 
-    public String getItemId() {
-        return itemId;
+    public String getHierarchyLevel8() {
+        return hierarchyLevel8;
     }
 
-    public void setItemId(final String itemId) {
-        this.itemId = itemId;
+    public void setHierarchyLevel8(final String hierarchyLevel8) {
+        this.hierarchyLevel8 = hierarchyLevel8;
     }
 
     public String getColourCode() {
@@ -255,7 +255,7 @@ public class Product {
                 .append(barcode, product.barcode)
                 .append(status, product.status)
                 .append(strokeNumber, product.strokeNumber)
-                .append(itemId, product.itemId)
+                .append(hierarchyLevel8, product.hierarchyLevel8)
                 .append(colourCode, product.colourCode)
                 .isEquals();
     }
@@ -276,7 +276,7 @@ public class Product {
                 .append(barcode)
                 .append(status)
                 .append(strokeNumber)
-                .append(itemId)
+                .append(hierarchyLevel8)
                 .append(colourCode)
                 .toHashCode();
     }
@@ -297,7 +297,7 @@ public class Product {
                 + ", barcode='" + barcode + '\''
                 + ", status='" + status + '\''
                 + ", strokeNumber='" + strokeNumber + '\''
-                + ", itemId='" + itemId + '\''
+                + ", hierarchyLevel8='" + hierarchyLevel8 + '\''
                 + ", colourCode='" + colourCode + '\''
                 + '}';
     }

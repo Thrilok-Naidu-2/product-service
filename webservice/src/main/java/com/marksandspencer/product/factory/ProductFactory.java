@@ -1,8 +1,10 @@
 package com.marksandspencer.product.factory;
 
+import com.marksandspencer.product.domain.Group;
 import com.marksandspencer.product.domain.Product;
-import com.marksandspencer.product.domain.ProductListing;
 import com.marksandspencer.product.domain.ProductForm;
+import com.marksandspencer.product.domain.ProductListing;
+import com.marksandspencer.product.domain.wrappers.response.GroupList;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.data.domain.PageImpl;
 
@@ -16,6 +18,8 @@ import java.util.UUID;
 public class ProductFactory {
 
 	static final String DEFAULT_PRODUCT_ID = "1234";
+
+	static final String DEFAULT_PRODUCT_ID_2 = "5678";
 
     private static final String TIMESTAMP_FORMAT = "yyyy-mm-dd hh:mm:ss";
 
@@ -69,6 +73,59 @@ public class ProductFactory {
 		return new PageImpl<>(list);
 	}
 
+	public static List<String> getProductIdList(final String prefix) {
+		final List<String> productIds = new ArrayList<>();
+		productIds.add(prefix + "0");
+		productIds.add(prefix + "1");
+		return productIds;
+	}
+
+	public static List<Group> getGroups() {
+		final List<Group> groupList = new ArrayList<>();
+
+		final Group group1 = new Group();
+		group1.setGrouping("strokeNumber");
+		group1.setGroup("1111");
+		group1.setProductIds(getProductIdList(DEFAULT_PRODUCT_ID));
+
+		final Group group2 = new Group();
+		group2.setGrouping("strokeNumber");
+		group2.setGroup("2222");
+		group2.setProductIds(getProductIdList(DEFAULT_PRODUCT_ID_2));
+
+		groupList.add(group1);
+		groupList.add(group2);
+
+		return groupList;
+	}
+
+	public static Group nestGroups(final List<Group> groups, final String group) {
+		final Group topLevelGroup = new Group();
+		topLevelGroup.setGrouping("strokeNumber");
+		topLevelGroup.setNestedGrouping("colourCode");
+		topLevelGroup.setGroup(group);
+		topLevelGroup.setNestedGroups(groups);
+		return topLevelGroup;
+	}
+
+	public static List<Group> getNestedGroups() {
+		final List<Group> groupList = getGroups();
+		final List<Group> nestedGroupList = new ArrayList<>();
+		nestedGroupList.add(nestGroups(groupList, "Y0"));
+		nestedGroupList.add(nestGroups(groupList, "Y1"));
+		return nestedGroupList;
+	}
+
+	public static GroupList getGroupList() {
+		final List<Group> groupList = getGroups();
+		return new GroupList(groupList, "strokeNumber");
+	}
+
+	public static GroupList getNestedGroupList() {
+		final List<Group> nestedGroupList = getNestedGroups();
+		return new GroupList(nestedGroupList, "colourCode");
+	}
+
 	/**
 	 * Default Product.
 	 *
@@ -96,7 +153,7 @@ public class ProductFactory {
 		product.setStatus("Active");
 		product.setProductType("General");
 		product.setStrokeNumber("100");
-		product.setItemId("G10-1000T");
+		product.setHierarchyLevel8("G10-1000T");
 		product.setColourCode("Y0");
         product.setCreatedOn(getFormattedDate());
         product.setLastChange(getFormattedDate());
@@ -120,7 +177,7 @@ public class ProductFactory {
 		product.setStatus("Active");
 		product.setProductType(productForm.getProductType());
 		product.setStrokeNumber("100");
-		product.setItemId("G10-1000T");
+		product.setHierarchyLevel8("G10-1000T");
 		product.setColourCode("Y0");
 		product.setProductType(productForm.getProductType());
 		product.setCreatedOn(getFormattedDate());
