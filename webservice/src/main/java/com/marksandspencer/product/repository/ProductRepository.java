@@ -65,7 +65,7 @@ public interface ProductRepository extends MongoRepository<Product, String> {
 	 * 		the colourCode to filter by
 	 * @return products that match barcode and stroke
 	 */
-	@Query(value = "{ barcode: { $in: ?0 }, colourCode: { $regex: ?1 } }")
+	@Query(value = "{ barcode: { $in: ?0 }, colourCode: { $eq: ?1 } }")
 	List<Product> findByBarcodeInAndColourCode(List<String> barcodes, String colourCode);
 
 	/**
@@ -80,7 +80,7 @@ public interface ProductRepository extends MongoRepository<Product, String> {
 	 * 		the colourCode to filter by
 	 * @return products that match barcode and stroke
 	 */
-	@Query(value = "{ barcode: { $in: ?0 }, strokeNumber: { $eq: ?1 }, colourCode: { $regex: ?2 } }")
+	@Query(value = "{ barcode: { $in: ?0 }, strokeNumber: { $eq: ?1 }, colourCode: { $eq: ?2 } }")
 	List<Product> findByBarcodeInAndStrokeNumberAndColourCode(List<String> barcodes, String stroke, String colourCode);
 
 	List<Product> findByProductIdInAndStrokeNumberAndColourCode(List<String> productIds, String stroke, String colourCode);

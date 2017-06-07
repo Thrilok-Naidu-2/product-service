@@ -5,6 +5,7 @@ plugins {
     id "com.marksandspencer.integration-test" version "1.0.1"
     id "java"
     id "com.bmuschko.docker-remote-api" version "3.0.5"
+    id 'com.sourcemuse.mongo' version '1.0.0'
 }
 
 apply plugin: "application"
@@ -48,6 +49,7 @@ acceptanceTest{
 
 integrationTest {
     systemProperties = System.properties
+    runWithMongoDb = true
 
 }
 
@@ -73,6 +75,10 @@ dependencies {
 
     acceptanceTestCompile "io.rest-assured:rest-assured:3.0.2"
     integrationTestCompile "com.github.tomakehurst:wiremock:2.3.1"
+}
+
+mongo {
+    logging 'console'
 }
 
 def lookupDockerHost() {
