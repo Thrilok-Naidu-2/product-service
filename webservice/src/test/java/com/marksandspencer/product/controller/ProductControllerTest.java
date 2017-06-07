@@ -52,17 +52,17 @@ public class ProductControllerTest {
 
 	private static final String LISTING_PATH = PRODUCT_SERVICE_PATH + "listing";
 
+	private static final String LISTINGS_ITEM_ID_PATH = LISTING_PATH + "/items";
+
+	private static final String LISTINGS_STROKE_NUMBER_PATH = LISTING_PATH + "/strokes";
+
 	private static final String SINGLE_RESOURCE_PATH = PRODUCT_SERVICE_PATH + "id/" + PRODUCT_ID;
 
 	private static final String SEARCH_PATH = PRODUCT_SERVICE_PATH + "search";
 
 	private static final String DETAILS_PATH = PRODUCT_SERVICE_PATH + "details";
 
-	private static final String DETAILS_ITEMID_PATH = DETAILS_PATH + "/item";
-
 	private static final String BARCODES_PATH = DETAILS_PATH + "/barcodes";
-
-	private static final String GROUPED_PRODUCT_IDS_PATH = LISTING_PATH + "/items";
 
 	private static final String PARAMETER_PAGE_NO = "page";
 
@@ -143,6 +143,14 @@ public class ProductControllerTest {
 	private static final String JSON_LIST_OBJECT_END = "\"]}";
 
 	private static final String JSON_LIST_SEPARATOR = "\", \"";
+
+	private static final String STROKE_NUMBER_LIST_JSON = "{\"strokeNumber\": [\"" + STROKE + "\", \"" + STROKE_2 + "\"]}";
+
+	private static final String STROKE_NUMBER_LIST_XML = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n"
+			+ "<products>\n"
+			+ "    <strokeNumber>" + STROKE + "</strokeNumber>\n"
+			+ "    <strokeNumber>" + STROKE_2 + "</strokeNumber>\n"
+			+ "</products>";
 
 	private final Product defaultProduct = ProductFactory.getProduct();
 
@@ -323,6 +331,7 @@ public class ProductControllerTest {
 				.body(matchesJsonSchemaInClasspath("contract/raml/common/common-error-response.schema.json"));
 	}
 
+	@Test
 	public void shouldGetProductsByPostProductIdsForJson() {
 		when(productService.getProductByAttribute("productId", Arrays.asList(new String[] {BARCODE_1, BARCODE_2}))).thenReturn(ProductFactory.getProductsList());
 
@@ -369,7 +378,7 @@ public class ProductControllerTest {
 	}
 
 	@Test
-	public void shouldGetProductsByPostItemIdsForJson() {
+	public void shouldGetListingsByPostItemIdsForJson() {
 		when(productService.getProductListingByAttributeWithOptionalFilter(pageRequest, ATTRIBUTE_ITEM_ID, Arrays.asList(ITEM_ID_1, ITEM_ID_2), ATTRIBUTE_STROKE_NUMBER, "")).thenReturn(pagedProductList);
 
 		given()
@@ -379,14 +388,14 @@ public class ProductControllerTest {
 				.queryParam(PARAMETER_PAGE_SIZE, PAGE_SIZE)
 				.body(JSON_ITEM_ID_LIST_START + ITEM_ID_1 + JSON_LIST_SEPARATOR + ITEM_ID_2 + JSON_LIST_OBJECT_END)
 		.when()
-				.post(DETAILS_ITEMID_PATH)
+				.post(LISTINGS_ITEM_ID_PATH)
 		.then()
 				.statusCode(SC_OK)
 				.body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCTS_LISTING_PAGED_200_SCHEMA_JSON));
 	}
 
 	@Test
-	public void shouldGetProductsByPostItemIdsForXml() {
+	public void shouldGetListingsByPostItemIdsForXml() {
 		when(productService.getProductListingByAttributeWithOptionalFilter(pageRequest, ATTRIBUTE_ITEM_ID, Arrays.asList(ITEM_ID_1, ITEM_ID_2), ATTRIBUTE_STROKE_NUMBER, "")).thenReturn(pagedProductList);
 
 		given()
@@ -400,14 +409,14 @@ public class ProductControllerTest {
 						+ "    <itemId>" + ITEM_ID_2 + "</itemId>\n"
 						+ "</products>")
 		.when()
-				.post(DETAILS_ITEMID_PATH)
+				.post(LISTINGS_ITEM_ID_PATH)
 		.then()
 				.statusCode(SC_OK)
 				.body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCTS_LISTING_PAGED_200_SCHEMA_JSON));
 	}
 
 	@Test
-	public void shouldGetProductsByPostItemIdsAndStrokeForJson() {
+	public void shouldGetListingsByPostItemIdsAndStrokeForJson() {
 		when(productService.getProductListingByAttributeWithOptionalFilter(pageRequest, ATTRIBUTE_ITEM_ID, Arrays.asList(ITEM_ID_1, ITEM_ID_2), ATTRIBUTE_STROKE_NUMBER, STROKE)).thenReturn(pagedProductList);
 
 		given()
@@ -418,14 +427,14 @@ public class ProductControllerTest {
 				.queryParam(PARAMETER_PAGE_SIZE, PAGE_SIZE)
 				.body(JSON_ITEM_ID_LIST_START + ITEM_ID_1 + JSON_LIST_SEPARATOR + ITEM_ID_2 + JSON_LIST_OBJECT_END)
 		.when()
-				.post(DETAILS_ITEMID_PATH)
+				.post(LISTINGS_ITEM_ID_PATH)
 		.then()
 				.statusCode(SC_OK)
 				.body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCTS_LISTING_PAGED_200_SCHEMA_JSON));
 	}
 
 	@Test
-	public void shouldGetProductsByPostItemIdsAndStrokeForXml() {
+	public void shouldGetListingsByPostItemIdsAndStrokeForXml() {
 		when(productService.getProductListingByAttributeWithOptionalFilter(pageRequest, ATTRIBUTE_ITEM_ID, Arrays.asList(ITEM_ID_1, ITEM_ID_2), ATTRIBUTE_STROKE_NUMBER, STROKE)).thenReturn(pagedProductList);
 
 		given()
@@ -440,7 +449,80 @@ public class ProductControllerTest {
 						+ "    <itemId>" + ITEM_ID_2 + "</itemId>\n"
 						+ "</products>")
 		.when()
-				.post(DETAILS_ITEMID_PATH)
+				.post(LISTINGS_ITEM_ID_PATH)
+		.then()
+				.statusCode(SC_OK)
+				.body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCTS_LISTING_PAGED_200_SCHEMA_JSON));
+	}
+
+
+	@Test
+	public void shouldGetListingsByPostStrokeNumbersForJson() {
+		when(productService.getProductListingByAttributeWithOptionalFilter(pageRequest, ATTRIBUTE_STROKE_NUMBER, Arrays.asList(STROKE, STROKE_2), ATTRIBUTE_COLOUR_CODE, "")).thenReturn(pagedProductList);
+
+		given()
+				.accept(MediaType.APPLICATION_JSON_VALUE)
+				.contentType(ContentType.JSON)
+				.queryParam(PARAMETER_PAGE_NO, PAGE_NO)
+				.queryParam(PARAMETER_PAGE_SIZE, PAGE_SIZE)
+				.body(STROKE_NUMBER_LIST_JSON)
+		.when()
+				.post(LISTINGS_STROKE_NUMBER_PATH)
+		.then()
+				.statusCode(SC_OK)
+				.body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCTS_LISTING_PAGED_200_SCHEMA_JSON));
+	}
+
+	@Test
+	public void shouldGetListingsByPostStrokeNumbersAndColourCodesForJson() {
+		when(productService.getProductListingByAttributeWithOptionalFilter(pageRequest, ATTRIBUTE_STROKE_NUMBER, Arrays.asList(STROKE, STROKE_2), ATTRIBUTE_COLOUR_CODE, COLOUR_CODE)).thenReturn(pagedProductList);
+
+		given()
+				.accept(MediaType.APPLICATION_JSON_VALUE)
+				.contentType(ContentType.JSON)
+				.queryParam(PARAMETER_COLOUR_CODE, COLOUR_CODE)
+				.queryParam(PARAMETER_PAGE_NO, PAGE_NO)
+				.queryParam(PARAMETER_PAGE_SIZE, PAGE_SIZE)
+				.body(STROKE_NUMBER_LIST_JSON)
+		.when()
+				.post(LISTINGS_STROKE_NUMBER_PATH)
+		.then()
+				.statusCode(SC_OK)
+				.body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCTS_LISTING_PAGED_200_SCHEMA_JSON));
+	}
+
+	@Test
+	public void shouldGetListingsByPostStrokeNumbersForXml() {
+		when(productService.getProductListingByAttributeWithOptionalFilter(pageRequest, ATTRIBUTE_STROKE_NUMBER, Arrays.asList(STROKE, STROKE_2), ATTRIBUTE_COLOUR_CODE, "")).thenReturn(pagedProductList);
+
+		given()
+				.accept(MediaType.APPLICATION_JSON_VALUE)
+				.contentType(ContentType.XML)
+				.queryParam(PARAMETER_STROKE, STROKE)
+				.queryParam(PARAMETER_PAGE_NO, PAGE_NO)
+				.queryParam(PARAMETER_PAGE_SIZE, PAGE_SIZE)
+				.body(STROKE_NUMBER_LIST_XML)
+		.when()
+				.post(LISTINGS_STROKE_NUMBER_PATH)
+		.then()
+				.statusCode(SC_OK)
+				.body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCTS_LISTING_PAGED_200_SCHEMA_JSON));
+	}
+
+	@Test
+	public void shouldGetListingsByPostStrokeNumbersAndColourCodeForXml() {
+		when(productService.getProductListingByAttributeWithOptionalFilter(pageRequest, ATTRIBUTE_STROKE_NUMBER, Arrays.asList(STROKE, STROKE_2), ATTRIBUTE_COLOUR_CODE, COLOUR_CODE)).thenReturn(pagedProductList);
+
+		given()
+				.accept(MediaType.APPLICATION_JSON_VALUE)
+				.contentType(ContentType.XML)
+				.queryParam(PARAMETER_COLOUR_CODE, COLOUR_CODE)
+				.queryParam(PARAMETER_STROKE, STROKE)
+				.queryParam(PARAMETER_PAGE_NO, PAGE_NO)
+				.queryParam(PARAMETER_PAGE_SIZE, PAGE_SIZE)
+				.body(STROKE_NUMBER_LIST_XML)
+		.when()
+				.post(LISTINGS_STROKE_NUMBER_PATH)
 		.then()
 				.statusCode(SC_OK)
 				.body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCTS_LISTING_PAGED_200_SCHEMA_JSON));
@@ -534,7 +616,7 @@ public class ProductControllerTest {
 				.queryParam(PARAMETER_GROUPING, ATTRIBUTE_STROKE_NUMBER)
 				.body(JSON_ITEM_ID_LIST_START + ITEM_ID_1 + JSON_LIST_SEPARATOR + ITEM_ID_2 + JSON_LIST_OBJECT_END)
 		.when()
-				.post(GROUPED_PRODUCT_IDS_PATH)
+				.post(LISTINGS_ITEM_ID_PATH)
 		.then()
 				.statusCode(SC_OK)
 				.body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_POST_ITEM_IDS_GROUP_200_SCHEMA_JSON));
@@ -550,7 +632,7 @@ public class ProductControllerTest {
 				.queryParam(PARAMETER_GROUPING, ATTRIBUTE_PARENT_PRODUCT_ID)
 				.body(JSON_ITEM_ID_LIST_START + ITEM_ID_1 + JSON_LIST_SEPARATOR + ITEM_ID_2 + JSON_LIST_OBJECT_END)
 		.when()
-				.post(GROUPED_PRODUCT_IDS_PATH)
+				.post(LISTINGS_ITEM_ID_PATH)
 		.then()
 				.statusCode(SC_OK)
 				.body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_POST_ITEM_IDS_GROUP_200_SCHEMA_JSON));
@@ -567,7 +649,7 @@ public class ProductControllerTest {
 				.queryParam(PARAMETER_STROKE, STROKE)
 				.body(JSON_ITEM_ID_LIST_START + ITEM_ID_1 + JSON_LIST_SEPARATOR + ITEM_ID_2 + JSON_LIST_OBJECT_END)
 		.when()
-				.post(GROUPED_PRODUCT_IDS_PATH)
+				.post(LISTINGS_ITEM_ID_PATH)
 		.then()
 				.statusCode(SC_OK)
 				.body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_POST_ITEM_IDS_GROUP_200_SCHEMA_JSON));
@@ -583,7 +665,7 @@ public class ProductControllerTest {
 				.queryParam(PARAMETER_GROUPING, ATTRIBUTE_WEIGHT)
 				.body(JSON_ITEM_ID_LIST_START + ITEM_ID_1 + JSON_LIST_SEPARATOR + ITEM_ID_2 + JSON_LIST_OBJECT_END)
 		.when()
-				.post(GROUPED_PRODUCT_IDS_PATH)
+				.post(LISTINGS_ITEM_ID_PATH)
 		.then()
 				.statusCode(SC_BAD_REQUEST)
 				.body(matchesJsonSchemaInClasspath("contract/raml/common/common-error-response.schema.json"));
@@ -599,7 +681,7 @@ public class ProductControllerTest {
 				.queryParam(PARAMETER_GROUPING, ATTRIBUTE_COLOUR_CODE)
 				.body(JSON_ITEM_ID_LIST_START + ITEM_ID_1 + JSON_LIST_SEPARATOR + ITEM_ID_2 + JSON_LIST_OBJECT_END)
 		.when()
-				.post(GROUPED_PRODUCT_IDS_PATH)
+				.post(LISTINGS_ITEM_ID_PATH)
 				.then()
 				.statusCode(SC_OK)
 				.body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_POST_ITEM_IDS_GROUP_200_SCHEMA_JSON));

@@ -48,13 +48,11 @@ public class DownstreamIntegrationTest {
 	
 	private static final String DETAILS_PATH = "details/";
 
-	private static final String ITEMIDS_PATH = DETAILS_PATH + "item/";
-
 	private static final String BARCODES_PATH = DETAILS_PATH + "barcodes/";
 
 	private static final String LISTING_PATH = "listing/";
 
-	private static final String GROUPING_PATH = LISTING_PATH + "items";
+	private static final String ITEMIDS_PATH = LISTING_PATH + "items/";
 
 	private static final String PRODUCT_ID = "1234";
 
@@ -401,7 +399,7 @@ public class DownstreamIntegrationTest {
 				.queryParam(PARAMETER_STROKE, STROKE)
 				.body("{ \"itemId\": [\"G8-T8141P\", \"G8-T1606\", \"G8-T0762\"]}")
 		.when()
-				.post(path + V1 + GROUPING_PATH)
+				.post(path + V1 + ITEMIDS_PATH)
 		.then()
 				.statusCode(200)
 				.body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_POST_ITEM_IDS_GROUPED_PRODUCTS_SCHEMA_JSON))
@@ -421,7 +419,7 @@ public class DownstreamIntegrationTest {
 				.queryParam(PARAMETER_STROKE, STROKE)
 				.body("{ \"itemId\": [\"G8-T8141P\", \"G8-T1606\", \"G8-T0762\"]}")
 		.when()
-				.post(path + V1 + GROUPING_PATH)
+				.post(path + V1 + ITEMIDS_PATH)
 		.then()
 				.statusCode(200)
 				.body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_POST_ITEM_IDS_GROUPED_PRODUCTS_SCHEMA_JSON))

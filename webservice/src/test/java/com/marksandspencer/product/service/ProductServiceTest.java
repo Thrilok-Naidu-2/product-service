@@ -268,7 +268,7 @@ public class ProductServiceTest {
 	}
 
 	@Test
-	public void shouldGetProductByItemIdList() {
+	public void shouldGetListingByAttributeList() {
 		when(productRepository.findByAttributeIn(defaultPageRequest, ATTRIBUTE_ITEM_ID, itemIds)).thenReturn(defaultPageProductsList);
 
 		final Page<ProductListing> listing = productService.getProductListingByAttribute(defaultPageRequest, ATTRIBUTE_ITEM_ID, itemIds);
@@ -278,7 +278,7 @@ public class ProductServiceTest {
 
 
 	@Test
-	public void shouldGetProductByItemIdListAndStroke() {
+	public void shouldGetListingByAttributeListAndFilter() {
 		when(productRepository.findByFilteredAttributeIn(defaultPageRequest, ATTRIBUTE_ITEM_ID, itemIds, ATTRIBUTE_STROKE, STROKE)).thenReturn(defaultPageProductsList);
 
 		final Page<ProductListing> listing = productService.getProductListingByAttributeWithOptionalFilter(defaultPageRequest, ATTRIBUTE_ITEM_ID, itemIds, ATTRIBUTE_STROKE, STROKE);
