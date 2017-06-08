@@ -84,6 +84,7 @@ public class ExtractIntegrationTest {
         final String sasUri = given().when().get(path).then().extract().response().asString();
         final String decodedSasUri = URLDecoder.decode(sasUri, "UTF-8");
         final String blobContent = given().when().get(decodedSasUri).then().extract().asString();
+        System.out.println(blobContent);
         Assert.assertTrue(blobContent.contains(productList.get(0).getProductId()));
     }
 
@@ -101,6 +102,7 @@ public class ExtractIntegrationTest {
         final String sasUri = given().when().get(path).then().extract().response().asString();
         final String decodedSasUri = URLDecoder.decode(sasUri, "UTF-8");
         final String blobContent = given().when().get(decodedSasUri).then().extract().asString();
+        System.out.println(blobContent);
         Assert.assertTrue(blobContent.contains(product.getProductId()));
     }
 
