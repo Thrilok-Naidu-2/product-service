@@ -3,3 +3,4 @@
 * trigger for redeployment on infra changes.
 * altered kubeconfig , need to deploy to new cluster
 * set ssl to false , as letsencrypt not working
+* Service is down, triggering redeploy
