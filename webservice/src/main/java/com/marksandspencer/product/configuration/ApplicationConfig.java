@@ -25,6 +25,9 @@ import org.springframework.web.servlet.config.annotation.WebMvcConfigurerAdapter
 import org.thymeleaf.spring4.SpringTemplateEngine;
 import org.thymeleaf.spring4.view.ThymeleafViewResolver;
 import org.thymeleaf.templateresolver.ClassLoaderTemplateResolver;
+import com.microsoft.azure.documentdb.ConnectionPolicy;
+import com.microsoft.azure.documentdb.DocumentClient;
+import com.microsoft.azure.documentdb.ConsistencyLevel;
 
 import java.util.List;
 
@@ -57,6 +60,11 @@ public class ApplicationConfig extends WebMvcConfigurerAdapter {
 	@Profile( {"prod"})
 	public MongoClientOptions mongoClientOptions() {
 		return MongoClientOptions.builder().sslEnabled(true).build();
+	}
+
+	@Bean
+	public DocumentClient getDocumentClient() {
+		return new DocumentClient(HOST, MASTER_KEY, ConnectionPolicy.GetDefault(), ConsistencyLevel.Session);
 	}
 
 	/**

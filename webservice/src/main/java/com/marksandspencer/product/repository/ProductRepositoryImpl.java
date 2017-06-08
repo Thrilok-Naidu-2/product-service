@@ -2,7 +2,12 @@ package com.marksandspencer.product.repository;
 
 import com.marksandspencer.product.domain.Group;
 import com.marksandspencer.product.domain.Product;
+import com.microsoft.azure.documentdb.Database;
+import com.microsoft.azure.documentdb.DocumentClient;
+import com.microsoft.azure.documentdb.DocumentCollection;
+import com.microsoft.azure.documentdb.StoredProcedure;
 import com.mongodb.BasicDBObject;
+import org.json.JSONObject;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.mongodb.core.MongoTemplate;
 import org.springframework.data.mongodb.core.aggregation.Aggregation;
@@ -12,7 +17,9 @@ import org.springframework.data.mongodb.core.aggregation.MatchOperation;
 import org.springframework.data.mongodb.core.query.Criteria;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 import static org.springframework.data.mongodb.core.aggregation.Aggregation.group;
 import static org.springframework.data.mongodb.core.aggregation.Aggregation.match;
@@ -45,8 +52,74 @@ public class ProductRepositoryImpl implements ProductRepositoryGrouping {
     private static final String PRODUCT_IDS_LABEL = "productIds";
 
     @Autowired
+    private DocumentClient documentClient;
+
+    private Database db;
+
+    @Autowired
     public ProductRepositoryImpl(final MongoTemplate mongoTemplate) {
         this.mongoTemplate = mongoTemplate;
+    }
+
+    @Override
+    public List<Group> queryMe() {
+        //FeedResponse<Database> dbs = documentClient.queryDatabases("SELECT * from root", null);
+        List<Database> dbList = documentClient.queryDatabases(
+                "SELECT * FROM root r WHERE r.id='regDB'", null)
+                .getQueryIterable().toList();
+        db = dbList.get(0);
+        List<DocumentCollection> collection = documentClient
+                .queryCollections(db.getSelfLink(), "SELECT * FROM root r WHERE r.id='Product'", null)
+                .getQueryIterable().toList();
+        DocumentCollection productCollection = collection.get(0);
+        List<StoredProcedure> sproc = documentClient.queryStoredProcedures(productCollection.getSelfLink(), "SELECT * FROM root r WHERE r.id='cube'", null)
+                .getQueryIterable().toList();
+        try {
+//            Map<String, Object> sp = new HashMap<>();
+//            Map<String, Object> sp2 = new HashMap<String, Object>();
+//            sp2.put("groupBy", "strokeNumber");
+//            sp2.put("field", "_id");
+//            sp2.put("f", "uniqueValues");
+//            sp.put("cubeConfig", sp2);
+
+            Map<String, Object> d1 = new HashMap<>();
+            d1.put("field", "strokeNumber");
+            d1.put("type", "hierarchy");
+            d1.put("f", "uniqueValues");
+
+            Map<String, Object> d2 = new HashMap<>();
+            d2.put("field", "colourCode");
+            d2.put("type", "hierarchy");
+
+//            Map<String, Object> d3 = new HashMap<>();
+//            d3.put("field", "_id");
+//            d3.put("f", "uniqueValues");
+
+            List<Map<String, Object>> ds = new ArrayList<>();
+            ds.add(d1);
+            ds.add(d2);
+            //ds.add(d3);
+
+            Map<String, Object> metric = new HashMap<>();
+            metric.put("field", "_id");
+            metric.put("f", "uniqueValues");
+
+            List<Map<String, Object>> ms = new ArrayList<>();
+            ms.add(metric);
+
+            Map<String, Object> cconfig = new HashMap<>();
+            cconfig.put("dimensions", ds);
+            cconfig.put("metrics", ms);
+
+            Map<String, Object> params = new HashMap<>();
+            params.put("cubeConfig", cconfig);
+
+            JSONObject res = new JSONObject(documentClient.executeStoredProcedure(sproc.get(0).getSelfLink(), new Object[]{params}).getResponseAsString());
+            System.out.println("RESPONSE");
+        } catch (Exception e) {
+            System.out.println("Died here");
+        }
+        return null;
     }
 
     /**

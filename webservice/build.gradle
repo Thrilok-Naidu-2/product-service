@@ -52,6 +52,9 @@ integrationTest {
 }
 
 dependencies {
+    // https://mvnrepository.com/artifact/org.apache.httpcomponents/httpclient
+    compile group: 'org.apache.httpcomponents', name: 'httpclient', version: '4.5.2'
+    compile group: 'com.microsoft.azure', name: 'azure-documentdb', version: '1.11.0'
     compile "org.springframework.boot:spring-boot-starter-thymeleaf"
     compile "com.marksandspencer:mands-springboot-logging:1.0.0"
     compile "com.marksandspencer:mands-springboot-hystrix:1.0.0"
