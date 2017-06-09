@@ -2,13 +2,10 @@ package com.marksandspencer.dataextract.configuration;
 
 
 import com.marksandspencer.blob.service.CloudBlobService;
+import com.mongodb.MongoClientOptions;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-
-/**
- * Created by b8569616_Sachin_Shetty on 04/05/2017.
- */
 
 @Configuration
 public class ApplicationConfig {
@@ -24,6 +21,15 @@ public class ApplicationConfig {
 
         return new CloudBlobService(defaultEndPoint, accountName, accountKey, endPointSuffix, blobName, storageAccessPolicyName, containerName);
 
+    }
+
+    @Bean
+    public MongoClientOptions mongoClientOptions(final SecurityConfig securityConfig) {
+        if (securityConfig.getAzureConn()) {
+            return MongoClientOptions.builder().sslEnabled(true).build();
+        } else {
+            return MongoClientOptions.builder().sslEnabled(false).build();
+        }
     }
 
 }

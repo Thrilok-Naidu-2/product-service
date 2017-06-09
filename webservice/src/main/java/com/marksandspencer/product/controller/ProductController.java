@@ -13,6 +13,8 @@ import com.marksandspencer.product.domain.wrappers.request.BarcodesListWrapper;
 import com.marksandspencer.product.domain.wrappers.request.ItemIds;
 import com.marksandspencer.product.domain.wrappers.request.ProductIds;
 import com.marksandspencer.product.domain.wrappers.request.SearchableValues;
+import com.marksandspencer.product.domain.wrappers.request.StrokeNumbers;
+import com.marksandspencer.product.domain.wrappers.response.GroupList;
 import com.marksandspencer.product.domain.wrappers.response.ProductList;
 import com.marksandspencer.product.domain.wrappers.response.ProductsList;
 import com.marksandspencer.product.exception.NoProductFoundException;
@@ -127,6 +129,20 @@ public class ProductController {
 		final ProductList productList = new ProductList((PageImpl<ProductListing>) productService.searchProductsByParamValueRegex(idRegex, descriptionRegex, barcodeRegex, strokeRegex, colourCodeRegex, pageable));
 
 		return new ResponseEntity(productList, HttpStatus.OK);
+	}
+
+	@RequestMapping(value = "/v1/listing/items", method = RequestMethod.POST, produces = "application/json")
+	public ResponseEntity<GroupList> getGroupsByGroupingWithItemIdWithOptionalStrokeFilter(
+			@RequestParam(value = "grouping", required = true) final String grouping, @RequestParam(required = false, value = "stroke", defaultValue = "") final String strokeNumber, @Valid @RequestBody final ItemIds itemIds) {
+		final GroupList groups = productService.getGroupsByGroupingWithAttributeWithOptionalFilter(grouping, "itemId", itemIds.getItemId(), "strokeNumber", strokeNumber);
+		return new ResponseEntity(groups, HttpStatus.OK);
+	}
+
+	@RequestMapping(value = "/v1/listing/strokes", method = RequestMethod.POST, produces = "application/json")
+	public ResponseEntity<GroupList> getGroupsByGroupingWithStrokeNumberWithOptionalColourCodeFilter(
+			@RequestParam(value = "grouping", required = true) final String grouping, @RequestParam(required = false, value = "colourCode", defaultValue = "") final String colourCode, @Valid @RequestBody final StrokeNumbers strokeNumbers) {
+		final GroupList groups = productService.getGroupsByGroupingWithAttributeWithOptionalFilter(grouping, "strokeNumber", strokeNumbers.getStrokeNumbers(), "colourCode", colourCode);
+		return new ResponseEntity(groups, HttpStatus.OK);
 	}
 
 	@RequestMapping(value = "/v1/details", method = RequestMethod.POST , consumes = {"application/json", "application/xml"})

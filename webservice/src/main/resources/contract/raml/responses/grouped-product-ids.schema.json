@@ -1,0 +1,20 @@
+{
+  "$schema": "http://json-schema.org/draft-04/schema#",
+  "type": "object",
+  "properties": {
+    "productIds": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "patternProperties": {
+    "^((?!productIds).)*$": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "minProperties": 2,
+  "maxProperties": 2
+}

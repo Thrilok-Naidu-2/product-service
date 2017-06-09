@@ -1,7 +1,9 @@
 package com.marksandspencer.product.service;
 
+import com.marksandspencer.product.domain.Group;
 import com.marksandspencer.product.domain.Product;
 import com.marksandspencer.product.domain.ProductListing;
+import com.marksandspencer.product.domain.wrappers.response.GroupList;
 import com.marksandspencer.product.exception.NoProductFoundException;
 import com.marksandspencer.product.exception.ProductAlreadyExistsException;
 import com.marksandspencer.product.factory.ProductFactory;
@@ -65,6 +67,14 @@ public class ProductServiceTest {
 	private static final String COLOUR_CODE_REGEX = "dummyRegex5";
 
 	private static final String PRODUCT_CATEGORY = "Casual Wear";
+
+	private static final String ATTRIBUTE_STROKE = "strokeNumber";
+
+	private static final String ATTRIBUTE_PARENT_PRODUCT_ID = "parentProductId";
+
+	private static final String ATTRIBUTE_ITEM_ID = "itemId";
+
+	private static final String ATTRIBUTE_COLOUR_CODE = "colourCode";
 
 	private static final int PAGE_NO = 0;
 
@@ -259,9 +269,9 @@ public class ProductServiceTest {
 
 	@Test
 	public void shouldGetProductByItemIdList() {
-		when(productRepository.findByAttributeIn(defaultPageRequest, "itemId", itemIds)).thenReturn(defaultPageProductsList);
+		when(productRepository.findByAttributeIn(defaultPageRequest, ATTRIBUTE_ITEM_ID, itemIds)).thenReturn(defaultPageProductsList);
 
-		final Page<ProductListing> listing = productService.getProductListingByAttribute(defaultPageRequest, "itemId", itemIds);
+		final Page<ProductListing> listing = productService.getProductListingByAttribute(defaultPageRequest, ATTRIBUTE_ITEM_ID, itemIds);
 
 		assertPagedListingSimilarToPagedList(listing, defaultPageProductsList);
 	}
@@ -269,9 +279,9 @@ public class ProductServiceTest {
 
 	@Test
 	public void shouldGetProductByItemIdListAndStroke() {
-		when(productRepository.findByFilteredAttributeIn(defaultPageRequest, "itemId", itemIds, "strokeNumber", STROKE)).thenReturn(defaultPageProductsList);
+		when(productRepository.findByFilteredAttributeIn(defaultPageRequest, ATTRIBUTE_ITEM_ID, itemIds, ATTRIBUTE_STROKE, STROKE)).thenReturn(defaultPageProductsList);
 
-		final Page<ProductListing> listing = productService.getProductListingByAttributeWithOptionalFilter(defaultPageRequest, "itemId", itemIds, "strokeNumber", STROKE);
+		final Page<ProductListing> listing = productService.getProductListingByAttributeWithOptionalFilter(defaultPageRequest, ATTRIBUTE_ITEM_ID, itemIds, ATTRIBUTE_STROKE, STROKE);
 
 		assertPagedListingSimilarToPagedList(listing, defaultPageProductsList);
 	}
@@ -313,42 +323,85 @@ public class ProductServiceTest {
 	}
 
 	@Test
-	public void shouldGetProductsByProductIdList() {
-		when(productRepository.findByProductIdIn(productIds)).thenReturn(ProductFactory.getProductsList());
-		final List<Product> products = productService.getProductsByProductIdsFilterStrokeColourCode(productIds, "", "");
+	public void shouldGetProductIdsWithItemIdGroupedByStrokeByPostItemIdsForJson() {
+		final List<Group> groups = ProductFactory.getGroups();
+		when(productRepository.findGroupsByGroupingWithAttributeWithOptionalFilter(ATTRIBUTE_STROKE, ATTRIBUTE_ITEM_ID, itemIds, ATTRIBUTE_STROKE, "")).thenReturn(groups);
+		final GroupList groupList = productService.getGroupsByGroupingWithAttributeWithOptionalFilter(ATTRIBUTE_STROKE, ATTRIBUTE_ITEM_ID, itemIds, ATTRIBUTE_STROKE, "");
 
-		verify(productRepository, times(1)).findByProductIdIn(anyList());
-		assertTrue(products.size() == 2);
+		verify(productRepository, times(1)).findGroupsByGroupingWithAttributeWithOptionalFilter(anyString(), anyString(), anyList(), anyString(), anyString());
+		assertThat(groupList.getGroupName(), is(ATTRIBUTE_STROKE));
+		assertGroupsMatchesListOfGroups(groupList, groups);
 	}
 
 	@Test
-	public void shouldGetProductsByProductIdListAndStroke() {
-		when(productRepository.findByProductIdInAndStrokeNumber(productIds, STROKE)).thenReturn(ProductFactory.getProductsList());
-		final List<Product> products = productService.getProductsByProductIdsFilterStrokeColourCode(productIds, STROKE, "");
+	public void shouldGetGroupsGroupedByParentProductIdWithItemIdWithStrokeByPostItemIdsForJson() {
+		final List<Group> groupedProductIds = ProductFactory.getGroups();
+		when(productRepository.findGroupsByGroupingWithAttributeWithOptionalFilter(ATTRIBUTE_PARENT_PRODUCT_ID, ATTRIBUTE_ITEM_ID, itemIds, ATTRIBUTE_STROKE, STROKE)).thenReturn(groupedProductIds);
+		final GroupList groupList = productService.getGroupsByGroupingWithAttributeWithOptionalFilter(ATTRIBUTE_PARENT_PRODUCT_ID, ATTRIBUTE_ITEM_ID, itemIds, ATTRIBUTE_STROKE, STROKE);
 
-		verify(productRepository, times(1)).findByProductIdInAndStrokeNumber(anyList(), anyString());
-		assertTrue(products.size() == 2);
+		verify(productRepository, times(1)).findGroupsByGroupingWithAttributeWithOptionalFilter(anyString(), anyString(), anyList(), anyString(), anyString());
+		assertThat(groupList.getGroupName(), is(ATTRIBUTE_PARENT_PRODUCT_ID));
+		assertGroupsMatchesListOfGroups(groupList, groupedProductIds);
 	}
 
 	@Test
-	public void shouldGetProductsByProductIdListAndColourCode() {
-		when(productRepository.findByProductIdInAndColourCode(productIds, COLOUR_CODE)).thenReturn(ProductFactory.getProductsList());
-		final List<Product> products = productService.getProductsByProductIdsFilterStrokeColourCode(productIds, "", COLOUR_CODE);
+	public void shouldGetNestedGroupsForJson() {
+		final List<Group> nestedGroups = ProductFactory.getNestedGroups();
+		when(productRepository.findNestedGroupsByGroupingsWithAttributeWithOptionalFilter(ATTRIBUTE_STROKE, ATTRIBUTE_COLOUR_CODE, ATTRIBUTE_ITEM_ID, itemIds, ATTRIBUTE_STROKE, STROKE)).thenReturn(nestedGroups);
+		final GroupList groupList = productService.getGroupsByGroupingWithAttributeWithOptionalFilter(ATTRIBUTE_COLOUR_CODE, ATTRIBUTE_ITEM_ID, itemIds, ATTRIBUTE_STROKE, STROKE);
 
-		verify(productRepository, times(1)).findByProductIdInAndColourCode(anyList(), anyString());
-		assertTrue(products.size() == 2);
+		verify(productRepository, times(1)).findNestedGroupsByGroupingsWithAttributeWithOptionalFilter(anyString(), anyString(), anyString(), anyList(), anyString(), anyString());
+		assertThat(groupList.getGroupName(), is(ATTRIBUTE_COLOUR_CODE));
+		assertGroupsMatchesListOfGroups(groupList, nestedGroups);
 	}
 
-	@Test
-	public void shouldGetProductsByProductIdListAndStrokeAndColourCode() {
-		when(productRepository.findByProductIdInAndStrokeNumberAndColourCode(productIds, STROKE, COLOUR_CODE)).thenReturn(ProductFactory.getProductsList());
-		final List<Product> products = productService.getProductsByProductIdsFilterStrokeColourCode(productIds, STROKE, COLOUR_CODE);
-
-		verify(productRepository, times(1)).findByProductIdInAndStrokeNumberAndColourCode(anyList(), anyString(), anyString());
-		assertTrue(products.size() == 2);
+	private void assertGroupsMatchesListOfGroups(final GroupList actualGroups, final List<Group> expectedGroups) {
+		final List<Group> actualGroupList = actualGroups.getGroups();
+		final int actualGroupsSize = actualGroupList.size();
+		assertThat(actualGroupsSize, is(expectedGroups.size()));
+		for (int i = 0; i < actualGroupsSize; i++) {
+			assertThat(actualGroupList.get(i), is(expectedGroups.get(i)));
+		}
 	}
 
-	private void assertPagedListingSimilarToPagedList(final Page<ProductListing> pagedListing, final Page<Product> pagedProductsList) {
+    @Test
+    public void shouldGetProductsByProductIdList() {
+        when(productRepository.findByProductIdIn(productIds)).thenReturn(ProductFactory.getProductsList());
+        final List<Product> products = productService.getProductsByProductIdsFilterStrokeColourCode(productIds, "", "");
+
+        verify(productRepository, times(1)).findByProductIdIn(anyList());
+        assertTrue(products.size() == 2);
+    }
+
+    @Test
+    public void shouldGetProductsByProductIdListAndStroke() {
+        when(productRepository.findByProductIdInAndStrokeNumber(productIds, STROKE)).thenReturn(ProductFactory.getProductsList());
+        final List<Product> products = productService.getProductsByProductIdsFilterStrokeColourCode(productIds, STROKE, "");
+
+        verify(productRepository, times(1)).findByProductIdInAndStrokeNumber(anyList(), anyString());
+        assertTrue(products.size() == 2);
+    }
+
+    @Test
+    public void shouldGetProductsByProductIdListAndColourCode() {
+        when(productRepository.findByProductIdInAndColourCode(productIds, COLOUR_CODE)).thenReturn(ProductFactory.getProductsList());
+        final List<Product> products = productService.getProductsByProductIdsFilterStrokeColourCode(productIds, "", COLOUR_CODE);
+
+        verify(productRepository, times(1)).findByProductIdInAndColourCode(anyList(), anyString());
+        assertTrue(products.size() == 2);
+    }
+
+    @Test
+    public void shouldGetProductsByProductIdListAndStrokeAndColourCode() {
+        when(productRepository.findByProductIdInAndStrokeNumberAndColourCode(productIds, STROKE, COLOUR_CODE)).thenReturn(ProductFactory.getProductsList());
+        final List<Product> products = productService.getProductsByProductIdsFilterStrokeColourCode(productIds, STROKE, COLOUR_CODE);
+
+        verify(productRepository, times(1)).findByProductIdInAndStrokeNumberAndColourCode(anyList(), anyString(), anyString());
+        assertTrue(products.size() == 2);
+    }
+
+
+    private void assertPagedListingSimilarToPagedList(final Page<ProductListing> pagedListing, final Page<Product> pagedProductsList) {
 		assertThat(pagedListing.getNumber(), is(pagedProductsList.getNumber()));
 		assertThat(pagedListing.getSize(), is(pagedProductsList.getSize()));
 		assertThat(pagedListing.getTotalElements(), is(pagedProductsList.getTotalElements()));
