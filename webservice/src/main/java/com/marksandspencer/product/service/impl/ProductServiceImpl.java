@@ -116,14 +116,14 @@ public class ProductServiceImpl implements ProductService {
 	public GroupList getGroupsByGroupingWithAttributeWithOptionalFilter(final String grouping, final String searchAttribute, final List<String> searchValues, final String filter, final String filterValue) {
 		checkValidEnum(Grouping.class, grouping);
 		final List<Group> groups;
-//		if (groupingIsNested(grouping)) {
+		if (groupingIsNested(grouping)) {
 			groups = getNestedGroupsByGroupingsWithAttributeWithOptionalFilter("strokeNumber", grouping, searchAttribute, searchValues, filter, filterValue);
-//		} else {
-//			groups = getSingleGroupsByGroupingWithAttributeWithOptionalFilter(grouping, searchAttribute, searchValues, filter, filterValue);
-//		}
-//		if (groups.size() == 0) {
-//			throw new NoProductFoundException("Unable to find products with provided attribute values");
-//		}
+		} else {
+			groups = getSingleGroupsByGroupingWithAttributeWithOptionalFilter(grouping, searchAttribute, searchValues, filter, filterValue);
+		}
+		if (groups.size() == 0) {
+			throw new NoProductFoundException("Unable to find products with provided attribute values");
+		}
 		return new GroupList(groups, grouping);
 	}
 
@@ -136,8 +136,7 @@ public class ProductServiceImpl implements ProductService {
 	}
 
 	private List<Group> getNestedGroupsByGroupingsWithAttributeWithOptionalFilter(final String topGrouping, final String nestedGrouping, final String searchAttribute, final List<String> searchValues, final String filter, final String filterValue) {
-		//return productRepository.findNestedGroupsByGroupingsWithAttributeWithOptionalFilter(topGrouping, nestedGrouping, searchAttribute, searchValues, filter, filterValue);
-		return productRepository.queryMe();
+		return productRepository.findNestedGroupsByGroupingsWithAttributeWithOptionalFilter(topGrouping, nestedGrouping, searchAttribute, searchValues, filter, filterValue);
 	}
 
 	@Override

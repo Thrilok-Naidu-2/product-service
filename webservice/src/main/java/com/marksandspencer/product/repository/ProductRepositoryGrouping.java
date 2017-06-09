@@ -10,6 +10,5 @@ public interface ProductRepositoryGrouping {
 
     List<Group> findNestedGroupsByGroupingsWithAttributeWithOptionalFilter(final String topGroup, final String nestedGroup, final String searchAttribute, final List<String> searchValues, final String filter, final String filterValue);
 
-    List<Group> queryMe();
 }
 

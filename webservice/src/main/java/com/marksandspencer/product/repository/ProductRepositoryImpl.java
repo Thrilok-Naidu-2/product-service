@@ -116,48 +116,56 @@ public class ProductRepositoryImpl implements ProductRepositoryGrouping {
         return configWrapper;
     }
 
-    private List<Group> transformResponse(JSONObject response) {
+    private List<Group> transformResponse(JSONObject response, String topGrouping, String nestedGrouping) {
         JSONArray responseSet = response.getJSONObject("savedCube").getJSONArray("cellsAsCSVStyleArray");
         HashMap<String, Group> groups = new HashMap<>();
         for (int i = 1; i < responseSet.length(); i++) {
-            JSONArray jsonGroup = responseSet.getJSONArray(i);
-            String strokeNumber = jsonGroup.getString(0);
+            JSONArray responseGroup = responseSet.getJSONArray(i);
+            String strokeNumber = responseGroup.getString(0);
             Group existingGroup = groups.get(strokeNumber);
             if (existingGroup == null) {
                 existingGroup = new Group();
                 existingGroup.setGroup(strokeNumber);
-                existingGroup.setGrouping("strokeNumber");
-                existingGroup.setNestedGrouping("colourCode");
-                existingGroup.setNestedGroups(new ArrayList<Group>());
+                existingGroup.setGrouping(topGrouping);
                 groups.put(strokeNumber, existingGroup);
             }
-            Group nestedGroup = new Group();
-            String colourCode = jsonGroup.getString(1);
-            nestedGroup.setGroup(colourCode);
-            nestedGroup.setGrouping("colourCode");
+            Group mainGroup;
+            if (nestedGrouping == null) {
+                mainGroup = existingGroup;
+            } else {
+                if (existingGroup.getNestedGrouping() == null) {
+                    existingGroup.setNestedGrouping(nestedGrouping);
+                    existingGroup.setNestedGroups(new ArrayList<Group>());
+                }
+                Group nestedGroup = new Group();
+                String colourCode = responseGroup.getString(1);
+                nestedGroup.setGroup(colourCode);
+                nestedGroup.setGrouping(nestedGrouping);
+                existingGroup.getNestedGroups().add(nestedGroup);
+                mainGroup = nestedGroup;
+            }
             List<String> productIds = new ArrayList<>();
-            JSONArray jsonProductIds = jsonGroup.getJSONArray(3);
+            int productIdsIndex = nestedGrouping == null ? 2 : 3;
+            JSONArray jsonProductIds = responseGroup.getJSONArray(productIdsIndex);
             for (int j = 0; j < jsonProductIds.length(); j++) {
                 productIds.add(jsonProductIds.getString(j));
             }
-            nestedGroup.setProductIds(productIds);
-            existingGroup.getNestedGroups().add(nestedGroup);
+            mainGroup.setProductIds(productIds);
         }
         return groups.values().stream().collect(Collectors.toList());
     }
 
-    @Override
-    public List<Group> queryMe() {
+    public List<Group> queryMe(String topGroup, String nestedGroup) {
         DocumentCollection collection = getCollection();
         StoredProcedure sproc = documentClient.queryStoredProcedures(collection.getSelfLink(), String.format(SEARCH_QUERY, GROUPED_SPROC_ID), null)
                 .getQueryIterable().toList().get(0);
         try {
-            List<Map<String, Object>> dimensions = getDimensions("strokeNumber", "colourCode");
+            List<Map<String, Object>> dimensions = nestedGroup == null ? getDimensions(topGroup) : getDimensions(topGroup, nestedGroup);
             List<Map<String, Object>> metrics = getMetrics("_id");
             Map<String, Object> sprocConfig = getSprocConfig(dimensions, metrics);
 
             JSONObject res = new JSONObject(documentClient.executeStoredProcedure(sproc.getSelfLink(), new Object[]{sprocConfig}).getResponseAsString());
-            return transformResponse(res);
+            return transformResponse(res, topGroup, nestedGroup);
         } catch (Exception e) {
             System.out.println("Died here");
         }
@@ -183,8 +191,9 @@ public class ProductRepositoryImpl implements ProductRepositoryGrouping {
      */
     @Override
     public List<Group> findGroupsByGroupingWithAttributeWithOptionalFilter(final String grouping, final String searchAttribute, final List<String> searchValues, final String filter, final String filterValue) {
-        final List<AggregationOperation> aggregationOperations = getMatchOperations(searchAttribute, searchValues, filter, filterValue);
-        return findProductIdsInGroup(grouping, aggregationOperations);
+        //final List<AggregationOperation> aggregationOperations = getMatchOperations(searchAttribute, searchValues, filter, filterValue);
+        //return findProductIdsInGroup(grouping, aggregationOperations);
+        return queryMe(grouping, null);
     }
 
     /**
@@ -194,10 +203,11 @@ public class ProductRepositoryImpl implements ProductRepositoryGrouping {
      * @param aggregationOperations Any preceding operations to be done before grouping.
      */
     public List<Group> findProductIdsInNestedGroups(final String topGrouping, final String nestedGrouping, final List<AggregationOperation> aggregationOperations) {
-        final List<GroupOperation> groupingOperations = getNestedGroupingOperations(topGrouping, nestedGrouping);
-        aggregationOperations.addAll(groupingOperations);
-
-        return getGroupedAggregationResults(aggregationOperations, topGrouping, nestedGrouping);
+//        final List<GroupOperation> groupingOperations = getNestedGroupingOperations(topGrouping, nestedGrouping);
+//        aggregationOperations.addAll(groupingOperations);
+//
+//        return getGroupedAggregationResults(aggregationOperations, topGrouping, nestedGrouping);
+        return queryMe(topGrouping, nestedGrouping);
     }
 
     /**
