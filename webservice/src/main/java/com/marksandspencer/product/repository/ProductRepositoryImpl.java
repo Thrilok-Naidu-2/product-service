@@ -7,6 +7,7 @@ import com.microsoft.azure.documentdb.DocumentClient;
 import com.microsoft.azure.documentdb.DocumentCollection;
 import com.microsoft.azure.documentdb.StoredProcedure;
 import com.mongodb.BasicDBObject;
+import org.json.JSONArray;
 import org.json.JSONObject;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.mongodb.core.MongoTemplate;
@@ -115,6 +116,36 @@ public class ProductRepositoryImpl implements ProductRepositoryGrouping {
         return configWrapper;
     }
 
+    private List<Group> transformResponse(JSONObject response) {
+        JSONArray responseSet = response.getJSONObject("savedCube").getJSONArray("cellsAsCSVStyleArray");
+        HashMap<String, Group> groups = new HashMap<>();
+        for (int i = 1; i < responseSet.length(); i++) {
+            JSONArray jsonGroup = responseSet.getJSONArray(i);
+            String strokeNumber = jsonGroup.getString(0);
+            Group existingGroup = groups.get(strokeNumber);
+            if (existingGroup == null) {
+                existingGroup = new Group();
+                existingGroup.setGroup(strokeNumber);
+                existingGroup.setGrouping("strokeNumber");
+                existingGroup.setNestedGrouping("colourCode");
+                existingGroup.setNestedGroups(new ArrayList<Group>());
+                groups.put(strokeNumber, existingGroup);
+            }
+            Group nestedGroup = new Group();
+            String colourCode = jsonGroup.getString(1);
+            nestedGroup.setGroup(colourCode);
+            nestedGroup.setGrouping("colourCode");
+            List<String> productIds = new ArrayList<>();
+            JSONArray jsonProductIds = jsonGroup.getJSONArray(3);
+            for (int j = 0; j < jsonProductIds.length(); j++) {
+                productIds.add(jsonProductIds.getString(j));
+            }
+            nestedGroup.setProductIds(productIds);
+            existingGroup.getNestedGroups().add(nestedGroup);
+        }
+        return groups.values().stream().collect(Collectors.toList());
+    }
+
     @Override
     public List<Group> queryMe() {
         DocumentCollection collection = getCollection();
@@ -126,7 +157,7 @@ public class ProductRepositoryImpl implements ProductRepositoryGrouping {
             Map<String, Object> sprocConfig = getSprocConfig(dimensions, metrics);
 
             JSONObject res = new JSONObject(documentClient.executeStoredProcedure(sproc.getSelfLink(), new Object[]{sprocConfig}).getResponseAsString());
-            //return transformResponse(res);
+            return transformResponse(res);
         } catch (Exception e) {
             System.out.println("Died here");
         }
