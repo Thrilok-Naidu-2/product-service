@@ -17,9 +17,11 @@ import org.springframework.data.mongodb.core.aggregation.MatchOperation;
 import org.springframework.data.mongodb.core.query.Criteria;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.stream.Collectors;
 
 import static org.springframework.data.mongodb.core.aggregation.Aggregation.group;
 import static org.springframework.data.mongodb.core.aggregation.Aggregation.match;
@@ -54,68 +56,77 @@ public class ProductRepositoryImpl implements ProductRepositoryGrouping {
     @Autowired
     private DocumentClient documentClient;
 
-    private Database db;
+    private static final String DATABASE_NAME = "regDB";
+
+    private static final String COLLECTION_NAME = "Product";
+
+    private static final String GROUPED_SPROC_ID = "cube";
+
+    private static final String SEARCH_QUERY = "SELECT * FROM root r WHERE r.id='%s'";
+
+    private DocumentCollection cachedCollection;
 
     @Autowired
     public ProductRepositoryImpl(final MongoTemplate mongoTemplate) {
         this.mongoTemplate = mongoTemplate;
     }
 
+    private DocumentCollection getCollection() {
+        if (cachedCollection == null) {
+            Database database = documentClient.queryDatabases(
+                    String.format(SEARCH_QUERY, DATABASE_NAME), null)
+                    .getQueryIterable().toList().get(0);
+            cachedCollection = documentClient
+                    .queryCollections(database.getSelfLink(), String.format(SEARCH_QUERY, COLLECTION_NAME), null)
+                    .getQueryIterable().toList().get(0);
+        }
+        return cachedCollection;
+    }
+
+    private Map<String, Object> getDimension(String group) {
+        Map<String, Object> dimension = new HashMap<>();
+        dimension.put("field", group);
+        return dimension;
+    }
+
+    private List<Map<String, Object>> getDimensions(String... groups) {
+        return Arrays.stream(groups).map(group -> getDimension(group)).collect(Collectors.toList());
+    }
+
+    private Map<String, Object> getMetric(String field) {
+        Map<String, Object> metric = new HashMap<>();
+        metric.put("field", field);
+        metric.put("f", "uniqueValues");
+        return metric;
+    }
+
+    private List<Map<String, Object>> getMetrics(String... fields) {
+        return Arrays.stream(fields).map(field -> getMetric(field)).collect(Collectors.toList());
+    }
+
+    private Map<String, Object> getSprocConfig(List<?> dimensions, List<?> metrics) {
+        Map<String, Object> config = new HashMap<>();
+        config.put("dimensions", dimensions);
+        config.put("metrics", metrics);
+
+        Map<String, Object> configWrapper = new HashMap<>();
+        configWrapper.put("cubeConfig", config);
+
+        return configWrapper;
+    }
+
     @Override
     public List<Group> queryMe() {
-        //FeedResponse<Database> dbs = documentClient.queryDatabases("SELECT * from root", null);
-        List<Database> dbList = documentClient.queryDatabases(
-                "SELECT * FROM root r WHERE r.id='regDB'", null)
-                .getQueryIterable().toList();
-        db = dbList.get(0);
-        List<DocumentCollection> collection = documentClient
-                .queryCollections(db.getSelfLink(), "SELECT * FROM root r WHERE r.id='Product'", null)
-                .getQueryIterable().toList();
-        DocumentCollection productCollection = collection.get(0);
-        List<StoredProcedure> sproc = documentClient.queryStoredProcedures(productCollection.getSelfLink(), "SELECT * FROM root r WHERE r.id='cube'", null)
-                .getQueryIterable().toList();
+        DocumentCollection collection = getCollection();
+        StoredProcedure sproc = documentClient.queryStoredProcedures(collection.getSelfLink(), String.format(SEARCH_QUERY, GROUPED_SPROC_ID), null)
+                .getQueryIterable().toList().get(0);
         try {
-//            Map<String, Object> sp = new HashMap<>();
-//            Map<String, Object> sp2 = new HashMap<String, Object>();
-//            sp2.put("groupBy", "strokeNumber");
-//            sp2.put("field", "_id");
-//            sp2.put("f", "uniqueValues");
-//            sp.put("cubeConfig", sp2);
+            List<Map<String, Object>> dimensions = getDimensions("strokeNumber", "colourCode");
+            List<Map<String, Object>> metrics = getMetrics("_id");
+            Map<String, Object> sprocConfig = getSprocConfig(dimensions, metrics);
 
-            Map<String, Object> d1 = new HashMap<>();
-            d1.put("field", "strokeNumber");
-            d1.put("type", "hierarchy");
-            d1.put("f", "uniqueValues");
-
-            Map<String, Object> d2 = new HashMap<>();
-            d2.put("field", "colourCode");
-            d2.put("type", "hierarchy");
-
-//            Map<String, Object> d3 = new HashMap<>();
-//            d3.put("field", "_id");
-//            d3.put("f", "uniqueValues");
-
-            List<Map<String, Object>> ds = new ArrayList<>();
-            ds.add(d1);
-            ds.add(d2);
-            //ds.add(d3);
-
-            Map<String, Object> metric = new HashMap<>();
-            metric.put("field", "_id");
-            metric.put("f", "uniqueValues");
-
-            List<Map<String, Object>> ms = new ArrayList<>();
-            ms.add(metric);
-
-            Map<String, Object> cconfig = new HashMap<>();
-            cconfig.put("dimensions", ds);
-            cconfig.put("metrics", ms);
-
-            Map<String, Object> params = new HashMap<>();
-            params.put("cubeConfig", cconfig);
-
-            JSONObject res = new JSONObject(documentClient.executeStoredProcedure(sproc.get(0).getSelfLink(), new Object[]{params}).getResponseAsString());
-            System.out.println("RESPONSE");
+            JSONObject res = new JSONObject(documentClient.executeStoredProcedure(sproc.getSelfLink(), new Object[]{sprocConfig}).getResponseAsString());
+            //return transformResponse(res);
         } catch (Exception e) {
             System.out.println("Died here");
         }
