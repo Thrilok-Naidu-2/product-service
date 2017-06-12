@@ -7,7 +7,6 @@ import com.marksandspencer.product.configuration.SecurityConfig;
 import com.marksandspencer.product.domain.Product;
 import com.marksandspencer.product.factory.ProductFactory;
 import com.marksandspencer.product.repository.ProductRepository;
-import com.marksandspencer.product.service.TestMongoConfig;
 import io.restassured.RestAssured;
 import io.restassured.config.RestAssuredConfig;
 import io.restassured.config.SSLConfig;
@@ -18,7 +17,6 @@ import org.junit.Ignore;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.autoconfigure.mongo.embedded.EmbeddedMongoAutoConfiguration;
 import org.springframework.boot.context.embedded.LocalServerPort;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.http.MediaType;
@@ -42,8 +40,7 @@ import static org.springframework.boot.test.context.SpringBootTest.WebEnvironmen
  * These tests are to check the whole pipeline, from populating the database to what the API returns.
  */
 @RunWith(SpringRunner.class)
-@SpringBootTest(webEnvironment = RANDOM_PORT, classes = {EmbeddedMongoAutoConfiguration.class,
-		TestMongoConfig.class})
+@SpringBootTest(webEnvironment = RANDOM_PORT)
 @ActiveProfiles("test")
 public class DownstreamIntegrationTest {
 
@@ -219,7 +216,7 @@ public class DownstreamIntegrationTest {
 		.then()
 				.statusCode(SC_OK)
 				.body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCTS_LISTINGS_PAGED_200_SCHEMA_JSON))
-				.body(MATCHER_COUNT_PRODUCT_LISTINGS_FROM_PAGED_LIST_JSON, equalTo(7));
+				.body(MATCHER_COUNT_PRODUCT_LISTINGS_FROM_PAGED_LIST_JSON, equalTo(1));
 	}
 
 	@Test
@@ -234,7 +231,7 @@ public class DownstreamIntegrationTest {
 		.then()
 				.statusCode(SC_OK)
 				.body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCTS_LISTINGS_PAGED_200_SCHEMA_JSON))
-				.body(MATCHER_COUNT_PRODUCT_LISTINGS_FROM_PAGED_LIST_JSON, equalTo(7));
+				.body(MATCHER_COUNT_PRODUCT_LISTINGS_FROM_PAGED_LIST_JSON, equalTo(1));
 	}
 
 	@Test
@@ -252,7 +249,7 @@ public class DownstreamIntegrationTest {
 		.then()
 				.statusCode(SC_OK)
 				.body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCTS_LISTINGS_PAGED_200_SCHEMA_JSON))
-				.body(MATCHER_COUNT_PRODUCT_LISTINGS_FROM_PAGED_LIST_JSON, equalTo(7));
+				.body(MATCHER_COUNT_PRODUCT_LISTINGS_FROM_PAGED_LIST_JSON, equalTo(1));
 	}
 
 	@Test
@@ -263,7 +260,7 @@ public class DownstreamIntegrationTest {
 				.when().post(path + V1 + BARCODES_PATH)
 				.then().statusCode(SC_OK)//.extract().response().prettyPeek();
 				.assertThat().body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCTS_200_SCHEMA_JSON))
-				.body(MATCHER_COUNT_PRODUCTS_FROM_LIST_JSON, equalTo(3));
+				.body(MATCHER_COUNT_PRODUCTS_FROM_LIST_JSON, equalTo(1));
 	}
 
 	@Test
@@ -277,7 +274,7 @@ public class DownstreamIntegrationTest {
 				.then().statusCode(SC_OK)//.extract().response().prettyPeek();
 				.assertThat().body(matchesXsdInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCTS_200_SCHEMA_XSD))
 				// for xml the size is counting the number of product objects inside products
-				.body(MATCHER_COUNT_PRODUCTS_FROM_LIST_XML, equalTo(3));
+				.body(MATCHER_COUNT_PRODUCTS_FROM_LIST_XML, equalTo(1));
 	}
 
 	@Test
@@ -288,7 +285,7 @@ public class DownstreamIntegrationTest {
 				.when().post(path + V1 + BARCODES_PATH)
 				.then().statusCode(SC_OK)//.extract().response().prettyPeek();
 				.assertThat().body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCTS_200_SCHEMA_JSON))
-		.body(MATCHER_COUNT_PRODUCTS_FROM_LIST_JSON, equalTo(2));
+		.body(MATCHER_COUNT_PRODUCTS_FROM_LIST_JSON, equalTo(1));
 	}
 
 	@Test
@@ -302,7 +299,7 @@ public class DownstreamIntegrationTest {
 				.when().post(path + V1 + BARCODES_PATH)
 				.then().statusCode(SC_OK)//.extract().response().prettyPeek();
 				.assertThat().body(matchesXsdInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCTS_200_SCHEMA_XSD))
-				.body(MATCHER_COUNT_PRODUCTS_FROM_LIST_XML, equalTo(2));
+				.body(MATCHER_COUNT_PRODUCTS_FROM_LIST_XML, equalTo(1));
 	}
 
 	@Test
@@ -313,7 +310,7 @@ public class DownstreamIntegrationTest {
 				.when().post(path + V1 + BARCODES_PATH)
 				.then().statusCode(SC_OK)//.extract().response().prettyPeek();
 				.assertThat().body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCTS_200_SCHEMA_JSON))
-				.body(MATCHER_COUNT_PRODUCTS_FROM_LIST_JSON, equalTo(2));
+				.body(MATCHER_COUNT_PRODUCTS_FROM_LIST_JSON, equalTo(1));
 	}
 
 	@Test
@@ -327,7 +324,7 @@ public class DownstreamIntegrationTest {
 				.when().post(path + V1 + BARCODES_PATH)
 				.then().statusCode(SC_OK)//.extract().response().prettyPeek();
 				.assertThat().body(matchesXsdInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCTS_200_SCHEMA_XSD))
-				.body(MATCHER_COUNT_PRODUCTS_FROM_LIST_XML, equalTo(2));
+				.body(MATCHER_COUNT_PRODUCTS_FROM_LIST_XML, equalTo(1));
 	}
 
 	@Test
@@ -339,7 +336,7 @@ public class DownstreamIntegrationTest {
 				.when().post(path + V1 + BARCODES_PATH)
 				.then().statusCode(SC_OK)//.extract().response().prettyPeek();
 				.assertThat().body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCTS_200_SCHEMA_JSON))
-				.body(MATCHER_COUNT_PRODUCTS_FROM_LIST_JSON, equalTo(2));
+				.body(MATCHER_COUNT_PRODUCTS_FROM_LIST_JSON, equalTo(1));
 	}
 
 	@Test
@@ -354,7 +351,7 @@ public class DownstreamIntegrationTest {
 				.when().post(path + V1 + BARCODES_PATH)
 				.then().statusCode(SC_OK)//.extract().response().prettyPeek();
 				.assertThat().body(matchesXsdInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCTS_200_SCHEMA_XSD))
-				.body(MATCHER_COUNT_PRODUCTS_FROM_LIST_XML, equalTo(2));
+				.body(MATCHER_COUNT_PRODUCTS_FROM_LIST_XML, equalTo(1));
 	}
 
 	@Test
