@@ -1,8 +1,8 @@
 package com.marksandspencer.dataextract.helper;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.ObjectWriter;
-import com.fasterxml.jackson.dataformat.csv.CsvMapper;
-import com.fasterxml.jackson.dataformat.csv.CsvSchema;
+import com.fasterxml.jackson.databind.SerializationFeature;
 import com.marksandspencer.dataextract.domain.Product;
 
 import java.io.BufferedOutputStream;
@@ -13,24 +13,25 @@ import java.io.File;
 import java.io.OutputStreamWriter;
 import java.util.List;
 
-/**
- * Created by b8569616_Sachin_Shetty on 07/05/2017.
- */
-public class CsvExtractUtility {
 
-    public static String createCsv(final List<Product> location) throws IOException {
-        final CsvMapper mapper = new CsvMapper();
-        CsvSchema schema = mapper.schemaFor(Product.class);
-        schema = schema.withColumnSeparator(',');
-        schema = schema.withHeader();
+public class ExtractUtility {
 
-        final ObjectWriter myObjectWriter = mapper.writer(schema);
-        final File tempFile = new File("products.csv");
+    public static String createJsonFile(final List<Product> products) throws IOException {
+        final ObjectMapper mapper = new ObjectMapper();
+        mapper.enable(SerializationFeature.INDENT_OUTPUT);
+
+        final String productJson = mapper.writer().withDefaultPrettyPrinter().writeValueAsString(products);
+
+        final File tempFile = new File("products.json");
 
         final FileOutputStream tempFileOutputStream = new FileOutputStream(tempFile);
         final BufferedOutputStream bufferedOutputStream = new BufferedOutputStream(tempFileOutputStream, 1024);
         final OutputStreamWriter writerOutputStream = new OutputStreamWriter(bufferedOutputStream, "UTF-8");
-        myObjectWriter.writeValue(writerOutputStream, location);
+
+
+        final ObjectWriter objectWriter = mapper.writer();
+        objectWriter.writeValue(writerOutputStream, productJson);
         return tempFile.getName();
+
     }
 }
