@@ -41,7 +41,7 @@ import static org.springframework.boot.test.context.SpringBootTest.WebEnvironmen
 
 @RunWith(SpringRunner.class)
 @SpringBootTest(webEnvironment = RANDOM_PORT)
-@ActiveProfiles("test")
+@ActiveProfiles("dev")
 public class ProductSearchAcceptanceTest {
 
 	//The 'mfsTest' prefix is needed only to avoid data clash until acceptance tests are run against in memory database.
