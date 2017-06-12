@@ -3,8 +3,6 @@ package com.marksandspencer.dataextract.helper;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.ObjectWriter;
 import com.fasterxml.jackson.databind.SerializationFeature;
-import com.fasterxml.jackson.dataformat.csv.CsvMapper;
-import com.fasterxml.jackson.dataformat.csv.CsvSchema;
 import com.marksandspencer.dataextract.domain.Product;
 
 import java.io.BufferedOutputStream;
@@ -31,7 +29,7 @@ public class ExtractUtility {
         final OutputStreamWriter writerOutputStream = new OutputStreamWriter(bufferedOutputStream, "UTF-8");
 
 
-        ObjectWriter objectWriter = mapper.writer();
+        final ObjectWriter objectWriter = mapper.writer();
         objectWriter.writeValue(writerOutputStream,productJson);
         return tempFile.getName();
 
