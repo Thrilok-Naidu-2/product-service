@@ -17,10 +17,10 @@ import java.util.List;
 public class ExtractUtility {
 
     public static String createJsonFile(final List<Product> products) throws IOException {
-        ObjectMapper mapper = new ObjectMapper();
+        final ObjectMapper mapper = new ObjectMapper();
         mapper.enable(SerializationFeature.INDENT_OUTPUT);
 
-        String productJson = mapper.writer().withDefaultPrettyPrinter().writeValueAsString(products);
+        final String productJson = mapper.writer().withDefaultPrettyPrinter().writeValueAsString(products);
 
         final File tempFile = new File("products.json");
 
@@ -30,7 +30,7 @@ public class ExtractUtility {
 
 
         final ObjectWriter objectWriter = mapper.writer();
-        objectWriter.writeValue(writerOutputStream,productJson);
+        objectWriter.writeValue(writerOutputStream, productJson);
         return tempFile.getName();
 
     }
