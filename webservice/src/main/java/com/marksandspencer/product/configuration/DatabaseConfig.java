@@ -1,0 +1,76 @@
+package com.marksandspencer.product.configuration;
+
+import org.springframework.boot.context.properties.ConfigurationProperties;
+import org.springframework.context.annotation.Configuration;
+
+import javax.validation.constraints.NotNull;
+
+@Configuration("DatabaseConfig")
+@ConfigurationProperties(prefix = "spring.data.mongodb")
+public class DatabaseConfig {
+    @NotNull
+    private String host;
+
+    @NotNull
+    private int port;
+
+    @NotNull
+    private String database;
+
+    @NotNull
+    private Boolean documentDb;
+
+    private String username;
+
+    private String password;
+
+
+    public String getHost() {
+        return host;
+    }
+
+    public void setHost(String host) {
+        this.host = host;
+    }
+
+    public int getPort() {
+        return port;
+    }
+
+    public void setPort(int port) {
+        this.port = port;
+    }
+
+    public String getDatabase() {
+        return database;
+    }
+
+    public void setDatabase(String database) {
+        this.database = database;
+    }
+
+    public Boolean getDocumentDb() {
+        return documentDb;
+    }
+
+    public void setDocumentDb(Boolean documentDb) {
+        this.documentDb = documentDb;
+    }
+
+    public String getUsername() {
+        return username;
+    }
+
+    public void setUsername(String username) {
+        this.username = username;
+    }
+
+    public String getPassword() {
+        return password;
+    }
+
+    public void setPassword(String password) {
+        this.password = password;
+    }
+
+}

@@ -5,6 +5,9 @@ import com.marksandspencer.product.repository.ProductRepository;
 import com.marksandspencer.product.service.ProductService;
 import com.marksandspencer.product.service.impl.ProductServiceImpl;
 import com.marksandspencer.product.service.impl.ProductServiceMockImpl;
+import com.microsoft.azure.documentdb.ConnectionPolicy;
+import com.microsoft.azure.documentdb.ConsistencyLevel;
+import com.microsoft.azure.documentdb.DocumentClient;
 import com.mongodb.MongoClientOptions;
 import org.springframework.boot.context.embedded.EmbeddedServletContainerFactory;
 import org.springframework.boot.context.embedded.tomcat.TomcatEmbeddedServletContainerFactory;
@@ -24,9 +27,6 @@ import org.springframework.web.servlet.config.annotation.WebMvcConfigurerAdapter
 import org.thymeleaf.spring4.SpringTemplateEngine;
 import org.thymeleaf.spring4.view.ThymeleafViewResolver;
 import org.thymeleaf.templateresolver.ClassLoaderTemplateResolver;
-import com.microsoft.azure.documentdb.ConnectionPolicy;
-import com.microsoft.azure.documentdb.DocumentClient;
-import com.microsoft.azure.documentdb.ConsistencyLevel;
 
 import java.util.List;
 
@@ -64,8 +64,11 @@ public class ApplicationConfig extends WebMvcConfigurerAdapter {
 	}
 
 	@Bean
-	public DocumentClient getDocumentClient() {
-		return new DocumentClient(HOST, MASTER_KEY, ConnectionPolicy.GetDefault(), ConsistencyLevel.Session);
+	public DocumentClient getDocumentClient(final DatabaseConfig databaseConfig) {
+		if (databaseConfig.getDocumentDb()) {
+			return new DocumentClient("https://" + databaseConfig.getHost(), databaseConfig.getPassword(), ConnectionPolicy.GetDefault(), ConsistencyLevel.Session);
+		}
+		return null;
 	}
 
 	/**

@@ -23,7 +23,6 @@ public class ProductServiceImpl implements ProductService {
 
 	private final ProductRepository productRepository;
 
-
 	public ProductServiceImpl(final ProductRepository productRepository) {
 		this.productRepository = productRepository;
 	}
@@ -132,11 +131,11 @@ public class ProductServiceImpl implements ProductService {
 	}
 
 	private List<Group> getSingleGroupsByGroupingWithAttributeWithOptionalFilter(final String grouping, final String searchAttribute, final List<String> searchValues, final String filter, final String filterValue) {
-		return productRepository.findGroupsByGroupingWithAttributeWithOptionalFilter(grouping, searchAttribute, searchValues, filter, filterValue);
+		return productRepository.findGroupsByGroupingWithAttributeWithOptionalFilterInDatabase(grouping, searchAttribute, searchValues, filter, filterValue);
 	}
 
 	private List<Group> getNestedGroupsByGroupingsWithAttributeWithOptionalFilter(final String topGrouping, final String nestedGrouping, final String searchAttribute, final List<String> searchValues, final String filter, final String filterValue) {
-		return productRepository.findNestedGroupsByGroupingsWithAttributeWithOptionalFilter(topGrouping, nestedGrouping, searchAttribute, searchValues, filter, filterValue);
+		return productRepository.findNestedGroupsByGroupingsWithAttributeWithOptionalFilterInDatabase(topGrouping, nestedGrouping, searchAttribute, searchValues, filter, filterValue);
 	}
 
 	@Override

@@ -11,6 +11,7 @@ import org.apache.commons.lang3.StringUtils;
 import org.json.JSONArray;
 import org.json.JSONObject;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.data.mongodb.core.MongoTemplate;
 import org.springframework.data.mongodb.core.aggregation.Aggregation;
 import org.springframework.data.mongodb.core.aggregation.AggregationOperation;
@@ -33,6 +34,9 @@ import static org.springframework.data.mongodb.core.query.Criteria.where;
  * Custom complex repository methods for grouping and nested grouping of products.
  */
 public class ProductRepositoryImpl implements ProductRepositoryGrouping {
+    @Value("${spring.data.mongodb.documentDb}")
+    private Boolean isDocumentDb;
+
     private final MongoTemplate mongoTemplate;
 
     private static final String DOLLAR = "$";
@@ -166,7 +170,7 @@ public class ProductRepositoryImpl implements ProductRepositoryGrouping {
         return groups.values().stream().collect(Collectors.toList());
     }
 
-    public List<Group> queryMe(String topGroup, String nestedGroup, String searchAttribute, List<String> searchValues, String filterAttribute, String filterValue) {
+    public List<Group> findGroupsByGroupingWithAttributeWithOptionalFilterInDocumentDb(String topGroup, String nestedGroup, String searchAttribute, List<String> searchValues, String filterAttribute, String filterValue) {
         DocumentCollection collection = getCollection();
         StoredProcedure sproc = documentClient.queryStoredProcedures(collection.getSelfLink(), String.format(SEARCH_QUERY, GROUPED_SPROC_ID), null)
                 .getQueryIterable().toList().get(0);
@@ -201,19 +205,22 @@ public class ProductRepositoryImpl implements ProductRepositoryGrouping {
      * @param searchAttribute The attribute name to search values for.
      * @param searchValues The list of values to match a product with the given attribute against.
      */
-    @Override
     public List<Group> findGroupsByGroupingWithAttributeWithOptionalFilter(final String grouping, final String searchAttribute, final List<String> searchValues, final String filter, final String filterValue) {
-        //final List<AggregationOperation> aggregationOperations = getMatchOperations(searchAttribute, searchValues, filter, filterValue);
-        //return findProductIdsInGroup(grouping, aggregationOperations);
-        return queryMe(grouping, null, searchAttribute, searchValues, filter, filterValue);
+        final List<AggregationOperation> aggregationOperations = getMatchOperations(searchAttribute, searchValues, filter, filterValue);
+        return findProductIdsInGroup(grouping, aggregationOperations);
     }
 
-    /**
-     * Query for product IDs for products grouped by the provided attributes.
-     * @param topGrouping The top-level group to group products by.
-     * @param nestedGrouping The nested-level group to group products by.
-     * @param aggregationOperations Any preceding operations to be done before grouping.
-     */
+    @Override
+    public List<Group> findGroupsByGroupingWithAttributeWithOptionalFilterInDatabase(final String grouping, final String searchAttribute, final List<String> searchValues, final String filter, final String filterValue) {
+        return isDocumentDb ? findGroupsByGroupingWithAttributeWithOptionalFilterInDocumentDb(grouping, null, searchAttribute, searchValues, filter, filterValue) : findGroupsByGroupingWithAttributeWithOptionalFilter(grouping, searchAttribute, searchValues, filter, filterValue);
+    }
+
+        /**
+         * Query for product IDs for products grouped by the provided attributes.
+         * @param topGrouping The top-level group to group products by.
+         * @param nestedGrouping The nested-level group to group products by.
+         * @param aggregationOperations Any preceding operations to be done before grouping.
+         */
     public List<Group> findProductIdsInNestedGroups(final String topGrouping, final String nestedGrouping, final List<AggregationOperation> aggregationOperations) {
         final List<GroupOperation> groupingOperations = getNestedGroupingOperations(topGrouping, nestedGrouping);
         aggregationOperations.addAll(groupingOperations);
@@ -229,11 +236,14 @@ public class ProductRepositoryImpl implements ProductRepositoryGrouping {
      * @param searchAttribute The attribute name to search values for.
      * @param searchValues The list of values to match a product with the given attribute against.
      */
-    @Override
     public List<Group> findNestedGroupsByGroupingsWithAttributeWithOptionalFilter(final String topGrouping, final String nestedGrouping, final String searchAttribute, final List<String> searchValues, final String filter, final String filterValue) {
-//        final List<AggregationOperation> aggregationOperations = getMatchOperations(searchAttribute, searchValues, filter, filterValue);
-//        return findProductIdsInNestedGroups(topGrouping, nestedGrouping, aggregationOperations);
-        return queryMe(topGrouping, nestedGrouping, searchAttribute, searchValues, filter, filterValue);
+        final List<AggregationOperation> aggregationOperations = getMatchOperations(searchAttribute, searchValues, filter, filterValue);
+        return findProductIdsInNestedGroups(topGrouping, nestedGrouping, aggregationOperations);
+    }
+
+    @Override
+    public List<Group> findNestedGroupsByGroupingsWithAttributeWithOptionalFilterInDatabase(final String topGrouping, final String nestedGrouping, final String searchAttribute, final List<String> searchValues, final String filter, final String filterValue) {
+        return isDocumentDb ? findGroupsByGroupingWithAttributeWithOptionalFilterInDocumentDb(topGrouping, nestedGrouping, searchAttribute, searchValues, filter, filterValue) : findNestedGroupsByGroupingsWithAttributeWithOptionalFilter(topGrouping, nestedGrouping, searchAttribute, searchValues, filter, filterValue);
     }
 
     private List<AggregationOperation> getMatchOperations(final String searchAttribute, final List<String> searchValues, final String filterAttribute, final String filterValue) {
