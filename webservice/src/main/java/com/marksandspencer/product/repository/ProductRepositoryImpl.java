@@ -7,6 +7,7 @@ import com.microsoft.azure.documentdb.DocumentClient;
 import com.microsoft.azure.documentdb.DocumentCollection;
 import com.microsoft.azure.documentdb.StoredProcedure;
 import com.mongodb.BasicDBObject;
+import org.apache.commons.lang3.StringUtils;
 import org.json.JSONArray;
 import org.json.JSONObject;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -105,13 +106,23 @@ public class ProductRepositoryImpl implements ProductRepositoryGrouping {
         return Arrays.stream(fields).map(field -> getMetric(field)).collect(Collectors.toList());
     }
 
-    private Map<String, Object> getSprocConfig(List<?> dimensions, List<?> metrics) {
+    private String getFilterQuery(String searchAttribute, List<String> searchValues, String filterAttribute, String filterValue) {
+        String query = String.format("SELECT * FROM Product p WHERE p.%s IN ('" + StringUtils.join(searchValues, "','") + "')", searchAttribute);
+        if (!filterValue.isEmpty()) {
+            query += String.format(" AND p.%s='%s'", filterAttribute, filterValue);
+        }
+        return query;
+    }
+
+    private Map<String, Object> getSprocConfig(List<?> dimensions, List<?> metrics, String filterQuery) {
         Map<String, Object> config = new HashMap<>();
+
         config.put("dimensions", dimensions);
         config.put("metrics", metrics);
 
         Map<String, Object> configWrapper = new HashMap<>();
         configWrapper.put("cubeConfig", config);
+        configWrapper.put("filterQuery", filterQuery);
 
         return configWrapper;
     }
@@ -155,14 +166,15 @@ public class ProductRepositoryImpl implements ProductRepositoryGrouping {
         return groups.values().stream().collect(Collectors.toList());
     }
 
-    public List<Group> queryMe(String topGroup, String nestedGroup) {
+    public List<Group> queryMe(String topGroup, String nestedGroup, String searchAttribute, List<String> searchValues, String filterAttribute, String filterValue) {
         DocumentCollection collection = getCollection();
         StoredProcedure sproc = documentClient.queryStoredProcedures(collection.getSelfLink(), String.format(SEARCH_QUERY, GROUPED_SPROC_ID), null)
                 .getQueryIterable().toList().get(0);
         try {
             List<Map<String, Object>> dimensions = nestedGroup == null ? getDimensions(topGroup) : getDimensions(topGroup, nestedGroup);
             List<Map<String, Object>> metrics = getMetrics("_id");
-            Map<String, Object> sprocConfig = getSprocConfig(dimensions, metrics);
+            String filterQuery = getFilterQuery(searchAttribute, searchValues, filterAttribute, filterValue);
+            Map<String, Object> sprocConfig = getSprocConfig(dimensions, metrics, filterQuery);
 
             JSONObject res = new JSONObject(documentClient.executeStoredProcedure(sproc.getSelfLink(), new Object[]{sprocConfig}).getResponseAsString());
             return transformResponse(res, topGroup, nestedGroup);
@@ -193,7 +205,7 @@ public class ProductRepositoryImpl implements ProductRepositoryGrouping {
     public List<Group> findGroupsByGroupingWithAttributeWithOptionalFilter(final String grouping, final String searchAttribute, final List<String> searchValues, final String filter, final String filterValue) {
         //final List<AggregationOperation> aggregationOperations = getMatchOperations(searchAttribute, searchValues, filter, filterValue);
         //return findProductIdsInGroup(grouping, aggregationOperations);
-        return queryMe(grouping, null);
+        return queryMe(grouping, null, searchAttribute, searchValues, filter, filterValue);
     }
 
     /**
@@ -203,11 +215,10 @@ public class ProductRepositoryImpl implements ProductRepositoryGrouping {
      * @param aggregationOperations Any preceding operations to be done before grouping.
      */
     public List<Group> findProductIdsInNestedGroups(final String topGrouping, final String nestedGrouping, final List<AggregationOperation> aggregationOperations) {
-//        final List<GroupOperation> groupingOperations = getNestedGroupingOperations(topGrouping, nestedGrouping);
-//        aggregationOperations.addAll(groupingOperations);
-//
-//        return getGroupedAggregationResults(aggregationOperations, topGrouping, nestedGrouping);
-        return queryMe(topGrouping, nestedGrouping);
+        final List<GroupOperation> groupingOperations = getNestedGroupingOperations(topGrouping, nestedGrouping);
+        aggregationOperations.addAll(groupingOperations);
+
+        return getGroupedAggregationResults(aggregationOperations, topGrouping, nestedGrouping);
     }
 
     /**
@@ -220,8 +231,9 @@ public class ProductRepositoryImpl implements ProductRepositoryGrouping {
      */
     @Override
     public List<Group> findNestedGroupsByGroupingsWithAttributeWithOptionalFilter(final String topGrouping, final String nestedGrouping, final String searchAttribute, final List<String> searchValues, final String filter, final String filterValue) {
-        final List<AggregationOperation> aggregationOperations = getMatchOperations(searchAttribute, searchValues, filter, filterValue);
-        return findProductIdsInNestedGroups(topGrouping, nestedGrouping, aggregationOperations);
+//        final List<AggregationOperation> aggregationOperations = getMatchOperations(searchAttribute, searchValues, filter, filterValue);
+//        return findProductIdsInNestedGroups(topGrouping, nestedGrouping, aggregationOperations);
+        return queryMe(topGrouping, nestedGrouping, searchAttribute, searchValues, filter, filterValue);
     }
 
     private List<AggregationOperation> getMatchOperations(final String searchAttribute, final List<String> searchValues, final String filterAttribute, final String filterValue) {
