@@ -5,6 +5,9 @@ import com.marksandspencer.product.repository.ProductRepository;
 import com.marksandspencer.product.service.ProductService;
 import com.marksandspencer.product.service.impl.ProductServiceImpl;
 import com.marksandspencer.product.service.impl.ProductServiceMockImpl;
+import com.microsoft.azure.documentdb.ConnectionPolicy;
+import com.microsoft.azure.documentdb.ConsistencyLevel;
+import com.microsoft.azure.documentdb.DocumentClient;
 import com.mongodb.MongoClientOptions;
 import org.springframework.boot.context.embedded.EmbeddedServletContainerFactory;
 import org.springframework.boot.context.embedded.tomcat.TomcatEmbeddedServletContainerFactory;
@@ -58,6 +61,14 @@ public class ApplicationConfig extends WebMvcConfigurerAdapter {
 		} else {
 			return MongoClientOptions.builder().sslEnabled(false).build();
 		}
+	}
+
+	@Bean
+	public DocumentClient getDocumentClient(final DatabaseConfig databaseConfig) {
+		if (databaseConfig.getDocumentDb()) {
+			return new DocumentClient(databaseConfig.getProtocol() + "://" + databaseConfig.getHost(), databaseConfig.getPassword(), ConnectionPolicy.GetDefault(), ConsistencyLevel.Session);
+		}
+		return null;
 	}
 
 	/**
