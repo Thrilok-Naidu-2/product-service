@@ -48,7 +48,7 @@ public class ProductController {
 	private final ProductService productService;
 
 	@Value("${paging.postHierarchyLevel8Values.size.max}")
-	private int maximumPageSizePostHierarchyLevel8Values = 100;
+	private Integer maximumPageSizePostHierarchyLevel8Values = 100;
 
 	private final String ramlRequestPath = "/contract/raml/requests";
 
