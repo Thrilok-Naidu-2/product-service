@@ -15,6 +15,9 @@ import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
 
+/**
+ * Utility methods to build a query using documentdb-lumenize.
+ */
 public class CubeUtils {
 
     private static final String DATABASE_NAME = "regDB";
@@ -56,14 +59,24 @@ public class CubeUtils {
                 .getQueryIterable().toList().get(0);
     }
 
+    /**
+     * Get the dimensions of the query, ie. the groups we'll be grouping by
+     */
+    public static List<Map<String, Object>> getDimensions(final String... groups) {
+        return Arrays.stream(groups).filter(group -> group != null).map(group -> getDimension(group)).collect(Collectors.toList());
+    }
+
     private static Map<String, Object> getDimension(final String group) {
         final Map<String, Object> dimension = new HashMap<>();
         dimension.put(CUBE_FIELD, group);
         return dimension;
     }
 
-    public static List<Map<String, Object>> getDimensions(final String... groups) {
-        return Arrays.stream(groups).filter(group -> group != null).map(group -> getDimension(group)).collect(Collectors.toList());
+    /**
+     * Get the metrics of the query, ie. the attributes we'll want to return
+     */
+    public static List<Map<String, Object>> getMetrics(final String... fields) {
+        return Arrays.stream(fields).map(field -> getMetric(field)).collect(Collectors.toList());
     }
 
     private static Map<String, Object> getMetric(final String field) {
@@ -73,11 +86,6 @@ public class CubeUtils {
         return metric;
     }
 
-    public static List<Map<String, Object>> getMetrics(final String... fields) {
-        return Arrays.stream(fields).map(field -> getMetric(field)).collect(Collectors.toList());
-    }
-
-
     public static String getFilterQuery(final String searchAttribute, final List<String> searchValues, final String filterAttribute, final String filterValue) {
         String query = String.format("SELECT * FROM Product p WHERE p.%s IN ('" + StringUtils.join(searchValues, "','") + "')", searchAttribute);
         if (!filterValue.isEmpty()) {
@@ -86,7 +94,14 @@ public class CubeUtils {
         return query;
     }
 
-
+    /**
+     * Wrap up all the configuration we're sending to the stored procedure so that it can be
+     * interpreted.
+     * @param dimensions The groups to group returned attributes by
+     * @param metrics The attributes to return
+     * @param filterQuery Filters against the returned attributes
+     * @return The wrapped configuration for the stored procedure
+     */
     private static Map<String, Object> getStoredProcedureConfig(final List<?> dimensions, final List<?> metrics, final String filterQuery) {
         final Map<String, Object> config = new HashMap<>();
 

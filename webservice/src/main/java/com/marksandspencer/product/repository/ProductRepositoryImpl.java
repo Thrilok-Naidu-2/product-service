@@ -66,23 +66,34 @@ public class ProductRepositoryImpl implements ProductRepositoryGrouping {
         this.mongoTemplate = mongoTemplate;
     }
 
-    public List<Group> findGroupsByGroupingWithAttributeWithOptionalFilterInDocumentDb(final String topGroup, final String nestedGroup, final String searchAttribute, final List<String> searchValues, final String filterAttribute, final String filterValue) throws DocumentClientException {
-        final List<Map<String, Object>> dimensions = CubeUtils.getDimensions(topGroup, nestedGroup);
-        final List<Map<String, Object>> metrics = CubeUtils.getMetrics(FIELD_ID);
-        final String filterQuery = CubeUtils.getFilterQuery(searchAttribute, searchValues, filterAttribute, filterValue);
+    @Override
+    public List<Group> findGroupsByGroupingWithAttributeWithOptionalFilterInDatabase(final String grouping, final String searchAttribute, final List<String> searchValues, final String filter, final String filterValue) throws DocumentClientException {
+        return isDocumentDb ? findGroupsByGroupingWithAttributeWithOptionalFilterInDocumentDb(grouping, null, searchAttribute, searchValues, filter, filterValue) : findGroupsByGroupingWithAttributeWithOptionalFilter(grouping, searchAttribute, searchValues, filter, filterValue);
+    }
 
-        final JSONObject response = CubeUtils.executeStoredProcedure(documentClient, STORED_PROCEDURE_GROUPING_ID, dimensions, metrics, filterQuery);
-        return CubeResponseHandler.transformResponseWithNestedGroups(response, topGroup, nestedGroup);
+    @Override
+    public List<Group> findNestedGroupsByGroupingsWithAttributeWithOptionalFilterInDatabase(final String topGrouping, final String nestedGrouping, final String searchAttribute, final List<String> searchValues, final String filter, final String filterValue) throws DocumentClientException {
+        return isDocumentDb ? findGroupsByGroupingWithAttributeWithOptionalFilterInDocumentDb(topGrouping, nestedGrouping, searchAttribute, searchValues, filter, filterValue)
+                : findNestedGroupsByGroupingsWithAttributeWithOptionalFilter(topGrouping, nestedGrouping, searchAttribute, searchValues, filter, filterValue);
     }
 
     /**
-     * Query for product IDs for products grouped by the provided attribute.
-     * @param grouping The group to group products by.
-     * @param aggregationOperations Any preceding operations to be done before grouping.
+     * For environments where DocumentDB is used, some (fairly standard) MongoDB functionality can't be used,
+     * so we have to go with a different implementation - for now. When that functionality is enabled for
+     * DocumentDB this can be scrapped.
+     * Group product IDs by up to 2 groupings, with mandatory filter of the given multiple attribute values and an
+     * optional filter of a given single attribute value.
      */
-    public List<Group> findProductIdsInGroup(final String grouping, final List<AggregationOperation> aggregationOperations) {
-        aggregationOperations.add(getGroupingOperation(grouping));
-        return getGroupedAggregationResults(aggregationOperations, grouping, null);
+    public List<Group> findGroupsByGroupingWithAttributeWithOptionalFilterInDocumentDb(final String topGrouping, final String nestedGrouping, final String searchAttribute, final List<String> searchValues, final String filterAttribute, final String filterValue) throws DocumentClientException {
+        // attributes to group by
+        final List<Map<String, Object>> dimensions = CubeUtils.getDimensions(topGrouping, nestedGrouping);
+        // attributes to return
+        final List<Map<String, Object>> metrics = CubeUtils.getMetrics(FIELD_ID);
+        // filter on those attributes
+        final String filterQuery = CubeUtils.getFilterQuery(searchAttribute, searchValues, filterAttribute, filterValue);
+
+        final JSONObject response = CubeUtils.executeStoredProcedure(documentClient, STORED_PROCEDURE_GROUPING_ID, dimensions, metrics, filterQuery);
+        return CubeResponseHandler.transformResponseWithNestedGroups(response, topGrouping, nestedGrouping);
     }
 
     /**
@@ -97,9 +108,14 @@ public class ProductRepositoryImpl implements ProductRepositoryGrouping {
         return findProductIdsInGroup(grouping, aggregationOperations);
     }
 
-    @Override
-    public List<Group> findGroupsByGroupingWithAttributeWithOptionalFilterInDatabase(final String grouping, final String searchAttribute, final List<String> searchValues, final String filter, final String filterValue) throws DocumentClientException {
-        return isDocumentDb ? findGroupsByGroupingWithAttributeWithOptionalFilterInDocumentDb(grouping, null, searchAttribute, searchValues, filter, filterValue) : findGroupsByGroupingWithAttributeWithOptionalFilter(grouping, searchAttribute, searchValues, filter, filterValue);
+    /**
+     * Query for product IDs for products grouped by the provided attribute.
+     * @param grouping The group to group products by.
+     * @param aggregationOperations Any preceding operations to be done before grouping.
+     */
+    public List<Group> findProductIdsInGroup(final String grouping, final List<AggregationOperation> aggregationOperations) {
+        aggregationOperations.add(getGroupingOperation(grouping));
+        return getGroupedAggregationResults(aggregationOperations, grouping, null);
     }
 
         /**
@@ -126,12 +142,6 @@ public class ProductRepositoryImpl implements ProductRepositoryGrouping {
     public List<Group> findNestedGroupsByGroupingsWithAttributeWithOptionalFilter(final String topGrouping, final String nestedGrouping, final String searchAttribute, final List<String> searchValues, final String filter, final String filterValue) {
         final List<AggregationOperation> aggregationOperations = getMatchOperations(searchAttribute, searchValues, filter, filterValue);
         return findProductIdsInNestedGroups(topGrouping, nestedGrouping, aggregationOperations);
-    }
-
-    @Override
-    public List<Group> findNestedGroupsByGroupingsWithAttributeWithOptionalFilterInDatabase(final String topGrouping, final String nestedGrouping, final String searchAttribute, final List<String> searchValues, final String filter, final String filterValue) throws DocumentClientException {
-        return isDocumentDb ? findGroupsByGroupingWithAttributeWithOptionalFilterInDocumentDb(topGrouping, nestedGrouping, searchAttribute, searchValues, filter, filterValue)
-                : findNestedGroupsByGroupingsWithAttributeWithOptionalFilter(topGrouping, nestedGrouping, searchAttribute, searchValues, filter, filterValue);
     }
 
     private List<AggregationOperation> getMatchOperations(final String searchAttribute, final List<String> searchValues, final String filterAttribute, final String filterValue) {
