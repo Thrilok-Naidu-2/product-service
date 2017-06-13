@@ -29,7 +29,7 @@ public class DatabaseConfig {
         return host;
     }
 
-    public void setHost(String host) {
+    public void setHost(final String host) {
         this.host = host;
     }
 
@@ -37,7 +37,7 @@ public class DatabaseConfig {
         return port;
     }
 
-    public void setPort(int port) {
+    public void setPort(final int port) {
         this.port = port;
     }
 
@@ -45,7 +45,7 @@ public class DatabaseConfig {
         return database;
     }
 
-    public void setDatabase(String database) {
+    public void setDatabase(final String database) {
         this.database = database;
     }
 
@@ -53,7 +53,7 @@ public class DatabaseConfig {
         return documentDb;
     }
 
-    public void setDocumentDb(Boolean documentDb) {
+    public void setDocumentDb(final Boolean documentDb) {
         this.documentDb = documentDb;
     }
 
@@ -61,7 +61,7 @@ public class DatabaseConfig {
         return username;
     }
 
-    public void setUsername(String username) {
+    public void setUsername(final String username) {
         this.username = username;
     }
 
@@ -69,7 +69,7 @@ public class DatabaseConfig {
         return password;
     }
 
-    public void setPassword(String password) {
+    public void setPassword(final String password) {
         this.password = password;
     }
 
