@@ -7,6 +7,9 @@ import com.marksandspencer.product.factory.ProductFactory;
 import com.marksandspencer.product.repository.ProductRepository;
 import com.netflix.hystrix.Hystrix;
 import io.restassured.RestAssured;
+import io.restassured.config.RestAssuredConfig;
+import io.restassured.config.SSLConfig;
+import io.restassured.http.ContentType;
 import io.restassured.response.ValidatableResponse;
 import org.junit.After;
 import org.junit.AfterClass;
@@ -18,6 +21,7 @@ import org.junit.runner.RunWith;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.context.embedded.LocalServerPort;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.junit4.SpringRunner;
 
@@ -42,6 +46,7 @@ import static org.springframework.boot.test.context.SpringBootTest.WebEnvironmen
 @RunWith(SpringRunner.class)
 @SpringBootTest(webEnvironment = RANDOM_PORT)
 @ActiveProfiles("dev")
+@DirtiesContext
 public class ProductSearchAcceptanceTest {
 
 	//The 'mfsTest' prefix is needed only to avoid data clash until acceptance tests are run against in memory database.
@@ -124,6 +129,8 @@ public class ProductSearchAcceptanceTest {
 
 	@LocalServerPort
 	private int port;
+
+	private final RestAssuredConfig relaxedValidationConfig = RestAssured.config().sslConfig(new SSLConfig().relaxedHTTPSValidation());
 
 	/**
 	 * This is needed only until we run the test agains isolated, in-memory mongo instance.
@@ -458,7 +465,8 @@ public class ProductSearchAcceptanceTest {
 
 	private ValidatableResponse searchAndAssertSuccess(final Map<String, ?> parametersMap) {
 		return
-				given()
+				given().config(relaxedValidationConfig)
+						.contentType(ContentType.JSON)
 						.params(parametersMap)
 				.when()
 						.get(getSearchPath())
