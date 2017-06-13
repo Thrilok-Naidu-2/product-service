@@ -47,8 +47,8 @@ public class ProductController {
 
 	private final ProductService productService;
 
-	@Value("${paging.postItemIds.size.max}")
-	private int maximumPageSizePostItemIds = 100;
+	@Value("${paging.postHierarchyLevel8Values.size.max}")
+	private int maximumPageSizePostHierarchyLevel8Values = 100;
 
 	private final String ramlRequestPath = "/contract/raml/requests";
 
@@ -163,7 +163,7 @@ public class ProductController {
 							+ "Multiple sort criteria are supported.")})
 	public ResponseEntity getProductsByHierarchyLevel8WithStrokeFilter(final Pageable pageable, @Valid @RequestBody final HierarchyLevel8Values hierarchyLevel8Values, @RequestParam(required = false, value = "stroke", defaultValue = "") final String strokeNumber) {
 		validateSearchRequest(schemaHierarchyLevel8ValuesRequestPath, hierarchyLevel8Values);
-		final Pageable limitedPageable = new PageRequest(pageable.getPageNumber(), Math.min(pageable.getPageSize(), maximumPageSizePostItemIds), pageable.getSort());
+		final Pageable limitedPageable = new PageRequest(pageable.getPageNumber(), Math.min(pageable.getPageSize(), maximumPageSizePostHierarchyLevel8Values), pageable.getSort());
 		return getProductListingByAttributeValuesWithOptionalFilter(limitedPageable, hierarchyLevel8Values, "strokeNumber", strokeNumber);
 	}
 

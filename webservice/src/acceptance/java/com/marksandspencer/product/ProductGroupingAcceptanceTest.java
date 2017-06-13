@@ -3,7 +3,7 @@ package com.marksandspencer.product;
 import com.marksandspencer.product.configuration.ProductConfig;
 import com.marksandspencer.product.configuration.SecurityConfig;
 import com.marksandspencer.product.domain.Product;
-import com.marksandspencer.product.domain.wrappers.request.HierarchyLevel8Values;
+import com.marksandspencer.product.domain.wrappers.request.ItemIds;
 import com.marksandspencer.product.factory.ProductFactory;
 import com.marksandspencer.product.repository.ProductRepository;
 import com.netflix.hystrix.Hystrix;
@@ -14,6 +14,7 @@ import org.junit.After;
 import org.junit.AfterClass;
 import org.junit.Assert;
 import org.junit.Before;
+import org.junit.Ignore;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -40,8 +41,7 @@ import static org.springframework.boot.test.context.SpringBootTest.WebEnvironmen
 
 @RunWith(SpringRunner.class)
 @SpringBootTest(webEnvironment = RANDOM_PORT)
-//@ActiveProfiles(profiles = "prod")
-//@Ignore
+@Ignore
 public class ProductGroupingAcceptanceTest {
 
     //The 'mfsTest' prefix is needed only to avoid data clash until acceptance tests are run against in memory database.
@@ -145,7 +145,7 @@ public class ProductGroupingAcceptanceTest {
 
     @After
     public void tearDown() {
-        //productRepository.delete(newlyCreatedProducts.values());
+        productRepository.delete(newlyCreatedProducts.values());
     }
 
     @AfterClass
