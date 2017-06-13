@@ -9,6 +9,9 @@ import javax.validation.constraints.NotNull;
 @ConfigurationProperties(prefix = "spring.data.mongodb")
 public class DatabaseConfig {
     @NotNull
+    private String protocol;
+
+    @NotNull
     private String host;
 
     @NotNull
@@ -24,6 +27,13 @@ public class DatabaseConfig {
 
     private String password;
 
+    public String getProtocol() {
+        return protocol;
+    }
+
+    public void setProtocol(final String protocol) {
+        this.protocol = protocol;
+    }
 
     public String getHost() {
         return host;

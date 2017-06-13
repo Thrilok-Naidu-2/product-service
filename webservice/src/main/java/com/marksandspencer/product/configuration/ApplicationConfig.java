@@ -66,7 +66,7 @@ public class ApplicationConfig extends WebMvcConfigurerAdapter {
 	@Bean
 	public DocumentClient getDocumentClient(final DatabaseConfig databaseConfig) {
 		if (databaseConfig.getDocumentDb()) {
-			return new DocumentClient("https://" + databaseConfig.getHost(), databaseConfig.getPassword(), ConnectionPolicy.GetDefault(), ConsistencyLevel.Session);
+			return new DocumentClient(databaseConfig.getProtocol() + "://" + databaseConfig.getHost(), databaseConfig.getPassword(), ConnectionPolicy.GetDefault(), ConsistencyLevel.Session);
 		}
 		return null;
 	}
