@@ -14,6 +14,8 @@ import org.junit.runner.RunWith;
 import org.springframework.boot.context.embedded.LocalServerPort;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.mock.mockito.MockBean;
+import org.springframework.test.annotation.DirtiesContext;
+import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.context.junit4.SpringRunner;
 
@@ -36,6 +38,8 @@ import static org.springframework.boot.test.context.SpringBootTest.WebEnvironmen
 @RunWith(SpringRunner.class)
 @SpringBootTest(webEnvironment = RANDOM_PORT)
 @TestPropertySource(properties = {"security.basic.enabled = false"})
+@ActiveProfiles("dev")
+@DirtiesContext
 public class AcceptanceTest {
 
 	@LocalServerPort
@@ -78,7 +82,7 @@ public class AcceptanceTest {
 	@Test
 	public void shouldGetProducts() {
 		final String path = baseUrl + port + productServiceUri + getProductByProductId;
-		when(mockProductService.getProductByAttribute("productId", productIds)).thenReturn(ProductFactory.getProductsList());
+		when(mockProductService.getProductsByProductIdsFilterStrokeColourCode(productIds, "", "")).thenReturn(ProductFactory.getProductsList());
 
 		given().config(relaxedValidationConfig).contentType(ContentType.JSON).body("{\"productId\":[\""
 				+ productId
@@ -87,6 +91,6 @@ public class AcceptanceTest {
 				+ "\"]"
 				+ "\n}")
 				.post(path).then().statusCode(HttpStatus.SC_OK).body("products.productId", equalTo(Arrays.asList(productId, productId2)));
-		verify(mockProductService, times(1)).getProductByAttribute(anyString(), anyList());
+		verify(mockProductService, times(1)).getProductsByProductIdsFilterStrokeColourCode(anyList(), anyString(), anyString());
 	}
 }

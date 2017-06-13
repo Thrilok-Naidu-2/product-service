@@ -13,13 +13,13 @@ import io.restassured.config.SSLConfig;
 import io.restassured.http.ContentType;
 import org.junit.After;
 import org.junit.Before;
-import org.junit.Ignore;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.context.embedded.LocalServerPort;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.http.MediaType;
+import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.junit4.SpringRunner;
 
 import java.io.IOException;
@@ -40,8 +40,7 @@ import static org.springframework.boot.test.context.SpringBootTest.WebEnvironmen
  */
 @RunWith(SpringRunner.class)
 @SpringBootTest(webEnvironment = RANDOM_PORT)
-// ignoring integration test until embedded mongo comes into play
-@Ignore
+@ActiveProfiles("dev")
 public class DownstreamIntegrationTest {
 
 	private static final String V1 = "v1/";
@@ -88,7 +87,7 @@ public class DownstreamIntegrationTest {
 
 	public static final String CONTRACT_RAML_RESPONSES_POST_ITEM_IDS_GROUPED_PRODUCTS_SCHEMA_JSON = CONTRACT_RAML_RESPONSES_PATH + "post-item-ids-group-200.schema.json";
 
-	public static final String STROKE = "6078Q";
+	public static final String STROKE = "100";
 
 	public static final String MATCHER_COUNT_PRODUCTS_FROM_LIST_JSON = "products.size()";
 
@@ -99,6 +98,8 @@ public class DownstreamIntegrationTest {
 	public static final String MATCHER_COUNT_GROUPS_JSON = ".size()";
 
 	public static final String XML_HEADER = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n";
+
+	private static final String COLOR_CODE = "Y0";
 
 	@Autowired
 	private ProductRepository productRepository;
@@ -191,13 +192,13 @@ public class DownstreamIntegrationTest {
 		given()
 				.config(relaxedValidationConfig)
 				.contentType(ContentType.JSON)
-				.body("{ \"itemId\": [\"G8-T8141P\", \"G8-T1606\", \"G8-T0762\"]}")
+				.body("{ \"itemId\": [\"G10-1000T\"]}")
 		.when()
 				.post(path + V1 + ITEMIDS_PATH)
 		.then()
 				.statusCode(SC_OK)
 				.body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCTS_LISTINGS_PAGED_200_SCHEMA_JSON))
-				.body(MATCHER_COUNT_PRODUCT_LISTINGS_FROM_PAGED_LIST_JSON, equalTo(7));
+				.body(MATCHER_COUNT_PRODUCT_LISTINGS_FROM_PAGED_LIST_JSON, equalTo(1));
 	}
 
 	@Test
@@ -207,16 +208,14 @@ public class DownstreamIntegrationTest {
 				.contentType(ContentType.XML)
 				.body(XML_HEADER
 						+ "<products>\n"
-						+ "    <itemId>G8-T8141P</itemId>\n"
-						+ "    <itemId>G8-T1606</itemId>\n"
-						+ "    <itemId>G8-T0762</itemId>\n"
+						+ "    <itemId>G10-1000T</itemId>\n"
 						+ "</products>")
 		.when()
 				.post(path + V1 + ITEMIDS_PATH)
 		.then()
 				.statusCode(SC_OK)
 				.body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCTS_LISTINGS_PAGED_200_SCHEMA_JSON))
-				.body(MATCHER_COUNT_PRODUCT_LISTINGS_FROM_PAGED_LIST_JSON, equalTo(7));
+				.body(MATCHER_COUNT_PRODUCT_LISTINGS_FROM_PAGED_LIST_JSON, equalTo(1));
 	}
 
 	@Test
@@ -225,13 +224,13 @@ public class DownstreamIntegrationTest {
 				.config(relaxedValidationConfig)
 				.contentType(ContentType.JSON)
 				.queryParam(PARAMETER_STROKE, STROKE)
-				.body("{ \"itemId\": [\"G8-T8141P\", \"G8-T1606\", \"G8-T0762\"]}")
+				.body("{ \"itemId\": [\"G10-1000T\"]}")
 		.when()
 				.post(path + V1 + ITEMIDS_PATH)
 		.then()
 				.statusCode(SC_OK)
 				.body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCTS_LISTINGS_PAGED_200_SCHEMA_JSON))
-				.body(MATCHER_COUNT_PRODUCT_LISTINGS_FROM_PAGED_LIST_JSON, equalTo(7));
+				.body(MATCHER_COUNT_PRODUCT_LISTINGS_FROM_PAGED_LIST_JSON, equalTo(1));
 	}
 
 	@Test
@@ -242,27 +241,25 @@ public class DownstreamIntegrationTest {
 				.queryParam(PARAMETER_STROKE, STROKE)
 				.body(XML_HEADER
 						+ "<products>\n"
-						+ "    <itemId>G8-T8141P</itemId>\n"
-						+ "    <itemId>G8-T1606</itemId>\n"
-						+ "    <itemId>G8-T0762</itemId>\n"
+						+ "    <itemId>G10-1000T</itemId>\n"
 						+ "</products>")
 		.when()
 				.post(path + V1 + ITEMIDS_PATH)
 		.then()
 				.statusCode(SC_OK)
 				.body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCTS_LISTINGS_PAGED_200_SCHEMA_JSON))
-				.body(MATCHER_COUNT_PRODUCT_LISTINGS_FROM_PAGED_LIST_JSON, equalTo(7));
+				.body(MATCHER_COUNT_PRODUCT_LISTINGS_FROM_PAGED_LIST_JSON, equalTo(1));
 	}
 
 	@Test
 	public void shouldGetProductsByPostBarcodesForJson() {
 		given().config(relaxedValidationConfig).contentType(ContentType.JSON)
-				.body("{ \"barcodes\": [\"03771471\", \"03771662\", \"03435823\"]}")
+				.body("{ \"barcodes\": [\"1234\"]}")
 				.queryParam(PARAMETER_STROKE, "")
 				.when().post(path + V1 + BARCODES_PATH)
 				.then().statusCode(SC_OK)//.extract().response().prettyPeek();
 				.assertThat().body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCTS_200_SCHEMA_JSON))
-				.body(MATCHER_COUNT_PRODUCTS_FROM_LIST_JSON, equalTo(3));
+				.body(MATCHER_COUNT_PRODUCTS_FROM_LIST_JSON, equalTo(1));
 	}
 
 	@Test
@@ -270,26 +267,24 @@ public class DownstreamIntegrationTest {
 		given().config(relaxedValidationConfig).accept(MediaType.APPLICATION_XML_VALUE).contentType(ContentType.XML)
 				.body(XML_HEADER
 						+ "<barcodes>\n"
-						+ "    <barcode>03771471</barcode>\n"
-						+ "    <barcode>03771662</barcode>\n"
-						+ "    <barcode>03435823</barcode>\n"
+						+ "    <barcode>1234</barcode>\n"
 						+ "</barcodes>")
 				.when().post(path + V1 + BARCODES_PATH)
 				.then().statusCode(SC_OK)//.extract().response().prettyPeek();
 				.assertThat().body(matchesXsdInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCTS_200_SCHEMA_XSD))
 				// for xml the size is counting the number of product objects inside products
-				.body(MATCHER_COUNT_PRODUCTS_FROM_LIST_XML, equalTo(3));
+				.body(MATCHER_COUNT_PRODUCTS_FROM_LIST_XML, equalTo(1));
 	}
 
 	@Test
 	public void shouldGetProductsByPostBarcodesAndStrokeForJson() {
 		given().config(relaxedValidationConfig).contentType(ContentType.JSON)
-				.body("{ \"barcodes\": [\"03771471\", \"03771662\", \"03435823\"]}")
+				.body("{ \"barcodes\": [\"1234\"]}")
 				.queryParam(PARAMETER_STROKE, STROKE)
 				.when().post(path + V1 + BARCODES_PATH)
 				.then().statusCode(SC_OK)//.extract().response().prettyPeek();
 				.assertThat().body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCTS_200_SCHEMA_JSON))
-		.body(MATCHER_COUNT_PRODUCTS_FROM_LIST_JSON, equalTo(2));
+		.body(MATCHER_COUNT_PRODUCTS_FROM_LIST_JSON, equalTo(1));
 	}
 
 	@Test
@@ -297,26 +292,24 @@ public class DownstreamIntegrationTest {
 		given().config(relaxedValidationConfig).accept(MediaType.APPLICATION_XML_VALUE).contentType(ContentType.XML)
 				.body(XML_HEADER
 						+ "<barcodes>\n"
-						+ "    <barcode>03771471</barcode>\n"
-						+ "    <barcode>03771662</barcode>\n"
-						+ "    <barcode>03435823</barcode>\n"
+						+ "    <barcode>1234</barcode>\n"
 						+ "</barcodes>")
 				.queryParam(PARAMETER_STROKE, STROKE)
 				.when().post(path + V1 + BARCODES_PATH)
 				.then().statusCode(SC_OK)//.extract().response().prettyPeek();
 				.assertThat().body(matchesXsdInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCTS_200_SCHEMA_XSD))
-				.body(MATCHER_COUNT_PRODUCTS_FROM_LIST_XML, equalTo(2));
+				.body(MATCHER_COUNT_PRODUCTS_FROM_LIST_XML, equalTo(1));
 	}
 
 	@Test
 	public void shouldGetProductsByPostBarcodesAndColourCodeForJson() {
 		given().config(relaxedValidationConfig).contentType(ContentType.JSON)
-				.body("{ \"barcodes\": [\"03771471\", \"03771662\", \"03435823\"]}")
-				.queryParam(PARAMETER_COLOUR_CODE, "Y0")
+				.body("{ \"barcodes\": [\"1234\"]}")
+				.queryParam(PARAMETER_COLOUR_CODE, COLOR_CODE)
 				.when().post(path + V1 + BARCODES_PATH)
 				.then().statusCode(SC_OK)//.extract().response().prettyPeek();
 				.assertThat().body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCTS_200_SCHEMA_JSON))
-				.body(MATCHER_COUNT_PRODUCTS_FROM_LIST_JSON, equalTo(2));
+				.body(MATCHER_COUNT_PRODUCTS_FROM_LIST_JSON, equalTo(1));
 	}
 
 	@Test
@@ -324,27 +317,25 @@ public class DownstreamIntegrationTest {
 		given().config(relaxedValidationConfig).accept(MediaType.APPLICATION_XML_VALUE).contentType(ContentType.XML)
 				.body(XML_HEADER
 						+ "<barcodes>\n"
-						+ "    <barcode>03771471</barcode>\n"
-						+ "    <barcode>03771662</barcode>\n"
-						+ "    <barcode>03435823</barcode>\n"
+						+ "    <barcode>1234</barcode>\n"
 						+ "</barcodes>")
-				.queryParam(PARAMETER_COLOUR_CODE, "Y0")
+				.queryParam(PARAMETER_COLOUR_CODE, COLOR_CODE)
 				.when().post(path + V1 + BARCODES_PATH)
 				.then().statusCode(SC_OK)//.extract().response().prettyPeek();
 				.assertThat().body(matchesXsdInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCTS_200_SCHEMA_XSD))
-				.body(MATCHER_COUNT_PRODUCTS_FROM_LIST_XML, equalTo(2));
+				.body(MATCHER_COUNT_PRODUCTS_FROM_LIST_XML, equalTo(1));
 	}
 
 	@Test
 	public void shouldGetProductsByPostBarcodesAndStrokeAndColourCodeForJson() {
 		given().config(relaxedValidationConfig).contentType(ContentType.JSON)
-				.body("{ \"barcodes\": [\"03771471\", \"03771662\", \"03435823\"]}")
+				.body("{ \"barcodes\": [\"1234\"]}")
 				.queryParam(PARAMETER_STROKE, STROKE)
-				.queryParam(PARAMETER_COLOUR_CODE, "Y0")
+				.queryParam(PARAMETER_COLOUR_CODE, COLOR_CODE)
 				.when().post(path + V1 + BARCODES_PATH)
 				.then().statusCode(SC_OK)//.extract().response().prettyPeek();
 				.assertThat().body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCTS_200_SCHEMA_JSON))
-				.body(MATCHER_COUNT_PRODUCTS_FROM_LIST_JSON, equalTo(2));
+				.body(MATCHER_COUNT_PRODUCTS_FROM_LIST_JSON, equalTo(1));
 	}
 
 	@Test
@@ -352,16 +343,63 @@ public class DownstreamIntegrationTest {
 		given().config(relaxedValidationConfig).accept(MediaType.APPLICATION_XML_VALUE).contentType(ContentType.XML)
 				.body(XML_HEADER
 						+ "<barcodes>\n"
-						+ "    <barcode>03771471</barcode>\n"
-						+ "    <barcode>03771662</barcode>\n"
-						+ "    <barcode>03435823</barcode>\n"
+						+ "    <barcode>1234</barcode>\n"
 						+ "</barcodes>")
 				.queryParam(PARAMETER_STROKE, STROKE)
-				.queryParam(PARAMETER_COLOUR_CODE, "Y0")
+				.queryParam(PARAMETER_COLOUR_CODE, COLOR_CODE)
 				.when().post(path + V1 + BARCODES_PATH)
 				.then().statusCode(SC_OK)//.extract().response().prettyPeek();
 				.assertThat().body(matchesXsdInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCTS_200_SCHEMA_XSD))
-				.body(MATCHER_COUNT_PRODUCTS_FROM_LIST_XML, equalTo(2));
+				.body(MATCHER_COUNT_PRODUCTS_FROM_LIST_XML, equalTo(1));
+	}
+
+	@Test
+	public void getsProductsByPostProductIdsAndStrokeAndColourCodeForJson() {
+		given()
+				.config(relaxedValidationConfig)
+				.contentType(ContentType.JSON)
+				.body("{\"productId\":[" + PRODUCT_ID + ",\"23213809bbbbdsdiadyh98hdahd\"]" + "\n}")
+				.queryParam(PARAMETER_STROKE, "100")
+				.queryParam(PARAMETER_COLOUR_CODE, COLOR_CODE)
+				.when()
+				.post(path + V1 + DETAILS_PATH)
+				.then()
+				.statusCode(200)
+				.body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCTS_200_SCHEMA_JSON))
+				.body(MATCHER_COUNT_PRODUCTS_FROM_LIST_JSON, equalTo(1))
+				.body("products[0].productId", equalTo(PRODUCT_ID));
+	}
+
+	@Test
+	public void getsProductsByPostProductIdsAndStrokeForJson() {
+		given()
+				.config(relaxedValidationConfig)
+				.contentType(ContentType.JSON)
+				.body("{\"productId\":[" + PRODUCT_ID + ",\"23213809bbbbdsdiadyh98hdahd\"]" + "\n}")
+				.queryParam(PARAMETER_STROKE, "100")
+				.when()
+				.post(path + V1 + DETAILS_PATH)
+				.then()
+				.statusCode(200)
+				.body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCTS_200_SCHEMA_JSON))
+				.body(MATCHER_COUNT_PRODUCTS_FROM_LIST_JSON, equalTo(1))
+				.body("products[0].productId", equalTo(PRODUCT_ID));
+	}
+
+	@Test
+	public void getsProductsByPostProductIdsAndColourCodeForJson() {
+		given()
+				.config(relaxedValidationConfig)
+				.contentType(ContentType.JSON)
+				.body("{\"productId\":[" + PRODUCT_ID + ",\"23213809bbbbdsdiadyh98hdahd\"]" + "\n}")
+				.queryParam(PARAMETER_COLOUR_CODE, COLOR_CODE)
+				.when()
+				.post(path + V1 + DETAILS_PATH)
+				.then()
+				.statusCode(200)
+				.body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCTS_200_SCHEMA_JSON))
+				.body(MATCHER_COUNT_PRODUCTS_FROM_LIST_JSON, equalTo(1))
+				.body("products[0].productId", equalTo(PRODUCT_ID));
 	}
 
 	@Test

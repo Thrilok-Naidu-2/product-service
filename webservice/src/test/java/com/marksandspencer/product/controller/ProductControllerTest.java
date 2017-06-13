@@ -128,7 +128,14 @@ public class ProductControllerTest {
 
 	private static final String CONTRACT_RAML_RESPONSES_POST_ITEM_IDS_GROUP_200_SCHEMA_JSON = CONTRACT_RAML_RESPONSES_PATH + "post-item-ids-group-200.schema.json";
 
+	private static final String PRODUCT_IDS_INPUT_XML = "<products>\n"
+			+ "    <productId>1234</productId>\n"
+			+ "    <productId>5678</productId>\n"
+			+ "</products>";
+
 	private static final String BARCODE_2 = "5678";
+
+	private static final String PRODUCT_ID_2 = "5678";
 
 	private static final int PAGE_NO = 0;
 
@@ -334,13 +341,10 @@ public class ProductControllerTest {
 
 	@Test
 	public void shouldGetProductsByPostProductIdsForXml() {
-		when(productService.getProductByAttribute("productId", Arrays.asList(new String[] {BARCODE_1, BARCODE_2}))).thenReturn(ProductFactory.getProductsList());
+		when(productService.getProductsByProductIdsFilterStrokeColourCode(Arrays.asList(PRODUCT_ID, PRODUCT_ID_2), "", "")).thenReturn(ProductFactory.getProductsList());
 
 		given().accept(MediaType.APPLICATION_XML_VALUE)
-				.contentType(ContentType.XML).body("<products>\n"
-				+ "    <productId>1234</productId>\n"
-				+ "    <productId>5678</productId>\n"
-				+ "</products>")
+				.contentType(ContentType.XML).body(PRODUCT_IDS_INPUT_XML)
 				.when().post(DETAILS_PATH).then().statusCode(SC_OK)
 				.assertThat().body(matchesXsdInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCTS_200_SCHEMA_XSD));
 	}
@@ -521,6 +525,75 @@ public class ProductControllerTest {
 				.queryParam(PARAMETER_STROKE, STROKE)
 				.queryParam(PARAMETER_COLOUR_CODE, COLOUR_CODE)
 				.when().post(BARCODES_PATH).then().statusCode(SC_OK)
+				.assertThat().body(matchesXsdInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCTS_200_SCHEMA_XSD));
+	}
+
+	@Test
+	public void shouldGetProductsByPostProductIdsAndStrokeForJson() {
+		when(productService.getProductsByProductIdsFilterStrokeColourCode(Arrays.asList(PRODUCT_ID, PRODUCT_ID_2), STROKE, "")).thenReturn(ProductFactory.getProductsList());
+
+		given().accept(MediaType.APPLICATION_JSON_VALUE)
+				.contentType(ContentType.JSON).body("{ \"productId\": [\"1234\", \"5678\"]}")
+				.queryParam(PARAMETER_STROKE, STROKE)
+				.when().post(DETAILS_PATH)
+				.then().statusCode(SC_OK)
+				.assertThat().body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCTS_200_SCHEMA_JSON));
+	}
+
+	@Test
+	public void shouldGetProductsByPostProductIdsAndStrokeForXml() {
+		when(productService.getProductsByProductIdsFilterStrokeColourCode(Arrays.asList(PRODUCT_ID, PRODUCT_ID_2), STROKE, "")).thenReturn(ProductFactory.getProductsList());
+
+		given().accept(MediaType.APPLICATION_XML_VALUE)
+				.contentType(ContentType.XML).body(PRODUCT_IDS_INPUT_XML)
+				.queryParam(PARAMETER_STROKE, STROKE)
+				.when().post(DETAILS_PATH).then().statusCode(SC_OK)
+				.assertThat().body(matchesXsdInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCTS_200_SCHEMA_XSD));
+	}
+
+	@Test
+	public void shouldGetProductsByPostProductIdsAndColourCodeForJson() {
+		when(productService.getProductsByProductIdsFilterStrokeColourCode(Arrays.asList(PRODUCT_ID, PRODUCT_ID_2), "", COLOUR_CODE)).thenReturn(ProductFactory.getProductsList());
+
+		given().accept(MediaType.APPLICATION_JSON_VALUE)
+				.contentType(ContentType.JSON).body("{ \"productId\": [\"1234\", \"5678\"]}")
+				.queryParam(PARAMETER_COLOUR_CODE, COLOUR_CODE)
+				.when().post(DETAILS_PATH).then().statusCode(SC_OK)
+				.assertThat().body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCTS_200_SCHEMA_JSON));
+	}
+
+	@Test
+	public void shouldGetProductsByPostProductIdsAndColourCodeForXml() {
+		when(productService.getProductsByProductIdsFilterStrokeColourCode(Arrays.asList(PRODUCT_ID, PRODUCT_ID_2), "", COLOUR_CODE)).thenReturn(ProductFactory.getProductsList());
+
+		given().accept(MediaType.APPLICATION_XML_VALUE)
+				.contentType(ContentType.XML).body(PRODUCT_IDS_INPUT_XML)
+				.queryParam(PARAMETER_COLOUR_CODE, COLOUR_CODE)
+				.when().post(DETAILS_PATH).then().statusCode(SC_OK)
+				.assertThat().body(matchesXsdInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCTS_200_SCHEMA_XSD));
+	}
+
+	@Test
+	public void shouldGetProductsByPostProductIdsAndStrokeAndColourCodeForJson() {
+		when(productService.getProductsByProductIdsFilterStrokeColourCode(Arrays.asList(PRODUCT_ID, PRODUCT_ID_2), STROKE, COLOUR_CODE)).thenReturn(ProductFactory.getProductsList());
+
+		given().accept(MediaType.APPLICATION_JSON_VALUE)
+				.contentType(ContentType.JSON).body("{ \"productId\": [\"1234\", \"5678\"]}")
+				.queryParam(PARAMETER_STROKE, STROKE)
+				.queryParam(PARAMETER_COLOUR_CODE, COLOUR_CODE)
+				.when().post(DETAILS_PATH).then().statusCode(SC_OK)
+				.assertThat().body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCTS_200_SCHEMA_JSON));
+	}
+
+	@Test
+	public void shouldGetProductsByPostProductIdsAndStrokeAndColourCodeForXml() {
+		when(productService.getProductsByProductIdsFilterStrokeColourCode(Arrays.asList(PRODUCT_ID, PRODUCT_ID_2), STROKE, COLOUR_CODE)).thenReturn(ProductFactory.getProductsList());
+
+		given().accept(MediaType.APPLICATION_XML_VALUE)
+				.contentType(ContentType.XML).body(PRODUCT_IDS_INPUT_XML)
+				.queryParam(PARAMETER_STROKE, STROKE)
+				.queryParam(PARAMETER_COLOUR_CODE, COLOUR_CODE)
+				.when().post(DETAILS_PATH).then().statusCode(SC_OK)
 				.assertThat().body(matchesXsdInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCTS_200_SCHEMA_XSD));
 	}
 
