@@ -13,7 +13,6 @@ import io.restassured.config.SSLConfig;
 import io.restassured.http.ContentType;
 import org.junit.After;
 import org.junit.Before;
-import org.junit.Ignore;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -431,7 +430,6 @@ public class DownstreamIntegrationTest {
 	}
 
 	@Test
-	@Ignore
 	public void getProductGroups() {
 		final String groupCountMatcher = getGroupCountMatcher(ATTRIBUTE_PARENT_PRODUCT_ID);
 
@@ -450,7 +448,6 @@ public class DownstreamIntegrationTest {
 	}
 
 	@Test
-	@Ignore
 	public void getNestedProductGroups() {
 		final String groupCountMatcher = getGroupCountMatcher(ATTRIBUTE_COLOUR_CODE);
 		final String nestedGroupCountMatcher = getNestedGroupCountMatcher(ATTRIBUTE_COLOUR_CODE);

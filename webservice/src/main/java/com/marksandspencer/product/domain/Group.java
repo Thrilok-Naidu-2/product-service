@@ -48,6 +48,11 @@ public class Group {
     public Group() {
     }
 
+    public Group(final String group, final String grouping) {
+        this.group = group;
+        this.grouping = grouping;
+    }
+
     public String getGroup() {
         return group;
     }
