@@ -3,6 +3,7 @@ package com.marksandspencer.extractor.parser;
 import com.marksandspencer.extractor.domain.kafka.I0016Message;
 import com.marksandspencer.extractor.domain.kafka.ProductConstants;
 import com.marksandspencer.extractor.domain.persistence.Product;
+import com.marksandspencer.extractor.domain.persistence.ProductCustomTax;
 import org.springframework.stereotype.Component;
 
 import java.util.ArrayList;
@@ -23,41 +24,56 @@ public class I0016Parser {
 			final I0016Message.ArticleHeader articleHeader = i0016Message.getPayload().getArticleHeader();
 			for (I0016Message.Article article : articleHeader.getArticle()) {
 				if (isArticleCategoryToProcess(article.getArticleCategory())) {
-					final Product product = new Product();
-					product.setProductType(articleHeader.getArticleType());
-					product.setProductId(article.getArticleNo());
-					product.setProductCategory(ProductConstants.productCategoryMap.get(article.getArticleCategory()));
-					product.setProductDescription(article.getArticleDescription() != null ? article.getArticleDescription().getArticleDesc() : null);
-					product.setWeight(article.getNetWeight());
-					product.setParentProductId(articleHeader.getParentArticleNo());
-					product.setMerchandiseCat(articleHeader.getMerchandiseCat());
-					product.setProductType(ProductConstants.productTypeMap.get(articleHeader.getArticleType()));
-					product.setCreatedTimestamp(i0016Message.getHeader() != null ? i0016Message.getHeader().getCreatedAt() : null);
-					product.setCreatedOn(article.getCreatedOn());
-					product.setLastChange(article.getLastChange());
-					product.setStatus(ProductConstants.statusCodeMap.get(article.getCreationStatus()));
-					product.setStrokeNumber(article.getStrokeNumber());
-					product.setColourCode(getColourCode(article));
-					// If the article AnR field contains any value then set outlets to Y, otherwise it will be N
-					product.setOutletProduct(article.getAllocationReplenishmentMethodOutlets() != null && !article.getAllocationReplenishmentMethodOutlets().isEmpty() ? "Y" : "N");
 
+					final Product product = createProduct(i0016Message, articleHeader, article);
+					final ProductCustomTax productCustomTax = createProductCustomTax(article);
 
-					for (I0016Message.Uom uom : article.getUomList()) {
-						if (uom.getEan() != null) {
-							product.setBarcode(uom.getEan().getIntlArticleNo());
-						}
-					}
-
-					for (I0016Message.HierarchyLevel hierarchyLevel : article.getHierarchyLevel()) {
-						if (hierarchyLevel.getHierarchyLevel().equals(hierarchyLevel8)) {
-							product.setHierarchyLevel8(hierarchyLevel.getHierarchyNode());
-						}
-					}
+					product.setProductCustomTax(productCustomTax);
 					productList.add(product);
 				}
 			}
 		}
 		return productList;
+	}
+
+	private ProductCustomTax createProductCustomTax(final I0016Message.Article article) {
+		final ProductCustomTax productCustomTax = new ProductCustomTax();
+
+		return productCustomTax;
+	}
+
+	private Product createProduct(final I0016Message i0016Message, final I0016Message.ArticleHeader articleHeader, final I0016Message.Article article) {
+		final Product product = new Product();
+		product.setProductType(articleHeader.getArticleType());
+		product.setProductId(article.getArticleNo());
+		product.setProductCategory(ProductConstants.productCategoryMap.get(article.getArticleCategory()));
+		product.setProductDescription(article.getArticleDescription() != null ? article.getArticleDescription().getArticleDesc() : null);
+		product.setWeight(article.getNetWeight());
+		product.setParentProductId(articleHeader.getParentArticleNo());
+		product.setMerchandiseCat(articleHeader.getMerchandiseCat());
+		product.setProductType(ProductConstants.productTypeMap.get(articleHeader.getArticleType()));
+		product.setCreatedTimestamp(i0016Message.getHeader() != null ? i0016Message.getHeader().getCreatedAt() : null);
+		product.setCreatedOn(article.getCreatedOn());
+		product.setLastChange(article.getLastChange());
+		product.setStatus(ProductConstants.statusCodeMap.get(article.getCreationStatus()));
+		product.setStrokeNumber(trimField(article.getStrokeNumber()));
+		product.setColourCode(trimField(article.getColourCode()));
+		// If the article AnR field contains any value then set outlets to Y, otherwise it will be N
+		product.setOutletProduct(article.getAllocationReplenishmentMethodOutlets() != null && !article.getAllocationReplenishmentMethodOutlets().isEmpty() ? "Y" : "N");
+
+
+		for (I0016Message.Uom uom : article.getUomList()) {
+			if (uom.getEan() != null) {
+				product.setBarcode(uom.getEan().getIntlArticleNo());
+			}
+		}
+
+		for (I0016Message.HierarchyLevel hierarchyLevel : article.getHierarchyLevel()) {
+			if (hierarchyLevel.getHierarchyLevel().equals(hierarchyLevel8)) {
+				product.setHierarchyLevel8(hierarchyLevel.getHierarchyNode());
+			}
+		}
+		return product;
 	}
 
 	/**
@@ -71,11 +87,8 @@ public class I0016Parser {
 		return articleCategory.equals("00") || articleCategory.equals("02") || articleCategory.equals("10");
 	}
 
-	private String getColourCode(final I0016Message.Article article) {
-		if (article.getColourCode() != null) {
-			return article.getColourCode().trim();
-		}
-		return null;
+	private String trimField(final String field) {
+		return (field == null || field.isEmpty()) ? field : field.trim();
 	}
 
 }

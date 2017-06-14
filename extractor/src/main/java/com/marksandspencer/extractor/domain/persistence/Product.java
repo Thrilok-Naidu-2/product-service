@@ -134,6 +134,9 @@ public class Product {
     @XStreamAlias("ARMethodOutlets")
     private String outletProduct;
 
+    @JsonProperty
+    private ProductCustomTax productCustomTax;
+
     public String getProductId() {
         return productId;
     }
@@ -262,6 +265,14 @@ public class Product {
         this.outletProduct = outletProduct;
     }
 
+    public ProductCustomTax getProductCustomTax() {
+        return productCustomTax;
+    }
+
+    public void setProductCustomTax(final ProductCustomTax productCustomTax) {
+        this.productCustomTax = productCustomTax;
+    }
+
     @Override
     public boolean equals(final Object o) {
         if (this == o) {
@@ -291,6 +302,7 @@ public class Product {
                 .append(hierarchyLevel8, product.hierarchyLevel8)
                 .append(colourCode, product.colourCode)
                 .append(outletProduct, product.outletProduct)
+                .append(productCustomTax, product.productCustomTax)
                 .isEquals();
     }
 
@@ -313,6 +325,7 @@ public class Product {
                 .append(hierarchyLevel8)
                 .append(colourCode)
                 .append(outletProduct)
+                .append(productCustomTax)
                 .toHashCode();
     }
 
@@ -335,6 +348,7 @@ public class Product {
                 + ", hierarchyLevel8='" + hierarchyLevel8 + '\''
                 + ", colourCode='" + colourCode + '\''
                 + ", outletProduct='" + outletProduct + '\''
+                + ", productCustomTax='" + productCustomTax + '\''
                 + '}';
     }
 }
