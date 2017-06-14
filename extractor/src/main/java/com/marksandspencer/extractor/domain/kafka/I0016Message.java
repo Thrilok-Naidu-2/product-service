@@ -143,6 +143,9 @@ public class I0016Message {
         @XStreamAlias("ARMethodOutlets")
         private String aRMethodOutlets;
 
+        @XStreamAlias("CommodityCode")
+        private String commodityCode;
+
         public String getArticleNo() {
             return articleNo;
         }
@@ -237,6 +240,14 @@ public class I0016Message {
 
         public void setAllocationReplenishmentMethodOutlets(final String aRMethodOutlets) {
             this.aRMethodOutlets = aRMethodOutlets;
+        }
+
+        public String getCommodityCode() {
+            return commodityCode;
+        }
+
+        public void setCommodityCode(final String commodityCode) {
+            this.commodityCode = commodityCode;
         }
     }
 

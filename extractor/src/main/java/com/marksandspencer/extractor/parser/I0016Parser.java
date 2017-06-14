@@ -36,8 +36,16 @@ public class I0016Parser {
 		return productList;
 	}
 
+	/**
+	 * Create a ProductCustomTax object from the article attributes.
+	 *
+	 * @param article
+	 * 		the product to get the attributes from
+	 * @return a populated CustomTax object
+	 */
 	private ProductCustomTax createProductCustomTax(final I0016Message.Article article) {
 		final ProductCustomTax productCustomTax = new ProductCustomTax();
+		productCustomTax.setCommodityCode(article.getCommodityCode());
 
 		return productCustomTax;
 	}

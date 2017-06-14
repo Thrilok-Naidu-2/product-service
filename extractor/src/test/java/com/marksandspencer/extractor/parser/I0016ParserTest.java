@@ -110,9 +110,7 @@ public class I0016ParserTest {
 		article.setColourCode(" Y0 ");
 		sapMessage.getPayload().getArticleHeader().getArticle().add(article);
 		final List<Product> resultProductList = i0016Parser.parse(sapMessage);
-		System.out.println(resultProductList.get(0));
 		assertTrue("ColourCode should not have any whitespace.", "Y0".equals(resultProductList.get(1).getColourCode()));
-
 	}
 
 	private I0016Message createBareMinimumI0016Message() {
