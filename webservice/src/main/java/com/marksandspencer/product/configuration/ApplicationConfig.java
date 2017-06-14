@@ -4,7 +4,6 @@ import ch.qos.logback.access.tomcat.LogbackValve;
 import com.marksandspencer.product.repository.ProductRepository;
 import com.marksandspencer.product.service.ProductService;
 import com.marksandspencer.product.service.impl.ProductServiceImpl;
-import com.marksandspencer.product.service.impl.ProductServiceMockImpl;
 import com.microsoft.azure.documentdb.ConnectionPolicy;
 import com.microsoft.azure.documentdb.ConsistencyLevel;
 import com.microsoft.azure.documentdb.DocumentClient;
@@ -118,11 +117,7 @@ public class ApplicationConfig extends WebMvcConfigurerAdapter {
 	}
 
 	@Bean
-	public ProductService productService(final MockConfig mockConfig, final ProductRepository repo) {
-		if (!mockConfig.getData()) {
-			return new ProductServiceImpl(repo);
-		} else {
-			return new ProductServiceMockImpl();
-		}
+	public ProductService productService(final ProductRepository repo) {
+		return new ProductServiceImpl(repo);
 	}
 }

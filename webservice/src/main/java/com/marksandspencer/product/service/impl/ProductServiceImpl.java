@@ -157,6 +157,19 @@ public class ProductServiceImpl implements ProductService {
 		}
 	}
 
+	@Override
+	public List<Product> getProductsByProductIdsFilterStrokeColourCode(final List<String> productIds, final String stroke, final String colourCode) {
+		if (!stroke.isEmpty() && !colourCode.isEmpty()) {
+			return productRepository.findByProductIdInAndStrokeNumberAndColourCode(productIds, stroke, colourCode);
+		} else if (!stroke.isEmpty()) {
+			return productRepository.findByProductIdInAndStrokeNumber(productIds, stroke);
+		} else if (!colourCode.isEmpty()) {
+			return productRepository.findByProductIdInAndColourCode(productIds, colourCode);
+		} else {
+			return productRepository.findByProductIdIn(productIds);
+		}
+	}
+
 	/**
 	 * Adapter method to the repository #findByParamsMatchRegex(...) method to handle null parameter values to mach the requirements. The repository method fails on null regex values while we want it to be interpreted as
 	 * an 'all' wildcard. Replacing null values with empty string ensures this.
