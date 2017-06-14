@@ -14,6 +14,7 @@ import javax.xml.bind.annotation.XmlRootElement;
 import javax.xml.bind.annotation.XmlType;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.util.List;
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @JsonPropertyOrder(
@@ -24,7 +25,7 @@ import java.time.LocalDateTime;
         "weight",
         "parentProductId",
         "merchandiseCat",
-        "barcode",
+        "barcodes",
         "status",
         "productType",
         "createdTimestamp",
@@ -43,7 +44,7 @@ import java.time.LocalDateTime;
         "weight",
         "parentProductId",
         "merchandiseCat",
-        "barcode",
+        "barcodes",
         "status",
         "productType",
         "createdTimestamp",
@@ -56,6 +57,7 @@ import java.time.LocalDateTime;
         })
 @XmlRootElement(name = "Article")
 // This is the annotation for MongoDB
+// XStream annotations are for convenience of mapping understanding
 @Document(collection = "Product")
 public class Product {
 
@@ -109,7 +111,7 @@ public class Product {
 
     @JsonProperty
     @XStreamAlias("Barcode")
-    private String barcode;
+    private List<String> barcodes;
 
     @JsonProperty
     @XStreamAlias("Status")
@@ -217,12 +219,12 @@ public class Product {
         this.productDescription = productDescription;
     }
 
-    public String getBarcode() {
-        return barcode;
+    public List<String> getBarcodes() {
+        return barcodes;
     }
 
-    public void setBarcode(final String barcode) {
-        this.barcode = barcode;
+    public void setBarcodes(final List<String> barcode) {
+        this.barcodes = barcode;
     }
 
     public String getStatus() {
@@ -296,7 +298,7 @@ public class Product {
                 .append(lastChange, product.lastChange)
                 .append(weight, product.weight)
                 .append(productDescription, product.productDescription)
-                .append(barcode, product.barcode)
+                .append(barcodes, product.barcodes)
                 .append(status, product.status)
                 .append(strokeNumber, product.strokeNumber)
                 .append(hierarchyLevel8, product.hierarchyLevel8)
@@ -319,7 +321,7 @@ public class Product {
                 .append(lastChange)
                 .append(weight)
                 .append(productDescription)
-                .append(barcode)
+                .append(barcodes)
                 .append(status)
                 .append(strokeNumber)
                 .append(hierarchyLevel8)
@@ -342,7 +344,7 @@ public class Product {
                 + ", lastChange=" + lastChange
                 + ", weight='" + weight + '\''
                 + ", productDescription='" + productDescription + '\''
-                + ", barcode='" + barcode + '\''
+                + ", barcodes='" + barcodes.toString() + '\''
                 + ", status='" + status + '\''
                 + ", strokeNumber='" + strokeNumber + '\''
                 + ", hierarchyLevel8='" + hierarchyLevel8 + '\''

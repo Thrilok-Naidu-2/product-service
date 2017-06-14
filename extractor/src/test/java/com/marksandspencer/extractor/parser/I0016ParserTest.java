@@ -7,6 +7,7 @@ import org.junit.Test;
 import java.util.ArrayList;
 import java.util.List;
 
+import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertTrue;
 
 public class I0016ParserTest {
@@ -111,6 +112,54 @@ public class I0016ParserTest {
 		sapMessage.getPayload().getArticleHeader().getArticle().add(article);
 		final List<Product> resultProductList = i0016Parser.parse(sapMessage);
 		assertTrue("ColourCode should not have any whitespace.", "Y0".equals(resultProductList.get(1).getColourCode()));
+	}
+
+	@Test
+	public void oneBarcodeExpected() {
+		final I0016Message sapMessage = createBareMinimumI0016Message();
+		final List<I0016Message.Uom> uomList = new ArrayList<>();
+		final I0016Message.Uom uom = new I0016Message.Uom();
+		final I0016Message.Ean ean = new I0016Message.Ean();
+		ean.setIntlArticleNo("1234566");
+		uom.setEan(ean);
+		uomList.add(uom);
+		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setUomList(uomList);
+
+		final List<Product> resultProductList = i0016Parser.parse(sapMessage);
+		assertEquals("Number of barcodes is not matching", 1, resultProductList.get(0).getBarcodes().size());
+	}
+
+	@Test
+	public void multipleBarcodesExpected() {
+		final I0016Message sapMessage = createBareMinimumI0016Message();
+		final List<I0016Message.Uom> uomList = new ArrayList<>();
+		final I0016Message.Uom uom = new I0016Message.Uom();
+		final I0016Message.Ean ean = new I0016Message.Ean();
+		ean.setIntlArticleNo("1234566");
+		uom.setEan(ean);
+		uomList.add(uom);
+		uomList.add(uom);
+		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setUomList(uomList);
+
+		final List<Product> resultProductList = i0016Parser.parse(sapMessage);
+		assertEquals("Number of barcodes is not matching", 2, resultProductList.get(0).getBarcodes().size());
+	}
+
+	@Test
+	public void multipleBarcodesOneExpected() {
+		final I0016Message sapMessage = createBareMinimumI0016Message();
+		final List<I0016Message.Uom> uomList = new ArrayList<>();
+		final I0016Message.Uom uom = new I0016Message.Uom();
+		final I0016Message.Ean ean = new I0016Message.Ean();
+		ean.setIntlArticleNo("1234566");
+		uom.setEan(ean);
+		uomList.add(uom);
+		// This Uom has no EAN so should not be stored
+		uomList.add(new I0016Message.Uom());
+		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setUomList(uomList);
+
+		final List<Product> resultProductList = i0016Parser.parse(sapMessage);
+		assertEquals("Number of barcodes is not matching", 1, resultProductList.get(0).getBarcodes().size());
 	}
 
 	private I0016Message createBareMinimumI0016Message() {

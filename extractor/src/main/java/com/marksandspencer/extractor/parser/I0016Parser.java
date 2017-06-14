@@ -69,12 +69,8 @@ public class I0016Parser {
 		// If the article AnR field contains any value then set outlets to Y, otherwise it will be N
 		product.setOutletProduct(article.getAllocationReplenishmentMethodOutlets() != null && !article.getAllocationReplenishmentMethodOutlets().isEmpty() ? "Y" : "N");
 
+		product.setBarcodes(findBarcodes(article));
 
-		for (I0016Message.Uom uom : article.getUomList()) {
-			if (uom.getEan() != null) {
-				product.setBarcode(uom.getEan().getIntlArticleNo());
-			}
-		}
 
 		for (I0016Message.HierarchyLevel hierarchyLevel : article.getHierarchyLevel()) {
 			if (hierarchyLevel.getHierarchyLevel().equals(hierarchyLevel8)) {
@@ -82,6 +78,16 @@ public class I0016Parser {
 			}
 		}
 		return product;
+	}
+
+	private List<String> findBarcodes(final I0016Message.Article article) {
+		final List<String> barcodes = new ArrayList<>();
+		for (I0016Message.Uom uom : article.getUomList()) {
+			if (uom.getEan() != null) {
+				barcodes.add(uom.getEan().getIntlArticleNo());
+			}
+		}
+		return barcodes;
 	}
 
 	/**
