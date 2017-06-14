@@ -49,7 +49,7 @@ public class DownstreamIntegrationTest {
 	
 	private static final String DETAILS_PATH = "details/";
 
-	private static final String ITEMIDS_PATH = DETAILS_PATH + "item/";
+	private static final String HIERARCHY_LEVEL_8_PATH = DETAILS_PATH + "item/";
 
 	private static final String BARCODES_PATH = DETAILS_PATH + "barcodes/";
 
@@ -85,7 +85,7 @@ public class DownstreamIntegrationTest {
 
 	public static final String CONTRACT_RAML_RESPONSES_GET_PRODUCTS_200_SCHEMA_XSD = CONTRACT_RAML_RESPONSES_PATH + "get-products-200.schema.xsd";
 
-	public static final String CONTRACT_RAML_RESPONSES_POST_ITEM_IDS_GROUPED_PRODUCTS_SCHEMA_JSON = CONTRACT_RAML_RESPONSES_PATH + "post-item-ids-group-200.schema.json";
+	public static final String CONTRACT_RAML_RESPONSES_POST_ITEM_IDS_GROUPED_PRODUCTS_SCHEMA_JSON = CONTRACT_RAML_RESPONSES_PATH + "post-hierarchy-level-8-values-group-200.schema.json";
 
 	public static final String STROKE = "100";
 
@@ -98,6 +98,15 @@ public class DownstreamIntegrationTest {
 	public static final String MATCHER_COUNT_GROUPS_JSON = ".size()";
 
 	public static final String XML_HEADER = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n";
+
+	private static final String POST_HIERARCHY_LEVEL_8_VALUES_JSON = "{\"hierarchyLevel8\": [\"G10-1000T\", \"G8-T1606\", \"G8-T0762\"]}";
+
+	private static final String POST_HIERARCHY_LEVEL_8_VALUES_XML = XML_HEADER
+			+ "<products>"
+			+ "<hierarchyLevel8>G10-1000T</hierarchyLevel8>"
+			+ "<hierarchyLevel8>G8-T1606</hierarchyLevel8>"
+			+ "<hierarchyLevel8>G8-T0762</hierarchyLevel8>"
+			+ "</products>";
 
 	private static final String COLOR_CODE = "Y0";
 
@@ -188,13 +197,13 @@ public class DownstreamIntegrationTest {
 	}
 
 	@Test
-	public void shouldGetProductsByPostItemIdsForJson() {
+	public void shouldGetProductsByPostHierarchyLevel8ValuesForJson() {
 		given()
 				.config(relaxedValidationConfig)
 				.contentType(ContentType.JSON)
-				.body("{ \"itemId\": [\"G10-1000T\"]}")
+				.body(POST_HIERARCHY_LEVEL_8_VALUES_JSON)
 		.when()
-				.post(path + V1 + ITEMIDS_PATH)
+				.post(path + V1 + HIERARCHY_LEVEL_8_PATH)
 		.then()
 				.statusCode(SC_OK)
 				.body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCTS_LISTINGS_PAGED_200_SCHEMA_JSON))
@@ -202,16 +211,13 @@ public class DownstreamIntegrationTest {
 	}
 
 	@Test
-	public void shouldGetProductsByPostItemIdsForXml() {
+	public void shouldGetProductsByPostHierarchyLevel8ValuesForXml() {
 		given()
 				.config(relaxedValidationConfig)
 				.contentType(ContentType.XML)
-				.body(XML_HEADER
-						+ "<products>\n"
-						+ "    <itemId>G10-1000T</itemId>\n"
-						+ "</products>")
+				.body(POST_HIERARCHY_LEVEL_8_VALUES_XML)
 		.when()
-				.post(path + V1 + ITEMIDS_PATH)
+				.post(path + V1 + HIERARCHY_LEVEL_8_PATH)
 		.then()
 				.statusCode(SC_OK)
 				.body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCTS_LISTINGS_PAGED_200_SCHEMA_JSON))
@@ -219,14 +225,14 @@ public class DownstreamIntegrationTest {
 	}
 
 	@Test
-	public void shouldGetProductsByPostItemIdsWithStrokeForJson() {
+	public void shouldGetProductsByPostHierarchyLevel8ValuesWithStrokeForJson() {
 		given()
 				.config(relaxedValidationConfig)
 				.contentType(ContentType.JSON)
 				.queryParam(PARAMETER_STROKE, STROKE)
-				.body("{ \"itemId\": [\"G10-1000T\"]}")
+				.body(POST_HIERARCHY_LEVEL_8_VALUES_JSON)
 		.when()
-				.post(path + V1 + ITEMIDS_PATH)
+				.post(path + V1 + HIERARCHY_LEVEL_8_PATH)
 		.then()
 				.statusCode(SC_OK)
 				.body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCTS_LISTINGS_PAGED_200_SCHEMA_JSON))
@@ -234,17 +240,14 @@ public class DownstreamIntegrationTest {
 	}
 
 	@Test
-	public void shouldGetProductsByPostItemIdsWithStrokeForXml() {
+	public void shouldGetProductsByPostHierarchyLevel8ValuesWithStrokeForXml() {
 		given()
 				.config(relaxedValidationConfig)
 				.contentType(ContentType.XML)
 				.queryParam(PARAMETER_STROKE, STROKE)
-				.body(XML_HEADER
-						+ "<products>\n"
-						+ "    <itemId>G10-1000T</itemId>\n"
-						+ "</products>")
+				.body(POST_HIERARCHY_LEVEL_8_VALUES_XML)
 		.when()
-				.post(path + V1 + ITEMIDS_PATH)
+				.post(path + V1 + HIERARCHY_LEVEL_8_PATH)
 		.then()
 				.statusCode(SC_OK)
 				.body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCTS_LISTINGS_PAGED_200_SCHEMA_JSON))
@@ -438,7 +441,7 @@ public class DownstreamIntegrationTest {
 				.contentType(ContentType.JSON)
 				.queryParam(PARAMETER_GROUPING, ATTRIBUTE_PARENT_PRODUCT_ID)
 				.queryParam(PARAMETER_STROKE, STROKE)
-				.body("{ \"itemId\": [\"G8-T8141P\", \"G8-T1606\", \"G8-T0762\"]}")
+				.body(POST_HIERARCHY_LEVEL_8_VALUES_JSON)
 		.when()
 				.post(path + V1 + GROUPING_PATH)
 		.then()
@@ -457,7 +460,7 @@ public class DownstreamIntegrationTest {
 				.contentType(ContentType.JSON)
 				.queryParam(PARAMETER_GROUPING, ATTRIBUTE_COLOUR_CODE)
 				.queryParam(PARAMETER_STROKE, STROKE)
-				.body("{ \"itemId\": [\"G8-T8141P\", \"G8-T1606\", \"G8-T0762\"]}")
+				.body(POST_HIERARCHY_LEVEL_8_VALUES_JSON)
 		.when()
 				.post(path + V1 + GROUPING_PATH)
 		.then()

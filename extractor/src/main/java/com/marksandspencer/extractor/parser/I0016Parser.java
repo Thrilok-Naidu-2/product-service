@@ -10,7 +10,7 @@ import java.util.List;
 
 @Component
 public class I0016Parser {
-    private String itemIdHierarchyLevel = "08";
+    private String hierarchyLevel8 = "08";
 
 
     public List<Product> parse(final I0016Message i0016Message) {
@@ -49,8 +49,8 @@ public class I0016Parser {
                     }
 
                     for (I0016Message.HierarchyLevel hierarchyLevel : article.getHierarchyLevel()) {
-                        if (hierarchyLevel.getHierarchyLevel().equals(itemIdHierarchyLevel)) {
-                            product.setItemId(hierarchyLevel.getHierarchyNode());
+                        if (hierarchyLevel.getHierarchyLevel().equals(hierarchyLevel8)) {
+                            product.setHierarchyLevel8(hierarchyLevel.getHierarchyNode());
                         }
                     }
                     productList.add(product);

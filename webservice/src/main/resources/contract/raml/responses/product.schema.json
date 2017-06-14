@@ -41,7 +41,7 @@
     "strokeNumber": {
       "type": "string"
     },
-    "itemId": {
+    "hierarchyLevel8": {
       "type": "string"
     },
     "colourCode": {
@@ -62,7 +62,7 @@
     "status",
     "productType",
     "strokeNumber",
-    "itemId",
+    "hierarchyLevel8",
     "colourCode"
   ]
 }

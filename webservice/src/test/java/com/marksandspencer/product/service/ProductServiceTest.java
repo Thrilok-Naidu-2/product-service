@@ -40,9 +40,9 @@ public class ProductServiceTest {
 
 	private static final String PRODUCT_ID_2 = "5678";
 
-	private static final String ITEM_ID = "G8-T0441V";
+	private static final String HIERARCHY_LEVEL_8_1 = "G8-T0441V";
 
-	private static final String ITEM_ID_2 = "G8-T1440V";
+	private static final String HIERARCHY_LEVEL_8_2 = "G8-T1440V";
 
 	private static final String PRODUCT_TYPE = "General";
 
@@ -74,7 +74,7 @@ public class ProductServiceTest {
 
 	private static final String ATTRIBUTE_PARENT_PRODUCT_ID = "parentProductId";
 
-	private static final String ATTRIBUTE_ITEM_ID = "itemId";
+	private static final String ATTRIBUTE_HIERARCHY_LEVEL_8 = "hierarchyLevel8";
 
 	private static final String ATTRIBUTE_COLOUR_CODE = "colourCode";
 
@@ -104,7 +104,7 @@ public class ProductServiceTest {
 
 	private final List<String> productIds =  Arrays.asList(PRODUCT_ID, PRODUCT_ID_2);
 
-	private final List<String> itemIds = Arrays.asList(ITEM_ID, ITEM_ID_2);
+	private final List<String> hierarchyLevel8Values = Arrays.asList(HIERARCHY_LEVEL_8_1, HIERARCHY_LEVEL_8_2);
 
 	private final List<String> barcodes =  Arrays.asList(BARCODE, BARCODE_2);
 
@@ -289,9 +289,9 @@ public class ProductServiceTest {
 
 	@Test
 	public void shouldGetProductByItemIdList() {
-		when(productRepository.findByAttributeIn(defaultPageRequest, ATTRIBUTE_ITEM_ID, itemIds)).thenReturn(defaultPageProductsList);
+		when(productRepository.findByAttributeIn(defaultPageRequest, ATTRIBUTE_HIERARCHY_LEVEL_8, hierarchyLevel8Values)).thenReturn(defaultPageProductsList);
 
-		final Page<ProductListing> listing = productService.getProductListingByAttribute(defaultPageRequest, ATTRIBUTE_ITEM_ID, itemIds);
+		final Page<ProductListing> listing = productService.getProductListingByAttribute(defaultPageRequest, ATTRIBUTE_HIERARCHY_LEVEL_8, hierarchyLevel8Values);
 
 		assertPagedListingSimilarToPagedList(listing, defaultPageProductsList);
 	}
@@ -299,9 +299,9 @@ public class ProductServiceTest {
 
 	@Test
 	public void shouldGetProductByItemIdListAndStroke() {
-		when(productRepository.findByFilteredAttributeIn(defaultPageRequest, ATTRIBUTE_ITEM_ID, itemIds, ATTRIBUTE_STROKE, STROKE)).thenReturn(defaultPageProductsList);
+		when(productRepository.findByFilteredAttributeIn(defaultPageRequest, ATTRIBUTE_HIERARCHY_LEVEL_8, hierarchyLevel8Values, ATTRIBUTE_STROKE, STROKE)).thenReturn(defaultPageProductsList);
 
-		final Page<ProductListing> listing = productService.getProductListingByAttributeWithOptionalFilter(defaultPageRequest, ATTRIBUTE_ITEM_ID, itemIds, ATTRIBUTE_STROKE, STROKE);
+		final Page<ProductListing> listing = productService.getProductListingByAttributeWithOptionalFilter(defaultPageRequest, ATTRIBUTE_HIERARCHY_LEVEL_8, hierarchyLevel8Values, ATTRIBUTE_STROKE, STROKE);
 
 		assertPagedListingSimilarToPagedList(listing, defaultPageProductsList);
 	}
@@ -345,8 +345,8 @@ public class ProductServiceTest {
 	@Test
 	public void shouldGetProductIdsWithItemIdGroupedByStrokeByPostItemIdsForJson() throws DocumentClientException {
 		withParameter(PARAMETER_GROUPING, ATTRIBUTE_STROKE);
-		withParameter(PARAMETER_SEARCH_ATTRIBUTE, ATTRIBUTE_ITEM_ID);
-		withParameter(PARAMETER_SEARCH_VALUES, itemIds);
+		withParameter(PARAMETER_SEARCH_ATTRIBUTE, ATTRIBUTE_HIERARCHY_LEVEL_8);
+		withParameter(PARAMETER_SEARCH_VALUES, hierarchyLevel8Values);
 		withParameter(PARAMETER_FILTER_ATTRIBUTE, ATTRIBUTE_STROKE);
 		withParameter(PARAMETER_FILTER_VALUE, "");
 
@@ -358,8 +358,8 @@ public class ProductServiceTest {
 	@Test
 	public void shouldGetGroupsGroupedByParentProductIdWithItemIdWithStrokeByPostItemIdsForJson() throws DocumentClientException {
 		withParameter(PARAMETER_GROUPING, ATTRIBUTE_PARENT_PRODUCT_ID);
-		withParameter(PARAMETER_SEARCH_ATTRIBUTE, ATTRIBUTE_ITEM_ID);
-		withParameter(PARAMETER_SEARCH_VALUES, itemIds);
+		withParameter(PARAMETER_SEARCH_ATTRIBUTE, ATTRIBUTE_HIERARCHY_LEVEL_8);
+		withParameter(PARAMETER_SEARCH_VALUES, hierarchyLevel8Values);
 		withParameter(PARAMETER_FILTER_ATTRIBUTE, ATTRIBUTE_STROKE);
 		withParameter(PARAMETER_FILTER_VALUE, STROKE);
 
@@ -372,8 +372,8 @@ public class ProductServiceTest {
 	public void shouldGetNestedGroupsForJson() throws DocumentClientException {
 		withParameter(PARAMETER_GROUPING_TOP, ATTRIBUTE_STROKE);
 		withParameter(PARAMETER_GROUPING_NESTED, ATTRIBUTE_COLOUR_CODE);
-		withParameter(PARAMETER_SEARCH_ATTRIBUTE, ATTRIBUTE_ITEM_ID);
-		withParameter(PARAMETER_SEARCH_VALUES, itemIds);
+		withParameter(PARAMETER_SEARCH_ATTRIBUTE, ATTRIBUTE_HIERARCHY_LEVEL_8);
+		withParameter(PARAMETER_SEARCH_VALUES, hierarchyLevel8Values);
 		withParameter(PARAMETER_FILTER_ATTRIBUTE, ATTRIBUTE_STROKE);
 		withParameter(PARAMETER_FILTER_VALUE, STROKE);
 

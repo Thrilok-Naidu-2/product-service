@@ -12,24 +12,24 @@ import java.util.List;
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @JsonPropertyOrder({
-        "itemId"
+        "hierarchyLevel8"
         })
 @XmlType(propOrder = {
-        "itemId"
+        "hierarchyLevel8"
         })
 @XmlRootElement(name = "products")
-public class ItemIds implements SearchableValues {
-    private final String searchAttribute = "itemId";
+public class HierarchyLevel8Values implements SearchableValues {
+    private final String searchAttribute = "hierarchyLevel8";
 
-    @JsonProperty("itemId")
-    private List<String> itemId;
+    @JsonProperty("hierarchyLevel8")
+    private List<String> hierarchyLevel8;
 
-    public List<String> getItemId() {
-        return itemId;
+    public List<String> getHierarchyLevel8() {
+        return hierarchyLevel8;
     }
 
-    public void setItemId(final List<String> itemId) {
-        this.itemId = itemId;
+    public void setHierarchyLevel8(final List<String> hierarchyLevel8) {
+        this.hierarchyLevel8 = hierarchyLevel8;
     }
 
     public String getSearchAttribute() {
@@ -37,7 +37,7 @@ public class ItemIds implements SearchableValues {
     }
 
     public List<String> getSearchValues() {
-        return getItemId();
+        return getHierarchyLevel8();
     }
 
     @Override
@@ -46,25 +46,25 @@ public class ItemIds implements SearchableValues {
 
         if (o == null || getClass() != o.getClass()) return false;
 
-        final ItemIds that = (ItemIds) o;
+        final HierarchyLevel8Values that = (HierarchyLevel8Values) o;
 
         return new EqualsBuilder()
-                .append(itemId, that.itemId)
+                .append(hierarchyLevel8, that.hierarchyLevel8)
                 .isEquals();
     }
 
     @Override
     public int hashCode() {
         return new HashCodeBuilder(17, 37)
-                .append(itemId)
+                .append(hierarchyLevel8)
                 .toHashCode();
     }
 
     @Override
     public String toString() {
-        return "ItemIds{"
-                + "itemId="
-                + itemId
+        return "HierarchyLevel8Values{"
+                + "hierarchyLevel8="
+                + hierarchyLevel8
                 + '}';
     }
 }
