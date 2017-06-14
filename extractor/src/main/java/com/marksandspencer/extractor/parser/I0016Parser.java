@@ -10,61 +10,72 @@ import java.util.List;
 
 @Component
 public class I0016Parser {
-    private String hierarchyLevel8 = "08";
+	private String hierarchyLevel8 = "08";
 
 
-    public List<Product> parse(final I0016Message i0016Message) {
-        final List<Product> productList = new ArrayList<>();
-        if (i0016Message.getPayload() != null
-                && i0016Message.getPayload().getArticleHeader() != null
-                && i0016Message.getPayload().getArticleHeader().getArticle() != null
-                && i0016Message.getPayload().getArticleHeader().getArticle().size() > 0) {
+	public List<Product> parse(final I0016Message i0016Message) {
+		final List<Product> productList = new ArrayList<>();
+		if (i0016Message.getPayload() != null
+				&& i0016Message.getPayload().getArticleHeader() != null
+				&& i0016Message.getPayload().getArticleHeader().getArticle() != null
+				&& i0016Message.getPayload().getArticleHeader().getArticle().size() > 0) {
 
-            final I0016Message.ArticleHeader articleHeader = i0016Message.getPayload().getArticleHeader();
-            for ( I0016Message.Article article : articleHeader.getArticle()) {
-                if (! article.getArticleCategory().equals("01")) {
-                    final Product product = new Product();
-                    product.setProductType(articleHeader.getArticleType());
-                    product.setProductId(article.getArticleNo());
-                    product.setProductCategory(ProductConstants.productCategoryMap.get(article.getArticleCategory()));
-                    product.setProductDescription(article.getArticleDescription() != null ? article.getArticleDescription().getArticleDesc() : null);
-                    product.setWeight(article.getNetWeight());
-                    product.setParentProductId(articleHeader.getParentArticleNo());
-                    product.setMerchandiseCat(articleHeader.getMerchandiseCat());
-                    product.setProductType(ProductConstants.productTypeMap.get(articleHeader.getArticleType()));
-                    product.setCreatedTimestamp(i0016Message.getHeader() != null ? i0016Message.getHeader().getCreatedAt() : null);
-                    product.setCreatedOn(article.getCreatedOn());
-                    product.setLastChange(article.getLastChange());
-                    product.setStatus(ProductConstants.statusCodeMap.get(article.getCreationStatus()));
-                    product.setStrokeNumber(article.getStrokeNumber());
-                    product.setColourCode(getColourCode(article));
-                    // If the article AnR field contains any value then set outlets to Y, otherwise it will be N
-                    product.setOutletProduct(article.getAllocationReplenishmentMethodOutlets() != null && !article.getAllocationReplenishmentMethodOutlets().isEmpty() ? "Y" : "N");
+			final I0016Message.ArticleHeader articleHeader = i0016Message.getPayload().getArticleHeader();
+			for (I0016Message.Article article : articleHeader.getArticle()) {
+				if (isArticleCategoryToProcess(article.getArticleCategory())) {
+					final Product product = new Product();
+					product.setProductType(articleHeader.getArticleType());
+					product.setProductId(article.getArticleNo());
+					product.setProductCategory(ProductConstants.productCategoryMap.get(article.getArticleCategory()));
+					product.setProductDescription(article.getArticleDescription() != null ? article.getArticleDescription().getArticleDesc() : null);
+					product.setWeight(article.getNetWeight());
+					product.setParentProductId(articleHeader.getParentArticleNo());
+					product.setMerchandiseCat(articleHeader.getMerchandiseCat());
+					product.setProductType(ProductConstants.productTypeMap.get(articleHeader.getArticleType()));
+					product.setCreatedTimestamp(i0016Message.getHeader() != null ? i0016Message.getHeader().getCreatedAt() : null);
+					product.setCreatedOn(article.getCreatedOn());
+					product.setLastChange(article.getLastChange());
+					product.setStatus(ProductConstants.statusCodeMap.get(article.getCreationStatus()));
+					product.setStrokeNumber(article.getStrokeNumber());
+					product.setColourCode(getColourCode(article));
+					// If the article AnR field contains any value then set outlets to Y, otherwise it will be N
+					product.setOutletProduct(article.getAllocationReplenishmentMethodOutlets() != null && !article.getAllocationReplenishmentMethodOutlets().isEmpty() ? "Y" : "N");
 
 
-                    for (I0016Message.Uom uom : article.getUomList()) {
-                        if (uom.getEan() != null) {
-                            product.setBarcode(uom.getEan().getIntlArticleNo());
-                        }
-                    }
+					for (I0016Message.Uom uom : article.getUomList()) {
+						if (uom.getEan() != null) {
+							product.setBarcode(uom.getEan().getIntlArticleNo());
+						}
+					}
 
-                    for (I0016Message.HierarchyLevel hierarchyLevel : article.getHierarchyLevel()) {
-                        if (hierarchyLevel.getHierarchyLevel().equals(hierarchyLevel8)) {
-                            product.setHierarchyLevel8(hierarchyLevel.getHierarchyNode());
-                        }
-                    }
-                    productList.add(product);
-                }
-            }
-        }
-        return productList;
-    }
+					for (I0016Message.HierarchyLevel hierarchyLevel : article.getHierarchyLevel()) {
+						if (hierarchyLevel.getHierarchyLevel().equals(hierarchyLevel8)) {
+							product.setHierarchyLevel8(hierarchyLevel.getHierarchyNode());
+						}
+					}
+					productList.add(product);
+				}
+			}
+		}
+		return productList;
+	}
 
-    private String getColourCode( final I0016Message.Article article) {
-        if ( article.getColourCode() != null) {
-            return article.getColourCode().trim();
-        }
-        return null;
-    }
+	/**
+	 * We want to only process certain category types. This has been defined by use cases.
+	 *
+	 * @param articleCategory
+	 * 		the category Id from the product.
+	 * @return true if the article should be processed
+	 */
+	private boolean isArticleCategoryToProcess(final String articleCategory) {
+		return articleCategory.equals("00") || articleCategory.equals("02") || articleCategory.equals("10");
+	}
+
+	private String getColourCode(final I0016Message.Article article) {
+		if (article.getColourCode() != null) {
+			return article.getColourCode().trim();
+		}
+		return null;
+	}
 
 }
