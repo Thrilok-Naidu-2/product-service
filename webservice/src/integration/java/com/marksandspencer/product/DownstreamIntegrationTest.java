@@ -7,11 +7,13 @@ import com.marksandspencer.product.configuration.SecurityConfig;
 import com.marksandspencer.product.domain.Product;
 import com.marksandspencer.product.factory.ProductFactory;
 import com.marksandspencer.product.repository.ProductRepository;
+import com.netflix.hystrix.Hystrix;
 import io.restassured.RestAssured;
 import io.restassured.config.RestAssuredConfig;
 import io.restassured.config.SSLConfig;
 import io.restassured.http.ContentType;
 import org.junit.After;
+import org.junit.AfterClass;
 import org.junit.Before;
 import org.junit.Test;
 import org.junit.runner.RunWith;
@@ -136,6 +138,10 @@ public class DownstreamIntegrationTest {
 
 	private final RestAssuredConfig relaxedValidationConfig = RestAssured.config().sslConfig(new SSLConfig().relaxedHTTPSValidation());
 
+	@AfterClass
+	public static void tearDownAfterClass() {
+		Hystrix.reset();
+	}
 
 	/**
 	 * Pre-test method to prepare the database for the tests.

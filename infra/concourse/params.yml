@@ -83,7 +83,7 @@ DOCKER_SUPPORT_CERT: |
  X1E7Eho+v3s=
  -----END CERTIFICATE-----
 RELEASE_NAME: product-service
-GIT_BRANCH: master
+GIT_BRANCH: makingTestsWork
 JIRA_URL: https://jira.devops.mnscorp.net/rest/api/2/issue
 JIRA_USER: atf.bdd
 JIRA_PROJ: MFS
