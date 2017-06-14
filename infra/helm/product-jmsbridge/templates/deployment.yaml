@@ -21,9 +21,10 @@ spec:
         chart: {{.Chart.Name}}-{{.Chart.Version}}
     spec:
       containers:
-      - name: product-flume
+      - name: location-flume
         image: {{ template "docker-image" . }}
         imagePullPolicy: IfNotPresent
+        args: ["-n", "a1", "--conf", "conf", "-conf-file", "{{ .Values.flumeconf }}" , "{{ .Values.flumejvm }}" , "-Dflume.root.logger=INFO,console"]
         ports:
         - containerPort: 8080
         resources:
