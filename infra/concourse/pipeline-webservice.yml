@@ -534,6 +534,7 @@ jobs:
               - -c product-service-webservice
               - -v values_dev.yaml
               - -e dev
+              - -n centralservices
         timeout: 5m
         on_failure:
           do:
@@ -716,10 +717,10 @@ jobs:
               title: $BUILD_PIPELINE_NAME - $BUILD_JOB_NAME - FAIL
               text: StackTest Failed post the deploy - $BUILD_PIPELINE_NAME on $BUILD_JOB_NAME job. [Click here]($ATC_EXTERNAL_URL/teams/mainframe-services/pipelines/$BUILD_PIPELINE_NAME/jobs/$BUILD_JOB_NAME/builds/$BUILD_NAME) for details!
 
-  - name: deploy-to-kube-test
+  - name: deploy-to-kube-stage
     plan:
       - get: git-repo
-        passed: [build-and-push-docker-image]
+        passed: [deploy-to-kube-dev]
         trigger: true
       - get: version
       - get: metadata
@@ -748,10 +749,11 @@ jobs:
             args:
               - git-repo-prepared/infra/helm/helm_deploy.sh
               - -i version/number
-              - -r product-service-webservice
+              - -r product-service-webservice-stage
               - -c product-service-webservice
-              - -v values_dev.yaml
-              - -e dev
+              - -v values_stage.yaml
+              - -e staging
+              - -n centralservices-staging
         timeout: 5m
         on_failure:
           try:
@@ -825,7 +827,7 @@ jobs:
   - name: test-api-test
     plan:
       - get: git-repo
-        passed: [deploy-to-kube-test]
+        passed: [deploy-to-kube-stage]
         trigger: true
 #      - get: soapui-dependencies-cache
       - get: metadata
