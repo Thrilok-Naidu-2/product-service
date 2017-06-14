@@ -384,7 +384,7 @@ jobs:
             args:
             - -c
             - |
-              ./gradlew integrationTest -Dspring.profiles.active=prod
+              ./gradlew integrationTest -Dspring.profiles.active=dev
               exitStatus=`echo $?`
               cd ../..
               cp -a git-repo-prepared/webservice/build/. git-repo-prepared-reports/build/
