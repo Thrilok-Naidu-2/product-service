@@ -827,7 +827,7 @@ jobs:
   - name: test-api-test
     plan:
       - get: git-repo
-        passed: [deploy-to-kube-test]
+        passed: [deploy-to-kube-stage]
         trigger: true
 #      - get: soapui-dependencies-cache
       - get: metadata

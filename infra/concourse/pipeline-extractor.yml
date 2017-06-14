@@ -588,7 +588,8 @@ jobs:
                   ID_PATH: JIRA_ID.txt
 
 
-- name: deploy-to-kube-stage
+
+  - name: deploy-to-kube-stage
     plan:
       - get: git-repo
         passed: [deploy-to-kube-dev]
