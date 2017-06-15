@@ -91,8 +91,11 @@ traits: !include common/common-traits.yaml
           example: 7
       body:
         application/json:
-          schema: !include requests/request-post-hierarchy-level-8-values-group.schema.json
-          example: !include requests/request-post-hierarchy-level-8-values-group.example.json
+          schema: !include requests/request-post-hierarchy-level-8-values.schema.json
+          example: !include requests/request-post-hierarchy-level-8-values.example.json
+        application/xml:
+          schema: !include requests/request-post-hierarchy-level-8-values.schema.xsd
+          example: !include requests/request-post-hierarchy-level-8-values.example.xml
       responses:
         200:
           body:
@@ -144,8 +147,11 @@ traits: !include common/common-traits.yaml
           example: 7
       body:
         application/json:
-          schema: !include requests/request-post-stroke-numbers-group.schema.json
-          example: !include requests/request-post-stroke-numbers-group.example.json
+          schema: !include requests/request-post-stroke-numbers.schema.json
+          example: !include requests/request-post-stroke-numbers.example.json
+        application/xml:
+          schema: !include requests/request-post-stroke-numbers.schema.xsd
+          example: !include requests/request-post-stroke-numbers.example.xml
       responses:
         200:
           body:
@@ -312,11 +318,11 @@ traits: !include common/common-traits.yaml
           type: string
       body:
         application/json:
-          schema: !include requests/request-details-products-hierarchy-level-8-values.schema.json
-          example: !include requests/request-details-products-hierarchy-level-8-values.example.json
+          schema: !include requests/request-post-hierarchy-level-8-values.schema.json
+          example: !include requests/request-post-hierarchy-level-8-values.example.json
         application/xml:
-          schema: !include requests/request-details-products-hierarchy-level-8-values.schema.xsd
-          example: !include requests/request-details-products-hierarchy-level-8-values.example.xml
+          schema: !include requests/request-post-hierarchy-level-8-values.schema.xsd
+          example: !include requests/request-post-hierarchy-level-8-values.example.xml
       responses:
         200:
           body:

@@ -54,11 +54,11 @@ public class ProductController {
 
 	private final String schemaProductIdsRequestPath = ramlRequestPath + "/request-details-products-productIds.schema.json";
 
-	private final String schemaHierarchyLevel8ValuesRequestPath = ramlRequestPath + "/request-details-products-hierarchy-level-8-values.schema.json";
+	private final String schemaHierarchyLevel8ValuesRequestPath = ramlRequestPath + "/request-post-hierarchy-level-8-values.schema.json";
 
 	private final String schemaBarcodesRequestPath = ramlRequestPath + "/request-details-products-barcodes.schema.json";
 
-	private final String schemaStrokeNumbersRequestPath = ramlRequestPath + "/request-details-products-strokeNumbers.schema.json";
+	private final String schemaStrokeNumbersRequestPath = ramlRequestPath + "/request-post-stroke-numbers.schema.json";
 
 	ProductController(final ProductService productService) {
 		this.productService = productService;
