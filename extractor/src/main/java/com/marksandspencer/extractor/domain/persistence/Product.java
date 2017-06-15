@@ -1,8 +1,10 @@
 package com.marksandspencer.extractor.domain.persistence;
 
+import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
+import com.fasterxml.jackson.annotation.JsonValue;
 import com.thoughtworks.xstream.annotations.XStreamAlias;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
@@ -14,17 +16,19 @@ import javax.xml.bind.annotation.XmlRootElement;
 import javax.xml.bind.annotation.XmlType;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @JsonPropertyOrder(
         {
         "productId",
-        "productDescription",
         "productCategory",
         "weight",
         "parentProductId",
         "merchandiseCat",
-        "barcode",
+        "barcodes",
         "status",
         "productType",
         "createdTimestamp",
@@ -33,17 +37,18 @@ import java.time.LocalDateTime;
         "strokeNumber",
         "hierarchyLevel8",
         "colourCode",
-        "outletProduct"
+        "outletProduct",
+        "productCustomTax",
+        "productDescriptions"
         })
 @XmlType(propOrder =
         {
         "productId",
-        "productDescription",
         "productCategory",
         "weight",
         "parentProductId",
         "merchandiseCat",
-        "barcode",
+        "barcodes",
         "status",
         "productType",
         "createdTimestamp",
@@ -52,10 +57,13 @@ import java.time.LocalDateTime;
         "strokeNumber",
         "hierarchyLevel8",
         "colourCode",
-        "outletProduct"
+        "outletProduct",
+        "productCustomTax",
+        "productDescriptions"
         })
 @XmlRootElement(name = "Article")
 // This is the annotation for MongoDB
+// XStream annotations are for convenience of mapping understanding
 @Document(collection = "Product")
 public class Product {
 
@@ -104,12 +112,8 @@ public class Product {
 	private String weight;
 
     @JsonProperty
-    @XStreamAlias("ArticleDescription")
-    private String productDescription;
-
-    @JsonProperty
     @XStreamAlias("Barcode")
-    private String barcode;
+    private List<String> barcodes;
 
     @JsonProperty
     @XStreamAlias("Status")
@@ -133,6 +137,18 @@ public class Product {
     @JsonProperty
     @XStreamAlias("ARMethodOutlets")
     private String outletProduct;
+
+    @JsonProperty
+    private ProductCustomTax productCustomTax;
+
+    @JsonProperty
+    private List<Product.Description> productDescriptions;
+
+    @XStreamAlias("AlcoholPercentage")
+    private String alcoholPercentage;
+
+    @JsonProperty
+    private ProductRestrictions productRestrictions;
 
     public String getProductId() {
         return productId;
@@ -206,20 +222,12 @@ public class Product {
         this.weight = weight;
     }
 
-    public String getProductDescription() {
-        return productDescription;
+    public List<String> getBarcodes() {
+        return barcodes;
     }
 
-    public void setProductDescription(final String productDescription) {
-        this.productDescription = productDescription;
-    }
-
-    public String getBarcode() {
-        return barcode;
-    }
-
-    public void setBarcode(final String barcode) {
-        this.barcode = barcode;
+    public void setBarcodes(final List<String> barcode) {
+        this.barcodes = barcode;
     }
 
     public String getStatus() {
@@ -262,6 +270,38 @@ public class Product {
         this.outletProduct = outletProduct;
     }
 
+    public ProductCustomTax getProductCustomTax() {
+        return productCustomTax;
+    }
+
+    public void setProductCustomTax(final ProductCustomTax productCustomTax) {
+        this.productCustomTax = productCustomTax;
+    }
+
+    public List<Description> getProductDescriptions() {
+        return productDescriptions;
+    }
+
+    public void setProductDescriptions(final List<Description> productDescriptions) {
+        this.productDescriptions = productDescriptions;
+    }
+
+    public String getAlcoholPercentage() {
+        return alcoholPercentage;
+    }
+
+    public void setAlcoholPercentage(final String alcoholPercentage) {
+        this.alcoholPercentage = alcoholPercentage;
+    }
+
+    public ProductRestrictions getProductRestrictions() {
+        return productRestrictions;
+    }
+
+    public void setProductRestrictions(final ProductRestrictions productRestrictions) {
+        this.productRestrictions = productRestrictions;
+    }
+
     @Override
     public boolean equals(final Object o) {
         if (this == o) {
@@ -284,13 +324,16 @@ public class Product {
                 .append(createdOn, product.createdOn)
                 .append(lastChange, product.lastChange)
                 .append(weight, product.weight)
-                .append(productDescription, product.productDescription)
-                .append(barcode, product.barcode)
+                .append(barcodes, product.barcodes)
                 .append(status, product.status)
                 .append(strokeNumber, product.strokeNumber)
                 .append(hierarchyLevel8, product.hierarchyLevel8)
                 .append(colourCode, product.colourCode)
                 .append(outletProduct, product.outletProduct)
+                .append(productCustomTax, product.productCustomTax)
+                .append(productDescriptions, product.productDescriptions)
+                .append(alcoholPercentage, product.alcoholPercentage)
+                .append(productRestrictions, product.productRestrictions)
                 .isEquals();
     }
 
@@ -306,13 +349,16 @@ public class Product {
                 .append(createdOn)
                 .append(lastChange)
                 .append(weight)
-                .append(productDescription)
-                .append(barcode)
+                .append(barcodes)
                 .append(status)
                 .append(strokeNumber)
                 .append(hierarchyLevel8)
                 .append(colourCode)
                 .append(outletProduct)
+                .append(productCustomTax)
+                .append(productDescriptions)
+                .append(alcoholPercentage)
+                .append(productRestrictions)
                 .toHashCode();
     }
 
@@ -328,13 +374,120 @@ public class Product {
                 + ", createdOn=" + createdOn
                 + ", lastChange=" + lastChange
                 + ", weight='" + weight + '\''
-                + ", productDescription='" + productDescription + '\''
-                + ", barcode='" + barcode + '\''
+                + ", barcodes='" + barcodes.toString() + '\''
                 + ", status='" + status + '\''
                 + ", strokeNumber='" + strokeNumber + '\''
                 + ", hierarchyLevel8='" + hierarchyLevel8 + '\''
                 + ", colourCode='" + colourCode + '\''
                 + ", outletProduct='" + outletProduct + '\''
+                + ", productCustomTax='" + productCustomTax.toString() + '\''
+                + ", productDescriptions='" + productDescriptions.toString() + '\''
+                + ", alcoholPercentage='" + alcoholPercentage + '\''
+                + ", productRestrictions='" + productRestrictions + '\''
                 + '}';
+    }
+
+    public static class Description {
+
+        private TextDescType textDescType;
+
+        private String textDesc;
+
+        public TextDescType getTextDescType() {
+            return textDescType;
+        }
+
+        public void setTextDescType(final TextDescType textDescType) {
+            this.textDescType = textDescType;
+        }
+
+        public String getTextDesc() {
+            return textDesc;
+        }
+
+        public void setTextDesc(final String textDesc) {
+            this.textDesc = textDesc;
+        }
+
+        @Override
+        public boolean equals(final Object o) {
+            if (this == o) {
+                return true;
+            }
+
+            if (o == null || getClass() != o.getClass()) {
+                return false;
+            }
+
+            final Description description = (Description) o;
+
+            return new EqualsBuilder()
+                    .append(textDescType, description.textDescType)
+                    .append(textDesc, description.textDesc)
+                    .isEquals();
+        }
+
+        @Override
+        public int hashCode() {
+            return new HashCodeBuilder(17, 37)
+                    .append(textDescType)
+                    .append(textDesc)
+                    .toHashCode();
+        }
+
+        @Override
+        public String toString() {
+            return "Description{"
+                    + "textDescType='" + textDescType + '\''
+                    + ", textDesc='" + textDesc + '\''
+                    + '}';
+        }
+    }
+
+    public enum TextDescType {
+        TILL("TILL_DESCRIPTION"),
+        LONG("LONG_DESCRIPTION");
+
+
+        private String value;
+
+        private static final Map<String, TextDescType> CONSTANTS = new HashMap<String, TextDescType>();
+
+        static {
+            for (TextDescType c : values()) {
+                CONSTANTS.put(c.value, c);
+            }
+        }
+
+        TextDescType(final String value) {
+            this.value = value.toUpperCase();
+        }
+
+        /**
+         * Map the string values of PriceHierarchy to the enum.
+         *
+         * @param value
+         * 		string name of the state
+         * @return State enum matching the price hierarchy
+         */
+        @JsonCreator
+        public static TextDescType fromValue(final String value) {
+            final TextDescType constant = CONSTANTS.get(value.toUpperCase());
+            if (constant == null) {
+                throw new IllegalArgumentException(value);
+            } else {
+                return constant;
+            }
+        }
+
+        @Override
+        public String toString() {
+            return this.value.toUpperCase();
+        }
+
+        @JsonValue
+        public String value() {
+            return this.value.toUpperCase();
+        }
     }
 }
