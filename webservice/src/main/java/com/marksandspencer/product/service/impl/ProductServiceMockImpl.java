@@ -82,4 +82,9 @@ public class ProductServiceMockImpl implements ProductService {
 		return ProductFactory.getProductsList();
 	}
 
+	@Override
+	public List<Product> getProductsByProductIdsFilterStrokeColourCode(final List<String> productIds, final String stroke, final String colourCode) {
+		return ProductFactory.getProductsList();
+	}
+
 }

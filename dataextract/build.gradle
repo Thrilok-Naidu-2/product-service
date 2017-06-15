@@ -14,7 +14,7 @@ apply plugin: "application"
 apply plugin: "com.bmuschko.docker-java-application"
 
 group = "services"
-mainClassName = "com.marksandspencer.extractor.ExtractorApplication"
+mainClassName = "com.marksandspencer.dataextract.Application"
 project.version = project.hasProperty("projVersion") ? project["projVersion"] : "1.0.0"
 def registry = "registry.pulp.devops.mnscorp.net"
 

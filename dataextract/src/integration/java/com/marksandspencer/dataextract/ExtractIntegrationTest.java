@@ -31,7 +31,7 @@ import static org.springframework.boot.test.context.SpringBootTest.WebEnvironmen
 @RunWith(SpringRunner.class)
 @SpringBootTest(webEnvironment = RANDOM_PORT)
 @TestPropertySource(properties = {"security.basic.enabled = false"})
-@ActiveProfiles("test")
+@ActiveProfiles("dev")
 public class ExtractIntegrationTest {
 
     @LocalServerPort
@@ -101,6 +101,7 @@ public class ExtractIntegrationTest {
         final String sasUri = given().when().get(path).then().extract().response().asString();
         final String decodedSasUri = URLDecoder.decode(sasUri, "UTF-8");
         final String blobContent = given().when().get(decodedSasUri).then().extract().asString();
+        System.out.println(blobContent);
         Assert.assertTrue(blobContent.contains(product.getProductId()));
     }
 

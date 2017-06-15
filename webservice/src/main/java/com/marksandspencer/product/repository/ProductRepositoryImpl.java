@@ -2,8 +2,14 @@ package com.marksandspencer.product.repository;
 
 import com.marksandspencer.product.domain.Group;
 import com.marksandspencer.product.domain.Product;
+import com.marksandspencer.product.repository.cube.CubeResponseHandler;
+import com.marksandspencer.product.repository.cube.CubeUtils;
+import com.microsoft.azure.documentdb.DocumentClient;
+import com.microsoft.azure.documentdb.DocumentClientException;
 import com.mongodb.BasicDBObject;
+import org.json.JSONObject;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.data.mongodb.core.MongoTemplate;
 import org.springframework.data.mongodb.core.aggregation.Aggregation;
 import org.springframework.data.mongodb.core.aggregation.AggregationOperation;
@@ -13,6 +19,7 @@ import org.springframework.data.mongodb.core.query.Criteria;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 
 import static org.springframework.data.mongodb.core.aggregation.Aggregation.group;
 import static org.springframework.data.mongodb.core.aggregation.Aggregation.match;
@@ -22,6 +29,9 @@ import static org.springframework.data.mongodb.core.query.Criteria.where;
  * Custom complex repository methods for grouping and nested grouping of products.
  */
 public class ProductRepositoryImpl implements ProductRepositoryGrouping {
+    @Value("${spring.data.mongodb.documentDb}")
+    private Boolean isDocumentDb;
+
     private final MongoTemplate mongoTemplate;
 
     private static final String DOLLAR = "$";
@@ -45,8 +55,57 @@ public class ProductRepositoryImpl implements ProductRepositoryGrouping {
     private static final String PRODUCT_IDS_LABEL = "productIds";
 
     @Autowired
+    private DocumentClient documentClient;
+
+    private static final String STORED_PROCEDURE_GROUPING_ID = "cube";
+
+    private static final String FIELD_ID = "_id";
+
+    @Autowired
     public ProductRepositoryImpl(final MongoTemplate mongoTemplate) {
         this.mongoTemplate = mongoTemplate;
+    }
+
+    @Override
+    public List<Group> findGroupsByGroupingWithAttributeWithOptionalFilterInDatabase(final String grouping, final String searchAttribute, final List<String> searchValues, final String filter, final String filterValue) throws DocumentClientException {
+        return isDocumentDb ? findGroupsByGroupingWithAttributeWithOptionalFilterInDocumentDb(grouping, null, searchAttribute, searchValues, filter, filterValue) : findGroupsByGroupingWithAttributeWithOptionalFilter(grouping, searchAttribute, searchValues, filter, filterValue);
+    }
+
+    @Override
+    public List<Group> findNestedGroupsByGroupingsWithAttributeWithOptionalFilterInDatabase(final String topGrouping, final String nestedGrouping, final String searchAttribute, final List<String> searchValues, final String filter, final String filterValue) throws DocumentClientException {
+        return isDocumentDb ? findGroupsByGroupingWithAttributeWithOptionalFilterInDocumentDb(topGrouping, nestedGrouping, searchAttribute, searchValues, filter, filterValue)
+                : findNestedGroupsByGroupingsWithAttributeWithOptionalFilter(topGrouping, nestedGrouping, searchAttribute, searchValues, filter, filterValue);
+    }
+
+    /**
+     * For environments where DocumentDB is used, some (fairly standard) MongoDB functionality can't be used,
+     * so we have to go with a different implementation - for now. When that functionality is enabled for
+     * DocumentDB this can be scrapped.
+     * Group product IDs by up to 2 groupings, with mandatory filter of the given multiple attribute values and an
+     * optional filter of a given single attribute value.
+     */
+    public List<Group> findGroupsByGroupingWithAttributeWithOptionalFilterInDocumentDb(final String topGrouping, final String nestedGrouping, final String searchAttribute, final List<String> searchValues, final String filterAttribute, final String filterValue) throws DocumentClientException {
+        // attributes to group by
+        final List<Map<String, Object>> dimensions = CubeUtils.getDimensions(topGrouping, nestedGrouping);
+        // attributes to return
+        final List<Map<String, Object>> metrics = CubeUtils.getMetrics(FIELD_ID);
+        // filter on those attributes
+        final String filterQuery = CubeUtils.getFilterQuery(searchAttribute, searchValues, filterAttribute, filterValue);
+
+        final JSONObject response = CubeUtils.executeStoredProcedure(documentClient, STORED_PROCEDURE_GROUPING_ID, dimensions, metrics, filterQuery);
+        return CubeResponseHandler.transformResponseWithNestedGroups(response, topGrouping, nestedGrouping);
+    }
+
+    /**
+     * Query for product IDs for products with a value matching one of the provided for the
+     * search attribute with the provided name, grouped by the provided attribute.
+     * @param grouping The group to group products by.
+     * @param searchAttribute The attribute name to search values for.
+     * @param searchValues The list of values to match a product with the given attribute against.
+     */
+    public List<Group> findGroupsByGroupingWithAttributeWithOptionalFilter(final String grouping, final String searchAttribute, final List<String> searchValues, final String filter, final String filterValue) {
+        final List<AggregationOperation> aggregationOperations = getMatchOperations(searchAttribute, searchValues, filter, filterValue);
+        return findProductIdsInGroup(grouping, aggregationOperations);
     }
 
     /**
@@ -59,25 +118,12 @@ public class ProductRepositoryImpl implements ProductRepositoryGrouping {
         return getGroupedAggregationResults(aggregationOperations, grouping, null);
     }
 
-    /**
-     * Query for product IDs for products with a value matching one of the provided for the
-     * search attribute with the provided name, grouped by the provided attribute.
-     * @param grouping The group to group products by.
-     * @param searchAttribute The attribute name to search values for.
-     * @param searchValues The list of values to match a product with the given attribute against.
-     */
-    @Override
-    public List<Group> findGroupsByGroupingWithAttributeWithOptionalFilter(final String grouping, final String searchAttribute, final List<String> searchValues, final String filter, final String filterValue) {
-        final List<AggregationOperation> aggregationOperations = getMatchOperations(searchAttribute, searchValues, filter, filterValue);
-        return findProductIdsInGroup(grouping, aggregationOperations);
-    }
-
-    /**
-     * Query for product IDs for products grouped by the provided attributes.
-     * @param topGrouping The top-level group to group products by.
-     * @param nestedGrouping The nested-level group to group products by.
-     * @param aggregationOperations Any preceding operations to be done before grouping.
-     */
+        /**
+         * Query for product IDs for products grouped by the provided attributes.
+         * @param topGrouping The top-level group to group products by.
+         * @param nestedGrouping The nested-level group to group products by.
+         * @param aggregationOperations Any preceding operations to be done before grouping.
+         */
     public List<Group> findProductIdsInNestedGroups(final String topGrouping, final String nestedGrouping, final List<AggregationOperation> aggregationOperations) {
         final List<GroupOperation> groupingOperations = getNestedGroupingOperations(topGrouping, nestedGrouping);
         aggregationOperations.addAll(groupingOperations);
@@ -93,7 +139,6 @@ public class ProductRepositoryImpl implements ProductRepositoryGrouping {
      * @param searchAttribute The attribute name to search values for.
      * @param searchValues The list of values to match a product with the given attribute against.
      */
-    @Override
     public List<Group> findNestedGroupsByGroupingsWithAttributeWithOptionalFilter(final String topGrouping, final String nestedGrouping, final String searchAttribute, final List<String> searchValues, final String filter, final String filterValue) {
         final List<AggregationOperation> aggregationOperations = getMatchOperations(searchAttribute, searchValues, filter, filterValue);
         return findProductIdsInNestedGroups(topGrouping, nestedGrouping, aggregationOperations);

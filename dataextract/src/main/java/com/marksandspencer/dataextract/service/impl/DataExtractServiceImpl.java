@@ -5,7 +5,7 @@ import com.marksandspencer.dataextract.configuration.Constant;
 import com.marksandspencer.dataextract.domain.DataExtractStatus;
 import com.marksandspencer.dataextract.domain.Product;
 import com.marksandspencer.dataextract.exception.NoExtractCreatedException;
-import com.marksandspencer.dataextract.helper.CsvExtractUtility;
+import com.marksandspencer.dataextract.helper.ExtractUtility;
 import com.marksandspencer.dataextract.repository.DataExtractStatusRepository;
 import com.marksandspencer.dataextract.repository.ProductRepository;
 import com.marksandspencer.dataextract.service.DataExtractService;
@@ -20,9 +20,6 @@ import java.time.temporal.ChronoUnit;
 import java.util.List;
 import java.util.concurrent.Future;
 
-/**
- * Created by b8569616_Sachin_Shetty on 04/05/2017.
- */
 @Service
 public class DataExtractServiceImpl implements DataExtractService {
 
@@ -53,9 +50,9 @@ public class DataExtractServiceImpl implements DataExtractService {
         try {
             setExtractionStatus(Constant.STARTED);
             final List<Product> productList = getProductListing();
-            final String csvExtractName = CsvExtractUtility.createCsv(productList);
+            final String jsonExtract = ExtractUtility.createJsonFile(productList);
             setExtractionStatus(Constant.COMPLETED);
-            cloudBlobService.uploadDataExtract(csvExtractName);
+            cloudBlobService.uploadDataExtract(jsonExtract);
 
         } catch (IOException e) {
             throw new NoExtractCreatedException(e.getMessage());

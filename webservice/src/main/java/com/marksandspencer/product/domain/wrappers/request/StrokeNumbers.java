@@ -16,7 +16,7 @@ import java.util.List;
         })
 @XmlType(propOrder = {
         "strokeNumber"
-})
+        })
 @XmlRootElement(name = "products")
 public class StrokeNumbers implements SearchableValues {
     private final String searchAttribute = "strokeNumber";

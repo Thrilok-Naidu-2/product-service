@@ -3,7 +3,7 @@ package com.marksandspencer.product;
 import com.marksandspencer.product.configuration.ProductConfig;
 import com.marksandspencer.product.configuration.SecurityConfig;
 import com.marksandspencer.product.domain.Product;
-import com.marksandspencer.product.domain.wrappers.request.ItemIds;
+import com.marksandspencer.product.domain.wrappers.request.HierarchyLevel8Values;
 import com.marksandspencer.product.factory.ProductFactory;
 import com.marksandspencer.product.repository.ProductRepository;
 import com.netflix.hystrix.Hystrix;
@@ -14,13 +14,12 @@ import org.junit.After;
 import org.junit.AfterClass;
 import org.junit.Assert;
 import org.junit.Before;
-import org.junit.Ignore;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.context.embedded.LocalServerPort;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.test.context.ActiveProfiles;
+import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.context.junit4.SpringRunner;
 
 import java.util.Arrays;
@@ -42,8 +41,7 @@ import static org.springframework.boot.test.context.SpringBootTest.WebEnvironmen
 
 @RunWith(SpringRunner.class)
 @SpringBootTest(webEnvironment = RANDOM_PORT)
-@ActiveProfiles(profiles = "prod")
-@Ignore
+@DirtiesContext
 public class ProductGroupingAcceptanceTest {
 
     //The 'mfsTest' prefix is needed only to avoid data clash until acceptance tests are run against in memory database.
@@ -75,17 +73,17 @@ public class ProductGroupingAcceptanceTest {
 
     private static final String PARENT_PRODUCT_ID_2 = "mfsTest450000021200085002";
 
-    private static final String ITEM_ID_1 = "mfsTestG8-T0441V";
+    private static final String HIERARCHY_LEVEL_8_1 = "mfsTestG8-T0441V";
 
-    private static final String ITEM_ID_2 = "mfsTestG8-T0442V";
+    private static final String HIERARCHY_LEVEL_8_2 = "mfsTestG8-T0442V";
 
-    private static final String ITEM_ID_3 = "mfsTestG8-T0443V";
+    private static final String HIERARCHY_LEVEL_8_3 = "mfsTestG8-T0443V";
 
-    private static final String ITEM_ID_4 = "mfsTestG8-T0444V";
+    private static final String HIERARCHY_LEVEL_8_4 = "mfsTestG8-T0444V";
 
-    private static final String ITEM_ID_5 = "mfsTestG8-T0445V";
+    private static final String HIERARCHY_LEVEL_8_5 = "mfsTestG8-T0445V";
 
-    private static final String ITEM_ID_ZERO_RESULTS = "mfsTestG8-T1440V";
+    private static final String HIERARCHY_LEVEL_8_ZERO_RESULTS = "mfsTestG8-T1440V";
 
     private static final String GROUP_PATH = "/api/products/v1/listing/items";
 
@@ -101,7 +99,7 @@ public class ProductGroupingAcceptanceTest {
 
     private static final String LABEL_IDS = "productIds";
 
-    private static final String SUCCESS_RESPONSE_JSON_SCHEMA = "contract/raml/responses/post-item-ids-group-200.schema.json";
+    private static final String SUCCESS_RESPONSE_JSON_SCHEMA = "contract/raml/responses/group-200.schema.json";
 
     @Autowired
     private ProductRepository productRepository;
@@ -125,7 +123,7 @@ public class ProductGroupingAcceptanceTest {
 
     private Map<String, Object> parameters = new HashMap<>();
 
-    private ItemIds body = new ItemIds();
+    private HierarchyLevel8Values body = new HierarchyLevel8Values();
 
     private static final int GROUPING_TOP_LEVEL = 1;
 
@@ -158,7 +156,7 @@ public class ProductGroupingAcceptanceTest {
     @Test
     public void shouldReturnGroupByStrokeNumber() {
         withParameter(PARAMETER_GROUPING, ATTRIBUTE_STROKE_NUMBER);
-        withItemIdBody(Arrays.asList(ITEM_ID_1));
+        withHierarchyLevel8Body(Arrays.asList(HIERARCHY_LEVEL_8_1));
 
         expectGrouping(GROUPING_TOP_LEVEL, ATTRIBUTE_STROKE_NUMBER);
         expectGroup(STROKE_NUMBER_1, Arrays.asList(ID_1));
@@ -169,7 +167,7 @@ public class ProductGroupingAcceptanceTest {
     @Test
     public void shouldReturnGroupByParentProductId() {
         withParameter(PARAMETER_GROUPING, ATTRIBUTE_PARENT_PRODUCT_ID);
-        withItemIdBody(Arrays.asList(ITEM_ID_1));
+        withHierarchyLevel8Body(Arrays.asList(HIERARCHY_LEVEL_8_1));
 
         expectGrouping(GROUPING_TOP_LEVEL, ATTRIBUTE_PARENT_PRODUCT_ID);
         expectGroup(PARENT_PRODUCT_ID_1, Arrays.asList(ID_1));
@@ -180,7 +178,7 @@ public class ProductGroupingAcceptanceTest {
     @Test
     public void shouldReturnMultipleGroupsWithSingleProducts() {
         withParameter(PARAMETER_GROUPING, ATTRIBUTE_PARENT_PRODUCT_ID);
-        withItemIdBody(Arrays.asList(ITEM_ID_1, ITEM_ID_3));
+        withHierarchyLevel8Body(Arrays.asList(HIERARCHY_LEVEL_8_1, HIERARCHY_LEVEL_8_3));
 
         expectGrouping(GROUPING_TOP_LEVEL, ATTRIBUTE_PARENT_PRODUCT_ID);
         expectGroup(PARENT_PRODUCT_ID_1, Arrays.asList(ID_1));
@@ -192,7 +190,7 @@ public class ProductGroupingAcceptanceTest {
     @Test
     public void shouldReturnMultipleGroupsWithVaryingProducts() {
         withParameter(PARAMETER_GROUPING, ATTRIBUTE_STROKE_NUMBER);
-        withItemIdBody(Arrays.asList(ITEM_ID_1, ITEM_ID_2));
+        withHierarchyLevel8Body(Arrays.asList(HIERARCHY_LEVEL_8_1, HIERARCHY_LEVEL_8_2));
 
         expectGrouping(GROUPING_TOP_LEVEL, ATTRIBUTE_STROKE_NUMBER);
         expectGroup(STROKE_NUMBER_1, Arrays.asList(ID_1, ID_3));
@@ -204,7 +202,7 @@ public class ProductGroupingAcceptanceTest {
     @Test
     public void shouldReturnMultipleGroupsWithMultipleProducts() {
         withParameter(PARAMETER_GROUPING, ATTRIBUTE_STROKE_NUMBER);
-        withItemIdBody(Arrays.asList(ITEM_ID_1, ITEM_ID_2, ITEM_ID_4));
+        withHierarchyLevel8Body(Arrays.asList(HIERARCHY_LEVEL_8_1, HIERARCHY_LEVEL_8_2, HIERARCHY_LEVEL_8_4));
 
         expectGrouping(GROUPING_TOP_LEVEL, ATTRIBUTE_STROKE_NUMBER);
         expectGroup(STROKE_NUMBER_1, Arrays.asList(ID_1, ID_3));
@@ -217,7 +215,7 @@ public class ProductGroupingAcceptanceTest {
     public void shouldReturnGroupByParentProductIdFilteredByStrokeNumber() {
         withParameter(PARAMETER_GROUPING, ATTRIBUTE_PARENT_PRODUCT_ID);
         withParameter(PARAMETER_STROKE, STROKE_NUMBER_2);
-        withItemIdBody(Arrays.asList(ITEM_ID_1, ITEM_ID_4));
+        withHierarchyLevel8Body(Arrays.asList(HIERARCHY_LEVEL_8_1, HIERARCHY_LEVEL_8_4));
 
         expectGrouping(GROUPING_TOP_LEVEL, ATTRIBUTE_PARENT_PRODUCT_ID);
         expectGroup(PARENT_PRODUCT_ID_2, Arrays.asList(ID_5));
@@ -228,7 +226,7 @@ public class ProductGroupingAcceptanceTest {
     @Test
     public void shouldReturnNestedGroup() {
         withParameter(PARAMETER_GROUPING, ATTRIBUTE_COLOUR_CODE);
-        withItemIdBody(Arrays.asList(ITEM_ID_1));
+        withHierarchyLevel8Body(Arrays.asList(HIERARCHY_LEVEL_8_1));
 
         expectGrouping(GROUPING_TOP_LEVEL, ATTRIBUTE_STROKE_NUMBER);
         expectGrouping(GROUPING_NESTED_LEVEL, ATTRIBUTE_COLOUR_CODE);
@@ -240,7 +238,7 @@ public class ProductGroupingAcceptanceTest {
     @Test
     public void shouldReturnNestedGroupsUnderOneGroup() {
         withParameter(PARAMETER_GROUPING, ATTRIBUTE_COLOUR_CODE);
-        withItemIdBody(Arrays.asList(ITEM_ID_1, ITEM_ID_5));
+        withHierarchyLevel8Body(Arrays.asList(HIERARCHY_LEVEL_8_1, HIERARCHY_LEVEL_8_5));
 
         expectGrouping(GROUPING_TOP_LEVEL, ATTRIBUTE_STROKE_NUMBER);
         expectGrouping(GROUPING_NESTED_LEVEL, ATTRIBUTE_COLOUR_CODE);
@@ -254,7 +252,7 @@ public class ProductGroupingAcceptanceTest {
     @Test
     public void shouldReturnNestedGroupsUnderMultipleGroups() {
         withParameter(PARAMETER_GROUPING, ATTRIBUTE_COLOUR_CODE);
-        withItemIdBody(Arrays.asList(ITEM_ID_1, ITEM_ID_2, ITEM_ID_3, ITEM_ID_4, ITEM_ID_5));
+        withHierarchyLevel8Body(Arrays.asList(HIERARCHY_LEVEL_8_1, HIERARCHY_LEVEL_8_2, HIERARCHY_LEVEL_8_3, HIERARCHY_LEVEL_8_4, HIERARCHY_LEVEL_8_5));
 
         expectGrouping(GROUPING_TOP_LEVEL, ATTRIBUTE_STROKE_NUMBER);
         expectGrouping(GROUPING_NESTED_LEVEL, ATTRIBUTE_COLOUR_CODE);
@@ -270,7 +268,7 @@ public class ProductGroupingAcceptanceTest {
     @Test
     public void shouldReturnNoGroups() {
         withParameter(PARAMETER_GROUPING, ATTRIBUTE_STROKE_NUMBER);
-        withItemIdBody(Arrays.asList(ITEM_ID_ZERO_RESULTS));
+        withHierarchyLevel8Body(Arrays.asList(HIERARCHY_LEVEL_8_ZERO_RESULTS));
 
         expectGrouping(GROUPING_TOP_LEVEL, ATTRIBUTE_STROKE_NUMBER);
 
@@ -281,7 +279,7 @@ public class ProductGroupingAcceptanceTest {
     public void shouldReturnNoGroupsByParentProductIdFilteredByStrokeNumber() {
         withParameter(PARAMETER_GROUPING, ATTRIBUTE_PARENT_PRODUCT_ID);
         withParameter(PARAMETER_STROKE, STROKE_NUMBER_ZERO_RESULTS);
-        withItemIdBody(Arrays.asList(ITEM_ID_1, ITEM_ID_4));
+        withHierarchyLevel8Body(Arrays.asList(HIERARCHY_LEVEL_8_1, HIERARCHY_LEVEL_8_4));
 
         expectGrouping(GROUPING_TOP_LEVEL, ATTRIBUTE_PARENT_PRODUCT_ID);
 
@@ -291,7 +289,7 @@ public class ProductGroupingAcceptanceTest {
     @Test
     public void shouldReturnNoNestedGroups() {
         withParameter(PARAMETER_GROUPING, ATTRIBUTE_COLOUR_CODE);
-        withItemIdBody(Arrays.asList(ITEM_ID_ZERO_RESULTS));
+        withHierarchyLevel8Body(Arrays.asList(HIERARCHY_LEVEL_8_ZERO_RESULTS));
 
         expectGrouping(GROUPING_TOP_LEVEL, ATTRIBUTE_STROKE_NUMBER);
         expectGrouping(GROUPING_NESTED_LEVEL, ATTRIBUTE_COLOUR_CODE);
@@ -302,31 +300,31 @@ public class ProductGroupingAcceptanceTest {
     private void buildTestFixure() {
         initialData = (int) productRepository.count();
 
-        createAndAddProduct(ID_1, STROKE_NUMBER_1, COLOUR_CODE_1, PARENT_PRODUCT_ID_1, ITEM_ID_1);
-        createAndAddProduct(ID_2, STROKE_NUMBER_2, COLOUR_CODE_1, PARENT_PRODUCT_ID_1, ITEM_ID_2);
-        createAndAddProduct(ID_3, STROKE_NUMBER_1, COLOUR_CODE_2, PARENT_PRODUCT_ID_1, ITEM_ID_2);
-        createAndAddProduct(ID_4, STROKE_NUMBER_1, COLOUR_CODE_1, PARENT_PRODUCT_ID_2, ITEM_ID_3);
-        createAndAddProduct(ID_5, STROKE_NUMBER_2, COLOUR_CODE_2, PARENT_PRODUCT_ID_2, ITEM_ID_4);
-        createAndAddProduct(ID_6, STROKE_NUMBER_1, COLOUR_CODE_2, PARENT_PRODUCT_ID_1, ITEM_ID_5);
+        createAndAddProduct(ID_1, STROKE_NUMBER_1, COLOUR_CODE_1, PARENT_PRODUCT_ID_1, HIERARCHY_LEVEL_8_1);
+        createAndAddProduct(ID_2, STROKE_NUMBER_2, COLOUR_CODE_1, PARENT_PRODUCT_ID_1, HIERARCHY_LEVEL_8_2);
+        createAndAddProduct(ID_3, STROKE_NUMBER_1, COLOUR_CODE_2, PARENT_PRODUCT_ID_1, HIERARCHY_LEVEL_8_2);
+        createAndAddProduct(ID_4, STROKE_NUMBER_1, COLOUR_CODE_1, PARENT_PRODUCT_ID_2, HIERARCHY_LEVEL_8_3);
+        createAndAddProduct(ID_5, STROKE_NUMBER_2, COLOUR_CODE_2, PARENT_PRODUCT_ID_2, HIERARCHY_LEVEL_8_4);
+        createAndAddProduct(ID_6, STROKE_NUMBER_1, COLOUR_CODE_2, PARENT_PRODUCT_ID_1, HIERARCHY_LEVEL_8_5);
 
         final int newCount = (int) productRepository.count();
         Assert.assertThat(newCount, is(initialData + 6));
     }
 
-    private void createAndAddProduct(final String productId, final String strokeNumber, final String colourCode, final String parentProductId, final String itemId) {
-        final Product product = createProduct(productId, strokeNumber, colourCode, parentProductId, itemId);
+    private void createAndAddProduct(final String productId, final String strokeNumber, final String colourCode, final String parentProductId, final String hierarchyLevel8) {
+        final Product product = createProduct(productId, strokeNumber, colourCode, parentProductId, hierarchyLevel8);
         newlyCreatedProducts.put(productId, product);
         productRepository.save(product);
     }
 
-    private Product createProduct(final String productId, final String strokeNumber, final String colourCode, final String parentProductId, final String itemId) {
+    private Product createProduct(final String productId, final String strokeNumber, final String colourCode, final String parentProductId, final String hierarchyLevel8) {
         final Product product = ProductFactory.getProduct();
 
         product.setProductId(productId);
         product.setStrokeNumber(strokeNumber);
         product.setColourCode(colourCode);
         product.setParentProductId(parentProductId);
-        product.setItemId(itemId);
+        product.setHierarchyLevel8(hierarchyLevel8);
 
         return product;
     }
@@ -339,8 +337,8 @@ public class ProductGroupingAcceptanceTest {
         parameters.put(parameterName, value);
     }
 
-    private void withItemIdBody(final List<String> itemIds) {
-        body.setItemId(itemIds);
+    private void withHierarchyLevel8Body(final List<String> hierarchyLevel8Values) {
+        body.setHierarchyLevel8(hierarchyLevel8Values);
     }
 
     private void expectGrouping(final int level, final String expectedGrouping) {

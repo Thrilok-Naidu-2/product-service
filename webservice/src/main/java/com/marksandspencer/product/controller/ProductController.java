@@ -10,7 +10,7 @@ import com.marksandspencer.product.domain.Product;
 import com.marksandspencer.product.domain.ProductListing;
 import com.marksandspencer.product.domain.response.MessageResponse;
 import com.marksandspencer.product.domain.wrappers.request.BarcodesListWrapper;
-import com.marksandspencer.product.domain.wrappers.request.ItemIds;
+import com.marksandspencer.product.domain.wrappers.request.HierarchyLevel8Values;
 import com.marksandspencer.product.domain.wrappers.request.ProductIds;
 import com.marksandspencer.product.domain.wrappers.request.SearchableValues;
 import com.marksandspencer.product.domain.wrappers.request.StrokeNumbers;
@@ -47,14 +47,14 @@ public class ProductController {
 
 	private final ProductService productService;
 
-	@Value("${paging.postItemIds.size.max}")
-	private int maximumPageSizePostItemIds = 100;
+	@Value("${paging.postHierarchyLevel8Values.size.max}")
+	private Integer maximumPageSizePostHierarchyLevel8Values = 100;
 
 	private final String ramlRequestPath = "/contract/raml/requests";
 
 	private final String schemaProductIdsRequestPath = ramlRequestPath + "/request-details-products-productIds.schema.json";
 
-	private final String schemaItemIdsRequestPath = ramlRequestPath + "/request-details-products-itemIds.schema.json";
+	private final String schemaHierarchyLevel8ValuesRequestPath = ramlRequestPath + "/request-details-products-hierarchy-level-8-values.schema.json";
 
 	private final String schemaBarcodesRequestPath = ramlRequestPath + "/request-details-products-barcodes.schema.json";
 
@@ -134,9 +134,9 @@ public class ProductController {
 	}
 
 	@RequestMapping(value = "/v1/listing/items", params = "grouping", method = RequestMethod.POST, produces = "application/json")
-	public ResponseEntity<GroupList> getGroupsByGroupingWithItemIdWithOptionalStrokeFilter(
-			@RequestParam(value = "grouping", required = true) final String grouping, @RequestParam(required = false, value = "stroke", defaultValue = "") final String strokeNumber, @Valid @RequestBody final ItemIds itemIds) {
-		final GroupList groups = productService.getGroupsByGroupingWithAttributeWithOptionalFilter(grouping, "itemId", itemIds.getItemId(), "strokeNumber", strokeNumber);
+	public ResponseEntity<GroupList> getGroupsByGroupingWithHierarchyLevel8WithOptionalStrokeFilter(
+			@RequestParam(value = "grouping", required = true) final String grouping, @RequestParam(required = false, value = "stroke", defaultValue = "") final String strokeNumber, @Valid @RequestBody final HierarchyLevel8Values hierarchyLevel8Values) {
+		final GroupList groups = productService.getGroupsByGroupingWithAttributeWithOptionalFilter(grouping, "hierarchyLevel8", hierarchyLevel8Values.getHierarchyLevel8(), "strokeNumber", strokeNumber);
 		return new ResponseEntity(groups, HttpStatus.OK);
 	}
 
@@ -150,10 +150,10 @@ public class ProductController {
 					value = "Sorting criteria in the format: property(,asc|desc). "
 							+ "Default sort order is ascending. "
 							+ "Multiple sort criteria are supported.")})
-	public ResponseEntity getListingsByItemIdWithStrokeFilter(final Pageable pageable, @Valid @RequestBody final ItemIds itemIds, @RequestParam(required = false, value = "stroke", defaultValue = "") final String strokeNumber) {
-		validateSearchRequest(schemaItemIdsRequestPath, itemIds);
-		final Pageable limitedPageable = new PageRequest(pageable.getPageNumber(), Math.min(pageable.getPageSize(), maximumPageSizePostItemIds), pageable.getSort());
-		return getProductListingByAttributeValuesWithOptionalFilter(limitedPageable, itemIds, "strokeNumber", strokeNumber);
+	public ResponseEntity getListingsByHierarchyLevel8WithStrokeFilter(final Pageable pageable, @Valid @RequestBody final HierarchyLevel8Values hierarchyLevel8Values, @RequestParam(required = false, value = "stroke", defaultValue = "") final String strokeNumber) {
+		validateSearchRequest(schemaHierarchyLevel8ValuesRequestPath, hierarchyLevel8Values);
+		final Pageable limitedPageable = new PageRequest(pageable.getPageNumber(), Math.min(pageable.getPageSize(), maximumPageSizePostHierarchyLevel8Values), pageable.getSort());
+		return getProductListingByAttributeValuesWithOptionalFilter(limitedPageable, hierarchyLevel8Values, "strokeNumber", strokeNumber);
 	}
 
 	@RequestMapping(value = "/v1/listing/strokes", params = "grouping", method = RequestMethod.POST, produces = "application/json")
@@ -175,7 +175,7 @@ public class ProductController {
 							+ "Multiple sort criteria are supported.")})
 	public ResponseEntity getListingsByStrokeNumberWithColourCodeFilter(final Pageable pageable, @Valid @RequestBody final StrokeNumbers strokeNumbers, @RequestParam(required = false, value = "colourCode", defaultValue = "") final String colourCode) {
 		validateSearchRequest(schemaStrokeNumbersRequestPath, strokeNumbers);
-		final Pageable limitedPageable = new PageRequest(pageable.getPageNumber(), Math.min(pageable.getPageSize(), maximumPageSizePostItemIds), pageable.getSort());
+		final Pageable limitedPageable = new PageRequest(pageable.getPageNumber(), Math.min(pageable.getPageSize(), maximumPageSizePostHierarchyLevel8Values), pageable.getSort());
 		return getProductListingByAttributeValuesWithOptionalFilter(limitedPageable, strokeNumbers, "colourCode", colourCode);
 	}
 

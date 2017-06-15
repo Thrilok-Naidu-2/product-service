@@ -31,6 +31,8 @@ import java.time.LocalDateTime;
         "createdOn",
         "lastChange",
         "strokeNumber",
+        "hierarchyLevel8",
+        "colourCode",
         "outletProduct"
         })
 @XmlType(propOrder =
@@ -48,6 +50,8 @@ import java.time.LocalDateTime;
         "createdOn",
         "lastChange",
         "strokeNumber",
+        "hierarchyLevel8",
+        "colourCode",
         "outletProduct"
         })
 @XmlRootElement(name = "Article")
@@ -116,8 +120,8 @@ public class Product {
     private String strokeNumber;
 
     @JsonProperty
-    @XStreamAlias("ItemId")
-    private String itemId;
+    @XStreamAlias("HierarchyLevel8")
+    private String hierarchyLevel8;
 
     @JsonProperty
     @XStreamAlias("ColourCode")
@@ -234,12 +238,12 @@ public class Product {
         this.strokeNumber = strokeNumber;
     }
 
-    public String getItemId() {
-        return itemId;
+    public String getHierarchyLevel8() {
+        return hierarchyLevel8;
     }
 
-    public void setItemId(final String itemId) {
-        this.itemId = itemId;
+    public void setHierarchyLevel8(final String hierarchyLevel8) {
+        this.hierarchyLevel8 = hierarchyLevel8;
     }
 
     public String getColourCode() {
@@ -284,7 +288,7 @@ public class Product {
                 .append(barcode, product.barcode)
                 .append(status, product.status)
                 .append(strokeNumber, product.strokeNumber)
-                .append(itemId, product.itemId)
+                .append(hierarchyLevel8, product.hierarchyLevel8)
                 .append(colourCode, product.colourCode)
                 .append(outletProduct, product.outletProduct)
                 .isEquals();
@@ -306,7 +310,7 @@ public class Product {
                 .append(barcode)
                 .append(status)
                 .append(strokeNumber)
-                .append(itemId)
+                .append(hierarchyLevel8)
                 .append(colourCode)
                 .append(outletProduct)
                 .toHashCode();
@@ -328,7 +332,7 @@ public class Product {
                 + ", barcode='" + barcode + '\''
                 + ", status='" + status + '\''
                 + ", strokeNumber='" + strokeNumber + '\''
-                + ", itemId='" + itemId + '\''
+                + ", hierarchyLevel8='" + hierarchyLevel8 + '\''
                 + ", colourCode='" + colourCode + '\''
                 + ", outletProduct='" + outletProduct + '\''
                 + '}';
