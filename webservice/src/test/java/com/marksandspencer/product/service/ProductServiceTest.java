@@ -56,6 +56,8 @@ public class ProductServiceTest {
 
     private static final String STROKE = "100";
 
+	private static final String STROKE_2 = "2245";
+
     private static final String COLOUR_CODE = "Y0";
 
 	private static final String PRODUCT_ID_REGEX = "dummyRegex1";
@@ -105,6 +107,8 @@ public class ProductServiceTest {
 	private final List<String> productIds =  Arrays.asList(PRODUCT_ID, PRODUCT_ID_2);
 
 	private final List<String> hierarchyLevel8Values = Arrays.asList(HIERARCHY_LEVEL_8_1, HIERARCHY_LEVEL_8_2);
+
+	private final List<String> strokeNumbers = Arrays.asList(STROKE, STROKE_2);
 
 	private final List<String> barcodes =  Arrays.asList(BARCODE, BARCODE_2);
 
@@ -343,7 +347,7 @@ public class ProductServiceTest {
 	}
 
 	@Test
-	public void shouldGetProductIdsWithItemIdGroupedByStrokeByPostItemIdsForJson() throws DocumentClientException {
+	public void shouldGetGroupsGroupedByStrokeNumberForPostedHierarchyLevel8ValuesForJson() throws DocumentClientException {
 		withParameter(PARAMETER_GROUPING, ATTRIBUTE_STROKE);
 		withParameter(PARAMETER_SEARCH_ATTRIBUTE, ATTRIBUTE_HIERARCHY_LEVEL_8);
 		withParameter(PARAMETER_SEARCH_VALUES, hierarchyLevel8Values);
@@ -356,7 +360,7 @@ public class ProductServiceTest {
 	}
 
 	@Test
-	public void shouldGetGroupsGroupedByParentProductIdWithItemIdWithStrokeByPostItemIdsForJson() throws DocumentClientException {
+	public void shouldGetGroupsGroupedByParentProductIdFilteredByStrokeNumberForPostedHierarchyLevel8ValuesForJson() throws DocumentClientException {
 		withParameter(PARAMETER_GROUPING, ATTRIBUTE_PARENT_PRODUCT_ID);
 		withParameter(PARAMETER_SEARCH_ATTRIBUTE, ATTRIBUTE_HIERARCHY_LEVEL_8);
 		withParameter(PARAMETER_SEARCH_VALUES, hierarchyLevel8Values);
@@ -369,7 +373,20 @@ public class ProductServiceTest {
 	}
 
 	@Test
-	public void shouldGetNestedGroupsForJson() throws DocumentClientException {
+	public void shouldGetGroupsGroupedByParentProductIdFilteredByColourCodeForPostedStrokeNumbersForJson() throws DocumentClientException {
+		withParameter(PARAMETER_GROUPING, ATTRIBUTE_PARENT_PRODUCT_ID);
+		withParameter(PARAMETER_SEARCH_ATTRIBUTE, ATTRIBUTE_STROKE);
+		withParameter(PARAMETER_SEARCH_VALUES, strokeNumbers);
+		withParameter(PARAMETER_FILTER_ATTRIBUTE, ATTRIBUTE_COLOUR_CODE);
+		withParameter(PARAMETER_FILTER_VALUE, COLOUR_CODE);
+
+		expect(PARAMETER_GROUPING, ATTRIBUTE_PARENT_PRODUCT_ID);
+
+		assertGroupsByGroupingWithOptionalFilterMatchGroups();
+	}
+
+	@Test
+	public void shouldGetGroupsGroupedByColourCodeAndStrokeNumberFilteredByStrokeNumberForPostedHierarchyLevel8ValuesForJson() throws DocumentClientException {
 		withParameter(PARAMETER_GROUPING_TOP, ATTRIBUTE_STROKE);
 		withParameter(PARAMETER_GROUPING_NESTED, ATTRIBUTE_COLOUR_CODE);
 		withParameter(PARAMETER_SEARCH_ATTRIBUTE, ATTRIBUTE_HIERARCHY_LEVEL_8);

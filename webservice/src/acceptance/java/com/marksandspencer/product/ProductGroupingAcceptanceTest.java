@@ -101,7 +101,7 @@ public class ProductGroupingAcceptanceTest {
 
     private static final String LABEL_IDS = "productIds";
 
-    private static final String SUCCESS_RESPONSE_JSON_SCHEMA = "contract/raml/responses/post-hierarchy-level-8-values-group-200.schema.json";
+    private static final String SUCCESS_RESPONSE_JSON_SCHEMA = "contract/raml/responses/group-200.schema.json";
 
     @Autowired
     private ProductRepository productRepository;
