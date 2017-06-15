@@ -77,6 +77,18 @@ traits: !include common/common-traits.yaml
           type: string
           required: false
           example: "12234"
+        page:
+          displayName: Page number
+          description: Page to be retrieved (not supported by grouping)
+          type: number
+          required: false
+          example: 0
+        size:
+          displayName: Page size
+          description: Page size of page to be retrieved (not supported by grouping)
+          type: number
+          required: false
+          example: 7
       body:
         application/json:
           schema: !include requests/request-post-hierarchy-level-8-values-group.schema.json
@@ -85,43 +97,14 @@ traits: !include common/common-traits.yaml
         200:
           body:
             application/json:
-              schema: !include responses/group-200.schema.json
-              example: !include responses/group-200.example.json
-    /items:
-      description: Get product IDs for the passed hierarchy level 8 values
-      type: general-types
-      displayName: grouped product ids
-      post:
-        displayName: POST_hierarchy_level_8_values_groupings
-        description: Product ids grouped by provided attribute and optionally filtered by stroke number
-        securedBy: basic
-        is: [with-common-error-responses-json,with-common-error-responses-xml]
-        queryParameters:
-          grouping:
-            displayName: grouping parameter
-            description: attribute to group by
-            required: true
-            example: strokeNumber
-            enum:
-              - strokeNumber
-              - parentProductId
-              - colourCode
-          stroke:
-            displayName: stroke filter
-            description: stroke number to filter by
-            type: string
-            required: false
-            example: "12234"
-        body:
-          application/json:
-            schema: !include requests/request-post-hierarchy-level-8-values-group.schema.json
-            example: !include requests/request-post-hierarchy-level-8-values-group.example.json
-        responses:
-          200:
-            body:
-              application/json:
-                schema: !include responses/group-200.schema.json
-                example: !include responses/group-200.example.json
+              schema: !include responses/listings-or-groups-200.schema.json
+              examples:
+                groups:
+                    description: response for grouped ids, when grouping parameter is used
+                    value: !include responses/group-200.example.json
+                listings:
+                    description: response for paged listings, when grouping parameter is not used
+                    value: !include responses/get-products-listings-paging-200.example.json
   /strokes:
     description: Get product IDs for the passed stroke numbers
     type: general-types
@@ -147,6 +130,18 @@ traits: !include common/common-traits.yaml
           type: string
           required: false
           example: "Y0"
+        page:
+          displayName: Page number
+          description: Page to be retrieved (not supported by grouping)
+          type: number
+          required: false
+          example: 0
+        size:
+          displayName: Page size
+          description: Page size of page to be retrieved (not supported by grouping)
+          type: number
+          required: false
+          example: 7
       body:
         application/json:
           schema: !include requests/request-post-stroke-numbers-group.schema.json
@@ -155,8 +150,14 @@ traits: !include common/common-traits.yaml
         200:
           body:
             application/json:
-              schema: !include responses/group-200.schema.json
-              example: !include responses/group-200.example.json
+              schema: !include responses/listings-or-groups-200.schema.json
+              examples:
+                groups:
+                    description: response for grouped ids, when grouping parameter is used
+                    value: !include responses/group-200.example.json
+                listings:
+                    description: response for paged listings, when grouping parameter is not used
+                    value: !include responses/get-products-listings-paging-200.example.json
 /id/{productId}:
   description: Interact with a specific product
   type: general-types
