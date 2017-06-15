@@ -10,6 +10,8 @@ import java.time.LocalDateTime;
 import java.time.ZoneId;
 import java.time.ZoneOffset;
 import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
+import java.util.List;
 
 @Component
 public class ProductFactory {
@@ -35,7 +37,11 @@ public class ProductFactory {
         product.setMerchandiseCat("A51020102");
         product.setProductCategory("Variant");
         product.setWeight("0.000");
-        product.setProductDescription("1136  PANA PTX60 H/THEA  Y0, 1SIZE");
+        final List<Product.Description> productDescriptions = new ArrayList<>();
+        final Product.Description description = new Product.Description();
+        description.setTextDesc("Chocolate Cake");
+        productDescriptions.add(description);
+        product.setProductDescriptions(productDescriptions);
         product.setStatus("Production");
         product.setOutletProduct("N");
         final DateTimeFormatter format = DateTimeFormatter.ofPattern("yyyyMMdd");
@@ -58,7 +64,11 @@ public class ProductFactory {
         product.setMerchandiseCat("A51020102");
         product.setProductCategory("Variant");
         product.setWeight("0.000");
-        product.setProductDescription("1136  PANA PTX60 H/THEA  Y0, 1SIZE_CHG");
+        final List<Product.Description> productDescriptions = new ArrayList<>();
+        final Product.Description description = new Product.Description();
+        description.setTextDesc("Very Chocolatey Cake");
+        productDescriptions.add(description);
+        product.setProductDescriptions(productDescriptions);
         product.setStatus("Production");
         product.setOutletProduct("Y");
         final DateTimeFormatter format = DateTimeFormatter.ofPattern("yyyyMMdd");
