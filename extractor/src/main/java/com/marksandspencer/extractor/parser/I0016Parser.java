@@ -4,6 +4,7 @@ import com.marksandspencer.extractor.domain.kafka.I0016Message;
 import com.marksandspencer.extractor.domain.kafka.ProductConstants;
 import com.marksandspencer.extractor.domain.persistence.Product;
 import com.marksandspencer.extractor.domain.persistence.ProductCustomTax;
+import com.marksandspencer.extractor.domain.persistence.ProductRestrictions;
 import org.springframework.stereotype.Component;
 
 import java.util.ArrayList;
@@ -27,8 +28,10 @@ public class I0016Parser {
 
 					final Product product = createProduct(i0016Message, articleHeader, article);
 					final ProductCustomTax productCustomTax = createProductCustomTax(article);
+					final ProductRestrictions productRestrictions = createProductRestrictions(article);
 
 					product.setProductCustomTax(productCustomTax);
+					product.setProductRestrictions(productRestrictions);
 					productList.add(product);
 				}
 			}
@@ -48,6 +51,13 @@ public class I0016Parser {
 		productCustomTax.setCommodityCode(article.getCommodityCode());
 
 		return productCustomTax;
+	}
+
+	private ProductRestrictions createProductRestrictions(final I0016Message.Article article) {
+		final ProductRestrictions productRestrictions = new ProductRestrictions();
+
+		productRestrictions.setAlcoholIndicator(article.containsAlcohol());
+		return productRestrictions;
 	}
 
 	private Product createProduct(final I0016Message i0016Message, final I0016Message.ArticleHeader articleHeader, final I0016Message.Article article) {

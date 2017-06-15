@@ -8,6 +8,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
 
 public class I0016ParserTest {
@@ -183,6 +184,22 @@ public class I0016ParserTest {
 		assertTrue("LONG_DESCRIPTION".equals(resultProductList.get(0).getProductDescriptions().get(0).getTextDescType().value()));
 		assertTrue("This is Till Desc".equals(resultProductList.get(0).getProductDescriptions().get(1).getTextDesc()));
 		assertTrue("TILL_DESCRIPTION".equals(resultProductList.get(0).getProductDescriptions().get(1).getTextDescType().value()));
+	}
+
+	@Test
+	public void shouldHaveTrueAlcoholIndicator() {
+		final I0016Message sapMessage = createBareMinimumI0016Message();
+		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setAlcoholPercentage("4.4");
+		final List<Product> resultProductList = i0016Parser.parse(sapMessage);
+		assertTrue(resultProductList.get(0).getProductRestrictions().getAlcoholIndicator());
+	}
+
+	@Test
+	public void shouldHaveFalseAlcoholIndicator() {
+		final I0016Message sapMessage = createBareMinimumI0016Message();
+		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setAlcoholPercentage("0.0");
+		final List<Product> resultProductList = i0016Parser.parse(sapMessage);
+		assertFalse(resultProductList.get(0).getProductRestrictions().getAlcoholIndicator());
 	}
 
 	private I0016Message createBareMinimumI0016Message() {
