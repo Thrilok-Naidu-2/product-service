@@ -146,6 +146,9 @@ public class I0016Message {
         @XStreamAlias("CommodityCode")
         private String commodityCode;
 
+        @XStreamAlias("BaseUoM")
+        private String baseUoM;
+
         public String getArticleNo() {
             return articleNo;
         }
@@ -249,6 +252,14 @@ public class I0016Message {
         public void setCommodityCode(final String commodityCode) {
             this.commodityCode = commodityCode;
         }
+
+        public String getBaseUoM() {
+            return baseUoM;
+        }
+
+        public void setBaseUoM(final String baseUoM) {
+            this.baseUoM = baseUoM;
+        }
     }
 
     public static class Ean {
@@ -264,10 +275,30 @@ public class I0016Message {
         }
     }
 
+    public static class UoMArtText {
+
+        @XStreamAlias("UoMArticleDesc")
+        private String uoMArticleDesc;
+
+        public String getUoMArticleDesc() {
+            return uoMArticleDesc;
+        }
+
+        public void setUoMArticleDesc(final String uoMArticleDesc) {
+            this.uoMArticleDesc = uoMArticleDesc;
+        }
+    }
+
     public static class Uom {
 
         @XStreamAlias("EAN")
         private Ean ean;
+
+        @XStreamAlias("UoM")
+        private String uomName;
+
+        @XStreamAlias("UoMArtText")
+        private UoMArtText uoMArtText;
 
         public Ean getEan() {
             return ean;
@@ -275,6 +306,22 @@ public class I0016Message {
 
         public void setEan(final Ean ean) {
             this.ean = ean;
+        }
+
+        public String getUomName() {
+            return uomName;
+        }
+
+        public void setUomName(final String uomName) {
+            this.uomName = uomName;
+        }
+
+        public UoMArtText getUoMArtText() {
+            return uoMArtText;
+        }
+
+        public void setUoMArtText(final UoMArtText uoMArtText) {
+            this.uoMArtText = uoMArtText;
         }
     }
 

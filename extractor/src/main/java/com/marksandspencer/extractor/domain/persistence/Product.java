@@ -1,8 +1,10 @@
 package com.marksandspencer.extractor.domain.persistence;
 
+import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
+import com.fasterxml.jackson.annotation.JsonValue;
 import com.thoughtworks.xstream.annotations.XStreamAlias;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
@@ -14,13 +16,14 @@ import javax.xml.bind.annotation.XmlRootElement;
 import javax.xml.bind.annotation.XmlType;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @JsonPropertyOrder(
         {
         "productId",
-        "productDescription",
         "productCategory",
         "weight",
         "parentProductId",
@@ -34,12 +37,13 @@ import java.util.List;
         "strokeNumber",
         "hierarchyLevel8",
         "colourCode",
-        "outletProduct"
+        "outletProduct",
+        "productCustomTax",
+        "productDescriptions"
         })
 @XmlType(propOrder =
         {
         "productId",
-        "productDescription",
         "productCategory",
         "weight",
         "parentProductId",
@@ -53,7 +57,9 @@ import java.util.List;
         "strokeNumber",
         "hierarchyLevel8",
         "colourCode",
-        "outletProduct"
+        "outletProduct",
+        "productCustomTax",
+        "productDescriptions"
         })
 @XmlRootElement(name = "Article")
 // This is the annotation for MongoDB
@@ -106,10 +112,6 @@ public class Product {
 	private String weight;
 
     @JsonProperty
-    @XStreamAlias("ArticleDescription")
-    private String productDescription;
-
-    @JsonProperty
     @XStreamAlias("Barcode")
     private List<String> barcodes;
 
@@ -138,6 +140,9 @@ public class Product {
 
     @JsonProperty
     private ProductCustomTax productCustomTax;
+
+    @JsonProperty
+    private List<Product.Description> productDescriptions;
 
     public String getProductId() {
         return productId;
@@ -211,14 +216,6 @@ public class Product {
         this.weight = weight;
     }
 
-    public String getProductDescription() {
-        return productDescription;
-    }
-
-    public void setProductDescription(final String productDescription) {
-        this.productDescription = productDescription;
-    }
-
     public List<String> getBarcodes() {
         return barcodes;
     }
@@ -275,6 +272,14 @@ public class Product {
         this.productCustomTax = productCustomTax;
     }
 
+    public List<Description> getProductDescriptions() {
+        return productDescriptions;
+    }
+
+    public void setProductDescriptions(final List<Description> productDescriptions) {
+        this.productDescriptions = productDescriptions;
+    }
+
     @Override
     public boolean equals(final Object o) {
         if (this == o) {
@@ -297,7 +302,6 @@ public class Product {
                 .append(createdOn, product.createdOn)
                 .append(lastChange, product.lastChange)
                 .append(weight, product.weight)
-                .append(productDescription, product.productDescription)
                 .append(barcodes, product.barcodes)
                 .append(status, product.status)
                 .append(strokeNumber, product.strokeNumber)
@@ -320,7 +324,6 @@ public class Product {
                 .append(createdOn)
                 .append(lastChange)
                 .append(weight)
-                .append(productDescription)
                 .append(barcodes)
                 .append(status)
                 .append(strokeNumber)
@@ -343,7 +346,6 @@ public class Product {
                 + ", createdOn=" + createdOn
                 + ", lastChange=" + lastChange
                 + ", weight='" + weight + '\''
-                + ", productDescription='" + productDescription + '\''
                 + ", barcodes='" + barcodes.toString() + '\''
                 + ", status='" + status + '\''
                 + ", strokeNumber='" + strokeNumber + '\''
@@ -352,5 +354,109 @@ public class Product {
                 + ", outletProduct='" + outletProduct + '\''
                 + ", productCustomTax='" + productCustomTax + '\''
                 + '}';
+    }
+
+    public static class Description {
+
+        private TextDescType textDescType;
+
+        private String textDesc;
+
+        public TextDescType getTextDescType() {
+            return textDescType;
+        }
+
+        public void setTextDescType(final TextDescType textDescType) {
+            this.textDescType = textDescType;
+        }
+
+        public String getTextDesc() {
+            return textDesc;
+        }
+
+        public void setTextDesc(final String textDesc) {
+            this.textDesc = textDesc;
+        }
+
+        @Override
+        public boolean equals(final Object o) {
+            if (this == o) {
+                return true;
+            }
+
+            if (o == null || getClass() != o.getClass()) {
+                return false;
+            }
+
+            final Description description = (Description) o;
+
+            return new EqualsBuilder()
+                    .append(textDescType, description.textDescType)
+                    .append(textDesc, description.textDesc)
+                    .isEquals();
+        }
+
+        @Override
+        public int hashCode() {
+            return new HashCodeBuilder(17, 37)
+                    .append(textDescType)
+                    .append(textDesc)
+                    .toHashCode();
+        }
+
+        @Override
+        public String toString() {
+            return "Description{"
+                    + "textDescType='" + textDescType + '\''
+                    + ", textDesc='" + textDesc + '\''
+                    + '}';
+        }
+    }
+
+    public enum TextDescType {
+        TILL("TILL_DESCRIPTION"),
+        LONG("LONG_DESCRIPTION");
+
+
+        private String value;
+
+        private static final Map<String, TextDescType> CONSTANTS = new HashMap<String, TextDescType>();
+
+        static {
+            for (TextDescType c : values()) {
+                CONSTANTS.put(c.value, c);
+            }
+        }
+
+        TextDescType(final String value) {
+            this.value = value.toUpperCase();
+        }
+
+        /**
+         * Map the string values of PriceHierarchy to the enum.
+         *
+         * @param value
+         * 		string name of the state
+         * @return State enum matching the price hierarchy
+         */
+        @JsonCreator
+        public static TextDescType fromValue(final String value) {
+            final TextDescType constant = CONSTANTS.get(value.toUpperCase());
+            if (constant == null) {
+                throw new IllegalArgumentException(value);
+            } else {
+                return constant;
+            }
+        }
+
+        @Override
+        public String toString() {
+            return this.value.toUpperCase();
+        }
+
+        @JsonValue
+        public String value() {
+            return this.value.toUpperCase();
+        }
     }
 }

@@ -162,6 +162,29 @@ public class I0016ParserTest {
 		assertEquals("Number of barcodes is not matching", 1, resultProductList.get(0).getBarcodes().size());
 	}
 
+	@Test
+	public void uomDescriptions() {
+		final I0016Message sapMessage = createBareMinimumI0016Message();
+		final List<I0016Message.Uom> uomList = new ArrayList<>();
+		final I0016Message.Uom uom = new I0016Message.Uom();
+		uom.setUomName("EA");
+		final I0016Message.UoMArtText uoMArtText = new I0016Message.UoMArtText();
+		uoMArtText.setUoMArticleDesc("This is Till Desc");
+		uom.setUoMArtText(uoMArtText);
+		uomList.add(uom);
+		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setBaseUoM("EA");
+		final I0016Message.ArticleDescription articleDescription = new I0016Message.ArticleDescription();
+		articleDescription.setArticleDesc("This is Long Desc");
+		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setArticleDescription(articleDescription);
+		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setUomList(uomList);
+
+		final List<Product> resultProductList = i0016Parser.parse(sapMessage);
+		assertTrue("This is Long Desc".equals(resultProductList.get(0).getProductDescriptions().get(0).getTextDesc()));
+		assertTrue("LONG_DESCRIPTION".equals(resultProductList.get(0).getProductDescriptions().get(0).getTextDescType().value()));
+		assertTrue("This is Till Desc".equals(resultProductList.get(0).getProductDescriptions().get(1).getTextDesc()));
+		assertTrue("TILL_DESCRIPTION".equals(resultProductList.get(0).getProductDescriptions().get(1).getTextDescType().value()));
+	}
+
 	private I0016Message createBareMinimumI0016Message() {
 		final I0016Message message = new I0016Message();
 		final I0016Message.Payload payload = new I0016Message.Payload();

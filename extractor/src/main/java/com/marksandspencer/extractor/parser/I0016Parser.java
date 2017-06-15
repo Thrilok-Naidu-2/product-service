@@ -56,6 +56,7 @@ public class I0016Parser {
 		product.setProductId(article.getArticleNo());
 		product.setProductCategory(ProductConstants.productCategoryMap.get(article.getArticleCategory()));
 		product.setProductDescription(article.getArticleDescription() != null ? article.getArticleDescription().getArticleDesc() : null);
+		product.setProductDescriptions(createProductDescriptions(i0016Message, article));
 		product.setWeight(article.getNetWeight());
 		product.setParentProductId(articleHeader.getParentArticleNo());
 		product.setMerchandiseCat(articleHeader.getMerchandiseCat());
@@ -78,6 +79,28 @@ public class I0016Parser {
 			}
 		}
 		return product;
+	}
+
+	private List<Product.Description> createProductDescriptions(final I0016Message i0016Message, final I0016Message.Article article) {
+		final List<Product.Description> productDescriptions = new ArrayList<>();
+		// This is the article description aka the 'long' description
+		Product.Description description = new Product.Description();
+		description.setTextDescType(Product.TextDescType.LONG);
+		description.setTextDesc(article.getArticleDescription() != null ? article.getArticleDescription().getArticleDesc() : null);
+		productDescriptions.add(description);
+		// check if there is a base UoM
+		// if so then will match it. if not then skip
+		if (article.getBaseUoM() != null && !article.getBaseUoM().isEmpty()) {
+			for (I0016Message.Uom uom : article.getUomList()) {
+				if (article.getBaseUoM().equals(uom.getUomName())) {
+					description = new Product.Description();
+					description.setTextDesc(uom.getUoMArtText().getUoMArticleDesc());
+					description.setTextDescType(Product.TextDescType.TILL);
+					productDescriptions.add(description);
+				}
+			}
+		}
+		return productDescriptions;
 	}
 
 	private List<String> findBarcodes(final I0016Message.Article article) {
