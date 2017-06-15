@@ -7,11 +7,13 @@ import com.marksandspencer.product.configuration.SecurityConfig;
 import com.marksandspencer.product.domain.Product;
 import com.marksandspencer.product.factory.ProductFactory;
 import com.marksandspencer.product.repository.ProductRepository;
+import com.netflix.hystrix.Hystrix;
 import io.restassured.RestAssured;
 import io.restassured.config.RestAssuredConfig;
 import io.restassured.config.SSLConfig;
 import io.restassured.http.ContentType;
 import org.junit.After;
+import org.junit.AfterClass;
 import org.junit.Before;
 import org.junit.Test;
 import org.junit.runner.RunWith;
@@ -49,13 +51,13 @@ public class DownstreamIntegrationTest {
 	
 	private static final String DETAILS_PATH = "details/";
 
-	private static final String HIERARCHY_LEVEL_8_PATH = DETAILS_PATH + "item/";
-
 	private static final String BARCODES_PATH = DETAILS_PATH + "barcodes/";
 
 	private static final String LISTING_PATH = "listing/";
 
-	private static final String GROUPING_PATH = LISTING_PATH + "items";
+	private static final String LISTING_HIERARCHY_LEVEL_8_PATH = LISTING_PATH + "items/";
+
+	private static final String LISTING_STROKE_NUMBER_PATH = LISTING_PATH + "strokes/";
 
 	private static final String PRODUCT_ID = "1234";
 
@@ -85,7 +87,7 @@ public class DownstreamIntegrationTest {
 
 	public static final String CONTRACT_RAML_RESPONSES_GET_PRODUCTS_200_SCHEMA_XSD = CONTRACT_RAML_RESPONSES_PATH + "get-products-200.schema.xsd";
 
-	public static final String CONTRACT_RAML_RESPONSES_POST_ITEM_IDS_GROUPED_PRODUCTS_SCHEMA_JSON = CONTRACT_RAML_RESPONSES_PATH + "post-hierarchy-level-8-values-group-200.schema.json";
+	public static final String CONTRACT_RAML_RESPONSES_POST_ITEM_IDS_GROUPED_PRODUCTS_SCHEMA_JSON = CONTRACT_RAML_RESPONSES_PATH + "group-200.schema.json";
 
 	public static final String STROKE = "100";
 
@@ -108,7 +110,14 @@ public class DownstreamIntegrationTest {
 			+ "<hierarchyLevel8>G8-T0762</hierarchyLevel8>"
 			+ "</products>";
 
-	private static final String COLOR_CODE = "Y0";
+	private static final String POST_STROKE_NUMBERS_JSON = "{\"strokeNumber\": [\"" + STROKE + "\"]}";
+
+	private static final String POST_STROKE_NUMBERS_XML = XML_HEADER
+			+ "<products>"
+			+ "<strokeNumber>" + STROKE + "</strokeNumber>"
+			+ "</products>";
+
+	private static final String COLOUR_CODE = "Y0";
 
 	@Autowired
 	private ProductRepository productRepository;
@@ -136,6 +145,10 @@ public class DownstreamIntegrationTest {
 
 	private final RestAssuredConfig relaxedValidationConfig = RestAssured.config().sslConfig(new SSLConfig().relaxedHTTPSValidation());
 
+	@AfterClass
+	public static void tearDownAfterClass() {
+		Hystrix.reset();
+	}
 
 	/**
 	 * Pre-test method to prepare the database for the tests.
@@ -203,7 +216,7 @@ public class DownstreamIntegrationTest {
 				.contentType(ContentType.JSON)
 				.body(POST_HIERARCHY_LEVEL_8_VALUES_JSON)
 		.when()
-				.post(path + V1 + HIERARCHY_LEVEL_8_PATH)
+				.post(path + V1 + LISTING_HIERARCHY_LEVEL_8_PATH)
 		.then()
 				.statusCode(SC_OK)
 				.body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCTS_LISTINGS_PAGED_200_SCHEMA_JSON))
@@ -217,7 +230,7 @@ public class DownstreamIntegrationTest {
 				.contentType(ContentType.XML)
 				.body(POST_HIERARCHY_LEVEL_8_VALUES_XML)
 		.when()
-				.post(path + V1 + HIERARCHY_LEVEL_8_PATH)
+				.post(path + V1 + LISTING_HIERARCHY_LEVEL_8_PATH)
 		.then()
 				.statusCode(SC_OK)
 				.body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCTS_LISTINGS_PAGED_200_SCHEMA_JSON))
@@ -232,7 +245,7 @@ public class DownstreamIntegrationTest {
 				.queryParam(PARAMETER_STROKE, STROKE)
 				.body(POST_HIERARCHY_LEVEL_8_VALUES_JSON)
 		.when()
-				.post(path + V1 + HIERARCHY_LEVEL_8_PATH)
+				.post(path + V1 + LISTING_HIERARCHY_LEVEL_8_PATH)
 		.then()
 				.statusCode(SC_OK)
 				.body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCTS_LISTINGS_PAGED_200_SCHEMA_JSON))
@@ -247,7 +260,36 @@ public class DownstreamIntegrationTest {
 				.queryParam(PARAMETER_STROKE, STROKE)
 				.body(POST_HIERARCHY_LEVEL_8_VALUES_XML)
 		.when()
-				.post(path + V1 + HIERARCHY_LEVEL_8_PATH)
+				.post(path + V1 + LISTING_HIERARCHY_LEVEL_8_PATH)
+		.then()
+				.statusCode(SC_OK)
+				.body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCTS_LISTINGS_PAGED_200_SCHEMA_JSON))
+				.body(MATCHER_COUNT_PRODUCT_LISTINGS_FROM_PAGED_LIST_JSON, equalTo(1));
+	}
+
+	@Test
+	public void shouldGetProductsByPostStrokeNumberForJson() {
+		given()
+				.config(relaxedValidationConfig)
+				.contentType(ContentType.JSON)
+				.body(POST_STROKE_NUMBERS_JSON)
+		.when()
+				.post(path + V1 + LISTING_STROKE_NUMBER_PATH)
+		.then()
+				.statusCode(SC_OK)
+				.body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCTS_LISTINGS_PAGED_200_SCHEMA_JSON))
+				.body(MATCHER_COUNT_PRODUCT_LISTINGS_FROM_PAGED_LIST_JSON, equalTo(1));
+	}
+
+	@Test
+	public void shouldGetProductsByPostStrokeNumberWithColourCodeForXml() {
+		given()
+				.config(relaxedValidationConfig)
+				.contentType(ContentType.XML)
+				.queryParam(PARAMETER_COLOUR_CODE, COLOUR_CODE)
+				.body(POST_STROKE_NUMBERS_XML)
+		.when()
+				.post(path + V1 + LISTING_STROKE_NUMBER_PATH)
 		.then()
 				.statusCode(SC_OK)
 				.body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCTS_LISTINGS_PAGED_200_SCHEMA_JSON))
@@ -308,7 +350,7 @@ public class DownstreamIntegrationTest {
 	public void shouldGetProductsByPostBarcodesAndColourCodeForJson() {
 		given().config(relaxedValidationConfig).contentType(ContentType.JSON)
 				.body("{ \"barcodes\": [\"1234\"]}")
-				.queryParam(PARAMETER_COLOUR_CODE, COLOR_CODE)
+				.queryParam(PARAMETER_COLOUR_CODE, COLOUR_CODE)
 				.when().post(path + V1 + BARCODES_PATH)
 				.then().statusCode(SC_OK)//.extract().response().prettyPeek();
 				.assertThat().body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCTS_200_SCHEMA_JSON))
@@ -322,7 +364,7 @@ public class DownstreamIntegrationTest {
 						+ "<barcodes>\n"
 						+ "    <barcode>1234</barcode>\n"
 						+ "</barcodes>")
-				.queryParam(PARAMETER_COLOUR_CODE, COLOR_CODE)
+				.queryParam(PARAMETER_COLOUR_CODE, COLOUR_CODE)
 				.when().post(path + V1 + BARCODES_PATH)
 				.then().statusCode(SC_OK)//.extract().response().prettyPeek();
 				.assertThat().body(matchesXsdInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCTS_200_SCHEMA_XSD))
@@ -334,7 +376,7 @@ public class DownstreamIntegrationTest {
 		given().config(relaxedValidationConfig).contentType(ContentType.JSON)
 				.body("{ \"barcodes\": [\"1234\"]}")
 				.queryParam(PARAMETER_STROKE, STROKE)
-				.queryParam(PARAMETER_COLOUR_CODE, COLOR_CODE)
+				.queryParam(PARAMETER_COLOUR_CODE, COLOUR_CODE)
 				.when().post(path + V1 + BARCODES_PATH)
 				.then().statusCode(SC_OK)//.extract().response().prettyPeek();
 				.assertThat().body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCTS_200_SCHEMA_JSON))
@@ -349,7 +391,7 @@ public class DownstreamIntegrationTest {
 						+ "    <barcode>1234</barcode>\n"
 						+ "</barcodes>")
 				.queryParam(PARAMETER_STROKE, STROKE)
-				.queryParam(PARAMETER_COLOUR_CODE, COLOR_CODE)
+				.queryParam(PARAMETER_COLOUR_CODE, COLOUR_CODE)
 				.when().post(path + V1 + BARCODES_PATH)
 				.then().statusCode(SC_OK)//.extract().response().prettyPeek();
 				.assertThat().body(matchesXsdInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCTS_200_SCHEMA_XSD))
@@ -363,7 +405,7 @@ public class DownstreamIntegrationTest {
 				.contentType(ContentType.JSON)
 				.body("{\"productId\":[" + PRODUCT_ID + ",\"23213809bbbbdsdiadyh98hdahd\"]" + "\n}")
 				.queryParam(PARAMETER_STROKE, "100")
-				.queryParam(PARAMETER_COLOUR_CODE, COLOR_CODE)
+				.queryParam(PARAMETER_COLOUR_CODE, COLOUR_CODE)
 				.when()
 				.post(path + V1 + DETAILS_PATH)
 				.then()
@@ -395,7 +437,7 @@ public class DownstreamIntegrationTest {
 				.config(relaxedValidationConfig)
 				.contentType(ContentType.JSON)
 				.body("{\"productId\":[" + PRODUCT_ID + ",\"23213809bbbbdsdiadyh98hdahd\"]" + "\n}")
-				.queryParam(PARAMETER_COLOUR_CODE, COLOR_CODE)
+				.queryParam(PARAMETER_COLOUR_CODE, COLOUR_CODE)
 				.when()
 				.post(path + V1 + DETAILS_PATH)
 				.then()
@@ -443,7 +485,7 @@ public class DownstreamIntegrationTest {
 				.queryParam(PARAMETER_STROKE, STROKE)
 				.body(POST_HIERARCHY_LEVEL_8_VALUES_JSON)
 		.when()
-				.post(path + V1 + GROUPING_PATH)
+				.post(path + V1 + LISTING_HIERARCHY_LEVEL_8_PATH)
 		.then()
 				.statusCode(200)
 				.body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_POST_ITEM_IDS_GROUPED_PRODUCTS_SCHEMA_JSON))
@@ -462,7 +504,7 @@ public class DownstreamIntegrationTest {
 				.queryParam(PARAMETER_STROKE, STROKE)
 				.body(POST_HIERARCHY_LEVEL_8_VALUES_JSON)
 		.when()
-				.post(path + V1 + GROUPING_PATH)
+				.post(path + V1 + LISTING_HIERARCHY_LEVEL_8_PATH)
 		.then()
 				.statusCode(200)
 				.body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_POST_ITEM_IDS_GROUPED_PRODUCTS_SCHEMA_JSON))

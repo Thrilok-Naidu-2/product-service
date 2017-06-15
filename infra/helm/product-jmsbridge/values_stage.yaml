@@ -1,0 +1,11 @@
+dockerImage: registry.pulp.devops.mnscorp.net/services/product-flume
+replicas: 0
+namespace: centralservices-staging
+pullsecret: servicesimagepullsecret
+svcPort: http
+resources:
+  requests:
+    memory: 2Gi
+    cpu: 500m
+flumeconf: /opt/flume/flume-config-stage.conf
+flumejvm: -Xmx1600m

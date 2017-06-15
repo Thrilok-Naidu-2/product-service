@@ -6,22 +6,38 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 
+import javax.xml.bind.annotation.XmlRootElement;
+import javax.xml.bind.annotation.XmlType;
 import java.util.List;
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @JsonPropertyOrder({
         "strokeNumber"
         })
-public class StrokeNumbers {
-    @JsonProperty("strokeNumber")
-    private List<String> strokeNumbers;
+@XmlType(propOrder = {
+        "strokeNumber"
+        })
+@XmlRootElement(name = "products")
+public class StrokeNumbers implements SearchableValues {
+    private final String searchAttribute = "strokeNumber";
 
-    public List<String> getStrokeNumbers() {
-        return strokeNumbers;
+    @JsonProperty("strokeNumber")
+    private List<String> strokeNumber;
+
+    public List<String> getStrokeNumber() {
+        return strokeNumber;
     }
 
-    public void setStrokeNumbers(final List<String> strokeNumbers) {
-        this.strokeNumbers = strokeNumbers;
+    public void setStrokeNumber(final List<String> strokeNumber) {
+        this.strokeNumber = strokeNumber;
+    }
+
+    public String getSearchAttribute() {
+        return searchAttribute;
+    }
+
+    public List<String> getSearchValues() {
+        return getStrokeNumber();
     }
 
     @Override
@@ -33,22 +49,22 @@ public class StrokeNumbers {
         final StrokeNumbers that = (StrokeNumbers) o;
 
         return new EqualsBuilder()
-                .append(strokeNumbers, that.strokeNumbers)
+                .append(strokeNumber, that.strokeNumber)
                 .isEquals();
     }
 
     @Override
     public int hashCode() {
         return new HashCodeBuilder(17, 37)
-                .append(strokeNumbers)
+                .append(strokeNumber)
                 .toHashCode();
     }
 
     @Override
     public String toString() {
         return "StrokeNumbers{"
-                + "strokeNumbers="
-                + strokeNumbers
+                + "strokeNumber="
+                + strokeNumber
                 + '}';
     }
 }

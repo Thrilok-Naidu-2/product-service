@@ -29,7 +29,7 @@ If you want to see what Helm is going to deploy, before committing to actually a
 
 ###### To run a deployment to a specific environment
 
-`helm upgrade product-jmsbridge --install ./infra/helm/product-jmsbridge --values=./infra/helm/product-jmsbridge/values_dev.yaml --set dockerTag=0.0.1 --debug`
+`helm upgrade product-jmsbridge --install ./infra/helm/product-jmsbridge --values=./infra/helm/product-jmsbridge/values_dev.yaml --set dockerTag=0.0.1 --debug --tiller-namespace centralservices`
 
 
 ###### To delete and purge
@@ -47,12 +47,12 @@ needs to be present - This is to emulate the concourse pipeline of fetching the 
     
 ### To run the install instead of upgrade
 
-``helm install ./infra/helm/product-jmsbridge --name=product-jmsbridge --values=./infra/helm/product-jmsbridge/values_dev.yaml --set dockerTag=1.0.10 --debug``
+``helm install ./infra/helm/product-jmsbridge --name=product-jmsbridge --values=./infra/helm/product-jmsbridge/values_dev.yaml --set dockerTag=1.0.10 --debug --tiller-namespace centralservices``
 
 > sometimes the helm deploy fails with the error , for which there is no inference
 
 ```
-+ helm upgrade product-service-webservice --install git-repo-prepared/infra/helm/product-service-webservice --values=git-repo-prepared/infra/helm/product-service-webservice/values_dev.yaml --set dockerTag=1.0.73 --debug
++ helm upgrade product-service-webservice --install git-repo-prepared/infra/helm/product-service-webservice --values=git-repo-prepared/infra/helm/product-service-webservice/values_dev.yaml --set dockerTag=1.0.73 --debug --tiller-namespace centralservices
 E0529 19:31:48.591684      16 portforward.go:209] Unable to create listener: Error listen tcp6 [::1]:33655: socket: address family not supported by protocol
 Created tunnel using local port: '33655'
 SERVER: "localhost:33655"
