@@ -55,7 +55,6 @@ public class I0016Parser {
 		product.setProductType(articleHeader.getArticleType());
 		product.setProductId(article.getArticleNo());
 		product.setProductCategory(ProductConstants.productCategoryMap.get(article.getArticleCategory()));
-		product.setProductDescription(article.getArticleDescription() != null ? article.getArticleDescription().getArticleDesc() : null);
 		product.setProductDescriptions(createProductDescriptions(i0016Message, article));
 		product.setWeight(article.getNetWeight());
 		product.setParentProductId(articleHeader.getParentArticleNo());
@@ -68,8 +67,8 @@ public class I0016Parser {
 		product.setStrokeNumber(trimField(article.getStrokeNumber()));
 		product.setColourCode(trimField(article.getColourCode()));
 		// If the article AnR field contains any value then set outlets to Y, otherwise it will be N
-		product.setOutletProduct(article.getAllocationReplenishmentMethodOutlets() != null && !article.getAllocationReplenishmentMethodOutlets().isEmpty() ? "Y" : "N");
-
+		product.setOutletProduct(article.getaRMethodOutlets() != null && !article.getaRMethodOutlets().isEmpty() ? "Y" : "N");
+		product.setAlcoholPercentage(article.getAlcoholPercentage());
 		product.setBarcodes(findBarcodes(article));
 
 

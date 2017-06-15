@@ -144,6 +144,9 @@ public class Product {
     @JsonProperty
     private List<Product.Description> productDescriptions;
 
+    @XStreamAlias("AlcoholPercentage")
+    private String alcoholPercentage;
+
     public String getProductId() {
         return productId;
     }
@@ -280,6 +283,14 @@ public class Product {
         this.productDescriptions = productDescriptions;
     }
 
+    public String getAlcoholPercentage() {
+        return alcoholPercentage;
+    }
+
+    public void setAlcoholPercentage(final String alcoholPercentage) {
+        this.alcoholPercentage = alcoholPercentage;
+    }
+
     @Override
     public boolean equals(final Object o) {
         if (this == o) {
@@ -309,6 +320,8 @@ public class Product {
                 .append(colourCode, product.colourCode)
                 .append(outletProduct, product.outletProduct)
                 .append(productCustomTax, product.productCustomTax)
+                .append(productDescriptions, product.productDescriptions)
+                .append(alcoholPercentage, product.alcoholPercentage)
                 .isEquals();
     }
 
@@ -331,6 +344,8 @@ public class Product {
                 .append(colourCode)
                 .append(outletProduct)
                 .append(productCustomTax)
+                .append(productDescriptions)
+                .append(alcoholPercentage)
                 .toHashCode();
     }
 
@@ -352,7 +367,9 @@ public class Product {
                 + ", hierarchyLevel8='" + hierarchyLevel8 + '\''
                 + ", colourCode='" + colourCode + '\''
                 + ", outletProduct='" + outletProduct + '\''
-                + ", productCustomTax='" + productCustomTax + '\''
+                + ", productCustomTax='" + productCustomTax.toString() + '\''
+                + ", productDescriptions='" + productDescriptions.toString() + '\''
+                + ", alcoholPercentage='" + alcoholPercentage + '\''
                 + '}';
     }
 

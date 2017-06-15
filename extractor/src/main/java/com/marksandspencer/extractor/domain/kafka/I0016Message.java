@@ -149,6 +149,9 @@ public class I0016Message {
         @XStreamAlias("BaseUoM")
         private String baseUoM;
 
+        @XStreamAlias("AlcoholPercentage")
+        private String alcoholPercentage;
+
         public String getArticleNo() {
             return articleNo;
         }
@@ -237,11 +240,11 @@ public class I0016Message {
             this.colourCode = colourCode;
         }
 
-        public String getAllocationReplenishmentMethodOutlets() {
+        public String getaRMethodOutlets() {
             return aRMethodOutlets;
         }
 
-        public void setAllocationReplenishmentMethodOutlets(final String aRMethodOutlets) {
+        public void setaRMethodOutlets(final String aRMethodOutlets) {
             this.aRMethodOutlets = aRMethodOutlets;
         }
 
@@ -259,6 +262,14 @@ public class I0016Message {
 
         public void setBaseUoM(final String baseUoM) {
             this.baseUoM = baseUoM;
+        }
+
+        public String getAlcoholPercentage() {
+            return alcoholPercentage;
+        }
+
+        public void setAlcoholPercentage(final String alcoholPercentage) {
+            this.alcoholPercentage = alcoholPercentage;
         }
     }
 

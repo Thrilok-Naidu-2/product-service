@@ -28,7 +28,7 @@ public class I0016ParserTest {
 	@Test
 	public void checkOutletIsNFromEmpty() {
 		final I0016Message sapMessage = createBareMinimumI0016Message();
-		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setAllocationReplenishmentMethodOutlets("");
+		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setaRMethodOutlets("");
 		final List<Product> resultProductList = i0016Parser.parse(sapMessage);
 		assertTrue("Outlet product should be N instead of Y.", N_STRING.equals(resultProductList.get(0).getOutletProduct()));
 	}
@@ -36,7 +36,7 @@ public class I0016ParserTest {
 	@Test
 	public void checkOutletIsNFromNull() {
 		final I0016Message sapMessage = createBareMinimumI0016Message();
-		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setAllocationReplenishmentMethodOutlets(null);
+		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setaRMethodOutlets(null);
 		final List<Product> resultProductList = i0016Parser.parse(sapMessage);
 		assertTrue("Outlet product should be N instead Y.", N_STRING.equals(resultProductList.get(0).getOutletProduct()));
 	}
@@ -51,7 +51,7 @@ public class I0016ParserTest {
 	@Test
 	public void checkOutletIsYFromString() {
 		final I0016Message sapMessage = createBareMinimumI0016Message();
-		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setAllocationReplenishmentMethodOutlets(NON_EMPTY_STRING);
+		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setaRMethodOutlets(NON_EMPTY_STRING);
 		final List<Product> resultProductList = i0016Parser.parse(sapMessage);
 		assertTrue("Outlet product should be Y not N.", Y_STRING.equals(resultProductList.get(0).getOutletProduct()));
 	}
@@ -59,9 +59,9 @@ public class I0016ParserTest {
 	@Test
 	public void checkOutletIsNandN() {
 		final I0016Message sapMessage = createBareMinimumI0016Message();
-		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setAllocationReplenishmentMethodOutlets("");
+		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setaRMethodOutlets("");
 		final I0016Message.Article article = createBareMinimumArticle();
-		article.setAllocationReplenishmentMethodOutlets("");
+		article.setaRMethodOutlets("");
 		sapMessage.getPayload().getArticleHeader().getArticle().add(article);
 		final List<Product> resultProductList = i0016Parser.parse(sapMessage);
 		assertTrue("Outlet product should be N not Y.", N_STRING.equals(resultProductList.get(0).getOutletProduct()));
@@ -71,9 +71,9 @@ public class I0016ParserTest {
 	@Test
 	public void checkOutletIsYandY() {
 		final I0016Message sapMessage = createBareMinimumI0016Message();
-		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setAllocationReplenishmentMethodOutlets(NON_EMPTY_STRING);
+		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setaRMethodOutlets(NON_EMPTY_STRING);
 		final I0016Message.Article article = createBareMinimumArticle();
-		article.setAllocationReplenishmentMethodOutlets(NON_EMPTY_STRING);
+		article.setaRMethodOutlets(NON_EMPTY_STRING);
 		sapMessage.getPayload().getArticleHeader().getArticle().add(article);
 		final List<Product> resultProductList = i0016Parser.parse(sapMessage);
 		assertTrue("Outlet product should be Y instead of N.", Y_STRING.equals(resultProductList.get(0).getOutletProduct()));
@@ -83,9 +83,9 @@ public class I0016ParserTest {
 	@Test
 	public void checkOutletIsNandY() {
 		final I0016Message sapMessage = createBareMinimumI0016Message();
-		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setAllocationReplenishmentMethodOutlets("");
+		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setaRMethodOutlets("");
 		final I0016Message.Article article = createBareMinimumArticle();
-		article.setAllocationReplenishmentMethodOutlets(NON_EMPTY_STRING);
+		article.setaRMethodOutlets(NON_EMPTY_STRING);
 		sapMessage.getPayload().getArticleHeader().getArticle().add(article);
 		final List<Product> resultProductList = i0016Parser.parse(sapMessage);
 		assertTrue("Outlet product should be N not Y.", N_STRING.equals(resultProductList.get(0).getOutletProduct()));
@@ -95,7 +95,7 @@ public class I0016ParserTest {
 	@Test
 	public void checkOutletIsYandN() {
 		final I0016Message sapMessage = createBareMinimumI0016Message();
-		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setAllocationReplenishmentMethodOutlets(NON_EMPTY_STRING);
+		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setaRMethodOutlets(NON_EMPTY_STRING);
 		final I0016Message.Article article = createBareMinimumArticle();
 		sapMessage.getPayload().getArticleHeader().getArticle().add(article);
 		final List<Product> resultProductList = i0016Parser.parse(sapMessage);
@@ -106,7 +106,7 @@ public class I0016ParserTest {
 	@Test
 	public void checkWhitespaceIsRemovedFromColourCode() {
 		final I0016Message sapMessage = createBareMinimumI0016Message();
-		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setAllocationReplenishmentMethodOutlets(NON_EMPTY_STRING);
+		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setaRMethodOutlets(NON_EMPTY_STRING);
 		final I0016Message.Article article = createBareMinimumArticle();
 		article.setColourCode(" Y0 ");
 		sapMessage.getPayload().getArticleHeader().getArticle().add(article);
