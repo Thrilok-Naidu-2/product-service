@@ -81,7 +81,6 @@ public class I0016Parser {
 		product.setAlcoholPercentage(article.getAlcoholPercentage());
 		product.setBarcodes(findBarcodes(article));
 
-
 		for (I0016Message.HierarchyLevel hierarchyLevel : article.getHierarchyLevel()) {
 			if (hierarchyLevel.getHierarchyLevel().equals(hierarchyLevel8)) {
 				product.setHierarchyLevel8(hierarchyLevel.getHierarchyNode());

@@ -152,8 +152,8 @@ public class I0016Message {
         @XStreamAlias("AlcoholPercentage")
         private String alcoholPercentage;
 
-        @XStreamAlias("Site")
-        private Site site;
+//        @XStreamAlias("Site")
+//        private List<Site> site;
 
         public String getArticleNo() {
             return articleNo;
@@ -275,13 +275,13 @@ public class I0016Message {
             this.alcoholPercentage = alcoholPercentage;
         }
 
-        public Site getSite() {
-            return site;
-        }
-
-        public void setSite(final Site site) {
-            this.site = site;
-        }
+//        public List<Site> getSite() {
+//            return site;
+//        }
+//
+//        public void setSite(final List<Site> site) {
+//            this.site = site;
+//        }
 
         public Boolean containsAlcohol() {
             try {
@@ -392,18 +392,18 @@ public class I0016Message {
         }
     }
 
-    public static class Site {
-        @XStreamAlias("AgeRestrictionCode")
-        private String ageRestrictionCode;
-
-        public String getAgeRestrictionCode() {
-            return ageRestrictionCode;
-        }
-
-        public void setAgeRestrictionCode(final String ageRestrictionCode) {
-            this.ageRestrictionCode = ageRestrictionCode;
-        }
-    }
+//    public static class Site {
+//        @XStreamAlias("AgeRestrictionCode")
+//        private String ageRestrictionCode;
+//
+//        public String getAgeRestrictionCode() {
+//            return ageRestrictionCode;
+//        }
+//
+//        public void setAgeRestrictionCode(final String ageRestrictionCode) {
+//            this.ageRestrictionCode = ageRestrictionCode;
+//        }
+//    }
 
     public Header getHeader() {
         return header;
