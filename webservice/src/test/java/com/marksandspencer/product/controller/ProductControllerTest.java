@@ -54,7 +54,7 @@ public class ProductControllerTest {
 
 	private static final String LISTING_PATH = PRODUCT_SERVICE_PATH + "listing";
 
-	private static final String LISTINGS_ITEM_ID_PATH = LISTING_PATH + "/items";
+	private static final String LISTINGS_HIERARCHY_LEVEL_8_PATH = LISTING_PATH + "/items";
 
 	private static final String LISTINGS_STROKE_NUMBER_PATH = LISTING_PATH + "/strokes";
 
@@ -428,7 +428,7 @@ public class ProductControllerTest {
 				.queryParam(PARAMETER_PAGE_SIZE, PAGE_SIZE)
 				.body(JSON_HIERARCHY_LEVEL_8_LIST_START + HIERARCHY_LEVEL_8_1 + JSON_LIST_SEPARATOR + HIERARCHY_LEVEL_8_2 + JSON_LIST_OBJECT_END)
 		.when()
-				.post(DETAILS_HIERARCHY_LEVEL_8_PATH)
+				.post(LISTINGS_HIERARCHY_LEVEL_8_PATH)
 		.then()
 				.statusCode(SC_OK)
 				.body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCTS_LISTING_PAGED_200_SCHEMA_JSON));
@@ -449,14 +449,14 @@ public class ProductControllerTest {
 						+ "    <hierarchyLevel8>" + HIERARCHY_LEVEL_8_2 + "</hierarchyLevel8>\n"
 						+ "</products>")
 		.when()
-				.post(DETAILS_HIERARCHY_LEVEL_8_PATH)
+				.post(LISTINGS_HIERARCHY_LEVEL_8_PATH)
 		.then()
 				.statusCode(SC_OK)
 				.body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCTS_LISTING_PAGED_200_SCHEMA_JSON));
 	}
 
 	@Test
-	public void shouldGetProductsByPostItemIdsAndStrokeForJson() {
+	public void shouldGetProductsByPostHierarchyLevel8ValuesAndStrokeForJson() {
 		when(productService.getProductListingByAttributeWithOptionalFilter(pageRequest, ATTRIBUTE_HIERARCHY_LEVEL_8, Arrays.asList(HIERARCHY_LEVEL_8_1, HIERARCHY_LEVEL_8_2), ATTRIBUTE_STROKE_NUMBER, STROKE)).thenReturn(pagedProductList);
 
 		given()
@@ -467,7 +467,7 @@ public class ProductControllerTest {
 				.queryParam(PARAMETER_PAGE_SIZE, PAGE_SIZE)
 				.body(JSON_HIERARCHY_LEVEL_8_LIST_START + HIERARCHY_LEVEL_8_1 + JSON_LIST_SEPARATOR + HIERARCHY_LEVEL_8_2 + JSON_LIST_OBJECT_END)
 		.when()
-				.post(DETAILS_HIERARCHY_LEVEL_8_PATH)
+				.post(LISTINGS_HIERARCHY_LEVEL_8_PATH)
 		.then()
 				.statusCode(SC_OK)
 				.body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCTS_LISTING_PAGED_200_SCHEMA_JSON));
@@ -489,7 +489,7 @@ public class ProductControllerTest {
 						+ "    <hierarchyLevel8>" + HIERARCHY_LEVEL_8_2 + "</hierarchyLevel8>\n"
 						+ "</products>")
 		.when()
-				.post(LISTINGS_ITEM_ID_PATH)
+				.post(LISTINGS_HIERARCHY_LEVEL_8_PATH)
 		.then()
 				.statusCode(SC_OK)
 				.body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCTS_LISTING_PAGED_200_SCHEMA_JSON));

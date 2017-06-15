@@ -94,15 +94,15 @@ public class ProductController {
 		return new ResponseEntity<>(productService.getProductByProductId(productId), HttpStatus.OK);
 	}
 
-    /**
-     * Get Product based on barcode and status.
-     * @param barcode is a product identifier.
-     * @param status is product active.
-     * @return {@link Product}
-     */
+	/**
+	 * Get Product based on barcode and status.
+	 * @param barcode is a product identifier.
+	 * @param status is product active.
+	 * @return {@link Product}
+	 */
 	@RequestMapping(value = "/v1/details", method = RequestMethod.GET)
 	public ResponseEntity<Product> getProductByBarcodeAndStatus(@RequestParam(value = "barcode", required = false ) final String barcode,
-                                               @RequestParam(value = "status", required = false ) final String status) {
+																@RequestParam(value = "status", required = false ) final String status) {
 		return new ResponseEntity<>(productService.getProductByBarcodeAndStatus(barcode, status), HttpStatus.OK);
 	}
 
@@ -180,9 +180,9 @@ public class ProductController {
 	}
 
 	@RequestMapping(value = "/v1/details", method = RequestMethod.POST , consumes = {"application/json", "application/xml"})
-	public ResponseEntity getProductId(@Valid @RequestBody final ProductIds productIds) {
+	public ResponseEntity getProductId(@Valid @RequestBody final ProductIds productIds, @RequestParam(required = false, value = "stroke", defaultValue = "") final String stroke, @RequestParam(required = false, value = "colourCode", defaultValue = "") final String colourCode) {
 		validateSearchRequest(schemaProductIdsRequestPath, productIds);
-		return getProductsByAttributeValues(productIds);
+		return new ResponseEntity<>(new ProductsList(productService.getProductsByProductIdsFilterStrokeColourCode(productIds.getProductId(), stroke, colourCode)), HttpStatus.OK);
 	}
 
 	@RequestMapping(value = "/v1/details/barcodes", method = RequestMethod.POST , consumes = {"application/json", "application/xml"})
