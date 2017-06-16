@@ -25,6 +25,10 @@ public class ProductServiceImpl implements ProductService {
 
 	private final ProductRepository productRepository;
 
+	private static final String STROKE_NUMBER = "strokeNumber";
+
+	private static final String OUTLET_PRODUCT = "outletProduct";
+
 	public ProductServiceImpl(final ProductRepository productRepository) {
 		this.productRepository = productRepository;
 	}
@@ -129,7 +133,7 @@ public class ProductServiceImpl implements ProductService {
 		final List<Group> groups;
 		try {
 			if (groupingIsNested(grouping)) {
-				groups = getNestedGroupsByGroupingsWithAttributeWithOptionalFilter("strokeNumber", grouping, searchAttribute, searchValues, filter, filterValue);
+				groups = getNestedGroupsByGroupingsWithAttributeWithOptionalFilter(STROKE_NUMBER, grouping, searchAttribute, searchValues, filter, filterValue);
 			} else {
 				groups = getSingleGroupsByGroupingWithAttributeWithOptionalFilter(grouping, searchAttribute, searchValues, filter, filterValue);
 			}
@@ -157,19 +161,19 @@ public class ProductServiceImpl implements ProductService {
 	@Override
 	public List<Product> getProductsByBarcodesFilterStrokeColourCodeAndReplenishmentMethod(final List<String> barcodes, final String stroke, final String colourCode, final String replenishmentMethod) {
 		if (!stroke.isEmpty() && !colourCode.isEmpty() && !replenishmentMethod.isEmpty()) {
-			return productRepository.findByFilteredAttributeIn("barcode", barcodes, "strokeNumber", stroke, "colourCode", colourCode, "outletProduct", replenishmentMethod);
+			return productRepository.findByFilteredAttributeIn("barcode", barcodes, STROKE_NUMBER, stroke, "colourCode", colourCode, OUTLET_PRODUCT, replenishmentMethod);
 		} else if (!stroke.isEmpty() && !colourCode.isEmpty()) {
 			return productRepository.findByBarcodeInAndStrokeNumberAndColourCode(barcodes, stroke, colourCode);
 		} else if (!stroke.isEmpty() && !replenishmentMethod.isEmpty()) {
-			return productRepository.findByFilteredAttributeIn("barcode", barcodes, "strokeNumber", stroke, "outletProduct", replenishmentMethod);
+			return productRepository.findByFilteredAttributeIn("barcode", barcodes, STROKE_NUMBER, stroke, OUTLET_PRODUCT, replenishmentMethod);
 		} else if (!colourCode.isEmpty() && !replenishmentMethod.isEmpty()) {
-			return productRepository.findByFilteredAttributeIn("barcode", barcodes, "colourCode", colourCode, "outletProduct", replenishmentMethod);
+			return productRepository.findByFilteredAttributeIn("barcode", barcodes, "colourCode", colourCode, OUTLET_PRODUCT, replenishmentMethod);
 		} else if (!stroke.isEmpty()) {
 			return productRepository.findByBarcodeInAndStrokeNumber(barcodes, stroke);
 		} else if (!colourCode.isEmpty()) {
 			return productRepository.findByBarcodeInAndColourCode(barcodes, colourCode);
 		} else if (!replenishmentMethod.isEmpty()) {
-			return productRepository.findByFilteredAttributeIn("barcode", barcodes, "outletProduct", replenishmentMethod);
+			return productRepository.findByFilteredAttributeIn("barcode", barcodes, OUTLET_PRODUCT, replenishmentMethod);
 		} else {
 			return productRepository.findByBarcodeIn(barcodes);
 		}
@@ -178,19 +182,19 @@ public class ProductServiceImpl implements ProductService {
 	@Override
 	public List<Product> getProductsByProductIdsFilterStrokeColourCodeAndReplenishmentMethod(final List<String> productIds, final String stroke, final String colourCode, final String replenishmentMethod) {
 		if (!stroke.isEmpty() && !colourCode.isEmpty() && !replenishmentMethod.isEmpty()) {
-			return productRepository.findByFilteredAttributeIn("_id", productIds, "strokeNumber", stroke, "colourCode", colourCode, "outletProduct", replenishmentMethod);
+			return productRepository.findByFilteredAttributeIn("_id", productIds, STROKE_NUMBER, stroke, "colourCode", colourCode, OUTLET_PRODUCT, replenishmentMethod);
 		} else if (!stroke.isEmpty() && !colourCode.isEmpty()) {
 			return productRepository.findByProductIdInAndStrokeNumberAndColourCode(productIds, stroke, colourCode);
-		} else if (!stroke.isEmpty() &&!replenishmentMethod.isEmpty()) {
-			return productRepository.findByFilteredAttributeIn("_id", productIds, "strokeNumber", stroke, "outletProduct", replenishmentMethod);
-		}  else if (!colourCode.isEmpty() &&!replenishmentMethod.isEmpty()) {
-			return productRepository.findByFilteredAttributeIn("_id", productIds, "colourCode", colourCode, "outletProduct", replenishmentMethod);
+		} else if (!stroke.isEmpty() && !replenishmentMethod.isEmpty()) {
+			return productRepository.findByFilteredAttributeIn("_id", productIds, STROKE_NUMBER, stroke, OUTLET_PRODUCT, replenishmentMethod);
+		}  else if (!colourCode.isEmpty() && !replenishmentMethod.isEmpty()) {
+			return productRepository.findByFilteredAttributeIn("_id", productIds, "colourCode", colourCode, OUTLET_PRODUCT, replenishmentMethod);
 		} else if (!stroke.isEmpty()) {
 			return productRepository.findByProductIdInAndStrokeNumber(productIds, stroke);
 		} else if (!colourCode.isEmpty()) {
 			return productRepository.findByProductIdInAndColourCode(productIds, colourCode);
 		} else if (!replenishmentMethod.isEmpty()) {
-			return productRepository.findByFilteredAttributeIn("_id", productIds, "outletProduct", replenishmentMethod);
+			return productRepository.findByFilteredAttributeIn("_id", productIds, OUTLET_PRODUCT, replenishmentMethod);
 		} else {
 			return productRepository.findByProductIdIn(productIds);
 		}

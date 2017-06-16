@@ -43,6 +43,7 @@ public interface ProductRepository extends MongoRepository<Product, String>, Pro
 
 	@Query(value = "{?0 : {$in : ?1}, ?2: {$eq : ?3}}")
 	List<Product> findByFilteredAttributeIn(String attribute, List<String> values, String filterAttribute, String filterValue);
+
 	/**
 	 * Get a list of products from a list of barcodes.
 	 *
