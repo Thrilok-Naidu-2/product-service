@@ -844,6 +844,11 @@
                         <IntlArticleNo>06478636</IntlArticleNo>
                         <IntlArticleNoCat>Z1</IntlArticleNoCat>
                     </EAN>
+                    <EAN>
+                        <Function>005</Function>
+                        <IntlArticleNo>06478632</IntlArticleNo>
+                        <IntlArticleNoCat>Z2</IntlArticleNoCat>
+                    </EAN>
                     <UoMArtText>
                         <ArticleNo>000000065544332211</ArticleNo>
                         <Function>005</Function>

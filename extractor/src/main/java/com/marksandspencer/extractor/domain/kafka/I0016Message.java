@@ -321,8 +321,8 @@ public class I0016Message {
 
     public static class Uom {
 
-        @XStreamAlias("EAN")
-        private Ean ean;
+        @XStreamImplicit(itemFieldName = "EAN")
+        private List<Ean> ean;
 
         @XStreamAlias("UoM")
         private String uomName;
@@ -330,11 +330,11 @@ public class I0016Message {
         @XStreamAlias("UoMArtText")
         private UoMArtText uoMArtText;
 
-        public Ean getEan() {
+        public List<Ean> getEan() {
             return ean;
         }
 
-        public void setEan(final Ean ean) {
+        public void setEan(final List<Ean> ean) {
             this.ean = ean;
         }
 

@@ -120,9 +120,11 @@ public class I0016ParserTest {
 		final I0016Message sapMessage = createBareMinimumI0016Message();
 		final List<I0016Message.Uom> uomList = new ArrayList<>();
 		final I0016Message.Uom uom = new I0016Message.Uom();
+		final List<I0016Message.Ean> eanList = new ArrayList<>();
 		final I0016Message.Ean ean = new I0016Message.Ean();
 		ean.setIntlArticleNo("1234566");
-		uom.setEan(ean);
+		eanList.add(ean);
+		uom.setEan(eanList);
 		uomList.add(uom);
 		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setUomList(uomList);
 
@@ -135,15 +137,18 @@ public class I0016ParserTest {
 		final I0016Message sapMessage = createBareMinimumI0016Message();
 		final List<I0016Message.Uom> uomList = new ArrayList<>();
 		final I0016Message.Uom uom = new I0016Message.Uom();
+		final List<I0016Message.Ean> eanList = new ArrayList<>();
 		final I0016Message.Ean ean = new I0016Message.Ean();
 		ean.setIntlArticleNo("1234566");
-		uom.setEan(ean);
+		eanList.add(ean);
+		eanList.add(ean);
+		uom.setEan(eanList);
 		uomList.add(uom);
 		uomList.add(uom);
 		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setUomList(uomList);
 
 		final List<Product> resultProductList = i0016Parser.parse(sapMessage);
-		assertEquals("Number of barcodes is not matching", 2, resultProductList.get(0).getBarcodes().size());
+		assertEquals("Number of barcodes is not matching", 4, resultProductList.get(0).getBarcodes().size());
 	}
 
 	@Test
@@ -151,9 +156,11 @@ public class I0016ParserTest {
 		final I0016Message sapMessage = createBareMinimumI0016Message();
 		final List<I0016Message.Uom> uomList = new ArrayList<>();
 		final I0016Message.Uom uom = new I0016Message.Uom();
+		final List<I0016Message.Ean> eanList = new ArrayList<>();
 		final I0016Message.Ean ean = new I0016Message.Ean();
 		ean.setIntlArticleNo("1234566");
-		uom.setEan(ean);
+		eanList.add(ean);
+		uom.setEan(eanList);
 		uomList.add(uom);
 		// This Uom has no EAN so should not be stored
 		uomList.add(new I0016Message.Uom());
