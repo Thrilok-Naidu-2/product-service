@@ -20,6 +20,7 @@ import org.junit.runner.RunWith;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.context.embedded.LocalServerPort;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.data.mongodb.core.MongoTemplate;
 import org.springframework.http.MediaType;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.junit4.SpringRunner;
@@ -36,6 +37,9 @@ import static org.apache.http.HttpStatus.SC_OK;
 import static org.hamcrest.Matchers.is;
 import static org.hamcrest.core.IsEqual.equalTo;
 import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
+import static org.springframework.data.mongodb.core.query.Criteria.where;
+import static org.springframework.data.mongodb.core.query.Query.query;
+import static org.springframework.data.mongodb.core.query.Update.update;
 
 /**
  * These tests are to check the whole pipeline, from populating the database to what the API returns.
@@ -121,6 +125,9 @@ public class DownstreamIntegrationTest {
 	@Autowired
 	private SecurityConfig securityConfig;
 
+	@Autowired
+	private MongoTemplate mongoTemplate;
+
 	@LocalServerPort
 	private int port;
 
@@ -156,6 +163,7 @@ public class DownstreamIntegrationTest {
 		initialData = (int) productRepository.count();
 		productRepository.save(testService);
 		newlyCreatedProducts.add(testService);
+		mongoTemplate.updateMulti(query(where("_id").is("1234")), update("outletProduct", "N"), Product.class);
 	}
 
 	@After
