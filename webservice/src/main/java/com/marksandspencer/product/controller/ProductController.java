@@ -150,10 +150,11 @@ public class ProductController {
 					value = "Sorting criteria in the format: property(,asc|desc). "
 							+ "Default sort order is ascending. "
 							+ "Multiple sort criteria are supported.")})
-	public ResponseEntity getListingsByHierarchyLevel8WithStrokeFilter(final Pageable pageable, @Valid @RequestBody final HierarchyLevel8Values hierarchyLevel8Values, @RequestParam(required = false, value = "stroke", defaultValue = "") final String strokeNumber) {
+	public ResponseEntity getListingsByHierarchyLevel8WithStrokeFilter(final Pageable pageable, @Valid @RequestBody final HierarchyLevel8Values hierarchyLevel8Values, @RequestParam(required = false, value = "stroke", defaultValue = "") final String strokeNumber,
+																		@RequestParam(required = false, value = "replenishmentMethod", defaultValue = "") final String replenishmentMethod) {
 		validateSearchRequest(schemaHierarchyLevel8ValuesRequestPath, hierarchyLevel8Values);
 		final Pageable limitedPageable = new PageRequest(pageable.getPageNumber(), Math.min(pageable.getPageSize(), maximumPageSizePostHierarchyLevel8Values), pageable.getSort());
-		return getProductListingByAttributeValuesWithOptionalFilter(limitedPageable, hierarchyLevel8Values, "strokeNumber", strokeNumber);
+		return getProductListingByAttributeValuesWithOptionalFilter(limitedPageable, hierarchyLevel8Values, "strokeNumber", strokeNumber, "outletProduct", convertReplenishmentMethod(replenishmentMethod));
 	}
 
 	@RequestMapping(value = "/v1/listing/strokes", params = "grouping", method = RequestMethod.POST, produces = "application/json")
@@ -173,10 +174,11 @@ public class ProductController {
 					value = "Sorting criteria in the format: property(,asc|desc). "
 							+ "Default sort order is ascending. "
 							+ "Multiple sort criteria are supported.")})
-	public ResponseEntity getListingsByStrokeNumberWithColourCodeFilter(final Pageable pageable, @Valid @RequestBody final StrokeNumbers strokeNumbers, @RequestParam(required = false, value = "colourCode", defaultValue = "") final String colourCode) {
+	public ResponseEntity getListingsByStrokeNumberWithColourCodeFilter(final Pageable pageable, @Valid @RequestBody final StrokeNumbers strokeNumbers, @RequestParam(required = false, value = "colourCode", defaultValue = "") final String colourCode,
+																		@RequestParam(required = false, value = "replenishmentMethod", defaultValue = "") final String replenishmentMethod) {
 		validateSearchRequest(schemaStrokeNumbersRequestPath, strokeNumbers);
 		final Pageable limitedPageable = new PageRequest(pageable.getPageNumber(), Math.min(pageable.getPageSize(), maximumPageSizePostHierarchyLevel8Values), pageable.getSort());
-		return getProductListingByAttributeValuesWithOptionalFilter(limitedPageable, strokeNumbers, "colourCode", colourCode);
+		return getProductListingByAttributeValuesWithOptionalFilter(limitedPageable, strokeNumbers, "colourCode", colourCode, "outletProduct", convertReplenishmentMethod(replenishmentMethod));
 	}
 
 	@RequestMapping(value = "/v1/details", method = RequestMethod.POST , consumes = {"application/json", "application/xml"})
