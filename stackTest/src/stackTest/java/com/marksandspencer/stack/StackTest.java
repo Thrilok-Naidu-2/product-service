@@ -90,7 +90,7 @@ public class StackTest {
 				.then().statusCode(HttpStatus.OK.value())
 				.and().body("productId", equalTo(sampleProdId))
 				// product should have correct description
-				.and().body("productDescription", equalTo(dynamicAttributeValue));
+				.and().body("weight", equalTo(dynamicAttributeValue));
 	}
 
 	private void simpleSend(final String editedMessage) {
@@ -107,7 +107,7 @@ public class StackTest {
 			final DocumentBuilder db = dbf.newDocumentBuilder();
 			final Document doc = db.parse(sampleResourceUri.getPath());
 			sampleProdId = doc.getElementsByTagName("ArticleNo").item(0).getTextContent();
-			final NodeList list = doc.getElementsByTagName("ArticleDesc");
+			final NodeList list = doc.getElementsByTagName("Weight");
 			for (int i = 0; i < list.getLength(); i++) {
 				list.item(i).setTextContent(dynamicAttributeValue);
 			}

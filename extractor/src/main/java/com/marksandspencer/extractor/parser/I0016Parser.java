@@ -106,7 +106,9 @@ public class I0016Parser {
 		final List<String> barcodes = new ArrayList<>();
 		for (I0016Message.Uom uom : article.getUomList()) {
 			if (uom.getEan() != null) {
-				barcodes.add(uom.getEan().getIntlArticleNo());
+				for (I0016Message.Ean ean : uom.getEan()) {
+					barcodes.add(ean.getIntlArticleNo());
+				}
 			}
 		}
 		return barcodes;
