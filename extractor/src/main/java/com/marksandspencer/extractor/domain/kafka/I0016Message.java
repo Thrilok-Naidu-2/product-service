@@ -152,6 +152,9 @@ public class I0016Message {
         @XStreamAlias("AlcoholPercentage")
         private String alcoholPercentage;
 
+//        @XStreamAlias("Site")
+//        private List<Site> site;
+
         public String getArticleNo() {
             return articleNo;
         }
@@ -271,6 +274,22 @@ public class I0016Message {
         public void setAlcoholPercentage(final String alcoholPercentage) {
             this.alcoholPercentage = alcoholPercentage;
         }
+
+//        public List<Site> getSite() {
+//            return site;
+//        }
+//
+//        public void setSite(final List<Site> site) {
+//            this.site = site;
+//        }
+
+        public Boolean containsAlcohol() {
+            try {
+                return alcoholPercentage == null ? null : Double.parseDouble(alcoholPercentage) > 0;
+            } catch (NumberFormatException e) {
+                return null;
+            }
+        }
     }
 
     public static class Ean {
@@ -372,6 +391,19 @@ public class I0016Message {
             this.articleDesc = articleDesc;
         }
     }
+
+//    public static class Site {
+//        @XStreamAlias("AgeRestrictionCode")
+//        private String ageRestrictionCode;
+//
+//        public String getAgeRestrictionCode() {
+//            return ageRestrictionCode;
+//        }
+//
+//        public void setAgeRestrictionCode(final String ageRestrictionCode) {
+//            this.ageRestrictionCode = ageRestrictionCode;
+//        }
+//    }
 
     public Header getHeader() {
         return header;
