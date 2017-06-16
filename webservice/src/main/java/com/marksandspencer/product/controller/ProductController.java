@@ -54,9 +54,11 @@ public class ProductController {
 
 	private final String schemaProductIdsRequestPath = ramlRequestPath + "/request-details-products-productIds.schema.json";
 
-	private final String schemaHierarchyLevel8ValuesRequestPath = ramlRequestPath + "/request-details-products-hierarchy-level-8-values.schema.json";
+	private final String schemaHierarchyLevel8ValuesRequestPath = ramlRequestPath + "/request-post-hierarchy-level-8-values.schema.json";
 
 	private final String schemaBarcodesRequestPath = ramlRequestPath + "/request-details-products-barcodes.schema.json";
+
+	private final String schemaStrokeNumbersRequestPath = ramlRequestPath + "/request-post-stroke-numbers.schema.json";
 
 	ProductController(final ProductService productService) {
 		this.productService = productService;
@@ -92,15 +94,15 @@ public class ProductController {
 		return new ResponseEntity<>(productService.getProductByProductId(productId), HttpStatus.OK);
 	}
 
-    /**
-     * Get Product based on barcode and status.
-     * @param barcode is a product identifier.
-     * @param status is product active.
-     * @return {@link Product}
-     */
+	/**
+	 * Get Product based on barcode and status.
+	 * @param barcode is a product identifier.
+	 * @param status is product active.
+	 * @return {@link Product}
+	 */
 	@RequestMapping(value = "/v1/details", method = RequestMethod.GET)
 	public ResponseEntity<Product> getProductByBarcodeAndStatus(@RequestParam(value = "barcode", required = false ) final String barcode,
-                                               @RequestParam(value = "status", required = false ) final String status) {
+																@RequestParam(value = "status", required = false ) final String status) {
 		return new ResponseEntity<>(productService.getProductByBarcodeAndStatus(barcode, status), HttpStatus.OK);
 	}
 
@@ -131,18 +133,50 @@ public class ProductController {
 		return new ResponseEntity(productList, HttpStatus.OK);
 	}
 
-	@RequestMapping(value = "/v1/listing/items", method = RequestMethod.POST, produces = "application/json")
+	@RequestMapping(value = "/v1/listing/items", params = "grouping", method = RequestMethod.POST, produces = "application/json")
 	public ResponseEntity<GroupList> getGroupsByGroupingWithHierarchyLevel8WithOptionalStrokeFilter(
 			@RequestParam(value = "grouping", required = true) final String grouping, @RequestParam(required = false, value = "stroke", defaultValue = "") final String strokeNumber, @Valid @RequestBody final HierarchyLevel8Values hierarchyLevel8Values) {
 		final GroupList groups = productService.getGroupsByGroupingWithAttributeWithOptionalFilter(grouping, "hierarchyLevel8", hierarchyLevel8Values.getHierarchyLevel8(), "strokeNumber", strokeNumber);
 		return new ResponseEntity(groups, HttpStatus.OK);
 	}
 
-	@RequestMapping(value = "/v1/listing/strokes", method = RequestMethod.POST, produces = "application/json")
+	@RequestMapping(value = "/v1/listing/items", method = RequestMethod.POST , consumes = {"application/json", "application/xml"}, produces = {"application/json"})
+	@ApiImplicitParams({
+			@ApiImplicitParam(name = "page", dataType = "integer", paramType = "query",
+					value = "Results page you want to retrieve (0..N)"),
+			@ApiImplicitParam(name = "size", dataType = "integer", paramType = "query",
+					value = "Number of records per page."),
+			@ApiImplicitParam(name = "sort", allowMultiple = true, dataType = "string", paramType = "query",
+					value = "Sorting criteria in the format: property(,asc|desc). "
+							+ "Default sort order is ascending. "
+							+ "Multiple sort criteria are supported.")})
+	public ResponseEntity getListingsByHierarchyLevel8WithStrokeFilter(final Pageable pageable, @Valid @RequestBody final HierarchyLevel8Values hierarchyLevel8Values, @RequestParam(required = false, value = "stroke", defaultValue = "") final String strokeNumber) {
+		validateSearchRequest(schemaHierarchyLevel8ValuesRequestPath, hierarchyLevel8Values);
+		final Pageable limitedPageable = new PageRequest(pageable.getPageNumber(), Math.min(pageable.getPageSize(), maximumPageSizePostHierarchyLevel8Values), pageable.getSort());
+		return getProductListingByAttributeValuesWithOptionalFilter(limitedPageable, hierarchyLevel8Values, "strokeNumber", strokeNumber);
+	}
+
+	@RequestMapping(value = "/v1/listing/strokes", params = "grouping", method = RequestMethod.POST, produces = "application/json")
 	public ResponseEntity<GroupList> getGroupsByGroupingWithStrokeNumberWithOptionalColourCodeFilter(
 			@RequestParam(value = "grouping", required = true) final String grouping, @RequestParam(required = false, value = "colourCode", defaultValue = "") final String colourCode, @Valid @RequestBody final StrokeNumbers strokeNumbers) {
-		final GroupList groups = productService.getGroupsByGroupingWithAttributeWithOptionalFilter(grouping, "strokeNumber", strokeNumbers.getStrokeNumbers(), "colourCode", colourCode);
+		final GroupList groups = productService.getGroupsByGroupingWithAttributeWithOptionalFilter(grouping, "strokeNumber", strokeNumbers.getStrokeNumber(), "colourCode", colourCode);
 		return new ResponseEntity(groups, HttpStatus.OK);
+	}
+
+	@RequestMapping(value = "/v1/listing/strokes", method = RequestMethod.POST , consumes = {"application/json", "application/xml"}, produces = {"application/json"})
+	@ApiImplicitParams({
+			@ApiImplicitParam(name = "page", dataType = "integer", paramType = "query",
+					value = "Results page you want to retrieve (0..N)"),
+			@ApiImplicitParam(name = "size", dataType = "integer", paramType = "query",
+					value = "Number of records per page."),
+			@ApiImplicitParam(name = "sort", allowMultiple = true, dataType = "string", paramType = "query",
+					value = "Sorting criteria in the format: property(,asc|desc). "
+							+ "Default sort order is ascending. "
+							+ "Multiple sort criteria are supported.")})
+	public ResponseEntity getListingsByStrokeNumberWithColourCodeFilter(final Pageable pageable, @Valid @RequestBody final StrokeNumbers strokeNumbers, @RequestParam(required = false, value = "colourCode", defaultValue = "") final String colourCode) {
+		validateSearchRequest(schemaStrokeNumbersRequestPath, strokeNumbers);
+		final Pageable limitedPageable = new PageRequest(pageable.getPageNumber(), Math.min(pageable.getPageSize(), maximumPageSizePostHierarchyLevel8Values), pageable.getSort());
+		return getProductListingByAttributeValuesWithOptionalFilter(limitedPageable, strokeNumbers, "colourCode", colourCode);
 	}
 
 	@RequestMapping(value = "/v1/details", method = RequestMethod.POST , consumes = {"application/json", "application/xml"})

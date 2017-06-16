@@ -143,6 +143,18 @@ public class I0016Message {
         @XStreamAlias("ARMethodOutlets")
         private String aRMethodOutlets;
 
+        @XStreamAlias("CommodityCode")
+        private String commodityCode;
+
+        @XStreamAlias("BaseUoM")
+        private String baseUoM;
+
+        @XStreamAlias("AlcoholPercentage")
+        private String alcoholPercentage;
+
+//        @XStreamAlias("Site")
+//        private List<Site> site;
+
         public String getArticleNo() {
             return articleNo;
         }
@@ -231,12 +243,52 @@ public class I0016Message {
             this.colourCode = colourCode;
         }
 
-        public String getAllocationReplenishmentMethodOutlets() {
+        public String getaRMethodOutlets() {
             return aRMethodOutlets;
         }
 
-        public void setAllocationReplenishmentMethodOutlets(final String aRMethodOutlets) {
+        public void setaRMethodOutlets(final String aRMethodOutlets) {
             this.aRMethodOutlets = aRMethodOutlets;
+        }
+
+        public String getCommodityCode() {
+            return commodityCode;
+        }
+
+        public void setCommodityCode(final String commodityCode) {
+            this.commodityCode = commodityCode;
+        }
+
+        public String getBaseUoM() {
+            return baseUoM;
+        }
+
+        public void setBaseUoM(final String baseUoM) {
+            this.baseUoM = baseUoM;
+        }
+
+        public String getAlcoholPercentage() {
+            return alcoholPercentage;
+        }
+
+        public void setAlcoholPercentage(final String alcoholPercentage) {
+            this.alcoholPercentage = alcoholPercentage;
+        }
+
+//        public List<Site> getSite() {
+//            return site;
+//        }
+//
+//        public void setSite(final List<Site> site) {
+//            this.site = site;
+//        }
+
+        public Boolean containsAlcohol() {
+            try {
+                return alcoholPercentage == null ? null : Double.parseDouble(alcoholPercentage) > 0;
+            } catch (NumberFormatException e) {
+                return null;
+            }
         }
     }
 
@@ -253,17 +305,53 @@ public class I0016Message {
         }
     }
 
+    public static class UoMArtText {
+
+        @XStreamAlias("UoMArticleDesc")
+        private String uoMArticleDesc;
+
+        public String getUoMArticleDesc() {
+            return uoMArticleDesc;
+        }
+
+        public void setUoMArticleDesc(final String uoMArticleDesc) {
+            this.uoMArticleDesc = uoMArticleDesc;
+        }
+    }
+
     public static class Uom {
 
-        @XStreamAlias("EAN")
-        private Ean ean;
+        @XStreamImplicit(itemFieldName = "EAN")
+        private List<Ean> ean;
 
-        public Ean getEan() {
+        @XStreamAlias("UoM")
+        private String uomName;
+
+        @XStreamAlias("UoMArtText")
+        private UoMArtText uoMArtText;
+
+        public List<Ean> getEan() {
             return ean;
         }
 
-        public void setEan(final Ean ean) {
+        public void setEan(final List<Ean> ean) {
             this.ean = ean;
+        }
+
+        public String getUomName() {
+            return uomName;
+        }
+
+        public void setUomName(final String uomName) {
+            this.uomName = uomName;
+        }
+
+        public UoMArtText getUoMArtText() {
+            return uoMArtText;
+        }
+
+        public void setUoMArtText(final UoMArtText uoMArtText) {
+            this.uoMArtText = uoMArtText;
         }
     }
 
@@ -303,6 +391,19 @@ public class I0016Message {
             this.articleDesc = articleDesc;
         }
     }
+
+//    public static class Site {
+//        @XStreamAlias("AgeRestrictionCode")
+//        private String ageRestrictionCode;
+//
+//        public String getAgeRestrictionCode() {
+//            return ageRestrictionCode;
+//        }
+//
+//        public void setAgeRestrictionCode(final String ageRestrictionCode) {
+//            this.ageRestrictionCode = ageRestrictionCode;
+//        }
+//    }
 
     public Header getHeader() {
         return header;
