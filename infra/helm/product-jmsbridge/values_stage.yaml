@@ -5,7 +5,7 @@ pullsecret: servicesimagepullsecret
 svcPort: http
 resources:
   requests:
-    memory: 2Gi
+    memory: 3Gi
     cpu: 500m
 flumeconf: /opt/flume/flume-config-stage.conf
-flumejvm: -Xmx1600m
+flumejvm: -Xmx2432m
