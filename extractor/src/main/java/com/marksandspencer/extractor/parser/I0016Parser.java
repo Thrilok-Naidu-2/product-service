@@ -5,9 +5,11 @@ import com.marksandspencer.extractor.domain.kafka.ProductConstants;
 import com.marksandspencer.extractor.domain.persistence.Product;
 import com.marksandspencer.extractor.domain.persistence.ProductCustomTax;
 import com.marksandspencer.extractor.domain.persistence.ProductRestrictions;
+import org.apache.commons.lang.StringUtils;
 import org.springframework.stereotype.Component;
 
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.List;
 
 @Component
@@ -23,16 +25,18 @@ public class I0016Parser {
 				&& i0016Message.getPayload().getArticleHeader().getArticle().size() > 0) {
 
 			final I0016Message.ArticleHeader articleHeader = i0016Message.getPayload().getArticleHeader();
-			for (I0016Message.Article article : articleHeader.getArticle()) {
-				if (isArticleCategoryToProcess(article.getArticleCategory())) {
+			if (notEmptyCollection(articleHeader.getArticle())) {
+				for (I0016Message.Article article : articleHeader.getArticle()) {
+					if (isArticleCategoryToProcess(article.getArticleCategory())) {
 
-					final Product product = createProduct(i0016Message, articleHeader, article);
-					final ProductCustomTax productCustomTax = createProductCustomTax(article);
-					final ProductRestrictions productRestrictions = createProductRestrictions(article);
+						final Product product = createProduct(i0016Message, articleHeader, article);
+						final ProductCustomTax productCustomTax = createProductCustomTax(article);
+						final ProductRestrictions productRestrictions = createProductRestrictions(article);
 
-					product.setProductCustomTax(productCustomTax);
-					product.setProductRestrictions(productRestrictions);
-					productList.add(product);
+						product.setProductCustomTax(productCustomTax);
+						product.setProductRestrictions(productRestrictions);
+						productList.add(product);
+					}
 				}
 			}
 		}
@@ -81,30 +85,39 @@ public class I0016Parser {
 		product.setAlcoholPercentage(article.getAlcoholPercentage());
 		product.setBarcodes(findBarcodes(article));
 
-		for (I0016Message.HierarchyLevel hierarchyLevel : article.getHierarchyLevel()) {
-			if (hierarchyLevel.getHierarchyLevel().equals(hierarchyLevel8)) {
-				product.setHierarchyLevel8(hierarchyLevel.getHierarchyNode());
+		if (notEmptyCollection(article.getHierarchyLevel())) {
+			for (I0016Message.HierarchyLevel hierarchyLevel : article.getHierarchyLevel()) {
+				if (hierarchyLevel.getHierarchyLevel().equals(hierarchyLevel8)) {
+					product.setHierarchyLevel8(hierarchyLevel.getHierarchyNode());
+				}
 			}
 		}
 		return product;
 	}
 
+
 	private List<Product.Description> createProductDescriptions(final I0016Message i0016Message, final I0016Message.Article article) {
 		final List<Product.Description> productDescriptions = new ArrayList<>();
 		// This is the article description aka the 'long' description
-		Product.Description description = new Product.Description();
-		description.setTextDescType(Product.TextDescType.LONG);
-		description.setTextDesc(article.getArticleDescription() != null ? article.getArticleDescription().getArticleDesc() : null);
-		productDescriptions.add(description);
+		if (article.getArticleDescription() != null && article.getArticleDescription().getArticleDesc() != null) {
+			final Product.Description description = new Product.Description();
+			description.setTextDescType(Product.TextDescType.LONG);
+			description.setTextDesc(article.getArticleDescription().getArticleDesc());
+			productDescriptions.add(description);
+		}
 		// check if there is a base UoM
 		// if so then will match it. if not then skip
-		if (article.getBaseUoM() != null && !article.getBaseUoM().isEmpty()) {
-			for (I0016Message.Uom uom : article.getUomList()) {
-				if (article.getBaseUoM().equals(uom.getUomName())) {
-					description = new Product.Description();
-					description.setTextDesc(uom.getUoMArtText().getUoMArticleDesc());
-					description.setTextDescType(Product.TextDescType.TILL);
-					productDescriptions.add(description);
+		if (StringUtils.isNotBlank(article.getBaseUoM())) {
+			if (notEmptyCollection(article.getUomList())) {
+				for (I0016Message.Uom uom : article.getUomList()) {
+					if (StringUtils.equals(article.getBaseUoM(), uom.getUomName())
+							&& uom.getUoMArtText() != null
+							&& uom.getUoMArtText().getUoMArticleDesc() != null) {
+						final Product.Description description = new Product.Description();
+						description.setTextDesc(uom.getUoMArtText().getUoMArticleDesc());
+						description.setTextDescType(Product.TextDescType.TILL);
+						productDescriptions.add(description);
+					}
 				}
 			}
 		}
@@ -113,10 +126,12 @@ public class I0016Parser {
 
 	private List<String> findBarcodes(final I0016Message.Article article) {
 		final List<String> barcodes = new ArrayList<>();
-		for (I0016Message.Uom uom : article.getUomList()) {
-			if (uom.getEan() != null) {
-				for (I0016Message.Ean ean : uom.getEan()) {
-					barcodes.add(ean.getIntlArticleNo());
+		if (notEmptyCollection(article.getUomList())) {
+			for (I0016Message.Uom uom : article.getUomList()) {
+				if (notEmptyCollection(uom.getEan())) {
+					for (I0016Message.Ean ean : uom.getEan()) {
+						barcodes.add(ean.getIntlArticleNo());
+					}
 				}
 			}
 		}
@@ -131,11 +146,21 @@ public class I0016Parser {
 	 * @return true if the article should be processed
 	 */
 	private boolean isArticleCategoryToProcess(final String articleCategory) {
-		return articleCategory.equals("00") || articleCategory.equals("02") || articleCategory.equals("10");
+		return StringUtils.equals(articleCategory, "00")
+				|| StringUtils.equals(articleCategory, "02")
+				|| StringUtils.equals(articleCategory, "10");
 	}
 
 	private String trimField(final String field) {
 		return (field == null || field.isEmpty()) ? field : field.trim();
+	}
+
+	private boolean notEmptyCollection(final Collection collection) {
+		if (collection != null && !collection.isEmpty()) {
+			return true;
+		} else {
+			return false;
+		}
 	}
 
 }
