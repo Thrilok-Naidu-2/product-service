@@ -1,5 +1,6 @@
 package com.marksandspencer.product;
 
+import com.marksandspencer.product.configuration.SecurityConfig;
 import com.marksandspencer.product.factory.ProductFactory;
 import com.marksandspencer.product.service.ProductService;
 import com.netflix.hystrix.Hystrix;
@@ -9,8 +10,10 @@ import io.restassured.config.SSLConfig;
 import io.restassured.http.ContentType;
 import org.apache.http.HttpStatus;
 import org.junit.AfterClass;
+import org.junit.Before;
 import org.junit.Test;
 import org.junit.runner.RunWith;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.context.embedded.LocalServerPort;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.mock.mockito.MockBean;
@@ -22,6 +25,7 @@ import org.springframework.test.context.junit4.SpringRunner;
 import java.util.Arrays;
 import java.util.List;
 
+import static io.restassured.RestAssured.basic;
 import static io.restassured.RestAssured.given;
 import static org.hamcrest.core.IsEqual.equalTo;
 import static org.mockito.Matchers.anyList;
@@ -63,6 +67,18 @@ public class AcceptanceTest {
 	private final String getProductByProductId = "details";
 
 	private final RestAssuredConfig relaxedValidationConfig = RestAssured.config().sslConfig(new SSLConfig().relaxedHTTPSValidation());
+
+	@Autowired
+	private SecurityConfig securityConfig;
+
+	/**
+	 * Pre-test method to prepare the database for the tests.
+	 */
+	@Before
+	public void setup() {
+		final SecurityConfig.User user = securityConfig.getUser();
+		RestAssured.authentication = basic(user.getName(), user.getPassword());
+	}
 
 	@AfterClass
 	public static void tearDownAfterClass() {
