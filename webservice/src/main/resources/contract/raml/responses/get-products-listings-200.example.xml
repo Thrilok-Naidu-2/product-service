@@ -1,19 +1,42 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <products>
-	<listing>
-		<productId>1234</productId>
-		<productDescription>Black Dress</productDescription>
-		<productType>Lovely black dress</productType>
-		<barcode>596032</barcode>
-		<strokeNumber>10330</strokeNumber>
-		<colourCode>Y0</colourCode>
-	</listing>
-	<listing>
-		<productId>7845</productId>
-		<productDescription>Blue Trousers</productDescription>
-		<productType>Suave blue trousers</productType>
-		<barcode>596032</barcode>
-		<strokeNumber>10330</strokeNumber>
-		<colourCode>Y0</colourCode>
-	</listing>
+    <listing>
+        <productId>1234</productId>
+        <productDescriptions>
+            <productDescription>
+                <textDescType>LONG</textDescType>
+                <textDesc>6078Q O/LET FLOCK A0, 16</textDesc>
+            </productDescription>
+            <productDescription>
+                <textDescType>TILL</textDescType>
+                <textDesc>O/LET FLOCK</textDesc>
+            </productDescription>
+        </productDescriptions>
+        <productType>Lovely black dress</productType>
+        <barcodes>
+            <barcode>596032</barcode>
+        </barcodes>
+        <strokeNumber>10330</strokeNumber>
+        <colourCode>Y0</colourCode>
+    </listing>
+    <listing>
+        <productId>7845</productId>
+        <productDescriptions>
+            <productDescription>
+                <textDescType>LONG</textDescType>
+                <textDesc>6078Q O/LET FLOCK A0, 16</textDesc>
+            </productDescription>
+            <productDescription>
+                <textDescType>TILL</textDescType>
+                <textDesc>O/LET FLOCK</textDesc>
+            </productDescription>
+        </productDescriptions>
+        <productType>Suave blue trousers</productType>
+        <barcodes>
+            <barcode>596032</barcode>
+            <barcode>4456479</barcode>
+        </barcodes>
+        <strokeNumber>10330</strokeNumber>
+        <colourCode>Y0</colourCode>
+    </listing>
 </products>

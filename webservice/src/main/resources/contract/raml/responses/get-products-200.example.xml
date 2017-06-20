@@ -2,12 +2,23 @@
 <products>
     <product>
         <productId>000000000010008565</productId>
-        <productDescription>*HEAVILY SALTED TORTILLA</productDescription>
+        <productDescriptions>
+            <productDescription>
+                <textDescType>LONG</textDescType>
+                <textDesc>6078Q O/LET FLOCK A0, 16</textDesc>
+            </productDescription>
+            <productDescription>
+                <textDescType>TILL</textDescType>
+                <textDesc>O/LET FLOCK</textDesc>
+            </productDescription>
+        </productDescriptions>
         <productCategory>02</productCategory>
         <weight>0.000</weight>
         <parentProductId>000000000010008563</parentProductId>
         <merchandiseCat>A11020210</merchandiseCat>
-        <barcode>00414210</barcode>
+        <barcodes>
+            <barcode>00414210</barcode>
+        </barcodes>
         <status>Production</status>
         <productType>Z004</productType>
         <createdTimestamp/>
@@ -16,15 +27,28 @@
         <strokeNumber>5467</strokeNumber>
         <hierarchyLevel8>G8-T4110V</hierarchyLevel8>
         <colourCode>Y1</colourCode>
+        <alcoholPercentage>0.0</alcoholPercentage>
     </product>
     <product>
         <productId>000000000010009125</productId>
-        <productDescription>*LIGHTLY SALTED TORTILLA</productDescription>
+        <productDescriptions>
+            <productDescription>
+                <textDescType>LONG</textDescType>
+                <textDesc>6078Q O/LET FLOCK A0, 16</textDesc>
+            </productDescription>
+            <productDescription>
+                <textDescType>TILL</textDescType>
+                <textDesc>O/LET FLOCK</textDesc>
+            </productDescription>
+        </productDescriptions>
         <productCategory>02</productCategory>
         <weight>0.000</weight>
         <parentProductId>000000000010009120</parentProductId>
         <merchandiseCat>A22020910</merchandiseCat>
-        <barcode>01278991</barcode>
+        <barcodes>
+            <barcode>01278991</barcode>
+            <barcode>780890</barcode>
+        </barcodes>
         <status>Production</status>
         <productType>Z002</productType>
         <createdTimestamp/>
@@ -33,5 +57,6 @@
         <strokeNumber>5467</strokeNumber>
         <hierarchyLevel8>G8-T4110V</hierarchyLevel8>
         <colourCode>Y1</colourCode>
+        <alcoholPercentage>0.0</alcoholPercentage>
     </product>
 </products>

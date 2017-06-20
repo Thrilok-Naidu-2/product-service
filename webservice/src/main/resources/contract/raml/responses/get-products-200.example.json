@@ -2,12 +2,21 @@
   "products": [
     {
       "productId": "000000000010008565",
-      "productDescription": "*HEAVILY SALTED TORTILLA",
+      "productDescriptions" : [
+        {
+          "textDescType" : "LONG",
+          "textDesc" : "6078Q  O/LET FLOCK A0, 16"
+        },
+        {
+          "textDescType" : "TILL",
+          "textDesc" : "O/LET FLOCK"
+        }
+      ],
       "productCategory": "02",
       "weight": "0.000",
       "parentProductId": "000000000010008563",
       "merchandiseCat": "A11020210",
-      "barcode": "00414210",
+      "barcodes": ["00414210"],
       "status": "Production",
       "productType": "Z004",
       "createdTimestamp": "2001-05-03T18:24:22",
@@ -15,16 +24,26 @@
       "lastChange": "2017-05-12",
       "strokeNumber": "2104",
       "hierarchyLevel8": "G8-T0114V",
-      "colourCode": "Y0"
+      "colourCode": "Y0",
+      "alcoholPercentage" : "0.0 "
     },
     {
       "productId": "000000000010009125",
-      "productDescription": "*LIGHTLY SALTED TORTILLA",
+      "productDescriptions" : [
+        {
+          "textDescType" : "LONG",
+          "textDesc" : "6078Q  O/LET FLOCK A0, 16"
+        },
+        {
+          "textDescType" : "TILL",
+          "textDesc" : "O/LET FLOCK"
+        }
+      ],
       "productCategory": "02",
       "weight": "0.000",
       "parentProductId": "000000000010009120",
       "merchandiseCat": "A22020910",
-      "barcode": "01278991",
+      "barcodes": ["01278991"],
       "status": "Production",
       "productType": "Z002",
       "createdTimestamp": "2001-05-14T18:24:22",
@@ -32,7 +51,8 @@
       "lastChange": "2017-05-13",
       "strokeNumber": "10784",
       "hierarchyLevel8": "G8-T0114V",
-      "colourCode": "Y0"
+      "colourCode": "Y0",
+      "alcoholPercentage" : "0.0 "
     }
   ]
 }

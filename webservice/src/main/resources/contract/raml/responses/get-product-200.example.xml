@@ -1,18 +1,31 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <product>
-	<productId>7845</productId>
-	<productDescription>Blue Trousers</productDescription>
-	<productCategory>12346</productCategory>
-	<weight>mens shoes</weight>
-	<parentProductId>General</parentProductId>
-	<merchandiseCat>In pants section</merchandiseCat>
-	<barcode>596032</barcode>
-	<status>Menswear</status>
-	<productType>large</productType>
-	<createdTimestamp>12-12-2017</createdTimestamp>
-	<createdOn>12-12-2017</createdOn>
-	<lastChange>12-12-2017</lastChange>
-	<strokeNumber>10330</strokeNumber>
-	<hierarchyLevel8>G8-T0114V</hierarchyLevel8>
-	<colourCode>Y0</colourCode>
+    <productId>7845</productId>
+    <productDescriptions>
+        <productDescription>
+            <textDescType>LONG</textDescType>
+            <textDesc>6078Q O/LET FLOCK A0, 16</textDesc>
+        </productDescription>
+        <productDescription>
+            <textDescType>TILL</textDescType>
+            <textDesc>O/LET FLOCK</textDesc>
+        </productDescription>
+    </productDescriptions>
+    <productCategory>12346</productCategory>
+    <weight>mens shoes</weight>
+    <parentProductId>General</parentProductId>
+    <merchandiseCat>In pants section</merchandiseCat>
+    <barcodes>
+        <barcode>596032</barcode>
+        <barcode>5936012</barcode>
+    </barcodes>
+    <status>Menswear</status>
+    <productType>large</productType>
+    <createdTimestamp>12-12-2017</createdTimestamp>
+    <createdOn>12-12-2017</createdOn>
+    <lastChange>12-12-2017</lastChange>
+    <strokeNumber>10330</strokeNumber>
+    <hierarchyLevel8>G8-T0114V</hierarchyLevel8>
+    <colourCode>Y0</colourCode>
+    <alcoholPercentage>Y0</alcoholPercentage>
 </product>

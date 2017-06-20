@@ -5,14 +5,30 @@
     "productId": {
       "type": "string"
     },
-    "productDescription": {
-      "type": "string"
+    "productDescriptions": {
+      "type": "array",
+      "properties": {
+        "textDescType": {
+          "type": "string",
+          "enum": ["LONG", "TILL"]
+        },
+        "textDesc": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "textDescType",
+        "textDesc"
+      ]
     },
     "productType": {
       "type": "string"
     },
-    "barcode": {
-      "type": "string"
+    "barcodes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
     },
     "strokeNumber": {
       "type": "string"
@@ -23,9 +39,9 @@
   },
   "required": [
     "productId",
-    "productDescription",
+    "productDescriptions",
     "productType",
-    "barcode",
+    "barcodes",
     "strokeNumber",
     "colourCode"
   ]
