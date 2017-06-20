@@ -130,7 +130,9 @@ public class I0016Parser {
 			for (I0016Message.Uom uom : article.getUomList()) {
 				if (notEmptyCollection(uom.getEan())) {
 					for (I0016Message.Ean ean : uom.getEan()) {
-						barcodes.add(ean.getIntlArticleNo());
+						if (ean.getIntlArticleNo() != null) {
+							barcodes.add(ean.getIntlArticleNo());
+						}
 					}
 				}
 			}
