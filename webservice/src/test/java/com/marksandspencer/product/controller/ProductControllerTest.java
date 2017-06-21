@@ -96,6 +96,8 @@ public class ProductControllerTest {
 
 	private static final String ATTRIBUTE_STROKE_NUMBER = "strokeNumber";
 
+	private static final String ATTRIBUTE_REPLENISHMENT_METHOD = "outletProduct";
+
 	private static final String ATTRIBUTE_PARENT_PRODUCT_ID = "parentProductId";
 
 	private static final String ATTRIBUTE_COLOUR_CODE = "colourCode";
@@ -386,7 +388,7 @@ public class ProductControllerTest {
 
 	@Test
 	public void shouldGetProductsByPostProductIdsForXml() {
-		when(productService.getProductsByProductIdsFilterStrokeColourCode(Arrays.asList(PRODUCT_ID, PRODUCT_ID_2), "", "")).thenReturn(ProductFactory.getProductsList());
+		when(productService.getProductsByProductIdsFilterStrokeColourCodeAndReplenishmentMethod(Arrays.asList(PRODUCT_ID, PRODUCT_ID_2), "", "", "")).thenReturn(ProductFactory.getProductsList());
 
 		given().accept(MediaType.APPLICATION_XML_VALUE)
 				.contentType(ContentType.XML).body(PRODUCT_IDS_INPUT_XML)
@@ -396,7 +398,7 @@ public class ProductControllerTest {
 
 	@Test
 	public void shouldGetProductsByPostBarcodesForJson() {
-		when(productService.getProductsByBarcodesFilterStrokeColourCode(Arrays.asList(BARCODE_1, BARCODE_2), "", "")).thenReturn(ProductFactory.getProductsList());
+		when(productService.getProductsByBarcodesFilterStrokeColourCodeAndReplenishmentMethod(Arrays.asList(BARCODE_1, BARCODE_2), "", "", "")).thenReturn(ProductFactory.getProductsList());
 
 		given().accept(MediaType.APPLICATION_JSON_VALUE)
 				.contentType(ContentType.JSON).body("{ \"barcodes\": [\"1234\", \"5678\"]}")
@@ -406,7 +408,7 @@ public class ProductControllerTest {
 
 	@Test
 	public void shouldGetProductsByPostBarcodesForXml() {
-		when(productService.getProductsByBarcodesFilterStrokeColourCode(Arrays.asList(BARCODE_1, BARCODE_2), "", "")).thenReturn(ProductFactory.getProductsList());
+		when(productService.getProductsByBarcodesFilterStrokeColourCodeAndReplenishmentMethod(Arrays.asList(BARCODE_1, BARCODE_2), "", "", "")).thenReturn(ProductFactory.getProductsList());
 
 		given().accept(MediaType.APPLICATION_XML_VALUE)
 				.contentType(ContentType.XML).body("<barcodes>\n"
@@ -419,7 +421,7 @@ public class ProductControllerTest {
 
 	@Test
 	public void shouldGetProductsByPostItemIdsForJson() {
-		when(productService.getProductListingByAttributeWithOptionalFilter(pageRequest, ATTRIBUTE_HIERARCHY_LEVEL_8, Arrays.asList(HIERARCHY_LEVEL_8_1, HIERARCHY_LEVEL_8_2), ATTRIBUTE_STROKE_NUMBER, "")).thenReturn(pagedProductList);
+		when(productService.getProductListingByAttributeWithOptionalFilter(pageRequest, ATTRIBUTE_HIERARCHY_LEVEL_8, Arrays.asList(HIERARCHY_LEVEL_8_1, HIERARCHY_LEVEL_8_2), ATTRIBUTE_STROKE_NUMBER, "", ATTRIBUTE_REPLENISHMENT_METHOD, "")).thenReturn(pagedProductList);
 
 		given()
 				.accept(MediaType.APPLICATION_JSON_VALUE)
@@ -436,7 +438,7 @@ public class ProductControllerTest {
 
 	@Test
 	public void shouldGetProductsByPostItemIdsForXml() {
-		when(productService.getProductListingByAttributeWithOptionalFilter(pageRequest, ATTRIBUTE_HIERARCHY_LEVEL_8, Arrays.asList(HIERARCHY_LEVEL_8_1, HIERARCHY_LEVEL_8_2), ATTRIBUTE_STROKE_NUMBER, "")).thenReturn(pagedProductList);
+		when(productService.getProductListingByAttributeWithOptionalFilter(pageRequest, ATTRIBUTE_HIERARCHY_LEVEL_8, Arrays.asList(HIERARCHY_LEVEL_8_1, HIERARCHY_LEVEL_8_2), ATTRIBUTE_STROKE_NUMBER, "", ATTRIBUTE_REPLENISHMENT_METHOD, "")).thenReturn(pagedProductList);
 
 		given()
 				.accept(MediaType.APPLICATION_JSON_VALUE)
@@ -457,7 +459,7 @@ public class ProductControllerTest {
 
 	@Test
 	public void shouldGetProductsByPostHierarchyLevel8ValuesAndStrokeForJson() {
-		when(productService.getProductListingByAttributeWithOptionalFilter(pageRequest, ATTRIBUTE_HIERARCHY_LEVEL_8, Arrays.asList(HIERARCHY_LEVEL_8_1, HIERARCHY_LEVEL_8_2), ATTRIBUTE_STROKE_NUMBER, STROKE)).thenReturn(pagedProductList);
+		when(productService.getProductListingByAttributeWithOptionalFilter(pageRequest, ATTRIBUTE_HIERARCHY_LEVEL_8, Arrays.asList(HIERARCHY_LEVEL_8_1, HIERARCHY_LEVEL_8_2), ATTRIBUTE_STROKE_NUMBER, STROKE, ATTRIBUTE_REPLENISHMENT_METHOD, "")).thenReturn(pagedProductList);
 
 		given()
 				.accept(MediaType.APPLICATION_JSON_VALUE)
@@ -475,7 +477,7 @@ public class ProductControllerTest {
 
 	@Test
 	public void shouldGetProductsByPostItemIdsAndStrokeForXml() {
-		when(productService.getProductListingByAttributeWithOptionalFilter(pageRequest, ATTRIBUTE_HIERARCHY_LEVEL_8, Arrays.asList(HIERARCHY_LEVEL_8_1, HIERARCHY_LEVEL_8_2), ATTRIBUTE_STROKE_NUMBER, STROKE)).thenReturn(pagedProductList);
+		when(productService.getProductListingByAttributeWithOptionalFilter(pageRequest, ATTRIBUTE_HIERARCHY_LEVEL_8, Arrays.asList(HIERARCHY_LEVEL_8_1, HIERARCHY_LEVEL_8_2), ATTRIBUTE_STROKE_NUMBER, STROKE, ATTRIBUTE_REPLENISHMENT_METHOD, "")).thenReturn(pagedProductList);
 
 		given()
 				.accept(MediaType.APPLICATION_JSON_VALUE)
@@ -498,7 +500,7 @@ public class ProductControllerTest {
 
 	@Test
 	public void shouldGetListingsByPostStrokeNumbersForJson() {
-		when(productService.getProductListingByAttributeWithOptionalFilter(pageRequest, ATTRIBUTE_STROKE_NUMBER, Arrays.asList(STROKE, STROKE_2), ATTRIBUTE_COLOUR_CODE, "")).thenReturn(pagedProductList);
+		when(productService.getProductListingByAttributeWithOptionalFilter(pageRequest, ATTRIBUTE_STROKE_NUMBER, Arrays.asList(STROKE, STROKE_2), ATTRIBUTE_COLOUR_CODE, "", ATTRIBUTE_REPLENISHMENT_METHOD, "")).thenReturn(pagedProductList);
 
 		given()
 				.accept(MediaType.APPLICATION_JSON_VALUE)
@@ -515,7 +517,7 @@ public class ProductControllerTest {
 
 	@Test
 	public void shouldGetListingsByPostStrokeNumbersAndColourCodesForJson() {
-		when(productService.getProductListingByAttributeWithOptionalFilter(pageRequest, ATTRIBUTE_STROKE_NUMBER, Arrays.asList(STROKE, STROKE_2), ATTRIBUTE_COLOUR_CODE, COLOUR_CODE)).thenReturn(pagedProductList);
+		when(productService.getProductListingByAttributeWithOptionalFilter(pageRequest, ATTRIBUTE_STROKE_NUMBER, Arrays.asList(STROKE, STROKE_2), ATTRIBUTE_COLOUR_CODE, COLOUR_CODE, ATTRIBUTE_REPLENISHMENT_METHOD, "")).thenReturn(pagedProductList);
 
 		given()
 				.accept(MediaType.APPLICATION_JSON_VALUE)
@@ -533,7 +535,7 @@ public class ProductControllerTest {
 
 	@Test
 	public void shouldGetListingsByPostStrokeNumbersForXml() {
-		when(productService.getProductListingByAttributeWithOptionalFilter(pageRequest, ATTRIBUTE_STROKE_NUMBER, Arrays.asList(STROKE, STROKE_2), ATTRIBUTE_COLOUR_CODE, "")).thenReturn(pagedProductList);
+		when(productService.getProductListingByAttributeWithOptionalFilter(pageRequest, ATTRIBUTE_STROKE_NUMBER, Arrays.asList(STROKE, STROKE_2), ATTRIBUTE_COLOUR_CODE, "", ATTRIBUTE_REPLENISHMENT_METHOD, "")).thenReturn(pagedProductList);
 
 		given()
 				.accept(MediaType.APPLICATION_JSON_VALUE)
@@ -551,7 +553,7 @@ public class ProductControllerTest {
 
 	@Test
 	public void shouldGetListingsByPostStrokeNumbersAndColourCodeForXml() {
-		when(productService.getProductListingByAttributeWithOptionalFilter(pageRequest, ATTRIBUTE_STROKE_NUMBER, Arrays.asList(STROKE, STROKE_2), ATTRIBUTE_COLOUR_CODE, COLOUR_CODE)).thenReturn(pagedProductList);
+		when(productService.getProductListingByAttributeWithOptionalFilter(pageRequest, ATTRIBUTE_STROKE_NUMBER, Arrays.asList(STROKE, STROKE_2), ATTRIBUTE_COLOUR_CODE, COLOUR_CODE, ATTRIBUTE_REPLENISHMENT_METHOD, "")).thenReturn(pagedProductList);
 
 		given()
 				.accept(MediaType.APPLICATION_JSON_VALUE)
@@ -570,7 +572,7 @@ public class ProductControllerTest {
 
 	@Test
 	public void shouldGetProductsByPostBarcodesAndStrokeForJson() {
-		when(productService.getProductsByBarcodesFilterStrokeColourCode(Arrays.asList(BARCODE_1, BARCODE_2), STROKE, "")).thenReturn(ProductFactory.getProductsList());
+		when(productService.getProductsByBarcodesFilterStrokeColourCodeAndReplenishmentMethod(Arrays.asList(BARCODE_1, BARCODE_2), STROKE, "", "")).thenReturn(ProductFactory.getProductsList());
 
 		given().accept(MediaType.APPLICATION_JSON_VALUE)
 				.contentType(ContentType.JSON).body("{ \"barcodes\": [\"1234\", \"5678\"]}")
@@ -582,7 +584,7 @@ public class ProductControllerTest {
 
 	@Test
 	public void shouldGetProductsByPostBarcodesAndStrokeForXml() {
-		when(productService.getProductsByBarcodesFilterStrokeColourCode(Arrays.asList(BARCODE_1, BARCODE_2), STROKE, "")).thenReturn(ProductFactory.getProductsList());
+		when(productService.getProductsByBarcodesFilterStrokeColourCodeAndReplenishmentMethod(Arrays.asList(BARCODE_1, BARCODE_2), STROKE, "", "")).thenReturn(ProductFactory.getProductsList());
 
 		given().accept(MediaType.APPLICATION_XML_VALUE)
 				.contentType(ContentType.XML).body("<barcodes>\n"
@@ -596,7 +598,7 @@ public class ProductControllerTest {
 
 	@Test
 	public void shouldGetProductsByPostBarcodesAndColourCodeForJson() {
-		when(productService.getProductsByBarcodesFilterStrokeColourCode(Arrays.asList(BARCODE_1, BARCODE_2), "", COLOUR_CODE)).thenReturn(ProductFactory.getProductsList());
+		when(productService.getProductsByBarcodesFilterStrokeColourCodeAndReplenishmentMethod(Arrays.asList(BARCODE_1, BARCODE_2), "", COLOUR_CODE, "")).thenReturn(ProductFactory.getProductsList());
 
 		given().accept(MediaType.APPLICATION_JSON_VALUE)
 				.contentType(ContentType.JSON).body("{ \"barcodes\": [\"1234\", \"5678\"]}")
@@ -607,7 +609,7 @@ public class ProductControllerTest {
 
 	@Test
 	public void shouldGetProductsByPostBarcodesAndColourCodeForXml() {
-		when(productService.getProductsByBarcodesFilterStrokeColourCode(Arrays.asList(BARCODE_1, BARCODE_2), "", COLOUR_CODE)).thenReturn(ProductFactory.getProductsList());
+		when(productService.getProductsByBarcodesFilterStrokeColourCodeAndReplenishmentMethod(Arrays.asList(BARCODE_1, BARCODE_2), "", COLOUR_CODE, "")).thenReturn(ProductFactory.getProductsList());
 
 		given().accept(MediaType.APPLICATION_XML_VALUE)
 				.contentType(ContentType.XML).body("<barcodes>\n"
@@ -621,7 +623,7 @@ public class ProductControllerTest {
 
 	@Test
 	public void shouldGetProductsByPostBarcodesAndStrokeAndColourCodeForJson() {
-		when(productService.getProductsByBarcodesFilterStrokeColourCode(Arrays.asList(BARCODE_1, BARCODE_2), STROKE, COLOUR_CODE)).thenReturn(ProductFactory.getProductsList());
+		when(productService.getProductsByBarcodesFilterStrokeColourCodeAndReplenishmentMethod(Arrays.asList(BARCODE_1, BARCODE_2), STROKE, COLOUR_CODE, "")).thenReturn(ProductFactory.getProductsList());
 
 		given().accept(MediaType.APPLICATION_JSON_VALUE)
 				.contentType(ContentType.JSON).body("{ \"barcodes\": [\"1234\", \"5678\"]}")
@@ -633,7 +635,7 @@ public class ProductControllerTest {
 
 	@Test
 	public void shouldGetProductsByPostBarcodesAndStrokeAndColourCodeForXml() {
-		when(productService.getProductsByBarcodesFilterStrokeColourCode(Arrays.asList(BARCODE_1, BARCODE_2), STROKE, COLOUR_CODE)).thenReturn(ProductFactory.getProductsList());
+		when(productService.getProductsByBarcodesFilterStrokeColourCodeAndReplenishmentMethod(Arrays.asList(BARCODE_1, BARCODE_2), STROKE, COLOUR_CODE, "")).thenReturn(ProductFactory.getProductsList());
 
 		given().accept(MediaType.APPLICATION_XML_VALUE)
 				.contentType(ContentType.XML).body("<barcodes>\n"
@@ -648,7 +650,7 @@ public class ProductControllerTest {
 
 	@Test
 	public void shouldGetProductsByPostProductIdsAndStrokeForJson() {
-		when(productService.getProductsByProductIdsFilterStrokeColourCode(Arrays.asList(PRODUCT_ID, PRODUCT_ID_2), STROKE, "")).thenReturn(ProductFactory.getProductsList());
+		when(productService.getProductsByProductIdsFilterStrokeColourCodeAndReplenishmentMethod(Arrays.asList(PRODUCT_ID, PRODUCT_ID_2), STROKE, "", "")).thenReturn(ProductFactory.getProductsList());
 
 		given()
 				.accept(MediaType.APPLICATION_JSON_VALUE)
@@ -664,7 +666,7 @@ public class ProductControllerTest {
 
 	@Test
 	public void shouldGetProductsByPostProductIdsAndStrokeForXml() {
-		when(productService.getProductsByProductIdsFilterStrokeColourCode(Arrays.asList(PRODUCT_ID, PRODUCT_ID_2), STROKE, "")).thenReturn(ProductFactory.getProductsList());
+		when(productService.getProductsByProductIdsFilterStrokeColourCodeAndReplenishmentMethod(Arrays.asList(PRODUCT_ID, PRODUCT_ID_2), STROKE, "", "")).thenReturn(ProductFactory.getProductsList());
 
 		given().accept(MediaType.APPLICATION_XML_VALUE)
 				.contentType(ContentType.XML).body(PRODUCT_IDS_INPUT_XML)
@@ -675,7 +677,7 @@ public class ProductControllerTest {
 
 	@Test
 	public void shouldGetProductsByPostProductIdsAndColourCodeForJson() {
-		when(productService.getProductsByProductIdsFilterStrokeColourCode(Arrays.asList(PRODUCT_ID, PRODUCT_ID_2), "", COLOUR_CODE)).thenReturn(ProductFactory.getProductsList());
+		when(productService.getProductsByProductIdsFilterStrokeColourCodeAndReplenishmentMethod(Arrays.asList(PRODUCT_ID, PRODUCT_ID_2), "", COLOUR_CODE, "")).thenReturn(ProductFactory.getProductsList());
 
 		given().accept(MediaType.APPLICATION_JSON_VALUE)
 				.contentType(ContentType.JSON).body("{ \"productId\": [\"1234\", \"5678\"]}")
@@ -686,7 +688,7 @@ public class ProductControllerTest {
 
 	@Test
 	public void shouldGetProductsByPostProductIdsAndColourCodeForXml() {
-		when(productService.getProductsByProductIdsFilterStrokeColourCode(Arrays.asList(PRODUCT_ID, PRODUCT_ID_2), "", COLOUR_CODE)).thenReturn(ProductFactory.getProductsList());
+		when(productService.getProductsByProductIdsFilterStrokeColourCodeAndReplenishmentMethod(Arrays.asList(PRODUCT_ID, PRODUCT_ID_2), "", COLOUR_CODE, "")).thenReturn(ProductFactory.getProductsList());
 
 		given().accept(MediaType.APPLICATION_XML_VALUE)
 				.contentType(ContentType.XML).body(PRODUCT_IDS_INPUT_XML)
@@ -697,7 +699,7 @@ public class ProductControllerTest {
 
 	@Test
 	public void shouldGetProductsByPostProductIdsAndStrokeAndColourCodeForJson() {
-		when(productService.getProductsByProductIdsFilterStrokeColourCode(Arrays.asList(PRODUCT_ID, PRODUCT_ID_2), STROKE, COLOUR_CODE)).thenReturn(ProductFactory.getProductsList());
+		when(productService.getProductsByProductIdsFilterStrokeColourCodeAndReplenishmentMethod(Arrays.asList(PRODUCT_ID, PRODUCT_ID_2), STROKE, COLOUR_CODE, "")).thenReturn(ProductFactory.getProductsList());
 
 		given().accept(MediaType.APPLICATION_JSON_VALUE)
 				.contentType(ContentType.JSON).body("{ \"productId\": [\"1234\", \"5678\"]}")
@@ -709,7 +711,7 @@ public class ProductControllerTest {
 
 	@Test
 	public void shouldGetProductsByPostProductIdsAndStrokeAndColourCodeForXml() {
-		when(productService.getProductsByProductIdsFilterStrokeColourCode(Arrays.asList(PRODUCT_ID, PRODUCT_ID_2), STROKE, COLOUR_CODE)).thenReturn(ProductFactory.getProductsList());
+		when(productService.getProductsByProductIdsFilterStrokeColourCodeAndReplenishmentMethod(Arrays.asList(PRODUCT_ID, PRODUCT_ID_2), STROKE, COLOUR_CODE, "")).thenReturn(ProductFactory.getProductsList());
 
 		given().accept(MediaType.APPLICATION_XML_VALUE)
 				.contentType(ContentType.XML).body(PRODUCT_IDS_INPUT_XML)

@@ -20,7 +20,7 @@ public interface ProductService {
 
 	Page<ProductListing> getProductListingByAttribute(final Pageable pageable, final String attribute, final List<String> values);
 
-	Page<ProductListing> getProductListingByAttributeWithOptionalFilter(final Pageable pageable, final String attribute, final List<String> values, final String filter, final String filterValue);
+	Page<ProductListing> getProductListingByAttributeWithOptionalFilter(final Pageable pageable, final String attribute, final List<String> values, final String filter, final String filterValue, final String filter2, final String filterValue2);
 
 	GroupList getGroupsByGroupingWithAttributeWithOptionalFilter(final String group, final String searchAttribute, final List<String> searchValues, final String filter, final String filterValue);
 
@@ -47,7 +47,7 @@ public interface ProductService {
 	 * 		optional filter by colourCode
 	 * @return list of products that match the requirements
 	 */
-	List<Product> getProductsByBarcodesFilterStrokeColourCode(final List<String> barcodes, final String stroke, final String colourCode);
+	List<Product> getProductsByBarcodesFilterStrokeColourCodeAndReplenishmentMethod(final List<String> barcodes, final String stroke, final String colourCode, final String replenishmentMethod);
 
 	/**
 	 * Get a list of products from the productIds and optional stroke and/or colourCode filter.
@@ -58,8 +58,10 @@ public interface ProductService {
 	 * 		optional filter by strokenumber
 	 * @param colourCode
 	 * 		optional filter by colourCode
+	 * 	@param replenishmentMethod
+	 * 		optional filter by replenishmentMethod (outletProduct)
+	 *
 	 * @return list of products that match the requirements
 	 */
-	List<Product> getProductsByProductIdsFilterStrokeColourCode(final List<String> productIds, final String stroke, final String colourCode);
-
+	List<Product> getProductsByProductIdsFilterStrokeColourCodeAndReplenishmentMethod(final List<String> productIds, final String stroke, final String colourCode, final String replenishmentMethod);
 }

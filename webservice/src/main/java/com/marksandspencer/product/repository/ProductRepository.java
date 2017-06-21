@@ -29,6 +29,21 @@ public interface ProductRepository extends MongoRepository<Product, String>, Pro
 	@Query(value = "{?0 : {$in : ?1}, ?2: {$eq : ?3}}")
 	Page<Product> findByFilteredAttributeIn(Pageable pageable, String attribute, List<String> values, String filterAttribute, String filterValue);
 
+	@Query(value = "{?0 : {$in : ?1}, ?2: {$eq : ?3}, ?4: {$eq : ?5}}")
+	Page<Product> findByFilteredAttributeIn(Pageable pageable, String attribute, List<String> values, String filterAttribute, String filterValue, String filterAttribute2, String filterValue2);
+
+	@Query(value = "{?0 : {$in : ?1}, ?2: {$eq : ?3}, ?4: {$eq : ?5}, ?6: {$eq : ?7}}")
+	Page<Product> findByFilteredAttributeIn(Pageable pageable, String attribute, List<String> values, String filterAttribute, String filterValue, String filterAttribute2, String filterValue2, String filterAttribute3, String filterValue3);
+
+	@Query(value = "{?0 : {$in : ?1}, ?2: {$eq : ?3}, ?4: {$eq : ?5}}")
+	List<Product> findByFilteredAttributeIn(String attribute, List<String> values, String filterAttribute, String filterValue, String filterAttribute2, String filterValue2);
+
+	@Query(value = "{?0 : {$in : ?1}, ?2: {$eq : ?3}, ?4: {$eq : ?5}, ?6: {$eq : ?7}}")
+	List<Product> findByFilteredAttributeIn(String attribute, List<String> values, String filterAttribute, String filterValue, String filterAttribute2, String filterValue2, String filterAttribute3, String filterValue3);
+
+	@Query(value = "{?0 : {$in : ?1}, ?2: {$eq : ?3}}")
+	List<Product> findByFilteredAttributeIn(String attribute, List<String> values, String filterAttribute, String filterValue);
+
 	/**
 	 * Get a list of products from a list of barcodes.
 	 *
