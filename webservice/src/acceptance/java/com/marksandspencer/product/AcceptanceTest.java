@@ -98,7 +98,7 @@ public class AcceptanceTest {
 	@Test
 	public void shouldGetProducts() {
 		final String path = baseUrl + port + productServiceUri + getProductByProductId;
-		when(mockProductService.getProductsByProductIdsFilterStrokeColourCode(productIds, "", "")).thenReturn(ProductFactory.getProductsList());
+		when(mockProductService.getProductsByProductIdsFilterStrokeColourCodeAndReplenishmentMethod(productIds, "", "", "")).thenReturn(ProductFactory.getProductsList());
 
 		given().config(relaxedValidationConfig).contentType(ContentType.JSON).body("{\"productId\":[\""
 				+ productId
@@ -107,6 +107,6 @@ public class AcceptanceTest {
 				+ "\"]"
 				+ "\n}")
 				.post(path).then().statusCode(HttpStatus.SC_OK).body("products.productId", equalTo(Arrays.asList(productId, productId2)));
-		verify(mockProductService, times(1)).getProductsByProductIdsFilterStrokeColourCode(anyList(), anyString(), anyString());
+		verify(mockProductService, times(1)).getProductsByProductIdsFilterStrokeColourCodeAndReplenishmentMethod(anyList(), anyString(), anyString(), anyString());
 	}
 }
