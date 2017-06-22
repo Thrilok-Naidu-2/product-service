@@ -41,7 +41,7 @@ public class Listener {
         for (Product product : productList) {
             final Product existingProduct = repository.findByProductId(product.getProductId());
             if (existingProduct != null) {
-                productUpdateHandler.processMessage(product, existingProduct);
+                productUpdateHandler.processMessageIfMoreRecentThanExisting(product, existingProduct);
             } else {
                 repository.save(product);
             }

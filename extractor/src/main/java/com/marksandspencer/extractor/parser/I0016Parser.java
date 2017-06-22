@@ -51,7 +51,8 @@ public class I0016Parser {
 	/**
 	 * Create a ProductCustomTax object from the article attributes.
 	 *
-	 * @param article the product to get the attributes from
+	 * @param article
+	 * 		the product to get the attributes from
 	 * @return a populated CustomTax object
 	 */
 	private ProductCustomTax createProductCustomTax(final I0016Message.Article article) {
@@ -101,7 +102,6 @@ public class I0016Parser {
 		return product;
 	}
 
-
 	private List<Product.Description> createProductDescriptions(final I0016Message i0016Message, final I0016Message.Article article) {
 		final List<Product.Description> productDescriptions = new ArrayList<>();
 		// This is the article description aka the 'long' description
@@ -149,10 +149,11 @@ public class I0016Parser {
 	/**
 	 * We want to only process certain category types. This has been defined by use cases.
 	 *
-	 * @param articleCategory the category Id from the product.
+	 * @param articleCategory
+	 * 		the category Id from the product.
 	 * @return true if the article should be processed
 	 */
-	private boolean isArticleCategoryToProcess(final String articleCategory) {
+	private static boolean isArticleCategoryToProcess(final String articleCategory) {
 		return StringUtils.equals(articleCategory, "00")
 				|| StringUtils.equals(articleCategory, "02")
 				|| StringUtils.equals(articleCategory, "10");
