@@ -46,7 +46,7 @@ public class ProductServiceTest {
 
 	private static final String PRODUCT_TYPE = "General";
 
-    private static final String PRODUCT_DESCRIPTION = "Trousers";
+    private static final String PRODUCT_DESCRIPTION = "Flared trousers";
 
     private static final String ACTIVE = "Active";
 
@@ -137,7 +137,7 @@ public class ProductServiceTest {
 		assertThat(listing.getContent().size(), is(1));
 		assertThat(listing.getContent().get(0).getProductId(), is(PRODUCT_ID));
 		assertThat(listing.getContent().get(0).getProductType(), is(PRODUCT_TYPE));
-		assertThat(listing.getContent().get(0).getProductDescription(), is(PRODUCT_DESCRIPTION));
+		assertThat(listing.getContent().get(0).getProductDescriptions().get(0).getTextDesc(), is(PRODUCT_DESCRIPTION));
 	}
 
 	@Test
@@ -149,7 +149,7 @@ public class ProductServiceTest {
 		assertNotNull(product);
         assertThat(product.getProductId(), is(PRODUCT_ID));
         assertThat(product.getProductType(), is(PRODUCT_TYPE));
-        assertThat(product.getProductDescription(), is(PRODUCT_DESCRIPTION));
+        assertThat(product.getProductDescriptions().get(0).getTextDesc(), is(PRODUCT_DESCRIPTION));
         assertThat(product.getProductCategory(), is(PRODUCT_CATEGORY));
     }
 
@@ -175,7 +175,7 @@ public class ProductServiceTest {
         assertNotNull(product);
         assertThat(product.getProductId(), is(PRODUCT_ID));
         assertThat(product.getProductType(), is(PRODUCT_TYPE));
-        assertThat(product.getProductDescription(), is(PRODUCT_DESCRIPTION));
+        assertThat(product.getProductDescriptions().get(0).getTextDesc(), is(PRODUCT_DESCRIPTION));
         assertThat(product.getProductCategory(), is("Casual Wear"));
 	}
 
@@ -253,7 +253,7 @@ public class ProductServiceTest {
 	@Test
 	public void shouldThrowNoProductFoundExceptionForBarcodeAndStatus() {
 		final Product product = ProductFactory.getProduct();
-		final String barcode = product.getBarcode();
+		final String barcode = product.getBarcodes().get(0);
 		final String status = product.getStatus();
 		when(productRepository.findProductByBarcodeAndStatus(barcode, status)).thenReturn(null);
 		try {
@@ -500,8 +500,8 @@ public class ProductServiceTest {
 		for (int i = 0; i  < size; i++) {
 			assertThat(pagedListing.getContent().get(i).getProductId(), is(pagedProductsList.getContent().get(i).getProductId()));
 			assertThat(pagedListing.getContent().get(i).getProductType(), is(pagedProductsList.getContent().get(i).getProductType()));
-			assertThat(pagedListing.getContent().get(i).getProductDescription(), is(pagedProductsList.getContent().get(i).getProductDescription()));
-			assertThat(pagedListing.getContent().get(i).getBarcode(), is(pagedProductsList.getContent().get(i).getBarcode()));
+			assertThat(pagedListing.getContent().get(i).getProductDescriptions(), is(pagedProductsList.getContent().get(i).getProductDescriptions()));
+			assertThat(pagedListing.getContent().get(i).getBarcodes(), is(pagedProductsList.getContent().get(i).getBarcodes()));
 			assertThat(pagedListing.getContent().get(i).getStrokeNumber(), is(pagedProductsList.getContent().get(i).getStrokeNumber()));
 			assertThat(pagedListing.getContent().get(i).getColourCode(), is(pagedProductsList.getContent().get(i).getColourCode()));
 		}

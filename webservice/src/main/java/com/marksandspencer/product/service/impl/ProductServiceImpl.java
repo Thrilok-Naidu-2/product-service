@@ -177,7 +177,7 @@ public class ProductServiceImpl implements ProductService {
 	 * introducing a proxy class.
 	 */
 	private Page<Product> findByParamsMatchRegex(final String productIdRegex, final String productDescriptionRegex, final String barcodeRegex, final String strokeRegex, final String colourCodeRegex, final Pageable pageable) {
-		return productRepository.findByParamsMatchRegex(nullAsEmptyStr(productIdRegex), nullAsEmptyStr(productDescriptionRegex), nullAsEmptyStr(barcodeRegex), nullAsEmptyStr(strokeRegex), nullAsEmptyStr(colourCodeRegex), pageable);
+		return productRepository.findByParamsMatchRegex(nullAsRegexAllChar(productIdRegex), nullAsRegexAllChar(productDescriptionRegex), nullAsRegexAllChar(barcodeRegex), nullAsRegexAllChar(strokeRegex), nullAsRegexAllChar(colourCodeRegex), pageable);
 	}
 
 	/**
@@ -190,8 +190,8 @@ public class ProductServiceImpl implements ProductService {
 		}
 	}
 
-    private static String nullAsEmptyStr(final String parameter) {
-		return parameter != null ? parameter : "";
+    private static String nullAsRegexAllChar(final String parameter) {
+		return parameter != null ? parameter : ".*";
 	}
 
 	private void save(final Product Product) {

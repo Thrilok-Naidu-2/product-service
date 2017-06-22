@@ -3,6 +3,7 @@ package com.marksandspencer.product;
 import com.marksandspencer.product.configuration.ProductConfig;
 import com.marksandspencer.product.configuration.SecurityConfig;
 import com.marksandspencer.product.domain.Product;
+import com.marksandspencer.product.domain.ProductDescription;
 import com.marksandspencer.product.factory.ProductFactory;
 import com.marksandspencer.product.repository.ProductRepository;
 import com.netflix.hystrix.Hystrix;
@@ -15,7 +16,6 @@ import org.junit.After;
 import org.junit.AfterClass;
 import org.junit.Assert;
 import org.junit.Before;
-import org.junit.Ignore;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -25,6 +25,7 @@ import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.junit4.SpringRunner;
 
+import java.util.Arrays;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
@@ -163,9 +164,7 @@ public class ProductSearchAcceptanceTest {
 	}
 
 	@Test
-	@Ignore
-	//TODO: solution cannot handle the situation when not all of the 5 fields are present in product data
-	//TODO: if this is a valid case, it needs to be refactored, if this is an invalid case, it should not be run against inconsistent data set
+	//@Ignore
 	public void shouldReturnAllProductsIfNoRegexParameterSet() {
 		withNoParameter();
 
@@ -173,9 +172,6 @@ public class ProductSearchAcceptanceTest {
 	}
 
 	@Test
-	@Ignore
-	//TODO: solution cannot handle the situation when not all the 5 fields are present in product data
-	//TODO: if this is a valid case, it needs to be refactored, if this is an invalid case it should not be run against inconsistent data set
 	public void shouldReturnAllProductsIfEmptyRegexParameterValuesSet() {
 		withParameter(PARAMETER_ID, "");
 		withParameter(PARAMETER_DESCRIPTION, "");
@@ -419,8 +415,13 @@ public class ProductSearchAcceptanceTest {
 
 		product.setProductId(productId);
 		product.setProductType(productType);
-		product.setProductDescription(productDescription);
-		product.setBarcode(barcode);
+		final ProductDescription description = new ProductDescription();
+		description.setTextDescType(ProductDescription.TextDescType.LONG);
+		description.setTextDesc(productDescription);
+		final List<ProductDescription> descriptionList = Arrays.asList(description);
+		product.setProductDescriptions(descriptionList);
+		final List<String> barcodes = Arrays.asList(barcode);
+		product.setBarcodes(barcodes);
 		product.setStrokeNumber(strokeNumber);
 		product.setColourCode(colourCode);
 
@@ -485,9 +486,9 @@ public class ProductSearchAcceptanceTest {
 		int i = 0;
 		for (Product product : productList) {
 			contentRoot.body("[%d].productId", withArgs(i), is(product.getProductId()));
-			contentRoot.body("[%d].productDescription", withArgs(i), is(product.getProductDescription()));
+			contentRoot.body("[%d].productDescriptions.textDesc", withArgs(i), is(product.getProductDescriptions().stream().map(ProductDescription::getTextDesc).collect(Collectors.toList())));
 			contentRoot.body("[%d].productType", withArgs(i), is(product.getProductType()));
-			contentRoot.body("[%d].barcode", withArgs(i), is(product.getBarcode()));
+			contentRoot.body("[%d].barcodes", withArgs(i), is(product.getBarcodes()));
 			contentRoot.body("[%d].strokeNumber", withArgs(i), is(product.getStrokeNumber()));
 			contentRoot.body("[%d].colourCode", withArgs(i), is(product.getColourCode()));
 			i++;
@@ -513,9 +514,9 @@ public class ProductSearchAcceptanceTest {
 
 		for (Product product : productList) {
 			contentRoot.body("productId", hasItem(product.getProductId()));
-			contentRoot.body("productDescription", hasItem(product.getProductDescription()));
+			contentRoot.body("productDescriptions.textDesc", hasItem(product.getProductDescriptions().stream().map(ProductDescription::getTextDesc).collect(Collectors.toList())));
 			contentRoot.body("productType", hasItem(product.getProductType()));
-			contentRoot.body("barcode", hasItem(product.getBarcode()));
+			contentRoot.body("barcodes", hasItem(product.getBarcodes()));
 			contentRoot.body("strokeNumber", hasItem(product.getStrokeNumber()));
 			contentRoot.body("colourCode", hasItem(product.getColourCode()));
 		}

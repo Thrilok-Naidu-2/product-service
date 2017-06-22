@@ -157,6 +157,7 @@ public class ProductController {
 	}
 
 	@RequestMapping(value = "/v1/listing/strokes", params = "grouping", method = RequestMethod.POST, produces = "application/json")
+
 	public ResponseEntity<GroupList> getGroupsByGroupingWithStrokeNumberWithOptionalColourCodeFilter(
 			@RequestParam(value = "grouping", required = true) final String grouping, @RequestParam(required = false, value = "colourCode", defaultValue = "") final String colourCode, @Valid @RequestBody final StrokeNumbers strokeNumbers) {
 		final GroupList groups = productService.getGroupsByGroupingWithAttributeWithOptionalFilter(grouping, "strokeNumber", strokeNumbers.getStrokeNumber(), "colourCode", colourCode);

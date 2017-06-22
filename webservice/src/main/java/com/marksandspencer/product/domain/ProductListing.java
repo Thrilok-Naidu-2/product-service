@@ -7,7 +7,10 @@ import com.fasterxml.jackson.annotation.JsonRootName;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 
+import javax.xml.bind.annotation.XmlElement;
+import javax.xml.bind.annotation.XmlElementWrapper;
 import javax.xml.bind.annotation.XmlType;
+import java.util.List;
 
 /**
  * This class creates the product summary objects to go into the products list.
@@ -15,17 +18,17 @@ import javax.xml.bind.annotation.XmlType;
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @JsonPropertyOrder({
 		"productId",
-		"productDescription",
+		"productDescriptions",
         "productType",
-        "barcode",
+        "barcodes",
         "strokeNumber",
         "colourCode"
         })
 @XmlType(propOrder = {
 		"productId",
-		"productDescription",
+        "productDescriptions",
         "productType",
-        "barcode",
+        "barcodes",
         "strokeNumber",
         "colourCode"
 		})
@@ -37,13 +40,13 @@ public class ProductListing {
 	private String productId;
 
 	@JsonProperty
-	private String productDescription;
+	private List<ProductDescription> productDescriptions;
 
     @JsonProperty
     private String productType;
 
     @JsonProperty
-    private String barcode;
+    private List<String> barcodes;
 
     @JsonProperty
     private String strokeNumber;
@@ -56,9 +59,9 @@ public class ProductListing {
 
     public ProductListing(final Product product) {
         this.productId = product.getProductId();
-        this.productDescription = product.getProductDescription();
+        this.productDescriptions = product.getProductDescriptions();
         this.productType = product.getProductType();
-        this.barcode = product.getBarcode();
+        this.barcodes = product.getBarcodes();
         this.strokeNumber = product.getStrokeNumber();
         this.colourCode = product.getColourCode();
     }
@@ -71,12 +74,14 @@ public class ProductListing {
         this.productId = productId;
     }
 
-    public String getProductDescription() {
-        return productDescription;
+    @XmlElement(name = "productDescription", type = ProductDescription.class)
+    @XmlElementWrapper(name = "productDescriptions")
+    public List<ProductDescription> getProductDescriptions() {
+        return productDescriptions;
     }
 
-    public void setProductDescription(final String productDescription) {
-        this.productDescription = productDescription;
+    public void setProductDescriptions(final List<ProductDescription> productDescriptions) {
+        this.productDescriptions = productDescriptions;
     }
 
     public String getProductType() {
@@ -87,12 +92,14 @@ public class ProductListing {
         this.productType = productType;
     }
 
-    public String getBarcode() {
-        return barcode;
+    @XmlElement(name = "barcode", type = String.class)
+    @XmlElementWrapper(name = "barcodes")
+    public List<String> getBarcodes() {
+        return barcodes;
     }
 
-    public void setBarcode(final String barcode) {
-        this.barcode = barcode;
+    public void setBarcodes(final List<String> barcodes) {
+        this.barcodes = barcodes;
     }
 
     public String getStrokeNumber() {
@@ -125,9 +132,9 @@ public class ProductListing {
 
         return new EqualsBuilder()
                 .append(productId, that.productId)
-                .append(productDescription, that.productDescription)
+                .append(productDescriptions, that.productDescriptions)
                 .append(productType, that.productType)
-                .append(barcode, that.barcode)
+                .append(barcodes, that.barcodes)
                 .append(strokeNumber, that.strokeNumber)
                 .append(colourCode, that.colourCode)
                 .isEquals();
@@ -137,9 +144,9 @@ public class ProductListing {
     public int hashCode() {
         return new HashCodeBuilder(17, 37)
                 .append(productId)
-                .append(productDescription)
+                .append(productDescriptions)
                 .append(productType)
-                .append(barcode)
+                .append(barcodes)
                 .append(strokeNumber)
                 .append(colourCode)
                 .toHashCode();
@@ -149,9 +156,9 @@ public class ProductListing {
     public String toString() {
         return "ProductListing{"
                 + "productId='" + productId + '\''
-                + ", productDescription='" + productDescription + '\''
+                + ", productDescriptions='" + productDescriptions.toString() + '\''
                 + ", productType='" + productType + '\''
-                + ", barcode='" + barcode + '\''
+                + ", barcodes='" + barcodes.toString() + '\''
                 + ", strokeNumber='" + strokeNumber + '\''
                 + ", colourCode='" + colourCode + '\''
                 + '}';
