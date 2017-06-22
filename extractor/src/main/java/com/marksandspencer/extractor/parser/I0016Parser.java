@@ -8,9 +8,14 @@ import com.marksandspencer.extractor.domain.persistence.ProductRestrictions;
 import org.apache.commons.lang.StringUtils;
 import org.springframework.stereotype.Component;
 
+import java.time.LocalDateTime;
 import java.util.ArrayList;
-import java.util.Collection;
 import java.util.List;
+
+import static com.marksandspencer.helper.date.CommonUtils.notEmptyCollection;
+import static com.marksandspencer.helper.date.CommonUtils.trimField;
+import static com.marksandspencer.helper.date.DateUtils.formatDate;
+import static com.marksandspencer.helper.date.DateUtils.formatDateTime;
 
 @Component
 public class I0016Parser {
@@ -46,8 +51,7 @@ public class I0016Parser {
 	/**
 	 * Create a ProductCustomTax object from the article attributes.
 	 *
-	 * @param article
-	 * 		the product to get the attributes from
+	 * @param article the product to get the attributes from
 	 * @return a populated CustomTax object
 	 */
 	private ProductCustomTax createProductCustomTax(final I0016Message.Article article) {
@@ -67,6 +71,9 @@ public class I0016Parser {
 	private Product createProduct(final I0016Message i0016Message, final I0016Message.ArticleHeader articleHeader, final I0016Message.Article article) {
 		final Product product = new Product();
 		product.setProductType(articleHeader.getArticleType());
+		final LocalDateTime createdTime = (i0016Message.getHeader() != null && i0016Message.getHeader().getCreatedAt() != null)
+                ? formatDateTime(i0016Message.getHeader().getCreatedAt()) : null;
+		product.setCreatedTimestamp(createdTime);
 		product.setProductId(article.getArticleNo());
 		product.setProductCategory(ProductConstants.productCategoryMap.get(article.getArticleCategory()));
 		product.setProductDescriptions(createProductDescriptions(i0016Message, article));
@@ -74,9 +81,8 @@ public class I0016Parser {
 		product.setParentProductId(articleHeader.getParentArticleNo());
 		product.setMerchandiseCat(articleHeader.getMerchandiseCat());
 		product.setProductType(ProductConstants.productTypeMap.get(articleHeader.getArticleType()));
-		product.setCreatedTimestamp(i0016Message.getHeader() != null ? i0016Message.getHeader().getCreatedAt() : null);
-		product.setCreatedOn(article.getCreatedOn());
-		product.setLastChange(article.getLastChange());
+		product.setCreatedOn(article.getCreatedOn() != null ? formatDate(article.getCreatedOn()) : null);
+		product.setLastChange(article.getLastChange() != null ? formatDate(article.getLastChange()) : null);
 		product.setStatus(ProductConstants.statusCodeMap.get(article.getCreationStatus()));
 		product.setStrokeNumber(trimField(article.getStrokeNumber()));
 		product.setColourCode(trimField(article.getColourCode()));
@@ -143,8 +149,7 @@ public class I0016Parser {
 	/**
 	 * We want to only process certain category types. This has been defined by use cases.
 	 *
-	 * @param articleCategory
-	 * 		the category Id from the product.
+	 * @param articleCategory the category Id from the product.
 	 * @return true if the article should be processed
 	 */
 	private boolean isArticleCategoryToProcess(final String articleCategory) {
@@ -153,16 +158,12 @@ public class I0016Parser {
 				|| StringUtils.equals(articleCategory, "10");
 	}
 
-	private String trimField(final String field) {
-		return (field == null || field.isEmpty()) ? field : field.trim();
-	}
 
-	private boolean notEmptyCollection(final Collection collection) {
-		if (collection != null && !collection.isEmpty()) {
-			return true;
-		} else {
-			return false;
-		}
-	}
+
+
+
+
 
 }
+
+
