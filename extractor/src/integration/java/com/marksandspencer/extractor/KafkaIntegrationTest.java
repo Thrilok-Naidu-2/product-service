@@ -95,7 +95,7 @@ public class KafkaIntegrationTest {
     }
 
     @Test
-    public void shouldNotUpdateOutdatedLocationFromKafkaMessage() throws InterruptedException {
+    public void shouldNotUpdateOutdatedProductFromKafkaMessage() throws InterruptedException {
         addMessageFromFile(FILE_NAME_PRODUCT);
         addMessageFromFile(FILE_NAME_PRODUCT_OUTDATED);
 
@@ -103,7 +103,7 @@ public class KafkaIntegrationTest {
     }
 
     @Test
-    public void shouldNotUpdateDuplicateLocationFromKafkaMessage() throws InterruptedException {
+    public void shouldNotUpdateDuplicateProductFromKafkaMessage() throws InterruptedException {
         addMessageFromFile(FILE_NAME_PRODUCT);
         addMessageFromFile(FILE_NAME_PRODUCT_DUPLICATE_TIMESTAMP);
 

@@ -19,6 +19,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
+import java.time.LocalDateTime;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -46,9 +47,15 @@ public class ProductUpdateHandler {
     public static final String version = "v1/";
 
     public void processMessageIfMoreRecentThanExisting(final Product product, final Product existingProduct) {
-        if (product.isMoreRecentThanProduct(existingProduct)) {
+        if (productIsMoreRecentThanProduct(product, existingProduct)) {
             processMessage(product, existingProduct);
         }
+    }
+
+    private boolean productIsMoreRecentThanProduct(final Product product, final Product comparisonProduct) {
+        final LocalDateTime productCreationTimestamp = product.getCreatedTimestamp();
+        final LocalDateTime comparisonProductCreationTimestamp = comparisonProduct.getCreatedTimestamp();
+        return comparisonProductCreationTimestamp == null || (productCreationTimestamp != null && productCreationTimestamp.isAfter(comparisonProductCreationTimestamp));
     }
 
     public void processMessage(final Product product, final Product existingProduct) {
