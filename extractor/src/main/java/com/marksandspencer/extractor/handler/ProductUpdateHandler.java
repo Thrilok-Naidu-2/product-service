@@ -45,6 +45,12 @@ public class ProductUpdateHandler {
 
     public static final String version = "v1/";
 
+    public void processMessageIfMoreRecentThanExisting(final Product product, final Product existingProduct) {
+        if (product.isMoreRecentThanProduct(existingProduct)) {
+            processMessage(product, existingProduct);
+        }
+    }
+
     public void processMessage(final Product product, final Product existingProduct) {
         productRepository.save(product);
         final ProductUpdateEvent event = buildUpdateEvent(product, existingProduct);

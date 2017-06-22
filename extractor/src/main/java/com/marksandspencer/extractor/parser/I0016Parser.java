@@ -130,7 +130,7 @@ public class I0016Parser {
 	 * 		the category Id from the product.
 	 * @return true if the article should be processed
 	 */
-	private boolean isArticleCategoryToProcess(final String articleCategory) {
+	public static boolean isArticleCategoryToProcess(final String articleCategory) {
 		return articleCategory.equals("00") || articleCategory.equals("02") || articleCategory.equals("10");
 	}
 

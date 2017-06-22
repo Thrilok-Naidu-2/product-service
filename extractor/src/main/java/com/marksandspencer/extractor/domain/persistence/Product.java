@@ -302,6 +302,11 @@ public class Product {
         this.productRestrictions = productRestrictions;
     }
 
+    public boolean isMoreRecentThanProduct(final Product product) {
+        final LocalDateTime productCreationTimestamp = product.getCreatedTimestamp();
+        return productCreationTimestamp == null || createdTimestamp.isAfter(productCreationTimestamp);
+    }
+
     @Override
     public boolean equals(final Object o) {
         if (this == o) {
