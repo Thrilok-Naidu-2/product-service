@@ -1,4 +1,4 @@
-package com.marksandspencer.helper.date;
+package com.marksandspencer.helper.product;
 
 import org.apache.commons.lang.StringUtils;
 
@@ -10,7 +10,7 @@ import java.time.format.DateTimeParseException;
 /*
  Utility file for all date related activities
  */
-public class DateUtils {
+public class DateParserUtils {
 
     public static LocalDate formatDate(final String dateString) {
         if (StringUtils.equals(dateString, "00000000")) {

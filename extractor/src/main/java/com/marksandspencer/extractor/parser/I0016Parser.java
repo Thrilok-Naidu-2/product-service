@@ -12,10 +12,10 @@ import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
-import static com.marksandspencer.helper.date.CommonUtils.notEmptyCollection;
-import static com.marksandspencer.helper.date.CommonUtils.trimField;
-import static com.marksandspencer.helper.date.DateUtils.formatDate;
-import static com.marksandspencer.helper.date.DateUtils.formatDateTime;
+import static com.marksandspencer.helper.common.CommonUtils.notEmptyCollection;
+import static com.marksandspencer.helper.common.CommonUtils.trimField;
+import static com.marksandspencer.helper.product.DateParserUtils.formatDate;
+import static com.marksandspencer.helper.product.DateParserUtils.formatDateTime;
 import static com.marksandspencer.helper.product.ProductUtils.isArticleCategoryToProcess;
 
 @Component

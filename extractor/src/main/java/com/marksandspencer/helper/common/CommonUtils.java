@@ -1,4 +1,4 @@
-package com.marksandspencer.helper.date;
+package com.marksandspencer.helper.common;
 
 import java.util.Collection;
 
