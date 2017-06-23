@@ -1,43 +1,44 @@
 package com.marksandspencer.dataextract.controller;
 
-import com.marksandspencer.blob.service.CloudBlobService;
-import com.marksandspencer.dataextract.configuration.Constant;
+import com.marksandspencer.dataextract.domain.DataExtractStatus;
+import com.marksandspencer.dataextract.domain.response.DataExtractResponse;
 import com.marksandspencer.dataextract.service.DataExtractService;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RestController;
 
-/**
- * Created by b8569616_Sachin_Shetty on 04/05/2017.
- */
 @RestController
+@RequestMapping(value = "/api/products/v1")
 public class DataExtractController {
 
     private final DataExtractService dataExtractService;
 
-    private final CloudBlobService cloudBlobService;
+    private final ResponseBuilder responseBuilder;
 
-    public DataExtractController(final DataExtractService dataExtractService, final CloudBlobService cloudBlobService) {
+    @Autowired
+    public DataExtractController(final DataExtractService dataExtractService, final ResponseBuilder responseBuilder) {
         this.dataExtractService = dataExtractService;
-        this.cloudBlobService = cloudBlobService;
+        this.responseBuilder = responseBuilder;
     }
 
-    @RequestMapping(value = "/api/product/v1/extractdata", method = RequestMethod.GET)
-    public ResponseEntity<String> extractData()  {
-        String message = Constant.DATA_EXTRACTION_HAS_STARTED_MESSAGE;
+    @RequestMapping(value = "/dataextract", method = RequestMethod.GET)
+    public ResponseEntity<DataExtractResponse> getDataExtract()  {
 
-        if (!dataExtractService.isDataExtractionRunning()) {
-            if (dataExtractService.getLatestExtract()) {
-                dataExtractService.extractData();
-            } else {
-                final String sasUri = cloudBlobService.getSharedAccessSignatureUriWithPolicy();
-                message = sasUri;
-            }
-        } else {
-            message = Constant.DATA_EXTRACTION_NOT_COMPLETED_MESSAGE;
-        }
-        return new ResponseEntity<>(message, HttpStatus.CREATED);
+        final DataExtractStatus dataExtractStatus = dataExtractService.extractData();
+
+        final DataExtractResponse response = responseBuilder.createResponse(dataExtractStatus);
+        final HttpStatus statusCode = responseBuilder.selectStatusCode(dataExtractStatus);
+
+        return new ResponseEntity<>(response, statusCode);
+    }
+
+    @ExceptionHandler(Throwable.class)
+    public ResponseEntity<DataExtractResponse> genericExceptionHandler(final Throwable throwable) {
+        final DataExtractResponse dataExtractResponse = responseBuilder.createErrorReponse(throwable);
+        return new ResponseEntity<>(dataExtractResponse, HttpStatus.INTERNAL_SERVER_ERROR);
     }
 }

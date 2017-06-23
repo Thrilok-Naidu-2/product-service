@@ -1,109 +1,54 @@
 package com.marksandspencer.dataextract.service.impl;
 
-import com.marksandspencer.blob.service.CloudBlobService;
-import com.marksandspencer.dataextract.configuration.Constant;
 import com.marksandspencer.dataextract.domain.DataExtractStatus;
-import com.marksandspencer.dataextract.domain.Product;
-import com.marksandspencer.dataextract.exception.NoExtractCreatedException;
-import com.marksandspencer.dataextract.helper.ExtractUtility;
-import com.marksandspencer.dataextract.repository.DataExtractStatusRepository;
-import com.marksandspencer.dataextract.repository.ProductRepository;
+import com.marksandspencer.dataextract.service.AsyncExtractor;
 import com.marksandspencer.dataextract.service.DataExtractService;
-import org.springframework.beans.factory.annotation.Value;
-import org.springframework.scheduling.annotation.Async;
-import org.springframework.scheduling.annotation.AsyncResult;
+import com.marksandspencer.dataextract.service.DataExtractStatusHelper;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import java.io.IOException;
-import java.time.Instant;
-import java.time.temporal.ChronoUnit;
-import java.util.List;
-import java.util.concurrent.Future;
+import static com.marksandspencer.dataextract.domain.ExtractStatus.IN_PROGRESS;
+import static com.marksandspencer.dataextract.domain.ExtractStatus.STARTED;
 
 @Service
 public class DataExtractServiceImpl implements DataExtractService {
 
-    private ProductRepository productRepository;
+    private final DataExtractStatusHelper statusHelper;
 
-    private DataExtractStatusRepository dataExtractStatusRepository;
+    private final AsyncExtractor asyncExtractor;
 
-    @Value("${blob.extractInterval}")
-    private int extractInterval;
-
-    private CloudBlobService cloudBlobService;
-
-    public DataExtractServiceImpl(final ProductRepository productRepository, final DataExtractStatusRepository dataExtractStatusRepository,
-                                  final CloudBlobService cloudBlobService) {
-        this.productRepository = productRepository;
-        this.dataExtractStatusRepository = dataExtractStatusRepository;
-        this.cloudBlobService = cloudBlobService;
+    @Autowired
+    public DataExtractServiceImpl(
+            final DataExtractStatusHelper statusHelper,
+            final AsyncExtractor asyncExtractor) {
+        this.statusHelper = statusHelper;
+        this.asyncExtractor = asyncExtractor;
     }
 
+    @Override
+    public DataExtractStatus extractData() {
 
-    public List<Product> getProductListing() {
-        final List<Product> productList = productRepository.findAll();
-        return productList;
-    }
+        DataExtractStatus dataExtractStatus = statusHelper.getDataExtractStatus();
 
-    @Async
-    public Future<String> extractData() {
-        try {
-            setExtractionStatus(Constant.STARTED);
-            final List<Product> productList = getProductListing();
-            final String jsonExtract = ExtractUtility.createJsonFile(productList);
-            setExtractionStatus(Constant.COMPLETED);
-            cloudBlobService.uploadDataExtract(jsonExtract);
-
-        } catch (IOException e) {
-            throw new NoExtractCreatedException(e.getMessage());
-        }
-        return new AsyncResult<>("");
-    }
-
-    public boolean isDataExtractionRunning() {
-        final DataExtractStatus dataExtractStatus = getDataExtractStatus();
-        if (dataExtractStatus != null && dataExtractStatus.getExtractStatus().equalsIgnoreCase(Constant.STARTED)) {
-            return true;
+        if (statusHelper.needNewExtract(dataExtractStatus)) {
+            dataExtractStatus = startDataExtract();
         } else {
-            return false;
-        }
-    }
-
-    private DataExtractStatus getDataExtractStatus() {
-        return dataExtractStatusRepository.findByExtractName(Constant.EXTRACT_NAME);
-    }
-
-
-    private void setExtractionStatus(final String status) {
-        if (status.equalsIgnoreCase(Constant.STARTED)) {
-            DataExtractStatus dataExtractStatus = getDataExtractStatus();
-            if (dataExtractStatus != null) {
-                dataExtractStatus.setExtractStatus(status);
-                dataExtractStatus.setExtractTime(Instant.now());
-                dataExtractStatusRepository.save(dataExtractStatus);
-            } else {
-                dataExtractStatus = new DataExtractStatus(Constant.EXTRACT_NAME, Instant.now(), status);
-                dataExtractStatusRepository.save(dataExtractStatus);
-            }
-        } else if (status.equalsIgnoreCase(Constant.COMPLETED)) {
-            final DataExtractStatus extractStatus = getDataExtractStatus();
-            extractStatus.setExtractStatus(status);
-            extractStatus.setExtractTime(Instant.now());
-            dataExtractStatusRepository.save(extractStatus);
-        }
-    }
-
-    public boolean getLatestExtract() {
-        boolean status = true;
-        final DataExtractStatus dataExtractStatus = getDataExtractStatus();
-        if (dataExtractStatus != null) {
-            final Instant lastExtractDateTime = dataExtractStatus.getExtractTime();
-            final Instant currentDate = Instant.now();
-
-            if (ChronoUnit.HOURS.between(lastExtractDateTime, currentDate) < 8) {
-                status = false;
+            if (statusHelper.isDataExtractionRunning(dataExtractStatus)) {
+                //We dont set IN_PROGRESS status in the db but want to indicate it to the client
+                //therefore translating the state in this case
+                dataExtractStatus.setExtractStatus(IN_PROGRESS);
             }
         }
-        return status;
+
+        return dataExtractStatus;
     }
+
+    private DataExtractStatus startDataExtract() {
+        final DataExtractStatus dataExtractStatus = statusHelper.setExtractionStatus(STARTED);
+
+        asyncExtractor.startDataExtractAsync();
+
+        return dataExtractStatus;
+    }
+
 }
