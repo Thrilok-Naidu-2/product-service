@@ -16,6 +16,7 @@ import static com.marksandspencer.helper.date.CommonUtils.notEmptyCollection;
 import static com.marksandspencer.helper.date.CommonUtils.trimField;
 import static com.marksandspencer.helper.date.DateUtils.formatDate;
 import static com.marksandspencer.helper.date.DateUtils.formatDateTime;
+import static com.marksandspencer.helper.product.ProductUtils.isArticleCategoryToProcess;
 
 @Component
 public class I0016Parser {
@@ -146,18 +147,6 @@ public class I0016Parser {
 		return barcodes;
 	}
 
-	/**
-	 * We want to only process certain category types. This has been defined by use cases.
-	 *
-	 * @param articleCategory
-	 * 		the category Id from the product.
-	 * @return true if the article should be processed
-	 */
-	public static boolean isArticleCategoryToProcess(final String articleCategory) {
-		return StringUtils.equals(articleCategory, "00")
-				|| StringUtils.equals(articleCategory, "02")
-				|| StringUtils.equals(articleCategory, "10");
-	}
 
 
 

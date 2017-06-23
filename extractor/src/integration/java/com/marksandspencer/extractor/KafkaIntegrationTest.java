@@ -3,9 +3,8 @@ package com.marksandspencer.extractor;
 import com.marksandspencer.extractor.domain.kafka.I0016Message;
 import com.marksandspencer.extractor.domain.persistence.Product;
 import com.marksandspencer.extractor.kafka.Listener;
-import com.marksandspencer.extractor.parser.I0016Parser;
 import com.marksandspencer.extractor.repository.ProductRepository;
-import com.marksandspencer.helper.FileUtils;
+import com.marksandspencer.helper.file.FileUtils;
 import org.junit.After;
 import org.junit.BeforeClass;
 import org.junit.ClassRule;
@@ -30,6 +29,7 @@ import java.util.concurrent.TimeUnit;
 import java.util.stream.Collectors;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static com.marksandspencer.helper.product.ProductUtils.isArticleCategoryToProcess;
 import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
 
 @RunWith(SpringRunner.class)
@@ -134,7 +134,7 @@ public class KafkaIntegrationTest {
 
     private List<String> getProductIdsFromArticles(final List<I0016Message.Article> articles) {
         return articles.stream()
-                .filter(article -> I0016Parser.isArticleCategoryToProcess(article.getArticleCategory()))
+                .filter(article -> isArticleCategoryToProcess(article.getArticleCategory()))
                 .map(article -> article.getArticleNo())
                 .collect(Collectors.toList());
     }

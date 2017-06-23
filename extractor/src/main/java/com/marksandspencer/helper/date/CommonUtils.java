@@ -9,11 +9,8 @@ import java.util.Collection;
 public class CommonUtils {
 
     public static boolean notEmptyCollection(final Collection collection) {
-        if (collection != null && !collection.isEmpty()) {
-            return true;
-        } else {
-            return false;
-        }
+        return  (collection != null && !collection.isEmpty()) ? true : false;
+
     }
 
     public static String trimField(final String field) {
