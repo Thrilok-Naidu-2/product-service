@@ -23,6 +23,7 @@ import com.marksandspencer.product.exception.ValidationException;
 import com.marksandspencer.product.service.ProductService;
 import io.swagger.annotations.ApiImplicitParam;
 import io.swagger.annotations.ApiImplicitParams;
+import io.swagger.annotations.ApiOperation;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.PageRequest;
@@ -150,7 +151,7 @@ public class ProductController {
 					value = "Sorting criteria in the format: property(,asc|desc). "
 							+ "Default sort order is ascending. "
 							+ "Multiple sort criteria are supported.")})
-	public ResponseEntity getListingsByHierarchyLevel8WithStrokeFilter(final Pageable pageable, @Valid @RequestBody final HierarchyLevel8Values hierarchyLevel8Values, @RequestParam(required = false, value = "stroke", defaultValue = "") final String strokeNumber,
+	public ResponseEntity<ProductList> getListingsByHierarchyLevel8WithStrokeFilter(final Pageable pageable, @Valid @RequestBody final HierarchyLevel8Values hierarchyLevel8Values, @RequestParam(required = false, value = "stroke", defaultValue = "") final String strokeNumber,
 																		@RequestParam(required = false, value = "replenishmentMethod", defaultValue = "") final String replenishmentMethod) {
 		validateSearchRequest(schemaHierarchyLevel8ValuesRequestPath, hierarchyLevel8Values);
 		final Pageable limitedPageable = new PageRequest(pageable.getPageNumber(), Math.min(pageable.getPageSize(), maximumPageSizePostHierarchyLevel8Values), pageable.getSort());
@@ -158,14 +159,15 @@ public class ProductController {
 	}
 
 	@RequestMapping(value = "/v1/listing/strokes", params = "grouping", method = RequestMethod.POST, produces = "application/json")
-
+	@ApiOperation(value = "/v1/listing/strokes?grouping", nickname = "POST_strokes_grouping")
 	public ResponseEntity<GroupList> getGroupsByGroupingWithStrokeNumberWithOptionalColourCodeFilter(
 			@RequestParam(value = "grouping", required = true) final String grouping, @RequestParam(required = false, value = "colourCode", defaultValue = "") final String colourCode, @Valid @RequestBody final StrokeNumbers strokeNumbers) {
 		final GroupList groups = productService.getGroupsByGroupingWithAttributeWithOptionalFilter(grouping, "strokeNumber", strokeNumbers.getStrokeNumber(), "colourCode", colourCode);
-		return new ResponseEntity(groups, HttpStatus.OK);
+		return new ResponseEntity<GroupList>(groups, HttpStatus.OK);
 	}
 
 	@RequestMapping(value = "/v1/listing/strokes", method = RequestMethod.POST , consumes = {"application/json", "application/xml"}, produces = {"application/json"})
+	@ApiOperation(value = "/v1/listing/strokes", nickname = "POST_strokes_listing")
 	@ApiImplicitParams({
 			@ApiImplicitParam(name = "page", dataType = "integer", paramType = "query",
 					value = "Results page you want to retrieve (0..N)"),
@@ -175,7 +177,7 @@ public class ProductController {
 					value = "Sorting criteria in the format: property(,asc|desc). "
 							+ "Default sort order is ascending. "
 							+ "Multiple sort criteria are supported.")})
-	public ResponseEntity getListingsByStrokeNumberWithColourCodeFilter(final Pageable pageable, @Valid @RequestBody final StrokeNumbers strokeNumbers, @RequestParam(required = false, value = "colourCode", defaultValue = "") final String colourCode,
+	public ResponseEntity<ProductList> getListingsByStrokeNumberWithColourCodeFilter(final Pageable pageable, @Valid @RequestBody final StrokeNumbers strokeNumbers, @RequestParam(required = false, value = "colourCode", defaultValue = "") final String colourCode,
 																		@RequestParam(required = false, value = "replenishmentMethod", defaultValue = "") final String replenishmentMethod) {
 		validateSearchRequest(schemaStrokeNumbersRequestPath, strokeNumbers);
 		final Pageable limitedPageable = new PageRequest(pageable.getPageNumber(), Math.min(pageable.getPageSize(), maximumPageSizePostHierarchyLevel8Values), pageable.getSort());
@@ -183,7 +185,7 @@ public class ProductController {
 	}
 
 	@RequestMapping(value = "/v1/details", method = RequestMethod.POST , consumes = {"application/json", "application/xml"})
-	public ResponseEntity getProductId(@Valid @RequestBody final ProductIds productIds, @RequestParam(required = false, value = "stroke", defaultValue = "") final String stroke,
+	public ResponseEntity<ProductsList> getProductId(@Valid @RequestBody final ProductIds productIds, @RequestParam(required = false, value = "stroke", defaultValue = "") final String stroke,
 									   @RequestParam(required = false, value = "colourCode", defaultValue = "") final String colourCode, @RequestParam(required = false, value = "replenishmentMethod", defaultValue = "") final String replenishmentMethod) {
 		validateSearchRequest(schemaProductIdsRequestPath, productIds);
 		return new ResponseEntity<>(new ProductsList(productService.getProductsByProductIdsFilterStrokeColourCodeAndReplenishmentMethod(productIds.getProductId(), stroke, colourCode, convertReplenishmentMethod(replenishmentMethod))), HttpStatus.OK);
@@ -199,7 +201,7 @@ public class ProductController {
 					value = "Sorting criteria in the format: property(,asc|desc). "
 							+ "Default sort order is ascending. "
 							+ "Multiple sort criteria are supported.")})
-	public ResponseEntity getProductsByHierarchyLevel8WithStrokeFilter(final Pageable pageable, @Valid @RequestBody final HierarchyLevel8Values hierarchyLevel8Values,
+	public ResponseEntity<ProductList> getProductsByHierarchyLevel8WithStrokeFilter(final Pageable pageable, @Valid @RequestBody final HierarchyLevel8Values hierarchyLevel8Values,
 																	   @RequestParam(required = false, value = "stroke", defaultValue = "") final String strokeNumber,
 																	   @RequestParam(required = false, value = "replenishmentMethod", defaultValue = "") final String replenishmentMethod) {
 		validateSearchRequest(schemaHierarchyLevel8ValuesRequestPath, hierarchyLevel8Values);
@@ -208,19 +210,19 @@ public class ProductController {
 	}
 
 	@RequestMapping(value = "/v1/details/barcodes", method = RequestMethod.POST , consumes = {"application/json", "application/xml"})
-	public ResponseEntity getProductsByBarcodes(@Valid @RequestBody final BarcodesListWrapper barcodes, @RequestParam(required = false, value = "stroke", defaultValue = "") final String stroke, @RequestParam(required = false,
+	public ResponseEntity<ProductsList> getProductsByBarcodes(@Valid @RequestBody final BarcodesListWrapper barcodes, @RequestParam(required = false, value = "stroke", defaultValue = "") final String stroke, @RequestParam(required = false,
 			value = "colourCode", defaultValue = "") final String colourCode, @RequestParam(required = false, value = "replenishmentMethod", defaultValue = "") final String replenishmentMethod) {
 		validateSearchRequest(schemaBarcodesRequestPath, barcodes);
-		return new ResponseEntity<>(new ProductsList(productService.getProductsByBarcodesFilterStrokeColourCodeAndReplenishmentMethod(barcodes.getBarcode(), stroke, colourCode, convertReplenishmentMethod(replenishmentMethod))), HttpStatus.OK);
+		return new ResponseEntity<ProductsList>(new ProductsList(productService.getProductsByBarcodesFilterStrokeColourCodeAndReplenishmentMethod(barcodes.getBarcode(), stroke, colourCode, convertReplenishmentMethod(replenishmentMethod))), HttpStatus.OK);
 	}
 
-	public ResponseEntity getProductListingByAttributeValuesWithOptionalFilter(final Pageable pageable, final SearchableValues searchValues, final String filter, final String filterValue, final String filter2, final String filterValue2) {
+	public ResponseEntity<ProductList> getProductListingByAttributeValuesWithOptionalFilter(final Pageable pageable, final SearchableValues searchValues, final String filter, final String filterValue, final String filter2, final String filterValue2) {
 		final PageImpl<ProductListing> productListings = (PageImpl<ProductListing>) productService.getProductListingByAttributeWithOptionalFilter(pageable, searchValues.getSearchAttribute(), searchValues.getSearchValues(), filter, filterValue, filter2, filterValue2);
-		return new ResponseEntity(new ProductList(productListings), HttpStatus.OK);
+		return new ResponseEntity<ProductList>(new ProductList(productListings), HttpStatus.OK);
 	}
 
-	public ResponseEntity getProductsByAttributeValues(final SearchableValues searchValues) {
-		return new ResponseEntity<>(new ProductsList(productService.getProductByAttribute(searchValues.getSearchAttribute(), searchValues.getSearchValues())), HttpStatus.OK);
+	public ResponseEntity<ProductsList> getProductsByAttributeValues(final SearchableValues searchValues) {
+		return new ResponseEntity<ProductsList>(new ProductsList(productService.getProductByAttribute(searchValues.getSearchAttribute(), searchValues.getSearchValues())), HttpStatus.OK);
 	}
 
 	@ExceptionHandler(NoProductFoundException.class)

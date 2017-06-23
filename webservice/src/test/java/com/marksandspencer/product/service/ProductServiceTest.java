@@ -102,6 +102,8 @@ public class ProductServiceTest {
 
 	private static final String PARAMETER_FILTER_VALUE = "filterValue";
 
+	private static final String REGEX_ALL_CHAR = ".*";
+
 	private final PageRequest defaultPageRequest = new PageRequest(PAGE_NO, PAGE_SIZE);
 
 	private final Page<Product> defaultPageProductsList = new PageImpl<>(ProductFactory.getPageProductsList().getContent(), defaultPageRequest, PAGE_TOTAL_ELEMENTS);
@@ -276,8 +278,8 @@ public class ProductServiceTest {
 	}
 
 	@Test
-	public void shouldReplaceNullParamValuesWithEmtyStringWhenSearchProductsByParamValueRegex() {
-		when(productRepository.findByParamsMatchRegex("", "", "", "", "", defaultPageRequest)).thenReturn(defaultPageProductsList);
+	public void shouldReplaceNullParamValuesWithRegexAllCharStringWhenSearchProductsByParamValueRegex() {
+		when(productRepository.findByParamsMatchRegex(REGEX_ALL_CHAR, REGEX_ALL_CHAR, REGEX_ALL_CHAR, REGEX_ALL_CHAR, REGEX_ALL_CHAR, defaultPageRequest)).thenReturn(defaultPageProductsList);
 
 		final Page<ProductListing> listing = productService.searchProductsByParamValueRegex(null, null, null, null, null, defaultPageRequest);
 
