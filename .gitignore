@@ -44,3 +44,4 @@ application.yml
 classes
 stackTest/.gradle
 stackTest/build
+/infra/k8s/staging-kubeconfig.yaml

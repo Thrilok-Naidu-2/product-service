@@ -35,7 +35,7 @@ public class ProductServiceMockImpl implements ProductService {
 	}
 
 	@Override
-	public Page<ProductListing> getProductListingByAttributeWithOptionalFilter(final Pageable pageable, final String attribute, final List<String> ids, final String filter, final String filterValue) {
+	public Page<ProductListing> getProductListingByAttributeWithOptionalFilter(final Pageable pageable, final String attribute, final List<String> ids, final String filter, final String filterValue, final String filter2, final String filterValue2) {
 		return ProductFactory.getProductList();
 	}
 
@@ -78,12 +78,12 @@ public class ProductServiceMockImpl implements ProductService {
 	}
 
 	@Override
-	public List<Product> getProductsByBarcodesFilterStrokeColourCode(final List<String> barcodes, final String stroke, final String colourCode) {
+	public List<Product> getProductsByBarcodesFilterStrokeColourCodeAndReplenishmentMethod(final List<String> barcodes, final String stroke, final String colourCode, final String replenishmentMethod) {
 		return ProductFactory.getProductsList();
 	}
 
 	@Override
-	public List<Product> getProductsByProductIdsFilterStrokeColourCode(final List<String> productIds, final String stroke, final String colourCode) {
+	public List<Product> getProductsByProductIdsFilterStrokeColourCodeAndReplenishmentMethod(final List<String> productIds, final String stroke, final String colourCode, final String replenishmentMethod) {
 		return ProductFactory.getProductsList();
 	}
 
