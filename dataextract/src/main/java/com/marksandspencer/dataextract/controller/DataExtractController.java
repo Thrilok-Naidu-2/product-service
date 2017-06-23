@@ -26,7 +26,7 @@ public class DataExtractController {
     }
 
     @RequestMapping(value = "/dataextract", method = RequestMethod.GET)
-    public ResponseEntity<DataExtractResponse> getDataExtract()  {
+    public ResponseEntity<DataExtractResponse> getDataExtract() {
 
         final DataExtractStatus dataExtractStatus = dataExtractService.extractData();
 

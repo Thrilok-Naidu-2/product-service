@@ -1,0 +1,96 @@
+package com.marksandspencer.dataextract.controller;
+
+import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.marksandspencer.dataextract.domain.DataExtractStatus;
+import com.marksandspencer.dataextract.domain.response.DataExtractResponse;
+import com.marksandspencer.dataextract.domain.response.ErrorResponse;
+import com.marksandspencer.dataextract.domain.response.OngoingResponse;
+import com.marksandspencer.dataextract.service.DataExtractService;
+import org.junit.Before;
+import org.junit.Test;
+import org.junit.runner.RunWith;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.runners.MockitoJUnitRunner;
+import org.springframework.http.HttpStatus;
+import org.springframework.test.web.servlet.MockMvc;
+import org.springframework.test.web.servlet.setup.MockMvcBuilders;
+
+import java.time.Instant;
+
+import static com.marksandspencer.dataextract.domain.ExtractStatus.STARTED;
+import static org.mockito.Mockito.when;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
+
+@RunWith(MockitoJUnitRunner.class)
+public class DataExtractControllerTest {
+
+    private static final Instant CURRENT_TIME = Instant.parse("2017-06-19T10:20:30.456Z");
+
+    private static final Instant EXPECTED_AT = Instant.parse("2017-06-19T11:20:30.456Z");
+
+    private static final String SAS_TEST_URL = "https://sastesturl";
+
+    private static final HttpStatus ANY_STATUS_CODE = HttpStatus.ACCEPTED;
+
+    private static final int HTTP_CODE_INTERNAL_SERVER_ERROR = 500;
+
+    private static final String PRODUCTS_DATAEXTRACT_PATH = "/api/products/v1/dataextract";
+
+    private static final String TEST_EXCEPTION_MESSAGE = "TestException";
+
+    private static final OngoingResponse DUMMY_RESPONSE = new OngoingResponse(STARTED, SAS_TEST_URL, CURRENT_TIME, EXPECTED_AT);
+
+    private static final ErrorResponse ERROR_RESPONSE = new ErrorResponse(TEST_EXCEPTION_MESSAGE);
+
+    private MockMvc mockMvc;
+
+    @Mock
+    private DataExtractService dataExtractService;
+
+    @Mock
+    private ResponseBuilder responseBuilder;
+
+    @Mock
+    private DataExtractStatus dataExtractStatus;
+
+    @InjectMocks
+    private DataExtractController dataExtractController;
+
+    @Before
+    public void setup() {
+        mockMvc = MockMvcBuilders.standaloneSetup(dataExtractController).build();
+    }
+
+    @Test
+    public void shouldReturnResponseBasedOnStatus() throws Exception {
+        when(dataExtractService.extractData()).thenReturn(dataExtractStatus);
+        when(responseBuilder.createResponse(dataExtractStatus)).thenReturn(DUMMY_RESPONSE);
+        when(responseBuilder.selectStatusCode(dataExtractStatus)).thenReturn(ANY_STATUS_CODE);
+
+        mockMvc
+                .perform(get(PRODUCTS_DATAEXTRACT_PATH))
+                .andExpect(status().is(ANY_STATUS_CODE.value()))
+                .andExpect(content().json(asJson(DUMMY_RESPONSE)));
+    }
+
+    @Test
+    public void shouldReturnErrorMessageForException() throws Exception {
+        final Throwable throwable = new NullPointerException(TEST_EXCEPTION_MESSAGE);
+        when(dataExtractService.extractData()).thenThrow(throwable);
+        when(responseBuilder.createErrorReponse(throwable)).thenReturn(ERROR_RESPONSE);
+
+        mockMvc
+                .perform(get(PRODUCTS_DATAEXTRACT_PATH))
+                .andExpect(status().is(HTTP_CODE_INTERNAL_SERVER_ERROR))
+                .andExpect(content().json(asJson(ERROR_RESPONSE)));
+    }
+
+    private String asJson(final DataExtractResponse response) throws JsonProcessingException {
+        return new ObjectMapper().writeValueAsString(response);
+    }
+
+}
