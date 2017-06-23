@@ -1,7 +1,7 @@
 package com.marksandspencer.extractor.factory;
 
 import com.marksandspencer.extractor.domain.persistence.Product;
-import com.marksandspencer.helper.FileUtils;
+import com.marksandspencer.helper.file.FileUtils;
 import org.springframework.stereotype.Component;
 
 import java.time.Instant;
