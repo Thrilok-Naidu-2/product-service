@@ -3,13 +3,7 @@ package com.marksandspencer.extractor.domain.kafka;
 import com.thoughtworks.xstream.annotations.XStreamAlias;
 import com.thoughtworks.xstream.annotations.XStreamImplicit;
 
-import java.time.LocalDate;
-import java.time.LocalDateTime;
 import java.util.List;
-
-/**
- * Created by c2072347 on 08/05/2017.
- */
 
 @XStreamAlias("MnSDocument")
 public class I0016Message {
@@ -22,13 +16,13 @@ public class I0016Message {
 
     public static class Header {
         @XStreamAlias("CreatedTimestamp")
-        private LocalDateTime createdAt;
+        private String createdAt;
 
-        public LocalDateTime getCreatedAt() {
+        public String getCreatedAt() {
             return createdAt;
         }
 
-        public void setCreatedAt(final LocalDateTime createdAt) {
+        public void setCreatedAt(final String createdAt) {
             this.createdAt = createdAt;
         }
     }
@@ -123,10 +117,10 @@ public class I0016Message {
         private ArticleDescription articleDescription;
 
         @XStreamAlias("CreatedOn")
-        private LocalDate createdOn;
+        private String createdOn;
 
         @XStreamAlias("LastChange")
-        private LocalDate lastChange;
+        private String lastChange;
 
         @XStreamImplicit(itemFieldName = "UOM")
         private List<Uom> uomList;
@@ -195,19 +189,19 @@ public class I0016Message {
             this.articleDescription = articleDescription;
         }
 
-        public LocalDate getCreatedOn() {
+        public String getCreatedOn() {
             return createdOn;
         }
 
-        public void setCreatedOn(final LocalDate createdOn) {
+        public void setCreatedOn(final String createdOn) {
             this.createdOn = createdOn;
         }
 
-        public LocalDate getLastChange() {
+        public String getLastChange() {
             return lastChange;
         }
 
-        public void setLastChange(final LocalDate lastChange) {
+        public void setLastChange(final String lastChange) {
             this.lastChange = lastChange;
         }
 

@@ -5,7 +5,7 @@ import com.marksandspencer.extractor.domain.persistence.Product;
 import com.marksandspencer.extractor.handler.ProductUpdateHandler;
 import com.marksandspencer.extractor.parser.I0016Parser;
 import com.marksandspencer.extractor.repository.ProductRepository;
-import com.marksandspencer.helper.FileUtils;
+import com.marksandspencer.helper.file.FileUtils;
 import org.apache.kafka.clients.consumer.ConsumerRecord;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.kafka.annotation.KafkaListener;
