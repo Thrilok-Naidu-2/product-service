@@ -107,7 +107,7 @@ public class Product {
 
     @JsonProperty
     @XStreamAlias("Barcode")
-    private List<Barcode> barcodes;
+    private Map<BarcodeType, String> barcodes;
 
     @JsonProperty
     @XStreamAlias("Status")
@@ -208,11 +208,11 @@ public class Product {
         this.lastChange = lastChange;
     }
 
-    public List<Barcode> getBarcodes() {
+    public Map<BarcodeType, String> getBarcodes() {
         return barcodes;
     }
 
-    public void setBarcodes(final List<Barcode> barcode) {
+    public void setBarcodes(final Map<BarcodeType, String> barcode) {
         this.barcodes = barcode;
     }
 
@@ -471,63 +471,6 @@ public class Product {
         @JsonValue
         public String value() {
             return this.value.toUpperCase();
-        }
-    }
-
-    public static class Barcode {
-
-        private BarcodeType barcodeType;
-
-        private String barcode;
-
-        public BarcodeType getBarcodeType() {
-            return barcodeType;
-        }
-
-        public void setBarcodeType(final BarcodeType barcodeType) {
-            this.barcodeType = barcodeType;
-        }
-
-        public String getBarcode() {
-            return barcode;
-        }
-
-        public void setBarcode(final String barcode) {
-            this.barcode = barcode;
-        }
-
-        @Override
-        public boolean equals(final Object o) {
-            if (this == o) {
-                return true;
-            }
-
-            if (o == null || getClass() != o.getClass()) {
-                return false;
-            }
-
-            final Barcode barcode = (Barcode) o;
-
-            return new EqualsBuilder()
-                    .append(barcodeType, barcode.barcodeType)
-                    .append(barcode, barcode.barcode)
-                    .isEquals();
-        }
-
-        @Override
-        public int hashCode() {
-            return new HashCodeBuilder(17, 37)
-                    .append(barcodeType)
-                    .append(barcode)
-                    .toHashCode();
-        }
-
-        @Override
-        public String toString() {
-            return "Barcode{"
-                    + "barcodeType='" + barcodeType.toString() + '\''
-                    + ", barcode='" + barcode + '\''
-                    + '}';
         }
     }
 

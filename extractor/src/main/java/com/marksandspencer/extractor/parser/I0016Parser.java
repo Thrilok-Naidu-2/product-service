@@ -10,7 +10,9 @@ import org.springframework.stereotype.Component;
 
 import java.time.LocalDateTime;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 import static com.marksandspencer.helper.common.CommonUtils.notEmptyCollection;
 import static com.marksandspencer.helper.common.CommonUtils.trimField;
@@ -130,23 +132,17 @@ public class I0016Parser {
 		return productDescriptions;
 	}
 
-	private List<Product.Barcode> findBarcodes(final I0016Message.Article article) {
-		final List<Product.Barcode> barcodes = new ArrayList<>();
+	private Map<Product.BarcodeType, String> findBarcodes(final I0016Message.Article article) {
+		final Map<Product.BarcodeType, String> barcodes = new HashMap<Product.BarcodeType, String>();
 		if (notEmptyCollection(article.getUomList())) {
 			for (I0016Message.Uom uom : article.getUomList()) {
 				if (notEmptyCollection(uom.getEan())) {
 					for (I0016Message.Ean ean : uom.getEan()) {
 						if (ean.getIntlArticleNo() != null) {
 							if (ean.getIntlArticleNo().length() == 8) {
-								Product.Barcode barcode = new Product.Barcode();
-								barcode.setBarcode(ean.getIntlArticleNo());
-								barcode.setBarcodeType(Product.BarcodeType.UPC);
-								barcodes.add(barcode);
+								barcodes.put(Product.BarcodeType.UPC, ean.getIntlArticleNo());
 							} else if (ean.getIntlArticleNo().length() == 13) {
-								Product.Barcode barcode = new Product.Barcode();
-								barcode.setBarcode(ean.getIntlArticleNo());
-								barcode.setBarcodeType(Product.BarcodeType.EAN13);
-								barcodes.add(barcode);
+								barcodes.put(Product.BarcodeType.EAN13, ean.getIntlArticleNo());
 							} else {
 								// TODO: raise error here
 							}

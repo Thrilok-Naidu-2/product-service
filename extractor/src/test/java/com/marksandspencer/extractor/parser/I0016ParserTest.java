@@ -134,7 +134,7 @@ public class I0016ParserTest {
 	}
 
 	@Test
-	public void multipleBarcodesExpected() {
+	public void multipleBarcodesNotExpected() {
 		final I0016Message sapMessage = createBareMinimumI0016Message();
 		final List<I0016Message.Uom> uomList = new ArrayList<>();
 		final I0016Message.Uom uom = new I0016Message.Uom();
@@ -149,7 +149,7 @@ public class I0016ParserTest {
 		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setUomList(uomList);
 
 		final List<Product> resultProductList = i0016Parser.parse(sapMessage);
-		assertEquals("Number of barcodes is not matching", 4, resultProductList.get(0).getBarcodes().size());
+		assertEquals("Number of barcodes is not matching", 1, resultProductList.get(0).getBarcodes().size());
 	}
 
 	@Test
@@ -219,7 +219,7 @@ public class I0016ParserTest {
 		final I0016Message sapMessage = createBareMinimumI0016Message();
 		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setUomList(createUomList());
 		final List<Product> resultProductList = i0016Parser.parse(sapMessage);
-		assertTrue("Barcode type is not matching the inputted barcode", Product.BarcodeType.UPC.equals(resultProductList.get(0).getBarcodes().get(0).getBarcodeType()));
+		assertTrue("Barcode type is not matching the inputted barcode", "12345678".equals(resultProductList.get(0).getBarcodes().get(Product.BarcodeType.UPC)));
 	}
 
 	@Test
@@ -229,7 +229,7 @@ public class I0016ParserTest {
 		list.get(0).getEan().get(0).setIntlArticleNo("1231231231231");
 		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setUomList(list);
 		final List<Product> resultProductList = i0016Parser.parse(sapMessage);
-		assertTrue("Barcode type is not matching the inputted barcode", Product.BarcodeType.EAN13.equals(resultProductList.get(0).getBarcodes().get(0).getBarcodeType()));
+		assertTrue("Barcode type is not matching the inputted barcode", "1231231231231".equals(resultProductList.get(0).getBarcodes().get(Product.BarcodeType.EAN13)));
 	}
 
 	private I0016Message createBareMinimumI0016Message() {
