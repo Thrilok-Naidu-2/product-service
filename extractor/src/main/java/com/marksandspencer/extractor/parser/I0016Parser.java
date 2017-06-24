@@ -79,7 +79,6 @@ public class I0016Parser {
 		product.setProductId(article.getArticleNo());
 		product.setProductCategory(ProductConstants.productCategoryMap.get(article.getArticleCategory()));
 		product.setProductDescriptions(createProductDescriptions(i0016Message, article));
-		product.setWeight(article.getNetWeight());
 		product.setParentProductId(articleHeader.getParentArticleNo());
 		product.setMerchandiseCat(articleHeader.getMerchandiseCat());
 		product.setProductType(ProductConstants.productTypeMap.get(articleHeader.getArticleType()));
@@ -131,14 +130,26 @@ public class I0016Parser {
 		return productDescriptions;
 	}
 
-	private List<String> findBarcodes(final I0016Message.Article article) {
-		final List<String> barcodes = new ArrayList<>();
+	private List<Product.Barcode> findBarcodes(final I0016Message.Article article) {
+		final List<Product.Barcode> barcodes = new ArrayList<>();
 		if (notEmptyCollection(article.getUomList())) {
 			for (I0016Message.Uom uom : article.getUomList()) {
 				if (notEmptyCollection(uom.getEan())) {
 					for (I0016Message.Ean ean : uom.getEan()) {
 						if (ean.getIntlArticleNo() != null) {
-							barcodes.add(ean.getIntlArticleNo());
+							if (ean.getIntlArticleNo().length() == 8) {
+								Product.Barcode barcode = new Product.Barcode();
+								barcode.setBarcode(ean.getIntlArticleNo());
+								barcode.setBarcodeType(Product.BarcodeType.UPC);
+								barcodes.add(barcode);
+							} else if (ean.getIntlArticleNo().length() == 13) {
+								Product.Barcode barcode = new Product.Barcode();
+								barcode.setBarcode(ean.getIntlArticleNo());
+								barcode.setBarcodeType(Product.BarcodeType.EAN13);
+								barcodes.add(barcode);
+							} else {
+								// TODO: raise error here
+							}
 						}
 					}
 				}

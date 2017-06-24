@@ -22,7 +22,6 @@ public class ProductFactory {
         product.setProductType("Hard Goods");
         product.setMerchandiseCat("A51020102");
         product.setProductCategory("Variant");
-        product.setWeight("0.000");
         product.setStatus("Production");
         product.setOutletProduct("N");
         final List<Product.Description> productDescriptions = new ArrayList<>();
@@ -48,7 +47,6 @@ public class ProductFactory {
         product.setProductType("Hard Goods");
         product.setMerchandiseCat("A51020102");
         product.setProductCategory("Variant");
-        product.setWeight("0.000");
         product.setStatus("Production");
         product.setOutletProduct("Y");
         final List<Product.Description> productDescriptions = new ArrayList<>();
