@@ -37,7 +37,6 @@ public class ProductFactory {
         product.setProductType("Hard Goods");
         product.setMerchandiseCat("A51020102");
         product.setProductCategory("Variant");
-        product.setWeight("0.000");
         final List<Product.Description> productDescriptions = new ArrayList<>();
         final Product.Description description = new Product.Description();
         description.setTextDesc("Chocolate Cake");
@@ -63,7 +62,6 @@ public class ProductFactory {
         product.setProductType("Hard Goods");
         product.setMerchandiseCat("A51020102");
         product.setProductCategory("Variant");
-        product.setWeight("0.000");
         final List<Product.Description> productDescriptions = new ArrayList<>();
         final Product.Description description = new Product.Description();
         description.setTextDesc("Very Chocolatey Cake");

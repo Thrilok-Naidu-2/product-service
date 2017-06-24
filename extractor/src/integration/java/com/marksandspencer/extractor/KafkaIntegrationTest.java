@@ -159,7 +159,7 @@ public class KafkaIntegrationTest {
     }
 
     private Set<String> getDifferingAttributeInProducts(final List<Product> products) {
-        return products.stream().map(product -> product.getWeight()).collect(Collectors.toSet());
+        return products.stream().map(product -> product.getMerchandiseCat()).collect(Collectors.toSet());
     }
 
     private Set<String> getUniqueProductIdsFromMessages() {
