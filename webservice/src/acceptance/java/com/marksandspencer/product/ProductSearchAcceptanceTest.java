@@ -59,7 +59,7 @@ public class ProductSearchAcceptanceTest {
 
 	private static final String DESCRIPTION_1 = "mfsTestDescription1";
 
-	private static final String BARCODE_1 = "mfsTest06478636";
+	private static final String BARCODE_1 = "06478636";
 
 	private static final String STROKE_NUMBER_1 = "mfsTest1136";
 
@@ -71,7 +71,7 @@ public class ProductSearchAcceptanceTest {
 
 	private static final String DESCRIPTION_2 = "mfsTestDescription2";
 
-	private static final String BARCODE_2 = "mfsTest06478637";
+	private static final String BARCODE_2 = "06478637";
 
 	private static final String STROKE_NUMBER_2 = "mfsTest1137";
 
@@ -83,7 +83,7 @@ public class ProductSearchAcceptanceTest {
 
 	private static final String DESCRIPTION_3 = "mfsTestDescription3";
 
-	private static final String BARCODE_3 = "mfsTest06478638";
+	private static final String BARCODE_3 = "06478638";
 
 	private static final String STROKE_NUMBER_3 = "mfsTest1138";
 
@@ -111,7 +111,7 @@ public class ProductSearchAcceptanceTest {
 
 	private static final String REGEX_DESCRIPTION_3 = "^.fsTes.*Des.*ion3";
 
-	private static final String REGEX_BARCODE_3 = "mfsTest[\\d]+8$";
+	private static final String REGEX_BARCODE_3 = "[\\d]+8$";
 
 	private static final String REGEX_STROKE_NUMBER_3 = "mfsTest[1][1][3][8]";
 
@@ -185,7 +185,7 @@ public class ProductSearchAcceptanceTest {
 	public void shouldReturnAllProductsThatHaveCommonMatchingValues() {
 		withParameter(PARAMETER_ID, "mfsTest00000002120008500"); //Matching for ID_1, ID_2 & ID_3
 		withParameter(PARAMETER_DESCRIPTION, "mfsTestDescription"); //Matching for ID_1, ID_2 & ID_3
-		withParameter(PARAMETER_BARCODE, "mfsTest0647863"); //Matching for ID_1, ID_2 & ID_3
+		withParameter(PARAMETER_BARCODE, "0647863"); //Matching for ID_1, ID_2 & ID_3
 		withParameter(PARAMETER_STROKE, "mfsTest113"); //Matching for ID_1, ID_2 & ID_3
 		withParameter(PARAMETER_COLOUR_CODE, "mfsTestY"); //Matching for ID_1, ID_2 only
 
