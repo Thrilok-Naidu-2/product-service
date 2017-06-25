@@ -13,7 +13,7 @@
                                     <xs:sequence>
                                         <xs:element name="productDescription" maxOccurs="unbounded">
                                             <xs:complexType>
-                                                <xs:sequence>
+                                                <xs:all>
                                                     <xs:element name="textDescType" minOccurs="1">
                                                         <xs:simpleType>
                                                             <xs:restriction base="xs:string">
@@ -23,7 +23,7 @@
                                                         </xs:simpleType>
                                                     </xs:element>
                                                     <xs:element name="textDesc" type="xs:string" minOccurs="1"/>
-                                                </xs:sequence>
+                                                </xs:all>
                                             </xs:complexType>
                                         </xs:element>
                                     </xs:sequence>
@@ -32,9 +32,22 @@
                             <xs:element name="productType" type="xs:string" minOccurs="1"/>
                             <xs:element name="barcodes">
                                 <xs:complexType>
-                                    <xs:sequence>
-                                        <xs:element maxOccurs="unbounded" name="barcode" type="xs:string"/>
-                                    </xs:sequence>
+                                    <xs:all>
+                                        <xs:element maxOccurs="1" name="UPC" minOccurs="0">
+                                            <xs:simpleType>
+                                                <xs:restriction base="xs:string">
+                                                    <xs:pattern value="([0-9]{8}|null)"/>
+                                                </xs:restriction>
+                                            </xs:simpleType>
+                                        </xs:element>
+                                        <xs:element maxOccurs="1" name="EAN13" minOccurs="0">
+                                            <xs:simpleType>
+                                                <xs:restriction base="xs:string">
+                                                    <xs:pattern value="([0-9]{13}|null)"/>
+                                                </xs:restriction>
+                                            </xs:simpleType>
+                                        </xs:element>
+                                    </xs:all>
                                 </xs:complexType>
                             </xs:element>
                             <xs:element name="strokeNumber" type="xs:string" minOccurs="1"/>

@@ -72,7 +72,6 @@ public class ProductDescription {
 				+ '}';
 	}
 
-
 	@XmlEnum
 	public enum TextDescType {
 		TILL("TILL_DESCRIPTION"),

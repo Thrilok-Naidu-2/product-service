@@ -25,9 +25,16 @@
       "type": "string"
     },
     "barcodes": {
-      "type": "array",
-      "items": {
-        "type": "string"
+      "type": "object",
+      "properties": {
+        "UPC" : {
+          "type": ["string", "null"],
+          "pattern": "^([0-9]{8}|null)$"
+        },
+        "EAN13" : {
+          "type": ["string", "null"],
+          "pattern": "^([0-9]{13}|null)$"
+        }
       }
     },
     "strokeNumber": {

@@ -12,12 +12,11 @@
         </productDescription>
     </productDescriptions>
     <productCategory>12346</productCategory>
-    <weight>mens shoes</weight>
     <parentProductId>General</parentProductId>
     <merchandiseCat>In pants section</merchandiseCat>
     <barcodes>
-        <barcode>596032</barcode>
-        <barcode>5936012</barcode>
+        <UPC>59603211</UPC>
+        <EAN13>9842359326012</EAN13>
     </barcodes>
     <status>Menswear</status>
     <productType>large</productType>

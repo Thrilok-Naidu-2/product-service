@@ -13,11 +13,10 @@
             </productDescription>
         </productDescriptions>
         <productCategory>02</productCategory>
-        <weight>0.000</weight>
         <parentProductId>000000000010008563</parentProductId>
         <merchandiseCat>A11020210</merchandiseCat>
         <barcodes>
-            <barcode>00414210</barcode>
+            <UPC>00414210</UPC>
         </barcodes>
         <status>Production</status>
         <productType>Z004</productType>
@@ -42,12 +41,11 @@
             </productDescription>
         </productDescriptions>
         <productCategory>02</productCategory>
-        <weight>0.000</weight>
         <parentProductId>000000000010009120</parentProductId>
         <merchandiseCat>A22020910</merchandiseCat>
         <barcodes>
-            <barcode>01278991</barcode>
-            <barcode>780890</barcode>
+            <UPC>01278991</UPC>
+            <EAN13>null</EAN13>
         </barcodes>
         <status>Production</status>
         <productType>Z002</productType>

@@ -46,7 +46,7 @@ public class ProductListing {
     private String productType;
 
     @JsonProperty
-    private List<String> barcodes;
+    private Product.Barcodes barcodes;
 
     @JsonProperty
     private String strokeNumber;
@@ -92,13 +92,12 @@ public class ProductListing {
         this.productType = productType;
     }
 
-    @XmlElement(name = "barcode", type = String.class)
-    @XmlElementWrapper(name = "barcodes")
-    public List<String> getBarcodes() {
+    @XmlElement(name = "barcodes", type = Product.Barcodes.class)
+    public Product.Barcodes getBarcodes() {
         return barcodes;
     }
 
-    public void setBarcodes(final List<String> barcodes) {
+    public void setBarcodes(final Product.Barcodes barcodes) {
         this.barcodes = barcodes;
     }
 

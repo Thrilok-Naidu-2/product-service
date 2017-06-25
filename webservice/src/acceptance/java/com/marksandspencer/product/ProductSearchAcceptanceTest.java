@@ -164,7 +164,6 @@ public class ProductSearchAcceptanceTest {
 	}
 
 	@Test
-	//@Ignore
 	public void shouldReturnAllProductsIfNoRegexParameterSet() {
 		withNoParameter();
 
@@ -420,7 +419,8 @@ public class ProductSearchAcceptanceTest {
 		description.setTextDesc(productDescription);
 		final List<ProductDescription> descriptionList = Arrays.asList(description);
 		product.setProductDescriptions(descriptionList);
-		final List<String> barcodes = Arrays.asList(barcode);
+		final Product.Barcodes barcodes = new Product.Barcodes();
+		barcodes.setUpc(barcode);
 		product.setBarcodes(barcodes);
 		product.setStrokeNumber(strokeNumber);
 		product.setColourCode(colourCode);
@@ -488,7 +488,8 @@ public class ProductSearchAcceptanceTest {
 			contentRoot.body("[%d].productId", withArgs(i), is(product.getProductId()));
 			contentRoot.body("[%d].productDescriptions.textDesc", withArgs(i), is(product.getProductDescriptions().stream().map(ProductDescription::getTextDesc).collect(Collectors.toList())));
 			contentRoot.body("[%d].productType", withArgs(i), is(product.getProductType()));
-			contentRoot.body("[%d].barcodes", withArgs(i), is(product.getBarcodes()));
+			contentRoot.body("[%d].barcodes.UPC", withArgs(i), is(product.getBarcodes().getUpc()));
+			contentRoot.body("[%d].barcodes.EAN13", withArgs(i), is(product.getBarcodes().getEan13()));
 			contentRoot.body("[%d].strokeNumber", withArgs(i), is(product.getStrokeNumber()));
 			contentRoot.body("[%d].colourCode", withArgs(i), is(product.getColourCode()));
 			i++;
@@ -516,7 +517,8 @@ public class ProductSearchAcceptanceTest {
 			contentRoot.body("productId", hasItem(product.getProductId()));
 			contentRoot.body("productDescriptions.textDesc", hasItem(product.getProductDescriptions().stream().map(ProductDescription::getTextDesc).collect(Collectors.toList())));
 			contentRoot.body("productType", hasItem(product.getProductType()));
-			contentRoot.body("barcodes", hasItem(product.getBarcodes()));
+			contentRoot.body("barcodes.UPC", hasItem(product.getBarcodes().getUpc()));
+			contentRoot.body("barcodes.EAN13", hasItem(product.getBarcodes().getEan13()));
 			contentRoot.body("strokeNumber", hasItem(product.getStrokeNumber()));
 			contentRoot.body("colourCode", hasItem(product.getColourCode()));
 		}

@@ -23,6 +23,8 @@ import java.util.List;
 @Service
 public class ProductServiceImpl implements ProductService {
 
+	public static final String BARCODE_UPC = "barcodes.UPC";
+
 	private final ProductRepository productRepository;
 
 	private static final String STROKE_NUMBER = "strokeNumber";
@@ -161,19 +163,19 @@ public class ProductServiceImpl implements ProductService {
 	@Override
 	public List<Product> getProductsByBarcodesFilterStrokeColourCodeAndReplenishmentMethod(final List<String> barcodes, final String stroke, final String colourCode, final String replenishmentMethod) {
 		if (!stroke.isEmpty() && !colourCode.isEmpty() && !replenishmentMethod.isEmpty()) {
-			return productRepository.findByFilteredAttributeIn("barcode", barcodes, STROKE_NUMBER, stroke, "colourCode", colourCode, OUTLET_PRODUCT, replenishmentMethod);
+			return productRepository.findByFilteredAttributeIn(BARCODE_UPC, barcodes, STROKE_NUMBER, stroke, "colourCode", colourCode, OUTLET_PRODUCT, replenishmentMethod);
 		} else if (!stroke.isEmpty() && !colourCode.isEmpty()) {
 			return productRepository.findByBarcodeInAndStrokeNumberAndColourCode(barcodes, stroke, colourCode);
 		} else if (!stroke.isEmpty() && !replenishmentMethod.isEmpty()) {
-			return productRepository.findByFilteredAttributeIn("barcode", barcodes, STROKE_NUMBER, stroke, OUTLET_PRODUCT, replenishmentMethod);
+			return productRepository.findByFilteredAttributeIn(BARCODE_UPC, barcodes, STROKE_NUMBER, stroke, OUTLET_PRODUCT, replenishmentMethod);
 		} else if (!colourCode.isEmpty() && !replenishmentMethod.isEmpty()) {
-			return productRepository.findByFilteredAttributeIn("barcode", barcodes, "colourCode", colourCode, OUTLET_PRODUCT, replenishmentMethod);
+			return productRepository.findByFilteredAttributeIn(BARCODE_UPC, barcodes, "colourCode", colourCode, OUTLET_PRODUCT, replenishmentMethod);
 		} else if (!stroke.isEmpty()) {
 			return productRepository.findByBarcodeInAndStrokeNumber(barcodes, stroke);
 		} else if (!colourCode.isEmpty()) {
 			return productRepository.findByBarcodeInAndColourCode(barcodes, colourCode);
 		} else if (!replenishmentMethod.isEmpty()) {
-			return productRepository.findByFilteredAttributeIn("barcode", barcodes, OUTLET_PRODUCT, replenishmentMethod);
+			return productRepository.findByFilteredAttributeIn(BARCODE_UPC, barcodes, OUTLET_PRODUCT, replenishmentMethod);
 		} else {
 			return productRepository.findByBarcodeIn(barcodes);
 		}

@@ -13,10 +13,12 @@
         }
       ],
       "productCategory": "02",
-      "weight": "0.000",
       "parentProductId": "000000000010008563",
       "merchandiseCat": "A11020210",
-      "barcodes": ["00414210"],
+      "barcodes": {
+        "UPC" : "12351234",
+        "EAN13" : "1234512345123"
+      },
       "status": "Production",
       "productType": "Z004",
       "createdTimestamp": "2001-05-03T18:24:22",
@@ -40,10 +42,12 @@
         }
       ],
       "productCategory": "02",
-      "weight": "0.000",
       "parentProductId": "000000000010009120",
       "merchandiseCat": "A22020910",
-      "barcodes": ["01278991"],
+      "barcodes": {
+        "UPC" : "12351234",
+        "EAN13" : null
+      },
       "status": "Production",
       "productType": "Z002",
       "createdTimestamp": "2001-05-14T18:24:22",

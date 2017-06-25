@@ -23,7 +23,6 @@ import java.util.List;
         "productId",
         "productDescriptions",
         "productCategory",
-        "weight",
         "parentProductId",
         "merchandiseCat",
         "barcodes",
@@ -41,7 +40,6 @@ import java.util.List;
         "productId",
         "productDescriptions",
         "productCategory",
-        "weight",
         "parentProductId",
         "merchandiseCat",
         "barcodes",
@@ -93,14 +91,11 @@ public class Product {
     @JsonProperty
     private String lastChange;
 
-    @JsonProperty
-    private String weight;
-
     @JsonProperty(value = "productDescriptions")
     private List<ProductDescription> productDescriptions;
 
     @JsonProperty
-    private List<String> barcodes;
+    private Barcodes barcodes;
 
     @JsonProperty
     private String status;
@@ -181,14 +176,6 @@ public class Product {
         this.lastChange = lastChange;
     }
 
-    public String getWeight() {
-        return weight;
-    }
-
-    public void setWeight(final String weight) {
-        this.weight = weight;
-    }
-
     @XmlElement(name = "productDescription", type = ProductDescription.class)
     @XmlElementWrapper(name = "productDescriptions")
     public List<ProductDescription> getProductDescriptions() {
@@ -199,13 +186,12 @@ public class Product {
         this.productDescriptions = productDescriptions;
     }
 
-    @XmlElement(name = "barcode", type = String.class)
-    @XmlElementWrapper(name = "barcodes")
-    public List<String> getBarcodes() {
+    @XmlElement(name = "barcodes", type = Barcodes.class)
+    public Barcodes getBarcodes() {
         return barcodes;
     }
 
-    public void setBarcodes(final List<String> barcodes) {
+    public void setBarcodes(final Barcodes barcodes) {
         this.barcodes = barcodes;
     }
 
@@ -270,7 +256,6 @@ public class Product {
                 .append(createdTimestamp, product.createdTimestamp)
                 .append(createdOn, product.createdOn)
                 .append(lastChange, product.lastChange)
-                .append(weight, product.weight)
                 .append(productDescriptions, product.productDescriptions)
                 .append(barcodes, product.barcodes)
                 .append(status, product.status)
@@ -292,7 +277,6 @@ public class Product {
                 .append(createdTimestamp)
                 .append(createdOn)
                 .append(lastChange)
-                .append(weight)
                 .append(productDescriptions)
                 .append(barcodes)
                 .append(status)
@@ -315,7 +299,6 @@ public class Product {
                 + ", createdTimestamp=" + createdTimestamp
                 + ", createdOn=" + createdOn
                 + ", lastChange=" + lastChange
-                + ", weight='" + weight + '\''
                 + ", barcodes='" + barcodes.toString() + '\''
                 + ", status='" + status + '\''
                 + ", strokeNumber='" + strokeNumber + '\''
@@ -325,4 +308,56 @@ public class Product {
                 + '}';
     }
 
+    /**
+     * This class is a specific map in the database and these fields are an enum in the extractor.
+     * However to respond in the correct XML format was not working.
+     *
+     */
+    @XmlType(propOrder = {
+            "upc",
+            "ean13"
+            })
+    @XmlRootElement(name = "Barcodes")
+    public static class Barcodes {
+
+        /**
+         * The UPC is set with only 8 digits.
+         */
+        @JsonProperty(value = "UPC")
+        @Field(value = "UPC")
+        private String upc;
+
+        /**
+         * The EAN13 is set with only 13 digits.
+         */
+        @JsonProperty(value = "EAN13")
+        @Field(value = "EAN13")
+        private String ean13;
+
+        @XmlElement(name = "UPC")
+        public String getUpc() {
+            return upc;
+        }
+
+        public void setUpc(final String upc) {
+            this.upc = upc;
+        }
+
+        @XmlElement(name = "EAN13")
+        public String getEan13() {
+            return ean13;
+        }
+
+        public void setEan13(final String ean13) {
+            this.ean13 = ean13;
+        }
+
+        @Override
+        public String toString() {
+            return "{UPC='" + upc + '\''
+                    + ", EAN13='" + ean13 + '\''
+                    + '}';
+        }
+
+    }
 }

@@ -13,7 +13,10 @@
         }
       ],
       "productType": "Z004",
-      "barcodes": ["06478637", "1112457"],
+      "barcodes": {
+        "UPC" : "12351234",
+        "EAN13" : "1234512345123"
+      },
       "strokeNumber": "1137",
       "colourCode": "Y0"
     },
@@ -30,7 +33,9 @@
         }
       ],
       "productType": "Z002",
-      "barcodes": ["06478638"],
+      "barcodes": {
+        "UPC" : "12351234"
+      },
       "strokeNumber": "1138",
       "colourCode": "Y1"
     }

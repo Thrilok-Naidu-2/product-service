@@ -257,7 +257,7 @@ public class ProductServiceTest {
 	@Test
 	public void shouldThrowNoProductFoundExceptionForBarcodeAndStatus() {
 		final Product product = ProductFactory.getProduct();
-		final String barcode = product.getBarcodes().get(0);
+		final String barcode = product.getBarcodes().getUpc();
 		final String status = product.getStatus();
 		when(productRepository.findProductByBarcodeAndStatus(barcode, status)).thenReturn(null);
 		try {
