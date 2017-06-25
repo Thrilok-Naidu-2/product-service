@@ -2,6 +2,7 @@ package com.marksandspencer.product.factory;
 
 import com.marksandspencer.product.domain.Group;
 import com.marksandspencer.product.domain.Product;
+import com.marksandspencer.product.domain.ProductDescription;
 import com.marksandspencer.product.domain.ProductForm;
 import com.marksandspencer.product.domain.ProductListing;
 import com.marksandspencer.product.domain.wrappers.response.GroupList;
@@ -36,17 +37,31 @@ public class ProductFactory {
 
 		final ProductListing list_one = new ProductListing();
 		list_one.setProductId("1234");
-		list_one.setProductDescription("Lovely black dress");
+		final ProductDescription description_one = new ProductDescription();
+		description_one.setTextDesc("Lovely black dress");
+		description_one.setTextDescType(ProductDescription.TextDescType.LONG);
+		final List<ProductDescription> descriptionList_one = new ArrayList<>();
+		descriptionList_one.add(description_one);
+		list_one.setProductDescriptions(descriptionList_one);
 		list_one.setProductType("Dress");
-		list_one.setBarcode("06478637");
+		final Product.Barcodes barcodes_one = new Product.Barcodes();
+		barcodes_one.setUpc("06478637");
+		list_one.setBarcodes(barcodes_one);
 		list_one.setStrokeNumber("1137");
 		list_one.setColourCode("Y0");
 
 		final ProductListing list_two = new ProductListing();
 		list_two.setProductId("78945");
-		list_two.setProductDescription("Suave blue trousers");
+		final ProductDescription description_two = new ProductDescription();
+		description_two.setTextDesc("Suave blue trousers");
+		description_two.setTextDescType(ProductDescription.TextDescType.LONG);
+		final List<ProductDescription> descriptionList_two = new ArrayList<>();
+		descriptionList_two.add(description_two);
+		list_two.setProductDescriptions(descriptionList_two);
 		list_two.setProductType("Trousers");
-		list_two.setBarcode("06478638");
+		final Product.Barcodes barcodes_two = new Product.Barcodes();
+		barcodes_two.setUpc("06478638");
+		list_two.setBarcodes(barcodes_two);
 		list_two.setStrokeNumber("1138");
 		list_two.setColourCode("Y1");
 
@@ -144,12 +159,23 @@ public class ProductFactory {
 	public static Product getProduct(final String productId) {
 		final Product product = new Product();
 		product.setProductId(productId);
-		product.setProductDescription("Trousers");
+		final ProductDescription description_1 = new ProductDescription();
+		description_1.setTextDesc("Flared trousers");
+		description_1.setTextDescType(ProductDescription.TextDescType.LONG);
+		final ProductDescription description_2 = new ProductDescription();
+		description_2.setTextDescType(ProductDescription.TextDescType.TILL);
+		description_2.setTextDesc("Trousers");
+		final List<ProductDescription> descriptionList_1 = new ArrayList<>();
+		descriptionList_1.add(description_1);
+		descriptionList_1.add(description_2);
+		product.setProductDescriptions(descriptionList_1);
 		product.setProductCategory("Casual Wear");
-		product.setWeight("2 kg");
 		product.setParentProductId("1-2-1");
 		product.setMerchandiseCat("Womenswear");
-		product.setBarcode("1234");
+		final Product.Barcodes barcodes_2 = new Product.Barcodes();
+		barcodes_2.setUpc("06478638");
+		barcodes_2.setEan13("4445615533451");
+		product.setBarcodes(barcodes_2);
 		product.setStatus("Active");
 		product.setProductType("General");
 		product.setStrokeNumber("100");
@@ -158,6 +184,7 @@ public class ProductFactory {
         product.setCreatedOn(getFormattedDate());
         product.setLastChange(getFormattedDate());
         product.setCreatedTimestamp(getFormattedTimestamp());
+        product.setAlcoholPercentage("0.0");
 		return product;
 	}
 
@@ -168,12 +195,18 @@ public class ProductFactory {
 		} else {
 			product.setProductId("ID : " + UUID.randomUUID());
 		}
-		product.setProductDescription(productForm.getProductDescription());
+		final ProductDescription description_1 = new ProductDescription();
+		description_1.setTextDesc(productForm.getProductDescription());
+		description_1.setTextDescType(ProductDescription.TextDescType.LONG);
+		final List<ProductDescription> descriptionList_1 = new ArrayList<>();
+		descriptionList_1.add(description_1);
+		product.setProductDescriptions(descriptionList_1);
 		product.setProductCategory("Casual Wear");
-		product.setWeight("2 kg");
 		product.setParentProductId("1-2-1");
 		product.setMerchandiseCat("Womenswear");
-		product.setBarcode("1234");
+		final Product.Barcodes barcodes_2 = new Product.Barcodes();
+		barcodes_2.setUpc("06478638");
+		product.setBarcodes(barcodes_2);
 		product.setStatus("Active");
 		product.setProductType(productForm.getProductType());
 		product.setStrokeNumber("100");

@@ -93,7 +93,7 @@
             </div>
             <div class="rTableRow1"  th:each="product : ${listing}">
                 <div class="rTableCell" th:text="${product.productId}"></div>
-                <div class="rTableCell" align="center" th:text="${product.productDescription}"></div>
+                <div class="rTableCell" align="center" th:text="${product.productDescriptions}"></div>
                 <div class="rTableCell" align="center" th:text="${product.productType}"></div>
                 <div align="center" class="rTableCell">
                     <form th:action="@{/delete/{productId}(productId=${product.productId})}" method="post">
@@ -112,7 +112,7 @@
                 <form th:action="@{/save}" th:object="${product}" method="post">
                     <div align="center" class="rTableCell1">
                         Product No: <input type="text" th:field="*{productId}" th:maxlength="25"/>
-                        Product Description: <input pattern=".{3,50}" type="text" th:field="*{productDescription}"/>
+                        Product Description: <input pattern=".{3,50}" type="text" th:field="*{productDescriptions}"/>
                         Product Type: <input pattern=".{3,150}"  type="text" th:field="*{productType}"/>
                         <button class="btn btn-large btn-success">Add Product</button>
                     </div>

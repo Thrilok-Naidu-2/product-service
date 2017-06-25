@@ -9,8 +9,11 @@ import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.mapping.Document;
 import org.springframework.data.mongodb.core.mapping.Field;
 
+import javax.xml.bind.annotation.XmlElement;
+import javax.xml.bind.annotation.XmlElementWrapper;
 import javax.xml.bind.annotation.XmlRootElement;
 import javax.xml.bind.annotation.XmlType;
+import java.util.List;
 
 /**
  * This class holds the full details of the product objects.
@@ -18,12 +21,11 @@ import javax.xml.bind.annotation.XmlType;
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @JsonPropertyOrder({
         "productId",
-        "productDescription",
+        "productDescriptions",
         "productCategory",
-        "weight",
         "parentProductId",
         "merchandiseCat",
-        "barcode",
+        "barcodes",
         "status",
         "productType",
         "createdTimestamp",
@@ -31,16 +33,16 @@ import javax.xml.bind.annotation.XmlType;
         "lastChange",
         "strokeNumber",
         "hierarchyLevel8",
-        "colourCode"
+        "colourCode",
+        "alcoholPercentage"
         })
 @XmlType(propOrder = {
         "productId",
-        "productDescription",
+        "productDescriptions",
         "productCategory",
-        "weight",
         "parentProductId",
         "merchandiseCat",
-        "barcode",
+        "barcodes",
         "status",
         "productType",
         "createdTimestamp",
@@ -48,7 +50,8 @@ import javax.xml.bind.annotation.XmlType;
         "lastChange",
         "strokeNumber",
         "hierarchyLevel8",
-        "colourCode"
+        "colourCode",
+        "alcoholPercentage"
         })
 @XmlRootElement(name = "product")
 /*
@@ -88,14 +91,11 @@ public class Product {
     @JsonProperty
     private String lastChange;
 
-    @JsonProperty
-    private String weight;
+    @JsonProperty(value = "productDescriptions")
+    private List<ProductDescription> productDescriptions;
 
     @JsonProperty
-    private String productDescription;
-
-    @JsonProperty
-    private String barcode;
+    private Barcodes barcodes;
 
     @JsonProperty
     private String status;
@@ -108,6 +108,9 @@ public class Product {
 
     @JsonProperty
     private String colourCode;
+
+    @JsonProperty
+    private String alcoholPercentage;
 
     public String getProductId() {
         return productId;
@@ -173,28 +176,23 @@ public class Product {
         this.lastChange = lastChange;
     }
 
-    public String getWeight() {
-        return weight;
+    @XmlElement(name = "productDescription", type = ProductDescription.class)
+    @XmlElementWrapper(name = "productDescriptions")
+    public List<ProductDescription> getProductDescriptions() {
+        return productDescriptions;
     }
 
-    public void setWeight(final String weight) {
-        this.weight = weight;
+    public void setProductDescriptions(final List<ProductDescription> productDescriptions) {
+        this.productDescriptions = productDescriptions;
     }
 
-    public String getProductDescription() {
-        return productDescription;
+    @XmlElement(name = "barcodes", type = Barcodes.class)
+    public Barcodes getBarcodes() {
+        return barcodes;
     }
 
-    public void setProductDescription(final String productDescription) {
-        this.productDescription = productDescription;
-    }
-
-    public String getBarcode() {
-        return barcode;
-    }
-
-    public void setBarcode(final String barcode) {
-        this.barcode = barcode;
+    public void setBarcodes(final Barcodes barcodes) {
+        this.barcodes = barcodes;
     }
 
     public String getStatus() {
@@ -229,6 +227,14 @@ public class Product {
         this.colourCode = colourCode;
     }
 
+    public String getAlcoholPercentage() {
+        return alcoholPercentage;
+    }
+
+    public void setAlcoholPercentage(final String alcoholPercentage) {
+        this.alcoholPercentage = alcoholPercentage;
+    }
+
     @Override
     public boolean equals(final Object o) {
         if (this == o) {
@@ -250,13 +256,13 @@ public class Product {
                 .append(createdTimestamp, product.createdTimestamp)
                 .append(createdOn, product.createdOn)
                 .append(lastChange, product.lastChange)
-                .append(weight, product.weight)
-                .append(productDescription, product.productDescription)
-                .append(barcode, product.barcode)
+                .append(productDescriptions, product.productDescriptions)
+                .append(barcodes, product.barcodes)
                 .append(status, product.status)
                 .append(strokeNumber, product.strokeNumber)
                 .append(hierarchyLevel8, product.hierarchyLevel8)
                 .append(colourCode, product.colourCode)
+                .append(alcoholPercentage, product.alcoholPercentage)
                 .isEquals();
     }
 
@@ -271,13 +277,13 @@ public class Product {
                 .append(createdTimestamp)
                 .append(createdOn)
                 .append(lastChange)
-                .append(weight)
-                .append(productDescription)
-                .append(barcode)
+                .append(productDescriptions)
+                .append(barcodes)
                 .append(status)
                 .append(strokeNumber)
                 .append(hierarchyLevel8)
                 .append(colourCode)
+                .append(alcoholPercentage)
                 .toHashCode();
     }
 
@@ -285,6 +291,7 @@ public class Product {
     public String toString() {
         return "Product{"
                 + "productId='" + productId + '\''
+                + ", productDescriptions='" + productDescriptions.toString() + '\''
                 + ", parentProductId='" + parentProductId + '\''
                 + ", productType='" + productType + '\''
                 + ", merchandiseCat='" + merchandiseCat + '\''
@@ -292,13 +299,65 @@ public class Product {
                 + ", createdTimestamp=" + createdTimestamp
                 + ", createdOn=" + createdOn
                 + ", lastChange=" + lastChange
-                + ", weight='" + weight + '\''
-                + ", productDescription='" + productDescription + '\''
-                + ", barcode='" + barcode + '\''
+                + ", barcodes='" + barcodes.toString() + '\''
                 + ", status='" + status + '\''
                 + ", strokeNumber='" + strokeNumber + '\''
                 + ", hierarchyLevel8='" + hierarchyLevel8 + '\''
                 + ", colourCode='" + colourCode + '\''
+                + ", alcoholPercentage='" + alcoholPercentage + '\''
                 + '}';
+    }
+
+    /**
+     * This class is a specific map in the database and these fields are an enum in the extractor.
+     * However to respond in the correct XML format was not working.
+     *
+     */
+    @XmlType(propOrder = {
+            "upc",
+            "ean13"
+            })
+    @XmlRootElement(name = "Barcodes")
+    public static class Barcodes {
+
+        /**
+         * The UPC is set with only 8 digits.
+         */
+        @JsonProperty(value = "UPC")
+        @Field(value = "UPC")
+        private String upc;
+
+        /**
+         * The EAN13 is set with only 13 digits.
+         */
+        @JsonProperty(value = "EAN13")
+        @Field(value = "EAN13")
+        private String ean13;
+
+        @XmlElement(name = "UPC")
+        public String getUpc() {
+            return upc;
+        }
+
+        public void setUpc(final String upc) {
+            this.upc = upc;
+        }
+
+        @XmlElement(name = "EAN13")
+        public String getEan13() {
+            return ean13;
+        }
+
+        public void setEan13(final String ean13) {
+            this.ean13 = ean13;
+        }
+
+        @Override
+        public String toString() {
+            return "{UPC='" + upc + '\''
+                    + ", EAN13='" + ean13 + '\''
+                    + '}';
+        }
+
     }
 }

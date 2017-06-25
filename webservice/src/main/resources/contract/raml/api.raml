@@ -193,11 +193,11 @@ traits: !include common/common-traits.yaml
   type: general-types
   get:
     displayName: GET_product_barcode_status
-    description: Get a product from searching barcode or status
+    description: Get a product from searching barcodes or status
     securedBy: basic
     queryParameters:
-      barcode:
-        displayName: barcode parameter
+      barcodes:
+        displayName: barcodes parameter
         description: Also known as UPC, EAN
         type: string
         required: false
@@ -253,7 +253,7 @@ traits: !include common/common-traits.yaml
             schema: !include responses/get-products-200.schema.xsd
             example: !include responses/get-products-200.example.xml
   /barcodes:
-    displayName: Get products from barcode Id
+    displayName: Get products from barcodes Id
     type: general-types
     post:
       displayName: POST_product_details_barcode_list
@@ -336,7 +336,7 @@ traits: !include common/common-traits.yaml
     displayName: GET_products_search_regex
     description: This will return a collection list of all the products that contain a match from the regex
     queryParameters:
-        productDescription:
+        productDescriptions:
           displayName: Product name
           description: Partial/Full name of product set in SAP
           type: string
@@ -348,9 +348,9 @@ traits: !include common/common-traits.yaml
           type: string
           required: false
           example: "234"
-        barcode:
+        barcodes:
           displayName: Barcode
-          description: Unique barcode
+          description: Unique barcodes
           type: string
           required: false
           example: "06478636"

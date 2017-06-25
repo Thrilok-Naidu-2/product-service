@@ -2,13 +2,42 @@
   "products": [
     {
       "productId": "000000000010008565",
-      "productDescription": "*HEAVILY SALTED TORTILLA",
-      "productType": "Z004"
+      "productDescriptions" : [
+        {
+          "textDescType" : "LONG",
+          "textDesc" : "6078Q  O/LET FLOCK A0, 16"
+        },
+        {
+          "textDescType" : "TILL",
+          "textDesc" : "O/LET FLOCK"
+        }
+      ],
+      "productType": "Z004",
+      "barcodes": {
+        "UPC" : "12351234",
+        "EAN13" : "1234512345123"
+      },
+      "strokeNumber": "1137",
+      "colourCode": "Y0"
     },
     {
       "productId": "000000000010109125",
-      "productDescription": "*LIGHTLY SALTED TORTILLA",
-      "productType": "Z002"
+      "productDescriptions" : [
+        {
+          "textDescType" : "LONG",
+          "textDesc" : "6078Q  O/LET FLOCK A0, 16"
+        },
+        {
+          "textDescType" : "TILL",
+          "textDesc" : "O/LET FLOCK"
+        }
+      ],
+      "productType": "Z002",
+      "barcodes": {
+        "UPC" : "12351234"
+      },
+      "strokeNumber": "1138",
+      "colourCode": "Y1"
     }
   ]
 }

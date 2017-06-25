@@ -447,11 +447,11 @@ public class Product {
         }
 
         /**
-         * Map the string values of PriceHierarchy to the enum.
+         * Map the string values of ProductDescription types to the enum.
          *
          * @param value
          * 		string name of the state
-         * @return State enum matching the price hierarchy
+         * @return State enum matching the description type
          */
         @JsonCreator
         public static TextDescType fromValue(final String value) {

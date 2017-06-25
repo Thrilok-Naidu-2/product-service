@@ -4,7 +4,7 @@
     <xs:element name="barcodes">
         <xs:complexType>
             <xs:sequence>
-                <xs:element name="barcode" type="xs:string" minOccurs="1" maxOccurs="50"/>
+                <xs:element name="barcodes" type="xs:string" minOccurs="1" maxOccurs="50"/>
             </xs:sequence>
         </xs:complexType>
     </xs:element>

@@ -1,7 +1,6 @@
 package com.marksandspencer.product.controller;
 
 import com.marksandspencer.product.domain.ProductForm;
-import com.marksandspencer.product.factory.ProductFactory;
 import com.marksandspencer.product.service.ProductService;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Controller;
@@ -30,15 +29,29 @@ public class ProductWebController {
 		return mv;
 	}
 
+	/**
+	 * We don't want users to save any products to the database but will leave here for local testing purposes.
+	 *
+	 * @param productForm
+	 * 		quick form to add product
+	 * @return maps to the web page
+	 */
 	@RequestMapping(value = "/save", method = RequestMethod.POST)
 	public String addProduct(@ModelAttribute(value = "product") final ProductForm productForm) {
-		productService.addProduct(ProductFactory.createProduct(productForm));
+		// productService.addProduct(ProductFactory.createProduct(productForm));
 		return "redirect:/";
 	}
 
+	/**
+	 * We don't want users to delete any products to the database but will leave here for local testing purposes.
+	 *
+	 * @param productId
+	 * 		product to delete
+	 * @return maps to web page
+	 */
 	@RequestMapping(value = "/delete/{productId}", method = RequestMethod.POST)
 	public String deleteProduct(@PathVariable final String productId) {
-		productService.deleteByProductId(productId);
+//		productService.deleteByProductId(productId);
 		return "redirect:/";
 	}
 }

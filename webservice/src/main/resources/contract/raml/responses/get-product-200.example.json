@@ -1,7 +1,19 @@
 {
   "productId": "7845",
-  "productDescription": "Suave blue trousers",
-  "barcode": "1235123",
+  "productDescriptions" : [
+    {
+      "textDescType" : "LONG",
+      "textDesc" : "6078Q  O/LET FLOCK A0, 16"
+    },
+    {
+      "textDescType" : "TILL",
+      "textDesc" : "O/LET FLOCK"
+    }
+  ],
+  "barcodes": {
+    "UPC" : "12351234",
+    "EAN13" : "1234512345123"
+  },
   "status" : "05",
   "parentProductId" : "12309",
   "productType" : "Trousers",
@@ -10,8 +22,8 @@
   "createdTimestamp" : "2001-05-03T18:24:22",
   "createdOn" : "2001-05-03",
   "lastChange" : "2017-05-13",
-  "weight" : "1.00",
   "strokeNumber" : "1004",
   "hierarchyLevel8": "G8-T0114V",
-  "colourCode": "Y0"
+  "colourCode": "Y0",
+  "alcoholPercentage" : "0.0 "
 }
