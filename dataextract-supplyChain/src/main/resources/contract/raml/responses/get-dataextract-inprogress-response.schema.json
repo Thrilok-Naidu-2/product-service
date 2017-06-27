@@ -1,0 +1,26 @@
+{
+  "$schema": "http://json-schema.org/draft-04/schema#",
+  "type": "object",
+  "properties": {
+    "status": {
+      "type": "string",
+      "enum": ["STARTED", "IN_PROGRESS"]
+    },
+    "resourceUrl": {
+      "type": "string"
+    },
+    "started": {
+      "type": "string"
+    },
+    "expected": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "status",
+    "resourceUrl",
+    "started",
+    "expected"
+  ]
+
+}

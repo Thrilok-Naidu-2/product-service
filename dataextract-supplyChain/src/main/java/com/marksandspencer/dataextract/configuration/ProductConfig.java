@@ -35,7 +35,6 @@ public class ProductConfig {
         return apiKey;
     }
 
-
     public int getEstimatedTimeToCreateInSec() {
         return estimatedTimeToCreateInSec;
     }

@@ -52,7 +52,7 @@ public class ProductFactory {
 	public static Product getProduct(final String productId) {
 		final Product product = new Product();
 		product.setProductId(productId);
-		product.setProductDescription(PRODUCT_DESCRIPTION);
+/**		product.setProductDescription(PRODUCT_DESCRIPTION);
 		product.setProductCategory(PRODUCT_CATEGORY);
 		product.setWeight(WEIGHT);
 		product.setParentProductId(PARENT_PRODUCT_ID);
@@ -65,7 +65,7 @@ public class ProductFactory {
 		product.setColourCode(COLOUR_CODE);
         product.setCreatedOn(getFormattedDate());
         product.setLastChange(getFormattedDate());
-        product.setCreatedTimestamp(getFormattedTimestamp());
+        product.setCreatedTimestamp(getFormattedTimestamp()); **/
 		return product;
 	}
 
