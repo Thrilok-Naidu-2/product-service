@@ -6,6 +6,7 @@ import com.marksandspencer.product.domain.ProductListing;
 import com.marksandspencer.product.factory.ProductFactory;
 import com.marksandspencer.product.service.ProductService;
 import org.junit.Before;
+import org.junit.Ignore;
 import org.junit.Test;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
@@ -47,7 +48,7 @@ public class ProductWebControllerTest {
     public void shouldGetProductListing() throws Exception {
 		final Page<ProductListing> listing = ProductFactory.getProductList();
 		final PageRequest pageRequest = new PageRequest(0, 7);
-        given(productServiceMock.getProductsListings(any())).willReturn(ProductFactory.getProductList());
+        given(productServiceMock.getProductsListings(any())).willReturn(listing);
         mockMvc.perform(get("/"))
                 .andExpect(status().isOk())
                 .andExpect(forwardedUrl("productRegistry"))
@@ -56,7 +57,9 @@ public class ProductWebControllerTest {
 
     }
 
+    // We don't want to let the user add products so the controller is not hooked up to the service.
     @Test
+    @Ignore
     public void shouldAddProduct() throws Exception {
 		final ProductForm productForm = getProductForm();
 		final Product product = ProductFactory.createProduct(productForm);
@@ -68,7 +71,9 @@ public class ProductWebControllerTest {
         verify(productServiceMock, atLeastOnce()).addProduct(any());
     }
 
+	// We don't want to let the user delete products so the controller is not hooked up to the service.
 	@Test
+	@Ignore
 	public void shouldDeleteProduct() throws Exception {
 		mockMvc.perform(post("/delete/{productId}", "8A9B001"))
 				.andExpect(status().is3xxRedirection());

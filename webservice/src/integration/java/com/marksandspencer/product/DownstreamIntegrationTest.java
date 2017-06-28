@@ -697,12 +697,12 @@ public class DownstreamIntegrationTest {
 	}
 
 	private String getInputAsBarcode() {
-		return "{ \"barcodes\": [\"1234\"]}";
+		return "{ \"barcodes\": [\"06478638\"]}";
 	}
 
 	private String getInputAsXmlBarcode() {
 		return "<barcodes>\n"
-				+ "    <barcode>1234</barcode>\n"
+				+ "    <barcode>06478638</barcode>\n"
 				+ "</barcodes>";
 	}
 

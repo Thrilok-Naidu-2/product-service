@@ -48,7 +48,7 @@
          <POSViewInd>X</POSViewInd>
          <Article>
             <Function>005</Function>
-            <ArticleNo>000000000021200085</ArticleNo>
+            <ArticleNo>000000000029999085</ArticleNo>
             <ArticleCategory>01</ArticleCategory>
             <CreatedOn>20110217</CreatedOn>
             <CreatedBy>P1190726</CreatedBy>
@@ -843,6 +843,11 @@
                   <Function>005</Function>
                   <IntlArticleNo>06478636</IntlArticleNo>
                   <IntlArticleNoCat>Z1</IntlArticleNoCat>
+               </EAN>
+               <EAN>
+                  <Function>006</Function>
+                  <IntlArticleNo>0647863606386</IntlArticleNo>
+                  <IntlArticleNoCat>Z2</IntlArticleNoCat>
                </EAN>
                <UoMArtText>
                   <ArticleNo>000000021200085001</ArticleNo>

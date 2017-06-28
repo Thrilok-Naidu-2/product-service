@@ -25,7 +25,6 @@ import java.util.Map;
         {
         "productId",
         "productCategory",
-        "weight",
         "parentProductId",
         "merchandiseCat",
         "barcodes",
@@ -45,7 +44,6 @@ import java.util.Map;
         {
         "productId",
         "productCategory",
-        "weight",
         "parentProductId",
         "merchandiseCat",
         "barcodes",
@@ -107,13 +105,9 @@ public class Product {
 	@DiffIgnore
 	private LocalDate lastChange;
 
-	@JsonProperty
-	@XStreamAlias("Weight")
-	private String weight;
-
     @JsonProperty
     @XStreamAlias("Barcode")
-    private List<String> barcodes;
+    private Map<BarcodeType, String> barcodes;
 
     @JsonProperty
     @XStreamAlias("Status")
@@ -214,19 +208,11 @@ public class Product {
         this.lastChange = lastChange;
     }
 
-    public String getWeight() {
-        return weight;
-    }
-
-    public void setWeight(final String weight) {
-        this.weight = weight;
-    }
-
-    public List<String> getBarcodes() {
+    public Map<BarcodeType, String> getBarcodes() {
         return barcodes;
     }
 
-    public void setBarcodes(final List<String> barcode) {
+    public void setBarcodes(final Map<BarcodeType, String> barcode) {
         this.barcodes = barcode;
     }
 
@@ -323,7 +309,6 @@ public class Product {
                 .append(createdTimestamp, product.createdTimestamp)
                 .append(createdOn, product.createdOn)
                 .append(lastChange, product.lastChange)
-                .append(weight, product.weight)
                 .append(barcodes, product.barcodes)
                 .append(status, product.status)
                 .append(strokeNumber, product.strokeNumber)
@@ -348,7 +333,6 @@ public class Product {
                 .append(createdTimestamp)
                 .append(createdOn)
                 .append(lastChange)
-                .append(weight)
                 .append(barcodes)
                 .append(status)
                 .append(strokeNumber)
@@ -373,7 +357,6 @@ public class Product {
                 + ", createdTimestamp=" + createdTimestamp
                 + ", createdOn=" + createdOn
                 + ", lastChange=" + lastChange
-                + ", weight='" + weight + '\''
                 + ", barcodes='" + barcodes.toString() + '\''
                 + ", status='" + status + '\''
                 + ", strokeNumber='" + strokeNumber + '\''
@@ -464,15 +447,62 @@ public class Product {
         }
 
         /**
-         * Map the string values of PriceHierarchy to the enum.
+         * Map the string values of ProductDescription types to the enum.
          *
          * @param value
          * 		string name of the state
-         * @return State enum matching the price hierarchy
+         * @return State enum matching the description type
          */
         @JsonCreator
         public static TextDescType fromValue(final String value) {
             final TextDescType constant = CONSTANTS.get(value.toUpperCase());
+            if (constant == null) {
+                throw new IllegalArgumentException(value);
+            } else {
+                return constant;
+            }
+        }
+
+        @Override
+        public String toString() {
+            return this.value.toUpperCase();
+        }
+
+        @JsonValue
+        public String value() {
+            return this.value.toUpperCase();
+        }
+    }
+
+    public enum BarcodeType {
+        UPC("UPC"),
+        EAN13("EAN13");
+
+
+        private String value;
+
+        private static final Map<String, BarcodeType> CONSTANTS = new HashMap<String, BarcodeType>();
+
+        static {
+            for (BarcodeType c : values()) {
+                CONSTANTS.put(c.value, c);
+            }
+        }
+
+        BarcodeType(final String value) {
+            this.value = value.toUpperCase();
+        }
+
+        /**
+         * Map the string values of Barcode type to the enum.
+         *
+         * @param value
+         * 		string name of the barcode type
+         * @return State enum matching the barcode type
+         */
+        @JsonCreator
+        public static BarcodeType fromValue(final String value) {
+            final BarcodeType constant = CONSTANTS.get(value.toUpperCase());
             if (constant == null) {
                 throw new IllegalArgumentException(value);
             } else {

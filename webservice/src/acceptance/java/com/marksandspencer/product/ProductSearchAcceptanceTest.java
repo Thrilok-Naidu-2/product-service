@@ -3,6 +3,7 @@ package com.marksandspencer.product;
 import com.marksandspencer.product.configuration.ProductConfig;
 import com.marksandspencer.product.configuration.SecurityConfig;
 import com.marksandspencer.product.domain.Product;
+import com.marksandspencer.product.domain.ProductDescription;
 import com.marksandspencer.product.factory.ProductFactory;
 import com.marksandspencer.product.repository.ProductRepository;
 import com.netflix.hystrix.Hystrix;
@@ -15,7 +16,6 @@ import org.junit.After;
 import org.junit.AfterClass;
 import org.junit.Assert;
 import org.junit.Before;
-import org.junit.Ignore;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -25,6 +25,7 @@ import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.junit4.SpringRunner;
 
+import java.util.Arrays;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
@@ -58,7 +59,7 @@ public class ProductSearchAcceptanceTest {
 
 	private static final String DESCRIPTION_1 = "mfsTestDescription1";
 
-	private static final String BARCODE_1 = "mfsTest06478636";
+	private static final String BARCODE_1 = "06478636";
 
 	private static final String STROKE_NUMBER_1 = "mfsTest1136";
 
@@ -70,7 +71,7 @@ public class ProductSearchAcceptanceTest {
 
 	private static final String DESCRIPTION_2 = "mfsTestDescription2";
 
-	private static final String BARCODE_2 = "mfsTest06478637";
+	private static final String BARCODE_2 = "06478637";
 
 	private static final String STROKE_NUMBER_2 = "mfsTest1137";
 
@@ -82,7 +83,7 @@ public class ProductSearchAcceptanceTest {
 
 	private static final String DESCRIPTION_3 = "mfsTestDescription3";
 
-	private static final String BARCODE_3 = "mfsTest06478638";
+	private static final String BARCODE_3 = "06478638";
 
 	private static final String STROKE_NUMBER_3 = "mfsTest1138";
 
@@ -110,7 +111,7 @@ public class ProductSearchAcceptanceTest {
 
 	private static final String REGEX_DESCRIPTION_3 = "^.fsTes.*Des.*ion3";
 
-	private static final String REGEX_BARCODE_3 = "mfsTest[\\d]+8$";
+	private static final String REGEX_BARCODE_3 = "[\\d]+8$";
 
 	private static final String REGEX_STROKE_NUMBER_3 = "mfsTest[1][1][3][8]";
 
@@ -163,9 +164,6 @@ public class ProductSearchAcceptanceTest {
 	}
 
 	@Test
-	@Ignore
-	//TODO: solution cannot handle the situation when not all of the 5 fields are present in product data
-	//TODO: if this is a valid case, it needs to be refactored, if this is an invalid case, it should not be run against inconsistent data set
 	public void shouldReturnAllProductsIfNoRegexParameterSet() {
 		withNoParameter();
 
@@ -173,9 +171,6 @@ public class ProductSearchAcceptanceTest {
 	}
 
 	@Test
-	@Ignore
-	//TODO: solution cannot handle the situation when not all the 5 fields are present in product data
-	//TODO: if this is a valid case, it needs to be refactored, if this is an invalid case it should not be run against inconsistent data set
 	public void shouldReturnAllProductsIfEmptyRegexParameterValuesSet() {
 		withParameter(PARAMETER_ID, "");
 		withParameter(PARAMETER_DESCRIPTION, "");
@@ -190,7 +185,7 @@ public class ProductSearchAcceptanceTest {
 	public void shouldReturnAllProductsThatHaveCommonMatchingValues() {
 		withParameter(PARAMETER_ID, "mfsTest00000002120008500"); //Matching for ID_1, ID_2 & ID_3
 		withParameter(PARAMETER_DESCRIPTION, "mfsTestDescription"); //Matching for ID_1, ID_2 & ID_3
-		withParameter(PARAMETER_BARCODE, "mfsTest0647863"); //Matching for ID_1, ID_2 & ID_3
+		withParameter(PARAMETER_BARCODE, "0647863"); //Matching for ID_1, ID_2 & ID_3
 		withParameter(PARAMETER_STROKE, "mfsTest113"); //Matching for ID_1, ID_2 & ID_3
 		withParameter(PARAMETER_COLOUR_CODE, "mfsTestY"); //Matching for ID_1, ID_2 only
 
@@ -419,8 +414,14 @@ public class ProductSearchAcceptanceTest {
 
 		product.setProductId(productId);
 		product.setProductType(productType);
-		product.setProductDescription(productDescription);
-		product.setBarcode(barcode);
+		final ProductDescription description = new ProductDescription();
+		description.setTextDescType(ProductDescription.TextDescType.LONG);
+		description.setTextDesc(productDescription);
+		final List<ProductDescription> descriptionList = Arrays.asList(description);
+		product.setProductDescriptions(descriptionList);
+		final Product.Barcodes barcodes = new Product.Barcodes();
+		barcodes.setUpc(barcode);
+		product.setBarcodes(barcodes);
 		product.setStrokeNumber(strokeNumber);
 		product.setColourCode(colourCode);
 
@@ -485,9 +486,10 @@ public class ProductSearchAcceptanceTest {
 		int i = 0;
 		for (Product product : productList) {
 			contentRoot.body("[%d].productId", withArgs(i), is(product.getProductId()));
-			contentRoot.body("[%d].productDescription", withArgs(i), is(product.getProductDescription()));
+			contentRoot.body("[%d].productDescriptions.textDesc", withArgs(i), is(product.getProductDescriptions().stream().map(ProductDescription::getTextDesc).collect(Collectors.toList())));
 			contentRoot.body("[%d].productType", withArgs(i), is(product.getProductType()));
-			contentRoot.body("[%d].barcode", withArgs(i), is(product.getBarcode()));
+			contentRoot.body("[%d].barcodes.UPC", withArgs(i), is(product.getBarcodes().getUpc()));
+			contentRoot.body("[%d].barcodes.EAN13", withArgs(i), is(product.getBarcodes().getEan13()));
 			contentRoot.body("[%d].strokeNumber", withArgs(i), is(product.getStrokeNumber()));
 			contentRoot.body("[%d].colourCode", withArgs(i), is(product.getColourCode()));
 			i++;
@@ -513,9 +515,10 @@ public class ProductSearchAcceptanceTest {
 
 		for (Product product : productList) {
 			contentRoot.body("productId", hasItem(product.getProductId()));
-			contentRoot.body("productDescription", hasItem(product.getProductDescription()));
+			contentRoot.body("productDescriptions.textDesc", hasItem(product.getProductDescriptions().stream().map(ProductDescription::getTextDesc).collect(Collectors.toList())));
 			contentRoot.body("productType", hasItem(product.getProductType()));
-			contentRoot.body("barcode", hasItem(product.getBarcode()));
+			contentRoot.body("barcodes.UPC", hasItem(product.getBarcodes().getUpc()));
+			contentRoot.body("barcodes.EAN13", hasItem(product.getBarcodes().getEan13()));
 			contentRoot.body("strokeNumber", hasItem(product.getStrokeNumber()));
 			contentRoot.body("colourCode", hasItem(product.getColourCode()));
 		}
