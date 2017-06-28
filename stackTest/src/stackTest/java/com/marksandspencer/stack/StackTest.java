@@ -1,11 +1,11 @@
 package com.marksandspencer.stack;
 
+import com.fasterxml.jackson.databind.JsonNode;
 import io.restassured.RestAssured;
 import io.restassured.config.RestAssuredConfig;
 import io.restassured.config.SSLConfig;
+import io.restassured.path.json.JsonPath;
 import junit.framework.TestCase;
-import org.joda.time.DateTime;
-import org.joda.time.DateTimeZone;
 import org.junit.Before;
 import org.junit.Test;
 import org.junit.runner.RunWith;
@@ -33,104 +33,161 @@ import javax.xml.transform.stream.StreamResult;
 import java.io.IOException;
 import java.io.StringWriter;
 import java.net.URL;
+import java.util.Iterator;
 
+import static com.marksandspencer.stack.helper.JsonUtil.getJsonField;
+import static com.marksandspencer.stack.helper.JsonUtil.getJsonTreeFromUri;
 import static io.restassured.RestAssured.basic;
 import static io.restassured.RestAssured.given;
+import static org.hamcrest.collection.IsCollectionWithSize.hasSize;
 import static org.hamcrest.core.IsEqual.equalTo;
+import static org.junit.Assert.assertThat;
 
 
 /**
  * Tests for the MQ -> Webservice API connection.
  */
 @RunWith(SpringRunner.class)
-@SpringBootTest(classes = { ApplicationConfig.class, SecurityConfig.class })
+@SpringBootTest(classes = {ApplicationConfig.class, SecurityConfig.class})
 public class StackTest {
 
-	@Autowired
-	private SecurityConfig securityConfig;
+    @Autowired
+    private SecurityConfig securityConfig;
 
-	@Autowired
-	private ApplicationConfig applicationConfig;
+    @Autowired
+    private ApplicationConfig applicationConfig;
 
-	private final RestAssuredConfig relaxedValidationConfig = RestAssured.config().sslConfig(new SSLConfig().relaxedHTTPSValidation());
+    private final RestAssuredConfig relaxedValidationConfig = RestAssured.config().sslConfig(new SSLConfig().relaxedHTTPSValidation());
 
-	@Autowired
-	private JmsTemplate jmsTemplate;
+    @Autowired
+    private JmsTemplate jmsTemplate;
 
-	private String baseApiPath;
+    private String baseApiPath;
 
-	private URL sampleResourceUri;
+    private URL sampleResourceUri;
 
-	private String sampleProdId;
+    private URL expectedJsonUri;
 
-	private String dynamicAttributeValue;
+    private String sampleProdId;
 
-	/**
-	 * Pre-test method to prepare the database for the tests.
-	 */
-	@Before
-	public void setup() {
-		baseApiPath = applicationConfig.getEndpoint() + "/api/products/v1/";
-		final SecurityConfig.User user = securityConfig.getUser();
-		RestAssured.authentication = basic(user.getName(), user.getPassword());
-		sampleResourceUri = StackTest.class.getClassLoader().getResource("sample-product.xml");
-		dynamicAttributeValue = DateTime.now(DateTimeZone.UTC).toString();
-	}
+    private String dynamicAttributeValue;
 
-	@Test
-	public void testPushMessageGetProduct() throws JMSException {
-		final String editedMessage = getModifiedXmlFile();
-		// push MQ message
-		simpleSend(editedMessage);
-		// ensure message has fed through by waiting
-		timeWait();
-		// call API
-		given().config(relaxedValidationConfig).accept(MediaType.APPLICATION_JSON_VALUE).get(baseApiPath + "id/" + sampleProdId)
-				// product should exist
-				.then().statusCode(HttpStatus.OK.value())
-				.and().body("productId", equalTo(sampleProdId))
-				// product should have correct description
-				.and().body("weight", equalTo(dynamicAttributeValue));
-	}
+    /**
+     * Pre-test method to prepare the database for the tests.
+     */
+    @Before
+    public void setup() {
+        baseApiPath = applicationConfig.getEndpoint() + "/api/products/v1/";
+        final SecurityConfig.User user = securityConfig.getUser();
+        RestAssured.authentication = basic(user.getName(), user.getPassword());
+        sampleResourceUri = StackTest.class.getClassLoader().getResource("sample-product.xml");
+        expectedJsonUri = StackTest.class.getClassLoader().getResource("expected_result.json");
+        dynamicAttributeValue = "0000099999999";
+    }
 
-	private void simpleSend(final String editedMessage) {
-		jmsTemplate.send(new MessageCreator() {
-			public Message createMessage(final Session session) throws JMSException {
-				return session.createTextMessage(editedMessage);
-			}
-		});
-	}
 
-	private String getModifiedXmlFile() {
-		try {
-			final DocumentBuilderFactory dbf = DocumentBuilderFactory.newInstance();
-			final DocumentBuilder db = dbf.newDocumentBuilder();
-			final Document doc = db.parse(sampleResourceUri.getPath());
-			sampleProdId = doc.getElementsByTagName("ArticleNo").item(0).getTextContent();
-			final NodeList list = doc.getElementsByTagName("Weight");
-			for (int i = 0; i < list.getLength(); i++) {
-				list.item(i).setTextContent(dynamicAttributeValue);
-			}
-			final StringWriter writer = new StringWriter();
-			TransformerFactory.newInstance().newTransformer().transform(new DOMSource(doc), new StreamResult(writer));
-			return writer.getBuffer().toString();
-		} catch (SAXException | IOException | ParserConfigurationException | TransformerException e) {
-			e.printStackTrace();
-			TestCase.fail();
-		}
-		return "";
-	}
+    @Test
+    public void testPushMessageGetProduct() throws JMSException {
+        final String editedMessage = getModifiedXmlFile();
+        final JsonNode expectedJson = getJsonTreeFromUri(expectedJsonUri);
+        //push MQ message
+        simpleSend(editedMessage);
+        // ensure message has fed through by waiting
+        timeWait();
+        // call API
+        final JsonPath path = given().config(relaxedValidationConfig).accept(MediaType.APPLICATION_JSON_VALUE).get(baseApiPath + "id/" + sampleProdId)
+                .then().statusCode(HttpStatus.OK.value())
+                .extract().body().jsonPath();
+        assertThat("ProductId is not as expected",
+                path.get("productId"), equalTo(sampleProdId));
+        assertThat("ParentProductId is not as expected",
+                path.get("parentProductId"), equalTo(dynamicAttributeValue));
+        assertThat("productCategory is not as expected",
+                path.get("productCategory"), equalTo(getJsonField(expectedJson, "productCategory")));
+        assertThat("merchandiseCat is not as expected",
+                path.get("merchandiseCat"), equalTo(getJsonField(expectedJson, "merchandiseCat")));
+        assertThat("status is not as expected",
+                path.get("status"), equalTo(getJsonField(expectedJson, "status")));
 
-	private void timeWait() {
-		try {
-			System.out.println("Sleeping");
-			Thread.sleep(15000);
-			System.out.println("Awake");
-		} catch (InterruptedException e) {
-			e.printStackTrace();
-			TestCase.fail();
-		}
-	}
+        assertThat("productType is not as expected",
+                path.get("productType"), equalTo(getJsonField(expectedJson, "productType")));
+        assertThat("createdTimestamp is not as expected",
+                path.get("createdTimestamp"), equalTo(getJsonField(expectedJson, "createdTimestamp")));
+        assertThat("createdOn is not as expected",
+                path.get("createdOn"), equalTo(getJsonField(expectedJson, "createdOn")));
+        assertThat("lastChange is not as expected",
+                path.get("lastChange"), equalTo(getJsonField(expectedJson, "lastChange")));
+        assertThat("strokeNumber is not as expected",
+                path.get("strokeNumber"), equalTo(getJsonField(expectedJson, "strokeNumber")));
+
+        assertThat("colourCode is not as expected",
+                path.get("colourCode"), equalTo(getJsonField(expectedJson, "colourCode")));
+        assertThat("hierarchyLevel8 is not as expected",
+                path.get("hierarchyLevel8"), equalTo(getJsonField(expectedJson, "hierarchyLevel8")));
+        assertThat("alcoholPercentage is not as expected",
+                path.get("alcoholPercentage"), equalTo(getJsonField(expectedJson, "alcoholPercentage")));
+        assertThat("Barcode is not as expected",
+                path.get("barcodes.UPC"), equalTo(expectedJson.get("barcodes").get("UPC").asText()));
+        assertThat("productDescriptions should be of size 2",
+                path.get("productDescriptions"), hasSize(2));
+
+        assertDescriptions(path, expectedJson);
+    }
+
+
+    private void assertDescriptions(final JsonPath restResponseJsonPath, final JsonNode expectedJson) {
+        final String longDesc = restResponseJsonPath.get("productDescriptions.findAll {it.textDescType == 'LONG_DESCRIPTION'}.textDesc[0]");
+        final String tillDesc = restResponseJsonPath.get("productDescriptions.findAll {it.textDescType == 'TILL_DESCRIPTION'}.textDesc[0]");
+        for (Iterator<JsonNode> it = expectedJson.get("productDescriptions").elements(); it.hasNext(); ) {
+            final JsonNode node = it.next();
+            if ((node.get("textDescType").asText()).equals("LONG_DESCRIPTION")) {
+                assertThat(node.get("textDesc").asText(), equalTo(longDesc));
+            }
+            if ((node.get("textDescType").asText()).equals("TILL_DESCRIPTION")) {
+                assertThat(node.get("textDesc").asText(), equalTo(tillDesc));
+            }
+        }
+    }
+
+
+    private void simpleSend(final String editedMessage) {
+        jmsTemplate.send(new MessageCreator() {
+            public Message createMessage(final Session session) throws JMSException {
+                return session.createTextMessage(editedMessage);
+            }
+        });
+    }
+
+    private String getModifiedXmlFile() {
+        try {
+            final DocumentBuilderFactory documentBuilderFactory = DocumentBuilderFactory.newInstance();
+            final DocumentBuilder documentBuilder = documentBuilderFactory.newDocumentBuilder();
+            final Document document = documentBuilder.parse(sampleResourceUri.getPath());
+            sampleProdId = document.getElementsByTagName("ArticleNo").item(0).getTextContent();
+            final NodeList list = document.getElementsByTagName("ParentArticleNo");
+            for (int i = 0; i < list.getLength(); i++) {
+                list.item(i).setTextContent(dynamicAttributeValue);
+            }
+            final StringWriter writer = new StringWriter();
+            TransformerFactory.newInstance().newTransformer().transform(new DOMSource(document), new StreamResult(writer));
+            return writer.getBuffer().toString();
+        } catch (SAXException | IOException | ParserConfigurationException | TransformerException e) {
+            e.printStackTrace();
+            TestCase.fail();
+        }
+        return "";
+    }
+
+    private void timeWait() {
+        try {
+            System.out.println("Sleeping");
+            Thread.sleep(15000);
+            System.out.println("Awake");
+        } catch (InterruptedException e) {
+            e.printStackTrace();
+            TestCase.fail();
+        }
+    }
 
 
 }
