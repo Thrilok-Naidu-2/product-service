@@ -38,7 +38,7 @@ public class DataExtractControllerTest {
 
     private static final int HTTP_CODE_INTERNAL_SERVER_ERROR = 500;
 
-    private static final String PRODUCTS_DATAEXTRACT_PATH = "/api/products/v1/dataextract";
+    private static final String PRODUCTS_DATAEXTRACT_PATH = "/api/products/v1/dataextract/supplyChainMethod";
 
     private static final String TEST_EXCEPTION_MESSAGE = "TestException";
 
