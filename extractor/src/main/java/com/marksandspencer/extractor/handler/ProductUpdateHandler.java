@@ -4,6 +4,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 import com.fasterxml.jackson.databind.node.POJONode;
 
+import com.marksandspencer.extractor.domain.kafka.ProductConstants;
 import com.marksandspencer.extractor.domain.persistence.Product;
 import com.marksandspencer.extractor.domain.event.EventMetaData;
 import com.marksandspencer.extractor.domain.event.ProductUpdateEvent;
@@ -46,6 +47,21 @@ public class ProductUpdateHandler {
 
     public static final String version = "v1/";
 
+    public void processMessageUnderConditions(final Product product) {
+        final Product existingProduct = productRepository.findByProductId(product.getProductId());
+        if (productHasAvailableStatus(product)) {
+            processMessageIfMoreRecentThanExisting(product, existingProduct);
+        } else {
+            if (existingProduct != null) {
+                productRepository.delete(existingProduct);
+            }
+        }
+    }
+
+    private boolean productHasAvailableStatus(final Product product) {
+        return ProductConstants.STATUS_CODES_AVAILABLE.stream().anyMatch(statusCode -> ProductConstants.statusCodeMap.get(statusCode).equals(product.getStatus()));
+    }
+
     public void processMessageIfMoreRecentThanExisting(final Product product, final Product existingProduct) {
         if (productIsMoreRecentThanProduct(product, existingProduct)) {
             processMessage(product, existingProduct);
@@ -53,6 +69,9 @@ public class ProductUpdateHandler {
     }
 
     private boolean productIsMoreRecentThanProduct(final Product product, final Product comparisonProduct) {
+        if (comparisonProduct == null) {
+            return true;
+        }
         final LocalDateTime productCreationTimestamp = product.getCreatedTimestamp();
         final LocalDateTime comparisonProductCreationTimestamp = comparisonProduct.getCreatedTimestamp();
         return comparisonProductCreationTimestamp == null || (productCreationTimestamp != null && productCreationTimestamp.isAfter(comparisonProductCreationTimestamp));
@@ -60,13 +79,14 @@ public class ProductUpdateHandler {
 
     public void processMessage(final Product product, final Product existingProduct) {
         productRepository.save(product);
-        final ProductUpdateEvent event = buildUpdateEvent(product, existingProduct);
-        if (event.getEventMetaData() != null
-                && event.getEventMetaData().getChangedAttributes() != null
-                && event.getEventMetaData().getChangedAttributes().size() > 0) {
-            emitUpdateEvent(event);
+        if (existingProduct != null) {
+            final ProductUpdateEvent event = buildUpdateEvent(product, existingProduct);
+            if (event.getEventMetaData() != null
+                    && event.getEventMetaData().getChangedAttributes() != null
+                    && event.getEventMetaData().getChangedAttributes().size() > 0) {
+                emitUpdateEvent(event);
+            }
         }
-
     }
 
     private Diff findDelta(final Product product, final Product existingProduct) {

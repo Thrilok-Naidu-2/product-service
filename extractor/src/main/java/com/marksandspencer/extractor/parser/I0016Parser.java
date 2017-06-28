@@ -154,13 +154,6 @@ public class I0016Parser {
 		return barcodes;
 	}
 
-
-
-
-
-
-
-
 }
 
 

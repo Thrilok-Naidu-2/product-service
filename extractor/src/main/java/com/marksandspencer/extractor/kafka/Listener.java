@@ -38,15 +38,7 @@ public class Listener {
     public void listen(final ConsumerRecord<?, ?> record) {
         final I0016Message i0016Message = (I0016Message) FileUtils.convertXmlStringToObject((String) record.value(), I0016Message.class);
         final List<Product> productList = i0016Parser.parse(i0016Message);
-        for (Product product : productList) {
-            final Product existingProduct = repository.findByProductId(product.getProductId());
-            if (existingProduct != null) {
-                productUpdateHandler.processMessageIfMoreRecentThanExisting(product, existingProduct);
-            } else {
-                repository.save(product);
-            }
-
-        }
+        productList.stream().forEach(product -> productUpdateHandler.processMessageUnderConditions(product));
         latch.countDown();
     }
 
