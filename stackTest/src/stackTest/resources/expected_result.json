@@ -1,0 +1,29 @@
+{
+  "productId": "000000021200081999",
+  "productCategory": "Variant",
+  "parentProductId": "000000000021200085",
+  "merchandiseCat": "A51020102",
+  "status": "Production",
+  "productType": "Hard Goods",
+  "createdTimestamp": "Tue Mar 14 13:23:03 UTC 2017",
+  "createdOn": "Thu Feb 17 00:00:00 UTC 2011",
+  "lastChange": "Tue Mar 14 00:00:00 UTC 2017",
+  "strokeNumber": "1136",
+  "colourCode": "Y0",
+  "productDescriptions": [
+    {
+      "textDescType": "LONG_DESCRIPTION",
+      "textDesc": "1136  PANA PTX60 H/THEA  Y0, 1SIZE"
+    },
+    {
+      "textDescType": "TILL_DESCRIPTION",
+      "textDesc": "PANA PTX60 H/THEA"
+    }
+  ],
+  "barcodes": {
+    "UPC": "06478636",
+    "EAN13": null
+  },
+  "hierarchyLevel8": "G8-T0441V",
+  "alcoholPercentage": "0.0"
+}
