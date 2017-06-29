@@ -7,6 +7,9 @@ import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.mapping.Document;
+import org.springframework.data.mongodb.core.mapping.Field;
+
+import java.util.List;
 
 /**
  * This class holds the full details of the product objects.
@@ -14,12 +17,11 @@ import org.springframework.data.mongodb.core.mapping.Document;
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @JsonPropertyOrder({
         "productId",
-        "productDescription",
+        "productDescriptions",
         "productCategory",
-        "weight",
         "parentProductId",
         "merchandiseCat",
-        "barcode",
+        "barcodes",
         "status",
         "productType",
         "createdTimestamp",
@@ -27,8 +29,12 @@ import org.springframework.data.mongodb.core.mapping.Document;
         "lastChange",
         "strokeNumber",
         "hierarchyLevel8",
-        "colourCode"
-		})
+        "colourCode",
+        "alcoholPercentage"
+        })
+/*
+ The @Field annotations are the field names in the Mongo database we want to interact with.
+ */
 // This is the annotation for MongoDB
 @Document(collection = "Product")
 public class Product {
@@ -62,14 +68,11 @@ public class Product {
 	@JsonProperty
 	private String lastChange;
 
-	@JsonProperty
-	private String weight;
-
-	@JsonProperty
-	private String productDescription;
+    @JsonProperty(value = "productDescriptions")
+    private List<ProductDescription> productDescriptions;
 
     @JsonProperty
-	private String barcode;
+    private Barcodes barcodes;
 
     @JsonProperty
 	private String status;
@@ -82,6 +85,9 @@ public class Product {
 
     @JsonProperty
     private String colourCode;
+
+    @JsonProperty
+    private String alcoholPercentage;
 
     public String getProductId() {
         return productId;
@@ -147,28 +153,21 @@ public class Product {
         this.lastChange = lastChange;
     }
 
-    public String getWeight() {
-        return weight;
+
+    public List<ProductDescription> getProductDescriptions() {
+        return productDescriptions;
     }
 
-    public void setWeight(final String weight) {
-        this.weight = weight;
+    public void setProductDescriptions(final List<ProductDescription> productDescriptions) {
+        this.productDescriptions = productDescriptions;
     }
 
-    public String getProductDescription() {
-        return productDescription;
+    public Barcodes getBarcodes() {
+        return barcodes;
     }
 
-    public void setProductDescription(final String productDescription) {
-        this.productDescription = productDescription;
-    }
-
-    public String getBarcode() {
-        return barcode;
-    }
-
-    public void setBarcode(final String barcode) {
-        this.barcode = barcode;
+    public void setBarcodes(final Barcodes barcodes) {
+        this.barcodes = barcodes;
     }
 
     public String getStatus() {
@@ -203,6 +202,14 @@ public class Product {
         this.colourCode = colourCode;
     }
 
+    public String getAlcoholPercentage() {
+        return alcoholPercentage;
+    }
+
+    public void setAlcoholPercentage(final String alcoholPercentage) {
+        this.alcoholPercentage = alcoholPercentage;
+    }
+
 	@Override
 	public boolean equals(final Object o) {
 		if (this == o) {
@@ -215,50 +222,50 @@ public class Product {
 
 		final Product product = (Product) o;
 
-		return new EqualsBuilder()
-				.append(productId, product.productId)
-				.append(parentProductId, product.parentProductId)
-				.append(productType, product.productType)
-				.append(merchandiseCat, product.merchandiseCat)
-				.append(productCategory, product.productCategory)
-				.append(createdTimestamp, product.createdTimestamp)
-				.append(createdOn, product.createdOn)
-				.append(lastChange, product.lastChange)
-				.append(weight, product.weight)
-				.append(productDescription, product.productDescription)
-				.append(barcode, product.barcode)
-				.append(status, product.status)
-				.append(strokeNumber, product.strokeNumber)
+        return new EqualsBuilder()
+                .append(productId, product.productId)
+                .append(parentProductId, product.parentProductId)
+                .append(productType, product.productType)
+                .append(merchandiseCat, product.merchandiseCat)
+                .append(productCategory, product.productCategory)
+                .append(createdTimestamp, product.createdTimestamp)
+                .append(createdOn, product.createdOn)
+                .append(lastChange, product.lastChange)
+                .append(productDescriptions, product.productDescriptions)
+                .append(barcodes, product.barcodes)
+                .append(status, product.status)
+                .append(strokeNumber, product.strokeNumber)
                 .append(hierarchyLevel8, product.hierarchyLevel8)
                 .append(colourCode, product.colourCode)
 				.isEquals();
 	}
 
-	@Override
-	public int hashCode() {
-		return new HashCodeBuilder(17, 37)
-				.append(productId)
-				.append(parentProductId)
-				.append(productType)
-				.append(merchandiseCat)
-				.append(productCategory)
-				.append(createdTimestamp)
-				.append(createdOn)
-				.append(lastChange)
-				.append(weight)
-				.append(productDescription)
-				.append(barcode)
-				.append(status)
-				.append(strokeNumber)
+    @Override
+    public int hashCode() {
+        return new HashCodeBuilder(17, 37)
+                .append(productId)
+                .append(parentProductId)
+                .append(productType)
+                .append(merchandiseCat)
+                .append(productCategory)
+                .append(createdTimestamp)
+                .append(createdOn)
+                .append(lastChange)
+                .append(productDescriptions)
+                .append(barcodes)
+                .append(status)
+                .append(strokeNumber)
                 .append(hierarchyLevel8)
                 .append(colourCode)
-				.toHashCode();
-	}
+                .append(alcoholPercentage)
+                .toHashCode();
+    }
 
 	@Override
     public String toString() {
         return "Product{"
                 + "productId='" + productId + '\''
+                + ", productDescriptions='" + productDescriptions.toString() + '\''
                 + ", parentProductId='" + parentProductId + '\''
                 + ", productType='" + productType + '\''
                 + ", merchandiseCat='" + merchandiseCat + '\''
@@ -266,13 +273,56 @@ public class Product {
                 + ", createdTimestamp=" + createdTimestamp
                 + ", createdOn=" + createdOn
                 + ", lastChange=" + lastChange
-                + ", weight='" + weight + '\''
-                + ", productDescription='" + productDescription + '\''
-                + ", barcode='" + barcode + '\''
+                + ", barcodes='" + barcodes.toString() + '\''
                 + ", status='" + status + '\''
                 + ", strokeNumber='" + strokeNumber + '\''
                 + ", hierarchyLevel8='" + hierarchyLevel8 + '\''
                 + ", colourCode='" + colourCode + '\''
+                + ", alcoholPercentage='" + alcoholPercentage + '\''
                 + '}';
     }
+
+    public static class Barcodes {
+
+        /**
+         * The UPC is set with only 8 digits.
+         */
+        @JsonProperty(value = "UPC")
+        @Field(value = "UPC")
+        private String upc;
+
+        /**
+         * The EAN13 is set with only 13 digits.
+         */
+        @JsonProperty(value = "EAN13")
+        @Field(value = "EAN13")
+        private String ean13;
+
+
+        public String getUpc() {
+            return upc;
+        }
+
+        public void setUpc(final String upc) {
+            this.upc = upc;
+        }
+
+        public String getEan13() {
+            return ean13;
+        }
+
+        public void setEan13(final String ean13) {
+            this.ean13 = ean13;
+        }
+
+        @Override
+        public String toString() {
+            return "{UPC='" + upc + '\''
+                    + ", EAN13='" + ean13 + '\''
+                    + '}';
+        }
+
+    }
 }
+
+

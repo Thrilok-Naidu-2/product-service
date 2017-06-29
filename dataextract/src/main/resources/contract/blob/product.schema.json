@@ -5,13 +5,21 @@
     "productId": {
       "type": "string"
     },
-    "productDescription": {
-      "type": "string"
+    "productDescriptions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "textDescType": {
+            "type": "string"
+          },
+          "textDesc": {
+            "type": "string"
+          }
+        }
+      }
     },
     "productCategory": {
-      "type": "string"
-    },
-    "weight": {
       "type": "string"
     },
     "parentProductId": {
@@ -29,8 +37,16 @@
     "lastChange": {
       "type": "string"
     },
-    "barcode": {
-      "type": "string"
+    "barcodes": {
+      "type": "object",
+      "properties": {
+        "UPC":{
+          "type":"string"
+        },
+        "EAN13":{
+          "type":"string"
+        }
+      }
     },
     "status": {
       "type": "string"
@@ -46,23 +62,26 @@
     },
     "colourCode": {
       "type": "string"
+    },
+    "alcoholPercentage":{
+      "type":"string"
     }
   },
   "required": [
     "productId",
-    "productDescription",
+    "productDescriptions",
     "productCategory",
-    "weight",
     "parentProductId",
     "merchandiseCat",
     "createdTimestamp",
     "createdOn",
     "lastChange",
-    "barcode",
+    "barcodes",
     "status",
     "productType",
     "strokeNumber",
     "hierarchyLevel8",
-    "colourCode"
+    "colourCode",
+    "alcoholPercentage"
   ]
 }
