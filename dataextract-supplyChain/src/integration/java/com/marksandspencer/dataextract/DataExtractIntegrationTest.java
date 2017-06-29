@@ -54,7 +54,7 @@ public class DataExtractIntegrationTest {
 
     private static final int HTTP_CODE_ACCEPTED = 202;
 
-    private static final String DATA_EXTRACT_PATH = "/api/products/v1/dataextract/supplyChainMethod";
+    private static final String DATA_EXTRACT_PATH = "/api/products/v1/context/dataextract/supplyChainMethod";
 
     private static final String RESOURCE_URL_HEAD = "https://devdataextractblob.blob.core.windows.net/productsupplychainextractcontainer/productSupplyChain.json";
 
