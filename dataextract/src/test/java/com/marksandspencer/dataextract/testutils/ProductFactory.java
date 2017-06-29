@@ -1,6 +1,7 @@
 package com.marksandspencer.dataextract.testutils;
 
 import com.marksandspencer.dataextract.domain.Product;
+import com.marksandspencer.dataextract.domain.ProductDescription;
 
 import java.text.SimpleDateFormat;
 import java.time.Instant;
@@ -16,17 +17,21 @@ public class ProductFactory {
 
     private static final String DATE_FORMAT = "yyyy-mm-dd";
 
-	private static final String PRODUCT_DESCRIPTION = "Trousers";
+	private static final ProductDescription PRODUCT_DESCRIPTION = new ProductDescription();
+
+	private static final List<ProductDescription> PRODUCT_DESCRIPTION_LIST = new ArrayList<ProductDescription>() {{
+            PRODUCT_DESCRIPTION.setTextDescType(ProductDescription.TextDescType.LONG);
+            PRODUCT_DESCRIPTION.setTextDesc("\"1136 PANA PTX60 H/THEA Y0, 1SIZE\"");
+            add(PRODUCT_DESCRIPTION);
+	    }};
 
 	private static final String PRODUCT_CATEGORY = "Casual Wear";
-
-	private static final String WEIGHT = "2 kg";
 
 	private static final String PARENT_PRODUCT_ID = "1-2-1";
 
 	private static final String MERCHANDISE_CAT = "Womenswear";
 
-	private static final String BARCODE = "1234";
+	private static final Product.Barcodes BARCODE =  new Product.Barcodes();
 
 	private static final String STATUS = "Active";
 
@@ -38,8 +43,14 @@ public class ProductFactory {
 
 	private static final String COLOUR_CODE = "Y0";
 
+	private static final String ALCOHOL_PERCENTAGE = "0.0";
+
+	private static final String ean13 = "0123456701234";
+
+	private static final String upc = "01234567";
+
 	public static List<Product> getProductsList() {
-		final List<Product> list = new ArrayList<Product>();
+		final List<Product> list = new ArrayList<>();
 		list.add(ProductFactory.getProduct(DEFAULT_PRODUCT_ID));
 		list.add(ProductFactory.getProduct("5678"));
 		return list;
@@ -49,15 +60,16 @@ public class ProductFactory {
 		return ProductFactory.getProduct(DEFAULT_PRODUCT_ID);
 	}
 
-	public static Product getProduct(final String productId) {
+	private static Product getProduct(final String productId) {
 		final Product product = new Product();
 		product.setProductId(productId);
-		product.setProductDescription(PRODUCT_DESCRIPTION);
+		product.setProductDescriptions(PRODUCT_DESCRIPTION_LIST);
 		product.setProductCategory(PRODUCT_CATEGORY);
-		product.setWeight(WEIGHT);
 		product.setParentProductId(PARENT_PRODUCT_ID);
 		product.setMerchandiseCat(MERCHANDISE_CAT);
-		product.setBarcode(BARCODE);
+		BARCODE.setEan13(ean13);
+		BARCODE.setUpc(upc);
+		product.setBarcodes(BARCODE);
 		product.setStatus(STATUS);
 		product.setProductType(PRODUCT_TYPE);
 		product.setStrokeNumber(STROKE_NUMBER);
@@ -66,6 +78,7 @@ public class ProductFactory {
         product.setCreatedOn(getFormattedDate());
         product.setLastChange(getFormattedDate());
         product.setCreatedTimestamp(getFormattedTimestamp());
+        product.setAlcoholPercentage(ALCOHOL_PERCENTAGE);
 		return product;
 	}
 
