@@ -38,7 +38,7 @@
             <ParentArticleNo>000000000021200085</ParentArticleNo>
             <ArticleType>Z002</ArticleType>
             <MerchandiseCat>A51020102</MerchandiseCat>
-            <ArticleCategory>02</ArticleCategory>
+            <ArticleCategory>01</ArticleCategory>
             <CharProf>ZSDIML</CharProf>
             <BasicViewInd>X</BasicViewInd>
             <ListingViewInd>X</ListingViewInd>
@@ -48,8 +48,8 @@
             <POSViewInd>X</POSViewInd>
             <Article>
                 <Function>005</Function>
-                <ArticleNo>000000065544332211</ArticleNo>
-                <ArticleCategory>02</ArticleCategory>
+            <ArticleNo>000000021200081999</ArticleNo>
+            <ArticleCategory>01</ArticleCategory>
                 <CreatedOn>20110217</CreatedOn>
                 <CreatedBy>P1190726</CreatedBy>
                 <LastChange>20170314</LastChange>
@@ -57,6 +57,7 @@
                 <BaseUoM>EA</BaseUoM>
                 <BaseUoMISO>EA</BaseUoMISO>
                 <DocSheetsNo>000</DocSheetsNo>
+            <CommodityCode>1904101000</CommodityCode>
                 <PurchValueKey>3</PurchValueKey>
                 <NetWeight>0.000</NetWeight>
                 <TransportationGroup>Z001</TransportationGroup>
@@ -224,7 +225,7 @@
                     <MaxStackingFactor>0</MaxStackingFactor>
                     <CapacityUsage>0.000</CapacityUsage>
                     <UoMArtText>
-                        <ArticleNo>000000000021200085</ArticleNo>
+                    <ArticleNo>000000021200081999</ArticleNo>
                         <Function>005</Function>
                         <LangKey>E</LangKey>
                         <LangKeyISO>EN</LangKeyISO>
@@ -656,7 +657,7 @@
             </Article>
             <Article>
                 <Function>005</Function>
-                <ArticleNo>000000065544332211</ArticleNo>
+                <ArticleNo>000000021200081999</ArticleNo>
                 <ArticleCategory>02</ArticleCategory>
                 <CreatedOn>20110217</CreatedOn>
                 <CreatedBy>P1190726</CreatedBy>
@@ -844,13 +845,8 @@
                         <IntlArticleNo>06478636</IntlArticleNo>
                         <IntlArticleNoCat>Z1</IntlArticleNoCat>
                     </EAN>
-                    <EAN>
-                        <Function>005</Function>
-                        <IntlArticleNo>06478632</IntlArticleNo>
-                        <IntlArticleNoCat>Z2</IntlArticleNoCat>
-                    </EAN>
                     <UoMArtText>
-                        <ArticleNo>000000065544332211</ArticleNo>
+                    <ArticleNo>000000021200081999</ArticleNo>
                         <Function>005</Function>
                         <LangKey>E</LangKey>
                         <LangKeyISO>EN</LangKeyISO>
