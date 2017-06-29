@@ -193,16 +193,12 @@ public class ProductController {
 
 	@RequestMapping(value = "/v1/details/item", method = RequestMethod.POST , consumes = {"application/json", "application/xml"}, produces = {"application/json"})
 	@ApiImplicitParams({
-			@ApiImplicitParam(name = "page", dataType = "integer", paramType = "query",
-					value = "Results page you want to retrieve (0..N)"),
-			@ApiImplicitParam(name = "size", dataType = "integer", paramType = "query",
-					value = "Number of records per page."),
 			@ApiImplicitParam(name = "sort", allowMultiple = true, dataType = "string", paramType = "query",
 					value = "Sorting criteria in the format: property(,asc|desc). "
 							+ "Default sort order is ascending. "
 							+ "Multiple sort criteria are supported.")})
 	public ResponseEntity<ProductList> getProductsByHierarchyLevel8WithStrokeFilter(final Pageable pageable, @Valid @RequestBody final HierarchyLevel8Values hierarchyLevel8Values,
-																	   @RequestParam(required = false, value = "stroke", defaultValue = "") final String strokeNumber,
+																	   @RequestParam(value = "stroke", defaultValue = "") final String strokeNumber,
 																	   @RequestParam(required = false, value = "replenishmentMethod", defaultValue = "") final String replenishmentMethod) {
 		validateSearchRequest(schemaHierarchyLevel8ValuesRequestPath, hierarchyLevel8Values);
 		final Pageable limitedPageable = new PageRequest(pageable.getPageNumber(), Math.min(pageable.getPageSize(), maximumPageSizePostHierarchyLevel8Values), pageable.getSort());
