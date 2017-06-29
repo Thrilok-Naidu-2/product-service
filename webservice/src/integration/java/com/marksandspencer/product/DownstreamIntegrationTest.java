@@ -52,8 +52,10 @@ public class DownstreamIntegrationTest {
 	private static final String V1 = "v1/";
 
 	private static final String PRODUCT_PATH = "id/";
-	
+
 	private static final String DETAILS_PATH = "details/";
+
+	private static final String ITEM_PATH = DETAILS_PATH + "item/";
 
 	private static final String BARCODES_PATH = DETAILS_PATH + "barcodes/";
 
@@ -87,27 +89,29 @@ public class DownstreamIntegrationTest {
 
 	private static final String ATTRIBUTE_COLOUR_CODE = "colourCode";
 
-	public static final String CONTRACT_RAML_RESPONSES_PATH = "contract/raml/responses/";
+	private static final String CONTRACT_RAML_RESPONSES_PATH = "contract/raml/responses/";
 
-	public static final String CONTRACT_RAML_RESPONSES_GET_PRODUCTS_LISTINGS_PAGED_200_SCHEMA_JSON = CONTRACT_RAML_RESPONSES_PATH + "get-products-listings-paging-200.schema.json";
+	private static final String CONTRACT_RAML_RESPONSES_GET_PRODUCTS_LISTINGS_PAGED_200_SCHEMA_JSON = CONTRACT_RAML_RESPONSES_PATH + "get-products-listings-paging-200.schema.json";
 
-	public static final String CONTRACT_RAML_RESPONSES_GET_PRODUCTS_200_SCHEMA_JSON = CONTRACT_RAML_RESPONSES_PATH + "get-products-200.schema.json";
+	private static final String CONTRACT_RAML_RESPONSES_GET_PRODUCTS_LISTINGS_200_SCHEMA_JSON = CONTRACT_RAML_RESPONSES_PATH + "get-products-listings-200.schema.json";
 
-	public static final String CONTRACT_RAML_RESPONSES_GET_PRODUCTS_200_SCHEMA_XSD = CONTRACT_RAML_RESPONSES_PATH + "get-products-200.schema.xsd";
+	private static final String CONTRACT_RAML_RESPONSES_GET_PRODUCTS_200_SCHEMA_JSON = CONTRACT_RAML_RESPONSES_PATH + "get-products-200.schema.json";
 
-	public static final String CONTRACT_RAML_RESPONSES_POST_ITEM_IDS_GROUPED_PRODUCTS_SCHEMA_JSON = CONTRACT_RAML_RESPONSES_PATH + "group-200.schema.json";
+	private static final String CONTRACT_RAML_RESPONSES_GET_PRODUCTS_200_SCHEMA_XSD = CONTRACT_RAML_RESPONSES_PATH + "get-products-200.schema.xsd";
 
-	public static final String STROKE = "100";
+	private static final String CONTRACT_RAML_RESPONSES_POST_ITEM_IDS_GROUPED_PRODUCTS_SCHEMA_JSON = CONTRACT_RAML_RESPONSES_PATH + "group-200.schema.json";
 
-	public static final String MATCHER_COUNT_PRODUCTS_FROM_LIST_JSON = "products.size()";
+	private static final String STROKE = "100";
 
-	public static final String MATCHER_COUNT_PRODUCTS_FROM_LIST_XML = "products.product.size()";
+	private static final String MATCHER_COUNT_PRODUCTS_FROM_LIST_JSON = "products.size()";
 
-	public static final String MATCHER_COUNT_PRODUCT_LISTINGS_FROM_PAGED_LIST_JSON = "products.listing.content.size()";
+	private static final String MATCHER_COUNT_PRODUCTS_FROM_LIST_XML = "products.product.size()";
 
-	public static final String MATCHER_COUNT_GROUPS_JSON = ".size()";
+	private static final String MATCHER_COUNT_PRODUCT_LISTINGS_FROM_PAGED_LIST_JSON = "products.listing.content.size()";
 
-	public static final String XML_HEADER = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n";
+	private static final String MATCHER_COUNT_GROUPS_JSON = ".size()";
+
+	private static final String XML_HEADER = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n";
 
 	private static final String POST_HIERARCHY_LEVEL_8_VALUES_JSON = "{\"hierarchyLevel8\": [\"G10-1000T\", \"G8-T1606\", \"G8-T0762\"]}";
 
@@ -538,6 +542,21 @@ public class DownstreamIntegrationTest {
 				.statusCode(SC_OK)//.extract().response().prettyPeek();
 				.assertThat().body(matchesXsdInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCTS_200_SCHEMA_XSD))
 				.body(MATCHER_COUNT_PRODUCTS_FROM_LIST_XML, equalTo(1));
+	}
+
+
+	@Test
+	public void shouldGetProductsByPostHierarchyLevel8ValuesWithStrokeForJsonItem() {
+		given()
+				.config(relaxedValidationConfig).accept(MediaType.APPLICATION_JSON_VALUE).contentType(ContentType.JSON)
+				.body(POST_HIERARCHY_LEVEL_8_VALUES_JSON)
+				.queryParam(PARAMETER_STROKE, STROKE)
+				.when()
+				.post(path + V1 + ITEM_PATH)
+				.then()
+				.statusCode(SC_OK)
+				.assertThat().body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCTS_LISTINGS_200_SCHEMA_JSON))
+				.body(MATCHER_COUNT_PRODUCTS_FROM_LIST_JSON, equalTo(1));
 	}
 
 	@Test
