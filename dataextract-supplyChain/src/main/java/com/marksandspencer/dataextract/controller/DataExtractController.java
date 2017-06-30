@@ -25,7 +25,7 @@ public class DataExtractController {
         this.responseBuilder = responseBuilder;
     }
 
-    @RequestMapping(value = "/products/context/dataextract/supplyChainMethod", method = RequestMethod.GET)
+    @RequestMapping(value = "/context/dataextract/supplyChainMethod", method = RequestMethod.GET)
     public ResponseEntity<DataExtractResponse> getDataExtract()  {
 
         final DataExtractStatus dataExtractStatus = dataExtractService.extractData();
