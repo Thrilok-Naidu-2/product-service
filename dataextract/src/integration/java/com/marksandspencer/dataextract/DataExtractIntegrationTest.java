@@ -32,7 +32,6 @@ import static com.marksandspencer.dataextract.domain.ExtractStatus.COMPLETED;
 import static com.marksandspencer.dataextract.domain.ExtractStatus.STARTED;
 import static io.restassured.RestAssured.when;
 import static java.time.temporal.ChronoUnit.HOURS;
-import static java.util.Arrays.asList;
 import static org.hamcrest.CoreMatchers.is;
 import static org.hamcrest.Matchers.greaterThanOrEqualTo;
 import static org.hamcrest.Matchers.startsWith;
@@ -188,7 +187,7 @@ public class DataExtractIntegrationTest {
                         .extract().as(Product[].class);
 
         assertThat(products.length, greaterThanOrEqualTo(1));
-        assertTrue((asList(products).contains(testProduct)));
+        assertTrue(products[1].toString().equals(testProduct.toString()));
     }
 
     private ValidatableResponse sendExtractRequestAndAssertCompletedResponse() {
@@ -233,9 +232,7 @@ public class DataExtractIntegrationTest {
     private String getSasUri(final ValidatableResponse body) throws UnsupportedEncodingException {
         final String sasUri = body.extract().path(RESOURCE_URL_FIELD);
 
-        final String decodedSasUri = URLDecoder.decode(sasUri, "UTF-8");
-
-        return decodedSasUri;
+        return URLDecoder.decode(sasUri, "UTF-8");
     }
 
     private void givenFirstExtract() {
