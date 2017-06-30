@@ -3,9 +3,14 @@
   "type": "object",
   "properties": {
     "products": {
-      "type": "array",
-      "items": {
-        "$ref": "product-listing.schema.json"
+      "type": "object",
+      "properties": {
+        "listing": {
+          "type": "array",
+          "items": {
+            "$ref": "product-listing.schema.json"
+          }
+        }
       }
     }
   },
