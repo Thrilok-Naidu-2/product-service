@@ -37,7 +37,7 @@ public class ExtractUtilityTest {
 
         final List<Product> jsonFileContent = deserialize(jsonFile);
 
-        assertEquals(productList.toString(), jsonFileContent.toString());
+        assertEquals(productList, jsonFileContent);
 
         //cleanup
         new File(jsonFile).delete();
