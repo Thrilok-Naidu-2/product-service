@@ -322,6 +322,24 @@ public class Product {
                     + '}';
         }
 
+        @Override
+        public boolean equals(final Object o) {
+            if (this == o) {
+                return true;
+            }
+
+            if (o == null || getClass() != o.getClass()) {
+                return false;
+            }
+
+            final Barcodes barcode = (Barcodes) o;
+
+            return new EqualsBuilder()
+                    .append(upc, barcode.upc)
+                    .append(ean13, barcode.ean13)
+                    .isEquals();
+        }
+
     }
 }
 
