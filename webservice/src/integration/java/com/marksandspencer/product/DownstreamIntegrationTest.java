@@ -560,6 +560,21 @@ public class DownstreamIntegrationTest {
 	}
 
 	@Test
+	public void shouldGetProductsByPostHierarchyLevel8ValuesWithStrokeAndReplenishmentMethodForJsonItem() {
+		given()
+				.config(relaxedValidationConfig).accept(MediaType.APPLICATION_JSON_VALUE).contentType(ContentType.JSON)
+				.body(POST_HIERARCHY_LEVEL_8_VALUES_JSON)
+				.queryParam(PARAMETER_STROKE, STROKE)
+				.queryParam(PARAMETER_REPLENISHMENT_METHOD, REPLENISHMENT_METHOD)
+				.when()
+				.post(path + V1 + ITEM_PATH)
+				.then()
+				.statusCode(SC_OK)
+				.assertThat().body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCTS_LISTINGS_200_SCHEMA_JSON))
+				.body(MATCHER_COUNT_PRODUCTS_FROM_LIST_JSON, equalTo(1));
+	}
+
+	@Test
 	public void getsProductsByPostProductIdsAndStrokeAndColourCodeForJson() {
 		given()
 				.config(relaxedValidationConfig)
@@ -574,6 +589,21 @@ public class DownstreamIntegrationTest {
 				.body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCTS_200_SCHEMA_JSON))
 				.body(MATCHER_COUNT_PRODUCTS_FROM_LIST_JSON, equalTo(1))
 				.body(PRODUCT_ID_PATH, equalTo(PRODUCT_ID));
+	}
+
+	@Test
+	public void shouldGetProductsByPostHierarchyLevel8ValuesXmlWithStrokeAndReplenishmentMethodForJsonItem() {
+		given()
+				.config(relaxedValidationConfig).accept(MediaType.APPLICATION_JSON_VALUE).contentType(ContentType.XML)
+				.body(POST_HIERARCHY_LEVEL_8_VALUES_XML)
+				.queryParam(PARAMETER_STROKE, STROKE)
+				.queryParam(PARAMETER_REPLENISHMENT_METHOD, REPLENISHMENT_METHOD)
+				.when()
+				.post(path + V1 + ITEM_PATH)
+				.then()
+				.statusCode(SC_OK)
+				.assertThat().body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCTS_LISTINGS_200_SCHEMA_JSON))
+				.body(MATCHER_COUNT_PRODUCTS_FROM_LIST_JSON, equalTo(1));
 	}
 
 	@Test
