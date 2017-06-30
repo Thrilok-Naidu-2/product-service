@@ -1,0 +1,25 @@
+{
+  "$schema": "http://json-schema.org/draft-04/schema#",
+  "type": "object",
+  "properties": {
+    "status": {
+      "type": "string",
+      "enum": ["COMPLETED"]
+    },
+    "resourceUrl": {
+      "type": "string"
+    },
+    "created": {
+      "type": "string"
+    },
+    "expires": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "status",
+    "resourceUrl",
+    "created",
+    "expires"
+  ]
+}
