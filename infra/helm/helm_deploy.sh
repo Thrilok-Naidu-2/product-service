@@ -69,7 +69,7 @@ if [[ -z "$kubeenv" ]]; then
 fi
 
 if [[ -z "$namespace" ]]; then
-	echo "namespace:centralservices "
+	echo "namespace: "
 	read namespace
 	[[ "${namespace:?}" ]]
 fi
