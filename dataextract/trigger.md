@@ -2,3 +2,4 @@
 
 * Changed infra to not use https
 * Trigger build after ingress change
+* cpu/mem values
