@@ -6,3 +6,4 @@
 * Service is down, triggering redeploy
 * added property values
 * cpu/mem values
+* retrigger to redeploy from master
