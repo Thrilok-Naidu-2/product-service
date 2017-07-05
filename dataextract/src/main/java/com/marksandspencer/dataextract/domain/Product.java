@@ -298,13 +298,29 @@ public class Product {
         @Field(value = "EAN13")
         private String ean13;
 
+        @JsonProperty(value = "EAN8")
+        @Field(value = "EAN8")
+        private String ean8;
+
+        @JsonProperty(value = "SHORTCODE")
+        @Field(value = "SHORTCODE")
+        private String shortCode;
 
         public String getUpc() {
             return upc;
         }
 
+
         public void setUpc(final String upc) {
             this.upc = upc;
+        }
+
+        public String getEan8() {
+            return ean8;
+        }
+
+        public void setEan8(String ean8) {
+            this.ean8 = ean8;
         }
 
         public String getEan13() {
@@ -315,10 +331,20 @@ public class Product {
             this.ean13 = ean13;
         }
 
+        public String getShortCode() {
+            return shortCode;
+        }
+
+        public void setShortCode(String shortCode) {
+            this.shortCode = shortCode;
+        }
+
         @Override
         public String toString() {
             return "{UPC='" + upc + '\''
+                    + ", EAN8='" + ean8 + '\''
                     + ", EAN13='" + ean13 + '\''
+                    + ", SHORTCODE='" + shortCode + '\''
                     + '}';
         }
 
@@ -337,6 +363,8 @@ public class Product {
             return new EqualsBuilder()
                     .append(upc, barcode.upc)
                     .append(ean13, barcode.ean13)
+                    .append(ean8, barcode.ean8)
+                    .append(shortCode, barcode.shortCode)
                     .isEquals();
         }
 
