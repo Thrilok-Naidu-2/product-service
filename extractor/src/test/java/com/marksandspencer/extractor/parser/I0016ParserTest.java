@@ -2,9 +2,7 @@ package com.marksandspencer.extractor.parser;
 
 import com.marksandspencer.extractor.domain.kafka.I0016Message;
 import com.marksandspencer.extractor.domain.persistence.Product;
-import org.junit.Rule;
 import org.junit.Test;
-import org.junit.rules.ExpectedException;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -125,6 +123,7 @@ public class I0016ParserTest {
 		final I0016Message.Uom uom = new I0016Message.Uom();
 		final List<I0016Message.Ean> eanList = new ArrayList<>();
 		final I0016Message.Ean ean = new I0016Message.Ean();
+		ean.setIntlArticleNoCat("Z1");
 		ean.setIntlArticleNo("12345668");
 		eanList.add(ean);
 		uom.setEan(eanList);
@@ -142,6 +141,7 @@ public class I0016ParserTest {
 		final I0016Message.Uom uom = new I0016Message.Uom();
 		final List<I0016Message.Ean> eanList = new ArrayList<>();
 		final I0016Message.Ean ean = new I0016Message.Ean();
+		ean.setIntlArticleNoCat("Z1");
 		ean.setIntlArticleNo("12345668");
 		eanList.add(ean);
 		eanList.add(ean);
@@ -161,10 +161,12 @@ public class I0016ParserTest {
 		final I0016Message.Uom uom = new I0016Message.Uom();
 		final List<I0016Message.Ean> eanList = new ArrayList<>();
 		final I0016Message.Ean ean = new I0016Message.Ean();
+		ean.setIntlArticleNoCat("Z1");
 		ean.setIntlArticleNo("12345668");
 		// This ean should not parse
 		final I0016Message.Ean wrong_ean = new I0016Message.Ean();
 		wrong_ean.setIntlArticleNo("1233");
+		wrong_ean.setIntlArticleNoCat("ZZ");
 		eanList.add(ean);
 		eanList.add(wrong_ean);
 		uom.setEan(eanList);
@@ -259,31 +261,6 @@ public class I0016ParserTest {
 		assertTrue("Barcode type is not matching the inputted barcode", "12345".equals(resultProductList.get(0).getBarcodes().get(Product.BarcodeType.SHORTCODE)));
 	}
 
-	@Rule
-	public ExpectedException expectedEx = ExpectedException.none();
-
-	@Test
-	public void oddEanBarcodeShouldRaiseErrorOnMissingCat() throws Exception {
-		expectedEx.expect(Error.class);
-		expectedEx.expectMessage("EAN Object missing parameters");
-		final I0016Message sapMessage = createBareMinimumI0016Message();
-		final List<I0016Message.Uom> list = createUomList();
-		list.get(0).getEan().get(0).setIntlArticleNoCat(null);
-		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setUomList(list);
-		final List<Product> resultProductList = i0016Parser.parse(sapMessage);
-	}
-
-	@Test
-	public void oddEanBarcodeShouldRaiseErrorOnMissingNo() throws Exception {
-		expectedEx.expect(Error.class);
-		expectedEx.expectMessage("EAN Object missing parameters");
-		final I0016Message sapMessage = createBareMinimumI0016Message();
-		final List<I0016Message.Uom> list = createUomList();
-		list.get(0).getEan().get(0).setIntlArticleNo(null);
-		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setUomList(list);
-		final List<Product> resultProductList = i0016Parser.parse(sapMessage);
-	}
-
 	private I0016Message createBareMinimumI0016Message() {
 		final I0016Message message = new I0016Message();
 		final I0016Message.Payload payload = new I0016Message.Payload();
@@ -315,7 +292,7 @@ public class I0016ParserTest {
 		ean.setIntlArticleNo("12345678");
 		ean.setIntlArticleNoCat("Z1");
 		ean2.setIntlArticleNo("1231231231231");
-		ean2.setIntlArticleNoCat("Z2");
+		ean2.setIntlArticleNoCat("Z4");
 		ean3.setIntlArticleNo("12345");
 		ean3.setIntlArticleNoCat("Z3");
 		ean4.setIntlArticleNo("12345");

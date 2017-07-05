@@ -336,8 +336,13 @@ public class Product {
         @Field(value = "EAN13")
         private String ean13;
 
-        @JsonProperty(value = "ShortCode")
-        @Field(value = "ShortCode")
+        @JsonProperty(value = "EAN8")
+        @Field(value = "EAN8")
+        private String ean8;
+
+
+        @JsonProperty(value = "SHORTCODE")
+        @Field(value = "SHORTCODE")
         private String shortCode;
 
         @XmlElement(name = "UPC")
@@ -349,6 +354,15 @@ public class Product {
             this.upc = upc;
         }
 
+        @XmlElement(name = "EAN8")
+        public String getEan8() {
+            return ean8;
+        }
+
+        public void setEan8(final String ean8) {
+            this.ean8 = ean8;
+        }
+
         @XmlElement(name = "EAN13")
         public String getEan13() {
             return ean13;
@@ -358,7 +372,7 @@ public class Product {
             this.ean13 = ean13;
         }
 
-        @XmlElement(name = "ShortCode")
+        @XmlElement(name = "SHORTCODE")
         public String getShortCode() {
             return shortCode;
         }
@@ -371,6 +385,8 @@ public class Product {
         public String toString() {
             return "{UPC='" + upc + '\''
                     + ", EAN13='" + ean13 + '\''
+                    + ", EAN8='" + ean8 + '\''
+                    + ", SHORTCODE='" + shortCode + '\''
                     + '}';
         }
 
