@@ -22,6 +22,8 @@ public interface ProductService {
 
 	Page<ProductListing> getProductListingByAttributeWithOptionalFilter(final Pageable pageable, final String attribute, final List<String> values, final String filter, final String filterValue, final String filter2, final String filterValue2);
 
+	List<ProductListing> getProductListingByAttributeWithOptionalFilter(final String attribute, final List<String> values, final String filter, final String filterValue, final String filter2, final String filterValue2);
+
 	GroupList getGroupsByGroupingWithAttributeWithOptionalFilter(final String group, final String searchAttribute, final List<String> searchValues, final String filter, final String filterValue);
 
 	Product addProduct(final Product product);

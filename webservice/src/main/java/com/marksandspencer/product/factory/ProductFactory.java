@@ -18,9 +18,11 @@ import java.util.UUID;
 
 public class ProductFactory {
 
-	static final String DEFAULT_PRODUCT_ID = "1234";
+	private static final String DEFAULT_PRODUCT_ID = "1234";
 
-	static final String DEFAULT_PRODUCT_ID_2 = "5678";
+	private static final String DEFAULT_PRODUCT_ID_2 = "5678";
+
+	private static final String COLOUR_CODE = "Y0";
 
     private static final String TIMESTAMP_FORMAT = "yyyy-mm-dd hh:mm:ss";
 
@@ -48,7 +50,7 @@ public class ProductFactory {
 		barcodes_one.setUpc("06478637");
 		list_one.setBarcodes(barcodes_one);
 		list_one.setStrokeNumber("1137");
-		list_one.setColourCode("Y0");
+		list_one.setColourCode(COLOUR_CODE);
 
 		final ProductListing list_two = new ProductListing();
 		list_two.setProductId("78945");
@@ -74,21 +76,64 @@ public class ProductFactory {
 		return pageProductListings;
 	}
 
+	public static List<ProductListing> getProductListNoPage() {
+
+		final List<ProductListing> productListings  = new ArrayList<>();
+
+		final ProductListing list_one = new ProductListing();
+		list_one.setProductId("1234");
+		final ProductDescription description_one = new ProductDescription();
+		description_one.setTextDesc("Lovely black dress");
+		description_one.setTextDescType(ProductDescription.TextDescType.LONG);
+		final List<ProductDescription> descriptionList_one = new ArrayList<>();
+		descriptionList_one.add(description_one);
+		list_one.setProductDescriptions(descriptionList_one);
+		list_one.setProductType("Dress");
+		final Product.Barcodes barcodes_one = new Product.Barcodes();
+		barcodes_one.setUpc("06478637");
+		list_one.setBarcodes(barcodes_one);
+		list_one.setStrokeNumber("1137");
+		list_one.setColourCode(COLOUR_CODE);
+
+		final ProductListing list_two = new ProductListing();
+		list_two.setProductId("78945");
+		final ProductDescription description_two = new ProductDescription();
+		description_two.setTextDesc("Suave blue trousers");
+		description_two.setTextDescType(ProductDescription.TextDescType.LONG);
+		final List<ProductDescription> descriptionList_two = new ArrayList<>();
+		descriptionList_two.add(description_two);
+		list_two.setProductDescriptions(descriptionList_two);
+		list_two.setProductType("Trousers");
+		final Product.Barcodes barcodes_two = new Product.Barcodes();
+		barcodes_two.setUpc("06478638");
+		list_two.setBarcodes(barcodes_two);
+		list_two.setStrokeNumber("1138");
+		list_two.setColourCode("Y1");
+
+		productListings.add(list_one);
+		productListings.add(list_two);
+
+		final List<ProductListing> pageProductListings;
+		pageProductListings = new ArrayList<>(productListings);
+
+		return pageProductListings;
+	}
+
 	public static List<Product> getProductsList() {
-		final List<Product> list = new ArrayList<Product>();
+		final List<Product> list = new ArrayList<>();
 		list.add(ProductFactory.getProduct(DEFAULT_PRODUCT_ID));
 		list.add(ProductFactory.getProduct("5678"));
 		return list;
 	}
 
 	public static PageImpl<Product> getPageProductsList() {
-		final List list = new ArrayList();
+		final List<Product> list = new ArrayList<>();
 		list.add(ProductFactory.getProduct(DEFAULT_PRODUCT_ID));
 		list.add(ProductFactory.getProduct("5678"));
 		return new PageImpl<>(list);
 	}
 
-	public static List<String> getProductIdList(final String prefix) {
+	private static List<String> getProductIdList(final String prefix) {
 		final List<String> productIds = new ArrayList<>();
 		productIds.add(prefix + "0");
 		productIds.add(prefix + "1");
@@ -114,7 +159,7 @@ public class ProductFactory {
 		return groupList;
 	}
 
-	public static Group nestGroups(final List<Group> groups, final String group) {
+	private static Group nestGroups(final List<Group> groups, final String group) {
 		final Group topLevelGroup = new Group();
 		topLevelGroup.setGrouping("strokeNumber");
 		topLevelGroup.setNestedGrouping("colourCode");
@@ -126,7 +171,7 @@ public class ProductFactory {
 	public static List<Group> getNestedGroups() {
 		final List<Group> groupList = getGroups();
 		final List<Group> nestedGroupList = new ArrayList<>();
-		nestedGroupList.add(nestGroups(groupList, "Y0"));
+		nestedGroupList.add(nestGroups(groupList, COLOUR_CODE));
 		nestedGroupList.add(nestGroups(groupList, "Y1"));
 		return nestedGroupList;
 	}
@@ -156,7 +201,7 @@ public class ProductFactory {
 	 * @return mocked product object
 	 */
 
-	public static Product getProduct(final String productId) {
+	private static Product getProduct(final String productId) {
 		final Product product = new Product();
 		product.setProductId(productId);
 		final ProductDescription description_1 = new ProductDescription();
@@ -180,7 +225,7 @@ public class ProductFactory {
 		product.setProductType("General");
 		product.setStrokeNumber("100");
 		product.setHierarchyLevel8("G10-1000T");
-		product.setColourCode("Y0");
+		product.setColourCode(COLOUR_CODE);
         product.setCreatedOn(getFormattedDate());
         product.setLastChange(getFormattedDate());
         product.setCreatedTimestamp(getFormattedTimestamp());
@@ -211,7 +256,7 @@ public class ProductFactory {
 		product.setProductType(productForm.getProductType());
 		product.setStrokeNumber("100");
 		product.setHierarchyLevel8("G10-1000T");
-		product.setColourCode("Y0");
+		product.setColourCode(COLOUR_CODE);
 		product.setProductType(productForm.getProductType());
 		product.setCreatedOn(getFormattedDate());
 		product.setLastChange(getFormattedDate());
@@ -219,13 +264,13 @@ public class ProductFactory {
 		return product;
 	}
 
-    public static String getFormattedTimestamp() {
+	private static String getFormattedTimestamp() {
         final Date date = Date.from(Instant.now());
         final SimpleDateFormat timestampFormatter = new SimpleDateFormat(TIMESTAMP_FORMAT);
         return timestampFormatter.format(date);
     }
 
-    public static String getFormattedDate() {
+	private static String getFormattedDate() {
         final Date date = Date.from(Instant.now());
         final SimpleDateFormat formatter = new SimpleDateFormat(DATE_FORMAT);
         return formatter.format(date);

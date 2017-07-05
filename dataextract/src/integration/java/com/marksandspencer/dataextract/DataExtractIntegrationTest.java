@@ -40,6 +40,7 @@ import static org.junit.Assert.assertThat;
 import static org.junit.Assert.assertTrue;
 import static org.junit.Assert.fail;
 import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
+import static java.util.Arrays.asList;
 
 @RunWith(SpringRunner.class)
 @SpringBootTest(webEnvironment = RANDOM_PORT)
@@ -187,7 +188,7 @@ public class DataExtractIntegrationTest {
                         .extract().as(Product[].class);
 
         assertThat(products.length, greaterThanOrEqualTo(1));
-        assertTrue(products[1].toString().equals(testProduct.toString()));
+        assertTrue(asList(products).contains(testProduct));
     }
 
     private ValidatableResponse sendExtractRequestAndAssertCompletedResponse() {

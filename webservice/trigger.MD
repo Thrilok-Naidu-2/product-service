@@ -5,3 +5,5 @@
 * set ssl to false , as letsencrypt not working
 * Service is down, triggering redeploy
 * added property values
+* cpu/mem values
+* retrigger to redeploy from master

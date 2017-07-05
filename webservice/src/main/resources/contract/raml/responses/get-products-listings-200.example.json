@@ -1,43 +1,45 @@
 {
-  "products": [
-    {
-      "productId": "000000000010008565",
-      "productDescriptions" : [
-        {
-          "textDescType" : "LONG",
-          "textDesc" : "6078Q  O/LET FLOCK A0, 16"
+  "products": {
+  "listing":[
+      {
+        "productId": "000000000010008565",
+        "productDescriptions" : [
+          {
+            "textDescType" : "LONG",
+            "textDesc" : "6078Q  O/LET FLOCK A0, 16"
+          },
+          {
+            "textDescType" : "TILL",
+            "textDesc" : "O/LET FLOCK"
+          }
+        ],
+        "productType": "Z004",
+        "barcodes": {
+          "UPC" : "12351234",
+          "EAN13" : "1234512345123"
         },
-        {
-          "textDescType" : "TILL",
-          "textDesc" : "O/LET FLOCK"
-        }
-      ],
-      "productType": "Z004",
-      "barcodes": {
-        "UPC" : "12351234",
-        "EAN13" : "1234512345123"
+        "strokeNumber": "1137",
+        "colourCode": "Y0"
       },
-      "strokeNumber": "1137",
-      "colourCode": "Y0"
-    },
-    {
-      "productId": "000000000010109125",
-      "productDescriptions" : [
-        {
-          "textDescType" : "LONG",
-          "textDesc" : "6078Q  O/LET FLOCK A0, 16"
+      {
+        "productId": "000000000010109125",
+        "productDescriptions" : [
+          {
+            "textDescType" : "LONG",
+            "textDesc" : "6078Q  O/LET FLOCK A0, 16"
+          },
+          {
+            "textDescType" : "TILL",
+            "textDesc" : "O/LET FLOCK"
+          }
+        ],
+        "productType": "Z002",
+        "barcodes": {
+          "UPC" : "12351234"
         },
-        {
-          "textDescType" : "TILL",
-          "textDesc" : "O/LET FLOCK"
-        }
-      ],
-      "productType": "Z002",
-      "barcodes": {
-        "UPC" : "12351234"
-      },
-      "strokeNumber": "1138",
-      "colourCode": "Y1"
-    }
-  ]
+        "strokeNumber": "1138",
+        "colourCode": "Y1"
+      }
+    ]
+  }
 }
