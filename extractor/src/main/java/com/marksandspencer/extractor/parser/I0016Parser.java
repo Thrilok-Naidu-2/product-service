@@ -150,7 +150,7 @@ public class I0016Parser {
 									barcodes.put(Product.BarcodeType.UPC, ean.getIntlArticleNo());
 									break;
 								case "Z3":
-									barcodes.put(Product.BarcodeType.ShortCode, ean.getIntlArticleNo());
+									barcodes.put(Product.BarcodeType.SHORTCODE, ean.getIntlArticleNo());
 									break;
 								case "Z4":
 								case "Z5":
@@ -168,7 +168,7 @@ public class I0016Parser {
 									logger.info("Unrecognised BarcodeType Ignoring: TypeCode:" + ean.getIntlArticleNoCat() + "product: " + article.getArticleNo());
 							}
 						} else {
-							throw new Error("EAN Object missing parameters  CAT:" + ean.getIntlArticleNoCat() + "  NO: " + ean.getIntlArticleNo() + "product: " + article.getArticleNo());
+							logger.error("EAN Object missing parameters  CAT:" + ean.getIntlArticleNoCat() + "  NO: " + ean.getIntlArticleNo() + " product: " + article.getArticleNo());
 						}
 					}
 				}

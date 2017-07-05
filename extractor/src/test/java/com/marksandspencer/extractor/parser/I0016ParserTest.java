@@ -256,7 +256,7 @@ public class I0016ParserTest {
 		final List<I0016Message.Uom> list = createUomList();
 		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setUomList(list);
 		final List<Product> resultProductList = i0016Parser.parse(sapMessage);
-		assertTrue("Barcode type is not matching the inputted barcode", "12345".equals(resultProductList.get(0).getBarcodes().get(Product.BarcodeType.ShortCode)));
+		assertTrue("Barcode type is not matching the inputted barcode", "12345".equals(resultProductList.get(0).getBarcodes().get(Product.BarcodeType.SHORTCODE)));
 	}
 
 	@Rule

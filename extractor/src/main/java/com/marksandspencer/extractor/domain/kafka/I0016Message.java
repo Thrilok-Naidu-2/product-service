@@ -320,7 +320,7 @@ public class I0016Message {
             this.intlArticleNo = intlArticleNo;
         }
 
-        @XStreamAlias("intlArticleNoCat")
+        @XStreamAlias("IntlArticleNoCat")
         private String intlArticleNoCat;
 
         public String getIntlArticleNoCat() {

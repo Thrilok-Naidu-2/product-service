@@ -374,7 +374,7 @@ public class Product {
                 + ", hierarchyLevel8='" + hierarchyLevel8 + '\''
                 + ", colourCode='" + colourCode + '\''
                 + ", outletProduct='" + outletProduct + '\''
-                + ", productCustomTax='" + productCustomTax.toString() + '\''
+                + ", productCustomTax='" + (productCustomTax != null ? productCustomTax.toString() : "") + '\''
                 + ", productDescriptions='" + productDescriptions.toString() + '\''
                 + ", alcoholPercentage='" + alcoholPercentage + '\''
                 + ", productRestrictions='" + productRestrictions + '\''
@@ -489,7 +489,7 @@ public class Product {
         UPC("UPC"),
         EAN13("EAN13"),
         EAN8("EAN8"),
-        ShortCode("ShortCode");
+        SHORTCODE("SHORTCODE");
 
 
         private String value;
