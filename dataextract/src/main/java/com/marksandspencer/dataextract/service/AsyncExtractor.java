@@ -6,6 +6,8 @@ import com.marksandspencer.dataextract.domain.Product;
 import com.marksandspencer.dataextract.exception.NoExtractCreatedException;
 import com.marksandspencer.dataextract.helper.ExtractUtility;
 import com.marksandspencer.dataextract.repository.ProductRepository;
+import org.apache.commons.logging.Log;
+import org.apache.commons.logging.LogFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.scheduling.annotation.Async;
 import org.springframework.scheduling.annotation.AsyncResult;
@@ -19,6 +21,8 @@ import static com.marksandspencer.dataextract.domain.ExtractStatus.FAILED;
 
 @Service
 public class AsyncExtractor {
+
+    private final Log logger = LogFactory.getLog(getClass());
 
     private final ProductRepository productRepository;
 
@@ -42,12 +46,25 @@ public class AsyncExtractor {
 
     @Async
     public Future<String> startDataExtractAsync() {
+        //Please note that the STARTED status need to be set by the client before calling this method.
+        //The reason is to be able to return the right status and timing information in the response to the client
+        //that would not be easily achievable if the status is set in this method.
         try {
+            logger.debug("Getting all documents for extract");
             final List<Product> products = productRepository.findAll();
+
+            logger.debug("Creating JSON file for extract");
             final String jsonExtract = extractUtility.createJsonFile(products);
+
+            logger.debug("Uploading JSON file to blob store");
             cloudBlobService.uploadDataExtract(jsonExtract);
+
+            logger.debug("Setting extract status to " + COMPLETED);
             statusHelper.setExtractionStatus(COMPLETED);
         } catch (Throwable throwable) {
+            logger.error("Extraction failed", throwable);
+
+            logger.debug("Setting extract status to " + FAILED);
             setExtractionStatusIgnoreError(FAILED);
             throw new NoExtractCreatedException(throwable.getMessage());
         }
@@ -61,9 +78,10 @@ public class AsyncExtractor {
      */
     private void setExtractionStatusIgnoreError(final ExtractStatus status) {
         try {
+            logger.debug("Setting extract status to " + status);
             statusHelper.setExtractionStatus(status);
         } catch (Throwable throwable) {
-            //TODO: logging could be useful (once we agree on a logging policy), but exception should not bubble up from this method
+            logger.warn("Failed to set extract status to `" + status);
         }
     }
 

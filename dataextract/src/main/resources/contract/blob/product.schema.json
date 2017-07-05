@@ -7,17 +7,19 @@
     },
     "productDescriptions": {
       "type": "array",
-      "items": {
-        "type": "object",
-        "properties": {
-          "textDescType": {
-            "type": "string"
-          },
-          "textDesc": {
-            "type": "string"
-          }
+      "properties": {
+        "textDescType": {
+          "type": "string",
+          "enum": ["LONG", "TILL"]
+        },
+        "textDesc": {
+          "type": "string"
         }
-      }
+      },
+      "required": [
+        "textDescType",
+        "textDesc"
+      ]
     },
     "productCategory": {
       "type": "string"
@@ -40,11 +42,13 @@
     "barcodes": {
       "type": "object",
       "properties": {
-        "UPC":{
-          "type":"string"
+        "UPC": {
+          "type": ["string", "null"],
+          "pattern": "^([0-9]{8}|null)$"
         },
-        "EAN13":{
-          "type":"string"
+        "EAN13": {
+          "type": ["string", "null"],
+          "pattern": "^([0-9]{13}|null)$"
         }
       }
     },
@@ -63,8 +67,8 @@
     "colourCode": {
       "type": "string"
     },
-    "alcoholPercentage":{
-      "type":"string"
+    "alcoholPercentage": {
+      "type": "string"
     }
   },
   "required": [
