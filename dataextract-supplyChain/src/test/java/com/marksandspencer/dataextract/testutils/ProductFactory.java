@@ -2,12 +2,6 @@ package com.marksandspencer.dataextract.testutils;
 
 import com.marksandspencer.dataextract.domain.Product;
 
-import java.text.SimpleDateFormat;
-import java.time.Instant;
-import java.util.ArrayList;
-import java.util.Date;
-import java.util.List;
-
 public class ProductFactory {
 
 	private static final String DEFAULT_PRODUCT_ID = "1234";
