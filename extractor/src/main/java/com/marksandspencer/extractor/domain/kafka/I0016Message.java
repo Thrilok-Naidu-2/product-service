@@ -18,12 +18,23 @@ public class I0016Message {
         @XStreamAlias("CreatedTimestamp")
         private String createdAt;
 
+        @XStreamAlias("MessageId")
+        private String messageId;
+
         public String getCreatedAt() {
             return createdAt;
         }
 
         public void setCreatedAt(final String createdAt) {
             this.createdAt = createdAt;
+        }
+
+        public String getMessageId() {
+            return messageId;
+        }
+
+        public void setMessageId(String messageId) {
+            this.messageId = messageId;
         }
     }
 
