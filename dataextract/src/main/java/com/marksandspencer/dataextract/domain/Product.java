@@ -39,9 +39,10 @@ import java.util.Map;
                 "strokeNumber",
                 "hierarchyLevel8",
                 "colourCode",
-                "outletProduct",
                 "productCustomTax",
-                "productDescriptions"
+                "productDescriptions",
+                "alcoholPercentage",
+                "productRestrictions"
         })
 @Document(collection = "Product")
 public class Product {
@@ -95,12 +96,6 @@ public class Product {
 
     @JsonProperty
     private String colourCode;
-
-    /**
-     * Will set the default as 'N', aka products are not outlet unless they have any value in this SAP field.
-     */
-    @JsonProperty
-    private String outletProduct;
 
     @JsonProperty
     private ProductCustomTax productCustomTax;
@@ -218,14 +213,6 @@ public class Product {
         this.colourCode = colourCode;
     }
 
-    public String getOutletProduct() {
-        return outletProduct;
-    }
-
-    public void setOutletProduct(final String outletProduct) {
-        this.outletProduct = outletProduct;
-    }
-
     public ProductCustomTax getProductCustomTax() {
         return productCustomTax;
     }
@@ -284,7 +271,6 @@ public class Product {
                 .append(strokeNumber, product.strokeNumber)
                 .append(hierarchyLevel8, product.hierarchyLevel8)
                 .append(colourCode, product.colourCode)
-                .append(outletProduct, product.outletProduct)
                 .append(productCustomTax, product.productCustomTax)
                 .append(productDescriptions, product.productDescriptions)
                 .append(alcoholPercentage, product.alcoholPercentage)
@@ -308,7 +294,6 @@ public class Product {
                 .append(strokeNumber)
                 .append(hierarchyLevel8)
                 .append(colourCode)
-                .append(outletProduct)
                 .append(productCustomTax)
                 .append(productDescriptions)
                 .append(alcoholPercentage)
@@ -332,7 +317,6 @@ public class Product {
                 + ", strokeNumber='" + strokeNumber + '\''
                 + ", hierarchyLevel8='" + hierarchyLevel8 + '\''
                 + ", colourCode='" + colourCode + '\''
-                + ", outletProduct='" + outletProduct + '\''
                 + ", productCustomTax=" + productCustomTax
                 + ", productDescriptions=" + productDescriptions
                 + ", alcoholPercentage='" + alcoholPercentage + '\''

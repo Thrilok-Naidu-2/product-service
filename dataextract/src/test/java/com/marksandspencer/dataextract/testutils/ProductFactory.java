@@ -22,8 +22,6 @@ public class ProductFactory {
 
 	private static final List<Product.Description> PRODUCT_DESCRIPTION_LIST = new ArrayList<Product.Description>();
 
-	private static final String OUTLET_PRODUCT = "Y";
-
 	private static final ProductCustomTax PRODUCT_CUSTOM_TAX = new ProductCustomTax();
 
 	static {
@@ -96,7 +94,6 @@ public class ProductFactory {
         product.setLastChange(LocalDate.now());
         product.setCreatedTimestamp(LocalDateTime.now());
         product.setAlcoholPercentage(ALCOHOL_PERCENTAGE);
-		product.setOutletProduct(OUTLET_PRODUCT);
 		product.setProductCustomTax(PRODUCT_CUSTOM_TAX);
 		product.setProductRestrictions(productRestrictions);
 		return product;
