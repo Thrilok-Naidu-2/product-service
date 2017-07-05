@@ -1,13 +1,16 @@
 package com.marksandspencer.dataextract.testutils;
 
 import com.marksandspencer.dataextract.domain.Product;
-import com.marksandspencer.dataextract.domain.ProductDescription;
+import com.marksandspencer.dataextract.domain.Product.BarcodeType;
+import com.marksandspencer.dataextract.domain.ProductCustomTax;
+import com.marksandspencer.dataextract.domain.ProductRestrictions;
 
-import java.text.SimpleDateFormat;
-import java.time.Instant;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.ArrayList;
-import java.util.Date;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 public class ProductFactory {
 
@@ -17,13 +20,18 @@ public class ProductFactory {
 
     private static final String DATE_FORMAT = "yyyy-mm-dd";
 
-	private static final ProductDescription PRODUCT_DESCRIPTION = new ProductDescription();
+	private static final List<Product.Description> PRODUCT_DESCRIPTION_LIST = new ArrayList<Product.Description>();
 
-	private static final List<ProductDescription> PRODUCT_DESCRIPTION_LIST = new ArrayList<ProductDescription>() {{
-            PRODUCT_DESCRIPTION.setTextDescType(ProductDescription.TextDescType.LONG);
-            PRODUCT_DESCRIPTION.setTextDesc("\"1136 PANA PTX60 H/THEA Y0, 1SIZE\"");
-            add(PRODUCT_DESCRIPTION);
-	    }};
+	private static final String OUTLET_PRODUCT = "Y";
+
+	private static final ProductCustomTax PRODUCT_CUSTOM_TAX = new ProductCustomTax();
+
+	static {
+		Product.Description decription = new Product.Description();
+		decription.setTextDescType(Product.TextDescType.LONG);
+		decription.setTextDesc("\"1136 PANA PTX60 H/THEA Y0, 1SIZE\"");
+		PRODUCT_DESCRIPTION_LIST.add(decription);
+	}
 
 	private static final String PRODUCT_CATEGORY = "Casual Wear";
 
@@ -31,7 +39,11 @@ public class ProductFactory {
 
 	private static final String MERCHANDISE_CAT = "Womenswear";
 
-	private static final Product.Barcodes BARCODE =  new Product.Barcodes();
+	private static final Map<BarcodeType, String> BARCODE =  new HashMap<>();
+
+	static {
+		BARCODE.put(BarcodeType.UPC, "00006478636");
+	}
 
 	private static final String STATUS = "Active";
 
@@ -48,6 +60,13 @@ public class ProductFactory {
 	private static final String ean13 = "0123456701234";
 
 	private static final String upc = "01234567";
+
+	private static final ProductRestrictions productRestrictions = new ProductRestrictions();
+
+	static {
+		productRestrictions.setAlcoholIndicator(false);
+
+	}
 
 	public static List<Product> getProductsList() {
 		final List<Product> list = new ArrayList<>();
@@ -67,30 +86,19 @@ public class ProductFactory {
 		product.setProductCategory(PRODUCT_CATEGORY);
 		product.setParentProductId(PARENT_PRODUCT_ID);
 		product.setMerchandiseCat(MERCHANDISE_CAT);
-		BARCODE.setEan13(ean13);
-		BARCODE.setUpc(upc);
 		product.setBarcodes(BARCODE);
 		product.setStatus(STATUS);
 		product.setProductType(PRODUCT_TYPE);
 		product.setStrokeNumber(STROKE_NUMBER);
 		product.setHierarchyLevel8(HIERARCHY_LEVEL_8);
 		product.setColourCode(COLOUR_CODE);
-        product.setCreatedOn(getFormattedDate());
-        product.setLastChange(getFormattedDate());
-        product.setCreatedTimestamp(getFormattedTimestamp());
+        product.setCreatedOn(LocalDate.now());
+        product.setLastChange(LocalDate.now());
+        product.setCreatedTimestamp(LocalDateTime.now());
         product.setAlcoholPercentage(ALCOHOL_PERCENTAGE);
+		product.setOutletProduct(OUTLET_PRODUCT);
+		product.setProductCustomTax(PRODUCT_CUSTOM_TAX);
+		product.setProductRestrictions(productRestrictions);
 		return product;
 	}
-
-    private static String getFormattedTimestamp() {
-        final Date date = Date.from(Instant.now());
-        final SimpleDateFormat timestampFormatter = new SimpleDateFormat(TIMESTAMP_FORMAT);
-        return timestampFormatter.format(date);
-    }
-
-    private static String getFormattedDate() {
-        final Date date = Date.from(Instant.now());
-        final SimpleDateFormat formatter = new SimpleDateFormat(DATE_FORMAT);
-        return formatter.format(date);
-    }
 }
