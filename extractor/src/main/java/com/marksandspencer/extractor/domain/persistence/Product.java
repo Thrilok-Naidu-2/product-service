@@ -144,6 +144,9 @@ public class Product {
     @JsonProperty
     private ProductRestrictions productRestrictions;
 
+    @XStreamAlias("size")
+    private String size;
+
     public String getProductId() {
         return productId;
     }
@@ -286,6 +289,14 @@ public class Product {
 
     public void setProductRestrictions(final ProductRestrictions productRestrictions) {
         this.productRestrictions = productRestrictions;
+    }
+
+    public String getSize() {
+        return size;
+    }
+
+    public void setSize(String size) {
+        this.size = size;
     }
 
     @Override
@@ -476,7 +487,9 @@ public class Product {
 
     public enum BarcodeType {
         UPC("UPC"),
-        EAN13("EAN13");
+        EAN13("EAN13"),
+        EAN8("EAN8"),
+        ShortCode("ShortCode");
 
 
         private String value;

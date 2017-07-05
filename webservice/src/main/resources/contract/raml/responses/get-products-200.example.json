@@ -17,7 +17,8 @@
       "merchandiseCat": "A11020210",
       "barcodes": {
         "UPC" : "12351234",
-        "EAN13" : "1234512345123"
+        "EAN13" : "1234512345123",
+        "ShortCode" : "12345"
       },
       "status": "Production",
       "productType": "Z004",

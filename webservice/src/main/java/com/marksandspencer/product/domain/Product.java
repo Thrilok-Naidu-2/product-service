@@ -315,7 +315,9 @@ public class Product {
      */
     @XmlType(propOrder = {
             "upc",
-            "ean13"
+            "ean13",
+            "ean8",
+            "shortCode"
             })
     @XmlRootElement(name = "Barcodes")
     public static class Barcodes {
@@ -334,6 +336,10 @@ public class Product {
         @Field(value = "EAN13")
         private String ean13;
 
+        @JsonProperty(value = "ShortCode")
+        @Field(value = "ShortCode")
+        private String shortCode;
+
         @XmlElement(name = "UPC")
         public String getUpc() {
             return upc;
@@ -350,6 +356,15 @@ public class Product {
 
         public void setEan13(final String ean13) {
             this.ean13 = ean13;
+        }
+
+        @XmlElement(name = "ShortCode")
+        public String getShortCode() {
+            return shortCode;
+        }
+
+        public void setShortCode(String shortCode) {
+            this.shortCode = shortCode;
         }
 
         @Override

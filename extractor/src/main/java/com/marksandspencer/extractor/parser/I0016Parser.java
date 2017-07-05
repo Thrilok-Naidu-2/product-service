@@ -6,6 +6,8 @@ import com.marksandspencer.extractor.domain.persistence.Product;
 import com.marksandspencer.extractor.domain.persistence.ProductCustomTax;
 import com.marksandspencer.extractor.domain.persistence.ProductRestrictions;
 import org.apache.commons.lang.StringUtils;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Component;
 
 import java.time.LocalDateTime;
@@ -22,7 +24,7 @@ import static com.marksandspencer.helper.product.ProductUtils.isArticleCategoryT
 
 @Component
 public class I0016Parser {
-	private String hierarchyLevel8 = "08";
+	private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
 
 	public List<Product> parse(final I0016Message i0016Message) {
@@ -80,7 +82,7 @@ public class I0016Parser {
 		product.setCreatedTimestamp(createdTime);
 		product.setProductId(article.getArticleNo());
 		product.setProductCategory(ProductConstants.productCategoryMap.get(article.getArticleCategory()));
-		product.setProductDescriptions(createProductDescriptions(i0016Message, article));
+		product.setProductDescriptions(createProductDescriptions(article));
 		product.setParentProductId(articleHeader.getParentArticleNo());
 		product.setMerchandiseCat(articleHeader.getMerchandiseCat());
 		product.setProductType(ProductConstants.productTypeMap.get(articleHeader.getArticleType()));
@@ -96,6 +98,7 @@ public class I0016Parser {
 
 		if (notEmptyCollection(article.getHierarchyLevel())) {
 			for (I0016Message.HierarchyLevel hierarchyLevel : article.getHierarchyLevel()) {
+				String hierarchyLevel8 = "08";
 				if (hierarchyLevel.getHierarchyLevel().equals(hierarchyLevel8)) {
 					product.setHierarchyLevel8(hierarchyLevel.getHierarchyNode());
 				}
@@ -104,7 +107,7 @@ public class I0016Parser {
 		return product;
 	}
 
-	private List<Product.Description> createProductDescriptions(final I0016Message i0016Message, final I0016Message.Article article) {
+	private List<Product.Description> createProductDescriptions(final I0016Message.Article article) {
 		final List<Product.Description> productDescriptions = new ArrayList<>();
 		// This is the article description aka the 'long' description
 		if (article.getArticleDescription() != null && article.getArticleDescription().getArticleDesc() != null) {
@@ -133,19 +136,39 @@ public class I0016Parser {
 	}
 
 	private Map<Product.BarcodeType, String> findBarcodes(final I0016Message.Article article) {
-		final Map<Product.BarcodeType, String> barcodes = new HashMap<Product.BarcodeType, String>();
+		final Map<Product.BarcodeType, String> barcodes = new HashMap<>();
 		if (notEmptyCollection(article.getUomList())) {
 			for (I0016Message.Uom uom : article.getUomList()) {
 				if (notEmptyCollection(uom.getEan())) {
 					for (I0016Message.Ean ean : uom.getEan()) {
-						if (ean.getIntlArticleNo() != null) {
-							if (ean.getIntlArticleNo().length() == 8) {
-								barcodes.put(Product.BarcodeType.UPC, ean.getIntlArticleNo());
-							} else if (ean.getIntlArticleNo().length() == 13) {
-								barcodes.put(Product.BarcodeType.EAN13, ean.getIntlArticleNo());
-							} else {
-								// TODO: raise error here
+						if (ean.getIntlArticleNo() != null && ean.getIntlArticleNoCat() != null) {
+							switch (ean.getIntlArticleNoCat().toUpperCase()) {
+								case "Z1":
+								case "Z2":
+								case "Z9":
+								case "ZA":
+									barcodes.put(Product.BarcodeType.UPC, ean.getIntlArticleNo());
+									break;
+								case "Z3":
+									barcodes.put(Product.BarcodeType.ShortCode, ean.getIntlArticleNo());
+									break;
+								case "Z4":
+								case "Z5":
+								case "Z6":
+								case "Z7":
+								case "Z8":
+								case "ZE":
+									barcodes.put(Product.BarcodeType.EAN13, ean.getIntlArticleNo());
+									break;
+								case "ZB":
+								case "ZC":
+									barcodes.put(Product.BarcodeType.EAN8, ean.getIntlArticleNo());
+									break;
+								default:
+									logger.info("Unrecognised BarcodeType Ignoring: TypeCode:" + ean.getIntlArticleNoCat() + "product: " + article.getArticleNo());
 							}
+						} else {
+							throw new Error("EAN Object missing parameters  CAT:" + ean.getIntlArticleNoCat() + "  NO: " + ean.getIntlArticleNo() + "product: " + article.getArticleNo());
 						}
 					}
 				}
@@ -153,14 +176,35 @@ public class I0016Parser {
 		}
 		return barcodes;
 	}
+	/* For INFO Barcode Cats
+	Z1         GM UPCs
 
+	Z2         Food UPC
 
+	Z3         Food Short Code
 
+	Z4         M&S EAN 13
 
+	Z5         M&S EAN 13
 
+	Z6         Manufacturer EAN 13
 
+	Z7         Manufacturer EAN 13
 
+	Z8         Manufacturer EAN 13
 
+	Z9         Department UPCs
+
+	ZA        GM Additional UPCs
+
+	ZB         Manufacturer EAN 8
+
+	ZC        Manufacturer EAN 8
+
+	ZD        Manufacturer UPC- A
+
+	ZE         Manufacturer EAN 13
+	 */
 }
 
 

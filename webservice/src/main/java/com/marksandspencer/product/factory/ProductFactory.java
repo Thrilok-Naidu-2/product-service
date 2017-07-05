@@ -220,6 +220,7 @@ public class ProductFactory {
 		final Product.Barcodes barcodes_2 = new Product.Barcodes();
 		barcodes_2.setUpc("06478638");
 		barcodes_2.setEan13("4445615533451");
+		barcodes_2.setShortCode("123");
 		product.setBarcodes(barcodes_2);
 		product.setStatus("Active");
 		product.setProductType("General");

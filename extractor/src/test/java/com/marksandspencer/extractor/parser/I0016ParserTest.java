@@ -2,7 +2,9 @@ package com.marksandspencer.extractor.parser;
 
 import com.marksandspencer.extractor.domain.kafka.I0016Message;
 import com.marksandspencer.extractor.domain.persistence.Product;
+import org.junit.Rule;
 import org.junit.Test;
+import org.junit.rules.ExpectedException;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -215,6 +217,14 @@ public class I0016ParserTest {
 	}
 
 	@Test
+	public void checkSizeCodePresent() {
+		final I0016Message sapMessage = createBareMinimumI0016Message();
+		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setSize(""); //TODO Generate size code object
+		final List<Product> resultProductList = i0016Parser.parse(sapMessage);
+		assertTrue("Outlet product should be N instead of Y.", N_STRING.equals(resultProductList.get(0).getSize())); //TODO Fix Check
+	}
+
+	@Test
 	public void upcBarcodeShouldGiveUpcType() {
 		final I0016Message sapMessage = createBareMinimumI0016Message();
 		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setUomList(createUomList());
@@ -223,13 +233,55 @@ public class I0016ParserTest {
 	}
 
 	@Test
-	public void eanBarcodeShouldGiveEanType() {
+	public void eanBarcodeShouldGiveEan13Type() {
 		final I0016Message sapMessage = createBareMinimumI0016Message();
 		final List<I0016Message.Uom> list = createUomList();
-		list.get(0).getEan().get(0).setIntlArticleNo("1231231231231");
 		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setUomList(list);
 		final List<Product> resultProductList = i0016Parser.parse(sapMessage);
 		assertTrue("Barcode type is not matching the inputted barcode", "1231231231231".equals(resultProductList.get(0).getBarcodes().get(Product.BarcodeType.EAN13)));
+	}
+
+	@Test
+	public void eanBarcodeShouldGiveEan8Type() {
+		final I0016Message sapMessage = createBareMinimumI0016Message();
+		final List<I0016Message.Uom> list = createUomList();
+		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setUomList(list);
+		final List<Product> resultProductList = i0016Parser.parse(sapMessage);
+		assertTrue("Barcode type is not matching the inputted barcode", "12345".equals(resultProductList.get(0).getBarcodes().get(Product.BarcodeType.EAN8)));
+	}
+
+	@Test
+	public void eanBarcodeShouldGiveShortCodeType() {
+		final I0016Message sapMessage = createBareMinimumI0016Message();
+		final List<I0016Message.Uom> list = createUomList();
+		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setUomList(list);
+		final List<Product> resultProductList = i0016Parser.parse(sapMessage);
+		assertTrue("Barcode type is not matching the inputted barcode", "12345".equals(resultProductList.get(0).getBarcodes().get(Product.BarcodeType.ShortCode)));
+	}
+
+	@Rule
+	public ExpectedException expectedEx = ExpectedException.none();
+
+	@Test
+	public void oddEanBarcodeShouldRaiseErrorOnMissingCat() throws Exception {
+		expectedEx.expect(Error.class);
+		expectedEx.expectMessage("EAN Object missing parameters");
+		final I0016Message sapMessage = createBareMinimumI0016Message();
+		final List<I0016Message.Uom> list = createUomList();
+		list.get(0).getEan().get(0).setIntlArticleNoCat(null);
+		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setUomList(list);
+		final List<Product> resultProductList = i0016Parser.parse(sapMessage);
+	}
+
+	@Test
+	public void oddEanBarcodeShouldRaiseErrorOnMissingNo() throws Exception {
+		expectedEx.expect(Error.class);
+		expectedEx.expectMessage("EAN Object missing parameters");
+		final I0016Message sapMessage = createBareMinimumI0016Message();
+		final List<I0016Message.Uom> list = createUomList();
+		list.get(0).getEan().get(0).setIntlArticleNo(null);
+		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setUomList(list);
+		final List<Product> resultProductList = i0016Parser.parse(sapMessage);
 	}
 
 	private I0016Message createBareMinimumI0016Message() {
@@ -257,8 +309,18 @@ public class I0016ParserTest {
 		final List<I0016Message.Uom> uomList = new ArrayList<>();
 		final I0016Message.Uom uom = new I0016Message.Uom();
 		final I0016Message.Ean ean = new I0016Message.Ean();
+		final I0016Message.Ean ean2 = new I0016Message.Ean();
+		final I0016Message.Ean ean3 = new I0016Message.Ean();
+		final I0016Message.Ean ean4 = new I0016Message.Ean();
 		ean.setIntlArticleNo("12345678");
-		uom.setEan(Arrays.asList(ean));
+		ean.setIntlArticleNoCat("Z1");
+		ean2.setIntlArticleNo("1231231231231");
+		ean2.setIntlArticleNoCat("Z2");
+		ean3.setIntlArticleNo("12345");
+		ean3.setIntlArticleNoCat("Z3");
+		ean4.setIntlArticleNo("12345");
+		ean4.setIntlArticleNoCat("ZB");
+		uom.setEan(Arrays.asList(ean, ean2, ean3, ean4));
 		uomList.add(uom);
 		return uomList;
 	}

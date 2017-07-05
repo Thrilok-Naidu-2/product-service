@@ -146,6 +146,9 @@ public class I0016Message {
         @XStreamAlias("AlcoholPercentage")
         private String alcoholPercentage;
 
+        @XStreamAlias("size")
+        private String size;
+
 //        @XStreamAlias("Site")
 //        private List<Site> site;
 
@@ -284,6 +287,14 @@ public class I0016Message {
                 return null;
             }
         }
+
+        public String getSize() {
+            return size;
+        }
+
+        public void setSize(String size) {
+            this.size = size;
+        }
     }
 
     public static class Ean {
@@ -296,6 +307,17 @@ public class I0016Message {
 
         public void setIntlArticleNo(final String intlArticleNo) {
             this.intlArticleNo = intlArticleNo;
+        }
+
+        @XStreamAlias("intlArticleNoCat")
+        private String intlArticleNoCat;
+
+        public String getIntlArticleNoCat() {
+            return intlArticleNoCat;
+        }
+
+        public void setIntlArticleNoCat(String intlArticleNoCat) {
+            this.intlArticleNoCat = intlArticleNoCat;
         }
     }
 

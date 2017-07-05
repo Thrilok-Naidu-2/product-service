@@ -490,6 +490,7 @@ public class ProductSearchAcceptanceTest {
 			contentRoot.body("[%d].productType", withArgs(i), is(product.getProductType()));
 			contentRoot.body("[%d].barcodes.UPC", withArgs(i), is(product.getBarcodes().getUpc()));
 			contentRoot.body("[%d].barcodes.EAN13", withArgs(i), is(product.getBarcodes().getEan13()));
+			contentRoot.body("[%d].barcodes.ShortCode", withArgs(i), is(product.getBarcodes().getShortCode()));
 			contentRoot.body("[%d].strokeNumber", withArgs(i), is(product.getStrokeNumber()));
 			contentRoot.body("[%d].colourCode", withArgs(i), is(product.getColourCode()));
 			i++;
@@ -519,6 +520,7 @@ public class ProductSearchAcceptanceTest {
 			contentRoot.body("productType", hasItem(product.getProductType()));
 			contentRoot.body("barcodes.UPC", hasItem(product.getBarcodes().getUpc()));
 			contentRoot.body("barcodes.EAN13", hasItem(product.getBarcodes().getEan13()));
+			contentRoot.body("[%d].barcodes.ShortCode", hasItem(product.getBarcodes().getShortCode()));
 			contentRoot.body("strokeNumber", hasItem(product.getStrokeNumber()));
 			contentRoot.body("colourCode", hasItem(product.getColourCode()));
 		}
