@@ -45,7 +45,9 @@
         <merchandiseCat>A22020910</merchandiseCat>
         <barcodes>
             <UPC>01278991</UPC>
+            <EAN8>null</EAN8>
             <EAN13>null</EAN13>
+            <SHORTCODE>null</SHORTCODE>
         </barcodes>
         <status>Production</status>
         <productType>Z002</productType>

@@ -39,6 +39,13 @@
                                     </xs:restriction>
                                 </xs:simpleType>
                             </xs:element>
+                            <xs:element maxOccurs="1" name="EAN8" nillable="true" minOccurs="0">
+                                <xs:simpleType>
+                                    <xs:restriction base="xs:string">
+                                        <xs:pattern value="([0-9]{8}|null)"/>
+                                    </xs:restriction>
+                                </xs:simpleType>
+                            </xs:element>
                             <xs:element maxOccurs="1" name="EAN13" nillable="true" minOccurs="0">
                                 <xs:simpleType>
                                     <xs:restriction base="xs:string">
@@ -46,10 +53,10 @@
                                     </xs:restriction>
                                 </xs:simpleType>
                             </xs:element>
-                            <xs:element maxOccurs="1" name="ShortCode" nillable="true" minOccurs="0">
+                            <xs:element maxOccurs="1" name="SHORTCODE" nillable="true" minOccurs="0">
                                 <xs:simpleType>
                                     <xs:restriction base="xs:string">
-                                        <xs:pattern value="([0-9]|null)"/>
+                                        <xs:pattern value="([0-9]+|null)"/>
                                     </xs:restriction>
                                 </xs:simpleType>
                             </xs:element>
