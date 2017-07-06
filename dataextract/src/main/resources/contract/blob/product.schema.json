@@ -7,17 +7,19 @@
     },
     "productDescriptions": {
       "type": "array",
-      "items": {
-        "type": "object",
-        "properties": {
-          "textDescType": {
-            "type": "string"
-          },
-          "textDesc": {
-            "type": "string"
-          }
+      "properties": {
+        "textDescType": {
+          "type": "string",
+          "enum": ["LONG", "TILL"]
+        },
+        "textDesc": {
+          "type": "string"
         }
-      }
+      },
+      "required": [
+        "textDescType",
+        "textDesc"
+      ]
     },
     "productCategory": {
       "type": "string"
@@ -72,8 +74,8 @@
     "colourCode": {
       "type": "string"
     },
-    "alcoholPercentage":{
-      "type":"string"
+    "alcoholPercentage": {
+      "type": "string"
     },
     "size":{
       "type":"object",
