@@ -46,6 +46,8 @@ public class KafkaIntegrationTest {
 
     private static final String FILE_NAME_PRODUCT_08_STATUS = "sample-product-08-status.xml";
 
+    private static final String FILE_NAME_PRODUCT_NO_INTL_ARTICLE_NO = "sample-product-no-intl-article-no.xml";
+
     @Value("${kafka.topic}")
     private String topic;
 
@@ -135,6 +137,25 @@ public class KafkaIntegrationTest {
     public void shouldDeleteExistingProductWithStatus08() throws InterruptedException {
         addMessageFromFile(FILE_NAME_PRODUCT);
         addMessageFromFile(FILE_NAME_PRODUCT_08_STATUS);
+
+        processMessagesIntoProducts();
+
+        assertNumberOfRepositoryDeletions(1);
+    }
+
+    @Test
+    public void shouldNotAddProductWithoutIntlArticleNo() throws InterruptedException {
+        addMessageFromFile(FILE_NAME_PRODUCT_NO_INTL_ARTICLE_NO);
+
+        processMessagesIntoProducts();
+
+        assertNumberOfRepositoryUpdates(0);
+    }
+
+    @Test
+    public void shouldDeleteExistingProductWithoutIntlArticleNo() throws InterruptedException {
+        addMessageFromFile(FILE_NAME_PRODUCT);
+        addMessageFromFile(FILE_NAME_PRODUCT_NO_INTL_ARTICLE_NO);
 
         processMessagesIntoProducts();
 

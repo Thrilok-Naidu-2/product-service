@@ -5,7 +5,9 @@ import com.marksandspencer.extractor.domain.kafka.ProductConstants;
 import com.marksandspencer.extractor.domain.persistence.Product;
 import com.marksandspencer.extractor.domain.persistence.ProductCustomTax;
 import com.marksandspencer.extractor.domain.persistence.ProductRestrictions;
+import com.marksandspencer.extractor.repository.ProductRepository;
 import org.apache.commons.lang.StringUtils;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
 import java.time.LocalDateTime;
@@ -24,19 +26,32 @@ import static com.marksandspencer.helper.product.ProductUtils.isArticleCategoryT
 public class I0016Parser {
 	private String hierarchyLevel8 = "08";
 
+	@Autowired
+	private ProductRepository repository;
+
+	public List<String> getProductIdsToDeleteFromI0016Message(final I0016Message i0016Message) {
+		final List<String> deletionIdsList = new ArrayList<>();
+		if (i0016MessageNotEmpty(i0016Message)) {
+			final I0016Message.ArticleHeader articleHeader = i0016Message.getPayload().getArticleHeader();
+			if (notEmptyCollection(articleHeader.getArticle())) {
+				for (I0016Message.Article article : articleHeader.getArticle()) {
+					if (isArticleToDelete(article)) {
+						deletionIdsList.add(article.getArticleNo());
+					}
+				}
+			}
+		}
+		return deletionIdsList;
+	}
 
 	public List<Product> parse(final I0016Message i0016Message) {
 		final List<Product> productList = new ArrayList<>();
-		if (i0016Message.getPayload() != null
-				&& i0016Message.getPayload().getArticleHeader() != null
-				&& i0016Message.getPayload().getArticleHeader().getArticle() != null
-				&& i0016Message.getPayload().getArticleHeader().getArticle().size() > 0) {
+		if (i0016MessageNotEmpty(i0016Message)) {
 
 			final I0016Message.ArticleHeader articleHeader = i0016Message.getPayload().getArticleHeader();
 			if (notEmptyCollection(articleHeader.getArticle())) {
 				for (I0016Message.Article article : articleHeader.getArticle()) {
-					if (isArticleCategoryToProcess(article.getArticleCategory())) {
-
+					if (isArticleToUpdate(article)) {
 						final Product product = createProduct(i0016Message, articleHeader, article);
 						final ProductCustomTax productCustomTax = createProductCustomTax(article);
 						final ProductRestrictions productRestrictions = createProductRestrictions(article);
@@ -152,6 +167,40 @@ public class I0016Parser {
 			}
 		}
 		return barcodes;
+	}
+
+	private boolean isArticleToUpdate(final I0016Message.Article article) {
+		return articleShouldBeSaved(article) && isArticleCategoryToProcess(article.getArticleCategory());
+	}
+
+	private boolean isArticleToDelete(final I0016Message.Article article) {
+		final Product existingProduct = repository.findByProductId(article.getArticleNo());
+		return !articleShouldBeSaved(article) && existingProduct != null;
+	}
+
+	private boolean articleShouldBeSaved(final I0016Message.Article article) {
+		return articleShouldBeSavedByCreationStatus(article) && articleShouldBeSavedByInternationalArticleNumber(article);
+	}
+
+	private boolean articleShouldBeSavedByCreationStatus(final I0016Message.Article article) {
+		return ProductConstants.STATUS_CODES_AVAILABLE.contains(article.getCreationStatus());
+	}
+
+	private boolean articleShouldBeSavedByInternationalArticleNumber(final I0016Message.Article article) {
+		final List<I0016Message.Uom> uomList = article.getUomList();
+		return uomList == null ? false : uomList.stream().anyMatch(uom -> uomShouldBeSavedByInternationalArticleNumber(uom));
+	}
+
+	private boolean uomShouldBeSavedByInternationalArticleNumber(final I0016Message.Uom uom) {
+		final List<I0016Message.Ean> eanList = uom.getEan();
+		return eanList == null ? false : eanList.stream().anyMatch(ean -> ean.getIntlArticleNo() != null);
+	}
+
+	private boolean i0016MessageNotEmpty(final I0016Message message) {
+		return message.getPayload() != null
+				&& message.getPayload().getArticleHeader() != null
+				&& message.getPayload().getArticleHeader().getArticle() != null
+				&& message.getPayload().getArticleHeader().getArticle().size() > 0;
 	}
 
 }

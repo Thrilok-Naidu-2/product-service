@@ -3,14 +3,11 @@ package com.marksandspencer.extractor.handler;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 import com.fasterxml.jackson.databind.node.POJONode;
-
-import com.marksandspencer.extractor.domain.kafka.ProductConstants;
-import com.marksandspencer.extractor.domain.persistence.Product;
 import com.marksandspencer.extractor.domain.event.EventMetaData;
 import com.marksandspencer.extractor.domain.event.ProductUpdateEvent;
+import com.marksandspencer.extractor.domain.persistence.Product;
 import com.marksandspencer.extractor.repository.ProductRepository;
 import com.marksandspencer.location.service.EventHubService;
-
 import org.javers.core.Javers;
 import org.javers.core.JaversBuilder;
 import org.javers.core.diff.Change;
@@ -22,6 +19,7 @@ import org.springframework.stereotype.Component;
 
 import java.time.LocalDateTime;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 @Component
@@ -49,17 +47,11 @@ public class ProductUpdateHandler {
 
     public void processMessageUnderConditions(final Product product) {
         final Product existingProduct = productRepository.findByProductId(product.getProductId());
-        if (productHasAvailableStatus(product)) {
-            processMessageIfMoreRecentThanExisting(product, existingProduct);
-        } else {
-            if (existingProduct != null) {
-                productRepository.delete(existingProduct);
-            }
-        }
+        processMessageIfMoreRecentThanExisting(product, existingProduct);
     }
 
-    private boolean productHasAvailableStatus(final Product product) {
-        return ProductConstants.STATUS_CODES_AVAILABLE.stream().anyMatch(statusCode -> ProductConstants.statusCodeMap.get(statusCode).equals(product.getStatus()));
+    public void deleteProductsWithIds(final List<String> ids) {
+        ids.stream().forEach(id -> productRepository.delete(id));
     }
 
     public void processMessageIfMoreRecentThanExisting(final Product product, final Product existingProduct) {
