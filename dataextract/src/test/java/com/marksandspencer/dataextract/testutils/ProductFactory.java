@@ -1,16 +1,14 @@
 package com.marksandspencer.dataextract.testutils;
 
 import com.marksandspencer.dataextract.domain.Product;
-import com.marksandspencer.dataextract.domain.Product.BarcodeType;
 import com.marksandspencer.dataextract.domain.ProductCustomTax;
 import com.marksandspencer.dataextract.domain.ProductRestrictions;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
+
 
 public class ProductFactory {
 

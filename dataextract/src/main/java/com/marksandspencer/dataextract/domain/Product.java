@@ -1,9 +1,12 @@
 package com.marksandspencer.dataextract.domain;
 
-import com.fasterxml.jackson.annotation.JsonCreator;
-import com.fasterxml.jackson.annotation.*;
-import org.apache.commons.lang3.builder.EqualsBuilder;
+
+import com.fasterxml.jackson.annotation.JsonInclude;
+import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.fasterxml.jackson.annotation.JsonValue;
+import com.fasterxml.jackson.annotation.JsonCreator;
+import org.apache.commons.lang3.builder.EqualsBuilder;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.marksandspencer.dataextract.helper.CustomLocalDateDeserializer;
@@ -13,14 +16,12 @@ import com.marksandspencer.dataextract.helper.CustomLocalDateTimeSerializer;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.mapping.Document;
+import org.springframework.data.mongodb.core.mapping.Field;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.HashMap;
-
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 import java.util.Map;
 
 //TODO: check compatibility with extractor domain in details
@@ -178,11 +179,11 @@ public class Product {
     }
 
 
-    public List<ProductDescription> getProductDescriptions() {
+    public List<Description> getProductDescriptions() {
         return productDescriptions;
     }
 
-    public void setProductDescriptions(final List<ProductDescription> productDescriptions) {
+    public void setProductDescriptions(final List<Description> productDescriptions) {
         this.productDescriptions = productDescriptions;
     }
 
@@ -234,14 +235,6 @@ public class Product {
         this.productCustomTax = productCustomTax;
     }
 
-    public List<Description> getProductDescriptions() {
-        return productDescriptions;
-    }
-
-    public void setProductDescriptions(final List<Description> productDescriptions) {
-        this.productDescriptions = productDescriptions;
-    }
-
     public String getAlcoholPercentage() {
         return alcoholPercentage;
     }
@@ -258,11 +251,6 @@ public class Product {
         this.productRestrictions = productRestrictions;
     }
 
-    @Override
-    public boolean equals(final Object o) {
-        if (this == o) {
-            return true;
-        }
     public Size getSize() {
         return size;
     }
@@ -301,6 +289,7 @@ public class Product {
                 .append(productDescriptions, product.productDescriptions)
                 .append(alcoholPercentage, product.alcoholPercentage)
                 .append(productRestrictions, product.productRestrictions)
+                .append(size, product.size)
                 .isEquals();
     }
 
@@ -429,9 +418,9 @@ public class Product {
             final Barcodes barcode = (Barcodes) o;
 
             return new EqualsBuilder()
-                    .append(textDescType, description.textDescType)
-                    .append(textDesc, description.textDesc)
+                    .append(upc, barcode.upc)
                     .append(ean8, barcode.ean8)
+                    .append(ean13, barcode.ean13)
                     .append(shortCode, barcode.shortCode)
                     .isEquals();
         }
