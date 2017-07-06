@@ -254,23 +254,23 @@ public class I0016ParserTest {
 	}
 
 	@Test
-	public void sizeShouldGivePrimarySizeIndexAndDesc() {
+	public void sizeShouldGiveprimarySizeIndexAndDesc() {
 		final I0016Message sapMessage = createBareMinimumI0016Message();
 		final I0016Message.Size size = createSizeObject();
 		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setSize(size);
 		final List<Product> resultProductList = i0016Parser.parse(sapMessage);
-		assertTrue("Primary Size Description Missing", "PrimaryDesc".equals(resultProductList.get(0).getSize().get(Product.SizeType.PrimarySizeDesc)));
-		assertTrue("Primary Size Index Missing", "0".equals(resultProductList.get(0).getSize().get(Product.SizeType.PrimarySizeIndex)));
+		assertTrue("Primary Size Description Missing", "PrimaryDesc".equals(resultProductList.get(0).getSize().get(Product.SizeType.primarySizeDesc)));
+		assertTrue("Primary Size Index Missing", "0".equals(resultProductList.get(0).getSize().get(Product.SizeType.primarySizeIndex)));
 	}
 
 	@Test
-	public void sizeShouldGiveSecondarySizeIndexAndDesc() {
+	public void sizeShouldGivesecondarySizeIndexAndDesc() {
 		final I0016Message sapMessage = createBareMinimumI0016Message();
 		final I0016Message.Size size = createSizeObject();
 		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setSize(size);
 		final List<Product> resultProductList = i0016Parser.parse(sapMessage);
-		assertTrue("Secondary Size Description Missing", "SecondaryDesc".equals(resultProductList.get(0).getSize().get(Product.SizeType.SecondarySizeDesc)));
-		assertTrue("Secondary Size Index Missing", "1".equals(resultProductList.get(0).getSize().get(Product.SizeType.SecondarySizeIndex)));
+		assertTrue("Secondary Size Description Missing", "SecondaryDesc".equals(resultProductList.get(0).getSize().get(Product.SizeType.secondarySizeDesc)));
+		assertTrue("Secondary Size Index Missing", "1".equals(resultProductList.get(0).getSize().get(Product.SizeType.secondarySizeIndex)));
 	}
 
 	private I0016Message createBareMinimumI0016Message() {
@@ -316,10 +316,10 @@ public class I0016ParserTest {
 
 	private I0016Message.Size createSizeObject() {
 		final I0016Message.Size size = new I0016Message.Size();
-		size.setPrimarySizeDesc("PrimaryDesc");
-		size.setPrimarySizeIndex("0");
-		size.setSecondarySizeDesc("SecondaryDesc");
-		size.setSecondarySizeIndex("1");
+		size.setprimarySizeDesc("PrimaryDesc");
+		size.setprimarySizeIndex("0");
+		size.setsecondarySizeDesc("SecondaryDesc");
+		size.setsecondarySizeIndex("1");
 		return size;
 	}
 }

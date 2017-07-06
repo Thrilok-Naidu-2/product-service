@@ -212,17 +212,17 @@ public class I0016Parser {
 		final Map<Product.SizeType, String> sizes = new HashMap<>();
 		I0016Message.Size size = article.getSize();
 		if (size != null) {
-			if (size.getPrimarySizeDesc() != null && size.getPrimarySizeIndex() != null) {
-				sizes.put(Product.SizeType.PrimarySizeDesc, size.getPrimarySizeDesc());
-				sizes.put(Product.SizeType.PrimarySizeIndex, size.getPrimarySizeIndex());
+			if (size.getprimarySizeDesc() != null && size.getprimarySizeIndex() != null) {
+				sizes.put(Product.SizeType.primarySizeDesc, size.getprimarySizeDesc());
+				sizes.put(Product.SizeType.primarySizeIndex, size.getprimarySizeIndex());
 			} else {
-				logger.info("Missing Primary Size PrimarySizeDesc: " + size.getPrimarySizeDesc() + " PrimarySizeIndex: " + size.getPrimarySizeIndex() + "product: " + article.getArticleNo());
+				logger.info("Missing Primary Size primarySizeDesc: " + size.getprimarySizeDesc() + " primarySizeIndex: " + size.getprimarySizeIndex() + "product: " + article.getArticleNo());
 			}
-			if (size.getSecondarySizeDesc() != null && size.getSecondarySizeIndex() != null) {
-				sizes.put(Product.SizeType.SecondarySizeDesc, size.getSecondarySizeDesc());
-				sizes.put(Product.SizeType.SecondarySizeIndex, size.getSecondarySizeIndex());
+			if (size.getsecondarySizeDesc() != null && size.getsecondarySizeIndex() != null) {
+				sizes.put(Product.SizeType.secondarySizeDesc, size.getsecondarySizeDesc());
+				sizes.put(Product.SizeType.secondarySizeIndex, size.getsecondarySizeIndex());
 			} else {
-				logger.info("Missing Secondary Size SecondarySizeDesc: " + size.getSecondarySizeDesc() + " SecondarySizeIndex: " + size.getSecondarySizeIndex() + "product: " + article.getArticleNo());
+				logger.info("Missing Secondary Size secondarySizeDesc: " + size.getsecondarySizeDesc() + " secondarySizeIndex: " + size.getsecondarySizeIndex() + "product: " + article.getArticleNo());
 			}
 		} else {
 			logger.info("Size Object is null product: " + article.getArticleNo());

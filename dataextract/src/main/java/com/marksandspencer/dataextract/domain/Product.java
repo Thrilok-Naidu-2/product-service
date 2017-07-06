@@ -9,6 +9,7 @@ import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.mapping.Document;
 import org.springframework.data.mongodb.core.mapping.Field;
 
+
 import java.util.List;
 
 /**
@@ -30,7 +31,8 @@ import java.util.List;
         "strokeNumber",
         "hierarchyLevel8",
         "colourCode",
-        "alcoholPercentage"
+        "alcoholPercentage",
+        "size"
         })
 /*
  The @Field annotations are the field names in the Mongo database we want to interact with.
@@ -88,6 +90,10 @@ public class Product {
 
     @JsonProperty
     private String alcoholPercentage;
+
+    @JsonProperty
+    private Size size;
+
 
     public String getProductId() {
         return productId;
@@ -210,7 +216,15 @@ public class Product {
         this.alcoholPercentage = alcoholPercentage;
     }
 
-	@Override
+    public Size getSize() {
+        return size;
+    }
+
+    public void setSize(Size size) {
+        this.size = size;
+    }
+
+    @Override
 	public boolean equals(final Object o) {
 		if (this == o) {
 			return true;
@@ -365,6 +379,88 @@ public class Product {
                     .append(ean13, barcode.ean13)
                     .append(ean8, barcode.ean8)
                     .append(shortCode, barcode.shortCode)
+                    .isEquals();
+        }
+
+    }
+
+    public static class Size {
+
+
+        @JsonProperty(value = "primarySizeDesc")
+        @Field(value = "primarySizeDesc")
+        private String primarySizeDesc;
+
+        @JsonProperty(value = "primarySizeIndex")
+        @Field(value = "primarySizeIndex")
+        private String primarySizeIndex;
+
+        @JsonProperty(value = "secondarySizeDesc")
+        @Field(value = "secondarySizeDesc")
+        private String secondarySizeDesc;
+
+        @JsonProperty(value = "secondarySizeIndex")
+        @Field(value = "secondarySizeIndex")
+        private String secondarySizeIndex;
+
+        public String getprimarySizeDesc() {
+            return primarySizeDesc;
+        }
+
+        public void setprimarySizeDesc(String primarySizeDesc) {
+            this.primarySizeDesc = primarySizeDesc;
+        }
+
+        public String getprimarySizeIndex() {
+            return primarySizeIndex;
+        }
+
+        public void setprimarySizeIndex(String primarySizeIndex) {
+            this.primarySizeIndex = primarySizeIndex;
+        }
+
+        public String getsecondarySizeDesc() {
+            return secondarySizeDesc;
+        }
+
+        public void setsecondarySizeDesc(String secondarySizeDesc) {
+            this.secondarySizeDesc = secondarySizeDesc;
+        }
+
+        public String getsecondarySizeIndex() {
+            return secondarySizeIndex;
+        }
+
+        public void setsecondarySizeIndex(String secondarySizeIndex) {
+            this.secondarySizeIndex = secondarySizeIndex;
+        }
+
+        @Override
+        public String toString() {
+            return "{primarySizeDesc='" + primarySizeDesc + '\''
+                    + ", primarySizeIndex='" + primarySizeIndex + '\''
+                    + ", secondarySizeDesc='" + secondarySizeDesc + '\''
+                    + ", secondarySizeIndex='" + secondarySizeIndex + '\''
+                    + '}';
+        }
+
+        @Override
+        public boolean equals(final Object o) {
+            if (this == o) {
+                return true;
+            }
+
+            if (o == null || getClass() != o.getClass()) {
+                return false;
+            }
+
+            final Size size = (Size) o;
+
+            return new EqualsBuilder()
+                    .append(primarySizeDesc, size.primarySizeDesc)
+                    .append(primarySizeIndex, size.primarySizeIndex)
+                    .append(secondarySizeDesc, size.secondarySizeDesc)
+                    .append(secondarySizeIndex, size.secondarySizeIndex)
                     .isEquals();
         }
 

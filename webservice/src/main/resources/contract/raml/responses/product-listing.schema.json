@@ -27,13 +27,20 @@
     "barcodes": {
       "type": "object",
       "properties": {
-        "UPC" : {
+        "UPC": {
           "type": ["string", "null"],
           "pattern": "^([0-9]{8}|null)$"
         },
-        "EAN13" : {
+        "EAN8": {
+          "type": ["string", "null"],
+          "pattern": "^([0-9]{8}|null)$"
+        },
+        "EAN13": {
           "type": ["string", "null"],
           "pattern": "^([0-9]{13}|null)$"
+        },
+        "SHORTCODE": {
+          "type": ["string", "null"]
         }
       }
     },
@@ -42,6 +49,27 @@
     },
     "colourCode": {
       "type": "string"
+    },
+    "size":{
+      "type":"object",
+      "properties":{
+        "primarySizeDesc" : {
+          "type": ["string", "null"],
+          "pattern": "^([\\w]{0,30}|null)$"
+        },
+        "primarySizeIndex" : {
+          "type": ["string", "null"],
+          "pattern": "^([\\w]{0,2}|null)$"
+        },
+        "secondarySizeIndex" : {
+          "type": ["string", "null"],
+          "pattern": "^([\\w]{0,2}|null)$"
+        },
+        "secondarySizeDesc" : {
+          "type": ["string", "null"],
+          "pattern": "^([\\w]{0,13}|null)$"
+        }
+      }
     }
   },
   "required": [

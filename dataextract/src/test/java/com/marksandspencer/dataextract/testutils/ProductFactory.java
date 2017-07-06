@@ -33,6 +33,8 @@ public class ProductFactory {
 
 	private static final Product.Barcodes BARCODE =  new Product.Barcodes();
 
+	private static final Product.Size SIZE =  new Product.Size();
+
 	private static final String STATUS = "Active";
 
 	private static final String PRODUCT_TYPE = "General";
@@ -69,6 +71,8 @@ public class ProductFactory {
 		product.setMerchandiseCat(MERCHANDISE_CAT);
 		BARCODE.setEan13(ean13);
 		BARCODE.setUpc(upc);
+		BARCODE.setEan8(upc);
+		BARCODE.setShortCode(ean13);
 		product.setBarcodes(BARCODE);
 		product.setStatus(STATUS);
 		product.setProductType(PRODUCT_TYPE);
@@ -79,6 +83,10 @@ public class ProductFactory {
         product.setLastChange(getFormattedDate());
         product.setCreatedTimestamp(getFormattedTimestamp());
         product.setAlcoholPercentage(ALCOHOL_PERCENTAGE);
+		SIZE.setprimarySizeDesc("primary");
+		SIZE.setprimarySizeIndex("00");
+		SIZE.setsecondarySizeDesc("secondary");
+		SIZE.setsecondarySizeIndex("01");
 		return product;
 	}
 

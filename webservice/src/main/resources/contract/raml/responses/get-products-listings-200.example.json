@@ -16,10 +16,18 @@
         "productType": "Z004",
         "barcodes": {
           "UPC" : "12351234",
-          "EAN13" : "1234512345123"
+          "EAN8" : "12345678",
+          "EAN13" : "1234512345123",
+          "SHORTCODE" : "1234512345123"
         },
         "strokeNumber": "1137",
-        "colourCode": "Y0"
+        "colourCode": "Y0",
+        "size": {
+          "primarySizeDesc" : "primary",
+          "primarySizeIndex" : "0",
+          "secondarySizeIndex" : "1",
+          "secondarySizeDesc" : "secondary"
+        }
       },
       {
         "productId": "000000000010109125",
@@ -38,7 +46,13 @@
           "UPC" : "12351234"
         },
         "strokeNumber": "1138",
-        "colourCode": "Y1"
+        "colourCode": "Y1",
+        "size": {
+          "primarySizeDesc" : "primary",
+          "primarySizeIndex" : "00",
+          "secondarySizeIndex" : "01",
+          "secondarySizeDesc" : "secondary"
+        }
       }
     ]
   }

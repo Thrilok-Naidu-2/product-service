@@ -27,5 +27,11 @@
   "strokeNumber" : "1004",
   "hierarchyLevel8": "G8-T0114V",
   "colourCode": "Y0",
-  "alcoholPercentage" : "0.0 "
+  "alcoholPercentage" : "0.0 ",
+  "size": {
+  "primarySizeDesc" : "primary",
+  "primarySizeIndex" : "00",
+  "secondarySizeIndex" : "01",
+  "secondarySizeDesc" : "secondary"
+  }
 }

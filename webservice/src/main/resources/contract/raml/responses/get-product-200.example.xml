@@ -29,4 +29,10 @@
     <hierarchyLevel8>G8-T0114V</hierarchyLevel8>
     <colourCode>Y0</colourCode>
     <alcoholPercentage>Y0</alcoholPercentage>
+    <size>
+        <primarySizeDesc>primary</primarySizeDesc>
+        <primarySizeIndex>00</primarySizeIndex>
+        <secondarySizeIndex>01</secondarySizeIndex>
+        <secondarySizeDesc>secondary</secondarySizeDesc>
+    </size>
 </product>

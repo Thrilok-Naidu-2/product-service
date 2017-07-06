@@ -445,35 +445,35 @@ public class I0016Message {
         @XStreamAlias("SecondarySizeIndex")
         private String secondarySizeIndex;
 
-        public String getPrimarySizeDesc() {
+        public String getprimarySizeDesc() {
             return primarySizeDesc;
         }
 
-        public void setPrimarySizeDesc(String primarySizeDesc) {
+        public void setprimarySizeDesc(String primarySizeDesc) {
             this.primarySizeDesc = primarySizeDesc;
         }
 
-        public String getSecondarySizeDesc() {
+        public String getsecondarySizeDesc() {
             return secondarySizeDesc;
         }
 
-        public void setSecondarySizeDesc(String secondarySizeDesc) {
+        public void setsecondarySizeDesc(String secondarySizeDesc) {
             this.secondarySizeDesc = secondarySizeDesc;
         }
 
-        public String getPrimarySizeIndex() {
+        public String getprimarySizeIndex() {
             return primarySizeIndex;
         }
 
-        public void setPrimarySizeIndex(String primarySizeIndex) {
+        public void setprimarySizeIndex(String primarySizeIndex) {
             this.primarySizeIndex = primarySizeIndex;
         }
 
-        public String getSecondarySizeIndex() {
+        public String getsecondarySizeIndex() {
             return secondarySizeIndex;
         }
 
-        public void setSecondarySizeIndex(String secondarySizeIndex) {
+        public void setsecondarySizeIndex(String secondarySizeIndex) {
             this.secondarySizeIndex = secondarySizeIndex;
         }
     }

@@ -540,10 +540,10 @@ public class Product {
     }
 
     public enum SizeType {
-        PrimarySizeDesc("PRIMARYSIZEDESC"),
-        SecondarySizeDesc("SECONDARYSIZEDESC"),
-        PrimarySizeIndex("PRIMARYSIZEINDEX"),
-        SecondarySizeIndex("SECONDARYSIZEINDEX");
+        primarySizeDesc("primarySizeDesc"),
+        secondarySizeDesc("secondarySizeDesc"),
+        primarySizeIndex("primarySizeIndex"),
+        secondarySizeIndex("secondarySizeIndex");
 
         private String value;
 
@@ -556,7 +556,7 @@ public class Product {
         }
 
         SizeType(final String value) {
-            this.value = value.toUpperCase();
+            this.value = value;
         }
 
         /**
@@ -574,16 +574,6 @@ public class Product {
             } else {
                 return constant;
             }
-        }
-
-        @Override
-        public String toString() {
-            return this.value.toUpperCase();
-        }
-
-        @JsonValue
-        public String value() {
-            return this.value.toUpperCase();
         }
     }
 }
