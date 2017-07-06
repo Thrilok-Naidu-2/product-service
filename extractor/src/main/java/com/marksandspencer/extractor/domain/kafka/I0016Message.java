@@ -157,8 +157,8 @@ public class I0016Message {
         @XStreamAlias("AlcoholPercentage")
         private String alcoholPercentage;
 
-        @XStreamAlias("size")
-        private String size;
+        @XStreamAlias("Size")
+        private Size size;
 
 //        @XStreamAlias("Site")
 //        private List<Site> site;
@@ -299,11 +299,11 @@ public class I0016Message {
             }
         }
 
-        public String getSize() {
+        public Size getSize() {
             return size;
         }
 
-        public void setSize(String size) {
+        public void setSize(Size size) {
             this.size = size;
         }
     }
@@ -431,6 +431,52 @@ public class I0016Message {
 //            this.ageRestrictionCode = ageRestrictionCode;
 //        }
 //    }
+
+    public static class Size {
+        @XStreamAlias("PrimarySizeDesc")
+        private String primarySizeDesc;
+
+        @XStreamAlias("SecondarySizeDesc")
+        private String secondarySizeDesc;
+
+        @XStreamAlias("PrimarySizeIndex")
+        private String primarySizeIndex;
+
+        @XStreamAlias("SecondarySizeIndex")
+        private String secondarySizeIndex;
+
+        public String getPrimarySizeDesc() {
+            return primarySizeDesc;
+        }
+
+        public void setPrimarySizeDesc(String primarySizeDesc) {
+            this.primarySizeDesc = primarySizeDesc;
+        }
+
+        public String getSecondarySizeDesc() {
+            return secondarySizeDesc;
+        }
+
+        public void setSecondarySizeDesc(String secondarySizeDesc) {
+            this.secondarySizeDesc = secondarySizeDesc;
+        }
+
+        public String getPrimarySizeIndex() {
+            return primarySizeIndex;
+        }
+
+        public void setPrimarySizeIndex(String primarySizeIndex) {
+            this.primarySizeIndex = primarySizeIndex;
+        }
+
+        public String getSecondarySizeIndex() {
+            return secondarySizeIndex;
+        }
+
+        public void setSecondarySizeIndex(String secondarySizeIndex) {
+            this.secondarySizeIndex = secondarySizeIndex;
+        }
+    }
 
     public Header getHeader() {
         return header;

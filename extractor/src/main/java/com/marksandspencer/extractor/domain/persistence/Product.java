@@ -38,7 +38,8 @@ import java.util.Map;
         "colourCode",
         "outletProduct",
         "productCustomTax",
-        "productDescriptions"
+        "productDescriptions",
+        "size"
         })
 @XmlType(propOrder =
         {
@@ -57,7 +58,8 @@ import java.util.Map;
         "colourCode",
         "outletProduct",
         "productCustomTax",
-        "productDescriptions"
+        "productDescriptions",
+        "size"
         })
 @XmlRootElement(name = "Article")
 // This is the annotation for MongoDB
@@ -144,8 +146,8 @@ public class Product {
     @JsonProperty
     private ProductRestrictions productRestrictions;
 
-    @XStreamAlias("size")
-    private String size;
+    @XStreamAlias("Size")
+    private Map<SizeType, String> size;
 
     public String getProductId() {
         return productId;
@@ -291,11 +293,11 @@ public class Product {
         this.productRestrictions = productRestrictions;
     }
 
-    public String getSize() {
+    public Map<SizeType, String> getSize() {
         return size;
     }
 
-    public void setSize(String size) {
+    public void setSize(Map<SizeType, String> size) {
         this.size = size;
     }
 
@@ -330,6 +332,7 @@ public class Product {
                 .append(productDescriptions, product.productDescriptions)
                 .append(alcoholPercentage, product.alcoholPercentage)
                 .append(productRestrictions, product.productRestrictions)
+                .append(size, product.size)
                 .isEquals();
     }
 
@@ -354,6 +357,7 @@ public class Product {
                 .append(productDescriptions)
                 .append(alcoholPercentage)
                 .append(productRestrictions)
+                .append(size)
                 .toHashCode();
     }
 
@@ -378,6 +382,7 @@ public class Product {
                 + ", productDescriptions='" + productDescriptions.toString() + '\''
                 + ", alcoholPercentage='" + alcoholPercentage + '\''
                 + ", productRestrictions='" + productRestrictions + '\''
+                + ", size='" + size + '\''
                 + '}';
     }
 
@@ -516,6 +521,54 @@ public class Product {
         @JsonCreator
         public static BarcodeType fromValue(final String value) {
             final BarcodeType constant = CONSTANTS.get(value.toUpperCase());
+            if (constant == null) {
+                throw new IllegalArgumentException(value);
+            } else {
+                return constant;
+            }
+        }
+
+        @Override
+        public String toString() {
+            return this.value.toUpperCase();
+        }
+
+        @JsonValue
+        public String value() {
+            return this.value.toUpperCase();
+        }
+    }
+
+    public enum SizeType {
+        PrimarySizeDesc("PRIMARYSIZEDESC"),
+        SecondarySizeDesc("SECONDARYSIZEDESC"),
+        PrimarySizeIndex("PRIMARYSIZEINDEX"),
+        SecondarySizeIndex("SECONDARYSIZEINDEX");
+
+        private String value;
+
+        private static final Map<String, SizeType> CONSTANTS = new HashMap<>();
+
+        static {
+            for (SizeType c : values()) {
+                CONSTANTS.put(c.value, c);
+            }
+        }
+
+        SizeType(final String value) {
+            this.value = value.toUpperCase();
+        }
+
+        /**
+         * Map the string values of Barcode type to the enum.
+         *
+         * @param value
+         * 		string name of the barcode type
+         * @return State enum matching the barcode type
+         */
+        @JsonCreator
+        public static SizeType fromValue(final String value) {
+            final SizeType constant = CONSTANTS.get(value.toUpperCase());
             if (constant == null) {
                 throw new IllegalArgumentException(value);
             } else {

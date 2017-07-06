@@ -219,14 +219,6 @@ public class I0016ParserTest {
 	}
 
 	@Test
-	public void checkSizeCodePresent() {
-		final I0016Message sapMessage = createBareMinimumI0016Message();
-		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setSize(""); //TODO Generate size code object
-		final List<Product> resultProductList = i0016Parser.parse(sapMessage);
-		assertTrue("Outlet product should be N instead of Y.", N_STRING.equals(resultProductList.get(0).getSize())); //TODO Fix Check
-	}
-
-	@Test
 	public void upcBarcodeShouldGiveUpcType() {
 		final I0016Message sapMessage = createBareMinimumI0016Message();
 		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setUomList(createUomList());
@@ -259,6 +251,26 @@ public class I0016ParserTest {
 		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setUomList(list);
 		final List<Product> resultProductList = i0016Parser.parse(sapMessage);
 		assertTrue("Barcode type is not matching the inputted barcode", "12345".equals(resultProductList.get(0).getBarcodes().get(Product.BarcodeType.SHORTCODE)));
+	}
+
+	@Test
+	public void sizeShouldGivePrimarySizeIndexAndDesc() {
+		final I0016Message sapMessage = createBareMinimumI0016Message();
+		final I0016Message.Size size = createSizeObject();
+		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setSize(size);
+		final List<Product> resultProductList = i0016Parser.parse(sapMessage);
+		assertTrue("Primary Size Description Missing", "PrimaryDesc".equals(resultProductList.get(0).getSize().get(Product.SizeType.PrimarySizeDesc)));
+		assertTrue("Primary Size Index Missing", "0".equals(resultProductList.get(0).getSize().get(Product.SizeType.PrimarySizeIndex)));
+	}
+
+	@Test
+	public void sizeShouldGiveSecondarySizeIndexAndDesc() {
+		final I0016Message sapMessage = createBareMinimumI0016Message();
+		final I0016Message.Size size = createSizeObject();
+		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setSize(size);
+		final List<Product> resultProductList = i0016Parser.parse(sapMessage);
+		assertTrue("Secondary Size Description Missing", "SecondaryDesc".equals(resultProductList.get(0).getSize().get(Product.SizeType.SecondarySizeDesc)));
+		assertTrue("Secondary Size Index Missing", "1".equals(resultProductList.get(0).getSize().get(Product.SizeType.SecondarySizeIndex)));
 	}
 
 	private I0016Message createBareMinimumI0016Message() {
@@ -300,5 +312,14 @@ public class I0016ParserTest {
 		uom.setEan(Arrays.asList(ean, ean2, ean3, ean4));
 		uomList.add(uom);
 		return uomList;
+	}
+
+	private I0016Message.Size createSizeObject() {
+		final I0016Message.Size size = new I0016Message.Size();
+		size.setPrimarySizeDesc("PrimaryDesc");
+		size.setPrimarySizeIndex("0");
+		size.setSecondarySizeDesc("SecondaryDesc");
+		size.setSecondarySizeIndex("1");
+		return size;
 	}
 }

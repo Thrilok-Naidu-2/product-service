@@ -95,6 +95,7 @@ public class I0016Parser {
 		product.setOutletProduct(article.getaRMethodOutlets() != null && !article.getaRMethodOutlets().isEmpty() ? "Y" : "N");
 		product.setAlcoholPercentage(article.getAlcoholPercentage());
 		product.setBarcodes(findBarcodes(article));
+		product.setSize(findSize(article));
 
 		if (notEmptyCollection(article.getHierarchyLevel())) {
 			for (I0016Message.HierarchyLevel hierarchyLevel : article.getHierarchyLevel()) {
@@ -205,6 +206,30 @@ public class I0016Parser {
 
 	ZE         Manufacturer EAN 13
 	 */
+
+
+	private Map<Product.SizeType, String> findSize(final I0016Message.Article article) {
+		final Map<Product.SizeType, String> sizes = new HashMap<>();
+		I0016Message.Size size = article.getSize();
+		if (size != null) {
+			if (size.getPrimarySizeDesc() != null && size.getPrimarySizeIndex() != null) {
+				sizes.put(Product.SizeType.PrimarySizeDesc, size.getPrimarySizeDesc());
+				sizes.put(Product.SizeType.PrimarySizeIndex, size.getPrimarySizeIndex());
+			} else {
+				logger.info("Missing Primary Size PrimarySizeDesc: " + size.getPrimarySizeDesc() + " PrimarySizeIndex: " + size.getPrimarySizeIndex() + "product: " + article.getArticleNo());
+			}
+			if (size.getSecondarySizeDesc() != null && size.getSecondarySizeIndex() != null) {
+				sizes.put(Product.SizeType.SecondarySizeDesc, size.getSecondarySizeDesc());
+				sizes.put(Product.SizeType.SecondarySizeIndex, size.getSecondarySizeIndex());
+			} else {
+				logger.info("Missing Secondary Size SecondarySizeDesc: " + size.getSecondarySizeDesc() + " SecondarySizeIndex: " + size.getSecondarySizeIndex() + "product: " + article.getArticleNo());
+			}
+		} else {
+			logger.info("Size Object is null product: " + article.getArticleNo());
+		}
+		return sizes;
+	}
 }
+
 
 
