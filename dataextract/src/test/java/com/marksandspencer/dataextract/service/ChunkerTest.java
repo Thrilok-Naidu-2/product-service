@@ -1,6 +1,7 @@
 package com.marksandspencer.dataextract.service;
 
 
+import com.marksandspencer.dataextract.configuration.ProductConfig;
 import com.marksandspencer.dataextract.repository.ProductRepository;
 import org.junit.Before;
 import org.junit.Test;
@@ -9,7 +10,6 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.runners.MockitoJUnitRunner;
 import org.springframework.data.domain.Pageable;
-import org.springframework.test.util.ReflectionTestUtils;
 
 import java.util.List;
 
@@ -25,13 +25,15 @@ public class ChunkerTest {
 	@Mock
 	private ProductRepository productRepository;
 
+	@Mock
+	private ProductConfig productConfig;
+
 	@InjectMocks
 	private Chunker chunker;
 
 	@Before
 	public void setup() {
-		ReflectionTestUtils.setField(chunker, "chunkSize", CHUNK_SIZE);
-
+		when(productConfig.getChunkSize()).thenReturn(CHUNK_SIZE);
 	}
 
 	@Test

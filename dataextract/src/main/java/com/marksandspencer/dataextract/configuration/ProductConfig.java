@@ -19,6 +19,12 @@ public class ProductConfig {
     @NotNull
     private int estimatedTimeToCreateInSec;
 
+    @NotNull
+    private int chunkSize;
+
+    @NotNull
+    private int queryThreadNo;
+
     public void setEndpoint(final String endpoint) {
         this.endpoint = endpoint;
     }
@@ -42,5 +48,21 @@ public class ProductConfig {
 
     public void setEstimatedTimeToCreateInSec(final int estimatedTimeToCreateInSec) {
         this.estimatedTimeToCreateInSec = estimatedTimeToCreateInSec;
+    }
+
+    public int getChunkSize() {
+        return chunkSize;
+    }
+
+    public void setChunkSize(final int chunkSize) {
+        this.chunkSize = chunkSize;
+    }
+
+    public int getQueryThreadNo() {
+        return queryThreadNo;
+    }
+
+    public void setQueryThreadNo(final int queryThreadNo) {
+        this.queryThreadNo = queryThreadNo;
     }
 }
