@@ -39,6 +39,11 @@ public class ProductServiceMockImpl implements ProductService {
 		return ProductFactory.getProductList();
 	}
 
+	@Override
+	public List<ProductListing> getProductListingByAttributeWithOptionalFilter(final String attribute, final List<String> ids, final String filter, final String filterValue, final String filter2, final String filterValue2) {
+		return ProductFactory.getProductListNoPage();
+	}
+
 	public Product getProductByProductId(final String productId) {
 		return ProductFactory.getProduct();
 	}

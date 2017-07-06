@@ -1,12 +1,16 @@
 package com.marksandspencer.dataextract.testutils;
 
 import com.marksandspencer.dataextract.domain.Product;
+import com.marksandspencer.dataextract.domain.Product.BarcodeType;
+import com.marksandspencer.dataextract.domain.ProductCustomTax;
+import com.marksandspencer.dataextract.domain.ProductRestrictions;
 
-import java.text.SimpleDateFormat;
-import java.time.Instant;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.ArrayList;
-import java.util.Date;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 public class ProductFactory {
 
@@ -16,17 +20,28 @@ public class ProductFactory {
 
     private static final String DATE_FORMAT = "yyyy-mm-dd";
 
-	private static final String PRODUCT_DESCRIPTION = "Trousers";
+	private static final List<Product.Description> PRODUCT_DESCRIPTION_LIST = new ArrayList<Product.Description>();
+
+	private static final ProductCustomTax PRODUCT_CUSTOM_TAX = new ProductCustomTax();
+
+	static {
+		Product.Description decription = new Product.Description();
+		decription.setTextDescType(Product.TextDescType.LONG);
+		decription.setTextDesc("\"1136 PANA PTX60 H/THEA Y0, 1SIZE\"");
+		PRODUCT_DESCRIPTION_LIST.add(decription);
+	}
 
 	private static final String PRODUCT_CATEGORY = "Casual Wear";
-
-	private static final String WEIGHT = "2 kg";
 
 	private static final String PARENT_PRODUCT_ID = "1-2-1";
 
 	private static final String MERCHANDISE_CAT = "Womenswear";
 
-	private static final String BARCODE = "1234";
+	private static final Map<BarcodeType, String> BARCODE =  new HashMap<>();
+
+	static {
+		BARCODE.put(BarcodeType.UPC, "00006478636");
+	}
 
 	private static final String STATUS = "Active";
 
@@ -38,8 +53,21 @@ public class ProductFactory {
 
 	private static final String COLOUR_CODE = "Y0";
 
+	private static final String ALCOHOL_PERCENTAGE = "0.0";
+
+	private static final String ean13 = "0123456701234";
+
+	private static final String upc = "01234567";
+
+	private static final ProductRestrictions productRestrictions = new ProductRestrictions();
+
+	static {
+		productRestrictions.setAlcoholIndicator(false);
+
+	}
+
 	public static List<Product> getProductsList() {
-		final List<Product> list = new ArrayList<Product>();
+		final List<Product> list = new ArrayList<>();
 		list.add(ProductFactory.getProduct(DEFAULT_PRODUCT_ID));
 		list.add(ProductFactory.getProduct("5678"));
 		return list;
@@ -49,35 +77,25 @@ public class ProductFactory {
 		return ProductFactory.getProduct(DEFAULT_PRODUCT_ID);
 	}
 
-	public static Product getProduct(final String productId) {
+	private static Product getProduct(final String productId) {
 		final Product product = new Product();
 		product.setProductId(productId);
-		product.setProductDescription(PRODUCT_DESCRIPTION);
+		product.setProductDescriptions(PRODUCT_DESCRIPTION_LIST);
 		product.setProductCategory(PRODUCT_CATEGORY);
-		product.setWeight(WEIGHT);
 		product.setParentProductId(PARENT_PRODUCT_ID);
 		product.setMerchandiseCat(MERCHANDISE_CAT);
-		product.setBarcode(BARCODE);
+		product.setBarcodes(BARCODE);
 		product.setStatus(STATUS);
 		product.setProductType(PRODUCT_TYPE);
 		product.setStrokeNumber(STROKE_NUMBER);
 		product.setHierarchyLevel8(HIERARCHY_LEVEL_8);
 		product.setColourCode(COLOUR_CODE);
-        product.setCreatedOn(getFormattedDate());
-        product.setLastChange(getFormattedDate());
-        product.setCreatedTimestamp(getFormattedTimestamp());
+        product.setCreatedOn(LocalDate.now());
+        product.setLastChange(LocalDate.now());
+        product.setCreatedTimestamp(LocalDateTime.now());
+        product.setAlcoholPercentage(ALCOHOL_PERCENTAGE);
+		product.setProductCustomTax(PRODUCT_CUSTOM_TAX);
+		product.setProductRestrictions(productRestrictions);
 		return product;
 	}
-
-    private static String getFormattedTimestamp() {
-        final Date date = Date.from(Instant.now());
-        final SimpleDateFormat timestampFormatter = new SimpleDateFormat(TIMESTAMP_FORMAT);
-        return timestampFormatter.format(date);
-    }
-
-    private static String getFormattedDate() {
-        final Date date = Date.from(Instant.now());
-        final SimpleDateFormat formatter = new SimpleDateFormat(DATE_FORMAT);
-        return formatter.format(date);
-    }
 }

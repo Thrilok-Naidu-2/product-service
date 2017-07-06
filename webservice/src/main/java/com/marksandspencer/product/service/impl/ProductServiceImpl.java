@@ -18,12 +18,13 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
+import java.util.ArrayList;
 import java.util.List;
 
 @Service
 public class ProductServiceImpl implements ProductService {
 
-	public static final String BARCODE_UPC = "barcodes.UPC";
+	private static final String BARCODE_UPC = "barcodes.UPC";
 
 	private final ProductRepository productRepository;
 
@@ -38,8 +39,7 @@ public class ProductServiceImpl implements ProductService {
 	@Override
 	public Page<ProductListing> getProductsListings(final Pageable pageable) {
 		final Page<Product> pageProduct = productRepository.findAll(pageable);
-		final Page<ProductListing> pageProductListing = pageProduct.map(product -> new ProductListing(product));
-		return pageProductListing;
+		return pageProduct.map(ProductListing::new);
 	}
 
 	@Override
@@ -57,17 +57,38 @@ public class ProductServiceImpl implements ProductService {
 
 	public Page<ProductListing> getProductListingByAttribute(final Pageable pageable, final String attribute, final List<String> values) {
 		final Page<Product> pageProduct = productRepository.findByAttributeIn(pageable, attribute, values);
-		return pageProduct.map(product -> new ProductListing(product));
+		return pageProduct.map(ProductListing::new);
 	}
 
-	public Page<ProductListing> getProductListingByFilteredAttribute(final Pageable pageable, final String attribute, final List<String> values, final String filter, final String filterValue) {
+	private List<ProductListing> getProductListingByAttribute(final String attribute, final List<String> values) {
+		final List<Product> pageProduct = productRepository.findByAttributeIn(attribute, values);
+		List<ProductListing> list = new ArrayList<>();
+		pageProduct.forEach(product -> list.add(new ProductListing(product)));
+		return list;
+	}
+
+	private Page<ProductListing> getProductListingByFilteredAttribute(final Pageable pageable, final String attribute, final List<String> values, final String filter, final String filterValue) {
 		final Page<Product> pageProduct = productRepository.findByFilteredAttributeIn(pageable, attribute, values, filter, filterValue);
-		return pageProduct.map(product -> new ProductListing(product));
+		return pageProduct.map(ProductListing::new);
 	}
 
-	public Page<ProductListing> getProductListingByFilteredAttribute(final Pageable pageable, final String attribute, final List<String> values, final String filter, final String filterValue, final String filter2, final String filterValue2) {
+	private Page<ProductListing> getProductListingByFilteredAttribute(final Pageable pageable, final String attribute, final List<String> values, final String filter, final String filterValue, final String filter2, final String filterValue2) {
 		final Page<Product> pageProduct = productRepository.findByFilteredAttributeIn(pageable, attribute, values, filter, filterValue, filter2, filterValue2);
-		return pageProduct.map(product -> new ProductListing(product));
+		return pageProduct.map(ProductListing::new);
+	}
+
+	private List<ProductListing> getProductListingByFilteredAttribute(final String attribute, final List<String> values, final String filter, final String filterValue) {
+		final List<Product> pageProduct = productRepository.findByFilteredAttributeIn(attribute, values, filter, filterValue);
+		List<ProductListing> list = new ArrayList<>();
+		pageProduct.forEach(product -> list.add(new ProductListing(product)));
+		return list;
+	}
+
+	private List<ProductListing> getProductListingByFilteredAttribute( final String attribute, final List<String> values, final String filter, final String filterValue, final String filter2, final String filterValue2) {
+		final List<Product> pageProduct = productRepository.findByFilteredAttributeIn(attribute, values, filter, filterValue, filter2, filterValue2);
+		List<ProductListing> list = new ArrayList<>();
+		pageProduct.forEach(product -> list.add(new ProductListing(product)));
+		return list;
 	}
 
 	@Override
@@ -80,6 +101,19 @@ public class ProductServiceImpl implements ProductService {
 			return getProductListingByFilteredAttribute(pageable, attribute, values, filter2, filterValue2);
 		} else {
 			return getProductListingByFilteredAttribute(pageable, attribute, values, filter, filterValue, filter2, filterValue2);
+		}
+	}
+
+	@Override
+	public List<ProductListing> getProductListingByAttributeWithOptionalFilter(final String attribute, final List<String> values, final String filter, final String filterValue, final String filter2, final String filterValue2) {
+		if (filterValue.isEmpty() && filterValue2.isEmpty()) {
+			return getProductListingByAttribute(attribute, values);
+		} else if (filterValue2.isEmpty()) {
+			return getProductListingByFilteredAttribute(attribute, values, filter, filterValue);
+		} else if (filterValue.isEmpty()) {
+			return getProductListingByFilteredAttribute(attribute, values, filter2, filterValue2);
+		} else {
+			return getProductListingByFilteredAttribute(attribute, values, filter, filterValue, filter2, filterValue2);
 		}
 	}
 
@@ -125,8 +159,7 @@ public class ProductServiceImpl implements ProductService {
 	@Override
 	public Page<ProductListing> searchProductsByParamValueRegex(final String productIdRegex, final String productDescriptionRegex, final String barcodeRegex, final String strokeRegex, final String colourCodeRegex, final Pageable pageable) {
 		final Page<Product> pageProduct = findByParamsMatchRegex(productIdRegex, productDescriptionRegex, barcodeRegex, strokeRegex, colourCodeRegex, pageable);
-		final Page<ProductListing> pageProductListing = pageProduct.map(product -> new ProductListing(product));
-		return pageProductListing;
+		return pageProduct.map(ProductListing::new);
 	}
 
 	@Override
