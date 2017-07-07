@@ -12,7 +12,7 @@ import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
 
-public class I0016ParserTest {
+public class I0016UpdateParserTest {
 
 	private static final String Y_STRING = "Y";
 
@@ -20,18 +20,13 @@ public class I0016ParserTest {
 
 	private static final String NON_EMPTY_STRING = "Description here";
 
-	private I0016Parser i0016Parser = new I0016Parser();
-
-//	@BeforeClass
-//	public void setup() {
-//		i0016Parser = new I0016Parser();
-//	}
+	private I0016UpdateParser i0016UpdateParser = new I0016UpdateParser();
 
 	@Test
 	public void checkOutletIsNFromEmpty() {
 		final I0016Message sapMessage = createBareMinimumI0016Message();
 		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setaRMethodOutlets("");
-		final List<Product> resultProductList = i0016Parser.parse(sapMessage);
+		final List<Product> resultProductList = i0016UpdateParser.parse(sapMessage);
 		assertTrue("Outlet product should be N instead of Y.", N_STRING.equals(resultProductList.get(0).getOutletProduct()));
 	}
 
@@ -39,14 +34,14 @@ public class I0016ParserTest {
 	public void checkOutletIsNFromNull() {
 		final I0016Message sapMessage = createBareMinimumI0016Message();
 		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setaRMethodOutlets(null);
-		final List<Product> resultProductList = i0016Parser.parse(sapMessage);
+		final List<Product> resultProductList = i0016UpdateParser.parse(sapMessage);
 		assertTrue("Outlet product should be N instead Y.", N_STRING.equals(resultProductList.get(0).getOutletProduct()));
 	}
 
 	@Test
 	public void checkOutletIsNFromNoField() {
 		final I0016Message sapMessage = createBareMinimumI0016Message();
-		final List<Product> resultProductList = i0016Parser.parse(sapMessage);
+		final List<Product> resultProductList = i0016UpdateParser.parse(sapMessage);
 		assertTrue("Outlet product should be N instead Y.", N_STRING.equals(resultProductList.get(0).getOutletProduct()));
 	}
 
@@ -54,7 +49,7 @@ public class I0016ParserTest {
 	public void checkOutletIsYFromString() {
 		final I0016Message sapMessage = createBareMinimumI0016Message();
 		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setaRMethodOutlets(NON_EMPTY_STRING);
-		final List<Product> resultProductList = i0016Parser.parse(sapMessage);
+		final List<Product> resultProductList = i0016UpdateParser.parse(sapMessage);
 		assertTrue("Outlet product should be Y not N.", Y_STRING.equals(resultProductList.get(0).getOutletProduct()));
 	}
 
@@ -65,7 +60,7 @@ public class I0016ParserTest {
 		final I0016Message.Article article = createBareMinimumArticle();
 		article.setaRMethodOutlets("");
 		sapMessage.getPayload().getArticleHeader().getArticle().add(article);
-		final List<Product> resultProductList = i0016Parser.parse(sapMessage);
+		final List<Product> resultProductList = i0016UpdateParser.parse(sapMessage);
 		assertTrue("Outlet product should be N not Y.", N_STRING.equals(resultProductList.get(0).getOutletProduct()));
 		assertTrue("Outlet product should be N not Y.", N_STRING.equals(resultProductList.get(1).getOutletProduct()));
 	}
@@ -77,7 +72,7 @@ public class I0016ParserTest {
 		final I0016Message.Article article = createBareMinimumArticle();
 		article.setaRMethodOutlets(NON_EMPTY_STRING);
 		sapMessage.getPayload().getArticleHeader().getArticle().add(article);
-		final List<Product> resultProductList = i0016Parser.parse(sapMessage);
+		final List<Product> resultProductList = i0016UpdateParser.parse(sapMessage);
 		assertTrue("Outlet product should be Y instead of N.", Y_STRING.equals(resultProductList.get(0).getOutletProduct()));
 		assertTrue("Outlet product should be Y instead of N.", Y_STRING.equals(resultProductList.get(1).getOutletProduct()));
 	}
@@ -89,7 +84,7 @@ public class I0016ParserTest {
 		final I0016Message.Article article = createBareMinimumArticle();
 		article.setaRMethodOutlets(NON_EMPTY_STRING);
 		sapMessage.getPayload().getArticleHeader().getArticle().add(article);
-		final List<Product> resultProductList = i0016Parser.parse(sapMessage);
+		final List<Product> resultProductList = i0016UpdateParser.parse(sapMessage);
 		assertTrue("Outlet product should be N not Y.", N_STRING.equals(resultProductList.get(0).getOutletProduct()));
 		assertTrue("Outlet product should be Y instead of N.", Y_STRING.equals(resultProductList.get(1).getOutletProduct()));
 	}
@@ -100,7 +95,7 @@ public class I0016ParserTest {
 		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setaRMethodOutlets(NON_EMPTY_STRING);
 		final I0016Message.Article article = createBareMinimumArticle();
 		sapMessage.getPayload().getArticleHeader().getArticle().add(article);
-		final List<Product> resultProductList = i0016Parser.parse(sapMessage);
+		final List<Product> resultProductList = i0016UpdateParser.parse(sapMessage);
 		assertTrue("Outlet product should be Y not N.", Y_STRING.equals(resultProductList.get(0).getOutletProduct()));
 		assertTrue("Outlet product should be N not Y.", N_STRING.equals(resultProductList.get(1).getOutletProduct()));
 	}
@@ -112,7 +107,7 @@ public class I0016ParserTest {
 		final I0016Message.Article article = createBareMinimumArticle();
 		article.setColourCode(" Y0 ");
 		sapMessage.getPayload().getArticleHeader().getArticle().add(article);
-		final List<Product> resultProductList = i0016Parser.parse(sapMessage);
+		final List<Product> resultProductList = i0016UpdateParser.parse(sapMessage);
 		assertTrue("ColourCode should not have any whitespace.", "Y0".equals(resultProductList.get(1).getColourCode()));
 	}
 
@@ -129,7 +124,7 @@ public class I0016ParserTest {
 		uomList.add(uom);
 		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setUomList(uomList);
 
-		final List<Product> resultProductList = i0016Parser.parse(sapMessage);
+		final List<Product> resultProductList = i0016UpdateParser.parse(sapMessage);
 		assertEquals("Number of barcodes is not matching", 1, resultProductList.get(0).getBarcodes().size());
 	}
 
@@ -148,7 +143,7 @@ public class I0016ParserTest {
 		uomList.add(uom);
 		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setUomList(uomList);
 
-		final List<Product> resultProductList = i0016Parser.parse(sapMessage);
+		final List<Product> resultProductList = i0016UpdateParser.parse(sapMessage);
 		assertEquals("Number of barcodes is not matching", 1, resultProductList.get(0).getBarcodes().size());
 	}
 
@@ -171,7 +166,7 @@ public class I0016ParserTest {
 		uomList.add(new I0016Message.Uom());
 		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setUomList(uomList);
 
-		final List<Product> resultProductList = i0016Parser.parse(sapMessage);
+		final List<Product> resultProductList = i0016UpdateParser.parse(sapMessage);
 		assertEquals("Number of barcodes is not matching", 1, resultProductList.get(0).getBarcodes().size());
 	}
 
@@ -191,7 +186,7 @@ public class I0016ParserTest {
 		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setArticleDescription(articleDescription);
 		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setUomList(uomList);
 
-		final List<Product> resultProductList = i0016Parser.parse(sapMessage);
+		final List<Product> resultProductList = i0016UpdateParser.parse(sapMessage);
 		assertTrue("This is Long Desc".equals(resultProductList.get(0).getProductDescriptions().get(0).getTextDesc()));
 		assertTrue("LONG_DESCRIPTION".equals(resultProductList.get(0).getProductDescriptions().get(0).getTextDescType().value()));
 		assertTrue("This is Till Desc".equals(resultProductList.get(0).getProductDescriptions().get(1).getTextDesc()));
@@ -202,7 +197,7 @@ public class I0016ParserTest {
 	public void shouldHaveTrueAlcoholIndicator() {
 		final I0016Message sapMessage = createBareMinimumI0016Message();
 		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setAlcoholPercentage("4.4");
-		final List<Product> resultProductList = i0016Parser.parse(sapMessage);
+		final List<Product> resultProductList = i0016UpdateParser.parse(sapMessage);
 		assertTrue(resultProductList.get(0).getProductRestrictions().getAlcoholIndicator());
 	}
 
@@ -210,7 +205,7 @@ public class I0016ParserTest {
 	public void shouldHaveFalseAlcoholIndicator() {
 		final I0016Message sapMessage = createBareMinimumI0016Message();
 		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setAlcoholPercentage("0.0");
-		final List<Product> resultProductList = i0016Parser.parse(sapMessage);
+		final List<Product> resultProductList = i0016UpdateParser.parse(sapMessage);
 		assertFalse(resultProductList.get(0).getProductRestrictions().getAlcoholIndicator());
 	}
 
@@ -218,7 +213,7 @@ public class I0016ParserTest {
 	public void upcBarcodeShouldGiveUpcType() {
 		final I0016Message sapMessage = createBareMinimumI0016Message();
 		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setUomList(createUomList());
-		final List<Product> resultProductList = i0016Parser.parse(sapMessage);
+		final List<Product> resultProductList = i0016UpdateParser.parse(sapMessage);
 		assertTrue("Barcode type is not matching the inputted barcode", "12345678".equals(resultProductList.get(0).getBarcodes().get(Product.BarcodeType.UPC)));
 	}
 
@@ -228,7 +223,7 @@ public class I0016ParserTest {
 		final List<I0016Message.Uom> list = createUomList();
 		list.get(0).getEan().get(0).setIntlArticleNo("1231231231231");
 		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setUomList(list);
-		final List<Product> resultProductList = i0016Parser.parse(sapMessage);
+		final List<Product> resultProductList = i0016UpdateParser.parse(sapMessage);
 		assertTrue("Barcode type is not matching the inputted barcode", "1231231231231".equals(resultProductList.get(0).getBarcodes().get(Product.BarcodeType.EAN13)));
 	}
 

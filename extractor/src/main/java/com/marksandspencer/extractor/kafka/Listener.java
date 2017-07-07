@@ -3,7 +3,8 @@ package com.marksandspencer.extractor.kafka;
 import com.marksandspencer.extractor.domain.kafka.I0016Message;
 import com.marksandspencer.extractor.domain.persistence.Product;
 import com.marksandspencer.extractor.handler.ProductUpdateHandler;
-import com.marksandspencer.extractor.parser.I0016Parser;
+import com.marksandspencer.extractor.parser.I0016DeletionParser;
+import com.marksandspencer.extractor.parser.I0016UpdateParser;
 import com.marksandspencer.extractor.repository.ProductRepository;
 import com.marksandspencer.helper.file.FileUtils;
 import org.apache.kafka.clients.consumer.ConsumerRecord;
@@ -27,7 +28,10 @@ public class Listener {
     private ProductUpdateHandler productUpdateHandler;
 
     @Autowired
-    private I0016Parser i0016Parser;
+    private I0016DeletionParser i0016DeletionParser;
+
+    @Autowired
+    private I0016UpdateParser i0016UpdateParser;
 
     public CountDownLatch getLatch() {
         return latch;
@@ -60,31 +64,8 @@ public class Listener {
             logger.info("Parsing message with Kafka offset " + record.offset() + " No Message ID found");
         }
 
-        List<Product> productList = null;
-
         processDeletionsFromI0016Message(i0016Message);
-
-        try {
-            productList = i0016Parser.parse(i0016Message);
-            logger.info("Successfully parsed record with Message ID: " + ( messageId != null ? messageId : "" ));
-        } catch (Exception e) {
-            logger.info("Unsuccessfully parsed record with Message ID: " + ( messageId != null ? messageId : "" ));
-            logger.info(e.getMessage());
-        }
-
-        final int productSize = ( productList != null ? productList.size() : 0 );
-
-        logger.info( productSize + " products found.");
-
-        int index = 1;
-
-        for (Product product : productList) {
-            logger.info("Storing product " + index + " of " + productSize + " products. The current product's productID is: " + product.getProductId());
-            productUpdateHandler.processMessageUnderConditions(product);
-            logger.info("Product with product ID: " + product.getProductId() + " saved successfully");
-
-            index++;
-        }
+        processUpdatesFromI0016Message(i0016Message);
         latch.countDown();
     }
 
@@ -97,13 +78,39 @@ public class Listener {
         List<String> deletionIds = Collections.emptyList();
         final String messageId = getMessageIdFromMessage(message);
         try {
-            deletionIds = i0016Parser.getProductIdsToDeleteFromI0016Message(message);
+            deletionIds = i0016DeletionParser.parse(message);
             logger.info("Successfully parsed records for deletion with Message ID: " + messageId);
         } catch (Exception e) {
             logger.info("Unsuccessfully parsed records for deletion with Message ID: " + messageId);
             logger.info(e.getMessage());
         }
         return deletionIds;
+    }
+
+    private void processUpdatesFromI0016Message(final I0016Message message) {
+        List<Product> productList = Collections.emptyList();
+        final String messageId = getMessageIdFromMessage(message);
+        try {
+            productList = i0016UpdateParser.parse(message);
+            logger.info("Successfully parsed record with Message ID: " + messageId);
+        } catch (Exception e) {
+            logger.info("Unsuccessfully parsed record with Message ID: " + messageId);
+            logger.info(e.getMessage());
+        }
+
+        final int productSize = productList.size();
+
+        logger.info( productSize + " products found.");
+
+        int index = 1;
+
+        for (Product product : productList) {
+            logger.info("Storing product " + index + " of " + productSize + " products. The current product's productID is: " + product.getProductId());
+            productUpdateHandler.processMessageUnderConditions(product);
+            logger.info("Product with product ID: " + product.getProductId() + " saved successfully");
+
+            index++;
+        }
     }
 
     private String getMessageIdFromMessage(final I0016Message message) {

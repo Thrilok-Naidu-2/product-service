@@ -28,7 +28,7 @@ import java.util.Set;
 import java.util.concurrent.TimeUnit;
 import java.util.stream.Collectors;
 
-import static com.marksandspencer.helper.product.ProductUtils.isArticleCategoryToProcess;
+import static com.marksandspencer.helper.product.ParserUtils.isArticleCategoryToProcess;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
 
