@@ -27,6 +27,7 @@ public class ExtractUtility {
 
         ObjectMapper mapper = new ObjectMapper();
 
+        //TODO: could be useful for debugging if the chunk number is also added to the name (need to be passed as parameter)
         File tempFile = File.createTempFile("products_chuck_", ".json");
 
         mapper.writeValue(tempFile, products);

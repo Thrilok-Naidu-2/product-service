@@ -5,7 +5,6 @@ import com.marksandspencer.dataextract.configuration.ProductConfig;
 import com.marksandspencer.dataextract.domain.ExtractStatus;
 import com.marksandspencer.dataextract.domain.Product;
 import com.marksandspencer.dataextract.exception.NoExtractCreatedException;
-import com.marksandspencer.dataextract.exception.RuntimeExceptionWrapper;
 import com.marksandspencer.dataextract.helper.ExtractUtility;
 import com.marksandspencer.dataextract.repository.ProductRepository;
 import org.apache.commons.logging.Log;
@@ -16,7 +15,6 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.scheduling.annotation.Async;
 import org.springframework.scheduling.annotation.AsyncResult;
 import org.springframework.stereotype.Service;
-import org.springframework.util.Assert;
 
 import java.time.Duration;
 import java.time.Instant;
@@ -81,15 +79,20 @@ public class AsyncExtractor {
 
 			executor.awaitTermination(productConfig.getEstimatedTimeToCreateInSec() * 2, TimeUnit.SECONDS);
 
-			Assert.isTrue(pageRequests.size() == chunkExtractFiles.size());
+			//TODO: commented until self-healing is added
+//			Assert.isTrue(pageRequests.size() == chunkExtractFiles.size());
+			logger.debug("Processed chunks: " + chunkExtractFiles);
 
-			//TODO: we may or may not want to keep the order. If we want, need to change the code
+			//TODO: provide the chunk files in order to be more future proof (atm not a req, but easily can be)
 			String mergedExtractFilePath = extractUtility.mergeJsonArrayChunkFiles(chunkExtractFiles.values());
 			logger.debug("Merged extract file: " + mergedExtractFilePath);
 
+			logger.debug("Uploading extract");
 			cloudBlobService.uploadDataExtract(mergedExtractFilePath);
 
 			statusHelper.setExtractionStatus(COMPLETED);
+
+			//TODO: cleaning up files? (could be based on env config)
 		} catch (Throwable throwable) {
 			logger.error("Extraction failed", throwable);
 
@@ -99,21 +102,17 @@ public class AsyncExtractor {
 		return new AsyncResult<>("");
 	}
 
-	private String appendFiles(final ConcurrentHashMap chunkExtractFiles) {
-		return null;
-	}
-
 	private void extractChunk(Pageable pageRequest, ConcurrentHashMap chunkExtractFiles) {
 		try {
-			logger.info("Chunk [" + pageRequest.getPageNumber() + "] started");
-			Instant startTime = Instant.now();
+			logger.info("Chunk [" + pageRequest.getPageNumber() + "] started"); //TODO: Probably not needed once chunk processing is outside
+
+			Instant startTime = Instant.now(); //TODO: Not needed after the test phase
 
 			Page<Product> productPage = productRepository.findAll(pageRequest);
 
-			Instant endTime = Instant.now();
+			Instant endTime = Instant.now(); //TODO: This is not needed after the test phase
 
-			//TODO: AOP alraedy provides info about this at debug level, just more difficult to see. (enter-exit method). This can be removed after tests.
-			logger.debug("Chunk [" + pageRequest.getPageNumber() + "] duration : " + Duration.between(startTime, endTime));
+			logger.debug("Chunk [" + pageRequest.getPageNumber() + "] duration : " + Duration.between(startTime, endTime)); //TODO: Not needed after the test phase
 
 			List<Product> products = productPage.getContent();
 
@@ -122,9 +121,12 @@ public class AsyncExtractor {
 
 			chunkExtractFiles.put(pageRequest, jsonExtractFilePath);
 
+			logger.info("Chunk [" + pageRequest.getPageNumber() + "] finished"); //TODO: Probably not needed once chunk processing is outside
 		} catch (Throwable throwable) {
+			logger.error("Error for chunk [" + pageRequest.getPageNumber() + "]", throwable);
 			//Need to re-throw the exception as RuntimeException because the caller cannot handle methods references with checked exceptions
-			throw new RuntimeExceptionWrapper(throwable);
+			//TODO: commented out temp until self healing is added
+//			throw new RuntimeExceptionWrapper(throwable);
 		}
 	}
 
@@ -137,7 +139,7 @@ public class AsyncExtractor {
 		try {
 			statusHelper.setExtractionStatus(status);
 		} catch (Throwable throwable) {
-			logger.warn("Failed to set extract status to `" + status);
+			logger.warn("Failed to set extract status to `" + status, throwable);
 		}
 	}
 

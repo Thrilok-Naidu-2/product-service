@@ -25,6 +25,12 @@ public class ProductConfig {
     @NotNull
     private int queryThreadNo;
 
+    private boolean testMode = false;
+
+    private int firstPage = 0;
+
+    private int maxNumOfPages = Integer.MAX_VALUE;
+
     public void setEndpoint(final String endpoint) {
         this.endpoint = endpoint;
     }
@@ -64,5 +70,29 @@ public class ProductConfig {
 
     public void setQueryThreadNo(final int queryThreadNo) {
         this.queryThreadNo = queryThreadNo;
+    }
+
+    public boolean isTestMode() {
+        return testMode;
+    }
+
+    public void setTestMode(final boolean testMode) {
+        this.testMode = testMode;
+    }
+
+    public int getFirstPage() {
+        return firstPage;
+    }
+
+    public void setFirstPage(final int firstPage) {
+        this.firstPage = firstPage;
+    }
+
+    public int getMaxNumOfPages() {
+        return maxNumOfPages;
+    }
+
+    public void setMaxNumOfPages(final int maxNumOfPages) {
+        this.maxNumOfPages = maxNumOfPages;
     }
 }
