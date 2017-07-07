@@ -1,7 +1,6 @@
 package com.marksandspencer.extractor.parser;
 
 import com.marksandspencer.extractor.domain.kafka.I0016Message;
-import com.marksandspencer.extractor.domain.persistence.Product;
 import com.marksandspencer.extractor.repository.ProductRepository;
 import com.marksandspencer.helper.product.ParserUtils;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -28,7 +27,10 @@ public class I0016DeletionParser {
     }
 
     private boolean isArticleToDelete(final I0016Message.Article article) {
-        final Product existingProduct = repository.findByProductId(article.getArticleNo());
-        return !ParserUtils.articleShouldBeSaved(article) && existingProduct != null;
+        return ParserUtils.articleShouldBeSaved(article) ? repository.findByProductId(article.getArticleNo()) != null : false;
+    }
+
+    public void setRepository(final ProductRepository repository) {
+        this.repository = repository;
     }
 }
