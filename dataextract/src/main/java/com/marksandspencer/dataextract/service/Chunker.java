@@ -30,38 +30,38 @@ public class Chunker {
 		this.productConfig = productConfig;
 	}
 
-	public List<Pageable> getPageRequests() {
+	public List<Pageable> getChunkRequests() {
 		long count = productRepository.count();
 		logger.debug("Count: " + count);
 
 		int chunkSize = productConfig.getChunkSize();
 		logger.debug("Chunk size: " + chunkSize);
 
-		long numberOfpages = count / chunkSize;
+		long numberOfChunks = count / chunkSize;
 
-		long lastPageSize = count % chunkSize;
+		long lastChunkSize = count % chunkSize;
 
-		numberOfpages = lastPageSize > 0 ? numberOfpages + 1 : numberOfpages;
+		numberOfChunks = lastChunkSize > 0 ? numberOfChunks + 1 : numberOfChunks;
 
 		int offset = 0; //This will take effect only if test mode is enabled. Not the nicest mixing with prod code, would be good to improve later
 
 		if (productConfig.isTestMode()) {
-			offset = productConfig.getFirstPage();
-			int maxNumOfPages = productConfig.getMaxNumOfPages();
+			offset = productConfig.getFirstChunkNo();
+			int maxNumOfChunks = productConfig.getMaxNumOfChunks();
 
-			numberOfpages = min(maxNumOfPages, max(0, numberOfpages - offset));
+			numberOfChunks = min(maxNumOfChunks, max(0, numberOfChunks - offset));
 
-			logger.debug("Test mode enabled; firstPage: " + offset + "; maxNumOfPages: " +  maxNumOfPages);
+			logger.debug("Test mode enabled; firstChunkNo: " + offset + "; maxNumOfChunks: " +  maxNumOfChunks);
 		}
 
-		logger.debug("Number of pages: " + numberOfpages + ", starting from: " + offset);
+		logger.debug("Number of chunks: " + numberOfChunks + ", starting from: " + offset);
 
-		List<Pageable> pageRequests = new ArrayList<>((int) numberOfpages);
+		List<Pageable> chunkRequests = new ArrayList<>((int) numberOfChunks);
 
-		for (int index = 0; index < numberOfpages; index++) {
-			pageRequests.add(new PageRequest(offset + index, chunkSize));
+		for (int index = 0; index < numberOfChunks; index++) {
+			chunkRequests.add(new PageRequest(offset + index, chunkSize));
 		}
 
-		return pageRequests;
+		return chunkRequests;
 	}
 }

@@ -27,7 +27,6 @@ public class ExtractUtility {
 
         ObjectMapper mapper = new ObjectMapper();
 
-        //TODO: could be useful for debugging if the chunk number is also added to the name (need to be passed as parameter)
         File tempFile = File.createTempFile("products_chuck_", ".json");
 
         mapper.writeValue(tempFile, products);
@@ -35,7 +34,11 @@ public class ExtractUtility {
         return tempFile.getAbsolutePath();
     }
 
-    public String mergeJsonArrayChunkFiles(Collection<String> chunkFilePaths) throws IOException {
+    public void deleteFiles(Collection<String> files) {
+        files.forEach(file -> new File(file).delete());
+    }
+
+    public String mergeJsonArrayChunkFiles(List<String> chunkFilePaths) throws IOException {
         notNull(chunkFilePaths);
 
         File fullExtractFile = File.createTempFile("products_all_", ".json");

@@ -29,16 +29,16 @@ public class ChunkExtractor {
 		this.extractUtility = extractUtility;
 	}
 
-	public void extractChunk(Pageable pageRequest, ConcurrentHashMap chunkExtractFiles) {
+	public void extractChunk(Pageable chunkRequest, ConcurrentHashMap<Pageable, String> chunksWithExtractFiles) {
 		try {
-			Page<Product> productPage = productRepository.findAll(pageRequest);
+			Page<Product> productChunk = productRepository.findAll(chunkRequest);
 
-			List<Product> products = productPage.getContent();
+			List<Product> products = productChunk.getContent();
 
 			String jsonExtractFilePath = extractUtility.createJsonFile(products);
-			logger.debug("Extract file for chunk [" + pageRequest.getPageNumber() + "]: " + jsonExtractFilePath);
+			logger.debug("Extract file for chunk [" + chunkRequest.getPageNumber() + "]: " + jsonExtractFilePath);
 
-			chunkExtractFiles.put(pageRequest, jsonExtractFilePath);
+			chunksWithExtractFiles.put(chunkRequest, jsonExtractFilePath);
 
 		} catch (Throwable throwable) {
 			//Need to re-throw the exception as RuntimeException because the caller cannot handle methods references with checked exceptions

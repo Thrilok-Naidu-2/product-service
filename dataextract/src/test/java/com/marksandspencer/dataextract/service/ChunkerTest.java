@@ -40,7 +40,7 @@ public class ChunkerTest {
 	public void noChunkIfNoProduct() {
 		when(productRepository.count()).thenReturn(0L);
 
-		List<Pageable> pageRequests = chunker.getPageRequests();
+		List<Pageable> pageRequests = chunker.getChunkRequests();
 
 		assertThat(pageRequests.size(), is(0));
 	}
@@ -51,7 +51,7 @@ public class ChunkerTest {
 
 		when(productRepository.count()).thenReturn((long) numberOfProducts);
 
-		List<Pageable> pageRequests = chunker.getPageRequests();
+		List<Pageable> pageRequests = chunker.getChunkRequests();
 
 		assertThat(pageRequests.size(), is(1));
 	}
@@ -62,7 +62,7 @@ public class ChunkerTest {
 
 		when(productRepository.count()).thenReturn((long) multiple * CHUNK_SIZE);
 
-		List<Pageable> pageRequests = chunker.getPageRequests();
+		List<Pageable> pageRequests = chunker.getChunkRequests();
 
 		assertThat(pageRequests.size(), is(multiple));
 	}
@@ -75,7 +75,7 @@ public class ChunkerTest {
 
 		when(productRepository.count()).thenReturn((long) numberOfProducts);
 
-		List<Pageable> pageRequests = chunker.getPageRequests();
+		List<Pageable> pageRequests = chunker.getChunkRequests();
 
 		assertThat(pageRequests.size(), is(multiple + 1));
 	}
@@ -88,7 +88,7 @@ public class ChunkerTest {
 
 		when(productRepository.count()).thenReturn((long) numberOfProducts);
 
-		List<Pageable> pageRequests = chunker.getPageRequests();
+		List<Pageable> pageRequests = chunker.getChunkRequests();
 
 		int numberOfPageRequests = pageRequests.size();
 
