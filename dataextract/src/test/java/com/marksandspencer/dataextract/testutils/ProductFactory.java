@@ -96,10 +96,10 @@ public class ProductFactory {
         product.setAlcoholPercentage(ALCOHOL_PERCENTAGE);
 		product.setProductCustomTax(PRODUCT_CUSTOM_TAX);
 		product.setProductRestrictions(productRestrictions);
-		SIZE.setprimarySizeDesc("primary");
-		SIZE.setprimarySizeIndex("00");
-		SIZE.setsecondarySizeDesc("secondary");
-		SIZE.setsecondarySizeIndex("01");
+		SIZE.setPrimarySizeDesc("primary");
+		SIZE.setPrimarySizeIndex("00");
+		SIZE.setSecondarySizeDesc("secondary");
+		SIZE.setSecondarySizeIndex("01");
 		return product;
 	}
 }

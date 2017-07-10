@@ -59,11 +59,11 @@
         },
         "primarySizeIndex" : {
           "type": ["string", "null"],
-          "pattern": "^([\\w]{0,2}|null)$"
+          "pattern": "^([\\w]{0,10}|null)$"
         },
         "secondarySizeIndex" : {
           "type": ["string", "null"],
-          "pattern": "^([\\w]{0,2}|null)$"
+          "pattern": "^([\\w]{0,10}|null)$"
         },
         "secondarySizeDesc" : {
           "type": ["string", "null"],

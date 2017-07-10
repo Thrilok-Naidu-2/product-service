@@ -446,35 +446,35 @@ public class Product {
         @Field(value = "secondarySizeIndex")
         private String secondarySizeIndex;
 
-        public String getprimarySizeDesc() {
+        public String getPrimarySizeDesc() {
             return primarySizeDesc;
         }
 
-        public void setprimarySizeDesc(String primarySizeDesc) {
+        public void setPrimarySizeDesc(String primarySizeDesc) {
             this.primarySizeDesc = primarySizeDesc;
         }
 
-        public String getprimarySizeIndex() {
+        public String getPrimarySizeIndex() {
             return primarySizeIndex;
         }
 
-        public void setprimarySizeIndex(String primarySizeIndex) {
+        public void setPrimarySizeIndex(String primarySizeIndex) {
             this.primarySizeIndex = primarySizeIndex;
         }
 
-        public String getsecondarySizeDesc() {
+        public String getSecondarySizeDesc() {
             return secondarySizeDesc;
         }
 
-        public void setsecondarySizeDesc(String secondarySizeDesc) {
+        public void setSecondarySizeDesc(String secondarySizeDesc) {
             this.secondarySizeDesc = secondarySizeDesc;
         }
 
-        public String getsecondarySizeIndex() {
+        public String getSecondarySizeIndex() {
             return secondarySizeIndex;
         }
 
-        public void setsecondarySizeIndex(String secondarySizeIndex) {
+        public void setSecondarySizeIndex(String secondarySizeIndex) {
             this.secondarySizeIndex = secondarySizeIndex;
         }
 

@@ -67,10 +67,10 @@ public class ProductFactory {
 		list_two.setStrokeNumber("1138");
 		list_two.setColourCode("Y1");
 		final Product.Size size =  new Product.Size();
-		size.setprimarySizeDesc("primary");
+		size.setPrimarySizeDesc("primary");
 		size.setprimarySizeIndex("00");
-		size.setsecondarySizeDesc("secondary");
-		size.setsecondarySizeIndex("01");
+		size.setSecondarySizeDesc("secondary");
+		size.setSecondarySizeIndex("01");
 		list_two.setSize(size);
 
 		productListings.add(list_one);
@@ -239,10 +239,10 @@ public class ProductFactory {
         product.setCreatedTimestamp(getFormattedTimestamp());
         product.setAlcoholPercentage("0.0");
         final Product.Size size =  new Product.Size();
-        size.setprimarySizeDesc("primary");
+        size.setPrimarySizeDesc("primary");
 		size.setprimarySizeIndex("00");
-		size.setsecondarySizeDesc("secondary");
-		size.setsecondarySizeIndex("01");
+		size.setSecondarySizeDesc("secondary");
+		size.setSecondarySizeIndex("01");
 		product.setSize(size);
 		return product;
 	}
@@ -276,10 +276,10 @@ public class ProductFactory {
 		product.setLastChange(getFormattedDate());
 		product.setCreatedTimestamp(getFormattedTimestamp());
 		final Product.Size size =  new Product.Size();
-		size.setprimarySizeDesc("primary");
+		size.setPrimarySizeDesc("primary");
 		size.setprimarySizeIndex("00");
-		size.setsecondarySizeDesc("secondary");
-		size.setsecondarySizeIndex("01");
+		size.setSecondarySizeDesc("secondary");
+		size.setSecondarySizeIndex("01");
 		product.setSize(size);
 		return product;
 	}

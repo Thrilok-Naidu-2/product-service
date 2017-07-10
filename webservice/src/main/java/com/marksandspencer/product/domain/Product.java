@@ -435,16 +435,16 @@ public class Product {
         private String secondarySizeIndex;
 
         @XmlElement(name = "primarySizeDesc")
-        public String getprimarySizeDesc() {
+        public String getPrimarySizeDesc() {
             return primarySizeDesc;
         }
 
-        public void setprimarySizeDesc(String primarySizeDesc) {
+        public void setPrimarySizeDesc(String primarySizeDesc) {
             this.primarySizeDesc = primarySizeDesc;
         }
 
         @XmlElement(name = "primarySizeIndex")
-        public String getprimarySizeIndex() {
+        public String getPrimarySizeIndex() {
             return primarySizeIndex;
         }
 
@@ -453,20 +453,20 @@ public class Product {
         }
 
         @XmlElement(name = "secondarySizeDesc")
-        public String getsecondarySizeDesc() {
+        public String getSecondarySizeDesc() {
             return secondarySizeDesc;
         }
 
-        public void setsecondarySizeDesc(String secondarySizeDesc) {
+        public void setSecondarySizeDesc(String secondarySizeDesc) {
             this.secondarySizeDesc = secondarySizeDesc;
         }
 
         @XmlElement(name = "secondarySizeIndex")
-        public String getsecondarySizeIndex() {
+        public String getSecondarySizeIndex() {
             return secondarySizeIndex;
         }
 
-        public void setsecondarySizeIndex(String secondarySizeIndex) {
+        public void setSecondarySizeIndex(String secondarySizeIndex) {
             this.secondarySizeIndex = secondarySizeIndex;
         }
 
