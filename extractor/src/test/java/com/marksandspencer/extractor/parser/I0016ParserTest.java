@@ -279,31 +279,29 @@ public class I0016ParserTest {
 	}
 
 	@Test
-	public void sizeShouldGiveprimarySizeIndexAndDesc() {
+	public void sizeShouldGiveprimarySizeIndex() {
 		final I0016Message sapMessage = createBareMinimumI0016Message();
-		final I0016Message.Size size = createSizeObject();
-		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setSize(size);
+		final List<I0016Message.Characteristic> characteristics = createSizeObject();
+		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setCharacteristics(characteristics);
 		final List<Product> resultProductList = i0016Parser.parse(sapMessage);
-		assertEquals("Primary Size Description Missing", "PrimaryDesc", resultProductList.get(0).getSize().get(Product.SizeType.primarySizeDesc));
-		assertEquals("Primary Size Index Missing", "0", resultProductList.get(0).getSize().get(Product.SizeType.primarySizeIndex));
+		assertEquals("Primary Size Index Missing", "R201", resultProductList.get(0).getSize().getPrimarySizeIndex());
 	}
 
 
 	@Test
-	public void sizeShouldGivesecondarySizeIndexAndDesc() {
+	public void sizeShouldGivesecondarySizeIndex() {
 		final I0016Message sapMessage = createBareMinimumI0016Message();
-		final I0016Message.Size size = createSizeObject();
-		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setSize(size);
+		final List<I0016Message.Characteristic> characteristics = createSizeObject();
+		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setCharacteristics(characteristics);
 		final List<Product> resultProductList = i0016Parser.parse(sapMessage);
-		assertEquals("Secondary Size Description Missing", "SecondaryDesc", resultProductList.get(0).getSize().get(Product.SizeType.secondarySizeDesc));
-		assertEquals("Secondary Size Index Missing", "1", resultProductList.get(0).getSize().get(Product.SizeType.secondarySizeIndex));
+		assertEquals("Secondary Size Index Missing", "R202", resultProductList.get(0).getSize().getSecondarySizeIndex());
 	}
 
 	@Test
 	public void sizeShouldNotFailIfNoSizeGiven() {
 		final I0016Message sapMessage = createBareMinimumI0016Message();
 		final List<Product> resultProductList = i0016Parser.parse(sapMessage);
-		assertEquals("Size Object not returned as empty map", 0, resultProductList.get(0).getSize().size());
+		assertEquals("Size Object not returned correctly", null, resultProductList.get(0).getSize().getPrimarySizeIndex());
 
 	}
 
@@ -348,12 +346,16 @@ public class I0016ParserTest {
 		return uomList;
 	}
 
-	private I0016Message.Size createSizeObject() {
-		final I0016Message.Size size = new I0016Message.Size();
-		size.setprimarySizeDesc("PrimaryDesc");
-		size.setprimarySizeIndex("0");
-		size.setsecondarySizeDesc("SecondaryDesc");
-		size.setsecondarySizeIndex("1");
-		return size;
+	private List<I0016Message.Characteristic> createSizeObject() {
+		List<I0016Message.Characteristic> list  =  new ArrayList<>();
+		final I0016Message.Characteristic character = new I0016Message.Characteristic();
+		character.setName("PSIZEL");
+		character.setValue("R201");
+		final I0016Message.Characteristic character2 = new I0016Message.Characteristic();
+		character2.setName("SSIZEL");
+		character2.setValue("R202");
+		list.add(character);
+		list.add(character2);
+		return list;
 	}
 }

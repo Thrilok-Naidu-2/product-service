@@ -147,7 +147,7 @@ public class Product {
     private ProductRestrictions productRestrictions;
 
     @XStreamAlias("Size")
-    private Map<SizeType, String> size;
+    private Size size;
 
     public String getProductId() {
         return productId;
@@ -293,11 +293,11 @@ public class Product {
         this.productRestrictions = productRestrictions;
     }
 
-    public Map<SizeType, String> getSize() {
+    public Size getSize() {
         return size;
     }
 
-    public void setSize(Map<SizeType, String> size) {
+    public void setSize(Size size) {
         this.size = size;
     }
 
@@ -539,41 +539,46 @@ public class Product {
         }
     }
 
-    public enum SizeType {
-        primarySizeDesc("primarySizeDesc"),
-        secondarySizeDesc("secondarySizeDesc"),
-        primarySizeIndex("primarySizeIndex"),
-        secondarySizeIndex("secondarySizeIndex");
+    public static class Size {
 
-        private String value;
+        private String primarySizeDesc;
 
-        private static final Map<String, SizeType> CONSTANTS = new HashMap<>();
+        private String secondarySizeDesc;
 
-        static {
-            for (SizeType c : values()) {
-                CONSTANTS.put(c.value, c);
-            }
+        private String primarySizeIndex;
+
+        private String secondarySizeIndex;
+
+        public String getPrimarySizeDesc() {
+            return primarySizeDesc;
         }
 
-        SizeType(final String value) {
-            this.value = value;
+        public void setPrimarySizeDesc(String primarySizeDesc) {
+            this.primarySizeDesc = primarySizeDesc;
         }
 
-        /**
-         * Map the string values of Barcode type to the enum.
-         *
-         * @param value
-         * 		string name of the barcode type
-         * @return State enum matching the barcode type
-         */
-        @JsonCreator
-        public static SizeType fromValue(final String value) {
-            final SizeType constant = CONSTANTS.get(value.toUpperCase());
-            if (constant == null) {
-                throw new IllegalArgumentException(value);
-            } else {
-                return constant;
-            }
+        public String getSecondarySizeDesc() {
+            return secondarySizeDesc;
+        }
+
+        public void setSecondarySizeDesc(String secondarySizeDesc) {
+            this.secondarySizeDesc = secondarySizeDesc;
+        }
+
+        public String getPrimarySizeIndex() {
+            return primarySizeIndex;
+        }
+
+        public void setPrimarySizeIndex(String primarySizeIndex) {
+            this.primarySizeIndex = primarySizeIndex;
+        }
+
+        public String getSecondarySizeIndex() {
+            return secondarySizeIndex;
+        }
+
+        public void setSecondarySizeIndex(String secondarySizeIndex) {
+            this.secondarySizeIndex = secondarySizeIndex;
         }
     }
 }

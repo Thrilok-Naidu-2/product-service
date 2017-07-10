@@ -206,28 +206,29 @@ public class I0016Parser {
 
 	ZE         Manufacturer EAN 13
 	 */
-
-
-	private Map<Product.SizeType, String> findSize(final I0016Message.Article article) {
-		final Map<Product.SizeType, String> sizes = new HashMap<>();
-		I0016Message.Size size = article.getSize();
-		if (size != null) {
-			if (size.getprimarySizeDesc() != null && size.getprimarySizeIndex() != null) {
-				sizes.put(Product.SizeType.primarySizeDesc, size.getprimarySizeDesc());
-				sizes.put(Product.SizeType.primarySizeIndex, size.getprimarySizeIndex());
-			} else {
-				logger.info("Missing Primary Size primarySizeDesc: " + size.getprimarySizeDesc() + " primarySizeIndex: " + size.getprimarySizeIndex() + "product: " + article.getArticleNo());
+	private Product.Size findSize(final I0016Message.Article article) {
+		List<I0016Message.Characteristic> list = article.getCharacteristics();
+		Product.Size size = new Product.Size();
+		if (list != null) {
+			for (I0016Message.Characteristic item : list) {
+				if (item.getName() != null && item.getValue() != null) {
+					switch (item.getName()) {
+						case "PSIZEL":
+							size.setPrimarySizeIndex(item.getValue());
+							break;
+						case "SSIZEL":
+							size.setSecondarySizeIndex( item.getValue());
+							break;
+						default:
+							logger.info("Unrecognised Characteristic : " + item.getName() + "product: " + article.getArticleNo());
+							break;
+					}
+				} else {
+					logger.info("Characteristic missing parameters name: " + item.getName() + " value" + item.getValue() +  "product: " + article.getArticleNo());
+				}
 			}
-			if (size.getsecondarySizeDesc() != null && size.getsecondarySizeIndex() != null) {
-				sizes.put(Product.SizeType.secondarySizeDesc, size.getsecondarySizeDesc());
-				sizes.put(Product.SizeType.secondarySizeIndex, size.getsecondarySizeIndex());
-			} else {
-				logger.info("Missing Secondary Size secondarySizeDesc: " + size.getsecondarySizeDesc() + " secondarySizeIndex: " + size.getsecondarySizeIndex() + "product: " + article.getArticleNo());
-			}
-		} else {
-			logger.info("Size Object is null product: " + article.getArticleNo());
 		}
-		return sizes;
+		return size;
 	}
 }
 

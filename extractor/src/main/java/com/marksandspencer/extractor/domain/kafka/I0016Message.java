@@ -157,8 +157,8 @@ public class I0016Message {
         @XStreamAlias("AlcoholPercentage")
         private String alcoholPercentage;
 
-        @XStreamAlias("Size")
-        private Size size;
+        @XStreamImplicit(itemFieldName = "Characteristic")
+        private List<Characteristic> characteristics;
 
 //        @XStreamAlias("Site")
 //        private List<Site> site;
@@ -299,12 +299,12 @@ public class I0016Message {
             }
         }
 
-        public Size getSize() {
-            return size;
+        public List<Characteristic> getCharacteristics() {
+            return characteristics;
         }
 
-        public void setSize(Size size) {
-            this.size = size;
+        public void setCharacteristics(List<Characteristic>  characteristics) {
+            this.characteristics = characteristics;
         }
     }
 
@@ -432,49 +432,27 @@ public class I0016Message {
 //        }
 //    }
 
-    public static class Size {
-        @XStreamAlias("PrimarySizeDesc")
-        private String primarySizeDesc;
+    public static class Characteristic {
+        @XStreamAlias("CharacteristicName")
+        private String name;
 
-        @XStreamAlias("SecondarySizeDesc")
-        private String secondarySizeDesc;
+        @XStreamAlias("CharacteristicValue")
+        private String value;
 
-        @XStreamAlias("PrimarySizeIndex")
-        private String primarySizeIndex;
-
-        @XStreamAlias("SecondarySizeIndex")
-        private String secondarySizeIndex;
-
-        public String getprimarySizeDesc() {
-            return primarySizeDesc;
+        public String getName() {
+            return name;
         }
 
-        public void setprimarySizeDesc(String primarySizeDesc) {
-            this.primarySizeDesc = primarySizeDesc;
+        public void setName(String name) {
+            this.name = name;
         }
 
-        public String getsecondarySizeDesc() {
-            return secondarySizeDesc;
+        public String getValue() {
+            return value;
         }
 
-        public void setsecondarySizeDesc(String secondarySizeDesc) {
-            this.secondarySizeDesc = secondarySizeDesc;
-        }
-
-        public String getprimarySizeIndex() {
-            return primarySizeIndex;
-        }
-
-        public void setprimarySizeIndex(String primarySizeIndex) {
-            this.primarySizeIndex = primarySizeIndex;
-        }
-
-        public String getsecondarySizeIndex() {
-            return secondarySizeIndex;
-        }
-
-        public void setsecondarySizeIndex(String secondarySizeIndex) {
-            this.secondarySizeIndex = secondarySizeIndex;
+        public void setValue(String value) {
+            this.value = value;
         }
     }
 
