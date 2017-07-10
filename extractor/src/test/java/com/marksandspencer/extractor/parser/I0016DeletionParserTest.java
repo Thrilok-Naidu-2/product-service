@@ -4,10 +4,12 @@ import com.marksandspencer.extractor.domain.kafka.I0016Message;
 import com.marksandspencer.extractor.domain.persistence.Product;
 import com.marksandspencer.extractor.factory.ProductFactory;
 import com.marksandspencer.extractor.repository.ProductRepository;
+import org.junit.Before;
 import org.junit.Test;
 
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.List;
 
 import static org.junit.Assert.assertEquals;
@@ -15,45 +17,75 @@ import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
 public class I0016DeletionParserTest {
+
+    private static Product EXPECTED_PRODUCT = ProductFactory.getProduct_001();
+
+    private static String CREATION_STATUS_NOT_TO_SAVE = "08";
+
+    private static String CREATION_STATUS_TO_SAVE = "05";
+
     private I0016DeletionParser i0016DeletionParser = new I0016DeletionParser();
 
-    @Test
-    public void shouldParseForDeletionProductWithCreationStatus08() {
-        final ProductRepository repository = mock(ProductRepository.class);
+    private ProductRepository repository = mock(ProductRepository.class);
+
+    private I0016Message message = createBareMinimumI0016Message();
+
+    private List<String> deletionIds;
+
+    @Before
+    public void setup() {
         i0016DeletionParser.setRepository(repository);
-
-        Product expectedProduct = ProductFactory.getProduct_001();
-
-        when(repository.findByProductId(expectedProduct.getProductId())).thenReturn(expectedProduct);
-
-        final I0016Message sapMessage = createBareMinimumI0016Message();
-        sapMessage.getPayload().getArticleHeader().getArticle().get(0).setCreationStatus("08");
-        final List<String> resultProductList = i0016DeletionParser.parse(sapMessage);
-        assertEquals(resultProductList.size(), 1);
-        assertEquals(resultProductList.get(0), expectedProduct.getProductId());
     }
 
     @Test
-    public void shouldNotParseForDeletionNonExistingProductWithCreationStatus08() {
-        final ProductRepository repository = mock(ProductRepository.class);
-        i0016DeletionParser.setRepository(repository);
+    public void shouldNotParseForDeletionProductWithExpectedAttributes() {
+        parseMessage();
 
-        Product expectedProduct = ProductFactory.getProduct_001();
-
-        when(repository.findByProductId(expectedProduct.getProductId())).thenReturn(null);
-
-        final I0016Message sapMessage = createBareMinimumI0016Message();
-        sapMessage.getPayload().getArticleHeader().getArticle().get(0).setCreationStatus("08");
-        final List<String> resultProductList = i0016DeletionParser.parse(sapMessage);
-        assertEquals(resultProductList.size(), 0);
+        assertResponseIsEmpty();
     }
 
     @Test
-    public void shouldNotParseForDeletionProductWithCreationStatus05() {
-        final I0016Message sapMessage = createBareMinimumI0016Message();
-        sapMessage.getPayload().getArticleHeader().getArticle().get(0).setCreationStatus("05");
-        final List<String> resultProductList = i0016DeletionParser.parse(sapMessage);
-        assertEquals(resultProductList.size(), 0);
+    public void shouldParseForDeletionExistingProductWithCreationStatusNotToSave() {
+        mockExistingProduct(EXPECTED_PRODUCT);
+
+        setMessageCreationStatus(CREATION_STATUS_NOT_TO_SAVE);
+
+        parseMessage();
+
+        assertResponseContainsOnlyExpectedProduct();
+    }
+
+    @Test
+    public void shouldNotParseForDeletionNonExistingProductWithCreationStatusNotToSave() {
+        mockNonExistingProduct(EXPECTED_PRODUCT);
+
+        setMessageCreationStatus(CREATION_STATUS_NOT_TO_SAVE);
+
+        parseMessage();
+
+        assertResponseIsEmpty();
+    }
+
+    @Test
+    public void shouldParseForDeletionExistingProductWithoutUom() {
+        mockExistingProduct(EXPECTED_PRODUCT);
+
+        emptyMessageUomList();
+
+        parseMessage();
+
+        assertResponseContainsOnlyExpectedProduct();
+    }
+
+    @Test
+    public void shouldParseForDeletionExistingProductWithoutIntlArticleNo() {
+        mockExistingProduct(EXPECTED_PRODUCT);
+
+        setMessageIntlArticleNo(null);
+
+        parseMessage();
+
+        assertResponseContainsOnlyExpectedProduct();
     }
 
     private I0016Message createBareMinimumI0016Message() {
@@ -71,9 +103,9 @@ public class I0016DeletionParserTest {
 
     private I0016Message.Article createBareMinimumArticle() {
         final I0016Message.Article article = new I0016Message.Article();
-        article.setArticleNo("000000021200085999");
-        article.setArticleCategory("02");
-        article.setUomList(new ArrayList<>());
+        article.setArticleNo(EXPECTED_PRODUCT.getProductId());
+        article.setArticleCategory(CREATION_STATUS_TO_SAVE);
+        article.setUomList(createUomList());
         article.setHierarchyLevel(new ArrayList<>());
         return article;
     }
@@ -86,5 +118,45 @@ public class I0016DeletionParserTest {
         uom.setEan(Arrays.asList(ean));
         uomList.add(uom);
         return uomList;
+    }
+
+    private void parseMessage() {
+        deletionIds = i0016DeletionParser.parse(message);
+    }
+
+    private void setMessageCreationStatus(final String creationStatus) {
+        final I0016Message.Article article = getArticleFromMessage();
+        article.setCreationStatus(creationStatus);
+    }
+
+    private void emptyMessageUomList() {
+        final I0016Message.Article article = getArticleFromMessage();
+        article.setUomList(Collections.emptyList());
+    }
+
+    private void setMessageIntlArticleNo(final String intlArticleNo) {
+        final I0016Message.Article article = getArticleFromMessage();
+        article.getUomList().get(0).getEan().get(0).setIntlArticleNo(intlArticleNo);
+    }
+
+    private I0016Message.Article getArticleFromMessage() {
+        return message.getPayload().getArticleHeader().getArticle().get(0);
+    }
+
+    private void mockExistingProduct(final Product product) {
+        when(repository.findByProductId(product.getProductId())).thenReturn(product);
+    }
+
+    private void mockNonExistingProduct(final Product product) {
+        when(repository.findByProductId(product.getProductId())).thenReturn(null);
+    }
+
+    private void assertResponseContainsOnlyExpectedProduct() {
+        assertEquals(1, deletionIds.size());
+        assertEquals(EXPECTED_PRODUCT.getProductId(), deletionIds.get(0));
+    }
+
+    private void assertResponseIsEmpty() {
+        assertEquals(0, deletionIds.size());
     }
 }

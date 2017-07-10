@@ -6,6 +6,7 @@ import org.junit.Test;
 
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.List;
 
 import static org.junit.Assert.assertEquals;
@@ -19,6 +20,8 @@ public class I0016UpdateParserTest {
 	private static final String N_STRING = "N";
 
 	private static final String NON_EMPTY_STRING = "Description here";
+
+	private static final String CREATION_STATUS_NOT_TO_SAVE = "08";
 
 	private I0016UpdateParser i0016UpdateParser = new I0016UpdateParser();
 
@@ -179,6 +182,13 @@ public class I0016UpdateParserTest {
 		final I0016Message.UoMArtText uoMArtText = new I0016Message.UoMArtText();
 		uoMArtText.setUoMArticleDesc("This is Till Desc");
 		uom.setUoMArtText(uoMArtText);
+
+		I0016Message.Ean ean = new I0016Message.Ean();
+		ean.setIntlArticleNo("123456");
+		List<I0016Message.Ean> eanList = new ArrayList<>();
+		eanList.add(ean);
+		uom.setEan(eanList);
+
 		uomList.add(uom);
 		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setBaseUoM("EA");
 		final I0016Message.ArticleDescription articleDescription = new I0016Message.ArticleDescription();
@@ -227,6 +237,37 @@ public class I0016UpdateParserTest {
 		assertTrue("Barcode type is not matching the inputted barcode", "1231231231231".equals(resultProductList.get(0).getBarcodes().get(Product.BarcodeType.EAN13)));
 	}
 
+	@Test
+	public void shouldParseProductWithExpectedAttributes() {
+		final I0016Message sapMessage = createBareMinimumI0016Message();
+		final List<Product> resultProductList = i0016UpdateParser.parse(sapMessage);
+		assertEquals(1, resultProductList.size());
+	}
+
+	@Test
+	public void shouldNotParseProductWithCreationStatusNotToSave() {
+		final I0016Message sapMessage = createBareMinimumI0016Message();
+		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setCreationStatus(CREATION_STATUS_NOT_TO_SAVE);
+		final List<Product> resultProductList = i0016UpdateParser.parse(sapMessage);
+		assertEquals(0, resultProductList.size());
+	}
+
+	@Test
+	public void shouldNotParseProductWithoutUom() {
+		final I0016Message sapMessage = createBareMinimumI0016Message();
+		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setUomList(Collections.emptyList());
+		final List<Product> resultProductList = i0016UpdateParser.parse(sapMessage);
+		assertEquals(0, resultProductList.size());
+	}
+
+	@Test
+	public void shouldNotParseProductWithIntlArticleNo() {
+		final I0016Message sapMessage = createBareMinimumI0016Message();
+		sapMessage.getPayload().getArticleHeader().getArticle().get(0).getUomList().get(0).getEan().get(0).setIntlArticleNo(null);
+		final List<Product> resultProductList = i0016UpdateParser.parse(sapMessage);
+		assertEquals(0, resultProductList.size());
+	}
+
 	private I0016Message createBareMinimumI0016Message() {
 		final I0016Message message = new I0016Message();
 		final I0016Message.Payload payload = new I0016Message.Payload();
@@ -243,7 +284,8 @@ public class I0016UpdateParserTest {
 	private I0016Message.Article createBareMinimumArticle() {
 		final I0016Message.Article article = new I0016Message.Article();
 		article.setArticleCategory("02");
-		article.setUomList(new ArrayList<>());
+		article.setCreationStatus("05");
+		article.setUomList(createUomList());
 		article.setHierarchyLevel(new ArrayList<>());
 		return article;
 	}

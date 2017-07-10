@@ -27,7 +27,7 @@ public class I0016DeletionParser {
     }
 
     private boolean isArticleToDelete(final I0016Message.Article article) {
-        return ParserUtils.articleShouldBeSaved(article) ? repository.findByProductId(article.getArticleNo()) != null : false;
+        return ParserUtils.articleShouldBeSaved(article) ? false : repository.findByProductId(article.getArticleNo()) != null;
     }
 
     public void setRepository(final ProductRepository repository) {
