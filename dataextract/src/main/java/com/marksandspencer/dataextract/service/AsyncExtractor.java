@@ -3,21 +3,17 @@ package com.marksandspencer.dataextract.service;
 import com.marksandspencer.blob.service.CloudBlobService;
 import com.marksandspencer.dataextract.configuration.ProductConfig;
 import com.marksandspencer.dataextract.domain.ExtractStatus;
-import com.marksandspencer.dataextract.domain.Product;
+import com.marksandspencer.dataextract.exception.ChunkExtractException;
 import com.marksandspencer.dataextract.exception.NoExtractCreatedException;
 import com.marksandspencer.dataextract.helper.ExtractUtility;
-import com.marksandspencer.dataextract.repository.ProductRepository;
 import org.apache.commons.logging.Log;
 import org.apache.commons.logging.LogFactory;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.scheduling.annotation.Async;
 import org.springframework.scheduling.annotation.AsyncResult;
 import org.springframework.stereotype.Service;
 
-import java.time.Duration;
-import java.time.Instant;
 import java.util.List;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ExecutorService;
@@ -33,31 +29,31 @@ public class AsyncExtractor {
 
 	private final Log logger = LogFactory.getLog(getClass());
 
-	private final ProductRepository productRepository;
-
 	private final CloudBlobService cloudBlobService;
-
-	private final ExtractUtility extractUtility;
 
 	private final DataExtractStatusHelper statusHelper;
 
+	private final ExtractUtility extractUtility;
+
 	private final Chunker chunker;
+
+	private final ChunkExtractor chunkExtractor;
 
 	private final ProductConfig productConfig;
 
 	@Autowired
 	public AsyncExtractor(
-			ProductRepository productRepository,
 			CloudBlobService cloudBlobService,
-			ExtractUtility extractUtility,
 			DataExtractStatusHelper statusHelper,
+			ExtractUtility extractUtility,
 			Chunker chunker,
+			ChunkExtractor chunkExtractor,
 			ProductConfig productConfig) {
-		this.productRepository = productRepository;
 		this.cloudBlobService = cloudBlobService;
-		this.extractUtility = extractUtility;
 		this.statusHelper = statusHelper;
+		this.extractUtility = extractUtility;
 		this.chunker = chunker;
+		this.chunkExtractor = chunkExtractor;
 		this.productConfig = productConfig;
 	}
 
@@ -73,61 +69,35 @@ public class AsyncExtractor {
 
 			ExecutorService executor = Executors.newFixedThreadPool(productConfig.getQueryThreadNo());
 
-			pageRequests.forEach(pageRequest -> executor.execute(() -> extractChunk(pageRequest, chunkExtractFiles)));
+			pageRequests.forEach(pageRequest -> executor.execute(() -> extractChunkWithRetry(pageRequest, chunkExtractFiles)));
 
 			executor.shutdown();
 
 			executor.awaitTermination(productConfig.getEstimatedTimeToCreateInSec() * 2, TimeUnit.SECONDS);
 
-			//TODO: commented until self-healing is added
-//			Assert.isTrue(pageRequests.size() == chunkExtractFiles.size());
-			logger.debug("Processed chunks: " + chunkExtractFiles);
+			if (pageRequests.size() != chunkExtractFiles.size()) {
+				//TODO: provide the failed chunks number instead of just an overall number
+				throw new ChunkExtractException("Some chunks failed. Successful: " + chunkExtractFiles.size() + " out of: " + pageRequests.size());
+			}
+
+			logger.debug("Processed chunks: No: " + chunkExtractFiles.size() + "; Details: " + chunkExtractFiles);
 
 			//TODO: provide the chunk files in order to be more future proof (atm not a req, but easily can be)
 			String mergedExtractFilePath = extractUtility.mergeJsonArrayChunkFiles(chunkExtractFiles.values());
-			logger.debug("Merged extract file: " + mergedExtractFilePath);
 
-			logger.debug("Uploading extract");
+			logger.debug("Uploading merged extract: " + mergedExtractFilePath);
 			cloudBlobService.uploadDataExtract(mergedExtractFilePath);
 
-			statusHelper.setExtractionStatus(COMPLETED);
+			setExtractStatusWithRetry(COMPLETED);
 
 			//TODO: cleaning up files? (could be based on env config)
 		} catch (Throwable throwable) {
-			logger.error("Extraction failed", throwable);
+			logger.error("Data extract failed", throwable);
 
 			setExtractionStatusIgnoreError(FAILED);
 			throw new NoExtractCreatedException(throwable.getMessage());
 		}
 		return new AsyncResult<>("");
-	}
-
-	private void extractChunk(Pageable pageRequest, ConcurrentHashMap chunkExtractFiles) {
-		try {
-			logger.info("Chunk [" + pageRequest.getPageNumber() + "] started"); //TODO: Probably not needed once chunk processing is outside
-
-			Instant startTime = Instant.now(); //TODO: Not needed after the test phase
-
-			Page<Product> productPage = productRepository.findAll(pageRequest);
-
-			Instant endTime = Instant.now(); //TODO: This is not needed after the test phase
-
-			logger.debug("Chunk [" + pageRequest.getPageNumber() + "] duration : " + Duration.between(startTime, endTime)); //TODO: Not needed after the test phase
-
-			List<Product> products = productPage.getContent();
-
-			String jsonExtractFilePath = extractUtility.createJsonFile(products);
-			logger.debug("Extract file for chunk [" + pageRequest.getPageNumber() + "]: " + jsonExtractFilePath);
-
-			chunkExtractFiles.put(pageRequest, jsonExtractFilePath);
-
-			logger.info("Chunk [" + pageRequest.getPageNumber() + "] finished"); //TODO: Probably not needed once chunk processing is outside
-		} catch (Throwable throwable) {
-			logger.error("Error for chunk [" + pageRequest.getPageNumber() + "]", throwable);
-			//Need to re-throw the exception as RuntimeException because the caller cannot handle methods references with checked exceptions
-			//TODO: commented out temp until self healing is added
-//			throw new RuntimeExceptionWrapper(throwable);
-		}
 	}
 
 	/**
@@ -140,6 +110,53 @@ public class AsyncExtractor {
 			statusHelper.setExtractionStatus(status);
 		} catch (Throwable throwable) {
 			logger.warn("Failed to set extract status to `" + status, throwable);
+		}
+	}
+
+	private void setExtractStatusWithRetry(ExtractStatus status) {
+		int maxAttempts = productConfig.getMaxAttempts();
+
+		for (int attempt = 1; attempt <= maxAttempts; attempt++) {
+			try {
+				statusHelper.setExtractionStatus(status);
+				break;
+			} catch (Throwable throwable) {
+				if (attempt < maxAttempts) {
+					logger.warn("Failed to set extract status to '" + status + "'. Attempt: " + attempt, throwable);
+					waitBetweenAttempts();
+				} else {
+					logger.error("Failed to set extract status to '" + status + "'. Max attempts reached: " + maxAttempts, throwable);
+					throw throwable;
+				}
+			}
+		}
+	}
+
+	private void extractChunkWithRetry(Pageable pageRequest, ConcurrentHashMap chunkExtractFiles) {
+		int maxAttempts = productConfig.getMaxAttempts();
+
+		for (int attempt = 1; attempt <= maxAttempts; attempt++) {
+			try {
+				chunkExtractor.extractChunk(pageRequest, chunkExtractFiles);
+				break;
+			} catch (Throwable throwable) {
+				if (attempt < maxAttempts) {
+					logger.warn("Extract failed for chunk [" + pageRequest.getPageNumber() + "]. Attempt: " + attempt, throwable);
+					waitBetweenAttempts();
+				} else {
+					logger.error("Extract failed for chunk [" + pageRequest.getPageNumber() + "]. Max attempts reached: " + maxAttempts, throwable);
+					throw throwable;
+
+				}
+			}
+		}
+	}
+
+	private void waitBetweenAttempts() {
+		try {
+			Thread.sleep(productConfig.getWaitBetweenAttemptsMs());
+		} catch (InterruptedException e) {
+			e.printStackTrace();
 		}
 	}
 

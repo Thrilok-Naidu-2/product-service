@@ -46,7 +46,6 @@ public class Chunker {
 		int offset = 0; //This will take effect only if test mode is enabled. Not the nicest mixing with prod code, would be good to improve later
 
 		if (productConfig.isTestMode()) {
-			//TODO: test these
 			offset = productConfig.getFirstPage();
 			int maxNumOfPages = productConfig.getMaxNumOfPages();
 

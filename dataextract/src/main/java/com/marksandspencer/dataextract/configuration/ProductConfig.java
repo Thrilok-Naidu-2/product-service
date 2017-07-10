@@ -25,6 +25,12 @@ public class ProductConfig {
     @NotNull
     private int queryThreadNo;
 
+    @NotNull
+    private int maxAttempts;
+
+    @NotNull
+    private int waitBetweenAttemptsMs;
+
     private boolean testMode = false;
 
     private int firstPage = 0;
@@ -94,5 +100,21 @@ public class ProductConfig {
 
     public void setMaxNumOfPages(final int maxNumOfPages) {
         this.maxNumOfPages = maxNumOfPages;
+    }
+
+    public int getMaxAttempts() {
+        return maxAttempts;
+    }
+
+    public void setMaxAttempts(final int maxAttempts) {
+        this.maxAttempts = maxAttempts;
+    }
+
+    public int getWaitBetweenAttemptsMs() {
+        return waitBetweenAttemptsMs;
+    }
+
+    public void setWaitBetweenAttemptsMs(final int waitBetweenAttemptsMs) {
+        this.waitBetweenAttemptsMs = waitBetweenAttemptsMs;
     }
 }
