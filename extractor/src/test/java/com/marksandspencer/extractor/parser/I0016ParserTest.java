@@ -24,6 +24,10 @@ public class I0016ParserTest {
 	
 	private final String barcodeShort = "12345";
 
+	private final String barcodeMed = "12345678";
+
+	private final String barcodeLong = "1231231231231";
+
 //	@BeforeClass
 //	public void setup() {
 //		i0016Parser = new I0016Parser();
@@ -225,7 +229,7 @@ public class I0016ParserTest {
 		final I0016Message sapMessage = createBareMinimumI0016Message();
 		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setUomList(createUomList());
 		final List<Product> resultProductList = i0016Parser.parse(sapMessage);
-		assertEquals("Barcode type UPC is not matching the inputted barcode", "12345678", resultProductList.get(0).getBarcodes().get(Product.BarcodeType.UPC));
+		assertEquals("Barcode type UPC is not matching the inputted barcode", barcodeMed, resultProductList.get(0).getBarcodes().get(Product.BarcodeType.UPC));
 	}
 
 	@Test
@@ -234,7 +238,7 @@ public class I0016ParserTest {
 		final List<I0016Message.Uom> list = createUomList();
 		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setUomList(list);
 		final List<Product> resultProductList = i0016Parser.parse(sapMessage);
-		assertEquals("Barcode type EAN13 is not matching the inputted barcode", "1231231231231", resultProductList.get(0).getBarcodes().get(Product.BarcodeType.EAN13));
+		assertEquals("Barcode type EAN13 is not matching the inputted barcode", barcodeLong, resultProductList.get(0).getBarcodes().get(Product.BarcodeType.EAN13));
 	}
 
 	@Test
@@ -263,8 +267,8 @@ public class I0016ParserTest {
 		final List<Product> resultProductList = i0016Parser.parse(sapMessage);
 		assertEquals("Barcode type SHORTCODE is not matching the inputted barcode", barcodeShort, resultProductList.get(0).getBarcodes().get(Product.BarcodeType.SHORTCODE));
 		assertEquals("Barcode type EAN8 is not matching the inputted barcode", barcodeShort, resultProductList.get(0).getBarcodes().get(Product.BarcodeType.EAN8));
-		assertEquals("Barcode type EAN13 is not matching the inputted barcode", "1231231231231", resultProductList.get(0).getBarcodes().get(Product.BarcodeType.EAN13));
-		assertEquals("Barcode type UPC is not matching the inputted barcode", "12345678", resultProductList.get(0).getBarcodes().get(Product.BarcodeType.UPC));
+		assertEquals("Barcode type EAN13 is not matching the inputted barcode", barcodeLong, resultProductList.get(0).getBarcodes().get(Product.BarcodeType.EAN13));
+		assertEquals("Barcode type UPC is not matching the inputted barcode", barcodeMed, resultProductList.get(0).getBarcodes().get(Product.BarcodeType.UPC));
 	}
 
 	@Test
@@ -331,9 +335,9 @@ public class I0016ParserTest {
 		final I0016Message.Ean ean2 = new I0016Message.Ean();
 		final I0016Message.Ean ean3 = new I0016Message.Ean();
 		final I0016Message.Ean ean4 = new I0016Message.Ean();
-		ean.setIntlArticleNo("12345678");
+		ean.setIntlArticleNo(barcodeMed);
 		ean.setIntlArticleNoCat("Z1");
-		ean2.setIntlArticleNo("1231231231231");
+		ean2.setIntlArticleNo(barcodeLong);
 		ean2.setIntlArticleNoCat("Z4");
 		ean3.setIntlArticleNo(barcodeShort);
 		ean3.setIntlArticleNoCat("Z3");
