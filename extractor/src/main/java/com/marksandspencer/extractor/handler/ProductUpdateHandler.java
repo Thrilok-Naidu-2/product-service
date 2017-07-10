@@ -45,16 +45,12 @@ public class ProductUpdateHandler {
 
     public static final String version = "v1/";
 
-    public void processMessageUnderConditions(final Product product) {
-        final Product existingProduct = productRepository.findByProductId(product.getProductId());
-        processMessageIfMoreRecentThanExisting(product, existingProduct);
-    }
-
     public void deleteProductsWithIds(final List<String> ids) {
         ids.stream().forEach(id -> productRepository.delete(id));
     }
 
-    public void processMessageIfMoreRecentThanExisting(final Product product, final Product existingProduct) {
+    public void processMessageIfMoreRecentThanExisting(final Product product) {
+        final Product existingProduct = productRepository.findByProductId(product.getProductId());
         if (productIsMoreRecentThanProduct(product, existingProduct)) {
             processMessage(product, existingProduct);
         }
@@ -70,15 +66,35 @@ public class ProductUpdateHandler {
     }
 
     public void processMessage(final Product product, final Product existingProduct) {
+        processProduct(product);
+        processEvent(product, existingProduct);
+    }
+
+    private void processProduct(final Product product) {
         productRepository.save(product);
-        if (existingProduct != null) {
-            final ProductUpdateEvent event = buildUpdateEvent(product, existingProduct);
-            if (event.getEventMetaData() != null
-                    && event.getEventMetaData().getChangedAttributes() != null
-                    && event.getEventMetaData().getChangedAttributes().size() > 0) {
-                emitUpdateEvent(event);
-            }
+    }
+
+    private void processEvent(final Product product, final Product existingProduct) {
+        if (shouldSendEventForProduct(existingProduct)) {
+            sendEvent(product, existingProduct);
         }
+    }
+
+    private void sendEvent(final Product product, final Product existingProduct) {
+        final ProductUpdateEvent event = buildUpdateEvent(product, existingProduct);
+        if (shouldSendEvent(event)) {
+            emitUpdateEvent(event);
+        }
+    }
+
+    private boolean shouldSendEventForProduct(final Product existingProduct) {
+        return existingProduct != null;
+    }
+
+    private boolean shouldSendEvent(final ProductUpdateEvent event) {
+        return event.getEventMetaData() != null
+                && event.getEventMetaData().getChangedAttributes() != null
+                && event.getEventMetaData().getChangedAttributes().size() > 0;
     }
 
     private Diff findDelta(final Product product, final Product existingProduct) {

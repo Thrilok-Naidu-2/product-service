@@ -106,7 +106,7 @@ public class Listener {
 
         for (Product product : productList) {
             logger.info("Storing product " + index + " of " + productSize + " products. The current product's productID is: " + product.getProductId());
-            productUpdateHandler.processMessageUnderConditions(product);
+            productUpdateHandler.processMessageIfMoreRecentThanExisting(product);
             logger.info("Product with product ID: " + product.getProductId() + " saved successfully");
 
             index++;
