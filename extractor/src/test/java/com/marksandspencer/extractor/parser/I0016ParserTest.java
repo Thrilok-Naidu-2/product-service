@@ -21,6 +21,8 @@ public class I0016ParserTest {
 	private static final String NON_EMPTY_STRING = "Description here";
 
 	private I0016Parser i0016Parser = new I0016Parser();
+	
+	private final String barcodeShort = "12345";
 
 //	@BeforeClass
 //	public void setup() {
@@ -223,7 +225,7 @@ public class I0016ParserTest {
 		final I0016Message sapMessage = createBareMinimumI0016Message();
 		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setUomList(createUomList());
 		final List<Product> resultProductList = i0016Parser.parse(sapMessage);
-		assertTrue("Barcode type is not matching the inputted barcode", "12345678".equals(resultProductList.get(0).getBarcodes().get(Product.BarcodeType.UPC)));
+		assertEquals("Barcode type UPC is not matching the inputted barcode", "12345678", resultProductList.get(0).getBarcodes().get(Product.BarcodeType.UPC));
 	}
 
 	@Test
@@ -232,7 +234,7 @@ public class I0016ParserTest {
 		final List<I0016Message.Uom> list = createUomList();
 		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setUomList(list);
 		final List<Product> resultProductList = i0016Parser.parse(sapMessage);
-		assertTrue("Barcode type is not matching the inputted barcode", "1231231231231".equals(resultProductList.get(0).getBarcodes().get(Product.BarcodeType.EAN13)));
+		assertEquals("Barcode type EAN13 is not matching the inputted barcode", "1231231231231", resultProductList.get(0).getBarcodes().get(Product.BarcodeType.EAN13));
 	}
 
 	@Test
@@ -241,7 +243,7 @@ public class I0016ParserTest {
 		final List<I0016Message.Uom> list = createUomList();
 		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setUomList(list);
 		final List<Product> resultProductList = i0016Parser.parse(sapMessage);
-		assertTrue("Barcode type is not matching the inputted barcode", "12345".equals(resultProductList.get(0).getBarcodes().get(Product.BarcodeType.EAN8)));
+		assertEquals("Barcode type EAN8 is not matching the inputted barcode", barcodeShort, resultProductList.get(0).getBarcodes().get(Product.BarcodeType.EAN8));
 	}
 
 	@Test
@@ -250,7 +252,26 @@ public class I0016ParserTest {
 		final List<I0016Message.Uom> list = createUomList();
 		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setUomList(list);
 		final List<Product> resultProductList = i0016Parser.parse(sapMessage);
-		assertTrue("Barcode type is not matching the inputted barcode", "12345".equals(resultProductList.get(0).getBarcodes().get(Product.BarcodeType.SHORTCODE)));
+		assertEquals("Barcode type ShortCode is not matching the inputted barcode", barcodeShort, resultProductList.get(0).getBarcodes().get(Product.BarcodeType.SHORTCODE));
+	}
+
+	@Test
+	public void ealBarcodeShouldGiveMultipleTypes() {
+		final I0016Message sapMessage = createBareMinimumI0016Message();
+		final List<I0016Message.Uom> list = createUomList();
+		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setUomList(list);
+		final List<Product> resultProductList = i0016Parser.parse(sapMessage);
+		assertEquals("Barcode type SHORTCODE is not matching the inputted barcode", barcodeShort, resultProductList.get(0).getBarcodes().get(Product.BarcodeType.SHORTCODE));
+		assertEquals("Barcode type EAN8 is not matching the inputted barcode", barcodeShort, resultProductList.get(0).getBarcodes().get(Product.BarcodeType.EAN8));
+		assertEquals("Barcode type EAN13 is not matching the inputted barcode", "1231231231231", resultProductList.get(0).getBarcodes().get(Product.BarcodeType.EAN13));
+		assertEquals("Barcode type UPC is not matching the inputted barcode", "12345678", resultProductList.get(0).getBarcodes().get(Product.BarcodeType.UPC));
+	}
+
+	@Test
+	public void eanBarcodeShouldNotFailWithoutUomList() {
+		final I0016Message sapMessage = createBareMinimumI0016Message();
+		final List<Product> resultProductList = i0016Parser.parse(sapMessage);
+		assertEquals("No barcode message fails to produce empty list", 0, resultProductList.get(0).getBarcodes().size());
 	}
 
 	@Test
@@ -259,9 +280,10 @@ public class I0016ParserTest {
 		final I0016Message.Size size = createSizeObject();
 		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setSize(size);
 		final List<Product> resultProductList = i0016Parser.parse(sapMessage);
-		assertTrue("Primary Size Description Missing", "PrimaryDesc".equals(resultProductList.get(0).getSize().get(Product.SizeType.primarySizeDesc)));
-		assertTrue("Primary Size Index Missing", "0".equals(resultProductList.get(0).getSize().get(Product.SizeType.primarySizeIndex)));
+		assertEquals("Primary Size Description Missing", "PrimaryDesc", resultProductList.get(0).getSize().get(Product.SizeType.primarySizeDesc));
+		assertEquals("Primary Size Index Missing", "0", resultProductList.get(0).getSize().get(Product.SizeType.primarySizeIndex));
 	}
+
 
 	@Test
 	public void sizeShouldGivesecondarySizeIndexAndDesc() {
@@ -269,8 +291,16 @@ public class I0016ParserTest {
 		final I0016Message.Size size = createSizeObject();
 		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setSize(size);
 		final List<Product> resultProductList = i0016Parser.parse(sapMessage);
-		assertTrue("Secondary Size Description Missing", "SecondaryDesc".equals(resultProductList.get(0).getSize().get(Product.SizeType.secondarySizeDesc)));
-		assertTrue("Secondary Size Index Missing", "1".equals(resultProductList.get(0).getSize().get(Product.SizeType.secondarySizeIndex)));
+		assertEquals("Secondary Size Description Missing", "SecondaryDesc", resultProductList.get(0).getSize().get(Product.SizeType.secondarySizeDesc));
+		assertEquals("Secondary Size Index Missing", "1", resultProductList.get(0).getSize().get(Product.SizeType.secondarySizeIndex));
+	}
+
+	@Test
+	public void sizeShouldNotFailIfNoSizeGiven() {
+		final I0016Message sapMessage = createBareMinimumI0016Message();
+		final List<Product> resultProductList = i0016Parser.parse(sapMessage);
+		assertEquals("Size Object not returned as empty map", 0, resultProductList.get(0).getSize().size());
+
 	}
 
 	private I0016Message createBareMinimumI0016Message() {
@@ -305,9 +335,9 @@ public class I0016ParserTest {
 		ean.setIntlArticleNoCat("Z1");
 		ean2.setIntlArticleNo("1231231231231");
 		ean2.setIntlArticleNoCat("Z4");
-		ean3.setIntlArticleNo("12345");
+		ean3.setIntlArticleNo(barcodeShort);
 		ean3.setIntlArticleNoCat("Z3");
-		ean4.setIntlArticleNo("12345");
+		ean4.setIntlArticleNo(barcodeShort);
 		ean4.setIntlArticleNoCat("ZB");
 		uom.setEan(Arrays.asList(ean, ean2, ean3, ean4));
 		uomList.add(uom);
