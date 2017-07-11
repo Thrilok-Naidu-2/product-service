@@ -41,6 +41,7 @@ import java.util.Map;
         "strokeNumber",
         "hierarchyLevel8",
         "colourCode",
+        "colourDesc",
         "alcoholPercentage",
         "productRestrictions",
         "productCustomTax",
@@ -98,6 +99,9 @@ public class Product {
 
     @JsonProperty
     private String colourCode;
+
+    @JsonProperty
+    private String colourDesc;
 
     @JsonProperty
     private ProductCustomTax productCustomTax;
@@ -260,6 +264,15 @@ public class Product {
         this.size = size;
     }
 
+
+    public String getColourDesc() {
+        return colourDesc;
+    }
+
+    public void setColourDesc(String colourDesc) {
+        this.colourDesc = colourDesc;
+    }
+
     @Override
 	public boolean equals(final Object o) {
 		if (this == o) {
@@ -286,6 +299,7 @@ public class Product {
                 .append(strokeNumber, product.strokeNumber)
                 .append(hierarchyLevel8, product.hierarchyLevel8)
                 .append(colourCode, product.colourCode)
+                .append(colourDesc, product.colourDesc)
                 .append(productCustomTax, product.productCustomTax)
                 .append(productDescriptions, product.productDescriptions)
                 .append(alcoholPercentage, product.alcoholPercentage)
@@ -310,6 +324,7 @@ public class Product {
                 .append(strokeNumber)
                 .append(hierarchyLevel8)
                 .append(colourCode)
+                .append(colourDesc)
                 .append(productCustomTax)
                 .append(productDescriptions)
                 .append(alcoholPercentage)
@@ -334,6 +349,7 @@ public class Product {
                 + ", strokeNumber='" + strokeNumber + '\''
                 + ", hierarchyLevel8='" + hierarchyLevel8 + '\''
                 + ", colourCode='" + colourCode + '\''
+                + ", colourDesc='" + colourDesc + '\''
                 + ", productCustomTax=" + productCustomTax
                 + ", productDescriptions=" + productDescriptions
                 + ", alcoholPercentage='" + alcoholPercentage + '\''

@@ -145,6 +145,9 @@ public class I0016Message {
         @XStreamAlias("ColourCode")
         private String colourCode;
 
+        @XStreamAlias("ColourDesc")
+        private String colourDesc;
+
         @XStreamAlias("ARMethodOutlets")
         private String aRMethodOutlets;
 
@@ -330,8 +333,15 @@ public class I0016Message {
             this.secondarySizeIndex = secondarySizeIndex;
         }
 
+        public String getColourDesc() {
+            return colourDesc;
+        }
 
-//        public List<Site> getSite() {
+        public void setColourDesc(String colourDesc) {
+            this.colourDesc = colourDesc;
+        }
+
+        //        public List<Site> getSite() {
 //            return site;
 //        }
 //

@@ -36,6 +36,7 @@ import java.util.Map;
         "strokeNumber",
         "hierarchyLevel8",
         "colourCode",
+        "colourDesc",
         "outletProduct",
         "productCustomTax",
         "productDescriptions",
@@ -56,6 +57,7 @@ import java.util.Map;
         "strokeNumber",
         "hierarchyLevel8",
         "colourCode",
+        "colourDesc",
         "outletProduct",
         "productCustomTax",
         "productDescriptions",
@@ -122,6 +124,10 @@ public class Product {
     @JsonProperty
     @XStreamAlias("HierarchyLevel8")
     private String hierarchyLevel8;
+
+    @JsonProperty
+    @XStreamAlias("ColourDesc")
+    private String colourDesc;
 
     @JsonProperty
     @XStreamAlias("ColourCode")
@@ -301,6 +307,14 @@ public class Product {
         this.size = size;
     }
 
+    public String getColourDesc() {
+        return colourDesc;
+    }
+
+    public void setColourDesc(String colourDesc) {
+        this.colourDesc = colourDesc;
+    }
+
     @Override
     public boolean equals(final Object o) {
         if (this == o) {
@@ -333,6 +347,7 @@ public class Product {
                 .append(alcoholPercentage, product.alcoholPercentage)
                 .append(productRestrictions, product.productRestrictions)
                 .append(size, product.size)
+                .append(colourDesc, product.colourDesc)
                 .isEquals();
     }
 
@@ -358,6 +373,7 @@ public class Product {
                 .append(alcoholPercentage)
                 .append(productRestrictions)
                 .append(size)
+                .append(colourDesc)
                 .toHashCode();
     }
 
@@ -377,6 +393,7 @@ public class Product {
                 + ", strokeNumber='" + strokeNumber + '\''
                 + ", hierarchyLevel8='" + hierarchyLevel8 + '\''
                 + ", colourCode='" + colourCode + '\''
+                + ", colourDesc='" + colourDesc + '\''
                 + ", outletProduct='" + outletProduct + '\''
                 + ", productCustomTax='" + (productCustomTax != null ? productCustomTax.toString() : "") + '\''
                 + ", productDescriptions='" + productDescriptions.toString() + '\''

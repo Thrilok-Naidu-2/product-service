@@ -104,6 +104,8 @@ public class ProductFactory {
 		SIZE.setPrimarySizeIndex("00");
 		SIZE.setSecondarySizeDesc("secondary");
 		SIZE.setSecondarySizeIndex("01");
+		product.setSize(SIZE);
+		product.setColourDesc("RED");
 		return product;
 	}
 }

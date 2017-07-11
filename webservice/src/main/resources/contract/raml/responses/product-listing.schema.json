@@ -50,6 +50,9 @@
     "colourCode": {
       "type": "string"
     },
+    "colourDesc": {
+      "type": "string"
+    },
     "size":{
       "type":"object",
       "properties":{

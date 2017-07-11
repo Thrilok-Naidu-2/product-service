@@ -90,6 +90,7 @@ public class I0016Parser {
 		product.setLastChange(article.getLastChange() != null ? formatDate(article.getLastChange()) : null);
 		product.setStatus(ProductConstants.statusCodeMap.get(article.getCreationStatus()));
 		product.setStrokeNumber(trimField(article.getStrokeNumber()));
+		product.setColourDesc(trimField(article.getColourDesc()));
 		product.setColourCode(trimField(article.getColourCode()));
 		// If the article AnR field contains any value then set outlets to Y, otherwise it will be N
 		product.setOutletProduct(article.getaRMethodOutlets() != null && !article.getaRMethodOutlets().isEmpty() ? "Y" : "N");

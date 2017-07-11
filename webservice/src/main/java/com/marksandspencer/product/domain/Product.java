@@ -112,6 +112,9 @@ public class Product {
     private String colourCode;
 
     @JsonProperty
+    private String colourDesc;
+
+    @JsonProperty
     private String alcoholPercentage;
 
     @JsonProperty
@@ -246,6 +249,14 @@ public class Product {
 
     public void setSize(Size size) {
         this.size = size;
+    }
+
+    public String getColourDesc() {
+        return colourDesc;
+    }
+
+    public void setColourDesc(String colourDesc) {
+        this.colourDesc = colourDesc;
     }
 
     @Override

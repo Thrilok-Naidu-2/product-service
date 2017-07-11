@@ -281,6 +281,7 @@ public class ProductFactory {
 		size.setSecondarySizeDesc("secondary");
 		size.setSecondarySizeIndex("01");
 		product.setSize(size);
+		product.setColourDesc("RED");
 		return product;
 	}
 

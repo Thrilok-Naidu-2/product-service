@@ -123,6 +123,17 @@ public class I0016ParserTest {
 	}
 
 	@Test
+	public void checkWhitespaceIsRemovedFromColourDesc() {
+		final I0016Message sapMessage = createBareMinimumI0016Message();
+		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setaRMethodOutlets(NON_EMPTY_STRING);
+		final I0016Message.Article article = createBareMinimumArticle();
+		article.setColourDesc(" red ");
+		sapMessage.getPayload().getArticleHeader().getArticle().add(article);
+		final List<Product> resultProductList = i0016Parser.parse(sapMessage);
+		assertTrue("ColourCode should not have any whitespace.", "red".equals(resultProductList.get(1).getColourDesc()));
+	}
+
+	@Test
 	public void oneBarcodeExpected() {
 		final I0016Message sapMessage = createBareMinimumI0016Message();
 		final List<I0016Message.Uom> uomList = new ArrayList<>();

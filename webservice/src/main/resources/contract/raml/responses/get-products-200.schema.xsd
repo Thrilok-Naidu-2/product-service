@@ -72,6 +72,7 @@
                             <xs:element name="strokeNumber" type="xs:string" minOccurs="1"/>
                             <xs:element name="hierarchyLevel8" type="xs:string" minOccurs="1"/>
                             <xs:element name="colourCode" type="xs:string" minOccurs="1"/>
+                            <xs:element name="colourDesc" type="xs:string" minOccurs="0"/>
                             <xs:element name="alcoholPercentage" type="xs:string" minOccurs="1"/>
                             <xs:element name="size">
                                 <xs:complexType>
