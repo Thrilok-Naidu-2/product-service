@@ -28,8 +28,8 @@ import java.util.Set;
 import java.util.concurrent.TimeUnit;
 import java.util.stream.Collectors;
 
+import static com.marksandspencer.helper.product.ParserUtils.isArticleCategoryToProcess;
 import static org.assertj.core.api.Assertions.assertThat;
-import static com.marksandspencer.helper.product.ProductUtils.isArticleCategoryToProcess;
 import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
 
 @RunWith(SpringRunner.class)
@@ -43,6 +43,10 @@ public class KafkaIntegrationTest {
     private static final String FILE_NAME_PRODUCT_OUTDATED = "sample-product-outdated.xml";
 
     private static final String FILE_NAME_PRODUCT_DUPLICATE_TIMESTAMP = "sample-product-duplicate.xml";
+
+    private static final String FILE_NAME_PRODUCT_08_STATUS = "sample-product-08-status.xml";
+
+    private static final String FILE_NAME_PRODUCT_NO_INTL_ARTICLE_NO = "sample-product-no-intl-article-no.xml";
 
     @Value("${kafka.topic}")
     private String topic;
@@ -62,6 +66,8 @@ public class KafkaIntegrationTest {
     private static KafkaTemplate<Product, String> template;
 
     private final List<ProductMessage> messages = new ArrayList<>();
+
+    private final List<Product> products = new ArrayList<>();
 
     @BeforeClass
     public static void setUpBeforeClass() throws Exception {
@@ -83,6 +89,8 @@ public class KafkaIntegrationTest {
     public void shouldAddProductFromKafkaMessage() throws InterruptedException {
         addMessageFromFile(FILE_NAME_PRODUCT);
 
+        processMessagesIntoProducts();
+
         assertNumberOfRepositoryUpdates(1);
     }
 
@@ -90,6 +98,8 @@ public class KafkaIntegrationTest {
     public void shouldUpdateProductFromKafkaMessage() throws InterruptedException {
         addMessageFromFile(FILE_NAME_PRODUCT);
         addMessageFromFile(FILE_NAME_PRODUCT_UPDATED);
+
+        processMessagesIntoProducts();
 
         assertNumberOfRepositoryUpdates(2);
     }
@@ -99,6 +109,8 @@ public class KafkaIntegrationTest {
         addMessageFromFile(FILE_NAME_PRODUCT);
         addMessageFromFile(FILE_NAME_PRODUCT_OUTDATED);
 
+        processMessagesIntoProducts();
+
         assertNumberOfRepositoryUpdates(1);
     }
 
@@ -107,13 +119,58 @@ public class KafkaIntegrationTest {
         addMessageFromFile(FILE_NAME_PRODUCT);
         addMessageFromFile(FILE_NAME_PRODUCT_DUPLICATE_TIMESTAMP);
 
+        processMessagesIntoProducts();
+
         assertNumberOfRepositoryUpdates(1);
     }
 
+    @Test
+    public void shouldNotAddProductWithStatus08() throws InterruptedException {
+        addMessageFromFile(FILE_NAME_PRODUCT_08_STATUS);
+
+        processMessagesIntoProducts();
+
+        assertNumberOfRepositoryUpdates(0);
+    }
+
+    @Test
+    public void shouldDeleteExistingProductWithStatus08() throws InterruptedException {
+        addMessageFromFile(FILE_NAME_PRODUCT);
+        addMessageFromFile(FILE_NAME_PRODUCT_08_STATUS);
+
+        processMessagesIntoProducts();
+
+        assertNumberOfRepositoryDeletions(1);
+    }
+
+    @Test
+    public void shouldNotAddProductWithoutIntlArticleNo() throws InterruptedException {
+        addMessageFromFile(FILE_NAME_PRODUCT_NO_INTL_ARTICLE_NO);
+
+        processMessagesIntoProducts();
+
+        assertNumberOfRepositoryUpdates(0);
+    }
+
+    @Test
+    public void shouldDeleteExistingProductWithoutIntlArticleNo() throws InterruptedException {
+        addMessageFromFile(FILE_NAME_PRODUCT);
+        addMessageFromFile(FILE_NAME_PRODUCT_NO_INTL_ARTICLE_NO);
+
+        processMessagesIntoProducts();
+
+        assertNumberOfRepositoryDeletions(1);
+    }
+
     private void assertNumberOfRepositoryUpdates(final int expectedUpdates) throws InterruptedException {
-        final List<Product> products = processMessagesIntoProducts();
-        final Set<String> differingAttributes = getDifferingAttributeInProducts(products);
+        final Set<String> differingAttributes = getDifferingAttributeInProducts();
         assertThat(differingAttributes.size()).isEqualTo(expectedUpdates);
+    }
+
+    private void assertNumberOfRepositoryDeletions(final int expectedDeletions) throws InterruptedException {
+        final Set<String> differingAttributes = getDifferingAttributeInProducts();
+        final int deletions = products.size() - differingAttributes.size();
+        assertThat(deletions).isEqualTo(expectedDeletions);
     }
 
     private void addMessageFromFile(final String fileName) {
@@ -139,13 +196,15 @@ public class KafkaIntegrationTest {
                 .collect(Collectors.toList());
     }
 
-    private List<Product> processMessagesIntoProducts() throws InterruptedException {
-        final List<Product> products = new ArrayList<>();
+    private void processMessagesIntoProducts() throws InterruptedException {
         for (final ProductMessage message : messages) {
             putMessageOnKafka(message.getMessage());
-            products.addAll(message.getProductIds().stream().map(productId -> findByProductId(productId)).collect(Collectors.toList()));
+            products.addAll(findProductsInRepositoryByMessage(message));
         }
-        return products;
+    }
+
+    private List<Product> findProductsInRepositoryByMessage(final ProductMessage message) {
+        return message.getProductIds().stream().map(productId -> findByProductId(productId)).collect(Collectors.toList());
     }
 
     private void putMessageOnKafka(final String message) throws InterruptedException {
@@ -158,8 +217,11 @@ public class KafkaIntegrationTest {
         return productRepository.findByProductId(productId);
     }
 
-    private Set<String> getDifferingAttributeInProducts(final List<Product> products) {
-        return products.stream().map(product -> product.getMerchandiseCat()).collect(Collectors.toSet());
+    private Set<String> getDifferingAttributeInProducts() {
+        return products.stream()
+                .filter(product -> product != null)
+                .map(product -> product.getMerchandiseCat())
+                .collect(Collectors.toSet());
     }
 
     private Set<String> getUniqueProductIdsFromMessages() {

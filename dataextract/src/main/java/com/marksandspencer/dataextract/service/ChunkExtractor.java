@@ -1,0 +1,49 @@
+package com.marksandspencer.dataextract.service;
+
+import com.marksandspencer.dataextract.domain.Product;
+import com.marksandspencer.dataextract.exception.RuntimeExceptionWrapper;
+import com.marksandspencer.dataextract.helper.ExtractUtility;
+import com.marksandspencer.dataextract.repository.ProductRepository;
+import org.apache.commons.logging.Log;
+import org.apache.commons.logging.LogFactory;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.stereotype.Component;
+
+import java.util.List;
+import java.util.concurrent.ConcurrentHashMap;
+
+@Component
+public class ChunkExtractor {
+
+	private final Log logger = LogFactory.getLog(getClass());
+
+	private final ProductRepository productRepository;
+
+	private final ExtractUtility extractUtility;
+
+	@Autowired
+	public ChunkExtractor(final ProductRepository productRepository, final ExtractUtility extractUtility) {
+		this.productRepository = productRepository;
+		this.extractUtility = extractUtility;
+	}
+
+	public void extractChunk(Pageable chunkRequest, ConcurrentHashMap<Pageable, String> chunksWithExtractFiles) {
+		try {
+			Page<Product> productChunk = productRepository.findAll(chunkRequest);
+
+			List<Product> products = productChunk.getContent();
+
+			String jsonExtractFilePath = extractUtility.createJsonFile(products);
+			logger.debug("Extract file for chunk [" + chunkRequest.getPageNumber() + "]: " + jsonExtractFilePath);
+
+			chunksWithExtractFiles.put(chunkRequest, jsonExtractFilePath);
+
+		} catch (Throwable throwable) {
+			//Need to re-throw the exception as RuntimeException because the caller cannot handle methods references with checked exceptions
+			throw new RuntimeExceptionWrapper(throwable);
+		}
+	}
+
+}
