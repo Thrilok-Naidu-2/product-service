@@ -5,6 +5,7 @@ import com.marksandspencer.extractor.domain.kafka.ProductConstants;
 import com.marksandspencer.extractor.domain.persistence.Product;
 import com.marksandspencer.extractor.domain.persistence.ProductCustomTax;
 import com.marksandspencer.extractor.domain.persistence.ProductRestrictions;
+import com.marksandspencer.helper.product.ParserUtils;
 import org.apache.commons.lang.StringUtils;
 import org.springframework.stereotype.Component;
 
@@ -18,34 +19,23 @@ import static com.marksandspencer.helper.common.CommonUtils.notEmptyCollection;
 import static com.marksandspencer.helper.common.CommonUtils.trimField;
 import static com.marksandspencer.helper.product.DateParserUtils.formatDate;
 import static com.marksandspencer.helper.product.DateParserUtils.formatDateTime;
-import static com.marksandspencer.helper.product.ProductUtils.isArticleCategoryToProcess;
 
 @Component
-public class I0016Parser {
+public class I0016UpdateParser {
 	private String hierarchyLevel8 = "08";
-
 
 	public List<Product> parse(final I0016Message i0016Message) {
 		final List<Product> productList = new ArrayList<>();
-		if (i0016Message.getPayload() != null
-				&& i0016Message.getPayload().getArticleHeader() != null
-				&& i0016Message.getPayload().getArticleHeader().getArticle() != null
-				&& i0016Message.getPayload().getArticleHeader().getArticle().size() > 0) {
+		final List<I0016Message.Article> articles = ParserUtils.getArticlesFromI0016Message(i0016Message);
+		for (I0016Message.Article article : articles) {
+			if (isArticleToUpdate(article)) {
+				final Product product = createProduct(i0016Message, article);
+				final ProductCustomTax productCustomTax = createProductCustomTax(article);
+				final ProductRestrictions productRestrictions = createProductRestrictions(article);
 
-			final I0016Message.ArticleHeader articleHeader = i0016Message.getPayload().getArticleHeader();
-			if (notEmptyCollection(articleHeader.getArticle())) {
-				for (I0016Message.Article article : articleHeader.getArticle()) {
-					if (isArticleCategoryToProcess(article.getArticleCategory())) {
-
-						final Product product = createProduct(i0016Message, articleHeader, article);
-						final ProductCustomTax productCustomTax = createProductCustomTax(article);
-						final ProductRestrictions productRestrictions = createProductRestrictions(article);
-
-						product.setProductCustomTax(productCustomTax);
-						product.setProductRestrictions(productRestrictions);
-						productList.add(product);
-					}
-				}
+				product.setProductCustomTax(productCustomTax);
+				product.setProductRestrictions(productRestrictions);
+				productList.add(product);
 			}
 		}
 		return productList;
@@ -72,7 +62,8 @@ public class I0016Parser {
 		return productRestrictions;
 	}
 
-	private Product createProduct(final I0016Message i0016Message, final I0016Message.ArticleHeader articleHeader, final I0016Message.Article article) {
+	private Product createProduct(final I0016Message i0016Message, final I0016Message.Article article) {
+		final I0016Message.ArticleHeader articleHeader = i0016Message.getPayload().getArticleHeader();
 		final Product product = new Product();
 		product.setProductType(articleHeader.getArticleType());
 		final LocalDateTime createdTime = (i0016Message.getHeader() != null && i0016Message.getHeader().getCreatedAt() != null)
@@ -155,11 +146,9 @@ public class I0016Parser {
 	}
 
 
-
-
-
-
-
+	private boolean isArticleToUpdate(final I0016Message.Article article) {
+		return ParserUtils.articleShouldBeSaved(article) && ParserUtils.isArticleCategoryToProcess(article.getArticleCategory());
+	}
 
 }
 
