@@ -34,6 +34,7 @@ import java.util.List;
         "strokeNumber",
         "hierarchyLevel8",
         "colourCode",
+        "colourDesc",
         "alcoholPercentage",
         "size"
         })
@@ -52,6 +53,7 @@ import java.util.List;
         "strokeNumber",
         "hierarchyLevel8",
         "colourCode",
+        "colourDesc",
         "alcoholPercentage",
         "size"
         })
@@ -286,6 +288,7 @@ public class Product {
                 .append(strokeNumber, product.strokeNumber)
                 .append(hierarchyLevel8, product.hierarchyLevel8)
                 .append(colourCode, product.colourCode)
+                .append(colourDesc, product.colourDesc)
                 .append(alcoholPercentage, product.alcoholPercentage)
                 .append(size, product.size)
                 .isEquals();
@@ -308,6 +311,7 @@ public class Product {
                 .append(strokeNumber)
                 .append(hierarchyLevel8)
                 .append(colourCode)
+                .append(colourDesc)
                 .append(alcoholPercentage)
                 .append(size)
                 .toHashCode();
@@ -330,6 +334,7 @@ public class Product {
                 + ", strokeNumber='" + strokeNumber + '\''
                 + ", hierarchyLevel8='" + hierarchyLevel8 + '\''
                 + ", colourCode='" + colourCode + '\''
+                + ", colourDesc='" + colourDesc + '\''
                 + ", alcoholPercentage='" + alcoholPercentage + '\''
                 + ", size='" + (size != null ? size.toString() : "") + '\''
                 + '}';
