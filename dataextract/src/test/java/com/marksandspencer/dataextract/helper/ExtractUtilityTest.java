@@ -13,11 +13,11 @@ import java.io.IOException;
 import java.io.PrintWriter;
 import java.nio.file.Files;
 import java.nio.file.Paths;
-import java.util.Arrays;
 import java.util.List;
 
 import static java.util.Arrays.asList;
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.fail;
 
 public class ExtractUtilityTest {
 
@@ -55,7 +55,7 @@ public class ExtractUtilityTest {
         String tempfile1Path = createTempFileWithContent(TEST_TEXT_1);
         String tempfile2Path = createTempFileWithContent(TEST_TEXT_2);
 
-        String mergedFilePath = extractUtility.mergeJsonArrayChunkFiles(Arrays.asList(tempfile1Path, tempfile2Path));
+        String mergedFilePath = extractUtility.mergeJsonArrayChunkFiles(asList(tempfile1Path, tempfile2Path));
 
         assertFileContent(mergedFilePath, MERGED_TEST_TEXT);
 
@@ -65,7 +65,44 @@ public class ExtractUtilityTest {
         new File(mergedFilePath).delete();
     }
 
-    //TODO: edge case tests
+    @Test
+    public void mergeSingleChunk() throws IOException {
+
+        String tempfile1Path = createTempFileWithContent(TEST_TEXT_1);
+
+        String mergedFilePath = extractUtility.mergeJsonArrayChunkFiles(asList(tempfile1Path));
+
+        assertFileContent(mergedFilePath, TEST_TEXT_1);
+
+        //cleanup
+        new File(tempfile1Path).delete();
+        new File(mergedFilePath).delete();
+    }
+
+    @Test(expected = IllegalArgumentException.class)
+    public void mergeFailsWithExceptionIfFileDoesNotExist() throws IOException {
+
+        String tempfile1Path = createTempFileWithContent(TEST_TEXT_1);
+        new File(tempfile1Path).delete();
+
+        extractUtility.mergeJsonArrayChunkFiles(asList(tempfile1Path));
+    }
+
+    @Test
+    public void mergeFailsWithExceptionIfFileIsNotReadable() throws IOException {
+
+        String tempfile1Path = createTempFileWithContent(TEST_TEXT_1);
+        new File(tempfile1Path).setReadable(false);
+
+        try {
+            extractUtility.mergeJsonArrayChunkFiles(asList(tempfile1Path));
+        } catch (IllegalArgumentException exception) {
+            new File(tempfile1Path).delete();
+            return;
+        }
+
+        fail("IllegalArgumentException expected");
+    }
 
     private List<Product> deserialize(final String jsonFile) throws IOException {
         final ObjectMapper mapper = new ObjectMapper();

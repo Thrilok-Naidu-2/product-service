@@ -43,19 +43,30 @@ public class ExtractUtility {
 
         File fullExtractFile = File.createTempFile("products_all_", ".json");
 
-        writeStringToFile(fullExtractFile, "[", UTF_8, APPEND);
+        try {
+            writeStringToFile(fullExtractFile, "[", UTF_8, APPEND);
 
-        boolean first = true;
-        for (String chunkFilePath : chunkFilePaths) {
-            if (!first) {
-                writeStringToFile(fullExtractFile, ",", UTF_8, APPEND);
+            boolean first = true;
+            for (String chunkFilePath : chunkFilePaths) {
+                if (!first) {
+                    writeStringToFile(fullExtractFile, ",", UTF_8, APPEND);
+                }
+                File chunkFile = validateAndGetFileFromPath(chunkFilePath);
+                appendJsonArrayFileContent(chunkFile, fullExtractFile);
+                first = false;
             }
-            File chunkFile = validateAndGetFileFromPath(chunkFilePath);
-            appendJsonArrayFileContent(chunkFile, fullExtractFile);
-            first = false;
-        }
 
-        writeStringToFile(fullExtractFile, "]", UTF_8, APPEND);
+            writeStringToFile(fullExtractFile, "]", UTF_8, APPEND);
+
+        } catch (Throwable throwable) {
+            try {
+                fullExtractFile.delete();
+            } catch (Throwable throwable1) {
+                //nop
+            }
+
+            throw throwable;
+        }
 
         return fullExtractFile.getAbsolutePath();
     }
