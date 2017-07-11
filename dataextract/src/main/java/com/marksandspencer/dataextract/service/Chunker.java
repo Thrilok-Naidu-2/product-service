@@ -19,6 +19,7 @@ import java.util.Set;
 import static java.lang.Math.max;
 import static java.lang.Math.min;
 import static java.util.stream.Collectors.toList;
+import static org.springframework.util.Assert.notNull;
 
 @Component
 public class Chunker {
@@ -69,6 +70,9 @@ public class Chunker {
 	}
 
 	public void verifyAllChunksSucceeded(List<Pageable> chunkRequests, Map<Pageable, String> chunksWithExtractFiles) {
+		notNull(chunkRequests);
+		notNull(chunksWithExtractFiles);
+
 		if (chunkRequests.size() != chunksWithExtractFiles.size()) {
 			List<Pageable> failedChunks = getFailedChunks(chunkRequests, chunksWithExtractFiles);
 			List<Integer> failedChunkIds = failedChunks.stream().map(Pageable::getPageNumber).sorted().collect(toList());
@@ -83,6 +87,8 @@ public class Chunker {
 
 
 	public List<String> getChunkExtractFilesInOrder(Map<Pageable, String> chunksWithExtractFiles) {
+		notNull(chunksWithExtractFiles);
+
 		List<Pageable> chunksInOrder = getChunksInOrder(chunksWithExtractFiles);
 		return chunksInOrder.stream().map(chunksWithExtractFiles::get).collect(toList());
 	}
