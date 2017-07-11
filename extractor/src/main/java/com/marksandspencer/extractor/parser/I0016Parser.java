@@ -180,27 +180,11 @@ public class I0016Parser {
 	}
 
 	private Product.Size findSize(final I0016Message.Article article) {
-		List<I0016Message.Characteristic> list = article.getCharacteristics();
 		Product.Size size = new Product.Size();
-		if (list != null) {
-			for (I0016Message.Characteristic item : list) {
-				if (item.getName() != null && item.getValue() != null) {
-					switch (item.getName()) {
-						case "PSIZEL":
-							size.setPrimarySizeIndex(item.getValue());
-							break;
-						case "SSIZEL":
-							size.setSecondarySizeIndex( item.getValue());
-							break;
-						default:
-							logger.info("Unrecognised Characteristic : " + item.getName() + "product: " + article.getArticleNo());
-							break;
-					}
-				} else {
-					logger.info("Characteristic missing parameters name: " + item.getName() + " value" + item.getValue() +  "product: " + article.getArticleNo());
-				}
-			}
-		}
+		size.setPrimarySizeDesc(trimField(article.getPrimarySizeDesc()));
+		size.setPrimarySizeIndex(trimField(article.getPrimarySizeIndex()));
+		size.setSecondarySizeDesc(trimField(article.getSecondarySizeDesc()));
+		size.setSecondarySizeIndex(trimField(article.getSecondarySizeIndex()));
 		return size;
 	}
 }
