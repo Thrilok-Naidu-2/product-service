@@ -143,6 +143,7 @@ public class I0016Parser {
 				if (notEmptyCollection(uom.getEan())) {
 					for (I0016Message.Ean ean : uom.getEan()) {
 						if (ean.getIntlArticleNo() != null && ean.getIntlArticleNoCat() != null) {
+							//Barcode info found in ProductConstants
 							switch (ean.getIntlArticleNoCat().toUpperCase()) {
 								case "Z1":
 								case "Z2":
@@ -177,35 +178,7 @@ public class I0016Parser {
 		}
 		return barcodes;
 	}
-	/* For INFO Barcode Cats
-	Z1         GM UPCs
 
-	Z2         Food UPC
-
-	Z3         Food Short Code
-
-	Z4         M&S EAN 13
-
-	Z5         M&S EAN 13
-
-	Z6         Manufacturer EAN 13
-
-	Z7         Manufacturer EAN 13
-
-	Z8         Manufacturer EAN 13
-
-	Z9         Department UPCs
-
-	ZA        GM Additional UPCs
-
-	ZB         Manufacturer EAN 8
-
-	ZC        Manufacturer EAN 8
-
-	ZD        Manufacturer UPC- A
-
-	ZE         Manufacturer EAN 13
-	 */
 	private Product.Size findSize(final I0016Message.Article article) {
 		List<I0016Message.Characteristic> list = article.getCharacteristics();
 		Product.Size size = new Product.Size();
