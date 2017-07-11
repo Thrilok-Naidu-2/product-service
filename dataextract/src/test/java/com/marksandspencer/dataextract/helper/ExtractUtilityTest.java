@@ -10,22 +10,28 @@ import org.junit.Test;
 
 import java.io.File;
 import java.io.IOException;
+import java.io.PrintWriter;
+import java.nio.file.Files;
+import java.nio.file.Paths;
+import java.util.Arrays;
 import java.util.List;
 
 import static java.util.Arrays.asList;
 import static org.junit.Assert.assertEquals;
-import static org.springframework.test.util.ReflectionTestUtils.setField;
 
 public class ExtractUtilityTest {
 
-    private static final String TEMP_DIR = System.getProperty("java.io.tmpdir", ".");
+    public static final String TEST_TEXT_1 = "[{test:11},{test:12}]";
+
+    public static final String TEST_TEXT_2 = "[{test:21},{test:22}]";
+
+    public static final String MERGED_TEST_TEXT = "[{test:11},{test:12},{test:21},{test:22}]";
 
     private ExtractUtility extractUtility;
 
     @Before
     public void setup() {
         extractUtility = new ExtractUtility();
-        setField(extractUtility, "tempDir", TEMP_DIR);
     }
 
     @Test
@@ -43,11 +49,45 @@ public class ExtractUtilityTest {
         new File(jsonFile).delete();
     }
 
+    @Test
+    public void mergeJsonArrayChunkFiles() throws IOException {
+
+        String tempfile1Path = createTempFileWithContent(TEST_TEXT_1);
+        String tempfile2Path = createTempFileWithContent(TEST_TEXT_2);
+
+        String mergedFilePath = extractUtility.mergeJsonArrayChunkFiles(Arrays.asList(tempfile1Path, tempfile2Path));
+
+        assertFileContent(mergedFilePath, MERGED_TEST_TEXT);
+
+        //cleanup
+        new File(tempfile1Path).delete();
+        new File(tempfile2Path).delete();
+        new File(mergedFilePath).delete();
+    }
+
+    //TODO: edge case tests
+
     private List<Product> deserialize(final String jsonFile) throws IOException {
         final ObjectMapper mapper = new ObjectMapper();
 
         return mapper.readValue(new File(jsonFile), new TypeReference<List<Product>>() {
         });
+    }
+
+    private String createTempFileWithContent(String content) throws IOException {
+        File tempfile = File.createTempFile("test_", ".txt");
+        PrintWriter out = new PrintWriter(tempfile);
+        out.println(content);
+        out.flush();
+        out.close();
+        return tempfile.getAbsolutePath();
+    }
+
+    private void assertFileContent(String filePath, String expectedContent) throws IOException {
+        byte[] encoded = Files.readAllBytes(Paths.get(filePath));
+        String content = new String(encoded, "UTF-8");
+
+        assertEquals(expectedContent, content);
     }
 
 }
