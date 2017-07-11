@@ -428,6 +428,14 @@ public class Product {
                     .isEquals();
         }
 
+        @Override
+        public int hashCode() {
+            int result = upc != null ? upc.hashCode() : 0;
+            result = 31 * result + (ean13 != null ? ean13.hashCode() : 0);
+            result = 31 * result + (ean8 != null ? ean8.hashCode() : 0);
+            result = 31 * result + (shortCode != null ? shortCode.hashCode() : 0);
+            return result;
+        }
     }
 
     public static class Size {
@@ -510,6 +518,14 @@ public class Product {
                     .isEquals();
         }
 
+        @Override
+        public int hashCode() {
+            int result = primarySizeDesc != null ? primarySizeDesc.hashCode() : 0;
+            result = 31 * result + (primarySizeIndex != null ? primarySizeIndex.hashCode() : 0);
+            result = 31 * result + (secondarySizeDesc != null ? secondarySizeDesc.hashCode() : 0);
+            result = 31 * result + (secondarySizeIndex != null ? secondarySizeIndex.hashCode() : 0);
+            return result;
+        }
     }
 
     public static class Description {
