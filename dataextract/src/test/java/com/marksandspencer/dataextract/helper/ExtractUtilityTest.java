@@ -58,7 +58,14 @@ public class ExtractUtilityTest {
         String mergedFilePath = extractUtility.mergeJsonArrayChunkFiles(Arrays.asList(tempfile1Path, tempfile2Path));
 
         assertFileContent(mergedFilePath, MERGED_TEST_TEXT);
+
+        //cleanup
+        new File(tempfile1Path).delete();
+        new File(tempfile2Path).delete();
+        new File(mergedFilePath).delete();
     }
+
+    //TODO: edge case tests
 
     private List<Product> deserialize(final String jsonFile) throws IOException {
         final ObjectMapper mapper = new ObjectMapper();
