@@ -53,7 +53,11 @@ public class ProductFactory {
 
 	private static final String ean13 = "0123456701234";
 
+	private static final String ean8 = "12345678";
+
 	private static final String upc = "01234567";
+
+	private static final String shortCode = "123456789";
 
 	private static final ProductRestrictions productRestrictions = new ProductRestrictions();
 
@@ -82,8 +86,8 @@ public class ProductFactory {
 		product.setMerchandiseCat(MERCHANDISE_CAT);
 		BARCODE.setEan13(ean13);
 		BARCODE.setUpc(upc);
-		BARCODE.setEan8(upc);
-		BARCODE.setShortCode(ean13);
+		BARCODE.setEan8(ean8);
+		BARCODE.setShortCode(shortCode);
 		product.setBarcodes(BARCODE);
 		product.setStatus(STATUS);
 		product.setProductType(PRODUCT_TYPE);

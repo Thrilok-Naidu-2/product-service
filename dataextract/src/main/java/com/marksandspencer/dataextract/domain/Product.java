@@ -43,6 +43,7 @@ import java.util.Map;
         "colourCode",
         "alcoholPercentage",
         "productRestrictions",
+        "productCustomTax",
         "size"
         })
 @Document(collection = "Product")
@@ -313,6 +314,7 @@ public class Product {
                 .append(productDescriptions)
                 .append(alcoholPercentage)
                 .append(productRestrictions)
+                .append(size)
                 .toHashCode();
     }
 
@@ -335,7 +337,8 @@ public class Product {
                 + ", productCustomTax=" + productCustomTax
                 + ", productDescriptions=" + productDescriptions
                 + ", alcoholPercentage='" + alcoholPercentage + '\''
-                + ", productRestrictions=" + productRestrictions
+                + ", productRestrictions=" + productRestrictions + '\''
+                + ", size=" + size.toString()
                 + '}';
     }
 
@@ -480,7 +483,7 @@ public class Product {
 
         @Override
         public String toString() {
-            return "{primarySizeDesc='" + primarySizeDesc + '\''
+            return "{ primarySizeDesc='" + primarySizeDesc + '\''
                     + ", primarySizeIndex='" + primarySizeIndex + '\''
                     + ", secondarySizeDesc='" + secondarySizeDesc + '\''
                     + ", secondarySizeIndex='" + secondarySizeIndex + '\''
