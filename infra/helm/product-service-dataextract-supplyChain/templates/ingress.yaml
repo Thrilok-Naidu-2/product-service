@@ -30,7 +30,7 @@ spec:
   - host: {{ .Values.ingress.name }}.{{ .Values.ingress.domain }}
     http:
       paths:
-      - path: /api/products/v1/dataextract
+      - path: /api/products/v1/context/dataextract/supplyChainMethod
         backend:
           serviceName: {{ template "fullname" . }}
           servicePort: http

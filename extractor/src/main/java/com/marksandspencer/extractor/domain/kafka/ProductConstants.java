@@ -1,7 +1,10 @@
 package com.marksandspencer.extractor.domain.kafka;
 
+import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collections;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 public class ProductConstants {
@@ -11,6 +14,8 @@ public class ProductConstants {
     public static final Map<String, String> productCategoryMap;
 
     public static final Map<String, String> productTypeMap;
+
+    public static final List<String> STATUS_CODES_AVAILABLE = new ArrayList<>(Arrays.asList("04", "05"));
 
     static {
         final Map<String, String> statusCodes = new HashMap<>();

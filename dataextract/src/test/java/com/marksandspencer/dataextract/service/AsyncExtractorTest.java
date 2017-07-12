@@ -1,27 +1,35 @@
 package com.marksandspencer.dataextract.service;
 
 import com.marksandspencer.blob.service.CloudBlobService;
+import com.marksandspencer.dataextract.configuration.ProductConfig;
 import com.marksandspencer.dataextract.domain.Product;
 import com.marksandspencer.dataextract.exception.NoExtractCreatedException;
 import com.marksandspencer.dataextract.helper.ExtractUtility;
-import com.marksandspencer.dataextract.repository.ProductRepository;
 import com.marksandspencer.dataextract.testutils.ProductFactory;
 import org.junit.Assert;
 import org.junit.Before;
 import org.junit.Test;
 import org.junit.runner.RunWith;
+import org.mockito.ArgumentCaptor;
 import org.mockito.InOrder;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.runners.MockitoJUnitRunner;
+import org.springframework.data.domain.Pageable;
 
 import java.io.IOException;
+import java.util.Collection;
 import java.util.List;
+import java.util.concurrent.ConcurrentHashMap;
 
 import static com.marksandspencer.dataextract.domain.ExtractStatus.COMPLETED;
 import static com.marksandspencer.dataextract.domain.ExtractStatus.FAILED;
 import static java.util.Arrays.asList;
-import static org.mockito.Matchers.anyString;
+import static java.util.Collections.emptyList;
+import static org.junit.Assert.fail;
+import static org.mockito.Matchers.any;
+import static org.mockito.Matchers.eq;
+import static org.mockito.Mockito.doThrow;
 import static org.mockito.Mockito.inOrder;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.times;
@@ -31,56 +39,152 @@ import static org.mockito.Mockito.when;
 @RunWith(MockitoJUnitRunner.class)
 public class AsyncExtractorTest {
 
-    private static final String JSON_FILE_PATH = "jsonFilePath";
-
-    @Mock
-    private ProductRepository productRepository;
-
     @Mock
     private CloudBlobService cloudBlobService;
+
+    @Mock
+    private FailSafeDataExtractStatusHelper statusHelper;
 
     @Mock
     private ExtractUtility extractUtility;
 
     @Mock
-    private DataExtractStatusHelper statusHelper;
+    private Chunker chunker;
+
+    @Mock
+    private FailSafeChunkExtractor chunkExtractor;
+
+    @Mock
+    private ProductConfig productConfig;
 
     @InjectMocks
     private AsyncExtractor asyncExtractor;
 
     private List<Product> products;
 
+    @Mock
+    private Pageable chunkRequest1;
+
+    @Mock
+    private Pageable chunkRequest2;
+
+    @Mock
+    private Pageable chunkRequest3;
+
+    private List<Pageable> chunkRequests;
+
+    private String chunkFile1 = "chunkFile1";
+
+    private String chunkFile2 = "chunkFile2";
+
+    private String chunkFile3 = "chunkFile3";
+
+    private List<String> chunkExtractFilesInOrder = asList(chunkFile1, chunkFile2, chunkFile3);
+
+    private String mergedExtractFile = "mergedExtractFile";
+
     @Before
     public void setup() {
         products = asList(ProductFactory.getDefaultProduct());
+        chunkRequests = asList(chunkRequest1, chunkRequest2, chunkRequest3);
     }
 
     @Test
-    public void startDataExtract() throws IOException {
-        when(productRepository.findAll()).thenReturn(products);
-        when(extractUtility.createJsonFile(products)).thenReturn(JSON_FILE_PATH);
+    public void successfulDataExtract() throws IOException {
+        defaultSetupForSuccessfulExecution();
 
         asyncExtractor.startDataExtractAsync();
 
-        final InOrder inOrder = inOrder(cloudBlobService, statusHelper);
-
-        inOrder.verify(cloudBlobService, times(1)).uploadDataExtract(JSON_FILE_PATH);
-        inOrder.verify(statusHelper, times(1)).setExtractionStatus(COMPLETED);
+        assertSuccessForDefaultSetup();
     }
 
     @Test
-    public void shouldSetStatusFailedIfThereIsExceptionWhenExtractingData() throws IOException {
-        when(productRepository.findAll()).thenThrow(new IllegalArgumentException("Test exception"));
+    public void noChunkRequested() throws IOException {
+        chunkRequests = emptyList();
+        chunkExtractFilesInOrder = emptyList();
+
+        defaultSetupForSuccessfulExecution();
+
+        asyncExtractor.startDataExtractAsync();
+
+        verify(chunkExtractor, never()).extractChunkRetryIfFails(eq(chunkRequest1), any(ConcurrentHashMap.class));
+
+        assertSuccessFor(false, true, true, true, true);
+    }
+
+    @Test
+    public void chunkExtractExceptionIsNotPropagated() throws IOException {
+        defaultSetupForSuccessfulExecution();
+
+        doThrow(new NullPointerException("Test")).when(chunkExtractor).extractChunkRetryIfFails(eq(chunkRequest2), any(ConcurrentHashMap.class));
+
+        asyncExtractor.startDataExtractAsync();
+
+        //Error is caught by chunker.verifyAllChunksSucceeded() but it is mocked here out
+        assertSuccessForDefaultSetup();
+    }
+
+    @Test
+    public void verificationExceptionIsPropagated() throws IOException {
+        defaultSetupForSuccessfulExecution();
+
+        doThrow(new NullPointerException("Test")).when(chunker).verifyAllChunksSucceeded(eq(chunkRequests), any(ConcurrentHashMap.class));
 
         try {
             asyncExtractor.startDataExtractAsync();
-            Assert.fail("Should receive exception.");
-        } catch (NoExtractCreatedException e) {
-            //nop
+            fail("NoExtractCreatedException is expected");
+        } catch (NoExtractCreatedException exception) {
+            assertSuccessFor(true, true, false, false, false);
+
+            verify(cloudBlobService, never()).uploadDataExtract(mergedExtractFile);
+
+            verify(statusHelper).setExtractionStatusIgnoreError(FAILED);
+        }
+    }
+
+    private void defaultSetupForSuccessfulExecution() throws IOException {
+        when(chunker.getChunkRequests()).thenReturn(chunkRequests);
+        when(productConfig.getQueryThreadNo()).thenReturn(2);
+        when(productConfig.getEstimatedTimeToCreateInSec()).thenReturn(1);
+        when(chunker.getChunkExtractFilesInOrder(any(ConcurrentHashMap.class))).thenReturn(chunkExtractFilesInOrder);
+        when(extractUtility.mergeJsonArrayChunkFiles(chunkExtractFilesInOrder)).thenReturn(mergedExtractFile);
+        when(productConfig.isDeleteTempFiles()).thenReturn(true);
+    }
+
+    private void assertSuccessForDefaultSetup() {
+        assertSuccessFor(true, true, true, true, true);
+    }
+
+    private void assertSuccessFor(boolean forChunkExtractor, boolean forChunker, boolean forCloudBlobService, boolean forStatusHelper, boolean forExtractUtility) {
+        InOrder inOrder = inOrder(chunkExtractor, chunker, cloudBlobService, statusHelper, extractUtility);
+
+        if (forChunkExtractor) {
+            inOrder.verify(chunkExtractor, times(1)).extractChunkRetryIfFails(eq(chunkRequest1), any(ConcurrentHashMap.class));
+            //Chunks order cannot be easily verified because of parallel execution
+            verify(chunkExtractor, times(1)).extractChunkRetryIfFails(eq(chunkRequest2), any(ConcurrentHashMap.class));
+            verify(chunkExtractor, times(1)).extractChunkRetryIfFails(eq(chunkRequest3), any(ConcurrentHashMap.class));
         }
 
-        verify(cloudBlobService, never()).uploadDataExtract(anyString());
-        verify(statusHelper, times(1)).setExtractionStatus(FAILED);
+        if (forChunker) {
+            inOrder.verify(chunker).verifyAllChunksSucceeded(eq(chunkRequests), any(ConcurrentHashMap.class));
+        }
+
+        if (forCloudBlobService) {
+            inOrder.verify(cloudBlobService).uploadDataExtract(mergedExtractFile);
+        }
+
+        if (forStatusHelper) {
+            inOrder.verify(statusHelper).setExtractStatusRetryIfFails(COMPLETED);
+        }
+
+        if (forExtractUtility) {
+            ArgumentCaptor<Collection> argument = ArgumentCaptor.forClass(Collection.class);
+            inOrder.verify(extractUtility).deleteFilesIgnoreError(argument.capture());
+            Assert.assertEquals(chunkExtractFilesInOrder.size() + 1, argument.getValue().size());
+        }
     }
+
+
+    //TODO: would be good to have tests to verify the parallel execution but left for the future cause it is more complex. Does not fit in time.
 
 }

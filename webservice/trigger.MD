@@ -7,3 +7,4 @@
 * added property values
 * cpu/mem values
 * retrigger to redeploy from master
+* changed kubeconfig for the new cluster
