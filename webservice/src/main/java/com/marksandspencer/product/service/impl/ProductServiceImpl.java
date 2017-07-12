@@ -6,7 +6,6 @@ import com.marksandspencer.product.domain.ProductListing;
 import com.marksandspencer.product.domain.request.Grouping;
 import com.marksandspencer.product.domain.wrappers.response.GroupList;
 import com.marksandspencer.product.exception.NoProductFoundException;
-import com.marksandspencer.product.exception.ProductAlreadyExistsException;
 import com.marksandspencer.product.exception.ServerException;
 import com.marksandspencer.product.exception.ValidationException;
 import com.marksandspencer.product.repository.ProductRepository;
@@ -117,25 +116,6 @@ public class ProductServiceImpl implements ProductService {
 		}
 	}
 
-	@Override
-	public Product addProduct(final Product product) {
-		if (this.existsByProductId(product.getProductId())) {
-			throw new ProductAlreadyExistsException("The given product already exists");
-		}
-		save(product);
-		return product;
-	}
-
-	@Override
-	public Product updateProduct(final Product product) {
-		if (this.existsByProductId(product.getProductId())) {
-			product.setProductId(this.getProductByProductId(product.getProductId()).getProductId());
-			save(product);
-		} else {
-			throw new NoProductFoundException("Unable to find the given Product:" + product.getProductId());
-		}
-		return product;
-	}
 
 	@Override
 	public boolean existsByProductId(final String productId) {

@@ -183,7 +183,7 @@ public class ProductControllerTest {
 
 	private static final String REQUEST_ATTRIBUTE = "attribute";
 
-	private static final String REQUEST_FILTER = "filterAttribute";
+	private static final String REQUEST_FILTER = "searchAttribute";
 
 	private static final String REQUEST_BODY = "body";
 
@@ -213,7 +213,7 @@ public class ProductControllerTest {
 
 	@Before
 	public void setup() {
-		final MockMvcBuilder mocMvcBuilder = MockMvcBuilders.standaloneSetup(new ProductController(productService)).setCustomArgumentResolvers(new PageableHandlerMethodArgumentResolver());
+		final MockMvcBuilder mocMvcBuilder = MockMvcBuilders.standaloneSetup(new ProductController(productService)).setCustomArgumentResolvers(new PageableHandlerMethodArgumentResolver()).setControllerAdvice(new RestResponseEntityExceptionHandler());
 		RestAssuredMockMvc.standaloneSetup(mocMvcBuilder);
 	}
 
@@ -819,7 +819,6 @@ public class ProductControllerTest {
 
 	private void shouldGetProductIdsGroupedByGroupingByPostAttributeForJsonFailure(final String grouping, final String filterValue, final String... attributeValues) {
 		when(productService.getGroupsByGroupingWithAttributeWithOptionalFilter(grouping, request.get(REQUEST_ATTRIBUTE), Arrays.asList(attributeValues), request.get(REQUEST_FILTER), filterValue)).thenThrow(new ValidationException(ATTRIBUTE_WEIGHT + " is not supported."));
-
 		groupingForJson(grouping);
 
 		postAndExpectBadRequestJson();

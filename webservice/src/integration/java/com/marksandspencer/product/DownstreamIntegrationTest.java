@@ -721,6 +721,7 @@ public class DownstreamIntegrationTest {
 				.body(nestedGroupCountMatcher, equalTo(1));
 	}
 
+
 	private String getGroupCountMatcher(final String grouping) {
 		return grouping + MATCHER_COUNT_GROUPS_JSON;
 	}

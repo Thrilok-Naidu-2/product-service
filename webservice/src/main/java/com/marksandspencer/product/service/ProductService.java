@@ -26,10 +26,6 @@ public interface ProductService {
 
 	GroupList getGroupsByGroupingWithAttributeWithOptionalFilter(final String group, final String searchAttribute, final List<String> searchValues, final String filter, final String filterValue);
 
-	Product addProduct(final Product product);
-
-	Product updateProduct(final Product product);
-
 	boolean existsByProductId(final String productId);
 
 	void deleteByProductId(final String productId);

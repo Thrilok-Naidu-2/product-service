@@ -109,4 +109,5 @@ public class AcceptanceTest {
 				.post(path).then().statusCode(HttpStatus.SC_OK).body("products.productId", equalTo(Arrays.asList(productId, productId2)));
 		verify(mockProductService, times(1)).getProductsByProductIdsFilterStrokeColourCodeAndReplenishmentMethod(anyList(), anyString(), anyString(), anyString());
 	}
+
 }

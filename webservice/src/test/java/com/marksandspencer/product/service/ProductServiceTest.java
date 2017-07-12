@@ -5,7 +5,6 @@ import com.marksandspencer.product.domain.Product;
 import com.marksandspencer.product.domain.ProductListing;
 import com.marksandspencer.product.domain.wrappers.response.GroupList;
 import com.marksandspencer.product.exception.NoProductFoundException;
-import com.marksandspencer.product.exception.ProductAlreadyExistsException;
 import com.marksandspencer.product.factory.ProductFactory;
 import com.marksandspencer.product.repository.ProductRepository;
 import com.marksandspencer.product.service.impl.ProductServiceImpl;
@@ -170,27 +169,6 @@ public class ProductServiceTest {
 		}
 	}
 
-	@Test
-	public void shouldAddProductToRepository() {
-        when(productRepository.save(ProductFactory.getProduct())).thenReturn(defaultProduct);
-
-        final Product product = productService.addProduct(ProductFactory.getProduct());
-
-        assertNotNull(product);
-        assertThat(product.getProductId(), is(PRODUCT_ID));
-        assertThat(product.getProductType(), is(PRODUCT_TYPE));
-        assertThat(product.getProductDescriptions().get(0).getTextDesc(), is(PRODUCT_DESCRIPTION));
-        assertThat(product.getProductCategory(), is("Casual Wear"));
-	}
-
-	@Test
-	public void shouldUpdateProduct() {
-        final Product product = ProductFactory.getProduct();
-        when(productRepository.findByProductId(PRODUCT_ID)).thenReturn(product);
-
-        productService.updateProduct(product);
-		verify(productRepository, times(1)).save(product);
-    }
 
 	@Test
 	public void shouldDeleteProductByProductId() {
@@ -227,32 +205,6 @@ public class ProductServiceTest {
         verify(productRepository, times(1)).findProductByBarcodeAndStatus(BARCODE, ACTIVE);
 	}
 
-	@Test
-	public void shouldThrowProductAlreadyExistsException() {
-		final Product product = new Product();
-		product.setProductId(PRODUCT_ID);
-		when(productRepository.findByProductId(PRODUCT_ID)).thenReturn(product);
-		try {
-			productService.addProduct(product);
-			fail("Expected an exception to be thrown as the service already exists" );
-		} catch (ProductAlreadyExistsException e) {
-			assertTrue(e.getMessage().equalsIgnoreCase("The given product already exists"));
-		}
-
-	}
-
-	@Test
-	public void shouldThrowProductNotFoundException() {
-		final Product product = new Product();
-		product.setProductId(PRODUCT_ID);
-		when(productRepository.findByProductId(PRODUCT_ID)).thenReturn(null);
-		try {
-			productService.updateProduct(product);
-			fail("Expected an exception to be thrown as unable to find the service" );
-		} catch (NoProductFoundException e) {
-			assertTrue(e.getMessage().equalsIgnoreCase("Unable to find the given Product:1234"));
-		}
-	}
 
 	@Test
 	public void shouldThrowNoProductFoundExceptionForBarcodeAndStatus() {
