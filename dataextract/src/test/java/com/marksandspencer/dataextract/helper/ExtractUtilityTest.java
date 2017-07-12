@@ -89,6 +89,18 @@ public class ExtractUtilityTest {
     }
 
     @Test
+    public void debugginTestOnly() throws IOException {
+        try {
+            String tempfile1Path = createTempFileWithContent(TEST_TEXT_1);
+            new File(tempfile1Path).setReadable(false);
+        } catch (IllegalArgumentException exception) {
+            exception.printStackTrace();
+            System.out.println(exception);
+            throw exception;
+        }
+    }
+
+    @Test
     public void mergeFailsWithExceptionIfFileIsNotReadable() throws IOException {
 
         String tempfile1Path = createTempFileWithContent(TEST_TEXT_1);
