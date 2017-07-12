@@ -19,7 +19,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.context.embedded.LocalServerPort;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.context.junit4.SpringRunner;
 
@@ -33,6 +32,7 @@ import static com.marksandspencer.dataextract.domain.ExtractStatus.COMPLETED;
 import static com.marksandspencer.dataextract.domain.ExtractStatus.STARTED;
 import static io.restassured.RestAssured.when;
 import static java.time.temporal.ChronoUnit.HOURS;
+import static java.util.Arrays.asList;
 import static org.hamcrest.CoreMatchers.is;
 import static org.hamcrest.Matchers.greaterThanOrEqualTo;
 import static org.hamcrest.Matchers.startsWith;
@@ -41,12 +41,10 @@ import static org.junit.Assert.assertThat;
 import static org.junit.Assert.assertTrue;
 import static org.junit.Assert.fail;
 import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
-import static java.util.Arrays.asList;
 
 @RunWith(SpringRunner.class)
 @SpringBootTest(webEnvironment = RANDOM_PORT)
 @TestPropertySource(properties = {"security.basic.enabled = false"})
-@ActiveProfiles("dev")
 public class DataExtractIntegrationTest {
 
     private static final int HTTP_CODE_OK = 200;
@@ -57,7 +55,7 @@ public class DataExtractIntegrationTest {
 
     private static final String DATA_EXTRACT_PATH = "/api/products/v1/dataextract";
 
-    private static final String RESOURCE_URL_HEAD = "https://devdataextractblob.blob.core.windows.net/productextractcontainer/product.json";
+    private static final String RESOURCE_URL_HEAD = "https://devdataextractblob.blob.core.windows.net";
 
     private static final String STATUS_FIELD = "status";
 
@@ -94,6 +92,12 @@ public class DataExtractIntegrationTest {
     @Value("${blob.extractInterval}")
     private int extractInterval;
 
+    @Value("${blob.containerName}")
+    private String containerName;
+
+    @Value("${blob.blobName}")
+    private String blobName;
+
     private Product testProduct;
 
     @Before
@@ -128,7 +132,7 @@ public class DataExtractIntegrationTest {
                         .statusCode(HTTP_CODE_ACCEPTED)
                         .body(JsonSchemaValidator.matchesJsonSchemaInClasspath(IN_PROGRESS_RESPONSE_SCHEMA_JSON))
                         .body(STATUS_FIELD, is(STARTED.name()))
-                        .body(RESOURCE_URL_FIELD, startsWith(RESOURCE_URL_HEAD));
+                        .body(RESOURCE_URL_FIELD, startsWith(getResourceUrlHead()));
 
         assertStartAndExpectedTime(body);
     }
@@ -148,7 +152,7 @@ public class DataExtractIntegrationTest {
                         .statusCode(HTTP_CODE_ACCEPTED)
                         .body(JsonSchemaValidator.matchesJsonSchemaInClasspath(IN_PROGRESS_RESPONSE_SCHEMA_JSON))
                         .body(STATUS_FIELD, is(ExtractStatus.IN_PROGRESS.name()))
-                        .body(RESOURCE_URL_FIELD, startsWith(RESOURCE_URL_HEAD));
+                        .body(RESOURCE_URL_FIELD, startsWith(getResourceUrlHead()));
 
         assertStartAndExpectedTime(body);
     }
@@ -201,7 +205,7 @@ public class DataExtractIntegrationTest {
                         .statusCode(HTTP_CODE_CREATED)
                         .body(JsonSchemaValidator.matchesJsonSchemaInClasspath(COMPLETED_RESPONSE_SCHEMA_JSON))
                         .body(STATUS_FIELD, is(COMPLETED.name()))
-                        .body(RESOURCE_URL_FIELD, startsWith(RESOURCE_URL_HEAD));
+                        .body(RESOURCE_URL_FIELD, startsWith(getResourceUrlHead()));
 
         assertCreatedAndExpiryTime(completedMessage);
 
@@ -314,6 +318,10 @@ public class DataExtractIntegrationTest {
         final Instant expiresAt = Instant.parse(expires);
 
         assertEquals(extractInterval, ChronoUnit.HOURS.between(createdAt, expiresAt));
+    }
+
+    private String getResourceUrlHead() {
+        return RESOURCE_URL_HEAD + "/" + containerName + "/" + blobName;
     }
 
 }

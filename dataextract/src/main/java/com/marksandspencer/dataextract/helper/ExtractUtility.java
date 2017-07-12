@@ -2,6 +2,8 @@ package com.marksandspencer.dataextract.helper;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.marksandspencer.dataextract.domain.Product;
+import org.apache.commons.logging.Log;
+import org.apache.commons.logging.LogFactory;
 import org.springframework.stereotype.Component;
 
 import java.io.File;
@@ -18,68 +20,89 @@ import static org.springframework.util.Assert.notNull;
 @Component
 public class ExtractUtility {
 
-    private static final String UTF_8 = "UTF-8";
+	private final Log logger = LogFactory.getLog(getClass());
 
-    private static final boolean APPEND = true;
+	private static final String UTF_8 = "UTF-8";
 
-    public String createJsonFile(List<Product> products) throws IOException {
-        notNull(products);
+	private static final boolean APPEND = true;
 
-        ObjectMapper mapper = new ObjectMapper();
+	public String createJsonFile(List<Product> products) throws IOException {
+		notNull(products);
 
-        File tempFile = File.createTempFile("products_chuck_", ".json");
+		ObjectMapper mapper = new ObjectMapper();
 
-        mapper.writeValue(tempFile, products);
+		File tempFile = File.createTempFile("products_chuck_", ".json");
 
-        return tempFile.getAbsolutePath();
-    }
+		mapper.writeValue(tempFile, products);
 
-    public void deleteFiles(Collection<String> files) {
-        files.forEach(file -> new File(file).delete());
-    }
+		return tempFile.getAbsolutePath();
+	}
 
-    public String mergeJsonArrayChunkFiles(List<String> chunkFilePaths) throws IOException {
-        notNull(chunkFilePaths);
+	public void deleteFilesIgnoreError(Collection<String> files) {
+		if (files == null) {
+			return;
+		}
 
-        File fullExtractFile = File.createTempFile("products_all_", ".json");
+		try {
+			files.forEach(file -> new File(file).delete());
+		} catch (Throwable throwable) {
+			logger.warn("Error occurred while deleting files: " + files, throwable);
+		}
+	}
 
-        writeStringToFile(fullExtractFile, "[", UTF_8, APPEND);
+	public String mergeJsonArrayChunkFiles(List<String> chunkFilePaths) throws IOException {
+		notNull(chunkFilePaths);
 
-        boolean first = true;
-        for (String chunkFilePath : chunkFilePaths) {
-            if (!first) {
-                writeStringToFile(fullExtractFile, ",", UTF_8, APPEND);
-            }
-            File chunkFile = validateAndGetFileFromPath(chunkFilePath);
-            appendJsonArrayFileContent(chunkFile, fullExtractFile);
-            first = false;
-        }
+		File fullExtractFile = File.createTempFile("products_all_", ".json");
 
-        writeStringToFile(fullExtractFile, "]", UTF_8, APPEND);
+		try {
+			writeStringToFile(fullExtractFile, "[", UTF_8, APPEND);
 
-        return fullExtractFile.getAbsolutePath();
-    }
+			boolean first = true;
+			for (String chunkFilePath : chunkFilePaths) {
+				if (!first) {
+					writeStringToFile(fullExtractFile, ",", UTF_8, APPEND);
+				}
+				File chunkFile = validateAndGetFileFromPath(chunkFilePath);
+				appendJsonArrayFileContent(chunkFile, fullExtractFile);
+				first = false;
+			}
 
-    private File validateAndGetFileFromPath(String filePath) {
-        File file = new File(filePath);
-        if (!file.exists()) {
-            throw new IllegalArgumentException("File '" + filePath + "' does not exist.");
-        }
+			writeStringToFile(fullExtractFile, "]", UTF_8, APPEND);
 
-        if (!file.canRead()) {
-            throw new IllegalArgumentException("File '" + filePath + "' is not readable.");
-        }
-        return file;
-    }
+		} catch (Throwable throwable) {
+			try {
+				fullExtractFile.delete();
+			} catch (Throwable throwable1) {
+				//nop
+			}
 
-    private void appendJsonArrayFileContent(File sourceFile, File destinationFile) throws IOException {
+			throw throwable;
+		}
 
-        String sourceFileContent = readFileToString(sourceFile, UTF_8);
+		return fullExtractFile.getAbsolutePath();
+	}
 
-        sourceFileContent = stripStart(sourceFileContent, "[");
-        sourceFileContent = stripEnd(sourceFileContent, "\n]");
+	private File validateAndGetFileFromPath(String filePath) {
+		File file = new File(filePath);
+		if (!file.exists()) {
+			throw new IllegalArgumentException("File '" + filePath + "' does not exist.");
+		}
 
-        writeStringToFile(destinationFile, sourceFileContent, UTF_8, APPEND);
-    }
+		if (!file.canRead()) {
+			throw new IllegalArgumentException("File '" + filePath + "' is not readable.");
+		}
+		return file;
+	}
+
+	private void appendJsonArrayFileContent(File sourceFile, File destinationFile) throws IOException {
+
+		String sourceFileContent = readFileToString(sourceFile, UTF_8);
+
+		sourceFileContent = stripStart(sourceFileContent, "[");
+		sourceFileContent = stripEnd(sourceFileContent, "\n]");
+
+		writeStringToFile(destinationFile, sourceFileContent, UTF_8, APPEND);
+	}
 
 }
