@@ -4,4 +4,4 @@
 * Trigger build after ingress change
 * cpu/mem values
 * staging in application yml
-* changed kubecofnfig for the new cluster
+* changed kubeconfig for the new cluster
