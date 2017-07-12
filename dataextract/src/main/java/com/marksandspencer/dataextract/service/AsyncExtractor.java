@@ -12,8 +12,10 @@ import org.springframework.scheduling.annotation.Async;
 import org.springframework.scheduling.annotation.AsyncResult;
 import org.springframework.stereotype.Service;
 
-import java.util.ArrayList;
+import java.util.Collection;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Future;
@@ -96,11 +98,11 @@ public class AsyncExtractor {
 		return new AsyncResult<>("");
 	}
 
-	private void deleteTempFiles(List<String> chunkExtractFiles, String mergedExtractFile) {
+	private void deleteTempFiles(Collection<String> chunkExtractFiles, String mergedExtractFile) {
 		if (productConfig.isDeleteTempFiles()) {
-			List<String> filesToDelete = new ArrayList<>(chunkExtractFiles);
+			Set<String> filesToDelete = new HashSet<>(chunkExtractFiles);
 			filesToDelete.add(mergedExtractFile);
-			extractUtility.deleteFiles(filesToDelete);
+			extractUtility.deleteFilesIgnoreError(filesToDelete);
 		}
 	}
 

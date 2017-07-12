@@ -31,9 +31,9 @@ public class ChunkExtractor {
 
 	public void extractChunk(Pageable chunkRequest, ConcurrentHashMap<Pageable, String> chunksWithExtractFiles) {
 		try {
-			Page<Product> productChunk = productRepository.findAll(chunkRequest);
+			Page<Product> productsChunk = productRepository.findAll(chunkRequest);
 
-			List<Product> products = productChunk.getContent();
+			List<Product> products = productsChunk.getContent();
 
 			String jsonExtractFilePath = extractUtility.createJsonFile(products);
 			logger.debug("Extract file for chunk [" + chunkRequest.getPageNumber() + "]: " + jsonExtractFilePath);
