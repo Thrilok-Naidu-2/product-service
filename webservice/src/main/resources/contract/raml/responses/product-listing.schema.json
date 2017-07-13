@@ -49,30 +49,6 @@
     },
     "colourCode": {
       "type": "string"
-    },
-    "colourDesc": {
-      "type": "string"
-    },
-    "size":{
-      "type":"object",
-      "properties":{
-        "primarySizeDesc" : {
-          "type": ["string", "null"],
-          "pattern": "^([\\w]{0,30}|null)$"
-        },
-        "primarySizeIndex" : {
-          "type": ["string", "null"],
-          "pattern": "^([\\w]{0,10}|null)$"
-        },
-        "secondarySizeIndex" : {
-          "type": ["string", "null"],
-          "pattern": "^([\\w]{0,10}|null)$"
-        },
-        "secondarySizeDesc" : {
-          "type": ["string", "null"],
-          "pattern": "^([\\w]{0,13}|null)$"
-        }
-      }
     }
   },
   "required": [

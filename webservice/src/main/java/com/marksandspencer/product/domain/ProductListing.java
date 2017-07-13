@@ -22,7 +22,7 @@ import java.util.List;
         "productType",
         "barcodes",
         "strokeNumber",
-        "colourCode",
+        "colourCode"
         })
 @XmlType(propOrder = {
 		"productId",
@@ -30,8 +30,7 @@ import java.util.List;
         "productType",
         "barcodes",
         "strokeNumber",
-        "colourCode",
-
+        "colourCode"
 		})
 @JsonRootName(value = "listing")
 //@XmlRootElement(name = "listing")

@@ -41,12 +41,5 @@
         </barcodes>
         <strokeNumber>10330</strokeNumber>
         <colourCode>Y0</colourCode>
-        <colourDesc>Red</colourDesc>
-        <size>
-            <primarySizeDesc>primary</primarySizeDesc>
-            <primarySizeIndex>00</primarySizeIndex>
-            <secondarySizeIndex>01</secondarySizeIndex>
-            <secondarySizeDesc>secondary</secondarySizeDesc>
-        </size>
     </listing>
 </products>

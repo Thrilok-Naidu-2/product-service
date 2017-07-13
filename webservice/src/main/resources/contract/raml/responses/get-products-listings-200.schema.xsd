@@ -66,41 +66,6 @@
                             </xs:element>
                             <xs:element name="strokeNumber" type="xs:string" minOccurs="1"/>
                             <xs:element name="colourCode" type="xs:string" minOccurs="1"/>
-                            <xs:element name="colourDesc" type="xs:string" minOccurs="0"/>
-                            <xs:element name="size">
-                                <xs:complexType>
-                                    <xs:all>
-                                        <xs:element maxOccurs="1" name="primarySizeDesc" minOccurs="0">
-                                            <xs:simpleType>
-                                                <xs:restriction base="xs:string">
-                                                    <xs:pattern value="([\w]{30}|null)"/>
-                                                </xs:restriction>
-                                            </xs:simpleType>
-                                        </xs:element>
-                                        <xs:element maxOccurs="1" name="v" minOccurs="0">
-                                            <xs:simpleType>
-                                                <xs:restriction base="xs:string">
-                                                    <xs:pattern value="([0-9]{2}|null)"/>
-                                                </xs:restriction>
-                                            </xs:simpleType>
-                                        </xs:element>
-                                        <xs:element maxOccurs="1" name="secondarySizeDesc" minOccurs="0">
-                                            <xs:simpleType>
-                                                <xs:restriction base="xs:string">
-                                                    <xs:pattern value="([\w]{30}|null)"/>
-                                                </xs:restriction>
-                                            </xs:simpleType>
-                                        </xs:element>
-                                        <xs:element maxOccurs="1" name="secondarySizeIndex" minOccurs="0">
-                                            <xs:simpleType>
-                                                <xs:restriction base="xs:string">
-                                                    <xs:pattern value="([0-9]{2}|null)"/>
-                                                </xs:restriction>
-                                            </xs:simpleType>
-                                        </xs:element>
-                                    </xs:all>
-                                </xs:complexType>
-                            </xs:element>
                         </xs:sequence>
                     </xs:complexType>
                 </xs:element>
