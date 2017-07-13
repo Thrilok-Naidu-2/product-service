@@ -354,7 +354,7 @@ public class Product {
                 + ", productDescriptions=" + productDescriptions
                 + ", alcoholPercentage='" + alcoholPercentage + '\''
                 + ", productRestrictions=" + productRestrictions + '\''
-                + ", size=" + size.toString()
+                + ", size=" + size
                 + '}';
     }
 
