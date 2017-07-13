@@ -66,12 +66,6 @@ public class ProductFactory {
 		list_two.setBarcodes(barcodes_two);
 		list_two.setStrokeNumber("1138");
 		list_two.setColourCode("Y1");
-		final Product.Size size =  new Product.Size();
-		size.setPrimarySizeDesc("primary");
-		size.setprimarySizeIndex("00");
-		size.setSecondarySizeDesc("secondary");
-		size.setSecondarySizeIndex("01");
-		list_two.setSize(size);
 
 		productListings.add(list_one);
 		productListings.add(list_two);
