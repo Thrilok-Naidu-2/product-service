@@ -65,7 +65,7 @@ resources:
       uri: {{GIT_REPO}}
       base: {{GIT_BRANCH}}
       paths:
-        - dataextract/**
+        - dataextract-supplyChain/**
 
   - name: merge-pull-requests
     type: pull-request-test
@@ -76,7 +76,7 @@ resources:
       repo: {{GIT_PROJECT}}
       uri: {{GIT_REPO}}
       paths:
-        - dataextract/**
+        - dataextract-supplyChain/**
 
 #  - name: gradle-dependencies-cache
 #    type: gradle-cache
@@ -92,7 +92,7 @@ resources:
       branch: {{GIT_BRANCH}}
       private_key: {{GIT_PRIVATE_KEY}}
       paths:
-        - dataextract/**
+        - dataextract-supplyChain/**
 
 #  - name: git-repo-cache
 #    type: gradle-cache
@@ -121,7 +121,7 @@ resources:
     source:
       driver: git
       uri: {{GIT_REPO}}
-      branch: version-dataextract
+      branch: version-dataextract-supplyChain
       file: version
       initial_version: 1.0.0
       private_key: {{GIT_PRIVATE_KEY}}
@@ -171,7 +171,7 @@ jobs:
               GRADLE_USER_HOME: ../git-repo-prepared/.gradle
               TERM: dumb
             run:
-              dir: git-repo-prepared/dataextract
+              dir: git-repo-prepared/dataextract-supplyChain
               path: ./gradlew
               args:
                 - test
@@ -190,7 +190,7 @@ jobs:
               GRADLE_USER_HOME: ../git-repo-prepared/.gradle
               TERM: dumb
             run:
-              dir: git-repo-prepared/dataextract
+              dir: git-repo-prepared/dataextract-supplyChain
               path: ./gradlew
               args:
                 - acceptanceTest
@@ -269,7 +269,7 @@ jobs:
           params:
             GRADLE_USER_HOME: ../git-repo-prepared/.gradle
           run:
-            dir: git-repo-prepared/dataextract
+            dir: git-repo-prepared/dataextract-supplyChain
             path: sh
             args:
             - -c
@@ -277,7 +277,7 @@ jobs:
               ./gradlew test acceptanceTest -Dspring.profiles.active=prod
               exitStatus=`echo $?`
               cd ..
-              cp -a git-repo-prepared/dataextract/build/. git-repo-prepared-reports/build/
+              cp -a git-repo-prepared/dataextract-supplyChain/build/. git-repo-prepared-reports/build/
               exit $exitStatus
           outputs:
             - name: git-repo-prepared-reports
