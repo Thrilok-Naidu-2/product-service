@@ -140,7 +140,7 @@ docker {
         baseImage = "openjdk:8u121-jdk"
         maintainer = "Mainframe Services team 'grp-mainframeservicesteam@mnscorp.onmicrosoft.com'"
         ports = [8080]
-        tag = "${registry}/${group}/product-service-de:${project.version}"
+        tag = "${registry}/${group}/${rootProject.name}-${name}:${project.version}"
     }
 }
 
