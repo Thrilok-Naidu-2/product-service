@@ -4,7 +4,6 @@ resource_types:
   - name: gradle-cache
     type: docker-image
     source: {repository: projectfalcon/gradle-cache-resource, tag: latest}
-
   - name: old-cache
     type: docker-image
     source:
@@ -65,7 +64,7 @@ resources:
       uri: {{GIT_REPO}}
       base: {{GIT_BRANCH}}
       paths:
-        - dataextract-supplyChain/**
+        - dataextract-supplychain/**
 
   - name: merge-pull-requests
     type: pull-request-test
@@ -76,7 +75,7 @@ resources:
       repo: {{GIT_PROJECT}}
       uri: {{GIT_REPO}}
       paths:
-        - dataextract-supplyChain/**
+        - dataextract-supplychain/**
 
 #  - name: gradle-dependencies-cache
 #    type: gradle-cache
@@ -92,7 +91,7 @@ resources:
       branch: {{GIT_BRANCH}}
       private_key: {{GIT_PRIVATE_KEY}}
       paths:
-        - dataextract-supplyChain/**
+        - dataextract-supplychain/**
 
 #  - name: git-repo-cache
 #    type: gradle-cache
@@ -121,7 +120,7 @@ resources:
     source:
       driver: git
       uri: {{GIT_REPO}}
-      branch: version-dataextract-supplyChain
+      branch: version-dataextract-supplychain
       file: version
       initial_version: 1.0.0
       private_key: {{GIT_PRIVATE_KEY}}
@@ -171,7 +170,7 @@ jobs:
               GRADLE_USER_HOME: ../git-repo-prepared/.gradle
               TERM: dumb
             run:
-              dir: git-repo-prepared/dataextract-supplyChain
+              dir: git-repo-prepared/dataextract-supplychain
               path: ./gradlew
               args:
                 - test
@@ -190,7 +189,7 @@ jobs:
               GRADLE_USER_HOME: ../git-repo-prepared/.gradle
               TERM: dumb
             run:
-              dir: git-repo-prepared/dataextract-supplyChain
+              dir: git-repo-prepared/dataextract-supplychain
               path: ./gradlew
               args:
                 - acceptanceTest
@@ -269,7 +268,7 @@ jobs:
           params:
             GRADLE_USER_HOME: ../git-repo-prepared/.gradle
           run:
-            dir: git-repo-prepared/dataextract-supplyChain
+            dir: git-repo-prepared/dataextract-supplychain
             path: sh
             args:
             - -c
@@ -277,7 +276,7 @@ jobs:
               ./gradlew test acceptanceTest -Dspring.profiles.active=prod
               exitStatus=`echo $?`
               cd ..
-              cp -a git-repo-prepared/dataextract-supplyChain/build/. git-repo-prepared-reports/build/
+              cp -a git-repo-prepared/dataextract-supplychain/build/. git-repo-prepared-reports/build/
               exit $exitStatus
           outputs:
             - name: git-repo-prepared-reports
@@ -316,7 +315,7 @@ jobs:
                   TEST_NAME_IN: test
                   TEST_NAME_OUT: ut
                   SERVICE_NAME: >-
-                    {{RELEASE_NAME}}-dataextract-supplyChain
+                    {{RELEASE_NAME}}-dataextract-supplychain
                 run:
                   dir: git-repo-prepared-reports
                   path: bash
@@ -343,7 +342,7 @@ jobs:
                   TEST_NAME_IN: acceptanceTest
                   TEST_NAME_OUT: at
                   SERVICE_NAME: >-
-                    {{RELEASE_NAME}}-dataextract-supplyChain
+                    {{RELEASE_NAME}}-dataextract-supplychain
                 run:
                   dir: git-repo-prepared-reports
                   path: bash
@@ -378,7 +377,7 @@ jobs:
           params:
             GRADLE_USER_HOME: ../git-repo-prepared/.gradle
           run:
-            dir: git-repo-prepared/dataextract-supplyChain
+            dir: git-repo-prepared/dataextract-supplychain
             path: sh
             args:
             - -c
@@ -386,7 +385,7 @@ jobs:
               ./gradlew integrationTest -Dspring.profiles.active=prod
               exitStatus=`echo $?`
               cd ..
-              cp -a git-repo-prepared/dataextract-supplyChain/build/. git-repo-prepared-reports/build/
+              cp -a git-repo-prepared/dataextract-supplychain/build/. git-repo-prepared-reports/build/
               exit $exitStatus
           outputs:
             - name: git-repo-prepared-reports
@@ -425,7 +424,7 @@ jobs:
                   TEST_NAME_IN: integrationTest
                   TEST_NAME_OUT: it
                   SERVICE_NAME: >-
-                    {{RELEASE_NAME}}-dataextract-supplyChain
+                    {{RELEASE_NAME}}-dataextract-supplychain
                 run:
                   dir: git-repo-prepared-reports
                   path: bash
@@ -473,7 +472,7 @@ jobs:
             DOCKER_REGISTRY_USERNAME: {{DOCKER_REGISTRY_USERNAME}}
             DOCKER_REGISTRY_PASSWORD: {{DOCKER_REGISTRY_PASSWORD}}
           run:
-            dir: git-repo-prepared/dataextract-supplyChain
+            dir: git-repo-prepared/dataextract-supplychain
             path: bash
             args:
             - -ec
@@ -528,8 +527,8 @@ jobs:
             args:
               - git-repo-prepared/infra/helm/helm_deploy.sh
               - -i version/number
-              - -r product-service-dataextract-supplyChain
-              - -c product-service-dataextract-supplyChain
+              - -r product-service-dataextract-supplychain
+              - -c product-service-dataextract-supplychain
               - -v values_dev.yaml
               - -e dev
               - -n centralservices
@@ -707,8 +706,8 @@ jobs:
             args:
               - git-repo-prepared/infra/helm/helm_deploy.sh
               - -i version/number
-              - -r product-service-dataextract-supplyChain-stage
-              - -c product-service-dataextract-supplyChain
+              - -r product-service-dataextract-supplychain-stage
+              - -c product-service-dataextract-supplychain
               - -v values_stage.yaml
               - -e staging
               - -n centralservices-staging
