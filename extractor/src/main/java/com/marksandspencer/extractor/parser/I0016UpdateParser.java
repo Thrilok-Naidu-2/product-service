@@ -7,6 +7,8 @@ import com.marksandspencer.extractor.domain.persistence.ProductCustomTax;
 import com.marksandspencer.extractor.domain.persistence.ProductRestrictions;
 import com.marksandspencer.helper.product.ParserUtils;
 import org.apache.commons.lang.StringUtils;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Component;
 
 import java.time.LocalDateTime;
@@ -22,7 +24,7 @@ import static com.marksandspencer.helper.product.DateParserUtils.formatDateTime;
 
 @Component
 public class I0016UpdateParser {
-	private String hierarchyLevel8 = "08";
+	private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
 	public List<Product> parse(final I0016Message i0016Message) {
 		final List<Product> productList = new ArrayList<>();
@@ -71,7 +73,7 @@ public class I0016UpdateParser {
 		product.setCreatedTimestamp(createdTime);
 		product.setProductId(article.getArticleNo());
 		product.setProductCategory(ProductConstants.productCategoryMap.get(article.getArticleCategory()));
-		product.setProductDescriptions(createProductDescriptions(i0016Message, article));
+		product.setProductDescriptions(createProductDescriptions(article));
 		product.setParentProductId(articleHeader.getParentArticleNo());
 		product.setMerchandiseCat(articleHeader.getMerchandiseCat());
 		product.setProductType(ProductConstants.productTypeMap.get(articleHeader.getArticleType()));
@@ -79,14 +81,17 @@ public class I0016UpdateParser {
 		product.setLastChange(article.getLastChange() != null ? formatDate(article.getLastChange()) : null);
 		product.setStatus(ProductConstants.statusCodeMap.get(article.getCreationStatus()));
 		product.setStrokeNumber(trimField(article.getStrokeNumber()));
+		product.setColourDesc(trimField(article.getColourDesc()));
 		product.setColourCode(trimField(article.getColourCode()));
 		// If the article AnR field contains any value then set outlets to Y, otherwise it will be N
 		product.setOutletProduct(article.getaRMethodOutlets() != null && !article.getaRMethodOutlets().isEmpty() ? "Y" : "N");
 		product.setAlcoholPercentage(article.getAlcoholPercentage());
 		product.setBarcodes(findBarcodes(article));
+		product.setSize(findSize(article));
 
 		if (notEmptyCollection(article.getHierarchyLevel())) {
 			for (I0016Message.HierarchyLevel hierarchyLevel : article.getHierarchyLevel()) {
+				String hierarchyLevel8 = "08";
 				if (hierarchyLevel.getHierarchyLevel().equals(hierarchyLevel8)) {
 					product.setHierarchyLevel8(hierarchyLevel.getHierarchyNode());
 				}
@@ -95,7 +100,7 @@ public class I0016UpdateParser {
 		return product;
 	}
 
-	private List<Product.Description> createProductDescriptions(final I0016Message i0016Message, final I0016Message.Article article) {
+	private List<Product.Description> createProductDescriptions(final I0016Message.Article article) {
 		final List<Product.Description> productDescriptions = new ArrayList<>();
 		// This is the article description aka the 'long' description
 		if (article.getArticleDescription() != null && article.getArticleDescription().getArticleDesc() != null) {
@@ -124,19 +129,40 @@ public class I0016UpdateParser {
 	}
 
 	private Map<Product.BarcodeType, String> findBarcodes(final I0016Message.Article article) {
-		final Map<Product.BarcodeType, String> barcodes = new HashMap<Product.BarcodeType, String>();
+		final Map<Product.BarcodeType, String> barcodes = new HashMap<>();
 		if (notEmptyCollection(article.getUomList())) {
 			for (I0016Message.Uom uom : article.getUomList()) {
 				if (notEmptyCollection(uom.getEan())) {
 					for (I0016Message.Ean ean : uom.getEan()) {
-						if (ean.getIntlArticleNo() != null) {
-							if (ean.getIntlArticleNo().length() == 8) {
-								barcodes.put(Product.BarcodeType.UPC, ean.getIntlArticleNo());
-							} else if (ean.getIntlArticleNo().length() == 13) {
-								barcodes.put(Product.BarcodeType.EAN13, ean.getIntlArticleNo());
-							} else {
-								// TODO: raise error here
+						if (ean.getIntlArticleNo() != null && ean.getIntlArticleNoCat() != null) {
+							//Barcode info found in ProductConstants
+							switch (ean.getIntlArticleNoCat().toUpperCase()) {
+								case "Z1":
+								case "Z2":
+								case "Z9":
+								case "ZA":
+									barcodes.put(Product.BarcodeType.UPC, ean.getIntlArticleNo());
+									break;
+								case "Z3":
+									barcodes.put(Product.BarcodeType.SHORTCODE, ean.getIntlArticleNo());
+									break;
+								case "Z4":
+								case "Z5":
+								case "Z6":
+								case "Z7":
+								case "Z8":
+								case "ZE":
+									barcodes.put(Product.BarcodeType.EAN13, ean.getIntlArticleNo());
+									break;
+								case "ZB":
+								case "ZC":
+									barcodes.put(Product.BarcodeType.EAN8, ean.getIntlArticleNo());
+									break;
+								default:
+									logger.info("Unrecognised BarcodeType Ignoring: TypeCode:" + ean.getIntlArticleNoCat() + "product: " + article.getArticleNo());
 							}
+						} else {
+							logger.error("EAN Object missing parameters  CAT:" + ean.getIntlArticleNoCat() + "  NO: " + ean.getIntlArticleNo() + " product: " + article.getArticleNo());
 						}
 					}
 				}
@@ -145,11 +171,20 @@ public class I0016UpdateParser {
 		return barcodes;
 	}
 
+	private Product.Size findSize(final I0016Message.Article article) {
+		Product.Size size = new Product.Size();
+		size.setPrimarySizeDesc(trimField(article.getPrimarySizeDesc()));
+		size.setPrimarySizeIndex(trimField(article.getPrimarySizeIndex()));
+		size.setSecondarySizeDesc(trimField(article.getSecondarySizeDesc()));
+		size.setSecondarySizeIndex(trimField(article.getSecondarySizeIndex()));
+		return size;
+	}
 
 	private boolean isArticleToUpdate(final I0016Message.Article article) {
 		return ParserUtils.articleShouldBeSaved(article) && ParserUtils.isArticleCategoryToProcess(article.getArticleCategory());
 	}
 
 }
+
 
 

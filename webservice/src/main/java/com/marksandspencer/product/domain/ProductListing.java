@@ -54,6 +54,7 @@ public class ProductListing {
     @JsonProperty
     private String colourCode;
 
+
     public ProductListing() {
 	}
 
@@ -116,6 +117,7 @@ public class ProductListing {
     public void setColourCode(final String colourCode) {
         this.colourCode = colourCode;
     }
+
 
     @Override
     public boolean equals(final Object o) {

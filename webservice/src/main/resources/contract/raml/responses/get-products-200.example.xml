@@ -26,6 +26,7 @@
         <strokeNumber>5467</strokeNumber>
         <hierarchyLevel8>G8-T4110V</hierarchyLevel8>
         <colourCode>Y1</colourCode>
+        <colourDesc>Red</colourDesc>
         <alcoholPercentage>0.0</alcoholPercentage>
     </product>
     <product>
@@ -45,7 +46,9 @@
         <merchandiseCat>A22020910</merchandiseCat>
         <barcodes>
             <UPC>01278991</UPC>
+            <EAN8>null</EAN8>
             <EAN13>null</EAN13>
+            <SHORTCODE>null</SHORTCODE>
         </barcodes>
         <status>Production</status>
         <productType>Z002</productType>
@@ -56,5 +59,11 @@
         <hierarchyLevel8>G8-T4110V</hierarchyLevel8>
         <colourCode>Y1</colourCode>
         <alcoholPercentage>0.0</alcoholPercentage>
+        <size>
+            <primarySizeDesc>primary</primarySizeDesc>
+            <primarySizeIndex>00</primarySizeIndex>
+            <secondarySizeIndex>01</secondarySizeIndex>
+            <secondarySizeDesc>secondary</secondarySizeDesc>
+        </size>
     </product>
 </products>

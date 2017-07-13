@@ -52,12 +52,12 @@ public class ParserUtils {
 
     private static boolean articleShouldBeSavedByInternationalArticleNumber(final I0016Message.Article article) {
         final List<I0016Message.Uom> uomList = article.getUomList();
-        return uomList == null ? false : uomList.stream().anyMatch(uom -> uomShouldBeSavedByInternationalArticleNumber(uom));
+        return uomList != null && uomList.stream().anyMatch(ParserUtils::uomShouldBeSavedByInternationalArticleNumber);
     }
 
     private static boolean uomShouldBeSavedByInternationalArticleNumber(final I0016Message.Uom uom) {
         final List<I0016Message.Ean> eanList = uom.getEan();
-        return eanList == null ? false : eanList.stream().anyMatch(ean -> ean.getIntlArticleNo() != null);
+        return eanList != null && eanList.stream().anyMatch(ean -> ean.getIntlArticleNo() != null);
     }
 
     private static boolean i0016MessageNotEmpty(final I0016Message message) {

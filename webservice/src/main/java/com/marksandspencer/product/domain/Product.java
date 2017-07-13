@@ -34,7 +34,9 @@ import java.util.List;
         "strokeNumber",
         "hierarchyLevel8",
         "colourCode",
-        "alcoholPercentage"
+        "colourDesc",
+        "alcoholPercentage",
+        "size"
         })
 @XmlType(propOrder = {
         "productId",
@@ -51,7 +53,9 @@ import java.util.List;
         "strokeNumber",
         "hierarchyLevel8",
         "colourCode",
-        "alcoholPercentage"
+        "colourDesc",
+        "alcoholPercentage",
+        "size"
         })
 @XmlRootElement(name = "product")
 /*
@@ -110,7 +114,13 @@ public class Product {
     private String colourCode;
 
     @JsonProperty
+    private String colourDesc;
+
+    @JsonProperty
     private String alcoholPercentage;
+
+    @JsonProperty
+    private Size size;
 
     public String getProductId() {
         return productId;
@@ -235,6 +245,22 @@ public class Product {
         this.alcoholPercentage = alcoholPercentage;
     }
 
+    public Size getSize() {
+        return size;
+    }
+
+    public void setSize(Size size) {
+        this.size = size;
+    }
+
+    public String getColourDesc() {
+        return colourDesc;
+    }
+
+    public void setColourDesc(String colourDesc) {
+        this.colourDesc = colourDesc;
+    }
+
     @Override
     public boolean equals(final Object o) {
         if (this == o) {
@@ -262,7 +288,9 @@ public class Product {
                 .append(strokeNumber, product.strokeNumber)
                 .append(hierarchyLevel8, product.hierarchyLevel8)
                 .append(colourCode, product.colourCode)
+                .append(colourDesc, product.colourDesc)
                 .append(alcoholPercentage, product.alcoholPercentage)
+                .append(size, product.size)
                 .isEquals();
     }
 
@@ -283,7 +311,9 @@ public class Product {
                 .append(strokeNumber)
                 .append(hierarchyLevel8)
                 .append(colourCode)
+                .append(colourDesc)
                 .append(alcoholPercentage)
+                .append(size)
                 .toHashCode();
     }
 
@@ -304,7 +334,9 @@ public class Product {
                 + ", strokeNumber='" + strokeNumber + '\''
                 + ", hierarchyLevel8='" + hierarchyLevel8 + '\''
                 + ", colourCode='" + colourCode + '\''
+                + ", colourDesc='" + colourDesc + '\''
                 + ", alcoholPercentage='" + alcoholPercentage + '\''
+                + ", size='" + size + '\''
                 + '}';
     }
 
@@ -315,7 +347,9 @@ public class Product {
      */
     @XmlType(propOrder = {
             "upc",
-            "ean13"
+            "ean13",
+            "ean8",
+            "shortCode"
             })
     @XmlRootElement(name = "Barcodes")
     public static class Barcodes {
@@ -334,6 +368,15 @@ public class Product {
         @Field(value = "EAN13")
         private String ean13;
 
+        @JsonProperty(value = "EAN8")
+        @Field(value = "EAN8")
+        private String ean8;
+
+
+        @JsonProperty(value = "SHORTCODE")
+        @Field(value = "SHORTCODE")
+        private String shortCode;
+
         @XmlElement(name = "UPC")
         public String getUpc() {
             return upc;
@@ -341,6 +384,15 @@ public class Product {
 
         public void setUpc(final String upc) {
             this.upc = upc;
+        }
+
+        @XmlElement(name = "EAN8")
+        public String getEan8() {
+            return ean8;
+        }
+
+        public void setEan8(final String ean8) {
+            this.ean8 = ean8;
         }
 
         @XmlElement(name = "EAN13")
@@ -352,10 +404,94 @@ public class Product {
             this.ean13 = ean13;
         }
 
+        @XmlElement(name = "SHORTCODE")
+        public String getShortCode() {
+            return shortCode;
+        }
+
+        public void setShortCode(String shortCode) {
+            this.shortCode = shortCode;
+        }
+
         @Override
         public String toString() {
             return "{UPC='" + upc + '\''
                     + ", EAN13='" + ean13 + '\''
+                    + ", EAN8='" + ean8 + '\''
+                    + ", SHORTCODE='" + shortCode + '\''
+                    + '}';
+        }
+
+    }
+
+    @XmlType(propOrder = {
+            "primarySizeDesc",
+            "primarySizeIndex",
+            "secondarySizeDesc",
+            "secondarySizeIndex"
+            })
+    @XmlRootElement(name = "size")
+    public static class Size {
+
+
+        @JsonProperty(value = "primarySizeDesc")
+        @Field(value = "primarySizeDesc")
+        private String primarySizeDesc;
+
+        @JsonProperty(value = "primarySizeIndex")
+        @Field(value = "primarySizeIndex")
+        private String primarySizeIndex;
+
+        @JsonProperty(value = "secondarySizeDesc")
+        @Field(value = "secondarySizeDesc")
+        private String secondarySizeDesc;
+
+        @JsonProperty(value = "secondarySizeIndex")
+        @Field(value = "secondarySizeIndex")
+        private String secondarySizeIndex;
+
+        @XmlElement(name = "primarySizeDesc")
+        public String getPrimarySizeDesc() {
+            return primarySizeDesc;
+        }
+
+        public void setPrimarySizeDesc(String primarySizeDesc) {
+            this.primarySizeDesc = primarySizeDesc;
+        }
+
+        @XmlElement(name = "primarySizeIndex")
+        public String getPrimarySizeIndex() {
+            return primarySizeIndex;
+        }
+
+        public void setprimarySizeIndex(String primarySizeIndex) {
+            this.primarySizeIndex = primarySizeIndex;
+        }
+
+        @XmlElement(name = "secondarySizeDesc")
+        public String getSecondarySizeDesc() {
+            return secondarySizeDesc;
+        }
+
+        public void setSecondarySizeDesc(String secondarySizeDesc) {
+            this.secondarySizeDesc = secondarySizeDesc;
+        }
+
+        @XmlElement(name = "secondarySizeIndex")
+        public String getSecondarySizeIndex() {
+            return secondarySizeIndex;
+        }
+
+        public void setSecondarySizeIndex(String secondarySizeIndex) {
+            this.secondarySizeIndex = secondarySizeIndex;
+        }
+
+        @Override
+        public String toString() {
+            return "{primarySizeDesc='" + primarySizeDesc + '\''
+                    + ", primarySizeIndex='" + primarySizeIndex + '\''
+                    + ", secondarySizeDesc='" + secondarySizeDesc + '\''
+                    + ", secondarySizeIndex='" + secondarySizeIndex + '\''
                     + '}';
         }
 

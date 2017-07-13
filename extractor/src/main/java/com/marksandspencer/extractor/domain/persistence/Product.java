@@ -36,9 +36,11 @@ import java.util.Map;
         "strokeNumber",
         "hierarchyLevel8",
         "colourCode",
+        "colourDesc",
         "outletProduct",
         "productCustomTax",
-        "productDescriptions"
+        "productDescriptions",
+        "size"
         })
 @XmlType(propOrder =
         {
@@ -55,9 +57,11 @@ import java.util.Map;
         "strokeNumber",
         "hierarchyLevel8",
         "colourCode",
+        "colourDesc",
         "outletProduct",
         "productCustomTax",
-        "productDescriptions"
+        "productDescriptions",
+        "size"
         })
 @XmlRootElement(name = "Article")
 // This is the annotation for MongoDB
@@ -122,6 +126,10 @@ public class Product {
     private String hierarchyLevel8;
 
     @JsonProperty
+    @XStreamAlias("ColourDesc")
+    private String colourDesc;
+
+    @JsonProperty
     @XStreamAlias("ColourCode")
     private String colourCode;
 
@@ -143,6 +151,9 @@ public class Product {
 
     @JsonProperty
     private ProductRestrictions productRestrictions;
+
+    @XStreamAlias("Size")
+    private Size size;
 
     public String getProductId() {
         return productId;
@@ -288,6 +299,22 @@ public class Product {
         this.productRestrictions = productRestrictions;
     }
 
+    public Size getSize() {
+        return size;
+    }
+
+    public void setSize(Size size) {
+        this.size = size;
+    }
+
+    public String getColourDesc() {
+        return colourDesc;
+    }
+
+    public void setColourDesc(String colourDesc) {
+        this.colourDesc = colourDesc;
+    }
+
     @Override
     public boolean equals(final Object o) {
         if (this == o) {
@@ -319,6 +346,8 @@ public class Product {
                 .append(productDescriptions, product.productDescriptions)
                 .append(alcoholPercentage, product.alcoholPercentage)
                 .append(productRestrictions, product.productRestrictions)
+                .append(size, product.size)
+                .append(colourDesc, product.colourDesc)
                 .isEquals();
     }
 
@@ -343,6 +372,8 @@ public class Product {
                 .append(productDescriptions)
                 .append(alcoholPercentage)
                 .append(productRestrictions)
+                .append(size)
+                .append(colourDesc)
                 .toHashCode();
     }
 
@@ -362,11 +393,13 @@ public class Product {
                 + ", strokeNumber='" + strokeNumber + '\''
                 + ", hierarchyLevel8='" + hierarchyLevel8 + '\''
                 + ", colourCode='" + colourCode + '\''
+                + ", colourDesc='" + colourDesc + '\''
                 + ", outletProduct='" + outletProduct + '\''
-                + ", productCustomTax='" + productCustomTax.toString() + '\''
+                + ", productCustomTax='" + productCustomTax + '\''
                 + ", productDescriptions='" + productDescriptions.toString() + '\''
                 + ", alcoholPercentage='" + alcoholPercentage + '\''
                 + ", productRestrictions='" + productRestrictions + '\''
+                + ", size='" + size + '\''
                 + '}';
     }
 
@@ -476,7 +509,9 @@ public class Product {
 
     public enum BarcodeType {
         UPC("UPC"),
-        EAN13("EAN13");
+        EAN13("EAN13"),
+        EAN8("EAN8"),
+        SHORTCODE("SHORTCODE");
 
 
         private String value;
@@ -518,6 +553,49 @@ public class Product {
         @JsonValue
         public String value() {
             return this.value.toUpperCase();
+        }
+    }
+
+    public static class Size {
+
+        private String primarySizeDesc;
+
+        private String secondarySizeDesc;
+
+        private String primarySizeIndex;
+
+        private String secondarySizeIndex;
+
+        public String getPrimarySizeDesc() {
+            return primarySizeDesc;
+        }
+
+        public void setPrimarySizeDesc(String primarySizeDesc) {
+            this.primarySizeDesc = primarySizeDesc;
+        }
+
+        public String getSecondarySizeDesc() {
+            return secondarySizeDesc;
+        }
+
+        public void setSecondarySizeDesc(String secondarySizeDesc) {
+            this.secondarySizeDesc = secondarySizeDesc;
+        }
+
+        public String getPrimarySizeIndex() {
+            return primarySizeIndex;
+        }
+
+        public void setPrimarySizeIndex(String primarySizeIndex) {
+            this.primarySizeIndex = primarySizeIndex;
+        }
+
+        public String getSecondarySizeIndex() {
+            return secondarySizeIndex;
+        }
+
+        public void setSecondarySizeIndex(String secondarySizeIndex) {
+            this.secondarySizeIndex = secondarySizeIndex;
         }
     }
 }

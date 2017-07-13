@@ -1,16 +1,14 @@
 package com.marksandspencer.dataextract.testutils;
 
 import com.marksandspencer.dataextract.domain.Product;
-import com.marksandspencer.dataextract.domain.Product.BarcodeType;
 import com.marksandspencer.dataextract.domain.ProductCustomTax;
 import com.marksandspencer.dataextract.domain.ProductRestrictions;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
+
 
 public class ProductFactory {
 
@@ -37,11 +35,9 @@ public class ProductFactory {
 
 	private static final String MERCHANDISE_CAT = "Womenswear";
 
-	private static final Map<BarcodeType, String> BARCODE =  new HashMap<>();
+	private static final Product.Barcodes BARCODE =  new Product.Barcodes();
 
-	static {
-		BARCODE.put(BarcodeType.UPC, "00006478636");
-	}
+	private static final Product.Size SIZE =  new Product.Size();
 
 	private static final String STATUS = "Active";
 
@@ -57,7 +53,11 @@ public class ProductFactory {
 
 	private static final String ean13 = "0123456701234";
 
+	private static final String ean8 = "12345678";
+
 	private static final String upc = "01234567";
+
+	private static final String shortCode = "123456789";
 
 	private static final ProductRestrictions productRestrictions = new ProductRestrictions();
 
@@ -84,6 +84,10 @@ public class ProductFactory {
 		product.setProductCategory(PRODUCT_CATEGORY);
 		product.setParentProductId(PARENT_PRODUCT_ID);
 		product.setMerchandiseCat(MERCHANDISE_CAT);
+		BARCODE.setEan13(ean13);
+		BARCODE.setUpc(upc);
+		BARCODE.setEan8(ean8);
+		BARCODE.setShortCode(shortCode);
 		product.setBarcodes(BARCODE);
 		product.setStatus(STATUS);
 		product.setProductType(PRODUCT_TYPE);
@@ -96,6 +100,12 @@ public class ProductFactory {
         product.setAlcoholPercentage(ALCOHOL_PERCENTAGE);
 		product.setProductCustomTax(PRODUCT_CUSTOM_TAX);
 		product.setProductRestrictions(productRestrictions);
+		SIZE.setPrimarySizeDesc("primary");
+		SIZE.setPrimarySizeIndex("00");
+		SIZE.setSecondarySizeDesc("secondary");
+		SIZE.setSecondarySizeIndex("01");
+		product.setSize(SIZE);
+		product.setColourDesc("RED");
 		return product;
 	}
 }
