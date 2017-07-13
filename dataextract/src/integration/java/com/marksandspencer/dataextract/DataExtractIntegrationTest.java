@@ -12,7 +12,6 @@ import io.restassured.parsing.Parser;
 import io.restassured.response.ValidatableResponse;
 import org.junit.After;
 import org.junit.Before;
-import org.junit.Ignore;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -169,7 +168,6 @@ public class DataExtractIntegrationTest {
     }
 
     @Test
-    @Ignore //TODO: schema needs to be updated to the latest changes. Left for later to unblock higher prio work
     public void shouldProvideValidBlobUrlInCompletedMessage() throws UnsupportedEncodingException {
         givenFirstExtract();
 
@@ -268,7 +266,7 @@ public class DataExtractIntegrationTest {
     }
 
     private Instant getTimeOutsideInterval() {
-        return Instant.now().minus(extractInterval + 1, HOURS);
+        return Instant.now().minus(extractInterval + 3, HOURS);
     }
 
     private Instant getCurrentTime() {
