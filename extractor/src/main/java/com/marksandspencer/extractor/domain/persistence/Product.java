@@ -395,7 +395,7 @@ public class Product {
                 + ", colourCode='" + colourCode + '\''
                 + ", colourDesc='" + colourDesc + '\''
                 + ", outletProduct='" + outletProduct + '\''
-                + ", productCustomTax='" + (productCustomTax != null ? productCustomTax.toString() : "") + '\''
+                + ", productCustomTax='" + productCustomTax + '\''
                 + ", productDescriptions='" + productDescriptions.toString() + '\''
                 + ", alcoholPercentage='" + alcoholPercentage + '\''
                 + ", productRestrictions='" + productRestrictions + '\''

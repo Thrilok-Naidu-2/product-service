@@ -23,7 +23,6 @@ import java.util.List;
         "barcodes",
         "strokeNumber",
         "colourCode",
-        "size"
         })
 @XmlType(propOrder = {
 		"productId",
@@ -32,7 +31,7 @@ import java.util.List;
         "barcodes",
         "strokeNumber",
         "colourCode",
-        "size"
+
 		})
 @JsonRootName(value = "listing")
 //@XmlRootElement(name = "listing")
@@ -56,8 +55,6 @@ public class ProductListing {
     @JsonProperty
     private String colourCode;
 
-    @JsonProperty
-    private Product.Size size;
 
     public ProductListing() {
 	}
@@ -122,14 +119,6 @@ public class ProductListing {
         this.colourCode = colourCode;
     }
 
-    @XmlElement(name = "size", type = Product.Size.class)
-    public Product.Size getSize() {
-        return size;
-    }
-
-    public void setSize(Product.Size size) {
-        this.size = size;
-    }
 
     @Override
     public boolean equals(final Object o) {
@@ -150,7 +139,6 @@ public class ProductListing {
                 .append(barcodes, that.barcodes)
                 .append(strokeNumber, that.strokeNumber)
                 .append(colourCode, that.colourCode)
-                .append(size, that.size)
                 .isEquals();
     }
 
@@ -163,7 +151,6 @@ public class ProductListing {
                 .append(barcodes)
                 .append(strokeNumber)
                 .append(colourCode)
-                .append(size)
                 .toHashCode();
     }
 
@@ -176,7 +163,6 @@ public class ProductListing {
                 + ", barcodes='" + barcodes.toString() + '\''
                 + ", strokeNumber='" + strokeNumber + '\''
                 + ", colourCode='" + colourCode + '\''
-                + ", size='" + (size != null ? size.toString() : "") + '\''
                 + '}';
     }
 }

@@ -293,7 +293,7 @@ public class I0016UpdateParserTest {
 
 
 	@Test
-	public void sizeShouldGiveprimarySizeDesc() {
+	public void sizeShouldGivePrimarySizeDesc() {
 		final I0016Message sapMessage = createBareMinimumI0016Message();
 		addSizeParameters(sapMessage);
 		final List<Product> resultProductList = i0016UpdateParser.parse(sapMessage);
@@ -302,7 +302,7 @@ public class I0016UpdateParserTest {
 
 
 	@Test
-	public void sizeShouldGivesecondarySizeDesc() {
+	public void sizeShouldGiveSecondarySizeDesc() {
 		final I0016Message sapMessage = createBareMinimumI0016Message();
 		addSizeParameters(sapMessage);
 		final List<Product> resultProductList = i0016UpdateParser.parse(sapMessage);
@@ -310,7 +310,7 @@ public class I0016UpdateParserTest {
 	}
 
 	@Test
-	public void sizeShouldGiveprimarySizeIndex() {
+	public void sizeShouldGivePrimarySizeIndex() {
 		final I0016Message sapMessage = createBareMinimumI0016Message();
 		addSizeParameters(sapMessage);
 		final List<Product> resultProductList = i0016UpdateParser.parse(sapMessage);
@@ -319,7 +319,7 @@ public class I0016UpdateParserTest {
 
 
 	@Test
-	public void sizeShouldGivesecondarySizeIndex() {
+	public void sizeShouldGiveSecondarySizeIndex() {
 		final I0016Message sapMessage = createBareMinimumI0016Message();
 		addSizeParameters(sapMessage);
 		final List<Product> resultProductList = i0016UpdateParser.parse(sapMessage);

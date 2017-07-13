@@ -74,6 +74,9 @@
     "colourCode": {
       "type": "string"
     },
+    "colourDesc": {
+      "type": "string"
+    },
     "alcoholPercentage": {
       "type": "string"
     },

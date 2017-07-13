@@ -336,7 +336,7 @@ public class Product {
                 + ", colourCode='" + colourCode + '\''
                 + ", colourDesc='" + colourDesc + '\''
                 + ", alcoholPercentage='" + alcoholPercentage + '\''
-                + ", size='" + (size != null ? size.toString() : "") + '\''
+                + ", size='" + size.toString() + '\''
                 + '}';
     }
 
