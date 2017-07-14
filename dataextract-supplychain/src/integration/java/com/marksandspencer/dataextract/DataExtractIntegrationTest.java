@@ -18,7 +18,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.context.embedded.LocalServerPort;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.context.junit4.SpringRunner;
 
@@ -45,7 +44,6 @@ import static org.springframework.boot.test.context.SpringBootTest.WebEnvironmen
 @RunWith(SpringRunner.class)
 @SpringBootTest(webEnvironment = RANDOM_PORT)
 @TestPropertySource(properties = {"security.basic.enabled = false"})
-@ActiveProfiles("dev")
 public class DataExtractIntegrationTest {
 
     private static final int HTTP_CODE_OK = 200;
@@ -110,6 +108,9 @@ public class DataExtractIntegrationTest {
         givenFirstExtract();
 
         sendExtractRequestAndAssertStartedResponse();
+
+        //To avoid effecting the following tests
+        waitForCompletion();
     }
 
     @Test
@@ -117,6 +118,9 @@ public class DataExtractIntegrationTest {
         givenExtractExpired();
 
         sendExtractRequestAndAssertStartedResponse();
+
+        //To avoid effecting the following tests
+        waitForCompletion();
     }
 
     private void sendExtractRequestAndAssertStartedResponse() {
@@ -276,19 +280,25 @@ public class DataExtractIntegrationTest {
     }
 
     private void waitForCompletion() {
+        //TODO the current timing is adjusted to the current data in the dev env (3445 documents) but this way is brittle, need to be refactored to a more robust solution
+
         final Instant start = getCurrentTime();
-        final Instant expired = start.plus(5, ChronoUnit.SECONDS);
+        final Instant expired = start.plus(20, ChronoUnit.SECONDS);
 
         while (expired.isAfter(getCurrentTime())) {
-            final DataExtractStatus dataExtractStatus  = dataExtractStatusRepository.findByExtractName(EXTRACT_NAME);
-            if (dataExtractStatus.getExtractStatus().equals(COMPLETED)) {
-                return;
-            }
+            //Note: currently with Azure mongo we need to wait with getting the status until the dataextract query has been finished
+            //otherwise we get cursor error. The current value should be relative safe on the current dev env, but this
+            //is not a robust solution and need to be refactored. (May be to use in-memory mongo.)
             try {
-                Thread.sleep(100);
+                Thread.sleep(10000);
             } catch (InterruptedException e) {
                 e.printStackTrace();
                 fail("Waiting for extraction completion has been interrupted unexpectedly.");
+            }
+
+            final DataExtractStatus dataExtractStatus  = dataExtractStatusRepository.findByExtractName(EXTRACT_NAME);
+            if (dataExtractStatus.getExtractStatus().equals(COMPLETED)) {
+                return;
             }
         }
 

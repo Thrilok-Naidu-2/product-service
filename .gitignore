@@ -40,6 +40,8 @@ application.yml
 /dataextract/gradle.properties
 /dataextract/src/main/resources/application.yml
 /dataextract/build/*
+dataextract-supplychain/gradle.properties
+dataextract-supplychain/build/*
 /stackTest/src/stackTest/resources/application.yml
 classes
 stackTest/.gradle
