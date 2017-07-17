@@ -104,20 +104,7 @@
   },
   "required": [
     "productId",
-    "productDescriptions",
-    "productCategory",
-    "parentProductId",
-    "merchandiseCat",
     "createdTimestamp",
-    "createdOn",
-    "lastChange",
-    "barcodes",
-    "status",
-    "productType",
-    "strokeNumber",
-    "hierarchyLevel8",
-    "colourCode",
-    "alcoholPercentage",
-    "size"
+    "barcodes"
   ]
 }
