@@ -6,6 +6,8 @@ import com.marksandspencer.dataextract.domain.Product;
 import com.marksandspencer.dataextract.exception.NoExtractCreatedException;
 import com.marksandspencer.dataextract.helper.ExtractUtility;
 import com.marksandspencer.dataextract.repository.ProductRepository;
+import org.apache.commons.logging.Log;
+import org.apache.commons.logging.LogFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.scheduling.annotation.Async;
 import org.springframework.scheduling.annotation.AsyncResult;
@@ -19,6 +21,8 @@ import static com.marksandspencer.dataextract.domain.ExtractStatus.FAILED;
 
 @Service
 public class AsyncExtractor {
+
+    private final Log logger = LogFactory.getLog(getClass());
 
     private final ProductRepository productRepository;
 
@@ -48,6 +52,8 @@ public class AsyncExtractor {
             cloudBlobService.uploadDataExtract(jsonExtract);
             statusHelper.setExtractionStatus(COMPLETED);
         } catch (Throwable throwable) {
+            logger.error("Data extract failed", throwable);
+
             setExtractionStatusIgnoreError(FAILED);
             throw new NoExtractCreatedException(throwable.getMessage());
         }
