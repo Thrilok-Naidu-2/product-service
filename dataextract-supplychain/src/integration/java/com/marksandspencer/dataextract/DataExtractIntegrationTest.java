@@ -28,6 +28,7 @@ import java.time.temporal.ChronoUnit;
 
 import static com.marksandspencer.dataextract.configuration.Constant.EXTRACT_NAME;
 import static com.marksandspencer.dataextract.domain.ExtractStatus.COMPLETED;
+import static com.marksandspencer.dataextract.domain.ExtractStatus.FAILED;
 import static com.marksandspencer.dataextract.domain.ExtractStatus.STARTED;
 import static io.restassured.RestAssured.when;
 import static java.time.temporal.ChronoUnit.HOURS;
@@ -54,7 +55,7 @@ public class DataExtractIntegrationTest {
 
     private static final String DATA_EXTRACT_PATH = "/api/products/v1/context/dataextract/supplyChainMethod";
 
-    private static final String RESOURCE_URL_HEAD = "https://devdataextractblob.blob.core.windows.net/productsupplychainextractcontainer/productSupplyChain.json";
+    private static final String RESOURCE_URL_HEAD = "https://devdataextractblob.blob.core.windows.net";
 
     private static final String STATUS_FIELD = "status";
 
@@ -90,6 +91,12 @@ public class DataExtractIntegrationTest {
 
     @Value("${blob.extractInterval}")
     private int extractInterval;
+
+    @Value("${blob.containerName}")
+    private String containerName;
+
+    @Value("${blob.blobName}")
+    private String blobName;
 
     private Product testProduct;
 
@@ -131,7 +138,7 @@ public class DataExtractIntegrationTest {
                         .statusCode(HTTP_CODE_ACCEPTED)
                         .body(JsonSchemaValidator.matchesJsonSchemaInClasspath(IN_PROGRESS_RESPONSE_SCHEMA_JSON))
                         .body(STATUS_FIELD, is(STARTED.name()))
-                        .body(RESOURCE_URL_FIELD, startsWith(RESOURCE_URL_HEAD));
+                        .body(RESOURCE_URL_FIELD, startsWith(getResourceUrlHead()));
 
         assertStartAndExpectedTime(body);
     }
@@ -151,7 +158,7 @@ public class DataExtractIntegrationTest {
                         .statusCode(HTTP_CODE_ACCEPTED)
                         .body(JsonSchemaValidator.matchesJsonSchemaInClasspath(IN_PROGRESS_RESPONSE_SCHEMA_JSON))
                         .body(STATUS_FIELD, is(ExtractStatus.IN_PROGRESS.name()))
-                        .body(RESOURCE_URL_FIELD, startsWith(RESOURCE_URL_HEAD));
+                        .body(RESOURCE_URL_FIELD, startsWith(getResourceUrlHead()));
 
         assertStartAndExpectedTime(body);
     }
@@ -203,7 +210,7 @@ public class DataExtractIntegrationTest {
                         .statusCode(HTTP_CODE_CREATED)
                         .body(JsonSchemaValidator.matchesJsonSchemaInClasspath(COMPLETED_RESPONSE_SCHEMA_JSON))
                         .body(STATUS_FIELD, is(COMPLETED.name()))
-                        .body(RESOURCE_URL_FIELD, startsWith(RESOURCE_URL_HEAD));
+                        .body(RESOURCE_URL_FIELD, startsWith(getResourceUrlHead()));
 
         assertCreatedAndExpiryTime(completedMessage);
 
@@ -280,17 +287,19 @@ public class DataExtractIntegrationTest {
     }
 
     private void waitForCompletion() {
-        //TODO the current timing is adjusted to the current data in the dev env (3445 documents) but this way is brittle, need to be refactored to a more robust solution
+        //TODO: timing is set to an experimental value, would be good to improve it as part tof MFS-437
 
-        final Instant start = getCurrentTime();
-        final Instant expired = start.plus(20, ChronoUnit.SECONDS);
+        int estimatedTimeToCreateInSec = productConfig.getEstimatedTimeToCreateInSec();
+        Instant start = getCurrentTime();
+        int waitingTimeInsSec =  estimatedTimeToCreateInSec * 3;
+        Instant expired = start.plus(waitingTimeInsSec, ChronoUnit.SECONDS);
 
         while (expired.isAfter(getCurrentTime())) {
             //Note: currently with Azure mongo we need to wait with getting the status until the dataextract query has been finished
-            //otherwise we get cursor error. The current value should be relative safe on the current dev env, but this
+            //otherwise we get cursor error. See MFS-437. The current value should be relative safe on the current dev env, but this
             //is not a robust solution and need to be refactored. (May be to use in-memory mongo.)
             try {
-                Thread.sleep(10000);
+                Thread.sleep(estimatedTimeToCreateInSec * 1000);
             } catch (InterruptedException e) {
                 e.printStackTrace();
                 fail("Waiting for extraction completion has been interrupted unexpectedly.");
@@ -299,6 +308,8 @@ public class DataExtractIntegrationTest {
             final DataExtractStatus dataExtractStatus  = dataExtractStatusRepository.findByExtractName(EXTRACT_NAME);
             if (dataExtractStatus.getExtractStatus().equals(COMPLETED)) {
                 return;
+            } else if (dataExtractStatus.getExtractStatus().equals(FAILED)) {
+                fail("Extract failed");
             }
         }
 
@@ -323,6 +334,10 @@ public class DataExtractIntegrationTest {
         final Instant expiresAt = Instant.parse(expires);
 
         assertEquals(extractInterval, ChronoUnit.HOURS.between(createdAt, expiresAt));
+    }
+
+    private String getResourceUrlHead() {
+        return RESOURCE_URL_HEAD + "/" + containerName + "/" + blobName;
     }
 
 }
