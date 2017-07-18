@@ -28,6 +28,7 @@ import java.time.temporal.ChronoUnit;
 
 import static com.marksandspencer.dataextract.configuration.Constant.EXTRACT_NAME;
 import static com.marksandspencer.dataextract.domain.ExtractStatus.COMPLETED;
+import static com.marksandspencer.dataextract.domain.ExtractStatus.FAILED;
 import static com.marksandspencer.dataextract.domain.ExtractStatus.STARTED;
 import static io.restassured.RestAssured.when;
 import static java.time.temporal.ChronoUnit.HOURS;
@@ -114,6 +115,9 @@ public class DataExtractIntegrationTest {
         givenFirstExtract();
 
         sendExtractRequestAndAssertStartedResponse();
+
+        //Not to effect the subsequent tests
+        waitForCompletion();
     }
 
     @Test
@@ -121,6 +125,9 @@ public class DataExtractIntegrationTest {
         givenExtractExpired();
 
         sendExtractRequestAndAssertStartedResponse();
+
+        //Not to effect the subsequent tests
+        waitForCompletion();
     }
 
     private void sendExtractRequestAndAssertStartedResponse() {
@@ -278,20 +285,24 @@ public class DataExtractIntegrationTest {
     }
 
     private void waitForCompletion() {
-        final Instant start = getCurrentTime();
-        int waitingTimeInsSec = productConfig.getEstimatedTimeToCreateInSec() * 3;
-        final Instant expired = start.plus(waitingTimeInsSec, ChronoUnit.SECONDS);
+        int estimatedTimeToCreateInSec = productConfig.getEstimatedTimeToCreateInSec();
+        Instant start = getCurrentTime();
+        int waitingTimeInsSec =  estimatedTimeToCreateInSec * 3;
+        Instant expired = start.plus(waitingTimeInsSec, ChronoUnit.SECONDS);
 
         while (expired.isAfter(getCurrentTime())) {
-            final DataExtractStatus dataExtractStatus  = dataExtractStatusRepository.findByExtractName(EXTRACT_NAME);
-            if (dataExtractStatus.getExtractStatus().equals(COMPLETED)) {
-                return;
-            }
             try {
-                Thread.sleep(500);
+                Thread.sleep( 1000);
             } catch (InterruptedException e) {
                 e.printStackTrace();
                 fail("Waiting for extraction completion has been interrupted unexpectedly.");
+            }
+
+            final DataExtractStatus dataExtractStatus  = dataExtractStatusRepository.findByExtractName(EXTRACT_NAME);
+            if (dataExtractStatus.getExtractStatus().equals(COMPLETED)) {
+                return;
+            } else if (dataExtractStatus.getExtractStatus().equals(FAILED)) {
+                fail("Extract failed");
             }
         }
 
