@@ -59,6 +59,14 @@ public class I0016UpdateParserTest {
 	}
 
 	@Test
+	public void checkOutletIsNFromWhiteSpace() {
+		final I0016Message sapMessage = createBareMinimumI0016Message();
+		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setaRMethodOutlets(" ");
+		final List<Product> resultProductList = i0016UpdateParser.parse(sapMessage);
+		assertTrue("Outlet product should be N instead Y.", N_STRING.equals(resultProductList.get(0).getOutletProduct()));
+	}
+
+	@Test
 	public void checkOutletIsYFromString() {
 		final I0016Message sapMessage = createBareMinimumI0016Message();
 		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setaRMethodOutlets(NON_EMPTY_STRING);
