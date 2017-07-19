@@ -54,11 +54,11 @@ public interface ProductRepository extends MongoRepository<Product, String>, Pro
 	@Query(value = "{ barcodes.UPC: { $in: ?0 } }")
 	List<Product> findByBarcodeIn(List<String> barcodes);
 
-	@Query(value = "{ barcodes.UPC: ?0, status: ?1}")
+	@Query(value = "{ barcodes.UPC: ?0, status:  {$regex: ?1, $options: 'i'}}")
 	Product findProductByBarcodeAndStatus(String barcode, String status);
 
 //	@Query(value = "{_id : {$regex: ?0}, productDescriptions: { $elemMatch: {textDesc: { $regex: ?1 } }}, strokeNumber : {$regex: ?3}, colourCode : {$regex: ?4}}")
-	@Query(value = "{_id : {$regex: ?0}, productDescriptions: { $elemMatch: {textDesc: { $regex: ?1 } }}, barcodes.UPC: {$regex: ?2}, strokeNumber : {$regex: ?3}, colourCode : {$regex: ?4}}")
+	@Query(value = "{_id : {$regex: ?0}, productDescriptions: { $elemMatch: {textDesc: { $regex: ?1, $options: 'i' } }}, barcodes.UPC: {$regex: ?2}, strokeNumber : {$regex: ?3}, colourCode : {$regex: ?4, $options: 'i'}}")
 	Page<Product> findByParamsMatchRegex(String productIdRegex, String descriptionRegex, String barcodeRegex, String strokeNumberRegex, String colourCodeRegex, Pageable pageable);
 
 	/**
@@ -98,7 +98,7 @@ public interface ProductRepository extends MongoRepository<Product, String>, Pro
 	 * 		the colourCode to filter by
 	 * @return products that match barcode and stroke
 	 */
-	@Query(value = "{ barcodes.UPC: { $in: ?0 }, strokeNumber: { $eq: ?1 }, colourCode: { $eq: ?2 } }")
+	@Query(value = "{ barcodes.UPC: { $in: ?0 }, strokeNumber: { $eq: ?1 }, colourCode: { $eq: ?2} }")
 	List<Product> findByBarcodeInAndStrokeNumberAndColourCode(List<String> barcodes, String stroke, String colourCode);
 
 	List<Product> findByProductIdInAndStrokeNumberAndColourCode(List<String> productIds, String stroke, String colourCode);
