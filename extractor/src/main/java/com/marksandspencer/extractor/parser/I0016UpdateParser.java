@@ -83,8 +83,8 @@ public class I0016UpdateParser {
 		product.setStrokeNumber(trimField(article.getStrokeNumber()));
 		product.setColourDesc(trimField(article.getColourDesc()));
 		product.setColourCode(trimField(article.getColourCode()));
-		// If the article AnR field contains any value then set outlets to Y, otherwise it will be N
-		product.setOutletProduct(article.getaRMethodOutlets() != null && !article.getaRMethodOutlets().trim().isEmpty() ? "Y" : "N");
+		// If the article AnR field contains 1,2 or 3 then set outlets to Y, otherwise it will be N
+		product.setOutletProduct(article.getaRMethodOutlets() != null &&  article.getaRMethodOutlets().trim().matches("[123]") ? "Y" : "N");
 		product.setAlcoholPercentage(article.getAlcoholPercentage());
 		product.setBarcodes(findBarcodes(article));
 		product.setSize(findSize(article));
