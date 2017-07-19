@@ -1,6 +1,6 @@
 package com.marksandspencer.dataextract.service;
 
-import com.marksandspencer.blob.service.CloudBlobService;
+import com.marksandspencer.blob.service.BlobManager;
 import com.marksandspencer.dataextract.configuration.ProductConfig;
 import com.marksandspencer.dataextract.exception.NoExtractCreatedException;
 import com.marksandspencer.dataextract.helper.ExtractUtility;
@@ -30,7 +30,7 @@ public class AsyncExtractor {
 
 	private final Log logger = LogFactory.getLog(getClass());
 
-	private final CloudBlobService cloudBlobService;
+	private final BlobManager blobManager;
 
 	private final FailSafeDataExtractStatusHelper statusHelper;
 
@@ -44,13 +44,13 @@ public class AsyncExtractor {
 
 	@Autowired
 	public AsyncExtractor(
-			CloudBlobService cloudBlobService,
+			BlobManager blobManager,
 			FailSafeDataExtractStatusHelper statusHelper,
 			ExtractUtility extractUtility,
 			Chunker chunker,
 			FailSafeChunkExtractor chunkExtractor,
 			ProductConfig productConfig) {
-		this.cloudBlobService = cloudBlobService;
+		this.blobManager = blobManager;
 		this.statusHelper = statusHelper;
 		this.extractUtility = extractUtility;
 		this.chunker = chunker;
@@ -83,7 +83,7 @@ public class AsyncExtractor {
 			String mergedExtractFile = extractUtility.mergeJsonArrayChunkFiles(chunkExtractFilesInOrder);
 
 			logger.debug("Uploading merged extract: " + mergedExtractFile);
-			cloudBlobService.uploadDataExtract(mergedExtractFile);
+			blobManager.uploadFile(mergedExtractFile);
 
 			statusHelper.setExtractStatusRetryIfFails(COMPLETED);
 

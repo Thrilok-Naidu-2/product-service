@@ -1,6 +1,6 @@
 package com.marksandspencer.dataextract.controller;
 
-import com.marksandspencer.blob.service.CloudBlobService;
+import com.marksandspencer.blob.service.BlobManager;
 import com.marksandspencer.dataextract.domain.DataExtractStatus;
 import com.marksandspencer.dataextract.domain.ExtractStatus;
 import com.marksandspencer.dataextract.domain.response.CompletedResponse;
@@ -52,7 +52,7 @@ public class ResponseBuilderTest {
     private ExtractTimeUtils extractTimeUtils;
 
     @Mock
-    private CloudBlobService cloudBlobService;
+    private BlobManager blobManager;
 
     @InjectMocks
     private ResponseBuilder responseBuilder;
@@ -71,7 +71,7 @@ public class ResponseBuilderTest {
         final DataExtractStatus dataExtractStatus = new DataExtractStatus(EXTRACT_NAME, CURRENT_TIME, extractStatus);
 
         when(extractTimeUtils.getExpectedTime(CURRENT_TIME)).thenReturn(EXPECTED_AT);
-        when(cloudBlobService.getSharedAccessSignatureUriWithPolicy()).thenReturn(SAS_TEST_URL);
+        when(blobManager.getSharedAccessSignatureUriWithPolicy()).thenReturn(SAS_TEST_URL);
 
         final DataExtractResponse result = responseBuilder.createResponse(dataExtractStatus);
 
@@ -84,7 +84,7 @@ public class ResponseBuilderTest {
         final DataExtractStatus dataExtractStatus = new DataExtractStatus(EXTRACT_NAME, CREATED_AT, COMPLETED);
 
         when(extractTimeUtils.getExpiryTime(CREATED_AT)).thenReturn(EXPIRES_AT);
-        when(cloudBlobService.getSharedAccessSignatureUriWithPolicy()).thenReturn(SAS_TEST_URL);
+        when(blobManager.getSharedAccessSignatureUriWithPolicy()).thenReturn(SAS_TEST_URL);
 
         final DataExtractResponse result = responseBuilder.createResponse(dataExtractStatus);
 

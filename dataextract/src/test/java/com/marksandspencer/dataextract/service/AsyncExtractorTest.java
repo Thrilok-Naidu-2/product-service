@@ -1,6 +1,6 @@
 package com.marksandspencer.dataextract.service;
 
-import com.marksandspencer.blob.service.CloudBlobService;
+import com.marksandspencer.blob.service.BlobManager;
 import com.marksandspencer.dataextract.configuration.ProductConfig;
 import com.marksandspencer.dataextract.domain.Product;
 import com.marksandspencer.dataextract.exception.NoExtractCreatedException;
@@ -40,7 +40,7 @@ import static org.mockito.Mockito.when;
 public class AsyncExtractorTest {
 
     @Mock
-    private CloudBlobService cloudBlobService;
+    private BlobManager blobManager;
 
     @Mock
     private FailSafeDataExtractStatusHelper statusHelper;
@@ -136,7 +136,7 @@ public class AsyncExtractorTest {
         } catch (NoExtractCreatedException exception) {
             assertSuccessFor(true, true, false, false, false);
 
-            verify(cloudBlobService, never()).uploadDataExtract(mergedExtractFile);
+            verify(blobManager, never()).uploadFile(mergedExtractFile);
 
             verify(statusHelper).setExtractionStatusIgnoreError(FAILED);
         }
@@ -155,8 +155,8 @@ public class AsyncExtractorTest {
         assertSuccessFor(true, true, true, true, true);
     }
 
-    private void assertSuccessFor(boolean forChunkExtractor, boolean forChunker, boolean forCloudBlobService, boolean forStatusHelper, boolean forExtractUtility) {
-        InOrder inOrder = inOrder(chunkExtractor, chunker, cloudBlobService, statusHelper, extractUtility);
+    private void assertSuccessFor(boolean forChunkExtractor, boolean forChunker, boolean forBlobManager, boolean forStatusHelper, boolean forExtractUtility) {
+        InOrder inOrder = inOrder(chunkExtractor, chunker, blobManager, statusHelper, extractUtility);
 
         if (forChunkExtractor) {
             inOrder.verify(chunkExtractor, times(1)).extractChunkRetryIfFails(eq(chunkRequest1), any(ConcurrentHashMap.class));
@@ -169,8 +169,8 @@ public class AsyncExtractorTest {
             inOrder.verify(chunker).verifyAllChunksSucceeded(eq(chunkRequests), any(ConcurrentHashMap.class));
         }
 
-        if (forCloudBlobService) {
-            inOrder.verify(cloudBlobService).uploadDataExtract(mergedExtractFile);
+        if (forBlobManager) {
+            inOrder.verify(blobManager).uploadFile(mergedExtractFile);
         }
 
         if (forStatusHelper) {

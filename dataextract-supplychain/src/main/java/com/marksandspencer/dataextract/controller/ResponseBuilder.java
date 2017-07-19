@@ -1,6 +1,6 @@
 package com.marksandspencer.dataextract.controller;
 
-import com.marksandspencer.blob.service.CloudBlobService;
+import com.marksandspencer.blob.service.BlobManager;
 import com.marksandspencer.dataextract.domain.DataExtractStatus;
 import com.marksandspencer.dataextract.domain.ExtractStatus;
 import com.marksandspencer.dataextract.domain.response.CompletedResponse;
@@ -20,12 +20,12 @@ public class ResponseBuilder {
 
     private final ExtractTimeUtils extractTimeUtils;
 
-    private final CloudBlobService cloudBlobService;
+    private final BlobManager blobManager;
 
     @Autowired
-    public ResponseBuilder(final ExtractTimeUtils extractTimeUtils, final CloudBlobService cloudBlobService) {
+    public ResponseBuilder(final ExtractTimeUtils extractTimeUtils, final BlobManager blobManager) {
         this.extractTimeUtils = extractTimeUtils;
-        this.cloudBlobService = cloudBlobService;
+        this.blobManager = blobManager;
     }
 
     public DataExtractResponse createResponse(final DataExtractStatus dataExtractStatus) {
@@ -120,7 +120,7 @@ public class ResponseBuilder {
     }
 
     private String getSasUrl() {
-        return cloudBlobService.getSharedAccessSignatureUriWithPolicy();
+        return blobManager.getSharedAccessSignatureUriWithPolicy();
     }
 
 }
