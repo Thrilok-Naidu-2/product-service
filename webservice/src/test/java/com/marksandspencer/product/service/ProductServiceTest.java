@@ -228,6 +228,14 @@ public class ProductServiceTest {
 	}
 
 	@Test
+	public void shouldGetProductByBarcode() {
+		when(productRepository.findProductByBarcode(BARCODE)).thenReturn(defaultProduct);
+
+		productService.getProductByBarcodeAndStatus(BARCODE, null);
+		verify(productRepository, times(1)).findProductByBarcode(BARCODE);
+	}
+
+	@Test
 	public void shouldThrowProductAlreadyExistsException() {
 		final Product product = new Product();
 		product.setProductId(PRODUCT_ID);
@@ -265,6 +273,19 @@ public class ProductServiceTest {
 			fail("Expected an exception to be thrown as the product does not exist" );
 		} catch (NoProductFoundException e) {
 			assertTrue(e.getMessage().equalsIgnoreCase("Product with barcode " + barcode + " and status " + status + " could not be found."));
+		}
+	}
+
+	@Test
+	public void shouldThrowNoProductFoundExceptionForBarcode() {
+		final Product product = ProductFactory.getProduct();
+		final String barcode = product.getBarcodes().getUpc();
+		when(productRepository.findProductByBarcode(barcode)).thenReturn(null);
+		try {
+			productService.getProductByBarcodeAndStatus(barcode, null);
+			fail("Expected an exception to be thrown as the product does not exist" );
+		} catch (NoProductFoundException e) {
+			assertTrue(e.getMessage().equalsIgnoreCase("Product with barcode " + barcode + " could not be found."));
 		}
 	}
 
