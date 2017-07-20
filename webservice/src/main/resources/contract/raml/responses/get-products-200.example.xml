@@ -17,6 +17,9 @@
         <merchandiseCat>A11020210</merchandiseCat>
         <barcodes>
             <UPC>00414210</UPC>
+            <EAN8>null</EAN8>
+            <EAN13>null</EAN13>
+            <SHORTCODE>null</SHORTCODE>
         </barcodes>
         <status>Production</status>
         <productType>Z004</productType>
@@ -28,6 +31,12 @@
         <colourCode>Y1</colourCode>
         <colourDesc>Red</colourDesc>
         <alcoholPercentage>0.0</alcoholPercentage>
+        <size>
+            <primarySizeDesc/>
+            <primarySizeIndex/>
+            <secondarySizeIndex/>
+            <secondarySizeDesc/>
+        </size>
     </product>
     <product>
         <productId>000000000010009125</productId>
