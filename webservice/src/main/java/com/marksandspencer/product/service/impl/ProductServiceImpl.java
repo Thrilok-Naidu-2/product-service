@@ -155,8 +155,10 @@ public class ProductServiceImpl implements ProductService {
 		} else {
 	  		product = productRepository.findProductByBarcode(barcode);
 		}
-		if (product == null) {
+		if (product == null && status != null) {
 			throw new NoProductFoundException("Product with barcode " + barcode + " and status " + status + " could not be found.");
+		} else if (product == null) {
+			throw new NoProductFoundException("Product with barcode " + barcode + " could not be found.");
 		}
 		return product;
 	}
