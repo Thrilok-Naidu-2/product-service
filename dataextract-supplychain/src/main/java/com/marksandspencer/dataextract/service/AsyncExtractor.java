@@ -1,6 +1,6 @@
 package com.marksandspencer.dataextract.service;
 
-import com.marksandspencer.blob.service.CloudBlobService;
+import com.marksandspencer.blob.service.BlobManager;
 import com.marksandspencer.dataextract.domain.ExtractStatus;
 import com.marksandspencer.dataextract.domain.Product;
 import com.marksandspencer.dataextract.exception.NoExtractCreatedException;
@@ -26,7 +26,7 @@ public class AsyncExtractor {
 
     private final ProductRepository productRepository;
 
-    private final CloudBlobService cloudBlobService;
+    private final BlobManager blobManager;
 
     private final ExtractUtility extractUtility;
 
@@ -35,11 +35,11 @@ public class AsyncExtractor {
     @Autowired
     public AsyncExtractor(
             final ProductRepository productRepository,
-            final CloudBlobService cloudBlobService,
+            final BlobManager blobManager,
             final ExtractUtility extractUtility,
             final DataExtractStatusHelper statusHelper) {
         this.productRepository = productRepository;
-        this.cloudBlobService = cloudBlobService;
+        this.blobManager = blobManager;
         this.extractUtility = extractUtility;
         this.statusHelper = statusHelper;
     }
@@ -49,7 +49,7 @@ public class AsyncExtractor {
         try {
             final List<Product> products = productRepository.findAll();
             final String jsonExtract = extractUtility.createJsonFile(products);
-            cloudBlobService.uploadDataExtract(jsonExtract);
+            blobManager.uploadFile(jsonExtract);
             statusHelper.setExtractionStatus(COMPLETED);
         } catch (Throwable throwable) {
             logger.error("Data extract failed", throwable);

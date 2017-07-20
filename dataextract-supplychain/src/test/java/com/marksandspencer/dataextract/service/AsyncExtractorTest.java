@@ -1,6 +1,6 @@
 package com.marksandspencer.dataextract.service;
 
-import com.marksandspencer.blob.service.CloudBlobService;
+import com.marksandspencer.blob.service.BlobManager;
 import com.marksandspencer.dataextract.domain.Product;
 import com.marksandspencer.dataextract.exception.NoExtractCreatedException;
 import com.marksandspencer.dataextract.helper.ExtractUtility;
@@ -37,7 +37,7 @@ public class AsyncExtractorTest {
     private ProductRepository productRepository;
 
     @Mock
-    private CloudBlobService cloudBlobService;
+    private BlobManager blobManager;
 
     @Mock
     private ExtractUtility extractUtility;
@@ -62,9 +62,9 @@ public class AsyncExtractorTest {
 
         asyncExtractor.startDataExtractAsync();
 
-        final InOrder inOrder = inOrder(cloudBlobService, statusHelper);
+        final InOrder inOrder = inOrder(blobManager, statusHelper);
 
-        inOrder.verify(cloudBlobService, times(1)).uploadDataExtract(JSON_FILE_PATH);
+        inOrder.verify(blobManager, times(1)).uploadFile(JSON_FILE_PATH);
         inOrder.verify(statusHelper, times(1)).setExtractionStatus(COMPLETED);
     }
 
@@ -79,7 +79,7 @@ public class AsyncExtractorTest {
             //nop
         }
 
-        verify(cloudBlobService, never()).uploadDataExtract(anyString());
+        verify(blobManager, never()).uploadFile(anyString());
         verify(statusHelper, times(1)).setExtractionStatus(FAILED);
     }
 
