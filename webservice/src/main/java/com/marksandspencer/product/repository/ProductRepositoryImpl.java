@@ -10,17 +10,22 @@ import com.mongodb.BasicDBObject;
 import org.json.JSONObject;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageImpl;
+import org.springframework.data.domain.Pageable;
 import org.springframework.data.mongodb.core.MongoTemplate;
 import org.springframework.data.mongodb.core.aggregation.Aggregation;
 import org.springframework.data.mongodb.core.aggregation.AggregationOperation;
 import org.springframework.data.mongodb.core.aggregation.GroupOperation;
 import org.springframework.data.mongodb.core.aggregation.MatchOperation;
 import org.springframework.data.mongodb.core.query.Criteria;
+import org.springframework.data.mongodb.core.query.Query;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
+import static org.apache.commons.lang3.StringUtils.isNotEmpty;
 import static org.springframework.data.mongodb.core.aggregation.Aggregation.group;
 import static org.springframework.data.mongodb.core.aggregation.Aggregation.match;
 import static org.springframework.data.mongodb.core.query.Criteria.where;
@@ -28,7 +33,22 @@ import static org.springframework.data.mongodb.core.query.Criteria.where;
 /**
  * Custom complex repository methods for grouping and nested grouping of products.
  */
-public class ProductRepositoryImpl implements ProductRepositoryGrouping {
+public class ProductRepositoryImpl implements ProductRepositoryGrouping, ProductRepositorySearch {
+
+    private static final String PRODUCT_FIELD_ID = "_id";
+
+    private static final String PRODUCT_FIELD_DESCRIPTIONS = "productDescriptions";
+
+    private static final String PRODUCT_FIELD_DESCRIPTIONS_TEXT_DESC = "textDesc";
+
+    private static final String REGEX_OPTION_CASE_INSENSITIVE = "i";
+
+    private static final String PRODUCT_FIELD_BARCODES_UPC = "barcodes.UPC";
+
+    private static final String PRODUCT_FIELD_STROKE_NUMBER = "strokeNumber";
+
+    private static final String PRODUCT_FIELD_COLOUR_CODE = "colourCode";
+
     @Value("${spring.data.mongodb.documentDb}")
     private Boolean isDocumentDb;
 
@@ -75,6 +95,41 @@ public class ProductRepositoryImpl implements ProductRepositoryGrouping {
     public List<Group> findNestedGroupsByGroupingsWithAttributeWithOptionalFilterInDatabase(final String topGrouping, final String nestedGrouping, final String searchAttribute, final List<String> searchValues, final String filter, final String filterValue) throws DocumentClientException {
         return isDocumentDb ? findGroupsByGroupingWithAttributeWithOptionalFilterInDocumentDb(topGrouping, nestedGrouping, searchAttribute, searchValues, filter, filterValue)
                 : findNestedGroupsByGroupingsWithAttributeWithOptionalFilter(topGrouping, nestedGrouping, searchAttribute, searchValues, filter, filterValue);
+    }
+
+    @Override
+    public Page<Product> findByParamsMatchRegex(String productIdRegex, String descriptionRegex, String barcodeRegex, String strokeNumberRegex, String colourCodeRegex, Pageable pageable) {
+        Criteria criteria = new Criteria();
+
+        if (isNotEmpty(productIdRegex)) {
+            criteria = criteria.and(PRODUCT_FIELD_ID).regex(productIdRegex);
+        }
+
+        if (isNotEmpty(descriptionRegex)) {
+            criteria = criteria.and(PRODUCT_FIELD_DESCRIPTIONS).elemMatch(Criteria.where(PRODUCT_FIELD_DESCRIPTIONS_TEXT_DESC).regex(descriptionRegex, REGEX_OPTION_CASE_INSENSITIVE));
+        }
+
+        if (isNotEmpty(barcodeRegex)) {
+            criteria = criteria.and(PRODUCT_FIELD_BARCODES_UPC).regex(barcodeRegex);
+        }
+
+        if (isNotEmpty(strokeNumberRegex)) {
+            criteria = criteria.and(PRODUCT_FIELD_STROKE_NUMBER).regex(strokeNumberRegex);
+        }
+
+        if (isNotEmpty(colourCodeRegex)) {
+            criteria = criteria.and(PRODUCT_FIELD_COLOUR_CODE).regex(colourCodeRegex, REGEX_OPTION_CASE_INSENSITIVE);
+        }
+
+        Query query = new Query().addCriteria(criteria).with(pageable);
+
+        long total = mongoTemplate.count(query, Product.class);
+
+        List<Product> products = mongoTemplate.find(query, Product.class);
+
+        PageImpl<Product> page = new PageImpl<>(products, pageable, total);
+
+        return page;
     }
 
     /**
