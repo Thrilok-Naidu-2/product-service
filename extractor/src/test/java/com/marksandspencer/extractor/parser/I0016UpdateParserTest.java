@@ -303,6 +303,14 @@ public class I0016UpdateParserTest {
 	}
 
 	@Test
+	public void shouldAlcoholPercentageBeTrimmed() {
+		final I0016Message sapMessage = createBareMinimumI0016Message();
+		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setAlcoholPercentage("0.0 ");
+		final List<Product> resultProductList = i0016UpdateParser.parse(sapMessage);
+		assertEquals(resultProductList.get(0).getAlcoholPercentage(), "0.0");
+	}
+
+	@Test
 	public void upcBarcodeShouldGiveUpcType() {
 		final I0016Message sapMessage = createBareMinimumI0016Message();
 		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setUomList(createUomList());
