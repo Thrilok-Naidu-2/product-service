@@ -11,7 +11,9 @@ import com.marksandspencer.product.repository.ProductRepository;
 import com.marksandspencer.product.service.impl.ProductServiceImpl;
 import com.microsoft.azure.documentdb.DocumentClientException;
 import org.junit.Before;
+import org.junit.Rule;
 import org.junit.Test;
+import org.junit.rules.ExpectedException;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.PageRequest;
@@ -25,7 +27,6 @@ import static org.hamcrest.CoreMatchers.is;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertThat;
 import static org.junit.Assert.assertTrue;
-import static org.junit.Assert.fail;
 import static org.mockito.Matchers.anyList;
 import static org.mockito.Matchers.anyString;
 import static org.mockito.Mockito.atLeastOnce;
@@ -35,6 +36,9 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 public class ProductServiceTest {
+
+	@Rule
+	public ExpectedException thrown = ExpectedException.none();
 
 	private static final String PRODUCT_ID = "1234";
 
@@ -161,13 +165,9 @@ public class ProductServiceTest {
 	public void shouldThrowNoProductFoundException() {
 		final String id = ProductFactory.getProduct().getProductId();
 		when(productRepository.findByProductId(id)).thenReturn(null);
-
-		try {
-			productService.getProductByProductId(id);
-			fail("Expected an exception to be thrown as the product does not exist" );
-		} catch (NoProductFoundException e) {
-			assertTrue(e.getMessage().equalsIgnoreCase("Product with id " + id + " could not be found."));
-		}
+		thrown.expect(NoProductFoundException.class);
+		thrown.expectMessage("Product with id " + id + " could not be found.");
+		productService.getProductByProductId(id);
 	}
 
 	@Test
@@ -240,13 +240,9 @@ public class ProductServiceTest {
 		final Product product = new Product();
 		product.setProductId(PRODUCT_ID);
 		when(productRepository.findByProductId(PRODUCT_ID)).thenReturn(product);
-		try {
-			productService.addProduct(product);
-			fail("Expected an exception to be thrown as the service already exists" );
-		} catch (ProductAlreadyExistsException e) {
-			assertTrue(e.getMessage().equalsIgnoreCase("The given product already exists"));
-		}
-
+		thrown.expect(ProductAlreadyExistsException.class);
+		thrown.expectMessage("The given product already exists");
+		productService.addProduct(product);
 	}
 
 	@Test
@@ -254,12 +250,9 @@ public class ProductServiceTest {
 		final Product product = new Product();
 		product.setProductId(PRODUCT_ID);
 		when(productRepository.findByProductId(PRODUCT_ID)).thenReturn(null);
-		try {
-			productService.updateProduct(product);
-			fail("Expected an exception to be thrown as unable to find the service" );
-		} catch (NoProductFoundException e) {
-			assertTrue(e.getMessage().equalsIgnoreCase("Unable to find the given Product:1234"));
-		}
+		thrown.expect(NoProductFoundException.class);
+		thrown.expectMessage("Unable to find the given Product:1234");
+		productService.updateProduct(product);
 	}
 
 	@Test
@@ -268,12 +261,10 @@ public class ProductServiceTest {
 		final String barcode = product.getBarcodes().getUpc();
 		final String status = product.getStatus();
 		when(productRepository.findProductByBarcodeAndStatus(barcode, status)).thenReturn(null);
-		try {
-			productService.getProductByBarcodeAndStatus(barcode, status);
-			fail("Expected an exception to be thrown as the product does not exist" );
-		} catch (NoProductFoundException e) {
-			assertTrue(e.getMessage().equalsIgnoreCase("Product with barcode " + barcode + " and status " + status + " could not be found."));
-		}
+		thrown.expect(NoProductFoundException.class);
+		thrown.expectMessage("Product with barcode " + barcode + " and status " + status + " could not be found.");
+		productService.getProductByBarcodeAndStatus(barcode, status);
+
 	}
 
 	@Test
@@ -281,12 +272,9 @@ public class ProductServiceTest {
 		final Product product = ProductFactory.getProduct();
 		final String barcode = product.getBarcodes().getUpc();
 		when(productRepository.findProductByBarcode(barcode)).thenReturn(null);
-		try {
-			productService.getProductByBarcodeAndStatus(barcode, null);
-			fail("Expected an exception to be thrown as the product does not exist" );
-		} catch (NoProductFoundException e) {
-			assertTrue(e.getMessage().equalsIgnoreCase("Product with barcode " + barcode + " could not be found."));
-		}
+		thrown.expect(NoProductFoundException.class);
+		thrown.expectMessage("Product with barcode " + barcode + " could not be found.");
+		productService.getProductByBarcodeAndStatus(barcode, null);
 	}
 
 	@Test
