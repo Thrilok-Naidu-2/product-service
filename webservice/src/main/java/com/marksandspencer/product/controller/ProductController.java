@@ -104,7 +104,7 @@ public class ProductController {
 	 * @return {@link Product}
 	 */
 	@RequestMapping(value = "/v1/details", method = RequestMethod.GET)
-	public ResponseEntity<Product> getProductByBarcodeAndStatus(@RequestParam(value = "barcode", required = false ) final String barcode,
+	public ResponseEntity<Product> getProductByBarcodeAndStatus(@RequestParam(value = "barcode") final String barcode,
 																@RequestParam(value = "status", required = false ) final String status) {
 		return new ResponseEntity<>(productService.getProductByBarcodeAndStatus(barcode, status), HttpStatus.OK);
 	}

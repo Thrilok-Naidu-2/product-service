@@ -362,6 +362,34 @@ public class ProductControllerTest {
     }
 
 	@Test
+	public void shouldGetProductByBarcodeForJson() {
+		when(productService.getProductByBarcodeAndStatus(BARCODE, null)).thenReturn(defaultProduct);
+
+		given()
+				.accept(MediaType.APPLICATION_JSON_VALUE)
+				.queryParam(PARAMETER_BARCODE, BARCODE)
+				.when()
+				.get(DETAILS_PATH)
+				.then()
+				.statusCode(SC_OK)
+				.body(matchesJsonSchemaInClasspath("contract/raml/responses/get-product-200.schema.json"));
+	}
+
+	@Test
+	public void shouldGetProductByBarcodeForXml() {
+		when(productService.getProductByBarcodeAndStatus(BARCODE, null)).thenReturn(defaultProduct);
+
+		given()
+				.accept(MediaType.APPLICATION_XML_VALUE)
+				.queryParam(PARAMETER_BARCODE, BARCODE)
+				.when()
+				.get(DETAILS_PATH)
+				.then()
+				.statusCode(SC_OK)
+				.body(matchesXsdInClasspath("contract/raml/responses/get-product-200.schema.xsd"));
+	}
+
+	@Test
 	public void shouldGet404ForUnavailableProductByBarcodeAndStatus() {
 		when(productService.getProductByBarcodeAndStatus(BARCODE, STATUS)).thenThrow(new NoProductFoundException("No product with barcode " + BARCODE + " and " + STATUS + " found."));
 
@@ -369,9 +397,23 @@ public class ProductControllerTest {
 				.accept(MediaType.APPLICATION_JSON_VALUE)
 				.queryParam(PARAMETER_BARCODE, BARCODE)
 				.queryParam(PARAMETER_STATUS, STATUS)
-		.when()
+				.when()
 				.get(DETAILS_PATH)
-		.then()
+				.then()
+				.statusCode(SC_NOT_FOUND)
+				.body(matchesJsonSchemaInClasspath("contract/raml/common/common-error-response.schema.json"));
+	}
+
+	@Test
+	public void shouldGet404ForUnavailableProductByBarcode() {
+		when(productService.getProductByBarcodeAndStatus(BARCODE, null)).thenThrow(new NoProductFoundException("No product with barcode " + BARCODE + " and " + STATUS + " found."));
+
+		given()
+				.accept(MediaType.APPLICATION_JSON_VALUE)
+				.queryParam(PARAMETER_BARCODE, BARCODE)
+				.when()
+				.get(DETAILS_PATH)
+				.then()
 				.statusCode(SC_NOT_FOUND)
 				.body(matchesJsonSchemaInClasspath("contract/raml/common/common-error-response.schema.json"));
 	}
