@@ -1,6 +1,7 @@
 package com.marksandspencer.product.configuration;
 
 import ch.qos.logback.access.tomcat.LogbackValve;
+import com.marksandspencer.product.logging.LoggingFilter;
 import com.marksandspencer.product.repository.ProductRepository;
 import com.marksandspencer.product.service.ProductService;
 import com.marksandspencer.product.service.impl.ProductServiceImpl;
@@ -10,6 +11,7 @@ import com.microsoft.azure.documentdb.DocumentClient;
 import com.mongodb.MongoClientOptions;
 import org.springframework.boot.context.embedded.EmbeddedServletContainerFactory;
 import org.springframework.boot.context.embedded.tomcat.TomcatEmbeddedServletContainerFactory;
+import org.springframework.boot.web.servlet.FilterRegistrationBean;
 import org.springframework.cache.annotation.EnableCaching;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -105,6 +107,16 @@ public class ApplicationConfig extends WebMvcConfigurerAdapter {
 		final ThymeleafViewResolver viewResolver = new ThymeleafViewResolver();
 		viewResolver.setTemplateEngine(getTemplateEngine());
 		return viewResolver;
+	}
+
+	@Bean
+	public FilterRegistrationBean filterBean() {
+		final FilterRegistrationBean filterRegBean = new FilterRegistrationBean();
+		filterRegBean.setFilter(new LoggingFilter());
+		filterRegBean.addUrlPatterns("/api/products/v1/*");
+		filterRegBean.setEnabled(Boolean.TRUE);
+		filterRegBean.setName("Requestloggingfilter");
+		return filterRegBean;
 	}
 
 	@Bean
