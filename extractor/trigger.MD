@@ -5,3 +5,4 @@
 * triggered product update with productextractor_06
 * cpu/mem values
 * changed kubeconfig for the new cluster
+* increased CPU to process load
