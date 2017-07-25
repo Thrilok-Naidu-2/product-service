@@ -119,8 +119,6 @@ public class Listener {
             MDC.put("productID", product.getProductId());
             logger.info("Storing product " + index + " of " + productSize + " products.");
             productUpdateHandler.processMessageIfMoreRecentThanExisting(product);
-            logger.info("Product saved successfully");
-
             index++;
         }
     }
