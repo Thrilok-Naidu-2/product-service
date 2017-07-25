@@ -8,6 +8,7 @@ import com.marksandspencer.extractor.parser.I0016UpdateParser;
 import com.marksandspencer.extractor.repository.ProductRepository;
 import com.marksandspencer.helper.file.FileUtils;
 import org.apache.kafka.clients.consumer.ConsumerRecord;
+import org.jboss.logging.MDC;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -15,6 +16,7 @@ import org.springframework.kafka.annotation.KafkaListener;
 
 import java.util.Collections;
 import java.util.List;
+import java.util.UUID;
 import java.util.concurrent.CountDownLatch;
 
 public class Listener {
@@ -45,28 +47,36 @@ public class Listener {
 
     @KafkaListener(topics = "${kafka.topic}")
     public void listen(final ConsumerRecord<?, ?> record) {
-        I0016Message i0016Message = null;
         try {
-            logger.info("Reading message from Kafka at offset " + record.offset());
-            i0016Message = (I0016Message) FileUtils.convertXmlStringToObject((String) record.value(), I0016Message.class);
-            logger.info("Message successfully read from Kafka at offset " + record.offset());
-        } catch (Exception e) {
-            logger.info("Message unsuccessfully read from Kafka at offset " + record.offset());
-            logger.info(e.getMessage());
+            I0016Message i0016Message = null;
+            try {
+                MDC.put("transactionId", UUID.randomUUID().toString());
+                MDC.put("offset", record.offset());
+                logger.info("Reading message from Kafka");
+                i0016Message = (I0016Message) FileUtils.convertXmlStringToObject((String) record.value(), I0016Message.class);
+                logger.info("Message successfully read from Kafka");
+            } catch (Exception e) {
+                logger.info("Message unsuccessfully read from Kafka");
+                logger.info(e.getMessage());
+            }
+
+            String messageId = "";
+
+            if (i0016Message != null && i0016Message.getHeader() != null) {
+                messageId = i0016Message.getHeader().getMessageId();
+                MDC.put("messageId", messageId);
+                logger.info("Parsing message");
+            } else {
+                logger.info("Parsing message. No Message ID found");
+            }
+
+            processDeletionsFromI0016Message(i0016Message);
+            processUpdatesFromI0016Message(i0016Message);
+            latch.countDown();
+        } finally {
+            MDC.clear();
         }
 
-        String messageId = "";
-
-        if (i0016Message != null && i0016Message.getHeader() != null) {
-            messageId = i0016Message.getHeader().getMessageId();
-            logger.info("Parsing message with Kafka offset " + record.offset() + " The Message ID: " + messageId);
-        } else {
-            logger.info("Parsing message with Kafka offset " + record.offset() + " No Message ID found");
-        }
-
-        processDeletionsFromI0016Message(i0016Message);
-        processUpdatesFromI0016Message(i0016Message);
-        latch.countDown();
     }
 
     private void processDeletionsFromI0016Message(final I0016Message message) {
@@ -79,9 +89,10 @@ public class Listener {
         final String messageId = getMessageIdFromMessage(message);
         try {
             deletionIds = i0016DeletionParser.parse(message);
-            logger.info("Successfully parsed records for deletion with Message ID: " + messageId);
+            MDC.put("deletionIds", deletionIds);
+            logger.info("Successfully parsed records for deletion");
         } catch (Exception e) {
-            logger.info("Unsuccessfully parsed records for deletion with Message ID: " + messageId);
+            logger.info("Unsuccessfully parsed records for deletion");
             logger.info(e.getMessage());
         }
         return deletionIds;
@@ -92,9 +103,9 @@ public class Listener {
         final String messageId = getMessageIdFromMessage(message);
         try {
             productList = i0016UpdateParser.parse(message);
-            logger.info("Successfully parsed record with Message ID: " + messageId);
+            logger.info("Successfully parsed record");
         } catch (Exception e) {
-            logger.info("Unsuccessfully parsed record with Message ID: " + messageId);
+            logger.info("Unsuccessfully parsed record");
             logger.info(e.getMessage());
         }
 
@@ -105,10 +116,9 @@ public class Listener {
         int index = 1;
 
         for (Product product : productList) {
-            logger.info("Storing product " + index + " of " + productSize + " products. The current product's productID is: " + product.getProductId());
+            MDC.put("productID", product.getProductId());
+            logger.info("Storing product " + index + " of " + productSize + " products.");
             productUpdateHandler.processMessageIfMoreRecentThanExisting(product);
-            logger.info("Product with product ID: " + product.getProductId() + " saved successfully");
-
             index++;
         }
     }

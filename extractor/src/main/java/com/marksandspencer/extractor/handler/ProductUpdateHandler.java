@@ -13,6 +13,8 @@ import org.javers.core.JaversBuilder;
 import org.javers.core.diff.Change;
 import org.javers.core.diff.Diff;
 import org.javers.core.diff.changetype.ValueChange;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
@@ -24,6 +26,7 @@ import java.util.Map;
 
 @Component
 public class ProductUpdateHandler {
+    private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
     private static final String UPDATE_EVENT_TYPE = "Product update";
 
@@ -53,6 +56,9 @@ public class ProductUpdateHandler {
         final Product existingProduct = productRepository.findByProductId(product.getProductId());
         if (productIsMoreRecentThanProduct(product, existingProduct)) {
             processMessage(product, existingProduct);
+            logger.info("Product saved successfully");
+        } else {
+            logger.info("Product not most recent Ignoring");
         }
     }
 
