@@ -165,7 +165,8 @@ public class ProductServiceImpl implements ProductService {
 
 	@Override
 	public Page<ProductListing> searchProductsByParamValueRegex(final String productIdRegex, final String productDescriptionRegex, final String barcodeRegex, final String strokeRegex, final String colourCodeRegex, final Pageable pageable) {
-		final Page<Product> pageProduct = findByParamsMatchRegex(productIdRegex, productDescriptionRegex, barcodeRegex, strokeRegex, colourCodeRegex, pageable);
+		final Page<Product> pageProduct = productRepository.findByParamsMatchRegex(productIdRegex, productDescriptionRegex, barcodeRegex, strokeRegex, colourCodeRegex, pageable);
+
 		return pageProduct.map(ProductListing::new);
 	}
 
@@ -243,16 +244,6 @@ public class ProductServiceImpl implements ProductService {
 	}
 
 	/**
-	 * Adapter method to the repository #findByParamsMatchRegex(...) method to handle null parameter values to mach the requirements. The repository method fails on null regex values while we want it to be interpreted as
-	 * an 'all' wildcard. Replacing null values with empty string ensures this.
-	 * ideally this transformation should be in the repository layer but this trade-off was made to keep the architecture simple, using the spring data interface directly instead of
-	 * introducing a proxy class.
-	 */
-	private Page<Product> findByParamsMatchRegex(final String productIdRegex, final String productDescriptionRegex, final String barcodeRegex, final String strokeRegex, final String colourCodeRegex, final Pageable pageable) {
-		return productRepository.findByParamsMatchRegex(nullAsRegexAllChar(productIdRegex), nullAsRegexAllChar(productDescriptionRegex), nullAsRegexAllChar(barcodeRegex), nullAsRegexAllChar(strokeRegex), nullAsRegexAllChar(colourCodeRegex), pageable);
-	}
-
-	/**
 	 * Check that the provided enum value is a valid value of the enum with the provided name.
 	 * @throws ValidationException if the provided enum value is invalid.
 	 */
@@ -260,10 +251,6 @@ public class ProductServiceImpl implements ProductService {
 		if (!EnumUtils.isValidEnum(enumName, enumValue)) {
 			throw new ValidationException(enumValue + " is not supported.");
 		}
-	}
-
-    private static String nullAsRegexAllChar(final String parameter) {
-		return parameter != null ? parameter : ".*";
 	}
 
 	private void save(final Product Product) {

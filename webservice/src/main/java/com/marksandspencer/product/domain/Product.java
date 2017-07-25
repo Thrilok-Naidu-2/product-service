@@ -321,7 +321,7 @@ public class Product {
     public String toString() {
         return "Product{"
                 + "productId='" + productId + '\''
-                + ", productDescriptions='" + productDescriptions.toString() + '\''
+                + ", productDescriptions='" + productDescriptions + '\''
                 + ", parentProductId='" + parentProductId + '\''
                 + ", productType='" + productType + '\''
                 + ", merchandiseCat='" + merchandiseCat + '\''
@@ -329,7 +329,7 @@ public class Product {
                 + ", createdTimestamp=" + createdTimestamp
                 + ", createdOn=" + createdOn
                 + ", lastChange=" + lastChange
-                + ", barcodes='" + barcodes.toString() + '\''
+                + ", barcodes='" + barcodes + '\''
                 + ", status='" + status + '\''
                 + ", strokeNumber='" + strokeNumber + '\''
                 + ", hierarchyLevel8='" + hierarchyLevel8 + '\''

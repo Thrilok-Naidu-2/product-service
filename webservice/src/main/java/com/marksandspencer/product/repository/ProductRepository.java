@@ -14,7 +14,7 @@ import java.util.List;
  * NOTE: The @Query annotations will stop working if the attribute name changes in the database.
  */
 @Repository
-public interface ProductRepository extends MongoRepository<Product, String>, ProductRepositoryGrouping {
+public interface ProductRepository extends MongoRepository<Product, String>, ProductRepositoryGrouping, ProductRepositorySearch {
 
 	Product findByProductId(String productId);
 
@@ -59,10 +59,6 @@ public interface ProductRepository extends MongoRepository<Product, String>, Pro
 
 	@Query(value = "{ barcodes.UPC: ?0, status:  {$regex: ?1, $options: 'i'}}")
 	Product findProductByBarcodeAndStatus(String barcode, String status);
-
-//	@Query(value = "{_id : {$regex: ?0}, productDescriptions: { $elemMatch: {textDesc: { $regex: ?1 } }}, strokeNumber : {$regex: ?3}, colourCode : {$regex: ?4}}")
-	@Query(value = "{_id : {$regex: ?0}, productDescriptions: { $elemMatch: {textDesc: { $regex: ?1, $options: 'i' } }}, barcodes.UPC: {$regex: ?2}, strokeNumber : {$regex: ?3}, colourCode : {$regex: ?4, $options: 'i'}}")
-	Page<Product> findByParamsMatchRegex(String productIdRegex, String descriptionRegex, String barcodeRegex, String strokeNumberRegex, String colourCodeRegex, Pageable pageable);
 
 	/**
 	 * Get a list of products that match a barcode and the stroke passed.
