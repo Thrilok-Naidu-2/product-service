@@ -61,6 +61,10 @@ public class DownstreamIntegrationTest {
 
 	private static final String LISTING_PATH = "listing/";
 
+	private static final String GROUPING_PATH = "grouping/";
+
+	private static final String GROUPING_HIERARCHY_LEVEL_8_PATH = GROUPING_PATH + "items/";
+
 	private static final String LISTING_HIERARCHY_LEVEL_8_PATH = LISTING_PATH + "items/";
 
 	private static final String LISTING_STROKE_NUMBER_PATH = LISTING_PATH + "strokes/";
@@ -694,7 +698,7 @@ public class DownstreamIntegrationTest {
 				.queryParam(PARAMETER_STROKE, STROKE)
 				.body(POST_HIERARCHY_LEVEL_8_VALUES_JSON)
 		.when()
-				.post(path + V1 + LISTING_HIERARCHY_LEVEL_8_PATH)
+				.post(path + V1 + GROUPING_HIERARCHY_LEVEL_8_PATH)
 		.then()
 				.statusCode(200)
 				.body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_POST_ITEM_IDS_GROUPED_PRODUCTS_SCHEMA_JSON))
@@ -713,7 +717,7 @@ public class DownstreamIntegrationTest {
 				.queryParam(PARAMETER_STROKE, STROKE)
 				.body(POST_HIERARCHY_LEVEL_8_VALUES_JSON)
 		.when()
-				.post(path + V1 + LISTING_HIERARCHY_LEVEL_8_PATH)
+				.post(path + V1 + GROUPING_HIERARCHY_LEVEL_8_PATH)
 		.then()
 				.statusCode(200)
 				.body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_POST_ITEM_IDS_GROUPED_PRODUCTS_SCHEMA_JSON))
