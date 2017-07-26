@@ -68,9 +68,11 @@ public class ProductControllerTest {
 
 	private static final String BARCODES_PATH = DETAILS_PATH + "/barcodes";
 
-	private static final String GROUPED_PRODUCT_IDS_PATH_HIERARCHY_LEVEL_8 = LISTING_PATH + "/items";
+	private static final String GROUPING_PATH = PRODUCT_SERVICE_PATH + "grouping";
 
-	private static final String GROUPED_PRODUCT_IDS_PATH_STROKE_NUMBER = LISTING_PATH + "/strokes";
+	private static final String GROUPED_PRODUCT_IDS_PATH_HIERARCHY_LEVEL_8 = GROUPING_PATH + "/items";
+
+	private static final String GROUPED_PRODUCT_IDS_PATH_STROKE_NUMBER = GROUPING_PATH + "/strokes";
 
 	private static final String PARAMETER_PAGE_NO = "page";
 

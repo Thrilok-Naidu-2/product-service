@@ -97,17 +97,6 @@ public class ProductController {
 		return new ResponseEntity<>(productService.getProductByProductId(productId), HttpStatus.OK);
 	}
 
-	/**
-	 * Get Product based on barcode and status.
-	 * @param barcode is a product identifier.
-	 * @param status is product active.
-	 * @return {@link Product}
-	 */
-	@RequestMapping(value = "/v1/details", method = RequestMethod.GET)
-	public ResponseEntity<Product> getProductByBarcodeAndStatus(@RequestParam(value = "barcode") final String barcode,
-																@RequestParam(value = "status", required = false ) final String status) {
-		return new ResponseEntity<>(productService.getProductByBarcodeAndStatus(barcode, status), HttpStatus.OK);
-	}
 
 	/**
 	 * Search Product.
@@ -136,7 +125,7 @@ public class ProductController {
 		return new ResponseEntity(productList, HttpStatus.OK);
 	}
 
-	@RequestMapping(value = "/v1/listing/items", params = "grouping", method = RequestMethod.POST, produces = "application/json")
+	@RequestMapping(value = "/v1/grouping/items", params = "grouping", method = RequestMethod.POST, produces = "application/json")
 	public ResponseEntity<GroupList> getGroupsByGroupingWithHierarchyLevel8WithOptionalStrokeFilter(
 			@RequestParam(value = "grouping") final String grouping, @RequestParam(required = false, value = "stroke", defaultValue = "") final String strokeNumber, @Valid @RequestBody final HierarchyLevel8Values hierarchyLevel8Values) {
 		final GroupList groups = productService.getGroupsByGroupingWithAttributeWithOptionalFilter(grouping, "hierarchyLevel8", hierarchyLevel8Values.getHierarchyLevel8(), "strokeNumber", strokeNumber);
@@ -160,8 +149,8 @@ public class ProductController {
 		return getProductListingByAttributeValuesWithOptionalFilter(limitedPageable, hierarchyLevel8Values, "strokeNumber", strokeNumber, "outletProduct", convertReplenishmentMethod(replenishmentMethod));
 	}
 
-	@RequestMapping(value = "/v1/listing/strokes", params = "grouping", method = RequestMethod.POST, produces = "application/json")
-	@ApiOperation(value = "/v1/listing/strokes?grouping", nickname = "POST_strokes_grouping")
+	@RequestMapping(value = "/v1/grouping/strokes", params = "grouping", method = RequestMethod.POST, produces = "application/json")
+	@ApiOperation(value = "/v1/grouping/strokes", nickname = "POST_strokes_grouping")
 	public ResponseEntity<GroupList> getGroupsByGroupingWithStrokeNumberWithOptionalColourCodeFilter(
 			@RequestParam(value = "grouping") final String grouping, @RequestParam(required = false, value = "colourCode", defaultValue = "") final String colourCode, @Valid @RequestBody final StrokeNumbers strokeNumbers) {
 		final GroupList groups = productService.getGroupsByGroupingWithAttributeWithOptionalFilter(grouping, "strokeNumber", strokeNumbers.getStrokeNumber(), "colourCode", colourCode);
@@ -184,6 +173,18 @@ public class ProductController {
 		validateSearchRequest(schemaStrokeNumbersRequestPath, strokeNumbers);
 		final Pageable limitedPageable = new PageRequest(pageable.getPageNumber(), Math.min(pageable.getPageSize(), maximumPageSizePostHierarchyLevel8Values), pageable.getSort());
 		return getProductListingByAttributeValuesWithOptionalFilter(limitedPageable, strokeNumbers, "colourCode", colourCode, "outletProduct", convertReplenishmentMethod(replenishmentMethod));
+	}
+
+	/**
+	 * Get Product based on barcode and status.
+	 * @param barcode is a product identifier.
+	 * @param status is product active.
+	 * @return {@link Product}
+	 */
+	@RequestMapping(value = "/v1/details", method = RequestMethod.GET)
+	public ResponseEntity<Product> getProductByBarcodeAndStatus(@RequestParam(value = "barcode") final String barcode,
+																@RequestParam(value = "status", required = false ) final String status) {
+		return new ResponseEntity<>(productService.getProductByBarcodeAndStatus(barcode, status), HttpStatus.OK);
 	}
 
 	@RequestMapping(value = "/v1/details", method = RequestMethod.POST , consumes = {"application/json", "application/xml"})
