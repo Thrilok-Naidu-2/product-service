@@ -5,6 +5,7 @@ import io.restassured.RestAssured;
 import io.restassured.config.RestAssuredConfig;
 import io.restassured.config.SSLConfig;
 import io.restassured.path.json.JsonPath;
+import io.restassured.response.ExtractableResponse;
 import junit.framework.TestCase;
 import org.junit.Before;
 import org.junit.Test;
@@ -95,9 +96,11 @@ public class StackTest {
         // ensure message has fed through by waiting
         timeWait();
         // call API
-        final JsonPath path = given().config(relaxedValidationConfig).accept(MediaType.APPLICATION_JSON_VALUE).get(baseApiPath + "id/" + sampleProdId)
-                .then().statusCode(HttpStatus.OK.value())
-                .extract().body().jsonPath();
+        final ExtractableResponse response = given().config(relaxedValidationConfig).accept(MediaType.APPLICATION_JSON_VALUE).get(baseApiPath + "id/" + sampleProdId)
+                .then()
+                .extract();
+        assertThat("Status code is not as expected. Returned " + response.statusCode() , response.statusCode() , equalTo(HttpStatus.OK.value()));
+        final JsonPath path = response.body().jsonPath();
         assertThat("ProductId is not as expected",
                 path.get("productId"), equalTo(sampleProdId));
         assertThat("ParentProductId is not as expected",
