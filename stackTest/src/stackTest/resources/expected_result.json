@@ -22,7 +22,9 @@
   ],
   "barcodes": {
     "UPC": "06478636",
-    "EAN13": null
+    "EAN13": "1234567890123",
+    "EAN8": "06478636",
+    "SHORTCODE":"06478636"
   },
   "hierarchyLevel8": "G8-T0441V",
   "alcoholPercentage": "0.0"
