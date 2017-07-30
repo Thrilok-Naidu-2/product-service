@@ -12,7 +12,7 @@ spec:
   replicas: {{default 1 .Values.replicas }}
   template:
     metadata:
-      name: {{ template "fullname" . }}
+      name: {{ template "fullname" . }}-app
       namespace: {{ .Values.namespace }}
       labels:
         app: {{ template "fullname" . }}
@@ -21,10 +21,9 @@ spec:
         chart: {{.Chart.Name}}-{{.Chart.Version}}
     spec:
       containers:
-      - name: location-flume
+      - name: {{ template "fullname" . }}
         image: {{ template "docker-image" . }}
         imagePullPolicy: IfNotPresent
-        args: ["-n", "a1", "--conf", "conf", "-conf-file", "{{ .Values.flumeconf }}" , "{{ .Values.flumejvm }}" , "-Dflume.root.logger=INFO,console"]
         ports:
         - containerPort: 8080
         resources:
