@@ -15,15 +15,12 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.jms.core.JmsTemplate;
-import org.springframework.jms.core.MessageCreator;
 import org.springframework.test.context.junit4.SpringRunner;
 import org.w3c.dom.Document;
 import org.w3c.dom.NodeList;
 import org.xml.sax.SAXException;
 
 import javax.jms.JMSException;
-import javax.jms.Message;
-import javax.jms.Session;
 import javax.xml.parsers.DocumentBuilder;
 import javax.xml.parsers.DocumentBuilderFactory;
 import javax.xml.parsers.ParserConfigurationException;
@@ -129,8 +126,14 @@ public class StackTest {
                 path.get("hierarchyLevel8"), equalTo(getJsonField(expectedJson, "hierarchyLevel8")));
         assertThat("alcoholPercentage is not as expected",
                 path.get("alcoholPercentage"), equalTo(getJsonField(expectedJson, "alcoholPercentage")));
-        assertThat("Barcode is not as expected",
+        assertThat("Barcode UPC is not as expected",
                 path.get("barcodes.UPC"), equalTo(expectedJson.get("barcodes").get("UPC").asText()));
+        assertThat("Barcode EAN13 is not as expected",
+                path.get("barcodes.EAN13"), equalTo(expectedJson.get("barcodes").get("EAN13").asText()));
+        assertThat("Barcode EAN8 is not as expected",
+                path.get("barcodes.EAN8"), equalTo(expectedJson.get("barcodes").get("EAN8").asText()));
+        assertThat("Barcode SHORTCODE is not as expected",
+                path.get("barcodes.SHORTCODE"), equalTo(expectedJson.get("barcodes").get("SHORTCODE").asText()));
         assertThat("productDescriptions should be of size 2",
                 path.get("productDescriptions"), hasSize(2));
 
@@ -154,11 +157,7 @@ public class StackTest {
 
 
     private void simpleSend(final String editedMessage) {
-        jmsTemplate.send(new MessageCreator() {
-            public Message createMessage(final Session session) throws JMSException {
-                return session.createTextMessage(editedMessage);
-            }
-        });
+        jmsTemplate.send(session -> session.createTextMessage(editedMessage));
     }
 
     private String getModifiedXmlFile() {
