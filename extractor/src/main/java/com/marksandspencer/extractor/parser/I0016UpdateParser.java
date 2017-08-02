@@ -9,6 +9,7 @@ import com.marksandspencer.helper.product.ParserUtils;
 import org.apache.commons.lang.StringUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.slf4j.MDC;
 import org.springframework.stereotype.Component;
 
 import java.time.LocalDateTime;
@@ -24,12 +25,15 @@ import static com.marksandspencer.helper.product.DateParserUtils.formatDateTime;
 
 @Component
 public class I0016UpdateParser {
+	private static final String LOGGING_FIELD_PRODUCTID = "productId";
+
 	private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
 	public List<Product> parse(final I0016Message i0016Message) {
 		final List<Product> productList = new ArrayList<>();
 		final List<I0016Message.Article> articles = ParserUtils.getArticlesFromI0016Message(i0016Message);
 		for (I0016Message.Article article : articles) {
+			MDC.put(LOGGING_FIELD_PRODUCTID, article.getArticleNo());
 			if (isArticleToUpdate(article)) {
 				final Product product = createProduct(i0016Message, article);
 				final ProductCustomTax productCustomTax = createProductCustomTax(article);
@@ -38,7 +42,10 @@ public class I0016UpdateParser {
 				product.setProductCustomTax(productCustomTax);
 				product.setProductRestrictions(productRestrictions);
 				productList.add(product);
+			} else {
+				logger.info("Product is not being parsed to save due to filters.");
 			}
+			MDC.remove(LOGGING_FIELD_PRODUCTID);
 		}
 		return productList;
 	}
@@ -185,6 +192,3 @@ public class I0016UpdateParser {
 	}
 
 }
-
-
-

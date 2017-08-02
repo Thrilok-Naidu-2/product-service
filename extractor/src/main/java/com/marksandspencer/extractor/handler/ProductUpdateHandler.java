@@ -4,7 +4,7 @@ import com.marksandspencer.extractor.domain.kafka.I0016Message;
 import com.marksandspencer.extractor.domain.persistence.Product;
 import com.marksandspencer.extractor.parser.I0016UpdateParser;
 import com.marksandspencer.extractor.repository.ProductRepository;
-import org.jboss.logging.MDC;
+import org.slf4j.MDC;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -27,15 +27,14 @@ public class ProductUpdateHandler {
 
     @Autowired
     private I0016UpdateParser i0016UpdateParser;
-    
+
     public void processMessage(final I0016Message message) {
         List<Product> productList = Collections.emptyList();
         try {
             productList = i0016UpdateParser.parse(message);
             logger.info("Successfully parsed record for saving");
         } catch (Exception e) {
-            logger.info("Unsuccessfully parsed record for saving");
-            logger.info(e.getMessage());
+            logger.error("Unsuccessfully parsed record for saving", e);
         }
 
         logger.info(productList.size() + " products found to save.");
@@ -58,11 +57,12 @@ public class ProductUpdateHandler {
     private void processProductIfMoreRecentThanExisting(final Product product) {
         final Product existingProduct = productRepository.findByProductId(product.getProductId());
         if (productIsMoreRecentThanProduct(product, existingProduct)) {
-            if (existingProduct != null) {
-                logger.info("Product is to be updated");
-            }
             saveProduct(product, existingProduct);
-            logger.info("Product saved successfully");
+            if (existingProduct == null) {
+                logger.info("Product saved successfully");
+            } else {
+                logger.info("Product updated successfully");
+            }
         } else {
             logger.info("Product not most recent Ignoring");
         }

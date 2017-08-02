@@ -3,14 +3,15 @@ package com.marksandspencer.extractor.handler;
 import com.marksandspencer.extractor.domain.kafka.I0016Message;
 import com.marksandspencer.extractor.parser.I0016DeletionParser;
 import com.marksandspencer.extractor.repository.ProductRepository;
-import org.jboss.logging.MDC;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.slf4j.MDC;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
 import java.util.Collections;
 import java.util.List;
+import java.util.Objects;
 
 @Component
 public class ProductDeletionHandler {
@@ -36,10 +37,10 @@ public class ProductDeletionHandler {
         List<String> deletionIds = Collections.emptyList();
         try {
             deletionIds = i0016DeletionParser.parse(message);
-            MDC.put(LOGGING_FIELD_DELETIONIDS, deletionIds);
-            logger.info("Product deleted successfully");
+            MDC.put(LOGGING_FIELD_DELETIONIDS, Objects.toString(deletionIds));
+            logger.info("Successfully parsed records for deletion.");
         } catch (Exception e) {
-            logger.info("Unsuccessfully parsed records for deletion, issue was: " + e.getMessage());
+            logger.error("Unsuccessfully parsed records for deletion.", e);
         }
         MDC.remove(LOGGING_FIELD_DELETIONIDS);
         return deletionIds;

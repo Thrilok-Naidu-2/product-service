@@ -7,12 +7,13 @@ import com.marksandspencer.extractor.repository.ProductRepository;
 import com.marksandspencer.helper.file.FileUtils;
 import com.thoughtworks.xstream.io.StreamException;
 import org.apache.kafka.clients.consumer.ConsumerRecord;
-import org.jboss.logging.MDC;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.slf4j.MDC;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.kafka.annotation.KafkaListener;
 
+import java.util.Objects;
 import java.util.UUID;
 import java.util.concurrent.CountDownLatch;
 
@@ -56,20 +57,21 @@ public class Listener {
         I0016Message i0016Message = null;
         try {
             MDC.put("transactionId", UUID.randomUUID().toString());
-            MDC.put("offset", record.offset());
+            MDC.put("offset", Objects.toString(record.offset()));
             logger.info("Reading message from Kafka");
             i0016Message = (I0016Message) FileUtils.convertXmlStringToObject((String) record.value(), I0016Message.class);
             logger.info("Message successfully read from Kafka");
         } catch (StreamException e) {
-            logger.info("Message unsuccessfully read from Kafka due to invalid XML. Issue was: " + e.getCause().getMessage());
+            logger.error("Message unsuccessfully read from Kafka due to invalid XML.", e);
         } catch (Exception e) {
-            logger.info("Message unsuccessfully read from Kafka. Issue was: " + e.getMessage());
+            logger.error("Message unsuccessfully read from Kafka.", e);
         }
         return i0016Message;
     }
 
     private void process(final I0016Message message) {
         logWithMessageId(message);
+        logger.info("Processing message.");
         productDeletionHandler.processMessage(message);
         productUpdateHandler.processMessage(message);
     }
@@ -78,9 +80,8 @@ public class Listener {
         if (i0016Message != null && i0016Message.getHeader() != null) {
             String messageId = i0016Message.getHeader().getMessageId();
             MDC.put("messageId", messageId);
-            logger.info("Parsing message");
         } else {
-            logger.info("Parsing message. No Message ID found");
+            logger.warn("No Message ID found for message");
         }
     }
 
