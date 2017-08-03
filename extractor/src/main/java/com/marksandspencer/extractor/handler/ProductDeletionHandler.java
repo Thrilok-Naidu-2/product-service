@@ -47,7 +47,7 @@ public class ProductDeletionHandler {
     }
 
     private void deleteProducts(final List<String> ids) {
-        ids.stream().forEach(id -> deleteProduct(id));
+        ids.stream().forEach(this::deleteProduct);
     }
 
     private void deleteProduct(final String id) {
