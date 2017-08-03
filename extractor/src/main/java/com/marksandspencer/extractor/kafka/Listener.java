@@ -5,7 +5,6 @@ import com.marksandspencer.extractor.handler.ProductDeletionHandler;
 import com.marksandspencer.extractor.handler.ProductUpdateHandler;
 import com.marksandspencer.extractor.repository.ProductRepository;
 import com.marksandspencer.helper.file.FileUtils;
-import com.thoughtworks.xstream.io.StreamException;
 import org.apache.kafka.clients.consumer.ConsumerRecord;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -61,10 +60,8 @@ public class Listener {
             logger.info("Reading message from Kafka");
             i0016Message = (I0016Message) FileUtils.convertXmlStringToObject((String) record.value(), I0016Message.class);
             logger.info("Message successfully read from Kafka");
-        } catch (StreamException e) {
-            logger.error("Message unsuccessfully read from Kafka due to invalid XML.", e);
         } catch (Exception e) {
-            logger.error("Message unsuccessfully read from Kafka.", e);
+            logger.error("Message unsuccessfully read from Kafka due to invalid XML.", e);
         }
         return i0016Message;
     }
