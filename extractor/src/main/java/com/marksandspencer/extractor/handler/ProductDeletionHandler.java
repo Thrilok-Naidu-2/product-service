@@ -51,10 +51,12 @@ public class ProductDeletionHandler {
     }
 
     private void deleteProduct(final String id) {
-        MDC.put(LOGGING_FIELD_PRODUCTID, id);
-        productRepository.delete(id);
-        logger.info("Product deleted successfully");
-        MDC.remove(LOGGING_FIELD_PRODUCTID);
+        try {
+            productRepository.delete(id);
+            logger.info("Product with ID: " + id + " deleted successfully");
+        } catch (Exception e) {
+            logger.error("Product with ID: " + id + " was not deleted successfully", e);
+        }
     }
 
 }

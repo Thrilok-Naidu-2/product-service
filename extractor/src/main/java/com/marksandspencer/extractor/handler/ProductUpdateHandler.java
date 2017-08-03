@@ -4,16 +4,15 @@ import com.marksandspencer.extractor.domain.kafka.I0016Message;
 import com.marksandspencer.extractor.domain.persistence.Product;
 import com.marksandspencer.extractor.parser.I0016UpdateParser;
 import com.marksandspencer.extractor.repository.ProductRepository;
-import org.slf4j.MDC;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.slf4j.MDC;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
 import java.time.LocalDateTime;
 import java.util.Collections;
 import java.util.List;
-import java.util.stream.IntStream;
 
 @Component
 public class ProductUpdateHandler {
@@ -29,42 +28,32 @@ public class ProductUpdateHandler {
     private I0016UpdateParser i0016UpdateParser;
 
     public void processMessage(final I0016Message message) {
-        List<Product> productList = Collections.emptyList();
+        List<Product> products = getProductsFromMessage(message);
+        products.forEach(this::processProduct);
+    }
+
+    private List<Product> getProductsFromMessage(final I0016Message message) {
+        List<Product> products = Collections.emptyList();
         try {
-            productList = i0016UpdateParser.parse(message);
+            products = i0016UpdateParser.parse(message);
             logger.info("Successfully parsed record for saving");
         } catch (Exception e) {
             logger.error("Unsuccessfully parsed record for saving", e);
         }
-
-        logger.info(productList.size() + " products found to save.");
-
-        processProducts(productList);
+        return products;
     }
 
-    private void processProducts(final List<Product> products) {
-        IntStream.range(0, products.size()).forEach(index -> processProductInList(products, index));
-    }
-
-    private void processProductInList(final List<Product> products, final int index) {
-        final Product product = products.get(index);
+    private void processProduct(final Product product) {
         MDC.put("productID", product.getProductId());
-        final int productNumber = index + 1;
-        logger.info("Storing product " + productNumber + " of " + products.size() + " products.");
-        processProductIfMoreRecentThanExisting(product);
-    }
-
-    private void processProductIfMoreRecentThanExisting(final Product product) {
-        final Product existingProduct = productRepository.findByProductId(product.getProductId());
-        if (productIsMoreRecentThanProduct(product, existingProduct)) {
-            saveProduct(product, existingProduct);
-            if (existingProduct == null) {
-                logger.info("Product saved successfully");
+        try {
+            final Product existingProduct = productRepository.findByProductId(product.getProductId());
+            if (productIsMoreRecentThanProduct(product, existingProduct)) {
+                saveProduct(product, existingProduct);
             } else {
-                logger.info("Product updated successfully");
+                logger.info("Product not most recent Ignoring");
             }
-        } else {
-            logger.info("Product not most recent Ignoring");
+        } finally {
+            MDC.remove("productID");
         }
     }
 
@@ -78,12 +67,20 @@ public class ProductUpdateHandler {
     }
 
     public void saveProduct(final Product product, final Product existingProduct) {
+        if (existingProduct != null) {
+            logger.info("Product exists in database and will be updated");
+        }
         saveProduct(product);
         productEventHandler.process(product, existingProduct);
     }
 
     private void saveProduct(final Product product) {
-        productRepository.save(product);
+        try {
+            productRepository.save(product);
+            logger.info("Product saved successfully");
+        } catch (Exception e) {
+            logger.error("Product could not be saved");
+        }
     }
 
 
