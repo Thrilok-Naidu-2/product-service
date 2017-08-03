@@ -15,7 +15,7 @@ public class ProductConstants {
 
     public static final Map<String, String> productTypeMap;
 
-    public static final List<String> STATUS_CODES_AVAILABLE = new ArrayList<>(Arrays.asList("04", "05"));
+    public static final List<String> STATUS_CODES_AVAILABLE = new ArrayList<>(Arrays.asList("03", "04", "05", "06", "07"));
 
     static {
         final Map<String, String> statusCodes = new HashMap<>();
