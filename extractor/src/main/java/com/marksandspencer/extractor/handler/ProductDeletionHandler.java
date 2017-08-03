@@ -16,8 +16,6 @@ import java.util.Objects;
 @Component
 public class ProductDeletionHandler {
 
-    public static final String LOGGING_FIELD_PRODUCTID = "productId";
-
     public static final String LOGGING_FIELD_DELETIONIDS = "deletionIds";
 
     @Autowired
@@ -41,8 +39,9 @@ public class ProductDeletionHandler {
             logger.info("Successfully parsed records for deletion.");
         } catch (Exception e) {
             logger.error("Unsuccessfully parsed records for deletion.", e);
+        } finally {
+            MDC.remove(LOGGING_FIELD_DELETIONIDS);
         }
-        MDC.remove(LOGGING_FIELD_DELETIONIDS);
         return deletionIds;
     }
 

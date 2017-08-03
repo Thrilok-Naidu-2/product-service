@@ -47,6 +47,8 @@ public class Listener {
             process(i0016Message);
 
             latch.countDown();
+        } catch (Exception e) {
+            logger.error("Processing message failed.", e);
         } finally {
             MDC.clear();
         }
@@ -62,6 +64,7 @@ public class Listener {
             logger.info("Message successfully read from Kafka");
         } catch (Exception e) {
             logger.error("Message unsuccessfully read from Kafka due to invalid XML.", e);
+            throw e;
         }
         return i0016Message;
     }

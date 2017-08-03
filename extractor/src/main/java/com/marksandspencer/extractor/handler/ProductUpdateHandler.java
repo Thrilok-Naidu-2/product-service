@@ -38,7 +38,7 @@ public class ProductUpdateHandler {
     private List<Product> getProductsFromMessage(final I0016Message message) {
         List<Product> products = Collections.emptyList();
         try {
-            products = i0016UpdateParser.parse(message);
+            products = i0016UpdateParser.parseMessage(message);
             logger.info("Successfully parsed record for saving");
         } catch (Exception e) {
             logger.error("Unsuccessfully parsed record for saving", e);
