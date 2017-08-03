@@ -16,6 +16,9 @@ import java.util.List;
 
 @Component
 public class ProductUpdateHandler {
+
+    private static final String LOGGING_FIELD_PRODUCTID = "productID";
+
     private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
     @Autowired
@@ -44,7 +47,7 @@ public class ProductUpdateHandler {
     }
 
     private void processProduct(final Product product) {
-        MDC.put("productID", product.getProductId());
+        MDC.put(LOGGING_FIELD_PRODUCTID, product.getProductId());
         try {
             final Product existingProduct = productRepository.findByProductId(product.getProductId());
             if (productIsMoreRecentThanProduct(product, existingProduct)) {
@@ -53,7 +56,7 @@ public class ProductUpdateHandler {
                 logger.info("Product not most recent Ignoring");
             }
         } finally {
-            MDC.remove("productID");
+            MDC.remove(LOGGING_FIELD_PRODUCTID);
         }
     }
 
