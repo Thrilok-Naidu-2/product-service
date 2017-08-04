@@ -9,6 +9,7 @@ import com.marksandspencer.helper.product.ParserUtils;
 import org.apache.commons.lang.StringUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.slf4j.MDC;
 import org.springframework.stereotype.Component;
 
 import java.time.LocalDateTime;
@@ -16,6 +17,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.stream.Collectors;
 
 import static com.marksandspencer.helper.common.CommonUtils.notEmptyCollection;
 import static com.marksandspencer.helper.common.CommonUtils.trimField;
@@ -24,23 +26,37 @@ import static com.marksandspencer.helper.product.DateParserUtils.formatDateTime;
 
 @Component
 public class I0016UpdateParser {
+	private static final String LOGGING_FIELD_PRODUCTID = "productId";
+
 	private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
-	public List<Product> parse(final I0016Message i0016Message) {
-		final List<Product> productList = new ArrayList<>();
-		final List<I0016Message.Article> articles = ParserUtils.getArticlesFromI0016Message(i0016Message);
-		for (I0016Message.Article article : articles) {
-			if (isArticleToUpdate(article)) {
-				final Product product = createProduct(i0016Message, article);
-				final ProductCustomTax productCustomTax = createProductCustomTax(article);
-				final ProductRestrictions productRestrictions = createProductRestrictions(article);
-
-				product.setProductCustomTax(productCustomTax);
-				product.setProductRestrictions(productRestrictions);
-				productList.add(product);
-			}
+	public List<Product> parseMessage(final I0016Message i0016Message) {
+		try {
+			final List<I0016Message.Article> articles = ParserUtils.getArticlesFromI0016Message(i0016Message);
+			final List<Product> products = articles.stream().filter(this::isArticleToUpdate).map(article -> parseArticle(i0016Message, article)).collect(Collectors.toList());
+			return products;
+		} catch (Exception e) {
+			logger.error("Articles could not be parsed", e);
+			throw e;
 		}
-		return productList;
+	}
+
+	private Product parseArticle(final I0016Message message, final I0016Message.Article article) {
+		MDC.put(LOGGING_FIELD_PRODUCTID, article.getArticleNo());
+		try {
+			final Product product = createProduct(message, article);
+			final ProductCustomTax productCustomTax = createProductCustomTax(article);
+			final ProductRestrictions productRestrictions = createProductRestrictions(article);
+
+			product.setProductCustomTax(productCustomTax);
+			product.setProductRestrictions(productRestrictions);
+			return product;
+		} catch (Exception e) {
+			logger.error("Article could not be parsed", e);
+			throw e;
+		} finally {
+			MDC.remove(LOGGING_FIELD_PRODUCTID);
+		}
 	}
 
 	/**
@@ -181,10 +197,12 @@ public class I0016UpdateParser {
 	}
 
 	private boolean isArticleToUpdate(final I0016Message.Article article) {
-		return ParserUtils.articleShouldBeSaved(article) && ParserUtils.isArticleCategoryToProcess(article.getArticleCategory());
+		if (ParserUtils.articleShouldBeSaved(article) && ParserUtils.isArticleCategoryToProcess(article.getArticleCategory())) {
+			return true;
+		} else {
+			logger.debug("Product should not be saved due to filters.");
+			return false;
+		}
 	}
 
 }
-
-
-
