@@ -53,7 +53,7 @@ public class ProductUpdateHandler {
             if (productIsMoreRecentThanProduct(product, existingProduct)) {
                 saveProduct(product, existingProduct);
             } else {
-                logger.debug("Product not most recent Ignoring");
+                logger.info("Product not most recent Ignoring");
             }
         } finally {
             MDC.remove(LOGGING_FIELD_PRODUCTID);
