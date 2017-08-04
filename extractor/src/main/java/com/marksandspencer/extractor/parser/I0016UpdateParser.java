@@ -200,7 +200,7 @@ public class I0016UpdateParser {
 		if (ParserUtils.articleShouldBeSaved(article) && ParserUtils.isArticleCategoryToProcess(article.getArticleCategory())) {
 			return true;
 		} else {
-			logger.info("Product should not be saved due to filters.");
+			logger.debug("Product should not be saved due to filters.");
 			return false;
 		}
 	}

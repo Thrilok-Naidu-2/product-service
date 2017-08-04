@@ -53,7 +53,7 @@ public class ProductUpdateHandler {
             if (productIsMoreRecentThanProduct(product, existingProduct)) {
                 saveProduct(product, existingProduct);
             } else {
-                logger.info("Product not most recent Ignoring");
+                logger.debug("Product not most recent Ignoring");
             }
         } finally {
             MDC.remove(LOGGING_FIELD_PRODUCTID);
@@ -71,7 +71,7 @@ public class ProductUpdateHandler {
 
     public void saveProduct(final Product product, final Product existingProduct) {
         if (existingProduct != null) {
-            logger.info("Product exists in database and will be updated");
+            logger.debug("Product exists in database and will be updated");
         }
         saveProduct(product);
         productEventHandler.process(product, existingProduct);
@@ -80,7 +80,7 @@ public class ProductUpdateHandler {
     private void saveProduct(final Product product) {
         try {
             productRepository.save(product);
-            logger.info("Product saved successfully");
+            logger.debug("Product saved successfully");
         } catch (Exception e) {
             logger.error("Product could not be saved");
         }
