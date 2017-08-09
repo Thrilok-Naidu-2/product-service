@@ -7,3 +7,4 @@
 * changed kubeconfig for the new cluster
 * increased CPU to process load
 * altered cpu - 2
+* altered cpu
