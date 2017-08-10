@@ -3,6 +3,9 @@ package com.marksandspencer.product.domain;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.marksandspencer.utils.json.serializer.CustomInstantIsoSerializer;
+import com.marksandspencer.utils.json.serializer.CustomLocalDateIsoSerializer;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 import org.springframework.data.annotation.Id;
@@ -13,6 +16,8 @@ import javax.xml.bind.annotation.XmlElement;
 import javax.xml.bind.annotation.XmlElementWrapper;
 import javax.xml.bind.annotation.XmlRootElement;
 import javax.xml.bind.annotation.XmlType;
+import java.time.Instant;
+import java.time.LocalDate;
 import java.util.List;
 
 /**
@@ -87,13 +92,16 @@ public class Product {
     private String productCategory;
 
     @JsonProperty
-    private String createdTimestamp;
+    @JsonSerialize(using = CustomInstantIsoSerializer.class)
+    private Instant createdTimestamp;
 
     @JsonProperty
-    private String createdOn;
+    @JsonSerialize(using = CustomLocalDateIsoSerializer.class)
+    private LocalDate createdOn;
 
     @JsonProperty
-    private String lastChange;
+    @JsonSerialize(using = CustomLocalDateIsoSerializer.class)
+    private LocalDate lastChange;
 
     @JsonProperty(value = "productDescriptions")
     private List<ProductDescription> productDescriptions;
@@ -162,27 +170,27 @@ public class Product {
         this.productCategory = productCategory;
     }
 
-    public String getCreatedTimestamp() {
+    public Instant getCreatedTimestamp() {
         return createdTimestamp;
     }
 
-    public void setCreatedTimestamp(final String createdTimestamp) {
+    public void setCreatedTimestamp(final Instant createdTimestamp) {
         this.createdTimestamp = createdTimestamp;
     }
 
-    public String getCreatedOn() {
+    public LocalDate getCreatedOn() {
         return createdOn;
     }
 
-    public void setCreatedOn(final String createdOn) {
+    public void setCreatedOn(final LocalDate createdOn) {
         this.createdOn = createdOn;
     }
 
-    public String getLastChange() {
+    public LocalDate getLastChange() {
         return lastChange;
     }
 
-    public void setLastChange(final String lastChange) {
+    public void setLastChange(final LocalDate lastChange) {
         this.lastChange = lastChange;
     }
 
