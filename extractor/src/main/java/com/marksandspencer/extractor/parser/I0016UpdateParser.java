@@ -100,7 +100,7 @@ public class I0016UpdateParser {
 		product.setColourDesc(trimField(article.getColourDesc()));
 		product.setColourCode(trimField(article.getColourCode()));
 		// If the article AnR field contains 1,2 or 3 then set outlets to Y, otherwise it will be N
-		product.setOutletProduct(article.getaRMethodOutlets() != null &&  article.getaRMethodOutlets().trim().matches("[123]") ? "Y" : "N");
+		product.setOutletProduct(findIfOutlet(article.getaRMethodOutlets()));
 		product.setAlcoholPercentage(trimField(article.getAlcoholPercentage()));
 		product.setBarcodes(findBarcodes(article));
 		product.setSize(findSize(article));
@@ -114,6 +114,10 @@ public class I0016UpdateParser {
 			}
 		}
 		return product;
+	}
+
+	private String findIfOutlet(final String aRMethodOutlets) {
+		return aRMethodOutlets != null && trimField(aRMethodOutlets).matches("0*[123]0*") ? "Y" : "N";
 	}
 
 	private List<Product.Description> createProductDescriptions(final I0016Message.Article article) {
