@@ -10,7 +10,7 @@ import org.slf4j.MDC;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
-import java.time.LocalDateTime;
+import java.time.Instant;
 import java.util.Collections;
 import java.util.List;
 
@@ -64,8 +64,8 @@ public class ProductUpdateHandler {
         if (comparisonProduct == null) {
             return true;
         }
-        final LocalDateTime productCreationTimestamp = product.getCreatedTimestamp();
-        final LocalDateTime comparisonProductCreationTimestamp = comparisonProduct.getCreatedTimestamp();
+        final Instant productCreationTimestamp = product.getCreatedTimestamp();
+        final Instant comparisonProductCreationTimestamp = comparisonProduct.getCreatedTimestamp();
         return comparisonProductCreationTimestamp == null || (productCreationTimestamp != null && productCreationTimestamp.isAfter(comparisonProductCreationTimestamp));
     }
 
