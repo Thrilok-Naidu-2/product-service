@@ -4,8 +4,8 @@ import com.marksandspencer.dataextract.domain.Product;
 import com.marksandspencer.dataextract.domain.ProductCustomTax;
 import com.marksandspencer.dataextract.domain.ProductRestrictions;
 
+import java.time.Instant;
 import java.time.LocalDate;
-import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -13,10 +13,6 @@ import java.util.List;
 public class ProductFactory {
 
 	private static final String DEFAULT_PRODUCT_ID = "1234";
-
-    private static final String TIMESTAMP_FORMAT = "yyyy-mm-dd hh:mm:ss";
-
-    private static final String DATE_FORMAT = "yyyy-mm-dd";
 
 	private static final List<Product.Description> PRODUCT_DESCRIPTION_LIST = new ArrayList<Product.Description>();
 
@@ -96,7 +92,7 @@ public class ProductFactory {
 		product.setColourCode(COLOUR_CODE);
         product.setCreatedOn(LocalDate.now());
         product.setLastChange(LocalDate.now());
-        product.setCreatedTimestamp(LocalDateTime.now());
+        product.setCreatedTimestamp(Instant.now());
         product.setAlcoholPercentage(ALCOHOL_PERCENTAGE);
 		product.setProductCustomTax(PRODUCT_CUSTOM_TAX);
 		product.setProductRestrictions(productRestrictions);
