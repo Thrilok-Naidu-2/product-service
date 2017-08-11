@@ -12,12 +12,12 @@
     },
     "started": {
       "type": "string",
-      "description" : "Timestamp of the start of data-extract process. Presented in ISO 8601 date&time format with optional millisecond precision and in UTC time zone: YYYY-MM-DDThh:mm:ss(.sss)Z. Examples: 2017-08-09T10:11:12Z, 2017-08-09T10:11:12.345Z",
+      "description" : "Timestamp of the start of the data-extract process. Presented in ISO 8601 date&time format with optional millisecond precision and in UTC time zone: YYYY-MM-DDThh:mm:ss(.sss)Z. Examples: 2017-08-09T10:11:12Z, 2017-08-09T10:11:12.345Z",
       "format": "date-time"
     },
     "expected": {
       "type": "string",
-      "description" : "Timestamp of the expected completion time of the data-extract processing. Presented in ISO 8601 date&time format with optional millisecond precision and in UTC time zone: YYYY-MM-DDThh:mm:ss(.sss)Z. Examples: 2017-08-09T10:11:12Z, 2017-08-09T10:11:12.345Z",
+      "description" : "Timestamp of the expected completion time of data-extract processing. Presented in ISO 8601 date&time format with optional millisecond precision and in UTC time zone: YYYY-MM-DDThh:mm:ss(.sss)Z. Examples: 2017-08-09T10:11:12Z, 2017-08-09T10:11:12.345Z",
       "format": "date-time"
     }
   },
