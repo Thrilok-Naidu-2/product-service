@@ -8,4 +8,4 @@
 * increased CPU to process load
 * altered cpu - 2
 * altered cpu - 2
-* altered memory - 3
+* altered memory - 4
