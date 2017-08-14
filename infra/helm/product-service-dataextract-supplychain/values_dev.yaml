@@ -12,4 +12,4 @@ resources:
   requests:
     memory: 1Gi
     cpu: 300m
-profile: prod
+profile: dev
