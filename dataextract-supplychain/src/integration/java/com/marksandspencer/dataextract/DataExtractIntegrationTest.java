@@ -25,6 +25,7 @@ import java.io.UnsupportedEncodingException;
 import java.net.URLDecoder;
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
+import java.util.Arrays;
 
 import static com.marksandspencer.dataextract.configuration.Constant.EXTRACT_NAME;
 import static com.marksandspencer.dataextract.domain.ExtractStatus.COMPLETED;
@@ -32,7 +33,6 @@ import static com.marksandspencer.dataextract.domain.ExtractStatus.FAILED;
 import static com.marksandspencer.dataextract.domain.ExtractStatus.STARTED;
 import static io.restassured.RestAssured.when;
 import static java.time.temporal.ChronoUnit.HOURS;
-import static java.util.Arrays.asList;
 import static org.hamcrest.CoreMatchers.is;
 import static org.hamcrest.Matchers.greaterThanOrEqualTo;
 import static org.hamcrest.Matchers.startsWith;
@@ -199,7 +199,7 @@ public class DataExtractIntegrationTest {
                         .extract().as(Product[].class);
 
         assertThat(products.length, greaterThanOrEqualTo(1));
-        assertTrue((asList(products).contains(testProduct)));
+        assertTrue(Arrays.stream(products).allMatch(product -> product.getSupplyChainmethod().equals("Y")));
     }
 
     private ValidatableResponse sendExtractRequestAndAssertCompletedResponse() {
