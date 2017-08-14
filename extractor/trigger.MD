@@ -8,4 +8,6 @@
 * increased CPU to process load
 * altered cpu - 2
 * altered cpu - 2
-* altered memory - 2
+* altered memory - 4
+* dev cluster
+* altered memory
