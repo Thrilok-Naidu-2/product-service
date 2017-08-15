@@ -40,7 +40,19 @@ public class FileUtils {
         }
     }
 
-
+    public static XStream getXStream(final Class className, final boolean isClassAliasNeeded , final String classAliasName) {
+        final XStream xStream = new XStream(new StaxDriver());
+        xStream.processAnnotations(className);
+        xStream.ignoreUnknownElements();
+        if (isClassAliasNeeded) {
+            xStream.alias(classAliasName, className);
+        }
+        final LocalDateConverter dateConverter = new LocalDateConverter();
+        xStream.registerConverter(dateConverter);
+        final LocalDateTimeConverter dateTimeConverter = new LocalDateTimeConverter();
+        xStream.registerConverter(dateTimeConverter);
+        return xStream;
+    }
 
     public static Object convertXmlStringToObject(final String xml, final Class className, final boolean isClassAliasNeeded , final String classAliasName) {
         final XStream xStream = new XStream(new StaxDriver());
@@ -53,6 +65,7 @@ public class FileUtils {
         xStream.registerConverter(dateConverter);
         final LocalDateTimeConverter dateTimeConverter = new LocalDateTimeConverter();
         xStream.registerConverter(dateTimeConverter);
+
         return xStream.fromXML(xml);
     }
 
