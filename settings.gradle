@@ -1,6 +1,6 @@
 include 'extractor'
 include 'webservice'
 include 'dataextract'
-include 'dataextract-supplychain'
+include 'dataextract-supplyChain'
 include 'stackTest'
 rootProject.name = "product-service"
