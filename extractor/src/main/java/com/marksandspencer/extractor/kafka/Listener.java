@@ -5,6 +5,7 @@ import com.marksandspencer.extractor.handler.ProductDeletionHandler;
 import com.marksandspencer.extractor.handler.ProductUpdateHandler;
 import com.marksandspencer.extractor.repository.ProductRepository;
 import com.marksandspencer.helper.file.FileUtils;
+import com.thoughtworks.xstream.XStream;
 import org.apache.kafka.clients.consumer.ConsumerRecord;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -28,7 +29,7 @@ public class Listener {
 
     @Autowired
     private ProductDeletionHandler productDeletionHandler;
-
+    
     public CountDownLatch getLatch() {
         return latch;
     }
@@ -38,6 +39,8 @@ public class Listener {
     }
 
     private CountDownLatch latch = new CountDownLatch(1);
+
+    private final XStream xStream = FileUtils.getXStream(I0016Message.class, false, null);
 
     @KafkaListener(topics = "${kafka.topic}")
     public void listen(final ConsumerRecord<?, ?> record) {
@@ -60,7 +63,8 @@ public class Listener {
             MDC.put("transactionId", UUID.randomUUID().toString());
             MDC.put("offset", Objects.toString(record.offset()));
             logger.info("Reading message from Kafka");
-            i0016Message = (I0016Message) FileUtils.convertXmlStringToObject((String) record.value(), I0016Message.class);
+            i0016Message = (I0016Message) xStream.fromXML((String) record.value());
+            //i0016Message = (I0016Message) FileUtils.convertXmlStringToObject((String) record.value(), I0016Message.class);
             logger.info("Message successfully read from Kafka");
         } catch (Exception e) {
             logger.error("Message unsuccessfully read from Kafka due to invalid XML.", e);
