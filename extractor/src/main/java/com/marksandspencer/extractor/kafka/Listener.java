@@ -1,9 +1,6 @@
 package com.marksandspencer.extractor.kafka;
 
-import com.marksandspencer.extractor.domain.kafka.I0016Message;
 import com.marksandspencer.extractor.handler.KafkaMessageHandler;
-import com.marksandspencer.helper.file.FileUtils;
-import com.thoughtworks.xstream.XStream;
 import org.apache.kafka.clients.consumer.ConsumerRecord;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -25,8 +22,6 @@ public class Listener {
     private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
     private CountDownLatch latch = new CountDownLatch(1);
-
-    private final XStream xStream = FileUtils.getXStream(I0016Message.class, false, null);
 
     @KafkaListener(topics = "${kafka.topic}")
     public void listen(final ConsumerRecord<?, ?> record) {
