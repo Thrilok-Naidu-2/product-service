@@ -4,6 +4,7 @@ import com.marksandspencer.helper.date.LocalDateConverter;
 import com.marksandspencer.helper.date.LocalDateTimeConverter;
 import com.thoughtworks.xstream.XStream;
 import com.thoughtworks.xstream.io.xml.StaxDriver;
+import org.springframework.beans.factory.annotation.Autowired;
 
 import java.io.BufferedReader;
 import java.io.File;
@@ -16,6 +17,8 @@ import java.net.URL;
  * Created by b8966378 on 28/03/2017.
  */
 public class FileUtils {
+    @Autowired
+    private static XStream xStream;
 
     public static File getFile(final String fileName) {
         final URL resource = FileUtils.class.getClassLoader().getResource(fileName);
@@ -83,5 +86,9 @@ public class FileUtils {
         final String xml = readFile(fileName);
         return convertXmlStringToObject(xml, className, isClassAliasNeeded, classAliasName);
 
+    }
+
+    public static Object unmarshal(final String xml) {
+        return xStream.fromXML(xml);
     }
 }
