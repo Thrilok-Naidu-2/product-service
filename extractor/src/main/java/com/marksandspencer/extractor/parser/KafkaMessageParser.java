@@ -24,9 +24,9 @@ public class KafkaMessageParser {
         try {
             MDC.put("transactionId", UUID.randomUUID().toString());
             MDC.put("offset", Objects.toString(record.offset()));
-            logger.info("Reading message from Kafka");
+            //logger.info("Reading message from Kafka");
             I0016Message i0016Message = (I0016Message) xStream.fromXML((String) record.value());
-            logger.info("Message successfully read from Kafka");
+            //logger.info("Message successfully read from Kafka");
             return i0016Message;
         } catch (Exception e) {
             logger.error("Message unsuccessfully read from Kafka due to invalid XML.", e);
