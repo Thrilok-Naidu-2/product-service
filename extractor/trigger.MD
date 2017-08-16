@@ -11,3 +11,4 @@
 * altered memory - 4
 * dev cluster
 * altered memory
+* edited cpu
