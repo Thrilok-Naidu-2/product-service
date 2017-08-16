@@ -1,12 +1,7 @@
 package com.marksandspencer.extractor.configuration;
 
-import com.marksandspencer.extractor.domain.kafka.I0016Message;
-import com.marksandspencer.helper.date.LocalDateConverter;
-import com.marksandspencer.helper.date.LocalDateTimeConverter;
 import com.marksandspencer.location.service.EventHubService;
 import com.mongodb.MongoClientOptions;
-import com.thoughtworks.xstream.XStream;
-import com.thoughtworks.xstream.io.xml.StaxDriver;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.cache.annotation.EnableCaching;
 import org.springframework.context.annotation.Bean;
@@ -39,18 +34,5 @@ public class ApplicationConfig extends WebMvcConfigurerAdapter {
 		} else {
 			return MongoClientOptions.builder().sslEnabled(false).build();
 		}
-	}
-
-	@Bean
-	public XStream xStream() {
-		final XStream xStream = new XStream(new StaxDriver());
-		xStream.processAnnotations(I0016Message.class);
-		xStream.ignoreUnknownElements();
-		final LocalDateConverter dateConverter = new LocalDateConverter();
-		xStream.registerConverter(dateConverter);
-		final LocalDateTimeConverter dateTimeConverter = new LocalDateTimeConverter();
-		xStream.registerConverter(dateTimeConverter);
-
-		return xStream;
 	}
 }
