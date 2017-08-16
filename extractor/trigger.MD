@@ -12,4 +12,4 @@
 * dev cluster
 * altered memory
 * using free cluster
-* upping cpu
+* upping cpu - 2
