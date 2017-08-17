@@ -46,7 +46,7 @@ import static org.springframework.boot.test.context.SpringBootTest.WebEnvironmen
 @RunWith(SpringRunner.class)
 @SpringBootTest(webEnvironment = RANDOM_PORT)
 @TestPropertySource(properties = {"security.basic.enabled = false"})
-@ActiveProfiles("local")
+@ActiveProfiles("test")
 public class DataExtractIntegrationTest {
 
     private static final int HTTP_CODE_OK = 200;

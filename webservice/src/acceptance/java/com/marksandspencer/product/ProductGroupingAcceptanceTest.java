@@ -42,7 +42,7 @@ import static org.springframework.boot.test.context.SpringBootTest.WebEnvironmen
 
 @RunWith(SpringRunner.class)
 @SpringBootTest(webEnvironment = RANDOM_PORT)
-@ActiveProfiles("local")
+@ActiveProfiles("test")
 @DirtiesContext
 public class ProductGroupingAcceptanceTest {
 
