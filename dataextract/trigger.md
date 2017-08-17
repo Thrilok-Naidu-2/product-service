@@ -5,3 +5,5 @@
 * cpu/mem values
 * staging in application yml
 * changed kubeconfig for the new cluster
+* dev cluster
+ 

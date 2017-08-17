@@ -57,7 +57,7 @@ public class AsyncExtractorTest {
 
     @Test
     public void startDataExtract() throws IOException {
-        when(productRepository.findAll()).thenReturn(products);
+        when(productRepository.findBySupplyChainmethod("Y")).thenReturn(products);
         when(extractUtility.createJsonFile(products)).thenReturn(JSON_FILE_PATH);
 
         asyncExtractor.startDataExtractAsync();
@@ -70,7 +70,7 @@ public class AsyncExtractorTest {
 
     @Test
     public void shouldSetStatusFailedIfThereIsExceptionWhenExtractingData() throws IOException {
-        when(productRepository.findAll()).thenThrow(new IllegalArgumentException("Test exception"));
+        when(productRepository.findBySupplyChainmethod("Y")).thenThrow(new IllegalArgumentException("Test exception"));
 
         try {
             asyncExtractor.startDataExtractAsync();

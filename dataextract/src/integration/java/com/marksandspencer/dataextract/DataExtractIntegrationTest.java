@@ -18,6 +18,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.context.embedded.LocalServerPort;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.context.junit4.SpringRunner;
 
@@ -45,6 +46,7 @@ import static org.springframework.boot.test.context.SpringBootTest.WebEnvironmen
 @RunWith(SpringRunner.class)
 @SpringBootTest(webEnvironment = RANDOM_PORT)
 @TestPropertySource(properties = {"security.basic.enabled = false"})
+@ActiveProfiles("local")
 public class DataExtractIntegrationTest {
 
     private static final int HTTP_CODE_OK = 200;
@@ -283,10 +285,10 @@ public class DataExtractIntegrationTest {
     }
 
     private void waitForCompletion() {
-        int estimatedTimeToCreateInSec = productConfig.getEstimatedTimeToCreateInSec();
-        Instant start = getCurrentTime();
-        int waitingTimeInsSec =  estimatedTimeToCreateInSec * 3;
-        Instant expired = start.plus(waitingTimeInsSec, ChronoUnit.SECONDS);
+        final int estimatedTimeToCreateInSec = productConfig.getEstimatedTimeToCreateInSec();
+        final Instant start = getCurrentTime();
+        final int waitingTimeInsSec =  estimatedTimeToCreateInSec * 3;
+        final Instant expired = start.plus(waitingTimeInsSec, ChronoUnit.SECONDS);
 
         while (expired.isAfter(getCurrentTime())) {
             try {
