@@ -61,8 +61,6 @@ public class DataExtractIntegrationTest {
 
     private static final String STATUS_FIELD = "status";
 
-    private static final String MESSAGE_FIELD = "message";
-
     private static final String RESOURCE_URL_FIELD = "resourceUrl";
 
     private static final String STARTED_TIME_FIELD = "started";
