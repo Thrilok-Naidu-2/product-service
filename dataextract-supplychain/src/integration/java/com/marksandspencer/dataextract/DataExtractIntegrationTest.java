@@ -18,6 +18,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.context.embedded.LocalServerPort;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.context.junit4.SpringRunner;
 
@@ -25,6 +26,7 @@ import java.io.UnsupportedEncodingException;
 import java.net.URLDecoder;
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
+import java.util.Arrays;
 
 import static com.marksandspencer.dataextract.configuration.Constant.EXTRACT_NAME;
 import static com.marksandspencer.dataextract.domain.ExtractStatus.COMPLETED;
@@ -32,7 +34,6 @@ import static com.marksandspencer.dataextract.domain.ExtractStatus.FAILED;
 import static com.marksandspencer.dataextract.domain.ExtractStatus.STARTED;
 import static io.restassured.RestAssured.when;
 import static java.time.temporal.ChronoUnit.HOURS;
-import static java.util.Arrays.asList;
 import static org.hamcrest.CoreMatchers.is;
 import static org.hamcrest.Matchers.greaterThanOrEqualTo;
 import static org.hamcrest.Matchers.startsWith;
@@ -45,6 +46,7 @@ import static org.springframework.boot.test.context.SpringBootTest.WebEnvironmen
 @RunWith(SpringRunner.class)
 @SpringBootTest(webEnvironment = RANDOM_PORT)
 @TestPropertySource(properties = {"security.basic.enabled = false"})
+@ActiveProfiles("local")
 public class DataExtractIntegrationTest {
 
     private static final int HTTP_CODE_OK = 200;
@@ -199,7 +201,7 @@ public class DataExtractIntegrationTest {
                         .extract().as(Product[].class);
 
         assertThat(products.length, greaterThanOrEqualTo(1));
-        assertTrue((asList(products).contains(testProduct)));
+        assertTrue(Arrays.stream(products).allMatch(product -> product.getSupplyChainmethod().equals("Y")));
     }
 
     private ValidatableResponse sendExtractRequestAndAssertCompletedResponse() {
@@ -289,10 +291,10 @@ public class DataExtractIntegrationTest {
     private void waitForCompletion() {
         //TODO: timing is set to an experimental value, would be good to improve it as part tof MFS-437
 
-        int estimatedTimeToCreateInSec = productConfig.getEstimatedTimeToCreateInSec();
-        Instant start = getCurrentTime();
-        int waitingTimeInsSec =  estimatedTimeToCreateInSec * 3;
-        Instant expired = start.plus(waitingTimeInsSec, ChronoUnit.SECONDS);
+        final int estimatedTimeToCreateInSec = productConfig.getEstimatedTimeToCreateInSec();
+        final Instant start = getCurrentTime();
+        final int waitingTimeInsSec =  estimatedTimeToCreateInSec * 3;
+        final Instant expired = start.plus(waitingTimeInsSec, ChronoUnit.SECONDS);
 
         while (expired.isAfter(getCurrentTime())) {
             //Note: currently with Azure mongo we need to wait with getting the status until the dataextract query has been finished

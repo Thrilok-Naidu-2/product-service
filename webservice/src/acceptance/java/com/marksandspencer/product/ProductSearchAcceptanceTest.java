@@ -45,7 +45,7 @@ import static org.springframework.boot.test.context.SpringBootTest.WebEnvironmen
 
 @RunWith(SpringRunner.class)
 @SpringBootTest(webEnvironment = RANDOM_PORT)
-@ActiveProfiles("dev")
+@ActiveProfiles("local")
 @DirtiesContext
 public class ProductSearchAcceptanceTest {
 
@@ -426,14 +426,14 @@ public class ProductSearchAcceptanceTest {
 	}
 
 	private void buildTestFixure() {
-		int initialData = (int) productRepository.count();
+		final int initialData = (int) productRepository.count();
 		assertThat(initialData, is(0));
 
 		createAndAddProduct(ID_1, TYPE_1, DESCRIPTION_1, BARCODE_1, STROKE_NUMBER_1, COLOUR_CODE_1);
 		createAndAddProduct(ID_2, TYPE_2, DESCRIPTION_2, BARCODE_2, STROKE_NUMBER_2, COLOUR_CODE_2);
 		createAndAddProduct(ID_3, TYPE_3, DESCRIPTION_3, BARCODE_3, STROKE_NUMBER_3, COLOUR_CODE_3);
 
-		int newCount = (int) productRepository.count();
+		final int newCount = (int) productRepository.count();
 		assertThat(newCount, is(initialData + 3));
 	}
 
