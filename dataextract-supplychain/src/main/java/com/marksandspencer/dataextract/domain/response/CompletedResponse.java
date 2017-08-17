@@ -5,7 +5,7 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.marksandspencer.dataextract.domain.ExtractStatus;
-import com.marksandspencer.dataextract.helper.CustomInstantSerializer;
+import com.marksandspencer.utils.json.serializer.CustomInstantIsoSerializer;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 
@@ -25,11 +25,11 @@ public class CompletedResponse implements DataExtractResponse {
     @JsonProperty
     private final String resourceUrl;
 
-    @JsonSerialize(using = CustomInstantSerializer.class)
+    @JsonSerialize(using = CustomInstantIsoSerializer.class)
     @JsonProperty
     private final Instant created;
 
-    @JsonSerialize(using = CustomInstantSerializer.class)
+    @JsonSerialize(using = CustomInstantIsoSerializer.class)
     @JsonProperty
     private final Instant expires;
 
