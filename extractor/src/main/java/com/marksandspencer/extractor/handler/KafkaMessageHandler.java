@@ -24,12 +24,8 @@ public class KafkaMessageHandler {
 
     public void process(final ConsumerRecord<?, ?> record) {
         try {
-            Long startTime = System.nanoTime();
             I0016Message i0016Message = kafkaMessageParser.unmarshal(record);
-            Long endTime = System.nanoTime();
-            logger.info("Temporary profiling: XML unmarshaling: " + (endTime - startTime));
             process(i0016Message);
-            logger.info("Temporary profiling: Processing: " + (System.nanoTime() - endTime));
         } catch (Exception e) {
             logger.error("Processing message failed.", e);
         } finally {
@@ -39,7 +35,7 @@ public class KafkaMessageHandler {
 
     private void process(final I0016Message message) {
         logWithMessageId(message);
-        //logger.info("Processing message.");
+        logger.info("Processing message.");
         productDeletionHandler.processMessage(message);
         productUpdateHandler.processMessage(message);
     }

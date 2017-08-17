@@ -39,7 +39,7 @@ public class ProductUpdateHandler {
         List<Product> products = Collections.emptyList();
         try {
             products = i0016UpdateParser.parseMessage(message);
-            //logger.info("Successfully parsed record for saving");
+            logger.info("Successfully parsed record for saving");
         } catch (Exception e) {
             logger.error("Unsuccessfully parsed record for saving", e);
         }
@@ -53,7 +53,7 @@ public class ProductUpdateHandler {
             if (productIsMoreRecentThanProduct(product, existingProduct)) {
                 saveProduct(product, existingProduct);
             } else {
-                //logger.info("Product not most recent Ignoring");
+                logger.info("Product not most recent Ignoring");
             }
         } finally {
             MDC.remove(LOGGING_FIELD_PRODUCTID);
