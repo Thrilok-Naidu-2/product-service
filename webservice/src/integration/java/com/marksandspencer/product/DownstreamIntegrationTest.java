@@ -46,7 +46,7 @@ import static org.springframework.data.mongodb.core.query.Update.update;
  */
 @RunWith(SpringRunner.class)
 @SpringBootTest(webEnvironment = RANDOM_PORT)
-@ActiveProfiles("dev")
+@ActiveProfiles("local")
 public class DownstreamIntegrationTest {
 
 	private static final String V1 = "v1/";
