@@ -2,11 +2,9 @@ package com.marksandspencer.extractor.factory;
 
 import com.marksandspencer.extractor.domain.persistence.Product;
 import org.springframework.stereotype.Component;
+
 import java.time.Instant;
 import java.time.LocalDate;
-import java.time.LocalDateTime;
-import java.time.ZoneId;
-import java.time.ZoneOffset;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
@@ -33,8 +31,7 @@ public class ProductFactory {
         final LocalDate lDate = LocalDate.parse("20110217", format);
         product.setCreatedOn(lDate);
         final Instant instant = Instant.parse("2017-03-14T13:23:03Z");
-        final LocalDateTime result = LocalDateTime.ofInstant(instant, ZoneId.of(ZoneOffset.UTC.getId()));
-        product.setCreatedTimestamp(result);
+        product.setCreatedTimestamp(instant);
         final LocalDate lDate2 = LocalDate.parse("20170314", format);
         product.setLastChange(lDate2);
         return product;
@@ -58,8 +55,7 @@ public class ProductFactory {
         final LocalDate lDate = LocalDate.parse("20100217", format);
         product.setCreatedOn(lDate);
         final Instant instant = Instant.parse("2017-03-14T13:23:03Z");
-        final LocalDateTime result = LocalDateTime.ofInstant(instant, ZoneId.of(ZoneOffset.UTC.getId()));
-        product.setCreatedTimestamp(result);
+        product.setCreatedTimestamp(instant);
         final LocalDate lDate2 = LocalDate.parse("20170304", format);
         product.setLastChange(lDate2);
         return product;

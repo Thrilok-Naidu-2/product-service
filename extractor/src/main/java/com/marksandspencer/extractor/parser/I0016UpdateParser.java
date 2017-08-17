@@ -12,7 +12,7 @@ import org.slf4j.LoggerFactory;
 import org.slf4j.MDC;
 import org.springframework.stereotype.Component;
 
-import java.time.LocalDateTime;
+import java.time.Instant;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -84,7 +84,7 @@ public class I0016UpdateParser {
 		final I0016Message.ArticleHeader articleHeader = i0016Message.getPayload().getArticleHeader();
 		final Product product = new Product();
 		product.setProductType(articleHeader.getArticleType());
-		final LocalDateTime createdTime = (i0016Message.getHeader() != null && i0016Message.getHeader().getCreatedAt() != null)
+		final Instant createdTime = (i0016Message.getHeader() != null && i0016Message.getHeader().getCreatedAt() != null)
                 ? formatDateTime(i0016Message.getHeader().getCreatedAt()) : null;
 		product.setCreatedTimestamp(createdTime);
 		product.setProductId(article.getArticleNo());
