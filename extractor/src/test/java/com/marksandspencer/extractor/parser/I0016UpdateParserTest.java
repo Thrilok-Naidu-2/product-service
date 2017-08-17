@@ -87,7 +87,7 @@ public class I0016UpdateParserTest {
 	}
 
 	@Test
-	public void checkOutletIsYFrom12String() {
+	public void checkOutletIsNFrom12String() {
 		final I0016Message sapMessage = createBareMinimumI0016Message();
 		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setaRMethodOutlets("12");
 		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
@@ -95,7 +95,7 @@ public class I0016UpdateParserTest {
 	}
 
 	@Test
-	public void checkOutletIsYFrom123String() {
+	public void checkOutletIsNFrom123String() {
 		final I0016Message sapMessage = createBareMinimumI0016Message();
 		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setaRMethodOutlets("123");
 		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
@@ -113,7 +113,7 @@ public class I0016UpdateParserTest {
 	@Test
 	public void checkOutletIsYFrom2String() {
 		final I0016Message sapMessage = createBareMinimumI0016Message();
-		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setaRMethodOutlets("2");
+		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setaRMethodOutlets("02");
 		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
 		assertTrue(OUTLET_PRODUCT_SHOULD_BE_Y_INSTEAD_OF_N, Y_STRING.equals(resultProductList.get(0).getOutletProduct()));
 	}
@@ -121,7 +121,7 @@ public class I0016UpdateParserTest {
 	@Test
 	public void checkOutletIsYFrom3String() {
 		final I0016Message sapMessage = createBareMinimumI0016Message();
-		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setaRMethodOutlets("3");
+		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setaRMethodOutlets("0030");
 		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
 		assertTrue(OUTLET_PRODUCT_SHOULD_BE_Y_INSTEAD_OF_N, Y_STRING.equals(resultProductList.get(0).getOutletProduct()));
 	}

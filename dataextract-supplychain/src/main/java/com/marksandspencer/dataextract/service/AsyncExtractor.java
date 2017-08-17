@@ -47,7 +47,7 @@ public class AsyncExtractor {
     @Async
     public Future<String> startDataExtractAsync() {
         try {
-            final List<Product> products = productRepository.findAll();
+            final List<Product> products = productRepository.findBySupplyChainmethod("Y");
             final String jsonExtract = extractUtility.createJsonFile(products);
             blobManager.uploadFile(jsonExtract);
             statusHelper.setExtractionStatus(COMPLETED);
