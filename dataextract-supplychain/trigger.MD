@@ -6,3 +6,4 @@
 * triggering redeployment for new cluster
 
 * update to trigger pipeline for testing
+* kubeconfig dev

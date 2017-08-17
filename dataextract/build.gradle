@@ -65,7 +65,6 @@ dependencies {
     compile "org.springframework.boot:spring-boot-starter-data-mongodb:1.4.3.RELEASE"
     compile "com.fasterxml.jackson.dataformat:jackson-dataformat-csv:2.8.6"
     compile "org.springframework.boot:spring-boot-starter-test"
-    compile "com.marksandspencer:blob-framework:0.3"
     compile "net.logstash.logback:logstash-logback-encoder:4.8"
     compile "ch.qos.logback:logback-access:1.2.1"
     compile "com.microsoft.azure:azure-storage:5.3.1"
@@ -73,12 +72,14 @@ dependencies {
 
     compile "com.marksandspencer:mands-springboot-logging:1.0.0"
     compile "com.marksandspencer:mands-springboot-hystrix:1.0.0"
+    compile "com.marksandspencer:blob-framework:0.3"
+    compile "com.marksandspencer:common-utils:0.1"
 
     testCompile "junit:junit:4.12"
     testCompile "io.rest-assured:spring-mock-mvc:3.0.2"
     testCompile "io.rest-assured:json-schema-validator:3.0.2"
     testCompile "org.springframework.boot:spring-boot-starter-test"
-
+    testCompile "de.flapdoodle.embed:de.flapdoodle.embed.mongo:1.50.0"
 
 }
 
