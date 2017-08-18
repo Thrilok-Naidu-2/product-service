@@ -8,18 +8,18 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.fasterxml.jackson.annotation.JsonValue;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.marksandspencer.dataextract.helper.CustomLocalDateDeserializer;
-import com.marksandspencer.dataextract.helper.CustomLocalDateSerializer;
-import com.marksandspencer.dataextract.helper.CustomLocalDateTimeDeserializer;
-import com.marksandspencer.dataextract.helper.CustomLocalDateTimeSerializer;
+import com.marksandspencer.utils.json.serializer.CustomInstantIsoDeserializer;
+import com.marksandspencer.utils.json.serializer.CustomInstantIsoSerializer;
+import com.marksandspencer.utils.json.serializer.CustomLocalDateIsoDeserializer;
+import com.marksandspencer.utils.json.serializer.CustomLocalDateIsoSerializer;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.mapping.Document;
 import org.springframework.data.mongodb.core.mapping.Field;
 
+import java.time.Instant;
 import java.time.LocalDate;
-import java.time.LocalDateTime;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -70,18 +70,18 @@ public class Product {
     private String productCategory;
 
     @JsonProperty
-    @JsonSerialize(using = CustomLocalDateTimeSerializer.class)
-    @JsonDeserialize(using = CustomLocalDateTimeDeserializer.class)
-    private LocalDateTime createdTimestamp;
+    @JsonSerialize(using = CustomInstantIsoSerializer.class)
+    @JsonDeserialize(using = CustomInstantIsoDeserializer.class)
+    private Instant createdTimestamp;
 
     @JsonProperty
-    @JsonSerialize(using = CustomLocalDateSerializer.class)
-    @JsonDeserialize(using = CustomLocalDateDeserializer.class)
+    @JsonSerialize(using = CustomLocalDateIsoSerializer.class)
+    @JsonDeserialize(using = CustomLocalDateIsoDeserializer.class)
     private LocalDate createdOn;
 
     @JsonProperty
-    @JsonSerialize(using = CustomLocalDateSerializer.class)
-    @JsonDeserialize(using = CustomLocalDateDeserializer.class)
+    @JsonSerialize(using = CustomLocalDateIsoSerializer.class)
+    @JsonDeserialize(using = CustomLocalDateIsoDeserializer.class)
     private LocalDate lastChange;
 
     @JsonProperty
@@ -158,11 +158,11 @@ public class Product {
         this.productCategory = productCategory;
     }
 
-    public LocalDateTime getCreatedTimestamp() {
+    public Instant getCreatedTimestamp() {
         return createdTimestamp;
     }
 
-    public void setCreatedTimestamp(final LocalDateTime createdTimestamp) {
+    public void setCreatedTimestamp(final Instant createdTimestamp) {
         this.createdTimestamp = createdTimestamp;
     }
 

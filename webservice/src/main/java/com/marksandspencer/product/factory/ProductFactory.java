@@ -9,10 +9,9 @@ import com.marksandspencer.product.domain.wrappers.response.GroupList;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.data.domain.PageImpl;
 
-import java.text.SimpleDateFormat;
 import java.time.Instant;
+import java.time.LocalDate;
 import java.util.ArrayList;
-import java.util.Date;
 import java.util.List;
 import java.util.UUID;
 
@@ -279,15 +278,11 @@ public class ProductFactory {
 		return product;
 	}
 
-	private static String getFormattedTimestamp() {
-        final Date date = Date.from(Instant.now());
-        final SimpleDateFormat timestampFormatter = new SimpleDateFormat(TIMESTAMP_FORMAT);
-        return timestampFormatter.format(date);
+	private static Instant getFormattedTimestamp() {
+        return Instant.now();
     }
 
-	private static String getFormattedDate() {
-        final Date date = Date.from(Instant.now());
-        final SimpleDateFormat formatter = new SimpleDateFormat(DATE_FORMAT);
-        return formatter.format(date);
+	private static LocalDate getFormattedDate() {
+        return LocalDate.now();
     }
 }
