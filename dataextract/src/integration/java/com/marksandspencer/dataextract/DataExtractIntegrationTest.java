@@ -46,7 +46,7 @@ import static org.springframework.boot.test.context.SpringBootTest.WebEnvironmen
 @RunWith(SpringRunner.class)
 @SpringBootTest(webEnvironment = RANDOM_PORT)
 @TestPropertySource(properties = {"security.basic.enabled = false"})
-@ActiveProfiles("local")
+@ActiveProfiles("test")
 public class DataExtractIntegrationTest {
 
     private static final int HTTP_CODE_OK = 200;
@@ -60,8 +60,6 @@ public class DataExtractIntegrationTest {
     private static final String RESOURCE_URL_HEAD = "https://devdataextractblob.blob.core.windows.net";
 
     private static final String STATUS_FIELD = "status";
-
-    private static final String MESSAGE_FIELD = "message";
 
     private static final String RESOURCE_URL_FIELD = "resourceUrl";
 

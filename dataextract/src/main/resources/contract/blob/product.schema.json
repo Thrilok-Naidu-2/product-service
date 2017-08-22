@@ -31,13 +31,19 @@
       "type": "string"
     },
     "createdTimestamp": {
-      "type": "string"
+      "type": "string",
+      "description" : "Timestamp of the last change sent for the given product record. Presented in ISO 8601 date&time format with optional millisecond precision and in UTC time zone: YYYY-MM-DDThh:mm:ss(.sss)Z. Examples: 2017-08-09T10:11:12Z, 2017-08-09T10:11:12.345Z",
+      "format": "date-time"
     },
     "createdOn": {
-      "type": "string"
+      "type": "string",
+      "description" : "Date of creation of the product record. Presented in ISO 8601 date format: YYYY-MM-DD. Example: 2017-08-09",
+      "pattern": "^\\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])$"
     },
     "lastChange": {
-      "type": "string"
+      "type": "string",
+      "description" : "Date of last change of the product record. Presented in ISO 8601 date format: YYYY-MM-DD. Example: 2017-08-09",
+      "pattern": "^\\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])$"
     },
     "barcodes": {
       "type": "object",
