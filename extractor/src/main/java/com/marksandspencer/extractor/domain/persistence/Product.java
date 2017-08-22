@@ -14,8 +14,8 @@ import org.springframework.data.mongodb.core.mapping.Document;
 
 import javax.xml.bind.annotation.XmlRootElement;
 import javax.xml.bind.annotation.XmlType;
+import java.time.Instant;
 import java.time.LocalDate;
-import java.time.LocalDateTime;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -97,7 +97,7 @@ public class Product {
 	@JsonProperty
 	@XStreamAlias("CreatedTimestamp")
 	@DiffIgnore
-	private LocalDateTime createdTimestamp;
+	private Instant createdTimestamp;
 
 	@JsonProperty
 	@XStreamAlias("CreatedOn")
@@ -195,11 +195,11 @@ public class Product {
         this.productCategory = productCategory;
     }
 
-    public LocalDateTime getCreatedTimestamp() {
+    public Instant getCreatedTimestamp() {
         return createdTimestamp;
     }
 
-    public void setCreatedTimestamp(final LocalDateTime createdTimestamp) {
+    public void setCreatedTimestamp(final Instant createdTimestamp) {
         this.createdTimestamp = createdTimestamp;
     }
 

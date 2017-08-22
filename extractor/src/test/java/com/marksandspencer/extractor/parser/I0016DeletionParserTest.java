@@ -20,7 +20,7 @@ public class I0016DeletionParserTest {
 
     private static Product EXPECTED_PRODUCT = ProductFactory.getProduct_001();
 
-    private static String CREATION_STATUS_NOT_TO_SAVE = "08";
+    private static String CREATION_STATUS_NOT_TO_SAVE = "01";
 
     private static String CREATION_STATUS_TO_SAVE = "05";
 
@@ -53,17 +53,6 @@ public class I0016DeletionParserTest {
         parseMessage();
 
         assertResponseContainsOnlyExpectedProduct();
-    }
-
-    @Test
-    public void shouldNotParseForDeletionNonExistingProductWithCreationStatusNotToSave() {
-        mockNonExistingProduct(EXPECTED_PRODUCT);
-
-        setMessageCreationStatus(CREATION_STATUS_NOT_TO_SAVE);
-
-        parseMessage();
-
-        assertResponseIsEmpty();
     }
 
     @Test
@@ -104,7 +93,7 @@ public class I0016DeletionParserTest {
     private I0016Message.Article createBareMinimumArticle() {
         final I0016Message.Article article = new I0016Message.Article();
         article.setArticleNo(EXPECTED_PRODUCT.getProductId());
-        article.setArticleCategory(CREATION_STATUS_TO_SAVE);
+        article.setCreationStatus(CREATION_STATUS_TO_SAVE);
         article.setUomList(createUomList());
         article.setHierarchyLevel(new ArrayList<>());
         return article;

@@ -1,9 +1,10 @@
 package com.marksandspencer.helper.product;
 
+import com.marksandspencer.utils.time.InstantUtils;
 import org.apache.commons.lang.StringUtils;
 
+import java.time.Instant;
 import java.time.LocalDate;
-import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
 
@@ -24,12 +25,12 @@ public class DateParserUtils {
         }
     }
 
-    public static LocalDateTime formatDateTime(final String dateTimeString) {
+    public static Instant formatDateTime(final String dateTimeString) {
         if (StringUtils.equals(dateTimeString, "00000000")) {
             return null;
         } else {
             try {
-                return LocalDateTime.parse(dateTimeString, DateTimeFormatter.ISO_LOCAL_DATE_TIME);
+                return InstantUtils.fromIsoDateTime(dateTimeString);
             } catch (DateTimeParseException parseException) {
                 return null;
             }

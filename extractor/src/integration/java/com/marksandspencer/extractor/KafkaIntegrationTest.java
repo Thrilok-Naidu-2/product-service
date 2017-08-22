@@ -3,6 +3,7 @@ package com.marksandspencer.extractor;
 import com.marksandspencer.extractor.domain.kafka.I0016Message;
 import com.marksandspencer.extractor.domain.persistence.Product;
 import com.marksandspencer.extractor.kafka.Listener;
+import com.marksandspencer.extractor.parser.KafkaMessageParser;
 import com.marksandspencer.extractor.repository.ProductRepository;
 import com.marksandspencer.helper.file.FileUtils;
 import org.junit.After;
@@ -56,6 +57,9 @@ public class KafkaIntegrationTest {
 
     @Resource
     private ProductRepository productRepository;
+
+    @Autowired
+    private KafkaMessageParser kafkaMessageParser;
 
     @Autowired
     private Listener productExtractor;
@@ -186,7 +190,7 @@ public class KafkaIntegrationTest {
     }
 
     private I0016Message getI0016FromMessage(final String message) {
-        return (I0016Message) FileUtils.convertXmlStringToObject(message, I0016Message.class);
+        return (I0016Message) kafkaMessageParser.unmarshal(message);
     }
 
     private List<String> getProductIdsFromArticles(final List<I0016Message.Article> articles) {

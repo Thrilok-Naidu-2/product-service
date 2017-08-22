@@ -8,4 +8,4 @@
 * cpu/mem values
 * retrigger to redeploy from master
 * changed kubeconfig for the new cluster
-* dev cluster
+* dev cluster 

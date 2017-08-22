@@ -11,3 +11,5 @@
 * altered memory - 4
 * dev cluster
 * altered memory
+* using free cluster
+* upping cpu - 2
