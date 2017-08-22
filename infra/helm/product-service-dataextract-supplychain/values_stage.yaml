@@ -1,0 +1,16 @@
+dockerImage: registry.pulp.devops.mnscorp.net/services/product-service-dataextract-supplychain
+replicas: 0
+ingress:
+  name: product-service-stage
+  domain: dev.platform.mnscorp.net
+  ssl: false
+  access_policy: 'public'
+namespace: centralservices-staging
+pullsecret: servicesimagepullsecret
+svcPort: http
+resources:
+  requests:
+    memory: 4Gi
+    cpu: 1024m
+profile: stage
+jvm: 3300m

@@ -18,7 +18,7 @@ hs_err_pid*
 
 /build/
 /webservice/build/
-/webservice/out/
+**/out/
 /out/*
 /node_modules/*
 /aml/target/*
@@ -40,8 +40,11 @@ application.yml
 /dataextract/gradle.properties
 /dataextract/src/main/resources/application.yml
 /dataextract/build/*
+dataextract-supplychain/gradle.properties
+dataextract-supplychain/build/*
 /stackTest/src/stackTest/resources/application.yml
 classes
 stackTest/.gradle
 stackTest/build
 /infra/k8s/staging-kubeconfig.yaml
+/infra/k8s/prod-kubeconfig.yaml

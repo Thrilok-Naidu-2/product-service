@@ -42,7 +42,7 @@ import static org.springframework.boot.test.context.SpringBootTest.WebEnvironmen
 @RunWith(SpringRunner.class)
 @SpringBootTest(webEnvironment = RANDOM_PORT)
 @TestPropertySource(properties = {"security.basic.enabled = false"})
-@ActiveProfiles("dev")
+@ActiveProfiles("local")
 @DirtiesContext
 public class AcceptanceTest {
 

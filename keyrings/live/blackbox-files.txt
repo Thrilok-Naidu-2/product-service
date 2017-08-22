@@ -1,7 +1,7 @@
+dataextract-supplychain/gradle.properties
+dataextract-supplychain/src/main/resources/application.yml
 dataextract/gradle.properties
 dataextract/src/main/resources/application.yml
-dataextract-supplyChain/src/main/resources/application.yml
-dataextract-supplyChain/gradle.properties
 extractor/gradle.properties
 extractor/src/main/resources/application.yml
 infra/concourse/credentials.yml
@@ -9,6 +9,7 @@ infra/concourse/gpg-public.key
 infra/concourse/gpg_private.key
 infra/k8s/dev-kubeconfig.yaml
 infra/k8s/platform-kubeconfig.yaml
+infra/k8s/prod-kubeconfig.yaml
 infra/k8s/staging-kubeconfig.yaml
 infra/k8s/test-kubeconfig.yaml
 stackTest/src/stackTest/resources/application.yml

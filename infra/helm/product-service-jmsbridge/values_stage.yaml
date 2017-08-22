@@ -1,0 +1,15 @@
+dockerImage: registry.pulp.devops.mnscorp.net/services/product-service-jmsbridge
+replicas: 0
+ingress:
+  name: product-service-stage
+  domain: dev.platform.mnscorp.net
+  ssl: true
+namespace: centralservices-staging
+pullsecret: servicesimagepullsecret
+svcPort: http
+resources:
+  requests:
+    memory: 1Gi
+    cpu: 300m
+profile: stage
+jvm: 900m

@@ -14,7 +14,10 @@
         </productDescriptions>
         <productType>Lovely black dress</productType>
         <barcodes>
-            <UPC>59603207</UPC>
+            <UPC>59603211</UPC>
+            <EAN13>9842359326012</EAN13>
+            <EAN8>12345678</EAN8>
+            <SHORTCODE>98423</SHORTCODE>
         </barcodes>
         <strokeNumber>10330</strokeNumber>
         <colourCode>Y0</colourCode>

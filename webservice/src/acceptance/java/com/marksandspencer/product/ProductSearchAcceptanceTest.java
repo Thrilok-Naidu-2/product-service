@@ -14,7 +14,6 @@ import io.restassured.http.ContentType;
 import io.restassured.response.ValidatableResponse;
 import org.junit.After;
 import org.junit.AfterClass;
-import org.junit.Assert;
 import org.junit.Before;
 import org.junit.Test;
 import org.junit.runner.RunWith;
@@ -25,6 +24,7 @@ import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.junit4.SpringRunner;
 
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.HashMap;
@@ -38,56 +38,54 @@ import static io.restassured.RestAssured.withArgs;
 import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInClasspath;
 import static java.util.Arrays.stream;
 import static org.assertj.core.util.Arrays.isNullOrEmpty;
-import static org.hamcrest.Matchers.greaterThanOrEqualTo;
 import static org.hamcrest.Matchers.hasItem;
 import static org.hamcrest.Matchers.is;
-import static org.hamcrest.core.IsEqual.equalTo;
+import static org.junit.Assert.assertThat;
 import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
 
 @RunWith(SpringRunner.class)
 @SpringBootTest(webEnvironment = RANDOM_PORT)
-@ActiveProfiles("dev")
+@ActiveProfiles("local")
 @DirtiesContext
 public class ProductSearchAcceptanceTest {
 
-	//The 'mfsTest' prefix is needed only to avoid data clash until acceptance tests are run against in memory database.
-	//After that can be removed if some tests require life-like values. (It is not the case atm.)
+	private static final String ID_1 = "000000021200085001";
 
-	private static final String ID_1 = "mfsTest000000021200085001";
+	private static final String TYPE_1 = "Hard Goods 1";
 
-	private static final String TYPE_1 = "mfsTest Hard Goods 1";
-
-	private static final String DESCRIPTION_1 = "mfsTestDescription1";
+	private static final String DESCRIPTION_1 = "Description1";
 
 	private static final String BARCODE_1 = "06478636";
 
-	private static final String STROKE_NUMBER_1 = "mfsTest1136";
+	private static final String STROKE_NUMBER_1 = "1136";
 
-	private static final String COLOUR_CODE_1 = "mfsTestY0";
+	private static final String COLOUR_CODE_1 = "Y0";
 
-	private static final String ID_2 = "mfsTest000000021200085002";
+	private static final String ID_2 = "000000021200085002";
 
-	private static final String TYPE_2 = "mfsTest Hard Goods 2";
+	private static final String TYPE_2 = "Hard Goods 2";
 
-	private static final String DESCRIPTION_2 = "mfsTestDescription2";
+	private static final String DESCRIPTION_2 = "Description2";
 
 	private static final String BARCODE_2 = "06478637";
 
-	private static final String STROKE_NUMBER_2 = "mfsTest1137";
+	private static final String STROKE_NUMBER_2 = "1137";
 
-	private static final String COLOUR_CODE_2 = "mfsTestY2";
+	private static final String COLOUR_CODE_2 = "Y2";
 
-	private static final String ID_3 = "mfsTest000000021200085003";
+	private static final String ID_3 = "000000021200085003";
 
-	private static final String TYPE_3 = "mfsTest Hard Goods 3";
+	private static final String TYPE_3 = "Hard Goods 3";
 
-	private static final String DESCRIPTION_3 = "mfsTestDescription3";
+	private static final String DESCRIPTION_3 = "Description3";
 
 	private static final String BARCODE_3 = "06478638";
 
-	private static final String STROKE_NUMBER_3 = "mfsTest1138";
+	private static final String STROKE_NUMBER_3 = "1138";
 
-	private static final String COLOUR_CODE_3 = "mfsTestB3";
+	private static final String COLOUR_CODE_3 = "B3";
+
+	private static final String ID_4 = "000000021200085004";
 
 	private static final String SEARCH_PATH = "/api/products/v1/search";
 
@@ -107,15 +105,15 @@ public class ProductSearchAcceptanceTest {
 
 	private static final String UNMATCHING_REGEX = "[x]{10000}";
 
-	private static final String REGEX_ID_3 = "^mfsTest000000021200085003$";
+	private static final String REGEX_ID_3 = "^000000021200085003$";
 
-	private static final String REGEX_DESCRIPTION_3 = "^.fsTes.*Des.*ion3";
+	private static final String REGEX_DESCRIPTION_3 = "^Des.*ion3";
 
 	private static final String REGEX_BARCODE_3 = "[\\d]+8$";
 
-	private static final String REGEX_STROKE_NUMBER_3 = "mfsTest[1][1][3][8]";
+	private static final String REGEX_STROKE_NUMBER_3 = "[1][1][3][8]";
 
-	private static final String REGEX_COLOUR_CODE_3 = "mfsTestB.";
+	private static final String REGEX_COLOUR_CODE_3 = "B.";
 
 	private static final String SUCCESS_RESPONSE_JSON_SCHEMA = "contract/raml/responses/get-products-listings-paging-200.schema.json";
 
@@ -132,12 +130,6 @@ public class ProductSearchAcceptanceTest {
 	private int port;
 
 	private final RestAssuredConfig relaxedValidationConfig = RestAssured.config().sslConfig(new SSLConfig().relaxedHTTPSValidation());
-
-	/**
-	 * This is needed only until we run the test agains isolated, in-memory mongo instance.
-	 * TODO remove it once not needed.
-	 */
-	private int initialData;
 
 	private Map<String, Product> newlyCreatedProducts = new HashMap<>();
 
@@ -183,11 +175,11 @@ public class ProductSearchAcceptanceTest {
 
 	@Test
 	public void shouldReturnAllProductsThatHaveCommonMatchingValues() {
-		withParameter(PARAMETER_ID, "mfsTest00000002120008500"); //Matching for ID_1, ID_2 & ID_3
-		withParameter(PARAMETER_DESCRIPTION, "mfsTestDescription"); //Matching for ID_1, ID_2 & ID_3
+		withParameter(PARAMETER_ID, "00000002120008500"); //Matching for ID_1, ID_2 & ID_3
+		withParameter(PARAMETER_DESCRIPTION, "Description"); //Matching for ID_1, ID_2 & ID_3
 		withParameter(PARAMETER_BARCODE, "0647863"); //Matching for ID_1, ID_2 & ID_3
-		withParameter(PARAMETER_STROKE, "mfsTest113"); //Matching for ID_1, ID_2 & ID_3
-		withParameter(PARAMETER_COLOUR_CODE, "mfsTestY"); //Matching for ID_1, ID_2 only
+		withParameter(PARAMETER_STROKE, "113"); //Matching for ID_1, ID_2 & ID_3
+		withParameter(PARAMETER_COLOUR_CODE, "Y"); //Matching for ID_1, ID_2 only
 
 		expectProducts(ID_1, ID_2);
 
@@ -368,6 +360,47 @@ public class ProductSearchAcceptanceTest {
 	}
 
 	@Test
+	public void shouldIncludeDocuemntsWithNoDescriptionIfDescriptionIsNotQueried() {
+		createAndAddProduct(ID_4, TYPE_1, null, BARCODE_1, STROKE_NUMBER_1, COLOUR_CODE_1);
+
+		withParameter(PARAMETER_BARCODE, BARCODE_1);
+		withParameter(PARAMETER_STROKE, STROKE_NUMBER_1);
+		withParameter(PARAMETER_COLOUR_CODE, COLOUR_CODE_1);
+
+		expectProducts(ID_1, ID_4);
+
+		searchAndAssertResponseContainsOnlyExpectedProducts();
+	}
+
+	@Test
+	public void shouldIncludeDocuemntsWithNoStrokeNumberIfStrokeNumberIsNotQueried() {
+		createAndAddProduct(ID_4, TYPE_1, DESCRIPTION_1, BARCODE_1, null, COLOUR_CODE_1);
+
+		withParameter(PARAMETER_DESCRIPTION, DESCRIPTION_1);
+		withParameter(PARAMETER_BARCODE, BARCODE_1);
+		withParameter(PARAMETER_COLOUR_CODE, COLOUR_CODE_1);
+
+		expectProducts(ID_1, ID_4);
+
+		searchAndAssertResponseContainsOnlyExpectedProducts();
+	}
+
+	@Test
+	public void shouldIncludeDocuemntsWithNoColourCodeIfColourCodeIsNotQueried() {
+		createAndAddProduct(ID_4, TYPE_1, DESCRIPTION_1, BARCODE_1, STROKE_NUMBER_1, null);
+
+		withParameter(PARAMETER_DESCRIPTION, DESCRIPTION_1);
+		withParameter(PARAMETER_BARCODE, BARCODE_1);
+		withParameter(PARAMETER_STROKE, STROKE_NUMBER_1);
+
+		expectProducts(ID_1, ID_4);
+
+		searchAndAssertResponseContainsOnlyExpectedProducts();
+	}
+
+	//ProductId and barcodes are mandatory fields of each documents. There is no need to test if they are missing.
+
+	@Test
 	public void shouldBePagenated() {
 		final int pageNo = 0;
 		final int pageSize = 2;
@@ -376,7 +409,7 @@ public class ProductSearchAcceptanceTest {
 		given()
 				.queryParam(PARAMETER_PAGE_NO, pageNo)
 				.queryParam(PARAMETER_PAGE_SIZE, pageSize)
-				.queryParam(PARAMETER_DESCRIPTION, "^mfsTestDescription.$")
+				.queryParam(PARAMETER_DESCRIPTION, "^Description.$")
 		.when()
 				.get(getSearchPath())
 		.then()
@@ -393,14 +426,15 @@ public class ProductSearchAcceptanceTest {
 	}
 
 	private void buildTestFixure() {
-		initialData = (int) productRepository.count();
+		final int initialData = (int) productRepository.count();
+		assertThat(initialData, is(0));
 
 		createAndAddProduct(ID_1, TYPE_1, DESCRIPTION_1, BARCODE_1, STROKE_NUMBER_1, COLOUR_CODE_1);
 		createAndAddProduct(ID_2, TYPE_2, DESCRIPTION_2, BARCODE_2, STROKE_NUMBER_2, COLOUR_CODE_2);
 		createAndAddProduct(ID_3, TYPE_3, DESCRIPTION_3, BARCODE_3, STROKE_NUMBER_3, COLOUR_CODE_3);
 
 		final int newCount = (int) productRepository.count();
-		Assert.assertThat(newCount, is(initialData + 3));
+		assertThat(newCount, is(initialData + 3));
 	}
 
 	private void createAndAddProduct(final String productId, final String productType, final String productDescription, final String barcode, final String strokeNumber, final String colourCode) {
@@ -414,11 +448,15 @@ public class ProductSearchAcceptanceTest {
 
 		product.setProductId(productId);
 		product.setProductType(productType);
-		final ProductDescription description = new ProductDescription();
-		description.setTextDescType(ProductDescription.TextDescType.LONG);
-		description.setTextDesc(productDescription);
-		final List<ProductDescription> descriptionList = Arrays.asList(description);
-		product.setProductDescriptions(descriptionList);
+		if (productDescription != null) {
+			final ProductDescription description = new ProductDescription();
+			description.setTextDescType(ProductDescription.TextDescType.LONG);
+			description.setTextDesc(productDescription);
+			final List<ProductDescription> descriptionList = Arrays.asList(description);
+			product.setProductDescriptions(descriptionList);
+		} else {
+			product.setProductDescriptions(null);
+		}
 		final Product.Barcodes barcodes = new Product.Barcodes();
 		barcodes.setUpc(barcode);
 		product.setBarcodes(barcodes);
@@ -453,12 +491,6 @@ public class ProductSearchAcceptanceTest {
 		assertResponseHasAllProducts(response);
 	}
 
-	//TODO: Can be useful later when we will run tests against in memory database. If not needed even then, remove it.
-	private void searchAndAssertResponseContainsExpectedProducts() {
-		final ValidatableResponse response = searchAndAssertSuccess(parameters);
-		assertResponseContains(response, expectedProducts);
-	}
-
 	private void searchAndAssertResponseContainsOnlyExpectedProducts() {
 		final ValidatableResponse response = searchAndAssertSuccess(parameters);
 		assertResponseIs(response, expectedProducts);
@@ -478,49 +510,62 @@ public class ProductSearchAcceptanceTest {
 
 	private void assertResponseIs(final ValidatableResponse response, final List<Product> productList) {
 
-		response.body("products.listing.totalElements", is(expectedProducts.size()));
+		response.body("products.listing.totalElements", is(productList.size()));
 
 		final ValidatableResponse contentRoot = response.root("products.listing.content");
-		contentRoot.body("size()", equalTo(productList.size()));
+		contentRoot.body("size()", is(productList.size()));
 
 		int i = 0;
 		for (Product product : productList) {
 			contentRoot.body("[%d].productId", withArgs(i), is(product.getProductId()));
-			contentRoot.body("[%d].productDescriptions.textDesc", withArgs(i), is(product.getProductDescriptions().stream().map(ProductDescription::getTextDesc).collect(Collectors.toList())));
+			if (product.getProductDescriptions() != null) {
+				contentRoot.body("[%d].productDescriptions.textDesc", withArgs(i), is(product.getProductDescriptions().stream().map(ProductDescription::getTextDesc).collect(Collectors.toList())));
+			}
 			contentRoot.body("[%d].productType", withArgs(i), is(product.getProductType()));
 			contentRoot.body("[%d].barcodes.UPC", withArgs(i), is(product.getBarcodes().getUpc()));
 			contentRoot.body("[%d].barcodes.EAN13", withArgs(i), is(product.getBarcodes().getEan13()));
-			contentRoot.body("[%d].strokeNumber", withArgs(i), is(product.getStrokeNumber()));
-			contentRoot.body("[%d].colourCode", withArgs(i), is(product.getColourCode()));
+			contentRoot.body("[%d].barcodes.EAN8", withArgs(i), is(product.getBarcodes().getEan8()));
+			contentRoot.body("[%d].barcodes.SHORTCODE", withArgs(i), is(product.getBarcodes().getShortCode()));
+			if (product.getStrokeNumber() != null) {
+				contentRoot.body("[%d].strokeNumber", withArgs(i), is(product.getStrokeNumber()));
+			}
+			if (product.getColourCode() != null) {
+				contentRoot.body("[%d].colourCode", withArgs(i), is(product.getColourCode()));
+			}
 			i++;
 		}
 	}
 
 	private void assertResponseHasAllProducts(final ValidatableResponse response) {
 
-		final int expectedNumOfProducts = initialData + newlyCreatedProducts.size();
+		expectedProducts = new ArrayList<>(newlyCreatedProducts.values());
 
-		response.body("products.listing.totalElements", equalTo(expectedNumOfProducts));
-
-		final ValidatableResponse contentRoot = response.root("products.listing.content");
-		contentRoot.body("size()", equalTo(expectedNumOfProducts));
+		assertResponseContainsOnly(response, expectedProducts);
 	}
 
-	private void assertResponseContains(final ValidatableResponse response, final List<Product> productList) {
+	private void assertResponseContainsOnly(final ValidatableResponse response, final List<Product> productList) {
 
-		response.body("products.listing.totalElements", greaterThanOrEqualTo(expectedProducts.size()));
+		response.body("products.listing.totalElements", is(productList.size()));
 
 		final ValidatableResponse contentRoot = response.root("products.listing.content");
-		contentRoot.body("size()", greaterThanOrEqualTo(productList.size()));
+		contentRoot.body("size()", is(productList.size()));
 
 		for (Product product : productList) {
 			contentRoot.body("productId", hasItem(product.getProductId()));
-			contentRoot.body("productDescriptions.textDesc", hasItem(product.getProductDescriptions().stream().map(ProductDescription::getTextDesc).collect(Collectors.toList())));
+			if (product.getProductDescriptions() != null) {
+				contentRoot.body("productDescriptions.textDesc", hasItem(product.getProductDescriptions().stream().map(ProductDescription::getTextDesc).collect(Collectors.toList())));
+			}
 			contentRoot.body("productType", hasItem(product.getProductType()));
 			contentRoot.body("barcodes.UPC", hasItem(product.getBarcodes().getUpc()));
 			contentRoot.body("barcodes.EAN13", hasItem(product.getBarcodes().getEan13()));
-			contentRoot.body("strokeNumber", hasItem(product.getStrokeNumber()));
-			contentRoot.body("colourCode", hasItem(product.getColourCode()));
+			contentRoot.body("barcodes.EAN8", hasItem(product.getBarcodes().getEan8()));
+			contentRoot.body("barcodes.SHORTCODE", hasItem(product.getBarcodes().getShortCode()));
+			if (product.getStrokeNumber() != null) {
+				contentRoot.body("strokeNumber", hasItem(product.getStrokeNumber()));
+			}
+			if (product.getColourCode() != null) {
+				contentRoot.body("colourCode", hasItem(product.getColourCode()));
+			}
 		}
 	}
 

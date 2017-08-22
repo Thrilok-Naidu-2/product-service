@@ -46,7 +46,7 @@ import static org.springframework.data.mongodb.core.query.Update.update;
  */
 @RunWith(SpringRunner.class)
 @SpringBootTest(webEnvironment = RANDOM_PORT)
-@ActiveProfiles("dev")
+@ActiveProfiles("local")
 public class DownstreamIntegrationTest {
 
 	private static final String V1 = "v1/";
@@ -60,6 +60,10 @@ public class DownstreamIntegrationTest {
 	private static final String BARCODES_PATH = DETAILS_PATH + "barcodes/";
 
 	private static final String LISTING_PATH = "listing/";
+
+	private static final String GROUPING_PATH = "grouping/";
+
+	private static final String GROUPING_HIERARCHY_LEVEL_8_PATH = GROUPING_PATH + "items/";
 
 	private static final String LISTING_HIERARCHY_LEVEL_8_PATH = LISTING_PATH + "items/";
 
@@ -694,7 +698,7 @@ public class DownstreamIntegrationTest {
 				.queryParam(PARAMETER_STROKE, STROKE)
 				.body(POST_HIERARCHY_LEVEL_8_VALUES_JSON)
 		.when()
-				.post(path + V1 + LISTING_HIERARCHY_LEVEL_8_PATH)
+				.post(path + V1 + GROUPING_HIERARCHY_LEVEL_8_PATH)
 		.then()
 				.statusCode(200)
 				.body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_POST_ITEM_IDS_GROUPED_PRODUCTS_SCHEMA_JSON))
@@ -713,7 +717,7 @@ public class DownstreamIntegrationTest {
 				.queryParam(PARAMETER_STROKE, STROKE)
 				.body(POST_HIERARCHY_LEVEL_8_VALUES_JSON)
 		.when()
-				.post(path + V1 + LISTING_HIERARCHY_LEVEL_8_PATH)
+				.post(path + V1 + GROUPING_HIERARCHY_LEVEL_8_PATH)
 		.then()
 				.statusCode(200)
 				.body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_POST_ITEM_IDS_GROUPED_PRODUCTS_SCHEMA_JSON))

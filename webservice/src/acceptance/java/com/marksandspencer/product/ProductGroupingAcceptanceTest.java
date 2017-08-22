@@ -42,7 +42,7 @@ import static org.springframework.boot.test.context.SpringBootTest.WebEnvironmen
 
 @RunWith(SpringRunner.class)
 @SpringBootTest(webEnvironment = RANDOM_PORT)
-@ActiveProfiles("dev")
+@ActiveProfiles("local")
 @DirtiesContext
 public class ProductGroupingAcceptanceTest {
 
@@ -87,7 +87,7 @@ public class ProductGroupingAcceptanceTest {
 
     private static final String HIERARCHY_LEVEL_8_ZERO_RESULTS = "mfsTestG8-T1440V";
 
-    private static final String GROUP_PATH = "/api/products/v1/listing/items";
+    private static final String GROUP_PATH = "/api/products/v1/grouping/items";
 
     private static final String PARAMETER_GROUPING = "grouping";
 

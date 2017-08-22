@@ -1,0 +1,10 @@
+apiVersion: v1
+name: product-service-jmsbridge
+version: 1
+description: Product-Service JmsBridge
+home: https://github.com/DigitalInnovation/product-service
+sources:
+  - https://github.com/DigitalInnovation/product-service
+maintainers:
+  - name: Mainframe-Services
+    email: grp-mainframeservicesteam@mnscorp.onmicrosoft.com

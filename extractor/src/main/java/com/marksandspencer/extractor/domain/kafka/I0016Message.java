@@ -145,6 +145,9 @@ public class I0016Message {
         @XStreamAlias("ColourCode")
         private String colourCode;
 
+        @XStreamAlias("ColourDesc")
+        private String colourDesc;
+
         @XStreamAlias("ARMethodOutlets")
         private String aRMethodOutlets;
 
@@ -156,6 +159,24 @@ public class I0016Message {
 
         @XStreamAlias("AlcoholPercentage")
         private String alcoholPercentage;
+
+        @XStreamAlias("PrimSizeDesc")
+        private String primarySizeDesc;
+
+        @XStreamAlias("SecSizeDesc")
+        private String secondarySizeDesc;
+
+        @XStreamAlias("PrimSizeIndex")
+        private String primarySizeIndex;
+
+        @XStreamAlias("SecSizeIndex")
+        private String secondarySizeIndex;
+
+
+
+//Potentially useful later
+//        @XStreamImplicit(itemFieldName = "Characteristic")
+//        private List<Characteristic> characteristics;
 
 //        @XStreamAlias("Site")
 //        private List<Site> site;
@@ -280,7 +301,47 @@ public class I0016Message {
             this.alcoholPercentage = alcoholPercentage;
         }
 
-//        public List<Site> getSite() {
+        public String getPrimarySizeDesc() {
+            return primarySizeDesc;
+        }
+
+        public void setPrimarySizeDesc(String primarySizeDesc) {
+            this.primarySizeDesc = primarySizeDesc;
+        }
+
+        public String getSecondarySizeDesc() {
+            return secondarySizeDesc;
+        }
+
+        public void setSecondarySizeDesc(String secondarySizeDesc) {
+            this.secondarySizeDesc = secondarySizeDesc;
+        }
+
+        public String getPrimarySizeIndex() {
+            return primarySizeIndex;
+        }
+
+        public void setPrimarySizeIndex(String primarySizeIndex) {
+            this.primarySizeIndex = primarySizeIndex;
+        }
+
+        public String getSecondarySizeIndex() {
+            return secondarySizeIndex;
+        }
+
+        public void setSecondarySizeIndex(String secondarySizeIndex) {
+            this.secondarySizeIndex = secondarySizeIndex;
+        }
+
+        public String getColourDesc() {
+            return colourDesc;
+        }
+
+        public void setColourDesc(String colourDesc) {
+            this.colourDesc = colourDesc;
+        }
+
+        //        public List<Site> getSite() {
 //            return site;
 //        }
 //
@@ -295,6 +356,14 @@ public class I0016Message {
                 return null;
             }
         }
+//potentially useful later
+//        public List<Characteristic> getCharacteristics() {
+//            return characteristics;
+//        }
+//
+//        public void setCharacteristics(List<Characteristic>  characteristics) {
+//            this.characteristics = characteristics;
+//        }
     }
 
     public static class Ean {
@@ -307,6 +376,17 @@ public class I0016Message {
 
         public void setIntlArticleNo(final String intlArticleNo) {
             this.intlArticleNo = intlArticleNo;
+        }
+
+        @XStreamAlias("IntlArticleNoCat")
+        private String intlArticleNoCat;
+
+        public String getIntlArticleNoCat() {
+            return intlArticleNoCat;
+        }
+
+        public void setIntlArticleNoCat(String intlArticleNoCat) {
+            this.intlArticleNoCat = intlArticleNoCat;
         }
     }
 
@@ -409,6 +489,33 @@ public class I0016Message {
 //            this.ageRestrictionCode = ageRestrictionCode;
 //        }
 //    }
+
+// Potentially useful later
+//    public static class Characteristic {
+//        @XStreamAlias("CharacteristicName")
+//        private String name;
+//
+//        @XStreamAlias("CharacteristicValue")
+//        private String value;
+//
+//        public String getName() {
+//            return name;
+//        }
+//
+//        public void setName(String name) {
+//            this.name = name;
+//        }
+//
+//        public String getValue() {
+//            return value;
+//        }
+//
+//        public void setValue(String value) {
+//            this.value = value;
+//        }
+//    }
+
+
 
     public Header getHeader() {
         return header;

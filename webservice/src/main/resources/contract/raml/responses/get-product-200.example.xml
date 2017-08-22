@@ -17,6 +17,8 @@
     <barcodes>
         <UPC>59603211</UPC>
         <EAN13>9842359326012</EAN13>
+        <EAN8>12345678</EAN8>
+        <SHORTCODE>98423</SHORTCODE>
     </barcodes>
     <status>Menswear</status>
     <productType>large</productType>
@@ -26,5 +28,12 @@
     <strokeNumber>10330</strokeNumber>
     <hierarchyLevel8>G8-T0114V</hierarchyLevel8>
     <colourCode>Y0</colourCode>
+    <colourDesc>Red</colourDesc>
     <alcoholPercentage>Y0</alcoholPercentage>
+    <size>
+        <primarySizeDesc>primary</primarySizeDesc>
+        <primarySizeIndex>00</primarySizeIndex>
+        <secondarySizeIndex>01</secondarySizeIndex>
+        <secondarySizeDesc>secondary</secondarySizeDesc>
+    </size>
 </product>

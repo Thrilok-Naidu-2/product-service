@@ -15,7 +15,7 @@ public class ProductConstants {
 
     public static final Map<String, String> productTypeMap;
 
-    public static final List<String> STATUS_CODES_AVAILABLE = new ArrayList<>(Arrays.asList("04", "05"));
+    public static final List<String> STATUS_CODES_AVAILABLE = new ArrayList<>(Arrays.asList("03", "04", "05", "06", "07"));
 
     static {
         final Map<String, String> statusCodes = new HashMap<>();
@@ -42,5 +42,36 @@ public class ProductConstants {
         productTypeMap = Collections.unmodifiableMap(productTypes);
 
 
+
     }
 }
+
+/* For INFO Barcode Cats
+	Z1         GM UPCs
+
+	Z2         Food UPC
+
+	Z3         Food Short Code
+
+	Z4         M&S EAN 13
+
+	Z5         M&S EAN 13
+
+	Z6         Manufacturer EAN 13
+
+	Z7         Manufacturer EAN 13
+
+	Z8         Manufacturer EAN 13
+
+	Z9         Department UPCs
+
+	ZA        GM Additional UPCs
+
+	ZB         Manufacturer EAN 8
+
+	ZC        Manufacturer EAN 8
+
+	ZD        Manufacturer UPC- A
+
+	ZE         Manufacturer EAN 13
+	 */

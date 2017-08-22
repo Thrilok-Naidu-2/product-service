@@ -1,5 +1,6 @@
 package com.marksandspencer.dataextract.domain;
 
+
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
@@ -15,6 +16,7 @@ import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.mapping.Document;
+import org.springframework.data.mongodb.core.mapping.Field;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
@@ -22,27 +24,27 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-//TODO: check compatibility with extractor domain in details
 @JsonInclude(JsonInclude.Include.NON_NULL)
-@JsonPropertyOrder(
-        {
-                "productId",
-                "productCategory",
-                "parentProductId",
-                "merchandiseCat",
-                "barcodes",
-                "status",
-                "productType",
-                "createdTimestamp",
-                "createdOn",
-                "lastChange",
-                "strokeNumber",
-                "hierarchyLevel8",
-                "colourCode",
-                "productCustomTax",
-                "productDescriptions",
-                "alcoholPercentage",
-                "productRestrictions"
+@JsonPropertyOrder({
+        "productId",
+        "productDescriptions",
+        "productCategory",
+        "parentProductId",
+        "merchandiseCat",
+        "barcodes",
+        "status",
+        "productType",
+        "createdTimestamp",
+        "createdOn",
+        "lastChange",
+        "strokeNumber",
+        "hierarchyLevel8",
+        "colourCode",
+        "colourDesc",
+        "alcoholPercentage",
+        "productRestrictions",
+        "productCustomTax",
+        "size"
         })
 @Document(collection = "Product")
 public class Product {
@@ -83,7 +85,7 @@ public class Product {
     private LocalDate lastChange;
 
     @JsonProperty
-    private Map<BarcodeType, String> barcodes;
+    private Barcodes barcodes;
 
     @JsonProperty
     private String status;
@@ -98,6 +100,9 @@ public class Product {
     private String colourCode;
 
     @JsonProperty
+    private String colourDesc;
+
+    @JsonProperty
     private ProductCustomTax productCustomTax;
 
     @JsonProperty
@@ -108,6 +113,10 @@ public class Product {
 
     @JsonProperty
     private ProductRestrictions productRestrictions;
+
+    @JsonProperty
+    private Size size;
+
 
     public String getProductId() {
         return productId;
@@ -173,12 +182,21 @@ public class Product {
         this.lastChange = lastChange;
     }
 
-    public Map<BarcodeType, String> getBarcodes() {
+
+    public List<Description> getProductDescriptions() {
+        return productDescriptions;
+    }
+
+    public void setProductDescriptions(final List<Description> productDescriptions) {
+        this.productDescriptions = productDescriptions;
+    }
+
+    public Barcodes getBarcodes() {
         return barcodes;
     }
 
-    public void setBarcodes(final Map<BarcodeType, String> barcode) {
-        this.barcodes = barcode;
+    public void setBarcodes(final Barcodes barcodes) {
+        this.barcodes = barcodes;
     }
 
     public String getStatus() {
@@ -221,14 +239,6 @@ public class Product {
         this.productCustomTax = productCustomTax;
     }
 
-    public List<Description> getProductDescriptions() {
-        return productDescriptions;
-    }
-
-    public void setProductDescriptions(final List<Description> productDescriptions) {
-        this.productDescriptions = productDescriptions;
-    }
-
     public String getAlcoholPercentage() {
         return alcoholPercentage;
     }
@@ -245,11 +255,28 @@ public class Product {
         this.productRestrictions = productRestrictions;
     }
 
+    public Size getSize() {
+        return size;
+    }
+
+    public void setSize(Size size) {
+        this.size = size;
+    }
+
+
+    public String getColourDesc() {
+        return colourDesc;
+    }
+
+    public void setColourDesc(String colourDesc) {
+        this.colourDesc = colourDesc;
+    }
+
     @Override
-    public boolean equals(final Object o) {
-        if (this == o) {
-            return true;
-        }
+	public boolean equals(final Object o) {
+		if (this == o) {
+			return true;
+		}
 
         if (o == null || getClass() != o.getClass()) {
             return false;
@@ -271,10 +298,12 @@ public class Product {
                 .append(strokeNumber, product.strokeNumber)
                 .append(hierarchyLevel8, product.hierarchyLevel8)
                 .append(colourCode, product.colourCode)
+                .append(colourDesc, product.colourDesc)
                 .append(productCustomTax, product.productCustomTax)
                 .append(productDescriptions, product.productDescriptions)
                 .append(alcoholPercentage, product.alcoholPercentage)
                 .append(productRestrictions, product.productRestrictions)
+                .append(size, product.size)
                 .isEquals();
     }
 
@@ -294,10 +323,12 @@ public class Product {
                 .append(strokeNumber)
                 .append(hierarchyLevel8)
                 .append(colourCode)
+                .append(colourDesc)
                 .append(productCustomTax)
                 .append(productDescriptions)
                 .append(alcoholPercentage)
                 .append(productRestrictions)
+                .append(size)
                 .toHashCode();
     }
 
@@ -317,11 +348,201 @@ public class Product {
                 + ", strokeNumber='" + strokeNumber + '\''
                 + ", hierarchyLevel8='" + hierarchyLevel8 + '\''
                 + ", colourCode='" + colourCode + '\''
+                + ", colourDesc='" + colourDesc + '\''
                 + ", productCustomTax=" + productCustomTax
                 + ", productDescriptions=" + productDescriptions
                 + ", alcoholPercentage='" + alcoholPercentage + '\''
-                + ", productRestrictions=" + productRestrictions
+                + ", productRestrictions=" + productRestrictions + '\''
+                + ", size=" + size
                 + '}';
+    }
+
+    public static class Barcodes {
+
+        /**
+         * The UPC is set with only 8 digits.
+         */
+        @JsonProperty(value = "UPC")
+        @Field(value = "UPC")
+        private String upc;
+
+        /**
+         * The EAN13 is set with only 13 digits.
+         */
+        @JsonProperty(value = "EAN13")
+        @Field(value = "EAN13")
+        private String ean13;
+
+        @JsonProperty(value = "EAN8")
+        @Field(value = "EAN8")
+        private String ean8;
+
+        @JsonProperty(value = "SHORTCODE")
+        @Field(value = "SHORTCODE")
+        private String shortCode;
+
+        public String getUpc() {
+            return upc;
+        }
+
+
+        public void setUpc(final String upc) {
+            this.upc = upc;
+        }
+
+        public String getEan8() {
+            return ean8;
+        }
+
+        public void setEan8(String ean8) {
+            this.ean8 = ean8;
+        }
+
+        public String getEan13() {
+            return ean13;
+        }
+
+        public void setEan13(final String ean13) {
+            this.ean13 = ean13;
+        }
+
+        public String getShortCode() {
+            return shortCode;
+        }
+
+        public void setShortCode(String shortCode) {
+            this.shortCode = shortCode;
+        }
+
+        @Override
+        public String toString() {
+            return "{UPC='" + upc + '\''
+                    + ", EAN8='" + ean8 + '\''
+                    + ", EAN13='" + ean13 + '\''
+                    + ", SHORTCODE='" + shortCode + '\''
+                    + '}';
+        }
+
+        @Override
+        public boolean equals(final Object o) {
+            if (this == o) {
+                return true;
+            }
+
+            if (o == null || getClass() != o.getClass()) {
+                return false;
+            }
+
+            final Barcodes barcode = (Barcodes) o;
+
+            return new EqualsBuilder()
+                    .append(upc, barcode.upc)
+                    .append(ean8, barcode.ean8)
+                    .append(ean13, barcode.ean13)
+                    .append(shortCode, barcode.shortCode)
+                    .isEquals();
+        }
+
+        @Override
+        public int hashCode() {
+            return new HashCodeBuilder(17, 37)
+                    .append(upc)
+                    .append(ean8)
+                    .append(ean13)
+                    .append(shortCode)
+                    .toHashCode();
+        }
+    }
+
+    public static class Size {
+
+
+        @JsonProperty(value = "primarySizeDesc")
+        @Field(value = "primarySizeDesc")
+        private String primarySizeDesc;
+
+        @JsonProperty(value = "primarySizeIndex")
+        @Field(value = "primarySizeIndex")
+        private String primarySizeIndex;
+
+        @JsonProperty(value = "secondarySizeDesc")
+        @Field(value = "secondarySizeDesc")
+        private String secondarySizeDesc;
+
+        @JsonProperty(value = "secondarySizeIndex")
+        @Field(value = "secondarySizeIndex")
+        private String secondarySizeIndex;
+
+        public String getPrimarySizeDesc() {
+            return primarySizeDesc;
+        }
+
+        public void setPrimarySizeDesc(String primarySizeDesc) {
+            this.primarySizeDesc = primarySizeDesc;
+        }
+
+        public String getPrimarySizeIndex() {
+            return primarySizeIndex;
+        }
+
+        public void setPrimarySizeIndex(String primarySizeIndex) {
+            this.primarySizeIndex = primarySizeIndex;
+        }
+
+        public String getSecondarySizeDesc() {
+            return secondarySizeDesc;
+        }
+
+        public void setSecondarySizeDesc(String secondarySizeDesc) {
+            this.secondarySizeDesc = secondarySizeDesc;
+        }
+
+        public String getSecondarySizeIndex() {
+            return secondarySizeIndex;
+        }
+
+        public void setSecondarySizeIndex(String secondarySizeIndex) {
+            this.secondarySizeIndex = secondarySizeIndex;
+        }
+
+        @Override
+        public String toString() {
+            return "{ primarySizeDesc='" + primarySizeDesc + '\''
+                    + ", primarySizeIndex='" + primarySizeIndex + '\''
+                    + ", secondarySizeDesc='" + secondarySizeDesc + '\''
+                    + ", secondarySizeIndex='" + secondarySizeIndex + '\''
+                    + '}';
+        }
+
+        @Override
+        public boolean equals(final Object o) {
+            if (this == o) {
+                return true;
+            }
+
+            if (o == null || getClass() != o.getClass()) {
+                return false;
+            }
+
+            final Size size = (Size) o;
+
+            return new EqualsBuilder()
+                    .append(primarySizeDesc, size.primarySizeDesc)
+                    .append(primarySizeIndex, size.primarySizeIndex)
+                    .append(secondarySizeDesc, size.secondarySizeDesc)
+                    .append(secondarySizeIndex, size.secondarySizeIndex)
+                    .isEquals();
+        }
+
+        @Override
+        public int hashCode() {
+            return new HashCodeBuilder(17, 37)
+                    .append(primarySizeDesc)
+                    .append(primarySizeIndex)
+                    .append(secondarySizeDesc)
+                    .append(secondarySizeIndex)
+                    .toHashCode();
+        }
     }
 
     public static class Description {
@@ -410,53 +631,6 @@ public class Product {
         @JsonCreator
         public static TextDescType fromValue(final String value) {
             final TextDescType constant = CONSTANTS.get(value.toUpperCase());
-            if (constant == null) {
-                throw new IllegalArgumentException(value);
-            } else {
-                return constant;
-            }
-        }
-
-        @Override
-        public String toString() {
-            return this.value.toUpperCase();
-        }
-
-        @JsonValue
-        public String value() {
-            return this.value.toUpperCase();
-        }
-    }
-
-    public enum BarcodeType {
-        UPC("UPC"),
-        EAN13("EAN13");
-
-
-        private String value;
-
-        private static final Map<String, BarcodeType> CONSTANTS = new HashMap<String, BarcodeType>();
-
-        static {
-            for (BarcodeType c : values()) {
-                CONSTANTS.put(c.value, c);
-            }
-        }
-
-        BarcodeType(final String value) {
-            this.value = value.toUpperCase();
-        }
-
-        /**
-         * Map the string values of Barcode type to the enum.
-         *
-         * @param value
-         * 		string name of the barcode type
-         * @return State enum matching the barcode type
-         */
-        @JsonCreator
-        public static BarcodeType fromValue(final String value) {
-            final BarcodeType constant = CONSTANTS.get(value.toUpperCase());
             if (constant == null) {
                 throw new IllegalArgumentException(value);
             } else {

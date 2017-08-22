@@ -12,13 +12,13 @@ import io.restassured.parsing.Parser;
 import io.restassured.response.ValidatableResponse;
 import org.junit.After;
 import org.junit.Before;
-import org.junit.Ignore;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.context.embedded.LocalServerPort;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.context.junit4.SpringRunner;
 
@@ -29,6 +29,7 @@ import java.time.temporal.ChronoUnit;
 
 import static com.marksandspencer.dataextract.configuration.Constant.EXTRACT_NAME;
 import static com.marksandspencer.dataextract.domain.ExtractStatus.COMPLETED;
+import static com.marksandspencer.dataextract.domain.ExtractStatus.FAILED;
 import static com.marksandspencer.dataextract.domain.ExtractStatus.STARTED;
 import static io.restassured.RestAssured.when;
 import static java.time.temporal.ChronoUnit.HOURS;
@@ -45,6 +46,7 @@ import static org.springframework.boot.test.context.SpringBootTest.WebEnvironmen
 @RunWith(SpringRunner.class)
 @SpringBootTest(webEnvironment = RANDOM_PORT)
 @TestPropertySource(properties = {"security.basic.enabled = false"})
+@ActiveProfiles("local")
 public class DataExtractIntegrationTest {
 
     private static final int HTTP_CODE_OK = 200;
@@ -115,6 +117,9 @@ public class DataExtractIntegrationTest {
         givenFirstExtract();
 
         sendExtractRequestAndAssertStartedResponse();
+
+        //Not to effect the subsequent tests
+        waitForCompletion();
     }
 
     @Test
@@ -122,6 +127,9 @@ public class DataExtractIntegrationTest {
         givenExtractExpired();
 
         sendExtractRequestAndAssertStartedResponse();
+
+        //Not to effect the subsequent tests
+        waitForCompletion();
     }
 
     private void sendExtractRequestAndAssertStartedResponse() {
@@ -169,7 +177,6 @@ public class DataExtractIntegrationTest {
     }
 
     @Test
-    @Ignore //TODO: schema needs to be updated to the latest changes. Left for later to unblock higher prio work
     public void shouldProvideValidBlobUrlInCompletedMessage() throws UnsupportedEncodingException {
         givenFirstExtract();
 
@@ -268,7 +275,7 @@ public class DataExtractIntegrationTest {
     }
 
     private Instant getTimeOutsideInterval() {
-        return Instant.now().minus(extractInterval + 1, HOURS);
+        return Instant.now().minus(extractInterval + 3, HOURS);
     }
 
     private Instant getCurrentTime() {
@@ -280,20 +287,24 @@ public class DataExtractIntegrationTest {
     }
 
     private void waitForCompletion() {
+        final int estimatedTimeToCreateInSec = productConfig.getEstimatedTimeToCreateInSec();
         final Instant start = getCurrentTime();
-        int waitingTimeInsSec = productConfig.getEstimatedTimeToCreateInSec() * 3;
+        final int waitingTimeInsSec =  estimatedTimeToCreateInSec * 3;
         final Instant expired = start.plus(waitingTimeInsSec, ChronoUnit.SECONDS);
 
         while (expired.isAfter(getCurrentTime())) {
-            final DataExtractStatus dataExtractStatus  = dataExtractStatusRepository.findByExtractName(EXTRACT_NAME);
-            if (dataExtractStatus.getExtractStatus().equals(COMPLETED)) {
-                return;
-            }
             try {
-                Thread.sleep(500);
+                Thread.sleep( 1000);
             } catch (InterruptedException e) {
                 e.printStackTrace();
                 fail("Waiting for extraction completion has been interrupted unexpectedly.");
+            }
+
+            final DataExtractStatus dataExtractStatus  = dataExtractStatusRepository.findByExtractName(EXTRACT_NAME);
+            if (dataExtractStatus.getExtractStatus().equals(COMPLETED)) {
+                return;
+            } else if (dataExtractStatus.getExtractStatus().equals(FAILED)) {
+                fail("Extract failed");
             }
         }
 

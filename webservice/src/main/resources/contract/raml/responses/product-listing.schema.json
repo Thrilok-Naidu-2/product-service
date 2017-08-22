@@ -27,13 +27,20 @@
     "barcodes": {
       "type": "object",
       "properties": {
-        "UPC" : {
+        "UPC": {
           "type": ["string", "null"],
           "pattern": "^([0-9]{8}|null)$"
         },
-        "EAN13" : {
+        "EAN8": {
+          "type": ["string", "null"],
+          "pattern": "^([0-9]{8}|null)$"
+        },
+        "EAN13": {
           "type": ["string", "null"],
           "pattern": "^([0-9]{13}|null)$"
+        },
+        "SHORTCODE": {
+          "type": ["string", "null"]
         }
       }
     },
@@ -46,10 +53,6 @@
   },
   "required": [
     "productId",
-    "productDescriptions",
-    "productType",
-    "barcodes",
-    "strokeNumber",
-    "colourCode"
+    "barcodes"
   ]
 }

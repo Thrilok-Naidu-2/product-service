@@ -10,7 +10,9 @@ import com.marksandspencer.product.repository.ProductRepository;
 import com.marksandspencer.product.service.impl.ProductServiceImpl;
 import com.microsoft.azure.documentdb.DocumentClientException;
 import org.junit.Before;
+import org.junit.Rule;
 import org.junit.Test;
+import org.junit.rules.ExpectedException;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.PageRequest;
@@ -24,7 +26,6 @@ import static org.hamcrest.CoreMatchers.is;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertThat;
 import static org.junit.Assert.assertTrue;
-import static org.junit.Assert.fail;
 import static org.mockito.Matchers.anyList;
 import static org.mockito.Matchers.anyString;
 import static org.mockito.Mockito.atLeastOnce;
@@ -34,6 +35,9 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 public class ProductServiceTest {
+
+	@Rule
+	public ExpectedException thrown = ExpectedException.none();
 
 	private static final String PRODUCT_ID = "1234";
 
@@ -101,8 +105,6 @@ public class ProductServiceTest {
 
 	private static final String PARAMETER_FILTER_VALUE = "filterValue";
 
-	private static final String REGEX_ALL_CHAR = ".*";
-
 	private final PageRequest defaultPageRequest = new PageRequest(PAGE_NO, PAGE_SIZE);
 
 	private final Page<Product> defaultPageProductsList = new PageImpl<>(ProductFactory.getPageProductsList().getContent(), defaultPageRequest, PAGE_TOTAL_ELEMENTS);
@@ -160,13 +162,9 @@ public class ProductServiceTest {
 	public void shouldThrowNoProductFoundException() {
 		final String id = ProductFactory.getProduct().getProductId();
 		when(productRepository.findByProductId(id)).thenReturn(null);
-
-		try {
-			productService.getProductByProductId(id);
-			fail("Expected an exception to be thrown as the product does not exist" );
-		} catch (NoProductFoundException e) {
-			assertTrue(e.getMessage().equalsIgnoreCase("Product with id " + id + " could not be found."));
-		}
+		thrown.expect(NoProductFoundException.class);
+		thrown.expectMessage("Product with id " + id + " could not be found.");
+		productService.getProductByProductId(id);
 	}
 
 
@@ -205,6 +203,14 @@ public class ProductServiceTest {
         verify(productRepository, times(1)).findProductByBarcodeAndStatus(BARCODE, ACTIVE);
 	}
 
+	@Test
+	public void shouldGetProductByBarcode() {
+		when(productRepository.findProductByBarcode(BARCODE)).thenReturn(defaultProduct);
+
+		productService.getProductByBarcodeAndStatus(BARCODE, null);
+		verify(productRepository, times(1)).findProductByBarcode(BARCODE);
+	}
+
 
 	@Test
 	public void shouldThrowNoProductFoundExceptionForBarcodeAndStatus() {
@@ -212,12 +218,20 @@ public class ProductServiceTest {
 		final String barcode = product.getBarcodes().getUpc();
 		final String status = product.getStatus();
 		when(productRepository.findProductByBarcodeAndStatus(barcode, status)).thenReturn(null);
-		try {
-			productService.getProductByBarcodeAndStatus(barcode, status);
-			fail("Expected an exception to be thrown as the product does not exist" );
-		} catch (NoProductFoundException e) {
-			assertTrue(e.getMessage().equalsIgnoreCase("Product with barcode " + barcode + " and status " + status + " could not be found."));
-		}
+		thrown.expect(NoProductFoundException.class);
+		thrown.expectMessage("Product with barcode " + barcode + " and status " + status + " could not be found.");
+		productService.getProductByBarcodeAndStatus(barcode, status);
+
+	}
+
+	@Test
+	public void shouldThrowNoProductFoundExceptionForBarcode() {
+		final Product product = ProductFactory.getProduct();
+		final String barcode = product.getBarcodes().getUpc();
+		when(productRepository.findProductByBarcode(barcode)).thenReturn(null);
+		thrown.expect(NoProductFoundException.class);
+		thrown.expectMessage("Product with barcode " + barcode + " could not be found.");
+		productService.getProductByBarcodeAndStatus(barcode, null);
 	}
 
 	@Test
@@ -225,15 +239,6 @@ public class ProductServiceTest {
 		when(productRepository.findByParamsMatchRegex(PRODUCT_ID_REGEX, PRODUCT_DESCRIPTION_REGEX, BARCODE_REGEX, STROKE_REGEX, COLOUR_CODE_REGEX, defaultPageRequest)).thenReturn(defaultPageProductsList);
 
 		final Page<ProductListing> listing = productService.searchProductsByParamValueRegex(PRODUCT_ID_REGEX, PRODUCT_DESCRIPTION_REGEX, BARCODE_REGEX, STROKE_REGEX, COLOUR_CODE_REGEX, defaultPageRequest);
-
-		assertPagedListingSimilarToPagedList(listing, defaultPageProductsList);
-	}
-
-	@Test
-	public void shouldReplaceNullParamValuesWithRegexAllCharStringWhenSearchProductsByParamValueRegex() {
-		when(productRepository.findByParamsMatchRegex(REGEX_ALL_CHAR, REGEX_ALL_CHAR, REGEX_ALL_CHAR, REGEX_ALL_CHAR, REGEX_ALL_CHAR, defaultPageRequest)).thenReturn(defaultPageProductsList);
-
-		final Page<ProductListing> listing = productService.searchProductsByParamValueRegex(null, null, null, null, null, defaultPageRequest);
 
 		assertPagedListingSimilarToPagedList(listing, defaultPageProductsList);
 	}

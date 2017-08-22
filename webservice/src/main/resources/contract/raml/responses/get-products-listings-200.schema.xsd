@@ -33,17 +33,31 @@
                             <xs:element name="barcodes">
                                 <xs:complexType>
                                     <xs:all>
-                                        <xs:element maxOccurs="1" name="UPC" minOccurs="0">
+                                        <xs:element maxOccurs="1" name="UPC" nillable="true" minOccurs="0">
                                             <xs:simpleType>
                                                 <xs:restriction base="xs:string">
                                                     <xs:pattern value="([0-9]{8}|null)"/>
                                                 </xs:restriction>
                                             </xs:simpleType>
                                         </xs:element>
-                                        <xs:element maxOccurs="1" name="EAN13" minOccurs="0">
+                                        <xs:element maxOccurs="1" name="EAN8" nillable="true" minOccurs="0">
+                                            <xs:simpleType>
+                                                <xs:restriction base="xs:string">
+                                                    <xs:pattern value="([0-9]{8}|null)"/>
+                                                </xs:restriction>
+                                            </xs:simpleType>
+                                        </xs:element>
+                                        <xs:element maxOccurs="1" name="EAN13" nillable="true" minOccurs="0">
                                             <xs:simpleType>
                                                 <xs:restriction base="xs:string">
                                                     <xs:pattern value="([0-9]{13}|null)"/>
+                                                </xs:restriction>
+                                            </xs:simpleType>
+                                        </xs:element>
+                                        <xs:element maxOccurs="1" name="SHORTCODE" nillable="true" minOccurs="0">
+                                            <xs:simpleType>
+                                                <xs:restriction base="xs:string">
+                                                    <xs:pattern value="([0-9]+|null)"/>
                                                 </xs:restriction>
                                             </xs:simpleType>
                                         </xs:element>

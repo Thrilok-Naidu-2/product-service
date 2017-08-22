@@ -17,7 +17,9 @@
       "merchandiseCat": "A11020210",
       "barcodes": {
         "UPC" : "12351234",
-        "EAN13" : "1234512345123"
+        "EAN8" : "12345678",
+        "EAN13" : "1234512345123",
+        "SHORTCODE" : "12345"
       },
       "status": "Production",
       "productType": "Z004",
@@ -27,7 +29,14 @@
       "strokeNumber": "2104",
       "hierarchyLevel8": "G8-T0114V",
       "colourCode": "Y0",
-      "alcoholPercentage" : "0.0 "
+      "colourDesc": "Red",
+      "alcoholPercentage" : "0.0 ",
+      "size": {
+        "primarySizeDesc" : "primary",
+        "primarySizeIndex" : "0",
+        "secondarySizeIndex" : "1",
+        "secondarySizeDesc" : "secondary"
+      }
     },
     {
       "productId": "000000000010009125",
@@ -56,7 +65,13 @@
       "strokeNumber": "10784",
       "hierarchyLevel8": "G8-T0114V",
       "colourCode": "Y0",
-      "alcoholPercentage" : "0.0 "
+      "alcoholPercentage" : "0.0 ",
+      "size": {
+        "primarySizeDesc" : "primary",
+        "primarySizeIndex" : "00",
+        "secondarySizeIndex" : "01",
+        "secondarySizeDesc" : "secondary"
+      }
     }
   ]
 }

@@ -220,6 +220,8 @@ public class ProductFactory {
 		final Product.Barcodes barcodes_2 = new Product.Barcodes();
 		barcodes_2.setUpc("06478638");
 		barcodes_2.setEan13("4445615533451");
+		barcodes_2.setEan8("12345678");
+		barcodes_2.setShortCode("123");
 		product.setBarcodes(barcodes_2);
 		product.setStatus("Active");
 		product.setProductType("General");
@@ -230,6 +232,12 @@ public class ProductFactory {
         product.setLastChange(getFormattedDate());
         product.setCreatedTimestamp(getFormattedTimestamp());
         product.setAlcoholPercentage("0.0");
+        final Product.Size size =  new Product.Size();
+        size.setPrimarySizeDesc("primary");
+		size.setprimarySizeIndex("00");
+		size.setSecondarySizeDesc("secondary");
+		size.setSecondarySizeIndex("01");
+		product.setSize(size);
 		return product;
 	}
 
@@ -261,6 +269,13 @@ public class ProductFactory {
 		product.setCreatedOn(getFormattedDate());
 		product.setLastChange(getFormattedDate());
 		product.setCreatedTimestamp(getFormattedTimestamp());
+		final Product.Size size =  new Product.Size();
+		size.setPrimarySizeDesc("primary");
+		size.setprimarySizeIndex("00");
+		size.setSecondarySizeDesc("secondary");
+		size.setSecondarySizeIndex("01");
+		product.setSize(size);
+		product.setColourDesc("RED");
 		return product;
 	}
 

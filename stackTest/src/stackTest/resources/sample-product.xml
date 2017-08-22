@@ -113,7 +113,7 @@
                 <QuarantinePeriod>0</QuarantinePeriod>
                 <SegregationCode>00</SegregationCode>
                 <OrderType />
-                <AlcoholPercentage>0.0</AlcoholPercentage>
+                <AlcoholPercentage>0.0 </AlcoholPercentage>
                 <Facing>00</Facing>
                 <Front>0</Front>
                 <BarcodeReqInd />
@@ -844,6 +844,21 @@
                         <Function>005</Function>
                         <IntlArticleNo>06478636</IntlArticleNo>
                         <IntlArticleNoCat>Z1</IntlArticleNoCat>
+                    </EAN>
+                    <EAN>
+                        <Function>005</Function>
+                        <IntlArticleNo>06478636</IntlArticleNo>
+                        <IntlArticleNoCat>Z3</IntlArticleNoCat>
+                    </EAN>
+                    <EAN>
+                        <Function>005</Function>
+                        <IntlArticleNo>1234567890123</IntlArticleNo>
+                        <IntlArticleNoCat>ZE</IntlArticleNoCat>
+                    </EAN>
+                    <EAN>
+                        <Function>005</Function>
+                        <IntlArticleNo>06478636</IntlArticleNo>
+                        <IntlArticleNoCat>ZC</IntlArticleNoCat>
                     </EAN>
                     <UoMArtText>
                     <ArticleNo>000000021200081999</ArticleNo>

@@ -54,6 +54,7 @@ public class ProductListing {
     @JsonProperty
     private String colourCode;
 
+
     public ProductListing() {
 	}
 
@@ -117,6 +118,7 @@ public class ProductListing {
         this.colourCode = colourCode;
     }
 
+
     @Override
     public boolean equals(final Object o) {
         if (this == o) {
@@ -155,9 +157,9 @@ public class ProductListing {
     public String toString() {
         return "ProductListing{"
                 + "productId='" + productId + '\''
-                + ", productDescriptions='" + productDescriptions.toString() + '\''
+                + ", productDescriptions='" + productDescriptions + '\''
                 + ", productType='" + productType + '\''
-                + ", barcodes='" + barcodes.toString() + '\''
+                + ", barcodes='" + barcodes + '\''
                 + ", strokeNumber='" + strokeNumber + '\''
                 + ", colourCode='" + colourCode + '\''
                 + '}';
