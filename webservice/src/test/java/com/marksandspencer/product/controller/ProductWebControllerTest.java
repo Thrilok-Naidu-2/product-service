@@ -1,12 +1,10 @@
 package com.marksandspencer.product.controller;
 
-import com.marksandspencer.product.domain.Product;
 import com.marksandspencer.product.domain.ProductForm;
 import com.marksandspencer.product.domain.ProductListing;
 import com.marksandspencer.product.factory.ProductFactory;
 import com.marksandspencer.product.service.ProductService;
 import org.junit.Before;
-import org.junit.Ignore;
 import org.junit.Test;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
@@ -20,10 +18,7 @@ import org.springframework.test.web.servlet.setup.MockMvcBuilders;
 import static org.hamcrest.Matchers.is;
 import static org.mockito.BDDMockito.given;
 import static org.mockito.Matchers.any;
-import static org.mockito.Mockito.atLeastOnce;
-import static org.mockito.Mockito.verify;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
-import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.forwardedUrl;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.model;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
@@ -57,28 +52,6 @@ public class ProductWebControllerTest {
 
     }
 
-    // We don't want to let the user add products so the controller is not hooked up to the service.
-    @Test
-    @Ignore
-    public void shouldAddProduct() throws Exception {
-		final ProductForm productForm = getProductForm();
-		final Product product = ProductFactory.createProduct(productForm);
-        given(productServiceMock.addProduct(any())).willReturn(product);
-        mockMvc.perform(post("/save/").param("productId", productForm.getProductId())
-                .param("productType", productForm.getProductType())
-                .param("productDescription", productForm.getProductDescription()))
-                .andExpect(status().is3xxRedirection());
-        verify(productServiceMock, atLeastOnce()).addProduct(any());
-    }
-
-	// We don't want to let the user delete products so the controller is not hooked up to the service.
-	@Test
-	@Ignore
-	public void shouldDeleteProduct() throws Exception {
-		mockMvc.perform(post("/delete/{productId}", "8A9B001"))
-				.andExpect(status().is3xxRedirection());
-		verify(productServiceMock, atLeastOnce()).deleteByProductId("8A9B001");
-	}
 
 	private ProductForm getProductForm() {
 		final ProductForm productForm = new ProductForm();

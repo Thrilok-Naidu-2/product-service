@@ -9,6 +9,7 @@ import com.marksandspencer.product.exception.ValidationException;
 import com.marksandspencer.product.factory.ProductFactory;
 import com.marksandspencer.product.service.ProductService;
 import com.marksandspencer.product.service.impl.ProductServiceImpl;
+import com.mongodb.MongoException;
 import io.restassured.http.ContentType;
 import io.restassured.module.mockmvc.RestAssuredMockMvc;
 import org.junit.Before;
@@ -31,10 +32,12 @@ import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInC
 import static io.restassured.module.mockmvc.RestAssuredMockMvc.given;
 import static io.restassured.module.mockmvc.matcher.RestAssuredMockMvcMatchers.matchesXsdInClasspath;
 import static org.apache.http.HttpStatus.SC_BAD_REQUEST;
+import static org.apache.http.HttpStatus.SC_INTERNAL_SERVER_ERROR;
 import static org.apache.http.HttpStatus.SC_NOT_FOUND;
 import static org.apache.http.HttpStatus.SC_OK;
 import static org.hamcrest.Matchers.equalTo;
 import static org.mockito.Matchers.any;
+import static org.mockito.Matchers.anyString;
 import static org.mockito.Matchers.eq;
 import static org.mockito.Matchers.isNull;
 import static org.mockito.Mockito.mock;
@@ -185,7 +188,7 @@ public class ProductControllerTest {
 
 	private static final String REQUEST_ATTRIBUTE = "attribute";
 
-	private static final String REQUEST_FILTER = "filterAttribute";
+	private static final String REQUEST_FILTER = "searchAttribute";
 
 	private static final String REQUEST_BODY = "body";
 
@@ -215,7 +218,7 @@ public class ProductControllerTest {
 
 	@Before
 	public void setup() {
-		final MockMvcBuilder mocMvcBuilder = MockMvcBuilders.standaloneSetup(new ProductController(productService)).setCustomArgumentResolvers(new PageableHandlerMethodArgumentResolver());
+		final MockMvcBuilder mocMvcBuilder = MockMvcBuilders.standaloneSetup(new ProductController(productService)).setCustomArgumentResolvers(new PageableHandlerMethodArgumentResolver()).setControllerAdvice(new RestResponseEntityExceptionHandler());
 		RestAssuredMockMvc.standaloneSetup(mocMvcBuilder);
 	}
 
@@ -791,9 +794,25 @@ public class ProductControllerTest {
 	}
 
 	@Test
+	public void shouldGet500ForDatabaseException() {
+		when(productService.getProductByProductId(anyString())).thenThrow(new MongoException("test mongo exception"));
+
+		given()
+				.accept(APPLICATION_JSON_VALUE)
+				.when()
+				.get(SINGLE_RESOURCE_PATH)
+				.then()
+				.statusCode(SC_INTERNAL_SERVER_ERROR)
+				.body(matchesJsonSchemaInClasspath("contract/raml/common/common-error-response.schema.json"));
+	}
+
+
+	@Test
 	public void shouldGetProductIdsGroupedByStrokeByPostStrokeNumbersForJson() {
 		shouldGetProductIdsGroupedByGroupingByPostStrokeNumbersForJsonSuccess(ATTRIBUTE_STROKE_NUMBER, "", groupList);
 	}
+
+
 
 	@Test
 	public void shouldGetProductIdsGroupedByParentProductIdByPostStrokeNumbersForJson() {
@@ -861,9 +880,9 @@ public class ProductControllerTest {
 		postAndExpectSuccessJson();
 	}
 
+
 	private void shouldGetProductIdsGroupedByGroupingByPostAttributeForJsonFailure(final String grouping, final String filterValue, final String... attributeValues) {
 		when(productService.getGroupsByGroupingWithAttributeWithOptionalFilter(grouping, request.get(REQUEST_ATTRIBUTE), Arrays.asList(attributeValues), request.get(REQUEST_FILTER), filterValue)).thenThrow(new ValidationException(ATTRIBUTE_WEIGHT + " is not supported."));
-
 		groupingForJson(grouping);
 
 		postAndExpectBadRequestJson();

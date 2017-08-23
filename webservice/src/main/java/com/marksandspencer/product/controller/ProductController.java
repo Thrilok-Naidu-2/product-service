@@ -18,7 +18,6 @@ import com.marksandspencer.product.domain.wrappers.response.GroupList;
 import com.marksandspencer.product.domain.wrappers.response.ProductList;
 import com.marksandspencer.product.domain.wrappers.response.ProductListingList;
 import com.marksandspencer.product.domain.wrappers.response.ProductsList;
-import com.marksandspencer.product.exception.NoProductFoundException;
 import com.marksandspencer.product.exception.ServerException;
 import com.marksandspencer.product.exception.ValidationException;
 import com.marksandspencer.product.service.ProductService;
@@ -31,7 +30,6 @@ import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -228,20 +226,6 @@ public class ProductController {
 		return new ResponseEntity<>(new ProductsList(productService.getProductByAttribute(searchValues.getSearchAttribute(), searchValues.getSearchValues())), HttpStatus.OK);
 	}
 
-	@ExceptionHandler(NoProductFoundException.class)
-	public ResponseEntity<MessageResponse> noProductFoundExceptionHandler(final NoProductFoundException ex) {
-		return new ResponseEntity<>(new MessageResponse(ex.getMessage()), HttpStatus.NOT_FOUND);
-	}
-
-	@ExceptionHandler(ValidationException.class)
-	public ResponseEntity<MessageResponse> validationExceptionHandler(final ValidationException ex) {
-		return new ResponseEntity<>(new MessageResponse(ex.getMessage()), HttpStatus.BAD_REQUEST);
-	}
-
-	@ExceptionHandler(ServerException.class)
-	public ResponseEntity<MessageResponse> serverExceptionHandler(final ValidationException ex) {
-		return new ResponseEntity<>(new MessageResponse(ex.getMessage()), HttpStatus.INTERNAL_SERVER_ERROR);
-	}
 
 	private void validateSearchRequest(final String schemaPath, final SearchableValues searchValues) {
 		final MessageResponse msg = new MessageResponse();
@@ -252,6 +236,7 @@ public class ProductController {
 			}
 		} catch (IOException e) {
 			throw new ServerException("Unable to load json schema");
+
 		}
 	}
 

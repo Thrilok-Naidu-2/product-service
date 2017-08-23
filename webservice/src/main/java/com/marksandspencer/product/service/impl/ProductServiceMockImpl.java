@@ -54,16 +54,6 @@ public class ProductServiceMockImpl implements ProductService {
 	}
 
 	@Override
-	public Product addProduct(final Product product) {
-		return ProductFactory.getProduct();
-	}
-
-	@Override
-	public Product updateProduct(final Product product) {
-		return ProductFactory.getProduct();
-	}
-
-	@Override
 	public boolean existsByProductId(final String productId) {
 		return true;
 	}
