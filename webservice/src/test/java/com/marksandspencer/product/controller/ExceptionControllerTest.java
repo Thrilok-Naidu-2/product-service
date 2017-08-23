@@ -84,4 +84,5 @@ public class ExceptionControllerTest {
                 .statusCode(HttpStatus.NOT_FOUND.value())
                 .body(matchesXsdInClasspath("contract/raml/common/common-error-response.schema.xsd"));
     }
+
 }

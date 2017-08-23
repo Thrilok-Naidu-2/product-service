@@ -3,6 +3,7 @@ package com.marksandspencer.product;
 import com.marksandspencer.product.configuration.SecurityConfig;
 import com.marksandspencer.product.factory.ProductFactory;
 import com.marksandspencer.product.service.ProductService;
+import com.mongodb.MongoException;
 import com.netflix.hystrix.Hystrix;
 import io.restassured.RestAssured;
 import io.restassured.config.RestAssuredConfig;
@@ -21,12 +22,15 @@ import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.context.junit4.SpringRunner;
+import org.springframework.web.context.request.async.AsyncRequestTimeoutException;
 
 import java.util.Arrays;
 import java.util.List;
 
 import static io.restassured.RestAssured.basic;
 import static io.restassured.RestAssured.given;
+import static org.hamcrest.CoreMatchers.containsString;
+import static org.hamcrest.CoreMatchers.not;
 import static org.hamcrest.core.IsEqual.equalTo;
 import static org.mockito.Matchers.anyList;
 import static org.mockito.Matchers.anyString;
@@ -67,6 +71,10 @@ public class AcceptanceTest {
 	private final String getProductByProductId = "details";
 
 	private final RestAssuredConfig relaxedValidationConfig = RestAssured.config().sslConfig(new SSLConfig().relaxedHTTPSValidation());
+
+	private static final String errorMessage = "test error message that should be output in response body";
+
+	private static final String hiddenErrorMessage = "test error message that should not be output in response body";
 
 	@Autowired
 	private SecurityConfig securityConfig;
@@ -109,5 +117,30 @@ public class AcceptanceTest {
 				.post(path).then().statusCode(HttpStatus.SC_OK).body("products.productId", equalTo(Arrays.asList(productId, productId2)));
 		verify(mockProductService, times(1)).getProductsByProductIdsFilterStrokeColourCodeAndReplenishmentMethod(anyList(), anyString(), anyString(), anyString());
 	}
+
+	@Test
+	public void shouldThrowInternalServerErrorForDbDownException() {
+		final String path = baseUrl + port + productServiceUri + getProductPath + productId;
+		when(mockProductService.getProductByProductId(productId)).thenThrow(new MongoException(hiddenErrorMessage));
+
+		given().config(relaxedValidationConfig).contentType(ContentType.JSON)
+				.get(path).then().statusCode(org.apache.http.HttpStatus.SC_INTERNAL_SERVER_ERROR)
+				.body("message", not( containsString(hiddenErrorMessage)));
+		verify(mockProductService, times(1)).getProductByProductId(anyString());
+	}
+
+
+	@Test
+	public void shouldThrowInternalServerErrorForErrorHandledByResponseEntityExceptionHandler() {
+		final String path = baseUrl + port + productServiceUri + getProductPath + productId;
+		when(mockProductService.getProductByProductId(productId)).thenThrow(new AsyncRequestTimeoutException());
+
+		given().config(relaxedValidationConfig).contentType(ContentType.JSON)
+				.get(path).then().statusCode(HttpStatus.SC_SERVICE_UNAVAILABLE)
+				.body("message", not( containsString(hiddenErrorMessage)))
+				.and().body("message", containsString(org.springframework.http.HttpStatus.SERVICE_UNAVAILABLE.getReasonPhrase()));
+		verify(mockProductService, times(1)).getProductByProductId(anyString());
+	}
+
 
 }

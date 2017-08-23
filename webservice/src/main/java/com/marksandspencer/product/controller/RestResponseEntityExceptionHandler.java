@@ -38,12 +38,6 @@ public class RestResponseEntityExceptionHandler extends ResponseEntityExceptionH
 		return new ResponseEntity<>(new MessageResponse(ex.getMessage()  + COLON + errorRef), HttpStatus.BAD_REQUEST);
 	}
 
-/*	@ExceptionHandler(value = { MongoException.class })
-	protected ResponseEntity<MessageResponse> handleDatabaseExceptions(MongoException ex) {
-		String errorRef = logError(ex);
-		return new ResponseEntity<>(new MessageResponse(ex.getMessage() +  COLON + errorRef), HttpStatus.INTERNAL_SERVER_ERROR);
-	}*/
-
 	@ExceptionHandler(ServerException.class)
 	public ResponseEntity<MessageResponse> serverExceptionHandler(final ServerException ex) {
 		String errorRef = logError(ex);
