@@ -70,6 +70,8 @@ public class AcceptanceTest {
 
 	private final String getProductByProductId = "details";
 
+	private final String message = "message";
+
 	private final RestAssuredConfig relaxedValidationConfig = RestAssured.config().sslConfig(new SSLConfig().relaxedHTTPSValidation());
 
 	private static final String errorMessage = "test error message that should be output in response body";
@@ -125,7 +127,7 @@ public class AcceptanceTest {
 
 		given().config(relaxedValidationConfig).contentType(ContentType.JSON)
 				.get(path).then().statusCode(org.apache.http.HttpStatus.SC_INTERNAL_SERVER_ERROR)
-				.body("message", not( containsString(hiddenErrorMessage)));
+				.body(message, not( containsString(hiddenErrorMessage)));
 		verify(mockProductService, times(1)).getProductByProductId(anyString());
 	}
 
@@ -137,8 +139,8 @@ public class AcceptanceTest {
 
 		given().config(relaxedValidationConfig).contentType(ContentType.JSON)
 				.get(path).then().statusCode(HttpStatus.SC_SERVICE_UNAVAILABLE)
-				.body("message", not( containsString(hiddenErrorMessage)))
-				.and().body("message", containsString(org.springframework.http.HttpStatus.SERVICE_UNAVAILABLE.getReasonPhrase()));
+				.body(message, not( containsString(hiddenErrorMessage)))
+				.and().body(message, containsString(org.springframework.http.HttpStatus.SERVICE_UNAVAILABLE.getReasonPhrase()));
 		verify(mockProductService, times(1)).getProductByProductId(anyString());
 	}
 
