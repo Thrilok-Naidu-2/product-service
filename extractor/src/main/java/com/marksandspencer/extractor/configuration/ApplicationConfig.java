@@ -22,6 +22,12 @@ import org.springframework.web.servlet.config.annotation.WebMvcConfigurerAdapter
 @Configuration
 public class ApplicationConfig extends WebMvcConfigurerAdapter {
 
+	/**
+	 * This is used in the Product persistence class when setting the name of the collection in the database.
+	 */
+	@Value("${spring.data.mongodb.collectionName}")
+	private String collectionName;
+
 	@Bean
 	public EventHubService eventHubService(@Value("${eventhub.sasKey}") final String sasKey,
 	                                       @Value("${eventhub.sasKeyName}") final String sasKeyName,
@@ -41,6 +47,14 @@ public class ApplicationConfig extends WebMvcConfigurerAdapter {
 		}
 	}
 
+	public String getCollectionName() {
+		return collectionName;
+	}
+
+	public void setCollectionName(final String collectionName) {
+		this.collectionName = collectionName;
+	}
+
 	@Bean
 	public XStream xStream() {
 		final XStream xStream = new XStream(new StaxDriver());
@@ -52,5 +66,7 @@ public class ApplicationConfig extends WebMvcConfigurerAdapter {
 		xStream.registerConverter(dateTimeConverter);
 
 		return xStream;
+
+
 	}
 }
