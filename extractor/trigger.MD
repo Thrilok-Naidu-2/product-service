@@ -13,3 +13,4 @@
 * altered memory
 * using free cluster
 * upping cpu - 2
+* Mi for memory, m for cpu

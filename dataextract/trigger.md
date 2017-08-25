@@ -6,4 +6,5 @@
 * staging in application yml
 * changed kubeconfig for the new cluster
 * dev cluster
+* trigger memory units
  
