@@ -26,7 +26,7 @@ spec:
         imagePullPolicy: IfNotPresent
         env:
           - name: JAVA_OPTS
-            value: -Dspring.profiles.active={{ .Values.profile }} -Dkafka.bootstrap-server=kafka-staging-server.uksouth.cloudapp.azure.com:9092 -Dkafka.topic=TESTI006 -Xmx{{ .Values.jvm }} -Xms{{ .Values.jvm }}
+            value: -Dspring.profiles.active={{ .Values.profile }} -Dmq.queue={{ .Values.queue }} -Dkafka.topic={{ .Values.kafkatopic }}  -Xmx{{ .Values.jvm }} -Xms{{ .Values.jvm }}
         ports:
         - containerPort: 8080
         resources:
