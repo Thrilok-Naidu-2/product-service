@@ -14,3 +14,4 @@
 * using free cluster
 * upping cpu - 2
 * triggering to check correct memory is used
+* Mi for memory, m for cpu
