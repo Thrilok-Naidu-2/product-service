@@ -13,3 +13,4 @@
 * altered memory
 * using free cluster
 * upping cpu - 2
+* triggering to check correct memory is used
