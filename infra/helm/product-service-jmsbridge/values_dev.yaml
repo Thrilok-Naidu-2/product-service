@@ -13,3 +13,5 @@ resources:
     cpu: 300m
 profile: dev
 jvm: 900m
+queue:  MS_AZ.ARTICLE_DISTR_CDF_I0016.ERQ
+kafkatopic: I0016
