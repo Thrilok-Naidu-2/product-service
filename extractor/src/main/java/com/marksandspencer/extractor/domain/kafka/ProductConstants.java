@@ -19,8 +19,11 @@ public class ProductConstants {
 
     static {
         final Map<String, String> statusCodes = new HashMap<>();
+        statusCodes.put("03", "03");
         statusCodes.put("04", "Live");
         statusCodes.put("05", "Production");
+        statusCodes.put("06", "06");
+        statusCodes.put("07", "07");
         statusCodeMap = Collections.unmodifiableMap(statusCodes);
 
         final Map<String, String> productCategories = new HashMap<String, String>();
