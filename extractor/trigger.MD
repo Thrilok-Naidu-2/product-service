@@ -16,4 +16,4 @@
 * triggering to check correct memory is used
 * Mi for memory, m for cpu
 * Changed extractor database back
-* rerun
+* rerun - cancelling rerun
