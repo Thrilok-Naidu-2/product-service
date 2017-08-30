@@ -71,7 +71,7 @@ public class ProductUpdateHandler {
 
     public void saveProduct(final Product product, final Product existingProduct) {
         if (existingProduct != null) {
-            logger.debug("Product exists in database and will be updated");
+            logger.info("Product exists in database and will be updated");
         }
         saveProduct(product);
         productEventHandler.process(product, existingProduct);
@@ -80,7 +80,7 @@ public class ProductUpdateHandler {
     private void saveProduct(final Product product) {
         try {
             productRepository.save(product);
-            logger.debug("Product saved successfully");
+            logger.info("Product saved successfully");
         } catch (Exception e) {
             logger.error("Product could not be saved");
         }
@@ -91,7 +91,7 @@ public class ProductUpdateHandler {
         return productRepository;
     }
 
-    //TODO - do injection throiugh constructor
+    //TODO - do injection through constructor
     public void setProductRepository(final ProductRepository productRepository) {
         this.productRepository = productRepository;
     }
@@ -100,7 +100,7 @@ public class ProductUpdateHandler {
         return productEventHandler;
     }
 
-    //TODO - do injection throiugh constructor
+    //TODO - do injection through constructor
     public void setProductEventHandler(final ProductEventHandler productEventHandler) {
         this.productEventHandler = productEventHandler;
     }

@@ -52,7 +52,7 @@ public class ProductDeletionHandler {
     private void deleteProduct(final String id) {
         try {
             productRepository.delete(id);
-            logger.debug("Product with ID: " + id + " deleted successfully");
+            logger.info("Product with ID: " + id + " deleted successfully");
         } catch (Exception e) {
             logger.error("Product with ID: " + id + " was not deleted successfully", e);
         }
