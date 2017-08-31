@@ -34,7 +34,6 @@ npm-debug.log
 /keystore.p12
 /infra/concourse/gpg-public.key
 /infra/concourse/gpg_private.key
-/extractor/src/main/resources/application.yml
 application.yml
 /extractor/gradle.properties
 /dataextract/gradle.properties
@@ -48,3 +47,4 @@ stackTest/.gradle
 stackTest/build
 /infra/k8s/staging-kubeconfig.yaml
 /infra/k8s/prod-kubeconfig.yaml
+/extractor/src/main/resources/application-credentials.yml
