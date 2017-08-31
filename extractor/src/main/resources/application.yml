@@ -38,9 +38,7 @@ kafka:
 
 eventhub:
   sasKeyName: mfs
-#  sasKey: iTVcT+gSnpFsq04lF3UUVqlWwuD4Wf9y7wt/S/xPpeo=
   storageAccountName: centralservices
-#  storageAccountKey: gxCoLW7iBU6TaBr91oQABAHdS9+Tyo3X+FhwpA+yTdpqn5aidzJsDR6Ysoct2p6qeDOzYNTW+cHCs1MS73S/jw==
   nameSpaceName: pot-eventhub
   eventHubName: central-pot-eventhub
 parser:
@@ -74,8 +72,7 @@ spring:
       host: staging-account-01.documents.azure.com
       port: 10255
       username: staging-account-01
-#      password: g6HJdGZLR8TtkfOUJVOWJlOZ6OKy84uIjqrnD5Yaczn0mJBtn6RcoPcnHqrhA49NLRWaXxGoxdQrTOoP1wj81g==
-      collectionName: Product_Run2
+      collectionName: Product
 security:
   azureConn: true
 
@@ -100,7 +97,6 @@ spring:
       host: registry-account-01.documents.azure.com
       port: 10250
       username: registry-account-01
-#      password: quGeJ3hRa9hlzInxRhogMU2G8dTe4T53NWJMuIQsrC8h7rLgVS7HljuGL7i56eeetyps6fQ1IzAeaQ7U6sdq4A==
       collectionName: Product
 
 security:
@@ -125,9 +121,8 @@ spring:
       host: es-prod-eun-mongodb-0001.documents.azure.com
       port: 10255
       username: es-prod-eun-mongodb-0001
-#      password: ZPJeLvSAcPT1eNPLiqRyYHkpzZtuEXAV0AbcbpDUbqT31z2jZkfMJxxCakI6aLPDC9sn6DV1yExMdU6G6K9EXw==
       database: prodDB
-      collectionName: Product_Run4c
+      collectionName: Product_Run4
 
 security:
   azureConn: true
