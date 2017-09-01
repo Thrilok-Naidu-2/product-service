@@ -1,4 +1,5 @@
 dataextract-supplychain/gradle.properties
+dataextract-supplychain/src/main/resources/application-credentials.yml
 dataextract/gradle.properties
 dataextract/src/main/resources/application-credentials.yml
 extractor/gradle.properties
