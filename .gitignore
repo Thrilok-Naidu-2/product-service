@@ -27,17 +27,14 @@ npm-debug.log
 /keyrings/live/pubring.gpg~
 /keyrings/live/pubring.kbx~
 /keyrings/live/secring.gpg
-/webservice/src/main/resources/application.yml
 /infra/k8s/dev-kubeconfig.yaml
 /infra/k8s/platform-kubeconfig.yaml
 /infra/k8s/test-kubeconfig.yaml
 /keystore.p12
 /infra/concourse/gpg-public.key
 /infra/concourse/gpg_private.key
-application.yml
 /extractor/gradle.properties
 /dataextract/gradle.properties
-/dataextract/src/main/resources/application.yml
 /dataextract/build/*
 dataextract-supplychain/gradle.properties
 dataextract-supplychain/build/*
@@ -48,3 +45,6 @@ stackTest/build
 /infra/k8s/staging-kubeconfig.yaml
 /infra/k8s/prod-kubeconfig.yaml
 /extractor/src/main/resources/application-credentials.yml
+/webservice/src/main/resources/application-credentials.yml
+/dataextract/src/main/resources/application-credentials.yml
+/dataextract-supplychain/src/main/resources/application-credentials.yml
