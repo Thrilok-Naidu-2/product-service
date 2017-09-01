@@ -54,7 +54,6 @@ spring:
       host: staging-account-01.documents.azure.com
       port: 10255
       username: staging-account-01
-      password: g6HJdGZLR8TtkfOUJVOWJlOZ6OKy84uIjqrnD5Yaczn0mJBtn6RcoPcnHqrhA49NLRWaXxGoxdQrTOoP1wj81g==
       documentDb: true
 
 security:
