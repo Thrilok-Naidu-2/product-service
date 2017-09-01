@@ -13,4 +13,3 @@ infra/k8s/prod-kubeconfig.yaml
 infra/k8s/staging-kubeconfig.yaml
 infra/k8s/test-kubeconfig.yaml
 stackTest/src/stackTest/resources/application.yml
-webservice/src/main/resources/application.yml
