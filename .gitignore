@@ -35,7 +35,6 @@ npm-debug.log
 /infra/concourse/gpg_private.key
 /extractor/gradle.properties
 /dataextract/gradle.properties
-/dataextract-supplychain/src/main/resources/application.yml
 /dataextract/build/*
 dataextract-supplychain/gradle.properties
 dataextract-supplychain/build/*
@@ -48,3 +47,4 @@ stackTest/build
 /extractor/src/main/resources/application-credentials.yml
 /webservice/src/main/resources/application-credentials.yml
 /dataextract/src/main/resources/application-credentials.yml
+/dataextract-supplychain/src/main/resources/application-credentials.yml
