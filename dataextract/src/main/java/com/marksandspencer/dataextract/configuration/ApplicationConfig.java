@@ -15,6 +15,15 @@ public class ApplicationConfig {
     @Value("${spring.data.mongodb.collectionName}")
     private String collectionName;
 
+    public String getCollectionName() {
+        return collectionName;
+    }
+
+    public void setCollectionName(final String collectionName) {
+        this.collectionName = collectionName;
+    }
+
+
     @Bean
     public MongoClientOptions mongoClientOptions(final SecurityConfig securityConfig) {
         if (securityConfig.getAzureConn()) {
