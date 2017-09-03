@@ -67,7 +67,6 @@ import java.util.Map;
 // This is the annotation for MongoDB
 // XStream annotations are for convenience of mapping understanding
 @Document(collection = "#{applicationConfig.getCollectionName()}")
-//@Document(collection = "#{applicationConfig.getCollectionName()}")
 public class Product {
 
     /**
