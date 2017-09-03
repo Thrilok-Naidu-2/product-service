@@ -12,6 +12,7 @@ spring:
       host: localhost
       port: 27017
       database: regDB
+      collectionName: Product
 # Setting our own beans for what Error Controller to use so we don't want the autoconfig to run
   autoconfigure:
     exclude: com.marksandspencer.logging.LoggingAutoConfiguration
@@ -98,6 +99,7 @@ spring:
       port: 10255
       username: es-prod-eun-mongodb-0001
       database: prodDB
+      collectionName: Product_Run4
 
 blob:
   containerName:  prod-productsupplychainextracts
