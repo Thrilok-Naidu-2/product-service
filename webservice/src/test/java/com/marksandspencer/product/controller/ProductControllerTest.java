@@ -434,6 +434,23 @@ public class ProductControllerTest {
 	}
 
 	@Test
+	public void shouldGetProductsByMaxPostProductIdsForJson() {
+		when(productService.getProductByAttribute("productId", Arrays.asList(new String[] {BARCODE_1, BARCODE_2}))).thenReturn(ProductFactory.getProductsList());
+
+		given().accept(MediaType.APPLICATION_JSON_VALUE)
+				.contentType(ContentType.JSON).body("{ \"productId\": [\"1234\", \"5678\", \"1234\", \"5678\", \"1234\", \"5678\", "
+				+ "\"1234\", \"5678\", \"1234\", \"5678\", \"1234\",\"1234\", \"5678\", \"1234\", \"5678\", "
+				+ "\"1234\", \"5678\", \"1234\", \"5678\",\"1234\", \"5678\", \"1234\", \"5678\", \"1234\", \"5678\", \"1234\", \"5678\",\"1234\", \"5678\", "
+				+ "\"1234\", \"5678\", \"1234\", \"5678\", \"1234\", \"5678\",\"1234\", \"5678\", \"1234\", \"5678\", \"1234\", \"5678\", \"1234\", \"5678\",\"1234\", \"5678\", "
+				+ "\"1234\", \"5678\", \"1234\", \"5678\", \"1234\", \"5678\",\"1234\", \"5678\", \"1234\", \"5678\", \"1234\", \"5678\", \"1234\", \"5678\",\"1234\", \"5678\", "
+				+ "\"1234\", \"5678\", \"1234\", \"5678\", \"1234\", \"5678\", \"5678\", \"1234\", \"5678\", \"1234\", \"5678\", \"1234\", \"5678\", \"1234\", \"5678\", \"1234\", \"5678\", "
+				+ "\"1234\", \"5678\", \"1234\", \"5678\", \"1234\", \"5678\", \"1234\", \"5678\", \"1234\", \"5678\", \"1234\", \"5678\", \"1234\", \"5678\", \"1234\", \"5678\", \"1234\", "
+				+ "\"5678\", \"1234\", \"5678\", \"1234\", \"5678\"]}")
+				.when().post(DETAILS_PATH).then().statusCode(SC_OK)
+				.assertThat().body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCTS_200_SCHEMA_JSON));
+	}
+
+	@Test
 	public void shouldGetProductsByPostProductIdsForXml() {
 		when(productService.getProductsByProductIdsFilterStrokeColourCodeAndReplenishmentMethod(Arrays.asList(PRODUCT_ID, PRODUCT_ID_2), "", "", "")).thenReturn(ProductFactory.getProductsList());
 
