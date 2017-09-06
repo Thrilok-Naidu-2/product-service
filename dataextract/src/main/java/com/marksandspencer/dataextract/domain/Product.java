@@ -46,7 +46,7 @@ import java.util.Map;
         "productCustomTax",
         "size"
         })
-@Document(collection = "Product")
+@Document(collection = "#{applicationConfig.getCollectionName()}")
 public class Product {
 
     /**

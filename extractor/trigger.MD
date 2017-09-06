@@ -17,3 +17,4 @@
 * Mi for memory, m for cpu
 * Changed extractor database back
 * rerun - logs on 
+* run extractor on prod with log extractor

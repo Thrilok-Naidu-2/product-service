@@ -9,6 +9,7 @@ import com.microsoft.azure.documentdb.ConnectionPolicy;
 import com.microsoft.azure.documentdb.ConsistencyLevel;
 import com.microsoft.azure.documentdb.DocumentClient;
 import com.mongodb.MongoClientOptions;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.context.embedded.EmbeddedServletContainerFactory;
 import org.springframework.boot.context.embedded.tomcat.TomcatEmbeddedServletContainerFactory;
 import org.springframework.boot.web.servlet.FilterRegistrationBean;
@@ -38,6 +39,21 @@ import java.util.List;
 @PropertySource(value = "classpath:/product.properties", ignoreResourceNotFound = true)
 @Order(0)
 public class ApplicationConfig extends WebMvcConfigurerAdapter {
+
+	/**
+	 * This is used in the Product persistence class when setting the name of the collection in the database.
+	 */
+	@Value("${spring.data.mongodb.collectionName}")
+	private String collectionName;
+
+	public String getCollectionName() {
+		return collectionName;
+	}
+
+	public void setCollectionName(final String collectionName) {
+		this.collectionName = collectionName;
+	}
+
 
 	@Override
 	public void addResourceHandlers(final ResourceHandlerRegistry registry) {

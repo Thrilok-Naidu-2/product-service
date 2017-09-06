@@ -7,9 +7,6 @@ import com.marksandspencer.location.service.EventHubService;
 import com.mongodb.MongoClientOptions;
 import com.thoughtworks.xstream.XStream;
 import com.thoughtworks.xstream.io.xml.StaxDriver;
-import io.prometheus.client.exporter.MetricsServlet;
-import io.prometheus.client.hotspot.DefaultExports;
-import io.prometheus.client.spring.boot.SpringBootMetricsCollector;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.actuate.endpoint.PublicMetrics;
 import org.springframework.boot.web.servlet.ServletRegistrationBean;
@@ -18,10 +15,15 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.web.servlet.config.annotation.EnableWebMvc;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurerAdapter;
+import io.prometheus.client.exporter.MetricsServlet;
+import io.prometheus.client.hotspot.DefaultExports;
+import io.prometheus.client.spring.boot.SpringBootMetricsCollector;
 
 import java.util.Collection;
 
-
+/**
+ * Created by c2072347 on 18/04/2017.
+ */
 @EnableWebMvc
 @EnableCaching
 @Configuration
@@ -69,6 +71,7 @@ public class ApplicationConfig extends WebMvcConfigurerAdapter {
 		xStream.registerConverter(dateConverter);
 		final LocalDateTimeConverter dateTimeConverter = new LocalDateTimeConverter();
 		xStream.registerConverter(dateTimeConverter);
+
 		return xStream;
 	}
 

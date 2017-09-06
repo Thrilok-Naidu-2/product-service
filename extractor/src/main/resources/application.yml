@@ -1,0 +1,142 @@
+product:
+  apiKey: DummyKey
+  endpoint: http://localhost
+security:
+  user.name: mfs
+#  user.password: demo
+  azureConn: false
+spring.profiles.include: 'credentials'
+spring:
+  data:
+    mongodb:
+      host: localhost
+      port: 27017
+      database: regDB
+      collectionName: Product
+# Setting our own beans for what Error Controller to use so we don't want the autoconfig to run
+  autoconfigure:
+    exclude: com.marksandspencer.logging.LoggingAutoConfiguration
+  aop:
+    # We want output names of classes rather than the name of the proxy class
+    proxy-target-class: true
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+mocked:
+  data: false
+logging:
+  level: debug
+logging.level.org.springframework: INFO
+kafka:
+  bootstrap-server: kafka-staging-server.uksouth.cloudapp.azure.com:9092
+  timeout: 10000
+  topic: I0016
+  group: productextractor_0001_eliz
+  concurrency: 2
+  handler:
+    baseProductUrl: product-service-stage.dev.platform.mnscorp.net
+
+eventhub:
+  sasKeyName: mfs
+  storageAccountName: centralservices
+  nameSpaceName: pot-eventhub
+  eventHubName: central-pot-eventhub
+parser:
+  I0016:
+    itemIdHierarchyLevel: "08"
+server:
+  port: 1838
+---
+spring:
+  profiles: local
+
+kafka:
+  handler:
+    baseProductUrl: product-service.dev.platform.mnscorp.net
+
+mocked:
+  data: true
+
+---
+spring:
+  profiles: test
+
+mocked:
+  data: true
+
+---
+spring:
+  profiles: stage
+  data:
+    mongodb:
+      host: staging-account-01.documents.azure.com
+      port: 10255
+      username: staging-account-01
+      collectionName: Product
+security:
+  azureConn: true
+
+kafka:
+  bootstrap-server: kafka-staging-server.uksouth.cloudapp.azure.com:9092
+  timeout: 10000
+  topic: I0016
+  group: productextractor_002
+  concurrency: 2
+  handler:
+    baseProductUrl: product-service-stage.dev.platform.mnscorp.net
+
+mocked:
+  data: false
+
+
+---
+spring:
+  profiles: dev
+  data:
+    mongodb:
+      host: registry-account-01.documents.azure.com
+      port: 10250
+      username: registry-account-01
+      collectionName: Product
+
+security:
+  azureConn: true
+
+kafka:
+  bootstrap-server: 51.140.97.12:9092
+  timeout: 10000
+  topic: I0016
+  group: productextractor_05_restart
+  concurrency: 2
+  handler:
+    baseProductUrl: product-service.dev.platform.mnscorp.net
+
+mocked:
+  data: false
+---
+spring:
+  profiles: prod
+  data:
+    mongodb:
+      host: es-prod-eun-mongodb-0001.documents.azure.com
+      port: 10255
+      username: es-prod-eun-mongodb-0001
+      database: prodDB
+      collectionName: Product_Run5
+
+security:
+  azureConn: true
+
+kafka:
+  bootstrap-server: preprod-eun-kafka-0001.northeurope.cloudapp.azure.com:9092
+  timeout: 10000
+  topic: I0016
+  group: productextractor_05
+  concurrency: 2
+  handler:
+    baseProductUrl: product-service.prod.services.mnscorp.net
+
+mocked:
+  data: false
+
+---
