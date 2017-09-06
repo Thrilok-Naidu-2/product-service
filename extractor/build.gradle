@@ -72,6 +72,11 @@ dependencies {
     compile "org.springframework.kafka:spring-kafka:1.2.2.RELEASE"
     compile "org.springframework.kafka:spring-kafka-test:1.2.2.RELEASE"
     compile "com.marksandspencer:common-utils:0.1"
+    compile "io.prometheus:simpleclient:0.0.23"
+    compile "io.prometheus:simpleclient_hotspot:0.0.23"
+    compile "io.prometheus:simpleclient_servlet:0.0.23"
+    compile "io.prometheus:simpleclient_pushgateway:0.0.23"
+    compile "io.prometheus:simpleclient_spring_boot:0.0.23"
 
     testCompile "org.springframework.boot:spring-boot-starter-test"
     testCompile "io.rest-assured:spring-mock-mvc:3.0.2"
