@@ -122,7 +122,7 @@ spring:
       port: 10255
       username: es-prod-eun-mongodb-0001
       database: prodDB
-      collectionName: Product_Run5
+      collectionName: Product_Run4
 
 security:
   azureConn: true
@@ -131,7 +131,7 @@ kafka:
   bootstrap-server: preprod-eun-kafka-0001.northeurope.cloudapp.azure.com:9092
   timeout: 10000
   topic: I0016
-  group: productextractor_05
+  group: productextractor_04
   concurrency: 2
   handler:
     baseProductUrl: product-service.prod.services.mnscorp.net

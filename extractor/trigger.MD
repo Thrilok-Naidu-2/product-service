@@ -18,3 +18,4 @@
 * Changed extractor database back
 * rerun - logs on 
 * run extractor on prod with log extractor
+* point extractor back to Run4
