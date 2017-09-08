@@ -447,6 +447,7 @@ public class I0016UpdateParserTest {
 		final I0016Message.Article article = new I0016Message.Article();
 		article.setArticleCategory("02");
 		article.setCreationStatus("05");
+		article.setArticleNo("000000898");
 		article.setUomList(createMimimumUomList());
 		article.setHierarchyLevel(new ArrayList<>());
 		return article;

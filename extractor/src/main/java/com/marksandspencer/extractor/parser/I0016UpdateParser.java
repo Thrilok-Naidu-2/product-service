@@ -45,11 +45,13 @@ public class I0016UpdateParser {
 		MDC.put(LOGGING_FIELD_PRODUCTID, article.getArticleNo());
 		try {
 			final Product product = createProduct(message, article);
-			final ProductCustomTax productCustomTax = createProductCustomTax(article);
-			final ProductRestrictions productRestrictions = createProductRestrictions(article);
+			if (product != null) {
+				final ProductCustomTax productCustomTax = createProductCustomTax(article);
+				final ProductRestrictions productRestrictions = createProductRestrictions(article);
 
-			product.setProductCustomTax(productCustomTax);
-			product.setProductRestrictions(productRestrictions);
+				product.setProductCustomTax(productCustomTax);
+				product.setProductRestrictions(productRestrictions);
+			}
 			return product;
 		} catch (Exception e) {
 			logger.error("Article could not be parsed", e);
@@ -81,35 +83,39 @@ public class I0016UpdateParser {
 	}
 
 	private Product createProduct(final I0016Message i0016Message, final I0016Message.Article article) {
-		final I0016Message.ArticleHeader articleHeader = i0016Message.getPayload().getArticleHeader();
-		final Product product = new Product();
-		product.setProductType(articleHeader.getArticleType());
-		final Instant createdTime = (i0016Message.getHeader() != null && i0016Message.getHeader().getCreatedAt() != null)
-                ? formatDateTime(i0016Message.getHeader().getCreatedAt()) : null;
-		product.setCreatedTimestamp(createdTime);
-		product.setProductId(article.getArticleNo());
-		product.setProductCategory(ProductConstants.productCategoryMap.get(article.getArticleCategory()));
-		product.setProductDescriptions(createProductDescriptions(article));
-		product.setParentProductId(articleHeader.getParentArticleNo());
-		product.setMerchandiseCat(articleHeader.getMerchandiseCat());
-		product.setProductType(ProductConstants.productTypeMap.get(articleHeader.getArticleType()));
-		product.setCreatedOn(article.getCreatedOn() != null ? formatDate(article.getCreatedOn()) : null);
-		product.setLastChange(article.getLastChange() != null ? formatDate(article.getLastChange()) : null);
-		product.setStatus(ProductConstants.statusCodeMap.get(article.getCreationStatus()));
-		product.setStrokeNumber(trimField(article.getStrokeNumber()));
-		product.setColourDesc(trimField(article.getColourDesc()));
-		product.setColourCode(trimField(article.getColourCode()));
-		// If the article AnR field contains 1,2 or 3 then set outlets to Y, otherwise it will be N
-		product.setOutletProduct(findIfOutlet(article.getaRMethodOutlets()));
-		product.setAlcoholPercentage(trimField(article.getAlcoholPercentage()));
-		product.setBarcodes(findBarcodes(article));
-		product.setSize(findSize(article));
+		Product product = null;
+		String numbersOnly = "\\d+";
+		if (article.getArticleNo() != null && article.getArticleNo().matches(numbersOnly)) {
+			final I0016Message.ArticleHeader articleHeader = i0016Message.getPayload().getArticleHeader();
+			product = new Product();
+			product.setProductType(articleHeader.getArticleType());
+			final Instant createdTime = (i0016Message.getHeader() != null && i0016Message.getHeader().getCreatedAt() != null)
+					? formatDateTime(i0016Message.getHeader().getCreatedAt()) : null;
+			product.setCreatedTimestamp(createdTime);
+			product.setProductId(article.getArticleNo());
+			product.setProductCategory(ProductConstants.productCategoryMap.get(article.getArticleCategory()));
+			product.setProductDescriptions(createProductDescriptions(article));
+			product.setParentProductId(articleHeader.getParentArticleNo());
+			product.setMerchandiseCat(articleHeader.getMerchandiseCat());
+			product.setProductType(ProductConstants.productTypeMap.get(articleHeader.getArticleType()));
+			product.setCreatedOn(article.getCreatedOn() != null ? formatDate(article.getCreatedOn()) : null);
+			product.setLastChange(article.getLastChange() != null ? formatDate(article.getLastChange()) : null);
+			product.setStatus(ProductConstants.statusCodeMap.get(article.getCreationStatus()));
+			product.setStrokeNumber(trimField(article.getStrokeNumber()));
+			product.setColourDesc(trimField(article.getColourDesc()));
+			product.setColourCode(trimField(article.getColourCode()));
+			// If the article AnR field contains 1,2 or 3 then set outlets to Y, otherwise it will be N
+			product.setOutletProduct(findIfOutlet(article.getaRMethodOutlets()));
+			product.setAlcoholPercentage(trimField(article.getAlcoholPercentage()));
+			product.setBarcodes(findBarcodes(article));
+			product.setSize(findSize(article));
 
-		if (notEmptyCollection(article.getHierarchyLevel())) {
-			for (I0016Message.HierarchyLevel hierarchyLevel : article.getHierarchyLevel()) {
-				String hierarchyLevel8 = "08";
-				if (hierarchyLevel.getHierarchyLevel().equals(hierarchyLevel8)) {
-					product.setHierarchyLevel8(hierarchyLevel.getHierarchyNode());
+			if (notEmptyCollection(article.getHierarchyLevel())) {
+				for (I0016Message.HierarchyLevel hierarchyLevel : article.getHierarchyLevel()) {
+					String hierarchyLevel8 = "08";
+					if (hierarchyLevel.getHierarchyLevel().equals(hierarchyLevel8)) {
+						product.setHierarchyLevel8(hierarchyLevel.getHierarchyNode());
+					}
 				}
 			}
 		}

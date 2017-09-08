@@ -32,6 +32,7 @@ public class ProductUpdateHandler {
 
     public void processMessage(final I0016Message message) {
         List<Product> products = getProductsFromMessage(message);
+        products.removeAll(Collections.singleton(null)); //remove all products without article No
         products.forEach(this::processProduct);
     }
 
