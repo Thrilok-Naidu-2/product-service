@@ -1,4 +1,4 @@
-FROM registry.pulp.devops.mnscorp.net/services/jmsbridge-jmsbridge:1.0.13
+FROM registry.pulp.devops.mnscorp.net/services/jmsbridge-jmsbridge:1.0.14
 
 ENV JAVA_OPTS="-Xms1000m -Xmx1000m -Dcom.sun.management.jmxremote"
 
