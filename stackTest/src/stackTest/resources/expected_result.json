@@ -4,9 +4,9 @@
   "productType" : "Hard Goods",
   "merchandiseCat" : "A51020102",
   "productCategory" : "Variant",
-  "createdTimestamp" : "2017-03-14T13:23:03.000Z",
-  "createdOn" : "2011-02-17T00:00:00.000Z",
-  "lastChange" : "2017-03-14T00:00:00.000Z",
+  "createdTimestamp" : "2017-03-14T13:23:03Z",
+  "createdOn" : "2011-02-17",
+  "lastChange" : "2017-03-14",
   "barcodes" : {
     "UPC" : "06478636"
   },
