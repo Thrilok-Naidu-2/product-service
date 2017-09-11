@@ -44,7 +44,11 @@ public class ParserUtils {
 
     public static boolean articleShouldBeSaved(final I0016Message.Article article) {
         return articleShouldBeSavedByCreationStatus(article) && articleShouldBeSavedByInternationalArticleNumber(article)
-                && article.getArticleNo() != null && article.getArticleNo().matches("\\d+");
+                && articleWithValidArticleNoShouldBeSaved(article);
+    }
+
+    private static boolean articleWithValidArticleNoShouldBeSaved(final I0016Message.Article article) {
+        return article.getArticleNo() != null && article.getArticleNo().matches("\\d+");
     }
 
     private static boolean articleShouldBeSavedByCreationStatus(final I0016Message.Article article) {

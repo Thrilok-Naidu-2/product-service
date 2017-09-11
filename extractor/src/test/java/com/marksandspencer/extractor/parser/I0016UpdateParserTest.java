@@ -433,7 +433,6 @@ public class I0016UpdateParserTest {
 	@Test
 	public void shouldNotParseProductWithInvalidArticleNo() {
 		final I0016Message sapMessage = I0016MessageCreatorHelper.createBareMinimumI0016MessageWithGivenArticleNumber("aaaa");
-		sapMessage.getPayload().getArticleHeader().getArticle().get(0).getUomList().get(0).getEan().get(0).setIntlArticleNo(null);
 		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
 		assertEquals(0, resultProductList.size());
 	}
@@ -441,7 +440,6 @@ public class I0016UpdateParserTest {
 	@Test
 	public void shouldNotParseProductWithNoArticleNo() {
 		final I0016Message sapMessage = I0016MessageCreatorHelper.createBareMinimumI0016MessageWithGivenArticleNumber(null);
-		sapMessage.getPayload().getArticleHeader().getArticle().get(0).getUomList().get(0).getEan().get(0).setIntlArticleNo(null);
 		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
 		assertEquals(0, resultProductList.size());
 	}
@@ -451,7 +449,6 @@ public class I0016UpdateParserTest {
 		final I0016Message sapMessage = I0016MessageCreatorHelper.createBareMinimumI0016MessageWithGivenArticleNumber("aaaa");
 		sapMessage.getPayload().getArticleHeader().getArticle().add(I0016MessageCreatorHelper.createBareMinimumArticle("00089389889"));
 		sapMessage.getPayload().getArticleHeader().getArticle().add(I0016MessageCreatorHelper.createBareMinimumArticle(null));
-		sapMessage.getPayload().getArticleHeader().getArticle().get(0).getUomList().get(0).getEan().get(0).setIntlArticleNo(null);
 		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
 		assertEquals(1, resultProductList.size());
 	}
