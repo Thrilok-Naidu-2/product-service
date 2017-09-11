@@ -48,3 +48,6 @@ stackTest/build
 /webservice/src/main/resources/application-credentials.yml
 /dataextract/src/main/resources/application-credentials.yml
 /dataextract-supplychain/src/main/resources/application-credentials.yml
+api-console/bower_components
+api-console/build
+api-console/node_modules
