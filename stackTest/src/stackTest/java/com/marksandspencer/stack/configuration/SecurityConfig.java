@@ -1,4 +1,4 @@
-package com.marksandspencer.stack;
+package com.marksandspencer.stack.configuration;
 
 import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.context.annotation.Configuration;
@@ -9,6 +9,9 @@ import javax.validation.constraints.NotNull;
 @ConfigurationProperties(prefix = "security")
 public class SecurityConfig {
 	private User user = new User();
+
+	@NotNull
+	private Boolean azureConn;
 
 	public class User {
 		@NotNull
@@ -40,5 +43,13 @@ public class SecurityConfig {
 
 	public void setUser(final User user) {
 		this.user = user;
+	}
+
+	public Boolean getAzureConn() {
+		return azureConn;
+	}
+
+	public void setAzureConn(final Boolean azureConn) {
+		this.azureConn = azureConn;
 	}
 }

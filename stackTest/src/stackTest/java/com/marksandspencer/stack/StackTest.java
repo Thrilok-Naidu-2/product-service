@@ -1,12 +1,16 @@
 package com.marksandspencer.stack;
 
 import com.fasterxml.jackson.databind.JsonNode;
+import com.marksandspencer.stack.configuration.ApplicationConfig;
+import com.marksandspencer.stack.configuration.SecurityConfig;
+import com.marksandspencer.stack.repository.ProductRepository;
 import io.restassured.RestAssured;
 import io.restassured.config.RestAssuredConfig;
 import io.restassured.config.SSLConfig;
 import io.restassured.path.json.JsonPath;
 import io.restassured.response.ExtractableResponse;
 import junit.framework.TestCase;
+import org.junit.After;
 import org.junit.Before;
 import org.junit.Test;
 import org.junit.runner.RunWith;
@@ -40,13 +44,14 @@ import static io.restassured.RestAssured.given;
 import static org.hamcrest.collection.IsCollectionWithSize.hasSize;
 import static org.hamcrest.core.IsEqual.equalTo;
 import static org.junit.Assert.assertThat;
+import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
 
 
 /**
  * Tests for the MQ -> Webservice API connection.
  */
 @RunWith(SpringRunner.class)
-@SpringBootTest(classes = {ApplicationConfig.class, SecurityConfig.class})
+@SpringBootTest(webEnvironment = RANDOM_PORT)
 public class StackTest {
 
     @Autowired
@@ -54,6 +59,9 @@ public class StackTest {
 
     @Autowired
     private ApplicationConfig applicationConfig;
+
+    @Autowired
+    private ProductRepository productRepository;
 
     private final RestAssuredConfig relaxedValidationConfig = RestAssured.config().sslConfig(new SSLConfig().relaxedHTTPSValidation());
 
@@ -81,6 +89,11 @@ public class StackTest {
         sampleResourceUri = StackTest.class.getClassLoader().getResource("sample-product.xml");
         expectedJsonUri = StackTest.class.getClassLoader().getResource("expected_result.json");
         dynamicAttributeValue = "0000099999999";
+    }
+
+    @After
+    public void tearDown() {
+        productRepository.delete(sampleProdId);
     }
 
 
