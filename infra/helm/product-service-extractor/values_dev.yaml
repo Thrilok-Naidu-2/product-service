@@ -1,15 +1,16 @@
 dockerImage: registry.pulp.devops.mnscorp.net/services/product-service-extractor
 replicas: 0
 ingress:
-  name: product-service
+  name: product-service-extractor
   domain: dev.platform.mnscorp.net
-  ssl: true
+  ssl: false
+  access_policy: 'public'
 namespace: centralservices
 pullsecret: servicesimagepullsecret
 svcPort: http
 resources:
   requests:
-    memory: 3000Mi
-    cpu: 1500m
+    memory: 1000Mi
+    cpu: 1000m
 profile: dev
 jvm: 2400m
