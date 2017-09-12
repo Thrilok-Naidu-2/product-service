@@ -3,7 +3,6 @@ product:
   endpoint: http://product-service.dev.platform.mnscorp.net
 security:
   user.name: mfs
-  azureConn: true
 spring:
   profiles:
     include: credentials

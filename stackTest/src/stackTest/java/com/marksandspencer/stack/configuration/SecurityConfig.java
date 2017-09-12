@@ -10,9 +10,6 @@ import javax.validation.constraints.NotNull;
 public class SecurityConfig {
 	private User user = new User();
 
-	@NotNull
-	private Boolean azureConn;
-
 	public class User {
 		@NotNull
 		private String name;
@@ -43,13 +40,5 @@ public class SecurityConfig {
 
 	public void setUser(final User user) {
 		this.user = user;
-	}
-
-	public Boolean getAzureConn() {
-		return azureConn;
-	}
-
-	public void setAzureConn(final Boolean azureConn) {
-		this.azureConn = azureConn;
 	}
 }
