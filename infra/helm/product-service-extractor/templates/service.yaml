@@ -12,7 +12,7 @@ spec:
   ports:
   - name: http
     port: 80
-    targetPort: 1838
+    targetPort: 8080
   selector:
     app: {{ template "fullname" . }}
 status: {}
