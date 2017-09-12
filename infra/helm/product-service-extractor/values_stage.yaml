@@ -1,7 +1,7 @@
 dockerImage: registry.pulp.devops.mnscorp.net/services/product-service-extractor
 replicas: 0
 ingress:
-  name: product-service-stage
+  name: product-service-stage-extractor
   domain: dev.platform.mnscorp.net
   ssl: false
 namespace: centralservices-staging

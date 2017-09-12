@@ -85,7 +85,7 @@ public class I0016UpdateParser {
 		final Product product = new Product();
 		product.setProductType(articleHeader.getArticleType());
 		final Instant createdTime = (i0016Message.getHeader() != null && i0016Message.getHeader().getCreatedAt() != null)
-                ? formatDateTime(i0016Message.getHeader().getCreatedAt()) : null;
+				? formatDateTime(i0016Message.getHeader().getCreatedAt()) : null;
 		product.setCreatedTimestamp(createdTime);
 		product.setProductId(article.getArticleNo());
 		product.setProductCategory(ProductConstants.productCategoryMap.get(article.getArticleCategory()));
@@ -113,6 +113,7 @@ public class I0016UpdateParser {
 				}
 			}
 		}
+
 		return product;
 	}
 
