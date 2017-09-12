@@ -1,4 +1,4 @@
-package com.marksandspencer.stack;
+package com.marksandspencer.stack.configuration;
 
 import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.context.annotation.Configuration;

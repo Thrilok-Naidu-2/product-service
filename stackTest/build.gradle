@@ -25,6 +25,7 @@ configurations {
 }
 
 dependencies {
+    stackTestCompile "org.springframework.boot:spring-boot-starter-data-mongodb:1.4.3.RELEASE"
     stackTestCompile "org.apache.commons:commons-lang3:3.5"
     stackTestCompile "net.logstash.logback:logstash-logback-encoder:4.8"
     stackTestCompile "org.javers:javers-core:3.1.0"
@@ -39,6 +40,7 @@ dependencies {
     stackTestCompile "com.ibm:com.ibm.mq.jmqi"
     stackTestCompile "com.ibm:com.ibm.mq.headers"
     stackTestCompile "org.springframework.boot:spring-boot-starter-activemq"
+    stackTestCompile "com.marksandspencer:common-utils:0.1"
 }
 
 task stackTest(type: Test) {
