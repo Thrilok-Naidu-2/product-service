@@ -45,7 +45,7 @@ parser:
   I0016:
     itemIdHierarchyLevel: "08"
 server:
-  port: 1838
+  port: 8080
 ---
 spring:
   profiles: local
