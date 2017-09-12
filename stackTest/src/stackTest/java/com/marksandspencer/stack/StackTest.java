@@ -1,12 +1,17 @@
 package com.marksandspencer.stack;
 
 import com.fasterxml.jackson.databind.JsonNode;
+import com.marksandspencer.stack.configuration.ApplicationConfig;
+import com.marksandspencer.stack.configuration.MongoConfig;
+import com.marksandspencer.stack.configuration.SecurityConfig;
+import com.marksandspencer.stack.repository.ProductRepository;
 import io.restassured.RestAssured;
 import io.restassured.config.RestAssuredConfig;
 import io.restassured.config.SSLConfig;
 import io.restassured.path.json.JsonPath;
 import io.restassured.response.ExtractableResponse;
 import junit.framework.TestCase;
+import org.junit.After;
 import org.junit.Before;
 import org.junit.Test;
 import org.junit.runner.RunWith;
@@ -46,7 +51,7 @@ import static org.junit.Assert.assertThat;
  * Tests for the MQ -> Webservice API connection.
  */
 @RunWith(SpringRunner.class)
-@SpringBootTest(classes = {ApplicationConfig.class, SecurityConfig.class})
+@SpringBootTest(classes = {ApplicationConfig.class, SecurityConfig.class, MongoConfig.class})
 public class StackTest {
 
     @Autowired
@@ -54,6 +59,9 @@ public class StackTest {
 
     @Autowired
     private ApplicationConfig applicationConfig;
+
+    @Autowired
+    private ProductRepository productRepository;
 
     private final RestAssuredConfig relaxedValidationConfig = RestAssured.config().sslConfig(new SSLConfig().relaxedHTTPSValidation());
 
@@ -81,6 +89,11 @@ public class StackTest {
         sampleResourceUri = StackTest.class.getClassLoader().getResource("sample-product.xml");
         expectedJsonUri = StackTest.class.getClassLoader().getResource("expected_result.json");
         dynamicAttributeValue = "0000099999999";
+    }
+
+    @After
+    public void tearDown() {
+        productRepository.delete(sampleProdId);
     }
 
 
@@ -128,12 +141,6 @@ public class StackTest {
                 path.get("alcoholPercentage"), equalTo(getJsonField(expectedJson, "alcoholPercentage")));
         assertThat("Barcode UPC is not as expected",
                 path.get("barcodes.UPC"), equalTo(expectedJson.get("barcodes").get("UPC").asText()));
-        assertThat("Barcode EAN13 is not as expected",
-                path.get("barcodes.EAN13"), equalTo(expectedJson.get("barcodes").get("EAN13").asText()));
-        assertThat("Barcode EAN8 is not as expected",
-                path.get("barcodes.EAN8"), equalTo(expectedJson.get("barcodes").get("EAN8").asText()));
-        assertThat("Barcode SHORTCODE is not as expected",
-                path.get("barcodes.SHORTCODE"), equalTo(expectedJson.get("barcodes").get("SHORTCODE").asText()));
         assertThat("productDescriptions should be of size 2",
                 path.get("productDescriptions"), hasSize(2));
 

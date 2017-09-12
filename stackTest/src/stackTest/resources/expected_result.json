@@ -1,31 +1,40 @@
 {
-  "productId": "000000021200081999",
-  "productCategory": "Variant",
-  "parentProductId": "000000000021200085",
-  "merchandiseCat": "A51020102",
-  "status": "Production",
-  "productType": "Hard Goods",
-  "createdTimestamp": "2017-03-14T13:23:03Z",
-  "createdOn": "2011-02-17",
-  "lastChange": "2017-03-14",
-  "strokeNumber": "1136",
-  "colourCode": "Y0",
-  "productDescriptions": [
+  "productId" : "mfsTest000000021200085999",
+  "parentProductId" : "0000099999999",
+  "productType" : "Hard Goods",
+  "merchandiseCat" : "A51020102",
+  "productCategory" : "Variant",
+  "createdTimestamp" : "2017-03-14T13:23:03Z",
+  "createdOn" : "2011-02-17",
+  "lastChange" : "2017-03-14",
+  "barcodes" : {
+    "UPC" : "06478636"
+  },
+  "status" : "Production",
+  "strokeNumber" : "1136",
+  "hierarchyLevel8" : "G8-T0441V",
+  "colourDesc" : "BLACK",
+  "colourCode" : "Y0",
+  "outletProduct" : "N",
+  "productCustomTax" : {},
+  "productDescriptions" : [
     {
-      "textDescType": "LONG_DESCRIPTION",
-      "textDesc": "1136  PANA PTX60 H/THEA  Y0, 1SIZE"
+      "textDescType" : "LONG",
+      "textDesc" : "1136  PANA PTX60 H/THEA  Y0, 1SIZE"
     },
     {
-      "textDescType": "TILL_DESCRIPTION",
-      "textDesc": "PANA PTX60 H/THEA"
+      "textDescType" : "TILL",
+      "textDesc" : "PANA PTX60 H/THEA"
     }
   ],
-  "barcodes": {
-    "UPC": "06478636",
-    "EAN13": "1234567890123",
-    "EAN8": "06478636",
-    "SHORTCODE":"06478636"
+  "alcoholPercentage" : "0.0",
+  "productRestrictions" : {
+    "alcoholIndicator" : false
   },
-  "hierarchyLevel8": "G8-T0441V",
-  "alcoholPercentage": "0.0"
+  "size" : {
+    "primarySizeDesc" : "1SIZE",
+    "secondarySizeDesc" : "",
+    "primarySizeIndex" : "01",
+    "secondarySizeIndex" : ""
+  }
 }

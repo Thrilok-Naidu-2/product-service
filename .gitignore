@@ -38,7 +38,6 @@ npm-debug.log
 /dataextract/build/*
 dataextract-supplychain/gradle.properties
 dataextract-supplychain/build/*
-/stackTest/src/stackTest/resources/application.yml
 classes
 stackTest/.gradle
 stackTest/build
@@ -48,6 +47,7 @@ stackTest/build
 /webservice/src/main/resources/application-credentials.yml
 /dataextract/src/main/resources/application-credentials.yml
 /dataextract-supplychain/src/main/resources/application-credentials.yml
+/stackTest/src/stackTest/resources/application-credentials.yml
 api-console/bower_components
 api-console/build
 api-console/node_modules
