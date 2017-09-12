@@ -31,6 +31,7 @@ spec:
             value: -Dspring.profiles.active={{ .Values.profile }} -Xmx{{ .Values.jvm }} -Xms{{ .Values.jvm }}
         ports:
         - containerPort: 8080
+          name: http
         resources:
 {{ toYaml .Values.resources | indent 10 }}
       imagePullSecrets:
