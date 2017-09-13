@@ -91,7 +91,7 @@ public class ApplicationConfig extends WebMvcConfigurerAdapter {
 	@Bean
 	ServletRegistrationBean servletRegistrationBean() {
 		DefaultExports.initialize();
-		return new ServletRegistrationBean(new MetricsServlet(), "/extractor/metrics");
+		return new ServletRegistrationBean(new MetricsServlet(), "/metrics");
 	}
 
 
