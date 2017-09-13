@@ -5,6 +5,8 @@ security:
   user.name: mfs
 #  user.password: demo
   azureConn: false
+management:
+  security.enabled: false
 spring.profiles.include: 'credentials'
 spring:
   data:
@@ -45,7 +47,7 @@ parser:
   I0016:
     itemIdHierarchyLevel: "08"
 server:
-  port: 8080
+  port: 1900
 ---
 spring:
   profiles: local
