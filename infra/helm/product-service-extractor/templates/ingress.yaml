@@ -30,7 +30,7 @@ spec:
   - host: {{ .Values.ingress.name }}.{{ .Values.ingress.domain }}
     http:
       paths:
-      - path: /metrics
+      - path: /extractor/metrics
         backend:
           serviceName: {{ template "fullname" . }}
           servicePort: http
