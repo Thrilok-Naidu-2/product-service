@@ -1,7 +1,7 @@
 dockerImage: registry.pulp.devops.mnscorp.net/services/product-service-extractor
 replicas: 0
 ingress:
-  name: product-service-extractor
+  name: product-service
   domain: prod.services.mnscorp.net
   ssl: false
 namespace: centralservices
