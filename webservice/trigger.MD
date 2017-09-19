@@ -9,4 +9,5 @@
 * retrigger to redeploy from master
 * changed kubeconfig for the new cluster
 * dev cluster 
-* changed memory units 
+* changed memory units
+* trigger ingress change
