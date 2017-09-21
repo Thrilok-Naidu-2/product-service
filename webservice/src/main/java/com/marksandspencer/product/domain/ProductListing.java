@@ -43,7 +43,7 @@ public class ProductListing {
 	private List<ProductDescription> productDescriptions;
 
     @JsonProperty
-    private String productType;
+    private Product.ProductType productType;
 
     @JsonProperty
     private Product.Barcodes barcodes;
@@ -85,11 +85,11 @@ public class ProductListing {
         this.productDescriptions = productDescriptions;
     }
 
-    public String getProductType() {
+    public Product.ProductType getProductType() {
         return productType;
     }
 
-    public void setProductType(final String productType) {
+    public void setProductType(final Product.ProductType productType) {
         this.productType = productType;
     }
 

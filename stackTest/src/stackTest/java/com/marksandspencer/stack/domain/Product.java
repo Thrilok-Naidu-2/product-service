@@ -1,11 +1,13 @@
 package com.marksandspencer.stack.domain;
 
+import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
+import com.fasterxml.jackson.annotation.JsonValue;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.marksandspencer.utils.json.serializer.CustomInstantIsoSerializer;
-import com.marksandspencer.utils.json.serializer.CustomLocalDateIsoSerializer;
+
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 import org.springframework.data.annotation.Id;
@@ -14,11 +16,14 @@ import org.springframework.data.mongodb.core.mapping.Field;
 
 import javax.xml.bind.annotation.XmlElement;
 import javax.xml.bind.annotation.XmlElementWrapper;
+import javax.xml.bind.annotation.XmlEnum;
 import javax.xml.bind.annotation.XmlRootElement;
 import javax.xml.bind.annotation.XmlType;
 import java.time.Instant;
-import java.time.LocalDate;
+
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @JsonPropertyOrder({
@@ -29,10 +34,9 @@ import java.util.List;
         "merchandiseCat",
         "barcodes",
         "status",
+        "assortmentListType",
         "productType",
         "createdTimestamp",
-        "createdOn",
-        "lastChange",
         "strokeNumber",
         "hierarchyLevel8",
         "colourCode",
@@ -56,7 +60,7 @@ public class Product {
     private String parentProductId;
 
     @JsonProperty
-    private String productType;
+    private ProductType productType;
 
     @JsonProperty
     private String merchandiseCat;
@@ -68,14 +72,6 @@ public class Product {
     @JsonSerialize(using = CustomInstantIsoSerializer.class)
     private Instant createdTimestamp;
 
-    @JsonProperty
-    @JsonSerialize(using = CustomLocalDateIsoSerializer.class)
-    private LocalDate createdOn;
-
-    @JsonProperty
-    @JsonSerialize(using = CustomLocalDateIsoSerializer.class)
-    private LocalDate lastChange;
-
     @JsonProperty(value = "productDescriptions")
     private List<ProductDescription> productDescriptions;
 
@@ -84,6 +80,9 @@ public class Product {
 
     @JsonProperty
     private String status;
+
+    @JsonProperty
+    private AssortmentListType assortmentListType;
 
     @JsonProperty
     private String strokeNumber;
@@ -98,7 +97,7 @@ public class Product {
     private String colourDesc;
 
     @JsonProperty
-    private String alcoholPercentage;
+    private double alcoholPercentage;
 
     @JsonProperty
     private Size size;
@@ -119,11 +118,11 @@ public class Product {
         this.parentProductId = parentProductId;
     }
 
-    public String getProductType() {
+    public ProductType getProductType() {
         return productType;
     }
 
-    public void setProductType(final String productType) {
+    public void setProductType(final ProductType productType) {
         this.productType = productType;
     }
 
@@ -149,22 +148,6 @@ public class Product {
 
     public void setCreatedTimestamp(final Instant createdTimestamp) {
         this.createdTimestamp = createdTimestamp;
-    }
-
-    public LocalDate getCreatedOn() {
-        return createdOn;
-    }
-
-    public void setCreatedOn(final LocalDate createdOn) {
-        this.createdOn = createdOn;
-    }
-
-    public LocalDate getLastChange() {
-        return lastChange;
-    }
-
-    public void setLastChange(final LocalDate lastChange) {
-        this.lastChange = lastChange;
     }
 
     @XmlElement(name = "productDescription", type = ProductDescription.class)
@@ -218,11 +201,11 @@ public class Product {
         this.colourCode = colourCode;
     }
 
-    public String getAlcoholPercentage() {
+    public double getAlcoholPercentage() {
         return alcoholPercentage;
     }
 
-    public void setAlcoholPercentage(final String alcoholPercentage) {
+    public void setAlcoholPercentage(final double alcoholPercentage) {
         this.alcoholPercentage = alcoholPercentage;
     }
 
@@ -242,6 +225,14 @@ public class Product {
         this.colourDesc = colourDesc;
     }
 
+    public AssortmentListType getAssortmentListType() {
+        return assortmentListType;
+    }
+
+    public void setAssortmentListType(AssortmentListType assortmentListType) {
+        this.assortmentListType = assortmentListType;
+    }
+
     @Override
     public boolean equals(final Object o) {
         if (this == o) {
@@ -258,11 +249,10 @@ public class Product {
                 .append(productId, product.productId)
                 .append(parentProductId, product.parentProductId)
                 .append(productType, product.productType)
+                .append(assortmentListType, product.assortmentListType)
                 .append(merchandiseCat, product.merchandiseCat)
                 .append(productCategory, product.productCategory)
                 .append(createdTimestamp, product.createdTimestamp)
-                .append(createdOn, product.createdOn)
-                .append(lastChange, product.lastChange)
                 .append(productDescriptions, product.productDescriptions)
                 .append(barcodes, product.barcodes)
                 .append(status, product.status)
@@ -281,11 +271,10 @@ public class Product {
                 .append(productId)
                 .append(parentProductId)
                 .append(productType)
+                .append(assortmentListType)
                 .append(merchandiseCat)
                 .append(productCategory)
                 .append(createdTimestamp)
-                .append(createdOn)
-                .append(lastChange)
                 .append(productDescriptions)
                 .append(barcodes)
                 .append(status)
@@ -305,11 +294,10 @@ public class Product {
                 + ", productDescriptions='" + productDescriptions + '\''
                 + ", parentProductId='" + parentProductId + '\''
                 + ", productType='" + productType + '\''
+                + ", assortmentListType='" + assortmentListType + '\''
                 + ", merchandiseCat='" + merchandiseCat + '\''
                 + ", productCategory='" + productCategory + '\''
                 + ", createdTimestamp=" + createdTimestamp
-                + ", createdOn=" + createdOn
-                + ", lastChange=" + lastChange
                 + ", barcodes='" + barcodes + '\''
                 + ", status='" + status + '\''
                 + ", strokeNumber='" + strokeNumber + '\''
@@ -407,9 +395,9 @@ public class Product {
 
     @XmlType(propOrder = {
             "primarySizeDesc",
-            "primarySizeIndex",
+            "primarySizePosition",
             "secondarySizeDesc",
-            "secondarySizeIndex"
+            "secondarySizePosition"
             })
     @XmlRootElement(name = "size")
     public static class Size {
@@ -419,17 +407,17 @@ public class Product {
         @Field(value = "primarySizeDesc")
         private String primarySizeDesc;
 
-        @JsonProperty(value = "primarySizeIndex")
-        @Field(value = "primarySizeIndex")
-        private String primarySizeIndex;
+        @JsonProperty(value = "primarySizePosition")
+        @Field(value = "primarySizePosition")
+        private int primarySizePosition;
 
         @JsonProperty(value = "secondarySizeDesc")
         @Field(value = "secondarySizeDesc")
         private String secondarySizeDesc;
 
-        @JsonProperty(value = "secondarySizeIndex")
-        @Field(value = "secondarySizeIndex")
-        private String secondarySizeIndex;
+        @JsonProperty(value = "secondarySizePosition")
+        @Field(value = "secondarySizePosition")
+        private int secondarySizePosition;
 
         @XmlElement(name = "primarySizeDesc")
         public String getPrimarySizeDesc() {
@@ -440,13 +428,13 @@ public class Product {
             this.primarySizeDesc = primarySizeDesc;
         }
 
-        @XmlElement(name = "primarySizeIndex")
-        public String getPrimarySizeIndex() {
-            return primarySizeIndex;
+        @XmlElement(name = "primarySizePosition")
+        public int getPrimarySizePosition() {
+            return primarySizePosition;
         }
 
-        public void setprimarySizeIndex(String primarySizeIndex) {
-            this.primarySizeIndex = primarySizeIndex;
+        public void setPrimarySizePosition(int primarySizePosition) {
+            this.primarySizePosition = primarySizePosition;
         }
 
         @XmlElement(name = "secondarySizeDesc")
@@ -458,23 +446,148 @@ public class Product {
             this.secondarySizeDesc = secondarySizeDesc;
         }
 
-        @XmlElement(name = "secondarySizeIndex")
-        public String getSecondarySizeIndex() {
-            return secondarySizeIndex;
+        @XmlElement(name = "secondarySizePosition")
+        public int getSecondarySizePosition() {
+            return secondarySizePosition;
         }
 
-        public void setSecondarySizeIndex(String secondarySizeIndex) {
-            this.secondarySizeIndex = secondarySizeIndex;
+        public void setSecondarySizePosition(int secondarySizePosition) {
+            this.secondarySizePosition = secondarySizePosition;
         }
 
         @Override
         public String toString() {
             return "{primarySizeDesc='" + primarySizeDesc + '\''
-                    + ", primarySizeIndex='" + primarySizeIndex + '\''
+                    + ", primarySizePosition='" + primarySizePosition + '\''
                     + ", secondarySizeDesc='" + secondarySizeDesc + '\''
-                    + ", secondarySizeIndex='" + secondarySizeIndex + '\''
+                    + ", secondarySizePosition='" + secondarySizePosition + '\''
                     + '}';
         }
 
+    }
+
+
+    @XmlEnum
+    public enum ProductType {
+        FASHION("Fashion"),
+        HARD_GOODS("Hard Goods"),
+        GIFT_CARDS("Gift Cards"),
+        PERISHABLES("Perishables"),
+        FOODS_NON_PERISHABLES("Foods (non perishables)"),
+        HOUSEHOLD_GOODS("Household Goods"),
+        PICK_AND_MIX("Pick & Mix"),
+        RAW_MATERIALS("Raw materials"),
+        MADE_IN_STORE("Made in Store"),
+        FOOD_COUPONS("Food Coupons."),
+        GM_DEPT_BUCKET_CODES("GM Dept Bucket Codes"),
+        FOOD_NON_STORK("Food Non Stock"),
+        LAUNCH_PACK("Launch Pack"),
+        GIFT_VOUCHERS("Gift Vouchers"),
+        TOP_UP_FOR_MOBILE("Topup For Mobile"),
+        I_TUNES("iTunes"),
+        NATIONAL_LOTTERY("National Lottery"),
+        GM_COUPONS("GM Coupons"),
+        FOOD_BUCKET_CODES("Food Bucket Codes"),
+        GM_SERVICE_ARTICLES("GM Service Articles"),
+        HOSPITALITY_DUMMY_COMPON("Hospitality Dummy Compon."),
+        DUMMY_ART_FOR_ART_HIERAR("Dummy Art. for Art.hierar"),
+        FURNITURE_SUNDRY_ARTICLES("Furniture Sundry Articles"),
+        SERVICE("Service"),
+        NON_MERCHANDISE_STOCKED("Non-merchandise - Stocked"),
+        EMPTIES("Empties"),
+        CARTON_IDS_PACKAGING("Carton IDs - Packaging"),
+        PACKAGING_MAT_FOR_EDC_OR_NDC("Packaging Mat for EDC/NDC"),
+        CONSUMABLES("Consumables"),
+        REFERENCE_ARTICLE("Reference Article"),
+        OTHER("Other");
+
+        private String value;
+
+        private static final Map<String, ProductType> CONSTANTS = new HashMap<String, ProductType>();
+
+        static {
+            for (Product.ProductType c : values()) {
+                CONSTANTS.put(c.value, c);
+            }
+        }
+
+        ProductType(final String value) {
+            this.value = value;
+        }
+
+        /**
+         * Map the string values of ProductType types to the enum.
+         *
+         * @param value
+         * 		string name of the state
+         * @return State enum matching the ProductType type
+         */
+        @JsonCreator
+        public static Product.ProductType fromValue(final String value) {
+            final Product.ProductType constant = CONSTANTS.get(value);
+            if (constant == null) {
+                throw new IllegalArgumentException(value);
+            } else {
+                return constant;
+            }
+        }
+
+        @Override
+        public String toString() {
+            return this.value;
+        }
+
+        @JsonValue
+        public String value() {
+            return this.value;
+        }
+    }
+
+    @XmlEnum
+    public enum AssortmentListType {
+        C_AND_H("C&H"),
+        FOODS("Foods"),
+        OUTLET("Outlet");
+
+        private String value;
+
+        private static final Map<String, Product.AssortmentListType> CONSTANTS = new HashMap<String, Product.AssortmentListType>();
+
+        static {
+            for (Product.AssortmentListType c : values()) {
+                CONSTANTS.put(c.value, c);
+            }
+        }
+
+        AssortmentListType(final String value) {
+            this.value = value;
+        }
+
+        /**
+         * Map the string values of ProductType types to the enum.
+         *
+         * @param value
+         * 		string name of the state
+         * @return State enum matching the ProductType type
+         */
+        @JsonCreator
+        public static Product.AssortmentListType fromValue(final String value) {
+            final Product.AssortmentListType constant = CONSTANTS.get(value);
+            if (constant == null) {
+                throw new IllegalArgumentException(value);
+            } else {
+                return constant;
+            }
+        }
+
+        @Override
+        public String toString() {
+            return this.value;
+        }
+
+        @JsonValue
+        public String value() {
+            return this.value;
+        }
     }
 }

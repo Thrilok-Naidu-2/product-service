@@ -127,12 +127,6 @@ public class I0016Message {
         @XStreamAlias("ArticleDescription")
         private ArticleDescription articleDescription;
 
-        @XStreamAlias("CreatedOn")
-        private String createdOn;
-
-        @XStreamAlias("LastChange")
-        private String lastChange;
-
         @XStreamImplicit(itemFieldName = "UOM")
         private List<Uom> uomList;
 
@@ -156,6 +150,9 @@ public class I0016Message {
 
         @XStreamAlias("BaseUoM")
         private String baseUoM;
+
+        @XStreamAlias("AssortmentListType")
+        private String assortmentListType;
 
         @XStreamAlias("AlcoholPercentage")
         private String alcoholPercentage;
@@ -219,22 +216,6 @@ public class I0016Message {
 
         public void setArticleDescription(final ArticleDescription articleDescription) {
             this.articleDescription = articleDescription;
-        }
-
-        public String getCreatedOn() {
-            return createdOn;
-        }
-
-        public void setCreatedOn(final String createdOn) {
-            this.createdOn = createdOn;
-        }
-
-        public String getLastChange() {
-            return lastChange;
-        }
-
-        public void setLastChange(final String lastChange) {
-            this.lastChange = lastChange;
         }
 
         public List<Uom> getUomList() {
@@ -339,6 +320,15 @@ public class I0016Message {
 
         public void setColourDesc(String colourDesc) {
             this.colourDesc = colourDesc;
+        }
+
+
+        public String getAssortmentListType() {
+            return assortmentListType;
+        }
+
+        public void setAssortmentListType(String assortmentListType) {
+            this.assortmentListType = assortmentListType;
         }
 
         //        public List<Site> getSite() {

@@ -1,5 +1,7 @@
 package com.marksandspencer.extractor.domain.kafka;
 
+import com.marksandspencer.extractor.domain.persistence.Product;
+
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
@@ -13,23 +15,28 @@ public class ProductConstants {
 
     public static final Map<String, String> productCategoryMap;
 
-    public static final Map<String, String> productTypeMap;
+    public static final Map<String, Product.ProductType> productTypeMap;
+
+    public static final Map<String, Product.AssortmentListType> assortmentListTypeMap;
 
     public static final List<String> STATUS_CODES_AVAILABLE = new ArrayList<>(Arrays.asList("03", "04", "05", "06", "07"));
 
     static {
         final Map<String, String> statusCodes = new HashMap<>();
+        statusCodes.put("01", "01");
+        statusCodes.put("02", "02");
         statusCodes.put("03", "03");
-        statusCodes.put("04", "Live");
-        statusCodes.put("05", "Production");
+        statusCodes.put("04", "04");
+        statusCodes.put("05", "05");
         statusCodes.put("06", "06");
         statusCodes.put("07", "07");
+        statusCodes.put("08", "08");
         statusCodeMap = Collections.unmodifiableMap(statusCodes);
 
         final Map<String, String> productCategories = new HashMap<String, String>();
         productCategories.put("00", "Single article");
         productCategories.put("01", "Generic article");
-        productCategories.put("02", "Variant");
+        productCategories.put("02", "Variant article");
         productCategories.put("10", "Sales set");
         productCategories.put("11", "Prepack");
         productCategories.put("12", "Display");
@@ -39,10 +46,44 @@ public class ProductConstants {
         productCategories.put("30", "Merchandise category reference article");
         productCategoryMap = Collections.unmodifiableMap(productCategories);
 
-        final Map<String, String> productTypes = new HashMap<>();
-        productTypes.put("Z001", "Fashion");
-        productTypes.put("Z002", "Hard Goods");
+        final Map<String, Product.ProductType> productTypes = new HashMap<>();
+        productTypes.put("Z001", Product.ProductType.FASHION);
+        productTypes.put("Z002", Product.ProductType.HARD_GOODS);
+        productTypes.put("Z003", Product.ProductType.GIFT_CARDS);
+        productTypes.put("Z004", Product.ProductType.PERISHABLES);
+        productTypes.put("Z005", Product.ProductType.FOODS_NON_PERISHABLES);
+        productTypes.put("Z006", Product.ProductType.HOUSEHOLD_GOODS);
+        productTypes.put("Z007", Product.ProductType.PICK_AND_MIX);
+        productTypes.put("Z008", Product.ProductType.RAW_MATERIALS);
+        productTypes.put("Z009", Product.ProductType.MADE_IN_STORE);
+        productTypes.put("Z010", Product.ProductType.FOOD_COUPONS);
+        productTypes.put("Z011", Product.ProductType.GM_DEPT_BUCKET_CODES);
+        productTypes.put("Z012", Product.ProductType.FOOD_NON_STORK);
+        productTypes.put("Z013", Product.ProductType.LAUNCH_PACK);
+        productTypes.put("Z014", Product.ProductType.GIFT_VOUCHERS);
+        productTypes.put("Z015", Product.ProductType.TOP_UP_FOR_MOBILE);
+        productTypes.put("Z016", Product.ProductType.I_TUNES);
+        productTypes.put("Z017", Product.ProductType.NATIONAL_LOTTERY);
+        productTypes.put("Z018", Product.ProductType.GM_COUPONS);
+        productTypes.put("Z019", Product.ProductType.FOOD_BUCKET_CODES);
+        productTypes.put("Z020", Product.ProductType.GM_SERVICE_ARTICLES);
+        productTypes.put("Z021", Product.ProductType.HOSPITALITY_DUMMY_COMPON);
+        productTypes.put("Z022", Product.ProductType.DUMMY_ART_FOR_ART_HIERAR);
+        productTypes.put("Z023", Product.ProductType.FURNITURE_SUNDRY_ARTICLES);
+        productTypes.put("ZDIN", Product.ProductType.SERVICE);
+        productTypes.put("ZN01", Product.ProductType.NON_MERCHANDISE_STOCKED);
+        productTypes.put("ZN03", Product.ProductType.EMPTIES);
+        productTypes.put("ZN04", Product.ProductType.CARTON_IDS_PACKAGING);
+        productTypes.put("ZN05", Product.ProductType.PACKAGING_MAT_FOR_EDC_OR_NDC);
+        productTypes.put("ZN06", Product.ProductType.CONSUMABLES);
+        productTypes.put("ZREF", Product.ProductType.REFERENCE_ARTICLE);
         productTypeMap = Collections.unmodifiableMap(productTypes);
+
+        final Map<String, Product.AssortmentListType> assortmentListTypes = new HashMap<>();
+        assortmentListTypes.put("A", Product.AssortmentListType.C_AND_H);
+        assortmentListTypes.put("B", Product.AssortmentListType.FOODS);
+        assortmentListTypes.put("C", Product.AssortmentListType.OUTLET);
+        assortmentListTypeMap = Collections.unmodifiableMap(assortmentListTypes);
 
 
 

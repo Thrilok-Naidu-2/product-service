@@ -14,7 +14,7 @@
               "textDesc" : "O/LET FLOCK"
             }
           ],
-          "productType": "Z004",
+          "productType": "Fashion",
           "barcodes": {
             "UPC" : "12351234",
             "EAN8" : "12345678",
@@ -36,7 +36,7 @@
               "textDesc" : "O/LET FLOCK"
             }
           ],
-          "productType": "Z002",
+          "productType": "Fashion",
           "barcodes": {
             "UPC" : "12351234"
           },

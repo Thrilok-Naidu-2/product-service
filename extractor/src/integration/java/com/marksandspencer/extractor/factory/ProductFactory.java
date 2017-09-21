@@ -5,7 +5,6 @@ import com.marksandspencer.helper.file.FileUtils;
 import org.springframework.stereotype.Component;
 
 import java.time.Instant;
-import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
@@ -30,7 +29,7 @@ public class ProductFactory {
         final Product product = new Product();
         product.setProductId("000000021200085999");
         product.setParentProductId("000000000021200085");
-        product.setProductType("Hard Goods");
+        product.setProductType(Product.ProductType.HARD_GOODS);
         product.setMerchandiseCat("A51020102");
         product.setProductCategory("Variant");
         final List<Product.Description> productDescriptions = new ArrayList<>();
@@ -41,13 +40,8 @@ public class ProductFactory {
         product.setStatus("Production");
         product.setOutletProduct("N");
         final DateTimeFormatter format = DateTimeFormatter.ofPattern("yyyyMMdd");
-        final LocalDate lDate = LocalDate.parse("20110217", format);
-        product.setCreatedOn(lDate);
-
         final Instant instant = Instant.parse("2017-03-14T13:23:03Z");
         product.setCreatedTimestamp(instant);
-        final LocalDate lDate2 = LocalDate.parse("20170314", format);
-        product.setLastChange(lDate2);
         return product;
     }
 
@@ -55,7 +49,7 @@ public class ProductFactory {
         final Product product = new Product();
         product.setProductId("000000021200085999");
         product.setParentProductId("000000000021200085");
-        product.setProductType("Hard Goods");
+        product.setProductType(Product.ProductType.HARD_GOODS);
         product.setMerchandiseCat("A51020102");
         product.setProductCategory("Variant");
         final List<Product.Description> productDescriptions = new ArrayList<>();
@@ -66,13 +60,8 @@ public class ProductFactory {
         product.setStatus("Production");
         product.setOutletProduct("Y");
         final DateTimeFormatter format = DateTimeFormatter.ofPattern("yyyyMMdd");
-        final LocalDate lDate = LocalDate.parse("20100217", format);
-        product.setCreatedOn(lDate);
-
         final Instant instant = Instant.parse("2017-03-14T13:23:03Z");
         product.setCreatedTimestamp(instant);
-        final LocalDate lDate2 = LocalDate.parse("20170304", format);
-        product.setLastChange(lDate2);
         return product;
 
     }

@@ -2,6 +2,7 @@ package com.marksandspencer.stack.configuration;
 
 import com.ibm.mq.jms.MQConnectionFactory;
 import com.ibm.msg.client.wmq.WMQConstants;
+import com.mongodb.MongoClientOptions;
 import org.hibernate.validator.constraints.NotBlank;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.context.properties.ConfigurationProperties;
@@ -60,6 +61,15 @@ public class ApplicationConfig {
 
 	public String getApiKey() {
 		return apiKey;
+	}
+
+	@Bean
+	public MongoClientOptions mongoClientOptions(final SecurityConfig securityConfig) {
+		if (securityConfig.getAzureConn()) {
+			return MongoClientOptions.builder().sslEnabled(true).build();
+		} else {
+			return MongoClientOptions.builder().sslEnabled(false).build();
+		}
 	}
 
 	@Bean

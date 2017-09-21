@@ -1,13 +1,10 @@
 package com.marksandspencer.stack.domain;
 
-import com.fasterxml.jackson.annotation.JsonCreator;
-import com.fasterxml.jackson.annotation.JsonValue;
+
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 
 import javax.xml.bind.annotation.XmlEnum;
-import java.util.HashMap;
-import java.util.Map;
 
 public class ProductDescription {
 
@@ -67,49 +64,8 @@ public class ProductDescription {
 
 	@XmlEnum
 	public enum TextDescType {
-		TILL("TILL_DESCRIPTION"),
-		LONG("LONG_DESCRIPTION");
-
-		private String value;
-
-		private static final Map<String, TextDescType> CONSTANTS = new HashMap<String, TextDescType>();
-
-		static {
-			for (TextDescType c : values()) {
-				CONSTANTS.put(c.value, c);
-			}
-		}
-
-		TextDescType(final String value) {
-			this.value = value.toUpperCase();
-		}
-
-		/**
-		 * Map the string values of ProductDescription types to the enum.
-		 *
-		 * @param value
-		 * 		string name of the state
-		 * @return State enum matching the description type
-		 */
-		@JsonCreator
-		public static TextDescType fromValue(final String value) {
-			final TextDescType constant = CONSTANTS.get(value.toUpperCase());
-			if (constant == null) {
-				throw new IllegalArgumentException(value);
-			} else {
-				return constant;
-			}
-		}
-
-		@Override
-		public String toString() {
-			return this.value.toUpperCase();
-		}
-
-		@JsonValue
-		public String value() {
-			return this.value.toUpperCase();
-		}
+		TILL,
+		LONG;
 	}
 }
 
