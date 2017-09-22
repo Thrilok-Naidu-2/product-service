@@ -21,11 +21,10 @@
             <EAN13>null</EAN13>
             <SHORTCODE>null</SHORTCODE>
         </barcodes>
+        <assortmentListType>Outlet</assortmentListType>
         <status>Production</status>
         <productType>Z004</productType>
         <createdTimestamp/>
-        <createdOn/>
-        <lastChange/>
         <strokeNumber>5467</strokeNumber>
         <hierarchyLevel8>G8-T4110V</hierarchyLevel8>
         <colourCode>Y1</colourCode>
@@ -33,8 +32,8 @@
         <alcoholPercentage>0.0</alcoholPercentage>
         <size>
             <primarySizeDesc/>
-            <primarySizeIndex/>
-            <secondarySizeIndex/>
+            <primarySizePosition/>
+            <secondarySizePosition/>
             <secondarySizeDesc/>
         </size>
     </product>
@@ -59,19 +58,18 @@
             <EAN13>null</EAN13>
             <SHORTCODE>null</SHORTCODE>
         </barcodes>
+        <assortmentListType>Outlet</assortmentListType>
         <status>Production</status>
         <productType>Z002</productType>
         <createdTimestamp/>
-        <createdOn/>
-        <lastChange/>
         <strokeNumber>5467</strokeNumber>
         <hierarchyLevel8>G8-T4110V</hierarchyLevel8>
         <colourCode>Y1</colourCode>
         <alcoholPercentage>0.0</alcoholPercentage>
         <size>
             <primarySizeDesc>primary</primarySizeDesc>
-            <primarySizeIndex>00</primarySizeIndex>
-            <secondarySizeIndex>01</secondarySizeIndex>
+            <primarySizePosition>00</primarySizePosition>
+            <secondarySizePosition>01</secondarySizePosition>
             <secondarySizeDesc>secondary</secondarySizeDesc>
         </size>
     </product>

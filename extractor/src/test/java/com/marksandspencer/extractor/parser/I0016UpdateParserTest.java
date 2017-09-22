@@ -281,9 +281,9 @@ public class I0016UpdateParserTest {
 
 		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
 		assertTrue("This is Long Desc".equals(resultProductList.get(0).getProductDescriptions().get(0).getTextDesc()));
-		assertTrue("LONG_DESCRIPTION".equals(resultProductList.get(0).getProductDescriptions().get(0).getTextDescType().value()));
+		assertTrue("LONG".equals(resultProductList.get(0).getProductDescriptions().get(0).getTextDescType().toString()));
 		assertTrue("This is Till Desc".equals(resultProductList.get(0).getProductDescriptions().get(1).getTextDesc()));
-		assertTrue("TILL_DESCRIPTION".equals(resultProductList.get(0).getProductDescriptions().get(1).getTextDescType().value()));
+		assertTrue("TILL".equals(resultProductList.get(0).getProductDescriptions().get(1).getTextDescType().toString()));
 	}
 
 	@Test
@@ -307,7 +307,7 @@ public class I0016UpdateParserTest {
 		final I0016Message sapMessage = I0016MessageCreatorHelper.createBareMinimumI0016Message();
 		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setAlcoholPercentage("0.0 ");
 		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
-		assertEquals(resultProductList.get(0).getAlcoholPercentage(), "0.0");
+		assertEquals(0.0, resultProductList.get(0).getAlcoholPercentage(), 0);
 	}
 
 	@Test
@@ -380,7 +380,7 @@ public class I0016UpdateParserTest {
 		final I0016Message sapMessage = I0016MessageCreatorHelper.createBareMinimumI0016Message();
 		addSizeParameters(sapMessage);
 		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
-		assertEquals("Primary Size Index Missing", "R201", resultProductList.get(0).getSize().getPrimarySizeIndex());
+		assertEquals("Primary Size Index Missing", 0, resultProductList.get(0).getSize().getPrimarySizePosition());
 	}
 
 
@@ -389,14 +389,28 @@ public class I0016UpdateParserTest {
 		final I0016Message sapMessage = I0016MessageCreatorHelper.createBareMinimumI0016Message();
 		addSizeParameters(sapMessage);
 		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
-		assertEquals("Secondary Size Index Missing", "R202", resultProductList.get(0).getSize().getSecondarySizeIndex());
+		assertEquals("Secondary Size Index Missing", 0, resultProductList.get(0).getSize().getSecondarySizePosition());
 	}
 
 	@Test
-	public void sizeShouldNotFailIfNoSizeGiven() {
+	public void primarySizeShouldNotFailIfNoPrimarySizeGiven() {
 		final I0016Message sapMessage = I0016MessageCreatorHelper.createBareMinimumI0016Message();
 		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
-		assertEquals("Size Object not returned correctly", null, resultProductList.get(0).getSize().getPrimarySizeIndex());
+		assertEquals("PrimarySize value not returned correctly", 0, resultProductList.get(0).getSize().getPrimarySizePosition());
+	}
+
+	@Test
+	public void secondarySizeShouldNotFailIfNoSecondarySizeGiven() {
+		final I0016Message sapMessage = I0016MessageCreatorHelper.createBareMinimumI0016Message();
+		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
+		assertEquals("SecondarySize value not returned correctly", 0, resultProductList.get(0).getSize().getSecondarySizePosition());
+	}
+
+	@Test
+	public void alcoholPercentageShouldNotFailIfNoAlcoholPercentageGiven() {
+		final I0016Message sapMessage = I0016MessageCreatorHelper.createBareMinimumI0016Message();
+		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
+		assertEquals("Alcohol Percentage value not returned correctly", 0, resultProductList.get(0).getAlcoholPercentage(), 0);
 	}
 
 	@Test

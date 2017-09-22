@@ -126,10 +126,6 @@ public class StackTest {
                 path.get("productType"), equalTo(getJsonField(expectedJson, "productType")));
         assertThat("createdTimestamp is not as expected",
                 path.get("createdTimestamp"), equalTo(getJsonField(expectedJson, "createdTimestamp")));
-        assertThat("createdOn is not as expected",
-                path.get("createdOn"), equalTo(getJsonField(expectedJson, "createdOn")));
-        assertThat("lastChange is not as expected",
-                path.get("lastChange"), equalTo(getJsonField(expectedJson, "lastChange")));
         assertThat("strokeNumber is not as expected",
                 path.get("strokeNumber"), equalTo(getJsonField(expectedJson, "strokeNumber")));
 
@@ -149,14 +145,14 @@ public class StackTest {
 
 
     private void assertDescriptions(final JsonPath restResponseJsonPath, final JsonNode expectedJson) {
-        final String longDesc = restResponseJsonPath.get("productDescriptions.findAll {it.textDescType == 'LONG_DESCRIPTION'}.textDesc[0]");
-        final String tillDesc = restResponseJsonPath.get("productDescriptions.findAll {it.textDescType == 'TILL_DESCRIPTION'}.textDesc[0]");
+        final String longDesc = restResponseJsonPath.get("productDescriptions.findAll {it.textDescType == 'LONG'}.textDesc[0]");
+        final String tillDesc = restResponseJsonPath.get("productDescriptions.findAll {it.textDescType == 'TILL'}.textDesc[0]");
         for (Iterator<JsonNode> it = expectedJson.get("productDescriptions").elements(); it.hasNext(); ) {
             final JsonNode node = it.next();
-            if ((node.get("textDescType").asText()).equals("LONG_DESCRIPTION")) {
+            if ((node.get("textDescType").asText()).equals("LONG")) {
                 assertThat(node.get("textDesc").asText(), equalTo(longDesc));
             }
-            if ((node.get("textDescType").asText()).equals("TILL_DESCRIPTION")) {
+            if ((node.get("textDescType").asText()).equals("TILL")) {
                 assertThat(node.get("textDesc").asText(), equalTo(tillDesc));
             }
         }

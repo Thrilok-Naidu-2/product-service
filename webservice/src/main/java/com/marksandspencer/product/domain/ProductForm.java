@@ -6,7 +6,7 @@ public class ProductForm {
 
     private String productDescription;
 
-    private String productType;
+    private Product.ProductType productType;
 
     public String getProductId() {
         return productId;
@@ -24,11 +24,11 @@ public class ProductForm {
         this.productDescription = productDescription;
     }
 
-    public String getProductType() {
+    public Product.ProductType getProductType() {
         return productType;
     }
 
-    public void setProductType(final String productType) {
+    public void setProductType(final Product.ProductType productType) {
         this.productType = productType;
     }
 }

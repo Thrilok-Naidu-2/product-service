@@ -47,11 +47,11 @@ public class ProductServiceTest {
 
 	private static final String HIERARCHY_LEVEL_8_2 = "G8-T1440V";
 
-	private static final String PRODUCT_TYPE = "General";
+	private static final Product.ProductType PRODUCT_TYPE = Product.ProductType.FASHION;
 
     private static final String PRODUCT_DESCRIPTION = "Flared trousers";
 
-    private static final String ACTIVE = "Active";
+    private static final String ACTIVE = "01";
 
     private static final String BARCODE = "999999";
 
@@ -73,7 +73,7 @@ public class ProductServiceTest {
 
 	private static final String COLOUR_CODE_REGEX = "dummyRegex5";
 
-	private static final String PRODUCT_CATEGORY = "Casual Wear";
+	private static final String PRODUCT_CATEGORY = "Single article";
 
 	private static final String ATTRIBUTE_STROKE = "strokeNumber";
 

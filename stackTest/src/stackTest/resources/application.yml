@@ -2,6 +2,7 @@ product:
   apiKey: DummyKey
   endpoint: http://product-service.dev.platform.mnscorp.net
 security:
+  azureConn: true
   user.name: mfs
 spring:
   profiles:
