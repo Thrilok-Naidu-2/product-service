@@ -11,8 +11,6 @@ import java.util.Map;
 
 public class ProductConstants {
 
-    public static final Map<String, String> statusCodeMap;
-
     public static final Map<String, String> productCategoryMap;
 
     public static final Map<String, Product.ProductType> productTypeMap;
@@ -22,16 +20,6 @@ public class ProductConstants {
     public static final List<String> STATUS_CODES_AVAILABLE = new ArrayList<>(Arrays.asList("03", "04", "05", "06", "07"));
 
     static {
-        final Map<String, String> statusCodes = new HashMap<>();
-        statusCodes.put("01", "01");
-        statusCodes.put("02", "02");
-        statusCodes.put("03", "03");
-        statusCodes.put("04", "04");
-        statusCodes.put("05", "05");
-        statusCodes.put("06", "06");
-        statusCodes.put("07", "07");
-        statusCodes.put("08", "08");
-        statusCodeMap = Collections.unmodifiableMap(statusCodes);
 
         final Map<String, String> productCategories = new HashMap<String, String>();
         productCategories.put("00", "Single article");

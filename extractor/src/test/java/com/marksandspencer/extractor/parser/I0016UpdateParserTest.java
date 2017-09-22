@@ -393,10 +393,24 @@ public class I0016UpdateParserTest {
 	}
 
 	@Test
-	public void sizeShouldNotFailIfNoSizeGiven() {
+	public void primarySizeShouldNotFailIfNoPrimarySizeGiven() {
 		final I0016Message sapMessage = I0016MessageCreatorHelper.createBareMinimumI0016Message();
 		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
-		assertEquals("Size Object not returned correctly", 0, resultProductList.get(0).getSize().getPrimarySizePosition());
+		assertEquals("PrimarySize value not returned correctly", 0, resultProductList.get(0).getSize().getPrimarySizePosition());
+	}
+
+	@Test
+	public void secondarySizeShouldNotFailIfNoSecondarySizeGiven() {
+		final I0016Message sapMessage = I0016MessageCreatorHelper.createBareMinimumI0016Message();
+		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
+		assertEquals("SecondarySize value not returned correctly", 0, resultProductList.get(0).getSize().getSecondarySizePosition());
+	}
+
+	@Test
+	public void alcoholPercentageShouldNotFailIfNoAlcoholPercentageGiven() {
+		final I0016Message sapMessage = I0016MessageCreatorHelper.createBareMinimumI0016Message();
+		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
+		assertEquals("Alcohol Percentage value not returned correctly", 0, resultProductList.get(0).getAlcoholPercentage(), 0);
 	}
 
 	@Test

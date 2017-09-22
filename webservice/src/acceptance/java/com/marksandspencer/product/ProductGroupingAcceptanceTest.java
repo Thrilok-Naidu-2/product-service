@@ -46,9 +46,6 @@ import static org.springframework.boot.test.context.SpringBootTest.WebEnvironmen
 @DirtiesContext
 public class ProductGroupingAcceptanceTest {
 
-    //The 'mfsTest' prefix is needed only to avoid data clash until acceptance tests are run against in memory database.
-    //After that can be removed if some tests require life-like values. (It is not the case atm.)
-
     private static final String ID_1 = "000000021200085001";
 
     private static final String ID_2 = "000000021200085002";
