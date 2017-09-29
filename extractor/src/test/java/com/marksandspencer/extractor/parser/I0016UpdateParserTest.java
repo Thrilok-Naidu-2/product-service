@@ -33,7 +33,7 @@ public class I0016UpdateParserTest {
 
 	private final String barcodeLong = "1231231231231";
 
-//	@BeforeClass
+	//	@BeforeClass
 //	public void setup() {
 //		i0016UpdateParser = new i0016UpdateParser();
 //	}
@@ -465,6 +465,30 @@ public class I0016UpdateParserTest {
 		sapMessage.getPayload().getArticleHeader().getArticle().add(I0016MessageCreatorHelper.createBareMinimumArticle(null));
 		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
 		assertEquals(1, resultProductList.size());
+	}
+
+
+
+	@Test
+	public void shouldHaveTrueEcomExclusiveIndicator() {
+		final I0016Message sapMessage = I0016MessageCreatorHelper.createBareMinimumI0016Message();
+
+		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setEcomExclusiveIndicator("yes");
+
+		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
+
+		assertTrue(resultProductList.get(0).isEcomExclusive());
+	}
+
+	@Test
+	public void shouldHaveFalseEcomExclusiveIndicator() {
+		final I0016Message sapMessage = I0016MessageCreatorHelper.createBareMinimumI0016Message();
+
+		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setEcomExclusiveIndicator("no");
+
+		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
+
+		assertFalse(resultProductList.get(0).isEcomExclusive());
 	}
 
 	private void addSizeParameters(I0016Message sapMessage) {
