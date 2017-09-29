@@ -61,7 +61,6 @@
                 <NetWeight>0.000</NetWeight>
                 <TransportationGroup>Z001</TransportationGroup>
                 <QtyGRSlips>0.000</QtyGRSlips>
-                <Season>SP10</Season>
                 <AllowedPackWeight>0.000</AllowedPackWeight>
                 <AllowedPackVol>0.000</AllowedPackVol>
                 <HUExWgtTolLimit>0.0</HUExWgtTolLimit>
@@ -74,7 +73,6 @@
                 <StoragePercent>0</StoragePercent>
                 <ValidFrom>20110217</ValidFrom>
                 <DeletionDate>99991231</DeletionDate>
-                <SeasonYear>2010</SeasonYear>
                 <PriceBandCat>Z2</PriceBandCat>
                 <ExtMerchCat>2001</ExtMerchCat>
                 <CrossSiteArtStatusValidFrom>00000000</CrossSiteArtStatusValidFrom>
@@ -669,7 +667,6 @@
                 <NetWeight>0.000</NetWeight>
                 <TransportationGroup>Z001</TransportationGroup>
                 <QtyGRSlips>0.000</QtyGRSlips>
-                <Season>SP10</Season>
                 <AllowedPackWeight>0.000</AllowedPackWeight>
                 <AllowedPackVol>0.000</AllowedPackVol>
                 <HUExWgtTolLimit>0.0</HUExWgtTolLimit>
@@ -682,7 +679,6 @@
                 <StoragePercent>0</StoragePercent>
                 <ValidFrom>20110217</ValidFrom>
                 <DeletionDate>99991231</DeletionDate>
-                <SeasonYear>2010</SeasonYear>
                 <PriceBandCat>Z2</PriceBandCat>
                 <ExtMerchCat>2001</ExtMerchCat>
                 <ConfigurableArticle>000000000021200085</ConfigurableArticle>

@@ -6,8 +6,10 @@ import com.marksandspencer.extractor.util.I0016MessageCreatorHelper;
 import org.junit.Test;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
+import java.util.stream.Collectors;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
@@ -191,6 +193,22 @@ public class I0016UpdateParserTest {
 		sapMessage.getPayload().getArticleHeader().getArticle().add(article);
 		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
 		assertTrue("ColourCode should not have any whitespace.", "red".equals(resultProductList.get(1).getColourDesc()));
+	}
+
+	@Test
+	public void checkSeasonsCorrect() {
+		final I0016Message sapMessage = I0016MessageCreatorHelper.createBareMinimumI0016Message();
+		final I0016Message.Article article = I0016MessageCreatorHelper.createBareMinimumArticle();
+		sapMessage.getPayload().getArticleHeader().getArticle().add(article);
+		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
+		resultProductList.forEach(p -> checkAllSeasonsCorrect(p.getSeasons()));
+	}
+
+	private void checkAllSeasonsCorrect(List<I0016Message.Season> seasons) {
+		List<String> seasonCodesText = Arrays.asList(Product.SeasonCode.values()).stream().map(sc -> sc.toString()).collect(Collectors.toList());
+		assertTrue(seasons.size() == 4);
+		assertTrue(seasons.stream().allMatch(s -> seasonCodesText.contains(s.getSeason())));
+
 	}
 
 	@Test

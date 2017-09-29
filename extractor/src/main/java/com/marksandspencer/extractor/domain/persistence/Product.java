@@ -5,6 +5,7 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.fasterxml.jackson.annotation.JsonValue;
+import com.marksandspencer.extractor.domain.kafka.I0016Message;
 import com.thoughtworks.xstream.annotations.XStreamAlias;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
@@ -39,7 +40,9 @@ import java.util.Map;
         "outletProduct",
         "productCustomTax",
         "productDescriptions",
-        "size"
+        "size",
+        "seasons"
+
         })
 @XmlType(propOrder =
         {
@@ -59,7 +62,8 @@ import java.util.Map;
         "outletProduct",
         "productCustomTax",
         "productDescriptions",
-        "size"
+        "size",
+        "seasons"
         })
 @XmlRootElement(name = "Article")
 // This is the annotation for MongoDB
@@ -146,6 +150,13 @@ public class Product {
 
     @XStreamAlias("Size")
     private Size size;
+
+
+
+    @JsonProperty
+    @XStreamAlias("Season")
+    private List<I0016Message.Season> seasons;
+
 
     public String getProductId() {
         return productId;
@@ -382,7 +393,16 @@ public class Product {
                 + ", alcoholPercentage='" + alcoholPercentage + '\''
                 + ", productRestrictions='" + productRestrictions + '\''
                 + ", size='" + size + '\''
+                + ", seasons='" + seasons + '\''
                 + '}';
+    }
+
+    public List<I0016Message.Season> getSeasons() {
+        return seasons;
+    }
+
+    public void setSeasons(List<I0016Message.Season> seasons) {
+        this.seasons = seasons;
     }
 
     public static class Description {
@@ -538,6 +558,60 @@ public class Product {
         public void setSecondarySizePosition(int secondarySizePosition) {
             this.secondarySizePosition = secondarySizePosition;
         }
+    }
+
+ /*   @XmlEnum
+    public enum SeasonCode {
+        SP("Spring"),
+        SU("Summer"),
+        AU("Autumn"),
+        WI("Winter");
+
+        private String value;
+
+        private static final Map<String, Product.SeasonCode> CONSTANTS = new HashMap<String, Product.SeasonCode>();
+
+        static {
+            for (Product.SeasonCode c : values()) {
+                CONSTANTS.put(c.value, c);
+            }
+        }
+
+        SeasonCode(final String value) {
+            this.value = value;
+        }
+    }*/
+
+    @XmlEnum
+    public enum SeasonCode {
+        SP {
+            @Override
+            public String toString() {
+                return "Spring";
+            }
+
+        },
+        SU {
+            @Override
+            public String toString() {
+                return "Summer";
+            }
+        },
+        AU {
+            @Override
+            public String toString() {
+                return "Autumn";
+            }
+        },
+        WI {
+            @Override
+            public String toString() {
+                return "Winter";
+            }
+
+        }
+
+
     }
 
 

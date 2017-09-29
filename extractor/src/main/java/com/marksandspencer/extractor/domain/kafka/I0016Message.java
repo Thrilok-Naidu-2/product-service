@@ -1,5 +1,6 @@
 package com.marksandspencer.extractor.domain.kafka;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import com.thoughtworks.xstream.annotations.XStreamAlias;
 import com.thoughtworks.xstream.annotations.XStreamImplicit;
 
@@ -169,14 +170,9 @@ public class I0016Message {
         @XStreamAlias("SecSizeIndex")
         private String secondarySizeIndex;
 
+        @XStreamImplicit(itemFieldName = "Season")
+        private List<Season> season;
 
-
-//Potentially useful later
-//        @XStreamImplicit(itemFieldName = "Characteristic")
-//        private List<Characteristic> characteristics;
-
-//        @XStreamAlias("Site")
-//        private List<Site> site;
 
         public String getArticleNo() {
             return articleNo;
@@ -331,14 +327,6 @@ public class I0016Message {
             this.assortmentListType = assortmentListType;
         }
 
-        //        public List<Site> getSite() {
-//            return site;
-//        }
-//
-//        public void setSite(final List<Site> site) {
-//            this.site = site;
-//        }
-
         public Boolean containsAlcohol() {
             try {
                 return alcoholPercentage == null ? null : Double.parseDouble(alcoholPercentage) > 0;
@@ -346,14 +334,22 @@ public class I0016Message {
                 return null;
             }
         }
-//potentially useful later
-//        public List<Characteristic> getCharacteristics() {
-//            return characteristics;
-//        }
-//
-//        public void setCharacteristics(List<Characteristic>  characteristics) {
-//            this.characteristics = characteristics;
-//        }
+
+        public List<Season> getSeasonList() {
+            return getSeason();
+        }
+
+        public void setSeasonList(List<Season> seasonList) {
+            this.setSeason(seasonList);
+        }
+
+        public List<Season> getSeason() {
+            return season;
+        }
+
+        public void setSeason(List<Season> seasons) {
+            this.season = seasons;
+        }
     }
 
     public static class Ean {
@@ -467,44 +463,6 @@ public class I0016Message {
         }
     }
 
-//    public static class Site {
-//        @XStreamAlias("AgeRestrictionCode")
-//        private String ageRestrictionCode;
-//
-//        public String getAgeRestrictionCode() {
-//            return ageRestrictionCode;
-//        }
-//
-//        public void setAgeRestrictionCode(final String ageRestrictionCode) {
-//            this.ageRestrictionCode = ageRestrictionCode;
-//        }
-//    }
-
-// Potentially useful later
-//    public static class Characteristic {
-//        @XStreamAlias("CharacteristicName")
-//        private String name;
-//
-//        @XStreamAlias("CharacteristicValue")
-//        private String value;
-//
-//        public String getName() {
-//            return name;
-//        }
-//
-//        public void setName(String name) {
-//            this.name = name;
-//        }
-//
-//        public String getValue() {
-//            return value;
-//        }
-//
-//        public void setValue(String value) {
-//            this.value = value;
-//        }
-//    }
-
 
 
     public Header getHeader() {
@@ -521,5 +479,42 @@ public class I0016Message {
 
     public void setPayload(final Payload payload) {
         this.payload = payload;
+    }
+
+    public static class Season {
+		@XStreamAlias("Season")
+		private String season;
+
+		@JsonProperty
+		@XStreamAlias("SeasonYear")
+		private String seasonYear;
+
+		public Season(String season, String year) {
+			this.setSeason(season);
+			this.setSeasonYear(year);
+
+		}
+
+
+
+		public String toString() {
+			return  getSeason() + getSeasonYear();
+		}
+
+        public String getSeason() {
+            return season;
+        }
+
+        public void setSeason(String season) {
+            this.season = season;
+        }
+
+        public String getSeasonYear() {
+            return seasonYear;
+        }
+
+        public void setSeasonYear(String seasonYear) {
+            this.seasonYear = seasonYear;
+        }
     }
 }

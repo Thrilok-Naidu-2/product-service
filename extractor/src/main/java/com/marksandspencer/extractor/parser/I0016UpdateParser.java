@@ -6,6 +6,7 @@ import com.marksandspencer.extractor.domain.persistence.Product;
 import com.marksandspencer.extractor.domain.persistence.ProductCustomTax;
 import com.marksandspencer.extractor.domain.persistence.ProductRestrictions;
 
+
 import com.marksandspencer.helper.product.ParserUtils;
 import org.apache.commons.lang.StringUtils;
 import org.slf4j.Logger;
@@ -80,6 +81,14 @@ public class I0016UpdateParser {
 		return productRestrictions;
 	}
 
+	private List<I0016Message.Season> createSeasons(final I0016Message.Article article) {
+		return article.getSeasonList().stream().map(articleSeason -> (new I0016Message.Season(getSeasonFromEnum(articleSeason), articleSeason.getSeasonYear()))).collect(Collectors.toList());
+	}
+
+	private String getSeasonFromEnum(I0016Message.Season articleSeason) {
+		return Product.SeasonCode.valueOf(articleSeason.getSeason()).toString();
+	}
+
 	private Product createProduct(final I0016Message i0016Message, final I0016Message.Article article) {
 		final I0016Message.ArticleHeader articleHeader = i0016Message.getPayload().getArticleHeader();
 		final Product product = new Product();
@@ -90,6 +99,7 @@ public class I0016UpdateParser {
 		product.setProductCategory(ProductConstants.productCategoryMap.get(article.getArticleCategory()));
 		product.setAssortmentListType(ProductConstants.assortmentListTypeMap.get(article.getAssortmentListType()));
 		product.setProductDescriptions(createProductDescriptions(article));
+		product.setSeasons(createSeasons(article));
 		product.setParentProductId(articleHeader.getParentArticleNo());
 		product.setMerchandiseCat(articleHeader.getMerchandiseCat());
 		product.setProductType((ProductConstants.productTypeMap.get(articleHeader.getArticleType()) == null ? Product.ProductType.OTHER : ProductConstants.productTypeMap.get(articleHeader.getArticleType())));
