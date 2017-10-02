@@ -7,6 +7,7 @@ import com.marksandspencer.extractor.domain.persistence.ProductCustomTax;
 import com.marksandspencer.extractor.domain.persistence.ProductRestrictions;
 
 
+//import com.marksandspencer.extractor.domain.persistence.ProductSeason;
 import com.marksandspencer.helper.product.ParserUtils;
 import org.apache.commons.lang.StringUtils;
 import org.slf4j.Logger;
@@ -82,11 +83,37 @@ public class I0016UpdateParser {
 	}
 
 	private List<I0016Message.Season> createSeasons(final I0016Message.Article article) {
-		return article.getSeasonList().stream().map(articleSeason -> (new I0016Message.Season(getSeasonFromEnum(articleSeason), articleSeason.getSeasonYear()))).collect(Collectors.toList());
+		// first remove any seasona that have null values
+		List<I0016Message.Season> newSeasonList = article.getSeasonList().stream().filter(s -> s.getSeason() != null).collect(Collectors.toList());
+		//return article.getSeasonList().stream()
+		return newSeasonList.stream()
+				.map(articleSeason -> (new I0016Message.Season(getSeasonFromEnum(articleSeason), articleSeason.getSeasonYear())))
+				.collect(Collectors.toList());
 	}
 
+/*	private ProductSeason createSeason(final I0016Message.Article article) {
+		// first remove any seasona that have null values
+		List<I0016Message.Season> newSeasonList = article.getSeasonList().stream().filter(s -> s.getSeason() != null).collect(Collectors.toList());
+		//return article.getSeasonList().stream()
+		return newSeasonList.stream()
+				.map(articleSeason -> (new I0016Message.Season(getSeasonFromEnum(articleSeason), articleSeason.getSeasonYear())))
+				.collect(Collectors.toList());
+	}*/
+
+	/*private I0016Message.Season createSeason(final I0016Message.Article article) {
+		List<I0016Message.Season> seasons = article.getSeasonList().stream()
+				.map(articleSeason -> (new I0016Message.Season(getSeasonFromEnum(articleSeason), articleSeason.getSeasonYear())))
+				.collect(Collectors.toList());
+		I0016Message.Season seaon = seasons.stream()
+		// TODO add logic to now filter based on the latest season date
+		return seasons.get(0);
+	}*/
+
 	private String getSeasonFromEnum(I0016Message.Season articleSeason) {
-		return Product.SeasonCode.valueOf(articleSeason.getSeason()).toString();
+		//get first 2 characters of season
+		String seasonCode =  articleSeason.getSeason().substring(0, 2);
+
+		return Product.SeasonCode.valueOf(articleSeason.getSeason().substring(0, 2)).toString();
 	}
 
 	private Product createProduct(final I0016Message i0016Message, final I0016Message.Article article) {
