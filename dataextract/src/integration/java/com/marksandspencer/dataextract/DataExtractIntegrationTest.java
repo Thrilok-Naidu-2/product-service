@@ -89,13 +89,13 @@ public class DataExtractIntegrationTest {
     @Autowired
     private ProductRepository productRepository;
 
-    @Value("${blob.extractInterval}")
+    @Value("${storage.blob.resourceContext.fullExtract.extractInterval}")
     private int extractInterval;
 
-    @Value("${blob.containerName}")
+    @Value("${storage.blob.resourceContext.fullExtract.containerName}")
     private String containerName;
 
-    @Value("${blob.blobName}")
+    @Value("${storage.blob.resourceContext.fullExtract.blobName}")
     private String blobName;
 
     private Product testProduct;

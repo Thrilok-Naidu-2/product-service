@@ -37,14 +37,19 @@ mocked:
 logging:
   level: debug
 logging.level.org.springframework: INFO
-blob:
-  defaultEndPointProtocol: https
-  accountName: devdataextractblob
-  endPointSuffix: core.windows.net
-  storageAccessPolicyName: productExtractSasPolicy
-  containerName:  productextracts
-  blobName: product.json
-  extractInterval:  16
+
+storage:
+  blob:
+    account:
+      defaultEndPointProtocol: https
+      accountName: devdataextractblob
+      endPointSuffix: core.windows.net
+    resourceContext:
+      fullExtract:
+        storageAccessPolicyName: productExtractSasPolicy
+        containerName:  productextracts
+        blobName: product.json
+        extractInterval:  16
 
 ---
 spring:
@@ -55,8 +60,11 @@ spring:
       port: 10255
       username: staging-account-01
 
-blob:
-  containerName:  stage-productextracts
+storage:
+  blob:
+    resourceContext:
+      fullExtract:
+        containerName: stage-productextracts
 
 product:
   estimatedTimeToCreateInSec: 3600
@@ -89,8 +97,11 @@ spring:
       port: 10250
       username: registry-account-01
 
-blob:
-  containerName:  dev-productextracts
+storage:
+  blob:
+    resourceContext:
+      fullExtract:
+        containerName: dev-productextracts
 
 product:
   estimatedTimeToCreateInSec: 10
@@ -111,8 +122,11 @@ spring:
       database: prodDB
       collectionName: Product_Run4
 
-blob:
-  containerName:  prod-productextracts
+storage:
+  blob:
+    resourceContext:
+      fullExtract:
+        containerName: prod-productextracts
 
 product:
   estimatedTimeToCreateInSec: 21600

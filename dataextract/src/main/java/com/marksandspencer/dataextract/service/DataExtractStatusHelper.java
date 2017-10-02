@@ -18,7 +18,7 @@ import static com.marksandspencer.dataextract.domain.status.ExtractStatus.STARTE
 @Component
 public class DataExtractStatusHelper {
 
-    @Value("${blob.extractInterval}")
+    @Value("${storage.blob.resourceContext.fullExtract.extractInterval}")
     private int extractInterval;
 
     private final DataExtractStatusRepository dataExtractStatusRepository;
