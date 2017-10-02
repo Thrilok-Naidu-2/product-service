@@ -169,6 +169,9 @@ public class I0016Message {
         @XStreamAlias("SecSizeIndex")
         private String secondarySizeIndex;
 
+        @XStreamAlias("EcomExclDesc")
+        private String ecomExclusiveIndicator;
+
 
 
 //Potentially useful later
@@ -322,6 +325,13 @@ public class I0016Message {
             this.colourDesc = colourDesc;
         }
 
+        public String getEcomExclusiveIndicator() {
+            return ecomExclusiveIndicator;
+        }
+
+        public void setEcomExclusiveIndicator(String ecomExclusiveIndicator) {
+            this.ecomExclusiveIndicator = ecomExclusiveIndicator;
+        }
 
         public String getAssortmentListType() {
             return assortmentListType;
@@ -330,6 +340,7 @@ public class I0016Message {
         public void setAssortmentListType(String assortmentListType) {
             this.assortmentListType = assortmentListType;
         }
+
 
         //        public List<Site> getSite() {
 //            return site;

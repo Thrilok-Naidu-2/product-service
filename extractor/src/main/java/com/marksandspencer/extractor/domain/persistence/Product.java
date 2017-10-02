@@ -23,43 +23,45 @@ import java.util.Map;
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @JsonPropertyOrder(
         {
-        "productId",
-        "productCategory",
-        "parentProductId",
-        "merchandiseCat",
-        "barcodes",
-        "status",
-        "assortmentListType",
-        "productType",
-        "createdTimestamp",
-        "strokeNumber",
-        "hierarchyLevel8",
-        "colourCode",
-        "colourDesc",
-        "outletProduct",
-        "productCustomTax",
-        "productDescriptions",
-        "size"
+                "productId",
+                "productCategory",
+                "parentProductId",
+                "merchandiseCat",
+                "barcodes",
+                "status",
+                "assortmentListType",
+                "productType",
+                "createdTimestamp",
+                "strokeNumber",
+                "hierarchyLevel8",
+                "colourCode",
+                "colourDesc",
+                "outletProduct",
+                "productCustomTax",
+                "productDescriptions",
+                "size",
+                "isEcomExclusive"
         })
 @XmlType(propOrder =
         {
-        "productId",
-        "productCategory",
-        "parentProductId",
-        "merchandiseCat",
-        "barcodes",
-        "status",
-        "assortmentListType",
-        "productType",
-        "createdTimestamp",
-        "strokeNumber",
-        "hierarchyLevel8",
-        "colourCode",
-        "colourDesc",
-        "outletProduct",
-        "productCustomTax",
-        "productDescriptions",
-        "size"
+                "productId",
+                "productCategory",
+                "parentProductId",
+                "merchandiseCat",
+                "barcodes",
+                "status",
+                "assortmentListType",
+                "productType",
+                "createdTimestamp",
+                "strokeNumber",
+                "hierarchyLevel8",
+                "colourCode",
+                "colourDesc",
+                "outletProduct",
+                "productCustomTax",
+                "productDescriptions",
+                "size",
+                "isEcomExclusive"
         })
 @XmlRootElement(name = "Article")
 // This is the annotation for MongoDB
@@ -92,10 +94,10 @@ public class Product {
     @XStreamAlias("ArticleCategory")
     private String productCategory;
 
-	@JsonProperty
-	@XStreamAlias("CreatedTimestamp")
-	@DiffIgnore
-	private Instant createdTimestamp;
+    @JsonProperty
+    @XStreamAlias("CreatedTimestamp")
+    @DiffIgnore
+    private Instant createdTimestamp;
 
     @JsonProperty
     @XStreamAlias("Barcode")
@@ -146,6 +148,10 @@ public class Product {
 
     @XStreamAlias("Size")
     private Size size;
+
+    @JsonProperty
+    @XStreamAlias("EcomExclusive")
+    private boolean isEcomExclusive;
 
     public String getProductId() {
         return productId;
@@ -291,13 +297,20 @@ public class Product {
         this.colourDesc = colourDesc;
     }
 
-
     public AssortmentListType getAssortmentListType() {
         return assortmentListType;
     }
 
     public void setAssortmentListType(AssortmentListType assortmentListType) {
         this.assortmentListType = assortmentListType;
+    }
+
+    public boolean isEcomExclusive() {
+        return isEcomExclusive;
+    }
+
+    public void setEcomExclusive(boolean isEcomExclusive) {
+        this.isEcomExclusive = isEcomExclusive;
     }
 
     @Override
@@ -332,6 +345,7 @@ public class Product {
                 .append(productRestrictions, product.productRestrictions)
                 .append(size, product.size)
                 .append(colourDesc, product.colourDesc)
+                .append(isEcomExclusive, product.isEcomExclusive)
                 .isEquals();
     }
 
@@ -357,6 +371,7 @@ public class Product {
                 .append(productRestrictions)
                 .append(size)
                 .append(colourDesc)
+                .append(isEcomExclusive)
                 .toHashCode();
     }
 
@@ -382,6 +397,7 @@ public class Product {
                 + ", alcoholPercentage='" + alcoholPercentage + '\''
                 + ", productRestrictions='" + productRestrictions + '\''
                 + ", size='" + size + '\''
+                + ", ecomExclusive='" + isEcomExclusive + '\''
                 + '}';
     }
 
