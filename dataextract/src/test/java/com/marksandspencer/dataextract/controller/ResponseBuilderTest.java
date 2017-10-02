@@ -1,12 +1,12 @@
 package com.marksandspencer.dataextract.controller;
 
 import com.marksandspencer.blob.service.BlobManager;
-import com.marksandspencer.dataextract.domain.status.DataExtractStatus;
-import com.marksandspencer.dataextract.domain.status.ExtractStatus;
 import com.marksandspencer.dataextract.domain.response.CompletedResponse;
 import com.marksandspencer.dataextract.domain.response.DataExtractResponse;
 import com.marksandspencer.dataextract.domain.response.ErrorResponse;
 import com.marksandspencer.dataextract.domain.response.OngoingResponse;
+import com.marksandspencer.dataextract.domain.status.DataExtractStatus;
+import com.marksandspencer.dataextract.domain.status.ExtractStatus;
 import com.marksandspencer.dataextract.helper.ExtractTimeUtils;
 import org.apache.commons.lang3.NotImplementedException;
 import org.junit.Test;
@@ -18,7 +18,6 @@ import org.springframework.http.HttpStatus;
 
 import java.time.Instant;
 
-import static com.marksandspencer.dataextract.configuration.Constant.EXTRACT_NAME;
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.COMPLETED;
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.FAILED;
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.IN_PROGRESS;
@@ -28,6 +27,8 @@ import static org.mockito.Mockito.when;
 
 @RunWith(MockitoJUnitRunner.class)
 public class ResponseBuilderTest {
+
+    private static final String EXTRACT_NAME = "anyExtractName";
 
     private static final Instant CURRENT_TIME = Instant.parse("2017-06-19T10:20:30.456Z");
 
@@ -45,8 +46,10 @@ public class ResponseBuilderTest {
 
     private static final int HTTP_CODE_ACCEPTED = 202;
 
+    private static final String ERROR_MESSAGE = "error message";
+
     @Mock
-	DataExtractStatus dataExtractStatus;
+    DataExtractStatus dataExtractStatus;
 
     @Mock
     private ExtractTimeUtils extractTimeUtils;
@@ -67,45 +70,53 @@ public class ResponseBuilderTest {
         testOngoingResponseCreation(IN_PROGRESS);
     }
 
-    private void testOngoingResponseCreation(final ExtractStatus extractStatus) {
-        final DataExtractStatus dataExtractStatus = new DataExtractStatus(EXTRACT_NAME, CURRENT_TIME, extractStatus);
+    private void testOngoingResponseCreation(ExtractStatus extractStatus) {
+        DataExtractStatus dataExtractStatus = new DataExtractStatus(EXTRACT_NAME, CURRENT_TIME, extractStatus);
 
         when(extractTimeUtils.getExpectedTime(CURRENT_TIME)).thenReturn(EXPECTED_AT);
         when(blobManager.getSharedAccessSignatureUriWithPolicy()).thenReturn(SAS_TEST_URL);
 
-        final DataExtractResponse result = responseBuilder.createResponse(dataExtractStatus);
+        DataExtractResponse result = responseBuilder.createResponse(dataExtractStatus);
 
-        final OngoingResponse expectedResponse = new OngoingResponse(extractStatus, SAS_TEST_URL, CURRENT_TIME, EXPECTED_AT);
+        OngoingResponse expectedResponse = new OngoingResponse(extractStatus, SAS_TEST_URL, CURRENT_TIME, EXPECTED_AT);
         assertEquals(expectedResponse, result);
     }
 
     @Test
     public void createCompletedReponse() {
-        final DataExtractStatus dataExtractStatus = new DataExtractStatus(EXTRACT_NAME, CREATED_AT, COMPLETED);
+        DataExtractStatus dataExtractStatus = new DataExtractStatus(EXTRACT_NAME, CREATED_AT, COMPLETED);
 
         when(extractTimeUtils.getExpiryTime(CREATED_AT)).thenReturn(EXPIRES_AT);
         when(blobManager.getSharedAccessSignatureUriWithPolicy()).thenReturn(SAS_TEST_URL);
 
-        final DataExtractResponse result = responseBuilder.createResponse(dataExtractStatus);
+        DataExtractResponse result = responseBuilder.createResponse(dataExtractStatus);
 
-        final CompletedResponse expectedResponse = new CompletedResponse(COMPLETED, SAS_TEST_URL, CREATED_AT, EXPIRES_AT);
+        CompletedResponse expectedResponse = new CompletedResponse(COMPLETED, SAS_TEST_URL, CREATED_AT, EXPIRES_AT);
         assertEquals(expectedResponse, result);
     }
 
     @Test(expected = NotImplementedException.class)
     public void createReponseNotImplementedForFailedStatus() {
-        final DataExtractStatus dataExtractStatus = new DataExtractStatus(EXTRACT_NAME, CURRENT_TIME, FAILED);
+        DataExtractStatus dataExtractStatus = new DataExtractStatus(EXTRACT_NAME, CURRENT_TIME, FAILED);
 
-        responseBuilder.createResponse(dataExtractStatus);
+        DataExtractResponse result = responseBuilder.createResponse(dataExtractStatus);
     }
 
     @Test
-    public void createErrorReponse() {
-        final Throwable throwable = new IllegalArgumentException(TEST_EXCEPTION_MESSAGE);
+    public void createErrorReponseWithMessage() {
+        ErrorResponse completedReponse = responseBuilder.createErrorReponse(ERROR_MESSAGE);
 
-        final ErrorResponse completedReponse = responseBuilder.createErrorReponse(throwable);
+        ErrorResponse expectedResponse = new ErrorResponse(ERROR_MESSAGE);
+        assertEquals(expectedResponse, completedReponse);
+    }
 
-        final ErrorResponse expectedResponse = new ErrorResponse(TEST_EXCEPTION_MESSAGE);
+    @Test
+    public void createErrorReponseFromException() {
+        Throwable throwable = new IllegalArgumentException(TEST_EXCEPTION_MESSAGE);
+
+        ErrorResponse completedReponse = responseBuilder.createErrorReponse(throwable);
+
+        ErrorResponse expectedResponse = new ErrorResponse(TEST_EXCEPTION_MESSAGE);
         assertEquals(expectedResponse, completedReponse);
     }
 
@@ -113,7 +124,7 @@ public class ResponseBuilderTest {
     public void selectStatusCodeForStarted() {
         when(dataExtractStatus.getExtractStatus()).thenReturn(STARTED);
 
-        final HttpStatus statusCode = responseBuilder.selectStatusCode(dataExtractStatus);
+        HttpStatus statusCode = responseBuilder.selectStatusCode(dataExtractStatus);
 
         assertEquals(HTTP_CODE_ACCEPTED, statusCode.value());
     }
@@ -122,7 +133,7 @@ public class ResponseBuilderTest {
     public void selectStatusCodeForInProgress() {
         when(dataExtractStatus.getExtractStatus()).thenReturn(IN_PROGRESS);
 
-        final HttpStatus statusCode = responseBuilder.selectStatusCode(dataExtractStatus);
+        HttpStatus statusCode = responseBuilder.selectStatusCode(dataExtractStatus);
 
         assertEquals(HTTP_CODE_ACCEPTED, statusCode.value());
     }
@@ -131,7 +142,7 @@ public class ResponseBuilderTest {
     public void selectStatusCodeForCompleted() {
         when(dataExtractStatus.getExtractStatus()).thenReturn(COMPLETED);
 
-        final HttpStatus statusCode = responseBuilder.selectStatusCode(dataExtractStatus);
+        HttpStatus statusCode = responseBuilder.selectStatusCode(dataExtractStatus);
 
         assertEquals(HTTP_CODE_CREATED, statusCode.value());
     }

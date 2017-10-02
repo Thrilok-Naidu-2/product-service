@@ -1,0 +1,24 @@
+package com.marksandspencer.dataextract.controller;
+
+import org.junit.runner.RunWith;
+import org.mockito.InjectMocks;
+import org.mockito.runners.MockitoJUnitRunner;
+
+@RunWith(MockitoJUnitRunner.class)
+public class FullExtractControllerTest extends AbstractExtractControllerTest {
+
+    private static final String PRODUCTS_DATAEXTRACT_PATH = "/api/products/v1/dataextract";
+
+    @InjectMocks
+    private FullExtractController fullExtractController;
+
+    @Override
+    protected AbstractExtractController getController() {
+        return fullExtractController;
+    }
+
+    @Override
+    protected String getPath() {
+        return PRODUCTS_DATAEXTRACT_PATH;
+    }
+}

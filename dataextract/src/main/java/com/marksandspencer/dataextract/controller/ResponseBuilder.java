@@ -1,28 +1,24 @@
 package com.marksandspencer.dataextract.controller;
 
 import com.marksandspencer.blob.service.BlobManager;
-import com.marksandspencer.dataextract.domain.status.DataExtractStatus;
-import com.marksandspencer.dataextract.domain.status.ExtractStatus;
 import com.marksandspencer.dataextract.domain.response.CompletedResponse;
 import com.marksandspencer.dataextract.domain.response.DataExtractResponse;
 import com.marksandspencer.dataextract.domain.response.ErrorResponse;
 import com.marksandspencer.dataextract.domain.response.OngoingResponse;
+import com.marksandspencer.dataextract.domain.status.DataExtractStatus;
+import com.marksandspencer.dataextract.domain.status.ExtractStatus;
 import com.marksandspencer.dataextract.helper.ExtractTimeUtils;
 import org.apache.commons.lang3.NotImplementedException;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
-import org.springframework.stereotype.Component;
 
 import java.time.Instant;
 
-@Component
 public class ResponseBuilder {
 
     private final ExtractTimeUtils extractTimeUtils;
 
     private final BlobManager blobManager;
 
-    @Autowired
     public ResponseBuilder(final ExtractTimeUtils extractTimeUtils, final BlobManager blobManager) {
         this.extractTimeUtils = extractTimeUtils;
         this.blobManager = blobManager;
@@ -36,7 +32,6 @@ public class ResponseBuilder {
             case STARTED: {
                 return createStartedReponse(dataExtractStatus);
             }
-
             case IN_PROGRESS: {
                 return createInProgressReponse(dataExtractStatus);
             }
@@ -64,7 +59,6 @@ public class ResponseBuilder {
             case STARTED: {
                 return HttpStatus.ACCEPTED;
             }
-
             case IN_PROGRESS: {
                 return HttpStatus.ACCEPTED;
             }
@@ -116,11 +110,14 @@ public class ResponseBuilder {
     }
 
     public ErrorResponse createErrorReponse(final Throwable throwable) {
-        return new ErrorResponse(throwable.getMessage());
+        return createErrorReponse(throwable.getMessage());
+    }
+
+    public ErrorResponse createErrorReponse(String message) {
+        return new ErrorResponse(message);
     }
 
     private String getSasUrl() {
         return blobManager.getSharedAccessSignatureUriWithPolicy();
     }
-
 }
