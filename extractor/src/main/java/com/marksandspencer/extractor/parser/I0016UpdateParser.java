@@ -103,6 +103,7 @@ public class I0016UpdateParser {
 		product.setAlcoholPercentage(convertToDouble(trimField(article.getAlcoholPercentage())));
 		product.setBarcodes(findBarcodes(article));
 		product.setSize(findSize(article));
+		product.setEcomExclusive(findIfEcomExclusive(article.getEcomExclusiveIndicator()));
 
 		if (notEmptyCollection(article.getHierarchyLevel())) {
 			for (I0016Message.HierarchyLevel hierarchyLevel : article.getHierarchyLevel()) {
@@ -118,6 +119,10 @@ public class I0016UpdateParser {
 
 	private String findIfOutlet(final String aRMethodOutlets) {
 		return aRMethodOutlets != null && trimField(aRMethodOutlets).matches("0*[123]0*") ? "Y" : "N";
+	}
+
+	private boolean findIfEcomExclusive(final String ecomExclusiveIndicator) {
+		return ecomExclusiveIndicator != null && ecomExclusiveIndicator.equalsIgnoreCase("YES");
 	}
 
 	private List<Product.Description> createProductDescriptions(final I0016Message.Article article) {
