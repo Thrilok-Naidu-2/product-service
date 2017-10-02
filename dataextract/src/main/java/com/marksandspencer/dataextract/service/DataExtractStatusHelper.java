@@ -1,8 +1,8 @@
 package com.marksandspencer.dataextract.service;
 
 import com.marksandspencer.dataextract.configuration.Constant;
-import com.marksandspencer.dataextract.domain.DataExtractStatus;
-import com.marksandspencer.dataextract.domain.ExtractStatus;
+import com.marksandspencer.dataextract.domain.status.DataExtractStatus;
+import com.marksandspencer.dataextract.domain.status.ExtractStatus;
 import com.marksandspencer.dataextract.helper.ExtractTimeUtils;
 import com.marksandspencer.dataextract.repository.DataExtractStatusRepository;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -12,8 +12,8 @@ import org.springframework.stereotype.Component;
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
 
-import static com.marksandspencer.dataextract.domain.ExtractStatus.IN_PROGRESS;
-import static com.marksandspencer.dataextract.domain.ExtractStatus.STARTED;
+import static com.marksandspencer.dataextract.domain.status.ExtractStatus.IN_PROGRESS;
+import static com.marksandspencer.dataextract.domain.status.ExtractStatus.STARTED;
 
 @Component
 public class DataExtractStatusHelper {

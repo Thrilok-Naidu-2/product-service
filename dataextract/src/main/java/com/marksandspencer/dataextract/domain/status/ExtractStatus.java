@@ -1,4 +1,4 @@
-package com.marksandspencer.dataextract.domain;
+package com.marksandspencer.dataextract.domain.status;
 
 public enum ExtractStatus {
     STARTED,

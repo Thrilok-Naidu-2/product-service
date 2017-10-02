@@ -1,6 +1,6 @@
 package com.marksandspencer.dataextract.service;
 
-import com.marksandspencer.dataextract.domain.ExtractStatus;
+import com.marksandspencer.dataextract.domain.status.ExtractStatus;
 import com.marksandspencer.dataextract.helper.FailSafeProcessor;
 import com.marksandspencer.dataextract.helper.FailSafeTask;
 import org.junit.Test;

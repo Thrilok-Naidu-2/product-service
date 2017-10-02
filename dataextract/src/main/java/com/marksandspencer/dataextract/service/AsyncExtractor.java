@@ -20,8 +20,8 @@ import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Future;
 
-import static com.marksandspencer.dataextract.domain.ExtractStatus.COMPLETED;
-import static com.marksandspencer.dataextract.domain.ExtractStatus.FAILED;
+import static com.marksandspencer.dataextract.domain.status.ExtractStatus.COMPLETED;
+import static com.marksandspencer.dataextract.domain.status.ExtractStatus.FAILED;
 import static java.util.concurrent.Executors.newFixedThreadPool;
 import static java.util.concurrent.TimeUnit.SECONDS;
 

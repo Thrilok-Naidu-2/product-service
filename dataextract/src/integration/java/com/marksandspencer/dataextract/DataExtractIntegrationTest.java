@@ -1,8 +1,8 @@
 package com.marksandspencer.dataextract;
 
 import com.marksandspencer.dataextract.configuration.ProductConfig;
-import com.marksandspencer.dataextract.domain.DataExtractStatus;
-import com.marksandspencer.dataextract.domain.ExtractStatus;
+import com.marksandspencer.dataextract.domain.status.DataExtractStatus;
+import com.marksandspencer.dataextract.domain.status.ExtractStatus;
 import com.marksandspencer.dataextract.domain.Product;
 import com.marksandspencer.dataextract.repository.DataExtractStatusRepository;
 import com.marksandspencer.dataextract.repository.ProductRepository;
@@ -28,9 +28,9 @@ import java.time.Instant;
 import java.time.temporal.ChronoUnit;
 
 import static com.marksandspencer.dataextract.configuration.Constant.EXTRACT_NAME;
-import static com.marksandspencer.dataextract.domain.ExtractStatus.COMPLETED;
-import static com.marksandspencer.dataextract.domain.ExtractStatus.FAILED;
-import static com.marksandspencer.dataextract.domain.ExtractStatus.STARTED;
+import static com.marksandspencer.dataextract.domain.status.ExtractStatus.COMPLETED;
+import static com.marksandspencer.dataextract.domain.status.ExtractStatus.FAILED;
+import static com.marksandspencer.dataextract.domain.status.ExtractStatus.STARTED;
 import static io.restassured.RestAssured.when;
 import static java.time.temporal.ChronoUnit.HOURS;
 import static java.util.Arrays.asList;

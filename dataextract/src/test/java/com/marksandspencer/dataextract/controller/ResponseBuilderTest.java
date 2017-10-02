@@ -1,8 +1,8 @@
 package com.marksandspencer.dataextract.controller;
 
 import com.marksandspencer.blob.service.BlobManager;
-import com.marksandspencer.dataextract.domain.DataExtractStatus;
-import com.marksandspencer.dataextract.domain.ExtractStatus;
+import com.marksandspencer.dataextract.domain.status.DataExtractStatus;
+import com.marksandspencer.dataextract.domain.status.ExtractStatus;
 import com.marksandspencer.dataextract.domain.response.CompletedResponse;
 import com.marksandspencer.dataextract.domain.response.DataExtractResponse;
 import com.marksandspencer.dataextract.domain.response.ErrorResponse;
@@ -19,10 +19,10 @@ import org.springframework.http.HttpStatus;
 import java.time.Instant;
 
 import static com.marksandspencer.dataextract.configuration.Constant.EXTRACT_NAME;
-import static com.marksandspencer.dataextract.domain.ExtractStatus.COMPLETED;
-import static com.marksandspencer.dataextract.domain.ExtractStatus.FAILED;
-import static com.marksandspencer.dataextract.domain.ExtractStatus.IN_PROGRESS;
-import static com.marksandspencer.dataextract.domain.ExtractStatus.STARTED;
+import static com.marksandspencer.dataextract.domain.status.ExtractStatus.COMPLETED;
+import static com.marksandspencer.dataextract.domain.status.ExtractStatus.FAILED;
+import static com.marksandspencer.dataextract.domain.status.ExtractStatus.IN_PROGRESS;
+import static com.marksandspencer.dataextract.domain.status.ExtractStatus.STARTED;
 import static org.junit.Assert.assertEquals;
 import static org.mockito.Mockito.when;
 
