@@ -7,7 +7,7 @@ import com.marksandspencer.extractor.domain.persistence.ProductCustomTax;
 import com.marksandspencer.extractor.domain.persistence.ProductRestrictions;
 
 
-//import com.marksandspencer.extractor.domain.persistence.ProductSeason;
+import com.marksandspencer.extractor.domain.persistence.ProductSeason;
 import com.marksandspencer.helper.product.ParserUtils;
 import org.apache.commons.lang.StringUtils;
 import org.slf4j.Logger;
@@ -49,9 +49,11 @@ public class I0016UpdateParser {
 			final Product product = createProduct(message, article);
 			final ProductCustomTax productCustomTax = createProductCustomTax(article);
 			final ProductRestrictions productRestrictions = createProductRestrictions(article);
+			final List<ProductSeason> productSeasons = createSeasons(article);
 
 			product.setProductCustomTax(productCustomTax);
 			product.setProductRestrictions(productRestrictions);
+			product.setSeasons(productSeasons);
 			return product;
 		} catch (Exception e) {
 			logger.error("Article could not be parsed", e);
@@ -82,16 +84,7 @@ public class I0016UpdateParser {
 		return productRestrictions;
 	}
 
-	private List<I0016Message.Season> createSeasons(final I0016Message.Article article) {
-		// first remove any seasona that have null values
-		List<I0016Message.Season> newSeasonList = article.getSeasonList().stream().filter(s -> s.getSeason() != null).collect(Collectors.toList());
-		//return article.getSeasonList().stream()
-		return newSeasonList.stream()
-				.map(articleSeason -> (new I0016Message.Season(getSeasonFromEnum(articleSeason), articleSeason.getSeasonYear())))
-				.collect(Collectors.toList());
-	}
-
-/*	private ProductSeason createSeason(final I0016Message.Article article) {
+	/*private List<I0016Message.Season> createSeasons(final I0016Message.Article article) {
 		// first remove any seasona that have null values
 		List<I0016Message.Season> newSeasonList = article.getSeasonList().stream().filter(s -> s.getSeason() != null).collect(Collectors.toList());
 		//return article.getSeasonList().stream()
@@ -99,6 +92,25 @@ public class I0016UpdateParser {
 				.map(articleSeason -> (new I0016Message.Season(getSeasonFromEnum(articleSeason), articleSeason.getSeasonYear())))
 				.collect(Collectors.toList());
 	}*/
+
+	private List<ProductSeason> createSeasons(final I0016Message.Article article) {
+		// first remove any seasons that have null values
+		List<I0016Message.Season> newSeasonList = article.getSeasonList().stream().filter(s -> s.getSeason() != null).collect(Collectors.toList());
+		// now convert to a list of Product.Season
+		List<ProductSeason> productSeasonList = newSeasonList
+												.stream()
+												.map(i0016Season -> new ProductSeason(getSeasonCodeFromEnum(i0016Season), i0016Season.getSeasonYear()))
+												.collect(Collectors.toList());
+
+		// next select the latest season -- implement
+		//TODO - implement comparable on the Product.Season domain object
+
+		//return article.getSeasonList().stream()
+		/*return newSeasonList.stream()
+				.map(articleSeason -> (new I0016Message.Season(getSeasonFromEnum(articleSeason), articleSeason.getSeasonYear())))
+				.collect(Collectors.toList());*/
+		return productSeasonList;
+	}
 
 	/*private I0016Message.Season createSeason(final I0016Message.Article article) {
 		List<I0016Message.Season> seasons = article.getSeasonList().stream()
@@ -116,6 +128,12 @@ public class I0016UpdateParser {
 		return Product.SeasonCode.valueOf(articleSeason.getSeason().substring(0, 2)).toString();
 	}
 
+	private Product.SeasonCode getSeasonCodeFromEnum(I0016Message.Season articleSeason) {
+		//get first 2 characters of season
+
+		return Product.SeasonCode.valueOf(articleSeason.getSeason().substring(0, 2));
+	}
+
 	private Product createProduct(final I0016Message i0016Message, final I0016Message.Article article) {
 		final I0016Message.ArticleHeader articleHeader = i0016Message.getPayload().getArticleHeader();
 		final Product product = new Product();
@@ -126,7 +144,7 @@ public class I0016UpdateParser {
 		product.setProductCategory(ProductConstants.productCategoryMap.get(article.getArticleCategory()));
 		product.setAssortmentListType(ProductConstants.assortmentListTypeMap.get(article.getAssortmentListType()));
 		product.setProductDescriptions(createProductDescriptions(article));
-		product.setSeasons(createSeasons(article));
+		//product.setSeasons(createSeasons(article));
 		product.setParentProductId(articleHeader.getParentArticleNo());
 		product.setMerchandiseCat(articleHeader.getMerchandiseCat());
 		product.setProductType((ProductConstants.productTypeMap.get(articleHeader.getArticleType()) == null ? Product.ProductType.OTHER : ProductConstants.productTypeMap.get(articleHeader.getArticleType())));

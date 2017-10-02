@@ -2,6 +2,7 @@ package com.marksandspencer.extractor.parser;
 
 import com.marksandspencer.extractor.domain.kafka.I0016Message;
 import com.marksandspencer.extractor.domain.persistence.Product;
+import com.marksandspencer.extractor.domain.persistence.ProductSeason;
 import com.marksandspencer.extractor.util.I0016MessageCreatorHelper;
 import org.junit.Test;
 
@@ -204,10 +205,10 @@ public class I0016UpdateParserTest {
 		resultProductList.forEach(p -> checkAllSeasonsCorrect(p.getSeasons()));
 	}
 
-	private void checkAllSeasonsCorrect(List<I0016Message.Season> seasons) {
+	private void checkAllSeasonsCorrect(List<ProductSeason> seasons) {
 		List<String> seasonCodesText = Arrays.asList(Product.SeasonCode.values()).stream().map(sc -> sc.toString()).collect(Collectors.toList());
 		assertTrue(seasons.size() == 4);
-		assertTrue(seasons.stream().allMatch(s -> seasonCodesText.contains(s.getSeason())));
+		assertTrue(seasons.stream().allMatch(s -> seasonCodesText.contains(s.getSeasonCode().toString())));
 
 	}
 

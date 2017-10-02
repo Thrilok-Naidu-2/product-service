@@ -5,7 +5,6 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.fasterxml.jackson.annotation.JsonValue;
-import com.marksandspencer.extractor.domain.kafka.I0016Message;
 import com.thoughtworks.xstream.annotations.XStreamAlias;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
@@ -155,7 +154,7 @@ public class Product {
 
     @JsonProperty
     @XStreamAlias("Season")
-    private List<I0016Message.Season> seasons;
+    private List<ProductSeason> seasons;
 
 
     public String getProductId() {
@@ -368,6 +367,7 @@ public class Product {
                 .append(productRestrictions)
                 .append(size)
                 .append(colourDesc)
+                .append(seasons)
                 .toHashCode();
     }
 
@@ -397,11 +397,11 @@ public class Product {
                 + '}';
     }
 
-    public List<I0016Message.Season> getSeasons() {
+    public List<ProductSeason> getSeasons() {
         return seasons;
     }
 
-    public void setSeasons(List<I0016Message.Season> seasons) {
+    public void setSeasons(List<ProductSeason> seasons) {
         this.seasons = seasons;
     }
 

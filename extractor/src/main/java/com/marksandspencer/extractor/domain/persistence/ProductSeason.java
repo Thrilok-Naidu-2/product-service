@@ -17,8 +17,8 @@ public class ProductSeason {
 		return  getSeasonCode() + getSeasonYear();
 	}
 
-	public String getSeasonCode() {
-		return seasonCode.name();
+	public Product.SeasonCode getSeasonCode() {
+		return seasonCode;
 	}
 
 	public void setSeason(Product.SeasonCode season) {
