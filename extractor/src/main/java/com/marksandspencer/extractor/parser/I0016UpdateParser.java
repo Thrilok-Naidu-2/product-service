@@ -122,7 +122,7 @@ public class I0016UpdateParser {
 	}
 
 	private boolean findIfEcomExclusive(final String ecomExclusiveIndicator) {
-		return ecomExclusiveIndicator != null && ecomExclusiveIndicator.toUpperCase().equals("YES");
+		return ecomExclusiveIndicator != null && ecomExclusiveIndicator.equalsIgnoreCase("YES");
 	}
 
 	private List<Product.Description> createProductDescriptions(final I0016Message.Article article) {

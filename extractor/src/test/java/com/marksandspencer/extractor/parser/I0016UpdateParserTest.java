@@ -482,13 +482,21 @@ public class I0016UpdateParserTest {
 
 	@Test
 	public void shouldHaveFalseEcomExclusiveIndicator() {
-		final I0016Message sapMessage = I0016MessageCreatorHelper.createBareMinimumI0016Message();
+		// Tests against a present indicator.
+		final I0016Message sapMessageWithIndicator = I0016MessageCreatorHelper.createBareMinimumI0016Message();
 
-		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setEcomExclusiveIndicator("no");
+		sapMessageWithIndicator.getPayload().getArticleHeader().getArticle().get(0).setEcomExclusiveIndicator("no");
 
-		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
+		final List<Product> resultProductListWithIndicator = i0016UpdateParser.parseMessage(sapMessageWithIndicator);
 
-		assertFalse(resultProductList.get(0).isEcomExclusive());
+		assertFalse("Present indicator should be interpreted as false.", resultProductListWithIndicator.get(0).isEcomExclusive());
+
+		// Tests against an absent indicator.
+		final I0016Message sapMessageWithoutIndicator = I0016MessageCreatorHelper.createBareMinimumI0016Message();
+
+		final List<Product> resultProductListWithoutIdicator = i0016UpdateParser.parseMessage(sapMessageWithoutIndicator);
+
+		assertFalse("Absent indicator should be interpreted as false.", resultProductListWithoutIdicator.get(0).isEcomExclusive());
 	}
 
 	private void addSizeParameters(I0016Message sapMessage) {
