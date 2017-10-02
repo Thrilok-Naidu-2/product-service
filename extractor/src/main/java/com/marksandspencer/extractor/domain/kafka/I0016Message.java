@@ -173,6 +173,8 @@ public class I0016Message {
         @XStreamImplicit(itemFieldName = "Season")
         private List<Season> season;
 
+        @XStreamAlias("EcomExclDesc")
+        private String ecomExclusiveIndicator;
 
         public String getArticleNo() {
             return articleNo;
@@ -318,6 +320,13 @@ public class I0016Message {
             this.colourDesc = colourDesc;
         }
 
+        public String getEcomExclusiveIndicator() {
+            return ecomExclusiveIndicator;
+        }
+
+        public void setEcomExclusiveIndicator(String ecomExclusiveIndicator) {
+            this.ecomExclusiveIndicator = ecomExclusiveIndicator;
+        }
 
         public String getAssortmentListType() {
             return assortmentListType;

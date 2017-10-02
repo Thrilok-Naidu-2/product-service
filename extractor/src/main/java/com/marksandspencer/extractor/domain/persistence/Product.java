@@ -40,6 +40,7 @@ import java.util.Map;
         "productCustomTax",
         "productDescriptions",
         "size",
+        "isEcomExclusive",
         "seasons"
 
         })
@@ -62,6 +63,7 @@ import java.util.Map;
         "productCustomTax",
         "productDescriptions",
         "size",
+        "isEcomExclusive",
         "seasons"
         })
 @XmlRootElement(name = "Article")
@@ -95,10 +97,10 @@ public class Product {
     @XStreamAlias("ArticleCategory")
     private String productCategory;
 
-	@JsonProperty
-	@XStreamAlias("CreatedTimestamp")
-	@DiffIgnore
-	private Instant createdTimestamp;
+    @JsonProperty
+    @XStreamAlias("CreatedTimestamp")
+    @DiffIgnore
+    private Instant createdTimestamp;
 
     @JsonProperty
     @XStreamAlias("Barcode")
@@ -150,7 +152,9 @@ public class Product {
     @XStreamAlias("Size")
     private Size size;
 
-
+    @JsonProperty
+    @XStreamAlias("EcomExclusive")
+    private boolean isEcomExclusive;
 
     @JsonProperty
     @XStreamAlias("Season")
@@ -301,13 +305,20 @@ public class Product {
         this.colourDesc = colourDesc;
     }
 
-
     public AssortmentListType getAssortmentListType() {
         return assortmentListType;
     }
 
     public void setAssortmentListType(AssortmentListType assortmentListType) {
         this.assortmentListType = assortmentListType;
+    }
+
+    public boolean isEcomExclusive() {
+        return isEcomExclusive;
+    }
+
+    public void setEcomExclusive(boolean isEcomExclusive) {
+        this.isEcomExclusive = isEcomExclusive;
     }
 
     @Override
@@ -342,6 +353,7 @@ public class Product {
                 .append(productRestrictions, product.productRestrictions)
                 .append(size, product.size)
                 .append(colourDesc, product.colourDesc)
+                .append(isEcomExclusive, product.isEcomExclusive)
                 .isEquals();
     }
 
@@ -367,6 +379,7 @@ public class Product {
                 .append(productRestrictions)
                 .append(size)
                 .append(colourDesc)
+                .append(isEcomExclusive)
                 .append(seasons)
                 .toHashCode();
     }
@@ -393,6 +406,7 @@ public class Product {
                 + ", alcoholPercentage='" + alcoholPercentage + '\''
                 + ", productRestrictions='" + productRestrictions + '\''
                 + ", size='" + size + '\''
+                + ", ecomExclusive='" + isEcomExclusive + '\''
                 + ", seasons='" + seasons + '\''
                 + '}';
     }
