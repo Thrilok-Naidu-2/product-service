@@ -111,7 +111,7 @@ public class ProductControllerTest {
 
 	private static final String BARCODE = "999999";
 
-	private static final String STATUS = "Active";
+	private static final String STATUS = "01";
 
 	private static final String STROKE = "1145";
 

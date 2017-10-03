@@ -21,10 +21,9 @@
         <SHORTCODE>98423</SHORTCODE>
     </barcodes>
     <status>Menswear</status>
+    <assortmentListType>Outlet</assortmentListType>
     <productType>large</productType>
     <createdTimestamp>12-12-2017</createdTimestamp>
-    <createdOn>12-12-2017</createdOn>
-    <lastChange>12-12-2017</lastChange>
     <strokeNumber>10330</strokeNumber>
     <hierarchyLevel8>G8-T0114V</hierarchyLevel8>
     <colourCode>Y0</colourCode>
@@ -32,8 +31,8 @@
     <alcoholPercentage>Y0</alcoholPercentage>
     <size>
         <primarySizeDesc>primary</primarySizeDesc>
-        <primarySizeIndex>00</primarySizeIndex>
-        <secondarySizeIndex>01</secondarySizeIndex>
+        <primarySizePosition>00</primarySizePosition>
+        <secondarySizePosition>01</secondarySizePosition>
         <secondarySizeDesc>secondary</secondarySizeDesc>
     </size>
 </product>

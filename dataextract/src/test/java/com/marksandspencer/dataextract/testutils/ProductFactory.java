@@ -5,7 +5,6 @@ import com.marksandspencer.dataextract.domain.ProductCustomTax;
 import com.marksandspencer.dataextract.domain.ProductRestrictions;
 
 import java.time.Instant;
-import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -25,7 +24,7 @@ public class ProductFactory {
 		PRODUCT_DESCRIPTION_LIST.add(decription);
 	}
 
-	private static final String PRODUCT_CATEGORY = "Casual Wear";
+	private static final String PRODUCT_CATEGORY = "Single article";
 
 	private static final String PARENT_PRODUCT_ID = "1-2-1";
 
@@ -35,9 +34,9 @@ public class ProductFactory {
 
 	private static final Product.Size SIZE =  new Product.Size();
 
-	private static final String STATUS = "Active";
+	private static final String STATUS = "01";
 
-	private static final String PRODUCT_TYPE = "General";
+	private static final Product.ProductType PRODUCT_TYPE = Product.ProductType.FASHION;
 
 	private static final String STROKE_NUMBER = "100";
 
@@ -45,7 +44,7 @@ public class ProductFactory {
 
 	private static final String COLOUR_CODE = "Y0";
 
-	private static final String ALCOHOL_PERCENTAGE = "0.0";
+	private static final double ALCOHOL_PERCENTAGE = 0.0;
 
 	private static final String ean13 = "0123456701234";
 
@@ -90,16 +89,16 @@ public class ProductFactory {
 		product.setStrokeNumber(STROKE_NUMBER);
 		product.setHierarchyLevel8(HIERARCHY_LEVEL_8);
 		product.setColourCode(COLOUR_CODE);
-        product.setCreatedOn(LocalDate.now());
-        product.setLastChange(LocalDate.now());
+		product.setAssortmentListType(Product.AssortmentListType.OUTLET);
+		product.setAssortmentListType(Product.AssortmentListType.OUTLET);
         product.setCreatedTimestamp(Instant.now());
         product.setAlcoholPercentage(ALCOHOL_PERCENTAGE);
 		product.setProductCustomTax(PRODUCT_CUSTOM_TAX);
 		product.setProductRestrictions(productRestrictions);
 		SIZE.setPrimarySizeDesc("primary");
-		SIZE.setPrimarySizeIndex("00");
+		SIZE.setPrimarySizePosition(0);
 		SIZE.setSecondarySizeDesc("secondary");
-		SIZE.setSecondarySizeIndex("01");
+		SIZE.setSecondarySizePosition(1);
 		product.setSize(SIZE);
 		product.setColourDesc("RED");
 		return product;

@@ -51,7 +51,7 @@ public class ProductSearchAcceptanceTest {
 
 	private static final String ID_1 = "000000021200085001";
 
-	private static final String TYPE_1 = "Hard Goods 1";
+	private static final Product.ProductType TYPE_1 = Product.ProductType.FASHION;
 
 	private static final String DESCRIPTION_1 = "Description1";
 
@@ -63,7 +63,7 @@ public class ProductSearchAcceptanceTest {
 
 	private static final String ID_2 = "000000021200085002";
 
-	private static final String TYPE_2 = "Hard Goods 2";
+	private static final Product.ProductType TYPE_2 = Product.ProductType.FASHION;
 
 	private static final String DESCRIPTION_2 = "Description2";
 
@@ -75,7 +75,7 @@ public class ProductSearchAcceptanceTest {
 
 	private static final String ID_3 = "000000021200085003";
 
-	private static final String TYPE_3 = "Hard Goods 3";
+	private static final Product.ProductType TYPE_3 = Product.ProductType.FASHION;
 
 	private static final String DESCRIPTION_3 = "Description3";
 
@@ -437,13 +437,13 @@ public class ProductSearchAcceptanceTest {
 		assertThat(newCount, is(initialData + 3));
 	}
 
-	private void createAndAddProduct(final String productId, final String productType, final String productDescription, final String barcode, final String strokeNumber, final String colourCode) {
+	private void createAndAddProduct(final String productId, final Product.ProductType productType, final String productDescription, final String barcode, final String strokeNumber, final String colourCode) {
 		final Product product = createProduct(productId, productType, productDescription, barcode, strokeNumber, colourCode);
 		newlyCreatedProducts.put(productId, product);
 		productRepository.save(product);
 	}
 
-	private Product createProduct(final String productId, final String productType, final String productDescription, final String barcode, final String strokeNumber, final String colourCode) {
+	private Product createProduct(final String productId, final Product.ProductType productType, final String productDescription, final String barcode, final String strokeNumber, final String colourCode) {
 		final Product product = ProductFactory.getProduct();
 
 		product.setProductId(productId);
@@ -521,7 +521,7 @@ public class ProductSearchAcceptanceTest {
 			if (product.getProductDescriptions() != null) {
 				contentRoot.body("[%d].productDescriptions.textDesc", withArgs(i), is(product.getProductDescriptions().stream().map(ProductDescription::getTextDesc).collect(Collectors.toList())));
 			}
-			contentRoot.body("[%d].productType", withArgs(i), is(product.getProductType()));
+			contentRoot.body("[%d].productType", withArgs(i), is(product.getProductType().value()));
 			contentRoot.body("[%d].barcodes.UPC", withArgs(i), is(product.getBarcodes().getUpc()));
 			contentRoot.body("[%d].barcodes.EAN13", withArgs(i), is(product.getBarcodes().getEan13()));
 			contentRoot.body("[%d].barcodes.EAN8", withArgs(i), is(product.getBarcodes().getEan8()));
@@ -555,7 +555,7 @@ public class ProductSearchAcceptanceTest {
 			if (product.getProductDescriptions() != null) {
 				contentRoot.body("productDescriptions.textDesc", hasItem(product.getProductDescriptions().stream().map(ProductDescription::getTextDesc).collect(Collectors.toList())));
 			}
-			contentRoot.body("productType", hasItem(product.getProductType()));
+			contentRoot.body("productType", hasItem(product.getProductType().value()));
 			contentRoot.body("barcodes.UPC", hasItem(product.getBarcodes().getUpc()));
 			contentRoot.body("barcodes.EAN13", hasItem(product.getBarcodes().getEan13()));
 			contentRoot.body("barcodes.EAN8", hasItem(product.getBarcodes().getEan8()));

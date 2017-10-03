@@ -1,8 +1,10 @@
-package com.marksandspencer.stack;
+package com.marksandspencer.stack.configuration;
 
 import com.ibm.mq.jms.MQConnectionFactory;
 import com.ibm.msg.client.wmq.WMQConstants;
+
 import org.hibernate.validator.constraints.NotBlank;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.context.annotation.Bean;
@@ -32,6 +34,18 @@ public class ApplicationConfig {
 
 	@NotBlank
 	private String apiKey;
+
+	@Value("${spring.data.mongodb.collectionName}")
+	private String collectionName;
+
+	public String getCollectionName() {
+		return collectionName;
+	}
+
+	public void setCollectionName(final String collectionName) {
+		this.collectionName = collectionName;
+	}
+
 
 	public void setEndpoint(final String endpoint) {
 		this.endpoint = endpoint;

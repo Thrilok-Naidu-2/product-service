@@ -12,7 +12,7 @@
           "textDesc" : "O/LET FLOCK"
         }
       ],
-      "productCategory": "02",
+      "productCategory": "Single article",
       "parentProductId": "000000000010008563",
       "merchandiseCat": "A11020210",
       "barcodes": {
@@ -21,20 +21,19 @@
         "EAN13" : "1234512345123",
         "SHORTCODE" : "12345"
       },
-      "status": "Production",
-      "productType": "Z004",
+      "assortmentListType" : "Outlet",
+      "status": "05",
+      "productType": "Fashion",
       "createdTimestamp": "2011-02-17T00:00:00.000Z",
-      "createdOn": "2001-05-03",
-      "lastChange": "2017-05-12",
       "strokeNumber": "2104",
       "hierarchyLevel8": "G8-T0114V",
       "colourCode": "Y0",
       "colourDesc": "Red",
-      "alcoholPercentage" : "0.0 ",
+      "alcoholPercentage" : 0.0,
       "size": {
         "primarySizeDesc" : "primary",
-        "primarySizeIndex" : "0",
-        "secondarySizeIndex" : "1",
+        "primarySizePosition" : 0,
+        "secondarySizePosition" : 1,
         "secondarySizeDesc" : "secondary"
       }
     },
@@ -50,26 +49,25 @@
           "textDesc" : "O/LET FLOCK"
         }
       ],
-      "productCategory": "02",
+      "productCategory": "Single article",
       "parentProductId": "000000000010009120",
       "merchandiseCat": "A22020910",
       "barcodes": {
         "UPC" : "12351234",
         "EAN13" : null
       },
-      "status": "Production",
-      "productType": "Z002",
+      "assortmentListType" : "Outlet",
+      "status": "05",
+      "productType": "Fashion",
       "createdTimestamp": "2011-02-17T00:00:00.000Z",
-      "createdOn": "2001-05-03",
-      "lastChange": "2017-05-13",
       "strokeNumber": "10784",
       "hierarchyLevel8": "G8-T0114V",
       "colourCode": "Y0",
-      "alcoholPercentage" : "0.0 ",
+      "alcoholPercentage" : 0.0,
       "size": {
         "primarySizeDesc" : "primary",
-        "primarySizeIndex" : "00",
-        "secondarySizeIndex" : "01",
+        "primarySizePosition" : 0,
+        "secondarySizePosition" : 1,
         "secondarySizeDesc" : "secondary"
       }
     }

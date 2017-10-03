@@ -1,57 +1,67 @@
 {
   "$schema": "http://json-schema.org/draft-06/schema#",
-  "type": "object",
   "definitions": {
     "product": {
+      "type": "object",
       "properties": {
         "productId": {
-          "type": "string"
+          "type": "string",
+          "description": "Unique identifier of the physical product in the units that stock is accounted for and demand calculated. In MnS a product ID can only have have one TradeItemFormat (i.e. EA, KG) Mapping I0016/ArticleHeader/Article/ArticleNo",
+          "maxLength": 18
         },
         "productDescriptions": {
           "type": "array",
-          "properties": {
-            "textDescType": {
-              "type": "string",
-              "enum": [
-                "LONG",
-                "TILL"
-              ]
+          "items": {
+            "type": "object",
+            "description": "defines the description in terms of description types and language. LONG description is from segment I0016/ArticleHeader/Article/ArticleDescription; TILL is from I0016/ArticleHeader/Article/UoM/UoMArtText where UoM is the base UoM and TextT ID = 02",
+            "properties": {
+              "textDescType": {
+                "description": "Description of text type - i.e. package label, till receipt, ecom description. Mapping - based on segment used",
+                "type": "string",
+                "enum": [
+                  "LONG",
+                  "TILL"
+                ]
+              },
+              "textDesc": {
+                "type": "string",
+                "description": "Mapping Desc in appropriate segment",
+                "maxLength": 500
+              }
             },
-            "textDesc": {
-              "type": "string"
-            }
-          },
-          "required": [
-            "textDescType",
-            "textDesc"
-          ]
+            "required": [
+              "textDescType",
+              "textDesc"
+            ]
+          }
         },
         "productCategory": {
-          "type": "string"
+          "type": "string",
+          "description": "This defines whether the Article is a variant, generic, single or BOM. Mapping I0016/ArticleHeader/Article/ArticleCategory and code to desc mapping",
+          "enum": [
+            "Single article",
+            "Sales set",
+            "Variant article"
+          ]
         },
         "parentProductId": {
-          "type": "string"
+          "type": "string",
+          "description": "ProductID of the generic. Expect to be the same as ProductID in the case of single and generic Articles. Mapping I0016/ArticleHeader/ParentArticle",
+          "maxLength": 18
         },
         "merchandiseCat": {
-          "type": "string"
+          "type": "string",
+          "description": "Defines the Merchadise category link. Mapping I0016/ArticleHeader/MerchandiseCat - just ue code for now",
+          "maxLength": 12
         },
         "createdTimestamp": {
           "type": "string",
-          "description": "Date & time in UTC time zone and in ISO 8601 format. Example: 2017-08-31T10:11:12.345Z",
+          "description": "Mapping I0016/Header/CreatedTimestamp. Date & time in UTC time zone and in ISO 8601 format. Example: 2017-08-31T10:11:12.345Z",
           "format": "date-time"
-        },
-        "createdOn": {
-          "type": "string",
-          "description": "Date in ISO 8601 format. Example: 2017-08-31",
-          "pattern": "^\\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])$"
-        },
-        "lastChange": {
-          "type": "string",
-          "description": "Date in ISO 8601 format. Example: 2017-08-31",
-          "pattern": "^\\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])$"
         },
         "barcodes": {
           "type": "object",
+          "description": "A product may have multiple barcodes. The length of the barcode is determined by the barcode category. Mapping is from I0016/ArticleHeader/Article/UoM/EAN where UoM is the baseUoM. The barcode type (IntlArticleNoCat) defines the property, IntlArticleNo the barcode value",
           "properties": {
             "UPC": {
               "type": [
@@ -82,57 +92,112 @@
             }
           }
         },
+        "assortmentListType": {
+          "description": "Defines whether the article is foods, Clothing&Home or both. Used to filter. Mapping I0016/ArticleHeader/AssortmentListType. A = C&H, B=Food, C=Outlet",
+          "type": "string",
+          "enum": [
+            "C&H",
+            "Foods",
+            "Outlet"
+          ]
+        },
         "status": {
-          "type": "string"
+          "type": "string",
+          "description": "Defines the state in the lifecycle of a product. This is also used to identify if the product can be bought and can be date driven. Mapping I0016/ArticleHeader/Article/CreationStatus",
+          "maxLength": 3,
+          "enum": [
+            "01",
+            "02",
+            "03",
+            "04",
+            "05",
+            "06",
+            "07",
+            "08"
+          ]
         },
         "productType": {
-          "type": "string"
+          "type": "string",
+          "description": "This defines whether the article is perishable etc. Mapping I0016/ArticleHeader/ArticleType and code to description mapping",
+          "enum": [
+            "Fashion",
+            "Hard Goods",
+            "Gift Cards",
+            "Perishables",
+            "Foods (non perishables)",
+            "Household Goods",
+            "Pick & Mix",
+            "Raw materials",
+            "Made in Store",
+            "Food Coupons.",
+            "GM Dept Bucket Codes",
+            "Food Non Stock",
+            "Launch Pack",
+            "Gift Vouchers",
+            "Topup For Mobile",
+            "iTunes",
+            "National Lottery",
+            "GM Coupons",
+            "Food Bucket Codes",
+            "GM Service Articles",
+            "Hospitality Dummy Compon.",
+            "Dummy Art. for Art.hierar",
+            "Furniture Sundry Articles",
+            "Service",
+            "Non-merchandise - Stocked",
+            "Empties",
+            "Carton IDs - Packaging",
+            "Packaging Mat for EDC/NDC",
+            "Consumables",
+            "Reference Article",
+            "Other"
+          ]
         },
         "strokeNumber": {
-          "type": "string"
+          "description": "A stroke number groups a set of generic products, without considering the colour of the generic product. Mapping I0016/ArticleHeader/Article/Stroke",
+          "type": "string",
+          "maxLength": 5
         },
         "hierarchyLevel8": {
-          "type": "string"
+          "type": "string",
+          "description": "Link to the product hierarchy node at the product hierarchy level 8. Mapping I0016/ArticleHeader/Article/HierarchyLevel/HierarchyNode where HierarchyID = MS and HierarchyLevel = 8"
         },
         "colourCode": {
-          "type": "string"
+          "type": "string",
+          "description": "Colour code ID. Mapping I0016/ArticleHeader/Article/ColourCode",
+          "maxLength": 18
         },
         "colourDesc": {
-          "type": "string"
+          "type": "string",
+          "description": "Colour Definition. TACTICAL mapping Mapping I0016/ArticleHeader/Article/ColourDesc",
+          "maxLength": 40
         },
         "alcoholPercentage": {
-          "type": "string"
+          "type": "number",
+          "description": "Percentage of Alcohol in the product. Includes decimal point e.g. 12.5. Mapping I0016/ArticleHeader/Article/AlcoholPercentage",
+          "minimum": 0,
+          "maximum": 100,
+          "multipleOf": 0.1
         },
         "size": {
           "type": "object",
+          "description": "Size - used to define clothes product structure: Stroke, colour, size. ",
           "properties": {
             "primarySizeDesc": {
-              "type": [
-                "string",
-                "null"
-              ],
-              "pattern": "^([\\w]{0,30}|null)$"
+              "description": "This is the primary size description of the article. Tactical Mapping I0016/ArticleHeader/Article/PrimSizeDesc",
+              "type": "string"
             },
-            "primarySizeIndex": {
-              "type": [
-                "string",
-                "null"
-              ],
-              "pattern": "^([\\w]{0,10}|null)$"
+            "primarySizePosition": {
+              "description": "This defines the sequence in which the variant primary sizes should be displayed (i0022 - SizePosition). Tactical Mapping I0016/ArticleHeader/Article/PrimSizeIndex",
+              "type": "integer"
             },
-            "secondarySizeIndex": {
-              "type": [
-                "string",
-                "null"
-              ],
-              "pattern": "^([\\w]{0,10}|null)$"
+            "secondarySizePosition": {
+              "description": "This defines the sequence in which the variant secondary sizes should be should be displayed (i0022 - size position). Tactical Mapping I0016/ArticleHeader/Article/SecSizeIndex",
+              "type": "integer"
             },
             "secondarySizeDesc": {
-              "type": [
-                "string",
-                "null"
-              ],
-              "pattern": "^([\\w]{0,30}|null)$"
+              "description": "This is the secondary size description of the article. Tactical Mapping I0016/ArticleHeader/Article/SecSizeDesc",
+              "type": "string"
             }
           }
         }
@@ -140,7 +205,13 @@
       "required": [
         "productId",
         "createdTimestamp",
-        "barcodes"
+        "productCategory",
+        "parentProductId",
+        "productType",
+        "productDescriptions",
+        "merchandiseCat",
+        "hierarchyLevel8",
+        "status"
       ]
     }
   }

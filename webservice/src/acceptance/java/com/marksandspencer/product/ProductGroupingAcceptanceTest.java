@@ -46,24 +46,21 @@ import static org.springframework.boot.test.context.SpringBootTest.WebEnvironmen
 @DirtiesContext
 public class ProductGroupingAcceptanceTest {
 
-    //The 'mfsTest' prefix is needed only to avoid data clash until acceptance tests are run against in memory database.
-    //After that can be removed if some tests require life-like values. (It is not the case atm.)
+    private static final String ID_1 = "000000021200085001";
 
-    private static final String ID_1 = "mfsTest000000021200085001";
+    private static final String ID_2 = "000000021200085002";
 
-    private static final String ID_2 = "mfsTest000000021200085002";
+    private static final String ID_3 = "000000021200085003";
 
-    private static final String ID_3 = "mfsTest000000021200085003";
+    private static final String ID_4 = "000000021200085004";
 
-    private static final String ID_4 = "mfsTest000000021200085004";
+    private static final String ID_5 = "000000021200085005";
 
-    private static final String ID_5 = "mfsTest000000021200085005";
+    private static final String ID_6 = "000000021200085006";
 
-    private static final String ID_6 = "mfsTest000000021200085006";
+    private static final String STROKE_NUMBER_1 = "1136";
 
-    private static final String STROKE_NUMBER_1 = "mfsTest1136";
-
-    private static final String STROKE_NUMBER_2 = "mfsTest1137";
+    private static final String STROKE_NUMBER_2 = "1137";
 
     private static final String STROKE_NUMBER_ZERO_RESULTS = "mfsTest6311";
 
@@ -71,9 +68,9 @@ public class ProductGroupingAcceptanceTest {
 
     private static final String COLOUR_CODE_2 = "mfsTestY1";
 
-    private static final String PARENT_PRODUCT_ID_1 = "mfsTest450000021200085001";
+    private static final String PARENT_PRODUCT_ID_1 = "450000021200085001";
 
-    private static final String PARENT_PRODUCT_ID_2 = "mfsTest450000021200085002";
+    private static final String PARENT_PRODUCT_ID_2 = "450000021200085002";
 
     private static final String HIERARCHY_LEVEL_8_1 = "mfsTestG8-T0441V";
 

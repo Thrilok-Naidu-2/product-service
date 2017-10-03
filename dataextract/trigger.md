@@ -7,4 +7,5 @@
 * changed kubeconfig for the new cluster
 * dev cluster
 * trigger memory units
+* trigger ingress change
  

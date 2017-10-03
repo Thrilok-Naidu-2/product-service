@@ -1,5 +1,6 @@
 package com.marksandspencer.product.controller;
 
+import com.marksandspencer.product.domain.Product;
 import com.marksandspencer.product.domain.ProductForm;
 import com.marksandspencer.product.domain.ProductListing;
 import com.marksandspencer.product.factory.ProductFactory;
@@ -56,7 +57,7 @@ public class ProductWebControllerTest {
 	private ProductForm getProductForm() {
 		final ProductForm productForm = new ProductForm();
 		productForm.setProductId("8A9B001");
-		productForm.setProductType("Shoes");
+		productForm.setProductType(Product.ProductType.FASHION);
 		productForm.setProductDescription("Sporting shoes");
 		return productForm;
 	}

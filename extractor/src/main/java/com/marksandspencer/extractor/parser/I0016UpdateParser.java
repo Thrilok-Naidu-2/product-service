@@ -5,6 +5,7 @@ import com.marksandspencer.extractor.domain.kafka.ProductConstants;
 import com.marksandspencer.extractor.domain.persistence.Product;
 import com.marksandspencer.extractor.domain.persistence.ProductCustomTax;
 import com.marksandspencer.extractor.domain.persistence.ProductRestrictions;
+
 import com.marksandspencer.helper.product.ParserUtils;
 import org.apache.commons.lang.StringUtils;
 import org.slf4j.Logger;
@@ -21,7 +22,6 @@ import java.util.stream.Collectors;
 
 import static com.marksandspencer.helper.common.CommonUtils.notEmptyCollection;
 import static com.marksandspencer.helper.common.CommonUtils.trimField;
-import static com.marksandspencer.helper.product.DateParserUtils.formatDate;
 import static com.marksandspencer.helper.product.DateParserUtils.formatDateTime;
 
 @Component
@@ -83,27 +83,27 @@ public class I0016UpdateParser {
 	private Product createProduct(final I0016Message i0016Message, final I0016Message.Article article) {
 		final I0016Message.ArticleHeader articleHeader = i0016Message.getPayload().getArticleHeader();
 		final Product product = new Product();
-		product.setProductType(articleHeader.getArticleType());
 		final Instant createdTime = (i0016Message.getHeader() != null && i0016Message.getHeader().getCreatedAt() != null)
 				? formatDateTime(i0016Message.getHeader().getCreatedAt()) : null;
 		product.setCreatedTimestamp(createdTime);
 		product.setProductId(article.getArticleNo());
 		product.setProductCategory(ProductConstants.productCategoryMap.get(article.getArticleCategory()));
+		product.setAssortmentListType(ProductConstants.assortmentListTypeMap.get(article.getAssortmentListType()));
 		product.setProductDescriptions(createProductDescriptions(article));
 		product.setParentProductId(articleHeader.getParentArticleNo());
 		product.setMerchandiseCat(articleHeader.getMerchandiseCat());
-		product.setProductType(ProductConstants.productTypeMap.get(articleHeader.getArticleType()));
-		product.setCreatedOn(article.getCreatedOn() != null ? formatDate(article.getCreatedOn()) : null);
-		product.setLastChange(article.getLastChange() != null ? formatDate(article.getLastChange()) : null);
-		product.setStatus(ProductConstants.statusCodeMap.get(article.getCreationStatus()));
+		product.setProductType((ProductConstants.productTypeMap.get(articleHeader.getArticleType()) == null ? Product.ProductType.OTHER : ProductConstants.productTypeMap.get(articleHeader.getArticleType())));
+		product.setStatus(article.getCreationStatus());
 		product.setStrokeNumber(trimField(article.getStrokeNumber()));
 		product.setColourDesc(trimField(article.getColourDesc()));
 		product.setColourCode(trimField(article.getColourCode()));
 		// If the article AnR field contains 1,2 or 3 then set outlets to Y, otherwise it will be N
 		product.setOutletProduct(findIfOutlet(article.getaRMethodOutlets()));
-		product.setAlcoholPercentage(trimField(article.getAlcoholPercentage()));
+		logger.info("Converting AlcoholPercentage to double");
+		product.setAlcoholPercentage(convertToDouble(trimField(article.getAlcoholPercentage())));
 		product.setBarcodes(findBarcodes(article));
 		product.setSize(findSize(article));
+		product.setEcomExclusive(findIfEcomExclusive(article.getEcomExclusiveIndicator()));
 
 		if (notEmptyCollection(article.getHierarchyLevel())) {
 			for (I0016Message.HierarchyLevel hierarchyLevel : article.getHierarchyLevel()) {
@@ -119,6 +119,10 @@ public class I0016UpdateParser {
 
 	private String findIfOutlet(final String aRMethodOutlets) {
 		return aRMethodOutlets != null && trimField(aRMethodOutlets).matches("0*[123]0*") ? "Y" : "N";
+	}
+
+	private boolean findIfEcomExclusive(final String ecomExclusiveIndicator) {
+		return ecomExclusiveIndicator != null && ecomExclusiveIndicator.equalsIgnoreCase("YES");
 	}
 
 	private List<Product.Description> createProductDescriptions(final I0016Message.Article article) {
@@ -195,9 +199,11 @@ public class I0016UpdateParser {
 	private Product.Size findSize(final I0016Message.Article article) {
 		Product.Size size = new Product.Size();
 		size.setPrimarySizeDesc(trimField(article.getPrimarySizeDesc()));
-		size.setPrimarySizeIndex(trimField(article.getPrimarySizeIndex()));
+		logger.info("Converting PrimarySizePosition to int");
+		size.setPrimarySizePosition(convertToInteger(trimField(article.getPrimarySizeIndex())));
 		size.setSecondarySizeDesc(trimField(article.getSecondarySizeDesc()));
-		size.setSecondarySizeIndex(trimField(article.getSecondarySizeIndex()));
+		logger.info("Converting SecondarySizePosition to int");
+		size.setSecondarySizePosition(convertToInteger(trimField(article.getSecondarySizeIndex())));
 		return size;
 	}
 
@@ -208,6 +214,30 @@ public class I0016UpdateParser {
 			logger.info("Product should not be saved due to filters.");
 			return false;
 		}
+	}
+
+	public double convertToDouble(String number) {
+		if (number != null) {
+			try {
+				return Double.parseDouble(number);
+			} catch (NumberFormatException e) {
+				logger.error("Error whilst converting to double", e);
+				return 0.0;
+			}
+		}
+		return 0.0;
+	}
+
+	public int convertToInteger(String number) {
+		if (number != null) {
+			try {
+				return Integer.parseInt(number);
+			} catch (NumberFormatException e) {
+				logger.error("Error whilst converting to int", e);
+				return 0;
+			}
+		}
+		return 0;
 	}
 
 }
