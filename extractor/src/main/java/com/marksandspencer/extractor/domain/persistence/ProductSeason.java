@@ -3,36 +3,36 @@ package com.marksandspencer.extractor.domain.persistence;
 
 public class ProductSeason {
 
-	private Product.SeasonCode seasonCode;
+	private Product.SeasonCode season;
 
-	private String seasonYear;
+	private String year;
 
-	public Product.SeasonCode getSeasonCode() {
-		return seasonCode;
+	public Product.SeasonCode getSeason() {
+		return season;
 	}
 
-	public void setSeasonCode(final Product.SeasonCode seasonCode) {
-		this.seasonCode = seasonCode;
+	public void setSeason(final Product.SeasonCode season) {
+		this.season = season;
 	}
 
-	public String getSeasonYear() {
-		return seasonYear;
+	public String getYear() {
+		return year;
 	}
 
-	public void setSeasonYear(final String seasonYear) {
-		this.seasonYear = seasonYear;
+	public void setYear(final String year) {
+		this.year = year;
 	}
 
-	public ProductSeason(final Product.SeasonCode seasonCode, final String seasonYear) {
-		this.seasonCode = seasonCode;
-		this.seasonYear = seasonYear;
+	public ProductSeason(final Product.SeasonCode season, final String year) {
+		this.season = season;
+		this.year = year;
 	}
 
 	@Override
 	public String toString() {
 		return "ProductSeason{"
-				+ "seasonCode='" + seasonCode + '\''
-				+ ", seasonYear='" + seasonYear + '\''
+				+ "season='" + season + '\''
+				+ ", year='" + year + '\''
 				+ '}';
 	}
 
@@ -47,16 +47,16 @@ public class ProductSeason {
 
 		final ProductSeason that = (ProductSeason) o;
 
-		if (seasonCode != null ? !seasonCode.equals(that.seasonCode) : that.seasonCode != null) {
+		if (season != null ? !season.equals(that.season) : that.season != null) {
 			return false;
 		}
-		return seasonYear != null ? seasonYear.equals(that.seasonYear) : that.seasonYear == null;
+		return year != null ? year.equals(that.year) : that.year == null;
 	}
 
 	@Override
 	public int hashCode() {
-		int result = seasonCode != null ? seasonCode.hashCode() : 0;
-		result = 31 * result + (seasonYear != null ? seasonYear.hashCode() : 0);
+		int result = season != null ? season.hashCode() : 0;
+		result = 31 * result + (year != null ? year.hashCode() : 0);
 		return result;
 	}
 

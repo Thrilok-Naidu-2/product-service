@@ -196,8 +196,8 @@ public class I0016UpdateParserTest {
 		sapMessage.getPayload().getArticleHeader().getArticle().add(article);
 		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
 		resultProductList.forEach(p -> {
-			assertTrue(p.getSeason().getSeasonCode().equals(Product.SeasonCode.WI));
-			assertTrue(p.getSeason().getSeasonYear().equals("2017"));
+			assertTrue(p.getSeason().getSeason().equals(Product.SeasonCode.WI));
+			assertTrue(p.getSeason().getYear().equals("2017"));
 		});
 	}
 

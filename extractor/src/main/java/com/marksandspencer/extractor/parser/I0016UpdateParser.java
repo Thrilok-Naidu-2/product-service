@@ -95,9 +95,9 @@ public class I0016UpdateParser {
 
 		// sort to get the list starting at the latest season
 		productSeasonList.sort((ProductSeason ps1, ProductSeason ps2) -> {
-			int cmp = ps2.getSeasonYear().compareTo(ps1.getSeasonYear());
+			int cmp = ps2.getYear().compareTo(ps1.getYear());
 			if (cmp == 0) {
-				cmp = ps2.getSeasonCode().compareTo(ps1.getSeasonCode());
+				cmp = ps2.getSeason().compareTo(ps1.getSeason());
 			}
 			return cmp;
 		});
