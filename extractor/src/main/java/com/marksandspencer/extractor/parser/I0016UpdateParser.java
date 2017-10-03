@@ -49,11 +49,11 @@ public class I0016UpdateParser {
 			final Product product = createProduct(message, article);
 			final ProductCustomTax productCustomTax = createProductCustomTax(article);
 			final ProductRestrictions productRestrictions = createProductRestrictions(article);
-			final List<ProductSeason> productSeasons = createSeasons(article);
+			final ProductSeason productSeason = createSeason(article);
 
 			product.setProductCustomTax(productCustomTax);
 			product.setProductRestrictions(productRestrictions);
-			product.setSeasons(productSeasons);
+			product.setSeason(productSeason);
 			return product;
 		} catch (Exception e) {
 			logger.error("Article could not be parsed", e);
@@ -93,33 +93,25 @@ public class I0016UpdateParser {
 				.collect(Collectors.toList());
 	}*/
 
-	private List<ProductSeason> createSeasons(final I0016Message.Article article) {
-		// first remove any seasons that have null values
-		List<I0016Message.Season> newSeasonList = article.getSeasonList().stream().filter(s -> s.getSeason() != null).collect(Collectors.toList());
-		// now convert to a list of Product.Season
-		List<ProductSeason> productSeasonList = newSeasonList
-												.stream()
-												.map(i0016Season -> new ProductSeason(getSeasonCodeFromEnum(i0016Season), i0016Season.getSeasonYear()))
-												.collect(Collectors.toList());
-
-		// next select the latest season -- implement
-		//TODO - implement comparable on the Product.Season domain object
-
-		//return article.getSeasonList().stream()
-		/*return newSeasonList.stream()
-				.map(articleSeason -> (new I0016Message.Season(getSeasonFromEnum(articleSeason), articleSeason.getSeasonYear())))
-				.collect(Collectors.toList());*/
-		return productSeasonList;
-	}
-
-	/*private I0016Message.Season createSeason(final I0016Message.Article article) {
-		List<I0016Message.Season> seasons = article.getSeasonList().stream()
-				.map(articleSeason -> (new I0016Message.Season(getSeasonFromEnum(articleSeason), articleSeason.getSeasonYear())))
+	private ProductSeason createSeason(final I0016Message.Article article) {
+		// convert  season to the ProductSeason domain object
+		List<ProductSeason> productSeasonList = article.getSeasonList()
+				.stream()
+				.filter(s -> s.getSeason() != null)
+				.map(i0016Season -> new ProductSeason(getSeasonCodeFromEnum(i0016Season), i0016Season.getSeasonYear()))
 				.collect(Collectors.toList());
-		I0016Message.Season seaon = seasons.stream()
-		// TODO add logic to now filter based on the latest season date
-		return seasons.get(0);
-	}*/
+
+		// sort to get the list starting at the latest season
+		productSeasonList.sort((ProductSeason ps1, ProductSeason ps2) -> {
+			int cmp = ps2.getSeasonYear().compareTo(ps1.getSeasonYear());
+			if (cmp == 0) {
+				cmp = ps2.getSeasonCode().compareTo(ps1.getSeasonCode());
+			}
+			return cmp;
+		});
+
+		return productSeasonList.get(0);
+	}
 
 	private String getSeasonFromEnum(I0016Message.Season articleSeason) {
 		//get first 2 characters of season
@@ -128,10 +120,9 @@ public class I0016UpdateParser {
 		return Product.SeasonCode.valueOf(articleSeason.getSeason().substring(0, 2)).toString();
 	}
 
-	private String getSeasonCodeFromEnum(I0016Message.Season articleSeason) {
-		//get first 2 characters of season
-
-		return Product.SeasonCode.valueOf(articleSeason.getSeason().substring(0, 2)).toString();
+	private Product.SeasonCode getSeasonCodeFromEnum(I0016Message.Season articleSeason) {
+		//get first 2 characters of season eg SP17 -> SP
+		return Product.SeasonCode.valueOf(articleSeason.getSeason().substring(0, 2));
 	}
 
 	private Product createProduct(final I0016Message i0016Message, final I0016Message.Article article) {

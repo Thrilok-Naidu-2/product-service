@@ -59,6 +59,7 @@ public class I0016MessageCreatorHelper {
 
     public static List<I0016Message.Season> createSeasons() {
         List<I0016Message.Season> seasons = new ArrayList();
+        seasons.add(new I0016Message.Season(Product.SeasonCode.WI.name(), "2016"));
         seasons.add(new I0016Message.Season(Product.SeasonCode.SP.name(), "2017"));
         seasons.add(new I0016Message.Season(Product.SeasonCode.SU.name(), "2017"));
         seasons.add(new I0016Message.Season(Product.SeasonCode.AU.name(), "2017"));

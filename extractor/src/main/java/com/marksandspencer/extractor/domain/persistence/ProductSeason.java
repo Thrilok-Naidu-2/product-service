@@ -3,15 +3,15 @@ package com.marksandspencer.extractor.domain.persistence;
 
 public class ProductSeason {
 
-	private String seasonCode;
+	private Product.SeasonCode seasonCode;
 
 	private String seasonYear;
 
-	public String getSeasonCode() {
+	public Product.SeasonCode getSeasonCode() {
 		return seasonCode;
 	}
 
-	public void setSeasonCode(final String seasonCode) {
+	public void setSeasonCode(final Product.SeasonCode seasonCode) {
 		this.seasonCode = seasonCode;
 	}
 
@@ -23,7 +23,7 @@ public class ProductSeason {
 		this.seasonYear = seasonYear;
 	}
 
-	public ProductSeason(final String seasonCode, final String seasonYear) {
+	public ProductSeason(final Product.SeasonCode seasonCode, final String seasonYear) {
 		this.seasonCode = seasonCode;
 		this.seasonYear = seasonYear;
 	}
@@ -60,21 +60,4 @@ public class ProductSeason {
 		return result;
 	}
 
-	/*public int compareTo(Season compareSeason){
-		    boolean isThisLessThan = false;
-		    if ((new Integer(this.seasonYear)) >  (new Integer(compareSeason.getSeasonYear()))){
-		        isThisLessThan = false;
-            }
-            else if ((new Integer(this.seasonYear)) <  (new Integer(compareSeason.getSeasonYear()))){
-		        isThisLessThan = true;
-            }
-            else if ((new Integer(this.seasonYear)) ==  (new Integer(compareSeason.getSeasonYear()))){
-		        // compare seasons
-                if (this.getSeason().equalsIgnoreCase(compareSeason.getSeason())){
-                    isThisLessThan = false;
-                }
-                else if (this.getSeason().equals(Product.SeasonCode.WI)
-
-            }
-        }*/
 }

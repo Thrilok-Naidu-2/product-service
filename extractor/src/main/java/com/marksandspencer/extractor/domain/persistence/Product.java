@@ -41,7 +41,7 @@ import java.util.Map;
         "productDescriptions",
         "size",
         "isEcomExclusive",
-        "seasons"
+        "season"
 
         })
 @XmlType(propOrder =
@@ -64,7 +64,7 @@ import java.util.Map;
         "productDescriptions",
         "size",
         "isEcomExclusive",
-        "seasons"
+        "season"
         })
 @XmlRootElement(name = "Article")
 // This is the annotation for MongoDB
@@ -158,7 +158,7 @@ public class Product {
 
     @JsonProperty
     @XStreamAlias("Season")
-    private List<ProductSeason> seasons;
+    private ProductSeason season;
 
 
     public String getProductId() {
@@ -380,7 +380,7 @@ public class Product {
                 .append(size)
                 .append(colourDesc)
                 .append(isEcomExclusive)
-                .append(seasons)
+                .append(season)
                 .toHashCode();
     }
 
@@ -407,16 +407,16 @@ public class Product {
                 + ", productRestrictions='" + productRestrictions + '\''
                 + ", size='" + size + '\''
                 + ", ecomExclusive='" + isEcomExclusive + '\''
-                + ", seasons='" + seasons + '\''
+                + ", season='" + season + '\''
                 + '}';
     }
 
-    public List<ProductSeason> getSeasons() {
-        return seasons;
+    public ProductSeason getSeason() {
+        return season;
     }
 
-    public void setSeasons(List<ProductSeason> seasons) {
-        this.seasons = seasons;
+    public void setSeason(ProductSeason season) {
+        this.season = season;
     }
 
     public static class Description {
@@ -574,27 +574,6 @@ public class Product {
         }
     }
 
- /*   @XmlEnum
-    public enum SeasonCode {
-        SP("Spring"),
-        SU("Summer"),
-        AU("Autumn"),
-        WI("Winter");
-
-        private String value;
-
-        private static final Map<String, Product.SeasonCode> CONSTANTS = new HashMap<String, Product.SeasonCode>();
-
-        static {
-            for (Product.SeasonCode c : values()) {
-                CONSTANTS.put(c.value, c);
-            }
-        }
-
-        SeasonCode(final String value) {
-            this.value = value;
-        }
-    }*/
 
     @XmlEnum
     public enum SeasonCode {
@@ -624,8 +603,6 @@ public class Product {
             }
 
         }
-
-
     }
 
 

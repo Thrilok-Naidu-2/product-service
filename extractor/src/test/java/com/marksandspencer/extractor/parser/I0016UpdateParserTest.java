@@ -2,15 +2,12 @@ package com.marksandspencer.extractor.parser;
 
 import com.marksandspencer.extractor.domain.kafka.I0016Message;
 import com.marksandspencer.extractor.domain.persistence.Product;
-import com.marksandspencer.extractor.domain.persistence.ProductSeason;
 import com.marksandspencer.extractor.util.I0016MessageCreatorHelper;
 import org.junit.Test;
 
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
-import java.util.stream.Collectors;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
@@ -36,10 +33,6 @@ public class I0016UpdateParserTest {
 
 	private final String barcodeLong = "1231231231231";
 
-	//	@BeforeClass
-//	public void setup() {
-//		i0016UpdateParser = new i0016UpdateParser();
-//	}
 	private I0016UpdateParser i0016UpdateParser = new I0016UpdateParser();
 
 	@Test
@@ -197,19 +190,15 @@ public class I0016UpdateParserTest {
 	}
 
 	@Test
-	public void checkSeasonsCorrect() {
+	public void checkSeasonCorrect() {
 		final I0016Message sapMessage = I0016MessageCreatorHelper.createBareMinimumI0016Message();
 		final I0016Message.Article article = I0016MessageCreatorHelper.createBareMinimumArticle();
 		sapMessage.getPayload().getArticleHeader().getArticle().add(article);
 		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
-		resultProductList.forEach(p -> checkAllSeasonsCorrect(p.getSeasons()));
-	}
-
-	private void checkAllSeasonsCorrect(List<ProductSeason> seasons) {
-		List<String> seasonCodesText = Arrays.asList(Product.SeasonCode.values()).stream().map(sc -> sc.toString()).collect(Collectors.toList());
-		assertTrue(seasons.size() == 4);
-		assertTrue(seasons.stream().allMatch(s -> seasonCodesText.contains(s.getSeasonCode().toString())));
-
+		resultProductList.forEach(p -> {
+			assertTrue(p.getSeason().getSeasonCode().equals(Product.SeasonCode.WI));
+			assertTrue(p.getSeason().getSeasonYear().equals("2017"));
+		});
 	}
 
 	@Test
