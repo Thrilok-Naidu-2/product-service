@@ -504,8 +504,6 @@ public class I0016Message {
 
 		}
 
-
-
 		public String toString() {
 			return  getSeason() + getSeasonYear();
 		}
@@ -526,21 +524,5 @@ public class I0016Message {
             this.seasonYear = seasonYear;
         }
 
-        /*public int compareTo(Season compareSeason){
-		    boolean isThisLessThan = false;
-		    if ((new Integer(this.seasonYear)) >  (new Integer(compareSeason.getSeasonYear()))){
-		        isThisLessThan = false;
-            }
-            else if ((new Integer(this.seasonYear)) <  (new Integer(compareSeason.getSeasonYear()))){
-		        isThisLessThan = true;
-            }
-            else if ((new Integer(this.seasonYear)) ==  (new Integer(compareSeason.getSeasonYear()))){
-		        // compare seasons
-                if (this.getSeason().equalsIgnoreCase(compareSeason.getSeason())){
-                    isThisLessThan = false;
-                }
-                else if (this.getSeason().equals(Product.SeasonCode.WI)
-            }
-        }*/
     }
 }
