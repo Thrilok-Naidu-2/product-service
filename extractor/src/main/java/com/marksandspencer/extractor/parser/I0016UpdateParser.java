@@ -84,14 +84,6 @@ public class I0016UpdateParser {
 		return productRestrictions;
 	}
 
-	/*private List<I0016Message.Season> createSeasons(final I0016Message.Article article) {
-		// first remove any seasona that have null values
-		List<I0016Message.Season> newSeasonList = article.getSeasonList().stream().filter(s -> s.getSeason() != null).collect(Collectors.toList());
-		//return article.getSeasonList().stream()
-		return newSeasonList.stream()
-				.map(articleSeason -> (new I0016Message.Season(getSeasonFromEnum(articleSeason), articleSeason.getSeasonYear())))
-				.collect(Collectors.toList());
-	}*/
 
 	private ProductSeason createSeason(final I0016Message.Article article) {
 		// convert  season to the ProductSeason domain object
