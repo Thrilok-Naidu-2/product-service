@@ -105,12 +105,6 @@ public class I0016UpdateParser {
 		return productSeasonList.get(0);
 	}
 
-	private String getSeasonFromEnum(I0016Message.Season articleSeason) {
-		//get first 2 characters of season
-		String seasonCode =  articleSeason.getSeason().substring(0, 2);
-
-		return Product.SeasonCode.valueOf(articleSeason.getSeason().substring(0, 2)).toString();
-	}
 
 	private Product.SeasonCode getSeasonCodeFromEnum(I0016Message.Season articleSeason) {
 		//get first 2 characters of season eg SP17 -> SP
