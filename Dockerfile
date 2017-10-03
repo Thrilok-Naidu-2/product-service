@@ -48,6 +48,7 @@ RUN npm install \
 RUN sed -i 's/<raml-initializer><\/raml-initializer>/<raml-console-loader src="apis\/api.raml" resources-collapsed single-view><\/raml-console-loader>/g' /data/dist/index.html
 ONBUILD ADD . /data/dist/apis/
 
+EXPOSE 8080
 EXPOSE 9000
 EXPOSE 35729
 
