@@ -43,7 +43,8 @@ import java.util.Map;
         "colourCode",
         "colourDesc",
         "alcoholPercentage",
-        "size"
+        "size",
+        "season"
         })
 @XmlType(propOrder = {
         "productId",
@@ -61,7 +62,8 @@ import java.util.Map;
         "colourCode",
         "colourDesc",
         "alcoholPercentage",
-        "size"
+        "size",
+        "season"
         })
 @XmlRootElement(name = "product")
 /*
@@ -125,6 +127,9 @@ public class Product {
 
     @JsonProperty
     private Size size;
+
+    @JsonProperty
+    private Season season;
 
     public String getProductId() {
         return productId;
@@ -286,6 +291,7 @@ public class Product {
                 .append(colourDesc, product.colourDesc)
                 .append(alcoholPercentage, product.alcoholPercentage)
                 .append(size, product.size)
+                .append(season, product.season)
                 .isEquals();
     }
 
@@ -308,6 +314,7 @@ public class Product {
                 .append(colourDesc)
                 .append(alcoholPercentage)
                 .append(size)
+                .append(season)
                 .toHashCode();
     }
 
@@ -330,7 +337,16 @@ public class Product {
                 + ", colourDesc='" + colourDesc + '\''
                 + ", alcoholPercentage='" + alcoholPercentage + '\''
                 + ", size='" + size + '\''
+                + ", season='" + season + '\''
                 + '}';
+    }
+
+    public Season getSeason() {
+        return season;
+    }
+
+    public void setSeason(Season season) {
+        this.season = season;
     }
 
     /**
@@ -611,6 +627,36 @@ public class Product {
         @JsonValue
         public String value() {
             return this.value;
+        }
+    }
+
+    @XmlEnum
+    public enum SeasonCode {
+        SP {
+            @Override
+            public String toString() {
+                return "Spring";
+            }
+
+        },
+        SU {
+            @Override
+            public String toString() {
+                return "Summer";
+            }
+        },
+        AU {
+            @Override
+            public String toString() {
+                return "Autumn";
+            }
+        },
+        WI {
+            @Override
+            public String toString() {
+                return "Winter";
+            }
+
         }
     }
 }
