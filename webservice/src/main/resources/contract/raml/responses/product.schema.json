@@ -1,116 +1,147 @@
 {
-  "$schema": "http://json-schema.org/draft-04/schema#",
+  "$schema": "http://json-schema.org/draft-06/schema#",
   "type": "object",
-  "properties": {
-    "productId": {
-      "type": "string"
-    },
-    "productDescriptions": {
-      "type": "array",
+  "definitions": {
+    "product": {
       "properties": {
-        "textDescType": {
-          "type": "string",
-          "enum": ["LONG", "TILL"]
-        },
-        "textDesc": {
+        "productId": {
           "type": "string"
+        },
+        "productDescriptions": {
+          "type": "array",
+          "properties": {
+            "textDescType": {
+              "type": "string",
+              "enum": [
+                "LONG",
+                "TILL"
+              ]
+            },
+            "textDesc": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "textDescType",
+            "textDesc"
+          ]
+        },
+        "productCategory": {
+          "type": "string"
+        },
+        "parentProductId": {
+          "type": "string"
+        },
+        "merchandiseCat": {
+          "type": "string"
+        },
+        "createdTimestamp": {
+          "type": "string",
+          "description": "Date & time in UTC time zone and in ISO 8601 format. Example: 2017-08-31T10:11:12.345Z",
+          "format": "date-time"
+        },
+        "createdOn": {
+          "type": "string",
+          "description": "Date in ISO 8601 format. Example: 2017-08-31",
+          "pattern": "^\\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])$"
+        },
+        "lastChange": {
+          "type": "string",
+          "description": "Date in ISO 8601 format. Example: 2017-08-31",
+          "pattern": "^\\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])$"
+        },
+        "barcodes": {
+          "type": "object",
+          "properties": {
+            "UPC": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "pattern": "^([0-9]{8}|null)$"
+            },
+            "EAN8": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "pattern": "^([0-9]{8}|null)$"
+            },
+            "EAN13": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "pattern": "^([0-9]{13}|null)$"
+            },
+            "SHORTCODE": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        },
+        "status": {
+          "type": "string"
+        },
+        "productType": {
+          "type": "string"
+        },
+        "strokeNumber": {
+          "type": "string"
+        },
+        "hierarchyLevel8": {
+          "type": "string"
+        },
+        "colourCode": {
+          "type": "string"
+        },
+        "colourDesc": {
+          "type": "string"
+        },
+        "alcoholPercentage": {
+          "type": "string"
+        },
+        "size": {
+          "type": "object",
+          "properties": {
+            "primarySizeDesc": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "pattern": "^([\\w]{0,30}|null)$"
+            },
+            "primarySizeIndex": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "pattern": "^([\\w]{0,10}|null)$"
+            },
+            "secondarySizeIndex": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "pattern": "^([\\w]{0,10}|null)$"
+            },
+            "secondarySizeDesc": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "pattern": "^([\\w]{0,30}|null)$"
+            }
+          }
         }
       },
       "required": [
-        "textDescType",
-        "textDesc"
+        "productId",
+        "createdTimestamp",
+        "barcodes"
       ]
-    },
-    "productCategory": {
-      "type": "string"
-    },
-    "parentProductId": {
-      "type": "string"
-    },
-    "merchandiseCat": {
-      "type": "string"
-    },
-    "createdTimestamp": {
-      "type": "string",
-      "description" : "Date & time in UTC time zone and in ISO 8601 format. Example: 2017-08-31T10:11:12.345Z",
-      "format": "date-time"
-    },
-    "createdOn": {
-      "type": "string",
-      "description" : "Date in ISO 8601 format. Example: 2017-08-31",
-      "pattern": "^\\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])$"
-    },
-    "lastChange": {
-      "type": "string",
-      "description" : "Date in ISO 8601 format. Example: 2017-08-31",
-      "pattern": "^\\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])$"
-    },
-    "barcodes": {
-      "type": "object",
-      "properties": {
-        "UPC": {
-          "type": ["string", "null"],
-          "pattern": "^([0-9]{8}|null)$"
-        },
-        "EAN8": {
-          "type": ["string", "null"],
-          "pattern": "^([0-9]{8}|null)$"
-        },
-        "EAN13": {
-          "type": ["string", "null"],
-          "pattern": "^([0-9]{13}|null)$"
-        },
-        "SHORTCODE": {
-          "type": ["string", "null"]
-        }
-      }
-    },
-    "status": {
-      "type": "string"
-    },
-    "productType": {
-      "type": "string"
-    },
-    "strokeNumber": {
-      "type": "string"
-    },
-    "hierarchyLevel8": {
-      "type": "string"
-    },
-    "colourCode": {
-      "type": "string"
-    },
-    "colourDesc": {
-      "type": "string"
-    },
-    "alcoholPercentage": {
-      "type": "string"
-    },
-    "size":{
-      "type":"object",
-      "properties":{
-        "primarySizeDesc" : {
-          "type": ["string", "null"],
-          "pattern": "^([\\w]{0,30}|null)$"
-        },
-        "primarySizeIndex" : {
-          "type": ["string", "null"],
-          "pattern": "^([\\w]{0,10}|null)$"
-        },
-        "secondarySizeIndex" : {
-          "type": ["string", "null"],
-          "pattern": "^([\\w]{0,10}|null)$"
-        },
-        "secondarySizeDesc" : {
-          "type": ["string", "null"],
-          "pattern": "^([\\w]{0,30}|null)$"
-        }
-      }
     }
-  },
-  "required": [
-    "productId",
-    "createdTimestamp",
-    "barcodes"
-  ]
+  }
 }

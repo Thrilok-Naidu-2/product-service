@@ -45,7 +45,7 @@ RUN npm install \
 #
 # add customs files for the API
 #
-RUN sed -i 's/<raml-initializer><\/raml-initializer>/<raml-console-loader src="apis\/api.raml" resources-collapsed><\/raml-console-loader>/g' /data/dist/index.html
+RUN sed -i 's/<raml-initializer><\/raml-initializer>/<raml-console-loader src="apis\/api.raml" resources-collapsed single-view><\/raml-console-loader>/g' /data/dist/index.html
 ONBUILD ADD . /data/dist/apis/
 
 EXPOSE 9000
