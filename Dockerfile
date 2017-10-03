@@ -14,6 +14,7 @@ RUN apk add --update nodejs nodejs-npm git \
 # install Bower & Grunt
 #
 RUN npm install -g bower grunt-cli
+RUN npm install grunt
 
 #
 # define working directory.
