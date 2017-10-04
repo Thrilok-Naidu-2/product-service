@@ -487,7 +487,7 @@ public class I0016Message {
         }
 
         public void setLangKeyIso(final String langKeyIso) {
-            this.langKeyIso = langKeyISO;
+            this.langKeyIso = langKeyIso;
         }
 
         @XStreamAlias("LangKeyISO")
