@@ -1,5 +1,6 @@
 package com.marksandspencer.dataextract;
 
+import com.marksandspencer.dataextract.configuration.DataExtractBlobContext;
 import com.marksandspencer.dataextract.configuration.ProductConfig;
 import com.marksandspencer.dataextract.domain.status.DataExtractStatus;
 import com.marksandspencer.dataextract.domain.status.ExtractStatus;
@@ -82,6 +83,9 @@ public class DataExtractIntegrationTest {
 
     @Autowired
     private ProductConfig productConfig;
+
+    @Autowired
+    private DataExtractBlobContext blobContext;
 
     @Autowired
     private DataExtractStatusRepository dataExtractStatusRepository;
@@ -285,9 +289,8 @@ public class DataExtractIntegrationTest {
     }
 
     private void waitForCompletion() {
-        final int estimatedTimeToCreateInSec = productConfig.getEstimatedTimeToCreateInSec();
         final Instant start = getCurrentTime();
-        final int waitingTimeInsSec =  estimatedTimeToCreateInSec * 3;
+        final int waitingTimeInsSec =  blobContext.getEstimatedTimeToCreateInSec() * 3;
         final Instant expired = start.plus(waitingTimeInsSec, ChronoUnit.SECONDS);
 
         while (expired.isAfter(getCurrentTime())) {
@@ -316,7 +319,7 @@ public class DataExtractIntegrationTest {
         final Instant startedAt = Instant.parse(started);
         final Instant expectedAt = Instant.parse(expected);
 
-        assertEquals(productConfig.getEstimatedTimeToCreateInSec(), ChronoUnit.SECONDS.between(startedAt, expectedAt));
+        assertEquals(blobContext.getEstimatedTimeToCreateInSec(), ChronoUnit.SECONDS.between(startedAt, expectedAt));
     }
 
     private void assertCreatedAndExpiryTime(final ValidatableResponse body) {

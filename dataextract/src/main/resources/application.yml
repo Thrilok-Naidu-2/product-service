@@ -1,7 +1,6 @@
 product:
   apiKey: DummyKey
   endpoint: http://localhost
-  estimatedTimeToCreateInSec: 10
   chunkSize: 10000
   queryThreadNo: 2
   maxAttempts: 3
@@ -50,6 +49,7 @@ storage:
         containerName:  productextracts
         blobName: product.json
         extractInterval:  16
+        estimatedTimeToCreateInSec: 10
 
 ---
 spring:
@@ -65,9 +65,7 @@ storage:
     resourceContext:
       fullExtract:
         containerName: stage-productextracts
-
-product:
-  estimatedTimeToCreateInSec: 3600
+        estimatedTimeToCreateInSec: 3600
 
 security:
   azureConn: true
@@ -81,9 +79,6 @@ spring:
   data:
     mongodb:
       port: 27027
-
-product:
-   estimatedTimeToCreateInSec: 10
 
 mocked:
   data: true
@@ -102,15 +97,14 @@ storage:
     resourceContext:
       fullExtract:
         containerName: dev-productextracts
-
-product:
-  estimatedTimeToCreateInSec: 10
+        estimatedTimeToCreateInSec: 10
 
 security:
   azureConn: true
 
 mocked:
   data: false
+
 ---
 spring:
   profiles: prod
@@ -127,9 +121,7 @@ storage:
     resourceContext:
       fullExtract:
         containerName: prod-productextracts
-
-product:
-  estimatedTimeToCreateInSec: 21600
+        estimatedTimeToCreateInSec: 21600
 
 security:
   user.name: prod

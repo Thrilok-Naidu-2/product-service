@@ -17,17 +17,12 @@ import org.springframework.context.annotation.Configuration;
 public class FullExtractConfig {
 
 	@Bean
-	public BlobContext fullExtractBlobContext(@Value("${storage.blob.resourceContext.fullExtract.blobName}") final String blobName,
-											  @Value("${storage.blob.resourceContext.fullExtract.storageAccessPolicyName}") final String storageAccessPolicyName,
-											  @Value("${storage.blob.resourceContext.fullExtract.containerName}") final String containerName,
-											  @Value("${storage.blob.resourceContext.fullExtract.extractInterval}") final int extractInterval) {
-		return new BlobContext(blobName, storageAccessPolicyName, containerName, getAccessPolicyDuration(extractInterval));
-	}
-
-	//TODO: this is common logic. Ideally should be extracted out.
-	private int getAccessPolicyDuration(int extractInterval) {
-		//We keep the access policy valid longer than the extract interval to avoid access problems due to system clock differences
-		return extractInterval + 1;
+	public DataExtractBlobContext fullExtractBlobContext(@Value("${storage.blob.resourceContext.fullExtract.blobName}") String blobName,
+											  @Value("${storage.blob.resourceContext.fullExtract.storageAccessPolicyName}") String storageAccessPolicyName,
+											  @Value("${storage.blob.resourceContext.fullExtract.containerName}") String containerName,
+											  @Value("${storage.blob.resourceContext.fullExtract.extractInterval}") int extractInterval,
+											  @Value("${storage.blob.resourceContext.fullExtract.estimatedTimeToCreateInSec}") int estimatedTimeToCreateInSec) {
+		return new DataExtractBlobContext(blobName, storageAccessPolicyName, containerName, extractInterval, estimatedTimeToCreateInSec);
 	}
 
 	@Bean
@@ -40,6 +35,13 @@ public class FullExtractConfig {
 			DataExtractStatusHelper fullExtractDataExtractStatusHelper,
 			AsyncExtractor fullExtractDataExtractorAsync) {
 		return new DataExtractServiceImpl(fullExtractDataExtractStatusHelper, fullExtractDataExtractorAsync);
+	}
+
+	@Bean
+	public ExtractTimeUtils productHierarchyExtractTimeUtils(
+			@Value("${storage.blob.resourceContext.fullExtract.extractInterval}") int extractInterval,
+			@Value("${storage.blob.resourceContext.fullExtract.estimatedTimeToCreateInSec}") int estimatedTimeToCreateInSec) {
+		return new ExtractTimeUtils(extractInterval, estimatedTimeToCreateInSec);
 	}
 
 	@Bean

@@ -17,9 +17,6 @@ public class ProductConfig {
     private String apiKey;
 
     @NotNull
-    private int estimatedTimeToCreateInSec;
-
-    @NotNull
     private int chunkSize;
 
     @NotNull
@@ -53,14 +50,6 @@ public class ProductConfig {
 
     public String getApiKey() {
         return apiKey;
-    }
-
-    public int getEstimatedTimeToCreateInSec() {
-        return estimatedTimeToCreateInSec;
-    }
-
-    public void setEstimatedTimeToCreateInSec(final int estimatedTimeToCreateInSec) {
-        this.estimatedTimeToCreateInSec = estimatedTimeToCreateInSec;
     }
 
     public int getChunkSize() {

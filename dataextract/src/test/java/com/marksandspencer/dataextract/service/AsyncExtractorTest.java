@@ -1,6 +1,7 @@
 package com.marksandspencer.dataextract.service;
 
 import com.marksandspencer.blob.service.BlobManager;
+import com.marksandspencer.dataextract.configuration.DataExtractBlobContext;
 import com.marksandspencer.dataextract.configuration.ProductConfig;
 import com.marksandspencer.dataextract.domain.Product;
 import com.marksandspencer.dataextract.exception.NoExtractCreatedException;
@@ -41,6 +42,9 @@ public class AsyncExtractorTest {
 
     @Mock
     private BlobManager blobManager;
+
+    @Mock
+    private DataExtractBlobContext blobContext;
 
     @Mock
     private FailSafeDataExtractStatusHelper statusHelper;
@@ -145,7 +149,7 @@ public class AsyncExtractorTest {
     private void defaultSetupForSuccessfulExecution() throws IOException {
         when(chunker.getChunkRequests()).thenReturn(chunkRequests);
         when(productConfig.getQueryThreadNo()).thenReturn(2);
-        when(productConfig.getEstimatedTimeToCreateInSec()).thenReturn(1);
+        when(blobContext.getEstimatedTimeToCreateInSec()).thenReturn(1);
         when(chunker.getChunkExtractFilesInOrder(any(ConcurrentHashMap.class))).thenReturn(chunkExtractFilesInOrder);
         when(extractUtility.mergeJsonArrayChunkFiles(chunkExtractFilesInOrder)).thenReturn(mergedExtractFile);
         when(productConfig.isDeleteTempFiles()).thenReturn(true);
