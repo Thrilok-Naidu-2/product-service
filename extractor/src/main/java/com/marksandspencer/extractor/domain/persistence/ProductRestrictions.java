@@ -14,9 +14,6 @@ public class ProductRestrictions {
     @XStreamAlias("AlcoholIndicator")
     private Boolean alcoholIndicator;
 
-//    @JsonProperty
-//    @XStreamAlias("MinimumAgeRestriction")
-//    private String minimumAgeRestriction;
 
     public Boolean getAlcoholIndicator() {
         return alcoholIndicator;
@@ -26,13 +23,6 @@ public class ProductRestrictions {
         this.alcoholIndicator = alcoholIndicator;
     }
 
-//    public String getMinimumAgeRestriction() {
-//        return minimumAgeRestriction;
-//    }
-//
-//    public void setMinimumAgeRestriction(final String minimumAgeRestriction) {
-//        this.minimumAgeRestriction = minimumAgeRestriction;
-//    }
 
     @Override
     public boolean equals(final Object o) {
