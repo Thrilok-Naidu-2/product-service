@@ -396,12 +396,25 @@ public class I0016Message {
         @XStreamAlias("UoMArticleDesc")
         private String uoMArticleDesc;
 
+        @XStreamAlias("LangKeyISO")
+        private String langKeyIso;
+
+
+
         public String getUoMArticleDesc() {
             return uoMArticleDesc;
         }
 
         public void setUoMArticleDesc(final String uoMArticleDesc) {
             this.uoMArticleDesc = uoMArticleDesc;
+        }
+
+        public String getLangKeyIso() {
+            return langKeyIso;
+        }
+
+        public void setLangKeyIso(String langKeyIso) {
+            this.langKeyIso = langKeyIso;
         }
     }
 
@@ -468,6 +481,17 @@ public class I0016Message {
     public static class ArticleDescription {
         @XStreamAlias("ArticleDesc")
         private String articleDesc;
+
+        public String getLangKeyIso() {
+            return langKeyIso;
+        }
+
+        public void setLangKeyIso(final String langKeyIso) {
+            this.langKeyIso = langKeyISO;
+        }
+
+        @XStreamAlias("LangKeyISO")
+        private String langKeyIso;
 
         public String getArticleDesc() {
             return articleDesc;

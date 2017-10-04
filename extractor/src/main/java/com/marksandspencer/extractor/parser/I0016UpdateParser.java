@@ -132,6 +132,7 @@ public class I0016UpdateParser {
 			final Product.Description description = new Product.Description();
 			description.setTextDescType(Product.TextDescType.LONG);
 			description.setTextDesc(article.getArticleDescription().getArticleDesc());
+			description.setTextLanguage(article.getArticleDescription().getLangKeyISO());
 			productDescriptions.add(description);
 		}
 		// check if there is a base UoM
@@ -145,6 +146,7 @@ public class I0016UpdateParser {
 						final Product.Description description = new Product.Description();
 						description.setTextDesc(uom.getUoMArtText().getUoMArticleDesc());
 						description.setTextDescType(Product.TextDescType.TILL);
+						description.setTextLanguage(uom.getUoMArtText().getLangKeyIso());
 						productDescriptions.add(description);
 					}
 				}
