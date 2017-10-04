@@ -104,6 +104,9 @@ public class I0016UpdateParser {
 		product.setBarcodes(findBarcodes(article));
 		product.setSize(findSize(article));
 		product.setEcomExclusive(findIfEcomExclusive(article.getEcomExclusiveIndicator()));
+		// If barcode indicator comes as "X" or x set as true , else set as false
+		product.setBarcodeIndicator(StringUtils.equalsIgnoreCase(article.getBarcodeIndicator() , "X"));
+
 
 		if (notEmptyCollection(article.getHierarchyLevel())) {
 			for (I0016Message.HierarchyLevel hierarchyLevel : article.getHierarchyLevel()) {
@@ -197,7 +200,7 @@ public class I0016UpdateParser {
 	}
 
 	private Product.Size findSize(final I0016Message.Article article) {
-		Product.Size size = new Product.Size();
+		final Product.Size size = new Product.Size();
 		size.setPrimarySizeDesc(trimField(article.getPrimarySizeDesc()));
 		logger.info("Converting PrimarySizePosition to int");
 		size.setPrimarySizePosition(convertToInteger(trimField(article.getPrimarySizeIndex())));
@@ -216,7 +219,7 @@ public class I0016UpdateParser {
 		}
 	}
 
-	public double convertToDouble(String number) {
+	public double convertToDouble(final String number) {
 		if (number != null) {
 			try {
 				return Double.parseDouble(number);
@@ -228,7 +231,7 @@ public class I0016UpdateParser {
 		return 0.0;
 	}
 
-	public int convertToInteger(String number) {
+	public int convertToInteger(final String number) {
 		if (number != null) {
 			try {
 				return Integer.parseInt(number);

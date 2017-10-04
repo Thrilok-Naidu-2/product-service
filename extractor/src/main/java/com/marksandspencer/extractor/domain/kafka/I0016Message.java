@@ -33,7 +33,7 @@ public class I0016Message {
             return messageId;
         }
 
-        public void setMessageId(String messageId) {
+        public void setMessageId(final String messageId) {
             this.messageId = messageId;
         }
     }
@@ -173,6 +173,9 @@ public class I0016Message {
         private String ecomExclusiveIndicator;
 
 
+        @XStreamAlias("BarcodeReqInd")
+        private String barcodeIndicator;
+
 
 //Potentially useful later
 //        @XStreamImplicit(itemFieldName = "Characteristic")
@@ -289,7 +292,7 @@ public class I0016Message {
             return primarySizeDesc;
         }
 
-        public void setPrimarySizeDesc(String primarySizeDesc) {
+        public void setPrimarySizeDesc(final String primarySizeDesc) {
             this.primarySizeDesc = primarySizeDesc;
         }
 
@@ -297,7 +300,7 @@ public class I0016Message {
             return secondarySizeDesc;
         }
 
-        public void setSecondarySizeDesc(String secondarySizeDesc) {
+        public void setSecondarySizeDesc(final String secondarySizeDesc) {
             this.secondarySizeDesc = secondarySizeDesc;
         }
 
@@ -305,7 +308,7 @@ public class I0016Message {
             return primarySizeIndex;
         }
 
-        public void setPrimarySizeIndex(String primarySizeIndex) {
+        public void setPrimarySizeIndex(final String primarySizeIndex) {
             this.primarySizeIndex = primarySizeIndex;
         }
 
@@ -313,7 +316,7 @@ public class I0016Message {
             return secondarySizeIndex;
         }
 
-        public void setSecondarySizeIndex(String secondarySizeIndex) {
+        public void setSecondarySizeIndex(final String secondarySizeIndex) {
             this.secondarySizeIndex = secondarySizeIndex;
         }
 
@@ -321,7 +324,7 @@ public class I0016Message {
             return colourDesc;
         }
 
-        public void setColourDesc(String colourDesc) {
+        public void setColourDesc(final String colourDesc) {
             this.colourDesc = colourDesc;
         }
 
@@ -329,7 +332,7 @@ public class I0016Message {
             return ecomExclusiveIndicator;
         }
 
-        public void setEcomExclusiveIndicator(String ecomExclusiveIndicator) {
+        public void setEcomExclusiveIndicator(final String ecomExclusiveIndicator) {
             this.ecomExclusiveIndicator = ecomExclusiveIndicator;
         }
 
@@ -337,7 +340,7 @@ public class I0016Message {
             return assortmentListType;
         }
 
-        public void setAssortmentListType(String assortmentListType) {
+        public void setAssortmentListType(final String assortmentListType) {
             this.assortmentListType = assortmentListType;
         }
 
@@ -365,6 +368,17 @@ public class I0016Message {
 //        public void setCharacteristics(List<Characteristic>  characteristics) {
 //            this.characteristics = characteristics;
 //        }
+
+
+        public String getBarcodeIndicator() {
+            return barcodeIndicator;
+        }
+
+        public void setBarcodeIndicator(final String barcodeIndicator) {
+            this.barcodeIndicator = barcodeIndicator;
+        }
+
+
     }
 
     public static class Ean {
@@ -386,7 +400,7 @@ public class I0016Message {
             return intlArticleNoCat;
         }
 
-        public void setIntlArticleNoCat(String intlArticleNoCat) {
+        public void setIntlArticleNoCat(final String intlArticleNoCat) {
             this.intlArticleNoCat = intlArticleNoCat;
         }
     }
