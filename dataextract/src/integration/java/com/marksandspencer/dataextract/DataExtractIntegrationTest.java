@@ -1,10 +1,11 @@
 package com.marksandspencer.dataextract;
 
 import com.marksandspencer.dataextract.configuration.DataExtractBlobContext;
+import com.marksandspencer.dataextract.configuration.FullExtractConfig;
 import com.marksandspencer.dataextract.configuration.ProductConfig;
+import com.marksandspencer.dataextract.domain.Product;
 import com.marksandspencer.dataextract.domain.status.DataExtractStatus;
 import com.marksandspencer.dataextract.domain.status.ExtractStatus;
-import com.marksandspencer.dataextract.domain.Product;
 import com.marksandspencer.dataextract.repository.DataExtractStatusRepository;
 import com.marksandspencer.dataextract.repository.ProductRepository;
 import com.marksandspencer.dataextract.testutils.ProductFactory;
@@ -28,7 +29,6 @@ import java.net.URLDecoder;
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
 
-import static com.marksandspencer.dataextract.configuration.Constant.EXTRACT_NAME;
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.COMPLETED;
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.FAILED;
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.STARTED;
@@ -49,6 +49,8 @@ import static org.springframework.boot.test.context.SpringBootTest.WebEnvironmen
 @TestPropertySource(properties = {"security.basic.enabled = false"})
 @ActiveProfiles("test")
 public class DataExtractIntegrationTest {
+
+    private static final String EXTRACT_NAME = FullExtractConfig.EXTRACT_STATUS_RECORD_NAME;
 
     private static final int HTTP_CODE_OK = 200;
 
