@@ -21,8 +21,8 @@
             <EAN13>null</EAN13>
             <SHORTCODE>null</SHORTCODE>
         </barcodes>
-        <assortmentListType>Outlet</assortmentListType>
         <status>Production</status>
+        <assortmentListType>Outlet</assortmentListType>
         <productType>Z004</productType>
         <createdTimestamp/>
         <strokeNumber>5467</strokeNumber>
@@ -58,8 +58,8 @@
             <EAN13>null</EAN13>
             <SHORTCODE>null</SHORTCODE>
         </barcodes>
+        <status>05</status>
         <assortmentListType>Outlet</assortmentListType>
-        <status>Production</status>
         <productType>Z002</productType>
         <createdTimestamp/>
         <strokeNumber>5467</strokeNumber>
@@ -72,5 +72,9 @@
             <secondarySizePosition>01</secondarySizePosition>
             <secondarySizeDesc>secondary</secondarySizeDesc>
         </size>
+        <season>
+            <season>Summer</season>
+            <year>2017</year>
+        </season>
     </product>
 </products>
