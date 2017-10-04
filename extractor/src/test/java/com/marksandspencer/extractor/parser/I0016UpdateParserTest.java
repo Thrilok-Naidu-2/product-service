@@ -33,10 +33,6 @@ public class I0016UpdateParserTest {
 
 	private final String barcodeLong = "1231231231231";
 
-	//	@BeforeClass
-//	public void setup() {
-//		i0016UpdateParser = new i0016UpdateParser();
-//	}
 	private I0016UpdateParser i0016UpdateParser = new I0016UpdateParser();
 
 	@Test
@@ -191,6 +187,18 @@ public class I0016UpdateParserTest {
 		sapMessage.getPayload().getArticleHeader().getArticle().add(article);
 		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
 		assertTrue("ColourCode should not have any whitespace.", "red".equals(resultProductList.get(1).getColourDesc()));
+	}
+
+	@Test
+	public void checkSeasonCorrect() {
+		final I0016Message sapMessage = I0016MessageCreatorHelper.createBareMinimumI0016Message();
+		final I0016Message.Article article = I0016MessageCreatorHelper.createBareMinimumArticle();
+		sapMessage.getPayload().getArticleHeader().getArticle().add(article);
+		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
+		resultProductList.forEach(p -> {
+			assertTrue(p.getSeason().getSeason().equals(Product.SeasonCode.WI.toString()));
+			assertTrue(p.getSeason().getYear().equals("2017"));
+		});
 	}
 
 	@Test

@@ -6,6 +6,8 @@ import com.marksandspencer.extractor.domain.persistence.Product;
 import com.marksandspencer.extractor.domain.persistence.ProductCustomTax;
 import com.marksandspencer.extractor.domain.persistence.ProductRestrictions;
 
+
+import com.marksandspencer.extractor.domain.persistence.ProductSeason;
 import com.marksandspencer.helper.product.ParserUtils;
 import org.apache.commons.lang.StringUtils;
 import org.slf4j.Logger;
@@ -47,9 +49,11 @@ public class I0016UpdateParser {
 			final Product product = createProduct(message, article);
 			final ProductCustomTax productCustomTax = createProductCustomTax(article);
 			final ProductRestrictions productRestrictions = createProductRestrictions(article);
+			final ProductSeason productSeason = createSeason(article);
 
 			product.setProductCustomTax(productCustomTax);
 			product.setProductRestrictions(productRestrictions);
+			product.setSeason(productSeason);
 			return product;
 		} catch (Exception e) {
 			logger.error("Article could not be parsed", e);
@@ -80,6 +84,33 @@ public class I0016UpdateParser {
 		return productRestrictions;
 	}
 
+
+	private ProductSeason createSeason(final I0016Message.Article article) {
+		// convert  season to the ProductSeason domain object
+		List<ProductSeason> productSeasonList = article.getSeasonList()
+				.stream()
+				.filter(s -> s.getSeason() != null)
+				.map(i0016Season -> new ProductSeason(getSeasonCodeFromEnum(i0016Season), i0016Season.getSeasonYear()))
+				.collect(Collectors.toList());
+
+		// sort to get the list starting at the latest season
+		productSeasonList.sort((ProductSeason ps1, ProductSeason ps2) -> {
+			int cmp = ps2.getYear().compareTo(ps1.getYear());
+			if (cmp == 0) {
+				cmp = ps2.getSeason().compareTo(ps1.getSeason());
+			}
+			return cmp;
+		});
+
+		return productSeasonList.get(0);
+	}
+
+
+	private String getSeasonCodeFromEnum(I0016Message.Season articleSeason) {
+		//get first 2 characters of season eg SP17 -> SP
+		return Product.SeasonCode.valueOf(articleSeason.getSeason().substring(0, 2)).toString();
+	}
+
 	private Product createProduct(final I0016Message i0016Message, final I0016Message.Article article) {
 		final I0016Message.ArticleHeader articleHeader = i0016Message.getPayload().getArticleHeader();
 		final Product product = new Product();
@@ -90,6 +121,7 @@ public class I0016UpdateParser {
 		product.setProductCategory(ProductConstants.productCategoryMap.get(article.getArticleCategory()));
 		product.setAssortmentListType(ProductConstants.assortmentListTypeMap.get(article.getAssortmentListType()));
 		product.setProductDescriptions(createProductDescriptions(article));
+		//product.setSeasons(createSeasons(article));
 		product.setParentProductId(articleHeader.getParentArticleNo());
 		product.setMerchandiseCat(articleHeader.getMerchandiseCat());
 		product.setProductType((ProductConstants.productTypeMap.get(articleHeader.getArticleType()) == null ? Product.ProductType.OTHER : ProductConstants.productTypeMap.get(articleHeader.getArticleType())));
