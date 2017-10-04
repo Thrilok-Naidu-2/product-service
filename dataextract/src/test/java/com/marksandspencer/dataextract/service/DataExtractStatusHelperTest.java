@@ -1,7 +1,7 @@
 package com.marksandspencer.dataextract.service;
 
 import com.marksandspencer.dataextract.domain.status.DataExtractStatus;
-import com.marksandspencer.dataextract.helper.ExtractTimeUtils;
+import com.marksandspencer.dataextract.helper.DataExtractTimeUtils;
 import com.marksandspencer.dataextract.repository.DataExtractStatusRepository;
 import org.junit.Before;
 import org.junit.Test;
@@ -35,7 +35,7 @@ public class DataExtractStatusHelperTest {
     private DataExtractStatusRepository dataExtractStatusRepository;
 
     @Mock
-    private ExtractTimeUtils extractTimeUtils;
+    private DataExtractTimeUtils dataExtractTimeUtils;
 
     @Mock
     private DataExtractStatus dataExtractStatus;
@@ -44,13 +44,13 @@ public class DataExtractStatusHelperTest {
 
     @Before
     public void setup() {
-        dataExtractStatusHelper = new DataExtractStatusHelper(dataExtractStatusRepository, extractTimeUtils, EXTRACT_NAME);
+        dataExtractStatusHelper = new DataExtractStatusHelper(dataExtractStatusRepository, dataExtractTimeUtils, EXTRACT_NAME);
     }
 
     @Test
     public void shouldSetStatusAndTimeForExistingStatusWhenSettingStatus() {
         when(dataExtractStatusRepository.findByExtractName(EXTRACT_NAME)).thenReturn(dataExtractStatus);
-        when(extractTimeUtils.getCurrentTime()).thenReturn(EXTRACT_TIME);
+        when(dataExtractTimeUtils.getCurrentTime()).thenReturn(EXTRACT_TIME);
 
         dataExtractStatusHelper.setExtractionStatus(COMPLETED);
 
@@ -64,7 +64,7 @@ public class DataExtractStatusHelperTest {
     @Test
     public void shouldCreateNewStatusIfDoesNotExistWhenSettingStatus() throws InterruptedException {
         when(dataExtractStatusRepository.findByExtractName(EXTRACT_NAME)).thenReturn(null);
-        when(extractTimeUtils.getCurrentTime()).thenReturn(EXTRACT_TIME);
+        when(dataExtractTimeUtils.getCurrentTime()).thenReturn(EXTRACT_TIME);
 
         DataExtractStatus dataExtractStatus = dataExtractStatusHelper.setExtractionStatus(IN_PROGRESS);
 
@@ -137,9 +137,9 @@ public class DataExtractStatusHelperTest {
 
     @Test
     public void shouldNeedNewExtractWhenLastGeneratedExtractHasExpired() {
-        when(extractTimeUtils.getCurrentTime()).thenReturn(Instant.now());
+        when(dataExtractTimeUtils.getCurrentTime()).thenReturn(Instant.now());
         final DataExtractStatus dataExtractStatus = new DataExtractStatus(EXTRACT_NAME, EXTRACT_TIME, COMPLETED);
-        when(extractTimeUtils.hasExpired(EXTRACT_TIME)).thenReturn(true);
+        when(dataExtractTimeUtils.hasExpired(EXTRACT_TIME)).thenReturn(true);
 
         final boolean needNewExtract = dataExtractStatusHelper.needNewExtract(dataExtractStatus);
 
@@ -148,9 +148,9 @@ public class DataExtractStatusHelperTest {
 
     @Test
     public void shouldNotNeedNewExtractWhenLastGeneratedExtractHasNotExpired() {
-        when(extractTimeUtils.getCurrentTime()).thenReturn(Instant.now());
+        when(dataExtractTimeUtils.getCurrentTime()).thenReturn(Instant.now());
         final DataExtractStatus dataExtractStatus = new DataExtractStatus(EXTRACT_NAME, EXTRACT_TIME, COMPLETED);
-        when(extractTimeUtils.hasExpired(EXTRACT_TIME)).thenReturn(false);
+        when(dataExtractTimeUtils.hasExpired(EXTRACT_TIME)).thenReturn(false);
 
         final boolean needNewExtract = dataExtractStatusHelper.needNewExtract(dataExtractStatus);
 

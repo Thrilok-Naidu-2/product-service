@@ -5,13 +5,13 @@ import java.time.temporal.ChronoUnit;
 
 import static org.springframework.util.Assert.notNull;
 
-public class ExtractTimeUtils {
+public class DataExtractTimeUtils {
 
     private final int extractInterval;
 
     private final int estimatedTimeToCreateInSec;
 
-    public ExtractTimeUtils(int extractInterval, int estimatedTimeToCreateInSec) {
+    public DataExtractTimeUtils(int extractInterval, int estimatedTimeToCreateInSec) {
         this.extractInterval = extractInterval;
         this.estimatedTimeToCreateInSec = estimatedTimeToCreateInSec;
     }
