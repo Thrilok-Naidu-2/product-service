@@ -35,6 +35,7 @@ import java.util.Map;
         "productType",
         "createdTimestamp",
         "strokeNumber",
+        "barcodeIndicator",
         "hierarchyLevel8",
         "colourCode",
         "colourDesc",
@@ -287,6 +288,7 @@ public class Product {
                 .append(barcodes, product.barcodes)
                 .append(status, product.status)
                 .append(strokeNumber, product.strokeNumber)
+                .append(barcodeIndicator, product.barcodeIndicator)
                 .append(hierarchyLevel8, product.hierarchyLevel8)
                 .append(colourCode, product.colourCode)
                 .append(colourDesc, product.colourDesc)
@@ -311,6 +313,7 @@ public class Product {
                 .append(barcodes)
                 .append(status)
                 .append(strokeNumber)
+                .append(barcodeIndicator)
                 .append(hierarchyLevel8)
                 .append(colourCode)
                 .append(colourDesc)
@@ -335,6 +338,7 @@ public class Product {
                 + ", barcodes=" + barcodes
                 + ", status='" + status + '\''
                 + ", strokeNumber='" + strokeNumber + '\''
+                + ", barcodeIndicator='" + barcodeIndicator + '\''
                 + ", hierarchyLevel8='" + hierarchyLevel8 + '\''
                 + ", colourCode='" + colourCode + '\''
                 + ", colourDesc='" + colourDesc + '\''
