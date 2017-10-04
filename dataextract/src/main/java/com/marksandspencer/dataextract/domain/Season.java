@@ -3,15 +3,15 @@ package com.marksandspencer.dataextract.domain;
 
 public class Season {
 
-	private Product.SeasonCode season;
+	private String season;
 
 	private String year;
 
-	public Product.SeasonCode getSeason() {
+	public String getSeason() {
 		return season;
 	}
 
-	public void setSeason(final Product.SeasonCode season) {
+	public void setSeason(final String season) {
 		this.season = season;
 	}
 
@@ -23,7 +23,7 @@ public class Season {
 		this.year = year;
 	}
 
-	public Season(final Product.SeasonCode season, final String year) {
+	public Season(final String season, final String year) {
 		this.season = season;
 		this.year = year;
 	}

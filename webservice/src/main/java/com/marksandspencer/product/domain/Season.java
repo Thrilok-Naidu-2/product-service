@@ -3,16 +3,18 @@ package com.marksandspencer.product.domain;
 
 public class Season {
 
-	private Product.SeasonCode season;
+	private String season;
 
 	private String year;
 
-	public Product.SeasonCode getSeason() {
-		return season;
+
+	public Season(final String season, final String year) {
+		this.season = season;
+		this.year = year;
 	}
 
-	public void setSeason(final Product.SeasonCode season) {
-		this.season = season;
+	public String getSeason() {
+		return season;
 	}
 
 	public String getYear() {
@@ -23,41 +25,44 @@ public class Season {
 		this.year = year;
 	}
 
-	public Season(final Product.SeasonCode season, final String year) {
-		this.season = season;
-		this.year = year;
-	}
-
-	@Override
-	public String toString() {
-		return "ProductSeason{"
-				+ "season='" + season + '\''
-				+ ", year='" + year + '\''
-				+ '}';
-	}
-
 	@Override
 	public boolean equals(final Object o) {
 		if (this == o) {
+
 			return true;
 		}
 		if (o == null || getClass() != o.getClass()) {
 			return false;
 		}
 
-		final Season that = (Season) o;
+		final Season season1 = (Season) o;
 
-		if (season != null ? !season.equals(that.season) : that.season != null) {
+		if (season != season1.season) {
 			return false;
 		}
-		return year != null ? year.equals(that.year) : that.year == null;
+		return year.equals(season1.year);
 	}
 
 	@Override
 	public int hashCode() {
-		int result = season != null ? season.hashCode() : 0;
-		result = 31 * result + (year != null ? year.hashCode() : 0);
+		int result = season.hashCode();
+		result = 31 * result + year.hashCode();
 		return result;
 	}
+
+	public void setSeason(final String season) {
+		this.season = season;
+	}
+
+	@Override
+	public String toString() {
+		return "Season{"
+				+ "season='" + season + '\''
+				+ ", year='" + year + '\''
+				+ '}';
+
+	}
+
+
 
 }

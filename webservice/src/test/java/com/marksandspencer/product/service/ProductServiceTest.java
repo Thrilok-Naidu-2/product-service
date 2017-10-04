@@ -105,6 +105,8 @@ public class ProductServiceTest {
 
 	private static final String PARAMETER_FILTER_VALUE = "filterValue";
 
+	private static final String SUMMER = "Summer";
+
 	private final PageRequest defaultPageRequest = new PageRequest(PAGE_NO, PAGE_SIZE);
 
 	private final Page<Product> defaultPageProductsList = new PageImpl<>(ProductFactory.getPageProductsList().getContent(), defaultPageRequest, PAGE_TOTAL_ELEMENTS);
@@ -156,6 +158,8 @@ public class ProductServiceTest {
         assertThat(product.getProductType(), is(PRODUCT_TYPE));
         assertThat(product.getProductDescriptions().get(0).getTextDesc(), is(PRODUCT_DESCRIPTION));
         assertThat(product.getProductCategory(), is(PRODUCT_CATEGORY));
+        assertThat(product.getSeason().getSeason(), is(SUMMER));
+		assertThat(product.getSeason().getYear(), is("2017"));
     }
 
 	@Test

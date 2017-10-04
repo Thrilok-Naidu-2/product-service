@@ -630,33 +630,55 @@ public class Product {
         }
     }
 
-    @XmlEnum
+ /*   @XmlEnum
     public enum SeasonCode {
-        SP {
-            @Override
-            public String toString() {
-                return "Spring";
-            }
+        SP("Spring"),
+        SU("Summer"),
+        AU("Autumn"),
+        WI("Winter");
 
-        },
-        SU {
-            @Override
-            public String toString() {
-                return "Summer";
-            }
-        },
-        AU {
-            @Override
-            public String toString() {
-                return "Autumn";
-            }
-        },
-        WI {
-            @Override
-            public String toString() {
-                return "Winter";
-            }
+        private String value;
 
+        private static final Map<String, Product.SeasonCode> CONSTANTS = new HashMap<String, Product.SeasonCode>();
+
+        static {
+            for (Product.SeasonCode c : values()) {
+                CONSTANTS.put(c.value, c);
+            }
         }
-    }
+
+
+        SeasonCode(final String value) {
+            this.value = value;
+        }
+
+
+        *//**
+         * Map the string values of SeasonCode types to the enum.
+         *
+         * @param value
+         * 		string name of the state
+         * @return State enum matching the ProductType type
+         *//*
+        @JsonCreator
+        public static Product.SeasonCode fromValue(final String value) {
+            final Product.SeasonCode constant = CONSTANTS.get(value);
+            if (constant == null) {
+                throw new IllegalArgumentException(value);
+            } else {
+                return constant;
+            }
+        }
+
+        @Override
+        public String toString() {
+            return this.value;
+        }
+
+        @JsonValue
+        public String value() {
+            return this.value;
+        }
+
+    }*/
 }

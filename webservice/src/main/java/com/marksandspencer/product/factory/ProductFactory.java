@@ -3,17 +3,16 @@ package com.marksandspencer.product.factory;
 import com.marksandspencer.product.domain.Group;
 import com.marksandspencer.product.domain.Product;
 import com.marksandspencer.product.domain.ProductDescription;
-import com.marksandspencer.product.domain.ProductForm;
 import com.marksandspencer.product.domain.ProductListing;
+import com.marksandspencer.product.domain.Season;
 import com.marksandspencer.product.domain.wrappers.response.GroupList;
-import org.apache.commons.lang3.StringUtils;
 import org.springframework.data.domain.PageImpl;
 
 import java.time.Instant;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.UUID;
+
 
 public class ProductFactory {
 
@@ -236,44 +235,10 @@ public class ProductFactory {
 		size.setSecondarySizeDesc("secondary");
 		size.setSecondarySizePosition(1);
 		product.setSize(size);
+		product.setSeason(new Season("Summer", "2017"));
 		return product;
 	}
 
-	public static Product createProduct(final ProductForm productForm) {
-		final Product product = new Product();
-		if (StringUtils.isNotEmpty(productForm.getProductId())) {
-			product.setProductId(productForm.getProductId());
-		} else {
-			product.setProductId("ID : " + UUID.randomUUID());
-		}
-		final ProductDescription description_1 = new ProductDescription();
-		description_1.setTextDesc(productForm.getProductDescription());
-		description_1.setTextDescType(ProductDescription.TextDescType.LONG);
-		final List<ProductDescription> descriptionList_1 = new ArrayList<>();
-		descriptionList_1.add(description_1);
-		product.setProductDescriptions(descriptionList_1);
-		product.setProductCategory("Single article");
-		product.setParentProductId("1-2-1");
-		product.setMerchandiseCat("Womenswear");
-		final Product.Barcodes barcodes_2 = new Product.Barcodes();
-		barcodes_2.setUpc("06478638");
-		product.setBarcodes(barcodes_2);
-		product.setStatus("01");
-		product.setProductType(productForm.getProductType());
-		product.setStrokeNumber("100");
-		product.setHierarchyLevel8("G10-1000T");
-		product.setColourCode(COLOUR_CODE);
-		product.setProductType(productForm.getProductType());
-		product.setCreatedTimestamp(getFormattedTimestamp());
-		final Product.Size size =  new Product.Size();
-		size.setPrimarySizeDesc("primary");
-		size.setPrimarySizePosition(0);
-		size.setSecondarySizeDesc("secondary");
-		size.setSecondarySizePosition(1);
-		product.setSize(size);
-		product.setColourDesc("RED");
-		return product;
-	}
 
 	private static Instant getFormattedTimestamp() {
         return Instant.now();

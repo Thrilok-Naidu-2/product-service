@@ -3,15 +3,15 @@ package com.marksandspencer.extractor.domain.persistence;
 
 public class ProductSeason {
 
-	private Product.SeasonCode season;
+	private String season;
 
 	private String year;
 
-	public Product.SeasonCode getSeason() {
-		return season;
+	public String getSeason() {
+		return season.toString();
 	}
 
-	public void setSeason(final Product.SeasonCode season) {
+	public void setSeason(final String season) {
 		this.season = season;
 	}
 
@@ -23,7 +23,7 @@ public class ProductSeason {
 		this.year = year;
 	}
 
-	public ProductSeason(final Product.SeasonCode season, final String year) {
+	public ProductSeason(final String season, final String year) {
 		this.season = season;
 		this.year = year;
 	}

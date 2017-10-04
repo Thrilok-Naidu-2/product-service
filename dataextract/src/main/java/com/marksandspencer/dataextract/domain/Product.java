@@ -726,35 +726,6 @@ public class Product {
         }
     }
 
-    @XmlEnum
-    public enum SeasonCode {
-        SP {
-            @Override
-            public String toString() {
-                return "Spring";
-            }
-
-        },
-        SU {
-            @Override
-            public String toString() {
-                return "Summer";
-            }
-        },
-        AU {
-            @Override
-            public String toString() {
-                return "Autumn";
-            }
-        },
-        WI {
-            @Override
-            public String toString() {
-                return "Winter";
-            }
-
-        }
-    }
 }
 
 
