@@ -36,4 +36,8 @@
         <secondarySizePosition>01</secondarySizePosition>
         <secondarySizeDesc>secondary</secondarySizeDesc>
     </size>
+    <season>
+        <season>Summer</season>
+        <year>2017</year>
+    </season>
 </product>

@@ -107,6 +107,29 @@
                         </xs:all>
                     </xs:complexType>
                 </xs:element>
+                <xs:element name="season">
+                    <xs:complexType>
+                        <xs:sequence>
+                            <xs:element name="season" minOccurs="1">
+                                <xs:simpleType>
+                                    <xs:restriction base="xs:string">
+                                     <xs:enumeration value="Spring"/>
+                                        <xs:enumeration value="Summer"/>
+                                        <xs:enumeration value="Autumn"/>
+                                        <xs:enumeration value="Winter"/>
+                                    </xs:restriction>
+                                </xs:simpleType>
+                            </xs:element>
+                            <xs:element name="year" minOccurs="1">
+                                <xs:simpleType>
+                                    <xs:restriction base="xs:string">
+                                        <xs:pattern value="([12]\d{3})"/>
+                                    </xs:restriction>
+                                </xs:simpleType>
+                            </xs:element>
+                        </xs:sequence>
+                    </xs:complexType>
+                </xs:element>
             </xs:sequence>
         </xs:complexType>
     </xs:element>

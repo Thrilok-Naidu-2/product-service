@@ -42,7 +42,8 @@ import java.util.Map;
         "alcoholPercentage",
         "productRestrictions",
         "productCustomTax",
-        "size"
+        "size",
+        "season"
         })
 @Document(collection = "#{applicationConfig.getCollectionName()}")
 public class Product {
@@ -110,6 +111,9 @@ public class Product {
 
     @JsonProperty
     private Size size;
+
+    @JsonProperty
+    private Season season;
 
 
     public String getProductId() {
@@ -265,6 +269,13 @@ public class Product {
         this.barcodeIndicator = barcodeIndicator;
     }
 
+    public Season getSeason() {
+        return season;
+    }
+
+    public void setSeason(Season season) {
+        this.season = season;
+    }
     @Override
 	public boolean equals(final Object o) {
 		if (this == o) {
@@ -297,6 +308,7 @@ public class Product {
                 .append(alcoholPercentage, product.alcoholPercentage)
                 .append(productRestrictions, product.productRestrictions)
                 .append(size, product.size)
+                .append(season, product.season)
                 .isEquals();
     }
 
@@ -322,6 +334,7 @@ public class Product {
                 .append(alcoholPercentage)
                 .append(productRestrictions)
                 .append(size)
+                .append(season)
                 .toHashCode();
     }
 
@@ -346,7 +359,8 @@ public class Product {
                 + ", productDescriptions=" + productDescriptions
                 + ", alcoholPercentage='" + alcoholPercentage + '\''
                 + ", productRestrictions=" + productRestrictions + '\''
-                + ", size=" + size
+                + ", size=" + size + '\''
+                + ", season=" + season
                 + '}';
     }
 
@@ -725,6 +739,7 @@ public class Product {
             return this.value;
         }
     }
+
 }
 
 

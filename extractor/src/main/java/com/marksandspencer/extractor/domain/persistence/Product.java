@@ -23,45 +23,48 @@ import java.util.Map;
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @JsonPropertyOrder(
         {
-                "productId",
-                "productCategory",
-                "parentProductId",
-                "merchandiseCat",
-                "barcodes",
-                "status",
-                "assortmentListType",
-                "productType",
-                "createdTimestamp",
-                "strokeNumber",
-                "hierarchyLevel8",
-                "colourCode",
-                "colourDesc",
-                "outletProduct",
-                "productCustomTax",
-                "productDescriptions",
-                "size",
-                "isEcomExclusive"
+        "productId",
+        "productCategory",
+        "parentProductId",
+        "merchandiseCat",
+        "barcodes",
+        "status",
+        "assortmentListType",
+        "productType",
+        "createdTimestamp",
+        "strokeNumber",
+        "hierarchyLevel8",
+        "colourCode",
+        "colourDesc",
+        "outletProduct",
+        "productCustomTax",
+        "productDescriptions",
+        "size",
+        "isEcomExclusive",
+        "season"
+
         })
 @XmlType(propOrder =
         {
-                "productId",
-                "productCategory",
-                "parentProductId",
-                "merchandiseCat",
-                "barcodes",
-                "status",
-                "assortmentListType",
-                "productType",
-                "createdTimestamp",
-                "strokeNumber",
-                "hierarchyLevel8",
-                "colourCode",
-                "colourDesc",
-                "outletProduct",
-                "productCustomTax",
-                "productDescriptions",
-                "size",
-                "isEcomExclusive"
+        "productId",
+        "productCategory",
+        "parentProductId",
+        "merchandiseCat",
+        "barcodes",
+        "status",
+        "assortmentListType",
+        "productType",
+        "createdTimestamp",
+        "strokeNumber",
+        "hierarchyLevel8",
+        "colourCode",
+        "colourDesc",
+        "outletProduct",
+        "productCustomTax",
+        "productDescriptions",
+        "size",
+        "isEcomExclusive",
+        "season"
         })
 @XmlRootElement(name = "Article")
 // This is the annotation for MongoDB
@@ -156,6 +159,11 @@ public class Product {
     @JsonProperty
     @XStreamAlias("EcomExclusive")
     private boolean isEcomExclusive;
+
+    @JsonProperty
+    @XStreamAlias("Season")
+    private ProductSeason season;
+
 
     public String getProductId() {
         return productId;
@@ -386,6 +394,7 @@ public class Product {
                 .append(size)
                 .append(colourDesc)
                 .append(isEcomExclusive)
+                .append(season)
                 .toHashCode();
     }
 
@@ -413,7 +422,16 @@ public class Product {
                 + ", productRestrictions='" + productRestrictions + '\''
                 + ", size='" + size + '\''
                 + ", ecomExclusive='" + isEcomExclusive + '\''
+                + ", season='" + season + '\''
                 + '}';
+    }
+
+    public ProductSeason getSeason() {
+        return season;
+    }
+
+    public void setSeason(ProductSeason season) {
+        this.season = season;
     }
 
     public static class Description {
@@ -568,6 +586,37 @@ public class Product {
 
         public void setSecondarySizePosition(final int secondarySizePosition) {
             this.secondarySizePosition = secondarySizePosition;
+        }
+    }
+
+
+    @XmlEnum
+    public enum SeasonCode {
+        SP {
+            @Override
+            public String toString() {
+                return "Spring";
+            }
+
+        },
+        SU {
+            @Override
+            public String toString() {
+                return "Summer";
+            }
+        },
+        AU {
+            @Override
+            public String toString() {
+                return "Autumn";
+            }
+        },
+        WI {
+            @Override
+            public String toString() {
+                return "Winter";
+            }
+
         }
     }
 
