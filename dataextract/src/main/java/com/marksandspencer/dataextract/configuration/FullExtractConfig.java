@@ -5,7 +5,7 @@ import com.marksandspencer.blob.service.BlobManager;
 import com.marksandspencer.blob.service.CloudBlobService;
 import com.marksandspencer.dataextract.controller.ResponseBuilder;
 import com.marksandspencer.dataextract.helper.DataExtractTimeUtils;
-import com.marksandspencer.dataextract.helper.ExtractUtility;
+import com.marksandspencer.dataextract.helper.DataExtractUtils;
 import com.marksandspencer.dataextract.repository.DataExtractStatusRepository;
 import com.marksandspencer.dataextract.service.AsyncExtractor;
 import com.marksandspencer.dataextract.service.DataExtractService;
@@ -45,8 +45,8 @@ public class FullExtractConfig {
 	}
 
 	@Bean
-	public ExtractUtility extractUtilityForFullExtract() {
-		return new ExtractUtility(TEMP_FILE_PREFIX);
+	public DataExtractUtils fullExtractDataExtractUtils() {
+		return new DataExtractUtils(TEMP_FILE_PREFIX);
 	}
 
 	@Bean

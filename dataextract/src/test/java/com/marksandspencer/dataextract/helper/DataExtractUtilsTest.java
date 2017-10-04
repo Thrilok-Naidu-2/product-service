@@ -19,7 +19,7 @@ import static java.util.Arrays.asList;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.fail;
 
-public class ExtractUtilityTest {
+public class DataExtractUtilsTest {
 
     public static final String TEST_TEXT_1 = "[{test:11},{test:12}]";
 
@@ -27,11 +27,11 @@ public class ExtractUtilityTest {
 
     public static final String MERGED_TEST_TEXT = "[{test:11},{test:12},{test:21},{test:22}]";
 
-    private ExtractUtility extractUtility;
+    private DataExtractUtils dataExtractUtils;
 
     @Before
     public void setup() {
-        extractUtility = new ExtractUtility("tempFilePrefix");
+        dataExtractUtils = new DataExtractUtils("tempFilePrefix");
     }
 
     @Test
@@ -39,7 +39,7 @@ public class ExtractUtilityTest {
 
         final List<Product> productList = asList(ProductFactory.getDefaultProduct());
 
-        final String jsonFile = extractUtility.createJsonFile(productList);
+        final String jsonFile = dataExtractUtils.createJsonFile(productList);
 
         final List<Product> jsonFileContent = deserialize(jsonFile);
 
@@ -55,7 +55,7 @@ public class ExtractUtilityTest {
         String tempfile1Path = createTempFileWithContent(TEST_TEXT_1);
         String tempfile2Path = createTempFileWithContent(TEST_TEXT_2);
 
-        String mergedFilePath = extractUtility.mergeJsonArrayChunkFiles(asList(tempfile1Path, tempfile2Path));
+        String mergedFilePath = dataExtractUtils.mergeJsonArrayChunkFiles(asList(tempfile1Path, tempfile2Path));
 
         assertFileContent(mergedFilePath, MERGED_TEST_TEXT);
 
@@ -70,7 +70,7 @@ public class ExtractUtilityTest {
 
         String tempfile1Path = createTempFileWithContent(TEST_TEXT_1);
 
-        String mergedFilePath = extractUtility.mergeJsonArrayChunkFiles(asList(tempfile1Path));
+        String mergedFilePath = dataExtractUtils.mergeJsonArrayChunkFiles(asList(tempfile1Path));
 
         assertFileContent(mergedFilePath, TEST_TEXT_1);
 
@@ -85,7 +85,7 @@ public class ExtractUtilityTest {
         String tempfile1Path = createTempFileWithContent(TEST_TEXT_1);
         new File(tempfile1Path).delete();
 
-        extractUtility.mergeJsonArrayChunkFiles(asList(tempfile1Path));
+        dataExtractUtils.mergeJsonArrayChunkFiles(asList(tempfile1Path));
     }
 
     @Test
@@ -96,7 +96,7 @@ public class ExtractUtilityTest {
         new File(tempfile1Path).setReadable(false);
 
         try {
-            extractUtility.mergeJsonArrayChunkFiles(asList(tempfile1Path));
+            dataExtractUtils.mergeJsonArrayChunkFiles(asList(tempfile1Path));
             fail("IllegalArgumentException expected");
         } catch (IllegalArgumentException exception) {
             new File(tempfile1Path).delete();

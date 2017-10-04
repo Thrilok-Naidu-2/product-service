@@ -15,7 +15,7 @@ import static org.apache.commons.lang3.StringUtils.stripEnd;
 import static org.apache.commons.lang3.StringUtils.stripStart;
 import static org.springframework.util.Assert.notNull;
 
-public class ExtractUtility {
+public class DataExtractUtils {
 
 	private final Log logger = LogFactory.getLog(getClass());
 
@@ -25,7 +25,7 @@ public class ExtractUtility {
 
 	private final String tempFilePrefix;
 
-	public ExtractUtility(final String tempFilePrefix) {
+	public DataExtractUtils(final String tempFilePrefix) {
 		this.tempFilePrefix = tempFilePrefix;
 	}
 

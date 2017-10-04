@@ -2,7 +2,7 @@ package com.marksandspencer.dataextract.service;
 
 import com.marksandspencer.dataextract.domain.Product;
 import com.marksandspencer.dataextract.exception.RuntimeExceptionWrapper;
-import com.marksandspencer.dataextract.helper.ExtractUtility;
+import com.marksandspencer.dataextract.helper.DataExtractUtils;
 import com.marksandspencer.dataextract.repository.ProductRepository;
 import org.apache.commons.logging.Log;
 import org.apache.commons.logging.LogFactory;
@@ -21,12 +21,12 @@ public class ChunkExtractor {
 
 	private final ProductRepository productRepository;
 
-	private final ExtractUtility extractUtility;
+	private final DataExtractUtils dataExtractUtils;
 
 	@Autowired
-	public ChunkExtractor(final ProductRepository productRepository, final ExtractUtility extractUtility) {
+	public ChunkExtractor(final ProductRepository productRepository, final DataExtractUtils dataExtractUtils) {
 		this.productRepository = productRepository;
-		this.extractUtility = extractUtility;
+		this.dataExtractUtils = dataExtractUtils;
 	}
 
 	public void extractChunk(Pageable chunkRequest, ConcurrentHashMap<Pageable, String> chunksWithExtractFiles) {
@@ -35,7 +35,7 @@ public class ChunkExtractor {
 
 			List<Product> products = productsChunk.getContent();
 
-			String jsonExtractFilePath = extractUtility.createJsonFile(products);
+			String jsonExtractFilePath = dataExtractUtils.createJsonFile(products);
 			logger.debug("Extract file for chunk [" + chunkRequest.getPageNumber() + "]: " + jsonExtractFilePath);
 
 			chunksWithExtractFiles.put(chunkRequest, jsonExtractFilePath);

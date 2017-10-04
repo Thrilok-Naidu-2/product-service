@@ -4,7 +4,7 @@ import com.marksandspencer.blob.service.BlobManager;
 import com.marksandspencer.dataextract.configuration.DataExtractBlobContext;
 import com.marksandspencer.dataextract.configuration.ProductConfig;
 import com.marksandspencer.dataextract.exception.NoExtractCreatedException;
-import com.marksandspencer.dataextract.helper.ExtractUtility;
+import com.marksandspencer.dataextract.helper.DataExtractUtils;
 import org.apache.commons.logging.Log;
 import org.apache.commons.logging.LogFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -37,7 +37,7 @@ public class AsyncExtractor {
 
 	private final FailSafeDataExtractStatusHelper statusHelper;
 
-	private final ExtractUtility extractUtility;
+	private final DataExtractUtils dataExtractUtils;
 
 	private final Chunker chunker;
 
@@ -50,14 +50,14 @@ public class AsyncExtractor {
 			BlobManager blobManager,
 			DataExtractBlobContext blobContext,
 			FailSafeDataExtractStatusHelper statusHelper,
-			ExtractUtility extractUtility,
+			DataExtractUtils dataExtractUtils,
 			Chunker chunker,
 			FailSafeChunkExtractor chunkExtractor,
 			ProductConfig productConfig) {
 		this.blobManager = blobManager;
 		this.blobContext = blobContext;
 		this.statusHelper = statusHelper;
-		this.extractUtility = extractUtility;
+		this.dataExtractUtils = dataExtractUtils;
 		this.chunker = chunker;
 		this.chunkExtractor = chunkExtractor;
 		this.productConfig = productConfig;
@@ -85,7 +85,7 @@ public class AsyncExtractor {
 
 			List<String> chunkExtractFilesInOrder = chunker.getChunkExtractFilesInOrder(chunksWithExtractFiles);
 
-			String mergedExtractFile = extractUtility.mergeJsonArrayChunkFiles(chunkExtractFilesInOrder);
+			String mergedExtractFile = dataExtractUtils.mergeJsonArrayChunkFiles(chunkExtractFilesInOrder);
 
 			logger.debug("Uploading merged extract: " + mergedExtractFile);
 			blobManager.uploadFile(mergedExtractFile);
@@ -107,7 +107,7 @@ public class AsyncExtractor {
 		if (productConfig.isDeleteTempFiles()) {
 			Set<String> filesToDelete = new HashSet<>(chunkExtractFiles);
 			filesToDelete.add(mergedExtractFile);
-			extractUtility.deleteFilesIgnoreError(filesToDelete);
+			dataExtractUtils.deleteFilesIgnoreError(filesToDelete);
 		}
 	}
 

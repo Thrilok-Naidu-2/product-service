@@ -5,7 +5,7 @@ import com.marksandspencer.dataextract.configuration.DataExtractBlobContext;
 import com.marksandspencer.dataextract.configuration.ProductConfig;
 import com.marksandspencer.dataextract.domain.Product;
 import com.marksandspencer.dataextract.exception.NoExtractCreatedException;
-import com.marksandspencer.dataextract.helper.ExtractUtility;
+import com.marksandspencer.dataextract.helper.DataExtractUtils;
 import com.marksandspencer.dataextract.testutils.ProductFactory;
 import org.junit.Assert;
 import org.junit.Before;
@@ -50,7 +50,7 @@ public class AsyncExtractorTest {
     private FailSafeDataExtractStatusHelper statusHelper;
 
     @Mock
-    private ExtractUtility extractUtility;
+    private DataExtractUtils dataExtractUtils;
 
     @Mock
     private Chunker chunker;
@@ -151,7 +151,7 @@ public class AsyncExtractorTest {
         when(productConfig.getQueryThreadNo()).thenReturn(2);
         when(blobContext.getEstimatedTimeToCreateInSec()).thenReturn(1);
         when(chunker.getChunkExtractFilesInOrder(any(ConcurrentHashMap.class))).thenReturn(chunkExtractFilesInOrder);
-        when(extractUtility.mergeJsonArrayChunkFiles(chunkExtractFilesInOrder)).thenReturn(mergedExtractFile);
+        when(dataExtractUtils.mergeJsonArrayChunkFiles(chunkExtractFilesInOrder)).thenReturn(mergedExtractFile);
         when(productConfig.isDeleteTempFiles()).thenReturn(true);
     }
 
@@ -160,7 +160,7 @@ public class AsyncExtractorTest {
     }
 
     private void assertSuccessFor(boolean forChunkExtractor, boolean forChunker, boolean forBlobManager, boolean forStatusHelper, boolean forExtractUtility) {
-        InOrder inOrder = inOrder(chunkExtractor, chunker, blobManager, statusHelper, extractUtility);
+        InOrder inOrder = inOrder(chunkExtractor, chunker, blobManager, statusHelper, dataExtractUtils);
 
         if (forChunkExtractor) {
             inOrder.verify(chunkExtractor, times(1)).extractChunkRetryIfFails(eq(chunkRequest1), any(ConcurrentHashMap.class));
@@ -183,7 +183,7 @@ public class AsyncExtractorTest {
 
         if (forExtractUtility) {
             ArgumentCaptor<Collection> argument = ArgumentCaptor.forClass(Collection.class);
-            inOrder.verify(extractUtility).deleteFilesIgnoreError(argument.capture());
+            inOrder.verify(dataExtractUtils).deleteFilesIgnoreError(argument.capture());
             Assert.assertEquals(chunkExtractFilesInOrder.size() + 1, argument.getValue().size());
         }
     }

@@ -2,7 +2,7 @@ package com.marksandspencer.dataextract.service;
 
 import com.marksandspencer.dataextract.domain.Product;
 import com.marksandspencer.dataextract.exception.RuntimeExceptionWrapper;
-import com.marksandspencer.dataextract.helper.ExtractUtility;
+import com.marksandspencer.dataextract.helper.DataExtractUtils;
 import com.marksandspencer.dataextract.repository.ProductRepository;
 import org.junit.Test;
 import org.junit.runner.RunWith;
@@ -28,7 +28,7 @@ public class ChunkExtractorTest {
 	private ProductRepository productRepository;
 
 	@Mock
-	private ExtractUtility extractUtility;
+	private DataExtractUtils dataExtractUtils;
 
 	@InjectMocks
 	private ChunkExtractor chunkExtractor;
@@ -48,7 +48,7 @@ public class ChunkExtractorTest {
 	public void extractChunk_success() throws IOException {
 		when(productRepository.findAll(chunkRequest)).thenReturn(productsChunk);
 		when(productsChunk.getContent()).thenReturn(products);
-		when(extractUtility.createJsonFile(products)).thenReturn(JSON_EXTRACT_FILE_PATH);
+		when(dataExtractUtils.createJsonFile(products)).thenReturn(JSON_EXTRACT_FILE_PATH);
 
 		chunkExtractor.extractChunk(chunkRequest, chunksWithExtractFiles);
 
@@ -60,7 +60,7 @@ public class ChunkExtractorTest {
 	public void extractChunk_throwsRuntimeExceptionForCheckedExceptions() throws IOException {
 		when(productRepository.findAll(chunkRequest)).thenReturn(productsChunk);
 		when(productsChunk.getContent()).thenReturn(products);
-		when(extractUtility.createJsonFile(products)).thenThrow(new IOException("Test"));
+		when(dataExtractUtils.createJsonFile(products)).thenThrow(new IOException("Test"));
 
 		chunkExtractor.extractChunk(chunkRequest, chunksWithExtractFiles);
 	}
