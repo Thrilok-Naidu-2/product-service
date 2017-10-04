@@ -5,6 +5,7 @@ import com.marksandspencer.blob.service.BlobManager;
 import com.marksandspencer.blob.service.CloudBlobService;
 import com.marksandspencer.dataextract.controller.ResponseBuilder;
 import com.marksandspencer.dataextract.helper.ExtractTimeUtils;
+import com.marksandspencer.dataextract.helper.ExtractUtility;
 import com.marksandspencer.dataextract.service.AsyncExtractor;
 import com.marksandspencer.dataextract.service.DataExtractService;
 import com.marksandspencer.dataextract.service.DataExtractStatusHelper;
@@ -15,6 +16,8 @@ import org.springframework.context.annotation.Configuration;
 
 @Configuration
 public class FullExtractConfig {
+
+	private static final String TEMP_FILE_PREFIX = "products_";
 
 	@Bean
 	public DataExtractBlobContext fullExtractBlobContext(@Value("${storage.blob.resourceContext.fullExtract.blobName}") String blobName,
@@ -38,15 +41,20 @@ public class FullExtractConfig {
 	}
 
 	@Bean
-	public ExtractTimeUtils productHierarchyExtractTimeUtils(
+	public ExtractTimeUtils extractTimeUtilsForFullExtract(
 			@Value("${storage.blob.resourceContext.fullExtract.extractInterval}") int extractInterval,
 			@Value("${storage.blob.resourceContext.fullExtract.estimatedTimeToCreateInSec}") int estimatedTimeToCreateInSec) {
 		return new ExtractTimeUtils(extractInterval, estimatedTimeToCreateInSec);
 	}
 
 	@Bean
-	public ResponseBuilder fullExtractResponseBuilder(ExtractTimeUtils fullExtractExtractTimeUtils, BlobManager fullExtractBlobManager) {
-		return new ResponseBuilder(fullExtractExtractTimeUtils, fullExtractBlobManager);
+	public ExtractUtility extractUtilityForFullExtract() {
+		return new ExtractUtility(TEMP_FILE_PREFIX);
+	}
+
+	@Bean
+	public ResponseBuilder fullExtractResponseBuilder(ExtractTimeUtils extractTimeUtilsForFullExtract, BlobManager fullExtractBlobManager) {
+		return new ResponseBuilder(extractTimeUtilsForFullExtract, fullExtractBlobManager);
 	}
 
 }
