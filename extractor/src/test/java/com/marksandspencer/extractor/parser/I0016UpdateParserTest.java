@@ -302,6 +302,8 @@ public class I0016UpdateParserTest {
 		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
 		assertTrue("This is Long Desc".equals(resultProductList.get(0).getProductDescriptions().get(0).getTextDesc()));
 		assertTrue("LONG".equals(resultProductList.get(0).getProductDescriptions().get(0).getTextDescType().toString()));
+		assertTrue("EN".equals(resultProductList.get(0).getProductDescriptions().get(0).getTextLanguage()));
+		assertTrue("FR".equals(resultProductList.get(0).getProductDescriptions().get(1).getTextLanguage()));
 		assertTrue("This is Till Desc".equals(resultProductList.get(0).getProductDescriptions().get(1).getTextDesc()));
 		assertTrue("TILL".equals(resultProductList.get(0).getProductDescriptions().get(1).getTextDescType().toString()));
 		assertTrue("FR".equals(resultProductList.get(0).getProductDescriptions().get(1).getTextLanguage()));
