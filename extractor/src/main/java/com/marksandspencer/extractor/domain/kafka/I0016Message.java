@@ -423,6 +423,7 @@ public class I0016Message {
         @XStreamAlias("UoMArtText")
         private UoMArtText uoMArtText;
 
+
         public List<Ean> getEan() {
             return ean;
         }

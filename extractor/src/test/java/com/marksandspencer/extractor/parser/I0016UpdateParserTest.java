@@ -272,6 +272,7 @@ public class I0016UpdateParserTest {
 		uom.setUomName("EA");
 		final I0016Message.UoMArtText uoMArtText = new I0016Message.UoMArtText();
 		uoMArtText.setUoMArticleDesc("This is Till Desc");
+		uoMArtText.setLangKeyIso("FR");
 		uom.setUoMArtText(uoMArtText);
 
 		I0016Message.Ean ean = new I0016Message.Ean();
@@ -292,6 +293,7 @@ public class I0016UpdateParserTest {
 		assertTrue("LONG".equals(resultProductList.get(0).getProductDescriptions().get(0).getTextDescType().toString()));
 		assertTrue("This is Till Desc".equals(resultProductList.get(0).getProductDescriptions().get(1).getTextDesc()));
 		assertTrue("TILL".equals(resultProductList.get(0).getProductDescriptions().get(1).getTextDescType().toString()));
+		assertTrue("FR".equals(resultProductList.get(0).getProductDescriptions().get(1).getTextLanguage()));
 	}
 
 	@Test

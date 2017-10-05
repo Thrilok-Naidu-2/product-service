@@ -164,7 +164,7 @@ public class I0016UpdateParser {
 			final Product.Description description = new Product.Description();
 			description.setTextDescType(Product.TextDescType.LONG);
 			description.setTextDesc(article.getArticleDescription().getArticleDesc());
-			description.setTextLanguage(article.getArticleDescription().getLangKeyISO());
+			description.setTextLanguage(article.getArticleDescription().getLangKeyIso() != null ? article.getArticleDescription().getLangKeyIso() : "EN");
 			productDescriptions.add(description);
 		}
 		// check if there is a base UoM
