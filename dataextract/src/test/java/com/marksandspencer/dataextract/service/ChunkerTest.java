@@ -3,7 +3,7 @@ package com.marksandspencer.dataextract.service;
 
 import com.marksandspencer.dataextract.configuration.ProductConfig;
 import com.marksandspencer.dataextract.exception.ChunkExtractException;
-import com.marksandspencer.dataextract.repository.ProductRepository;
+import com.marksandspencer.dataextract.repository.DataExtractQueries;
 import org.junit.Before;
 import org.junit.Test;
 import org.junit.runner.RunWith;
@@ -39,7 +39,7 @@ public class ChunkerTest {
 	private static final String CHUNK_FILE_3 = "chunkFile3";
 
 	@Mock
-	private ProductRepository productRepository;
+	private DataExtractQueries dataExtractQueries;
 
 	@Mock
 	private ProductConfig productConfig;
@@ -61,7 +61,7 @@ public class ChunkerTest {
 
 	@Test
 	public void getChunkRequests_noChunkIfNoProduct() {
-		when(productRepository.count()).thenReturn(0L);
+		when(dataExtractQueries.count()).thenReturn(0L);
 
 		List<Pageable> chunkRequests = chunker.getChunkRequests();
 
@@ -72,7 +72,7 @@ public class ChunkerTest {
 	public void getChunkRequests_lessProductsThenChunkSize() {
 		int numberOfProducts = 57;
 
-		when(productRepository.count()).thenReturn((long) numberOfProducts);
+		when(dataExtractQueries.count()).thenReturn((long) numberOfProducts);
 
 		List<Pageable> chunkRequests = chunker.getChunkRequests();
 
@@ -83,7 +83,7 @@ public class ChunkerTest {
 	public void getChunkRequests_allProductsAreMultipleOfChunkSize() {
 		int multiple = 3;
 
-		when(productRepository.count()).thenReturn((long) multiple * CHUNK_SIZE);
+		when(dataExtractQueries.count()).thenReturn((long) multiple * CHUNK_SIZE);
 
 		List<Pageable> chunkRequests = chunker.getChunkRequests();
 
@@ -95,7 +95,7 @@ public class ChunkerTest {
 		int multiple = 3;
 		int numberOfProducts = (CHUNK_SIZE * multiple) + 2;
 
-		when(productRepository.count()).thenReturn((long) numberOfProducts);
+		when(dataExtractQueries.count()).thenReturn((long) numberOfProducts);
 
 		List<Pageable> chunkRequests = chunker.getChunkRequests();
 
@@ -107,7 +107,7 @@ public class ChunkerTest {
 		int multiple = 3;
 		int numberOfProducts = (CHUNK_SIZE * multiple) + 2;
 
-		when(productRepository.count()).thenReturn((long) numberOfProducts);
+		when(dataExtractQueries.count()).thenReturn((long) numberOfProducts);
 
 		List<Pageable> chunkRequests = chunker.getChunkRequests();
 
@@ -127,7 +127,7 @@ public class ChunkerTest {
 		int multiple = 3;
 		int numberOfProducts = (CHUNK_SIZE * multiple);
 
-		when(productRepository.count()).thenReturn((long) numberOfProducts);
+		when(dataExtractQueries.count()).thenReturn((long) numberOfProducts);
 
 		when(productConfig.isTestMode()).thenReturn(true);
 		when(productConfig.getFirstChunkNo()).thenReturn(1);
@@ -144,7 +144,7 @@ public class ChunkerTest {
 		int multiple = 3;
 		int numberOfProducts = (CHUNK_SIZE * multiple);
 
-		when(productRepository.count()).thenReturn((long) numberOfProducts);
+		when(dataExtractQueries.count()).thenReturn((long) numberOfProducts);
 
 		when(productConfig.isTestMode()).thenReturn(true);
 		when(productConfig.getFirstChunkNo()).thenReturn(2);
@@ -161,7 +161,7 @@ public class ChunkerTest {
 		int multiple = 3;
 		int numberOfProducts = (CHUNK_SIZE * multiple);
 
-		when(productRepository.count()).thenReturn((long) numberOfProducts);
+		when(dataExtractQueries.count()).thenReturn((long) numberOfProducts);
 
 		when(productConfig.isTestMode()).thenReturn(true);
 		when(productConfig.getFirstChunkNo()).thenReturn(3);
@@ -177,7 +177,7 @@ public class ChunkerTest {
 		int multiple = 3;
 		int numberOfProducts = (CHUNK_SIZE * multiple);
 
-		when(productRepository.count()).thenReturn((long) numberOfProducts);
+		when(dataExtractQueries.count()).thenReturn((long) numberOfProducts);
 
 		when(productConfig.isTestMode()).thenReturn(true);
 		when(productConfig.getFirstChunkNo()).thenReturn(0);
@@ -194,7 +194,7 @@ public class ChunkerTest {
 		int multiple = 3;
 		int numberOfProducts = (CHUNK_SIZE * multiple);
 
-		when(productRepository.count()).thenReturn((long) numberOfProducts);
+		when(dataExtractQueries.count()).thenReturn((long) numberOfProducts);
 
 		when(productConfig.isTestMode()).thenReturn(true);
 		when(productConfig.getFirstChunkNo()).thenReturn(0);
@@ -211,7 +211,7 @@ public class ChunkerTest {
 		int multiple = 3;
 		int numberOfProducts = (CHUNK_SIZE * multiple);
 
-		when(productRepository.count()).thenReturn((long) numberOfProducts);
+		when(dataExtractQueries.count()).thenReturn((long) numberOfProducts);
 
 		when(productConfig.isTestMode()).thenReturn(true);
 		when(productConfig.getFirstChunkNo()).thenReturn(0);

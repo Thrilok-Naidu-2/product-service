@@ -4,11 +4,14 @@ import com.marksandspencer.blob.model.BlobContext;
 import com.marksandspencer.blob.service.BlobManager;
 import com.marksandspencer.blob.service.CloudBlobService;
 import com.marksandspencer.dataextract.controller.ResponseBuilder;
+import com.marksandspencer.dataextract.domain.Product;
 import com.marksandspencer.dataextract.helper.DataExtractTimeUtils;
 import com.marksandspencer.dataextract.helper.DataExtractUtils;
 import com.marksandspencer.dataextract.helper.FailSafeProcessor;
 import com.marksandspencer.dataextract.repository.DataExtractStatusRepository;
+import com.marksandspencer.dataextract.repository.FullExtractQueries;
 import com.marksandspencer.dataextract.service.AsyncExtractor;
+import com.marksandspencer.dataextract.service.Chunker;
 import com.marksandspencer.dataextract.service.DataExtractService;
 import com.marksandspencer.dataextract.service.DataExtractStatusHelper;
 import com.marksandspencer.dataextract.service.FailSafeDataExtractStatusHelper;
@@ -70,6 +73,11 @@ public class FullExtractConfig {
 			FailSafeProcessor failSafeProcessor) {
 
 		return new FailSafeDataExtractStatusHelper(fullExtractDataExtractStatusHelper, failSafeProcessor);
+	}
+
+	@Bean
+	public Chunker<Product> fullExtractChunker(FullExtractQueries fullExtractQueries, ProductConfig productConfig) {
+		return new Chunker<>(fullExtractQueries, productConfig);
 	}
 
 	@Bean

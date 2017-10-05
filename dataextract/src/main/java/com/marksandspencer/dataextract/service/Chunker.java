@@ -2,13 +2,11 @@ package com.marksandspencer.dataextract.service;
 
 import com.marksandspencer.dataextract.configuration.ProductConfig;
 import com.marksandspencer.dataextract.exception.ChunkExtractException;
-import com.marksandspencer.dataextract.repository.ProductRepository;
+import com.marksandspencer.dataextract.repository.DataExtractQueries;
 import org.apache.commons.logging.Log;
 import org.apache.commons.logging.LogFactory;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
-import org.springframework.stereotype.Component;
 
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -21,23 +19,21 @@ import static java.lang.Math.min;
 import static java.util.stream.Collectors.toList;
 import static org.springframework.util.Assert.notNull;
 
-@Component
-public class Chunker {
+public class Chunker<T> {
 
 	private final Log logger = LogFactory.getLog(getClass());
 
-	private final ProductRepository productRepository;
+	private final DataExtractQueries<T> dataExtractQueries;
 
 	private final ProductConfig productConfig;
 
-	@Autowired
-	public Chunker(final ProductRepository productRepository, ProductConfig productConfig) {
-		this.productRepository = productRepository;
+	public Chunker(DataExtractQueries<T> dataExtractQueries, ProductConfig productConfig) {
+		this.dataExtractQueries = dataExtractQueries;
 		this.productConfig = productConfig;
 	}
 
 	public List<Pageable> getChunkRequests() {
-		long count = productRepository.count();
+		long count = dataExtractQueries.count();
 
 		int chunkSize = productConfig.getChunkSize();
 
