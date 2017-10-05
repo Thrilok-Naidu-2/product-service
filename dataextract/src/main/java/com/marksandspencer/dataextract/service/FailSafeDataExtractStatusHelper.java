@@ -5,10 +5,7 @@ import com.marksandspencer.dataextract.helper.FailSafeProcessor;
 import com.marksandspencer.dataextract.helper.FailSafeTask;
 import org.apache.commons.logging.Log;
 import org.apache.commons.logging.LogFactory;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Component;
 
-@Component
 public class FailSafeDataExtractStatusHelper {
 
     private final Log logger = LogFactory.getLog(getClass());
@@ -17,7 +14,6 @@ public class FailSafeDataExtractStatusHelper {
 
     private final FailSafeProcessor failSafeProcessor;
 
-    @Autowired
     public FailSafeDataExtractStatusHelper(DataExtractStatusHelper statusHelper, FailSafeProcessor failSafeProcessor) {
         this.statusHelper = statusHelper;
         this.failSafeProcessor = failSafeProcessor;
