@@ -202,6 +202,17 @@ public class I0016UpdateParserTest {
 	}
 
 	@Test
+	public void checkBarCodeIndicatorisCorrect() {
+		final I0016Message sapMessage = I0016MessageCreatorHelper.createBareMinimumI0016Message();
+		final I0016Message.Article article = I0016MessageCreatorHelper.createBareMinimumArticle();
+		sapMessage.getPayload().getArticleHeader().getArticle().add(article);
+		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
+		resultProductList.forEach(p -> {
+			assertTrue(p.isBarcodeIndicator());
+		});
+	}
+
+	@Test
 	public void oneBarcodeExpected() {
 		final I0016Message sapMessage = I0016MessageCreatorHelper.createBareMinimumI0016Message();
 		final List<I0016Message.Uom> uomList = new ArrayList<>();

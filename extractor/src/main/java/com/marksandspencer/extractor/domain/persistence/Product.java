@@ -115,6 +115,10 @@ public class Product {
     private AssortmentListType assortmentListType;
 
     @JsonProperty
+    @XStreamAlias("BarcodeReqInd")
+    private boolean barcodeIndicator;
+
+    @JsonProperty
     @XStreamAlias("Stroke")
     private String strokeNumber;
 
@@ -293,7 +297,7 @@ public class Product {
         return size;
     }
 
-    public void setSize(Size size) {
+    public void setSize(final Size size) {
         this.size = size;
     }
 
@@ -301,7 +305,7 @@ public class Product {
         return colourDesc;
     }
 
-    public void setColourDesc(String colourDesc) {
+    public void setColourDesc(final String colourDesc) {
         this.colourDesc = colourDesc;
     }
 
@@ -309,7 +313,7 @@ public class Product {
         return assortmentListType;
     }
 
-    public void setAssortmentListType(AssortmentListType assortmentListType) {
+    public void setAssortmentListType(final AssortmentListType assortmentListType) {
         this.assortmentListType = assortmentListType;
     }
 
@@ -317,8 +321,16 @@ public class Product {
         return isEcomExclusive;
     }
 
-    public void setEcomExclusive(boolean isEcomExclusive) {
+    public void setEcomExclusive(final boolean isEcomExclusive) {
         this.isEcomExclusive = isEcomExclusive;
+    }
+
+    public boolean isBarcodeIndicator() {
+        return barcodeIndicator;
+    }
+
+    public void setBarcodeIndicator(final boolean barcodeIndicator) {
+        this.barcodeIndicator = barcodeIndicator;
     }
 
     @Override
@@ -344,6 +356,7 @@ public class Product {
                 .append(barcodes, product.barcodes)
                 .append(status, product.status)
                 .append(strokeNumber, product.strokeNumber)
+                .append(barcodeIndicator, product.barcodeIndicator)
                 .append(hierarchyLevel8, product.hierarchyLevel8)
                 .append(colourCode, product.colourCode)
                 .append(outletProduct, product.outletProduct)
@@ -370,6 +383,7 @@ public class Product {
                 .append(barcodes)
                 .append(status)
                 .append(strokeNumber)
+                .append(barcodeIndicator)
                 .append(hierarchyLevel8)
                 .append(colourCode)
                 .append(outletProduct)
@@ -397,6 +411,7 @@ public class Product {
                 + ", barcodes='" + barcodes.toString() + '\''
                 + ", status='" + status + '\''
                 + ", strokeNumber='" + strokeNumber + '\''
+                + ", barcodeIndicator='" + barcodeIndicator + '\''
                 + ", hierarchyLevel8='" + hierarchyLevel8 + '\''
                 + ", colourCode='" + colourCode + '\''
                 + ", colourDesc='" + colourDesc + '\''
@@ -415,7 +430,7 @@ public class Product {
         return season;
     }
 
-    public void setSeason(ProductSeason season) {
+    public void setSeason(final ProductSeason season) {
         this.season = season;
     }
 
@@ -561,7 +576,7 @@ public class Product {
             return primarySizeDesc;
         }
 
-        public void setPrimarySizeDesc(String primarySizeDesc) {
+        public void setPrimarySizeDesc(final String primarySizeDesc) {
             this.primarySizeDesc = primarySizeDesc;
         }
 
@@ -569,7 +584,7 @@ public class Product {
             return secondarySizeDesc;
         }
 
-        public void setSecondarySizeDesc(String secondarySizeDesc) {
+        public void setSecondarySizeDesc(final String secondarySizeDesc) {
             this.secondarySizeDesc = secondarySizeDesc;
         }
 
@@ -577,7 +592,7 @@ public class Product {
             return primarySizePosition;
         }
 
-        public void setPrimarySizePosition(int primarySizePosition) {
+        public void setPrimarySizePosition(final int primarySizePosition) {
             this.primarySizePosition = primarySizePosition;
         }
 
@@ -585,7 +600,7 @@ public class Product {
             return secondarySizePosition;
         }
 
-        public void setSecondarySizePosition(int secondarySizePosition) {
+        public void setSecondarySizePosition(final int secondarySizePosition) {
             this.secondarySizePosition = secondarySizePosition;
         }
     }

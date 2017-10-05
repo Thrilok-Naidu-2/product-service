@@ -39,6 +39,7 @@ public class I0016MessageCreatorHelper {
         final I0016Message.Article article = new I0016Message.Article();
         article.setArticleCategory("02");
         article.setCreationStatus("05");
+        article.setBarcodeIndicator("X");
         article.setArticleNo(articleNo);
         article.setUomList(createMimimumUomList());
         article.setHierarchyLevel(new ArrayList<>());
