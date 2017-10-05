@@ -51,3 +51,4 @@ stackTest/build
 api-console/bower_components
 api-console/build
 api-console/node_modules
+/stackTest/src/stackTest/resources/productservice_keystore.jks
