@@ -60,7 +60,7 @@ public class ChunkerTest {
 	}
 
 	@Test
-	public void getChunkRequests_noChunkIfNoProduct() {
+	public void getChunkRequests_noChunkIfNoElement() {
 		when(dataExtractQueries.count()).thenReturn(0L);
 
 		List<Pageable> chunkRequests = chunker.getChunkRequests();
@@ -69,10 +69,10 @@ public class ChunkerTest {
 	}
 
 	@Test
-	public void getChunkRequests_lessProductsThenChunkSize() {
-		int numberOfProducts = 57;
+	public void getChunkRequests_lessElementsThenChunkSize() {
+		int numberOfElements = 57;
 
-		when(dataExtractQueries.count()).thenReturn((long) numberOfProducts);
+		when(dataExtractQueries.count()).thenReturn((long) numberOfElements);
 
 		List<Pageable> chunkRequests = chunker.getChunkRequests();
 
@@ -80,7 +80,7 @@ public class ChunkerTest {
 	}
 
 	@Test
-	public void getChunkRequests_allProductsAreMultipleOfChunkSize() {
+	public void getChunkRequests_allElementsAreMultipleOfChunkSize() {
 		int multiple = 3;
 
 		when(dataExtractQueries.count()).thenReturn((long) multiple * CHUNK_SIZE);
@@ -93,9 +93,9 @@ public class ChunkerTest {
 	@Test
 	public void getChunkRequests_lastChunkIsNotFull() {
 		int multiple = 3;
-		int numberOfProducts = (CHUNK_SIZE * multiple) + 2;
+		int numberOfElements = (CHUNK_SIZE * multiple) + 2;
 
-		when(dataExtractQueries.count()).thenReturn((long) numberOfProducts);
+		when(dataExtractQueries.count()).thenReturn((long) numberOfElements);
 
 		List<Pageable> chunkRequests = chunker.getChunkRequests();
 
@@ -105,9 +105,9 @@ public class ChunkerTest {
 	@Test
 	public void getChunkRequests_chunkSizeAndNumberIsSetProperly() {
 		int multiple = 3;
-		int numberOfProducts = (CHUNK_SIZE * multiple) + 2;
+		int numberOfElements = (CHUNK_SIZE * multiple) + 2;
 
-		when(dataExtractQueries.count()).thenReturn((long) numberOfProducts);
+		when(dataExtractQueries.count()).thenReturn((long) numberOfElements);
 
 		List<Pageable> chunkRequests = chunker.getChunkRequests();
 
@@ -125,9 +125,9 @@ public class ChunkerTest {
 	@Test
 	public void getChunkRequests_testMode_firstChunkNumberLessThenLastChunkNo() {
 		int multiple = 3;
-		int numberOfProducts = (CHUNK_SIZE * multiple);
+		int numberOfElements = (CHUNK_SIZE * multiple);
 
-		when(dataExtractQueries.count()).thenReturn((long) numberOfProducts);
+		when(dataExtractQueries.count()).thenReturn((long) numberOfElements);
 
 		when(productConfig.isTestMode()).thenReturn(true);
 		when(productConfig.getFirstChunkNo()).thenReturn(1);
@@ -142,9 +142,9 @@ public class ChunkerTest {
 	@Test
 	public void getChunkRequests_testMode_firstChunkNumberEqualsToLastChunkNo() {
 		int multiple = 3;
-		int numberOfProducts = (CHUNK_SIZE * multiple);
+		int numberOfElements = (CHUNK_SIZE * multiple);
 
-		when(dataExtractQueries.count()).thenReturn((long) numberOfProducts);
+		when(dataExtractQueries.count()).thenReturn((long) numberOfElements);
 
 		when(productConfig.isTestMode()).thenReturn(true);
 		when(productConfig.getFirstChunkNo()).thenReturn(2);
@@ -159,9 +159,9 @@ public class ChunkerTest {
 	@Test
 	public void getChunkRequests_testMode_firstChunkNumberGreaterThenLastChunkNo() {
 		int multiple = 3;
-		int numberOfProducts = (CHUNK_SIZE * multiple);
+		int numberOfElements = (CHUNK_SIZE * multiple);
 
-		when(dataExtractQueries.count()).thenReturn((long) numberOfProducts);
+		when(dataExtractQueries.count()).thenReturn((long) numberOfElements);
 
 		when(productConfig.isTestMode()).thenReturn(true);
 		when(productConfig.getFirstChunkNo()).thenReturn(3);
@@ -175,9 +175,9 @@ public class ChunkerTest {
 	@Test
 	public void getChunkRequests_testMode_limitIsLessThenNumberOfChunks() {
 		int multiple = 3;
-		int numberOfProducts = (CHUNK_SIZE * multiple);
+		int numberOfElements = (CHUNK_SIZE * multiple);
 
-		when(dataExtractQueries.count()).thenReturn((long) numberOfProducts);
+		when(dataExtractQueries.count()).thenReturn((long) numberOfElements);
 
 		when(productConfig.isTestMode()).thenReturn(true);
 		when(productConfig.getFirstChunkNo()).thenReturn(0);
@@ -192,9 +192,9 @@ public class ChunkerTest {
 	@Test
 	public void getChunkRequests_testMode_limitEqualsToNumberOfChunks() {
 		int multiple = 3;
-		int numberOfProducts = (CHUNK_SIZE * multiple);
+		int numberOfElements = (CHUNK_SIZE * multiple);
 
-		when(dataExtractQueries.count()).thenReturn((long) numberOfProducts);
+		when(dataExtractQueries.count()).thenReturn((long) numberOfElements);
 
 		when(productConfig.isTestMode()).thenReturn(true);
 		when(productConfig.getFirstChunkNo()).thenReturn(0);
@@ -209,9 +209,9 @@ public class ChunkerTest {
 	@Test
 	public void getChunkRequests_testMode_limitIsMoreThenNumberOfChunks() {
 		int multiple = 3;
-		int numberOfProducts = (CHUNK_SIZE * multiple);
+		int numberOfElements = (CHUNK_SIZE * multiple);
 
-		when(dataExtractQueries.count()).thenReturn((long) numberOfProducts);
+		when(dataExtractQueries.count()).thenReturn((long) numberOfElements);
 
 		when(productConfig.isTestMode()).thenReturn(true);
 		when(productConfig.getFirstChunkNo()).thenReturn(0);
