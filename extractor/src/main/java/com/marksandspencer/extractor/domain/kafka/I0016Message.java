@@ -34,7 +34,7 @@ public class I0016Message {
             return messageId;
         }
 
-        public void setMessageId(String messageId) {
+        public void setMessageId(final String messageId) {
             this.messageId = messageId;
         }
     }
@@ -176,6 +176,12 @@ public class I0016Message {
         @XStreamAlias("EcomExclDesc")
         private String ecomExclusiveIndicator;
 
+
+        @XStreamAlias("BarcodeReqInd")
+        private String barcodeIndicator;
+
+
+
         public String getArticleNo() {
             return articleNo;
         }
@@ -284,7 +290,7 @@ public class I0016Message {
             return primarySizeDesc;
         }
 
-        public void setPrimarySizeDesc(String primarySizeDesc) {
+        public void setPrimarySizeDesc(final String primarySizeDesc) {
             this.primarySizeDesc = primarySizeDesc;
         }
 
@@ -292,7 +298,7 @@ public class I0016Message {
             return secondarySizeDesc;
         }
 
-        public void setSecondarySizeDesc(String secondarySizeDesc) {
+        public void setSecondarySizeDesc(final String secondarySizeDesc) {
             this.secondarySizeDesc = secondarySizeDesc;
         }
 
@@ -300,7 +306,7 @@ public class I0016Message {
             return primarySizeIndex;
         }
 
-        public void setPrimarySizeIndex(String primarySizeIndex) {
+        public void setPrimarySizeIndex(final String primarySizeIndex) {
             this.primarySizeIndex = primarySizeIndex;
         }
 
@@ -308,7 +314,7 @@ public class I0016Message {
             return secondarySizeIndex;
         }
 
-        public void setSecondarySizeIndex(String secondarySizeIndex) {
+        public void setSecondarySizeIndex(final String secondarySizeIndex) {
             this.secondarySizeIndex = secondarySizeIndex;
         }
 
@@ -316,7 +322,7 @@ public class I0016Message {
             return colourDesc;
         }
 
-        public void setColourDesc(String colourDesc) {
+        public void setColourDesc(final String colourDesc) {
             this.colourDesc = colourDesc;
         }
 
@@ -324,7 +330,7 @@ public class I0016Message {
             return ecomExclusiveIndicator;
         }
 
-        public void setEcomExclusiveIndicator(String ecomExclusiveIndicator) {
+        public void setEcomExclusiveIndicator(final String ecomExclusiveIndicator) {
             this.ecomExclusiveIndicator = ecomExclusiveIndicator;
         }
 
@@ -332,7 +338,7 @@ public class I0016Message {
             return assortmentListType;
         }
 
-        public void setAssortmentListType(String assortmentListType) {
+        public void setAssortmentListType(final String assortmentListType) {
             this.assortmentListType = assortmentListType;
         }
 
@@ -348,7 +354,7 @@ public class I0016Message {
             return getSeason();
         }
 
-        public void setSeasonList(List<Season> seasonList) {
+        public void setSeasonList(final List<Season> seasonList) {
             this.setSeason(seasonList);
         }
 
@@ -356,8 +362,16 @@ public class I0016Message {
             return season;
         }
 
-        public void setSeason(List<Season> seasons) {
+        public void setSeason(final List<Season> seasons) {
             this.season = seasons;
+        }
+
+        public String getBarcodeIndicator() {
+            return barcodeIndicator;
+        }
+
+        public void setBarcodeIndicator(final String barcodeIndicator) {
+            this.barcodeIndicator = barcodeIndicator;
         }
     }
 
@@ -380,7 +394,7 @@ public class I0016Message {
             return intlArticleNoCat;
         }
 
-        public void setIntlArticleNoCat(String intlArticleNoCat) {
+        public void setIntlArticleNoCat(final String intlArticleNoCat) {
             this.intlArticleNoCat = intlArticleNoCat;
         }
     }
@@ -498,7 +512,7 @@ public class I0016Message {
 		@XStreamAlias("SeasonYear")
 		private String seasonYear;
 
-		public Season(String season, String year) {
+		public Season(final String season, final String year) {
 			this.setSeason(season);
 			this.setSeasonYear(year);
 
@@ -512,7 +526,7 @@ public class I0016Message {
             return season;
         }
 
-        public void setSeason(String season) {
+        public void setSeason(final String season) {
             this.season = season;
         }
 
@@ -520,7 +534,7 @@ public class I0016Message {
             return seasonYear;
         }
 
-        public void setSeasonYear(String seasonYear) {
+        public void setSeasonYear(final String seasonYear) {
             this.seasonYear = seasonYear;
         }
 

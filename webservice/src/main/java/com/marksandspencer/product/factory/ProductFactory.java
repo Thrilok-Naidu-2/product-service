@@ -229,6 +229,7 @@ public class ProductFactory {
 		product.setAssortmentListType(Product.AssortmentListType.OUTLET);
         product.setCreatedTimestamp(getFormattedTimestamp());
         product.setAlcoholPercentage(0.0);
+        product.setBarcodeIndicator(true);
         final Product.Size size =  new Product.Size();
         size.setPrimarySizeDesc("primary");
 		size.setPrimarySizePosition(0);

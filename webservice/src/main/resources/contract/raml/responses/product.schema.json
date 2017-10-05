@@ -96,6 +96,10 @@
       "type": "string",
       "maxLength": 5
     },
+    "barcodeIndicator": {
+      "description": "Indicates whether an article requires a barcode. Mapping I0016/ArticleHeader/Article/BarcodeReqInd. True is when x or X is present",
+      "type": "boolean"
+    },
     "hierarchyLevel8": {
       "type": "string",
       "description": "Link to the product hierarchy node at the product hierarchy level 8. Mapping I0016/ArticleHeader/Article/HierarchyLevel/HierarchyNode where HierarchyID = MS and HierarchyLevel = 8"

@@ -20,6 +20,7 @@
     "productType": "Perishables",
     "createdTimestamp": "2001-05-03T18:24:22Z",
     "strokeNumber": "2104",
+    "barcodeIndicator": true,
     "hierarchyLevel8": "G8-T0114V",
     "colourCode": "Y0",
     "colourDesc": "Red",
