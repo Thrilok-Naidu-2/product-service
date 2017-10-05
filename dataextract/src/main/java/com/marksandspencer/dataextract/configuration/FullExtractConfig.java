@@ -11,6 +11,7 @@ import com.marksandspencer.dataextract.helper.FailSafeProcessor;
 import com.marksandspencer.dataextract.repository.DataExtractStatusRepository;
 import com.marksandspencer.dataextract.repository.FullExtractQueries;
 import com.marksandspencer.dataextract.service.AsyncExtractor;
+import com.marksandspencer.dataextract.service.ChunkExtractor;
 import com.marksandspencer.dataextract.service.Chunker;
 import com.marksandspencer.dataextract.service.DataExtractService;
 import com.marksandspencer.dataextract.service.DataExtractStatusHelper;
@@ -78,6 +79,11 @@ public class FullExtractConfig {
 	@Bean
 	public Chunker<Product> fullExtractChunker(FullExtractQueries fullExtractQueries, ProductConfig productConfig) {
 		return new Chunker<>(fullExtractQueries, productConfig);
+	}
+
+	@Bean
+	public ChunkExtractor<Product> fullExtractChunkExtractor(FullExtractQueries fullExtractQueries, DataExtractUtils fullExtractDataExtractUtils) {
+		return new ChunkExtractor<>(fullExtractQueries, fullExtractDataExtractUtils);
 	}
 
 	@Bean
