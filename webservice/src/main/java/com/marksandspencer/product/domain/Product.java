@@ -361,7 +361,7 @@ public class Product {
         return season;
     }
 
-    public void setSeason(Season season) {
+    public void setSeason(final Season season) {
         this.season = season;
     }
 
