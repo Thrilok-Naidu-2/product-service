@@ -354,7 +354,7 @@ public class I0016Message {
             return getSeason();
         }
 
-        public void setSeasonList(List<Season> seasonList) {
+        public void setSeasonList(final List<Season> seasonList) {
             this.setSeason(seasonList);
         }
 
@@ -362,7 +362,7 @@ public class I0016Message {
             return season;
         }
 
-        public void setSeason(List<Season> seasons) {
+        public void setSeason(final List<Season> seasons) {
             this.season = seasons;
         }
 
@@ -512,7 +512,7 @@ public class I0016Message {
 		@XStreamAlias("SeasonYear")
 		private String seasonYear;
 
-		public Season(String season, String year) {
+		public Season(final String season, final String year) {
 			this.setSeason(season);
 			this.setSeasonYear(year);
 
@@ -526,7 +526,7 @@ public class I0016Message {
             return season;
         }
 
-        public void setSeason(String season) {
+        public void setSeason(final String season) {
             this.season = season;
         }
 
@@ -534,7 +534,7 @@ public class I0016Message {
             return seasonYear;
         }
 
-        public void setSeasonYear(String seasonYear) {
+        public void setSeasonYear(final String seasonYear) {
             this.seasonYear = seasonYear;
         }
 

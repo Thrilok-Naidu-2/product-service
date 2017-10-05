@@ -430,7 +430,7 @@ public class Product {
         return season;
     }
 
-    public void setSeason(ProductSeason season) {
+    public void setSeason(final ProductSeason season) {
         this.season = season;
     }
 
