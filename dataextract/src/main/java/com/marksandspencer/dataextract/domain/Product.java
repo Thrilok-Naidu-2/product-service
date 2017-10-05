@@ -273,9 +273,10 @@ public class Product {
         return season;
     }
 
-    public void setSeason(Season season) {
+    public void setSeason(final Season season) {
         this.season = season;
     }
+
     @Override
 	public boolean equals(final Object o) {
 		if (this == o) {

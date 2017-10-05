@@ -95,6 +95,7 @@ public class ProductFactory {
         product.setAlcoholPercentage(ALCOHOL_PERCENTAGE);
 		product.setProductCustomTax(PRODUCT_CUSTOM_TAX);
 		product.setProductRestrictions(productRestrictions);
+		product.setBarcodeIndicator(true);
 		SIZE.setPrimarySizeDesc("primary");
 		SIZE.setPrimarySizePosition(0);
 		SIZE.setSecondarySizeDesc("secondary");
