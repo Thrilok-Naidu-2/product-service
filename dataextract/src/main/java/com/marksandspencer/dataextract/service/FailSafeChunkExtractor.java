@@ -2,20 +2,16 @@ package com.marksandspencer.dataextract.service;
 
 import com.marksandspencer.dataextract.helper.FailSafeProcessor;
 import com.marksandspencer.dataextract.helper.FailSafeTask;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Pageable;
-import org.springframework.stereotype.Component;
 
 import java.util.concurrent.ConcurrentHashMap;
 
-@Component
 public class FailSafeChunkExtractor {
 
 	private final ChunkExtractor chunkExtractor;
 
 	private final FailSafeProcessor failSafeProcessor;
 
-	@Autowired
 	public FailSafeChunkExtractor(ChunkExtractor chunkExtractor, FailSafeProcessor failSafeProcessor) {
 		this.chunkExtractor = chunkExtractor;
 		this.failSafeProcessor = failSafeProcessor;

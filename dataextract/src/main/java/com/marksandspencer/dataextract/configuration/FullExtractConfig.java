@@ -15,6 +15,7 @@ import com.marksandspencer.dataextract.service.ChunkExtractor;
 import com.marksandspencer.dataextract.service.Chunker;
 import com.marksandspencer.dataextract.service.DataExtractService;
 import com.marksandspencer.dataextract.service.DataExtractStatusHelper;
+import com.marksandspencer.dataextract.service.FailSafeChunkExtractor;
 import com.marksandspencer.dataextract.service.FailSafeDataExtractStatusHelper;
 import com.marksandspencer.dataextract.service.impl.DataExtractServiceImpl;
 import org.springframework.beans.factory.annotation.Value;
@@ -84,6 +85,11 @@ public class FullExtractConfig {
 	@Bean
 	public ChunkExtractor<Product> fullExtractChunkExtractor(FullExtractQueries fullExtractQueries, DataExtractUtils fullExtractDataExtractUtils) {
 		return new ChunkExtractor<>(fullExtractQueries, fullExtractDataExtractUtils);
+	}
+
+	@Bean
+	public FailSafeChunkExtractor fullExtractFailSafeChunkExtractor(ChunkExtractor fullExtractChunkExtractor, FailSafeProcessor failSafeProcessor) {
+		return new FailSafeChunkExtractor(fullExtractChunkExtractor, failSafeProcessor);
 	}
 
 	@Bean
