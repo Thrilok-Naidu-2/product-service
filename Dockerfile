@@ -43,7 +43,7 @@ RUN npm install grunt load-grunt-tasks grunt-concurrent grunt-contrib-concat gru
 #
 # add customs files for the API
 #
-RUN sed -i 's/<raml-initializer><\/raml-initializer>/<raml-console-loader src="apis\/api.raml" resources-collapsed single-view no-try-it disable-raml-client-generator><\/raml-console-loader>/g' /data/dist/index.html
+RUN sed -i 's/<raml-initializer><\/raml-initializer>/<raml-console-loader src="apis\/api.raml" options="{ disableRamlClientGenerator: true, disableTryIt: true, resourcesCollapsed: true }"><\/raml-console-loader>/g' /data/dist/index.html
 ONBUILD ADD . /data/dist/apis/
 
 EXPOSE 9000
