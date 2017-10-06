@@ -302,6 +302,7 @@ public class Product {
         this.ecomExclusive = ecomExclusive;
     }
 
+    @XmlElement(name = "productLife", type = ProductLife.class)
     public ProductLife getProductLife() {
         return productLife;
     }
@@ -681,11 +682,20 @@ public class Product {
         }
     }
 
+    @XmlType(propOrder = {
+            "totalShelfLife",
+            "periodIndicator"
+                            })
+    @XmlRootElement(name = "productLife")
     public static class ProductLife {
+        @JsonProperty(value = "totalShelfLife")
+        @Field(value = "totalShelfLife")
+        private String totalShelfLife;
 
+        @JsonProperty(value = "periodIndicator")
+        @Field(value = "periodIndicator")
         private String periodIndicator;
 
-        private String totalShelfLife;
 
         public String getPeriodIndicator() {
             return periodIndicator;
