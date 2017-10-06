@@ -6,11 +6,13 @@
         "productDescriptions" : [
           {
             "textDescType" : "LONG",
-            "textDesc" : "6078Q  O/LET FLOCK A0, 16"
+            "textDesc" : "6078Q  O/LET FLOCK A0, 16",
+            "textLanguage" : "EN"
           },
           {
             "textDescType" : "TILL",
-            "textDesc" : "O/LET FLOCK"
+            "textDesc" : "O/LET FLOCK",
+            "textLanguage" : "EN"
           }
         ],
         "productType": "Fashion",
@@ -28,11 +30,13 @@
         "productDescriptions" : [
           {
             "textDescType" : "LONG",
-            "textDesc" : "6078Q  O/LET FLOCK A0, 16"
+            "textDesc" : "6078Q  O/LET FLOCK A0, 16",
+            "textLanguage" : "EN"
           },
           {
             "textDescType" : "TILL",
-            "textDesc" : "O/LET FLOCK"
+            "textDesc" : "O/LET FLOCK",
+            "textLanguage" : "EN"
           }
         ],
         "productType": "Fashion",
