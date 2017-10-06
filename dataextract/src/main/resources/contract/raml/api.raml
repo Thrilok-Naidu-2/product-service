@@ -16,13 +16,13 @@ securitySchemes:
     type: Basic Authentication
 securedBy: [basic]
 schemas:
-  common-error-response-json: !include common-error-response.schema.json
+  common-error-response-json: !include common/common-error-response.schema.json
 documentation:
   - title: Home
     content: This is the **product service data extractor RESTful web service API**.
 resourceTypes:
-  general-types: !include header-resourcetypes-trait.yaml
-traits: !include common-traits.yaml
+  general-types: !include common/header-resourcetypes-trait.yaml
+traits: !include common/common-traits.yaml
 
 /dataextract:
   displayName: Extract_all_products
@@ -37,10 +37,10 @@ traits: !include common-traits.yaml
       201:
         body:
           application/json:
-            schema: !include get-dataextract-completed-response.schema.json
-            example: !include get-dataextract-completed-response.example.json
+            schema: !include responses/get-dataextract-completed-response.schema.json
+            example: !include responses/get-dataextract-completed-response.example.json
       202:
         body:
           application/json:
-            schema: !include get-dataextract-inprogress-response.schema.json
-            example: !include get-dataextract-inprogress-response.example.json
+            schema: !include responses/get-dataextract-inprogress-response.schema.json
+            example: !include responses/get-dataextract-inprogress-response.example.json

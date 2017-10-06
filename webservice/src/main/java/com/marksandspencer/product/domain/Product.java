@@ -45,6 +45,7 @@ import java.util.Map;
         "colourDesc",
         "alcoholPercentage",
         "size",
+        "ecomExclusive",
         "season"
         })
 @XmlType(propOrder = {
@@ -65,6 +66,7 @@ import java.util.Map;
         "colourDesc",
         "alcoholPercentage",
         "size",
+        "ecomExclusive",
         "season"
         })
 @XmlRootElement(name = "product")
@@ -132,6 +134,9 @@ public class Product {
 
     @JsonProperty
     private Size size;
+
+    @JsonProperty
+    private boolean ecomExclusive;
 
     @JsonProperty
     private Season season;
@@ -275,6 +280,22 @@ public class Product {
         this.barcodeIndicator = barcodeIndicator;
     }
 
+    public Season getSeason() {
+        return season;
+    }
+
+    public void setSeason(final Season season) {
+        this.season = season;
+    }
+
+    public boolean isEcomExclusive() {
+        return ecomExclusive;
+    }
+
+    public void setEcomExclusive(boolean ecomExclusive) {
+        this.ecomExclusive = ecomExclusive;
+    }
+
     @Override
     public boolean equals(final Object o) {
         if (this == o) {
@@ -305,6 +326,7 @@ public class Product {
                 .append(colourDesc, product.colourDesc)
                 .append(alcoholPercentage, product.alcoholPercentage)
                 .append(size, product.size)
+                .append(ecomExclusive, product.ecomExclusive)
                 .append(season, product.season)
                 .isEquals();
     }
@@ -329,6 +351,7 @@ public class Product {
                 .append(colourDesc)
                 .append(alcoholPercentage)
                 .append(size)
+                .append(ecomExclusive)
                 .append(season)
                 .toHashCode();
     }
@@ -353,17 +376,12 @@ public class Product {
                 + ", colourDesc='" + colourDesc + '\''
                 + ", alcoholPercentage='" + alcoholPercentage + '\''
                 + ", size='" + size + '\''
+                + ", ecomExclusive" + ecomExclusive + '\''
                 + ", season='" + season + '\''
                 + '}';
     }
 
-    public Season getSeason() {
-        return season;
-    }
 
-    public void setSeason(final Season season) {
-        this.season = season;
-    }
 
     /**
      * This class is a specific map in the database and these fields are an enum in the extractor.

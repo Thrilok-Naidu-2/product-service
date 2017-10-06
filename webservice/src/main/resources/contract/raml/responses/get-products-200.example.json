@@ -37,6 +37,11 @@
         "primarySizePosition" : 0,
         "secondarySizePosition" : 1,
         "secondarySizeDesc" : "secondary"
+      },
+      "ecomExclusive" : false,
+      "season": {
+        "season" : "Summer",
+        "year" : "2017"
       }
     },
     {
@@ -73,6 +78,11 @@
         "primarySizePosition" : 0,
         "secondarySizePosition" : 1,
         "secondarySizeDesc" : "secondary"
+      },
+      "ecomExclusive" : false,
+      "season": {
+        "season" : "Summer",
+        "year" : "2017"
       }
     }
   ]
