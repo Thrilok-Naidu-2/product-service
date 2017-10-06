@@ -180,6 +180,10 @@
       "type":"object",
       "description": "Paramters used to define the shelf life. Used in Food and Beauty",
       "properties":{
+        "totalShelfLife":{
+          "description":"Period for which the material will keep in total, that is, from the date of production to the shelf life expiration date. Mapping I0016/ArticleHeader/Article/TotalShelfLife",
+          "type":"string"
+        },
         "periodIndicator":{
           "description": "The period indicator specifies the unit of measurement for a period. Mapping I0016/ArticleHeader/Article/SLEDPeriodInd, where D=Day, W=Week, M=Month, Y=Year",
           "type":"string",
@@ -190,10 +194,6 @@
             "Month",
             "Year"
           ]
-        },
-        "totalShelfLife":{
-          "description":"Period for which the material will keep in total, that is, from the date of production to the shelf life expiration date. Mapping I0016/ArticleHeader/Article/TotalShelfLife",
-          "type":"string"
         }
       }
     }
