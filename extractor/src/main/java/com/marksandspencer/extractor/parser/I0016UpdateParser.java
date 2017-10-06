@@ -138,6 +138,7 @@ public class I0016UpdateParser {
 		product.setEcomExclusive(findIfEcomExclusive(article.getEcomExclusiveIndicator()));
 		// If barcode indicator comes as "X" or x set as true , else set as false
 		product.setBarcodeIndicator(StringUtils.equalsIgnoreCase(article.getBarcodeIndicator() , "X"));
+		product.setBaseTradeItemFormat(Product.BaseTradeItemFormat.fromValue(article.getBaseUoM()));
 
 
 		if (notEmptyCollection(article.getHierarchyLevel())) {

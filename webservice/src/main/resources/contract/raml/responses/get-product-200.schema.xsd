@@ -108,6 +108,7 @@
                         </xs:all>
                     </xs:complexType>
                 </xs:element>
+                <xs:element name="ecomExclusive" type="xs:boolean" minOccurs="1"/>
                 <xs:element name="season">
                     <xs:complexType>
                         <xs:sequence>

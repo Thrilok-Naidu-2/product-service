@@ -151,6 +151,10 @@
         }
       }
     },
+    "ecomExclusive": {
+      "description": "Ecom exclusive product flag. Mapping I0016/ArticleHeader/Article/EcomExclDesc. True is YES (in any form of small and capital letters) everything else is false",
+      "type": "boolean"
+    },
     "season":{
       "type":"object",
       "description": "Identifies the season in the GM Merchandising Planning calendar. Mapping I0016/ArticleHeader/Article/Season",
@@ -171,7 +175,6 @@
           "maxLength":4
         }
       }
-
     }
   },
   "required": [

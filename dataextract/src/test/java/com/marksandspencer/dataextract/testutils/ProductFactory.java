@@ -103,6 +103,7 @@ public class ProductFactory {
 		SIZE.setPrimarySizePosition(0);
 		SIZE.setSecondarySizeDesc("secondary");
 		SIZE.setSecondarySizePosition(1);
+		product.setEcomExclusive(false);
 		Season season = new Season("Spring", "2017");
 		product.setSeason(season);
 		product.setSize(SIZE);

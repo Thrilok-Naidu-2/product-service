@@ -5,7 +5,7 @@
       {
         "textDescType":"LONG",
         "textDesc":"*HEAVILY SALTED TORTILLA",
-        "textLanguage":"EN"
+        "textLanguage" : "EN"
       }
     ],
     "productCategory": "Single article",
@@ -31,6 +31,11 @@
       "primarySizePosition" : 0,
       "secondarySizePosition" : 1,
       "secondarySizeDesc" : "secondary"
+    },
+    "isEcomExclusive" : false,
+    "season": {
+      "season" : "Spring",
+      "year" : "2017"
     }
   },
   {
@@ -39,7 +44,7 @@
       {
         "textDescType":"LONG",
         "textDesc":"*LIGHTLY SALTED TORTILLA",
-        "textLanguage":"EN"
+        "textLanguage" : "EN"
       }
     ],
     "productCategory": "Single article",
@@ -63,6 +68,11 @@
       "primarySizePosition" : 0,
       "secondarySizePosition" : 1,
       "secondarySizeDesc" : "secondary"
+    },
+    "isEcomExclusive" : false,
+    "season": {
+      "season" : "Spring",
+      "year" : "2017"
     }
   }
 ]
