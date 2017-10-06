@@ -376,6 +376,7 @@ public class Product {
                 + ", colourDesc='" + colourDesc + '\''
                 + ", alcoholPercentage='" + alcoholPercentage + '\''
                 + ", size='" + size + '\''
+                + ", ecomExclusive" + ecomExclusive + '\''
                 + ", season='" + season + '\''
                 + '}';
     }
