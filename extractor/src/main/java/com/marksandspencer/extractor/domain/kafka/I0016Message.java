@@ -180,7 +180,11 @@ public class I0016Message {
         @XStreamAlias("BarcodeReqInd")
         private String barcodeIndicator;
 
+        @XStreamAlias("TotalShelfLife")
+        private String totalShelfLife;
 
+        @XStreamAlias("SLEDPeriodInd")
+        private String periodIndicator;
 
         public String getArticleNo() {
             return articleNo;
@@ -373,6 +377,23 @@ public class I0016Message {
         public void setBarcodeIndicator(final String barcodeIndicator) {
             this.barcodeIndicator = barcodeIndicator;
         }
+
+
+        public String getTotalShelfLife() {
+            return totalShelfLife;
+        }
+
+        public void setTotalShelfLife(final String totalShelfLife) {
+            this.totalShelfLife = totalShelfLife;
+        }
+
+        public String getPeriodIndicator() {
+            return periodIndicator;
+        }
+
+        public void setPeriodIndicator(final String periodIndicator) {
+            this.periodIndicator = periodIndicator;
+        }
     }
 
     public static class Ean {
@@ -421,7 +442,7 @@ public class I0016Message {
             return langKeyIso;
         }
 
-        public void setLangKeyIso(String langKeyIso) {
+        public void setLangKeyIso(final String langKeyIso) {
             this.langKeyIso = langKeyIso;
         }
     }

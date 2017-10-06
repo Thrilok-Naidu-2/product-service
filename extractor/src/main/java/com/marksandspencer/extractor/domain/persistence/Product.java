@@ -6,6 +6,7 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.fasterxml.jackson.annotation.JsonValue;
 import com.thoughtworks.xstream.annotations.XStreamAlias;
+import org.apache.commons.lang.builder.ToStringBuilder;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 import org.javers.core.metamodel.annotation.DiffIgnore;
@@ -169,6 +170,8 @@ public class Product {
     @XStreamAlias("BaseUoM")
     private BaseTradeItemFormat baseTradeItemFormat;
 
+
+    private ProductLife productLife;
 
     public String getProductId() {
         return productId;
@@ -338,6 +341,15 @@ public class Product {
         this.barcodeIndicator = barcodeIndicator;
     }
 
+    public ProductLife getProductLife() {
+        return productLife;
+    }
+
+    public void setProductLife(final ProductLife productLife) {
+        this.productLife = productLife;
+    }
+
+
     @Override
     public boolean equals(final Object o) {
         if (this == o) {
@@ -373,6 +385,7 @@ public class Product {
                 .append(colourDesc, product.colourDesc)
                 .append(isEcomExclusive, product.isEcomExclusive)
                 .append(baseTradeItemFormat, product.baseTradeItemFormat)
+                .append(productLife, product.productLife)
                 .isEquals();
     }
 
@@ -402,6 +415,7 @@ public class Product {
                 .append(isEcomExclusive)
                 .append(season)
                 .append(baseTradeItemFormat)
+                .append(productLife)
                 .toHashCode();
     }
 
@@ -431,6 +445,7 @@ public class Product {
                 + ", ecomExclusive='" + isEcomExclusive + '\''
                 + ", season='" + season + '\''
                 + ", baseTradeItemFormat='" + baseTradeItemFormat + '\''
+                + ", productLife='" + productLife + '\''
                 + '}';
     }
 
@@ -563,6 +578,77 @@ public class Product {
         TILL,
         LONG;
 
+    }
+
+    public static class ProductLife {
+
+        private String periodIndicator;
+
+        private String totalShelfLife;
+
+        public String getPeriodIndicator() {
+            return periodIndicator;
+        }
+
+        public void setPeriodIndicator(final String periodIndicator) {
+            this.periodIndicator = periodIndicator;
+        }
+
+        public String getTotalShelfLife() {
+            return totalShelfLife;
+        }
+
+        public void setTotalShelfLife(final String totalShelfLife) {
+            this.totalShelfLife = totalShelfLife;
+        }
+
+        @Override
+        public boolean equals(final Object o) {
+            if (this == o) return true;
+
+            if (o == null || getClass() != o.getClass()) return false;
+
+            final ProductLife that = (ProductLife) o;
+
+            return new EqualsBuilder()
+                    .append(periodIndicator, that.periodIndicator)
+                    .append(totalShelfLife, that.totalShelfLife)
+                    .isEquals();
+        }
+
+        @Override
+        public int hashCode() {
+            return new HashCodeBuilder(17, 37)
+                    .append(periodIndicator)
+                    .append(totalShelfLife)
+                    .toHashCode();
+        }
+
+
+        @Override
+        public String toString() {
+            return new ToStringBuilder(this)
+                    .append("periodIndicator", periodIndicator)
+                    .append("totalShelfLife", totalShelfLife)
+                    .toString();
+        }
+    }
+
+    public enum PeriodIndicatorEnum {
+        H("Hour"),
+        D("Day"),
+        W("Week"),
+        M("Month"),
+        Y("Year");
+        private String value;
+
+        PeriodIndicatorEnum(final String value) {
+            this.value = value;
+        }
+
+        public String getValue() {
+            return value;
+        }
     }
 
     public enum BarcodeType {

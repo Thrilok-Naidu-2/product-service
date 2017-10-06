@@ -133,6 +133,29 @@
                                 </xs:sequence>
                             </xs:complexType>
                             </xs:element>
+                            <xs:element name="productLife" minOccurs="0">
+                                <xs:complexType>
+                                    <xs:sequence>
+                                        <xs:element name="totalShelfLife" minOccurs="1">
+                                            <xs:simpleType>
+                                                <xs:restriction base="xs:string">
+                                                    <xs:pattern value="([0-9]+|null)"/>
+                                                </xs:restriction>
+                                            </xs:simpleType>
+                                        </xs:element>
+                                        <xs:element name="periodIndicator" minOccurs="1">
+                                            <xs:simpleType>
+                                                <xs:restriction base="xs:string">
+                                                    <xs:enumeration value="Day"/>
+                                                    <xs:enumeration value="Week"/>
+                                                    <xs:enumeration value="Month"/>
+                                                    <xs:enumeration value="Year"/>
+                                                </xs:restriction>
+                                            </xs:simpleType>
+                                        </xs:element>
+                                    </xs:sequence>
+                                </xs:complexType>
+                            </xs:element>
                         </xs:sequence>
                     </xs:complexType>
                 </xs:element>

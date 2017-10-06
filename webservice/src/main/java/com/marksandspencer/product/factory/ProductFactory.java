@@ -243,6 +243,10 @@ public class ProductFactory {
 		size.setSecondarySizePosition(1);
 		product.setSize(size);
 		product.setSeason(new Season("Summer", "2017"));
+		final Product.ProductLife productLife = new Product.ProductLife();
+		productLife.setTotalShelfLife("0");
+		productLife.setPeriodIndicator("Month");
+		product.setProductLife(productLife);
 		return product;
 	}
 

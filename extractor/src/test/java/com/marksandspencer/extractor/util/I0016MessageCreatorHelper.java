@@ -44,6 +44,8 @@ public class I0016MessageCreatorHelper {
         article.setUomList(createMimimumUomList());
         article.setHierarchyLevel(new ArrayList<>());
         article.setSeason(createSeasons());
+        article.setPeriodIndicator("M");
+        article.setTotalShelfLife("10");
         return article;
     }
 

@@ -79,7 +79,7 @@ public class ProductDescription {
 		return textLanguage;
 	}
 
-	public void setTextLanguage(String textLanguage) {
+	public void setTextLanguage(final String textLanguage) {
 		this.textLanguage = textLanguage;
 	}
 
