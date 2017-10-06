@@ -10,15 +10,10 @@ RUN apk add --update nodejs nodejs-npm git \
 		&& rm -rf /var/cache/apk/*
 
 
-#
-# install Bower & Grunt
-#
+# Install Bower, Grunt
 RUN npm install -g bower grunt-cli
-RUN npm install grunt
 
-#
-# define working directory.
-#
+# Define working directory.
 WORKDIR /data
 
 #
@@ -38,10 +33,12 @@ COPY webservice/src/main/resources/contract/raml/ /data/dist/apis/
 # install modules and dependencies with NPM and Bower
 #
 RUN npm install \
-        && sed -i 's/crypto-js\.googlecode\.com\/files/storage\.googleapis\.com\/google-code-archive-downloads\/v2\/code\.google\.com\/crypto-js/g' /data/bower.json \
-        && bower install --production --allow-root \
-        && npm cache clean \
-        && bower cache clean --allow-root
+    && sed -i 's/crypto-js\.googlecode\.com\/files/storage\.googleapis\.com\/google-code-archive-downloads\/v2\/code\.google\.com\/crypto-js/g' /data/bower.json \
+            && bower install --production --allow-root \
+            && npm cache clean \
+            && bower cache clean --allow-root
+
+RUN npm install grunt load-grunt-tasks grunt-concurrent grunt-contrib-concat grunt-contrib-copy grunt-css-prefix grunt-contrib-connect@0.9.0 grunt-contrib-watch grunt-angular-templates serve-static grunt-contrib-jshint grunt-contrib-clean --save-dev
 
 #
 # add customs files for the API
