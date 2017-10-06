@@ -142,6 +142,10 @@
           "type": "string"
         }
       }
+    },
+    "ecomExclusive":{
+      "description":"Ecom exclusive product flag. Mapping I0016/ArticleHeader/Article/EcomExclDesc. True is YES (in any form of small and capital letters) everything else is false",
+      "type":"boolean"
     }
   },
   "required": [
