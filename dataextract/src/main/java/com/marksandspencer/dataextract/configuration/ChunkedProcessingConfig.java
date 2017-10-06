@@ -9,7 +9,7 @@ import javax.validation.constraints.NotNull;
 public class ChunkedProcessingConfig  implements ProcessingConfig, FailSafeConfig {
 
 	@NotNull
-	private ProcessingType processingType = ProcessingType.CHUNKED;
+	private ProcessingType type = ProcessingType.CHUNKED;
 
 	@NotNull
 	private int chunkSize;
@@ -38,13 +38,13 @@ public class ChunkedProcessingConfig  implements ProcessingConfig, FailSafeConfi
 	 */
 	private boolean deleteTempFiles = true;
 
-	public ProcessingType getProcessingType() {
-		return processingType;
+	public ProcessingType getType() {
+		return type;
 	}
 
-	public void setProcessingType(final ProcessingType processingType) {
-		if (ProcessingType.CHUNKED != processingType) {
-			throw new IllegalArgumentException("Invalid type for ChunkedProcessingConfig: " + processingType);
+	public void setType(final ProcessingType type) {
+		if (ProcessingType.CHUNKED != type) {
+			throw new IllegalArgumentException("Invalid type for ChunkedProcessingConfig: " + type);
 		}
 	}
 
