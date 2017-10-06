@@ -10,6 +10,7 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.marksandspencer.utils.json.serializer.CustomInstantIsoDeserializer;
 import com.marksandspencer.utils.json.serializer.CustomInstantIsoSerializer;
+import org.apache.commons.lang.builder.ToStringBuilder;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 import org.springframework.data.annotation.Id;
@@ -118,6 +119,9 @@ public class Product {
 
     @JsonProperty
     private boolean ecomExclusive;
+
+    @JsonProperty
+    private ProductLife productLife;
 
 
     public String getProductId() {
@@ -281,6 +285,14 @@ public class Product {
         this.season = season;
     }
 
+    public ProductLife getProductLife() {
+        return productLife;
+    }
+
+    public void setProductLife(final ProductLife productLife) {
+        this.productLife = productLife;
+    }
+
     @Override
 	public boolean equals(final Object o) {
 		if (this == o) {
@@ -314,6 +326,7 @@ public class Product {
                 .append(productRestrictions, product.productRestrictions)
                 .append(size, product.size)
                 .append(season, product.season)
+                .append(productLife, product.productLife)
                 .isEquals();
     }
 
@@ -340,6 +353,7 @@ public class Product {
                 .append(productRestrictions)
                 .append(size)
                 .append(season)
+                .append(productLife)
                 .toHashCode();
     }
 
@@ -366,6 +380,7 @@ public class Product {
                 + ", productRestrictions=" + productRestrictions + '\''
                 + ", size=" + size + '\''
                 + ", ecomExclusive" + ecomExclusive + '\''
+                + ", productLife=" + productLife + '\''
                 + ", season=" + season
                 + '}';
     }
@@ -764,6 +779,60 @@ public class Product {
         @JsonValue
         public String value() {
             return this.value;
+        }
+    }
+
+    public static class ProductLife {
+
+        private String periodIndicator;
+
+        private String totalShelfLife;
+
+        public String getPeriodIndicator() {
+            return periodIndicator;
+        }
+
+        public void setPeriodIndicator(final String periodIndicator) {
+            this.periodIndicator = periodIndicator;
+        }
+
+        public String getTotalShelfLife() {
+            return totalShelfLife;
+        }
+
+        public void setTotalShelfLife(final String totalShelfLife) {
+            this.totalShelfLife = totalShelfLife;
+        }
+
+        @Override
+        public boolean equals(final Object o) {
+            if (this == o) return true;
+
+            if (o == null || getClass() != o.getClass()) return false;
+
+            final ProductLife that = (ProductLife) o;
+
+            return new EqualsBuilder()
+                    .append(periodIndicator, that.periodIndicator)
+                    .append(totalShelfLife, that.totalShelfLife)
+                    .isEquals();
+        }
+
+        @Override
+        public int hashCode() {
+            return new HashCodeBuilder(17, 37)
+                    .append(periodIndicator)
+                    .append(totalShelfLife)
+                    .toHashCode();
+        }
+
+
+        @Override
+        public String toString() {
+            return new ToStringBuilder(this)
+                    .append("periodIndicator", periodIndicator)
+                    .append("totalShelfLife", totalShelfLife)
+                    .toString();
         }
     }
 

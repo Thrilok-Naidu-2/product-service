@@ -73,6 +73,10 @@
     "season": {
       "season" : "Spring",
       "year" : "2017"
+    },
+    "productLife": {
+      "totalShelfLife" : "0",
+      "periodIndicator" : "Month"
     }
   }
 ]

@@ -85,7 +85,7 @@ public class KafkaIntegrationTest {
     public void tearDown() {
         final Set<String> ids = getUniqueProductIdsFromMessages();
         for (String id : ids) {
-            //productRepository.delete(id);
+            productRepository.delete(id);
         }
     }
 

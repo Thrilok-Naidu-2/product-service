@@ -106,6 +106,10 @@ public class ProductFactory {
 		product.setEcomExclusive(false);
 		Season season = new Season("Spring", "2017");
 		product.setSeason(season);
+		final Product.ProductLife productLife = new Product.ProductLife();
+		productLife.setTotalShelfLife("0");
+		productLife.setPeriodIndicator("Month");
+		product.setProductLife(productLife);
 		product.setSize(SIZE);
 		product.setColourDesc("RED");
 		return product;
