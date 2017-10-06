@@ -161,6 +161,7 @@ public class ProductServiceTest {
         assertThat(product.getSeason().getSeason(), is(SUMMER));
 		assertThat(product.getSeason().getYear(), is("2017"));
 		assertThat(product.isBarcodeIndicator(), is(true));
+		assertThat(product.isEcomExclusive(), is(false));
     }
 
 	@Test

@@ -43,6 +43,7 @@ import java.util.Map;
         "productRestrictions",
         "productCustomTax",
         "size",
+        "ecomExclusive",
         "season"
         })
 @Document(collection = "#{applicationConfig.getCollectionName()}")
@@ -114,6 +115,9 @@ public class Product {
 
     @JsonProperty
     private Season season;
+
+    @JsonProperty
+    private boolean ecomExclusive;
 
 
     public String getProductId() {
@@ -361,8 +365,17 @@ public class Product {
                 + ", alcoholPercentage='" + alcoholPercentage + '\''
                 + ", productRestrictions=" + productRestrictions + '\''
                 + ", size=" + size + '\''
+                + ", ecomExclusive" + ecomExclusive + '\''
                 + ", season=" + season
                 + '}';
+    }
+
+    public boolean isEcomExclusive() {
+        return ecomExclusive;
+    }
+
+    public void setEcomExclusive(final boolean ecomExclusive) {
+        this.ecomExclusive = ecomExclusive;
     }
 
     public static class Barcodes {
