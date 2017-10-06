@@ -1,6 +1,6 @@
 package com.marksandspencer.dataextract.service;
 
-import com.marksandspencer.dataextract.configuration.ProcessingConfig;
+import com.marksandspencer.dataextract.configuration.ChunkedProcessingConfig;
 import com.marksandspencer.dataextract.exception.ChunkExtractException;
 import com.marksandspencer.dataextract.repository.DataExtractQueries;
 import org.apache.commons.logging.Log;
@@ -25,9 +25,9 @@ public class Chunker<T> {
 
 	private final DataExtractQueries<T> dataExtractQueries;
 
-	private final ProcessingConfig processingConfig;
+	private final ChunkedProcessingConfig processingConfig;
 
-	public Chunker(DataExtractQueries<T> dataExtractQueries, ProcessingConfig processingConfig) {
+	public Chunker(DataExtractQueries<T> dataExtractQueries, ChunkedProcessingConfig processingConfig) {
 		this.dataExtractQueries = dataExtractQueries;
 		this.processingConfig = processingConfig;
 	}

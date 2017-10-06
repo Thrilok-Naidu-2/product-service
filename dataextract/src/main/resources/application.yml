@@ -30,7 +30,7 @@ logging.level.org.springframework: INFO
 
 processing:
   fullExtract:
-    chunked: true
+    type: CHUNKED
     chunkSize: 10000
     queryThreadNo: 2
     maxAttempts: 3

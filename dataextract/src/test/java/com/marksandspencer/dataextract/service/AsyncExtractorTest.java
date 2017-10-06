@@ -2,7 +2,7 @@ package com.marksandspencer.dataextract.service;
 
 import com.marksandspencer.blob.service.BlobManager;
 import com.marksandspencer.dataextract.configuration.DataExtractBlobContext;
-import com.marksandspencer.dataextract.configuration.ProcessingConfig;
+import com.marksandspencer.dataextract.configuration.ChunkedProcessingConfig;
 import com.marksandspencer.dataextract.domain.Product;
 import com.marksandspencer.dataextract.exception.NoExtractCreatedException;
 import com.marksandspencer.dataextract.helper.DataExtractUtils;
@@ -59,7 +59,7 @@ public class AsyncExtractorTest {
     private FailSafeChunkExtractor chunkExtractor;
 
     @Mock
-    private ProcessingConfig processingConfig;
+    private ChunkedProcessingConfig processingConfig;
 
     @InjectMocks
     private AsyncExtractor asyncExtractor;

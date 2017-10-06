@@ -1,7 +1,7 @@
 package com.marksandspencer.dataextract.service;
 
 
-import com.marksandspencer.dataextract.configuration.ProcessingConfig;
+import com.marksandspencer.dataextract.configuration.ChunkedProcessingConfig;
 import com.marksandspencer.dataextract.exception.ChunkExtractException;
 import com.marksandspencer.dataextract.repository.DataExtractQueries;
 import org.junit.Before;
@@ -42,10 +42,10 @@ public class ChunkerTest {
 	private DataExtractQueries dataExtractQueries;
 
 	@Mock
-	private ProcessingConfig processingConfig;
+	private ChunkedProcessingConfig processingConfig;
 
 	@Mock
-	private ProcessingConfig.TestMode testMode;
+	private ChunkedProcessingConfig.TestMode testMode;
 
 	@InjectMocks
 	private Chunker chunker;

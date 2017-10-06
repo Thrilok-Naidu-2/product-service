@@ -5,5 +5,5 @@ import org.springframework.context.annotation.Configuration;
 
 @ConfigurationProperties(prefix = "processing.fullExtract")
 @Configuration
-public class FullExtractProcessingConfig extends ProcessingConfig {
+public class FullExtractProcessingConfig extends ChunkedProcessingConfig {
 }

@@ -70,26 +70,31 @@ public class FullExtractConfig {
 	}
 
 	@Bean
+	public FailSafeProcessor fullExtractFailSafeProcessor(FullExtractProcessingConfig processingConfig) {
+		return new FailSafeProcessor(processingConfig);
+	}
+
+	@Bean
 	public FailSafeDataExtractStatusHelper fullExtractFailSafeDataExtractStatusHelper(
 			DataExtractStatusHelper fullExtractDataExtractStatusHelper,
-			FailSafeProcessor failSafeProcessor) {
+			FailSafeProcessor fullExtractFailSafeProcessor) {
 
-		return new FailSafeDataExtractStatusHelper(fullExtractDataExtractStatusHelper, failSafeProcessor);
+		return new FailSafeDataExtractStatusHelper(fullExtractDataExtractStatusHelper, fullExtractFailSafeProcessor);
 	}
 
 	@Bean
-	public Chunker<Product> fullExtractChunker(FullExtractQueries fullExtractQueries, FullExtractProcessingConfig processingConfig) {
-		return new Chunker<>(fullExtractQueries, processingConfig);
+	public Chunker<Product> fullExtractChunker(FullExtractQueries dataExtractQueries, FullExtractProcessingConfig processingConfig) {
+		return new Chunker<>(dataExtractQueries, processingConfig);
 	}
 
 	@Bean
-	public ChunkExtractor<Product> fullExtractChunkExtractor(FullExtractQueries fullExtractQueries, DataExtractUtils fullExtractDataExtractUtils) {
-		return new ChunkExtractor<>(fullExtractQueries, fullExtractDataExtractUtils);
+	public ChunkExtractor<Product> fullExtractChunkExtractor(FullExtractQueries dataExtractQueries, DataExtractUtils fullExtractDataExtractUtils) {
+		return new ChunkExtractor<>(dataExtractQueries, fullExtractDataExtractUtils);
 	}
 
 	@Bean
-	public FailSafeChunkExtractor fullExtractFailSafeChunkExtractor(ChunkExtractor fullExtractChunkExtractor, FailSafeProcessor failSafeProcessor) {
-		return new FailSafeChunkExtractor(fullExtractChunkExtractor, failSafeProcessor);
+	public FailSafeChunkExtractor fullExtractFailSafeChunkExtractor(ChunkExtractor fullExtractChunkExtractor, FailSafeProcessor fullExtractFailSafeProcessor) {
+		return new FailSafeChunkExtractor(fullExtractChunkExtractor, fullExtractFailSafeProcessor);
 	}
 
 	@Bean
