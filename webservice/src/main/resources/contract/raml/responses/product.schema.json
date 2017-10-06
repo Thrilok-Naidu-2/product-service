@@ -26,11 +26,19 @@
             "type": "string",
             "description": "Mapping Desc in appropriate segment",
             "maxLength": 500
+          },
+          "textLanguage":{
+            "description":"Language ISO used for Communication or Description. Mapping LangKeyISO",
+            "type":"string",
+            "minLength":2,
+            "maxLength":2,
+            "default":"EN"
           }
         },
         "required": [
           "textDescType",
-          "textDesc"
+          "textDesc",
+          "textLanguage"
         ]
       }
     },

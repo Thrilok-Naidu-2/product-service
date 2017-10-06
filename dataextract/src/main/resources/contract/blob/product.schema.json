@@ -26,11 +26,19 @@
             "type": "string",
             "description": "Mapping Desc in appropriate segment",
             "maxLength": 500
+          },
+          "textLanguage":{
+            "description":"Language ISO used for Communication or Description. Mapping LangKeyISO",
+            "type":"string",
+            "minLength":2,
+            "maxLength":2,
+            "default":"EN"
           }
         },
         "required": [
           "textDescType",
-          "textDesc"
+          "textDesc",
+          "textLanguage"
         ]
       }
     },
@@ -143,9 +151,30 @@
         }
       }
     },
-    "ecomExclusive":{
-      "description":"Ecom exclusive product flag. Mapping I0016/ArticleHeader/Article/EcomExclDesc. True is YES (in any form of small and capital letters) everything else is false",
-      "type":"boolean"
+    "ecomExclusive": {
+      "description": "Ecom exclusive product flag. Mapping I0016/ArticleHeader/Article/EcomExclDesc. True is YES (in any form of small and capital letters) everything else is false",
+      "type": "boolean"
+    },
+    "season":{
+      "type":"object",
+      "description": "Identifies the season in the GM Merchandising Planning calendar. Mapping I0016/ArticleHeader/Article/Season",
+      "properties":{
+        "season":{
+          "description":"identifies the season in the GM Merchandising Planning calendar. Mapping I0016/ArticleHeader/Article/Season - first to chars and mapping to enum values i.e. SP = Spring",
+          "type":"string",
+          "enum":[
+            "Spring",
+            "Summer",
+            "Autumn",
+            "Winter"
+          ]
+        },
+        "year":{
+          "description":"The planning year (or contract year). Also used for vintage year of product. Mapping I0016/ArticleHeader/Article/SeasonYear",
+          "type":"string",
+          "maxLength":4
+        }
+      }
     }
   },
   "required": [

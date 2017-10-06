@@ -452,6 +452,7 @@ public class ProductSearchAcceptanceTest {
 			final ProductDescription description = new ProductDescription();
 			description.setTextDescType(ProductDescription.TextDescType.LONG);
 			description.setTextDesc(productDescription);
+			description.setTextLanguage("EN");
 			final List<ProductDescription> descriptionList = Arrays.asList(description);
 			product.setProductDescriptions(descriptionList);
 		} else {

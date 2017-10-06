@@ -21,6 +21,7 @@
                                                         </xs:simpleType>
                                                     </xs:element>
                                                     <xs:element name="textDesc" type="xs:string" minOccurs="1"/>
+                                                    <xs:element name="textLanguage" type="xs:string" minOccurs="1"/>
                                                 </xs:sequence>
                                             </xs:complexType>
                                         </xs:element>
