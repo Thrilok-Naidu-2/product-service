@@ -6,6 +6,7 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.fasterxml.jackson.annotation.JsonValue;
 import com.thoughtworks.xstream.annotations.XStreamAlias;
+import org.apache.commons.lang.builder.ToStringBuilder;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 import org.javers.core.metamodel.annotation.DiffIgnore;
@@ -41,8 +42,8 @@ import java.util.Map;
         "productDescriptions",
         "size",
         "isEcomExclusive",
-        "season"
-
+        "season",
+        "baseTradeItemFormat"
         })
 @XmlType(propOrder =
         {
@@ -64,7 +65,8 @@ import java.util.Map;
         "productDescriptions",
         "size",
         "isEcomExclusive",
-        "season"
+        "season",
+        "baseTradeItemFormat"
         })
 @XmlRootElement(name = "Article")
 // This is the annotation for MongoDB
@@ -164,6 +166,12 @@ public class Product {
     @XStreamAlias("Season")
     private ProductSeason season;
 
+    @JsonProperty
+    @XStreamAlias("BaseUoM")
+    private BaseTradeItemFormat baseTradeItemFormat;
+
+
+    private ProductLife productLife;
 
     public String getProductId() {
         return productId;
@@ -333,6 +341,15 @@ public class Product {
         this.barcodeIndicator = barcodeIndicator;
     }
 
+    public ProductLife getProductLife() {
+        return productLife;
+    }
+
+    public void setProductLife(final ProductLife productLife) {
+        this.productLife = productLife;
+    }
+
+
     @Override
     public boolean equals(final Object o) {
         if (this == o) {
@@ -367,6 +384,8 @@ public class Product {
                 .append(size, product.size)
                 .append(colourDesc, product.colourDesc)
                 .append(isEcomExclusive, product.isEcomExclusive)
+                .append(baseTradeItemFormat, product.baseTradeItemFormat)
+                .append(productLife, product.productLife)
                 .isEquals();
     }
 
@@ -395,6 +414,8 @@ public class Product {
                 .append(colourDesc)
                 .append(isEcomExclusive)
                 .append(season)
+                .append(baseTradeItemFormat)
+                .append(productLife)
                 .toHashCode();
     }
 
@@ -423,6 +444,8 @@ public class Product {
                 + ", size='" + size + '\''
                 + ", ecomExclusive='" + isEcomExclusive + '\''
                 + ", season='" + season + '\''
+                + ", baseTradeItemFormat='" + baseTradeItemFormat + '\''
+                + ", productLife='" + productLife + '\''
                 + '}';
     }
 
@@ -434,11 +457,21 @@ public class Product {
         this.season = season;
     }
 
+    public BaseTradeItemFormat getBaseTradeItemFormat() {
+        return baseTradeItemFormat;
+    }
+
+    public void setBaseTradeItemFormat(final BaseTradeItemFormat baseTradeItemFormat) {
+        this.baseTradeItemFormat = baseTradeItemFormat;
+    }
+
     public static class Description {
 
         private TextDescType textDescType;
 
         private String textDesc;
+
+        private String textLanguage;
 
         public TextDescType getTextDescType() {
             return textDescType;
@@ -456,38 +489,88 @@ public class Product {
             this.textDesc = textDesc;
         }
 
+        public String getTextLanguage() {
+            return textLanguage;
+        }
+
+        public void setTextLanguage(final String textLanguage) {
+            this.textLanguage = textLanguage;
+        }
+
         @Override
         public boolean equals(final Object o) {
             if (this == o) {
                 return true;
             }
-
-            if (o == null || getClass() != o.getClass()) {
+            if (!(o instanceof Description)) {
                 return false;
             }
 
-            final Description description = (Description) o;
+            final Description that = (Description) o;
 
-            return new EqualsBuilder()
-                    .append(textDescType, description.textDescType)
-                    .append(textDesc, description.textDesc)
-                    .isEquals();
+            if (getTextDescType() != that.getTextDescType()) {
+                return false;
+            }
+            if (!getTextDesc().equals(that.getTextDesc())) {
+                return false;
+            }
+            return getTextLanguage().equals(that.getTextLanguage());
         }
 
         @Override
         public int hashCode() {
-            return new HashCodeBuilder(17, 37)
-                    .append(textDescType)
-                    .append(textDesc)
-                    .toHashCode();
+            int result = getTextDescType().hashCode();
+            result = 31 * result + getTextDesc().hashCode();
+            result = 31 * result + getTextLanguage().hashCode();
+            return result;
         }
 
         @Override
         public String toString() {
             return "Description{"
-                    + "textDescType='" + textDescType + '\''
+                    + "textDescType="
+                    + textDescType
                     + ", textDesc='" + textDesc + '\''
+                    + ", textLanguage='" + textLanguage + '\''
                     + '}';
+        }
+    }
+
+    public enum BaseTradeItemFormat {
+        EA("EA"), KGM("KGM"), UNKNOWN("");
+
+        private String value;
+
+        private static final Map<String, BaseTradeItemFormat> CONSTANTS = new HashMap<String, BaseTradeItemFormat>();
+
+        static {
+            for (BaseTradeItemFormat c : values()) {
+                CONSTANTS.put(c.value, c);
+            }
+        }
+
+        BaseTradeItemFormat(final String value) {
+            this.value = value.toUpperCase();
+        }
+
+        /**
+         * Map the string values of Base Trade Item Format to the enum.
+         *
+         * @param value
+         * 		string name of the base trade item format type
+         * @return State enum matching the base trade item format type
+         */
+        @JsonCreator
+        public static BaseTradeItemFormat fromValue(final String value) {
+            if (value == null) {
+                return UNKNOWN;
+            }
+            final BaseTradeItemFormat constant = CONSTANTS.get(value.toUpperCase().trim());
+            if (constant == null) {
+                return UNKNOWN;
+            } else {
+                return constant;
+            }
         }
     }
 
@@ -495,6 +578,77 @@ public class Product {
         TILL,
         LONG;
 
+    }
+
+    public static class ProductLife {
+
+        private String periodIndicator;
+
+        private String totalShelfLife;
+
+        public String getPeriodIndicator() {
+            return periodIndicator;
+        }
+
+        public void setPeriodIndicator(final String periodIndicator) {
+            this.periodIndicator = periodIndicator;
+        }
+
+        public String getTotalShelfLife() {
+            return totalShelfLife;
+        }
+
+        public void setTotalShelfLife(final String totalShelfLife) {
+            this.totalShelfLife = totalShelfLife;
+        }
+
+        @Override
+        public boolean equals(final Object o) {
+            if (this == o) return true;
+
+            if (o == null || getClass() != o.getClass()) return false;
+
+            final ProductLife that = (ProductLife) o;
+
+            return new EqualsBuilder()
+                    .append(periodIndicator, that.periodIndicator)
+                    .append(totalShelfLife, that.totalShelfLife)
+                    .isEquals();
+        }
+
+        @Override
+        public int hashCode() {
+            return new HashCodeBuilder(17, 37)
+                    .append(periodIndicator)
+                    .append(totalShelfLife)
+                    .toHashCode();
+        }
+
+
+        @Override
+        public String toString() {
+            return new ToStringBuilder(this)
+                    .append("periodIndicator", periodIndicator)
+                    .append("totalShelfLife", totalShelfLife)
+                    .toString();
+        }
+    }
+
+    public enum PeriodIndicatorEnum {
+        H("Hour"),
+        D("Day"),
+        W("Week"),
+        M("Month"),
+        Y("Year");
+        private String value;
+
+        PeriodIndicatorEnum(final String value) {
+            this.value = value;
+        }
+
+        public String getValue() {
+            return value;
+        }
     }
 
     public enum BarcodeType {

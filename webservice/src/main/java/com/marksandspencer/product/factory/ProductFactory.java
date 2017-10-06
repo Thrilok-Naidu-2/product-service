@@ -40,6 +40,7 @@ public class ProductFactory {
 		final ProductDescription description_one = new ProductDescription();
 		description_one.setTextDesc("Lovely black dress");
 		description_one.setTextDescType(ProductDescription.TextDescType.LONG);
+		description_one.setTextLanguage("EN");
 		final List<ProductDescription> descriptionList_one = new ArrayList<>();
 		descriptionList_one.add(description_one);
 		list_one.setProductDescriptions(descriptionList_one);
@@ -55,6 +56,7 @@ public class ProductFactory {
 		final ProductDescription description_two = new ProductDescription();
 		description_two.setTextDesc("Suave blue trousers");
 		description_two.setTextDescType(ProductDescription.TextDescType.LONG);
+		description_two.setTextLanguage("FR");
 		final List<ProductDescription> descriptionList_two = new ArrayList<>();
 		descriptionList_two.add(description_two);
 		list_two.setProductDescriptions(descriptionList_two);
@@ -83,6 +85,7 @@ public class ProductFactory {
 		final ProductDescription description_one = new ProductDescription();
 		description_one.setTextDesc("Lovely black dress");
 		description_one.setTextDescType(ProductDescription.TextDescType.LONG);
+		description_one.setTextLanguage("EN");
 		final List<ProductDescription> descriptionList_one = new ArrayList<>();
 		descriptionList_one.add(description_one);
 		list_one.setProductDescriptions(descriptionList_one);
@@ -98,6 +101,7 @@ public class ProductFactory {
 		final ProductDescription description_two = new ProductDescription();
 		description_two.setTextDesc("Suave blue trousers");
 		description_two.setTextDescType(ProductDescription.TextDescType.LONG);
+		description_two.setTextLanguage("FR");
 		final List<ProductDescription> descriptionList_two = new ArrayList<>();
 		descriptionList_two.add(description_two);
 		list_two.setProductDescriptions(descriptionList_two);
@@ -205,9 +209,11 @@ public class ProductFactory {
 		final ProductDescription description_1 = new ProductDescription();
 		description_1.setTextDesc("Flared trousers");
 		description_1.setTextDescType(ProductDescription.TextDescType.LONG);
+		description_1.setTextLanguage("EN");
 		final ProductDescription description_2 = new ProductDescription();
 		description_2.setTextDescType(ProductDescription.TextDescType.TILL);
 		description_2.setTextDesc("Fashion");
+		description_2.setTextLanguage("FR");
 		final List<ProductDescription> descriptionList_1 = new ArrayList<>();
 		descriptionList_1.add(description_1);
 		descriptionList_1.add(description_2);
@@ -237,6 +243,10 @@ public class ProductFactory {
 		size.setSecondarySizePosition(1);
 		product.setSize(size);
 		product.setSeason(new Season("Summer", "2017"));
+		final Product.ProductLife productLife = new Product.ProductLife();
+		productLife.setTotalShelfLife("0");
+		productLife.setPeriodIndicator("Month");
+		product.setProductLife(productLife);
 		return product;
 	}
 

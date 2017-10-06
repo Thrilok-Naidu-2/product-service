@@ -3,6 +3,7 @@ package com.marksandspencer.dataextract.testutils;
 import com.marksandspencer.dataextract.domain.Product;
 import com.marksandspencer.dataextract.domain.ProductCustomTax;
 import com.marksandspencer.dataextract.domain.ProductRestrictions;
+import com.marksandspencer.dataextract.domain.Season;
 
 import java.time.Instant;
 import java.util.ArrayList;
@@ -18,10 +19,12 @@ public class ProductFactory {
 	private static final ProductCustomTax PRODUCT_CUSTOM_TAX = new ProductCustomTax();
 
 	static {
-		Product.Description decription = new Product.Description();
-		decription.setTextDescType(Product.TextDescType.LONG);
-		decription.setTextDesc("\"1136 PANA PTX60 H/THEA Y0, 1SIZE\"");
-		PRODUCT_DESCRIPTION_LIST.add(decription);
+		Product.Description description = new Product.Description();
+		description.setTextDescType(Product.TextDescType.LONG);
+		description.setTextDesc("\"1136 PANA PTX60 H/THEA Y0, 1SIZE\"");
+		description.setTextLanguage("FR");
+
+		PRODUCT_DESCRIPTION_LIST.add(description);
 	}
 
 	private static final String PRODUCT_CATEGORY = "Single article";
@@ -100,6 +103,13 @@ public class ProductFactory {
 		SIZE.setPrimarySizePosition(0);
 		SIZE.setSecondarySizeDesc("secondary");
 		SIZE.setSecondarySizePosition(1);
+		product.setEcomExclusive(false);
+		Season season = new Season("Spring", "2017");
+		product.setSeason(season);
+		final Product.ProductLife productLife = new Product.ProductLife();
+		productLife.setTotalShelfLife("0");
+		productLife.setPeriodIndicator("Month");
+		product.setProductLife(productLife);
 		product.setSize(SIZE);
 		product.setColourDesc("RED");
 		return product;
