@@ -195,7 +195,12 @@
             "Year"
           ]
         }
-      }
+      },
+      "required":[
+        "totalShelfLife",
+        "periodIndicator"
+      ],
+      "additionalProperties":false
     }
 
   },
