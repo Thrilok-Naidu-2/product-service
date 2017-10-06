@@ -292,7 +292,7 @@ public class Product {
         return ecomExclusive;
     }
 
-    public void setEcomExclusive(boolean ecomExclusive) {
+    public void setEcomExclusive(final boolean ecomExclusive) {
         this.ecomExclusive = ecomExclusive;
     }
 

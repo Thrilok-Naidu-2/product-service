@@ -442,7 +442,7 @@ public class I0016Message {
             return langKeyIso;
         }
 
-        public void setLangKeyIso(String langKeyIso) {
+        public void setLangKeyIso(final String langKeyIso) {
             this.langKeyIso = langKeyIso;
         }
     }
