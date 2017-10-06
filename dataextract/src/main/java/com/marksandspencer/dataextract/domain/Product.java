@@ -559,6 +559,16 @@ public class Product {
 
         private String textDesc;
 
+        public String getTextLanguage() {
+            return textLanguage;
+        }
+
+        public void setTextLanguage(final String textLanguage) {
+            this.textLanguage = textLanguage;
+        }
+
+        private String textLanguage;
+
         public TextDescType getTextDescType() {
             return textDescType;
         }
@@ -590,6 +600,7 @@ public class Product {
             return new EqualsBuilder()
                     .append(textDescType, description.textDescType)
                     .append(textDesc, description.textDesc)
+                    .append(textLanguage, description.textLanguage)
                     .isEquals();
         }
 
@@ -598,6 +609,7 @@ public class Product {
             return new HashCodeBuilder(17, 37)
                     .append(textDescType)
                     .append(textDesc)
+                    .append(textLanguage)
                     .toHashCode();
         }
 
@@ -606,6 +618,7 @@ public class Product {
             return "Description{"
                     + "textDescType='" + textDescType + '\''
                     + ", textDesc='" + textDesc + '\''
+                    + ", textLanguage='" + textLanguage + '\''
                     + '}';
         }
     }
