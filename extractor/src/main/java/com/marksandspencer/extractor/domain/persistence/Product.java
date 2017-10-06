@@ -42,8 +42,8 @@ import java.util.Map;
         "productDescriptions",
         "size",
         "isEcomExclusive",
-        "season"
-
+        "season",
+        "baseTradeItemFormat"
         })
 @XmlType(propOrder =
         {
@@ -65,7 +65,8 @@ import java.util.Map;
         "productDescriptions",
         "size",
         "isEcomExclusive",
-        "season"
+        "season",
+        "baseTradeItemFormat"
         })
 @XmlRootElement(name = "Article")
 // This is the annotation for MongoDB
@@ -164,7 +165,12 @@ public class Product {
     @JsonProperty
     @XStreamAlias("Season")
     private ProductSeason season;
-	
+
+    @JsonProperty
+    @XStreamAlias("BaseUoM")
+    private BaseTradeItemFormat baseTradeItemFormat;
+
+
     private ProductLife productLife;
 
     public String getProductId() {
@@ -378,6 +384,7 @@ public class Product {
                 .append(size, product.size)
                 .append(colourDesc, product.colourDesc)
                 .append(isEcomExclusive, product.isEcomExclusive)
+                .append(baseTradeItemFormat, product.baseTradeItemFormat)
                 .append(productLife, product.productLife)
                 .isEquals();
     }
@@ -407,6 +414,7 @@ public class Product {
                 .append(colourDesc)
                 .append(isEcomExclusive)
                 .append(season)
+                .append(baseTradeItemFormat)
                 .append(productLife)
                 .toHashCode();
     }
@@ -436,6 +444,7 @@ public class Product {
                 + ", size='" + size + '\''
                 + ", ecomExclusive='" + isEcomExclusive + '\''
                 + ", season='" + season + '\''
+                + ", baseTradeItemFormat='" + baseTradeItemFormat + '\''
                 + ", productLife='" + productLife + '\''
                 + '}';
     }
@@ -448,13 +457,19 @@ public class Product {
         this.season = season;
     }
 
+    public BaseTradeItemFormat getBaseTradeItemFormat() {
+        return baseTradeItemFormat;
+    }
+
+    public void setBaseTradeItemFormat(final BaseTradeItemFormat baseTradeItemFormat) {
+        this.baseTradeItemFormat = baseTradeItemFormat;
+    }
+
     public static class Description {
 
         private TextDescType textDescType;
 
         private String textDesc;
-
-
 
         private String textLanguage;
 
@@ -518,6 +533,44 @@ public class Product {
                     + ", textDesc='" + textDesc + '\''
                     + ", textLanguage='" + textLanguage + '\''
                     + '}';
+        }
+    }
+
+    public enum BaseTradeItemFormat {
+        EA("EA"), KGM("KGM"), UNKNOWN("");
+
+        private String value;
+
+        private static final Map<String, BaseTradeItemFormat> CONSTANTS = new HashMap<String, BaseTradeItemFormat>();
+
+        static {
+            for (BaseTradeItemFormat c : values()) {
+                CONSTANTS.put(c.value, c);
+            }
+        }
+
+        BaseTradeItemFormat(final String value) {
+            this.value = value.toUpperCase();
+        }
+
+        /**
+         * Map the string values of Base Trade Item Format to the enum.
+         *
+         * @param value
+         * 		string name of the base trade item format type
+         * @return State enum matching the base trade item format type
+         */
+        @JsonCreator
+        public static BaseTradeItemFormat fromValue(final String value) {
+            if (value == null) {
+                return UNKNOWN;
+            }
+            final BaseTradeItemFormat constant = CONSTANTS.get(value.toUpperCase().trim());
+            if (constant == null) {
+                return UNKNOWN;
+            } else {
+                return constant;
+            }
         }
     }
 

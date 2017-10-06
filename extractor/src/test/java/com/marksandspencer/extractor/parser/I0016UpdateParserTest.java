@@ -534,6 +534,50 @@ public class I0016UpdateParserTest {
 		assertFalse("Absent indicator should be interpreted as false.", resultProductListWithoutIdicator.get(0).isEcomExclusive());
 	}
 
+	@Test
+	public void shouldCorrectlyGiveBaseTradeItemFormatType() {
+		final I0016Message sapMessageWithEA = I0016MessageCreatorHelper.createBareMinimumI0016Message();
+
+		sapMessageWithEA.getPayload().getArticleHeader().getArticle().get(0).setBaseUoM("EA");
+		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessageWithEA);
+
+		assertEquals(Product.BaseTradeItemFormat.EA, resultProductList.get(0).getBaseTradeItemFormat());
+
+		final I0016Message sapMessageWithKgm = I0016MessageCreatorHelper.createBareMinimumI0016Message();
+
+		sapMessageWithKgm.getPayload().getArticleHeader().getArticle().get(0).setBaseUoM("KGM");
+		final List<Product> resultProductListKgm = i0016UpdateParser.parseMessage(sapMessageWithKgm);
+
+		assertEquals(Product.BaseTradeItemFormat.KGM, resultProductListKgm.get(0).getBaseTradeItemFormat());
+
+	}
+
+	@Test
+	public void checkDefaultValueIsSetBaseTradeItemFormatType() {
+		final I0016Message sapMessageWithBlank = I0016MessageCreatorHelper.createBareMinimumI0016Message();
+
+		sapMessageWithBlank.getPayload().getArticleHeader().getArticle().get(0).setBaseUoM("");
+		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessageWithBlank);
+
+		assertEquals(Product.BaseTradeItemFormat.UNKNOWN, resultProductList.get(0).getBaseTradeItemFormat());
+
+		final I0016Message sapMessageWithAny = I0016MessageCreatorHelper.createBareMinimumI0016Message();
+
+		sapMessageWithAny.getPayload().getArticleHeader().getArticle().get(0).setBaseUoM("FAULTY");
+		final List<Product> resultProductListAny = i0016UpdateParser.parseMessage(sapMessageWithAny);
+
+		assertEquals(Product.BaseTradeItemFormat.UNKNOWN, resultProductListAny.get(0).getBaseTradeItemFormat());
+	}
+
+	@Test
+	public void checkNullSetsDefaultValueBaseTradeItemFormatType() {
+		final I0016Message sapMessageWithNull = I0016MessageCreatorHelper.createBareMinimumI0016Message();
+
+		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessageWithNull);
+
+		assertEquals(Product.BaseTradeItemFormat.UNKNOWN, resultProductList.get(0).getBaseTradeItemFormat());
+	}
+
 	private void addSizeParameters(I0016Message sapMessage) {
 		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setPrimarySizeDesc("PSIZEL");
 		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setPrimarySizeIndex("R201");
