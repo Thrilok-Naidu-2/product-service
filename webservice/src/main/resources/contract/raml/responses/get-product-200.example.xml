@@ -43,4 +43,8 @@
         <season>Summer</season>
         <year>2017</year>
     </season>
+    <productLife>
+        <totalShelfLife>0</totalShelfLife>
+        <periodIndicator>Month</periodIndicator>
+    </productLife>
 </product>

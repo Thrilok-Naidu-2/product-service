@@ -77,6 +77,10 @@ public class ProductServiceTest {
 
 	private static final String ATTRIBUTE_STROKE = "strokeNumber";
 
+	private static final String SHELF_LIFE = "0";
+
+	private static final String PERIOD_IND = "Month";
+
 	private static final String ATTRIBUTE_PARENT_PRODUCT_ID = "parentProductId";
 
 	private static final String ATTRIBUTE_HIERARCHY_LEVEL_8 = "hierarchyLevel8";
@@ -161,6 +165,8 @@ public class ProductServiceTest {
         assertThat(product.getSeason().getSeason(), is(SUMMER));
 		assertThat(product.getSeason().getYear(), is("2017"));
 		assertThat(product.isBarcodeIndicator(), is(true));
+		assertThat(product.getProductLife().getPeriodIndicator(), is(PERIOD_IND));
+		assertThat(product.getProductLife().getTotalShelfLife(), is(SHELF_LIFE));
 		assertThat(product.isEcomExclusive(), is(false));
     }
 
