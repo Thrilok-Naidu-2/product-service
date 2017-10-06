@@ -2,7 +2,7 @@ package com.marksandspencer.dataextract.service;
 
 import com.marksandspencer.blob.service.BlobManager;
 import com.marksandspencer.dataextract.configuration.DataExtractBlobContext;
-import com.marksandspencer.dataextract.configuration.ProductConfig;
+import com.marksandspencer.dataextract.configuration.ProcessingConfig;
 import com.marksandspencer.dataextract.exception.NoExtractCreatedException;
 import com.marksandspencer.dataextract.helper.DataExtractUtils;
 import org.apache.commons.logging.Log;
@@ -43,7 +43,7 @@ public class AsyncExtractor {
 
 	private final FailSafeChunkExtractor chunkExtractor;
 
-	private final ProductConfig productConfig;
+	private final ProcessingConfig processingConfig;
 
 	@Autowired
 	public AsyncExtractor(
@@ -53,14 +53,14 @@ public class AsyncExtractor {
 			DataExtractUtils dataExtractUtils,
 			Chunker chunker,
 			FailSafeChunkExtractor chunkExtractor,
-			ProductConfig productConfig) {
+			ProcessingConfig processingConfig) {
 		this.blobManager = blobManager;
 		this.blobContext = blobContext;
 		this.statusHelper = statusHelper;
 		this.dataExtractUtils = dataExtractUtils;
 		this.chunker = chunker;
 		this.chunkExtractor = chunkExtractor;
-		this.productConfig = productConfig;
+		this.processingConfig = processingConfig;
 	}
 
 	@Async
@@ -73,7 +73,7 @@ public class AsyncExtractor {
 
 			final ConcurrentHashMap<Pageable, String> chunksWithExtractFiles = new ConcurrentHashMap<>(chunkRequests.size());
 
-			ExecutorService executor = newFixedThreadPool(productConfig.getQueryThreadNo());
+			ExecutorService executor = newFixedThreadPool(processingConfig.getQueryThreadNo());
 
 			chunkRequests.forEach(chunkRequest -> executor.execute(() -> chunkExtractor.extractChunkRetryIfFails(chunkRequest, chunksWithExtractFiles)));
 
@@ -104,7 +104,7 @@ public class AsyncExtractor {
 	}
 
 	private void deleteTempFiles(Collection<String> chunkExtractFiles, String mergedExtractFile) {
-		if (productConfig.isDeleteTempFiles()) {
+		if (processingConfig.isDeleteTempFiles()) {
 			Set<String> filesToDelete = new HashSet<>(chunkExtractFiles);
 			filesToDelete.add(mergedExtractFile);
 			dataExtractUtils.deleteFilesIgnoreError(filesToDelete);

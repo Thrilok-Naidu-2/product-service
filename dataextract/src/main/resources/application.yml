@@ -1,15 +1,6 @@
 product:
   apiKey: DummyKey
   endpoint: http://localhost
-  chunkSize: 10000
-  queryThreadNo: 2
-  maxAttempts: 3
-  waitBetweenAttemptsMs: 3000
-  deleteTempFiles: true
-  #Test mode configuration TODO make it hierarchical
-  testMode: false
-  firstChunkNo: 0
-  maxNumOfChunks: 4
 
 security:
   user.name: mfs
@@ -36,6 +27,20 @@ mocked:
 logging:
   level: debug
 logging.level.org.springframework: INFO
+
+processing:
+  fullExtract:
+    chunked: true
+    chunkSize: 10000
+    queryThreadNo: 2
+    maxAttempts: 3
+    waitBetweenAttemptsMs: 3000
+    deleteTempFiles: true
+    testMode:
+      enabled: false
+      #The following parameters take effect only if testMode is enabled
+      firstChunkNo: 0
+      maxNumOfChunks: 4
 
 storage:
   blob:

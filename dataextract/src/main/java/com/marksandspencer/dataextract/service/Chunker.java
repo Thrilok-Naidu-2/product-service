@@ -1,6 +1,6 @@
 package com.marksandspencer.dataextract.service;
 
-import com.marksandspencer.dataextract.configuration.ProductConfig;
+import com.marksandspencer.dataextract.configuration.ProcessingConfig;
 import com.marksandspencer.dataextract.exception.ChunkExtractException;
 import com.marksandspencer.dataextract.repository.DataExtractQueries;
 import org.apache.commons.logging.Log;
@@ -25,17 +25,17 @@ public class Chunker<T> {
 
 	private final DataExtractQueries<T> dataExtractQueries;
 
-	private final ProductConfig productConfig;
+	private final ProcessingConfig processingConfig;
 
-	public Chunker(DataExtractQueries<T> dataExtractQueries, ProductConfig productConfig) {
+	public Chunker(DataExtractQueries<T> dataExtractQueries, ProcessingConfig processingConfig) {
 		this.dataExtractQueries = dataExtractQueries;
-		this.productConfig = productConfig;
+		this.processingConfig = processingConfig;
 	}
 
 	public List<Pageable> getChunkRequests() {
 		long count = dataExtractQueries.count();
 
-		int chunkSize = productConfig.getChunkSize();
+		int chunkSize = processingConfig.getChunkSize();
 
 		long numberOfChunks = count / chunkSize;
 
@@ -46,9 +46,9 @@ public class Chunker<T> {
 		int firstChunkNo = 0;
 
 		//TODO test code should not be mixed with production code. Should be refactored.
-		if (productConfig.isTestMode()) {
-			firstChunkNo = productConfig.getFirstChunkNo();
-			int maxNumOfChunks = productConfig.getMaxNumOfChunks();
+		if (processingConfig.getTestMode().isEnabled()) {
+			firstChunkNo = processingConfig.getTestMode().getFirstChunkNo();
+			int maxNumOfChunks = processingConfig.getTestMode().getMaxNumOfChunks();
 			logger.debug("Test mode enabled; firstChunkNo: " + firstChunkNo + "; maxNumOfChunks: " +  maxNumOfChunks);
 
 			numberOfChunks = min(maxNumOfChunks, max(0, numberOfChunks - firstChunkNo));

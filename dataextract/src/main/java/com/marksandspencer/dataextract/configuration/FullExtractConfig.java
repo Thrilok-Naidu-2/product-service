@@ -78,8 +78,8 @@ public class FullExtractConfig {
 	}
 
 	@Bean
-	public Chunker<Product> fullExtractChunker(FullExtractQueries fullExtractQueries, ProductConfig productConfig) {
-		return new Chunker<>(fullExtractQueries, productConfig);
+	public Chunker<Product> fullExtractChunker(FullExtractQueries fullExtractQueries, FullExtractProcessingConfig processingConfig) {
+		return new Chunker<>(fullExtractQueries, processingConfig);
 	}
 
 	@Bean
