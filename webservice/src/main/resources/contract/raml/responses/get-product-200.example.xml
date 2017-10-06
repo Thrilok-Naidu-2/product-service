@@ -38,6 +38,7 @@
         <secondarySizePosition>01</secondarySizePosition>
         <secondarySizeDesc>secondary</secondarySizeDesc>
     </size>
+    <ecomExclusive>false</ecomExclusive>
     <season>
         <season>Summer</season>
         <year>2017</year>

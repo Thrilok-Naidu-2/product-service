@@ -45,6 +45,7 @@ import java.util.Map;
         "colourDesc",
         "alcoholPercentage",
         "size",
+        "ecomExclusive",
         "season"
         })
 @XmlType(propOrder = {
@@ -65,6 +66,7 @@ import java.util.Map;
         "colourDesc",
         "alcoholPercentage",
         "size",
+        "ecomExclusive",
         "season"
         })
 @XmlRootElement(name = "product")
@@ -132,6 +134,9 @@ public class Product {
 
     @JsonProperty
     private Size size;
+
+    @JsonProperty
+    private boolean ecomExclusive;
 
     @JsonProperty
     private Season season;
@@ -363,6 +368,14 @@ public class Product {
 
     public void setSeason(final Season season) {
         this.season = season;
+    }
+
+    public boolean isEcomExclusive() {
+        return ecomExclusive;
+    }
+
+    public void setEcomExclusive(boolean ecomExclusive) {
+        this.ecomExclusive = ecomExclusive;
     }
 
     /**
