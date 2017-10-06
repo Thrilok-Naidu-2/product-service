@@ -454,6 +454,10 @@ public class Product {
 
         private String textDesc;
 
+
+
+        private String textLanguage;
+
         public TextDescType getTextDescType() {
             return textDescType;
         }
@@ -470,37 +474,49 @@ public class Product {
             this.textDesc = textDesc;
         }
 
+        public String getTextLanguage() {
+            return textLanguage;
+        }
+
+        public void setTextLanguage(final String textLanguage) {
+            this.textLanguage = textLanguage;
+        }
+
         @Override
         public boolean equals(final Object o) {
             if (this == o) {
                 return true;
             }
-
-            if (o == null || getClass() != o.getClass()) {
+            if (!(o instanceof Description)) {
                 return false;
             }
 
-            final Description description = (Description) o;
+            final Description that = (Description) o;
 
-            return new EqualsBuilder()
-                    .append(textDescType, description.textDescType)
-                    .append(textDesc, description.textDesc)
-                    .isEquals();
+            if (getTextDescType() != that.getTextDescType()) {
+                return false;
+            }
+            if (!getTextDesc().equals(that.getTextDesc())) {
+                return false;
+            }
+            return getTextLanguage().equals(that.getTextLanguage());
         }
 
         @Override
         public int hashCode() {
-            return new HashCodeBuilder(17, 37)
-                    .append(textDescType)
-                    .append(textDesc)
-                    .toHashCode();
+            int result = getTextDescType().hashCode();
+            result = 31 * result + getTextDesc().hashCode();
+            result = 31 * result + getTextLanguage().hashCode();
+            return result;
         }
 
         @Override
         public String toString() {
             return "Description{"
-                    + "textDescType='" + textDescType + '\''
+                    + "textDescType="
+                    + textDescType
                     + ", textDesc='" + textDesc + '\''
+                    + ", textLanguage='" + textLanguage + '\''
                     + '}';
         }
     }

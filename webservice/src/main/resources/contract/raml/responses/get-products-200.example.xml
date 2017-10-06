@@ -6,10 +6,12 @@
             <productDescription>
                 <textDescType>LONG</textDescType>
                 <textDesc>6078Q O/LET FLOCK A0, 16</textDesc>
+                <textLanguage>EN</textLanguage>
             </productDescription>
             <productDescription>
                 <textDescType>TILL</textDescType>
                 <textDesc>O/LET FLOCK</textDesc>
+                <textLanguage>EN</textLanguage>
             </productDescription>
         </productDescriptions>
         <productCategory>02</productCategory>
@@ -26,6 +28,7 @@
         <productType>Z004</productType>
         <createdTimestamp/>
         <strokeNumber>5467</strokeNumber>
+        <barcodeIndicator>true</barcodeIndicator>
         <hierarchyLevel8>G8-T4110V</hierarchyLevel8>
         <colourCode>Y1</colourCode>
         <colourDesc>Red</colourDesc>
@@ -36,6 +39,11 @@
             <secondarySizePosition/>
             <secondarySizeDesc/>
         </size>
+        <ecomExclusive>false</ecomExclusive>
+        <season>
+            <season>Summer</season>
+            <year>2017</year>
+        </season>
     </product>
     <product>
         <productId>000000000010009125</productId>
@@ -43,10 +51,12 @@
             <productDescription>
                 <textDescType>LONG</textDescType>
                 <textDesc>6078Q O/LET FLOCK A0, 16</textDesc>
+                <textLanguage>EN</textLanguage>
             </productDescription>
             <productDescription>
                 <textDescType>TILL</textDescType>
                 <textDesc>O/LET FLOCK</textDesc>
+                <textLanguage>EN</textLanguage>
             </productDescription>
         </productDescriptions>
         <productCategory>02</productCategory>
@@ -73,6 +83,7 @@
             <secondarySizePosition>01</secondarySizePosition>
             <secondarySizeDesc>secondary</secondarySizeDesc>
         </size>
+        <ecomExclusive>false</ecomExclusive>
         <season>
             <season>Summer</season>
             <year>2017</year>

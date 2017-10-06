@@ -20,6 +20,7 @@
                                             </xs:simpleType>
                                         </xs:element>
                                         <xs:element name="textDesc" type="xs:string" minOccurs="1"/>
+                                        <xs:element name="textLanguage" type="xs:string" minOccurs="1"/>
                                     </xs:sequence>
                                 </xs:complexType>
                             </xs:element>
@@ -107,6 +108,7 @@
                         </xs:all>
                     </xs:complexType>
                 </xs:element>
+                <xs:element name="ecomExclusive" type="xs:boolean" minOccurs="1"/>
                 <xs:element name="season">
                     <xs:complexType>
                         <xs:sequence>

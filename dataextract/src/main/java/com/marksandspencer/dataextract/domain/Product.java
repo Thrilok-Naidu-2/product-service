@@ -44,6 +44,7 @@ import java.util.Map;
         "productRestrictions",
         "productCustomTax",
         "size",
+        "ecomExclusive",
         "season"
         })
 @Document(collection = "#{applicationConfig.getCollectionName()}")
@@ -115,6 +116,9 @@ public class Product {
 
     @JsonProperty
     private Season season;
+
+    @JsonProperty
+    private boolean ecomExclusive;
 
     @JsonProperty
     private ProductLife productLife;
@@ -375,9 +379,18 @@ public class Product {
                 + ", alcoholPercentage='" + alcoholPercentage + '\''
                 + ", productRestrictions=" + productRestrictions + '\''
                 + ", size=" + size + '\''
+                + ", ecomExclusive" + ecomExclusive + '\''
                 + ", productLife=" + productLife + '\''
                 + ", season=" + season
                 + '}';
+    }
+
+    public boolean isEcomExclusive() {
+        return ecomExclusive;
+    }
+
+    public void setEcomExclusive(final boolean ecomExclusive) {
+        this.ecomExclusive = ecomExclusive;
     }
 
     public static class Barcodes {
@@ -574,6 +587,16 @@ public class Product {
 
         private String textDesc;
 
+        public String getTextLanguage() {
+            return textLanguage;
+        }
+
+        public void setTextLanguage(final String textLanguage) {
+            this.textLanguage = textLanguage;
+        }
+
+        private String textLanguage;
+
         public TextDescType getTextDescType() {
             return textDescType;
         }
@@ -605,6 +628,7 @@ public class Product {
             return new EqualsBuilder()
                     .append(textDescType, description.textDescType)
                     .append(textDesc, description.textDesc)
+                    .append(textLanguage, description.textLanguage)
                     .isEquals();
         }
 
@@ -613,6 +637,7 @@ public class Product {
             return new HashCodeBuilder(17, 37)
                     .append(textDescType)
                     .append(textDesc)
+                    .append(textLanguage)
                     .toHashCode();
         }
 
@@ -621,6 +646,7 @@ public class Product {
             return "Description{"
                     + "textDescType='" + textDescType + '\''
                     + ", textDesc='" + textDesc + '\''
+                    + ", textLanguage='" + textLanguage + '\''
                     + '}';
         }
     }
