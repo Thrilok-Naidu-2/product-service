@@ -1,6 +1,6 @@
 package com.marksandspencer.dataextract.configuration;
 
-public interface FailSafeConfig extends ProcessingConfig {
+public interface FailSafeConfig {
 
 	int getMaxAttempts();
 

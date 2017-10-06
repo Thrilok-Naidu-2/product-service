@@ -38,6 +38,7 @@ public class ChunkedProcessingConfig  implements ProcessingConfig, FailSafeConfi
 	 */
 	private boolean deleteTempFiles = true;
 
+	@Override
 	public ProcessingType getType() {
 		return type;
 	}
