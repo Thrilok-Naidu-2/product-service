@@ -41,8 +41,8 @@ import java.util.Map;
         "productDescriptions",
         "size",
         "isEcomExclusive",
-        "season"
-
+        "season",
+        "baseTradeItemFormat"
         })
 @XmlType(propOrder =
         {
@@ -64,7 +64,8 @@ import java.util.Map;
         "productDescriptions",
         "size",
         "isEcomExclusive",
-        "season"
+        "season",
+        "baseTradeItemFormat"
         })
 @XmlRootElement(name = "Article")
 // This is the annotation for MongoDB
@@ -164,6 +165,7 @@ public class Product {
     @XStreamAlias("Season")
     private ProductSeason season;
 
+    @JsonProperty
     @XStreamAlias("BaseUoM")
     private BaseTradeItemFormat baseTradeItemFormat;
 
