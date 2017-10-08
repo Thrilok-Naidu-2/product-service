@@ -10,6 +10,7 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.marksandspencer.utils.json.serializer.CustomInstantIsoDeserializer;
 import com.marksandspencer.utils.json.serializer.CustomInstantIsoSerializer;
+import org.apache.commons.lang.builder.ToStringBuilder;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 import org.springframework.data.annotation.Id;
@@ -43,6 +44,7 @@ import java.util.Map;
         "productRestrictions",
         "productCustomTax",
         "size",
+        "ecomExclusive",
         "season"
         })
 @Document(collection = "#{applicationConfig.getCollectionName()}")
@@ -114,6 +116,12 @@ public class Product {
 
     @JsonProperty
     private Season season;
+
+    @JsonProperty
+    private boolean ecomExclusive;
+
+    @JsonProperty
+    private ProductLife productLife;
 
 
     public String getProductId() {
@@ -277,6 +285,14 @@ public class Product {
         this.season = season;
     }
 
+    public ProductLife getProductLife() {
+        return productLife;
+    }
+
+    public void setProductLife(final ProductLife productLife) {
+        this.productLife = productLife;
+    }
+
     @Override
 	public boolean equals(final Object o) {
 		if (this == o) {
@@ -310,6 +326,7 @@ public class Product {
                 .append(productRestrictions, product.productRestrictions)
                 .append(size, product.size)
                 .append(season, product.season)
+                .append(productLife, product.productLife)
                 .isEquals();
     }
 
@@ -336,6 +353,7 @@ public class Product {
                 .append(productRestrictions)
                 .append(size)
                 .append(season)
+                .append(productLife)
                 .toHashCode();
     }
 
@@ -361,8 +379,18 @@ public class Product {
                 + ", alcoholPercentage='" + alcoholPercentage + '\''
                 + ", productRestrictions=" + productRestrictions + '\''
                 + ", size=" + size + '\''
+                + ", ecomExclusive" + ecomExclusive + '\''
+                + ", productLife=" + productLife + '\''
                 + ", season=" + season
                 + '}';
+    }
+
+    public boolean isEcomExclusive() {
+        return ecomExclusive;
+    }
+
+    public void setEcomExclusive(final boolean ecomExclusive) {
+        this.ecomExclusive = ecomExclusive;
     }
 
     public static class Barcodes {
@@ -559,6 +587,16 @@ public class Product {
 
         private String textDesc;
 
+        public String getTextLanguage() {
+            return textLanguage;
+        }
+
+        public void setTextLanguage(final String textLanguage) {
+            this.textLanguage = textLanguage;
+        }
+
+        private String textLanguage;
+
         public TextDescType getTextDescType() {
             return textDescType;
         }
@@ -590,6 +628,7 @@ public class Product {
             return new EqualsBuilder()
                     .append(textDescType, description.textDescType)
                     .append(textDesc, description.textDesc)
+                    .append(textLanguage, description.textLanguage)
                     .isEquals();
         }
 
@@ -598,6 +637,7 @@ public class Product {
             return new HashCodeBuilder(17, 37)
                     .append(textDescType)
                     .append(textDesc)
+                    .append(textLanguage)
                     .toHashCode();
         }
 
@@ -606,6 +646,7 @@ public class Product {
             return "Description{"
                     + "textDescType='" + textDescType + '\''
                     + ", textDesc='" + textDesc + '\''
+                    + ", textLanguage='" + textLanguage + '\''
                     + '}';
         }
     }
@@ -738,6 +779,60 @@ public class Product {
         @JsonValue
         public String value() {
             return this.value;
+        }
+    }
+
+    public static class ProductLife {
+
+        private String periodIndicator;
+
+        private String totalShelfLife;
+
+        public String getPeriodIndicator() {
+            return periodIndicator;
+        }
+
+        public void setPeriodIndicator(final String periodIndicator) {
+            this.periodIndicator = periodIndicator;
+        }
+
+        public String getTotalShelfLife() {
+            return totalShelfLife;
+        }
+
+        public void setTotalShelfLife(final String totalShelfLife) {
+            this.totalShelfLife = totalShelfLife;
+        }
+
+        @Override
+        public boolean equals(final Object o) {
+            if (this == o) return true;
+
+            if (o == null || getClass() != o.getClass()) return false;
+
+            final ProductLife that = (ProductLife) o;
+
+            return new EqualsBuilder()
+                    .append(periodIndicator, that.periodIndicator)
+                    .append(totalShelfLife, that.totalShelfLife)
+                    .isEquals();
+        }
+
+        @Override
+        public int hashCode() {
+            return new HashCodeBuilder(17, 37)
+                    .append(periodIndicator)
+                    .append(totalShelfLife)
+                    .toHashCode();
+        }
+
+
+        @Override
+        public String toString() {
+            return new ToStringBuilder(this)
+                    .append("periodIndicator", periodIndicator)
+                    .append("totalShelfLife", totalShelfLife)
+                    .toString();
         }
     }
 

@@ -87,7 +87,7 @@ public class I0016UpdateParser {
 
 	private ProductSeason createSeason(final I0016Message.Article article) {
 		// convert  season to the ProductSeason domain object
-		List<ProductSeason> productSeasonList = article.getSeasonList()
+		final List<ProductSeason> productSeasonList = article.getSeasonList()
 				.stream()
 				.filter(s -> s.getSeason() != null)
 				.map(i0016Season -> new ProductSeason(getSeasonCodeFromEnum(i0016Season), i0016Season.getSeasonYear()))
@@ -106,7 +106,7 @@ public class I0016UpdateParser {
 	}
 
 
-	private String getSeasonCodeFromEnum(I0016Message.Season articleSeason) {
+	private String getSeasonCodeFromEnum(final I0016Message.Season articleSeason) {
 		//get first 2 characters of season eg SP17 -> SP
 		return Product.SeasonCode.valueOf(articleSeason.getSeason().substring(0, 2)).toString();
 	}
@@ -138,11 +138,15 @@ public class I0016UpdateParser {
 		product.setEcomExclusive(findIfEcomExclusive(article.getEcomExclusiveIndicator()));
 		// If barcode indicator comes as "X" or x set as true , else set as false
 		product.setBarcodeIndicator(StringUtils.equalsIgnoreCase(article.getBarcodeIndicator() , "X"));
+		product.setBaseTradeItemFormat(Product.BaseTradeItemFormat.fromValue(article.getBaseUoM()));
 
+		if (StringUtils.isNotEmpty(article.getTotalShelfLife())) {
+			product.setProductLife(createProductLife(article));
+		}
 
 		if (notEmptyCollection(article.getHierarchyLevel())) {
 			for (I0016Message.HierarchyLevel hierarchyLevel : article.getHierarchyLevel()) {
-				String hierarchyLevel8 = "08";
+				final String hierarchyLevel8 = "08";
 				if (hierarchyLevel.getHierarchyLevel().equals(hierarchyLevel8)) {
 					product.setHierarchyLevel8(hierarchyLevel.getHierarchyNode());
 				}
@@ -160,6 +164,28 @@ public class I0016UpdateParser {
 		return ecomExclusiveIndicator != null && ecomExclusiveIndicator.equalsIgnoreCase("YES");
 	}
 
+	private Product.ProductLife createProductLife(final I0016Message.Article article) {
+		final Product.ProductLife productLife = new Product.ProductLife();
+		productLife.setTotalShelfLife(StringUtils.isNotEmpty(article.getTotalShelfLife())
+				? article.getTotalShelfLife()
+				: null );
+		productLife.setPeriodIndicator(article.getPeriodIndicator() == null
+				? Product.PeriodIndicatorEnum.valueOf("D").getValue()
+				: getPeriodIndicatorValueFromEnum(article.getPeriodIndicator()));
+		return productLife;
+	}
+
+	private String getPeriodIndicatorValueFromEnum(final String input) {
+		String periodIndicator = null;
+		try {
+			periodIndicator = Product.PeriodIndicatorEnum.valueOf(input).getValue();
+		} catch (IllegalArgumentException exception) {
+			logger.info("Invalid period Indicator " + input);
+			return Product.PeriodIndicatorEnum.valueOf("D").getValue();
+		}
+		return periodIndicator;
+	}
+
 	private List<Product.Description> createProductDescriptions(final I0016Message.Article article) {
 		final List<Product.Description> productDescriptions = new ArrayList<>();
 		// This is the article description aka the 'long' description
@@ -167,6 +193,7 @@ public class I0016UpdateParser {
 			final Product.Description description = new Product.Description();
 			description.setTextDescType(Product.TextDescType.LONG);
 			description.setTextDesc(article.getArticleDescription().getArticleDesc());
+			description.setTextLanguage(article.getArticleDescription().getLangKeyIso() != null ? article.getArticleDescription().getLangKeyIso() : "EN");
 			productDescriptions.add(description);
 		}
 		// check if there is a base UoM
@@ -180,6 +207,7 @@ public class I0016UpdateParser {
 						final Product.Description description = new Product.Description();
 						description.setTextDesc(uom.getUoMArtText().getUoMArticleDesc());
 						description.setTextDescType(Product.TextDescType.TILL);
+						description.setTextLanguage(uom.getUoMArtText().getLangKeyIso());
 						productDescriptions.add(description);
 					}
 				}

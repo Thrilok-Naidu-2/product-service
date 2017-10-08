@@ -23,6 +23,8 @@ public class Season {
 		this.year = year;
 	}
 
+	public Season() {}
+
 	public Season(final String season, final String year) {
 		this.season = season;
 		this.year = year;

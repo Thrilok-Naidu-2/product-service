@@ -3,11 +3,13 @@
   "productDescriptions" : [
     {
       "textDescType" : "LONG",
-      "textDesc" : "6078Q  O/LET FLOCK A0, 16"
+      "textDesc" : "6078Q  O/LET FLOCK A0, 16",
+      "textLanguage": "EN"
     },
     {
       "textDescType" : "TILL",
-      "textDesc" : "O/LET FLOCK"
+      "textDesc" : "O/LET FLOCK",
+      "textLanguage": "EN"
     }
   ],
   "barcodes": {
@@ -34,5 +36,14 @@
     "primarySizePosition" : 0,
     "secondarySizePosition" : 1,
     "secondarySizeDesc" : "secondary"
+  },
+  "ecomExclusive" : false,
+  "season": {
+    "season" : "Summer",
+    "year" : "2017"
+  },
+  "productLife": {
+    "totalShelfLife" : "0",
+    "periodIndicator" : "Month"
   }
 }
