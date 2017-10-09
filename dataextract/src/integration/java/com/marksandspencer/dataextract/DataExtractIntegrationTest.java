@@ -18,7 +18,6 @@ import org.junit.Before;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.context.embedded.LocalServerPort;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.ActiveProfiles;
@@ -98,12 +97,6 @@ public class DataExtractIntegrationTest {
 
     @Autowired
     private ProductRepository productRepository;
-
-    @Value("${storage.blob.resourceContext.fullExtract.containerName}")
-    private String containerName;
-
-    @Value("${storage.blob.resourceContext.fullExtract.blobName}")
-    private String blobName;
 
     private Product testProduct;
 
@@ -336,7 +329,7 @@ public class DataExtractIntegrationTest {
     }
 
     private String getResourceUrlHead() {
-        return RESOURCE_URL_HEAD + "/" + containerName + "/" + blobName;
+        return RESOURCE_URL_HEAD + "/" + blobContext.getContainerName() + "/" + blobContext.getBlobName();
     }
 
 }
