@@ -49,16 +49,16 @@ public class ChunkedAsyncExtractorTest {
     private DataExtractUtils dataExtractUtils;
 
     @Mock
-    private Chunker chunker;
+    private Chunker<Product> chunker;
 
     @Mock
-    private FailSafeChunkExtractor chunkExtractor;
+    private FailSafeChunkExtractor<Product> chunkExtractor;
 
     @Mock
     private ChunkedProcessingConfig chunkedProcessingConfig;
 
     @InjectMocks
-    private ChunkedAsyncExtractor chunkedAsyncExtractor;
+    private ChunkedAsyncExtractor<Product> chunkedAsyncExtractor;
 
     private List<Product> products;
 

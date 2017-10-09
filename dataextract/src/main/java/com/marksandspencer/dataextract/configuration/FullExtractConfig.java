@@ -90,25 +90,25 @@ public class FullExtractConfig {
 	}
 
 	@Bean
-	public FailSafeChunkExtractor fullExtractFailSafeChunkExtractor(ChunkExtractor fullExtractChunkExtractor, FailSafeProcessor fullExtractFailSafeProcessor) {
-		return new FailSafeChunkExtractor(fullExtractChunkExtractor, fullExtractFailSafeProcessor);
+	public FailSafeChunkExtractor<Product> fullExtractFailSafeChunkExtractor(ChunkExtractor<Product> fullExtractChunkExtractor, FailSafeProcessor fullExtractFailSafeProcessor) {
+		return new FailSafeChunkExtractor<>(fullExtractChunkExtractor, fullExtractFailSafeProcessor);
 	}
 
 	@Bean
-	public ChunkedAsyncExtractor fullExtractChunkedAsyncExtractor(
+	public ChunkedAsyncExtractor<Product> fullExtractChunkedAsyncExtractor(
 			BlobManager fullExtractBlobManager,
 			FailSafeDataExtractStatusHelper fullExtractFailSafeDataExtractStatusHelper,
 			DataExtractUtils fullExtractDataExtractUtils,
-			Chunker fullExtractChunker,
-			FailSafeChunkExtractor fullExtractFailSafeChunkExtractor,
+			Chunker<Product> fullExtractChunker,
+			FailSafeChunkExtractor<Product> fullExtractFailSafeChunkExtractor,
 			FullExtractProcessingConfig processingConfig) {
-		return new ChunkedAsyncExtractor(fullExtractBlobManager, fullExtractFailSafeDataExtractStatusHelper, fullExtractDataExtractUtils, fullExtractChunker, fullExtractFailSafeChunkExtractor, processingConfig);
+		return new ChunkedAsyncExtractor<>(fullExtractBlobManager, fullExtractFailSafeDataExtractStatusHelper, fullExtractDataExtractUtils, fullExtractChunker, fullExtractFailSafeChunkExtractor, processingConfig);
 	}
 
 	@Bean
 	public DataExtractService fullExtractDataExtractService(
 			DataExtractStatusHelper fullExtractDataExtractStatusHelper,
-			ChunkedAsyncExtractor fullExtractDataExtractorAsync) {
+			ChunkedAsyncExtractor<Product> fullExtractDataExtractorAsync) {
 		return new DataExtractServiceImpl(fullExtractDataExtractStatusHelper, fullExtractDataExtractorAsync);
 	}
 

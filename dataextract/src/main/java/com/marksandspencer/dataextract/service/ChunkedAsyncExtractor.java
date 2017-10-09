@@ -23,7 +23,7 @@ import static com.marksandspencer.dataextract.domain.status.ExtractStatus.FAILED
 import static java.util.concurrent.Executors.newFixedThreadPool;
 import static java.util.concurrent.TimeUnit.SECONDS;
 
-public class ChunkedAsyncExtractor implements AsyncExtractor {
+public class ChunkedAsyncExtractor<T> implements AsyncExtractor {
 
 	private final Log logger = LogFactory.getLog(getClass());
 
@@ -33,9 +33,9 @@ public class ChunkedAsyncExtractor implements AsyncExtractor {
 
 	private final DataExtractUtils dataExtractUtils;
 
-	private final Chunker chunker;
+	private final Chunker<T> chunker;
 
-	private final FailSafeChunkExtractor chunkExtractor;
+	private final FailSafeChunkExtractor<T> chunkExtractor;
 
 	private final ChunkedProcessingConfig chunkedProcessingConfig;
 
@@ -43,8 +43,8 @@ public class ChunkedAsyncExtractor implements AsyncExtractor {
 			BlobManager blobManager,
 			FailSafeDataExtractStatusHelper statusHelper,
 			DataExtractUtils dataExtractUtils,
-			Chunker chunker,
-			FailSafeChunkExtractor chunkExtractor,
+			Chunker<T> chunker,
+			FailSafeChunkExtractor<T> chunkExtractor,
 			ChunkedProcessingConfig chunkedProcessingConfig) {
 		this.blobManager = blobManager;
 		this.statusHelper = statusHelper;

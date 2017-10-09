@@ -39,7 +39,7 @@ public class ChunkerTest {
 	private static final String CHUNK_FILE_3 = "chunkFile3";
 
 	@Mock
-	private DataExtractQueries dataExtractQueries;
+	private DataExtractQueries<?> dataExtractQueries;
 
 	@Mock
 	private ChunkedProcessingConfig chunkedProcessingConfig;
@@ -48,7 +48,7 @@ public class ChunkerTest {
 	private ChunkedProcessingConfig.TestMode testMode;
 
 	@InjectMocks
-	private Chunker chunker;
+	private Chunker<?> chunker;
 
 	private Pageable chunkRequest1 = new PageRequest(0, CHUNK_SIZE);
 

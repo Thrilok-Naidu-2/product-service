@@ -6,13 +6,13 @@ import org.springframework.data.domain.Pageable;
 
 import java.util.concurrent.ConcurrentHashMap;
 
-public class FailSafeChunkExtractor {
+public class FailSafeChunkExtractor<T> {
 
-	private final ChunkExtractor chunkExtractor;
+	private final ChunkExtractor<T> chunkExtractor;
 
 	private final FailSafeProcessor failSafeProcessor;
 
-	public FailSafeChunkExtractor(ChunkExtractor chunkExtractor, FailSafeProcessor failSafeProcessor) {
+	public FailSafeChunkExtractor(ChunkExtractor<T> chunkExtractor, FailSafeProcessor failSafeProcessor) {
 		this.chunkExtractor = chunkExtractor;
 		this.failSafeProcessor = failSafeProcessor;
 	}
