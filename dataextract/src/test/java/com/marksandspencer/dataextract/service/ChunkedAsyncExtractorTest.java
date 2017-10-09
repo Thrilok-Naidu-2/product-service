@@ -37,7 +37,7 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 @RunWith(MockitoJUnitRunner.class)
-public class AsyncExtractorTest {
+public class ChunkedAsyncExtractorTest {
 
     @Mock
     private BlobManager blobManager;
@@ -55,10 +55,10 @@ public class AsyncExtractorTest {
     private FailSafeChunkExtractor chunkExtractor;
 
     @Mock
-    private ChunkedProcessingConfig processingConfig;
+    private ChunkedProcessingConfig chunkedProcessingConfig;
 
     @InjectMocks
-    private AsyncExtractor asyncExtractor;
+    private ChunkedAsyncExtractor chunkedAsyncExtractor;
 
     private List<Product> products;
 
@@ -93,7 +93,7 @@ public class AsyncExtractorTest {
     public void successfulDataExtract() throws IOException {
         defaultSetupForSuccessfulExecution();
 
-        asyncExtractor.startDataExtractAsync();
+        chunkedAsyncExtractor.startDataExtractAsync();
 
         assertSuccessForDefaultSetup();
     }
@@ -105,7 +105,7 @@ public class AsyncExtractorTest {
 
         defaultSetupForSuccessfulExecution();
 
-        asyncExtractor.startDataExtractAsync();
+        chunkedAsyncExtractor.startDataExtractAsync();
 
         verify(chunkExtractor, never()).extractChunkRetryIfFails(eq(chunkRequest1), any(ConcurrentHashMap.class));
 
@@ -118,7 +118,7 @@ public class AsyncExtractorTest {
 
         doThrow(new NullPointerException("Test")).when(chunkExtractor).extractChunkRetryIfFails(eq(chunkRequest2), any(ConcurrentHashMap.class));
 
-        asyncExtractor.startDataExtractAsync();
+        chunkedAsyncExtractor.startDataExtractAsync();
 
         //Error is caught by chunker.verifyAllChunksSucceeded() but it is mocked here out
         assertSuccessForDefaultSetup();
@@ -131,7 +131,7 @@ public class AsyncExtractorTest {
         doThrow(new NullPointerException("Test")).when(chunker).verifyAllChunksSucceeded(eq(chunkRequests), any(ConcurrentHashMap.class));
 
         try {
-            asyncExtractor.startDataExtractAsync();
+            chunkedAsyncExtractor.startDataExtractAsync();
             fail("NoExtractCreatedException is expected");
         } catch (NoExtractCreatedException exception) {
             assertSuccessFor(true, true, false, false, false);
@@ -144,11 +144,11 @@ public class AsyncExtractorTest {
 
     private void defaultSetupForSuccessfulExecution() throws IOException {
         when(chunker.getChunkRequests()).thenReturn(chunkRequests);
-        when(processingConfig.getQueryThreadNo()).thenReturn(2);
-        when(processingConfig.getEstimatedTimeToCreateInSec()).thenReturn(1);
+        when(chunkedProcessingConfig.getQueryThreadNo()).thenReturn(2);
+        when(chunkedProcessingConfig.getEstimatedTimeToCreateInSec()).thenReturn(1);
         when(chunker.getChunkExtractFilesInOrder(any(ConcurrentHashMap.class))).thenReturn(chunkExtractFilesInOrder);
         when(dataExtractUtils.mergeJsonArrayChunkFiles(chunkExtractFilesInOrder)).thenReturn(mergedExtractFile);
-        when(processingConfig.isDeleteTempFiles()).thenReturn(true);
+        when(chunkedProcessingConfig.isDeleteTempFiles()).thenReturn(true);
     }
 
     private void assertSuccessForDefaultSetup() {

@@ -10,7 +10,7 @@ import com.marksandspencer.dataextract.helper.DataExtractUtils;
 import com.marksandspencer.dataextract.helper.FailSafeProcessor;
 import com.marksandspencer.dataextract.repository.DataExtractStatusRepository;
 import com.marksandspencer.dataextract.repository.FullExtractQueries;
-import com.marksandspencer.dataextract.service.AsyncExtractor;
+import com.marksandspencer.dataextract.service.ChunkedAsyncExtractor;
 import com.marksandspencer.dataextract.service.ChunkExtractor;
 import com.marksandspencer.dataextract.service.Chunker;
 import com.marksandspencer.dataextract.service.DataExtractService;
@@ -95,9 +95,20 @@ public class FullExtractConfig {
 	}
 
 	@Bean
+	public ChunkedAsyncExtractor fullExtractChunkedAsyncExtractor(
+			BlobManager fullExtractBlobManager,
+			FailSafeDataExtractStatusHelper fullExtractFailSafeDataExtractStatusHelper,
+			DataExtractUtils fullExtractDataExtractUtils,
+			Chunker fullExtractChunker,
+			FailSafeChunkExtractor fullExtractFailSafeChunkExtractor,
+			FullExtractProcessingConfig processingConfig) {
+		return new ChunkedAsyncExtractor(fullExtractBlobManager, fullExtractFailSafeDataExtractStatusHelper, fullExtractDataExtractUtils, fullExtractChunker, fullExtractFailSafeChunkExtractor, processingConfig);
+	}
+
+	@Bean
 	public DataExtractService fullExtractDataExtractService(
 			DataExtractStatusHelper fullExtractDataExtractStatusHelper,
-			AsyncExtractor fullExtractDataExtractorAsync) {
+			ChunkedAsyncExtractor fullExtractDataExtractorAsync) {
 		return new DataExtractServiceImpl(fullExtractDataExtractStatusHelper, fullExtractDataExtractorAsync);
 	}
 

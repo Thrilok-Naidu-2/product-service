@@ -25,17 +25,17 @@ public class Chunker<T> {
 
 	private final DataExtractQueries<T> dataExtractQueries;
 
-	private final ChunkedProcessingConfig processingConfig;
+	private final ChunkedProcessingConfig chunkedProcessingConfig;
 
-	public Chunker(DataExtractQueries<T> dataExtractQueries, ChunkedProcessingConfig processingConfig) {
+	public Chunker(DataExtractQueries<T> dataExtractQueries, ChunkedProcessingConfig chunkedProcessingConfig) {
 		this.dataExtractQueries = dataExtractQueries;
-		this.processingConfig = processingConfig;
+		this.chunkedProcessingConfig = chunkedProcessingConfig;
 	}
 
 	public List<Pageable> getChunkRequests() {
 		long count = dataExtractQueries.count();
 
-		int chunkSize = processingConfig.getChunkSize();
+		int chunkSize = chunkedProcessingConfig.getChunkSize();
 
 		long numberOfChunks = count / chunkSize;
 
@@ -46,9 +46,9 @@ public class Chunker<T> {
 		int firstChunkNo = 0;
 
 		//TODO test code should not be mixed with production code. Should be refactored.
-		if (processingConfig.getTestMode().isEnabled()) {
-			firstChunkNo = processingConfig.getTestMode().getFirstChunkNo();
-			int maxNumOfChunks = processingConfig.getTestMode().getMaxNumOfChunks();
+		if (chunkedProcessingConfig.getTestMode().isEnabled()) {
+			firstChunkNo = chunkedProcessingConfig.getTestMode().getFirstChunkNo();
+			int maxNumOfChunks = chunkedProcessingConfig.getTestMode().getMaxNumOfChunks();
 			logger.debug("Test mode enabled; firstChunkNo: " + firstChunkNo + "; maxNumOfChunks: " +  maxNumOfChunks);
 
 			numberOfChunks = min(maxNumOfChunks, max(0, numberOfChunks - firstChunkNo));

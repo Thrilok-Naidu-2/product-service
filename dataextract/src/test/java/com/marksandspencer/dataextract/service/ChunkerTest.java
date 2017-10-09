@@ -42,7 +42,7 @@ public class ChunkerTest {
 	private DataExtractQueries dataExtractQueries;
 
 	@Mock
-	private ChunkedProcessingConfig processingConfig;
+	private ChunkedProcessingConfig chunkedProcessingConfig;
 
 	@Mock
 	private ChunkedProcessingConfig.TestMode testMode;
@@ -58,8 +58,8 @@ public class ChunkerTest {
 
 	@Before
 	public void setup() {
-		when(processingConfig.getChunkSize()).thenReturn(CHUNK_SIZE);
-		when(processingConfig.getTestMode()).thenReturn(testMode);
+		when(chunkedProcessingConfig.getChunkSize()).thenReturn(CHUNK_SIZE);
+		when(chunkedProcessingConfig.getTestMode()).thenReturn(testMode);
 		when(testMode.isEnabled()).thenReturn(false);
 	}
 
@@ -133,9 +133,9 @@ public class ChunkerTest {
 
 		when(dataExtractQueries.count()).thenReturn((long) numberOfElements);
 
-		when(processingConfig.getTestMode().isEnabled()).thenReturn(true);
-		when(processingConfig.getTestMode().getFirstChunkNo()).thenReturn(1);
-		when(processingConfig.getTestMode().getMaxNumOfChunks()).thenReturn(Integer.MAX_VALUE);
+		when(chunkedProcessingConfig.getTestMode().isEnabled()).thenReturn(true);
+		when(chunkedProcessingConfig.getTestMode().getFirstChunkNo()).thenReturn(1);
+		when(chunkedProcessingConfig.getTestMode().getMaxNumOfChunks()).thenReturn(Integer.MAX_VALUE);
 
 		List<Pageable> chunkRequests = chunker.getChunkRequests();
 
@@ -150,9 +150,9 @@ public class ChunkerTest {
 
 		when(dataExtractQueries.count()).thenReturn((long) numberOfElements);
 
-		when(processingConfig.getTestMode().isEnabled()).thenReturn(true);
-		when(processingConfig.getTestMode().getFirstChunkNo()).thenReturn(2);
-		when(processingConfig.getTestMode().getMaxNumOfChunks()).thenReturn(Integer.MAX_VALUE);
+		when(chunkedProcessingConfig.getTestMode().isEnabled()).thenReturn(true);
+		when(chunkedProcessingConfig.getTestMode().getFirstChunkNo()).thenReturn(2);
+		when(chunkedProcessingConfig.getTestMode().getMaxNumOfChunks()).thenReturn(Integer.MAX_VALUE);
 
 		List<Pageable> chunkRequests = chunker.getChunkRequests();
 
@@ -167,9 +167,9 @@ public class ChunkerTest {
 
 		when(dataExtractQueries.count()).thenReturn((long) numberOfElements);
 
-		when(processingConfig.getTestMode().isEnabled()).thenReturn(true);
-		when(processingConfig.getTestMode().getFirstChunkNo()).thenReturn(3);
-		when(processingConfig.getTestMode().getMaxNumOfChunks()).thenReturn(Integer.MAX_VALUE);
+		when(chunkedProcessingConfig.getTestMode().isEnabled()).thenReturn(true);
+		when(chunkedProcessingConfig.getTestMode().getFirstChunkNo()).thenReturn(3);
+		when(chunkedProcessingConfig.getTestMode().getMaxNumOfChunks()).thenReturn(Integer.MAX_VALUE);
 
 		List<Pageable> chunkRequests = chunker.getChunkRequests();
 
@@ -183,9 +183,9 @@ public class ChunkerTest {
 
 		when(dataExtractQueries.count()).thenReturn((long) numberOfElements);
 
-		when(processingConfig.getTestMode().isEnabled()).thenReturn(true);
-		when(processingConfig.getTestMode().getFirstChunkNo()).thenReturn(0);
-		when(processingConfig.getTestMode().getMaxNumOfChunks()).thenReturn(2);
+		when(chunkedProcessingConfig.getTestMode().isEnabled()).thenReturn(true);
+		when(chunkedProcessingConfig.getTestMode().getFirstChunkNo()).thenReturn(0);
+		when(chunkedProcessingConfig.getTestMode().getMaxNumOfChunks()).thenReturn(2);
 
 		List<Pageable> chunkRequests = chunker.getChunkRequests();
 
@@ -200,9 +200,9 @@ public class ChunkerTest {
 
 		when(dataExtractQueries.count()).thenReturn((long) numberOfElements);
 
-		when(processingConfig.getTestMode().isEnabled()).thenReturn(true);
-		when(processingConfig.getTestMode().getFirstChunkNo()).thenReturn(0);
-		when(processingConfig.getTestMode().getMaxNumOfChunks()).thenReturn(3);
+		when(chunkedProcessingConfig.getTestMode().isEnabled()).thenReturn(true);
+		when(chunkedProcessingConfig.getTestMode().getFirstChunkNo()).thenReturn(0);
+		when(chunkedProcessingConfig.getTestMode().getMaxNumOfChunks()).thenReturn(3);
 
 		List<Pageable> chunkRequests = chunker.getChunkRequests();
 
@@ -217,9 +217,9 @@ public class ChunkerTest {
 
 		when(dataExtractQueries.count()).thenReturn((long) numberOfElements);
 
-		when(processingConfig.getTestMode().isEnabled()).thenReturn(true);
-		when(processingConfig.getTestMode().getFirstChunkNo()).thenReturn(0);
-		when(processingConfig.getTestMode().getMaxNumOfChunks()).thenReturn(4);
+		when(chunkedProcessingConfig.getTestMode().isEnabled()).thenReturn(true);
+		when(chunkedProcessingConfig.getTestMode().getFirstChunkNo()).thenReturn(0);
+		when(chunkedProcessingConfig.getTestMode().getMaxNumOfChunks()).thenReturn(4);
 
 		List<Pageable> chunkRequests = chunker.getChunkRequests();
 
