@@ -2,10 +2,8 @@ package com.marksandspencer.dataextract.service;
 
 import com.marksandspencer.blob.service.BlobManager;
 import com.marksandspencer.dataextract.configuration.ChunkedProcessingConfig;
-import com.marksandspencer.dataextract.domain.Product;
 import com.marksandspencer.dataextract.exception.NoExtractCreatedException;
 import com.marksandspencer.dataextract.helper.DataExtractUtils;
-import com.marksandspencer.dataextract.testutils.ProductFactory;
 import org.junit.Assert;
 import org.junit.Before;
 import org.junit.Test;
@@ -49,18 +47,16 @@ public class ChunkedAsyncExtractorTest {
     private DataExtractUtils dataExtractUtils;
 
     @Mock
-    private Chunker<Product> chunker;
+    private Chunker<?> chunker;
 
     @Mock
-    private FailSafeChunkExtractor<Product> chunkExtractor;
+    private FailSafeChunkExtractor<?> chunkExtractor;
 
     @Mock
     private ChunkedProcessingConfig chunkedProcessingConfig;
 
     @InjectMocks
-    private ChunkedAsyncExtractor<Product> chunkedAsyncExtractor;
-
-    private List<Product> products;
+    private ChunkedAsyncExtractor<?> chunkedAsyncExtractor;
 
     @Mock
     private Pageable chunkRequest1;
@@ -85,7 +81,6 @@ public class ChunkedAsyncExtractorTest {
 
     @Before
     public void setup() {
-        products = asList(ProductFactory.getDefaultProduct());
         chunkRequests = asList(chunkRequest1, chunkRequest2, chunkRequest3);
     }
 
