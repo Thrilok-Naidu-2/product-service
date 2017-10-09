@@ -1,7 +1,6 @@
 package com.marksandspencer.dataextract.service;
 
 import com.marksandspencer.blob.service.BlobManager;
-import com.marksandspencer.dataextract.configuration.DataExtractBlobContext;
 import com.marksandspencer.dataextract.configuration.ChunkedProcessingConfig;
 import com.marksandspencer.dataextract.exception.NoExtractCreatedException;
 import com.marksandspencer.dataextract.helper.DataExtractUtils;
@@ -33,8 +32,6 @@ public class AsyncExtractor {
 
 	private final BlobManager blobManager;
 
-	private final DataExtractBlobContext blobContext;
-
 	private final FailSafeDataExtractStatusHelper statusHelper;
 
 	private final DataExtractUtils dataExtractUtils;
@@ -48,14 +45,12 @@ public class AsyncExtractor {
 	@Autowired
 	public AsyncExtractor(
 			BlobManager blobManager,
-			DataExtractBlobContext blobContext,
 			FailSafeDataExtractStatusHelper statusHelper,
 			DataExtractUtils dataExtractUtils,
 			Chunker chunker,
 			FailSafeChunkExtractor chunkExtractor,
 			ChunkedProcessingConfig processingConfig) {
 		this.blobManager = blobManager;
-		this.blobContext = blobContext;
 		this.statusHelper = statusHelper;
 		this.dataExtractUtils = dataExtractUtils;
 		this.chunker = chunker;
@@ -79,7 +74,7 @@ public class AsyncExtractor {
 
 			executor.shutdown();
 
-			executor.awaitTermination(blobContext.getEstimatedTimeToCreateInSec() * 2, SECONDS);
+			executor.awaitTermination(processingConfig.getEstimatedTimeToCreateInSec() * 2, SECONDS);
 
 			chunker.verifyAllChunksSucceeded(chunkRequests, chunksWithExtractFiles);
 

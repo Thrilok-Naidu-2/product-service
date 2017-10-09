@@ -6,10 +6,7 @@ import javax.validation.constraints.NotNull;
  * Configuration parameters that supposed to be set in application.yml and retrieved by configuration classes inherited from this class.
  * The default values are overwritten by the values specified in application.yml.
  */
-public class ChunkedProcessingConfig  implements ProcessingConfig, FailSafeConfig {
-
-	@NotNull
-	private ProcessingType type = ProcessingType.CHUNKED;
+public abstract class ChunkedProcessingConfig extends CommonProcessingConfig implements ProcessingConfig, FailSafeConfig {
 
 	@NotNull
 	private int chunkSize;
@@ -38,11 +35,12 @@ public class ChunkedProcessingConfig  implements ProcessingConfig, FailSafeConfi
 	 */
 	private boolean deleteTempFiles = true;
 
-	@Override
-	public ProcessingType getType() {
-		return type;
+
+	public ChunkedProcessingConfig() {
+		super(ProcessingType.CHUNKED);
 	}
 
+	@Override
 	public void setType(final ProcessingType type) {
 		if (ProcessingType.CHUNKED != type) {
 			throw new IllegalArgumentException("Invalid type for ChunkedProcessingConfig: " + type);

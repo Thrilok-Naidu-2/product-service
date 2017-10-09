@@ -32,11 +32,10 @@ public class FullExtractConfig {
 
 	@Bean
 	public DataExtractBlobContext fullExtractBlobContext(@Value("${storage.blob.resourceContext.fullExtract.blobName}") String blobName,
-											  @Value("${storage.blob.resourceContext.fullExtract.storageAccessPolicyName}") String storageAccessPolicyName,
-											  @Value("${storage.blob.resourceContext.fullExtract.containerName}") String containerName,
-											  @Value("${storage.blob.resourceContext.fullExtract.extractInterval}") int extractInterval,
-											  @Value("${storage.blob.resourceContext.fullExtract.estimatedTimeToCreateInSec}") int estimatedTimeToCreateInSec) {
-		return new DataExtractBlobContext(blobName, storageAccessPolicyName, containerName, extractInterval, estimatedTimeToCreateInSec);
+											  			@Value("${storage.blob.resourceContext.fullExtract.storageAccessPolicyName}") String storageAccessPolicyName,
+											  			@Value("${storage.blob.resourceContext.fullExtract.containerName}") String containerName,
+											  			FullExtractProcessingConfig processingConfig) {
+		return new DataExtractBlobContext(blobName, storageAccessPolicyName, containerName, processingConfig);
 	}
 
 	@Bean
@@ -45,10 +44,8 @@ public class FullExtractConfig {
 	}
 
 	@Bean
-	public DataExtractTimeUtils fullExtractDataExtractTimeUtils(
-			@Value("${storage.blob.resourceContext.fullExtract.extractInterval}") int extractInterval,
-			@Value("${storage.blob.resourceContext.fullExtract.estimatedTimeToCreateInSec}") int estimatedTimeToCreateInSec) {
-		return new DataExtractTimeUtils(extractInterval, estimatedTimeToCreateInSec);
+	public DataExtractTimeUtils fullExtractDataExtractTimeUtils(FullExtractProcessingConfig processingConfig) {
+		return new DataExtractTimeUtils(processingConfig);
 	}
 
 	@Bean

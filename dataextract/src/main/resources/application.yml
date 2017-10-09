@@ -31,6 +31,8 @@ logging.level.org.springframework: INFO
 processing:
   fullExtract:
     type: CHUNKED
+    extractInterval:  16
+    estimatedTimeToCreateInSec: 10
     chunkSize: 10000
     queryThreadNo: 2
     maxAttempts: 3
@@ -53,8 +55,6 @@ storage:
         storageAccessPolicyName: productExtractSasPolicy
         containerName:  productextracts
         blobName: product.json
-        extractInterval:  16
-        estimatedTimeToCreateInSec: 10
 
 ---
 spring:
@@ -65,12 +65,15 @@ spring:
       port: 10255
       username: staging-account-01
 
+processing:
+  fullExtract:
+    estimatedTimeToCreateInSec: 3600
+
 storage:
   blob:
     resourceContext:
       fullExtract:
         containerName: stage-productextracts
-        estimatedTimeToCreateInSec: 3600
 
 security:
   azureConn: true
@@ -97,12 +100,15 @@ spring:
       port: 10250
       username: registry-account-01
 
+processing:
+  fullExtract:
+    estimatedTimeToCreateInSec: 10
+
 storage:
   blob:
     resourceContext:
       fullExtract:
         containerName: dev-productextracts
-        estimatedTimeToCreateInSec: 10
 
 security:
   azureConn: true
@@ -121,12 +127,15 @@ spring:
       database: prodDB
       collectionName: Product_Run4
 
+processing:
+  fullExtract:
+    estimatedTimeToCreateInSec: 21600
+
 storage:
   blob:
     resourceContext:
       fullExtract:
         containerName: prod-productextracts
-        estimatedTimeToCreateInSec: 21600
 
 security:
   user.name: prod

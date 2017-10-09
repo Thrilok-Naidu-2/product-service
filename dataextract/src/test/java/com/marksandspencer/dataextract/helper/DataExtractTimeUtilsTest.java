@@ -1,8 +1,11 @@
 package com.marksandspencer.dataextract.helper;
 
+import com.marksandspencer.dataextract.configuration.ProcessingConfig;
 import org.junit.Before;
 import org.junit.Test;
 import org.junit.runner.RunWith;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
 import org.mockito.runners.MockitoJUnitRunner;
 
 import java.time.Instant;
@@ -11,6 +14,7 @@ import java.time.temporal.ChronoUnit;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
+import static org.mockito.Mockito.when;
 
 @RunWith(MockitoJUnitRunner.class)
 public class DataExtractTimeUtilsTest {
@@ -19,11 +23,16 @@ public class DataExtractTimeUtilsTest {
 
     public static final int TIME_TO_CREATE_SEC = 75;
 
+    @Mock
+    ProcessingConfig processingConfig;
+
+    @InjectMocks
     private DataExtractTimeUtils dataExtractTimeUtils;
 
     @Before
     public void setup() {
-        dataExtractTimeUtils = new DataExtractTimeUtils(EXTRACT_INTERVAL, TIME_TO_CREATE_SEC);
+        when(processingConfig.getExtractInterval()).thenReturn(EXTRACT_INTERVAL);
+        when(processingConfig.getEstimatedTimeToCreateInSec()).thenReturn(TIME_TO_CREATE_SEC);
     }
 
     @Test

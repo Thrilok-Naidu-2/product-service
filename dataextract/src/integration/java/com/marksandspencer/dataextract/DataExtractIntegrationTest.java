@@ -2,6 +2,7 @@ package com.marksandspencer.dataextract;
 
 import com.marksandspencer.dataextract.configuration.DataExtractBlobContext;
 import com.marksandspencer.dataextract.configuration.FullExtractConfig;
+import com.marksandspencer.dataextract.configuration.FullExtractProcessingConfig;
 import com.marksandspencer.dataextract.configuration.ProductConfig;
 import com.marksandspencer.dataextract.domain.Product;
 import com.marksandspencer.dataextract.domain.status.DataExtractStatus;
@@ -90,13 +91,13 @@ public class DataExtractIntegrationTest {
     private DataExtractBlobContext blobContext;
 
     @Autowired
+    private FullExtractProcessingConfig processingConfig;
+
+    @Autowired
     private DataExtractStatusRepository dataExtractStatusRepository;
 
     @Autowired
     private ProductRepository productRepository;
-
-    @Value("${storage.blob.resourceContext.fullExtract.extractInterval}")
-    private int extractInterval;
 
     @Value("${storage.blob.resourceContext.fullExtract.containerName}")
     private String containerName;
@@ -279,7 +280,7 @@ public class DataExtractIntegrationTest {
     }
 
     private Instant getTimeOutsideInterval() {
-        return Instant.now().minus(extractInterval + 3, HOURS);
+        return Instant.now().minus(processingConfig.getExtractInterval() + 3, HOURS);
     }
 
     private Instant getCurrentTime() {
@@ -292,7 +293,7 @@ public class DataExtractIntegrationTest {
 
     private void waitForCompletion() {
         final Instant start = getCurrentTime();
-        final int waitingTimeInsSec =  blobContext.getEstimatedTimeToCreateInSec() * 3;
+        final int waitingTimeInsSec =  processingConfig.getEstimatedTimeToCreateInSec() * 3;
         final Instant expired = start.plus(waitingTimeInsSec, ChronoUnit.SECONDS);
 
         while (expired.isAfter(getCurrentTime())) {
@@ -321,7 +322,7 @@ public class DataExtractIntegrationTest {
         final Instant startedAt = Instant.parse(started);
         final Instant expectedAt = Instant.parse(expected);
 
-        assertEquals(blobContext.getEstimatedTimeToCreateInSec(), ChronoUnit.SECONDS.between(startedAt, expectedAt));
+        assertEquals(processingConfig.getEstimatedTimeToCreateInSec(), ChronoUnit.SECONDS.between(startedAt, expectedAt));
     }
 
     private void assertCreatedAndExpiryTime(final ValidatableResponse body) {
@@ -331,7 +332,7 @@ public class DataExtractIntegrationTest {
         final Instant createdAt = Instant.parse(created);
         final Instant expiresAt = Instant.parse(expires);
 
-        assertEquals(extractInterval, ChronoUnit.HOURS.between(createdAt, expiresAt));
+        assertEquals(processingConfig.getExtractInterval(), ChronoUnit.HOURS.between(createdAt, expiresAt));
     }
 
     private String getResourceUrlHead() {
