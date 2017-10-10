@@ -19,11 +19,7 @@ If the chart name is the same as the release name then don't include both
 {{- define "fullname" -}}
 {{- $name := default .Chart.Name .Values.nameOverride -}}
 {{- end -}}
-{{- if eq $name .Release.Name -}}
-   {{- $name | trunc 63 | trimSuffix "-" -}}
- {{- else -}}
-   {{- printf "%s-%s" .Release.Name $name | trunc 63 | trimSuffix "-" -}}
- {{- end -}}
+
 {{/*
 Built full docker image name, including sha reference or tag
 */}}
