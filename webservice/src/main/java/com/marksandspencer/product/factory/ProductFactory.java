@@ -218,6 +218,7 @@ public class ProductFactory {
 		descriptionList_1.add(description_1);
 		descriptionList_1.add(description_2);
 		product.setProductDescriptions(descriptionList_1);
+		product.setBaseTradeItemFormat(Product.BaseTradeItemFormat.EA);
 		product.setProductCategory("Single article");
 		product.setParentProductId("1-2-1");
 		product.setMerchandiseCat("Womenswear");
@@ -247,6 +248,7 @@ public class ProductFactory {
 		productLife.setTotalShelfLife("0");
 		productLife.setPeriodIndicator("Month");
 		product.setProductLife(productLife);
+
 		return product;
 	}
 

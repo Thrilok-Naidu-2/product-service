@@ -45,7 +45,8 @@ import java.util.Map;
         "productCustomTax",
         "size",
         "ecomExclusive",
-        "season"
+        "season",
+        "baseTradeItemFormat"
         })
 @Document(collection = "#{applicationConfig.getCollectionName()}")
 public class Product {
@@ -122,6 +123,17 @@ public class Product {
 
     @JsonProperty
     private ProductLife productLife;
+
+    public BaseTradeItemFormat getBaseTradeItemFormat() {
+        return baseTradeItemFormat;
+    }
+
+    public void setBaseTradeItemFormat(final BaseTradeItemFormat baseTradeItemFormat) {
+        this.baseTradeItemFormat = baseTradeItemFormat;
+    }
+
+    @JsonProperty
+    private BaseTradeItemFormat baseTradeItemFormat;
 
 
     public String getProductId() {
@@ -327,6 +339,7 @@ public class Product {
                 .append(size, product.size)
                 .append(season, product.season)
                 .append(productLife, product.productLife)
+                .append(baseTradeItemFormat, product.getBaseTradeItemFormat())
                 .isEquals();
     }
 
@@ -354,6 +367,7 @@ public class Product {
                 .append(size)
                 .append(season)
                 .append(productLife)
+                .append(baseTradeItemFormat)
                 .toHashCode();
     }
 
@@ -380,8 +394,9 @@ public class Product {
                 + ", productRestrictions=" + productRestrictions + '\''
                 + ", size=" + size + '\''
                 + ", ecomExclusive" + ecomExclusive + '\''
+                + ", season=" + season + '\''
                 + ", productLife=" + productLife + '\''
-                + ", season=" + season
+                + ", baseTradeItemFormat=" + baseTradeItemFormat + '\''
                 + '}';
     }
 
@@ -391,6 +406,45 @@ public class Product {
 
     public void setEcomExclusive(final boolean ecomExclusive) {
         this.ecomExclusive = ecomExclusive;
+    }
+
+
+    public enum BaseTradeItemFormat {
+        EA("EA"), KGM("KGM"), UNKNOWN("");
+
+        private String value;
+
+        private static final Map<String, BaseTradeItemFormat> CONSTANTS = new HashMap<String, BaseTradeItemFormat>();
+
+        static {
+            for (BaseTradeItemFormat c : values()) {
+                CONSTANTS.put(c.value, c);
+            }
+        }
+
+        BaseTradeItemFormat(final String value) {
+            this.value = value.toUpperCase();
+        }
+
+        /**
+         * Map the string values of Base Trade Item Format to the enum.
+         *
+         * @param value
+         * 		string name of the base trade item format type
+         * @return State enum matching the base trade item format type
+         */
+        @JsonCreator
+        public static BaseTradeItemFormat fromValue(final String value) {
+            if (value == null) {
+                return UNKNOWN;
+            }
+            final BaseTradeItemFormat constant = CONSTANTS.get(value.toUpperCase().trim());
+            if (constant == null) {
+                return UNKNOWN;
+            } else {
+                return constant;
+            }
+        }
     }
 
     public static class Barcodes {

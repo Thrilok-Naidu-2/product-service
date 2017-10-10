@@ -168,6 +168,7 @@ public class ProductServiceTest {
 		assertThat(product.getProductLife().getPeriodIndicator(), is(PERIOD_IND));
 		assertThat(product.getProductLife().getTotalShelfLife(), is(SHELF_LIFE));
 		assertThat(product.isEcomExclusive(), is(false));
+		assertThat(product.getBaseTradeItemFormat(), is(Product.BaseTradeItemFormat.EA));
     }
 
 	@Test

@@ -12,6 +12,7 @@
       "textLanguage": "EN"
     }
   ],
+  "baseTradeItemFormat": "EA",
   "barcodes": {
     "UPC" : "12351234",
     "EAN8" : "12345678",

@@ -112,6 +112,7 @@ public class ProductFactory {
 		product.setProductLife(productLife);
 		product.setSize(SIZE);
 		product.setColourDesc("RED");
+		product.setBaseTradeItemFormat(Product.BaseTradeItemFormat.EA);
 		return product;
 	}
 }
