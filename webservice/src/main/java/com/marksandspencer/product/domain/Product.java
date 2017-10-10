@@ -31,6 +31,7 @@ import java.util.Map;
 @JsonPropertyOrder({
         "productId",
         "productDescriptions",
+        "baseTradeItemFormat",
         "productCategory",
         "parentProductId",
         "merchandiseCat",
@@ -53,6 +54,7 @@ import java.util.Map;
 @XmlType(propOrder = {
         "productId",
         "productDescriptions",
+        "baseTradeItemFormat",
         "productCategory",
         "parentProductId",
         "merchandiseCat",
@@ -107,6 +109,9 @@ public class Product {
 
     @JsonProperty(value = "productDescriptions")
     private List<ProductDescription> productDescriptions;
+
+    @JsonProperty
+    private BaseTradeItemFormat baseTradeItemFormat;
 
     @JsonProperty
     private Barcodes barcodes;
@@ -294,6 +299,14 @@ public class Product {
         this.season = season;
     }
 
+    public BaseTradeItemFormat getBaseTradeItemFormat() {
+        return baseTradeItemFormat;
+    }
+
+    public void setBaseTradeItemFormat(final BaseTradeItemFormat baseTradeItemFormat) {
+        this.baseTradeItemFormat = baseTradeItemFormat;
+    }
+
     public boolean isEcomExclusive() {
         return ecomExclusive;
     }
@@ -343,6 +356,7 @@ public class Product {
                 .append(size, product.size)
                 .append(ecomExclusive, product.ecomExclusive)
                 .append(season, product.season)
+                .append(baseTradeItemFormat, baseTradeItemFormat)
                 .append(productLife, product.productLife)
                 .isEquals();
     }
@@ -369,6 +383,7 @@ public class Product {
                 .append(size)
                 .append(ecomExclusive)
                 .append(season)
+                .append(baseTradeItemFormat)
                 .append(productLife)
                 .toHashCode();
     }
@@ -394,8 +409,9 @@ public class Product {
                 + ", alcoholPercentage='" + alcoholPercentage + '\''
                 + ", size='" + size + '\''
                 + ", ecomExclusive" + ecomExclusive + '\''
-                + ", productLife" + productLife + '\''
                 + ", season='" + season + '\''
+                + ", baseTradeItemFormat" + baseTradeItemFormat + '\''
+                + ", productLife" + productLife + '\''
                 + '}';
     }
 
@@ -681,6 +697,45 @@ public class Product {
             return this.value;
         }
     }
+
+    public enum BaseTradeItemFormat {
+        EA("EA"), KGM("KGM"), UNKNOWN("");
+
+        private String value;
+
+        private static final Map<String, BaseTradeItemFormat> CONSTANTS = new HashMap<String, BaseTradeItemFormat>();
+
+        static {
+            for (BaseTradeItemFormat c : values()) {
+                CONSTANTS.put(c.value, c);
+            }
+        }
+
+        BaseTradeItemFormat(final String value) {
+            this.value = value.toUpperCase();
+        }
+
+        /**
+         * Map the string values of Base Trade Item Format to the enum.
+         *
+         * @param value
+         * 		string name of the base trade item format type
+         * @return State enum matching the base trade item format type
+         */
+        @JsonCreator
+        public static BaseTradeItemFormat fromValue(final String value) {
+            if (value == null) {
+                return UNKNOWN;
+            }
+            final BaseTradeItemFormat constant = CONSTANTS.get(value.toUpperCase().trim());
+            if (constant == null) {
+                return UNKNOWN;
+            } else {
+                return constant;
+            }
+        }
+    }
+
 
     @XmlType(propOrder = {
             "totalShelfLife",
