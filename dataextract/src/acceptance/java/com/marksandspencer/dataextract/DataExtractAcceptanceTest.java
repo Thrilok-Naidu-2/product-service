@@ -48,7 +48,7 @@ import static org.springframework.boot.test.context.SpringBootTest.WebEnvironmen
 @SpringBootTest(webEnvironment = RANDOM_PORT)
 @TestPropertySource(properties = {"security.basic.enabled = false"})
 @ActiveProfiles("test")
-public class DataExtractIntegrationTest {
+public class DataExtractAcceptanceTest {
 
     private static final String EXTRACT_NAME = FullExtractConfig.EXTRACT_STATUS_RECORD_NAME;
 
