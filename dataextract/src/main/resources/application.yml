@@ -43,6 +43,20 @@ processing:
       #The following parameters take effect only if testMode is enabled
       firstChunkNo: 0
       maxNumOfChunks: 4
+  foodsExtract:
+    type: CHUNKED
+    extractInterval:  16
+    estimatedTimeToCreateInSec: 10
+    chunkSize: 10000
+    queryThreadNo: 2
+    maxAttempts: 3
+    waitBetweenAttemptsMs: 3000
+    deleteTempFiles: true
+    testMode:
+      enabled: false
+      #The following parameters take effect only if testMode is enabled
+      firstChunkNo: 0
+      maxNumOfChunks: 4
 
 storage:
   blob:
@@ -55,6 +69,10 @@ storage:
         storageAccessPolicyName: productExtractSasPolicy
         containerName:  productextracts
         blobName: product.json
+      foodsExtract:
+        storageAccessPolicyName: foodproductExtractSasPolicy
+        containerName:  productextracts
+        blobName: foodproduct.json
 
 ---
 spring:
@@ -68,11 +86,15 @@ spring:
 processing:
   fullExtract:
     estimatedTimeToCreateInSec: 3600
+  foodsExtract:
+    estimatedTimeToCreateInSec: 3600
 
 storage:
   blob:
     resourceContext:
       fullExtract:
+        containerName: stage-productextracts
+      foodsExtract:
         containerName: stage-productextracts
 
 security:
@@ -103,11 +125,15 @@ spring:
 processing:
   fullExtract:
     estimatedTimeToCreateInSec: 10
+  foodsExtract:
+    estimatedTimeToCreateInSec: 10
 
 storage:
   blob:
     resourceContext:
       fullExtract:
+        containerName: dev-productextracts
+      foodsExtract:
         containerName: dev-productextracts
 
 security:
@@ -130,11 +156,15 @@ spring:
 processing:
   fullExtract:
     estimatedTimeToCreateInSec: 21600
+  foodsExtract:
+    estimatedTimeToCreateInSec: 21600
 
 storage:
   blob:
     resourceContext:
       fullExtract:
+        containerName: prod-productextracts
+      foodsExtract:
         containerName: prod-productextracts
 
 security:

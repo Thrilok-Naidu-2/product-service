@@ -108,8 +108,8 @@ public class FullExtractConfig {
 	@Bean
 	public DataExtractService fullExtractDataExtractService(
 			DataExtractStatusHelper fullExtractDataExtractStatusHelper,
-			ChunkedAsyncExtractor<Product> fullExtractDataExtractorAsync) {
-		return new DataExtractServiceImpl(fullExtractDataExtractStatusHelper, fullExtractDataExtractorAsync);
+			ChunkedAsyncExtractor<Product> fullExtractChunkedAsyncExtractor) {
+		return new DataExtractServiceImpl(fullExtractDataExtractStatusHelper, fullExtractChunkedAsyncExtractor);
 	}
 
 }
