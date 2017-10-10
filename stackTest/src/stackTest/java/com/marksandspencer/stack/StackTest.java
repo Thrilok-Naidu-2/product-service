@@ -53,7 +53,7 @@ public class StackTest {
     private static final int POLLING_INTERVAL_MS = 1000;
 
     @Value("${wait.time}")
-    private int WAIT_TIME;
+    private int waitTime;
 
     @Autowired
     private ApplicationConfig applicationConfig;
@@ -116,7 +116,7 @@ public class StackTest {
 
     private void pollRequests(final String path) throws InterruptedException, AuthenticationException, IOException {
         Instant start = getCurrentTime();
-        Instant expired = start.plus(WAIT_TIME, ChronoUnit.SECONDS);
+        Instant expired = start.plus(waitTime, ChronoUnit.SECONDS);
 
         System.out.println("Asleep");
         while (!isSuccessfulResponse() && expired.isAfter(getCurrentTime())) {

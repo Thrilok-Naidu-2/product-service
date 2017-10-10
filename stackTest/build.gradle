@@ -41,3 +41,7 @@ task stackTest(type: Test) {
     testClassesDir = sourceSets.stackTest.output.classesDir
     classpath = sourceSets.stackTest.runtimeClasspath
 }
+
+stackTest {
+    systemProperties = System.properties
+}

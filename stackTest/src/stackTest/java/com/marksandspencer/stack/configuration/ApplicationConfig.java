@@ -39,16 +39,19 @@ public class ApplicationConfig {
 	private String collectionName;
 
 	@Value("${mq.broker}")
-	private String DEFAULT_BROKER_URL;
+	private String defaultBrokerUrl;
 
 	@Value("${mq.queue}")
-	private String MQ_QUEUE;
+	private String mqQueue;
 
 	@Value("${mq.queueManager}")
-	private String MQ_QUEUE_MGR;
+	private String mqQueueManager;
 
 	@Value("${mq.channel}")
-	private String MQ_CHANNEL;
+	private String mqChannel;
+
+	@Value("${mq.port}")
+	private int mqPort;
 
 	@NotNull
 	private String endpoint;
@@ -84,10 +87,10 @@ public class ApplicationConfig {
 	public ConnectionFactory connectionFactory() throws JMSException {
 		final MQConnectionFactory connectionFactory = new MQConnectionFactory();
 		connectionFactory.setTransportType(WMQConstants.WMQ_CM_CLIENT);
-		connectionFactory.setHostName(DEFAULT_BROKER_URL);
-		connectionFactory.setPort(9414);
-		connectionFactory.setChannel(MQ_CHANNEL);
-		connectionFactory.setQueueManager(MQ_QUEUE_MGR);
+		connectionFactory.setHostName(defaultBrokerUrl);
+		connectionFactory.setPort(mqPort);
+		connectionFactory.setChannel(mqChannel);
+		connectionFactory.setQueueManager(mqQueueManager);
 		return connectionFactory;
 	}
 
@@ -95,7 +98,7 @@ public class ApplicationConfig {
 	public JmsTemplate jmsTemplate() throws JMSException {
 		final JmsTemplate template = new JmsTemplate();
 		template.setConnectionFactory(connectionFactory());
-		template.setDefaultDestinationName(MQ_QUEUE);
+		template.setDefaultDestinationName(mqQueue);
 		return template;
 	}
 
