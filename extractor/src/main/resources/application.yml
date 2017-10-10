@@ -79,13 +79,13 @@ security:
 
 
 kafka:
-  bootstrap-server: preprod-eun-kafka-0001.northeurope.cloudapp.azure.com:9092
+  bootstrap-server: kafka-staging-server.uksouth.cloudapp.azure.com:9092
   timeout: 10000
   topic: I0016
   group: productextractor_V1_001
   concurrency: 2
   handler:
-    baseProductUrl: product-service.prod.services.mnscorp.net
+    baseProductUrl: product-service-stage.dev.platform.mnscorp.net
 
 mocked:
   data: false
