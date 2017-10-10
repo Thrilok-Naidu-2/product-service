@@ -21,4 +21,5 @@
 * point extractor back to Run4
 * temporary cpu downgrade 3    
 * stack test fix
+* rerun extractor for staging
   
