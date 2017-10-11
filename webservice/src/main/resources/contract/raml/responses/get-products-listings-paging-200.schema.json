@@ -11,7 +11,7 @@
             "content": {
               "type": "array",
               "items": {
-                "$ref": "product-listing.schema.json"
+                "$ref": "./product-listing.schema.json#/definitions/product"
               }
             },
             "totalElements": {
