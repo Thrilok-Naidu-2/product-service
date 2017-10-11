@@ -42,6 +42,15 @@
         ]
       }
     },
+    "baseTradeItemFormat":{
+      "description":"Only EA or KGM allowed. Defines the base units of the product. Mapping I0016/ArticleHeader/Article/BaseUoM",
+      "type":"string",
+      "enum":[
+        "EA",
+        "KGM",
+        "UNKNOWN"
+      ]
+    },
     "productCategory": {
       "type": "string",
       "description": "This defines whether the Article is a variant, generic, single or BOM. Mapping I0016/ArticleHeader/Article/ArticleCategory and code to desc mapping",
