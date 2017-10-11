@@ -44,6 +44,7 @@
             <season>Summer</season>
             <year>2017</year>
         </season>
+        <baseTradeItemFormat>EA</baseTradeItemFormat>
         <productLife>
             <totalShelfLife>10</totalShelfLife>
             <periodIndicator>Day</periodIndicator>
@@ -63,6 +64,7 @@
                 <textLanguage>EN</textLanguage>
             </productDescription>
         </productDescriptions>
+        <baseTradeItemFormat>EA</baseTradeItemFormat>
         <productCategory>02</productCategory>
         <parentProductId>000000000010009120</parentProductId>
         <merchandiseCat>A22020910</merchandiseCat>
