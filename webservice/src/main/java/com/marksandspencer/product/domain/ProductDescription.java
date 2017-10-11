@@ -10,7 +10,8 @@ import javax.xml.bind.annotation.XmlType;
 
 @XmlType(propOrder = {
 		"textDescType",
-		"textDesc"
+		"textDesc",
+		"textLanguage"
 		})
 @XmlRootElement(name = "productDescription")
 public class ProductDescription {
@@ -18,6 +19,8 @@ public class ProductDescription {
 	private TextDescType textDescType;
 
 	private String textDesc;
+
+	private String textLanguage;
 
 	public TextDescType getTextDescType() {
 		return textDescType;
@@ -50,6 +53,7 @@ public class ProductDescription {
 		return new EqualsBuilder()
 				.append(textDescType, description.textDescType)
 				.append(textDesc, description.textDesc)
+				.append(textLanguage, description.textLanguage)
 				.isEquals();
 	}
 
@@ -58,6 +62,7 @@ public class ProductDescription {
 		return new HashCodeBuilder(17, 37)
 				.append(textDescType)
 				.append(textDesc)
+				.append(textLanguage)
 				.toHashCode();
 	}
 
@@ -66,7 +71,16 @@ public class ProductDescription {
 		return "ProductDescription{"
 				+ "textDescType='" + textDescType + '\''
 				+ ", textDesc='" + textDesc + '\''
+				+ ", textLanguage='" + textLanguage + '\''
 				+ '}';
+	}
+
+	public String getTextLanguage() {
+		return textLanguage;
+	}
+
+	public void setTextLanguage(final String textLanguage) {
+		this.textLanguage = textLanguage;
 	}
 
 	@XmlEnum

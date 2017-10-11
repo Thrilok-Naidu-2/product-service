@@ -7,6 +7,7 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.fasterxml.jackson.annotation.JsonValue;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.marksandspencer.utils.json.serializer.CustomInstantIsoSerializer;
+import org.apache.commons.lang.builder.ToStringBuilder;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 import org.springframework.data.annotation.Id;
@@ -30,6 +31,7 @@ import java.util.Map;
 @JsonPropertyOrder({
         "productId",
         "productDescriptions",
+        "baseTradeItemFormat",
         "productCategory",
         "parentProductId",
         "merchandiseCat",
@@ -39,15 +41,20 @@ import java.util.Map;
         "productType",
         "createdTimestamp",
         "strokeNumber",
+        "barcodeIndicator",
         "hierarchyLevel8",
         "colourCode",
         "colourDesc",
         "alcoholPercentage",
-        "size"
+        "size",
+        "ecomExclusive",
+        "season",
+        "productLife"
         })
 @XmlType(propOrder = {
         "productId",
         "productDescriptions",
+        "baseTradeItemFormat",
         "productCategory",
         "parentProductId",
         "merchandiseCat",
@@ -57,11 +64,15 @@ import java.util.Map;
         "productType",
         "createdTimestamp",
         "strokeNumber",
+        "barcodeIndicator",
         "hierarchyLevel8",
         "colourCode",
         "colourDesc",
         "alcoholPercentage",
-        "size"
+        "size",
+        "ecomExclusive",
+        "season",
+        "productLife"
         })
 @XmlRootElement(name = "product")
 /*
@@ -100,6 +111,9 @@ public class Product {
     private List<ProductDescription> productDescriptions;
 
     @JsonProperty
+    private BaseTradeItemFormat baseTradeItemFormat;
+
+    @JsonProperty
     private Barcodes barcodes;
 
     @JsonProperty
@@ -124,7 +138,19 @@ public class Product {
     private double alcoholPercentage;
 
     @JsonProperty
+    private boolean barcodeIndicator;
+
+    @JsonProperty
     private Size size;
+
+    @JsonProperty
+    private boolean ecomExclusive;
+
+    @JsonProperty
+    private Season season;
+
+    @JsonProperty
+    private ProductLife productLife;
 
     public String getProductId() {
         return productId;
@@ -237,7 +263,7 @@ public class Product {
         return size;
     }
 
-    public void setSize(Size size) {
+    public void setSize(final Size size) {
         this.size = size;
     }
 
@@ -245,7 +271,7 @@ public class Product {
         return colourDesc;
     }
 
-    public void setColourDesc(String colourDesc) {
+    public void setColourDesc(final String colourDesc) {
         this.colourDesc = colourDesc;
     }
 
@@ -253,8 +279,49 @@ public class Product {
         return assortmentListType;
     }
 
-    public void setAssortmentListType(AssortmentListType assortmentListType) {
+    public void setAssortmentListType(final AssortmentListType assortmentListType) {
         this.assortmentListType = assortmentListType;
+    }
+
+    public boolean isBarcodeIndicator() {
+        return barcodeIndicator;
+    }
+
+    public void setBarcodeIndicator(final boolean barcodeIndicator) {
+        this.barcodeIndicator = barcodeIndicator;
+    }
+
+    public Season getSeason() {
+        return season;
+    }
+
+    public void setSeason(final Season season) {
+        this.season = season;
+    }
+
+    public BaseTradeItemFormat getBaseTradeItemFormat() {
+        return baseTradeItemFormat;
+    }
+
+    public void setBaseTradeItemFormat(final BaseTradeItemFormat baseTradeItemFormat) {
+        this.baseTradeItemFormat = baseTradeItemFormat;
+    }
+
+    public boolean isEcomExclusive() {
+        return ecomExclusive;
+    }
+
+    public void setEcomExclusive(final boolean ecomExclusive) {
+        this.ecomExclusive = ecomExclusive;
+    }
+
+    @XmlElement(name = "productLife", type = ProductLife.class)
+    public ProductLife getProductLife() {
+        return productLife;
+    }
+
+    public void setProductLife(final ProductLife productLife) {
+        this.productLife = productLife;
     }
 
     @Override
@@ -281,11 +348,16 @@ public class Product {
                 .append(barcodes, product.barcodes)
                 .append(status, product.status)
                 .append(strokeNumber, product.strokeNumber)
+                .append(barcodeIndicator, product.barcodeIndicator)
                 .append(hierarchyLevel8, product.hierarchyLevel8)
                 .append(colourCode, product.colourCode)
                 .append(colourDesc, product.colourDesc)
                 .append(alcoholPercentage, product.alcoholPercentage)
                 .append(size, product.size)
+                .append(ecomExclusive, product.ecomExclusive)
+                .append(season, product.season)
+                .append(baseTradeItemFormat, baseTradeItemFormat)
+                .append(productLife, product.productLife)
                 .isEquals();
     }
 
@@ -303,11 +375,16 @@ public class Product {
                 .append(barcodes)
                 .append(status)
                 .append(strokeNumber)
+                .append(barcodeIndicator)
                 .append(hierarchyLevel8)
                 .append(colourCode)
                 .append(colourDesc)
                 .append(alcoholPercentage)
                 .append(size)
+                .append(ecomExclusive)
+                .append(season)
+                .append(baseTradeItemFormat)
+                .append(productLife)
                 .toHashCode();
     }
 
@@ -325,13 +402,20 @@ public class Product {
                 + ", barcodes='" + barcodes + '\''
                 + ", status='" + status + '\''
                 + ", strokeNumber='" + strokeNumber + '\''
+                + ", barcodeIndicator='" + barcodeIndicator + '\''
                 + ", hierarchyLevel8='" + hierarchyLevel8 + '\''
                 + ", colourCode='" + colourCode + '\''
                 + ", colourDesc='" + colourDesc + '\''
                 + ", alcoholPercentage='" + alcoholPercentage + '\''
                 + ", size='" + size + '\''
+                + ", ecomExclusive" + ecomExclusive + '\''
+                + ", season='" + season + '\''
+                + ", baseTradeItemFormat" + baseTradeItemFormat + '\''
+                + ", productLife" + productLife + '\''
                 + '}';
     }
+
+
 
     /**
      * This class is a specific map in the database and these fields are an enum in the extractor.
@@ -402,7 +486,7 @@ public class Product {
             return shortCode;
         }
 
-        public void setShortCode(String shortCode) {
+        public void setShortCode(final String shortCode) {
             this.shortCode = shortCode;
         }
 
@@ -448,7 +532,7 @@ public class Product {
             return primarySizeDesc;
         }
 
-        public void setPrimarySizeDesc(String primarySizeDesc) {
+        public void setPrimarySizeDesc(final String primarySizeDesc) {
             this.primarySizeDesc = primarySizeDesc;
         }
 
@@ -457,7 +541,7 @@ public class Product {
             return primarySizePosition;
         }
 
-        public void setPrimarySizePosition(int primarySizePosition) {
+        public void setPrimarySizePosition(final int primarySizePosition) {
             this.primarySizePosition = primarySizePosition;
         }
 
@@ -466,7 +550,7 @@ public class Product {
             return secondarySizeDesc;
         }
 
-        public void setSecondarySizeDesc(String secondarySizeDesc) {
+        public void setSecondarySizeDesc(final String secondarySizeDesc) {
             this.secondarySizeDesc = secondarySizeDesc;
         }
 
@@ -475,7 +559,7 @@ public class Product {
             return secondarySizePosition;
         }
 
-        public void setSecondarySizePosition(int secondarySizePosition) {
+        public void setSecondarySizePosition(final int secondarySizePosition) {
             this.secondarySizePosition = secondarySizePosition;
         }
 
@@ -613,4 +697,107 @@ public class Product {
             return this.value;
         }
     }
+
+    public enum BaseTradeItemFormat {
+        EA("EA"), KGM("KGM"), UNKNOWN("");
+
+        private String value;
+
+        private static final Map<String, BaseTradeItemFormat> CONSTANTS = new HashMap<String, BaseTradeItemFormat>();
+
+        static {
+            for (BaseTradeItemFormat c : values()) {
+                CONSTANTS.put(c.value, c);
+            }
+        }
+
+        BaseTradeItemFormat(final String value) {
+            this.value = value.toUpperCase();
+        }
+
+        /**
+         * Map the string values of Base Trade Item Format to the enum.
+         *
+         * @param value
+         * 		string name of the base trade item format type
+         * @return State enum matching the base trade item format type
+         */
+        @JsonCreator
+        public static BaseTradeItemFormat fromValue(final String value) {
+            if (value == null) {
+                return UNKNOWN;
+            }
+            final BaseTradeItemFormat constant = CONSTANTS.get(value.toUpperCase().trim());
+            if (constant == null) {
+                return UNKNOWN;
+            } else {
+                return constant;
+            }
+        }
+    }
+
+
+    @XmlType(propOrder = {
+            "totalShelfLife",
+            "periodIndicator"
+                            })
+    @XmlRootElement(name = "productLife")
+    public static class ProductLife {
+        @JsonProperty(value = "totalShelfLife")
+        @Field(value = "totalShelfLife")
+        private String totalShelfLife;
+
+        @JsonProperty(value = "periodIndicator")
+        @Field(value = "periodIndicator")
+        private String periodIndicator;
+
+
+        public String getPeriodIndicator() {
+            return periodIndicator;
+        }
+
+        public void setPeriodIndicator(final String periodIndicator) {
+            this.periodIndicator = periodIndicator;
+        }
+
+        public String getTotalShelfLife() {
+            return totalShelfLife;
+        }
+
+        public void setTotalShelfLife(final String totalShelfLife) {
+            this.totalShelfLife = totalShelfLife;
+        }
+
+        @Override
+        public boolean equals(final Object o) {
+            if (this == o) return true;
+
+            if (o == null || getClass() != o.getClass()) return false;
+
+            final ProductLife that = (ProductLife) o;
+
+            return new EqualsBuilder()
+                    .append(periodIndicator, that.periodIndicator)
+                    .append(totalShelfLife, that.totalShelfLife)
+                    .isEquals();
+        }
+
+        @Override
+        public int hashCode() {
+            return new HashCodeBuilder(17, 37)
+                    .append(periodIndicator)
+                    .append(totalShelfLife)
+                    .toHashCode();
+        }
+
+
+        @Override
+        public String toString() {
+            return new ToStringBuilder(this)
+                    .append("periodIndicator", periodIndicator)
+                    .append("totalShelfLife", totalShelfLife)
+                    .toString();
+        }
+    }
+
 }

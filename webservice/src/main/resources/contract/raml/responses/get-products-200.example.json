@@ -5,13 +5,16 @@
       "productDescriptions" : [
         {
           "textDescType" : "LONG",
-          "textDesc" : "6078Q  O/LET FLOCK A0, 16"
+          "textDesc" : "6078Q  O/LET FLOCK A0, 16",
+          "textLanguage" : "EN"
         },
         {
           "textDescType" : "TILL",
-          "textDesc" : "O/LET FLOCK"
+          "textDesc" : "O/LET FLOCK",
+          "textLanguage" : "EN"
         }
       ],
+      "baseTradeItemFormat" : "EA",
       "productCategory": "Single article",
       "parentProductId": "000000000010008563",
       "merchandiseCat": "A11020210",
@@ -26,6 +29,7 @@
       "productType": "Fashion",
       "createdTimestamp": "2011-02-17T00:00:00.000Z",
       "strokeNumber": "2104",
+      "barcodeIndicator": true,
       "hierarchyLevel8": "G8-T0114V",
       "colourCode": "Y0",
       "colourDesc": "Red",
@@ -35,6 +39,16 @@
         "primarySizePosition" : 0,
         "secondarySizePosition" : 1,
         "secondarySizeDesc" : "secondary"
+      },
+      "ecomExclusive" : false,
+      "season": {
+        "season" : "Summer",
+        "year" : "2017"
+      },
+
+      "productLife": {
+        "totalShelfLife" : "10",
+        "periodIndicator" : "Day"
       }
     },
     {
@@ -42,11 +56,13 @@
       "productDescriptions" : [
         {
           "textDescType" : "LONG",
-          "textDesc" : "6078Q  O/LET FLOCK A0, 16"
+          "textDesc" : "6078Q  O/LET FLOCK A0, 16",
+          "textLanguage" : "EN"
         },
         {
           "textDescType" : "TILL",
-          "textDesc" : "O/LET FLOCK"
+          "textDesc" : "O/LET FLOCK",
+          "textLanguage" : "EN"
         }
       ],
       "productCategory": "Single article",
@@ -61,6 +77,7 @@
       "productType": "Fashion",
       "createdTimestamp": "2011-02-17T00:00:00.000Z",
       "strokeNumber": "10784",
+      "barcodeIndicator": false,
       "hierarchyLevel8": "G8-T0114V",
       "colourCode": "Y0",
       "alcoholPercentage" : 0.0,
@@ -69,6 +86,16 @@
         "primarySizePosition" : 0,
         "secondarySizePosition" : 1,
         "secondarySizeDesc" : "secondary"
+      },
+      "ecomExclusive" : false,
+      "season": {
+        "season" : "Summer",
+        "year" : "2017"
+      },
+      "baseTradeItemFormat" : "EA",
+      "productLife": {
+        "totalShelfLife" : "0",
+        "periodIndicator" : "Month"
       }
     }
   ]

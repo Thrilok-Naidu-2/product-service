@@ -4,7 +4,8 @@
     "productDescriptions": [
       {
         "textDescType":"LONG",
-        "textDesc":"*HEAVILY SALTED TORTILLA"
+        "textDesc":"*HEAVILY SALTED TORTILLA",
+        "textLanguage" : "EN"
       }
     ],
     "productCategory": "Single article",
@@ -20,6 +21,7 @@
     "productType": "Perishables",
     "createdTimestamp": "2001-05-03T18:24:22Z",
     "strokeNumber": "2104",
+    "barcodeIndicator": true,
     "hierarchyLevel8": "G8-T0114V",
     "colourCode": "Y0",
     "colourDesc": "Red",
@@ -29,6 +31,11 @@
       "primarySizePosition" : 0,
       "secondarySizePosition" : 1,
       "secondarySizeDesc" : "secondary"
+    },
+    "isEcomExclusive" : false,
+    "season": {
+      "season" : "Spring",
+      "year" : "2017"
     }
   },
   {
@@ -36,7 +43,8 @@
     "productDescriptions": [
       {
         "textDescType":"LONG",
-        "textDesc":"*LIGHTLY SALTED TORTILLA"
+        "textDesc":"*LIGHTLY SALTED TORTILLA",
+        "textLanguage" : "EN"
       }
     ],
     "productCategory": "Single article",
@@ -60,6 +68,16 @@
       "primarySizePosition" : 0,
       "secondarySizePosition" : 1,
       "secondarySizeDesc" : "secondary"
-    }
+    },
+    "isEcomExclusive" : false,
+    "season": {
+      "season" : "Spring",
+      "year" : "2017"
+    },
+    "productLife": {
+      "totalShelfLife" : "0",
+      "periodIndicator" : "Month"
+    },
+    "baseTradeFormat" : "EA"
   }
 ]

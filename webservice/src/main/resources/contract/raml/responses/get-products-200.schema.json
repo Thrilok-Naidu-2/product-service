@@ -5,7 +5,7 @@
     "products": {
       "type": "array",
       "items": {
-        "$ref": "product.schema.json#/definitions/product"
+        "$ref": "./product.schema.json#/definitions/product"
       }
     }},
   "required": [

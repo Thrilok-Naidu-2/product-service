@@ -1,6 +1,7 @@
 package com.marksandspencer.extractor.util;
 
 import com.marksandspencer.extractor.domain.kafka.I0016Message;
+import com.marksandspencer.extractor.domain.persistence.Product;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -38,9 +39,13 @@ public class I0016MessageCreatorHelper {
         final I0016Message.Article article = new I0016Message.Article();
         article.setArticleCategory("02");
         article.setCreationStatus("05");
+        article.setBarcodeIndicator("X");
         article.setArticleNo(articleNo);
         article.setUomList(createMimimumUomList());
         article.setHierarchyLevel(new ArrayList<>());
+        article.setSeason(createSeasons());
+        article.setPeriodIndicator("M");
+        article.setTotalShelfLife("10");
         return article;
     }
 
@@ -53,6 +58,16 @@ public class I0016MessageCreatorHelper {
         uom.setEan(Arrays.asList(ean));
         uomList.add(uom);
         return uomList;
+    }
+
+    public static List<I0016Message.Season> createSeasons() {
+        List<I0016Message.Season> seasons = new ArrayList();
+        seasons.add(new I0016Message.Season(Product.SeasonCode.WI.name(), "2016"));
+        seasons.add(new I0016Message.Season(Product.SeasonCode.SP.name(), "2017"));
+        seasons.add(new I0016Message.Season(Product.SeasonCode.SU.name(), "2017"));
+        seasons.add(new I0016Message.Season(Product.SeasonCode.AU.name(), "2017"));
+        seasons.add(new I0016Message.Season(Product.SeasonCode.WI.name(), "2017"));
+        return seasons;
     }
 
     public static List<I0016Message.Uom> createUomList() {

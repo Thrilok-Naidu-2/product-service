@@ -1,6 +1,0 @@
-def qcf(AZMQGW01QCF) qmgr(AZMQGW01) transport(CLIENT) host(ext.dev.mq.core.apps.mnscorp.net) channel(CONNECT.SVRCONN) port(9414)
-   def q(EVENT.IN) qu(EVENT.IN)
-   def q(EVENT.OUT) qu(EVENT.OUT)
-   def q(MS_AZ.SITE_CDF_I0005.BACKOUT) qu(MS_AZ.SITE_CDF_I0005.BACKOUT)
-   def q(MS_AZ.SITE_CDF_I0005.ERQ) qu(MS_AZ.SITE_CDF_I0005.ERQ)
-end

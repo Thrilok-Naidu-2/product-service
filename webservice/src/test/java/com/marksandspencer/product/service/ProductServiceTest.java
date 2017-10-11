@@ -77,6 +77,10 @@ public class ProductServiceTest {
 
 	private static final String ATTRIBUTE_STROKE = "strokeNumber";
 
+	private static final String SHELF_LIFE = "0";
+
+	private static final String PERIOD_IND = "Month";
+
 	private static final String ATTRIBUTE_PARENT_PRODUCT_ID = "parentProductId";
 
 	private static final String ATTRIBUTE_HIERARCHY_LEVEL_8 = "hierarchyLevel8";
@@ -104,6 +108,8 @@ public class ProductServiceTest {
 	private static final String PARAMETER_FILTER_ATTRIBUTE = "filterAttribute";
 
 	private static final String PARAMETER_FILTER_VALUE = "filterValue";
+
+	private static final String SUMMER = "Summer";
 
 	private final PageRequest defaultPageRequest = new PageRequest(PAGE_NO, PAGE_SIZE);
 
@@ -156,6 +162,13 @@ public class ProductServiceTest {
         assertThat(product.getProductType(), is(PRODUCT_TYPE));
         assertThat(product.getProductDescriptions().get(0).getTextDesc(), is(PRODUCT_DESCRIPTION));
         assertThat(product.getProductCategory(), is(PRODUCT_CATEGORY));
+        assertThat(product.getSeason().getSeason(), is(SUMMER));
+		assertThat(product.getSeason().getYear(), is("2017"));
+		assertThat(product.isBarcodeIndicator(), is(true));
+		assertThat(product.getProductLife().getPeriodIndicator(), is(PERIOD_IND));
+		assertThat(product.getProductLife().getTotalShelfLife(), is(SHELF_LIFE));
+		assertThat(product.isEcomExclusive(), is(false));
+		assertThat(product.getBaseTradeItemFormat(), is(Product.BaseTradeItemFormat.EA));
     }
 
 	@Test

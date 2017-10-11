@@ -20,11 +20,21 @@
                                             </xs:simpleType>
                                         </xs:element>
                                         <xs:element name="textDesc" type="xs:string" minOccurs="1"/>
+                                        <xs:element name="textLanguage" type="xs:string" minOccurs="1"/>
                                     </xs:sequence>
                                 </xs:complexType>
                             </xs:element>
                         </xs:sequence>
                     </xs:complexType>
+                </xs:element>
+                <xs:element name="baseTradeItemFormat" minOccurs="0">
+                    <xs:simpleType>
+                        <xs:restriction base="xs:string">
+                            <xs:enumeration value="EA"/>
+                            <xs:enumeration value="KG"/>
+                            <xs:enumeration value="UNKNOWN"/>
+                        </xs:restriction>
+                    </xs:simpleType>
                 </xs:element>
                 <xs:element name="productCategory" type="xs:string" minOccurs="1"/>
                 <xs:element name="parentProductId" type="xs:string" minOccurs="1"/>
@@ -68,6 +78,7 @@
                 <xs:element name="productType" type="xs:string" minOccurs="1"/>
                 <xs:element type="xs:string" name="createdTimestamp" minOccurs="1"/>
                 <xs:element name="strokeNumber" type="xs:string" minOccurs="1"/>
+                <xs:element name="barcodeIndicator" type="xs:boolean" minOccurs="1"/>
                 <xs:element name="hierarchyLevel8" type="xs:string" minOccurs="1"/>
                 <xs:element name="colourCode" type="xs:string" minOccurs="1"/>
                 <xs:element name="colourDesc" type="xs:string" minOccurs="0"/>
@@ -104,6 +115,53 @@
                                 </xs:simpleType>
                             </xs:element>
                         </xs:all>
+                    </xs:complexType>
+                </xs:element>
+                <xs:element name="ecomExclusive" type="xs:boolean" minOccurs="1"/>
+                <xs:element name="season">
+                    <xs:complexType>
+                        <xs:sequence>
+                            <xs:element name="season" minOccurs="1">
+                                <xs:simpleType>
+                                    <xs:restriction base="xs:string">
+                                     <xs:enumeration value="Spring"/>
+                                        <xs:enumeration value="Summer"/>
+                                        <xs:enumeration value="Autumn"/>
+                                        <xs:enumeration value="Winter"/>
+                                    </xs:restriction>
+                                </xs:simpleType>
+                            </xs:element>
+                            <xs:element name="year" minOccurs="1">
+                                <xs:simpleType>
+                                    <xs:restriction base="xs:string">
+                                        <xs:pattern value="([12]\d{3})"/>
+                                    </xs:restriction>
+                                </xs:simpleType>
+                            </xs:element>
+                        </xs:sequence>
+                    </xs:complexType>
+                </xs:element>
+                <xs:element name="productLife" minOccurs="0">
+                    <xs:complexType>
+                        <xs:sequence>
+                            <xs:element name="totalShelfLife" minOccurs="1">
+                                <xs:simpleType>
+                                    <xs:restriction base="xs:string">
+                                        <xs:pattern value="([0-9]+|null)"/>
+                                    </xs:restriction>
+                                </xs:simpleType>
+                            </xs:element>
+                            <xs:element name="periodIndicator" minOccurs="1">
+                                <xs:simpleType>
+                                    <xs:restriction base="xs:string">
+                                        <xs:enumeration value="Day"/>
+                                        <xs:enumeration value="Week"/>
+                                        <xs:enumeration value="Month"/>
+                                        <xs:enumeration value="Year"/>
+                                    </xs:restriction>
+                                </xs:simpleType>
+                            </xs:element>
+                        </xs:sequence>
                     </xs:complexType>
                 </xs:element>
             </xs:sequence>

@@ -1,5 +1,5 @@
 {
-  "$schema": "http://json-schema.org/draft-06/schema#",
+  "$schema": "http://json-schema.org/draft-04/schema#",
   "definitions": {
     "product": {
       "type": "object",
@@ -13,11 +13,11 @@
           "type": "array",
           "items": {
             "type": "object",
-            "description": "defines the description in terms of description types and language. LONG description is from segment I0016/ArticleHeader/Article/ArticleDescription; TILL is from I0016/ArticleHeader/Article/UoM/UoMArtText where UoM is the base UoM and TextT ID = 02",
+            "description": "defines the description interms of description types and language. LONG description is from segment I0016/ArticleHeader/Article/ArticleDescription; TILL is from I0016/ArticleHeader/Article/UoM/UoMArtText where UoM is the base UoM and TextT ID = 02",
             "properties": {
               "textDescType": {
-                "description": "Description of text type - i.e. package label, till receipt, ecom description. Mapping - based on segment used",
                 "type": "string",
+                "description": "Description of text type - i.e. package label, till receipt, ecom description. Mapping - based on segment used",
                 "enum": [
                   "LONG",
                   "TILL"
@@ -27,13 +27,30 @@
                 "type": "string",
                 "description": "Mapping Desc in appropriate segment",
                 "maxLength": 500
+              },
+              "textLanguage": {
+                "description": "Language ISO used for Communication or Description. Mapping LangKeyISO",
+                "type": "string",
+                "minLength": 2,
+                "maxLength": 2,
+                "default": "EN"
               }
             },
             "required": [
               "textDescType",
-              "textDesc"
+              "textDesc",
+              "textLanguage"
             ]
           }
+        },
+        "baseTradeItemFormat": {
+          "description": "Only EA or KGM allowed. Defines the base units of the product. Mapping I0016/ArticleHeader/Article/BaseUoM",
+          "type": "string",
+          "enum": [
+            "EA",
+            "KGM",
+            "UNKNOWN"
+          ]
         },
         "productCategory": {
           "type": "string",
@@ -158,6 +175,10 @@
           "type": "string",
           "maxLength": 5
         },
+        "barcodeIndicator": {
+          "description": "Indicates whether an article requires a barcode. Mapping I0016/ArticleHeader/Article/BarcodeReqInd. True is when x or X is present",
+          "type": "boolean"
+        },
         "hierarchyLevel8": {
           "type": "string",
           "description": "Link to the product hierarchy node at the product hierarchy level 8. Mapping I0016/ArticleHeader/Article/HierarchyLevel/HierarchyNode where HierarchyID = MS and HierarchyLevel = 8"
@@ -200,6 +221,57 @@
               "type": "string"
             }
           }
+        },
+        "ecomExclusive": {
+          "description": "Ecom exclusive product flag. Mapping I0016/ArticleHeader/Article/EcomExclDesc. True is YES (in any form of small and capital letters) everything else is false",
+          "type": "boolean"
+        },
+        "season": {
+          "type": "object",
+          "description": "Identifies the season in the GM Merchandising Planning calendar. Mapping I0016/ArticleHeader/Article/Season",
+          "properties": {
+            "season": {
+              "description": "identifies the season in the GM Merchandising Planning calendar. Mapping I0016/ArticleHeader/Article/Season - first to chars and mapping to enum values i.e. SP = Spring",
+              "type": "string",
+              "enum": [
+                "Spring",
+                "Summer",
+                "Autumn",
+                "Winter"
+              ]
+            },
+            "year": {
+              "description": "The planning year (or contract year). Also used for vintage year of product. Mapping I0016/ArticleHeader/Article/SeasonYear",
+              "type": "string",
+              "maxLength": 4
+            }
+          }
+        },
+        "productLife": {
+          "type": "object",
+          "description": "Paramters used to define the shelf life. Used in Food and Beauty",
+          "properties": {
+            "totalShelfLife": {
+              "description": "Period for which the material will keep in total, that is, from the date of production to the shelf life expiration date. Mapping I0016/ArticleHeader/Article/TotalShelfLife",
+              "type": "string"
+            },
+            "periodIndicator": {
+              "description": "The period indicator specifies the unit of measurement for a period. Mapping I0016/ArticleHeader/Article/SLEDPeriodInd, where D=Day, W=Week, M=Month, Y=Year",
+              "type": "string",
+              "enum": [
+                "Hour",
+                "Day",
+                "Week",
+                "Month",
+                "Year"
+              ]
+            }
+          },
+          "required": [
+            "totalShelfLife",
+            "periodIndicator"
+          ],
+          "additionalProperties": false
         }
       },
       "required": [

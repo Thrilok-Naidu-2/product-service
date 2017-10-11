@@ -5,12 +5,15 @@
         <productDescription>
             <textDescType>LONG</textDescType>
             <textDesc>6078Q O/LET FLOCK A0, 16</textDesc>
+            <textLanguage>EN</textLanguage>
         </productDescription>
         <productDescription>
             <textDescType>TILL</textDescType>
             <textDesc>O/LET FLOCK</textDesc>
+            <textLanguage>EN</textLanguage>
         </productDescription>
     </productDescriptions>
+    <baseTradeItemFormat>EA</baseTradeItemFormat>
     <productCategory>12346</productCategory>
     <parentProductId>General</parentProductId>
     <merchandiseCat>In pants section</merchandiseCat>
@@ -25,6 +28,7 @@
     <productType>large</productType>
     <createdTimestamp>12-12-2017</createdTimestamp>
     <strokeNumber>10330</strokeNumber>
+    <barcodeIndicator>true</barcodeIndicator>
     <hierarchyLevel8>G8-T0114V</hierarchyLevel8>
     <colourCode>Y0</colourCode>
     <colourDesc>Red</colourDesc>
@@ -35,4 +39,13 @@
         <secondarySizePosition>01</secondarySizePosition>
         <secondarySizeDesc>secondary</secondarySizeDesc>
     </size>
+    <ecomExclusive>false</ecomExclusive>
+    <season>
+        <season>Summer</season>
+        <year>2017</year>
+    </season>
+    <productLife>
+        <totalShelfLife>0</totalShelfLife>
+        <periodIndicator>Month</periodIndicator>
+    </productLife>
 </product>

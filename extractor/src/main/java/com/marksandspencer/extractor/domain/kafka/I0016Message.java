@@ -1,5 +1,6 @@
 package com.marksandspencer.extractor.domain.kafka;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import com.thoughtworks.xstream.annotations.XStreamAlias;
 import com.thoughtworks.xstream.annotations.XStreamImplicit;
 
@@ -33,7 +34,7 @@ public class I0016Message {
             return messageId;
         }
 
-        public void setMessageId(String messageId) {
+        public void setMessageId(final String messageId) {
             this.messageId = messageId;
         }
     }
@@ -169,17 +170,21 @@ public class I0016Message {
         @XStreamAlias("SecSizeIndex")
         private String secondarySizeIndex;
 
+        @XStreamImplicit(itemFieldName = "Season")
+        private List<Season> season;
+
         @XStreamAlias("EcomExclDesc")
         private String ecomExclusiveIndicator;
 
 
+        @XStreamAlias("BarcodeReqInd")
+        private String barcodeIndicator;
 
-//Potentially useful later
-//        @XStreamImplicit(itemFieldName = "Characteristic")
-//        private List<Characteristic> characteristics;
+        @XStreamAlias("TotalShelfLife")
+        private String totalShelfLife;
 
-//        @XStreamAlias("Site")
-//        private List<Site> site;
+        @XStreamAlias("SLEDPeriodInd")
+        private String periodIndicator;
 
         public String getArticleNo() {
             return articleNo;
@@ -289,7 +294,7 @@ public class I0016Message {
             return primarySizeDesc;
         }
 
-        public void setPrimarySizeDesc(String primarySizeDesc) {
+        public void setPrimarySizeDesc(final String primarySizeDesc) {
             this.primarySizeDesc = primarySizeDesc;
         }
 
@@ -297,7 +302,7 @@ public class I0016Message {
             return secondarySizeDesc;
         }
 
-        public void setSecondarySizeDesc(String secondarySizeDesc) {
+        public void setSecondarySizeDesc(final String secondarySizeDesc) {
             this.secondarySizeDesc = secondarySizeDesc;
         }
 
@@ -305,7 +310,7 @@ public class I0016Message {
             return primarySizeIndex;
         }
 
-        public void setPrimarySizeIndex(String primarySizeIndex) {
+        public void setPrimarySizeIndex(final String primarySizeIndex) {
             this.primarySizeIndex = primarySizeIndex;
         }
 
@@ -313,7 +318,7 @@ public class I0016Message {
             return secondarySizeIndex;
         }
 
-        public void setSecondarySizeIndex(String secondarySizeIndex) {
+        public void setSecondarySizeIndex(final String secondarySizeIndex) {
             this.secondarySizeIndex = secondarySizeIndex;
         }
 
@@ -321,7 +326,7 @@ public class I0016Message {
             return colourDesc;
         }
 
-        public void setColourDesc(String colourDesc) {
+        public void setColourDesc(final String colourDesc) {
             this.colourDesc = colourDesc;
         }
 
@@ -329,7 +334,7 @@ public class I0016Message {
             return ecomExclusiveIndicator;
         }
 
-        public void setEcomExclusiveIndicator(String ecomExclusiveIndicator) {
+        public void setEcomExclusiveIndicator(final String ecomExclusiveIndicator) {
             this.ecomExclusiveIndicator = ecomExclusiveIndicator;
         }
 
@@ -337,18 +342,9 @@ public class I0016Message {
             return assortmentListType;
         }
 
-        public void setAssortmentListType(String assortmentListType) {
+        public void setAssortmentListType(final String assortmentListType) {
             this.assortmentListType = assortmentListType;
         }
-
-
-        //        public List<Site> getSite() {
-//            return site;
-//        }
-//
-//        public void setSite(final List<Site> site) {
-//            this.site = site;
-//        }
 
         public Boolean containsAlcohol() {
             try {
@@ -357,14 +353,47 @@ public class I0016Message {
                 return null;
             }
         }
-//potentially useful later
-//        public List<Characteristic> getCharacteristics() {
-//            return characteristics;
-//        }
-//
-//        public void setCharacteristics(List<Characteristic>  characteristics) {
-//            this.characteristics = characteristics;
-//        }
+
+        public List<Season> getSeasonList() {
+            return getSeason();
+        }
+
+        public void setSeasonList(final List<Season> seasonList) {
+            this.setSeason(seasonList);
+        }
+
+        public List<Season> getSeason() {
+            return season;
+        }
+
+        public void setSeason(final List<Season> seasons) {
+            this.season = seasons;
+        }
+
+        public String getBarcodeIndicator() {
+            return barcodeIndicator;
+        }
+
+        public void setBarcodeIndicator(final String barcodeIndicator) {
+            this.barcodeIndicator = barcodeIndicator;
+        }
+
+
+        public String getTotalShelfLife() {
+            return totalShelfLife;
+        }
+
+        public void setTotalShelfLife(final String totalShelfLife) {
+            this.totalShelfLife = totalShelfLife;
+        }
+
+        public String getPeriodIndicator() {
+            return periodIndicator;
+        }
+
+        public void setPeriodIndicator(final String periodIndicator) {
+            this.periodIndicator = periodIndicator;
+        }
     }
 
     public static class Ean {
@@ -386,7 +415,7 @@ public class I0016Message {
             return intlArticleNoCat;
         }
 
-        public void setIntlArticleNoCat(String intlArticleNoCat) {
+        public void setIntlArticleNoCat(final String intlArticleNoCat) {
             this.intlArticleNoCat = intlArticleNoCat;
         }
     }
@@ -396,12 +425,25 @@ public class I0016Message {
         @XStreamAlias("UoMArticleDesc")
         private String uoMArticleDesc;
 
+        @XStreamAlias("LangKeyISO")
+        private String langKeyIso;
+
+
+
         public String getUoMArticleDesc() {
             return uoMArticleDesc;
         }
 
         public void setUoMArticleDesc(final String uoMArticleDesc) {
             this.uoMArticleDesc = uoMArticleDesc;
+        }
+
+        public String getLangKeyIso() {
+            return langKeyIso;
+        }
+
+        public void setLangKeyIso(final String langKeyIso) {
+            this.langKeyIso = langKeyIso;
         }
     }
 
@@ -415,6 +457,7 @@ public class I0016Message {
 
         @XStreamAlias("UoMArtText")
         private UoMArtText uoMArtText;
+
 
         public List<Ean> getEan() {
             return ean;
@@ -469,6 +512,17 @@ public class I0016Message {
         @XStreamAlias("ArticleDesc")
         private String articleDesc;
 
+        public String getLangKeyIso() {
+            return langKeyIso;
+        }
+
+        public void setLangKeyIso(final String langKeyIso) {
+            this.langKeyIso = langKeyIso;
+        }
+
+        @XStreamAlias("LangKeyISO")
+        private String langKeyIso;
+
         public String getArticleDesc() {
             return articleDesc;
         }
@@ -477,44 +531,6 @@ public class I0016Message {
             this.articleDesc = articleDesc;
         }
     }
-
-//    public static class Site {
-//        @XStreamAlias("AgeRestrictionCode")
-//        private String ageRestrictionCode;
-//
-//        public String getAgeRestrictionCode() {
-//            return ageRestrictionCode;
-//        }
-//
-//        public void setAgeRestrictionCode(final String ageRestrictionCode) {
-//            this.ageRestrictionCode = ageRestrictionCode;
-//        }
-//    }
-
-// Potentially useful later
-//    public static class Characteristic {
-//        @XStreamAlias("CharacteristicName")
-//        private String name;
-//
-//        @XStreamAlias("CharacteristicValue")
-//        private String value;
-//
-//        public String getName() {
-//            return name;
-//        }
-//
-//        public void setName(String name) {
-//            this.name = name;
-//        }
-//
-//        public String getValue() {
-//            return value;
-//        }
-//
-//        public void setValue(String value) {
-//            this.value = value;
-//        }
-//    }
 
 
 
@@ -532,5 +548,41 @@ public class I0016Message {
 
     public void setPayload(final Payload payload) {
         this.payload = payload;
+    }
+
+    public static class Season {
+		@XStreamAlias("Season")
+		private String season;
+
+		@JsonProperty
+		@XStreamAlias("SeasonYear")
+		private String seasonYear;
+
+		public Season(final String season, final String year) {
+			this.setSeason(season);
+			this.setSeasonYear(year);
+
+		}
+
+		public String toString() {
+			return  getSeason() + getSeasonYear();
+		}
+
+        public String getSeason() {
+            return season;
+        }
+
+        public void setSeason(final String season) {
+            this.season = season;
+        }
+
+        public String getSeasonYear() {
+            return seasonYear;
+        }
+
+        public void setSeasonYear(final String seasonYear) {
+            this.seasonYear = seasonYear;
+        }
+
     }
 }
