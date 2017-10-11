@@ -7,7 +7,7 @@ import org.mockito.runners.MockitoJUnitRunner;
 @RunWith(MockitoJUnitRunner.class)
 public class FullExtractControllerTest extends AbstractExtractControllerTest {
 
-    private static final String PRODUCTS_DATAEXTRACT_PATH = "/api/products/v1/dataextract";
+    private static final String ALL_PRODUCTS_DATAEXTRACT_PATH = "/api/products/v1/dataextract";
 
     @InjectMocks
     private FullExtractController fullExtractController;
@@ -19,6 +19,6 @@ public class FullExtractControllerTest extends AbstractExtractControllerTest {
 
     @Override
     protected String getPath() {
-        return PRODUCTS_DATAEXTRACT_PATH;
+        return ALL_PRODUCTS_DATAEXTRACT_PATH;
     }
 }

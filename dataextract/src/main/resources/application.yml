@@ -57,6 +57,20 @@ processing:
       #The following parameters take effect only if testMode is enabled
       firstChunkNo: 0
       maxNumOfChunks: 4
+  candhExtract:
+    type: CHUNKED
+    extractInterval:  16
+    estimatedTimeToCreateInSec: 10
+    chunkSize: 10000
+    queryThreadNo: 2
+    maxAttempts: 3
+    waitBetweenAttemptsMs: 3000
+    deleteTempFiles: true
+    testMode:
+      enabled: false
+      #The following parameters take effect only if testMode is enabled
+      firstChunkNo: 0
+      maxNumOfChunks: 4
 
 storage:
   blob:
@@ -70,9 +84,13 @@ storage:
         containerName:  productextracts
         blobName: product.json
       foodsExtract:
-        storageAccessPolicyName: foodproductExtractSasPolicy
+        storageAccessPolicyName: foodProductExtractSasPolicy
         containerName:  productextracts
         blobName: foodproduct.json
+      candhExtract:
+        storageAccessPolicyName: candhProductExtractSasPolicy
+        containerName:  productextracts
+        blobName: candhproduct.json
 
 ---
 spring:
@@ -88,6 +106,8 @@ processing:
     estimatedTimeToCreateInSec: 3600
   foodsExtract:
     estimatedTimeToCreateInSec: 3600
+  candhExtract:
+    estimatedTimeToCreateInSec: 3600
 
 storage:
   blob:
@@ -95,6 +115,8 @@ storage:
       fullExtract:
         containerName: stage-productextracts
       foodsExtract:
+        containerName: stage-productextracts
+      candhExtract:
         containerName: stage-productextracts
 
 security:
@@ -127,6 +149,8 @@ processing:
     estimatedTimeToCreateInSec: 10
   foodsExtract:
     estimatedTimeToCreateInSec: 10
+  candhExtract:
+    estimatedTimeToCreateInSec: 10
 
 storage:
   blob:
@@ -134,6 +158,8 @@ storage:
       fullExtract:
         containerName: dev-productextracts
       foodsExtract:
+        containerName: dev-productextracts
+      candhExtract:
         containerName: dev-productextracts
 
 security:
@@ -158,6 +184,8 @@ processing:
     estimatedTimeToCreateInSec: 21600
   foodsExtract:
     estimatedTimeToCreateInSec: 21600
+  candhExtract:
+    estimatedTimeToCreateInSec: 21600
 
 storage:
   blob:
@@ -165,6 +193,8 @@ storage:
       fullExtract:
         containerName: prod-productextracts
       foodsExtract:
+        containerName: prod-productextracts
+      candhExtract:
         containerName: prod-productextracts
 
 security:
