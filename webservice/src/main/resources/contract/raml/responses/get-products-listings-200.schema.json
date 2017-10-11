@@ -1,5 +1,5 @@
 {
-  "$schema": "http://json-schema.org/draft-04/schema#",
+  "$schema": "http://json-schema.org/draft-06/schema#",
   "type": "object",
   "properties": {
     "products": {
@@ -8,7 +8,7 @@
         "listing": {
           "type": "array",
           "items": {
-            "$ref": "./product-listing.schema.json#/definitions/product"
+            "$ref": "product-listing.schema.json#/definitions/product"
           }
         }
       }
