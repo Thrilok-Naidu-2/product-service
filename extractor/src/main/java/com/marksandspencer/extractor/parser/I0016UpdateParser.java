@@ -87,7 +87,7 @@ public class I0016UpdateParser {
         // convert  season to the ProductSeason domain object
         ProductSeason season = null;
         final List<I0016Message.Season> seasons = article.getSeasonList();
-        if (seasons != null) {
+        if (seasonsContainData(seasons)) {
             final List<ProductSeason> productSeasonList = seasons
                     .stream()
                     .filter(s -> s.getSeason() != null)
@@ -108,6 +108,13 @@ public class I0016UpdateParser {
         return season;
     }
 
+    private static boolean seasonsContainData(final List<I0016Message.Season> seasons) {
+        return seasons != null && seasons.stream().anyMatch(I0016UpdateParser::seasonContainsData);
+    }
+
+    private static boolean seasonContainsData(final I0016Message.Season season) {
+        return season.getSeasonYear() != null;
+    }
 
     private String getSeasonCodeFromEnum(final I0016Message.Season articleSeason) {
         //get first 2 characters of season eg SP17 -> SP
