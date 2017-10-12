@@ -10,7 +10,7 @@ import org.springframework.beans.factory.annotation.Qualifier;
 
 import java.util.Collection;
 
-public class FoodsExtractAcceptanceTest extends DataExtractAcceptanceTest {
+public class FoodsExtractAcceptanceTest extends AbstractProductExtractAcceptanceTest {
 
     private static final String EXTRACT_NAME = FoodsExtractConfig.EXTRACT_STATUS_RECORD_NAME;
 
