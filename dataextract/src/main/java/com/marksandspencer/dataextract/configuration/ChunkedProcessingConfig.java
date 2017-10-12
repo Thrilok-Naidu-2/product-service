@@ -6,7 +6,7 @@ import javax.validation.constraints.NotNull;
  * Configuration parameters that supposed to be set in application.yml and retrieved by configuration classes inherited from this class.
  * The default values are overwritten by the values specified in application.yml.
  */
-public abstract class ChunkedProcessingConfig extends CommonProcessingConfig implements ProcessingConfig, FailSafeConfig {
+public abstract class ChunkedProcessingConfig extends CommonProcessingConfig implements FailSafeConfig {
 
 	@NotNull
 	private int chunkSize;
