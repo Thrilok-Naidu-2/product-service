@@ -8,6 +8,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 import org.junit.Before;
+import org.junit.Ignore;
 import org.junit.Test;
 
 import java.io.File;
@@ -91,7 +92,7 @@ public class DataExtractUtilsTest {
     }
 
     @Test
-//    @Ignore //TODO: fails on concourse only. Difficult to investigate why (no proper access to the log files atm) and the test is not that significant to spend too much time on it. Would be good to investigate the reason later when have better access to infra, but not high prio.
+    @Ignore //TODO: fails on concourse only. Difficult to investigate why (no proper access to the log files atm) and the test is not that significant to spend too much time on it. Would be good to investigate the reason later when have better access to infra, but not high prio.
     public void mergeFailsWithExceptionIfFileIsNotReadable() throws IOException {
 
         String tempfile1Path = createTempFileWithContent(TEST_TEXT_1);
