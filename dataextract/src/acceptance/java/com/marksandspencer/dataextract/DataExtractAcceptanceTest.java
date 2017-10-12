@@ -1,8 +1,7 @@
 package com.marksandspencer.dataextract;
 
 import com.marksandspencer.dataextract.configuration.DataExtractBlobContext;
-import com.marksandspencer.dataextract.configuration.FullExtractConfig;
-import com.marksandspencer.dataextract.configuration.FullExtractProcessingConfig;
+import com.marksandspencer.dataextract.configuration.ProcessingConfig;
 import com.marksandspencer.dataextract.configuration.ProductConfig;
 import com.marksandspencer.dataextract.domain.Product;
 import com.marksandspencer.dataextract.domain.status.DataExtractStatus;
@@ -18,7 +17,6 @@ import org.junit.Before;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.boot.context.embedded.LocalServerPort;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.ActiveProfiles;
@@ -55,78 +53,77 @@ import static org.springframework.boot.test.context.SpringBootTest.WebEnvironmen
 @SpringBootTest(webEnvironment = RANDOM_PORT)
 @TestPropertySource(properties = {"security.basic.enabled = false"})
 @ActiveProfiles("acceptancetest")
-public class DataExtractAcceptanceTest {
+public abstract class DataExtractAcceptanceTest {
 
     public static final String USAGE_MESSAGE = "The current test is designed to be run against an empty collection. Use in memory mongo OR a dedicated db instance with empty collection OR refactor the test.";
-
-    private static final String EXTRACT_NAME = FullExtractConfig.EXTRACT_STATUS_RECORD_NAME;
 
     private static final int HTTP_CODE_OK = 200;
 
     private static final int HTTP_CODE_CREATED = 201;
 
-    private static final int HTTP_CODE_ACCEPTED = 202;
+    protected static final int HTTP_CODE_ACCEPTED = 202;
 
-    private static final String DATA_EXTRACT_PATH = "/api/products/v1/dataextract";
+    protected static final String RESOURCE_URL_HEAD = "https://devdataextractblob.blob.core.windows.net";
 
-    private static final String RESOURCE_URL_HEAD = "https://devdataextractblob.blob.core.windows.net";
+    protected static final String STATUS_FIELD = "status";
 
-    private static final String STATUS_FIELD = "status";
+    protected static final String RESOURCE_URL_FIELD = "resourceUrl";
 
-    private static final String RESOURCE_URL_FIELD = "resourceUrl";
+    protected static final String STARTED_TIME_FIELD = "started";
 
-    private static final String STARTED_TIME_FIELD = "started";
+    protected static final String EXPECTED_TIME_FIELD = "expected";
 
-    private static final String EXPECTED_TIME_FIELD = "expected";
+    protected static final String CREATED_TIME_FIELD = "created";
 
-    private static final String CREATED_TIME_FIELD = "created";
+    protected static final String EXPIRY_TIME_FIELD = "expires";
 
-    private static final String EXPIRY_TIME_FIELD = "expires";
+    protected static final String EXTRACT_CONTENT_SCHEMA_JSON = "contract/blob/products-extract.schema.json";
 
-    private static final String EXTRACT_CONTENT_SCHEMA_JSON = "contract/blob/products-extract.schema.json";
+    protected static final String IN_PROGRESS_RESPONSE_SCHEMA_JSON = "contract/raml/responses/get-dataextract-inprogress-response.schema.json";
 
-    private static final String IN_PROGRESS_RESPONSE_SCHEMA_JSON = "contract/raml/responses/get-dataextract-inprogress-response.schema.json";
+    protected static final String COMPLETED_RESPONSE_SCHEMA_JSON = "contract/raml/responses/get-dataextract-completed-response.schema.json";
 
-    private static final String COMPLETED_RESPONSE_SCHEMA_JSON = "contract/raml/responses/get-dataextract-completed-response.schema.json";
+    protected static final int NUM_OF_FOOD_PRODUCTS = 3;
 
-    private static final int NUM_OF_FOOD_PRODUCTS = 3;
+    protected static final int NUM_OF_CANDH_PRODUCTS = 7;
 
-    private static final int NUM_OF_CANDH_PRODUCTS = 7;
+    protected static final int NUM_OF_OUTLET_PRODUCTS = 9;
 
-    private static final int NUM_OF_OUTLET_PRODUCTS = 9;
+    protected static final String TEST_ID_BASE = "0000";
 
-    private static final String TEST_ID_BASE = "0000";
+    protected static final String FOOD_ID_BASE = TEST_ID_BASE + "1";
 
-    private static final String FOOD_ID_BASE = TEST_ID_BASE + "1";
+    protected static final String CANDH_ID_BASE = TEST_ID_BASE + "2";
 
-    private static final String CANDH_ID_BASE = TEST_ID_BASE + "2";
-
-    private static final String OUTLET_ID_BASE = TEST_ID_BASE + "3";
+    protected static final String OUTLET_ID_BASE = TEST_ID_BASE + "3";
 
     @LocalServerPort
-    private int port;
+    protected int port;
 
     @Autowired
-    private ProductConfig productConfig;
+    protected ProductConfig productConfig;
 
     @Autowired
-    @Qualifier("fullExtractBlobContext")
-    private DataExtractBlobContext blobContext;
+    protected DataExtractStatusRepository dataExtractStatusRepository;
 
     @Autowired
-    private FullExtractProcessingConfig processingConfig;
+    protected ProductRepository productRepository;
 
-    @Autowired
-    private DataExtractStatusRepository dataExtractStatusRepository;
+    protected List<Product> foodProducts = new ArrayList<>(NUM_OF_FOOD_PRODUCTS);
 
-    @Autowired
-    private ProductRepository productRepository;
+    protected List<Product> candhProducts = new ArrayList<>(NUM_OF_CANDH_PRODUCTS);
 
-    private List<Product> foodProducts = new ArrayList<>(NUM_OF_FOOD_PRODUCTS);
+    protected List<Product> outletProducts = new ArrayList<>(NUM_OF_OUTLET_PRODUCTS);
 
-    private List<Product> candhProducts = new ArrayList<>(NUM_OF_CANDH_PRODUCTS);
+    protected abstract String getExtractName();
 
-    private List<Product> outletProducts = new ArrayList<>(NUM_OF_OUTLET_PRODUCTS);
+    protected abstract String getRequestPath();
+
+    protected abstract DataExtractBlobContext getBlobContext();
+
+    protected abstract ProcessingConfig getProcessingConfig();
+
+    protected abstract Collection<Product> getExpectedProducts();
 
     @Before
     public void setup() {
@@ -227,7 +224,7 @@ public class DataExtractAcceptanceTest {
                         .defaultParser(Parser.JSON) //need to specify the JSON parser explicitly because the response comes back as application/octet-stream
                         .extract().as(Product[].class);
 
-        Collection<Product> expectedProducts = allElementsOf(foodProducts, candhProducts, outletProducts);
+        Collection<Product> expectedProducts = getExpectedProducts();
 
         assertThat(products.length, is(expectedProducts.size()));
         assertTrue(asList(products).containsAll(expectedProducts));
@@ -291,7 +288,7 @@ public class DataExtractAcceptanceTest {
     }
 
     private String getPath() {
-        return productConfig.getEndpoint() + ":" + port + DATA_EXTRACT_PATH;
+        return productConfig.getEndpoint() + ":" + port + getRequestPath();
     }
 
     private String getSasUri(ValidatableResponse body) throws UnsupportedEncodingException {
@@ -307,26 +304,26 @@ public class DataExtractAcceptanceTest {
     private void givenExtractExpired() {
         ensureStatusEmpty();
 
-        DataExtractStatus dataExtractStatus  = new DataExtractStatus(EXTRACT_NAME, getTimeOutsideInterval(), COMPLETED);
+        DataExtractStatus dataExtractStatus  = new DataExtractStatus(getExtractName(), getTimeOutsideInterval(), COMPLETED);
         dataExtractStatusRepository.save(dataExtractStatus);
     }
 
     private void givenExtractStarted() {
         ensureStatusEmpty();
 
-        DataExtractStatus dataExtractStatus  = new DataExtractStatus(EXTRACT_NAME, getCurrentTime(), STARTED);
+        DataExtractStatus dataExtractStatus  = new DataExtractStatus(getExtractName(), getCurrentTime(), STARTED);
         dataExtractStatusRepository.save(dataExtractStatus);
     }
 
     private void ensureStatusEmpty() {
-        DataExtractStatus dataExtractStatus  = dataExtractStatusRepository.findByExtractName(EXTRACT_NAME);
+        DataExtractStatus dataExtractStatus  = dataExtractStatusRepository.findByExtractName(getExtractName());
         if (dataExtractStatus != null) {
             dataExtractStatusRepository.delete(dataExtractStatus.getId());
         }
     }
 
     private Instant getTimeOutsideInterval() {
-        return Instant.now().minus(processingConfig.getExtractInterval() + 3, HOURS);
+        return Instant.now().minus(getProcessingConfig().getExtractInterval() + 3, HOURS);
     }
 
     private Instant getCurrentTime() {
@@ -339,7 +336,7 @@ public class DataExtractAcceptanceTest {
 
     private void waitForCompletion() {
         Instant start = getCurrentTime();
-        int waitingTimeInsSec =  processingConfig.getEstimatedTimeToCreateInSec() * 3;
+        int waitingTimeInsSec =  getProcessingConfig().getEstimatedTimeToCreateInSec() * 3;
         Instant expired = start.plus(waitingTimeInsSec, ChronoUnit.SECONDS);
 
         while (expired.isAfter(getCurrentTime())) {
@@ -350,7 +347,7 @@ public class DataExtractAcceptanceTest {
                 fail("Waiting for extraction completion has been interrupted unexpectedly.");
             }
 
-            DataExtractStatus dataExtractStatus  = dataExtractStatusRepository.findByExtractName(EXTRACT_NAME);
+            DataExtractStatus dataExtractStatus  = dataExtractStatusRepository.findByExtractName(getExtractName());
             if (dataExtractStatus.getExtractStatus().equals(COMPLETED)) {
                 return;
             } else if (dataExtractStatus.getExtractStatus().equals(FAILED)) {
@@ -368,7 +365,7 @@ public class DataExtractAcceptanceTest {
         Instant startedAt = Instant.parse(started);
         Instant expectedAt = Instant.parse(expected);
 
-        assertEquals(processingConfig.getEstimatedTimeToCreateInSec(), ChronoUnit.SECONDS.between(startedAt, expectedAt));
+        assertEquals(getProcessingConfig().getEstimatedTimeToCreateInSec(), ChronoUnit.SECONDS.between(startedAt, expectedAt));
     }
 
     private void assertCreatedAndExpiryTime(ValidatableResponse body) {
@@ -378,14 +375,14 @@ public class DataExtractAcceptanceTest {
         Instant createdAt = Instant.parse(created);
         Instant expiresAt = Instant.parse(expires);
 
-        assertEquals(processingConfig.getExtractInterval(), ChronoUnit.HOURS.between(createdAt, expiresAt));
+        assertEquals(getProcessingConfig().getExtractInterval(), ChronoUnit.HOURS.between(createdAt, expiresAt));
     }
 
     private String getResourceUrlHead() {
-        return RESOURCE_URL_HEAD + "/" + blobContext.getContainerName() + "/" + blobContext.getBlobName();
+        return RESOURCE_URL_HEAD + "/" + getBlobContext().getContainerName() + "/" + getBlobContext().getBlobName();
     }
 
-    private <T> Collection<T> allElementsOf(Collection<T>... collections) {
+    protected <T> Collection<T> allElementsOf(Collection<T>... collections) {
         List<T> mergedCollection = new ArrayList<>();
 
         stream(collections).forEach(mergedCollection::addAll);
