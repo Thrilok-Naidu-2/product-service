@@ -93,7 +93,6 @@ public class ProductFactory {
 		product.setHierarchyLevel8(HIERARCHY_LEVEL_8);
 		product.setColourCode(COLOUR_CODE);
 		product.setAssortmentListType(Product.AssortmentListType.OUTLET);
-		product.setAssortmentListType(Product.AssortmentListType.OUTLET);
         product.setCreatedTimestamp(Instant.now());
         product.setAlcoholPercentage(ALCOHOL_PERCENTAGE);
 		product.setProductCustomTax(PRODUCT_CUSTOM_TAX);

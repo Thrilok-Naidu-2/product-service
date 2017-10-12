@@ -94,6 +94,44 @@ storage:
 
 ---
 spring:
+  profiles: test
+  data:
+    mongodb:
+      port: 27027
+
+mocked:
+  data: true
+
+---
+spring:
+  profiles: acceptancetest
+  data:
+    mongodb:
+      port: 27027
+
+processing:
+  fullExtract:
+    chunkSize: 4
+    estimatedTimeToCreateInSec: 5
+  foodsExtract:
+    chunkSize: 1
+    estimatedTimeToCreateInSec: 5
+  candhExtract:
+    chunkSize: 3
+    estimatedTimeToCreateInSec: 5
+
+storage:
+  blob:
+    resourceContext:
+      fullExtract:
+        containerName: acceptancetest-productextracts
+      foodsExtract:
+        containerName: acceptancetest-productextracts
+      candhExtract:
+        containerName: acceptancetest-productextracts
+
+---
+spring:
   profiles: stage
   data:
     mongodb:
@@ -124,16 +162,6 @@ security:
 
 mocked:
   data: false
-
----
-spring:
-  profiles: test
-  data:
-    mongodb:
-      port: 27027
-
-mocked:
-  data: true
 
 ---
 spring:

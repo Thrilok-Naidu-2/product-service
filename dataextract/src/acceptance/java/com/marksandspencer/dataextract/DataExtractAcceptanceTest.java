@@ -29,15 +29,21 @@ import java.io.UnsupportedEncodingException;
 import java.net.URLDecoder;
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.List;
 
+import static com.marksandspencer.dataextract.domain.Product.AssortmentListType.C_AND_H;
+import static com.marksandspencer.dataextract.domain.Product.AssortmentListType.FOODS;
+import static com.marksandspencer.dataextract.domain.Product.AssortmentListType.OUTLET;
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.COMPLETED;
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.FAILED;
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.STARTED;
 import static io.restassured.RestAssured.when;
 import static java.time.temporal.ChronoUnit.HOURS;
 import static java.util.Arrays.asList;
+import static java.util.Arrays.stream;
 import static org.hamcrest.CoreMatchers.is;
-import static org.hamcrest.Matchers.greaterThanOrEqualTo;
 import static org.hamcrest.Matchers.startsWith;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertThat;
@@ -48,8 +54,10 @@ import static org.springframework.boot.test.context.SpringBootTest.WebEnvironmen
 @RunWith(SpringRunner.class)
 @SpringBootTest(webEnvironment = RANDOM_PORT)
 @TestPropertySource(properties = {"security.basic.enabled = false"})
-@ActiveProfiles("test")
+@ActiveProfiles("acceptancetest")
 public class DataExtractAcceptanceTest {
+
+    public static final String USAGE_MESSAGE = "The current test is designed to be run against an empty collection. Use in memory mongo OR a dedicated db instance with empty collection OR refactor the test.";
 
     private static final String EXTRACT_NAME = FullExtractConfig.EXTRACT_STATUS_RECORD_NAME;
 
@@ -81,6 +89,20 @@ public class DataExtractAcceptanceTest {
 
     private static final String COMPLETED_RESPONSE_SCHEMA_JSON = "contract/raml/responses/get-dataextract-completed-response.schema.json";
 
+    private static final int NUM_OF_FOOD_PRODUCTS = 3;
+
+    private static final int NUM_OF_CANDH_PRODUCTS = 7;
+
+    private static final int NUM_OF_OUTLET_PRODUCTS = 9;
+
+    private static final String TEST_ID_BASE = "0000";
+
+    private static final String FOOD_ID_BASE = TEST_ID_BASE + "1";
+
+    private static final String CANDH_ID_BASE = TEST_ID_BASE + "2";
+
+    private static final String OUTLET_ID_BASE = TEST_ID_BASE + "3";
+
     @LocalServerPort
     private int port;
 
@@ -100,10 +122,15 @@ public class DataExtractAcceptanceTest {
     @Autowired
     private ProductRepository productRepository;
 
-    private Product testProduct;
+    private List<Product> foodProducts = new ArrayList<>(NUM_OF_FOOD_PRODUCTS);
+
+    private List<Product> candhProducts = new ArrayList<>(NUM_OF_CANDH_PRODUCTS);
+
+    private List<Product> outletProducts = new ArrayList<>(NUM_OF_OUTLET_PRODUCTS);
 
     @Before
     public void setup() {
+        assertEmptyCollection();
         buildTestFixture();
     }
 
@@ -133,7 +160,7 @@ public class DataExtractAcceptanceTest {
     }
 
     private void sendExtractRequestAndAssertStartedResponse() {
-        final ValidatableResponse body =
+        ValidatableResponse body =
                 when()
                         .get(getPath())
                 .then()
@@ -153,7 +180,7 @@ public class DataExtractAcceptanceTest {
     }
 
     private void sendExtractRequestAndAssertInProgressResponse() {
-        final ValidatableResponse body =
+        ValidatableResponse body =
                 when()
                         .get(getPath())
                 .then()
@@ -184,28 +211,30 @@ public class DataExtractAcceptanceTest {
 
         waitForCompletion();
 
-        final ValidatableResponse completedMessage = sendExtractRequestAndAssertCompletedResponse();
+        ValidatableResponse completedMessage = sendExtractRequestAndAssertCompletedResponse();
 
-        final String sasUri = getSasUri(completedMessage);
+        String sasUri = getSasUri(completedMessage);
 
-        final ValidatableResponse blobContent =
+        ValidatableResponse blobContent =
                 when()
                         .get(sasUri)
                 .then()
                         .statusCode(HTTP_CODE_OK)
                         .body(JsonSchemaValidator.matchesJsonSchemaInClasspath(EXTRACT_CONTENT_SCHEMA_JSON));
 
-        final Product[] products =
+        Product[] products =
                 blobContent
                         .defaultParser(Parser.JSON) //need to specify the JSON parser explicitly because the response comes back as application/octet-stream
                         .extract().as(Product[].class);
 
-        assertThat(products.length, greaterThanOrEqualTo(1));
-        assertTrue(asList(products).contains(testProduct));
+        Collection<Product> expectedProducts = allElementsOf(foodProducts, candhProducts, outletProducts);
+
+        assertThat(products.length, is(expectedProducts.size()));
+        assertTrue(asList(products).containsAll(expectedProducts));
     }
 
     private ValidatableResponse sendExtractRequestAndAssertCompletedResponse() {
-        final ValidatableResponse completedMessage =
+        ValidatableResponse completedMessage =
                 when()
                         .get(getPath())
                 .then()
@@ -219,32 +248,54 @@ public class DataExtractAcceptanceTest {
         return completedMessage;
     }
 
+    private void assertEmptyCollection() {
+        long numOfProductsBeforeTest = productRepository.count();
+        assertThat(USAGE_MESSAGE, numOfProductsBeforeTest, is(0L));
+    }
+
     private void buildTestFixture() {
-        createTestProduct();
+        createTestProducts();
         ensureStatusEmpty();
     }
 
-    private void createTestProduct() {
-        testProduct = ProductFactory.getDefaultProduct();
+    private void createTestProducts() {
+        createTestProducts(FOODS, NUM_OF_FOOD_PRODUCTS, FOOD_ID_BASE, foodProducts);
+        createTestProducts(C_AND_H, NUM_OF_CANDH_PRODUCTS, CANDH_ID_BASE, candhProducts);
+        createTestProducts(OUTLET, NUM_OF_OUTLET_PRODUCTS, OUTLET_ID_BASE, outletProducts);
+    }
+
+    private void createTestProducts(Product.AssortmentListType type, int number, String idBase, Collection<Product> testProducts) {
+        for (int index = 0; index < number; index++) {
+            Product testProduct = createTestProduct(idBase + (index + 1), type);
+            testProducts.add(testProduct);
+        }
+    }
+
+    private Product createTestProduct(String id, Product.AssortmentListType type) {
+        Product testProduct = ProductFactory.getDefaultProduct();
+        testProduct.setProductId(id);
+        testProduct.setAssortmentListType(type);
         productRepository.save(testProduct);
+        return testProduct;
     }
 
     private void clearUpTestFixure() {
-        deleteTestProduct();
+        deleteTestProducts();
         ensureStatusEmpty();
     }
 
-    private void deleteTestProduct() {
-        productRepository.delete(testProduct.getProductId());
+    private void deleteTestProducts() {
+        productRepository.delete(foodProducts);
+        productRepository.delete(candhProducts);
+        productRepository.delete(outletProducts);
     }
-
 
     private String getPath() {
         return productConfig.getEndpoint() + ":" + port + DATA_EXTRACT_PATH;
     }
 
-    private String getSasUri(final ValidatableResponse body) throws UnsupportedEncodingException {
-        final String sasUri = body.extract().path(RESOURCE_URL_FIELD);
+    private String getSasUri(ValidatableResponse body) throws UnsupportedEncodingException {
+        String sasUri = body.extract().path(RESOURCE_URL_FIELD);
 
         return URLDecoder.decode(sasUri, "UTF-8");
     }
@@ -256,19 +307,19 @@ public class DataExtractAcceptanceTest {
     private void givenExtractExpired() {
         ensureStatusEmpty();
 
-        final DataExtractStatus dataExtractStatus  = new DataExtractStatus(EXTRACT_NAME, getTimeOutsideInterval(), COMPLETED);
+        DataExtractStatus dataExtractStatus  = new DataExtractStatus(EXTRACT_NAME, getTimeOutsideInterval(), COMPLETED);
         dataExtractStatusRepository.save(dataExtractStatus);
     }
 
     private void givenExtractStarted() {
         ensureStatusEmpty();
 
-        final DataExtractStatus dataExtractStatus  = new DataExtractStatus(EXTRACT_NAME, getCurrentTime(), STARTED);
+        DataExtractStatus dataExtractStatus  = new DataExtractStatus(EXTRACT_NAME, getCurrentTime(), STARTED);
         dataExtractStatusRepository.save(dataExtractStatus);
     }
 
     private void ensureStatusEmpty() {
-        final DataExtractStatus dataExtractStatus  = dataExtractStatusRepository.findByExtractName(EXTRACT_NAME);
+        DataExtractStatus dataExtractStatus  = dataExtractStatusRepository.findByExtractName(EXTRACT_NAME);
         if (dataExtractStatus != null) {
             dataExtractStatusRepository.delete(dataExtractStatus.getId());
         }
@@ -287,9 +338,9 @@ public class DataExtractAcceptanceTest {
     }
 
     private void waitForCompletion() {
-        final Instant start = getCurrentTime();
-        final int waitingTimeInsSec =  processingConfig.getEstimatedTimeToCreateInSec() * 3;
-        final Instant expired = start.plus(waitingTimeInsSec, ChronoUnit.SECONDS);
+        Instant start = getCurrentTime();
+        int waitingTimeInsSec =  processingConfig.getEstimatedTimeToCreateInSec() * 3;
+        Instant expired = start.plus(waitingTimeInsSec, ChronoUnit.SECONDS);
 
         while (expired.isAfter(getCurrentTime())) {
             try {
@@ -299,7 +350,7 @@ public class DataExtractAcceptanceTest {
                 fail("Waiting for extraction completion has been interrupted unexpectedly.");
             }
 
-            final DataExtractStatus dataExtractStatus  = dataExtractStatusRepository.findByExtractName(EXTRACT_NAME);
+            DataExtractStatus dataExtractStatus  = dataExtractStatusRepository.findByExtractName(EXTRACT_NAME);
             if (dataExtractStatus.getExtractStatus().equals(COMPLETED)) {
                 return;
             } else if (dataExtractStatus.getExtractStatus().equals(FAILED)) {
@@ -310,28 +361,36 @@ public class DataExtractAcceptanceTest {
         fail("Extraction has not completed within the expected time frame.");
     }
 
-    private void assertStartAndExpectedTime(final ValidatableResponse body) {
-        final String started = body.extract().path(STARTED_TIME_FIELD);
-        final String expected = body.extract().path(EXPECTED_TIME_FIELD);
+    private void assertStartAndExpectedTime(ValidatableResponse body) {
+        String started = body.extract().path(STARTED_TIME_FIELD);
+        String expected = body.extract().path(EXPECTED_TIME_FIELD);
 
-        final Instant startedAt = Instant.parse(started);
-        final Instant expectedAt = Instant.parse(expected);
+        Instant startedAt = Instant.parse(started);
+        Instant expectedAt = Instant.parse(expected);
 
         assertEquals(processingConfig.getEstimatedTimeToCreateInSec(), ChronoUnit.SECONDS.between(startedAt, expectedAt));
     }
 
-    private void assertCreatedAndExpiryTime(final ValidatableResponse body) {
-        final String created = body.extract().path(CREATED_TIME_FIELD);
-        final String expires = body.extract().path(EXPIRY_TIME_FIELD);
+    private void assertCreatedAndExpiryTime(ValidatableResponse body) {
+        String created = body.extract().path(CREATED_TIME_FIELD);
+        String expires = body.extract().path(EXPIRY_TIME_FIELD);
 
-        final Instant createdAt = Instant.parse(created);
-        final Instant expiresAt = Instant.parse(expires);
+        Instant createdAt = Instant.parse(created);
+        Instant expiresAt = Instant.parse(expires);
 
         assertEquals(processingConfig.getExtractInterval(), ChronoUnit.HOURS.between(createdAt, expiresAt));
     }
 
     private String getResourceUrlHead() {
         return RESOURCE_URL_HEAD + "/" + blobContext.getContainerName() + "/" + blobContext.getBlobName();
+    }
+
+    private <T> Collection<T> allElementsOf(Collection<T>... collections) {
+        List<T> mergedCollection = new ArrayList<>();
+
+        stream(collections).forEach(mergedCollection::addAll);
+
+        return mergedCollection;
     }
 
 }
