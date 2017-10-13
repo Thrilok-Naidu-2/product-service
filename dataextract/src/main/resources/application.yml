@@ -139,6 +139,7 @@ spring:
       host: staging-account-01.documents.azure.com
       port: 10255
       username: staging-account-01
+      collectionName: Product_V1
 
 processing:
   fullExtract:
