@@ -4,3 +4,4 @@
 * Added grunt download to dockerfile
 * New console version was missing dependencies
 * Changed format of options
+* Trigger for latest deployment
