@@ -1,25 +1,21 @@
 package com.marksandspencer.dataextract.helper;
 
-import com.marksandspencer.dataextract.configuration.ProductConfig;
+import com.marksandspencer.dataextract.configuration.FailSafeConfig;
 import org.apache.commons.logging.Log;
 import org.apache.commons.logging.LogFactory;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Component;
 
-@Component
 public class FailSafeProcessor {
 
 	private final Log logger = LogFactory.getLog(getClass());
 
-	private final ProductConfig productConfig;
+	private final FailSafeConfig failSafeConfig;
 
-	@Autowired
-	public FailSafeProcessor(ProductConfig productConfig) {
-		this.productConfig = productConfig;
+	public FailSafeProcessor(FailSafeConfig failSafeConfig) {
+		this.failSafeConfig = failSafeConfig;
 	}
 
 	public void execTaskRetryIfFails(FailSafeTask failSafeTask) {
-		int maxAttempts = productConfig.getMaxAttempts();
+		int maxAttempts = failSafeConfig.getMaxAttempts();
 
 		for (int attempt = 1; attempt <= maxAttempts; attempt++) {
 			try {
@@ -39,7 +35,7 @@ public class FailSafeProcessor {
 
 	private void waitBetweenAttempts() {
 		try {
-			Thread.sleep(productConfig.getWaitBetweenAttemptsMs());
+			Thread.sleep(failSafeConfig.getWaitBetweenAttemptsMs());
 		} catch (InterruptedException e) {
 			e.printStackTrace();
 		}

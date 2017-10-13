@@ -1,6 +1,6 @@
 package com.marksandspencer.dataextract.helper;
 
-import com.marksandspencer.dataextract.configuration.ProductConfig;
+import com.marksandspencer.dataextract.configuration.FailSafeConfig;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.mockito.InjectMocks;
@@ -19,7 +19,7 @@ import static org.mockito.Mockito.when;
 public class FailSafeProcessorTest {
 
 	@Mock
-	private ProductConfig productConfig;
+	private FailSafeConfig failSafeConfig;
 
 	@Mock
 	private FailSafeTask failSafeTask;
@@ -29,32 +29,32 @@ public class FailSafeProcessorTest {
 
 	@Test
 	public void notProcessedIfMaxAttemptsIsZero() {
-		when(productConfig.getMaxAttempts()).thenReturn(0);
+		when(failSafeConfig.getMaxAttempts()).thenReturn(0);
 
 		failSafeProcessor.execTaskRetryIfFails(failSafeTask);
 
 		verify(failSafeTask, never()).execute();
 		verify(failSafeTask, never()).getWarnMessage();
 		verify(failSafeTask, never()).getErrMessage();
-		verify(productConfig, never()).getWaitBetweenAttemptsMs();
+		verify(failSafeConfig, never()).getWaitBetweenAttemptsMs();
 	}
 
 	@Test
 	public void processedOnceIfMaxAttemptsGreaterThenZeroAndNoException() {
-		when(productConfig.getMaxAttempts()).thenReturn(3);
+		when(failSafeConfig.getMaxAttempts()).thenReturn(3);
 
 		failSafeProcessor.execTaskRetryIfFails(failSafeTask);
 
 		verify(failSafeTask, times(1)).execute();
 		verify(failSafeTask, never()).getWarnMessage();
 		verify(failSafeTask, never()).getErrMessage();
-		verify(productConfig, never()).getWaitBetweenAttemptsMs();
+		verify(failSafeConfig, never()).getWaitBetweenAttemptsMs();
 	}
 
 	@Test
 	public void recoversWithWarningIfNotAllAttemptsFailed() {
-		when(productConfig.getMaxAttempts()).thenReturn(3);
-		when(productConfig.getWaitBetweenAttemptsMs()).thenReturn(100);
+		when(failSafeConfig.getMaxAttempts()).thenReturn(3);
+		when(failSafeConfig.getWaitBetweenAttemptsMs()).thenReturn(100);
 		Exception exception = new NullPointerException("Test");
 		doThrow(exception).doNothing().when(failSafeTask).execute();
 
@@ -63,13 +63,13 @@ public class FailSafeProcessorTest {
 		verify(failSafeTask, times(2)).execute();
 		verify(failSafeTask, times(1)).getWarnMessage();
 		verify(failSafeTask, never()).getErrMessage();
-		verify(productConfig, times(1)).getWaitBetweenAttemptsMs();
+		verify(failSafeConfig, times(1)).getWaitBetweenAttemptsMs();
 	}
 
 	@Test
 	public void failsWithExceptionIfAllAttemptsFailed() {
-		when(productConfig.getMaxAttempts()).thenReturn(3);
-		when(productConfig.getWaitBetweenAttemptsMs()).thenReturn(100);
+		when(failSafeConfig.getMaxAttempts()).thenReturn(3);
+		when(failSafeConfig.getWaitBetweenAttemptsMs()).thenReturn(100);
 		Exception exception = new NullPointerException("Test");
 		doThrow(exception).when(failSafeTask).execute();
 
@@ -83,7 +83,7 @@ public class FailSafeProcessorTest {
 		verify(failSafeTask, times(3)).execute();
 		verify(failSafeTask, times(2)).getWarnMessage();
 		verify(failSafeTask, times(1)).getErrMessage();
-		verify(productConfig, times(2)).getWaitBetweenAttemptsMs();
+		verify(failSafeConfig, times(2)).getWaitBetweenAttemptsMs();
 	}
 
 }
