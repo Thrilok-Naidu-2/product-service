@@ -12,6 +12,7 @@ mq:
   broker: dev-eun-mqqm-es-pip-0001.northeurope.cloudapp.azure.com
   queueManager: AZMQES01
   channel: CONNECT.SVRCONN
+  port: 9414
 security:
   user:
     name: mfs
