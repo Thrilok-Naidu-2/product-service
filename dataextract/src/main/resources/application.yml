@@ -172,6 +172,7 @@ spring:
       host: registry-account-01.documents.azure.com
       port: 10250
       username: registry-account-01
+      collectionName: Product_V1
 
 processing:
   fullExtract:

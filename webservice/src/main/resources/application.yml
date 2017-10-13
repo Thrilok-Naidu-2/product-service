@@ -57,6 +57,7 @@ spring:
       port: 10255
       username: staging-account-01
       documentDb: true
+      collectionName: Product_V1
 
 security:
   azureConn: true
