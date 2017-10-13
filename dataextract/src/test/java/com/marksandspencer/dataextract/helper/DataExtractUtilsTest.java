@@ -1,10 +1,12 @@
 package com.marksandspencer.dataextract.helper;
 
 
+import com.fasterxml.jackson.annotation.JsonCreator;
+import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.marksandspencer.dataextract.domain.Product;
-import com.marksandspencer.dataextract.testutils.ProductFactory;
+import org.apache.commons.lang3.builder.EqualsBuilder;
+import org.apache.commons.lang3.builder.HashCodeBuilder;
 import org.junit.Before;
 import org.junit.Ignore;
 import org.junit.Test;
@@ -20,7 +22,7 @@ import static java.util.Arrays.asList;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.fail;
 
-public class ExtractUtilityTest {
+public class DataExtractUtilsTest {
 
     public static final String TEST_TEXT_1 = "[{test:11},{test:12}]";
 
@@ -28,23 +30,23 @@ public class ExtractUtilityTest {
 
     public static final String MERGED_TEST_TEXT = "[{test:11},{test:12},{test:21},{test:22}]";
 
-    private ExtractUtility extractUtility;
+    private DataExtractUtils dataExtractUtils;
 
     @Before
     public void setup() {
-        extractUtility = new ExtractUtility();
+        dataExtractUtils = new DataExtractUtils("tempFilePrefix");
     }
 
     @Test
     public void createJsonFile() throws IOException {
 
-        final List<Product> productList = asList(ProductFactory.getDefaultProduct());
+        final List<TestData> testData = asList(new TestData(1, "test1"), new TestData(2, "test2"));
 
-        final String jsonFile = extractUtility.createJsonFile(productList);
+        final String jsonFile = dataExtractUtils.createJsonFile(testData);
 
-        final List<Product> jsonFileContent = deserialize(jsonFile);
+        final List<TestData> jsonFileContent = deserialize(jsonFile);
 
-        assertEquals(productList, jsonFileContent);
+        assertEquals(testData, jsonFileContent);
 
         //cleanup
         new File(jsonFile).delete();
@@ -56,7 +58,7 @@ public class ExtractUtilityTest {
         String tempfile1Path = createTempFileWithContent(TEST_TEXT_1);
         String tempfile2Path = createTempFileWithContent(TEST_TEXT_2);
 
-        String mergedFilePath = extractUtility.mergeJsonArrayChunkFiles(asList(tempfile1Path, tempfile2Path));
+        String mergedFilePath = dataExtractUtils.mergeJsonArrayChunkFiles(asList(tempfile1Path, tempfile2Path));
 
         assertFileContent(mergedFilePath, MERGED_TEST_TEXT);
 
@@ -71,7 +73,7 @@ public class ExtractUtilityTest {
 
         String tempfile1Path = createTempFileWithContent(TEST_TEXT_1);
 
-        String mergedFilePath = extractUtility.mergeJsonArrayChunkFiles(asList(tempfile1Path));
+        String mergedFilePath = dataExtractUtils.mergeJsonArrayChunkFiles(asList(tempfile1Path));
 
         assertFileContent(mergedFilePath, TEST_TEXT_1);
 
@@ -86,7 +88,7 @@ public class ExtractUtilityTest {
         String tempfile1Path = createTempFileWithContent(TEST_TEXT_1);
         new File(tempfile1Path).delete();
 
-        extractUtility.mergeJsonArrayChunkFiles(asList(tempfile1Path));
+        dataExtractUtils.mergeJsonArrayChunkFiles(asList(tempfile1Path));
     }
 
     @Test
@@ -97,17 +99,17 @@ public class ExtractUtilityTest {
         new File(tempfile1Path).setReadable(false);
 
         try {
-            extractUtility.mergeJsonArrayChunkFiles(asList(tempfile1Path));
+            dataExtractUtils.mergeJsonArrayChunkFiles(asList(tempfile1Path));
             fail("IllegalArgumentException expected");
         } catch (IllegalArgumentException exception) {
             new File(tempfile1Path).delete();
         }
     }
 
-    private List<Product> deserialize(final String jsonFile) throws IOException {
+    private List<TestData> deserialize(final String jsonFile) throws IOException {
         final ObjectMapper mapper = new ObjectMapper();
 
-        return mapper.readValue(new File(jsonFile), new TypeReference<List<Product>>() {
+        return mapper.readValue(new File(jsonFile), new TypeReference<List<TestData>>() {
         });
     }
 
@@ -125,6 +127,53 @@ public class ExtractUtilityTest {
         String content = new String(encoded, "UTF-8");
 
         assertEquals(expectedContent, content);
+    }
+
+    private static class TestData {
+
+        private final int testDataNumber;
+
+        private final String testDataText;
+
+        @JsonCreator
+        public TestData(@JsonProperty("testDataNumber") int testDataNumber, @JsonProperty("testDataText") String testDataText) {
+            this.testDataNumber = testDataNumber;
+            this.testDataText = testDataText;
+        }
+
+        public int getTestDataNumber() {
+            return testDataNumber;
+        }
+
+        public String getTestDataText() {
+            return testDataText;
+        }
+
+        @Override
+        public boolean equals(final Object o) {
+            if (this == o) {
+                return true;
+            }
+
+            if (o == null || getClass() != o.getClass()) {
+                return false;
+            }
+
+            final TestData testData = (TestData) o;
+
+            return new EqualsBuilder()
+                    .append(testDataNumber, testData.testDataNumber)
+                    .append(testDataText, testData.testDataText)
+                    .isEquals();
+        }
+
+        @Override
+        public int hashCode() {
+            return new HashCodeBuilder(17, 37)
+                    .append(testDataNumber)
+                    .append(testDataText)
+                    .toHashCode();
+        }
     }
 
 }

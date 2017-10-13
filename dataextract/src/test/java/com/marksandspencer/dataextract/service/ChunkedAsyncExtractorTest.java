@@ -1,11 +1,9 @@
 package com.marksandspencer.dataextract.service;
 
 import com.marksandspencer.blob.service.BlobManager;
-import com.marksandspencer.dataextract.configuration.ProductConfig;
-import com.marksandspencer.dataextract.domain.Product;
+import com.marksandspencer.dataextract.configuration.ChunkedProcessingConfig;
 import com.marksandspencer.dataextract.exception.NoExtractCreatedException;
-import com.marksandspencer.dataextract.helper.ExtractUtility;
-import com.marksandspencer.dataextract.testutils.ProductFactory;
+import com.marksandspencer.dataextract.helper.DataExtractUtils;
 import org.junit.Assert;
 import org.junit.Before;
 import org.junit.Test;
@@ -22,8 +20,8 @@ import java.util.Collection;
 import java.util.List;
 import java.util.concurrent.ConcurrentHashMap;
 
-import static com.marksandspencer.dataextract.domain.ExtractStatus.COMPLETED;
-import static com.marksandspencer.dataextract.domain.ExtractStatus.FAILED;
+import static com.marksandspencer.dataextract.domain.status.ExtractStatus.COMPLETED;
+import static com.marksandspencer.dataextract.domain.status.ExtractStatus.FAILED;
 import static java.util.Arrays.asList;
 import static java.util.Collections.emptyList;
 import static org.junit.Assert.fail;
@@ -37,7 +35,7 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 @RunWith(MockitoJUnitRunner.class)
-public class AsyncExtractorTest {
+public class ChunkedAsyncExtractorTest {
 
     @Mock
     private BlobManager blobManager;
@@ -46,21 +44,19 @@ public class AsyncExtractorTest {
     private FailSafeDataExtractStatusHelper statusHelper;
 
     @Mock
-    private ExtractUtility extractUtility;
+    private DataExtractUtils dataExtractUtils;
 
     @Mock
-    private Chunker chunker;
+    private Chunker<?> chunker;
 
     @Mock
-    private FailSafeChunkExtractor chunkExtractor;
+    private FailSafeChunkExtractor<?> chunkExtractor;
 
     @Mock
-    private ProductConfig productConfig;
+    private ChunkedProcessingConfig chunkedProcessingConfig;
 
     @InjectMocks
-    private AsyncExtractor asyncExtractor;
-
-    private List<Product> products;
+    private ChunkedAsyncExtractor<?> chunkedAsyncExtractor;
 
     @Mock
     private Pageable chunkRequest1;
@@ -85,7 +81,6 @@ public class AsyncExtractorTest {
 
     @Before
     public void setup() {
-        products = asList(ProductFactory.getDefaultProduct());
         chunkRequests = asList(chunkRequest1, chunkRequest2, chunkRequest3);
     }
 
@@ -93,7 +88,7 @@ public class AsyncExtractorTest {
     public void successfulDataExtract() throws IOException {
         defaultSetupForSuccessfulExecution();
 
-        asyncExtractor.startDataExtractAsync();
+        chunkedAsyncExtractor.startDataExtractAsync();
 
         assertSuccessForDefaultSetup();
     }
@@ -105,7 +100,7 @@ public class AsyncExtractorTest {
 
         defaultSetupForSuccessfulExecution();
 
-        asyncExtractor.startDataExtractAsync();
+        chunkedAsyncExtractor.startDataExtractAsync();
 
         verify(chunkExtractor, never()).extractChunkRetryIfFails(eq(chunkRequest1), any(ConcurrentHashMap.class));
 
@@ -118,7 +113,7 @@ public class AsyncExtractorTest {
 
         doThrow(new NullPointerException("Test")).when(chunkExtractor).extractChunkRetryIfFails(eq(chunkRequest2), any(ConcurrentHashMap.class));
 
-        asyncExtractor.startDataExtractAsync();
+        chunkedAsyncExtractor.startDataExtractAsync();
 
         //Error is caught by chunker.verifyAllChunksSucceeded() but it is mocked here out
         assertSuccessForDefaultSetup();
@@ -131,7 +126,7 @@ public class AsyncExtractorTest {
         doThrow(new NullPointerException("Test")).when(chunker).verifyAllChunksSucceeded(eq(chunkRequests), any(ConcurrentHashMap.class));
 
         try {
-            asyncExtractor.startDataExtractAsync();
+            chunkedAsyncExtractor.startDataExtractAsync();
             fail("NoExtractCreatedException is expected");
         } catch (NoExtractCreatedException exception) {
             assertSuccessFor(true, true, false, false, false);
@@ -144,11 +139,11 @@ public class AsyncExtractorTest {
 
     private void defaultSetupForSuccessfulExecution() throws IOException {
         when(chunker.getChunkRequests()).thenReturn(chunkRequests);
-        when(productConfig.getQueryThreadNo()).thenReturn(2);
-        when(productConfig.getEstimatedTimeToCreateInSec()).thenReturn(1);
+        when(chunkedProcessingConfig.getQueryThreadNo()).thenReturn(2);
+        when(chunkedProcessingConfig.getEstimatedTimeToCreateInSec()).thenReturn(1);
         when(chunker.getChunkExtractFilesInOrder(any(ConcurrentHashMap.class))).thenReturn(chunkExtractFilesInOrder);
-        when(extractUtility.mergeJsonArrayChunkFiles(chunkExtractFilesInOrder)).thenReturn(mergedExtractFile);
-        when(productConfig.isDeleteTempFiles()).thenReturn(true);
+        when(dataExtractUtils.mergeJsonArrayChunkFiles(chunkExtractFilesInOrder)).thenReturn(mergedExtractFile);
+        when(chunkedProcessingConfig.isDeleteTempFiles()).thenReturn(true);
     }
 
     private void assertSuccessForDefaultSetup() {
@@ -156,7 +151,7 @@ public class AsyncExtractorTest {
     }
 
     private void assertSuccessFor(boolean forChunkExtractor, boolean forChunker, boolean forBlobManager, boolean forStatusHelper, boolean forExtractUtility) {
-        InOrder inOrder = inOrder(chunkExtractor, chunker, blobManager, statusHelper, extractUtility);
+        InOrder inOrder = inOrder(chunkExtractor, chunker, blobManager, statusHelper, dataExtractUtils);
 
         if (forChunkExtractor) {
             inOrder.verify(chunkExtractor, times(1)).extractChunkRetryIfFails(eq(chunkRequest1), any(ConcurrentHashMap.class));
@@ -179,7 +174,7 @@ public class AsyncExtractorTest {
 
         if (forExtractUtility) {
             ArgumentCaptor<Collection> argument = ArgumentCaptor.forClass(Collection.class);
-            inOrder.verify(extractUtility).deleteFilesIgnoreError(argument.capture());
+            inOrder.verify(dataExtractUtils).deleteFilesIgnoreError(argument.capture());
             Assert.assertEquals(chunkExtractFilesInOrder.size() + 1, argument.getValue().size());
         }
     }

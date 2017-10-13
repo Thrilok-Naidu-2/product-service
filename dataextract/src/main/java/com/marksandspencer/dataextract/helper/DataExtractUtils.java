@@ -1,10 +1,8 @@
 package com.marksandspencer.dataextract.helper;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.marksandspencer.dataextract.domain.Product;
 import org.apache.commons.logging.Log;
 import org.apache.commons.logging.LogFactory;
-import org.springframework.stereotype.Component;
 
 import java.io.File;
 import java.io.IOException;
@@ -17,8 +15,7 @@ import static org.apache.commons.lang3.StringUtils.stripEnd;
 import static org.apache.commons.lang3.StringUtils.stripStart;
 import static org.springframework.util.Assert.notNull;
 
-@Component
-public class ExtractUtility {
+public class DataExtractUtils {
 
 	private final Log logger = LogFactory.getLog(getClass());
 
@@ -26,14 +23,20 @@ public class ExtractUtility {
 
 	private static final boolean APPEND = true;
 
-	public String createJsonFile(List<Product> products) throws IOException {
-		notNull(products);
+	private final String tempFilePrefix;
+
+	public DataExtractUtils(final String tempFilePrefix) {
+		this.tempFilePrefix = tempFilePrefix;
+	}
+
+	public <T> String createJsonFile(List<T> items) throws IOException {
+		notNull(items);
 
 		ObjectMapper mapper = new ObjectMapper();
 
-		File tempFile = File.createTempFile("products_chuck_", ".json");
+		File tempFile = File.createTempFile(tempFilePrefix, ".json");
 
-		mapper.writeValue(tempFile, products);
+		mapper.writeValue(tempFile, items);
 
 		return tempFile.getAbsolutePath();
 	}

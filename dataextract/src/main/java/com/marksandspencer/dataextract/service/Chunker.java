@@ -1,14 +1,12 @@
 package com.marksandspencer.dataextract.service;
 
-import com.marksandspencer.dataextract.configuration.ProductConfig;
+import com.marksandspencer.dataextract.configuration.ChunkedProcessingConfig;
 import com.marksandspencer.dataextract.exception.ChunkExtractException;
-import com.marksandspencer.dataextract.repository.ProductRepository;
+import com.marksandspencer.dataextract.repository.DataExtractQueries;
 import org.apache.commons.logging.Log;
 import org.apache.commons.logging.LogFactory;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
-import org.springframework.stereotype.Component;
 
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -21,25 +19,23 @@ import static java.lang.Math.min;
 import static java.util.stream.Collectors.toList;
 import static org.springframework.util.Assert.notNull;
 
-@Component
-public class Chunker {
+public class Chunker<T> {
 
 	private final Log logger = LogFactory.getLog(getClass());
 
-	private final ProductRepository productRepository;
+	private final DataExtractQueries<T> dataExtractQueries;
 
-	private final ProductConfig productConfig;
+	private final ChunkedProcessingConfig chunkedProcessingConfig;
 
-	@Autowired
-	public Chunker(final ProductRepository productRepository, ProductConfig productConfig) {
-		this.productRepository = productRepository;
-		this.productConfig = productConfig;
+	public Chunker(DataExtractQueries<T> dataExtractQueries, ChunkedProcessingConfig chunkedProcessingConfig) {
+		this.dataExtractQueries = dataExtractQueries;
+		this.chunkedProcessingConfig = chunkedProcessingConfig;
 	}
 
 	public List<Pageable> getChunkRequests() {
-		long count = productRepository.count();
+		long count = dataExtractQueries.count();
 
-		int chunkSize = productConfig.getChunkSize();
+		int chunkSize = chunkedProcessingConfig.getChunkSize();
 
 		long numberOfChunks = count / chunkSize;
 
@@ -50,9 +46,9 @@ public class Chunker {
 		int firstChunkNo = 0;
 
 		//TODO test code should not be mixed with production code. Should be refactored.
-		if (productConfig.isTestMode()) {
-			firstChunkNo = productConfig.getFirstChunkNo();
-			int maxNumOfChunks = productConfig.getMaxNumOfChunks();
+		if (chunkedProcessingConfig.getTestMode().isEnabled()) {
+			firstChunkNo = chunkedProcessingConfig.getTestMode().getFirstChunkNo();
+			int maxNumOfChunks = chunkedProcessingConfig.getTestMode().getMaxNumOfChunks();
 			logger.debug("Test mode enabled; firstChunkNo: " + firstChunkNo + "; maxNumOfChunks: " +  maxNumOfChunks);
 
 			numberOfChunks = min(maxNumOfChunks, max(0, numberOfChunks - firstChunkNo));

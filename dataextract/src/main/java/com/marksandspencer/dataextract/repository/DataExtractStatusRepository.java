@@ -1,6 +1,6 @@
 package com.marksandspencer.dataextract.repository;
 
-import com.marksandspencer.dataextract.domain.DataExtractStatus;
+import com.marksandspencer.dataextract.domain.status.DataExtractStatus;
 import org.springframework.data.mongodb.repository.MongoRepository;
 import org.springframework.stereotype.Repository;
 

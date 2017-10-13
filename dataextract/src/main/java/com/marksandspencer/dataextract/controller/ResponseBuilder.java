@@ -1,30 +1,26 @@
 package com.marksandspencer.dataextract.controller;
 
 import com.marksandspencer.blob.service.BlobManager;
-import com.marksandspencer.dataextract.domain.DataExtractStatus;
-import com.marksandspencer.dataextract.domain.ExtractStatus;
 import com.marksandspencer.dataextract.domain.response.CompletedResponse;
 import com.marksandspencer.dataextract.domain.response.DataExtractResponse;
 import com.marksandspencer.dataextract.domain.response.ErrorResponse;
 import com.marksandspencer.dataextract.domain.response.OngoingResponse;
-import com.marksandspencer.dataextract.helper.ExtractTimeUtils;
+import com.marksandspencer.dataextract.domain.status.DataExtractStatus;
+import com.marksandspencer.dataextract.domain.status.ExtractStatus;
+import com.marksandspencer.dataextract.helper.DataExtractTimeUtils;
 import org.apache.commons.lang3.NotImplementedException;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
-import org.springframework.stereotype.Component;
 
 import java.time.Instant;
 
-@Component
 public class ResponseBuilder {
 
-    private final ExtractTimeUtils extractTimeUtils;
+    private final DataExtractTimeUtils dataExtractTimeUtils;
 
     private final BlobManager blobManager;
 
-    @Autowired
-    public ResponseBuilder(final ExtractTimeUtils extractTimeUtils, final BlobManager blobManager) {
-        this.extractTimeUtils = extractTimeUtils;
+    public ResponseBuilder(final DataExtractTimeUtils dataExtractTimeUtils, final BlobManager blobManager) {
+        this.dataExtractTimeUtils = dataExtractTimeUtils;
         this.blobManager = blobManager;
     }
 
@@ -36,7 +32,6 @@ public class ResponseBuilder {
             case STARTED: {
                 return createStartedReponse(dataExtractStatus);
             }
-
             case IN_PROGRESS: {
                 return createInProgressReponse(dataExtractStatus);
             }
@@ -64,7 +59,6 @@ public class ResponseBuilder {
             case STARTED: {
                 return HttpStatus.ACCEPTED;
             }
-
             case IN_PROGRESS: {
                 return HttpStatus.ACCEPTED;
             }
@@ -97,7 +91,7 @@ public class ResponseBuilder {
     private OngoingResponse createOngoingReponse(final DataExtractStatus dataExtractStatus, final ExtractStatus extractStatus) {
         final Instant startedAt = dataExtractStatus.getExtractTime();
 
-        final Instant expectedAt = extractTimeUtils.getExpectedTime(startedAt);
+        final Instant expectedAt = dataExtractTimeUtils.getExpectedTime(startedAt);
 
         final OngoingResponse response = new OngoingResponse(extractStatus, getSasUrl(), startedAt, expectedAt);
 
@@ -108,7 +102,7 @@ public class ResponseBuilder {
 
         final Instant createdAt = dataExtractStatus.getExtractTime();
 
-        final Instant expiresAt = extractTimeUtils.getExpiryTime(createdAt);
+        final Instant expiresAt = dataExtractTimeUtils.getExpiryTime(createdAt);
 
         final CompletedResponse response = new CompletedResponse(ExtractStatus.COMPLETED, getSasUrl(), createdAt, expiresAt);
 
@@ -116,11 +110,14 @@ public class ResponseBuilder {
     }
 
     public ErrorResponse createErrorReponse(final Throwable throwable) {
-        return new ErrorResponse(throwable.getMessage());
+        return createErrorReponse(throwable.getMessage());
+    }
+
+    public ErrorResponse createErrorReponse(String message) {
+        return new ErrorResponse(message);
     }
 
     private String getSasUrl() {
         return blobManager.getSharedAccessSignatureUriWithPolicy();
     }
-
 }

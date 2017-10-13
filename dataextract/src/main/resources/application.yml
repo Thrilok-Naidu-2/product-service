@@ -1,20 +1,11 @@
 product:
   apiKey: DummyKey
   endpoint: http://localhost
-  estimatedTimeToCreateInSec: 10
-  chunkSize: 10000
-  queryThreadNo: 2
-  maxAttempts: 3
-  waitBetweenAttemptsMs: 3000
-  deleteTempFiles: true
-  #Test mode configuration TODO make it hierarchical
-  testMode: false
-  firstChunkNo: 0
-  maxNumOfChunks: 4
 
 security:
   user.name: mfs
   azureConn: false
+  ignored: /metrics
 spring.profiles.include: 'credentials'
 spring:
   data:
@@ -37,14 +28,108 @@ mocked:
 logging:
   level: debug
 logging.level.org.springframework: INFO
-blob:
-  defaultEndPointProtocol: https
-  accountName: devdataextractblob
-  endPointSuffix: core.windows.net
-  storageAccessPolicyName: productExtractSasPolicy
-  containerName:  productextracts
-  blobName: product.json
-  extractInterval:  16
+
+processing:
+  fullExtract:
+    type: CHUNKED
+    extractInterval:  16
+    estimatedTimeToCreateInSec: 10
+    chunkSize: 10000
+    queryThreadNo: 2
+    maxAttempts: 3
+    waitBetweenAttemptsMs: 3000
+    deleteTempFiles: true
+    testMode:
+      enabled: false
+      #The following parameters take effect only if testMode is enabled
+      firstChunkNo: 0
+      maxNumOfChunks: 4
+  foodsExtract:
+    type: CHUNKED
+    extractInterval:  16
+    estimatedTimeToCreateInSec: 10
+    chunkSize: 10000
+    queryThreadNo: 2
+    maxAttempts: 3
+    waitBetweenAttemptsMs: 3000
+    deleteTempFiles: true
+    testMode:
+      enabled: false
+      #The following parameters take effect only if testMode is enabled
+      firstChunkNo: 0
+      maxNumOfChunks: 4
+  candhExtract:
+    type: CHUNKED
+    extractInterval:  16
+    estimatedTimeToCreateInSec: 10
+    chunkSize: 10000
+    queryThreadNo: 2
+    maxAttempts: 3
+    waitBetweenAttemptsMs: 3000
+    deleteTempFiles: true
+    testMode:
+      enabled: false
+      #The following parameters take effect only if testMode is enabled
+      firstChunkNo: 0
+      maxNumOfChunks: 4
+
+storage:
+  blob:
+    account:
+      defaultEndPointProtocol: https
+      accountName: devdataextractblob
+      endPointSuffix: core.windows.net
+    resourceContext:
+      fullExtract:
+        storageAccessPolicyName: productExtractSasPolicy
+        containerName:  productextracts
+        blobName: product.json
+      foodsExtract:
+        storageAccessPolicyName: foodProductExtractSasPolicy
+        containerName:  productextracts
+        blobName: foodproduct.json
+      candhExtract:
+        storageAccessPolicyName: candhProductExtractSasPolicy
+        containerName:  productextracts
+        blobName: candhproduct.json
+
+---
+spring:
+  profiles: test
+  data:
+    mongodb:
+      port: 27027
+
+mocked:
+  data: true
+
+---
+spring:
+  profiles: acceptancetest
+  data:
+    mongodb:
+      port: 27027
+
+processing:
+  fullExtract:
+    chunkSize: 4
+    estimatedTimeToCreateInSec: 5
+  foodsExtract:
+    chunkSize: 1
+    estimatedTimeToCreateInSec: 5
+  candhExtract:
+    chunkSize: 3
+    estimatedTimeToCreateInSec: 5
+
+storage:
+  blob:
+    resourceContext:
+      fullExtract:
+        containerName: acceptancetest-productextracts
+      foodsExtract:
+        containerName: acceptancetest-productextracts
+      candhExtract:
+        containerName: acceptancetest-productextracts
 
 ---
 spring:
@@ -54,32 +139,30 @@ spring:
       host: staging-account-01.documents.azure.com
       port: 10255
       username: staging-account-01
-      collectionName: Product_V1
 
-blob:
-  containerName:  stage-productextracts
+processing:
+  fullExtract:
+    estimatedTimeToCreateInSec: 3600
+  foodsExtract:
+    estimatedTimeToCreateInSec: 3600
+  candhExtract:
+    estimatedTimeToCreateInSec: 3600
 
-product:
-  estimatedTimeToCreateInSec: 3600
+storage:
+  blob:
+    resourceContext:
+      fullExtract:
+        containerName: stage-productextracts
+      foodsExtract:
+        containerName: stage-productextracts
+      candhExtract:
+        containerName: stage-productextracts
 
 security:
   azureConn: true
 
 mocked:
   data: false
-
----
-spring:
-  profiles: test
-  data:
-    mongodb:
-      port: 27027
-
-product:
-   estimatedTimeToCreateInSec: 10
-
-mocked:
-  data: true
 
 ---
 spring:
@@ -89,18 +172,32 @@ spring:
       host: registry-account-01.documents.azure.com
       port: 10250
       username: registry-account-01
+      collectionName: Product_V1
 
-blob:
-  containerName:  dev-productextracts
+processing:
+  fullExtract:
+    estimatedTimeToCreateInSec: 3600
+  foodsExtract:
+    estimatedTimeToCreateInSec: 3600
+  candhExtract:
+    estimatedTimeToCreateInSec: 3600
 
-product:
-  estimatedTimeToCreateInSec: 10
+storage:
+  blob:
+    resourceContext:
+      fullExtract:
+        containerName: dev-productextracts
+      foodsExtract:
+        containerName: dev-productextracts
+      candhExtract:
+        containerName: dev-productextracts
 
 security:
   azureConn: true
 
 mocked:
   data: false
+
 ---
 spring:
   profiles: prod
@@ -112,11 +209,23 @@ spring:
       database: prodDB
       collectionName: Product_Run4
 
-blob:
-  containerName:  prod-productextracts
+processing:
+  fullExtract:
+    estimatedTimeToCreateInSec: 21600
+  foodsExtract:
+    estimatedTimeToCreateInSec: 21600
+  candhExtract:
+    estimatedTimeToCreateInSec: 21600
 
-product:
-  estimatedTimeToCreateInSec: 21600
+storage:
+  blob:
+    resourceContext:
+      fullExtract:
+        containerName: prod-productextracts
+      foodsExtract:
+        containerName: prod-productextracts
+      candhExtract:
+        containerName: prod-productextracts
 
 security:
   user.name: prod

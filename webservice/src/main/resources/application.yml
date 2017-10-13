@@ -4,6 +4,7 @@ product:
 security:
   user.name: mfs
   azureConn: false
+  ignored: /metrics
 spring.profiles.include: 'credentials'
 spring:
   data:
