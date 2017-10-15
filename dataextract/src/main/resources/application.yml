@@ -143,11 +143,11 @@ spring:
 
 processing:
   fullExtract:
-    estimatedTimeToCreateInSec: 3600
+    estimatedTimeToCreateInSec: 7200
   foodsExtract:
-    estimatedTimeToCreateInSec: 3600
+    estimatedTimeToCreateInSec: 1200
   candhExtract:
-    estimatedTimeToCreateInSec: 3600
+    estimatedTimeToCreateInSec: 7200
 
 storage:
   blob:
@@ -177,11 +177,11 @@ spring:
 
 processing:
   fullExtract:
-    estimatedTimeToCreateInSec: 3600
+    estimatedTimeToCreateInSec: 7200
   foodsExtract:
-    estimatedTimeToCreateInSec: 3600
+    estimatedTimeToCreateInSec: 1200
   candhExtract:
-    estimatedTimeToCreateInSec: 3600
+    estimatedTimeToCreateInSec: 7200
 
 storage:
   blob:
