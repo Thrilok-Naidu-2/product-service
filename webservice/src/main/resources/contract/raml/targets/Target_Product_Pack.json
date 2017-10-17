@@ -1,0 +1,132 @@
+{
+	"$schema": "http://json-schema.org/draft-04/schema#",
+	"type": "object",
+	"properties": {
+		"productId": {
+			"description": "Unique identifier of the physical product",
+			"type": "string",
+			"maxLength": 18
+		},
+		"Packs": {
+			"description": "Definition of any packs related to a product. This could  be display or replenishment packs",
+			"type": "array",
+			"items": {
+				"type": "object",
+				"properties": {
+					"packID": {
+						"description": "Unique ID of the pack type which would be used for ordering and stock keeping. Suppliers with their own barcodes may deliver with a different STIG. Mapping I0016/ArticleHeader/Article/UoM/UoM",
+						"type": "string",
+						"maxLength": 128
+					},
+					"TradeItemFormat": {
+						"description": "Display or replenishment pack as defined in source system.  Mapping I0016/ArticleHeader/Article/UoM/UoM, DIS is DisplayPack, O0* is Outerpack, I0* is inner pack",
+						"type": "string",
+						"enum": [
+							"InnerPack",
+							"OuterPack",
+							"DisplayPack"
+						]
+					},
+					"quantityUnits": {
+						"description": "Number of consumer units in the pack. Depending on the  Pack type this could be  the consumable item or another pack. I0016/ArticleHeader/Article/UoM/UoMToBaseUoMNumerator",
+						"type": "number"
+					},
+					"packVersion": {
+						"description": "defines consumable product dimensions, packaging and version",
+						"type": "object",
+						"properties": {
+							"version": {
+								"description": "Defines version of the pack incase multiple versions are available. ",
+								"type": "number",
+								"default": 0
+							},
+							"depth": {
+								"description": "The depth of a given product. This is used to determine how products are to be displayed. Mapped from I0016/ArticleHeader/Article/UoM/Length, where UOM.UoM = PackID",
+								"type": "string",
+								"maxLength": 17
+							},
+							"height": {
+								"description": "The height of a given product. This is used to determine how products are to be displayed. Mapped from I0016/ArticleHeader/Article/UoM/Height, where UOM.UoM = PackID",
+								"type": "string",
+								"maxLength": 17
+							},
+							"width": {
+								"description": "The width of a given product. This is used to determine how products are to be displayed. Mapped from I0016/ArticleHeader/Article/UoM/Width, where UOM.UoM = PackID",
+								"type": "string",
+								"maxLength": 17
+							},
+							"unitsOfDimension": {
+								"description": "ISO 3 digit dimension code for height, width, depth. Mapped from I0016/ArticleHeader/Article/UoM/UoDISO",
+								"type": "string",
+								"maxLength": 3
+							},
+							"netWeight": {
+								"description": "The weight of a given product. This is used to determine how products are to be displayed. Mapped from I0016/ArticleHeader/Article/UoM/Article.FoodsTrayWeight/VendorNetWeight, where UOM.UoM = PackID and current date",
+								"type": "string",
+								"maxLength": 15
+							},
+							"grossWeight": {
+								"description": "The weight of a given product. This is used to determine how products are to be displayed. For foods: Mapped from I0016/ArticleHeader/Article/UoM/Article.FoodsTrayWeight/VendorGrossWeight, where UOM.UoM = PackID and current date. For CnH: Mapped from I0016/ArticleHeader/Article/UoM/GrossWeight, where UOM.UoM = PackID",
+								"type": "string",
+								"maxLength": 15
+							},
+							"unitsOfWeight": {
+								"description": "ISO 3 digit dimension code for height, width, depth. Mapped from I0016/ArticleHeader/Article/UoM/WeightUoMISO, where UOM.UoM = Article.BaseUoM",
+								"type": "string",
+								"maxLength": 3
+							},
+							"volume": {
+								"description": "The weight of a given product. This is used to determine how products are to be displayed. Mapped from I0016/ArticleHeader/Article/UoM/volume, where UOM.UoM = Article.BaseUoM",
+								"type": "string",
+								"maxLength": 15
+							},
+							"unitsOfVolume": {
+								"description": "ISO 3 digit dimension code for height, width, depth. Mapped from I0016/ArticleHeader/Article/UoM/VolumeUoMISO, where UOM.UoM = Article.BaseUoM",
+								"type": "string",
+								"maxLength": 3
+							},
+							"barcodes": {
+								"description": "Ideally STIG but any barcode on the packaging used to identify the product trade pack",
+								"type": "array",
+								"items": {
+									"type": "object",
+									"properties": {
+										"barcode": {
+											"description": "if GTIN mapped from I0016/ArticleHeader/Article/UoM/EAN/IntlArticleNo (not used), if VendorEan from I0016/ArticleHeader/Article/UoM/VendorEAN/IntlArticleNo",
+											"type": "string",
+											"maxLength": 128
+										},
+										"type": {
+											"description": "enumerated string of barcode type. defined by mapping of the barcode",
+											"type": "string",
+											"enum": [
+												"VendorBarcode",
+												"GTIN14"
+											]
+										}
+									},
+									"required": [
+										"barcode",
+										"type"
+									]
+								}
+							}
+						},
+						"required": [
+							"version"
+						]
+					}
+				},
+				"required": [
+					"packID",
+					"TradeItemFormat",
+					"quantityUnits",
+					"packVersion"
+				]
+			}
+		}
+	},
+	"required": [
+		"productId"
+	]
+}

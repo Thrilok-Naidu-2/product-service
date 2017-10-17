@@ -1,0 +1,726 @@
+{
+	"$schema": "http://json-schema.org/draft-04/schema#",
+	"type": "object",
+	"properties": {
+		"productId": {
+			"description": "Unique identifier of the physical product in the units that stock is accounted for and demand calculated. In MnS a product ID can only have have one TradeItemFormat (i.e. EA, KG) Mapping I0016/ArticleHeader/Article/ArticleNo",
+			"type": "string",
+			"maxLength": 18
+		},
+		"productCategory": {
+			"description": "This defines whether the Article is a variant, generic, single or BOM. Mapping I0016/ArticleHeader/Article/ArticleCategory and code to desc mapping",
+			"type": "string",
+			"enum": [
+				"Single article",
+				"Sales set",
+				"Variant article"
+			]
+		},
+		"parentProductId": {
+			"description": "ProductID of the generic. Expect to be the same as ProductID in the case of single and generic Articles. Mapping I0016/ArticleHeader/ParentArticle",
+			"type": "string",
+			"maxLength": 18
+		},
+		"productType": {
+			"description": "This defines whether the article is perishable etc. Mapping I0016/ArticleHeader/ArticleType and code to description mapping",
+			"type": "string",
+			"enum": [
+				"Fashion",
+				"Hard Goods",
+				"Gift Cards",
+				"Perishables",
+				"Foods (non  perishables)",
+				"Household Goods",
+				"Pick & Mix",
+				"Raw materials",
+				"Made in Store",
+				"Food Coupons.",
+				"GM Dept Bucket Codes",
+				"Food Non Stock",
+				"Launch Pack",
+				"Gift Vouchers",
+				"Topup For Mobile",
+				"iTunes",
+				"National Lottery",
+				"GM Coupons",
+				"Food Bucket Codes",
+				"GM Service Articles",
+				"Hospitality Dummy Compon.",
+				"Dummy Art. for Art.hierar",
+				"Furniture Sundry Articles",
+				"Service",
+				"Non-merchandise - Stocked",
+				"Empties",
+				"Carton IDs - Packaging",
+				"Packaging Mat for EDC/NDC",
+				"Consumables",
+				"Reference Article",
+				"Other"
+			]
+		},
+		"productDescriptions": {
+			"description": "defines the description interms of description types and language. LONG description is from segment I0016/ArticleHeader/Article/ArticleDescription; TILL is from I0016/ArticleHeader/Article/UoM/UoMArtText where UoM is the base UoM and TextT ID = 02",
+			"type": "array",
+			"items": {
+				"type": "object",
+				"properties": {
+					"type": {
+						"description": "Description of text type - i.e. package label, till receipt, ecom description. Mapping - based on segment used",
+						"type": "string",
+						"enum": [
+							"LONG",
+							"TILL"
+						]
+					},
+					"description": {
+						"description": "Mapping Desc in appropriate segment",
+						"type": "string",
+						"maxLength": 500
+					},
+					"language": {
+						"description": "Language ISO used for Communication or Description. Mapping LangKeyISO",
+						"type": "string",
+						"minLength": 2,
+						"maxLength": 2,
+						"default": "EN"
+					}
+				},
+				"required": [
+					"type",
+					"description",
+					"language"
+				],
+				"additionalProperties": false
+			}
+		},
+		"baseTradeItemFormat": {
+			"description": "Only EA or KGM allowed. Defines the base units of the product. Mapping I0016/ArticleHeader/Article/BaseUoM",
+			"type": "string",
+			"enum": [
+				"EA",
+				"KGM",
+				"UNKNOWN"
+			]
+		},
+		"AssortmentListType": {
+			"description": "Defines whether the article is foods, Clothing&Home or both. Used to filter. Mapping I0016/ArticleHeader/AssortmentListType. A = C&H, B=Food, C=Outlet",
+			"type": "string",
+			"enum": [
+				"C&H",
+				"Foods",
+				"Outlet"
+			]
+		},
+		"status": {
+			"description": "Defines the state in the lifecycle of a product. This is also used to identify if the product can be bought and can be date driven. Mapping I0016/ArticleHeader/Article/CreationStatus",
+			"type": "string",
+			"maxLength": 3,
+			"enum": [
+				"01",
+				"02",
+				"03",
+				"04",
+				"05",
+				"06",
+				"07",
+				"08"
+			]
+		},
+		"strokeNumber": {
+			"description": "A stroke number groups a set of generic products, without considering the colour of the generic product. Mapping I0016/ArticleHeader/Article/Stroke",
+			"type": "string",
+			"maxLength": 5
+		},
+		"barcodeIndicator": {
+			"description": "Indicates whether an article requires a barcode - loose oranges does not. Mapping I0016/ArticleHeader/Article/BarcodeReqInd. True is when x or X is present",
+			"type": "boolean"
+		},
+		"ecomExclusive": {
+			"description": "Ecom exclusive product flag. Mapping I0016/ArticleHeader/Article/EcomExclDesc. True is YES (in any form of small and capital letters) everything else is false",
+			"type": "boolean"
+		},
+		"suppliers": {
+			"description": "Suppliers of the Product.",
+			"type": "array",
+			"items": {
+				"type": "object",
+				"properties": {
+					"supplierID": {
+						"description": "Supplier of the Product. Mapping  I0016/ArticleHeader/Article/Vendor/VendorNo",
+						"type": "string",
+						"maxLength": 10
+					},
+					"Factories": {
+						"type": "array",
+						"items": {
+							"type": "object",
+							"properties": {
+								"factoryID": {
+									"description": "Used in the supplier has multiple factories that could deliver the product. Mapping  I0016/ArticleHeader/Article/Vendor/Factory",
+									"type": "string",
+									"maxLength": 10
+								},
+								"primaryFactory": {
+									"description": "Defines the primary supplier and factory. Mapping  I0016/ArticleHeader/Article/Vendor/RegVendorFlag. True if value is 'X' or'x' else false",
+									"type": "boolean"
+								},
+								"startdate": {
+									"type": "string",
+									"pattern": "^[0-9]{4}-[0-1][0-9]-[0-3][0-9]"
+								},
+								"endDate": {
+									"type": "string",
+									"pattern": "^[0-9]{4}-[0-1][0-9]-[0-3][0-9]"
+								}
+							},
+							"required": [
+								"factoryID",
+								"primaryFactory"
+							]
+						}
+					}
+				},
+				"required": [
+					"supplierID",
+					"Factories"
+				]
+			}
+		},
+		"season": {
+			"description": "Indication of the season, in which the trade item is availabler. This takes the latest effective date set which is in SAP, as this is an operational view. Historic data should come from reporting, and is not a repeating element. ",
+			"type": "object",
+			"properties": {
+				"season": {
+					"description": "identifies the season in the GM Merchandising Planning calendar. Mapping  I0016/ArticleHeader/Article/Season - first to chars and mapping to enum values i.e. SP = Spring",
+					"type": "string",
+					"enum": [
+						"Spring",
+						"Summer",
+						"Autumn",
+						"Winter"
+					]
+				},
+				"year": {
+					"description": "The planning year (or contract year). Also used for vintage year of product. Mapping  I0016/ArticleHeader/Article/SeasonYear",
+					"type": "integer",
+					"maxLength": 4
+				}
+			},
+			"required": [
+				"year"
+			],
+			"additionalProperties": false
+		},
+		"size": {
+			"description": "Size - used to define clothes product structure: Stroke, colour, size. ",
+			"type": "object",
+			"properties": {
+				"primarySizeDesc": {
+					"description": "This is the primary size description of the article. Tactical Mapping I0016/ArticleHeader/Article/PrimSizeDesc",
+					"type": "string"
+				},
+				"primarySizePosition": {
+					"description": "This defines the sequence in which the variant primary sizes should be displayed (i0022 - SizePosition). Tactical Mapping I0016/ArticleHeader/Article/PrimSizeIndex",
+					"type": "integer"
+				},
+				"secondarySizePosition": {
+					"description": "This defines the sequence in which the variant secondary sizes should be should be displayed (i0022 - size position). Tactical Mapping I0016/ArticleHeader/Article/SecSizeIndex",
+					"type": "integer"
+				},
+				"secondarySizeDesc": {
+					"description": "This is the secondary size description of the article. Tactical Mapping I0016/ArticleHeader/Article/SecSizeDesc",
+					"type": "string"
+				}
+			}
+		},
+		"strokeDesc": {
+			"description": "Tactical - as we should have a style & colour grouping. This is  the description of the parent storke ",
+			"type": "array",
+			"items": {
+				"type": "object",
+				"properties": {
+					"language": {
+						"description": "Language ISO used for Communication or Description. Mapping LangKeyISO",
+						"type": "string",
+						"minLength": 2,
+						"maxLength": 2,
+						"default": "EN"
+					},
+					"description": {
+						"description": "Mapping I0016/ArticleHeader/Article/UoM/UoMArtText/UoMArticleDesc, where Article/UoM/UoM = Article/BaseUoM",
+						"type": "string"
+					}
+				},
+				"required": [
+					"language",
+					"description"
+				]
+			}
+		},
+		"Colour": {
+			"type": "array",
+			"items": {
+				"type": "object",
+				"properties": {
+					"chart": {
+						"description": "Defines which colour chart is used MandS, Pantone",
+						"type": "string",
+						"enum": [
+							"MandS"
+						]
+					},
+					"code": {
+						"description": "Colour code ID. For MandS mapping I0016/ArticleHeader/Article/ColourCode",
+						"type": "string",
+						"maxLength": 18
+					},
+					"desc": {
+						"description": "Colour Definition. For MandS mapping I0016/ArticleHeader/Article/ColourDesc",
+						"type": "string",
+						"maxLength": 40
+					}
+				},
+				"required": [
+					"chart"
+				]
+			}
+		},
+		"productLife": {
+			"description": "Paramters used to define the shelf life. Used in Food and Beauty",
+			"type": "object",
+			"properties": {
+				"totalShelfLife": {
+					"description": "Period for which the material will keep in total, that is, from the date of production to the shelf life expiration date. Mapping  I0016/ArticleHeader/Article/TotalShelfLife",
+					"type": "string"
+				},
+				"periodIndicator": {
+					"description": "The period indicator specifies the unit of measurement for a period. Mapping  I0016/ArticleHeader/Article/SLEDPeriodInd, where D=Day, W=Week, M=Month, Y=Year",
+					"type": "string",
+					"enum": [
+						"Hour",
+						"Day",
+						"Week",
+						"Month",
+						"Year"
+					],
+					"default": "Day"
+				}
+			},
+			"required": [
+				"totalShelfLife",
+				"periodIndicator"
+			]
+		},
+		"consumerInformation": {
+			"description": "consumer information that would usually go on labels or on the website",
+			"type": "object",
+			"properties": {
+				"alcoholPercentage": {
+					"description": "Percentage of alcohol contained in the base unit trade item. Includes decimal point e.g. 12.5. Mapping I0016/ArticleHeader/Article/AlcoholPercentage",
+					"type": "number",
+					"minimum": 0,
+					"maximum": 100,
+					"multipleOf": 0.1
+				}
+			}
+		},
+		"restrictions": {
+			"description": "Defines any restrictions of the product",
+			"type": "object",
+			"properties": {
+				"ageRestriction": {
+					"description": "Age from which the product may be sold. If no entry then the product can be sold to all ages",
+					"type": "array",
+					"items": {
+						"type": "object",
+						"properties": {
+							"Country": {
+								"description": "ISO 2 digit country code. Mapped from I0016/ArticleHeader/Article/Site/Site and M035",
+								"type": "string",
+								"minLength": 2,
+								"maxLength": 2
+							},
+							"value": {
+								"description": "Mapped from I0016/ArticleHeader/Article/Site/AgeRestrictionCode",
+								"type": "number",
+								"minimum": 0
+							}
+						},
+						"required": [
+							"Country",
+							"value"
+						]
+					}
+				}
+			}
+		},
+		"demandPlanning": {
+			"description": "Used currently by foods to determine which countries the product can be sold to and the date to start the demand planning.",
+			"type": "array",
+			"items": {
+				"type": "object",
+				"properties": {
+					"country": {
+						"description": "Planned country for product - ISO 2 character standard. Mapped from I0016/ArticleHeader/Article/Site/Site and looked up against mapping table M035",
+						"type": "string",
+						"minLength": 2,
+						"maxLength": 2
+					},
+					"status": {
+						"description": "Defines the planned status in the country.  Mapped from I0016/ArticleHeader/Article/Site/RPType. ND is Not Planned, Z1 is active, Z2 is inactive",
+						"type": "string",
+						"enum": [
+							"Active",
+							"Inactive",
+							"Not Planned"
+						]
+					},
+					"activationDate": {
+						"description": "Date at which the planned status is expected to take effect. Mapped from I0016/ArticleHeader/Article/Site/EstimationDate",
+						"type": "string",
+						"pattern": "^[0-9]{4}-[0-1][0-9]-[0-3][0-9]"
+					}
+				},
+				"required": [
+					"country"
+				]
+			}
+		},
+		"version": {
+			"description": "defines consumable product dimensions, barcode and packaging",
+			"type": "array",
+			"items": {
+				"type": "object",
+				"properties": {
+					"version": {
+						"description": "Defines version of the consumable product incase multiple versions are available. ",
+						"type": "number",
+						"default": 0
+					},
+					"depth": {
+						"description": "The depth of a given product. This is used to determine how products are to be displayed. Mapped from I0016/ArticleHeader/Article/UoM/Length, where UOM.UoM = Article.BaseUoM",
+						"type": "string",
+						"maxLength": 17
+					},
+					"height": {
+						"description": "The height of a given product. This is used to determine how products are to be displayed. Mapped from I0016/ArticleHeader/Article/UoM/Height, where UOM.UoM = Article.BaseUoM",
+						"type": "string",
+						"maxLength": 17
+					},
+					"width": {
+						"description": "The width of a given product. This is used to determine how products are to be displayed. Mapped from I0016/ArticleHeader/Article/UoM/Width, where UOM.UoM = Article.BaseUoM",
+						"type": "string",
+						"maxLength": 17
+					},
+					"unitsOfDimension": {
+						"description": "ISO 3 digit dimension code for height, width, depth (ISO 20022 Unit Of Measure 2 Code ). Mapped from I0016/ArticleHeader/Article/UoM/UoDISO, where UOM.UoM = Article.BaseUoM",
+						"type": "string",
+						"maxLength": 3
+					},
+					"volume": {
+						"description": "The weight of a given product. This is used to determine how products are to be displayed. Mapped from I0016/ArticleHeader/Article/UoM/volume, where UOM.UoM = Article.BaseUoM",
+						"type": "string",
+						"maxLength": 15
+					},
+					"unitsOfVolume": {
+						"description": "ISO 3 digit dimension code for volume (ISO 20022 Unit Of Measure 2 Code ). Mapped from I0016/ArticleHeader/Article/UoM/VolumeUoMISO, where UOM.UoM = Article.BaseUoM",
+						"type": "string",
+						"maxLength": 3
+					},
+					"grossWeight": {
+						"description": "Used to identify the gross weight of the trade item. The gross weight includes all packaging materials of the trade item. Mapped from I0016/ArticleHeader/Article/UoM/GrossWeight, where UOM.UoM = Article.BaseUoM",
+						"type": "string",
+						"maxLength": 15
+					},
+					"unitNetWeight": {
+						"description": "Used to identify the net weight of the trade item. Net weight excludes any packaging materials - This can be the weight of a product including the fluid use to preserve it - e.g. the vinegar and onions in pickled onions. 0016/Article/UoM/FoodsUnitWeight/UnitNetWeight with the date range covering the current date",
+						"type": "number",
+						"minimum": 0,
+						"maximum": 99999
+					},
+					"drainedWeight": {
+						"description": "The weight of the trade item when drained of its liquid. For example 225 grm, Jar of pickles in vinegar. Applies to defined bricks of GCI Global trade item Classification - Mainly food trade item. Has to be associated with a valid UoM. Mapped from I0016/Article/UoM/FoodsUnitWeight/PackNetContent with the date range covering the current date",
+						"type": "number",
+						"minimum": 0,
+						"maximum": 99999
+					},
+					"unitsOfWeight": {
+						"description": "ISO 3 digit dimension code for weight (ISO 20022 Unit Of Measure 2 Code ). Mapped from I0016/ArticleHeader/Article/UoM/WeightUoMISO, where UOM.UoM = Article.BaseUoM",
+						"type": "string",
+						"maxLength": 3
+					},
+					"barcodes": {
+						"description": "A product may have multiple barcodes. The length of the barcode is determined by the barcode category. Mapping  is from I0016/ArticleHeader/Article/UoM/EAN where UoM is the baseUoM.",
+						"type": "array",
+						"items": {
+							"type": "object",
+							"properties": {
+								"type": {
+									"description": "Defines the type of barcode - EAn8, EAN13, UPC. Mapping  is from I0016/ArticleHeader/Article/UoM/EAN/IntlArticleNoCat where UoM is the baseUoM.",
+									"type": "string",
+									"enum": [
+										"Shortcode",
+										"EAN13",
+										"EAN8",
+										"UPC"
+									]
+								},
+								"value": {
+									"description": "The actual barcode. Mapping  is from I0016/ArticleHeader/Article/UoM/EAN/IntlArticleNo where UoM is the baseUoM IntlArticleNo the barcode value",
+									"type": "string"
+								}
+							},
+							"required": [
+								"type",
+								"value"
+							]
+						}
+					},
+					"comparativePricing": {
+						"type": "object",
+						"properties": {
+							"Value": {
+								"description": "The amount of units used in comparative pricing of the comparative pricing of the product (e.g. 100ml). Mapped from I0016/ArticleHeader/Article/NetContents",
+								"type": "number"
+							},
+							"UnitsOfComparison": {
+								"description": "3 digit ISO value to define the units of dimension for the comaparative pricing (e.g. millilitres) (IO 20022 Unit Of Measure 2 Code ). Mapped from I0016/ArticleHeader/Article/ContentUnitISO",
+								"type": "string"
+							}
+						},
+						"required": [
+							"Value",
+							"UnitsOfComparison"
+						]
+					}
+				},
+				"required": [
+					"version",
+					"unitNetWeight",
+					"drainedWeight"
+				]
+			}
+		},
+		"storeDisplaySales": {
+			"description": "defines attributes for the store display or means of sale",
+			"type": "object",
+			"properties": {
+				"displayMethod": {
+					"description": "how a given product is displayed (i.e. in single units or as straight on tray). I0016/ArticleHeader/Article/DisplayMethod 1-Unit, 2-DisplayPack (tray)",
+					"type": "string",
+					"enum": [
+						"Unit",
+						"DisplayPack"
+					]
+				}
+			}
+		},
+		"createdTimestamp": {
+			"description": "Mapping I0016/Header/CreatedTimestamp",
+			"type": "string"
+		},
+		"tax": {
+			"description": "tax classification and category of the product",
+			"type": "array",
+			"items": {
+				"type": "object",
+				"properties": {
+					"country": {
+						"description": "Country where tax rates apply ISO2. Tax rates apply per country",
+						"type": "string",
+						"minLength": 2,
+						"maxLength": 2
+					},
+					"outputTaxCategory": {
+						"description": "Identification of the type of duty or tax or fee applicable to the trade item. This will vary by target market. http://www.gs1.org/gdsn/local-code-lists",
+						"type": "array",
+						"items": {
+							"type": "object",
+							"properties": {
+								"number": {
+									"description": "sequence number as defined in I0016/Header/Article/Tax/OutputTaxCategory*",
+									"type": "number"
+								},
+								"value": {
+									"description": "Mapped from I0016/Header/Article/Tax/OutputTaxCategory*, where * matches the number in the array",
+									"type": "string",
+									"maxLength": 4
+								}
+							},
+							"required": [
+								"number",
+								"value"
+							]
+						}
+					},
+					"outputTaxClassification": {
+						"description": "Depicts the applicability of the tax rate or amount for a trade item for example zero, low or exempt. Multiple are used when setting up split tax rates",
+						"type": "array",
+						"items": {
+							"type": "object",
+							"properties": {
+								"number": {
+									"description": "sequence number as defined in I0016/Header/Article/Tax/OutputTaxClassification*",
+									"type": "number"
+								},
+								"value": {
+									"description": "Mapped from I0016/Header/Article/Tax/OutputTaxClassification*, where * matches the number in the array",
+									"type": "string",
+									"maxLength": 1
+								}
+							},
+							"required": [
+								"number",
+								"value"
+							]
+						}
+					},
+					"splitTaxRate": {
+						"description": "Used to define split tax rates",
+						"type": "array",
+						"items": {
+							"type": "object",
+							"properties": {
+								"categoryValue": {
+									"description": "Mapped from I0016/Header/Article/Tax/SplitRateTax/TaxCategory for each instance",
+									"type": "string",
+									"maxLength": 4
+								},
+								"classificationValue": {
+									"description": "Mapped from I0016/Header/Article/Tax/SplitRateTax/TaxClassification for each instance",
+									"type": "string",
+									"maxLength": 1
+								},
+								"percentage": {
+									"description": "percentage of classification value that is used to calculate the splitrate tax",
+									"type": "number"
+								}
+							},
+							"required": [
+								"categoryValue",
+								"classificationValue",
+								"percentage"
+							]
+						}
+					},
+					"inputTaxIndicator": {
+						"description": "Mapped from I0016/Header/Article/Tax/InputTaxInd for correct country",
+						"type": "string",
+						"maxLength": 1
+					},
+					"agencyCode": {
+						"description": "Identifies the agency responsible for the tax code list, for example 96 (CA, Revenue Canada, Customs and Excise). ",
+						"type": "string"
+					}
+				},
+				"required": [
+					"country"
+				]
+			}
+		},
+		"hierarchies": {
+			"type": "array",
+			"items": {
+				"type": "object",
+				"properties": {
+					"hierarchy": {
+						"description": "Defines the hierarchy that the product is mapped to",
+						"type": "string",
+						"enum": [
+							"Product",
+							"Merchandise"
+						]
+					},
+					"nodeID": {
+						"description": "For organisation mapping I0016/ArticleHeader/Article/HierarchyLevel/HierarchyNode where HierarchyID = MS and HierarchyLevel = 8 For merchandising  Mapping I0016/ArticleHeader/MerchandiseCat",
+						"type": "string"
+					}
+				},
+				"required": [
+					"hierarchy",
+					"nodeID"
+				]
+			}
+		},
+		"freshChilled": {
+			"type": "object",
+			"properties": {
+				"tillcard": {
+					"description": "True- identifies the product should appear on the till card sited at each till in stores. A product should appear on the tillcard if it is not barcoded (it should have a short code instead).I0016/ArticleHeader/Article/TillCardInd",
+					"type": "boolean"
+				},
+				"typeCode": {
+					"description": "Indicator to show whether product is loose or pre-packed. True imples loose.Mapped from I0016/ArticleHeader/Article/POS/ScalesGroup",
+					"type": "boolean"
+				},
+				"catchweightType": {
+					"description": "Defines the type of catchweight. Mapped from I0016/ArticleHeader/Article/POS/UnitType. CW = Catchweight, LI = Loose Item, LW = Loose Weighed, SL = Sliced",
+					"type": "string",
+					"enum": [
+						"Catchweight",
+						"Loose Item",
+						"Loose Weighed",
+						"Sliced"
+					]
+				}
+			}
+		},
+		"groups": {
+			"type": "array",
+			"items": {
+				"type": "object",
+				"properties": {
+					"type": {
+						"description": "type of group",
+						"type": "string",
+						"enum": [
+							"Order"
+						]
+					},
+					"group": {
+						"description": "For type = order map from I0016/Article/ordertype\r\n",
+						"type": "string"
+					}
+				},
+				"required": [
+					"type",
+					"group"
+				]
+			}
+		},
+		"customs": {
+			"type": "array",
+			"items": {
+				"type": "object",
+				"properties": {
+					"classificationType": {
+						"description": "mports and exports of trade items typically require classification codes to determine appropriate duties and tariffs e.g. CommodityCode (CCN)",
+						"type": "string",
+						"enum": [
+							"CCN"
+						]
+					},
+					"classificationValue": {
+						"description": "The value for an associated import classification type.. CCN. Mapping I0016/Header/Article/CommodityCode\r\n",
+						"type": "string"
+					}
+				},
+				"required": [
+					"classificationType",
+					"classificationValue"
+				]
+			}
+		}
+	},
+	"required": [
+		"productId",
+		"productCategory",
+		"productType",
+		"productDescriptions",
+		"AssortmentListType",
+		"status",
+		"createdTimestamp",
+		"tax",
+		"hierarchies"
+	]
+}
