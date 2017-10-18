@@ -87,28 +87,18 @@
 							},
 							"barcodes": {
 								"description": "Ideally STIG but any barcode on the packaging used to identify the product trade pack",
-								"type": "array",
-								"items": {
-									"type": "object",
-									"properties": {
-										"barcode": {
-											"description": "if GTIN mapped from I0016/ArticleHeader/Article/UoM/EAN/IntlArticleNo (not used), if VendorEan from I0016/ArticleHeader/Article/UoM/VendorEAN/IntlArticleNo",
-											"type": "string",
-											"maxLength": 128
-										},
-										"type": {
-											"description": "enumerated string of barcode type. defined by mapping of the barcode",
-											"type": "string",
-											"enum": [
-												"VendorBarcode",
-												"GTIN14"
-											]
-										}
+								"type": "object",
+								"properties": {
+									"GTIN": {
+										"description": "GTIN mapped from I0016/ArticleHeader/Article/UoM/EAN/IntlArticleNo (not used),",
+										"type": "string",
+										"maxLength": 128
 									},
-									"required": [
-										"barcode",
-										"type"
-									]
+									"vendor": {
+										"description": " VendorEan from I0016/ArticleHeader/Article/UoM/VendorEAN/IntlArticleNo",
+										"type": "string",
+										"maxLength": 128
+									}
 								}
 							}
 						},
