@@ -1,2 +1,0 @@
-def qcf(AZMQGW01QCF) qmgr(AZMQGW01) transport(CLIENT) host(ext.dev.mq.core.apps.mnscorp.net) channel(CONNECT.SVRCONN) port(9414)
-end

@@ -20,13 +20,13 @@ import static org.mockito.Mockito.verify;
 public class FailSafeChunkExtractorTest {
 
 	@Mock
-	private ChunkExtractor chunkExtractor;
+	private ChunkExtractor<?> chunkExtractor;
 
 	@Mock
 	private FailSafeProcessor failSafeProcessor;
 
 	@InjectMocks
-	private FailSafeChunkExtractor failSafeChunkExtractor;
+	private FailSafeChunkExtractor<?> failSafeChunkExtractor;
 
 	@Mock
 	private Pageable chunkRequest;

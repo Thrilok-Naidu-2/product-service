@@ -25,6 +25,7 @@ spec:
         image: {{ template "docker-image" . }}
         imagePullPolicy: IfNotPresent
         ports:
+#        - containerPort: 8080
         - containerPort: 9000
         resources:
 {{ toYaml .Values.resources | indent 10 }}

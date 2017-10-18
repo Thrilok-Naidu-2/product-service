@@ -1,85 +1,133 @@
 {
-  "$schema": "http://json-schema.org/draft-04/schema#",
-  "type": "object",
-  "properties": {
-    "productId": {
-      "type": "string",
-      "description": "Unique identifier of the physical product in the units that stock is accounted for and demand calculated. In MnS a product ID can only have have one TradeItemFormat (i.e. EA, KG) Mapping I0016/ArticleHeader/Article/ArticleNo",
-      "maxLength": 18
-    },
-    "productDescriptions": {
-      "description": "defines the description interms of description types and language. LONG description is from segment I0016/ArticleHeader/Article/ArticleDescription; TILL is from I0016/ArticleHeader/Article/UoM/UoMArtText where UoM is the base UoM and TextT ID = 02",
-      "type": "array",
-      "items": {
-        "type": "object",
-        "properties": {
-          "textDescType": {
-            "type": "string",
-            "enum": [
-              "LONG",
-              "TILL"
-            ],
-            "description": "Description of text type - i.e. package label, till receipt, ecom description. Mapping - based on segment used"
-          },
-          "textDesc": {
-            "type": "string",
-            "description": "Mapping Desc in appropriate segment",
-            "maxLength": 500
-          },
-          "textLanguage":{
-            "description":"Language ISO used for Communication or Description. Mapping LangKeyISO",
-            "type":"string",
-            "minLength":2,
-            "maxLength":2,
-            "default":"EN"
-          }
-        },
-        "required": [
-          "textDescType",
-          "textDesc",
-          "textLanguage"
-        ]
-      }
-    },
-    "productType": {
-      "type": "string",
-      "description": "This defines whether the article is perishable etc. Mapping I0016/ArticleHeader/ArticleType and code to description mapping",
-      "enum": [ "Fashion", "Hard Goods", "Gift Cards", "Perishables", "Foods (non perishables)", "Household Goods", "Pick & Mix", "Raw materials", "Made in Store", "Food Coupons.", "GM Dept Bucket Codes", "Food Non Stock", "Launch Pack", "Gift Vouchers", "Topup For Mobile", "iTunes", "National Lottery", "GM Coupons", "Food Bucket Codes", "GM Service Articles", "Hospitality Dummy Compon.", "Dummy Art. for Art.hierar", "Furniture Sundry Articles", "Service", "Non-merchandise - Stocked", "Empties", "Carton IDs - Packaging", "Packaging Mat for EDC/NDC", "Consumables", "Reference Article", "Other" ]
-    },
-    "barcodes": {
-      "description": "A product may have multiple barcodes. The length of the barcode is determined by the barcode category. Mapping is from I0016/ArticleHeader/Article/UoM/EAN where UoM is the baseUoM. The barcode type (IntlArticleNoCat) defines the property, IntlArticleNo the barcode value",
+  "$schema": "http://json-schema.org/draft-06/schema#",
+  "definitions": {
+    "product": {
       "type": "object",
       "properties": {
-        "UPC": {
-          "type": ["string", "null"],
-          "pattern": "^([0-9]{8}|null)$"
+        "productId": {
+          "type": "string",
+          "description": "Unique identifier of the physical product in the units that stock is accounted for and demand calculated. In MnS a product ID can only have have one TradeItemFormat (i.e. EA, KG) Mapping I0016/ArticleHeader/Article/ArticleNo",
+          "maxLength": 18
         },
-        "EAN8": {
-          "type": ["string", "null"],
-          "pattern": "^([0-9]{8}|null)$"
+        "productDescriptions": {
+          "description": "defines the description interms of description types and language. LONG description is from segment I0016/ArticleHeader/Article/ArticleDescription; TILL is from I0016/ArticleHeader/Article/UoM/UoMArtText where UoM is the base UoM and TextT ID = 02",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "textDescType": {
+                "type": "string",
+                "enum": [
+                  "LONG",
+                  "TILL"
+                ],
+                "description": "Description of text type - i.e. package label, till receipt, ecom description. Mapping - based on segment used"
+              },
+              "textDesc": {
+                "type": "string",
+                "description": "Mapping Desc in appropriate segment",
+                "maxLength": 500
+              },
+              "textLanguage": {
+                "description": "Language ISO used for Communication or Description. Mapping LangKeyISO",
+                "type": "string",
+                "minLength": 2,
+                "maxLength": 2,
+                "default": "EN"
+              }
+            },
+            "required": [
+              "textDescType",
+              "textDesc",
+              "textLanguage"
+            ]
+          }
         },
-        "EAN13": {
-          "type": ["string", "null"],
-          "pattern": "^([0-9]{13}|null)$"
+        "productType": {
+          "type": "string",
+          "description": "This defines whether the article is perishable etc. Mapping I0016/ArticleHeader/ArticleType and code to description mapping",
+          "enum": [
+            "Fashion",
+            "Hard Goods",
+            "Gift Cards",
+            "Perishables",
+            "Foods (non perishables)",
+            "Household Goods",
+            "Pick & Mix",
+            "Raw materials",
+            "Made in Store",
+            "Food Coupons.",
+            "GM Dept Bucket Codes",
+            "Food Non Stock",
+            "Launch Pack",
+            "Gift Vouchers",
+            "Topup For Mobile",
+            "iTunes",
+            "National Lottery",
+            "GM Coupons",
+            "Food Bucket Codes",
+            "GM Service Articles",
+            "Hospitality Dummy Compon.",
+            "Dummy Art. for Art.hierar",
+            "Furniture Sundry Articles",
+            "Service",
+            "Non-merchandise - Stocked",
+            "Empties",
+            "Carton IDs - Packaging",
+            "Packaging Mat for EDC/NDC",
+            "Consumables",
+            "Reference Article",
+            "Other"
+          ]
         },
-        "SHORTCODE": {
-          "type": ["string", "null"]
+        "barcodes": {
+          "description": "A product may have multiple barcodes. The length of the barcode is determined by the barcode category. Mapping is from I0016/ArticleHeader/Article/UoM/EAN where UoM is the baseUoM. The barcode type (IntlArticleNoCat) defines the property, IntlArticleNo the barcode value",
+          "type": "object",
+          "properties": {
+            "UPC": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "pattern": "^([0-9]{8}|null)$"
+            },
+            "EAN8": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "pattern": "^([0-9]{8}|null)$"
+            },
+            "EAN13": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "pattern": "^([0-9]{13}|null)$"
+            },
+            "SHORTCODE": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        },
+        "strokeNumber": {
+          "type": "string",
+          "description": "A stroke number groups a set of generic products, without considering the colour of the generic product. Mapping I0016/ArticleHeader/Article/Stroke",
+          "maxLength": 5
+        },
+        "colourCode": {
+          "type": "string",
+          "description": "Colour code ID. Mapping I0016/ArticleHeader/Article/ColourCode",
+          "maxLength": 18
         }
-      }
-    },
-    "strokeNumber": {
-      "type": "string",
-      "description": "A stroke number groups a set of generic products, without considering the colour of the generic product. Mapping I0016/ArticleHeader/Article/Stroke",
-      "maxLength": 5
-    },
-    "colourCode": {
-      "type": "string",
-      "description": "Colour code ID. Mapping I0016/ArticleHeader/Article/ColourCode",
-      "maxLength": 18
+      },
+      "required": [
+        "productId",
+        "barcodes"
+      ]
     }
-  },
-  "required": [
-    "productId",
-    "barcodes"
-  ]
+  }
 }

@@ -11,3 +11,4 @@
 * dev cluster 
 * changed memory units
 * trigger ingress change
+* stack test fix 

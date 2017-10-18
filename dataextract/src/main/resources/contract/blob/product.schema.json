@@ -196,13 +196,22 @@
           ]
         }
       },
+
       "required":[
         "totalShelfLife",
         "periodIndicator"
       ],
       "additionalProperties":false
+    },
+    "baseTradeItemFormat":{
+      "description":"Only EA or KGM allowed. Defines the base units of the product. Mapping I0016/ArticleHeader/Article/BaseUoM",
+      "type":"string",
+      "enum":[
+        "EA",
+        "KGM",
+        "UNKNOWN"
+      ]
     }
-
   },
   "required": [
     "productId",

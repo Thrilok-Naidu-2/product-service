@@ -44,3 +44,45 @@ traits: !include common/common-traits.yaml
           application/json:
             schema: !include responses/get-dataextract-inprogress-response.schema.json
             example: !include responses/get-dataextract-inprogress-response.example.json
+
+/dataextract/foods:
+  displayName: Extract_all_food_products
+  description: Extracting all food products
+  type: general-types
+  get:
+    displayName: GET_all_food_products_extract
+    description: Getting all food products extract
+    securedBy: basic
+    is: [with-common-error-responses-json]
+    responses:
+      201:
+        body:
+          application/json:
+            schema: !include responses/get-dataextract-completed-response.schema.json
+            example: !include responses/get-dataextract-completed-response.example.json
+      202:
+        body:
+          application/json:
+            schema: !include responses/get-dataextract-inprogress-response.schema.json
+            example: !include responses/get-dataextract-inprogress-response.example.json
+
+/dataextract/candh:
+  displayName: Extract_all_clothing_and_home_products
+  description: Extracting all C&H products
+  type: general-types
+  get:
+    displayName: GET_all_clothing_and_home_products_extract
+    description: Getting all C&H products extract
+    securedBy: basic
+    is: [with-common-error-responses-json]
+    responses:
+      201:
+        body:
+          application/json:
+            schema: !include responses/get-dataextract-completed-response.schema.json
+            example: !include responses/get-dataextract-completed-response.example.json
+      202:
+        body:
+          application/json:
+            schema: !include responses/get-dataextract-inprogress-response.schema.json
+            example: !include responses/get-dataextract-inprogress-response.example.json

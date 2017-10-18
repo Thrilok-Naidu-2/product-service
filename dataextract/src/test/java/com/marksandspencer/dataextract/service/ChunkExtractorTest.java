@@ -1,9 +1,8 @@
 package com.marksandspencer.dataextract.service;
 
-import com.marksandspencer.dataextract.domain.Product;
 import com.marksandspencer.dataextract.exception.RuntimeExceptionWrapper;
-import com.marksandspencer.dataextract.helper.ExtractUtility;
-import com.marksandspencer.dataextract.repository.ProductRepository;
+import com.marksandspencer.dataextract.helper.DataExtractUtils;
+import com.marksandspencer.dataextract.repository.DataExtractQueries;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.mockito.InjectMocks;
@@ -25,30 +24,30 @@ public class ChunkExtractorTest {
 	private static final String JSON_EXTRACT_FILE_PATH = "JSON_EXTRACT_FILE_PATH";
 
 	@Mock
-	private ProductRepository productRepository;
+	private DataExtractQueries<String> dataExtractQueries;
 
 	@Mock
-	private ExtractUtility extractUtility;
+	private DataExtractUtils dataExtractUtils;
 
 	@InjectMocks
-	private ChunkExtractor chunkExtractor;
+	private ChunkExtractor<String> chunkExtractor;
 
 	@Mock
 	private	Pageable chunkRequest;
 
 	@Mock
-	private Page<Product> productsChunk;
+	private Page<String> dataChunk;
 
 	@Mock
-	private List<Product> products;
+	private List<String> dataList;
 
 	private ConcurrentHashMap<Pageable, String> chunksWithExtractFiles = new ConcurrentHashMap<>();
 
 	@Test
 	public void extractChunk_success() throws IOException {
-		when(productRepository.findAll(chunkRequest)).thenReturn(productsChunk);
-		when(productsChunk.getContent()).thenReturn(products);
-		when(extractUtility.createJsonFile(products)).thenReturn(JSON_EXTRACT_FILE_PATH);
+		when(dataExtractQueries.findAll(chunkRequest)).thenReturn(dataChunk);
+		when(dataChunk.getContent()).thenReturn(dataList);
+		when(dataExtractUtils.createJsonFile(dataList)).thenReturn(JSON_EXTRACT_FILE_PATH);
 
 		chunkExtractor.extractChunk(chunkRequest, chunksWithExtractFiles);
 
@@ -58,9 +57,9 @@ public class ChunkExtractorTest {
 
 	@Test(expected = RuntimeExceptionWrapper.class)
 	public void extractChunk_throwsRuntimeExceptionForCheckedExceptions() throws IOException {
-		when(productRepository.findAll(chunkRequest)).thenReturn(productsChunk);
-		when(productsChunk.getContent()).thenReturn(products);
-		when(extractUtility.createJsonFile(products)).thenThrow(new IOException("Test"));
+		when(dataExtractQueries.findAll(chunkRequest)).thenReturn(dataChunk);
+		when(dataChunk.getContent()).thenReturn(dataList);
+		when(dataExtractUtils.createJsonFile(dataList)).thenThrow(new IOException("Test"));
 
 		chunkExtractor.extractChunk(chunkRequest, chunksWithExtractFiles);
 	}
