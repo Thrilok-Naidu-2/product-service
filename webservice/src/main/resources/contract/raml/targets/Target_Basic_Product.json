@@ -549,85 +549,113 @@
 						"minLength": 2,
 						"maxLength": 2
 					},
-					"outputTaxCategory": {
-						"description": "Identification of the type of duty or tax or fee applicable to the trade item. This will vary by target market. http://www.gs1.org/gdsn/local-code-lists",
+					"outputTax": {
 						"type": "object",
 						"properties": {
 							"1": {
-								"description": "Mapped from I0016/Header/Article/Tax/OutputTaxCategory*, where * matches the number in the array",
-								"type": "string",
-								"maxLength": 4
+								"type": "object",
+								"properties": {
+									"category": {
+										"description": "Identification of the type of duty or tax or fee applicable to the trade item. This will vary by target market. http://www.gs1.org/gdsn/local-code-lists. Mapped from I0016/Header/Article/Tax/OutputTaxCategory*, where * matches the number in the array",
+										"type": "string",
+										"maxLength": 4
+									},
+									"classification": {
+										"description": "Depicts the applicability of the tax rate or amount for a trade item for example zero, low or exempt. Multiple are used when setting up split tax rates. Mapped from I0016/Header/Article/Tax/OutputTaxClassification*, where * matches the number in the array",
+										"type": "string",
+										"maxLength": 1
+									}
+								}
 							},
 							"2": {
-								"description": "Mapped from I0016/Header/Article/Tax/OutputTaxCategory*, where * matches the number in the array",
-								"type": "string",
-								"maxLength": 4
+								"type": "object",
+								"properties": {
+									"category": {
+										"description": "Identification of the type of duty or tax or fee applicable to the trade item. This will vary by target market. http://www.gs1.org/gdsn/local-code-lists. Mapped from I0016/Header/Article/Tax/OutputTaxCategory*, where * matches the number in the array",
+										"type": "string",
+										"maxLength": 4
+									},
+									"classification": {
+										"description": "Depicts the applicability of the tax rate or amount for a trade item for example zero, low or exempt. Multiple are used when setting up split tax rates. Mapped from I0016/Header/Article/Tax/OutputTaxClassification*, where * matches the number in the array",
+										"type": "string",
+										"maxLength": 1
+									}
+								}
 							},
 							"3": {
-								"description": "Mapped from I0016/Header/Article/Tax/OutputTaxCategory*, where * matches the number in the array",
-								"type": "string",
-								"maxLength": 4
+								"type": "object",
+								"properties": {
+									"category": {
+										"description": "Identification of the type of duty or tax or fee applicable to the trade item. This will vary by target market. http://www.gs1.org/gdsn/local-code-lists. Mapped from I0016/Header/Article/Tax/OutputTaxCategory*, where * matches the number in the array",
+										"type": "string",
+										"maxLength": 4
+									},
+									"classification": {
+										"description": "Depicts the applicability of the tax rate or amount for a trade item for example zero, low or exempt. Multiple are used when setting up split tax rates. Mapped from I0016/Header/Article/Tax/OutputTaxClassification*, where * matches the number in the array",
+										"type": "string",
+										"maxLength": 1
+									}
+								}
 							},
 							"4": {
-								"description": "Mapped from I0016/Header/Article/Tax/OutputTaxCategory*, where * matches the number in the array",
-								"type": "string",
-								"maxLength": 4
+								"type": "object",
+								"properties": {
+									"category": {
+										"description": "Identification of the type of duty or tax or fee applicable to the trade item. This will vary by target market. http://www.gs1.org/gdsn/local-code-lists. Mapped from I0016/Header/Article/Tax/OutputTaxCategory*, where * matches the number in the array",
+										"type": "string",
+										"maxLength": 4
+									},
+									"classification": {
+										"description": "Depicts the applicability of the tax rate or amount for a trade item for example zero, low or exempt. Multiple are used when setting up split tax rates. Mapped from I0016/Header/Article/Tax/OutputTaxClassification*, where * matches the number in the array",
+										"type": "string",
+										"maxLength": 1
+									}
+								}
 							},
 							"5": {
-								"description": "Mapped from I0016/Header/Article/Tax/OutputTaxCategory*, where * matches the number in the array",
-								"type": "string",
-								"maxLength": 4
+								"type": "object",
+								"properties": {
+									"category": {
+										"description": "Identification of the type of duty or tax or fee applicable to the trade item. This will vary by target market. http://www.gs1.org/gdsn/local-code-lists. Mapped from I0016/Header/Article/Tax/OutputTaxCategory*, where * matches the number in the array",
+										"type": "string",
+										"maxLength": 4
+									},
+									"classification": {
+										"description": "Depicts the applicability of the tax rate or amount for a trade item for example zero, low or exempt. Multiple are used when setting up split tax rates. Mapped from I0016/Header/Article/Tax/OutputTaxClassification*, where * matches the number in the array",
+										"type": "string",
+										"maxLength": 1
+									}
+								}
 							},
 							"6": {
-								"description": "Mapped from I0016/Header/Article/Tax/OutputTaxCategory*, where * matches the number in the array",
-								"type": "string",
-								"maxLength": 4
+								"type": "object",
+								"properties": {
+									"category": {
+										"description": "Identification of the type of duty or tax or fee applicable to the trade item. This will vary by target market. http://www.gs1.org/gdsn/local-code-lists. Mapped from I0016/Header/Article/Tax/OutputTaxCategory*, where * matches the number in the array",
+										"type": "string",
+										"maxLength": 4
+									},
+									"classification": {
+										"description": "Depicts the applicability of the tax rate or amount for a trade item for example zero, low or exempt. Multiple are used when setting up split tax rates. Mapped from I0016/Header/Article/Tax/OutputTaxClassification*, where * matches the number in the array",
+										"type": "string",
+										"maxLength": 1
+									}
+								}
 							},
 							"7": {
-								"description": "Mapped from I0016/Header/Article/Tax/OutputTaxCategory*, where * matches the number in the array",
-								"type": "string",
-								"maxLength": 4
-							}
-						}
-					},
-					"outputTaxClassification": {
-						"description": "Depicts the applicability of the tax rate or amount for a trade item for example zero, low or exempt. Multiple are used when setting up split tax rates",
-						"type": "object",
-						"properties": {
-							"1": {
-								"description": "Mapped from I0016/Header/Article/Tax/OutputTaxClassification*, where * matches the number in the array",
-								"type": "string",
-								"maxLength": 1
-							},
-							"2": {
-								"description": "Mapped from I0016/Header/Article/Tax/OutputTaxClassification*, where * matches the number in the array",
-								"type": "string",
-								"maxLength": 1
-							},
-							"3": {
-								"description": "Mapped from I0016/Header/Article/Tax/OutputTaxClassification*, where * matches the number in the array",
-								"type": "string",
-								"maxLength": 1
-							},
-							"4": {
-								"description": "Mapped from I0016/Header/Article/Tax/OutputTaxClassification*, where * matches the number in the array",
-								"type": "string",
-								"maxLength": 1
-							},
-							"5": {
-								"description": "Mapped from I0016/Header/Article/Tax/OutputTaxClassification*, where * matches the number in the array",
-								"type": "string",
-								"maxLength": 1
-							},
-							"6": {
-								"description": "Mapped from I0016/Header/Article/Tax/OutputTaxClassification*, where * matches the number in the array",
-								"type": "string",
-								"maxLength": 1
-							},
-							"7": {
-								"description": "Mapped from I0016/Header/Article/Tax/OutputTaxClassification*, where * matches the number in the array",
-								"type": "string",
-								"maxLength": 1
+								"type": "object",
+								"properties": {
+									"category": {
+										"description": "Identification of the type of duty or tax or fee applicable to the trade item. This will vary by target market. http://www.gs1.org/gdsn/local-code-lists. Mapped from I0016/Header/Article/Tax/OutputTaxCategory*, where * matches the number in the array",
+										"type": "string",
+										"maxLength": 4
+									},
+									"classification": {
+										"description": "Depicts the applicability of the tax rate or amount for a trade item for example zero, low or exempt. Multiple are used when setting up split tax rates. Mapped from I0016/Header/Article/Tax/OutputTaxClassification*, where * matches the number in the array",
+										"type": "string",
+										"maxLength": 1
+									}
+								}
 							}
 						}
 					},
@@ -749,13 +777,5 @@
 		"createdTimestamp",
 		"tax",
 		"hierarchies"
-	],
-	"definitions": {
-		"nameValue": {
-			"type": "object",
-			"additionalProperties": {
-				"type": "string"
-			}
-		}
-	}
+	]
 }
