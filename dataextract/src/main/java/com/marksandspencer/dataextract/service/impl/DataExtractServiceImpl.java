@@ -1,18 +1,15 @@
 package com.marksandspencer.dataextract.service.impl;
 
-import com.marksandspencer.dataextract.domain.DataExtractStatus;
+import com.marksandspencer.dataextract.domain.status.DataExtractStatus;
 import com.marksandspencer.dataextract.service.AsyncExtractor;
 import com.marksandspencer.dataextract.service.DataExtractService;
 import com.marksandspencer.dataextract.service.DataExtractStatusHelper;
 import org.apache.commons.logging.Log;
 import org.apache.commons.logging.LogFactory;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Service;
 
-import static com.marksandspencer.dataextract.domain.ExtractStatus.IN_PROGRESS;
-import static com.marksandspencer.dataextract.domain.ExtractStatus.STARTED;
+import static com.marksandspencer.dataextract.domain.status.ExtractStatus.IN_PROGRESS;
+import static com.marksandspencer.dataextract.domain.status.ExtractStatus.STARTED;
 
-@Service
 public class DataExtractServiceImpl implements DataExtractService {
 
     private final Log logger = LogFactory.getLog(getClass());
@@ -21,7 +18,6 @@ public class DataExtractServiceImpl implements DataExtractService {
 
     private final AsyncExtractor asyncExtractor;
 
-    @Autowired
     public DataExtractServiceImpl(
             final DataExtractStatusHelper statusHelper,
             final AsyncExtractor asyncExtractor) {

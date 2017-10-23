@@ -616,17 +616,17 @@ public class ProductControllerTest {
 	}
 
 	@Test
-	public void shouldGetListingsByPostStrokeNumbersAndColourCodeForXml() {
+	public void shouldGetListingsByPostStrokeNumbersAndColourCodeForJson() {
 		when(productService.getProductListingByAttributeWithOptionalFilter(pageRequest, ATTRIBUTE_STROKE_NUMBER, Arrays.asList(STROKE, STROKE_2), ATTRIBUTE_COLOUR_CODE, COLOUR_CODE, ATTRIBUTE_REPLENISHMENT_METHOD, "")).thenReturn(pagedProductList);
 
 		given()
 				.accept(MediaType.APPLICATION_JSON_VALUE)
-				.contentType(ContentType.XML)
+				.contentType(ContentType.JSON)
 				.queryParam(PARAMETER_COLOUR_CODE, COLOUR_CODE)
 				.queryParam(PARAMETER_STROKE, STROKE)
 				.queryParam(PARAMETER_PAGE_NO, PAGE_NO)
 				.queryParam(PARAMETER_PAGE_SIZE, PAGE_SIZE)
-				.body(STROKE_NUMBER_LIST_XML)
+				.body(STROKE_NUMBER_LIST_JSON)
 		.when()
 				.post(LISTINGS_STROKE_NUMBER_PATH)
 		.then()

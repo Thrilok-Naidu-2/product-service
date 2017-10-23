@@ -5,6 +5,7 @@ product:
 security:
   user.name: mfs
   azureConn: false
+  ignored: /metrics
 spring.profiles.include: 'credentials'
 spring:
   data:
@@ -44,6 +45,7 @@ spring:
       host: staging-account-01.documents.azure.com
       port: 10255
       username: staging-account-01
+      collectionName: Product_V1
 
 blob:
   containerName:  stage-productsupplychainextracts
@@ -78,6 +80,7 @@ spring:
       host: registry-account-01.documents.azure.com
       port: 10250
       username: registry-account-01
+      collectionName: Product_V1
 
 blob:
   containerName:  dev-productsupplychainextracts

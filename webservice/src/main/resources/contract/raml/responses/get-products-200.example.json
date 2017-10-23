@@ -14,6 +14,7 @@
           "textLanguage" : "EN"
         }
       ],
+      "baseTradeItemFormat" : "EA",
       "productCategory": "Single article",
       "parentProductId": "000000000010008563",
       "merchandiseCat": "A11020210",
@@ -44,6 +45,7 @@
         "season" : "Summer",
         "year" : "2017"
       },
+
       "productLife": {
         "totalShelfLife" : "10",
         "periodIndicator" : "Day"
@@ -90,6 +92,7 @@
         "season" : "Summer",
         "year" : "2017"
       },
+      "baseTradeItemFormat" : "EA",
       "productLife": {
         "totalShelfLife" : "0",
         "periodIndicator" : "Month"

@@ -1,35 +1,50 @@
 {
-  "productId" : "111111111100011111",
-  "parentProductId" : "0000099999999",
-  "productType" : "Fashion",
-  "merchandiseCat" : "A51020102",
-  "productCategory" : "Variant article",
-  "createdTimestamp" : "2017-03-14T13:23:03Z",
-  "barcodes" : {
-    "UPC" : "06478636"
+  "alcoholPercentage": 0.0,
+  "assortmentListType": "C&H",
+  "barcodeIndicator": false,
+  "barcodes": {
+    "EAN13": null,
+    "EAN8": null,
+    "SHORTCODE": null,
+    "UPC": "06478636"
   },
-  "status" : "05",
-  "strokeNumber" : "1136",
-  "hierarchyLevel8" : "G8-T0441V",
-  "colourDesc" : "BLACK",
-  "colourCode" : "Y0",
-  "assortmentListType" : "Outlet",
-  "productDescriptions" : [
+  "baseTradeItemFormat": "EA",
+  "colourCode": "Y0",
+  "colourDesc": "BLACK",
+  "createdTimestamp": "2017-03-14T13:23:03Z",
+  "ecomExclusive": false,
+  "hierarchyLevel8": "G8-T0441V",
+  "merchandiseCat": "A51020102",
+  "parentProductId": "000000000021200085",
+  "productCategory": "Variant article",
+  "productDescriptions": [
     {
-      "textDescType" : "LONG",
-      "textDesc" : "1136  PANA PTX60 H/THEA  Y0, 1SIZE"
+      "textDesc": "1136  PANA PTX60 H/THEA  Y0, 1SIZE",
+      "textDescType": "LONG",
+      "textLanguage": "EN"
     },
     {
-      "textDescType" : "TILL",
-      "textDesc" : "PANA PTX60 H/THEA"
+      "textDesc": "PANA PTX60 H/THEA",
+      "textDescType": "TILL",
+      "textLanguage": "EN"
     }
   ],
-  "alcoholPercentage" : 0.0,
-
-  "size" : {
-    "primarySizeDesc" : "1SIZE",
-    "secondarySizeDesc" : "",
-    "primarySizePosition" : 1,
-    "secondarySizePosition" : 0
-  }
+  "productId": "111111111100011111",
+  "productLife": {
+    "periodIndicator": "Day",
+    "totalShelfLife": "0"
+  },
+  "productType": "Hard Goods",
+  "season": {
+    "season": "Spring",
+    "year": "2014"
+  },
+  "size": {
+    "primarySizeDesc": "1SIZE",
+    "primarySizePosition": 1,
+    "secondarySizeDesc": "",
+    "secondarySizePosition": 0
+  },
+  "status": "05",
+  "strokeNumber": "1136"
 }
