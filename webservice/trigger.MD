@@ -13,3 +13,4 @@
 * trigger ingress change
 * stack test fix
 * triggering build for soapui test
+* triggering build for soapui test again
