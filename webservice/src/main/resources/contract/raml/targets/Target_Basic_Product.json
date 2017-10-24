@@ -361,10 +361,17 @@
 				"type": "object",
 				"properties": {
 					"country": {
-						"description": "Planned country for product - ISO 2 character standard. Mapped from I0016/ArticleHeader/Article/Site/Site and looked up against mapping table M035",
+						"description": "Planned country for product - ISO 2 character standard. Mapped from I0016/ArticleHeader/Article/Site/Site where Z102 to GB, Z106 to IE, Z113 to FR, Z117 to NL, Z139 to BE. This is equivalent to M35, therefore any M35 chnages need to update this as well",
 						"type": "string",
 						"minLength": 2,
-						"maxLength": 2
+						"maxLength": 2,
+						"enum": [
+							"GB",
+							"IE",
+							"FR",
+							"NL",
+							"BE"
+						]
 					},
 					"status": {
 						"description": "Defines the planned status in the country.  Mapped from I0016/ArticleHeader/Article/Site/RPType. ND is Not Planned, Z1 is active, Z2 is inactive",
