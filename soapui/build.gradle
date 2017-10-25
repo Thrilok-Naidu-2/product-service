@@ -22,12 +22,12 @@ apply plugin: "org.urbanbyte.soapui"
 soapui {
     test {
         projectFile = 'soapui-project.xml'
-        testSuite = ['product-service-TestSuite']
+        testSuite = ['Product-Service-TestSuite']
         printReport = true
         junitReport = true
         outputFolder = 'output'
         username='mfs'
         password='demo'
-        host=project.hasProperty("host") ? project["host"] :'product-service.test.platform.mnscorp.net'
+        host=project.hasProperty("host") ? project["host"] :'product-service.dev.platform.mnscorp.net'
     }
 }   

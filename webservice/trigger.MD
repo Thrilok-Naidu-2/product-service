@@ -11,4 +11,6 @@
 * dev cluster 
 * changed memory units
 * trigger ingress change
-* stack test fix 
+* stack test fix
+* triggering build for soapui test
+* triggering build for soapui test again 
