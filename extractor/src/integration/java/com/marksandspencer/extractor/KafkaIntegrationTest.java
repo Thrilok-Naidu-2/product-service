@@ -125,7 +125,7 @@ public class KafkaIntegrationTest {
 
         processMessagesIntoProducts();
 
-        assertNumberOfRepositoryUpdates(1);
+        assertNumberOfRepositoryUpdates(2);
     }
 
     @Test

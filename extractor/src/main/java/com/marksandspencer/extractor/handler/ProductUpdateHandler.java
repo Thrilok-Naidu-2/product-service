@@ -31,7 +31,7 @@ public class ProductUpdateHandler {
     private I0016UpdateParser i0016UpdateParser;
 
     public void processMessage(final I0016Message message) {
-        List<Product> products = getProductsFromMessage(message);
+        final List<Product> products = getProductsFromMessage(message);
         products.forEach(this::processProduct);
     }
 
@@ -50,7 +50,7 @@ public class ProductUpdateHandler {
         MDC.put(LOGGING_FIELD_PRODUCTID, product.getProductId());
         try {
             final Product existingProduct = productRepository.findByProductId(product.getProductId());
-            if (productIsMoreRecentThanProduct(product, existingProduct)) {
+            if (productIsMoreRecentOrSameAsProduct(product, existingProduct)) {
                 saveProduct(product, existingProduct);
             } else {
                 logger.info("Product not most recent Ignoring");
@@ -60,13 +60,14 @@ public class ProductUpdateHandler {
         }
     }
 
-    private boolean productIsMoreRecentThanProduct(final Product product, final Product comparisonProduct) {
+    private boolean productIsMoreRecentOrSameAsProduct(final Product product, final Product comparisonProduct) {
         if (comparisonProduct == null) {
             return true;
         }
         final Instant productCreationTimestamp = product.getCreatedTimestamp();
         final Instant comparisonProductCreationTimestamp = comparisonProduct.getCreatedTimestamp();
-        return comparisonProductCreationTimestamp == null || (productCreationTimestamp != null && productCreationTimestamp.isAfter(comparisonProductCreationTimestamp));
+        return comparisonProductCreationTimestamp == null || (productCreationTimestamp != null
+                && productCreationTimestamp.compareTo(comparisonProductCreationTimestamp) >= 0 );
     }
 
     public void saveProduct(final Product product, final Product existingProduct) {
