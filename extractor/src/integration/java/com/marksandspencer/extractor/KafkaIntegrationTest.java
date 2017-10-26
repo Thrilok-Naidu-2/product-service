@@ -119,7 +119,7 @@ public class KafkaIntegrationTest {
     }
 
     @Test
-    public void shouldNotUpdateDuplicateProductFromKafkaMessage() throws InterruptedException {
+    public void shouldUpdateDuplicateProductFromKafkaMessage() throws InterruptedException {
         addMessageFromFile(FILE_NAME_PRODUCT);
         addMessageFromFile(FILE_NAME_PRODUCT_DUPLICATE_TIMESTAMP);
 
