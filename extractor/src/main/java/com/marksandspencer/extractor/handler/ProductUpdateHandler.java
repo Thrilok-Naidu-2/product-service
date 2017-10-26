@@ -66,11 +66,12 @@ public class ProductUpdateHandler {
         }
         final Instant productCreationTimestamp = product.getCreatedTimestamp();
         final Instant comparisonProductCreationTimestamp = comparisonProduct.getCreatedTimestamp();
-        if (productCreationTimestamp.compareTo(comparisonProductCreationTimestamp) == 0 ) {
+        final int cmp = productCreationTimestamp.compareTo(comparisonProductCreationTimestamp);
+        if (cmp == 0 ) {
             logger.info("Duplicate product");
         }
         return comparisonProductCreationTimestamp == null || (productCreationTimestamp != null
-                && productCreationTimestamp.compareTo(comparisonProductCreationTimestamp) >= 0 );
+                && cmp >= 0 );
     }
 
     public void saveProduct(final Product product, final Product existingProduct) {
