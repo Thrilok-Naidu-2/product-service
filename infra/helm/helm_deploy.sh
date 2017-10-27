@@ -103,7 +103,7 @@ export KUBECONFIG=$SCRIPT_PATH/../k8s/${tkubenv}-kubeconfig.yaml
 
 echo "Starting deployment..."
 (
-	helm upgrade ${releaseName} --install $SCRIPT_PATH/${chart// } --values=${SCRIPT_PATH}/${chart// }/${valuesFile// } --credentials=${SCRIPT_PATH}/${chart// }/${credentialsFile// } --set dockerTag=${eVersion}  --debug --tiller-namespace ${namespace// }
+	helm upgrade ${releaseName} --install $SCRIPT_PATH/${chart// } --values=${SCRIPT_PATH}/${chart// }/${valuesFile// } --values=${SCRIPT_PATH}/${chart// }/${credentialsFile// } --set dockerTag=${eVersion}  --debug --tiller-namespace ${namespace// }
 
 )
 
