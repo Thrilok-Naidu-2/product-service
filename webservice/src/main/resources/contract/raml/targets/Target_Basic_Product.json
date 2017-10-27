@@ -267,7 +267,8 @@
 						"type": "string",
 						"enum": [
 							"MandS"
-						]
+						],
+						"default": "MandS"
 					},
 					"code": {
 						"description": "Colour code ID. For MandS mapping I0016/ArticleHeader/Article/ColourCode",
@@ -275,13 +276,15 @@
 						"maxLength": 18
 					},
 					"desc": {
-						"description": "Colour Definition. For MandS mapping I0016/ArticleHeader/Article/ColourDesc",
+						"description": "Colour Definition. For MandS tactical mapping I0016/ArticleHeader/Article/ColourDesc (should be I0022 when available)",
 						"type": "string",
 						"maxLength": 40
 					}
 				},
 				"required": [
-					"chart"
+					"chart",
+					"code",
+					"desc"
 				]
 			}
 		},
