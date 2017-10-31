@@ -21,15 +21,12 @@ containername: I0016
 defaultEndPointProtocol: https
 accountName: prodmqblobstore
 endPointSuffix: core.windows.net
-blobContainerName: mqmessagestore
 kafkaBootstrap-server: preprod-eun-kafka-0001.northeurope.cloudapp.azure.com:9092
 kafkaTimeout: 10000
-kafkaTopic: TESTI001
 kafkaAcks: all
 kafkaMaxrequest-size: 25000000
 mqHost: 10.105.132.15
 mqPort: 9414
-mqQueue: MS_AZ.FLUME_TEST.ERQ
 mqQueue-manager: AZMQES01
 mqChannel: CONNECT.SVRCONN
 mqReceive-timeout: 10000

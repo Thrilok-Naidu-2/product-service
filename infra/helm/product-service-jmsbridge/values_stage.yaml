@@ -21,15 +21,12 @@ containername: I0016
 defaultEndPointProtocol: https
 accountName: stagingmqblobstore
 endPointSuffix: core.windows.net
-blobContainerName: mqmessagestore
 kafkaBootstrap-server: kafka-staging-server.uksouth.cloudapp.azure.com:9092
 kafkaTimeout: 10000
-kafkaTopic: TESTI001
 kafkaAcks: all
 kafkaMaxrequest-size: 25000000
 mqHost: dev-eun-mqqm-es-pip-0001.northeurope.cloudapp.azure.com
 mqPort: 9414
-mqQueue: MS_AZ.FLUME_TEST.ERQ
 mqQueue-manager: AZMQES01
 mqChannel: CONNECT.SVRCONN
 mqReceive-timeout: 10000
