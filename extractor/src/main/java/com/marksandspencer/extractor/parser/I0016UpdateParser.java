@@ -149,6 +149,8 @@ public class I0016UpdateParser {
         // If barcode indicator comes as "X" or x set as true , else set as false
         product.setBarcodeIndicator(StringUtils.equalsIgnoreCase(article.getBarcodeIndicator() , "X"));
         product.setBaseTradeItemFormat(Product.BaseTradeItemFormat.fromValue(article.getBaseUoM()));
+        product.setDemandPlanning(parseDemandPlanning(article.getDemandPlanning()));
+
 
         if (StringUtils.isNotEmpty(article.getTotalShelfLife())) {
             product.setProductLife(createProductLife(article));
@@ -172,6 +174,27 @@ public class I0016UpdateParser {
 
     private boolean findIfEcomExclusive(final String ecomExclusiveIndicator) {
         return ecomExclusiveIndicator != null && ecomExclusiveIndicator.equalsIgnoreCase("YES");
+    }
+
+    private List<Product.DemandPlanning> parseDemandPlanning(final List<I0016Message.DemandPlanning> unparsedDemandPlanning) {
+        final List<Product.DemandPlanning> parsedDemandPlanning = new ArrayList<>();
+
+        for (I0016Message.DemandPlanning unparsedDemandPlanningSubset : unparsedDemandPlanning) {
+            final Product.DemandPlanning demandPlanning = new Product.DemandPlanning();
+            final String country = ProductConstants.demandPlanningCountryMap.get(unparsedDemandPlanningSubset.getCountry());
+
+            if (country == null) {
+                continue;
+            }
+
+            demandPlanning.setCountry(country);
+            demandPlanning.setStatus(ProductConstants.demandPlanningStatusMap.get(unparsedDemandPlanningSubset.getStatus()));
+            demandPlanning.setActivationDate(unparsedDemandPlanningSubset.getActivationDate());
+
+            parsedDemandPlanning.add(demandPlanning);
+        }
+
+        return parsedDemandPlanning;
     }
 
     private Product.ProductLife createProductLife(final I0016Message.Article article) {
