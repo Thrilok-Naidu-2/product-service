@@ -98,5 +98,32 @@
             <totalShelfLife>0</totalShelfLife>
             <periodIndicator>Month</periodIndicator>
         </productLife>
+        <demandPlanning>
+            <demandPlanning>
+                <country>GB</country>
+                <status>ACTIVE</status>
+                <activationDate>20161114</activationDate>
+            </demandPlanning>
+            <demandPlanning>
+                <country>IE</country>
+                <status>ACTIVE</status>
+                <activationDate>20161114</activationDate>
+            </demandPlanning>
+            <demandPlanning>
+                <country>FR</country>
+                <status>ACTIVE</status>
+                <activationDate>20161114</activationDate>
+            </demandPlanning>
+            <demandPlanning>
+                <country>NL</country>
+                <status>ACTIVE</status>
+                <activationDate>20161114</activationDate>
+            </demandPlanning>
+            <demandPlanning>
+                <country>BE</country>
+                <status>ACTIVE</status>
+                <activationDate>20161114</activationDate>
+            </demandPlanning>
+        </demandPlanning>
     </product>
 </products>
