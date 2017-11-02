@@ -30,4 +30,3 @@ mqPort: 9414
 mqQueue-manager: AZMQES01
 mqChannel: CONNECT.SVRCONN
 mqReceive-timeout: 10000
-accountKey: Tfs2IxyH4n6JmtzSrnfqnvi8XgOgRfz/YgUmf3EMbjRIJgQJkV2u2VN1BLzrUzgB2CW6aituJAXBjxTzSbCr/w==
