@@ -15,7 +15,7 @@ resources:
 profile: stage
 jvm: 900m
 queue:  MS_AZ.ARTICLE_DISTR_CDF_I0016.STAGE.ERQ
-blobqueue:  MS_AZ.FLUME_BLOB_TEST.ERQ
+blobqueue:  MS_AZ.ARTICLE_DISTR_CDF_I0016.STAGE.BLOB
 kafkatopic: I0016
 containername: I0016
 defaultEndPointProtocol: https
