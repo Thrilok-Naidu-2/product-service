@@ -607,6 +607,12 @@ public class I0016Message {
         @XStreamAlias("EstimationDate")
         private String activationDate;
 
+        public DemandPlanning(final String country, final String status, final String activationDate) {
+            this.setCountry(country);
+            this.setStatus(status);
+            this.setActivationDate(activationDate);
+        }
+
         public String getCountry() {
             return country;
         }

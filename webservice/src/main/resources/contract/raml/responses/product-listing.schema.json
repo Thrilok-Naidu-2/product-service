@@ -151,7 +151,7 @@
           },
           "activationDate": {
             "type": "string",
-            "description": "Date at which the planned status is expected to take effect.",
+            "description": "Date at which the planned status is expected to take effect."
           }
         },
         "required": [

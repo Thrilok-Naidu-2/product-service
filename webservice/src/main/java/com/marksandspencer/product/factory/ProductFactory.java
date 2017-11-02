@@ -248,6 +248,13 @@ public class ProductFactory {
 		productLife.setTotalShelfLife("0");
 		productLife.setPeriodIndicator("Month");
 		product.setProductLife(productLife);
+		final List<Product.DemandPlanning> demandPlanningList = new ArrayList<>();
+		Product.DemandPlanning demandPlannning = new Product.DemandPlanning();
+		demandPlannning.setCountry("IE");
+		demandPlannning.setStatus(Product.DemandPlanning.Status.ACTIVE);
+		demandPlannning.setActivationDate("01012017");
+		demandPlanningList.add(demandPlannning);
+		product.setDemandPlanning(demandPlanningList);
 
 		return product;
 	}

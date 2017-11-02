@@ -178,23 +178,21 @@ public class I0016UpdateParser {
 
     private List<Product.DemandPlanning> parseDemandPlanning(final List<I0016Message.DemandPlanning> unparsedDemandPlanning) {
         final List<Product.DemandPlanning> parsedDemandPlanning = new ArrayList<>();
+        return unparsedDemandPlanning.stream().filter(z -> isValidCountry(z.getCountry())).map(z -> createProductDemandPlanning(z)).collect(Collectors.toList());
+    }
 
-        for (I0016Message.DemandPlanning unparsedDemandPlanningSubset : unparsedDemandPlanning) {
-            final Product.DemandPlanning demandPlanning = new Product.DemandPlanning();
-            final String country = ProductConstants.demandPlanningCountryMap.get(unparsedDemandPlanningSubset.getCountry());
+    private Product.DemandPlanning createProductDemandPlanning(I0016Message.DemandPlanning demandPlanning) {
+        Product.DemandPlanning productDemandPlanning = new Product.DemandPlanning();
+        productDemandPlanning.setCountry(ProductConstants.demandPlanningCountryMap.get(demandPlanning.getCountry()));
+        productDemandPlanning.setStatus(ProductConstants.demandPlanningStatusMap.get(demandPlanning.getStatus()));
+        productDemandPlanning.setActivationDate(demandPlanning.getActivationDate());
+        return productDemandPlanning;
+    }
 
-            if (country == null) {
-                continue;
-            }
-
-            demandPlanning.setCountry(country);
-            demandPlanning.setStatus(ProductConstants.demandPlanningStatusMap.get(unparsedDemandPlanningSubset.getStatus()));
-            demandPlanning.setActivationDate(unparsedDemandPlanningSubset.getActivationDate());
-
-            parsedDemandPlanning.add(demandPlanning);
-        }
-
-        return parsedDemandPlanning;
+    boolean isValidCountry(String country) {
+        if (StringUtils.isNotBlank(country)  && ProductConstants.demandPlanningCountryMap.get(country) != null) {
+            return true;
+        } else return false;
     }
 
     private Product.ProductLife createProductLife(final I0016Message.Article article) {
