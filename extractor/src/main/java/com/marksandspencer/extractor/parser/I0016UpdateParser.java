@@ -178,7 +178,7 @@ public class I0016UpdateParser {
 
     private List<Product.DemandPlanning> parseDemandPlanning(final List<I0016Message.DemandPlanning> unparsedDemandPlanning) {
         final List<Product.DemandPlanning> parsedDemandPlanning = new ArrayList<>();
-        return unparsedDemandPlanning.stream().filter(z -> isValidCountry(z.getCountry())).map(z -> createProductDemandPlanning(z)).collect(Collectors.toList());
+        return unparsedDemandPlanning.stream().filter(demandPlanning -> isValidCountry(demandPlanning.getCountry())).map(validDemandPlanning -> createProductDemandPlanning(validDemandPlanning)).collect(Collectors.toList());
     }
 
     private Product.DemandPlanning createProductDemandPlanning(I0016Message.DemandPlanning demandPlanning) {
