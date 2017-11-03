@@ -733,7 +733,7 @@
 			"type": "object",
 			"properties": {
 				"tillcard": {
-					"description": "True- identifies the product should appear on the till card sited at each till in stores. A product should appear on the tillcard if it is not barcoded (it should have a short code instead).I0016/ArticleHeader/Article/TillCardInd",
+					"description": "True- identifies the product should appear on the till card sited at each till in stores. A product should appear on the tillcard if it is not barcoded (it should have a short code instead). I0016/ArticleHeader/Article/TillCardInd",
 					"type": "boolean"
 				},
 				"typeCode": {
@@ -756,13 +756,16 @@
 			"type": "object",
 			"properties": {
 				"order": {
-					"description": "The reference to the order group id. map from I0016/Article/ordertype\r\n",
-					"type": "string"
+					"description": "The reference to the order group id. map from I0016/Article/ordertype. N=Normal, D=Deposit Paid, P=Personalised Cake, M=Made to Measure",
+					"type": "string",
+					"enum": [
+						"Normal",
+						"Deposit Paid",
+						"Personalized Cake",
+						"Made to Measure"
+					]
 				}
-			},
-			"required": [
-				"order"
-			]
+			}
 		},
 		"customs": {
 			"description": "mports and exports of trade items typically require classification codes to determine appropriate duties and tariffs e.g. CommodityCode (CCN)",
