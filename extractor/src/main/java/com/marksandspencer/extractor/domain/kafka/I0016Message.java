@@ -186,6 +186,9 @@ public class I0016Message {
         @XStreamAlias("SLEDPeriodInd")
         private String periodIndicator;
 
+        @XStreamImplicit(itemFieldName = "Site")
+        private List<DemandPlanning> demandPlanning;
+
         public String getArticleNo() {
             return articleNo;
         }
@@ -394,6 +397,14 @@ public class I0016Message {
         public void setPeriodIndicator(final String periodIndicator) {
             this.periodIndicator = periodIndicator;
         }
+
+        public List<DemandPlanning> getDemandPlanning() {
+            return demandPlanning;
+        }
+
+        public void setDemandPlanning(List<DemandPlanning> demandPlanning) {
+            this.demandPlanning = demandPlanning;
+        }
     }
 
     public static class Ean {
@@ -582,6 +593,48 @@ public class I0016Message {
 
         public void setSeasonYear(final String seasonYear) {
             this.seasonYear = seasonYear;
+        }
+
+    }
+
+    public static class DemandPlanning {
+        @XStreamAlias("Site")
+        private String country;
+
+        @XStreamAlias("RPType")
+        private String status;
+
+        @XStreamAlias("EstimationDate")
+        private String activationDate;
+
+        public DemandPlanning(final String country, final String status, final String activationDate) {
+            this.setCountry(country);
+            this.setStatus(status);
+            this.setActivationDate(activationDate);
+        }
+
+        public String getCountry() {
+            return country;
+        }
+
+        public void setCountry(String country) {
+            this.country = country;
+        }
+
+        public String getStatus() {
+            return status;
+        }
+
+        public void setStatus(String status) {
+            this.status = status;
+        }
+
+        public String getActivationDate() {
+            return activationDate;
+        }
+
+        public void setActivationDate(String activationDate) {
+            this.activationDate = activationDate;
         }
 
     }
