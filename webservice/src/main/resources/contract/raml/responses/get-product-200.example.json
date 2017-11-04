@@ -46,5 +46,32 @@
   "productLife": {
     "totalShelfLife" : "0",
     "periodIndicator" : "Month"
-  }
+  },
+  "demandPlanning": [
+    {
+      "country": "GB",
+      "status": "ACTIVE",
+      "activationDate": "20161114"
+    },
+    {
+      "country": "IE",
+      "status": "ACTIVE",
+      "activationDate": "20161114"
+    },
+    {
+      "country": "FR",
+      "status": "ACTIVE",
+      "activationDate": "20161114"
+    },
+    {
+      "country": "NL",
+      "status": "ACTIVE",
+      "activationDate": "20161114"
+    },
+    {
+      "country": "BE",
+      "status": "ACTIVE",
+      "activationDate": "20161114"
+    }
+  ]
 }

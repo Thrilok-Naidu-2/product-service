@@ -74,6 +74,11 @@
       "season" : "Spring",
       "year" : "2017"
     },
+    "demandPlanning": [{
+      "country":"GB",
+      "status":"NOT_PLANNED",
+      "activationDate":"00000000"}
+    ],
     "productLife": {
       "totalShelfLife" : "0",
       "periodIndicator" : "Month"

@@ -164,6 +164,35 @@
                         </xs:sequence>
                     </xs:complexType>
                 </xs:element>
+                <xs:element name="demandPlanning">
+                    <xs:complexType>
+                        <xs:sequence>
+                                <xs:element name="demandPlanning" maxOccurs="unbounded">
+                                    <xs:complexType>
+                                        <xs:sequence>
+                                            <xs:element name="country" minOccurs="1" maxOccurs="1">
+                                                <xs:simpleType>
+                                                    <xs:restriction base="xs:string">
+                                                        <xs:length value="2"/>
+                                                    </xs:restriction>
+                                                </xs:simpleType>
+                                            </xs:element>
+                                            <xs:element name="status" maxOccurs="1">
+                                                <xs:simpleType>
+                                                    <xs:restriction base="xs:string">
+                                                        <xs:enumeration value="ACTIVE"/>
+                                                        <xs:enumeration value="INACTIVE"/>
+                                                        <xs:enumeration value="NOT_PLANNED"/>
+                                                    </xs:restriction>
+                                                </xs:simpleType>
+                                            </xs:element>
+                                            <xs:element name="activationDate" type="xs:string" maxOccurs="1"/>
+                                        </xs:sequence>
+                                    </xs:complexType>
+                                </xs:element>
+                        </xs:sequence>
+                    </xs:complexType>
+                </xs:element>
             </xs:sequence>
         </xs:complexType>
     </xs:element>

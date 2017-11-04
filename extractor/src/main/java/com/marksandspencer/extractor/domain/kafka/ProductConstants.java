@@ -17,6 +17,10 @@ public class ProductConstants {
 
     public static final Map<String, Product.AssortmentListType> assortmentListTypeMap;
 
+    public static final Map<String, String> demandPlanningCountryMap;
+
+    public static final Map<String, Product.DemandPlanning.Status> demandPlanningStatusMap;
+
     public static final List<String> STATUS_CODES_AVAILABLE = new ArrayList<>(Arrays.asList("03", "04", "05", "06", "07"));
 
     static {
@@ -72,6 +76,20 @@ public class ProductConstants {
         assortmentListTypes.put("B", Product.AssortmentListType.FOODS);
         assortmentListTypes.put("C", Product.AssortmentListType.OUTLET);
         assortmentListTypeMap = Collections.unmodifiableMap(assortmentListTypes);
+
+        final Map<String, String> demandPlanningCountries = new HashMap<>();
+        demandPlanningCountries.put("Z102", "GB");
+        demandPlanningCountries.put("Z106", "IE");
+        demandPlanningCountries.put("Z113", "FR");
+        demandPlanningCountries.put("Z117", "NL");
+        demandPlanningCountries.put("Z139", "BE");
+        demandPlanningCountryMap = Collections.unmodifiableMap(demandPlanningCountries);
+
+        final Map<String, Product.DemandPlanning.Status> demandPlanningStatues = new HashMap<>();
+        demandPlanningStatues.put("Z1", Product.DemandPlanning.Status.ACTIVE);
+        demandPlanningStatues.put("Z2", Product.DemandPlanning.Status.INACTIVE);
+        demandPlanningStatues.put("ND", Product.DemandPlanning.Status.NOT_PLANNED);
+        demandPlanningStatusMap = Collections.unmodifiableMap(demandPlanningStatues);
 
 
 
