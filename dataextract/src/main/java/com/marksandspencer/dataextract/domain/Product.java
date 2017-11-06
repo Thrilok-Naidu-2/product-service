@@ -124,6 +124,12 @@ public class Product {
     @JsonProperty
     private ProductLife productLife;
 
+    @JsonProperty
+    private BaseTradeItemFormat baseTradeItemFormat;
+
+    @JsonProperty
+    private List<Product.DemandPlanning> demandPlanning;
+
     public BaseTradeItemFormat getBaseTradeItemFormat() {
         return baseTradeItemFormat;
     }
@@ -131,9 +137,6 @@ public class Product {
     public void setBaseTradeItemFormat(final BaseTradeItemFormat baseTradeItemFormat) {
         this.baseTradeItemFormat = baseTradeItemFormat;
     }
-
-    @JsonProperty
-    private BaseTradeItemFormat baseTradeItemFormat;
 
 
     public String getProductId() {
@@ -305,6 +308,14 @@ public class Product {
         this.productLife = productLife;
     }
 
+    public List<DemandPlanning> getDemandPlanning() {
+        return demandPlanning;
+    }
+
+    public void setDemandPlanning(List<DemandPlanning> demandPlanning) {
+        this.demandPlanning = demandPlanning;
+    }
+
     @Override
 	public boolean equals(final Object o) {
 		if (this == o) {
@@ -340,6 +351,7 @@ public class Product {
                 .append(season, product.season)
                 .append(productLife, product.productLife)
                 .append(baseTradeItemFormat, product.getBaseTradeItemFormat())
+                .append(demandPlanning, product.getDemandPlanning())
                 .isEquals();
     }
 
@@ -368,6 +380,7 @@ public class Product {
                 .append(season)
                 .append(productLife)
                 .append(baseTradeItemFormat)
+                .append(demandPlanning)
                 .toHashCode();
     }
 
@@ -444,6 +457,50 @@ public class Product {
             } else {
                 return constant;
             }
+        }
+    }
+
+    public static class DemandPlanning {
+        public enum Status {
+            ACTIVE,
+            INACTIVE,
+            NOT_PLANNED
+        }
+
+        @JsonProperty(value = "country")
+        @Field(value = "country")
+        private String country;
+
+        @JsonProperty(value = "status")
+        @Field(value = "status")
+        private Status status;
+
+        @JsonProperty(value = "activationDate")
+        @Field(value = "activationDate")
+        private String activationDate;
+
+        public String getCountry() {
+            return country;
+        }
+
+        public void setCountry(String country) {
+            this.country = country;
+        }
+
+        public Status getStatus() {
+            return status;
+        }
+
+        public void setStatus(Status status) {
+            this.status = status;
+        }
+
+        public String getActivationDate() {
+            return activationDate;
+        }
+
+        public void setActivationDate(String activationDate) {
+            this.activationDate = activationDate;
         }
     }
 

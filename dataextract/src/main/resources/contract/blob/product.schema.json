@@ -176,6 +176,36 @@
         }
       }
     },
+    "demandPlanning": {
+      "description": "Used currently by foods to determine which countries the product can be sold to and the date to start the demand planning",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "country": {
+            "type": "string",
+            "description": "Planned country for product - ISO 2 character standard.",
+            "maxLength": 2
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "ACTIVE",
+              "INACTIVE",
+              "NOT_PLANNED"
+            ],
+            "description": "Defines the planned status in the country."
+          },
+          "activationDate": {
+            "type": "string",
+            "description": "Date at which the planned status is expected to take effect."
+          }
+        },
+        "required": [
+          "country"
+        ]
+      }
+    },
     "productLife":{
       "type":"object",
       "description": "Paramters used to define the shelf life. Used in Food and Beauty",
