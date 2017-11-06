@@ -49,7 +49,8 @@ import java.util.Map;
         "size",
         "ecomExclusive",
         "season",
-        "productLife"
+        "productLife",
+        "demandPlanning"
         })
 @XmlType(propOrder = {
         "productId",
@@ -72,7 +73,8 @@ import java.util.Map;
         "size",
         "ecomExclusive",
         "season",
-        "productLife"
+        "productLife",
+        "demandPlanning"
         })
 @XmlRootElement(name = "product")
 /*
@@ -152,6 +154,9 @@ public class Product {
     @JsonProperty
     private ProductLife productLife;
 
+    @JsonProperty()
+    private List<DemandPlanning> demandPlanning;
+
     public String getProductId() {
         return productId;
     }
@@ -208,6 +213,16 @@ public class Product {
 
     public void setProductDescriptions(final List<ProductDescription> productDescriptions) {
         this.productDescriptions = productDescriptions;
+    }
+
+    @XmlElement(name = "demandPlanning", type = DemandPlanning.class)
+    @XmlElementWrapper(name = "demandPlanning")
+    public List<Product.DemandPlanning> getDemandPlanning() {
+        return demandPlanning;
+    }
+
+    public void setDemandPlanning(List<Product.DemandPlanning> demandPlanning) {
+        this.demandPlanning = demandPlanning;
     }
 
     @XmlElement(name = "barcodes", type = Barcodes.class)
@@ -358,6 +373,7 @@ public class Product {
                 .append(season, product.season)
                 .append(baseTradeItemFormat, baseTradeItemFormat)
                 .append(productLife, product.productLife)
+                .append(demandPlanning, product.demandPlanning)
                 .isEquals();
     }
 
@@ -385,6 +401,7 @@ public class Product {
                 .append(season)
                 .append(baseTradeItemFormat)
                 .append(productLife)
+                .append(demandPlanning)
                 .toHashCode();
     }
 
@@ -415,6 +432,46 @@ public class Product {
                 + '}';
     }
 
+    @XmlType(propOrder = {"country", "status", "activationDate"})
+    @XmlRootElement(name = "demandPlanning")
+    public static class DemandPlanning {
+        @XmlEnum
+        public enum Status {
+            ACTIVE,
+            INACTIVE,
+            NOT_PLANNED
+        }
+
+        private String country;
+
+        private Status status;
+
+        private String activationDate;
+
+        public String getCountry() {
+            return country;
+        }
+
+        public void setCountry(String country) {
+            this.country = country;
+        }
+
+        public Status getStatus() {
+            return status;
+        }
+
+        public void setStatus(Status status) {
+            this.status = status;
+        }
+
+        public String getActivationDate() {
+            return activationDate;
+        }
+
+        public void setActivationDate(String activationDate) {
+            this.activationDate = activationDate;
+        }
+    }
 
 
     /**
