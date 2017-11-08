@@ -32,8 +32,8 @@ import java.util.List;
 import static io.restassured.RestAssured.basic;
 import static io.restassured.RestAssured.given;
 import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInClasspath;
-import static io.restassured.module.mockmvc.matcher.RestAssuredMockMvcMatchers.matchesXsdInClasspath;
 import static org.apache.http.HttpStatus.SC_OK;
+import static org.apache.http.HttpStatus.SC_UNSUPPORTED_MEDIA_TYPE;
 import static org.hamcrest.Matchers.is;
 import static org.hamcrest.core.IsEqual.equalTo;
 import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
@@ -100,8 +100,6 @@ public class DownstreamIntegrationTest {
 	private static final String CONTRACT_RAML_RESPONSES_GET_PRODUCTS_LISTINGS_200_SCHEMA_JSON = CONTRACT_RAML_RESPONSES_PATH + "get-products-listings-200.schema.json";
 
 	private static final String CONTRACT_RAML_RESPONSES_GET_PRODUCTS_200_SCHEMA_JSON = CONTRACT_RAML_RESPONSES_PATH + "get-products-200.schema.json";
-
-	private static final String CONTRACT_RAML_RESPONSES_GET_PRODUCTS_200_SCHEMA_XSD = CONTRACT_RAML_RESPONSES_PATH + "get-products-200.schema.xsd";
 
 	private static final String CONTRACT_RAML_RESPONSES_POST_ITEM_IDS_GROUPED_PRODUCTS_SCHEMA_JSON = CONTRACT_RAML_RESPONSES_PATH + "group-200.schema.json";
 
@@ -246,7 +244,7 @@ public class DownstreamIntegrationTest {
 	}
 
 	@Test
-	public void shouldGetProductsByPostHierarchyLevel8ValuesForXml() {
+	public void shouldGetUnsupportedMediaTypeByPostHierarchyLevel8ValuesForXml() {
 		given()
 				.config(relaxedValidationConfig)
 				.contentType(ContentType.XML)
@@ -254,9 +252,8 @@ public class DownstreamIntegrationTest {
 		.when()
 				.post(path + V1 + LISTING_HIERARCHY_LEVEL_8_PATH)
 		.then()
-				.statusCode(SC_OK)
-				.body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCTS_LISTINGS_PAGED_200_SCHEMA_JSON))
-				.body(MATCHER_COUNT_PRODUCT_LISTINGS_FROM_PAGED_LIST_JSON, equalTo(1));
+				.statusCode(SC_UNSUPPORTED_MEDIA_TYPE);
+
 	}
 
 	@Test
@@ -291,7 +288,7 @@ public class DownstreamIntegrationTest {
 	}
 
 	@Test
-	public void shouldGetProductsByPostHierarchyLevel8ValuesWithStrokeForXml() {
+	public void shouldGetUnsupportedMediaTypeByPostHierarchyLevel8ValuesWithStrokeForXml() {
 		given()
 				.config(relaxedValidationConfig)
 				.contentType(ContentType.XML)
@@ -300,13 +297,11 @@ public class DownstreamIntegrationTest {
 		.when()
 				.post(path + V1 + LISTING_HIERARCHY_LEVEL_8_PATH)
 		.then()
-				.statusCode(SC_OK)
-				.body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCTS_LISTINGS_PAGED_200_SCHEMA_JSON))
-				.body(MATCHER_COUNT_PRODUCT_LISTINGS_FROM_PAGED_LIST_JSON, equalTo(1));
+				.statusCode(SC_UNSUPPORTED_MEDIA_TYPE);
 	}
 
 	@Test
-	public void shouldGetProductsByPostHierarchyLevel8ValuesWithStrokeAndReplenishmentMethodForXml() {
+	public void shouldGetUnsupportedMediaTypeByPostHierarchyLevel8ValuesWithStrokeAndReplenishmentMethodForXml() {
 		given()
 				.config(relaxedValidationConfig)
 				.contentType(ContentType.XML)
@@ -316,9 +311,7 @@ public class DownstreamIntegrationTest {
 		.when()
 				.post(path + V1 + LISTING_HIERARCHY_LEVEL_8_PATH)
 		.then()
-				.statusCode(SC_OK)
-				.body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCTS_LISTINGS_PAGED_200_SCHEMA_JSON))
-				.body(MATCHER_COUNT_PRODUCT_LISTINGS_FROM_PAGED_LIST_JSON, equalTo(1));
+				.statusCode(SC_UNSUPPORTED_MEDIA_TYPE);
 	}
 
 	@Test
@@ -336,7 +329,7 @@ public class DownstreamIntegrationTest {
 	}
 
 	@Test
-	public void shouldGetProductsByPostStrokeNumberWithColourCodeForXml() {
+	public void shouldGetUnsupportedMediaTypeByPostStrokeNumberWithColourCodeForXml() {
 		given()
 				.config(relaxedValidationConfig)
 				.contentType(ContentType.XML)
@@ -345,9 +338,7 @@ public class DownstreamIntegrationTest {
 		.when()
 				.post(path + V1 + LISTING_STROKE_NUMBER_PATH)
 		.then()
-				.statusCode(SC_OK)
-				.body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCTS_LISTINGS_PAGED_200_SCHEMA_JSON))
-				.body(MATCHER_COUNT_PRODUCT_LISTINGS_FROM_PAGED_LIST_JSON, equalTo(1));
+				.statusCode(SC_UNSUPPORTED_MEDIA_TYPE);
 	}
 
 	@Test
@@ -361,9 +352,7 @@ public class DownstreamIntegrationTest {
 		.when()
 				.post(path + V1 + LISTING_STROKE_NUMBER_PATH)
 		.then()
-				.statusCode(SC_OK)
-				.body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCTS_LISTINGS_PAGED_200_SCHEMA_JSON))
-				.body(MATCHER_COUNT_PRODUCT_LISTINGS_FROM_PAGED_LIST_JSON, equalTo(1));
+				.statusCode(SC_UNSUPPORTED_MEDIA_TYPE);
 	}
 
 	@Test
@@ -381,7 +370,7 @@ public class DownstreamIntegrationTest {
 	}
 
 	@Test
-	public void shouldGetProductsByPostBarcodesForXml() {
+	public void shouldGetUnsupportedMediaTypeProductsByPostBarcodesForXml() {
 		given()
 				.config(relaxedValidationConfig).accept(MediaType.APPLICATION_XML_VALUE).contentType(ContentType.XML)
 				.body(XML_HEADER
@@ -389,10 +378,7 @@ public class DownstreamIntegrationTest {
 		.when()
 				.post(path + V1 + BARCODES_PATH)
 		.then()
-				.statusCode(SC_OK)//.extract().response().prettyPeek();
-				.assertThat().body(matchesXsdInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCTS_200_SCHEMA_XSD))
-				// for xml the size is counting the number of product objects inside products
-				.body(MATCHER_COUNT_PRODUCTS_FROM_LIST_XML, equalTo(1));
+				.statusCode(SC_UNSUPPORTED_MEDIA_TYPE);
 	}
 
 	@Test
@@ -404,13 +390,11 @@ public class DownstreamIntegrationTest {
 		.when()
 				.post(path + V1 + BARCODES_PATH)
 		.then()
-				.statusCode(SC_OK)//.extract().response().prettyPeek();
-				.assertThat().body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCTS_200_SCHEMA_JSON))
-				.body(MATCHER_COUNT_PRODUCTS_FROM_LIST_JSON, equalTo(1));
+				.statusCode(SC_OK);
 	}
 
 	@Test
-	public void shouldGetProductsByPostBarcodesAndStrokeForXml() {
+	public void shouldGetUnsupportedMediaTypeByPostBarcodesAndStrokeForXml() {
 		given()
 				.config(relaxedValidationConfig).accept(MediaType.APPLICATION_XML_VALUE).contentType(ContentType.XML)
 				.body(XML_HEADER
@@ -419,9 +403,7 @@ public class DownstreamIntegrationTest {
 		.when()
 				.post(path + V1 + BARCODES_PATH)
 		.then()
-				.statusCode(SC_OK)//.extract().response().prettyPeek();
-				.assertThat().body(matchesXsdInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCTS_200_SCHEMA_XSD))
-				.body(MATCHER_COUNT_PRODUCTS_FROM_LIST_XML, equalTo(1));
+				.statusCode(SC_UNSUPPORTED_MEDIA_TYPE);
 	}
 
 	@Test
@@ -440,7 +422,7 @@ public class DownstreamIntegrationTest {
 	}
 
 	@Test
-	public void shouldGetProductsByPostBarcodesAndStrokeAndReplenishmentMethodForXml() {
+	public void shouldGetUnsupportedMediaTypeByPostBarcodesAndStrokeAndReplenishmentMethodForXml() {
 		given()
 				.config(relaxedValidationConfig).accept(MediaType.APPLICATION_XML_VALUE).contentType(ContentType.XML)
 				.body(XML_HEADER
@@ -450,9 +432,7 @@ public class DownstreamIntegrationTest {
 		.when()
 				.post(path + V1 + BARCODES_PATH)
 		.then()
-				.statusCode(SC_OK)//.extract().response().prettyPeek();
-				.assertThat().body(matchesXsdInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCTS_200_SCHEMA_XSD))
-				.body(MATCHER_COUNT_PRODUCTS_FROM_LIST_XML, equalTo(1));
+				.statusCode(SC_UNSUPPORTED_MEDIA_TYPE);
 	}
 
 	@Test
@@ -470,7 +450,7 @@ public class DownstreamIntegrationTest {
 	}
 
 	@Test
-	public void shouldGetProductsByPostBarcodesAndColourCodeForXml() {
+	public void shouldGetUnsupportedMediaTypeByPostBarcodesAndColourCodeForXml() {
 		given()
 				.config(relaxedValidationConfig).accept(MediaType.APPLICATION_XML_VALUE).contentType(ContentType.XML)
 				.body(XML_HEADER
@@ -479,9 +459,7 @@ public class DownstreamIntegrationTest {
 		.when()
 				.post(path + V1 + BARCODES_PATH)
 		.then()
-				.statusCode(SC_OK)//.extract().response().prettyPeek();
-				.assertThat().body(matchesXsdInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCTS_200_SCHEMA_XSD))
-				.body(MATCHER_COUNT_PRODUCTS_FROM_LIST_XML, equalTo(1));
+				.statusCode(SC_UNSUPPORTED_MEDIA_TYPE);
 	}
 
 	@Test
@@ -500,7 +478,7 @@ public class DownstreamIntegrationTest {
 	}
 
 	@Test
-	public void shouldGetProductsByPostBarcodesAndStrokeAndColourCodeForXml() {
+	public void shouldGetUnsupportedMediaTypeByPostBarcodesAndStrokeAndColourCodeForXml() {
 		given()
 				.config(relaxedValidationConfig).accept(MediaType.APPLICATION_XML_VALUE).contentType(ContentType.XML)
 				.body(XML_HEADER
@@ -510,9 +488,7 @@ public class DownstreamIntegrationTest {
 		.when()
 				.post(path + V1 + BARCODES_PATH)
 		.then()
-				.statusCode(SC_OK)//.extract().response().prettyPeek();
-				.assertThat().body(matchesXsdInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCTS_200_SCHEMA_XSD))
-				.body(MATCHER_COUNT_PRODUCTS_FROM_LIST_XML, equalTo(1));
+				.statusCode(SC_UNSUPPORTED_MEDIA_TYPE);
 	}
 
 	@Test
@@ -532,7 +508,7 @@ public class DownstreamIntegrationTest {
 	}
 
 	@Test
-	public void shouldGetProductsByPostBarcodesAndStrokeAndColourCodeAndReplenishmentMethodForXml() {
+	public void shouldGetUnsupportedMediaTypeByPostBarcodesAndStrokeAndColourCodeAndReplenishmentMethodForXml() {
 		given()
 				.config(relaxedValidationConfig).accept(MediaType.APPLICATION_XML_VALUE).contentType(ContentType.XML)
 				.body(XML_HEADER
@@ -543,9 +519,7 @@ public class DownstreamIntegrationTest {
 		.when()
 				.post(path + V1 + BARCODES_PATH)
 		.then()
-				.statusCode(SC_OK)//.extract().response().prettyPeek();
-				.assertThat().body(matchesXsdInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCTS_200_SCHEMA_XSD))
-				.body(MATCHER_COUNT_PRODUCTS_FROM_LIST_XML, equalTo(1));
+				.statusCode(SC_UNSUPPORTED_MEDIA_TYPE);
 	}
 
 
@@ -605,9 +579,7 @@ public class DownstreamIntegrationTest {
 				.when()
 				.post(path + V1 + ITEM_PATH)
 				.then()
-				.statusCode(SC_OK)
-				.assertThat().body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCTS_LISTINGS_200_SCHEMA_JSON))
-				.body(MATCHER_COUNT_PRODUCTS_FROM_LIST_JSON, equalTo(1));
+				.statusCode(SC_UNSUPPORTED_MEDIA_TYPE);
 	}
 
 	@Test
