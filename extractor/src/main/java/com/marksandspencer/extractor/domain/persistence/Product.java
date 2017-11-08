@@ -43,7 +43,8 @@ import java.util.Map;
         "size",
         "isEcomExclusive",
         "season",
-        "baseTradeItemFormat"
+        "baseTradeItemFormat",
+        "demandPlanning"
         })
 @XmlType(propOrder =
         {
@@ -66,7 +67,8 @@ import java.util.Map;
         "size",
         "isEcomExclusive",
         "season",
-        "baseTradeItemFormat"
+        "baseTradeItemFormat",
+        "demandPlanning"
         })
 @XmlRootElement(name = "Article")
 // This is the annotation for MongoDB
@@ -170,6 +172,7 @@ public class Product {
     @XStreamAlias("BaseUoM")
     private BaseTradeItemFormat baseTradeItemFormat;
 
+    private List<DemandPlanning> demandPlanning;
 
     private ProductLife productLife;
 
@@ -349,6 +352,14 @@ public class Product {
         this.productLife = productLife;
     }
 
+    public List<DemandPlanning> getDemandPlanning() {
+        return demandPlanning;
+    }
+
+    public void setDemandPlanning(List<DemandPlanning> demandPlanning) {
+        this.demandPlanning = demandPlanning;
+    }
+
 
     @Override
     public boolean equals(final Object o) {
@@ -386,6 +397,7 @@ public class Product {
                 .append(isEcomExclusive, product.isEcomExclusive)
                 .append(baseTradeItemFormat, product.baseTradeItemFormat)
                 .append(productLife, product.productLife)
+                .append(demandPlanning, product.demandPlanning)
                 .isEquals();
     }
 
@@ -416,6 +428,7 @@ public class Product {
                 .append(season)
                 .append(baseTradeItemFormat)
                 .append(productLife)
+                .append(demandPlanning)
                 .toHashCode();
     }
 
@@ -463,6 +476,44 @@ public class Product {
 
     public void setBaseTradeItemFormat(final BaseTradeItemFormat baseTradeItemFormat) {
         this.baseTradeItemFormat = baseTradeItemFormat;
+    }
+
+    public static class DemandPlanning {
+        public enum Status {
+            ACTIVE,
+            INACTIVE,
+            NOT_PLANNED
+        }
+
+        private String country;
+
+        private Status status;
+
+        private String activationDate;
+
+        public String getCountry() {
+            return country;
+        }
+
+        public void setCountry(String country) {
+            this.country = country;
+        }
+
+        public Status getStatus() {
+            return status;
+        }
+
+        public void setStatus(Status status) {
+            this.status = status;
+        }
+
+        public String getActivationDate() {
+            return activationDate;
+        }
+
+        public void setActivationDate(String activationDate) {
+            this.activationDate = activationDate;
+        }
     }
 
     public static class Description {
