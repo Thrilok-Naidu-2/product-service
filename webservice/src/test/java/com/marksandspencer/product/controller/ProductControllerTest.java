@@ -252,7 +252,7 @@ public class ProductControllerTest {
 	}
 
     @Test
-    public void shouldGetUnsupportedMediaTypeForGetProductByProductIdForXml() {
+    public void shouldGetNotAcceptableForGetProductByProductIdForXml() {
         when(productService.getProductByProductId(PRODUCT_ID)).thenReturn(defaultProduct);
 
         given()
@@ -350,7 +350,7 @@ public class ProductControllerTest {
 	}
 
     @Test
-    public void shouldGetUnsupportedMediaTypeForGetProductByBarcodeAndStatusForXml() {
+    public void shouldGetNotAcceptableForGetProductByBarcodeAndStatusForXml() {
 	    when(productService.getProductByBarcodeAndStatus(BARCODE, STATUS)).thenReturn(defaultProduct);
 
 	    given()
@@ -378,7 +378,7 @@ public class ProductControllerTest {
 	}
 
 	@Test
-	public void shouldGetUnsupportedMediaTypeForGetProductByBarcodeForXml() {
+	public void shouldGetNotAcceptableForGetProductByBarcodeForXml() {
 		when(productService.getProductByBarcodeAndStatus(BARCODE, null)).thenReturn(defaultProduct);
 
 		given()
