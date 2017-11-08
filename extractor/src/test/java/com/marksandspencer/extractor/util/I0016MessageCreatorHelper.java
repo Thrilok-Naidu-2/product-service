@@ -46,6 +46,7 @@ public class I0016MessageCreatorHelper {
         article.setSeason(createSeasons());
         article.setPeriodIndicator("M");
         article.setTotalShelfLife("10");
+        article.setDemandPlanning(createDemandPlanning());
         return article;
     }
 
@@ -68,6 +69,14 @@ public class I0016MessageCreatorHelper {
         seasons.add(new I0016Message.Season(Product.SeasonCode.AU.name(), "2017"));
         seasons.add(new I0016Message.Season(Product.SeasonCode.WI.name(), "2017"));
         return seasons;
+    }
+
+    public static List<I0016Message.DemandPlanning> createDemandPlanning() {
+        List<I0016Message.DemandPlanning> demandPlanning = new ArrayList();
+        demandPlanning.add(new I0016Message.DemandPlanning("Z100", "ND", "20161114"));
+        demandPlanning.add(new I0016Message.DemandPlanning("Z101", "ND", "20161114"));
+        demandPlanning.add(new I0016Message.DemandPlanning("Z100", "ND", "00000000"));
+        return demandPlanning;
     }
 
     public static List<I0016Message.Uom> createUomList() {

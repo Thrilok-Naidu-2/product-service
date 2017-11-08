@@ -8,7 +8,7 @@
 * increased CPU to process load
 * altered cpu - 2
 * altered cpu - 2
-* altered memory - 4
+* altered memory - 4 
 * dev cluster
 * altered memory
 * using free cluster
@@ -19,7 +19,8 @@
 * rerun - logs on 
 * run extractor on prod with log extractor
 * point extractor back to Run4
-* temporary cpu downgrade 3    
+* temporary cpu downgrade 3     
 * stack test fix
 * rerun extractor for staging 2
-  
+* stack test 
+ 
