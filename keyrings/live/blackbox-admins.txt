@@ -12,5 +12,6 @@ robert.mcsorley@marks-and-spencer.com
 sachin.shetty@marksandspencer.com
 sean.oneill@marksandspencer.com
 steven.gonsalvez@marksandspencer.com
+suresh.ramadoss@tcs.com
 vikram.kamath@marks-and-spencer.com
 zak.bowyer@marks-and-spencer.com
