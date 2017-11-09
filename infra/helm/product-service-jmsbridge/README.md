@@ -47,7 +47,7 @@ needs to be present - This is to emulate the concourse pipeline of fetching the 
     
 ### To run the install instead of upgrade
 
-``helm install ./infra/helm/product-jmsbridge --name=product-jmsbridge --values=./infra/helm/product-jmsbridge/values_dev.yaml --set dockerTag=1.0.10 --debug --tiller-namespace centralservices``
+``helm install ./infra/helm/product-service-jmsbridge --name=product-service-jmsbridge --values=./infra/helm/product-service-jmsbridge/values_dev.yaml --set dockerTag=1.0.10 --debug --tiller-namespace centralservices``
 
 > sometimes the helm deploy fails with the error , for which there is no inference
 
