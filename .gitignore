@@ -52,3 +52,6 @@ api-console/bower_components
 api-console/build
 api-console/node_modules
 /stackTest/src/stackTest/resources/productservice_keystore.jks
+/infra/helm/product-service-jmsbridge/credentials_dev.yaml
+/infra/helm/product-service-jmsbridge/credentials_prod.yaml
+/infra/helm/product-service-jmsbridge/credentials_stage.yaml
