@@ -81,6 +81,7 @@ spring:
 #      username: staging-account-01
 #      collectionName: Product_V1
       host: dev-es-azure-eun-0001-shard-00-00-o2trl.azure.mongodb.net
+      port: 27017
       username: botman
       database: stage-es-0001
       authentication-database: admin
@@ -112,10 +113,11 @@ spring:
 #      username: registry-account-01
 #      collectionName: Product_V1
       host: dev-es-azure-eun-0001-shard-00-00-o2trl.azure.mongodb.net
+      port: 27017
       username: botman
       database: dev-es-0001
       authentication-database: admin
-      collectionName: Product_V1_at_test
+      collectionName: Product_V1
 
 security:
   azureConn: true
@@ -124,7 +126,7 @@ kafka:
   bootstrap-server: 51.140.97.12:9092
   timeout: 10000
   topic: I0016
-  group: productextractor_06_atlas
+  group: productextractor_07_atlas
   concurrency: 2
   handler:
     baseProductUrl: product-service.dev.platform.mnscorp.net

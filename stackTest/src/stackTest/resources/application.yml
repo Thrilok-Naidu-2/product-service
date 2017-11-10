@@ -23,9 +23,12 @@ spring:
   profiles: dev
   data:
     mongodb:
-      host: registry-account-01.documents.azure.com
-      port: 10250
-      username: registry-account-01
+      host: dev-es-azure-eun-0001-shard-00-00-o2trl.azure.mongodb.net
+      port: 27017
+      username: botman
+      database: dev-es-0001
+      authentication-database: admin
+      collectionName: Product_V1
 product:
   endpoint: http://product-service.dev.platform.mnscorp.net
 mq:
@@ -35,9 +38,12 @@ spring:
   profiles: stage
   data:
     mongodb:
-      host: staging-account-01.documents.azure.com
-      port: 10255
-      username: staging-account-01
+      host: dev-es-azure-eun-0001-shard-00-00-o2trl.azure.mongodb.net
+      port: 27017
+      username: botman
+      database: stage-es-0001
+      authentication-database: admin
+      collectionName: Product_V1_at_test
 product:
   endpoint: http://product-service-stage.dev.platform.mnscorp.net
 mq:
