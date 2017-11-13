@@ -31,7 +31,7 @@
 				"Perishables",
 				"FoodsNonPerishables",
 				"HouseholdGoods",
-				"Pick&Mix",
+				"PickAndMix",
 				"RawMaterials",
 				"MadeInStore",
 				"FoodCoupons",
@@ -103,10 +103,10 @@
 			]
 		},
 		"AssortmentListType": {
-			"description": "Defines whether the article is foods, Clothing&Home or both. Used to filter. Mapping I0016/ArticleHeader/AssortmentListType. A = C&H, B=Food, C=Outlet",
+			"description": "Defines whether the article is foods, ClothingAndHome or both. Used to filter. Mapping I0016/ArticleHeader/AssortmentListType. A = ClothingAndHome, B=Food, C=Outlet",
 			"type": "string",
 			"enum": [
-				"C&H",
+				"ClothingAndHome",
 				"Foods",
 				"Outlet"
 			]
@@ -234,7 +234,7 @@
 			}
 		},
 		"strokeDesc": {
-			"description": "Tactical - as we should have a style & colour grouping. This is  the description of the parent storke ",
+			"description": "Tactical - as we should have a style and colour grouping. This is  the description of the parent storke ",
 			"type": "array",
 			"items": {
 				"type": "object",
