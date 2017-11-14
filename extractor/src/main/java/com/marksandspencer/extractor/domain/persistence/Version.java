@@ -23,11 +23,11 @@ public class Version {
 
     private String grossWeight;
 
-    private int unitNetWeight;
+    private double unitNetWeight;
 
-    private int drainedWeight;
+    private double drainedWeight;
 
-    private int unitsOfWeight;
+    private String unitsOfWeight;
 
     private Barcodes barcodes;
 
@@ -97,27 +97,27 @@ public class Version {
         this.grossWeight = grossWeight;
     }
 
-    public int getUnitNetWeight() {
+    public double getUnitNetWeight() {
         return unitNetWeight;
     }
 
-    public void setUnitNetWeight(int unitNetWeight) {
+    public void setUnitNetWeight(double unitNetWeight) {
         this.unitNetWeight = unitNetWeight;
     }
 
-    public int getDrainedWeight() {
+    public double getDrainedWeight() {
         return drainedWeight;
     }
 
-    public void setDrainedWeight(int drainedWeight) {
+    public void setDrainedWeight(double drainedWeight) {
         this.drainedWeight = drainedWeight;
     }
 
-    public int getUnitsOfWeight() {
+    public String getUnitsOfWeight() {
         return unitsOfWeight;
     }
 
-    public void setUnitsOfWeight(int unitsOfWeight) {
+    public void setUnitsOfWeight(String unitsOfWeight) {
         this.unitsOfWeight = unitsOfWeight;
     }
 
