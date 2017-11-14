@@ -1,0 +1,336 @@
+package com.marksandspencer.extractor.domain.persistence;
+
+import org.apache.commons.lang3.builder.EqualsBuilder;
+import org.apache.commons.lang3.builder.HashCodeBuilder;
+
+import java.util.List;
+
+public class Version {
+
+    private int version;
+
+    private String depth;
+
+    private String height;
+
+    private String width;
+
+    private String unitsOfDimension;
+
+    private String volume;
+
+    private String unitsOfVolume;
+
+    private String grossWeight;
+
+    private int unitNetWeight;
+
+    private int drainedWeight;
+
+    private int unitsOfWeight;
+
+    private Barcodes barcodes;
+
+    private ComparativePricing comparativePricing;
+
+    public int getVersion() {
+        return version;
+    }
+
+    public void setVersion(int version) {
+        this.version = version;
+    }
+
+    public String getDepth() {
+        return depth;
+    }
+
+    public void setDepth(String depth) {
+        this.depth = depth;
+    }
+
+    public String getHeight() {
+        return height;
+    }
+
+    public void setHeight(String height) {
+        this.height = height;
+    }
+
+    public String getWidth() {
+        return width;
+    }
+
+    public void setWidth(String width) {
+        this.width = width;
+    }
+
+    public String getUnitsOfDimension() {
+        return unitsOfDimension;
+    }
+
+    public void setUnitsOfDimension(String unitsOfDimension) {
+        this.unitsOfDimension = unitsOfDimension;
+    }
+
+    public String getVolume() {
+        return volume;
+    }
+
+    public void setVolume(String volume) {
+        this.volume = volume;
+    }
+
+    public String getUnitsOfVolume() {
+        return unitsOfVolume;
+    }
+
+    public void setUnitsOfVolume(String unitsOfVolume) {
+        this.unitsOfVolume = unitsOfVolume;
+    }
+
+    public String getGrossWeight() {
+        return grossWeight;
+    }
+
+    public void setGrossWeight(String grossWeight) {
+        this.grossWeight = grossWeight;
+    }
+
+    public int getUnitNetWeight() {
+        return unitNetWeight;
+    }
+
+    public void setUnitNetWeight(int unitNetWeight) {
+        this.unitNetWeight = unitNetWeight;
+    }
+
+    public int getDrainedWeight() {
+        return drainedWeight;
+    }
+
+    public void setDrainedWeight(int drainedWeight) {
+        this.drainedWeight = drainedWeight;
+    }
+
+    public int getUnitsOfWeight() {
+        return unitsOfWeight;
+    }
+
+    public void setUnitsOfWeight(int unitsOfWeight) {
+        this.unitsOfWeight = unitsOfWeight;
+    }
+
+    public Barcodes getBarcodes() {
+        return barcodes;
+    }
+
+    public void setBarcodes(Barcodes barcodes) {
+        this.barcodes = barcodes;
+    }
+
+    public ComparativePricing getComparativePricing() {
+        return comparativePricing;
+    }
+
+    public void setComparativePricing(ComparativePricing comparativePricing) {
+        this.comparativePricing = comparativePricing;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+
+        if (o == null || getClass() != o.getClass()) return false;
+
+        Version version1 = (Version) o;
+
+        return new EqualsBuilder()
+                .append(version, version1.version)
+                .append(unitNetWeight, version1.unitNetWeight)
+                .append(drainedWeight, version1.drainedWeight)
+                .append(unitsOfWeight, version1.unitsOfWeight)
+                .append(depth, version1.depth)
+                .append(height, version1.height)
+                .append(width, version1.width)
+                .append(unitsOfDimension, version1.unitsOfDimension)
+                .append(volume, version1.volume)
+                .append(unitsOfVolume, version1.unitsOfVolume)
+                .append(grossWeight, version1.grossWeight)
+                .append(barcodes, version1.barcodes)
+                .append(comparativePricing, version1.comparativePricing)
+                .isEquals();
+    }
+
+    @Override
+    public int hashCode() {
+        return new HashCodeBuilder(17, 37)
+                .append(version)
+                .append(depth)
+                .append(height)
+                .append(width)
+                .append(unitsOfDimension)
+                .append(volume)
+                .append(unitsOfVolume)
+                .append(grossWeight)
+                .append(unitNetWeight)
+                .append(drainedWeight)
+                .append(unitsOfWeight)
+                .append(barcodes)
+                .append(comparativePricing)
+                .toHashCode();
+    }
+
+    @Override
+    public String toString() {
+        return "Version{"
+                + "version=" + version
+                + ", depth='" + depth + '\''
+                + ", height='" + height + '\''
+                + ", width='" + width + '\''
+                + ", unitsOfDimension='" + unitsOfDimension + '\''
+                + ", volume='" + volume + '\''
+                + ", unitsOfVolume='" + unitsOfVolume + '\''
+                + ", grossWeight='" + grossWeight + '\''
+                + ", unitNetWeight=" + unitNetWeight
+                + ", drainedWeight=" + drainedWeight
+                + ", unitsOfWeight=" + unitsOfWeight
+                + ", barcodes=" + barcodes
+                + ", comparativePricing=" + comparativePricing
+                + '}';
+    }
+
+    public static class Barcodes {
+
+        private List<String> shortCode;
+
+        private List<String> ean13;
+
+        private List<String> ean8;
+
+        private List<String> upc;
+
+        public List<String> getShortCode() {
+            return shortCode;
+        }
+
+        public void setShortCode(List<String> shortCode) {
+            this.shortCode = shortCode;
+        }
+
+        public List<String> getEan13() {
+            return ean13;
+        }
+
+        public void setEan13(List<String> ean13) {
+            this.ean13 = ean13;
+        }
+
+        public List<String> getEan8() {
+            return ean8;
+        }
+
+        public void setEan8(List<String> ean8) {
+            this.ean8 = ean8;
+        }
+
+        public List<String> getUpc() {
+            return upc;
+        }
+
+        public void setUpc(List<String> upc) {
+            this.upc = upc;
+        }
+
+
+        @Override
+        public boolean equals(Object o) {
+            if (this == o) return true;
+
+            if (o == null || getClass() != o.getClass()) return false;
+
+            Barcodes barcodes = (Barcodes) o;
+
+            return new EqualsBuilder()
+                    .append(shortCode, barcodes.shortCode)
+                    .append(ean13, barcodes.ean13)
+                    .append(ean8, barcodes.ean8)
+                    .append(upc, barcodes.upc)
+                    .isEquals();
+        }
+
+        @Override
+        public int hashCode() {
+            return new HashCodeBuilder(17, 37)
+                    .append(shortCode)
+                    .append(ean13)
+                    .append(ean8)
+                    .append(upc)
+                    .toHashCode();
+        }
+
+        @Override
+        public String toString() {
+            return "Barcodes{"
+                    + "shortCode=" + shortCode
+                    + ", ean13=" + ean13
+                    + ", ean8=" + ean8
+                    + ", upc=" + upc
+                    + '}';
+        }
+    }
+
+    public static class ComparativePricing {
+
+        private int value;
+
+        private String unitsOfComparison;
+
+        public int getValue() {
+            return value;
+        }
+
+        public void setValue(int value) {
+            this.value = value;
+        }
+
+        public String getUnitsOfComparison() {
+            return unitsOfComparison;
+        }
+
+        public void setUnitsOfComparison(String unitsOfComparison) {
+            this.unitsOfComparison = unitsOfComparison;
+        }
+
+        @Override
+        public boolean equals(Object o) {
+            if (this == o) return true;
+
+            if (o == null || getClass() != o.getClass()) return false;
+
+            ComparativePricing that = (ComparativePricing) o;
+
+            return new EqualsBuilder()
+                    .append(value, that.value)
+                    .append(unitsOfComparison, that.unitsOfComparison)
+                    .isEquals();
+        }
+
+        @Override
+        public int hashCode() {
+            return new HashCodeBuilder(17, 37)
+                    .append(value)
+                    .append(unitsOfComparison)
+                    .toHashCode();
+        }
+
+        @Override
+        public String toString() {
+            return "ComparativePricing{"
+                    + "value=" + value
+                    + ", unitsOfComparison='" + unitsOfComparison + '\''
+                    + '}';
+        }
+    }
+
+}
