@@ -7,6 +7,7 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.fasterxml.jackson.annotation.JsonValue;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.marksandspencer.utils.json.serializer.CustomInstantIsoSerializer;
+import com.thoughtworks.xstream.annotations.XStreamAlias;
 import org.apache.commons.lang.builder.ToStringBuilder;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
@@ -50,8 +51,9 @@ import java.util.Map;
         "ecomExclusive",
         "season",
         "productLife",
-        "demandPlanning"
-        })
+        "demandPlanning",
+        "groups"
+})
 @XmlType(propOrder = {
         "productId",
         "productDescriptions",
@@ -74,8 +76,9 @@ import java.util.Map;
         "ecomExclusive",
         "season",
         "productLife",
-        "demandPlanning"
-        })
+        "demandPlanning",
+        "groups"
+})
 @XmlRootElement(name = "product")
 /*
  The @Field annotations are the field names in the Mongo database we want to interact with.
@@ -156,6 +159,17 @@ public class Product {
 
     @JsonProperty()
     private List<DemandPlanning> demandPlanning;
+
+    @JsonProperty
+    private ProductGroups groups;
+
+    public ProductGroups getGroups() {
+        return groups;
+    }
+
+    public void setGroups(ProductGroups groups) {
+        this.groups = groups;
+    }
 
     public String getProductId() {
         return productId;
@@ -477,14 +491,13 @@ public class Product {
     /**
      * This class is a specific map in the database and these fields are an enum in the extractor.
      * However to respond in the correct XML format was not working.
-     *
      */
     @XmlType(propOrder = {
             "upc",
             "ean13",
             "ean8",
             "shortCode"
-            })
+    })
     @XmlRootElement(name = "Barcodes")
     public static class Barcodes {
 
@@ -563,7 +576,7 @@ public class Product {
             "primarySizePosition",
             "secondarySizeDesc",
             "secondarySizePosition"
-            })
+    })
     @XmlRootElement(name = "size")
     public static class Size {
 
@@ -682,8 +695,7 @@ public class Product {
         /**
          * Map the string values of ProductType types to the enum.
          *
-         * @param value
-         * 		string name of the state
+         * @param value string name of the state
          * @return State enum matching the ProductType type
          */
         @JsonCreator
@@ -730,8 +742,7 @@ public class Product {
         /**
          * Map the string values of ProductType types to the enum.
          *
-         * @param value
-         * 		string name of the state
+         * @param value string name of the state
          * @return State enum matching the ProductType type
          */
         @JsonCreator
@@ -775,8 +786,7 @@ public class Product {
         /**
          * Map the string values of Base Trade Item Format to the enum.
          *
-         * @param value
-         * 		string name of the base trade item format type
+         * @param value string name of the base trade item format type
          * @return State enum matching the base trade item format type
          */
         @JsonCreator
@@ -797,7 +807,7 @@ public class Product {
     @XmlType(propOrder = {
             "totalShelfLife",
             "periodIndicator"
-                            })
+    })
     @XmlRootElement(name = "productLife")
     public static class ProductLife {
         @JsonProperty(value = "totalShelfLife")
@@ -856,5 +866,4 @@ public class Product {
                     .toString();
         }
     }
-
 }

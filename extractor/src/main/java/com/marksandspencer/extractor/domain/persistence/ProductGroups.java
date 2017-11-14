@@ -89,11 +89,11 @@ public class ProductGroups {
         }
 
         /**
-         * Map the string values of ProductType types to the enum.
+         * Map the string values of ProductGroups types to the enum.
          *
          * @param value
          * 		string name of the state
-         * @return State enum matching the ProductType type
+         * @return State enum matching the ProductGroups type
          */
         @JsonCreator
         public static OrderType fromValue(final String value) {

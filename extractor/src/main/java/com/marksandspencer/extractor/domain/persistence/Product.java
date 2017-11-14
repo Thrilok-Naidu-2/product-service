@@ -24,51 +24,53 @@ import java.util.Map;
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @JsonPropertyOrder(
         {
-        "productId",
-        "productCategory",
-        "parentProductId",
-        "merchandiseCat",
-        "barcodes",
-        "status",
-        "assortmentListType",
-        "productType",
-        "createdTimestamp",
-        "strokeNumber",
-        "hierarchyLevel8",
-        "colourCode",
-        "colourDesc",
-        "outletProduct",
-        "productCustomTax",
-        "productDescriptions",
-        "size",
-        "isEcomExclusive",
-        "season",
-        "baseTradeItemFormat",
-        "demandPlanning"
+                "productId",
+                "productCategory",
+                "parentProductId",
+                "merchandiseCat",
+                "barcodes",
+                "status",
+                "assortmentListType",
+                "productType",
+                "createdTimestamp",
+                "strokeNumber",
+                "hierarchyLevel8",
+                "colourCode",
+                "colourDesc",
+                "outletProduct",
+                "productCustomTax",
+                "productDescriptions",
+                "size",
+                "isEcomExclusive",
+                "season",
+                "baseTradeItemFormat",
+                "demandPlanning",
+                "groups"
         })
 @XmlType(propOrder =
         {
-        "productId",
-        "productCategory",
-        "parentProductId",
-        "merchandiseCat",
-        "barcodes",
-        "status",
-        "assortmentListType",
-        "productType",
-        "createdTimestamp",
-        "strokeNumber",
-        "hierarchyLevel8",
-        "colourCode",
-        "colourDesc",
-        "outletProduct",
-        "productCustomTax",
-        "productDescriptions",
-        "size",
-        "isEcomExclusive",
-        "season",
-        "baseTradeItemFormat",
-        "demandPlanning"
+                "productId",
+                "productCategory",
+                "parentProductId",
+                "merchandiseCat",
+                "barcodes",
+                "status",
+                "assortmentListType",
+                "productType",
+                "createdTimestamp",
+                "strokeNumber",
+                "hierarchyLevel8",
+                "colourCode",
+                "colourDesc",
+                "outletProduct",
+                "productCustomTax",
+                "productDescriptions",
+                "size",
+                "isEcomExclusive",
+                "season",
+                "baseTradeItemFormat",
+                "demandPlanning",
+                "groups"
         })
 @XmlRootElement(name = "Article")
 // This is the annotation for MongoDB
@@ -175,6 +177,9 @@ public class Product {
     private List<DemandPlanning> demandPlanning;
 
     private ProductLife productLife;
+
+    @JsonProperty
+    private ProductGroups groups;
 
     public String getProductId() {
         return productId;
@@ -360,6 +365,13 @@ public class Product {
         this.demandPlanning = demandPlanning;
     }
 
+    public ProductGroups getGroups() {
+        return groups;
+    }
+
+    public void setGroups(ProductGroups groups) {
+        this.groups = groups;
+    }
 
     @Override
     public boolean equals(final Object o) {
@@ -398,6 +410,7 @@ public class Product {
                 .append(baseTradeItemFormat, product.baseTradeItemFormat)
                 .append(productLife, product.productLife)
                 .append(demandPlanning, product.demandPlanning)
+                .append(groups, product.groups)
                 .isEquals();
     }
 
@@ -429,6 +442,7 @@ public class Product {
                 .append(baseTradeItemFormat)
                 .append(productLife)
                 .append(demandPlanning)
+                .append(groups)
                 .toHashCode();
     }
 
@@ -459,6 +473,7 @@ public class Product {
                 + ", season='" + season + '\''
                 + ", baseTradeItemFormat='" + baseTradeItemFormat + '\''
                 + ", productLife='" + productLife + '\''
+                + ", groups='" + groups + '\''
                 + '}';
     }
 
@@ -901,6 +916,7 @@ public class Product {
             return this.value;
         }
     }
+
 
     @XmlEnum
     public enum AssortmentListType {

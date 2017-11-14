@@ -189,6 +189,17 @@ public class I0016Message {
         @XStreamImplicit(itemFieldName = "Site")
         private List<DemandPlanning> demandPlanning;
 
+        @XStreamAlias("OrderType")
+        private String orderType;
+
+        public String getOrderType() {
+            return orderType;
+        }
+
+        public void setOrderType(String orderType) {
+            this.orderType = orderType;
+        }
+
         public String getArticleNo() {
             return articleNo;
         }
@@ -562,22 +573,22 @@ public class I0016Message {
     }
 
     public static class Season {
-		@XStreamAlias("Season")
-		private String season;
+        @XStreamAlias("Season")
+        private String season;
 
-		@JsonProperty
-		@XStreamAlias("SeasonYear")
-		private String seasonYear;
+        @JsonProperty
+        @XStreamAlias("SeasonYear")
+        private String seasonYear;
 
-		public Season(final String season, final String year) {
-			this.setSeason(season);
-			this.setSeasonYear(year);
+        public Season(final String season, final String year) {
+            this.setSeason(season);
+            this.setSeasonYear(year);
 
-		}
+        }
 
-		public String toString() {
-			return  getSeason() + getSeasonYear();
-		}
+        public String toString() {
+            return  getSeason() + getSeasonYear();
+        }
 
         public String getSeason() {
             return season;

@@ -48,10 +48,13 @@ public class I0016UpdateParser {
             final ProductCustomTax productCustomTax = createProductCustomTax(article);
             final ProductRestrictions productRestrictions = createProductRestrictions(article);
             final ProductSeason productSeason = createSeason(article);
+            final ProductGroups productGroups = createProductGroups(article);
 
             product.setProductCustomTax(productCustomTax);
             product.setProductRestrictions(productRestrictions);
             product.setSeason(productSeason);
+            product.setGroups(productGroups);
+
             return product;
         } catch (Exception e) {
             logger.error("Article could not be parsed", e);
@@ -81,6 +84,14 @@ public class I0016UpdateParser {
         productRestrictions.setAlcoholIndicator(article.containsAlcohol());
         return productRestrictions;
     }
+
+    private ProductGroups createProductGroups(final I0016Message.Article article) {
+        final ProductGroups productGroups = new ProductGroups();
+
+        productGroups.setOrderType((ProductConstants.orderTypeMap.get(article.getOrderType()) == null ? ProductGroups.OrderType.OTHER : ProductConstants.orderTypeMap.get(article.getOrderType())));
+        return productGroups;
+    }
+
 
 
     private ProductSeason createSeason(final I0016Message.Article article) {
