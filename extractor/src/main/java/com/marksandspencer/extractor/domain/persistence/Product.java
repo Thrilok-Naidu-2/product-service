@@ -175,8 +175,7 @@ public class Product {
     private BaseTradeItemFormat baseTradeItemFormat;
 
     @JsonProperty
-    @XStreamAlias("*****")
-    private Version version;
+    private List<Version> version;
 
     private List<DemandPlanning> demandPlanning;
 
@@ -366,11 +365,11 @@ public class Product {
         this.demandPlanning = demandPlanning;
     }
 
-    public Version getVersion() {
+    public List<Version> getVersion() {
         return version;
     }
 
-    public void setVersion(Version version) {
+    public void setVersion(List<Version> version) {
         this.version = version;
     }
 
