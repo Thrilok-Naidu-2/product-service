@@ -13,7 +13,8 @@
 			"enum": [
 				"SingleArticle",
 				"SalesSet",
-				"VariantArticle"
+				"VariantArticle",
+				"NotDefined"
 			]
 		},
 		"parentProductId": {
@@ -55,7 +56,8 @@
 				"PackagingMatforEDC",
 				"Consumables",
 				"ReferenceProduct",
-				"Other"
+				"Other",
+				"NotDefined"
 			]
 		},
 		"productDescriptions": {
@@ -69,7 +71,8 @@
 						"type": "string",
 						"enum": [
 							"LONG",
-							"TILL"
+							"TILL",
+							"NotDefined"
 						]
 					},
 					"description": {
@@ -99,7 +102,8 @@
 			"enum": [
 				"EA",
 				"KGM",
-				"UNKNOWN"
+				"UNKNOWN",
+				"NotDefined"
 			]
 		},
 		"AssortmentListType": {
@@ -108,7 +112,8 @@
 			"enum": [
 				"ClothingAndHome",
 				"Foods",
-				"Outlet"
+				"Outlet",
+				"NotDefined"
 			]
 		},
 		"status": {
@@ -123,7 +128,8 @@
 				"05",
 				"06",
 				"07",
-				"08"
+				"08",
+				"NotDefined"
 			]
 		},
 		"strokeNumber": {
@@ -197,7 +203,8 @@
 						"Spring",
 						"Summer",
 						"Autumn",
-						"Winter"
+						"Winter",
+						"NotDefined"
 					]
 				},
 				"year": {
@@ -266,7 +273,8 @@
 						"description": "Defines which colour chart is used MandS, Pantone",
 						"type": "string",
 						"enum": [
-							"MandS"
+							"MandS",
+							"NotDefined"
 						],
 						"default": "MandS"
 					},
@@ -304,7 +312,8 @@
 						"Day",
 						"Week",
 						"Month",
-						"Year"
+						"Year",
+						"NotDefined"
 					],
 					"default": "Day"
 				}
@@ -373,7 +382,8 @@
 							"IE",
 							"FR",
 							"NL",
-							"BE"
+							"BE",
+							"NotDefined"
 						]
 					},
 					"status": {
@@ -382,7 +392,8 @@
 						"enum": [
 							"Active",
 							"Inactive",
-							"Not Planned"
+							"Not Planned",
+							"NotDefined"
 						]
 					},
 					"activationDate": {
@@ -397,7 +408,7 @@
 			}
 		},
 		"version": {
-			"description": "defines consumable product dimensions, barcode and packaging",
+			"description": "defines consumable product dimensions, barcode and packaging - where UOM.UoM = Article.BaseUoM",
 			"type": "array",
 			"items": {
 				"type": "object",
@@ -541,7 +552,8 @@
 					"type": "string",
 					"enum": [
 						"Unit",
-						"DisplayPack"
+						"DisplayPack",
+						"NotDefined"
 					]
 				}
 			}
@@ -750,7 +762,8 @@
 						"Catchweight",
 						"LooseItem",
 						"LooseWeighed",
-						"Sliced"
+						"Sliced",
+						"NotDefined"
 					]
 				}
 			}
@@ -770,7 +783,8 @@
 						"Flowers",
 						"Hospitality",
 						"EnergyProducts",
-						"ChilledHampers"
+						"ChilledHampers",
+						"NotDefined"
 					]
 				}
 			}

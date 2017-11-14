@@ -24,7 +24,8 @@
 						"enum": [
 							"InnerPack",
 							"OuterPack",
-							"DisplayPack"
+							"DisplayPack",
+							"NotDefined"
 						]
 					},
 					"quantityUnits": {
