@@ -67,7 +67,11 @@ public class ProductGroups {
         DEPOSIT_PAID("Deposit Paid"),
         PERSONALISED("Personalised"),
         MADE_TO_MEASURE("Made to measure"),
-        OTHER("Other");
+        MTO_FURNITURE("MTO Furniture"),
+        FLOWERS("Flowers"),
+        HOSPITALITY("Hospitality"),
+        ENERGY_PRODUCTS("Energy Products"),
+        CHILLED_HAMPERS("Chilled Hampers");
 
         private String value;
 
@@ -84,10 +88,10 @@ public class ProductGroups {
         }
 
         /**
-         * Map the string values of ProductGroups types to the enum.
+         * Map the string values of OrderType types to the enum.
          *
          * @param value string name of the state
-         * @return State enum matching the ProductGroups type
+         * @return State enum matching the OrderType type
          */
         @JsonCreator
         public static OrderType fromValue(final String value) {

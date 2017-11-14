@@ -46,7 +46,8 @@ import java.util.Map;
         "size",
         "ecomExclusive",
         "season",
-        "baseTradeItemFormat"
+        "baseTradeItemFormat",
+        "groups"
         })
 @Document(collection = "#{applicationConfig.getCollectionName()}")
 public class Product {
@@ -129,6 +130,9 @@ public class Product {
 
     @JsonProperty
     private List<Product.DemandPlanning> demandPlanning;
+
+    @JsonProperty
+    private ProductGroups groups;
 
     public BaseTradeItemFormat getBaseTradeItemFormat() {
         return baseTradeItemFormat;
@@ -314,6 +318,14 @@ public class Product {
 
     public void setDemandPlanning(List<DemandPlanning> demandPlanning) {
         this.demandPlanning = demandPlanning;
+    }
+
+    public ProductGroups getGroups() {
+        return groups;
+    }
+
+    public void setGroups(ProductGroups groups) {
+        this.groups = groups;
     }
 
     @Override

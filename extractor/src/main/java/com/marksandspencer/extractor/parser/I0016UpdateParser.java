@@ -89,7 +89,7 @@ public class I0016UpdateParser {
     private ProductGroups createProductGroups(final I0016Message.Article article) {
         final ProductGroups productGroups = new ProductGroups();
 
-        productGroups.setOrderType((ProductConstants.orderTypeMap.get(article.getOrderType()) == null ? ProductGroups.OrderType.OTHER : ProductConstants.orderTypeMap.get(article.getOrderType())));
+        productGroups.setOrderType((ProductConstants.orderTypeMap.get(trimField(article.getOrderType()))));
         return productGroups;
     }
 
