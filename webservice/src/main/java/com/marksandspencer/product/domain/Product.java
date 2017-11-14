@@ -50,7 +50,8 @@ import java.util.Map;
         "ecomExclusive",
         "season",
         "productLife",
-        "demandPlanning"
+        "demandPlanning",
+        "version"
         })
 @XmlType(propOrder = {
         "productId",
@@ -74,7 +75,8 @@ import java.util.Map;
         "ecomExclusive",
         "season",
         "productLife",
-        "demandPlanning"
+        "demandPlanning",
+        "version"
         })
 @XmlRootElement(name = "product")
 /*
@@ -156,6 +158,9 @@ public class Product {
 
     @JsonProperty()
     private List<DemandPlanning> demandPlanning;
+
+    @JsonProperty()
+    private List<Version> version;
 
     public String getProductId() {
         return productId;
@@ -430,6 +435,17 @@ public class Product {
                 + ", baseTradeItemFormat" + baseTradeItemFormat + '\''
                 + ", productLife" + productLife + '\''
                 + '}';
+    }
+
+
+    @XmlElement(name = "version", type = DemandPlanning.class)
+    @XmlElementWrapper(name = "version")
+    public List<Version> getVersion() {
+        return version;
+    }
+
+    public void setVersion(List<Version> version) {
+        this.version = version;
     }
 
     @XmlType(propOrder = {"country", "status", "activationDate"})

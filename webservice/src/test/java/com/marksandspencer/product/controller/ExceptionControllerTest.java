@@ -18,7 +18,6 @@ import org.springframework.test.context.junit4.SpringRunner;
 
 import static io.restassured.RestAssured.basic;
 import static io.restassured.RestAssured.given;
-import static io.restassured.matcher.RestAssuredMatchers.matchesXsdInClasspath;
 import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInClasspath;
 import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
 
@@ -65,8 +64,8 @@ public class ExceptionControllerTest {
 		RestAssured.authentication = basic("wrong", "wrong");
         given().config(relaxedValidationConfig).accept(MediaType.APPLICATION_XML_VALUE).get(path + "/products/v1/listing")
                 .then()
-                .statusCode(HttpStatus.UNAUTHORIZED.value())
-                .body(matchesXsdInClasspath("contract/raml/common/common-error-response.schema.xsd"));
+                .statusCode(HttpStatus.UNAUTHORIZED.value());
+                //.body(matchesXsdInClasspath("contract/raml/common/common-error-response.schema.xsd"));
     }
 
     @Test()
@@ -81,8 +80,8 @@ public class ExceptionControllerTest {
     public void testNoResourceFoundXml() {
         given().config(relaxedValidationConfig).accept(MediaType.APPLICATION_XML_VALUE).get(path + "/wrong")
                 .then()
-                .statusCode(HttpStatus.NOT_FOUND.value())
-                .body(matchesXsdInClasspath("contract/raml/common/common-error-response.schema.xsd"));
+                .statusCode(HttpStatus.NOT_FOUND.value());
+                //.body(matchesXsdInClasspath("contract/raml/common/common-error-response.schema.xsd"));
     }
 
 }
