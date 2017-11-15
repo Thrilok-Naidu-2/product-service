@@ -35,6 +35,12 @@ public class I0016UpdateParserTest {
 
 	private I0016UpdateParser i0016UpdateParser = new I0016UpdateParser();
 
+	private static final String A_R_METHOD_OUTLET = "1";
+
+	private static final String Z1 = "Z1";
+
+	private static final String EA = "EA";
+
 	@Test
 	public void checkOutletIsNFromEmpty() {
 		final I0016Message sapMessage = I0016MessageCreatorHelper.createBareMinimumI0016Message();
@@ -101,7 +107,7 @@ public class I0016UpdateParserTest {
 	@Test
 	public void checkOutletIsYFrom1String() {
 		final I0016Message sapMessage = I0016MessageCreatorHelper.createBareMinimumI0016Message();
-		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setaRMethodOutlets("1");
+		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setaRMethodOutlets(A_R_METHOD_OUTLET);
 		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
 		assertTrue(OUTLET_PRODUCT_SHOULD_BE_Y_INSTEAD_OF_N, Y_STRING.equals(resultProductList.get(0).getOutletProduct()));
 	}
@@ -137,7 +143,7 @@ public class I0016UpdateParserTest {
 	@Test
 	public void checkOutletIsYandY() {
 		final I0016Message sapMessage = I0016MessageCreatorHelper.createBareMinimumI0016Message();
-		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setaRMethodOutlets("1");
+		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setaRMethodOutlets(A_R_METHOD_OUTLET);
 		final I0016Message.Article article = I0016MessageCreatorHelper.createBareMinimumArticle();
 		article.setaRMethodOutlets("2");
 		sapMessage.getPayload().getArticleHeader().getArticle().add(article);
@@ -232,7 +238,7 @@ public class I0016UpdateParserTest {
 		final I0016Message.Uom uom = new I0016Message.Uom();
 		final List<I0016Message.Ean> eanList = new ArrayList<>();
 		final I0016Message.Ean ean = new I0016Message.Ean();
-		ean.setIntlArticleNoCat("Z1");
+		ean.setIntlArticleNoCat(Z1);
 		ean.setIntlArticleNo("12345668");
 		eanList.add(ean);
 		uom.setEan(eanList);
@@ -250,7 +256,7 @@ public class I0016UpdateParserTest {
 		final I0016Message.Uom uom = new I0016Message.Uom();
 		final List<I0016Message.Ean> eanList = new ArrayList<>();
 		final I0016Message.Ean ean = new I0016Message.Ean();
-		ean.setIntlArticleNoCat("Z1");
+		ean.setIntlArticleNoCat(Z1);
 		ean.setIntlArticleNo("12345668");
 		eanList.add(ean);
 		eanList.add(ean);
@@ -270,7 +276,7 @@ public class I0016UpdateParserTest {
 		final I0016Message.Uom uom = new I0016Message.Uom();
 		final List<I0016Message.Ean> eanList = new ArrayList<>();
 		final I0016Message.Ean ean = new I0016Message.Ean();
-		ean.setIntlArticleNoCat("Z1");
+		ean.setIntlArticleNoCat(Z1);
 		ean.setIntlArticleNo("12345668");
 		// This ean should not parseMessage
 		final I0016Message.Ean wrong_ean = new I0016Message.Ean();
@@ -293,7 +299,7 @@ public class I0016UpdateParserTest {
 		final I0016Message sapMessage = I0016MessageCreatorHelper.createBareMinimumI0016Message();
 		final List<I0016Message.Uom> uomList = new ArrayList<>();
 		final I0016Message.Uom uom = new I0016Message.Uom();
-		uom.setUomName("EA");
+		uom.setUomName(EA);
 		final I0016Message.UoMArtText uoMArtText = new I0016Message.UoMArtText();
 		uoMArtText.setUoMArticleDesc("This is Till Desc");
 		uoMArtText.setLangKeyIso("FR");
@@ -301,12 +307,13 @@ public class I0016UpdateParserTest {
 
 		I0016Message.Ean ean = new I0016Message.Ean();
 		ean.setIntlArticleNo("123456");
+		ean.setIntlArticleNoCat(Z1);
 		List<I0016Message.Ean> eanList = new ArrayList<>();
 		eanList.add(ean);
 		uom.setEan(eanList);
 
 		uomList.add(uom);
-		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setBaseUoM("EA");
+		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setBaseUoM(EA);
 		final I0016Message.ArticleDescription articleDescription = new I0016Message.ArticleDescription();
 		articleDescription.setArticleDesc("This is Long Desc");
 		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setArticleDescription(articleDescription);
@@ -550,7 +557,7 @@ public class I0016UpdateParserTest {
 	public void shouldCorrectlyGiveBaseTradeItemFormatType() {
 		final I0016Message sapMessageWithEA = I0016MessageCreatorHelper.createBareMinimumI0016Message();
 
-		sapMessageWithEA.getPayload().getArticleHeader().getArticle().get(0).setBaseUoM("EA");
+		sapMessageWithEA.getPayload().getArticleHeader().getArticle().get(0).setBaseUoM(EA);
 		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessageWithEA);
 
 		assertEquals(Product.BaseTradeItemFormat.EA, resultProductList.get(0).getBaseTradeItemFormat());
@@ -595,6 +602,166 @@ public class I0016UpdateParserTest {
 		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setPrimarySizeIndex("R201");
 		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setSecondarySizeDesc("SSIZEL");
 		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setSecondarySizeIndex("R202");
+	}
+
+	@Test
+	public void versionExtraction() {
+		final I0016Message sapMessage = I0016MessageCreatorHelper.createBareMinimumI0016Message();
+		final List<I0016Message.Uom> uomList = new ArrayList<>();
+		final I0016Message.Uom uom = new I0016Message.Uom();
+		uom.setUomName(EA);
+		uom.setLength("12");
+		uom.setHeight("2");
+		uom.setWidth("3");
+		uom.setUoDiso("uoDiso");
+		uom.setVolume("volume");
+		uom.setVolumeUoMiso("volumeUoMiso");
+		uom.setGrossWeight("grossWeight");
+		uom.setWeightUoMiso("weightUoMiso");
+
+
+		final I0016Message.FoodsUnitWeight foodsUnitWeight = new I0016Message.FoodsUnitWeight();
+		foodsUnitWeight.setPackNetContent("12");
+		foodsUnitWeight.setUnitNetWeight("2");
+		uom.setFoodsUnitWeight(foodsUnitWeight);
+
+		I0016Message.Ean ean = new I0016Message.Ean();
+		ean.setIntlArticleNo("123456");
+		ean.setIntlArticleNoCat(Z1);
+		List<I0016Message.Ean> eanList = new ArrayList<>();
+		eanList.add(ean);
+		uom.setEan(eanList);
+
+		uomList.add(uom);
+		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setBaseUoM(EA);
+		final I0016Message.ArticleDescription articleDescription = new I0016Message.ArticleDescription();
+		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setArticleDescription(articleDescription);
+		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setUomList(uomList);
+
+		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setNetContents("1");
+		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setContentUnitISO("contentUnitISO");
+
+
+		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
+		assertTrue("12".equals(resultProductList.get(0).getVersion().get(0).getDepth()));
+		assertTrue("2".equals(resultProductList.get(0).getVersion().get(0).getHeight()));
+		assertTrue("3".equals(resultProductList.get(0).getVersion().get(0).getWidth()));
+		assertTrue("uoDiso".equals(resultProductList.get(0).getVersion().get(0).getUnitsOfDimension()));
+		assertTrue("volume".equals(resultProductList.get(0).getVersion().get(0).getVolume()));
+		assertTrue("volumeUoMiso".equals(resultProductList.get(0).getVersion().get(0).getUnitsOfVolume()));
+		assertTrue("grossWeight".equals(resultProductList.get(0).getVersion().get(0).getGrossWeight()));
+		assertEquals(2.0, resultProductList.get(0).getVersion().get(0).getUnitNetWeight(), 0);
+		assertEquals(12.0, resultProductList.get(0).getVersion().get(0).getDrainedWeight(), 0);
+		assertTrue("weightUoMiso".equals(resultProductList.get(0).getVersion().get(0).getUnitsOfWeight()));
+		assertEquals(1.0, resultProductList.get(0).getVersion().get(0).getComparativePricing().getValue(), 0);
+		assertTrue("contentUnitISO".equals(resultProductList.get(0).getVersion().get(0).getComparativePricing().getUnitsOfComparison()));
+
+		assertTrue("123456".equals(resultProductList.get(0).getVersion().get(0).getBarcodes().getUpc().get(0)));
+
+	}
+
+
+	@Test
+	public void versionBarcodeExtraction() {
+		final I0016Message sapMessage = I0016MessageCreatorHelper.createBareMinimumI0016Message();
+		final List<I0016Message.Uom> uomList = new ArrayList<>();
+		final I0016Message.Uom uom = new I0016Message.Uom();
+		uom.setUomName(EA);
+
+		List<I0016Message.Ean> eanList = new ArrayList<>();
+		uom.setEan(eanList);
+
+		I0016Message.Ean ean = new I0016Message.Ean();
+		ean.setIntlArticleNo("UPC-Z1");
+		ean.setIntlArticleNoCat(Z1);
+		eanList.add(ean);
+
+		ean = new I0016Message.Ean();
+		ean.setIntlArticleNo("UPC-Z2");
+		ean.setIntlArticleNoCat("Z2");
+		eanList.add(ean);
+
+		ean = new I0016Message.Ean();
+		ean.setIntlArticleNo("UPC-Z9");
+		ean.setIntlArticleNoCat("Z9");
+		eanList.add(ean);
+
+		ean = new I0016Message.Ean();
+		ean.setIntlArticleNo("UPC-ZA");
+		ean.setIntlArticleNoCat("ZA");
+		eanList.add(ean);
+
+		ean = new I0016Message.Ean();
+		ean.setIntlArticleNo("UPC-Z3");
+		ean.setIntlArticleNoCat("Z3");
+		eanList.add(ean);
+
+		ean = new I0016Message.Ean();
+		ean.setIntlArticleNo("UPC-ZB");
+		ean.setIntlArticleNoCat("ZB");
+		eanList.add(ean);
+
+		ean = new I0016Message.Ean();
+		ean.setIntlArticleNo("UPC-ZC");
+		ean.setIntlArticleNoCat("ZC");
+		eanList.add(ean);
+
+		ean = new I0016Message.Ean();
+		ean.setIntlArticleNo("UPC-Z4");
+		ean.setIntlArticleNoCat("Z4");
+		eanList.add(ean);
+
+		ean = new I0016Message.Ean();
+		ean.setIntlArticleNo("UPC-Z5");
+		ean.setIntlArticleNoCat("Z5");
+		eanList.add(ean);
+
+		ean = new I0016Message.Ean();
+		ean.setIntlArticleNo("UPC-Z6");
+		ean.setIntlArticleNoCat("Z6");
+		eanList.add(ean);
+
+		ean = new I0016Message.Ean();
+		ean.setIntlArticleNo("UPC-Z7");
+		ean.setIntlArticleNoCat("Z7");
+		eanList.add(ean);
+
+		ean = new I0016Message.Ean();
+		ean.setIntlArticleNo("UPC-Z8");
+		ean.setIntlArticleNoCat("Z8");
+		eanList.add(ean);
+
+		ean = new I0016Message.Ean();
+		ean.setIntlArticleNo("UPC-ZE");
+		ean.setIntlArticleNoCat("ZE");
+		eanList.add(ean);
+
+		uomList.add(uom);
+		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setBaseUoM(EA);
+		final I0016Message.ArticleDescription articleDescription = new I0016Message.ArticleDescription();
+		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setArticleDescription(articleDescription);
+		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setUomList(uomList);
+
+		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
+
+		assertTrue(resultProductList.get(0).getVersion().get(0).getBarcodes().getUpc().contains("UPC-Z1"));
+		assertTrue(resultProductList.get(0).getVersion().get(0).getBarcodes().getUpc().contains("UPC-Z2"));
+		assertTrue(resultProductList.get(0).getVersion().get(0).getBarcodes().getUpc().contains("UPC-Z9"));
+		assertTrue(resultProductList.get(0).getVersion().get(0).getBarcodes().getUpc().contains("UPC-ZA"));
+
+
+		assertTrue(resultProductList.get(0).getVersion().get(0).getBarcodes().getShortCode().contains("UPC-Z3"));
+
+
+		assertTrue(resultProductList.get(0).getVersion().get(0).getBarcodes().getEan8().contains("UPC-ZB"));
+		assertTrue(resultProductList.get(0).getVersion().get(0).getBarcodes().getEan8().contains("UPC-ZC"));
+
+		assertTrue(resultProductList.get(0).getVersion().get(0).getBarcodes().getEan13().contains("UPC-Z4"));
+		assertTrue(resultProductList.get(0).getVersion().get(0).getBarcodes().getEan13().contains("UPC-Z5"));
+		assertTrue(resultProductList.get(0).getVersion().get(0).getBarcodes().getEan13().contains("UPC-Z6"));
+		assertTrue(resultProductList.get(0).getVersion().get(0).getBarcodes().getEan13().contains("UPC-Z7"));
+		assertTrue(resultProductList.get(0).getVersion().get(0).getBarcodes().getEan13().contains("UPC-Z8"));
+		assertTrue(resultProductList.get(0).getVersion().get(0).getBarcodes().getEan13().contains("UPC-ZE"));
 	}
 
 }
