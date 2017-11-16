@@ -3,7 +3,6 @@ package com.marksandspencer.extractor.domain.persistence;
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonValue;
-import com.thoughtworks.xstream.annotations.XStreamAlias;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 
@@ -17,7 +16,6 @@ import java.util.Map;
 public class ProductGroups {
 
     @JsonProperty
-    @XStreamAlias("OrderType")
     private OrderType order;
 
     public OrderType getOrder() {
@@ -70,7 +68,7 @@ public class ProductGroups {
         FLOWERS("Flowers"),
         HOSPITALITY("Hospitality"),
         ENERGY_PRODUCTS("EnergyProducts"),
-        CHILLED_HAMPERS("ChilledHampers");
+        CHILLED_HAMPERS("Chilled Hampers");
 
         private String value;
 
