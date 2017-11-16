@@ -280,35 +280,7 @@ public class I0016UpdateParser {
                         final List<String> ean8 = new ArrayList<>();
                         final List<String> upc = new ArrayList<>();
 
-                        if (uom.getEan() != null) {
-                            for (I0016Message.Ean ean : uom.getEan()) {
-                                switch (ean.getIntlArticleNoCat().toUpperCase()) {
-                                    case "Z1":
-                                    case "Z2":
-                                    case "Z9":
-                                    case "ZA":
-                                        upc.add(ean.getIntlArticleNo());
-                                        break;
-                                    case "Z3":
-                                        shortCode.add(ean.getIntlArticleNo());
-                                        break;
-                                    case "Z4":
-                                    case "Z5":
-                                    case "Z6":
-                                    case "Z7":
-                                    case "Z8":
-                                    case "ZE":
-                                        ean13.add(ean.getIntlArticleNo());
-                                        break;
-                                    case "ZB":
-                                    case "ZC":
-                                        ean8.add(ean.getIntlArticleNo());
-                                        break;
-                                    default:
-                                        logger.info("Unrecognised BarcodeType Ignoring: TypeCode:" + ean.getIntlArticleNoCat() + "product: " + article.getArticleNo());
-                                }
-                            }
-                        }
+                        extractBarcode(article, uom, shortCode, ean13, ean8, upc);
 
                         barcodes.setShortCode(shortCode);
                         barcodes.setEan13(ean13);
@@ -330,6 +302,40 @@ public class I0016UpdateParser {
             }
         }
         return versions;
+    }
+
+    private void extractBarcode(I0016Message.Article article, final I0016Message.Uom uom, final List<String> shortCode,
+                                final List<String> ean13, final List<String> ean8, final List<String> upc) {
+
+        if (uom.getEan() != null) {
+            for (I0016Message.Ean ean : uom.getEan()) {
+                switch (ean.getIntlArticleNoCat().toUpperCase()) {
+                    case "Z1":
+                    case "Z2":
+                    case "Z9":
+                    case "ZA":
+                        upc.add(ean.getIntlArticleNo());
+                        break;
+                    case "Z3":
+                        shortCode.add(ean.getIntlArticleNo());
+                        break;
+                    case "Z4":
+                    case "Z5":
+                    case "Z6":
+                    case "Z7":
+                    case "Z8":
+                    case "ZE":
+                        ean13.add(ean.getIntlArticleNo());
+                        break;
+                    case "ZB":
+                    case "ZC":
+                        ean8.add(ean.getIntlArticleNo());
+                        break;
+                    default:
+                        logger.info("Unrecognised BarcodeType Ignoring: TypeCode:" + ean.getIntlArticleNoCat() + "product: " + article.getArticleNo());
+                }
+            }
+        }
     }
 
     private Map<Product.BarcodeType, String> findBarcodes(final I0016Message.Article article) {

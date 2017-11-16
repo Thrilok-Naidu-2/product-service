@@ -764,4 +764,34 @@ public class I0016UpdateParserTest {
 		assertTrue(resultProductList.get(0).getVersion().get(0).getBarcodes().getEan13().contains("UPC-ZE"));
 	}
 
+	@Test
+	public void versionBarcodeExtractionDefaultValue() {
+		final I0016Message sapMessage = I0016MessageCreatorHelper.createBareMinimumI0016Message();
+		final List<I0016Message.Uom> uomList = new ArrayList<>();
+		final I0016Message.Uom uom = new I0016Message.Uom();
+		uom.setUomName(EA);
+
+		List<I0016Message.Ean> eanList = new ArrayList<>();
+		uom.setEan(eanList);
+
+		I0016Message.Ean ean = new I0016Message.Ean();
+		ean.setIntlArticleNo("UPC-ZZ");
+		ean.setIntlArticleNoCat("ZZ");
+		eanList.add(ean);
+
+		uomList.add(uom);
+		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setBaseUoM(EA);
+		final I0016Message.ArticleDescription articleDescription = new I0016Message.ArticleDescription();
+		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setArticleDescription(articleDescription);
+		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setUomList(uomList);
+
+		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
+
+		assertTrue(resultProductList.get(0).getVersion().get(0).getBarcodes().getUpc().size() == 0);
+		assertTrue(resultProductList.get(0).getVersion().get(0).getBarcodes().getUpc().size() == 0);
+		assertTrue(resultProductList.get(0).getVersion().get(0).getBarcodes().getUpc().size() == 0);
+		assertTrue(resultProductList.get(0).getVersion().get(0).getBarcodes().getUpc().size() == 0);
+
+	}
+
 }
