@@ -7,6 +7,7 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.fasterxml.jackson.annotation.JsonValue;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.marksandspencer.utils.json.serializer.CustomInstantIsoSerializer;
+import com.marksandspencer.utils.json.serializer.CustomLocalDateIsoSerializer;
 import org.apache.commons.lang.builder.ToStringBuilder;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
@@ -20,6 +21,7 @@ import javax.xml.bind.annotation.XmlEnum;
 import javax.xml.bind.annotation.XmlRootElement;
 import javax.xml.bind.annotation.XmlType;
 import java.time.Instant;
+import java.time.LocalDate;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -429,13 +431,12 @@ public class Product {
                 + ", season='" + season + '\''
                 + ", baseTradeItemFormat" + baseTradeItemFormat + '\''
                 + ", productLife" + productLife + '\''
+                + ", demandPlanning" + demandPlanning + '\''
                 + '}';
     }
 
-    @XmlType(propOrder = {"country", "status", "activationDate"})
-    @XmlRootElement(name = "demandPlanning")
     public static class DemandPlanning {
-        @XmlEnum
+
         public enum Status {
             ACTIVE,
             INACTIVE,
@@ -446,7 +447,8 @@ public class Product {
 
         private Status status;
 
-        private String activationDate;
+        @JsonSerialize(using = CustomLocalDateIsoSerializer.class)
+        private LocalDate activationDate;
 
         public String getCountry() {
             return country;
@@ -464,12 +466,21 @@ public class Product {
             this.status = status;
         }
 
-        public String getActivationDate() {
+        public LocalDate getActivationDate() {
             return activationDate;
         }
 
-        public void setActivationDate(String activationDate) {
+        public void setActivationDate(LocalDate activationDate) {
             this.activationDate = activationDate;
+        }
+
+        @Override
+        public String toString() {
+            return "DemandPlanning{"
+                    + "country='" + country + '\''
+                    + ", status=" + status
+                    + ", activationDate=" + activationDate
+                    + '}';
         }
     }
 
