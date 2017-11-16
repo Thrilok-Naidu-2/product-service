@@ -46,5 +46,12 @@
     "secondarySizePosition": 0
   },
   "status": "05",
-  "strokeNumber": "1136"
+  "strokeNumber": "1136",
+  "demandPlanning": [
+    {
+      "country": "GB",
+      "status": "ACTIVE",
+      "activationDate": "2016-11-14"
+    }
+  ]
 }

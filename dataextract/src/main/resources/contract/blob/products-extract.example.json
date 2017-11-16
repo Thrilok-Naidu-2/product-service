@@ -36,7 +36,12 @@
     "season": {
       "season" : "Spring",
       "year" : "2017"
-    }
+    },
+    "demandPlanning": [{
+      "country":"GB",
+      "status":"ACTIVE",
+      "activationDate":"2016-11-14"}
+    ]
   },
   {
     "productId": "000000000010009125",

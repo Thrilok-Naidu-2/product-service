@@ -269,6 +269,7 @@
               },
               "activationDate": {
                 "type": "string",
+                "format": "date",
                 "description": "Date at which the planned status is expected to take effect."
               }
             },

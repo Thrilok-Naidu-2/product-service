@@ -23,6 +23,7 @@ import java.util.stream.Collectors;
 
 import static com.marksandspencer.helper.common.CommonUtils.notEmptyCollection;
 import static com.marksandspencer.helper.common.CommonUtils.trimField;
+import static com.marksandspencer.helper.product.DateParserUtils.formatDate;
 import static com.marksandspencer.helper.product.DateParserUtils.formatDateTime;
 
 @Component
@@ -188,7 +189,7 @@ public class I0016UpdateParser {
         productDemandPlanning.setStatus(ProductConstants.demandPlanningStatusMap.get(demandPlanning.getStatus()));
         // Only set a date value if there is a valid date from XML.
         if (demandPlanning.getActivationDate() != null && !demandPlanning.getActivationDate().isEmpty() && !demandPlanning.getActivationDate().matches("^0*$")) {
-            productDemandPlanning.setActivationDate(formatDateTime(demandPlanning.getActivationDate()));
+            productDemandPlanning.setActivationDate(formatDate(demandPlanning.getActivationDate()));
         }
         return productDemandPlanning;
     }

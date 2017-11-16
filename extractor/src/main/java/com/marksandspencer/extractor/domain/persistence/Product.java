@@ -17,6 +17,7 @@ import javax.xml.bind.annotation.XmlEnum;
 import javax.xml.bind.annotation.XmlRootElement;
 import javax.xml.bind.annotation.XmlType;
 import java.time.Instant;
+import java.time.LocalDate;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -504,7 +505,7 @@ public class Product {
 
         private Status status;
 
-        private Instant activationDate;
+        private LocalDate activationDate;
 
         public String getCountry() {
             return country;
@@ -522,11 +523,11 @@ public class Product {
             this.status = status;
         }
 
-        public Instant getActivationDate() {
+        public LocalDate getActivationDate() {
             return activationDate;
         }
 
-        public void setActivationDate(Instant activationDate) {
+        public void setActivationDate(LocalDate activationDate) {
             this.activationDate = activationDate;
         }
 
