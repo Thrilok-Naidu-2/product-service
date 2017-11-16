@@ -404,9 +404,7 @@
               }
             },
             "required": [
-              "version",
-              "unitNetWeight",
-              "drainedWeight"
+              "version"
             ]
           }
         },
