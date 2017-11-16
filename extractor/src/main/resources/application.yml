@@ -32,7 +32,7 @@ kafka:
   bootstrap-server: kafka-staging-server.uksouth.cloudapp.azure.com:9092
   timeout: 10000
   topic: I0016
-  group: productextractor_0001_eliz
+  group: productextractor_0002_eliz
   concurrency: 2
   handler:
     baseProductUrl: product-service-stage.dev.platform.mnscorp.net
@@ -94,7 +94,7 @@ kafka:
   bootstrap-server: stage-eun-kafka-pip-0001.northeurope.cloudapp.azure.com:9092
   timeout: 10000
   topic: I0016
-  group: productextractor_V1_atlas_01
+  group: productextractor_V1_atlas_02
   concurrency: 2
   handler:
     baseProductUrl: product-service-stage.dev.platform.mnscorp.net
@@ -126,7 +126,7 @@ kafka:
   bootstrap-server: 51.140.97.12:9092
   timeout: 10000
   topic: I0016
-  group: productextractor_07_atlas
+  group: productextractor_08_atlas
   concurrency: 2
   handler:
     baseProductUrl: product-service.dev.platform.mnscorp.net
@@ -151,7 +151,7 @@ kafka:
   bootstrap-server: preprod-eun-kafka-0001.northeurope.cloudapp.azure.com:9092
   timeout: 10000
   topic: I0016
-  group: productextractor_05_restart
+  group: productextractor_06_restart
   concurrency: 2
   handler:
     baseProductUrl: product-service.prod.services.mnscorp.net
