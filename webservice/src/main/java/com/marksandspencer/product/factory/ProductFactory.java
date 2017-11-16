@@ -1,6 +1,11 @@
 package com.marksandspencer.product.factory;
 
-import com.marksandspencer.product.domain.*;
+import com.marksandspencer.product.domain.Group;
+import com.marksandspencer.product.domain.Product;
+import com.marksandspencer.product.domain.ProductGroups;
+import com.marksandspencer.product.domain.ProductDescription;
+import com.marksandspencer.product.domain.ProductListing;
+import com.marksandspencer.product.domain.Season;
 import com.marksandspencer.product.domain.wrappers.response.GroupList;
 import org.springframework.data.domain.PageImpl;
 

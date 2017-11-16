@@ -17,7 +17,6 @@ import java.util.Map;
 public class ProductGroups {
 
     @JsonProperty
-    @XStreamAlias("OrderType")
     private OrderType orderType;
 
     public OrderType getOrderType() {

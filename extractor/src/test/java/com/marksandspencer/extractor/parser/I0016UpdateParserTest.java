@@ -598,20 +598,27 @@ public class I0016UpdateParserTest {
 		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setSecondarySizeDesc("SSIZEL");
 		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setSecondarySizeIndex("R202");
 	}
+
 	@Test
-	public void checkOrderType() {
+	public void shouldSetValidOrderType() {
 		final I0016Message sapMessageValidOrderType = I0016MessageCreatorHelper.createBareMinimumI0016Message();
 		sapMessageValidOrderType.getPayload().getArticleHeader().getArticle().get(0).setOrderType("N");
 		final List<Product> resultProductListValidOrderType = i0016UpdateParser.parseMessage(sapMessageValidOrderType);
 		assertEquals(ProductGroups.OrderType.NORMAL, resultProductListValidOrderType.get(0).getGroups().getOrderType());
+	}
 
+	@Test
+	public void shouldSetNullOrderTypeForEmpty() {
 		final I0016Message sapMessageEmptyOrderType = I0016MessageCreatorHelper.createBareMinimumI0016Message();
 		sapMessageEmptyOrderType.getPayload().getArticleHeader().getArticle().get(0).setOrderType("");
 		final List<Product> resultProductListEmptyOrderType = i0016UpdateParser.parseMessage(sapMessageEmptyOrderType);
 		assertNull(resultProductListEmptyOrderType.get(0).getGroups().getOrderType());
+	}
 
+	@Test
+	public void shouldSetNullOrderTypeForNull() {
 		final I0016Message sapMessageNoOrderType = I0016MessageCreatorHelper.createBareMinimumI0016Message();
-		sapMessageNoOrderType.getPayload().getArticleHeader().getArticle().get(0).setOrderType("");
+		sapMessageNoOrderType.getPayload().getArticleHeader().getArticle().get(0).setOrderType(null);
 		final List<Product> resultProductListNoOrderType = i0016UpdateParser.parseMessage(sapMessageNoOrderType);
 		assertNull(resultProductListNoOrderType.get(0).getGroups().getOrderType());
 	}

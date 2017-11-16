@@ -17,7 +17,6 @@ import java.util.Map;
 public class ProductGroups {
 
     @JsonProperty
-    @XStreamAlias("OrderType")
     private OrderType orderType;
 
     public OrderType getOrderType() {
@@ -60,8 +59,6 @@ public class ProductGroups {
                 + '}';
     }
 
-
-    @XmlEnum
     public enum OrderType {
         NORMAL("Normal"),
         DEPOSIT_PAID("Deposit Paid"),
