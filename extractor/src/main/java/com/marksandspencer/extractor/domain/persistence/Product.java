@@ -46,7 +46,7 @@ import java.util.Map;
         "baseTradeItemFormat",
         "demandPlanning",
         "version",
-                "groups"
+        "groups"
         })
 @XmlType(propOrder =
         {
@@ -72,7 +72,7 @@ import java.util.Map;
         "baseTradeItemFormat",
         "demandPlanning",
         "version",
-                "groups"
+        "groups"
         })
 @XmlRootElement(name = "Article")
 // This is the annotation for MongoDB
@@ -377,6 +377,7 @@ public class Product {
     public void setVersion(List<Version> version) {
         this.version = version;
     }
+
     public ProductGroups getGroups() {
         return groups;
     }

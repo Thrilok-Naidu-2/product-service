@@ -75,6 +75,6 @@
     }
   ],
   "groups": {
-    "order": "Deposit Paid"
+    "order": "DepositPaid"
   }
 }

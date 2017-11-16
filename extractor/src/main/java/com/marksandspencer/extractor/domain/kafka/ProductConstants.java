@@ -77,7 +77,7 @@ public class ProductConstants {
         final Map<String, ProductGroups.OrderType> orderTypes = new HashMap<>();
         orderTypes.put("N", ProductGroups.OrderType.NORMAL);
         orderTypes.put("D", ProductGroups.OrderType.DEPOSIT_PAID);
-        orderTypes.put("P", ProductGroups.OrderType.PERSONALISED);
+        orderTypes.put("P", ProductGroups.OrderType.PERSONALISED_CAKE);
         orderTypes.put("M", ProductGroups.OrderType.MADE_TO_MEASURE);
         orderTypes.put("01", ProductGroups.OrderType.MTO_FURNITURE);
         orderTypes.put("02", ProductGroups.OrderType.FLOWERS);

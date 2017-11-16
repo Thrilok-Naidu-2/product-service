@@ -811,7 +811,7 @@ public class I0016UpdateParserTest {
 		final I0016Message sapMessageValidOrderTypeP = I0016MessageCreatorHelper.createBareMinimumI0016Message();
 		sapMessageValidOrderTypeP.getPayload().getArticleHeader().getArticle().get(0).setOrderType("P");
 		final List<Product> resultProductListValidOrderPersonalisedCake = i0016UpdateParser.parseMessage(sapMessageValidOrderTypeP);
-		assertEquals(ProductGroups.OrderType.PERSONALISED, resultProductListValidOrderPersonalisedCake.get(0).getGroups().getOrder());
+		assertEquals(ProductGroups.OrderType.PERSONALISED_CAKE, resultProductListValidOrderPersonalisedCake.get(0).getGroups().getOrder());
 
 		final I0016Message sapMessageValidOrderTypeM = I0016MessageCreatorHelper.createBareMinimumI0016Message();
 		sapMessageValidOrderTypeM.getPayload().getArticleHeader().getArticle().get(0).setOrderType("M");

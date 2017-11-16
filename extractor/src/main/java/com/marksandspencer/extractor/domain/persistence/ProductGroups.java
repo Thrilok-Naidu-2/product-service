@@ -6,7 +6,6 @@ import com.fasterxml.jackson.annotation.JsonValue;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 
-import javax.xml.bind.annotation.XmlEnum;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -27,7 +26,6 @@ public class ProductGroups {
     }
 
     @Override
-
     public boolean equals(final Object o) {
         if (this == o) {
             return true;
@@ -58,17 +56,16 @@ public class ProductGroups {
                 + '}';
     }
 
-    @XmlEnum
     public enum OrderType {
         NORMAL("Normal"),
         DEPOSIT_PAID("DepositPaid"),
-        PERSONALISED("PersonalizedCake"),
+        PERSONALISED_CAKE("PersonalizedCake"),
         MADE_TO_MEASURE("MadeToMeasure"),
         MTO_FURNITURE("MTOFurniture"),
         FLOWERS("Flowers"),
         HOSPITALITY("Hospitality"),
         ENERGY_PRODUCTS("EnergyProducts"),
-        CHILLED_HAMPERS("Chilled Hampers");
+        CHILLED_HAMPERS("ChilledHampers");
 
         private String value;
 

@@ -59,7 +59,7 @@ public class ProductGroups {
     public enum OrderType {
         NORMAL("Normal"),
         DEPOSIT_PAID("DepositPaid"),
-        PERSONALISED("PersonalizedCake"),
+        PERSONALISED_CAKE("PersonalizedCake"),
         MADE_TO_MEASURE("MadeToMeasure"),
         MTO_FURNITURE("MTOFurniture"),
         FLOWERS("Flowers"),
@@ -69,10 +69,10 @@ public class ProductGroups {
 
         private String value;
 
-        private static final Map<String, ProductGroups.OrderType> CONSTANTS = new HashMap<String, ProductGroups.OrderType>();
+        private static final Map<String, OrderType> CONSTANTS = new HashMap<String, OrderType>();
 
         static {
-            for (ProductGroups.OrderType c : values()) {
+            for (OrderType c : values()) {
                 CONSTANTS.put(c.value, c);
             }
         }
@@ -89,8 +89,8 @@ public class ProductGroups {
          * @return State enum matching the OrderType type
          */
         @JsonCreator
-        public static ProductGroups.OrderType fromValue(final String value) {
-            final ProductGroups.OrderType constant = CONSTANTS.get(value);
+        public static OrderType fromValue(final String value) {
+            final OrderType constant = CONSTANTS.get(value);
             if (constant == null) {
                 throw new IllegalArgumentException(value);
             } else {

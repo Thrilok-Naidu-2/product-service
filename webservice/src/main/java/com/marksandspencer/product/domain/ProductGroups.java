@@ -59,7 +59,7 @@ public class ProductGroups {
     public enum OrderType {
         NORMAL("Normal"),
         DEPOSIT_PAID("DepositPaid"),
-        PERSONALISED("PersonalizedCake"),
+        PERSONALISED_CAKE("PersonalizedCake"),
         MADE_TO_MEASURE("MadeToMeasure"),
         MTO_FURNITURE("MTOFurniture"),
         FLOWERS("Flowers"),
