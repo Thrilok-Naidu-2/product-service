@@ -44,7 +44,8 @@ import java.util.Map;
         "isEcomExclusive",
         "season",
         "baseTradeItemFormat",
-        "demandPlanning"
+        "demandPlanning",
+        "version"
         })
 @XmlType(propOrder =
         {
@@ -68,7 +69,8 @@ import java.util.Map;
         "isEcomExclusive",
         "season",
         "baseTradeItemFormat",
-        "demandPlanning"
+        "demandPlanning",
+        "version"
         })
 @XmlRootElement(name = "Article")
 // This is the annotation for MongoDB
@@ -171,6 +173,9 @@ public class Product {
     @JsonProperty
     @XStreamAlias("BaseUoM")
     private BaseTradeItemFormat baseTradeItemFormat;
+
+    @JsonProperty
+    private List<Version> version;
 
     private List<DemandPlanning> demandPlanning;
 
@@ -360,6 +365,13 @@ public class Product {
         this.demandPlanning = demandPlanning;
     }
 
+    public List<Version> getVersion() {
+        return version;
+    }
+
+    public void setVersion(List<Version> version) {
+        this.version = version;
+    }
 
     @Override
     public boolean equals(final Object o) {
@@ -398,6 +410,7 @@ public class Product {
                 .append(baseTradeItemFormat, product.baseTradeItemFormat)
                 .append(productLife, product.productLife)
                 .append(demandPlanning, product.demandPlanning)
+                .append(version, product.version)
                 .isEquals();
     }
 
@@ -429,6 +442,7 @@ public class Product {
                 .append(baseTradeItemFormat)
                 .append(productLife)
                 .append(demandPlanning)
+                .append(version)
                 .toHashCode();
     }
 
@@ -459,6 +473,7 @@ public class Product {
                 + ", season='" + season + '\''
                 + ", baseTradeItemFormat='" + baseTradeItemFormat + '\''
                 + ", productLife='" + productLife + '\''
+                + ", version='" + version + '\''
                 + '}';
     }
 
