@@ -33,7 +33,9 @@
       "hierarchyLevel8": "G8-T0114V",
       "colourCode": "Y0",
       "colourDesc": "Red",
-      "alcoholPercentage" : 0.0,
+      "consumerInformation": {
+        "alcoholPercentage": 0.0
+      },
       "size": {
         "primarySizeDesc" : "primary",
         "primarySizePosition" : 0,
@@ -107,7 +109,9 @@
       "barcodeIndicator": false,
       "hierarchyLevel8": "G8-T0114V",
       "colourCode": "Y0",
-      "alcoholPercentage" : 0.0,
+      "consumerInformation": {
+        "alcoholPercentage": 0.0
+      },
       "size": {
         "primarySizeDesc" : "primary",
         "primarySizePosition" : 0,

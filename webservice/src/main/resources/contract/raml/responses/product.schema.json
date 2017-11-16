@@ -193,12 +193,18 @@
           "description": "Colour Definition. TACTICAL mapping Mapping I0016/ArticleHeader/Article/ColourDesc",
           "maxLength": 40
         },
-        "alcoholPercentage": {
-          "type": "number",
-          "description": "Percentage of Alcohol in the product. Includes decimal point e.g. 12.5. Mapping I0016/ArticleHeader/Article/AlcoholPercentage",
-          "minimum": 0,
-          "maximum": 100,
-          "multipleOf": 0.1
+        "consumerInformation": {
+          "description": "consumer information that would usually go on labels or on the website",
+          "type": "object",
+          "properties": {
+            "alcoholPercentage": {
+              "description": "Percentage of alcohol contained in the base unit trade item. Includes decimal point e.g. 12.5. Mapping I0016/ArticleHeader/Article/AlcoholPercentage",
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100,
+              "multipleOf": 0.1
+            }
+          }
         },
         "size": {
           "type": "object",
