@@ -46,7 +46,8 @@ import java.util.Map;
         "size",
         "ecomExclusive",
         "season",
-        "baseTradeItemFormat"
+        "baseTradeItemFormat",
+        "version"
         })
 @Document(collection = "#{applicationConfig.getCollectionName()}")
 public class Product {
@@ -129,6 +130,17 @@ public class Product {
 
     @JsonProperty
     private List<Product.DemandPlanning> demandPlanning;
+
+    @JsonProperty
+    private List<Version> version;
+
+    public List<Version> getVersion() {
+        return version;
+    }
+
+    public void setVersion(List<Version> version) {
+        this.version = version;
+    }
 
     public BaseTradeItemFormat getBaseTradeItemFormat() {
         return baseTradeItemFormat;
@@ -352,6 +364,7 @@ public class Product {
                 .append(productLife, product.productLife)
                 .append(baseTradeItemFormat, product.getBaseTradeItemFormat())
                 .append(demandPlanning, product.getDemandPlanning())
+                .append(version, product.version)
                 .isEquals();
     }
 
@@ -381,6 +394,7 @@ public class Product {
                 .append(productLife)
                 .append(baseTradeItemFormat)
                 .append(demandPlanning)
+                .append(version)
                 .toHashCode();
     }
 
@@ -410,6 +424,7 @@ public class Product {
                 + ", season=" + season + '\''
                 + ", productLife=" + productLife + '\''
                 + ", baseTradeItemFormat=" + baseTradeItemFormat + '\''
+                + ", version='" + version + '\''
                 + '}';
     }
 
