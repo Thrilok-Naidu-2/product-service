@@ -18,18 +18,18 @@ public class ProductGroups {
 
     @JsonProperty
     @XStreamAlias("OrderType")
-    private OrderType orderType;
+    private OrderType order;
 
-    public OrderType getOrderType() {
-        return orderType;
+    public OrderType getOrder() {
+        return order;
     }
 
-    public void setOrderType(OrderType orderType) {
-        this.orderType = orderType;
+    public void setOrder(OrderType order) {
+        this.order = order;
     }
-
 
     @Override
+
     public boolean equals(final Object o) {
         if (this == o) {
             return true;
@@ -42,36 +42,35 @@ public class ProductGroups {
         final ProductGroups productGroups = (ProductGroups) o;
 
         return new EqualsBuilder()
-                .append(orderType, productGroups.orderType)
+                .append(order, productGroups.order)
                 .isEquals();
     }
 
     @Override
     public int hashCode() {
         return new HashCodeBuilder(17, 37)
-                .append(orderType)
+                .append(order)
                 .toHashCode();
     }
 
     @Override
     public String toString() {
         return "ProductGroups{"
-                + "orderType='" + orderType + '\''
+                + "order='" + order + '\''
                 + '}';
     }
-
 
     @XmlEnum
     public enum OrderType {
         NORMAL("Normal"),
-        DEPOSIT_PAID("Deposit Paid"),
-        PERSONALISED("Personalised"),
-        MADE_TO_MEASURE("Made to measure"),
-        MTO_FURNITURE("MTO Furniture"),
+        DEPOSIT_PAID("DepositPaid"),
+        PERSONALISED("PersonalizedCake"),
+        MADE_TO_MEASURE("MadeToMeasure"),
+        MTO_FURNITURE("MTOFurniture"),
         FLOWERS("Flowers"),
         HOSPITALITY("Hospitality"),
-        ENERGY_PRODUCTS("Energy Products"),
-        CHILLED_HAMPERS("Chilled Hampers");
+        ENERGY_PRODUCTS("EnergyProducts"),
+        CHILLED_HAMPERS("ChilledHampers");
 
         private String value;
 

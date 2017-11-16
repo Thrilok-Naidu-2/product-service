@@ -257,7 +257,7 @@ public class ProductFactory {
 		demandPlanningList.add(demandPlannning);
 		product.setDemandPlanning(demandPlanningList);
 		ProductGroups groups = new ProductGroups();
-		groups.setOrderType(ProductGroups.OrderType.NORMAL);
+		groups.setOrder(ProductGroups.OrderType.NORMAL);
 		product.setGroups(groups);
 
 		return product;

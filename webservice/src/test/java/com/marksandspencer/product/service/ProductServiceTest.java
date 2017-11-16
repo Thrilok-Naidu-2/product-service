@@ -170,7 +170,7 @@ public class ProductServiceTest {
 		assertThat(product.getProductLife().getTotalShelfLife(), is(SHELF_LIFE));
 		assertThat(product.isEcomExclusive(), is(false));
 		assertThat(product.getBaseTradeItemFormat(), is(Product.BaseTradeItemFormat.EA));
-		assertThat(product.getGroups().getOrderType(), is(ProductGroups.OrderType.NORMAL));
+		assertThat(product.getGroups().getOrder(), is(ProductGroups.OrderType.NORMAL));
 
     }
 

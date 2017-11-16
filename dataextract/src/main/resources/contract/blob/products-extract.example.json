@@ -83,6 +83,9 @@
       "totalShelfLife" : "0",
       "periodIndicator" : "Month"
     },
-    "baseTradeFormat" : "EA"
+    "baseTradeFormat" : "EA",
+    "groups": {
+      "order": "Deposit Paid"
+    }
   }
 ]

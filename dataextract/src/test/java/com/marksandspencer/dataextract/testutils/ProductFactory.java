@@ -4,6 +4,7 @@ import com.marksandspencer.dataextract.domain.Product;
 import com.marksandspencer.dataextract.domain.ProductCustomTax;
 import com.marksandspencer.dataextract.domain.ProductRestrictions;
 import com.marksandspencer.dataextract.domain.Season;
+import com.marksandspencer.dataextract.domain.ProductGroups;
 
 import java.time.Instant;
 import java.util.ArrayList;
@@ -112,6 +113,9 @@ public class ProductFactory {
 		product.setSize(SIZE);
 		product.setColourDesc("RED");
 		product.setBaseTradeItemFormat(Product.BaseTradeItemFormat.EA);
+		ProductGroups groups = new ProductGroups();
+		groups.setOrder(ProductGroups.OrderType.DEPOSIT_PAID);
+		product.setGroups(groups);
 		return product;
 	}
 }

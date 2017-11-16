@@ -75,18 +75,6 @@
     }
   ],
   "groups": {
-    "type": "object",
-    "properties": {
-      "order": {
-        "description": "The reference to the order group id. map from I0016/Article/ordertype. N=Normal, D=Deposit Paid, P=Personalised Cake, M=Made to Measure",
-        "type": "string",
-        "enum": [
-          "Normal",
-          "Deposit Paid",
-          "Personalized Cake",
-          "Made to Measure"
-        ]
-      }
-    }
+    "order": "Deposit Paid"
   }
 }
