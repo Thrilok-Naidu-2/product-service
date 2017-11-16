@@ -6,6 +6,7 @@ import com.marksandspencer.extractor.domain.persistence.Product;
 import com.marksandspencer.extractor.domain.persistence.ProductCustomTax;
 import com.marksandspencer.extractor.domain.persistence.ProductRestrictions;
 import com.marksandspencer.extractor.domain.persistence.ProductSeason;
+import com.marksandspencer.extractor.domain.persistence.Version;
 import com.marksandspencer.helper.product.ParserUtils;
 import org.apache.commons.lang.StringUtils;
 import org.slf4j.Logger;
@@ -131,6 +132,7 @@ public class I0016UpdateParser {
         product.setProductCategory(ProductConstants.productCategoryMap.get(article.getArticleCategory()));
         product.setAssortmentListType(ProductConstants.assortmentListTypeMap.get(article.getAssortmentListType()));
         product.setProductDescriptions(createProductDescriptions(article));
+        product.setVersion(createVersions(article));
         //product.setSeasons(createSeasons(article));
         product.setParentProductId(articleHeader.getParentArticleNo());
         product.setMerchandiseCat(articleHeader.getMerchandiseCat());
@@ -242,6 +244,98 @@ public class I0016UpdateParser {
             }
         }
         return productDescriptions;
+    }
+
+    private List<Version> createVersions(final I0016Message.Article article) {
+        final List<Version> versions = new ArrayList<>();
+        // check if there is a base UoM
+        // if so then will match it. if not then skip
+        if (StringUtils.isNotBlank(article.getBaseUoM())) {
+            if (notEmptyCollection(article.getUomList())) {
+                for (I0016Message.Uom uom : article.getUomList()) {
+                    if (StringUtils.equals(article.getBaseUoM(), uom.getUomName())) {
+                        final Version version = new Version();
+                        version.setVersion(0); //default value whilst we wait for info about where to get data from
+                        version.setDepth(uom.getLength());
+                        version.setHeight(uom.getHeight());
+                        version.setWidth(uom.getWidth());
+                        version.setUnitsOfDimension(uom.getUoDiso());
+                        version.setVolume(uom.getVolume());
+                        version.setUnitsOfVolume(uom.getVolumeUoMiso());
+                        version.setGrossWeight(uom.getGrossWeight());
+
+                        if (uom.getFoodsUnitWeight() != null) {
+                            logger.info("Converting UnitNetWeight to double");
+                            version.setUnitNetWeight(convertToDouble(trimField(uom.getFoodsUnitWeight().getUnitNetWeight())));
+
+                            logger.info("Converting PackNetContent to double");
+                            version.setDrainedWeight(convertToDouble(trimField(uom.getFoodsUnitWeight().getPackNetContent())));
+                        }
+
+                        version.setUnitsOfWeight(uom.getWeightUoMiso());
+
+                        Version.Barcodes barcodes = new Version.Barcodes();
+                        final List<String> shortCode = new ArrayList<>();
+                        final List<String> ean13 = new ArrayList<>();
+                        final List<String> ean8 = new ArrayList<>();
+                        final List<String> upc = new ArrayList<>();
+
+                        extractBarcode(article, uom, shortCode, ean13, ean8, upc);
+
+                        barcodes.setShortCode(shortCode);
+                        barcodes.setEan13(ean13);
+                        barcodes.setEan8(ean8);
+                        barcodes.setUpc(upc);
+                        version.setBarcodes(barcodes);
+
+                        Version.ComparativePricing comparativePricing = new Version.ComparativePricing();
+
+                        logger.info("Converting NetContents to double");
+                        comparativePricing.setValue(convertToDouble(trimField(article.getNetContents())));
+
+                        comparativePricing.setUnitsOfComparison(article.getContentUnitISO());
+                        version.setComparativePricing(comparativePricing);
+
+                        versions.add(version);
+                    }
+                }
+            }
+        }
+        return versions;
+    }
+
+    private void extractBarcode(I0016Message.Article article, final I0016Message.Uom uom, final List<String> shortCode,
+                                final List<String> ean13, final List<String> ean8, final List<String> upc) {
+
+        if (uom.getEan() != null) {
+            for (I0016Message.Ean ean : uom.getEan()) {
+                switch (ean.getIntlArticleNoCat().toUpperCase()) {
+                    case "Z1":
+                    case "Z2":
+                    case "Z9":
+                    case "ZA":
+                        upc.add(ean.getIntlArticleNo());
+                        break;
+                    case "Z3":
+                        shortCode.add(ean.getIntlArticleNo());
+                        break;
+                    case "Z4":
+                    case "Z5":
+                    case "Z6":
+                    case "Z7":
+                    case "Z8":
+                    case "ZE":
+                        ean13.add(ean.getIntlArticleNo());
+                        break;
+                    case "ZB":
+                    case "ZC":
+                        ean8.add(ean.getIntlArticleNo());
+                        break;
+                    default:
+                        logger.info("Unrecognised BarcodeType Ignoring: TypeCode:" + ean.getIntlArticleNoCat() + "product: " + article.getArticleNo());
+                }
+            }
+        }
     }
 
     private Map<Product.BarcodeType, String> findBarcodes(final I0016Message.Article article) {
