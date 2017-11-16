@@ -7,7 +7,6 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.fasterxml.jackson.annotation.JsonValue;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.marksandspencer.utils.json.serializer.CustomInstantIsoSerializer;
-import com.thoughtworks.xstream.annotations.XStreamAlias;
 import org.apache.commons.lang.builder.ToStringBuilder;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
@@ -52,8 +51,7 @@ import java.util.Map;
         "season",
         "productLife",
         "demandPlanning",
-        "groups"
-})
+        "groups"})
 @XmlType(propOrder = {
         "productId",
         "productDescriptions",
@@ -77,8 +75,7 @@ import java.util.Map;
         "season",
         "productLife",
         "demandPlanning",
-        "groups"
-})
+        "groups"})
 @XmlRootElement(name = "product")
 /*
  The @Field annotations are the field names in the Mongo database we want to interact with.
@@ -496,8 +493,7 @@ public class Product {
             "upc",
             "ean13",
             "ean8",
-            "shortCode"
-    })
+            "shortCode"})
     @XmlRootElement(name = "Barcodes")
     public static class Barcodes {
 
@@ -575,8 +571,7 @@ public class Product {
             "primarySizeDesc",
             "primarySizePosition",
             "secondarySizeDesc",
-            "secondarySizePosition"
-    })
+            "secondarySizePosition"})
     @XmlRootElement(name = "size")
     public static class Size {
 
@@ -806,8 +801,7 @@ public class Product {
 
     @XmlType(propOrder = {
             "totalShelfLife",
-            "periodIndicator"
-    })
+            "periodIndicator"})
     @XmlRootElement(name = "productLife")
     public static class ProductLife {
         @JsonProperty(value = "totalShelfLife")
