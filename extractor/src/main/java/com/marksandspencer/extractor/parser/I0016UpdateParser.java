@@ -144,8 +144,8 @@ public class I0016UpdateParser {
         product.setColourCode(trimField(article.getColourCode()));
         // If the article AnR field contains 1,2 or 3 then set outlets to Y, otherwise it will be N
         product.setOutletProduct(findIfOutlet(article.getaRMethodOutlets()));
-        logger.info("Converting AlcoholPercentage to double");
-        product.setAlcoholPercentage(convertToDouble(trimField(article.getAlcoholPercentage())));
+        product.setConsumerInformation(createConsumerInformation(article));
+
         product.setBarcodes(findBarcodes(article));
         product.setSize(findSize(article));
         product.setEcomExclusive(findIfEcomExclusive(article.getEcomExclusiveIndicator()));
@@ -169,6 +169,13 @@ public class I0016UpdateParser {
         }
 
         return product;
+    }
+
+    private Product.ConsumerInformation createConsumerInformation(final I0016Message.Article article) {
+        Product.ConsumerInformation consumerInformation = new Product.ConsumerInformation();
+        logger.trace("Converting AlcoholPercentage to double");
+        consumerInformation.setAlcoholPercentage(convertToDouble(trimField(article.getAlcoholPercentage())));
+        return consumerInformation;
     }
 
     private String findIfOutlet(final String aRMethodOutlets) {
@@ -269,10 +276,10 @@ public class I0016UpdateParser {
                         version.setGrossWeight(uom.getGrossWeight());
 
                         if (uom.getFoodsUnitWeight() != null) {
-                            logger.info("Converting UnitNetWeight to double");
+                            logger.trace("Converting UnitNetWeight to double");
                             version.setUnitNetWeight(convertToDouble(trimField(uom.getFoodsUnitWeight().getUnitNetWeight())));
 
-                            logger.info("Converting PackNetContent to double");
+                            logger.trace("Converting PackNetContent to double");
                             version.setDrainedWeight(convertToDouble(trimField(uom.getFoodsUnitWeight().getPackNetContent())));
                         }
 
@@ -294,7 +301,7 @@ public class I0016UpdateParser {
 
                         Version.ComparativePricing comparativePricing = new Version.ComparativePricing();
 
-                        logger.info("Converting NetContents to double");
+                        logger.trace("Converting NetContents to double");
                         comparativePricing.setValue(convertToDouble(trimField(article.getNetContents())));
 
                         comparativePricing.setUnitsOfComparison(article.getContentUnitISO());
@@ -388,10 +395,10 @@ public class I0016UpdateParser {
     private Product.Size findSize(final I0016Message.Article article) {
         final Product.Size size = new Product.Size();
         size.setPrimarySizeDesc(trimField(article.getPrimarySizeDesc()));
-        logger.info("Converting PrimarySizePosition to int");
+        logger.trace("Converting PrimarySizePosition to int");
         size.setPrimarySizePosition(convertToInteger(trimField(article.getPrimarySizeIndex())));
         size.setSecondarySizeDesc(trimField(article.getSecondarySizeDesc()));
-        logger.info("Converting SecondarySizePosition to int");
+        logger.trace("Converting SecondarySizePosition to int");
         size.setSecondarySizePosition(convertToInteger(trimField(article.getSecondarySizeIndex())));
         return size;
     }
@@ -410,7 +417,7 @@ public class I0016UpdateParser {
             try {
                 return Double.parseDouble(number);
             } catch (NumberFormatException e) {
-                logger.error("Error whilst converting to double", e);
+                logger.trace("Error whilst converting to double", e);
                 return 0.0;
             }
         }
@@ -422,7 +429,7 @@ public class I0016UpdateParser {
             try {
                 return Integer.parseInt(number);
             } catch (NumberFormatException e) {
-                logger.error("Error whilst converting to int", e);
+                logger.trace("Error whilst converting to int", e);
                 return 0;
             }
         }

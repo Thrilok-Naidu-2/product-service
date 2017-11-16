@@ -350,7 +350,7 @@ public class I0016UpdateParserTest {
 		final I0016Message sapMessage = I0016MessageCreatorHelper.createBareMinimumI0016Message();
 		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setAlcoholPercentage("0.0 ");
 		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
-		assertEquals(0.0, resultProductList.get(0).getAlcoholPercentage(), 0);
+		assertEquals(0.0, resultProductList.get(0).getConsumerInformation().getAlcoholPercentage(), 0);
 	}
 
 	@Test
@@ -453,7 +453,7 @@ public class I0016UpdateParserTest {
 	public void alcoholPercentageShouldNotFailIfNoAlcoholPercentageGiven() {
 		final I0016Message sapMessage = I0016MessageCreatorHelper.createBareMinimumI0016Message();
 		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
-		assertEquals("Alcohol Percentage value not returned correctly", 0, resultProductList.get(0).getAlcoholPercentage(), 0);
+		assertEquals("Alcohol Percentage value not returned correctly", 0, resultProductList.get(0).getConsumerInformation().getAlcoholPercentage(), 0);
 	}
 
 	@Test
