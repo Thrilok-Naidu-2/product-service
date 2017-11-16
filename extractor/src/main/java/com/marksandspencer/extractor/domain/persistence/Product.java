@@ -504,7 +504,7 @@ public class Product {
 
         private Status status;
 
-        private String activationDate;
+        private Instant activationDate;
 
         public String getCountry() {
             return country;
@@ -522,12 +522,22 @@ public class Product {
             this.status = status;
         }
 
-        public String getActivationDate() {
+        public Instant getActivationDate() {
             return activationDate;
         }
 
-        public void setActivationDate(String activationDate) {
+        public void setActivationDate(Instant activationDate) {
             this.activationDate = activationDate;
+        }
+
+        @Override
+        public String toString() {
+            final StringBuffer sb = new StringBuffer("DemandPlanning{");
+            sb.append("country='").append(country).append('\'');
+            sb.append(", status=").append(status);
+            sb.append(", activationDate=").append(activationDate);
+            sb.append('}');
+            return sb.toString();
         }
     }
 
