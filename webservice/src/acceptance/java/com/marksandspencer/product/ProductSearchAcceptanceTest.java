@@ -592,12 +592,13 @@ public class ProductSearchAcceptanceTest {
 				.when()
 						.get(getSearchPath())
 				.then()
+						//Exception here
 						.statusCode(200)
 						.body(matchesJsonSchemaInClasspath(SUCCESS_RESPONSE_JSON_SCHEMA));
 	}
 
 	private void assertResponseIs(final ValidatableResponse response, final List<Product> productList) {
-
+		//Exception occurs here
 		response.body("products.listing.totalElements", is(productList.size()));
 
 		final ValidatableResponse contentRoot = response.root("products.listing.content");
