@@ -463,9 +463,12 @@ public class ProductSearchAcceptanceTest {
 		product.setBarcodes(barcodes);
 		product.setStrokeNumber(strokeNumber);
 		product.setColourCode(colourCode);
+		product.getVersion().get(0).getBarcodes().setUpc(Arrays.asList(barcode));
 
 		return product;
 	}
+
+
 
 	private String getSearchPath() {
 		return productConfig.getEndpoint() + ":" + port + SEARCH_PATH;
