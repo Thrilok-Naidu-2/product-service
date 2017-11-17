@@ -11,6 +11,7 @@ import java.util.List;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
 
 public class I0016UpdateParserTest {
@@ -349,7 +350,7 @@ public class I0016UpdateParserTest {
 		final I0016Message sapMessage = I0016MessageCreatorHelper.createBareMinimumI0016Message();
 		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setAlcoholPercentage("0.0 ");
 		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
-		assertEquals(0.0, resultProductList.get(0).getAlcoholPercentage(), 0);
+		assertEquals(0.0, resultProductList.get(0).getConsumerInformation().getAlcoholPercentage(), 0);
 	}
 
 	@Test
@@ -452,7 +453,7 @@ public class I0016UpdateParserTest {
 	public void alcoholPercentageShouldNotFailIfNoAlcoholPercentageGiven() {
 		final I0016Message sapMessage = I0016MessageCreatorHelper.createBareMinimumI0016Message();
 		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
-		assertEquals("Alcohol Percentage value not returned correctly", 0, resultProductList.get(0).getAlcoholPercentage(), 0);
+		assertEquals("Alcohol Percentage value not returned correctly", 0, resultProductList.get(0).getConsumerInformation().getAlcoholPercentage(), 0);
 	}
 
 	@Test
@@ -513,7 +514,7 @@ public class I0016UpdateParserTest {
 	public void shouldBypassNonmappedCountry() {
 		final I0016Message sapMessage = I0016MessageCreatorHelper.createBareMinimumI0016Message();
 		final List<I0016Message.DemandPlanning> demandPlanningList = new ArrayList<>();
-		final I0016Message.DemandPlanning demandPlanning = new I0016Message.DemandPlanning("Z000", "ACTIVE", "01012017");
+		final I0016Message.DemandPlanning demandPlanning = new I0016Message.DemandPlanning("Z000", "ACTIVE", "20171001");
 		demandPlanningList.add(demandPlanning);
 
 		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setDemandPlanning(demandPlanningList);
@@ -521,6 +522,22 @@ public class I0016UpdateParserTest {
 		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
 
 		assertEquals(0, resultProductList.get(0).getDemandPlanning().size());
+	}
+
+	@Test
+	public void shouldNotSaveNonDate() {
+		final I0016Message sapMessage = I0016MessageCreatorHelper.createBareMinimumI0016Message();
+		final List<I0016Message.DemandPlanning> demandPlanningList = new ArrayList<>();
+		final I0016Message.DemandPlanning demandPlanning = new I0016Message.DemandPlanning("Z102", "ACTIVE", "00000000");
+		demandPlanningList.add(demandPlanning);
+
+		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setDemandPlanning(demandPlanningList);
+
+		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
+
+		assertEquals(1, resultProductList.get(0).getDemandPlanning().size());
+		System.out.println(resultProductList.get(0).getDemandPlanning().get(0).toString());
+		assertNull(resultProductList.get(0).getDemandPlanning().get(0).getActivationDate());
 	}
 
 	@Test

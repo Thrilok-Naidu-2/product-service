@@ -10,6 +10,7 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.marksandspencer.utils.json.serializer.CustomInstantIsoDeserializer;
 import com.marksandspencer.utils.json.serializer.CustomInstantIsoSerializer;
+import com.marksandspencer.utils.json.serializer.CustomLocalDateIsoSerializer;
 import org.apache.commons.lang.builder.ToStringBuilder;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
@@ -19,6 +20,7 @@ import org.springframework.data.mongodb.core.mapping.Field;
 
 import javax.xml.bind.annotation.XmlEnum;
 import java.time.Instant;
+import java.time.LocalDate;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -108,7 +110,7 @@ public class Product {
     private List<Product.Description> productDescriptions;
 
     @JsonProperty
-    private double alcoholPercentage;
+    private ConsumerInformation consumerInformation;
 
     @JsonProperty
     private ProductRestrictions productRestrictions;
@@ -255,12 +257,12 @@ public class Product {
         this.productCustomTax = productCustomTax;
     }
 
-    public double getAlcoholPercentage() {
-        return alcoholPercentage;
+    public ConsumerInformation getConsumerInformation() {
+        return consumerInformation;
     }
 
-    public void setAlcoholPercentage(final double alcoholPercentage) {
-        this.alcoholPercentage = alcoholPercentage;
+    public void setConsumerInformation(final ConsumerInformation consumerInformation) {
+        this.consumerInformation = consumerInformation;
     }
 
     public ProductRestrictions getProductRestrictions() {
@@ -278,7 +280,6 @@ public class Product {
     public void setSize(final Size size) {
         this.size = size;
     }
-
 
     public String getColourDesc() {
         return colourDesc;
@@ -357,7 +358,7 @@ public class Product {
                 .append(colourDesc, product.colourDesc)
                 .append(productCustomTax, product.productCustomTax)
                 .append(productDescriptions, product.productDescriptions)
-                .append(alcoholPercentage, product.alcoholPercentage)
+                .append(consumerInformation, product.consumerInformation)
                 .append(productRestrictions, product.productRestrictions)
                 .append(size, product.size)
                 .append(season, product.season)
@@ -387,7 +388,7 @@ public class Product {
                 .append(colourDesc)
                 .append(productCustomTax)
                 .append(productDescriptions)
-                .append(alcoholPercentage)
+                .append(consumerInformation)
                 .append(productRestrictions)
                 .append(size)
                 .append(season)
@@ -417,7 +418,7 @@ public class Product {
                 + ", colourDesc='" + colourDesc + '\''
                 + ", productCustomTax=" + productCustomTax
                 + ", productDescriptions=" + productDescriptions
-                + ", alcoholPercentage='" + alcoholPercentage + '\''
+                + ", consumerInformation='" + consumerInformation + '\''
                 + ", productRestrictions=" + productRestrictions + '\''
                 + ", size=" + size + '\''
                 + ", ecomExclusive" + ecomExclusive + '\''
@@ -492,7 +493,8 @@ public class Product {
 
         @JsonProperty(value = "activationDate")
         @Field(value = "activationDate")
-        private String activationDate;
+        @JsonSerialize(using = CustomLocalDateIsoSerializer.class)
+        private LocalDate activationDate;
 
         public String getCountry() {
             return country;
@@ -510,11 +512,11 @@ public class Product {
             this.status = status;
         }
 
-        public String getActivationDate() {
+        public LocalDate getActivationDate() {
             return activationDate;
         }
 
-        public void setActivationDate(String activationDate) {
+        public void setActivationDate(LocalDate activationDate) {
             this.activationDate = activationDate;
         }
     }
@@ -959,6 +961,43 @@ public class Product {
                     .append("periodIndicator", periodIndicator)
                     .append("totalShelfLife", totalShelfLife)
                     .toString();
+        }
+    }
+
+    public static class ConsumerInformation {
+
+        @JsonProperty
+        private double alcoholPercentage;
+
+        public double getAlcoholPercentage() {
+            return alcoholPercentage;
+        }
+
+        public void setAlcoholPercentage(final double alcoholPercentage) {
+            this.alcoholPercentage = alcoholPercentage;
+        }
+
+        @Override
+        public String toString() {
+            return "ConsumerInformation{"
+                    + "alcoholPercentage=" + alcoholPercentage
+                    + '}';
+        }
+
+        @Override
+        public boolean equals(final Object o) {
+            if (this == o) return true;
+            if (o == null || getClass() != o.getClass()) return false;
+
+            final ConsumerInformation that = (ConsumerInformation) o;
+
+            return Double.compare(that.alcoholPercentage, alcoholPercentage) == 0;
+        }
+
+        @Override
+        public int hashCode() {
+            final long temp = Double.doubleToLongBits(alcoholPercentage);
+            return (int) (temp ^ (temp >>> 32));
         }
     }
 
