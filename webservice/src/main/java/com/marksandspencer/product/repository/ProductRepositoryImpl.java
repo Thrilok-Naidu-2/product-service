@@ -130,7 +130,7 @@ public class ProductRepositoryImpl implements ProductRepositoryGrouping, Product
         }
 
         if (isNotEmpty(statusRegex)) {
-            criteria = criteria.and(PRODUCT_FIELD_STATUS).regex(assortmentListTypeRegex);
+            criteria = criteria.and(PRODUCT_FIELD_STATUS).regex(statusRegex);
         }
 
         Query query = new Query().addCriteria(criteria).with(pageable);
