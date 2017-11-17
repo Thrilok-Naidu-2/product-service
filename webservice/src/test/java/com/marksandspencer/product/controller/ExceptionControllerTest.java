@@ -55,7 +55,6 @@ public class ExceptionControllerTest {
         given().config(relaxedValidationConfig).accept(MediaType.APPLICATION_JSON_VALUE).get(path + "/products/v1/listing")
                 .then()
                 .statusCode(HttpStatus.UNAUTHORIZED.value());
-                //.body(matchesJsonSchemaInClasspath("contract/raml/common/common-error-response.schema.json"));
     }
 
 
@@ -64,7 +63,6 @@ public class ExceptionControllerTest {
         given().config(relaxedValidationConfig).accept(MediaType.APPLICATION_JSON_VALUE).get(path + "/wrong")
                 .then()
                 .statusCode(HttpStatus.NOT_FOUND.value());
-                //.body(matchesJsonSchemaInClasspath("contract/raml/common/common-error-response.schema.json"));
     }
 
 }

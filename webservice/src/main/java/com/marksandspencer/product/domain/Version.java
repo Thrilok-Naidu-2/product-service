@@ -296,11 +296,11 @@ public class Version {
 
 	public static class ComparativePricing {
 
-		private int value;
+		private double value;
 
 		private String unitsOfComparison;
 
-		public int getValue() {
+		public double getValue() {
 			return value;
 		}
 
