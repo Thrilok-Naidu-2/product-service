@@ -83,9 +83,11 @@ public class KafkaIntegrationTest {
 
     @After
     public void tearDown() {
+        System.out.println("********** in teardown ********");
         final Set<String> ids = getUniqueProductIdsFromMessages();
         for (String id : ids) {
-            productRepository.delete(id);
+            System.out.println("++++++++++++ id is : " + id);
+            //productRepository.delete(id);
         }
     }
 

@@ -1,5 +1,6 @@
 package com.marksandspencer.product.domain;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 
@@ -7,30 +8,43 @@ import java.util.List;
 
 public class Version {
 
+	@JsonProperty
 	private int version;
 
+	@JsonProperty
 	private String depth;
 
+	@JsonProperty
 	private String height;
 
+	@JsonProperty
 	private String width;
 
+	@JsonProperty
 	private String unitsOfDimension;
 
+	@JsonProperty
 	private String volume;
 
+	@JsonProperty
 	private String unitsOfVolume;
 
+	@JsonProperty
 	private String grossWeight;
 
+	@JsonProperty
 	private double unitNetWeight;
 
+	@JsonProperty
 	private double drainedWeight;
 
+	@JsonProperty
 	private String unitsOfWeight;
 
+	@JsonProperty
 	private Barcodes barcodes;
 
+	@JsonProperty
 	private ComparativePricing comparativePricing;
 
 	public int getVersion() {

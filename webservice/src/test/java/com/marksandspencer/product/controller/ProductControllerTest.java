@@ -68,8 +68,6 @@ public class ProductControllerTest {
 
 	private static final String DETAILS_PATH = PRODUCT_SERVICE_PATH + "details";
 
-	private static final String DETAILS_HIERARCHY_LEVEL_8_PATH = DETAILS_PATH + "/item";
-
 	private static final String BARCODES_PATH = DETAILS_PATH + "/barcodes";
 
 	private static final String GROUPING_PATH = PRODUCT_SERVICE_PATH + "grouping";
