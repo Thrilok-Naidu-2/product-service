@@ -814,10 +814,12 @@ public class I0016UpdateParserTest {
 
 	@Test
 	public void shouldSetValidOrder() {
+		validateOrderEquals("N ", ProductGroups.OrderType.NORMAL);
 		validateOrderEquals("N", ProductGroups.OrderType.NORMAL);
 		validateOrderEquals("D", ProductGroups.OrderType.DEPOSIT_PAID);
 		validateOrderEquals("P", ProductGroups.OrderType.PERSONALISED_CAKE);
 		validateOrderEquals("M", ProductGroups.OrderType.MADE_TO_MEASURE);
+		validateOrderEquals("01 ", ProductGroups.OrderType.MTO_FURNITURE);
 		validateOrderEquals("01", ProductGroups.OrderType.MTO_FURNITURE);
 		validateOrderEquals("02", ProductGroups.OrderType.FLOWERS);
 		validateOrderEquals("03", ProductGroups.OrderType.HOSPITALITY);
@@ -826,18 +828,22 @@ public class I0016UpdateParserTest {
 	}
 
 	@Test
-	public void shouldSetNotDefinedOrderForEmptyOrUnmapped() {
-		validateOrderEquals("", ProductGroups.OrderType.NOT_DEFINED);
+	public void shouldSetValidOrderIfPadded() {
+		validateOrderEquals("   N ", ProductGroups.OrderType.NORMAL);
+		validateOrderEquals(" 01  ", ProductGroups.OrderType.MTO_FURNITURE);
+	}
+
+	@Test
+	public void shouldSetNotDefinedOrderForUnknownValues() {
 		validateOrderEquals("X", ProductGroups.OrderType.NOT_DEFINED);
 		validateOrderEquals("11", ProductGroups.OrderType.NOT_DEFINED);
 	}
 
 	@Test
-	public void shouldSetNullOrderForNull() {
-		final I0016Message sapMessageNoOrderType = I0016MessageCreatorHelper.createBareMinimumI0016Message();
-		sapMessageNoOrderType.getPayload().getArticleHeader().getArticle().get(0).setOrderType(null);
-		final List<Product> resultProductListNoOrderType = i0016UpdateParser.parseMessage(sapMessageNoOrderType);
-		assertNull(resultProductListNoOrderType.get(0).getGroups().getOrder());
+	public void shouldSetNullOrderForNullOrEmpty() {
+		validateOrderEquals(null, null);
+		validateOrderEquals("", null);
+		validateOrderEquals(" ", null);
 	}
 
 	private void validateOrderEquals(final String sapOrderType, final ProductGroups.OrderType expectedOrder) {

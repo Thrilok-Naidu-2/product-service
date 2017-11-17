@@ -4,10 +4,11 @@ import com.marksandspencer.extractor.domain.kafka.I0016Message;
 import com.marksandspencer.extractor.domain.kafka.ProductConstants;
 import com.marksandspencer.extractor.domain.persistence.Product;
 import com.marksandspencer.extractor.domain.persistence.ProductCustomTax;
+import com.marksandspencer.extractor.domain.persistence.ProductGroups;
+import com.marksandspencer.extractor.domain.persistence.ProductGroups.OrderType;
 import com.marksandspencer.extractor.domain.persistence.ProductRestrictions;
 import com.marksandspencer.extractor.domain.persistence.ProductSeason;
 import com.marksandspencer.extractor.domain.persistence.Version;
-import com.marksandspencer.extractor.domain.persistence.ProductGroups;
 import com.marksandspencer.helper.product.ParserUtils;
 import org.apache.commons.lang.StringUtils;
 import org.slf4j.Logger;
@@ -26,6 +27,7 @@ import static com.marksandspencer.helper.common.CommonUtils.notEmptyCollection;
 import static com.marksandspencer.helper.common.CommonUtils.trimField;
 import static com.marksandspencer.helper.product.DateParserUtils.formatDate;
 import static com.marksandspencer.helper.product.DateParserUtils.formatDateTime;
+import static org.apache.commons.lang.StringUtils.isBlank;
 
 @Component
 public class I0016UpdateParser {
@@ -89,13 +91,23 @@ public class I0016UpdateParser {
     }
 
     private ProductGroups createProductGroups(final I0016Message.Article article) {
-        final ProductGroups productGroups = new ProductGroups();
+        OrderType parsedOrderType = parseOrderType(article.getOrderType());
 
-        productGroups.setOrder(article.getOrderType() == null ? null : (ProductConstants.orderTypeMap.get(trimField(article.getOrderType())) == null ? ProductGroups.OrderType.NOT_DEFINED : ProductConstants.orderTypeMap.get(trimField(article.getOrderType()))));
+        ProductGroups productGroups = new ProductGroups();
+        productGroups.setOrder(parsedOrderType);
+
         return productGroups;
     }
 
+    private OrderType parseOrderType(String orderType) {
+        if (isBlank(orderType)) {
+            return null;
+        }
 
+        OrderType mappedOrderType = ProductConstants.orderTypeMap.get(trimField(orderType));
+
+        return mappedOrderType != null ? mappedOrderType : OrderType.NOT_DEFINED;
+    }
 
     private ProductSeason createSeason(final I0016Message.Article article) {
         // convert  season to the ProductSeason domain object
