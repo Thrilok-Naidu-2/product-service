@@ -4,6 +4,8 @@ import com.marksandspencer.extractor.domain.kafka.I0016Message;
 import com.marksandspencer.extractor.domain.kafka.ProductConstants;
 import com.marksandspencer.extractor.domain.persistence.Product;
 import com.marksandspencer.extractor.domain.persistence.ProductCustomTax;
+import com.marksandspencer.extractor.domain.persistence.ProductGroups;
+import com.marksandspencer.extractor.domain.persistence.ProductGroups.OrderType;
 import com.marksandspencer.extractor.domain.persistence.ProductRestrictions;
 import com.marksandspencer.extractor.domain.persistence.ProductSeason;
 import com.marksandspencer.extractor.domain.persistence.Version;
@@ -25,6 +27,7 @@ import static com.marksandspencer.helper.common.CommonUtils.notEmptyCollection;
 import static com.marksandspencer.helper.common.CommonUtils.trimField;
 import static com.marksandspencer.helper.product.DateParserUtils.formatDate;
 import static com.marksandspencer.helper.product.DateParserUtils.formatDateTime;
+import static org.apache.commons.lang.StringUtils.isBlank;
 
 @Component
 public class I0016UpdateParser {
@@ -50,10 +53,13 @@ public class I0016UpdateParser {
             final ProductCustomTax productCustomTax = createProductCustomTax(article);
             final ProductRestrictions productRestrictions = createProductRestrictions(article);
             final ProductSeason productSeason = createSeason(article);
+            final ProductGroups productGroups = createProductGroups(article);
 
             product.setProductCustomTax(productCustomTax);
             product.setProductRestrictions(productRestrictions);
             product.setSeason(productSeason);
+            product.setGroups(productGroups);
+
             return product;
         } catch (Exception e) {
             logger.error("Article could not be parsed", e);
@@ -84,6 +90,24 @@ public class I0016UpdateParser {
         return productRestrictions;
     }
 
+    private ProductGroups createProductGroups(final I0016Message.Article article) {
+        OrderType parsedOrderType = parseOrderType(article.getOrderType());
+
+        ProductGroups productGroups = new ProductGroups();
+        productGroups.setOrder(parsedOrderType);
+
+        return productGroups;
+    }
+
+    private OrderType parseOrderType(String orderType) {
+        if (isBlank(orderType)) {
+            return null;
+        }
+
+        OrderType mappedOrderType = ProductConstants.orderTypeMap.get(trimField(orderType));
+
+        return mappedOrderType != null ? mappedOrderType : OrderType.NOT_DEFINED;
+    }
 
     private ProductSeason createSeason(final I0016Message.Article article) {
         // convert  season to the ProductSeason domain object

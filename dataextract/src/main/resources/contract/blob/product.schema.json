@@ -386,6 +386,27 @@
         "KGM",
         "UNKNOWN"
       ]
+    },
+    "groups": {
+      "type": "object",
+      "properties": {
+        "order": {
+          "description": "The reference to the order group id. map from I0016/Article/ordertype. N=Normal, D=DepositPaid, P=PersonalisedCake, M=MadeToMeasure, 01 = MTOFurniture, 02 = Flowers, 03 = Hospitality, 04 = EnergyProducts, 05 = ChilledHampers",
+          "type": "string",
+          "enum": [
+            "Normal",
+            "DepositPaid",
+            "PersonalizedCake",
+            "MadeToMeasure",
+            "MTOFurniture",
+            "Flowers",
+            "Hospitality",
+            "EnergyProducts",
+            "ChilledHampers",
+            "NotDefined"
+          ]
+        }
+      }
     }
   },
   "required": [

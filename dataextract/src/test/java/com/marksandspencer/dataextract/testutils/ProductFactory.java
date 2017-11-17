@@ -5,6 +5,7 @@ import com.marksandspencer.dataextract.domain.ProductCustomTax;
 import com.marksandspencer.dataextract.domain.ProductRestrictions;
 import com.marksandspencer.dataextract.domain.Season;
 import com.marksandspencer.dataextract.domain.Version;
+import com.marksandspencer.dataextract.domain.ProductGroups;
 
 import java.time.Instant;
 import java.util.ArrayList;
@@ -136,6 +137,9 @@ public class ProductFactory {
 
 		versions.add(version);
 		product.setVersion(versions);
+		ProductGroups groups = new ProductGroups();
+		groups.setOrder(ProductGroups.OrderType.DEPOSIT_PAID);
+		product.setGroups(groups);
 		return product;
 	}
 }
