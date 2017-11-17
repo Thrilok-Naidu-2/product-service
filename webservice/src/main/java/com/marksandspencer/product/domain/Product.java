@@ -14,11 +14,7 @@ import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.mapping.Document;
 import org.springframework.data.mongodb.core.mapping.Field;
 
-import javax.xml.bind.annotation.XmlElement;
-import javax.xml.bind.annotation.XmlElementWrapper;
-import javax.xml.bind.annotation.XmlEnum;
-import javax.xml.bind.annotation.XmlRootElement;
-import javax.xml.bind.annotation.XmlType;
+
 import java.time.Instant;
 import java.util.HashMap;
 import java.util.List;
@@ -53,32 +49,7 @@ import java.util.Map;
         "demandPlanning",
         "version"
         })
-@XmlType(propOrder = {
-        "productId",
-        "productDescriptions",
-        "baseTradeItemFormat",
-        "productCategory",
-        "parentProductId",
-        "merchandiseCat",
-        "barcodes",
-        "status",
-        "assortmentListType",
-        "productType",
-        "createdTimestamp",
-        "strokeNumber",
-        "barcodeIndicator",
-        "hierarchyLevel8",
-        "colourCode",
-        "colourDesc",
-        "alcoholPercentage",
-        "size",
-        "ecomExclusive",
-        "season",
-        "productLife",
-        "demandPlanning",
-        "version"
-        })
-@XmlRootElement(name = "product")
+
 /*
  The @Field annotations are the field names in the Mongo database we want to interact with.
  */
@@ -210,8 +181,6 @@ public class Product {
         this.createdTimestamp = createdTimestamp;
     }
 
-    @XmlElement(name = "productDescription", type = ProductDescription.class)
-    @XmlElementWrapper(name = "productDescriptions")
     public List<ProductDescription> getProductDescriptions() {
         return productDescriptions;
     }
@@ -220,8 +189,6 @@ public class Product {
         this.productDescriptions = productDescriptions;
     }
 
-    @XmlElement(name = "demandPlanning", type = DemandPlanning.class)
-    @XmlElementWrapper(name = "demandPlanning")
     public List<Product.DemandPlanning> getDemandPlanning() {
         return demandPlanning;
     }
@@ -230,7 +197,6 @@ public class Product {
         this.demandPlanning = demandPlanning;
     }
 
-    @XmlElement(name = "barcodes", type = Barcodes.class)
     public Barcodes getBarcodes() {
         return barcodes;
     }
@@ -335,7 +301,6 @@ public class Product {
         this.ecomExclusive = ecomExclusive;
     }
 
-    @XmlElement(name = "productLife", type = ProductLife.class)
     public ProductLife getProductLife() {
         return productLife;
     }
@@ -438,8 +403,6 @@ public class Product {
     }
 
 
-    @XmlElement(name = "version", type = DemandPlanning.class)
-    @XmlElementWrapper(name = "version")
     public List<Version> getVersion() {
         return version;
     }
@@ -448,10 +411,7 @@ public class Product {
         this.version = version;
     }
 
-    @XmlType(propOrder = {"country", "status", "activationDate"})
-    @XmlRootElement(name = "demandPlanning")
     public static class DemandPlanning {
-        @XmlEnum
         public enum Status {
             ACTIVE,
             INACTIVE,
@@ -495,13 +455,6 @@ public class Product {
      * However to respond in the correct XML format was not working.
      *
      */
-    @XmlType(propOrder = {
-            "upc",
-            "ean13",
-            "ean8",
-            "shortCode"
-            })
-    @XmlRootElement(name = "Barcodes")
     public static class Barcodes {
 
         /**
@@ -527,7 +480,6 @@ public class Product {
         @Field(value = "SHORTCODE")
         private String shortCode;
 
-        @XmlElement(name = "UPC")
         public String getUpc() {
             return upc;
         }
@@ -536,7 +488,6 @@ public class Product {
             this.upc = upc;
         }
 
-        @XmlElement(name = "EAN8")
         public String getEan8() {
             return ean8;
         }
@@ -545,7 +496,6 @@ public class Product {
             this.ean8 = ean8;
         }
 
-        @XmlElement(name = "EAN13")
         public String getEan13() {
             return ean13;
         }
@@ -554,7 +504,6 @@ public class Product {
             this.ean13 = ean13;
         }
 
-        @XmlElement(name = "SHORTCODE")
         public String getShortCode() {
             return shortCode;
         }
@@ -574,13 +523,6 @@ public class Product {
 
     }
 
-    @XmlType(propOrder = {
-            "primarySizeDesc",
-            "primarySizePosition",
-            "secondarySizeDesc",
-            "secondarySizePosition"
-            })
-    @XmlRootElement(name = "size")
     public static class Size {
 
 
@@ -600,7 +542,6 @@ public class Product {
         @Field(value = "secondarySizePosition")
         private int secondarySizePosition;
 
-        @XmlElement(name = "primarySizeDesc")
         public String getPrimarySizeDesc() {
             return primarySizeDesc;
         }
@@ -609,7 +550,6 @@ public class Product {
             this.primarySizeDesc = primarySizeDesc;
         }
 
-        @XmlElement(name = "primarySizePosition")
         public int getPrimarySizePosition() {
             return primarySizePosition;
         }
@@ -618,7 +558,6 @@ public class Product {
             this.primarySizePosition = primarySizePosition;
         }
 
-        @XmlElement(name = "secondarySizeDesc")
         public String getSecondarySizeDesc() {
             return secondarySizeDesc;
         }
@@ -627,7 +566,6 @@ public class Product {
             this.secondarySizeDesc = secondarySizeDesc;
         }
 
-        @XmlElement(name = "secondarySizePosition")
         public int getSecondarySizePosition() {
             return secondarySizePosition;
         }
@@ -647,7 +585,6 @@ public class Product {
 
     }
 
-    @XmlEnum
     public enum ProductType {
         FASHION("Fashion"),
         HARD_GOODS("Hard Goods"),
@@ -723,7 +660,6 @@ public class Product {
         }
     }
 
-    @XmlEnum
     public enum AssortmentListType {
         C_AND_H("C&H"),
         FOODS("Foods"),
@@ -809,12 +745,6 @@ public class Product {
         }
     }
 
-
-    @XmlType(propOrder = {
-            "totalShelfLife",
-            "periodIndicator"
-                            })
-    @XmlRootElement(name = "productLife")
     public static class ProductLife {
         @JsonProperty(value = "totalShelfLife")
         @Field(value = "totalShelfLife")
