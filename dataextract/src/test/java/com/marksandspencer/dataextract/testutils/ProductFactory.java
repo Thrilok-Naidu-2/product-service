@@ -4,10 +4,13 @@ import com.marksandspencer.dataextract.domain.Product;
 import com.marksandspencer.dataextract.domain.ProductCustomTax;
 import com.marksandspencer.dataextract.domain.ProductRestrictions;
 import com.marksandspencer.dataextract.domain.Season;
+import com.marksandspencer.dataextract.domain.Version;
 
 import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
+
+import static java.util.Arrays.asList;
 
 
 public class ProductFactory {
@@ -114,6 +117,25 @@ public class ProductFactory {
 		product.setSize(SIZE);
 		product.setColourDesc("RED");
 		product.setBaseTradeItemFormat(Product.BaseTradeItemFormat.EA);
+
+		List<Version> versions = new ArrayList<>();
+		Version version = new Version();
+		version.setDepth("Depth");
+		version.setHeight("Height");
+		version.setUnitsOfDimension("cm");
+		version.setVolume("Volume");
+		version.setUnitsOfVolume("ml");
+		version.setGrossWeight("GrossWeight");
+
+		List<String> shortCodes = asList("12345", "67890");
+
+		Version.Barcodes barcode = new Version.Barcodes();
+		barcode.setShortCode(shortCodes);
+
+		version.setBarcodes(barcode);
+
+		versions.add(version);
+		product.setVersion(versions);
 		return product;
 	}
 }
