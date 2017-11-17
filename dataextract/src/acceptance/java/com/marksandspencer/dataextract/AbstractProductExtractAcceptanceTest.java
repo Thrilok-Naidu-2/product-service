@@ -4,7 +4,6 @@ import com.marksandspencer.dataextract.configuration.DataExtractBlobContext;
 import com.marksandspencer.dataextract.configuration.ProcessingConfig;
 import com.marksandspencer.dataextract.configuration.ProductConfig;
 import com.marksandspencer.dataextract.domain.Product;
-import com.marksandspencer.dataextract.domain.Version;
 import com.marksandspencer.dataextract.domain.status.DataExtractStatus;
 import com.marksandspencer.dataextract.domain.status.ExtractStatus;
 import com.marksandspencer.dataextract.repository.DataExtractStatusRepository;
@@ -273,24 +272,6 @@ public abstract class AbstractProductExtractAcceptanceTest {
         Product testProduct = ProductFactory.getDefaultProduct();
         testProduct.setProductId(id);
         testProduct.setAssortmentListType(type);
-        List<Version> versions = new ArrayList<>();
-        Version version = new Version();
-        version.setDepth("Depth");
-        version.setHeight("Height");
-        version.setUnitsOfDimension("cm");
-        version.setVolume("Volume");
-        version.setUnitsOfVolume("ml");
-        version.setGrossWeight("GrossWeight");
-
-        List<String> shortCodes = asList("12345", "67890");
-
-        Version.Barcodes barcode = new Version.Barcodes();
-        barcode.setShortCode(shortCodes);
-
-        version.setBarcodes(barcode);
-
-        versions.add(version);
-        testProduct.setVersion(versions);
         productRepository.save(testProduct);
         return testProduct;
     }
