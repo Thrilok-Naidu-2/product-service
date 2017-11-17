@@ -111,7 +111,7 @@
                 <PackMatMaxHeight>0.000</PackMatMaxHeight>
                 <QuarantinePeriod>0</QuarantinePeriod>
                 <SegregationCode>00</SegregationCode>
-                <OrderType>D</OrderType>
+                <OrderType>01</OrderType>
                 <AlcoholPercentage>0.0</AlcoholPercentage>
                 <Facing>00</Facing>
                 <Front>0</Front>
@@ -721,7 +721,7 @@
                 <PackMatMaxHeight>0.000</PackMatMaxHeight>
                 <QuarantinePeriod>0</QuarantinePeriod>
                 <SegregationCode>00</SegregationCode>
-                <OrderType>D</OrderType>
+                <OrderType>01</OrderType>
                 <AlcoholPercentage>0.0</AlcoholPercentage>
                 <Facing>00</Facing>
                 <Front>0</Front>

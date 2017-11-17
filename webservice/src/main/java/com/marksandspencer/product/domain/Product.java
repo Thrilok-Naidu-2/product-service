@@ -363,6 +363,7 @@ public class Product {
                 .append(baseTradeItemFormat, baseTradeItemFormat)
                 .append(productLife, product.productLife)
                 .append(demandPlanning, product.demandPlanning)
+                .append(groups, product.groups)
                 .isEquals();
     }
 
@@ -391,6 +392,7 @@ public class Product {
                 .append(baseTradeItemFormat)
                 .append(productLife)
                 .append(demandPlanning)
+                .append(groups)
                 .toHashCode();
     }
 
@@ -419,6 +421,7 @@ public class Product {
                 + ", baseTradeItemFormat" + baseTradeItemFormat + '\''
                 + ", productLife" + productLife + '\''
                 + ", demandPlanning" + demandPlanning + '\''
+                + ", groups" + groups + '\''
                 + '}';
     }
 

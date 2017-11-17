@@ -91,7 +91,7 @@ public class I0016UpdateParser {
     private ProductGroups createProductGroups(final I0016Message.Article article) {
         final ProductGroups productGroups = new ProductGroups();
 
-        productGroups.setOrder((ProductConstants.orderTypeMap.get(trimField(article.getOrderType()))));
+        productGroups.setOrder(article.getOrderType() == null ? null : (ProductConstants.orderTypeMap.get(trimField(article.getOrderType())) == null ? ProductGroups.OrderType.NOT_DEFINED : ProductConstants.orderTypeMap.get(trimField(article.getOrderType()))));
         return productGroups;
     }
 

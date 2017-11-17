@@ -65,7 +65,8 @@ public class ProductGroups {
         FLOWERS("Flowers"),
         HOSPITALITY("Hospitality"),
         ENERGY_PRODUCTS("EnergyProducts"),
-        CHILLED_HAMPERS("ChilledHampers");
+        CHILLED_HAMPERS("ChilledHampers"),
+        NOT_DEFINED("NotDefined");
 
         private String value;
 

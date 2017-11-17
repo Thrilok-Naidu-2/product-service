@@ -815,58 +815,22 @@ public class I0016UpdateParserTest {
 
 	@Test
 	public void shouldSetValidOrder() {
-		final I0016Message sapMessageValidOrderTypeN = I0016MessageCreatorHelper.createBareMinimumI0016Message();
-		sapMessageValidOrderTypeN.getPayload().getArticleHeader().getArticle().get(0).setOrderType("N");
-		final List<Product> resultProductListValidOrderNormal = i0016UpdateParser.parseMessage(sapMessageValidOrderTypeN);
-		assertEquals(ProductGroups.OrderType.NORMAL, resultProductListValidOrderNormal.get(0).getGroups().getOrder());
-
-		final I0016Message sapMessageValidOrderTypeD = I0016MessageCreatorHelper.createBareMinimumI0016Message();
-		sapMessageValidOrderTypeD.getPayload().getArticleHeader().getArticle().get(0).setOrderType("D");
-		final List<Product> resultProductListValidOrderDepositPaid = i0016UpdateParser.parseMessage(sapMessageValidOrderTypeD);
-		assertEquals(ProductGroups.OrderType.DEPOSIT_PAID, resultProductListValidOrderDepositPaid.get(0).getGroups().getOrder());
-
-		final I0016Message sapMessageValidOrderTypeP = I0016MessageCreatorHelper.createBareMinimumI0016Message();
-		sapMessageValidOrderTypeP.getPayload().getArticleHeader().getArticle().get(0).setOrderType("P");
-		final List<Product> resultProductListValidOrderPersonalisedCake = i0016UpdateParser.parseMessage(sapMessageValidOrderTypeP);
-		assertEquals(ProductGroups.OrderType.PERSONALISED_CAKE, resultProductListValidOrderPersonalisedCake.get(0).getGroups().getOrder());
-
-		final I0016Message sapMessageValidOrderTypeM = I0016MessageCreatorHelper.createBareMinimumI0016Message();
-		sapMessageValidOrderTypeM.getPayload().getArticleHeader().getArticle().get(0).setOrderType("M");
-		final List<Product> resultProductListValidOrderMadeToMeasure = i0016UpdateParser.parseMessage(sapMessageValidOrderTypeM);
-		assertEquals(ProductGroups.OrderType.MADE_TO_MEASURE, resultProductListValidOrderMadeToMeasure.get(0).getGroups().getOrder());
-
-		final I0016Message sapMessageValidOrderType01 = I0016MessageCreatorHelper.createBareMinimumI0016Message();
-		sapMessageValidOrderType01.getPayload().getArticleHeader().getArticle().get(0).setOrderType("01");
-		final List<Product> resultProductListValidOrderTypeMTOFurniture = i0016UpdateParser.parseMessage(sapMessageValidOrderType01);
-		assertEquals(ProductGroups.OrderType.MTO_FURNITURE, resultProductListValidOrderTypeMTOFurniture.get(0).getGroups().getOrder());
-
-		final I0016Message sapMessageValidOrderType02 = I0016MessageCreatorHelper.createBareMinimumI0016Message();
-		sapMessageValidOrderType02.getPayload().getArticleHeader().getArticle().get(0).setOrderType("02");
-		final List<Product> resultProductListValidOrderFlowers = i0016UpdateParser.parseMessage(sapMessageValidOrderType02);
-		assertEquals(ProductGroups.OrderType.FLOWERS, resultProductListValidOrderFlowers.get(0).getGroups().getOrder());
-
-		final I0016Message sapMessageValidOrderType03 = I0016MessageCreatorHelper.createBareMinimumI0016Message();
-		sapMessageValidOrderType03.getPayload().getArticleHeader().getArticle().get(0).setOrderType("03");
-		final List<Product> resultProductListValidOrderHospitality = i0016UpdateParser.parseMessage(sapMessageValidOrderType03);
-		assertEquals(ProductGroups.OrderType.HOSPITALITY, resultProductListValidOrderHospitality.get(0).getGroups().getOrder());
-
-		final I0016Message sapMessageValidOrderType04 = I0016MessageCreatorHelper.createBareMinimumI0016Message();
-		sapMessageValidOrderType04.getPayload().getArticleHeader().getArticle().get(0).setOrderType("04");
-		final List<Product> resultProductListValidOrderEnergyProducts = i0016UpdateParser.parseMessage(sapMessageValidOrderType04);
-		assertEquals(ProductGroups.OrderType.ENERGY_PRODUCTS, resultProductListValidOrderEnergyProducts.get(0).getGroups().getOrder());
-
-		final I0016Message sapMessageValidOrderType05 = I0016MessageCreatorHelper.createBareMinimumI0016Message();
-		sapMessageValidOrderType05.getPayload().getArticleHeader().getArticle().get(0).setOrderType("05");
-		final List<Product> resultProductListValidOrderChilledHampers = i0016UpdateParser.parseMessage(sapMessageValidOrderType05);
-		assertEquals(ProductGroups.OrderType.CHILLED_HAMPERS, resultProductListValidOrderChilledHampers.get(0).getGroups().getOrder());
+		validateOrderEquals("N",ProductGroups.OrderType.NORMAL);
+		validateOrderEquals("D",ProductGroups.OrderType.DEPOSIT_PAID);
+		validateOrderEquals("P",ProductGroups.OrderType.PERSONALISED_CAKE);
+		validateOrderEquals("M",ProductGroups.OrderType.MADE_TO_MEASURE);
+		validateOrderEquals("01",ProductGroups.OrderType.MTO_FURNITURE);
+		validateOrderEquals("02",ProductGroups.OrderType.FLOWERS);
+		validateOrderEquals("03",ProductGroups.OrderType.HOSPITALITY);
+		validateOrderEquals("04",ProductGroups.OrderType.ENERGY_PRODUCTS);
+		validateOrderEquals("05",ProductGroups.OrderType.CHILLED_HAMPERS);
 	}
 
 	@Test
-	public void shouldSetNullOrderForEmpty() {
-		final I0016Message sapMessageEmptyOrderType = I0016MessageCreatorHelper.createBareMinimumI0016Message();
-		sapMessageEmptyOrderType.getPayload().getArticleHeader().getArticle().get(0).setOrderType("");
-		final List<Product> resultProductListEmptyOrderType = i0016UpdateParser.parseMessage(sapMessageEmptyOrderType);
-		assertNull(resultProductListEmptyOrderType.get(0).getGroups().getOrder());
+	public void shouldSetNotDefinedOrderForEmptyOrUnmapped() {
+		validateOrderEquals("",ProductGroups.OrderType.NOT_DEFINED);
+		validateOrderEquals("X",ProductGroups.OrderType.NOT_DEFINED);
+		validateOrderEquals("11",ProductGroups.OrderType.NOT_DEFINED);
 	}
 
 	@Test
@@ -877,4 +841,10 @@ public class I0016UpdateParserTest {
 		assertNull(resultProductListNoOrderType.get(0).getGroups().getOrder());
 	}
 
+	private void validateOrderEquals(final String sapOrderType, final ProductGroups.OrderType expectedOrder) {
+		final I0016Message sapMessageOrderType = I0016MessageCreatorHelper.createBareMinimumI0016Message();
+		sapMessageOrderType.getPayload().getArticleHeader().getArticle().get(0).setOrderType(sapOrderType);
+		final List<Product> resultProductListOrderType = i0016UpdateParser.parseMessage(sapMessageOrderType);
+		assertEquals(expectedOrder, resultProductListOrderType.get(0).getGroups().getOrder());
+	}
 }

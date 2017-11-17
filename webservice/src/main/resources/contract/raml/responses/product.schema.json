@@ -315,7 +315,7 @@
         "type": "object",
         "properties": {
           "order": {
-            "description": "The reference to the order group id. map from I0016/Article/ordertype. N=Normal, D=Deposit Paid, P=Personalised Cake, M=Made to Measure",
+            "description": "The reference to the order group id. map from I0016/Article/ordertype. N=Normal, D=DepositPaid, P=PersonalisedCake, M=MadeToMeasure, 01 = MTOFurniture, 02 = Flowers, 03 = Hospitality, 04 = EnergyProducts, 05 = ChilledHampers",
             "type": "string",
             "enum": [
               "Normal",
@@ -326,11 +326,13 @@
               "Flowers",
               "Hospitality",
               "EnergyProducts",
-              "ChilledHampers"
+              "ChilledHampers",
+              "NotDefined"
             ]
           }
         }
-      },
+      }
+    },
       "required": [
         "productId",
         "createdTimestamp",
