@@ -1,43 +1,38 @@
 {
-  "alcoholPercentage": 0.0,
-  "assortmentListType": "C&H",
-  "barcodeIndicator": false,
+  "productId": "111111111100011111",
+  "productDescriptions": [
+    {
+      "textDescType": "LONG",
+      "textDesc": "1136  PANA PTX60 H/THEA  Y0, 1SIZE",
+      "textLanguage": "EN"
+    },
+    {
+      "textDescType": "TILL",
+      "textDesc": "PANA PTX60 H/THEA",
+      "textLanguage": "EN"
+    }
+  ],
+  "baseTradeItemFormat": "EA",
+  "productCategory": "Variant article",
+  "parentProductId": "000000000021200085",
+  "merchandiseCat": "A51020102",
   "barcodes": {
     "EAN13": null,
     "EAN8": null,
     "SHORTCODE": null,
     "UPC": "06478636"
   },
-  "baseTradeItemFormat": "EA",
+  "status": "05",
+  "assortmentListType": "C&H",
+  "productType": "Hard Goods",
+  "createdTimestamp": "2017-03-14T13:23:03Z",
+  "strokeNumber": "1136",
+  "barcodeIndicator": false,
+  "hierarchyLevel8": "G8-T0441V",
   "colourCode": "Y0",
   "colourDesc": "BLACK",
-  "createdTimestamp": "2017-03-14T13:23:03Z",
-  "ecomExclusive": false,
-  "hierarchyLevel8": "G8-T0441V",
-  "merchandiseCat": "A51020102",
-  "parentProductId": "000000000021200085",
-  "productCategory": "Variant article",
-  "productDescriptions": [
-    {
-      "textDesc": "1136  PANA PTX60 H/THEA  Y0, 1SIZE",
-      "textDescType": "LONG",
-      "textLanguage": "EN"
-    },
-    {
-      "textDesc": "PANA PTX60 H/THEA",
-      "textDescType": "TILL",
-      "textLanguage": "EN"
-    }
-  ],
-  "productId": "111111111100011111",
-  "productLife": {
-    "periodIndicator": "Day",
-    "totalShelfLife": "0"
-  },
-  "productType": "Hard Goods",
-  "season": {
-    "season": "Spring",
-    "year": "2014"
+  "consumerInformation": {
+    "alcoholPercentage": 0.0
   },
   "size": {
     "primarySizeDesc": "1SIZE",
@@ -45,6 +40,20 @@
     "secondarySizeDesc": "",
     "secondarySizePosition": 0
   },
-  "status": "05",
-  "strokeNumber": "1136"
+  "ecomExclusive": false,
+  "season": {
+    "season": "Spring",
+    "year": "2014"
+  },
+  "productLife": {
+    "periodIndicator": "Day",
+    "totalShelfLife": "0"
+  },
+  "demandPlanning": [
+    {
+      "country": "GB",
+      "status": "ACTIVE",
+      "activationDate": "2016-11-14"
+    }
+  ]
 }

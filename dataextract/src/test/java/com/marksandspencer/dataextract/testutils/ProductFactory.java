@@ -4,11 +4,14 @@ import com.marksandspencer.dataextract.domain.Product;
 import com.marksandspencer.dataextract.domain.ProductCustomTax;
 import com.marksandspencer.dataextract.domain.ProductRestrictions;
 import com.marksandspencer.dataextract.domain.Season;
+import com.marksandspencer.dataextract.domain.Version;
 import com.marksandspencer.dataextract.domain.ProductGroups;
 
 import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
+
+import static java.util.Arrays.asList;
 
 
 public class ProductFactory {
@@ -95,7 +98,9 @@ public class ProductFactory {
 		product.setColourCode(COLOUR_CODE);
 		product.setAssortmentListType(Product.AssortmentListType.OUTLET);
         product.setCreatedTimestamp(Instant.now());
-        product.setAlcoholPercentage(ALCOHOL_PERCENTAGE);
+        final Product.ConsumerInformation consumerInformation = new Product.ConsumerInformation();
+        consumerInformation.setAlcoholPercentage(ALCOHOL_PERCENTAGE);
+        product.setConsumerInformation(consumerInformation);
 		product.setProductCustomTax(PRODUCT_CUSTOM_TAX);
 		product.setProductRestrictions(productRestrictions);
 		product.setBarcodeIndicator(true);
@@ -113,6 +118,25 @@ public class ProductFactory {
 		product.setSize(SIZE);
 		product.setColourDesc("RED");
 		product.setBaseTradeItemFormat(Product.BaseTradeItemFormat.EA);
+
+		List<Version> versions = new ArrayList<>();
+		Version version = new Version();
+		version.setDepth("Depth");
+		version.setHeight("Height");
+		version.setUnitsOfDimension("cm");
+		version.setVolume("Volume");
+		version.setUnitsOfVolume("ml");
+		version.setGrossWeight("GrossWeight");
+
+		List<String> shortCodes = asList("12345", "67890");
+
+		Version.Barcodes barcode = new Version.Barcodes();
+		barcode.setShortCode(shortCodes);
+
+		version.setBarcodes(barcode);
+
+		versions.add(version);
+		product.setVersion(versions);
 		ProductGroups groups = new ProductGroups();
 		groups.setOrder(ProductGroups.OrderType.DEPOSIT_PAID);
 		product.setGroups(groups);
