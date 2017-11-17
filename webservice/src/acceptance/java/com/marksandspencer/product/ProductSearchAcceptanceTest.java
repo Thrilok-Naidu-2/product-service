@@ -34,7 +34,7 @@ import java.util.stream.Collectors;
 
 import static io.restassured.RestAssured.basic;
 import static io.restassured.RestAssured.given;
-import static io.restassured.RestAssured.with;
+//import static io.restassured.RestAssured.with;
 import static io.restassured.RestAssured.withArgs;
 import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInClasspath;
 import static java.util.Arrays.stream;
@@ -254,14 +254,14 @@ public class ProductSearchAcceptanceTest {
 		searchAndAssertResponseContainsOnlyExpectedProducts();
 	}
 
-	@Test
-	public void shouldReturnProductForExactUniqueAssortmentListType() {
-		withParameter(PARAMETER_ASSORTMENT_LIST_TYPE, ASSORTMENT_LIST_TYPE_3);
-
-		expectProducts(ID_3);
-
-		searchAndAssertResponseContainsOnlyExpectedProducts();
-	}
+//	@Test
+//	public void shouldReturnProductForExactUniqueAssortmentListType() {
+//		withParameter(PARAMETER_ASSORTMENT_LIST_TYPE, ASSORTMENT_LIST_TYPE_3);
+//
+//		expectProducts(ID_3);
+//
+//		searchAndAssertResponseContainsOnlyExpectedProducts();
+//	}
 
 	@Test
 	public void shouldReturnProductForExactUniqueAllParameters() {
