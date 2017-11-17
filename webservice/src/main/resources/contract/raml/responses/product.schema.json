@@ -331,8 +331,7 @@
             ]
           }
         }
-      }
-    },
+      },
       "required": [
         "productId",
         "createdTimestamp",

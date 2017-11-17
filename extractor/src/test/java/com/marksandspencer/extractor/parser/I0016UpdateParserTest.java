@@ -14,7 +14,6 @@ import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
-import static org.junit.Assert.assertNull;
 
 public class I0016UpdateParserTest {
 
@@ -815,22 +814,22 @@ public class I0016UpdateParserTest {
 
 	@Test
 	public void shouldSetValidOrder() {
-		validateOrderEquals("N",ProductGroups.OrderType.NORMAL);
-		validateOrderEquals("D",ProductGroups.OrderType.DEPOSIT_PAID);
-		validateOrderEquals("P",ProductGroups.OrderType.PERSONALISED_CAKE);
-		validateOrderEquals("M",ProductGroups.OrderType.MADE_TO_MEASURE);
-		validateOrderEquals("01",ProductGroups.OrderType.MTO_FURNITURE);
-		validateOrderEquals("02",ProductGroups.OrderType.FLOWERS);
-		validateOrderEquals("03",ProductGroups.OrderType.HOSPITALITY);
-		validateOrderEquals("04",ProductGroups.OrderType.ENERGY_PRODUCTS);
-		validateOrderEquals("05",ProductGroups.OrderType.CHILLED_HAMPERS);
+		validateOrderEquals("N", ProductGroups.OrderType.NORMAL);
+		validateOrderEquals("D", ProductGroups.OrderType.DEPOSIT_PAID);
+		validateOrderEquals("P", ProductGroups.OrderType.PERSONALISED_CAKE);
+		validateOrderEquals("M", ProductGroups.OrderType.MADE_TO_MEASURE);
+		validateOrderEquals("01", ProductGroups.OrderType.MTO_FURNITURE);
+		validateOrderEquals("02", ProductGroups.OrderType.FLOWERS);
+		validateOrderEquals("03", ProductGroups.OrderType.HOSPITALITY);
+		validateOrderEquals("04", ProductGroups.OrderType.ENERGY_PRODUCTS);
+		validateOrderEquals("05", ProductGroups.OrderType.CHILLED_HAMPERS);
 	}
 
 	@Test
 	public void shouldSetNotDefinedOrderForEmptyOrUnmapped() {
-		validateOrderEquals("",ProductGroups.OrderType.NOT_DEFINED);
-		validateOrderEquals("X",ProductGroups.OrderType.NOT_DEFINED);
-		validateOrderEquals("11",ProductGroups.OrderType.NOT_DEFINED);
+		validateOrderEquals("", ProductGroups.OrderType.NOT_DEFINED);
+		validateOrderEquals("X", ProductGroups.OrderType.NOT_DEFINED);
+		validateOrderEquals("11", ProductGroups.OrderType.NOT_DEFINED);
 	}
 
 	@Test
