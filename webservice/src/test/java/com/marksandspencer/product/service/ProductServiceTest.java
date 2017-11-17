@@ -74,6 +74,10 @@ public class ProductServiceTest {
 
 	private static final String COLOUR_CODE_REGEX = "dummyRegex5";
 
+	private static final String ASSORTMENT_LIST_TYPE_REGEX = "dummyRegex6";
+
+	private static final String STATUS_REGEX = "dummyRegex7";
+
 	private static final String PRODUCT_CATEGORY = "Single article";
 
 	private static final String ATTRIBUTE_STROKE = "strokeNumber";
@@ -252,9 +256,9 @@ public class ProductServiceTest {
 
 	@Test
 	public void shouldGetProductListingForParameterValuesRegex() {
-		when(productRepository.findByParamsMatchRegex(PRODUCT_ID_REGEX, PRODUCT_DESCRIPTION_REGEX, BARCODE_REGEX, STROKE_REGEX, COLOUR_CODE_REGEX, defaultPageRequest)).thenReturn(defaultPageProductsList);
+		when(productRepository.findByParamsMatchRegex(PRODUCT_ID_REGEX, PRODUCT_DESCRIPTION_REGEX, BARCODE_REGEX, STROKE_REGEX, COLOUR_CODE_REGEX, defaultPageRequest, ASSORTMENT_LIST_TYPE_REGEX, STATUS_REGEX)).thenReturn(defaultPageProductsList);
 
-		final Page<ProductListing> listing = productService.searchProductsByParamValueRegex(PRODUCT_ID_REGEX, PRODUCT_DESCRIPTION_REGEX, BARCODE_REGEX, STROKE_REGEX, COLOUR_CODE_REGEX, defaultPageRequest);
+		final Page<ProductListing> listing = productService.searchProductsByParamValueRegex(PRODUCT_ID_REGEX, PRODUCT_DESCRIPTION_REGEX, BARCODE_REGEX, STROKE_REGEX, COLOUR_CODE_REGEX, defaultPageRequest, ASSORTMENT_LIST_TYPE_REGEX, STATUS_REGEX);
 
 		assertPagedListingSimilarToPagedList(listing, defaultPageProductsList);
 	}

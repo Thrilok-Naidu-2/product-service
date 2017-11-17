@@ -89,6 +89,10 @@ public class DownstreamIntegrationTest {
 
 	private static final String PARAMETER_GROUPING = "grouping";
 
+	private static final String PARAMETER_ASSORTMENT_LIST_TYPE = "assortmentListType";
+
+	private static final String PARAMETER_STATUS = "status";
+
 	private static final String ATTRIBUTE_PARENT_PRODUCT_ID = "parentProductId";
 
 	private static final String ATTRIBUTE_COLOUR_CODE = "colourCode";

@@ -24,7 +24,9 @@
             "SHORTCODE" : "1234512345123"
           },
           "strokeNumber": "1137",
-          "colourCode": "Y0"
+          "colourCode": "Y0",
+          "assortmentListType": "C&H",
+          "status": "01"
         },
         {
           "productId": "000000000010009125",
