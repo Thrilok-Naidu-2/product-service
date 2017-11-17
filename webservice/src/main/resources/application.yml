@@ -6,6 +6,7 @@ security:
   azureConn: false
   ignored: /metrics
 spring.profiles.include: 'credentials'
+spring.profiles.active: dev
 spring:
   data:
     mongodb:

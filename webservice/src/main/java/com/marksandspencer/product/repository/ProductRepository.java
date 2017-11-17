@@ -105,4 +105,5 @@ public interface ProductRepository extends MongoRepository<Product, String>, Pro
 	List<Product> findByProductIdInAndStrokeNumber(List<String> productIds, String stroke);
 
 	List<Product> findByProductIdInAndColourCode(List<String> productIds, String colourCode);
+
 }

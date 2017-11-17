@@ -34,6 +34,7 @@ import java.util.stream.Collectors;
 
 import static io.restassured.RestAssured.basic;
 import static io.restassured.RestAssured.given;
+import static io.restassured.RestAssured.with;
 import static io.restassured.RestAssured.withArgs;
 import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInClasspath;
 import static java.util.Arrays.stream;
@@ -61,6 +62,10 @@ public class ProductSearchAcceptanceTest {
 
 	private static final String COLOUR_CODE_1 = "Y0";
 
+	private static final Product.AssortmentListType ASSORTMENT_LIST_TYPE_1 = Product.AssortmentListType.FOODS;
+
+	private static final String STATUS_1 = "01";
+
 	private static final String ID_2 = "000000021200085002";
 
 	private static final Product.ProductType TYPE_2 = Product.ProductType.FASHION;
@@ -73,6 +78,10 @@ public class ProductSearchAcceptanceTest {
 
 	private static final String COLOUR_CODE_2 = "Y2";
 
+	private static final Product.AssortmentListType ASSORTMENT_LIST_TYPE_2 = Product.AssortmentListType.FOODS;
+
+	private static final String STATUS_2 = "03";
+
 	private static final String ID_3 = "000000021200085003";
 
 	private static final Product.ProductType TYPE_3 = Product.ProductType.FASHION;
@@ -84,6 +93,10 @@ public class ProductSearchAcceptanceTest {
 	private static final String STROKE_NUMBER_3 = "1138";
 
 	private static final String COLOUR_CODE_3 = "B3";
+
+	private static final Product.AssortmentListType ASSORTMENT_LIST_TYPE_3 = Product.AssortmentListType.C_AND_H;
+
+	private static final String STATUS_3 = "06";
 
 	private static final String ID_4 = "000000021200085004";
 
@@ -103,6 +116,10 @@ public class ProductSearchAcceptanceTest {
 
 	private static final String PARAMETER_COLOUR_CODE = "colourCode";
 
+	private static final String PARAMETER_ASSORTMENT_LIST_TYPE = "assortmentListType";
+
+	private static final String PARAMETER_STATUS = "status";
+
 	private static final String UNMATCHING_REGEX = "[x]{10000}";
 
 	private static final String REGEX_ID_3 = "^000000021200085003$";
@@ -114,6 +131,10 @@ public class ProductSearchAcceptanceTest {
 	private static final String REGEX_STROKE_NUMBER_3 = "[1][1][3][8]";
 
 	private static final String REGEX_COLOUR_CODE_3 = "B.";
+
+	private static final String REGEX_ASSORTMENT_LIST_TYPE_3 = "^C";
+
+	private static final String REGEX_STATUS_3 = "6";
 
 	private static final String SUCCESS_RESPONSE_JSON_SCHEMA = "contract/raml/responses/get-products-listings-paging-200.schema.json";
 
@@ -169,6 +190,8 @@ public class ProductSearchAcceptanceTest {
 		withParameter(PARAMETER_BARCODE, "");
 		withParameter(PARAMETER_STROKE, "");
 		withParameter(PARAMETER_COLOUR_CODE, "");
+		withParameter(PARAMETER_ASSORTMENT_LIST_TYPE, "");
+		withParameter(PARAMETER_STATUS, "");
 
 		searchAndAssertResponseHasAllProducts();
 	}
@@ -232,6 +255,15 @@ public class ProductSearchAcceptanceTest {
 	}
 
 	@Test
+	public void shouldReturnProductForExactUniqueAssortmentListType() {
+		withParameter(PARAMETER_ASSORTMENT_LIST_TYPE, ASSORTMENT_LIST_TYPE_3);
+
+		expectProducts(ID_3);
+
+		searchAndAssertResponseContainsOnlyExpectedProducts();
+	}
+
+	@Test
 	public void shouldReturnProductForExactUniqueAllParameters() {
 		withParameter(PARAMETER_ID, ID_1);
 		withParameter(PARAMETER_DESCRIPTION, DESCRIPTION_1);
@@ -252,6 +284,8 @@ public class ProductSearchAcceptanceTest {
 		withParameter(PARAMETER_BARCODE, BARCODE_1);
 		withParameter(PARAMETER_STROKE, STROKE_NUMBER_1);
 		withParameter(PARAMETER_COLOUR_CODE, COLOUR_CODE_1);
+		withParameter(PARAMETER_ASSORTMENT_LIST_TYPE, ASSORTMENT_LIST_TYPE_1);
+		withParameter(PARAMETER_STATUS, STATUS_1);
 
 		expectNoProduct();
 
@@ -266,6 +300,8 @@ public class ProductSearchAcceptanceTest {
 		withParameter(PARAMETER_BARCODE, BARCODE_1);
 		withParameter(PARAMETER_STROKE, STROKE_NUMBER_1);
 		withParameter(PARAMETER_COLOUR_CODE, COLOUR_CODE_1);
+		withParameter(PARAMETER_ASSORTMENT_LIST_TYPE, ASSORTMENT_LIST_TYPE_1);
+		withParameter(PARAMETER_STATUS, STATUS_1);
 
 		expectNoProduct();
 
@@ -280,6 +316,8 @@ public class ProductSearchAcceptanceTest {
 		withParameter(PARAMETER_DESCRIPTION, DESCRIPTION_1);
 		withParameter(PARAMETER_STROKE, STROKE_NUMBER_1);
 		withParameter(PARAMETER_COLOUR_CODE, COLOUR_CODE_1);
+		withParameter(PARAMETER_ASSORTMENT_LIST_TYPE, ASSORTMENT_LIST_TYPE_1);
+		withParameter(PARAMETER_STATUS, STATUS_1);
 
 		expectNoProduct();
 
@@ -294,6 +332,8 @@ public class ProductSearchAcceptanceTest {
 		withParameter(PARAMETER_DESCRIPTION, DESCRIPTION_1);
 		withParameter(PARAMETER_BARCODE, BARCODE_1);
 		withParameter(PARAMETER_COLOUR_CODE, COLOUR_CODE_1);
+		withParameter(PARAMETER_ASSORTMENT_LIST_TYPE, ASSORTMENT_LIST_TYPE_1);
+		withParameter(PARAMETER_STATUS, STATUS_1);
 
 		expectNoProduct();
 
@@ -308,11 +348,38 @@ public class ProductSearchAcceptanceTest {
 		withParameter(PARAMETER_DESCRIPTION, DESCRIPTION_1);
 		withParameter(PARAMETER_BARCODE, BARCODE_1);
 		withParameter(PARAMETER_STROKE, STROKE_NUMBER_1);
+		withParameter(PARAMETER_ASSORTMENT_LIST_TYPE, ASSORTMENT_LIST_TYPE_1);
+		withParameter(PARAMETER_STATUS, STATUS_1);
 
 		expectNoProduct();
 
 		searchAndAssertResponseContainsOnlyExpectedProducts();
 	}
+
+	@Test
+	public void shouldNotReturnAnyProductIfAssortmentListTypeDoesNotMatch() {
+		withParameter(PARAMETER_ASSORTMENT_LIST_TYPE, UNMATCHING_REGEX);
+
+		withParameter(PARAMETER_ID, ID_1);
+		withParameter(PARAMETER_DESCRIPTION, DESCRIPTION_1);
+		withParameter(PARAMETER_BARCODE, BARCODE_1);
+		withParameter(PARAMETER_STROKE, STROKE_NUMBER_1);
+		withParameter(PARAMETER_COLOUR_CODE, COLOUR_CODE_1);
+		withParameter(PARAMETER_STATUS, STATUS_1);
+	}
+
+	@Test
+	public void shouldNotReturnAnyProductIfStatusDoesNotMatch() {
+		withParameter(PARAMETER_STATUS, UNMATCHING_REGEX);
+
+		withParameter(PARAMETER_ID, ID_1);
+		withParameter(PARAMETER_DESCRIPTION, DESCRIPTION_1);
+		withParameter(PARAMETER_BARCODE, BARCODE_1);
+		withParameter(PARAMETER_STROKE, STROKE_NUMBER_1);
+		withParameter(PARAMETER_COLOUR_CODE, COLOUR_CODE_1);
+		withParameter(PARAMETER_ASSORTMENT_LIST_TYPE, ASSORTMENT_LIST_TYPE_1);
+	}
+
 
 	@Test
 	public void shouldReturnProductForUniqueIdRegex() {
@@ -360,8 +427,26 @@ public class ProductSearchAcceptanceTest {
 	}
 
 	@Test
-	public void shouldIncludeDocuemntsWithNoDescriptionIfDescriptionIsNotQueried() {
-		createAndAddProduct(ID_4, TYPE_1, null, BARCODE_1, STROKE_NUMBER_1, COLOUR_CODE_1);
+	public void shouldReturnProductForUniqueAssortmentListTypeRegex() {
+		withParameter(PARAMETER_ASSORTMENT_LIST_TYPE, REGEX_ASSORTMENT_LIST_TYPE_3);
+
+		expectProducts(ID_3);
+
+		searchAndAssertResponseContainsOnlyExpectedProducts();
+	}
+
+	@Test
+	public void shouldReturnProductForUniqueStatusRegex() {
+		withParameter(PARAMETER_STATUS, REGEX_STATUS_3);
+
+		expectProducts(ID_3);
+
+		searchAndAssertResponseContainsOnlyExpectedProducts();
+	}
+
+	@Test
+	public void shouldIncludeDocumentsWithNoDescriptionIfDescriptionIsNotQueried() {
+		createAndAddProduct(ID_4, TYPE_1, null, BARCODE_1, STROKE_NUMBER_1, COLOUR_CODE_1, ASSORTMENT_LIST_TYPE_1, STATUS_1);
 
 		withParameter(PARAMETER_BARCODE, BARCODE_1);
 		withParameter(PARAMETER_STROKE, STROKE_NUMBER_1);
@@ -373,8 +458,8 @@ public class ProductSearchAcceptanceTest {
 	}
 
 	@Test
-	public void shouldIncludeDocuemntsWithNoStrokeNumberIfStrokeNumberIsNotQueried() {
-		createAndAddProduct(ID_4, TYPE_1, DESCRIPTION_1, BARCODE_1, null, COLOUR_CODE_1);
+	public void shouldIncludeDocumentsWithNoStrokeNumberIfStrokeNumberIsNotQueried() {
+		createAndAddProduct(ID_4, TYPE_1, DESCRIPTION_1, BARCODE_1, null, COLOUR_CODE_1, ASSORTMENT_LIST_TYPE_1, STATUS_1);
 
 		withParameter(PARAMETER_DESCRIPTION, DESCRIPTION_1);
 		withParameter(PARAMETER_BARCODE, BARCODE_1);
@@ -386,8 +471,8 @@ public class ProductSearchAcceptanceTest {
 	}
 
 	@Test
-	public void shouldIncludeDocuemntsWithNoColourCodeIfColourCodeIsNotQueried() {
-		createAndAddProduct(ID_4, TYPE_1, DESCRIPTION_1, BARCODE_1, STROKE_NUMBER_1, null);
+	public void shouldIncludeDocumentsWithNoColourCodeIfColourCodeIsNotQueried() {
+		createAndAddProduct(ID_4, TYPE_1, DESCRIPTION_1, BARCODE_1, STROKE_NUMBER_1, null, ASSORTMENT_LIST_TYPE_1, STATUS_1);
 
 		withParameter(PARAMETER_DESCRIPTION, DESCRIPTION_1);
 		withParameter(PARAMETER_BARCODE, BARCODE_1);
@@ -429,21 +514,21 @@ public class ProductSearchAcceptanceTest {
 		final int initialData = (int) productRepository.count();
 		assertThat(initialData, is(0));
 
-		createAndAddProduct(ID_1, TYPE_1, DESCRIPTION_1, BARCODE_1, STROKE_NUMBER_1, COLOUR_CODE_1);
-		createAndAddProduct(ID_2, TYPE_2, DESCRIPTION_2, BARCODE_2, STROKE_NUMBER_2, COLOUR_CODE_2);
-		createAndAddProduct(ID_3, TYPE_3, DESCRIPTION_3, BARCODE_3, STROKE_NUMBER_3, COLOUR_CODE_3);
+		createAndAddProduct(ID_1, TYPE_1, DESCRIPTION_1, BARCODE_1, STROKE_NUMBER_1, COLOUR_CODE_1, ASSORTMENT_LIST_TYPE_1, STATUS_1);
+		createAndAddProduct(ID_2, TYPE_2, DESCRIPTION_2, BARCODE_2, STROKE_NUMBER_2, COLOUR_CODE_2, ASSORTMENT_LIST_TYPE_2, STATUS_2);
+		createAndAddProduct(ID_3, TYPE_3, DESCRIPTION_3, BARCODE_3, STROKE_NUMBER_3, COLOUR_CODE_3, ASSORTMENT_LIST_TYPE_3, STATUS_3);
 
 		final int newCount = (int) productRepository.count();
 		assertThat(newCount, is(initialData + 3));
 	}
 
-	private void createAndAddProduct(final String productId, final Product.ProductType productType, final String productDescription, final String barcode, final String strokeNumber, final String colourCode) {
-		final Product product = createProduct(productId, productType, productDescription, barcode, strokeNumber, colourCode);
+	private void createAndAddProduct(final String productId, final Product.ProductType productType, final String productDescription, final String barcode, final String strokeNumber, final String colourCode, final Product.AssortmentListType assortmentListType, final String status) {
+		final Product product = createProduct(productId, productType, productDescription, barcode, strokeNumber, colourCode, assortmentListType, status);
 		newlyCreatedProducts.put(productId, product);
 		productRepository.save(product);
 	}
 
-	private Product createProduct(final String productId, final Product.ProductType productType, final String productDescription, final String barcode, final String strokeNumber, final String colourCode) {
+	private Product createProduct(final String productId, final Product.ProductType productType, final String productDescription, final String barcode, final String strokeNumber, final String colourCode, final Product.AssortmentListType assortmentListType, final String status) {
 		final Product product = ProductFactory.getProduct();
 
 		product.setProductId(productId);
@@ -463,6 +548,8 @@ public class ProductSearchAcceptanceTest {
 		product.setBarcodes(barcodes);
 		product.setStrokeNumber(strokeNumber);
 		product.setColourCode(colourCode);
+		product.setAssortmentListType(assortmentListType);
+		product.setStatus(status);
 
 		return product;
 	}
@@ -567,6 +654,12 @@ public class ProductSearchAcceptanceTest {
 			if (product.getColourCode() != null) {
 				contentRoot.body("colourCode", hasItem(product.getColourCode()));
 			}
+//			if (product.getAssortmentListType() != null) {
+//				contentRoot.body("assortmentListType", hasItem(product.getAssortmentListType().toString()));
+//			}
+//			if (product.getStatus() != null) {
+//				contentRoot.body("status", hasItem(product.getStatus()));
+//			}
 		}
 	}
 

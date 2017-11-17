@@ -6,6 +6,7 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.fasterxml.jackson.annotation.JsonRootName;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
+import org.mozilla.javascript.annotations.JSConstructor;
 
 import javax.xml.bind.annotation.XmlElement;
 import javax.xml.bind.annotation.XmlElementWrapper;
@@ -22,7 +23,9 @@ import java.util.List;
         "productType",
         "barcodes",
         "strokeNumber",
-        "colourCode"
+        "colourCode",
+        "assortmentListType",
+        "status"
         })
 @XmlType(propOrder = {
 		"productId",
@@ -30,7 +33,9 @@ import java.util.List;
         "productType",
         "barcodes",
         "strokeNumber",
-        "colourCode"
+        "colourCode",
+        "assortmentListType",
+        "status"
 		})
 @JsonRootName(value = "listing")
 //@XmlRootElement(name = "listing")
@@ -54,6 +59,12 @@ public class ProductListing {
     @JsonProperty
     private String colourCode;
 
+    @JsonProperty
+    private Product.AssortmentListType assortmentListType;
+
+    @JsonProperty
+    private String status;
+
 
     public ProductListing() {
 	}
@@ -65,6 +76,8 @@ public class ProductListing {
         this.barcodes = product.getBarcodes();
         this.strokeNumber = product.getStrokeNumber();
         this.colourCode = product.getColourCode();
+        this.assortmentListType = product.getAssortmentListType();
+        this.status = product.getStatus();
     }
 
     public String getProductId() {
@@ -118,6 +131,21 @@ public class ProductListing {
         this.colourCode = colourCode;
     }
 
+    public Product.AssortmentListType getAssortmentListType() {
+        return assortmentListType;
+    }
+
+    public void setAssortmentListType(Product.AssortmentListType assortmentListType) {
+        this.assortmentListType = assortmentListType;
+    }
+
+    public String getStatus() {
+        return status;
+    }
+
+    public void setStatus(String status) {
+        this.status = status;
+    }
 
     @Override
     public boolean equals(final Object o) {
@@ -138,6 +166,8 @@ public class ProductListing {
                 .append(barcodes, that.barcodes)
                 .append(strokeNumber, that.strokeNumber)
                 .append(colourCode, that.colourCode)
+                .append(assortmentListType, that.assortmentListType)
+                .append(status, that.status)
                 .isEquals();
     }
 
@@ -150,6 +180,8 @@ public class ProductListing {
                 .append(barcodes)
                 .append(strokeNumber)
                 .append(colourCode)
+                .append(assortmentListType)
+                .append(status)
                 .toHashCode();
     }
 
@@ -162,6 +194,8 @@ public class ProductListing {
                 + ", barcodes='" + barcodes + '\''
                 + ", strokeNumber='" + strokeNumber + '\''
                 + ", colourCode='" + colourCode + '\''
+                + ", assortmentListType='" + assortmentListType + '\''
+                + ", status='" + status + '\''
                 + '}';
     }
 }
