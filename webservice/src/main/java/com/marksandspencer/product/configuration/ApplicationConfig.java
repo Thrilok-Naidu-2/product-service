@@ -26,7 +26,6 @@ import org.springframework.core.annotation.Order;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.web.PageableHandlerMethodArgumentResolver;
 import org.springframework.data.web.config.EnableSpringDataWebSupport;
-import org.springframework.oxm.jaxb.Jaxb2Marshaller;
 import org.springframework.web.method.support.HandlerMethodArgumentResolver;
 import org.springframework.web.servlet.config.annotation.EnableWebMvc;
 import org.springframework.web.servlet.config.annotation.ResourceHandlerRegistry;
@@ -53,7 +52,7 @@ public class ApplicationConfig extends WebMvcConfigurerAdapter {
 	private String collectionName;
 
 	@Value("${spring.data.mongodb.maxConnectionIdleTimeInMs}")
-	private int maxConnectionIdleTimeInMs;
+	private String maxConnectionIdleTimeInMs;
 
 	public String getCollectionName() {
 		return collectionName;
@@ -83,9 +82,9 @@ public class ApplicationConfig extends WebMvcConfigurerAdapter {
 	@Bean
 	public MongoClientOptions mongoClientOptions(final SecurityConfig securityConfig) {
 		if (securityConfig.getAzureConn()) {
-			return MongoClientOptions.builder().sslEnabled(true).maxConnectionIdleTime(maxConnectionIdleTimeInMs).build();
+			return MongoClientOptions.builder().sslEnabled(true).maxConnectionIdleTime(Integer.parseInt(maxConnectionIdleTimeInMs)).build();
 		} else {
-			return MongoClientOptions.builder().sslEnabled(false).maxConnectionIdleTime(maxConnectionIdleTimeInMs).build();
+			return MongoClientOptions.builder().sslEnabled(false).maxConnectionIdleTime(Integer.parseInt(maxConnectionIdleTimeInMs)).build();
 		}
 	}
 
@@ -95,20 +94,6 @@ public class ApplicationConfig extends WebMvcConfigurerAdapter {
 			return new DocumentClient(databaseConfig.getProtocol() + "://" + databaseConfig.getHost(), databaseConfig.getPassword(), ConnectionPolicy.GetDefault(), ConsistencyLevel.Session);
 		}
 		return null;
-	}
-
-	/**
-	 * In order to correctly return the XML from requests, the Jaxb2Marshaller needs to read the classes that have XML notation, that are creating objects.
-	 *
-	 * @return customised Jaxb2Marshaller
-	 * @throws Exception
-	 * 		if the XML is faulty
-	 */
-	@Bean
-	public static Jaxb2Marshaller jaxb2Marshaller() throws Exception {
-		final Jaxb2Marshaller marshaller = new Jaxb2Marshaller();
-		marshaller.setPackagesToScan("com.marksandspencer.product.domain");
-		return marshaller;
 	}
 
 	@Bean(name = "templateResolver")
