@@ -107,7 +107,7 @@ spring:
       port: 10255
       username: es-prod-eun-mongodb-0001
       database: prodDB
-      collectionName: Product_Run4
+      collectionName: Product_Run5
 
 blob:
   containerName:  prod-productsupplychainextracts

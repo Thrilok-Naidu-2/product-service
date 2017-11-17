@@ -36,7 +36,12 @@
     "season": {
       "season" : "Spring",
       "year" : "2017"
-    }
+    },
+    "demandPlanning": [{
+      "country":"GB",
+      "status":"ACTIVE",
+      "activationDate":"2016-11-14"}
+    ]
   },
   {
     "productId": "000000000010009125",
@@ -74,6 +79,32 @@
       "season" : "Spring",
       "year" : "2017"
     },
+    "version" : [
+      {
+        "version" : 0,
+        "depth" : "0.000",
+        "height" : "0.000",
+        "width" : "0.000",
+        "unitsOfDimension" : "MMT",
+        "grossWeight" : "0.000",
+        "unitNetWeight" : 11.0,
+        "drainedWeight" : 1.0,
+        "unitsOfWeight" : "KGM",
+        "barcodes" : {
+          "shortCode" : [],
+          "ean13" : [
+            "3595890219030"
+          ],
+          "ean8" : [],
+          "upc" : [
+            "06367602"
+          ]
+        },
+        "comparativePricing" : {
+          "value" : 0.0
+        }
+      }
+    ],
     "demandPlanning": [{
       "country":"GB",
       "status":"NOT_PLANNED",

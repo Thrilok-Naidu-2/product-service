@@ -587,7 +587,7 @@
                     <Function>005</Function>
                     <Site>Z102</Site>
                     <PurchasingGroup>T04</PurchasingGroup>
-                    <RPType>ND</RPType>
+                    <RPType>Z2</RPType>
                     <PlannedDelTime>0</PlannedDelTime>
                     <GRProcessingTime>0</GRProcessingTime>
                     <PeriodInd>W</PeriodInd>
@@ -655,7 +655,7 @@
                     <WharehousingData6 />
                     <PackagingGrp />
                     <CatalogueGrp />
-                    <EstimationDate>00000000</EstimationDate>
+                    <EstimationDate>20161114</EstimationDate>
                 </Site>
             </Article>
         </ns0:ArticleHeader>

@@ -68,8 +68,6 @@ public class ProductControllerTest {
 
 	private static final String DETAILS_PATH = PRODUCT_SERVICE_PATH + "details";
 
-	private static final String DETAILS_HIERARCHY_LEVEL_8_PATH = DETAILS_PATH + "/item";
-
 	private static final String BARCODES_PATH = DETAILS_PATH + "/barcodes";
 
 	private static final String GROUPING_PATH = PRODUCT_SERVICE_PATH + "grouping";
@@ -505,7 +503,7 @@ public class ProductControllerTest {
 	}
 
 	@Test
-	public void shouldGetProductsByPostItemIdsForXml() {
+	public void shouldNotGetProductsByPostItemIdsForXml() {
 		when(productService.getProductListingByAttributeWithOptionalFilter(pageRequest, ATTRIBUTE_HIERARCHY_LEVEL_8, Arrays.asList(HIERARCHY_LEVEL_8_1, HIERARCHY_LEVEL_8_2), ATTRIBUTE_STROKE_NUMBER, "", ATTRIBUTE_REPLENISHMENT_METHOD, "")).thenReturn(pagedProductList);
 
 		given()
@@ -543,7 +541,7 @@ public class ProductControllerTest {
 	}
 
 	@Test
-	public void shouldGetProductsByPostItemIdsAndStrokeForXml() {
+	public void shouldNotGetProductsByPostItemIdsAndStrokeForXml() {
 		when(productService.getProductListingByAttributeWithOptionalFilter(pageRequest, ATTRIBUTE_HIERARCHY_LEVEL_8, Arrays.asList(HIERARCHY_LEVEL_8_1, HIERARCHY_LEVEL_8_2), ATTRIBUTE_STROKE_NUMBER, STROKE, ATTRIBUTE_REPLENISHMENT_METHOD, "")).thenReturn(pagedProductList);
 
 		given()
@@ -600,7 +598,7 @@ public class ProductControllerTest {
 	}
 
 	@Test
-	public void shouldGetListingsByPostStrokeNumbersForXml() {
+	public void shouldNotGetListingsByPostStrokeNumbersForXml() {
 		when(productService.getProductListingByAttributeWithOptionalFilter(pageRequest, ATTRIBUTE_STROKE_NUMBER, Arrays.asList(STROKE, STROKE_2), ATTRIBUTE_COLOUR_CODE, "", ATTRIBUTE_REPLENISHMENT_METHOD, "")).thenReturn(pagedProductList);
 
 		given()
@@ -697,7 +695,7 @@ public class ProductControllerTest {
 	}
 
 	@Test
-	public void shouldGetProductsByPostBarcodesAndStrokeAndColourCodeForXml() {
+	public void shouldNotGetProductsByPostBarcodesAndStrokeAndColourCodeForXml() {
 		when(productService.getProductsByBarcodesFilterStrokeColourCodeAndReplenishmentMethod(Arrays.asList(BARCODE_1, BARCODE_2), STROKE, COLOUR_CODE, "")).thenReturn(ProductFactory.getProductsList());
 
 		given().accept(MediaType.APPLICATION_XML_VALUE)

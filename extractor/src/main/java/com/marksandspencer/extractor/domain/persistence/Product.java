@@ -17,6 +17,7 @@ import javax.xml.bind.annotation.XmlEnum;
 import javax.xml.bind.annotation.XmlRootElement;
 import javax.xml.bind.annotation.XmlType;
 import java.time.Instant;
+import java.time.LocalDate;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -44,7 +45,8 @@ import java.util.Map;
         "isEcomExclusive",
         "season",
         "baseTradeItemFormat",
-        "demandPlanning"
+        "demandPlanning",
+        "version"
         })
 @XmlType(propOrder =
         {
@@ -68,7 +70,8 @@ import java.util.Map;
         "isEcomExclusive",
         "season",
         "baseTradeItemFormat",
-        "demandPlanning"
+        "demandPlanning",
+        "version"
         })
 @XmlRootElement(name = "Article")
 // This is the annotation for MongoDB
@@ -151,8 +154,10 @@ public class Product {
     @JsonProperty
     private List<Product.Description> productDescriptions;
 
-    @XStreamAlias("AlcoholPercentage")
-    private double alcoholPercentage;
+    @JsonProperty
+    private ConsumerInformation consumerInformation;
+
+
 
     @JsonProperty
     private ProductRestrictions productRestrictions;
@@ -171,6 +176,9 @@ public class Product {
     @JsonProperty
     @XStreamAlias("BaseUoM")
     private BaseTradeItemFormat baseTradeItemFormat;
+
+    @JsonProperty
+    private List<Version> version;
 
     private List<DemandPlanning> demandPlanning;
 
@@ -288,12 +296,12 @@ public class Product {
         this.productDescriptions = productDescriptions;
     }
 
-    public double getAlcoholPercentage() {
-        return alcoholPercentage;
+    public ConsumerInformation getConsumerInformation() {
+        return consumerInformation;
     }
 
-    public void setAlcoholPercentage(final double alcoholPercentage) {
-        this.alcoholPercentage = alcoholPercentage;
+    public void setConsumerInformation(final ConsumerInformation consumerInformation) {
+        this.consumerInformation = consumerInformation;
     }
 
     public ProductRestrictions getProductRestrictions() {
@@ -360,6 +368,13 @@ public class Product {
         this.demandPlanning = demandPlanning;
     }
 
+    public List<Version> getVersion() {
+        return version;
+    }
+
+    public void setVersion(List<Version> version) {
+        this.version = version;
+    }
 
     @Override
     public boolean equals(final Object o) {
@@ -390,7 +405,7 @@ public class Product {
                 .append(outletProduct, product.outletProduct)
                 .append(productCustomTax, product.productCustomTax)
                 .append(productDescriptions, product.productDescriptions)
-                .append(alcoholPercentage, product.alcoholPercentage)
+                .append(consumerInformation, product.consumerInformation)
                 .append(productRestrictions, product.productRestrictions)
                 .append(size, product.size)
                 .append(colourDesc, product.colourDesc)
@@ -398,6 +413,7 @@ public class Product {
                 .append(baseTradeItemFormat, product.baseTradeItemFormat)
                 .append(productLife, product.productLife)
                 .append(demandPlanning, product.demandPlanning)
+                .append(version, product.version)
                 .isEquals();
     }
 
@@ -420,7 +436,7 @@ public class Product {
                 .append(outletProduct)
                 .append(productCustomTax)
                 .append(productDescriptions)
-                .append(alcoholPercentage)
+                .append(consumerInformation)
                 .append(productRestrictions)
                 .append(size)
                 .append(colourDesc)
@@ -429,6 +445,7 @@ public class Product {
                 .append(baseTradeItemFormat)
                 .append(productLife)
                 .append(demandPlanning)
+                .append(version)
                 .toHashCode();
     }
 
@@ -452,13 +469,14 @@ public class Product {
                 + ", outletProduct='" + outletProduct + '\''
                 + ", productCustomTax='" + productCustomTax + '\''
                 + ", productDescriptions='" + productDescriptions.toString() + '\''
-                + ", alcoholPercentage='" + alcoholPercentage + '\''
+                + ", consumerInformation='" + consumerInformation + '\''
                 + ", productRestrictions='" + productRestrictions + '\''
                 + ", size='" + size + '\''
                 + ", ecomExclusive='" + isEcomExclusive + '\''
                 + ", season='" + season + '\''
                 + ", baseTradeItemFormat='" + baseTradeItemFormat + '\''
                 + ", productLife='" + productLife + '\''
+                + ", version='" + version + '\''
                 + '}';
     }
 
@@ -489,7 +507,7 @@ public class Product {
 
         private Status status;
 
-        private String activationDate;
+        private LocalDate activationDate;
 
         public String getCountry() {
             return country;
@@ -507,12 +525,22 @@ public class Product {
             this.status = status;
         }
 
-        public String getActivationDate() {
+        public LocalDate getActivationDate() {
             return activationDate;
         }
 
-        public void setActivationDate(String activationDate) {
+        public void setActivationDate(LocalDate activationDate) {
             this.activationDate = activationDate;
+        }
+
+        @Override
+        public String toString() {
+            final StringBuffer sb = new StringBuffer("DemandPlanning{");
+            sb.append("country='").append(country).append('\'');
+            sb.append(", status=").append(status);
+            sb.append(", activationDate=").append(activationDate);
+            sb.append('}');
+            return sb.toString();
         }
     }
 
@@ -947,6 +975,44 @@ public class Product {
         @JsonValue
         public String value() {
             return this.value;
+        }
+    }
+
+    public static class ConsumerInformation {
+
+        @JsonProperty
+        @XStreamAlias("AlcoholPercentage")
+        private double alcoholPercentage;
+
+        public double getAlcoholPercentage() {
+            return alcoholPercentage;
+        }
+
+        public void setAlcoholPercentage(final double alcoholPercentage) {
+            this.alcoholPercentage = alcoholPercentage;
+        }
+
+        @Override
+        public String toString() {
+            return "ConsumerInformation{"
+                    + "alcoholPercentage=" + alcoholPercentage
+                    + '}';
+        }
+
+        @Override
+        public boolean equals(final Object o) {
+            if (this == o) return true;
+            if (o == null || getClass() != o.getClass()) return false;
+
+            final ConsumerInformation that = (ConsumerInformation) o;
+
+            return Double.compare(that.alcoholPercentage, alcoholPercentage) == 0;
+        }
+
+        @Override
+        public int hashCode() {
+            final long temp = Double.doubleToLongBits(alcoholPercentage);
+            return (int) (temp ^ (temp >>> 32));
         }
     }
 }

@@ -364,7 +364,7 @@ public class DownstreamIntegrationTest {
 		given()
 				.config(relaxedValidationConfig).contentType(ContentType.JSON)
 				.body(getInputAsBarcode())
-				.queryParam(PARAMETER_STROKE, "")
+				.queryParam(PARAMETER_STROKE, STROKE)
 		.when()
 				.post(path + V1 + BARCODES_PATH)
 		.then()

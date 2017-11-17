@@ -33,7 +33,9 @@
       "hierarchyLevel8": "G8-T0114V",
       "colourCode": "Y0",
       "colourDesc": "Red",
-      "alcoholPercentage" : 0.0,
+      "consumerInformation": {
+        "alcoholPercentage": 0.0
+      },
       "size": {
         "primarySizeDesc" : "primary",
         "primarySizePosition" : 0,
@@ -54,27 +56,75 @@
         {
           "country": "GB",
           "status": "ACTIVE",
-          "activationDate": "20161114"
+          "activationDate": "2016-11-14"
         },
         {
           "country": "IE",
           "status": "ACTIVE",
-          "activationDate": "20161114"
+          "activationDate": "2016-11-14"
         },
         {
           "country": "FR",
           "status": "ACTIVE",
-          "activationDate": "20161114"
+          "activationDate": "2016-11-14"
         },
         {
           "country": "NL",
           "status": "ACTIVE",
-          "activationDate": "20161114"
+          "activationDate": "2016-11-14"
         },
         {
           "country": "BE",
           "status": "ACTIVE",
-          "activationDate": "20161114"
+          "activationDate": "2016-11-14"
+        }
+      ],
+      "version": [
+        {
+          "version": 1,
+          "depth": "360.00",
+          "height": "220.00",
+          "width": "640.00",
+          "unitsOfDimension": "mm",
+          "volume": "73728000.00",
+          "unitsOfVolume": "MMQ",
+          "grossWeight": "0.00",
+          "unitNetWeight": 55,
+          "drainedWeight": 33,
+          "unitsOfWeight": "KGM",
+          "barcodes": {
+            "shortCode" : "1234512345123",
+            "EAN13" : "1234512345123",
+            "EAN8" : "12345678",
+            "UPC" : "12351234"
+          },
+          "comparativePricing": {
+            "value": 0.00,
+            "unitsOfComparison": "ml"
+          }
+        },
+        {
+          "version": 2,
+          "depth": "460.00",
+          "height": "320.00",
+          "width": "740.00",
+          "unitsOfDimension": "mm",
+          "volume": "83728000.00",
+          "unitsOfVolume": "MMQ",
+          "grossWeight": "0.00",
+          "unitNetWeight": 65,
+          "drainedWeight": 43,
+          "unitsOfWeight": "KGM",
+          "barcodes": {
+            "shortCode" : "1234512345123",
+            "EAN13" : "1234512345123",
+            "EAN8" : "12345678",
+            "UPC" : "12351234"
+          },
+          "comparativePricing": {
+            "value": 0.00,
+            "unitsOfComparison": "ml"
+          }
         }
       ]
     },
@@ -107,7 +157,9 @@
       "barcodeIndicator": false,
       "hierarchyLevel8": "G8-T0114V",
       "colourCode": "Y0",
-      "alcoholPercentage" : 0.0,
+      "consumerInformation": {
+        "alcoholPercentage": 0.0
+      },
       "size": {
         "primarySizeDesc" : "primary",
         "primarySizePosition" : 0,
@@ -128,27 +180,27 @@
         {
           "country": "GB",
           "status": "ACTIVE",
-          "activationDate": "20161114"
+          "activationDate": "2016-11-14"
         },
         {
           "country": "IE",
           "status": "ACTIVE",
-          "activationDate": "20161114"
+          "activationDate": "2016-11-14"
         },
         {
           "country": "FR",
           "status": "ACTIVE",
-          "activationDate": "20161114"
+          "activationDate": "2016-11-14"
         },
         {
           "country": "NL",
           "status": "ACTIVE",
-          "activationDate": "20161114"
+          "activationDate": "2016-11-14"
         },
         {
           "country": "BE",
           "status": "ACTIVE",
-          "activationDate": "20161114"
+          "activationDate": "2016-11-14"
         }
       ]
     }

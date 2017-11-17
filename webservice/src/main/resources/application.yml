@@ -95,7 +95,7 @@ spring:
       username: es-prod-eun-mongodb-0001
       database: prodDB
       documentDb: true
-      collectionName: Product_Run4
+      collectionName: Product_Run5
 
 security:
   user.name: prod
