@@ -64,7 +64,7 @@ public class ProductSearchAcceptanceTest {
 
 	private static final Product.AssortmentListType ASSORTMENT_LIST_TYPE_1 = Product.AssortmentListType.FOODS;
 
-	private static final String STATUS_1 = "01";
+	private static final String STATUS_1 = "05";
 
 	private static final String ID_2 = "000000021200085002";
 
@@ -80,7 +80,7 @@ public class ProductSearchAcceptanceTest {
 
 	private static final Product.AssortmentListType ASSORTMENT_LIST_TYPE_2 = Product.AssortmentListType.FOODS;
 
-	private static final String STATUS_2 = "03";
+	private static final String STATUS_2 = "05";
 
 	private static final String ID_3 = "000000021200085003";
 
@@ -203,6 +203,8 @@ public class ProductSearchAcceptanceTest {
 		withParameter(PARAMETER_BARCODE, "0647863"); //Matching for ID_1, ID_2 & ID_3
 		withParameter(PARAMETER_STROKE, "113"); //Matching for ID_1, ID_2 & ID_3
 		withParameter(PARAMETER_COLOUR_CODE, "Y"); //Matching for ID_1, ID_2 only
+		withParameter(PARAMETER_ASSORTMENT_LIST_TYPE, "FOODS"); //Matching for ID_1, ID_2 only
+		withParameter(PARAMETER_STATUS, "5"); //Matching for ID_1, ID_2 only
 
 		expectProducts(ID_1, ID_2);
 
@@ -254,14 +256,23 @@ public class ProductSearchAcceptanceTest {
 		searchAndAssertResponseContainsOnlyExpectedProducts();
 	}
 
-//	@Test
-//	public void shouldReturnProductForExactUniqueAssortmentListType() {
-//		withParameter(PARAMETER_ASSORTMENT_LIST_TYPE, ASSORTMENT_LIST_TYPE_3);
-//
-//		expectProducts(ID_3);
-//
-//		searchAndAssertResponseContainsOnlyExpectedProducts();
-//	}
+	@Test
+	public void shouldReturnProductForExactUniqueAssortmentListType() {
+		withParameter(PARAMETER_ASSORTMENT_LIST_TYPE, ASSORTMENT_LIST_TYPE_3.name());
+
+		expectProducts(ID_3);
+
+		searchAndAssertResponseContainsOnlyExpectedProducts();
+	}
+
+	@Test
+	public void shouldReturnProductForExactUniqueStatus() {
+		withParameter(PARAMETER_STATUS, STATUS_3);
+
+		expectProducts(ID_3);
+
+		searchAndAssertResponseContainsOnlyExpectedProducts();
+	}
 
 	@Test
 	public void shouldReturnProductForExactUniqueAllParameters() {
@@ -270,6 +281,8 @@ public class ProductSearchAcceptanceTest {
 		withParameter(PARAMETER_BARCODE, BARCODE_1);
 		withParameter(PARAMETER_STROKE, STROKE_NUMBER_1);
 		withParameter(PARAMETER_COLOUR_CODE, COLOUR_CODE_1);
+		withParameter(PARAMETER_ASSORTMENT_LIST_TYPE, ASSORTMENT_LIST_TYPE_1.name());
+		withParameter(PARAMETER_STATUS, STATUS_1);
 
 		expectProducts(ID_1);
 
@@ -284,7 +297,7 @@ public class ProductSearchAcceptanceTest {
 		withParameter(PARAMETER_BARCODE, BARCODE_1);
 		withParameter(PARAMETER_STROKE, STROKE_NUMBER_1);
 		withParameter(PARAMETER_COLOUR_CODE, COLOUR_CODE_1);
-		withParameter(PARAMETER_ASSORTMENT_LIST_TYPE, ASSORTMENT_LIST_TYPE_1);
+		withParameter(PARAMETER_ASSORTMENT_LIST_TYPE, ASSORTMENT_LIST_TYPE_1.name());
 		withParameter(PARAMETER_STATUS, STATUS_1);
 
 		expectNoProduct();
@@ -300,7 +313,7 @@ public class ProductSearchAcceptanceTest {
 		withParameter(PARAMETER_BARCODE, BARCODE_1);
 		withParameter(PARAMETER_STROKE, STROKE_NUMBER_1);
 		withParameter(PARAMETER_COLOUR_CODE, COLOUR_CODE_1);
-		withParameter(PARAMETER_ASSORTMENT_LIST_TYPE, ASSORTMENT_LIST_TYPE_1);
+		withParameter(PARAMETER_ASSORTMENT_LIST_TYPE, ASSORTMENT_LIST_TYPE_1.name());
 		withParameter(PARAMETER_STATUS, STATUS_1);
 
 		expectNoProduct();
@@ -316,7 +329,7 @@ public class ProductSearchAcceptanceTest {
 		withParameter(PARAMETER_DESCRIPTION, DESCRIPTION_1);
 		withParameter(PARAMETER_STROKE, STROKE_NUMBER_1);
 		withParameter(PARAMETER_COLOUR_CODE, COLOUR_CODE_1);
-		withParameter(PARAMETER_ASSORTMENT_LIST_TYPE, ASSORTMENT_LIST_TYPE_1);
+		withParameter(PARAMETER_ASSORTMENT_LIST_TYPE, ASSORTMENT_LIST_TYPE_1.name());
 		withParameter(PARAMETER_STATUS, STATUS_1);
 
 		expectNoProduct();
@@ -332,7 +345,7 @@ public class ProductSearchAcceptanceTest {
 		withParameter(PARAMETER_DESCRIPTION, DESCRIPTION_1);
 		withParameter(PARAMETER_BARCODE, BARCODE_1);
 		withParameter(PARAMETER_COLOUR_CODE, COLOUR_CODE_1);
-		withParameter(PARAMETER_ASSORTMENT_LIST_TYPE, ASSORTMENT_LIST_TYPE_1);
+		withParameter(PARAMETER_ASSORTMENT_LIST_TYPE, ASSORTMENT_LIST_TYPE_1.name());
 		withParameter(PARAMETER_STATUS, STATUS_1);
 
 		expectNoProduct();
@@ -348,7 +361,7 @@ public class ProductSearchAcceptanceTest {
 		withParameter(PARAMETER_DESCRIPTION, DESCRIPTION_1);
 		withParameter(PARAMETER_BARCODE, BARCODE_1);
 		withParameter(PARAMETER_STROKE, STROKE_NUMBER_1);
-		withParameter(PARAMETER_ASSORTMENT_LIST_TYPE, ASSORTMENT_LIST_TYPE_1);
+		withParameter(PARAMETER_ASSORTMENT_LIST_TYPE, ASSORTMENT_LIST_TYPE_1.name());
 		withParameter(PARAMETER_STATUS, STATUS_1);
 
 		expectNoProduct();
@@ -377,7 +390,7 @@ public class ProductSearchAcceptanceTest {
 		withParameter(PARAMETER_BARCODE, BARCODE_1);
 		withParameter(PARAMETER_STROKE, STROKE_NUMBER_1);
 		withParameter(PARAMETER_COLOUR_CODE, COLOUR_CODE_1);
-		withParameter(PARAMETER_ASSORTMENT_LIST_TYPE, ASSORTMENT_LIST_TYPE_1);
+		withParameter(PARAMETER_ASSORTMENT_LIST_TYPE, ASSORTMENT_LIST_TYPE_1.name());
 	}
 
 
@@ -451,6 +464,8 @@ public class ProductSearchAcceptanceTest {
 		withParameter(PARAMETER_BARCODE, BARCODE_1);
 		withParameter(PARAMETER_STROKE, STROKE_NUMBER_1);
 		withParameter(PARAMETER_COLOUR_CODE, COLOUR_CODE_1);
+		withParameter(PARAMETER_ASSORTMENT_LIST_TYPE, ASSORTMENT_LIST_TYPE_1.name());
+		withParameter(PARAMETER_STATUS, STATUS_1);
 
 		expectProducts(ID_1, ID_4);
 
@@ -464,6 +479,8 @@ public class ProductSearchAcceptanceTest {
 		withParameter(PARAMETER_DESCRIPTION, DESCRIPTION_1);
 		withParameter(PARAMETER_BARCODE, BARCODE_1);
 		withParameter(PARAMETER_COLOUR_CODE, COLOUR_CODE_1);
+		withParameter(PARAMETER_ASSORTMENT_LIST_TYPE, ASSORTMENT_LIST_TYPE_1.name());
+		withParameter(PARAMETER_STATUS, STATUS_1);
 
 		expectProducts(ID_1, ID_4);
 
@@ -477,13 +494,15 @@ public class ProductSearchAcceptanceTest {
 		withParameter(PARAMETER_DESCRIPTION, DESCRIPTION_1);
 		withParameter(PARAMETER_BARCODE, BARCODE_1);
 		withParameter(PARAMETER_STROKE, STROKE_NUMBER_1);
+		withParameter(PARAMETER_ASSORTMENT_LIST_TYPE, ASSORTMENT_LIST_TYPE_1.name());
+		withParameter(PARAMETER_STATUS, STATUS_1);
 
 		expectProducts(ID_1, ID_4);
 
 		searchAndAssertResponseContainsOnlyExpectedProducts();
 	}
 
-	//ProductId and barcodes are mandatory fields of each documents. There is no need to test if they are missing.
+	//ProductId and barcodes are mandatory fields of each documents  As are AssortmentListType and Status. There is no need to test if they are missing.
 
 	@Test
 	public void shouldBePagenated() {
@@ -548,12 +567,9 @@ public class ProductSearchAcceptanceTest {
 		product.setBarcodes(barcodes);
 		product.setStrokeNumber(strokeNumber);
 		product.setColourCode(colourCode);
-<<<<<<< HEAD
 		product.setAssortmentListType(assortmentListType);
 		product.setStatus(status);
-=======
 		product.getVersion().get(0).getBarcodes().setUpc(Arrays.asList(barcode));
->>>>>>> master
 
 		return product;
 	}
@@ -661,12 +677,6 @@ public class ProductSearchAcceptanceTest {
 			if (product.getColourCode() != null) {
 				contentRoot.body("colourCode", hasItem(product.getColourCode()));
 			}
-//			if (product.getAssortmentListType() != null) {
-//				contentRoot.body("assortmentListType", hasItem(product.getAssortmentListType().toString()));
-//			}
-//			if (product.getStatus() != null) {
-//				contentRoot.body("status", hasItem(product.getStatus()));
-//			}
 		}
 	}
 
