@@ -29,13 +29,13 @@ logging:
   level: debug
 logging.level.org.springframework: INFO
 kafka:
-  bootstrap-server: kafka-staging-server.uksouth.cloudapp.azure.com:9092
+  bootstrap-server: localhost:9092
   timeout: 10000
   topic: I0016
-  group: productextractor_0002_eliz
+  group: group1
   concurrency: 2
   handler:
-    baseProductUrl: product-service-stage.dev.platform.mnscorp.net
+    baseProductUrl: product-service-local.dev.platform.mnscorp.net
 
 eventhub:
   sasKeyName: mfs
@@ -85,7 +85,7 @@ spring:
       username: botman
       database: stage-es-0001
       authentication-database: admin
-      collectionName: Product_V1_at_test
+      collectionName: Product_V1
 security:
   azureConn: true
 
@@ -94,7 +94,7 @@ kafka:
   bootstrap-server: stage-eun-kafka-pip-0001.northeurope.cloudapp.azure.com:9092
   timeout: 10000
   topic: I0016
-  group: productextractor_V1_atlas_02
+  group: stage_productextractor_V1_03
   concurrency: 2
   handler:
     baseProductUrl: product-service-stage.dev.platform.mnscorp.net
@@ -123,10 +123,10 @@ security:
   azureConn: true
 
 kafka:
-  bootstrap-server: 51.140.97.12:9092
+  bootstrap-server: stage-eun-kafka-pip-0001.northeurope.cloudapp.azure.com:9092
   timeout: 10000
   topic: I0016
-  group: productextractor_08_atlas
+  group: dev_productextractor_08_atlas
   concurrency: 2
   handler:
     baseProductUrl: product-service.dev.platform.mnscorp.net
