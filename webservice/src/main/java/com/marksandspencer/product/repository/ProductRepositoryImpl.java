@@ -102,7 +102,7 @@ public class ProductRepositoryImpl implements ProductRepositoryGrouping, Product
     }
 
     @Override
-    public Page<Product> findByParamsMatchRegex(String productIdRegex, String descriptionRegex, String barcodeRegex, String strokeNumberRegex, String colourCodeRegex, Pageable pageable, String assortmentListTypeRegex, String statusRegex) {
+    public Page<Product> findByParamsMatchRegex(String productIdRegex, String descriptionRegex, String barcodeRegex, String strokeNumberRegex, String colourCodeRegex, String assortmentListTypeRegex, String statusRegex, Pageable pageable) {
         Criteria criteria = new Criteria();
 
         if (isNotEmpty(productIdRegex)) {
@@ -139,7 +139,7 @@ public class ProductRepositoryImpl implements ProductRepositoryGrouping, Product
 
         List<Product> products = mongoTemplate.find(query, Product.class);
 
-        PageImpl<Product> page = new PageImpl<>(products, pageable, total);
+        PageImpl<Product> page = new PageImpl<Product>(products, pageable, total);
 
         return page;
     }

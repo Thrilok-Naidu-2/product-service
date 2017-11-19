@@ -121,7 +121,7 @@ public class ProductController {
 			@RequestParam(value = "status", required = false) final String statusRegex) {
 
 
-		final ProductList productList = new ProductList((PageImpl<ProductListing>) productService.searchProductsByParamValueRegex(idRegex, descriptionRegex, barcodeRegex, strokeRegex, colourCodeRegex, pageable, assortmentListTypeRegex, statusRegex));
+		final ProductList productList = new ProductList((PageImpl<ProductListing>) productService.searchProductsByParamValueRegex(idRegex, descriptionRegex, barcodeRegex, strokeRegex, colourCodeRegex, assortmentListTypeRegex, statusRegex, pageable));
 
 		return new ResponseEntity(productList, HttpStatus.OK);
 	}

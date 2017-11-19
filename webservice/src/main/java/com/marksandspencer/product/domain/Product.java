@@ -694,11 +694,11 @@ public class Product {
         }
 
         /**
-         * Map the string values of ProductType types to the enum.
+         * Map the string values of AssortmentListType types to the enum.
          *
          * @param value
          * 		string name of the state
-         * @return State enum matching the ProductType type
+         * @return State enum matching the AssortmentListType type
          */
         @JsonCreator
         public static Product.AssortmentListType fromValue(final String value) {
