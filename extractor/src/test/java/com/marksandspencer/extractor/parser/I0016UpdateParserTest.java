@@ -3,6 +3,7 @@ package com.marksandspencer.extractor.parser;
 import com.marksandspencer.extractor.domain.kafka.I0016Message;
 import com.marksandspencer.extractor.domain.persistence.Product;
 import com.marksandspencer.extractor.util.I0016MessageCreatorHelper;
+import com.marksandspencer.extractor.domain.persistence.ProductGroups;
 import org.junit.Test;
 
 import java.util.ArrayList;
@@ -811,4 +812,44 @@ public class I0016UpdateParserTest {
 
 	}
 
+	@Test
+	public void shouldSetValidOrder() {
+		validateOrderEquals("N ", ProductGroups.OrderType.NORMAL);
+		validateOrderEquals("N", ProductGroups.OrderType.NORMAL);
+		validateOrderEquals("D", ProductGroups.OrderType.DEPOSIT_PAID);
+		validateOrderEquals("P", ProductGroups.OrderType.PERSONALISED_CAKE);
+		validateOrderEquals("M", ProductGroups.OrderType.MADE_TO_MEASURE);
+		validateOrderEquals("01 ", ProductGroups.OrderType.MTO_FURNITURE);
+		validateOrderEquals("01", ProductGroups.OrderType.MTO_FURNITURE);
+		validateOrderEquals("02", ProductGroups.OrderType.FLOWERS);
+		validateOrderEquals("03", ProductGroups.OrderType.HOSPITALITY);
+		validateOrderEquals("04", ProductGroups.OrderType.ENERGY_PRODUCTS);
+		validateOrderEquals("05", ProductGroups.OrderType.CHILLED_HAMPERS);
+	}
+
+	@Test
+	public void shouldSetValidOrderIfPadded() {
+		validateOrderEquals("   N ", ProductGroups.OrderType.NORMAL);
+		validateOrderEquals(" 01  ", ProductGroups.OrderType.MTO_FURNITURE);
+	}
+
+	@Test
+	public void shouldSetNotDefinedOrderForUnknownValues() {
+		validateOrderEquals("X", ProductGroups.OrderType.NOT_DEFINED);
+		validateOrderEquals("11", ProductGroups.OrderType.NOT_DEFINED);
+	}
+
+	@Test
+	public void shouldSetNullOrderForNullOrEmpty() {
+		validateOrderEquals(null, null);
+		validateOrderEquals("", null);
+		validateOrderEquals(" ", null);
+	}
+
+	private void validateOrderEquals(final String sapOrderType, final ProductGroups.OrderType expectedOrder) {
+		final I0016Message sapMessageOrderType = I0016MessageCreatorHelper.createBareMinimumI0016Message();
+		sapMessageOrderType.getPayload().getArticleHeader().getArticle().get(0).setOrderType(sapOrderType);
+		final List<Product> resultProductListOrderType = i0016UpdateParser.parseMessage(sapMessageOrderType);
+		assertEquals(expectedOrder, resultProductListOrderType.get(0).getGroups().getOrder());
+	}
 }

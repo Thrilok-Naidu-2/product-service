@@ -46,7 +46,8 @@ import java.util.Map;
         "season",
         "baseTradeItemFormat",
         "demandPlanning",
-        "version"
+        "version",
+        "groups"
         })
 @XmlType(propOrder =
         {
@@ -71,7 +72,8 @@ import java.util.Map;
         "season",
         "baseTradeItemFormat",
         "demandPlanning",
-        "version"
+        "version",
+        "groups"
         })
 @XmlRootElement(name = "Article")
 // This is the annotation for MongoDB
@@ -183,6 +185,9 @@ public class Product {
     private List<DemandPlanning> demandPlanning;
 
     private ProductLife productLife;
+
+    @JsonProperty
+    private ProductGroups groups;
 
     public String getProductId() {
         return productId;
@@ -376,6 +381,14 @@ public class Product {
         this.version = version;
     }
 
+    public ProductGroups getGroups() {
+        return groups;
+    }
+
+    public void setGroups(ProductGroups groups) {
+        this.groups = groups;
+    }
+
     @Override
     public boolean equals(final Object o) {
         if (this == o) {
@@ -414,6 +427,7 @@ public class Product {
                 .append(productLife, product.productLife)
                 .append(demandPlanning, product.demandPlanning)
                 .append(version, product.version)
+                .append(groups, product.groups)
                 .isEquals();
     }
 
@@ -446,6 +460,7 @@ public class Product {
                 .append(productLife)
                 .append(demandPlanning)
                 .append(version)
+                .append(groups)
                 .toHashCode();
     }
 
@@ -477,6 +492,7 @@ public class Product {
                 + ", baseTradeItemFormat='" + baseTradeItemFormat + '\''
                 + ", productLife='" + productLife + '\''
                 + ", version='" + version + '\''
+                + ", groups='" + groups + '\''
                 + '}';
     }
 

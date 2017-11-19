@@ -2,6 +2,7 @@ package com.marksandspencer.product.factory;
 
 import com.marksandspencer.product.domain.Group;
 import com.marksandspencer.product.domain.Product;
+import com.marksandspencer.product.domain.ProductGroups;
 import com.marksandspencer.product.domain.ProductDescription;
 import com.marksandspencer.product.domain.ProductListing;
 import com.marksandspencer.product.domain.Season;
@@ -262,6 +263,10 @@ public class ProductFactory {
 		final Version.Barcodes barcodes = new Version.Barcodes();
 		Version version = getVersion();
 		product.setVersion(Arrays.asList(version));
+		ProductGroups groups = new ProductGroups();
+		groups.setOrder(ProductGroups.OrderType.NORMAL);
+		product.setGroups(groups);
+
 		return product;
 	}
 

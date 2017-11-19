@@ -49,7 +49,8 @@ import java.util.Map;
         "season",
         "productLife",
         "demandPlanning",
-        "version"
+        "version",
+        "groups"
         })
 
 
@@ -135,6 +136,17 @@ public class Product {
 
     @JsonProperty()
     private List<Version> version;
+
+    @JsonProperty
+    private ProductGroups groups;
+
+    public ProductGroups getGroups() {
+        return groups;
+    }
+
+    public void setGroups(ProductGroups groups) {
+        this.groups = groups;
+    }
 
     public String getProductId() {
         return productId;
@@ -347,6 +359,7 @@ public class Product {
                 .append(baseTradeItemFormat, baseTradeItemFormat)
                 .append(productLife, product.productLife)
                 .append(demandPlanning, product.demandPlanning)
+                .append(groups, product.groups)
                 .isEquals();
     }
 
@@ -375,6 +388,7 @@ public class Product {
                 .append(baseTradeItemFormat)
                 .append(productLife)
                 .append(demandPlanning)
+                .append(groups)
                 .toHashCode();
     }
 
@@ -403,6 +417,7 @@ public class Product {
                 + ", baseTradeItemFormat" + baseTradeItemFormat + '\''
                 + ", productLife" + productLife + '\''
                 + ", demandPlanning" + demandPlanning + '\''
+                + ", groups" + groups + '\''
                 + '}';
     }
 
@@ -467,7 +482,6 @@ public class Product {
     /**
      * This class is a specific map in the database and these fields are an enum in the extractor.
      * However to respond in the correct XML format was not working.
-     *
      */
     public static class Barcodes {
 
