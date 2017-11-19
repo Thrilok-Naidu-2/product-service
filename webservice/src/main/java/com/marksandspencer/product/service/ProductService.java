@@ -32,7 +32,7 @@ public interface ProductService {
 
 	Product getProductByBarcodeAndStatus(final String barcode, final String status);
 
-	Page<ProductListing> searchProductsByParamValueRegex(final String productIdRegex, final String productDescriptionRegex, final String barcodeRegex, final String strokeRegex, final String colourCodeRegex, final Pageable pageable, final String assortmentListTypeRegex, final String statusRegex);
+	Page<ProductListing> searchProductsByParamValueRegex(final String productIdRegex, final String productDescriptionRegex, final String barcodeRegex, final String strokeRegex, final String colourCodeRegex, final String assortmentListTypeRegex, final String statusRegex, final Pageable pageable);
 
 	/**
 	 * Get a list of products from the barcodes and optional stroke and/or colourCode filter.

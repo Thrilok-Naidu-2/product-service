@@ -53,8 +53,6 @@ public class ProductFactory {
 		list_one.setBarcodes(barcodes_one);
 		list_one.setStrokeNumber("1137");
 		list_one.setColourCode(COLOUR_CODE);
-		list_one.setAssortmentListType(Product.AssortmentListType.FOODS);
-		list_one.setStatus("01");
 
 		final ProductListing list_two = new ProductListing();
 		list_two.setProductId("78945");
@@ -71,8 +69,6 @@ public class ProductFactory {
 		list_two.setBarcodes(barcodes_two);
 		list_two.setStrokeNumber("1138");
 		list_two.setColourCode("Y1");
-		list_one.setAssortmentListType(Product.AssortmentListType.FOODS);
-		list_one.setStatus("03");
 
 		productListings.add(list_one);
 		productListings.add(list_two);
@@ -102,8 +98,6 @@ public class ProductFactory {
 		list_one.setBarcodes(barcodes_one);
 		list_one.setStrokeNumber("1137");
 		list_one.setColourCode(COLOUR_CODE);
-		list_one.setAssortmentListType(Product.AssortmentListType.FOODS);
-		list_one.setStatus("01");
 
 		final ProductListing list_two = new ProductListing();
 		list_two.setProductId("78945");
@@ -120,8 +114,6 @@ public class ProductFactory {
 		list_two.setBarcodes(barcodes_two);
 		list_two.setStrokeNumber("1138");
 		list_two.setColourCode("Y1");
-		list_one.setAssortmentListType(Product.AssortmentListType.FOODS);
-		list_one.setStatus("03");
 
 		productListings.add(list_one);
 		productListings.add(list_two);
