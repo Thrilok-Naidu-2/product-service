@@ -5,4 +5,4 @@
 * New console version was missing dependencies
 * Changed format of options
 * Trigger for latest deployment
-* Trigger for refactor of contract movement 01 
+* Trigger for refactor of contract movement 02 
