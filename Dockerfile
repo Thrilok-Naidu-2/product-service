@@ -27,7 +27,7 @@ RUN git clone --depth 1 --branch $API_CONSOLE_VERSION https://github.com/mulesof
         && rm -rf /data/test \
         && rm -rf /data/.git
 
-COPY webservice/src/main/resources/contract/raml/ /data/dist/apis/
+COPY contract/raml/ /data/dist/apis/
 
 #
 # install modules and dependencies with NPM and Bower
@@ -43,7 +43,7 @@ RUN npm install grunt load-grunt-tasks grunt-concurrent grunt-contrib-concat gru
 #
 # add customs files for the API
 #
-RUN sed -i 's/<raml-initializer><\/raml-initializer>/<raml-console-loader src="apis\/api.raml" options="{ disableRamlClientGenerator: true, disableTryIt: true, resourcesCollapsed: true }"><\/raml-console-loader>/g' /data/dist/index.html
+RUN sed -i 's/<raml-initializer><\/raml-initializer>/<raml-console-loader src="apis\/api.raml" options="{ disableRamlClientGenerator: true, disableTryIt: false, resourcesCollapsed: true }"><\/raml-console-loader>/g' /data/dist/index.html
 ONBUILD ADD . /data/dist/apis/
 
 EXPOSE 9000
