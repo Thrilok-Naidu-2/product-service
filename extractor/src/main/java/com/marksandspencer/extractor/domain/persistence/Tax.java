@@ -211,15 +211,15 @@ public class Tax {
 
         @Override
         public String toString() {
-            return "OutputTax{" +
-                    "one=" + one +
-                    ", two=" + two +
-                    ", three=" + three +
-                    ", four=" + four +
-                    ", five=" + five +
-                    ", six=" + six +
-                    ", seven=" + seven +
-                    '}';
+            return "OutputTax{"
+                    + "one=" + one
+                    + ", two=" + two
+                    + ", three=" + three
+                    + ", four=" + four
+                    + ", five=" + five
+                    + ", six=" + six
+                    + ", seven=" + seven
+                    + '}';
         }
     }
 
