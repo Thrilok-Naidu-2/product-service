@@ -14,7 +14,7 @@
           "$ref": "../responses/product.schema.json#/definitions/product/definitions/productType"
         },
         "barcodes": {
-          "$ref": "../responses/product.schema.json#/definitions/product/definitions/barcodes"
+          "$ref": "../responses/product.schema.json#/definitions/product/definitions/barcodes/properties"
         },
         "strokeNumber": {
           "$ref": "../responses/product.schema.json#/definitions/product/definitions/strokeNumber"
@@ -28,5 +28,11 @@
         "barcodes"
       ]
     }
-  }
+  },
+  "properties": {
+    "product": {
+      "$ref": "#/definitions/product/properties"
+    }
+  },
+  "type": "object"
 }

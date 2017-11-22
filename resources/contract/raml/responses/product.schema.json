@@ -12,51 +12,49 @@
         "productDescriptions": {
           "type": "array",
           "items": {
-            "$ref": "#/definitions/product/definitions/productDescriptions/definitions/productDescription"
-          },
-          "definitions": {
-            "productDescription": {
-              "type": "object",
-              "definitions": {
-                "textDescType": {
-                  "type": "string",
-                  "description": "Description of text type - i.e. package label, till receipt, ecom description. Mapping - based on segment used",
-                  "enum": [
-                    "LONG",
-                    "TILL"
-                  ]
-                },
-                "textDesc": {
-                  "type": "string",
-                  "description": "Mapping Desc in appropriate segment",
-                  "maxLength": 500
-                },
-                "textLanguage": {
-                  "description": "Language ISO used for Communication or Description. Mapping LangKeyISO",
-                  "type": "string",
-                  "minLength": 2,
-                  "maxLength": 2,
-                  "default": "EN"
-                }
-              },
-              "properties": {
-                "textDescType": {
-                  "$ref": "#/definitions/product/definitions/productDescriptions/definitions/productDescription/definitions/textDescType"
-                },
-                "textDesc": {
-                  "$ref": "#/definitions/product/definitions/productDescriptions/definitions/productDescription/definitions/textDesc"
-                },
-                "textLanguage": {
-                  "$ref": "#/definitions/product/definitions/productDescriptions/definitions/productDescription/definitions/textLanguage"
-                }
-              },
-              "required": [
-                "textDescType",
-                "textDesc",
-                "textLanguage"
-              ]
-            }
+            "$ref": "#/definitions/product/definitions/productDescription/properties"
           }
+        },
+        "productDescription": {
+          "type": "object",
+          "definitions": {
+            "textDescType": {
+              "type": "string",
+              "description": "Description of text type - i.e. package label, till receipt, ecom description. Mapping - based on segment used",
+              "enum": [
+                "LONG",
+                "TILL"
+              ]
+            },
+            "textDesc": {
+              "type": "string",
+              "description": "Mapping Desc in appropriate segment",
+              "maxLength": 500
+            },
+            "textLanguage": {
+              "description": "Language ISO used for Communication or Description. Mapping LangKeyISO",
+              "type": "string",
+              "minLength": 2,
+              "maxLength": 2,
+              "default": "EN"
+            }
+          },
+          "properties": {
+            "textDescType": {
+              "$ref": "#/definitions/product/definitions/productDescription/definitions/textDescType"
+            },
+            "textDesc": {
+              "$ref": "#/definitions/product/definitions/productDescription/definitions/textDesc"
+            },
+            "textLanguage": {
+              "$ref": "#/definitions/product/definitions/productDescription/definitions/textLanguage"
+            }
+          },
+          "required": [
+            "textDescType",
+            "textDesc",
+            "textLanguage"
+          ]
         },
         "baseTradeItemFormat": {
           "description": "Only EA or KGM allowed. Defines the base units of the product. Mapping I0016/ArticleHeader/Article/BaseUoM",
@@ -314,231 +312,242 @@
           "type": "array",
           "items": {
             "type": "object",
-            "$ref": "#/definitions/product/definitions/demandPlanning/definitions/dp"
-          },
-          "definitions": {
-            "dp": {
-              "definitions": {
-                "country": {
-                  "type": "string",
-                  "description": "Planned country for product - ISO 2 character standard.",
-                  "maxLength": 2
-                },
-                "status": {
-                  "type": "string",
-                  "enum": [
-                    "ACTIVE",
-                    "INACTIVE",
-                    "NOT_PLANNED"
-                  ],
-                  "description": "Defines the planned status in the country."
-                },
-                "activationDate": {
-                  "type": "string",
-                  "format": "date",
-                  "description": "Date at which the planned status is expected to take effect."
-                }
-              },
-              "properties": {
-                "country": {
-                  "$ref": "#/definitions/product/definitions/demandPlanning/definitions/dp/definitions/country"
-                },
-                "status": {
-                  "$ref": "#/definitions/product/definitions/demandPlanning/definitions/dp/definitions/status"
-                },
-                "activationDate": {
-                  "$ref": "#/definitions/product/definitions/demandPlanning/definitions/dp/definitions/activationDate"
-                }
-              },
-              "required": [
-                "country"
-              ]
-            }
+            "$ref": "#/definitions/product/definitions/dp/properties"
           }
+        },
+        "dp": {
+          "definitions": {
+            "country": {
+              "type": "string",
+              "description": "Planned country for product - ISO 2 character standard.",
+              "maxLength": 2
+            },
+            "status": {
+              "type": "string",
+              "enum": [
+                "ACTIVE",
+                "INACTIVE",
+                "NOT_PLANNED"
+              ],
+              "description": "Defines the planned status in the country."
+            },
+            "activationDate": {
+              "type": "string",
+              "format": "date",
+              "description": "Date at which the planned status is expected to take effect."
+            }
+          },
+          "properties": {
+            "country": {
+              "$ref": "#/definitions/product/definitions/dp/definitions/country"
+            },
+            "status": {
+              "$ref": "#/definitions/product/definitions/dp/definitions/status"
+            },
+            "activationDate": {
+              "$ref": "#/definitions/product/definitions/dp/definitions/activationDate"
+            }
+          },
+          "required": [
+            "country"
+          ]
         },
         "version": {
           "description": "defines consumable product dimensions, barcode and packaging",
           "type": "array",
           "items": {
-            "type": "object",
-            "$ref": "#/definitions/product/definitions/version/definitions/verObj"
-          },
-            "definitions": {
-          "verObj": {
-            "definitions": {
-              "version": {
-                "description": "Defines version of the consumable product incase multiple versions are available. ",
-                "type": "number",
-                "default": 0
-              },
-              "depth": {
-                "description": "The depth of a given product. This is used to determine how products are to be displayed. Mapped from I0016/ArticleHeader/Article/UoM/Length, where UOM.UoM = Article.BaseUoM",
-                "type": "string",
-                "maxLength": 17
-              },
-              "height": {
-                "description": "The height of a given product. This is used to determine how products are to be displayed. Mapped from I0016/ArticleHeader/Article/UoM/Height, where UOM.UoM = Article.BaseUoM",
-                "type": "string",
-                "maxLength": 17
-              },
-              "width": {
-                "description": "The width of a given product. This is used to determine how products are to be displayed. Mapped from I0016/ArticleHeader/Article/UoM/Width, where UOM.UoM = Article.BaseUoM",
-                "type": "string",
-                "maxLength": 17
-              },
-              "unitsOfDimension": {
-                "description": "ISO 3 digit dimension code for height, width, depth (ISO 20022 Unit Of Measure 2 Code ). Mapped from I0016/ArticleHeader/Article/UoM/UoDISO, where UOM.UoM = Article.BaseUoM",
-                "type": "string",
-                "maxLength": 3
-              },
-              "volume": {
-                "description": "The weight of a given product. This is used to determine how products are to be displayed. Mapped from I0016/ArticleHeader/Article/UoM/volume, where UOM.UoM = Article.BaseUoM",
-                "type": "string",
-                "maxLength": 15
-              },
-              "unitsOfVolume": {
-                "description": "ISO 3 digit dimension code for volume (ISO 20022 Unit Of Measure 2 Code ). Mapped from I0016/ArticleHeader/Article/UoM/VolumeUoMISO, where UOM.UoM = Article.BaseUoM",
-                "type": "string",
-                "maxLength": 3
-              },
-              "grossWeight": {
-                "description": "Used to identify the gross weight of the trade item. The gross weight includes all packaging materials of the trade item. Mapped from I0016/ArticleHeader/Article/UoM/GrossWeight, where UOM.UoM = Article.BaseUoM",
-                "type": "string",
-                "maxLength": 15
-              },
-              "unitNetWeight": {
-                "description": "Used to identify the net weight of the trade item. Net weight excludes any packaging materials - This can be the weight of a product including the fluid use to preserve it - e.g. the vinegar and onions in pickled onions. 0016/Article/UoM/FoodsUnitWeight/UnitNetWeight with the date range covering the current date",
-                "type": "number",
-                "minimum": 0,
-                "maximum": 99999
-              },
-              "drainedWeight": {
-                "description": "The weight of the trade item when drained of its liquid. For example 225 grm, Jar of pickles in vinegar. Applies to defined bricks of GCI Global trade item Classification - Mainly food trade item. Has to be associated with a valid UoM. Mapped from I0016/Article/UoM/FoodsUnitWeight/PackNetContent with the date range covering the current date",
-                "type": "number",
-                "minimum": 0,
-                "maximum": 99999
-              },
-              "unitsOfWeight": {
-                "description": "ISO 3 digit dimension code for weight (ISO 20022 Unit Of Measure 2 Code ). Mapped from I0016/ArticleHeader/Article/UoM/WeightUoMISO, where UOM.UoM = Article.BaseUoM",
-                "type": "string",
-                "maxLength": 3
-              },
-              "barcodes": {
-                "description": "A product may have multiple barcodes. The length of the barcode is determined by the barcode category. Mapping  is from I0016/ArticleHeader/Article/UoM/EAN where UoM is the baseUoM.",
-                "type": "object",
-                "definitions": {
-                  "shortCode": {
-                    "description": "Defines the type of barcode - EAn8, EAN13, UPC. Mapping  is from I0016/ArticleHeader/Article/UoM/EAN/IntlArticleNoCat where UoM is the baseUoM.",
-                    "type": "array",
-                    "minItems": 1,
-                    "items": {
-                      "description": "The actual barcode. Mapping  is from I0016/ArticleHeader/Article/UoM/EAN/IntlArticleNo where UoM is the baseUoM IntlArticleNo the barcode value",
-                      "type": "string"
-                    }
-                  },
-                  "EAN13": {
-                    "description": "Defines the type of barcode - EAn8, EAN13, UPC. Mapping  is from I0016/ArticleHeader/Article/UoM/EAN/IntlArticleNoCat where UoM is the baseUoM.",
-                    "type": "array",
-                    "minItems": 1,
-                    "items": {
-                      "type": "string",
-                      "minLength": 13,
-                      "maxLength": 13
-                    }
-                  },
-                  "EAN8": {
-                    "description": "Defines the type of barcode - EAn8, EAN13, UPC. Mapping  is from I0016/ArticleHeader/Article/UoM/EAN/IntlArticleNoCat where UoM is the baseUoM.",
-                    "type": "array",
-                    "minItems": 1,
-                    "items": {
-                      "type": "string",
-                      "minLength": 8,
-                      "maxLength": 8
-                    }
-                  },
-                  "UPC": {
-                    "description": "Defines the type of barcode - EAn8, EAN13, UPC. Mapping  is from I0016/ArticleHeader/Article/UoM/EAN/IntlArticleNoCat where UoM is the baseUoM.",
-                    "type": "array",
-                    "minItems": 1,
-                    "items": {
-                      "type": "string",
-                      "minLength": 8,
-                      "maxLength": 8
-                    }
-                  }
-                }
-              },
-              "comparativePricing": {
-                "type": "object",
-                "definitions": {
-                  "Value": {
-                    "description": "The amount of units used in comparative pricing of the comparative pricing of the product (e.g. 100ml). Mapped from I0016/ArticleHeader/Article/NetContents",
-                    "type": "number"
-                  },
-                  "UnitsOfComparison": {
-                    "description": "3 digit ISO value to define the units of dimension for the comaparative pricing (e.g. millilitres) (IO 20022 Unit Of Measure 2 Code ). Mapped from I0016/ArticleHeader/Article/ContentUnitISO",
+            "$ref": "#/definitions/product/definitions/verObj/properties"
+          }
+        },
+        "verObj": {
+          "type": "object",
+          "definitions": {
+            "version": {
+              "description": "Defines version of the consumable product incase multiple versions are available. ",
+              "type": "number",
+              "default": 0
+            },
+            "depth": {
+              "description": "The depth of a given product. This is used to determine how products are to be displayed. Mapped from I0016/ArticleHeader/Article/UoM/Length, where UOM.UoM = Article.BaseUoM",
+              "type": "string",
+              "maxLength": 17
+            },
+            "height": {
+              "description": "The height of a given product. This is used to determine how products are to be displayed. Mapped from I0016/ArticleHeader/Article/UoM/Height, where UOM.UoM = Article.BaseUoM",
+              "type": "string",
+              "maxLength": 17
+            },
+            "width": {
+              "description": "The width of a given product. This is used to determine how products are to be displayed. Mapped from I0016/ArticleHeader/Article/UoM/Width, where UOM.UoM = Article.BaseUoM",
+              "type": "string",
+              "maxLength": 17
+            },
+            "unitsOfDimension": {
+              "description": "ISO 3 digit dimension code for height, width, depth (ISO 20022 Unit Of Measure 2 Code ). Mapped from I0016/ArticleHeader/Article/UoM/UoDISO, where UOM.UoM = Article.BaseUoM",
+              "type": "string",
+              "maxLength": 3
+            },
+            "volume": {
+              "description": "The weight of a given product. This is used to determine how products are to be displayed. Mapped from I0016/ArticleHeader/Article/UoM/volume, where UOM.UoM = Article.BaseUoM",
+              "type": "string",
+              "maxLength": 15
+            },
+            "unitsOfVolume": {
+              "description": "ISO 3 digit dimension code for volume (ISO 20022 Unit Of Measure 2 Code ). Mapped from I0016/ArticleHeader/Article/UoM/VolumeUoMISO, where UOM.UoM = Article.BaseUoM",
+              "type": "string",
+              "maxLength": 3
+            },
+            "grossWeight": {
+              "description": "Used to identify the gross weight of the trade item. The gross weight includes all packaging materials of the trade item. Mapped from I0016/ArticleHeader/Article/UoM/GrossWeight, where UOM.UoM = Article.BaseUoM",
+              "type": "string",
+              "maxLength": 15
+            },
+            "unitNetWeight": {
+              "description": "Used to identify the net weight of the trade item. Net weight excludes any packaging materials - This can be the weight of a product including the fluid use to preserve it - e.g. the vinegar and onions in pickled onions. 0016/Article/UoM/FoodsUnitWeight/UnitNetWeight with the date range covering the current date",
+              "type": "number",
+              "minimum": 0,
+              "maximum": 99999
+            },
+            "drainedWeight": {
+              "description": "The weight of the trade item when drained of its liquid. For example 225 grm, Jar of pickles in vinegar. Applies to defined bricks of GCI Global trade item Classification - Mainly food trade item. Has to be associated with a valid UoM. Mapped from I0016/Article/UoM/FoodsUnitWeight/PackNetContent with the date range covering the current date",
+              "type": "number",
+              "minimum": 0,
+              "maximum": 99999
+            },
+            "unitsOfWeight": {
+              "description": "ISO 3 digit dimension code for weight (ISO 20022 Unit Of Measure 2 Code ). Mapped from I0016/ArticleHeader/Article/UoM/WeightUoMISO, where UOM.UoM = Article.BaseUoM",
+              "type": "string",
+              "maxLength": 3
+            },
+            "barcodes": {
+              "description": "A product may have multiple barcodes. The length of the barcode is determined by the barcode category. Mapping  is from I0016/ArticleHeader/Article/UoM/EAN where UoM is the baseUoM.",
+              "type": "object",
+              "definitions": {
+                "shortCode": {
+                  "description": "Defines the type of barcode - EAn8, EAN13, UPC. Mapping  is from I0016/ArticleHeader/Article/UoM/EAN/IntlArticleNoCat where UoM is the baseUoM.",
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                    "description": "The actual barcode. Mapping  is from I0016/ArticleHeader/Article/UoM/EAN/IntlArticleNo where UoM is the baseUoM IntlArticleNo the barcode value",
                     "type": "string"
                   }
                 },
-                "properties": {
-                  "Value": {
-                    "$ref": "#/definitions/product/definitions/version/definitions/verObj/definitions/comparativePricing/definitions/Value"
-                  },
-                  "UnitsOfComparison": {
-                    "$ref": "#/definitions/product/definitions/version/definitions/verObj/definitions/comparativePricing/definitions/UnitsOfComparison"
+                "EAN13": {
+                  "description": "Defines the type of barcode - EAn8, EAN13, UPC. Mapping  is from I0016/ArticleHeader/Article/UoM/EAN/IntlArticleNoCat where UoM is the baseUoM.",
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                    "type": "string",
+                    "minLength": 13,
+                    "maxLength": 13
                   }
                 },
-                "required": [
-                  "value",
-                  "unitsOfComparison"
-                ]
+                "EAN8": {
+                  "description": "Defines the type of barcode - EAn8, EAN13, UPC. Mapping  is from I0016/ArticleHeader/Article/UoM/EAN/IntlArticleNoCat where UoM is the baseUoM.",
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                    "type": "string",
+                    "minLength": 8,
+                    "maxLength": 8
+                  }
+                },
+                "UPC": {
+                  "description": "Defines the type of barcode - EAn8, EAN13, UPC. Mapping  is from I0016/ArticleHeader/Article/UoM/EAN/IntlArticleNoCat where UoM is the baseUoM.",
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                    "type": "string",
+                    "minLength": 8,
+                    "maxLength": 8
+                  }
+                }
+              },
+              "properties": {
+                "shortCode": {
+                  "$ref": "#/definitions/product/definitions/verObj/definitions/barcodes/definitions/shortCode"
+                },
+                "EAN13": {
+                  "$ref": "#/definitions/product/definitions/verObj/definitions/barcodes/definitions/EAN13"
+                },
+                "EAN8": {
+                  "$ref": "#/definitions/product/definitions/verObj/definitions/barcodes/definitions/EAN8"
+                },
+                "UPC": {
+                  "$ref": "#/definitions/product/definitions/verObj/definitions/barcodes/definitions/UPC"
+                }
               }
             },
-            "properties": {
-              "version": {
-                "$ref": "#/definitions/product/definitions/version/definitions/verObj/definitions/version"
+            "comparativePricing": {
+              "type": "object",
+              "definitions": {
+                "Value": {
+                  "description": "The amount of units used in comparative pricing of the comparative pricing of the product (e.g. 100ml). Mapped from I0016/ArticleHeader/Article/NetContents",
+                  "type": "number"
+                },
+                "UnitsOfComparison": {
+                  "description": "3 digit ISO value to define the units of dimension for the comaparative pricing (e.g. millilitres) (IO 20022 Unit Of Measure 2 Code ). Mapped from I0016/ArticleHeader/Article/ContentUnitISO",
+                  "type": "string"
+                }
               },
-              "depth": {
-                "$ref": "#/definitions/product/definitions/version/definitions/verObj/definitions/depth"
+              "properties": {
+                "Value": {
+                  "$ref": "#/definitions/product/definitions/verObj/definitions/comparativePricing/definitions/Value"
+                },
+                "UnitsOfComparison": {
+                  "$ref": "#/definitions/product/definitions/verObj/definitions/comparativePricing/definitions/UnitsOfComparison"
+                }
               },
-              "height": {
-                "$ref": "#/definitions/product/definitions/version/definitions/verObj/definitions/height"
-              },
-              "width": {
-                "$ref": "#/definitions/product/definitions/version/definitions/verObj/definitions/width"
-              },
-              "unitsOfDimension": {
-                "$ref": "#/definitions/product/definitions/version/definitions/verObj/definitions/unitsOfDimension"
-              },
-              "volume": {
-                "$ref": "#/definitions/product/definitions/version/definitions/verObj/definitions/volume"
-              },
-              "unitsOfVolume": {
-                "$ref": "#/definitions/product/definitions/version/definitions/verObj/definitions/unitsOfVolume"
-              },
-              "grossWeight": {
-                "$ref": "#/definitions/product/definitions/version/definitions/verObj/definitions/grossWeight"
-              },
-              "unitNetWeight": {
-                "$ref": "#/definitions/product/definitions/version/definitions/verObj/definitions/unitNetWeight"
-              },
-              "drainedWeight": {
-                "$ref": "#/definitions/product/definitions/version/definitions/verObj/definitions/drainedWeight"
-              },
-              "unitsOfWeight": {
-                "$ref": "#/definitions/product/definitions/version/definitions/verObj/definitions/unitsOfWeight"
-              },
-              "barcodes": {
-                "$ref": "#/definitions/product/definitions/version/definitions/verObj/definitions/barcodes"
-              },
-              "comparativePricing": {
-                "$ref": "#/definitions/product/definitions/version/definitions/verObj/definitions/comparativePricing"
-              }
+              "required": [
+                "value",
+                "unitsOfComparison"
+              ]
+            }
+          },
+          "properties": {
+            "version": {
+              "$ref": "#/definitions/product/definitions/verObj/definitions/version"
             },
-            "required": [
-              "version"
-            ]
-          }}
+            "depth": {
+              "$ref": "#/definitions/product/definitions/verObj/definitions/depth"
+            },
+            "height": {
+              "$ref": "#/definitions/product/definitions/verObj/definitions/height"
+            },
+            "width": {
+              "$ref": "#/definitions/product/definitions/verObj/definitions/width"
+            },
+            "unitsOfDimension": {
+              "$ref": "#/definitions/product/definitions/verObj/definitions/unitsOfDimension"
+            },
+            "volume": {
+              "$ref": "#/definitions/product/definitions/verObj/definitions/volume"
+            },
+            "unitsOfVolume": {
+              "$ref": "#/definitions/product/definitions/verObj/definitions/unitsOfVolume"
+            },
+            "grossWeight": {
+              "$ref": "#/definitions/product/definitions/verObj/definitions/grossWeight"
+            },
+            "unitNetWeight": {
+              "$ref": "#/definitions/product/definitions/verObj/definitions/unitNetWeight"
+            },
+            "drainedWeight": {
+              "$ref": "#/definitions/product/definitions/verObj/definitions/drainedWeight"
+            },
+            "unitsOfWeight": {
+              "$ref": "#/definitions/product/definitions/verObj/definitions/unitsOfWeight"
+            },
+            "barcodes": {
+              "$ref": "#/definitions/product/definitions/verObj/definitions/barcodes/properties"
+            },
+            "comparativePricing": {
+              "$ref": "#/definitions/product/definitions/verObj/definitions/comparativePricing/properties"
+            }
+          },
+          "required": [
+            "version"
+          ]
         },
         "productLife": {
           "type": "object",
@@ -592,6 +601,11 @@
                 "NotDefined"
               ]
             }
+          },
+          "properties": {
+            "order": {
+              "$ref": "#/definitions/product/definitions/groups/definitions/order"
+            }
           }
         }
       },
@@ -618,7 +632,7 @@
           "$ref": "#/definitions/product/definitions/createdTimestamp"
         },
         "barcodes": {
-          "$ref": "#/definitions/product/definitions/barcodes"
+          "$ref": "#/definitions/product/definitions/barcodes/properties"
         },
         "assortmentListType": {
           "$ref": "#/definitions/product/definitions/assortmentListType"
@@ -645,16 +659,16 @@
           "$ref": "#/definitions/product/definitions/colourDesc"
         },
         "consumerInformation": {
-          "$ref": "#/definitions/product/definitions/consumerInformation"
+          "$ref": "#/definitions/product/definitions/consumerInformation/properties"
         },
         "size": {
-          "$ref": "#/definitions/product/definitions/size"
+          "$ref": "#/definitions/product/definitions/size/properties"
         },
         "ecomExclusive": {
           "$ref": "#/definitions/product/definitions/ecomExclusive"
         },
         "season": {
-          "$ref": "#/definitions/product/definitions/season"
+          "$ref": "#/definitions/product/definitions/season/properties"
         },
         "demandPlanning": {
           "$ref": "#/definitions/product/definitions/demandPlanning"
@@ -663,10 +677,10 @@
           "$ref": "#/definitions/product/definitions/version"
         },
         "productLife": {
-          "$ref": "#/definitions/product/definitions/productLife"
+          "$ref": "#/definitions/product/definitions/productLife/properties"
         },
         "groups": {
-          "$ref": "#/definitions/product/definitions/groups"
+          "$ref": "#/definitions/product/definitions/groups/properties"
         }
       },
       "required": [
@@ -681,5 +695,11 @@
         "status"
       ]
     }
-  }
+  },
+  "properties": {
+    "product": {
+      "$ref": "#/definitions/product/properties"
+    }
+  },
+  "type": "object"
 }

@@ -79,9 +79,9 @@ public abstract class AbstractProductExtractAcceptanceTest {
 
     protected static final String EXTRACT_CONTENT_SCHEMA_JSON = "contract/raml/responses/products-extract.schema.json";
 
-    protected static final String IN_PROGRESS_RESPONSE_SCHEMA_JSON = "contract/raml/responses/dataextract/get-dataextract-inprogress-response.schema.json";
+    protected static final String IN_PROGRESS_RESPONSE_SCHEMA_JSON = "contract/raml/responses/get-dataextract-inprogress-response.schema.json";
 
-    protected static final String COMPLETED_RESPONSE_SCHEMA_JSON = "contract/raml/responses/dataextract/get-dataextract-completed-response.schema.json";
+    protected static final String COMPLETED_RESPONSE_SCHEMA_JSON = "contract/raml/responses/get-dataextract-completed-response.schema.json";
 
     protected static final int NUM_OF_FOOD_PRODUCTS = 3;
 

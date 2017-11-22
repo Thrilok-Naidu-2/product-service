@@ -49,8 +49,8 @@ traits: !include common/common-traits.yaml
       200:
         body:
           application/json:
-            schema: !include responses/webservice/get-products-listings-paging-200.schema.json
-            example: !include responses/webservice/get-products-listings-paging-200.example.json
+            schema: !include responses/get-products-listings-paging-200.schema.json
+            example: !include responses/get-products-listings-paging-200.example.json
   /items:
     description: Get product IDs for the passed hierarchy level 8 values
     type: general-types
@@ -96,11 +96,11 @@ traits: !include common/common-traits.yaml
         200:
           body:
             application/json:
-              schema: !include responses/webservice/listings-or-groups-200.schema.json
+              schema: !include responses/listings-or-groups-200.schema.json
               examples:
                 listings:
                     description: response for paged listings, when grouping parameter is not used
-                    value: !include responses/webservice/get-products-listings-paging-200.example.json
+                    value: !include responses/get-products-listings-paging-200.example.json
     /strokes:
       description: Get product IDs for the passed stroke numbers
       type: general-types
@@ -146,11 +146,11 @@ traits: !include common/common-traits.yaml
           200:
             body:
               application/json:
-                schema: !include responses/webservice/listings-or-groups-200.schema.json
+                schema: !include responses/listings-or-groups-200.schema.json
                 examples:
                   listings:
                       description: response for paged listings, when grouping parameter is not used
-                      value: !include responses/webservice/get-products-listings-paging-200.example.json
+                      value: !include responses/get-products-listings-paging-200.example.json
 /grouping:
   /items:
     description: Get product IDs for the passed hierarchy level 8 values
@@ -185,11 +185,11 @@ traits: !include common/common-traits.yaml
         200:
           body:
             application/json:
-              schema: !include responses/webservice/listings-or-groups-200.schema.json
+              schema: !include responses/listings-or-groups-200.schema.json
               examples:
                 groups:
                     description: response for grouped ids, when grouping parameter is used
-                    value: !include responses/webservice/group-200.example.json
+                    value: !include responses/group-200.example.json
   /strokes:
     description: Get product IDs for the passed stroke numbers
     type: general-types
@@ -223,11 +223,11 @@ traits: !include common/common-traits.yaml
         200:
           body:
             application/json:
-              schema: !include responses/webservice/listings-or-groups-200.schema.json
+              schema: !include responses/listings-or-groups-200.schema.json
               examples:
                 groups:
                     description: response for grouped ids, when grouping parameter is used
-                    value: !include responses/webservice/group-200.example.json
+                    value: !include responses/group-200.example.json
 /id/{productId}:
   description: Interact with a specific product
   type: general-types
@@ -247,8 +247,8 @@ traits: !include common/common-traits.yaml
       200:
         body:
           application/json:
-            schema: !include responses/webservice/get-product-200.schema.json
-            example: !include responses/webservice/get-product-200.example.json
+            schema: !include responses/get-product-200.schema.json
+            example: !include responses/get-product-200.example.json
 /details:
   description: Get product based on filter parameters
   type: general-types
@@ -274,8 +274,8 @@ traits: !include common/common-traits.yaml
       200:
         body:
           application/json:
-            schema: !include responses/webservice/get-product-200.schema.json
-            example: !include responses/webservice/get-product-200.example.json
+            schema: !include responses/get-product-200.schema.json
+            example: !include responses/get-product-200.example.json
   post:
     displayName: POST_product_details_list
     description: Post a list of product Ids and get a list of products back
@@ -302,8 +302,8 @@ traits: !include common/common-traits.yaml
       200:
         body:
           application/json:
-            schema: !include responses/webservice/get-products-200.schema.json
-            example: !include responses/webservice/get-products-200.example.json
+            schema: !include responses/get-products-200.schema.json
+            example: !include responses/get-products-200.example.json
   /barcodes:
     displayName: Get products from barcodes Id
     type: general-types
@@ -333,8 +333,8 @@ traits: !include common/common-traits.yaml
         200:
           body:
             application/json:
-              schema: !include responses/webservice/get-products-200.schema.json
-              example: !include responses/webservice/get-products-200.example.json
+              schema: !include responses/get-products-200.schema.json
+              example: !include responses/get-products-200.example.json
   /item:
     displayName: Get products from hierarchy level 8 values
     type: general-types
@@ -370,8 +370,8 @@ traits: !include common/common-traits.yaml
         200:
           body:
             application/json:
-              schema: !include responses/webservice/get-products-listings-paging-200.schema.json
-              example: !include responses/webservice/get-products-listings-paging-200.example.json
+              schema: !include responses/get-products-listings-paging-200.schema.json
+              example: !include responses/get-products-listings-paging-200.example.json
 /search:
   description: listing of products matching regex from query parameters
   type: general-types
@@ -439,8 +439,8 @@ traits: !include common/common-traits.yaml
       200:
         body:
           application/json:
-            schema: !include responses/webservice/get-products-listings-paging-200.schema.json
-            example: !include responses/webservice/get-products-listings-paging-200.example.json
+            schema: !include responses/get-products-listings-paging-200.schema.json
+            example: !include responses/get-products-listings-paging-200.example.json
 
 /dataextract:
   displayName: Extract_all_products
@@ -455,13 +455,13 @@ traits: !include common/common-traits.yaml
       201:
         body:
           application/json:
-            schema: !include responses/dataextract/get-dataextract-completed-response.schema.json
-            example: !include responses/dataextract/get-dataextract-completed-response.example.json
+            schema: !include responses/get-dataextract-completed-response.schema.json
+            example: !include responses/get-dataextract-completed-response.example.json
       202:
         body:
           application/json:
-            schema: !include responses/dataextract/get-dataextract-inprogress-response.schema.json
-            example: !include responses/dataextract/get-dataextract-inprogress-response.example.json
+            schema: !include responses/get-dataextract-inprogress-response.schema.json
+            example: !include responses/get-dataextract-inprogress-response.example.json
 
 /dataextract/foods:
   displayName: Extract_all_food_products
@@ -476,13 +476,13 @@ traits: !include common/common-traits.yaml
       201:
         body:
           application/json:
-            schema: !include responses/dataextract/get-dataextract-completed-response.schema.json
-            example: !include responses/dataextract/get-dataextract-completed-response.example.json
+            schema: !include responses/get-dataextract-completed-response.schema.json
+            example: !include responses/get-dataextract-completed-response.example.json
       202:
         body:
           application/json:
-            schema: !include responses/dataextract/get-dataextract-inprogress-response.schema.json
-            example: !include responses/dataextract/get-dataextract-inprogress-response.example.json
+            schema: !include responses/get-dataextract-inprogress-response.schema.json
+            example: !include responses/get-dataextract-inprogress-response.example.json
 
 /dataextract/candh:
   displayName: Extract_all_clothing_and_home_products
@@ -497,13 +497,13 @@ traits: !include common/common-traits.yaml
       201:
         body:
           application/json:
-            schema: !include responses/dataextract/get-dataextract-completed-response.schema.json
-            example: !include responses/dataextract/get-dataextract-completed-response.example.json
+            schema: !include responses/get-dataextract-completed-response.schema.json
+            example: !include responses/get-dataextract-completed-response.example.json
       202:
         body:
           application/json:
-            schema: !include responses/dataextract/get-dataextract-inprogress-response.schema.json
-            example: !include responses/dataextract/get-dataextract-inprogress-response.example.json
+            schema: !include responses/get-dataextract-inprogress-response.schema.json
+            example: !include responses/get-dataextract-inprogress-response.example.json
 
 /context/dataextract/supplyChainMethod:
   displayName: Extract_all_products_supplyChain_methods
@@ -518,10 +518,10 @@ traits: !include common/common-traits.yaml
       201:
         body:
           application/json:
-            schema: !include responses/dataextract/get-dataextract-completed-response.schema.json
-            example: !include responses/dataextract/get-dataextract-completed-response.example.json
+            schema: !include responses/get-dataextract-completed-response.schema.json
+            example: !include responses/get-dataextract-completed-response.example.json
       202:
         body:
           application/json:
-            schema: !include responses/dataextract/get-dataextract-inprogress-response.schema.json
-            example: !include responses/dataextract/get-dataextract-inprogress-response.example.json
+            schema: !include responses/get-dataextract-inprogress-response.schema.json
+            example: !include responses/get-dataextract-inprogress-response.example.json
