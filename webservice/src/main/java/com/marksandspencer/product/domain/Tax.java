@@ -101,14 +101,60 @@ public class Tax {
     public static class OutputTax {
 
         @JsonProperty("1")
-        private One one;
+        private OutputTaxType one;
 
         @JsonProperty("2")
-        private Two two;
+        private OutputTaxType two;
 
+        public OutputTaxType getOne() {
+            return one;
+        }
+
+        public void setOne(OutputTaxType one) {
+            this.one = one;
+        }
+
+        public OutputTaxType getTwo() {
+            return two;
+        }
+
+        public void setTwo(OutputTaxType two) {
+            this.two = two;
+        }
+
+        @Override
+        public boolean equals(Object o) {
+            if (this == o) return true;
+
+            if (o == null || getClass() != o.getClass()) return false;
+
+            OutputTax that = (OutputTax) o;
+
+            return new EqualsBuilder()
+                    .append(one, that.one)
+                    .append(two, that.two)
+                    .isEquals();
+        }
+
+        @Override
+        public int hashCode() {
+            return new HashCodeBuilder(17, 37)
+                    .append(one)
+                    .append(two)
+                    .toHashCode();
+        }
+
+        @Override
+        public String toString() {
+            return "OutputTaxType{"
+                    + "one='" + one
+                    + '\'' + ", two='"
+                    + two + '\''
+                    + '}';
+        }
     }
 
-    public abstract static class OutputTaxType {
+    public static class OutputTaxType {
 
         private String category;
 
@@ -229,13 +275,13 @@ public class Tax {
         }
     }
 
-    public static class One extends OutputTaxType{
+   /* public static class One extends OutputTaxType{
 
     }
 
     public static class Two extends OutputTaxType{
 
-    }
+    }*/
 
 
 
