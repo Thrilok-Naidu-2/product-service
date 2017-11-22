@@ -2,6 +2,6 @@
   "$schema": "http://json-schema.org/draft-04/schema#",
   "type": "array",
   "items": {
-    "$ref": "../responses/product-dataextract-supplychain.schema.json"
+    "$ref": "../responses/product-extract-supplychain.schema.json"
   }
 }
