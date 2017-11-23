@@ -8,6 +8,7 @@ import com.marksandspencer.extractor.domain.persistence.ProductGroups;
 import com.marksandspencer.extractor.domain.persistence.ProductGroups.OrderType;
 import com.marksandspencer.extractor.domain.persistence.ProductRestrictions;
 import com.marksandspencer.extractor.domain.persistence.ProductSeason;
+import com.marksandspencer.extractor.domain.persistence.Tax;
 import com.marksandspencer.extractor.domain.persistence.Version;
 import com.marksandspencer.helper.product.ParserUtils;
 import org.apache.commons.lang.StringUtils;
@@ -158,6 +159,7 @@ public class I0016UpdateParser {
         product.setAssortmentListType(ProductConstants.assortmentListTypeMap.get(article.getAssortmentListType()));
         product.setProductDescriptions(createProductDescriptions(article));
         product.setVersion(createVersions(article));
+        product.setTax(createTax(article));
         //product.setSeasons(createSeasons(article));
         product.setParentProductId(articleHeader.getParentArticleNo());
         product.setMerchandiseCat(articleHeader.getMerchandiseCat());
@@ -281,6 +283,34 @@ public class I0016UpdateParser {
         return productDescriptions;
     }
 
+    private List<Tax> createTax(final I0016Message.Article article) {
+        final List<Tax> taxList = new ArrayList<>();
+
+        if (notEmptyCollection(article.getTax())) {
+            for (I0016Message.Tax i0016Tax : article.getTax()) {
+                Tax tax = new Tax();
+                tax.setCountry(i0016Tax.getDepCtryISO());
+                Tax.OutputTax outputTax = new Tax.OutputTax();
+
+                extractOutputTax(outputTax, i0016Tax, "1", i0016Tax.getOutputTaxCat1());
+                extractOutputTax(outputTax, i0016Tax, "2", i0016Tax.getOutputTaxCat2());
+                extractOutputTax(outputTax, i0016Tax, "3", i0016Tax.getOutputTaxCat3());
+                extractOutputTax(outputTax, i0016Tax, "4", i0016Tax.getOutputTaxCat4());
+                extractOutputTax(outputTax, i0016Tax, "5", i0016Tax.getOutputTaxCat5());
+                extractOutputTax(outputTax, i0016Tax, "6", i0016Tax.getOutputTaxCat6());
+                extractOutputTax(outputTax, i0016Tax, "7", i0016Tax.getOutputTaxCat7());
+                tax.setOutputTax(outputTax);
+
+                tax.setSplitTaxRate(extractSplitRateTax(i0016Tax.getSplitRateTax()));
+
+                tax.setInputTaxIndicator(i0016Tax.getInputTaxInd());
+
+                taxList.add(tax);
+            }
+        }
+        return taxList;
+    }
+
     private List<Version> createVersions(final I0016Message.Article article) {
         final List<Version> versions = new ArrayList<>();
         // check if there is a base UoM
@@ -337,6 +367,74 @@ public class I0016UpdateParser {
             }
         }
         return versions;
+    }
+
+    private List<Tax.SplitTaxRate> extractSplitRateTax(List<I0016Message.SplitRateTax> i0016SplitRateTaxList) {
+        List<Tax.SplitTaxRate> splitTaxRateList = new ArrayList<>();
+        if (notEmptyCollection(i0016SplitRateTaxList)) {
+
+            Tax.SplitTaxRate splitTaxRate = null;
+
+            for (I0016Message.SplitRateTax i0016SplitRateTax : i0016SplitRateTaxList) {
+                splitTaxRate = new Tax.SplitTaxRate();
+
+                splitTaxRate.setCategoryValue(i0016SplitRateTax.getTaxCategory());
+                splitTaxRate.setClassificationValue(i0016SplitRateTax.getTaxClassification());
+
+                logger.trace("Converting ProductPercentage to double");
+                splitTaxRate.setPercentage(convertToDouble(trimField(i0016SplitRateTax.getProductPercentage())));
+
+                splitTaxRateList.add(splitTaxRate);
+            }
+        }
+
+        return splitTaxRateList;
+    }
+
+    private void extractOutputTax(Tax.OutputTax outputTax, final I0016Message.Tax i0016Tax, final String typeToExtract,
+                                  final String valueOfCategory) {
+        Tax.OutputTaxType outputTaxType = new Tax.OutputTaxType();
+        if (valueOfCategory != null) {
+            switch (typeToExtract) {
+                case "1":
+                    outputTaxType.setCategory(i0016Tax.getOutputTaxCat1());
+                    outputTaxType.setClassification(i0016Tax.getOutputTaxClass1());
+                    outputTax.setOne(outputTaxType);
+                    break;
+                case "2":
+                    outputTaxType.setCategory(i0016Tax.getOutputTaxCat2());
+                    outputTaxType.setClassification(i0016Tax.getOutputTaxClass2());
+                    outputTax.setTwo(outputTaxType);
+                    break;
+                case "3":
+                    outputTaxType.setCategory(i0016Tax.getOutputTaxCat3());
+                    outputTaxType.setClassification(i0016Tax.getOutputTaxClass3());
+                    outputTax.setThree(outputTaxType);
+                    break;
+                case "4":
+                    outputTaxType.setCategory(i0016Tax.getOutputTaxCat4());
+                    outputTaxType.setClassification(i0016Tax.getOutputTaxClass4());
+                    outputTax.setFour(outputTaxType);
+                    break;
+                case "5":
+                    outputTaxType.setCategory(i0016Tax.getOutputTaxCat5());
+                    outputTaxType.setClassification(i0016Tax.getOutputTaxClass5());
+                    outputTax.setFive(outputTaxType);
+                    break;
+                case "6":
+                    outputTaxType.setCategory(i0016Tax.getOutputTaxCat6());
+                    outputTaxType.setClassification(i0016Tax.getOutputTaxClass6());
+                    outputTax.setSix(outputTaxType);
+                    break;
+                case "7":
+                    outputTaxType.setCategory(i0016Tax.getOutputTaxCat7());
+                    outputTaxType.setClassification(i0016Tax.getOutputTaxClass7());
+                    outputTax.setSeven(outputTaxType);
+                    break;
+                default:
+                    logger.info("Unrecognised OutputTaxType Ignoring: OutputTaxType:" + typeToExtract);
+            }
+        }
     }
 
     private void extractBarcode(I0016Message.Article article, final I0016Message.Uom uom, final List<String> shortCode,
