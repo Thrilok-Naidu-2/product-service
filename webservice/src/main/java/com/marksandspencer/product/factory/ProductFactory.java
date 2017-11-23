@@ -1,12 +1,6 @@
 package com.marksandspencer.product.factory;
 
-import com.marksandspencer.product.domain.Group;
-import com.marksandspencer.product.domain.Product;
-import com.marksandspencer.product.domain.ProductGroups;
-import com.marksandspencer.product.domain.ProductDescription;
-import com.marksandspencer.product.domain.ProductListing;
-import com.marksandspencer.product.domain.Season;
-import com.marksandspencer.product.domain.Version;
+import com.marksandspencer.product.domain.*;
 import com.marksandspencer.product.domain.wrappers.response.GroupList;
 import org.springframework.data.domain.PageImpl;
 
@@ -266,6 +260,7 @@ public class ProductFactory {
 		ProductGroups groups = new ProductGroups();
 		groups.setOrder(ProductGroups.OrderType.NORMAL);
 		product.setGroups(groups);
+        setProductTax(product);
 
 		return product;
 	}
@@ -296,6 +291,64 @@ public class ProductFactory {
 		return version;
 	}
 
+    private static void setProductTax(Product product){
+        final List<Tax> taxList = new ArrayList<>(1);;
+        Tax tax = new Tax();
+        tax.setCountry("GB");
+        tax.setAgencyCode("Code");
+        tax.setInputTaxIndicator("1");
+
+        Tax.OutputTax outputTax = new Tax.OutputTax();
+        Tax.OutputTaxType outputTaxTypeOne = new Tax.OutputTaxType();
+        outputTaxTypeOne.setCategory("MWST");
+        outputTaxTypeOne.setClassification("1");
+        Tax.OutputTaxType outputTaxTypeTwo = new Tax.OutputTaxType();
+        outputTaxTypeTwo.setClassification("1");
+        outputTaxTypeTwo.setCategory("MWST");
+
+        Tax.OutputTaxType outputTaxTypeThree = new Tax.OutputTaxType();
+        outputTaxTypeThree.setClassification("1");
+        outputTaxTypeThree.setCategory("MWST");
+
+        Tax.OutputTaxType outputTaxTypeFour = new Tax.OutputTaxType();
+        outputTaxTypeFour.setClassification("1");
+        outputTaxTypeFour.setCategory("MWST");
+
+        Tax.OutputTaxType outputTaxTypeFive = new Tax.OutputTaxType();
+        outputTaxTypeFive.setClassification("1");
+        outputTaxTypeFive.setCategory("MWST");
+
+        Tax.OutputTaxType outputTaxTypeSix = new Tax.OutputTaxType();
+        outputTaxTypeSix.setClassification("1");
+        outputTaxTypeSix.setCategory("MWST");
+
+        Tax.OutputTaxType outputTaxTypeSeven = new Tax.OutputTaxType();
+        outputTaxTypeSeven.setClassification("1");
+        outputTaxTypeSeven.setCategory("MWST");
+
+
+        outputTax.setOne(outputTaxTypeOne);
+        outputTax.setTwo(outputTaxTypeTwo);
+        outputTax.setThree(outputTaxTypeThree);
+        outputTax.setFour(outputTaxTypeFour);
+        outputTax.setFive(outputTaxTypeFive);
+        //outputTax.setSix(outputTaxTypeSix);
+        //outputTax.setSeven(outputTaxTypeSeven);
+
+        tax.setOutputTax(outputTax);
+
+        final List<Tax.SplitTaxRate> splitTaxRates = new ArrayList<>(1);;
+        Tax.SplitTaxRate splitTaxRate = new Tax.SplitTaxRate();
+        splitTaxRate.setCategoryValue("JTX1");
+        splitTaxRate.setClassificationValue("1");
+        splitTaxRate.setPercentage(1.0);
+        splitTaxRates.add(splitTaxRate);
+        tax.setSplitTaxRate(splitTaxRates);
+
+        taxList.add(tax);
+        product.setTax(taxList);
+
+    }
 
 	private static Instant getFormattedTimestamp() {
         return Instant.now();
