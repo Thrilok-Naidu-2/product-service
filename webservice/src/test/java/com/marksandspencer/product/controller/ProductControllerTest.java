@@ -140,7 +140,7 @@ public class ProductControllerTest {
 
 	private static final String CONTRACT_RAML_PATH = "contract/raml";
 
-	private static final String CONTRACT_RAML_RESPONSES_PATH = CONTRACT_RAML_PATH + "/responses/webservice";
+	private static final String CONTRACT_RAML_RESPONSES_PATH = CONTRACT_RAML_PATH + "/responses";
 
 	private static final String CONTRACT_RAML_COMMON_PATH = CONTRACT_RAML_PATH + "/common";
 
@@ -279,7 +279,7 @@ public class ProductControllerTest {
 				.get(SINGLE_RESOURCE_PATH)
 		.then()
 				.statusCode(SC_NOT_FOUND)
-				.body(matchesJsonSchemaInClasspath("contract/raml/common/common-error-response.schema.json"));
+				.body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_ERROR_SCHEMA_JSON));
 	}
 
 	@Test

@@ -90,10 +90,10 @@
       "drainedWeight": 33,
       "unitsOfWeight": "KGM",
       "barcodes": {
-        "shortCode" : "1234512345123",
-        "EAN13" : "1234512345123",
-        "EAN8" : "12345678",
-        "UPC" : "12351234"
+        "shortCode" : ["1234512345123"],
+        "EAN13" : ["1234512345123"],
+        "EAN8" : ["12345678"],
+        "UPC" : ["12351234"]
       },
       "comparativePricing": {
         "value": 0.00,
@@ -113,10 +113,10 @@
       "drainedWeight": 43,
       "unitsOfWeight": "KGM",
       "barcodes": {
-        "shortCode" : "1234512345123",
-        "EAN13" : "1234512345123",
-        "EAN8" : "12345678",
-        "UPC" : "12351234"
+        "shortCode" : ["1234512345123"],
+        "EAN13" : ["1234512345123"],
+        "EAN8" : ["12345678"],
+        "UPC" : ["12351234"]
       },
       "comparativePricing": {
         "value": 0.00,

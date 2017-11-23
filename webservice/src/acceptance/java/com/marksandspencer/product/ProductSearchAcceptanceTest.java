@@ -548,12 +548,9 @@ public class ProductSearchAcceptanceTest {
 		product.setBarcodes(barcodes);
 		product.setStrokeNumber(strokeNumber);
 		product.setColourCode(colourCode);
-<<<<<<< HEAD
 		product.setAssortmentListType(assortmentListType);
 		product.setStatus(status);
-=======
 		product.getVersion().get(0).getBarcodes().setUpc(Arrays.asList(barcode));
->>>>>>> master
 
 		return product;
 	}
