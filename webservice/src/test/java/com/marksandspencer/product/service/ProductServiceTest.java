@@ -138,7 +138,7 @@ public class ProductServiceTest {
 
 	private ProductService productService;
 
-	private static final String COUNTRY_UK ="GB";
+	private static final String COUNTRY_GB = "GB";
 
 	@Before
 	public void setup() {
@@ -177,7 +177,7 @@ public class ProductServiceTest {
 		assertThat(product.isEcomExclusive(), is(false));
 		assertThat(product.getBaseTradeItemFormat(), is(Product.BaseTradeItemFormat.EA));
 		assertThat(product.getGroups().getOrder(), is(ProductGroups.OrderType.NORMAL));
-		assertThat(product.getTax().get(0).getCountry(), is(COUNTRY_UK));
+		assertThat(product.getTax().get(0).getCountry(), is(COUNTRY_GB));
 
     }
 

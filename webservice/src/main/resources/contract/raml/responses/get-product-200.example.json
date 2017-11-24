@@ -126,5 +126,59 @@
   ],
   "groups": {
     "order": "DepositPaid"
-  }
+  },
+  "tax" : [
+    {
+      "country" : "AT",
+      "outputTax" : {
+        "one" : {
+          "category" : "MWST",
+          "classification" : "1"
+        }
+      },
+      "splitTaxRate" : []
+    },
+    {
+      "country" : "BE",
+      "outputTax" : {
+        "one" : {
+          "category" : "MWST",
+          "classification" : "1"
+        }
+      },
+      "splitTaxRate" : [],
+      "inputTaxIndicator" : "1"
+    },
+    {
+      "country" : "BG",
+      "outputTax" : {
+        "one" : {
+          "category" : "MWST",
+          "classification" : "1"
+        }
+      },
+      "splitTaxRate" : []
+    },{
+      "country" : "ZA",
+      "outputTax" : {
+        "one" : {
+          "category" : "JTX1",
+          "classification" : "1"
+        },
+        "two" : {
+          "category" : "JTX2",
+          "classification" : "1"
+        },
+        "three" : {
+          "category" : "JTX3",
+          "classification" : "1"
+        },
+        "four" : {
+          "category" : "JTX4",
+          "classification" : "1"
+        }
+      },
+      "splitTaxRate" : []
+    }
+  ]
 }

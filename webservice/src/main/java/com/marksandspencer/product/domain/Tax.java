@@ -223,6 +223,7 @@ public class Tax {
                     + '}';
         }
     }
+
     @JsonInclude(JsonInclude.Include.NON_NULL)
     public static class OutputTaxType {
 
