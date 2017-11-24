@@ -1,14 +1,14 @@
 #%RAML 1.0
 title: Product-Service
 version: v1
-baseUri: {host}/api/products/v{apiversion}
+baseUri: http://{host}/api/products/v{apiversion}
 #baseUri: https://mocksvc.mulesoft.com/mocks/1719cf19-7993-4c48-b949-bf7b24995cfb/product/{apiversion}
 description: This is the parent resource for all enterprise services on the product.
 baseUriParameters:
   host:
    displayName: URI for the service
    type: string
-   enum: [ "http://product-service.dev.platform.mnscorp.net", "http://product-service-stage.dev.platform.mnscorp.net", "http://product-service.prod.services.mnscorp.net" ]
+   enum: [ "product-service.dev.platform.mnscorp.net", "product-service-stage.dev.platform.mnscorp.net", "product-service.prod.services.mnscorp.net" ]
   apiversion:
    displayName: ApiVersion
    type: string
