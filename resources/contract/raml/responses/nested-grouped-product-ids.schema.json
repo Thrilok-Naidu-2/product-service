@@ -15,7 +15,7 @@
           "colourCode": {
             "type": "array",
             "items": {
-              "$ref": "grouped-product-ids.schema.json"
+              "$ref": "../responses/grouped-product-ids.schema.json"
             }
           }
         },
