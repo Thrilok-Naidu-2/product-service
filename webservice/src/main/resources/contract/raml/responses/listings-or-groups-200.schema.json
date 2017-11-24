@@ -1,9 +1,0 @@
-{
-  "$schema": "http://json-schema.org/draft-06/schema#",
-  "type": "object",
-  "anyOf": [{
-    "ref": "get-products-listings-200.schema.json"
-  }, {
-    "ref": "group-200.schema.json"
-  }]
-}
