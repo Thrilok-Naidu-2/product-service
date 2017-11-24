@@ -73,7 +73,7 @@
         },
         "createdTimestamp": {
           "type": "string",
-          "description": "Mapping I0016/Header/CreatedTimestamp. Date & time in UTC time zi and in ISO 8601 format. Example: 2017-08-31T10:11:12.345Z",
+          "description": "Mapping I0016/Header/CreatedTimestamp. Date & time in UTC time zone and in ISO 8601 format. Example: 2017-08-31T10:11:12.345Z",
           "format": "date-time"
         },
         "barcodes": {
