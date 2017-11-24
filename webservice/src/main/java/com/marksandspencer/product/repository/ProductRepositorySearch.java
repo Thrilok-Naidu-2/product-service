@@ -6,6 +6,6 @@ import org.springframework.data.domain.Pageable;
 
 public interface ProductRepositorySearch {
 
-    Page<Product> findByParamsMatchRegex(String productIdRegex, String descriptionRegex, String barcodeRegex, String strokeNumberRegex, String colourCodeRegex, Pageable pageable, String assortmentListTypeRegex, String statusRegex);
+    Page<Product> findByParamsMatchRegex(String productIdRegex, String descriptionRegex, String barcodeRegex, String strokeNumberRegex, String colourCodeRegex, String assortmentListTypeRegex, String statusRegex, Pageable pageable);
 }
 
