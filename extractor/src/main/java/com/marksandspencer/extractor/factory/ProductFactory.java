@@ -12,16 +12,17 @@ import java.util.List;
 @Component
 public class ProductFactory {
 
-    public  static Product getProduct_001() {
+    public static Product getProduct_001() {
         final Product product = new Product();
         product.setProductId("000000021200085999");
         product.setParentProductId("000000000021200085");
         product.setProductType(Product.ProductType.HARD_GOODS);
         product.setMerchandiseCat("A51020102");
         product.setProductCategory("Variant");
-        product.setStatus("Production");
+        product.setStatus("05");
         product.setOutletProduct("N");
         product.setAssortmentListType(Product.AssortmentListType.OUTLET);
+        product.setHierarchyLevel8("F8-1123");
         final List<Product.Description> productDescriptions = new ArrayList<>();
         final Product.Description description = new Product.Description();
         description.setTextDesc("Chocolate Cake");
@@ -40,7 +41,7 @@ public class ProductFactory {
         product.setProductType(Product.ProductType.HARD_GOODS);
         product.setMerchandiseCat("A51020102");
         product.setProductCategory("Variant");
-        product.setStatus("Production");
+        product.setStatus("05");
         product.setOutletProduct("Y");
         product.setAssortmentListType(Product.AssortmentListType.OUTLET);
         final List<Product.Description> productDescriptions = new ArrayList<>();

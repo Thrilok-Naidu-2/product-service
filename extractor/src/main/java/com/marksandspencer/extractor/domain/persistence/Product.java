@@ -9,10 +9,12 @@ import com.thoughtworks.xstream.annotations.XStreamAlias;
 import org.apache.commons.lang.builder.ToStringBuilder;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
+import org.hibernate.validator.constraints.NotEmpty;
 import org.javers.core.metamodel.annotation.DiffIgnore;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.mapping.Document;
 
+import javax.validation.constraints.NotNull;
 import javax.xml.bind.annotation.XmlEnum;
 import javax.xml.bind.annotation.XmlRootElement;
 import javax.xml.bind.annotation.XmlType;
@@ -88,27 +90,33 @@ public class Product {
     @JsonProperty
     @XStreamAlias("ArticleNo")
     @Id
+    @NotNull
     private String productId;
 
     @JsonProperty
     @XStreamAlias("ParentArticleNo")
+    @NotNull
     private String parentProductId;
 
     @JsonProperty
     @XStreamAlias("ArticleType")
+    @NotNull
     private ProductType productType;
 
     @JsonProperty
     @XStreamAlias("MerchandiseCat")
+    @NotNull
     private String merchandiseCat;
 
     @JsonProperty
     @XStreamAlias("ArticleCategory")
+    @NotNull
     private String productCategory;
 
     @JsonProperty
     @XStreamAlias("CreatedTimestamp")
     @DiffIgnore
+    @NotNull
     private Instant createdTimestamp;
 
     @JsonProperty
@@ -117,6 +125,7 @@ public class Product {
 
     @JsonProperty
     @XStreamAlias("Status")
+    @NotNull
     private String status;
 
     @JsonProperty
@@ -133,6 +142,7 @@ public class Product {
 
     @JsonProperty
     @XStreamAlias("HierarchyLevel8")
+    @NotNull
     private String hierarchyLevel8;
 
     @JsonProperty
@@ -158,8 +168,6 @@ public class Product {
 
     @JsonProperty
     private ConsumerInformation consumerInformation;
-
-
 
     @JsonProperty
     private ProductRestrictions productRestrictions;
@@ -562,10 +570,13 @@ public class Product {
 
     public static class Description {
 
+        @NotEmpty
         private TextDescType textDescType;
 
+        @NotNull
         private String textDesc;
 
+        @NotEmpty
         private String textLanguage;
 
         public TextDescType getTextDescType() {
