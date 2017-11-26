@@ -30,11 +30,12 @@ import java.util.Map;
 
 import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInClasspath;
 import static io.restassured.module.mockmvc.RestAssuredMockMvc.given;
-import static io.restassured.module.mockmvc.matcher.RestAssuredMockMvcMatchers.matchesXsdInClasspath;
 import static org.apache.http.HttpStatus.SC_BAD_REQUEST;
 import static org.apache.http.HttpStatus.SC_INTERNAL_SERVER_ERROR;
 import static org.apache.http.HttpStatus.SC_NOT_FOUND;
 import static org.apache.http.HttpStatus.SC_OK;
+import static org.apache.http.HttpStatus.SC_UNSUPPORTED_MEDIA_TYPE;
+import static org.apache.http.HttpStatus.SC_NOT_ACCEPTABLE;
 import static org.hamcrest.Matchers.equalTo;
 import static org.mockito.Matchers.any;
 import static org.mockito.Matchers.anyString;
@@ -67,8 +68,6 @@ public class ProductControllerTest {
 
 	private static final String DETAILS_PATH = PRODUCT_SERVICE_PATH + "details";
 
-	private static final String DETAILS_HIERARCHY_LEVEL_8_PATH = DETAILS_PATH + "/item";
-
 	private static final String BARCODES_PATH = DETAILS_PATH + "/barcodes";
 
 	private static final String GROUPING_PATH = PRODUCT_SERVICE_PATH + "grouping";
@@ -92,6 +91,8 @@ public class ProductControllerTest {
 	private static final String PARAMETER_STROKENUMBER = "strokeNumber";
 
 	private static final String PARAMETER_COLOUR_CODE = "colourCode";
+
+	private static final String PARAMETER_ASSORTMENT_LIST_TYPE = "assortmentListType";
 
 	private static final String PARAMETER_STATUS = "status";
 
@@ -133,19 +134,23 @@ public class ProductControllerTest {
 
 	private static final String COLOUR_CODE_REGEX = "dummyRegex5";
 
+	private static final String ASSORTMENT_LIST_TYPE_REGEX = "dummyRegex6";
+
+	private static final String STATUS_REGEX = "dummyRegex7";
+
 	private static final String CONTRACT_RAML_PATH = "contract/raml";
 
-	private static final String CONTRACT_RAML_RESPONSES_PATH = CONTRACT_RAML_PATH + "/responses/";
+	private static final String CONTRACT_RAML_RESPONSES_PATH = CONTRACT_RAML_PATH + "/responses";
 
 	private static final String CONTRACT_RAML_COMMON_PATH = CONTRACT_RAML_PATH + "/common";
 
 	private static final String CONTRACT_RAML_RESPONSES_GET_PRODUCTS_200_SCHEMA_JSON = CONTRACT_RAML_RESPONSES_PATH + "/get-products-200.schema.json";
 
-	private static final String CONTRACT_RAML_RESPONSES_GET_PRODUCTS_200_SCHEMA_XSD = CONTRACT_RAML_RESPONSES_PATH + "/get-products-200.schema.xsd";
+	private static final String CONTRACT_RAML_RESPONSES_GET_PRODUCT_200_SCHEMA_JSON = CONTRACT_RAML_RESPONSES_PATH + "/get-product-200.schema.json";
 
 	private static final String CONTRACT_RAML_RESPONSES_GET_PRODUCTS_LISTING_PAGED_200_SCHEMA_JSON = CONTRACT_RAML_RESPONSES_PATH + "/get-products-listings-paging-200.schema.json";
 
-	private static final String CONTRACT_RAML_RESPONSES_POST_ITEM_IDS_GROUP_200_SCHEMA_JSON = CONTRACT_RAML_RESPONSES_PATH + "group-200.schema.json";
+	private static final String CONTRACT_RAML_RESPONSES_POST_ITEM_IDS_GROUP_200_SCHEMA_JSON = CONTRACT_RAML_RESPONSES_PATH + "/group-200.schema.json";
 
 	private static final String CONTRACT_RAML_RESPONSES_ERROR_SCHEMA_JSON = CONTRACT_RAML_COMMON_PATH + "/common-error-response.schema.json";
 
@@ -249,11 +254,11 @@ public class ProductControllerTest {
 				.get(SINGLE_RESOURCE_PATH)
 		.then()
 				.statusCode(SC_OK)
-				.body(matchesJsonSchemaInClasspath("contract/raml/responses/get-product-200.schema.json"));
+				.body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCT_200_SCHEMA_JSON));
 	}
 
     @Test
-    public void shouldGetProductByProductIdForXml() {
+    public void shouldGetNotAcceptableForGetProductByProductIdForXml() {
         when(productService.getProductByProductId(PRODUCT_ID)).thenReturn(defaultProduct);
 
         given()
@@ -261,8 +266,7 @@ public class ProductControllerTest {
 		.when()
 				.get(SINGLE_RESOURCE_PATH)
 		.then()
-				.statusCode(SC_OK)
-				.body(matchesXsdInClasspath("contract/raml/responses/get-product-200.schema.xsd"));
+				.statusCode(SC_NOT_ACCEPTABLE);
     }
 
     @Test
@@ -275,12 +279,12 @@ public class ProductControllerTest {
 				.get(SINGLE_RESOURCE_PATH)
 		.then()
 				.statusCode(SC_NOT_FOUND)
-				.body(matchesJsonSchemaInClasspath("contract/raml/common/common-error-response.schema.json"));
+				.body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_ERROR_SCHEMA_JSON));
 	}
 
 	@Test
 	public void shouldGetPaginatedProductListWhenSearchByParamValueRegex() {
-		when(productService.searchProductsByParamValueRegex(eq(PRODUCT_ID_REGEX), eq(DESCRIPTION_REGEX), eq(BARCODE_REGEX), eq(STROKE_REGEX), eq(COLOUR_CODE_REGEX), eq(pageRequest))).thenReturn(pagedProductList);
+		when(productService.searchProductsByParamValueRegex(eq(PRODUCT_ID_REGEX), eq(DESCRIPTION_REGEX), eq(BARCODE_REGEX), eq(STROKE_REGEX), eq(COLOUR_CODE_REGEX), eq(ASSORTMENT_LIST_TYPE_REGEX), eq(STATUS_REGEX), eq(pageRequest))).thenReturn(pagedProductList);
 
 		given()
 				.accept(APPLICATION_JSON_VALUE)
@@ -290,6 +294,8 @@ public class ProductControllerTest {
 				.queryParam(PARAMETER_STROKENUMBER, STROKE_REGEX)
 				.queryParam(PARAMETER_COLOUR_CODE, COLOUR_CODE_REGEX)
 				.queryParam(PARAMETER_PAGE_NO, PAGE_NO)
+				.queryParam(PARAMETER_ASSORTMENT_LIST_TYPE, ASSORTMENT_LIST_TYPE_REGEX)
+				.queryParam(PARAMETER_STATUS, STATUS_REGEX)
 				.queryParam(PARAMETER_PAGE_SIZE, PAGE_SIZE)
 		.when()
 				.get(SEARCH_PATH)
@@ -305,7 +311,7 @@ public class ProductControllerTest {
 	@Test
 	public void shouldGetEmptyProductListWhenSearchFoundNoProduct() {
 		final Page<ProductListing> noProductResult = new PageImpl<>(Collections.emptyList());
-		when(productService.searchProductsByParamValueRegex(eq(PRODUCT_ID_REGEX), eq(DESCRIPTION_REGEX), eq(BARCODE_REGEX), eq(STROKE_REGEX), eq(COLOUR_CODE_REGEX), any(Pageable.class))).thenReturn(noProductResult);
+		when(productService.searchProductsByParamValueRegex(eq(PRODUCT_ID_REGEX), eq(DESCRIPTION_REGEX), eq(BARCODE_REGEX), eq(STROKE_REGEX), eq(COLOUR_CODE_REGEX), eq(ASSORTMENT_LIST_TYPE_REGEX), eq(STATUS_REGEX), any(Pageable.class))).thenReturn(noProductResult);
 
 		given()
 				.accept(APPLICATION_JSON_VALUE)
@@ -314,6 +320,8 @@ public class ProductControllerTest {
 				.queryParam(PARAMETER_BARCODE, BARCODE_REGEX)
 				.queryParam(PARAMETER_STROKENUMBER, STROKE_REGEX)
 				.queryParam(PARAMETER_COLOUR_CODE, COLOUR_CODE_REGEX)
+				.queryParam(PARAMETER_ASSORTMENT_LIST_TYPE, ASSORTMENT_LIST_TYPE_REGEX)
+				.queryParam(PARAMETER_STATUS, STATUS_REGEX)
 		.when()
 				.get(SEARCH_PATH)
 		.then()
@@ -324,7 +332,7 @@ public class ProductControllerTest {
 
 	@Test
 	public void searchShouldHandleOptionalParamRegex() {
-		when(productService.searchProductsByParamValueRegex(isNull(String.class), isNull(String.class), isNull(String.class), isNull(String.class), isNull(String.class), any(Pageable.class))).thenReturn(defaultProductList);
+		when(productService.searchProductsByParamValueRegex(isNull(String.class), isNull(String.class), isNull(String.class), isNull(String.class), isNull(String.class), isNull(String.class), isNull(String.class), any(Pageable.class))).thenReturn(defaultProductList);
 
 		given()
 				.accept(APPLICATION_JSON_VALUE)
@@ -348,11 +356,11 @@ public class ProductControllerTest {
 				.get(DETAILS_PATH)
 		.then()
 				.statusCode(SC_OK)
-				.body(matchesJsonSchemaInClasspath("contract/raml/responses/get-product-200.schema.json"));
+				.body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCT_200_SCHEMA_JSON));
 	}
 
     @Test
-    public void shouldGetProductByBarcodeAndStatusForXml() {
+    public void shouldGetNotAcceptableForGetProductByBarcodeAndStatusForXml() {
 	    when(productService.getProductByBarcodeAndStatus(BARCODE, STATUS)).thenReturn(defaultProduct);
 
 	    given()
@@ -362,8 +370,7 @@ public class ProductControllerTest {
 			    .when()
 			    .get(DETAILS_PATH)
 			    .then()
-			    .statusCode(SC_OK)
-			    .body(matchesXsdInClasspath("contract/raml/responses/get-product-200.schema.xsd"));
+			    .statusCode(SC_NOT_ACCEPTABLE);
     }
 
 	@Test
@@ -377,11 +384,11 @@ public class ProductControllerTest {
 				.get(DETAILS_PATH)
 				.then()
 				.statusCode(SC_OK)
-				.body(matchesJsonSchemaInClasspath("contract/raml/responses/get-product-200.schema.json"));
+				.body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCT_200_SCHEMA_JSON));
 	}
 
 	@Test
-	public void shouldGetProductByBarcodeForXml() {
+	public void shouldGetNotAcceptableForGetProductByBarcodeForXml() {
 		when(productService.getProductByBarcodeAndStatus(BARCODE, null)).thenReturn(defaultProduct);
 
 		given()
@@ -390,8 +397,7 @@ public class ProductControllerTest {
 				.when()
 				.get(DETAILS_PATH)
 				.then()
-				.statusCode(SC_OK)
-				.body(matchesXsdInClasspath("contract/raml/responses/get-product-200.schema.xsd"));
+				.statusCode(SC_NOT_ACCEPTABLE);
 	}
 
 	@Test
@@ -406,7 +412,7 @@ public class ProductControllerTest {
 				.get(DETAILS_PATH)
 				.then()
 				.statusCode(SC_NOT_FOUND)
-				.body(matchesJsonSchemaInClasspath("contract/raml/common/common-error-response.schema.json"));
+				.body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_ERROR_SCHEMA_JSON));
 	}
 
 	@Test
@@ -420,7 +426,7 @@ public class ProductControllerTest {
 				.get(DETAILS_PATH)
 				.then()
 				.statusCode(SC_NOT_FOUND)
-				.body(matchesJsonSchemaInClasspath("contract/raml/common/common-error-response.schema.json"));
+				.body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_ERROR_SCHEMA_JSON));
 	}
 
 	@Test
@@ -451,13 +457,12 @@ public class ProductControllerTest {
 	}
 
 	@Test
-	public void shouldGetProductsByPostProductIdsForXml() {
+	public void shouldGetUnsupportedMediaTypeForGetProductsByPostProductIdsForXml() {
 		when(productService.getProductsByProductIdsFilterStrokeColourCodeAndReplenishmentMethod(Arrays.asList(PRODUCT_ID, PRODUCT_ID_2), "", "", "")).thenReturn(ProductFactory.getProductsList());
 
 		given().accept(MediaType.APPLICATION_XML_VALUE)
 				.contentType(ContentType.XML).body(PRODUCT_IDS_INPUT_XML)
-				.when().post(DETAILS_PATH).then().statusCode(SC_OK)
-				.assertThat().body(matchesXsdInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCTS_200_SCHEMA_XSD));
+				.when().post(DETAILS_PATH).then().statusCode(SC_UNSUPPORTED_MEDIA_TYPE);
 	}
 
 	@Test
@@ -471,7 +476,7 @@ public class ProductControllerTest {
 	}
 
 	@Test
-	public void shouldGetProductsByPostBarcodesForXml() {
+	public void shouldGetUNsupportedMediaTypeForGetProductsByPostBarcodesForXml() {
 		when(productService.getProductsByBarcodesFilterStrokeColourCodeAndReplenishmentMethod(Arrays.asList(BARCODE_1, BARCODE_2), "", "", "")).thenReturn(ProductFactory.getProductsList());
 
 		given().accept(MediaType.APPLICATION_XML_VALUE)
@@ -479,8 +484,7 @@ public class ProductControllerTest {
 				+ "    <barcode>1234</barcode>\n"
 				+ "    <barcode>5678</barcode>\n"
 				+ "</barcodes>")
-				.when().post(BARCODES_PATH).then().statusCode(SC_OK)
-				.assertThat().body(matchesXsdInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCTS_200_SCHEMA_XSD));
+				.when().post(BARCODES_PATH).then().statusCode(SC_UNSUPPORTED_MEDIA_TYPE);
 	}
 
 	@Test
@@ -501,7 +505,7 @@ public class ProductControllerTest {
 	}
 
 	@Test
-	public void shouldGetProductsByPostItemIdsForXml() {
+	public void shouldNotGetProductsByPostItemIdsForXml() {
 		when(productService.getProductListingByAttributeWithOptionalFilter(pageRequest, ATTRIBUTE_HIERARCHY_LEVEL_8, Arrays.asList(HIERARCHY_LEVEL_8_1, HIERARCHY_LEVEL_8_2), ATTRIBUTE_STROKE_NUMBER, "", ATTRIBUTE_REPLENISHMENT_METHOD, "")).thenReturn(pagedProductList);
 
 		given()
@@ -517,8 +521,7 @@ public class ProductControllerTest {
 		.when()
 				.post(LISTINGS_HIERARCHY_LEVEL_8_PATH)
 		.then()
-				.statusCode(SC_OK)
-				.body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCTS_LISTING_PAGED_200_SCHEMA_JSON));
+				.statusCode(SC_UNSUPPORTED_MEDIA_TYPE);
 	}
 
 	@Test
@@ -540,7 +543,7 @@ public class ProductControllerTest {
 	}
 
 	@Test
-	public void shouldGetProductsByPostItemIdsAndStrokeForXml() {
+	public void shouldNotGetProductsByPostItemIdsAndStrokeForXml() {
 		when(productService.getProductListingByAttributeWithOptionalFilter(pageRequest, ATTRIBUTE_HIERARCHY_LEVEL_8, Arrays.asList(HIERARCHY_LEVEL_8_1, HIERARCHY_LEVEL_8_2), ATTRIBUTE_STROKE_NUMBER, STROKE, ATTRIBUTE_REPLENISHMENT_METHOD, "")).thenReturn(pagedProductList);
 
 		given()
@@ -557,8 +560,7 @@ public class ProductControllerTest {
 		.when()
 				.post(LISTINGS_HIERARCHY_LEVEL_8_PATH)
 		.then()
-				.statusCode(SC_OK)
-				.body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCTS_LISTING_PAGED_200_SCHEMA_JSON));
+				.statusCode(SC_UNSUPPORTED_MEDIA_TYPE);
 	}
 
 
@@ -598,7 +600,7 @@ public class ProductControllerTest {
 	}
 
 	@Test
-	public void shouldGetListingsByPostStrokeNumbersForXml() {
+	public void shouldNotGetListingsByPostStrokeNumbersForXml() {
 		when(productService.getProductListingByAttributeWithOptionalFilter(pageRequest, ATTRIBUTE_STROKE_NUMBER, Arrays.asList(STROKE, STROKE_2), ATTRIBUTE_COLOUR_CODE, "", ATTRIBUTE_REPLENISHMENT_METHOD, "")).thenReturn(pagedProductList);
 
 		given()
@@ -611,8 +613,7 @@ public class ProductControllerTest {
 		.when()
 				.post(LISTINGS_STROKE_NUMBER_PATH)
 		.then()
-				.statusCode(SC_OK)
-				.body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCTS_LISTING_PAGED_200_SCHEMA_JSON));
+				.statusCode(SC_UNSUPPORTED_MEDIA_TYPE);
 	}
 
 	@Test
@@ -647,7 +648,7 @@ public class ProductControllerTest {
 	}
 
 	@Test
-	public void shouldGetProductsByPostBarcodesAndStrokeForXml() {
+	public void shouldGetUnsupportedMediaTypeForPostProductsByPostBarcodesAndStrokeForXml() {
 		when(productService.getProductsByBarcodesFilterStrokeColourCodeAndReplenishmentMethod(Arrays.asList(BARCODE_1, BARCODE_2), STROKE, "", "")).thenReturn(ProductFactory.getProductsList());
 
 		given().accept(MediaType.APPLICATION_XML_VALUE)
@@ -656,8 +657,7 @@ public class ProductControllerTest {
 						+ "    <barcode>5678</barcode>\n"
 						+ "</barcodes>")
 				.queryParam(PARAMETER_STROKE, STROKE)
-				.when().post(BARCODES_PATH).then().statusCode(SC_OK)
-				.assertThat().body(matchesXsdInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCTS_200_SCHEMA_XSD));
+				.when().post(BARCODES_PATH).then().statusCode(SC_UNSUPPORTED_MEDIA_TYPE);
 	}
 
 	@Test
@@ -672,7 +672,7 @@ public class ProductControllerTest {
 	}
 
 	@Test
-	public void shouldGetProductsByPostBarcodesAndColourCodeForXml() {
+	public void shouldGetUnsupportedMediaTypeForPostProductsByPostBarcodesAndColourCodeForXml() {
 		when(productService.getProductsByBarcodesFilterStrokeColourCodeAndReplenishmentMethod(Arrays.asList(BARCODE_1, BARCODE_2), "", COLOUR_CODE, "")).thenReturn(ProductFactory.getProductsList());
 
 		given().accept(MediaType.APPLICATION_XML_VALUE)
@@ -681,8 +681,7 @@ public class ProductControllerTest {
 				+ "    <barcode>5678</barcode>\n"
 				+ "</barcodes>")
 				.queryParam(PARAMETER_COLOUR_CODE, COLOUR_CODE)
-				.when().post(BARCODES_PATH).then().statusCode(SC_OK)
-				.assertThat().body(matchesXsdInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCTS_200_SCHEMA_XSD));
+				.when().post(BARCODES_PATH).then().statusCode(SC_UNSUPPORTED_MEDIA_TYPE);
 	}
 
 	@Test
@@ -698,7 +697,7 @@ public class ProductControllerTest {
 	}
 
 	@Test
-	public void shouldGetProductsByPostBarcodesAndStrokeAndColourCodeForXml() {
+	public void shouldNotGetProductsByPostBarcodesAndStrokeAndColourCodeForXml() {
 		when(productService.getProductsByBarcodesFilterStrokeColourCodeAndReplenishmentMethod(Arrays.asList(BARCODE_1, BARCODE_2), STROKE, COLOUR_CODE, "")).thenReturn(ProductFactory.getProductsList());
 
 		given().accept(MediaType.APPLICATION_XML_VALUE)
@@ -708,8 +707,7 @@ public class ProductControllerTest {
 				+ "</barcodes>")
 				.queryParam(PARAMETER_STROKE, STROKE)
 				.queryParam(PARAMETER_COLOUR_CODE, COLOUR_CODE)
-				.when().post(BARCODES_PATH).then().statusCode(SC_OK)
-				.assertThat().body(matchesXsdInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCTS_200_SCHEMA_XSD));
+				.when().post(BARCODES_PATH).then().statusCode(SC_UNSUPPORTED_MEDIA_TYPE);
 	}
 
 	@Test
@@ -729,14 +727,13 @@ public class ProductControllerTest {
 	}
 
 	@Test
-	public void shouldGetProductsByPostProductIdsAndStrokeForXml() {
+	public void shouldGetUnsupportedMediaTypeForProductsByPostProductIdsAndStrokeForXml() {
 		when(productService.getProductsByProductIdsFilterStrokeColourCodeAndReplenishmentMethod(Arrays.asList(PRODUCT_ID, PRODUCT_ID_2), STROKE, "", "")).thenReturn(ProductFactory.getProductsList());
 
 		given().accept(MediaType.APPLICATION_XML_VALUE)
 				.contentType(ContentType.XML).body(PRODUCT_IDS_INPUT_XML)
 				.queryParam(PARAMETER_STROKE, STROKE)
-				.when().post(DETAILS_PATH).then().statusCode(SC_OK)
-				.assertThat().body(matchesXsdInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCTS_200_SCHEMA_XSD));
+				.when().post(DETAILS_PATH).then().statusCode(SC_UNSUPPORTED_MEDIA_TYPE);
 	}
 
 	@Test
@@ -751,14 +748,13 @@ public class ProductControllerTest {
 	}
 
 	@Test
-	public void shouldGetProductsByPostProductIdsAndColourCodeForXml() {
+	public void shouldGetUnsupportedMediaTypeForPostProductsByPostProductIdsAndColourCodeForXml() {
 		when(productService.getProductsByProductIdsFilterStrokeColourCodeAndReplenishmentMethod(Arrays.asList(PRODUCT_ID, PRODUCT_ID_2), "", COLOUR_CODE, "")).thenReturn(ProductFactory.getProductsList());
 
 		given().accept(MediaType.APPLICATION_XML_VALUE)
 				.contentType(ContentType.XML).body(PRODUCT_IDS_INPUT_XML)
 				.queryParam(PARAMETER_COLOUR_CODE, COLOUR_CODE)
-				.when().post(DETAILS_PATH).then().statusCode(SC_OK)
-				.assertThat().body(matchesXsdInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCTS_200_SCHEMA_XSD));
+				.when().post(DETAILS_PATH).then().statusCode(SC_UNSUPPORTED_MEDIA_TYPE);
 	}
 
 	@Test
@@ -774,15 +770,14 @@ public class ProductControllerTest {
 	}
 
 	@Test
-	public void shouldGetProductsByPostProductIdsAndStrokeAndColourCodeForXml() {
+	public void shouldGetUnsupportedMediaTypeForProductsByPostProductIdsAndStrokeAndColourCodeForXml() {
 		when(productService.getProductsByProductIdsFilterStrokeColourCodeAndReplenishmentMethod(Arrays.asList(PRODUCT_ID, PRODUCT_ID_2), STROKE, COLOUR_CODE, "")).thenReturn(ProductFactory.getProductsList());
 
 		given().accept(MediaType.APPLICATION_XML_VALUE)
 				.contentType(ContentType.XML).body(PRODUCT_IDS_INPUT_XML)
 				.queryParam(PARAMETER_STROKE, STROKE)
 				.queryParam(PARAMETER_COLOUR_CODE, COLOUR_CODE)
-				.when().post(DETAILS_PATH).then().statusCode(SC_OK)
-				.assertThat().body(matchesXsdInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCTS_200_SCHEMA_XSD));
+				.when().post(DETAILS_PATH).then().statusCode(SC_UNSUPPORTED_MEDIA_TYPE);
 	}
 
 	@Test

@@ -7,6 +7,7 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.fasterxml.jackson.annotation.JsonValue;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.marksandspencer.utils.json.serializer.CustomInstantIsoSerializer;
+import com.marksandspencer.utils.json.serializer.CustomLocalDateIsoSerializer;
 import org.apache.commons.lang.builder.ToStringBuilder;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
@@ -14,12 +15,9 @@ import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.mapping.Document;
 import org.springframework.data.mongodb.core.mapping.Field;
 
-import javax.xml.bind.annotation.XmlElement;
-import javax.xml.bind.annotation.XmlElementWrapper;
-import javax.xml.bind.annotation.XmlEnum;
-import javax.xml.bind.annotation.XmlRootElement;
-import javax.xml.bind.annotation.XmlType;
+
 import java.time.Instant;
+import java.time.LocalDate;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -45,38 +43,17 @@ import java.util.Map;
         "hierarchyLevel8",
         "colourCode",
         "colourDesc",
-        "alcoholPercentage",
+        "consumerInformation",
         "size",
         "ecomExclusive",
         "season",
         "productLife",
-        "demandPlanning"
+        "demandPlanning",
+        "version",
+        "groups"
         })
-@XmlType(propOrder = {
-        "productId",
-        "productDescriptions",
-        "baseTradeItemFormat",
-        "productCategory",
-        "parentProductId",
-        "merchandiseCat",
-        "barcodes",
-        "status",
-        "assortmentListType",
-        "productType",
-        "createdTimestamp",
-        "strokeNumber",
-        "barcodeIndicator",
-        "hierarchyLevel8",
-        "colourCode",
-        "colourDesc",
-        "alcoholPercentage",
-        "size",
-        "ecomExclusive",
-        "season",
-        "productLife",
-        "demandPlanning"
-        })
-@XmlRootElement(name = "product")
+
+
 /*
  The @Field annotations are the field names in the Mongo database we want to interact with.
  */
@@ -137,7 +114,7 @@ public class Product {
     private String colourDesc;
 
     @JsonProperty
-    private double alcoholPercentage;
+    private ConsumerInformation consumerInformation;
 
     @JsonProperty
     private boolean barcodeIndicator;
@@ -156,6 +133,20 @@ public class Product {
 
     @JsonProperty()
     private List<DemandPlanning> demandPlanning;
+
+    @JsonProperty()
+    private List<Version> version;
+
+    @JsonProperty
+    private ProductGroups groups;
+
+    public ProductGroups getGroups() {
+        return groups;
+    }
+
+    public void setGroups(ProductGroups groups) {
+        this.groups = groups;
+    }
 
     public String getProductId() {
         return productId;
@@ -205,8 +196,6 @@ public class Product {
         this.createdTimestamp = createdTimestamp;
     }
 
-    @XmlElement(name = "productDescription", type = ProductDescription.class)
-    @XmlElementWrapper(name = "productDescriptions")
     public List<ProductDescription> getProductDescriptions() {
         return productDescriptions;
     }
@@ -215,8 +204,6 @@ public class Product {
         this.productDescriptions = productDescriptions;
     }
 
-    @XmlElement(name = "demandPlanning", type = DemandPlanning.class)
-    @XmlElementWrapper(name = "demandPlanning")
     public List<Product.DemandPlanning> getDemandPlanning() {
         return demandPlanning;
     }
@@ -225,7 +212,6 @@ public class Product {
         this.demandPlanning = demandPlanning;
     }
 
-    @XmlElement(name = "barcodes", type = Barcodes.class)
     public Barcodes getBarcodes() {
         return barcodes;
     }
@@ -266,12 +252,12 @@ public class Product {
         this.colourCode = colourCode;
     }
 
-    public double getAlcoholPercentage() {
-        return alcoholPercentage;
+    public ConsumerInformation getConsumerInformation() {
+        return consumerInformation;
     }
 
-    public void setAlcoholPercentage(final double alcoholPercentage) {
-        this.alcoholPercentage = alcoholPercentage;
+    public void setConsumerInformation(final ConsumerInformation consumerInformation) {
+        this.consumerInformation = consumerInformation;
     }
 
     public Size getSize() {
@@ -330,7 +316,6 @@ public class Product {
         this.ecomExclusive = ecomExclusive;
     }
 
-    @XmlElement(name = "productLife", type = ProductLife.class)
     public ProductLife getProductLife() {
         return productLife;
     }
@@ -367,13 +352,14 @@ public class Product {
                 .append(hierarchyLevel8, product.hierarchyLevel8)
                 .append(colourCode, product.colourCode)
                 .append(colourDesc, product.colourDesc)
-                .append(alcoholPercentage, product.alcoholPercentage)
+                .append(consumerInformation, product.consumerInformation)
                 .append(size, product.size)
                 .append(ecomExclusive, product.ecomExclusive)
                 .append(season, product.season)
                 .append(baseTradeItemFormat, baseTradeItemFormat)
                 .append(productLife, product.productLife)
                 .append(demandPlanning, product.demandPlanning)
+                .append(groups, product.groups)
                 .isEquals();
     }
 
@@ -395,13 +381,14 @@ public class Product {
                 .append(hierarchyLevel8)
                 .append(colourCode)
                 .append(colourDesc)
-                .append(alcoholPercentage)
+                .append(consumerInformation)
                 .append(size)
                 .append(ecomExclusive)
                 .append(season)
                 .append(baseTradeItemFormat)
                 .append(productLife)
                 .append(demandPlanning)
+                .append(groups)
                 .toHashCode();
     }
 
@@ -423,19 +410,27 @@ public class Product {
                 + ", hierarchyLevel8='" + hierarchyLevel8 + '\''
                 + ", colourCode='" + colourCode + '\''
                 + ", colourDesc='" + colourDesc + '\''
-                + ", alcoholPercentage='" + alcoholPercentage + '\''
+                + ", consumerInformation='" + consumerInformation + '\''
                 + ", size='" + size + '\''
                 + ", ecomExclusive" + ecomExclusive + '\''
                 + ", season='" + season + '\''
                 + ", baseTradeItemFormat" + baseTradeItemFormat + '\''
                 + ", productLife" + productLife + '\''
+                + ", demandPlanning" + demandPlanning + '\''
+                + ", groups" + groups + '\''
                 + '}';
     }
 
-    @XmlType(propOrder = {"country", "status", "activationDate"})
-    @XmlRootElement(name = "demandPlanning")
+
+    public List<Version> getVersion() {
+        return version;
+    }
+
+    public void setVersion(List<Version> version) {
+        this.version = version;
+    }
+
     public static class DemandPlanning {
-        @XmlEnum
         public enum Status {
             ACTIVE,
             INACTIVE,
@@ -446,7 +441,8 @@ public class Product {
 
         private Status status;
 
-        private String activationDate;
+        @JsonSerialize(using = CustomLocalDateIsoSerializer.class)
+        private LocalDate activationDate;
 
         public String getCountry() {
             return country;
@@ -464,12 +460,21 @@ public class Product {
             this.status = status;
         }
 
-        public String getActivationDate() {
+        public LocalDate getActivationDate() {
             return activationDate;
         }
 
-        public void setActivationDate(String activationDate) {
+        public void setActivationDate(LocalDate activationDate) {
             this.activationDate = activationDate;
+        }
+
+        @Override
+        public String toString() {
+            return "DemandPlanning{"
+                    + "country='" + country + '\''
+                    + ", status=" + status
+                    + ", activationDate=" + activationDate
+                    + '}';
         }
     }
 
@@ -477,15 +482,7 @@ public class Product {
     /**
      * This class is a specific map in the database and these fields are an enum in the extractor.
      * However to respond in the correct XML format was not working.
-     *
      */
-    @XmlType(propOrder = {
-            "upc",
-            "ean13",
-            "ean8",
-            "shortCode"
-            })
-    @XmlRootElement(name = "Barcodes")
     public static class Barcodes {
 
         /**
@@ -511,7 +508,6 @@ public class Product {
         @Field(value = "SHORTCODE")
         private String shortCode;
 
-        @XmlElement(name = "UPC")
         public String getUpc() {
             return upc;
         }
@@ -520,7 +516,6 @@ public class Product {
             this.upc = upc;
         }
 
-        @XmlElement(name = "EAN8")
         public String getEan8() {
             return ean8;
         }
@@ -529,7 +524,6 @@ public class Product {
             this.ean8 = ean8;
         }
 
-        @XmlElement(name = "EAN13")
         public String getEan13() {
             return ean13;
         }
@@ -538,7 +532,6 @@ public class Product {
             this.ean13 = ean13;
         }
 
-        @XmlElement(name = "SHORTCODE")
         public String getShortCode() {
             return shortCode;
         }
@@ -558,13 +551,6 @@ public class Product {
 
     }
 
-    @XmlType(propOrder = {
-            "primarySizeDesc",
-            "primarySizePosition",
-            "secondarySizeDesc",
-            "secondarySizePosition"
-            })
-    @XmlRootElement(name = "size")
     public static class Size {
 
 
@@ -584,7 +570,6 @@ public class Product {
         @Field(value = "secondarySizePosition")
         private int secondarySizePosition;
 
-        @XmlElement(name = "primarySizeDesc")
         public String getPrimarySizeDesc() {
             return primarySizeDesc;
         }
@@ -593,7 +578,6 @@ public class Product {
             this.primarySizeDesc = primarySizeDesc;
         }
 
-        @XmlElement(name = "primarySizePosition")
         public int getPrimarySizePosition() {
             return primarySizePosition;
         }
@@ -602,7 +586,6 @@ public class Product {
             this.primarySizePosition = primarySizePosition;
         }
 
-        @XmlElement(name = "secondarySizeDesc")
         public String getSecondarySizeDesc() {
             return secondarySizeDesc;
         }
@@ -611,7 +594,6 @@ public class Product {
             this.secondarySizeDesc = secondarySizeDesc;
         }
 
-        @XmlElement(name = "secondarySizePosition")
         public int getSecondarySizePosition() {
             return secondarySizePosition;
         }
@@ -631,7 +613,6 @@ public class Product {
 
     }
 
-    @XmlEnum
     public enum ProductType {
         FASHION("Fashion"),
         HARD_GOODS("Hard Goods"),
@@ -707,7 +688,6 @@ public class Product {
         }
     }
 
-    @XmlEnum
     public enum AssortmentListType {
         C_AND_H("C&H"),
         FOODS("Foods"),
@@ -728,11 +708,11 @@ public class Product {
         }
 
         /**
-         * Map the string values of ProductType types to the enum.
+         * Map the string values of AssortmentListType types to the enum.
          *
          * @param value
          * 		string name of the state
-         * @return State enum matching the ProductType type
+         * @return State enum matching the AssortmentListType type
          */
         @JsonCreator
         public static Product.AssortmentListType fromValue(final String value) {
@@ -793,12 +773,6 @@ public class Product {
         }
     }
 
-
-    @XmlType(propOrder = {
-            "totalShelfLife",
-            "periodIndicator"
-                            })
-    @XmlRootElement(name = "productLife")
     public static class ProductLife {
         @JsonProperty(value = "totalShelfLife")
         @Field(value = "totalShelfLife")
@@ -857,4 +831,40 @@ public class Product {
         }
     }
 
+    public static class ConsumerInformation {
+
+        @JsonProperty
+        private double alcoholPercentage;
+
+        public double getAlcoholPercentage() {
+            return alcoholPercentage;
+        }
+
+        public void setAlcoholPercentage(final double alcoholPercentage) {
+            this.alcoholPercentage = alcoholPercentage;
+        }
+
+        @Override
+        public String toString() {
+            return "ConsumerInformation{"
+                    + "alcoholPercentage=" + alcoholPercentage
+                    + '}';
+        }
+
+        @Override
+        public boolean equals(final Object o) {
+            if (this == o) return true;
+            if (o == null || getClass() != o.getClass()) return false;
+
+            final ConsumerInformation that = (ConsumerInformation) o;
+
+            return Double.compare(that.alcoholPercentage, alcoholPercentage) == 0;
+        }
+
+        @Override
+        public int hashCode() {
+            final long temp = Double.doubleToLongBits(alcoholPercentage);
+            return (int) (temp ^ (temp >>> 32));
+        }
+    }
 }

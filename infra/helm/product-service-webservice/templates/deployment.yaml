@@ -43,7 +43,5 @@ spec:
           periodSeconds: 5
         resources:
 {{ toYaml .Values.resources | indent 10 }}
-      imagePullSecrets:
-          - name: {{.Release.Name}}-pullsecret
       restartPolicy: Always
 status: {}

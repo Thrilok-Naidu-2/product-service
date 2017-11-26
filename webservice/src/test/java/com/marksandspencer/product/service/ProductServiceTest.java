@@ -2,6 +2,7 @@ package com.marksandspencer.product.service;
 
 import com.marksandspencer.product.domain.Group;
 import com.marksandspencer.product.domain.Product;
+import com.marksandspencer.product.domain.ProductGroups;
 import com.marksandspencer.product.domain.ProductListing;
 import com.marksandspencer.product.domain.wrappers.response.GroupList;
 import com.marksandspencer.product.exception.NoProductFoundException;
@@ -72,6 +73,10 @@ public class ProductServiceTest {
 	private static final String STROKE_REGEX = "dummyRegex4";
 
 	private static final String COLOUR_CODE_REGEX = "dummyRegex5";
+
+	private static final String ASSORTMENT_LIST_TYPE_REGEX = "dummyRegex6";
+
+	private static final String STATUS_REGEX = "dummyRegex7";
 
 	private static final String PRODUCT_CATEGORY = "Single article";
 
@@ -169,6 +174,8 @@ public class ProductServiceTest {
 		assertThat(product.getProductLife().getTotalShelfLife(), is(SHELF_LIFE));
 		assertThat(product.isEcomExclusive(), is(false));
 		assertThat(product.getBaseTradeItemFormat(), is(Product.BaseTradeItemFormat.EA));
+		assertThat(product.getGroups().getOrder(), is(ProductGroups.OrderType.NORMAL));
+
     }
 
 	@Test
@@ -249,9 +256,9 @@ public class ProductServiceTest {
 
 	@Test
 	public void shouldGetProductListingForParameterValuesRegex() {
-		when(productRepository.findByParamsMatchRegex(PRODUCT_ID_REGEX, PRODUCT_DESCRIPTION_REGEX, BARCODE_REGEX, STROKE_REGEX, COLOUR_CODE_REGEX, defaultPageRequest)).thenReturn(defaultPageProductsList);
+		when(productRepository.findByParamsMatchRegex(PRODUCT_ID_REGEX, PRODUCT_DESCRIPTION_REGEX, BARCODE_REGEX, STROKE_REGEX, COLOUR_CODE_REGEX, ASSORTMENT_LIST_TYPE_REGEX, STATUS_REGEX, defaultPageRequest)).thenReturn(defaultPageProductsList);
 
-		final Page<ProductListing> listing = productService.searchProductsByParamValueRegex(PRODUCT_ID_REGEX, PRODUCT_DESCRIPTION_REGEX, BARCODE_REGEX, STROKE_REGEX, COLOUR_CODE_REGEX, defaultPageRequest);
+		final Page<ProductListing> listing = productService.searchProductsByParamValueRegex(PRODUCT_ID_REGEX, PRODUCT_DESCRIPTION_REGEX, BARCODE_REGEX, STROKE_REGEX, COLOUR_CODE_REGEX, ASSORTMENT_LIST_TYPE_REGEX, STATUS_REGEX, defaultPageRequest);
 
 		assertPagedListingSimilarToPagedList(listing, defaultPageProductsList);
 	}

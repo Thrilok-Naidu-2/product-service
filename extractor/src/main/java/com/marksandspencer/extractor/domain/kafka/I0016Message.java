@@ -189,6 +189,23 @@ public class I0016Message {
         @XStreamImplicit(itemFieldName = "Site")
         private List<DemandPlanning> demandPlanning;
 
+        @XStreamAlias("NetContents")
+        private String netContents;
+
+        @XStreamAlias("ContentUnitISO")
+        private String contentUnitISO;
+
+        @XStreamAlias("OrderType")
+        private String orderType;
+
+        public String getOrderType() {
+            return orderType;
+        }
+
+        public void setOrderType(String orderType) {
+            this.orderType = orderType;
+        }
+
         public String getArticleNo() {
             return articleNo;
         }
@@ -405,11 +422,30 @@ public class I0016Message {
         public void setDemandPlanning(List<DemandPlanning> demandPlanning) {
             this.demandPlanning = demandPlanning;
         }
+
+        public String getNetContents() {
+            return netContents;
+        }
+
+        public void setNetContents(String netContents) {
+            this.netContents = netContents;
+        }
+
+        public String getContentUnitISO() {
+            return contentUnitISO;
+        }
+
+        public void setContentUnitISO(String contentUnitISO) {
+            this.contentUnitISO = contentUnitISO;
+        }
     }
 
     public static class Ean {
         @XStreamAlias("IntlArticleNo")
         private String intlArticleNo;
+
+        @XStreamAlias("IntlArticleNoCat")
+        private String intlArticleNoCat;
 
         public String getIntlArticleNo() {
             return intlArticleNo;
@@ -418,9 +454,6 @@ public class I0016Message {
         public void setIntlArticleNo(final String intlArticleNo) {
             this.intlArticleNo = intlArticleNo;
         }
-
-        @XStreamAlias("IntlArticleNoCat")
-        private String intlArticleNoCat;
 
         public String getIntlArticleNoCat() {
             return intlArticleNoCat;
@@ -469,6 +502,32 @@ public class I0016Message {
         @XStreamAlias("UoMArtText")
         private UoMArtText uoMArtText;
 
+        @XStreamAlias("Length")
+        private String length;
+
+        @XStreamAlias("Height")
+        private String height;
+
+        @XStreamAlias("Width")
+        private String width;
+
+        @XStreamAlias("UoDISO")
+        private String uoDiso;
+
+        @XStreamAlias("volume")
+        private String volume;
+
+        @XStreamAlias("VolumeUoMISO")
+        private String volumeUoMiso;
+
+        @XStreamAlias("GrossWeight")
+        private String grossWeight;
+
+        @XStreamAlias("FoodsUnitWeight")
+        private FoodsUnitWeight foodsUnitWeight;
+
+        @XStreamAlias("WeightUoMISO")
+        private String weightUoMiso;
 
         public List<Ean> getEan() {
             return ean;
@@ -492,6 +551,102 @@ public class I0016Message {
 
         public void setUoMArtText(final UoMArtText uoMArtText) {
             this.uoMArtText = uoMArtText;
+        }
+
+        public String getLength() {
+            return length;
+        }
+
+        public void setLength(String length) {
+            this.length = length;
+        }
+
+        public String getHeight() {
+            return height;
+        }
+
+        public void setHeight(String height) {
+            this.height = height;
+        }
+
+        public String getWidth() {
+            return width;
+        }
+
+        public void setWidth(String width) {
+            this.width = width;
+        }
+
+        public String getUoDiso() {
+            return uoDiso;
+        }
+
+        public void setUoDiso(String uoDiso) {
+            this.uoDiso = uoDiso;
+        }
+
+        public String getVolume() {
+            return volume;
+        }
+
+        public void setVolume(String volume) {
+            this.volume = volume;
+        }
+
+        public String getVolumeUoMiso() {
+            return volumeUoMiso;
+        }
+
+        public void setVolumeUoMiso(String volumeUoMiso) {
+            this.volumeUoMiso = volumeUoMiso;
+        }
+
+        public String getGrossWeight() {
+            return grossWeight;
+        }
+
+        public void setGrossWeight(String grossWeight) {
+            this.grossWeight = grossWeight;
+        }
+
+        public FoodsUnitWeight getFoodsUnitWeight() {
+            return foodsUnitWeight;
+        }
+
+        public void setFoodsUnitWeight(FoodsUnitWeight foodsUnitWeight) {
+            this.foodsUnitWeight = foodsUnitWeight;
+        }
+
+        public String getWeightUoMiso() {
+            return weightUoMiso;
+        }
+
+        public void setWeightUoMiso(String weightUoMiso) {
+            this.weightUoMiso = weightUoMiso;
+        }
+    }
+
+    public static class FoodsUnitWeight {
+        @XStreamAlias("UnitNetWeight")
+        private String unitNetWeight;
+
+        @XStreamAlias("PackNetContent")
+        private String packNetContent;
+
+        public String getUnitNetWeight() {
+            return unitNetWeight;
+        }
+
+        public void setUnitNetWeight(String unitNetWeight) {
+            this.unitNetWeight = unitNetWeight;
+        }
+
+        public String getPackNetContent() {
+            return packNetContent;
+        }
+
+        public void setPackNetContent(String packNetContent) {
+            this.packNetContent = packNetContent;
         }
     }
 

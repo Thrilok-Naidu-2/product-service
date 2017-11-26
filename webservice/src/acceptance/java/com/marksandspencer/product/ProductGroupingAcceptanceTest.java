@@ -100,6 +100,8 @@ public class ProductGroupingAcceptanceTest {
 
     private static final String SUCCESS_RESPONSE_JSON_SCHEMA = "contract/raml/responses/group-200.schema.json";
 
+    private static final String ERROR_RESPONSE_JSON_SCHEMA = "contract/raml/common/common-error-response.schema.json";
+
     @Autowired
     private ProductRepository productRepository;
 
@@ -269,8 +271,6 @@ public class ProductGroupingAcceptanceTest {
         withParameter(PARAMETER_GROUPING, ATTRIBUTE_STROKE_NUMBER);
         withHierarchyLevel8Body(Arrays.asList(HIERARCHY_LEVEL_8_ZERO_RESULTS));
 
-        expectGrouping(GROUPING_TOP_LEVEL, ATTRIBUTE_STROKE_NUMBER);
-
         postAndAssertResponseContainsNoGroups();
     }
 
@@ -280,8 +280,6 @@ public class ProductGroupingAcceptanceTest {
         withParameter(PARAMETER_STROKE, STROKE_NUMBER_ZERO_RESULTS);
         withHierarchyLevel8Body(Arrays.asList(HIERARCHY_LEVEL_8_1, HIERARCHY_LEVEL_8_4));
 
-        expectGrouping(GROUPING_TOP_LEVEL, ATTRIBUTE_PARENT_PRODUCT_ID);
-
         postAndAssertResponseContainsNoGroups();
     }
 
@@ -290,8 +288,6 @@ public class ProductGroupingAcceptanceTest {
         withParameter(PARAMETER_GROUPING, ATTRIBUTE_COLOUR_CODE);
         withHierarchyLevel8Body(Arrays.asList(HIERARCHY_LEVEL_8_ZERO_RESULTS));
 
-        expectGrouping(GROUPING_TOP_LEVEL, ATTRIBUTE_STROKE_NUMBER);
-        expectGrouping(GROUPING_NESTED_LEVEL, ATTRIBUTE_COLOUR_CODE);
 
         postAndAssertResponseContainsNoGroups();
     }
@@ -368,7 +364,15 @@ public class ProductGroupingAcceptanceTest {
     }
 
     private void postAndAssertResponseContainsNoGroups() {
-        final ValidatableResponse response = postAndAssertStatus(parameters, body, SC_NOT_FOUND);
+        given()
+                .contentType(ContentType.JSON)
+                .queryParams(parameters)
+                .body(body)
+        .when()
+                .post(getGroupPath())
+        .then()
+                .statusCode(SC_NOT_FOUND)
+                .body(matchesJsonSchemaInClasspath(ERROR_RESPONSE_JSON_SCHEMA));
     }
 
     private ValidatableResponse postAndAssertStatus(final Map<String, ?> parametersMap, final Object postBody, final int status) {

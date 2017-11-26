@@ -43,7 +43,7 @@ import java.net.URL;
 import java.util.List;
 
 @RestController
-@RequestMapping(value = "/api/products", produces = {"application/json", "application/xml"})
+@RequestMapping(value = "/api/products", produces = {"application/json"})
 public class ProductController {
 
 	private final ProductService productService;
@@ -90,7 +90,7 @@ public class ProductController {
      * @param productId is id of product.
      * @return {@link Product}
      */
-	@RequestMapping(value = "/v1/id/{productId}", method = RequestMethod.GET)
+	@RequestMapping(value = "/v1/id/{productId}", method = RequestMethod.GET, produces = "application/json")
 	public ResponseEntity<Product> getProductByProductId(@PathVariable final String productId) {
 		return new ResponseEntity<>(productService.getProductByProductId(productId), HttpStatus.OK);
 	}
@@ -116,9 +116,12 @@ public class ProductController {
 			@RequestParam(value = "productDescription", required = false) final String descriptionRegex,
 			@RequestParam(value = "barcode", required = false) final String barcodeRegex,
 			@RequestParam(value = "strokeNumber", required = false) final String strokeRegex,
-			@RequestParam(value = "colourCode", required = false) final String colourCodeRegex) {
+			@RequestParam(value = "colourCode", required = false) final String colourCodeRegex,
+			@RequestParam(value = "assortmentListType", required = false) final String assortmentListTypeRegex,
+			@RequestParam(value = "status", required = false) final String statusRegex) {
 
-		final ProductList productList = new ProductList((PageImpl<ProductListing>) productService.searchProductsByParamValueRegex(idRegex, descriptionRegex, barcodeRegex, strokeRegex, colourCodeRegex, pageable));
+
+		final ProductList productList = new ProductList((PageImpl<ProductListing>) productService.searchProductsByParamValueRegex(idRegex, descriptionRegex, barcodeRegex, strokeRegex, colourCodeRegex, assortmentListTypeRegex, statusRegex, pageable));
 
 		return new ResponseEntity(productList, HttpStatus.OK);
 	}
@@ -130,7 +133,7 @@ public class ProductController {
 		return new ResponseEntity(groups, HttpStatus.OK);
 	}
 
-	@RequestMapping(value = "/v1/listing/items", method = RequestMethod.POST , consumes = {"application/json", "application/xml"}, produces = {"application/json"})
+	@RequestMapping(value = "/v1/listing/items", method = RequestMethod.POST , consumes = {"application/json"}, produces = {"application/json"})
 	@ApiImplicitParams({
 			@ApiImplicitParam(name = "page", dataType = "integer", paramType = "query",
 					value = "Results page you want to retrieve (0..N)"),
@@ -155,7 +158,7 @@ public class ProductController {
 		return new ResponseEntity<>(groups, HttpStatus.OK);
 	}
 
-	@RequestMapping(value = "/v1/listing/strokes", method = RequestMethod.POST , consumes = {"application/json", "application/xml"}, produces = {"application/json"})
+	@RequestMapping(value = "/v1/listing/strokes", method = RequestMethod.POST , consumes = {"application/json"}, produces = {"application/json"})
 	@ApiOperation(value = "/v1/listing/strokes", nickname = "POST_strokes_listing")
 	@ApiImplicitParams({
 			@ApiImplicitParam(name = "page", dataType = "integer", paramType = "query",
@@ -185,14 +188,14 @@ public class ProductController {
 		return new ResponseEntity<>(productService.getProductByBarcodeAndStatus(barcode, status), HttpStatus.OK);
 	}
 
-	@RequestMapping(value = "/v1/details", method = RequestMethod.POST , consumes = {"application/json", "application/xml"})
+	@RequestMapping(value = "/v1/details", method = RequestMethod.POST , consumes = {"application/json"}, produces = {"application/json"})
 	public ResponseEntity<ProductsList> getProductId(@Valid @RequestBody final ProductIds productIds, @RequestParam(required = false, value = "stroke", defaultValue = "") final String stroke,
 									   @RequestParam(required = false, value = "colourCode", defaultValue = "") final String colourCode, @RequestParam(required = false, value = "replenishmentMethod", defaultValue = "") final String replenishmentMethod) {
 		validateSearchRequest(schemaProductIdsRequestPath, productIds);
 		return new ResponseEntity<>(new ProductsList(productService.getProductsByProductIdsFilterStrokeColourCodeAndReplenishmentMethod(productIds.getProductId(), stroke, colourCode, convertReplenishmentMethod(replenishmentMethod))), HttpStatus.OK);
 	}
 
-	@RequestMapping(value = "/v1/details/item", method = RequestMethod.POST , consumes = {"application/json", "application/xml"}, produces = {"application/json"})
+	@RequestMapping(value = "/v1/details/item", method = RequestMethod.POST , consumes = {"application/json"}, produces = {"application/json"})
 	@ApiImplicitParams({
 			@ApiImplicitParam(name = "sort", allowMultiple = true, dataType = "string", paramType = "query",
 					value = "Sorting criteria in the format: property(,asc|desc). "
@@ -205,7 +208,7 @@ public class ProductController {
 		return getProductListingByAttributeValuesWithOptionalFilter(hierarchyLevel8Values, "strokeNumber", strokeNumber, "outletProduct", convertReplenishmentMethod(replenishmentMethod));
 	}
 
-	@RequestMapping(value = "/v1/details/barcodes", method = RequestMethod.POST , consumes = {"application/json", "application/xml"})
+	@RequestMapping(value = "/v1/details/barcodes", method = RequestMethod.POST , consumes = {"application/json"})
 	public ResponseEntity<ProductsList> getProductsByBarcodes(@Valid @RequestBody final BarcodesListWrapper barcodes, @RequestParam(required = false, value = "stroke", defaultValue = "") final String stroke, @RequestParam(required = false,
 			value = "colourCode", defaultValue = "") final String colourCode, @RequestParam(required = false, value = "replenishmentMethod", defaultValue = "") final String replenishmentMethod) {
 		validateSearchRequest(schemaBarcodesRequestPath, barcodes);

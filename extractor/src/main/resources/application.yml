@@ -3,7 +3,6 @@ product:
   endpoint: http://localhost
 security:
   user.name: mfs
-#  user.password: demo
   ignored: /metrics
   azureConn: false
 spring.profiles.include: 'credentials'
@@ -14,6 +13,7 @@ spring:
       port: 27017
       database: regDB
       collectionName: Product
+      maxConnectionIdleTimeInMs: 1740000
 # Setting our own beans for what Error Controller to use so we don't want the autoconfig to run
   autoconfigure:
     exclude: com.marksandspencer.logging.LoggingAutoConfiguration
@@ -29,13 +29,13 @@ logging:
   level: debug
 logging.level.org.springframework: INFO
 kafka:
-  bootstrap-server: kafka-staging-server.uksouth.cloudapp.azure.com:9092
+  bootstrap-server: localhost:9092
   timeout: 10000
   topic: I0016
-  group: productextractor_0001_eliz
+  group: group1
   concurrency: 2
   handler:
-    baseProductUrl: product-service-stage.dev.platform.mnscorp.net
+    baseProductUrl: product-service-local.dev.platform.mnscorp.net
 
 eventhub:
   sasKeyName: mfs
@@ -76,19 +76,25 @@ spring:
   profiles: stage
   data:
     mongodb:
-      host: staging-account-01.documents.azure.com
-      port: 10255
-      username: staging-account-01
+#      host: staging-account-01.documents.azure.com
+#      port: 10255
+#      username: staging-account-01
+#      collectionName: Product_V1
+      host: dev-es-azure-eun-0001-shard-00-00-o2trl.azure.mongodb.net
+      port: 27017
+      username: botman
+      database: stage-es-0001
+      authentication-database: admin
       collectionName: Product_V1
 security:
   azureConn: true
 
 
 kafka:
-  bootstrap-server: preprod-eun-kafka-0001.northeurope.cloudapp.azure.com:9092
+  bootstrap-server: stage-eun-kafka-pip-0001.northeurope.cloudapp.azure.com:9092
   timeout: 10000
   topic: I0016
-  group: productextractor_V1_003
+  group: stage_productextractor_V1_03
   concurrency: 2
   handler:
     baseProductUrl: product-service-stage.dev.platform.mnscorp.net
@@ -102,19 +108,21 @@ spring:
   profiles: dev
   data:
     mongodb:
-      host: registry-account-01.documents.azure.com
-      port: 10250
-      username: registry-account-01
+      host: dev-es-azure-eun-0001-shard-00-00-o2trl.azure.mongodb.net
+      port: 27017
+      username: botman
+      database: dev-es-0001
+      authentication-database: admin
       collectionName: Product_V1
 
 security:
   azureConn: true
 
 kafka:
-  bootstrap-server: 51.140.97.12:9092
+  bootstrap-server: stage-eun-kafka-pip-0001.northeurope.cloudapp.azure.com:9092
   timeout: 10000
   topic: I0016
-  group: productextractor_05_restart
+  group: dev_productextractor_08_atlas
   concurrency: 2
   handler:
     baseProductUrl: product-service.dev.platform.mnscorp.net
@@ -126,20 +134,22 @@ spring:
   profiles: prod
   data:
     mongodb:
-      host: es-prod-eun-mongodb-0001.documents.azure.com
-      port: 10255
-      username: es-prod-eun-mongodb-0001
-      database: prodDB
-      collectionName: Product_Run4
+      host: prod-es-azure-eun-0001-shard-00-00-o2trl.azure.mongodb.net
+      port: 27017
+      username: botman
+      database: prod-es-0001
+      authentication-database: admin
+      collectionName: Product
 
 security:
   azureConn: true
 
 kafka:
-  bootstrap-server: preprod-eun-kafka-0001.northeurope.cloudapp.azure.com:9092
+#  bootstrap-server: preprod-eun-kafka-0001.northeurope.cloudapp.azure.com:9092
+  bootstrap-server: prod-eun-kafka-pip-0001.northeurope.cloudapp.azure.com:9092
   timeout: 10000
   topic: I0016
-  group: productextractor_04
+  group: productextractor_001
   concurrency: 2
   handler:
     baseProductUrl: product-service.prod.services.mnscorp.net

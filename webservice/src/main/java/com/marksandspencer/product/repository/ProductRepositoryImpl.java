@@ -49,6 +49,10 @@ public class ProductRepositoryImpl implements ProductRepositoryGrouping, Product
 
     private static final String PRODUCT_FIELD_COLOUR_CODE = "colourCode";
 
+    private static final String PRODUCT_FIELD_ASSORTMENT_LIST_TYPE = "assortmentListType";
+
+    private static final String PRODUCT_FIELD_STATUS = "status";
+
     @Value("${spring.data.mongodb.documentDb}")
     private Boolean isDocumentDb;
 
@@ -98,7 +102,7 @@ public class ProductRepositoryImpl implements ProductRepositoryGrouping, Product
     }
 
     @Override
-    public Page<Product> findByParamsMatchRegex(String productIdRegex, String descriptionRegex, String barcodeRegex, String strokeNumberRegex, String colourCodeRegex, Pageable pageable) {
+    public Page<Product> findByParamsMatchRegex(String productIdRegex, String descriptionRegex, String barcodeRegex, String strokeNumberRegex, String colourCodeRegex, String assortmentListTypeRegex, String statusRegex, Pageable pageable) {
         Criteria criteria = new Criteria();
 
         if (isNotEmpty(productIdRegex)) {
@@ -121,13 +125,21 @@ public class ProductRepositoryImpl implements ProductRepositoryGrouping, Product
             criteria = criteria.and(PRODUCT_FIELD_COLOUR_CODE).regex(colourCodeRegex, REGEX_OPTION_CASE_INSENSITIVE);
         }
 
+        if (isNotEmpty(assortmentListTypeRegex)) {
+            criteria = criteria.and(PRODUCT_FIELD_ASSORTMENT_LIST_TYPE).regex(assortmentListTypeRegex);
+        }
+
+        if (isNotEmpty(statusRegex)) {
+            criteria = criteria.and(PRODUCT_FIELD_STATUS).regex(statusRegex);
+        }
+
         Query query = new Query().addCriteria(criteria).with(pageable);
 
         long total = mongoTemplate.count(query, Product.class);
 
         List<Product> products = mongoTemplate.find(query, Product.class);
 
-        PageImpl<Product> page = new PageImpl<>(products, pageable, total);
+        PageImpl<Product> page = new PageImpl<Product>(products, pageable, total);
 
         return page;
     }

@@ -15,6 +15,7 @@ spring:
       database: regDB
       documentDb: false
       collectionName: Product
+      maxConnectionIdleTimeInMs: 1740000
 # Setting our own beans for what Error Controller to use so we don't want the autoconfig to run
   autoconfigure:
     exclude: com.marksandspencer.logging.LoggingAutoConfiguration
@@ -53,10 +54,11 @@ spring:
   profiles: stage
   data:
     mongodb:
-      host: staging-account-01.documents.azure.com
-      port: 10255
-      username: staging-account-01
-      documentDb: true
+      host: dev-es-azure-eun-0001-shard-00-00-o2trl.azure.mongodb.net
+      port: 27017
+      username: botman
+      database: stage-es-0001
+      authentication-database: admin
       collectionName: Product_V1
 
 security:
@@ -70,10 +72,11 @@ spring:
   profiles: dev
   data:
     mongodb:
-      host: registry-account-01.documents.azure.com
-      port: 10250
-      username: registry-account-01
-      documentDb: true
+      host: dev-es-azure-eun-0001-shard-00-00-o2trl.azure.mongodb.net
+      port: 27017
+      username: botman
+      database: dev-es-0001
+      authentication-database: admin
       collectionName: Product_V1
 
 security:
@@ -92,7 +95,7 @@ spring:
       username: es-prod-eun-mongodb-0001
       database: prodDB
       documentDb: true
-      collectionName: Product_Run4
+      collectionName: Product_Run5
 
 security:
   user.name: prod

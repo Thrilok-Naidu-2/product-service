@@ -1,6 +1,7 @@
 package com.marksandspencer.extractor.domain.kafka;
 
 import com.marksandspencer.extractor.domain.persistence.Product;
+import com.marksandspencer.extractor.domain.persistence.ProductGroups;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -14,6 +15,8 @@ public class ProductConstants {
     public static final Map<String, String> productCategoryMap;
 
     public static final Map<String, Product.ProductType> productTypeMap;
+
+    public static final Map<String, ProductGroups.OrderType> orderTypeMap;
 
     public static final Map<String, Product.AssortmentListType> assortmentListTypeMap;
 
@@ -70,6 +73,18 @@ public class ProductConstants {
         productTypes.put("ZN06", Product.ProductType.CONSUMABLES);
         productTypes.put("ZREF", Product.ProductType.REFERENCE_ARTICLE);
         productTypeMap = Collections.unmodifiableMap(productTypes);
+
+        final Map<String, ProductGroups.OrderType> orderTypes = new HashMap<>();
+        orderTypes.put("N", ProductGroups.OrderType.NORMAL);
+        orderTypes.put("D", ProductGroups.OrderType.DEPOSIT_PAID);
+        orderTypes.put("P", ProductGroups.OrderType.PERSONALISED_CAKE);
+        orderTypes.put("M", ProductGroups.OrderType.MADE_TO_MEASURE);
+        orderTypes.put("01", ProductGroups.OrderType.MTO_FURNITURE);
+        orderTypes.put("02", ProductGroups.OrderType.FLOWERS);
+        orderTypes.put("03", ProductGroups.OrderType.HOSPITALITY);
+        orderTypes.put("04", ProductGroups.OrderType.ENERGY_PRODUCTS);
+        orderTypes.put("05", ProductGroups.OrderType.CHILLED_HAMPERS);
+        orderTypeMap = Collections.unmodifiableMap(orderTypes);
 
         final Map<String, Product.AssortmentListType> assortmentListTypes = new HashMap<>();
         assortmentListTypes.put("A", Product.AssortmentListType.C_AND_H);

@@ -7,9 +7,6 @@ import com.fasterxml.jackson.annotation.JsonRootName;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 
-import javax.xml.bind.annotation.XmlElement;
-import javax.xml.bind.annotation.XmlElementWrapper;
-import javax.xml.bind.annotation.XmlType;
 import java.util.List;
 
 /**
@@ -22,18 +19,11 @@ import java.util.List;
         "productType",
         "barcodes",
         "strokeNumber",
-        "colourCode"
+        "colourCode",
+        "assortmentListType",
+        "status"
         })
-@XmlType(propOrder = {
-		"productId",
-        "productDescriptions",
-        "productType",
-        "barcodes",
-        "strokeNumber",
-        "colourCode"
-		})
 @JsonRootName(value = "listing")
-//@XmlRootElement(name = "listing")
 public class ProductListing {
 
 	@JsonProperty
@@ -53,7 +43,6 @@ public class ProductListing {
 
     @JsonProperty
     private String colourCode;
-
 
     public ProductListing() {
 	}
@@ -75,8 +64,6 @@ public class ProductListing {
         this.productId = productId;
     }
 
-    @XmlElement(name = "productDescription", type = ProductDescription.class)
-    @XmlElementWrapper(name = "productDescriptions")
     public List<ProductDescription> getProductDescriptions() {
         return productDescriptions;
     }
@@ -93,7 +80,6 @@ public class ProductListing {
         this.productType = productType;
     }
 
-    @XmlElement(name = "barcodes", type = Product.Barcodes.class)
     public Product.Barcodes getBarcodes() {
         return barcodes;
     }
@@ -117,7 +103,6 @@ public class ProductListing {
     public void setColourCode(final String colourCode) {
         this.colourCode = colourCode;
     }
-
 
     @Override
     public boolean equals(final Object o) {

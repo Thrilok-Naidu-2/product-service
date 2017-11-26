@@ -2,15 +2,18 @@ package com.marksandspencer.product.factory;
 
 import com.marksandspencer.product.domain.Group;
 import com.marksandspencer.product.domain.Product;
+import com.marksandspencer.product.domain.ProductGroups;
 import com.marksandspencer.product.domain.ProductDescription;
 import com.marksandspencer.product.domain.ProductListing;
 import com.marksandspencer.product.domain.Season;
+import com.marksandspencer.product.domain.Version;
 import com.marksandspencer.product.domain.wrappers.response.GroupList;
 import org.springframework.data.domain.PageImpl;
 
 import java.time.Instant;
 import java.time.LocalDate;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 
 
@@ -123,15 +126,15 @@ public class ProductFactory {
 
 	public static List<Product> getProductsList() {
 		final List<Product> list = new ArrayList<>();
-		list.add(ProductFactory.getProduct(DEFAULT_PRODUCT_ID));
-		list.add(ProductFactory.getProduct("5678"));
+		list.add(getProduct(DEFAULT_PRODUCT_ID));
+		list.add(getProduct("5678"));
 		return list;
 	}
 
 	public static PageImpl<Product> getPageProductsList() {
 		final List<Product> list = new ArrayList<>();
-		list.add(ProductFactory.getProduct(DEFAULT_PRODUCT_ID));
-		list.add(ProductFactory.getProduct("5678"));
+		list.add(getProduct(DEFAULT_PRODUCT_ID));
+		list.add(getProduct("5678"));
 		return new PageImpl<>(list);
 	}
 
@@ -194,7 +197,7 @@ public class ProductFactory {
 	 * @return default mock product object
 	 */
 	public static Product getProduct() {
-		return ProductFactory.getProduct(DEFAULT_PRODUCT_ID);
+		return getProduct(DEFAULT_PRODUCT_ID);
 	}
 
 	/**
@@ -235,7 +238,9 @@ public class ProductFactory {
 		product.setColourCode(COLOUR_CODE);
 		product.setAssortmentListType(Product.AssortmentListType.OUTLET);
         product.setCreatedTimestamp(getFormattedTimestamp());
-        product.setAlcoholPercentage(0.0);
+        final Product.ConsumerInformation consumerInformation = new Product.ConsumerInformation();
+        consumerInformation.setAlcoholPercentage(0.0);
+        product.setConsumerInformation(consumerInformation);
         product.setBarcodeIndicator(true);
         final Product.Size size =  new Product.Size();
         size.setPrimarySizeDesc("primary");
@@ -248,15 +253,47 @@ public class ProductFactory {
 		productLife.setTotalShelfLife("0");
 		productLife.setPeriodIndicator("Month");
 		product.setProductLife(productLife);
-		final List<Product.DemandPlanning> demandPlanningList = new ArrayList<>();
-		Product.DemandPlanning demandPlannning = new Product.DemandPlanning();
-		demandPlannning.setCountry("IE");
-		demandPlannning.setStatus(Product.DemandPlanning.Status.ACTIVE);
-		demandPlannning.setActivationDate("01012017");
-		demandPlanningList.add(demandPlannning);
+		final List<Product.DemandPlanning> demandPlanningList = new ArrayList<>(1);
+		Product.DemandPlanning demandPlanning = new Product.DemandPlanning();
+		demandPlanning.setCountry("IE");
+		demandPlanning.setStatus(Product.DemandPlanning.Status.ACTIVE);
+		demandPlanning.setActivationDate(getFormattedDate());
+		demandPlanningList.add(demandPlanning);
 		product.setDemandPlanning(demandPlanningList);
+		final Version.Barcodes barcodes = new Version.Barcodes();
+		Version version = getVersion();
+		product.setVersion(Arrays.asList(version));
+		ProductGroups groups = new ProductGroups();
+		groups.setOrder(ProductGroups.OrderType.NORMAL);
+		product.setGroups(groups);
 
 		return product;
+	}
+
+	private static Version getVersion() {
+		final Version.Barcodes barcodes = new Version.Barcodes();
+		barcodes.setUpc(Arrays.asList("06478638"));
+		barcodes.setEan13(Arrays.asList("4445615533451"));
+		barcodes.setEan8(Arrays.asList("12345678"));
+		barcodes.setShortCode(Arrays.asList("123"));
+		Version version = new Version();
+		version.setBarcodes(barcodes);
+		version.setVersion(1);
+		version.setDepth("360.00");
+		version.setHeight("220.00");
+		version.setWidth("640.00");
+		version.setUnitsOfDimension("mm");
+		version.setGrossWeight("5.00");
+		version.setUnitNetWeight(55);
+		version.setDrainedWeight(33);
+		version.setUnitsOfWeight("KGM");
+		version.setVolume("73728000.00");
+		version.setUnitsOfVolume("MMQ");
+		Version.ComparativePricing comparativePricing = new Version.ComparativePricing();
+		comparativePricing.setUnitsOfComparison("MMQ");
+		comparativePricing.setValue(33);
+		version.setComparativePricing(comparativePricing);
+		return version;
 	}
 
 
