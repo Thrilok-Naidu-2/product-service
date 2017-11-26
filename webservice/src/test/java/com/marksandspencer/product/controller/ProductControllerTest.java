@@ -140,15 +140,17 @@ public class ProductControllerTest {
 
 	private static final String CONTRACT_RAML_PATH = "contract/raml";
 
-	private static final String CONTRACT_RAML_RESPONSES_PATH = CONTRACT_RAML_PATH + "/responses/";
+	private static final String CONTRACT_RAML_RESPONSES_PATH = CONTRACT_RAML_PATH + "/responses";
 
 	private static final String CONTRACT_RAML_COMMON_PATH = CONTRACT_RAML_PATH + "/common";
 
 	private static final String CONTRACT_RAML_RESPONSES_GET_PRODUCTS_200_SCHEMA_JSON = CONTRACT_RAML_RESPONSES_PATH + "/get-products-200.schema.json";
 
+	private static final String CONTRACT_RAML_RESPONSES_GET_PRODUCT_200_SCHEMA_JSON = CONTRACT_RAML_RESPONSES_PATH + "/get-product-200.schema.json";
+
 	private static final String CONTRACT_RAML_RESPONSES_GET_PRODUCTS_LISTING_PAGED_200_SCHEMA_JSON = CONTRACT_RAML_RESPONSES_PATH + "/get-products-listings-paging-200.schema.json";
 
-	private static final String CONTRACT_RAML_RESPONSES_POST_ITEM_IDS_GROUP_200_SCHEMA_JSON = CONTRACT_RAML_RESPONSES_PATH + "group-200.schema.json";
+	private static final String CONTRACT_RAML_RESPONSES_POST_ITEM_IDS_GROUP_200_SCHEMA_JSON = CONTRACT_RAML_RESPONSES_PATH + "/group-200.schema.json";
 
 	private static final String CONTRACT_RAML_RESPONSES_ERROR_SCHEMA_JSON = CONTRACT_RAML_COMMON_PATH + "/common-error-response.schema.json";
 
@@ -252,7 +254,7 @@ public class ProductControllerTest {
 				.get(SINGLE_RESOURCE_PATH)
 		.then()
 				.statusCode(SC_OK)
-				.body(matchesJsonSchemaInClasspath("contract/raml/responses/get-product-200.schema.json"));
+				.body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCT_200_SCHEMA_JSON));
 	}
 
     @Test
@@ -277,7 +279,7 @@ public class ProductControllerTest {
 				.get(SINGLE_RESOURCE_PATH)
 		.then()
 				.statusCode(SC_NOT_FOUND)
-				.body(matchesJsonSchemaInClasspath("contract/raml/common/common-error-response.schema.json"));
+				.body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_ERROR_SCHEMA_JSON));
 	}
 
 	@Test
@@ -354,7 +356,7 @@ public class ProductControllerTest {
 				.get(DETAILS_PATH)
 		.then()
 				.statusCode(SC_OK)
-				.body(matchesJsonSchemaInClasspath("contract/raml/responses/get-product-200.schema.json"));
+				.body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCT_200_SCHEMA_JSON));
 	}
 
     @Test
@@ -382,7 +384,7 @@ public class ProductControllerTest {
 				.get(DETAILS_PATH)
 				.then()
 				.statusCode(SC_OK)
-				.body(matchesJsonSchemaInClasspath("contract/raml/responses/get-product-200.schema.json"));
+				.body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCT_200_SCHEMA_JSON));
 	}
 
 	@Test
@@ -410,7 +412,7 @@ public class ProductControllerTest {
 				.get(DETAILS_PATH)
 				.then()
 				.statusCode(SC_NOT_FOUND)
-				.body(matchesJsonSchemaInClasspath("contract/raml/common/common-error-response.schema.json"));
+				.body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_ERROR_SCHEMA_JSON));
 	}
 
 	@Test
@@ -424,7 +426,7 @@ public class ProductControllerTest {
 				.get(DETAILS_PATH)
 				.then()
 				.statusCode(SC_NOT_FOUND)
-				.body(matchesJsonSchemaInClasspath("contract/raml/common/common-error-response.schema.json"));
+				.body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_ERROR_SCHEMA_JSON));
 	}
 
 	@Test

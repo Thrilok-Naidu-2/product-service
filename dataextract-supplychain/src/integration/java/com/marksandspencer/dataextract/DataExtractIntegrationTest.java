@@ -73,7 +73,7 @@ public class DataExtractIntegrationTest {
 
     private static final String EXPIRY_TIME_FIELD = "expires";
 
-    private static final String EXTRACT_CONTENT_SCHEMA_JSON = "contract/blob/products-extract.schema.json";
+    private static final String EXTRACT_CONTENT_SCHEMA_JSON = "contract/raml/responses/products-extract-supplychain.schema.json";
 
     private static final String IN_PROGRESS_RESPONSE_SCHEMA_JSON = "contract/raml/responses/get-dataextract-inprogress-response.schema.json";
 
