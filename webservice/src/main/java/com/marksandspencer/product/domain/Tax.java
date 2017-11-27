@@ -89,11 +89,10 @@ public class Tax {
     public String toString() {
         return "Tax{"
                 + "country='" + country + '\''
-                + ", outputTax=" + outputTax
-                + ", splitTaxRate=" + splitTaxRate
-                + ", inputTaxIndicator='" + inputTaxIndicator
-                + '\'' + ", agencyCode='" + agencyCode
-                + '\''
+                + ", outputTax='" + outputTax + '\''
+                + ", splitTaxRate='" + splitTaxRate + '\''
+                + ", inputTaxIndicator='" + inputTaxIndicator + '\''
+                + ", agencyCode='" + agencyCode + '\''
                 + '}';
     }
 
@@ -101,7 +100,9 @@ public class Tax {
     public static class OutputTax {
 
         private int outputTaxType;
+
         private String category;
+
         private String classification;
 
         public int getOutputTaxType() {
@@ -155,9 +156,9 @@ public class Tax {
         @Override
         public String toString() {
             return "OutputTax{"
-                    + "outputTaxType='" + outputTaxType
-                    + "category='" + category
-                    + '\'' + ", classification='"
+                    + "outputTaxType='" + outputTaxType + '\''
+                    + ", category='" + category + '\''
+                    + ", classification='"
                     + classification + '\''
                     + '}';
         }
@@ -223,10 +224,10 @@ public class Tax {
         @Override
         public String toString() {
             return "SplitTaxRate{"
-                    + "categoryValue='" + categoryValue
-                    + '\'' + ", classificationValue='"
+                    + "categoryValue='" + categoryValue + '\''
+                    + ", classificationValue='"
                     + classificationValue + '\''
-                    + ", percentage=" + percentage
+                    + ", percentage='" + percentage + '\''
                     + '}';
         }
     }

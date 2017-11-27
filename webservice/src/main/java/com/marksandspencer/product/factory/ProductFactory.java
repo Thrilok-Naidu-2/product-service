@@ -267,7 +267,7 @@ public class ProductFactory {
 		ProductGroups groups = new ProductGroups();
 		groups.setOrder(ProductGroups.OrderType.NORMAL);
 		product.setGroups(groups);
-        setProductTax(product);
+		setProductTax(product);
 
 		return product;
 	}
@@ -299,7 +299,7 @@ public class ProductFactory {
 	}
 
     private static void setProductTax(Product product) {
-        final List<Tax> taxList = new ArrayList<>(1);;
+        final List<Tax> taxList = new ArrayList<>(1);
         Tax tax = new Tax();
         final String countryGB = "GB";
 		final String code = "Code";
@@ -310,31 +310,34 @@ public class ProductFactory {
         tax.setAgencyCode(code);
         tax.setInputTaxIndicator(one);
 
-        Tax.OutputTax outputTax = new Tax.OutputTax();
-        Tax.OutputTaxType outputTaxTypeOne = new Tax.OutputTaxType();
-        outputTaxTypeOne.setCategory(categoryMwst);
-        outputTaxTypeOne.setClassification(one);
-        Tax.OutputTaxType outputTaxTypeTwo = new Tax.OutputTaxType();
-        outputTaxTypeTwo.setClassification(one);
-        outputTaxTypeTwo.setCategory(categoryMwst);
-        Tax.OutputTaxType outputTaxTypeThree = new Tax.OutputTaxType();
-        outputTaxTypeThree.setClassification(one);
-        outputTaxTypeThree.setCategory(categoryMwst);
-        Tax.OutputTaxType outputTaxTypeFour = new Tax.OutputTaxType();
-        outputTaxTypeFour.setClassification(one);
-        outputTaxTypeFour.setCategory(categoryMwst);
-        Tax.OutputTaxType outputTaxTypeFive = new Tax.OutputTaxType();
-        outputTaxTypeFive.setClassification(one);
-        outputTaxTypeFive.setCategory(categoryMwst);
+        Tax.OutputTax outputTaxOne = new Tax.OutputTax();
+        outputTaxOne.setOutputTaxType(1);
+        outputTaxOne.setCategory(categoryMwst);
+		outputTaxOne.setClassification(one);
 
-        outputTax.setOne(outputTaxTypeOne);
-        outputTax.setTwo(outputTaxTypeTwo);
-        outputTax.setThree(outputTaxTypeThree);
-        outputTax.setFour(outputTaxTypeFour);
-        outputTax.setFive(outputTaxTypeFive);
-        tax.setOutputTax(outputTax);
+		Tax.OutputTax outputTaxTwo = new Tax.OutputTax();
+		outputTaxTwo.setOutputTaxType(2);
+		outputTaxTwo.setCategory(categoryMwst);
+		outputTaxTwo.setClassification(one);
 
-        final List<Tax.SplitTaxRate> splitTaxRates = new ArrayList<>(1);;
+		Tax.OutputTax outputTaxThree = new Tax.OutputTax();
+		outputTaxThree.setOutputTaxType(3);
+		outputTaxThree.setCategory(categoryJTX1);
+		outputTaxThree.setClassification(one);
+
+		Tax.OutputTax outputTaxFour = new Tax.OutputTax();
+		outputTaxFour.setOutputTaxType(4);
+		outputTaxFour.setCategory(categoryJTX1);
+		outputTaxFour.setClassification(one);
+
+		List<Tax.OutputTax> outputTaxList = new  ArrayList<Tax.OutputTax>(1);
+		outputTaxList.add(outputTaxOne);
+		outputTaxList.add(outputTaxTwo);
+		outputTaxList.add(outputTaxThree);
+		outputTaxList.add(outputTaxFour);
+        tax.setOutputTax(outputTaxList);
+
+        final List<Tax.SplitTaxRate> splitTaxRates = new ArrayList<>(1);
         Tax.SplitTaxRate splitTaxRate = new Tax.SplitTaxRate();
         splitTaxRate.setCategoryValue(categoryJTX1);
         splitTaxRate.setClassificationValue(one);
@@ -344,7 +347,6 @@ public class ProductFactory {
 
         taxList.add(tax);
         product.setTax(taxList);
-
     }
 
 	private static Instant getFormattedTimestamp() {
