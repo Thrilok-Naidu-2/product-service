@@ -9,6 +9,30 @@
     },
     "supplyChainmethod": {
       "type": "string"
+    },
+    "strokeDesc": {
+      "description": "Tactical - as we should have a style and colour grouping. This is  the description of the parent storke ",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "language": {
+            "description": "Language ISO used for Communication or Description. Mapping LangKeyISO",
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 2,
+            "default": "EN"
+          },
+          "description": {
+            "description": "Mapping I0016/ArticleHeader/Article/UoM/UoMArtText/UoMArticleDesc, where Article/UoM/UoM = Article/BaseUoM",
+            "type": "string"
+          }
+        },
+        "required": [
+          "language",
+          "description"
+        ]
+      }
     }
   },
   "required": [
