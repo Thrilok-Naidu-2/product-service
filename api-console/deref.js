@@ -2,7 +2,7 @@ var deref = require('json-schema-deref');
 var fs = require('fs');
 
 // relative to current file position
-var base = "../webservice/src/main/resources/contract/raml/";
+var base = "../resources/contract/raml/";
 
 var schemas = require('require-all')({
     dirname: __dirname + "/" + base,
@@ -12,6 +12,8 @@ var schemas = require('require-all')({
 
 // assumption of folder structure in base folder
 for (const folder in schemas) {
+    console.log(folder)
+
     for (const filename in schemas[folder]) {
         deref(schemas[folder][filename], {"baseFolder": base + folder}, function (err, fullSchema) {
                 // the folders have been precreated, the fs only has permission to create lowest level file, not overlying folders.

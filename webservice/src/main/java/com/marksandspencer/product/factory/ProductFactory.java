@@ -274,7 +274,7 @@ public class ProductFactory {
 
 	private static Version getVersion() {
 		final Version.Barcodes barcodes = new Version.Barcodes();
-		barcodes.setUpc(Arrays.asList("06367602"));
+		barcodes.setUpc(Arrays.asList("06478638"));
 		barcodes.setEan13(Arrays.asList("4445615533451"));
 		barcodes.setEan8(Arrays.asList("12345678"));
 		barcodes.setShortCode(Arrays.asList("123"));
