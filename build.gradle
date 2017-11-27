@@ -36,6 +36,14 @@ subprojects {
         // Use own project checkstyle config, is found at the default checkstyle path config/checkstyle/checkstyle.xml
     }
 
+    sourceSets {
+        main {
+            resources {
+                srcDirs "src/main/resources", "$rootDir/resources"
+            }
+        }
+    }
+
     checkstyleMain.enabled = true
     checkstyleTest.enabled = true
 
