@@ -9,7 +9,7 @@ import java.util.List;
 public class Tax {
     private String country;
 
-    private List<outputTax> outputTax;
+    private List<OutputTax> outputTax;
 
     private List<SplitTaxRate> splitTaxRate;
 
@@ -25,11 +25,11 @@ public class Tax {
         this.country = country;
     }
 
-    public List<Tax.outputTax> getOutputTax() {
+    public List<Tax.OutputTax> getOutputTax() {
         return outputTax;
     }
 
-    public void setOutputTax(final List<Tax.outputTax> outputTax) {
+    public void setOutputTax(final List<Tax.OutputTax> outputTax) {
         this.outputTax = outputTax;
     }
 
@@ -98,7 +98,7 @@ public class Tax {
     }
 
     @JsonInclude(JsonInclude.Include.NON_NULL)
-    public static class outputTax {
+    public static class OutputTax {
 
         private int outputTaxType;
         private String category;
@@ -134,7 +134,7 @@ public class Tax {
 
             if (o == null || getClass() != o.getClass()) return false;
 
-            outputTax outputTax = (outputTax) o;
+            OutputTax outputTax = (OutputTax) o;
 
             return new EqualsBuilder()
                     .append(category, outputTax.outputTaxType)
