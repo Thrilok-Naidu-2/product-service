@@ -1,7 +1,6 @@
 package com.marksandspencer.product.domain;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
-import com.fasterxml.jackson.annotation.JsonProperty;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 
@@ -10,7 +9,7 @@ import java.util.List;
 public class Tax {
     private String country;
 
-    private OutputTax outputTax;
+    private List<outputTax> outputTax;
 
     private List<SplitTaxRate> splitTaxRate;
 
@@ -26,11 +25,11 @@ public class Tax {
         this.country = country;
     }
 
-    public OutputTax getOutputTax() {
+    public List<Tax.outputTax> getOutputTax() {
         return outputTax;
     }
 
-    public void setOutputTax(OutputTax outputTax) {
+    public void setOutputTax(final List<Tax.outputTax> outputTax) {
         this.outputTax = outputTax;
     }
 
@@ -99,137 +98,19 @@ public class Tax {
     }
 
     @JsonInclude(JsonInclude.Include.NON_NULL)
-    public static class OutputTax {
+    public static class outputTax {
 
-        @JsonProperty("1")
-        private OutputTaxType one;
-
-        @JsonProperty("2")
-        private OutputTaxType two;
-
-        @JsonProperty("3")
-        private OutputTaxType three;
-
-        @JsonProperty("4")
-        private OutputTaxType four;
-
-        @JsonProperty("5")
-        private OutputTaxType five;
-
-        @JsonProperty("6")
-        private OutputTaxType six;
-
-        @JsonProperty("7")
-        private OutputTaxType seven;
-
-        public OutputTaxType getOne() {
-            return one;
-        }
-
-        public void setOne(OutputTaxType one) {
-            this.one = one;
-        }
-
-        public OutputTaxType getTwo() {
-            return two;
-        }
-
-        public void setTwo(OutputTaxType two) {
-            this.two = two;
-        }
-
-        public OutputTaxType getThree() {
-            return three;
-        }
-
-        public void setThree(OutputTaxType three) {
-            this.three = three;
-        }
-
-        public OutputTaxType getFour() {
-            return four;
-        }
-
-        public void setFour(OutputTaxType four) {
-            this.four = four;
-        }
-
-        public OutputTaxType getFive() {
-            return five;
-        }
-
-        public void setFive(OutputTaxType five) {
-            this.five = five;
-        }
-
-        public OutputTaxType getSix() {
-            return six;
-        }
-
-        public void setSix(OutputTaxType six) {
-            this.six = six;
-        }
-
-        public OutputTaxType getSeven() {
-            return seven;
-        }
-
-        public void setSeven(OutputTaxType seven) {
-            this.seven = seven;
-        }
-
-        @Override
-        public boolean equals(Object o) {
-            if (this == o) return true;
-
-            if (o == null || getClass() != o.getClass()) return false;
-
-            OutputTax outputTax = (OutputTax) o;
-
-            return new EqualsBuilder()
-                    .append(one, outputTax.one)
-                    .append(two, outputTax.two)
-                    .append(three, outputTax.three)
-                    .append(four, outputTax.four)
-                    .append(five, outputTax.five)
-                    .append(six, outputTax.six)
-                    .append(seven, outputTax.seven)
-                    .isEquals();
-        }
-
-        @Override
-        public int hashCode() {
-            return new HashCodeBuilder(17, 37)
-                    .append(one)
-                    .append(two)
-                    .append(three)
-                    .append(four)
-                    .append(five)
-                    .append(six)
-                    .append(seven)
-                    .toHashCode();
-        }
-
-        @Override
-        public String toString() {
-            return "OutputTax{"
-                    + "one=" + one
-                    + ", two=" + two
-                    + ", three=" + three
-                    + ", four=" + four
-                    + ", five=" + five
-                    + ", six=" + six
-                    + ", seven=" + seven
-                    + '}';
-        }
-    }
-
-    @JsonInclude(JsonInclude.Include.NON_NULL)
-    public static class OutputTaxType {
-
+        private int outputTaxType;
         private String category;
-
         private String classification;
+
+        public int getOutputTaxType() {
+            return outputTaxType;
+        }
+
+        public void setOutputTaxType(final int outputTaxType) {
+            this.outputTaxType = outputTaxType;
+        }
 
         public String getCategory() {
             return category;
@@ -253,17 +134,19 @@ public class Tax {
 
             if (o == null || getClass() != o.getClass()) return false;
 
-            OutputTaxType that = (OutputTaxType) o;
+            outputTax outputTax = (outputTax) o;
 
             return new EqualsBuilder()
-                    .append(category, that.category)
-                    .append(classification, that.classification)
+                    .append(category, outputTax.outputTaxType)
+                    .append(category, outputTax.category)
+                    .append(classification, outputTax.classification)
                     .isEquals();
         }
 
         @Override
         public int hashCode() {
             return new HashCodeBuilder(17, 37)
+                    .append(outputTaxType)
                     .append(category)
                     .append(classification)
                     .toHashCode();
@@ -271,7 +154,8 @@ public class Tax {
 
         @Override
         public String toString() {
-            return "OutputTaxType{"
+            return "OutputTax{"
+                    + "outputTaxType='" + outputTaxType
                     + "category='" + category
                     + '\'' + ", classification='"
                     + classification + '\''
