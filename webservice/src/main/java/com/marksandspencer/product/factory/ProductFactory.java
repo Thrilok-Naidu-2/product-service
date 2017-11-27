@@ -7,6 +7,7 @@ import com.marksandspencer.product.domain.ProductDescription;
 import com.marksandspencer.product.domain.ProductListing;
 import com.marksandspencer.product.domain.Season;
 import com.marksandspencer.product.domain.Version;
+import com.marksandspencer.product.domain.StrokeDescription;
 import com.marksandspencer.product.domain.wrappers.response.GroupList;
 import org.springframework.data.domain.PageImpl;
 
@@ -266,7 +267,12 @@ public class ProductFactory {
 		ProductGroups groups = new ProductGroups();
 		groups.setOrder(ProductGroups.OrderType.NORMAL);
 		product.setGroups(groups);
-
+		final List<StrokeDescription> strokeDescriptions = new ArrayList<StrokeDescription>();
+		StrokeDescription strokeDescription = new StrokeDescription();
+		strokeDescription.setLanguage("EN");
+		strokeDescription.setDescription("PANA PTX60 H/THEA");
+		strokeDescriptions.add(strokeDescription);
+		product.setStrokeDesc(strokeDescriptions);
 		return product;
 	}
 

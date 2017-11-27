@@ -126,5 +126,11 @@
   ],
   "groups": {
     "order": "DepositPaid"
-  }
+  },
+  "strokeDesc" : [
+    {
+      "language" : "EN",
+      "description" : "PANA PTX60 H/THEA"
+    }
+  ]
 }

@@ -175,7 +175,8 @@ public class ProductServiceTest {
 		assertThat(product.isEcomExclusive(), is(false));
 		assertThat(product.getBaseTradeItemFormat(), is(Product.BaseTradeItemFormat.EA));
 		assertThat(product.getGroups().getOrder(), is(ProductGroups.OrderType.NORMAL));
-
+		assertThat(product.getStrokeDesc().get(0).getLanguage(), is("EN"));
+		assertThat(product.getStrokeDesc().get(0).getDescription(), is("PANA PTX60 H/THEA"));
     }
 
 	@Test

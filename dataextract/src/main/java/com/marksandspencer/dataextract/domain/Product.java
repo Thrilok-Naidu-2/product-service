@@ -50,7 +50,8 @@ import java.util.Map;
         "season",
         "baseTradeItemFormat",
         "version",
-        "groups"
+        "groups",
+        "strokeDesc"
         })
 @Document(collection = "#{applicationConfig.getCollectionName()}")
 public class Product {
@@ -147,6 +148,9 @@ public class Product {
 
     @JsonProperty
     private ProductGroups groups;
+
+    @JsonProperty
+    private List<StrokeDescription> strokeDesc;
 
     public BaseTradeItemFormat getBaseTradeItemFormat() {
         return baseTradeItemFormat;
@@ -379,6 +383,7 @@ public class Product {
                 .append(demandPlanning, product.getDemandPlanning())
                 .append(version, product.version)
                 .append(groups, product.groups)
+                .append(strokeDesc, product.strokeDesc)
                 .isEquals();
     }
 
@@ -410,6 +415,7 @@ public class Product {
                 .append(demandPlanning)
                 .append(version)
                 .append(groups)
+                .append(strokeDesc)
                 .toHashCode();
     }
 
@@ -441,6 +447,7 @@ public class Product {
                 + ", baseTradeItemFormat=" + baseTradeItemFormat + '\''
                 + ", version='" + version + '\''
                 + ", groups='" + groups + '\''
+                + ", strokeDesc='" + strokeDesc + '\''
                 + '}';
     }
 

@@ -440,25 +440,49 @@
             "periodIndicator"
           ],
           "additionalProperties": false
-        }
-      },
-      "groups": {
-        "type": "object",
-        "properties": {
-          "order": {
-            "description": "The reference to the order group id. map from I0016/Article/ordertype. N=Normal, D=DepositPaid, P=PersonalisedCake, M=MadeToMeasure, 01 = MTOFurniture, 02 = Flowers, 03 = Hospitality, 04 = EnergyProducts, 05 = ChilledHampers",
-            "type": "string",
-            "enum": [
-              "Normal",
-              "DepositPaid",
-              "PersonalizedCake",
-              "MadeToMeasure",
-              "MTOFurniture",
-              "Flowers",
-              "Hospitality",
-              "EnergyProducts",
-              "ChilledHampers",
-              "NotDefined"
+        },
+        "groups": {
+          "type": "object",
+          "properties": {
+            "order": {
+              "description": "The reference to the order group id. map from I0016/Article/ordertype. N=Normal, D=DepositPaid, P=PersonalisedCake, M=MadeToMeasure, 01 = MTOFurniture, 02 = Flowers, 03 = Hospitality, 04 = EnergyProducts, 05 = ChilledHampers",
+              "type": "string",
+              "enum": [
+                "Normal",
+                "DepositPaid",
+                "PersonalizedCake",
+                "MadeToMeasure",
+                "MTOFurniture",
+                "Flowers",
+                "Hospitality",
+                "EnergyProducts",
+                "ChilledHampers",
+                "NotDefined"
+              ]
+            }
+          }
+        },
+        "strokeDesc": {
+          "description": "Tactical - as we should have a style and colour grouping. This is  the description of the parent storke ",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "language": {
+                "description": "Language ISO used for Communication or Description. Mapping LangKeyISO",
+                "type": "string",
+                "minLength": 2,
+                "maxLength": 2,
+                "default": "EN"
+              },
+              "description": {
+                "description": "Mapping I0016/ArticleHeader/Article/UoM/UoMArtText/UoMArticleDesc, where Article/UoM/UoM = Article/BaseUoM",
+                "type": "string"
+              }
+            },
+            "required": [
+              "language",
+              "description"
             ]
           }
         }

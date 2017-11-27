@@ -8,6 +8,7 @@ import com.marksandspencer.extractor.domain.persistence.ProductGroups;
 import com.marksandspencer.extractor.domain.persistence.ProductGroups.OrderType;
 import com.marksandspencer.extractor.domain.persistence.ProductRestrictions;
 import com.marksandspencer.extractor.domain.persistence.ProductSeason;
+import com.marksandspencer.extractor.domain.persistence.StrokeDescription;
 import com.marksandspencer.extractor.domain.persistence.Version;
 import com.marksandspencer.helper.product.ParserUtils;
 import org.apache.commons.lang.StringUtils;
@@ -177,7 +178,7 @@ public class I0016UpdateParser {
         product.setBarcodeIndicator(StringUtils.equalsIgnoreCase(article.getBarcodeIndicator() , "X"));
         product.setBaseTradeItemFormat(Product.BaseTradeItemFormat.fromValue(article.getBaseUoM()));
         product.setDemandPlanning(parseDemandPlanning(article.getDemandPlanning()));
-
+        product.setStrokeDesc(createStrokeDescriptions(article));
 
         if (StringUtils.isNotEmpty(article.getTotalShelfLife())) {
             product.setProductLife(createProductLife(article));
@@ -460,4 +461,22 @@ public class I0016UpdateParser {
         return 0;
     }
 
+    private List<StrokeDescription> createStrokeDescriptions(final I0016Message.Article article) {
+        final List<StrokeDescription> strokeDescriptions = new ArrayList<>();
+        if (StringUtils.isNotBlank(article.getBaseUoM())) {
+            if (notEmptyCollection(article.getUomList())) {
+                for (I0016Message.Uom uom : article.getUomList()) {
+                    if (StringUtils.equals(article.getBaseUoM(), uom.getUomName())
+                            && uom.getUoMArtText() != null
+                            && uom.getUoMArtText().getUoMArticleDesc() != null) {
+                        final StrokeDescription strokeDescription = new StrokeDescription();
+                        strokeDescription.setLanguage(article.getArticleDescription().getLangKeyIso() != null ? article.getArticleDescription().getLangKeyIso() : "EN");
+                        strokeDescription.setDescription(uom.getUoMArtText().getUoMArticleDesc());
+                        strokeDescriptions.add(strokeDescription);
+                    }
+                }
+            }
+        }
+        return strokeDescriptions;
+    }
 }
