@@ -52,12 +52,24 @@ public class ProductUpdateHandler {
             final Product existingProduct = productRepository.findByProductId(product.getProductId());
             if (productIsMoreRecentOrSameAsProduct(product, existingProduct)) {
                 saveProduct(product, existingProduct);
+                //TODO - check if status has changed from 04 to 05 and if it has send event to event hub
+                if (isSapStatusChanged(product, existingProduct)) {
+                    sendSapStatusChangeEvent();
+                }
             } else {
                 logger.info("Product not most recent Ignoring");
             }
         } finally {
             MDC.remove(LOGGING_FIELD_PRODUCTID);
         }
+    }
+
+    private boolean isSapStatusChanged(Product newProduct, Product existingProduct) {
+        return existingProduct.getStatus().equals("04") && newProduct.getStatus().equals("05");
+    }
+
+    private void sendSapStatusChangeEvent() {
+        System.out.println("************** sending a change Sap Status code Event to the event hub **************");
     }
 
     private boolean productIsMoreRecentOrSameAsProduct(final Product product, final Product comparisonProduct) {
