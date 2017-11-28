@@ -2,6 +2,7 @@ package com.marksandspencer.extractor.parser;
 
 import com.marksandspencer.extractor.domain.kafka.I0016Message;
 import com.marksandspencer.extractor.domain.persistence.Product;
+import com.marksandspencer.extractor.domain.persistence.Tax;
 import com.marksandspencer.extractor.util.I0016MessageCreatorHelper;
 import com.marksandspencer.extractor.domain.persistence.ProductGroups;
 import org.junit.Test;
@@ -14,6 +15,7 @@ import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
+import static org.junit.Assert.fail;
 
 public class I0016UpdateParserTest {
 
@@ -904,30 +906,52 @@ public class I0016UpdateParserTest {
 		assertTrue("SA".equals(resultProductList.get(0).getTax().get(0).getCountry()));
 		assertTrue(SEVEN_AS_STRING.equals(resultProductList.get(0).getTax().get(0).getInputTaxIndicator()));
 
-		assertTrue("ABC1".equals(resultProductList.get(0).getTax().get(0).getOutputTax().getOne().getCategory()));
-		assertTrue(ONE_AS_STRING.equals(resultProductList.get(0).getTax().get(0).getOutputTax().getOne().getClassification()));
-
-		assertTrue("ABC2".equals(resultProductList.get(0).getTax().get(0).getOutputTax().getTwo().getCategory()));
-		assertTrue(TWO_AS_STRING.equals(resultProductList.get(0).getTax().get(0).getOutputTax().getTwo().getClassification()));
-
-		assertTrue("ABC3".equals(resultProductList.get(0).getTax().get(0).getOutputTax().getThree().getCategory()));
-		assertTrue(THREE_AS_STRING.equals(resultProductList.get(0).getTax().get(0).getOutputTax().getThree().getClassification()));
-
-		assertTrue("ABC4".equals(resultProductList.get(0).getTax().get(0).getOutputTax().getFour().getCategory()));
-		assertTrue(FOUR_AS_STRING.equals(resultProductList.get(0).getTax().get(0).getOutputTax().getFour().getClassification()));
-
-		assertTrue("ABC5".equals(resultProductList.get(0).getTax().get(0).getOutputTax().getFive().getCategory()));
-		assertTrue(FIVE_AS_STRING.equals(resultProductList.get(0).getTax().get(0).getOutputTax().getFive().getClassification()));
-
-		assertTrue("ABC6".equals(resultProductList.get(0).getTax().get(0).getOutputTax().getSix().getCategory()));
-		assertTrue(SIX_AS_STRING.equals(resultProductList.get(0).getTax().get(0).getOutputTax().getSix().getClassification()));
-
-		assertTrue("ABC7".equals(resultProductList.get(0).getTax().get(0).getOutputTax().getSeven().getCategory()));
-		assertTrue(SEVEN_AS_STRING.equals(resultProductList.get(0).getTax().get(0).getOutputTax().getSeven().getClassification()));
+		assertValidOutputTax(resultProductList.get(0).getTax().get(0).getOutputTax());
 
 		assertTrue("CAT".equals(resultProductList.get(0).getTax().get(0).getSplitTaxRate().get(0).getCategoryValue()));
 		assertTrue(THREE_AS_STRING.equals(resultProductList.get(0).getTax().get(0).getSplitTaxRate().get(0).getClassificationValue()));
 		assertEquals(2.0, resultProductList.get(0).getTax().get(0).getSplitTaxRate().get(0).getPercentage(), 0);
+	}
+
+	private void assertValidOutputTax(List<Tax.OutputTax> outputTaxList) {
+		if (outputTaxList != null) {
+			for (Tax.OutputTax outputTax: outputTaxList) {
+				switch (outputTax.getOutputTaxType()) {
+					case 1:
+						assertTrue("ABC1".equals(outputTax.getCategory()));
+						assertTrue(ONE_AS_STRING.equals(outputTax.getClassification()));
+						break;
+					case 2:
+						assertTrue("ABC2".equals(outputTax.getCategory()));
+						assertTrue(TWO_AS_STRING.equals(outputTax.getClassification()));
+						break;
+					case 3:
+						assertTrue("ABC3".equals(outputTax.getCategory()));
+						assertTrue(THREE_AS_STRING.equals(outputTax.getClassification()));
+						break;
+					case 4:
+						assertTrue("ABC4".equals(outputTax.getCategory()));
+						assertTrue(FOUR_AS_STRING.equals(outputTax.getClassification()));
+						break;
+					case 5:
+						assertTrue("ABC5".equals(outputTax.getCategory()));
+						assertTrue(FIVE_AS_STRING.equals(outputTax.getClassification()));
+						break;
+					case 6:
+						assertTrue("ABC6".equals(outputTax.getCategory()));
+						assertTrue(SIX_AS_STRING.equals(outputTax.getClassification()));
+						break;
+					case 7:
+						assertTrue("ABC7".equals(outputTax.getCategory()));
+						assertTrue(SEVEN_AS_STRING.equals(outputTax.getClassification()));
+						break;
+					default:
+						fail("Unknown OutputTaxType");
+				}
+			}
+		} else {
+			fail("No OutputTax found");
+		}
 	}
 
 	private void validateOrderEquals(final String sapOrderType, final ProductGroups.OrderType expectedOrder) {

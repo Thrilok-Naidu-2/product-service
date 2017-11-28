@@ -290,16 +290,8 @@ public class I0016UpdateParser {
             for (I0016Message.Tax i0016Tax : article.getTax()) {
                 Tax tax = new Tax();
                 tax.setCountry(i0016Tax.getDepCtryISO());
-                Tax.OutputTax outputTax = new Tax.OutputTax();
 
-                extractOutputTax(outputTax, i0016Tax, "1", i0016Tax.getOutputTaxCat1());
-                extractOutputTax(outputTax, i0016Tax, "2", i0016Tax.getOutputTaxCat2());
-                extractOutputTax(outputTax, i0016Tax, "3", i0016Tax.getOutputTaxCat3());
-                extractOutputTax(outputTax, i0016Tax, "4", i0016Tax.getOutputTaxCat4());
-                extractOutputTax(outputTax, i0016Tax, "5", i0016Tax.getOutputTaxCat5());
-                extractOutputTax(outputTax, i0016Tax, "6", i0016Tax.getOutputTaxCat6());
-                extractOutputTax(outputTax, i0016Tax, "7", i0016Tax.getOutputTaxCat7());
-                tax.setOutputTax(outputTax);
+                tax.setOutputTax(extractOutputTax(i0016Tax));
 
                 tax.setSplitTaxRate(extractSplitRateTax(i0016Tax.getSplitRateTax()));
 
@@ -391,50 +383,68 @@ public class I0016UpdateParser {
         return splitTaxRateList;
     }
 
-    private void extractOutputTax(Tax.OutputTax outputTax, final I0016Message.Tax i0016Tax, final String typeToExtract,
-                                  final String valueOfCategory) {
-        Tax.OutputTaxType outputTaxType = new Tax.OutputTaxType();
-        if (valueOfCategory != null) {
-            switch (typeToExtract) {
-                case "1":
-                    outputTaxType.setCategory(i0016Tax.getOutputTaxCat1());
-                    outputTaxType.setClassification(i0016Tax.getOutputTaxClass1());
-                    outputTax.setOne(outputTaxType);
-                    break;
-                case "2":
-                    outputTaxType.setCategory(i0016Tax.getOutputTaxCat2());
-                    outputTaxType.setClassification(i0016Tax.getOutputTaxClass2());
-                    outputTax.setTwo(outputTaxType);
-                    break;
-                case "3":
-                    outputTaxType.setCategory(i0016Tax.getOutputTaxCat3());
-                    outputTaxType.setClassification(i0016Tax.getOutputTaxClass3());
-                    outputTax.setThree(outputTaxType);
-                    break;
-                case "4":
-                    outputTaxType.setCategory(i0016Tax.getOutputTaxCat4());
-                    outputTaxType.setClassification(i0016Tax.getOutputTaxClass4());
-                    outputTax.setFour(outputTaxType);
-                    break;
-                case "5":
-                    outputTaxType.setCategory(i0016Tax.getOutputTaxCat5());
-                    outputTaxType.setClassification(i0016Tax.getOutputTaxClass5());
-                    outputTax.setFive(outputTaxType);
-                    break;
-                case "6":
-                    outputTaxType.setCategory(i0016Tax.getOutputTaxCat6());
-                    outputTaxType.setClassification(i0016Tax.getOutputTaxClass6());
-                    outputTax.setSix(outputTaxType);
-                    break;
-                case "7":
-                    outputTaxType.setCategory(i0016Tax.getOutputTaxCat7());
-                    outputTaxType.setClassification(i0016Tax.getOutputTaxClass7());
-                    outputTax.setSeven(outputTaxType);
-                    break;
-                default:
-                    logger.info("Unrecognised OutputTaxType Ignoring: OutputTaxType:" + typeToExtract);
-            }
+    private List<Tax.OutputTax> extractOutputTax(final I0016Message.Tax i0016Tax) {
+        List<Tax.OutputTax> outputTaxList = new ArrayList<>();
+
+        Tax.OutputTax outputTax = null;
+
+        if (i0016Tax.getOutputTaxCat1() != null) {
+            outputTax = new Tax.OutputTax();
+            outputTax.setOutputTaxType(1);
+            outputTax.setCategory(i0016Tax.getOutputTaxCat1());
+            outputTax.setClassification(i0016Tax.getOutputTaxClass1());
+            outputTaxList.add(outputTax);
         }
+
+        if (i0016Tax.getOutputTaxCat2() != null) {
+            outputTax = new Tax.OutputTax();
+            outputTax.setOutputTaxType(2);
+            outputTax.setCategory(i0016Tax.getOutputTaxCat2());
+            outputTax.setClassification(i0016Tax.getOutputTaxClass2());
+            outputTaxList.add(outputTax);
+        }
+
+        if (i0016Tax.getOutputTaxCat3() != null) {
+            outputTax = new Tax.OutputTax();
+            outputTax.setOutputTaxType(3);
+            outputTax.setCategory(i0016Tax.getOutputTaxCat3());
+            outputTax.setClassification(i0016Tax.getOutputTaxClass3());
+            outputTaxList.add(outputTax);
+        }
+
+        if (i0016Tax.getOutputTaxCat4() != null) {
+            outputTax = new Tax.OutputTax();
+            outputTax.setOutputTaxType(4);
+            outputTax.setCategory(i0016Tax.getOutputTaxCat4());
+            outputTax.setClassification(i0016Tax.getOutputTaxClass4());
+            outputTaxList.add(outputTax);
+        }
+
+        if (i0016Tax.getOutputTaxCat5() != null) {
+            outputTax = new Tax.OutputTax();
+            outputTax.setOutputTaxType(5);
+            outputTax.setCategory(i0016Tax.getOutputTaxCat5());
+            outputTax.setClassification(i0016Tax.getOutputTaxClass5());
+            outputTaxList.add(outputTax);
+        }
+
+        if (i0016Tax.getOutputTaxCat6() != null) {
+            outputTax = new Tax.OutputTax();
+            outputTax.setOutputTaxType(6);
+            outputTax.setCategory(i0016Tax.getOutputTaxCat6());
+            outputTax.setClassification(i0016Tax.getOutputTaxClass6());
+            outputTaxList.add(outputTax);
+        }
+
+        if (i0016Tax.getOutputTaxCat7() != null) {
+            outputTax = new Tax.OutputTax();
+            outputTax.setOutputTaxType(7);
+            outputTax.setCategory(i0016Tax.getOutputTaxCat7());
+            outputTax.setClassification(i0016Tax.getOutputTaxClass7());
+            outputTaxList.add(outputTax);
+        }
+
+        return outputTaxList;
     }
 
     private void extractBarcode(I0016Message.Article article, final I0016Message.Uom uom, final List<String> shortCode,
