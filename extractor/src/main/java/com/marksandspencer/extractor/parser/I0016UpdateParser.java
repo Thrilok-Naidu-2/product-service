@@ -463,17 +463,15 @@ public class I0016UpdateParser {
 
     private List<StrokeDescription> createStrokeDescriptions(final I0016Message.Article article) {
         final List<StrokeDescription> strokeDescriptions = new ArrayList<>();
-        if (StringUtils.isNotBlank(article.getBaseUoM())) {
-            if (notEmptyCollection(article.getUomList())) {
-                for (I0016Message.Uom uom : article.getUomList()) {
-                    if (StringUtils.equals(article.getBaseUoM(), uom.getUomName())
-                            && uom.getUoMArtText() != null
-                            && uom.getUoMArtText().getUoMArticleDesc() != null) {
-                        final StrokeDescription strokeDescription = new StrokeDescription();
-                        strokeDescription.setLanguage(article.getArticleDescription().getLangKeyIso() != null ? article.getArticleDescription().getLangKeyIso() : "EN");
-                        strokeDescription.setDescription(uom.getUoMArtText().getUoMArticleDesc());
-                        strokeDescriptions.add(strokeDescription);
-                    }
+        if (StringUtils.isNotBlank(article.getBaseUoM()) && notEmptyCollection(article.getUomList())) {
+            for (I0016Message.Uom uom : article.getUomList()) {
+                if (StringUtils.equals(article.getBaseUoM(), uom.getUomName())
+                        && uom.getUoMArtText() != null
+                        && uom.getUoMArtText().getUoMArticleDesc() != null) {
+                    final StrokeDescription strokeDescription = new StrokeDescription();
+                    strokeDescription.setLanguage(article.getArticleDescription().getLangKeyIso() != null ? article.getArticleDescription().getLangKeyIso() : "EN");
+                    strokeDescription.setDescription(uom.getUoMArtText().getUoMArticleDesc());
+                    strokeDescriptions.add(strokeDescription);
                 }
             }
         }
