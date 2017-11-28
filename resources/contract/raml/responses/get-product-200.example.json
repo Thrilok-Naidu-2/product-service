@@ -181,17 +181,6 @@
     },
 
     {
-      "country" : "BG",
-      "outputTax" : {
-        "one" : {
-          "category" : "MWST",
-          "classification" : "1"
-        }
-      },
-      "splitTaxRate" : []
-    },
-
-    {
       "country" : "ZA",
       "outputTax" : [
         {
