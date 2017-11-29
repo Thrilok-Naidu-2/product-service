@@ -47,6 +47,7 @@ import java.util.Map;
         "baseTradeItemFormat",
         "demandPlanning",
         "version",
+        "tax",
         "groups",
         "strokeDesc"
         })
@@ -74,6 +75,7 @@ import java.util.Map;
         "baseTradeItemFormat",
         "demandPlanning",
         "version",
+        "tax",
         "groups",
         "strokeDesc"
         })
@@ -161,8 +163,6 @@ public class Product {
     @JsonProperty
     private ConsumerInformation consumerInformation;
 
-
-
     @JsonProperty
     private ProductRestrictions productRestrictions;
 
@@ -190,6 +190,9 @@ public class Product {
 
     @JsonProperty
     private ProductGroups groups;
+
+    @JsonProperty
+    private List<Tax> tax;
 
     @JsonProperty
     private List<StrokeDescription> strokeDesc;
@@ -394,6 +397,14 @@ public class Product {
         this.groups = groups;
     }
 
+    public List<Tax> getTax() {
+        return tax;
+    }
+
+    public void setTax(List<Tax> tax) {
+        this.tax = tax;
+    }
+
     public List<StrokeDescription> getStrokeDesc() {
         return strokeDesc;
     }
@@ -441,6 +452,7 @@ public class Product {
                 .append(demandPlanning, product.demandPlanning)
                 .append(version, product.version)
                 .append(groups, product.groups)
+                .append(tax, product.tax)
                 .append(strokeDesc, product.strokeDesc)
                 .isEquals();
     }
@@ -475,6 +487,7 @@ public class Product {
                 .append(demandPlanning)
                 .append(version)
                 .append(groups)
+                .append(tax)
                 .append(strokeDesc)
                 .toHashCode();
     }
@@ -507,6 +520,7 @@ public class Product {
                 + ", baseTradeItemFormat='" + baseTradeItemFormat + '\''
                 + ", productLife='" + productLife + '\''
                 + ", version='" + version + '\''
+                + ", tax='" + tax + '\''
                 + ", groups='" + groups + '\''
                 + ", strokeDesc='" + strokeDesc + '\''
                 + '}';
