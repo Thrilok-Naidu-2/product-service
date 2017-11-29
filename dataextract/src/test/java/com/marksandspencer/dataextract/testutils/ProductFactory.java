@@ -7,6 +7,7 @@ import com.marksandspencer.dataextract.domain.Season;
 import com.marksandspencer.dataextract.domain.Tax;
 import com.marksandspencer.dataextract.domain.Version;
 import com.marksandspencer.dataextract.domain.ProductGroups;
+import com.marksandspencer.dataextract.domain.StrokeDescription;
 
 import java.time.Instant;
 import java.util.ArrayList;
@@ -168,6 +169,11 @@ public class ProductFactory {
 		ProductGroups groups = new ProductGroups();
 		groups.setOrder(ProductGroups.OrderType.DEPOSIT_PAID);
 		product.setGroups(groups);
+		List<StrokeDescription> strokeDescriptions = new ArrayList<StrokeDescription>();
+		StrokeDescription strokeDescription = new StrokeDescription();
+		strokeDescription.setDescription("PANA PTX60 H/THEA");
+		strokeDescription.setLanguage("EN");
+		strokeDescriptions.add(strokeDescription);
 		return product;
 	}
 }

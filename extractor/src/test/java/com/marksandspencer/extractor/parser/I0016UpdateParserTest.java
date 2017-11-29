@@ -59,6 +59,10 @@ public class I0016UpdateParserTest {
 
 	private static final String SEVEN_AS_STRING = "7";
 
+	private static final String DIS = "DIS";
+
+	private static final String SAMPLE_STROKE_DESCRIPTION = "1136  PANA PTX60 H/THEA";
+
 	@Test
 	public void checkOutletIsNFromEmpty() {
 		final I0016Message sapMessage = I0016MessageCreatorHelper.createBareMinimumI0016Message();
@@ -959,5 +963,55 @@ public class I0016UpdateParserTest {
 		sapMessageOrderType.getPayload().getArticleHeader().getArticle().get(0).setOrderType(sapOrderType);
 		final List<Product> resultProductListOrderType = i0016UpdateParser.parseMessage(sapMessageOrderType);
 		assertEquals(expectedOrder, resultProductListOrderType.get(0).getGroups().getOrder());
+	}
+
+	@Test
+	public void shouldCorrectlySetStrokeDesc() {
+		final List<Product> resultProductList = getProductListWithStrokeDescription("FR", SAMPLE_STROKE_DESCRIPTION, EA, EA);
+		assertEquals("FR", resultProductList.get(0).getStrokeDesc().get(0).getLanguage());
+		assertEquals(SAMPLE_STROKE_DESCRIPTION, resultProductList.get(0).getStrokeDesc().get(0).getDescription());
+	}
+
+	@Test
+	public void shouldCorrectlySetDefaultStrokeDescLanguage() {
+		final List<Product> resultProductListWithDefaultStrokeLang = getProductListWithStrokeDescription(null, SAMPLE_STROKE_DESCRIPTION, EA, EA);
+		assertEquals("EN", resultProductListWithDefaultStrokeLang.get(0).getStrokeDesc().get(0).getLanguage());
+		assertEquals(SAMPLE_STROKE_DESCRIPTION, resultProductListWithDefaultStrokeLang.get(0).getStrokeDesc().get(0).getDescription());
+	}
+
+	@Test
+	public void shouldNotSetStrokeDescWhenUomNameDoesNotMatchBaseUom() {
+		final List<Product> resultProductListEmpty = getProductListWithStrokeDescription(null, SAMPLE_STROKE_DESCRIPTION, EA, DIS);
+		assertTrue(resultProductListEmpty.get(0).getStrokeDesc().isEmpty());
+	}
+
+	private List<Product> getProductListWithStrokeDescription(String articleLanguage, String uomArticleDesctiption, String uomName, String baseUoM) {
+		final I0016Message sapMessage = I0016MessageCreatorHelper.createBareMinimumI0016Message();
+		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setBaseUoM(baseUoM);
+		final I0016Message.ArticleDescription articleDescription = new I0016Message.ArticleDescription();
+		articleDescription.setLangKeyIso(articleLanguage);
+		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setArticleDescription(articleDescription);
+
+		final List<I0016Message.Uom> uomList = new ArrayList<>();
+
+		I0016Message.Ean ean = new I0016Message.Ean();
+		ean.setIntlArticleNo("123456");
+		ean.setIntlArticleNoCat(Z1);
+		List<I0016Message.Ean> eanList = new ArrayList<>();
+		eanList.add(ean);
+
+		final I0016Message.Uom uomDIS = new I0016Message.Uom();
+		uomDIS.setUomName(uomName);
+		final I0016Message.UoMArtText uoMArtTextDIS = new I0016Message.UoMArtText();
+		uoMArtTextDIS.setUoMArticleDesc(uomArticleDesctiption);
+		uoMArtTextDIS.setLangKeyIso(articleLanguage);
+		uomDIS.setUoMArtText(uoMArtTextDIS);
+		uomDIS.setEan(eanList);
+		uomList.add(uomDIS);
+
+		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setUomList(uomList);
+
+		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
+		return resultProductList;
 	}
 }

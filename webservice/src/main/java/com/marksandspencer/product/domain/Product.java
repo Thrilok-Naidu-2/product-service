@@ -51,7 +51,8 @@ import java.util.Map;
         "demandPlanning",
         "version",
         "tax",
-        "groups"
+        "groups",
+        "strokeDesc"
         })
 
 
@@ -143,6 +144,9 @@ public class Product {
 
     @JsonProperty
     private List<Tax> tax;
+
+    @JsonProperty
+    private List<StrokeDescription> strokeDesc;
 
     public ProductGroups getGroups() {
         return groups;
@@ -336,6 +340,14 @@ public class Product {
         this.productLife = productLife;
     }
 
+    public List<StrokeDescription> getStrokeDesc() {
+        return strokeDesc;
+    }
+
+    public void setStrokeDesc(List<StrokeDescription> strokeDesc) {
+        this.strokeDesc = strokeDesc;
+    }
+
     @Override
     public boolean equals(final Object o) {
         if (this == o) {
@@ -373,6 +385,7 @@ public class Product {
                 .append(demandPlanning, product.demandPlanning)
                 .append(groups, product.groups)
                 .append(tax, product.tax)
+                .append(strokeDesc, product.strokeDesc)
                 .isEquals();
     }
 
@@ -403,6 +416,7 @@ public class Product {
                 .append(demandPlanning)
                 .append(groups)
                 .append(tax)
+                .append(strokeDesc)
                 .toHashCode();
     }
 
@@ -433,6 +447,7 @@ public class Product {
                 + ", demandPlanning" + demandPlanning + '\''
                 + ", tax='" + tax + '\''
                 + ", groups" + groups + '\''
+                + ", strokeDesc" + strokeDesc + '\''
                 + '}';
     }
 

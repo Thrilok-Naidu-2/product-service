@@ -51,7 +51,8 @@ import java.util.Map;
         "baseTradeItemFormat",
         "version",
         "tax",
-        "groups"
+        "groups",
+        "strokeDesc"
         })
 @Document(collection = "#{applicationConfig.getCollectionName()}")
 public class Product {
@@ -151,6 +152,9 @@ public class Product {
 
     @JsonProperty
     private List<Tax> tax;
+
+    @JsonProperty
+    private List<StrokeDescription> strokeDesc;
 
     public BaseTradeItemFormat getBaseTradeItemFormat() {
         return baseTradeItemFormat;
@@ -392,6 +396,7 @@ public class Product {
                 .append(version, product.version)
                 .append(groups, product.groups)
                 .append(tax, product.tax)
+                .append(strokeDesc, product.strokeDesc)
                 .isEquals();
     }
 
@@ -424,6 +429,7 @@ public class Product {
                 .append(version)
                 .append(groups)
                 .append(tax)
+                .append(strokeDesc)
                 .toHashCode();
     }
 
@@ -456,6 +462,7 @@ public class Product {
                 + ", version='" + version + '\''
                 + ", tax='" + tax + '\''
                 + ", groups='" + groups + '\''
+                + ", strokeDesc='" + strokeDesc + '\''
                 + '}';
     }
 
