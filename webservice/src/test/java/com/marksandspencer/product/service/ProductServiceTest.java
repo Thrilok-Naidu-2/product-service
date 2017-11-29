@@ -187,7 +187,6 @@ public class ProductServiceTest {
 		assertThat(product.getTax().get(0).getOutputTax().get(0).getCategory(), is(CATEGORY_MWST));
 		assertThat(product.getTax().get(0).getOutputTax().get(2).getCategory(), is(CATEGORY_JTX1));
 		assertThat(product.getTax().get(0).getOutputTax().get(0).getClassification(), is(ONE));
-	}
 		assertThat(product.getStrokeDesc().get(0).getLanguage(), is("EN"));
 		assertThat(product.getStrokeDesc().get(0).getDescription(), is("PANA PTX60 H/THEA"));
     }
