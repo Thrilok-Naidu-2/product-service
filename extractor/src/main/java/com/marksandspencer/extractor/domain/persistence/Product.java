@@ -47,6 +47,7 @@ import java.util.Map;
         "baseTradeItemFormat",
         "demandPlanning",
         "version",
+        "tax",
         "groups"
         })
 @XmlType(propOrder =
@@ -73,6 +74,7 @@ import java.util.Map;
         "baseTradeItemFormat",
         "demandPlanning",
         "version",
+        "tax",
         "groups"
         })
 @XmlRootElement(name = "Article")
@@ -159,8 +161,6 @@ public class Product {
     @JsonProperty
     private ConsumerInformation consumerInformation;
 
-
-
     @JsonProperty
     private ProductRestrictions productRestrictions;
 
@@ -188,6 +188,9 @@ public class Product {
 
     @JsonProperty
     private ProductGroups groups;
+
+    @JsonProperty
+    private List<Tax> tax;
 
     public String getProductId() {
         return productId;
@@ -389,6 +392,14 @@ public class Product {
         this.groups = groups;
     }
 
+    public List<Tax> getTax() {
+        return tax;
+    }
+
+    public void setTax(List<Tax> tax) {
+        this.tax = tax;
+    }
+
     @Override
     public boolean equals(final Object o) {
         if (this == o) {
@@ -428,6 +439,7 @@ public class Product {
                 .append(demandPlanning, product.demandPlanning)
                 .append(version, product.version)
                 .append(groups, product.groups)
+                .append(tax, product.tax)
                 .isEquals();
     }
 
@@ -461,6 +473,7 @@ public class Product {
                 .append(demandPlanning)
                 .append(version)
                 .append(groups)
+                .append(tax)
                 .toHashCode();
     }
 
@@ -492,6 +505,7 @@ public class Product {
                 + ", baseTradeItemFormat='" + baseTradeItemFormat + '\''
                 + ", productLife='" + productLife + '\''
                 + ", version='" + version + '\''
+                + ", tax='" + tax + '\''
                 + ", groups='" + groups + '\''
                 + '}';
     }
