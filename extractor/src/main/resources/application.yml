@@ -108,10 +108,6 @@ spring:
   profiles: dev
   data:
     mongodb:
-#      host: registry-account-01.documents.azure.com
-#      port: 10250
-#      username: registry-account-01
-#      collectionName: Product_V1
       host: dev-es-azure-eun-0001-shard-00-00-o2trl.azure.mongodb.net
       port: 27017
       username: botman
@@ -138,20 +134,22 @@ spring:
   profiles: prod
   data:
     mongodb:
-      host: es-prod-eun-mongodb-0001.documents.azure.com
-      port: 10255
-      username: es-prod-eun-mongodb-0001
-      database: prodDB
-      collectionName: Product_Run5
+      host: prod-es-azure-eun-0001-shard-00-00-o2trl.azure.mongodb.net
+      port: 27017
+      username: botman
+      database: prod-es-0001
+      authentication-database: admin
+      collectionName: Product
 
 security:
   azureConn: true
 
 kafka:
-  bootstrap-server: preprod-eun-kafka-0001.northeurope.cloudapp.azure.com:9092
+#  bootstrap-server: preprod-eun-kafka-0001.northeurope.cloudapp.azure.com:9092
+  bootstrap-server: prod-eun-kafka-pip-0001.northeurope.cloudapp.azure.com:9092
   timeout: 10000
   topic: I0016
-  group: productextractor_06_restart
+  group: productextractor_001
   concurrency: 2
   handler:
     baseProductUrl: product-service.prod.services.mnscorp.net
