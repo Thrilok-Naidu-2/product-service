@@ -542,6 +542,88 @@
             }
           }
         },
+        "tax": {
+          "description": "tax classification and category of the product",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "country": {
+                "description": "Country where tax rates apply ISO2. Tax rates apply per country",
+                "type": "string",
+                "minLength": 2,
+                "maxLength": 2
+              },
+              "outputTax": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "outputTaxType": {
+                      "description": "Reference number - Mapped from I0016/Header/Article/Tax/OutputTaxCategory*, where * is the reference number",
+                      "type": "number"
+                    },
+                    "category": {
+                      "description": "Identification of the type of duty or tax or fee applicable to the trade item. This will vary by target market. http://www.gs1.org/gdsn/local-code-lists. Mapped from I0016/Header/Article/Tax/OutputTaxCategory*, where * matches the number in the array",
+                      "type": "string",
+                      "maxLength": 4
+                    },
+                    "classification": {
+                      "description": "Depicts the applicability of the tax rate or amount for a trade item for example zero, low or exempt. Multiple are used when setting up split tax rates. Mapped from I0016/Header/Article/Tax/OutputTaxClassification*, where * matches the number in the array",
+                      "type": "string",
+                      "maxLength": 1
+                    }
+                  },
+                  "required": [
+                    "outputTaxType",
+                    "category",
+                    "classification"
+                  ]
+                }
+              },
+              "splitTaxRate": {
+                "description": "Used to define split tax rates",
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "categoryValue": {
+                      "description": "Mapped from I0016/Header/Article/Tax/SplitRateTax/TaxCategory for each instance",
+                      "type": "string",
+                      "maxLength": 4
+                    },
+                    "classificationValue": {
+                      "description": "Mapped from I0016/Header/Article/Tax/SplitRateTax/TaxClassification for each instance",
+                      "type": "string",
+                      "maxLength": 1
+                    },
+                    "percentage": {
+                      "description": "percentage of classification value that is used to calculate the splitrate tax. Mapped from I0016/Header/Article/Tax/SplitRateTax/ProductPercentage",
+                      "type": "number"
+                    }
+                  },
+                  "required": [
+                    "categoryValue",
+                    "classificationValue",
+                    "percentage"
+                  ]
+                }
+              },
+              "inputTaxIndicator": {
+                "description": "Mapped from I0016/Header/Article/Tax/InputTaxInd for correct country",
+                "type": "string",
+                "maxLength": 1
+              },
+              "agencyCode": {
+                "description": "Identifies the agency responsible for the tax code list, for example 96 (CA, Revenue Canada, Customs and Excise). ",
+                "type": "string"
+              }
+            },
+            "required": [
+              "country"
+            ]
+          }
+        },
         "strokeDesc": {
           "description": "Tactical - as we should have a style and colour grouping. This is  the description of the parent storke ",
           "type": "array",
@@ -645,6 +727,9 @@
         "groups": {
           "$ref": "#/definitions/product/definitions/groups"
         },
+        "tax": {
+          "$ref": "#/definitions/product/definitions/tax"
+        },
         "strokeDesc": {
           "$ref": "#/definitions/product/definitions/strokeDesc"
         }
@@ -658,7 +743,8 @@
         "productDescriptions",
         "merchandiseCat",
         "hierarchyLevel8",
-        "status"
+        "status",
+        "tax"
       ]
     }
   },
