@@ -4,6 +4,7 @@ import com.marksandspencer.extractor.domain.kafka.I0016Message;
 import com.marksandspencer.extractor.domain.persistence.Product;
 import com.marksandspencer.extractor.parser.I0016UpdateParser;
 import com.marksandspencer.extractor.repository.ProductRepository;
+import com.marksandspencer.location.service.EventHubService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.slf4j.MDC;
@@ -20,6 +21,9 @@ public class ProductUpdateHandler {
     private static final String LOGGING_FIELD_PRODUCTID = "productID";
 
     private final Logger logger = LoggerFactory.getLogger(this.getClass());
+
+    @Autowired
+    private EventHubService eventHubService;
 
     @Autowired
     private ProductRepository productRepository;
@@ -52,10 +56,6 @@ public class ProductUpdateHandler {
             final Product existingProduct = productRepository.findByProductId(product.getProductId());
             if (productIsMoreRecentOrSameAsProduct(product, existingProduct)) {
                 saveProduct(product, existingProduct);
-                //TODO - check if status has changed from 04 to 05 and if it has send event to event hub
-                if (isSapStatusChanged(product, existingProduct)) {
-                    sendSapStatusChangeEvent();
-                }
             } else {
                 logger.info("Product not most recent Ignoring");
             }
@@ -64,13 +64,7 @@ public class ProductUpdateHandler {
         }
     }
 
-    private boolean isSapStatusChanged(Product newProduct, Product existingProduct) {
-        return existingProduct.getStatus().equals("04") && newProduct.getStatus().equals("05");
-    }
 
-    private void sendSapStatusChangeEvent() {
-        System.out.println("************** sending a change Sap Status code Event to the event hub **************");
-    }
 
     private boolean productIsMoreRecentOrSameAsProduct(final Product product, final Product comparisonProduct) {
         if (comparisonProduct == null) {
@@ -91,6 +85,7 @@ public class ProductUpdateHandler {
             logger.info("Product exists in database and will be updated");
         }
         saveProduct(product);
+
         productEventHandler.process(product, existingProduct);
     }
 

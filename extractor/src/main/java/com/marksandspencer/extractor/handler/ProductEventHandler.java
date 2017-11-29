@@ -38,20 +38,29 @@ public class ProductEventHandler {
     private EventHubService eventHubService;
 
     public void process(final Product product, final Product existingProduct) {
-        if (shouldSendEventForProduct(existingProduct)) {
+        if (shouldSendStatusChangedEvent(product, existingProduct)) {
             sendEvent(product, existingProduct);
         }
     }
 
     public void sendEvent(final Product product, final Product existingProduct) {
         final ProductUpdateEvent event = buildUpdateEvent(product, existingProduct);
-        if (shouldSendEvent(event)) {
-            emitUpdateEvent(event);
-        }
+        emitUpdateEvent(event);
     }
 
-    private boolean shouldSendEventForProduct(final Product existingProduct) {
-        return existingProduct != null;
+    private boolean shouldSendStatusChangedEvent(Product product, Product existingProduct) {
+        return existingProduct != null; //&& isSapStatusChanged(product, existingProduct);
+        // TODO - some logic here for the events that should be saved
+        //TODO - check if status has changed from 04 to 05 and if it has send event to event hub
+
+    }
+
+    private boolean isSapStatusChanged(Product newProduct, Product existingProduct) {
+        return existingProduct.getStatus().equals("04") && newProduct.getStatus().equals("05");
+    }
+
+    private void sendSapStatusChangeEvent() {
+        System.out.println("************** sending a change Sap Status code Event to the event hub **************");
     }
 
     private boolean shouldSendEvent(final ProductUpdateEvent event) {
@@ -111,7 +120,7 @@ public class ProductEventHandler {
             objectNode.set("event" , new POJONode(event));
 
             final String eventString = mapper.writeValueAsString(objectNode);
-//            eventHubService.sendEvent(eventString);
+            eventHubService.sendEvent(eventString);
 
 
         } catch (Exception e) {
