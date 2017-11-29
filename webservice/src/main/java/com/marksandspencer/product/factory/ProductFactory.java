@@ -318,21 +318,21 @@ public class ProductFactory {
         outputTaxTwo.setCategory(categoryMwst);
         outputTaxTwo.setClassification(one);
 
-		Tax.OutputTax outputTaxThree = new Tax.OutputTax();
-		outputTaxThree.setOutputTaxType(3);
-		outputTaxThree.setCategory(categoryJTX1);
-		outputTaxThree.setClassification(one);
+        Tax.OutputTax outputTaxThree = new Tax.OutputTax();
+        outputTaxThree.setOutputTaxType(3);
+        outputTaxThree.setCategory(categoryJTX1);
+        outputTaxThree.setClassification(one);
 
-		Tax.OutputTax outputTaxFour = new Tax.OutputTax();
-		outputTaxFour.setOutputTaxType(4);
-		outputTaxFour.setCategory(categoryJTX1);
-		outputTaxFour.setClassification(one);
+        Tax.OutputTax outputTaxFour = new Tax.OutputTax();
+        outputTaxFour.setOutputTaxType(4);
+        outputTaxFour.setCategory(categoryJTX1);
+        outputTaxFour.setClassification(one);
 
-		List<Tax.OutputTax> outputTaxList = new  ArrayList<Tax.OutputTax>(1);
-		outputTaxList.add(outputTaxOne);
-		outputTaxList.add(outputTaxTwo);
-		outputTaxList.add(outputTaxThree);
-		outputTaxList.add(outputTaxFour);
+        List<Tax.OutputTax> outputTaxList = new  ArrayList<Tax.OutputTax>(1);
+        outputTaxList.add(outputTaxOne);
+        outputTaxList.add(outputTaxTwo);
+        outputTaxList.add(outputTaxThree);
+        outputTaxList.add(outputTaxFour);
         tax.setOutputTax(outputTaxList);
 
         final List<Tax.SplitTaxRate> splitTaxRates = new ArrayList<>(1);
