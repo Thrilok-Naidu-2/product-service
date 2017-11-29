@@ -302,23 +302,21 @@ public class ProductFactory {
         final List<Tax> taxList = new ArrayList<>(1);
         Tax tax = new Tax();
         final String countryGB = "GB";
-		final String code = "Code";
-		final String one = "1";
-		final String categoryMwst = "MWST";
-		final String categoryJTX1 = "JTX1";
+        final String one = "1";
+        final String categoryMwst = "MWST";
+        final String categoryJTX1 = "JTX1";
         tax.setCountry(countryGB);
-        tax.setAgencyCode(code);
         tax.setInputTaxIndicator(one);
 
         Tax.OutputTax outputTaxOne = new Tax.OutputTax();
         outputTaxOne.setOutputTaxType(1);
         outputTaxOne.setCategory(categoryMwst);
-		outputTaxOne.setClassification(one);
+        outputTaxOne.setClassification(one);
 
-		Tax.OutputTax outputTaxTwo = new Tax.OutputTax();
-		outputTaxTwo.setOutputTaxType(2);
-		outputTaxTwo.setCategory(categoryMwst);
-		outputTaxTwo.setClassification(one);
+        Tax.OutputTax outputTaxTwo = new Tax.OutputTax();
+        outputTaxTwo.setOutputTaxType(2);
+        outputTaxTwo.setCategory(categoryMwst);
+        outputTaxTwo.setClassification(one);
 
 		Tax.OutputTax outputTaxThree = new Tax.OutputTax();
 		outputTaxThree.setOutputTaxType(3);
