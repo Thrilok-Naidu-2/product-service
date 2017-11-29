@@ -4,6 +4,7 @@ import com.marksandspencer.dataextract.domain.Product;
 import com.marksandspencer.dataextract.domain.ProductCustomTax;
 import com.marksandspencer.dataextract.domain.ProductRestrictions;
 import com.marksandspencer.dataextract.domain.Season;
+import com.marksandspencer.dataextract.domain.Tax;
 import com.marksandspencer.dataextract.domain.Version;
 import com.marksandspencer.dataextract.domain.ProductGroups;
 import com.marksandspencer.dataextract.domain.StrokeDescription;
@@ -138,6 +139,33 @@ public class ProductFactory {
 
 		versions.add(version);
 		product.setVersion(versions);
+
+		List<Tax> taxes = new ArrayList<>();
+		Tax tax = new Tax();
+
+		tax.setCountry("GB");
+
+		List<Tax.OutputTax> outputTaxList = new ArrayList<>();
+		Tax.OutputTax outputTax = new Tax.OutputTax();
+		outputTax.setOutputTaxType(1);
+		outputTax.setClassification("A");
+		outputTax.setCategory("ABCD");
+
+		outputTaxList.add(outputTax);
+		tax.setOutputTax(outputTaxList);
+
+
+		List<Tax.SplitTaxRate> splitTaxRateList = new ArrayList<>();
+		Tax.SplitTaxRate splitTaxRate = new Tax.SplitTaxRate();
+		splitTaxRate.setCategoryValue("ABCD");
+		splitTaxRate.setClassificationValue("B");
+		splitTaxRate.setPercentage(2.0);
+
+		splitTaxRateList.add(splitTaxRate);
+		tax.setSplitTaxRate(splitTaxRateList);
+
+		taxes.add(tax);
+		product.setTax(taxes);
 		ProductGroups groups = new ProductGroups();
 		groups.setOrder(ProductGroups.OrderType.DEPOSIT_PAID);
 		product.setGroups(groups);
