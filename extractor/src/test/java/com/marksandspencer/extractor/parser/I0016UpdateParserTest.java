@@ -338,7 +338,9 @@ public class I0016UpdateParserTest {
 		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setBaseUoM(EA);
 		final I0016Message.ArticleDescription articleDescription = new I0016Message.ArticleDescription();
 		articleDescription.setArticleDesc("This is Long Desc");
-		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setArticleDescription(articleDescription);
+		final List<I0016Message.ArticleDescription> articleDescriptions = new ArrayList<>();
+		articleDescriptions.add(articleDescription);
+		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setArticleDescription(articleDescriptions);
 		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setUomList(uomList);
 
 		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
@@ -673,7 +675,9 @@ public class I0016UpdateParserTest {
 		uomList.add(uom);
 		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setBaseUoM(EA);
 		final I0016Message.ArticleDescription articleDescription = new I0016Message.ArticleDescription();
-		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setArticleDescription(articleDescription);
+		final List<I0016Message.ArticleDescription> articleDescriptions = new ArrayList<>();
+		articleDescriptions.add(articleDescription);
+		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setArticleDescription(articleDescriptions);
 		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setUomList(uomList);
 
 		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setNetContents(ONE_AS_STRING);
@@ -777,7 +781,9 @@ public class I0016UpdateParserTest {
 		uomList.add(uom);
 		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setBaseUoM(EA);
 		final I0016Message.ArticleDescription articleDescription = new I0016Message.ArticleDescription();
-		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setArticleDescription(articleDescription);
+		final List<I0016Message.ArticleDescription> articleDescriptions = new ArrayList<>();
+		articleDescriptions.add(articleDescription);
+		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setArticleDescription(articleDescriptions);
 		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setUomList(uomList);
 
 		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
@@ -820,7 +826,9 @@ public class I0016UpdateParserTest {
 		uomList.add(uom);
 		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setBaseUoM(EA);
 		final I0016Message.ArticleDescription articleDescription = new I0016Message.ArticleDescription();
-		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setArticleDescription(articleDescription);
+		final List<I0016Message.ArticleDescription> articleDescriptions = new ArrayList<>();
+		articleDescriptions.add(articleDescription);
+		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setArticleDescription(articleDescriptions);
 		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setUomList(uomList);
 
 		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
@@ -902,7 +910,9 @@ public class I0016UpdateParserTest {
 		taxList.add(tax);
 
 		final I0016Message.ArticleDescription articleDescription = new I0016Message.ArticleDescription();
-		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setArticleDescription(articleDescription);
+		final List<I0016Message.ArticleDescription> articleDescriptions = new ArrayList<>();
+		articleDescriptions.add(articleDescription);
+		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setArticleDescription(articleDescriptions);
 		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setTax(taxList);
 
 		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
@@ -990,7 +1000,9 @@ public class I0016UpdateParserTest {
 		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setBaseUoM(baseUoM);
 		final I0016Message.ArticleDescription articleDescription = new I0016Message.ArticleDescription();
 		articleDescription.setLangKeyIso(articleLanguage);
-		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setArticleDescription(articleDescription);
+		final List<I0016Message.ArticleDescription> articleDescriptions = new ArrayList<>();
+		articleDescriptions.add(articleDescription);
+		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setArticleDescription(articleDescriptions);
 
 		final List<I0016Message.Uom> uomList = new ArrayList<>();
 
@@ -1013,5 +1025,16 @@ public class I0016UpdateParserTest {
 
 		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
 		return resultProductList;
+	}
+
+	@Test
+	public void shouldNotThrowErrorFromNull() {
+		final I0016Message sapMessage = I0016MessageCreatorHelper.createBareMinimumI0016Message();
+		// This message has no reference to any demand planning attributes so empty list at least is expected.
+		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setDemandPlanning(null);
+
+		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
+
+		assertEquals(0, resultProductList.get(0).getDemandPlanning().size());
 	}
 }
