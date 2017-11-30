@@ -214,6 +214,9 @@ public class I0016UpdateParser {
     }
 
     private List<Product.DemandPlanning> parseDemandPlanning(final List<I0016Message.DemandPlanning> unparsedDemandPlanning) {
+        if (unparsedDemandPlanning == null) {
+            return new ArrayList<Product.DemandPlanning>(0);
+        }
         return unparsedDemandPlanning.stream().filter(demandPlanning -> isValidCountry(demandPlanning.getCountry())).map(validDemandPlanning -> createProductDemandPlanning(validDemandPlanning)).collect(Collectors.toList());
     }
 
