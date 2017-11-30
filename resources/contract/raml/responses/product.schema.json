@@ -646,7 +646,8 @@
               "language",
               "description"
             ]
-          },
+          }
+        },
           "storeDisplaySales": {
             "description": "defines attributes for the store display or means of sale",
             "type": "object",
