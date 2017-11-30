@@ -139,7 +139,15 @@ public class ProductServiceTest {
 
 	private ProductService productService;
 
-	@Before
+    private static final String COUNTRY_GB = "GB";
+
+    private static final String CATEGORY_MWST = "MWST";
+
+    private static final String ONE = "1";
+
+    private static final String CATEGORY_JTX1 = "JTX1";
+
+    @Before
 	public void setup() {
 		productService = new ProductServiceImpl(productRepository);
 	}
@@ -176,7 +184,14 @@ public class ProductServiceTest {
 		assertThat(product.isEcomExclusive(), is(false));
 		assertThat(product.getBaseTradeItemFormat(), is(Product.BaseTradeItemFormat.EA));
 		assertThat(product.getGroups().getOrder(), is(ProductGroups.OrderType.NORMAL));
-		assertThat(product.getStoreDisplaySales().getDisplayMethod(), is(StoreDisplaySales.DisplayMethod.UNIT));
+        assertThat(product.getTax().get(0).getCountry(), is(COUNTRY_GB));
+        assertThat(product.getTax().get(0).getOutputTax().get(0).getCategory(), is(CATEGORY_MWST));
+        assertThat(product.getTax().get(0).getOutputTax().get(2).getCategory(), is(CATEGORY_JTX1));
+        assertThat(product.getTax().get(0).getOutputTax().get(0).getClassification(), is(ONE));
+        assertThat(product.getStrokeDesc().get(0).getLanguage(), is("EN"));
+        assertThat(product.getStrokeDesc().get(0).getDescription(), is("PANA PTX60 H/THEA"));
+        assertThat(product.getStoreDisplaySales().getDisplayMethod(), is(StoreDisplaySales.DisplayMethod.UNIT));
+
     }
 
 	@Test

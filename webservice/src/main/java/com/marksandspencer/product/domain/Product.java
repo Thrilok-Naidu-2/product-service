@@ -50,7 +50,9 @@ import java.util.Map;
         "productLife",
         "demandPlanning",
         "version",
+        "tax",
         "groups",
+        "strokeDesc",
         "storeDisplaySales"
         })
 
@@ -142,6 +144,12 @@ public class Product {
     private ProductGroups groups;
 
     @JsonProperty
+    private List<Tax> tax;
+
+    @JsonProperty
+    private List<StrokeDescription> strokeDesc;
+
+    @JsonProperty
     private StoreDisplaySales storeDisplaySales;
 
     public ProductGroups getGroups() {
@@ -150,6 +158,14 @@ public class Product {
 
     public void setGroups(ProductGroups groups) {
         this.groups = groups;
+    }
+
+    public List<Tax> getTax() {
+        return tax;
+    }
+
+    public void setTax(List<Tax> tax) {
+        this.tax = tax;
     }
 
     public String getProductId() {
@@ -328,6 +344,14 @@ public class Product {
         this.productLife = productLife;
     }
 
+    public List<StrokeDescription> getStrokeDesc() {
+        return strokeDesc;
+    }
+
+    public void setStrokeDesc(List<StrokeDescription> strokeDesc) {
+        this.strokeDesc = strokeDesc;
+    }
+
     public StoreDisplaySales getStoreDisplaySales() {
         return storeDisplaySales;
     }
@@ -372,6 +396,8 @@ public class Product {
                 .append(productLife, product.productLife)
                 .append(demandPlanning, product.demandPlanning)
                 .append(groups, product.groups)
+                .append(tax, product.tax)
+                .append(strokeDesc, product.strokeDesc)
                 .append(storeDisplaySales, product.storeDisplaySales)
                 .isEquals();
     }
@@ -402,6 +428,8 @@ public class Product {
                 .append(productLife)
                 .append(demandPlanning)
                 .append(groups)
+                .append(tax)
+                .append(strokeDesc)
                 .append(storeDisplaySales)
                 .toHashCode();
     }
@@ -431,7 +459,9 @@ public class Product {
                 + ", baseTradeItemFormat" + baseTradeItemFormat + '\''
                 + ", productLife" + productLife + '\''
                 + ", demandPlanning" + demandPlanning + '\''
+                + ", tax='" + tax + '\''
                 + ", groups" + groups + '\''
+                + ", strokeDesc" + strokeDesc + '\''
                 + ", storeDisplaySales" + storeDisplaySales + '\''
                 + '}';
     }

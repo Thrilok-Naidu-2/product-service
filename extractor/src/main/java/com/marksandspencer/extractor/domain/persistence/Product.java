@@ -47,7 +47,9 @@ import java.util.Map;
         "baseTradeItemFormat",
         "demandPlanning",
         "version",
+        "tax",
         "groups",
+        "strokeDesc",
         "storeDisplaySales"
         })
 @XmlType(propOrder =
@@ -74,7 +76,9 @@ import java.util.Map;
         "baseTradeItemFormat",
         "demandPlanning",
         "version",
+        "tax",
         "groups",
+        "strokeDesc",
         "storeDisplaySales"
         })
 @XmlRootElement(name = "Article")
@@ -161,8 +165,6 @@ public class Product {
     @JsonProperty
     private ConsumerInformation consumerInformation;
 
-
-
     @JsonProperty
     private ProductRestrictions productRestrictions;
 
@@ -190,6 +192,12 @@ public class Product {
 
     @JsonProperty
     private ProductGroups groups;
+
+    @JsonProperty
+    private List<Tax> tax;
+
+    @JsonProperty
+    private List<StrokeDescription> strokeDesc;
 
     @JsonProperty
     private StoreDisplaySales storeDisplaySales;
@@ -394,6 +402,22 @@ public class Product {
         this.groups = groups;
     }
 
+    public List<Tax> getTax() {
+        return tax;
+    }
+
+    public void setTax(List<Tax> tax) {
+        this.tax = tax;
+    }
+
+    public List<StrokeDescription> getStrokeDesc() {
+        return strokeDesc;
+    }
+
+    public void setStrokeDesc(List<StrokeDescription> strokeDesc) {
+        this.strokeDesc = strokeDesc;
+    }
+
     public StoreDisplaySales getStoreDisplaySales() {
         return storeDisplaySales;
     }
@@ -441,6 +465,8 @@ public class Product {
                 .append(demandPlanning, product.demandPlanning)
                 .append(version, product.version)
                 .append(groups, product.groups)
+                .append(tax, product.tax)
+                .append(strokeDesc, product.strokeDesc)
                 .append(storeDisplaySales, product.storeDisplaySales)
                 .isEquals();
     }
@@ -475,6 +501,8 @@ public class Product {
                 .append(demandPlanning)
                 .append(version)
                 .append(groups)
+                .append(tax)
+                .append(strokeDesc)
                 .append(storeDisplaySales)
                 .toHashCode();
     }
@@ -507,7 +535,9 @@ public class Product {
                 + ", baseTradeItemFormat='" + baseTradeItemFormat + '\''
                 + ", productLife='" + productLife + '\''
                 + ", version='" + version + '\''
+                + ", tax='" + tax + '\''
                 + ", groups='" + groups + '\''
+                + ", strokeDesc='" + strokeDesc + '\''
                 + ", storeDisplaySales='" + storeDisplaySales + '\''
                 + '}';
     }

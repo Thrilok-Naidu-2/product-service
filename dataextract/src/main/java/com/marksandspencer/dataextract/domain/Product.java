@@ -50,7 +50,9 @@ import java.util.Map;
         "season",
         "baseTradeItemFormat",
         "version",
+        "tax",
         "groups",
+        "strokeDesc",
         "storeDisplaySales"
         })
 @Document(collection = "#{applicationConfig.getCollectionName()}")
@@ -148,6 +150,12 @@ public class Product {
 
     @JsonProperty
     private ProductGroups groups;
+
+    @JsonProperty
+    private List<Tax> tax;
+
+    @JsonProperty
+    private List<StrokeDescription> strokeDesc;
 
     @JsonProperty
     private StoreDisplaySales storeDisplaySales;
@@ -345,6 +353,14 @@ public class Product {
         this.groups = groups;
     }
 
+    public List<Tax> getTax() {
+        return tax;
+    }
+
+    public void setTax(List<Tax> tax) {
+        this.tax = tax;
+    }
+
     public StoreDisplaySales getStoreDisplaySales() {
         return storeDisplaySales;
     }
@@ -391,6 +407,8 @@ public class Product {
                 .append(demandPlanning, product.getDemandPlanning())
                 .append(version, product.version)
                 .append(groups, product.groups)
+                .append(tax, product.tax)
+                .append(strokeDesc, product.strokeDesc)
                 .append(storeDisplaySales, product.storeDisplaySales)
                 .isEquals();
     }
@@ -423,6 +441,8 @@ public class Product {
                 .append(demandPlanning)
                 .append(version)
                 .append(groups)
+                .append(tax)
+                .append(strokeDesc)
                 .append(storeDisplaySales)
                 .toHashCode();
     }
@@ -454,7 +474,9 @@ public class Product {
                 + ", productLife=" + productLife + '\''
                 + ", baseTradeItemFormat=" + baseTradeItemFormat + '\''
                 + ", version='" + version + '\''
+                + ", tax='" + tax + '\''
                 + ", groups='" + groups + '\''
+                + ", strokeDesc='" + strokeDesc + '\''
                 + ", storeDisplaySales='" + storeDisplaySales + '\''
                 + '}';
     }

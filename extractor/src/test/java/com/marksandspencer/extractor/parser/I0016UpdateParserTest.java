@@ -2,6 +2,7 @@ package com.marksandspencer.extractor.parser;
 
 import com.marksandspencer.extractor.domain.kafka.I0016Message;
 import com.marksandspencer.extractor.domain.persistence.Product;
+import com.marksandspencer.extractor.domain.persistence.Tax;
 import com.marksandspencer.extractor.domain.persistence.StoreDisplaySales;
 import com.marksandspencer.extractor.util.I0016MessageCreatorHelper;
 import com.marksandspencer.extractor.domain.persistence.ProductGroups;
@@ -15,6 +16,7 @@ import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
+import static org.junit.Assert.fail;
 
 public class I0016UpdateParserTest {
 
@@ -43,6 +45,24 @@ public class I0016UpdateParserTest {
 	private static final String Z1 = "Z1";
 
 	private static final String EA = "EA";
+
+	private static final String ONE_AS_STRING = "1";
+
+    private static final String TWO_AS_STRING = "2";
+
+    private static final String THREE_AS_STRING = "3";
+
+    private static final String FOUR_AS_STRING = "4";
+
+    private static final String FIVE_AS_STRING = "5";
+
+    private static final String SIX_AS_STRING = "6";
+
+    private static final String SEVEN_AS_STRING = "7";
+
+    private static final String DIS = "DIS";
+
+    private static final String SAMPLE_STROKE_DESCRIPTION = "1136  PANA PTX60 H/THEA";
 
 	@Test
 	public void checkOutletIsNFromEmpty() {
@@ -148,7 +168,7 @@ public class I0016UpdateParserTest {
 		final I0016Message sapMessage = I0016MessageCreatorHelper.createBareMinimumI0016Message();
 		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setaRMethodOutlets(A_R_METHOD_OUTLET);
 		final I0016Message.Article article = I0016MessageCreatorHelper.createBareMinimumArticle();
-		article.setaRMethodOutlets("2");
+        article.setaRMethodOutlets(TWO_AS_STRING);
 		sapMessage.getPayload().getArticleHeader().getArticle().add(article);
 		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
 		assertTrue(OUTLET_PRODUCT_SHOULD_BE_Y_INSTEAD_OF_N, Y_STRING.equals(resultProductList.get(0).getOutletProduct()));
@@ -160,7 +180,7 @@ public class I0016UpdateParserTest {
 		final I0016Message sapMessage = I0016MessageCreatorHelper.createBareMinimumI0016Message();
 		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setaRMethodOutlets("");
 		final I0016Message.Article article = I0016MessageCreatorHelper.createBareMinimumArticle();
-		article.setaRMethodOutlets("1");
+        article.setaRMethodOutlets(ONE_AS_STRING);
 		sapMessage.getPayload().getArticleHeader().getArticle().add(article);
 		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
 		assertTrue(OUTLET_PRODUCT_SHOULD_BE_N_INSTEAD_OF_Y, N_STRING.equals(resultProductList.get(0).getOutletProduct()));
@@ -170,7 +190,7 @@ public class I0016UpdateParserTest {
 	@Test
 	public void checkOutletIsYandN() {
 		final I0016Message sapMessage = I0016MessageCreatorHelper.createBareMinimumI0016Message();
-		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setaRMethodOutlets("1");
+        sapMessage.getPayload().getArticleHeader().getArticle().get(0).setaRMethodOutlets(ONE_AS_STRING);
 		final I0016Message.Article article = I0016MessageCreatorHelper.createBareMinimumArticle();
 		sapMessage.getPayload().getArticleHeader().getArticle().add(article);
 		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
@@ -630,7 +650,7 @@ public class I0016UpdateParserTest {
 		final I0016Message.Uom uom = new I0016Message.Uom();
 		uom.setUomName(EA);
 		uom.setLength("12");
-		uom.setHeight("2");
+        uom.setHeight(TWO_AS_STRING);
 		uom.setWidth("3");
 		uom.setUoDiso("uoDiso");
 		uom.setVolume("volume");
@@ -641,7 +661,7 @@ public class I0016UpdateParserTest {
 
 		final I0016Message.FoodsUnitWeight foodsUnitWeight = new I0016Message.FoodsUnitWeight();
 		foodsUnitWeight.setPackNetContent("12");
-		foodsUnitWeight.setUnitNetWeight("2");
+        foodsUnitWeight.setUnitNetWeight(TWO_AS_STRING);
 		uom.setFoodsUnitWeight(foodsUnitWeight);
 
 		I0016Message.Ean ean = new I0016Message.Ean();
@@ -657,13 +677,13 @@ public class I0016UpdateParserTest {
 		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setArticleDescription(articleDescription);
 		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setUomList(uomList);
 
-		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setNetContents("1");
+        sapMessage.getPayload().getArticleHeader().getArticle().get(0).setNetContents(ONE_AS_STRING);
 		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setContentUnitISO("contentUnitISO");
 
 
 		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
 		assertTrue("12".equals(resultProductList.get(0).getVersion().get(0).getDepth()));
-		assertTrue("2".equals(resultProductList.get(0).getVersion().get(0).getHeight()));
+        assertTrue(TWO_AS_STRING.equals(resultProductList.get(0).getVersion().get(0).getHeight()));
 		assertTrue("3".equals(resultProductList.get(0).getVersion().get(0).getWidth()));
 		assertTrue("uoDiso".equals(resultProductList.get(0).getVersion().get(0).getUnitsOfDimension()));
 		assertTrue("volume".equals(resultProductList.get(0).getVersion().get(0).getVolume()));
@@ -806,12 +826,11 @@ public class I0016UpdateParserTest {
 
 		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
 
-		assertTrue(resultProductList.get(0).getVersion().get(0).getBarcodes().getUpc().size() == 0);
-		assertTrue(resultProductList.get(0).getVersion().get(0).getBarcodes().getUpc().size() == 0);
-		assertTrue(resultProductList.get(0).getVersion().get(0).getBarcodes().getUpc().size() == 0);
-		assertTrue(resultProductList.get(0).getVersion().get(0).getBarcodes().getUpc().size() == 0);
-
-	}
+        assertTrue(resultProductList.get(0).getVersion().get(0).getBarcodes().getUpc().size() == 0);
+        assertTrue(resultProductList.get(0).getVersion().get(0).getBarcodes().getShortCode().size() == 0);
+        assertTrue(resultProductList.get(0).getVersion().get(0).getBarcodes().getEan13().size() == 0);
+        assertTrue(resultProductList.get(0).getVersion().get(0).getBarcodes().getEan8().size() == 0);
+    }
 
 	@Test
 	public void shouldSetValidOrder() {
@@ -847,37 +866,179 @@ public class I0016UpdateParserTest {
 		validateOrderEquals(" ", null);
 	}
 
-	private void validateOrderEquals(final String sapOrderType, final ProductGroups.OrderType expectedOrder) {
+    @Test
+    public void taxExtraction() {
+        final I0016Message sapMessage = I0016MessageCreatorHelper.createBareMinimumI0016Message();
+        final List<I0016Message.Tax> taxList = new ArrayList<>();
+        final I0016Message.Tax tax = new I0016Message.Tax();
+        tax.setDepCtryISO("SA");
+        tax.setInputTaxInd(SEVEN_AS_STRING);
+
+        tax.setOutputTaxCat1("ABC1");
+        tax.setOutputTaxCat2("ABC2");
+        tax.setOutputTaxCat3("ABC3");
+        tax.setOutputTaxCat4("ABC4");
+        tax.setOutputTaxCat5("ABC5");
+        tax.setOutputTaxCat6("ABC6");
+        tax.setOutputTaxCat7("ABC7");
+
+        tax.setOutputTaxClass1(ONE_AS_STRING);
+        tax.setOutputTaxClass2(TWO_AS_STRING);
+        tax.setOutputTaxClass3(THREE_AS_STRING);
+        tax.setOutputTaxClass4(FOUR_AS_STRING);
+        tax.setOutputTaxClass5(FIVE_AS_STRING);
+        tax.setOutputTaxClass6(SIX_AS_STRING);
+        tax.setOutputTaxClass7(SEVEN_AS_STRING);
+
+        I0016Message.SplitRateTax splitRateTax = new I0016Message.SplitRateTax();
+        List<I0016Message.SplitRateTax> splitRateTaxList = new ArrayList<>();
+
+        splitRateTax.setProductPercentage(TWO_AS_STRING);
+        splitRateTax.setTaxCategory("CAT");
+        splitRateTax.setTaxClassification(THREE_AS_STRING);
+
+        splitRateTaxList.add(splitRateTax);
+        tax.setSplitRateTax(splitRateTaxList);
+
+        taxList.add(tax);
+
+        final I0016Message.ArticleDescription articleDescription = new I0016Message.ArticleDescription();
+        sapMessage.getPayload().getArticleHeader().getArticle().get(0).setArticleDescription(articleDescription);
+        sapMessage.getPayload().getArticleHeader().getArticle().get(0).setTax(taxList);
+
+        final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
+
+        assertTrue("SA".equals(resultProductList.get(0).getTax().get(0).getCountry()));
+        assertTrue(SEVEN_AS_STRING.equals(resultProductList.get(0).getTax().get(0).getInputTaxIndicator()));
+
+        assertValidOutputTax(resultProductList.get(0).getTax().get(0).getOutputTax());
+
+        assertTrue("CAT".equals(resultProductList.get(0).getTax().get(0).getSplitTaxRate().get(0).getCategoryValue()));
+        assertTrue(THREE_AS_STRING.equals(resultProductList.get(0).getTax().get(0).getSplitTaxRate().get(0).getClassificationValue()));
+        assertEquals(2.0, resultProductList.get(0).getTax().get(0).getSplitTaxRate().get(0).getPercentage(), 0);
+    }
+
+    private void assertValidOutputTax(List<Tax.OutputTax> outputTaxList) {
+        if (outputTaxList != null) {
+            for (Tax.OutputTax outputTax: outputTaxList) {
+                switch (outputTax.getOutputTaxType()) {
+                    case 1:
+                        assertTrue("ABC1".equals(outputTax.getCategory()));
+                        assertTrue(ONE_AS_STRING.equals(outputTax.getClassification()));
+                        break;
+                    case 2:
+                        assertTrue("ABC2".equals(outputTax.getCategory()));
+                        assertTrue(TWO_AS_STRING.equals(outputTax.getClassification()));
+                        break;
+                    case 3:
+                        assertTrue("ABC3".equals(outputTax.getCategory()));
+                        assertTrue(THREE_AS_STRING.equals(outputTax.getClassification()));
+                        break;
+                    case 4:
+                        assertTrue("ABC4".equals(outputTax.getCategory()));
+                        assertTrue(FOUR_AS_STRING.equals(outputTax.getClassification()));
+                        break;
+                    case 5:
+                        assertTrue("ABC5".equals(outputTax.getCategory()));
+                        assertTrue(FIVE_AS_STRING.equals(outputTax.getClassification()));
+                        break;
+                    case 6:
+                        assertTrue("ABC6".equals(outputTax.getCategory()));
+                        assertTrue(SIX_AS_STRING.equals(outputTax.getClassification()));
+                        break;
+                    case 7:
+                        assertTrue("ABC7".equals(outputTax.getCategory()));
+                        assertTrue(SEVEN_AS_STRING.equals(outputTax.getClassification()));
+                        break;
+                    default:
+                        fail("Unknown OutputTaxType");
+                }
+            }
+        } else {
+            fail("No OutputTax found");
+        }
+    }
+
+    private void validateOrderEquals(final String sapOrderType, final ProductGroups.OrderType expectedOrder) {
 		final I0016Message sapMessageOrderType = I0016MessageCreatorHelper.createBareMinimumI0016Message();
 		sapMessageOrderType.getPayload().getArticleHeader().getArticle().get(0).setOrderType(sapOrderType);
 		final List<Product> resultProductListOrderType = i0016UpdateParser.parseMessage(sapMessageOrderType);
 		assertEquals(expectedOrder, resultProductListOrderType.get(0).getGroups().getOrder());
 	}
 
-	@Test
-	public void shouldSetValidDisplayMethod() {
-		validateDisplayMethodEquals("1 ", StoreDisplaySales.DisplayMethod.UNIT);
-		validateDisplayMethodEquals("2 ", StoreDisplaySales.DisplayMethod.DISPLAY_PACK);
-	}
+    @Test
+    public void shouldCorrectlySetStrokeDesc() {
+        final List<Product> resultProductList = getProductListWithStrokeDescription("FR", SAMPLE_STROKE_DESCRIPTION, EA, EA);
+        assertEquals("FR", resultProductList.get(0).getStrokeDesc().get(0).getLanguage());
+        assertEquals(SAMPLE_STROKE_DESCRIPTION, resultProductList.get(0).getStrokeDesc().get(0).getDescription());
+    }
 
-	private void validateDisplayMethodEquals(final String sapDisplayMethod, final StoreDisplaySales.DisplayMethod expectedDisplayMethod) {
-		final I0016Message sapMessageDisplayMethod = I0016MessageCreatorHelper.createBareMinimumI0016Message();
-		sapMessageDisplayMethod.getPayload().getArticleHeader().getArticle().get(0).setDisplayMethod(sapDisplayMethod);
-		final List<Product> resultProductListDisplayMethod = i0016UpdateParser.parseMessage(sapMessageDisplayMethod);
-		assertEquals(expectedDisplayMethod, resultProductListDisplayMethod.get(0).getStoreDisplaySales().getDisplayMethod());
-	}
+    @Test
+    public void shouldCorrectlySetDefaultStrokeDescLanguage() {
+        final List<Product> resultProductListWithDefaultStrokeLang = getProductListWithStrokeDescription(null, SAMPLE_STROKE_DESCRIPTION, EA, EA);
+        assertEquals("EN", resultProductListWithDefaultStrokeLang.get(0).getStrokeDesc().get(0).getLanguage());
+        assertEquals(SAMPLE_STROKE_DESCRIPTION, resultProductListWithDefaultStrokeLang.get(0).getStrokeDesc().get(0).getDescription());
+    }
 
-	@Test
-	public void shouldSetNotDefinedDisplayMethodForUnknownValues() {
-		validateDisplayMethodEquals("4", StoreDisplaySales.DisplayMethod.NOT_DEFINED);
-		validateDisplayMethodEquals("N", StoreDisplaySales.DisplayMethod.NOT_DEFINED);
-	}
+    @Test
+    public void shouldNotSetStrokeDescWhenUomNameDoesNotMatchBaseUom() {
+        final List<Product> resultProductListEmpty = getProductListWithStrokeDescription(null, SAMPLE_STROKE_DESCRIPTION, EA, DIS);
+        assertTrue(resultProductListEmpty.get(0).getStrokeDesc().isEmpty());
+    }
 
-	@Test
-	public void shouldSetNullDisplayMethodForNullOrEmpty() {
-		validateDisplayMethodEquals(null, null);
-		validateDisplayMethodEquals("", null);
-		validateDisplayMethodEquals(" ", null);
-	}
+    private List<Product> getProductListWithStrokeDescription(String articleLanguage, String uomArticleDesctiption, String uomName, String baseUoM) {
+        final I0016Message sapMessage = I0016MessageCreatorHelper.createBareMinimumI0016Message();
+        sapMessage.getPayload().getArticleHeader().getArticle().get(0).setBaseUoM(baseUoM);
+        final I0016Message.ArticleDescription articleDescription = new I0016Message.ArticleDescription();
+        articleDescription.setLangKeyIso(articleLanguage);
+        sapMessage.getPayload().getArticleHeader().getArticle().get(0).setArticleDescription(articleDescription);
 
+        final List<I0016Message.Uom> uomList = new ArrayList<>();
+
+        I0016Message.Ean ean = new I0016Message.Ean();
+        ean.setIntlArticleNo("123456");
+        ean.setIntlArticleNoCat(Z1);
+        List<I0016Message.Ean> eanList = new ArrayList<>();
+        eanList.add(ean);
+
+        final I0016Message.Uom uomDIS = new I0016Message.Uom();
+        uomDIS.setUomName(uomName);
+        final I0016Message.UoMArtText uoMArtTextDIS = new I0016Message.UoMArtText();
+        uoMArtTextDIS.setUoMArticleDesc(uomArticleDesctiption);
+        uoMArtTextDIS.setLangKeyIso(articleLanguage);
+        uomDIS.setUoMArtText(uoMArtTextDIS);
+        uomDIS.setEan(eanList);
+        uomList.add(uomDIS);
+
+        sapMessage.getPayload().getArticleHeader().getArticle().get(0).setUomList(uomList);
+
+        final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
+        return resultProductList;
+    }
+
+    @Test
+    public void shouldSetValidDisplayMethod() {
+        validateDisplayMethodEquals("1 ", StoreDisplaySales.DisplayMethod.UNIT);
+        validateDisplayMethodEquals("2 ", StoreDisplaySales.DisplayMethod.DISPLAY_PACK);
+    }
+
+    private void validateDisplayMethodEquals(final String sapDisplayMethod, final StoreDisplaySales.DisplayMethod expectedDisplayMethod) {
+        final I0016Message sapMessageDisplayMethod = I0016MessageCreatorHelper.createBareMinimumI0016Message();
+        sapMessageDisplayMethod.getPayload().getArticleHeader().getArticle().get(0).setDisplayMethod(sapDisplayMethod);
+        final List<Product> resultProductListDisplayMethod = i0016UpdateParser.parseMessage(sapMessageDisplayMethod);
+        assertEquals(expectedDisplayMethod, resultProductListDisplayMethod.get(0).getStoreDisplaySales().getDisplayMethod());
+    }
+
+    @Test
+    public void shouldSetNotDefinedDisplayMethodForUnknownValues() {
+        validateDisplayMethodEquals("4", StoreDisplaySales.DisplayMethod.NOT_DEFINED);
+        validateDisplayMethodEquals("N", StoreDisplaySales.DisplayMethod.NOT_DEFINED);
+    }
+
+    @Test
+    public void shouldSetNullDisplayMethodForNullOrEmpty() {
+        validateDisplayMethodEquals(null, null);
+        validateDisplayMethodEquals("", null);
+        validateDisplayMethodEquals(" ", null);
+    }
 }

@@ -8,6 +8,8 @@ import com.marksandspencer.extractor.domain.persistence.ProductGroups;
 import com.marksandspencer.extractor.domain.persistence.ProductGroups.OrderType;
 import com.marksandspencer.extractor.domain.persistence.ProductRestrictions;
 import com.marksandspencer.extractor.domain.persistence.ProductSeason;
+import com.marksandspencer.extractor.domain.persistence.StrokeDescription;
+import com.marksandspencer.extractor.domain.persistence.Tax;
 import com.marksandspencer.extractor.domain.persistence.Version;
 import com.marksandspencer.extractor.domain.persistence.StoreDisplaySales;
 import com.marksandspencer.extractor.domain.persistence.StoreDisplaySales.DisplayMethod;
@@ -181,6 +183,7 @@ public class I0016UpdateParser {
         product.setAssortmentListType(ProductConstants.assortmentListTypeMap.get(article.getAssortmentListType()));
         product.setProductDescriptions(createProductDescriptions(article));
         product.setVersion(createVersions(article));
+        product.setTax(createTax(article));
         //product.setSeasons(createSeasons(article));
         product.setParentProductId(articleHeader.getParentArticleNo());
         product.setMerchandiseCat(articleHeader.getMerchandiseCat());
@@ -200,7 +203,7 @@ public class I0016UpdateParser {
         product.setBarcodeIndicator(StringUtils.equalsIgnoreCase(article.getBarcodeIndicator() , "X"));
         product.setBaseTradeItemFormat(Product.BaseTradeItemFormat.fromValue(article.getBaseUoM()));
         product.setDemandPlanning(parseDemandPlanning(article.getDemandPlanning()));
-
+        product.setStrokeDesc(createStrokeDescriptions(article));
 
         if (StringUtils.isNotEmpty(article.getTotalShelfLife())) {
             product.setProductLife(createProductLife(article));
@@ -304,6 +307,26 @@ public class I0016UpdateParser {
         return productDescriptions;
     }
 
+    private List<Tax> createTax(final I0016Message.Article article) {
+        final List<Tax> taxList = new ArrayList<>();
+
+        if (notEmptyCollection(article.getTax())) {
+            for (I0016Message.Tax i0016Tax : article.getTax()) {
+                Tax tax = new Tax();
+                tax.setCountry(i0016Tax.getDepCtryISO());
+
+                tax.setOutputTax(extractOutputTax(i0016Tax));
+
+                tax.setSplitTaxRate(extractSplitRateTax(i0016Tax.getSplitRateTax()));
+
+                tax.setInputTaxIndicator(i0016Tax.getInputTaxInd());
+
+                taxList.add(tax);
+            }
+        }
+        return taxList;
+    }
+
     private List<Version> createVersions(final I0016Message.Article article) {
         final List<Version> versions = new ArrayList<>();
         // check if there is a base UoM
@@ -360,6 +383,72 @@ public class I0016UpdateParser {
             }
         }
         return versions;
+    }
+
+    private List<Tax.SplitTaxRate> extractSplitRateTax(List<I0016Message.SplitRateTax> i0016SplitRateTaxList) {
+        List<Tax.SplitTaxRate> splitTaxRateList = new ArrayList<>();
+        if (notEmptyCollection(i0016SplitRateTaxList)) {
+
+            Tax.SplitTaxRate splitTaxRate = null;
+
+            for (I0016Message.SplitRateTax i0016SplitRateTax : i0016SplitRateTaxList) {
+                splitTaxRate = new Tax.SplitTaxRate();
+
+                splitTaxRate.setCategoryValue(i0016SplitRateTax.getTaxCategory());
+                splitTaxRate.setClassificationValue(i0016SplitRateTax.getTaxClassification());
+
+                logger.trace("Converting ProductPercentage to double");
+                splitTaxRate.setPercentage(convertToDouble(trimField(i0016SplitRateTax.getProductPercentage())));
+
+                splitTaxRateList.add(splitTaxRate);
+            }
+        }
+
+        return splitTaxRateList;
+    }
+
+    private List<Tax.OutputTax> extractOutputTax(final I0016Message.Tax i0016Tax) {
+        List<Tax.OutputTax> outputTaxList = new ArrayList<>();
+
+        if (i0016Tax.getOutputTaxCat1() != null) {
+            outputTaxList.add(createOutputTax(1, i0016Tax.getOutputTaxCat1(), i0016Tax.getOutputTaxClass1()));
+        }
+
+        if (i0016Tax.getOutputTaxCat2() != null) {
+            outputTaxList.add(createOutputTax(2, i0016Tax.getOutputTaxCat2(), i0016Tax.getOutputTaxClass2()));
+        }
+
+        if (i0016Tax.getOutputTaxCat3() != null) {
+            outputTaxList.add(createOutputTax(3, i0016Tax.getOutputTaxCat3(), i0016Tax.getOutputTaxClass3()));
+        }
+
+        if (i0016Tax.getOutputTaxCat4() != null) {
+            outputTaxList.add(createOutputTax(4, i0016Tax.getOutputTaxCat4(), i0016Tax.getOutputTaxClass4()));
+        }
+
+        if (i0016Tax.getOutputTaxCat5() != null) {
+            outputTaxList.add(createOutputTax(5, i0016Tax.getOutputTaxCat5(), i0016Tax.getOutputTaxClass5()));
+        }
+
+        if (i0016Tax.getOutputTaxCat6() != null) {
+            outputTaxList.add(createOutputTax(6, i0016Tax.getOutputTaxCat6(), i0016Tax.getOutputTaxClass6()));
+        }
+
+        if (i0016Tax.getOutputTaxCat7() != null) {
+            outputTaxList.add(createOutputTax(7, i0016Tax.getOutputTaxCat7(), i0016Tax.getOutputTaxClass7()));
+        }
+
+        return outputTaxList;
+    }
+
+    private Tax.OutputTax createOutputTax(int outputTaxType, String category, String classification) {
+
+        Tax.OutputTax outputTax = new Tax.OutputTax();
+        outputTax.setOutputTaxType(outputTaxType);
+        outputTax.setCategory(category);
+        outputTax.setClassification(classification);
+
+        return outputTax;
     }
 
     private void extractBarcode(I0016Message.Article article, final I0016Message.Uom uom, final List<String> shortCode,
@@ -483,4 +572,20 @@ public class I0016UpdateParser {
         return 0;
     }
 
+    private List<StrokeDescription> createStrokeDescriptions(final I0016Message.Article article) {
+        final List<StrokeDescription> strokeDescriptions = new ArrayList<>();
+        if (StringUtils.isNotBlank(article.getBaseUoM()) && notEmptyCollection(article.getUomList())) {
+            for (I0016Message.Uom uom : article.getUomList()) {
+                if (StringUtils.equals(article.getBaseUoM(), uom.getUomName())
+                        && uom.getUoMArtText() != null
+                        && uom.getUoMArtText().getUoMArticleDesc() != null) {
+                    final StrokeDescription strokeDescription = new StrokeDescription();
+                    strokeDescription.setLanguage(article.getArticleDescription().getLangKeyIso() != null ? article.getArticleDescription().getLangKeyIso() : "EN");
+                    strokeDescription.setDescription(uom.getUoMArtText().getUoMArticleDesc());
+                    strokeDescriptions.add(strokeDescription);
+                }
+            }
+        }
+        return strokeDescriptions;
+    }
 }
