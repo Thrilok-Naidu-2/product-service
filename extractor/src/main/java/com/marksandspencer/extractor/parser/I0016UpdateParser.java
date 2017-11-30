@@ -214,6 +214,9 @@ public class I0016UpdateParser {
     }
 
     private List<Product.DemandPlanning> parseDemandPlanning(final List<I0016Message.DemandPlanning> unparsedDemandPlanning) {
+        if (unparsedDemandPlanning == null) {
+            return new ArrayList<Product.DemandPlanning>(0);
+        }
         return unparsedDemandPlanning.stream().filter(demandPlanning -> isValidCountry(demandPlanning.getCountry())).map(validDemandPlanning -> createProductDemandPlanning(validDemandPlanning)).collect(Collectors.toList());
     }
 
@@ -257,13 +260,22 @@ public class I0016UpdateParser {
     private List<Product.Description> createProductDescriptions(final I0016Message.Article article) {
         final List<Product.Description> productDescriptions = new ArrayList<>();
         // This is the article description aka the 'long' description
-        if (article.getArticleDescription() != null && article.getArticleDescription().getArticleDesc() != null) {
-            final Product.Description description = new Product.Description();
-            description.setTextDescType(Product.TextDescType.LONG);
-            description.setTextDesc(article.getArticleDescription().getArticleDesc());
-            description.setTextLanguage(article.getArticleDescription().getLangKeyIso() != null ? article.getArticleDescription().getLangKeyIso() : "EN");
-            productDescriptions.add(description);
+
+        if (notEmptyCollection(article.getArticleDescription())) {
+
+            Product.Description description = null;
+
+            for (I0016Message.ArticleDescription articleDescription : article.getArticleDescription()) {
+                if (articleDescription.getArticleDesc() != null) {
+                    description = new Product.Description();
+                    description.setTextDescType(Product.TextDescType.LONG);
+                    description.setTextDesc(articleDescription.getArticleDesc());
+                    description.setTextLanguage(articleDescription.getLangKeyIso() != null ? articleDescription.getLangKeyIso() : "EN");
+                    productDescriptions.add(description);
+                }
+            }
         }
+
         // check if there is a base UoM
         // if so then will match it. if not then skip
         if (StringUtils.isNotBlank(article.getBaseUoM())) {
@@ -556,10 +568,20 @@ public class I0016UpdateParser {
                 if (StringUtils.equals(article.getBaseUoM(), uom.getUomName())
                         && uom.getUoMArtText() != null
                         && uom.getUoMArtText().getUoMArticleDesc() != null) {
-                    final StrokeDescription strokeDescription = new StrokeDescription();
-                    strokeDescription.setLanguage(article.getArticleDescription().getLangKeyIso() != null ? article.getArticleDescription().getLangKeyIso() : "EN");
-                    strokeDescription.setDescription(uom.getUoMArtText().getUoMArticleDesc());
-                    strokeDescriptions.add(strokeDescription);
+
+
+                    if (notEmptyCollection(article.getArticleDescription())) {
+
+                        StrokeDescription strokeDescription = null;
+
+                        for (I0016Message.ArticleDescription articleDescription : article.getArticleDescription()) {
+                            strokeDescription = new StrokeDescription();
+                            strokeDescription.setLanguage(articleDescription.getLangKeyIso() != null ? articleDescription.getLangKeyIso() : "EN");
+                            strokeDescription.setDescription(uom.getUoMArtText().getUoMArticleDesc());
+                            strokeDescriptions.add(strokeDescription);
+                        }
+
+                    }
                 }
             }
         }

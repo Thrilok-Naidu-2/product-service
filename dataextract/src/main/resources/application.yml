@@ -93,7 +93,6 @@ storage:
         storageAccessPolicyName: candhProductExtractSasPolicy
         containerName:  productextracts
         blobName: candhproduct.json
-
 ---
 spring:
   profiles: test
@@ -209,11 +208,12 @@ spring:
   profiles: prod
   data:
     mongodb:
-      host: es-prod-eun-mongodb-0001.documents.azure.com
-      port: 10255
-      username: es-prod-eun-mongodb-0001
-      database: prodDB
-      collectionName: Product_Run5
+      host: prod-es-azure-eun-0001-shard-00-00-o2trl.azure.mongodb.net
+      port: 27017
+      username: botman
+      database: prod-es-0001
+      authentication-database: admin
+      collectionName: Product
 
 processing:
   fullExtract:
