@@ -1014,4 +1014,15 @@ public class I0016UpdateParserTest {
 		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
 		return resultProductList;
 	}
+
+	@Test
+	public void shouldNotThrowErrorFromNull() {
+		final I0016Message sapMessage = I0016MessageCreatorHelper.createBareMinimumI0016Message();
+		// This message has no reference to any demand planning attributes so empty list at least is expected.
+		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setDemandPlanning(null);
+
+		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
+
+		assertEquals(0, resultProductList.get(0).getDemandPlanning().size());
+	}
 }
