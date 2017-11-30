@@ -88,7 +88,25 @@ public class I0016UpdateParser {
     private ProductRestrictions createProductRestrictions(final I0016Message.Article article) {
         final ProductRestrictions productRestrictions = new ProductRestrictions();
 
-        productRestrictions.setAlcoholIndicator(article.containsAlcohol());
+        final List<ProductRestrictions.AgeRestriction> ageRestrictionList = new ArrayList<>();
+
+        if (notEmptyCollection(article.getAgeRestriction())) {
+            ProductRestrictions.AgeRestriction ageRestriction = null;
+
+            for (I0016Message.AgeRestriction i0016AgeRestriction : article.getAgeRestriction()) {
+
+                if (isValidCountry(i0016AgeRestriction.getSite())) {
+                    ageRestriction = new ProductRestrictions.AgeRestriction();
+                    ageRestriction.setCountry(ProductConstants.iso2DigitCountryCodeMap.get(i0016AgeRestriction.getSite()));
+                    ageRestriction.setValue(convertToInteger(trimField(i0016AgeRestriction.getAgeRestrictionCode())));
+                    ageRestrictionList.add(ageRestriction);
+                }
+
+            }
+
+            productRestrictions.setAgeRestriction(ageRestrictionList);
+            productRestrictions.setAlcoholIndicator(article.containsAlcohol());
+        }
         return productRestrictions;
     }
 
@@ -219,7 +237,7 @@ public class I0016UpdateParser {
 
     private Product.DemandPlanning createProductDemandPlanning(I0016Message.DemandPlanning demandPlanning) {
         Product.DemandPlanning productDemandPlanning = new Product.DemandPlanning();
-        productDemandPlanning.setCountry(ProductConstants.demandPlanningCountryMap.get(demandPlanning.getCountry()));
+        productDemandPlanning.setCountry(ProductConstants.iso2DigitCountryCodeMap.get(demandPlanning.getCountry()));
         productDemandPlanning.setStatus(ProductConstants.demandPlanningStatusMap.get(demandPlanning.getStatus()));
         // Only set a date value if there is a valid date from XML.
         if (demandPlanning.getActivationDate() != null && !demandPlanning.getActivationDate().isEmpty() && !demandPlanning.getActivationDate().matches("^0*$")) {
@@ -229,7 +247,7 @@ public class I0016UpdateParser {
     }
 
     boolean isValidCountry(String country) {
-        return StringUtils.isNotBlank(country)  && ProductConstants.demandPlanningCountryMap.get(country) != null;
+        return StringUtils.isNotBlank(country)  && ProductConstants.iso2DigitCountryCodeMap.get(country) != null;
     }
 
     private Product.ProductLife createProductLife(final I0016Message.Article article) {

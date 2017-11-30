@@ -189,6 +189,9 @@ public class I0016Message {
         @XStreamImplicit(itemFieldName = "Site")
         private List<DemandPlanning> demandPlanning;
 
+        @XStreamImplicit(itemFieldName = "Site")
+        private List<AgeRestriction> ageRestriction;
+
         @XStreamAlias("NetContents")
         private String netContents;
 
@@ -448,6 +451,14 @@ public class I0016Message {
 
         public void setTax(List<Tax> tax) {
             this.tax = tax;
+        }
+
+        public List<AgeRestriction> getAgeRestriction() {
+            return ageRestriction;
+        }
+
+        public void setAgeRestriction(List<AgeRestriction> ageRestriction) {
+            this.ageRestriction = ageRestriction;
         }
     }
 
@@ -1029,5 +1040,29 @@ public class I0016Message {
             this.activationDate = activationDate;
         }
 
+    }
+
+    public static class AgeRestriction {
+        @XStreamAlias("Site")
+        private String site;
+
+        @XStreamAlias("AgeRestrictionCode")
+        private String ageRestrictionCode;
+
+        public String getSite() {
+            return site;
+        }
+
+        public void setSite(String site) {
+            this.site = site;
+        }
+
+        public String getAgeRestrictionCode() {
+            return ageRestrictionCode;
+        }
+
+        public void setAgeRestrictionCode(String ageRestrictionCode) {
+            this.ageRestrictionCode = ageRestrictionCode;
+        }
     }
 }
