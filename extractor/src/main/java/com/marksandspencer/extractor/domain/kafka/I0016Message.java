@@ -125,8 +125,8 @@ public class I0016Message {
         @XStreamAlias("CreationStatus")
         private String creationStatus;
 
-        @XStreamAlias("ArticleDescription")
-        private ArticleDescription articleDescription;
+        @XStreamImplicit(itemFieldName = "ArticleDescription")
+        private List<ArticleDescription> articleDescription;
 
         @XStreamImplicit(itemFieldName = "UOM")
         private List<Uom> uomList;
@@ -241,11 +241,11 @@ public class I0016Message {
             this.creationStatus = creationStatus;
         }
 
-        public ArticleDescription getArticleDescription() {
+        public List<ArticleDescription> getArticleDescription() {
             return articleDescription;
         }
 
-        public void setArticleDescription(final ArticleDescription articleDescription) {
+        public void setArticleDescription(List<ArticleDescription> articleDescription) {
             this.articleDescription = articleDescription;
         }
 
