@@ -126,5 +126,8 @@
   ],
   "groups": {
     "order": "DepositPaid"
+  },
+  "storeDisplaySales":{
+    "displayMethod":"Unit"
   }
 }

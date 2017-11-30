@@ -50,7 +50,8 @@ import java.util.Map;
         "season",
         "baseTradeItemFormat",
         "version",
-        "groups"
+        "groups",
+        "storeDisplaySales"
         })
 @Document(collection = "#{applicationConfig.getCollectionName()}")
 public class Product {
@@ -147,6 +148,9 @@ public class Product {
 
     @JsonProperty
     private ProductGroups groups;
+
+    @JsonProperty
+    private StoreDisplaySales storeDisplaySales;
 
     public BaseTradeItemFormat getBaseTradeItemFormat() {
         return baseTradeItemFormat;
@@ -341,6 +345,14 @@ public class Product {
         this.groups = groups;
     }
 
+    public StoreDisplaySales getStoreDisplaySales() {
+        return storeDisplaySales;
+    }
+
+    public void setStoreDisplaySales(StoreDisplaySales storeDisplaySales) {
+        this.storeDisplaySales = storeDisplaySales;
+    }
+
     @Override
 	public boolean equals(final Object o) {
 		if (this == o) {
@@ -379,6 +391,7 @@ public class Product {
                 .append(demandPlanning, product.getDemandPlanning())
                 .append(version, product.version)
                 .append(groups, product.groups)
+                .append(storeDisplaySales, product.storeDisplaySales)
                 .isEquals();
     }
 
@@ -410,6 +423,7 @@ public class Product {
                 .append(demandPlanning)
                 .append(version)
                 .append(groups)
+                .append(storeDisplaySales)
                 .toHashCode();
     }
 
@@ -441,6 +455,7 @@ public class Product {
                 + ", baseTradeItemFormat=" + baseTradeItemFormat + '\''
                 + ", version='" + version + '\''
                 + ", groups='" + groups + '\''
+                + ", storeDisplaySales='" + storeDisplaySales + '\''
                 + '}';
     }
 

@@ -198,6 +198,9 @@ public class I0016Message {
         @XStreamAlias("OrderType")
         private String orderType;
 
+        @XStreamAlias("DisplayMethod")
+        private String displayMethod;
+
         public String getOrderType() {
             return orderType;
         }
@@ -437,6 +440,14 @@ public class I0016Message {
 
         public void setContentUnitISO(String contentUnitISO) {
             this.contentUnitISO = contentUnitISO;
+        }
+
+        public String getDisplayMethod() {
+            return displayMethod;
+        }
+
+        public void setDisplayMethod(String displayMethod) {
+            this.displayMethod = displayMethod;
         }
     }
 

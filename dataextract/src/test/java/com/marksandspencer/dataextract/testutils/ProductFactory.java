@@ -6,6 +6,8 @@ import com.marksandspencer.dataextract.domain.ProductRestrictions;
 import com.marksandspencer.dataextract.domain.Season;
 import com.marksandspencer.dataextract.domain.Version;
 import com.marksandspencer.dataextract.domain.ProductGroups;
+import com.marksandspencer.dataextract.domain.StoreDisplaySales;
+
 
 import java.time.Instant;
 import java.util.ArrayList;
@@ -140,6 +142,9 @@ public class ProductFactory {
 		ProductGroups groups = new ProductGroups();
 		groups.setOrder(ProductGroups.OrderType.DEPOSIT_PAID);
 		product.setGroups(groups);
+		StoreDisplaySales storeDisplaySales = new StoreDisplaySales();
+		storeDisplaySales.setDisplayMethod(StoreDisplaySales.DisplayMethod.UNIT);
+		product.setStoreDisplaySales(storeDisplaySales);
 		return product;
 	}
 }

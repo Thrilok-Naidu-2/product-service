@@ -9,6 +9,10 @@ import com.marksandspencer.extractor.domain.persistence.ProductGroups.OrderType;
 import com.marksandspencer.extractor.domain.persistence.ProductRestrictions;
 import com.marksandspencer.extractor.domain.persistence.ProductSeason;
 import com.marksandspencer.extractor.domain.persistence.Version;
+import com.marksandspencer.extractor.domain.persistence.StoreDisplaySales;
+import com.marksandspencer.extractor.domain.persistence.StoreDisplaySales.DisplayMethod;
+
+
 import com.marksandspencer.helper.product.ParserUtils;
 import org.apache.commons.lang.StringUtils;
 import org.slf4j.Logger;
@@ -54,12 +58,12 @@ public class I0016UpdateParser {
             final ProductRestrictions productRestrictions = createProductRestrictions(article);
             final ProductSeason productSeason = createSeason(article);
             final ProductGroups productGroups = createProductGroups(article);
-
+            final StoreDisplaySales storeDisplaySales = createStoreDisplaySales(article);
             product.setProductCustomTax(productCustomTax);
             product.setProductRestrictions(productRestrictions);
             product.setSeason(productSeason);
             product.setGroups(productGroups);
-
+            product.setStoreDisplaySales(storeDisplaySales);
             return product;
         } catch (Exception e) {
             logger.error("Article could not be parsed", e);
@@ -107,6 +111,25 @@ public class I0016UpdateParser {
         OrderType mappedOrderType = ProductConstants.orderTypeMap.get(trimField(orderType));
 
         return mappedOrderType != null ? mappedOrderType : OrderType.NOT_DEFINED;
+    }
+
+    private StoreDisplaySales createStoreDisplaySales(final I0016Message.Article article) {
+        DisplayMethod parsedDisplayMethod = parseDisplayMethod(article.getDisplayMethod());
+
+        StoreDisplaySales storeDisplaySales = new StoreDisplaySales();
+        storeDisplaySales.setDisplayMethod(parsedDisplayMethod);
+
+        return storeDisplaySales;
+    }
+
+    private DisplayMethod parseDisplayMethod(String displayMethod) {
+        if (isBlank(displayMethod)) {
+            return null;
+        }
+
+        DisplayMethod mappedDisplayMethod = ProductConstants.displayMethodMap.get(trimField(displayMethod));
+
+        return mappedDisplayMethod != null ? mappedDisplayMethod : DisplayMethod.NOT_DEFINED;
     }
 
     private ProductSeason createSeason(final I0016Message.Article article) {

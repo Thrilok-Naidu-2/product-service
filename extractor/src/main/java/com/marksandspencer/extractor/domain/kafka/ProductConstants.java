@@ -2,6 +2,7 @@ package com.marksandspencer.extractor.domain.kafka;
 
 import com.marksandspencer.extractor.domain.persistence.Product;
 import com.marksandspencer.extractor.domain.persistence.ProductGroups;
+import com.marksandspencer.extractor.domain.persistence.StoreDisplaySales;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -17,6 +18,8 @@ public class ProductConstants {
     public static final Map<String, Product.ProductType> productTypeMap;
 
     public static final Map<String, ProductGroups.OrderType> orderTypeMap;
+
+    public static final Map<String, StoreDisplaySales.DisplayMethod> displayMethodMap;
 
     public static final Map<String, Product.AssortmentListType> assortmentListTypeMap;
 
@@ -106,7 +109,10 @@ public class ProductConstants {
         demandPlanningStatues.put("ND", Product.DemandPlanning.Status.NOT_PLANNED);
         demandPlanningStatusMap = Collections.unmodifiableMap(demandPlanningStatues);
 
-
+        final Map<String, StoreDisplaySales.DisplayMethod> displayMethods = new HashMap<>();
+        displayMethods.put("1", StoreDisplaySales.DisplayMethod.UNIT);
+        displayMethods.put("2", StoreDisplaySales.DisplayMethod.DISPLAY_PACK);
+        displayMethodMap = Collections.unmodifiableMap(displayMethods);
 
     }
 }

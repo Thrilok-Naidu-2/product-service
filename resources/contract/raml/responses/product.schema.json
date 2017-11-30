@@ -541,6 +541,21 @@
               ]
             }
           }
+        },
+        "storeDisplaySales": {
+          "description": "defines attributes for the store display or means of sale",
+          "type": "object",
+          "properties": {
+            "displayMethod": {
+              "description": "how a given product is displayed (i.e. in single units or as straight on tray). I0016/ArticleHeader/Article/DisplayMethod 1-Unit, 2-DisplayPack (tray)",
+              "type": "string",
+              "enum": [
+                "Unit",
+                "DisplayPack",
+                "NotDefined"
+              ]
+            }
+          }
         }
       }
     }
@@ -620,6 +635,9 @@
         },
         "groups": {
           "$ref": "#/definitions/product/definitions/groups"
+        },
+        "storeDisplaySales": {
+          "$ref": "#/definitions/product/definitions/storeDisplaySales"
         }
       },
       "required": [

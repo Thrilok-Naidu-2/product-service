@@ -7,6 +7,7 @@ import com.marksandspencer.product.domain.ProductDescription;
 import com.marksandspencer.product.domain.ProductListing;
 import com.marksandspencer.product.domain.Season;
 import com.marksandspencer.product.domain.Version;
+import com.marksandspencer.product.domain.StoreDisplaySales;
 import com.marksandspencer.product.domain.wrappers.response.GroupList;
 import org.springframework.data.domain.PageImpl;
 
@@ -266,7 +267,9 @@ public class ProductFactory {
 		ProductGroups groups = new ProductGroups();
 		groups.setOrder(ProductGroups.OrderType.NORMAL);
 		product.setGroups(groups);
-
+		StoreDisplaySales storeDisplaySales = new StoreDisplaySales();
+		storeDisplaySales.setDisplayMethod(StoreDisplaySales.DisplayMethod.UNIT);
+		product.setStoreDisplaySales(storeDisplaySales);
 		return product;
 	}
 

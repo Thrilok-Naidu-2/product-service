@@ -4,6 +4,7 @@ import com.marksandspencer.product.domain.Group;
 import com.marksandspencer.product.domain.Product;
 import com.marksandspencer.product.domain.ProductGroups;
 import com.marksandspencer.product.domain.ProductListing;
+import com.marksandspencer.product.domain.StoreDisplaySales;
 import com.marksandspencer.product.domain.wrappers.response.GroupList;
 import com.marksandspencer.product.exception.NoProductFoundException;
 import com.marksandspencer.product.factory.ProductFactory;
@@ -175,7 +176,7 @@ public class ProductServiceTest {
 		assertThat(product.isEcomExclusive(), is(false));
 		assertThat(product.getBaseTradeItemFormat(), is(Product.BaseTradeItemFormat.EA));
 		assertThat(product.getGroups().getOrder(), is(ProductGroups.OrderType.NORMAL));
-
+		assertThat(product.getStoreDisplaySales().getDisplayMethod(), is(StoreDisplaySales.DisplayMethod.UNIT));
     }
 
 	@Test

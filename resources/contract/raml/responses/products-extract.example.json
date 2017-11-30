@@ -117,6 +117,9 @@
     "baseTradeFormat" : "EA",
     "groups": {
       "order": "DepositPaid"
+    },
+    "storeDisplaySales":{
+      "displayMethod": "Unit"
     }
   }
 ]

@@ -2,6 +2,7 @@ package com.marksandspencer.extractor.parser;
 
 import com.marksandspencer.extractor.domain.kafka.I0016Message;
 import com.marksandspencer.extractor.domain.persistence.Product;
+import com.marksandspencer.extractor.domain.persistence.StoreDisplaySales;
 import com.marksandspencer.extractor.util.I0016MessageCreatorHelper;
 import com.marksandspencer.extractor.domain.persistence.ProductGroups;
 import org.junit.Test;
@@ -852,4 +853,31 @@ public class I0016UpdateParserTest {
 		final List<Product> resultProductListOrderType = i0016UpdateParser.parseMessage(sapMessageOrderType);
 		assertEquals(expectedOrder, resultProductListOrderType.get(0).getGroups().getOrder());
 	}
+
+	@Test
+	public void shouldSetValidDisplayMethod() {
+		validateDisplayMethodEquals("1 ", StoreDisplaySales.DisplayMethod.UNIT);
+		validateDisplayMethodEquals("2 ", StoreDisplaySales.DisplayMethod.DISPLAY_PACK);
+	}
+
+	private void validateDisplayMethodEquals(final String sapDisplayMethod, final StoreDisplaySales.DisplayMethod expectedDisplayMethod) {
+		final I0016Message sapMessageDisplayMethod = I0016MessageCreatorHelper.createBareMinimumI0016Message();
+		sapMessageDisplayMethod.getPayload().getArticleHeader().getArticle().get(0).setDisplayMethod(sapDisplayMethod);
+		final List<Product> resultProductListDisplayMethod = i0016UpdateParser.parseMessage(sapMessageDisplayMethod);
+		assertEquals(expectedDisplayMethod, resultProductListDisplayMethod.get(0).getStoreDisplaySales().getDisplayMethod());
+	}
+
+	@Test
+	public void shouldSetNotDefinedDisplayMethodForUnknownValues() {
+		validateDisplayMethodEquals("4", StoreDisplaySales.DisplayMethod.NOT_DEFINED);
+		validateDisplayMethodEquals("N", StoreDisplaySales.DisplayMethod.NOT_DEFINED);
+	}
+
+	@Test
+	public void shouldSetNullDisplayMethodForNullOrEmpty() {
+		validateDisplayMethodEquals(null, null);
+		validateDisplayMethodEquals("", null);
+		validateDisplayMethodEquals(" ", null);
+	}
+
 }

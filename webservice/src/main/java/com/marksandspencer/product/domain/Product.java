@@ -50,7 +50,8 @@ import java.util.Map;
         "productLife",
         "demandPlanning",
         "version",
-        "groups"
+        "groups",
+        "storeDisplaySales"
         })
 
 
@@ -139,6 +140,9 @@ public class Product {
 
     @JsonProperty
     private ProductGroups groups;
+
+    @JsonProperty
+    private StoreDisplaySales storeDisplaySales;
 
     public ProductGroups getGroups() {
         return groups;
@@ -324,6 +328,14 @@ public class Product {
         this.productLife = productLife;
     }
 
+    public StoreDisplaySales getStoreDisplaySales() {
+        return storeDisplaySales;
+    }
+
+    public void setStoreDisplaySales(StoreDisplaySales storeDisplaySales) {
+        this.storeDisplaySales = storeDisplaySales;
+    }
+
     @Override
     public boolean equals(final Object o) {
         if (this == o) {
@@ -360,6 +372,7 @@ public class Product {
                 .append(productLife, product.productLife)
                 .append(demandPlanning, product.demandPlanning)
                 .append(groups, product.groups)
+                .append(storeDisplaySales, product.storeDisplaySales)
                 .isEquals();
     }
 
@@ -389,6 +402,7 @@ public class Product {
                 .append(productLife)
                 .append(demandPlanning)
                 .append(groups)
+                .append(storeDisplaySales)
                 .toHashCode();
     }
 
@@ -418,6 +432,7 @@ public class Product {
                 + ", productLife" + productLife + '\''
                 + ", demandPlanning" + demandPlanning + '\''
                 + ", groups" + groups + '\''
+                + ", storeDisplaySales" + storeDisplaySales + '\''
                 + '}';
     }
 
