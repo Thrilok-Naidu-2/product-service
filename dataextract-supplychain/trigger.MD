@@ -9,3 +9,4 @@
 * kubeconfig dev
 * trigger memory units
 * trigger ingress change 
+* trigger dev cluster v3
