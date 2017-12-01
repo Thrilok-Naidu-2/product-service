@@ -1037,4 +1037,57 @@ public class I0016UpdateParserTest {
 
 		assertEquals(0, resultProductList.get(0).getDemandPlanning().size());
 	}
+
+	@Test
+	public void productRestrictionShouldByPassNonmappedCountry() {
+		final I0016Message sapMessage = I0016MessageCreatorHelper.createBareMinimumI0016Message();
+		final List<I0016Message.AgeRestriction> ageRestrictionList = new ArrayList<>();
+		final I0016Message.AgeRestriction ageRestriction = new I0016Message.AgeRestriction();
+		ageRestriction.setSite("Z000");
+		ageRestriction.setAgeRestrictionCode("1");
+		ageRestrictionList.add(ageRestriction);
+
+		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setAgeRestriction(ageRestrictionList);
+
+		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
+
+		assertEquals(0, resultProductList.get(0).getProductRestrictions().getAgeRestriction().size());
+	}
+
+	@Test
+	public void productRestrictionShouldNotThrowErrorFromNull() {
+		final I0016Message sapMessage = I0016MessageCreatorHelper.createBareMinimumI0016Message();
+
+		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setAgeRestriction(null);
+
+		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
+
+		assertEquals(null, resultProductList.get(0).getProductRestrictions().getAgeRestriction());
+	}
+
+	@Test
+	public void productRestrictionsIsSetSuccessfully() {
+
+		final I0016Message sapMessage = I0016MessageCreatorHelper.createBareMinimumI0016Message();
+		final List<I0016Message.AgeRestriction> ageRestrictionList = new ArrayList<>();
+
+		I0016Message.AgeRestriction ageRestriction = new I0016Message.AgeRestriction();
+		ageRestriction.setSite("Z102");
+		ageRestriction.setAgeRestrictionCode("1");
+		ageRestrictionList.add(ageRestriction);
+
+		ageRestriction = new I0016Message.AgeRestriction();
+		ageRestriction.setSite("Z106");
+		ageRestriction.setAgeRestrictionCode("2");
+		ageRestrictionList.add(ageRestriction);
+
+		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setAgeRestriction(ageRestrictionList);
+		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setAlcoholPercentage("4.4");
+
+		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
+
+		assertEquals(2, resultProductList.get(0).getProductRestrictions().getAgeRestriction().size());
+		assertTrue(resultProductList.get(0).getProductRestrictions().getAlcoholIndicator());
+
+	}
 }

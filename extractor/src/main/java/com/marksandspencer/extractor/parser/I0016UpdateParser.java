@@ -88,9 +88,12 @@ public class I0016UpdateParser {
     private ProductRestrictions createProductRestrictions(final I0016Message.Article article) {
         final ProductRestrictions productRestrictions = new ProductRestrictions();
 
-        final List<ProductRestrictions.AgeRestriction> ageRestrictionList = new ArrayList<>();
+        productRestrictions.setAlcoholIndicator(article.containsAlcohol());
 
         if (notEmptyCollection(article.getAgeRestriction())) {
+
+            final List<ProductRestrictions.AgeRestriction> ageRestrictionList = new ArrayList<>();
+
             ProductRestrictions.AgeRestriction ageRestriction = null;
 
             for (I0016Message.AgeRestriction i0016AgeRestriction : article.getAgeRestriction()) {
@@ -105,7 +108,6 @@ public class I0016UpdateParser {
             }
 
             productRestrictions.setAgeRestriction(ageRestrictionList);
-            productRestrictions.setAlcoholIndicator(article.containsAlcohol());
         }
         return productRestrictions;
     }
