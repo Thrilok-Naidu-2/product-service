@@ -90,7 +90,7 @@ kafka:
   bootstrap-server: stage-eun-kafka-pip-0001.northeurope.cloudapp.azure.com:9092
   timeout: 10000
   topic: I0016
-  group: stage_productextractor_V1_04
+  group: stage_productextractor_V1_05
   concurrency: 2
   handler:
     baseProductUrl: product-service-stage.dev.platform.mnscorp.net
@@ -118,7 +118,7 @@ kafka:
   bootstrap-server: stage-eun-kafka-pip-0001.northeurope.cloudapp.azure.com:9092
   timeout: 10000
   topic: I0016
-  group: dev_productextractor_11
+  group: dev_productextractor_12
   concurrency: 2
   handler:
     baseProductUrl: product-service.dev.platform.mnscorp.net
@@ -145,7 +145,7 @@ kafka:
   bootstrap-server: prod-eun-kafka-pip-0001.northeurope.cloudapp.azure.com:9092
   timeout: 10000
   topic: I0016
-  group: productextractor_002
+  group: productextractor_002_2
   concurrency: 2
   handler:
     baseProductUrl: product-service.prod.services.mnscorp.net
