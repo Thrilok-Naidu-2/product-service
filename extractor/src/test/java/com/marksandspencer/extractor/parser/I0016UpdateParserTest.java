@@ -2,9 +2,9 @@ package com.marksandspencer.extractor.parser;
 
 import com.marksandspencer.extractor.domain.kafka.I0016Message;
 import com.marksandspencer.extractor.domain.persistence.Product;
+import com.marksandspencer.extractor.domain.persistence.ProductGroups;
 import com.marksandspencer.extractor.domain.persistence.Tax;
 import com.marksandspencer.extractor.util.I0016MessageCreatorHelper;
-import com.marksandspencer.extractor.domain.persistence.ProductGroups;
 import org.junit.Test;
 
 import java.util.ArrayList;
@@ -13,7 +13,7 @@ import java.util.List;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
-import static org.junit.Assert.assertNull;
+import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertTrue;
 import static org.junit.Assert.fail;
 
@@ -313,7 +313,8 @@ public class I0016UpdateParserTest {
 		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setUomList(uomList);
 
 		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
-		assertEquals("Number of barcodes is not matching", 1, resultProductList.get(0).getBarcodes().size());
+		assertEquals("Number of barcodes is not matching", 2, resultProductList.get(0).getBarcodes().size());
+		assertNotNull(resultProductList.get(0).getBarcodes().get(Product.BarcodeType.NOT_DEFINED));
 	}
 
 	@Test
@@ -558,9 +559,7 @@ public class I0016UpdateParserTest {
 
 		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
 
-		assertEquals(1, resultProductList.get(0).getDemandPlanning().size());
-		System.out.println(resultProductList.get(0).getDemandPlanning().get(0).toString());
-		assertNull(resultProductList.get(0).getDemandPlanning().get(0).getActivationDate());
+		assertEquals(0, resultProductList.get(0).getDemandPlanning().size());
 	}
 
 	@Test

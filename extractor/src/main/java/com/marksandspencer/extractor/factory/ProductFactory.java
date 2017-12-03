@@ -18,7 +18,7 @@ public class ProductFactory {
         product.setParentProductId("000000000021200085");
         product.setProductType(Product.ProductType.HARD_GOODS);
         product.setMerchandiseCat("A51020102");
-        product.setProductCategory("Variant");
+        product.setProductCategory(Product.ProductCategory.VARIANT_ART);
         product.setStatus("Production");
         product.setOutletProduct("N");
         product.setAssortmentListType(Product.AssortmentListType.OUTLET);
@@ -39,7 +39,7 @@ public class ProductFactory {
         product.setParentProductId("000000000021200085");
         product.setProductType(Product.ProductType.HARD_GOODS);
         product.setMerchandiseCat("A51020102");
-        product.setProductCategory("Variant");
+        product.setProductCategory(Product.ProductCategory.VARIANT_ART);
         product.setStatus("Production");
         product.setOutletProduct("Y");
         product.setAssortmentListType(Product.AssortmentListType.OUTLET);
