@@ -844,7 +844,8 @@ public class Product {
         EAN13("EAN13"),
         EAN8("EAN8"),
         SHORTCODE("SHORTCODE"),
-        NOT_DEFINED("NOTDEFINED");
+        NOT_DEFINED(Product.NOT_DEFINED),
+        NOTDEFINED("NOTDEFINED");
 
         private String value;
 
