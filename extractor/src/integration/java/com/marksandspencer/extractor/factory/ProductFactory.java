@@ -31,7 +31,7 @@ public class ProductFactory {
         product.setParentProductId("000000000021200085");
         product.setProductType(Product.ProductType.HARD_GOODS);
         product.setMerchandiseCat("A51020102");
-        product.setProductCategory("Variant");
+        product.setProductCategory(Product.ProductCategory.VARIANT_ART);
         final List<Product.Description> productDescriptions = new ArrayList<>();
         final Product.Description description = new Product.Description();
         description.setTextDesc("Chocolate Cake");
@@ -51,7 +51,7 @@ public class ProductFactory {
         product.setParentProductId("000000000021200085");
         product.setProductType(Product.ProductType.HARD_GOODS);
         product.setMerchandiseCat("A51020102");
-        product.setProductCategory("Variant");
+        product.setProductCategory(Product.ProductCategory.VARIANT_ART);
         final List<Product.Description> productDescriptions = new ArrayList<>();
         final Product.Description description = new Product.Description();
         description.setTextDesc("Very Chocolatey Cake");
