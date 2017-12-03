@@ -5,6 +5,7 @@ import com.marksandspencer.extractor.domain.persistence.Product;
 
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.List;
 
 public class I0016MessageCreatorHelper {
@@ -20,14 +21,19 @@ public class I0016MessageCreatorHelper {
 
     public static I0016Message createBareMinimumI0016MessageWithGivenArticleNumber(String articleNo) {
         final I0016Message message = new I0016Message();
+        final I0016Message.Header header = new I0016Message.Header();
         final I0016Message.Payload payload = new I0016Message.Payload();
         final I0016Message.ArticleHeader articleHeader = new I0016Message.ArticleHeader();
-        final List<I0016Message.Article> articleList = new ArrayList<>();
+        final List<I0016Message.Article> articleList = new ArrayList<>(1);
         final I0016Message.Article article = createBareMinimumArticle(articleNo);
         articleList.add(article);
         articleHeader.setArticle(articleList);
+        articleHeader.setParentArticleNo("000000000021200085");
+        articleHeader.setMerchandiseCat("A51020102");
         payload.setArticleHeader(articleHeader);
         message.setPayload(payload);
+        header.setCreatedAt("2017-03-14T13:23:03");
+        message.setHeader(header);
         return message;
     }
 
@@ -41,8 +47,11 @@ public class I0016MessageCreatorHelper {
         article.setCreationStatus("05");
         article.setBarcodeIndicator("X");
         article.setArticleNo(articleNo);
-        article.setUomList(createMimimumUomList());
-        article.setHierarchyLevel(new ArrayList<>());
+        article.setUomList(createMinimumUomList());
+        I0016Message.HierarchyLevel hierarchyLevel = new I0016Message.HierarchyLevel();
+        hierarchyLevel.setHierarchyNode("G8-T0441V");
+        hierarchyLevel.setHierarchyLevel("08");
+        article.setHierarchyLevel(Collections.singletonList(hierarchyLevel));
         article.setSeason(createSeasons());
         article.setPeriodIndicator("M");
         article.setTotalShelfLife("10");
@@ -50,19 +59,19 @@ public class I0016MessageCreatorHelper {
         return article;
     }
 
-    public static List<I0016Message.Uom> createMimimumUomList() {
+    public static List<I0016Message.Uom> createMinimumUomList() {
         final List<I0016Message.Uom> uomList = new ArrayList<>();
         final I0016Message.Uom uom = new I0016Message.Uom();
         final I0016Message.Ean ean = new I0016Message.Ean();
         ean.setIntlArticleNo(BARCODE_MED);
-        ean.setIntlArticleNoCat("Z4");
-        uom.setEan(Arrays.asList(ean));
+        ean.setIntlArticleNoCat("Z1");
+        uom.setEan(Collections.singletonList(ean));
         uomList.add(uom);
         return uomList;
     }
 
     public static List<I0016Message.Season> createSeasons() {
-        List<I0016Message.Season> seasons = new ArrayList();
+        List<I0016Message.Season> seasons = new ArrayList<>(5);
         seasons.add(new I0016Message.Season(Product.SeasonCode.WI.name(), "2016"));
         seasons.add(new I0016Message.Season(Product.SeasonCode.SP.name(), "2017"));
         seasons.add(new I0016Message.Season(Product.SeasonCode.SU.name(), "2017"));
@@ -72,7 +81,7 @@ public class I0016MessageCreatorHelper {
     }
 
     public static List<I0016Message.DemandPlanning> createDemandPlanning() {
-        List<I0016Message.DemandPlanning> demandPlanning = new ArrayList();
+        List<I0016Message.DemandPlanning> demandPlanning = new ArrayList<>(3);
         demandPlanning.add(new I0016Message.DemandPlanning("Z100", "ND", "20161114"));
         demandPlanning.add(new I0016Message.DemandPlanning("Z101", "ND", "20161114"));
         demandPlanning.add(new I0016Message.DemandPlanning("Z100", "ND", "00000000"));
@@ -80,7 +89,7 @@ public class I0016MessageCreatorHelper {
     }
 
     public static List<I0016Message.Uom> createUomList() {
-        final List<I0016Message.Uom> uomList = new ArrayList<>();
+        final List<I0016Message.Uom> uomList = new ArrayList<>(1);
         final I0016Message.Uom uom = new I0016Message.Uom();
         final I0016Message.Ean ean = new I0016Message.Ean();
         final I0016Message.Ean ean2 = new I0016Message.Ean();
@@ -90,10 +99,10 @@ public class I0016MessageCreatorHelper {
         ean.setIntlArticleNoCat("Z1");
         ean2.setIntlArticleNo(BARCODE_LONG);
         ean2.setIntlArticleNoCat("Z4");
-        ean3.setIntlArticleNo(BARCODE_SHORT);
-        ean3.setIntlArticleNoCat("Z3");
+        ean3.setIntlArticleNo(BARCODE_MED);
+        ean3.setIntlArticleNoCat("ZB");
         ean4.setIntlArticleNo(BARCODE_SHORT);
-        ean4.setIntlArticleNoCat("ZB");
+        ean4.setIntlArticleNoCat("Z3");
         uom.setEan(Arrays.asList(ean, ean2, ean3, ean4));
         uomList.add(uom);
         return uomList;

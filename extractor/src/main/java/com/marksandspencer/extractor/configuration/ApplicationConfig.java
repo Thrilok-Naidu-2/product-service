@@ -1,6 +1,10 @@
 package com.marksandspencer.extractor.configuration;
 
 import com.marksandspencer.extractor.domain.kafka.I0016Message;
+import com.marksandspencer.helper.converter.CustomDoubleConverter;
+import com.marksandspencer.helper.converter.CustomIntConverter;
+import com.marksandspencer.helper.converter.CustomStringConverter;
+import com.marksandspencer.helper.date.CustomInstantConverter;
 import com.marksandspencer.helper.date.LocalDateConverter;
 import com.marksandspencer.helper.date.LocalDateTimeConverter;
 import com.marksandspencer.location.service.EventHubService;
@@ -70,6 +74,14 @@ public class ApplicationConfig extends WebMvcConfigurerAdapter {
 		final XStream xStream = new XStream(new StaxDriver());
 		xStream.processAnnotations(I0016Message.class);
 		xStream.ignoreUnknownElements();
+		final CustomStringConverter customStringConverter = new CustomStringConverter();
+		xStream.registerConverter(customStringConverter);
+		final CustomDoubleConverter customDoubleConverter = new CustomDoubleConverter();
+		xStream.registerConverter(customDoubleConverter);
+		final CustomIntConverter intConverter = new CustomIntConverter();
+		xStream.registerConverter(intConverter);
+		final CustomInstantConverter instantConverter = new CustomInstantConverter();
+		xStream.registerConverter(instantConverter);
 		final LocalDateConverter dateConverter = new LocalDateConverter();
 		xStream.registerConverter(dateConverter);
 		final LocalDateTimeConverter dateTimeConverter = new LocalDateTimeConverter();

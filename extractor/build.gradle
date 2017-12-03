@@ -68,7 +68,7 @@ dependencies {
     compile "ch.qos.logback:logback-access:1.2.1"
     compile "com.marksandspencer:eventhub-framework:0.1"
     compile "org.javers:javers-core:3.1.0"
-    compile "com.thoughtworks.xstream:xstream:1.4.9"
+    compile "com.thoughtworks.xstream:xstream:1.4.10"
     compile "org.springframework.kafka:spring-kafka:1.2.2.RELEASE"
     compile "org.springframework.kafka:spring-kafka-test:1.2.2.RELEASE"
     compile "com.marksandspencer:common-utils:0.1"

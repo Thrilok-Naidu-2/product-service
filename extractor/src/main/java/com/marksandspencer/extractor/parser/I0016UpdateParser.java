@@ -9,6 +9,7 @@ import com.marksandspencer.extractor.domain.persistence.ProductGroups.OrderType;
 import com.marksandspencer.extractor.domain.persistence.ProductRestrictions;
 import com.marksandspencer.extractor.domain.persistence.ProductSeason;
 import com.marksandspencer.extractor.domain.persistence.Version;
+import com.marksandspencer.extractor.logging.LoggingConstants;
 import com.marksandspencer.helper.product.ParserUtils;
 import org.apache.commons.lang.StringUtils;
 import org.slf4j.Logger;
@@ -59,7 +60,7 @@ public class I0016UpdateParser {
             product.setProductRestrictions(productRestrictions);
             product.setSeason(productSeason);
             product.setGroups(productGroups);
-
+            // validate
             return product;
         } catch (Exception e) {
             logger.error("Article could not be parsed", e);
@@ -91,15 +92,15 @@ public class I0016UpdateParser {
     }
 
     private ProductGroups createProductGroups(final I0016Message.Article article) {
-        OrderType parsedOrderType = parseOrderType(article.getOrderType());
+        final ProductGroups productGroups = new ProductGroups();
 
-        ProductGroups productGroups = new ProductGroups();
+        final OrderType parsedOrderType = parseOrderType(article.getOrderType());
         productGroups.setOrder(parsedOrderType);
 
         return productGroups;
     }
 
-    private OrderType parseOrderType(String orderType) {
+    private OrderType parseOrderType(final String orderType) {
         if (isBlank(orderType)) {
             return null;
         }
@@ -149,20 +150,15 @@ public class I0016UpdateParser {
 
     private Product createProduct(final I0016Message i0016Message, final I0016Message.Article article) {
         final I0016Message.ArticleHeader articleHeader = i0016Message.getPayload().getArticleHeader();
-        final Product product = new Product();
-        final Instant createdTime = (i0016Message.getHeader() != null && i0016Message.getHeader().getCreatedAt() != null)
-                ? formatDateTime(i0016Message.getHeader().getCreatedAt()) : null;
-        product.setCreatedTimestamp(createdTime);
-        product.setProductId(article.getArticleNo());
-        product.setProductCategory(ProductConstants.productCategoryMap.get(article.getArticleCategory()));
+        Product product = new Product();
+        product = createRequiredProductAttributes(i0016Message, article, product);
+
+
         product.setAssortmentListType(ProductConstants.assortmentListTypeMap.get(article.getAssortmentListType()));
-        product.setProductDescriptions(createProductDescriptions(article));
+
         product.setVersion(createVersions(article));
         //product.setSeasons(createSeasons(article));
-        product.setParentProductId(articleHeader.getParentArticleNo());
-        product.setMerchandiseCat(articleHeader.getMerchandiseCat());
-        product.setProductType((ProductConstants.productTypeMap.get(articleHeader.getArticleType()) == null ? Product.ProductType.OTHER : ProductConstants.productTypeMap.get(articleHeader.getArticleType())));
-        product.setStatus(article.getCreationStatus());
+
         product.setStrokeNumber(trimField(article.getStrokeNumber()));
         product.setColourDesc(trimField(article.getColourDesc()));
         product.setColourCode(trimField(article.getColourCode()));
@@ -183,21 +179,47 @@ public class I0016UpdateParser {
             product.setProductLife(createProductLife(article));
         }
 
-        if (notEmptyCollection(article.getHierarchyLevel())) {
-            for (I0016Message.HierarchyLevel hierarchyLevel : article.getHierarchyLevel()) {
-                final String hierarchyLevel8 = "08";
-                if (hierarchyLevel.getHierarchyLevel().equals(hierarchyLevel8)) {
-                    product.setHierarchyLevel8(hierarchyLevel.getHierarchyNode());
-                }
-            }
-        }
 
+
+        return product;
+    }
+
+    /**
+     * "required": [
+     "productId",
+     "createdTimestamp",
+     "productCategory",
+     "parentProductId",
+     "productType",
+     "productDescriptions",
+     "merchandiseCat",
+     "hierarchyLevel8",
+     "status"
+     ]
+     * @param i0016Message
+     * @param article
+     * @param product
+     * @return
+     */
+    private Product createRequiredProductAttributes(final I0016Message i0016Message, final I0016Message.Article article, final Product product) {
+        final I0016Message.ArticleHeader articleHeader = i0016Message.getPayload().getArticleHeader();
+        final Instant createdTime = (i0016Message.getHeader() != null && i0016Message.getHeader().getCreatedAt() != null)
+                ? formatDateTime(i0016Message.getHeader().getCreatedAt()) : LoggingConstants.INSTANT_NOT_DEFINED;
+        product.setCreatedTimestamp(createdTime);
+        product.setProductId(article.getArticleNo());
+        product.setProductCategory(ProductConstants.productCategoryMap.get(article.getArticleCategory()));
+        product.setParentProductId(articleHeader.getParentArticleNo());
+        product.setProductType((ProductConstants.productTypeMap.get(articleHeader.getArticleType()) == null ? Product.ProductType.OTHER : ProductConstants.productTypeMap.get(articleHeader.getArticleType())));
+        product.setProductDescriptions(createProductDescriptions(article));
+        product.setMerchandiseCat(articleHeader.getMerchandiseCat());
+        product.setHierarchyLevel8(getHierarchyLevel8(i0016Message, article));
+        product.setStatus(article.getCreationStatus());
         return product;
     }
 
     private Product.ConsumerInformation createConsumerInformation(final I0016Message.Article article) {
         Product.ConsumerInformation consumerInformation = new Product.ConsumerInformation();
-        logger.trace("Converting AlcoholPercentage to double");
+//        logger.trace("Converting AlcoholPercentage to double");
         consumerInformation.setAlcoholPercentage(convertToDouble(trimField(article.getAlcoholPercentage())));
         return consumerInformation;
     }
@@ -210,7 +232,22 @@ public class I0016UpdateParser {
         return ecomExclusiveIndicator != null && ecomExclusiveIndicator.equalsIgnoreCase("YES");
     }
 
+    private String getHierarchyLevel8(I0016Message message, I0016Message.Article article) {
+        String hierarchyLevel8 = "";
+        if (notEmptyCollection(article.getHierarchyLevel())) {
+            for (I0016Message.HierarchyLevel hierarchyLevel : article.getHierarchyLevel()) {
+                final String hierarchyLevel8Number = "08";
+                if (hierarchyLevel.getHierarchyLevel().equals(hierarchyLevel8Number)) {
+                    return hierarchyLevel.getHierarchyNode();
+                }
+            }
+        }
+        return hierarchyLevel8;
+    }
     private List<Product.DemandPlanning> parseDemandPlanning(final List<I0016Message.DemandPlanning> unparsedDemandPlanning) {
+        if (unparsedDemandPlanning == null) {
+            return new ArrayList<Product.DemandPlanning>(0);
+        }
         return unparsedDemandPlanning.stream().filter(demandPlanning -> isValidCountry(demandPlanning.getCountry())).map(validDemandPlanning -> createProductDemandPlanning(validDemandPlanning)).collect(Collectors.toList());
     }
 
@@ -226,7 +263,7 @@ public class I0016UpdateParser {
     }
 
     boolean isValidCountry(String country) {
-        return StringUtils.isNotBlank(country)  && ProductConstants.demandPlanningCountryMap.get(country) != null;
+        return StringUtils.isNotBlank(country) && ProductConstants.demandPlanningCountryMap.get(country) != null;
     }
 
     private Product.ProductLife createProductLife(final I0016Message.Article article) {
@@ -419,10 +456,8 @@ public class I0016UpdateParser {
     private Product.Size findSize(final I0016Message.Article article) {
         final Product.Size size = new Product.Size();
         size.setPrimarySizeDesc(trimField(article.getPrimarySizeDesc()));
-        logger.trace("Converting PrimarySizePosition to int");
         size.setPrimarySizePosition(convertToInteger(trimField(article.getPrimarySizeIndex())));
         size.setSecondarySizeDesc(trimField(article.getSecondarySizeDesc()));
-        logger.trace("Converting SecondarySizePosition to int");
         size.setSecondarySizePosition(convertToInteger(trimField(article.getSecondarySizeIndex())));
         return size;
     }
@@ -441,7 +476,6 @@ public class I0016UpdateParser {
             try {
                 return Double.parseDouble(number);
             } catch (NumberFormatException e) {
-                logger.trace("Error whilst converting to double", e);
                 return 0.0;
             }
         }
@@ -453,7 +487,6 @@ public class I0016UpdateParser {
             try {
                 return Integer.parseInt(number);
             } catch (NumberFormatException e) {
-                logger.trace("Error whilst converting to int", e);
                 return 0;
             }
         }

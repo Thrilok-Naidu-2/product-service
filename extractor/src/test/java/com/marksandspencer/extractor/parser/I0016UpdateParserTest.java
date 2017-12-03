@@ -512,6 +512,17 @@ public class I0016UpdateParserTest {
 	}
 
 	@Test
+	public void shouldNotThrowErrorFromNull() {
+		final I0016Message sapMessage = I0016MessageCreatorHelper.createBareMinimumI0016Message();
+		// This message has no reference to any demand planning attributes so empty list at least is expected.
+		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setDemandPlanning(null);
+
+		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
+
+		assertEquals(0, resultProductList.get(0).getDemandPlanning().size());
+	}
+
+	@Test
 	public void shouldBypassNonmappedCountry() {
 		final I0016Message sapMessage = I0016MessageCreatorHelper.createBareMinimumI0016Message();
 		final List<I0016Message.DemandPlanning> demandPlanningList = new ArrayList<>();
@@ -841,9 +852,9 @@ public class I0016UpdateParserTest {
 
 	@Test
 	public void shouldSetNullOrderForNullOrEmpty() {
-		validateOrderEquals(null, null);
-		validateOrderEquals("", null);
-		validateOrderEquals(" ", null);
+		validateOrderEquals(null, ProductGroups.OrderType.NOT_DEFINED);
+		validateOrderEquals("", ProductGroups.OrderType.NOT_DEFINED);
+		validateOrderEquals(" ", ProductGroups.OrderType.NOT_DEFINED);
 	}
 
 	private void validateOrderEquals(final String sapOrderType, final ProductGroups.OrderType expectedOrder) {

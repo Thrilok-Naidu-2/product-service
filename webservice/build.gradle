@@ -68,6 +68,7 @@ dependencies {
     compile "org.apache.httpcomponents:httpclient:4.5.2"
     compile "com.microsoft.azure:azure-documentdb:1.11.0"
     compile "com.marksandspencer:common-utils:0.1"
+    compile "org.codehaus.janino:janino:3.0.7"
 
     testCompile "org.springframework.boot:spring-boot-starter-test"
     testCompile "io.rest-assured:spring-mock-mvc:3.0.2"

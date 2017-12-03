@@ -1,6 +1,9 @@
 package com.marksandspencer.extractor.domain.persistence;
 
 
+import com.fasterxml.jackson.annotation.JsonInclude;
+
+@JsonInclude(JsonInclude.Include.NON_NULL)
 public class ProductSeason {
 
 	private String season;

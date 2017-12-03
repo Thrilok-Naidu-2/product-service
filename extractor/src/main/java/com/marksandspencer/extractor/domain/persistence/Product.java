@@ -5,6 +5,8 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.fasterxml.jackson.annotation.JsonValue;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.marksandspencer.utils.json.serializer.CustomInstantIsoSerializer;
 import com.thoughtworks.xstream.annotations.XStreamAlias;
 import org.apache.commons.lang.builder.ToStringBuilder;
 import org.apache.commons.lang3.builder.EqualsBuilder;
@@ -90,33 +92,28 @@ public class Product {
     @JsonProperty
     @XStreamAlias("ArticleNo")
     @Id
-    @NotNull
     private String productId;
 
     @JsonProperty
     @XStreamAlias("ParentArticleNo")
-    @NotNull
     private String parentProductId;
 
     @JsonProperty
     @XStreamAlias("ArticleType")
-    @NotNull
     private ProductType productType;
 
     @JsonProperty
     @XStreamAlias("MerchandiseCat")
-    @NotNull
     private String merchandiseCat;
 
     @JsonProperty
     @XStreamAlias("ArticleCategory")
-    @NotNull
     private String productCategory;
 
     @JsonProperty
     @XStreamAlias("CreatedTimestamp")
     @DiffIgnore
-    @NotNull
+    @JsonSerialize(using = CustomInstantIsoSerializer.class)
     private Instant createdTimestamp;
 
     @JsonProperty
@@ -125,7 +122,6 @@ public class Product {
 
     @JsonProperty
     @XStreamAlias("Status")
-    @NotNull
     private String status;
 
     @JsonProperty
@@ -142,7 +138,6 @@ public class Product {
 
     @JsonProperty
     @XStreamAlias("HierarchyLevel8")
-    @NotNull
     private String hierarchyLevel8;
 
     @JsonProperty
@@ -482,7 +477,7 @@ public class Product {
                 + ", merchandiseCat='" + merchandiseCat + '\''
                 + ", productCategory='" + productCategory + '\''
                 + ", createdTimestamp=" + createdTimestamp
-                + ", barcodes='" + barcodes.toString() + '\''
+                + ", barcodes='" + barcodes + '\''
                 + ", status='" + status + '\''
                 + ", strokeNumber='" + strokeNumber + '\''
                 + ", barcodeIndicator='" + barcodeIndicator + '\''
@@ -520,6 +515,7 @@ public class Product {
         this.baseTradeItemFormat = baseTradeItemFormat;
     }
 
+    @JsonInclude(JsonInclude.Include.NON_NULL)
     public static class DemandPlanning {
         public enum Status {
             ACTIVE,
@@ -568,15 +564,13 @@ public class Product {
         }
     }
 
+    @JsonInclude(JsonInclude.Include.NON_NULL)
     public static class Description {
 
-        @NotEmpty
         private TextDescType textDescType;
 
-        @NotNull
         private String textDesc;
 
-        @NotEmpty
         private String textLanguage;
 
         public TextDescType getTextDescType() {
@@ -686,6 +680,7 @@ public class Product {
 
     }
 
+    @JsonInclude(JsonInclude.Include.NON_NULL)
     public static class ProductLife {
 
         private String periodIndicator;
@@ -806,6 +801,7 @@ public class Product {
         }
     }
 
+    @JsonInclude(JsonInclude.Include.NON_NULL)
     public static class Size {
 
         private String primarySizeDesc;
@@ -1005,6 +1001,7 @@ public class Product {
         }
     }
 
+    @JsonInclude(JsonInclude.Include.NON_NULL)
     public static class ConsumerInformation {
 
         @JsonProperty

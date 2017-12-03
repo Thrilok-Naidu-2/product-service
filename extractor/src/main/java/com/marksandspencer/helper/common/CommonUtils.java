@@ -16,4 +16,8 @@ public class CommonUtils {
     public static String trimField(final String field) {
         return (field == null || field.isEmpty()) ? field : field.trim();
     }
+
+    public static String nullToEmpty(final String field) {
+        return (field == null ) ? "" : field;
+    }
 }
