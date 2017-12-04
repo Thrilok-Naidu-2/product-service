@@ -119,8 +119,9 @@ public class I0016UpdateParser {
         DisplayMethod parsedDisplayMethod = parseDisplayMethod(article.getDisplayMethod());
 
         StoreDisplaySales storeDisplaySales = new StoreDisplaySales();
-        storeDisplaySales.setDisplayMethod(parsedDisplayMethod);
-
+        if (parsedDisplayMethod != null) {
+            storeDisplaySales.setDisplayMethod(parsedDisplayMethod);
+        }
         return storeDisplaySales;
     }
 
@@ -130,7 +131,6 @@ public class I0016UpdateParser {
         }
 
         DisplayMethod mappedDisplayMethod = ProductConstants.displayMethodMap.get(trimField(displayMethod));
-
         return mappedDisplayMethod != null ? mappedDisplayMethod : DisplayMethod.NOT_DEFINED;
     }
 
