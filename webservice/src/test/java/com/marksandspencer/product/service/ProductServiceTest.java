@@ -79,13 +79,13 @@ public class ProductServiceTest {
 
 	private static final String STATUS_REGEX = "dummyRegex7";
 
-	private static final String PRODUCT_CATEGORY = "Single article";
+	private static final ProductEnums.ProductCategory PRODUCT_CATEGORY = ProductEnums.ProductCategory.SINGLE_ART;
 
 	private static final String ATTRIBUTE_STROKE = "strokeNumber";
 
 	private static final String SHELF_LIFE = "0";
 
-	private static final String PERIOD_IND = "Month";
+	private static final ProductEnums.PeriodIndicatorEnum PERIOD_IND = ProductEnums.PeriodIndicatorEnum.M;
 
 	private static final String ATTRIBUTE_PARENT_PRODUCT_ID = "parentProductId";
 

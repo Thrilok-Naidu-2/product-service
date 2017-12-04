@@ -712,7 +712,7 @@ public class Product {
                     .toString();
         }
     }
-	
+
     public static class Size {
 
         private String primarySizeDesc;

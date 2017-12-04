@@ -180,7 +180,7 @@ public class I0016UpdateParser {
         product.setEcomExclusive(findIfEcomExclusive(article.getEcomExclusiveIndicator()));
         // If barcode indicator comes as "X" or x set as true , else set as false
         product.setBarcodeIndicator(StringUtils.equalsIgnoreCase(article.getBarcodeIndicator() , "X"));
-        product.setBaseTradeItemFormat(ProductEnums.BaseTradeItemFormat.fromValue(article.getBaseUoM()));
+        product.setBaseTradeItemFormat(parseBaseTradeItemFormat(article.getBaseUoM()));
         product.setDemandPlanning(parseDemandPlanning(article.getDemandPlanning()));
         product.setStrokeDesc(createStrokeDescriptions(article));
 
@@ -200,9 +200,19 @@ public class I0016UpdateParser {
         return product;
     }
 
+    private ProductEnums.BaseTradeItemFormat parseBaseTradeItemFormat(final String baseUoM) {
+        if (baseUoM == null || isEmpty(baseUoM)) {
+            return ProductEnums.BaseTradeItemFormat.NOT_DEFINED;
+        }
+        try {
+            return ProductEnums.BaseTradeItemFormat.fromValue(baseUoM);
+        } catch (final IllegalArgumentException ex) {
+            return ProductEnums.BaseTradeItemFormat.UNKNOWN;
+        }
+    }
+
     private Product.ConsumerInformation createConsumerInformation(final I0016Message.Article article) {
         Product.ConsumerInformation consumerInformation = new Product.ConsumerInformation();
-        logger.trace("Converting AlcoholPercentage to double");
         consumerInformation.setAlcoholPercentage(convertToDouble(trimField(article.getAlcoholPercentage())));
         return consumerInformation;
     }

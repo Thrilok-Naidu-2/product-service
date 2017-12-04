@@ -618,7 +618,7 @@ public class I0016UpdateParserTest {
 		sapMessageWithBlank.getPayload().getArticleHeader().getArticle().get(0).setBaseUoM("");
 		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessageWithBlank);
 
-		assertEquals(ProductEnums.BaseTradeItemFormat.UNKNOWN, resultProductList.get(0).getBaseTradeItemFormat());
+		assertEquals(ProductEnums.BaseTradeItemFormat.NOT_DEFINED, resultProductList.get(0).getBaseTradeItemFormat());
 
 		final I0016Message sapMessageWithAny = I0016MessageCreatorHelper.createBareMinimumI0016Message();
 
@@ -634,7 +634,7 @@ public class I0016UpdateParserTest {
 
 		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessageWithNull);
 
-		assertEquals(ProductEnums.BaseTradeItemFormat.UNKNOWN, resultProductList.get(0).getBaseTradeItemFormat());
+		assertEquals(ProductEnums.BaseTradeItemFormat.NOT_DEFINED, resultProductList.get(0).getBaseTradeItemFormat());
 	}
 
 	private void addSizeParameters(I0016Message sapMessage) {
