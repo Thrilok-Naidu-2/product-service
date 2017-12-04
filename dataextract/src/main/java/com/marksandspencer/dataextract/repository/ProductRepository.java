@@ -1,6 +1,7 @@
 package com.marksandspencer.dataextract.repository;
 
 import com.marksandspencer.dataextract.domain.Product;
+import com.marksandspencer.dataextract.domain.ProductEnums;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.mongodb.repository.MongoRepository;
@@ -11,12 +12,12 @@ import java.util.Collection;
 @Repository
 public interface ProductRepository extends MongoRepository<Product, String> {
 
-	Page<Product> findByAssortmentListType(Product.AssortmentListType assortmentListType, Pageable pageable);
+	Page<Product> findByAssortmentListType(ProductEnums.AssortmentListType assortmentListType, Pageable pageable);
 
-	Page<Product> findByAssortmentListTypeIn(Collection<Product.AssortmentListType> assortmentListType, Pageable pageable);
+	Page<Product> findByAssortmentListTypeIn(Collection<ProductEnums.AssortmentListType> assortmentListType, Pageable pageable);
 
-	long countByAssortmentListType(Product.AssortmentListType assortmentListType);
+	long countByAssortmentListType(ProductEnums.AssortmentListType assortmentListType);
 
-	long countByAssortmentListTypeIn(Collection<Product.AssortmentListType> assortmentListType);
+	long countByAssortmentListTypeIn(Collection<ProductEnums.AssortmentListType> assortmentListType);
 
 }
