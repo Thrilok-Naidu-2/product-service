@@ -6,7 +6,7 @@ public class ProductForm {
 
     private String productDescription;
 
-    private Product.ProductType productType;
+    private ProductEnums.ProductType productType;
 
     public String getProductId() {
         return productId;
@@ -24,11 +24,11 @@ public class ProductForm {
         this.productDescription = productDescription;
     }
 
-    public Product.ProductType getProductType() {
+    public ProductEnums.ProductType getProductType() {
         return productType;
     }
 
-    public void setProductType(final Product.ProductType productType) {
+    public void setProductType(final ProductEnums.ProductType productType) {
         this.productType = productType;
     }
 }

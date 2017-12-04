@@ -4,6 +4,7 @@ import com.marksandspencer.product.configuration.ProductConfig;
 import com.marksandspencer.product.configuration.SecurityConfig;
 import com.marksandspencer.product.domain.Product;
 import com.marksandspencer.product.domain.ProductDescription;
+import com.marksandspencer.product.domain.ProductEnums;
 import com.marksandspencer.product.factory.ProductFactory;
 import com.marksandspencer.product.repository.ProductRepository;
 import com.netflix.hystrix.Hystrix;
@@ -52,7 +53,7 @@ public class ProductSearchAcceptanceTest {
 
 	private static final String ID_1 = "000000021200085001";
 
-	private static final Product.ProductType TYPE_1 = Product.ProductType.FASHION;
+	private static final ProductEnums.ProductType TYPE_1 = ProductEnums.ProductType.FASHION;
 
 	private static final String DESCRIPTION_1 = "Description1";
 
@@ -62,13 +63,13 @@ public class ProductSearchAcceptanceTest {
 
 	private static final String COLOUR_CODE_1 = "Y0";
 
-	private static final Product.AssortmentListType ASSORTMENT_LIST_TYPE_1 = Product.AssortmentListType.FOODS;
+	private static final ProductEnums.AssortmentListType ASSORTMENT_LIST_TYPE_1 = ProductEnums.AssortmentListType.FOODS;
 
 	private static final String STATUS_1 = "05";
 
 	private static final String ID_2 = "000000021200085002";
 
-	private static final Product.ProductType TYPE_2 = Product.ProductType.FASHION;
+	private static final ProductEnums.ProductType TYPE_2 = ProductEnums.ProductType.FASHION;
 
 	private static final String DESCRIPTION_2 = "Description2";
 
@@ -78,13 +79,13 @@ public class ProductSearchAcceptanceTest {
 
 	private static final String COLOUR_CODE_2 = "Y2";
 
-	private static final Product.AssortmentListType ASSORTMENT_LIST_TYPE_2 = Product.AssortmentListType.FOODS;
+	private static final ProductEnums.AssortmentListType ASSORTMENT_LIST_TYPE_2 = ProductEnums.AssortmentListType.FOODS;
 
 	private static final String STATUS_2 = "05";
 
 	private static final String ID_3 = "000000021200085003";
 
-	private static final Product.ProductType TYPE_3 = Product.ProductType.FASHION;
+	private static final ProductEnums.ProductType TYPE_3 = ProductEnums.ProductType.FASHION;
 
 	private static final String DESCRIPTION_3 = "Description3";
 
@@ -94,7 +95,7 @@ public class ProductSearchAcceptanceTest {
 
 	private static final String COLOUR_CODE_3 = "B3";
 
-	private static final Product.AssortmentListType ASSORTMENT_LIST_TYPE_3 = Product.AssortmentListType.C_AND_H;
+	private static final ProductEnums.AssortmentListType ASSORTMENT_LIST_TYPE_3 = ProductEnums.AssortmentListType.C_AND_H;
 
 	private static final String STATUS_3 = "06";
 
@@ -541,20 +542,20 @@ public class ProductSearchAcceptanceTest {
 		assertThat(newCount, is(initialData + 3));
 	}
 
-	private void createAndAddProduct(final String productId, final Product.ProductType productType, final String productDescription, final String barcode, final String strokeNumber, final String colourCode, final Product.AssortmentListType assortmentListType, final String status) {
+	private void createAndAddProduct(final String productId, final ProductEnums.ProductType productType, final String productDescription, final String barcode, final String strokeNumber, final String colourCode, final ProductEnums.AssortmentListType assortmentListType, final String status) {
 		final Product product = createProduct(productId, productType, productDescription, barcode, strokeNumber, colourCode, assortmentListType, status);
 		newlyCreatedProducts.put(productId, product);
 		productRepository.save(product);
 	}
 
-	private Product createProduct(final String productId, final Product.ProductType productType, final String productDescription, final String barcode, final String strokeNumber, final String colourCode, final Product.AssortmentListType assortmentListType, final String status) {
+	private Product createProduct(final String productId, final ProductEnums.ProductType productType, final String productDescription, final String barcode, final String strokeNumber, final String colourCode, final ProductEnums.AssortmentListType assortmentListType, final String status) {
 		final Product product = ProductFactory.getProduct();
 
 		product.setProductId(productId);
 		product.setProductType(productType);
 		if (productDescription != null) {
 			final ProductDescription description = new ProductDescription();
-			description.setTextDescType(ProductDescription.TextDescType.LONG);
+			description.setTextDescType(ProductEnums.TextDescType.LONG);
 			description.setTextDesc(productDescription);
 			description.setTextLanguage("EN");
 			final List<ProductDescription> descriptionList = Arrays.asList(description);

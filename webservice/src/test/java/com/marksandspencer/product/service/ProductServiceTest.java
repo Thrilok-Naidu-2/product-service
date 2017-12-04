@@ -2,6 +2,7 @@ package com.marksandspencer.product.service;
 
 import com.marksandspencer.product.domain.Group;
 import com.marksandspencer.product.domain.Product;
+import com.marksandspencer.product.domain.ProductEnums;
 import com.marksandspencer.product.domain.ProductGroups;
 import com.marksandspencer.product.domain.ProductListing;
 import com.marksandspencer.product.domain.wrappers.response.GroupList;
@@ -48,7 +49,7 @@ public class ProductServiceTest {
 
 	private static final String HIERARCHY_LEVEL_8_2 = "G8-T1440V";
 
-	private static final Product.ProductType PRODUCT_TYPE = Product.ProductType.FASHION;
+	private static final ProductEnums.ProductType PRODUCT_TYPE = ProductEnums.ProductType.FASHION;
 
     private static final String PRODUCT_DESCRIPTION = "Flared trousers";
 
@@ -181,7 +182,7 @@ public class ProductServiceTest {
 		assertThat(product.getProductLife().getPeriodIndicator(), is(PERIOD_IND));
 		assertThat(product.getProductLife().getTotalShelfLife(), is(SHELF_LIFE));
 		assertThat(product.isEcomExclusive(), is(false));
-		assertThat(product.getBaseTradeItemFormat(), is(Product.BaseTradeItemFormat.EA));
+		assertThat(product.getBaseTradeItemFormat(), is(ProductEnums.BaseTradeItemFormat.EA));
 		assertThat(product.getGroups().getOrder(), is(ProductGroups.OrderType.NORMAL));
 		assertThat(product.getTax().get(0).getCountry(), is(COUNTRY_GB));
 		assertThat(product.getTax().get(0).getOutputTax().get(0).getCategory(), is(CATEGORY_MWST));
