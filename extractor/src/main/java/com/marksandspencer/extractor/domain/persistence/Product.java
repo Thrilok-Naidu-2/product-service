@@ -87,6 +87,8 @@ import java.util.Map;
 @Document(collection = "#{applicationConfig.getCollectionName()}")
 public class Product {
 
+    public static final String NOT_DEFINED = "NotDefined";
+
     /**
      * Please note the attributes below are currently not comprehensive of
      * the entire product object.
@@ -110,7 +112,7 @@ public class Product {
 
     @JsonProperty
     @XStreamAlias("ArticleCategory")
-    private String productCategory;
+    private ProductCategory productCategory;
 
     @JsonProperty
     @XStreamAlias("CreatedTimestamp")
@@ -186,6 +188,8 @@ public class Product {
     @JsonProperty
     private List<Version> version;
 
+    @JsonProperty
+    @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
     private List<DemandPlanning> demandPlanning;
 
     private ProductLife productLife;
@@ -234,11 +238,11 @@ public class Product {
         this.merchandiseCat = merchandiseCat;
     }
 
-    public String getProductCategory() {
+    public ProductCategory getProductCategory() {
         return productCategory;
     }
 
-    public void setProductCategory(final String productCategory) {
+    public void setProductCategory(final ProductCategory productCategory) {
         this.productCategory = productCategory;
     }
 
@@ -558,17 +562,33 @@ public class Product {
         this.baseTradeItemFormat = baseTradeItemFormat;
     }
 
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
     public static class DemandPlanning {
+
         public enum Status {
-            ACTIVE,
-            INACTIVE,
-            NOT_PLANNED
+            ACTIVE("Active"),
+            INACTIVE("Inactive"),
+            NOT_PLANNED("NotPlanned"),
+            NOT_DEFINED(Product.NOT_DEFINED);
+
+            private String value;
+
+            Status(final String value) {
+                this.value = value;
+            }
+
+            public String getValue() {
+                return value;
+            }
         }
 
+        @JsonProperty
         private String country;
 
+        @JsonProperty
         private Status status;
 
+        @JsonProperty
         private LocalDate activationDate;
 
         public String getCountry() {
@@ -678,7 +698,7 @@ public class Product {
     }
 
     public enum BaseTradeItemFormat {
-        EA("EA"), KGM("KGM"), UNKNOWN("");
+        EA("EA"), KGM("KGM"), UNKNOWN(""), NOT_DEFINED(Product.NOT_DEFINED);
 
         private String value;
 
@@ -717,8 +737,8 @@ public class Product {
 
     public enum TextDescType {
         TILL,
-        LONG;
-
+        LONG,
+        NotDefined;
     }
 
     public static class ProductLife {
@@ -775,12 +795,55 @@ public class Product {
         }
     }
 
+    public enum ProductCategory {
+        SINGLE_ART("SingleArticle"),
+        SALES_SET("SalesSet"),
+        VARIANT_ART("VariantArticle"),
+        NOT_DEFINED(Product.NOT_DEFINED);
+
+        private String value;
+
+        private static final Map<String, Product.ProductCategory> CONSTANTS = new HashMap<String, Product.ProductCategory>();
+
+        static {
+            for (Product.ProductCategory c : values()) {
+                CONSTANTS.put(c.value, c);
+            }
+        }
+
+        ProductCategory(final String value) {
+            this.value = value;
+        }
+
+        /**
+         * Map the string values of ProductType types to the enum.
+         *
+         * @param value
+         * 		string name of the state
+         * @return State enum matching the ProductType type
+         */
+        @JsonCreator
+        public static Product.ProductCategory fromValue(final String value) {
+            final Product.ProductCategory constant = CONSTANTS.get(value);
+            if (constant == null) {
+                throw new IllegalArgumentException(value);
+            } else {
+                return constant;
+            }
+        }
+
+        public String getValue() {
+            return value;
+        }
+    }
+
     public enum PeriodIndicatorEnum {
         H("Hour"),
         D("Day"),
         W("Week"),
         M("Month"),
-        Y("Year");
+        Y("Year"),
+        NOT_DEFINED(Product.NOT_DEFINED);
         private String value;
 
         PeriodIndicatorEnum(final String value) {
@@ -796,8 +859,9 @@ public class Product {
         UPC("UPC"),
         EAN13("EAN13"),
         EAN8("EAN8"),
-        SHORTCODE("SHORTCODE");
-
+        SHORTCODE("SHORTCODE"),
+        NOT_DEFINED(Product.NOT_DEFINED),
+        NOTDEFINED("NOTDEFINED");
 
         private String value;
 
@@ -884,7 +948,6 @@ public class Product {
         }
     }
 
-
     @XmlEnum
     public enum SeasonCode {
         SP {
@@ -912,6 +975,13 @@ public class Product {
                 return "Winter";
             }
 
+        },
+        NOT_DEFINED {
+            @Override
+            public String toString() {
+                return Product.NOT_DEFINED;
+            }
+
         }
     }
 
@@ -919,36 +989,37 @@ public class Product {
     @XmlEnum
     public enum ProductType {
         FASHION("Fashion"),
-        HARD_GOODS("Hard Goods"),
-        GIFT_CARDS("Gift Cards"),
+        HARD_GOODS("HardGoods"),
+        GIFT_CARDS("GiftCards"),
         PERISHABLES("Perishables"),
-        FOODS_NON_PERISHABLES("Foods (non perishables)"),
-        HOUSEHOLD_GOODS("Household Goods"),
-        PICK_AND_MIX("Pick & Mix"),
-        RAW_MATERIALS("Raw materials"),
-        MADE_IN_STORE("Made in Store"),
-        FOOD_COUPONS("Food Coupons."),
-        GM_DEPT_BUCKET_CODES("GM Dept Bucket Codes"),
-        FOOD_NON_STORK("Food Non Stock"),
-        LAUNCH_PACK("Launch Pack"),
-        GIFT_VOUCHERS("Gift Vouchers"),
-        TOP_UP_FOR_MOBILE("Topup For Mobile"),
+        FOODS_NON_PERISHABLES("FoodsNonPerishables"),
+        HOUSEHOLD_GOODS("HouseholdGoods"),
+        PICK_AND_MIX("PickAndMix"),
+        RAW_MATERIALS("RawMaterials"),
+        MADE_IN_STORE("MadeInStore"),
+        FOOD_COUPONS("FoodCoupons"),
+        GM_DEPT_BUCKET_CODES("GMDeptBucketCodes"),
+        FOOD_NON_STORK("FoodNonStock"),
+        LAUNCH_PACK("LaunchPack"),
+        GIFT_VOUCHERS("GiftVouchers"),
+        TOP_UP_FOR_MOBILE("TopupForMobile"),
         I_TUNES("iTunes"),
-        NATIONAL_LOTTERY("National Lottery"),
-        GM_COUPONS("GM Coupons"),
-        FOOD_BUCKET_CODES("Food Bucket Codes"),
-        GM_SERVICE_ARTICLES("GM Service Articles"),
-        HOSPITALITY_DUMMY_COMPON("Hospitality Dummy Compon."),
-        DUMMY_ART_FOR_ART_HIERAR("Dummy Art. for Art.hierar"),
-        FURNITURE_SUNDRY_ARTICLES("Furniture Sundry Articles"),
+        NATIONAL_LOTTERY("NationalLottery"),
+        GM_COUPONS("GMCoupons"),
+        FOOD_BUCKET_CODES("FoodBucketCodes"),
+        GM_SERVICE_ARTICLES("GMServiceArticles"),
+        HOSPITALITY_DUMMY_COUPON("HospitalityDummyCoupon"),
+        DUMMY_ART_FOR_ART_HIERAR("DummyProductForProductHierarchy"),
+        FURNITURE_SUNDRY_ARTICLES("FurnitureSundryProducts"),
         SERVICE("Service"),
-        NON_MERCHANDISE_STOCKED("Non-merchandise - Stocked"),
+        NON_MERCHANDISE_STOCKED("NonMerchandiseStocked"),
         EMPTIES("Empties"),
-        CARTON_IDS_PACKAGING("Carton IDs - Packaging"),
-        PACKAGING_MAT_FOR_EDC_OR_NDC("Packaging Mat for EDC/NDC"),
+        CARTON_IDS_PACKAGING("CartonIDsPackaging"),
+        PACKAGING_MAT_FOR_EDC_OR_NDC("PackagingMatForEDC"),
         CONSUMABLES("Consumables"),
-        REFERENCE_ARTICLE("Reference Article"),
-        OTHER("Other");
+        REFERENCE_ARTICLE("ReferenceProduct"),
+        OTHER("Other"),
+        NOT_DEFINED(Product.NOT_DEFINED);
 
         private String value;
 
@@ -994,9 +1065,10 @@ public class Product {
 
     @XmlEnum
     public enum AssortmentListType {
-        C_AND_H("C&H"),
+        C_AND_H("ClothingAndHome"),
         FOODS("Foods"),
-        OUTLET("Outlet");
+        OUTLET("Outlet"),
+        NOT_DEFINED(Product.NOT_DEFINED);
 
         private String value;
 

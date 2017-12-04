@@ -32,10 +32,10 @@ public class ProductConstants {
     static {
 
         final Map<String, String> productCategories = new HashMap<String, String>();
-        productCategories.put("00", "Single article");
+        productCategories.put("00", Product.ProductCategory.SINGLE_ART.getValue());
         productCategories.put("01", "Generic article");
-        productCategories.put("02", "Variant article");
-        productCategories.put("10", "Sales set");
+        productCategories.put("02", Product.ProductCategory.VARIANT_ART.getValue());
+        productCategories.put("10", Product.ProductCategory.SALES_SET.getValue());
         productCategories.put("11", "Prepack");
         productCategories.put("12", "Display");
         productCategories.put("20", "Merchandise category article");
@@ -65,7 +65,7 @@ public class ProductConstants {
         productTypes.put("Z018", Product.ProductType.GM_COUPONS);
         productTypes.put("Z019", Product.ProductType.FOOD_BUCKET_CODES);
         productTypes.put("Z020", Product.ProductType.GM_SERVICE_ARTICLES);
-        productTypes.put("Z021", Product.ProductType.HOSPITALITY_DUMMY_COMPON);
+        productTypes.put("Z021", Product.ProductType.HOSPITALITY_DUMMY_COUPON);
         productTypes.put("Z022", Product.ProductType.DUMMY_ART_FOR_ART_HIERAR);
         productTypes.put("Z023", Product.ProductType.FURNITURE_SUNDRY_ARTICLES);
         productTypes.put("ZDIN", Product.ProductType.SERVICE);

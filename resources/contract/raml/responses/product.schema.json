@@ -22,7 +22,8 @@
               "description": "Description of text type - i.e. package label, till receipt, ecom description. Mapping - based on segment used",
               "enum": [
                 "LONG",
-                "TILL"
+                "TILL",
+                "NotDefined"
               ]
             },
             "textDesc": {
@@ -50,16 +51,18 @@
           "enum": [
             "EA",
             "KGM",
-            "UNKNOWN"
+            "UNKNOWN",
+            "NotDefined"
           ]
         },
         "productCategory": {
           "type": "string",
           "description": "This defines whether the Article is a variant, generic, single or BOM. Mapping I0016/ArticleHeader/Article/ArticleCategory and code to desc mapping",
           "enum": [
-            "Single article",
-            "Sales set",
-            "Variant article"
+            "SingleArticle",
+            "SalesSet",
+            "VariantArticle",
+            "NotDefined"
           ]
         },
         "parentProductId": {
@@ -114,9 +117,10 @@
           "description": "Defines whether the article is foods, Clothing&Home or both. Used to filter. Mapping I0016/ArticleHeader/AssortmentListType. A = C&H, B=Food, C=Outlet",
           "type": "string",
           "enum": [
-            "C&H",
+            "ClothingAndHome",
             "Foods",
-            "Outlet"
+            "Outlet",
+            "NotDefined"
           ]
         },
         "status": {
@@ -131,7 +135,8 @@
             "05",
             "06",
             "07",
-            "08"
+            "08",
+            "NotDefined"
           ]
         },
         "productType": {
@@ -139,36 +144,37 @@
           "description": "This defines whether the article is perishable etc. Mapping I0016/ArticleHeader/ArticleType and code to description mapping",
           "enum": [
             "Fashion",
-            "Hard Goods",
-            "Gift Cards",
+            "HardGoods",
+            "GiftCards",
             "Perishables",
-            "Foods (non perishables)",
-            "Household Goods",
-            "Pick & Mix",
-            "Raw materials",
-            "Made in Store",
-            "Food Coupons.",
-            "GM Dept Bucket Codes",
-            "Food Non Stock",
-            "Launch Pack",
-            "Gift Vouchers",
-            "Topup For Mobile",
+            "FoodsNonPerishables",
+            "HouseholdGoods",
+            "PickAndMix",
+            "RawMaterials",
+            "MadeInStore",
+            "FoodCoupons",
+            "GMDeptBucketCodes",
+            "FoodNonStock",
+            "LaunchPack",
+            "GiftVouchers",
+            "TopupForMobile",
             "iTunes",
-            "National Lottery",
-            "GM Coupons",
-            "Food Bucket Codes",
-            "GM Service Articles",
-            "Hospitality Dummy Compon.",
-            "Dummy Art. for Art.hierar",
-            "Furniture Sundry Articles",
+            "NationalLottery",
+            "GMCoupons",
+            "FoodBucketCodes",
+            "GMServiceArticles",
+            "HospitalityDummyCoupon",
+            "DummyProductForProductHierarchy",
+            "FurnitureSundryProducts",
             "Service",
-            "Non-merchandise - Stocked",
+            "NonMerchandiseStocked",
             "Empties",
-            "Carton IDs - Packaging",
-            "Packaging Mat for EDC/NDC",
+            "CartonIDsPackaging",
+            "PackagingMatForEDC",
             "Consumables",
-            "Reference Article",
-            "Other"
+            "ReferenceProduct",
+            "Other",
+            "NotDefined"
           ]
         },
         "strokeNumber": {
@@ -261,13 +267,14 @@
           }
         },
         "seasonId": {
-          "description": "identifies the season in the GM Merchandising Planning calendar. Mapping I0016/ArticleHeader/Article/Season - first to chars and mapping to enum values i.e. SP = Spring",
+          "description": "identifies the season in the GM Merchandising Planning calendar. Mapping I0016/ArticleHeader/Article/Season - first two chars and mapping to enum values i.e. SP = Spring",
           "type": "string",
           "enum": [
             "Spring",
             "Summer",
             "Autumn",
-            "Winter"
+            "Winter",
+            "NotDefined"
           ]
         },
         "year": {
@@ -288,14 +295,15 @@
             "country": {
               "type": "string",
               "description": "Planned country for product - ISO 2 character standard.",
-              "maxLength": 2
+              "default": "NotDefined"
             },
             "status": {
               "type": "string",
               "enum": [
-                "ACTIVE",
-                "INACTIVE",
-                "NOT_PLANNED"
+                "Active",
+                "Inactive",
+                "NotPlanned",
+                "NotDefined"
               ],
               "description": "Defines the planned status in the country."
             },
@@ -518,8 +526,10 @@
             "Day",
             "Week",
             "Month",
-            "Year"
-          ]
+            "Year",
+            "NotDefined"
+          ],
+          "default": "Day"
         },
         "groups": {
           "type": "object",
