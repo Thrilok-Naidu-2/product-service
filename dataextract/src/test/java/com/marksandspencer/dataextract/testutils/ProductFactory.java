@@ -140,43 +140,44 @@ public class ProductFactory {
 
 		versions.add(version);
 		product.setVersion(versions);
-        List<Tax> taxes = new ArrayList<>();
-        Tax tax = new Tax();
 
-        tax.setCountry("GB");
+		List<Tax> taxes = new ArrayList<>();
+		Tax tax = new Tax();
 
-        List<Tax.OutputTax> outputTaxList = new ArrayList<>();
-        Tax.OutputTax outputTax = new Tax.OutputTax();
-        outputTax.setOutputTaxType(1);
-        outputTax.setClassification("A");
-        outputTax.setCategory("ABCD");
+		tax.setCountry("GB");
 
-        outputTaxList.add(outputTax);
-        tax.setOutputTax(outputTaxList);
+		List<Tax.OutputTax> outputTaxList = new ArrayList<>();
+		Tax.OutputTax outputTax = new Tax.OutputTax();
+		outputTax.setOutputTaxType(1);
+		outputTax.setClassification("A");
+		outputTax.setCategory("ABCD");
+
+		outputTaxList.add(outputTax);
+		tax.setOutputTax(outputTaxList);
 
 
-        List<Tax.SplitTaxRate> splitTaxRateList = new ArrayList<>();
-        Tax.SplitTaxRate splitTaxRate = new Tax.SplitTaxRate();
-        splitTaxRate.setCategoryValue("ABCD");
-        splitTaxRate.setClassificationValue("B");
-        splitTaxRate.setPercentage(2.0);
+		List<Tax.SplitTaxRate> splitTaxRateList = new ArrayList<>();
+		Tax.SplitTaxRate splitTaxRate = new Tax.SplitTaxRate();
+		splitTaxRate.setCategoryValue("ABCD");
+		splitTaxRate.setClassificationValue("B");
+		splitTaxRate.setPercentage(2.0);
 
-        splitTaxRateList.add(splitTaxRate);
-        tax.setSplitTaxRate(splitTaxRateList);
+		splitTaxRateList.add(splitTaxRate);
+		tax.setSplitTaxRate(splitTaxRateList);
 
-        taxes.add(tax);
-        product.setTax(taxes);
+		taxes.add(tax);
+		product.setTax(taxes);
 		ProductGroups groups = new ProductGroups();
 		groups.setOrder(ProductGroups.OrderType.DEPOSIT_PAID);
 		product.setGroups(groups);
-        List<StrokeDescription> strokeDescriptions = new ArrayList<StrokeDescription>();
-        StrokeDescription strokeDescription = new StrokeDescription();
-        strokeDescription.setDescription("PANA PTX60 H/THEA");
-        strokeDescription.setLanguage("EN");
-        strokeDescriptions.add(strokeDescription);
-        StoreDisplaySales storeDisplaySales = new StoreDisplaySales();
-        storeDisplaySales.setDisplayMethod(StoreDisplaySales.DisplayMethod.UNIT);
-        product.setStoreDisplaySales(storeDisplaySales);
-        return product;
+		List<StrokeDescription> strokeDescriptions = new ArrayList<StrokeDescription>();
+		StrokeDescription strokeDescription = new StrokeDescription();
+		strokeDescription.setDescription("PANA PTX60 H/THEA");
+		strokeDescription.setLanguage("EN");
+		strokeDescriptions.add(strokeDescription);
+		StoreDisplaySales storeDisplaySales = new StoreDisplaySales();
+		storeDisplaySales.setDisplayMethod(StoreDisplaySales.DisplayMethod.UNIT);
+		product.setStoreDisplaySales(storeDisplaySales);
+		return product;
 	}
 }

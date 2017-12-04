@@ -1,6 +1,7 @@
 package com.marksandspencer.product.domain;
 
 import com.fasterxml.jackson.annotation.JsonCreator;
+import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonValue;
 import org.apache.commons.lang3.builder.EqualsBuilder;
@@ -12,6 +13,7 @@ import java.util.Map;
 /**
  * Class for the StoreDisplaySales object which is a new view that holds attributes for store display or means of sale.
  */
+@JsonInclude(JsonInclude.Include.NON_NULL)
 public class StoreDisplaySales {
 
     @JsonProperty
@@ -56,6 +58,7 @@ public class StoreDisplaySales {
                 + '}';
     }
 
+    @JsonInclude(JsonInclude.Include.NON_NULL)
     public enum DisplayMethod {
         UNIT("Unit"),
         DISPLAY_PACK("DisplayPack"),
@@ -79,8 +82,8 @@ public class StoreDisplaySales {
          * Map the string values of DisplayMethod types to the enum.
          *
          * @param value
-         * 		string name of the state
-         * @return State enum matching the DisplayMethod displayMethod
+         * 		string name of the displayMethod
+         * @return enum matching the DisplayMethod displayMethod
          */
         @JsonCreator
         public static DisplayMethod fromValue(final String value) {

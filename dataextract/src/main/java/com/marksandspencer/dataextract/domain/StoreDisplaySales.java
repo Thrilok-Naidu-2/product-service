@@ -79,8 +79,8 @@ public class StoreDisplaySales {
          * Map the string values of DisplayMethod types to the enum.
          *
          * @param value
-         * 		string name of the state
-         * @return State enum matching the DisplayMethod displayMethod
+         * 		string name of the displayMethod
+         * @return enum matching the DisplayMethod displayMethod
          */
         @JsonCreator
         public static DisplayMethod fromValue(final String value) {

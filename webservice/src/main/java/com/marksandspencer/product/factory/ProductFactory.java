@@ -269,18 +269,18 @@ public class ProductFactory {
 		ProductGroups groups = new ProductGroups();
 		groups.setOrder(ProductGroups.OrderType.NORMAL);
 		product.setGroups(groups);
-        setProductTax(product);
+		setProductTax(product);
 
-        final List<StrokeDescription> strokeDescriptions = new ArrayList<StrokeDescription>();
-        StrokeDescription strokeDescription = new StrokeDescription();
-        strokeDescription.setLanguage("EN");
-        strokeDescription.setDescription("PANA PTX60 H/THEA");
-        strokeDescriptions.add(strokeDescription);
-        product.setStrokeDesc(strokeDescriptions);
-        StoreDisplaySales storeDisplaySales = new StoreDisplaySales();
-        storeDisplaySales.setDisplayMethod(StoreDisplaySales.DisplayMethod.UNIT);
-        product.setStoreDisplaySales(storeDisplaySales);
-        return product;
+		final List<StrokeDescription> strokeDescriptions = new ArrayList<StrokeDescription>();
+		StrokeDescription strokeDescription = new StrokeDescription();
+		strokeDescription.setLanguage("EN");
+		strokeDescription.setDescription("PANA PTX60 H/THEA");
+		strokeDescriptions.add(strokeDescription);
+		product.setStrokeDesc(strokeDescriptions);
+		StoreDisplaySales storeDisplaySales = new StoreDisplaySales();
+		storeDisplaySales.setDisplayMethod(StoreDisplaySales.DisplayMethod.UNIT);
+		product.setStoreDisplaySales(storeDisplaySales);
+		return product;
 	}
 
 	private static Version getVersion() {
