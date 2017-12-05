@@ -201,6 +201,9 @@ public class I0016Message {
         @XStreamImplicit(itemFieldName = "Tax")
         private List<Tax> tax;
 
+        @XStreamAlias("DisplayMethod")
+        private String displayMethod;
+
         public String getOrderType() {
             return orderType;
         }
@@ -448,6 +451,14 @@ public class I0016Message {
 
         public void setTax(List<Tax> tax) {
             this.tax = tax;
+        }
+
+        public String getDisplayMethod() {
+            return displayMethod;
+        }
+
+        public void setDisplayMethod(String displayMethod) {
+            this.displayMethod = displayMethod;
         }
     }
 

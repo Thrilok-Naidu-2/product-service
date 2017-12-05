@@ -46,7 +46,8 @@ import java.util.List;
         "version",
         "tax",
         "groups",
-        "strokeDesc"
+        "strokeDesc",
+		"storeDisplaySales"
         })
 @Document(collection = "#{applicationConfig.getCollectionName()}")
 public class Product {
@@ -149,6 +150,9 @@ public class Product {
 
     @JsonProperty
     private List<StrokeDescription> strokeDesc;
+
+    @JsonProperty
+    private StoreDisplaySales storeDisplaySales;
 
     public ProductEnums.BaseTradeItemFormat getBaseTradeItemFormat() {
         return baseTradeItemFormat;
@@ -351,6 +355,14 @@ public class Product {
         this.tax = tax;
     }
 
+	public StoreDisplaySales getStoreDisplaySales() {
+        return storeDisplaySales;
+    }
+
+    public void setStoreDisplaySales(StoreDisplaySales storeDisplaySales) {
+        this.storeDisplaySales = storeDisplaySales;
+    }
+
     @Override
 	public boolean equals(final Object o) {
 		if (this == o) {
@@ -391,6 +403,7 @@ public class Product {
                 .append(groups, product.groups)
                 .append(tax, product.tax)
                 .append(strokeDesc, product.strokeDesc)
+                .append(storeDisplaySales, product.storeDisplaySales)
                 .isEquals();
     }
 
@@ -424,6 +437,7 @@ public class Product {
                 .append(groups)
                 .append(tax)
                 .append(strokeDesc)
+                .append(storeDisplaySales)
                 .toHashCode();
     }
 
@@ -457,6 +471,7 @@ public class Product {
                 + ", tax='" + tax + '\''
                 + ", groups='" + groups + '\''
                 + ", strokeDesc='" + strokeDesc + '\''
+                + ", storeDisplaySales='" + storeDisplaySales + '\''
                 + '}';
     }
 
