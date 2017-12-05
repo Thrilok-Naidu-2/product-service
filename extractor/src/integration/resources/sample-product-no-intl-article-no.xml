@@ -117,7 +117,7 @@
                 <Facing>00</Facing>
                 <Front>0</Front>
                 <BarcodeReqInd />
-                <DisplayMethod />
+                <DisplayMethod>1</DisplayMethod>
                 <DisplayOrientation />
                 <SuspRevDate>00000000</SuspRevDate>
                 <DeliveryMethod />
@@ -727,7 +727,7 @@
                 <Facing>00</Facing>
                 <Front>0</Front>
                 <BarcodeReqInd />
-                <DisplayMethod />
+                <DisplayMethod>2</DisplayMethod>
                 <DisplayOrientation />
                 <SuspRevDate>00000000</SuspRevDate>
                 <DeliveryMethod />

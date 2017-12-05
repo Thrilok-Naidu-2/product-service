@@ -6,3 +6,4 @@
 * Changed format of options
 * Trigger for latest deployment
 * Trigger for refactor of contract movement 02 
+* trigger for npm cache command

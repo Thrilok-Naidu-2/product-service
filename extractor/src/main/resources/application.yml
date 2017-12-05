@@ -76,16 +76,12 @@ spring:
   profiles: stage
   data:
     mongodb:
-#      host: staging-account-01.documents.azure.com
-#      port: 10255
-#      username: staging-account-01
-#      collectionName: Product_V1
       host: dev-es-azure-eun-0001-shard-00-00-o2trl.azure.mongodb.net
       port: 27017
       username: botman
       database: stage-es-0001
       authentication-database: admin
-      collectionName: Product_V1
+      collectionName: Product_V2
 security:
   azureConn: true
 
@@ -94,7 +90,7 @@ kafka:
   bootstrap-server: stage-eun-kafka-pip-0001.northeurope.cloudapp.azure.com:9092
   timeout: 10000
   topic: I0016
-  group: stage_productextractor_V1_03
+  group: stage_productextractor_V1_06
   concurrency: 2
   handler:
     baseProductUrl: product-service-stage.dev.platform.mnscorp.net
@@ -113,7 +109,7 @@ spring:
       username: botman
       database: dev-es-0001
       authentication-database: admin
-      collectionName: Product_V1
+      collectionName: Product_V2
 
 security:
   azureConn: true
@@ -122,7 +118,7 @@ kafka:
   bootstrap-server: stage-eun-kafka-pip-0001.northeurope.cloudapp.azure.com:9092
   timeout: 10000
   topic: I0016
-  group: dev_productextractor_08_atlas
+  group: dev_productextractor_13
   concurrency: 2
   handler:
     baseProductUrl: product-service.dev.platform.mnscorp.net
@@ -134,12 +130,12 @@ spring:
   profiles: prod
   data:
     mongodb:
-      host: prod-es-azure-eun-0001-shard-00-00-o2trl.azure.mongodb.net
+      host: prod-es-azure-eun-0001-shard-00-00-ycaky.azure.mongodb.net
       port: 27017
       username: botman
       database: prod-es-0001
       authentication-database: admin
-      collectionName: Product
+      collectionName: Product_v1
 
 security:
   azureConn: true
@@ -149,7 +145,7 @@ kafka:
   bootstrap-server: prod-eun-kafka-pip-0001.northeurope.cloudapp.azure.com:9092
   timeout: 10000
   topic: I0016
-  group: productextractor_001
+  group: productextractor_002_2
   concurrency: 2
   handler:
     baseProductUrl: product-service.prod.services.mnscorp.net
