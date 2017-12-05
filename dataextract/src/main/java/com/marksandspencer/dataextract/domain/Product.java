@@ -48,7 +48,7 @@ import java.util.List;
         "groups",
         "strokeDesc",
 		"storeDisplaySales"
-})
+        })
 @Document(collection = "#{applicationConfig.getCollectionName()}")
 public class Product {
 
@@ -155,7 +155,7 @@ public class Product {
     private StoreDisplaySales storeDisplaySales;
 
     public ProductEnums.BaseTradeItemFormat getBaseTradeItemFormat() {
-      return baseTradeItemFormat;
+        return baseTradeItemFormat;
     }
 
     public void setBaseTradeItemFormat(final ProductEnums.BaseTradeItemFormat baseTradeItemFormat) {
