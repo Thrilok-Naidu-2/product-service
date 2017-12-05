@@ -1,9 +1,7 @@
-package com.marksandspencer.extractor;
+package com.marksandspencer.extractor.handler;
 
 import com.marksandspencer.extractor.domain.persistence.Product;
 import com.marksandspencer.extractor.factory.ProductFactory;
-import com.marksandspencer.extractor.handler.ProductEventHandler;
-import com.marksandspencer.extractor.handler.ProductUpdateHandler;
 import com.marksandspencer.extractor.repository.ProductRepository;
 import org.junit.Before;
 import org.junit.Test;

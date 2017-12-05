@@ -116,6 +116,7 @@ public class ProductEventHandler {
         final ObjectMapper mapper = new ObjectMapper();
         try {
 
+
             final ObjectNode objectNode = mapper.createObjectNode();
             objectNode.set("event" , new POJONode(event));
 
@@ -139,10 +140,6 @@ public class ProductEventHandler {
         return eventHubService;
     }
 
-    //TODO - do injection throiugh constructor
-    public void setEventHubService(final EventHubService eventHubService) {
-        this.eventHubService = eventHubService;
-    }
 
 
 }

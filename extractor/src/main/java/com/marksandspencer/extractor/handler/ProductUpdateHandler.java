@@ -80,7 +80,7 @@ public class ProductUpdateHandler {
                 && cmp >= 0 );
     }
 
-    public void saveProduct(final Product product, final Product existingProduct) {
+    protected void saveProduct(final Product product, final Product existingProduct) {
         if (existingProduct != null) {
             logger.info("Product exists in database and will be updated");
         }
