@@ -6,7 +6,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Component;
 
-import static com.marksandspencer.dataextract.domain.Product.AssortmentListType.FOODS;
+import static com.marksandspencer.dataextract.domain.ProductEnums.AssortmentListType.FOODS;
 
 @Component
 public class FoodsExtractQueries implements DataExtractQueries<Product> {

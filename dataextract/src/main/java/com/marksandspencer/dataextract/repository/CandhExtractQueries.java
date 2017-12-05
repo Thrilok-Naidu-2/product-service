@@ -6,8 +6,8 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Component;
 
-import static com.marksandspencer.dataextract.domain.Product.AssortmentListType.C_AND_H;
-import static com.marksandspencer.dataextract.domain.Product.AssortmentListType.OUTLET;
+import static com.marksandspencer.dataextract.domain.ProductEnums.AssortmentListType.C_AND_H;
+import static com.marksandspencer.dataextract.domain.ProductEnums.AssortmentListType.OUTLET;
 import static java.util.Arrays.asList;
 
 @Component
