@@ -4,6 +4,7 @@ import com.marksandspencer.dataextract.configuration.DataExtractBlobContext;
 import com.marksandspencer.dataextract.configuration.ProcessingConfig;
 import com.marksandspencer.dataextract.configuration.ProductConfig;
 import com.marksandspencer.dataextract.domain.Product;
+import com.marksandspencer.dataextract.domain.ProductEnums;
 import com.marksandspencer.dataextract.domain.status.DataExtractStatus;
 import com.marksandspencer.dataextract.domain.status.ExtractStatus;
 import com.marksandspencer.dataextract.repository.DataExtractStatusRepository;
@@ -31,9 +32,9 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
 
-import static com.marksandspencer.dataextract.domain.Product.AssortmentListType.C_AND_H;
-import static com.marksandspencer.dataextract.domain.Product.AssortmentListType.FOODS;
-import static com.marksandspencer.dataextract.domain.Product.AssortmentListType.OUTLET;
+import static com.marksandspencer.dataextract.domain.ProductEnums.AssortmentListType.C_AND_H;
+import static com.marksandspencer.dataextract.domain.ProductEnums.AssortmentListType.FOODS;
+import static com.marksandspencer.dataextract.domain.ProductEnums.AssortmentListType.OUTLET;
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.COMPLETED;
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.FAILED;
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.STARTED;
@@ -261,14 +262,14 @@ public abstract class AbstractProductExtractAcceptanceTest {
         createTestProducts(OUTLET, NUM_OF_OUTLET_PRODUCTS, OUTLET_ID_BASE, outletProducts);
     }
 
-    private void createTestProducts(Product.AssortmentListType type, int number, String idBase, Collection<Product> testProducts) {
+    private void createTestProducts(ProductEnums.AssortmentListType type, int number, String idBase, Collection<Product> testProducts) {
         for (int index = 0; index < number; index++) {
             Product testProduct = createTestProduct(idBase + (index + 1), type);
             testProducts.add(testProduct);
         }
     }
 
-    private Product createTestProduct(String id, Product.AssortmentListType type) {
+    private Product createTestProduct(String id, ProductEnums.AssortmentListType type) {
         Product testProduct = ProductFactory.getDefaultProduct();
         testProduct.setProductId(id);
         testProduct.setAssortmentListType(type);
