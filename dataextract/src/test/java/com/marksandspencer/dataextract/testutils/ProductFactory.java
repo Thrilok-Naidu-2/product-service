@@ -9,6 +9,7 @@ import com.marksandspencer.dataextract.domain.Tax;
 import com.marksandspencer.dataextract.domain.Version;
 import com.marksandspencer.dataextract.domain.ProductGroups;
 import com.marksandspencer.dataextract.domain.StrokeDescription;
+import com.marksandspencer.dataextract.domain.StoreDisplaySales;
 
 import java.time.Instant;
 import java.util.ArrayList;
@@ -175,6 +176,9 @@ public class ProductFactory {
 		strokeDescription.setDescription("PANA PTX60 H/THEA");
 		strokeDescription.setLanguage("EN");
 		strokeDescriptions.add(strokeDescription);
+		StoreDisplaySales storeDisplaySales = new StoreDisplaySales();
+		storeDisplaySales.setDisplayMethod(StoreDisplaySales.DisplayMethod.UNIT);
+		product.setStoreDisplaySales(storeDisplaySales);
 		return product;
 	}
 }

@@ -46,7 +46,8 @@ import java.util.Map;
         "version",
         "tax",
         "groups",
-        "strokeDesc"
+        "strokeDesc",
+        "storeDisplaySales"
         })
 @XmlType(propOrder =
         {
@@ -74,7 +75,8 @@ import java.util.Map;
         "version",
         "tax",
         "groups",
-        "strokeDesc"
+        "strokeDesc",
+        "storeDisplaySales"
         })
 @XmlRootElement(name = "Article")
 // This is the annotation for MongoDB
@@ -195,6 +197,9 @@ public class Product {
 
     @JsonProperty
     private List<StrokeDescription> strokeDesc;
+
+    @JsonProperty
+    private StoreDisplaySales storeDisplaySales;
 
     public String getProductId() {
         return productId;
@@ -412,6 +417,14 @@ public class Product {
         this.strokeDesc = strokeDesc;
     }
 
+    public StoreDisplaySales getStoreDisplaySales() {
+        return storeDisplaySales;
+    }
+
+    public void setStoreDisplaySales(StoreDisplaySales storeDisplaySales) {
+        this.storeDisplaySales = storeDisplaySales;
+    }
+
     @Override
     public boolean equals(final Object o) {
         if (this == o) {
@@ -453,6 +466,7 @@ public class Product {
                 .append(groups, product.groups)
                 .append(tax, product.tax)
                 .append(strokeDesc, product.strokeDesc)
+                .append(storeDisplaySales, product.storeDisplaySales)
                 .isEquals();
     }
 
@@ -488,6 +502,7 @@ public class Product {
                 .append(groups)
                 .append(tax)
                 .append(strokeDesc)
+                .append(storeDisplaySales)
                 .toHashCode();
     }
 
@@ -522,6 +537,7 @@ public class Product {
                 + ", tax='" + tax + '\''
                 + ", groups='" + groups + '\''
                 + ", strokeDesc='" + strokeDesc + '\''
+                + ", storeDisplaySales='" + storeDisplaySales + '\''
                 + '}';
     }
 

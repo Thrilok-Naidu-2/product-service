@@ -10,6 +10,7 @@ import com.marksandspencer.product.domain.Season;
 import com.marksandspencer.product.domain.Version;
 import com.marksandspencer.product.domain.StrokeDescription;
 import com.marksandspencer.product.domain.Tax;
+import com.marksandspencer.product.domain.StoreDisplaySales;
 import com.marksandspencer.product.domain.wrappers.response.GroupList;
 import org.springframework.data.domain.PageImpl;
 
@@ -277,6 +278,9 @@ public class ProductFactory {
 		strokeDescription.setDescription("PANA PTX60 H/THEA");
 		strokeDescriptions.add(strokeDescription);
 		product.setStrokeDesc(strokeDescriptions);
+		StoreDisplaySales storeDisplaySales = new StoreDisplaySales();
+		storeDisplaySales.setDisplayMethod(StoreDisplaySales.DisplayMethod.UNIT);
+		product.setStoreDisplaySales(storeDisplaySales);
 		return product;
 	}
 

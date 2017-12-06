@@ -2,6 +2,7 @@ package com.marksandspencer.extractor.domain.kafka;
 
 import com.marksandspencer.extractor.domain.persistence.ProductEnums;
 import com.marksandspencer.extractor.domain.persistence.ProductGroups;
+import com.marksandspencer.extractor.domain.persistence.StoreDisplaySales;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -23,6 +24,8 @@ public class ProductConstants {
     public static final Map<String, String> demandPlanningCountryMap;
 
     public static final Map<String, ProductEnums.DemandPlanningStatus> demandPlanningStatusMap;
+
+    public static final Map<String, StoreDisplaySales.DisplayMethod> displayMethodMap;
 
     public static final List<String> STATUS_CODES_AVAILABLE = new ArrayList<>(Arrays.asList("03", "04", "05", "06", "07"));
 
@@ -106,6 +109,10 @@ public class ProductConstants {
         demandPlanningStatues.put("ND", ProductEnums.DemandPlanningStatus.NOT_PLANNED);
         demandPlanningStatusMap = Collections.unmodifiableMap(demandPlanningStatues);
 
+        final Map<String, StoreDisplaySales.DisplayMethod> displayMethods = new HashMap<>();
+        displayMethods.put("1", StoreDisplaySales.DisplayMethod.UNIT);
+        displayMethods.put("2", StoreDisplaySales.DisplayMethod.DISPLAY_PACK);
+        displayMethodMap = Collections.unmodifiableMap(displayMethods);
 
 
     }
@@ -113,30 +120,17 @@ public class ProductConstants {
 
 /* For INFO Barcode Cats
 	Z1         GM UPCs
-
 	Z2         Food UPC
-
 	Z3         Food Short Code
-
 	Z4         M&S EAN 13
-
 	Z5         M&S EAN 13
-
 	Z6         Manufacturer EAN 13
-
 	Z7         Manufacturer EAN 13
-
 	Z8         Manufacturer EAN 13
-
 	Z9         Department UPCs
-
 	ZA        GM Additional UPCs
-
 	ZB         Manufacturer EAN 8
-
 	ZC        Manufacturer EAN 8
-
 	ZD        Manufacturer UPC- A
-
 	ZE         Manufacturer EAN 13
 	 */
