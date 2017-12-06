@@ -106,7 +106,7 @@
 				"NotDefined"
 			]
 		},
-		"AssortmentListType": {
+		"assortmentListType": {
 			"description": "Defines whether the article is foods, ClothingAndHome or both. Used to filter. Mapping I0016/ArticleHeader/AssortmentListType. A = ClothingAndHome, B=Food, C=Outlet",
 			"type": "string",
 			"enum": [
@@ -397,7 +397,7 @@
 						]
 					},
 					"activationDate": {
-						"description": "Date at which the planned status is expected to take effect. Mapped from I0016/ArticleHeader/Article/Site/EstimationDate. If the date provided is 0, then do not popoluate the field.",
+						"description": "Date at which the planned status is expected to take effect. Mapped from I0016/ArticleHeader/Article/Site/EstimationDate. If the date provided is 0, then do not populate the field.",
 						"type": "string",
 						"pattern": "^[0-9]{4}-[0-1][0-9]-[0-3][0-9]"
 					}
@@ -546,7 +546,7 @@
 			"type": "object",
 			"properties": {
 				"displayMethod": {
-					"description": "how a given product is displayed (i.e. in single units or as straight on tray). I0016/ArticleHeader/Article/DisplayMethod 1-Unit, 2-DisplayPack (tray)",
+					"description": "how a given product is displayed (i.e. in single units or as straight on tray). I0016/ArticleHeader/Article/DisplayMethod U-Unit, S-DisplayPack (tray)",
 					"type": "string",
 					"enum": [
 						"Unit",
@@ -701,6 +701,25 @@
 						"ChilledHampers",
 						"NotDefined"
 					]
+				},
+				"salesForecast": {
+					"description": "sales profile group based on type of product",
+					"type": "object",
+					"properties": {
+						"code": {
+							"description": "code used to define which profile group the product is in for GB. Using the code to enable maximum flexibility. Mapping for foods is I0016/Article/Site/SalesProfile, where Article.Site.RPType = Z1 and Article.Site.Site=Z102\r\n",
+							"type": "string",
+							"maxLength": 4
+						},
+						"name": {
+							"description": "mapped from SalesProfileDesc for the code field",
+							"type": "string",
+							"maxLength": 30
+						}
+					},
+					"required": [
+						"code"
+					]
 				}
 			}
 		},
@@ -723,7 +742,7 @@
 		"productCategory",
 		"productType",
 		"productDescriptions",
-		"AssortmentListType",
+		"assortmentListType",
 		"status",
 		"createdTimestamp",
 		"tax",
