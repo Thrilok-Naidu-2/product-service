@@ -2,11 +2,15 @@ package com.marksandspencer.product.factory;
 
 import com.marksandspencer.product.domain.Group;
 import com.marksandspencer.product.domain.Product;
+import com.marksandspencer.product.domain.ProductEnums;
 import com.marksandspencer.product.domain.ProductGroups;
 import com.marksandspencer.product.domain.ProductDescription;
 import com.marksandspencer.product.domain.ProductListing;
 import com.marksandspencer.product.domain.Season;
 import com.marksandspencer.product.domain.Version;
+import com.marksandspencer.product.domain.StrokeDescription;
+import com.marksandspencer.product.domain.Tax;
+import com.marksandspencer.product.domain.StoreDisplaySales;
 import com.marksandspencer.product.domain.wrappers.response.GroupList;
 import org.springframework.data.domain.PageImpl;
 
@@ -42,12 +46,12 @@ public class ProductFactory {
 		list_one.setProductId("1234");
 		final ProductDescription description_one = new ProductDescription();
 		description_one.setTextDesc("Lovely black dress");
-		description_one.setTextDescType(ProductDescription.TextDescType.LONG);
+		description_one.setTextDescType(ProductEnums.TextDescType.LONG);
 		description_one.setTextLanguage("EN");
 		final List<ProductDescription> descriptionList_one = new ArrayList<>();
 		descriptionList_one.add(description_one);
 		list_one.setProductDescriptions(descriptionList_one);
-		list_one.setProductType(Product.ProductType.FASHION);
+		list_one.setProductType(ProductEnums.ProductType.FASHION);
 		final Product.Barcodes barcodes_one = new Product.Barcodes();
 		barcodes_one.setUpc("06478637");
 		list_one.setBarcodes(barcodes_one);
@@ -58,12 +62,12 @@ public class ProductFactory {
 		list_two.setProductId("78945");
 		final ProductDescription description_two = new ProductDescription();
 		description_two.setTextDesc("Suave blue trousers");
-		description_two.setTextDescType(ProductDescription.TextDescType.LONG);
+		description_two.setTextDescType(ProductEnums.TextDescType.LONG);
 		description_two.setTextLanguage("FR");
 		final List<ProductDescription> descriptionList_two = new ArrayList<>();
 		descriptionList_two.add(description_two);
 		list_two.setProductDescriptions(descriptionList_two);
-		list_two.setProductType(Product.ProductType.FASHION);
+		list_two.setProductType(ProductEnums.ProductType.FASHION);
 		final Product.Barcodes barcodes_two = new Product.Barcodes();
 		barcodes_two.setUpc("06478638");
 		list_two.setBarcodes(barcodes_two);
@@ -87,12 +91,12 @@ public class ProductFactory {
 		list_one.setProductId("1234");
 		final ProductDescription description_one = new ProductDescription();
 		description_one.setTextDesc("Lovely black dress");
-		description_one.setTextDescType(ProductDescription.TextDescType.LONG);
+		description_one.setTextDescType(ProductEnums.TextDescType.LONG);
 		description_one.setTextLanguage("EN");
 		final List<ProductDescription> descriptionList_one = new ArrayList<>();
 		descriptionList_one.add(description_one);
 		list_one.setProductDescriptions(descriptionList_one);
-		list_one.setProductType(Product.ProductType.FASHION);
+		list_one.setProductType(ProductEnums.ProductType.FASHION);
 		final Product.Barcodes barcodes_one = new Product.Barcodes();
 		barcodes_one.setUpc("06478637");
 		list_one.setBarcodes(barcodes_one);
@@ -103,12 +107,12 @@ public class ProductFactory {
 		list_two.setProductId("78945");
 		final ProductDescription description_two = new ProductDescription();
 		description_two.setTextDesc("Suave blue trousers");
-		description_two.setTextDescType(ProductDescription.TextDescType.LONG);
+		description_two.setTextDescType(ProductEnums.TextDescType.LONG);
 		description_two.setTextLanguage("FR");
 		final List<ProductDescription> descriptionList_two = new ArrayList<>();
 		descriptionList_two.add(description_two);
 		list_two.setProductDescriptions(descriptionList_two);
-		list_two.setProductType(Product.ProductType.FASHION);
+		list_two.setProductType(ProductEnums.ProductType.FASHION);
 		final Product.Barcodes barcodes_two = new Product.Barcodes();
 		barcodes_two.setUpc("06478638");
 		list_two.setBarcodes(barcodes_two);
@@ -211,18 +215,18 @@ public class ProductFactory {
 		product.setProductId(productId);
 		final ProductDescription description_1 = new ProductDescription();
 		description_1.setTextDesc("Flared trousers");
-		description_1.setTextDescType(ProductDescription.TextDescType.LONG);
+		description_1.setTextDescType(ProductEnums.TextDescType.LONG);
 		description_1.setTextLanguage("EN");
 		final ProductDescription description_2 = new ProductDescription();
-		description_2.setTextDescType(ProductDescription.TextDescType.TILL);
+		description_2.setTextDescType(ProductEnums.TextDescType.TILL);
 		description_2.setTextDesc("Fashion");
 		description_2.setTextLanguage("FR");
 		final List<ProductDescription> descriptionList_1 = new ArrayList<>();
 		descriptionList_1.add(description_1);
 		descriptionList_1.add(description_2);
 		product.setProductDescriptions(descriptionList_1);
-		product.setBaseTradeItemFormat(Product.BaseTradeItemFormat.EA);
-		product.setProductCategory("Single article");
+		product.setBaseTradeItemFormat(ProductEnums.BaseTradeItemFormat.EA);
+		product.setProductCategory(ProductEnums.ProductCategory.SINGLE_ART);
 		product.setParentProductId("1-2-1");
 		product.setMerchandiseCat("Womenswear");
 		final Product.Barcodes barcodes_2 = new Product.Barcodes();
@@ -232,11 +236,11 @@ public class ProductFactory {
 		barcodes_2.setShortCode("123");
 		product.setBarcodes(barcodes_2);
 		product.setStatus("01");
-		product.setProductType(Product.ProductType.FASHION);
+		product.setProductType(ProductEnums.ProductType.FASHION);
 		product.setStrokeNumber("100");
 		product.setHierarchyLevel8("G10-1000T");
 		product.setColourCode(COLOUR_CODE);
-		product.setAssortmentListType(Product.AssortmentListType.OUTLET);
+		product.setAssortmentListType(ProductEnums.AssortmentListType.OUTLET);
         product.setCreatedTimestamp(getFormattedTimestamp());
         final Product.ConsumerInformation consumerInformation = new Product.ConsumerInformation();
         consumerInformation.setAlcoholPercentage(0.0);
@@ -251,12 +255,12 @@ public class ProductFactory {
 		product.setSeason(new Season("Summer", "2017"));
 		final Product.ProductLife productLife = new Product.ProductLife();
 		productLife.setTotalShelfLife("0");
-		productLife.setPeriodIndicator("Month");
+		productLife.setPeriodIndicator(ProductEnums.PeriodIndicatorEnum.M);
 		product.setProductLife(productLife);
 		final List<Product.DemandPlanning> demandPlanningList = new ArrayList<>(1);
 		Product.DemandPlanning demandPlanning = new Product.DemandPlanning();
 		demandPlanning.setCountry("IE");
-		demandPlanning.setStatus(Product.DemandPlanning.Status.ACTIVE);
+		demandPlanning.setDemandPlanningStatus(ProductEnums.DemandPlanningStatus.ACTIVE);
 		demandPlanning.setActivationDate(getFormattedDate());
 		demandPlanningList.add(demandPlanning);
 		product.setDemandPlanning(demandPlanningList);
@@ -266,7 +270,17 @@ public class ProductFactory {
 		ProductGroups groups = new ProductGroups();
 		groups.setOrder(ProductGroups.OrderType.NORMAL);
 		product.setGroups(groups);
+		setProductTax(product);
 
+		final List<StrokeDescription> strokeDescriptions = new ArrayList<StrokeDescription>();
+		StrokeDescription strokeDescription = new StrokeDescription();
+		strokeDescription.setLanguage("EN");
+		strokeDescription.setDescription("PANA PTX60 H/THEA");
+		strokeDescriptions.add(strokeDescription);
+		product.setStrokeDesc(strokeDescriptions);
+		StoreDisplaySales storeDisplaySales = new StoreDisplaySales();
+		storeDisplaySales.setDisplayMethod(StoreDisplaySales.DisplayMethod.UNIT);
+		product.setStoreDisplaySales(storeDisplaySales);
 		return product;
 	}
 
@@ -296,6 +310,56 @@ public class ProductFactory {
 		return version;
 	}
 
+    private static void setProductTax(Product product) {
+        final List<Tax> taxList = new ArrayList<>(1);
+        Tax tax = new Tax();
+        final String countryGB = "GB";
+        final String code = "Code";
+        final String one = "1";
+        final String categoryMwst = "MWST";
+        final String categoryJTX1 = "JTX1";
+        tax.setCountry(countryGB);
+        tax.setAgencyCode(code);
+        tax.setInputTaxIndicator(one);
+
+        Tax.OutputTax outputTaxOne = new Tax.OutputTax();
+        outputTaxOne.setOutputTaxType(1);
+        outputTaxOne.setCategory(categoryMwst);
+        outputTaxOne.setClassification(one);
+
+        Tax.OutputTax outputTaxTwo = new Tax.OutputTax();
+        outputTaxTwo.setOutputTaxType(2);
+        outputTaxTwo.setCategory(categoryMwst);
+        outputTaxTwo.setClassification(one);
+
+        Tax.OutputTax outputTaxThree = new Tax.OutputTax();
+        outputTaxThree.setOutputTaxType(3);
+        outputTaxThree.setCategory(categoryJTX1);
+        outputTaxThree.setClassification(one);
+
+        Tax.OutputTax outputTaxFour = new Tax.OutputTax();
+        outputTaxFour.setOutputTaxType(4);
+        outputTaxFour.setCategory(categoryJTX1);
+        outputTaxFour.setClassification(one);
+
+        List<Tax.OutputTax> outputTaxList = new  ArrayList<Tax.OutputTax>(1);
+        outputTaxList.add(outputTaxOne);
+        outputTaxList.add(outputTaxTwo);
+        outputTaxList.add(outputTaxThree);
+        outputTaxList.add(outputTaxFour);
+        tax.setOutputTax(outputTaxList);
+
+        final List<Tax.SplitTaxRate> splitTaxRates = new ArrayList<>(1);
+        Tax.SplitTaxRate splitTaxRate = new Tax.SplitTaxRate();
+        splitTaxRate.setCategoryValue(categoryJTX1);
+        splitTaxRate.setClassificationValue(one);
+        splitTaxRate.setPercentage(1.0);
+        splitTaxRates.add(splitTaxRate);
+        tax.setSplitTaxRate(splitTaxRates);
+
+        taxList.add(tax);
+        product.setTax(taxList);
+    }
 
 	private static Instant getFormattedTimestamp() {
         return Instant.now();

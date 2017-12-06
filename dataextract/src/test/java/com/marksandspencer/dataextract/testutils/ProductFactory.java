@@ -2,10 +2,14 @@ package com.marksandspencer.dataextract.testutils;
 
 import com.marksandspencer.dataextract.domain.Product;
 import com.marksandspencer.dataextract.domain.ProductCustomTax;
+import com.marksandspencer.dataextract.domain.ProductEnums;
 import com.marksandspencer.dataextract.domain.ProductRestrictions;
 import com.marksandspencer.dataextract.domain.Season;
+import com.marksandspencer.dataextract.domain.Tax;
 import com.marksandspencer.dataextract.domain.Version;
 import com.marksandspencer.dataextract.domain.ProductGroups;
+import com.marksandspencer.dataextract.domain.StrokeDescription;
+import com.marksandspencer.dataextract.domain.StoreDisplaySales;
 
 import java.time.Instant;
 import java.util.ArrayList;
@@ -24,14 +28,14 @@ public class ProductFactory {
 
 	static {
 		Product.Description description = new Product.Description();
-		description.setTextDescType(Product.TextDescType.LONG);
+		description.setTextDescType(ProductEnums.TextDescType.LONG);
 		description.setTextDesc("\"1136 PANA PTX60 H/THEA Y0, 1SIZE\"");
 		description.setTextLanguage("FR");
 
 		PRODUCT_DESCRIPTION_LIST.add(description);
 	}
 
-	private static final String PRODUCT_CATEGORY = "Single article";
+	private static final ProductEnums.ProductCategory PRODUCT_CATEGORY = ProductEnums.ProductCategory.SINGLE_ART;
 
 	private static final String PARENT_PRODUCT_ID = "1-2-1";
 
@@ -43,7 +47,7 @@ public class ProductFactory {
 
 	private static final String STATUS = "01";
 
-	private static final Product.ProductType PRODUCT_TYPE = Product.ProductType.FASHION;
+	private static final ProductEnums.ProductType PRODUCT_TYPE = ProductEnums.ProductType.FASHION;
 
 	private static final String STROKE_NUMBER = "100";
 
@@ -96,7 +100,7 @@ public class ProductFactory {
 		product.setStrokeNumber(STROKE_NUMBER);
 		product.setHierarchyLevel8(HIERARCHY_LEVEL_8);
 		product.setColourCode(COLOUR_CODE);
-		product.setAssortmentListType(Product.AssortmentListType.OUTLET);
+		product.setAssortmentListType(ProductEnums.AssortmentListType.OUTLET);
         product.setCreatedTimestamp(Instant.now());
         final Product.ConsumerInformation consumerInformation = new Product.ConsumerInformation();
         consumerInformation.setAlcoholPercentage(ALCOHOL_PERCENTAGE);
@@ -113,11 +117,11 @@ public class ProductFactory {
 		product.setSeason(season);
 		final Product.ProductLife productLife = new Product.ProductLife();
 		productLife.setTotalShelfLife("0");
-		productLife.setPeriodIndicator("Month");
+		productLife.setPeriodIndicator(ProductEnums.PeriodIndicatorEnum.M);
 		product.setProductLife(productLife);
 		product.setSize(SIZE);
 		product.setColourDesc("RED");
-		product.setBaseTradeItemFormat(Product.BaseTradeItemFormat.EA);
+		product.setBaseTradeItemFormat(ProductEnums.BaseTradeItemFormat.EA);
 
 		List<Version> versions = new ArrayList<>();
 		Version version = new Version();
@@ -137,9 +141,44 @@ public class ProductFactory {
 
 		versions.add(version);
 		product.setVersion(versions);
+
+		List<Tax> taxes = new ArrayList<>();
+		Tax tax = new Tax();
+
+		tax.setCountry("GB");
+
+		List<Tax.OutputTax> outputTaxList = new ArrayList<>();
+		Tax.OutputTax outputTax = new Tax.OutputTax();
+		outputTax.setOutputTaxType(1);
+		outputTax.setClassification("A");
+		outputTax.setCategory("ABCD");
+
+		outputTaxList.add(outputTax);
+		tax.setOutputTax(outputTaxList);
+
+
+		List<Tax.SplitTaxRate> splitTaxRateList = new ArrayList<>();
+		Tax.SplitTaxRate splitTaxRate = new Tax.SplitTaxRate();
+		splitTaxRate.setCategoryValue("ABCD");
+		splitTaxRate.setClassificationValue("B");
+		splitTaxRate.setPercentage(2.0);
+
+		splitTaxRateList.add(splitTaxRate);
+		tax.setSplitTaxRate(splitTaxRateList);
+
+		taxes.add(tax);
+		product.setTax(taxes);
 		ProductGroups groups = new ProductGroups();
 		groups.setOrder(ProductGroups.OrderType.DEPOSIT_PAID);
 		product.setGroups(groups);
+		List<StrokeDescription> strokeDescriptions = new ArrayList<StrokeDescription>();
+		StrokeDescription strokeDescription = new StrokeDescription();
+		strokeDescription.setDescription("PANA PTX60 H/THEA");
+		strokeDescription.setLanguage("EN");
+		strokeDescriptions.add(strokeDescription);
+		StoreDisplaySales storeDisplaySales = new StoreDisplaySales();
+		storeDisplaySales.setDisplayMethod(StoreDisplaySales.DisplayMethod.UNIT);
+		product.setStoreDisplaySales(storeDisplaySales);
 		return product;
 	}
 }

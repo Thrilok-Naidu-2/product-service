@@ -22,7 +22,8 @@
               "description": "Description of text type - i.e. package label, till receipt, ecom description. Mapping - based on segment used",
               "enum": [
                 "LONG",
-                "TILL"
+                "TILL",
+                "NotDefined"
               ]
             },
             "textDesc": {
@@ -50,16 +51,18 @@
           "enum": [
             "EA",
             "KGM",
-            "UNKNOWN"
+            "UNKNOWN",
+            "NotDefined"
           ]
         },
         "productCategory": {
           "type": "string",
           "description": "This defines whether the Article is a variant, generic, single or BOM. Mapping I0016/ArticleHeader/Article/ArticleCategory and code to desc mapping",
           "enum": [
-            "Single article",
-            "Sales set",
-            "Variant article"
+            "SingleArticle",
+            "SalesSet",
+            "VariantArticle",
+            "NotDefined"
           ]
         },
         "parentProductId": {
@@ -114,9 +117,10 @@
           "description": "Defines whether the article is foods, Clothing&Home or both. Used to filter. Mapping I0016/ArticleHeader/AssortmentListType. A = C&H, B=Food, C=Outlet",
           "type": "string",
           "enum": [
-            "C&H",
+            "ClothingAndHome",
             "Foods",
-            "Outlet"
+            "Outlet",
+            "NotDefined"
           ]
         },
         "status": {
@@ -131,7 +135,8 @@
             "05",
             "06",
             "07",
-            "08"
+            "08",
+            "NotDefined"
           ]
         },
         "productType": {
@@ -139,36 +144,37 @@
           "description": "This defines whether the article is perishable etc. Mapping I0016/ArticleHeader/ArticleType and code to description mapping",
           "enum": [
             "Fashion",
-            "Hard Goods",
-            "Gift Cards",
+            "HardGoods",
+            "GiftCards",
             "Perishables",
-            "Foods (non perishables)",
-            "Household Goods",
-            "Pick & Mix",
-            "Raw materials",
-            "Made in Store",
-            "Food Coupons.",
-            "GM Dept Bucket Codes",
-            "Food Non Stock",
-            "Launch Pack",
-            "Gift Vouchers",
-            "Topup For Mobile",
+            "FoodsNonPerishables",
+            "HouseholdGoods",
+            "PickAndMix",
+            "RawMaterials",
+            "MadeInStore",
+            "FoodCoupons",
+            "GMDeptBucketCodes",
+            "FoodNonStock",
+            "LaunchPack",
+            "GiftVouchers",
+            "TopupForMobile",
             "iTunes",
-            "National Lottery",
-            "GM Coupons",
-            "Food Bucket Codes",
-            "GM Service Articles",
-            "Hospitality Dummy Compon.",
-            "Dummy Art. for Art.hierar",
-            "Furniture Sundry Articles",
+            "NationalLottery",
+            "GMCoupons",
+            "FoodBucketCodes",
+            "GMServiceArticles",
+            "HospitalityDummyCoupon",
+            "DummyProductForProductHierarchy",
+            "FurnitureSundryProducts",
             "Service",
-            "Non-merchandise - Stocked",
+            "NonMerchandiseStocked",
             "Empties",
-            "Carton IDs - Packaging",
-            "Packaging Mat for EDC/NDC",
+            "CartonIDsPackaging",
+            "PackagingMatForEDC",
             "Consumables",
-            "Reference Article",
-            "Other"
+            "ReferenceProduct",
+            "Other",
+            "NotDefined"
           ]
         },
         "strokeNumber": {
@@ -261,13 +267,14 @@
           }
         },
         "seasonId": {
-          "description": "identifies the season in the GM Merchandising Planning calendar. Mapping I0016/ArticleHeader/Article/Season - first to chars and mapping to enum values i.e. SP = Spring",
+          "description": "identifies the season in the GM Merchandising Planning calendar. Mapping I0016/ArticleHeader/Article/Season - first two chars and mapping to enum values i.e. SP = Spring",
           "type": "string",
           "enum": [
             "Spring",
             "Summer",
             "Autumn",
-            "Winter"
+            "Winter",
+            "NotDefined"
           ]
         },
         "year": {
@@ -288,14 +295,15 @@
             "country": {
               "type": "string",
               "description": "Planned country for product - ISO 2 character standard.",
-              "maxLength": 2
+              "default": "NotDefined"
             },
             "status": {
               "type": "string",
               "enum": [
-                "ACTIVE",
-                "INACTIVE",
-                "NOT_PLANNED"
+                "Active",
+                "Inactive",
+                "NotPlanned",
+                "NotDefined"
               ],
               "description": "Defines the planned status in the country."
             },
@@ -518,8 +526,10 @@
             "Day",
             "Week",
             "Month",
-            "Year"
-          ]
+            "Year",
+            "NotDefined"
+          ],
+          "default": "Day"
         },
         "groups": {
           "type": "object",
@@ -541,7 +551,128 @@
               ]
             }
           }
-        }
+        },
+        "tax": {
+          "description": "tax classification and category of the product",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "country": {
+                "description": "Country where tax rates apply ISO2. Tax rates apply per country",
+                "type": "string",
+                "minLength": 2,
+                "maxLength": 2
+              },
+              "outputTax": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "outputTaxType": {
+                      "description": "Reference number - Mapped from I0016/Header/Article/Tax/OutputTaxCategory*, where * is the reference number",
+                      "type": "number"
+                    },
+                    "category": {
+                      "description": "Identification of the type of duty or tax or fee applicable to the trade item. This will vary by target market. http://www.gs1.org/gdsn/local-code-lists. Mapped from I0016/Header/Article/Tax/OutputTaxCategory*, where * matches the number in the array",
+                      "type": "string",
+                      "maxLength": 4
+                    },
+                    "classification": {
+                      "description": "Depicts the applicability of the tax rate or amount for a trade item for example zero, low or exempt. Multiple are used when setting up split tax rates. Mapped from I0016/Header/Article/Tax/OutputTaxClassification*, where * matches the number in the array",
+                      "type": "string",
+                      "maxLength": 1
+                    }
+                  },
+                  "required": [
+                    "outputTaxType",
+                    "category",
+                    "classification"
+                  ]
+                }
+              },
+              "splitTaxRate": {
+                "description": "Used to define split tax rates",
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "categoryValue": {
+                      "description": "Mapped from I0016/Header/Article/Tax/SplitRateTax/TaxCategory for each instance",
+                      "type": "string",
+                      "maxLength": 4
+                    },
+                    "classificationValue": {
+                      "description": "Mapped from I0016/Header/Article/Tax/SplitRateTax/TaxClassification for each instance",
+                      "type": "string",
+                      "maxLength": 1
+                    },
+                    "percentage": {
+                      "description": "percentage of classification value that is used to calculate the splitrate tax. Mapped from I0016/Header/Article/Tax/SplitRateTax/ProductPercentage",
+                      "type": "number"
+                    }
+                  },
+                  "required": [
+                    "categoryValue",
+                    "classificationValue",
+                    "percentage"
+                  ]
+                }
+              },
+              "inputTaxIndicator": {
+                "description": "Mapped from I0016/Header/Article/Tax/InputTaxInd for correct country",
+                "type": "string",
+                "maxLength": 1
+              },
+              "agencyCode": {
+                "description": "Identifies the agency responsible for the tax code list, for example 96 (CA, Revenue Canada, Customs and Excise). ",
+                "type": "string"
+              }
+            },
+            "required": [
+              "country"
+            ]
+          }
+        },
+        "strokeDesc": {
+          "description": "Tactical - as we should have a style and colour grouping. This is  the description of the parent storke ",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "language": {
+                "description": "Language ISO used for Communication or Description. Mapping LangKeyISO",
+                "type": "string",
+                "minLength": 2,
+                "maxLength": 2,
+                "default": "EN"
+              },
+              "description": {
+                "description": "Mapping I0016/ArticleHeader/Article/UoM/UoMArtText/UoMArticleDesc, where Article/UoM/UoM = Article/BaseUoM",
+                "type": "string"
+              }
+            },
+            "required": [
+              "language",
+              "description"
+            ]
+          }
+        },
+          "storeDisplaySales": {
+            "description": "defines attributes for the store display or means of sale",
+            "type": "object",
+            "properties": {
+              "displayMethod": {
+                "description": "how a given product is displayed (i.e. in single units or as straight on tray). I0016/ArticleHeader/Article/DisplayMethod 1-Unit, 2-DisplayPack (tray)",
+                "type": "string",
+                "enum": [
+                  "Unit",
+                  "DisplayPack",
+                  "NotDefined"
+                ]
+              }
+            }
+          }
       }
     }
   },
@@ -620,6 +751,15 @@
         },
         "groups": {
           "$ref": "#/definitions/product/definitions/groups"
+        },
+        "tax": {
+          "$ref": "#/definitions/product/definitions/tax"
+        },
+        "strokeDesc": {
+          "$ref": "#/definitions/product/definitions/strokeDesc"
+        },
+        "storeDisplaySales": {
+          "$ref": "#/definitions/product/definitions/storeDisplaySales"
         }
       },
       "required": [
@@ -631,7 +771,8 @@
         "productDescriptions",
         "merchandiseCat",
         "hierarchyLevel8",
-        "status"
+        "status",
+        "tax"
       ]
     }
   },

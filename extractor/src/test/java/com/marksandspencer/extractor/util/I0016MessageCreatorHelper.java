@@ -1,7 +1,7 @@
 package com.marksandspencer.extractor.util;
 
 import com.marksandspencer.extractor.domain.kafka.I0016Message;
-import com.marksandspencer.extractor.domain.persistence.Product;
+import com.marksandspencer.extractor.domain.persistence.ProductEnums;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -72,11 +72,11 @@ public class I0016MessageCreatorHelper {
 
     public static List<I0016Message.Season> createSeasons() {
         List<I0016Message.Season> seasons = new ArrayList<>(5);
-        seasons.add(new I0016Message.Season(Product.SeasonCode.WI.name(), "2016"));
-        seasons.add(new I0016Message.Season(Product.SeasonCode.SP.name(), "2017"));
-        seasons.add(new I0016Message.Season(Product.SeasonCode.SU.name(), "2017"));
-        seasons.add(new I0016Message.Season(Product.SeasonCode.AU.name(), "2017"));
-        seasons.add(new I0016Message.Season(Product.SeasonCode.WI.name(), "2017"));
+        seasons.add(new I0016Message.Season(ProductEnums.SeasonCode.WI.name(), "2016"));
+        seasons.add(new I0016Message.Season(ProductEnums.SeasonCode.SP.name(), "2017"));
+        seasons.add(new I0016Message.Season(ProductEnums.SeasonCode.SU.name(), "2017"));
+        seasons.add(new I0016Message.Season(ProductEnums.SeasonCode.AU.name(), "2017"));
+        seasons.add(new I0016Message.Season(ProductEnums.SeasonCode.WI.name(), "2017"));
         return seasons;
     }
 
