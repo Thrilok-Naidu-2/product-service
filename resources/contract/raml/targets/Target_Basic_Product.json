@@ -336,7 +336,7 @@
 				}
 			}
 		},
-		"restrictions": {
+		"productRestrictions": {
 			"description": "Defines any restrictions of the product",
 			"type": "object",
 			"properties": {
@@ -667,11 +667,11 @@
 					"type": "boolean"
 				},
 				"typeCode": {
-					"description": "Indicator to show whether product is loose or pre-packed. True imples loose.Mapped from I0016/ArticleHeader/Article/POS/ScalesGroup",
+					"description": "Indicator to show whether product is loose or pre-packed. True imples loose.Mapped from I0016/ArticleHeader/Article/POS/ScalesGroup where SalesOrg = 1000",
 					"type": "boolean"
 				},
 				"catchweightType": {
-					"description": "Defines the type of catchweight. Mapped from I0016/ArticleHeader/Article/POS/UnitType. CW = Catchweight, LI = LooseItem, LW = LooseWeighed, SL = Sliced",
+					"description": "Defines the type of catchweight. Mapped from I0016/ArticleHeader/Article/POS/UnitType, where SalesOrg = 1000. CW = Catchweight, LI = LooseItem, LW = LooseWeighed, SL = Sliced",
 					"type": "string",
 					"enum": [
 						"Catchweight",
