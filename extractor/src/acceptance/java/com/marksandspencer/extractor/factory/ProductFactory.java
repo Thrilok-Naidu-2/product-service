@@ -1,6 +1,7 @@
 package com.marksandspencer.extractor.factory;
 
 import com.marksandspencer.extractor.domain.persistence.Product;
+import com.marksandspencer.extractor.domain.persistence.ProductEnums;
 import com.marksandspencer.helper.file.FileUtils;
 import org.springframework.stereotype.Component;
 
@@ -30,10 +31,10 @@ public class ProductFactory {
         final Product product = new Product();
         product.setProductId("000000021200085999");
         product.setParentProductId("000000000021200085");
-        product.setProductType(Product.ProductType.HARD_GOODS);
+        product.setProductType(ProductEnums.ProductType.HARD_GOODS);
         product.setMerchandiseCat("A51020102");
-        product.setProductCategory("Variant");
-        product.setAssortmentListType(Product.AssortmentListType.OUTLET);
+        product.setProductCategory(ProductEnums.ProductCategory.VARIANT_ART);
+        product.setAssortmentListType(ProductEnums.AssortmentListType.OUTLET);
         final List<Product.Description> productDescriptions = new ArrayList<>();
         final Product.Description description = new Product.Description();
         description.setTextDesc("Chocolate Cake");
@@ -50,10 +51,10 @@ public class ProductFactory {
         final Product product = new Product();
         product.setProductId("000000021200085999");
         product.setParentProductId("000000000021200085");
-        product.setProductType(Product.ProductType.HARD_GOODS);
+        product.setProductType(ProductEnums.ProductType.HARD_GOODS);
         product.setMerchandiseCat("A51020102");
-        product.setProductCategory("Variant");
-        product.setAssortmentListType(Product.AssortmentListType.OUTLET);
+        product.setProductCategory(ProductEnums.ProductCategory.VARIANT_ART);
+        product.setAssortmentListType(ProductEnums.AssortmentListType.OUTLET);
         final List<Product.Description> productDescriptions = new ArrayList<>();
         final Product.Description description = new Product.Description();
         description.setTextDesc("Very Chocolatey Cake");

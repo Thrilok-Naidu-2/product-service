@@ -2,9 +2,11 @@ package com.marksandspencer.extractor.parser;
 
 import com.marksandspencer.extractor.domain.kafka.I0016Message;
 import com.marksandspencer.extractor.domain.persistence.Product;
-import com.marksandspencer.extractor.domain.persistence.Tax;
-import com.marksandspencer.extractor.util.I0016MessageCreatorHelper;
+import com.marksandspencer.extractor.domain.persistence.ProductEnums;
 import com.marksandspencer.extractor.domain.persistence.ProductGroups;
+import com.marksandspencer.extractor.domain.persistence.Tax;
+import com.marksandspencer.extractor.domain.persistence.StoreDisplaySales;
+import com.marksandspencer.extractor.util.I0016MessageCreatorHelper;
 import org.junit.Test;
 
 import java.util.ArrayList;
@@ -13,7 +15,7 @@ import java.util.List;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
-import static org.junit.Assert.assertNull;
+import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertTrue;
 import static org.junit.Assert.fail;
 
@@ -224,7 +226,7 @@ public class I0016UpdateParserTest {
 		sapMessage.getPayload().getArticleHeader().getArticle().add(article);
 		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
 		resultProductList.forEach(p -> {
-			assertTrue(p.getSeason().getSeason().equals(Product.SeasonCode.WI.toString()));
+			assertTrue(p.getSeason().getSeason().equals(ProductEnums.SeasonCode.WI.toString()));
 			assertTrue(p.getSeason().getYear().equals("2017"));
 		});
 	}
@@ -247,7 +249,7 @@ public class I0016UpdateParserTest {
 		sapMessage.getPayload().getArticleHeader().getArticle().add(article);
 		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
 		resultProductList.forEach(p -> {
-			assertTrue(p.getProductLife().getPeriodIndicator().equals(Product.PeriodIndicatorEnum.M.getValue()));
+			assertTrue(p.getProductLife().getPeriodIndicator().equals(ProductEnums.PeriodIndicatorEnum.M));
 			assertTrue(p.getProductLife().getTotalShelfLife().equals("10"));
 		});
 	}
@@ -313,7 +315,8 @@ public class I0016UpdateParserTest {
 		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setUomList(uomList);
 
 		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
-		assertEquals("Number of barcodes is not matching", 1, resultProductList.get(0).getBarcodes().size());
+		assertEquals("Number of barcodes is not matching", 2, resultProductList.get(0).getBarcodes().size());
+		assertNotNull(resultProductList.get(0).getBarcodes().get(ProductEnums.BarcodeType.NOT_DEFINED));
 	}
 
 	@Test
@@ -365,7 +368,7 @@ public class I0016UpdateParserTest {
 		final I0016Message sapMessage = I0016MessageCreatorHelper.createBareMinimumI0016Message();
 		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setUomList(I0016MessageCreatorHelper.createUomList());
 		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
-		assertEquals("Barcode type UPC is not matching the inputted barcode", barcodeMed, resultProductList.get(0).getBarcodes().get(Product.BarcodeType.UPC));
+		assertEquals("Barcode type UPC is not matching the inputted barcode", barcodeMed, resultProductList.get(0).getBarcodes().get(ProductEnums.BarcodeType.UPC));
 	}
 
 	@Test
@@ -374,7 +377,7 @@ public class I0016UpdateParserTest {
 		final List<I0016Message.Uom> list = I0016MessageCreatorHelper.createUomList();
 		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setUomList(list);
 		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
-		assertEquals("Barcode type EAN13 is not matching the inputted barcode", barcodeLong, resultProductList.get(0).getBarcodes().get(Product.BarcodeType.EAN13));
+		assertEquals("Barcode type EAN13 is not matching the inputted barcode", barcodeLong, resultProductList.get(0).getBarcodes().get(ProductEnums.BarcodeType.EAN13));
 	}
 
 	@Test
@@ -383,7 +386,7 @@ public class I0016UpdateParserTest {
 		final List<I0016Message.Uom> list = I0016MessageCreatorHelper.createUomList();
 		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setUomList(list);
 		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
-		assertEquals("Barcode type EAN8 is not matching the inputted barcode", barcodeShort, resultProductList.get(0).getBarcodes().get(Product.BarcodeType.EAN8));
+		assertEquals("Barcode type EAN8 is not matching the inputted barcode", barcodeShort, resultProductList.get(0).getBarcodes().get(ProductEnums.BarcodeType.EAN8));
 	}
 
 	@Test
@@ -392,7 +395,7 @@ public class I0016UpdateParserTest {
 		final List<I0016Message.Uom> list = I0016MessageCreatorHelper.createUomList();
 		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setUomList(list);
 		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
-		assertEquals("Barcode type ShortCode is not matching the inputted barcode", barcodeShort, resultProductList.get(0).getBarcodes().get(Product.BarcodeType.SHORTCODE));
+		assertEquals("Barcode type ShortCode is not matching the inputted barcode", barcodeShort, resultProductList.get(0).getBarcodes().get(ProductEnums.BarcodeType.SHORTCODE));
 	}
 
 	@Test
@@ -401,10 +404,10 @@ public class I0016UpdateParserTest {
 		final List<I0016Message.Uom> list = I0016MessageCreatorHelper.createUomList();
 		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setUomList(list);
 		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
-		assertEquals("Barcode type SHORTCODE is not matching the inputted barcode", barcodeShort, resultProductList.get(0).getBarcodes().get(Product.BarcodeType.SHORTCODE));
-		assertEquals("Barcode type EAN8 is not matching the inputted barcode", barcodeShort, resultProductList.get(0).getBarcodes().get(Product.BarcodeType.EAN8));
-		assertEquals("Barcode type EAN13 is not matching the inputted barcode", barcodeLong, resultProductList.get(0).getBarcodes().get(Product.BarcodeType.EAN13));
-		assertEquals("Barcode type UPC is not matching the inputted barcode", barcodeMed, resultProductList.get(0).getBarcodes().get(Product.BarcodeType.UPC));
+		assertEquals("Barcode type SHORTCODE is not matching the inputted barcode", barcodeShort, resultProductList.get(0).getBarcodes().get(ProductEnums.BarcodeType.SHORTCODE));
+		assertEquals("Barcode type EAN8 is not matching the inputted barcode", barcodeShort, resultProductList.get(0).getBarcodes().get(ProductEnums.BarcodeType.EAN8));
+		assertEquals("Barcode type EAN13 is not matching the inputted barcode", barcodeLong, resultProductList.get(0).getBarcodes().get(ProductEnums.BarcodeType.EAN13));
+		assertEquals("Barcode type UPC is not matching the inputted barcode", barcodeMed, resultProductList.get(0).getBarcodes().get(ProductEnums.BarcodeType.UPC));
 	}
 
 
@@ -542,9 +545,7 @@ public class I0016UpdateParserTest {
 
 		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
 
-		assertEquals(1, resultProductList.get(0).getDemandPlanning().size());
-		System.out.println(resultProductList.get(0).getDemandPlanning().get(0).toString());
-		assertNull(resultProductList.get(0).getDemandPlanning().get(0).getActivationDate());
+		assertEquals(0, resultProductList.get(0).getDemandPlanning().size());
 	}
 
 	@Test
@@ -584,14 +585,14 @@ public class I0016UpdateParserTest {
 		sapMessageWithEA.getPayload().getArticleHeader().getArticle().get(0).setBaseUoM(EA);
 		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessageWithEA);
 
-		assertEquals(Product.BaseTradeItemFormat.EA, resultProductList.get(0).getBaseTradeItemFormat());
+		assertEquals(ProductEnums.BaseTradeItemFormat.EA, resultProductList.get(0).getBaseTradeItemFormat());
 
 		final I0016Message sapMessageWithKgm = I0016MessageCreatorHelper.createBareMinimumI0016Message();
 
 		sapMessageWithKgm.getPayload().getArticleHeader().getArticle().get(0).setBaseUoM("KGM");
 		final List<Product> resultProductListKgm = i0016UpdateParser.parseMessage(sapMessageWithKgm);
 
-		assertEquals(Product.BaseTradeItemFormat.KGM, resultProductListKgm.get(0).getBaseTradeItemFormat());
+		assertEquals(ProductEnums.BaseTradeItemFormat.KGM, resultProductListKgm.get(0).getBaseTradeItemFormat());
 
 	}
 
@@ -602,14 +603,14 @@ public class I0016UpdateParserTest {
 		sapMessageWithBlank.getPayload().getArticleHeader().getArticle().get(0).setBaseUoM("");
 		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessageWithBlank);
 
-		assertEquals(Product.BaseTradeItemFormat.UNKNOWN, resultProductList.get(0).getBaseTradeItemFormat());
+		assertEquals(ProductEnums.BaseTradeItemFormat.NOT_DEFINED, resultProductList.get(0).getBaseTradeItemFormat());
 
 		final I0016Message sapMessageWithAny = I0016MessageCreatorHelper.createBareMinimumI0016Message();
 
 		sapMessageWithAny.getPayload().getArticleHeader().getArticle().get(0).setBaseUoM("FAULTY");
 		final List<Product> resultProductListAny = i0016UpdateParser.parseMessage(sapMessageWithAny);
 
-		assertEquals(Product.BaseTradeItemFormat.UNKNOWN, resultProductListAny.get(0).getBaseTradeItemFormat());
+		assertEquals(ProductEnums.BaseTradeItemFormat.UNKNOWN, resultProductListAny.get(0).getBaseTradeItemFormat());
 	}
 
 	@Test
@@ -618,7 +619,7 @@ public class I0016UpdateParserTest {
 
 		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessageWithNull);
 
-		assertEquals(Product.BaseTradeItemFormat.UNKNOWN, resultProductList.get(0).getBaseTradeItemFormat());
+		assertEquals(ProductEnums.BaseTradeItemFormat.NOT_DEFINED, resultProductList.get(0).getBaseTradeItemFormat());
 	}
 
 	private void addSizeParameters(I0016Message sapMessage) {
@@ -1023,54 +1024,81 @@ public class I0016UpdateParserTest {
 	}
 
 	@Test
-	public void productRestrictionShouldByPassNonmappedCountry() {
-		final I0016Message sapMessage = I0016MessageCreatorHelper.createBareMinimumI0016Message();
-		final List<I0016Message.AgeRestriction> ageRestrictionList = new ArrayList<>();
-		final I0016Message.AgeRestriction ageRestriction = new I0016Message.AgeRestriction();
-		ageRestriction.setSite("Z000");
-		ageRestriction.setAgeRestrictionCode("1");
-		ageRestrictionList.add(ageRestriction);
-
-		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setAgeRestriction(ageRestrictionList);
-
-		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
-
-		assertEquals(0, resultProductList.get(0).getProductRestrictions().getAgeRestriction().size());
+	public void shouldSetValidDisplayMethod() {
+		validateDisplayMethodEquals("1 ", StoreDisplaySales.DisplayMethod.UNIT);
+		validateDisplayMethodEquals("2 ", StoreDisplaySales.DisplayMethod.DISPLAY_PACK);
 	}
 
 	@Test
-	public void productRestrictionShouldNotThrowErrorFromNull() {
-		final I0016Message sapMessage = I0016MessageCreatorHelper.createBareMinimumI0016Message();
-
-		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setAgeRestriction(null);
-
-		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
-
-		assertEquals(null, resultProductList.get(0).getProductRestrictions().getAgeRestriction());
+	public void shouldSetNotDefinedDisplayMethodForUnknownValues() {
+		validateDisplayMethodEquals("4", StoreDisplaySales.DisplayMethod.NOT_DEFINED);
+		validateDisplayMethodEquals("N", StoreDisplaySales.DisplayMethod.NOT_DEFINED);
 	}
 
 	@Test
-	public void productRestrictionsIsSetSuccessfully() {
-
-		final I0016Message sapMessage = I0016MessageCreatorHelper.createBareMinimumI0016Message();
-		final List<I0016Message.AgeRestriction> ageRestrictionList = new ArrayList<>();
-
-		I0016Message.AgeRestriction ageRestriction = new I0016Message.AgeRestriction();
-		ageRestriction.setSite("Z102");
-		ageRestriction.setAgeRestrictionCode("1");
-		ageRestrictionList.add(ageRestriction);
-
-		ageRestriction = new I0016Message.AgeRestriction();
-		ageRestriction.setSite("Z106");
-		ageRestriction.setAgeRestrictionCode("2");
-		ageRestrictionList.add(ageRestriction);
-
-		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setAgeRestriction(ageRestrictionList);
-		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setAlcoholPercentage("4.4");
-
-		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
-
-		assertEquals(2, resultProductList.get(0).getProductRestrictions().getAgeRestriction().size());
-
+	public void shouldSetNullDisplayMethodForNullOrEmpty() {
+		validateDisplayMethodEquals(null, null);
+		validateDisplayMethodEquals("", null);
+		validateDisplayMethodEquals(" ", null);
 	}
+
+	private void validateDisplayMethodEquals(final String sapDisplayMethod, final StoreDisplaySales.DisplayMethod expectedDisplayMethod) {
+		final I0016Message sapMessageDisplayMethod = I0016MessageCreatorHelper.createBareMinimumI0016Message();
+		sapMessageDisplayMethod.getPayload().getArticleHeader().getArticle().get(0).setDisplayMethod(sapDisplayMethod);
+		final List<Product> resultProductListDisplayMethod = i0016UpdateParser.parseMessage(sapMessageDisplayMethod);
+		assertEquals(expectedDisplayMethod, resultProductListDisplayMethod.get(0).getStoreDisplaySales().getDisplayMethod());
+	}
+
+
+    @Test
+    public void productRestrictionShouldByPassNonmappedCountry() {
+        final I0016Message sapMessage = I0016MessageCreatorHelper.createBareMinimumI0016Message();
+        final List<I0016Message.AgeRestriction> ageRestrictionList = new ArrayList<>();
+        final I0016Message.AgeRestriction ageRestriction = new I0016Message.AgeRestriction();
+        ageRestriction.setSite("Z000");
+        ageRestriction.setAgeRestrictionCode("1");
+        ageRestrictionList.add(ageRestriction);
+
+        sapMessage.getPayload().getArticleHeader().getArticle().get(0).setAgeRestriction(ageRestrictionList);
+
+        final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
+
+        assertEquals(0, resultProductList.get(0).getProductRestrictions().getAgeRestriction().size());
+    }
+
+    @Test
+    public void productRestrictionShouldNotThrowErrorFromNull() {
+        final I0016Message sapMessage = I0016MessageCreatorHelper.createBareMinimumI0016Message();
+
+        sapMessage.getPayload().getArticleHeader().getArticle().get(0).setAgeRestriction(null);
+
+        final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
+
+        assertEquals(null, resultProductList.get(0).getProductRestrictions().getAgeRestriction());
+    }
+
+    @Test
+    public void productRestrictionsIsSetSuccessfully() {
+
+        final I0016Message sapMessage = I0016MessageCreatorHelper.createBareMinimumI0016Message();
+        final List<I0016Message.AgeRestriction> ageRestrictionList = new ArrayList<>();
+
+        I0016Message.AgeRestriction ageRestriction = new I0016Message.AgeRestriction();
+        ageRestriction.setSite("Z102");
+        ageRestriction.setAgeRestrictionCode("1");
+        ageRestrictionList.add(ageRestriction);
+
+        ageRestriction = new I0016Message.AgeRestriction();
+        ageRestriction.setSite("Z106");
+        ageRestriction.setAgeRestrictionCode("2");
+        ageRestrictionList.add(ageRestriction);
+
+        sapMessage.getPayload().getArticleHeader().getArticle().get(0).setAgeRestriction(ageRestrictionList);
+        sapMessage.getPayload().getArticleHeader().getArticle().get(0).setAlcoholPercentage("4.4");
+
+        final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
+
+        assertEquals(2, resultProductList.get(0).getProductRestrictions().getAgeRestriction().size());
+
+    }
 }

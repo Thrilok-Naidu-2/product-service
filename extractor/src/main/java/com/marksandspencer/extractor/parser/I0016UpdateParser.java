@@ -4,6 +4,7 @@ import com.marksandspencer.extractor.domain.kafka.I0016Message;
 import com.marksandspencer.extractor.domain.kafka.ProductConstants;
 import com.marksandspencer.extractor.domain.persistence.Product;
 import com.marksandspencer.extractor.domain.persistence.ProductCustomTax;
+import com.marksandspencer.extractor.domain.persistence.ProductEnums;
 import com.marksandspencer.extractor.domain.persistence.ProductGroups;
 import com.marksandspencer.extractor.domain.persistence.ProductGroups.OrderType;
 import com.marksandspencer.extractor.domain.persistence.ProductRestrictions;
@@ -11,6 +12,8 @@ import com.marksandspencer.extractor.domain.persistence.ProductSeason;
 import com.marksandspencer.extractor.domain.persistence.StrokeDescription;
 import com.marksandspencer.extractor.domain.persistence.Tax;
 import com.marksandspencer.extractor.domain.persistence.Version;
+import com.marksandspencer.extractor.domain.persistence.StoreDisplaySales;
+import com.marksandspencer.extractor.domain.persistence.StoreDisplaySales.DisplayMethod;
 import com.marksandspencer.helper.product.ParserUtils;
 import org.apache.commons.lang.StringUtils;
 import org.slf4j.Logger;
@@ -23,6 +26,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.stream.Collectors;
 
 import static com.marksandspencer.helper.common.CommonUtils.notEmptyCollection;
@@ -30,6 +34,7 @@ import static com.marksandspencer.helper.common.CommonUtils.trimField;
 import static com.marksandspencer.helper.product.DateParserUtils.formatDate;
 import static com.marksandspencer.helper.product.DateParserUtils.formatDateTime;
 import static org.apache.commons.lang.StringUtils.isBlank;
+import static org.apache.commons.lang.StringUtils.isEmpty;
 
 @Component
 public class I0016UpdateParser {
@@ -49,19 +54,18 @@ public class I0016UpdateParser {
     }
 
     private Product parseArticle(final I0016Message message, final I0016Message.Article article) {
-        MDC.put(LOGGING_FIELD_PRODUCTID, article.getArticleNo());
         try {
             final Product product = createProduct(message, article);
             final ProductCustomTax productCustomTax = createProductCustomTax(article);
             final ProductRestrictions productRestrictions = createProductRestrictions(article);
             final ProductSeason productSeason = createSeason(article);
             final ProductGroups productGroups = createProductGroups(article);
-
+            final StoreDisplaySales storeDisplaySales = createStoreDisplaySales(article);
             product.setProductCustomTax(productCustomTax);
             product.setProductRestrictions(productRestrictions);
             product.setSeason(productSeason);
             product.setGroups(productGroups);
-
+            product.setStoreDisplaySales(storeDisplaySales);
             return product;
         } catch (Exception e) {
             logger.error("Article could not be parsed", e);
@@ -119,7 +123,7 @@ public class I0016UpdateParser {
         return productGroups;
     }
 
-    private OrderType parseOrderType(String orderType) {
+    private OrderType parseOrderType(final String orderType) {
         if (isBlank(orderType)) {
             return null;
         }
@@ -127,6 +131,25 @@ public class I0016UpdateParser {
         OrderType mappedOrderType = ProductConstants.orderTypeMap.get(trimField(orderType));
 
         return mappedOrderType != null ? mappedOrderType : OrderType.NOT_DEFINED;
+    }
+
+    private StoreDisplaySales createStoreDisplaySales(final I0016Message.Article article) {
+        DisplayMethod parsedDisplayMethod = parseDisplayMethod(article.getDisplayMethod());
+
+        StoreDisplaySales storeDisplaySales = new StoreDisplaySales();
+        if (parsedDisplayMethod != null) {
+            storeDisplaySales.setDisplayMethod(parsedDisplayMethod);
+        }
+        return storeDisplaySales;
+    }
+
+    private DisplayMethod parseDisplayMethod(String displayMethod) {
+        if (isBlank(displayMethod)) {
+            return null;
+        }
+
+        DisplayMethod mappedDisplayMethod = ProductConstants.displayMethodMap.get(trimField(displayMethod));
+        return mappedDisplayMethod != null ? mappedDisplayMethod : DisplayMethod.NOT_DEFINED;
     }
 
     private ProductSeason createSeason(final I0016Message.Article article) {
@@ -164,7 +187,7 @@ public class I0016UpdateParser {
 
     private String getSeasonCodeFromEnum(final I0016Message.Season articleSeason) {
         //get first 2 characters of season eg SP17 -> SP
-        return Product.SeasonCode.valueOf(articleSeason.getSeason().substring(0, 2)).toString();
+        return ProductEnums.SeasonCode.valueOf(articleSeason.getSeason().substring(0, 2)).toString();
     }
 
     private Product createProduct(final I0016Message i0016Message, final I0016Message.Article article) {
@@ -182,7 +205,7 @@ public class I0016UpdateParser {
         //product.setSeasons(createSeasons(article));
         product.setParentProductId(articleHeader.getParentArticleNo());
         product.setMerchandiseCat(articleHeader.getMerchandiseCat());
-        product.setProductType((ProductConstants.productTypeMap.get(articleHeader.getArticleType()) == null ? Product.ProductType.OTHER : ProductConstants.productTypeMap.get(articleHeader.getArticleType())));
+        product.setProductType((ProductConstants.productTypeMap.get(articleHeader.getArticleType()) == null ? ProductEnums.ProductType.NOT_DEFINED : ProductConstants.productTypeMap.get(articleHeader.getArticleType())));
         product.setStatus(article.getCreationStatus());
         product.setStrokeNumber(trimField(article.getStrokeNumber()));
         product.setColourDesc(trimField(article.getColourDesc()));
@@ -196,7 +219,7 @@ public class I0016UpdateParser {
         product.setEcomExclusive(findIfEcomExclusive(article.getEcomExclusiveIndicator()));
         // If barcode indicator comes as "X" or x set as true , else set as false
         product.setBarcodeIndicator(StringUtils.equalsIgnoreCase(article.getBarcodeIndicator() , "X"));
-        product.setBaseTradeItemFormat(Product.BaseTradeItemFormat.fromValue(article.getBaseUoM()));
+        product.setBaseTradeItemFormat(parseBaseTradeItemFormat(article.getBaseUoM()));
         product.setDemandPlanning(parseDemandPlanning(article.getDemandPlanning()));
         product.setStrokeDesc(createStrokeDescriptions(article));
 
@@ -216,9 +239,19 @@ public class I0016UpdateParser {
         return product;
     }
 
+    private ProductEnums.BaseTradeItemFormat parseBaseTradeItemFormat(final String baseUoM) {
+        if (baseUoM == null || isEmpty(baseUoM)) {
+            return ProductEnums.BaseTradeItemFormat.NOT_DEFINED;
+        }
+        try {
+            return ProductEnums.BaseTradeItemFormat.fromValue(baseUoM);
+        } catch (final IllegalArgumentException ex) {
+            return ProductEnums.BaseTradeItemFormat.UNKNOWN;
+        }
+    }
+
     private Product.ConsumerInformation createConsumerInformation(final I0016Message.Article article) {
         Product.ConsumerInformation consumerInformation = new Product.ConsumerInformation();
-        logger.trace("Converting AlcoholPercentage to double");
         consumerInformation.setAlcoholPercentage(convertToDouble(trimField(article.getAlcoholPercentage())));
         return consumerInformation;
     }
@@ -235,21 +268,67 @@ public class I0016UpdateParser {
         if (unparsedDemandPlanning == null) {
             return new ArrayList<Product.DemandPlanning>(0);
         }
-        return unparsedDemandPlanning.stream().filter(demandPlanning -> isValidCountry(demandPlanning.getCountry())).map(validDemandPlanning -> createProductDemandPlanning(validDemandPlanning)).collect(Collectors.toList());
+        // Only saving non null objects
+        return unparsedDemandPlanning.stream().filter(demandPlanning -> isValidCountry(demandPlanning.getCountry())).map(this::createProductDemandPlanning).filter(Objects::nonNull).collect(Collectors.toList());
     }
 
-    private Product.DemandPlanning createProductDemandPlanning(I0016Message.DemandPlanning demandPlanning) {
-        Product.DemandPlanning productDemandPlanning = new Product.DemandPlanning();
-        productDemandPlanning.setCountry(ProductConstants.iso2DigitCountryCodeMap.get(demandPlanning.getCountry()));
-        productDemandPlanning.setStatus(ProductConstants.demandPlanningStatusMap.get(demandPlanning.getStatus()));
+    /**
+     * Only want to save a demand planning object if there is a status and activation date.
+     * However if there is an object the country is a required attribute.
+     *
+     * @param demandPlanning
+     *      xml values for demand planning object
+     * @return null if no status/date else create object
+     */
+    private Product.DemandPlanning createProductDemandPlanning(final I0016Message.DemandPlanning demandPlanning) {
+        final Product.DemandPlanning productDemandPlanning = new Product.DemandPlanning();
+        productDemandPlanning.setCountry(parseCountry(demandPlanning.getCountry()));
+        productDemandPlanning.setDemandPlanningStatus(parseDpStatus(demandPlanning.getStatus()));
         // Only set a date value if there is a valid date from XML.
         if (demandPlanning.getActivationDate() != null && !demandPlanning.getActivationDate().isEmpty() && !demandPlanning.getActivationDate().matches("^0*$")) {
             productDemandPlanning.setActivationDate(formatDate(demandPlanning.getActivationDate()));
         }
-        return productDemandPlanning;
+        if (productDemandPlanning.getDemandPlanningStatus() != null && productDemandPlanning.getActivationDate() != null) {
+            return productDemandPlanning;
+        }
+        return null;
     }
 
-    boolean isValidCountry(String country) {
+    /**
+     * If country value is null, empty or not in the constants map return NotDefined.
+     * Else return the mapped Country value.
+     * This is because DemandPlanning.Country is a required attribute.
+     *
+     * @param country
+     *      xml message string
+     * @return mapped value for db save
+     */
+    private String parseCountry(final String country) {
+        if (country == null || isEmpty(country)) {
+            return ProductEnums.NOT_DEFINED;
+        }
+        final String parsedCountry = ProductConstants.iso2DigitCountryCodeMap.get(country);
+        return parsedCountry != null ? parsedCountry : ProductEnums.NOT_DEFINED;
+    }
+
+    /**
+     * If status value from xml message is null or empty return null back to the DP object.
+     * It should not save any value if it is null.
+     * Else try to map the value, if not found return the NotDefined status.
+     *
+     * @param status
+     *      xml status string to parse
+     * @return null if status not exist or status value
+     */
+    private ProductEnums.DemandPlanningStatus parseDpStatus(final String status) {
+        if (status == null || isEmpty(status)) {
+            return null;
+        }
+        final ProductEnums.DemandPlanningStatus parsedDemandPlanningStatus = ProductConstants.demandPlanningStatusMap.get(status);
+        return parsedDemandPlanningStatus != null ? parsedDemandPlanningStatus : ProductEnums.DemandPlanningStatus.NOT_DEFINED;
+    }
+
+    private boolean isValidCountry(String country) {
         return StringUtils.isNotBlank(country)  && ProductConstants.iso2DigitCountryCodeMap.get(country) != null;
     }
 
@@ -259,18 +338,18 @@ public class I0016UpdateParser {
                 ? article.getTotalShelfLife()
                 : null );
         productLife.setPeriodIndicator(article.getPeriodIndicator() == null
-                ? Product.PeriodIndicatorEnum.valueOf("D").getValue()
+                ? ProductEnums.PeriodIndicatorEnum.D
                 : getPeriodIndicatorValueFromEnum(article.getPeriodIndicator()));
         return productLife;
     }
 
-    private String getPeriodIndicatorValueFromEnum(final String input) {
-        String periodIndicator = null;
+    private ProductEnums.PeriodIndicatorEnum getPeriodIndicatorValueFromEnum(final String input) {
+        ProductEnums.PeriodIndicatorEnum periodIndicator = ProductEnums.PeriodIndicatorEnum.D;
         try {
-            periodIndicator = Product.PeriodIndicatorEnum.valueOf(input).getValue();
+            periodIndicator = ProductEnums.PeriodIndicatorEnum.valueOf(input);
         } catch (IllegalArgumentException exception) {
-            logger.info("Invalid period Indicator " + input);
-            return Product.PeriodIndicatorEnum.valueOf("D").getValue();
+            logger.trace("Invalid period Indicator " + input);
+            return ProductEnums.PeriodIndicatorEnum.NOT_DEFINED;
         }
         return periodIndicator;
     }
@@ -286,7 +365,7 @@ public class I0016UpdateParser {
             for (I0016Message.ArticleDescription articleDescription : article.getArticleDescription()) {
                 if (articleDescription.getArticleDesc() != null) {
                     description = new Product.Description();
-                    description.setTextDescType(Product.TextDescType.LONG);
+                    description.setTextDescType(ProductEnums.TextDescType.LONG);
                     description.setTextDesc(articleDescription.getArticleDesc());
                     description.setTextLanguage(articleDescription.getLangKeyIso() != null ? articleDescription.getLangKeyIso() : "EN");
                     productDescriptions.add(description);
@@ -304,7 +383,7 @@ public class I0016UpdateParser {
                             && uom.getUoMArtText().getUoMArticleDesc() != null) {
                         final Product.Description description = new Product.Description();
                         description.setTextDesc(uom.getUoMArtText().getUoMArticleDesc());
-                        description.setTextDescType(Product.TextDescType.TILL);
+                        description.setTextDescType(ProductEnums.TextDescType.TILL);
                         description.setTextLanguage(uom.getUoMArtText().getLangKeyIso());
                         productDescriptions.add(description);
                     }
@@ -340,7 +419,7 @@ public class I0016UpdateParser {
         // if so then will match it. if not then skip
         if (StringUtils.isNotBlank(article.getBaseUoM())) {
             if (notEmptyCollection(article.getUomList())) {
-                for (I0016Message.Uom uom : article.getUomList()) {
+                for (final I0016Message.Uom uom : article.getUomList()) {
                     if (StringUtils.equals(article.getBaseUoM(), uom.getUomName())) {
                         final Version version = new Version();
                         version.setVersion(0); //default value whilst we wait for info about where to get data from
@@ -353,16 +432,14 @@ public class I0016UpdateParser {
                         version.setGrossWeight(uom.getGrossWeight());
 
                         if (uom.getFoodsUnitWeight() != null) {
-                            logger.trace("Converting UnitNetWeight to double");
                             version.setUnitNetWeight(convertToDouble(trimField(uom.getFoodsUnitWeight().getUnitNetWeight())));
 
-                            logger.trace("Converting PackNetContent to double");
                             version.setDrainedWeight(convertToDouble(trimField(uom.getFoodsUnitWeight().getPackNetContent())));
                         }
 
                         version.setUnitsOfWeight(uom.getWeightUoMiso());
 
-                        Version.Barcodes barcodes = new Version.Barcodes();
+                        final Version.Barcodes barcodes = new Version.Barcodes();
                         final List<String> shortCode = new ArrayList<>();
                         final List<String> ean13 = new ArrayList<>();
                         final List<String> ean8 = new ArrayList<>();
@@ -376,9 +453,8 @@ public class I0016UpdateParser {
                         barcodes.setUpc(upc);
                         version.setBarcodes(barcodes);
 
-                        Version.ComparativePricing comparativePricing = new Version.ComparativePricing();
+                        final Version.ComparativePricing comparativePricing = new Version.ComparativePricing();
 
-                        logger.trace("Converting NetContents to double");
                         comparativePricing.setValue(convertToDouble(trimField(article.getNetContents())));
 
                         comparativePricing.setUnitsOfComparison(article.getContentUnitISO());
@@ -392,8 +468,8 @@ public class I0016UpdateParser {
         return versions;
     }
 
-    private List<Tax.SplitTaxRate> extractSplitRateTax(List<I0016Message.SplitRateTax> i0016SplitRateTaxList) {
-        List<Tax.SplitTaxRate> splitTaxRateList = new ArrayList<>();
+    private List<Tax.SplitTaxRate> extractSplitRateTax(final List<I0016Message.SplitRateTax> i0016SplitRateTaxList) {
+        final List<Tax.SplitTaxRate> splitTaxRateList = new ArrayList<>();
         if (notEmptyCollection(i0016SplitRateTaxList)) {
 
             Tax.SplitTaxRate splitTaxRate = null;
@@ -404,7 +480,6 @@ public class I0016UpdateParser {
                 splitTaxRate.setCategoryValue(i0016SplitRateTax.getTaxCategory());
                 splitTaxRate.setClassificationValue(i0016SplitRateTax.getTaxClassification());
 
-                logger.trace("Converting ProductPercentage to double");
                 splitTaxRate.setPercentage(convertToDouble(trimField(i0016SplitRateTax.getProductPercentage())));
 
                 splitTaxRateList.add(splitTaxRate);
@@ -415,7 +490,7 @@ public class I0016UpdateParser {
     }
 
     private List<Tax.OutputTax> extractOutputTax(final I0016Message.Tax i0016Tax) {
-        List<Tax.OutputTax> outputTaxList = new ArrayList<>();
+        final List<Tax.OutputTax> outputTaxList = new ArrayList<>();
 
         if (i0016Tax.getOutputTaxCat1() != null) {
             outputTaxList.add(createOutputTax(1, i0016Tax.getOutputTaxCat1(), i0016Tax.getOutputTaxClass1()));
@@ -448,9 +523,8 @@ public class I0016UpdateParser {
         return outputTaxList;
     }
 
-    private Tax.OutputTax createOutputTax(int outputTaxType, String category, String classification) {
-
-        Tax.OutputTax outputTax = new Tax.OutputTax();
+    private Tax.OutputTax createOutputTax(final int outputTaxType, final String category, final String classification) {
+        final Tax.OutputTax outputTax = new Tax.OutputTax();
         outputTax.setOutputTaxType(outputTaxType);
         outputTax.setCategory(category);
         outputTax.setClassification(classification);
@@ -458,11 +532,11 @@ public class I0016UpdateParser {
         return outputTax;
     }
 
-    private void extractBarcode(I0016Message.Article article, final I0016Message.Uom uom, final List<String> shortCode,
+    private void extractBarcode(final I0016Message.Article article, final I0016Message.Uom uom, final List<String> shortCode,
                                 final List<String> ean13, final List<String> ean8, final List<String> upc) {
 
         if (uom.getEan() != null) {
-            for (I0016Message.Ean ean : uom.getEan()) {
+            for (final I0016Message.Ean ean : uom.getEan()) {
                 switch (ean.getIntlArticleNoCat().toUpperCase()) {
                     case "Z1":
                     case "Z2":
@@ -486,18 +560,18 @@ public class I0016UpdateParser {
                         ean8.add(ean.getIntlArticleNo());
                         break;
                     default:
-                        logger.info("Unrecognised BarcodeType Ignoring: TypeCode:" + ean.getIntlArticleNoCat() + "product: " + article.getArticleNo());
+                        logger.trace("Unrecognised BarcodeType Ignoring: TypeCode:" + ean.getIntlArticleNoCat() + "product: " + article.getArticleNo());
                 }
             }
         }
     }
 
-    private Map<Product.BarcodeType, String> findBarcodes(final I0016Message.Article article) {
-        final Map<Product.BarcodeType, String> barcodes = new HashMap<>();
+    private Map<ProductEnums.BarcodeType, String> findBarcodes(final I0016Message.Article article) {
+        final Map<ProductEnums.BarcodeType, String> barcodes = new HashMap<>();
         if (notEmptyCollection(article.getUomList())) {
-            for (I0016Message.Uom uom : article.getUomList()) {
+            for (final I0016Message.Uom uom : article.getUomList()) {
                 if (notEmptyCollection(uom.getEan())) {
-                    for (I0016Message.Ean ean : uom.getEan()) {
+                    for (final I0016Message.Ean ean : uom.getEan()) {
                         if (ean.getIntlArticleNo() != null && ean.getIntlArticleNoCat() != null) {
                             //Barcode info found in ProductConstants
                             switch (ean.getIntlArticleNoCat().toUpperCase()) {
@@ -505,10 +579,10 @@ public class I0016UpdateParser {
                                 case "Z2":
                                 case "Z9":
                                 case "ZA":
-                                    barcodes.put(Product.BarcodeType.UPC, ean.getIntlArticleNo());
+                                    barcodes.put(ProductEnums.BarcodeType.UPC, ean.getIntlArticleNo());
                                     break;
                                 case "Z3":
-                                    barcodes.put(Product.BarcodeType.SHORTCODE, ean.getIntlArticleNo());
+                                    barcodes.put(ProductEnums.BarcodeType.SHORTCODE, ean.getIntlArticleNo());
                                     break;
                                 case "Z4":
                                 case "Z5":
@@ -516,14 +590,15 @@ public class I0016UpdateParser {
                                 case "Z7":
                                 case "Z8":
                                 case "ZE":
-                                    barcodes.put(Product.BarcodeType.EAN13, ean.getIntlArticleNo());
+                                    barcodes.put(ProductEnums.BarcodeType.EAN13, ean.getIntlArticleNo());
                                     break;
                                 case "ZB":
                                 case "ZC":
-                                    barcodes.put(Product.BarcodeType.EAN8, ean.getIntlArticleNo());
+                                    barcodes.put(ProductEnums.BarcodeType.EAN8, ean.getIntlArticleNo());
                                     break;
                                 default:
-                                    logger.info("Unrecognised BarcodeType Ignoring: TypeCode:" + ean.getIntlArticleNoCat() + "product: " + article.getArticleNo());
+                                    barcodes.put(ProductEnums.BarcodeType.NOT_DEFINED, ean.getIntlArticleNo());
+                                    logger.trace("Unrecognised BarcodeType Ignoring: TypeCode:" + ean.getIntlArticleNoCat() + "product: " + article.getArticleNo());
                             }
                         } else {
                             logger.error("EAN Object missing parameters  CAT:" + ean.getIntlArticleNoCat() + "  NO: " + ean.getIntlArticleNo() + " product: " + article.getArticleNo());
@@ -538,19 +613,19 @@ public class I0016UpdateParser {
     private Product.Size findSize(final I0016Message.Article article) {
         final Product.Size size = new Product.Size();
         size.setPrimarySizeDesc(trimField(article.getPrimarySizeDesc()));
-        logger.trace("Converting PrimarySizePosition to int");
         size.setPrimarySizePosition(convertToInteger(trimField(article.getPrimarySizeIndex())));
         size.setSecondarySizeDesc(trimField(article.getSecondarySizeDesc()));
-        logger.trace("Converting SecondarySizePosition to int");
         size.setSecondarySizePosition(convertToInteger(trimField(article.getSecondarySizeIndex())));
         return size;
     }
 
     private boolean isArticleToUpdate(final I0016Message.Article article) {
+        MDC.put(LOGGING_FIELD_PRODUCTID, article.getArticleNo());
         if (ParserUtils.articleShouldBeSaved(article) && ParserUtils.isArticleCategoryToProcess(article.getArticleCategory())) {
             return true;
         } else {
             logger.info("Product should not be saved due to filters.");
+            MDC.remove(LOGGING_FIELD_PRODUCTID);
             return false;
         }
     }
@@ -582,7 +657,7 @@ public class I0016UpdateParser {
     private List<StrokeDescription> createStrokeDescriptions(final I0016Message.Article article) {
         final List<StrokeDescription> strokeDescriptions = new ArrayList<>();
         if (StringUtils.isNotBlank(article.getBaseUoM()) && notEmptyCollection(article.getUomList())) {
-            for (I0016Message.Uom uom : article.getUomList()) {
+            for (final I0016Message.Uom uom : article.getUomList()) {
                 if (StringUtils.equals(article.getBaseUoM(), uom.getUomName())
                         && uom.getUoMArtText() != null
                         && uom.getUoMArtText().getUoMArticleDesc() != null) {
@@ -592,7 +667,7 @@ public class I0016UpdateParser {
 
                         StrokeDescription strokeDescription = null;
 
-                        for (I0016Message.ArticleDescription articleDescription : article.getArticleDescription()) {
+                        for (final I0016Message.ArticleDescription articleDescription : article.getArticleDescription()) {
                             strokeDescription = new StrokeDescription();
                             strokeDescription.setLanguage(articleDescription.getLangKeyIso() != null ? articleDescription.getLangKeyIso() : "EN");
                             strokeDescription.setDescription(uom.getUoMArtText().getUoMArticleDesc());

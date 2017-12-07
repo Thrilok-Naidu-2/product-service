@@ -84,7 +84,7 @@ spring:
       username: botman
       database: dev-es-0001
       authentication-database: admin
-      collectionName: Product_V1
+      collectionName: Product_V2
 
 blob:
   containerName:  dev-productsupplychainextracts
@@ -102,7 +102,7 @@ spring:
   profiles: prod
   data:
     mongodb:
-      host: prod-es-azure-eun-0001-shard-00-00-o2trl.azure.mongodb.net
+      host: prod-es-azure-eun-0001-shard-00-00-ycaky.azure.mongodb.net
       port: 27017
       username: botman
       database: prod-es-0001

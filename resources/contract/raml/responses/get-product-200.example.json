@@ -232,5 +232,8 @@
       "language" : "EN",
       "description" : "PANA PTX60 H/THEA"
     }
-  ]
+  ],
+  "storeDisplaySales":{
+    "displayMethod":"Unit"
+  }
 }

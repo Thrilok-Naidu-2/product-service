@@ -204,6 +204,9 @@ public class I0016Message {
         @XStreamImplicit(itemFieldName = "Tax")
         private List<Tax> tax;
 
+        @XStreamAlias("DisplayMethod")
+        private String displayMethod;
+
         public String getOrderType() {
             return orderType;
         }
@@ -459,6 +462,14 @@ public class I0016Message {
 
         public void setAgeRestriction(List<AgeRestriction> ageRestriction) {
             this.ageRestriction = ageRestriction;
+        }
+
+        public String getDisplayMethod() {
+            return displayMethod;
+        }
+
+        public void setDisplayMethod(String displayMethod) {
+            this.displayMethod = displayMethod;
         }
     }
 

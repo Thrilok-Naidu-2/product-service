@@ -1,11 +1,10 @@
 package com.marksandspencer.product.domain;
 
-import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
-import com.fasterxml.jackson.annotation.JsonValue;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.marksandspencer.product.domain.ProductEnums.ProductType;
 import com.marksandspencer.utils.json.serializer.CustomInstantIsoSerializer;
 import com.marksandspencer.utils.json.serializer.CustomLocalDateIsoSerializer;
 import org.apache.commons.lang.builder.ToStringBuilder;
@@ -15,12 +14,9 @@ import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.mapping.Document;
 import org.springframework.data.mongodb.core.mapping.Field;
 
-
 import java.time.Instant;
 import java.time.LocalDate;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 
 /**
  * This class holds the full details of the product objects.
@@ -53,10 +49,9 @@ import java.util.Map;
         "tax",
         "groups",
         "strokeDesc",
+        "storeDisplaySales",
         "productRestrictions"
         })
-
-
 /*
  The @Field annotations are the field names in the Mongo database we want to interact with.
  */
@@ -83,7 +78,7 @@ public class Product {
     private String merchandiseCat;
 
     @JsonProperty
-    private String productCategory;
+    private ProductEnums.ProductCategory productCategory;
 
     @JsonProperty
     @JsonSerialize(using = CustomInstantIsoSerializer.class)
@@ -93,7 +88,7 @@ public class Product {
     private List<ProductDescription> productDescriptions;
 
     @JsonProperty
-    private BaseTradeItemFormat baseTradeItemFormat;
+    private ProductEnums.BaseTradeItemFormat baseTradeItemFormat;
 
     @JsonProperty
     private Barcodes barcodes;
@@ -102,7 +97,7 @@ public class Product {
     private String status;
 
     @JsonProperty
-    private AssortmentListType assortmentListType;
+    private ProductEnums.AssortmentListType assortmentListType;
 
     @JsonProperty
     private String strokeNumber;
@@ -148,6 +143,9 @@ public class Product {
 
     @JsonProperty
     private List<StrokeDescription> strokeDesc;
+
+    @JsonProperty
+    private StoreDisplaySales storeDisplaySales;
 
     @JsonProperty
     private ProductRestrictions productRestrictions;
@@ -200,11 +198,11 @@ public class Product {
         this.merchandiseCat = merchandiseCat;
     }
 
-    public String getProductCategory() {
+    public ProductEnums.ProductCategory getProductCategory() {
         return productCategory;
     }
 
-    public void setProductCategory(final String productCategory) {
+    public void setProductCategory(final ProductEnums.ProductCategory productCategory) {
         this.productCategory = productCategory;
     }
 
@@ -296,11 +294,11 @@ public class Product {
         this.colourDesc = colourDesc;
     }
 
-    public AssortmentListType getAssortmentListType() {
+    public ProductEnums.AssortmentListType getAssortmentListType() {
         return assortmentListType;
     }
 
-    public void setAssortmentListType(final AssortmentListType assortmentListType) {
+    public void setAssortmentListType(final ProductEnums.AssortmentListType assortmentListType) {
         this.assortmentListType = assortmentListType;
     }
 
@@ -320,11 +318,11 @@ public class Product {
         this.season = season;
     }
 
-    public BaseTradeItemFormat getBaseTradeItemFormat() {
+    public ProductEnums.BaseTradeItemFormat getBaseTradeItemFormat() {
         return baseTradeItemFormat;
     }
 
-    public void setBaseTradeItemFormat(final BaseTradeItemFormat baseTradeItemFormat) {
+    public void setBaseTradeItemFormat(final ProductEnums.BaseTradeItemFormat baseTradeItemFormat) {
         this.baseTradeItemFormat = baseTradeItemFormat;
     }
 
@@ -350,6 +348,14 @@ public class Product {
 
     public void setStrokeDesc(List<StrokeDescription> strokeDesc) {
         this.strokeDesc = strokeDesc;
+    }
+
+    public StoreDisplaySales getStoreDisplaySales() {
+        return storeDisplaySales;
+    }
+
+    public void setStoreDisplaySales(StoreDisplaySales storeDisplaySales) {
+        this.storeDisplaySales = storeDisplaySales;
     }
 
     public ProductRestrictions getProductRestrictions() {
@@ -398,6 +404,7 @@ public class Product {
                 .append(groups, product.groups)
                 .append(tax, product.tax)
                 .append(strokeDesc, product.strokeDesc)
+                .append(storeDisplaySales, product.storeDisplaySales)
                 .append(productRestrictions, product.productRestrictions)
                 .isEquals();
     }
@@ -430,6 +437,7 @@ public class Product {
                 .append(groups)
                 .append(tax)
                 .append(strokeDesc)
+                .append(storeDisplaySales)
                 .append(productRestrictions)
                 .toHashCode();
     }
@@ -462,10 +470,10 @@ public class Product {
                 + ", tax='" + tax + '\''
                 + ", groups" + groups + '\''
                 + ", strokeDesc" + strokeDesc + '\''
+                + ", storeDisplaySales" + storeDisplaySales + '\''
                 + ", productRestrictions" + productRestrictions + '\''
                 + '}';
     }
-
 
     public List<Version> getVersion() {
         return version;
@@ -476,15 +484,10 @@ public class Product {
     }
 
     public static class DemandPlanning {
-        public enum Status {
-            ACTIVE,
-            INACTIVE,
-            NOT_PLANNED
-        }
 
         private String country;
 
-        private Status status;
+        private ProductEnums.DemandPlanningStatus demandPlanningStatus;
 
         @JsonSerialize(using = CustomLocalDateIsoSerializer.class)
         private LocalDate activationDate;
@@ -497,12 +500,12 @@ public class Product {
             this.country = country;
         }
 
-        public Status getStatus() {
-            return status;
+        public ProductEnums.DemandPlanningStatus getDemandPlanningStatus() {
+            return demandPlanningStatus;
         }
 
-        public void setStatus(Status status) {
-            this.status = status;
+        public void setDemandPlanningStatus(ProductEnums.DemandPlanningStatus demandPlanningStatus) {
+            this.demandPlanningStatus = demandPlanningStatus;
         }
 
         public LocalDate getActivationDate() {
@@ -517,12 +520,11 @@ public class Product {
         public String toString() {
             return "DemandPlanning{"
                     + "country='" + country + '\''
-                    + ", status=" + status
+                    + ", demandPlanningStatus=" + demandPlanningStatus
                     + ", activationDate=" + activationDate
                     + '}';
         }
     }
-
 
     /**
      * This class is a specific map in the database and these fields are an enum in the extractor.
@@ -658,181 +660,18 @@ public class Product {
 
     }
 
-    public enum ProductType {
-        FASHION("Fashion"),
-        HARD_GOODS("Hard Goods"),
-        GIFT_CARDS("Gift Cards"),
-        PERISHABLES("Perishables"),
-        FOODS_NON_PERISHABLES("Foods (non perishables)"),
-        HOUSEHOLD_GOODS("Household Goods"),
-        PICK_AND_MIX("Pick & Mix"),
-        RAW_MATERIALS("Raw materials"),
-        MADE_IN_STORE("Made in Store"),
-        FOOD_COUPONS("Food Coupons."),
-        GM_DEPT_BUCKET_CODES("GM Dept Bucket Codes"),
-        FOOD_NON_STORK("Food Non Stock"),
-        LAUNCH_PACK("Launch Pack"),
-        GIFT_VOUCHERS("Gift Vouchers"),
-        TOP_UP_FOR_MOBILE("Topup For Mobile"),
-        I_TUNES("iTunes"),
-        NATIONAL_LOTTERY("National Lottery"),
-        GM_COUPONS("GM Coupons"),
-        FOOD_BUCKET_CODES("Food Bucket Codes"),
-        GM_SERVICE_ARTICLES("GM Service Articles"),
-        HOSPITALITY_DUMMY_COMPON("Hospitality Dummy Compon."),
-        DUMMY_ART_FOR_ART_HIERAR("Dummy Art. for Art.hierar"),
-        FURNITURE_SUNDRY_ARTICLES("Furniture Sundry Articles"),
-        SERVICE("Service"),
-        NON_MERCHANDISE_STOCKED("Non-merchandise - Stocked"),
-        EMPTIES("Empties"),
-        CARTON_IDS_PACKAGING("Carton IDs - Packaging"),
-        PACKAGING_MAT_FOR_EDC_OR_NDC("Packaging Mat for EDC/NDC"),
-        CONSUMABLES("Consumables"),
-        REFERENCE_ARTICLE("Reference Article"),
-        OTHER("Other");
-
-        private String value;
-
-        private static final Map<String, Product.ProductType> CONSTANTS = new HashMap<String, Product.ProductType>();
-
-        static {
-            for (Product.ProductType c : values()) {
-                CONSTANTS.put(c.value, c);
-            }
-        }
-
-        ProductType(final String value) {
-            this.value = value;
-        }
-
-        /**
-         * Map the string values of ProductType types to the enum.
-         *
-         * @param value
-         * 		string name of the state
-         * @return State enum matching the ProductType type
-         */
-        @JsonCreator
-        public static Product.ProductType fromValue(final String value) {
-            final Product.ProductType constant = CONSTANTS.get(value);
-            if (constant == null) {
-                throw new IllegalArgumentException(value);
-            } else {
-                return constant;
-            }
-        }
-
-        @Override
-        public String toString() {
-            return this.value;
-        }
-
-        @JsonValue
-        public String value() {
-            return this.value;
-        }
-    }
-
-    public enum AssortmentListType {
-        C_AND_H("C&H"),
-        FOODS("Foods"),
-        OUTLET("Outlet");
-
-        private String value;
-
-        private static final Map<String, Product.AssortmentListType> CONSTANTS = new HashMap<String, Product.AssortmentListType>();
-
-        static {
-            for (Product.AssortmentListType c : values()) {
-                CONSTANTS.put(c.value, c);
-            }
-        }
-
-        AssortmentListType(final String value) {
-            this.value = value;
-        }
-
-        /**
-         * Map the string values of AssortmentListType types to the enum.
-         *
-         * @param value
-         * 		string name of the state
-         * @return State enum matching the AssortmentListType type
-         */
-        @JsonCreator
-        public static Product.AssortmentListType fromValue(final String value) {
-            final Product.AssortmentListType constant = CONSTANTS.get(value);
-            if (constant == null) {
-                throw new IllegalArgumentException(value);
-            } else {
-                return constant;
-            }
-        }
-
-        @Override
-        public String toString() {
-            return this.value;
-        }
-
-        @JsonValue
-        public String value() {
-            return this.value;
-        }
-    }
-
-    public enum BaseTradeItemFormat {
-        EA("EA"), KGM("KGM"), UNKNOWN("");
-
-        private String value;
-
-        private static final Map<String, BaseTradeItemFormat> CONSTANTS = new HashMap<String, BaseTradeItemFormat>();
-
-        static {
-            for (BaseTradeItemFormat c : values()) {
-                CONSTANTS.put(c.value, c);
-            }
-        }
-
-        BaseTradeItemFormat(final String value) {
-            this.value = value.toUpperCase();
-        }
-
-        /**
-         * Map the string values of Base Trade Item Format to the enum.
-         *
-         * @param value
-         * 		string name of the base trade item format type
-         * @return State enum matching the base trade item format type
-         */
-        @JsonCreator
-        public static BaseTradeItemFormat fromValue(final String value) {
-            if (value == null) {
-                return UNKNOWN;
-            }
-            final BaseTradeItemFormat constant = CONSTANTS.get(value.toUpperCase().trim());
-            if (constant == null) {
-                return UNKNOWN;
-            } else {
-                return constant;
-            }
-        }
-    }
-
     public static class ProductLife {
         @JsonProperty(value = "totalShelfLife")
         @Field(value = "totalShelfLife")
         private String totalShelfLife;
 
-        @JsonProperty(value = "periodIndicator")
-        @Field(value = "periodIndicator")
-        private String periodIndicator;
+        private ProductEnums.PeriodIndicatorEnum periodIndicator;
 
-
-        public String getPeriodIndicator() {
+        public ProductEnums.PeriodIndicatorEnum getPeriodIndicator() {
             return periodIndicator;
         }
 
-        public void setPeriodIndicator(final String periodIndicator) {
+        public void setPeriodIndicator(final ProductEnums.PeriodIndicatorEnum periodIndicator) {
             this.periodIndicator = periodIndicator;
         }
 
