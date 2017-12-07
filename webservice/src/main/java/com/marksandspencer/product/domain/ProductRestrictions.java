@@ -9,18 +9,7 @@ import java.util.List;
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class ProductRestrictions {
 
-    private Boolean alcoholIndicator;
-
     private List<AgeRestriction> ageRestriction;
-
-
-    public Boolean getAlcoholIndicator() {
-        return alcoholIndicator;
-    }
-
-    public void setAlcoholIndicator(final Boolean alcoholIndicator) {
-        this.alcoholIndicator = alcoholIndicator;
-    }
 
     public List<AgeRestriction> getAgeRestriction() {
         return ageRestriction;
@@ -39,7 +28,6 @@ public class ProductRestrictions {
         ProductRestrictions that = (ProductRestrictions) o;
 
         return new EqualsBuilder()
-                .append(alcoholIndicator, that.alcoholIndicator)
                 .append(ageRestriction, that.ageRestriction)
                 .isEquals();
     }
@@ -47,7 +35,6 @@ public class ProductRestrictions {
     @Override
     public int hashCode() {
         return new HashCodeBuilder(17, 37)
-                .append(alcoholIndicator)
                 .append(ageRestriction)
                 .toHashCode();
     }
@@ -55,8 +42,7 @@ public class ProductRestrictions {
     @Override
     public String toString() {
         return "ProductRestrictions{"
-                + "alcoholIndicator=" + alcoholIndicator
-                + ", ageRestriction=" + ageRestriction
+                + " ageRestriction=" + ageRestriction
                 + '}';
     }
 

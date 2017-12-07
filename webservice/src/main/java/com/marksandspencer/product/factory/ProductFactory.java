@@ -5,6 +5,7 @@ import com.marksandspencer.product.domain.Product;
 import com.marksandspencer.product.domain.ProductGroups;
 import com.marksandspencer.product.domain.ProductDescription;
 import com.marksandspencer.product.domain.ProductListing;
+import com.marksandspencer.product.domain.ProductRestrictions;
 import com.marksandspencer.product.domain.Season;
 import com.marksandspencer.product.domain.Version;
 import com.marksandspencer.product.domain.StrokeDescription;
@@ -269,7 +270,7 @@ public class ProductFactory {
 		groups.setOrder(ProductGroups.OrderType.NORMAL);
 		product.setGroups(groups);
 		setProductTax(product);
-
+		setProductRestrictions(product);
 		final List<StrokeDescription> strokeDescriptions = new ArrayList<StrokeDescription>();
 		StrokeDescription strokeDescription = new StrokeDescription();
 		strokeDescription.setLanguage("EN");
@@ -277,6 +278,34 @@ public class ProductFactory {
 		strokeDescriptions.add(strokeDescription);
 		product.setStrokeDesc(strokeDescriptions);
 		return product;
+	}
+
+	private static void setProductRestrictions(Product product) {
+		final ProductRestrictions productRestrictions = new ProductRestrictions();
+		final List<ProductRestrictions.AgeRestriction> ageRestrictionList = new ArrayList<>();
+		ProductRestrictions.AgeRestriction ageRestriction = new ProductRestrictions.AgeRestriction();
+		ageRestriction.setCountry("BE");
+		ageRestriction.setValue(1);
+		ageRestrictionList.add(ageRestriction);
+
+		ageRestriction = new ProductRestrictions.AgeRestriction();
+		ageRestriction.setCountry("GB");
+		ageRestriction.setValue(2);
+		ageRestrictionList.add(ageRestriction);
+
+		ageRestriction = new ProductRestrictions.AgeRestriction();
+		ageRestriction.setCountry("IE");
+		ageRestriction.setValue(0);
+		ageRestrictionList.add(ageRestriction);
+
+		ageRestriction = new ProductRestrictions.AgeRestriction();
+		ageRestriction.setCountry("FR");
+		ageRestriction.setValue(0);
+		ageRestrictionList.add(ageRestriction);
+
+		productRestrictions.setAgeRestriction(ageRestrictionList);
+
+		product.setProductRestrictions(productRestrictions);
 	}
 
 	private static Version getVersion() {

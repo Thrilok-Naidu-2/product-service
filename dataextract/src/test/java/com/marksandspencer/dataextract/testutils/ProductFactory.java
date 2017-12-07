@@ -63,13 +63,6 @@ public class ProductFactory {
 
 	private static final String shortCode = "123456789";
 
-	private static final ProductRestrictions productRestrictions = new ProductRestrictions();
-
-	static {
-		productRestrictions.setAlcoholIndicator(false);
-
-	}
-
 	public static List<Product> getProductsList() {
 		final List<Product> list = new ArrayList<>();
 		list.add(ProductFactory.getProduct(DEFAULT_PRODUCT_ID));
@@ -104,6 +97,29 @@ public class ProductFactory {
         consumerInformation.setAlcoholPercentage(ALCOHOL_PERCENTAGE);
         product.setConsumerInformation(consumerInformation);
 		product.setProductCustomTax(PRODUCT_CUSTOM_TAX);
+		final ProductRestrictions productRestrictions = new ProductRestrictions();
+		final List<ProductRestrictions.AgeRestriction> ageRestrictionList = new ArrayList<>();
+		ProductRestrictions.AgeRestriction ageRestriction = new ProductRestrictions.AgeRestriction();
+		ageRestriction.setCountry("BE");
+		ageRestriction.setValue(1);
+		ageRestrictionList.add(ageRestriction);
+
+		ageRestriction = new ProductRestrictions.AgeRestriction();
+		ageRestriction.setCountry("GB");
+		ageRestriction.setValue(2);
+		ageRestrictionList.add(ageRestriction);
+
+		ageRestriction = new ProductRestrictions.AgeRestriction();
+		ageRestriction.setCountry("IE");
+		ageRestriction.setValue(0);
+		ageRestrictionList.add(ageRestriction);
+
+		ageRestriction = new ProductRestrictions.AgeRestriction();
+		ageRestriction.setCountry("FR");
+		ageRestriction.setValue(0);
+		ageRestrictionList.add(ageRestriction);
+
+		productRestrictions.setAgeRestriction(ageRestrictionList);
 		product.setProductRestrictions(productRestrictions);
 		product.setBarcodeIndicator(true);
 		SIZE.setPrimarySizeDesc("primary");

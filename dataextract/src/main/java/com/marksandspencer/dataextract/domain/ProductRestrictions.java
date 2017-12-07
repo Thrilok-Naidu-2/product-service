@@ -1,7 +1,5 @@
 package com.marksandspencer.dataextract.domain;
 
-import com.fasterxml.jackson.annotation.JsonProperty;
-import com.thoughtworks.xstream.annotations.XStreamAlias;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 
@@ -12,20 +10,7 @@ import java.util.List;
  */
 public class ProductRestrictions {
 
-    @JsonProperty
-    @XStreamAlias("AlcoholIndicator")
-    private Boolean alcoholIndicator;
-
     private List<AgeRestriction> ageRestriction;
-
-
-    public Boolean getAlcoholIndicator() {
-        return alcoholIndicator;
-    }
-
-    public void setAlcoholIndicator(final Boolean alcoholIndicator) {
-        this.alcoholIndicator = alcoholIndicator;
-    }
 
     public List<AgeRestriction> getAgeRestriction() {
         return ageRestriction;
@@ -44,7 +29,6 @@ public class ProductRestrictions {
         ProductRestrictions that = (ProductRestrictions) o;
 
         return new EqualsBuilder()
-                .append(alcoholIndicator, that.alcoholIndicator)
                 .append(ageRestriction, that.ageRestriction)
                 .isEquals();
     }
@@ -52,7 +36,6 @@ public class ProductRestrictions {
     @Override
     public int hashCode() {
         return new HashCodeBuilder(17, 37)
-                .append(alcoholIndicator)
                 .append(ageRestriction)
                 .toHashCode();
     }
@@ -60,8 +43,7 @@ public class ProductRestrictions {
     @Override
     public String toString() {
         return "ProductRestrictions{"
-                + "alcoholIndicator=" + alcoholIndicator
-                + ", ageRestriction=" + ageRestriction
+                + " ageRestriction=" + ageRestriction
                 + '}';
     }
 

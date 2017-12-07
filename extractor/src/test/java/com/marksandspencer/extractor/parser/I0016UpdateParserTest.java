@@ -353,22 +353,6 @@ public class I0016UpdateParserTest {
 	}
 
 	@Test
-	public void shouldHaveTrueAlcoholIndicator() {
-		final I0016Message sapMessage = I0016MessageCreatorHelper.createBareMinimumI0016Message();
-		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setAlcoholPercentage("4.4");
-		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
-		assertTrue(resultProductList.get(0).getProductRestrictions().getAlcoholIndicator());
-	}
-
-	@Test
-	public void shouldHaveFalseAlcoholIndicator() {
-		final I0016Message sapMessage = I0016MessageCreatorHelper.createBareMinimumI0016Message();
-		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setAlcoholPercentage("0.0");
-		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
-		assertFalse(resultProductList.get(0).getProductRestrictions().getAlcoholIndicator());
-	}
-
-	@Test
 	public void shouldAlcoholPercentageBeTrimmed() {
 		final I0016Message sapMessage = I0016MessageCreatorHelper.createBareMinimumI0016Message();
 		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setAlcoholPercentage("0.0 ");
@@ -1087,7 +1071,6 @@ public class I0016UpdateParserTest {
 		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
 
 		assertEquals(2, resultProductList.get(0).getProductRestrictions().getAgeRestriction().size());
-		assertTrue(resultProductList.get(0).getProductRestrictions().getAlcoholIndicator());
 
 	}
 }

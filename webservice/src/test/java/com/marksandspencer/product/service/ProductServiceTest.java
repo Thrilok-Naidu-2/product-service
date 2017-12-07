@@ -140,6 +140,12 @@ public class ProductServiceTest {
 
 	private static final String COUNTRY_GB = "GB";
 
+	private static final String COUNTRY_BE = "BE";
+
+	private static final String COUNTRY_IE = "IE";
+
+	private static final String COUNTRY_FR = "FR";
+
 	private static final String CATEGORY_MWST = "MWST";
 
 	private static final String ONE = "1";
@@ -189,6 +195,11 @@ public class ProductServiceTest {
 		assertThat(product.getTax().get(0).getOutputTax().get(0).getClassification(), is(ONE));
 		assertThat(product.getStrokeDesc().get(0).getLanguage(), is("EN"));
 		assertThat(product.getStrokeDesc().get(0).getDescription(), is("PANA PTX60 H/THEA"));
+		assertThat(product.getProductRestrictions().getAgeRestriction().get(0).getCountry(), is(COUNTRY_BE));
+		assertThat(product.getProductRestrictions().getAgeRestriction().get(1).getCountry(), is(COUNTRY_GB));
+		assertThat(product.getProductRestrictions().getAgeRestriction().get(2).getCountry(), is(COUNTRY_IE));
+		assertThat(product.getProductRestrictions().getAgeRestriction().get(3).getCountry(), is(COUNTRY_FR));
+
     }
 
 	@Test

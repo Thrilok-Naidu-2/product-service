@@ -624,6 +624,36 @@
             ]
           }
         },
+        "productRestrictions": {
+          "description": "Defines any restrictions of the product",
+          "type": "object",
+          "properties": {
+            "ageRestriction": {
+              "description": "Age from which the product may be sold. If no entry then the product can be sold to all ages",
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "country": {
+                    "description": "ISO 2 digit country code. Mapped from I0016/ArticleHeader/Article/Site/Site and M035",
+                    "type": "string",
+                    "minLength": 2,
+                    "maxLength": 2
+                  },
+                  "value": {
+                    "description": "Mapped from I0016/ArticleHeader/Article/Site/AgeRestrictionCode",
+                    "type": "number",
+                    "minimum": 0
+                  }
+                },
+                "required": [
+                  "country",
+                  "value"
+                ]
+              }
+            }
+          }
+        },
         "strokeDesc": {
           "description": "Tactical - as we should have a style and colour grouping. This is  the description of the parent storke ",
           "type": "array",
@@ -729,6 +759,9 @@
         },
         "tax": {
           "$ref": "#/definitions/product/definitions/tax"
+        },
+        "productRestrictions": {
+          "$ref": "#/definitions/product/definitions/productRestrictions"
         },
         "strokeDesc": {
           "$ref": "#/definitions/product/definitions/strokeDesc"
