@@ -52,7 +52,8 @@ import java.util.Map;
         "version",
         "tax",
         "groups",
-        "strokeDesc"
+        "strokeDesc",
+        "productRestrictions"
         })
 
 
@@ -147,6 +148,9 @@ public class Product {
 
     @JsonProperty
     private List<StrokeDescription> strokeDesc;
+
+    @JsonProperty
+    private ProductRestrictions productRestrictions;
 
     public ProductGroups getGroups() {
         return groups;
@@ -348,6 +352,14 @@ public class Product {
         this.strokeDesc = strokeDesc;
     }
 
+    public ProductRestrictions getProductRestrictions() {
+        return productRestrictions;
+    }
+
+    public void setProductRestrictions(ProductRestrictions productRestrictions) {
+        this.productRestrictions = productRestrictions;
+    }
+
     @Override
     public boolean equals(final Object o) {
         if (this == o) {
@@ -386,6 +398,7 @@ public class Product {
                 .append(groups, product.groups)
                 .append(tax, product.tax)
                 .append(strokeDesc, product.strokeDesc)
+                .append(productRestrictions, product.productRestrictions)
                 .isEquals();
     }
 
@@ -417,6 +430,7 @@ public class Product {
                 .append(groups)
                 .append(tax)
                 .append(strokeDesc)
+                .append(productRestrictions)
                 .toHashCode();
     }
 
@@ -448,6 +462,7 @@ public class Product {
                 + ", tax='" + tax + '\''
                 + ", groups" + groups + '\''
                 + ", strokeDesc" + strokeDesc + '\''
+                + ", productRestrictions" + productRestrictions + '\''
                 + '}';
     }
 
