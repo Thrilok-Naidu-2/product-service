@@ -553,6 +553,14 @@
 						"DisplayPack",
 						"NotDefined"
 					]
+				},
+				"couponAccepted": {
+					"description": "True implies coupons are accepted. Maped from I0016/ArticleHeader/Article/POS/CouponAcceptInd where SalesOrg = 1000",
+					"type": "boolean"
+				},
+				"serviceWarranty": {
+					"description": "True indicates Service Warranty is applicable. Mapped from I0016/ArticleHeader/Article/POS/ServiceWarranty where SalesOrg = 1000",
+					"type": "boolean"
 				}
 			}
 		},
@@ -735,6 +743,27 @@
 			"required": [
 				"CommodityCode"
 			]
+		},
+		"properties": {
+			"description": "additional properties of a product",
+			"type": "object",
+			"properties": {
+				"boxedHanging": {
+					"description": "Defines whether the product is purchased boxed or hanging. Mapped from I0016/Article/TransGroupDesc - need to strip out spaces as fixed 20 char field: Boxed = Boxed, Hanging = Hanging, Frgt Box-Strd Hangng, FreightBoxStandardHanging, Strd Box-Disp Hangng = StandardBoxDisplayHanging, Foods = Foods",
+					"type": "string",
+					"enum": [
+						"Foods",
+						"StandardBoxDisplayHanging",
+						"FreightBoxStandardHanging",
+						"Boxed",
+						"Hanging"
+					]
+				},
+				"customMade": {
+					"description": "Defines whether the product has been custom made for customer. True implies it is custom made. mapped from I0016/Artilce/CustomMadeInd",
+					"type": "boolean"
+				}
+			}
 		}
 	},
 	"required": [
