@@ -64,7 +64,7 @@ public class ProductEventHandler {
         return diff;
     }
 
-    public ProductUpdateEvent buildUpdateEvent(final Product product , final Product existingProduct) {
+    protected ProductUpdateEvent buildUpdateEvent(final Product product , final Product existingProduct) {
         final ProductUpdateEvent event = new ProductUpdateEvent();
         event.setEventTime(generateEventTime());
         event.setEventType(UPDATE_EVENT_TYPE);
@@ -127,6 +127,10 @@ public class ProductEventHandler {
 
     public EventHubService getEventHubService() {
         return eventHubService;
+    }
+
+    public void setEventHubService(EventHubService eventHubService) {
+        this.eventHubService = eventHubService;
     }
 
 

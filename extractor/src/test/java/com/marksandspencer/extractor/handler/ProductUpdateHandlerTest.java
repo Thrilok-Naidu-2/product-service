@@ -3,11 +3,12 @@ package com.marksandspencer.extractor.handler;
 import com.marksandspencer.extractor.domain.persistence.Product;
 import com.marksandspencer.extractor.factory.ProductFactory;
 import com.marksandspencer.extractor.repository.ProductRepository;
+import com.marksandspencer.location.service.EventHubService;
 import org.junit.Before;
 import org.junit.Test;
 import org.springframework.test.util.ReflectionTestUtils;
 
-import static org.mockito.Matchers.anyObject;
+import static org.mockito.Matchers.anyString;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.times;
@@ -30,7 +31,11 @@ public class ProductUpdateHandlerTest {
 
     private final ProductRepository productRepository = mock(ProductRepository.class);
 
-    private final ProductEventHandler productEventHandler = mock(ProductEventHandler.class);
+    //private final ProductEventHandler productEventHandler = mock(ProductEventHandler.class);
+
+    private final ProductEventHandler productEventHandler = new ProductEventHandler();
+
+    private final EventHubService eventHubService = mock(EventHubService.class);
 
     private final ProductUpdateHandler productUpdateHandler = new ProductUpdateHandler();
 
@@ -38,6 +43,8 @@ public class ProductUpdateHandlerTest {
     public void before() {
         productUpdateHandler.setProductEventHandler(productEventHandler);
         productUpdateHandler.setProductRepository(productRepository);
+        productEventHandler.setEventHubService(eventHubService);
+        productUpdateHandler.setProductEventHandler(productEventHandler);
     }
 
     @Test
@@ -53,16 +60,18 @@ public class ProductUpdateHandlerTest {
         ReflectionTestUtils.setField(productEventHandler, BASE_URL, URL);
         productUpdateHandler.saveProduct(PRODUCT_UPDATED, PRODUCT);
 
-        //verify(eventHubService , times(1)).sendEvent(anyString());
+        verify(eventHubService , times(1)).sendEvent(anyString());
+        verify(productRepository , times(1)).save(PRODUCT_UPDATED);
 
     }
 
     @Test
     public void testHandlerIfNoEventIsEmittedWhenValuesAreNotChanged() throws Exception {
         ReflectionTestUtils.setField(productEventHandler, BASE_URL, URL);
-        productUpdateHandler.saveProduct(PRODUCT_UPDATED, PRODUCT);
+        productUpdateHandler.saveProduct(PRODUCT, PRODUCT);
 
-        verify(productEventHandler , never()).emitUpdateEvent(anyObject());
+        verify(eventHubService , never()).sendEvent(anyString());
+        verify(productRepository , never()).save(PRODUCT_UPDATED);
 
     }
 

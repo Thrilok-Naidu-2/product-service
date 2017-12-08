@@ -4,7 +4,6 @@ import com.marksandspencer.extractor.domain.kafka.I0016Message;
 import com.marksandspencer.extractor.domain.persistence.Product;
 import com.marksandspencer.extractor.parser.I0016UpdateParser;
 import com.marksandspencer.extractor.repository.ProductRepository;
-import com.marksandspencer.location.service.EventHubService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.slf4j.MDC;
@@ -21,9 +20,6 @@ public class ProductUpdateHandler {
     private static final String LOGGING_FIELD_PRODUCTID = "productID";
 
     private final Logger logger = LoggerFactory.getLogger(this.getClass());
-
-    @Autowired
-    private EventHubService eventHubService;
 
     @Autowired
     private ProductRepository productRepository;

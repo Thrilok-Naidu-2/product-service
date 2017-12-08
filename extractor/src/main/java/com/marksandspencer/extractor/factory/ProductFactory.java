@@ -7,7 +7,9 @@ import org.springframework.stereotype.Component;
 import java.time.Instant;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 
 @Component
@@ -20,9 +22,12 @@ public class ProductFactory {
         product.setProductType(ProductEnums.ProductType.HARD_GOODS);
         product.setMerchandiseCat("A51020102");
         product.setProductCategory(ProductEnums.ProductCategory.VARIANT_ART);
-        product.setStatus("Production");
+        product.setStatus("04");
         product.setOutletProduct("N");
         product.setAssortmentListType(ProductEnums.AssortmentListType.OUTLET);
+        Map<ProductEnums.BarcodeType, String> barcodes = new HashMap<ProductEnums.BarcodeType, String>();
+        barcodes.put(ProductEnums.BarcodeType.UPC, "123");
+        product.setBarcodes(barcodes);
         final List<Product.Description> productDescriptions = new ArrayList<>();
         final Product.Description description = new Product.Description();
         description.setTextDesc("Chocolate Cake");
@@ -41,9 +46,12 @@ public class ProductFactory {
         product.setProductType(ProductEnums.ProductType.HARD_GOODS);
         product.setMerchandiseCat("A51020102");
         product.setProductCategory(ProductEnums.ProductCategory.VARIANT_ART);
-        product.setStatus("Production");
+        product.setStatus("05");
         product.setOutletProduct("Y");
         product.setAssortmentListType(ProductEnums.AssortmentListType.OUTLET);
+        Map<ProductEnums.BarcodeType, String> barcodes = new HashMap<ProductEnums.BarcodeType, String>();
+        barcodes.put(ProductEnums.BarcodeType.UPC, "123");
+        product.setBarcodes(barcodes);
         final List<Product.Description> productDescriptions = new ArrayList<>();
         final Product.Description description = new Product.Description();
         description.setTextDesc("Very Chocolatey Cake");
