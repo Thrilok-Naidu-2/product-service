@@ -749,7 +749,7 @@
 			"type": "object",
 			"properties": {
 				"boxedHanging": {
-					"description": "Defines whether the product is purchased boxed or hanging. Mapped from I0016/Article/TransGroupDesc - need to strip out spaces as fixed 20 char field: Boxed = Boxed, Hanging = Hanging, Frgt Box-Strd Hangng, FreightBoxStandardHanging, Strd Box-Disp Hangng = StandardBoxDisplayHanging, Foods = Foods",
+					"description": "Defines whether the product is purchased boxed or hanging. Mapped from I0016/Article/TransportationGroup -  Z001= Boxed, Z002= Hanging, Z003 = FreightBoxStandardHanging, Z004 = StandardBoxDisplayHanging, Z005 = Foods",
 					"type": "string",
 					"enum": [
 						"Foods",
