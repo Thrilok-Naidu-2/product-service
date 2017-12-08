@@ -16,7 +16,9 @@ public class LocalDateConverter extends com.thoughtworks.xstream.converters.time
     }
 
     public Object fromString(final String str) {
-        if (str == null) { return null; }
+        if (str == null) {
+            return null;
+        }
         try {
             return LocalDate.parse(str, DateTimeFormatter.BASIC_ISO_DATE);
         } catch (final DateTimeParseException e) {

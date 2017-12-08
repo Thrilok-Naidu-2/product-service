@@ -136,7 +136,7 @@
             "06",
             "07",
             "08",
-            "NotDefined"
+            "ND"
           ]
         },
         "productType": {
@@ -295,7 +295,16 @@
             "country": {
               "type": "string",
               "description": "Planned country for product - ISO 2 character standard.",
-              "default": "NotDefined"
+              "minLength": 2,
+              "maxLength": 2,
+              "enum": [
+                "GB",
+                "IE",
+                "FR",
+                "NL",
+                "BE",
+                "ND"
+              ]
             },
             "status": {
               "type": "string",
@@ -559,9 +568,18 @@
             "type": "object",
             "properties": {
               "country": {
-                "description": "Country where tax rates apply ISO2. Tax rates apply per country",
                 "type": "string",
-                "minLength": 2
+                "description": "Country where tax rates apply ISO2. Tax rates apply per country",
+                "minLength": 2,
+                "maxLength": 2,
+                "enum": [
+                  "GB",
+                  "IE",
+                  "FR",
+                  "NL",
+                  "BE",
+                  "ND"
+                ]
               },
               "outputTax": {
                 "type": "array",
@@ -580,7 +598,7 @@
                     "classification": {
                       "description": "Depicts the applicability of the tax rate or amount for a trade item for example zero, low or exempt. Multiple are used when setting up split tax rates. Mapped from I0016/Header/Article/Tax/OutputTaxClassification*, where * matches the number in the array",
                       "type": "string",
-                      "maxLength": 1
+                      "maxLength": 2
                     }
                   },
                   "required": [
@@ -604,7 +622,7 @@
                     "classificationValue": {
                       "description": "Mapped from I0016/Header/Article/Tax/SplitRateTax/TaxClassification for each instance",
                       "type": "string",
-                      "maxLength": 1
+                      "maxLength": 2
                     },
                     "percentage": {
                       "description": "percentage of classification value that is used to calculate the splitrate tax. Mapped from I0016/Header/Article/Tax/SplitRateTax/ProductPercentage",
@@ -634,7 +652,7 @@
           }
         },
         "strokeDesc": {
-          "description": "Tactical - as we should have a style and colour grouping. This is  the description of the parent storke ",
+          "description": "Tactical - as we should have a style and colour grouping. This is the description of the parent stroke.",
           "type": "array",
           "items": {
             "type": "object",
@@ -767,6 +785,7 @@
         "productCategory",
         "parentProductId",
         "productType",
+        "assortmentListType",
         "productDescriptions",
         "merchandiseCat",
         "hierarchyLevel8",

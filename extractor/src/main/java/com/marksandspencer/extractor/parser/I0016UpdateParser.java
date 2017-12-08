@@ -182,10 +182,7 @@ public class I0016UpdateParser {
         Product product = new Product();
         product = createRequiredProductAttributes(i0016Message, article, product);
 
-        product.setAssortmentListType(ProductConstants.assortmentListTypeMap.get(article.getAssortmentListType()));
-
         product.setVersion(createVersions(article));
-        product.setTax(createTax(article));
         //product.setSeasons(createSeasons(article));
 
         product.setStrokeNumber(trimField(article.getStrokeNumber()));
@@ -208,8 +205,6 @@ public class I0016UpdateParser {
             product.setProductLife(createProductLife(article));
         }
 
-
-
         return product;
     }
 
@@ -223,7 +218,8 @@ public class I0016UpdateParser {
      "productDescriptions",
      "merchandiseCat",
      "hierarchyLevel8",
-     "status"
+     "status",
+     "tax"
      ]
      */
     private Product createRequiredProductAttributes(final I0016Message i0016Message, final I0016Message.Article article, final Product product) {
@@ -233,12 +229,29 @@ public class I0016UpdateParser {
         product.setProductCategory(parseProductCategory(article.getArticleCategory()));
         product.setParentProductId((String) commonUtils.requiredFieldConversion(articleHeader.getParentArticleNo(), "ParentArticleNo"));
         product.setProductType(parseProductType(articleHeader.getArticleType()));
+	    product.setAssortmentListType(parseAssortmentListType(article.getAssortmentListType()));
         product.setProductDescriptions(createProductDescriptions(article));
         product.setMerchandiseCat((String) commonUtils.requiredFieldConversion(articleHeader.getMerchandiseCat(), "MerchandiseCat"));
         product.setHierarchyLevel8((String) commonUtils.requiredFieldConversion(getHierarchyLevel8(article), "HierarchyLevel-08"));
         product.setStatus((String) commonUtils.requiredFieldConversion(article.getCreationStatus(), "CreationStatus"));
-        return product;
+	    product.setTax(createTax(article));
+	    return product;
     }
+
+	/**
+	 * Assortment List Type is a required attribute so we want to set a default value and log if it is missing.
+	 *
+	 * @param assortmentListType from the xml in a code form that we will map
+	 * @return an enum value
+	 */
+	private ProductEnums.AssortmentListType parseAssortmentListType(final String assortmentListType) {
+		if (StringUtils.isBlank(assortmentListType) || ProductConstants.assortmentListTypeMap.get(assortmentListType) == null) {
+			LoggingConstants.logRequiredAttributeMsg("AssortmentListType");
+			return ProductEnums.AssortmentListType.NOT_DEFINED;
+		}
+
+		return ProductConstants.assortmentListTypeMap.get(assortmentListType);
+	}
 
 	/**
 	 * Product Category is a required attribute so we want to set a default value and log if it is missing.
@@ -394,7 +407,7 @@ public class I0016UpdateParser {
                 if (articleDescription.getArticleDesc() != null) {
                     description = new Product.Description();
                     description.setTextDescType(ProductEnums.TextDescType.LONG);
-                    description.setTextDesc(articleDescription.getArticleDesc());
+                    description.setTextDesc((String) commonUtils.requiredFieldConversion(articleDescription.getArticleDesc(), "UoMArticleDesc"));
                     description.setTextLanguage(articleDescription.getLangKeyIso() != null ? articleDescription.getLangKeyIso() : "EN");
                     productDescriptions.add(description);
                 }
@@ -412,7 +425,7 @@ public class I0016UpdateParser {
                         final Product.Description description = new Product.Description();
                         description.setTextDesc(uom.getUoMArtText().getUoMArticleDesc());
                         description.setTextDescType(ProductEnums.TextDescType.TILL);
-                        description.setTextLanguage(uom.getUoMArtText().getLangKeyIso());
+                        description.setTextLanguage(uom.getUoMArtText().getLangKeyIso() != null ? uom.getUoMArtText().getLangKeyIso() : "EN");
                         productDescriptions.add(description);
                     }
                 }
@@ -432,7 +445,7 @@ public class I0016UpdateParser {
                 tax.setSplitTaxRate(extractSplitRateTax(i0016Tax.getSplitRateTax()));
                 tax.setInputTaxIndicator(i0016Tax.getInputTaxInd());
 				if (notEmptyCollection(tax.getOutputTax()) || notEmptyCollection(tax.getSplitTaxRate()) || StringUtils.isNotBlank(tax.getInputTaxIndicator())) {
-					tax.setCountry((String) commonUtils.requiredFieldConversion(i0016Tax.getDepCtryISO(), "DepCtryISO"));
+					tax.setCountry((String) commonUtils.requiredShortFieldConversion(i0016Tax.getDepCtryISO(), "DepCtryISO"));
 					taxList.add(tax);
 				}
             }
@@ -504,10 +517,10 @@ public class I0016UpdateParser {
             for (I0016Message.SplitRateTax i0016SplitRateTax : i0016SplitRateTaxList) {
                 splitTaxRate = new Tax.SplitTaxRate();
 
-                splitTaxRate.setCategoryValue(i0016SplitRateTax.getTaxCategory());
-                splitTaxRate.setClassificationValue(i0016SplitRateTax.getTaxClassification());
+                splitTaxRate.setCategoryValue((String) commonUtils.requiredShortFieldConversion(i0016SplitRateTax.getTaxCategory(), "SplitTax-TaxCategory"));
+                splitTaxRate.setClassificationValue((String) commonUtils.requiredShortFieldConversion(i0016SplitRateTax.getTaxClassification(), "SplitTax-TaxClassification"));
 
-                splitTaxRate.setPercentage(convertToDouble(trimField(i0016SplitRateTax.getProductPercentage())));
+                splitTaxRate.setPercentage((double) commonUtils.requiredFieldConversion(i0016SplitRateTax.getProductPercentage(), "SplitTax-ProductPercentage", Double.class));
 
                 splitTaxRateList.add(splitTaxRate);
             }
@@ -553,8 +566,8 @@ public class I0016UpdateParser {
     private Tax.OutputTax createOutputTax(final int outputTaxType, final String category, final String classification) {
         final Tax.OutputTax outputTax = new Tax.OutputTax();
         outputTax.setOutputTaxType(outputTaxType);
-        outputTax.setCategory(category);
-        outputTax.setClassification(classification);
+        outputTax.setCategory((String) commonUtils.requiredShortFieldConversion(category, "OutputTaxCat" + outputTaxType));
+        outputTax.setClassification((String) commonUtils.requiredShortFieldConversion(classification, "OutputTaxClass" + outputTaxType));
 
         return outputTax;
     }
@@ -644,8 +657,10 @@ public class I0016UpdateParser {
         final Product.Size size = new Product.Size();
         size.setPrimarySizeDesc(trimField(article.getPrimarySizeDesc()));
         size.setPrimarySizePosition(convertToInteger(trimField(article.getPrimarySizeIndex())));
-        size.setSecondarySizeDesc(trimField(article.getSecondarySizeDesc()));
-        size.setSecondarySizePosition(convertToInteger(trimField(article.getSecondarySizeIndex())));
+	    if (StringUtils.isNotBlank(article.getSecondarySizeDesc())) {
+		    size.setSecondarySizeDesc(trimField(article.getSecondarySizeDesc()));
+		    size.setSecondarySizePosition(convertToInteger(trimField(article.getSecondarySizeIndex())));
+	    }
         return size;
     }
 
@@ -665,10 +680,10 @@ public class I0016UpdateParser {
             try {
                 return Double.parseDouble(number);
             } catch (NumberFormatException e) {
-                return 0.0;
+                return LoggingConstants.DOUBLE_NOT_DEFINED;
             }
         }
-        return 0.0;
+        return LoggingConstants.DOUBLE_NOT_DEFINED;
     }
 
     public int convertToInteger(final String number) {
@@ -676,10 +691,10 @@ public class I0016UpdateParser {
             try {
                 return Integer.parseInt(number);
             } catch (NumberFormatException e) {
-                return 0;
+                return LoggingConstants.INT_NOT_DEFINED;
             }
         }
-        return 0;
+        return LoggingConstants.INT_NOT_DEFINED;
     }
 
     private List<StrokeDescription> createStrokeDescriptions(final I0016Message.Article article) {
@@ -689,19 +704,15 @@ public class I0016UpdateParser {
                 if (StringUtils.equals(article.getBaseUoM(), uom.getUomName())
                         && uom.getUoMArtText() != null
                         && uom.getUoMArtText().getUoMArticleDesc() != null) {
-
-
                     if (notEmptyCollection(article.getArticleDescription())) {
-
                         StrokeDescription strokeDescription = null;
 
                         for (final I0016Message.ArticleDescription articleDescription : article.getArticleDescription()) {
                             strokeDescription = new StrokeDescription();
                             strokeDescription.setLanguage(articleDescription.getLangKeyIso() != null ? articleDescription.getLangKeyIso() : "EN");
-                            strokeDescription.setDescription(uom.getUoMArtText().getUoMArticleDesc());
+                            strokeDescription.setDescription((String) commonUtils.requiredFieldConversion(uom.getUoMArtText().getUoMArticleDesc(), "UoMArticleDesc"));
                             strokeDescriptions.add(strokeDescription);
                         }
-
                     }
                 }
             }

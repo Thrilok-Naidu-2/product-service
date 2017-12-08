@@ -28,4 +28,12 @@ public class CustomStringConverter extends StringConverter {
 		return xmlValue;
 	}
 
+	public static String requiredShortStringPopulation(final String xmlValue, final String attributeName) {
+		if (StringUtils.isBlank(xmlValue)) {
+			LoggingConstants.logRequiredAttributeMsg(attributeName);
+			return LoggingConstants.STRING_SHORT_NOT_DEFINED;
+		}
+
+		return xmlValue;
+	}
 }

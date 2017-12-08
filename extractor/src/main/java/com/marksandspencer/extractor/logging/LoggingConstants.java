@@ -14,6 +14,9 @@ public class LoggingConstants {
 
 	public static final String STRING_NOT_DEFINED = "NotDefined";
 
+	// For some attributes we want to stick to ISO formats, e.g. country code, which has a limit of characters
+	public static final String STRING_SHORT_NOT_DEFINED = "ND";
+
 	public static final int INT_NOT_DEFINED = -1;
 
 	public static final double DOUBLE_NOT_DEFINED = -1.0;

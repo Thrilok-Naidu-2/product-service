@@ -55,4 +55,8 @@ public class CommonUtils {
 				return xmlValue;
 		}
 	}
+
+	public String requiredShortFieldConversion(final String xmlValue, final String attributeName) {
+		return CustomStringConverter.requiredShortStringPopulation(xmlValue, attributeName);
+	}
 }

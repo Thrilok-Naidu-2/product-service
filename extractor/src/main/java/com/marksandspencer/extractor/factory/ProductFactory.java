@@ -2,6 +2,7 @@ package com.marksandspencer.extractor.factory;
 
 import com.marksandspencer.extractor.domain.persistence.Product;
 import com.marksandspencer.extractor.domain.persistence.ProductEnums;
+import com.marksandspencer.extractor.domain.persistence.Tax;
 import org.springframework.stereotype.Component;
 
 import java.time.Instant;
@@ -23,6 +24,7 @@ public class ProductFactory {
         product.setProductCategory(ProductEnums.ProductCategory.VARIANT_ART);
         product.setOutletProduct("N");
         product.setAssortmentListType(ProductEnums.AssortmentListType.OUTLET);
+        product.setTax(new ArrayList<Tax>());
         final List<Product.Description> productDescriptions = new ArrayList<>();
         final Product.Description description = new Product.Description();
         description.setTextDesc("Chocolate Cake");

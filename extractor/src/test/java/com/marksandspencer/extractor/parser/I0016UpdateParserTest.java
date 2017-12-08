@@ -6,6 +6,7 @@ import com.marksandspencer.extractor.domain.persistence.ProductEnums;
 import com.marksandspencer.extractor.domain.persistence.ProductGroups;
 import com.marksandspencer.extractor.domain.persistence.Tax;
 import com.marksandspencer.extractor.domain.persistence.StoreDisplaySales;
+import com.marksandspencer.extractor.logging.LoggingConstants;
 import com.marksandspencer.extractor.util.I0016MessageCreatorHelper;
 import org.junit.Test;
 
@@ -402,7 +403,7 @@ public class I0016UpdateParserTest {
 		final List<I0016Message.Uom> list = I0016MessageCreatorHelper.createUomList();
 		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setUomList(list);
 		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
-		assertEquals("Barcode type EAN8 is not matching the inputted barcode", barcodeShort, resultProductList.get(0).getBarcodes().get(ProductEnums.BarcodeType.EAN8));
+		assertEquals("Barcode type EAN8 is not matching the inputted barcode", barcodeMed, resultProductList.get(0).getBarcodes().get(ProductEnums.BarcodeType.EAN8));
 	}
 
 	@Test
@@ -421,7 +422,7 @@ public class I0016UpdateParserTest {
 		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setUomList(list);
 		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
 		assertEquals("Barcode type SHORTCODE is not matching the inputted barcode", barcodeShort, resultProductList.get(0).getBarcodes().get(ProductEnums.BarcodeType.SHORTCODE));
-		assertEquals("Barcode type EAN8 is not matching the inputted barcode", barcodeShort, resultProductList.get(0).getBarcodes().get(ProductEnums.BarcodeType.EAN8));
+		assertEquals("Barcode type EAN8 is not matching the inputted barcode", barcodeMed, resultProductList.get(0).getBarcodes().get(ProductEnums.BarcodeType.EAN8));
 		assertEquals("Barcode type EAN13 is not matching the inputted barcode", barcodeLong, resultProductList.get(0).getBarcodes().get(ProductEnums.BarcodeType.EAN13));
 		assertEquals("Barcode type UPC is not matching the inputted barcode", barcodeMed, resultProductList.get(0).getBarcodes().get(ProductEnums.BarcodeType.UPC));
 	}
@@ -449,7 +450,7 @@ public class I0016UpdateParserTest {
 		final I0016Message sapMessage = I0016MessageCreatorHelper.createBareMinimumI0016Message();
 		addSizeParameters(sapMessage);
 		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
-		assertEquals("Primary Size Index Missing", 0, resultProductList.get(0).getSize().getPrimarySizePosition());
+		assertEquals("Primary Size Index Missing", LoggingConstants.INT_NOT_DEFINED, resultProductList.get(0).getSize().getPrimarySizePosition());
 	}
 
 
@@ -458,21 +459,24 @@ public class I0016UpdateParserTest {
 		final I0016Message sapMessage = I0016MessageCreatorHelper.createBareMinimumI0016Message();
 		addSizeParameters(sapMessage);
 		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
-		assertEquals("Secondary Size Index Missing", 0, resultProductList.get(0).getSize().getSecondarySizePosition());
+		assertEquals("Secondary Size Index Missing", LoggingConstants.INT_NOT_DEFINED, resultProductList.get(0).getSize().getSecondarySizePosition());
 	}
 
 	@Test
 	public void primarySizeShouldNotFailIfNoPrimarySizeGiven() {
 		final I0016Message sapMessage = I0016MessageCreatorHelper.createBareMinimumI0016Message();
+		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setPrimarySizeDesc("PSIZEL");
 		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
-		assertEquals("PrimarySize value not returned correctly", 0, resultProductList.get(0).getSize().getPrimarySizePosition());
+		assertEquals("PrimarySize value not returned correctly", LoggingConstants.INT_NOT_DEFINED, resultProductList.get(0).getSize().getPrimarySizePosition());
 	}
 
 	@Test
 	public void secondarySizeShouldNotFailIfNoSecondarySizeGiven() {
 		final I0016Message sapMessage = I0016MessageCreatorHelper.createBareMinimumI0016Message();
+		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setPrimarySizeDesc("PSIZEL");
+		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setSecondarySizeDesc("SSIZEL");
 		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
-		assertEquals("SecondarySize value not returned correctly", 0, resultProductList.get(0).getSize().getSecondarySizePosition());
+		assertEquals("SecondarySize value not returned correctly", LoggingConstants.INT_NOT_DEFINED, resultProductList.get(0).getSize().getSecondarySizePosition());
 	}
 
 	@Test
@@ -880,9 +884,9 @@ public class I0016UpdateParserTest {
 
 	@Test
 	public void shouldSetNullOrderForNullOrEmpty() {
-		validateOrderEquals(null, ProductGroups.OrderType.NOT_DEFINED);
-		validateOrderEquals("", ProductGroups.OrderType.NOT_DEFINED);
-		validateOrderEquals(" ", ProductGroups.OrderType.NOT_DEFINED);
+		validateOrderEquals(null, null);
+		validateOrderEquals("", null);
+		validateOrderEquals(" ", null);
 	}
 
 	@Test
@@ -1051,7 +1055,7 @@ public class I0016UpdateParserTest {
 		validateDisplayMethodEquals("N", StoreDisplaySales.DisplayMethod.NOT_DEFINED);
 	}
 
-	@Test
+	@Test(expected = java.lang.NullPointerException.class)
 	public void shouldSetNullDisplayMethodForNullOrEmpty() {
 		validateDisplayMethodEquals(null, null);
 		validateDisplayMethodEquals("", null);

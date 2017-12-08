@@ -3,17 +3,19 @@ package com.marksandspencer.extractor.parser;
 import com.github.fge.jsonschema.core.exceptions.ProcessingException;
 import com.marksandspencer.extractor.domain.kafka.I0016Message;
 import com.marksandspencer.extractor.domain.persistence.Product;
+import com.marksandspencer.extractor.domain.persistence.Tax;
 import com.marksandspencer.extractor.logging.LoggingConstants;
 import com.marksandspencer.extractor.util.I0016MessageCreatorHelper;
 import com.marksandspencer.helper.product.ValidationJsonUtils;
 import org.junit.Test;
 
 import java.io.IOException;
-import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 import static junit.framework.TestCase.assertTrue;
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertNotNull;
 
 public class I0016ValidateParserTest {
 
@@ -35,6 +37,7 @@ public class I0016ValidateParserTest {
 	 * "productCategory",
 	 * "parentProductId",
 	 * "productType",
+	 * "assortmentListType",
 	 * "productDescriptions",
 	 * "merchandiseCat",
 	 * "hierarchyLevel8",
@@ -62,10 +65,10 @@ public class I0016ValidateParserTest {
 		sapMessage.getPayload().getArticleHeader().setArticleType(null);
 		sapMessage.getPayload().getArticleHeader().setMerchandiseCat(null);
 		article.setHierarchyLevel(null);
+		article.setAssortmentListType(null);
 
 		// These are set to null to not distract the test
 		article.setArticleDescription(null);
-		article.setAssortmentListType(null);
 
 		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
 		assertEquals(1, resultProductList.size());
@@ -108,11 +111,9 @@ public class I0016ValidateParserTest {
 	@Test
 	public void testValidProductMissingRequiredProdDescAttrs() throws IOException, ProcessingException {
 		final I0016Message sapMessage = I0016MessageCreatorHelper.createBareMinimumI0016Message();
-		final List<I0016Message.ArticleDescription> artDescList = new ArrayList<I0016Message.ArticleDescription>(1);
 		final I0016Message.ArticleDescription artDesc = new I0016Message.ArticleDescription();
 		artDesc.setArticleDesc("Any Desc");
-		artDescList.add(artDesc);
-		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setArticleDescription(artDescList);
+		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setArticleDescription(Collections.singletonList(artDesc));
 
 		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
 		assertEquals(1, resultProductList.get(0).getProductDescriptions().size());
@@ -122,7 +123,7 @@ public class I0016ValidateParserTest {
 
 	/**
 	 * Firstly, if there are no tax details we don't want to make a tax object with only country.
-	 * Secondly, if there are any details at all we check the country is set.
+	 * Secondly, if there are any details at all we check the country is set with ND.
 	 *
 	 * @throws IOException
 	 * 		if cant load schema
@@ -132,25 +133,132 @@ public class I0016ValidateParserTest {
 	@Test
 	public void testValidProductMissingRequiredTaxAttrs() throws IOException, ProcessingException {
 		final I0016Message sapMessage = I0016MessageCreatorHelper.createBareMinimumI0016Message();
-		final List<I0016Message.Tax> taxList = new ArrayList<I0016Message.Tax>(1);
-		I0016Message.Tax tax = new I0016Message.Tax();
+		final I0016Message.Tax tax = new I0016Message.Tax();
 		tax.setDepCtryISO(null);
-		taxList.add(tax);
-		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setTax(taxList);
+		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setTax(Collections.singletonList(tax));
 
 		List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
 		assertEquals(0, resultProductList.get(0).getTax().size());
 		assertTrue(ValidationJsonUtils.getJsonValidationReport(resultProductList.get(0)).isSuccess());
 
-		final List<I0016Message.Tax> taxList2 = new ArrayList<I0016Message.Tax>(1);
 		tax.setInputTaxInd("1");
-		taxList2.add(tax);
-		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setTax(taxList2);
+		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setTax(Collections.singletonList(tax));
 
 		resultProductList = i0016UpdateParser.parseMessage(sapMessage);
 		assertEquals(1, resultProductList.get(0).getTax().size());
-		assertEquals(LoggingConstants.STRING_NOT_DEFINED, resultProductList.get(0).getTax().get(0).getCountry());
+		assertEquals(LoggingConstants.STRING_SHORT_NOT_DEFINED, resultProductList.get(0).getTax().get(0).getCountry());
 
+		assertTrue(ValidationJsonUtils.getJsonValidationReport(resultProductList.get(0)).isSuccess());
+	}
+
+	/**
+	 * A OutputTax object has 3 required attributes.
+	 * Will need at least category attribute present to enforce the creation of the object.
+	 * The type attribute is default set in the code.
+	 *
+	 * @throws IOException
+	 * 		if cant load schema
+	 * @throws ProcessingException
+	 * 		if not proper json
+	 */
+	@Test
+	public void testValidProductMissingRequiredOutputTaxAttrs() throws IOException, ProcessingException {
+		final I0016Message sapMessage = I0016MessageCreatorHelper.createBareMinimumI0016Message();
+		final I0016Message.Tax tax = new I0016Message.Tax();
+		tax.setOutputTaxCat1("1");
+		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setTax(Collections.singletonList(tax));
+
+		List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
+		assertEquals(1, resultProductList.get(0).getTax().size());
+
+		final List<Tax.OutputTax> outputTax = resultProductList.get(0).getTax().get(0).getOutputTax();
+		assertEquals(1, outputTax.size());
+
+		assertEquals(LoggingConstants.STRING_SHORT_NOT_DEFINED, outputTax.get(0).getClassification());
+		assertNotNull(outputTax.get(0).getOutputTaxType());
+		assertTrue(ValidationJsonUtils.getJsonValidationReport(resultProductList.get(0)).isSuccess());
+	}
+
+	/**
+	 * A OutputTax object has 3 required attributes.
+	 * Will need at least category attribute present to enforce the creation of the object.
+	 * The type attribute is default set in the code.
+	 *
+	 * @throws IOException
+	 * 		if cant load schema
+	 * @throws ProcessingException
+	 * 		if not proper json
+	 */
+	@Test
+	public void testValidProductMissingRequiredSplitTaxAttrs() throws IOException, ProcessingException {
+		final I0016Message sapMessage = I0016MessageCreatorHelper.createBareMinimumI0016Message();
+		final I0016Message.Tax tax = new I0016Message.Tax();
+		final I0016Message.SplitRateTax splitRateTax = new I0016Message.SplitRateTax();
+		splitRateTax.setTaxCategory("1");
+		tax.setSplitRateTax(Collections.singletonList(splitRateTax));
+		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setTax(Collections.singletonList(tax));
+
+		List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
+		assertEquals(1, resultProductList.get(0).getTax().size());
+
+		List<Tax.SplitTaxRate> splitTaxList = resultProductList.get(0).getTax().get(0).getSplitTaxRate();
+		assertEquals(1, splitTaxList.size());
+
+		assertEquals(LoggingConstants.STRING_SHORT_NOT_DEFINED, splitTaxList.get(0).getClassificationValue());
+		assertEquals(LoggingConstants.DOUBLE_NOT_DEFINED, splitTaxList.get(0).getPercentage(), 0);
+		assertTrue(ValidationJsonUtils.getJsonValidationReport(resultProductList.get(0)).isSuccess());
+
+		final I0016Message.SplitRateTax splitRateTax2 = new I0016Message.SplitRateTax();
+		splitRateTax2.setTaxClassification("1");
+		tax.setSplitRateTax(Collections.singletonList(splitRateTax2));
+		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setTax(Collections.singletonList(tax));
+
+		resultProductList = i0016UpdateParser.parseMessage(sapMessage);
+		assertEquals(1, resultProductList.get(0).getTax().size());
+
+		splitTaxList = resultProductList.get(0).getTax().get(0).getSplitTaxRate();
+		assertEquals(1, splitTaxList.size());
+
+		assertEquals(LoggingConstants.STRING_SHORT_NOT_DEFINED, splitTaxList.get(0).getCategoryValue());
+		assertEquals(LoggingConstants.DOUBLE_NOT_DEFINED, splitTaxList.get(0).getPercentage(), 0);
+		assertTrue(ValidationJsonUtils.getJsonValidationReport(resultProductList.get(0)).isSuccess());
+	}
+
+	/**
+	 * When a stroke description is created then all attributes are required.
+	 * Looking in the parser code, a description is only tried out when there is a non null UoM List and text.
+	 * Therefore we will add a basic UoM.
+	 * The object is then only created if either of its attributes are non null - therefore we have two use cases.
+	 * The parser code uses its own default values rather than any NotDefined constants.
+	 *
+	 *
+	 * @throws IOException
+	 * 		if cant load schema
+	 * @throws ProcessingException
+	 * 		if not proper json
+	 */
+	@Test
+	public void testValidProductMissingRequiredStrokeDescAttrs() throws IOException, ProcessingException {
+		final I0016Message sapMessage = I0016MessageCreatorHelper.createBareMinimumI0016Message();
+		final I0016Message.Uom uom = sapMessage.getPayload().getArticleHeader().getArticle().get(0).getUomList().get(0);
+		// These have to match for the parser to process
+		uom.setUomName("EA");
+		uom.getEan().get(0).setIntlArticleNoCat("");
+		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setBaseUoM("EA");
+		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setArticleDescription(Collections.singletonList(new I0016Message.ArticleDescription()));
+		final I0016Message.UoMArtText uomArtText = new I0016Message.UoMArtText();
+		// Has to be non null to be processed
+		uomArtText.setUoMArticleDesc("");
+		uom.setUoMArtText(uomArtText);
+		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setUomList(Collections.singletonList(uom));
+
+		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
+		assertEquals(1, resultProductList.size());
+		assertEquals(1, resultProductList.get(0).getStrokeDesc().size());
+
+		// default is currently EN
+		assertEquals("EN", resultProductList.get(0).getStrokeDesc().get(0).getLanguage());
+		assertEquals(LoggingConstants.STRING_NOT_DEFINED, resultProductList.get(0).getStrokeDesc().get(0).getDescription());
 		assertTrue(ValidationJsonUtils.getJsonValidationReport(resultProductList.get(0)).isSuccess());
 	}
 }
