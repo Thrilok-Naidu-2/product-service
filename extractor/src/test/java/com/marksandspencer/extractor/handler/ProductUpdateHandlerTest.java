@@ -62,7 +62,7 @@ public class ProductUpdateHandlerTest {
         ReflectionTestUtils.setField(productEventHandler, BASE_URL, URL);
         productUpdateHandler.saveProduct(PRODUCT_UPDATED, PRODUCT);
 
-        verify(productEventHandler , never()).sendEvent(anyObject(), anyObject());
+        verify(productEventHandler , never()).emitUpdateEvent(anyObject());
 
     }
 

@@ -39,14 +39,8 @@ public class ProductEventHandler {
 
     public void process(final Product product, final Product existingProduct) {
         if (shouldSendStatusChangedEvent(product, existingProduct)) {
-            sendEvent(product, existingProduct);
+            emitUpdateEvent(buildUpdateEvent(product, existingProduct));
         }
-    }
-
-    public void sendEvent(final Product product, final Product existingProduct) {
-        final ProductUpdateEvent event = buildUpdateEvent(product, existingProduct);
-        emitUpdateEvent(event);  // send event to the ES event hub service
-
     }
 
     private boolean shouldSendStatusChangedEvent(Product product, Product existingProduct) {
@@ -106,7 +100,7 @@ public class ProductEventHandler {
 
     }
 
-    private void emitUpdateEvent(final ProductUpdateEvent event) {
+    protected void emitUpdateEvent(final ProductUpdateEvent event) {
 
         final ObjectMapper mapper = new ObjectMapper();
         try {
