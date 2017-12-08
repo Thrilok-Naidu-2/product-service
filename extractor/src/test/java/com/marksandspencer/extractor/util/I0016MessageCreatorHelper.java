@@ -30,6 +30,7 @@ public class I0016MessageCreatorHelper {
         articleHeader.setArticle(articleList);
         articleHeader.setParentArticleNo("000000000021200085");
         articleHeader.setMerchandiseCat("A51020102");
+        articleHeader.setArticleType("Z001");
         payload.setArticleHeader(articleHeader);
         message.setPayload(payload);
         header.setCreatedAt("2017-03-14T13:23:03");
@@ -106,5 +107,14 @@ public class I0016MessageCreatorHelper {
         uom.setEan(Arrays.asList(ean, ean2, ean3, ean4));
         uomList.add(uom);
         return uomList;
+    }
+
+    public static List<I0016Message.ArticleDescription> createArticleDescription() {
+        final List<I0016Message.ArticleDescription> articleDescriptionList = new ArrayList<>(1);
+        final I0016Message.ArticleDescription articleDescription = new I0016Message.ArticleDescription();
+        articleDescription.setArticleDesc("Chocolate Cake");
+        articleDescription.setLangKeyIso("EN");
+        articleDescriptionList.add(articleDescription);
+        return articleDescriptionList;
     }
 }

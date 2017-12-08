@@ -561,8 +561,7 @@
               "country": {
                 "description": "Country where tax rates apply ISO2. Tax rates apply per country",
                 "type": "string",
-                "minLength": 2,
-                "maxLength": 2
+                "minLength": 2
               },
               "outputTax": {
                 "type": "array",

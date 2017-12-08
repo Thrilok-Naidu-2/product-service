@@ -1,5 +1,8 @@
 package com.marksandspencer.extractor.logging;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
 import java.time.Instant;
 import java.time.LocalDate;
 
@@ -18,4 +21,10 @@ public class LoggingConstants {
 	public static final Instant INSTANT_NOT_DEFINED = Instant.EPOCH;
 
 	public static final LocalDate LOCAL_DATE_NOT_DEFINED = LocalDate.ofEpochDay(0);
+
+	public static final Logger logger = LoggerFactory.getLogger(LoggingConstants.class.getName());
+
+	public static void logRequiredAttributeMsg(final String attributeName) {
+		logger.warn("Failing attribute: " + attributeName);
+	}
 }

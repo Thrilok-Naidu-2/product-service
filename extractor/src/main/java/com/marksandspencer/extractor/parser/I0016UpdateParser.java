@@ -9,12 +9,13 @@ import com.marksandspencer.extractor.domain.persistence.ProductGroups;
 import com.marksandspencer.extractor.domain.persistence.ProductGroups.OrderType;
 import com.marksandspencer.extractor.domain.persistence.ProductRestrictions;
 import com.marksandspencer.extractor.domain.persistence.ProductSeason;
+import com.marksandspencer.extractor.domain.persistence.StoreDisplaySales;
+import com.marksandspencer.extractor.domain.persistence.StoreDisplaySales.DisplayMethod;
 import com.marksandspencer.extractor.domain.persistence.StrokeDescription;
 import com.marksandspencer.extractor.domain.persistence.Tax;
 import com.marksandspencer.extractor.domain.persistence.Version;
 import com.marksandspencer.extractor.logging.LoggingConstants;
-import com.marksandspencer.extractor.domain.persistence.StoreDisplaySales;
-import com.marksandspencer.extractor.domain.persistence.StoreDisplaySales.DisplayMethod;
+import com.marksandspencer.helper.common.CommonUtils;
 import com.marksandspencer.helper.product.ParserUtils;
 import org.apache.commons.lang.StringUtils;
 import org.slf4j.Logger;
@@ -33,15 +34,15 @@ import java.util.stream.Collectors;
 import static com.marksandspencer.helper.common.CommonUtils.notEmptyCollection;
 import static com.marksandspencer.helper.common.CommonUtils.trimField;
 import static com.marksandspencer.helper.product.DateParserUtils.formatDate;
-import static com.marksandspencer.helper.product.DateParserUtils.formatDateTime;
 import static org.apache.commons.lang.StringUtils.isBlank;
-import static org.apache.commons.lang.StringUtils.isEmpty;
 
 @Component
 public class I0016UpdateParser {
     private static final String LOGGING_FIELD_PRODUCTID = "productId";
 
     private final Logger logger = LoggerFactory.getLogger(this.getClass());
+
+    private final CommonUtils commonUtils = new CommonUtils();
 
     public List<Product> parseMessage(final I0016Message i0016Message) {
         try {
@@ -66,8 +67,8 @@ public class I0016UpdateParser {
             product.setProductRestrictions(productRestrictions);
             product.setSeason(productSeason);
             product.setGroups(productGroups);
-            // validate
             product.setStoreDisplaySales(storeDisplaySales);
+            // validate
             return product;
         } catch (Exception e) {
             logger.error("Article could not be parsed", e);
@@ -118,12 +119,14 @@ public class I0016UpdateParser {
     }
 
     private StoreDisplaySales createStoreDisplaySales(final I0016Message.Article article) {
-        DisplayMethod parsedDisplayMethod = parseDisplayMethod(article.getDisplayMethod());
+        final DisplayMethod parsedDisplayMethod = parseDisplayMethod(article.getDisplayMethod());
 
-        StoreDisplaySales storeDisplaySales = new StoreDisplaySales();
-        if (parsedDisplayMethod != null) {
-            storeDisplaySales.setDisplayMethod(parsedDisplayMethod);
+        if (parsedDisplayMethod == null) {
+        	return null;
         }
+
+        final StoreDisplaySales storeDisplaySales = new StoreDisplaySales();
+	    storeDisplaySales.setDisplayMethod(parsedDisplayMethod);
         return storeDisplaySales;
     }
 
@@ -132,7 +135,7 @@ public class I0016UpdateParser {
             return null;
         }
 
-        DisplayMethod mappedDisplayMethod = ProductConstants.displayMethodMap.get(trimField(displayMethod));
+        final DisplayMethod mappedDisplayMethod = ProductConstants.displayMethodMap.get(trimField(displayMethod));
         return mappedDisplayMethod != null ? mappedDisplayMethod : DisplayMethod.NOT_DEFINED;
     }
 
@@ -179,7 +182,6 @@ public class I0016UpdateParser {
         Product product = new Product();
         product = createRequiredProductAttributes(i0016Message, article, product);
 
-
         product.setAssortmentListType(ProductConstants.assortmentListTypeMap.get(article.getAssortmentListType()));
 
         product.setVersion(createVersions(article));
@@ -202,7 +204,7 @@ public class I0016UpdateParser {
         product.setDemandPlanning(parseDemandPlanning(article.getDemandPlanning()));
         product.setStrokeDesc(createStrokeDescriptions(article));
 
-        if (StringUtils.isNotEmpty(article.getTotalShelfLife())) {
+        if (StringUtils.isNotBlank(article.getTotalShelfLife())) {
             product.setProductLife(createProductLife(article));
         }
 
@@ -226,22 +228,50 @@ public class I0016UpdateParser {
      */
     private Product createRequiredProductAttributes(final I0016Message i0016Message, final I0016Message.Article article, final Product product) {
         final I0016Message.ArticleHeader articleHeader = i0016Message.getPayload().getArticleHeader();
-        final Instant createdTime = (i0016Message.getHeader() != null && i0016Message.getHeader().getCreatedAt() != null)
-                ? formatDateTime(i0016Message.getHeader().getCreatedAt()) : LoggingConstants.INSTANT_NOT_DEFINED;
-        product.setCreatedTimestamp(createdTime);
-        product.setProductId(article.getArticleNo());
-        product.setProductCategory(ProductConstants.productCategoryMap.get(article.getArticleCategory()));
-        product.setParentProductId(articleHeader.getParentArticleNo());
-        product.setProductType((ProductConstants.productTypeMap.get(articleHeader.getArticleType()) == null ? ProductEnums.ProductType.NOT_DEFINED : ProductConstants.productTypeMap.get(articleHeader.getArticleType())));
+        product.setCreatedTimestamp((Instant) commonUtils.requiredFieldConversion(i0016Message.getHeader().getCreatedAt(), "CreatedAt", Instant.class));
+        product.setProductId((String) commonUtils.requiredFieldConversion(article.getArticleNo(), "ArticleNo"));
+        product.setProductCategory(parseProductCategory(article.getArticleCategory()));
+        product.setParentProductId((String) commonUtils.requiredFieldConversion(articleHeader.getParentArticleNo(), "ParentArticleNo"));
+        product.setProductType(parseProductType(articleHeader.getArticleType()));
         product.setProductDescriptions(createProductDescriptions(article));
-        product.setMerchandiseCat(articleHeader.getMerchandiseCat());
-        product.setHierarchyLevel8(getHierarchyLevel8(i0016Message, article));
-        product.setStatus(article.getCreationStatus());
+        product.setMerchandiseCat((String) commonUtils.requiredFieldConversion(articleHeader.getMerchandiseCat(), "MerchandiseCat"));
+        product.setHierarchyLevel8((String) commonUtils.requiredFieldConversion(getHierarchyLevel8(article), "HierarchyLevel-08"));
+        product.setStatus((String) commonUtils.requiredFieldConversion(article.getCreationStatus(), "CreationStatus"));
         return product;
     }
 
+	/**
+	 * Product Category is a required attribute so we want to set a default value and log if it is missing.
+	 *
+	 * @param articleCategory from the xml in a code form that we will map
+	 * @return an enum value
+	 */
+	private ProductEnums.ProductCategory parseProductCategory(final String articleCategory) {
+		if (StringUtils.isBlank(articleCategory) || ProductConstants.productCategoryMap.get(articleCategory) == null) {
+			LoggingConstants.logRequiredAttributeMsg("ArticleCategory");
+			return ProductEnums.ProductCategory.NOT_DEFINED;
+		}
+
+		return ProductConstants.productCategoryMap.get(articleCategory);
+	}
+    
+	/**
+	 * Product Type is a required attribute so we want to set a default value and log if it is missing.
+	 *
+	 * @param articleType from the xml in a code form that we will map
+	 * @return an enum value
+	 */
+	private ProductEnums.ProductType parseProductType(final String articleType) {
+    	if (StringUtils.isBlank(articleType) || ProductConstants.productTypeMap.get(articleType) == null) {
+    		LoggingConstants.logRequiredAttributeMsg("ArticleType");
+    		return ProductEnums.ProductType.NOT_DEFINED;
+	    }
+
+	    return ProductConstants.productTypeMap.get(articleType);
+    }
+
     private ProductEnums.BaseTradeItemFormat parseBaseTradeItemFormat(final String baseUoM) {
-        if (baseUoM == null || isEmpty(baseUoM)) {
+        if (StringUtils.isBlank(baseUoM)) {
             return ProductEnums.BaseTradeItemFormat.NOT_DEFINED;
         }
         try {
@@ -265,10 +295,10 @@ public class I0016UpdateParser {
         return ecomExclusiveIndicator != null && ecomExclusiveIndicator.equalsIgnoreCase("YES");
     }
 
-    private String getHierarchyLevel8(I0016Message message, I0016Message.Article article) {
+    private String getHierarchyLevel8(final I0016Message.Article article) {
         String hierarchyLevel8 = "";
         if (notEmptyCollection(article.getHierarchyLevel())) {
-            for (I0016Message.HierarchyLevel hierarchyLevel : article.getHierarchyLevel()) {
+            for (final I0016Message.HierarchyLevel hierarchyLevel : article.getHierarchyLevel()) {
                 final String hierarchyLevel8Number = "08";
                 if (hierarchyLevel.getHierarchyLevel().equals(hierarchyLevel8Number)) {
                     return hierarchyLevel.getHierarchyNode();
@@ -296,10 +326,11 @@ public class I0016UpdateParser {
      */
     private Product.DemandPlanning createProductDemandPlanning(final I0016Message.DemandPlanning demandPlanning) {
         final Product.DemandPlanning productDemandPlanning = new Product.DemandPlanning();
-        productDemandPlanning.setCountry(parseCountry(demandPlanning.getCountry()));
+        // we only get to this point if country is valid
+        productDemandPlanning.setCountry(ProductConstants.demandPlanningCountryMap.get(demandPlanning.getCountry()));
         productDemandPlanning.setDemandPlanningStatus(parseDpStatus(demandPlanning.getStatus()));
         // Only set a date value if there is a valid date from XML.
-        if (demandPlanning.getActivationDate() != null && !demandPlanning.getActivationDate().isEmpty() && !demandPlanning.getActivationDate().matches("^0*$")) {
+        if (StringUtils.isNotBlank(demandPlanning.getActivationDate()) && !demandPlanning.getActivationDate().matches("^0*$")) {
             productDemandPlanning.setActivationDate(formatDate(demandPlanning.getActivationDate()));
         }
         if (productDemandPlanning.getDemandPlanningStatus() != null && productDemandPlanning.getActivationDate() != null) {
@@ -309,24 +340,7 @@ public class I0016UpdateParser {
     }
 
     /**
-     * If country value is null, empty or not in the constants map return NotDefined.
-     * Else return the mapped Country value.
-     * This is because DemandPlanning.Country is a required attribute.
-     *
-     * @param country
-     *      xml message string
-     * @return mapped value for db save
-     */
-    private String parseCountry(final String country) {
-        if (country == null || isEmpty(country)) {
-            return ProductEnums.NOT_DEFINED;
-        }
-        final String parsedCountry = ProductConstants.demandPlanningCountryMap.get(country);
-        return parsedCountry != null ? parsedCountry : ProductEnums.NOT_DEFINED;
-    }
-
-    /**
-     * If status value from xml message is null or empty return null back to the DP object.
+     * If status value from xml message is null or blank return null back to the DP object.
      * It should not save any value if it is null.
      * Else try to map the value, if not found return the NotDefined status.
      *
@@ -335,7 +349,7 @@ public class I0016UpdateParser {
      * @return null if status not exist or status value
      */
     private ProductEnums.DemandPlanningStatus parseDpStatus(final String status) {
-        if (status == null || isEmpty(status)) {
+        if (StringUtils.isNotBlank(status)) {
             return null;
         }
         final ProductEnums.DemandPlanningStatus parsedDemandPlanningStatus = ProductConstants.demandPlanningStatusMap.get(status);
@@ -343,12 +357,12 @@ public class I0016UpdateParser {
     }
 
     private boolean isValidCountry(String country) {
-        return StringUtils.isNotBlank(country)  && ProductConstants.demandPlanningCountryMap.get(country) != null;
+        return StringUtils.isNotBlank(country) && ProductConstants.demandPlanningCountryMap.get(country) != null;
     }
 
     private Product.ProductLife createProductLife(final I0016Message.Article article) {
         final Product.ProductLife productLife = new Product.ProductLife();
-        productLife.setTotalShelfLife(StringUtils.isNotEmpty(article.getTotalShelfLife())
+        productLife.setTotalShelfLife(StringUtils.isNotBlank(article.getTotalShelfLife())
                 ? article.getTotalShelfLife()
                 : null );
         productLife.setPeriodIndicator(article.getPeriodIndicator() == null
@@ -411,17 +425,16 @@ public class I0016UpdateParser {
         final List<Tax> taxList = new ArrayList<>();
 
         if (notEmptyCollection(article.getTax())) {
-            for (I0016Message.Tax i0016Tax : article.getTax()) {
+            for (final I0016Message.Tax i0016Tax : article.getTax()) {
                 Tax tax = new Tax();
-                tax.setCountry(i0016Tax.getDepCtryISO());
 
                 tax.setOutputTax(extractOutputTax(i0016Tax));
-
                 tax.setSplitTaxRate(extractSplitRateTax(i0016Tax.getSplitRateTax()));
-
                 tax.setInputTaxIndicator(i0016Tax.getInputTaxInd());
-
-                taxList.add(tax);
+				if (notEmptyCollection(tax.getOutputTax()) || notEmptyCollection(tax.getSplitTaxRate()) || StringUtils.isNotBlank(tax.getInputTaxIndicator())) {
+					tax.setCountry((String) commonUtils.requiredFieldConversion(i0016Tax.getDepCtryISO(), "DepCtryISO"));
+					taxList.add(tax);
+				}
             }
         }
         return taxList;
@@ -625,6 +638,9 @@ public class I0016UpdateParser {
     }
 
     private Product.Size findSize(final I0016Message.Article article) {
+    	if (StringUtils.isBlank(article.getPrimarySizeDesc())) {
+    		return null;
+	    }
         final Product.Size size = new Product.Size();
         size.setPrimarySizeDesc(trimField(article.getPrimarySizeDesc()));
         size.setPrimarySizePosition(convertToInteger(trimField(article.getPrimarySizeIndex())));

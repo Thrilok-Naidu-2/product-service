@@ -1,6 +1,8 @@
 package com.marksandspencer.helper.converter;
 
+import com.marksandspencer.extractor.logging.LoggingConstants;
 import com.thoughtworks.xstream.converters.basic.StringConverter;
+import org.apache.commons.lang3.StringUtils;
 
 import static com.marksandspencer.helper.common.CommonUtils.trimField;
 
@@ -11,7 +13,19 @@ public class CustomStringConverter extends StringConverter {
 	}
 
 	public Object fromString(final String str) {
-		if (str == null) { return null; }
+		if (str == null) {
+			return null;
+		}
 		return trimField(str);
 	}
+
+	public static String requiredStringPopulation(final String xmlValue, final String attributeName) {
+		if (StringUtils.isBlank(xmlValue)) {
+			LoggingConstants.logRequiredAttributeMsg(attributeName);
+			return LoggingConstants.STRING_NOT_DEFINED;
+		}
+
+		return xmlValue;
+	}
+
 }
