@@ -6,7 +6,6 @@ import com.marksandspencer.extractor.kafka.Listener;
 import com.marksandspencer.extractor.parser.KafkaMessageParser;
 import com.marksandspencer.extractor.repository.ProductRepository;
 import com.marksandspencer.helper.file.FileUtils;
-import com.marksandspencer.location.service.EventHubService;
 import org.junit.After;
 import org.junit.BeforeClass;
 import org.junit.ClassRule;
@@ -50,8 +49,6 @@ public class KafkaIntegrationTest {
 
     private static final String FILE_NAME_PRODUCT_NO_INTL_ARTICLE_NO = "sample-product-no-intl-article-no.xml";
 
-    private static EventHubService eventHubService;
-
     @Value("${kafka.topic}")
     private String topic;
 
@@ -85,7 +82,7 @@ public class KafkaIntegrationTest {
     }
 
     @After
-    public void tearDown() throws Exception {
+    public void tearDown() {
         final Set<String> ids = getUniqueProductIdsFromMessages();
 
         for (String id : ids) {
