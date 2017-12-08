@@ -2,6 +2,8 @@ package com.marksandspencer.extractor.parser;
 
 import com.marksandspencer.extractor.domain.kafka.I0016Message;
 import com.marksandspencer.extractor.domain.kafka.ProductConstants;
+import com.marksandspencer.extractor.domain.persistence.FreshChilled;
+import com.marksandspencer.extractor.domain.persistence.FreshChilled.CatchweightType;
 import com.marksandspencer.extractor.domain.persistence.Product;
 import com.marksandspencer.extractor.domain.persistence.ProductCustomTax;
 import com.marksandspencer.extractor.domain.persistence.ProductEnums;
@@ -9,11 +11,11 @@ import com.marksandspencer.extractor.domain.persistence.ProductGroups;
 import com.marksandspencer.extractor.domain.persistence.ProductGroups.OrderType;
 import com.marksandspencer.extractor.domain.persistence.ProductRestrictions;
 import com.marksandspencer.extractor.domain.persistence.ProductSeason;
+import com.marksandspencer.extractor.domain.persistence.StoreDisplaySales;
+import com.marksandspencer.extractor.domain.persistence.StoreDisplaySales.DisplayMethod;
 import com.marksandspencer.extractor.domain.persistence.StrokeDescription;
 import com.marksandspencer.extractor.domain.persistence.Tax;
 import com.marksandspencer.extractor.domain.persistence.Version;
-import com.marksandspencer.extractor.domain.persistence.StoreDisplaySales;
-import com.marksandspencer.extractor.domain.persistence.StoreDisplaySales.DisplayMethod;
 import com.marksandspencer.helper.product.ParserUtils;
 import org.apache.commons.lang.StringUtils;
 import org.slf4j.Logger;
@@ -35,6 +37,7 @@ import static com.marksandspencer.helper.product.DateParserUtils.formatDate;
 import static com.marksandspencer.helper.product.DateParserUtils.formatDateTime;
 import static org.apache.commons.lang.StringUtils.isBlank;
 import static org.apache.commons.lang.StringUtils.isEmpty;
+import static org.apache.commons.lang.StringUtils.isNotBlank;
 
 @Component
 public class I0016UpdateParser {
@@ -61,11 +64,13 @@ public class I0016UpdateParser {
             final ProductSeason productSeason = createSeason(article);
             final ProductGroups productGroups = createProductGroups(article);
             final StoreDisplaySales storeDisplaySales = createStoreDisplaySales(article);
+            final FreshChilled freshChilled = createFreshChilled(article);
             product.setProductCustomTax(productCustomTax);
             product.setProductRestrictions(productRestrictions);
             product.setSeason(productSeason);
             product.setGroups(productGroups);
             product.setStoreDisplaySales(storeDisplaySales);
+            product.setFreshChilled(freshChilled);
             return product;
         } catch (Exception e) {
             logger.error("Article could not be parsed", e);
@@ -661,5 +666,30 @@ public class I0016UpdateParser {
             }
         }
         return strokeDescriptions;
+    }
+
+    private FreshChilled createFreshChilled(final I0016Message.Article article) {
+        FreshChilled freshChilled = new FreshChilled();
+        freshChilled.setTillcard(isNotBlank(article.getTillCardInd()));
+        if (notEmptyCollection(article.getPosList())) {
+            for (I0016Message.Pos pos : article.getPosList()) {
+                if (pos.getSalesOrg() != null && pos.getSalesOrg().equals("1000")) {
+                    freshChilled.setTypeCode(isNotBlank(pos.getScalesGroup()));
+                    CatchweightType parsedCatchweightType = parseCatchweightType(pos.getUnitType());
+                    if (parsedCatchweightType != null) {
+                        freshChilled.setCatchweightType(parsedCatchweightType);
+                    }
+                }
+            }
+        }
+        return freshChilled;
+    }
+
+    private CatchweightType parseCatchweightType(String catchweightType) {
+        if (isBlank(catchweightType)) {
+            return null;
+        }
+        CatchweightType mappedCatchweightType = ProductConstants.catchweightTypeMap.get(trimField(catchweightType));
+        return mappedCatchweightType != null ? mappedCatchweightType : CatchweightType.NOT_DEFINED;
     }
 }

@@ -1,11 +1,12 @@
 package com.marksandspencer.extractor.parser;
 
 import com.marksandspencer.extractor.domain.kafka.I0016Message;
+import com.marksandspencer.extractor.domain.persistence.FreshChilled;
 import com.marksandspencer.extractor.domain.persistence.Product;
 import com.marksandspencer.extractor.domain.persistence.ProductEnums;
 import com.marksandspencer.extractor.domain.persistence.ProductGroups;
-import com.marksandspencer.extractor.domain.persistence.Tax;
 import com.marksandspencer.extractor.domain.persistence.StoreDisplaySales;
+import com.marksandspencer.extractor.domain.persistence.Tax;
 import com.marksandspencer.extractor.util.I0016MessageCreatorHelper;
 import org.junit.Test;
 
@@ -13,11 +14,13 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
+import static org.hamcrest.Matchers.is;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertTrue;
 import static org.junit.Assert.fail;
+import static org.junit.Assert.assertThat;
 
 public class I0016UpdateParserTest {
 
@@ -1063,5 +1066,84 @@ public class I0016UpdateParserTest {
 		sapMessageDisplayMethod.getPayload().getArticleHeader().getArticle().get(0).setDisplayMethod(sapDisplayMethod);
 		final List<Product> resultProductListDisplayMethod = i0016UpdateParser.parseMessage(sapMessageDisplayMethod);
 		assertEquals(expectedDisplayMethod, resultProductListDisplayMethod.get(0).getStoreDisplaySales().getDisplayMethod());
+	}
+
+	@Test
+	public void shouldSetTillcardTrueForNonEmptyTillCardInd() {
+		validateTillcard("ABC", true);
+	}
+
+	@Test
+	public void shouldSetTillcardFalseForNullOrEmptyTillCardInd() {
+		validateTillcard(null, false);
+		validateTillcard("", false);
+	}
+
+	private void validateTillcard(final String articleTillCardInd, final boolean expectedTillcard) {
+		final I0016Message sapMessage = I0016MessageCreatorHelper.createBareMinimumI0016Message();
+		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setTillCardInd(articleTillCardInd);
+		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
+		assertThat(resultProductList.get(0).getFreshChilled().isTillcard(), is(expectedTillcard));
+	}
+
+	@Test
+	public void shouldSetTypeCodeTrueForNonEmptyScalesGroup() {
+		validateTypeCode("ABC", true);
+	}
+
+	@Test
+	public void shouldSetTypeCodeFalseForNullOrEmptyScalesGroup() {
+		validateTypeCode(null, false);
+		validateTypeCode("", false);
+	}
+
+	private void validateTypeCode(final String posScalesGroup, final boolean expectedTypeCode) {
+		final I0016Message sapMessage = I0016MessageCreatorHelper.createBareMinimumI0016Message();
+		List<I0016Message.Pos> posList = new ArrayList<I0016Message.Pos>();
+		I0016Message.Pos pos = new I0016Message.Pos();
+		pos.setScalesGroup(posScalesGroup);
+		pos.setSalesOrg("1000");
+		posList.add(pos);
+		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setPosList(posList);
+		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
+		assertThat(resultProductList.get(0).getFreshChilled().isTypeCode(), is(expectedTypeCode));
+	}
+
+	@Test
+	public void shouldSetValidCatchweightType() {
+		validateCatchweightTypeEquals("CW", FreshChilled.CatchweightType.CATCHWEIGHT);
+		validateCatchweightTypeEquals("LI", FreshChilled.CatchweightType.LOOSE_ITEM);
+		validateCatchweightTypeEquals("LW", FreshChilled.CatchweightType.LOOSE_WEIGHED);
+		validateCatchweightTypeEquals("SL", FreshChilled.CatchweightType.SLICED);
+	}
+
+	@Test
+	public void shouldSetValidCatchweightTypeIfPadded() {
+		validateCatchweightTypeEquals("  CW  ", FreshChilled.CatchweightType.CATCHWEIGHT);
+		validateCatchweightTypeEquals("SL  ", FreshChilled.CatchweightType.SLICED);
+	}
+
+	@Test
+	public void shouldSetNotDefinedCatchweightTypeForUnknownValues() {
+		validateCatchweightTypeEquals("X", FreshChilled.CatchweightType.NOT_DEFINED);
+	}
+
+	@Test
+	public void shouldSetNullCatchweightTypeForNullOrEmpty() {
+		validateCatchweightTypeEquals(null, null);
+		validateCatchweightTypeEquals("", null);
+		validateCatchweightTypeEquals(" ", null);
+	}
+
+	private void validateCatchweightTypeEquals(final String posUnitType, final FreshChilled.CatchweightType expectedCatchweightType) {
+		final I0016Message sapMessage = I0016MessageCreatorHelper.createBareMinimumI0016Message();
+		List<I0016Message.Pos> posList = new ArrayList<I0016Message.Pos>();
+		I0016Message.Pos pos = new I0016Message.Pos();
+		pos.setUnitType(posUnitType);
+		pos.setSalesOrg("1000");
+		posList.add(pos);
+		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setPosList(posList);
+		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
+		assertEquals(expectedCatchweightType, resultProductList.get(0).getFreshChilled().getCatchweightType());
 	}
 }

@@ -204,6 +204,12 @@ public class I0016Message {
         @XStreamAlias("DisplayMethod")
         private String displayMethod;
 
+        @XStreamImplicit(itemFieldName = "POS")
+        private List<Pos> posList;
+
+        @XStreamAlias("TillCardInd")
+        private String tillCardInd;
+
         public String getOrderType() {
             return orderType;
         }
@@ -459,6 +465,22 @@ public class I0016Message {
 
         public void setDisplayMethod(String displayMethod) {
             this.displayMethod = displayMethod;
+        }
+
+        public List<Pos> getPosList() {
+            return posList;
+        }
+
+        public void setPosList(final List<Pos> posList) {
+            this.posList = posList;
+        }
+
+        public String getTillCardInd() {
+            return tillCardInd;
+        }
+
+        public void setTillCardInd(final String tillCardInd) {
+            this.tillCardInd = tillCardInd;
         }
     }
 
@@ -1040,5 +1062,41 @@ public class I0016Message {
             this.activationDate = activationDate;
         }
 
+    }
+
+    public static class Pos {
+
+        @XStreamAlias("SalesOrg")
+        private String salesOrg;
+
+        @XStreamAlias("ScalesGroup")
+        private String scalesGroup;
+
+        @XStreamAlias("UnitType")
+        private String unitType;
+
+        public String getSalesOrg() {
+            return salesOrg;
+        }
+
+        public void setSalesOrg(final String salesOrg) {
+            this.salesOrg = salesOrg;
+        }
+
+        public String getScalesGroup() {
+            return scalesGroup;
+        }
+
+        public void setScalesGroup(final String scalesGroup) {
+            this.scalesGroup = scalesGroup;
+        }
+
+        public String getUnitType() {
+            return unitType;
+        }
+
+        public void setUnitType(final String unitType) {
+            this.unitType = unitType;
+        }
     }
 }

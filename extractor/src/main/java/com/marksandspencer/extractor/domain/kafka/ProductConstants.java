@@ -1,5 +1,6 @@
 package com.marksandspencer.extractor.domain.kafka;
 
+import com.marksandspencer.extractor.domain.persistence.FreshChilled;
 import com.marksandspencer.extractor.domain.persistence.ProductEnums;
 import com.marksandspencer.extractor.domain.persistence.ProductGroups;
 import com.marksandspencer.extractor.domain.persistence.StoreDisplaySales;
@@ -28,6 +29,8 @@ public class ProductConstants {
     public static final Map<String, StoreDisplaySales.DisplayMethod> displayMethodMap;
 
     public static final List<String> STATUS_CODES_AVAILABLE = new ArrayList<>(Arrays.asList("03", "04", "05", "06", "07"));
+
+    public static final Map<String, FreshChilled.CatchweightType> catchweightTypeMap;
 
     static {
 
@@ -114,6 +117,12 @@ public class ProductConstants {
         displayMethods.put("2", StoreDisplaySales.DisplayMethod.DISPLAY_PACK);
         displayMethodMap = Collections.unmodifiableMap(displayMethods);
 
+        final Map<String, FreshChilled.CatchweightType> catchweightTypes = new HashMap<>();
+        catchweightTypes.put("CW", FreshChilled.CatchweightType.CATCHWEIGHT);
+        catchweightTypes.put("LI", FreshChilled.CatchweightType.LOOSE_ITEM);
+        catchweightTypes.put("LW", FreshChilled.CatchweightType.LOOSE_WEIGHED);
+        catchweightTypes.put("SL", FreshChilled.CatchweightType.SLICED);
+        catchweightTypeMap = Collections.unmodifiableMap(catchweightTypes);
 
     }
 }

@@ -1,5 +1,6 @@
 package com.marksandspencer.product.service;
 
+import com.marksandspencer.product.domain.FreshChilled;
 import com.marksandspencer.product.domain.Group;
 import com.marksandspencer.product.domain.Product;
 import com.marksandspencer.product.domain.ProductEnums;
@@ -192,6 +193,9 @@ public class ProductServiceTest {
 		assertThat(product.getStrokeDesc().get(0).getLanguage(), is("EN"));
 		assertThat(product.getStrokeDesc().get(0).getDescription(), is("PANA PTX60 H/THEA"));
 		assertThat(product.getStoreDisplaySales().getDisplayMethod(), is(StoreDisplaySales.DisplayMethod.UNIT));
+		assertThat(product.getFreshChilled().getCatchweightType(), is(FreshChilled.CatchweightType.CATCHWEIGHT));
+		assertThat(product.getFreshChilled().isTillcard(), is(true));
+		assertThat(product.getFreshChilled().isTypeCode(), is(false));
 	}
 
 	@Test

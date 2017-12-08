@@ -672,7 +672,31 @@
                 ]
               }
             }
+          },
+        "freshChilled": {
+          "type": "object",
+          "properties": {
+            "tillcard": {
+              "description": "True- identifies the product should appear on the till card sited at each till in stores. A product should appear on the tillcard if it is not barcoded (it should have a short code instead). I0016/ArticleHeader/Article/TillCardInd",
+              "type": "boolean"
+            },
+            "typeCode": {
+              "description": "Indicator to show whether product is loose or pre-packed. True imples loose.Mapped from I0016/ArticleHeader/Article/POS/ScalesGroup",
+              "type": "boolean"
+            },
+            "catchweightType": {
+              "description": "Defines the type of catchweight. Mapped from I0016/ArticleHeader/Article/POS/UnitType. CW = Catchweight, LI = LooseItem, LW = LooseWeighed, SL = Sliced",
+              "type": "string",
+              "enum": [
+                "Catchweight",
+                "LooseItem",
+                "LooseWeighed",
+                "Sliced",
+                "NotDefined"
+              ]
+            }
           }
+        }
       }
     }
   },
@@ -760,6 +784,9 @@
         },
         "storeDisplaySales": {
           "$ref": "#/definitions/product/definitions/storeDisplaySales"
+        },
+        "freshChilled": {
+          "$ref": "#/definitions/product/definitions/freshChilled"
         }
       },
       "required": [
