@@ -7,7 +7,6 @@ import com.marksandspencer.extractor.parser.KafkaMessageParser;
 import com.marksandspencer.extractor.repository.ProductRepository;
 import com.marksandspencer.helper.file.FileUtils;
 import com.marksandspencer.location.service.EventHubService;
-//import com.microsoft.azure.eventhubs.EventData;
 import org.junit.After;
 import org.junit.BeforeClass;
 import org.junit.ClassRule;
