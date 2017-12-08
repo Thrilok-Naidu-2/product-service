@@ -113,8 +113,8 @@ public class ProductConstants {
         demandPlanningStatusMap = Collections.unmodifiableMap(demandPlanningStatues);
 
         final Map<String, StoreDisplaySales.DisplayMethod> displayMethods = new HashMap<>();
-        displayMethods.put("1", StoreDisplaySales.DisplayMethod.UNIT);
-        displayMethods.put("2", StoreDisplaySales.DisplayMethod.DISPLAY_PACK);
+        displayMethods.put("U", StoreDisplaySales.DisplayMethod.UNIT);
+        displayMethods.put("S", StoreDisplaySales.DisplayMethod.DISPLAY_PACK);
         displayMethodMap = Collections.unmodifiableMap(displayMethods);
 
         final Map<String, FreshChilled.CatchweightType> catchweightTypes = new HashMap<>();
