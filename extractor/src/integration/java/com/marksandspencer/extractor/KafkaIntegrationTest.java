@@ -6,6 +6,8 @@ import com.marksandspencer.extractor.kafka.Listener;
 import com.marksandspencer.extractor.parser.KafkaMessageParser;
 import com.marksandspencer.extractor.repository.ProductRepository;
 import com.marksandspencer.helper.file.FileUtils;
+import com.marksandspencer.location.service.EventHubService;
+//import com.microsoft.azure.eventhubs.EventData;
 import org.junit.After;
 import org.junit.BeforeClass;
 import org.junit.ClassRule;
@@ -49,6 +51,26 @@ public class KafkaIntegrationTest {
 
     private static final String FILE_NAME_PRODUCT_NO_INTL_ARTICLE_NO = "sample-product-no-intl-article-no.xml";
 
+    @Value("${eventhub.sasKey}")
+    private String sasKey;
+
+    @Value("${eventhub.sasKeyName}")
+    private String sasKeyName;
+
+    @Value("${eventhub.storageAccountName}")
+    private String storageAccountName;
+
+    @Value("${eventhub.storageAccountKey}")
+    private String storageAccountKey;
+
+    @Value("${eventhub.nameSpaceName}")
+    private String nameSpaceName;
+
+    @Value("${eventhub.eventHubName}")
+    private String eventHubName;
+
+    private static EventHubService eventHubService;
+
     @Value("${kafka.topic}")
     private String topic;
 
@@ -82,8 +104,9 @@ public class KafkaIntegrationTest {
     }
 
     @After
-    public void tearDown() {
+    public void tearDown() throws Exception {
         final Set<String> ids = getUniqueProductIdsFromMessages();
+
         for (String id : ids) {
             productRepository.delete(id);
         }

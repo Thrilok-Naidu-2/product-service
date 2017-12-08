@@ -45,22 +45,17 @@ public class ProductEventHandler {
 
     public void sendEvent(final Product product, final Product existingProduct) {
         final ProductUpdateEvent event = buildUpdateEvent(product, existingProduct);
-        emitUpdateEvent(event);
+        emitUpdateEvent(event);  // send event to the ES event hub service
+
     }
 
     private boolean shouldSendStatusChangedEvent(Product product, Product existingProduct) {
-        return existingProduct != null; //&& isSapStatusChanged(product, existingProduct);
-        // TODO - some logic here for the events that should be saved
-        //TODO - check if status has changed from 04 to 05 and if it has send event to event hub
-
+        return existingProduct != null && isSapStatusChanged(product, existingProduct);
     }
 
     private boolean isSapStatusChanged(Product newProduct, Product existingProduct) {
+        // TODO - can we move this logic out to a Rules Engine ?
         return existingProduct.getStatus().equals("04") && newProduct.getStatus().equals("05");
-    }
-
-    private void sendSapStatusChangeEvent() {
-        System.out.println("************** sending a change Sap Status code Event to the event hub **************");
     }
 
     private boolean shouldSendEvent(final ProductUpdateEvent event) {
