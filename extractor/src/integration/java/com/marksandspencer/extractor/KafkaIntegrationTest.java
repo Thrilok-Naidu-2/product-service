@@ -51,24 +51,6 @@ public class KafkaIntegrationTest {
 
     private static final String FILE_NAME_PRODUCT_NO_INTL_ARTICLE_NO = "sample-product-no-intl-article-no.xml";
 
-    @Value("${eventhub.sasKey}")
-    private String sasKey;
-
-    @Value("${eventhub.sasKeyName}")
-    private String sasKeyName;
-
-    @Value("${eventhub.storageAccountName}")
-    private String storageAccountName;
-
-    @Value("${eventhub.storageAccountKey}")
-    private String storageAccountKey;
-
-    @Value("${eventhub.nameSpaceName}")
-    private String nameSpaceName;
-
-    @Value("${eventhub.eventHubName}")
-    private String eventHubName;
-
     private static EventHubService eventHubService;
 
     @Value("${kafka.topic}")
