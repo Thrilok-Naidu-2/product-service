@@ -110,11 +110,13 @@ public class ProductEventHandler {
             objectNode.set("event" , new POJONode(event));
 
             final String eventString = mapper.writeValueAsString(objectNode);
-            eventHubService.sendEvent(eventString);
+
+            // below code is the asynchronous Call, there is also a synchronous version
+            eventHubService.sendEventAsync(eventString);
 
 
         } catch (Exception e) {
-            e.printStackTrace();
+            e.printStackTrace();  // TODO for now we will ignore event hub errors
         }
 
     }

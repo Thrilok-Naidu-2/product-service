@@ -60,7 +60,7 @@ public class ProductUpdateHandlerTest {
         ReflectionTestUtils.setField(productEventHandler, BASE_URL, URL);
         productUpdateHandler.saveProduct(PRODUCT_UPDATED, PRODUCT);
 
-        verify(eventHubService , times(1)).sendEvent(anyString());
+        verify(eventHubService , times(1)).sendEventAsync(anyString());
         verify(productRepository , times(1)).save(PRODUCT_UPDATED);
 
     }
@@ -70,7 +70,7 @@ public class ProductUpdateHandlerTest {
         ReflectionTestUtils.setField(productEventHandler, BASE_URL, URL);
         productUpdateHandler.saveProduct(PRODUCT, PRODUCT);
 
-        verify(eventHubService , never()).sendEvent(anyString());
+        verify(eventHubService , never()).sendEventAsync(anyString());
         verify(productRepository , never()).save(PRODUCT_UPDATED);
 
     }

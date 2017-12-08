@@ -77,7 +77,7 @@ public class ProductUpdateEventAcceptanceTest {
         putMessageOnKafka(topic, messageForProdUpdate);
         listener.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
         Thread.sleep(500);
-        verify(eventHubService).sendEvent(anyString());
+        verify(eventHubService).sendEventAsync(anyString());
     }
 
     @Test
@@ -87,7 +87,7 @@ public class ProductUpdateEventAcceptanceTest {
         putMessageOnKafka(topic, productMessage);
         listener.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
         Thread.sleep(500);
-        verify(eventHubService, never()).sendEvent(anyString());
+        verify(eventHubService, never()).sendEventAsync(anyString());
     }
 
     private void putMessageOnKafka(final String topic, final String message) throws Exception {
