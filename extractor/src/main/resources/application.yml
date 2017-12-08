@@ -26,8 +26,8 @@ spring:
 mocked:
   data: false
 logging:
-  level: debug
-logging.level.org.springframework: INFO
+  level.root: ERROR
+logging.level.com.marksandspencer: DEBUG
 kafka:
   bootstrap-server: localhost:9092
   timeout: 10000
@@ -81,7 +81,7 @@ spring:
       username: botman
       database: stage-es-0001
       authentication-database: admin
-      collectionName: Product_V2
+      collectionName: Product_V2_01
 security:
   azureConn: true
 
@@ -90,7 +90,7 @@ kafka:
   bootstrap-server: stage-eun-kafka-pip-0001.northeurope.cloudapp.azure.com:9092
   timeout: 10000
   topic: I0016
-  group: stage_productextractor_V1_06
+  group: stage_productextractor_V1_07
   concurrency: 2
   handler:
     baseProductUrl: product-service-stage.dev.platform.mnscorp.net
@@ -118,7 +118,7 @@ kafka:
   bootstrap-server: stage-eun-kafka-pip-0001.northeurope.cloudapp.azure.com:9092
   timeout: 10000
   topic: I0016
-  group: dev_productextractor_13
+  group: dev_productextractor_14
   concurrency: 2
   handler:
     baseProductUrl: product-service.dev.platform.mnscorp.net
@@ -135,7 +135,7 @@ spring:
       username: botman
       database: prod-es-0001
       authentication-database: admin
-      collectionName: Product_v1
+      collectionName: Product_v2
 
 security:
   azureConn: true
@@ -145,7 +145,7 @@ kafka:
   bootstrap-server: prod-eun-kafka-pip-0001.northeurope.cloudapp.azure.com:9092
   timeout: 10000
   topic: I0016
-  group: productextractor_002_2
+  group: productextractor_002_3
   concurrency: 2
   handler:
     baseProductUrl: product-service.prod.services.mnscorp.net
