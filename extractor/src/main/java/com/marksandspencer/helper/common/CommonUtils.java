@@ -1,25 +1,17 @@
 package com.marksandspencer.helper.common;
 
-import com.marksandspencer.helper.converter.CustomDoubleConverter;
-import com.marksandspencer.helper.converter.CustomIntConverter;
+import com.marksandspencer.extractor.configuration.ApplicationConfig;
 import com.marksandspencer.helper.converter.CustomStringConverter;
-import com.marksandspencer.helper.date.CustomInstantConverter;
 import com.sun.org.apache.xalan.internal.xsltc.compiler.util.Type;
 
 import java.time.Instant;
 import java.util.Collection;
 
-/*
- Utility file for common reusable functions
+/**
+ * Utility file for common reusable functions.
+ * Note how this is service agnostic - it will move into the common whisks library.
  */
-
 public class CommonUtils {
-
-	private CustomIntConverter customIntConverter = new CustomIntConverter();
-
-	private CustomDoubleConverter customDoubleConverter = new CustomDoubleConverter();
-
-	private CustomInstantConverter customInstantConverter = new CustomInstantConverter();
 
 	public static boolean notEmptyCollection(final Collection collection) {
 		return (collection != null && !collection.isEmpty());
@@ -45,12 +37,12 @@ public class CommonUtils {
 			case Type.STRING_CLASS:
 				return CustomStringConverter.requiredStringPopulation(xmlValue, attributeName);
 			case Type.INTEGER_CLASS:
-				return customIntConverter.requiredIntPopulation(xmlValue, attributeName);
+				return ApplicationConfig.CUSTOM_INT_CONVERTER.requiredIntPopulation(xmlValue, attributeName);
 			case Type.DOUBLE_CLASS:
-				return customDoubleConverter.requiredDoublePopulation(xmlValue, attributeName);
+				return ApplicationConfig.CUSTOM_DOUBLE_CONVERTER.requiredDoublePopulation(xmlValue, attributeName);
 			default:
 				if (clazz.equals(Instant.class)) {
-					return customInstantConverter.requiredInstantPopulation(xmlValue, attributeName);
+					return ApplicationConfig.CUSTOM_INSTANT_CONVERTER.requiredInstantPopulation(xmlValue, attributeName);
 				}
 				return xmlValue;
 		}

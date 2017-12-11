@@ -23,9 +23,6 @@ public class ValidationJsonUtils {
 		// Create json schema using product schema
 		final JsonSchemaFactory factory = JsonSchemaFactory.byDefault();
 		final JsonSchema schema = factory.getJsonSchema(productUri);
-		System.out.println(node);
-		System.out.println(schema);
-		System.out.println(schema.validateUnchecked(node, true));
 		return schema.validateUnchecked(node, true);
 	}
 }

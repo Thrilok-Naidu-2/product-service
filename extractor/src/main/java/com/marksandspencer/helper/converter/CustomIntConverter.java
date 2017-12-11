@@ -2,8 +2,10 @@ package com.marksandspencer.helper.converter;
 
 import com.marksandspencer.extractor.logging.LoggingConstants;
 import com.thoughtworks.xstream.converters.basic.IntConverter;
+import groovy.lang.Singleton;
 import org.apache.commons.lang3.StringUtils;
 
+@Singleton
 public class CustomIntConverter extends IntConverter {
 
 	public Object fromString(final String num) {

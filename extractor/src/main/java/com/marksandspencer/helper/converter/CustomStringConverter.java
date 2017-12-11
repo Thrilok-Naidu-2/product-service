@@ -2,10 +2,12 @@ package com.marksandspencer.helper.converter;
 
 import com.marksandspencer.extractor.logging.LoggingConstants;
 import com.thoughtworks.xstream.converters.basic.StringConverter;
+import groovy.lang.Singleton;
 import org.apache.commons.lang3.StringUtils;
 
 import static com.marksandspencer.helper.common.CommonUtils.trimField;
 
+@Singleton
 public class CustomStringConverter extends StringConverter {
 
 	public String toString(final Object source) {

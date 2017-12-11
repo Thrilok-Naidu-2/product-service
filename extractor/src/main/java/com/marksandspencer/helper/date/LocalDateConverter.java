@@ -1,12 +1,15 @@
 package com.marksandspencer.helper.date;
 
 import com.marksandspencer.extractor.logging.LoggingConstants;
+import groovy.lang.Singleton;
 
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
 
+@Singleton
 public class LocalDateConverter extends com.thoughtworks.xstream.converters.time.LocalDateConverter {
+
     public boolean canConvert(final Class type) {
         return (type != null) && type.equals(LocalDate.class);
     }

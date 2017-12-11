@@ -3,12 +3,14 @@ package com.marksandspencer.helper.date;
 import com.marksandspencer.extractor.logging.LoggingConstants;
 import com.thoughtworks.xstream.converters.ConversionException;
 import com.thoughtworks.xstream.converters.time.InstantConverter;
+import groovy.lang.Singleton;
 import org.apache.commons.lang3.StringUtils;
 
 import java.time.Instant;
 
 import static com.marksandspencer.helper.product.DateParserUtils.formatDateTime;
 
+@Singleton
 public class CustomInstantConverter extends InstantConverter {
 
 	public Instant fromString(final String str) {
