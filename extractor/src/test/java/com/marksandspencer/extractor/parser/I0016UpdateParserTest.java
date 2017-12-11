@@ -1094,7 +1094,6 @@ public class I0016UpdateParserTest {
         ageRestrictionList.add(ageRestriction);
 
         sapMessage.getPayload().getArticleHeader().getArticle().get(0).setAgeRestriction(ageRestrictionList);
-        sapMessage.getPayload().getArticleHeader().getArticle().get(0).setAlcoholPercentage("4.4");
 
         final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
 

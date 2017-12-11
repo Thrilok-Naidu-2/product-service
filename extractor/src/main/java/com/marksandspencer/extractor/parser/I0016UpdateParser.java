@@ -93,25 +93,21 @@ public class I0016UpdateParser {
         final ProductRestrictions productRestrictions = new ProductRestrictions();
 
         if (notEmptyCollection(article.getAgeRestriction())) {
-
-            final List<ProductRestrictions.AgeRestriction> ageRestrictionList = new ArrayList<>();
-
-            ProductRestrictions.AgeRestriction ageRestriction = null;
-
-            for (I0016Message.AgeRestriction i0016AgeRestriction : article.getAgeRestriction()) {
-
-                if (isValidCountry(i0016AgeRestriction.getSite())) {
-                    ageRestriction = new ProductRestrictions.AgeRestriction();
-                    ageRestriction.setCountry(ProductConstants.iso2DigitCountryCodeMap.get(i0016AgeRestriction.getSite()));
-                    ageRestriction.setValue(convertToInteger(trimField(i0016AgeRestriction.getAgeRestrictionCode())));
-                    ageRestrictionList.add(ageRestriction);
-                }
-
-            }
-
-            productRestrictions.setAgeRestriction(ageRestrictionList);
+            productRestrictions.setAgeRestriction(article.getAgeRestriction().stream().filter(ar ->
+                    isValidCountry(ar.getSite())).map(ar ->
+                    createProductRestrictionsAgeRestriction(ar)).collect(Collectors.toList()));
         }
+
         return productRestrictions;
+    }
+
+    private ProductRestrictions.AgeRestriction createProductRestrictionsAgeRestriction(I0016Message.AgeRestriction i0016AgeRestriction) {
+
+        ProductRestrictions.AgeRestriction ageRestriction = new ProductRestrictions.AgeRestriction();
+        ageRestriction.setCountry(ProductConstants.iso2DigitCountryCodeMap.get(i0016AgeRestriction.getSite()));
+        ageRestriction.setValue(convertToInteger(trimField(i0016AgeRestriction.getAgeRestrictionCode())));
+
+        return ageRestriction;
     }
 
     private ProductGroups createProductGroups(final I0016Message.Article article) {
