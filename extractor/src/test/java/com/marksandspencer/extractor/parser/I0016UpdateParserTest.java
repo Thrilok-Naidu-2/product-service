@@ -1045,8 +1045,8 @@ public class I0016UpdateParserTest {
 
 	@Test
 	public void shouldSetValidDisplayMethod() {
-		validateDisplayMethodEquals("1 ", StoreDisplaySales.DisplayMethod.UNIT);
-		validateDisplayMethodEquals("2 ", StoreDisplaySales.DisplayMethod.DISPLAY_PACK);
+		validateDisplayMethodEquals("U ", StoreDisplaySales.DisplayMethod.UNIT);
+		validateDisplayMethodEquals("S ", StoreDisplaySales.DisplayMethod.DISPLAY_PACK);
 	}
 
 	@Test
