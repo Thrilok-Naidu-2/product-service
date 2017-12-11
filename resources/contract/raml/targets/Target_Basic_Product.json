@@ -106,7 +106,7 @@
 				"NotDefined"
 			]
 		},
-		"AssortmentListType": {
+		"assortmentListType": {
 			"description": "Defines whether the article is foods, ClothingAndHome or both. Used to filter. Mapping I0016/ArticleHeader/AssortmentListType. A = ClothingAndHome, B=Food, C=Outlet",
 			"type": "string",
 			"enum": [
@@ -336,7 +336,7 @@
 				}
 			}
 		},
-		"restrictions": {
+		"productRestrictions": {
 			"description": "Defines any restrictions of the product",
 			"type": "object",
 			"properties": {
@@ -397,7 +397,7 @@
 						]
 					},
 					"activationDate": {
-						"description": "Date at which the planned status is expected to take effect. Mapped from I0016/ArticleHeader/Article/Site/EstimationDate. If the date provided is 0, then do not popoluate the field.",
+						"description": "Date at which the planned status is expected to take effect. Mapped from I0016/ArticleHeader/Article/Site/EstimationDate. If the date provided is 0, then do not populate the field.",
 						"type": "string",
 						"pattern": "^[0-9]{4}-[0-1][0-9]-[0-3][0-9]"
 					}
@@ -546,13 +546,21 @@
 			"type": "object",
 			"properties": {
 				"displayMethod": {
-					"description": "how a given product is displayed (i.e. in single units or as straight on tray). I0016/ArticleHeader/Article/DisplayMethod 1-Unit, 2-DisplayPack (tray)",
+					"description": "how a given product is displayed (i.e. in single units or as straight on tray). I0016/ArticleHeader/Article/DisplayMethod U-Unit, S-DisplayPack (tray)",
 					"type": "string",
 					"enum": [
 						"Unit",
 						"DisplayPack",
 						"NotDefined"
 					]
+				},
+				"couponAccepted": {
+					"description": "True implies coupons are accepted. Maped from I0016/ArticleHeader/Article/POS/CouponAcceptInd where SalesOrg = 1000",
+					"type": "boolean"
+				},
+				"serviceWarranty": {
+					"description": "True indicates Service Warranty is applicable. Mapped from I0016/ArticleHeader/Article/POS/ServiceWarranty where SalesOrg = 1000",
+					"type": "boolean"
 				}
 			}
 		},
@@ -667,11 +675,11 @@
 					"type": "boolean"
 				},
 				"typeCode": {
-					"description": "Indicator to show whether product is loose or pre-packed. True imples loose.Mapped from I0016/ArticleHeader/Article/POS/ScalesGroup",
+					"description": "Indicator to show whether product is loose or pre-packed. True imples loose.Mapped from I0016/ArticleHeader/Article/POS/ScalesGroup where SalesOrg = 1000",
 					"type": "boolean"
 				},
 				"catchweightType": {
-					"description": "Defines the type of catchweight. Mapped from I0016/ArticleHeader/Article/POS/UnitType. CW = Catchweight, LI = LooseItem, LW = LooseWeighed, SL = Sliced",
+					"description": "Defines the type of catchweight. Mapped from I0016/ArticleHeader/Article/POS/UnitType, where SalesOrg = 1000. CW = Catchweight, LI = LooseItem, LW = LooseWeighed, SL = Sliced",
 					"type": "string",
 					"enum": [
 						"Catchweight",
@@ -701,6 +709,25 @@
 						"ChilledHampers",
 						"NotDefined"
 					]
+				},
+				"salesForecast": {
+					"description": "sales profile group based on type of product",
+					"type": "object",
+					"properties": {
+						"code": {
+							"description": "code used to define which profile group the product is in for GB. Using the code to enable maximum flexibility. Mapping for foods is I0016/Article/Site/SalesProfile, where Article.Site.RPType = Z1 and Article.Site.Site=Z102\r\n",
+							"type": "string",
+							"maxLength": 4
+						},
+						"name": {
+							"description": "mapped from SalesProfileDesc for the code field",
+							"type": "string",
+							"maxLength": 30
+						}
+					},
+					"required": [
+						"code"
+					]
 				}
 			}
 		},
@@ -716,6 +743,27 @@
 			"required": [
 				"CommodityCode"
 			]
+		},
+		"properties": {
+			"description": "additional properties of a product",
+			"type": "object",
+			"properties": {
+				"boxedHanging": {
+					"description": "Defines whether the product is purchased boxed or hanging. Mapped from I0016/Article/TransportationGroup -  Z001= Boxed, Z002= Hanging, Z003 = FreightBoxStandardHanging, Z004 = StandardBoxDisplayHanging, Z005 = Foods",
+					"type": "string",
+					"enum": [
+						"Foods",
+						"StandardBoxDisplayHanging",
+						"FreightBoxStandardHanging",
+						"Boxed",
+						"Hanging"
+					]
+				},
+				"customMade": {
+					"description": "Defines whether the product has been custom made for customer. True implies it is custom made. mapped from I0016/Artilce/CustomMadeInd",
+					"type": "boolean"
+				}
+			}
 		}
 	},
 	"required": [
@@ -723,7 +771,7 @@
 		"productCategory",
 		"productType",
 		"productDescriptions",
-		"AssortmentListType",
+		"assortmentListType",
 		"status",
 		"createdTimestamp",
 		"tax",
