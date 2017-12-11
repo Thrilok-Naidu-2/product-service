@@ -48,6 +48,7 @@ public class I0016MessageCreatorHelper {
         article.setCreationStatus("05");
         article.setBarcodeIndicator("X");
         article.setArticleNo(articleNo);
+        article.setAssortmentListType("A");
         article.setUomList(createMinimumUomList());
         I0016Message.HierarchyLevel hierarchyLevel = new I0016Message.HierarchyLevel();
         hierarchyLevel.setHierarchyNode("G8-T0441V");

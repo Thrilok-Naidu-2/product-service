@@ -212,7 +212,7 @@
         "alcoholPercentage": {
           "description": "Percentage of alcohol contained in the base unit trade item. Includes decimal point e.g. 12.5. Mapping I0016/ArticleHeader/Article/AlcoholPercentage",
           "type": "number",
-          "minimum": 0,
+          "minimum": -1,
           "maximum": 100,
           "multipleOf": 0.1
         },

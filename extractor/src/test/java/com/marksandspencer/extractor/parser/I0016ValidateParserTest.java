@@ -73,11 +73,12 @@ public class I0016ValidateParserTest {
 		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
 		assertEquals(1, resultProductList.size());
 
-		assertTrue(ValidationJsonUtils.getJsonValidationReport(resultProductList.get(0)).isSuccess());
 		assertEquals(LoggingConstants.INSTANT_NOT_DEFINED, resultProductList.get(0).getCreatedTimestamp());
 		assertEquals(LoggingConstants.STRING_NOT_DEFINED, resultProductList.get(0).getParentProductId());
 		assertEquals(LoggingConstants.STRING_NOT_DEFINED, resultProductList.get(0).getMerchandiseCat());
 		assertEquals(LoggingConstants.STRING_NOT_DEFINED, resultProductList.get(0).getHierarchyLevel8());
+		assertEquals(LoggingConstants.STRING_NOT_DEFINED, resultProductList.get(0).getAssortmentListType().value());
+		assertTrue(ValidationJsonUtils.getJsonValidationReport(resultProductList.get(0)).isSuccess());
 	}
 
 	/*
