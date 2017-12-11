@@ -107,7 +107,7 @@ spring:
       username: botman
       database: prod-es-0001
       authentication-database: admin
-      collectionName: Product
+      collectionName: Product_v2
 
 blob:
   containerName:  prod-productsupplychainextracts
