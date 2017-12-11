@@ -1,12 +1,19 @@
 package com.marksandspencer.extractor.configuration;
 
 import com.marksandspencer.extractor.domain.kafka.I0016Message;
+import com.marksandspencer.helper.converter.CustomDoubleConverter;
+import com.marksandspencer.helper.converter.CustomIntConverter;
+import com.marksandspencer.helper.converter.CustomStringConverter;
+import com.marksandspencer.helper.date.CustomInstantConverter;
 import com.marksandspencer.helper.date.LocalDateConverter;
 import com.marksandspencer.helper.date.LocalDateTimeConverter;
 import com.marksandspencer.location.service.EventHubService;
 import com.mongodb.MongoClientOptions;
 import com.thoughtworks.xstream.XStream;
 import com.thoughtworks.xstream.io.xml.StaxDriver;
+import io.prometheus.client.exporter.MetricsServlet;
+import io.prometheus.client.hotspot.DefaultExports;
+import io.prometheus.client.spring.boot.SpringBootMetricsCollector;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.actuate.endpoint.PublicMetrics;
 import org.springframework.boot.web.servlet.ServletRegistrationBean;
@@ -15,15 +22,9 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.web.servlet.config.annotation.EnableWebMvc;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurerAdapter;
-import io.prometheus.client.exporter.MetricsServlet;
-import io.prometheus.client.hotspot.DefaultExports;
-import io.prometheus.client.spring.boot.SpringBootMetricsCollector;
 
 import java.util.Collection;
 
-/**
- * Created by c2072347 on 18/04/2017.
- */
 @EnableWebMvc
 @EnableCaching
 @Configuration
@@ -37,6 +38,18 @@ public class ApplicationConfig extends WebMvcConfigurerAdapter {
 
 	@Value("${spring.data.mongodb.maxConnectionIdleTimeInMs}")
 	private int maxConnectionIdleTimeInMs;
+
+	public static final CustomStringConverter CUSTOM_STRING_CONVERTER = new CustomStringConverter();
+
+	public static final CustomDoubleConverter CUSTOM_DOUBLE_CONVERTER = new CustomDoubleConverter();
+
+	public static final CustomIntConverter CUSTOM_INT_CONVERTER = new CustomIntConverter();
+
+	public static final CustomInstantConverter CUSTOM_INSTANT_CONVERTER = new CustomInstantConverter();
+
+	public static final LocalDateConverter CUSTOM_LOCAL_DATE_CONVERTER = new LocalDateConverter();
+
+	public static final LocalDateTimeConverter CUSTOM_LOCAL_DATE_TIME_CONVERTER = new LocalDateTimeConverter();
 
 	@Bean
 	public EventHubService eventHubService(@Value("${eventhub.sasKey}") final String sasKey,
@@ -70,10 +83,12 @@ public class ApplicationConfig extends WebMvcConfigurerAdapter {
 		final XStream xStream = new XStream(new StaxDriver());
 		xStream.processAnnotations(I0016Message.class);
 		xStream.ignoreUnknownElements();
-		final LocalDateConverter dateConverter = new LocalDateConverter();
-		xStream.registerConverter(dateConverter);
-		final LocalDateTimeConverter dateTimeConverter = new LocalDateTimeConverter();
-		xStream.registerConverter(dateTimeConverter);
+		xStream.registerConverter(CUSTOM_STRING_CONVERTER);
+		xStream.registerConverter(CUSTOM_DOUBLE_CONVERTER);
+		xStream.registerConverter(CUSTOM_INT_CONVERTER);
+		xStream.registerConverter(CUSTOM_INSTANT_CONVERTER);
+		xStream.registerConverter(CUSTOM_LOCAL_DATE_CONVERTER);
+		xStream.registerConverter(CUSTOM_LOCAL_DATE_TIME_CONVERTER);
 
 		return xStream;
 	}
