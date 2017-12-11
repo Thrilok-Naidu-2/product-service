@@ -6,12 +6,14 @@ import com.fasterxml.jackson.databind.node.POJONode;
 import com.marksandspencer.extractor.domain.event.EventMetaData;
 import com.marksandspencer.extractor.domain.event.ProductUpdateEvent;
 import com.marksandspencer.extractor.domain.persistence.Product;
-import com.marksandspencer.location.service.EventHubService;
+import com.marksandspencer.common.service.EventHubService;
 import org.javers.core.Javers;
 import org.javers.core.JaversBuilder;
 import org.javers.core.diff.Change;
 import org.javers.core.diff.Diff;
 import org.javers.core.diff.changetype.ValueChange;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
@@ -21,6 +23,9 @@ import java.util.Map;
 
 @Component
 public class ProductEventHandler {
+
+    private final Logger logger = LoggerFactory.getLogger(this.getClass());
+
     private static final String UPDATE_EVENT_TYPE = "Product update";
 
     private static final String UPDATE_EVENT_MESSAGE = "changed attributes";
@@ -111,12 +116,11 @@ public class ProductEventHandler {
 
             final String eventString = mapper.writeValueAsString(objectNode);
 
-            // below code is the asynchronous Call, there is also a synchronous version
-            eventHubService.sendEventAsync(eventString);
+            eventHubService.sendEvent(eventString);
 
 
         } catch (Exception e) {
-            e.printStackTrace();  // TODO for now we will ignore event hub errors
+            logger.error("Error Thrown in Event Hub " + e.getMessage());
         }
 
     }

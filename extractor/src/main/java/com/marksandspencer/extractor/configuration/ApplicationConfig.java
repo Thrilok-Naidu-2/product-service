@@ -3,7 +3,7 @@ package com.marksandspencer.extractor.configuration;
 import com.marksandspencer.extractor.domain.kafka.I0016Message;
 import com.marksandspencer.helper.date.LocalDateConverter;
 import com.marksandspencer.helper.date.LocalDateTimeConverter;
-import com.marksandspencer.location.service.EventHubService;
+import com.marksandspencer.common.service.EventHubService;
 import com.mongodb.MongoClientOptions;
 import com.thoughtworks.xstream.XStream;
 import com.thoughtworks.xstream.io.xml.StaxDriver;

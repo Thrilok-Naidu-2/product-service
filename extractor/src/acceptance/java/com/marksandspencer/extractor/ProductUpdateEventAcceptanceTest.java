@@ -4,7 +4,7 @@ import com.marksandspencer.extractor.domain.persistence.Product;
 import com.marksandspencer.extractor.factory.ProductFactory;
 import com.marksandspencer.extractor.kafka.Listener;
 import com.marksandspencer.extractor.repository.ProductRepository;
-import com.marksandspencer.location.service.EventHubService;
+import com.marksandspencer.common.service.EventHubService;
 import org.junit.BeforeClass;
 import org.junit.ClassRule;
 import org.junit.Ignore;
@@ -77,7 +77,7 @@ public class ProductUpdateEventAcceptanceTest {
         putMessageOnKafka(topic, messageForProdUpdate);
         listener.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
         Thread.sleep(500);
-        verify(eventHubService).sendEventAsync(anyString());
+        verify(eventHubService).sendEvent(anyString());
     }
 
     @Test
@@ -87,7 +87,7 @@ public class ProductUpdateEventAcceptanceTest {
         putMessageOnKafka(topic, productMessage);
         listener.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
         Thread.sleep(500);
-        verify(eventHubService, never()).sendEventAsync(anyString());
+        verify(eventHubService, never()).sendEvent(anyString());
     }
 
     private void putMessageOnKafka(final String topic, final String message) throws Exception {

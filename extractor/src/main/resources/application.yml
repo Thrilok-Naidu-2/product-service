@@ -38,6 +38,7 @@ kafka:
     baseProductUrl: product-service-local.dev.platform.mnscorp.net
 
 eventhub:
+  sendEvents: true
   sasKeyName: es
   storageAccountName: es-dev-eventhub
   nameSpaceName: es-eventhub
@@ -61,8 +62,10 @@ kafka:
   handler:
     baseProductUrl: product-service.dev.platform.mnscorp.net
 
+
 mocked:
   data: true
+
 
 ---
 spring:
