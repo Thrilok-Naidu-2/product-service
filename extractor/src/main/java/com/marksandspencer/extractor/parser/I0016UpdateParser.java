@@ -37,7 +37,6 @@ import static com.marksandspencer.helper.common.CommonUtils.notEmptyCollection;
 import static com.marksandspencer.helper.common.CommonUtils.trimField;
 import static com.marksandspencer.helper.product.DateParserUtils.formatDate;
 import static org.apache.commons.lang.StringUtils.isBlank;
-import static org.apache.commons.lang.StringUtils.isEmpty;
 import static org.apache.commons.lang.StringUtils.isNotBlank;
 
 @Component
@@ -731,14 +730,14 @@ public class I0016UpdateParser {
     }
 
     private FreshChilled createFreshChilled(final I0016Message.Article article) {
-        FreshChilled freshChilled = new FreshChilled();
+        final FreshChilled freshChilled = new FreshChilled();
         freshChilled.setTillcard(isNotBlank(article.getTillCardInd()));
         if (notEmptyCollection(article.getPosList())) {
             for (I0016Message.Pos pos : article.getPosList()) {
                 if (pos.getSalesOrg() != null && pos.getSalesOrg().equals(SALES_ORG_UK)
                         && pos.getDistrributionChannel() != null && pos.getDistrributionChannel().equals(WHOLESALE_DISTRIBUTION_CHANNEL)) {
                     freshChilled.setTypeCode(isNotBlank(pos.getScalesGroup()));
-                    CatchweightType parsedCatchweightType = parseCatchweightType(pos.getUnitType());
+                    final CatchweightType parsedCatchweightType = parseCatchweightType(pos.getUnitType());
                     if (parsedCatchweightType != null) {
                         freshChilled.setCatchweightType(parsedCatchweightType);
                     }
