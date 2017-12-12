@@ -27,12 +27,12 @@ mocked:
   data: false
 logging:
   level.root: ERROR
-logging.level.com.marksandspencer: DEBUG
+logging.level.com.marksandspencer: info
 kafka:
-  bootstrap-server: localhost:9092
+  bootstrap-server: 51.140.97.12:9092
   timeout: 10000
   topic: I0016
-  group: group1
+  group: local_prodex_03
   concurrency: 2
   handler:
     baseProductUrl: product-service-local.dev.platform.mnscorp.net
@@ -53,7 +53,7 @@ spring:
   data:
     mongodb:
       host: localhost
-      port: 27017
+      port: 27077
       database: regDB
       collectionName: Product
 

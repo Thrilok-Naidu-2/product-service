@@ -1,5 +1,6 @@
 package com.marksandspencer.extractor.domain.persistence;
 
+import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.thoughtworks.xstream.annotations.XStreamAlias;
 import org.apache.commons.lang3.builder.EqualsBuilder;
@@ -8,6 +9,7 @@ import org.apache.commons.lang3.builder.HashCodeBuilder;
 /**
  * Class for the ProductRestrictions object which is a new view that holds attributes for restrictions.
  */
+@JsonInclude(JsonInclude.Include.NON_NULL)
 public class ProductRestrictions {
 
     @JsonProperty

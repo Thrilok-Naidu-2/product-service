@@ -3,6 +3,8 @@ package com.marksandspencer.extractor.domain.persistence;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.marksandspencer.utils.json.serializer.CustomInstantIsoSerializer;
 import com.marksandspencer.extractor.domain.persistence.ProductEnums.TextDescType;
 import com.thoughtworks.xstream.annotations.XStreamAlias;
 import org.apache.commons.lang.builder.ToStringBuilder;
@@ -114,6 +116,7 @@ public class Product {
     @JsonProperty
     @XStreamAlias("CreatedTimestamp")
     @DiffIgnore
+    @JsonSerialize(using = CustomInstantIsoSerializer.class)
     private Instant createdTimestamp;
 
     @JsonProperty
@@ -531,7 +534,7 @@ public class Product {
                 + ", merchandiseCat='" + merchandiseCat + '\''
                 + ", productCategory='" + productCategory + '\''
                 + ", createdTimestamp=" + createdTimestamp
-                + ", barcodes='" + barcodes.toString() + '\''
+                + ", barcodes='" + barcodes + '\''
                 + ", status='" + status + '\''
                 + ", strokeNumber='" + strokeNumber + '\''
                 + ", barcodeIndicator='" + barcodeIndicator + '\''
@@ -620,6 +623,7 @@ public class Product {
         }
     }
 
+    @JsonInclude(JsonInclude.Include.NON_NULL)
     public static class Description {
 
         private TextDescType textDescType;
@@ -787,7 +791,6 @@ public class Product {
             this.secondarySizePosition = secondarySizePosition;
         }
     }
-
 
     public static class ConsumerInformation {
 

@@ -1,11 +1,14 @@
 package com.marksandspencer.helper.date;
 
 import com.thoughtworks.xstream.converters.basic.AbstractSingleValueConverter;
+import groovy.lang.Singleton;
 
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 
+@Singleton
 public class LocalDateTimeConverter extends AbstractSingleValueConverter {
+
     public boolean canConvert(final Class type) {
         return (type != null) && type.equals(LocalDateTime.class);
     }
