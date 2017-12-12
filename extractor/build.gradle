@@ -66,7 +66,7 @@ dependencies {
     compile "org.springframework:spring-oxm:4.3.6.RELEASE"
     compile "net.logstash.logback:logstash-logback-encoder:4.8"
     compile "ch.qos.logback:logback-access:1.2.1"
-    compile "com.marksandspencer:eventhub-framework:0.4"
+    compile "com.marksandspencer:eventhub-framework:0.5"
     compile "org.javers:javers-core:3.1.0"
     compile "com.thoughtworks.xstream:xstream:1.4.9"
     compile "org.springframework.kafka:spring-kafka:1.2.2.RELEASE"
