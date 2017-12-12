@@ -1075,6 +1075,9 @@ public class I0016Message {
         @XStreamAlias("UnitType")
         private String unitType;
 
+        @XStreamAlias("DistrributionChannel")
+        private String distrributionChannel;
+
         public String getSalesOrg() {
             return salesOrg;
         }
@@ -1097,6 +1100,14 @@ public class I0016Message {
 
         public void setUnitType(final String unitType) {
             this.unitType = unitType;
+        }
+
+        public String getDistrributionChannel() {
+            return distrributionChannel;
+        }
+
+        public void setDistrributionChannel(final String distrributionChannel) {
+            this.distrributionChannel = distrributionChannel;
         }
     }
 }

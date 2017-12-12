@@ -45,6 +45,10 @@ public class I0016UpdateParser {
 
     private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
+    private static final String SALES_ORG_UK = "1000";
+
+    private static final String WHOLESALE_DISTRIBUTION_CHANNEL = "01";
+
     public List<Product> parseMessage(final I0016Message i0016Message) {
         try {
             final List<I0016Message.Article> articles = ParserUtils.getArticlesFromI0016Message(i0016Message);
@@ -673,7 +677,8 @@ public class I0016UpdateParser {
         freshChilled.setTillcard(isNotBlank(article.getTillCardInd()));
         if (notEmptyCollection(article.getPosList())) {
             for (I0016Message.Pos pos : article.getPosList()) {
-                if (pos.getSalesOrg() != null && pos.getSalesOrg().equals("1000")) {
+                if (pos.getSalesOrg() != null && pos.getSalesOrg().equals(SALES_ORG_UK)
+                        && pos.getDistrributionChannel() != null && pos.getDistrributionChannel().equals(WHOLESALE_DISTRIBUTION_CHANNEL)) {
                     freshChilled.setTypeCode(isNotBlank(pos.getScalesGroup()));
                     CatchweightType parsedCatchweightType = parseCatchweightType(pos.getUnitType());
                     if (parsedCatchweightType != null) {

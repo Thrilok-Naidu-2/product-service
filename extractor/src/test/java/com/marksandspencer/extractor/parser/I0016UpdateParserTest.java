@@ -1103,6 +1103,7 @@ public class I0016UpdateParserTest {
 		I0016Message.Pos pos = new I0016Message.Pos();
 		pos.setScalesGroup(posScalesGroup);
 		pos.setSalesOrg("1000");
+		pos.setDistrributionChannel("01");
 		posList.add(pos);
 		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setPosList(posList);
 		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
@@ -1141,6 +1142,7 @@ public class I0016UpdateParserTest {
 		I0016Message.Pos pos = new I0016Message.Pos();
 		pos.setUnitType(posUnitType);
 		pos.setSalesOrg("1000");
+		pos.setDistrributionChannel("01");
 		posList.add(pos);
 		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setPosList(posList);
 		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
