@@ -183,7 +183,7 @@ public class ProductFactory {
 		FreshChilled freshChilled = new FreshChilled();
 		freshChilled.setTillcard(true);
 		freshChilled.setTypeCode(false);
-		freshChilled.setCatchweightType(FreshChilled.CatchweightType.CATCHWEIGHT);
+		freshChilled.setCatchweightType(ProductEnums.CatchweightType.CATCHWEIGHT);
 		product.setFreshChilled(freshChilled);
 		return product;
 	}

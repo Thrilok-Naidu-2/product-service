@@ -1,7 +1,6 @@
 package com.marksandspencer.extractor.parser;
 
 import com.marksandspencer.extractor.domain.kafka.I0016Message;
-import com.marksandspencer.extractor.domain.persistence.FreshChilled;
 import com.marksandspencer.extractor.domain.persistence.Product;
 import com.marksandspencer.extractor.domain.persistence.ProductEnums;
 import com.marksandspencer.extractor.domain.persistence.ProductGroups;
@@ -1116,21 +1115,21 @@ public class I0016UpdateParserTest {
 
 	@Test
 	public void shouldSetValidCatchweightType() {
-		validateCatchweightTypeEquals("CW", FreshChilled.CatchweightType.CATCHWEIGHT);
-		validateCatchweightTypeEquals("LI", FreshChilled.CatchweightType.LOOSE_ITEM);
-		validateCatchweightTypeEquals("LW", FreshChilled.CatchweightType.LOOSE_WEIGHED);
-		validateCatchweightTypeEquals("SL", FreshChilled.CatchweightType.SLICED);
+		validateCatchweightTypeEquals("CW", ProductEnums.CatchweightType.CATCHWEIGHT);
+		validateCatchweightTypeEquals("LI", ProductEnums.CatchweightType.LOOSE_ITEM);
+		validateCatchweightTypeEquals("LW", ProductEnums.CatchweightType.LOOSE_WEIGHED);
+		validateCatchweightTypeEquals("SL", ProductEnums.CatchweightType.SLICED);
 	}
 
 	@Test
 	public void shouldSetValidCatchweightTypeIfPadded() {
-		validateCatchweightTypeEquals("  CW  ", FreshChilled.CatchweightType.CATCHWEIGHT);
-		validateCatchweightTypeEquals("SL  ", FreshChilled.CatchweightType.SLICED);
+		validateCatchweightTypeEquals("  CW  ", ProductEnums.CatchweightType.CATCHWEIGHT);
+		validateCatchweightTypeEquals("SL  ", ProductEnums.CatchweightType.SLICED);
 	}
 
 	@Test
 	public void shouldSetNotDefinedCatchweightTypeForUnknownValues() {
-		validateCatchweightTypeEquals("X", FreshChilled.CatchweightType.NOT_DEFINED);
+		validateCatchweightTypeEquals("X", ProductEnums.CatchweightType.NOT_DEFINED);
 	}
 
 	@Test
@@ -1140,7 +1139,7 @@ public class I0016UpdateParserTest {
 		validateCatchweightTypeEquals(" ", null);
 	}
 
-	private void validateCatchweightTypeEquals(final String posUnitType, final FreshChilled.CatchweightType expectedCatchweightType) {
+	private void validateCatchweightTypeEquals(final String posUnitType, final ProductEnums.CatchweightType expectedCatchweightType) {
 		final I0016Message sapMessage = I0016MessageCreatorHelper.createBareMinimumI0016Message();
 		List<I0016Message.Pos> posList = new ArrayList<I0016Message.Pos>();
 		I0016Message.Pos pos = new I0016Message.Pos();

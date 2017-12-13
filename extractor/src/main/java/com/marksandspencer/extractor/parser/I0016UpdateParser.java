@@ -3,7 +3,6 @@ package com.marksandspencer.extractor.parser;
 import com.marksandspencer.extractor.domain.kafka.I0016Message;
 import com.marksandspencer.extractor.domain.kafka.ProductConstants;
 import com.marksandspencer.extractor.domain.persistence.FreshChilled;
-import com.marksandspencer.extractor.domain.persistence.FreshChilled.CatchweightType;
 import com.marksandspencer.extractor.domain.persistence.Product;
 import com.marksandspencer.extractor.domain.persistence.ProductCustomTax;
 import com.marksandspencer.extractor.domain.persistence.ProductEnums;
@@ -46,10 +45,6 @@ public class I0016UpdateParser {
     private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
     private final CommonUtils commonUtils = new CommonUtils();
-
-    private static final String SALES_ORG_UK = "1000";
-
-    private static final String WHOLESALE_DISTRIBUTION_CHANNEL = "01";
 
     public List<Product> parseMessage(final I0016Message i0016Message) {
         try {
@@ -734,10 +729,10 @@ public class I0016UpdateParser {
         freshChilled.setTillcard(isNotBlank(article.getTillCardInd()));
         if (notEmptyCollection(article.getPosList())) {
             for (I0016Message.Pos pos : article.getPosList()) {
-                if (pos.getSalesOrg() != null && pos.getSalesOrg().equals(SALES_ORG_UK)
-                        && pos.getDistrributionChannel() != null && pos.getDistrributionChannel().equals(WHOLESALE_DISTRIBUTION_CHANNEL)) {
+                if (pos.getSalesOrg() != null && pos.getSalesOrg().equals(ProductConstants.SALES_ORG_UK)
+                        && pos.getDistrributionChannel() != null && pos.getDistrributionChannel().equals(ProductConstants.WHOLESALE_DISTRIBUTION_CHANNEL)) {
                     freshChilled.setTypeCode(isNotBlank(pos.getScalesGroup()));
-                    final CatchweightType parsedCatchweightType = parseCatchweightType(pos.getUnitType());
+                    final ProductEnums.CatchweightType parsedCatchweightType = parseCatchweightType(pos.getUnitType());
                     if (parsedCatchweightType != null) {
                         freshChilled.setCatchweightType(parsedCatchweightType);
                     }
@@ -747,11 +742,11 @@ public class I0016UpdateParser {
         return freshChilled;
     }
 
-    private CatchweightType parseCatchweightType(String catchweightType) {
+    private ProductEnums.CatchweightType parseCatchweightType(String catchweightType) {
         if (isBlank(catchweightType)) {
             return null;
         }
-        CatchweightType mappedCatchweightType = ProductConstants.catchweightTypeMap.get(trimField(catchweightType));
-        return mappedCatchweightType != null ? mappedCatchweightType : CatchweightType.NOT_DEFINED;
+        ProductEnums.CatchweightType mappedCatchweightType = ProductConstants.catchweightTypeMap.get(trimField(catchweightType));
+        return mappedCatchweightType != null ? mappedCatchweightType : ProductEnums.CatchweightType.NOT_DEFINED;
     }
 }
