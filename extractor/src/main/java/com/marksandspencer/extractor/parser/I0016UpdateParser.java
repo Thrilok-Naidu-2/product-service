@@ -14,13 +14,14 @@ import com.marksandspencer.extractor.domain.persistence.StoreDisplaySales.Displa
 import com.marksandspencer.extractor.domain.persistence.StrokeDescription;
 import com.marksandspencer.extractor.domain.persistence.Tax;
 import com.marksandspencer.extractor.domain.persistence.Version;
-import com.marksandspencer.extractor.logging.LoggingConstants;
-import com.marksandspencer.helper.common.CommonUtils;
 import com.marksandspencer.helper.product.ParserUtils;
+import com.marksandspencer.utils.logging.LoggingConstants;
+import com.marksandspencer.utils.xstream.CommonUtils;
 import org.apache.commons.lang.StringUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.slf4j.MDC;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
 import java.time.Instant;
@@ -31,9 +32,9 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.stream.Collectors;
 
-import static com.marksandspencer.helper.common.CommonUtils.notEmptyCollection;
-import static com.marksandspencer.helper.common.CommonUtils.trimField;
-import static com.marksandspencer.helper.product.DateParserUtils.formatDate;
+import static com.marksandspencer.utils.datetime.DateParserUtils.formatDate;
+import static com.marksandspencer.utils.xstream.CommonUtils.notEmptyCollection;
+import static com.marksandspencer.utils.xstream.CommonUtils.trimField;
 import static org.apache.commons.lang.StringUtils.isBlank;
 
 @Component
@@ -42,7 +43,8 @@ public class I0016UpdateParser {
 
     private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
-    private final CommonUtils commonUtils = new CommonUtils();
+    @Autowired
+    private CommonUtils commonUtils;
 
     public List<Product> parseMessage(final I0016Message i0016Message) {
         try {

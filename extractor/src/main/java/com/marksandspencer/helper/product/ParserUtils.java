@@ -7,7 +7,7 @@ import org.apache.commons.lang.StringUtils;
 import java.util.Collections;
 import java.util.List;
 
-import static com.marksandspencer.helper.common.CommonUtils.notEmptyCollection;
+import static com.marksandspencer.utils.xstream.CommonUtils.notEmptyCollection;
 
 /*
  * Utitlity File to hold all common business methods
