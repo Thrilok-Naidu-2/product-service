@@ -566,7 +566,8 @@
 		},
 		"createdTimestamp": {
 			"description": "Mapping I0016/Header/CreatedTimestamp",
-			"type": "string"
+			"type": "string",
+			"format": "date-time"
 		},
 		"tax": {
 			"description": "tax classification and category of the product",
