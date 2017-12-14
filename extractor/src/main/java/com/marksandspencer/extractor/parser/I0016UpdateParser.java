@@ -354,7 +354,7 @@ public class I0016UpdateParser {
     private Product.DemandPlanning createProductDemandPlanning(final I0016Message.DemandPlanning demandPlanning) {
         final Product.DemandPlanning productDemandPlanning = new Product.DemandPlanning();
         // we only get to this point if country is valid
-        productDemandPlanning.setCountry(ProductConstants.demandPlanningCountryMap.get(demandPlanning.getCountry()));
+        productDemandPlanning.setCountry(ProductConstants.iso2DigitCountryCodeMap.get(demandPlanning.getCountry()));
         productDemandPlanning.setDemandPlanningStatus(parseDpStatus(demandPlanning.getStatus()));
         // Only set a date value if there is a valid date from XML.
         if (StringUtils.isNotBlank(demandPlanning.getActivationDate()) && !demandPlanning.getActivationDate().matches("^0*$")) {
