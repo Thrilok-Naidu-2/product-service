@@ -1,5 +1,6 @@
 package com.marksandspencer.extractor.domain.persistence;
 
+import com.fasterxml.jackson.annotation.JsonInclude;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 
@@ -8,6 +9,7 @@ import java.util.List;
 /**
  * Class for the ProductRestrictions object which is a new view that holds attributes for restrictions.
  */
+@JsonInclude(JsonInclude.Include.NON_NULL)
 public class ProductRestrictions {
 
     private List<AgeRestriction> ageRestriction;

@@ -3,7 +3,7 @@
     <ns0:Header>
         <MessageId>58C5FE66B1B62510E10080000A9020E8</MessageId>
         <CorrelationId>0000000011600593</CorrelationId>
-        <CreatedTimestamp>2017-03-14T13:23:03</CreatedTimestamp>
+        <CreatedTimestamp>2017-03-14T13:23:03           </CreatedTimestamp>
         <SourceApplicationName>SAP</SourceApplicationName>
         <InterfaceId>I016</InterfaceId>
         <InterfaceName>Article Master Distribution</InterfaceName>
@@ -117,7 +117,7 @@
                 <Facing>00</Facing>
                 <Front>0</Front>
                 <BarcodeReqInd />
-                <DisplayMethod>2</DisplayMethod>
+                <DisplayMethod>U</DisplayMethod>
                 <DisplayOrientation />
                 <SuspRevDate>00000000</SuspRevDate>
                 <DeliveryMethod />
@@ -727,7 +727,7 @@
                 <Facing>00</Facing>
                 <Front>0</Front>
                 <BarcodeReqInd />
-                <DisplayMethod>1</DisplayMethod>
+                <DisplayMethod>S</DisplayMethod>
                 <DisplayOrientation />
                 <SuspRevDate>00000000</SuspRevDate>
                 <DeliveryMethod />

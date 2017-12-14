@@ -23,6 +23,7 @@
             </fieldNames>
             <customFields>{"app": "product-service-webservice"}</customFields>
         </encoder>
+
         <filter class="ch.qos.logback.core.filter.EvaluatorFilter">
             <!-- in the absence of a class attribute the <evaluator> element
                  defaults to ch.qos.logback.access.boolex.JaninoEventEvaluator -->
