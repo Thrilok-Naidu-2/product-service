@@ -30,8 +30,10 @@ logging:
 logging.level.com.marksandspencer: DEBUG
 kafka:
   bootstrap-server: localhost:9092
+  # bootstrap-server: 51.140.97.12:9092
   timeout: 10000
   topic: I0016
+  # group: productextractor_08_atlas
   group: group1
   concurrency: 2
   handler:
