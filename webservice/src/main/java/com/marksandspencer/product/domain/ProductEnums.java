@@ -475,7 +475,7 @@ public class ProductEnums {
 		LOOSE_ITEM("LooseItem"),
 		LOOSE_WEIGHED("LooseWeighed"),
 		SLICED("Sliced"),
-		NOT_DEFINED("NotDefined");
+		NOT_DEFINED(ProductEnums.NOT_DEFINED);
 
 		private String value;
 
