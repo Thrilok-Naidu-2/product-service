@@ -131,7 +131,7 @@
                 <SecSizeIndex />
                 <BuyingRatio>1</BuyingRatio>
                 <CoreNewness>02</CoreNewness>
-                <TillCardInd />
+                <TillCardInd>2</TillCardInd>
                 <LicensedCharacter>00</LicensedCharacter>
                 <CustomsDutyPrefInd>N</CustomsDutyPrefInd>
                 <MASRange>000</MASRange>

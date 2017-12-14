@@ -36,7 +36,6 @@ import static com.marksandspencer.helper.common.CommonUtils.notEmptyCollection;
 import static com.marksandspencer.helper.common.CommonUtils.trimField;
 import static com.marksandspencer.helper.product.DateParserUtils.formatDate;
 import static org.apache.commons.lang.StringUtils.isBlank;
-import static org.apache.commons.lang.StringUtils.isNotBlank;
 
 @Component
 public class I0016UpdateParser {
@@ -726,12 +725,11 @@ public class I0016UpdateParser {
 
     private FreshChilled createFreshChilled(final I0016Message.Article article) {
         final FreshChilled freshChilled = new FreshChilled();
-        freshChilled.setTillcard(isNotBlank(article.getTillCardInd()));
+        freshChilled.setTillcard(isTillCard(article.getTillCardInd()));
         if (notEmptyCollection(article.getPosList())) {
             for (I0016Message.Pos pos : article.getPosList()) {
-                if (pos.getSalesOrg() != null && pos.getSalesOrg().equals(ProductConstants.SALES_ORG_UK)
-                        && pos.getDistrributionChannel() != null && pos.getDistrributionChannel().equals(ProductConstants.WHOLESALE_DISTRIBUTION_CHANNEL)) {
-                    freshChilled.setTypeCode(isNotBlank(pos.getScalesGroup()));
+                if (checkPosSegmentUK(pos.getSalesOrg(), pos.getDistrributionChannel())) {
+                    freshChilled.setTypeCode(isTypeCode(pos.getScalesGroup()));
                     final ProductEnums.CatchweightType parsedCatchweightType = parseCatchweightType(pos.getUnitType());
                     if (parsedCatchweightType != null) {
                         freshChilled.setCatchweightType(parsedCatchweightType);
@@ -748,5 +746,30 @@ public class I0016UpdateParser {
         }
         ProductEnums.CatchweightType mappedCatchweightType = ProductConstants.catchweightTypeMap.get(trimField(catchweightType));
         return mappedCatchweightType != null ? mappedCatchweightType : ProductEnums.CatchweightType.NOT_DEFINED;
+    }
+
+    private boolean isTillCard(final String tillCardInd) {
+        if (tillCardInd != null && (trimField(tillCardInd).equals("1") || trimField(tillCardInd).equals("2") || trimField(tillCardInd).equals("3"))) {
+            return true;
+        } else {
+            return false;
+        }
+    }
+
+    private boolean isTypeCode(final String scalesGroup) {
+        if (scalesGroup != null && (trimField(scalesGroup).equals("1") || trimField(scalesGroup).equals("2"))) {
+            return true;
+        } else {
+            return false;
+        }
+    }
+
+    private boolean checkPosSegmentUK(final String salesOrg, final String distrributionChannel) {
+        if (salesOrg != null && salesOrg.equals(ProductConstants.SALES_ORG_UK)
+                && distrributionChannel != null && distrributionChannel.equals(ProductConstants.WHOLESALE_DISTRIBUTION_CHANNEL)) {
+            return true;
+        } else {
+            return false;
+        }
     }
 }

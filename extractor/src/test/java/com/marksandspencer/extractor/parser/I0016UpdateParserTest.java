@@ -1,6 +1,7 @@
 package com.marksandspencer.extractor.parser;
 
 import com.marksandspencer.extractor.domain.kafka.I0016Message;
+import com.marksandspencer.extractor.domain.kafka.ProductConstants;
 import com.marksandspencer.extractor.domain.persistence.Product;
 import com.marksandspencer.extractor.domain.persistence.ProductEnums;
 import com.marksandspencer.extractor.domain.persistence.ProductGroups;
@@ -1073,7 +1074,10 @@ public class I0016UpdateParserTest {
 
 	@Test
 	public void shouldSetTillcardTrueForNonEmptyTillCardInd() {
-		validateTillcard("ABC", true);
+		validateTillcard("1", true);
+		validateTillcard("2", true);
+		validateTillcard("3", true);
+		validateTillcard(" 1 ", true);
 	}
 
 	@Test
@@ -1091,7 +1095,9 @@ public class I0016UpdateParserTest {
 
 	@Test
 	public void shouldSetTypeCodeTrueForNonEmptyScalesGroup() {
-		validateTypeCode("ABC", true);
+		validateTypeCode("1", true);
+		validateTypeCode("2", true);
+		validateTypeCode(" 2 ", true);
 	}
 
 	@Test
@@ -1105,8 +1111,8 @@ public class I0016UpdateParserTest {
 		List<I0016Message.Pos> posList = new ArrayList<I0016Message.Pos>();
 		I0016Message.Pos pos = new I0016Message.Pos();
 		pos.setScalesGroup(posScalesGroup);
-		pos.setSalesOrg("1000");
-		pos.setDistrributionChannel("01");
+		pos.setSalesOrg(ProductConstants.SALES_ORG_UK);
+		pos.setDistrributionChannel(ProductConstants.WHOLESALE_DISTRIBUTION_CHANNEL);
 		posList.add(pos);
 		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setPosList(posList);
 		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
@@ -1136,7 +1142,6 @@ public class I0016UpdateParserTest {
 	public void shouldSetNullCatchweightTypeForNullOrEmpty() {
 		validateCatchweightTypeEquals(null, null);
 		validateCatchweightTypeEquals("", null);
-		validateCatchweightTypeEquals(" ", null);
 	}
 
 	private void validateCatchweightTypeEquals(final String posUnitType, final ProductEnums.CatchweightType expectedCatchweightType) {
@@ -1144,8 +1149,8 @@ public class I0016UpdateParserTest {
 		List<I0016Message.Pos> posList = new ArrayList<I0016Message.Pos>();
 		I0016Message.Pos pos = new I0016Message.Pos();
 		pos.setUnitType(posUnitType);
-		pos.setSalesOrg("1000");
-		pos.setDistrributionChannel("01");
+		pos.setSalesOrg(ProductConstants.SALES_ORG_UK);
+		pos.setDistrributionChannel(ProductConstants.WHOLESALE_DISTRIBUTION_CHANNEL);
 		posList.add(pos);
 		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setPosList(posList);
 		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
