@@ -749,27 +749,15 @@ public class I0016UpdateParser {
     }
 
     private boolean isTillCard(final String tillCardInd) {
-        if (tillCardInd != null && (trimField(tillCardInd).equals("1") || trimField(tillCardInd).equals("2") || trimField(tillCardInd).equals("3"))) {
-            return true;
-        } else {
-            return false;
-        }
+        return tillCardInd != null && (trimField(tillCardInd).equals("1") || trimField(tillCardInd).equals("2") || trimField(tillCardInd).equals("3"));
     }
 
     private boolean isTypeCode(final String scalesGroup) {
-        if (scalesGroup != null && (trimField(scalesGroup).equals("1") || trimField(scalesGroup).equals("2"))) {
-            return true;
-        } else {
-            return false;
-        }
+        return scalesGroup != null && (trimField(scalesGroup).equals("1") || trimField(scalesGroup).equals("2"));
     }
 
     private boolean checkPosSegmentUK(final String salesOrg, final String distrributionChannel) {
-        if (salesOrg != null && salesOrg.equals(ProductConstants.SALES_ORG_UK)
-                && distrributionChannel != null && distrributionChannel.equals(ProductConstants.WHOLESALE_DISTRIBUTION_CHANNEL)) {
-            return true;
-        } else {
-            return false;
-        }
+        return salesOrg != null && salesOrg.equals(ProductConstants.SALES_ORG_UK)
+                && distrributionChannel != null && distrributionChannel.equals(ProductConstants.WHOLESALE_DISTRIBUTION_CHANNEL);
     }
 }
