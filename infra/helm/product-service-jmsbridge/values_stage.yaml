@@ -21,7 +21,7 @@ containername: I0016
 defaultEndPointProtocol: https
 accountName: stagingmqblobstore
 endPointSuffix: core.windows.net
-kafkaBootstrap-server: kafka-staging-server.uksouth.cloudapp.azure.com:9092
+kafkaBootstrap-server: stage-eun-kafka-pip-0001.northeurope.cloudapp.azure.com:9092
 kafkaTimeout: 10000
 kafkaAcks: all
 kafkaMaxrequest-size: "25000000"
