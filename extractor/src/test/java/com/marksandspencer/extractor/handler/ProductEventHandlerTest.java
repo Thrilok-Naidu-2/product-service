@@ -1,9 +1,8 @@
-package com.marksandspencer.extractor;
+package com.marksandspencer.extractor.handler;
 
 import com.marksandspencer.extractor.domain.event.ProductUpdateEvent;
 import com.marksandspencer.extractor.domain.persistence.Product;
 import com.marksandspencer.extractor.factory.ProductFactory;
-import com.marksandspencer.extractor.handler.ProductEventHandler;
 import org.junit.Test;
 import org.springframework.test.util.ReflectionTestUtils;
 

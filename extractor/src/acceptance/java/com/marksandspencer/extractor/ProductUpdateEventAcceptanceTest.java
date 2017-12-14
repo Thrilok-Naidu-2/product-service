@@ -4,7 +4,7 @@ import com.marksandspencer.extractor.domain.persistence.Product;
 import com.marksandspencer.extractor.factory.ProductFactory;
 import com.marksandspencer.extractor.kafka.Listener;
 import com.marksandspencer.extractor.repository.ProductRepository;
-import com.marksandspencer.location.service.EventHubService;
+import com.marksandspencer.common.service.EventHubService;
 import org.junit.BeforeClass;
 import org.junit.ClassRule;
 import org.junit.Ignore;
