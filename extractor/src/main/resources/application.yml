@@ -23,8 +23,6 @@ spring:
   jackson:
     serialization:
       write-dates-as-timestamps: false
-mocked:
-  data: false
 logging:
   level.root: ERROR
 logging.level.com.marksandspencer: info
@@ -61,15 +59,9 @@ kafka:
   handler:
     baseProductUrl: product-service.dev.platform.mnscorp.net
 
-mocked:
-  data: true
-
 ---
 spring:
   profiles: test
-
-mocked:
-  data: true
 
 ---
 spring:
@@ -95,10 +87,6 @@ kafka:
   handler:
     baseProductUrl: product-service-stage.dev.platform.mnscorp.net
 
-mocked:
-  data: false
-
-
 ---
 spring:
   profiles: dev
@@ -123,8 +111,6 @@ kafka:
   handler:
     baseProductUrl: product-service.dev.platform.mnscorp.net
 
-mocked:
-  data: false
 ---
 spring:
   profiles: prod
@@ -150,7 +136,5 @@ kafka:
   handler:
     baseProductUrl: product-service.prod.services.mnscorp.net
 
-mocked:
-  data: false
 
 ---
