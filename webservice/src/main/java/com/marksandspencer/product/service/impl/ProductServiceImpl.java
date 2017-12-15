@@ -6,11 +6,9 @@ import com.marksandspencer.product.domain.ProductListing;
 import com.marksandspencer.product.domain.request.Grouping;
 import com.marksandspencer.product.domain.wrappers.response.GroupList;
 import com.marksandspencer.product.exception.NoProductFoundException;
-import com.marksandspencer.product.exception.ServerException;
 import com.marksandspencer.product.exception.ValidationException;
 import com.marksandspencer.product.repository.ProductRepository;
 import com.marksandspencer.product.service.ProductService;
-import com.microsoft.azure.documentdb.DocumentClientException;
 import org.apache.commons.lang.StringUtils;
 import org.apache.commons.lang3.EnumUtils;
 import org.springframework.data.domain.Page;
@@ -83,7 +81,7 @@ public class ProductServiceImpl implements ProductService {
 		return list;
 	}
 
-	private List<ProductListing> getProductListingByFilteredAttribute( final String attribute, final List<String> values, final String filter, final String filterValue, final String filter2, final String filterValue2) {
+	private List<ProductListing> getProductListingByFilteredAttribute(final String attribute, final List<String> values, final String filter, final String filterValue, final String filter2, final String filterValue2) {
 		final List<Product> pageProduct = productRepository.findByFilteredAttributeIn(attribute, values, filter, filterValue, filter2, filterValue2);
 		List<ProductListing> list = new ArrayList<>();
 		pageProduct.forEach(product -> list.add(new ProductListing(product)));
@@ -131,9 +129,9 @@ public class ProductServiceImpl implements ProductService {
 	public Product getProductByBarcodeAndStatus(final String barcode, final String status) {
 		Product product;
 		if (status != null) {
-	  		product = productRepository.findProductByBarcodeAndStatus(barcode, status);
+			product = productRepository.findProductByBarcodeAndStatus(barcode, status);
 		} else {
-	  		product = productRepository.findProductByBarcode(barcode);
+			product = productRepository.findProductByBarcode(barcode);
 		}
 		if (product == null && status != null) {
 			throw new NoProductFoundException("Product with barcode " + barcode + " and status " + status + " could not be found.");
@@ -145,7 +143,7 @@ public class ProductServiceImpl implements ProductService {
 
 	@Override
 	public Page<ProductListing> searchProductsByParamValueRegex(final String productIdRegex, final String productDescriptionRegex, final String barcodeRegex, final String strokeRegex, final String colourCodeRegex,
-																final String assortmentListTypeRegex, final String statusRegex,
+	                                                            final String assortmentListTypeRegex, final String statusRegex,
 	                                                            final Pageable pageable) {
 		final Page<Product> pageProduct = productRepository.findByParamsMatchRegex(productIdRegex, productDescriptionRegex, barcodeRegex, strokeRegex, colourCodeRegex, assortmentListTypeRegex, statusRegex, pageable);
 
@@ -156,14 +154,10 @@ public class ProductServiceImpl implements ProductService {
 	public GroupList getGroupsByGroupingWithAttributeWithOptionalFilter(final String grouping, final String searchAttribute, final List<String> searchValues, final String filter, final String filterValue) {
 		checkValidEnum(Grouping.class, grouping);
 		final List<Group> groups;
-		try {
-			if (groupingIsNested(grouping)) {
-				groups = getNestedGroupsByGroupingsWithAttributeWithOptionalFilter(STROKE_NUMBER, grouping, searchAttribute, searchValues, filter, filterValue);
-			} else {
-				groups = getSingleGroupsByGroupingWithAttributeWithOptionalFilter(grouping, searchAttribute, searchValues, filter, filterValue);
-			}
-		} catch (DocumentClientException e) {
-			throw new ServerException("Sorry, there was an issue with the server. Please try again later.");
+		if (groupingIsNested(grouping)) {
+			groups = getNestedGroupsByGroupingsWithAttributeWithOptionalFilter(STROKE_NUMBER, grouping, searchAttribute, searchValues, filter, filterValue);
+		} else {
+			groups = getSingleGroupsByGroupingWithAttributeWithOptionalFilter(grouping, searchAttribute, searchValues, filter, filterValue);
 		}
 		if (groups.size() == 0) {
 			throw new NoProductFoundException("Unable to find products with provided attribute values");
@@ -175,11 +169,11 @@ public class ProductServiceImpl implements ProductService {
 		return Grouping.colourCode.name().equals(grouping);
 	}
 
-	private List<Group> getSingleGroupsByGroupingWithAttributeWithOptionalFilter(final String grouping, final String searchAttribute, final List<String> searchValues, final String filter, final String filterValue) throws DocumentClientException {
+	private List<Group> getSingleGroupsByGroupingWithAttributeWithOptionalFilter(final String grouping, final String searchAttribute, final List<String> searchValues, final String filter, final String filterValue) {
 		return productRepository.findGroupsByGroupingWithAttributeWithOptionalFilterInDatabase(grouping, searchAttribute, searchValues, filter, filterValue);
 	}
 
-	private List<Group> getNestedGroupsByGroupingsWithAttributeWithOptionalFilter(final String topGrouping, final String nestedGrouping, final String searchAttribute, final List<String> searchValues, final String filter, final String filterValue) throws DocumentClientException {
+	private List<Group> getNestedGroupsByGroupingsWithAttributeWithOptionalFilter(final String topGrouping, final String nestedGrouping, final String searchAttribute, final List<String> searchValues, final String filter, final String filterValue) {
 		return productRepository.findNestedGroupsByGroupingsWithAttributeWithOptionalFilterInDatabase(topGrouping, nestedGrouping, searchAttribute, searchValues, filter, filterValue);
 	}
 
@@ -212,7 +206,7 @@ public class ProductServiceImpl implements ProductService {
 			return productRepository.findByProductIdInAndStrokeNumberAndColourCode(productIds, stroke, colourCode);
 		} else if (!stroke.isEmpty() && !replenishmentMethod.isEmpty()) {
 			return productRepository.findByFilteredAttributeIn("_id", productIds, STROKE_NUMBER, stroke, OUTLET_PRODUCT, replenishmentMethod);
-		}  else if (!colourCode.isEmpty() && !replenishmentMethod.isEmpty()) {
+		} else if (!colourCode.isEmpty() && !replenishmentMethod.isEmpty()) {
 			return productRepository.findByFilteredAttributeIn("_id", productIds, "colourCode", colourCode, OUTLET_PRODUCT, replenishmentMethod);
 		} else if (!stroke.isEmpty()) {
 			return productRepository.findByProductIdInAndStrokeNumber(productIds, stroke);
@@ -227,7 +221,9 @@ public class ProductServiceImpl implements ProductService {
 
 	/**
 	 * Check that the provided enum value is a valid value of the enum with the provided name.
-	 * @throws ValidationException if the provided enum value is invalid.
+	 *
+	 * @throws ValidationException
+	 * 		if the provided enum value is invalid.
 	 */
 	private static void checkValidEnum(final Class enumName, final String enumValue) {
 		if (!EnumUtils.isValidEnum(enumName, enumValue)) {

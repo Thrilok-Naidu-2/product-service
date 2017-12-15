@@ -4,10 +4,13 @@ import com.github.fge.jsonschema.core.exceptions.ProcessingException;
 import com.marksandspencer.extractor.domain.kafka.I0016Message;
 import com.marksandspencer.extractor.domain.persistence.Product;
 import com.marksandspencer.extractor.domain.persistence.Tax;
-import com.marksandspencer.extractor.logging.LoggingConstants;
 import com.marksandspencer.extractor.util.I0016MessageCreatorHelper;
-import com.marksandspencer.helper.product.ValidationJsonUtils;
+import com.marksandspencer.utils.json.util.ValidationJsonUtils;
+import com.marksandspencer.utils.logging.LoggingConstants;
+import com.marksandspencer.utils.xstream.CommonUtils;
+import org.junit.Before;
 import org.junit.Test;
+import org.springframework.test.util.ReflectionTestUtils;
 
 import java.io.IOException;
 import java.util.ArrayList;
@@ -21,13 +24,20 @@ import static org.junit.Assert.assertNotNull;
 
 public class I0016ValidateParserTest {
 
+	private ValidationJsonUtils validationJsonUtils = new ValidationJsonUtils("resource:/contract/raml/responses/product.schema.json#/properties/product");
+
 	private I0016UpdateParser i0016UpdateParser = new I0016UpdateParser();
+
+	@Before
+	public void setUp() {
+		ReflectionTestUtils.setField(i0016UpdateParser, "commonUtils", new CommonUtils());
+	}
 
 	@Test
 	public void testValidatedProduct() throws IOException, ProcessingException {
 		final I0016Message sapMessage = I0016MessageCreatorHelper.createBareMinimumI0016Message();
 		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
-		assertTrue(ValidationJsonUtils.getJsonValidationReport(resultProductList.get(0)).isSuccess());
+		assertTrue(validationJsonUtils.getJsonValidationReport(resultProductList.get(0)).isSuccess());
 	}
 
 	/**
@@ -80,7 +90,7 @@ public class I0016ValidateParserTest {
 		assertEquals(LoggingConstants.STRING_NOT_DEFINED, resultProductList.get(0).getMerchandiseCat());
 		assertEquals(LoggingConstants.STRING_NOT_DEFINED, resultProductList.get(0).getHierarchyLevel8());
 		assertEquals(LoggingConstants.STRING_NOT_DEFINED, resultProductList.get(0).getAssortmentListType().value());
-		assertTrue(ValidationJsonUtils.getJsonValidationReport(resultProductList.get(0)).isSuccess());
+		assertTrue(validationJsonUtils.getJsonValidationReport(resultProductList.get(0)).isSuccess());
 	}
 
 	/*
@@ -121,7 +131,7 @@ public class I0016ValidateParserTest {
 		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
 		assertEquals(1, resultProductList.get(0).getProductDescriptions().size());
 
-		assertTrue(ValidationJsonUtils.getJsonValidationReport(resultProductList.get(0)).isSuccess());
+		assertTrue(validationJsonUtils.getJsonValidationReport(resultProductList.get(0)).isSuccess());
 	}
 
 	/**
@@ -142,7 +152,7 @@ public class I0016ValidateParserTest {
 
 		List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
 		assertEquals(0, resultProductList.get(0).getTax().size());
-		assertTrue(ValidationJsonUtils.getJsonValidationReport(resultProductList.get(0)).isSuccess());
+		assertTrue(validationJsonUtils.getJsonValidationReport(resultProductList.get(0)).isSuccess());
 
 		tax.setInputTaxInd("1");
 		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setTax(Collections.singletonList(tax));
@@ -151,7 +161,7 @@ public class I0016ValidateParserTest {
 		assertEquals(1, resultProductList.get(0).getTax().size());
 		assertEquals(LoggingConstants.STRING_SHORT_NOT_DEFINED, resultProductList.get(0).getTax().get(0).getCountry());
 
-		assertTrue(ValidationJsonUtils.getJsonValidationReport(resultProductList.get(0)).isSuccess());
+		assertTrue(validationJsonUtils.getJsonValidationReport(resultProductList.get(0)).isSuccess());
 	}
 
 	/**
@@ -179,7 +189,7 @@ public class I0016ValidateParserTest {
 
 		assertEquals(LoggingConstants.STRING_SHORT_NOT_DEFINED, outputTax.get(0).getClassification());
 		assertNotNull(outputTax.get(0).getOutputTaxType());
-		assertTrue(ValidationJsonUtils.getJsonValidationReport(resultProductList.get(0)).isSuccess());
+		assertTrue(validationJsonUtils.getJsonValidationReport(resultProductList.get(0)).isSuccess());
 	}
 
 	/**
@@ -209,7 +219,7 @@ public class I0016ValidateParserTest {
 
 		assertEquals(LoggingConstants.STRING_SHORT_NOT_DEFINED, splitTaxList.get(0).getClassificationValue());
 		assertEquals(LoggingConstants.DOUBLE_NOT_DEFINED, splitTaxList.get(0).getPercentage(), 0);
-		assertTrue(ValidationJsonUtils.getJsonValidationReport(resultProductList.get(0)).isSuccess());
+		assertTrue(validationJsonUtils.getJsonValidationReport(resultProductList.get(0)).isSuccess());
 
 		final I0016Message.SplitRateTax splitRateTax2 = new I0016Message.SplitRateTax();
 		splitRateTax2.setTaxClassification("1");
@@ -224,7 +234,7 @@ public class I0016ValidateParserTest {
 
 		assertEquals(LoggingConstants.STRING_SHORT_NOT_DEFINED, splitTaxList.get(0).getCategoryValue());
 		assertEquals(LoggingConstants.DOUBLE_NOT_DEFINED, splitTaxList.get(0).getPercentage(), 0);
-		assertTrue(ValidationJsonUtils.getJsonValidationReport(resultProductList.get(0)).isSuccess());
+		assertTrue(validationJsonUtils.getJsonValidationReport(resultProductList.get(0)).isSuccess());
 	}
 
 	/**
@@ -262,7 +272,7 @@ public class I0016ValidateParserTest {
 		// default is currently EN
 		assertEquals("EN", resultProductList.get(0).getStrokeDesc().get(0).getLanguage());
 		assertEquals(LoggingConstants.STRING_NOT_DEFINED, resultProductList.get(0).getStrokeDesc().get(0).getDescription());
-		assertTrue(ValidationJsonUtils.getJsonValidationReport(resultProductList.get(0)).isSuccess());
+		assertTrue(validationJsonUtils.getJsonValidationReport(resultProductList.get(0)).isSuccess());
 	}
 
 

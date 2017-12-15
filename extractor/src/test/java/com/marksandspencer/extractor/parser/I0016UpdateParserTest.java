@@ -4,11 +4,14 @@ import com.marksandspencer.extractor.domain.kafka.I0016Message;
 import com.marksandspencer.extractor.domain.persistence.Product;
 import com.marksandspencer.extractor.domain.persistence.ProductEnums;
 import com.marksandspencer.extractor.domain.persistence.ProductGroups;
-import com.marksandspencer.extractor.domain.persistence.Tax;
 import com.marksandspencer.extractor.domain.persistence.StoreDisplaySales;
-import com.marksandspencer.extractor.logging.LoggingConstants;
+import com.marksandspencer.extractor.domain.persistence.Tax;
 import com.marksandspencer.extractor.util.I0016MessageCreatorHelper;
+import com.marksandspencer.utils.logging.LoggingConstants;
+import com.marksandspencer.utils.xstream.CommonUtils;
+import org.junit.Before;
 import org.junit.Test;
+import org.springframework.test.util.ReflectionTestUtils;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -65,6 +68,11 @@ public class I0016UpdateParserTest {
 	private static final String DIS = "DIS";
 
 	private static final String SAMPLE_STROKE_DESCRIPTION = "1136  PANA PTX60 H/THEA";
+
+	@Before
+	public void setUp() {
+		ReflectionTestUtils.setField(i0016UpdateParser, "commonUtils", new CommonUtils());
+	}
 
 	@Test
 	public void checkOutletIsNFromEmpty() {

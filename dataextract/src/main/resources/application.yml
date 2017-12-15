@@ -24,11 +24,9 @@ spring:
   jackson:
     serialization:
       write-dates-as-timestamps: false
-mocked:
-  data: false
 logging:
-  level: debug
-logging.level.org.springframework: INFO
+  level.root: ERROR
+logging.level.com.marksandspencer: DEBUG
 
 processing:
   fullExtract:
@@ -100,9 +98,6 @@ spring:
     mongodb:
       port: 27027
 
-mocked:
-  data: true
-
 ---
 spring:
   profiles: acceptancetest
@@ -164,9 +159,6 @@ storage:
 security:
   azureConn: true
 
-mocked:
-  data: false
-
 ---
 spring:
   profiles: dev
@@ -199,9 +191,6 @@ storage:
 
 security:
   azureConn: true
-
-mocked:
-  data: false
 
 ---
 spring:
@@ -236,8 +225,5 @@ storage:
 security:
   user.name: prod
   azureConn: true
-
-mocked:
-  data: false
 
 ---

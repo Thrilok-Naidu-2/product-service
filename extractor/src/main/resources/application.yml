@@ -23,13 +23,11 @@ spring:
   jackson:
     serialization:
       write-dates-as-timestamps: false
-mocked:
-  data: false
 logging:
   level.root: ERROR
 logging.level.com.marksandspencer: info
 kafka:
-  bootstrap-server: 51.140.97.12:9092
+  bootstrap-server: localhost:9092
   timeout: 10000
   topic: I0016
   group: local_prodex_03
@@ -38,38 +36,20 @@ kafka:
     baseProductUrl: product-service-local.dev.platform.mnscorp.net
 
 eventhub:
-  sasKeyName: mfs
-  storageAccountName: centralservices
-  nameSpaceName: pot-eventhub
-  eventHubName: central-pot-eventhub
+  sendEvents: true
+  sasKeyName: es
+  storageAccountName: es-dev-eventhub
+  nameSpaceName: es-eventhub
+  eventHubName: es-eventhub
 parser:
   I0016:
     itemIdHierarchyLevel: "08"
 server:
   port: 8080
----
-spring:
-  profiles: local
-  data:
-    mongodb:
-      host: localhost
-      port: 27077
-      database: regDB
-      collectionName: Product
-
-kafka:
-  handler:
-    baseProductUrl: product-service.dev.platform.mnscorp.net
-
-mocked:
-  data: true
 
 ---
 spring:
   profiles: test
-
-mocked:
-  data: true
 
 ---
 spring:
@@ -95,10 +75,6 @@ kafka:
   handler:
     baseProductUrl: product-service-stage.dev.platform.mnscorp.net
 
-mocked:
-  data: false
-
-
 ---
 spring:
   profiles: dev
@@ -123,8 +99,6 @@ kafka:
   handler:
     baseProductUrl: product-service.dev.platform.mnscorp.net
 
-mocked:
-  data: false
 ---
 spring:
   profiles: prod
@@ -150,7 +124,5 @@ kafka:
   handler:
     baseProductUrl: product-service.prod.services.mnscorp.net
 
-mocked:
-  data: false
 
 ---

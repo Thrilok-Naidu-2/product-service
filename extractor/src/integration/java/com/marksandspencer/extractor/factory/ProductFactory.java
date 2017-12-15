@@ -2,7 +2,7 @@ package com.marksandspencer.extractor.factory;
 
 import com.marksandspencer.extractor.domain.persistence.Product;
 import com.marksandspencer.extractor.domain.persistence.ProductEnums;
-import com.marksandspencer.helper.file.FileUtils;
+import com.marksandspencer.utils.files.FileUtils;
 import org.springframework.stereotype.Component;
 
 import java.time.Instant;

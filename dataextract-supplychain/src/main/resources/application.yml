@@ -24,11 +24,9 @@ spring:
   jackson:
     serialization:
       write-dates-as-timestamps: false
-mocked:
-  data: false
 logging:
-  level: debug
-logging.level.org.springframework: INFO
+  level.root: ERROR
+logging.level.com.marksandspencer: DEBUG
 blob:
   defaultEndPointProtocol: https
   accountName: devdataextractblob
@@ -58,9 +56,6 @@ product:
 security:
   azureConn: true
 
-mocked:
-  data: false
-
 ---
 spring:
   profiles: test
@@ -70,9 +65,6 @@ spring:
 
 product:
    estimatedTimeToCreateInSec: 10
-
-mocked:
-  data: true
 
 ---
 spring:
@@ -95,8 +87,6 @@ product:
 security:
   azureConn: true
 
-mocked:
-  data: false
 ---
 spring:
   profiles: prod
@@ -118,8 +108,5 @@ product:
 security:
   user.name: prod
   azureConn: true
-
-mocked:
-  data: false
 
 ---
