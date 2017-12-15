@@ -1055,7 +1055,7 @@ public class I0016UpdateParserTest {
 
 
     @Test
-    public void productRestrictionShouldByPassNonmappedCountry() {
+    public void productRestrictionShouldBeNullForNonmappedCountry() {
         final I0016Message sapMessage = I0016MessageCreatorHelper.createBareMinimumI0016Message();
         final List<I0016Message.AgeRestriction> ageRestrictionList = new ArrayList<>();
         final I0016Message.AgeRestriction ageRestriction = new I0016Message.AgeRestriction();
@@ -1067,18 +1067,18 @@ public class I0016UpdateParserTest {
 
         final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
 
-        assertEquals(0, resultProductList.get(0).getProductRestrictions().getAgeRestriction().size());
+        assertEquals(null, resultProductList.get(0).getProductRestrictions());
     }
 
     @Test
-    public void productRestrictionShouldNotThrowErrorFromNull() {
+    public void productRestrictionShouldNotThrowErrorFromNullSapAgeRestriction() {
         final I0016Message sapMessage = I0016MessageCreatorHelper.createBareMinimumI0016Message();
 
         sapMessage.getPayload().getArticleHeader().getArticle().get(0).setAgeRestriction(null);
 
         final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
 
-        assertEquals(null, resultProductList.get(0).getProductRestrictions().getAgeRestriction());
+        assertEquals(null, resultProductList.get(0).getProductRestrictions());
     }
 
     @Test

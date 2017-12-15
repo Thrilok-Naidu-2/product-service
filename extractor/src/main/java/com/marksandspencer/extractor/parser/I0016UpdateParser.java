@@ -93,12 +93,17 @@ public class I0016UpdateParser {
     }
 
     private ProductRestrictions createProductRestrictions(final I0016Message.Article article) {
-        final ProductRestrictions productRestrictions = new ProductRestrictions();
+        ProductRestrictions productRestrictions = null;
 
         if (notEmptyCollection(article.getAgeRestriction())) {
+            productRestrictions = new ProductRestrictions();
             productRestrictions.setAgeRestriction(article.getAgeRestriction().stream().filter(ar ->
                     isValidCountry(ar.getSite())).map(ar ->
                     createProductRestrictionsAgeRestriction(ar)).collect(Collectors.toList()));
+
+            if (productRestrictions.getAgeRestriction() == null || productRestrictions.getAgeRestriction().isEmpty()) {
+                productRestrictions = null;
+            }
         }
 
         return productRestrictions;
@@ -108,7 +113,7 @@ public class I0016UpdateParser {
 
         ProductRestrictions.AgeRestriction ageRestriction = new ProductRestrictions.AgeRestriction();
         ageRestriction.setCountry(ProductConstants.iso2DigitCountryCodeMap.get(i0016AgeRestriction.getSite()));
-        ageRestriction.setValue(convertToInteger(trimField(i0016AgeRestriction.getAgeRestrictionCode())));
+        ageRestriction.setValue((int) commonUtils.requiredFieldConversion(i0016AgeRestriction.getAgeRestrictionCode(), "AgeRestrictionCode", Integer.class));
 
         return ageRestriction;
     }

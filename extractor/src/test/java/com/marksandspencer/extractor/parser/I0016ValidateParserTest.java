@@ -10,9 +10,11 @@ import com.marksandspencer.helper.product.ValidationJsonUtils;
 import org.junit.Test;
 
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
+import static junit.framework.TestCase.assertFalse;
 import static junit.framework.TestCase.assertTrue;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNotNull;
@@ -261,5 +263,41 @@ public class I0016ValidateParserTest {
 		assertEquals("EN", resultProductList.get(0).getStrokeDesc().get(0).getLanguage());
 		assertEquals(LoggingConstants.STRING_NOT_DEFINED, resultProductList.get(0).getStrokeDesc().get(0).getDescription());
 		assertTrue(ValidationJsonUtils.getJsonValidationReport(resultProductList.get(0)).isSuccess());
+	}
+
+
+	/**
+	 * Test that Product Restrictions required rules a being met.
+	 *
+	 *
+	 * @throws IOException if cant load schema
+	 * @throws ProcessingException if not proper json
+	 */
+	@Test
+	public void testValidationOfProductWhenMissingRequiredProductRestrictionsAttribute() throws IOException, ProcessingException {
+
+		final I0016Message sapMessage = I0016MessageCreatorHelper.createBareMinimumI0016Message();
+		final List<I0016Message.AgeRestriction> ageRestrictionList = new ArrayList<>();
+		final I0016Message.AgeRestriction ageRestriction = new I0016Message.AgeRestriction();
+		ageRestriction.setSite("Z102");
+
+		ageRestrictionList.add(ageRestriction);
+
+		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setAgeRestriction(ageRestrictionList);
+
+		List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
+
+		assertEquals(1, resultProductList.get(0).getProductRestrictions().getAgeRestriction().size());
+
+		assertFalse(ValidationJsonUtils.getJsonValidationReport(resultProductList.get(0)).isSuccess());
+
+		ageRestriction.setAgeRestrictionCode("18");
+
+		resultProductList = i0016UpdateParser.parseMessage(sapMessage);
+
+		assertEquals(1, resultProductList.get(0).getProductRestrictions().getAgeRestriction().size());
+
+		assertTrue(ValidationJsonUtils.getJsonValidationReport(resultProductList.get(0)).isSuccess());
+
 	}
 }
