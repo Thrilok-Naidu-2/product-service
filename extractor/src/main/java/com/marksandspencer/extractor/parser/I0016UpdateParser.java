@@ -97,10 +97,10 @@ public class I0016UpdateParser {
     private ProductRestrictions createProductRestrictions(final I0016Message.Article article) {
         ProductRestrictions productRestrictions = null;
 
-        if (notEmptyCollection(article.getAgeRestriction())) {
+        if (notEmptyCollection(article.getDemandPlanningAndAgeRestriction())) {
             productRestrictions = new ProductRestrictions();
-            productRestrictions.setAgeRestriction(article.getAgeRestriction().stream().filter(ar ->
-                    isValidCountry(ar.getSite())).map(ar ->
+            productRestrictions.setAgeRestriction(article.getDemandPlanningAndAgeRestriction().stream().filter(ar ->
+                    isValidCountry(ar.getCountry())).map(ar ->
                     createProductRestrictionsAgeRestriction(ar)).collect(Collectors.toList()));
 
             if (productRestrictions.getAgeRestriction() == null || productRestrictions.getAgeRestriction().isEmpty()) {
@@ -111,10 +111,10 @@ public class I0016UpdateParser {
         return productRestrictions;
     }
 
-    private ProductRestrictions.AgeRestriction createProductRestrictionsAgeRestriction(I0016Message.AgeRestriction i0016AgeRestriction) {
+    private ProductRestrictions.AgeRestriction createProductRestrictionsAgeRestriction(I0016Message.DemandPlanningAndAgeRestriction i0016AgeRestriction) {
 
         ProductRestrictions.AgeRestriction ageRestriction = new ProductRestrictions.AgeRestriction();
-        ageRestriction.setCountry(ProductConstants.iso2DigitCountryCodeMap.get(i0016AgeRestriction.getSite()));
+        ageRestriction.setCountry(ProductConstants.iso2DigitCountryCodeMap.get(i0016AgeRestriction.getCountry()));
         ageRestriction.setValue((int) commonUtils.requiredFieldConversion(i0016AgeRestriction.getAgeRestrictionCode(), "AgeRestrictionCode", Integer.class));
 
         return ageRestriction;
@@ -219,7 +219,7 @@ public class I0016UpdateParser {
         // If barcode indicator comes as "X" or x set as true , else set as false
         product.setBarcodeIndicator(StringUtils.equalsIgnoreCase(article.getBarcodeIndicator() , "X"));
         product.setBaseTradeItemFormat(parseBaseTradeItemFormat(article.getBaseUoM()));
-        product.setDemandPlanning(parseDemandPlanning(article.getDemandPlanning()));
+        product.setDemandPlanning(parseDemandPlanning(article.getDemandPlanningAndAgeRestriction()));
         product.setStrokeDesc(createStrokeDescriptions(article));
 
         if (StringUtils.isNotBlank(article.getTotalShelfLife())) {
@@ -342,7 +342,7 @@ public class I0016UpdateParser {
         return hierarchyLevel8;
     }
 
-    private List<Product.DemandPlanning> parseDemandPlanning(final List<I0016Message.DemandPlanning> unparsedDemandPlanning) {
+    private List<Product.DemandPlanning> parseDemandPlanning(final List<I0016Message.DemandPlanningAndAgeRestriction> unparsedDemandPlanning) {
         if (unparsedDemandPlanning == null) {
             return new ArrayList<Product.DemandPlanning>(0);
         }
@@ -358,7 +358,7 @@ public class I0016UpdateParser {
      *      xml values for demand planning object
      * @return null if no status/date else create object
      */
-    private Product.DemandPlanning createProductDemandPlanning(final I0016Message.DemandPlanning demandPlanning) {
+    private Product.DemandPlanning createProductDemandPlanning(final I0016Message.DemandPlanningAndAgeRestriction demandPlanning) {
         final Product.DemandPlanning productDemandPlanning = new Product.DemandPlanning();
         // we only get to this point if country is valid
         productDemandPlanning.setCountry(ProductConstants.iso2DigitCountryCodeMap.get(demandPlanning.getCountry()));

@@ -57,7 +57,7 @@ public class I0016MessageCreatorHelper {
         article.setSeason(createSeasons());
         article.setPeriodIndicator("M");
         article.setTotalShelfLife("10");
-        article.setDemandPlanning(createDemandPlanning());
+        article.setDemandPlanningAndAgeRestriction(createDemandPlanning());
         return article;
     }
 
@@ -82,11 +82,11 @@ public class I0016MessageCreatorHelper {
         return seasons;
     }
 
-    public static List<I0016Message.DemandPlanning> createDemandPlanning() {
-        List<I0016Message.DemandPlanning> demandPlanning = new ArrayList<>(3);
-        demandPlanning.add(new I0016Message.DemandPlanning("Z100", "ND", "20161114"));
-        demandPlanning.add(new I0016Message.DemandPlanning("Z101", "ND", "20161114"));
-        demandPlanning.add(new I0016Message.DemandPlanning("Z100", "ND", "00000000"));
+    public static List<I0016Message.DemandPlanningAndAgeRestriction> createDemandPlanning() {
+        List<I0016Message.DemandPlanningAndAgeRestriction> demandPlanning = new ArrayList<>(3);
+        demandPlanning.add(new I0016Message.DemandPlanningAndAgeRestriction("Z100", "ND", "20161114"));
+        demandPlanning.add(new I0016Message.DemandPlanningAndAgeRestriction("Z101", "ND", "20161114"));
+        demandPlanning.add(new I0016Message.DemandPlanningAndAgeRestriction("Z100", "ND", "00000000"));
         return demandPlanning;
     }
 

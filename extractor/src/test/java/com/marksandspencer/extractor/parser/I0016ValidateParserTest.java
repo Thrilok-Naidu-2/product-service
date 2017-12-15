@@ -287,19 +287,19 @@ public class I0016ValidateParserTest {
 	public void testValidationOfProductWhenMissingRequiredProductRestrictionsAttribute() throws IOException, ProcessingException {
 
 		final I0016Message sapMessage = I0016MessageCreatorHelper.createBareMinimumI0016Message();
-		final List<I0016Message.AgeRestriction> ageRestrictionList = new ArrayList<>();
-		final I0016Message.AgeRestriction ageRestriction = new I0016Message.AgeRestriction();
-		ageRestriction.setSite("Z102");
+		final List<I0016Message.DemandPlanningAndAgeRestriction> ageRestrictionList = new ArrayList<>();
+		final I0016Message.DemandPlanningAndAgeRestriction ageRestriction = new I0016Message.DemandPlanningAndAgeRestriction();
+		ageRestriction.setCountry("Z102");
 
 		ageRestrictionList.add(ageRestriction);
 
-		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setAgeRestriction(ageRestrictionList);
+		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setDemandPlanningAndAgeRestriction(ageRestrictionList);
 
 		List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
 
 		assertEquals(1, resultProductList.get(0).getProductRestrictions().getAgeRestriction().size());
 
-		assertFalse(ValidationJsonUtils.getJsonValidationReport(resultProductList.get(0)).isSuccess());
+		assertFalse(validationJsonUtils.getJsonValidationReport(resultProductList.get(0)).isSuccess());
 
 		ageRestriction.setAgeRestrictionCode("18");
 
@@ -307,7 +307,7 @@ public class I0016ValidateParserTest {
 
 		assertEquals(1, resultProductList.get(0).getProductRestrictions().getAgeRestriction().size());
 
-		assertTrue(ValidationJsonUtils.getJsonValidationReport(resultProductList.get(0)).isSuccess());
+		assertTrue(validationJsonUtils.getJsonValidationReport(resultProductList.get(0)).isSuccess());
 
 	}
 }

@@ -187,10 +187,7 @@ public class I0016Message {
         private String periodIndicator;
 
         @XStreamImplicit(itemFieldName = "Site")
-        private List<DemandPlanning> demandPlanning;
-
-        @XStreamImplicit(itemFieldName = "Site")
-        private List<AgeRestriction> ageRestriction;
+        private List<DemandPlanningAndAgeRestriction> demandPlanningAndAgeRestriction;
 
         @XStreamAlias("NetContents")
         private String netContents;
@@ -424,12 +421,12 @@ public class I0016Message {
             this.periodIndicator = periodIndicator;
         }
 
-        public List<DemandPlanning> getDemandPlanning() {
-            return demandPlanning;
+        public List<DemandPlanningAndAgeRestriction> getDemandPlanningAndAgeRestriction() {
+            return demandPlanningAndAgeRestriction;
         }
 
-        public void setDemandPlanning(List<DemandPlanning> demandPlanning) {
-            this.demandPlanning = demandPlanning;
+        public void setDemandPlanningAndAgeRestriction(List<DemandPlanningAndAgeRestriction> demandPlanningAndAgeRestriction) {
+            this.demandPlanningAndAgeRestriction = demandPlanningAndAgeRestriction;
         }
 
         public String getNetContents() {
@@ -454,14 +451,6 @@ public class I0016Message {
 
         public void setTax(List<Tax> tax) {
             this.tax = tax;
-        }
-
-        public List<AgeRestriction> getAgeRestriction() {
-            return ageRestriction;
-        }
-
-        public void setAgeRestriction(List<AgeRestriction> ageRestriction) {
-            this.ageRestriction = ageRestriction;
         }
 
         public String getDisplayMethod() {
@@ -1011,7 +1000,7 @@ public class I0016Message {
 
     }
 
-    public static class DemandPlanning {
+    public static class DemandPlanningAndAgeRestriction {
         @XStreamAlias("Site")
         private String country;
 
@@ -1021,10 +1010,16 @@ public class I0016Message {
         @XStreamAlias("EstimationDate")
         private String activationDate;
 
-        public DemandPlanning(final String country, final String status, final String activationDate) {
+        @XStreamAlias("AgeRestrictionCode")
+        private String ageRestrictionCode;
+
+        public DemandPlanningAndAgeRestriction(final String country, final String status, final String activationDate) {
             this.setCountry(country);
             this.setStatus(status);
             this.setActivationDate(activationDate);
+        }
+
+        public DemandPlanningAndAgeRestriction() {
         }
 
         public String getCountry() {
@@ -1051,23 +1046,6 @@ public class I0016Message {
             this.activationDate = activationDate;
         }
 
-    }
-
-    public static class AgeRestriction {
-        @XStreamAlias("Site")
-        private String site;
-
-        @XStreamAlias("AgeRestrictionCode")
-        private String ageRestrictionCode;
-
-        public String getSite() {
-            return site;
-        }
-
-        public void setSite(String site) {
-            this.site = site;
-        }
-
         public String getAgeRestrictionCode() {
             return ageRestrictionCode;
         }
@@ -1075,5 +1053,6 @@ public class I0016Message {
         public void setAgeRestrictionCode(String ageRestrictionCode) {
             this.ageRestrictionCode = ageRestrictionCode;
         }
+
     }
 }
