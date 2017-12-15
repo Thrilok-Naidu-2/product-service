@@ -17,7 +17,7 @@ import com.marksandspencer.extractor.domain.persistence.Version;
 import com.marksandspencer.helper.product.ParserUtils;
 import com.marksandspencer.utils.logging.LoggingConstants;
 import com.marksandspencer.utils.xstream.CommonUtils;
-import org.apache.commons.lang.StringUtils;
+import org.apache.commons.lang3.StringUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.slf4j.MDC;
@@ -35,7 +35,7 @@ import java.util.stream.Collectors;
 import static com.marksandspencer.utils.datetime.DateParserUtils.formatDate;
 import static com.marksandspencer.utils.xstream.CommonUtils.notEmptyCollection;
 import static com.marksandspencer.utils.xstream.CommonUtils.trimField;
-import static org.apache.commons.lang.StringUtils.isBlank;
+import static org.apache.commons.lang3.StringUtils.isBlank;
 
 @Component
 public class I0016UpdateParser {

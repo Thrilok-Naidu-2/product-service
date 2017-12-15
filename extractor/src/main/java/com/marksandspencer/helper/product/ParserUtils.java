@@ -2,7 +2,7 @@ package com.marksandspencer.helper.product;
 
 import com.marksandspencer.extractor.domain.kafka.I0016Message;
 import com.marksandspencer.extractor.domain.kafka.ProductConstants;
-import org.apache.commons.lang.StringUtils;
+import org.apache.commons.lang3.StringUtils;
 
 import java.util.Collections;
 import java.util.List;
@@ -10,7 +10,7 @@ import java.util.List;
 import static com.marksandspencer.utils.xstream.CommonUtils.notEmptyCollection;
 
 /*
- * Utitlity File to hold all common business methods
+ * Utility File to hold all common business methods
  */
 public class ParserUtils {
 
