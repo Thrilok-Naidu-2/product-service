@@ -71,17 +71,17 @@ dependencies {
     compile "com.thoughtworks.xstream:xstream:1.4.10"
     compile "org.springframework.kafka:spring-kafka:1.2.2.RELEASE"
     compile "org.springframework.kafka:spring-kafka-test:1.2.2.RELEASE"
-    compile "com.marksandspencer:common-utils:0.1"
+    compile "com.marksandspencer:common-utils:0.4"
     compile "com.microsoft.azure:azure-eventhubs:0.15.1"
 
     testCompile "org.springframework.boot:spring-boot-starter-test"
     testCompile "io.rest-assured:spring-mock-mvc:3.0.2"
     testCompile "io.rest-assured:json-schema-validator:3.0.2"
     testCompile "junit:junit:4.12"
-    testCompile "de.flapdoodle.embed:de.flapdoodle.embed.mongo:1.50.0"
 
     acceptanceTestCompile "io.rest-assured:rest-assured:3.0.2"
     integrationTestCompile "com.github.tomakehurst:wiremock:2.3.1"
+    integrationTestCompile "de.flapdoodle.embed:de.flapdoodle.embed.mongo:1.50.0"
 }
 
 def lookupDockerHost() {

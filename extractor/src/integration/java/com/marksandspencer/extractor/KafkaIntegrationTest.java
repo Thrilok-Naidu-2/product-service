@@ -5,7 +5,7 @@ import com.marksandspencer.extractor.domain.persistence.Product;
 import com.marksandspencer.extractor.kafka.Listener;
 import com.marksandspencer.extractor.parser.KafkaMessageParser;
 import com.marksandspencer.extractor.repository.ProductRepository;
-import com.marksandspencer.helper.file.FileUtils;
+import com.marksandspencer.utils.files.FileUtils;
 import org.junit.After;
 import org.junit.BeforeClass;
 import org.junit.ClassRule;
