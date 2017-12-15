@@ -2,14 +2,8 @@ package com.marksandspencer.product.repository;
 
 import com.marksandspencer.product.domain.Group;
 import com.marksandspencer.product.domain.Product;
-import com.marksandspencer.product.repository.cube.CubeResponseHandler;
-import com.marksandspencer.product.repository.cube.CubeUtils;
-import com.microsoft.azure.documentdb.DocumentClient;
-import com.microsoft.azure.documentdb.DocumentClientException;
 import com.mongodb.BasicDBObject;
-import org.json.JSONObject;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.Pageable;
@@ -23,7 +17,6 @@ import org.springframework.data.mongodb.core.query.Query;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Map;
 
 import static org.apache.commons.lang3.StringUtils.isNotEmpty;
 import static org.springframework.data.mongodb.core.aggregation.Aggregation.group;
@@ -53,9 +46,6 @@ public class ProductRepositoryImpl implements ProductRepositoryGrouping, Product
 
     private static final String PRODUCT_FIELD_STATUS = "status";
 
-    @Value("${spring.data.mongodb.documentDb}")
-    private Boolean isDocumentDb;
-
     private final MongoTemplate mongoTemplate;
 
     private static final String DOLLAR = "$";
@@ -79,26 +69,18 @@ public class ProductRepositoryImpl implements ProductRepositoryGrouping, Product
     private static final String PRODUCT_IDS_LABEL = "productIds";
 
     @Autowired
-    private DocumentClient documentClient;
-
-    private static final String STORED_PROCEDURE_GROUPING_ID = "cube";
-
-    private static final String FIELD_ID = "_id";
-
-    @Autowired
     public ProductRepositoryImpl(final MongoTemplate mongoTemplate) {
         this.mongoTemplate = mongoTemplate;
     }
 
     @Override
-    public List<Group> findGroupsByGroupingWithAttributeWithOptionalFilterInDatabase(final String grouping, final String searchAttribute, final List<String> searchValues, final String filter, final String filterValue) throws DocumentClientException {
-        return isDocumentDb ? findGroupsByGroupingWithAttributeWithOptionalFilterInDocumentDb(grouping, null, searchAttribute, searchValues, filter, filterValue) : findGroupsByGroupingWithAttributeWithOptionalFilter(grouping, searchAttribute, searchValues, filter, filterValue);
+    public List<Group> findGroupsByGroupingWithAttributeWithOptionalFilterInDatabase(final String grouping, final String searchAttribute, final List<String> searchValues, final String filter, final String filterValue) {
+        return findGroupsByGroupingWithAttributeWithOptionalFilter(grouping, searchAttribute, searchValues, filter, filterValue);
     }
 
     @Override
-    public List<Group> findNestedGroupsByGroupingsWithAttributeWithOptionalFilterInDatabase(final String topGrouping, final String nestedGrouping, final String searchAttribute, final List<String> searchValues, final String filter, final String filterValue) throws DocumentClientException {
-        return isDocumentDb ? findGroupsByGroupingWithAttributeWithOptionalFilterInDocumentDb(topGrouping, nestedGrouping, searchAttribute, searchValues, filter, filterValue)
-                : findNestedGroupsByGroupingsWithAttributeWithOptionalFilter(topGrouping, nestedGrouping, searchAttribute, searchValues, filter, filterValue);
+    public List<Group> findNestedGroupsByGroupingsWithAttributeWithOptionalFilterInDatabase(final String topGrouping, final String nestedGrouping, final String searchAttribute, final List<String> searchValues, final String filter, final String filterValue) {
+        return findNestedGroupsByGroupingsWithAttributeWithOptionalFilter(topGrouping, nestedGrouping, searchAttribute, searchValues, filter, filterValue);
     }
 
     @Override
@@ -142,25 +124,6 @@ public class ProductRepositoryImpl implements ProductRepositoryGrouping, Product
         PageImpl<Product> page = new PageImpl<Product>(products, pageable, total);
 
         return page;
-    }
-
-    /**
-     * For environments where DocumentDB is used, some (fairly standard) MongoDB functionality can't be used,
-     * so we have to go with a different implementation - for now. When that functionality is enabled for
-     * DocumentDB this can be scrapped.
-     * Group product IDs by up to 2 groupings, with mandatory filter of the given multiple attribute values and an
-     * optional filter of a given single attribute value.
-     */
-    public List<Group> findGroupsByGroupingWithAttributeWithOptionalFilterInDocumentDb(final String topGrouping, final String nestedGrouping, final String searchAttribute, final List<String> searchValues, final String filterAttribute, final String filterValue) throws DocumentClientException {
-        // attributes to group by
-        final List<Map<String, Object>> dimensions = CubeUtils.getDimensions(topGrouping, nestedGrouping);
-        // attributes to return
-        final List<Map<String, Object>> metrics = CubeUtils.getMetrics(FIELD_ID);
-        // filter on those attributes
-        final String filterQuery = CubeUtils.getFilterQuery(searchAttribute, searchValues, filterAttribute, filterValue);
-
-        final JSONObject response = CubeUtils.executeStoredProcedure(documentClient, STORED_PROCEDURE_GROUPING_ID, dimensions, metrics, filterQuery);
-        return CubeResponseHandler.transformResponseWithNestedGroups(response, topGrouping, nestedGrouping);
     }
 
     /**
