@@ -7,7 +7,7 @@ import com.marksandspencer.helper.converter.CustomStringConverter;
 import com.marksandspencer.helper.date.CustomInstantConverter;
 import com.marksandspencer.helper.date.LocalDateConverter;
 import com.marksandspencer.helper.date.LocalDateTimeConverter;
-import com.marksandspencer.location.service.EventHubService;
+import com.marksandspencer.common.service.EventHubService;
 import com.mongodb.MongoClientOptions;
 import com.thoughtworks.xstream.XStream;
 import com.thoughtworks.xstream.io.xml.StaxDriver;
@@ -54,11 +54,9 @@ public class ApplicationConfig extends WebMvcConfigurerAdapter {
 	@Bean
 	public EventHubService eventHubService(@Value("${eventhub.sasKey}") final String sasKey,
 	                                       @Value("${eventhub.sasKeyName}") final String sasKeyName,
-	                                       @Value("${eventhub.storageAccountName}") final String storageAccountName,
-	                                       @Value("${eventhub.storageAccountKey}") final String storageAccountKey,
 	                                       @Value("${eventhub.nameSpaceName}") final String nameSpaceName,
 	                                       @Value("${eventhub.eventHubName}") final String eventHubName) {
-		return new EventHubService(sasKey, sasKeyName, storageAccountName, storageAccountKey, nameSpaceName, eventHubName);
+		return new EventHubService(sasKey, sasKeyName, nameSpaceName, eventHubName);
 	}
 
 	@Bean

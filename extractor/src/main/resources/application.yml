@@ -38,10 +38,11 @@ kafka:
     baseProductUrl: product-service-local.dev.platform.mnscorp.net
 
 eventhub:
-  sasKeyName: mfs
-  storageAccountName: centralservices
-  nameSpaceName: pot-eventhub
-  eventHubName: central-pot-eventhub
+  sendEvents: true
+  sasKeyName: es
+  storageAccountName: es-dev-eventhub
+  nameSpaceName: es-eventhub
+  eventHubName: es-eventhub
 parser:
   I0016:
     itemIdHierarchyLevel: "08"
@@ -61,8 +62,10 @@ kafka:
   handler:
     baseProductUrl: product-service.dev.platform.mnscorp.net
 
+
 mocked:
   data: true
+
 
 ---
 spring:
