@@ -1,7 +1,7 @@
 package com.marksandspencer.extractor.configuration;
 
+import com.marksandspencer.common.service.EventHubService;
 import com.marksandspencer.extractor.domain.kafka.I0016Message;
-import com.marksandspencer.location.service.EventHubService;
 import com.marksandspencer.utils.json.util.ValidationJsonUtils;
 import com.marksandspencer.utils.xstream.XStreamFactory;
 import com.mongodb.MongoClientOptions;
@@ -39,11 +39,9 @@ public class ApplicationConfig extends WebMvcConfigurerAdapter {
 	@Bean
 	public EventHubService eventHubService(@Value("${eventhub.sasKey}") final String sasKey,
 	                                       @Value("${eventhub.sasKeyName}") final String sasKeyName,
-	                                       @Value("${eventhub.storageAccountName}") final String storageAccountName,
-	                                       @Value("${eventhub.storageAccountKey}") final String storageAccountKey,
 	                                       @Value("${eventhub.nameSpaceName}") final String nameSpaceName,
 	                                       @Value("${eventhub.eventHubName}") final String eventHubName) {
-		return new EventHubService(sasKey, sasKeyName, storageAccountName, storageAccountKey, nameSpaceName, eventHubName);
+		return new EventHubService(sasKey, sasKeyName, nameSpaceName, eventHubName);
 	}
 
 	@Bean

@@ -49,6 +49,10 @@ public class KafkaIntegrationTest {
 
     private static final String FILE_NAME_PRODUCT_NO_INTL_ARTICLE_NO = "sample-product-no-intl-article-no.xml";
 
+    private static final String FILE_NAME_STATUS_04 = "sample-product-status-04.xml";
+
+    private static final String FILE_NAME_STATUS_05 = "sample-product-status-05.xml";
+
     @Value("${kafka.topic}")
     private String topic;
 
@@ -84,7 +88,9 @@ public class KafkaIntegrationTest {
     @After
     public void tearDown() {
         final Set<String> ids = getUniqueProductIdsFromMessages();
+
         for (String id : ids) {
+            //System.out.println("id to be deleted is :" + id);
             productRepository.delete(id);
         }
     }
@@ -164,6 +170,17 @@ public class KafkaIntegrationTest {
         processMessagesIntoProducts();
 
         assertNumberOfRepositoryDeletions(1);
+    }
+
+    @Test
+    public void shouldSendUpdateEvent() throws InterruptedException {
+        addMessageFromFile(FILE_NAME_STATUS_04);
+        addMessageFromFile(FILE_NAME_STATUS_05);
+
+        processMessagesIntoProducts();
+
+        assertNumberOfRepositoryUpdates(1);
+        //TODO - assert that the eventhub has been called
     }
 
     private void assertNumberOfRepositoryUpdates(final int expectedUpdates) throws InterruptedException {
