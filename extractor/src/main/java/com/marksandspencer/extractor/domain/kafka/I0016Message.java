@@ -187,7 +187,7 @@ public class I0016Message {
         private String periodIndicator;
 
         @XStreamImplicit(itemFieldName = "Site")
-        private List<DemandPlanningAndAgeRestriction> demandPlanningAndAgeRestriction;
+        private List<Site> site;
 
         @XStreamAlias("NetContents")
         private String netContents;
@@ -421,12 +421,12 @@ public class I0016Message {
             this.periodIndicator = periodIndicator;
         }
 
-        public List<DemandPlanningAndAgeRestriction> getDemandPlanningAndAgeRestriction() {
-            return demandPlanningAndAgeRestriction;
+        public List<Site> getSite() {
+            return site;
         }
 
-        public void setDemandPlanningAndAgeRestriction(List<DemandPlanningAndAgeRestriction> demandPlanningAndAgeRestriction) {
-            this.demandPlanningAndAgeRestriction = demandPlanningAndAgeRestriction;
+        public void setSite(List<Site> site) {
+            this.site = site;
         }
 
         public String getNetContents() {
@@ -1000,7 +1000,7 @@ public class I0016Message {
 
     }
 
-    public static class DemandPlanningAndAgeRestriction {
+    public static class Site {
         @XStreamAlias("Site")
         private String country;
 
@@ -1013,13 +1013,13 @@ public class I0016Message {
         @XStreamAlias("AgeRestrictionCode")
         private String ageRestrictionCode;
 
-        public DemandPlanningAndAgeRestriction(final String country, final String status, final String activationDate) {
+        public Site(final String country, final String status, final String activationDate) {
             this.setCountry(country);
             this.setStatus(status);
             this.setActivationDate(activationDate);
         }
 
-        public DemandPlanningAndAgeRestriction() {
+        public Site() {
         }
 
         public String getCountry() {

@@ -287,13 +287,13 @@ public class I0016ValidateParserTest {
 	public void testValidationOfProductWhenMissingRequiredProductRestrictionsAttribute() throws IOException, ProcessingException {
 
 		final I0016Message sapMessage = I0016MessageCreatorHelper.createBareMinimumI0016Message();
-		final List<I0016Message.DemandPlanningAndAgeRestriction> ageRestrictionList = new ArrayList<>();
-		final I0016Message.DemandPlanningAndAgeRestriction ageRestriction = new I0016Message.DemandPlanningAndAgeRestriction();
+		final List<I0016Message.Site> ageRestrictionList = new ArrayList<>();
+		final I0016Message.Site ageRestriction = new I0016Message.Site();
 		ageRestriction.setCountry("Z102");
 
 		ageRestrictionList.add(ageRestriction);
 
-		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setDemandPlanningAndAgeRestriction(ageRestrictionList);
+		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setSite(ageRestrictionList);
 
 		List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
 
