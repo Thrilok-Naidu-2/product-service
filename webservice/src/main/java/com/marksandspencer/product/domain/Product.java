@@ -50,6 +50,7 @@ import java.util.List;
         "groups",
         "strokeDesc",
         "storeDisplaySales",
+        "productRestrictions",
         "freshChilled"
         })
 /*
@@ -146,6 +147,9 @@ public class Product {
 
     @JsonProperty
     private StoreDisplaySales storeDisplaySales;
+
+    @JsonProperty
+    private ProductRestrictions productRestrictions;
 
     @JsonProperty
     private FreshChilled freshChilled;
@@ -358,6 +362,14 @@ public class Product {
         this.storeDisplaySales = storeDisplaySales;
     }
 
+    public ProductRestrictions getProductRestrictions() {
+        return productRestrictions;
+    }
+
+    public void setProductRestrictions(ProductRestrictions productRestrictions) {
+        this.productRestrictions = productRestrictions;
+    }
+
     public FreshChilled getFreshChilled() {
         return freshChilled;
     }
@@ -405,6 +417,7 @@ public class Product {
                 .append(tax, product.tax)
                 .append(strokeDesc, product.strokeDesc)
                 .append(storeDisplaySales, product.storeDisplaySales)
+                .append(productRestrictions, product.productRestrictions)
                 .append(freshChilled, product.freshChilled)
                 .isEquals();
     }
@@ -438,6 +451,7 @@ public class Product {
                 .append(tax)
                 .append(strokeDesc)
                 .append(storeDisplaySales)
+                .append(productRestrictions)
                 .append(freshChilled)
                 .toHashCode();
     }
@@ -471,6 +485,7 @@ public class Product {
                 + ", groups" + groups + '\''
                 + ", strokeDesc" + strokeDesc + '\''
                 + ", storeDisplaySales" + storeDisplaySales + '\''
+                + ", productRestrictions" + productRestrictions + '\''
                 + ", freshChilled" + freshChilled + '\''
                 + '}';
     }

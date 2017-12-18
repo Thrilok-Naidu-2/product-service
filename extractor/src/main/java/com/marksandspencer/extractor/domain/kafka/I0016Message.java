@@ -187,7 +187,7 @@ public class I0016Message {
         private String periodIndicator;
 
         @XStreamImplicit(itemFieldName = "Site")
-        private List<DemandPlanning> demandPlanning;
+        private List<Site> site;
 
         @XStreamAlias("NetContents")
         private String netContents;
@@ -427,12 +427,12 @@ public class I0016Message {
             this.periodIndicator = periodIndicator;
         }
 
-        public List<DemandPlanning> getDemandPlanning() {
-            return demandPlanning;
+        public List<Site> getSite() {
+            return site;
         }
 
-        public void setDemandPlanning(List<DemandPlanning> demandPlanning) {
-            this.demandPlanning = demandPlanning;
+        public void setSite(List<Site> site) {
+            this.site = site;
         }
 
         public String getNetContents() {
@@ -1022,7 +1022,7 @@ public class I0016Message {
 
     }
 
-    public static class DemandPlanning {
+    public static class Site {
         @XStreamAlias("Site")
         private String country;
 
@@ -1032,10 +1032,16 @@ public class I0016Message {
         @XStreamAlias("EstimationDate")
         private String activationDate;
 
-        public DemandPlanning(final String country, final String status, final String activationDate) {
+        @XStreamAlias("AgeRestrictionCode")
+        private String ageRestrictionCode;
+
+        public Site(final String country, final String status, final String activationDate) {
             this.setCountry(country);
             this.setStatus(status);
             this.setActivationDate(activationDate);
+        }
+
+        public Site() {
         }
 
         public String getCountry() {
@@ -1060,6 +1066,14 @@ public class I0016Message {
 
         public void setActivationDate(String activationDate) {
             this.activationDate = activationDate;
+        }
+
+        public String getAgeRestrictionCode() {
+            return ageRestrictionCode;
+        }
+
+        public void setAgeRestrictionCode(String ageRestrictionCode) {
+            this.ageRestrictionCode = ageRestrictionCode;
         }
 
     }

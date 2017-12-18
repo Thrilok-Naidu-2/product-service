@@ -141,6 +141,12 @@ public class ProductServiceTest {
 
 	private static final String COUNTRY_GB = "GB";
 
+	private static final String COUNTRY_BE = "BE";
+
+	private static final String COUNTRY_IE = "IE";
+
+	private static final String COUNTRY_FR = "FR";
+
 	private static final String CATEGORY_MWST = "MWST";
 
 	private static final String ONE = "1";
@@ -191,6 +197,10 @@ public class ProductServiceTest {
 		assertThat(product.getStrokeDesc().get(0).getLanguage(), is("EN"));
 		assertThat(product.getStrokeDesc().get(0).getDescription(), is("PANA PTX60 H/THEA"));
 		assertThat(product.getStoreDisplaySales().getDisplayMethod(), is(StoreDisplaySales.DisplayMethod.UNIT));
+        assertThat(product.getProductRestrictions().getAgeRestriction().get(0).getCountry(), is(COUNTRY_BE));
+        assertThat(product.getProductRestrictions().getAgeRestriction().get(1).getCountry(), is(COUNTRY_GB));
+        assertThat(product.getProductRestrictions().getAgeRestriction().get(2).getCountry(), is(COUNTRY_IE));
+        assertThat(product.getProductRestrictions().getAgeRestriction().get(3).getCountry(), is(COUNTRY_FR));
 		assertThat(product.getFreshChilled().getCatchweightType(), is(ProductEnums.CatchweightType.CATCHWEIGHT));
 		assertThat(product.getFreshChilled().isTillcard(), is(true));
 		assertThat(product.getFreshChilled().isTypeCode(), is(false));
