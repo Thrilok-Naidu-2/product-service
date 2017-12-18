@@ -127,6 +127,26 @@
   "groups": {
     "order": "DepositPaid"
   },
+  "productRestrictions" : {
+    "ageRestriction" : [
+      {
+        "country" : "BE",
+        "value" : 1
+      },
+      {
+        "country" : "GB",
+        "value" : 2
+      },
+      {
+        "country" : "IE",
+        "value" : 0
+      },
+      {
+        "country" : "FR",
+        "value" : 0
+      }
+    ]
+  },
   "tax" : [
     {
       "country" : "AT",

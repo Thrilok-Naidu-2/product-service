@@ -21,7 +21,7 @@ public class ProductConstants {
 
     public static final Map<String, ProductEnums.AssortmentListType> assortmentListTypeMap;
 
-    public static final Map<String, String> demandPlanningCountryMap;
+    public static final Map<String, String> iso2DigitCountryCodeMap;
 
     public static final Map<String, ProductEnums.DemandPlanningStatus> demandPlanningStatusMap;
 
@@ -95,13 +95,13 @@ public class ProductConstants {
         assortmentListTypes.put("C", ProductEnums.AssortmentListType.OUTLET);
         assortmentListTypeMap = Collections.unmodifiableMap(assortmentListTypes);
 
-        final Map<String, String> demandPlanningCountries = new HashMap<>();
-        demandPlanningCountries.put("Z102", "GB");
-        demandPlanningCountries.put("Z106", "IE");
-        demandPlanningCountries.put("Z113", "FR");
-        demandPlanningCountries.put("Z117", "NL");
-        demandPlanningCountries.put("Z139", "BE");
-        demandPlanningCountryMap = Collections.unmodifiableMap(demandPlanningCountries);
+        final Map<String, String> iso2DigitCountryCode = new HashMap<>();
+        iso2DigitCountryCode.put("Z102", "GB");
+        iso2DigitCountryCode.put("Z106", "IE");
+        iso2DigitCountryCode.put("Z113", "FR");
+        iso2DigitCountryCode.put("Z117", "NL");
+        iso2DigitCountryCode.put("Z139", "BE");
+        iso2DigitCountryCodeMap = Collections.unmodifiableMap(iso2DigitCountryCode);
 
         final Map<String, ProductEnums.DemandPlanningStatus> demandPlanningStatues = new HashMap<>();
         demandPlanningStatues.put("Z1", ProductEnums.DemandPlanningStatus.ACTIVE);

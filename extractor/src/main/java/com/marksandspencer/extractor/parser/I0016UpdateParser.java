@@ -95,10 +95,29 @@ public class I0016UpdateParser {
     }
 
     private ProductRestrictions createProductRestrictions(final I0016Message.Article article) {
-        final ProductRestrictions productRestrictions = new ProductRestrictions();
+        ProductRestrictions productRestrictions = null;
 
-        productRestrictions.setAlcoholIndicator(article.containsAlcohol());
+        if (notEmptyCollection(article.getSite())) {
+            productRestrictions = new ProductRestrictions();
+            productRestrictions.setAgeRestriction(article.getSite().stream().filter(ar ->
+                    isValidCountry(ar.getCountry())).map(ar ->
+                    createProductRestrictionsAgeRestriction(ar)).collect(Collectors.toList()));
+
+            if (productRestrictions.getAgeRestriction() == null || productRestrictions.getAgeRestriction().isEmpty()) {
+                productRestrictions = null;
+            }
+        }
+
         return productRestrictions;
+    }
+
+    private ProductRestrictions.AgeRestriction createProductRestrictionsAgeRestriction(I0016Message.Site i0016AgeRestriction) {
+
+        ProductRestrictions.AgeRestriction ageRestriction = new ProductRestrictions.AgeRestriction();
+        ageRestriction.setCountry(ProductConstants.iso2DigitCountryCodeMap.get(i0016AgeRestriction.getCountry()));
+        ageRestriction.setValue((int) commonUtils.requiredFieldConversion(i0016AgeRestriction.getAgeRestrictionCode(), "AgeRestrictionCode", Integer.class));
+
+        return ageRestriction;
     }
 
     private ProductGroups createProductGroups(final I0016Message.Article article) {
@@ -200,7 +219,7 @@ public class I0016UpdateParser {
         // If barcode indicator comes as "X" or x set as true , else set as false
         product.setBarcodeIndicator(StringUtils.equalsIgnoreCase(article.getBarcodeIndicator() , "X"));
         product.setBaseTradeItemFormat(parseBaseTradeItemFormat(article.getBaseUoM()));
-        product.setDemandPlanning(parseDemandPlanning(article.getDemandPlanning()));
+        product.setDemandPlanning(parseDemandPlanning(article.getSite()));
         product.setStrokeDesc(createStrokeDescriptions(article));
 
         if (StringUtils.isNotBlank(article.getTotalShelfLife())) {
@@ -269,7 +288,7 @@ public class I0016UpdateParser {
 
 		return ProductConstants.productCategoryMap.get(articleCategory);
 	}
-    
+
 	/**
 	 * Product Type is a required attribute so we want to set a default value and log if it is missing.
 	 *
@@ -323,7 +342,7 @@ public class I0016UpdateParser {
         return hierarchyLevel8;
     }
 
-    private List<Product.DemandPlanning> parseDemandPlanning(final List<I0016Message.DemandPlanning> unparsedDemandPlanning) {
+    private List<Product.DemandPlanning> parseDemandPlanning(final List<I0016Message.Site> unparsedDemandPlanning) {
         if (unparsedDemandPlanning == null) {
             return new ArrayList<Product.DemandPlanning>(0);
         }
@@ -339,10 +358,10 @@ public class I0016UpdateParser {
      *      xml values for demand planning object
      * @return null if no status/date else create object
      */
-    private Product.DemandPlanning createProductDemandPlanning(final I0016Message.DemandPlanning demandPlanning) {
+    private Product.DemandPlanning createProductDemandPlanning(final I0016Message.Site demandPlanning) {
         final Product.DemandPlanning productDemandPlanning = new Product.DemandPlanning();
         // we only get to this point if country is valid
-        productDemandPlanning.setCountry(ProductConstants.demandPlanningCountryMap.get(demandPlanning.getCountry()));
+        productDemandPlanning.setCountry(ProductConstants.iso2DigitCountryCodeMap.get(demandPlanning.getCountry()));
         productDemandPlanning.setDemandPlanningStatus(parseDpStatus(demandPlanning.getStatus()));
         // Only set a date value if there is a valid date from XML.
         if (StringUtils.isNotBlank(demandPlanning.getActivationDate()) && !demandPlanning.getActivationDate().matches("^0*$")) {
@@ -355,7 +374,7 @@ public class I0016UpdateParser {
     }
 
     /**
-     * If status value from xml message is null or blank return null back to the DP object.
+     * If status value from xml message is null or empty return null back to the DP object.
      * It should not save any value if it is null.
      * Else try to map the value, if not found return the NotDefined status.
      *
@@ -372,7 +391,7 @@ public class I0016UpdateParser {
     }
 
     private boolean isValidCountry(String country) {
-        return StringUtils.isNotBlank(country) && ProductConstants.demandPlanningCountryMap.get(country) != null;
+        return StringUtils.isNotBlank(country)  && ProductConstants.iso2DigitCountryCodeMap.get(country) != null;
     }
 
     private Product.ProductLife createProductLife(final I0016Message.Article article) {

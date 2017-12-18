@@ -49,7 +49,8 @@ import java.util.List;
         "tax",
         "groups",
         "strokeDesc",
-        "storeDisplaySales"
+        "storeDisplaySales",
+        "productRestrictions"
         })
 /*
  The @Field annotations are the field names in the Mongo database we want to interact with.
@@ -145,6 +146,9 @@ public class Product {
 
     @JsonProperty
     private StoreDisplaySales storeDisplaySales;
+
+    @JsonProperty
+    private ProductRestrictions productRestrictions;
 
     public ProductGroups getGroups() {
         return groups;
@@ -354,6 +358,14 @@ public class Product {
         this.storeDisplaySales = storeDisplaySales;
     }
 
+    public ProductRestrictions getProductRestrictions() {
+        return productRestrictions;
+    }
+
+    public void setProductRestrictions(ProductRestrictions productRestrictions) {
+        this.productRestrictions = productRestrictions;
+    }
+
     @Override
     public boolean equals(final Object o) {
         if (this == o) {
@@ -393,6 +405,7 @@ public class Product {
                 .append(tax, product.tax)
                 .append(strokeDesc, product.strokeDesc)
                 .append(storeDisplaySales, product.storeDisplaySales)
+                .append(productRestrictions, product.productRestrictions)
                 .isEquals();
     }
 
@@ -425,6 +438,7 @@ public class Product {
                 .append(tax)
                 .append(strokeDesc)
                 .append(storeDisplaySales)
+                .append(productRestrictions)
                 .toHashCode();
     }
 
@@ -457,6 +471,7 @@ public class Product {
                 + ", groups" + groups + '\''
                 + ", strokeDesc" + strokeDesc + '\''
                 + ", storeDisplaySales" + storeDisplaySales + '\''
+                + ", productRestrictions" + productRestrictions + '\''
                 + '}';
     }
 

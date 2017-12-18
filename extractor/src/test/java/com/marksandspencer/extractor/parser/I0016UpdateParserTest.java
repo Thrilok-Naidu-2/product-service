@@ -365,22 +365,6 @@ public class I0016UpdateParserTest {
 	}
 
 	@Test
-	public void shouldHaveTrueAlcoholIndicator() {
-		final I0016Message sapMessage = I0016MessageCreatorHelper.createBareMinimumI0016Message();
-		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setAlcoholPercentage("4.4");
-		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
-		assertTrue(resultProductList.get(0).getProductRestrictions().getAlcoholIndicator());
-	}
-
-	@Test
-	public void shouldHaveFalseAlcoholIndicator() {
-		final I0016Message sapMessage = I0016MessageCreatorHelper.createBareMinimumI0016Message();
-		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setAlcoholPercentage("0.0");
-		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
-		assertFalse(resultProductList.get(0).getProductRestrictions().getAlcoholIndicator());
-	}
-
-	@Test
 	public void shouldAlcoholPercentageBeTrimmed() {
 		final I0016Message sapMessage = I0016MessageCreatorHelper.createBareMinimumI0016Message();
 		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setAlcoholPercentage("0.0 ");
@@ -552,7 +536,7 @@ public class I0016UpdateParserTest {
 	public void shouldNotThrowErrorFromNull() {
 		final I0016Message sapMessage = I0016MessageCreatorHelper.createBareMinimumI0016Message();
 		// This message has no reference to any demand planning attributes so empty list at least is expected.
-		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setDemandPlanning(null);
+		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setSite(null);
 
 		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
 
@@ -562,11 +546,11 @@ public class I0016UpdateParserTest {
 	@Test
 	public void shouldBypassNonmappedCountry() {
 		final I0016Message sapMessage = I0016MessageCreatorHelper.createBareMinimumI0016Message();
-		final List<I0016Message.DemandPlanning> demandPlanningList = new ArrayList<>();
-		final I0016Message.DemandPlanning demandPlanning = new I0016Message.DemandPlanning("Z000", "ACTIVE", "20171001");
+		final List<I0016Message.Site> demandPlanningList = new ArrayList<>();
+		final I0016Message.Site demandPlanning = new I0016Message.Site("Z000", "ACTIVE", "20171001");
 		demandPlanningList.add(demandPlanning);
 
-		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setDemandPlanning(demandPlanningList);
+		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setSite(demandPlanningList);
 
 		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
 
@@ -576,11 +560,11 @@ public class I0016UpdateParserTest {
 	@Test
 	public void shouldNotSaveNonDate() {
 		final I0016Message sapMessage = I0016MessageCreatorHelper.createBareMinimumI0016Message();
-		final List<I0016Message.DemandPlanning> demandPlanningList = new ArrayList<>();
-		final I0016Message.DemandPlanning demandPlanning = new I0016Message.DemandPlanning("Z102", "ACTIVE", "00000000");
+		final List<I0016Message.Site> demandPlanningList = new ArrayList<>();
+		final I0016Message.Site demandPlanning = new I0016Message.Site("Z102", "ACTIVE", "00000000");
 		demandPlanningList.add(demandPlanning);
 
-		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setDemandPlanning(demandPlanningList);
+		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setSite(demandPlanningList);
 
 		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
 
@@ -1076,4 +1060,56 @@ public class I0016UpdateParserTest {
 		final List<Product> resultProductListDisplayMethod = i0016UpdateParser.parseMessage(sapMessageDisplayMethod);
 		assertEquals(expectedDisplayMethod, resultProductListDisplayMethod.get(0).getStoreDisplaySales().getDisplayMethod());
 	}
+
+
+    @Test
+    public void productRestrictionShouldBeNullForNonmappedCountry() {
+        final I0016Message sapMessage = I0016MessageCreatorHelper.createBareMinimumI0016Message();
+        final List<I0016Message.Site> ageRestrictionList = new ArrayList<>();
+        final I0016Message.Site ageRestriction = new I0016Message.Site();
+        ageRestriction.setCountry("Z000");
+        ageRestriction.setAgeRestrictionCode("1");
+        ageRestrictionList.add(ageRestriction);
+
+        sapMessage.getPayload().getArticleHeader().getArticle().get(0).setSite(ageRestrictionList);
+
+        final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
+
+        assertEquals(null, resultProductList.get(0).getProductRestrictions());
+    }
+
+    @Test
+    public void productRestrictionShouldNotThrowErrorFromNullSapAgeRestriction() {
+        final I0016Message sapMessage = I0016MessageCreatorHelper.createBareMinimumI0016Message();
+
+        sapMessage.getPayload().getArticleHeader().getArticle().get(0).setSite(null);
+
+        final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
+
+        assertEquals(null, resultProductList.get(0).getProductRestrictions());
+    }
+
+    @Test
+    public void productRestrictionsIsSetSuccessfully() {
+
+        final I0016Message sapMessage = I0016MessageCreatorHelper.createBareMinimumI0016Message();
+        final List<I0016Message.Site> ageRestrictionList = new ArrayList<>();
+
+        I0016Message.Site ageRestriction = new I0016Message.Site();
+        ageRestriction.setCountry("Z102");
+        ageRestriction.setAgeRestrictionCode("1");
+        ageRestrictionList.add(ageRestriction);
+
+        ageRestriction = new I0016Message.Site();
+        ageRestriction.setCountry("Z106");
+        ageRestriction.setAgeRestrictionCode("2");
+        ageRestrictionList.add(ageRestriction);
+
+        sapMessage.getPayload().getArticleHeader().getArticle().get(0).setSite(ageRestrictionList);
+
+        final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
+
+        assertEquals(2, resultProductList.get(0).getProductRestrictions().getAgeRestriction().size());
+
+    }
 }
