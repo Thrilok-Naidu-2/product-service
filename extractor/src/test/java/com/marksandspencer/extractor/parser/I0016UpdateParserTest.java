@@ -1118,9 +1118,9 @@ public class I0016UpdateParserTest {
 
 	@Test
 	public void shouldSetTillcardTrueForNonEmptyTillCardInd() {
-		validateTillcard("1", true);
-		validateTillcard("2", true);
-		validateTillcard("3", true);
+		validateTillcard(ONE_AS_STRING, true);
+		validateTillcard(TWO_AS_STRING, true);
+		validateTillcard(THREE_AS_STRING, true);
 		validateTillcard(" 1 ", true);
 	}
 
@@ -1139,8 +1139,8 @@ public class I0016UpdateParserTest {
 
 	@Test
 	public void shouldSetTypeCodeTrueForNonEmptyScalesGroup() {
-		validateTypeCode("1", true);
-		validateTypeCode("2", true);
+		validateTypeCode(ONE_AS_STRING, true);
+		validateTypeCode(TWO_AS_STRING, true);
 		validateTypeCode(" 2 ", true);
 	}
 
