@@ -1,5 +1,6 @@
 package com.marksandspencer.product.factory;
 
+import com.marksandspencer.product.domain.FreshChilled;
 import com.marksandspencer.product.domain.Group;
 import com.marksandspencer.product.domain.Product;
 import com.marksandspencer.product.domain.ProductEnums;
@@ -282,6 +283,11 @@ public class ProductFactory {
 		StoreDisplaySales storeDisplaySales = new StoreDisplaySales();
 		storeDisplaySales.setDisplayMethod(StoreDisplaySales.DisplayMethod.UNIT);
 		product.setStoreDisplaySales(storeDisplaySales);
+		final FreshChilled freshChilled = new FreshChilled();
+		freshChilled.setTillcard(true);
+		freshChilled.setTypeCode(false);
+		freshChilled.setCatchweightType(ProductEnums.CatchweightType.CATCHWEIGHT);
+		product.setFreshChilled(freshChilled);
 		return product;
 	}
 

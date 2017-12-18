@@ -2,6 +2,7 @@ package com.marksandspencer.extractor.parser;
 
 import com.marksandspencer.extractor.domain.kafka.I0016Message;
 import com.marksandspencer.extractor.domain.kafka.ProductConstants;
+import com.marksandspencer.extractor.domain.persistence.FreshChilled;
 import com.marksandspencer.extractor.domain.persistence.Product;
 import com.marksandspencer.extractor.domain.persistence.ProductCustomTax;
 import com.marksandspencer.extractor.domain.persistence.ProductEnums;
@@ -65,11 +66,13 @@ public class I0016UpdateParser {
             final ProductSeason productSeason = createSeason(article);
             final ProductGroups productGroups = createProductGroups(article);
             final StoreDisplaySales storeDisplaySales = createStoreDisplaySales(article);
+            final FreshChilled freshChilled = createFreshChilled(article);
             product.setProductCustomTax(productCustomTax);
             product.setProductRestrictions(productRestrictions);
             product.setSeason(productSeason);
             product.setGroups(productGroups);
             product.setStoreDisplaySales(storeDisplaySales);
+            product.setFreshChilled(freshChilled);
             // validate
             return product;
         } catch (Exception e) {
@@ -739,5 +742,43 @@ public class I0016UpdateParser {
             }
         }
         return strokeDescriptions;
+    }
+
+    private FreshChilled createFreshChilled(final I0016Message.Article article) {
+        final FreshChilled freshChilled = new FreshChilled();
+        freshChilled.setTillcard(isTillCard(article.getTillCardInd()));
+        if (notEmptyCollection(article.getPosList())) {
+            for (I0016Message.Pos pos : article.getPosList()) {
+                if (checkPosSegmentUK(pos.getSalesOrg(), pos.getDistrributionChannel())) {
+                    freshChilled.setTypeCode(isTypeCode(pos.getScalesGroup()));
+                    final ProductEnums.CatchweightType parsedCatchweightType = parseCatchweightType(pos.getUnitType());
+                    if (parsedCatchweightType != null) {
+                        freshChilled.setCatchweightType(parsedCatchweightType);
+                    }
+                }
+            }
+        }
+        return freshChilled;
+    }
+
+    private ProductEnums.CatchweightType parseCatchweightType(String catchweightType) {
+        if (isBlank(catchweightType)) {
+            return null;
+        }
+        ProductEnums.CatchweightType mappedCatchweightType = ProductConstants.catchweightTypeMap.get(trimField(catchweightType));
+        return mappedCatchweightType != null ? mappedCatchweightType : ProductEnums.CatchweightType.NOT_DEFINED;
+    }
+
+    private boolean isTillCard(final String tillCardInd) {
+        return tillCardInd != null && (trimField(tillCardInd).equals("1") || trimField(tillCardInd).equals("2") || trimField(tillCardInd).equals("3"));
+    }
+
+    private boolean isTypeCode(final String scalesGroup) {
+        return scalesGroup != null && (trimField(scalesGroup).equals("1") || trimField(scalesGroup).equals("2"));
+    }
+
+    private boolean checkPosSegmentUK(final String salesOrg, final String distrributionChannel) {
+        return salesOrg != null && salesOrg.equals(ProductConstants.SALES_ORG_UK)
+                && distrributionChannel != null && distrributionChannel.equals(ProductConstants.WHOLESALE_DISTRIBUTION_CHANNEL);
     }
 }

@@ -29,6 +29,8 @@ public class ProductConstants {
 
     public static final List<String> STATUS_CODES_AVAILABLE = new ArrayList<>(Arrays.asList("03", "04", "05", "06", "07"));
 
+    public static final Map<String, ProductEnums.CatchweightType> catchweightTypeMap;
+
     static {
 
         final Map<String, ProductEnums.ProductCategory> productCategories = new HashMap<String, ProductEnums.ProductCategory>();
@@ -114,8 +116,18 @@ public class ProductConstants {
         displayMethods.put("S", StoreDisplaySales.DisplayMethod.DISPLAY_PACK);
         displayMethodMap = Collections.unmodifiableMap(displayMethods);
 
+        final Map<String, ProductEnums.CatchweightType> catchweightTypes = new HashMap<>();
+        catchweightTypes.put("CW", ProductEnums.CatchweightType.CATCHWEIGHT);
+        catchweightTypes.put("LI", ProductEnums.CatchweightType.LOOSE_ITEM);
+        catchweightTypes.put("LW", ProductEnums.CatchweightType.LOOSE_WEIGHED);
+        catchweightTypes.put("SL", ProductEnums.CatchweightType.SLICED);
+        catchweightTypeMap = Collections.unmodifiableMap(catchweightTypes);
 
     }
+
+    public static final String SALES_ORG_UK = "1000";
+
+    public static final String WHOLESALE_DISTRIBUTION_CHANNEL = "01";
 }
 
 /* For INFO Barcode Cats

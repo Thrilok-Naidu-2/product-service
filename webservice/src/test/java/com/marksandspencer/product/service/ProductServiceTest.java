@@ -201,6 +201,9 @@ public class ProductServiceTest {
         assertThat(product.getProductRestrictions().getAgeRestriction().get(1).getCountry(), is(COUNTRY_GB));
         assertThat(product.getProductRestrictions().getAgeRestriction().get(2).getCountry(), is(COUNTRY_IE));
         assertThat(product.getProductRestrictions().getAgeRestriction().get(3).getCountry(), is(COUNTRY_FR));
+		assertThat(product.getFreshChilled().getCatchweightType(), is(ProductEnums.CatchweightType.CATCHWEIGHT));
+		assertThat(product.getFreshChilled().isTillcard(), is(true));
+		assertThat(product.getFreshChilled().isTypeCode(), is(false));
 	}
 
 	@Test

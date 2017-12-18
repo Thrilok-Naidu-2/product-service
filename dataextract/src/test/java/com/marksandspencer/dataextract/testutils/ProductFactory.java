@@ -1,5 +1,6 @@
 package com.marksandspencer.dataextract.testutils;
 
+import com.marksandspencer.dataextract.domain.FreshChilled;
 import com.marksandspencer.dataextract.domain.Product;
 import com.marksandspencer.dataextract.domain.ProductCustomTax;
 import com.marksandspencer.dataextract.domain.ProductEnums;
@@ -195,6 +196,11 @@ public class ProductFactory {
 		StoreDisplaySales storeDisplaySales = new StoreDisplaySales();
 		storeDisplaySales.setDisplayMethod(StoreDisplaySales.DisplayMethod.UNIT);
 		product.setStoreDisplaySales(storeDisplaySales);
+		FreshChilled freshChilled = new FreshChilled();
+		freshChilled.setTillcard(true);
+		freshChilled.setTypeCode(false);
+		freshChilled.setCatchweightType(ProductEnums.CatchweightType.CATCHWEIGHT);
+		product.setFreshChilled(freshChilled);
 		return product;
 	}
 }

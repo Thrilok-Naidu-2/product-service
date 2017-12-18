@@ -469,4 +469,53 @@ public class ProductEnums {
 			return this.value;
 		}
 	}
+
+	public enum CatchweightType {
+		CATCHWEIGHT("Catchweight"),
+		LOOSE_ITEM("LooseItem"),
+		LOOSE_WEIGHED("LooseWeighed"),
+		SLICED("Sliced"),
+		NOT_DEFINED("NotDefined");
+
+		private String value;
+
+		private static final Map<String, CatchweightType> CONSTANTS = new HashMap<String, CatchweightType>();
+
+		static {
+			for (CatchweightType c : values()) {
+				CONSTANTS.put(c.value, c);
+			}
+		}
+
+		CatchweightType(final String value) {
+			this.value = value;
+		}
+
+		/**
+		 * Map the string values of CatchweightType types to the enum.
+		 *
+		 * @param value
+		 * 		string name of the catchweightType
+		 * @return enum matching the CatchweightType catchweightType
+		 */
+		@JsonCreator
+		public static CatchweightType fromValue(final String value) {
+			final CatchweightType constant = CONSTANTS.get(value);
+			if (constant == null) {
+				throw new IllegalArgumentException(value);
+			} else {
+				return constant;
+			}
+		}
+
+		@Override
+		public String toString() {
+			return this.value;
+		}
+
+		@JsonValue
+		public String value() {
+			return this.value;
+		}
+	}
 }

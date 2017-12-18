@@ -1,6 +1,7 @@
 package com.marksandspencer.extractor.parser;
 
 import com.marksandspencer.extractor.domain.kafka.I0016Message;
+import com.marksandspencer.extractor.domain.kafka.ProductConstants;
 import com.marksandspencer.extractor.domain.persistence.Product;
 import com.marksandspencer.extractor.domain.persistence.ProductEnums;
 import com.marksandspencer.extractor.domain.persistence.ProductGroups;
@@ -17,11 +18,13 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
+import static org.hamcrest.Matchers.is;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertTrue;
 import static org.junit.Assert.fail;
+import static org.junit.Assert.assertThat;
 
 public class I0016UpdateParserTest {
 
@@ -1112,4 +1115,89 @@ public class I0016UpdateParserTest {
         assertEquals(2, resultProductList.get(0).getProductRestrictions().getAgeRestriction().size());
 
     }
+
+	@Test
+	public void shouldSetTillcardTrueForNonEmptyTillCardInd() {
+		validateTillcard("1", true);
+		validateTillcard("2", true);
+		validateTillcard("3", true);
+		validateTillcard(" 1 ", true);
+	}
+
+	@Test
+	public void shouldSetTillcardFalseForNullOrEmptyTillCardInd() {
+		validateTillcard(null, false);
+		validateTillcard("", false);
+	}
+
+	private void validateTillcard(final String articleTillCardInd, final boolean expectedTillcard) {
+		final I0016Message sapMessage = I0016MessageCreatorHelper.createBareMinimumI0016Message();
+		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setTillCardInd(articleTillCardInd);
+		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
+		assertThat(resultProductList.get(0).getFreshChilled().isTillcard(), is(expectedTillcard));
+	}
+
+	@Test
+	public void shouldSetTypeCodeTrueForNonEmptyScalesGroup() {
+		validateTypeCode("1", true);
+		validateTypeCode("2", true);
+		validateTypeCode(" 2 ", true);
+	}
+
+	@Test
+	public void shouldSetTypeCodeFalseForNullOrEmptyScalesGroup() {
+		validateTypeCode(null, false);
+		validateTypeCode("", false);
+	}
+
+	private void validateTypeCode(final String posScalesGroup, final boolean expectedTypeCode) {
+		final I0016Message sapMessage = I0016MessageCreatorHelper.createBareMinimumI0016Message();
+		List<I0016Message.Pos> posList = new ArrayList<I0016Message.Pos>();
+		I0016Message.Pos pos = new I0016Message.Pos();
+		pos.setScalesGroup(posScalesGroup);
+		pos.setSalesOrg(ProductConstants.SALES_ORG_UK);
+		pos.setDistrributionChannel(ProductConstants.WHOLESALE_DISTRIBUTION_CHANNEL);
+		posList.add(pos);
+		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setPosList(posList);
+		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
+		assertThat(resultProductList.get(0).getFreshChilled().isTypeCode(), is(expectedTypeCode));
+	}
+
+	@Test
+	public void shouldSetValidCatchweightType() {
+		validateCatchweightTypeEquals("CW", ProductEnums.CatchweightType.CATCHWEIGHT);
+		validateCatchweightTypeEquals("LI", ProductEnums.CatchweightType.LOOSE_ITEM);
+		validateCatchweightTypeEquals("LW", ProductEnums.CatchweightType.LOOSE_WEIGHED);
+		validateCatchweightTypeEquals("SL", ProductEnums.CatchweightType.SLICED);
+	}
+
+	@Test
+	public void shouldSetValidCatchweightTypeIfPadded() {
+		validateCatchweightTypeEquals("  CW  ", ProductEnums.CatchweightType.CATCHWEIGHT);
+		validateCatchweightTypeEquals("SL  ", ProductEnums.CatchweightType.SLICED);
+	}
+
+	@Test
+	public void shouldSetNotDefinedCatchweightTypeForUnknownValues() {
+		validateCatchweightTypeEquals("X", ProductEnums.CatchweightType.NOT_DEFINED);
+	}
+
+	@Test
+	public void shouldSetNullCatchweightTypeForNullOrEmpty() {
+		validateCatchweightTypeEquals(null, null);
+		validateCatchweightTypeEquals("", null);
+	}
+
+	private void validateCatchweightTypeEquals(final String posUnitType, final ProductEnums.CatchweightType expectedCatchweightType) {
+		final I0016Message sapMessage = I0016MessageCreatorHelper.createBareMinimumI0016Message();
+		List<I0016Message.Pos> posList = new ArrayList<I0016Message.Pos>();
+		I0016Message.Pos pos = new I0016Message.Pos();
+		pos.setUnitType(posUnitType);
+		pos.setSalesOrg(ProductConstants.SALES_ORG_UK);
+		pos.setDistrributionChannel(ProductConstants.WHOLESALE_DISTRIBUTION_CHANNEL);
+		posList.add(pos);
+		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setPosList(posList);
+		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
+		assertEquals(expectedCatchweightType, resultProductList.get(0).getFreshChilled().getCatchweightType());
+	}
 }
