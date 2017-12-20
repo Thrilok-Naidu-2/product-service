@@ -674,8 +674,7 @@
                   }
                 },
                 "required": [
-                  "country",
-                  "value"
+                  "country"
                 ]
               }
             }
