@@ -9,7 +9,7 @@ import java.util.List;
 /**
  * Class for the ProductRestrictions object which is a new view that holds attributes for restrictions.
  */
-@JsonInclude(JsonInclude.Include.NON_NULL)
+@JsonInclude(JsonInclude.Include.NON_EMPTY)
 public class ProductRestrictions {
 
     @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
@@ -50,6 +50,7 @@ public class ProductRestrictions {
                 + '}';
     }
 
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
     public static class AgeRestriction {
 
         private String country;

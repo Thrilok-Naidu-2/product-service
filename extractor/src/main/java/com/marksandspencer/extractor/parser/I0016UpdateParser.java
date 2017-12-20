@@ -102,9 +102,7 @@ public class I0016UpdateParser {
 
         if (notEmptyCollection(article.getSite())) {
             productRestrictions = new ProductRestrictions();
-            productRestrictions.setAgeRestriction(article.getSite().stream().filter(ar ->
-                    isValidCountry(ar.getCountry())).map(ar ->
-                    createProductRestrictionsAgeRestriction(ar)).collect(Collectors.toList()));
+            productRestrictions.setAgeRestriction(article.getSite().stream().filter(ar -> !StringUtils.isBlank(ar.getAgeRestrictionCode()) && isValidCountry(ar.getCountry())).map(this::createProductRestrictionsAgeRestriction).collect(Collectors.toList()));
 
             if (productRestrictions.getAgeRestriction() == null || productRestrictions.getAgeRestriction().isEmpty()) {
                 productRestrictions = null;
@@ -118,7 +116,7 @@ public class I0016UpdateParser {
 
         ProductRestrictions.AgeRestriction ageRestriction = new ProductRestrictions.AgeRestriction();
         ageRestriction.setCountry(ProductConstants.iso2DigitCountryCodeMap.get(i0016AgeRestriction.getCountry()));
-        ageRestriction.setValue((int) commonUtils.requiredFieldConversion(i0016AgeRestriction.getAgeRestrictionCode(), "AgeRestrictionCode", Integer.class));
+        ageRestriction.setValue(convertToInteger(i0016AgeRestriction.getAgeRestrictionCode()));
 
         return ageRestriction;
     }

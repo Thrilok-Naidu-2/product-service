@@ -1064,7 +1064,6 @@ public class I0016UpdateParserTest {
 		assertEquals(expectedDisplayMethod, resultProductListDisplayMethod.get(0).getStoreDisplaySales().getDisplayMethod());
 	}
 
-
     @Test
     public void productRestrictionShouldBeNullForNonmappedCountry() {
         final I0016Message sapMessage = I0016MessageCreatorHelper.createBareMinimumI0016Message();
@@ -1081,6 +1080,22 @@ public class I0016UpdateParserTest {
         assertEquals(null, resultProductList.get(0).getProductRestrictions());
     }
 
+	@Test
+	public void productRestrictionShouldBeNullForBlankAgeCode() {
+		final I0016Message sapMessage = I0016MessageCreatorHelper.createBareMinimumI0016Message();
+		final List<I0016Message.Site> ageRestrictionList = new ArrayList<>(1);
+		final I0016Message.Site ageRestriction = new I0016Message.Site();
+		ageRestriction.setCountry("Z102");
+		ageRestriction.setAgeRestrictionCode("");
+		ageRestrictionList.add(ageRestriction);
+
+		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setSite(ageRestrictionList);
+
+		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
+
+		assertEquals(null, resultProductList.get(0).getProductRestrictions());
+	}
+
     @Test
     public void productRestrictionShouldNotThrowErrorFromNullSapAgeRestriction() {
         final I0016Message sapMessage = I0016MessageCreatorHelper.createBareMinimumI0016Message();
@@ -1096,16 +1111,16 @@ public class I0016UpdateParserTest {
     public void productRestrictionsIsSetSuccessfully() {
 
         final I0016Message sapMessage = I0016MessageCreatorHelper.createBareMinimumI0016Message();
-        final List<I0016Message.Site> ageRestrictionList = new ArrayList<>();
+        final List<I0016Message.Site> ageRestrictionList = new ArrayList<>(2);
 
         I0016Message.Site ageRestriction = new I0016Message.Site();
         ageRestriction.setCountry("Z102");
-        ageRestriction.setAgeRestrictionCode("1");
+        ageRestriction.setAgeRestrictionCode("18");
         ageRestrictionList.add(ageRestriction);
 
         ageRestriction = new I0016Message.Site();
         ageRestriction.setCountry("Z106");
-        ageRestriction.setAgeRestrictionCode("2");
+        ageRestriction.setAgeRestrictionCode("21");
         ageRestrictionList.add(ageRestriction);
 
         sapMessage.getPayload().getArticleHeader().getArticle().get(0).setSite(ageRestrictionList);
