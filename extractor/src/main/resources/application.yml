@@ -85,16 +85,16 @@ spring:
       username: botman
       database: dev-es-0001
       authentication-database: admin
-      collectionName: Product_V2
+      collectionName: Product_V1_dev
 
 security:
   azureConn: true
 
 kafka:
-  bootstrap-server: stage-eun-kafka-pip-0001.northeurope.cloudapp.azure.com:9092
+  bootstrap-server: 51.140.97.12:9092
   timeout: 10000
   topic: I0016
-  group: dev_productextractor_14
+  group: dev_productextractor_15
   concurrency: 2
   handler:
     baseProductUrl: product-service.dev.platform.mnscorp.net
