@@ -10,7 +10,7 @@
                 <collectionProp name="Arguments.arguments">
                     <elementProp name="host" elementType="Argument">
                         <stringProp name="Argument.name">host</stringProp>
-                        <stringProp name="Argument.value">${__P(hostn)}</stringProp>
+                        <stringProp name="Argument.value">${__P(hostn,product-service.dev.platform.mnscorp.net)}</stringProp>
                         <stringProp name="Argument.metadata">=</stringProp>
                     </elementProp>
                     <elementProp name="port" elementType="Argument">
@@ -299,7 +299,7 @@
                 <ResponseAssertion guiclass="AssertionGui" testclass="ResponseAssertion" testname="assert body"
                                    enabled="true">
                     <collectionProp name="Asserion.test_strings">
-                        <stringProp name="-1361760634">productDescriptions</stringProp>
+                        <stringProp name="-1361760634">productId</stringProp>
                     </collectionProp>
                     <stringProp name="Assertion.test_field">Assertion.response_data</stringProp>
                     <boolProp name="Assertion.assume_success">false</boolProp>
