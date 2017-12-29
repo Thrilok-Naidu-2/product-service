@@ -384,7 +384,7 @@ public class I0016UpdateParser {
      * @return null if status not exist or status value
      */
     private ProductEnums.DemandPlanningStatus parseDpStatus(final String status) {
-        if (StringUtils.isNotBlank(status)) {
+        if (StringUtils.isBlank(status)) {
             return null;
         }
         final ProductEnums.DemandPlanningStatus parsedDemandPlanningStatus = ProductConstants.demandPlanningStatusMap.get(status);
