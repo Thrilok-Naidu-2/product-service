@@ -1,0 +1,228 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testResults version="1.2">
+<httpSample t="703" lt="702" ts="1514523241734" s="true" lb="get-product-by-id" rc="200" rm="" tn="GET PRODUCT BY ID 2-1" dt="text" by="7578" ng="2" na="8">
+  <assertionResult>
+    <name>assert status 200</name>
+    <failure>false</failure>
+    <error>false</error>
+  </assertionResult>
+  <assertionResult>
+    <name>assert content-type</name>
+    <failure>false</failure>
+    <error>false</error>
+  </assertionResult>
+  <assertionResult>
+    <name>assert body</name>
+    <failure>false</failure>
+    <error>false</error>
+  </assertionResult>
+  <assertionResult>
+    <name>Duration Assertion</name>
+    <failure>false</failure>
+    <error>false</error>
+  </assertionResult>
+</httpSample>
+<httpSample t="703" lt="702" ts="1514523241734" s="false" lb="get-all-products" rc="200" rm="" tn="GET ALL PRODUCTS 1-1" dt="text" by="3021" ng="2" na="8">
+  <assertionResult>
+    <name>assert status 200</name>
+    <failure>false</failure>
+    <error>false</error>
+  </assertionResult>
+  <assertionResult>
+    <name>assert content-type</name>
+    <failure>false</failure>
+    <error>false</error>
+  </assertionResult>
+  <assertionResult>
+    <name>assert body</name>
+    <failure>false</failure>
+    <error>false</error>
+  </assertionResult>
+  <assertionResult>
+    <name>Duration Assertion</name>
+    <failure>true</failure>
+    <error>false</error>
+    <failureMessage>The operation lasted too long: It took 703 milliseconds, but should not have lasted longer than 500 milliseconds.</failureMessage>
+  </assertionResult>
+</httpSample>
+<httpSample t="703" lt="702" ts="1514523241734" s="true" lb="get-product-by-barcode and status" rc="200" rm="" tn="GET PRODUCT BY BARCODE AND STATUS 3-1" dt="text" by="7480" ng="2" na="8">
+  <assertionResult>
+    <name>assert status 200</name>
+    <failure>false</failure>
+    <error>false</error>
+  </assertionResult>
+  <assertionResult>
+    <name>assert content-type</name>
+    <failure>false</failure>
+    <error>false</error>
+  </assertionResult>
+  <assertionResult>
+    <name>assert body</name>
+    <failure>false</failure>
+    <error>false</error>
+  </assertionResult>
+  <assertionResult>
+    <name>Duration Assertion</name>
+    <failure>false</failure>
+    <error>false</error>
+  </assertionResult>
+</httpSample>
+<httpSample t="528" lt="528" ts="1514523242004" s="false" lb="get-all-products" rc="200" rm="" tn="GET ALL PRODUCTS 1-2" dt="text" by="3021" ng="1" na="7">
+  <assertionResult>
+    <name>assert status 200</name>
+    <failure>false</failure>
+    <error>false</error>
+  </assertionResult>
+  <assertionResult>
+    <name>assert content-type</name>
+    <failure>false</failure>
+    <error>false</error>
+  </assertionResult>
+  <assertionResult>
+    <name>assert body</name>
+    <failure>false</failure>
+    <error>false</error>
+  </assertionResult>
+  <assertionResult>
+    <name>Duration Assertion</name>
+    <failure>true</failure>
+    <error>false</error>
+    <failureMessage>The operation lasted too long: It took 528 milliseconds, but should not have lasted longer than 500 milliseconds.</failureMessage>
+  </assertionResult>
+</httpSample>
+<httpSample t="508" lt="508" ts="1514523242018" s="true" lb="get-product-by-id" rc="200" rm="" tn="GET PRODUCT BY ID 2-2" dt="text" by="7578" ng="2" na="6">
+  <assertionResult>
+    <name>assert status 200</name>
+    <failure>false</failure>
+    <error>false</error>
+  </assertionResult>
+  <assertionResult>
+    <name>assert content-type</name>
+    <failure>false</failure>
+    <error>false</error>
+  </assertionResult>
+  <assertionResult>
+    <name>assert body</name>
+    <failure>false</failure>
+    <error>false</error>
+  </assertionResult>
+  <assertionResult>
+    <name>Duration Assertion</name>
+    <failure>false</failure>
+    <error>false</error>
+  </assertionResult>
+</httpSample>
+<httpSample t="544" lt="544" ts="1514523242031" s="true" lb="get-product-by-barcode and status" rc="200" rm="" tn="GET PRODUCT BY BARCODE AND STATUS 3-2" dt="text" by="7480" ng="2" na="5">
+  <assertionResult>
+    <name>assert status 200</name>
+    <failure>false</failure>
+    <error>false</error>
+  </assertionResult>
+  <assertionResult>
+    <name>assert content-type</name>
+    <failure>false</failure>
+    <error>false</error>
+  </assertionResult>
+  <assertionResult>
+    <name>assert body</name>
+    <failure>false</failure>
+    <error>false</error>
+  </assertionResult>
+  <assertionResult>
+    <name>Duration Assertion</name>
+    <failure>false</failure>
+    <error>false</error>
+  </assertionResult>
+</httpSample>
+<httpSample t="361" lt="361" ts="1514523242123" s="true" lb="get-product-by-barcode and status" rc="200" rm="" tn="GET PRODUCT BY BARCODE AND STATUS 3-1" dt="text" by="7480" ng="1" na="4">
+  <assertionResult>
+    <name>assert status 200</name>
+    <failure>false</failure>
+    <error>false</error>
+  </assertionResult>
+  <assertionResult>
+    <name>assert content-type</name>
+    <failure>false</failure>
+    <error>false</error>
+  </assertionResult>
+  <assertionResult>
+    <name>assert body</name>
+    <failure>false</failure>
+    <error>false</error>
+  </assertionResult>
+  <assertionResult>
+    <name>Duration Assertion</name>
+    <failure>false</failure>
+    <error>false</error>
+  </assertionResult>
+</httpSample>
+<httpSample t="361" lt="361" ts="1514523242124" s="true" lb="get-product-by-id" rc="200" rm="" tn="GET PRODUCT BY ID 2-1" dt="text" by="7578" ng="1" na="4">
+  <assertionResult>
+    <name>assert status 200</name>
+    <failure>false</failure>
+    <error>false</error>
+  </assertionResult>
+  <assertionResult>
+    <name>assert content-type</name>
+    <failure>false</failure>
+    <error>false</error>
+  </assertionResult>
+  <assertionResult>
+    <name>assert body</name>
+    <failure>false</failure>
+    <error>false</error>
+  </assertionResult>
+  <assertionResult>
+    <name>Duration Assertion</name>
+    <failure>false</failure>
+    <error>false</error>
+  </assertionResult>
+</httpSample>
+<httpSample t="5992" lt="5992" ts="1514523247023" s="false" lb="search-products" rc="200" rm="" tn="SEARCH PRODUCTS 4-1" dt="text" by="921" ng="2" na="2">
+  <assertionResult>
+    <name>assert status 200</name>
+    <failure>false</failure>
+    <error>false</error>
+  </assertionResult>
+  <assertionResult>
+    <name>assert content-type</name>
+    <failure>false</failure>
+    <error>false</error>
+  </assertionResult>
+  <assertionResult>
+    <name>assert body</name>
+    <failure>false</failure>
+    <error>false</error>
+  </assertionResult>
+  <assertionResult>
+    <name>Duration Assertion</name>
+    <failure>true</failure>
+    <error>false</error>
+    <failureMessage>The operation lasted too long: It took 5,992 milliseconds, but should not have lasted longer than 999 milliseconds.</failureMessage>
+  </assertionResult>
+</httpSample>
+<httpSample t="5865" lt="5865" ts="1514523247346" s="false" lb="search-products" rc="200" rm="" tn="SEARCH PRODUCTS 4-2" dt="text" by="921" ng="1" na="1">
+  <assertionResult>
+    <name>assert status 200</name>
+    <failure>false</failure>
+    <error>false</error>
+  </assertionResult>
+  <assertionResult>
+    <name>assert content-type</name>
+    <failure>false</failure>
+    <error>false</error>
+  </assertionResult>
+  <assertionResult>
+    <name>assert body</name>
+    <failure>false</failure>
+    <error>false</error>
+  </assertionResult>
+  <assertionResult>
+    <name>Duration Assertion</name>
+    <failure>true</failure>
+    <error>false</error>
+    <failureMessage>The operation lasted too long: It took 5,865 milliseconds, but should not have lasted longer than 999 milliseconds.</failureMessage>
+  </assertionResult>
+</httpSample>
+
+</testResults>

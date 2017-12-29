@@ -1,0 +1,357 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testResults version="1.2">
+<httpSample t="852" lt="852" ts="1514357815084" s="true" lb="get-all-products" rc="200" rm="" tn="GET ALL PRODUCTS 1-1" dt="text" by="3021" ng="2" na="10">
+  <assertionResult>
+    <name>assert status 200</name>
+    <failure>false</failure>
+    <error>false</error>
+  </assertionResult>
+  <assertionResult>
+    <name>assert content-type</name>
+    <failure>false</failure>
+    <error>false</error>
+  </assertionResult>
+  <assertionResult>
+    <name>assert body</name>
+    <failure>false</failure>
+    <error>false</error>
+  </assertionResult>
+  <assertionResult>
+    <name>Duration Assertion</name>
+    <failure>false</failure>
+    <error>false</error>
+  </assertionResult>
+</httpSample>
+<httpSample t="854" lt="854" ts="1514357815084" s="true" lb="get-product-by-id" rc="200" rm="" tn="GET PRODUCT BY ID 2-1" dt="text" by="7578" ng="2" na="10">
+  <assertionResult>
+    <name>assert status 200</name>
+    <failure>false</failure>
+    <error>false</error>
+  </assertionResult>
+  <assertionResult>
+    <name>assert content-type</name>
+    <failure>false</failure>
+    <error>false</error>
+  </assertionResult>
+  <assertionResult>
+    <name>assert body</name>
+    <failure>false</failure>
+    <error>false</error>
+  </assertionResult>
+  <assertionResult>
+    <name>Duration Assertion</name>
+    <failure>false</failure>
+    <error>false</error>
+  </assertionResult>
+</httpSample>
+<httpSample t="571" lt="569" ts="1514357815308" s="true" lb="get-product-by-id" rc="200" rm="" tn="GET PRODUCT BY ID 2-2" dt="text" by="7578" ng="2" na="10">
+  <assertionResult>
+    <name>assert status 200</name>
+    <failure>false</failure>
+    <error>false</error>
+  </assertionResult>
+  <assertionResult>
+    <name>assert content-type</name>
+    <failure>false</failure>
+    <error>false</error>
+  </assertionResult>
+  <assertionResult>
+    <name>assert body</name>
+    <failure>false</failure>
+    <error>false</error>
+  </assertionResult>
+  <assertionResult>
+    <name>Duration Assertion</name>
+    <failure>false</failure>
+    <error>false</error>
+  </assertionResult>
+</httpSample>
+<httpSample t="615" lt="615" ts="1514357815348" s="true" lb="get-all-products" rc="200" rm="" tn="GET ALL PRODUCTS 1-2" dt="text" by="3021" ng="2" na="10">
+  <assertionResult>
+    <name>assert status 200</name>
+    <failure>false</failure>
+    <error>false</error>
+  </assertionResult>
+  <assertionResult>
+    <name>assert content-type</name>
+    <failure>false</failure>
+    <error>false</error>
+  </assertionResult>
+  <assertionResult>
+    <name>assert body</name>
+    <failure>false</failure>
+    <error>false</error>
+  </assertionResult>
+  <assertionResult>
+    <name>Duration Assertion</name>
+    <failure>false</failure>
+    <error>false</error>
+  </assertionResult>
+</httpSample>
+<httpSample t="354" lt="354" ts="1514357815457" s="true" lb="get-all-products" rc="200" rm="" tn="GET ALL PRODUCTS 1-1" dt="text" by="3021" ng="2" na="10">
+  <assertionResult>
+    <name>assert status 200</name>
+    <failure>false</failure>
+    <error>false</error>
+  </assertionResult>
+  <assertionResult>
+    <name>assert content-type</name>
+    <failure>false</failure>
+    <error>false</error>
+  </assertionResult>
+  <assertionResult>
+    <name>assert body</name>
+    <failure>false</failure>
+    <error>false</error>
+  </assertionResult>
+  <assertionResult>
+    <name>Duration Assertion</name>
+    <failure>false</failure>
+    <error>false</error>
+  </assertionResult>
+</httpSample>
+<httpSample t="474" lt="471" ts="1514357815578" s="true" lb="get-product-by-id" rc="200" rm="" tn="GET PRODUCT BY ID 2-1" dt="text" by="7578" ng="2" na="9">
+  <assertionResult>
+    <name>assert status 200</name>
+    <failure>false</failure>
+    <error>false</error>
+  </assertionResult>
+  <assertionResult>
+    <name>assert content-type</name>
+    <failure>false</failure>
+    <error>false</error>
+  </assertionResult>
+  <assertionResult>
+    <name>assert body</name>
+    <failure>false</failure>
+    <error>false</error>
+  </assertionResult>
+  <assertionResult>
+    <name>Duration Assertion</name>
+    <failure>false</failure>
+    <error>false</error>
+  </assertionResult>
+</httpSample>
+<httpSample t="354" lt="352" ts="1514357815664" s="true" lb="get-product-by-id" rc="200" rm="" tn="GET PRODUCT BY ID 2-2" dt="text" by="7578" ng="1" na="8">
+  <assertionResult>
+    <name>assert status 200</name>
+    <failure>false</failure>
+    <error>false</error>
+  </assertionResult>
+  <assertionResult>
+    <name>assert content-type</name>
+    <failure>false</failure>
+    <error>false</error>
+  </assertionResult>
+  <assertionResult>
+    <name>assert body</name>
+    <failure>false</failure>
+    <error>false</error>
+  </assertionResult>
+  <assertionResult>
+    <name>Duration Assertion</name>
+    <failure>false</failure>
+    <error>false</error>
+  </assertionResult>
+</httpSample>
+<httpSample t="342" lt="342" ts="1514357815691" s="true" lb="get-all-products" rc="200" rm="" tn="GET ALL PRODUCTS 1-2" dt="text" by="3021" ng="1" na="7">
+  <assertionResult>
+    <name>assert status 200</name>
+    <failure>false</failure>
+    <error>false</error>
+  </assertionResult>
+  <assertionResult>
+    <name>assert content-type</name>
+    <failure>false</failure>
+    <error>false</error>
+  </assertionResult>
+  <assertionResult>
+    <name>assert body</name>
+    <failure>false</failure>
+    <error>false</error>
+  </assertionResult>
+  <assertionResult>
+    <name>Duration Assertion</name>
+    <failure>false</failure>
+    <error>false</error>
+  </assertionResult>
+</httpSample>
+<httpSample t="10767" lt="0" ts="1514357825503" s="false" lb="get-listing-by-hierarchylevel8" rc="Non HTTP response code: org.apache.http.NoHttpResponseException" rm="Non HTTP response message: product-service.dev.platform.mnscorp.net:80 failed to respond" tn="LISTING BY HIERARCHY LEVEL8 4-2" dt="text" by="2210" ng="2" na="6">
+  <assertionResult>
+    <name>assert status 200</name>
+    <failure>true</failure>
+    <error>false</error>
+    <failureMessage>Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: org.apache.http.NoHttpResponseException]]]
+
+****** comparison: [[[200                                                            ]]]
+
+/</failureMessage>
+  </assertionResult>
+  <assertionResult>
+    <name>assert content-type</name>
+    <failure>true</failure>
+    <error>false</error>
+    <failureMessage>Response was null</failureMessage>
+  </assertionResult>
+  <assertionResult>
+    <name>assert body</name>
+    <failure>true</failure>
+    <error>false</error>
+    <failureMessage>Test failed: text expected to contain /products/</failureMessage>
+  </assertionResult>
+  <assertionResult>
+    <name>Duration Assertion</name>
+    <failure>false</failure>
+    <error>false</error>
+  </assertionResult>
+</httpSample>
+<httpSample t="10843" lt="0" ts="1514357825581" s="false" lb="get-groups-by-grouping-with-stroke-number" rc="Non HTTP response code: org.apache.http.NoHttpResponseException" rm="Non HTTP response message: product-service.dev.platform.mnscorp.net:80 failed to respond" tn="GET GROUPS BY GROUPING WITH STROKE NUMBER 5-2" dt="text" by="2210" ng="2" na="5">
+  <assertionResult>
+    <name>assert status 200</name>
+    <failure>true</failure>
+    <error>false</error>
+    <failureMessage>Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: org.apache.http.NoHttpResponseException]]]
+
+****** comparison: [[[200                                                            ]]]
+
+/</failureMessage>
+  </assertionResult>
+  <assertionResult>
+    <name>assert content-type</name>
+    <failure>true</failure>
+    <error>false</error>
+    <failureMessage>Response was null</failureMessage>
+  </assertionResult>
+  <assertionResult>
+    <name>assert body</name>
+    <failure>true</failure>
+    <error>false</error>
+    <failureMessage>Test failed: text expected to contain /productIds/</failureMessage>
+  </assertionResult>
+  <assertionResult>
+    <name>Duration Assertion</name>
+    <failure>false</failure>
+    <error>false</error>
+  </assertionResult>
+</httpSample>
+<httpSample t="11347" lt="0" ts="1514357825582" s="false" lb="get-groups-by-grouping-with-stroke-number" rc="Non HTTP response code: org.apache.http.NoHttpResponseException" rm="Non HTTP response message: product-service.dev.platform.mnscorp.net:80 failed to respond" tn="GET GROUPS BY GROUPING WITH STROKE NUMBER 5-1" dt="text" by="2210" ng="2" na="5">
+  <assertionResult>
+    <name>assert status 200</name>
+    <failure>true</failure>
+    <error>false</error>
+    <failureMessage>Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: org.apache.http.NoHttpResponseException]]]
+
+****** comparison: [[[200                                                            ]]]
+
+/</failureMessage>
+  </assertionResult>
+  <assertionResult>
+    <name>assert content-type</name>
+    <failure>true</failure>
+    <error>false</error>
+    <failureMessage>Response was null</failureMessage>
+  </assertionResult>
+  <assertionResult>
+    <name>assert body</name>
+    <failure>true</failure>
+    <error>false</error>
+    <failureMessage>Test failed: text expected to contain /productIds/</failureMessage>
+  </assertionResult>
+  <assertionResult>
+    <name>Duration Assertion</name>
+    <failure>false</failure>
+    <error>false</error>
+  </assertionResult>
+</httpSample>
+<httpSample t="12099" lt="0" ts="1514357826329" s="false" lb="get-groups-by-grouping-with-hierarchyLevel8" rc="Non HTTP response code: org.apache.http.NoHttpResponseException" rm="Non HTTP response message: product-service.dev.platform.mnscorp.net:80 failed to respond" tn="GET GROUPS BY GROUPING WITH HIERARCHY LEVEL8 3-1" dt="text" by="2210" ng="2" na="3">
+  <assertionResult>
+    <name>assert status 200</name>
+    <failure>true</failure>
+    <error>false</error>
+    <failureMessage>Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: org.apache.http.NoHttpResponseException]]]
+
+****** comparison: [[[200                                                            ]]]
+
+/</failureMessage>
+  </assertionResult>
+  <assertionResult>
+    <name>assert content-type</name>
+    <failure>true</failure>
+    <error>false</error>
+    <failureMessage>Response was null</failureMessage>
+  </assertionResult>
+  <assertionResult>
+    <name>assert body</name>
+    <failure>true</failure>
+    <error>false</error>
+    <failureMessage>Test failed: text expected to contain /productIds/</failureMessage>
+  </assertionResult>
+  <assertionResult>
+    <name>Duration Assertion</name>
+    <failure>false</failure>
+    <error>false</error>
+  </assertionResult>
+</httpSample>
+<httpSample t="12540" lt="0" ts="1514357826770" s="false" lb="get-listing-by-hierarchylevel8" rc="Non HTTP response code: org.apache.http.NoHttpResponseException" rm="Non HTTP response message: product-service.dev.platform.mnscorp.net:80 failed to respond" tn="LISTING BY HIERARCHY LEVEL8 4-1" dt="text" by="2210" ng="1" na="2">
+  <assertionResult>
+    <name>assert status 200</name>
+    <failure>true</failure>
+    <error>false</error>
+    <failureMessage>Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: org.apache.http.NoHttpResponseException]]]
+
+****** comparison: [[[200                                                            ]]]
+
+/</failureMessage>
+  </assertionResult>
+  <assertionResult>
+    <name>assert content-type</name>
+    <failure>true</failure>
+    <error>false</error>
+    <failureMessage>Response was null</failureMessage>
+  </assertionResult>
+  <assertionResult>
+    <name>assert body</name>
+    <failure>true</failure>
+    <error>false</error>
+    <failureMessage>Test failed: text expected to contain /products/</failureMessage>
+  </assertionResult>
+  <assertionResult>
+    <name>Duration Assertion</name>
+    <failure>false</failure>
+    <error>false</error>
+  </assertionResult>
+</httpSample>
+<httpSample t="12484" lt="12169" ts="1514357827217" s="true" lb="get-groups-by-grouping-with-hierarchyLevel8" rc="200" rm="" tn="GET GROUPS BY GROUPING WITH HIERARCHY LEVEL8 3-2" dt="text" by="26969" ng="1" na="1">
+  <assertionResult>
+    <name>assert status 200</name>
+    <failure>false</failure>
+    <error>false</error>
+  </assertionResult>
+  <assertionResult>
+    <name>assert content-type</name>
+    <failure>false</failure>
+    <error>false</error>
+  </assertionResult>
+  <assertionResult>
+    <name>assert body</name>
+    <failure>false</failure>
+    <error>false</error>
+  </assertionResult>
+  <assertionResult>
+    <name>Duration Assertion</name>
+    <failure>false</failure>
+    <error>false</error>
+  </assertionResult>
+</httpSample>
+
+</testResults>

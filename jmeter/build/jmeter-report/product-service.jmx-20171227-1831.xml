@@ -1,0 +1,248 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testResults version="1.2">
+<httpSample t="0" lt="0" ts="1514379728487" s="false" lb="search-products" rc="Non HTTP response code: java.net.URISyntaxException" rm="Non HTTP response message: Illegal character in authority at index 7: http://${__P(hostn,product-service.dev.platform.mnscorp.net)}/api/products/v1/search?productId=000000022470538001&amp;strokeNumber=4100F&amp;colourCode=C0" tn="SEARCH PRODUCTS 4-1" dt="text" by="1069" ng="2" na="8">
+  <assertionResult>
+    <name>assert status 200</name>
+    <failure>true</failure>
+    <error>false</error>
+    <failureMessage>Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.URISyntaxException]]]
+
+****** comparison: [[[200                                                ]]]
+
+/</failureMessage>
+  </assertionResult>
+  <assertionResult>
+    <name>assert content-type</name>
+    <failure>true</failure>
+    <error>false</error>
+    <failureMessage>Response was null</failureMessage>
+  </assertionResult>
+  <assertionResult>
+    <name>assert body</name>
+    <failure>false</failure>
+    <error>false</error>
+  </assertionResult>
+  <assertionResult>
+    <name>Duration Assertion</name>
+    <failure>false</failure>
+    <error>false</error>
+  </assertionResult>
+</httpSample>
+<httpSample t="0" lt="0" ts="1514379728487" s="false" lb="search-products" rc="Non HTTP response code: java.net.URISyntaxException" rm="Non HTTP response message: Illegal character in authority at index 7: http://${__P(hostn,product-service.dev.platform.mnscorp.net)}/api/products/v1/search?productId=000000022470538001&amp;strokeNumber=4100F&amp;colourCode=C0" tn="SEARCH PRODUCTS 4-2" dt="text" by="1069" ng="2" na="8">
+  <assertionResult>
+    <name>assert status 200</name>
+    <failure>true</failure>
+    <error>false</error>
+    <failureMessage>Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.URISyntaxException]]]
+
+****** comparison: [[[200                                                ]]]
+
+/</failureMessage>
+  </assertionResult>
+  <assertionResult>
+    <name>assert content-type</name>
+    <failure>true</failure>
+    <error>false</error>
+    <failureMessage>Response was null</failureMessage>
+  </assertionResult>
+  <assertionResult>
+    <name>assert body</name>
+    <failure>false</failure>
+    <error>false</error>
+  </assertionResult>
+  <assertionResult>
+    <name>Duration Assertion</name>
+    <failure>false</failure>
+    <error>false</error>
+  </assertionResult>
+</httpSample>
+<httpSample t="0" lt="0" ts="1514379728487" s="false" lb="get-product-by-barcode and status" rc="Non HTTP response code: java.net.URISyntaxException" rm="Non HTTP response message: Illegal character in authority at index 7: http://${__P(hostn,product-service.dev.platform.mnscorp.net)}/api/products/v1/details?barcode=02325910&amp;status=06" tn="GET PRODUCT BY BARCODE AND STATUS 3-1" dt="text" by="1035" ng="2" na="8">
+  <assertionResult>
+    <name>assert status 200</name>
+    <failure>true</failure>
+    <error>false</error>
+    <failureMessage>Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.URISyntaxException]]]
+
+****** comparison: [[[200                                                ]]]
+
+/</failureMessage>
+  </assertionResult>
+  <assertionResult>
+    <name>assert content-type</name>
+    <failure>true</failure>
+    <error>false</error>
+    <failureMessage>Response was null</failureMessage>
+  </assertionResult>
+  <assertionResult>
+    <name>assert body</name>
+    <failure>true</failure>
+    <error>false</error>
+    <failureMessage>Test failed: text expected to contain /productDescriptions/</failureMessage>
+  </assertionResult>
+  <assertionResult>
+    <name>Duration Assertion</name>
+    <failure>false</failure>
+    <error>false</error>
+  </assertionResult>
+</httpSample>
+<httpSample t="0" lt="0" ts="1514379728488" s="false" lb="get-all-products" rc="Non HTTP response code: java.net.URISyntaxException" rm="Non HTTP response message: Illegal character in authority at index 7: http://${__P(hostn,product-service.dev.platform.mnscorp.net)}/api/products/v1/listing" tn="GET ALL PRODUCTS 1-2" dt="text" by="1008" ng="2" na="8">
+  <assertionResult>
+    <name>assert status 200</name>
+    <failure>true</failure>
+    <error>false</error>
+    <failureMessage>Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.URISyntaxException]]]
+
+****** comparison: [[[200                                                ]]]
+
+/</failureMessage>
+  </assertionResult>
+  <assertionResult>
+    <name>assert content-type</name>
+    <failure>true</failure>
+    <error>false</error>
+    <failureMessage>Response was null</failureMessage>
+  </assertionResult>
+  <assertionResult>
+    <name>assert body</name>
+    <failure>false</failure>
+    <error>false</error>
+  </assertionResult>
+  <assertionResult>
+    <name>Duration Assertion</name>
+    <failure>false</failure>
+    <error>false</error>
+  </assertionResult>
+</httpSample>
+<httpSample t="0" lt="0" ts="1514379728488" s="false" lb="get-product-by-id" rc="Non HTTP response code: java.net.URISyntaxException" rm="Non HTTP response message: Illegal character in authority at index 7: http://${__P(hostn,product-service.dev.platform.mnscorp.net)}/api/products/v1/id/000000060118636001" tn="GET PRODUCT BY ID 2-1" dt="text" by="1022" ng="2" na="8">
+  <assertionResult>
+    <name>assert status 200</name>
+    <failure>true</failure>
+    <error>false</error>
+    <failureMessage>Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.URISyntaxException]]]
+
+****** comparison: [[[200                                                ]]]
+
+/</failureMessage>
+  </assertionResult>
+  <assertionResult>
+    <name>assert content-type</name>
+    <failure>true</failure>
+    <error>false</error>
+    <failureMessage>Response was null</failureMessage>
+  </assertionResult>
+  <assertionResult>
+    <name>assert body</name>
+    <failure>true</failure>
+    <error>false</error>
+    <failureMessage>Test failed: text expected to contain /productDescriptions/</failureMessage>
+  </assertionResult>
+  <assertionResult>
+    <name>Duration Assertion</name>
+    <failure>false</failure>
+    <error>false</error>
+  </assertionResult>
+</httpSample>
+<httpSample t="0" lt="0" ts="1514379728487" s="false" lb="get-all-products" rc="Non HTTP response code: java.net.URISyntaxException" rm="Non HTTP response message: Illegal character in authority at index 7: http://${__P(hostn,product-service.dev.platform.mnscorp.net)}/api/products/v1/listing" tn="GET ALL PRODUCTS 1-1" dt="text" by="1008" ng="2" na="8">
+  <assertionResult>
+    <name>assert status 200</name>
+    <failure>true</failure>
+    <error>false</error>
+    <failureMessage>Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.URISyntaxException]]]
+
+****** comparison: [[[200                                                ]]]
+
+/</failureMessage>
+  </assertionResult>
+  <assertionResult>
+    <name>assert content-type</name>
+    <failure>true</failure>
+    <error>false</error>
+    <failureMessage>Response was null</failureMessage>
+  </assertionResult>
+  <assertionResult>
+    <name>assert body</name>
+    <failure>false</failure>
+    <error>false</error>
+  </assertionResult>
+  <assertionResult>
+    <name>Duration Assertion</name>
+    <failure>false</failure>
+    <error>false</error>
+  </assertionResult>
+</httpSample>
+<httpSample t="0" lt="0" ts="1514379728488" s="false" lb="get-product-by-barcode and status" rc="Non HTTP response code: java.net.URISyntaxException" rm="Non HTTP response message: Illegal character in authority at index 7: http://${__P(hostn,product-service.dev.platform.mnscorp.net)}/api/products/v1/details?barcode=02325910&amp;status=06" tn="GET PRODUCT BY BARCODE AND STATUS 3-2" dt="text" by="1035" ng="2" na="8">
+  <assertionResult>
+    <name>assert status 200</name>
+    <failure>true</failure>
+    <error>false</error>
+    <failureMessage>Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.URISyntaxException]]]
+
+****** comparison: [[[200                                                ]]]
+
+/</failureMessage>
+  </assertionResult>
+  <assertionResult>
+    <name>assert content-type</name>
+    <failure>true</failure>
+    <error>false</error>
+    <failureMessage>Response was null</failureMessage>
+  </assertionResult>
+  <assertionResult>
+    <name>assert body</name>
+    <failure>true</failure>
+    <error>false</error>
+    <failureMessage>Test failed: text expected to contain /productDescriptions/</failureMessage>
+  </assertionResult>
+  <assertionResult>
+    <name>Duration Assertion</name>
+    <failure>false</failure>
+    <error>false</error>
+  </assertionResult>
+</httpSample>
+<httpSample t="0" lt="0" ts="1514379728488" s="false" lb="get-product-by-id" rc="Non HTTP response code: java.net.URISyntaxException" rm="Non HTTP response message: Illegal character in authority at index 7: http://${__P(hostn,product-service.dev.platform.mnscorp.net)}/api/products/v1/id/000000060118636001" tn="GET PRODUCT BY ID 2-2" dt="text" by="1022" ng="2" na="8">
+  <assertionResult>
+    <name>assert status 200</name>
+    <failure>true</failure>
+    <error>false</error>
+    <failureMessage>Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.URISyntaxException]]]
+
+****** comparison: [[[200                                                ]]]
+
+/</failureMessage>
+  </assertionResult>
+  <assertionResult>
+    <name>assert content-type</name>
+    <failure>true</failure>
+    <error>false</error>
+    <failureMessage>Response was null</failureMessage>
+  </assertionResult>
+  <assertionResult>
+    <name>assert body</name>
+    <failure>true</failure>
+    <error>false</error>
+    <failureMessage>Test failed: text expected to contain /productDescriptions/</failureMessage>
+  </assertionResult>
+  <assertionResult>
+    <name>Duration Assertion</name>
+    <failure>false</failure>
+    <error>false</error>
+  </assertionResult>
+</httpSample>
+
+</testResults>

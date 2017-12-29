@@ -1,0 +1,119 @@
+2017/12/29 12:34:28 INFO  - jmeter.util.JMeterUtils: Setting Locale to en_IN 
+2017/12/29 12:34:28 INFO  - jmeter.JMeter: Copyright (c) 1998-2015 The Apache Software Foundation 
+2017/12/29 12:34:28 INFO  - jmeter.JMeter: Version 2.13 r1665067 
+2017/12/29 12:34:28 INFO  - jmeter.JMeter: java.version=1.8.0_151 
+2017/12/29 12:34:28 INFO  - jmeter.JMeter: java.vm.name=Java HotSpot(TM) 64-Bit Server VM 
+2017/12/29 12:34:28 INFO  - jmeter.JMeter: os.name=Windows 10 
+2017/12/29 12:34:28 INFO  - jmeter.JMeter: os.arch=amd64 
+2017/12/29 12:34:28 INFO  - jmeter.JMeter: os.version=10.0 
+2017/12/29 12:34:28 INFO  - jmeter.JMeter: file.encoding=Cp1252 
+2017/12/29 12:34:28 INFO  - jmeter.JMeter: Default Locale=English (India) 
+2017/12/29 12:34:28 INFO  - jmeter.JMeter: JMeter  Locale=English (India) 
+2017/12/29 12:34:28 INFO  - jmeter.JMeter: JMeterHome=D:\MS\Workspace\product-service\jmeter\build\jmeter 
+2017/12/29 12:34:28 INFO  - jmeter.JMeter: user.dir  =D:\MS\Workspace\product-service\jmeter\build\jmeter 
+2017/12/29 12:34:28 INFO  - jmeter.JMeter: PWD       =D:\MS\Workspace\product-service\jmeter\build\jmeter 
+2017/12/29 12:34:39 INFO  - jmeter.JMeter: IP: 192.168.1.106 Name: LAPTOP-MDIAAQJR FullName: 192.168.1.106 
+2017/12/29 12:34:39 INFO  - jmeter.JMeter: search_paths=/C:/Users/N%20Bharath/.gradle/caches/modules-2/files-2.1/org.beanshell/bsh-core/2.0b4/495e25a99e29970ffe8ba0b1d551e1d1a9991fc1/bsh-core-2.0b4.jar;/C:/Users/N%20Bharath/.gradle/caches/modules-2/files-2.1/kg.apc/jmeter-plugins-extras-libs/1.3.0/a2e8040e2f53f0c0229f85052e3f6ff9f767a345/jmeter-plugins-extras-libs-1.3.0.jar;/C:/Users/N%20Bharath/.gradle/caches/modules-2/files-2.1/kg.apc/jmeter-plugins-extras/1.3.0/84b9611bfccbe20f9d741313c9bebab47baa112c/jmeter-plugins-extras-1.3.0.jar;/C:/Users/N%20Bharath/.gradle/caches/modules-2/files-2.1/kg.apc/jmeter-plugins-standard/1.3.0/2bd1c9715b5fe56b6028ff94144604fef31b085b/jmeter-plugins-standard-1.3.0.jar;/C:/Users/N%20Bharath/.gradle/caches/modules-2/files-2.1/kg.apc/jmeter-plugins-common/1.3.0/70bf7eaa8b217fa9630cc85d5fb2fa9b0a85e55d/jmeter-plugins-common-1.3.0.jar;/C:/Users/N%20Bharath/.gradle/caches/modules-2/files-2.1/kg.apc/jmeter-plugins-webdriver/1.3.0/f18795366f1630f2035b22923f19bc79ecd97b71/jmeter-plugins-webdriver-1.3.0.jar;/C:/Users/N%20Bharath/.gradle/caches/modules-2/files-2.1/org.apache.jmeter/ApacheJMeter_mail/2.13/b8ff5bc84886c02d03205262ddf90e7adf01e333/ApacheJMeter_mail-2.13.jar;/C:/Users/N%20Bharath/.gradle/caches/modules-2/files-2.1/org.apache.jmeter/ApacheJMeter_ldap/2.13/31431bb6c19fab5342f216329a9c0bd37375fc50/ApacheJMeter_ldap-2.13.jar;/C:/Users/N%20Bharath/.gradle/caches/modules-2/files-2.1/org.apache.jmeter/ApacheJMeter_ftp/2.13/232b83021cee7a3042ee4c62c503e8b926208cb4/ApacheJMeter_ftp-2.13.jar;/C:/Users/N%20Bharath/.gradle/caches/modules-2/files-2.1/org.apache.jmeter/ApacheJMeter_monitors/2.13/f10dd4066d5ddf91cf883bd71e8e409565a7afb5/ApacheJMeter_monitors-2.13.jar;/C:/Users/N%20Bharath/.gradle/caches/modules-2/files-2.1/org.apache.jmeter/ApacheJMeter_jms/2.13/9d834b1884ab1f14605996ae9efd30bcf751a38e/ApacheJMeter_jms-2.13.jar;/C:/Users/N%20Bharath/.gradle/caches/modules-2/files-2.1/org.apache.jmeter/ApacheJMeter_mongodb/2.13/5aa7d92c13f805ab74f5f9321551e3eabd716388/ApacheJMeter_mongodb-2.13.jar;/C:/Users/N%20Bharath/.gradle/caches/modules-2/files-2.1/org.apache.jmeter/ApacheJMeter_native/2.13/5d979b0348d2fa02deff9a10b9c735f8f3bca1b9/ApacheJMeter_native-2.13.jar;/C:/Users/N%20Bharath/.gradle/caches/modules-2/files-2.1/org.apache.jmeter/ApacheJMeter_http/2.13/3c06ecdb5a4ac30449acea6487949a8c125fd547/ApacheJMeter_http-2.13.jar;/C:/Users/N%20Bharath/.gradle/caches/modules-2/files-2.1/org.apache.jmeter/ApacheJMeter_jdbc/2.13/65561a64e4afbac2a4dd63017169983c060121da/ApacheJMeter_jdbc-2.13.jar;/C:/Users/N%20Bharath/.gradle/caches/modules-2/files-2.1/org.apache.jmeter/ApacheJMeter_tcp/2.13/7f34411923b941ce7d8d7e9c700a7f7b73726989/ApacheJMeter_tcp-2.13.jar;/C:/Users/N%20Bharath/.gradle/caches/modules-2/files-2.1/org.apache.jmeter/ApacheJMeter_java/2.13/aa892d72373c520fd589543a820de52b1fba775c/ApacheJMeter_java-2.13.jar;/C:/Users/N%20Bharath/.gradle/caches/modules-2/files-2.1/org.apache.jmeter/ApacheJMeter_components/2.13/96e7bedc1e238e02b39063845171bca14525ff01/ApacheJMeter_components-2.13.jar;/C:/Users/N%20Bharath/.gradle/caches/modules-2/files-2.1/org.apache.jmeter/ApacheJMeter_junit/2.13/98cebf69e1713e39d863cb77d614248db0a64a8c/ApacheJMeter_junit-2.13.jar;/C:/Users/N%20Bharath/.gradle/caches/modules-2/files-2.1/org.apache.jmeter/ApacheJMeter_functions/2.13/47c860e7e781ab8f327149471b425f4d33b20845/ApacheJMeter_functions-2.13.jar;/C:/Users/N%20Bharath/.gradle/caches/modules-2/files-2.1/org.apache.jmeter/ApacheJMeter_core/2.13/ac0fdf85299d4f61960cea49d7e8b3f9abe90fcd/ApacheJMeter_core-2.13.jar;/C:/Users/N%20Bharath/.gradle/caches/modules-2/files-2.1/org.apache.jmeter/ApacheJMeter_config/2.13/5bd3bc1935fa85cf77d175afe9b8e63d4a2a4cff/ApacheJMeter_config-2.13.jar;/C:/Users/N%20Bharath/.gradle/caches/modules-2/files-2.1/org.apache.jmeter/ApacheJMeter_junit-test/2.13/32ac846495dd1aac8722ac45b16781ee37cbd823/ApacheJMeter_junit-test-2.13.jar;/C:/Users/N%20Bharath/.gradle/caches/modules-2/files-2.1/org.apache.jmeter/ApacheJMeter/2.13/8b9e741eff0a94a5c5ee385ad2b1d9ab659c5bf9/ApacheJMeter-2.13.jar;/C:/Users/N%20Bharath/.gradle/caches/modules-2/files-2.1/org.beanshell/bsh/2.0b5/fdc2ab6ae8b53e0d4761b296c116df747cd85199/bsh-2.0b5.jar;D:\MS\Workspace\product-service\jmeter\build\jmeter\lib\ext 
+2017/12/29 12:34:39 WARN  - jmeter.JMeter: Can't read /C:/Users/N%20Bharath/.gradle/caches/modules-2/files-2.1/org.beanshell/bsh-core/2.0b4/495e25a99e29970ffe8ba0b1d551e1d1a9991fc1/bsh-core-2.0b4.jar 
+2017/12/29 12:34:39 WARN  - jmeter.JMeter: Can't read /C:/Users/N%20Bharath/.gradle/caches/modules-2/files-2.1/kg.apc/jmeter-plugins-extras-libs/1.3.0/a2e8040e2f53f0c0229f85052e3f6ff9f767a345/jmeter-plugins-extras-libs-1.3.0.jar 
+2017/12/29 12:34:39 WARN  - jmeter.JMeter: Can't read /C:/Users/N%20Bharath/.gradle/caches/modules-2/files-2.1/kg.apc/jmeter-plugins-extras/1.3.0/84b9611bfccbe20f9d741313c9bebab47baa112c/jmeter-plugins-extras-1.3.0.jar 
+2017/12/29 12:34:39 WARN  - jmeter.JMeter: Can't read /C:/Users/N%20Bharath/.gradle/caches/modules-2/files-2.1/kg.apc/jmeter-plugins-standard/1.3.0/2bd1c9715b5fe56b6028ff94144604fef31b085b/jmeter-plugins-standard-1.3.0.jar 
+2017/12/29 12:34:39 WARN  - jmeter.JMeter: Can't read /C:/Users/N%20Bharath/.gradle/caches/modules-2/files-2.1/kg.apc/jmeter-plugins-common/1.3.0/70bf7eaa8b217fa9630cc85d5fb2fa9b0a85e55d/jmeter-plugins-common-1.3.0.jar 
+2017/12/29 12:34:39 WARN  - jmeter.JMeter: Can't read /C:/Users/N%20Bharath/.gradle/caches/modules-2/files-2.1/kg.apc/jmeter-plugins-webdriver/1.3.0/f18795366f1630f2035b22923f19bc79ecd97b71/jmeter-plugins-webdriver-1.3.0.jar 
+2017/12/29 12:34:39 WARN  - jmeter.JMeter: Can't read /C:/Users/N%20Bharath/.gradle/caches/modules-2/files-2.1/org.apache.jmeter/ApacheJMeter_mail/2.13/b8ff5bc84886c02d03205262ddf90e7adf01e333/ApacheJMeter_mail-2.13.jar 
+2017/12/29 12:34:39 WARN  - jmeter.JMeter: Can't read /C:/Users/N%20Bharath/.gradle/caches/modules-2/files-2.1/org.apache.jmeter/ApacheJMeter_ldap/2.13/31431bb6c19fab5342f216329a9c0bd37375fc50/ApacheJMeter_ldap-2.13.jar 
+2017/12/29 12:34:39 WARN  - jmeter.JMeter: Can't read /C:/Users/N%20Bharath/.gradle/caches/modules-2/files-2.1/org.apache.jmeter/ApacheJMeter_ftp/2.13/232b83021cee7a3042ee4c62c503e8b926208cb4/ApacheJMeter_ftp-2.13.jar 
+2017/12/29 12:34:39 WARN  - jmeter.JMeter: Can't read /C:/Users/N%20Bharath/.gradle/caches/modules-2/files-2.1/org.apache.jmeter/ApacheJMeter_monitors/2.13/f10dd4066d5ddf91cf883bd71e8e409565a7afb5/ApacheJMeter_monitors-2.13.jar 
+2017/12/29 12:34:39 WARN  - jmeter.JMeter: Can't read /C:/Users/N%20Bharath/.gradle/caches/modules-2/files-2.1/org.apache.jmeter/ApacheJMeter_jms/2.13/9d834b1884ab1f14605996ae9efd30bcf751a38e/ApacheJMeter_jms-2.13.jar 
+2017/12/29 12:34:39 WARN  - jmeter.JMeter: Can't read /C:/Users/N%20Bharath/.gradle/caches/modules-2/files-2.1/org.apache.jmeter/ApacheJMeter_mongodb/2.13/5aa7d92c13f805ab74f5f9321551e3eabd716388/ApacheJMeter_mongodb-2.13.jar 
+2017/12/29 12:34:39 WARN  - jmeter.JMeter: Can't read /C:/Users/N%20Bharath/.gradle/caches/modules-2/files-2.1/org.apache.jmeter/ApacheJMeter_native/2.13/5d979b0348d2fa02deff9a10b9c735f8f3bca1b9/ApacheJMeter_native-2.13.jar 
+2017/12/29 12:34:39 WARN  - jmeter.JMeter: Can't read /C:/Users/N%20Bharath/.gradle/caches/modules-2/files-2.1/org.apache.jmeter/ApacheJMeter_http/2.13/3c06ecdb5a4ac30449acea6487949a8c125fd547/ApacheJMeter_http-2.13.jar 
+2017/12/29 12:34:39 WARN  - jmeter.JMeter: Can't read /C:/Users/N%20Bharath/.gradle/caches/modules-2/files-2.1/org.apache.jmeter/ApacheJMeter_jdbc/2.13/65561a64e4afbac2a4dd63017169983c060121da/ApacheJMeter_jdbc-2.13.jar 
+2017/12/29 12:34:39 WARN  - jmeter.JMeter: Can't read /C:/Users/N%20Bharath/.gradle/caches/modules-2/files-2.1/org.apache.jmeter/ApacheJMeter_tcp/2.13/7f34411923b941ce7d8d7e9c700a7f7b73726989/ApacheJMeter_tcp-2.13.jar 
+2017/12/29 12:34:39 WARN  - jmeter.JMeter: Can't read /C:/Users/N%20Bharath/.gradle/caches/modules-2/files-2.1/org.apache.jmeter/ApacheJMeter_java/2.13/aa892d72373c520fd589543a820de52b1fba775c/ApacheJMeter_java-2.13.jar 
+2017/12/29 12:34:39 WARN  - jmeter.JMeter: Can't read /C:/Users/N%20Bharath/.gradle/caches/modules-2/files-2.1/org.apache.jmeter/ApacheJMeter_components/2.13/96e7bedc1e238e02b39063845171bca14525ff01/ApacheJMeter_components-2.13.jar 
+2017/12/29 12:34:39 WARN  - jmeter.JMeter: Can't read /C:/Users/N%20Bharath/.gradle/caches/modules-2/files-2.1/org.apache.jmeter/ApacheJMeter_junit/2.13/98cebf69e1713e39d863cb77d614248db0a64a8c/ApacheJMeter_junit-2.13.jar 
+2017/12/29 12:34:39 WARN  - jmeter.JMeter: Can't read /C:/Users/N%20Bharath/.gradle/caches/modules-2/files-2.1/org.apache.jmeter/ApacheJMeter_functions/2.13/47c860e7e781ab8f327149471b425f4d33b20845/ApacheJMeter_functions-2.13.jar 
+2017/12/29 12:34:39 WARN  - jmeter.JMeter: Can't read /C:/Users/N%20Bharath/.gradle/caches/modules-2/files-2.1/org.apache.jmeter/ApacheJMeter_core/2.13/ac0fdf85299d4f61960cea49d7e8b3f9abe90fcd/ApacheJMeter_core-2.13.jar 
+2017/12/29 12:34:39 WARN  - jmeter.JMeter: Can't read /C:/Users/N%20Bharath/.gradle/caches/modules-2/files-2.1/org.apache.jmeter/ApacheJMeter_config/2.13/5bd3bc1935fa85cf77d175afe9b8e63d4a2a4cff/ApacheJMeter_config-2.13.jar 
+2017/12/29 12:34:39 WARN  - jmeter.JMeter: Can't read /C:/Users/N%20Bharath/.gradle/caches/modules-2/files-2.1/org.apache.jmeter/ApacheJMeter_junit-test/2.13/32ac846495dd1aac8722ac45b16781ee37cbd823/ApacheJMeter_junit-test-2.13.jar 
+2017/12/29 12:34:39 WARN  - jmeter.JMeter: Can't read /C:/Users/N%20Bharath/.gradle/caches/modules-2/files-2.1/org.apache.jmeter/ApacheJMeter/2.13/8b9e741eff0a94a5c5ee385ad2b1d9ab659c5bf9/ApacheJMeter-2.13.jar 
+2017/12/29 12:34:39 WARN  - jmeter.JMeter: Can't read /C:/Users/N%20Bharath/.gradle/caches/modules-2/files-2.1/org.beanshell/bsh/2.0b5/fdc2ab6ae8b53e0d4761b296c116df747cd85199/bsh-2.0b5.jar 
+2017/12/29 12:34:39 INFO  - jmeter.JMeter: Adding to classpath and loader: D:\MS\Workspace\product-service\jmeter\build\jmeter\lib\ext 
+2017/12/29 12:34:39 INFO  - jmeter.services.FileServer: Default base='D:\MS\Workspace\product-service\jmeter\build\jmeter' 
+2017/12/29 12:34:39 INFO  - jmeter.services.FileServer: Set new base='D:\MS\Workspace\product-service\jmeter' 
+2017/12/29 12:34:40 INFO  - jmeter.save.SaveService: Testplan (JMX) version: 2.2. Testlog (JTL) version: 2.2 
+2017/12/29 12:34:40 INFO  - jmeter.save.SaveService: Using SaveService properties file encoding UTF-8 
+2017/12/29 12:34:40 INFO  - jmeter.save.SaveService: Using SaveService properties file version 1656252 
+2017/12/29 12:34:40 INFO  - jmeter.save.SaveService: Using SaveService properties version 2.8 
+2017/12/29 12:34:40 INFO  - jmeter.save.SaveService: All converter versions present and correct 
+2017/12/29 12:34:40 INFO  - jmeter.save.SaveService: Loading file: D:\MS\Workspace\product-service\jmeter\product-service.jmx 
+2017/12/29 12:34:40 INFO  - jmeter.protocol.http.sampler.HTTPSamplerBase: No response parsers defined: text/html only will be scanned for embedded resources 
+2017/12/29 12:34:40 INFO  - jmeter.JMeter: Creating summariser <summary> 
+2017/12/29 12:34:40 INFO  - jmeter.engine.StandardJMeterEngine: Listeners will be started after enabling running version 
+2017/12/29 12:34:40 INFO  - jmeter.engine.StandardJMeterEngine: To revert to the earlier behaviour, define jmeterengine.startlistenerslater=false 
+2017/12/29 12:34:40 INFO  - jmeter.engine.StandardJMeterEngine: Running the test! 
+2017/12/29 12:34:40 INFO  - jmeter.samplers.SampleEvent: List of sample_variables: [] 
+2017/12/29 12:34:40 INFO  - jmeter.samplers.SampleEvent: List of sample_variables: [] 
+2017/12/29 12:34:40 WARN  - jmeter.engine.util.CompoundVariable: Did not find any functions 
+2017/12/29 12:34:40 INFO  - jmeter.JMeter: Running test (1514531080293) 
+2017/12/29 12:34:40 INFO  - jmeter.engine.StandardJMeterEngine: Starting ThreadGroup: 1 : GET ALL PRODUCTS 
+2017/12/29 12:34:40 INFO  - jmeter.engine.StandardJMeterEngine: Starting 2 threads for group GET ALL PRODUCTS. 
+2017/12/29 12:34:40 INFO  - jmeter.engine.StandardJMeterEngine: Test will stop on error 
+2017/12/29 12:34:40 INFO  - jmeter.threads.ThreadGroup: Starting thread group number 1 threads 2 ramp-up 2 perThread 1000.0 delayedStart=false 
+2017/12/29 12:34:40 INFO  - jmeter.threads.JMeterThread: jmeterthread.startearlier=true (see jmeter.properties) 
+2017/12/29 12:34:40 INFO  - jmeter.threads.JMeterThread: Running PostProcessors in forward order 
+2017/12/29 12:34:40 INFO  - jmeter.threads.ThreadGroup: Started thread group number 1 
+2017/12/29 12:34:40 INFO  - jmeter.engine.StandardJMeterEngine: Starting ThreadGroup: 2 : GET PRODUCT BY ID 
+2017/12/29 12:34:40 INFO  - jmeter.engine.StandardJMeterEngine: Starting 2 threads for group GET PRODUCT BY ID. 
+2017/12/29 12:34:40 INFO  - jmeter.engine.StandardJMeterEngine: Test will stop on error 
+2017/12/29 12:34:40 INFO  - jmeter.threads.ThreadGroup: Starting thread group number 2 threads 2 ramp-up 2 perThread 1000.0 delayedStart=false 
+2017/12/29 12:34:40 INFO  - jmeter.threads.JMeterThread: Thread started: GET PRODUCT BY ID 2-1 
+2017/12/29 12:34:40 INFO  - jmeter.threads.ThreadGroup: Started thread group number 2 
+2017/12/29 12:34:40 INFO  - jmeter.engine.StandardJMeterEngine: Starting ThreadGroup: 3 : GET PRODUCT BY BARCODE AND STATUS 
+2017/12/29 12:34:40 INFO  - jmeter.engine.StandardJMeterEngine: Starting 2 threads for group GET PRODUCT BY BARCODE AND STATUS. 
+2017/12/29 12:34:40 INFO  - jmeter.engine.StandardJMeterEngine: Test will stop on error 
+2017/12/29 12:34:40 INFO  - jmeter.threads.ThreadGroup: Starting thread group number 3 threads 2 ramp-up 2 perThread 1000.0 delayedStart=false 
+2017/12/29 12:34:40 INFO  - jmeter.threads.JMeterThread: Thread started: GET ALL PRODUCTS 1-1 
+2017/12/29 12:34:40 INFO  - jmeter.threads.ThreadGroup: Started thread group number 3 
+2017/12/29 12:34:40 INFO  - jmeter.engine.StandardJMeterEngine: Starting ThreadGroup: 4 : SEARCH PRODUCTS 
+2017/12/29 12:34:40 INFO  - jmeter.engine.StandardJMeterEngine: Starting 2 threads for group SEARCH PRODUCTS. 
+2017/12/29 12:34:40 INFO  - jmeter.engine.StandardJMeterEngine: Test will stop on error 
+2017/12/29 12:34:40 INFO  - jmeter.threads.ThreadGroup: Starting thread group number 4 threads 2 ramp-up 2 perThread 1000.0 delayedStart=false 
+2017/12/29 12:34:40 INFO  - jmeter.threads.ThreadGroup: Started thread group number 4 
+2017/12/29 12:34:40 INFO  - jmeter.engine.StandardJMeterEngine: All thread groups have been started 
+2017/12/29 12:34:40 INFO  - jmeter.threads.JMeterThread: Thread started: GET PRODUCT BY BARCODE AND STATUS 3-1 
+2017/12/29 12:34:40 INFO  - jmeter.threads.JMeterThread: Thread started: SEARCH PRODUCTS 4-1 
+2017/12/29 12:34:40 INFO  - jmeter.protocol.http.sampler.HTTPHCAbstractImpl: Local host = LAPTOP-MDIAAQJR 
+2017/12/29 12:34:40 INFO  - jmeter.protocol.http.sampler.HTTPHC4Impl: HTTP request retry count = 0 
+2017/12/29 12:34:40 INFO  - jmeter.protocol.http.sampler.HTTPHC4Impl: Setting up HTTPS TrustAll scheme 
+2017/12/29 12:34:40 INFO  - jmeter.util.JsseSSLManager: Using default SSL protocol: TLS 
+2017/12/29 12:34:40 INFO  - jmeter.util.JsseSSLManager: SSL session context: per-thread 
+2017/12/29 12:34:40 INFO  - jmeter.samplers.SampleResult: Note: Sample TimeStamps are END times 
+2017/12/29 12:34:40 INFO  - jmeter.samplers.SampleResult: sampleresult.default.encoding is set to ISO-8859-1 
+2017/12/29 12:34:40 INFO  - jmeter.samplers.SampleResult: sampleresult.useNanoTime=true 
+2017/12/29 12:34:40 INFO  - jmeter.samplers.SampleResult: sampleresult.nanoThreadSleep=5000 
+2017/12/29 12:34:41 INFO  - jmeter.threads.JMeterThread: Thread started: GET PRODUCT BY ID 2-2 
+2017/12/29 12:34:41 INFO  - jmeter.threads.JMeterThread: Thread started: SEARCH PRODUCTS 4-2 
+2017/12/29 12:34:41 INFO  - jmeter.threads.JMeterThread: Thread started: GET PRODUCT BY BARCODE AND STATUS 3-2 
+2017/12/29 12:34:41 INFO  - jmeter.threads.JMeterThread: Thread started: GET ALL PRODUCTS 1-2 
+2017/12/29 12:34:47 INFO  - jmeter.threads.JMeterThread: Stop Test detected by thread: SEARCH PRODUCTS 4-1 
+2017/12/29 12:34:47 INFO  - jmeter.threads.JMeterThread: Thread finished: SEARCH PRODUCTS 4-1 
+2017/12/29 12:34:47 INFO  - jmeter.threads.JMeterThread: Stopping: GET ALL PRODUCTS 1-2 
+2017/12/29 12:34:47 INFO  - jmeter.threads.JMeterThread: Stopping: GET ALL PRODUCTS 1-1 
+2017/12/29 12:34:47 INFO  - jmeter.threads.JMeterThread: Stopping: GET PRODUCT BY ID 2-2 
+2017/12/29 12:34:47 INFO  - jmeter.threads.JMeterThread: Stopping: GET PRODUCT BY ID 2-1 
+2017/12/29 12:34:47 INFO  - jmeter.threads.JMeterThread: Stopping: GET PRODUCT BY BARCODE AND STATUS 3-2 
+2017/12/29 12:34:47 INFO  - jmeter.threads.JMeterThread: Stopping: GET PRODUCT BY BARCODE AND STATUS 3-1 
+2017/12/29 12:34:47 INFO  - jmeter.threads.JMeterThread: Stopping: SEARCH PRODUCTS 4-2 
+2017/12/29 12:34:47 INFO  - jmeter.threads.JMeterThread: Stopping: SEARCH PRODUCTS 4-1 
+2017/12/29 12:34:47 INFO  - jmeter.threads.JMeterThread: Thread finished: GET PRODUCT BY BARCODE AND STATUS 3-1 
+2017/12/29 12:34:47 INFO  - jmeter.threads.JMeterThread: Thread finished: GET PRODUCT BY ID 2-2 
+2017/12/29 12:34:47 INFO  - jmeter.threads.JMeterThread: Thread finished: GET ALL PRODUCTS 1-1 
+2017/12/29 12:34:47 INFO  - jmeter.threads.JMeterThread: Stop Test detected by thread: SEARCH PRODUCTS 4-2 
+2017/12/29 12:34:47 INFO  - jmeter.threads.JMeterThread: Thread finished: SEARCH PRODUCTS 4-2 
+2017/12/29 12:34:47 INFO  - jmeter.threads.JMeterThread: Thread finished: GET PRODUCT BY ID 2-1 
+2017/12/29 12:34:47 INFO  - jmeter.threads.JMeterThread: Thread finished: GET ALL PRODUCTS 1-2 
+2017/12/29 12:34:47 INFO  - jmeter.threads.JMeterThread: Thread finished: GET PRODUCT BY BARCODE AND STATUS 3-2 
+2017/12/29 12:34:47 INFO  - jmeter.engine.StandardJMeterEngine: Notifying test listeners of end of test 
+2017/12/29 12:34:47 INFO  - jmeter.reporters.Summariser: summary =    107 in   7.4s =   14.5/s Avg:   467 Min:   324 Max:  6372 Err:     2 (1.87%) 

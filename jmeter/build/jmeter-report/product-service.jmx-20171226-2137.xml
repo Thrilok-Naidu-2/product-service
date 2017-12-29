@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testResults version="1.2">
+<httpSample t="11281" lt="0" ts="1514304465106" s="false" lb="get-listing" rc="Non HTTP response code: org.apache.http.NoHttpResponseException" rm="Non HTTP response message: product-service.dev.platform.mnscorp.net:80 failed to respond" tn="GROUPS BY GROUPING WITH HIERARCHY LEVEL8 POST JSON 1-2" dt="text" by="2210" ng="2" na="2">
+  <assertionResult>
+    <name>assert status 200</name>
+    <failure>true</failure>
+    <error>false</error>
+    <failureMessage>Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: org.apache.http.NoHttpResponseException]]]
+
+****** comparison: [[[200                                                            ]]]
+
+/</failureMessage>
+  </assertionResult>
+  <assertionResult>
+    <name>assert content-type</name>
+    <failure>true</failure>
+    <error>false</error>
+    <failureMessage>Response was null</failureMessage>
+  </assertionResult>
+  <assertionResult>
+    <name>assert body</name>
+    <failure>true</failure>
+    <error>false</error>
+    <failureMessage>Test failed: text expected to contain /products/</failureMessage>
+  </assertionResult>
+  <assertionResult>
+    <name>Duration Assertion</name>
+    <failure>true</failure>
+    <error>false</error>
+    <failureMessage>The operation lasted too long: It took 11,281 milliseconds, but should not have lasted longer than 7,000 milliseconds.</failureMessage>
+  </assertionResult>
+</httpSample>
+<httpSample t="12870" lt="12869" ts="1514304466164" s="false" lb="get-listing" rc="400" rm="" tn="GROUPS BY GROUPING WITH HIERARCHY LEVEL8 POST JSON 1-1" dt="text" by="502" ng="1" na="1">
+  <assertionResult>
+    <name>assert status 200</name>
+    <failure>true</failure>
+    <error>false</error>
+    <failureMessage>Test failed: code expected to equal /
+
+****** received  : [[[4]]]00
+
+****** comparison: [[[2]]]00
+
+/</failureMessage>
+  </assertionResult>
+  <assertionResult>
+    <name>assert content-type</name>
+    <failure>false</failure>
+    <error>false</error>
+  </assertionResult>
+  <assertionResult>
+    <name>assert body</name>
+    <failure>true</failure>
+    <error>false</error>
+    <failureMessage>Test failed: text expected to contain /products/</failureMessage>
+  </assertionResult>
+  <assertionResult>
+    <name>Duration Assertion</name>
+    <failure>true</failure>
+    <error>false</error>
+    <failureMessage>The operation lasted too long: It took 12,870 milliseconds, but should not have lasted longer than 7,000 milliseconds.</failureMessage>
+  </assertionResult>
+</httpSample>
+
+</testResults>

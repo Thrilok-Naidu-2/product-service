@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testResults version="1.2">
+<httpSample t="958" lt="958" ts="1514293908574" s="true" lb="get-listing" rc="200" rm="" tn="Listing GET JSON 1-2" dt="text" by="3021" ng="2" na="2">
+  <assertionResult>
+    <name>assert status 200</name>
+    <failure>false</failure>
+    <error>false</error>
+  </assertionResult>
+  <assertionResult>
+    <name>assert content-type</name>
+    <failure>false</failure>
+    <error>false</error>
+  </assertionResult>
+  <assertionResult>
+    <name>Duration Assertion</name>
+    <failure>false</failure>
+    <error>false</error>
+  </assertionResult>
+</httpSample>
+<httpSample t="984" lt="984" ts="1514293908600" s="true" lb="get-listing" rc="200" rm="" tn="Listing GET JSON 1-1" dt="text" by="3021" ng="2" na="2">
+  <assertionResult>
+    <name>assert status 200</name>
+    <failure>false</failure>
+    <error>false</error>
+  </assertionResult>
+  <assertionResult>
+    <name>assert content-type</name>
+    <failure>false</failure>
+    <error>false</error>
+  </assertionResult>
+  <assertionResult>
+    <name>Duration Assertion</name>
+    <failure>false</failure>
+    <error>false</error>
+  </assertionResult>
+</httpSample>
+<httpSample t="353" lt="353" ts="1514293908961" s="true" lb="get-listing" rc="200" rm="" tn="Listing GET JSON 1-1" dt="text" by="3021" ng="2" na="2">
+  <assertionResult>
+    <name>assert status 200</name>
+    <failure>false</failure>
+    <error>false</error>
+  </assertionResult>
+  <assertionResult>
+    <name>assert content-type</name>
+    <failure>false</failure>
+    <error>false</error>
+  </assertionResult>
+  <assertionResult>
+    <name>Duration Assertion</name>
+    <failure>false</failure>
+    <error>false</error>
+  </assertionResult>
+</httpSample>
+<httpSample t="358" lt="354" ts="1514293908963" s="true" lb="get-listing" rc="200" rm="" tn="Listing GET JSON 1-2" dt="text" by="3021" ng="2" na="2">
+  <assertionResult>
+    <name>assert status 200</name>
+    <failure>false</failure>
+    <error>false</error>
+  </assertionResult>
+  <assertionResult>
+    <name>assert content-type</name>
+    <failure>false</failure>
+    <error>false</error>
+  </assertionResult>
+  <assertionResult>
+    <name>Duration Assertion</name>
+    <failure>false</failure>
+    <error>false</error>
+  </assertionResult>
+</httpSample>
+
+</testResults>

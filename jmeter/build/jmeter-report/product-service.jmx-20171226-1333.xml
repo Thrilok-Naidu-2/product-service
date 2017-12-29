@@ -1,0 +1,528 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testResults version="1.2">
+<httpSample t="2824" lt="2823" ts="1514275447911" s="false" lb="get-product" rc="404" rm="Not Found" tn="PRODUCT GET JSON 3-2" dt="text" by="256" ng="2" na="16">
+  <assertionResult>
+    <name>assert status 200</name>
+    <failure>true</failure>
+    <error>false</error>
+    <failureMessage>Test failed: code expected to equal /
+
+****** received  : [[[404]]]
+
+****** comparison: [[[200]]]
+
+/</failureMessage>
+  </assertionResult>
+  <assertionResult>
+    <name>assert content-type</name>
+    <failure>true</failure>
+    <error>false</error>
+    <failureMessage>Test failed: headers expected to contain /application/json/</failureMessage>
+  </assertionResult>
+  <assertionResult>
+    <name>assert body</name>
+    <failure>true</failure>
+    <error>false</error>
+    <failureMessage>Test failed: text expected to contain /&quot;productId&quot;/</failureMessage>
+  </assertionResult>
+  <assertionResult>
+    <name>Duration Assertion</name>
+    <failure>true</failure>
+    <error>false</error>
+    <failureMessage>The operation lasted too long: It took 2,824 milliseconds, but should not have lasted longer than 500 milliseconds.</failureMessage>
+  </assertionResult>
+</httpSample>
+<httpSample t="2914" lt="2914" ts="1514275448001" s="false" lb="get-listing" rc="404" rm="Not Found" tn="Listing GET JSON 1-2" dt="text" by="256" ng="2" na="16">
+  <assertionResult>
+    <name>assert status 200</name>
+    <failure>true</failure>
+    <error>false</error>
+    <failureMessage>Test failed: code expected to equal /
+
+****** received  : [[[404]]]
+
+****** comparison: [[[200]]]
+
+/</failureMessage>
+  </assertionResult>
+  <assertionResult>
+    <name>assert content-type</name>
+    <failure>true</failure>
+    <error>false</error>
+    <failureMessage>Test failed: headers expected to contain /application/json/</failureMessage>
+  </assertionResult>
+  <assertionResult>
+    <name>assert body</name>
+    <failure>true</failure>
+    <error>false</error>
+    <failureMessage>Test failed: text expected to contain /products/</failureMessage>
+  </assertionResult>
+  <assertionResult>
+    <name>Duration Assertion</name>
+    <failure>true</failure>
+    <error>false</error>
+    <failureMessage>The operation lasted too long: It took 2,914 milliseconds, but should not have lasted longer than 500 milliseconds.</failureMessage>
+  </assertionResult>
+</httpSample>
+<httpSample t="2823" lt="2822" ts="1514275447910" s="false" lb="get-product-id-and-site" rc="404" rm="Not Found" tn="PRODUCT id &amp; site GET JSON 5-2" dt="text" by="256" ng="2" na="16">
+  <assertionResult>
+    <name>assert status 200</name>
+    <failure>true</failure>
+    <error>false</error>
+    <failureMessage>Test failed: code expected to equal /
+
+****** received  : [[[404]]]
+
+****** comparison: [[[200]]]
+
+/</failureMessage>
+  </assertionResult>
+  <assertionResult>
+    <name>assert content-type</name>
+    <failure>true</failure>
+    <error>false</error>
+    <failureMessage>Test failed: headers expected to contain /application/json/</failureMessage>
+  </assertionResult>
+  <assertionResult>
+    <name>assert body</name>
+    <failure>true</failure>
+    <error>false</error>
+    <failureMessage>Test failed: text expected to contain /(?s).*&quot;productId&quot;.*/</failureMessage>
+  </assertionResult>
+  <assertionResult>
+    <name>Duration Assertion</name>
+    <failure>true</failure>
+    <error>false</error>
+    <failureMessage>The operation lasted too long: It took 2,823 milliseconds, but should not have lasted longer than 500 milliseconds.</failureMessage>
+  </assertionResult>
+</httpSample>
+<httpSample t="2823" lt="2822" ts="1514275447910" s="false" lb="get-product-id-and-site" rc="404" rm="Not Found" tn="PRODUCT id &amp; site GET JSON 5-1" dt="text" by="256" ng="2" na="16">
+  <assertionResult>
+    <name>assert status 200</name>
+    <failure>true</failure>
+    <error>false</error>
+    <failureMessage>Test failed: code expected to equal /
+
+****** received  : [[[404]]]
+
+****** comparison: [[[200]]]
+
+/</failureMessage>
+  </assertionResult>
+  <assertionResult>
+    <name>assert content-type</name>
+    <failure>true</failure>
+    <error>false</error>
+    <failureMessage>Test failed: headers expected to contain /application/json/</failureMessage>
+  </assertionResult>
+  <assertionResult>
+    <name>assert body</name>
+    <failure>true</failure>
+    <error>false</error>
+    <failureMessage>Test failed: text expected to contain /(?s).*&quot;productId&quot;.*/</failureMessage>
+  </assertionResult>
+  <assertionResult>
+    <name>Duration Assertion</name>
+    <failure>true</failure>
+    <error>false</error>
+    <failureMessage>The operation lasted too long: It took 2,823 milliseconds, but should not have lasted longer than 500 milliseconds.</failureMessage>
+  </assertionResult>
+</httpSample>
+<httpSample t="2824" lt="2824" ts="1514275447911" s="false" lb="get-product-id-or-site" rc="404" rm="Not Found" tn="PRODUCT id/site GET JSON 7-1" dt="text" by="256" ng="2" na="16">
+  <assertionResult>
+    <name>assert status 200</name>
+    <failure>true</failure>
+    <error>false</error>
+    <failureMessage>Test failed: code expected to equal /
+
+****** received  : [[[404]]]
+
+****** comparison: [[[200]]]
+
+/</failureMessage>
+  </assertionResult>
+  <assertionResult>
+    <name>assert content-type</name>
+    <failure>true</failure>
+    <error>false</error>
+    <failureMessage>Test failed: headers expected to contain /application/json/</failureMessage>
+  </assertionResult>
+  <assertionResult>
+    <name>assert body</name>
+    <failure>true</failure>
+    <error>false</error>
+    <failureMessage>Test failed: text expected to contain /(?s).*&quot;productId&quot;.*/</failureMessage>
+  </assertionResult>
+  <assertionResult>
+    <name>Duration Assertion</name>
+    <failure>true</failure>
+    <error>false</error>
+    <failureMessage>The operation lasted too long: It took 2,824 milliseconds, but should not have lasted longer than 500 milliseconds.</failureMessage>
+  </assertionResult>
+</httpSample>
+<httpSample t="2824" lt="2824" ts="1514275447911" s="false" lb="get-product-id-or-site" rc="404" rm="Not Found" tn="PRODUCT id/site GET JSON 7-2" dt="text" by="256" ng="2" na="16">
+  <assertionResult>
+    <name>assert status 200</name>
+    <failure>true</failure>
+    <error>false</error>
+    <failureMessage>Test failed: code expected to equal /
+
+****** received  : [[[404]]]
+
+****** comparison: [[[200]]]
+
+/</failureMessage>
+  </assertionResult>
+  <assertionResult>
+    <name>assert content-type</name>
+    <failure>true</failure>
+    <error>false</error>
+    <failureMessage>Test failed: headers expected to contain /application/json/</failureMessage>
+  </assertionResult>
+  <assertionResult>
+    <name>assert body</name>
+    <failure>true</failure>
+    <error>false</error>
+    <failureMessage>Test failed: text expected to contain /(?s).*&quot;productId&quot;.*/</failureMessage>
+  </assertionResult>
+  <assertionResult>
+    <name>Duration Assertion</name>
+    <failure>true</failure>
+    <error>false</error>
+    <failureMessage>The operation lasted too long: It took 2,824 milliseconds, but should not have lasted longer than 500 milliseconds.</failureMessage>
+  </assertionResult>
+</httpSample>
+<httpSample t="2823" lt="2823" ts="1514275447910" s="false" lb="get-listing" rc="404" rm="Not Found" tn="Listing GET JSON 1-1" dt="text" by="256" ng="2" na="16">
+  <assertionResult>
+    <name>assert status 200</name>
+    <failure>true</failure>
+    <error>false</error>
+    <failureMessage>Test failed: code expected to equal /
+
+****** received  : [[[404]]]
+
+****** comparison: [[[200]]]
+
+/</failureMessage>
+  </assertionResult>
+  <assertionResult>
+    <name>assert content-type</name>
+    <failure>true</failure>
+    <error>false</error>
+    <failureMessage>Test failed: headers expected to contain /application/json/</failureMessage>
+  </assertionResult>
+  <assertionResult>
+    <name>assert body</name>
+    <failure>true</failure>
+    <error>false</error>
+    <failureMessage>Test failed: text expected to contain /products/</failureMessage>
+  </assertionResult>
+  <assertionResult>
+    <name>Duration Assertion</name>
+    <failure>true</failure>
+    <error>false</error>
+    <failureMessage>The operation lasted too long: It took 2,823 milliseconds, but should not have lasted longer than 500 milliseconds.</failureMessage>
+  </assertionResult>
+</httpSample>
+<httpSample t="2824" lt="2824" ts="1514275447911" s="false" lb="get-product" rc="404" rm="Not Found" tn="PRODUCT GET JSON 3-1" dt="text" by="256" ng="2" na="16">
+  <assertionResult>
+    <name>assert status 200</name>
+    <failure>true</failure>
+    <error>false</error>
+    <failureMessage>Test failed: code expected to equal /
+
+****** received  : [[[404]]]
+
+****** comparison: [[[200]]]
+
+/</failureMessage>
+  </assertionResult>
+  <assertionResult>
+    <name>assert content-type</name>
+    <failure>true</failure>
+    <error>false</error>
+    <failureMessage>Test failed: headers expected to contain /application/json/</failureMessage>
+  </assertionResult>
+  <assertionResult>
+    <name>assert body</name>
+    <failure>true</failure>
+    <error>false</error>
+    <failureMessage>Test failed: text expected to contain /&quot;productId&quot;/</failureMessage>
+  </assertionResult>
+  <assertionResult>
+    <name>Duration Assertion</name>
+    <failure>true</failure>
+    <error>false</error>
+    <failureMessage>The operation lasted too long: It took 2,824 milliseconds, but should not have lasted longer than 500 milliseconds.</failureMessage>
+  </assertionResult>
+</httpSample>
+<httpSample t="2824" lt="2824" ts="1514275447911" s="false" lb="get-service-name-and-description" rc="404" rm="Not Found" tn="PRODUCT id &amp; site GET XML 6-2" dt="text" by="256" ng="2" na="16">
+  <assertionResult>
+    <name>assert status 200</name>
+    <failure>true</failure>
+    <error>false</error>
+    <failureMessage>Test failed: code expected to equal /
+
+****** received  : [[[404]]]
+
+****** comparison: [[[200]]]
+
+/</failureMessage>
+  </assertionResult>
+  <assertionResult>
+    <name>XML Assertion</name>
+    <failure>true</failure>
+    <error>false</error>
+    <failureMessage>Error on line 1: Content is not allowed in prolog.</failureMessage>
+  </assertionResult>
+  <assertionResult>
+    <name>assert body</name>
+    <failure>true</failure>
+    <error>false</error>
+    <failureMessage>Test failed: text expected to contain /(?s).*&lt;Site&gt;.*&lt;/Site&gt;.*/</failureMessage>
+  </assertionResult>
+  <assertionResult>
+    <name>Duration Assertion</name>
+    <failure>true</failure>
+    <error>false</error>
+    <failureMessage>The operation lasted too long: It took 2,824 milliseconds, but should not have lasted longer than 500 milliseconds.</failureMessage>
+  </assertionResult>
+</httpSample>
+<httpSample t="2903" lt="2903" ts="1514275447990" s="false" lb="get-product" rc="404" rm="Not Found" tn="PRODUCT GET XML 4-2" dt="text" by="256" ng="2" na="16">
+  <assertionResult>
+    <name>assert status 200</name>
+    <failure>true</failure>
+    <error>false</error>
+    <failureMessage>Test failed: code expected to equal /
+
+****** received  : [[[404]]]
+
+****** comparison: [[[200]]]
+
+/</failureMessage>
+  </assertionResult>
+  <assertionResult>
+    <name>XML Assertion</name>
+    <failure>true</failure>
+    <error>false</error>
+    <failureMessage>Error on line 1: Content is not allowed in prolog.</failureMessage>
+  </assertionResult>
+  <assertionResult>
+    <name>assert body</name>
+    <failure>true</failure>
+    <error>false</error>
+    <failureMessage>Test failed: text expected to contain /(?s).*&lt;products&gt;.*&lt;/products&gt;.*/</failureMessage>
+  </assertionResult>
+  <assertionResult>
+    <name>Duration Assertion</name>
+    <failure>true</failure>
+    <error>false</error>
+    <failureMessage>The operation lasted too long: It took 2,903 milliseconds, but should not have lasted longer than 500 milliseconds.</failureMessage>
+  </assertionResult>
+</httpSample>
+<httpSample t="2823" lt="2823" ts="1514275447910" s="false" lb="get-service-name-or-description" rc="404" rm="Not Found" tn="PRODUCT id/site GET XML 8-1" dt="text" by="256" ng="2" na="16">
+  <assertionResult>
+    <name>assert status 200</name>
+    <failure>true</failure>
+    <error>false</error>
+    <failureMessage>Test failed: code expected to equal /
+
+****** received  : [[[404]]]
+
+****** comparison: [[[200]]]
+
+/</failureMessage>
+  </assertionResult>
+  <assertionResult>
+    <name>XML Assertion</name>
+    <failure>true</failure>
+    <error>false</error>
+    <failureMessage>Error on line 1: Content is not allowed in prolog.</failureMessage>
+  </assertionResult>
+  <assertionResult>
+    <name>assert body</name>
+    <failure>true</failure>
+    <error>false</error>
+    <failureMessage>Test failed: text expected to contain /(?s).*&lt;Site&gt;.*&lt;/Site&gt;.*/</failureMessage>
+  </assertionResult>
+  <assertionResult>
+    <name>Duration Assertion</name>
+    <failure>true</failure>
+    <error>false</error>
+    <failureMessage>The operation lasted too long: It took 2,823 milliseconds, but should not have lasted longer than 500 milliseconds.</failureMessage>
+  </assertionResult>
+</httpSample>
+<httpSample t="2913" lt="2913" ts="1514275448000" s="false" lb="get-service-name-and-description" rc="404" rm="Not Found" tn="PRODUCT id &amp; site GET XML 6-1" dt="text" by="256" ng="2" na="16">
+  <assertionResult>
+    <name>assert status 200</name>
+    <failure>true</failure>
+    <error>false</error>
+    <failureMessage>Test failed: code expected to equal /
+
+****** received  : [[[404]]]
+
+****** comparison: [[[200]]]
+
+/</failureMessage>
+  </assertionResult>
+  <assertionResult>
+    <name>XML Assertion</name>
+    <failure>true</failure>
+    <error>false</error>
+    <failureMessage>Error on line 1: Content is not allowed in prolog.</failureMessage>
+  </assertionResult>
+  <assertionResult>
+    <name>assert body</name>
+    <failure>true</failure>
+    <error>false</error>
+    <failureMessage>Test failed: text expected to contain /(?s).*&lt;Site&gt;.*&lt;/Site&gt;.*/</failureMessage>
+  </assertionResult>
+  <assertionResult>
+    <name>Duration Assertion</name>
+    <failure>true</failure>
+    <error>false</error>
+    <failureMessage>The operation lasted too long: It took 2,913 milliseconds, but should not have lasted longer than 500 milliseconds.</failureMessage>
+  </assertionResult>
+</httpSample>
+<httpSample t="2903" lt="2903" ts="1514275447990" s="false" lb="get-product" rc="404" rm="Not Found" tn="PRODUCT GET XML 4-1" dt="text" by="256" ng="2" na="16">
+  <assertionResult>
+    <name>assert status 200</name>
+    <failure>true</failure>
+    <error>false</error>
+    <failureMessage>Test failed: code expected to equal /
+
+****** received  : [[[404]]]
+
+****** comparison: [[[200]]]
+
+/</failureMessage>
+  </assertionResult>
+  <assertionResult>
+    <name>XML Assertion</name>
+    <failure>true</failure>
+    <error>false</error>
+    <failureMessage>Error on line 1: Content is not allowed in prolog.</failureMessage>
+  </assertionResult>
+  <assertionResult>
+    <name>assert body</name>
+    <failure>true</failure>
+    <error>false</error>
+    <failureMessage>Test failed: text expected to contain /(?s).*&lt;products&gt;.*&lt;/products&gt;.*/</failureMessage>
+  </assertionResult>
+  <assertionResult>
+    <name>Duration Assertion</name>
+    <failure>true</failure>
+    <error>false</error>
+    <failureMessage>The operation lasted too long: It took 2,903 milliseconds, but should not have lasted longer than 500 milliseconds.</failureMessage>
+  </assertionResult>
+</httpSample>
+<httpSample t="2825" lt="2825" ts="1514275447912" s="false" lb="get-listing" rc="404" rm="Not Found" tn="Listing GET XML 2-1" dt="text" by="256" ng="2" na="16">
+  <assertionResult>
+    <name>assert status 200</name>
+    <failure>true</failure>
+    <error>false</error>
+    <failureMessage>Test failed: code expected to equal /
+
+****** received  : [[[404]]]
+
+****** comparison: [[[200]]]
+
+/</failureMessage>
+  </assertionResult>
+  <assertionResult>
+    <name>assert content-type</name>
+    <failure>true</failure>
+    <error>false</error>
+    <failureMessage>Test failed: headers expected to contain /application/xml/</failureMessage>
+  </assertionResult>
+  <assertionResult>
+    <name>XML Assertion</name>
+    <failure>true</failure>
+    <error>false</error>
+    <failureMessage>Error on line 1: Content is not allowed in prolog.</failureMessage>
+  </assertionResult>
+  <assertionResult>
+    <name>assert body</name>
+    <failure>true</failure>
+    <error>false</error>
+    <failureMessage>Test failed: text expected to contain /(?s)&lt;products&gt;.*&lt;/products&gt;/</failureMessage>
+  </assertionResult>
+  <assertionResult>
+    <name>Duration Assertion</name>
+    <failure>true</failure>
+    <error>false</error>
+    <failureMessage>The operation lasted too long: It took 2,825 milliseconds, but should not have lasted longer than 500 milliseconds.</failureMessage>
+  </assertionResult>
+</httpSample>
+<httpSample t="2824" lt="2824" ts="1514275447911" s="false" lb="get-service-name-or-description" rc="404" rm="Not Found" tn="PRODUCT id/site GET XML 8-2" dt="text" by="256" ng="2" na="16">
+  <assertionResult>
+    <name>assert status 200</name>
+    <failure>true</failure>
+    <error>false</error>
+    <failureMessage>Test failed: code expected to equal /
+
+****** received  : [[[404]]]
+
+****** comparison: [[[200]]]
+
+/</failureMessage>
+  </assertionResult>
+  <assertionResult>
+    <name>XML Assertion</name>
+    <failure>true</failure>
+    <error>false</error>
+    <failureMessage>Error on line 1: Content is not allowed in prolog.</failureMessage>
+  </assertionResult>
+  <assertionResult>
+    <name>assert body</name>
+    <failure>true</failure>
+    <error>false</error>
+    <failureMessage>Test failed: text expected to contain /(?s).*&lt;Site&gt;.*&lt;/Site&gt;.*/</failureMessage>
+  </assertionResult>
+  <assertionResult>
+    <name>Duration Assertion</name>
+    <failure>true</failure>
+    <error>false</error>
+    <failureMessage>The operation lasted too long: It took 2,824 milliseconds, but should not have lasted longer than 500 milliseconds.</failureMessage>
+  </assertionResult>
+</httpSample>
+<httpSample t="2922" lt="2922" ts="1514275448009" s="false" lb="get-listing" rc="404" rm="Not Found" tn="Listing GET XML 2-2" dt="text" by="256" ng="2" na="16">
+  <assertionResult>
+    <name>assert status 200</name>
+    <failure>true</failure>
+    <error>false</error>
+    <failureMessage>Test failed: code expected to equal /
+
+****** received  : [[[404]]]
+
+****** comparison: [[[200]]]
+
+/</failureMessage>
+  </assertionResult>
+  <assertionResult>
+    <name>assert content-type</name>
+    <failure>true</failure>
+    <error>false</error>
+    <failureMessage>Test failed: headers expected to contain /application/xml/</failureMessage>
+  </assertionResult>
+  <assertionResult>
+    <name>XML Assertion</name>
+    <failure>true</failure>
+    <error>false</error>
+    <failureMessage>Error on line 1: Content is not allowed in prolog.</failureMessage>
+  </assertionResult>
+  <assertionResult>
+    <name>assert body</name>
+    <failure>true</failure>
+    <error>false</error>
+    <failureMessage>Test failed: text expected to contain /(?s)&lt;products&gt;.*&lt;/products&gt;/</failureMessage>
+  </assertionResult>
+  <assertionResult>
+    <name>Duration Assertion</name>
+    <failure>true</failure>
+    <error>false</error>
+    <failureMessage>The operation lasted too long: It took 2,922 milliseconds, but should not have lasted longer than 500 milliseconds.</failureMessage>
+  </assertionResult>
+</httpSample>
+
+</testResults>

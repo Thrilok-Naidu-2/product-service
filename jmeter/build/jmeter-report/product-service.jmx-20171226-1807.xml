@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testResults version="1.2">
+<httpSample t="1075" lt="1074" ts="1514291892059" s="false" lb="get-listing" rc="404" rm="Not Found" tn="Listing GET JSON 1-1" dt="text" by="256" ng="2" na="2">
+  <assertionResult>
+    <name>assert status 200</name>
+    <failure>true</failure>
+    <error>false</error>
+    <failureMessage>Test failed: code expected to equal /
+
+****** received  : [[[404]]]
+
+****** comparison: [[[200]]]
+
+/</failureMessage>
+  </assertionResult>
+  <assertionResult>
+    <name>assert content-type</name>
+    <failure>true</failure>
+    <error>false</error>
+    <failureMessage>Test failed: headers expected to contain /application/json/</failureMessage>
+  </assertionResult>
+  <assertionResult>
+    <name>assert body</name>
+    <failure>true</failure>
+    <error>false</error>
+    <failureMessage>Test failed: text expected to contain /products/</failureMessage>
+  </assertionResult>
+  <assertionResult>
+    <name>Duration Assertion</name>
+    <failure>true</failure>
+    <error>false</error>
+    <failureMessage>The operation lasted too long: It took 1,075 milliseconds, but should not have lasted longer than 500 milliseconds.</failureMessage>
+  </assertionResult>
+  <assertionResult>
+    <name>assert status 200</name>
+    <failure>true</failure>
+    <error>false</error>
+    <failureMessage>Test failed: code expected to equal /
+
+****** received  : [[[404]]]
+
+****** comparison: [[[200]]]
+
+/</failureMessage>
+  </assertionResult>
+  <assertionResult>
+    <name>assert content-type</name>
+    <failure>true</failure>
+    <error>false</error>
+    <failureMessage>Test failed: headers expected to contain /application/json/</failureMessage>
+  </assertionResult>
+  <assertionResult>
+    <name>XML Assertion</name>
+    <failure>true</failure>
+    <error>false</error>
+    <failureMessage>Error on line 1: Content is not allowed in prolog.</failureMessage>
+  </assertionResult>
+  <assertionResult>
+    <name>assert body</name>
+    <failure>true</failure>
+    <error>false</error>
+    <failureMessage>Test failed: text expected to contain /(?s)&lt;products&gt;.*&lt;/products&gt;/</failureMessage>
+  </assertionResult>
+  <assertionResult>
+    <name>Duration Assertion</name>
+    <failure>true</failure>
+    <error>false</error>
+    <failureMessage>The operation lasted too long: It took 1,075 milliseconds, but should not have lasted longer than 500 milliseconds.</failureMessage>
+  </assertionResult>
+</httpSample>
+<httpSample t="880" lt="880" ts="1514291892367" s="false" lb="get-listing" rc="404" rm="Not Found" tn="Listing GET JSON 1-2" dt="text" by="256" ng="1" na="1">
+  <assertionResult>
+    <name>assert status 200</name>
+    <failure>true</failure>
+    <error>false</error>
+    <failureMessage>Test failed: code expected to equal /
+
+****** received  : [[[404]]]
+
+****** comparison: [[[200]]]
+
+/</failureMessage>
+  </assertionResult>
+  <assertionResult>
+    <name>assert content-type</name>
+    <failure>true</failure>
+    <error>false</error>
+    <failureMessage>Test failed: headers expected to contain /application/json/</failureMessage>
+  </assertionResult>
+  <assertionResult>
+    <name>assert body</name>
+    <failure>true</failure>
+    <error>false</error>
+    <failureMessage>Test failed: text expected to contain /products/</failureMessage>
+  </assertionResult>
+  <assertionResult>
+    <name>Duration Assertion</name>
+    <failure>true</failure>
+    <error>false</error>
+    <failureMessage>The operation lasted too long: It took 880 milliseconds, but should not have lasted longer than 500 milliseconds.</failureMessage>
+  </assertionResult>
+  <assertionResult>
+    <name>assert status 200</name>
+    <failure>true</failure>
+    <error>false</error>
+    <failureMessage>Test failed: code expected to equal /
+
+****** received  : [[[404]]]
+
+****** comparison: [[[200]]]
+
+/</failureMessage>
+  </assertionResult>
+  <assertionResult>
+    <name>assert content-type</name>
+    <failure>true</failure>
+    <error>false</error>
+    <failureMessage>Test failed: headers expected to contain /application/json/</failureMessage>
+  </assertionResult>
+  <assertionResult>
+    <name>XML Assertion</name>
+    <failure>true</failure>
+    <error>false</error>
+    <failureMessage>Error on line 1: Content is not allowed in prolog.</failureMessage>
+  </assertionResult>
+  <assertionResult>
+    <name>assert body</name>
+    <failure>true</failure>
+    <error>false</error>
+    <failureMessage>Test failed: text expected to contain /(?s)&lt;products&gt;.*&lt;/products&gt;/</failureMessage>
+  </assertionResult>
+  <assertionResult>
+    <name>Duration Assertion</name>
+    <failure>true</failure>
+    <error>false</error>
+    <failureMessage>The operation lasted too long: It took 880 milliseconds, but should not have lasted longer than 500 milliseconds.</failureMessage>
+  </assertionResult>
+</httpSample>
+
+</testResults>

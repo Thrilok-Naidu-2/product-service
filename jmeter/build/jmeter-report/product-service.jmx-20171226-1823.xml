@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testResults version="1.2">
+<httpSample t="805" lt="804" ts="1514292842225" s="false" lb="get-listing" rc="200" rm="" tn="Listing GET JSON 1-1" dt="text" by="3021" ng="2" na="2">
+  <assertionResult>
+    <name>assert status 200</name>
+    <failure>false</failure>
+    <error>false</error>
+  </assertionResult>
+  <assertionResult>
+    <name>Duration Assertion</name>
+    <failure>true</failure>
+    <error>false</error>
+    <failureMessage>The operation lasted too long: It took 805 milliseconds, but should not have lasted longer than 700 milliseconds.</failureMessage>
+  </assertionResult>
+</httpSample>
+<httpSample t="1339" lt="1336" ts="1514292843322" s="false" lb="get-listing" rc="200" rm="" tn="Listing GET JSON 1-2" dt="text" by="3021" ng="1" na="1">
+  <assertionResult>
+    <name>assert status 200</name>
+    <failure>false</failure>
+    <error>false</error>
+  </assertionResult>
+  <assertionResult>
+    <name>Duration Assertion</name>
+    <failure>true</failure>
+    <error>false</error>
+    <failureMessage>The operation lasted too long: It took 1,339 milliseconds, but should not have lasted longer than 700 milliseconds.</failureMessage>
+  </assertionResult>
+</httpSample>
+
+</testResults>
