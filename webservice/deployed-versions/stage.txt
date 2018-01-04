@@ -1,5 +1,5 @@
 # *** WARNING ***
-# Modifying this file will trigger a redeployment of the app in stage. Proceed with caution.
+# Modifying this file will trigger a redeployment of the app in stage. Proceed with caution...
 #
 # Previous tag:
 # 1.0.200
