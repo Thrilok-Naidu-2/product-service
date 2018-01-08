@@ -12,6 +12,9 @@ import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 import org.javers.core.metamodel.annotation.DiffIgnore;
 import org.springframework.data.annotation.Id;
+import org.springframework.data.mongodb.core.index.CompoundIndex;
+import org.springframework.data.mongodb.core.index.CompoundIndexes;
+import org.springframework.data.mongodb.core.index.Indexed;
 import org.springframework.data.mongodb.core.mapping.Document;
 
 import javax.xml.bind.annotation.XmlRootElement;
@@ -86,6 +89,11 @@ import java.util.Map;
 // This is the annotation for MongoDB
 // XStream annotations are for convenience of mapping understanding
 @Document(collection = "#{applicationConfig.getCollectionName()}")
+@CompoundIndexes( {
+        @CompoundIndex(def = "{'colourCode':1, 'strokeNumber':1}", name = "colourCode_1_strokeNumber_1"),
+        @CompoundIndex(def = "{'colourCode':1, 'outletProduct':1, 'strokeNumber':1}", name = "colourCode_1_outletProduct_1_strokeNumber_1"),
+        @CompoundIndex(def = "{'hierarchyLevel8':1, 'outletProduct':1, 'strokeNumber':1}", name = "hierarchyLevel8_1_outletProduct_1_strokeNumber_1")
+        })
 public class Product {
 
     /**
@@ -129,6 +137,7 @@ public class Product {
 
     @JsonProperty
     @XStreamAlias("AssortmentListType")
+    @Indexed(name = "assortmentListType_1" )
     private ProductEnums.AssortmentListType assortmentListType;
 
     @JsonProperty
@@ -137,6 +146,7 @@ public class Product {
 
     @JsonProperty
     @XStreamAlias("Stroke")
+    @Indexed(name = "strokeNumber_1")
     private String strokeNumber;
 
     @JsonProperty
@@ -149,6 +159,7 @@ public class Product {
 
     @JsonProperty
     @XStreamAlias("ColourCode")
+    @Indexed(name = "colourCode_1")
     private String colourCode;
 
     /**
@@ -162,6 +173,7 @@ public class Product {
     private ProductCustomTax productCustomTax;
 
     @JsonProperty
+    @Indexed(name = "productDescription_1")
     private List<Product.Description> productDescriptions;
 
     @JsonProperty
