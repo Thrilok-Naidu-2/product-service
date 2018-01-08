@@ -129,7 +129,8 @@ public class Product {
 
     @JsonProperty
     @XStreamAlias("Barcode")
-    private Map<ProductEnums.BarcodeType, String> barcodes;
+	@Indexed(name = "barcode_1" )
+	private Map<ProductEnums.BarcodeType, String> barcodes;
 
     @JsonProperty
     @XStreamAlias("Status")
