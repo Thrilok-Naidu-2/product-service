@@ -94,7 +94,7 @@ kafka:
   bootstrap-server: 51.140.97.12:9092
   timeout: 10000
   topic: I0016
-  group: dev_productextractor_v3_01
+  group: dev_productextractor_v3_02
   concurrency: 2
   handler:
     baseProductUrl: product-service.dev.platform.mnscorp.net
