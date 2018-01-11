@@ -85,7 +85,7 @@ spring:
       username: botman
       database: dev-es-0001
       authentication-database: admin
-      collectionName: Product_V2
+      collectionName: Product_indextest
 
 security:
   azureConn: true
@@ -93,7 +93,7 @@ security:
 kafka:
   bootstrap-server: 51.140.97.12:9092
   timeout: 10000
-  topic: I0016_indextest
+  topic: I0016
   group: dev_productextractor_v3_02
   concurrency: 2
   handler:
