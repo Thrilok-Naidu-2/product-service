@@ -18,13 +18,28 @@
                         <stringProp name="Argument.value">443</stringProp>
                         <stringProp name="Argument.metadata">=</stringProp>
                     </elementProp>
+                    <elementProp name="threshold" elementType="Argument">
+                        <stringProp name="Argument.name">threshold</stringProp>
+                        <stringProp name="Argument.value">500</stringProp>
+                        <stringProp name="Argument.metadata">=</stringProp>
+                    </elementProp>
+                    <elementProp name="maxErrors" elementType="Argument">
+                        <stringProp name="Argument.name">maxErrors</stringProp>
+                        <stringProp name="Argument.value">10</stringProp>
+                        <stringProp name="Argument.metadata">=</stringProp>
+                    </elementProp>
+                    <elementProp name="failures" elementType="Argument">
+                        <stringProp name="Argument.name">failures</stringProp>
+                        <stringProp name="Argument.value">0</stringProp>
+                        <stringProp name="Argument.metadata">=</stringProp>
+                    </elementProp>
                 </collectionProp>
             </elementProp>
             <stringProp name="TestPlan.user_define_classpath"></stringProp>
         </TestPlan>
         <hashTree>
             <ThreadGroup guiclass="ThreadGroupGui" testclass="ThreadGroup" testname="GET ALL PRODUCTS" enabled="true">
-                <stringProp name="ThreadGroup.on_sample_error">stoptest</stringProp>
+                <stringProp name="ThreadGroup.on_sample_error">continue</stringProp>
                 <elementProp name="ThreadGroup.main_controller" elementType="LoopController" guiclass="LoopControlPanel"
                              testclass="LoopController" testname="Loop Controller" enabled="true">
                     <boolProp name="LoopController.continue_forever">false</boolProp>
@@ -99,6 +114,37 @@
                     <boolProp name="Assertion.assume_success">false</boolProp>
                     <intProp name="Assertion.test_type">16</intProp>
                 </ResponseAssertion>
+                <hashTree/>
+                <BeanShellAssertion guiclass="BeanShellAssertionGui" testclass="BeanShellAssertion" testname="assert response time" enabled="true">
+                    <stringProp name="BeanShellAssertion.query">
+                        long elapsed = SampleResult.getTime();
+                        long threshold = Long.parseLong(vars.get("threshold"));
+                        String threadMessage = "Thread: " + SampleResult.getThreadName() + ". ";
+
+                        if (elapsed > threshold) {
+                            String slowResponseMessage = "The request is failed to finish in " + threshold + " ms. It took " +elapsed + " ms to complete";
+                            SampleResult.setResponseMessage(slowResponseMessage);
+                            log.warn(threadMessage + slowResponseMessage);
+
+                            String failuresVariableName = "failures";
+                            long failureCount = Integer.parseInt(vars.get(failuresVariableName));
+                            failureCount++;
+                            vars.put(failuresVariableName, String.valueOf(failureCount));
+                            log.debug(threadMessage + "FailureCount: " + failureCount);
+
+                            int maxErrors = Integer.parseInt(vars.get("maxErrors"));
+                            if (failureCount > maxErrors) {
+                                SampleResult.setSuccessful(false);
+                                Failure = true;
+                                FailureMessage = "Slow response above the allowance, specified in %.";
+                                log.error(threadMessage + FailureMessage);
+                            }
+                        }
+                    </stringProp>
+                    <stringProp name="BeanShellAssertion.filename"></stringProp>
+                    <stringProp name="BeanShellAssertion.parameters"></stringProp>
+                    <boolProp name="BeanShellAssertion.resetInterpreter">false</boolProp>
+                </BeanShellAssertion>
                 <hashTree/>
                 <ResultCollector guiclass="GraphVisualizer" testclass="ResultCollector" testname="Graph Results"
                                  enabled="true">
@@ -222,14 +268,9 @@
                     </collectionProp>
                 </AuthManager>
                 <hashTree/>
-                <DurationAssertion guiclass="DurationAssertionGui" testclass="DurationAssertion"
-                                   testname="Duration Assertion" enabled="true">
-                    <stringProp name="DurationAssertion.duration">999</stringProp>
-                </DurationAssertion>
-                <hashTree/>
-            </hashTree>
+             </hashTree>
             <ThreadGroup guiclass="ThreadGroupGui" testclass="ThreadGroup" testname="GET PRODUCT BY ID" enabled="true">
-                <stringProp name="ThreadGroup.on_sample_error">stoptest</stringProp>
+                <stringProp name="ThreadGroup.on_sample_error">continue</stringProp>
                 <elementProp name="ThreadGroup.main_controller" elementType="LoopController" guiclass="LoopControlPanel"
                              testclass="LoopController" testname="Loop Controller" enabled="true">
                     <boolProp name="LoopController.continue_forever">false</boolProp>
@@ -273,7 +314,7 @@
                     <stringProp name="HTTPSampler.embedded_url_re"></stringProp>
                     <stringProp name="HTTPSampler.connect_timeout"></stringProp>
                     <stringProp name="HTTPSampler.response_timeout"></stringProp>
-                    <stringProp name="TestPlan.comments">Will use product 5012068013002</stringProp>
+                    <stringProp name="TestPlan.comments">Will use product 000000060118636001</stringProp>
                 </HTTPSamplerProxy>
                 <hashTree/>
                 <ResponseAssertion guiclass="AssertionGui" testclass="ResponseAssertion" testname="assert status 200"
@@ -305,6 +346,37 @@
                     <boolProp name="Assertion.assume_success">false</boolProp>
                     <intProp name="Assertion.test_type">16</intProp>
                 </ResponseAssertion>
+                <hashTree/>
+                <BeanShellAssertion guiclass="BeanShellAssertionGui" testclass="BeanShellAssertion" testname="assert response time" enabled="true">
+                    <stringProp name="BeanShellAssertion.query">
+                        long elapsed = SampleResult.getTime();
+                        long threshold = Long.parseLong(vars.get("threshold"));
+                        String threadMessage = "Thread: " + SampleResult.getThreadName() + ". ";
+
+                        if (elapsed > threshold) {
+                            String slowResponseMessage = "The request is failed to finish in " + threshold + " ms. It took " +elapsed + " ms to complete";
+                            SampleResult.setResponseMessage(slowResponseMessage);
+                            log.warn(threadMessage + slowResponseMessage);
+
+                            String failuresVariableName = "failures";
+                            long failureCount = Integer.parseInt(vars.get(failuresVariableName));
+                            failureCount++;
+                            vars.put(failuresVariableName, String.valueOf(failureCount));
+                            log.debug(threadMessage + "FailureCount: " + failureCount);
+
+                            int maxErrors = Integer.parseInt(vars.get("maxErrors"));
+                            if (failureCount > maxErrors) {
+                                SampleResult.setSuccessful(false);
+                                Failure = true;
+                                FailureMessage = "Slow response above the allowance, specified in %.";
+                                log.error(threadMessage + FailureMessage);
+                            }
+                        }
+                    </stringProp>
+                    <stringProp name="BeanShellAssertion.filename"></stringProp>
+                    <stringProp name="BeanShellAssertion.parameters"></stringProp>
+                    <boolProp name="BeanShellAssertion.resetInterpreter">false</boolProp>
+                </BeanShellAssertion>
                 <hashTree/>
                 <ResultCollector guiclass="GraphVisualizer" testclass="ResultCollector" testname="Graph Results"
                                  enabled="true">
@@ -429,16 +501,10 @@
                     </collectionProp>
                 </AuthManager>
                 <hashTree/>
-                <DurationAssertion guiclass="DurationAssertionGui" testclass="DurationAssertion"
-                                   testname="Duration Assertion" enabled="true">
-                    <stringProp name="DurationAssertion.duration">999</stringProp>
-                </DurationAssertion>
-                <hashTree/>
-            </hashTree>
-
+             </hashTree>
             <ThreadGroup guiclass="ThreadGroupGui" testclass="ThreadGroup" testname="GET PRODUCT BY BARCODE AND STATUS"
                          enabled="true">
-                <stringProp name="ThreadGroup.on_sample_error">stoptest</stringProp>
+                <stringProp name="ThreadGroup.on_sample_error">continue</stringProp>
                 <elementProp name="ThreadGroup.main_controller" elementType="LoopController" guiclass="LoopControlPanel"
                              testclass="LoopController" testname="Loop Controller" enabled="true">
                     <boolProp name="LoopController.continue_forever">false</boolProp>
@@ -529,6 +595,37 @@
                     <boolProp name="Assertion.assume_success">false</boolProp>
                     <intProp name="Assertion.test_type">16</intProp>
                 </ResponseAssertion>
+                <hashTree/>
+                <BeanShellAssertion guiclass="BeanShellAssertionGui" testclass="BeanShellAssertion" testname="assert response time" enabled="true">
+                    <stringProp name="BeanShellAssertion.query">
+                        long elapsed = SampleResult.getTime();
+                        long threshold = Long.parseLong(vars.get("threshold"));
+                        String threadMessage = "Thread: " + SampleResult.getThreadName() + ". ";
+
+                        if (elapsed > threshold) {
+                            String slowResponseMessage = "The request is failed to finish in " + threshold + " ms. It took " +elapsed + " ms to complete";
+                            SampleResult.setResponseMessage(slowResponseMessage);
+                            log.warn(threadMessage + slowResponseMessage);
+
+                            String failuresVariableName = "failures";
+                            long failureCount = Integer.parseInt(vars.get(failuresVariableName));
+                            failureCount++;
+                            vars.put(failuresVariableName, String.valueOf(failureCount));
+                            log.debug(threadMessage + "FailureCount: " + failureCount);
+
+                            int maxErrors = Integer.parseInt(vars.get("maxErrors"));
+                            if (failureCount > maxErrors) {
+                                SampleResult.setSuccessful(false);
+                                Failure = true;
+                                FailureMessage = "Slow response above the allowance, specified in %.";
+                                log.error(threadMessage + FailureMessage);
+                            }
+                        }
+                    </stringProp>
+                    <stringProp name="BeanShellAssertion.filename"></stringProp>
+                    <stringProp name="BeanShellAssertion.parameters"></stringProp>
+                    <boolProp name="BeanShellAssertion.resetInterpreter">false</boolProp>
+                </BeanShellAssertion>
                 <hashTree/>
                 <ResultCollector guiclass="GraphVisualizer" testclass="ResultCollector" testname="Graph Results"
                                  enabled="true">
@@ -652,18 +749,13 @@
                     </collectionProp>
                 </AuthManager>
                 <hashTree/>
-                <DurationAssertion guiclass="DurationAssertionGui" testclass="DurationAssertion"
-                                   testname="Duration Assertion" enabled="true">
-                    <stringProp name="DurationAssertion.duration">999</stringProp>
-                </DurationAssertion>
-                <hashTree/>
             </hashTree>
             <ThreadGroup guiclass="ThreadGroupGui" testclass="ThreadGroup" testname="SEARCH PRODUCTS" enabled="true">
-                <stringProp name="ThreadGroup.on_sample_error">stoptest</stringProp>
+                <stringProp name="ThreadGroup.on_sample_error">continue</stringProp>
                 <elementProp name="ThreadGroup.main_controller" elementType="LoopController" guiclass="LoopControlPanel"
                              testclass="LoopController" testname="Loop Controller" enabled="true">
                     <boolProp name="LoopController.continue_forever">false</boolProp>
-                    <stringProp name="LoopController.loops">200</stringProp>
+                    <stringProp name="LoopController.loops">5</stringProp>
                 </elementProp>
                 <stringProp name="ThreadGroup.num_threads">2</stringProp>
                 <stringProp name="ThreadGroup.ramp_time">2</stringProp>
@@ -718,6 +810,7 @@
                     <stringProp name="HTTPSampler.embedded_url_re"></stringProp>
                     <stringProp name="HTTPSampler.connect_timeout"></stringProp>
                     <stringProp name="HTTPSampler.response_timeout"></stringProp>
+                    <stringProp name="TestPlan.comments">Will use product 000000022470538001 and StrokeNumber 4100F</stringProp>
                 </HTTPSamplerProxy>
                 <hashTree/>
                 <ResponseAssertion guiclass="AssertionGui" testclass="ResponseAssertion" testname="assert status 200"
@@ -871,11 +964,6 @@
                         </elementProp>
                     </collectionProp>
                 </AuthManager>
-                <hashTree/>
-                <DurationAssertion guiclass="DurationAssertionGui" testclass="DurationAssertion"
-                                   testname="Duration Assertion" enabled="true">
-                    <stringProp name="DurationAssertion.duration">999</stringProp>
-                </DurationAssertion>
                 <hashTree/>
             </hashTree>
         </hashTree>
