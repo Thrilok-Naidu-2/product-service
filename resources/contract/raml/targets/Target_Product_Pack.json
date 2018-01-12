@@ -32,6 +32,16 @@
 						"description": "Number of consumer units in the pack. Depending on the  Pack type this could be  the consumable item or another pack. I0016/ArticleHeader/Article/UoM/UoMToBaseUoMNumerator",
 						"type": "number"
 					},
+					"unitDef": {
+						"description": "the units referenced by the quantity. From SAP this is always consumable items (EA or KGM). Default - ConsumableItem",
+						"type": "string",
+						"enum": [
+							"InnerPack",
+							"OuterPack",
+							"DisplayPack",
+							"ConsumableItem"
+						]
+					},
 					"packVersion": {
 						"description": "defines consumable product dimensions, packaging and version",
 						"type": "object",
@@ -112,6 +122,7 @@
 					"packID",
 					"TradeItemFormat",
 					"quantityUnits",
+					"unitDef",
 					"packVersion"
 				]
 			}

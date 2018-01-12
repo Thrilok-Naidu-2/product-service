@@ -119,7 +119,6 @@
 		"status": {
 			"description": "Defines the state in the lifecycle of a product. This is also used to identify if the product can be bought and can be date driven. Mapping I0016/ArticleHeader/Article/CreationStatus",
 			"type": "string",
-			"maxLength": 3,
 			"enum": [
 				"01",
 				"02",
@@ -353,7 +352,7 @@
 								"maxLength": 2
 							},
 							"value": {
-								"description": "Mapped from I0016/ArticleHeader/Article/Site/AgeRestrictionCode",
+								"description": "Mapped from I0016/ArticleHeader/Article/Site/AgeRestrictionCode. If value blank then drop this array instance",
 								"type": "number",
 								"minimum": 0
 							}
@@ -564,7 +563,7 @@
 				}
 			}
 		},
-		"createdTimestamp": {
+		"lastUpdated": {
 			"description": "Mapping I0016/Header/CreatedTimestamp",
 			"type": "string",
 			"format": "date-time"
@@ -672,11 +671,11 @@
 			"type": "object",
 			"properties": {
 				"tillcard": {
-					"description": "True- identifies the product should appear on the till card sited at each till in stores. A product should appear on the tillcard if it is not barcoded (it should have a short code instead). I0016/ArticleHeader/Article/TillCardInd",
+					"description": "True- identifies the product should appear on the till card sited at each till in stores. A product should appear on the tillcard if it is not barcoded (it should have a short code instead). I0016/ArticleHeader/Article/TillCardInd. True if a value (i.e. 1, 2 or 3)",
 					"type": "boolean"
 				},
 				"typeCode": {
-					"description": "Indicator to show whether product is loose or pre-packed. True imples loose.Mapped from I0016/ArticleHeader/Article/POS/ScalesGroup where SalesOrg = 1000",
+					"description": "Indicator to show whether product is loose or pre-packed. True imples loose.Mapped from I0016/ArticleHeader/Article/POS/ScalesGroup where SalesOrg = 1000. True if a value (i.e. 1 or 2)",
 					"type": "boolean"
 				},
 				"catchweightType": {
@@ -761,7 +760,7 @@
 					]
 				},
 				"customMade": {
-					"description": "Defines whether the product has been custom made for customer. True implies it is custom made. mapped from I0016/Artilce/CustomMadeInd",
+					"description": "Defines whether the product has been custom made for customer. True implies it is custom made. mapped from I0016/Article/CustomMadeInd",
 					"type": "boolean"
 				}
 			}
@@ -774,7 +773,7 @@
 		"productDescriptions",
 		"assortmentListType",
 		"status",
-		"createdTimestamp",
+		"lastUpdated",
 		"tax",
 		"hierarchies"
 	]
