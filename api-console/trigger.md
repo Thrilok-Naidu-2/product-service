@@ -8,3 +8,4 @@
 * Trigger for refactor of contract movement 02 
 * trigger for npm cache command
 * triggering production redeploy
+* trigger with path fix
