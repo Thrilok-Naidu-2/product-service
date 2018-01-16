@@ -131,6 +131,11 @@
 				"NotDefined"
 			]
 		},
+		"suspendedDate": {
+			"description": "Date when the product moved from status 5 (LIVE) to 6 (SUSPENDED). Mapping from I0016/ArticleHeader/Article/SuspendedDate",
+			"type": "string",
+			"format": "date-time"
+		},
 		"strokeNumber": {
 			"description": "A stroke number groups a set of generic products, without considering the colour of the generic product. Mapping I0016/ArticleHeader/Article/Stroke",
 			"type": "string",
@@ -399,6 +404,21 @@
 						"description": "Date at which the planned status is expected to take effect. Mapped from I0016/ArticleHeader/Article/Site/EstimationDate. If the date provided is 0, then do not populate the field.",
 						"type": "string",
 						"pattern": "^[0-9]{4}-[0-1][0-9]-[0-3][0-9]"
+					},
+					"followOnProduct": {
+						"description": "Defines the product that this product is suceeding for the country. Mapped from I0016/ArticleHeader/Article/Site/FollowUpArticle. ",
+						"type": "string",
+						"maxLength": 18
+					},
+					"salesProfile": {
+						"description": "Defines the sales profile the product is assigned to in the country.  Mapped from I0016/ArticleHeader/Article/Site/salesProfile",
+						"type": "string",
+						"maxLength": 4
+					},
+					"salesProfileDesc": {
+						"description": "Defines the sales profile description in english only.  Mapped from I0016/ArticleHeader/Article/Site/salesProfileDesc",
+						"type": "string",
+						"maxLength": 50
 					}
 				},
 				"required": [
