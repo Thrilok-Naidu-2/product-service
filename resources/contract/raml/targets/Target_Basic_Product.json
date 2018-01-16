@@ -1,5 +1,6 @@
 {
 	"$schema": "http://json-schema.org/draft-04/schema#",
+	"description": "This is the basic product. It contains only strategic attributes, however as service and domain definitions mature this may become an assembled contract of multiple smaller services",
 	"type": "object",
 	"properties": {
 		"productId": {
@@ -234,12 +235,20 @@
 					"description": "This defines the sequence in which the variant primary sizes should be displayed (i0022 - SizePosition). Tactical Mapping I0016/ArticleHeader/Article/PrimSizeIndex",
 					"type": "integer"
 				},
+				"primaryRangeCode": {
+					"description": "the code used to define which range group   ",
+					"type": "string"
+				},
 				"secondarySizePosition": {
 					"description": "This defines the sequence in which the variant secondary sizes should be should be displayed (i0022 - size position). Tactical Mapping I0016/ArticleHeader/Article/SecSizeIndex",
 					"type": "integer"
 				},
 				"secondarySizeDesc": {
 					"description": "This is the secondary size description of the article. Tactical Mapping I0016/ArticleHeader/Article/SecSizeDesc",
+					"type": "string"
+				},
+				"secondaryRangeCode": {
+					"description": "the code used to define which range group   ",
 					"type": "string"
 				}
 			}
@@ -728,25 +737,6 @@
 						"EnergyProducts",
 						"ChilledHampers",
 						"NotDefined"
-					]
-				},
-				"salesForecast": {
-					"description": "sales profile group based on type of product",
-					"type": "object",
-					"properties": {
-						"code": {
-							"description": "code used to define which profile group the product is in for GB. Using the code to enable maximum flexibility. Mapping for foods is I0016/Article/Site/SalesProfile, where Article.Site.RPType = Z1 and Article.Site.Site=Z102\r\n",
-							"type": "string",
-							"maxLength": 4
-						},
-						"name": {
-							"description": "mapped from SalesProfileDesc for the code field",
-							"type": "string",
-							"maxLength": 30
-						}
-					},
-					"required": [
-						"code"
 					]
 				}
 			}
