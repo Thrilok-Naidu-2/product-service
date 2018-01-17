@@ -704,21 +704,26 @@
             ]
           }
         },
-          "storeDisplaySales": {
-            "description": "defines attributes for the store display or means of sale",
-            "type": "object",
-            "properties": {
-              "displayMethod": {
-                "description": "how a given product is displayed (i.e. in single units or as straight on tray). I0016/ArticleHeader/Article/DisplayMethod 1-Unit, 2-DisplayPack (tray)",
-                "type": "string",
-                "enum": [
-                  "Unit",
-                  "DisplayPack",
-                  "NotDefined"
-                ]
-              }
+        "suspendedDate": {
+          "description": "Date when the product moved from status 5 (LIVE) to 6 (SUSPENDED). Mapping from I0016/ArticleHeader/Article/SuspendedDate",
+          "type": "string",
+          "format": "date"
+        },
+        "storeDisplaySales": {
+          "description": "defines attributes for the store display or means of sale",
+          "type": "object",
+          "properties": {
+            "displayMethod": {
+              "description": "how a given product is displayed (i.e. in single units or as straight on tray). I0016/ArticleHeader/Article/DisplayMethod 1-Unit, 2-DisplayPack (tray)",
+              "type": "string",
+              "enum": [
+                "Unit",
+                "DisplayPack",
+                "NotDefined"
+              ]
             }
-          },
+          }
+        },
         "freshChilled": {
           "type": "object",
           "properties": {
@@ -782,6 +787,9 @@
         },
         "productType": {
           "$ref": "#/definitions/product/definitions/productType"
+        },
+        "suspendedDate": {
+          "$ref": "#/definitions/product/definitions/suspendedDate"
         },
         "strokeNumber": {
           "$ref": "#/definitions/product/definitions/strokeNumber"

@@ -9,984 +9,993 @@ import java.util.List;
 @XStreamAlias("MnSDocument")
 public class I0016Message {
 
-    @XStreamAlias("Header")
-    private Header header;
+	@XStreamAlias("Header")
+	private Header header;
 
-    @XStreamAlias("Payload")
-    private Payload payload;
+	@XStreamAlias("Payload")
+	private Payload payload;
 
-    public static class Header {
-        @XStreamAlias("CreatedTimestamp")
-        private String createdAt;
+	public static class Header {
+		@XStreamAlias("CreatedTimestamp")
+		private String createdAt;
 
-        @XStreamAlias("MessageId")
-        private String messageId;
+		@XStreamAlias("MessageId")
+		private String messageId;
 
-        public String getCreatedAt() {
-            return createdAt;
-        }
+		public String getCreatedAt() {
+			return createdAt;
+		}
 
-        public void setCreatedAt(final String createdAt) {
-            this.createdAt = createdAt;
-        }
+		public void setCreatedAt(final String createdAt) {
+			this.createdAt = createdAt;
+		}
 
-        public String getMessageId() {
-            return messageId;
-        }
+		public String getMessageId() {
+			return messageId;
+		}
 
-        public void setMessageId(final String messageId) {
-            this.messageId = messageId;
-        }
-    }
+		public void setMessageId(final String messageId) {
+			this.messageId = messageId;
+		}
+	}
 
-    public static class Payload {
-        @XStreamAlias("ArticleHeader")
-        private ArticleHeader articleHeader;
+	public static class Payload {
+		@XStreamAlias("ArticleHeader")
+		private ArticleHeader articleHeader;
 
 
-        public ArticleHeader getArticleHeader() {
-            return articleHeader;
-        }
+		public ArticleHeader getArticleHeader() {
+			return articleHeader;
+		}
 
-        public void setArticleHeader(final ArticleHeader articleHeader) {
-            this.articleHeader = articleHeader;
-        }
-    }
+		public void setArticleHeader(final ArticleHeader articleHeader) {
+			this.articleHeader = articleHeader;
+		}
+	}
 
-    public static class ArticleHeader {
-        @XStreamAlias("ParentArticleNo")
-        private String parentArticleNo;
+	public static class ArticleHeader {
+		@XStreamAlias("ParentArticleNo")
+		private String parentArticleNo;
 
-        @XStreamAlias("ArticleType")
-        private String articleType;
+		@XStreamAlias("ArticleType")
+		private String articleType;
 
-        @XStreamAlias("ArticleCategory")
-        private String articleCategory;
+		@XStreamAlias("ArticleCategory")
+		private String articleCategory;
 
-        @XStreamAlias("MerchandiseCat")
-        private String merchandiseCat;
+		@XStreamAlias("MerchandiseCat")
+		private String merchandiseCat;
 
-        @XStreamImplicit(itemFieldName = "Article")
-        private List<Article> article;
+		@XStreamImplicit(itemFieldName = "Article")
+		private List<Article> article;
 
 
-        public String getParentArticleNo() {
-            return parentArticleNo;
-        }
+		public String getParentArticleNo() {
+			return parentArticleNo;
+		}
 
-        public void setParentArticleNo(final String parentArticleNo) {
-            this.parentArticleNo = parentArticleNo;
-        }
+		public void setParentArticleNo(final String parentArticleNo) {
+			this.parentArticleNo = parentArticleNo;
+		}
 
-        public String getArticleType() {
-            return articleType;
-        }
+		public String getArticleType() {
+			return articleType;
+		}
 
-        public void setArticleType(final String articleType) {
-            this.articleType = articleType;
-        }
+		public void setArticleType(final String articleType) {
+			this.articleType = articleType;
+		}
 
-        public String getArticleCategory() {
-            return articleCategory;
-        }
+		public String getArticleCategory() {
+			return articleCategory;
+		}
 
-        public void setArticleCategory(final String articleCategory) {
-            this.articleCategory = articleCategory;
-        }
+		public void setArticleCategory(final String articleCategory) {
+			this.articleCategory = articleCategory;
+		}
 
-        public String getMerchandiseCat() {
-            return merchandiseCat;
-        }
+		public String getMerchandiseCat() {
+			return merchandiseCat;
+		}
 
-        public void setMerchandiseCat(final String merchandiseCat) {
-            this.merchandiseCat = merchandiseCat;
-        }
+		public void setMerchandiseCat(final String merchandiseCat) {
+			this.merchandiseCat = merchandiseCat;
+		}
 
-        public List<Article> getArticle() {
-            return article;
-        }
+		public List<Article> getArticle() {
+			return article;
+		}
 
-        public void setArticle(final List<Article> article) {
-            this.article = article;
-        }
-    }
+		public void setArticle(final List<Article> article) {
+			this.article = article;
+		}
+	}
 
-    public static class Article {
+	public static class Article {
 
-        @XStreamAlias("ArticleNo")
-        private String articleNo;
+		@XStreamAlias("ArticleNo")
+		private String articleNo;
 
-        @XStreamAlias("ArticleCategory")
-        private String articleCategory;
+		@XStreamAlias("ArticleCategory")
+		private String articleCategory;
 
-        @XStreamAlias("NetWeight")
-        private String netWeight;
+		@XStreamAlias("NetWeight")
+		private String netWeight;
 
-        @XStreamAlias("CreationStatus")
-        private String creationStatus;
+		@XStreamAlias("CreationStatus")
+		private String creationStatus;
 
-        @XStreamImplicit(itemFieldName = "ArticleDescription")
-        private List<ArticleDescription> articleDescription;
+		@XStreamImplicit(itemFieldName = "ArticleDescription")
+		private List<ArticleDescription> articleDescription;
 
-        @XStreamImplicit(itemFieldName = "UOM")
-        private List<Uom> uomList;
+		@XStreamImplicit(itemFieldName = "UOM")
+		private List<Uom> uomList;
 
-        @XStreamAlias("Stroke")
-        private String strokeNumber;
+		@XStreamAlias("Stroke")
+		private String strokeNumber;
 
-        @XStreamImplicit(itemFieldName = "HierarchyLevel")
-        private List<HierarchyLevel> hierarchyLevel;
+		@XStreamImplicit(itemFieldName = "HierarchyLevel")
+		private List<HierarchyLevel> hierarchyLevel;
 
-        @XStreamAlias("ColourCode")
-        private String colourCode;
+		@XStreamAlias("ColourCode")
+		private String colourCode;
 
-        @XStreamAlias("ColourDesc")
-        private String colourDesc;
+		@XStreamAlias("ColourDesc")
+		private String colourDesc;
 
-        @XStreamAlias("ARMethodOutlets")
-        private String aRMethodOutlets;
+		@XStreamAlias("ARMethodOutlets")
+		private String aRMethodOutlets;
 
-        @XStreamAlias("CommodityCode")
-        private String commodityCode;
+		@XStreamAlias("CommodityCode")
+		private String commodityCode;
 
-        @XStreamAlias("BaseUoM")
-        private String baseUoM;
+		@XStreamAlias("BaseUoM")
+		private String baseUoM;
 
-        @XStreamAlias("AssortmentListType")
-        private String assortmentListType;
+		@XStreamAlias("AssortmentListType")
+		private String assortmentListType;
 
-        @XStreamAlias("AlcoholPercentage")
-        private String alcoholPercentage;
+		@XStreamAlias("AlcoholPercentage")
+		private String alcoholPercentage;
 
-        @XStreamAlias("PrimSizeDesc")
-        private String primarySizeDesc;
+		@XStreamAlias("PrimSizeDesc")
+		private String primarySizeDesc;
 
-        @XStreamAlias("SecSizeDesc")
-        private String secondarySizeDesc;
+		@XStreamAlias("SecSizeDesc")
+		private String secondarySizeDesc;
 
-        @XStreamAlias("PrimSizeIndex")
-        private String primarySizeIndex;
+		@XStreamAlias("PrimSizeIndex")
+		private String primarySizeIndex;
 
-        @XStreamAlias("SecSizeIndex")
-        private String secondarySizeIndex;
+		@XStreamAlias("SecSizeIndex")
+		private String secondarySizeIndex;
 
-        @XStreamImplicit(itemFieldName = "Season")
-        private List<Season> season;
+		@XStreamImplicit(itemFieldName = "Season")
+		private List<Season> season;
 
-        @XStreamAlias("EcomExclDesc")
-        private String ecomExclusiveIndicator;
+		@XStreamAlias("EcomExclDesc")
+		private String ecomExclusiveIndicator;
 
 
-        @XStreamAlias("BarcodeReqInd")
-        private String barcodeIndicator;
+		@XStreamAlias("BarcodeReqInd")
+		private String barcodeIndicator;
 
-        @XStreamAlias("TotalShelfLife")
-        private String totalShelfLife;
+		@XStreamAlias("TotalShelfLife")
+		private String totalShelfLife;
 
-        @XStreamAlias("SLEDPeriodInd")
-        private String periodIndicator;
+		@XStreamAlias("SLEDPeriodInd")
+		private String periodIndicator;
 
-        @XStreamImplicit(itemFieldName = "Site")
-        private List<Site> site;
+		@XStreamImplicit(itemFieldName = "Site")
+		private List<Site> site;
 
-        @XStreamAlias("NetContents")
-        private String netContents;
+		@XStreamAlias("NetContents")
+		private String netContents;
 
-        @XStreamAlias("ContentUnitISO")
-        private String contentUnitISO;
+		@XStreamAlias("ContentUnitISO")
+		private String contentUnitISO;
 
-        @XStreamAlias("OrderType")
-        private String orderType;
+		@XStreamAlias("OrderType")
+		private String orderType;
 
-        @XStreamImplicit(itemFieldName = "Tax")
-        private List<Tax> tax;
+		@XStreamImplicit(itemFieldName = "Tax")
+		private List<Tax> tax;
 
-        @XStreamAlias("DisplayMethod")
-        private String displayMethod;
+		@XStreamAlias("DisplayMethod")
+		private String displayMethod;
 
-        @XStreamImplicit(itemFieldName = "POS")
-        private List<Pos> posList;
+		@XStreamImplicit(itemFieldName = "POS")
+		private List<Pos> posList;
 
-        @XStreamAlias("TillCardInd")
-        private String tillCardInd;
+		@XStreamAlias("TillCardInd")
+		private String tillCardInd;
 
-        public String getOrderType() {
-            return orderType;
-        }
+		@XStreamAlias("SuspendedDate")
+		private String suspendedDate;
 
-        public void setOrderType(String orderType) {
-            this.orderType = orderType;
-        }
+		public String getOrderType() {
+			return orderType;
+		}
 
-        public String getArticleNo() {
-            return articleNo;
-        }
+		public void setOrderType(String orderType) {
+			this.orderType = orderType;
+		}
 
-        public void setArticleNo(final String articleNo) {
-            this.articleNo = articleNo;
-        }
+		public String getArticleNo() {
+			return articleNo;
+		}
 
-        public String getArticleCategory() {
-            return articleCategory;
-        }
+		public void setArticleNo(final String articleNo) {
+			this.articleNo = articleNo;
+		}
 
-        public void setArticleCategory(final String articleCategory) {
-            this.articleCategory = articleCategory;
-        }
+		public String getArticleCategory() {
+			return articleCategory;
+		}
 
-        public String getNetWeight() {
-            return netWeight;
-        }
+		public void setArticleCategory(final String articleCategory) {
+			this.articleCategory = articleCategory;
+		}
 
-        public void setNetWeight(final String netWeight) {
-            this.netWeight = netWeight;
-        }
+		public String getNetWeight() {
+			return netWeight;
+		}
 
-        public String getCreationStatus() {
-            return creationStatus;
-        }
+		public void setNetWeight(final String netWeight) {
+			this.netWeight = netWeight;
+		}
 
-        public void setCreationStatus(final String creationStatus) {
-            this.creationStatus = creationStatus;
-        }
+		public String getCreationStatus() {
+			return creationStatus;
+		}
 
-        public List<ArticleDescription> getArticleDescription() {
-            return articleDescription;
-        }
+		public void setCreationStatus(final String creationStatus) {
+			this.creationStatus = creationStatus;
+		}
 
-        public void setArticleDescription(List<ArticleDescription> articleDescription) {
-            this.articleDescription = articleDescription;
-        }
+		public List<ArticleDescription> getArticleDescription() {
+			return articleDescription;
+		}
 
-        public List<Uom> getUomList() {
-            return uomList;
-        }
+		public void setArticleDescription(List<ArticleDescription> articleDescription) {
+			this.articleDescription = articleDescription;
+		}
 
-        public void setUomList(final List<Uom> uomList) {
-            this.uomList = uomList;
-        }
+		public List<Uom> getUomList() {
+			return uomList;
+		}
 
-        public String getStrokeNumber() {
-            return strokeNumber;
-        }
+		public void setUomList(final List<Uom> uomList) {
+			this.uomList = uomList;
+		}
 
-        public void setStrokeNumber(final String strokeNumber) {
-            this.strokeNumber = strokeNumber;
-        }
+		public String getStrokeNumber() {
+			return strokeNumber;
+		}
 
-        public List<HierarchyLevel> getHierarchyLevel() {
-            return hierarchyLevel;
-        }
+		public void setStrokeNumber(final String strokeNumber) {
+			this.strokeNumber = strokeNumber;
+		}
 
-        public void setHierarchyLevel(final List<HierarchyLevel> hierarchyLevel) {
-            this.hierarchyLevel = hierarchyLevel;
-        }
+		public List<HierarchyLevel> getHierarchyLevel() {
+			return hierarchyLevel;
+		}
 
-        public String getColourCode() {
-            return colourCode;
-        }
+		public void setHierarchyLevel(final List<HierarchyLevel> hierarchyLevel) {
+			this.hierarchyLevel = hierarchyLevel;
+		}
 
-        public void setColourCode(final String colourCode) {
-            this.colourCode = colourCode;
-        }
+		public String getColourCode() {
+			return colourCode;
+		}
 
-        public String getaRMethodOutlets() {
-            return aRMethodOutlets;
-        }
+		public void setColourCode(final String colourCode) {
+			this.colourCode = colourCode;
+		}
 
-        public void setaRMethodOutlets(final String aRMethodOutlets) {
-            this.aRMethodOutlets = aRMethodOutlets;
-        }
+		public String getaRMethodOutlets() {
+			return aRMethodOutlets;
+		}
 
-        public String getCommodityCode() {
-            return commodityCode;
-        }
+		public void setaRMethodOutlets(final String aRMethodOutlets) {
+			this.aRMethodOutlets = aRMethodOutlets;
+		}
 
-        public void setCommodityCode(final String commodityCode) {
-            this.commodityCode = commodityCode;
-        }
+		public String getCommodityCode() {
+			return commodityCode;
+		}
 
-        public String getBaseUoM() {
-            return baseUoM;
-        }
+		public void setCommodityCode(final String commodityCode) {
+			this.commodityCode = commodityCode;
+		}
 
-        public void setBaseUoM(final String baseUoM) {
-            this.baseUoM = baseUoM;
-        }
+		public String getBaseUoM() {
+			return baseUoM;
+		}
 
-        public String getAlcoholPercentage() {
-            return alcoholPercentage;
-        }
+		public void setBaseUoM(final String baseUoM) {
+			this.baseUoM = baseUoM;
+		}
 
-        public void setAlcoholPercentage(final String alcoholPercentage) {
-            this.alcoholPercentage = alcoholPercentage;
-        }
+		public String getAlcoholPercentage() {
+			return alcoholPercentage;
+		}
 
-        public String getPrimarySizeDesc() {
-            return primarySizeDesc;
-        }
+		public void setAlcoholPercentage(final String alcoholPercentage) {
+			this.alcoholPercentage = alcoholPercentage;
+		}
 
-        public void setPrimarySizeDesc(final String primarySizeDesc) {
-            this.primarySizeDesc = primarySizeDesc;
-        }
+		public String getPrimarySizeDesc() {
+			return primarySizeDesc;
+		}
 
-        public String getSecondarySizeDesc() {
-            return secondarySizeDesc;
-        }
+		public void setPrimarySizeDesc(final String primarySizeDesc) {
+			this.primarySizeDesc = primarySizeDesc;
+		}
 
-        public void setSecondarySizeDesc(final String secondarySizeDesc) {
-            this.secondarySizeDesc = secondarySizeDesc;
-        }
+		public String getSecondarySizeDesc() {
+			return secondarySizeDesc;
+		}
 
-        public String getPrimarySizeIndex() {
-            return primarySizeIndex;
-        }
+		public void setSecondarySizeDesc(final String secondarySizeDesc) {
+			this.secondarySizeDesc = secondarySizeDesc;
+		}
 
-        public void setPrimarySizeIndex(final String primarySizeIndex) {
-            this.primarySizeIndex = primarySizeIndex;
-        }
+		public String getPrimarySizeIndex() {
+			return primarySizeIndex;
+		}
 
-        public String getSecondarySizeIndex() {
-            return secondarySizeIndex;
-        }
+		public void setPrimarySizeIndex(final String primarySizeIndex) {
+			this.primarySizeIndex = primarySizeIndex;
+		}
 
-        public void setSecondarySizeIndex(final String secondarySizeIndex) {
-            this.secondarySizeIndex = secondarySizeIndex;
-        }
+		public String getSecondarySizeIndex() {
+			return secondarySizeIndex;
+		}
 
-        public String getColourDesc() {
-            return colourDesc;
-        }
+		public void setSecondarySizeIndex(final String secondarySizeIndex) {
+			this.secondarySizeIndex = secondarySizeIndex;
+		}
 
-        public void setColourDesc(final String colourDesc) {
-            this.colourDesc = colourDesc;
-        }
+		public String getColourDesc() {
+			return colourDesc;
+		}
 
-        public String getEcomExclusiveIndicator() {
-            return ecomExclusiveIndicator;
-        }
+		public void setColourDesc(final String colourDesc) {
+			this.colourDesc = colourDesc;
+		}
 
-        public void setEcomExclusiveIndicator(final String ecomExclusiveIndicator) {
-            this.ecomExclusiveIndicator = ecomExclusiveIndicator;
-        }
+		public String getEcomExclusiveIndicator() {
+			return ecomExclusiveIndicator;
+		}
 
-        public String getAssortmentListType() {
-            return assortmentListType;
-        }
+		public void setEcomExclusiveIndicator(final String ecomExclusiveIndicator) {
+			this.ecomExclusiveIndicator = ecomExclusiveIndicator;
+		}
 
-        public void setAssortmentListType(final String assortmentListType) {
-            this.assortmentListType = assortmentListType;
-        }
+		public String getAssortmentListType() {
+			return assortmentListType;
+		}
 
-        public Boolean containsAlcohol() {
-            try {
-                return alcoholPercentage == null ? null : Double.parseDouble(alcoholPercentage) > 0;
-            } catch (NumberFormatException e) {
-                return null;
-            }
-        }
+		public void setAssortmentListType(final String assortmentListType) {
+			this.assortmentListType = assortmentListType;
+		}
 
-        public List<Season> getSeasonList() {
-            return getSeason();
-        }
+		public Boolean containsAlcohol() {
+			try {
+				return alcoholPercentage == null ? null : Double.parseDouble(alcoholPercentage) > 0;
+			} catch (NumberFormatException e) {
+				return null;
+			}
+		}
 
-        public void setSeasonList(final List<Season> seasonList) {
-            this.setSeason(seasonList);
-        }
+		public List<Season> getSeasonList() {
+			return getSeason();
+		}
 
-        public List<Season> getSeason() {
-            return season;
-        }
+		public void setSeasonList(final List<Season> seasonList) {
+			this.setSeason(seasonList);
+		}
 
-        public void setSeason(final List<Season> seasons) {
-            this.season = seasons;
-        }
+		public List<Season> getSeason() {
+			return season;
+		}
 
-        public String getBarcodeIndicator() {
-            return barcodeIndicator;
-        }
+		public void setSeason(final List<Season> seasons) {
+			this.season = seasons;
+		}
 
-        public void setBarcodeIndicator(final String barcodeIndicator) {
-            this.barcodeIndicator = barcodeIndicator;
-        }
+		public String getBarcodeIndicator() {
+			return barcodeIndicator;
+		}
 
+		public void setBarcodeIndicator(final String barcodeIndicator) {
+			this.barcodeIndicator = barcodeIndicator;
+		}
 
-        public String getTotalShelfLife() {
-            return totalShelfLife;
-        }
 
-        public void setTotalShelfLife(final String totalShelfLife) {
-            this.totalShelfLife = totalShelfLife;
-        }
+		public String getTotalShelfLife() {
+			return totalShelfLife;
+		}
 
-        public String getPeriodIndicator() {
-            return periodIndicator;
-        }
+		public void setTotalShelfLife(final String totalShelfLife) {
+			this.totalShelfLife = totalShelfLife;
+		}
 
-        public void setPeriodIndicator(final String periodIndicator) {
-            this.periodIndicator = periodIndicator;
-        }
+		public String getPeriodIndicator() {
+			return periodIndicator;
+		}
 
-        public List<Site> getSite() {
-            return site;
-        }
+		public void setPeriodIndicator(final String periodIndicator) {
+			this.periodIndicator = periodIndicator;
+		}
 
-        public void setSite(List<Site> site) {
-            this.site = site;
-        }
+		public List<Site> getSite() {
+			return site;
+		}
 
-        public String getNetContents() {
-            return netContents;
-        }
+		public void setSite(List<Site> site) {
+			this.site = site;
+		}
 
-        public void setNetContents(String netContents) {
-            this.netContents = netContents;
-        }
+		public String getNetContents() {
+			return netContents;
+		}
 
-        public String getContentUnitISO() {
-            return contentUnitISO;
-        }
+		public void setNetContents(String netContents) {
+			this.netContents = netContents;
+		}
 
-        public void setContentUnitISO(String contentUnitISO) {
-            this.contentUnitISO = contentUnitISO;
-        }
+		public String getContentUnitISO() {
+			return contentUnitISO;
+		}
 
-        public List<Tax> getTax() {
-            return tax;
-        }
+		public void setContentUnitISO(String contentUnitISO) {
+			this.contentUnitISO = contentUnitISO;
+		}
 
-        public void setTax(List<Tax> tax) {
-            this.tax = tax;
-        }
+		public List<Tax> getTax() {
+			return tax;
+		}
 
-        public String getDisplayMethod() {
-            return displayMethod;
-        }
+		public void setTax(List<Tax> tax) {
+			this.tax = tax;
+		}
 
-        public void setDisplayMethod(String displayMethod) {
-            this.displayMethod = displayMethod;
-        }
+		public String getDisplayMethod() {
+			return displayMethod;
+		}
 
-        public List<Pos> getPosList() {
-            return posList;
-        }
+		public void setDisplayMethod(String displayMethod) {
+			this.displayMethod = displayMethod;
+		}
 
-        public void setPosList(final List<Pos> posList) {
-            this.posList = posList;
-        }
+		public List<Pos> getPosList() {
+			return posList;
+		}
 
-        public String getTillCardInd() {
-            return tillCardInd;
-        }
+		public void setPosList(final List<Pos> posList) {
+			this.posList = posList;
+		}
 
-        public void setTillCardInd(final String tillCardInd) {
-            this.tillCardInd = tillCardInd;
-        }
-    }
+		public String getTillCardInd() {
+			return tillCardInd;
+		}
 
-    public static class Ean {
-        @XStreamAlias("IntlArticleNo")
-        private String intlArticleNo;
+		public void setTillCardInd(final String tillCardInd) {
+			this.tillCardInd = tillCardInd;
+		}
 
-        @XStreamAlias("IntlArticleNoCat")
-        private String intlArticleNoCat;
+		public String getSuspendedDate() {
+			return suspendedDate;
+		}
 
-        public String getIntlArticleNo() {
-            return intlArticleNo;
-        }
+		public void setSuspendedDate(final String suspendedDate) {
+			this.suspendedDate = suspendedDate;
+		}
+	}
 
-        public void setIntlArticleNo(final String intlArticleNo) {
-            this.intlArticleNo = intlArticleNo;
-        }
+	public static class Ean {
+		@XStreamAlias("IntlArticleNo")
+		private String intlArticleNo;
 
-        public String getIntlArticleNoCat() {
-            return intlArticleNoCat;
-        }
+		@XStreamAlias("IntlArticleNoCat")
+		private String intlArticleNoCat;
 
-        public void setIntlArticleNoCat(final String intlArticleNoCat) {
-            this.intlArticleNoCat = intlArticleNoCat;
-        }
-    }
+		public String getIntlArticleNo() {
+			return intlArticleNo;
+		}
 
-    public static class UoMArtText {
+		public void setIntlArticleNo(final String intlArticleNo) {
+			this.intlArticleNo = intlArticleNo;
+		}
 
-        @XStreamAlias("UoMArticleDesc")
-        private String uoMArticleDesc;
+		public String getIntlArticleNoCat() {
+			return intlArticleNoCat;
+		}
 
-        @XStreamAlias("LangKeyISO")
-        private String langKeyIso;
+		public void setIntlArticleNoCat(final String intlArticleNoCat) {
+			this.intlArticleNoCat = intlArticleNoCat;
+		}
+	}
 
+	public static class UoMArtText {
 
+		@XStreamAlias("UoMArticleDesc")
+		private String uoMArticleDesc;
 
-        public String getUoMArticleDesc() {
-            return uoMArticleDesc;
-        }
+		@XStreamAlias("LangKeyISO")
+		private String langKeyIso;
 
-        public void setUoMArticleDesc(final String uoMArticleDesc) {
-            this.uoMArticleDesc = uoMArticleDesc;
-        }
 
-        public String getLangKeyIso() {
-            return langKeyIso;
-        }
+		public String getUoMArticleDesc() {
+			return uoMArticleDesc;
+		}
 
-        public void setLangKeyIso(final String langKeyIso) {
-            this.langKeyIso = langKeyIso;
-        }
-    }
+		public void setUoMArticleDesc(final String uoMArticleDesc) {
+			this.uoMArticleDesc = uoMArticleDesc;
+		}
 
-    public static class Uom {
+		public String getLangKeyIso() {
+			return langKeyIso;
+		}
 
-        @XStreamImplicit(itemFieldName = "EAN")
-        private List<Ean> ean;
+		public void setLangKeyIso(final String langKeyIso) {
+			this.langKeyIso = langKeyIso;
+		}
+	}
 
-        @XStreamAlias("UoM")
-        private String uomName;
+	public static class Uom {
 
-        @XStreamAlias("UoMArtText")
-        private UoMArtText uoMArtText;
+		@XStreamImplicit(itemFieldName = "EAN")
+		private List<Ean> ean;
 
-        @XStreamAlias("Length")
-        private String length;
+		@XStreamAlias("UoM")
+		private String uomName;
 
-        @XStreamAlias("Height")
-        private String height;
+		@XStreamAlias("UoMArtText")
+		private UoMArtText uoMArtText;
 
-        @XStreamAlias("Width")
-        private String width;
+		@XStreamAlias("Length")
+		private String length;
 
-        @XStreamAlias("UoDISO")
-        private String uoDiso;
+		@XStreamAlias("Height")
+		private String height;
 
-        @XStreamAlias("volume")
-        private String volume;
+		@XStreamAlias("Width")
+		private String width;
 
-        @XStreamAlias("VolumeUoMISO")
-        private String volumeUoMiso;
+		@XStreamAlias("UoDISO")
+		private String uoDiso;
 
-        @XStreamAlias("GrossWeight")
-        private String grossWeight;
+		@XStreamAlias("volume")
+		private String volume;
 
-        @XStreamAlias("FoodsUnitWeight")
-        private FoodsUnitWeight foodsUnitWeight;
+		@XStreamAlias("VolumeUoMISO")
+		private String volumeUoMiso;
 
-        @XStreamAlias("WeightUoMISO")
-        private String weightUoMiso;
+		@XStreamAlias("GrossWeight")
+		private String grossWeight;
 
-        public List<Ean> getEan() {
-            return ean;
-        }
+		@XStreamAlias("FoodsUnitWeight")
+		private FoodsUnitWeight foodsUnitWeight;
 
-        public void setEan(final List<Ean> ean) {
-            this.ean = ean;
-        }
+		@XStreamAlias("WeightUoMISO")
+		private String weightUoMiso;
 
-        public String getUomName() {
-            return uomName;
-        }
+		public List<Ean> getEan() {
+			return ean;
+		}
 
-        public void setUomName(final String uomName) {
-            this.uomName = uomName;
-        }
+		public void setEan(final List<Ean> ean) {
+			this.ean = ean;
+		}
 
-        public UoMArtText getUoMArtText() {
-            return uoMArtText;
-        }
+		public String getUomName() {
+			return uomName;
+		}
 
-        public void setUoMArtText(final UoMArtText uoMArtText) {
-            this.uoMArtText = uoMArtText;
-        }
+		public void setUomName(final String uomName) {
+			this.uomName = uomName;
+		}
 
-        public String getLength() {
-            return length;
-        }
+		public UoMArtText getUoMArtText() {
+			return uoMArtText;
+		}
 
-        public void setLength(String length) {
-            this.length = length;
-        }
+		public void setUoMArtText(final UoMArtText uoMArtText) {
+			this.uoMArtText = uoMArtText;
+		}
 
-        public String getHeight() {
-            return height;
-        }
+		public String getLength() {
+			return length;
+		}
 
-        public void setHeight(String height) {
-            this.height = height;
-        }
+		public void setLength(String length) {
+			this.length = length;
+		}
 
-        public String getWidth() {
-            return width;
-        }
+		public String getHeight() {
+			return height;
+		}
 
-        public void setWidth(String width) {
-            this.width = width;
-        }
+		public void setHeight(String height) {
+			this.height = height;
+		}
 
-        public String getUoDiso() {
-            return uoDiso;
-        }
+		public String getWidth() {
+			return width;
+		}
 
-        public void setUoDiso(String uoDiso) {
-            this.uoDiso = uoDiso;
-        }
+		public void setWidth(String width) {
+			this.width = width;
+		}
 
-        public String getVolume() {
-            return volume;
-        }
+		public String getUoDiso() {
+			return uoDiso;
+		}
 
-        public void setVolume(String volume) {
-            this.volume = volume;
-        }
+		public void setUoDiso(String uoDiso) {
+			this.uoDiso = uoDiso;
+		}
 
-        public String getVolumeUoMiso() {
-            return volumeUoMiso;
-        }
+		public String getVolume() {
+			return volume;
+		}
 
-        public void setVolumeUoMiso(String volumeUoMiso) {
-            this.volumeUoMiso = volumeUoMiso;
-        }
+		public void setVolume(String volume) {
+			this.volume = volume;
+		}
 
-        public String getGrossWeight() {
-            return grossWeight;
-        }
+		public String getVolumeUoMiso() {
+			return volumeUoMiso;
+		}
 
-        public void setGrossWeight(String grossWeight) {
-            this.grossWeight = grossWeight;
-        }
+		public void setVolumeUoMiso(String volumeUoMiso) {
+			this.volumeUoMiso = volumeUoMiso;
+		}
 
-        public FoodsUnitWeight getFoodsUnitWeight() {
-            return foodsUnitWeight;
-        }
+		public String getGrossWeight() {
+			return grossWeight;
+		}
 
-        public void setFoodsUnitWeight(FoodsUnitWeight foodsUnitWeight) {
-            this.foodsUnitWeight = foodsUnitWeight;
-        }
+		public void setGrossWeight(String grossWeight) {
+			this.grossWeight = grossWeight;
+		}
 
-        public String getWeightUoMiso() {
-            return weightUoMiso;
-        }
+		public FoodsUnitWeight getFoodsUnitWeight() {
+			return foodsUnitWeight;
+		}
 
-        public void setWeightUoMiso(String weightUoMiso) {
-            this.weightUoMiso = weightUoMiso;
-        }
-    }
+		public void setFoodsUnitWeight(FoodsUnitWeight foodsUnitWeight) {
+			this.foodsUnitWeight = foodsUnitWeight;
+		}
 
-    public static class Tax {
+		public String getWeightUoMiso() {
+			return weightUoMiso;
+		}
 
-        @XStreamAlias("DepCtryISO")
-        private String depCtryISO;
+		public void setWeightUoMiso(String weightUoMiso) {
+			this.weightUoMiso = weightUoMiso;
+		}
+	}
 
-        @XStreamImplicit(itemFieldName = "SplitRateTax")
-        private List<SplitRateTax> splitRateTax;
+	public static class Tax {
 
-        @XStreamAlias("InputTaxInd")
-        private String inputTaxInd;
+		@XStreamAlias("DepCtryISO")
+		private String depCtryISO;
 
-        @XStreamAlias("OutputTaxCat1")
-        private String outputTaxCat1;
+		@XStreamImplicit(itemFieldName = "SplitRateTax")
+		private List<SplitRateTax> splitRateTax;
 
-        @XStreamAlias("OutputTaxClass1")
-        private String outputTaxClass1;
+		@XStreamAlias("InputTaxInd")
+		private String inputTaxInd;
 
-        @XStreamAlias("OutputTaxCat2")
-        private String outputTaxCat2;
+		@XStreamAlias("OutputTaxCat1")
+		private String outputTaxCat1;
 
-        @XStreamAlias("OutputTaxClass2")
-        private String outputTaxClass2;
+		@XStreamAlias("OutputTaxClass1")
+		private String outputTaxClass1;
 
-        @XStreamAlias("OutputTaxCat3")
-        private String outputTaxCat3;
+		@XStreamAlias("OutputTaxCat2")
+		private String outputTaxCat2;
 
-        @XStreamAlias("OutputTaxClass3")
-        private String outputTaxClass3;
+		@XStreamAlias("OutputTaxClass2")
+		private String outputTaxClass2;
 
-        @XStreamAlias("OutputTaxCat4")
-        private String outputTaxCat4;
+		@XStreamAlias("OutputTaxCat3")
+		private String outputTaxCat3;
 
-        @XStreamAlias("OutputTaxClass4")
-        private String outputTaxClass4;
+		@XStreamAlias("OutputTaxClass3")
+		private String outputTaxClass3;
 
-        @XStreamAlias("OutputTaxCat5")
-        private String outputTaxCat5;
+		@XStreamAlias("OutputTaxCat4")
+		private String outputTaxCat4;
 
-        @XStreamAlias("OutputTaxClass5")
-        private String outputTaxClass5;
+		@XStreamAlias("OutputTaxClass4")
+		private String outputTaxClass4;
 
-        @XStreamAlias("OutputTaxCat6")
-        private String outputTaxCat6;
+		@XStreamAlias("OutputTaxCat5")
+		private String outputTaxCat5;
 
-        @XStreamAlias("OutputTaxClass6")
-        private String outputTaxClass6;
+		@XStreamAlias("OutputTaxClass5")
+		private String outputTaxClass5;
 
-        @XStreamAlias("OutputTaxCat7")
-        private String outputTaxCat7;
+		@XStreamAlias("OutputTaxCat6")
+		private String outputTaxCat6;
 
-        @XStreamAlias("OutputTaxClass7")
-        private String outputTaxClass7;
+		@XStreamAlias("OutputTaxClass6")
+		private String outputTaxClass6;
 
-        public String getDepCtryISO() {
-            return depCtryISO;
-        }
+		@XStreamAlias("OutputTaxCat7")
+		private String outputTaxCat7;
 
-        public void setDepCtryISO(String depCtryISO) {
-            this.depCtryISO = depCtryISO;
-        }
+		@XStreamAlias("OutputTaxClass7")
+		private String outputTaxClass7;
 
-        public List<SplitRateTax> getSplitRateTax() {
-            return splitRateTax;
-        }
+		public String getDepCtryISO() {
+			return depCtryISO;
+		}
 
-        public void setSplitRateTax(List<SplitRateTax> splitRateTax) {
-            this.splitRateTax = splitRateTax;
-        }
+		public void setDepCtryISO(String depCtryISO) {
+			this.depCtryISO = depCtryISO;
+		}
 
-        public String getInputTaxInd() {
-            return inputTaxInd;
-        }
+		public List<SplitRateTax> getSplitRateTax() {
+			return splitRateTax;
+		}
 
-        public void setInputTaxInd(String inputTaxInd) {
-            this.inputTaxInd = inputTaxInd;
-        }
+		public void setSplitRateTax(List<SplitRateTax> splitRateTax) {
+			this.splitRateTax = splitRateTax;
+		}
 
-        public String getOutputTaxCat1() {
-            return outputTaxCat1;
-        }
+		public String getInputTaxInd() {
+			return inputTaxInd;
+		}
 
-        public void setOutputTaxCat1(String outputTaxCat1) {
-            this.outputTaxCat1 = outputTaxCat1;
-        }
+		public void setInputTaxInd(String inputTaxInd) {
+			this.inputTaxInd = inputTaxInd;
+		}
 
-        public String getOutputTaxClass1() {
-            return outputTaxClass1;
-        }
+		public String getOutputTaxCat1() {
+			return outputTaxCat1;
+		}
 
-        public void setOutputTaxClass1(String outputTaxClass1) {
-            this.outputTaxClass1 = outputTaxClass1;
-        }
+		public void setOutputTaxCat1(String outputTaxCat1) {
+			this.outputTaxCat1 = outputTaxCat1;
+		}
 
-        public String getOutputTaxCat2() {
-            return outputTaxCat2;
-        }
+		public String getOutputTaxClass1() {
+			return outputTaxClass1;
+		}
 
-        public void setOutputTaxCat2(String outputTaxCat2) {
-            this.outputTaxCat2 = outputTaxCat2;
-        }
+		public void setOutputTaxClass1(String outputTaxClass1) {
+			this.outputTaxClass1 = outputTaxClass1;
+		}
 
-        public String getOutputTaxClass2() {
-            return outputTaxClass2;
-        }
+		public String getOutputTaxCat2() {
+			return outputTaxCat2;
+		}
 
-        public void setOutputTaxClass2(String outputTaxClass2) {
-            this.outputTaxClass2 = outputTaxClass2;
-        }
+		public void setOutputTaxCat2(String outputTaxCat2) {
+			this.outputTaxCat2 = outputTaxCat2;
+		}
 
-        public String getOutputTaxCat3() {
-            return outputTaxCat3;
-        }
+		public String getOutputTaxClass2() {
+			return outputTaxClass2;
+		}
 
-        public void setOutputTaxCat3(String outputTaxCat3) {
-            this.outputTaxCat3 = outputTaxCat3;
-        }
+		public void setOutputTaxClass2(String outputTaxClass2) {
+			this.outputTaxClass2 = outputTaxClass2;
+		}
 
-        public String getOutputTaxClass3() {
-            return outputTaxClass3;
-        }
+		public String getOutputTaxCat3() {
+			return outputTaxCat3;
+		}
 
-        public void setOutputTaxClass3(String outputTaxClass3) {
-            this.outputTaxClass3 = outputTaxClass3;
-        }
+		public void setOutputTaxCat3(String outputTaxCat3) {
+			this.outputTaxCat3 = outputTaxCat3;
+		}
 
-        public String getOutputTaxCat4() {
-            return outputTaxCat4;
-        }
+		public String getOutputTaxClass3() {
+			return outputTaxClass3;
+		}
 
-        public void setOutputTaxCat4(String outputTaxCat4) {
-            this.outputTaxCat4 = outputTaxCat4;
-        }
+		public void setOutputTaxClass3(String outputTaxClass3) {
+			this.outputTaxClass3 = outputTaxClass3;
+		}
 
-        public String getOutputTaxClass4() {
-            return outputTaxClass4;
-        }
+		public String getOutputTaxCat4() {
+			return outputTaxCat4;
+		}
 
-        public void setOutputTaxClass4(String outputTaxClass4) {
-            this.outputTaxClass4 = outputTaxClass4;
-        }
+		public void setOutputTaxCat4(String outputTaxCat4) {
+			this.outputTaxCat4 = outputTaxCat4;
+		}
 
-        public String getOutputTaxCat5() {
-            return outputTaxCat5;
-        }
+		public String getOutputTaxClass4() {
+			return outputTaxClass4;
+		}
 
-        public void setOutputTaxCat5(String outputTaxCat5) {
-            this.outputTaxCat5 = outputTaxCat5;
-        }
+		public void setOutputTaxClass4(String outputTaxClass4) {
+			this.outputTaxClass4 = outputTaxClass4;
+		}
 
-        public String getOutputTaxClass5() {
-            return outputTaxClass5;
-        }
+		public String getOutputTaxCat5() {
+			return outputTaxCat5;
+		}
 
-        public void setOutputTaxClass5(String outputTaxClass5) {
-            this.outputTaxClass5 = outputTaxClass5;
-        }
+		public void setOutputTaxCat5(String outputTaxCat5) {
+			this.outputTaxCat5 = outputTaxCat5;
+		}
 
-        public String getOutputTaxCat6() {
-            return outputTaxCat6;
-        }
+		public String getOutputTaxClass5() {
+			return outputTaxClass5;
+		}
 
-        public void setOutputTaxCat6(String outputTaxCat6) {
-            this.outputTaxCat6 = outputTaxCat6;
-        }
+		public void setOutputTaxClass5(String outputTaxClass5) {
+			this.outputTaxClass5 = outputTaxClass5;
+		}
 
-        public String getOutputTaxClass6() {
-            return outputTaxClass6;
-        }
+		public String getOutputTaxCat6() {
+			return outputTaxCat6;
+		}
 
-        public void setOutputTaxClass6(String outputTaxClass6) {
-            this.outputTaxClass6 = outputTaxClass6;
-        }
+		public void setOutputTaxCat6(String outputTaxCat6) {
+			this.outputTaxCat6 = outputTaxCat6;
+		}
 
-        public String getOutputTaxCat7() {
-            return outputTaxCat7;
-        }
+		public String getOutputTaxClass6() {
+			return outputTaxClass6;
+		}
 
-        public void setOutputTaxCat7(String outputTaxCat7) {
-            this.outputTaxCat7 = outputTaxCat7;
-        }
+		public void setOutputTaxClass6(String outputTaxClass6) {
+			this.outputTaxClass6 = outputTaxClass6;
+		}
 
-        public String getOutputTaxClass7() {
-            return outputTaxClass7;
-        }
+		public String getOutputTaxCat7() {
+			return outputTaxCat7;
+		}
 
-        public void setOutputTaxClass7(String outputTaxClass7) {
-            this.outputTaxClass7 = outputTaxClass7;
-        }
-    }
+		public void setOutputTaxCat7(String outputTaxCat7) {
+			this.outputTaxCat7 = outputTaxCat7;
+		}
 
-    public static class SplitRateTax {
+		public String getOutputTaxClass7() {
+			return outputTaxClass7;
+		}
 
-        @XStreamAlias("TaxCategory")
-        private String taxCategory;
+		public void setOutputTaxClass7(String outputTaxClass7) {
+			this.outputTaxClass7 = outputTaxClass7;
+		}
+	}
 
-        @XStreamAlias("TaxClassification")
-        private String taxClassification;
+	public static class SplitRateTax {
 
-        @XStreamAlias("ProductPercentage")
-        private String productPercentage;
+		@XStreamAlias("TaxCategory")
+		private String taxCategory;
 
-        public String getTaxCategory() {
-            return taxCategory;
-        }
+		@XStreamAlias("TaxClassification")
+		private String taxClassification;
 
-        public void setTaxCategory(String taxCategory) {
-            this.taxCategory = taxCategory;
-        }
+		@XStreamAlias("ProductPercentage")
+		private String productPercentage;
 
-        public String getTaxClassification() {
-            return taxClassification;
-        }
+		public String getTaxCategory() {
+			return taxCategory;
+		}
 
-        public void setTaxClassification(String taxClassification) {
-            this.taxClassification = taxClassification;
-        }
+		public void setTaxCategory(String taxCategory) {
+			this.taxCategory = taxCategory;
+		}
 
-        public String getProductPercentage() {
-            return productPercentage;
-        }
+		public String getTaxClassification() {
+			return taxClassification;
+		}
 
-        public void setProductPercentage(String productPercentage) {
-            this.productPercentage = productPercentage;
-        }
-    }
+		public void setTaxClassification(String taxClassification) {
+			this.taxClassification = taxClassification;
+		}
 
-    public static class FoodsUnitWeight {
-        @XStreamAlias("UnitNetWeight")
-        private String unitNetWeight;
+		public String getProductPercentage() {
+			return productPercentage;
+		}
 
-        @XStreamAlias("PackNetContent")
-        private String packNetContent;
+		public void setProductPercentage(String productPercentage) {
+			this.productPercentage = productPercentage;
+		}
+	}
 
-        public String getUnitNetWeight() {
-            return unitNetWeight;
-        }
+	public static class FoodsUnitWeight {
+		@XStreamAlias("UnitNetWeight")
+		private String unitNetWeight;
 
-        public void setUnitNetWeight(String unitNetWeight) {
-            this.unitNetWeight = unitNetWeight;
-        }
+		@XStreamAlias("PackNetContent")
+		private String packNetContent;
 
-        public String getPackNetContent() {
-            return packNetContent;
-        }
+		public String getUnitNetWeight() {
+			return unitNetWeight;
+		}
 
-        public void setPackNetContent(String packNetContent) {
-            this.packNetContent = packNetContent;
-        }
-    }
+		public void setUnitNetWeight(String unitNetWeight) {
+			this.unitNetWeight = unitNetWeight;
+		}
 
-    public static class HierarchyLevel {
-        @XStreamAlias("HierarchyLevel")
-        private String hierarchyLevel;
+		public String getPackNetContent() {
+			return packNetContent;
+		}
 
-        @XStreamAlias("HierarchyNode")
-        private String hierarchyNode;
+		public void setPackNetContent(String packNetContent) {
+			this.packNetContent = packNetContent;
+		}
+	}
 
-        public String getHierarchyLevel() {
-            return hierarchyLevel;
-        }
+	public static class HierarchyLevel {
+		@XStreamAlias("HierarchyLevel")
+		private String hierarchyLevel;
 
-        public void setHierarchyLevel(final String hierarchyLevel) {
-            this.hierarchyLevel = hierarchyLevel;
-        }
+		@XStreamAlias("HierarchyNode")
+		private String hierarchyNode;
 
-        public String getHierarchyNode() {
-            return hierarchyNode;
-        }
+		public String getHierarchyLevel() {
+			return hierarchyLevel;
+		}
 
-        public void setHierarchyNode(final String hierarchyNode) {
-            this.hierarchyNode = hierarchyNode;
-        }
-    }
+		public void setHierarchyLevel(final String hierarchyLevel) {
+			this.hierarchyLevel = hierarchyLevel;
+		}
 
-    public static class ArticleDescription {
-        @XStreamAlias("ArticleDesc")
-        private String articleDesc;
+		public String getHierarchyNode() {
+			return hierarchyNode;
+		}
 
-        public String getLangKeyIso() {
-            return langKeyIso;
-        }
+		public void setHierarchyNode(final String hierarchyNode) {
+			this.hierarchyNode = hierarchyNode;
+		}
+	}
 
-        public void setLangKeyIso(final String langKeyIso) {
-            this.langKeyIso = langKeyIso;
-        }
+	public static class ArticleDescription {
+		@XStreamAlias("ArticleDesc")
+		private String articleDesc;
 
-        @XStreamAlias("LangKeyISO")
-        private String langKeyIso;
+		public String getLangKeyIso() {
+			return langKeyIso;
+		}
 
-        public String getArticleDesc() {
-            return articleDesc;
-        }
+		public void setLangKeyIso(final String langKeyIso) {
+			this.langKeyIso = langKeyIso;
+		}
 
-        public void setArticleDesc(final String articleDesc) {
-            this.articleDesc = articleDesc;
-        }
-    }
+		@XStreamAlias("LangKeyISO")
+		private String langKeyIso;
 
+		public String getArticleDesc() {
+			return articleDesc;
+		}
 
+		public void setArticleDesc(final String articleDesc) {
+			this.articleDesc = articleDesc;
+		}
+	}
 
-    public Header getHeader() {
-        return header;
-    }
 
-    public void setHeader(final Header header) {
-        this.header = header;
-    }
+	public Header getHeader() {
+		return header;
+	}
 
-    public Payload getPayload() {
-        return payload;
-    }
+	public void setHeader(final Header header) {
+		this.header = header;
+	}
 
-    public void setPayload(final Payload payload) {
-        this.payload = payload;
-    }
+	public Payload getPayload() {
+		return payload;
+	}
 
-    public static class Season {
+	public void setPayload(final Payload payload) {
+		this.payload = payload;
+	}
+
+	public static class Season {
 		@XStreamAlias("Season")
 		private String season;
 
@@ -1001,127 +1010,127 @@ public class I0016Message {
 		}
 
 		public String toString() {
-			return  getSeason() + getSeasonYear();
+			return getSeason() + getSeasonYear();
 		}
 
-        public String getSeason() {
-            return season;
-        }
+		public String getSeason() {
+			return season;
+		}
 
-        public void setSeason(final String season) {
-            this.season = season;
-        }
+		public void setSeason(final String season) {
+			this.season = season;
+		}
 
-        public String getSeasonYear() {
-            return seasonYear;
-        }
+		public String getSeasonYear() {
+			return seasonYear;
+		}
 
-        public void setSeasonYear(final String seasonYear) {
-            this.seasonYear = seasonYear;
-        }
+		public void setSeasonYear(final String seasonYear) {
+			this.seasonYear = seasonYear;
+		}
 
-    }
+	}
 
-    public static class Site {
-        @XStreamAlias("Site")
-        private String country;
+	public static class Site {
+		@XStreamAlias("Site")
+		private String country;
 
-        @XStreamAlias("RPType")
-        private String status;
+		@XStreamAlias("RPType")
+		private String status;
 
-        @XStreamAlias("EstimationDate")
-        private String activationDate;
+		@XStreamAlias("EstimationDate")
+		private String activationDate;
 
-        @XStreamAlias("AgeRestrictionCode")
-        private String ageRestrictionCode;
+		@XStreamAlias("AgeRestrictionCode")
+		private String ageRestrictionCode;
 
-        public Site(final String country, final String status, final String activationDate) {
-            this.setCountry(country);
-            this.setStatus(status);
-            this.setActivationDate(activationDate);
-        }
+		public Site(final String country, final String status, final String activationDate) {
+			this.setCountry(country);
+			this.setStatus(status);
+			this.setActivationDate(activationDate);
+		}
 
-        public Site() {
-        }
+		public Site() {
+		}
 
-        public String getCountry() {
-            return country;
-        }
+		public String getCountry() {
+			return country;
+		}
 
-        public void setCountry(String country) {
-            this.country = country;
-        }
+		public void setCountry(String country) {
+			this.country = country;
+		}
 
-        public String getStatus() {
-            return status;
-        }
+		public String getStatus() {
+			return status;
+		}
 
-        public void setStatus(String status) {
-            this.status = status;
-        }
+		public void setStatus(String status) {
+			this.status = status;
+		}
 
-        public String getActivationDate() {
-            return activationDate;
-        }
+		public String getActivationDate() {
+			return activationDate;
+		}
 
-        public void setActivationDate(String activationDate) {
-            this.activationDate = activationDate;
-        }
+		public void setActivationDate(String activationDate) {
+			this.activationDate = activationDate;
+		}
 
-        public String getAgeRestrictionCode() {
-            return ageRestrictionCode;
-        }
+		public String getAgeRestrictionCode() {
+			return ageRestrictionCode;
+		}
 
-        public void setAgeRestrictionCode(String ageRestrictionCode) {
-            this.ageRestrictionCode = ageRestrictionCode;
-        }
+		public void setAgeRestrictionCode(String ageRestrictionCode) {
+			this.ageRestrictionCode = ageRestrictionCode;
+		}
 
-    }
+	}
 
-    public static class Pos {
+	public static class Pos {
 
-        @XStreamAlias("SalesOrg")
-        private String salesOrg;
+		@XStreamAlias("SalesOrg")
+		private String salesOrg;
 
-        @XStreamAlias("ScalesGroup")
-        private String scalesGroup;
+		@XStreamAlias("ScalesGroup")
+		private String scalesGroup;
 
-        @XStreamAlias("UnitType")
-        private String unitType;
+		@XStreamAlias("UnitType")
+		private String unitType;
 
-        @XStreamAlias("DistrributionChannel")
-        private String distrributionChannel;
+		@XStreamAlias("DistrributionChannel")
+		private String distrributionChannel;
 
-        public String getSalesOrg() {
-            return salesOrg;
-        }
+		public String getSalesOrg() {
+			return salesOrg;
+		}
 
-        public void setSalesOrg(final String salesOrg) {
-            this.salesOrg = salesOrg;
-        }
+		public void setSalesOrg(final String salesOrg) {
+			this.salesOrg = salesOrg;
+		}
 
-        public String getScalesGroup() {
-            return scalesGroup;
-        }
+		public String getScalesGroup() {
+			return scalesGroup;
+		}
 
-        public void setScalesGroup(final String scalesGroup) {
-            this.scalesGroup = scalesGroup;
-        }
+		public void setScalesGroup(final String scalesGroup) {
+			this.scalesGroup = scalesGroup;
+		}
 
-        public String getUnitType() {
-            return unitType;
-        }
+		public String getUnitType() {
+			return unitType;
+		}
 
-        public void setUnitType(final String unitType) {
-            this.unitType = unitType;
-        }
+		public void setUnitType(final String unitType) {
+			this.unitType = unitType;
+		}
 
-        public String getDistrributionChannel() {
-            return distrributionChannel;
-        }
+		public String getDistrributionChannel() {
+			return distrributionChannel;
+		}
 
-        public void setDistrributionChannel(final String distrributionChannel) {
-            this.distrributionChannel = distrributionChannel;
-        }
-    }
+		public void setDistrributionChannel(final String distrributionChannel) {
+			this.distrributionChannel = distrributionChannel;
+		}
+	}
 }
