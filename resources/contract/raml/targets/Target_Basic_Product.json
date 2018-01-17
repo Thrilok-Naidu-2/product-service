@@ -592,7 +592,7 @@
 				}
 			}
 		},
-		"lastUpdated": {
+		"lastUpdatedSource": {
 			"description": "Mapping I0016/Header/CreatedTimestamp",
 			"type": "string",
 			"format": "date-time"
@@ -783,7 +783,7 @@
 		"productDescriptions",
 		"assortmentListType",
 		"status",
-		"lastUpdated",
+		"lastUpdatedSource",
 		"tax",
 		"hierarchies"
 	]
