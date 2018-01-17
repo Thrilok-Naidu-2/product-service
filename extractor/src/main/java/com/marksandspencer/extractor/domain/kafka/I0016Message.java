@@ -4,6 +4,7 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import com.thoughtworks.xstream.annotations.XStreamAlias;
 import com.thoughtworks.xstream.annotations.XStreamImplicit;
 
+import java.time.LocalDate;
 import java.util.List;
 
 @XStreamAlias("MnSDocument")
@@ -22,6 +23,9 @@ public class I0016Message {
         @XStreamAlias("MessageId")
         private String messageId;
 
+        @XStreamAlias("IntegrationExtension")
+        private IntegrationExtension integrationExtension;
+
         public String getCreatedAt() {
             return createdAt;
         }
@@ -36,6 +40,28 @@ public class I0016Message {
 
         public void setMessageId(final String messageId) {
             this.messageId = messageId;
+        }
+
+        public IntegrationExtension getIntegrationExtension() {
+            return integrationExtension;
+        }
+
+        public void setIntegrationExtension(final IntegrationExtension integrationExtension) {
+            this.integrationExtension = integrationExtension;
+        }
+    }
+
+    public static class IntegrationExtension {
+
+        @XStreamAlias("IDocNum")
+        private String iDocNum;
+
+        public String getiDocNum() {
+            return iDocNum;
+        }
+
+        public void setiDocNum(final String iDocNum) {
+            this.iDocNum = iDocNum;
         }
     }
 
@@ -118,6 +144,9 @@ public class I0016Message {
 
         @XStreamAlias("ArticleCategory")
         private String articleCategory;
+
+        @XStreamAlias("CreatedOn")
+        private LocalDate createdOn;
 
         @XStreamAlias("NetWeight")
         private String netWeight;
@@ -232,6 +261,14 @@ public class I0016Message {
 
         public void setArticleCategory(final String articleCategory) {
             this.articleCategory = articleCategory;
+        }
+
+        public LocalDate getCreatedOn() {
+            return createdOn;
+        }
+
+        public void setCreatedOn(final LocalDate createdOn) {
+            this.createdOn = createdOn;
         }
 
         public String getNetWeight() {

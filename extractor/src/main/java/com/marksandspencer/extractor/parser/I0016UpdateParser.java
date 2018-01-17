@@ -246,8 +246,11 @@ public class I0016UpdateParser {
      */
     private Product createRequiredProductAttributes(final I0016Message i0016Message, final I0016Message.Article article, final Product product) {
         final I0016Message.ArticleHeader articleHeader = i0016Message.getPayload().getArticleHeader();
-        product.setCreatedTimestamp((Instant) commonUtils.requiredFieldConversion(i0016Message.getHeader().getCreatedAt(), "CreatedAt", Instant.class));
         product.setProductId((String) commonUtils.requiredFieldConversion(article.getArticleNo(), "ArticleNo"));
+        product.setCreatedOn(article.getCreatedOn());
+        product.setLastUpdatedSource((Instant) commonUtils.requiredFieldConversion(i0016Message.getHeader().getCreatedAt(), "CreatedAt", Instant.class));
+        product.setSourceTransactionId(i0016Message.getHeader().getIntegrationExtension().getiDocNum());
+        product.setMessageId(i0016Message.getHeader().getMessageId());
         product.setProductCategory(parseProductCategory(article.getArticleCategory()));
         product.setParentProductId((String) commonUtils.requiredFieldConversion(articleHeader.getParentArticleNo(), "ParentArticleNo"));
         product.setProductType(parseProductType(articleHeader.getArticleType()));

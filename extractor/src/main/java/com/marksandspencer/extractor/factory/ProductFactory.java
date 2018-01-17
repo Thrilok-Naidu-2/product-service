@@ -40,7 +40,7 @@ public class ProductFactory {
         productDescriptions.add(description);
         product.setProductDescriptions(productDescriptions);
         final Instant instant = Instant.parse("2016-03-14T13:23:03Z");
-        product.setCreatedTimestamp(instant);
+        product.setLastUpdatedSource(instant);
         return product;
     }
 
@@ -66,7 +66,7 @@ public class ProductFactory {
         productDescriptions.add(description);
         product.setProductDescriptions(productDescriptions);
         final Instant instant = Instant.parse("2017-03-14T13:23:03Z");
-        product.setCreatedTimestamp(instant);
+        product.setLastUpdatedSource(instant);
         return product;
     }
 

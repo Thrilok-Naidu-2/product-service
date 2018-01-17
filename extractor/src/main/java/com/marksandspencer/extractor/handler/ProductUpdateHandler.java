@@ -70,8 +70,8 @@ public class ProductUpdateHandler {
         if (comparisonProduct == null) {
             return true;
         }
-        final Instant productCreationTimestamp = product.getCreatedTimestamp();
-        final Instant comparisonProductCreationTimestamp = comparisonProduct.getCreatedTimestamp();
+        final Instant productCreationTimestamp = product.getLastUpdatedSource();
+        final Instant comparisonProductCreationTimestamp = comparisonProduct.getLastUpdatedSource();
         final int cmp = productCreationTimestamp.compareTo(comparisonProductCreationTimestamp);
         if (cmp == 0 ) {
             logger.info("Duplicate product");
