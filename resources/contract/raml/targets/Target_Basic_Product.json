@@ -253,6 +253,32 @@
 				}
 			}
 		},
+		"legacySize": {
+			"description": "TECHNICAL DEBT. TO BE REMOVED LATER Legacy Sizs definitions",
+			"type": "object",
+			"properties": {
+				"primarySizeRange": {
+					"description": "This is the primary size range group of the article.  Mapping I0016/ArticleHeader/Article/PrimSizeRange",
+					"type": "string"
+				},
+				"primarySizeIndex": {
+					"description": "This defines the value within the sizeRange. Mapping I0016/ArticleHeader/Article/PrimSizeIndex",
+					"type": "integer"
+				},
+				"secondarySizeRange": {
+					"description": "This is the secondary size range group of the article.  Mapping I0016/ArticleHeader/Article/SecSizeRange",
+					"type": "string"
+				},
+				"secondarySizeIndex": {
+					"description": "This defines the value within the secondary sizeRange. Mapping I0016/ArticleHeader/Article/SecSizeIndex",
+					"type": "integer"
+				}
+			},
+			"required": [
+				"primarySizeRange",
+				"primarySizeIndex"
+			]
+		},
 		"strokeDesc": {
 			"description": "Tactical - as we should have a style and colour grouping. This is  the description of the parent storke ",
 			"type": "array",
@@ -380,7 +406,7 @@
 			}
 		},
 		"demandPlanning": {
-			"description": "Used currently by foods to determine which countries the product can be sold to and the date to start the demand planning.",
+			"description": "TECHNICAL DEBT. TO BE MOVED LATER - Used currently by foods to determine which countries the product can be sold to and the date to start the demand planning.",
 			"type": "array",
 			"items": {
 				"type": "object",
@@ -724,7 +750,7 @@
 			"type": "object",
 			"properties": {
 				"order": {
-					"description": "The reference to the order group id. map from I0016/Article/ordertype. N=Normal, D=DepositPaid, P=PersonalisedCake, M=MadeToMeasure, 01 = MTOFurniture, 02 = Flowers, 03 = Hospitality, 04 = EnergyProducts, 05 = ChilledHampers",
+					"description": "TECHNICAL DEBT. TO BE EDEFINED LATER -The reference to the order group id. map from I0016/Article/ordertype. N=Normal, D=DepositPaid, P=PersonalisedCake, M=MadeToMeasure, 01 = MTOFurniture, 02 = Flowers, 03 = Hospitality, 04 = EnergyProducts, 05 = ChilledHampers",
 					"type": "string",
 					"enum": [
 						"Normal",
