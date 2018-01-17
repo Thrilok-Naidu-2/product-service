@@ -43,7 +43,7 @@ public class ProductFactory {
         product.setStatus("Production");
         final DateTimeFormatter format = DateTimeFormatter.ofPattern("yyyyMMdd");
         final Instant instant = Instant.parse("2017-03-14T13:23:03Z");
-        product.setCreatedTimestamp(instant);
+        product.setLastUpdatedSource(instant);
         return product;
     }
 
@@ -63,7 +63,7 @@ public class ProductFactory {
         product.setStatus("Production");
         final DateTimeFormatter format = DateTimeFormatter.ofPattern("yyyyMMdd");
         final Instant instant = Instant.parse("2017-03-14T13:23:03Z");
-        product.setCreatedTimestamp(instant);
+        product.setLastUpdatedSource(instant);
         return product;
 
     }
