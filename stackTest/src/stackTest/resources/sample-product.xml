@@ -168,6 +168,7 @@
                 <StrokeCategory />
                 <KwInd />
                 <HazChemInd />
+                <SuspendedDate>20160927</SuspendedDate>
                 <Characteristic>
                     <Function>005</Function>
                     <CharacteristicName>PSIZEL</CharacteristicName>
