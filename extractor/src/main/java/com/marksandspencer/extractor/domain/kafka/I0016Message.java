@@ -4,7 +4,6 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import com.thoughtworks.xstream.annotations.XStreamAlias;
 import com.thoughtworks.xstream.annotations.XStreamImplicit;
 
-import java.time.LocalDate;
 import java.util.List;
 
 @XStreamAlias("MnSDocument")
@@ -146,7 +145,7 @@ public class I0016Message {
         private String articleCategory;
 
         @XStreamAlias("CreatedOn")
-        private LocalDate createdOn;
+        private String createdOn;
 
         @XStreamAlias("NetWeight")
         private String netWeight;
@@ -263,11 +262,11 @@ public class I0016Message {
             this.articleCategory = articleCategory;
         }
 
-        public LocalDate getCreatedOn() {
+        public String getCreatedOn() {
             return createdOn;
         }
 
-        public void setCreatedOn(final LocalDate createdOn) {
+        public void setCreatedOn(final String createdOn) {
             this.createdOn = createdOn;
         }
 

@@ -26,6 +26,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
 import java.time.Instant;
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -247,10 +248,10 @@ public class I0016UpdateParser {
     private Product createRequiredProductAttributes(final I0016Message i0016Message, final I0016Message.Article article, final Product product) {
         final I0016Message.ArticleHeader articleHeader = i0016Message.getPayload().getArticleHeader();
         product.setProductId((String) commonUtils.requiredFieldConversion(article.getArticleNo(), "ArticleNo"));
-        product.setCreatedOn(article.getCreatedOn());
+        product.setCreatedOn((LocalDate) commonUtils.requiredFieldConversion(article.getCreatedOn(), "CreatedOn", LocalDate.class));
         product.setLastUpdatedSource((Instant) commonUtils.requiredFieldConversion(i0016Message.getHeader().getCreatedAt(), "CreatedAt", Instant.class));
-        product.setSourceTransactionId(i0016Message.getHeader().getIntegrationExtension().getiDocNum());
-        product.setMessageId(i0016Message.getHeader().getMessageId());
+        product.setSourceTransactionId((String) commonUtils.requiredFieldConversion(i0016Message.getHeader().getIntegrationExtension().getiDocNum(), "IDocNum"));
+        product.setMessageId((String) commonUtils.requiredFieldConversion(i0016Message.getHeader().getMessageId(), "MessageId"));
         product.setProductCategory(parseProductCategory(article.getArticleCategory()));
         product.setParentProductId((String) commonUtils.requiredFieldConversion(articleHeader.getParentArticleNo(), "ParentArticleNo"));
         product.setProductType(parseProductType(articleHeader.getArticleType()));
