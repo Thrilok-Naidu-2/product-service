@@ -7,6 +7,7 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.marksandspencer.utils.json.serializer.CustomInstantIsoDeserializer;
 import com.marksandspencer.utils.json.serializer.CustomInstantIsoSerializer;
+import com.marksandspencer.utils.json.serializer.CustomLocalDateIsoDeserializer;
 import com.marksandspencer.utils.json.serializer.CustomLocalDateIsoSerializer;
 import org.apache.commons.lang.builder.ToStringBuilder;
 import org.apache.commons.lang3.builder.EqualsBuilder;
@@ -48,7 +49,8 @@ import java.util.List;
         "groups",
         "strokeDesc",
 		"storeDisplaySales",
-        "freshChilled"
+        "freshChilled",
+        "suspendedDate",
         })
 @Document(collection = "#{applicationConfig.getCollectionName()}")
 public class Product {
@@ -157,6 +159,11 @@ public class Product {
 
     @JsonProperty
     private FreshChilled freshChilled;
+
+    @JsonProperty
+    @JsonSerialize(using = CustomLocalDateIsoSerializer.class)
+    @JsonDeserialize(using = CustomLocalDateIsoDeserializer.class)
+    private LocalDate suspendedDate;
 
     public ProductEnums.BaseTradeItemFormat getBaseTradeItemFormat() {
         return baseTradeItemFormat;
@@ -375,6 +382,14 @@ public class Product {
         this.freshChilled = freshChilled;
     }
 
+    public LocalDate getSuspendedDate() {
+        return suspendedDate;
+    }
+
+    public void setSuspendedDate(final LocalDate suspendedDate) {
+        this.suspendedDate = suspendedDate;
+    }
+
     @Override
 	public boolean equals(final Object o) {
 		if (this == o) {
@@ -417,6 +432,7 @@ public class Product {
                 .append(strokeDesc, product.strokeDesc)
                 .append(storeDisplaySales, product.storeDisplaySales)
                 .append(freshChilled, product.freshChilled)
+                .append(suspendedDate, product.suspendedDate)
                 .isEquals();
     }
 
@@ -452,6 +468,7 @@ public class Product {
                 .append(strokeDesc)
                 .append(storeDisplaySales)
                 .append(freshChilled)
+                .append(suspendedDate)
                 .toHashCode();
     }
 
@@ -487,6 +504,7 @@ public class Product {
                 + ", strokeDesc='" + strokeDesc + '\''
                 + ", storeDisplaySales='" + storeDisplaySales + '\''
                 + ", freshChilled='" + freshChilled + '\''
+                + ", suspendedDate='" + suspendedDate + '\''
                 + '}';
     }
 
