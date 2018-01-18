@@ -547,6 +547,18 @@ public class I0016UpdateParserTest {
 
 		assertEquals(0, resultProductList.get(0).getDemandPlanning().size());
 	}
+	
+	@Test
+	public void shouldSetDemandPlanning() {
+		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
+		final List<I0016Message.Site> demandPlanning = I0016MessageCreator.createValidDemandPlanningList();
+
+		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setSite(demandPlanning);
+
+		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
+
+		assertEquals(1, resultProductList.get(0).getDemandPlanning().size());
+	}
 
 	@Test
 	public void shouldBypassNonmappedCountry() {
