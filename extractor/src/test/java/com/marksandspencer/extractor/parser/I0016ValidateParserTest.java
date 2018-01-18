@@ -4,7 +4,7 @@ import com.github.fge.jsonschema.core.exceptions.ProcessingException;
 import com.marksandspencer.extractor.domain.kafka.I0016Message;
 import com.marksandspencer.extractor.domain.persistence.Product;
 import com.marksandspencer.extractor.domain.persistence.Tax;
-import com.marksandspencer.extractor.util.I0016MessageCreatorHelper;
+import com.marksandspencer.extractor.util.I0016MessageCreator;
 import com.marksandspencer.utils.json.util.ValidationJsonUtils;
 import com.marksandspencer.utils.logging.LoggingConstants;
 import com.marksandspencer.utils.xstream.CommonUtils;
@@ -33,7 +33,7 @@ public class I0016ValidateParserTest {
 
 	@Test
 	public void testValidatedProduct() throws IOException, ProcessingException {
-		final I0016Message sapMessage = I0016MessageCreatorHelper.createBareMinimumI0016Message();
+		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
 		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
 		assertTrue(validationJsonUtils.getJsonValidationReport(resultProductList.get(0)).isSuccess());
 	}
@@ -61,7 +61,7 @@ public class I0016ValidateParserTest {
 	 */
 	@Test
 	public void testValidProductMissingRequiredAttrs() throws IOException, ProcessingException {
-		final I0016Message sapMessage = I0016MessageCreatorHelper.createBareMinimumI0016Message();
+		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
 
 //		These three fields are used to filter out products not to save
 //		sapMessage.getPayload().getArticleHeader().setArticleCategory(null);
@@ -121,7 +121,7 @@ public class I0016ValidateParserTest {
 	 */
 	@Test
 	public void testValidProductMissingRequiredProdDescAttrs() throws IOException, ProcessingException {
-		final I0016Message sapMessage = I0016MessageCreatorHelper.createBareMinimumI0016Message();
+		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
 		final I0016Message.ArticleDescription artDesc = new I0016Message.ArticleDescription();
 		artDesc.setArticleDesc("Any Desc");
 		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setArticleDescription(Collections.singletonList(artDesc));
@@ -143,7 +143,7 @@ public class I0016ValidateParserTest {
 	 */
 	@Test
 	public void testValidProductMissingRequiredTaxAttrs() throws IOException, ProcessingException {
-		final I0016Message sapMessage = I0016MessageCreatorHelper.createBareMinimumI0016Message();
+		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
 		final I0016Message.Tax tax = new I0016Message.Tax();
 		tax.setDepCtryISO(null);
 		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setTax(Collections.singletonList(tax));
@@ -174,7 +174,7 @@ public class I0016ValidateParserTest {
 	 */
 	@Test
 	public void testValidProductMissingRequiredOutputTaxAttrs() throws IOException, ProcessingException {
-		final I0016Message sapMessage = I0016MessageCreatorHelper.createBareMinimumI0016Message();
+		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
 		final I0016Message.Tax tax = new I0016Message.Tax();
 		tax.setOutputTaxCat1("1");
 		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setTax(Collections.singletonList(tax));
@@ -202,7 +202,7 @@ public class I0016ValidateParserTest {
 	 */
 	@Test
 	public void testValidProductMissingRequiredSplitTaxAttrs() throws IOException, ProcessingException {
-		final I0016Message sapMessage = I0016MessageCreatorHelper.createBareMinimumI0016Message();
+		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
 		final I0016Message.Tax tax = new I0016Message.Tax();
 		final I0016Message.SplitRateTax splitRateTax = new I0016Message.SplitRateTax();
 		splitRateTax.setTaxCategory("1");
@@ -250,7 +250,7 @@ public class I0016ValidateParserTest {
 	 */
 	@Test
 	public void testValidProductMissingRequiredStrokeDescAttrs() throws IOException, ProcessingException {
-		final I0016Message sapMessage = I0016MessageCreatorHelper.createBareMinimumI0016Message();
+		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
 		final I0016Message.Uom uom = sapMessage.getPayload().getArticleHeader().getArticle().get(0).getUomList().get(0);
 		// These have to match for the parser to process
 		uom.setUomName("EA");

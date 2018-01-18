@@ -9,7 +9,7 @@ import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 
-public class I0016MessageCreatorHelper {
+public class I0016MessageCreator {
     private static final String BARCODE_SHORT = "12345";
 
     private static final String BARCODE_MED = "12345678";
@@ -24,7 +24,9 @@ public class I0016MessageCreatorHelper {
 
     private static final String IDOC_NUM = "58C5FE66B1B62510E10080000A9020E8";
 
-    public static I0016Message createBareMinimumI0016Message() {
+	private static final String DEMAND_PLANNING_COUNTRY_VALID = "Z102";
+
+	public static I0016Message createBareMinimumI0016Message() {
         return createBareMinimumI0016MessageWithGivenArticleNumber("000000898");
     }
 
@@ -109,6 +111,16 @@ public class I0016MessageCreatorHelper {
         return demandPlanning;
     }
 
+    // TODO - should createDemandPlanning() above be return valid demand planning sites?
+    // ie. demand planning sites that will be parsed by the parser
+    public static List<I0016Message.Site> createValidDemandPlanningList() {
+        final List<I0016Message.Site> demandPlanningList = new ArrayList<>();
+
+        demandPlanningList.add(createValidDemandPlanning());
+
+        return demandPlanningList;
+    }
+
     public static List<I0016Message.Uom> createUomList() {
         final List<I0016Message.Uom> uomList = new ArrayList<>(1);
         final I0016Message.Uom uom = new I0016Message.Uom();
@@ -136,5 +148,9 @@ public class I0016MessageCreatorHelper {
         articleDescription.setLangKeyIso("EN");
         articleDescriptionList.add(articleDescription);
         return articleDescriptionList;
+    }
+
+    private static I0016Message.Site createValidDemandPlanning() {
+        return new I0016Message.Site(DEMAND_PLANNING_COUNTRY_VALID, "ND", "20161114");
     }
 }
