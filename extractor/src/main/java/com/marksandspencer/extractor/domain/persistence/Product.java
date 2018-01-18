@@ -53,7 +53,8 @@ import java.util.Map;
 				"groups",
 				"strokeDesc",
 				"storeDisplaySales",
-				"freshChilled"
+				"freshChilled",
+				"suspendedDate"
 		})
 @XmlType(propOrder =
 		{
@@ -164,7 +165,6 @@ public class Product {
 	private String colourCode;
 
 	@JsonProperty
-	@XStreamAlias("SuspendedDate")
 	private LocalDate suspendedDate;
 
 	/**
@@ -509,6 +509,7 @@ public class Product {
 				.append(strokeDesc, product.strokeDesc)
 				.append(storeDisplaySales, product.storeDisplaySales)
 				.append(freshChilled, product.freshChilled)
+				.append(suspendedDate, product.suspendedDate)
 				.isEquals();
 	}
 
@@ -546,6 +547,7 @@ public class Product {
 				.append(strokeDesc)
 				.append(storeDisplaySales)
 				.append(freshChilled)
+				.append(suspendedDate)
 				.toHashCode();
 	}
 
@@ -582,6 +584,7 @@ public class Product {
 				+ ", strokeDesc='" + strokeDesc + '\''
 				+ ", storeDisplaySales='" + storeDisplaySales + '\''
 				+ ", freshChilled='" + freshChilled + '\''
+				+ ", suspendedDate='" + suspendedDate + '\''
 				+ '}';
 	}
 
