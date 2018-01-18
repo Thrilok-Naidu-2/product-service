@@ -231,20 +231,6 @@ public class I0016UpdateParser {
         return product;
     }
 
-    /*
-     * "required": [
-     "productId",
-     "createdTimestamp",
-     "productCategory",
-     "parentProductId",
-     "productType",
-     "productDescriptions",
-     "merchandiseCat",
-     "hierarchyLevel8",
-     "status",
-     "tax"
-     ]
-     */
     private Product createRequiredProductAttributes(final I0016Message i0016Message, final I0016Message.Article article, final Product product) {
         final I0016Message.ArticleHeader articleHeader = i0016Message.getPayload().getArticleHeader();
         product.setProductId((String) commonUtils.requiredFieldConversion(article.getArticleNo(), "ArticleNo"));

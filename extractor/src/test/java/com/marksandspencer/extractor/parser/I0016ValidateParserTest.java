@@ -43,7 +43,7 @@ public class I0016ValidateParserTest {
 	 *
 	 * <p>"required": [
 	 * "productId",
-	 * "createdTimestamp",
+	 * "lastUpdatedSource",
 	 * "productCategory",
 	 * "parentProductId",
 	 * "productType",
