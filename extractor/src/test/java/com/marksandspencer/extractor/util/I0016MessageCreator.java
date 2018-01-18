@@ -3,7 +3,6 @@ package com.marksandspencer.extractor.util;
 import com.marksandspencer.extractor.domain.kafka.I0016Message;
 import com.marksandspencer.extractor.domain.persistence.ProductEnums;
 
-import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
@@ -16,13 +15,13 @@ public class I0016MessageCreator {
 
     private static final String BARCODE_LONG = "1231231231231";
 
-    private static final LocalDate CREATED_ON = LocalDate.of(2011, 2, 17);
+    private static final String CREATED_ON = "20110217";
 
     private static final String CREATED_AT = "2017-03-14T13:23:03";
 
     private static final String MESSAGE_ID = "58C5FE66B1B62510E10080000A9020E8";
 
-    private static final String IDOC_NUM = "58C5FE66B1B62510E10080000A9020E8";
+    private static final String IDOC_NUM = "0000000011600593";
 
 	private static final String DEMAND_PLANNING_COUNTRY_VALID = "Z102";
 
@@ -79,6 +78,7 @@ public class I0016MessageCreator {
         article.setPeriodIndicator("M");
         article.setTotalShelfLife("10");
         article.setSite(createDemandPlanning());
+        article.setCreatedOn(CREATED_ON);
         return article;
     }
 
