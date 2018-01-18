@@ -95,7 +95,7 @@ public class ProductUpdateHandler {
             productRepository.save(product);
             logger.info("Product saved successfully");
         } catch (Exception e) {
-            logger.error("Product could not be saved");
+            logger.error("Product could not be saved", e);
         }
     }
 
