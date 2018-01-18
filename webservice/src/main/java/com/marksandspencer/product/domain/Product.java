@@ -33,7 +33,7 @@ import java.util.List;
         "status",
         "assortmentListType",
         "productType",
-        "createdTimestamp",
+        "lastUpdatedSource",
         "strokeNumber",
         "barcodeIndicator",
         "hierarchyLevel8",
@@ -83,7 +83,7 @@ public class Product {
 
     @JsonProperty
     @JsonSerialize(using = CustomInstantIsoSerializer.class)
-    private Instant createdTimestamp;
+    private Instant lastUpdatedSource;
 
     @JsonProperty(value = "productDescriptions")
     private List<ProductDescription> productDescriptions;
@@ -210,12 +210,12 @@ public class Product {
         this.productCategory = productCategory;
     }
 
-    public Instant getCreatedTimestamp() {
-        return createdTimestamp;
+    public Instant getLastUpdatedSource() {
+        return lastUpdatedSource;
     }
 
-    public void setCreatedTimestamp(final Instant createdTimestamp) {
-        this.createdTimestamp = createdTimestamp;
+    public void setLastUpdatedSource(final Instant lastUpdatedSource) {
+        this.lastUpdatedSource = lastUpdatedSource;
     }
 
     public List<ProductDescription> getProductDescriptions() {
@@ -397,7 +397,7 @@ public class Product {
                 .append(assortmentListType, product.assortmentListType)
                 .append(merchandiseCat, product.merchandiseCat)
                 .append(productCategory, product.productCategory)
-                .append(createdTimestamp, product.createdTimestamp)
+                .append(lastUpdatedSource, product.lastUpdatedSource)
                 .append(productDescriptions, product.productDescriptions)
                 .append(barcodes, product.barcodes)
                 .append(status, product.status)
@@ -431,7 +431,7 @@ public class Product {
                 .append(assortmentListType)
                 .append(merchandiseCat)
                 .append(productCategory)
-                .append(createdTimestamp)
+                .append(lastUpdatedSource)
                 .append(productDescriptions)
                 .append(barcodes)
                 .append(status)
@@ -466,7 +466,7 @@ public class Product {
                 + ", assortmentListType='" + assortmentListType + '\''
                 + ", merchandiseCat='" + merchandiseCat + '\''
                 + ", productCategory='" + productCategory + '\''
-                + ", createdTimestamp=" + createdTimestamp
+                + ", lastUpdatedSource=" + lastUpdatedSource
                 + ", barcodes='" + barcodes + '\''
                 + ", status='" + status + '\''
                 + ", strokeNumber='" + strokeNumber + '\''
