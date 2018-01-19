@@ -1247,4 +1247,12 @@ public class I0016UpdateParserTest {
 		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
 		assertThat(resultProductList.get(0).getCustoms().getCommodityCode(), is("1904101000"));
 	}
+
+	@Test
+	public void shouldSetCustomsNullForEmptyCommodityCode() {
+		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
+		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setCommodityCode(null);
+		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
+		assertEquals(resultProductList.get(0).getCustoms(), null);
+	}
 }

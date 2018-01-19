@@ -2,18 +2,13 @@ package com.marksandspencer.dataextract.domain;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
-import com.thoughtworks.xstream.annotations.XStreamAlias;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 
-/**
- * Class for the Customs object which is a new view that holds attributes for Customs.
- */
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class Customs {
 
 	@JsonProperty
-	@XStreamAlias("CommodityCode")
 	private String commodityCode;
 
 	public String getCommodityCode() {

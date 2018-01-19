@@ -84,14 +84,10 @@ public class I0016UpdateParser {
 		}
 	}
 
-    /**
-     * Create a Customs object from the article attributes.
-     *
-     * @param article
-     * 		the product to get the attributes from
-     * @return a populated Customs object
-     */
     private Customs createCustoms(final I0016Message.Article article) {
+		if (StringUtils.isBlank(article.getCommodityCode())) {
+			return null;
+		}
         final Customs customs = new Customs();
         customs.setCommodityCode(article.getCommodityCode());
 
