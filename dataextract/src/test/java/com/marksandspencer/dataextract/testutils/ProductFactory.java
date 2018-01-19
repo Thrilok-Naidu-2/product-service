@@ -36,6 +36,7 @@ public class ProductFactory {
 		description.setTextLanguage("FR");
 
 		PRODUCT_DESCRIPTION_LIST.add(description);
+		CUSTOMS.setCommodityCode("1904101000");
 	}
 
 	private static final ProductEnums.ProductCategory PRODUCT_CATEGORY = ProductEnums.ProductCategory.SINGLE_ART;

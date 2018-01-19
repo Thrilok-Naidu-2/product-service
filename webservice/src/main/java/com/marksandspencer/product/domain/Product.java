@@ -160,8 +160,8 @@ public class Product {
     @JsonSerialize(using = CustomLocalDateIsoSerializer.class)
     private LocalDate suspendedDate;
 
-	@JsonProperty
-	private Customs customs;
+    @JsonProperty
+    private Customs customs;
 
     public ProductGroups getGroups() {
         return groups;
@@ -395,13 +395,13 @@ public class Product {
         this.suspendedDate = suspendedDate;
     }
 
-	public Customs getCustoms() {
-		return customs;
-	}
+    public Customs getCustoms() {
+        return customs;
+    }
 
-	public void setCustoms(final Customs customs) {
-		this.customs = customs;
-	}
+    public void setCustoms(final Customs customs) {
+        this.customs = customs;
+    }
 
 	@Override
     public boolean equals(final Object o) {
@@ -446,7 +446,7 @@ public class Product {
                 .append(freshChilled, product.freshChilled)
                 .append(suspendedDate, product.suspendedDate)
 				.append(customs, product.customs)
-                .isEquals();
+				.isEquals();
     }
 
     @Override
@@ -482,7 +482,7 @@ public class Product {
                 .append(freshChilled)
                 .append(suspendedDate)
 				.append(customs)
-                .toHashCode();
+				.toHashCode();
     }
 
     @Override
@@ -518,7 +518,7 @@ public class Product {
                 + ", freshChilled" + freshChilled + '\''
                 + ", suspendedDate" + suspendedDate + '\''
 				+ ", customs" + customs + '\''
-                + '}';
+				+ '}';
     }
 
     public List<Version> getVersion() {

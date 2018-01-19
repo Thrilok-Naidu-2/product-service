@@ -59,30 +59,30 @@ public class I0016UpdateParser {
 		}
 	}
 
-    private Product parseArticle(final I0016Message message, final I0016Message.Article article) {
-        try {
-            final Product product = createProduct(message, article);
-            final Customs customs = createCustoms(article);
-            final ProductRestrictions productRestrictions = createProductRestrictions(article);
-            final ProductSeason productSeason = createSeason(article);
-            final ProductGroups productGroups = createProductGroups(article);
-            final StoreDisplaySales storeDisplaySales = createStoreDisplaySales(article);
-            final FreshChilled freshChilled = createFreshChilled(article);
-            product.setCustoms(customs);
-            product.setProductRestrictions(productRestrictions);
-            product.setSeason(productSeason);
-            product.setGroups(productGroups);
-            product.setStoreDisplaySales(storeDisplaySales);
-            product.setFreshChilled(freshChilled);
-            // validate
-            return product;
-        } catch (Exception e) {
-            logger.error("Article could not be parsed", e);
-            throw e;
-        } finally {
-            MDC.remove(LOGGING_FIELD_PRODUCTID);
-        }
-    }
+	private Product parseArticle(final I0016Message message, final I0016Message.Article article) {
+		try {
+			final Product product = createProduct(message, article);
+			final Customs customs = createCustoms(article);
+			final ProductRestrictions productRestrictions = createProductRestrictions(article);
+			final ProductSeason productSeason = createSeason(article);
+			final ProductGroups productGroups = createProductGroups(article);
+			final StoreDisplaySales storeDisplaySales = createStoreDisplaySales(article);
+			final FreshChilled freshChilled = createFreshChilled(article);
+			product.setCustoms(customs);
+			product.setProductRestrictions(productRestrictions);
+			product.setSeason(productSeason);
+			product.setGroups(productGroups);
+			product.setStoreDisplaySales(storeDisplaySales);
+			product.setFreshChilled(freshChilled);
+			// validate
+			return product;
+		} catch (Exception e) {
+			logger.error("Article could not be parsed", e);
+			throw e;
+		} finally {
+			MDC.remove(LOGGING_FIELD_PRODUCTID);
+		}
+	}
 
     /**
      * Create a Customs object from the article attributes.
