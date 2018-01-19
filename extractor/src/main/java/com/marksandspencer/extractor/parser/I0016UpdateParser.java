@@ -84,15 +84,15 @@ public class I0016UpdateParser {
 		}
 	}
 
-    private Customs createCustoms(final I0016Message.Article article) {
+	private Customs createCustoms(final I0016Message.Article article) {
 		if (StringUtils.isBlank(article.getCommodityCode())) {
 			return null;
 		}
-        final Customs customs = new Customs();
-        customs.setCommodityCode(article.getCommodityCode());
+		final Customs customs = new Customs();
+		customs.setCommodityCode(article.getCommodityCode());
 
-        return customs;
-    }
+		return customs;
+	}
 
 	private ProductRestrictions createProductRestrictions(final I0016Message.Article article) {
 		ProductRestrictions productRestrictions = null;
