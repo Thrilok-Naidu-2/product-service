@@ -19,6 +19,7 @@ import org.springframework.data.domain.PageImpl;
 
 import java.time.Instant;
 import java.time.LocalDate;
+import java.time.Month;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -289,8 +290,10 @@ public class ProductFactory {
 		freshChilled.setTypeCode(false);
 		freshChilled.setCatchweightType(ProductEnums.CatchweightType.CATCHWEIGHT);
 		product.setFreshChilled(freshChilled);
+		product.setSuspendedDate(LocalDate.of(2016, Month.SEPTEMBER, 27));
 		final Customs customs = new Customs();
 		customs.setCommodityCode("1904101000");
+		product.setCustoms(customs);
 		return product;
 	}
 

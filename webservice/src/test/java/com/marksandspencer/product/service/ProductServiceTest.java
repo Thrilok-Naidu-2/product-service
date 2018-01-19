@@ -19,6 +19,8 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.PageRequest;
 
+import java.time.LocalDate;
+import java.time.Month;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.HashMap;
@@ -153,6 +155,8 @@ public class ProductServiceTest {
 
 	private static final String CATEGORY_JTX1 = "JTX1";
 
+	private static final LocalDate SUSPENDED_DATE = LocalDate.of(2016, Month.SEPTEMBER, 27);
+
 	@Before
 	public void setup() {
 		productService = new ProductServiceImpl(productRepository);
@@ -204,6 +208,7 @@ public class ProductServiceTest {
 		assertThat(product.getFreshChilled().getCatchweightType(), is(ProductEnums.CatchweightType.CATCHWEIGHT));
 		assertThat(product.getFreshChilled().isTillcard(), is(true));
 		assertThat(product.getFreshChilled().isTypeCode(), is(false));
+		assertThat(product.getSuspendedDate(), is(SUSPENDED_DATE));
 		assertThat(product.getCustoms().getCommodityCode(), is("1904101000"));
 	}
 

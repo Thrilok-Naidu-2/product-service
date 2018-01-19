@@ -4,15 +4,17 @@ import com.marksandspencer.dataextract.domain.Customs;
 import com.marksandspencer.dataextract.domain.FreshChilled;
 import com.marksandspencer.dataextract.domain.Product;
 import com.marksandspencer.dataextract.domain.ProductEnums;
+import com.marksandspencer.dataextract.domain.ProductGroups;
 import com.marksandspencer.dataextract.domain.ProductRestrictions;
 import com.marksandspencer.dataextract.domain.Season;
+import com.marksandspencer.dataextract.domain.StoreDisplaySales;
+import com.marksandspencer.dataextract.domain.StrokeDescription;
 import com.marksandspencer.dataextract.domain.Tax;
 import com.marksandspencer.dataextract.domain.Version;
-import com.marksandspencer.dataextract.domain.ProductGroups;
-import com.marksandspencer.dataextract.domain.StrokeDescription;
-import com.marksandspencer.dataextract.domain.StoreDisplaySales;
 
 import java.time.Instant;
+import java.time.LocalDate;
+import java.time.Month;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -42,9 +44,9 @@ public class ProductFactory {
 
 	private static final String MERCHANDISE_CAT = "Womenswear";
 
-	private static final Product.Barcodes BARCODE =  new Product.Barcodes();
+	private static final Product.Barcodes BARCODE = new Product.Barcodes();
 
-	private static final Product.Size SIZE =  new Product.Size();
+	private static final Product.Size SIZE = new Product.Size();
 
 	private static final String STATUS = "01";
 
@@ -65,6 +67,8 @@ public class ProductFactory {
 	private static final String upc = "01234567";
 
 	private static final String shortCode = "123456789";
+
+	private static final LocalDate SUSPENDED_DATE = LocalDate.of(2016, Month.SEPTEMBER, 27);
 
 	public static List<Product> getProductsList() {
 		final List<Product> list = new ArrayList<>();
@@ -95,10 +99,10 @@ public class ProductFactory {
 		product.setHierarchyLevel8(HIERARCHY_LEVEL_8);
 		product.setColourCode(COLOUR_CODE);
 		product.setAssortmentListType(ProductEnums.AssortmentListType.OUTLET);
-        product.setCreatedTimestamp(Instant.now());
-        final Product.ConsumerInformation consumerInformation = new Product.ConsumerInformation();
-        consumerInformation.setAlcoholPercentage(ALCOHOL_PERCENTAGE);
-        product.setConsumerInformation(consumerInformation);
+		product.setCreatedTimestamp(Instant.now());
+		final Product.ConsumerInformation consumerInformation = new Product.ConsumerInformation();
+		consumerInformation.setAlcoholPercentage(ALCOHOL_PERCENTAGE);
+		product.setConsumerInformation(consumerInformation);
 		product.setCustoms(CUSTOMS);
 		final ProductRestrictions productRestrictions = new ProductRestrictions();
 		final List<ProductRestrictions.AgeRestriction> ageRestrictionList = new ArrayList<>();
@@ -201,6 +205,7 @@ public class ProductFactory {
 		freshChilled.setTypeCode(false);
 		freshChilled.setCatchweightType(ProductEnums.CatchweightType.CATCHWEIGHT);
 		product.setFreshChilled(freshChilled);
+		product.setSuspendedDate(SUSPENDED_DATE);
 		return product;
 	}
 }
