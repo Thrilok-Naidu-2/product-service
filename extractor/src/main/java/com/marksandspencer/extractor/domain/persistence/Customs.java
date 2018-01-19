@@ -7,10 +7,10 @@ import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 
 /**
- * Class for the ProductCustomTax object which is a new view that holds attributes for CustomTax.
+ * Class for the Customs object which is a new view that holds attributes for Customs.
  */
 @JsonInclude(JsonInclude.Include.NON_NULL)
-public class ProductCustomTax {
+public class Customs {
 
 	@JsonProperty
 	@XStreamAlias("CommodityCode")
@@ -34,10 +34,10 @@ public class ProductCustomTax {
 			return false;
 		}
 
-		final ProductCustomTax product = (ProductCustomTax) o;
+		final Customs customs = (Customs) o;
 
 		return new EqualsBuilder()
-				.append(commodityCode, product.commodityCode)
+				.append(commodityCode, customs.commodityCode)
 				.isEquals();
 	}
 
@@ -50,7 +50,7 @@ public class ProductCustomTax {
 
 	@Override
 	public String toString() {
-		return "ProductCustomTax{"
+		return "Customs{"
 				+ "commodityCode='" + commodityCode + '\''
 				+ '}';
 	}

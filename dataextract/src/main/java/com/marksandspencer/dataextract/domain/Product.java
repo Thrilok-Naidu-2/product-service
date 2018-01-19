@@ -38,7 +38,7 @@ import java.util.List;
         "colourDesc",
         "alcoholPercentage",
         "productRestrictions",
-        "productCustomTax",
+        "customs",
         "size",
         "ecomExclusive",
         "season",
@@ -103,7 +103,7 @@ public class Product {
     private String colourDesc;
 
     @JsonProperty
-    private ProductCustomTax productCustomTax;
+    private Customs customs;
 
     @JsonProperty
     private List<Product.Description> productDescriptions;
@@ -263,12 +263,12 @@ public class Product {
         this.colourCode = colourCode;
     }
 
-    public ProductCustomTax getProductCustomTax() {
-        return productCustomTax;
+    public Customs getCustoms() {
+        return customs;
     }
 
-    public void setProductCustomTax(final ProductCustomTax productCustomTax) {
-        this.productCustomTax = productCustomTax;
+    public void setCustoms(final Customs customs) {
+        this.customs = customs;
     }
 
     public ConsumerInformation getConsumerInformation() {
@@ -402,7 +402,7 @@ public class Product {
                 .append(hierarchyLevel8, product.hierarchyLevel8)
                 .append(colourCode, product.colourCode)
                 .append(colourDesc, product.colourDesc)
-                .append(productCustomTax, product.productCustomTax)
+                .append(customs, product.customs)
                 .append(productDescriptions, product.productDescriptions)
                 .append(consumerInformation, product.consumerInformation)
                 .append(productRestrictions, product.productRestrictions)
@@ -437,7 +437,7 @@ public class Product {
                 .append(hierarchyLevel8)
                 .append(colourCode)
                 .append(colourDesc)
-                .append(productCustomTax)
+                .append(customs)
                 .append(productDescriptions)
                 .append(consumerInformation)
                 .append(productRestrictions)
@@ -472,7 +472,7 @@ public class Product {
                 + ", hierarchyLevel8='" + hierarchyLevel8 + '\''
                 + ", colourCode='" + colourCode + '\''
                 + ", colourDesc='" + colourDesc + '\''
-                + ", productCustomTax=" + productCustomTax
+                + ", customs=" + customs
                 + ", productDescriptions=" + productDescriptions
                 + ", consumerInformation='" + consumerInformation + '\''
                 + ", productRestrictions=" + productRestrictions + '\''

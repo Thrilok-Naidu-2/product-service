@@ -204,6 +204,7 @@ public class ProductServiceTest {
 		assertThat(product.getFreshChilled().getCatchweightType(), is(ProductEnums.CatchweightType.CATCHWEIGHT));
 		assertThat(product.getFreshChilled().isTillcard(), is(true));
 		assertThat(product.getFreshChilled().isTypeCode(), is(false));
+		assertThat(product.getCustoms().getCommodityCode(), is("1904101000"));
 	}
 
 	@Test

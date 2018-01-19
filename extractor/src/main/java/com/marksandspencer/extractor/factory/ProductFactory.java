@@ -51,6 +51,7 @@ public class ProductFactory {
         product.setProductType(ProductEnums.ProductType.HARD_GOODS);
         product.setMerchandiseCat("A51020102");
         product.setStatus("05");
+
         product.setProductCategory(ProductEnums.ProductCategory.VARIANT_ART);
         product.setStatus("05");
         product.setOutletProduct("Y");

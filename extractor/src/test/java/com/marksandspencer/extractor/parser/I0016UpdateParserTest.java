@@ -1215,4 +1215,12 @@ public class I0016UpdateParserTest {
 		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
 		assertEquals(expectedCatchweightType, resultProductList.get(0).getFreshChilled().getCatchweightType());
 	}
+
+	@Test
+	public void shouldSetCustomsCommodityCode() {
+		final I0016Message sapMessage = I0016MessageCreatorHelper.createBareMinimumI0016Message();
+		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setCommodityCode("1904101000");
+		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
+		assertThat(resultProductList.get(0).getCustoms().getCommodityCode(), is("1904101000"));
+	}
 }

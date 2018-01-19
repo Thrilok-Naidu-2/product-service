@@ -1,14 +1,16 @@
-package com.marksandspencer.dataextract.domain;
+package com.marksandspencer.product.domain;
 
+import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.thoughtworks.xstream.annotations.XStreamAlias;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 
 /**
- * Class for the ProductCustomTax object which is a new view that holds attributes for CustomTax.
+ * Class for the Customs object which is a new view that holds attributes for Customs.
  */
-public class ProductCustomTax {
+@JsonInclude(JsonInclude.Include.NON_NULL)
+public class Customs {
 
 	@JsonProperty
 	@XStreamAlias("CommodityCode")
@@ -32,7 +34,7 @@ public class ProductCustomTax {
 			return false;
 		}
 
-		final ProductCustomTax product = (ProductCustomTax) o;
+		final Customs product = (Customs) o;
 
 		return new EqualsBuilder()
 				.append(commodityCode, product.commodityCode)
@@ -48,9 +50,9 @@ public class ProductCustomTax {
 
 	@Override
 	public String toString() {
-		return "ProductCustomTax{"
+		return "Customs{"
 				+ "commodityCode='" + commodityCode + '\''
 				+ '}';
 	}
-
 }
+

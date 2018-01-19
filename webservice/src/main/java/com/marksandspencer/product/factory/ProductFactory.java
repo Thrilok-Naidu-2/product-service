@@ -1,5 +1,6 @@
 package com.marksandspencer.product.factory;
 
+import com.marksandspencer.product.domain.Customs;
 import com.marksandspencer.product.domain.FreshChilled;
 import com.marksandspencer.product.domain.Group;
 import com.marksandspencer.product.domain.Product;
@@ -288,6 +289,8 @@ public class ProductFactory {
 		freshChilled.setTypeCode(false);
 		freshChilled.setCatchweightType(ProductEnums.CatchweightType.CATCHWEIGHT);
 		product.setFreshChilled(freshChilled);
+		final Customs customs = new Customs();
+		customs.setCommodityCode("1904101000");
 		return product;
 	}
 
