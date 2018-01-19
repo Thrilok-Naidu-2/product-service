@@ -2,9 +2,9 @@ package com.marksandspencer.extractor.parser;
 
 import com.marksandspencer.extractor.domain.kafka.I0016Message;
 import com.marksandspencer.extractor.domain.kafka.ProductConstants;
+import com.marksandspencer.extractor.domain.persistence.Customs;
 import com.marksandspencer.extractor.domain.persistence.FreshChilled;
 import com.marksandspencer.extractor.domain.persistence.Product;
-import com.marksandspencer.extractor.domain.persistence.ProductCustomTax;
 import com.marksandspencer.extractor.domain.persistence.ProductEnums;
 import com.marksandspencer.extractor.domain.persistence.ProductGroups;
 import com.marksandspencer.extractor.domain.persistence.ProductGroups.OrderType;
@@ -62,13 +62,13 @@ public class I0016UpdateParser {
 	private Product parseArticle(final I0016Message message, final I0016Message.Article article) {
 		try {
 			final Product product = createProduct(message, article);
-			final ProductCustomTax productCustomTax = createProductCustomTax(article);
+			final Customs customs = createCustoms(article);
 			final ProductRestrictions productRestrictions = createProductRestrictions(article);
 			final ProductSeason productSeason = createSeason(article);
 			final ProductGroups productGroups = createProductGroups(article);
 			final StoreDisplaySales storeDisplaySales = createStoreDisplaySales(article);
 			final FreshChilled freshChilled = createFreshChilled(article);
-			product.setProductCustomTax(productCustomTax);
+			product.setCustoms(customs);
 			product.setProductRestrictions(productRestrictions);
 			product.setSeason(productSeason);
 			product.setGroups(productGroups);
@@ -84,18 +84,14 @@ public class I0016UpdateParser {
 		}
 	}
 
-	/**
-	 * Create a ProductCustomTax object from the article attributes.
-	 *
-	 * @param article
-	 * 		the product to get the attributes from
-	 * @return a populated CustomTax object
-	 */
-	private ProductCustomTax createProductCustomTax(final I0016Message.Article article) {
-		final ProductCustomTax productCustomTax = new ProductCustomTax();
-		productCustomTax.setCommodityCode(article.getCommodityCode());
+	private Customs createCustoms(final I0016Message.Article article) {
+		if (StringUtils.isBlank(article.getCommodityCode())) {
+			return null;
+		}
+		final Customs customs = new Customs();
+		customs.setCommodityCode(article.getCommodityCode());
 
-		return productCustomTax;
+		return customs;
 	}
 
 	private ProductRestrictions createProductRestrictions(final I0016Message.Article article) {

@@ -56,6 +56,9 @@
       "status": "ACTIVE",
       "activationDate": "2016-11-14"
     }
-  ]
+  ],
+  "customs" : {
+    "commodityCode" : "1904101000"
+  }
 }
 

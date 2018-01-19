@@ -53,6 +53,7 @@ import java.util.List;
         "productRestrictions",
         "freshChilled",
         "suspendedDate",
+        "customs"
         })
 /*
  The @Field annotations are the field names in the Mongo database we want to interact with.
@@ -158,6 +159,9 @@ public class Product {
     @JsonProperty
     @JsonSerialize(using = CustomLocalDateIsoSerializer.class)
     private LocalDate suspendedDate;
+
+    @JsonProperty
+    private Customs customs;
 
     public ProductGroups getGroups() {
         return groups;
@@ -391,6 +395,14 @@ public class Product {
         this.suspendedDate = suspendedDate;
     }
 
+    public Customs getCustoms() {
+        return customs;
+    }
+
+    public void setCustoms(final Customs customs) {
+        this.customs = customs;
+    }
+
     @Override
     public boolean equals(final Object o) {
         if (this == o) {
@@ -433,6 +445,7 @@ public class Product {
                 .append(productRestrictions, product.productRestrictions)
                 .append(freshChilled, product.freshChilled)
                 .append(suspendedDate, product.suspendedDate)
+                .append(customs, product.customs)
                 .isEquals();
     }
 
@@ -468,6 +481,7 @@ public class Product {
                 .append(productRestrictions)
                 .append(freshChilled)
                 .append(suspendedDate)
+                .append(customs)
                 .toHashCode();
     }
 
@@ -503,6 +517,7 @@ public class Product {
                 + ", productRestrictions" + productRestrictions + '\''
                 + ", freshChilled" + freshChilled + '\''
                 + ", suspendedDate" + suspendedDate + '\''
+                + ", customs" + customs + '\''
                 + '}';
     }
 

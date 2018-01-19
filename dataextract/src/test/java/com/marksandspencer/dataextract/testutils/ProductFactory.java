@@ -1,8 +1,8 @@
 package com.marksandspencer.dataextract.testutils;
 
+import com.marksandspencer.dataextract.domain.Customs;
 import com.marksandspencer.dataextract.domain.FreshChilled;
 import com.marksandspencer.dataextract.domain.Product;
-import com.marksandspencer.dataextract.domain.ProductCustomTax;
 import com.marksandspencer.dataextract.domain.ProductEnums;
 import com.marksandspencer.dataextract.domain.ProductGroups;
 import com.marksandspencer.dataextract.domain.ProductRestrictions;
@@ -27,7 +27,7 @@ public class ProductFactory {
 
 	private static final List<Product.Description> PRODUCT_DESCRIPTION_LIST = new ArrayList<Product.Description>();
 
-	private static final ProductCustomTax PRODUCT_CUSTOM_TAX = new ProductCustomTax();
+	private static final Customs CUSTOMS = new Customs();
 
 	static {
 		Product.Description description = new Product.Description();
@@ -36,6 +36,7 @@ public class ProductFactory {
 		description.setTextLanguage("FR");
 
 		PRODUCT_DESCRIPTION_LIST.add(description);
+		CUSTOMS.setCommodityCode("1904101000");
 	}
 
 	private static final ProductEnums.ProductCategory PRODUCT_CATEGORY = ProductEnums.ProductCategory.SINGLE_ART;
@@ -103,7 +104,7 @@ public class ProductFactory {
 		final Product.ConsumerInformation consumerInformation = new Product.ConsumerInformation();
 		consumerInformation.setAlcoholPercentage(ALCOHOL_PERCENTAGE);
 		product.setConsumerInformation(consumerInformation);
-		product.setProductCustomTax(PRODUCT_CUSTOM_TAX);
+		product.setCustoms(CUSTOMS);
 		final ProductRestrictions productRestrictions = new ProductRestrictions();
 		final List<ProductRestrictions.AgeRestriction> ageRestrictionList = new ArrayList<>();
 		ProductRestrictions.AgeRestriction ageRestriction = new ProductRestrictions.AgeRestriction();
