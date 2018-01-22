@@ -41,7 +41,7 @@ import java.util.Map;
         "colourCode",
         "colourDesc",
         "outletProduct",
-        "productCustomTax",
+        "customs",
         "productDescriptions",
         "size",
         "isEcomExclusive",
@@ -110,7 +110,7 @@ public class Product {
     private String status;
 
     @JsonProperty
-    @Indexed(name = "assortmentListType_1" )
+    @Indexed(name = "assortmentListType_1")
     private ProductEnums.AssortmentListType assortmentListType;
 
     @JsonProperty
