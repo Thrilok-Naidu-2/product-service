@@ -1,6 +1,6 @@
 {
   "$schema": "http://json-schema.org/draft-04/schema#",
-	"description": "This is the basic product. It contains only strategic attributes, however as service and domain definitions mature this may become an assembled contract of multiple smaller services",
+  "description": "This is the basic product. It contains only strategic attributes, however as service and domain definitions mature this may become an assembled contract of multiple smaller services",
   "type": "object",
   "properties": {
     "productId": {
@@ -235,10 +235,10 @@
           "description": "This defines the sequence in which the variant primary sizes should be displayed (i0022 - SizePosition). Tactical Mapping I0016/ArticleHeader/Article/PrimSizeIndex",
           "type": "integer"
         },
-				"primaryRangeCode": {
-					"description": "the code used to define which range group   ",
-					"type": "string"
-				},
+        "primaryRangeCode": {
+            "description": "the code used to define which range group   ",
+            "type": "string"
+        },
         "secondarySizePosition": {
           "description": "This defines the sequence in which the variant secondary sizes should be should be displayed (i0022 - size position). Tactical Mapping I0016/ArticleHeader/Article/SecSizeIndex",
           "type": "integer"
@@ -246,39 +246,39 @@
         "secondarySizeDesc": {
           "description": "This is the secondary size description of the article. Tactical Mapping I0016/ArticleHeader/Article/SecSizeDesc",
           "type": "string"
-				},
-				"secondaryRangeCode": {
-					"description": "the code used to define which range group   ",
-					"type": "string"
+        },
+        "secondaryRangeCode": {
+            "description": "the code used to define which range group   ",
+            "type": "string"
         }
       }
     },
-		"legacySize": {
-			"description": "TECHNICAL DEBT. TO BE REMOVED LATER Legacy Sizs definitions",
-			"type": "object",
-			"properties": {
-				"primarySizeRange": {
-					"description": "This is the primary size range group of the article.  Mapping I0016/ArticleHeader/Article/PrimSizeRange",
-					"type": "string"
-				},
-				"primarySizeIndex": {
-					"description": "This defines the value within the sizeRange. Mapping I0016/ArticleHeader/Article/PrimSizeIndex",
-					"type": "integer"
-				},
-				"secondarySizeRange": {
-					"description": "This is the secondary size range group of the article.  Mapping I0016/ArticleHeader/Article/SecSizeRange",
-					"type": "string"
-				},
-				"secondarySizeIndex": {
-					"description": "This defines the value within the secondary sizeRange. Mapping I0016/ArticleHeader/Article/SecSizeIndex",
-					"type": "integer"
-				}
-			},
-			"required": [
-				"primarySizeRange",
-				"primarySizeIndex"
-			]
-		},
+    "legacySize": {
+        "description": "TECHNICAL DEBT. TO BE REMOVED LATER Legacy Sizs definitions",
+        "type": "object",
+        "properties": {
+            "primarySizeRange": {
+                "description": "This is the primary size range group of the article.  Mapping I0016/ArticleHeader/Article/PrimSizeRange",
+                "type": "string"
+            },
+            "primarySizeIndex": {
+                "description": "This defines the value within the sizeRange. Mapping I0016/ArticleHeader/Article/PrimSizeIndex",
+                "type": "integer"
+            },
+            "secondarySizeRange": {
+                "description": "This is the secondary size range group of the article.  Mapping I0016/ArticleHeader/Article/SecSizeRange",
+                "type": "string"
+            },
+            "secondarySizeIndex": {
+                "description": "This defines the value within the secondary sizeRange. Mapping I0016/ArticleHeader/Article/SecSizeIndex",
+                "type": "integer"
+            }
+        },
+        "required": [
+            "primarySizeRange",
+            "primarySizeIndex"
+        ]
+    },
     "strokeDesc": {
       "description": "Tactical - as we should have a style and colour grouping. This is  the description of the parent storke ",
       "type": "array",
@@ -392,7 +392,7 @@
                 "maxLength": 2
               },
               "value": {
-								"description": "Mapped from I0016/ArticleHeader/Article/Site/AgeRestrictionCode. If value blank then drop this array instance",
+                "description": "Mapped from I0016/ArticleHeader/Article/Site/AgeRestrictionCode. If value blank then drop this array instance",
                 "type": "number",
                 "minimum": 0
               }
@@ -406,7 +406,7 @@
       }
     },
     "demandPlanning": {
-			"description": "TECHNICAL DEBT. TO BE MOVED LATER - Used currently by foods to determine which countries the product can be sold to and the date to start the demand planning.",
+      "description": "TECHNICAL DEBT. TO BE MOVED LATER - Used currently by foods to determine which countries the product can be sold to and the date to start the demand planning.",
       "type": "array",
       "items": {
         "type": "object",
@@ -618,7 +618,7 @@
         }
       }
     },
-		"lastUpdatedSource": {
+    "lastUpdatedSource": {
       "description": "Mapping I0016/Header/CreatedTimestamp",
 			"type": "string",
 			"format": "date-time"
@@ -726,11 +726,11 @@
       "type": "object",
       "properties": {
         "tillcard": {
-					"description": "True- identifies the product should appear on the till card sited at each till in stores. A product should appear on the tillcard if it is not barcoded (it should have a short code instead). I0016/ArticleHeader/Article/TillCardInd. True if a value (i.e. 1, 2 or 3)",
+          "description": "True- identifies the product should appear on the till card sited at each till in stores. A product should appear on the tillcard if it is not barcoded (it should have a short code instead). I0016/ArticleHeader/Article/TillCardInd. True if a value (i.e. 1, 2 or 3)",
           "type": "boolean"
         },
         "typeCode": {
-					"description": "Indicator to show whether product is loose or pre-packed. True imples loose.Mapped from I0016/ArticleHeader/Article/POS/ScalesGroup where SalesOrg = 1000. True if a value (i.e. 1 or 2)",
+          "description": "Indicator to show whether product is loose or pre-packed. True imples loose.Mapped from I0016/ArticleHeader/Article/POS/ScalesGroup where SalesOrg = 1000. True if a value (i.e. 1 or 2)",
           "type": "boolean"
         },
         "catchweightType": {
@@ -750,7 +750,7 @@
       "type": "object",
       "properties": {
         "order": {
-					"description": "TECHNICAL DEBT. TO BE EDEFINED LATER -The reference to the order group id. map from I0016/Article/ordertype. N=Normal, D=DepositPaid, P=PersonalisedCake, M=MadeToMeasure, 01 = MTOFurniture, 02 = Flowers, 03 = Hospitality, 04 = EnergyProducts, 05 = ChilledHampers",
+          "description": "TECHNICAL DEBT. TO BE EDEFINED LATER -The reference to the order group id. map from I0016/Article/ordertype. N=Normal, D=DepositPaid, P=PersonalisedCake, M=MadeToMeasure, 01 = MTOFurniture, 02 = Flowers, 03 = Hospitality, 04 = EnergyProducts, 05 = ChilledHampers",
           "type": "string",
           "enum": [
             "Normal",
@@ -796,7 +796,7 @@
           ]
         },
         "customMade": {
-					"description": "Defines whether the product has been custom made for customer. True implies it is custom made. mapped from I0016/Article/CustomMadeInd",
+          "description": "Defines whether the product has been custom made for customer. True implies it is custom made. mapped from I0016/Article/CustomMadeInd",
           "type": "boolean"
         }
       }
