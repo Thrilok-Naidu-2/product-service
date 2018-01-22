@@ -620,8 +620,8 @@
     },
     "lastUpdatedSource": {
       "description": "Mapping I0016/Header/CreatedTimestamp",
-			"type": "string",
-			"format": "date-time"
+      "type": "string",
+      "format": "date-time"
     },
     "tax": {
       "description": "tax classification and category of the product",
