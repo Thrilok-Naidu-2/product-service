@@ -8,6 +8,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.slf4j.MDC;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
 import java.time.Instant;
@@ -20,6 +21,9 @@ public class ProductUpdateHandler {
     private static final String LOGGING_FIELD_PRODUCTID = "productID";
 
     private final Logger logger = LoggerFactory.getLogger(this.getClass());
+
+    @Value("${eventhub.sendEvents}")
+    private boolean sendEvents;
 
     @Autowired
     private ProductRepository productRepository;
@@ -60,6 +64,8 @@ public class ProductUpdateHandler {
         }
     }
 
+
+
     private boolean productIsMoreRecentOrSameAsProduct(final Product product, final Product comparisonProduct) {
         if (comparisonProduct == null) {
             return true;
@@ -74,12 +80,14 @@ public class ProductUpdateHandler {
                 && cmp >= 0 );
     }
 
-    public void saveProduct(final Product product, final Product existingProduct) {
+    protected void saveProduct(final Product product, final Product existingProduct) {
         if (existingProduct != null) {
             logger.info("Product exists in database and will be updated");
         }
         saveProduct(product);
-        productEventHandler.process(product, existingProduct);
+        if (sendEvents) {
+            productEventHandler.process(product, existingProduct);
+        }
     }
 
     private void saveProduct(final Product product) {

@@ -125,8 +125,8 @@ public class I0016Message {
         @XStreamAlias("CreationStatus")
         private String creationStatus;
 
-        @XStreamAlias("ArticleDescription")
-        private ArticleDescription articleDescription;
+        @XStreamImplicit(itemFieldName = "ArticleDescription")
+        private List<ArticleDescription> articleDescription;
 
         @XStreamImplicit(itemFieldName = "UOM")
         private List<Uom> uomList;
@@ -187,7 +187,7 @@ public class I0016Message {
         private String periodIndicator;
 
         @XStreamImplicit(itemFieldName = "Site")
-        private List<DemandPlanning> demandPlanning;
+        private List<Site> site;
 
         @XStreamAlias("NetContents")
         private String netContents;
@@ -197,6 +197,21 @@ public class I0016Message {
 
         @XStreamAlias("OrderType")
         private String orderType;
+
+        @XStreamImplicit(itemFieldName = "Tax")
+        private List<Tax> tax;
+
+        @XStreamAlias("DisplayMethod")
+        private String displayMethod;
+
+        @XStreamImplicit(itemFieldName = "POS")
+        private List<Pos> posList;
+
+        @XStreamAlias("TillCardInd")
+        private String tillCardInd;
+
+        @XStreamAlias("SuspendedDate")
+        private String suspendedDate;
 
         public String getOrderType() {
             return orderType;
@@ -238,11 +253,11 @@ public class I0016Message {
             this.creationStatus = creationStatus;
         }
 
-        public ArticleDescription getArticleDescription() {
+        public List<ArticleDescription> getArticleDescription() {
             return articleDescription;
         }
 
-        public void setArticleDescription(final ArticleDescription articleDescription) {
+        public void setArticleDescription(List<ArticleDescription> articleDescription) {
             this.articleDescription = articleDescription;
         }
 
@@ -415,12 +430,12 @@ public class I0016Message {
             this.periodIndicator = periodIndicator;
         }
 
-        public List<DemandPlanning> getDemandPlanning() {
-            return demandPlanning;
+        public List<Site> getSite() {
+            return site;
         }
 
-        public void setDemandPlanning(List<DemandPlanning> demandPlanning) {
-            this.demandPlanning = demandPlanning;
+        public void setSite(List<Site> site) {
+            this.site = site;
         }
 
         public String getNetContents() {
@@ -437,6 +452,46 @@ public class I0016Message {
 
         public void setContentUnitISO(String contentUnitISO) {
             this.contentUnitISO = contentUnitISO;
+        }
+
+        public List<Tax> getTax() {
+            return tax;
+        }
+
+        public void setTax(List<Tax> tax) {
+            this.tax = tax;
+        }
+
+        public String getDisplayMethod() {
+            return displayMethod;
+        }
+
+        public void setDisplayMethod(String displayMethod) {
+            this.displayMethod = displayMethod;
+        }
+
+        public List<Pos> getPosList() {
+            return posList;
+        }
+
+        public void setPosList(final List<Pos> posList) {
+            this.posList = posList;
+        }
+
+        public String getTillCardInd() {
+            return tillCardInd;
+        }
+
+        public void setTillCardInd(final String tillCardInd) {
+            this.tillCardInd = tillCardInd;
+        }
+
+        public String getSuspendedDate() {
+            return suspendedDate;
+        }
+
+        public void setSuspendedDate(final String suspendedDate) {
+            this.suspendedDate = suspendedDate;
         }
     }
 
@@ -471,7 +526,6 @@ public class I0016Message {
 
         @XStreamAlias("LangKeyISO")
         private String langKeyIso;
-
 
 
         public String getUoMArticleDesc() {
@@ -626,6 +680,232 @@ public class I0016Message {
         }
     }
 
+    public static class Tax {
+
+        @XStreamAlias("DepCtryISO")
+        private String depCtryISO;
+
+        @XStreamImplicit(itemFieldName = "SplitRateTax")
+        private List<SplitRateTax> splitRateTax;
+
+        @XStreamAlias("InputTaxInd")
+        private String inputTaxInd;
+
+        @XStreamAlias("OutputTaxCat1")
+        private String outputTaxCat1;
+
+        @XStreamAlias("OutputTaxClass1")
+        private String outputTaxClass1;
+
+        @XStreamAlias("OutputTaxCat2")
+        private String outputTaxCat2;
+
+        @XStreamAlias("OutputTaxClass2")
+        private String outputTaxClass2;
+
+        @XStreamAlias("OutputTaxCat3")
+        private String outputTaxCat3;
+
+        @XStreamAlias("OutputTaxClass3")
+        private String outputTaxClass3;
+
+        @XStreamAlias("OutputTaxCat4")
+        private String outputTaxCat4;
+
+        @XStreamAlias("OutputTaxClass4")
+        private String outputTaxClass4;
+
+        @XStreamAlias("OutputTaxCat5")
+        private String outputTaxCat5;
+
+        @XStreamAlias("OutputTaxClass5")
+        private String outputTaxClass5;
+
+        @XStreamAlias("OutputTaxCat6")
+        private String outputTaxCat6;
+
+        @XStreamAlias("OutputTaxClass6")
+        private String outputTaxClass6;
+
+        @XStreamAlias("OutputTaxCat7")
+        private String outputTaxCat7;
+
+        @XStreamAlias("OutputTaxClass7")
+        private String outputTaxClass7;
+
+        public String getDepCtryISO() {
+            return depCtryISO;
+        }
+
+        public void setDepCtryISO(String depCtryISO) {
+            this.depCtryISO = depCtryISO;
+        }
+
+        public List<SplitRateTax> getSplitRateTax() {
+            return splitRateTax;
+        }
+
+        public void setSplitRateTax(List<SplitRateTax> splitRateTax) {
+            this.splitRateTax = splitRateTax;
+        }
+
+        public String getInputTaxInd() {
+            return inputTaxInd;
+        }
+
+        public void setInputTaxInd(String inputTaxInd) {
+            this.inputTaxInd = inputTaxInd;
+        }
+
+        public String getOutputTaxCat1() {
+            return outputTaxCat1;
+        }
+
+        public void setOutputTaxCat1(String outputTaxCat1) {
+            this.outputTaxCat1 = outputTaxCat1;
+        }
+
+        public String getOutputTaxClass1() {
+            return outputTaxClass1;
+        }
+
+        public void setOutputTaxClass1(String outputTaxClass1) {
+            this.outputTaxClass1 = outputTaxClass1;
+        }
+
+        public String getOutputTaxCat2() {
+            return outputTaxCat2;
+        }
+
+        public void setOutputTaxCat2(String outputTaxCat2) {
+            this.outputTaxCat2 = outputTaxCat2;
+        }
+
+        public String getOutputTaxClass2() {
+            return outputTaxClass2;
+        }
+
+        public void setOutputTaxClass2(String outputTaxClass2) {
+            this.outputTaxClass2 = outputTaxClass2;
+        }
+
+        public String getOutputTaxCat3() {
+            return outputTaxCat3;
+        }
+
+        public void setOutputTaxCat3(String outputTaxCat3) {
+            this.outputTaxCat3 = outputTaxCat3;
+        }
+
+        public String getOutputTaxClass3() {
+            return outputTaxClass3;
+        }
+
+        public void setOutputTaxClass3(String outputTaxClass3) {
+            this.outputTaxClass3 = outputTaxClass3;
+        }
+
+        public String getOutputTaxCat4() {
+            return outputTaxCat4;
+        }
+
+        public void setOutputTaxCat4(String outputTaxCat4) {
+            this.outputTaxCat4 = outputTaxCat4;
+        }
+
+        public String getOutputTaxClass4() {
+            return outputTaxClass4;
+        }
+
+        public void setOutputTaxClass4(String outputTaxClass4) {
+            this.outputTaxClass4 = outputTaxClass4;
+        }
+
+        public String getOutputTaxCat5() {
+            return outputTaxCat5;
+        }
+
+        public void setOutputTaxCat5(String outputTaxCat5) {
+            this.outputTaxCat5 = outputTaxCat5;
+        }
+
+        public String getOutputTaxClass5() {
+            return outputTaxClass5;
+        }
+
+        public void setOutputTaxClass5(String outputTaxClass5) {
+            this.outputTaxClass5 = outputTaxClass5;
+        }
+
+        public String getOutputTaxCat6() {
+            return outputTaxCat6;
+        }
+
+        public void setOutputTaxCat6(String outputTaxCat6) {
+            this.outputTaxCat6 = outputTaxCat6;
+        }
+
+        public String getOutputTaxClass6() {
+            return outputTaxClass6;
+        }
+
+        public void setOutputTaxClass6(String outputTaxClass6) {
+            this.outputTaxClass6 = outputTaxClass6;
+        }
+
+        public String getOutputTaxCat7() {
+            return outputTaxCat7;
+        }
+
+        public void setOutputTaxCat7(String outputTaxCat7) {
+            this.outputTaxCat7 = outputTaxCat7;
+        }
+
+        public String getOutputTaxClass7() {
+            return outputTaxClass7;
+        }
+
+        public void setOutputTaxClass7(String outputTaxClass7) {
+            this.outputTaxClass7 = outputTaxClass7;
+        }
+    }
+
+    public static class SplitRateTax {
+
+        @XStreamAlias("TaxCategory")
+        private String taxCategory;
+
+        @XStreamAlias("TaxClassification")
+        private String taxClassification;
+
+        @XStreamAlias("ProductPercentage")
+        private String productPercentage;
+
+        public String getTaxCategory() {
+            return taxCategory;
+        }
+
+        public void setTaxCategory(String taxCategory) {
+            this.taxCategory = taxCategory;
+        }
+
+        public String getTaxClassification() {
+            return taxClassification;
+        }
+
+        public void setTaxClassification(String taxClassification) {
+            this.taxClassification = taxClassification;
+        }
+
+        public String getProductPercentage() {
+            return productPercentage;
+        }
+
+        public void setProductPercentage(String productPercentage) {
+            this.productPercentage = productPercentage;
+        }
+    }
+
     public static class FoodsUnitWeight {
         @XStreamAlias("UnitNetWeight")
         private String unitNetWeight;
@@ -699,7 +979,6 @@ public class I0016Message {
     }
 
 
-
     public Header getHeader() {
         return header;
     }
@@ -717,22 +996,22 @@ public class I0016Message {
     }
 
     public static class Season {
-		@XStreamAlias("Season")
-		private String season;
+        @XStreamAlias("Season")
+        private String season;
 
-		@JsonProperty
-		@XStreamAlias("SeasonYear")
-		private String seasonYear;
+        @JsonProperty
+        @XStreamAlias("SeasonYear")
+        private String seasonYear;
 
-		public Season(final String season, final String year) {
-			this.setSeason(season);
-			this.setSeasonYear(year);
+        public Season(final String season, final String year) {
+            this.setSeason(season);
+            this.setSeasonYear(year);
 
-		}
+        }
 
-		public String toString() {
-			return  getSeason() + getSeasonYear();
-		}
+        public String toString() {
+            return getSeason() + getSeasonYear();
+        }
 
         public String getSeason() {
             return season;
@@ -752,7 +1031,7 @@ public class I0016Message {
 
     }
 
-    public static class DemandPlanning {
+    public static class Site {
         @XStreamAlias("Site")
         private String country;
 
@@ -762,10 +1041,16 @@ public class I0016Message {
         @XStreamAlias("EstimationDate")
         private String activationDate;
 
-        public DemandPlanning(final String country, final String status, final String activationDate) {
+        @XStreamAlias("AgeRestrictionCode")
+        private String ageRestrictionCode;
+
+        public Site(final String country, final String status, final String activationDate) {
             this.setCountry(country);
             this.setStatus(status);
             this.setActivationDate(activationDate);
+        }
+
+        public Site() {
         }
 
         public String getCountry() {
@@ -792,5 +1077,60 @@ public class I0016Message {
             this.activationDate = activationDate;
         }
 
+        public String getAgeRestrictionCode() {
+            return ageRestrictionCode;
+        }
+
+        public void setAgeRestrictionCode(String ageRestrictionCode) {
+            this.ageRestrictionCode = ageRestrictionCode;
+        }
+
+    }
+
+    public static class Pos {
+
+        @XStreamAlias("SalesOrg")
+        private String salesOrg;
+
+        @XStreamAlias("ScalesGroup")
+        private String scalesGroup;
+
+        @XStreamAlias("UnitType")
+        private String unitType;
+
+        @XStreamAlias("DistrributionChannel")
+        private String distrributionChannel;
+
+        public String getSalesOrg() {
+            return salesOrg;
+        }
+
+        public void setSalesOrg(final String salesOrg) {
+            this.salesOrg = salesOrg;
+        }
+
+        public String getScalesGroup() {
+            return scalesGroup;
+        }
+
+        public void setScalesGroup(final String scalesGroup) {
+            this.scalesGroup = scalesGroup;
+        }
+
+        public String getUnitType() {
+            return unitType;
+        }
+
+        public void setUnitType(final String unitType) {
+            this.unitType = unitType;
+        }
+
+        public String getDistrributionChannel() {
+            return distrributionChannel;
+        }
+
+        public void setDistrributionChannel(final String distrributionChannel) {
+            this.distrributionChannel = distrributionChannel;
+        }
     }
 }

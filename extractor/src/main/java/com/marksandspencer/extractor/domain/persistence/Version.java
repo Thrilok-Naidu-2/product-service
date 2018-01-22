@@ -1,10 +1,13 @@
 package com.marksandspencer.extractor.domain.persistence;
 
+import com.fasterxml.jackson.annotation.JsonInclude;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
+import org.springframework.data.mongodb.core.index.Indexed;
 
 import java.util.List;
 
+@JsonInclude(JsonInclude.Include.NON_EMPTY)
 public class Version {
 
     private int version;
@@ -200,6 +203,7 @@ public class Version {
                 + '}';
     }
 
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
     public static class Barcodes {
 
         private List<String> shortCode;
@@ -208,6 +212,7 @@ public class Version {
 
         private List<String> ean8;
 
+        @Indexed(name = "upc_1")
         private List<String> upc;
 
         public List<String> getShortCode() {
@@ -280,6 +285,7 @@ public class Version {
         }
     }
 
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
     public static class ComparativePricing {
 
         private double value;

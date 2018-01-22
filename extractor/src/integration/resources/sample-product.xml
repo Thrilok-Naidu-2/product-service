@@ -3,7 +3,7 @@
     <ns0:Header>
         <MessageId>58C5FE66B1B62510E10080000A9020E8</MessageId>
         <CorrelationId>0000000011600593</CorrelationId>
-        <CreatedTimestamp>2017-03-14T13:23:03</CreatedTimestamp>
+        <CreatedTimestamp>2017-03-14T13:23:03           </CreatedTimestamp>
         <SourceApplicationName>SAP</SourceApplicationName>
         <InterfaceId>I016</InterfaceId>
         <InterfaceName>Article Master Distribution</InterfaceName>
@@ -117,7 +117,7 @@
                 <Facing>00</Facing>
                 <Front>0</Front>
                 <BarcodeReqInd />
-                <DisplayMethod />
+                <DisplayMethod>U</DisplayMethod>
                 <DisplayOrientation />
                 <SuspRevDate>00000000</SuspRevDate>
                 <DeliveryMethod />
@@ -132,7 +132,7 @@
                 <SecSizeIndex />
                 <BuyingRatio>1</BuyingRatio>
                 <CoreNewness>02</CoreNewness>
-                <TillCardInd />
+                <TillCardInd>3</TillCardInd>
                 <LicensedCharacter>00</LicensedCharacter>
                 <CustomsDutyPrefInd>N</CustomsDutyPrefInd>
                 <MASRange>000</MASRange>
@@ -394,12 +394,13 @@
                     <SellToDateStore>99991231</SellToDateStore>
                     <DChainArtStatusValidFrom>00000000</DChainArtStatusValidFrom>
                     <CustNightsLife>0</CustNightsLife>
-                    <UnitType />
+                    <UnitType>LI</UnitType>
                     <TVLicenseRqd />
                     <CouponAcceptInd>00</CouponAcceptInd>
                     <ServiceWarranty>00</ServiceWarranty>
                     <EatInInd />
                     <QtyRepeatLmt />
+                    <ScalesGroup>1</ScalesGroup>
                 </POS>
                 <POS>
                     <Function>005</Function>
@@ -661,6 +662,7 @@
                 <ArticleCategory>02</ArticleCategory>
                 <CreatedOn>20110217</CreatedOn>
                 <CreatedBy>P1190726</CreatedBy>
+                <CommodityCode>1904101000</CommodityCode>
                 <LastChange>20170314</LastChange>
                 <ChangedBy>P9122786</ChangedBy>
                 <BaseUoM>EA</BaseUoM>
@@ -727,7 +729,7 @@
                 <Facing>00</Facing>
                 <Front>0</Front>
                 <BarcodeReqInd />
-                <DisplayMethod />
+                <DisplayMethod>S</DisplayMethod>
                 <DisplayOrientation />
                 <SuspRevDate>00000000</SuspRevDate>
                 <DeliveryMethod />
@@ -742,7 +744,7 @@
                 <SecSizeIndex />
                 <BuyingRatio>1</BuyingRatio>
                 <CoreNewness>02</CoreNewness>
-                <TillCardInd />
+                <TillCardInd></TillCardInd>
                 <LicensedCharacter>00</LicensedCharacter>
                 <CustomsDutyPrefInd>N</CustomsDutyPrefInd>
                 <MASRange>000</MASRange>
@@ -1017,12 +1019,13 @@
                     <SellToDateStore>99991231</SellToDateStore>
                     <DChainArtStatusValidFrom>00000000</DChainArtStatusValidFrom>
                     <CustNightsLife>0</CustNightsLife>
-                    <UnitType />
+                    <UnitType>LI</UnitType>
                     <TVLicenseRqd />
                     <CouponAcceptInd>00</CouponAcceptInd>
                     <ServiceWarranty>00</ServiceWarranty>
                     <EatInInd />
                     <QtyRepeatLmt />
+                    <ScalesGroup>2</ScalesGroup>
                 </POS>
                 <POS>
                     <Function>005</Function>

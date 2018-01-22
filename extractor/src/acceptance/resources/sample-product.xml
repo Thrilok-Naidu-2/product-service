@@ -114,7 +114,7 @@
                 <Facing>00</Facing>
                 <Front>0</Front>
                 <BarcodeReqInd />
-                <DisplayMethod />
+                <DisplayMethod>1</DisplayMethod>
                 <DisplayOrientation />
                 <SuspRevDate>00000000</SuspRevDate>
                 <DeliveryMethod />
@@ -129,7 +129,7 @@
                 <SecSizeIndex />
                 <BuyingRatio>1</BuyingRatio>
                 <CoreNewness>02</CoreNewness>
-                <TillCardInd />
+                <TillCardInd></TillCardInd>
                 <LicensedCharacter>00</LicensedCharacter>
                 <CustomsDutyPrefInd>N</CustomsDutyPrefInd>
                 <MASRange>000</MASRange>
@@ -391,12 +391,13 @@
                     <SellToDateStore>99991231</SellToDateStore>
                     <DChainArtStatusValidFrom>00000000</DChainArtStatusValidFrom>
                     <CustNightsLife>0</CustNightsLife>
-                    <UnitType />
+                    <UnitType>LI</UnitType>
                     <TVLicenseRqd />
                     <CouponAcceptInd>00</CouponAcceptInd>
                     <ServiceWarranty>00</ServiceWarranty>
                     <EatInInd />
                     <QtyRepeatLmt />
+                    <ScalesGroup>2</ScalesGroup>
                 </POS>
                 <POS>
                     <Function>005</Function>
@@ -658,6 +659,7 @@
                 <ArticleCategory>02</ArticleCategory>
                 <CreatedOn>20110217</CreatedOn>
                 <CreatedBy>P1190726</CreatedBy>
+                <CommodityCode>1904101000</CommodityCode>
                 <LastChange>20170314</LastChange>
                 <ChangedBy>P9122786</ChangedBy>
                 <BaseUoM>EA</BaseUoM>
@@ -722,7 +724,7 @@
                 <Facing>00</Facing>
                 <Front>0</Front>
                 <BarcodeReqInd />
-                <DisplayMethod />
+                <DisplayMethod>2</DisplayMethod>
                 <DisplayOrientation />
                 <SuspRevDate>00000000</SuspRevDate>
                 <DeliveryMethod />
@@ -737,7 +739,7 @@
                 <SecSizeIndex />
                 <BuyingRatio>1</BuyingRatio>
                 <CoreNewness>02</CoreNewness>
-                <TillCardInd />
+                <TillCardInd>1</TillCardInd>
                 <LicensedCharacter>00</LicensedCharacter>
                 <CustomsDutyPrefInd>N</CustomsDutyPrefInd>
                 <MASRange>000</MASRange>
@@ -1012,12 +1014,13 @@
                     <SellToDateStore>99991231</SellToDateStore>
                     <DChainArtStatusValidFrom>00000000</DChainArtStatusValidFrom>
                     <CustNightsLife>0</CustNightsLife>
-                    <UnitType />
+                    <UnitType>LI</UnitType>
                     <TVLicenseRqd />
                     <CouponAcceptInd>00</CouponAcceptInd>
                     <ServiceWarranty>00</ServiceWarranty>
                     <EatInInd />
                     <QtyRepeatLmt />
+                    <ScalesGroup>1</ScalesGroup>
                 </POS>
                 <POS>
                     <Function>005</Function>

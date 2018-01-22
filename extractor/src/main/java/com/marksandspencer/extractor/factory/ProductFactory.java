@@ -1,33 +1,44 @@
 package com.marksandspencer.extractor.factory;
 
 import com.marksandspencer.extractor.domain.persistence.Product;
+import com.marksandspencer.extractor.domain.persistence.ProductEnums;
+import com.marksandspencer.extractor.domain.persistence.Tax;
 import org.springframework.stereotype.Component;
 
 import java.time.Instant;
-import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 
 @Component
 public class ProductFactory {
 
-    public  static Product getProduct_001() {
+    public static Product getProduct_001() {
         final Product product = new Product();
         product.setProductId("000000021200085999");
         product.setParentProductId("000000000021200085");
-        product.setProductType(Product.ProductType.HARD_GOODS);
+        product.setProductType(ProductEnums.ProductType.HARD_GOODS);
         product.setMerchandiseCat("A51020102");
-        product.setProductCategory("Variant");
-        product.setStatus("Production");
+        product.setStatus("05");
+        product.setHierarchyLevel8("F8-1123");
+        product.setProductCategory(ProductEnums.ProductCategory.VARIANT_ART);
+        product.setStatus("04");
         product.setOutletProduct("N");
-        product.setAssortmentListType(Product.AssortmentListType.OUTLET);
+        product.setAssortmentListType(ProductEnums.AssortmentListType.OUTLET);
+        Map<ProductEnums.BarcodeType, String> barcodes = new HashMap<ProductEnums.BarcodeType, String>();
+        barcodes.put(ProductEnums.BarcodeType.UPC, "12345678");
+        product.setBarcodes(barcodes);
+        product.setTax(new ArrayList<Tax>());
+
         final List<Product.Description> productDescriptions = new ArrayList<>();
         final Product.Description description = new Product.Description();
         description.setTextDesc("Chocolate Cake");
+        description.setTextLanguage("EN");
+        description.setTextDescType(ProductEnums.TextDescType.LONG);
         productDescriptions.add(description);
         product.setProductDescriptions(productDescriptions);
-        final DateTimeFormatter format = DateTimeFormatter.ofPattern("yyyyMMdd");
         final Instant instant = Instant.parse("2016-03-14T13:23:03Z");
         product.setCreatedTimestamp(instant);
         return product;
@@ -37,18 +48,23 @@ public class ProductFactory {
         final Product product = new Product();
         product.setProductId("000000021200085999");
         product.setParentProductId("000000000021200085");
-        product.setProductType(Product.ProductType.HARD_GOODS);
+        product.setProductType(ProductEnums.ProductType.HARD_GOODS);
         product.setMerchandiseCat("A51020102");
-        product.setProductCategory("Variant");
-        product.setStatus("Production");
+        product.setStatus("05");
+        product.setProductCategory(ProductEnums.ProductCategory.VARIANT_ART);
+        product.setStatus("05");
         product.setOutletProduct("Y");
-        product.setAssortmentListType(Product.AssortmentListType.OUTLET);
+        product.setAssortmentListType(ProductEnums.AssortmentListType.OUTLET);
+        Map<ProductEnums.BarcodeType, String> barcodes = new HashMap<ProductEnums.BarcodeType, String>();
+        barcodes.put(ProductEnums.BarcodeType.UPC, "123");
+        product.setBarcodes(barcodes);
         final List<Product.Description> productDescriptions = new ArrayList<>();
         final Product.Description description = new Product.Description();
         description.setTextDesc("Very Chocolatey Cake");
+        description.setTextLanguage("EN");
+        description.setTextDescType(ProductEnums.TextDescType.LONG);
         productDescriptions.add(description);
         product.setProductDescriptions(productDescriptions);
-        final DateTimeFormatter format = DateTimeFormatter.ofPattern("yyyyMMdd");
         final Instant instant = Instant.parse("2017-03-14T13:23:03Z");
         product.setCreatedTimestamp(instant);
         return product;

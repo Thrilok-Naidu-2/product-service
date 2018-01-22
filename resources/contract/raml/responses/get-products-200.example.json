@@ -126,6 +126,106 @@
             "unitsOfComparison": "ml"
           }
         }
+      ],
+      "productRestrictions" : {
+        "ageRestriction" : [
+          {
+            "country" : "BE",
+            "value" : 1
+          },
+          {
+            "country" : "GB",
+            "value" : 2
+          },
+          {
+            "country" : "IE",
+            "value" : 0
+          },
+          {
+            "country" : "FR",
+            "value" : 0
+          }
+        ]
+      },
+      "tax" : [
+        {
+          "country" : "AT",
+          "outputTax" : [
+            {
+              "outputTaxType":1,
+              "category" : "MWST",
+              "classification" : "1"
+            },
+            {
+              "outputTaxType":2,
+              "category" : "MWST",
+              "classification" : "1"
+            }
+          ],
+          "splitTaxRate" : []
+        },
+
+        {
+          "country" : "AT",
+          "outputTax" : [
+            {
+              "outputTaxType":1,
+              "category" : "MWST",
+              "classification" : "1"
+            },
+            {
+              "outputTaxType":2,
+              "category" : "MWST",
+              "classification" : "1"
+            }
+          ],
+          "splitTaxRate" : []
+        },
+
+        {
+          "country" : "BE",
+          "outputTax" : [
+            {
+              "outputTaxType":1,
+              "category" : "MWST",
+              "classification" : "1"
+            },
+            {
+              "outputTaxType":2,
+              "category" : "MWST",
+              "classification" : "1"
+            }
+          ],
+          "splitTaxRate" : [],
+          "inputTaxIndicator" : "1"
+        },
+
+        {
+          "country" : "ZA",
+          "outputTax" : [
+            {
+              "outputTaxType":1,
+              "category" : "JTX1",
+              "classification" : "1"
+            },
+            {
+              "outputTaxType":2,
+              "category" : "JTX2",
+              "classification" : "1"
+            },
+            {
+              "outputTaxType":3,
+              "category" : "JTX3",
+              "classification" : "1"
+            },
+            {
+              "outputTaxType":4,
+              "category" : "JTX4",
+              "classification" : "1"
+            }
+          ],
+          "splitTaxRate" : []
+        }
       ]
     },
     {
@@ -175,6 +275,26 @@
       "productLife": {
         "totalShelfLife" : "0",
         "periodIndicator" : "Month"
+      },
+      "productRestrictions" : {
+        "ageRestriction" : [
+          {
+            "country" : "BE",
+            "value" : 1
+          },
+          {
+            "country" : "GB",
+            "value" : 2
+          },
+          {
+            "country" : "IE",
+            "value" : 0
+          },
+          {
+            "country" : "FR",
+            "value" : 0
+          }
+        ]
       },
       "demandPlanning": [
         {
