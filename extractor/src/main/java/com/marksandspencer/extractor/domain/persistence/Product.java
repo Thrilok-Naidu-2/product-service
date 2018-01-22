@@ -41,7 +41,7 @@ import java.util.Map;
 				"colourCode",
 				"colourDesc",
 				"outletProduct",
-				"productCustomTax",
+				"customs",
 				"productDescriptions",
 				"size",
 				"isEcomExclusive",
@@ -72,7 +72,7 @@ import java.util.Map;
 				"colourCode",
 				"colourDesc",
 				"outletProduct",
-				"productCustomTax",
+				"customs",
 				"productDescriptions",
 				"size",
 				"isEcomExclusive",
@@ -174,8 +174,8 @@ public class Product {
 	@XStreamAlias("ARMethodOutlets")
 	private String outletProduct;
 
-	@JsonProperty
-	private ProductCustomTax productCustomTax;
+    @JsonProperty
+    private Customs customs;
 
 	@JsonProperty
 	@Indexed(name = "productDescription_1")
@@ -322,13 +322,13 @@ public class Product {
 		this.outletProduct = outletProduct;
 	}
 
-	public ProductCustomTax getProductCustomTax() {
-		return productCustomTax;
-	}
+    public Customs getCustoms() {
+        return customs;
+    }
 
-	public void setProductCustomTax(final ProductCustomTax productCustomTax) {
-		this.productCustomTax = productCustomTax;
-	}
+    public void setCustoms(final Customs customs) {
+        this.customs = customs;
+    }
 
 	public List<Description> getProductDescriptions() {
 		return productDescriptions;
@@ -493,7 +493,7 @@ public class Product {
 				.append(hierarchyLevel8, product.hierarchyLevel8)
 				.append(colourCode, product.colourCode)
 				.append(outletProduct, product.outletProduct)
-				.append(productCustomTax, product.productCustomTax)
+				.append(customs, product.customs)
 				.append(productDescriptions, product.productDescriptions)
 				.append(consumerInformation, product.consumerInformation)
 				.append(productRestrictions, product.productRestrictions)
@@ -530,7 +530,7 @@ public class Product {
 				.append(hierarchyLevel8)
 				.append(colourCode)
 				.append(outletProduct)
-				.append(productCustomTax)
+				.append(customs)
 				.append(productDescriptions)
 				.append(consumerInformation)
 				.append(productRestrictions)
@@ -569,7 +569,7 @@ public class Product {
 				+ ", colourCode='" + colourCode + '\''
 				+ ", colourDesc='" + colourDesc + '\''
 				+ ", outletProduct='" + outletProduct + '\''
-				+ ", productCustomTax='" + productCustomTax + '\''
+				+ ", customs='" + customs + '\''
 				+ ", productDescriptions='" + productDescriptions.toString() + '\''
 				+ ", consumerInformation='" + consumerInformation + '\''
 				+ ", productRestrictions='" + productRestrictions + '\''

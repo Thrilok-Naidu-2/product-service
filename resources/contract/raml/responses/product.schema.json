@@ -747,6 +747,19 @@
               ]
             }
           }
+        },
+        "customs": {
+          "description": "mports and exports of trade items typically require classification codes to determine appropriate duties and tariffs e.g. CommodityCode (CCN)",
+          "type": "object",
+          "properties": {
+            "commodityCode": {
+              "description": "The value for an associated import classification type.. CCN. Mapping I0016/Header/Article/CommodityCode\r\n",
+              "type": "string"
+            }
+          },
+          "required": [
+            "commodityCode"
+          ]
         }
       }
     }
@@ -844,6 +857,9 @@
         },
         "freshChilled": {
           "$ref": "#/definitions/product/definitions/freshChilled"
+        },
+        "customs": {
+          "$ref": "#/definitions/product/definitions/customs"
         }
       },
       "required": [
