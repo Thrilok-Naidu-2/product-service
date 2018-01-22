@@ -6,13 +6,9 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.marksandspencer.extractor.domain.persistence.ProductEnums.TextDescType;
 import com.marksandspencer.utils.json.serializer.CustomInstantIsoSerializer;
-import com.marksandspencer.utils.json.serializer.CustomInstantIsoSerializer;
-import com.thoughtworks.xstream.annotations.XStreamAlias;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 import org.apache.commons.lang3.builder.ToStringBuilder;
-import org.apache.commons.lang3.builder.ToStringBuilder;
-import org.javers.core.metamodel.annotation.DiffIgnore;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.annotation.LastModifiedDate;
 import org.springframework.data.mongodb.core.index.CompoundIndex;
@@ -479,7 +475,6 @@ public class Product {
         this.baseTradeItemFormat = baseTradeItemFormat;
     }
 
-
     @Override
     public boolean equals(final Object o) {
         if (this == o) {
@@ -511,6 +506,7 @@ public class Product {
                 .append(hierarchyLevel8, product.hierarchyLevel8)
                 .append(colourDesc, product.colourDesc)
                 .append(colourCode, product.colourCode)
+                .append(suspendedDate, product.suspendedDate)
                 .append(outletProduct, product.outletProduct)
                 .append(customs, product.customs)
                 .append(productDescriptions, product.productDescriptions)
@@ -527,7 +523,6 @@ public class Product {
                 .append(strokeDesc, product.strokeDesc)
                 .append(storeDisplaySales, product.storeDisplaySales)
                 .append(freshChilled, product.freshChilled)
-                .append(suspendedDate, product.suspendedDate)
                 .isEquals();
     }
 
@@ -551,6 +546,7 @@ public class Product {
                 .append(hierarchyLevel8)
                 .append(colourDesc)
                 .append(colourCode)
+                .append(suspendedDate)
                 .append(outletProduct)
                 .append(customs)
                 .append(productDescriptions)
@@ -568,7 +564,6 @@ public class Product {
                 .append(strokeDesc)
                 .append(storeDisplaySales)
                 .append(freshChilled)
-                .append(suspendedDate)
                 .toHashCode();
     }
 
@@ -593,8 +588,9 @@ public class Product {
                 .append("hierarchyLevel8", hierarchyLevel8)
                 .append("colourDesc", colourDesc)
                 .append("colourCode", colourCode)
+                .append("suspendedDate", suspendedDate)
                 .append("outletProduct", outletProduct)
-                .append("productCustomTax", productCustomTax)
+                .append("customs", customs)
                 .append("productDescriptions", productDescriptions)
                 .append("consumerInformation", consumerInformation)
                 .append("productRestrictions", productRestrictions)
