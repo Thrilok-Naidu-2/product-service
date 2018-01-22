@@ -6,9 +6,13 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.marksandspencer.extractor.domain.persistence.ProductEnums.TextDescType;
 import com.marksandspencer.utils.json.serializer.CustomInstantIsoSerializer;
+import com.marksandspencer.utils.json.serializer.CustomInstantIsoSerializer;
+import com.thoughtworks.xstream.annotations.XStreamAlias;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 import org.apache.commons.lang3.builder.ToStringBuilder;
+import org.apache.commons.lang3.builder.ToStringBuilder;
+import org.javers.core.metamodel.annotation.DiffIgnore;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.annotation.LastModifiedDate;
 import org.springframework.data.mongodb.core.index.CompoundIndex;
@@ -53,7 +57,8 @@ import java.util.Map;
         "groups",
         "strokeDesc",
         "storeDisplaySales",
-        "freshChilled"
+        "freshChilled",
+        "suspendedDate"
         })
 // This is the annotation for MongoDB
 @Document(collection = "#{applicationConfig.getCollectionName()}")
@@ -102,8 +107,8 @@ public class Product {
     private ProductEnums.ProductCategory productCategory;
 
     @JsonProperty
-	@Indexed(name = "barcode_1" )
-	private Map<ProductEnums.BarcodeType, String> barcodes;
+    @Indexed(name = "barcode_1")
+    private Map<ProductEnums.BarcodeType, String> barcodes;
 
     @JsonProperty
     private String status;
@@ -129,6 +134,9 @@ public class Product {
     @Indexed(name = "colourCode_1")
     private String colourCode;
 
+    @JsonProperty
+    private LocalDate suspendedDate;
+
     /**
      * Will set the default as 'N', aka products are not outlet unless they have any value in this SAP field.
      */
@@ -136,7 +144,7 @@ public class Product {
     private String outletProduct;
 
     @JsonProperty
-    private ProductCustomTax productCustomTax;
+    private Customs customs;
 
     @JsonProperty
     @Indexed(name = "productDescription_1")
@@ -311,12 +319,12 @@ public class Product {
         this.outletProduct = outletProduct;
     }
 
-    public ProductCustomTax getProductCustomTax() {
-        return productCustomTax;
+    public Customs getCustoms() {
+        return customs;
     }
 
-    public void setProductCustomTax(final ProductCustomTax productCustomTax) {
-        this.productCustomTax = productCustomTax;
+    public void setCustoms(final Customs customs) {
+        this.customs = customs;
     }
 
     public List<Description> getProductDescriptions() {
@@ -447,6 +455,14 @@ public class Product {
         this.freshChilled = freshChilled;
     }
 
+    public LocalDate getSuspendedDate() {
+        return suspendedDate;
+    }
+
+    public void setSuspendedDate(final LocalDate suspendedDate) {
+        this.suspendedDate = suspendedDate;
+    }
+
     public ProductSeason getSeason() {
         return season;
     }
@@ -496,7 +512,7 @@ public class Product {
                 .append(colourDesc, product.colourDesc)
                 .append(colourCode, product.colourCode)
                 .append(outletProduct, product.outletProduct)
-                .append(productCustomTax, product.productCustomTax)
+                .append(customs, product.customs)
                 .append(productDescriptions, product.productDescriptions)
                 .append(consumerInformation, product.consumerInformation)
                 .append(productRestrictions, product.productRestrictions)
@@ -511,6 +527,7 @@ public class Product {
                 .append(strokeDesc, product.strokeDesc)
                 .append(storeDisplaySales, product.storeDisplaySales)
                 .append(freshChilled, product.freshChilled)
+                .append(suspendedDate, product.suspendedDate)
                 .isEquals();
     }
 
@@ -535,7 +552,7 @@ public class Product {
                 .append(colourDesc)
                 .append(colourCode)
                 .append(outletProduct)
-                .append(productCustomTax)
+                .append(customs)
                 .append(productDescriptions)
                 .append(consumerInformation)
                 .append(productRestrictions)
@@ -551,6 +568,7 @@ public class Product {
                 .append(strokeDesc)
                 .append(storeDisplaySales)
                 .append(freshChilled)
+                .append(suspendedDate)
                 .toHashCode();
     }
 
@@ -738,9 +756,13 @@ public class Product {
 
         @Override
         public boolean equals(final Object o) {
-            if (this == o) return true;
+            if (this == o) {
+                return true;
+            }
 
-            if (o == null || getClass() != o.getClass()) return false;
+            if (o == null || getClass() != o.getClass()) {
+                return false;
+            }
 
             final ProductLife that = (ProductLife) o;
 
@@ -833,8 +855,12 @@ public class Product {
 
         @Override
         public boolean equals(final Object o) {
-            if (this == o) return true;
-            if (o == null || getClass() != o.getClass()) return false;
+            if (this == o) {
+                return true;
+            }
+            if (o == null || getClass() != o.getClass()) {
+                return false;
+            }
 
             final ConsumerInformation that = (ConsumerInformation) o;
 

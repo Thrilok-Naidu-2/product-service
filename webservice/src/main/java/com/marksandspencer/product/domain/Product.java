@@ -51,7 +51,9 @@ import java.util.List;
         "strokeDesc",
         "storeDisplaySales",
         "productRestrictions",
-        "freshChilled"
+        "freshChilled",
+        "suspendedDate",
+        "customs"
         })
 /*
  The @Field annotations are the field names in the Mongo database we want to interact with.
@@ -153,6 +155,13 @@ public class Product {
 
     @JsonProperty
     private FreshChilled freshChilled;
+
+    @JsonProperty
+    @JsonSerialize(using = CustomLocalDateIsoSerializer.class)
+    private LocalDate suspendedDate;
+
+    @JsonProperty
+    private Customs customs;
 
     public ProductGroups getGroups() {
         return groups;
@@ -378,6 +387,22 @@ public class Product {
         this.freshChilled = freshChilled;
     }
 
+    public LocalDate getSuspendedDate() {
+        return suspendedDate;
+    }
+
+    public void setSuspendedDate(final LocalDate suspendedDate) {
+        this.suspendedDate = suspendedDate;
+    }
+
+    public Customs getCustoms() {
+        return customs;
+    }
+
+    public void setCustoms(final Customs customs) {
+        this.customs = customs;
+    }
+
     @Override
     public boolean equals(final Object o) {
         if (this == o) {
@@ -419,6 +444,8 @@ public class Product {
                 .append(storeDisplaySales, product.storeDisplaySales)
                 .append(productRestrictions, product.productRestrictions)
                 .append(freshChilled, product.freshChilled)
+                .append(suspendedDate, product.suspendedDate)
+                .append(customs, product.customs)
                 .isEquals();
     }
 
@@ -453,6 +480,8 @@ public class Product {
                 .append(storeDisplaySales)
                 .append(productRestrictions)
                 .append(freshChilled)
+                .append(suspendedDate)
+                .append(customs)
                 .toHashCode();
     }
 
@@ -487,6 +516,8 @@ public class Product {
                 + ", storeDisplaySales" + storeDisplaySales + '\''
                 + ", productRestrictions" + productRestrictions + '\''
                 + ", freshChilled" + freshChilled + '\''
+                + ", suspendedDate" + suspendedDate + '\''
+                + ", customs" + customs + '\''
                 + '}';
     }
 

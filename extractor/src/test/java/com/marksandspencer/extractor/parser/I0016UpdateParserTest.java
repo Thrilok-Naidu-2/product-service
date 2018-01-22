@@ -552,7 +552,6 @@ public class I0016UpdateParserTest {
 		assertEquals(0, resultProductList.get(0).getDemandPlanning().size());
 	}
 
-
 	@Test
 	public void shouldSetDemandPlanning() {
 		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
@@ -959,7 +958,7 @@ public class I0016UpdateParserTest {
 
 	private void assertValidOutputTax(List<Tax.OutputTax> outputTaxList) {
 		if (outputTaxList != null) {
-			for (Tax.OutputTax outputTax: outputTaxList) {
+			for (Tax.OutputTax outputTax : outputTaxList) {
 				switch (outputTax.getOutputTaxType()) {
 					case 1:
 						assertTrue("ABC1".equals(outputTax.getCategory()));
@@ -1058,6 +1057,16 @@ public class I0016UpdateParserTest {
 	}
 
 	@Test
+	public void shouldSetSuspendedDate() {
+		String dateString = "20160927";
+		LocalDate convertedDate = LocalDate.of(2016, Month.SEPTEMBER, 27);
+		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
+		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setSuspendedDate(dateString);
+		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
+		assertEquals(convertedDate, resultProductList.get(0).getSuspendedDate());
+	}
+
+	@Test
 	public void shouldSetValidDisplayMethod() {
 		validateDisplayMethodEquals("U ", StoreDisplaySales.DisplayMethod.UNIT);
 		validateDisplayMethodEquals("S ", StoreDisplaySales.DisplayMethod.DISPLAY_PACK);
@@ -1083,21 +1092,21 @@ public class I0016UpdateParserTest {
 		assertEquals(expectedDisplayMethod, resultProductListDisplayMethod.get(0).getStoreDisplaySales().getDisplayMethod());
 	}
 
-    @Test
-    public void productRestrictionShouldBeNullForNonmappedCountry() {
-        final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
-        final List<I0016Message.Site> ageRestrictionList = new ArrayList<>();
-        final I0016Message.Site ageRestriction = new I0016Message.Site();
-        ageRestriction.setCountry("Z000");
-        ageRestriction.setAgeRestrictionCode("1");
-        ageRestrictionList.add(ageRestriction);
+	@Test
+	public void productRestrictionShouldBeNullForNonmappedCountry() {
+		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
+		final List<I0016Message.Site> ageRestrictionList = new ArrayList<>();
+		final I0016Message.Site ageRestriction = new I0016Message.Site();
+		ageRestriction.setCountry("Z000");
+		ageRestriction.setAgeRestrictionCode("1");
+		ageRestrictionList.add(ageRestriction);
 
-        sapMessage.getPayload().getArticleHeader().getArticle().get(0).setSite(ageRestrictionList);
+		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setSite(ageRestrictionList);
 
-        final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
+		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
 
-        assertEquals(null, resultProductList.get(0).getProductRestrictions());
-    }
+		assertEquals(null, resultProductList.get(0).getProductRestrictions());
+	}
 
 	@Test
 	public void productRestrictionShouldBeNullForBlankAgeCode() {
@@ -1115,40 +1124,40 @@ public class I0016UpdateParserTest {
 		assertEquals(null, resultProductList.get(0).getProductRestrictions());
 	}
 
-    @Test
-    public void productRestrictionShouldNotThrowErrorFromNullSapAgeRestriction() {
-        final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
+	@Test
+	public void productRestrictionShouldNotThrowErrorFromNullSapAgeRestriction() {
+		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
 
-        sapMessage.getPayload().getArticleHeader().getArticle().get(0).setSite(null);
+		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setSite(null);
 
-        final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
+		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
 
-        assertEquals(null, resultProductList.get(0).getProductRestrictions());
-    }
+		assertEquals(null, resultProductList.get(0).getProductRestrictions());
+	}
 
-    @Test
-    public void productRestrictionsIsSetSuccessfully() {
+	@Test
+	public void productRestrictionsIsSetSuccessfully() {
 
-        final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
-        final List<I0016Message.Site> ageRestrictionList = new ArrayList<>(2);
+		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
+		final List<I0016Message.Site> ageRestrictionList = new ArrayList<>(2);
 
-        I0016Message.Site ageRestriction = new I0016Message.Site();
-        ageRestriction.setCountry("Z102");
-        ageRestriction.setAgeRestrictionCode("18");
-        ageRestrictionList.add(ageRestriction);
+		I0016Message.Site ageRestriction = new I0016Message.Site();
+		ageRestriction.setCountry("Z102");
+		ageRestriction.setAgeRestrictionCode("18");
+		ageRestrictionList.add(ageRestriction);
 
-        ageRestriction = new I0016Message.Site();
-        ageRestriction.setCountry("Z106");
-        ageRestriction.setAgeRestrictionCode("21");
-        ageRestrictionList.add(ageRestriction);
+		ageRestriction = new I0016Message.Site();
+		ageRestriction.setCountry("Z106");
+		ageRestriction.setAgeRestrictionCode("21");
+		ageRestrictionList.add(ageRestriction);
 
-        sapMessage.getPayload().getArticleHeader().getArticle().get(0).setSite(ageRestrictionList);
+		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setSite(ageRestrictionList);
 
-        final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
+		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
 
-        assertEquals(2, resultProductList.get(0).getProductRestrictions().getAgeRestriction().size());
+		assertEquals(2, resultProductList.get(0).getProductRestrictions().getAgeRestriction().size());
 
-    }
+	}
 
 	@Test
 	public void shouldSetTillcardTrueForNonEmptyTillCardInd() {
@@ -1333,5 +1342,21 @@ public class I0016UpdateParserTest {
 		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setPosList(posList);
 		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
 		assertEquals(expectedCatchweightType, resultProductList.get(0).getFreshChilled().getCatchweightType());
+	}
+
+	@Test
+	public void shouldSetCustomsCommodityCode() {
+		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
+		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setCommodityCode("1904101000");
+		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
+		assertThat(resultProductList.get(0).getCustoms().getCommodityCode(), is("1904101000"));
+	}
+
+	@Test
+	public void shouldSetCustomsNullForEmptyCommodityCode() {
+		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
+		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setCommodityCode(null);
+		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
+		assertEquals(resultProductList.get(0).getCustoms(), null);
 	}
 }

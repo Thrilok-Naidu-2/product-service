@@ -70,6 +70,8 @@ public class KafkaIntegrationTest {
 
     private static final LocalDate DEFAULT_CREATED_ON = LocalDate.parse("20110217", DateTimeFormatter.BASIC_ISO_DATE);
 
+    private static final String FILE_NAME_SUSPENDED_DATE = "sample-product-suspendedDate.xml";
+
     @Value("${kafka.topic}")
     private String topic;
 
@@ -198,6 +200,15 @@ public class KafkaIntegrationTest {
 
         assertNumberOfRepositoryUpdates(1);
         //TODO - assert that the eventhub has been called
+    }
+
+    @Test
+    public void shouldSendSuspendedDate() throws InterruptedException {
+        addMessageFromFile(FILE_NAME_SUSPENDED_DATE);
+
+        processMessagesIntoProducts();
+
+        assertNumberOfRepositoryUpdates(1);
     }
 
     @Test
