@@ -20,9 +20,6 @@ public class DatabaseConfig {
     @NotNull
     private String database;
 
-    @NotNull
-    private Boolean documentDb;
-
     private String username;
 
     private String password;
@@ -57,14 +54,6 @@ public class DatabaseConfig {
 
     public void setDatabase(final String database) {
         this.database = database;
-    }
-
-    public Boolean getDocumentDb() {
-        return documentDb;
-    }
-
-    public void setDocumentDb(final Boolean documentDb) {
-        this.documentDb = documentDb;
     }
 
     public String getUsername() {

@@ -5,7 +5,7 @@ import com.marksandspencer.extractor.domain.persistence.Product;
 import com.marksandspencer.extractor.kafka.Listener;
 import com.marksandspencer.extractor.parser.KafkaMessageParser;
 import com.marksandspencer.extractor.repository.ProductRepository;
-import com.marksandspencer.helper.file.FileUtils;
+import com.marksandspencer.utils.files.FileUtils;
 import org.junit.After;
 import org.junit.BeforeClass;
 import org.junit.ClassRule;
@@ -18,6 +18,7 @@ import org.springframework.kafka.core.DefaultKafkaProducerFactory;
 import org.springframework.kafka.core.KafkaTemplate;
 import org.springframework.kafka.test.rule.KafkaEmbedded;
 import org.springframework.kafka.test.utils.KafkaTestUtils;
+import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.junit4.SpringRunner;
 
 import javax.annotation.Resource;
@@ -35,6 +36,7 @@ import static org.springframework.boot.test.context.SpringBootTest.WebEnvironmen
 
 @RunWith(SpringRunner.class)
 @SpringBootTest(webEnvironment = RANDOM_PORT)
+@ActiveProfiles("test")
 public class KafkaIntegrationTest {
 
     private static final String FILE_NAME_PRODUCT = "sample-product.xml";
@@ -48,6 +50,12 @@ public class KafkaIntegrationTest {
     private static final String FILE_NAME_PRODUCT_08_STATUS = "sample-product-08-status.xml";
 
     private static final String FILE_NAME_PRODUCT_NO_INTL_ARTICLE_NO = "sample-product-no-intl-article-no.xml";
+
+    private static final String FILE_NAME_STATUS_04 = "sample-product-status-04.xml";
+
+    private static final String FILE_NAME_STATUS_05 = "sample-product-status-05.xml";
+
+    private static final String FILE_NAME_SUSPENDED_DATE = "sample-product-suspendedDate.xml";
 
     @Value("${kafka.topic}")
     private String topic;
@@ -84,7 +92,9 @@ public class KafkaIntegrationTest {
     @After
     public void tearDown() {
         final Set<String> ids = getUniqueProductIdsFromMessages();
+
         for (String id : ids) {
+            //System.out.println("id to be deleted is :" + id);
             productRepository.delete(id);
         }
     }
@@ -164,6 +174,26 @@ public class KafkaIntegrationTest {
         processMessagesIntoProducts();
 
         assertNumberOfRepositoryDeletions(1);
+    }
+
+    @Test
+    public void shouldSendUpdateEvent() throws InterruptedException {
+        addMessageFromFile(FILE_NAME_STATUS_04);
+        addMessageFromFile(FILE_NAME_STATUS_05);
+
+        processMessagesIntoProducts();
+
+        assertNumberOfRepositoryUpdates(1);
+        //TODO - assert that the eventhub has been called
+    }
+
+    @Test
+    public void shouldSendSuspendedDate() throws InterruptedException {
+        addMessageFromFile(FILE_NAME_SUSPENDED_DATE);
+
+        processMessagesIntoProducts();
+
+        assertNumberOfRepositoryUpdates(1);
     }
 
     private void assertNumberOfRepositoryUpdates(final int expectedUpdates) throws InterruptedException {

@@ -4,29 +4,19 @@ package com.marksandspencer.product.domain;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 
-import javax.xml.bind.annotation.XmlEnum;
-import javax.xml.bind.annotation.XmlRootElement;
-import javax.xml.bind.annotation.XmlType;
-
-@XmlType(propOrder = {
-		"textDescType",
-		"textDesc",
-		"textLanguage"
-		})
-@XmlRootElement(name = "productDescription")
 public class ProductDescription {
 
-	private TextDescType textDescType;
+	private ProductEnums.TextDescType textDescType;
 
 	private String textDesc;
 
 	private String textLanguage;
 
-	public TextDescType getTextDescType() {
+	public ProductEnums.TextDescType getTextDescType() {
 		return textDescType;
 	}
 
-	public void setTextDescType(final TextDescType textDescType) {
+	public void setTextDescType(final ProductEnums.TextDescType textDescType) {
 		this.textDescType = textDescType;
 	}
 
@@ -81,13 +71,6 @@ public class ProductDescription {
 
 	public void setTextLanguage(final String textLanguage) {
 		this.textLanguage = textLanguage;
-	}
-
-	@XmlEnum
-	public enum TextDescType {
-		TILL,
-		LONG;
-
 	}
 }
 

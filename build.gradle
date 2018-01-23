@@ -7,14 +7,13 @@ subprojects {
         flatDir {
             dirs "$rootDir/gradle/dependencies"
         }
-        // We currently are having issues connecting to nexus from concourse so this is jar is held here for now
-//    maven{
-//        credentials {
-//            username nexusUser
-//            password nexusPassword
-//        }
-//        url "http://nexus.devops.mnscorp.net/content/repositories/enterprise-services-releases"
-//    }
+       /* maven{
+           credentials {
+                username nexusUser
+                password nexusPassword
+            }
+            url "http://nexus.devops.mnscorp.net/content/repositories/enterprise-services-releases"
+        }*/
     }
 
     dependencies {
@@ -23,6 +22,7 @@ subprojects {
         compile "io.prometheus:simpleclient_servlet:0.0.23"
         compile "io.prometheus:simpleclient_pushgateway:0.0.23"
         compile "io.prometheus:simpleclient_spring_boot:0.0.23"
+        compile "org.codehaus.janino:janino:3.0.7"
     }
     
     checkstyle {

@@ -117,7 +117,7 @@
                 <Facing>00</Facing>
                 <Front>0</Front>
                 <BarcodeReqInd />
-                <DisplayMethod />
+                <DisplayMethod>U</DisplayMethod>
                 <DisplayOrientation />
                 <SuspRevDate>00000000</SuspRevDate>
                 <DeliveryMethod />
@@ -394,7 +394,7 @@
                     <SellToDateStore>99991231</SellToDateStore>
                     <DChainArtStatusValidFrom>00000000</DChainArtStatusValidFrom>
                     <CustNightsLife>0</CustNightsLife>
-                    <UnitType />
+                    <UnitType>CW</UnitType>
                     <TVLicenseRqd />
                     <CouponAcceptInd>00</CouponAcceptInd>
                     <ServiceWarranty>00</ServiceWarranty>
@@ -727,7 +727,7 @@
                 <Facing>00</Facing>
                 <Front>0</Front>
                 <BarcodeReqInd />
-                <DisplayMethod />
+                <DisplayMethod>S</DisplayMethod>
                 <DisplayOrientation />
                 <SuspRevDate>00000000</SuspRevDate>
                 <DeliveryMethod />
@@ -1017,7 +1017,7 @@
                     <SellToDateStore>99991231</SellToDateStore>
                     <DChainArtStatusValidFrom>00000000</DChainArtStatusValidFrom>
                     <CustNightsLife>0</CustNightsLife>
-                    <UnitType />
+                    <UnitType>LI</UnitType>
                     <TVLicenseRqd />
                     <CouponAcceptInd>00</CouponAcceptInd>
                     <ServiceWarranty>00</ServiceWarranty>

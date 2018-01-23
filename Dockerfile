@@ -27,7 +27,7 @@ RUN git clone --depth 1 --branch $API_CONSOLE_VERSION https://github.com/mulesof
         && rm -rf /data/test \
         && rm -rf /data/.git
 
-COPY resources/contract/raml/ /data/dist/apis/
+COPY /resources/contract/raml/ /data/dist/apis/
 
 #
 # install modules and dependencies with NPM and Bower
@@ -35,7 +35,7 @@ COPY resources/contract/raml/ /data/dist/apis/
 RUN npm install \
     && sed -i 's/crypto-js\.googlecode\.com\/files/storage\.googleapis\.com\/google-code-archive-downloads\/v2\/code\.google\.com\/crypto-js/g' /data/bower.json \
             && bower install --production --allow-root \
-            && npm cache clean \
+            && npm cache verify \
             && bower cache clean --allow-root
 
 RUN npm install grunt load-grunt-tasks grunt-concurrent grunt-contrib-concat grunt-contrib-copy grunt-css-prefix grunt-contrib-connect@0.9.0 grunt-contrib-watch grunt-angular-templates serve-static grunt-contrib-jshint grunt-contrib-clean --save-dev

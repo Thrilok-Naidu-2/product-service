@@ -2,14 +2,15 @@ package com.marksandspencer.product.service;
 
 import com.marksandspencer.product.domain.Group;
 import com.marksandspencer.product.domain.Product;
+import com.marksandspencer.product.domain.ProductEnums;
 import com.marksandspencer.product.domain.ProductGroups;
 import com.marksandspencer.product.domain.ProductListing;
+import com.marksandspencer.product.domain.StoreDisplaySales;
 import com.marksandspencer.product.domain.wrappers.response.GroupList;
 import com.marksandspencer.product.exception.NoProductFoundException;
 import com.marksandspencer.product.factory.ProductFactory;
 import com.marksandspencer.product.repository.ProductRepository;
 import com.marksandspencer.product.service.impl.ProductServiceImpl;
-import com.microsoft.azure.documentdb.DocumentClientException;
 import org.junit.Before;
 import org.junit.Rule;
 import org.junit.Test;
@@ -18,6 +19,8 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.PageRequest;
 
+import java.time.LocalDate;
+import java.time.Month;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.HashMap;
@@ -48,7 +51,7 @@ public class ProductServiceTest {
 
 	private static final String HIERARCHY_LEVEL_8_2 = "G8-T1440V";
 
-	private static final Product.ProductType PRODUCT_TYPE = Product.ProductType.FASHION;
+	private static final ProductEnums.ProductType PRODUCT_TYPE = ProductEnums.ProductType.FASHION;
 
     private static final String PRODUCT_DESCRIPTION = "Flared trousers";
 
@@ -78,13 +81,13 @@ public class ProductServiceTest {
 
 	private static final String STATUS_REGEX = "dummyRegex7";
 
-	private static final String PRODUCT_CATEGORY = "Single article";
+	private static final ProductEnums.ProductCategory PRODUCT_CATEGORY = ProductEnums.ProductCategory.SINGLE_ART;
 
 	private static final String ATTRIBUTE_STROKE = "strokeNumber";
 
 	private static final String SHELF_LIFE = "0";
 
-	private static final String PERIOD_IND = "Month";
+	private static final ProductEnums.PeriodIndicatorEnum PERIOD_IND = ProductEnums.PeriodIndicatorEnum.M;
 
 	private static final String ATTRIBUTE_PARENT_PRODUCT_ID = "parentProductId";
 
@@ -138,6 +141,22 @@ public class ProductServiceTest {
 
 	private ProductService productService;
 
+	private static final String COUNTRY_GB = "GB";
+
+	private static final String COUNTRY_BE = "BE";
+
+	private static final String COUNTRY_IE = "IE";
+
+	private static final String COUNTRY_FR = "FR";
+
+	private static final String CATEGORY_MWST = "MWST";
+
+	private static final String ONE = "1";
+
+	private static final String CATEGORY_JTX1 = "JTX1";
+
+	private static final LocalDate SUSPENDED_DATE = LocalDate.of(2016, Month.SEPTEMBER, 27);
+
 	@Before
 	public void setup() {
 		productService = new ProductServiceImpl(productRepository);
@@ -173,10 +192,25 @@ public class ProductServiceTest {
 		assertThat(product.getProductLife().getPeriodIndicator(), is(PERIOD_IND));
 		assertThat(product.getProductLife().getTotalShelfLife(), is(SHELF_LIFE));
 		assertThat(product.isEcomExclusive(), is(false));
-		assertThat(product.getBaseTradeItemFormat(), is(Product.BaseTradeItemFormat.EA));
+		assertThat(product.getBaseTradeItemFormat(), is(ProductEnums.BaseTradeItemFormat.EA));
 		assertThat(product.getGroups().getOrder(), is(ProductGroups.OrderType.NORMAL));
-
-    }
+		assertThat(product.getTax().get(0).getCountry(), is(COUNTRY_GB));
+		assertThat(product.getTax().get(0).getOutputTax().get(0).getCategory(), is(CATEGORY_MWST));
+		assertThat(product.getTax().get(0).getOutputTax().get(2).getCategory(), is(CATEGORY_JTX1));
+		assertThat(product.getTax().get(0).getOutputTax().get(0).getClassification(), is(ONE));
+		assertThat(product.getStrokeDesc().get(0).getLanguage(), is("EN"));
+		assertThat(product.getStrokeDesc().get(0).getDescription(), is("PANA PTX60 H/THEA"));
+		assertThat(product.getStoreDisplaySales().getDisplayMethod(), is(StoreDisplaySales.DisplayMethod.UNIT));
+        assertThat(product.getProductRestrictions().getAgeRestriction().get(0).getCountry(), is(COUNTRY_BE));
+        assertThat(product.getProductRestrictions().getAgeRestriction().get(1).getCountry(), is(COUNTRY_GB));
+        assertThat(product.getProductRestrictions().getAgeRestriction().get(2).getCountry(), is(COUNTRY_IE));
+        assertThat(product.getProductRestrictions().getAgeRestriction().get(3).getCountry(), is(COUNTRY_FR));
+		assertThat(product.getFreshChilled().getCatchweightType(), is(ProductEnums.CatchweightType.CATCHWEIGHT));
+		assertThat(product.getFreshChilled().isTillcard(), is(true));
+		assertThat(product.getFreshChilled().isTypeCode(), is(false));
+		assertThat(product.getSuspendedDate(), is(SUSPENDED_DATE));
+		assertThat(product.getCustoms().getCommodityCode(), is("1904101000"));
+	}
 
 	@Test
 	public void shouldThrowNoProductFoundException() {
@@ -328,7 +362,7 @@ public class ProductServiceTest {
 	}
 
 	@Test
-	public void shouldGetGroupsGroupedByStrokeNumberForPostedHierarchyLevel8ValuesForJson() throws DocumentClientException {
+	public void shouldGetGroupsGroupedByStrokeNumberForPostedHierarchyLevel8ValuesForJson() {
 		withParameter(PARAMETER_GROUPING, ATTRIBUTE_STROKE);
 		withParameter(PARAMETER_SEARCH_ATTRIBUTE, ATTRIBUTE_HIERARCHY_LEVEL_8);
 		withParameter(PARAMETER_SEARCH_VALUES, hierarchyLevel8Values);
@@ -341,7 +375,7 @@ public class ProductServiceTest {
 	}
 
 	@Test
-	public void shouldGetGroupsGroupedByParentProductIdFilteredByStrokeNumberForPostedHierarchyLevel8ValuesForJson() throws DocumentClientException {
+	public void shouldGetGroupsGroupedByParentProductIdFilteredByStrokeNumberForPostedHierarchyLevel8ValuesForJson() {
 		withParameter(PARAMETER_GROUPING, ATTRIBUTE_PARENT_PRODUCT_ID);
 		withParameter(PARAMETER_SEARCH_ATTRIBUTE, ATTRIBUTE_HIERARCHY_LEVEL_8);
 		withParameter(PARAMETER_SEARCH_VALUES, hierarchyLevel8Values);
@@ -354,7 +388,7 @@ public class ProductServiceTest {
 	}
 
 	@Test
-	public void shouldGetGroupsGroupedByParentProductIdFilteredByColourCodeForPostedStrokeNumbersForJson() throws DocumentClientException {
+	public void shouldGetGroupsGroupedByParentProductIdFilteredByColourCodeForPostedStrokeNumbersForJson() {
 		withParameter(PARAMETER_GROUPING, ATTRIBUTE_PARENT_PRODUCT_ID);
 		withParameter(PARAMETER_SEARCH_ATTRIBUTE, ATTRIBUTE_STROKE);
 		withParameter(PARAMETER_SEARCH_VALUES, strokeNumbers);
@@ -367,7 +401,7 @@ public class ProductServiceTest {
 	}
 
 	@Test
-	public void shouldGetGroupsGroupedByColourCodeAndStrokeNumberFilteredByStrokeNumberForPostedHierarchyLevel8ValuesForJson() throws DocumentClientException {
+	public void shouldGetGroupsGroupedByColourCodeAndStrokeNumberFilteredByStrokeNumberForPostedHierarchyLevel8ValuesForJson() {
 		withParameter(PARAMETER_GROUPING_TOP, ATTRIBUTE_STROKE);
 		withParameter(PARAMETER_GROUPING_NESTED, ATTRIBUTE_COLOUR_CODE);
 		withParameter(PARAMETER_SEARCH_ATTRIBUTE, ATTRIBUTE_HIERARCHY_LEVEL_8);
@@ -433,7 +467,7 @@ public class ProductServiceTest {
 		assertTrue(products.size() == 2);
 	}
 
-	private void assertGroupsByGroupingWithOptionalFilterMatchGroups() throws DocumentClientException {
+	private void assertGroupsByGroupingWithOptionalFilterMatchGroups() {
 		final String grouping = (String) parameters.get(PARAMETER_GROUPING);
 		final String searchAttribute = (String) parameters.get(PARAMETER_SEARCH_ATTRIBUTE);
 		final List<String> searchValues = (List<String>) parameters.get(PARAMETER_SEARCH_VALUES);
@@ -451,7 +485,7 @@ public class ProductServiceTest {
 		assertGroupsMatchesListOfGroups(groupList, groups);
 	}
 
-	private void assertNestedGroupsByGroupingsWithOptionalFilterMatchGroups() throws DocumentClientException {
+	private void assertNestedGroupsByGroupingsWithOptionalFilterMatchGroups() {
 		final String topGrouping = (String) parameters.get(PARAMETER_GROUPING_TOP);
 		final String nestedGrouping = (String) parameters.get(PARAMETER_GROUPING_NESTED);
 		final String searchAttribute = (String) parameters.get(PARAMETER_SEARCH_ATTRIBUTE);

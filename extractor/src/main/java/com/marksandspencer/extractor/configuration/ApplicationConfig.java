@@ -1,32 +1,30 @@
 package com.marksandspencer.extractor.configuration;
 
+import com.marksandspencer.common.service.EventHubService;
 import com.marksandspencer.extractor.domain.kafka.I0016Message;
-import com.marksandspencer.helper.date.LocalDateConverter;
-import com.marksandspencer.helper.date.LocalDateTimeConverter;
-import com.marksandspencer.location.service.EventHubService;
+import com.marksandspencer.utils.json.util.ValidationJsonUtils;
+import com.marksandspencer.utils.xstream.XStreamFactory;
 import com.mongodb.MongoClientOptions;
 import com.thoughtworks.xstream.XStream;
-import com.thoughtworks.xstream.io.xml.StaxDriver;
+import io.prometheus.client.exporter.MetricsServlet;
+import io.prometheus.client.hotspot.DefaultExports;
+import io.prometheus.client.spring.boot.SpringBootMetricsCollector;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.actuate.endpoint.PublicMetrics;
 import org.springframework.boot.web.servlet.ServletRegistrationBean;
 import org.springframework.cache.annotation.EnableCaching;
 import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.ComponentScan;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.web.servlet.config.annotation.EnableWebMvc;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurerAdapter;
-import io.prometheus.client.exporter.MetricsServlet;
-import io.prometheus.client.hotspot.DefaultExports;
-import io.prometheus.client.spring.boot.SpringBootMetricsCollector;
 
 import java.util.Collection;
 
-/**
- * Created by c2072347 on 18/04/2017.
- */
 @EnableWebMvc
 @EnableCaching
 @Configuration
+@ComponentScan(value = {"com.marksandspencer.utils"})
 public class ApplicationConfig extends WebMvcConfigurerAdapter {
 
 	/**
@@ -41,11 +39,9 @@ public class ApplicationConfig extends WebMvcConfigurerAdapter {
 	@Bean
 	public EventHubService eventHubService(@Value("${eventhub.sasKey}") final String sasKey,
 	                                       @Value("${eventhub.sasKeyName}") final String sasKeyName,
-	                                       @Value("${eventhub.storageAccountName}") final String storageAccountName,
-	                                       @Value("${eventhub.storageAccountKey}") final String storageAccountKey,
 	                                       @Value("${eventhub.nameSpaceName}") final String nameSpaceName,
 	                                       @Value("${eventhub.eventHubName}") final String eventHubName) {
-		return new EventHubService(sasKey, sasKeyName, storageAccountName, storageAccountKey, nameSpaceName, eventHubName);
+		return new EventHubService(sasKey, sasKeyName, nameSpaceName, eventHubName);
 	}
 
 	@Bean
@@ -67,15 +63,7 @@ public class ApplicationConfig extends WebMvcConfigurerAdapter {
 
 	@Bean
 	public XStream xStream() {
-		final XStream xStream = new XStream(new StaxDriver());
-		xStream.processAnnotations(I0016Message.class);
-		xStream.ignoreUnknownElements();
-		final LocalDateConverter dateConverter = new LocalDateConverter();
-		xStream.registerConverter(dateConverter);
-		final LocalDateTimeConverter dateTimeConverter = new LocalDateTimeConverter();
-		xStream.registerConverter(dateTimeConverter);
-
-		return xStream;
+		return XStreamFactory.buildXStream(I0016Message.class);
 	}
 
 	@Bean
@@ -84,7 +72,6 @@ public class ApplicationConfig extends WebMvcConfigurerAdapter {
 		springBootMetricsCollector.register();
 		return springBootMetricsCollector;
 	}
-
 
 	/**
 	 * Servlet registration bean.
@@ -97,5 +84,8 @@ public class ApplicationConfig extends WebMvcConfigurerAdapter {
 		return new ServletRegistrationBean(new MetricsServlet(), "/metrics");
 	}
 
-
+	@Bean
+	ValidationJsonUtils validationJsonUtils() {
+		return new ValidationJsonUtils("resource:/contract/raml/responses/product.schema.json#/properties/product");
+	}
 }

@@ -1,14 +1,9 @@
 package com.marksandspencer.product.controller;
 
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.github.fge.jackson.JsonLoader;
+import com.github.fge.jsonschema.core.exceptions.ProcessingException;
 import com.github.fge.jsonschema.core.report.ProcessingReport;
-import com.github.fge.jsonschema.main.JsonSchemaFactory;
-import com.github.fge.jsonschema.main.JsonValidator;
 import com.marksandspencer.product.domain.Product;
 import com.marksandspencer.product.domain.ProductListing;
-import com.marksandspencer.product.domain.response.MessageResponse;
 import com.marksandspencer.product.domain.wrappers.request.BarcodesListWrapper;
 import com.marksandspencer.product.domain.wrappers.request.HierarchyLevel8Values;
 import com.marksandspencer.product.domain.wrappers.request.ProductIds;
@@ -21,6 +16,7 @@ import com.marksandspencer.product.domain.wrappers.response.ProductsList;
 import com.marksandspencer.product.exception.ServerException;
 import com.marksandspencer.product.exception.ValidationException;
 import com.marksandspencer.product.service.ProductService;
+import com.marksandspencer.utils.json.util.ValidationJsonUtils;
 import io.swagger.annotations.ApiImplicitParam;
 import io.swagger.annotations.ApiImplicitParams;
 import io.swagger.annotations.ApiOperation;
@@ -39,7 +35,6 @@ import org.springframework.web.bind.annotation.RestController;
 
 import javax.validation.Valid;
 import java.io.IOException;
-import java.net.URL;
 import java.util.List;
 
 @RestController
@@ -231,25 +226,14 @@ public class ProductController {
 
 
 	private void validateSearchRequest(final String schemaPath, final SearchableValues searchValues) {
-		final MessageResponse msg = new MessageResponse();
 		try {
-			final ProcessingReport report = getJsonValidationReport(schemaPath, searchValues);
+			final ProcessingReport report = ValidationJsonUtils.getJsonValidationReport(searchValues, "resource:" + schemaPath);
 			if (!report.isSuccess()) {
 				throw new ValidationException(report.toString());
 			}
-		} catch (IOException e) {
+		} catch (final IOException | ProcessingException e) {
 			throw new ServerException("Unable to load json schema");
-
 		}
-	}
-
-	private ProcessingReport getJsonValidationReport(final String schemaPath, final Object values) throws IOException {
-		final URL schemaUrl =  ProductService.class.getResource(schemaPath);
-		final ObjectMapper mapper = new ObjectMapper();
-		final JsonNode schema = JsonLoader.fromURL(schemaUrl);
-		final JsonNode node = mapper.valueToTree(values);
-		final JsonValidator validator = JsonSchemaFactory.byDefault().getValidator();
-		return validator.validateUnchecked(schema, node, true);
 	}
 
 	private String convertReplenishmentMethod(final String replenishmentMethod) {

@@ -31,6 +31,7 @@
   "hierarchyLevel8": "G8-T0441V",
   "colourCode": "Y0",
   "colourDesc": "BLACK",
+  "suspendedDate":  "2016-09-27",
   "consumerInformation": {
     "alcoholPercentage": 0.0
   },
@@ -55,5 +56,9 @@
       "status": "ACTIVE",
       "activationDate": "2016-11-14"
     }
-  ]
+  ],
+  "customs" : {
+    "commodityCode" : "1904101000"
+  }
 }
+

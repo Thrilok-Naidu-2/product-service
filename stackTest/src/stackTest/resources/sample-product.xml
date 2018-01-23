@@ -57,6 +57,7 @@
                 <BaseUoM>EA</BaseUoM>
                 <BaseUoMISO>EA</BaseUoMISO>
                 <DocSheetsNo>000</DocSheetsNo>
+                <CommodityCode>1904101000</CommodityCode>
                 <PurchValueKey>3</PurchValueKey>
                 <NetWeight>0.000</NetWeight>
                 <TransportationGroup>Z001</TransportationGroup>
@@ -133,7 +134,7 @@
                 <SecSizeIndex />
                 <BuyingRatio>1</BuyingRatio>
                 <CoreNewness>02</CoreNewness>
-                <TillCardInd />
+                <TillCardInd>1</TillCardInd>
                 <LicensedCharacter>00</LicensedCharacter>
                 <CustomsDutyPrefInd>N</CustomsDutyPrefInd>
                 <MASRange>000</MASRange>
@@ -168,6 +169,7 @@
                 <StrokeCategory />
                 <KwInd />
                 <HazChemInd />
+                <SuspendedDate>20160927</SuspendedDate>
                 <Characteristic>
                     <Function>005</Function>
                     <CharacteristicName>PSIZEL</CharacteristicName>
@@ -414,6 +416,7 @@
                     <ServiceWarranty>00</ServiceWarranty>
                     <EatInInd />
                     <QtyRepeatLmt />
+                    <ScalesGroup>2</ScalesGroup>
                 </POS>
                 <POS>
                     <Function>005</Function>

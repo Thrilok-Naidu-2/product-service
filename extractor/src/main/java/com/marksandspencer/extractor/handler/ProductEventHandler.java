@@ -6,12 +6,14 @@ import com.fasterxml.jackson.databind.node.POJONode;
 import com.marksandspencer.extractor.domain.event.EventMetaData;
 import com.marksandspencer.extractor.domain.event.ProductUpdateEvent;
 import com.marksandspencer.extractor.domain.persistence.Product;
-import com.marksandspencer.location.service.EventHubService;
+import com.marksandspencer.common.service.EventHubService;
 import org.javers.core.Javers;
 import org.javers.core.JaversBuilder;
 import org.javers.core.diff.Change;
 import org.javers.core.diff.Diff;
 import org.javers.core.diff.changetype.ValueChange;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
@@ -21,6 +23,9 @@ import java.util.Map;
 
 @Component
 public class ProductEventHandler {
+
+    private final Logger logger = LoggerFactory.getLogger(this.getClass());
+
     private static final String UPDATE_EVENT_TYPE = "Product update";
 
     private static final String UPDATE_EVENT_MESSAGE = "changed attributes";
@@ -38,20 +43,18 @@ public class ProductEventHandler {
     private EventHubService eventHubService;
 
     public void process(final Product product, final Product existingProduct) {
-        if (shouldSendEventForProduct(existingProduct)) {
-            sendEvent(product, existingProduct);
+        if (shouldSendStatusChangedEvent(product, existingProduct)) {
+            emitUpdateEvent(buildUpdateEvent(product, existingProduct));
         }
     }
 
-    public void sendEvent(final Product product, final Product existingProduct) {
-        final ProductUpdateEvent event = buildUpdateEvent(product, existingProduct);
-        if (shouldSendEvent(event)) {
-            emitUpdateEvent(event);
-        }
+    private boolean shouldSendStatusChangedEvent(Product product, Product existingProduct) {
+        return existingProduct != null && isSapStatusChanged(product, existingProduct);
     }
 
-    private boolean shouldSendEventForProduct(final Product existingProduct) {
-        return existingProduct != null;
+    private boolean isSapStatusChanged(Product newProduct, Product existingProduct) {
+        // TODO - can we move this logic out to a Rules Engine ?
+        return existingProduct.getStatus().equals("04") && newProduct.getStatus().equals("05");
     }
 
     private boolean shouldSendEvent(final ProductUpdateEvent event) {
@@ -66,7 +69,7 @@ public class ProductEventHandler {
         return diff;
     }
 
-    public ProductUpdateEvent buildUpdateEvent(final Product product , final Product existingProduct) {
+    protected ProductUpdateEvent buildUpdateEvent(final Product product , final Product existingProduct) {
         final ProductUpdateEvent event = new ProductUpdateEvent();
         event.setEventTime(generateEventTime());
         event.setEventType(UPDATE_EVENT_TYPE);
@@ -102,20 +105,22 @@ public class ProductEventHandler {
 
     }
 
-    private void emitUpdateEvent(final ProductUpdateEvent event) {
+    protected void emitUpdateEvent(final ProductUpdateEvent event) {
 
         final ObjectMapper mapper = new ObjectMapper();
         try {
+
 
             final ObjectNode objectNode = mapper.createObjectNode();
             objectNode.set("event" , new POJONode(event));
 
             final String eventString = mapper.writeValueAsString(objectNode);
-//            eventHubService.sendEvent(eventString);
+
+            eventHubService.sendEvent(eventString);
 
 
         } catch (Exception e) {
-            e.printStackTrace();
+            logger.error("Error Thrown in Event Hub " + e.getMessage());
         }
 
     }
@@ -130,10 +135,10 @@ public class ProductEventHandler {
         return eventHubService;
     }
 
-    //TODO - do injection throiugh constructor
-    public void setEventHubService(final EventHubService eventHubService) {
+    public void setEventHubService(EventHubService eventHubService) {
         this.eventHubService = eventHubService;
     }
+
 
 
 }

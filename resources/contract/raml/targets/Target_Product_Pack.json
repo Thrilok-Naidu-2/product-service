@@ -7,7 +7,7 @@
 			"type": "string",
 			"maxLength": 18
 		},
-		"Packs": {
+		"packs": {
 			"description": "Definition of any packs related to a product. This could  be display or replenishment packs",
 			"type": "array",
 			"items": {
@@ -18,8 +18,8 @@
 						"type": "string",
 						"maxLength": 128
 					},
-					"TradeItemFormat": {
-						"description": "Display or replenishment pack as defined in source system.  Mapping I0016/ArticleHeader/Article/UoM/UoM, DIS is DisplayPack, O0* is Outerpack, I0* is inner pack. If value is POR then ignore, as this is a portion of the base unit and not a pack.",
+					"tradeItemFormat": {
+						"description": "Display or replenishment pack as defined in source system.  Mapping I0016/ArticleHeader/Article/UoM/UoM, DIS is DisplayPack, O0* is Outerpack, I0* is inner pack",
 						"type": "string",
 						"enum": [
 							"InnerPack",
@@ -39,7 +39,8 @@
 							"InnerPack",
 							"OuterPack",
 							"DisplayPack",
-							"ConsumableItem"
+							"ConsumableItem",
+							"NotDefined"
 						]
 					},
 					"packVersion": {
@@ -120,7 +121,7 @@
 				},
 				"required": [
 					"packID",
-					"TradeItemFormat",
+					"tradeItemFormat",
 					"quantityUnits",
 					"unitDef",
 					"packVersion"
