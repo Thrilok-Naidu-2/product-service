@@ -43,7 +43,7 @@ public class I0016ValidateParserTest {
 	 *
 	 * <p>"required": [
 	 * "productId",
-	 * "createdTimestamp",
+	 * "lastUpdatedSource",
 	 * "productCategory",
 	 * "parentProductId",
 	 * "productType",
@@ -63,19 +63,23 @@ public class I0016ValidateParserTest {
 	public void testValidProductMissingRequiredAttrs() throws IOException, ProcessingException {
 		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
 
-//		These three fields are used to filter out products not to save
-//		sapMessage.getPayload().getArticleHeader().setArticleCategory(null);
-//		article.setCreationStatus(null);
-//		article.setArticleNo(null);
-
-		final I0016Message.Article article = sapMessage.getPayload().getArticleHeader().getArticle().get(0);
 		// these fields we are setting as null to test that NotDefined is set.
-		sapMessage.getHeader().setCreatedAt(null);
-		sapMessage.getPayload().getArticleHeader().setParentArticleNo(null);
-		sapMessage.getPayload().getArticleHeader().setArticleType(null);
-		sapMessage.getPayload().getArticleHeader().setMerchandiseCat(null);
+		I0016Message.Header header = sapMessage.getHeader();
+		header.setCreatedAt(null);
+		header.setMessageId(null);
+
+		I0016Message.IntegrationExtension integrationExtension = header.getIntegrationExtension();
+		integrationExtension.setiDocNum(null);
+
+		I0016Message.ArticleHeader articleHeader = sapMessage.getPayload().getArticleHeader();
+		articleHeader.setParentArticleNo(null);
+		articleHeader.setArticleType(null);
+		articleHeader.setMerchandiseCat(null);
+
+		final I0016Message.Article article = articleHeader.getArticle().get(0);
 		article.setHierarchyLevel(null);
 		article.setAssortmentListType(null);
+		article.setCreatedOn(null);
 
 		// These are set to null to not distract the test
 		article.setArticleDescription(null);
@@ -83,12 +87,17 @@ public class I0016ValidateParserTest {
 		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
 		assertEquals(1, resultProductList.size());
 
-		assertEquals(LoggingConstants.INSTANT_NOT_DEFINED, resultProductList.get(0).getCreatedTimestamp());
-		assertEquals(LoggingConstants.STRING_NOT_DEFINED, resultProductList.get(0).getParentProductId());
-		assertEquals(LoggingConstants.STRING_NOT_DEFINED, resultProductList.get(0).getMerchandiseCat());
-		assertEquals(LoggingConstants.STRING_NOT_DEFINED, resultProductList.get(0).getHierarchyLevel8());
-		assertEquals(LoggingConstants.STRING_NOT_DEFINED, resultProductList.get(0).getAssortmentListType().value());
-		assertTrue(validationJsonUtils.getJsonValidationReport(resultProductList.get(0)).isSuccess());
+		Product product = resultProductList.get(0);
+		assertEquals(LoggingConstants.INSTANT_NOT_DEFINED, product.getLastUpdatedSource());
+		assertEquals(LoggingConstants.STRING_NOT_DEFINED, product.getMessageId());
+		assertEquals(LoggingConstants.STRING_NOT_DEFINED, product.getSourceTransactionId());
+		assertEquals(LoggingConstants.LOCAL_DATE_NOT_DEFINED, product.getCreatedOn());
+		assertEquals(LoggingConstants.STRING_NOT_DEFINED, product.getParentProductId());
+		assertEquals(LoggingConstants.STRING_NOT_DEFINED, product.getMerchandiseCat());
+		assertEquals(LoggingConstants.STRING_NOT_DEFINED, product.getHierarchyLevel8());
+		assertEquals(LoggingConstants.STRING_NOT_DEFINED, product.getAssortmentListType().value());
+
+		assertTrue(validationJsonUtils.getJsonValidationReport(product).isSuccess());
 	}
 
 	/*

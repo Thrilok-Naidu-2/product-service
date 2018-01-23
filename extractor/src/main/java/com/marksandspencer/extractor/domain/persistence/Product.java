@@ -6,89 +6,57 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.marksandspencer.extractor.domain.persistence.ProductEnums.TextDescType;
 import com.marksandspencer.utils.json.serializer.CustomInstantIsoSerializer;
-import com.thoughtworks.xstream.annotations.XStreamAlias;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 import org.apache.commons.lang3.builder.ToStringBuilder;
-import org.javers.core.metamodel.annotation.DiffIgnore;
 import org.springframework.data.annotation.Id;
+import org.springframework.data.annotation.LastModifiedDate;
 import org.springframework.data.mongodb.core.index.CompoundIndex;
 import org.springframework.data.mongodb.core.index.CompoundIndexes;
 import org.springframework.data.mongodb.core.index.Indexed;
 import org.springframework.data.mongodb.core.mapping.Document;
 
-import javax.xml.bind.annotation.XmlRootElement;
-import javax.xml.bind.annotation.XmlType;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.util.List;
 import java.util.Map;
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
-@JsonPropertyOrder(
-        {
-                "productId",
-                "productCategory",
-                "parentProductId",
-                "merchandiseCat",
-                "barcodes",
-                "status",
-                "assortmentListType",
-                "productType",
-                "createdTimestamp",
-                "strokeNumber",
-                "hierarchyLevel8",
-                "colourCode",
-                "colourDesc",
-                "outletProduct",
-                "customs",
-                "productDescriptions",
-                "size",
-                "isEcomExclusive",
-                "season",
-                "baseTradeItemFormat",
-                "demandPlanning",
-                "version",
-                "tax",
-                "groups",
-                "strokeDesc",
-                "storeDisplaySales",
-                "freshChilled",
-                "suspendedDate"
+@JsonPropertyOrder( {
+        "productId",
+        "messageId",
+        "sourceTransactionId",
+        "lastUpdated",
+        "lastUpdatedSource",
+        "createdOn",
+        "productCategory",
+        "parentProductId",
+        "merchandiseCat",
+        "barcodes",
+        "status",
+        "assortmentListType",
+        "productType",
+        "strokeNumber",
+        "hierarchyLevel8",
+        "colourCode",
+        "colourDesc",
+        "outletProduct",
+        "customs",
+        "productDescriptions",
+        "size",
+        "isEcomExclusive",
+        "season",
+        "baseTradeItemFormat",
+        "demandPlanning",
+        "version",
+        "tax",
+        "groups",
+        "strokeDesc",
+        "storeDisplaySales",
+        "freshChilled",
+        "suspendedDate"
         })
-@XmlType(propOrder =
-        {
-                "productId",
-                "productCategory",
-                "parentProductId",
-                "merchandiseCat",
-                "barcodes",
-                "status",
-                "assortmentListType",
-                "productType",
-                "createdTimestamp",
-                "strokeNumber",
-                "hierarchyLevel8",
-                "colourCode",
-                "colourDesc",
-                "outletProduct",
-                "customs",
-                "productDescriptions",
-                "size",
-                "isEcomExclusive",
-                "season",
-                "baseTradeItemFormat",
-                "demandPlanning",
-                "version",
-                "tax",
-                "groups",
-                "strokeDesc",
-                "storeDisplaySales",
-                "freshChilled"
-        })
-@XmlRootElement(name = "Article")
 // This is the annotation for MongoDB
-// XStream annotations are for convenience of mapping understanding
 @Document(collection = "#{applicationConfig.getCollectionName()}")
 @CompoundIndexes( {
         @CompoundIndex(def = "{'colourCode':1, 'strokeNumber':1}", name = "colourCode_1_strokeNumber_1"),
@@ -102,65 +70,63 @@ public class Product {
      * the entire product object.
      */
     @JsonProperty
-    @XStreamAlias("ArticleNo")
     @Id
     private String productId;
 
     @JsonProperty
-    @XStreamAlias("ParentArticleNo")
+    private String messageId;
+
+    @JsonProperty
+    private String sourceTransactionId;
+
+    @LastModifiedDate
+    @JsonSerialize(using = CustomInstantIsoSerializer.class)
+    private Instant lastUpdated;
+
+    @JsonProperty
+    @JsonSerialize(using = CustomInstantIsoSerializer.class)
+    private Instant lastUpdatedSource;
+
+    @JsonProperty
+    private LocalDate createdOn;
+
+    @JsonProperty
     private String parentProductId;
 
     @JsonProperty
-    @XStreamAlias("ArticleType")
     private ProductEnums.ProductType productType;
 
     @JsonProperty
-    @XStreamAlias("MerchandiseCat")
     private String merchandiseCat;
 
     @JsonProperty
-    @XStreamAlias("ArticleCategory")
     private ProductEnums.ProductCategory productCategory;
 
     @JsonProperty
-    @XStreamAlias("CreatedTimestamp")
-    @DiffIgnore
-    @JsonSerialize(using = CustomInstantIsoSerializer.class)
-    private Instant createdTimestamp;
-
-    @JsonProperty
-    @XStreamAlias("Barcode")
     @Indexed(name = "barcode_1")
     private Map<ProductEnums.BarcodeType, String> barcodes;
 
     @JsonProperty
-    @XStreamAlias("Status")
     private String status;
 
     @JsonProperty
-    @XStreamAlias("AssortmentListType")
     @Indexed(name = "assortmentListType_1")
     private ProductEnums.AssortmentListType assortmentListType;
 
     @JsonProperty
-    @XStreamAlias("BarcodeReqInd")
     private boolean barcodeIndicator;
 
     @JsonProperty
-    @XStreamAlias("Stroke")
     @Indexed(name = "strokeNumber_1")
     private String strokeNumber;
 
     @JsonProperty
-    @XStreamAlias("HierarchyLevel8")
     private String hierarchyLevel8;
 
     @JsonProperty
-    @XStreamAlias("ColourDesc")
     private String colourDesc;
 
     @JsonProperty
-    @XStreamAlias("ColourCode")
     @Indexed(name = "colourCode_1")
     private String colourCode;
 
@@ -171,7 +137,6 @@ public class Product {
      * Will set the default as 'N', aka products are not outlet unless they have any value in this SAP field.
      */
     @JsonProperty
-    @XStreamAlias("ARMethodOutlets")
     private String outletProduct;
 
     @JsonProperty
@@ -187,19 +152,15 @@ public class Product {
     @JsonProperty
     private ProductRestrictions productRestrictions;
 
-    @XStreamAlias("Size")
     private Size size;
 
     @JsonProperty
-    @XStreamAlias("EcomExclusive")
     private boolean isEcomExclusive;
 
     @JsonProperty
-    @XStreamAlias("Season")
     private ProductSeason season;
 
     @JsonProperty
-    @XStreamAlias("BaseUoM")
     private ProductEnums.BaseTradeItemFormat baseTradeItemFormat;
 
     @JsonProperty
@@ -234,6 +195,46 @@ public class Product {
         this.productId = productId;
     }
 
+    public LocalDate getCreatedOn() {
+        return createdOn;
+    }
+
+    public void setCreatedOn(final LocalDate createdOn) {
+        this.createdOn = createdOn;
+    }
+
+    public Instant getLastUpdated() {
+        return lastUpdated;
+    }
+
+    public void setLastUpdated(final Instant lastUpdated) {
+        this.lastUpdated = lastUpdated;
+    }
+
+    public Instant getLastUpdatedSource() {
+        return lastUpdatedSource;
+    }
+
+    public void setLastUpdatedSource(final Instant lastUpdatedSource) {
+        this.lastUpdatedSource = lastUpdatedSource;
+    }
+
+    public String getSourceTransactionId() {
+        return sourceTransactionId;
+    }
+
+    public void setSourceTransactionId(final String sourceTransactionId) {
+        this.sourceTransactionId = sourceTransactionId;
+    }
+
+    public String getMessageId() {
+        return messageId;
+    }
+
+    public void setMessageId(final String messageId) {
+        this.messageId = messageId;
+    }
+
     public String getParentProductId() {
         return parentProductId;
     }
@@ -264,14 +265,6 @@ public class Product {
 
     public void setProductCategory(final ProductEnums.ProductCategory productCategory) {
         this.productCategory = productCategory;
-    }
-
-    public Instant getCreatedTimestamp() {
-        return createdTimestamp;
-    }
-
-    public void setCreatedTimestamp(final Instant createdTimestamp) {
-        this.createdTimestamp = createdTimestamp;
     }
 
     public Map<ProductEnums.BarcodeType, String> getBarcodes() {
@@ -466,128 +459,6 @@ public class Product {
         this.suspendedDate = suspendedDate;
     }
 
-    @Override
-    public boolean equals(final Object o) {
-        if (this == o) {
-            return true;
-        }
-
-        if (o == null || getClass() != o.getClass()) {
-            return false;
-        }
-
-        final Product product = (Product) o;
-
-        return new EqualsBuilder()
-                .append(productId, product.productId)
-                .append(parentProductId, product.parentProductId)
-                .append(productType, product.productType)
-                .append(assortmentListType, product.assortmentListType)
-                .append(merchandiseCat, product.merchandiseCat)
-                .append(productCategory, product.productCategory)
-                .append(createdTimestamp, product.createdTimestamp)
-                .append(barcodes, product.barcodes)
-                .append(status, product.status)
-                .append(strokeNumber, product.strokeNumber)
-                .append(barcodeIndicator, product.barcodeIndicator)
-                .append(hierarchyLevel8, product.hierarchyLevel8)
-                .append(colourCode, product.colourCode)
-                .append(outletProduct, product.outletProduct)
-                .append(customs, product.customs)
-                .append(productDescriptions, product.productDescriptions)
-                .append(consumerInformation, product.consumerInformation)
-                .append(productRestrictions, product.productRestrictions)
-                .append(size, product.size)
-                .append(colourDesc, product.colourDesc)
-                .append(isEcomExclusive, product.isEcomExclusive)
-                .append(baseTradeItemFormat, product.baseTradeItemFormat)
-                .append(productLife, product.productLife)
-                .append(demandPlanning, product.demandPlanning)
-                .append(version, product.version)
-                .append(groups, product.groups)
-                .append(tax, product.tax)
-                .append(strokeDesc, product.strokeDesc)
-                .append(storeDisplaySales, product.storeDisplaySales)
-                .append(freshChilled, product.freshChilled)
-                .append(suspendedDate, product.suspendedDate)
-                .isEquals();
-    }
-
-    @Override
-    public int hashCode() {
-        return new HashCodeBuilder(17, 37)
-                .append(productId)
-                .append(parentProductId)
-                .append(productType)
-                .append(assortmentListType)
-                .append(merchandiseCat)
-                .append(productCategory)
-                .append(createdTimestamp)
-                .append(barcodes)
-                .append(status)
-                .append(strokeNumber)
-                .append(barcodeIndicator)
-                .append(hierarchyLevel8)
-                .append(colourCode)
-                .append(outletProduct)
-                .append(customs)
-                .append(productDescriptions)
-                .append(consumerInformation)
-                .append(productRestrictions)
-                .append(size)
-                .append(colourDesc)
-                .append(isEcomExclusive)
-                .append(season)
-                .append(baseTradeItemFormat)
-                .append(productLife)
-                .append(demandPlanning)
-                .append(version)
-                .append(groups)
-                .append(tax)
-                .append(strokeDesc)
-                .append(storeDisplaySales)
-                .append(freshChilled)
-                .append(suspendedDate)
-                .toHashCode();
-    }
-
-    @Override
-    public String toString() {
-        return "Product{"
-                + "productId='" + productId + '\''
-                + ", parentProductId='" + parentProductId + '\''
-                + ", productType='" + productType + '\''
-                + ", assortmentListType='" + assortmentListType + '\''
-                + ", merchandiseCat='" + merchandiseCat + '\''
-                + ", productCategory='" + productCategory + '\''
-                + ", createdTimestamp=" + createdTimestamp
-                + ", barcodes='" + barcodes + '\''
-                + ", status='" + status + '\''
-                + ", strokeNumber='" + strokeNumber + '\''
-                + ", barcodeIndicator='" + barcodeIndicator + '\''
-                + ", hierarchyLevel8='" + hierarchyLevel8 + '\''
-                + ", colourCode='" + colourCode + '\''
-                + ", colourDesc='" + colourDesc + '\''
-                + ", outletProduct='" + outletProduct + '\''
-                + ", customs='" + customs + '\''
-                + ", productDescriptions='" + productDescriptions.toString() + '\''
-                + ", consumerInformation='" + consumerInformation + '\''
-                + ", productRestrictions='" + productRestrictions + '\''
-                + ", size='" + size + '\''
-                + ", ecomExclusive='" + isEcomExclusive + '\''
-                + ", season='" + season + '\''
-                + ", baseTradeItemFormat='" + baseTradeItemFormat + '\''
-                + ", productLife='" + productLife + '\''
-                + ", version='" + version + '\''
-                + ", tax='" + tax + '\''
-                + ", groups='" + groups + '\''
-                + ", strokeDesc='" + strokeDesc + '\''
-                + ", storeDisplaySales='" + storeDisplaySales + '\''
-                + ", freshChilled='" + freshChilled + '\''
-                + ", suspendedDate='" + suspendedDate + '\''
-                + '}';
-    }
-
     public ProductSeason getSeason() {
         return season;
     }
@@ -602,6 +473,140 @@ public class Product {
 
     public void setBaseTradeItemFormat(final ProductEnums.BaseTradeItemFormat baseTradeItemFormat) {
         this.baseTradeItemFormat = baseTradeItemFormat;
+    }
+
+    @Override
+    public boolean equals(final Object o) {
+        if (this == o) {
+            return true;
+        }
+
+        if (o == null || getClass() != o.getClass()) {
+            return false;
+        }
+
+        final Product product = (Product) o;
+
+        return new EqualsBuilder()
+                .append(barcodeIndicator, product.barcodeIndicator)
+                .append(isEcomExclusive, product.isEcomExclusive)
+                .append(productId, product.productId)
+                .append(messageId, product.messageId)
+                .append(sourceTransactionId, product.sourceTransactionId)
+                .append(lastUpdatedSource, product.lastUpdatedSource)
+                .append(createdOn, product.createdOn)
+                .append(parentProductId, product.parentProductId)
+                .append(productType, product.productType)
+                .append(merchandiseCat, product.merchandiseCat)
+                .append(productCategory, product.productCategory)
+                .append(barcodes, product.barcodes)
+                .append(status, product.status)
+                .append(assortmentListType, product.assortmentListType)
+                .append(strokeNumber, product.strokeNumber)
+                .append(hierarchyLevel8, product.hierarchyLevel8)
+                .append(colourDesc, product.colourDesc)
+                .append(colourCode, product.colourCode)
+                .append(suspendedDate, product.suspendedDate)
+                .append(outletProduct, product.outletProduct)
+                .append(customs, product.customs)
+                .append(productDescriptions, product.productDescriptions)
+                .append(consumerInformation, product.consumerInformation)
+                .append(productRestrictions, product.productRestrictions)
+                .append(size, product.size)
+                .append(season, product.season)
+                .append(baseTradeItemFormat, product.baseTradeItemFormat)
+                .append(version, product.version)
+                .append(demandPlanning, product.demandPlanning)
+                .append(productLife, product.productLife)
+                .append(groups, product.groups)
+                .append(tax, product.tax)
+                .append(strokeDesc, product.strokeDesc)
+                .append(storeDisplaySales, product.storeDisplaySales)
+                .append(freshChilled, product.freshChilled)
+                .isEquals();
+    }
+
+    @Override
+    public int hashCode() {
+        return new HashCodeBuilder(17, 37)
+                .append(productId)
+                .append(messageId)
+                .append(sourceTransactionId)
+                .append(lastUpdatedSource)
+                .append(createdOn)
+                .append(parentProductId)
+                .append(productType)
+                .append(merchandiseCat)
+                .append(productCategory)
+                .append(barcodes)
+                .append(status)
+                .append(assortmentListType)
+                .append(barcodeIndicator)
+                .append(strokeNumber)
+                .append(hierarchyLevel8)
+                .append(colourDesc)
+                .append(colourCode)
+                .append(suspendedDate)
+                .append(outletProduct)
+                .append(customs)
+                .append(productDescriptions)
+                .append(consumerInformation)
+                .append(productRestrictions)
+                .append(size)
+                .append(isEcomExclusive)
+                .append(season)
+                .append(baseTradeItemFormat)
+                .append(version)
+                .append(demandPlanning)
+                .append(productLife)
+                .append(groups)
+                .append(tax)
+                .append(strokeDesc)
+                .append(storeDisplaySales)
+                .append(freshChilled)
+                .toHashCode();
+    }
+
+    @Override
+    public String toString() {
+        return new ToStringBuilder(this)
+                .append("productId", productId)
+                .append("messageId", messageId)
+                .append("sourceTransactionId", sourceTransactionId)
+                .append("lastUpdated", lastUpdated)
+                .append("lastUpdatedSource", lastUpdatedSource)
+                .append("createdOn", createdOn)
+                .append("parentProductId", parentProductId)
+                .append("productType", productType)
+                .append("merchandiseCat", merchandiseCat)
+                .append("productCategory", productCategory)
+                .append("barcodes", barcodes)
+                .append("status", status)
+                .append("assortmentListType", assortmentListType)
+                .append("barcodeIndicator", barcodeIndicator)
+                .append("strokeNumber", strokeNumber)
+                .append("hierarchyLevel8", hierarchyLevel8)
+                .append("colourDesc", colourDesc)
+                .append("colourCode", colourCode)
+                .append("suspendedDate", suspendedDate)
+                .append("outletProduct", outletProduct)
+                .append("customs", customs)
+                .append("productDescriptions", productDescriptions)
+                .append("consumerInformation", consumerInformation)
+                .append("productRestrictions", productRestrictions)
+                .append("size", size)
+                .append("isEcomExclusive", isEcomExclusive)
+                .append("season", season)
+                .append("baseTradeItemFormat", baseTradeItemFormat)
+                .append("version", version)
+                .append("demandPlanning", demandPlanning)
+                .append("productLife", productLife)
+                .append("groups", groups)
+                .append("tax", tax)
+                .append("strokeDesc", strokeDesc)
+                .append("storeDisplaySales", storeDisplaySales)
+                .append("freshChilled", freshChilled)
+                .toString();
     }
 
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
@@ -827,7 +832,6 @@ public class Product {
     public static class ConsumerInformation {
 
         @JsonProperty
-        @XStreamAlias("AlcoholPercentage")
         private double alcoholPercentage;
 
         public double getAlcoholPercentage() {

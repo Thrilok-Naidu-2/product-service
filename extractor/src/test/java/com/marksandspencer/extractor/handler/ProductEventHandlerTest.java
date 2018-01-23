@@ -63,7 +63,7 @@ public class ProductEventHandlerTest {
 
         assertTrue("Changed Attributes in eventmetadata should not be empty", event.getEventMetaData().getChangedAttributes().size() > 0);
         final Map changedAttributes = event.getEventMetaData().getChangedAttributes();
-        assertTrue(changedAttributes.containsKey("textDesc") || changedAttributes.containsKey("createdTimestamp"));
+        assertTrue(changedAttributes.containsKey("textDesc") || changedAttributes.containsKey("lastUpdatedSource"));
 
 
     }

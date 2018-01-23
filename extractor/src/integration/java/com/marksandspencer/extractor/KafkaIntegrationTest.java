@@ -22,6 +22,9 @@ import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.junit4.SpringRunner;
 
 import javax.annotation.Resource;
+import java.time.Instant;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
@@ -31,9 +34,15 @@ import java.util.concurrent.TimeUnit;
 import java.util.stream.Collectors;
 
 import static com.marksandspencer.helper.product.ParserUtils.isArticleCategoryToProcess;
+import static com.marksandspencer.utils.logging.LoggingConstants.INSTANT_NOT_DEFINED;
+import static com.marksandspencer.utils.logging.LoggingConstants.STRING_NOT_DEFINED;
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertNotNull;
 import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
 
+//TODO: this is more of an acceptance test, so should be moved to acceptance tests.
 @RunWith(SpringRunner.class)
 @SpringBootTest(webEnvironment = RANDOM_PORT)
 @ActiveProfiles("test")
@@ -56,6 +65,16 @@ public class KafkaIntegrationTest {
     private static final String FILE_NAME_STATUS_05 = "sample-product-status-05.xml";
 
     private static final String FILE_NAME_SUSPENDED_DATE = "sample-product-suspendedDate.xml";
+
+    private static final String FILE_NAME_MISSING_AUDIT_PARAMS = "sample-product-missing-audit-params.xml";
+
+    private static final String DEFAULT_MESSAGE_ID = "58C5FE66B1B62510E10080000A9020E8";
+
+    private static final String DEFAULT_SOURCE_TRANSACTION_ID = "0000000011600593";
+
+    private static final Instant DEFAULT_LAST_UPDATED_SOURCE = Instant.parse("2017-03-14T13:23:03Z");
+
+    private static final LocalDate DEFAULT_CREATED_ON = LocalDate.parse("20110217", DateTimeFormatter.BASIC_ISO_DATE);
 
     @Value("${kafka.topic}")
     private String topic;
@@ -196,6 +215,74 @@ public class KafkaIntegrationTest {
         assertNumberOfRepositoryUpdates(1);
     }
 
+    @Test
+    public void shouldSetAuditFieldsFromMessage() throws InterruptedException {
+        sendAndProcessDefaultMessage();
+
+        Product product = products.get(0);
+
+        assertEquals(DEFAULT_MESSAGE_ID, product.getMessageId());
+        assertEquals(DEFAULT_SOURCE_TRANSACTION_ID, product.getSourceTransactionId());
+        assertEquals(DEFAULT_LAST_UPDATED_SOURCE, product.getLastUpdatedSource());
+    }
+
+    @Test
+    public void shouldSetAuditFieldsToNotDefinedIfNotInMessage() throws InterruptedException {
+        sendAndProcessSingleMessage(FILE_NAME_MISSING_AUDIT_PARAMS);
+
+        Product product = products.get(0);
+
+        assertEquals(STRING_NOT_DEFINED, product.getMessageId());
+        assertEquals(STRING_NOT_DEFINED, product.getSourceTransactionId());
+        assertEquals(INSTANT_NOT_DEFINED, product.getLastUpdatedSource());
+
+        assertNotNull(product.getLastUpdated());
+    }
+
+    @Test
+    public void shouldSetLastUpdatedAuditFieldWhenRecordCreated() throws InterruptedException {
+        Instant startTime = Instant.now();
+
+        sendAndProcessDefaultMessage();
+
+        Instant endTime = Instant.now();
+
+        Instant lastUpdated = products.get(0).getLastUpdated();
+
+        assertTimeBetween(lastUpdated, startTime, endTime);
+    }
+
+    @Test
+    public void shouldSetLastUpdatedAuditFieldWhenRecordUpdated() throws InterruptedException {
+        Instant timeBeforeCreate = Instant.now();
+
+        sendAndProcessDefaultMessage();
+
+        Instant timeAfterCreate = Instant.now();
+
+        Instant lastUpdated = products.get(0).getLastUpdated();
+
+        assertTimeBetween(lastUpdated, timeBeforeCreate, timeAfterCreate);
+
+        products.clear();
+        messages.clear();
+
+        sendAndProcessDefaultMessage();
+
+        Instant timeAfterUpdate = Instant.now();
+
+        lastUpdated = products.get(0).getLastUpdated();
+
+        assertTimeBetween(lastUpdated, timeAfterCreate, timeAfterUpdate);
+    }
+
+    @Test
+    public void shouldSetCreatedOn() throws InterruptedException {
+        sendAndProcessDefaultMessage();
+
+        assertEquals(DEFAULT_CREATED_ON, products.get(0).getCreatedOn());
+    }
+
     private void assertNumberOfRepositoryUpdates(final int expectedUpdates) throws InterruptedException {
         final Set<String> differingAttributes = getDifferingAttributeInProducts();
         assertThat(differingAttributes.size()).isEqualTo(expectedUpdates);
@@ -264,6 +351,24 @@ public class KafkaIntegrationTest {
             ids.addAll(message.getProductIds());
         }
         return ids;
+    }
+
+    private void sendAndProcessDefaultMessage() throws InterruptedException {
+        sendAndProcessSingleMessage(FILE_NAME_PRODUCT);
+    }
+
+    private void sendAndProcessSingleMessage(String messageFileName) throws InterruptedException {
+        addMessageFromFile(messageFileName);
+
+        processMessagesIntoProducts();
+
+        assertNumberOfRepositoryUpdates(1);
+    }
+
+    private void assertTimeBetween(Instant time, Instant startTime, Instant endTime) {
+        assertNotNull(time);
+        assertFalse(time.isBefore(startTime));
+        assertFalse(time.isAfter(endTime));
     }
 
     private class ProductMessage {

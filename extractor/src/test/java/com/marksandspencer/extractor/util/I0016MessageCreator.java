@@ -15,17 +15,38 @@ public class I0016MessageCreator {
 
     private static final String BARCODE_LONG = "1231231231231";
 
-    private static final String DEMAND_PLANNING_COUNTRY_VALID = "Z102";
+    private static final String CREATED_ON = "20110217";
 
-    public static I0016Message createBareMinimumI0016Message() {
+    private static final String CREATED_AT = "2017-03-14T13:23:03";
+
+    private static final String MESSAGE_ID = "58C5FE66B1B62510E10080000A9020E8";
+
+    private static final String IDOC_NUM = "0000000011600593";
+
+	private static final String DEMAND_PLANNING_COUNTRY_VALID = "Z102";
+
+	public static I0016Message createBareMinimumI0016Message() {
         return createBareMinimumI0016MessageWithGivenArticleNumber("000000898");
     }
 
     public static I0016Message createBareMinimumI0016MessageWithGivenArticleNumber(String articleNo) {
         final I0016Message message = new I0016Message();
+
         final I0016Message.Header header = new I0016Message.Header();
+        header.setMessageId(MESSAGE_ID);
+        header.setCreatedAt(CREATED_AT);
+        message.setHeader(header);
+
+        final I0016Message.IntegrationExtension integrationExtension = new I0016Message.IntegrationExtension();
+        integrationExtension.setiDocNum(IDOC_NUM);
+        header.setIntegrationExtension(integrationExtension);
+
         final I0016Message.Payload payload = new I0016Message.Payload();
+        message.setPayload(payload);
+
         final I0016Message.ArticleHeader articleHeader = new I0016Message.ArticleHeader();
+        payload.setArticleHeader(articleHeader);
+
         final List<I0016Message.Article> articleList = new ArrayList<>(1);
         final I0016Message.Article article = createBareMinimumArticle(articleNo);
         articleList.add(article);
@@ -33,10 +54,7 @@ public class I0016MessageCreator {
         articleHeader.setParentArticleNo("000000000021200085");
         articleHeader.setMerchandiseCat("A51020102");
         articleHeader.setArticleType("Z001");
-        payload.setArticleHeader(articleHeader);
-        message.setPayload(payload);
-        header.setCreatedAt("2017-03-14T13:23:03");
-        message.setHeader(header);
+
         return message;
     }
 
@@ -61,6 +79,7 @@ public class I0016MessageCreator {
         article.setTotalShelfLife("10");
         article.setSite(createDemandPlanning());
         article.setCommodityCode("1904101000");
+        article.setCreatedOn(CREATED_ON);
         return article;
     }
 

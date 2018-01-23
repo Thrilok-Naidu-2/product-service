@@ -71,7 +71,7 @@ dependencies {
     compile "com.thoughtworks.xstream:xstream:1.4.10"
     compile "org.springframework.kafka:spring-kafka:1.2.2.RELEASE"
     compile "org.springframework.kafka:spring-kafka-test:1.2.2.RELEASE"
-    compile "com.marksandspencer:common-utils:0.4"
+    compile "com.marksandspencer:common-utils:0.5"
     compile "com.microsoft.azure:azure-eventhubs:0.15.1"
 
     testCompile "org.springframework.boot:spring-boot-starter-test"

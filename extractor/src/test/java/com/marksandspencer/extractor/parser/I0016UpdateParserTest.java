@@ -14,16 +14,21 @@ import org.junit.Before;
 import org.junit.Test;
 import org.springframework.test.util.ReflectionTestUtils;
 
+import java.time.Instant;
 import java.time.LocalDate;
 import java.time.Month;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
+import static com.marksandspencer.utils.logging.LoggingConstants.INSTANT_NOT_DEFINED;
+import static com.marksandspencer.utils.logging.LoggingConstants.LOCAL_DATE_NOT_DEFINED;
+import static com.marksandspencer.utils.logging.LoggingConstants.STRING_NOT_DEFINED;
 import static org.hamcrest.Matchers.is;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertThat;
 import static org.junit.Assert.assertTrue;
 import static org.junit.Assert.fail;
@@ -547,7 +552,7 @@ public class I0016UpdateParserTest {
 
 		assertEquals(0, resultProductList.get(0).getDemandPlanning().size());
 	}
-	
+
 	@Test
 	public void shouldSetDemandPlanning() {
 		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
@@ -1225,6 +1230,106 @@ public class I0016UpdateParserTest {
 	public void shouldSetNullCatchweightTypeForNullOrEmpty() {
 		validateCatchweightTypeEquals(null, null);
 		validateCatchweightTypeEquals("", null);
+	}
+
+	@Test
+	public void shouldSetMessageId() {
+		String messageId = "58C5FE66B1B62510E10080000A9020E9";
+		parseAndAssertMessageId(messageId, messageId);
+	}
+
+	@Test
+	public void shouldSetToNotDefinedIfMessageIdIsMissing() {
+		parseAndAssertMessageId(null, STRING_NOT_DEFINED);
+	}
+
+	private void parseAndAssertMessageId(String receivedValue, String parsedValue) {
+		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
+
+		sapMessage.getHeader().setMessageId(receivedValue);
+
+		List<Product> products = i0016UpdateParser.parseMessage(sapMessage);
+
+		assertEquals(1, products.size());
+		assertEquals(parsedValue, products.get(0).getMessageId());
+	}
+
+	@Test
+	public void shouldSetSourceTransactionId() {
+		String sourceTransactionId = "0000000011600594";
+		parseAndAssertSourceTransactionId(sourceTransactionId, sourceTransactionId);
+	}
+
+	@Test
+	public void shouldSetToNotDefinedIfSourceTransactionIdIsMissing() {
+		parseAndAssertSourceTransactionId(null, STRING_NOT_DEFINED);
+	}
+
+	private void parseAndAssertSourceTransactionId(String receivedValue, String parsedValue) {
+		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
+
+		sapMessage.getHeader().getIntegrationExtension().setiDocNum(receivedValue);
+
+		List<Product> products = i0016UpdateParser.parseMessage(sapMessage);
+
+		assertEquals(1, products.size());
+		assertEquals(parsedValue, products.get(0).getSourceTransactionId());
+	}
+
+	@Test
+	public void shouldNotSetLastUpdated() {
+		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
+
+		List<Product> products = i0016UpdateParser.parseMessage(sapMessage);
+
+		assertEquals(1, products.size());
+		assertNull(products.get(0).getLastUpdated());
+	}
+
+	@Test
+	public void shouldSetLastUpdatedSource() {
+		String lastUpdatedSource = "2017-03-15T13:23:03";
+		Instant parsedLastUpdatedSource = Instant.parse(lastUpdatedSource + "Z");
+		parseAndAssertLastUpdatedSource(lastUpdatedSource, parsedLastUpdatedSource);
+	}
+
+	@Test
+	public void shouldSetToNotDefinedIfLastUpdatedSourceIsMissing() {
+		parseAndAssertLastUpdatedSource(null, INSTANT_NOT_DEFINED);
+	}
+
+	private void parseAndAssertLastUpdatedSource(String receivedValue, Instant parsedValue) {
+		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
+
+		sapMessage.getHeader().setCreatedAt(receivedValue);
+
+		List<Product> products = i0016UpdateParser.parseMessage(sapMessage);
+
+		assertEquals(1, products.size());
+		assertEquals(parsedValue, products.get(0).getLastUpdatedSource());
+	}
+
+	@Test
+	public void shouldSetCreatedOn() {
+		String createdOn = "20110218";
+		LocalDate parsedCreatedOn = LocalDate.of(2011, 2, 18);
+		parseAndAssertCreatedOn(createdOn, parsedCreatedOn);
+	}
+
+	@Test
+	public void shouldSetToNotDefinedIfCreatedOnIsMissing() {
+		parseAndAssertCreatedOn(null, LOCAL_DATE_NOT_DEFINED);
+	}
+
+	private void parseAndAssertCreatedOn(String receivedValue, LocalDate parsedValue) {
+		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
+
+		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setCreatedOn(receivedValue);
+
+		List<Product> products = i0016UpdateParser.parseMessage(sapMessage);
+
+		assertEquals(1, products.size());
+		assertEquals(parsedValue, products.get(0).getCreatedOn());
 	}
 
 	private void validateCatchweightTypeEquals(final String posUnitType, final ProductEnums.CatchweightType expectedCatchweightType) {

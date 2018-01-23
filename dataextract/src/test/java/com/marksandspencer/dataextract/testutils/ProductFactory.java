@@ -100,7 +100,7 @@ public class ProductFactory {
 		product.setHierarchyLevel8(HIERARCHY_LEVEL_8);
 		product.setColourCode(COLOUR_CODE);
 		product.setAssortmentListType(ProductEnums.AssortmentListType.OUTLET);
-		product.setCreatedTimestamp(Instant.now());
+		product.setLastUpdatedSource(Instant.now());
 		final Product.ConsumerInformation consumerInformation = new Product.ConsumerInformation();
 		consumerInformation.setAlcoholPercentage(ALCOHOL_PERCENTAGE);
 		product.setConsumerInformation(consumerInformation);

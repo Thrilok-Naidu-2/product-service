@@ -70,8 +70,8 @@ public class ProductUpdateHandler {
         if (comparisonProduct == null) {
             return true;
         }
-        final Instant productCreationTimestamp = product.getCreatedTimestamp();
-        final Instant comparisonProductCreationTimestamp = comparisonProduct.getCreatedTimestamp();
+        final Instant productCreationTimestamp = product.getLastUpdatedSource();
+        final Instant comparisonProductCreationTimestamp = comparisonProduct.getLastUpdatedSource();
         final int cmp = productCreationTimestamp.compareTo(comparisonProductCreationTimestamp);
         if (cmp == 0 ) {
             logger.info("Duplicate product");
@@ -95,7 +95,7 @@ public class ProductUpdateHandler {
             productRepository.save(product);
             logger.info("Product saved successfully");
         } catch (Exception e) {
-            logger.error("Product could not be saved");
+            logger.error("Product could not be saved", e);
         }
     }
 
