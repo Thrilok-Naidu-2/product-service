@@ -33,6 +33,7 @@ public class ProductFactory {
         product.setProductType(ProductEnums.ProductType.HARD_GOODS);
         product.setMerchandiseCat("A51020102");
         product.setProductCategory(ProductEnums.ProductCategory.VARIANT_ART);
+        product.setAssortmentListType(ProductEnums.AssortmentListType.OUTLET);
         final List<Product.Description> productDescriptions = new ArrayList<>();
         final Product.Description description = new Product.Description();
         description.setTextDesc("Chocolate Cake");
@@ -53,6 +54,7 @@ public class ProductFactory {
         product.setProductType(ProductEnums.ProductType.HARD_GOODS);
         product.setMerchandiseCat("A51020102");
         product.setProductCategory(ProductEnums.ProductCategory.VARIANT_ART);
+        product.setAssortmentListType(ProductEnums.AssortmentListType.OUTLET);
         final List<Product.Description> productDescriptions = new ArrayList<>();
         final Product.Description description = new Product.Description();
         description.setTextDesc("Very Chocolatey Cake");
