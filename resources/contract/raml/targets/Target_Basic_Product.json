@@ -372,7 +372,11 @@
           "minimum": 0,
           "maximum": 100,
           "multipleOf": 0.1
-        }
+        },
+        "numberOfServings": {
+					"description": "This is the number of portions that this consumable product contains. Where I0016/ArticleHeader/Article/UoM/UoM equals POR, map the value of (UoMToBaseUoMNumerator divided by UoMToBaseUoMDenominator within the same segment)",
+					"type": "number"
+				}
       }
     },
     "productRestrictions": {
