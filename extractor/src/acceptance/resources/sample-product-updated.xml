@@ -3,7 +3,7 @@
     <ns0:Header>
         <MessageId>58C5FE66B1B62510E10080000A9020E8</MessageId>
         <CorrelationId>0000000011600593</CorrelationId>
-        <CreatedTimestamp>2017-03-14T13:23:03</CreatedTimestamp>
+        <CreatedTimestamp>2017-03-15T13:23:03</CreatedTimestamp>
         <SourceApplicationName>SAP</SourceApplicationName>
         <InterfaceId>I016</InterfaceId>
         <InterfaceName>Article Master Distribution</InterfaceName>
@@ -37,7 +37,7 @@
         <ns0:ArticleHeader>
             <ParentArticleNo>000000000021200085</ParentArticleNo>
             <ArticleType>Z002</ArticleType>
-            <MerchandiseCat>A51020102</MerchandiseCat>
+            <MerchandiseCat>A51020101</MerchandiseCat>
             <ArticleCategory>01</ArticleCategory>
             <CharProf>ZSDIML</CharProf>
             <BasicViewInd>X</BasicViewInd>
@@ -58,7 +58,7 @@
                 <BaseUoMISO>EA</BaseUoMISO>
                 <DocSheetsNo>000</DocSheetsNo>
                 <PurchValueKey>3</PurchValueKey>
-                <NetWeight>0.000</NetWeight>
+                <NetWeight>1.000</NetWeight>
                 <TransportationGroup>Z001</TransportationGroup>
                 <QtyGRSlips>0.000</QtyGRSlips>
                 <Season>SP10</Season>
@@ -111,12 +111,12 @@
                 <PackMatMaxHeight>0.000</PackMatMaxHeight>
                 <QuarantinePeriod>0</QuarantinePeriod>
                 <SegregationCode>00</SegregationCode>
-                <OrderType>N</OrderType>
+                <OrderType>02</OrderType>
                 <AlcoholPercentage>0.0</AlcoholPercentage>
                 <Facing>00</Facing>
                 <Front>0</Front>
                 <BarcodeReqInd />
-                <DisplayMethod>1</DisplayMethod>
+                <DisplayMethod>U</DisplayMethod>
                 <DisplayOrientation />
                 <SuspRevDate>00000000</SuspRevDate>
                 <DeliveryMethod />
@@ -131,7 +131,7 @@
                 <SecSizeIndex />
                 <BuyingRatio>1</BuyingRatio>
                 <CoreNewness>02</CoreNewness>
-                <TillCardInd>1</TillCardInd>
+                <TillCardInd></TillCardInd>
                 <LicensedCharacter>00</LicensedCharacter>
                 <CustomsDutyPrefInd>N</CustomsDutyPrefInd>
                 <MASRange>000</MASRange>
@@ -393,7 +393,7 @@
                     <SellToDateStore>99991231</SellToDateStore>
                     <DChainArtStatusValidFrom>00000000</DChainArtStatusValidFrom>
                     <CustNightsLife>0</CustNightsLife>
-                    <UnitType>CW</UnitType>
+                    <UnitType>SL</UnitType>
                     <TVLicenseRqd />
                     <CouponAcceptInd>00</CouponAcceptInd>
                     <ServiceWarranty>00</ServiceWarranty>
@@ -667,7 +667,7 @@
                 <BaseUoMISO>EA</BaseUoMISO>
                 <DocSheetsNo>000</DocSheetsNo>
                 <PurchValueKey>3</PurchValueKey>
-                <NetWeight>0.000</NetWeight>
+                <NetWeight>1.000</NetWeight>
                 <TransportationGroup>Z001</TransportationGroup>
                 <QtyGRSlips>0.000</QtyGRSlips>
                 <Season>SP10</Season>
@@ -722,12 +722,12 @@
                 <PackMatMaxHeight>0.000</PackMatMaxHeight>
                 <QuarantinePeriod>0</QuarantinePeriod>
                 <SegregationCode>00</SegregationCode>
-                <OrderType>N</OrderType>
+                <OrderType>02</OrderType>
                 <AlcoholPercentage>0.0</AlcoholPercentage>
                 <Facing>00</Facing>
                 <Front>0</Front>
                 <BarcodeReqInd />
-                <DisplayMethod>2</DisplayMethod>
+                <DisplayMethod>S</DisplayMethod>
                 <DisplayOrientation />
                 <SuspRevDate>00000000</SuspRevDate>
                 <DeliveryMethod />
@@ -742,7 +742,7 @@
                 <SecSizeIndex />
                 <BuyingRatio>1</BuyingRatio>
                 <CoreNewness>02</CoreNewness>
-                <TillCardInd></TillCardInd>
+                <TillCardInd>2 </TillCardInd>
                 <LicensedCharacter>00</LicensedCharacter>
                 <CustomsDutyPrefInd>N</CustomsDutyPrefInd>
                 <MASRange>000</MASRange>

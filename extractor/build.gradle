@@ -80,9 +80,7 @@ dependencies {
     testCompile "junit:junit:4.12"
 
     acceptanceTestCompile "io.rest-assured:rest-assured:3.0.2"
-    integrationTestCompile "com.github.tomakehurst:wiremock:2.3.1"
-    integrationTestCompile "de.flapdoodle.embed:de.flapdoodle.embed.mongo:1.50.0"
-
+    acceptanceTestCompile "de.flapdoodle.embed:de.flapdoodle.embed.mongo:1.50.0"
 }
 
 def lookupDockerHost() {

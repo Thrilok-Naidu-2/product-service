@@ -3,7 +3,7 @@
     <ns0:Header>
         <MessageId>58C5FE66B1B62510E10080000A9020E8</MessageId>
         <CorrelationId>0000000011600593</CorrelationId>
-        <CreatedTimestamp>2017-03-14T13:23:03</CreatedTimestamp>
+        <CreatedTimestamp>2017-03-14T13:23:03           </CreatedTimestamp>
         <SourceApplicationName>SAP</SourceApplicationName>
         <InterfaceId>I016</InterfaceId>
         <InterfaceName>Article Master Distribution</InterfaceName>
@@ -57,10 +57,12 @@
                 <BaseUoM>EA</BaseUoM>
                 <BaseUoMISO>EA</BaseUoMISO>
                 <DocSheetsNo>000</DocSheetsNo>
+                <CommodityCode>1904101000</CommodityCode>
                 <PurchValueKey>3</PurchValueKey>
                 <NetWeight>0.000</NetWeight>
                 <TransportationGroup>Z001</TransportationGroup>
                 <QtyGRSlips>0.000</QtyGRSlips>
+                <Season>SP10</Season>
                 <AllowedPackWeight>0.000</AllowedPackWeight>
                 <AllowedPackVol>0.000</AllowedPackVol>
                 <HUExWgtTolLimit>0.0</HUExWgtTolLimit>
@@ -73,6 +75,7 @@
                 <StoragePercent>0</StoragePercent>
                 <ValidFrom>20110217</ValidFrom>
                 <DeletionDate>99991231</DeletionDate>
+                <SeasonYear>2010</SeasonYear>
                 <PriceBandCat>Z2</PriceBandCat>
                 <ExtMerchCat>2001</ExtMerchCat>
                 <CrossSiteArtStatusValidFrom>00000000</CrossSiteArtStatusValidFrom>
@@ -109,12 +112,12 @@
                 <PackMatMaxHeight>0.000</PackMatMaxHeight>
                 <QuarantinePeriod>0</QuarantinePeriod>
                 <SegregationCode>00</SegregationCode>
-                <OrderType>D</OrderType>
+                <OrderType>D </OrderType>
                 <AlcoholPercentage>0.0</AlcoholPercentage>
                 <Facing>00</Facing>
                 <Front>0</Front>
                 <BarcodeReqInd />
-                <DisplayMethod>1</DisplayMethod>
+                <DisplayMethod>U</DisplayMethod>
                 <DisplayOrientation />
                 <SuspRevDate>00000000</SuspRevDate>
                 <DeliveryMethod />
@@ -129,7 +132,7 @@
                 <SecSizeIndex />
                 <BuyingRatio>1</BuyingRatio>
                 <CoreNewness>02</CoreNewness>
-                <TillCardInd></TillCardInd>
+                <TillCardInd>3</TillCardInd>
                 <LicensedCharacter>00</LicensedCharacter>
                 <CustomsDutyPrefInd>N</CustomsDutyPrefInd>
                 <MASRange>000</MASRange>
@@ -225,7 +228,7 @@
                         <ArticleNo>000000000021200085</ArticleNo>
                         <Function>005</Function>
                         <LangKey>E</LangKey>
-                        <LangKeyISO>EN</LangKeyISO>
+                        <LangKeyISO>FR</LangKeyISO>
                         <TextID>02</TextID>
                         <ConsecutiveNo>01</ConsecutiveNo>
                         <UoMArticleDesc>PANA PTX60 H/THEA</UoMArticleDesc>
@@ -397,7 +400,7 @@
                     <ServiceWarranty>00</ServiceWarranty>
                     <EatInInd />
                     <QtyRepeatLmt />
-                    <ScalesGroup>2</ScalesGroup>
+                    <ScalesGroup>1</ScalesGroup>
                 </POS>
                 <POS>
                     <Function>005</Function>
@@ -669,6 +672,7 @@
                 <NetWeight>0.000</NetWeight>
                 <TransportationGroup>Z001</TransportationGroup>
                 <QtyGRSlips>0.000</QtyGRSlips>
+                <Season>SP10</Season>
                 <AllowedPackWeight>0.000</AllowedPackWeight>
                 <AllowedPackVol>0.000</AllowedPackVol>
                 <HUExWgtTolLimit>0.0</HUExWgtTolLimit>
@@ -681,6 +685,7 @@
                 <StoragePercent>0</StoragePercent>
                 <ValidFrom>20110217</ValidFrom>
                 <DeletionDate>99991231</DeletionDate>
+                <SeasonYear>2010</SeasonYear>
                 <PriceBandCat>Z2</PriceBandCat>
                 <ExtMerchCat>2001</ExtMerchCat>
                 <ConfigurableArticle>000000000021200085</ConfigurableArticle>
@@ -719,12 +724,12 @@
                 <PackMatMaxHeight>0.000</PackMatMaxHeight>
                 <QuarantinePeriod>0</QuarantinePeriod>
                 <SegregationCode>00</SegregationCode>
-                <OrderType>D</OrderType>
+                <OrderType>D </OrderType>
                 <AlcoholPercentage>0.0</AlcoholPercentage>
                 <Facing>00</Facing>
                 <Front>0</Front>
                 <BarcodeReqInd />
-                <DisplayMethod>2</DisplayMethod>
+                <DisplayMethod>S</DisplayMethod>
                 <DisplayOrientation />
                 <SuspRevDate>00000000</SuspRevDate>
                 <DeliveryMethod />
@@ -739,7 +744,7 @@
                 <SecSizeIndex />
                 <BuyingRatio>1</BuyingRatio>
                 <CoreNewness>02</CoreNewness>
-                <TillCardInd>1</TillCardInd>
+                <TillCardInd></TillCardInd>
                 <LicensedCharacter>00</LicensedCharacter>
                 <CustomsDutyPrefInd>N</CustomsDutyPrefInd>
                 <MASRange>000</MASRange>
@@ -846,7 +851,7 @@
                         <ArticleNo>000000021200085999</ArticleNo>
                         <Function>005</Function>
                         <LangKey>E</LangKey>
-                        <LangKeyISO>EN</LangKeyISO>
+                        <LangKeyISO>FR</LangKeyISO>
                         <TextID>02</TextID>
                         <ConsecutiveNo>01</ConsecutiveNo>
                         <UoMArticleDesc>PANA PTX60 H/THEA</UoMArticleDesc>
@@ -1020,7 +1025,7 @@
                     <ServiceWarranty>00</ServiceWarranty>
                     <EatInInd />
                     <QtyRepeatLmt />
-                    <ScalesGroup>1</ScalesGroup>
+                    <ScalesGroup>2</ScalesGroup>
                 </POS>
                 <POS>
                     <Function>005</Function>
