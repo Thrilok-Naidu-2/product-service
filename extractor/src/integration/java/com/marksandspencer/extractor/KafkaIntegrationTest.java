@@ -34,13 +34,15 @@ import java.util.concurrent.TimeUnit;
 import java.util.stream.Collectors;
 
 import static com.marksandspencer.helper.product.ParserUtils.isArticleCategoryToProcess;
+import static com.marksandspencer.utils.logging.LoggingConstants.INSTANT_NOT_DEFINED;
+import static com.marksandspencer.utils.logging.LoggingConstants.STRING_NOT_DEFINED;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNotNull;
 import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
 
-//TODO: this is more of acceptance test, so should be moved ti acceptance tests.
+//TODO: this is more of an acceptance test, so should be moved to acceptance tests.
 @RunWith(SpringRunner.class)
 @SpringBootTest(webEnvironment = RANDOM_PORT)
 @ActiveProfiles("test")
@@ -62,6 +64,10 @@ public class KafkaIntegrationTest {
 
     private static final String FILE_NAME_STATUS_05 = "sample-product-status-05.xml";
 
+    private static final String FILE_NAME_SUSPENDED_DATE = "sample-product-suspendedDate.xml";
+
+    private static final String FILE_NAME_MISSING_AUDIT_PARAMS = "sample-product-missing-audit-params.xml";
+
     private static final String DEFAULT_MESSAGE_ID = "58C5FE66B1B62510E10080000A9020E8";
 
     private static final String DEFAULT_SOURCE_TRANSACTION_ID = "0000000011600593";
@@ -69,8 +75,6 @@ public class KafkaIntegrationTest {
     private static final Instant DEFAULT_LAST_UPDATED_SOURCE = Instant.parse("2017-03-14T13:23:03Z");
 
     private static final LocalDate DEFAULT_CREATED_ON = LocalDate.parse("20110217", DateTimeFormatter.BASIC_ISO_DATE);
-
-    private static final String FILE_NAME_SUSPENDED_DATE = "sample-product-suspendedDate.xml";
 
     @Value("${kafka.topic}")
     private String topic;
@@ -215,9 +219,24 @@ public class KafkaIntegrationTest {
     public void shouldSetAuditFieldsFromMessage() throws InterruptedException {
         sendAndProcessDefaultMessage();
 
-        assertEquals(DEFAULT_MESSAGE_ID, products.get(0).getMessageId());
-        assertEquals(DEFAULT_SOURCE_TRANSACTION_ID, products.get(0).getSourceTransactionId());
-        assertEquals(DEFAULT_LAST_UPDATED_SOURCE, products.get(0).getLastUpdatedSource());
+        Product product = products.get(0);
+
+        assertEquals(DEFAULT_MESSAGE_ID, product.getMessageId());
+        assertEquals(DEFAULT_SOURCE_TRANSACTION_ID, product.getSourceTransactionId());
+        assertEquals(DEFAULT_LAST_UPDATED_SOURCE, product.getLastUpdatedSource());
+    }
+
+    @Test
+    public void shouldSetAuditFieldsToNotDefinedIfNotInMessage() throws InterruptedException {
+        sendAndProcessSingleMessage(FILE_NAME_MISSING_AUDIT_PARAMS);
+
+        Product product = products.get(0);
+
+        assertEquals(STRING_NOT_DEFINED, product.getMessageId());
+        assertEquals(STRING_NOT_DEFINED, product.getSourceTransactionId());
+        assertEquals(INSTANT_NOT_DEFINED, product.getLastUpdatedSource());
+
+        assertNotNull(product.getLastUpdated());
     }
 
     @Test
@@ -335,7 +354,11 @@ public class KafkaIntegrationTest {
     }
 
     private void sendAndProcessDefaultMessage() throws InterruptedException {
-        addMessageFromFile(FILE_NAME_PRODUCT);
+        sendAndProcessSingleMessage(FILE_NAME_PRODUCT);
+    }
+
+    private void sendAndProcessSingleMessage(String messageFileName) throws InterruptedException {
+        addMessageFromFile(messageFileName);
 
         processMessagesIntoProducts();
 
