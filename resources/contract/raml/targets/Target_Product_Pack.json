@@ -19,7 +19,7 @@
 						"maxLength": 128
 					},
 					"TradeItemFormat": {
-						"description": "Display or replenishment pack as defined in source system.  Mapping I0016/ArticleHeader/Article/UoM/UoM, DIS is DisplayPack, O0* is Outerpack, I0* is inner pack",
+						"description": "Display or replenishment pack as defined in source system.  Mapping I0016/ArticleHeader/Article/UoM/UoM, DIS is DisplayPack, O0* is Outerpack, I0* is inner pack. If value is POR then ignore, as this is a portion of the base unit and not a pack.",
 						"type": "string",
 						"enum": [
 							"InnerPack",
