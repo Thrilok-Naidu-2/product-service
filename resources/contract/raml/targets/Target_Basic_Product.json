@@ -161,7 +161,7 @@
             "type": "string",
             "maxLength": 10
           },
-          "Factories": {
+          "factories": {
             "type": "array",
             "items": {
               "type": "object",
@@ -193,7 +193,7 @@
         },
         "required": [
           "supplierID",
-          "Factories"
+          "factories"
         ]
       }
     },
@@ -303,7 +303,7 @@
         ]
       }
     },
-    "Colour": {
+    "colour": {
       "type": "array",
       "items": {
         "type": "object",
@@ -385,7 +385,7 @@
           "items": {
             "type": "object",
             "properties": {
-              "Country": {
+              "country": {
                 "description": "ISO 2 digit country code. Mapped from I0016/ArticleHeader/Article/Site/Site and M035",
                 "type": "string",
                 "minLength": 2,
@@ -398,7 +398,7 @@
               }
             },
             "required": [
-              "Country",
+              "country",
               "value"
             ]
           }
@@ -575,18 +575,18 @@
           "comparativePricing": {
             "type": "object",
             "properties": {
-              "Value": {
+              "value": {
                 "description": "The amount of units used in comparative pricing of the comparative pricing of the product (e.g. 100ml). Mapped from I0016/ArticleHeader/Article/NetContents",
                 "type": "number"
               },
-              "UnitsOfComparison": {
+              "unitsOfComparison": {
                 "description": "3 digit ISO value to define the units of dimension for the comaparative pricing (e.g. millilitres) (IO 20022 Unit Of Measure 2 Code ). Mapped from I0016/ArticleHeader/Article/ContentUnitISO",
                 "type": "string"
               }
             },
             "required": [
-              "Value",
-              "UnitsOfComparison"
+              "value",
+              "unitsOfComparison"
             ]
           }
         },
@@ -771,13 +771,13 @@
       "description": "mports and exports of trade items typically require classification codes to determine appropriate duties and tariffs e.g. CommodityCode (CCN)",
       "type": "object",
       "properties": {
-        "CommodityCode": {
+        "commodityCode": {
           "description": "The value for an associated import classification type.. CCN. Mapping I0016/Header/Article/CommodityCode\r\n",
           "type": "string"
         }
       },
       "required": [
-        "CommodityCode"
+        "commodityCode"
       ]
     },
     "properties": {
@@ -792,7 +792,8 @@
             "StandardBoxDisplayHanging",
             "FreightBoxStandardHanging",
             "Boxed",
-            "Hanging"
+            "Hanging",
+            "NotDefined"
           ]
         },
         "customMade": {
