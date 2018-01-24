@@ -16,4 +16,5 @@
 * triggering build for soapui test again  
 * trigger dev cluster v3
 * triggering build for soapui test
+* trigger for SOAP-UI and JMeter tests.
 
