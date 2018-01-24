@@ -169,7 +169,7 @@ spring:
       username: botman
       database: dev-es-0001
       authentication-database: admin
-      collectionName: Product_V3_02
+      collectionName: Product_V3_04
 
 processing:
   fullExtract:
