@@ -10,3 +10,4 @@
 * trigger memory units
 * trigger ingress change 
 * trigger dev cluster v3
+* trigger API tests
