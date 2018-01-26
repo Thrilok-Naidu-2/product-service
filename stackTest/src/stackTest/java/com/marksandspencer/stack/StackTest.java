@@ -144,7 +144,7 @@ public class StackTest {
     private void assertExpectedNotInDatabase() {
         final ProductPlaceholder product = productRepository.findOne(expectedId);
         if (product != null) {
-            System.out.println("WARNING: Product '" + product.getProductId() + "' left in db, probably from previous uncomplete test. This should not have happened, please investigate the reason... Deleting now ...");
+            System.out.println("WARNING: Product '" + product.getProductId() + "' left in db, probably from previous failed test. This should not have happened, please investigate the reason... Deleting now ...");
             productRepository.delete(expectedId);
         }
     }
