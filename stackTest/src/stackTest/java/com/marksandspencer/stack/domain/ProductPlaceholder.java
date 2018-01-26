@@ -9,4 +9,11 @@ public class ProductPlaceholder {
     @Id
     private String productId;
 
+    public String getProductId() {
+        return productId;
+    }
+
+    public void setProductId(final String productId) {
+        this.productId = productId;
+    }
 }
