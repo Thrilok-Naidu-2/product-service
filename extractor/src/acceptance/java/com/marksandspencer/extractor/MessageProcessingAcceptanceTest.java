@@ -67,6 +67,8 @@ public class MessageProcessingAcceptanceTest {
 
     private static final String FILE_NAME_MISSING_AUDIT_PARAMS = "sample-product-missing-audit-params.xml";
 
+    private static final String FILE_NAME_NO_INTEGRATION_EXTENSION = "sample-product-missing-audit-params-and-integration-extension.xml";
+
     private static final String DEFAULT_MESSAGE_ID = "58C5FE66B1B62510E10080000A9020E8";
 
     private static final String DEFAULT_SOURCE_TRANSACTION_ID = "0000000011600593";
@@ -229,6 +231,17 @@ public class MessageProcessingAcceptanceTest {
     public void shouldSetAuditFieldsToNotDefinedIfNotInMessage() throws InterruptedException {
         sendAndProcessSingleMessage(FILE_NAME_MISSING_AUDIT_PARAMS);
 
+        assertNotDefinedAuditFields();
+    }
+
+    @Test
+    public void shouldSetAuditFieldsToNotDefinedIfNotInMessageAndWithoutIntegrationExtension() throws InterruptedException {
+        sendAndProcessSingleMessage(FILE_NAME_NO_INTEGRATION_EXTENSION);
+
+        assertNotDefinedAuditFields();
+    }
+
+    private void assertNotDefinedAuditFields() {
         Product product = products.get(0);
 
         assertEquals(STRING_NOT_DEFINED, product.getMessageId());

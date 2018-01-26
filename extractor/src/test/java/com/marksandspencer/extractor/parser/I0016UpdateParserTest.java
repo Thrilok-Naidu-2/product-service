@@ -1265,6 +1265,18 @@ public class I0016UpdateParserTest {
 		parseAndAssertSourceTransactionId(null, STRING_NOT_DEFINED);
 	}
 
+	@Test
+	public void shouldSetSourceTransactionIdToNotDefinedIfIntegrationExtensionIsMissing() {
+		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
+
+		sapMessage.getHeader().setIntegrationExtension(null);
+
+		List<Product> products = i0016UpdateParser.parseMessage(sapMessage);
+
+		assertEquals(1, products.size());
+		assertEquals(STRING_NOT_DEFINED, products.get(0).getSourceTransactionId());
+	}
+
 	private void parseAndAssertSourceTransactionId(String receivedValue, String parsedValue) {
 		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
 
