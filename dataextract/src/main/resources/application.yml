@@ -136,7 +136,7 @@ spring:
       username: botman
       database: stage-es-0001
       authentication-database: admin
-      collectionName: Product_v3_01
+      collectionName: Product_v3_02
 
 processing:
   fullExtract:
