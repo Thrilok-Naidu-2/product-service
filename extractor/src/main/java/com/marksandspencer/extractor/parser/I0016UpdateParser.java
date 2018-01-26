@@ -232,9 +232,9 @@ public class I0016UpdateParser {
         final I0016Message.ArticleHeader articleHeader = i0016Message.getPayload().getArticleHeader();
         product.setProductId((String) commonUtils.requiredFieldConversion(article.getArticleNo(), "ArticleNo"));
         product.setCreatedOn((LocalDate) commonUtils.requiredFieldConversion(article.getCreatedOn(), "CreatedOn", LocalDate.class));
-        product.setLastUpdatedSource((Instant) commonUtils.requiredFieldConversion(i0016Message.getHeader().getCreatedAt(), "CreatedAt", Instant.class));
-        product.setSourceTransactionId((String) commonUtils.requiredFieldConversion(i0016Message.getHeader().getIntegrationExtension().getiDocNum(), "IDocNum"));
-        product.setMessageId((String) commonUtils.requiredFieldConversion(i0016Message.getHeader().getMessageId(), "MessageId"));
+        product.setLastUpdatedSource(getLastUpdatedSource(i0016Message));
+        product.setSourceTransactionId(getSourceTransactionId(i0016Message));
+        product.setMessageId(getMessageId(i0016Message));
         product.setProductCategory(parseProductCategory(article.getArticleCategory()));
         product.setParentProductId((String) commonUtils.requiredFieldConversion(articleHeader.getParentArticleNo(), "ParentArticleNo"));
         product.setProductType(parseProductType(articleHeader.getArticleType()));
@@ -247,7 +247,22 @@ public class I0016UpdateParser {
         return product;
     }
 
-    /**
+    private Instant getLastUpdatedSource(final I0016Message i0016Message) {
+		String cratedAt = i0016Message.getHeader() != null ? i0016Message.getHeader().getCreatedAt() : null;
+		return (Instant) commonUtils.requiredFieldConversion(cratedAt, "CreatedAt", Instant.class);
+	}
+
+	private String getSourceTransactionId(final I0016Message i0016Message) {
+		String sourceTransactionId = i0016Message.getHeader() != null && i0016Message.getHeader().getIntegrationExtension() != null ? i0016Message.getHeader().getIntegrationExtension().getiDocNum() : null;
+		return (String) commonUtils.requiredFieldConversion(sourceTransactionId, "IDocNum");
+	}
+
+	private String getMessageId(final I0016Message i0016Message) {
+		String messageId = i0016Message.getHeader() != null ? i0016Message.getHeader().getMessageId() : null;
+		return (String) commonUtils.requiredFieldConversion(messageId, "MessageId");
+	}
+
+	/**
      * Assortment List Type is a required attribute so we want to set a default value and log if it is missing.
      *
      * @param assortmentListType
