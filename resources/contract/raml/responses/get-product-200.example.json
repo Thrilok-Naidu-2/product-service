@@ -24,7 +24,7 @@
   "parentProductId" : "12309",
   "productType" : "Fashion",
   "merchandiseCat" : "Pants",
-  "productCategory" : "Single article",
+  "productCategory" : "SingleArticle",
   "lastUpdatedSource" : "2011-02-17T00:00:00.000Z",
   "strokeNumber" : "1004",
   "barcodeIndicator": true,
@@ -52,27 +52,27 @@
   "demandPlanning": [
     {
       "country": "GB",
-      "status": "ACTIVE",
+      "status": "Active",
       "activationDate": "2016-11-14"
     },
     {
       "country": "IE",
-      "status": "ACTIVE",
+      "status": "Active",
       "activationDate": "2016-11-14"
     },
     {
       "country": "FR",
-      "status": "ACTIVE",
+      "status": "Active",
       "activationDate": "2016-11-14"
     },
     {
       "country": "NL",
-      "status": "ACTIVE",
+      "status": "Active",
       "activationDate": "2016-11-14"
     },
     {
       "country": "BE",
-      "status": "ACTIVE",
+      "status": "Active",
       "activationDate": "2016-11-14"
     }
   ],
@@ -149,7 +149,7 @@
   },
   "tax" : [
     {
-      "country" : "AT",
+      "country" : "IE",
       "outputTax" : [
         {
           "outputTaxType":1,
@@ -166,7 +166,7 @@
     },
 
     {
-      "country" : "AT",
+      "country" : "FR",
       "outputTax" : [
          {
           "outputTaxType":1,
@@ -201,7 +201,7 @@
     },
 
     {
-      "country" : "ZA",
+      "country" : "GB",
       "outputTax" : [
         {
           "outputTaxType":1,
