@@ -3,7 +3,7 @@ title: Product-Service
 version: v1
 baseUri: http://{host}/api/products/v{apiversion}
 #baseUri: https://mocksvc.mulesoft.com/mocks/1719cf19-7993-4c48-b949-bf7b24995cfb/product/{apiversion}
-description: This is the parent resource for all enterprise services on the product.
+description: This is the definition of the Product Service Domain.
 baseUriParameters:
   host:
    displayName: URI for the service
@@ -17,23 +17,39 @@ mediaType: application/json
 securitySchemes:
   basic:
     description: |
-      This API supports Basic Authentication.
+      This API supports Basic Authentication (API Keys) using the [trusted sub-system pattern] (https://confluence.platform.mnscorp.net/display/SER/Authorisation+and+Authentication+Patterns)
     type: Basic Authentication
 securedBy: [basic]
 schemas: 
   common-error-response-json: !include common/common-error-response.schema.json
 documentation:
-  - title: Home
-    content: This is the **product service Frontend RESTful web service API**.
+  - title: Overview
+    content:|
+      The Product Service Domain contains the definition of all endpoints (operation and events) that are part of the Product Service Domain. 
+      
+      Each Resource (Operation / Event) described here provides:
+      - a list of the request URL, 
+      - what data is required in the request,
+      - what additional queries are present.
+
+      The schema and examples for the request and response contracts are also defined. Further information about the data entities within a request can be found in the [Glossary] (https://mnscorp.sharepoint.com/sites/Glossary/Lists/Enterprise%20Data%20Glossary/Glossary.aspx)
 resourceTypes: 
   general-types: !include common/header-resourcetypes-trait.yaml
 traits: !include common/common-traits.yaml
 /listing:
-  description: listing of products
+  description: |
+    This provides a list based on basic search parameters. 
+    It is our basic search facility and does not return all attributes of the object just:
+    - ProductID, 
+    - Product description
+    - Product Type
+    - Barcode values
+    - Stroke Number
+    - Colour Code
   type: general-types
   get:
     displayName: GET_products_listing
-    description: This will return a collection list of all the products and the hypermedia
+    description: This will return a list of all the products with some key attributes and the hypermedia
     queryParameters:
       page:
         displayName: Page number
@@ -56,12 +72,14 @@ traits: !include common/common-traits.yaml
             schema: !include responses/get-products-listings-paging-200.schema.json
             example: !include responses/get-products-listings-paging-200.example.json
   /items:
-    description: Get product IDs for the passed hierarchy level 8 values
+    description: List of product IDs and some key attributes for the passed hierarchy level 8 values
     type: general-types
     displayName: grouped product ids
     post:
       displayName: POST_hierarchy_level_8_values_groupings
-      description: Product ids grouped by provided attribute and optionally filtered by stroke number
+      description: |
+        Product ids based on the passed hierarchy level 8 value 
+        Grouped by the grouping parameter and optionally filtered by stroke number
       securedBy: basic
       is: [with-common-error-responses-json]
       queryParameters:
@@ -69,7 +87,7 @@ traits: !include common/common-traits.yaml
           displayName: grouping parameter
           description: attribute to group by
           required: true
-          example: strokeNumber
+          example: strokeNumber, parentProductId, colourCode
           enum:
             - strokeNumber
             - parentProductId
@@ -106,12 +124,14 @@ traits: !include common/common-traits.yaml
                     description: response for paged listings, when grouping parameter is not used
                     value: !include responses/get-products-listings-paging-200.example.json
   /strokes:
-    description: Get product IDs for the passed stroke numbers
+    description: Get product IDs for the passed stroke numbers, this can be further filtered by Colour Code
     type: general-types
     displayName: grouped product ids
     post:
       displayName: POST_stroke_numbers_groupings
-      description: Product ids grouped by provided attribute and optionally filtered by colour code
+      description: |
+        Product ids for the passed stroke numbers
+        Grouped by the grouping attribute attribute and optionally filtered by colour code
       securedBy: basic
       is: [with-common-error-responses-json]
       queryParameters:
@@ -119,7 +139,7 @@ traits: !include common/common-traits.yaml
           displayName: grouping parameter
           description: attribute to group by
           required: true
-          example: strokeNumber
+          example: strokeNumber, parentProductId, colourCode
           enum:
             - strokeNumber
             - parentProductId
@@ -156,13 +176,17 @@ traits: !include common/common-traits.yaml
                     description: response for paged listings, when grouping parameter is not used
                     value: !include responses/get-products-listings-paging-200.example.json
 /grouping:
+  description: |
+      This provides a list of Product IDs based on the search / group parameter. 
   /items:
     description: Get product IDs for the passed hierarchy level 8 values
     type: general-types
     displayName: grouped product ids
     post:
       displayName: POST_hierarchy_level_8_values_groupings
-      description: Product ids grouped by provided attribute and optionally filtered by stroke number
+      description: |
+        List of Product ids for the passed hierarchy level 8 values
+        Grouped by provided attribute and optionally filtered by stroke number
       securedBy: basic
       is: [with-common-error-responses-json]
       queryParameters:
@@ -170,7 +194,7 @@ traits: !include common/common-traits.yaml
           displayName: grouping parameter
           description: attribute to group by
           required: true
-          example: strokeNumber
+          example: strokeNumber, parentProductId, colourCode
           enum:
             - strokeNumber
             - parentProductId
@@ -197,10 +221,12 @@ traits: !include common/common-traits.yaml
   /strokes:
     description: Get product IDs for the passed stroke numbers
     type: general-types
-    displayName: grouped product ids
+    displayName: List of product IDs for the passed stroke numbers
     post:
       displayName: POST_stroke_numbers_groupings
-      description: Product ids grouped by provided attribute and optionally filtered by colour code
+      description: |
+        List of product IDs for the passed stroke numbers
+        Grouped by provided attribute and optionally filtered by colour code
       securedBy: basic
       is: [with-common-error-responses-json]
       queryParameters:
@@ -208,7 +234,7 @@ traits: !include common/common-traits.yaml
           displayName: grouping parameter
           description: attribute to group by
           required: true
-          example: strokeNumber
+          example: strokeNumber, parentProductId, colourCode
           enum:
             - strokeNumber
             - parentProductId
@@ -233,18 +259,18 @@ traits: !include common/common-traits.yaml
                     description: response for grouped ids, when grouping parameter is used
                     value: !include responses/group-200.example.json
 /id/{productId}:
-  description: Interact with a specific product
+  description: Returns consumable product details based on Product ID
   type: general-types
   displayName: product details
   uriParameters:
     productId:
       displayName: productId
-      description: unique ID of the product
-      example: "1234"
+      description: unique ID of the product (SAP Article Number)
+      example: "63423223001"
       required: true
   get:
     displayName: GET_product_details_id
-    description: This will return an object of the product details and the hypermedia based on the productID
+    description: Returns the complete definition of the consumable Product
     securedBy: basic
     is: [with-common-error-responses-json]
     responses:
@@ -254,11 +280,13 @@ traits: !include common/common-traits.yaml
             schema: !include responses/get-product-200.schema.json
             example: !include responses/get-product-200.example.json
 /details:
-  description: Get product based on filter parameters
+  description: |
+    Returns the complete product definition based on query parameters. 
+    This is a search API.
   type: general-types
   get:
     displayName: GET_product_barcode_status
-    description: Get a product from searching barcodes or status
+    description: Get a product from searching barcodes or status. This may be one of multiple matches.
     securedBy: basic
     queryParameters:
       barcodes:
@@ -282,7 +310,8 @@ traits: !include common/common-traits.yaml
             example: !include responses/get-product-200.example.json
   post:
     displayName: POST_product_details_list
-    description: Post a list of product Ids and get a list of products back
+    description: |
+      Post a list of product Ids and get a list of products back
     securedBy: basic
     queryParameters:
       strokeNumber:
@@ -469,7 +498,7 @@ traits: !include common/common-traits.yaml
 
 /dataextract/foods:
   displayName: Extract_all_food_products
-  description: Extracting all food products
+  description: Extracting all food products using assortmentListType
   type: general-types
   get:
     displayName: GET_all_food_products_extract
@@ -490,7 +519,7 @@ traits: !include common/common-traits.yaml
 
 /dataextract/candh:
   displayName: Extract_all_clothing_and_home_products
-  description: Extracting all C&H products
+  description: Extracting all C&H products using assortmentListType
   type: general-types
   get:
     displayName: GET_all_clothing_and_home_products_extract
