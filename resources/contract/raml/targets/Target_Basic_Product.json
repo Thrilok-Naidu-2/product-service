@@ -228,11 +228,11 @@
 			"type": "object",
 			"properties": {
 				"primarySizeDesc": {
-					"description": "This is the primary size description of the article. Tactical Mapping I0016/ArticleHeader/Article/PrimSizeDesc",
+					"description": "This is the primary size description of the article. Tactical I0016/ArticleHeader/Article/PrimSizeDesc. Strategic Mapping I0022/Z1MD_W1RFNOD/Z1MD_W1RFOBJ/CSTFLD04, where Z1MD_CABNM/CHARTYP =1, Z1MD_W1RFNOD/Z1MD_W1RFNODT/NODE_NAME = I0016/article/primSizeRange and NODE_LEVEL = 02, I0022 Z1MD_W1RFNOD/Z1MD_W1RFOBJ/Z1MD_W1RFOBJT/OBJ_ID = PrimSizeIndex",
 					"type": "string"
 				},
 				"primarySizePosition": {
-					"description": "This defines the sequence in which the variant primary sizes should be displayed (i0022 - SizePosition). Tactical Mapping I0016/ArticleHeader/Article/PrimSizeIndex",
+					"description": "This defines the sequence in which the variant primary sizes should be displayed (i0022 - SizePosition). Tactical Mapping I0016/ArticleHeader/Article/PrimSizeIndex. Strategic Mapping I0022/Z1MD_W1RFNOD/Z1MD_W1RFOBJ/CSTFLD04, where Z1MD_CABNM/CHARTYP =1, Z1MD_W1RFNOD/Z1MD_W1RFNODT/NODE_NAME = I0016/article/primSizeRange and NODE_LEVEL = 02, I0022 Z1MD_W1RFNOD/Z1MD_W1RFOBJ/Z1MD_W1RFOBJT/OBJ_ID = PrimSizeIndex",
 					"type": "integer"
 				},
 				"primaryRangeCode": {
@@ -323,7 +323,7 @@
 						"maxLength": 18
 					},
 					"desc": {
-						"description": "Colour Definition. For MandS tactical mapping I0016/ArticleHeader/Article/ColourDesc (should be I0022 when available)",
+						"description": "Colour Definition. For MandS tactical mapping I0016/ArticleHeader/Article/ColourDesc (should be I0022 when available). Strategic I0022 W1RFNOD/W1RFOBJ/Z1MD_W1RFOBJT/NODE_DESC, where I0022 Z1MD_W1RFNOD/Z1MD_W1RFOBJ/OBJ_NAME = colourCode and language is english (SPRAS = E)",
 						"type": "string",
 						"maxLength": 40
 					}
@@ -813,11 +813,11 @@
 				"type": "object",
 				"properties": {
 					"packID": {
-					"description": "Unique ID of the pack type which would be used for ordering and stock keeping. Suppliers with their own barcodes may deliver with a different STIG. Mapping  I0016/ArticleHeader/Article/ArticleNo concatenated with I0016/ArticleHeader/Article/UoM/UoM (e.g. 000000021200085001DIS) where UOM not equal to KG, EA or POR",
-					"type": "string",
-					"minLength": 18,
-					"maxLength": 128
-				}
+						"description": "Unique ID of the pack type which would be used for ordering and stock keeping. Suppliers with their own barcodes may deliver with a different STIG. Mapping  I0016/ArticleHeader/Article/ArticleNo concatenated with I0016/ArticleHeader/Article/UoM/UoM (e.g. 000000021200085001DIS) where UOM not equal to KG, EA or POR",
+						"type": "string",
+						"minLength": 18,
+						"maxLength": 128
+					}
 				}
 			}
 		}
