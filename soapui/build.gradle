@@ -28,6 +28,11 @@ dependencies {
     antClasspath 'org.apache.ant:ant-junit:1.10.1'
 }
 
+ClassLoader antClassLoader = org.apache.tools.ant.Project.class.classLoader
+configurations.antClasspath.each { File f ->
+    antClassLoader.addURL(f.toURI().toURL())
+}
+
 task soapReport {
     doLast {
         soapuiXmlToHtml()
