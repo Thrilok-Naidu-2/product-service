@@ -5,7 +5,7 @@ def lookupDockerHost() {
 }
 
 def lookupESRegistryHost() {
-    System.getenv("DOCKER_REGISTRY_URL") ?: "registry.pulp.devops.mnscorp.net"
+    System.getenv("DOCKER_REGISTRY_URL") ?: "registry-mainframeservices.platform.mnscorp.net"
 }
 
 def lookupDockerRegistryUser() {
@@ -53,6 +53,8 @@ plugins {
     id "com.bmuschko.docker-remote-api" version "3.0.5"
     id "com.bmuschko.docker-java-application" version "3.0.11"
 }
+
+generateGitProperties.enabled = false
 
 subprojects {
     // same for all subprojects
