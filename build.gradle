@@ -118,11 +118,11 @@ configure(subprojects.findAll {it.name in ["extractor","webservice","dataextract
         // This line loads all command line arguments into gradle
         systemProperties = System.properties
     }
-
+}
     // These are all exposed java modules now
     // we use allprojects because we are already in a loop, they are no longer subprojects but each actual project
-    configure(allprojects.findAll {it.name != "stackTest"}) {
-
+    //configure(allprojects.findAll {it.name != "stackTest"}) {
+    configure(subprojects.findAll {it.name in ["extractor","webservice","dataextract","dataextract-supplychain"]}){
         // not stack
         apply plugin: "com.bmuschko.docker-remote-api"
         apply plugin: "com.bmuschko.docker-java-application"
