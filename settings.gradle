@@ -1,6 +1,9 @@
+// All gradle modules
 include 'extractor'
 include 'webservice'
 include 'dataextract'
 include 'dataextract-supplychain'
 include 'stackTest'
+include 'soapui'
+include 'jmeter'
 rootProject.name = "product-service"
