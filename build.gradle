@@ -53,6 +53,7 @@ plugins {
     id "com.bmuschko.docker-remote-api" version "3.0.5"
     id "com.bmuschko.docker-java-application" version "3.0.11"
 }
+
 subprojects {
     // same for all subprojects
     repositories {
@@ -68,16 +69,8 @@ subprojects {
              url "http://nexus.devops.mnscorp.net/content/repositories/enterprise-services-releases"
          }*/
     }
-
-    // same for all subprojects
-    sourceSets {
-        main {
-            resources {
-                srcDirs "src/main/resources", "$rootDir/resources"
-            }
-        }
-    }
 }
+
 
 // These are all java code applications
 configure(subprojects.findAll {it.name in ["extractor","webservice","dataextract","dataextract-supplychain","stackTest"]}){
@@ -105,6 +98,15 @@ configure(subprojects.findAll {it.name in ["extractor","webservice","dataextract
     checkstyleTest.enabled = true
     check.dependsOn checkstyleMain, checkstyleTest
     test.dependsOn checkstyleMain, checkstyleTest
+
+    // same for all java subprojects - needs java plugin applied to work
+    sourceSets {
+        main {
+            resources {
+                srcDirs "src/main/resources", "$rootDir/resources"
+            }
+        }
+    }
 
     springBoot {
         mainClass = mainClassName
