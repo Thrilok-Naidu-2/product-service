@@ -177,6 +177,4 @@ configure(subprojects.findAll {it.name in ["extractor","webservice","dataextract
         integrationTest {
             systemProperties = System.properties
         }
-
-    }
 }
