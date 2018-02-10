@@ -124,6 +124,9 @@ configure(subprojects.findAll {it.name in ["extractor","webservice","dataextract
         // not stack
         apply plugin: "com.bmuschko.docker-remote-api"
         apply plugin: "com.bmuschko.docker-java-application"
+        // these are across all the java apps since concourse will call the tests even if there are none in the project
+        apply plugin: "com.marksandspencer.integration-test"
+        apply plugin: "com.marksandspencer.acceptance-test"
 
         // not stack
         dependencies {
@@ -160,6 +163,16 @@ configure(subprojects.findAll {it.name in ["extractor","webservice","dataextract
 
         // not stack
         test {
+            systemProperties = System.properties
+        }
+
+        // not all java apps
+        acceptanceTest {
+            systemProperties = System.properties
+        }
+        
+        // not all java apps
+        integrationTest {
             systemProperties = System.properties
         }
 

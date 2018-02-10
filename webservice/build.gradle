@@ -1,8 +1,5 @@
 //Product-Service-gradle
 
-apply plugin: "com.marksandspencer.acceptance-test"
-apply plugin: "com.marksandspencer.integration-test"
-
 mainClassName = "com.marksandspencer.product.Application"
 
 jar {
@@ -42,12 +39,3 @@ dependencies {
     integrationTestCompile "com.github.tomakehurst:wiremock:2.3.1"
 }
 
-// not all java apps
-acceptanceTest {
-    systemProperties = System.properties
-}
-
-// not all java apps
-integrationTest {
-    systemProperties = System.properties
-}

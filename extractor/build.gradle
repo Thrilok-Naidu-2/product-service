@@ -1,7 +1,5 @@
 //product-Service-gradle
 
-apply plugin: "com.marksandspencer.acceptance-test"
-
 mainClassName = "com.marksandspencer.extractor.ExtractorApplication"
 
 jar {
@@ -41,9 +39,4 @@ dependencies {
 
     acceptanceTestCompile "io.rest-assured:rest-assured:3.0.2"
     acceptanceTestCompile "de.flapdoodle.embed:de.flapdoodle.embed.mongo:1.50.0"
-}
-
-// not all java apps
-acceptanceTest {
-    systemProperties = System.properties
 }

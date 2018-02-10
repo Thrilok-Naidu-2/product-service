@@ -2,8 +2,6 @@ plugins {
     id 'com.sourcemuse.mongo' version '1.0.0'
 }
 
-apply plugin: "com.marksandspencer.integration-test"
-
 mainClassName = "com.marksandspencer.dataextract.Application"
 
 jar {
@@ -15,6 +13,7 @@ jar {
     }
 }
 
+// overrides root with extra property
 integrationTest {
     systemProperties = System.properties
     runWithMongoDb = true
