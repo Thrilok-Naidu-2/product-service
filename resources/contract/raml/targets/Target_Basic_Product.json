@@ -174,14 +174,6 @@
 								"primaryFactory": {
 									"description": "Defines the primary supplier and factory. Mapping  I0016/ArticleHeader/Article/Vendor/RegVendorFlag. True if value is 'X' or'x' else false",
 									"type": "boolean"
-								},
-								"startdate": {
-									"type": "string",
-									"pattern": "^[0-9]{4}-[0-1][0-9]-[0-3][0-9]"
-								},
-								"endDate": {
-									"type": "string",
-									"pattern": "^[0-9]{4}-[0-1][0-9]-[0-3][0-9]"
 								}
 							},
 							"required": [
