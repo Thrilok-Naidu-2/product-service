@@ -242,7 +242,7 @@ public class I0016UpdateParser {
         product.setProductDescriptions(createProductDescriptions(article));
         product.setMerchandiseCat((String) commonUtils.requiredFieldConversion(articleHeader.getMerchandiseCat(), "MerchandiseCat"));
         product.setHierarchyLevel8((String) commonUtils.requiredFieldConversion(getHierarchyLevel8(article), "HierarchyLevel-08"));
-        product.setStatus((String) commonUtils.requiredFieldConversion(article.getCreationStatus(), "CreationStatus"));
+        product.setStatus((String) commonUtils.requiredShortFieldConversion(article.getCreationStatus(), "CreationStatus"));
         product.setTax(createTax(article));
         return product;
     }
