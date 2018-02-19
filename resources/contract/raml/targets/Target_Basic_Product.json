@@ -174,14 +174,6 @@
 								"primaryFactory": {
 									"description": "Defines the primary supplier and factory. Mapping  I0016/ArticleHeader/Article/Vendor/RegVendorFlag. True if value is 'X' or'x' else false",
 									"type": "boolean"
-								},
-								"startdate": {
-									"type": "string",
-									"pattern": "^[0-9]{4}-[0-1][0-9]-[0-3][0-9]"
-								},
-								"endDate": {
-									"type": "string",
-									"pattern": "^[0-9]{4}-[0-1][0-9]-[0-3][0-9]"
 								}
 							},
 							"required": [
@@ -228,27 +220,27 @@
 			"type": "object",
 			"properties": {
 				"primarySizeDesc": {
-					"description": "This is the primary size description of the article. Tactical Mapping I0016/ArticleHeader/Article/PrimSizeDesc",
+					"description": "This is the primary size description of the article. Tactical I0016/ArticleHeader/Article/PrimSizeDesc. Strategic Mapping I0022/Z1MD_W1RFNOD/Z1MD_W1RFOBJ/Z1MD_W1RFOBJT/OBJ_DESC, where Z1MD_CABNM/CHARTYP =1, Z1MD_W1RFNOD/NODE_NAME = I0016/article/PrimSizeRange and NODE_LEVEL = 02, I0022 Z1MD_W1RFNOD/Z1MD_W1RFOBJ/Z1MD_W1RFOBJT/OBJ_ID (last 2 chars due to I0016 CDF defn) = PrimSizeIndex",
 					"type": "string"
 				},
 				"primarySizePosition": {
-					"description": "This defines the sequence in which the variant primary sizes should be displayed (i0022 - SizePosition). Tactical Mapping I0016/ArticleHeader/Article/PrimSizeIndex",
+					"description": "This defines the sequence in which the variant primary sizes should be displayed (i0022 - SizePosition). Tactical Mapping I0016/ArticleHeader/Article/PrimSizeIndex. Strategic Mapping I0022/Z1MD_W1RFNOD/Z1MD_W1RFOBJ/CSTFLD04, where Z1MD_CABNM/CHARTYP =1, Z1MD_W1RFNOD/NODE_NAME = I0016/article/PrimSizeRange and NODE_LEVEL = 02, I0022 Z1MD_W1RFNOD/Z1MD_W1RFOBJ/Z1MD_W1RFOBJT/OBJ_ID (last 2 chars due to I0016 CDF defn) = PrimSizeIndex",
 					"type": "integer"
 				},
 				"primaryRangeCode": {
-					"description": "the code used to define which range group   ",
+					"description": "the code used to define which range group. Used for sizing - future proof ",
+					"type": "string"
+				},
+				"secondarySizeDesc": {
+					"description": "This is the secondary size description of the article. Tactical Mapping I0016/ArticleHeader/Article/SecSizeDesc. Strategic Mapping I0022/Z1MD_W1RFNOD/Z1MD_W1RFOBJ/Z1MD_W1RFOBJT/OBJ_DESC, where Z1MD_CABNM/CHARTYP =2, Z1MD_W1RFNOD/NODE_NAME  = I0016/article/SecSizeRange and NODE_LEVEL = 02, I0022 Z1MD_W1RFNOD/Z1MD_W1RFOBJ/Z1MD_W1RFOBJT/OBJ_ID (last 2 chars due to I0016 CDF defn) = SecSizeIndex",
 					"type": "string"
 				},
 				"secondarySizePosition": {
-					"description": "This defines the sequence in which the variant secondary sizes should be should be displayed (i0022 - size position). Tactical Mapping I0016/ArticleHeader/Article/SecSizeIndex",
+					"description": "This defines the sequence in which the variant secondary sizes should be should be displayed (i0022 - size position). Tactical Mapping I0016/ArticleHeader/Article/SecSizeIndex. Strategic Mapping I0022/Z1MD_W1RFNOD/Z1MD_W1RFOBJ/CSTFLD04, where Z1MD_CABNM/CHARTYP =2, Z1MD_W1RFNOD/NODE_NAME = I0016/article/SecSizeRange and NODE_LEVEL = 02, I0022 Z1MD_W1RFNOD/Z1MD_W1RFOBJ/Z1MD_W1RFOBJT/OBJ_ID (last 2 chars due to I0016 CDF defn) = SecSizeIndex",
 					"type": "integer"
 				},
-				"secondarySizeDesc": {
-					"description": "This is the secondary size description of the article. Tactical Mapping I0016/ArticleHeader/Article/SecSizeDesc",
-					"type": "string"
-				},
 				"secondaryRangeCode": {
-					"description": "the code used to define which range group   ",
+					"description": "the code used to define which range group. Used for sizing - future proof",
 					"type": "string"
 				}
 			}
@@ -322,16 +314,38 @@
 						"type": "string",
 						"maxLength": 18
 					},
-					"desc": {
-						"description": "Colour Definition. For MandS tactical mapping I0016/ArticleHeader/Article/ColourDesc (should be I0022 when available)",
-						"type": "string",
-						"maxLength": 40
+					"descriptions": {
+						"description": "enables multi-lingual descriptions",
+						"type": "array",
+						"items": {
+							"type": "object",
+							"minProperties": 1,
+							"properties": {
+								"description": {
+									"description": "Colour Definition. For MandS tactical mapping I0016/ArticleHeader/Article/ColourDesc (should be I0022 when available). Strategic I0022 W1RFNOD/W1RFOBJ/Z1MD_W1RFOBJT/OBJ_DESC, where I0022 Z1MD_W1RFNOD/Z1MD_W1RFOBJ/OBJ_NAME = colourCode and language (SPRAS = E) for EN. Else create extra description/lang combination",
+									"type": "string",
+									"maxLength": 40
+								},
+								"language": {
+									"description": "Language ISO used for Communication or Description. Mapping LangKeyISO",
+									"type": "string",
+									"minLength": 2,
+									"maxLength": 2,
+									"default": "EN"
+								}
+							},
+							"required": [
+								"description",
+								"language"
+							],
+							"additionalProperties": false
+						}
 					}
 				},
 				"required": [
 					"chart",
 					"code",
-					"desc"
+					"descriptions"
 				]
 			}
 		},
@@ -397,6 +411,30 @@
 							},
 							"value": {
 								"description": "Mapped from I0016/ArticleHeader/Article/Site/AgeRestrictionCode. If value blank then drop this array instance",
+								"type": "number",
+								"minimum": 0
+							}
+						},
+						"required": [
+							"country",
+							"value"
+						]
+					}
+				},
+				"minPrice": {
+					"description": "The legal minimum price the product can be sold for. Initially driven by Minimum Scottish Alcohol Pricing. Awaiting SAP design",
+					"type": "array",
+					"items": {
+						"type": "object",
+						"properties": {
+							"country": {
+								"description": "ISO 2 digit country code. Mapped from I0016/ArticleHeader/Article/Site/Site and M035",
+								"type": "string",
+								"minLength": 2,
+								"maxLength": 2
+							},
+							"value": {
+								"description": "Mapped from I0016/ArticleHeader/Article/Site/???. If value blank then drop this array instance",
 								"type": "number",
 								"minimum": 0
 							}
@@ -813,11 +851,11 @@
 				"type": "object",
 				"properties": {
 					"packID": {
-					"description": "Unique ID of the pack type which would be used for ordering and stock keeping. Suppliers with their own barcodes may deliver with a different STIG. Mapping  I0016/ArticleHeader/Article/ArticleNo concatenated with I0016/ArticleHeader/Article/UoM/UoM (e.g. 000000021200085001DIS) where UOM not equal to KG, EA or POR",
-					"type": "string",
-					"minLength": 18,
-					"maxLength": 128
-				}
+						"description": "Unique ID of the pack type which would be used for ordering and stock keeping. Suppliers with their own barcodes may deliver with a different STIG. Mapping  I0016/ArticleHeader/Article/ArticleNo concatenated with I0016/ArticleHeader/Article/UoM/UoM (e.g. 000000021200085001DIS) where UOM not equal to KG, EA or POR",
+						"type": "string",
+						"minLength": 18,
+						"maxLength": 128
+					}
 				}
 			}
 		}
