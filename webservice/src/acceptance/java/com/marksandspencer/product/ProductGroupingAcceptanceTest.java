@@ -1,7 +1,7 @@
 package com.marksandspencer.product;
 
 import com.marksandspencer.product.configuration.ProductConfig;
-import com.marksandspencer.product.configuration.SecurityConfig;
+import com.marksandspencer.product.configuration.UserConfig;
 import com.marksandspencer.product.domain.Product;
 import com.marksandspencer.product.domain.wrappers.request.HierarchyLevel8Values;
 import com.marksandspencer.product.factory.ProductFactory;
@@ -109,7 +109,7 @@ public class ProductGroupingAcceptanceTest {
     private ProductConfig productConfig;
 
     @Autowired
-    private SecurityConfig securityConfig;
+    private UserConfig userConfig;
 
     @LocalServerPort
     private int port;
@@ -138,7 +138,7 @@ public class ProductGroupingAcceptanceTest {
 
     @Before
     public void setup() {
-        final SecurityConfig.User user = securityConfig.getUser();
+        final UserConfig.User user = userConfig.getUser();
         RestAssured.authentication = basic(user.getName(), user.getPassword());
 
         buildTestFixure();

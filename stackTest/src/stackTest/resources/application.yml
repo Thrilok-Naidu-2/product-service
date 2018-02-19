@@ -13,9 +13,6 @@ mq:
   queueManager: AZMQES01
   channel: CONNECT.SVRCONN
   port: 9414
-security:
-  user:
-    name: mfs
 wait:
   time: 15
 ---
