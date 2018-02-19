@@ -3,7 +3,6 @@ product:
   endpoint: http://localhost
 
 security:
-  user.name: mfs
   azureConn: false
   ignored: /metrics
 spring.profiles.include: 'credentials'
@@ -223,7 +222,6 @@ storage:
         containerName: prod-productextracts
 
 security:
-  user.name: prod
   azureConn: true
 
 ---
