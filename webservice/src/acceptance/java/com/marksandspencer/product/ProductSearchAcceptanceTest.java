@@ -1,7 +1,7 @@
 package com.marksandspencer.product;
 
 import com.marksandspencer.product.configuration.ProductConfig;
-import com.marksandspencer.product.configuration.SecurityConfig;
+import com.marksandspencer.product.configuration.UserConfig;
 import com.marksandspencer.product.domain.Product;
 import com.marksandspencer.product.domain.ProductDescription;
 import com.marksandspencer.product.domain.ProductEnums;
@@ -146,7 +146,7 @@ public class ProductSearchAcceptanceTest {
 	private ProductConfig productConfig;
 
 	@Autowired
-	private SecurityConfig securityConfig;
+	private UserConfig userConfig;
 
 	@LocalServerPort
 	private int port;
@@ -161,7 +161,7 @@ public class ProductSearchAcceptanceTest {
 
 	@Before
 	public void setup() {
-		final SecurityConfig.User user = securityConfig.getUser();
+		final UserConfig.User user = userConfig.getUser();
 		RestAssured.authentication = basic(user.getName(), user.getPassword());
 
 		buildTestFixure();
