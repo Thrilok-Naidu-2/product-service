@@ -10,7 +10,6 @@ import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
 
-
 @Component
 public class ProductFactory {
     private static final String productFileName = "sample-product.xml";
@@ -41,9 +40,10 @@ public class ProductFactory {
         productDescriptions.add(description);
         product.setProductDescriptions(productDescriptions);
         product.setStatus("Production");
+        product.setOutletProduct("N");
         final DateTimeFormatter format = DateTimeFormatter.ofPattern("yyyyMMdd");
         final Instant instant = Instant.parse("2017-03-14T13:23:03Z");
-        product.setCreatedTimestamp(instant);
+        product.setLastUpdatedSource(instant);
         return product;
     }
 
@@ -61,9 +61,10 @@ public class ProductFactory {
         productDescriptions.add(description);
         product.setProductDescriptions(productDescriptions);
         product.setStatus("Production");
+        product.setOutletProduct("Y");
         final DateTimeFormatter format = DateTimeFormatter.ofPattern("yyyyMMdd");
         final Instant instant = Instant.parse("2017-03-14T13:23:03Z");
-        product.setCreatedTimestamp(instant);
+        product.setLastUpdatedSource(instant);
         return product;
 
     }

@@ -13,19 +13,19 @@
     }
   ],
   "baseTradeItemFormat": "EA",
-  "productCategory": "Variant article",
+  "productCategory": "VariantArticle",
   "parentProductId": "000000000021200085",
   "merchandiseCat": "A51020102",
   "barcodes": {
+    "UPC": "06478636",
     "EAN13": null,
     "EAN8": null,
-    "SHORTCODE": null,
-    "UPC": "06478636"
+    "SHORTCODE": null
   },
   "status": "05",
-  "assortmentListType": "C&H",
-  "productType": "Hard Goods",
-  "createdTimestamp": "2017-03-14T13:23:03Z",
+  "assortmentListType": "ClothingAndHome",
+  "productType": "HardGoods",
+  "lastUpdatedSource": "2017-03-14T13:23:03Z",
   "strokeNumber": "1136",
   "barcodeIndicator": false,
   "hierarchyLevel8": "G8-T0441V",
@@ -37,7 +37,7 @@
   "size": {
     "primarySizeDesc": "1SIZE",
     "primarySizePosition": 1,
-    "secondarySizeDesc": "",
+    "secondarySizeDesc": null,
     "secondarySizePosition": 0
   },
   "ecomExclusive": false,
@@ -52,8 +52,181 @@
   "demandPlanning": [
     {
       "country": "GB",
-      "status": "ACTIVE",
+      "demandPlanningStatus": "Inactive",
       "activationDate": "2016-11-14"
     }
-  ]
+  ],
+  "version": [
+    {
+      "version": 0,
+      "depth": "0.000",
+      "height": "0.000",
+      "width": "0.000",
+      "unitsOfDimension": "MMT",
+      "volume": null,
+      "unitsOfVolume": null,
+      "grossWeight": "0.000",
+      "unitNetWeight": 0.0,
+      "drainedWeight": 0.0,
+      "unitsOfWeight": "KGM",
+      "barcodes": {
+        "shortCode": [],
+        "ean13": [],
+        "ean8": [],
+        "upc": [
+          "06478636"
+        ]
+      },
+      "comparativePricing": {
+        "value": 0.0,
+        "unitsOfComparison": null
+      }
+    }
+  ],
+  "tax": [
+    {
+      "country": "CN",
+      "outputTax": [
+        {
+          "outputTaxType": 1,
+          "category": "MWST",
+          "classification": "1"
+        }
+      ],
+      "splitTaxRate": []
+    },
+    {
+      "country": "GB",
+      "outputTax": [
+        {
+          "outputTaxType": 1,
+          "category": "MWST",
+          "classification": "1"
+        }
+      ],
+      "splitTaxRate": [],
+      "inputTaxIndicator": "1"
+    },
+    {
+      "country": "GG",
+      "outputTax": [
+        {
+          "outputTaxType": 1,
+          "category": "MWST",
+          "classification": "1"
+        }
+      ],
+      "splitTaxRate": []
+    },
+    {
+      "country": "HK",
+      "outputTax": [
+        {
+          "outputTaxType": 1,
+          "category": "MWST",
+          "classification": "0"
+        }
+      ],
+      "splitTaxRate": []
+    },
+    {
+      "country": "IE",
+      "outputTax": [
+        {
+          "outputTaxType": 1,
+          "category": "MWST",
+          "classification": "1"
+        }
+      ],
+      "splitTaxRate": [],
+      "inputTaxIndicator": "1"
+    },
+    {
+      "country": "IN",
+      "outputTax": [
+        {
+          "outputTaxType": 1,
+          "category": "JTX1",
+          "classification": "1"
+        },
+        {
+          "outputTaxType": 2,
+          "category": "JTX2",
+          "classification": "1"
+        },
+        {
+          "outputTaxType": 3,
+          "category": "JTX3",
+          "classification": "1"
+        },
+        {
+          "outputTaxType": 4,
+          "category": "JTX4",
+          "classification": "1"
+        }
+      ],
+      "splitTaxRate": []
+    },
+    {
+      "country": "JE",
+      "outputTax": [
+        {
+          "outputTaxType": 1,
+          "category": "MWST",
+          "classification": "1"
+        }
+      ],
+      "splitTaxRate": []
+    },
+    {
+      "country": "LK",
+      "outputTax": [
+        {
+          "outputTaxType": 1,
+          "category": "MWST",
+          "classification": "0"
+        }
+      ],
+      "splitTaxRate": []
+    },
+    {
+      "country": "SG",
+      "outputTax": [
+        {
+          "outputTaxType": 1,
+          "category": "MWST",
+          "classification": "0"
+        }
+      ],
+      "splitTaxRate": []
+    },
+    {
+      "country": "TR",
+      "outputTax": [
+        {
+          "outputTaxType": 1,
+          "category": "MWST",
+          "classification": "0"
+        }
+      ],
+      "splitTaxRate": []
+    }
+  ],
+  "groups": {
+    "order": null
+  },
+  "strokeDesc": [
+    {
+      "language": "EN",
+      "description": "PANA PTX60 H/THEA"
+    }
+  ],
+  "freshChilled": {
+    "tillcard": true,
+    "typeCode": true
+  },
+  "suspendedDate": "2016-09-27",
+  "customs": {
+    "commodityCode": "1904101000"
+  }
 }

@@ -1,0 +1,455 @@
+{
+	"$schema": "http://json-schema.org/draft-04/schema#",
+	"description": "Defines I0022, which is used within the Product Service, and only by exception outside. Note BatchRecordCount in the header defines the number of IDOCs in a message. Each type is sent as a full refresh in a separate file today - but could change with SAP GW",
+	"type": "object",
+	"properties": {
+		"colours": {
+			"description": "Mapped from the Interface I0022 where Z1MD_CABNM/CHARTYP where 0 Colour Codes\r\n",
+			"type": "object",
+			"properties": {
+				"colourGroup": {
+					"description": "Mapped from I0022 Z1MD_CABNM/W1RFNOD where NODE_LEVEL = 02.",
+					"type": "array",
+					"items": {
+						"properties": {
+							"colour": {
+								"description": "Mapped from I0022 Z1MD_W1RFNOD/Z1MD_W1RFOBJ",
+								"type": "array",
+								"items": {
+									"properties": {
+										"descriptions": {
+											"type": "array",
+											"items": {
+												"properties": {
+													"language": {
+														"description": "2 digit ISO language codes.Mapped from I0022 W1RFNOD/W1RFOBJ/Z1MD_W1RFOBJT/SPRAS, where E = EN",
+														"type": "string",
+														"enum": [
+															"EN"
+														]
+													},
+													"description": {
+														"description": "Mapped from I0022 W1RFNOD/W1RFOBJ/Z1MD_W1RFOBJT/NODE_DESC",
+														"type": "string"
+													},
+													"code": {
+														"description": "Used for reconciliation with SAP. Should NOT exposed.Mapped from I0022 Z1MD_W1RFNOD/Z1MD_W1RFOBJ/Z1MD_W1RFOBJT/NODE_ID",
+														"type": "string"
+													}
+												},
+												"required": [
+													"language",
+													"description",
+													"code"
+												]
+											}
+										},
+										"id": {
+											"description": "Colour Code - unique ID that refers to the colour independent of language. Mapped from I0022 Z1MD_W1RFNOD/Z1MD_W1RFOBJ/OBJ_NAME",
+											"type": "string"
+										}
+									},
+									"required": [
+										"descriptions",
+										"id"
+									]
+								}
+							},
+							"id": {
+								"description": "ColourGroup Code - unique ID that refers to the colour independent of language. Mapped from I0022 Z1MD_W1RFNOD/NODE_Name",
+								"type": "string"
+							},
+							"code": {
+								"description": "Used for reconciliation with SAP. Should NOT exposed.Mapped from I0022 Z1MD_W1RFNOD/NODE_ID",
+								"type": "string"
+							},
+							"descriptions": {
+								"type": "array",
+								"items": {
+									"properties": {
+										"language": {
+											"description": "2 digit ISO language codes.Mapped from I0022 W1RFNOD/W1RFNODT/SPRAS, where E = EN",
+											"type": "string",
+											"enum": [
+												"EN"
+											]
+										},
+										"description": {
+											"description": "Mapped from I0022 W1RFNOD/W1RFNODT/NODE_DESC",
+											"type": "string"
+										},
+										"code": {
+											"description": "Used for reconciliation with SAP. Should NOT exposed.Mapped from I0022 Z1MD_W1RFNOD/Z1MD_W1RFNODT/NODE_ID",
+											"type": "string"
+										}
+									},
+									"required": [
+										"language",
+										"description",
+										"code"
+									]
+								}
+							}
+						},
+						"required": [
+							"id",
+							"code",
+							"descriptions"
+						]
+					}
+				}
+			}
+		},
+		"primarySizes": {
+			"description": "Primary sizes of the products used in C&H. Mapped from the Interface I0022 where Z1MD_CABNM/CHARTYP where 1 = Primary Size",
+			"type": "array",
+			"items": {
+				"properties": {
+					"category": {
+						"description": "Mapped from I0022 Z1MD_CABNM/W1RFNOD where NODE_LEVEL = 01",
+						"type": "object",
+						"properties": {
+							"code": {
+								"description": "Used for reconciliation with SAP. Should NOT exposed.Mapped from I0022 Z1MD_W1RFNOD/Z1MD_W1RFNODT/NODE_ID where NODE_LEVEL = 01",
+								"type": "string"
+							},
+							"name": {
+								"description": "Grouping of PSize ranges to a business category. Mapped from I0022 Z1MD_W1RFNOD/NODE_NAME where NODE_LEVEL = 01",
+								"type": "string"
+							},
+							"descriptions": {
+								"type": "array",
+								"items": {
+									"properties": {
+										"language": {
+											"description": "2 digit ISO language codes.Mapped from I0022 W1RFNOD/W1RFNODT/SPRAS, where E = EN and NODE_ID = same in parent branch",
+											"type": "string",
+											"enum": [
+												"EN"
+											]
+										},
+										"description": {
+											"description": "Mapped from I0022 W1RFNOD/W1RFNODT/NODE_DESC and NODE_ID = same in parent branch",
+											"type": "string"
+										}
+									},
+									"required": [
+										"language",
+										"description"
+									]
+								}
+							},
+							"range": {
+								"description": "The size range within the category. Mapped from I0022 Z1MD_CABNM/W1RFNOD where NODE_LEVEL = 02, and PARENT_NODE_ID = category/code",
+								"type": "array",
+								"items": {
+									"properties": {
+										"sizes": {
+											"description": "Mapped from I0022 Z1MD_CABNM/W1RFNOD where  NODE_LEVEL = 02 and PARENT_NODE_ID = category/code for each Z1MD_W1RFOBJ segment",
+											"type": "array",
+											"items": {
+												"properties": {
+													"size": {
+														"description": "Primary size label. Mapped from I0022/Z1MD_W1RFNOD/Z1MD_W1RFOBJ/Z1MD_W1RFOBJT/",
+														"type": "array",
+														"items": {
+															"properties": {
+																"language": {
+																	"description": "2 digit ISO language codes.Mapped fromI0022/Z1MD_W1RFNOD/Z1MD_W1RFOBJ/Z1MD_W1RFOBJT/SPRAS, where E = EN and NODE_ID = same in parent branch",
+																	"type": "string",
+																	"enum": [
+																		"EN"
+																	]
+																},
+																"description": {
+																	"description": "Mapped from I0022/Z1MD_W1RFNOD/Z1MD_W1RFOBJ/Z1MD_W1RFOBJT/OBJ_DESC and NODE_ID = same in parent branch",
+																	"type": "string"
+																}
+															},
+															"required": [
+																"language",
+																"description"
+															]
+														}
+													},
+													"index": {
+														"description": "Mapped from I0022 Z1MD_W1RFNOD/Z1MD_W1RFOBJ/CSTFLD03",
+														"type": "string"
+													},
+													"position": {
+														"description": "Mapped from I0022 Z1MD_W1RFNOD/Z1MD_W1RFOBJ/CSTFLD04",
+														"type": "string"
+													},
+													"code": {
+														"description": "Used for reconciliation with SAP. Should NOT exposed.Mapped from I0022 Z1MD_W1RFNOD/Z1MD_W1RFOBJ/Z1MD_W1RFOBJT/OBJ_ID",
+														"type": "string"
+													}
+												},
+												"required": [
+													"size",
+													"position",
+													"code"
+												]
+											}
+										},
+										"id": {
+											"description": "Range Code - unique ID that refers to the range independent of language. Mapped from I0022 Z1MD_W1RFNOD/Z1MD_W1RFNODT/NODE_NAME where NODE_LEVEL = 02 and PARENT_NODE_ID = category/code",
+											"type": "string"
+										},
+										"code": {
+											"description": "Used for reconciliation with SAP. Should NOT exposed.Mapped from I0022 Z1MD_W1RFNOD/Z1MD_W1RFNODT/NODE_ID where NODE_LEVEL = 02 and PARENT_NODE_ID = category/code",
+											"type": "string"
+										}
+									},
+									"required": [
+										"id",
+										"code"
+									]
+								}
+							}
+						},
+						"required": [
+							"code",
+							"name",
+							"descriptions"
+						]
+					}
+				}
+			}
+		},
+		"secondarySize": {
+			"description": "Mapped from the Interface I0022 where Z1MD_CABNM/CHARTYP where 2 = Secondary Size",
+			"type": "array",
+			"items": {
+				"properties": {
+					"category": {
+						"description": "Mapped from I0022 Z1MD_CABNM/W1RFNOD where NODE_LEVEL = 01",
+						"type": "object",
+						"properties": {
+							"code": {
+								"description": "Used for reconciliation with SAP. Should NOT exposed.Mapped from I0022 Z1MD_W1RFNOD/Z1MD_W1RFNODT/NODE_ID where NODE_LEVEL = 01",
+								"type": "string"
+							},
+							"name": {
+								"description": "Grouping of SSize ranges to a business category. Mapped from I0022 Z1MD_W1RFNOD/NODE_NAME where NODE_LEVEL = 01",
+								"type": "string"
+							},
+							"descriptions": {
+								"type": "array",
+								"items": {
+									"properties": {
+										"language": {
+											"description": "2 digit ISO language codes.Mapped from I0022 W1RFNOD/W1RFNODT/SPRAS, where E = EN and NODE_ID = same in parent branch",
+											"type": "string",
+											"enum": [
+												"EN"
+											]
+										},
+										"description": {
+											"description": "Mapped from I0022 W1RFNOD/W1RFNODT/NODE_DESC and NODE_ID = same in parent branch",
+											"type": "string"
+										}
+									},
+									"required": [
+										"language",
+										"description"
+									]
+								}
+							},
+							"range": {
+								"description": "The size range within the category. Mapped from I0022 Z1MD_CABNM/W1RFNOD where NODE_LEVEL = 02, and PARENT_NODE_ID = category/code",
+								"type": "array",
+								"items": {
+									"properties": {
+										"sizes": {
+											"description": "Mapped from I0022 Z1MD_CABNM/W1RFNOD where  NODE_LEVEL = 02 and PARENT_NODE_ID = category/code for each Z1MD_W1RFOBJ segment",
+											"type": "array",
+											"items": {
+												"properties": {
+													"size": {
+														"description": "Size label. Mapped from I0022 Z1MD_W1RFNOD/Z1MD_W1RFOBJ/OBJ_NAME",
+														"type": "string"
+													},
+													"index": {
+														"description": "Mapped from I0022 Z1MD_W1RFNOD/Z1MD_W1RFOBJ/CSTFLD03",
+														"type": "string"
+													},
+													"position": {
+														"description": "Mapped from I0022 Z1MD_W1RFNOD/Z1MD_W1RFOBJ/CSTFLD04",
+														"type": "string"
+													},
+													"code": {
+														"description": "Used for reconciliation with SAP. Should NOT exposed.Mapped from I0022 Z1MD_W1RFNOD/Z1MD_W1RFOBJ/Z1MD_W1RFOBJT/OBJ_ID",
+														"type": "string"
+													}
+												},
+												"required": [
+													"size",
+													"position",
+													"code"
+												]
+											}
+										},
+										"id": {
+											"description": "Range Code - unique ID that refers to the range independent of language. .Mapped from I0022 Z1MD_W1RFNOD/Z1MD_W1RFNODT/NODE_NAME where NODE_LEVEL = 02 and PARENT_NODE_ID = category/code",
+											"type": "string"
+										},
+										"code": {
+											"description": "Used for reconciliation with SAP. Should NOT exposed.Mapped from I0022 Z1MD_W1RFNOD/Z1MD_W1RFNODT/NODE_ID where NODE_LEVEL = 02 and PARENT_NODE_ID = category/code",
+											"type": "string"
+										}
+									},
+									"required": [
+										"id",
+										"code"
+									]
+								}
+							}
+						},
+						"required": [
+							"code",
+							"name",
+							"descriptions"
+						]
+					}
+				}
+			}
+		},
+		"flexibleAttributes": {
+			"description": "Product Flexible attributes.Mapped from the Interface I0022 where Z1MD_CABNM/CHARTYP where 3 = Flexible Attributes",
+			"type": "object",
+			"additionalProperties": {
+				"properties": {
+					"category": {
+						"description": "Mapped from I0022 Z1MD_CABNM/W1RFNOD where NODE_LEVEL = 01",
+						"type": "object",
+						"properties": {
+							"code": {
+								"description": "Used for reconciliation with SAP. Should NOT exposed.Mapped from I0022 Z1MD_W1RFNOD/Z1MD_W1RFNODT/NODE_ID where NODE_LEVEL = 01",
+								"type": "string"
+							},
+							"id": {
+								"description": "Attribute Category Code - unique ID that refers to the flexible attribute category independent of language. Mapped from I0022 Z1MD_W1RFNOD/NODE_NAME where NODE_LEVEL = 01",
+								"type": "string"
+							},
+							"descriptions": {
+								"type": "array",
+								"items": {
+									"properties": {
+										"language": {
+											"description": "2 digit ISO language codes.Mapped from I0022 W1RFNOD/W1RFNODT/SPRAS, where E = EN and NODE_ID = same in parent branch",
+											"type": "string",
+											"enum": [
+												"EN"
+											]
+										},
+										"description": {
+											"description": "Mapped from I0022 W1RFNOD/W1RFNODT/NODE_DESC and NODE_ID = same in parent branch",
+											"type": "string"
+										}
+									},
+									"required": [
+										"language",
+										"description"
+									]
+								}
+							},
+							"attributeGroup": {
+								"description": "The size range within the category. Mapped from I0022 Z1MD_CABNM/W1RFNOD where NODE_LEVEL = 02, and PARENT_NODE_ID = category/code",
+								"type": "array",
+								"items": {
+									"properties": {
+										"attribute": {
+											"description": "Mapped from I0022 Z1MD_CABNM/W1RFNOD where  NODE_LEVEL = 02 and PARENT_NODE_ID = category/code for each Z1MD_W1RFOBJ segment",
+											"type": "array",
+											"items": {
+												"properties": {
+													"id": {
+														"description": "Unique ID of the Attribute. Mapped from I0022 Z1MD_W1RFNOD/Z1MD_W1RFOBJ/OBJ_NAME",
+														"type": "string"
+													},
+													"descriptions": {
+														"type": "array",
+														"items": {
+															"properties": {
+																"language": {
+																	"description": "2 digit ISO language codes.Mapped from I0022 W1RFNOD/W1RFOBJ/Z1MD_W1RFOBJT/SPRAS, where E = EN",
+																	"type": "string",
+																	"enum": [
+																		"EN"
+																	]
+																},
+																"description": {
+																	"description": "Mapped from I0022 W1RFNOD/W1RFOBJ/Z1MD_W1RFOBJT/NODE_DESC",
+																	"type": "string"
+																},
+																"code": {
+																	"description": "Used for reconciliation with SAP. Should NOT exposed.Mapped from I0022 Z1MD_W1RFNOD/Z1MD_W1RFOBJ/Z1MD_W1RFOBJT/OBJ_ID",
+																	"type": "string"
+																}
+															},
+															"required": [
+																"language",
+																"description",
+																"code"
+															]
+														}
+													}
+												},
+												"required": [
+													"id",
+													"descriptions"
+												]
+											}
+										},
+										"id": {
+											"description": "Attribute Group Code - unique ID that refers to the flxible attribute groups independent of language. Mapped from I0022 Z1MD_W1RFNOD/Z1MD_W1RFNODT/NODE_NAME where NODE_LEVEL = 02 and PARENT_NODE_ID = category/code",
+											"type": "string"
+										},
+										"code": {
+											"description": "Used for reconciliation with SAP. Should NOT exposed.Mapped from I0022 Z1MD_W1RFNOD/Z1MD_W1RFNODT/NODE_ID where NODE_LEVEL = 02 and PARENT_NODE_ID = category/code",
+											"type": "string"
+										},
+										"descriptions": {
+											"description": "Mapped from I0022 Z1MD_W1RFNOD/Z1MD_W1RFNODT-segment where NODE_LEVEL = 02 and PARENT_NODE_ID = category/code",
+											"type": "array",
+											"items": {
+												"properties": {
+													"language": {
+														"description": "2 digit ISO language codes.Mapped from I0022 W1RFNOD/W1RFNODT/SPRAS, where E = EN",
+														"type": "string",
+														"enum": [
+															"EN"
+														]
+													},
+													"description": {
+														"description": "Mapped from I0022 W1RFNOD/W1RFNODT/NODE_DESC",
+														"type": "string"
+													}
+												},
+												"required": [
+													"language",
+													"description"
+												]
+											}
+										}
+									},
+									"required": [
+										"id",
+										"code",
+										"descriptions"
+									]
+								}
+							}
+						},
+						"required": [
+							"code",
+							"id",
+							"descriptions"
+						]
+					}
+				}
+			}
+		}
+	}
+}

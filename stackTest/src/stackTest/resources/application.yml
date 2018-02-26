@@ -13,9 +13,6 @@ mq:
   queueManager: AZMQES01
   channel: CONNECT.SVRCONN
   port: 9414
-security:
-  user:
-    name: mfs
 wait:
   time: 15
 ---
@@ -28,7 +25,7 @@ spring:
       username: botman
       database: dev-es-0001
       authentication-database: admin
-      collectionName: Product_V2
+      collectionName: Product_V3_05
 product:
   endpoint: http://product-service.dev.platform.mnscorp.net
 mq:
@@ -43,7 +40,7 @@ spring:
       username: botman
       database: stage-es-0001
       authentication-database: admin
-      collectionName: Product_V1
+      collectionName: Product_v3_03
 product:
   endpoint: http://product-service-stage.dev.platform.mnscorp.net
 mq:

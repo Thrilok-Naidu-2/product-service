@@ -13,6 +13,8 @@ import org.junit.After;
 import org.junit.Before;
 import org.junit.Test;
 import org.junit.runner.RunWith;
+import org.skyscreamer.jsonassert.JSONAssert;
+import org.skyscreamer.jsonassert.JSONCompareMode;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -32,8 +34,6 @@ import static com.marksandspencer.stack.helper.FileUtils.getDocumentFromFile;
 import static com.marksandspencer.stack.helper.FileUtils.getJsonFromFile;
 import static com.marksandspencer.stack.helper.FileUtils.serialize;
 import static com.marksandspencer.stack.helper.JsonUtil.getJsonFromHttpResponse;
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
 
 @RunWith(SpringRunner.class)
@@ -144,7 +144,10 @@ public class StackTest {
 
     private void assertExpectedNotInDatabase() {
         final ProductPlaceholder product = productRepository.findOne(expectedId);
-        assertNull(product);
+        if (product != null) {
+            System.out.println("WARNING: Product '" + product.getProductId() + "' left in db, probably from previous failed test. This should not have happened, please investigate the reason... Deleting now ...");
+            productRepository.delete(expectedId);
+        }
     }
 
     private void assertResponseAsExpected() throws IOException {
@@ -158,7 +161,8 @@ public class StackTest {
 
     private void assertResponseFieldsAsExpected() throws IOException {
         final JsonNode json = getJsonFromHttpResponse(response);
-        assertEquals(expected, json);
+        //  No extra attributes, and non-strict array ordering
+        JSONAssert.assertEquals(expected.toString(), json.toString(), JSONCompareMode.NON_EXTENSIBLE);
     }
 
     private boolean isResponseStatusSuccess() {

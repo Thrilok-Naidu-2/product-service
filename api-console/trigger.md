@@ -9,3 +9,4 @@
 * trigger for npm cache command
 * triggering production redeploy
 * trigger with path fix
+* nexus repo

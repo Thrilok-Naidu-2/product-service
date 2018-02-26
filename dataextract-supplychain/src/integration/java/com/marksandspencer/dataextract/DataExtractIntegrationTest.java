@@ -1,12 +1,14 @@
 package com.marksandspencer.dataextract;
 
 import com.marksandspencer.dataextract.configuration.ProductConfig;
+import com.marksandspencer.dataextract.configuration.UserConfig;
 import com.marksandspencer.dataextract.domain.DataExtractStatus;
 import com.marksandspencer.dataextract.domain.ExtractStatus;
 import com.marksandspencer.dataextract.domain.Product;
 import com.marksandspencer.dataextract.repository.DataExtractStatusRepository;
 import com.marksandspencer.dataextract.repository.ProductRepository;
 import com.marksandspencer.dataextract.testutils.ProductFactory;
+import io.restassured.RestAssured;
 import io.restassured.module.jsv.JsonSchemaValidator;
 import io.restassured.parsing.Parser;
 import io.restassured.response.ValidatableResponse;
@@ -32,6 +34,7 @@ import static com.marksandspencer.dataextract.configuration.Constant.EXTRACT_NAM
 import static com.marksandspencer.dataextract.domain.ExtractStatus.COMPLETED;
 import static com.marksandspencer.dataextract.domain.ExtractStatus.FAILED;
 import static com.marksandspencer.dataextract.domain.ExtractStatus.STARTED;
+import static io.restassured.RestAssured.basic;
 import static io.restassured.RestAssured.when;
 import static java.time.temporal.ChronoUnit.HOURS;
 import static org.hamcrest.CoreMatchers.is;
@@ -100,10 +103,14 @@ public class DataExtractIntegrationTest {
     @Value("${blob.blobName}")
     private String blobName;
 
+    @Autowired
+    protected UserConfig userConfig;
+
     private Product testProduct;
 
     @Before
     public void setup() {
+        setAuthentication();
         buildTestFixture();
     }
 
@@ -222,6 +229,11 @@ public class DataExtractIntegrationTest {
     private void buildTestFixture() {
         createTestProduct();
         ensureStatusEmpty();
+    }
+
+    protected void setAuthentication() {
+        final UserConfig.User user = userConfig.getUser();
+        RestAssured.authentication = basic(user.getName(), user.getPassword());
     }
 
     private void createTestProduct() {

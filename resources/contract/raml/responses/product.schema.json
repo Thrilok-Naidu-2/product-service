@@ -75,7 +75,7 @@
           "description": "Defines the Merchadise category link. Mapping I0016/ArticleHeader/MerchandiseCat - just ue code for now",
           "maxLength": 12
         },
-        "createdTimestamp": {
+        "lastUpdatedSource": {
           "type": "string",
           "description": "Mapping I0016/Header/CreatedTimestamp. Date & time in UTC time zone and in ISO 8601 format. Example: 2017-08-31T10:11:12.345Z",
           "format": "date-time"
@@ -318,7 +318,7 @@
             },
             "activationDate": {
               "type": "string",
-              "format": "date",
+              "format": "full-date",
               "description": "Date at which the planned status is expected to take effect."
             }
           },
@@ -704,21 +704,26 @@
             ]
           }
         },
-          "storeDisplaySales": {
-            "description": "defines attributes for the store display or means of sale",
-            "type": "object",
-            "properties": {
-              "displayMethod": {
-                "description": "how a given product is displayed (i.e. in single units or as straight on tray). I0016/ArticleHeader/Article/DisplayMethod 1-Unit, 2-DisplayPack (tray)",
-                "type": "string",
-                "enum": [
-                  "Unit",
-                  "DisplayPack",
-                  "NotDefined"
-                ]
-              }
+        "suspendedDate": {
+          "description": "Date when the product moved from status 5 (LIVE) to 6 (SUSPENDED). Mapping from I0016/ArticleHeader/Article/SuspendedDate",
+          "type": "string",
+          "format": "full-date"
+        },
+        "storeDisplaySales": {
+          "description": "defines attributes for the store display or means of sale",
+          "type": "object",
+          "properties": {
+            "displayMethod": {
+              "description": "how a given product is displayed (i.e. in single units or as straight on tray). I0016/ArticleHeader/Article/DisplayMethod 1-Unit, 2-DisplayPack (tray)",
+              "type": "string",
+              "enum": [
+                "Unit",
+                "DisplayPack",
+                "NotDefined"
+              ]
             }
-          },
+          }
+        },
         "freshChilled": {
           "type": "object",
           "properties": {
@@ -742,6 +747,19 @@
               ]
             }
           }
+        },
+        "customs": {
+          "description": "mports and exports of trade items typically require classification codes to determine appropriate duties and tariffs e.g. CommodityCode (CCN)",
+          "type": "object",
+          "properties": {
+            "commodityCode": {
+              "description": "The value for an associated import classification type.. CCN. Mapping I0016/Header/Article/CommodityCode\r\n",
+              "type": "string"
+            }
+          },
+          "required": [
+            "commodityCode"
+          ]
         }
       }
     }
@@ -768,8 +786,8 @@
         "merchandiseCat": {
           "$ref": "#/definitions/product/definitions/merchandiseCat"
         },
-        "createdTimestamp": {
-          "$ref": "#/definitions/product/definitions/createdTimestamp"
+        "lastUpdatedSource": {
+          "$ref": "#/definitions/product/definitions/lastUpdatedSource"
         },
         "barcodes": {
           "$ref": "#/definitions/product/definitions/barcodes"
@@ -782,6 +800,9 @@
         },
         "productType": {
           "$ref": "#/definitions/product/definitions/productType"
+        },
+        "suspendedDate": {
+          "$ref": "#/definitions/product/definitions/suspendedDate"
         },
         "strokeNumber": {
           "$ref": "#/definitions/product/definitions/strokeNumber"
@@ -836,11 +857,14 @@
         },
         "freshChilled": {
           "$ref": "#/definitions/product/definitions/freshChilled"
+        },
+        "customs": {
+          "$ref": "#/definitions/product/definitions/customs"
         }
       },
       "required": [
         "productId",
-        "createdTimestamp",
+        "lastUpdatedSource",
         "productCategory",
         "parentProductId",
         "productType",

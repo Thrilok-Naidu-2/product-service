@@ -1,5 +1,6 @@
 package com.marksandspencer.product.factory;
 
+import com.marksandspencer.product.domain.Customs;
 import com.marksandspencer.product.domain.FreshChilled;
 import com.marksandspencer.product.domain.Group;
 import com.marksandspencer.product.domain.Product;
@@ -18,6 +19,7 @@ import org.springframework.data.domain.PageImpl;
 
 import java.time.Instant;
 import java.time.LocalDate;
+import java.time.Month;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -243,7 +245,7 @@ public class ProductFactory {
 		product.setHierarchyLevel8("G10-1000T");
 		product.setColourCode(COLOUR_CODE);
 		product.setAssortmentListType(ProductEnums.AssortmentListType.OUTLET);
-        product.setCreatedTimestamp(getFormattedTimestamp());
+        product.setLastUpdatedSource(getFormattedTimestamp());
         final Product.ConsumerInformation consumerInformation = new Product.ConsumerInformation();
         consumerInformation.setAlcoholPercentage(0.0);
         product.setConsumerInformation(consumerInformation);
@@ -288,6 +290,10 @@ public class ProductFactory {
 		freshChilled.setTypeCode(false);
 		freshChilled.setCatchweightType(ProductEnums.CatchweightType.CATCHWEIGHT);
 		product.setFreshChilled(freshChilled);
+		product.setSuspendedDate(LocalDate.of(2016, Month.SEPTEMBER, 27));
+		final Customs customs = new Customs();
+		customs.setCommodityCode("1904101000");
+		product.setCustoms(customs);
 		return product;
 	}
 

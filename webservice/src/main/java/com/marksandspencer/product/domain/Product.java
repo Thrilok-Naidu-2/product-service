@@ -33,7 +33,7 @@ import java.util.List;
         "status",
         "assortmentListType",
         "productType",
-        "createdTimestamp",
+        "lastUpdatedSource",
         "strokeNumber",
         "barcodeIndicator",
         "hierarchyLevel8",
@@ -51,7 +51,9 @@ import java.util.List;
         "strokeDesc",
         "storeDisplaySales",
         "productRestrictions",
-        "freshChilled"
+        "freshChilled",
+        "suspendedDate",
+        "customs"
         })
 /*
  The @Field annotations are the field names in the Mongo database we want to interact with.
@@ -83,7 +85,7 @@ public class Product {
 
     @JsonProperty
     @JsonSerialize(using = CustomInstantIsoSerializer.class)
-    private Instant createdTimestamp;
+    private Instant lastUpdatedSource;
 
     @JsonProperty(value = "productDescriptions")
     private List<ProductDescription> productDescriptions;
@@ -154,6 +156,13 @@ public class Product {
     @JsonProperty
     private FreshChilled freshChilled;
 
+    @JsonProperty
+    @JsonSerialize(using = CustomLocalDateIsoSerializer.class)
+    private LocalDate suspendedDate;
+
+    @JsonProperty
+    private Customs customs;
+
     public ProductGroups getGroups() {
         return groups;
     }
@@ -210,12 +219,12 @@ public class Product {
         this.productCategory = productCategory;
     }
 
-    public Instant getCreatedTimestamp() {
-        return createdTimestamp;
+    public Instant getLastUpdatedSource() {
+        return lastUpdatedSource;
     }
 
-    public void setCreatedTimestamp(final Instant createdTimestamp) {
-        this.createdTimestamp = createdTimestamp;
+    public void setLastUpdatedSource(final Instant lastUpdatedSource) {
+        this.lastUpdatedSource = lastUpdatedSource;
     }
 
     public List<ProductDescription> getProductDescriptions() {
@@ -378,6 +387,22 @@ public class Product {
         this.freshChilled = freshChilled;
     }
 
+    public LocalDate getSuspendedDate() {
+        return suspendedDate;
+    }
+
+    public void setSuspendedDate(final LocalDate suspendedDate) {
+        this.suspendedDate = suspendedDate;
+    }
+
+    public Customs getCustoms() {
+        return customs;
+    }
+
+    public void setCustoms(final Customs customs) {
+        this.customs = customs;
+    }
+
     @Override
     public boolean equals(final Object o) {
         if (this == o) {
@@ -397,7 +422,7 @@ public class Product {
                 .append(assortmentListType, product.assortmentListType)
                 .append(merchandiseCat, product.merchandiseCat)
                 .append(productCategory, product.productCategory)
-                .append(createdTimestamp, product.createdTimestamp)
+                .append(lastUpdatedSource, product.lastUpdatedSource)
                 .append(productDescriptions, product.productDescriptions)
                 .append(barcodes, product.barcodes)
                 .append(status, product.status)
@@ -419,6 +444,8 @@ public class Product {
                 .append(storeDisplaySales, product.storeDisplaySales)
                 .append(productRestrictions, product.productRestrictions)
                 .append(freshChilled, product.freshChilled)
+                .append(suspendedDate, product.suspendedDate)
+                .append(customs, product.customs)
                 .isEquals();
     }
 
@@ -431,7 +458,7 @@ public class Product {
                 .append(assortmentListType)
                 .append(merchandiseCat)
                 .append(productCategory)
-                .append(createdTimestamp)
+                .append(lastUpdatedSource)
                 .append(productDescriptions)
                 .append(barcodes)
                 .append(status)
@@ -453,6 +480,8 @@ public class Product {
                 .append(storeDisplaySales)
                 .append(productRestrictions)
                 .append(freshChilled)
+                .append(suspendedDate)
+                .append(customs)
                 .toHashCode();
     }
 
@@ -466,7 +495,7 @@ public class Product {
                 + ", assortmentListType='" + assortmentListType + '\''
                 + ", merchandiseCat='" + merchandiseCat + '\''
                 + ", productCategory='" + productCategory + '\''
-                + ", createdTimestamp=" + createdTimestamp
+                + ", lastUpdatedSource=" + lastUpdatedSource
                 + ", barcodes='" + barcodes + '\''
                 + ", status='" + status + '\''
                 + ", strokeNumber='" + strokeNumber + '\''
@@ -487,6 +516,8 @@ public class Product {
                 + ", storeDisplaySales" + storeDisplaySales + '\''
                 + ", productRestrictions" + productRestrictions + '\''
                 + ", freshChilled" + freshChilled + '\''
+                + ", suspendedDate" + suspendedDate + '\''
+                + ", customs" + customs + '\''
                 + '}';
     }
 

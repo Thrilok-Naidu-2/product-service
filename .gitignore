@@ -55,3 +55,5 @@ api-console/node_modules
 /infra/helm/product-service-jmsbridge/credentials_dev.yaml
 /infra/helm/product-service-jmsbridge/credentials_prod.yaml
 /infra/helm/product-service-jmsbridge/credentials_stage.yaml
+jmeter/.gradle
+jmeter/build

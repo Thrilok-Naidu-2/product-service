@@ -57,6 +57,7 @@
                 <BaseUoM>EA</BaseUoM>
                 <BaseUoMISO>EA</BaseUoMISO>
                 <DocSheetsNo>000</DocSheetsNo>
+                <CommodityCode>1904101000</CommodityCode>
                 <PurchValueKey>3</PurchValueKey>
                 <NetWeight>0.000</NetWeight>
                 <TransportationGroup>Z001</TransportationGroup>
@@ -168,6 +169,7 @@
                 <StrokeCategory />
                 <KwInd />
                 <HazChemInd />
+                <SuspendedDate>20160927</SuspendedDate>
                 <Characteristic>
                     <Function>005</Function>
                     <CharacteristicName>PSIZEL</CharacteristicName>

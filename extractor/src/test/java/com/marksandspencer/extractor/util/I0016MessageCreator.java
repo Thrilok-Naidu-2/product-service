@@ -8,22 +8,45 @@ import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 
-public class I0016MessageCreatorHelper {
+public class I0016MessageCreator {
     private static final String BARCODE_SHORT = "12345";
 
     private static final String BARCODE_MED = "12345678";
 
     private static final String BARCODE_LONG = "1231231231231";
 
-    public static I0016Message createBareMinimumI0016Message() {
+    private static final String CREATED_ON = "20110217";
+
+    private static final String CREATED_AT = "2017-03-14T13:23:03";
+
+    private static final String MESSAGE_ID = "58C5FE66B1B62510E10080000A9020E8";
+
+    private static final String IDOC_NUM = "0000000011600593";
+
+	private static final String DEMAND_PLANNING_COUNTRY_VALID = "Z102";
+
+	public static I0016Message createBareMinimumI0016Message() {
         return createBareMinimumI0016MessageWithGivenArticleNumber("000000898");
     }
 
     public static I0016Message createBareMinimumI0016MessageWithGivenArticleNumber(String articleNo) {
         final I0016Message message = new I0016Message();
+
         final I0016Message.Header header = new I0016Message.Header();
+        header.setMessageId(MESSAGE_ID);
+        header.setCreatedAt(CREATED_AT);
+        message.setHeader(header);
+
+        final I0016Message.IntegrationExtension integrationExtension = new I0016Message.IntegrationExtension();
+        integrationExtension.setiDocNum(IDOC_NUM);
+        header.setIntegrationExtension(integrationExtension);
+
         final I0016Message.Payload payload = new I0016Message.Payload();
+        message.setPayload(payload);
+
         final I0016Message.ArticleHeader articleHeader = new I0016Message.ArticleHeader();
+        payload.setArticleHeader(articleHeader);
+
         final List<I0016Message.Article> articleList = new ArrayList<>(1);
         final I0016Message.Article article = createBareMinimumArticle(articleNo);
         articleList.add(article);
@@ -31,10 +54,7 @@ public class I0016MessageCreatorHelper {
         articleHeader.setParentArticleNo("000000000021200085");
         articleHeader.setMerchandiseCat("A51020102");
         articleHeader.setArticleType("Z001");
-        payload.setArticleHeader(articleHeader);
-        message.setPayload(payload);
-        header.setCreatedAt("2017-03-14T13:23:03");
-        message.setHeader(header);
+
         return message;
     }
 
@@ -58,6 +78,8 @@ public class I0016MessageCreatorHelper {
         article.setPeriodIndicator("M");
         article.setTotalShelfLife("10");
         article.setSite(createDemandPlanning());
+        article.setCommodityCode("1904101000");
+        article.setCreatedOn(CREATED_ON);
         return article;
     }
 
@@ -90,6 +112,16 @@ public class I0016MessageCreatorHelper {
         return demandPlanning;
     }
 
+    // TODO - should createDemandPlanning() above be return valid demand planning sites?
+    // ie. demand planning sites that will be parsed by the parser
+    public static List<I0016Message.Site> createValidDemandPlanningList() {
+        final List<I0016Message.Site> demandPlanningList = new ArrayList<>();
+
+        demandPlanningList.add(createValidDemandPlanning());
+
+        return demandPlanningList;
+    }
+
     public static List<I0016Message.Uom> createUomList() {
         final List<I0016Message.Uom> uomList = new ArrayList<>(1);
         final I0016Message.Uom uom = new I0016Message.Uom();
@@ -117,5 +149,9 @@ public class I0016MessageCreatorHelper {
         articleDescription.setLangKeyIso("EN");
         articleDescriptionList.add(articleDescription);
         return articleDescriptionList;
+    }
+
+    private static I0016Message.Site createValidDemandPlanning() {
+        return new I0016Message.Site(DEMAND_PLANNING_COUNTRY_VALID, "ND", "20161114");
     }
 }

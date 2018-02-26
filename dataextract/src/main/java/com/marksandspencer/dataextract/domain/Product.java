@@ -7,6 +7,7 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.marksandspencer.utils.json.serializer.CustomInstantIsoDeserializer;
 import com.marksandspencer.utils.json.serializer.CustomInstantIsoSerializer;
+import com.marksandspencer.utils.json.serializer.CustomLocalDateIsoDeserializer;
 import com.marksandspencer.utils.json.serializer.CustomLocalDateIsoSerializer;
 import org.apache.commons.lang.builder.ToStringBuilder;
 import org.apache.commons.lang3.builder.EqualsBuilder;
@@ -22,6 +23,7 @@ import java.util.List;
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @JsonPropertyOrder({
         "productId",
+        "lastUpdatedSource",
         "productDescriptions",
         "productCategory",
         "parentProductId",
@@ -30,7 +32,6 @@ import java.util.List;
         "status",
         "assortmentListType",
         "productType",
-        "createdTimestamp",
         "strokeNumber",
         "barcodeIndicator",
         "hierarchyLevel8",
@@ -38,7 +39,7 @@ import java.util.List;
         "colourDesc",
         "alcoholPercentage",
         "productRestrictions",
-        "productCustomTax",
+        "customs",
         "size",
         "ecomExclusive",
         "season",
@@ -48,7 +49,8 @@ import java.util.List;
         "groups",
         "strokeDesc",
 		"storeDisplaySales",
-        "freshChilled"
+        "freshChilled",
+        "suspendedDate",
         })
 @Document(collection = "#{applicationConfig.getCollectionName()}")
 public class Product {
@@ -76,7 +78,7 @@ public class Product {
     @JsonProperty
     @JsonSerialize(using = CustomInstantIsoSerializer.class)
     @JsonDeserialize(using = CustomInstantIsoDeserializer.class)
-    private Instant createdTimestamp;
+    private Instant lastUpdatedSource;
 
     @JsonProperty
     private Barcodes barcodes;
@@ -103,7 +105,7 @@ public class Product {
     private String colourDesc;
 
     @JsonProperty
-    private ProductCustomTax productCustomTax;
+    private Customs customs;
 
     @JsonProperty
     private List<Product.Description> productDescriptions;
@@ -158,6 +160,11 @@ public class Product {
     @JsonProperty
     private FreshChilled freshChilled;
 
+    @JsonProperty
+    @JsonSerialize(using = CustomLocalDateIsoSerializer.class)
+    @JsonDeserialize(using = CustomLocalDateIsoDeserializer.class)
+    private LocalDate suspendedDate;
+
     public ProductEnums.BaseTradeItemFormat getBaseTradeItemFormat() {
         return baseTradeItemFormat;
     }
@@ -207,12 +214,12 @@ public class Product {
         this.productCategory = productCategory;
     }
 
-    public Instant getCreatedTimestamp() {
-        return createdTimestamp;
+    public Instant getLastUpdatedSource() {
+        return lastUpdatedSource;
     }
 
-    public void setCreatedTimestamp(final Instant createdTimestamp) {
-        this.createdTimestamp = createdTimestamp;
+    public void setLastUpdatedSource(final Instant lastUpdatedSource) {
+        this.lastUpdatedSource = lastUpdatedSource;
     }
 
     public List<Description> getProductDescriptions() {
@@ -263,12 +270,12 @@ public class Product {
         this.colourCode = colourCode;
     }
 
-    public ProductCustomTax getProductCustomTax() {
-        return productCustomTax;
+    public Customs getCustoms() {
+        return customs;
     }
 
-    public void setProductCustomTax(final ProductCustomTax productCustomTax) {
-        this.productCustomTax = productCustomTax;
+    public void setCustoms(final Customs customs) {
+        this.customs = customs;
     }
 
     public ConsumerInformation getConsumerInformation() {
@@ -375,6 +382,14 @@ public class Product {
         this.freshChilled = freshChilled;
     }
 
+    public LocalDate getSuspendedDate() {
+        return suspendedDate;
+    }
+
+    public void setSuspendedDate(final LocalDate suspendedDate) {
+        this.suspendedDate = suspendedDate;
+    }
+
     @Override
 	public boolean equals(final Object o) {
 		if (this == o) {
@@ -394,7 +409,7 @@ public class Product {
                 .append(assortmentListType, product.assortmentListType)
                 .append(merchandiseCat, product.merchandiseCat)
                 .append(productCategory, product.productCategory)
-                .append(createdTimestamp, product.createdTimestamp)
+                .append(lastUpdatedSource, product.lastUpdatedSource)
                 .append(barcodes, product.barcodes)
                 .append(status, product.status)
                 .append(strokeNumber, product.strokeNumber)
@@ -402,7 +417,7 @@ public class Product {
                 .append(hierarchyLevel8, product.hierarchyLevel8)
                 .append(colourCode, product.colourCode)
                 .append(colourDesc, product.colourDesc)
-                .append(productCustomTax, product.productCustomTax)
+                .append(customs, product.customs)
                 .append(productDescriptions, product.productDescriptions)
                 .append(consumerInformation, product.consumerInformation)
                 .append(productRestrictions, product.productRestrictions)
@@ -417,6 +432,7 @@ public class Product {
                 .append(strokeDesc, product.strokeDesc)
                 .append(storeDisplaySales, product.storeDisplaySales)
                 .append(freshChilled, product.freshChilled)
+                .append(suspendedDate, product.suspendedDate)
                 .isEquals();
     }
 
@@ -429,7 +445,7 @@ public class Product {
                 .append(assortmentListType)
                 .append(merchandiseCat)
                 .append(productCategory)
-                .append(createdTimestamp)
+                .append(lastUpdatedSource)
                 .append(barcodes)
                 .append(status)
                 .append(strokeNumber)
@@ -437,7 +453,7 @@ public class Product {
                 .append(hierarchyLevel8)
                 .append(colourCode)
                 .append(colourDesc)
-                .append(productCustomTax)
+                .append(customs)
                 .append(productDescriptions)
                 .append(consumerInformation)
                 .append(productRestrictions)
@@ -452,6 +468,7 @@ public class Product {
                 .append(strokeDesc)
                 .append(storeDisplaySales)
                 .append(freshChilled)
+                .append(suspendedDate)
                 .toHashCode();
     }
 
@@ -464,7 +481,7 @@ public class Product {
                 + ", assortmentListType='" + assortmentListType + '\''
                 + ", merchandiseCat='" + merchandiseCat + '\''
                 + ", productCategory='" + productCategory + '\''
-                + ", createdTimestamp=" + createdTimestamp
+                + ", lastUpdatedSource=" + lastUpdatedSource
                 + ", barcodes=" + barcodes
                 + ", status='" + status + '\''
                 + ", strokeNumber='" + strokeNumber + '\''
@@ -472,7 +489,7 @@ public class Product {
                 + ", hierarchyLevel8='" + hierarchyLevel8 + '\''
                 + ", colourCode='" + colourCode + '\''
                 + ", colourDesc='" + colourDesc + '\''
-                + ", productCustomTax=" + productCustomTax
+                + ", customs=" + customs
                 + ", productDescriptions=" + productDescriptions
                 + ", consumerInformation='" + consumerInformation + '\''
                 + ", productRestrictions=" + productRestrictions + '\''
@@ -487,6 +504,7 @@ public class Product {
                 + ", strokeDesc='" + strokeDesc + '\''
                 + ", storeDisplaySales='" + storeDisplaySales + '\''
                 + ", freshChilled='" + freshChilled + '\''
+                + ", suspendedDate='" + suspendedDate + '\''
                 + '}';
     }
 

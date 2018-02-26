@@ -22,6 +22,9 @@ public class I0016Message {
         @XStreamAlias("MessageId")
         private String messageId;
 
+        @XStreamAlias("IntegrationExtension")
+        private IntegrationExtension integrationExtension;
+
         public String getCreatedAt() {
             return createdAt;
         }
@@ -36,6 +39,28 @@ public class I0016Message {
 
         public void setMessageId(final String messageId) {
             this.messageId = messageId;
+        }
+
+        public IntegrationExtension getIntegrationExtension() {
+            return integrationExtension;
+        }
+
+        public void setIntegrationExtension(final IntegrationExtension integrationExtension) {
+            this.integrationExtension = integrationExtension;
+        }
+    }
+
+    public static class IntegrationExtension {
+
+        @XStreamAlias("IDocNum")
+        private String iDocNum;
+
+        public String getiDocNum() {
+            return iDocNum;
+        }
+
+        public void setiDocNum(final String iDocNum) {
+            this.iDocNum = iDocNum;
         }
     }
 
@@ -118,6 +143,9 @@ public class I0016Message {
 
         @XStreamAlias("ArticleCategory")
         private String articleCategory;
+
+        @XStreamAlias("CreatedOn")
+        private String createdOn;
 
         @XStreamAlias("NetWeight")
         private String netWeight;
@@ -210,6 +238,9 @@ public class I0016Message {
         @XStreamAlias("TillCardInd")
         private String tillCardInd;
 
+        @XStreamAlias("SuspendedDate")
+        private String suspendedDate;
+
         public String getOrderType() {
             return orderType;
         }
@@ -232,6 +263,14 @@ public class I0016Message {
 
         public void setArticleCategory(final String articleCategory) {
             this.articleCategory = articleCategory;
+        }
+
+        public String getCreatedOn() {
+            return createdOn;
+        }
+
+        public void setCreatedOn(final String createdOn) {
+            this.createdOn = createdOn;
         }
 
         public String getNetWeight() {
@@ -482,6 +521,14 @@ public class I0016Message {
         public void setTillCardInd(final String tillCardInd) {
             this.tillCardInd = tillCardInd;
         }
+
+        public String getSuspendedDate() {
+            return suspendedDate;
+        }
+
+        public void setSuspendedDate(final String suspendedDate) {
+            this.suspendedDate = suspendedDate;
+        }
     }
 
     public static class Ean {
@@ -515,7 +562,6 @@ public class I0016Message {
 
         @XStreamAlias("LangKeyISO")
         private String langKeyIso;
-
 
 
         public String getUoMArticleDesc() {
@@ -969,7 +1015,6 @@ public class I0016Message {
     }
 
 
-
     public Header getHeader() {
         return header;
     }
@@ -987,22 +1032,22 @@ public class I0016Message {
     }
 
     public static class Season {
-		@XStreamAlias("Season")
-		private String season;
+        @XStreamAlias("Season")
+        private String season;
 
-		@JsonProperty
-		@XStreamAlias("SeasonYear")
-		private String seasonYear;
+        @JsonProperty
+        @XStreamAlias("SeasonYear")
+        private String seasonYear;
 
-		public Season(final String season, final String year) {
-			this.setSeason(season);
-			this.setSeasonYear(year);
+        public Season(final String season, final String year) {
+            this.setSeason(season);
+            this.setSeasonYear(year);
 
-		}
+        }
 
-		public String toString() {
-			return  getSeason() + getSeasonYear();
-		}
+        public String toString() {
+            return getSeason() + getSeasonYear();
+        }
 
         public String getSeason() {
             return season;

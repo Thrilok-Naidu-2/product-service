@@ -1,7 +1,7 @@
 package com.marksandspencer.product.controller;
 
 import com.marksandspencer.product.configuration.ProductConfig;
-import com.marksandspencer.product.configuration.SecurityConfig;
+import com.marksandspencer.product.configuration.UserConfig;
 import io.restassured.RestAssured;
 import io.restassured.config.RestAssuredConfig;
 import io.restassured.config.SSLConfig;
@@ -30,7 +30,7 @@ public class ExceptionControllerTest {
     private ProductConfig productConfig;
 
     @Autowired
-    private SecurityConfig securityConfig;
+    private UserConfig userConfig;
 
     @LocalServerPort
     private int port;
@@ -46,7 +46,7 @@ public class ExceptionControllerTest {
     @Before
     public void setup() {
         path = productConfig.getEndpoint() + ":" + port + "/api";
-        final SecurityConfig.User user = securityConfig.getUser();
+        final UserConfig.User user = userConfig.getUser();
         RestAssured.authentication = basic(user.getName(), user.getPassword());
     }
 

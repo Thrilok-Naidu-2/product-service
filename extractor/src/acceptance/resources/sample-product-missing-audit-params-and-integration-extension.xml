@@ -1,43 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <ns0:MnSDocument xmlns:ns0="marksspencer.com/is/2009/schemas/envelope/">
     <ns0:Header>
-        <MessageId>58C5FE66B1B62510E10080000A9020E8</MessageId>
-        <CorrelationId>0000000011600593</CorrelationId>
-        <CreatedTimestamp>2017-03-15T13:23:03</CreatedTimestamp>
         <SourceApplicationName>SAP</SourceApplicationName>
         <InterfaceId>I016</InterfaceId>
         <InterfaceName>Article Master Distribution</InterfaceName>
         <PayloadName>Article Update</PayloadName>
         <BatchMessageCount>1</BatchMessageCount>
         <BatchRecordCount>1</BatchRecordCount>
-        <ns0:IntegrationExtension>
-            <Extension name="" />
-            <TableName>EDI_DC40</TableName>
-            <Client>400</Client>
-            <IDocNum>0000000011600593</IDocNum>
-            <SAPIDocRel>731</SAPIDocRel>
-            <IDocStatus>30</IDocStatus>
-            <Direction>1</Direction>
-            <OutputMode>4</OutputMode>
-            <BasicTypeName>ZMDB_ARTMAS05</BasicTypeName>
-            <MessageType>ARTMAS</MessageType>
-            <SenderPort>SAPFCI</SenderPort>
-            <SenderPartnerType>LS</SenderPartnerType>
-            <SenderPartnerNum>FCICLNT400</SenderPartnerNum>
-            <ReceiverPort>FXICLNT470</ReceiverPort>
-            <ReceiverPartnerType>LS</ReceiverPartnerType>
-            <ReceiverPartnerNum>FXICLNT470</ReceiverPartnerNum>
-            <CreationDate>20170314</CreationDate>
-            <CreationTime>132303</CreationTime>
-            <Serialization>20170314132303</Serialization>
-            <MessageID>0000000011600593</MessageID>
-        </ns0:IntegrationExtension>
     </ns0:Header>
     <ns0:Payload>
         <ns0:ArticleHeader>
             <ParentArticleNo>000000000021200085</ParentArticleNo>
             <ArticleType>Z002</ArticleType>
-            <MerchandiseCat>A51020101</MerchandiseCat>
+            <MerchandiseCat>A51020102</MerchandiseCat>
             <ArticleCategory>01</ArticleCategory>
             <CharProf>ZSDIML</CharProf>
             <BasicViewInd>X</BasicViewInd>
@@ -50,15 +25,16 @@
                 <Function>005</Function>
                 <ArticleNo>000000000021200085</ArticleNo>
                 <ArticleCategory>01</ArticleCategory>
-                <CreatedOn>20100217</CreatedOn>
+                <CreatedOn>20110217</CreatedOn>
                 <CreatedBy>P1190726</CreatedBy>
-                <LastChange>20170304</LastChange>
+                <LastChange>20170314</LastChange>
                 <ChangedBy>P9122786</ChangedBy>
                 <BaseUoM>EA</BaseUoM>
                 <BaseUoMISO>EA</BaseUoMISO>
                 <DocSheetsNo>000</DocSheetsNo>
+                <CommodityCode>1904101000</CommodityCode>
                 <PurchValueKey>3</PurchValueKey>
-                <NetWeight>1.000</NetWeight>
+                <NetWeight>0.000</NetWeight>
                 <TransportationGroup>Z001</TransportationGroup>
                 <QtyGRSlips>0.000</QtyGRSlips>
                 <Season>SP10</Season>
@@ -111,7 +87,7 @@
                 <PackMatMaxHeight>0.000</PackMatMaxHeight>
                 <QuarantinePeriod>0</QuarantinePeriod>
                 <SegregationCode>00</SegregationCode>
-                <OrderType>02</OrderType>
+                <OrderType>D </OrderType>
                 <AlcoholPercentage>0.0</AlcoholPercentage>
                 <Facing>00</Facing>
                 <Front>0</Front>
@@ -131,7 +107,7 @@
                 <SecSizeIndex />
                 <BuyingRatio>1</BuyingRatio>
                 <CoreNewness>02</CoreNewness>
-                <TillCardInd></TillCardInd>
+                <TillCardInd>3</TillCardInd>
                 <LicensedCharacter>00</LicensedCharacter>
                 <CustomsDutyPrefInd>N</CustomsDutyPrefInd>
                 <MASRange>000</MASRange>
@@ -227,7 +203,7 @@
                         <ArticleNo>000000000021200085</ArticleNo>
                         <Function>005</Function>
                         <LangKey>E</LangKey>
-                        <LangKeyISO>EN</LangKeyISO>
+                        <LangKeyISO>FR</LangKeyISO>
                         <TextID>02</TextID>
                         <ConsecutiveNo>01</ConsecutiveNo>
                         <UoMArticleDesc>PANA PTX60 H/THEA</UoMArticleDesc>
@@ -393,7 +369,7 @@
                     <SellToDateStore>99991231</SellToDateStore>
                     <DChainArtStatusValidFrom>00000000</DChainArtStatusValidFrom>
                     <CustNightsLife>0</CustNightsLife>
-                    <UnitType>SL</UnitType>
+                    <UnitType>LI</UnitType>
                     <TVLicenseRqd />
                     <CouponAcceptInd>00</CouponAcceptInd>
                     <ServiceWarranty>00</ServiceWarranty>
@@ -659,15 +635,16 @@
                 <Function>005</Function>
                 <ArticleNo>000000021200085999</ArticleNo>
                 <ArticleCategory>02</ArticleCategory>
-                <CreatedOn>20100217</CreatedOn>
+                <CreatedOn>20110217</CreatedOn>
                 <CreatedBy>P1190726</CreatedBy>
-                <LastChange>20170304</LastChange>
+                <CommodityCode>1904101000</CommodityCode>
+                <LastChange>20170314</LastChange>
                 <ChangedBy>P9122786</ChangedBy>
                 <BaseUoM>EA</BaseUoM>
                 <BaseUoMISO>EA</BaseUoMISO>
                 <DocSheetsNo>000</DocSheetsNo>
                 <PurchValueKey>3</PurchValueKey>
-                <NetWeight>1.000</NetWeight>
+                <NetWeight>0.000</NetWeight>
                 <TransportationGroup>Z001</TransportationGroup>
                 <QtyGRSlips>0.000</QtyGRSlips>
                 <Season>SP10</Season>
@@ -722,7 +699,7 @@
                 <PackMatMaxHeight>0.000</PackMatMaxHeight>
                 <QuarantinePeriod>0</QuarantinePeriod>
                 <SegregationCode>00</SegregationCode>
-                <OrderType>02</OrderType>
+                <OrderType>D </OrderType>
                 <AlcoholPercentage>0.0</AlcoholPercentage>
                 <Facing>00</Facing>
                 <Front>0</Front>
@@ -742,7 +719,7 @@
                 <SecSizeIndex />
                 <BuyingRatio>1</BuyingRatio>
                 <CoreNewness>02</CoreNewness>
-                <TillCardInd>2 </TillCardInd>
+                <TillCardInd></TillCardInd>
                 <LicensedCharacter>00</LicensedCharacter>
                 <CustomsDutyPrefInd>N</CustomsDutyPrefInd>
                 <MASRange>000</MASRange>
@@ -791,7 +768,7 @@
                     <Function>005</Function>
                     <LangKey>E</LangKey>
                     <LangKeyISO>EN</LangKeyISO>
-                    <ArticleDesc>1136  PANA PTX60 H/THEA  Y0, 1SIZE_CHG</ArticleDesc>
+                    <ArticleDesc>1136  PANA PTX60 H/THEA  Y0, 1SIZE</ArticleDesc>
                 </ArticleDescription>
                 <UOM>
                     <Function>005</Function>
@@ -849,7 +826,7 @@
                         <ArticleNo>000000021200085999</ArticleNo>
                         <Function>005</Function>
                         <LangKey>E</LangKey>
-                        <LangKeyISO>EN</LangKeyISO>
+                        <LangKeyISO>FR</LangKeyISO>
                         <TextID>02</TextID>
                         <ConsecutiveNo>01</ConsecutiveNo>
                         <UoMArticleDesc>PANA PTX60 H/THEA</UoMArticleDesc>
