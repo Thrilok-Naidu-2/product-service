@@ -33,7 +33,7 @@ blob:
   storageAccessPolicyName: productSupplyChainExtractSasPolicy
   containerName:  productsupplychainextracts
   blobName: productSupplyChain.json
-  extractInterval:  16
+  extractInterval: 16
 ---
 spring:
   profiles: stage

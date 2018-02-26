@@ -9,7 +9,6 @@ import com.marksandspencer.utils.json.serializer.CustomInstantIsoDeserializer;
 import com.marksandspencer.utils.json.serializer.CustomInstantIsoSerializer;
 import com.marksandspencer.utils.json.serializer.CustomLocalDateIsoDeserializer;
 import com.marksandspencer.utils.json.serializer.CustomLocalDateIsoSerializer;
-import org.apache.commons.lang.builder.ToStringBuilder;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 import org.springframework.data.annotation.Id;
@@ -519,16 +518,13 @@ public class Product {
 
     public static class DemandPlanning {
 
-        @JsonProperty(value = "country")
-        @Field(value = "country")
         private String country;
 
         @JsonProperty(value = "status")
-        @Field(value = "status")
+        @Field(value = "demandPlanningStatus")
         private ProductEnums.Status status;
 
-        @JsonProperty(value = "activationDate")
-        @Field(value = "activationDate")
+        @JsonDeserialize(using = CustomLocalDateIsoDeserializer.class)
         @JsonSerialize(using = CustomLocalDateIsoSerializer.class)
         private LocalDate activationDate;
 
@@ -554,6 +550,40 @@ public class Product {
 
         public void setActivationDate(LocalDate activationDate) {
             this.activationDate = activationDate;
+        }
+
+        @Override
+        public boolean equals(final Object o) {
+            if (this == o) return true;
+
+            if (o == null || getClass() != o.getClass()) return false;
+
+            final DemandPlanning that = (DemandPlanning) o;
+
+            return new EqualsBuilder()
+                    .append(country, that.country)
+                    .append(status, that.status)
+                    .append(activationDate, that.activationDate)
+                    .isEquals();
+        }
+
+        @Override
+        public int hashCode() {
+            return new HashCodeBuilder(17, 37)
+                    .append(country)
+                    .append(status)
+                    .append(activationDate)
+                    .toHashCode();
+        }
+
+        @Override
+        public String toString() {
+            final StringBuffer sb = new StringBuffer("DemandPlanning{");
+            sb.append("country='").append(country).append('\'');
+            sb.append(", status=").append(status);
+            sb.append(", activationDate=").append(activationDate);
+            sb.append('}');
+            return sb.toString();
         }
     }
 
@@ -584,7 +614,6 @@ public class Product {
         public String getUpc() {
             return upc;
         }
-
 
         public void setUpc(final String upc) {
             this.upc = upc;
@@ -861,10 +890,11 @@ public class Product {
 
         @Override
         public String toString() {
-            return new ToStringBuilder(this)
-                    .append("periodIndicator", periodIndicator)
-                    .append("totalShelfLife", totalShelfLife)
-                    .toString();
+            final StringBuffer sb = new StringBuffer("ProductLife{");
+            sb.append("periodIndicator=").append(periodIndicator);
+            sb.append(", totalShelfLife='").append(totalShelfLife).append('\'');
+            sb.append('}');
+            return sb.toString();
         }
     }
 
