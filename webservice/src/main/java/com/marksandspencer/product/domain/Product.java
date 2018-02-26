@@ -502,7 +502,7 @@ public class Product {
 
         private String country;
 
-        private ProductEnums.DemandPlanningStatus demandPlanningStatus;
+        private ProductEnums.Status status;
 
         @JsonSerialize(using = CustomLocalDateIsoSerializer.class)
         private LocalDate activationDate;
@@ -515,12 +515,12 @@ public class Product {
             this.country = country;
         }
 
-        public ProductEnums.DemandPlanningStatus getDemandPlanningStatus() {
-            return demandPlanningStatus;
+        public ProductEnums.Status getDemandPlanningStatus() {
+            return status;
         }
 
-        public void setDemandPlanningStatus(ProductEnums.DemandPlanningStatus demandPlanningStatus) {
-            this.demandPlanningStatus = demandPlanningStatus;
+        public void setDemandPlanningStatus(ProductEnums.Status demandPlanningStatus) {
+            this.status = demandPlanningStatus;
         }
 
         public LocalDate getActivationDate() {
@@ -535,7 +535,7 @@ public class Product {
         public String toString() {
             return "DemandPlanning{"
                     + "country='" + country + '\''
-                    + ", demandPlanningStatus=" + demandPlanningStatus
+                    + ", status=" + status
                     + ", activationDate=" + activationDate
                     + '}';
         }

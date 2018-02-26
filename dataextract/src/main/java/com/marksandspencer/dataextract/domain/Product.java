@@ -507,7 +507,7 @@ public class Product {
 
         @JsonProperty(value = "status")
         @Field(value = "status")
-        private ProductEnums.DemandPlanningStatus status;
+        private ProductEnums.Status status;
 
         @JsonProperty(value = "activationDate")
         @Field(value = "activationDate")
@@ -522,11 +522,11 @@ public class Product {
             this.country = country;
         }
 
-        public ProductEnums.DemandPlanningStatus getStatus() {
+        public ProductEnums.Status getStatus() {
             return status;
         }
 
-        public void setStatus(ProductEnums.DemandPlanningStatus status) {
+        public void setStatus(ProductEnums.Status status) {
             this.status = status;
         }
 
