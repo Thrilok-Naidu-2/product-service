@@ -546,12 +546,12 @@ public class Product {
             this.country = country;
         }
 
-        public ProductEnums.Status getDemandPlanningStatus() {
+        public ProductEnums.Status getStatus() {
             return status;
         }
 
-        public void setDemandPlanningStatus(ProductEnums.Status demandPlanningStatus) {
-            this.status = demandPlanningStatus;
+        public void setStatus(ProductEnums.Status status) {
+            this.status = status;
         }
 
         public LocalDate getActivationDate() {
