@@ -3,11 +3,13 @@ package com.marksandspencer.product.domain;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.marksandspencer.product.domain.ProductEnums.ProductType;
+import com.marksandspencer.utils.json.serializer.CustomInstantIsoDeserializer;
 import com.marksandspencer.utils.json.serializer.CustomInstantIsoSerializer;
+import com.marksandspencer.utils.json.serializer.CustomLocalDateIsoDeserializer;
 import com.marksandspencer.utils.json.serializer.CustomLocalDateIsoSerializer;
-import org.apache.commons.lang.builder.ToStringBuilder;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 import org.springframework.data.annotation.Id;
@@ -84,6 +86,7 @@ public class Product {
     private ProductEnums.ProductCategory productCategory;
 
     @JsonProperty
+    @JsonDeserialize(using = CustomInstantIsoDeserializer.class)
     @JsonSerialize(using = CustomInstantIsoSerializer.class)
     private Instant lastUpdatedSource;
 
@@ -157,6 +160,7 @@ public class Product {
     private FreshChilled freshChilled;
 
     @JsonProperty
+    @JsonDeserialize(using = CustomLocalDateIsoDeserializer.class)
     @JsonSerialize(using = CustomLocalDateIsoSerializer.class)
     private LocalDate suspendedDate;
 
@@ -533,8 +537,11 @@ public class Product {
 
         private String country;
 
-        private ProductEnums.DemandPlanningStatus demandPlanningStatus;
+        @JsonProperty(value = "status")
+        @Field(value = "demandPlanningStatus")
+        private ProductEnums.Status demandPlanningStatus;
 
+        @JsonDeserialize(using = CustomLocalDateIsoDeserializer.class)
         @JsonSerialize(using = CustomLocalDateIsoSerializer.class)
         private LocalDate activationDate;
 
@@ -546,11 +553,11 @@ public class Product {
             this.country = country;
         }
 
-        public ProductEnums.DemandPlanningStatus getDemandPlanningStatus() {
+        public ProductEnums.Status getStatus() {
             return demandPlanningStatus;
         }
 
-        public void setDemandPlanningStatus(ProductEnums.DemandPlanningStatus demandPlanningStatus) {
+        public void setStatus(ProductEnums.Status demandPlanningStatus) {
             this.demandPlanningStatus = demandPlanningStatus;
         }
 
@@ -566,7 +573,7 @@ public class Product {
         public String toString() {
             return "DemandPlanning{"
                     + "country='" + country + '\''
-                    + ", demandPlanningStatus=" + demandPlanningStatus
+                    + ", status=" + demandPlanningStatus
                     + ", activationDate=" + activationDate
                     + '}';
         }
@@ -754,10 +761,11 @@ public class Product {
 
         @Override
         public String toString() {
-            return new ToStringBuilder(this)
-                    .append("periodIndicator", periodIndicator)
-                    .append("totalShelfLife", totalShelfLife)
-                    .toString();
+            final StringBuffer sb = new StringBuffer("ProductLife{");
+            sb.append("totalShelfLife='").append(totalShelfLife).append('\'');
+            sb.append(", periodIndicator=").append(periodIndicator);
+            sb.append('}');
+            return sb.toString();
         }
     }
 

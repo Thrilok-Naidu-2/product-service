@@ -264,7 +264,7 @@ public class ProductFactory {
 		final List<Product.DemandPlanning> demandPlanningList = new ArrayList<>(1);
 		Product.DemandPlanning demandPlanning = new Product.DemandPlanning();
 		demandPlanning.setCountry("IE");
-		demandPlanning.setDemandPlanningStatus(ProductEnums.DemandPlanningStatus.ACTIVE);
+		demandPlanning.setStatus(ProductEnums.Status.ACTIVE);
 		demandPlanning.setActivationDate(getFormattedDate());
 		demandPlanningList.add(demandPlanning);
 		product.setDemandPlanning(demandPlanningList);

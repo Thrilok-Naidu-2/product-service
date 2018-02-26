@@ -318,7 +318,6 @@
             },
             "activationDate": {
               "type": "string",
-              "format": "full-date",
               "description": "Date at which the planned status is expected to take effect."
             }
           },
@@ -706,8 +705,7 @@
         },
         "suspendedDate": {
           "description": "Date when the product moved from status 5 (LIVE) to 6 (SUSPENDED). Mapping from I0016/ArticleHeader/Article/SuspendedDate",
-          "type": "string",
-          "format": "full-date"
+          "type": "string"
         },
         "storeDisplaySales": {
           "description": "defines attributes for the store display or means of sale",

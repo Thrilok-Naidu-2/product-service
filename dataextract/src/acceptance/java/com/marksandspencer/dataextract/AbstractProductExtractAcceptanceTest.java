@@ -235,7 +235,7 @@ public abstract class AbstractProductExtractAcceptanceTest {
         Collection<Product> expectedProducts = getExpectedProducts();
 
         assertThat(products.length, is(expectedProducts.size()));
-        assertTrue(asList(products).containsAll(expectedProducts));
+        assertTrue("Expected products missing from results", asList(products).containsAll(expectedProducts));
     }
 
     private ValidatableResponse sendExtractRequestAndAssertCompletedResponse() {
