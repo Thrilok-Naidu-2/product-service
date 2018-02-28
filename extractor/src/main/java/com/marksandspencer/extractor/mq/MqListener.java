@@ -37,6 +37,8 @@ public class MqListener {
 
 			messageConsumer.accept(message.getText()); //TODO: this is really used only for tests. Would be good to refactor not mixing with production code (if possible)
 
+
+
 			tracer.end(traceMessage);
 		} catch (Exception exception) {
 			tracer.failed(traceMessage, exception);
