@@ -422,7 +422,7 @@ public class ProductEnums {
 	    }
 	}
 
-	public enum DemandPlanningStatus {
+	public enum Status {
 		ACTIVE("Active"),
 		INACTIVE("Inactive"),
 		NOT_PLANNED("NotPlanned"),
@@ -430,15 +430,15 @@ public class ProductEnums {
 
 		private String value;
 
-		private static final Map<String, DemandPlanningStatus> CONSTANTS = new HashMap<String, DemandPlanningStatus>(4);
+		private static final Map<String, Status> CONSTANTS = new HashMap<String, Status>(4);
 
 		static {
-			for (DemandPlanningStatus c : values()) {
+			for (Status c : values()) {
 				CONSTANTS.put(c.value, c);
 			}
 		}
 
-		DemandPlanningStatus(final String value) {
+		Status(final String value) {
 			this.value = value;
 		}
 
@@ -450,8 +450,8 @@ public class ProductEnums {
 		 * @return State enum matching the DemandPlanningStatus type
 		 */
 		@JsonCreator
-		public static DemandPlanningStatus fromValue(final String value) {
-			final DemandPlanningStatus constant = CONSTANTS.get(value);
+		public static Status fromValue(final String value) {
+			final Status constant = CONSTANTS.get(value);
 			if (constant == null) {
 				throw new IllegalArgumentException(value);
 			} else {

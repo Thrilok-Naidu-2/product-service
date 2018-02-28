@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<con:soapui-project activeEnvironment="Default" name="product-service" resourceRoot="" soapui-version="5.4.0-EB" abortOnError="false" runType="SEQUENTIAL" id="9e402c52-8912-4127-ab08-66d7bfafe2fb" xmlns:con="http://eviware.com/soapui/config">
+<con:soapui-project activeEnvironment="Default" name="product-service" resourceRoot="" soapui-version="5.0.0" abortOnError="false" runType="SEQUENTIAL" id="9e402c52-8912-4127-ab08-66d7bfafe2fb" xmlns:con="http://eviware.com/soapui/config">
 	<con:settings><con:setting id="com.eviware.soapui.impl.wsdl.actions.iface.tools.soapui.TestRunnerAction@values-local"><![CDATA[<xml-fragment xmlns:con="http://eviware.com/soapui/config">
   <con:entry key="Environment" value="Default"/>
   <con:entry key="Global Properties" value=""/>

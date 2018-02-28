@@ -33,5 +33,4 @@ jmeter {
     enableExtendedReports = true
     ignoreFailures = false
     jmUserProperties = ["hostn=" + hostn]
-    enableExtendedReports = true
 }

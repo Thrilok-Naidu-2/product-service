@@ -16,6 +16,7 @@ import java.time.Instant;
 import java.time.LocalDate;
 import java.time.Month;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 import static java.util.Arrays.asList;
@@ -32,7 +33,7 @@ public class ProductFactory {
 	static {
 		Product.Description description = new Product.Description();
 		description.setTextDescType(ProductEnums.TextDescType.LONG);
-		description.setTextDesc("\"1136 PANA PTX60 H/THEA Y0, 1SIZE\"");
+		description.setTextDesc("1136 PANA PTX60 H/THEA Y0, 1SIZE");
 		description.setTextLanguage("FR");
 
 		PRODUCT_DESCRIPTION_LIST.add(description);
@@ -49,11 +50,11 @@ public class ProductFactory {
 
 	private static final Product.Size SIZE = new Product.Size();
 
-	private static final String STATUS = "01";
+	private static final String STATUS = "05";
 
 	private static final ProductEnums.ProductType PRODUCT_TYPE = ProductEnums.ProductType.FASHION;
 
-	private static final String STROKE_NUMBER = "100";
+	private static final String STROKE_NUMBER = "1050";
 
 	private static final String HIERARCHY_LEVEL_8 = "G10-1000T";
 
@@ -67,9 +68,11 @@ public class ProductFactory {
 
 	private static final String upc = "01234567";
 
-	private static final String shortCode = "123456789";
+	private static final String shortCode = "1234";
 
 	private static final LocalDate SUSPENDED_DATE = LocalDate.of(2016, Month.SEPTEMBER, 27);
+
+	private static final LocalDate ACTIVATION_DATE = LocalDate.of(2014, Month.SEPTEMBER, 27);
 
 	public static List<Product> getProductsList() {
 		final List<Product> list = new ArrayList<>();
@@ -101,6 +104,12 @@ public class ProductFactory {
 		product.setColourCode(COLOUR_CODE);
 		product.setAssortmentListType(ProductEnums.AssortmentListType.OUTLET);
 		product.setLastUpdatedSource(Instant.now());
+		final Product.DemandPlanning demandPlanning = new Product.DemandPlanning();
+		demandPlanning.setActivationDate(ACTIVATION_DATE);
+		demandPlanning.setCountry("GB");
+		demandPlanning.setStatus(ProductEnums.Status.ACTIVE);
+		product.setDemandPlanning(Collections.singletonList(demandPlanning));
+
 		final Product.ConsumerInformation consumerInformation = new Product.ConsumerInformation();
 		consumerInformation.setAlcoholPercentage(ALCOHOL_PERCENTAGE);
 		product.setConsumerInformation(consumerInformation);

@@ -1,6 +1,6 @@
 package com.marksandspencer.product;
 
-import com.marksandspencer.product.configuration.SecurityConfig;
+import com.marksandspencer.product.configuration.UserConfig;
 import com.marksandspencer.product.factory.ProductFactory;
 import com.marksandspencer.product.service.ProductService;
 import com.mongodb.MongoException;
@@ -79,14 +79,14 @@ public class AcceptanceTest {
 	private static final String hiddenErrorMessage = "test error message that should not be output in response body";
 
 	@Autowired
-	private SecurityConfig securityConfig;
+	private UserConfig userConfig;
 
 	/**
 	 * Pre-test method to prepare the database for the tests.
 	 */
 	@Before
 	public void setup() {
-		final SecurityConfig.User user = securityConfig.getUser();
+		final UserConfig.User user = userConfig.getUser();
 		RestAssured.authentication = basic(user.getName(), user.getPassword());
 	}
 

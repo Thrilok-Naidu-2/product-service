@@ -3,6 +3,7 @@ package com.marksandspencer.dataextract;
 import com.marksandspencer.dataextract.configuration.DataExtractBlobContext;
 import com.marksandspencer.dataextract.configuration.ProcessingConfig;
 import com.marksandspencer.dataextract.configuration.ProductConfig;
+import com.marksandspencer.dataextract.configuration.UserConfig;
 import com.marksandspencer.dataextract.domain.Product;
 import com.marksandspencer.dataextract.domain.ProductEnums;
 import com.marksandspencer.dataextract.domain.status.DataExtractStatus;
@@ -10,6 +11,7 @@ import com.marksandspencer.dataextract.domain.status.ExtractStatus;
 import com.marksandspencer.dataextract.repository.DataExtractStatusRepository;
 import com.marksandspencer.dataextract.repository.ProductRepository;
 import com.marksandspencer.dataextract.testutils.ProductFactory;
+import io.restassured.RestAssured;
 import io.restassured.module.jsv.JsonSchemaValidator;
 import io.restassured.parsing.Parser;
 import io.restassured.response.ValidatableResponse;
@@ -38,6 +40,7 @@ import static com.marksandspencer.dataextract.domain.ProductEnums.AssortmentList
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.COMPLETED;
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.FAILED;
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.STARTED;
+import static io.restassured.RestAssured.basic;
 import static io.restassured.RestAssured.when;
 import static java.time.temporal.ChronoUnit.HOURS;
 import static java.util.Arrays.asList;
@@ -110,6 +113,9 @@ public abstract class AbstractProductExtractAcceptanceTest {
     @Autowired
     protected ProductRepository productRepository;
 
+    @Autowired
+    protected UserConfig userConfig;
+
     protected List<Product> foodProducts = new ArrayList<>(NUM_OF_FOOD_PRODUCTS);
 
     protected List<Product> candhProducts = new ArrayList<>(NUM_OF_CANDH_PRODUCTS);
@@ -128,6 +134,7 @@ public abstract class AbstractProductExtractAcceptanceTest {
 
     @Before
     public void setup() {
+        setAuthentication();
         assertEmptyCollection();
         buildTestFixture();
     }
@@ -228,7 +235,7 @@ public abstract class AbstractProductExtractAcceptanceTest {
         Collection<Product> expectedProducts = getExpectedProducts();
 
         assertThat(products.length, is(expectedProducts.size()));
-        assertTrue(asList(products).containsAll(expectedProducts));
+        assertTrue("Expected products missing from results", asList(products).containsAll(expectedProducts));
     }
 
     private ValidatableResponse sendExtractRequestAndAssertCompletedResponse() {
@@ -244,6 +251,11 @@ public abstract class AbstractProductExtractAcceptanceTest {
         assertCreatedAndExpiryTime(completedMessage);
 
         return completedMessage;
+    }
+
+    protected void setAuthentication() {
+        final UserConfig.User user = userConfig.getUser();
+        RestAssured.authentication = basic(user.getName(), user.getPassword());
     }
 
     private void assertEmptyCollection() {

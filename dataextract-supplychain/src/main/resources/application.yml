@@ -3,7 +3,6 @@ product:
   endpoint: http://localhost
   estimatedTimeToCreateInSec: 10
 security:
-  user.name: mfs
   azureConn: false
   ignored: /metrics
 spring.profiles.include: 'credentials'
@@ -34,7 +33,7 @@ blob:
   storageAccessPolicyName: productSupplyChainExtractSasPolicy
   containerName:  productsupplychainextracts
   blobName: productSupplyChain.json
-  extractInterval:  16
+  extractInterval: 16
 ---
 spring:
   profiles: stage
@@ -106,7 +105,6 @@ product:
   estimatedTimeToCreateInSec: 600
 
 security:
-  user.name: prod
   azureConn: true
 
 ---
