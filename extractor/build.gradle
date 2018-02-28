@@ -24,6 +24,7 @@ dependencies {
     compile "com.marksandspencer:mands-springboot-hystrix:1.0.0"
     compile "org.apache.commons:commons-lang3:3.5"
     compile "org.springframework.boot:spring-boot-starter-data-mongodb:1.5.10.RELEASE"
+    compile "org.springframework:spring-jms:4.3.8.RELEASE"
     compile "com.github.fge:json-schema-validator:2.2.6"
     compile "io.springfox:springfox-swagger2:2.5.0"
     compile "io.springfox:springfox-swagger-ui:2.5.0"

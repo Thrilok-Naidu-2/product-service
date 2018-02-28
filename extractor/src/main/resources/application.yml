@@ -41,6 +41,16 @@ eventhub:
   storageAccountName: es-dev-eventhub
   nameSpaceName: es-eventhub
   eventHubName: es-eventhub
+
+mq:
+  host: dev-eun-mqqm-es-pip-0001.northeurope.cloudapp.azure.com
+  port: 9414
+  queue: MS_AZ.SAP_REF_DATA_I022.ERQ
+  queue-manager: AZMQES01
+  channel: CONNECT.SVRCONN
+  username: admin
+  receive-timeout: 10000
+
 parser:
   I0016:
     itemIdHierarchyLevel: "08"
@@ -53,6 +63,17 @@ spring:
   data:
     mongodb:
       port: 27077
+  artemis:
+    mode: embedded
+
+mq:
+  host: localhost
+  port: 1414
+  queue: LQ1
+  queue-manager: QM1
+  channel: CONNECT.SVRCONN
+  username: admin
+  receive-timeout: 10000
 
 ---
 spring:
@@ -78,6 +99,10 @@ kafka:
   handler:
     baseProductUrl: product-service-stage.dev.platform.mnscorp.net
 
+mq:
+  host: dev-eun-mqqm-es-pip-0001.northeurope.cloudapp.azure.com
+  port: 9414
+  queue: MS_AZ.PRODHIER_CDF_I160.STAGE.ERQ
 ---
 spring:
   profiles: dev
@@ -102,6 +127,10 @@ kafka:
   handler:
     baseProductUrl: product-service.dev.platform.mnscorp.net
 
+mq:
+  host: dev-eun-mqqm-es-pip-0001.northeurope.cloudapp.azure.com
+  port: 9414
+  queue: MS_AZ.SAP_REF_DATA_I022.ERQ
 ---
 spring:
   profiles: prod
@@ -127,5 +156,8 @@ kafka:
   handler:
     baseProductUrl: product-service.prod.services.mnscorp.net
 
-
+mq:
+  host: prod-eun-mqqm-es-pip-0001.northeurope.cloudapp.azure.com
+  port: 9414
+  queue: MS_AZ.SAP_REF_DATA_I022.ERQ
 ---
