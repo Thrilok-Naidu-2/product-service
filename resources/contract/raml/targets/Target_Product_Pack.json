@@ -12,11 +12,6 @@
 					"minLength": 18,
 					"maxLength": 128
 				},
-				"productId": {
-					"description": "Unique identifier of the physical product in the units that stock is accounted for and demand calculated. Mapping I0016/ArticleHeader/Article/ArticleNo",
-					"type": "string",
-					"maxLength": 18
-				},
 				"tradeItemFormat": {
 					"description": "Display or replenishment pack as defined in source system.  Mapping I0016/ArticleHeader/Article/UoM/UoM, DIS is DisplayPack, O0* is Outerpack, I0* is inner pack. If value is POR, EA, KG then ignore, as this is portion within a consumable product",
 					"type": "string",
@@ -43,6 +38,9 @@
 				},
 				"packVersion": {
 					"description": "defines consumable product dimensions, packaging and version",
+					"type": "array",
+									"minItems": 1,
+									"items": {
 					"type": "object",
 					"properties": {
 						"version": {
@@ -117,8 +115,9 @@
 						"version"
 					]
 				}
-			},
-			"required": [
+			}
+			},			
+"required": [
 				"packID",
 				"tradeItemFormat",
 				"quantityUnits",
