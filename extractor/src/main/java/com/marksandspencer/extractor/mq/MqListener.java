@@ -1,15 +1,19 @@
 package com.marksandspencer.extractor.mq;
 
 import com.marksandspencer.extractor.logging.Tracer;
+import org.apache.commons.io.FileUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.slf4j.MDC;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.jms.annotation.JmsListener;
 import org.springframework.stereotype.Component;
 
 import javax.jms.JMSException;
 import javax.jms.TextMessage;
+import java.io.File;
+import java.nio.charset.Charset;
 import java.util.UUID;
 import java.util.function.Consumer;
 
@@ -22,22 +26,29 @@ public class MqListener {
 
 	private final Consumer<String> messageConsumer;
 
+	@Value("${java.io.tmpdir}")
+	private String tmpDir;
+
 	@Autowired
 	public MqListener(final Consumer<String> messageConsumer) {
 		this.messageConsumer = messageConsumer;
 	}
 
 	@JmsListener(destination = "${mq.queue}", containerFactory = "defaultJmsListenerContainerFactory")
-	public void receiveMessage(TextMessage message) throws JMSException {
+	public void receiveMessage(TextMessage message) throws Exception {
 		String traceMessage = "Processing MQ message.";
 
 		try {
 			initMdc(message);
 			tracer.start(traceMessage);
 
-			messageConsumer.accept(message.getText()); //TODO: this is really used only for tests. Would be good to refactor not mixing with production code (if possible)
+			messageConsumer.accept(message.getJMSMessageID()); //TODO: this is really used only for tests. Would be good to refactor not mixing with production code (if possible)
 
+			final File tempFile = new File(tmpDir, message.getJMSMessageID() + "_i0022.xml");
 
+			FileUtils.writeStringToFile(tempFile, message.getText(), Charset.defaultCharset());
+
+			System.out.println("tempFile: " + tempFile);
 
 			tracer.end(traceMessage);
 		} catch (Exception exception) {
