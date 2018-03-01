@@ -13,10 +13,10 @@
 					"maxLength": 128
 				},
 				"productId": {
-			"description": "Unique identifier of the physical product in the units that stock is accounted for and demand calculated. Mapping I0016/ArticleHeader/Article/ArticleNo",
-			"type": "string",
-			"maxLength": 18
-		},
+					"description": "Unique identifier of the physical product in the units that stock is accounted for and demand calculated. Mapping I0016/ArticleHeader/Article/ArticleNo",
+					"type": "string",
+					"maxLength": 18
+				},
 				"tradeItemFormat": {
 					"description": "Display or replenishment pack as defined in source system.  Mapping I0016/ArticleHeader/Article/UoM/UoM, DIS is DisplayPack, O0* is Outerpack, I0* is inner pack. If value is POR, EA, KG then ignore, as this is portion within a consumable product",
 					"type": "string",
@@ -32,13 +32,12 @@
 					"type": "number"
 				},
 				"unitDef": {
-					"description": "the units referenced by the quantity. From SAP this is always consumable items (EA or KGM). Default - ConsumableItem",
+					"description": "I0016/ArticleHeader/Article/UoM/UoM - where not EA, KGM or POR. DIS = DisplayPack, I01 = InnerPack, O01 = OuterPack",
 					"type": "string",
 					"enum": [
 						"InnerPack",
 						"OuterPack",
 						"DisplayPack",
-						"ConsumableItem",
 						"NotDefined"
 					]
 				},
@@ -100,15 +99,16 @@
 							"description": "Ideally STIG but any barcode on the packaging used to identify the product trade pack",
 							"type": "object",
 							"properties": {
-								"GTIN": {
-									"description": "GTIN mapped from I0016/ArticleHeader/Article/UoM/EAN/IntlArticleNo (not used),",
-									"type": "string",
-									"maxLength": 128
-								},
-								"vendor": {
-									"description": " VendorEan from I0016/ArticleHeader/Article/UoM/VendorEAN/IntlArticleNo",
-									"type": "string",
-									"maxLength": 128
+								"gTIN": {
+									"description": "Defines the type of barcode - GTIN. Mapping  is from I0016/ArticleHeader/Article/UoM/EAN/IntlArticleNoCat where UoM is UnitDef and IntlArticleNoCat is .... (not yet known) ",
+									"type": "array",
+									"minItems": 1,
+									"items": {
+										"description": "The actual barcode. Mapping  is from I0016/ArticleHeader/Article/UoM/EAN/IntlArticleNo ",
+										"type": "string",
+										"minLength": 14,
+										"maxLength": 14
+									}
 								}
 							}
 						}
