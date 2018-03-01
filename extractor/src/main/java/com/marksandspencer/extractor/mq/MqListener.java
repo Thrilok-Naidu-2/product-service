@@ -1,7 +1,8 @@
 package com.marksandspencer.extractor.mq;
 
+import com.marksandspencer.extractor.domain.mq.I0022Message;
 import com.marksandspencer.extractor.logging.Tracer;
-import org.apache.commons.io.FileUtils;
+import com.marksandspencer.utils.files.FileUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.slf4j.MDC;
@@ -12,8 +13,6 @@ import org.springframework.stereotype.Component;
 
 import javax.jms.JMSException;
 import javax.jms.TextMessage;
-import java.io.File;
-import java.nio.charset.Charset;
 import java.util.UUID;
 import java.util.function.Consumer;
 
@@ -42,13 +41,9 @@ public class MqListener {
 			initMdc(message);
 			tracer.start(traceMessage);
 
+			I0022Message i0022Message = unmarshall(message);
+
 			messageConsumer.accept(message.getJMSMessageID()); //TODO: this is really used only for tests. Would be good to refactor not mixing with production code (if possible)
-
-			final File tempFile = new File(tmpDir, message.getJMSMessageID() + "_i0022.xml");
-
-			FileUtils.writeStringToFile(tempFile, message.getText(), Charset.defaultCharset());
-
-			System.out.println("tempFile: " + tempFile);
 
 			tracer.end(traceMessage);
 		} catch (Exception exception) {
@@ -58,6 +53,37 @@ public class MqListener {
 			clearMdc();
 		}
 
+	}
+
+	private I0022Message unmarshall(TextMessage message) throws JMSException {
+		String traceMessage = "Unmarshalling MQ message.";
+
+		try {
+			tracer.start(traceMessage);
+
+			I0022Message i0160Message = (I0022Message) FileUtils.unmarshal(message.getText(), I0022Message.class, false, null);
+
+			setSapMessageMdc(i0160Message);
+
+			tracer.end(traceMessage);
+			return i0160Message;
+		} catch (Exception exception) {
+			tracer.failed(traceMessage, exception);
+			throw exception;
+		}
+	}
+
+	private void setSapMessageMdc(I0022Message i0022Message) {
+		String messageId = null;
+		if (i0022Message != null && i0022Message.getHeader() != null) {
+			messageId = i0022Message.getHeader().getMessageId();
+		}
+
+		setMdc("MessageID", messageId);
+
+		if (messageId == null) {
+			logger.warn("Could not retrieve MessageID from SAP message.");
+		}
 	}
 
 	private void initMdc(TextMessage message) throws JMSException {

@@ -38,7 +38,11 @@ public class I0022MessageProcessingAcceptanceTest {
 
     private static final String I0022_COLOURS = "I022-color.xml";
 
-    @Autowired
+	private static final String I0022_PRIMARY_SIZE = "I022-size1.xml";
+
+	private static final String I0022_SECONDARY_SIZE = "I022-size2.xml";
+
+	@Autowired
     private MqListener listener;
 
     @Autowired
@@ -59,22 +63,26 @@ public class I0022MessageProcessingAcceptanceTest {
         Hystrix.reset();
     }
 
-
     @Test
-    public void sendColoursMessage() throws Exception {
-        insertNewHierarchies(I0022_COLOURS);
+    public void sendAndProcessColoursMessage() throws Exception {
+        sendAndAssertMessage(I0022_COLOURS);
     }
 
-    private void insertNewHierarchies(String messageFile) throws Exception {
+    @Test
+    public void sendAndProcessPrimarySize() throws Exception {
+        sendAndAssertMessage(I0022_PRIMARY_SIZE);
+    }
+
+    @Test
+    public void sendAndProcessSecondarySize() throws Exception {
+        sendAndAssertMessage(I0022_SECONDARY_SIZE);
+    }
+
+    private void sendAndAssertMessage(String messageFile) throws Exception {
         String fileContent = FileUtils.readFile(messageFile);
 
         jmsTemplate.convertAndSend(queue, fileContent);
 
-        waitForCompletion(5000, 5000);
-    }
-
-    private void sendAndProcessCompleteMessage(String productHierarchyMessage) throws Exception {
-        jmsTemplate.convertAndSend(queue, productHierarchyMessage);
         waitForCompletion(5000, 5000);
     }
 
