@@ -567,7 +567,7 @@
 						"maxLength": 3
 					},
 					"barcodes": {
-						"description": "A product may have multiple barcodes. The length of the barcode is determined by the barcode category. Mapping  is from I0016/ArticleHeader/Article/UoM/EAN where UoM is the baseUoM.",
+						"description": "A product may have multiple barcodes. The length of the barcode is determined by the barcode category. Mapping  is from I0016/ArticleHeader/Article/UoM/EAN/IntlArticleNo where UoM is the baseUoM.",
 						"type": "object",
 						"properties": {
 							"shortCode": {
