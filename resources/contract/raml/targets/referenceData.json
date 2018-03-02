@@ -14,11 +14,11 @@
 						"type": "object",
 						"properties": {
 							"groupId": {
-								"description": "ColourGroup Code - unique ID that refers to the colour independent of language. Mapped from I0022 Z1MD_W1RFNOD/NODE_Name",
+								"description": "Used for reconciliation with SAP. Should NOT exposed.Mapped from I0022 Z1MD_W1RFNOD/NODE_ID",
 								"type": "string"
 							},
 							"groupCode": {
-								"description": "Used for reconciliation with SAP. Should NOT exposed.Mapped from I0022 Z1MD_W1RFNOD/NODE_ID",
+								"description": "ColourGroup Code - unique ID that refers to the colour independent of language. Mapped from I0022 Z1MD_W1RFNOD/NODE_Name",
 								"type": "string"
 							},
 							"groupDescriptions": {
