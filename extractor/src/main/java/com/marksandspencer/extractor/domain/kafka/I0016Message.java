@@ -1080,10 +1080,10 @@ public class I0016Message {
         @XStreamAlias("AgeRestrictionCode")
         private String ageRestrictionCode;
 
-        @XStreamAlias("salesProfile")
+        @XStreamAlias("SalesProfile")
         private String salesProfile;
 
-        @XStreamAlias("salesProfileDesc")
+        @XStreamAlias("SalesProfileDesc")
         private String salesProfileDesc;
 
         public Site(final String country, final String status, final String activationDate, final String salesProfile, final String salesProfileDesc) {
@@ -1129,13 +1129,21 @@ public class I0016Message {
             this.ageRestrictionCode = ageRestrictionCode;
         }
 
-        public String getSalesProfile() { return salesProfile; }
+        public String getSalesProfile() {
+            return salesProfile;
+        }
 
-        public void setSalesProfile(String salesProfile) { this.salesProfile = salesProfile; }
+        public void setSalesProfile(String salesProfile) {
+            this.salesProfile = salesProfile;
+        }
 
-        public String getSalesProfileDesc() { return salesProfileDesc; }
+        public String getSalesProfileDesc() {
+            return salesProfileDesc;
+        }
 
-        public void setSalesProfileDesc(String salesProfileDesc) { this.salesProfileDesc = salesProfileDesc; }
+        public void setSalesProfileDesc(String salesProfileDesc) {
+            this.salesProfileDesc = salesProfileDesc;
+        }
 
     }
 

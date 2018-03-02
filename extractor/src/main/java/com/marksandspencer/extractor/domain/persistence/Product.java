@@ -651,13 +651,17 @@ public class Product {
             this.activationDate = activationDate;
         }
 
-        public String getSalesProfile() { return salesProfile; }
+        public String getSalesProfile() {
+            return salesProfile; }
 
-        public void setSalesProfile(String salesProfile) { this.salesProfile = salesProfile; }
+        public void setSalesProfile(String salesProfile) {
+            this.salesProfile = salesProfile; }
 
-        public String getSalesProfileDesc() { return salesProfileDesc; }
+        public String getSalesProfileDesc() {
+            return salesProfileDesc; }
 
-        public void setSalesProfileDesc(String salesProfileDesc) { this.salesProfileDesc = salesProfileDesc; }
+        public void setSalesProfileDesc(String salesProfileDesc) {
+            this.salesProfileDesc = salesProfileDesc; }
 
         @Override
         public String toString() {
