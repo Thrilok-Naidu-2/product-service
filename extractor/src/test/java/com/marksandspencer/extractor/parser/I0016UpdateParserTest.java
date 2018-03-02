@@ -569,7 +569,7 @@ public class I0016UpdateParserTest {
 	public void shouldBypassNonmappedCountry() {
 		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
 		final List<I0016Message.Site> demandPlanningList = new ArrayList<>();
-		final I0016Message.Site demandPlanning = new I0016Message.Site("Z000", "ACTIVE", "20171001", "sale","salesProfileDesc");
+		final I0016Message.Site demandPlanning = new I0016Message.Site("Z000", "ACTIVE", "20171001", "sale", "salesProfileDesc");
 		demandPlanningList.add(demandPlanning);
 
 		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setSite(demandPlanningList);
@@ -583,7 +583,7 @@ public class I0016UpdateParserTest {
 	public void shouldNotSaveNonDate() {
 		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
 		final List<I0016Message.Site> demandPlanningList = new ArrayList<>();
-		final I0016Message.Site demandPlanning = new I0016Message.Site("Z102", "ACTIVE", "00000000","sale","salesProfileDesc");
+		final I0016Message.Site demandPlanning = new I0016Message.Site("Z102", "ACTIVE", "00000000", "sale", "salesProfileDesc");
 		demandPlanningList.add(demandPlanning);
 
 		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setSite(demandPlanningList);
