@@ -545,6 +545,10 @@ public class Product {
         @JsonSerialize(using = CustomLocalDateIsoSerializer.class)
         private LocalDate activationDate;
 
+        private String salesProfile;
+
+        private String salesProfileDesc;
+
         public String getCountry() {
             return country;
         }
@@ -569,12 +573,30 @@ public class Product {
             this.activationDate = activationDate;
         }
 
+        public String getSalesProfile() {
+            return salesProfile;
+        }
+
+        public void setSalesProfile(String salesProfile) {
+            this.salesProfile = salesProfile;
+        }
+
+        public String getSalesProfileDesc() {
+            return salesProfileDesc;
+        }
+
+        public void setSalesProfileDesc(String salesProfileDesc) {
+            this.salesProfileDesc = salesProfileDesc;
+        }
+
         @Override
         public String toString() {
             return "DemandPlanning{"
                     + "country='" + country + '\''
                     + ", status=" + demandPlanningStatus
                     + ", activationDate=" + activationDate
+                    + ", salesProfile='" + salesProfile + '\''
+                    + ", salesProfileDesc='" + salesProfileDesc + '\''
                     + '}';
         }
     }
