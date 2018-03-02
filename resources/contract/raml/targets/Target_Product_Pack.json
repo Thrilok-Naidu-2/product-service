@@ -31,16 +31,6 @@
 					"description": "Number of consumer units in the pack. Depending on the  Pack type this could be  the consumable item or another pack. I0016/ArticleHeader/Article/UoM/UoMToBaseUoMNumerator",
 					"type": "number"
 				},
-				"unitDef": {
-					"description": "I0016/ArticleHeader/Article/UoM/UoM - where not EA, KGM or POR. DIS = DisplayPack, I01 = InnerPack, O01 = OuterPack",
-					"type": "string",
-					"enum": [
-						"InnerPack",
-						"OuterPack",
-						"DisplayPack",
-						"NotDefined"
-					]
-				},
 				"packVersion": {
 					"description": "defines consumable product dimensions, packaging and version",
 					"type": "array",
@@ -127,7 +117,6 @@
 				"productId",
 				"tradeItemFormat",
 				"quantityUnits",
-				"unitDef",
 				"packVersion"
 			]
 		}
