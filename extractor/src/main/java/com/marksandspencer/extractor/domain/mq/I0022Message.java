@@ -128,14 +128,28 @@ public class I0022Message {
 
     public static class Z1mdW1RfNode {
 
+        @XStreamAlias("NODE_ID")
+        private String nodeId;
+
         @XStreamAlias("NODE_NAME")
         private String nodeName;
 
         @XStreamAlias("NODE_LEVEL")
         private String nodeLevel;
 
+        @XStreamImplicit(itemFieldName = "Z1MD_W1RFNODT")
+        private List<Z1mdW1RfNodeT> z1mdW1RfNodeTs;
+
         @XStreamImplicit(itemFieldName = "Z1MD_W1RFOBJ")
         private List<Z1mdW1RfObject> z1mdW1RfObjects;
+
+        public String getNodeId() {
+            return nodeId;
+        }
+
+        public void setNodeId(final String nodeId) {
+            this.nodeId = nodeId;
+        }
 
         public String getNodeName() {
             return nodeName;
@@ -159,6 +173,42 @@ public class I0022Message {
 
         public void setZ1mdW1RfObjects(final List<Z1mdW1RfObject> z1mdW1RfObjects) {
             this.z1mdW1RfObjects = z1mdW1RfObjects;
+        }
+    }
+
+    public static class Z1mdW1RfNodeT {
+
+        @XStreamAlias("NODE_ID")
+        private String nodeId;
+
+        @XStreamAlias("NODE_DESC")
+        private String nodeDesc;
+
+        @XStreamAlias("SPRAS")
+        private String language;
+
+        public String getNodeId() {
+            return nodeId;
+        }
+
+        public void setNodeId(final String nodeId) {
+            this.nodeId = nodeId;
+        }
+
+        public String getNodeDesc() {
+            return nodeDesc;
+        }
+
+        public void setNodeDesc(final String nodeDesc) {
+            this.nodeDesc = nodeDesc;
+        }
+
+        public String getLanguage() {
+            return language;
+        }
+
+        public void setLanguage(final String language) {
+            this.language = language;
         }
     }
 
@@ -200,11 +250,22 @@ public class I0022Message {
 
     public static class Z1mdW1RfObjectT {
 
+        @XStreamAlias("OBJ_ID")
+        private String objId;
+
         @XStreamAlias("OBJ_DESC")
         private String objDesc;
 
-        @XStreamAlias("OBJ_ID")
-        private String objId;
+        @XStreamAlias("SPRAS")
+        private String language;
+
+        public String getObjId() {
+            return objId;
+        }
+
+        public void setObjId(final String objId) {
+            this.objId = objId;
+        }
 
         public String getObjDesc() {
             return objDesc;
@@ -214,12 +275,12 @@ public class I0022Message {
             this.objDesc = objDesc;
         }
 
-        public String getObjId() {
-            return objId;
+        public String getLanguage() {
+            return language;
         }
 
-        public void setObjId(final String objId) {
-            this.objId = objId;
+        public void setLanguage(final String language) {
+            this.language = language;
         }
     }
 }
