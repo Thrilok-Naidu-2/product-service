@@ -322,7 +322,7 @@
 							"minProperties": 1,
 							"properties": {
 								"description": {
-									"description": "Colour Definition. For MandS tactical mapping I0016/ArticleHeader/Article/ColourDesc (should be I0022 when available). Strategic I0022 (charTyp = 0)W1RFNOD/W1RFOBJ/Z1MD_W1RFOBJT/OBJ_DESC, where I0022 Z1MD_W1RFNOD/Z1MD_W1RFOBJ/OBJ_NAME = colourCode and language (SPRAS = E) for EN. Else create extra description/lang combination",
+									"description": "Colour Definition. For MandS tactical mapping I0016/ArticleHeader/Article/ColourDesc (should be I0022 when available). Strategic I0022 W1RFNOD/W1RFOBJ/Z1MD_W1RFOBJT/OBJ_DESC, where Z1MD_CABNM/CHARTYP = 0 and Z1MD_CABNM/W1RFNOD/NODE_LEVEL = 02 and Z1MD_W1RFNOD/Z1MD_W1RFOBJ/OBJ_NAME = colourCode and language (SPRAS = E) for EN. Else create extra description/lang combination",
 									"type": "string",
 									"maxLength": 40
 								},
