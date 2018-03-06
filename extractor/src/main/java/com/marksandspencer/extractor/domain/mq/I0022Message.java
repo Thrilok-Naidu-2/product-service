@@ -137,6 +137,9 @@ public class I0022Message {
         @XStreamAlias("NODE_LEVEL")
         private String nodeLevel;
 
+        @XStreamAlias("PARENT_NODE_ID")
+        private String parentNodeId;
+
         @XStreamImplicit(itemFieldName = "Z1MD_W1RFNODT")
         private List<Z1mdW1RfNodeT> z1mdW1RfNodeTs;
 
@@ -165,6 +168,22 @@ public class I0022Message {
 
         public void setNodeLevel(final String nodeLevel) {
             this.nodeLevel = nodeLevel;
+        }
+
+        public String getParentNodeId() {
+            return parentNodeId;
+        }
+
+        public void setParentNodeId(final String parentNodeId) {
+            this.parentNodeId = parentNodeId;
+        }
+
+        public List<Z1mdW1RfNodeT> getZ1mdW1RfNodeTs() {
+            return z1mdW1RfNodeTs;
+        }
+
+        public void setZ1mdW1RfNodeTs(final List<Z1mdW1RfNodeT> z1mdW1RfNodeTs) {
+            this.z1mdW1RfNodeTs = z1mdW1RfNodeTs;
         }
 
         public List<Z1mdW1RfObject> getZ1mdW1RfObjects() {
@@ -217,11 +236,14 @@ public class I0022Message {
         @XStreamAlias("OBJ_NAME")
         private String objName;
 
+        @XStreamAlias("CSTFLD03")
+        private String cstfld03;
+
         @XStreamAlias("CSTFLD04")
         private String cstfld04;
 
         @XStreamImplicit(itemFieldName = "Z1MD_W1RFOBJT")
-        private List<Z1mdW1RfObjectT> z1mdW1RfObjT;
+        private List<Z1mdW1RfObjectT> z1mdW1RfObjTs;
 
         public String getObjName() {
             return objName;
@@ -229,6 +251,14 @@ public class I0022Message {
 
         public void setObjName(final String objName) {
             this.objName = objName;
+        }
+
+        public String getCstfld03() {
+            return cstfld03;
+        }
+
+        public void setCstfld03(final String cstfld03) {
+            this.cstfld03 = cstfld03;
         }
 
         public String getCstfld04() {
@@ -239,12 +269,12 @@ public class I0022Message {
             this.cstfld04 = cstfld04;
         }
 
-        public List<Z1mdW1RfObjectT> getZ1mdW1RfObjT() {
-            return z1mdW1RfObjT;
+        public List<Z1mdW1RfObjectT> getZ1mdW1RfObjTs() {
+            return z1mdW1RfObjTs;
         }
 
-        public void setZ1mdW1RfObjT(final List<Z1mdW1RfObjectT> z1mdW1RfObjT) {
-            this.z1mdW1RfObjT = z1mdW1RfObjT;
+        public void setZ1mdW1RfObjTs(final List<Z1mdW1RfObjectT> z1mdW1RfObjTs) {
+            this.z1mdW1RfObjTs = z1mdW1RfObjTs;
         }
     }
 
@@ -258,6 +288,9 @@ public class I0022Message {
 
         @XStreamAlias("SPRAS")
         private String language;
+
+        @XStreamAlias("NODE_ID")
+        private String nodeId;
 
         public String getObjId() {
             return objId;
@@ -281,6 +314,14 @@ public class I0022Message {
 
         public void setLanguage(final String language) {
             this.language = language;
+        }
+
+        public String getNodeId() {
+            return nodeId;
+        }
+
+        public void setNodeId(final String nodeId) {
+            this.nodeId = nodeId;
         }
     }
 }
