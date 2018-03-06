@@ -435,7 +435,7 @@
 							},
 							"value": {
 								"description": "Mapped from I0016/ArticleHeader/Article/Site/???. If value blank then drop this array instance",
-								"type": "number",
+								"type": "string",
 								"minimum": 0
 							}
 						},
@@ -739,7 +739,8 @@
 					},
 					"agencyCode": {
 						"description": "Identifies the agency responsible for the tax code list, for example 96 (CA, Revenue Canada, Customs and Excise). ",
-						"type": "string"
+						"type": "string",
+						"maxLength": 5
 					}
 				},
 				"required": [
