@@ -62,52 +62,52 @@ public class I0022Message {
     public static class Payload {
 
         @XStreamAlias("ZMDE_NCHRMAS01")
-        private ZmdeNchrmas zmdeNchrmas01;
+        private CharacteristicsStorage characteristicsStorage;
 
-        public ZmdeNchrmas getZmdeNchrmas01() {
-            return zmdeNchrmas01;
+        public CharacteristicsStorage getCharacteristicsStorage() {
+            return characteristicsStorage;
         }
 
-        public void setZmdeNchrmas01(final ZmdeNchrmas zmdeNchrmas01) {
-            this.zmdeNchrmas01 = zmdeNchrmas01;
+        public void setCharacteristicsStorage(final CharacteristicsStorage characteristicsStorage) {
+            this.characteristicsStorage = characteristicsStorage;
         }
     }
 
-    public static class ZmdeNchrmas {
+    public static class CharacteristicsStorage {
 
         @XStreamImplicit(itemFieldName = "IDOC")
-        private List<IDoc> idoc;
+        private List<IDoc> idocs;
 
-        public List<IDoc> getIdoc() {
-            return idoc;
+        public List<IDoc> getIdocs() {
+            return idocs;
         }
 
-        public void setIdoc(final List<IDoc> idoc) {
-            this.idoc = idoc;
+        public void setIdocs(final List<IDoc> idocs) {
+            this.idocs = idocs;
         }
     }
 
     public static class IDoc {
 
         @XStreamAlias("Z1MD_CABNM")
-        private Z1mdCabnm z1mdCabnm;
+        private CharacteristicsBasicData characteristicsBasicData;
 
-        public Z1mdCabnm getZ1mdCabnm() {
-            return z1mdCabnm;
+        public CharacteristicsBasicData getCharacteristicsBasicData() {
+            return characteristicsBasicData;
         }
 
-        public void setZ1mdCabnm(final Z1mdCabnm z1mdCabnm) {
-            this.z1mdCabnm = z1mdCabnm;
+        public void setCharacteristicsBasicData(final CharacteristicsBasicData characteristicsBasicData) {
+            this.characteristicsBasicData = characteristicsBasicData;
         }
     }
 
-    public static class Z1mdCabnm {
+    public static class CharacteristicsBasicData {
 
         @XStreamAlias("CHARTYP")
         private String charType;
 
         @XStreamImplicit(itemFieldName = "Z1MD_W1RFNOD")
-        private List<Z1mdW1RfNode> z1mdW1RfNode;
+        private List<CharacteristicsNode> nodes;
 
         public String getCharType() {
             return charType;
@@ -117,16 +117,16 @@ public class I0022Message {
             this.charType = charType;
         }
 
-        public List<Z1mdW1RfNode> getZ1mdW1RfNode() {
-            return z1mdW1RfNode;
+        public List<CharacteristicsNode> getNodes() {
+            return nodes;
         }
 
-        public void setZ1mdW1RfNode(final List<Z1mdW1RfNode> z1mdW1RfNode) {
-            this.z1mdW1RfNode = z1mdW1RfNode;
+        public void setNodes(final List<CharacteristicsNode> nodes) {
+            this.nodes = nodes;
         }
     }
 
-    public static class Z1mdW1RfNode {
+    public static class CharacteristicsNode {
 
         @XStreamAlias("NODE_ID")
         private String nodeId;
@@ -141,10 +141,10 @@ public class I0022Message {
         private String parentNodeId;
 
         @XStreamImplicit(itemFieldName = "Z1MD_W1RFNODT")
-        private List<Z1mdW1RfNodeT> z1mdW1RfNodeTs;
+        private List<CharacteristicsNodeDescriptions> descriptions;
 
         @XStreamImplicit(itemFieldName = "Z1MD_W1RFOBJ")
-        private List<Z1mdW1RfObject> z1mdW1RfObjects;
+        private List<CharacteristicsValue> values;
 
         public String getNodeId() {
             return nodeId;
@@ -178,24 +178,24 @@ public class I0022Message {
             this.parentNodeId = parentNodeId;
         }
 
-        public List<Z1mdW1RfNodeT> getZ1mdW1RfNodeTs() {
-            return z1mdW1RfNodeTs;
+        public List<CharacteristicsNodeDescriptions> getDescriptions() {
+            return descriptions;
         }
 
-        public void setZ1mdW1RfNodeTs(final List<Z1mdW1RfNodeT> z1mdW1RfNodeTs) {
-            this.z1mdW1RfNodeTs = z1mdW1RfNodeTs;
+        public void setDescriptions(final List<CharacteristicsNodeDescriptions> descriptions) {
+            this.descriptions = descriptions;
         }
 
-        public List<Z1mdW1RfObject> getZ1mdW1RfObjects() {
-            return z1mdW1RfObjects;
+        public List<CharacteristicsValue> getValues() {
+            return values;
         }
 
-        public void setZ1mdW1RfObjects(final List<Z1mdW1RfObject> z1mdW1RfObjects) {
-            this.z1mdW1RfObjects = z1mdW1RfObjects;
+        public void setValues(final List<CharacteristicsValue> values) {
+            this.values = values;
         }
     }
 
-    public static class Z1mdW1RfNodeT {
+    public static class CharacteristicsNodeDescriptions {
 
         @XStreamAlias("NODE_ID")
         private String nodeId;
@@ -231,19 +231,19 @@ public class I0022Message {
         }
     }
 
-    public static class Z1mdW1RfObject {
+    public static class CharacteristicsValue {
 
         @XStreamAlias("OBJ_NAME")
         private String objName;
 
         @XStreamAlias("CSTFLD03")
-        private String cstfld03;
+        private String field3;
 
         @XStreamAlias("CSTFLD04")
-        private String cstfld04;
+        private String field4;
 
         @XStreamImplicit(itemFieldName = "Z1MD_W1RFOBJT")
-        private List<Z1mdW1RfObjectT> z1mdW1RfObjTs;
+        private List<CharacteristicsValueDescriptions> descriptions;
 
         public String getObjName() {
             return objName;
@@ -253,32 +253,32 @@ public class I0022Message {
             this.objName = objName;
         }
 
-        public String getCstfld03() {
-            return cstfld03;
+        public String getField3() {
+            return field3;
         }
 
-        public void setCstfld03(final String cstfld03) {
-            this.cstfld03 = cstfld03;
+        public void setField3(final String field3) {
+            this.field3 = field3;
         }
 
-        public String getCstfld04() {
-            return cstfld04;
+        public String getField4() {
+            return field4;
         }
 
-        public void setCstfld04(final String cstfld04) {
-            this.cstfld04 = cstfld04;
+        public void setField4(final String field4) {
+            this.field4 = field4;
         }
 
-        public List<Z1mdW1RfObjectT> getZ1mdW1RfObjTs() {
-            return z1mdW1RfObjTs;
+        public List<CharacteristicsValueDescriptions> getDescriptions() {
+            return descriptions;
         }
 
-        public void setZ1mdW1RfObjTs(final List<Z1mdW1RfObjectT> z1mdW1RfObjTs) {
-            this.z1mdW1RfObjTs = z1mdW1RfObjTs;
+        public void setDescriptions(final List<CharacteristicsValueDescriptions> descriptions) {
+            this.descriptions = descriptions;
         }
     }
 
-    public static class Z1mdW1RfObjectT {
+    public static class CharacteristicsValueDescriptions {
 
         @XStreamAlias("OBJ_ID")
         private String objId;
