@@ -106,9 +106,9 @@ public class I0016MessageCreator {
 
     public static List<I0016Message.Site> createDemandPlanning() {
         List<I0016Message.Site> demandPlanning = new ArrayList<>(3);
-        demandPlanning.add(new I0016Message.Site("Z100", "ND", "20161114","sale","salesProfileDesc"));
-        demandPlanning.add(new I0016Message.Site("Z101", "ND", "20161114","sale","salesProfileDesc"));
-        demandPlanning.add(new I0016Message.Site("Z100", "ND", "00000000","sale","salesProfileDesc"));
+        demandPlanning.add(new I0016Message.Site("Z100", "ND", "20161114", "2517", "STANDARD TRADE"));
+        demandPlanning.add(new I0016Message.Site("Z101", "ND", "20161114", "2520", "TO GO"));
+        demandPlanning.add(new I0016Message.Site("Z100", "ND", "00000000", "2590", "MEALS"));
         return demandPlanning;
     }
 
@@ -152,6 +152,6 @@ public class I0016MessageCreator {
     }
 
     private static I0016Message.Site createValidDemandPlanning() {
-        return new I0016Message.Site(DEMAND_PLANNING_COUNTRY_VALID, "ND", "20161114","sale","salesProfileDesc");
+        return new I0016Message.Site(DEMAND_PLANNING_COUNTRY_VALID, "ND", "20161114", "2519", "WINES & DRINKS");
     }
 }
