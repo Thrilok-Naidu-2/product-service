@@ -319,6 +319,14 @@
             "activationDate": {
               "type": "string",
               "description": "Date at which the planned status is expected to take effect."
+            },
+            "salesProfile": {
+              "type": "string",
+              "description": "Defines the sales profile the product is assigned to in the country."
+            },
+            "salesProfileDesc": {
+              "type": "string",
+              "description": "Defines the sales profile description in english only."
             }
           },
           "required": [

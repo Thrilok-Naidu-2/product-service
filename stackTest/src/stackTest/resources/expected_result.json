@@ -53,7 +53,9 @@
     {
       "country": "GB",
       "demandPlanningStatus": "Inactive",
-      "activationDate": "2016-11-14"
+      "activationDate": "2016-11-14",
+      "salesProfile": "2590",
+      "salesProfileDesc": "MEALS"
     }
   ],
   "version": [
