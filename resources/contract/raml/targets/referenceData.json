@@ -176,11 +176,16 @@
 																"description": {
 																	"description": "Mapped from I0022/Z1MD_W1RFNOD/Z1MD_W1RFOBJ/Z1MD_W1RFOBJT/OBJ_DESC and Z1MD_W1RFOBJT/NODE_ID = same in parent branch",
 																	"type": "string"
+																},
+																"id": {
+																	"description": "Used for reconciliation with SAP. Should NOT exposed.Mapped from I0022 Z1MD_W1RFNOD/Z1MD_W1RFOBJ/Z1MD_W1RFOBJT/OBJ_ID",
+																	"type": "string"
 																}
 															},
 															"required": [
 																"language",
-																"description"
+																"description",
+																"id"
 															]
 														}
 													},
@@ -191,16 +196,11 @@
 													"position": {
 														"description": "Mapped from I0022 Z1MD_W1RFNOD/Z1MD_W1RFOBJ/CSTFLD04",
 														"type": "string"
-													},
-													"code": {
-														"description": "Used for reconciliation with SAP. Should NOT exposed.Mapped from I0022 Z1MD_W1RFNOD/Z1MD_W1RFOBJ/Z1MD_W1RFOBJT/OBJ_ID",
-														"type": "string"
 													}
 												},
 												"required": [
 													"size",
-													"position",
-													"code"
+													"position"
 												]
 											}
 										}
@@ -298,11 +298,16 @@
 																"description": {
 																	"description": "Mapped from I0022/Z1MD_W1RFNOD/Z1MD_W1RFOBJ/Z1MD_W1RFOBJT/OBJ_DESC and Z1MD_W1RFOBJT/NODE_ID = same in parent branch",
 																	"type": "string"
+																},
+																"id": {
+																	"description": "Used for reconciliation with SAP. Should NOT exposed.Mapped from I0022 Z1MD_W1RFNOD/Z1MD_W1RFOBJ/Z1MD_W1RFOBJT/OBJ_ID",
+																	"type": "string"
 																}
 															},
 															"required": [
 																"language",
-																"description"
+																"description",
+																"id"
 															]
 														}
 													},
@@ -313,16 +318,11 @@
 													"position": {
 														"description": "Mapped from I0022 Z1MD_W1RFNOD/Z1MD_W1RFOBJ/CSTFLD04",
 														"type": "string"
-													},
-													"code": {
-														"description": "Used for reconciliation with SAP. Should NOT exposed.Mapped from I0022 Z1MD_W1RFNOD/Z1MD_W1RFOBJ/Z1MD_W1RFOBJT/OBJ_ID",
-														"type": "string"
 													}
 												},
 												"required": [
 													"size",
-													"position",
-													"code"
+													"position"
 												]
 											}
 										}
