@@ -8,6 +8,8 @@ import com.marksandspencer.extractor.domain.persistence.Product;
 import com.marksandspencer.extractor.domain.persistence.ProductEnums;
 import com.marksandspencer.extractor.domain.persistence.ProductGroups;
 import com.marksandspencer.extractor.domain.persistence.ProductGroups.OrderType;
+import com.marksandspencer.extractor.domain.persistence.ProductPack;
+import com.marksandspencer.extractor.domain.persistence.ProductPackEnums;
 import com.marksandspencer.extractor.domain.persistence.ProductRestrictions;
 import com.marksandspencer.extractor.domain.persistence.ProductSeason;
 import com.marksandspencer.extractor.domain.persistence.StoreDisplaySales;
@@ -43,6 +45,8 @@ import static org.apache.commons.lang3.StringUtils.isBlank;
 public class I0016UpdateParser {
     private static final String LOGGING_FIELD_PRODUCTID = "productId";
 
+    private static final String LOGGING_FIELD_PACKID = "packID";
+
     private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
     @Autowired
@@ -56,6 +60,29 @@ public class I0016UpdateParser {
         } catch (Exception e) {
             logger.error("Articles could not be parsed", e);
             throw e;
+        }
+    }
+
+    public List<ProductPack> parseMessageToProductPack(final I0016Message i0016Message) {
+        try {
+            final List<I0016Message.Article> articles = ParserUtils.getArticlesFromI0016Message(i0016Message);
+            final List<ProductPack> productPacks = articles.stream().filter(this::isArticleToUpdate).map(article -> parseArticleToProductPack(article)).flatMap(List::stream).collect(Collectors.toList());
+            return productPacks;
+        } catch (Exception e) {
+            logger.error("Articles could not be parsed", e);
+            throw e;
+        }
+    }
+
+    private List<ProductPack> parseArticleToProductPack(final I0016Message.Article article) {
+        try {
+            final List<ProductPack> productPack = createProductPack(article);
+            return productPack;
+        } catch (Exception e) {
+            logger.error("Article could not be parsed", e);
+            throw e;
+        } finally {
+            MDC.remove(LOGGING_FIELD_PACKID);
         }
     }
 
@@ -791,7 +818,72 @@ public class I0016UpdateParser {
         } else {
             return null;
         }
+    }
 
+    private List<ProductPack> createProductPack(final I0016Message.Article article) {
+        List<ProductPack> productPacks = new ArrayList<ProductPack>();
+        for (final I0016Message.Uom uom : article.getUomList()) {
+            if (!uom.getUomName().equalsIgnoreCase("KG") && !uom.getUomName().equalsIgnoreCase("EA") && !uom.getUomName().equalsIgnoreCase("POR")) {
+                ProductPack productPack = new ProductPack();
+                productPack.setPackID(article.getArticleNo() + uom.getUomName());
+                productPack.setProductId(article.getArticleNo());
+                productPack.setTradeItemFormat(createTradeItemFormat(uom.getUomName()));
+                productPack.setQuantityUnits(convertToInteger(uom.getUomToBaseUoMNumerator()));
+                productPack.setPackVersion(createPackVersions(uom, parseAssortmentListType(article.getAssortmentListType())));
+                productPacks.add(productPack);
+            }
+        }
+        return productPacks;
+    }
 
+    private ProductPackEnums.TradeItemFormat createTradeItemFormat(final String uomName) {
+        ProductPackEnums.TradeItemFormat tradeItemFormat = ProductPackEnums.TradeItemFormat.NOT_DEFINED;
+        try {
+            if (trimField(uomName).equals("DIS")) {
+                tradeItemFormat = ProductPackEnums.TradeItemFormat.DISPLAY_PACK;
+            } else if (trimField(uomName).matches("O0*")) {
+                tradeItemFormat = ProductPackEnums.TradeItemFormat.OUTER_PACK;
+            } else if (trimField(uomName).matches("I0*")) {
+                tradeItemFormat = ProductPackEnums.TradeItemFormat.INNER_PACK;
+            }
+        } catch (IllegalArgumentException exception) {
+            logger.trace("Invalid UoM name " + uomName);
+            return ProductPackEnums.TradeItemFormat.NOT_DEFINED;
+        }
+        return tradeItemFormat;
+    }
+
+    private List<ProductPack.PackVersion> createPackVersions(I0016Message.Uom uom, ProductEnums.AssortmentListType assortmentListType) {
+        List<ProductPack.PackVersion> productPackVersions = new ArrayList<ProductPack.PackVersion>();
+        if (!uom.getUomName().equalsIgnoreCase("KG") && !uom.getUomName().equalsIgnoreCase("EA") && !uom.getUomName().equalsIgnoreCase("POR")) {
+            ProductPack.PackVersion packVersion = new ProductPack.PackVersion();
+            packVersion.setVersion(0);
+            packVersion.setDepth(uom.getLength());
+            packVersion.setHeight(uom.getHeight());
+            packVersion.setWidth(uom.getWidth());
+            packVersion.setUnitsOfDimension(uom.getUoDiso());
+            //TODO - Set net weight and gross weight
+            packVersion.setNetWeight(uom.getGrossWeight());
+            if (assortmentListType.equals(ProductEnums.AssortmentListType.FOODS)) {
+                packVersion.setGrossWeight(uom.getGrossWeight());
+            } else if (assortmentListType.equals(ProductEnums.AssortmentListType.C_AND_H)) {
+                packVersion.setGrossWeight(uom.getGrossWeight());
+            }
+            packVersion.setUnitsOfWeight(uom.getWeightUoMiso());
+            packVersion.setVolume(uom.getVolume());
+            packVersion.setUnitsOfVolume(uom.getVolumeUoMiso());
+            packVersion.setBarcodes(createProductPackBarcode(uom));
+            productPackVersions.add(packVersion);
+        }
+        return productPackVersions;
+    }
+
+    private ProductPack.Barcodes createProductPackBarcode(I0016Message.Uom uom) {
+        ProductPack.Barcodes productPackBarcode = new ProductPack.Barcodes();
+        List<String> gTINs = new ArrayList<String>();
+        for (final I0016Message.Ean ean : uom.getEan()) {
+            gTINs.add(ean.getIntlArticleNo());
+        }
+        return productPackBarcode;
     }
 }

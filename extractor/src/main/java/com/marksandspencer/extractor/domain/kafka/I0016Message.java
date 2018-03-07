@@ -619,6 +619,15 @@ public class I0016Message {
         @XStreamAlias("WeightUoMISO")
         private String weightUoMiso;
 
+        @XStreamAlias("UoMToBaseUoMNumerator")
+        private String uomToBaseUoMNumerator;
+
+        @XStreamAlias("FoodsTrayWeight")
+        private FoodsTrayWeight foodsTrayWeight;
+
+        @XStreamAlias("VendorEAN")
+        private VendorEAN vendorEAN;
+
         public List<Ean> getEan() {
             return ean;
         }
@@ -713,6 +722,53 @@ public class I0016Message {
 
         public void setWeightUoMiso(String weightUoMiso) {
             this.weightUoMiso = weightUoMiso;
+        }
+
+        public String getUomToBaseUoMNumerator() {
+            return uomToBaseUoMNumerator;
+        }
+
+        public void setUomToBaseUoMNumerator(final String uomToBaseUoMNumerator) {
+            this.uomToBaseUoMNumerator = uomToBaseUoMNumerator;
+        }
+    }
+
+    public static class FoodsTrayWeight {
+
+        @XStreamAlias("VendorNetWeight")
+        private String vendorNetWeight;
+
+        @XStreamAlias("VendorGrossWeight")
+        private String vendorGrossWeight;
+
+        public String getVendorNetWeight() {
+            return vendorNetWeight;
+        }
+
+        public void setVendorNetWeight(final String vendorNetWeight) {
+            this.vendorNetWeight = vendorNetWeight;
+        }
+
+        public String getVendorGrossWeight() {
+            return vendorGrossWeight;
+        }
+
+        public void setVendorGrossWeight(final String vendorGrossWeight) {
+            this.vendorGrossWeight = vendorGrossWeight;
+        }
+    }
+
+    public static class VendorEAN {
+
+        @XStreamAlias("IntlArticleNo")
+        private String intlArticleNo;
+
+        public String getIntlArticleNo() {
+            return intlArticleNo;
+        }
+
+        public void setIntlArticleNo(final String intlArticleNo) {
+            this.intlArticleNo = intlArticleNo;
         }
     }
 

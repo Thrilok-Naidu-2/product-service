@@ -2,7 +2,9 @@ package com.marksandspencer.extractor.handler;
 
 import com.marksandspencer.extractor.domain.kafka.I0016Message;
 import com.marksandspencer.extractor.domain.persistence.Product;
+import com.marksandspencer.extractor.domain.persistence.ProductPack;
 import com.marksandspencer.extractor.parser.I0016UpdateParser;
+import com.marksandspencer.extractor.repository.ProductPackRepository;
 import com.marksandspencer.extractor.repository.ProductRepository;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -20,6 +22,8 @@ public class ProductUpdateHandler {
 
     private static final String LOGGING_FIELD_PRODUCTID = "productID";
 
+    private static final String LOGGING_FIELD_PACKID = "packID";
+
     private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
     @Value("${eventhub.sendEvents}")
@@ -27,6 +31,9 @@ public class ProductUpdateHandler {
 
     @Autowired
     private ProductRepository productRepository;
+
+    @Autowired
+    private ProductPackRepository productPackRepository;
 
     @Autowired
     private ProductEventHandler productEventHandler;
@@ -64,8 +71,6 @@ public class ProductUpdateHandler {
         }
     }
 
-
-
     private boolean productIsMoreRecentOrSameAsProduct(final Product product, final Product comparisonProduct) {
         if (comparisonProduct == null) {
             return true;
@@ -99,9 +104,54 @@ public class ProductUpdateHandler {
         }
     }
 
+    private List<ProductPack> getProductPacksFromMessage(final I0016Message message) {
+        List<ProductPack> productPacks = Collections.emptyList();
+        try {
+            productPacks = i0016UpdateParser.parseMessageToProductPack(message);
+            logger.info("Successfully parsed record for saving");
+        } catch (Exception e) {
+            logger.error("Unsuccessfully parsed record for saving", e);
+        }
+        return productPacks;
+    }
+
+    private void processProductPack(final ProductPack productPack) {
+        MDC.put(LOGGING_FIELD_PACKID, productPack.getPackID());
+        try {
+            final ProductPack existingProductPack = productPackRepository.findByPackID(productPack.getPackID());
+            //TODO logic to update/delete a product
+            //if (productIsMoreRecentOrSameAsProduct(productPack, existingProductPack)) {
+            saveProductPack(productPack, existingProductPack);
+            /*} else {
+                logger.info("Product Pack not most recent Ignoring");
+            }*/
+        } finally {
+            MDC.remove(LOGGING_FIELD_PACKID);
+        }
+    }
+
+    protected void saveProductPack(final ProductPack productPack, final ProductPack existingProductPack) {
+        if (existingProductPack != null) {
+            logger.info("ProductPack exists in database and will be updated");
+        }
+        saveProductPack(productPack);
+    }
+
+    private void saveProductPack(final ProductPack productPack) {
+        try {
+            productPackRepository.save(productPack);
+            logger.info("ProductPack saved successfully");
+        } catch (Exception e) {
+            logger.error("ProductPack could not be saved", e);
+        }
+    }
 
     public ProductRepository getProductRepository() {
         return productRepository;
+    }
+
+    public ProductPackRepository getProductPackRepository() {
+        return productPackRepository;
     }
 
     //TODO - do injection through constructor
@@ -117,6 +167,5 @@ public class ProductUpdateHandler {
     public void setProductEventHandler(final ProductEventHandler productEventHandler) {
         this.productEventHandler = productEventHandler;
     }
-
 }
 
