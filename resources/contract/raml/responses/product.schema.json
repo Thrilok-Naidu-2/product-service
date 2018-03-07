@@ -322,11 +322,13 @@
             },
             "salesProfile": {
               "type": "string",
-              "description": "Defines the sales profile the product is assigned to in the country."
+              "description": "Defines the sales profile the product is assigned to in the country.",
+              "maxLength": 4
             },
             "salesProfileDesc": {
               "type": "string",
-              "description": "Defines the sales profile description in english only."
+              "description": "Defines the sales profile description in english only.",
+              "maxLength": 50
             }
           },
           "required": [
