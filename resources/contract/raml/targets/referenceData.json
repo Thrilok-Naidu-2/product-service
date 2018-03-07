@@ -160,7 +160,7 @@
 											"items": {
 												"type": "object",
 												"properties": {
-													"size": {
+													"descriptions": {
 														"description": "Primary size label. Mapped from I0022/Z1MD_W1RFNOD/Z1MD_W1RFOBJ/Z1MD_W1RFOBJT/",
 														"type": "array",
 														"items": {
@@ -199,7 +199,7 @@
 													}
 												},
 												"required": [
-													"size",
+													"descriptions",
 													"position"
 												]
 											}
@@ -221,7 +221,7 @@
 				}
 			}
 		},
-		"secondarySize": {
+		"secondarySizes": {
 			"description": "Mapped from the Interface I0022 where Z1MD_CABNM/CHARTYP = 2 (Secondary Size)",
 			"type": "array",
 			"items": {
@@ -282,7 +282,7 @@
 											"items": {
 												"type": "object",
 												"properties": {
-													"size": {
+													"descriptions": {
 														"description": "Secondary size label. Mapped from I0022/Z1MD_W1RFNOD/Z1MD_W1RFOBJ/Z1MD_W1RFOBJT/",
 														"type": "array",
 														"items": {
@@ -321,7 +321,7 @@
 													}
 												},
 												"required": [
-													"size",
+													"descriptions",
 													"position"
 												]
 											}
