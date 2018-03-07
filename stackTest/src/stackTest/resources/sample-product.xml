@@ -647,9 +647,9 @@
                     <AgeRestrictionCode />
                     <CountLineInd />
                     <TradingPattern />
-                    <SalesProfile />
+                    <SalesProfile>2590</SalesProfile>
                     <TradingPatternDesc />
-                    <SalesProfileDesc />
+                    <SalesProfileDesc>MEALS</SalesProfileDesc>
                     <WharehousingData1 />
                     <WharehousingData2 />
                     <WharehousingData3 />
