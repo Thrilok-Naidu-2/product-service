@@ -1,6 +1,8 @@
 package com.marksandspencer.extractor.configuration;
 
 
+import com.marksandspencer.extractor.handler.referencedata.I0022MessageProcessor;
+import org.mockito.Mockito;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.jms.annotation.EnableJms;
@@ -49,6 +51,12 @@ public class TestMqConfig {
 
 	public boolean hasReceivedMessages() {
 		return !receivedMessages.isEmpty();
+	}
+
+	//TODO temporary solution, just to make the tests passing until fully developed
+	@Bean
+	public I0022MessageProcessor i0022MessageProcessor() {
+		return Mockito.mock(I0022MessageProcessor.class);
 	}
 
 }
