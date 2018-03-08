@@ -141,21 +141,21 @@
 								}
 							},
 							"ranges": {
-								"description": "The size range within the category. Mapped from I0022 Z1MD_CABNM/Z1MD_W1RFNOD where Z1MD_W1RFNOD/NODE_LEVEL = 02, and Z1MD_W1RFNOD/PARENT_NODE_ID = category/code",
+								"description": "The size range within the category. Mapped from I0022 Z1MD_CABNM/Z1MD_W1RFNOD where Z1MD_W1RFNOD/NODE_LEVEL = 02, and Z1MD_W1RFNOD/PARENT_NODE_ID = category/categoryId",
 								"type": "array",
 								"items": {
 									"type": "object",
 									"properties": {
 										"rangeId": {
-											"description": "Used for reconciliation with SAP. Should NOT exposed.Mapped from I0022 Z1MD_W1RFNOD/NODE_ID where Z1MD_W1RFNOD/NODE_LEVEL = 02 and Z1MD_W1RFNOD/PARENT_NODE_ID = category/code",
+											"description": "Used for reconciliation with SAP. Should NOT exposed.Mapped from I0022 Z1MD_W1RFNOD/NODE_ID where Z1MD_W1RFNOD/NODE_LEVEL = 02 and Z1MD_W1RFNOD/PARENT_NODE_ID = category/categoryId",
 											"type": "string"
 										},
 										"rangeCode": {
-											"description": "Range Code - unique ID that refers to the range independent of language. Mapped from I0022 Z1MD_W1RFNOD/NODE_NAME where Z1MD_W1RFNOD/NODE_LEVEL = 02 and Z1MD_W1RFNOD/PARENT_NODE_ID = category/code",
+											"description": "Range Code - unique ID that refers to the range independent of language. Mapped from I0022 Z1MD_W1RFNOD/NODE_NAME where Z1MD_W1RFNOD/NODE_LEVEL = 02 and Z1MD_W1RFNOD/PARENT_NODE_ID = category/categoryId",
 											"type": "string"
 										},
 										"sizes": {
-											"description": "Mapped from I0022 Z1MD_CABNM/Z1MD_W1RFNOD/Z1MD_W1RFOBJ where Z1MD_W1RFNOD/NODE_LEVEL = 02 and Z1MD_W1RFNOD/PARENT_NODE_ID = category/code for each Z1MD_W1RFOBJ segment",
+											"description": "Mapped from I0022 Z1MD_CABNM/Z1MD_W1RFNOD/Z1MD_W1RFOBJ where Z1MD_W1RFNOD/NODE_LEVEL = 02 and Z1MD_W1RFNOD/PARENT_NODE_ID = category/categoryId for each Z1MD_W1RFOBJ segment",
 											"type": "array",
 											"items": {
 												"type": "object",
@@ -263,21 +263,21 @@
 								}
 							},
 							"ranges": {
-								"description": "The size range within the category. Mapped from I0022 Z1MD_CABNM/Z1MD_W1RFNOD where Z1MD_W1RFNOD/NODE_LEVEL = 02, and Z1MD_W1RFNOD/PARENT_NODE_ID = category/code",
+								"description": "The size range within the category. Mapped from I0022 Z1MD_CABNM/Z1MD_W1RFNOD where Z1MD_W1RFNOD/NODE_LEVEL = 02, and Z1MD_W1RFNOD/PARENT_NODE_ID = category/categoryId",
 								"type": "array",
 								"items": {
 									"type": "object",
 									"properties": {
 										"rangeId": {
-											"description": "Used for reconciliation with SAP. Should NOT exposed.Mapped from I0022 Z1MD_W1RFNOD/NODE_ID where Z1MD_W1RFNOD/NODE_LEVEL = 02 and Z1MD_W1RFNOD/PARENT_NODE_ID = category/code",
+											"description": "Used for reconciliation with SAP. Should NOT exposed.Mapped from I0022 Z1MD_W1RFNOD/NODE_ID where Z1MD_W1RFNOD/NODE_LEVEL = 02 and Z1MD_W1RFNOD/PARENT_NODE_ID = category/categoryId",
 											"type": "string"
 										},
 										"rangeCode": {
-											"description": "Range Code - unique ID that refers to the range independent of language. Mapped from I0022 Z1MD_W1RFNOD/NODE_NAME where Z1MD_W1RFNOD/NODE_LEVEL = 02 and Z1MD_W1RFNOD/PARENT_NODE_ID = category/code",
+											"description": "Range Code - unique ID that refers to the range independent of language. Mapped from I0022 Z1MD_W1RFNOD/NODE_NAME where Z1MD_W1RFNOD/NODE_LEVEL = 02 and Z1MD_W1RFNOD/PARENT_NODE_ID = category/categoryId",
 											"type": "string"
 										},
 										"sizes": {
-											"description": "Mapped from I0022 Z1MD_CABNM/Z1MD_W1RFNOD/Z1MD_W1RFOBJ where Z1MD_W1RFNOD/NODE_LEVEL = 02 and Z1MD_W1RFNOD/PARENT_NODE_ID = category/code for each Z1MD_W1RFOBJ segment",
+											"description": "Mapped from I0022 Z1MD_CABNM/Z1MD_W1RFNOD/Z1MD_W1RFOBJ where Z1MD_W1RFNOD/NODE_LEVEL = 02 and Z1MD_W1RFNOD/PARENT_NODE_ID = category/categoryId for each Z1MD_W1RFOBJ segment",
 											"type": "array",
 											"items": {
 												"type": "object",
