@@ -31,6 +31,16 @@ public class ColourGroup {
 
 	private String messageId;
 
+	public ColourGroup() {
+	}
+
+	public ColourGroup(final String groupId, final String groupCode, final List<ColourGroupDescription> groupDescriptions, final List<Colour> productColours) {
+		this.groupId = groupId;
+		this.groupCode = groupCode;
+		this.groupDescriptions = groupDescriptions;
+		this.productColours = productColours;
+	}
+
 	public String getGroupId() {
 		return groupId;
 	}

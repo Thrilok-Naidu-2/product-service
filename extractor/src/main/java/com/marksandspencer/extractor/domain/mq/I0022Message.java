@@ -2,6 +2,7 @@ package com.marksandspencer.extractor.domain.mq;
 
 import com.thoughtworks.xstream.annotations.XStreamAlias;
 import com.thoughtworks.xstream.annotations.XStreamImplicit;
+import org.apache.commons.lang3.builder.ToStringBuilder;
 
 import java.util.List;
 
@@ -124,6 +125,20 @@ public class I0022Message {
         public void setNodes(final List<CharacteristicsNode> nodes) {
             this.nodes = nodes;
         }
+
+        public String info() {
+            return new ToStringBuilder(this)
+                    .append("charType", charType)
+                    .toString();
+        }
+
+        @Override
+        public String toString() {
+            return new ToStringBuilder(this)
+                    .append("charType", charType)
+                    .append("nodes", nodes)
+                    .toString();
+        }
     }
 
     public static class CharacteristicsNode {
@@ -141,7 +156,7 @@ public class I0022Message {
         private String parentNodeId;
 
         @XStreamImplicit(itemFieldName = "Z1MD_W1RFNODT")
-        private List<CharacteristicsNodeDescriptions> descriptions;
+        private List<CharacteristicsNodeDescription> descriptions;
 
         @XStreamImplicit(itemFieldName = "Z1MD_W1RFOBJ")
         private List<CharacteristicsValue> values;
@@ -178,11 +193,11 @@ public class I0022Message {
             this.parentNodeId = parentNodeId;
         }
 
-        public List<CharacteristicsNodeDescriptions> getDescriptions() {
+        public List<CharacteristicsNodeDescription> getDescriptions() {
             return descriptions;
         }
 
-        public void setDescriptions(final List<CharacteristicsNodeDescriptions> descriptions) {
+        public void setDescriptions(final List<CharacteristicsNodeDescription> descriptions) {
             this.descriptions = descriptions;
         }
 
@@ -193,9 +208,30 @@ public class I0022Message {
         public void setValues(final List<CharacteristicsValue> values) {
             this.values = values;
         }
+
+        public String info() {
+            return new ToStringBuilder(this)
+                    .append("nodeId", nodeId)
+                    .append("nodeName", nodeName)
+                    .append("nodeLevel", nodeLevel)
+                    .append("parentNodeId", parentNodeId)
+                    .toString();
+        }
+
+        @Override
+        public String toString() {
+            return new ToStringBuilder(this)
+                    .append("nodeId", nodeId)
+                    .append("nodeName", nodeName)
+                    .append("nodeLevel", nodeLevel)
+                    .append("parentNodeId", parentNodeId)
+                    .append("descriptions", descriptions)
+                    .append("values", values)
+                    .toString();
+        }
     }
 
-    public static class CharacteristicsNodeDescriptions {
+    public static class CharacteristicsNodeDescription {
 
         @XStreamAlias("NODE_ID")
         private String nodeId;
@@ -229,6 +265,19 @@ public class I0022Message {
         public void setLanguage(final String language) {
             this.language = language;
         }
+
+        public String info() {
+            return toString();
+        }
+
+        @Override
+        public String toString() {
+            return new ToStringBuilder(this)
+                    .append("nodeId", nodeId)
+                    .append("nodeDesc", nodeDesc)
+                    .append("language", language)
+                    .toString();
+        }
     }
 
     public static class CharacteristicsValue {
@@ -243,7 +292,7 @@ public class I0022Message {
         private String field4;
 
         @XStreamImplicit(itemFieldName = "Z1MD_W1RFOBJT")
-        private List<CharacteristicsValueDescriptions> descriptions;
+        private List<CharacteristicsValueDescription> descriptions;
 
         public String getObjName() {
             return objName;
@@ -269,16 +318,34 @@ public class I0022Message {
             this.field4 = field4;
         }
 
-        public List<CharacteristicsValueDescriptions> getDescriptions() {
+        public List<CharacteristicsValueDescription> getDescriptions() {
             return descriptions;
         }
 
-        public void setDescriptions(final List<CharacteristicsValueDescriptions> descriptions) {
+        public void setDescriptions(final List<CharacteristicsValueDescription> descriptions) {
             this.descriptions = descriptions;
+        }
+
+        public String info() {
+            return new ToStringBuilder(this)
+                    .append("objName", objName)
+                    .append("field3", field3)
+                    .append("field4", field4)
+                    .toString();
+        }
+
+        @Override
+        public String toString() {
+            return new ToStringBuilder(this)
+                    .append("objName", objName)
+                    .append("field3", field3)
+                    .append("field4", field4)
+                    .append("descriptions", descriptions)
+                    .toString();
         }
     }
 
-    public static class CharacteristicsValueDescriptions {
+    public static class CharacteristicsValueDescription {
 
         @XStreamAlias("OBJ_ID")
         private String objId;
@@ -322,6 +389,20 @@ public class I0022Message {
 
         public void setNodeId(final String nodeId) {
             this.nodeId = nodeId;
+        }
+
+        public String info() {
+            return toString();
+        }
+
+        @Override
+        public String toString() {
+            return new ToStringBuilder(this)
+                    .append("objId", objId)
+                    .append("objDesc", objDesc)
+                    .append("language", language)
+                    .append("nodeId", nodeId)
+                    .toString();
         }
     }
 }

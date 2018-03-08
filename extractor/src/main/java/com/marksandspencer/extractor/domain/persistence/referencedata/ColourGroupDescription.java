@@ -10,6 +10,14 @@ public class ColourGroupDescription {
 
 	private String description;
 
+	public ColourGroupDescription() {
+	}
+
+	public ColourGroupDescription(final String language, final String description) {
+		this.language = language;
+		this.description = description;
+	}
+
 	public String getLanguage() {
 		return language;
 	}

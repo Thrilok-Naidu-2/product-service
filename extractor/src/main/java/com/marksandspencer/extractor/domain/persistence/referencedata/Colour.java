@@ -12,6 +12,14 @@ public class Colour {
 
 	private List<ColourDescription> descriptions;
 
+	public Colour() {
+	}
+
+	public Colour(final String code, final List<ColourDescription> descriptions) {
+		this.code = code;
+		this.descriptions = descriptions;
+	}
+
 	public String getCode() {
 		return code;
 	}

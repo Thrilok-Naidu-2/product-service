@@ -12,6 +12,15 @@ public class ColourDescription {
 
 	private String id;
 
+	public ColourDescription() {
+	}
+
+	public ColourDescription(final String language, final String description, final String id) {
+		this.language = language;
+		this.description = description;
+		this.id = id;
+	}
+
 	public String getLanguage() {
 		return language;
 	}
