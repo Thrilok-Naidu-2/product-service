@@ -1,17 +1,15 @@
 package com.marksandspencer.extractor.handler.referencedata;
 
-import com.marksandspencer.extractor.domain.persistence.referencedata.SizeCategory;
-import com.marksandspencer.extractor.parser.referencedata.SecondarySizesParser;
+import com.marksandspencer.extractor.domain.persistence.referencedata.SecondarySizeCategory;
+import com.marksandspencer.extractor.parser.referencedata.SecondarySizeParser;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
-import java.util.List;
-
 @Component
-public class SecondarySizesDataProcessor extends AbstractReferenceDataProcessor<List<SizeCategory>> {
+public class SecondarySizesDataProcessor extends AbstractReferenceDataProcessor<SecondarySizeCategory> {
 
 	@Autowired
-	public SecondarySizesDataProcessor(final SecondarySizesParser parser, final SecondarySizesUpdater updater) {
+	public SecondarySizesDataProcessor(final SecondarySizeParser parser, final SecondarySizesUpdater updater) {
 		super(parser, updater);
 	}
 }

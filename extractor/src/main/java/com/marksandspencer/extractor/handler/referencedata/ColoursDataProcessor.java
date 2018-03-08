@@ -5,10 +5,8 @@ import com.marksandspencer.extractor.parser.referencedata.ColoursParser;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
-import java.util.List;
-
 @Component
-public class ColoursDataProcessor extends AbstractReferenceDataProcessor<List<ColourGroup>> {
+public class ColoursDataProcessor extends AbstractReferenceDataProcessor<ColourGroup> {
 
 	@Autowired
 	public ColoursDataProcessor(final ColoursParser parser, final ColoursUpdater updater) {

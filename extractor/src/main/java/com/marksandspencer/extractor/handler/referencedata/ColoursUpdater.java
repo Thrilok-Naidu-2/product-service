@@ -1,23 +1,15 @@
 package com.marksandspencer.extractor.handler.referencedata;
 
 import com.marksandspencer.extractor.domain.persistence.referencedata.ColourGroup;
-import com.marksandspencer.extractor.domain.persistence.referencedata.ProductReferenceData;
-import com.marksandspencer.extractor.repository.ReferenceDataRepository;
+import com.marksandspencer.extractor.repository.ColourRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
-import java.util.List;
-
 @Component
-public class ColoursUpdater extends AbstractReferenceDataUpdater<List<ColourGroup>> {
+public class ColoursUpdater extends AbstractReferenceDataUpdater<ColourGroup> {
 
 	@Autowired
-	public ColoursUpdater(final ReferenceDataRepository repository) {
+	public ColoursUpdater(final ColourRepository repository) {
 		super(repository);
-	}
-
-	@Override
-	protected void updatePart(final ProductReferenceData referenceData, final List<ColourGroup> referenceDataPart) {
-		referenceData.setColours(referenceDataPart);
 	}
 }

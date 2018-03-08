@@ -1,13 +1,21 @@
 package com.marksandspencer.extractor.domain.persistence.referencedata;
 
+import com.fasterxml.jackson.annotation.JsonInclude;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 import org.apache.commons.lang3.builder.ToStringBuilder;
+import org.springframework.data.annotation.Id;
+import org.springframework.data.annotation.LastModifiedDate;
+import org.springframework.data.mongodb.core.mapping.Document;
 
+import java.time.Instant;
 import java.util.List;
 
+@JsonInclude(JsonInclude.Include.NON_NULL)
+@Document(collection = "ProductColourGroup")
 public class ColourGroup {
 
+	@Id
 	private String groupId;
 
 	private String groupCode;
@@ -15,6 +23,13 @@ public class ColourGroup {
 	private List<ColourGroupDescription> groupDescriptions;
 
 	private List<Colour> productColours;
+
+	@LastModifiedDate
+	private Instant lastUpdated;
+
+	private Instant lastUpdatedSource;
+
+	private String messageId;
 
 	public String getGroupId() {
 		return groupId;
@@ -46,6 +61,30 @@ public class ColourGroup {
 
 	public void setProductColours(final List<Colour> productColours) {
 		this.productColours = productColours;
+	}
+
+	public Instant getLastUpdated() {
+		return lastUpdated;
+	}
+
+	public void setLastUpdated(final Instant lastUpdated) {
+		this.lastUpdated = lastUpdated;
+	}
+
+	public Instant getLastUpdatedSource() {
+		return lastUpdatedSource;
+	}
+
+	public void setLastUpdatedSource(final Instant lastUpdatedSource) {
+		this.lastUpdatedSource = lastUpdatedSource;
+	}
+
+	public String getMessageId() {
+		return messageId;
+	}
+
+	public void setMessageId(final String messageId) {
+		this.messageId = messageId;
 	}
 
 	@Override
@@ -85,6 +124,9 @@ public class ColourGroup {
 				.append("groupCode", groupCode)
 				.append("groupDescriptions", groupDescriptions)
 				.append("productColours", productColours)
+				.append("lastUpdated", lastUpdated)
+				.append("lastUpdatedSource", lastUpdatedSource)
+				.append("messageId", messageId)
 				.toString();
 	}
 }

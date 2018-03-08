@@ -1,45 +1,27 @@
 package com.marksandspencer.extractor.handler.referencedata;
 
-import com.marksandspencer.extractor.domain.persistence.referencedata.ProductReferenceData;
-import com.marksandspencer.extractor.repository.ReferenceDataRepository;
+import org.springframework.data.mongodb.repository.MongoRepository;
 
 import java.util.List;
 
 public abstract class AbstractReferenceDataUpdater<T> implements ReferenceDataUpdater<T> {
 
-	protected final ReferenceDataRepository repository;
+	protected final MongoRepository<T, String> repository;
 
-	protected abstract void updatePart(ProductReferenceData referenceData, T referenceDataPart);
-
-	public AbstractReferenceDataUpdater(final ReferenceDataRepository repository) {
+	public AbstractReferenceDataUpdater(final MongoRepository<T, String> repository) {
 		this.repository = repository;
 	}
 
-	//TODO this will be changed to have separate collections for different types
 	@Override
-	public void update(final T referenceDataPart) {
+	public void update(final List<T> referenceData) {
 
-		ProductReferenceData referenceData = getReferenceData();
+		//TODO this is simplified implementation for the first iteration. Removes all documents and adds the new ones.
+		//TODO Could be improved later to remove only the not needed ones, to allow data availability at any point of time.
+		//TODO If the Product update will be from cache, that delete improvement is not that high priority/necessary, however could be still a more resilient solution.
 
-		incrementId(referenceData);
+		repository.deleteAll();
 
-		updatePart(referenceData, referenceDataPart);
-
-		save(referenceData);
-	}
-
-	private ProductReferenceData getReferenceData() {
-		List<ProductReferenceData> retrievedReferenceData = repository.findAll();
-
-		return retrievedReferenceData.isEmpty() ? new ProductReferenceData() : retrievedReferenceData.get(0);
-	}
-
-	private void incrementId(ProductReferenceData referenceData) {
-		referenceData.setId(referenceData.getId() + 1);
-	}
-
-	private void save(final ProductReferenceData referenceData) {
 		repository.save(referenceData);
-	}
 
+	}
 }

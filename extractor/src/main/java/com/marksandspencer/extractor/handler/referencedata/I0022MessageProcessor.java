@@ -1,7 +1,6 @@
 package com.marksandspencer.extractor.handler.referencedata;
 
 import com.marksandspencer.extractor.domain.mq.I0022Message;
-import com.marksandspencer.extractor.logging.Tracer;
 import com.marksandspencer.extractor.marshaller.I0022MessageUnmarshaller;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -16,8 +15,6 @@ import static com.marksandspencer.extractor.logging.MdcUtils.setMdc;
 @Component
 public class I0022MessageProcessor {
 	private final Logger logger = LoggerFactory.getLogger(this.getClass());
-
-	private final Tracer tracer = new Tracer(logger);
 
 	private final I0022MessageUnmarshaller unmarshaller;
 

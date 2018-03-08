@@ -3,6 +3,8 @@ package com.marksandspencer.extractor.handler.referencedata;
 import com.marksandspencer.extractor.domain.mq.I0022Message;
 import com.marksandspencer.extractor.parser.referencedata.ReferenceDataParser;
 
+import java.util.List;
+
 public abstract class AbstractReferenceDataProcessor<T> implements ReferenceDataProcessor {
 
 	private final ReferenceDataParser<T> parser;
@@ -17,10 +19,8 @@ public abstract class AbstractReferenceDataProcessor<T> implements ReferenceData
 	@Override
 	public void processData(final I0022Message i0022Message) {
 
-		//TODO error handling an all the stuff
+		List<T> referenceData = parser.parse(i0022Message);
 
-		T referenceDataPart = parser.parse(i0022Message);
-
-		updater.update(referenceDataPart);
+		updater.update(referenceData);
 	}
 }

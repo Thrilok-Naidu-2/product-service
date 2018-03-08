@@ -1,7 +1,7 @@
 package com.marksandspencer.extractor.handler.referencedata;
 
 import com.marksandspencer.extractor.domain.mq.I0022Message;
-import com.marksandspencer.extractor.domain.mq.ReferenceDataMessageType;
+import com.marksandspencer.extractor.domain.persistence.referencedata.ReferenceDataType;
 import com.marksandspencer.extractor.exception.ReferenceDataProcessingException;
 import com.marksandspencer.extractor.parser.referencedata.I0022MessageUtils;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -16,18 +16,26 @@ public class ReferenceDataProcessorSelector {
 
 	private final SecondarySizesDataProcessor secondarySizesMessageProcessor;
 
+	private	final AttributesDataProcessor attributesDataProcessor;
+
 	private final I0022MessageUtils i0022MessageUtils;
 
 	@Autowired
-	public ReferenceDataProcessorSelector(final ColoursDataProcessor coloursMessageProcessor, final PrimarySizesDataProcessor primarySizesMessageProcessor, final SecondarySizesDataProcessor secondarySizesMessageProcessor, final I0022MessageUtils i0022MessageUtils) {
+	public ReferenceDataProcessorSelector(
+			final ColoursDataProcessor coloursMessageProcessor,
+			final PrimarySizesDataProcessor primarySizesMessageProcessor,
+			final SecondarySizesDataProcessor secondarySizesMessageProcessor,
+			final AttributesDataProcessor attributesDataProcessor,
+			final I0022MessageUtils i0022MessageUtils) {
 		this.coloursMessageProcessor = coloursMessageProcessor;
 		this.primarySizesMessageProcessor = primarySizesMessageProcessor;
 		this.secondarySizesMessageProcessor = secondarySizesMessageProcessor;
+		this.attributesDataProcessor = attributesDataProcessor;
 		this.i0022MessageUtils = i0022MessageUtils;
 	}
 
 	public ReferenceDataProcessor selectDataProcessor(I0022Message i0160Message) {
-		ReferenceDataMessageType messageType = retrieveMessageType(i0160Message);
+		ReferenceDataType messageType = i0022MessageUtils.getReferenceDataType(i0160Message);
 
 		switch (messageType) {
 			case COLOURS: {
@@ -42,24 +50,14 @@ public class ReferenceDataProcessorSelector {
 				return secondarySizesMessageProcessor;
 			}
 
+			case ATTRIBUTES: {
+				return secondarySizesMessageProcessor;
+			}
+
 			default: {
 				throw new ReferenceDataProcessingException("Unexpected message type: " + messageType);
 
 			}
-		}
-	}
-
-	private ReferenceDataMessageType retrieveMessageType(I0022Message i0160Message) {
-		try {
-			//It is assumed that all message has at least 1 idocs and all idocs has the same <charType> that speified the message type (for the whole message)
-			String charType = i0022MessageUtils.getMessageTypeCode(i0160Message);
-
-			ReferenceDataMessageType messageType = ReferenceDataMessageType.fromCode(charType.trim());
-
-			return messageType;
-
-		} catch (Exception exception) {
-			throw new ReferenceDataProcessingException("Could not retrieve message type from the input message.", exception);
 		}
 	}
 }

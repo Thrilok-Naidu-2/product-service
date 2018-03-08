@@ -1,6 +1,8 @@
 package com.marksandspencer.extractor.handler.referencedata;
 
+import java.util.List;
+
 public interface ReferenceDataUpdater<T> {
 
-	void update(T referenceDataPart);
+	void update(List<T> referenceData);
 }

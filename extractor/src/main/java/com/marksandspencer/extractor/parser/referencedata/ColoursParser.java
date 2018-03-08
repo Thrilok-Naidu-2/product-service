@@ -14,7 +14,7 @@ import java.util.stream.Stream;
 import static java.util.stream.Collectors.toList;
 
 @Component
-public class ColoursParser implements ReferenceDataParser<List<ColourGroup>> {
+public class ColoursParser implements ReferenceDataParser<ColourGroup> {
 
 	private final M030Service m030Service;
 
@@ -31,6 +31,7 @@ public class ColoursParser implements ReferenceDataParser<List<ColourGroup>> {
 
 		List<CharacteristicsBasicData> basicData = i0022MessageUtils.getBasicData(i0022Message);
 
+		//TODO check if it works as expected
 		return basicData.stream().flatMap(this::parseColourGroups).collect(toList());
 	}
 

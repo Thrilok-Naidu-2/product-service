@@ -3,11 +3,15 @@ package com.marksandspencer.extractor.domain.persistence.referencedata;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 import org.apache.commons.lang3.builder.ToStringBuilder;
+import org.springframework.data.annotation.Id;
+import org.springframework.data.annotation.LastModifiedDate;
 
+import java.time.Instant;
 import java.util.List;
 
 public class SizeCategory {
 
+	@Id
 	private String categoryId;
 
 	private String categoryName;
@@ -15,6 +19,13 @@ public class SizeCategory {
 	private List<SizeCategoryDescription> categoryDescriptions;
 
 	private List<SizeRange> ranges;
+
+	@LastModifiedDate
+	private Instant lastUpdated;
+
+	private Instant lastUpdatedSource;
+
+	private String messageId;
 
 	public String getCategoryId() {
 		return categoryId;
@@ -46,6 +57,30 @@ public class SizeCategory {
 
 	public void setRanges(final List<SizeRange> ranges) {
 		this.ranges = ranges;
+	}
+
+	public Instant getLastUpdated() {
+		return lastUpdated;
+	}
+
+	public void setLastUpdated(final Instant lastUpdated) {
+		this.lastUpdated = lastUpdated;
+	}
+
+	public Instant getLastUpdatedSource() {
+		return lastUpdatedSource;
+	}
+
+	public void setLastUpdatedSource(final Instant lastUpdatedSource) {
+		this.lastUpdatedSource = lastUpdatedSource;
+	}
+
+	public String getMessageId() {
+		return messageId;
+	}
+
+	public void setMessageId(final String messageId) {
+		this.messageId = messageId;
 	}
 
 	@Override
@@ -85,6 +120,9 @@ public class SizeCategory {
 				.append("categoryName", categoryName)
 				.append("categoryDescriptions", categoryDescriptions)
 				.append("ranges", ranges)
+				.append("lastUpdated", lastUpdated)
+				.append("lastUpdatedSource", lastUpdatedSource)
+				.append("messageId", messageId)
 				.toString();
 	}
 }
