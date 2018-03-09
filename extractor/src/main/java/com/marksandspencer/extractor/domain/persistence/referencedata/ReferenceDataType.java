@@ -4,10 +4,10 @@ import static java.util.Arrays.stream;
 
 public enum ReferenceDataType {
 
-	COLOURS("0"),
-	PRIMARY_SIZES("1"),
-	SECONDARY_SIZES("2"),
-	ATTRIBUTES("3");
+	COLOUR("0"),
+	PRIMARY_SIZE("1"),
+	SECONDARY_SIZE("2"),
+	ATTRIBUTE("3");
 
 	private String code;
 

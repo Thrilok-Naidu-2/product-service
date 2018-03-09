@@ -10,6 +10,14 @@ public class SizeCategoryDescription {
 
 	private String description;
 
+	public SizeCategoryDescription() {
+	}
+
+	public SizeCategoryDescription(final String language, final String description) {
+		this.language = language;
+		this.description = description;
+	}
+
 	public String getLanguage() {
 		return language;
 	}

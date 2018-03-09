@@ -12,6 +12,15 @@ public class SizeDescription {
 
 	private String id;
 
+	public SizeDescription() {
+	}
+
+	public SizeDescription(final String language, final String description, final String id) {
+		this.language = language;
+		this.description = description;
+		this.id = id;
+	}
+
 	public String getLanguage() {
 		return language;
 	}

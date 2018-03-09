@@ -38,19 +38,19 @@ public class ReferenceDataProcessorSelector {
 		ReferenceDataType messageType = i0022MessageUtils.getReferenceDataType(i0160Message);
 
 		switch (messageType) {
-			case COLOURS: {
+			case COLOUR: {
 				return coloursMessageProcessor;
 			}
 
-			case PRIMARY_SIZES: {
+			case PRIMARY_SIZE: {
 				return primarySizesMessageProcessor;
 			}
 
-			case SECONDARY_SIZES: {
+			case SECONDARY_SIZE: {
 				return secondarySizesMessageProcessor;
 			}
 
-			case ATTRIBUTES: {
+			case ATTRIBUTE: {
 				return secondarySizesMessageProcessor;
 			}
 

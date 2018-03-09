@@ -20,7 +20,7 @@ import java.util.List;
 import java.util.Objects;
 import java.util.stream.Stream;
 
-import static com.marksandspencer.extractor.domain.persistence.referencedata.ReferenceDataType.COLOURS;
+import static com.marksandspencer.extractor.domain.persistence.referencedata.ReferenceDataType.COLOUR;
 import static java.util.stream.Collectors.toList;
 
 @Component
@@ -41,7 +41,6 @@ public class ColoursParser implements ReferenceDataParser<ColourGroup> {
 
 		List<CharacteristicsBasicData> basicData = i0022MessageUtils.getBasicData(i0022Message);
 
-		//TODO check if flatMap works as expected
 		List<ColourGroup> colourGroups = basicData.stream().flatMap(this::parseDocument).filter(Objects::nonNull).collect(toList());
 
 		setAuditParameters(colourGroups, i0022Message);
@@ -51,7 +50,7 @@ public class ColoursParser implements ReferenceDataParser<ColourGroup> {
 
 	private Stream<ColourGroup> parseDocument(CharacteristicsBasicData basicData) {
 		try {
-			if (!i0022MessageUtils.isValidDataType(basicData, COLOURS)) {
+			if (!i0022MessageUtils.isValidDataType(basicData, COLOUR)) {
 				return null;
 			}
 
@@ -72,9 +71,9 @@ public class ColoursParser implements ReferenceDataParser<ColourGroup> {
 				return null;
 			}
 
-			String groupId = node.getNodeId();
+			String groupId = node.getNodeId().trim();
 
-			String groupCode = node.getNodeName();
+			String groupCode = node.getNodeName().trim();
 
 			List<CharacteristicsNodeDescription> nodeDescriptions = i0022MessageUtils.getNodeDescriptions(node);
 
@@ -96,7 +95,7 @@ public class ColoursParser implements ReferenceDataParser<ColourGroup> {
 
 		String languageCode = i0022MessageUtils.getLanguageCode(nodeDescription.getLanguage());
 
-		String description = nodeDescription.getNodeDesc();
+		String description = nodeDescription.getNodeDesc().trim();
 
 		return new ColourGroupDescription(languageCode, description);
 	}
@@ -116,9 +115,9 @@ public class ColoursParser implements ReferenceDataParser<ColourGroup> {
 
 		String languageCode = i0022MessageUtils.getLanguageCode(valueDescription.getLanguage());
 
-		String description = valueDescription.getObjDesc();
+		String description = valueDescription.getObjDesc().trim();
 
-		String id = valueDescription.getObjId();
+		String id = valueDescription.getObjId().trim();
 
 		return new ColourDescription(languageCode, description, id);
 	}

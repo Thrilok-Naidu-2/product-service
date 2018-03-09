@@ -14,6 +14,15 @@ public class SizeRange {
 
 	private List<Size> sizes;
 
+	public SizeRange() {
+	}
+
+	public SizeRange(final String rangeId, final String rangeCode, final List<Size> sizes) {
+		this.rangeId = rangeId;
+		this.rangeCode = rangeCode;
+		this.sizes = sizes;
+	}
+
 	public String getRangeId() {
 		return rangeId;
 	}

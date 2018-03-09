@@ -14,6 +14,15 @@ public class Size {
 
 	private List<SizeDescription> descriptions;
 
+	public Size() {
+	}
+
+	public Size(final String index, final String position, final List<SizeDescription> descriptions) {
+		this.index = index;
+		this.position = position;
+		this.descriptions = descriptions;
+	}
+
 	public String getIndex() {
 		return index;
 	}

@@ -11,9 +11,9 @@ import java.util.List;
 
 public class SizeCategory {
 
-	@Id
 	private String categoryId;
 
+	@Id
 	private String categoryName;
 
 	private List<SizeCategoryDescription> categoryDescriptions;
@@ -26,6 +26,16 @@ public class SizeCategory {
 	private Instant lastUpdatedSource;
 
 	private String messageId;
+
+	public SizeCategory() {
+	}
+
+	public SizeCategory(final String categoryId, final String categoryName, final List<SizeCategoryDescription> categoryDescriptions, final List<SizeRange> ranges) {
+		this.categoryId = categoryId;
+		this.categoryName = categoryName;
+		this.categoryDescriptions = categoryDescriptions;
+		this.ranges = ranges;
+	}
 
 	public String getCategoryId() {
 		return categoryId;

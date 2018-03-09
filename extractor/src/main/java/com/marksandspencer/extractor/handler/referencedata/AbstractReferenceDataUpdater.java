@@ -22,6 +22,5 @@ public abstract class AbstractReferenceDataUpdater<T> implements ReferenceDataUp
 		repository.deleteAll();
 
 		repository.save(referenceData);
-
 	}
 }
