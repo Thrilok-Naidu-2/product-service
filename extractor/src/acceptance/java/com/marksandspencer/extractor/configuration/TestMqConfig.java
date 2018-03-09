@@ -12,15 +12,11 @@ import org.springframework.transaction.PlatformTransactionManager;
 
 import javax.jms.ConnectionFactory;
 import javax.jms.Session;
-import java.util.List;
-import java.util.concurrent.CopyOnWriteArrayList;
-import java.util.function.Consumer;
 
 @Configuration
 @EnableJms
 @Profile({"acceptanceTest"})
 public class TestMqConfig {
-	List<String> receivedMessages = new CopyOnWriteArrayList<>();
 
 	@Bean
 	public PlatformTransactionManager platformTransactionManager(ConnectionFactory connectionFactory) {
@@ -42,19 +38,6 @@ public class TestMqConfig {
 	public JmsTemplate jmsTemplate(ConnectionFactory connectionFactory) {
 		JmsTemplate jmsTemplate = new JmsTemplate(connectionFactory);
 		return jmsTemplate;
-	}
-
-	@Bean
-	public Consumer<String> messageConsumer() {
-		return receivedMessages::add;
-	}
-
-	public boolean hasReceivedMessages() {
-		return !receivedMessages.isEmpty();
-	}
-
-	public void resetMessages() {
-		receivedMessages.clear();
 	}
 
 }

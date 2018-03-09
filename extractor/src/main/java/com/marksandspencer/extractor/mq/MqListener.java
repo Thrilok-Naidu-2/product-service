@@ -10,6 +10,8 @@ import org.springframework.stereotype.Component;
 
 import javax.jms.JMSException;
 import javax.jms.TextMessage;
+import java.util.HashSet;
+import java.util.Set;
 import java.util.UUID;
 import java.util.function.Consumer;
 
@@ -31,12 +33,11 @@ public class MqListener {
 
 	private final I0022MessageProcessor messageProcessor;
 
-	private final Consumer<String> messageConsumer;
+	private volatile Set<Consumer<String>> finishedCallbacks;
 
 	@Autowired
-	public MqListener(final I0022MessageProcessor messageProcessor, final Consumer<String> messageConsumer) {
+	public MqListener(final I0022MessageProcessor messageProcessor) {
 		this.messageProcessor = messageProcessor;
-		this.messageConsumer = messageConsumer;
 	}
 
 	@JmsListener(destination = "${mq.queue}", containerFactory = "defaultJmsListenerContainerFactory")
@@ -51,8 +52,7 @@ public class MqListener {
 
 			messageProcessor.processMessage(message);
 
-			//TODO: this is really used only for tests. Would be good to refactor not mixing with production code (if possible)
-			messageConsumer.accept(message.getJMSMessageID());
+			sendFinishedNotification(message.getJMSMessageID());
 
 			tracer.end(traceMessage);
 		} catch (Exception exception) {
@@ -63,6 +63,22 @@ public class MqListener {
 		}
 	}
 
+	public synchronized void addFinishedCallback(Consumer<String> finishedCallback) {
+		if (finishedCallbacks == null) {
+			finishedCallbacks = new HashSet<>();
+		}
+
+		finishedCallbacks.add(finishedCallback);
+	}
+
+	public synchronized void removeFinishedCallback(Consumer<String> finishedCallback) {
+		if (finishedCallbacks == null) {
+			return;
+		}
+
+		finishedCallbacks.remove(finishedCallback);
+	}
+
 	private void setTransactionMdc() throws JMSException {
 		setMdc(TRANSACTION_ID, UUID.randomUUID().toString());
 	}
@@ -70,6 +86,10 @@ public class MqListener {
 	private void setMqMessageMdc(TextMessage message) throws JMSException {
 		setMdc(JMS_MESSAGE_ID, message.getJMSMessageID());
 		setMdc(JMS_CORRELATION_ID, message.getJMSCorrelationID());
+	}
+
+	private synchronized void sendFinishedNotification(String messageId) {
+		finishedCallbacks.forEach(c -> c.accept(messageId));
 	}
 
 }

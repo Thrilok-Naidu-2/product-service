@@ -2,6 +2,7 @@ package com.marksandspencer.extractor;
 
 
 import com.marksandspencer.extractor.configuration.TestMqConfig;
+import com.marksandspencer.extractor.mq.MqListener;
 import com.marksandspencer.extractor.repository.ColourRepository;
 import com.marksandspencer.utils.files.FileUtils;
 import com.marksandspencer.utils.middleware.domain.M030;
@@ -24,6 +25,7 @@ import org.springframework.test.context.junit4.SpringRunner;
 
 import javax.inject.Inject;
 import java.util.concurrent.TimeUnit;
+import java.util.function.Consumer;
 
 import static java.util.Arrays.asList;
 import static org.awaitility.Awaitility.await;
@@ -46,6 +48,10 @@ public class I0022MessageProcessingAcceptanceTest {
 
 	private static final String I0022_SECONDARY_SIZE = "I022-size2.xml";
 
+
+	@Autowired
+    private MqListener mqListener;
+
     @Autowired
     private JmsTemplate jmsTemplate;
 
@@ -61,15 +67,21 @@ public class I0022MessageProcessingAcceptanceTest {
     @Value("${mq.queue}")
     private String queue;
 
+    private boolean messageReceived = false;
+
+    private Consumer<String> finishedCallback = this::mqMessageReceived;
+
     @Before
     public void setup() {
         setUpM30Records();
+        mqListener.addFinishedCallback(finishedCallback);
     }
 
     @After
-    public void tearDown() throws Exception {
+    public void tearDown() {
         colourRepository.deleteAll();
-        testConfig.resetMessages();
+        resetMessages();
+        mqListener.removeFinishedCallback(finishedCallback);
     }
 
     @AfterClass
@@ -121,7 +133,7 @@ public class I0022MessageProcessingAcceptanceTest {
 
     private void waitForCompletion(int sendMessageDelay) throws InterruptedException {
         await().atMost(sendMessageDelay, TimeUnit.MILLISECONDS)
-                .until(testConfig::hasReceivedMessages);
+                .until(this::hasMessageReceived);
     }
 
     private void setUpM30Records() {
@@ -131,6 +143,19 @@ public class I0022MessageProcessingAcceptanceTest {
         english.setLangKeyThreeChar("ENG");
 
         m030Service.save(asList(english));
+    }
+
+
+    private void mqMessageReceived(String messageId) {
+        messageReceived = true;
+    }
+
+    private boolean hasMessageReceived() {
+        return messageReceived;
+    }
+
+    private void resetMessages() {
+        messageReceived = false;
     }
 
 }

@@ -20,7 +20,6 @@ import org.springframework.transaction.annotation.EnableTransactionManagement;
 import javax.jms.ConnectionFactory;
 import javax.jms.JMSException;
 import javax.jms.Session;
-import java.util.function.Consumer;
 
 @Configuration
 @EnableJms
@@ -114,11 +113,6 @@ public class MqConfig {
 		JmsTemplate jmsTemplate = new JmsTemplate(cachingConnectionFactory);
 		jmsTemplate.setReceiveTimeout(receiveTimeout);
 		return jmsTemplate;
-	}
-
-	@Bean
-	public Consumer<String> messageConsumer() {
-		return System.out::println;
 	}
 
 }
