@@ -56,27 +56,37 @@
         {
           "country": "GB",
           "status": "Active",
-          "activationDate": "2016-11-14"
+          "activationDate": "2016-11-14",
+          "salesProfile": "2590",
+          "salesProfileDesc": "MEALS"
         },
         {
           "country": "IE",
           "status": "Active",
-          "activationDate": "2016-11-14"
+          "activationDate": "2016-11-14",
+          "salesProfile": "2517",
+          "salesProfileDesc": "STANDARD TRADE"
         },
         {
           "country": "FR",
           "status": "Active",
-          "activationDate": "2016-11-14"
+          "activationDate": "2016-11-14",
+          "salesProfile": "239",
+          "salesProfileDesc": "HORTICULTURE"
         },
         {
           "country": "NL",
           "status": "Active",
-          "activationDate": "2016-11-14"
+          "activationDate": "2016-11-14",
+          "salesProfile": "2520",
+          "salesProfileDesc": "TO GO"
         },
         {
           "country": "BE",
           "status": "Active",
-          "activationDate": "2016-11-14"
+          "activationDate": "2016-11-14",
+          "salesProfile": "2519",
+          "salesProfileDesc": "WINES & DRINKS"
         }
       ],
       "version": [
@@ -300,27 +310,37 @@
         {
           "country": "GB",
           "status": "Active",
-          "activationDate": "2016-11-14"
+          "activationDate": "2016-11-14",
+          "salesProfile": "2590",
+          "salesProfileDesc": "MEALS"
         },
         {
           "country": "IE",
           "status": "Active",
-          "activationDate": "2016-11-14"
+          "activationDate": "2016-11-14",
+          "salesProfile": "2517",
+          "salesProfileDesc": "STANDARD TRADE"
         },
         {
           "country": "FR",
           "status": "Active",
-          "activationDate": "2016-11-14"
+          "activationDate": "2016-11-14",
+          "salesProfile": "239",
+          "salesProfileDesc": "HORTICULTURE"
         },
         {
           "country": "NL",
           "status": "Active",
-          "activationDate": "2016-11-14"
+          "activationDate": "2016-11-14",
+          "salesProfile": "2520",
+          "salesProfileDesc": "TO GO"
         },
         {
           "country": "BE",
           "status": "Active",
-          "activationDate": "2016-11-14"
+          "activationDate": "2016-11-14",
+          "salesProfile": "2519",
+          "salesProfileDesc": "WINES & DRINKS"
         }
       ],
       "tax" : [
