@@ -434,8 +434,9 @@
 								"maxLength": 2
 							},
 							"value": {
-								"description": "Mapped from I0016/ArticleHeader/Article/Site/???. If value blank then drop this array instance",
+								"description": "Mapped from I0016/ArticleHeader/Article/Site/???. If value blank then drop this array instance. In integration this is current char20, but limited to 12 in the PriceService",
 								"type": "string",
+								"maxLength": 12,
 								"minimum": 0
 							}
 						},
@@ -651,11 +652,11 @@
 					]
 				},
 				"couponAccepted": {
-					"description": "True implies coupons are accepted. Maped from I0016/ArticleHeader/Article/POS/CouponAcceptInd where SalesOrg = 1000",
+					"description": "True implies coupons are accepted. Maped from I0016/ArticleHeader/Article/POS/CouponAcceptInd where SalesOrg = 1000 (in I0016, 00 = coupon accepted, 01 = coupon not excepted)",
 					"type": "boolean"
 				},
 				"serviceWarranty": {
-					"description": "True indicates Service Warranty is applicable. Mapped from I0016/ArticleHeader/Article/POS/ServiceWarranty where SalesOrg = 1000",
+					"description": "True indicates Service Warranty is applicable. Mapped from I0016/ArticleHeader/Article/POS/ServiceWarranty where SalesOrg = 1000 (in I0016, 00 is service warranty not applicable, 01 is service warranty applicable)",
 					"type": "boolean"
 				}
 			}

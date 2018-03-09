@@ -40,7 +40,10 @@
     "demandPlanning": [{
       "country":"GB",
       "status":"ACTIVE",
-      "activationDate":"2016-11-14"}
+      "activationDate":"2016-11-14",
+      "salesProfile": "2590",
+      "salesProfileDesc": "MEALS"
+      }
     ]
   },
   {
@@ -108,7 +111,9 @@
     "demandPlanning": [{
       "country":"GB",
       "status":"NOT_PLANNED",
-      "activationDate":"00000000"}
+      "activationDate":"00000000",
+      "salesProfile": "",
+      "salesProfileDesc": ""}
     ],
     "productLife": {
       "totalShelfLife" : "0",

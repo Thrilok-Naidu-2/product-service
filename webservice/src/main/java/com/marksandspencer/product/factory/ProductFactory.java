@@ -266,6 +266,8 @@ public class ProductFactory {
 		demandPlanning.setCountry("IE");
 		demandPlanning.setStatus(ProductEnums.Status.ACTIVE);
 		demandPlanning.setActivationDate(getFormattedDate());
+		demandPlanning.setSalesProfile("2590");
+		demandPlanning.setSalesProfileDesc("MEALS");
 		demandPlanningList.add(demandPlanning);
 		product.setDemandPlanning(demandPlanningList);
 		final Version.Barcodes barcodes = new Version.Barcodes();
