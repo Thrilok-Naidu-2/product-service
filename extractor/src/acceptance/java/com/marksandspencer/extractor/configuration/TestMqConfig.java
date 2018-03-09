@@ -53,4 +53,8 @@ public class TestMqConfig {
 		return !receivedMessages.isEmpty();
 	}
 
+	public void resetMessages() {
+		receivedMessages.clear();
+	}
+
 }

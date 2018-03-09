@@ -2,6 +2,7 @@ package com.marksandspencer.extractor;
 
 
 import com.marksandspencer.extractor.configuration.TestMqConfig;
+import com.marksandspencer.extractor.repository.ColourRepository;
 import com.marksandspencer.utils.files.FileUtils;
 import com.marksandspencer.utils.middleware.domain.M030;
 import com.marksandspencer.utils.middleware.service.M030Service;
@@ -26,6 +27,7 @@ import java.util.concurrent.TimeUnit;
 
 import static java.util.Arrays.asList;
 import static org.awaitility.Awaitility.await;
+import static org.junit.Assert.assertEquals;
 import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
 
 @RunWith(SpringRunner.class)
@@ -36,9 +38,11 @@ import static org.springframework.boot.test.context.SpringBootTest.WebEnvironmen
 @DirtiesContext
 public class I0022MessageProcessingAcceptanceTest {
 
-    private static final String I0022_COLOURS = "I022-color.xml";
+    private static final String I0022_COLOURS_E = "I022-color.xml";
 
-	private static final String I0022_PRIMARY_SIZE = "I022-size1.xml";
+    private static final String I0022_COLOURS_B = "I022-color-2.xml";
+
+    private static final String I0022_PRIMARY_SIZE = "I022-size1.xml";
 
 	private static final String I0022_SECONDARY_SIZE = "I022-size2.xml";
 
@@ -47,6 +51,9 @@ public class I0022MessageProcessingAcceptanceTest {
 
     @Autowired
     private M030Service m030Service;
+
+    @Autowired
+    private ColourRepository colourRepository;
 
     @Inject
     private TestMqConfig testConfig;
@@ -61,6 +68,8 @@ public class I0022MessageProcessingAcceptanceTest {
 
     @After
     public void tearDown() throws Exception {
+        colourRepository.deleteAll();
+        testConfig.resetMessages();
     }
 
     @AfterClass
@@ -69,8 +78,27 @@ public class I0022MessageProcessingAcceptanceTest {
     }
 
     @Test
-    public void sendAndProcessColoursMessage() throws Exception {
-        sendAndAssertMessage(I0022_COLOURS);
+    public void sendAndProcessColoursMessage_E() throws Exception {
+
+        long countBefore = colourRepository.count();
+        assertEquals(0, countBefore);
+
+        sendAndAssertMessage(I0022_COLOURS_E);
+
+        long countAfter = colourRepository.count();
+        assertEquals(59, countAfter);
+    }
+
+    @Test
+    public void sendAndProcessColoursMessage_B() throws Exception {
+
+        long countBefore = colourRepository.count();
+        assertEquals(0, countBefore);
+
+        sendAndAssertMessage(I0022_COLOURS_B);
+
+        long countAfter = colourRepository.count();
+        assertEquals(59, countAfter);
     }
 
     @Test
@@ -88,13 +116,12 @@ public class I0022MessageProcessingAcceptanceTest {
 
         jmsTemplate.convertAndSend(queue, fileContent);
 
-        waitForCompletion(5000, 5000);
+        waitForCompletion(10000);
     }
 
-    private void waitForCompletion(int sendMessageDelay, int receiveMessageDelay ) throws InterruptedException {
+    private void waitForCompletion(int sendMessageDelay) throws InterruptedException {
         await().atMost(sendMessageDelay, TimeUnit.MILLISECONDS)
                 .until(testConfig::hasReceivedMessages);
-        Thread.sleep(receiveMessageDelay);  //additional wait for messages to be processed and database populated
     }
 
     private void setUpM30Records() {

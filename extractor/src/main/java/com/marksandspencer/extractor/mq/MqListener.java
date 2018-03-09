@@ -49,10 +49,10 @@ public class MqListener {
 
 			tracer.start(traceMessage);
 
+			messageProcessor.processMessage(message);
+
 			//TODO: this is really used only for tests. Would be good to refactor not mixing with production code (if possible)
 			messageConsumer.accept(message.getJMSMessageID());
-
-			messageProcessor.processMessage(message);
 
 			tracer.end(traceMessage);
 		} catch (Exception exception) {
