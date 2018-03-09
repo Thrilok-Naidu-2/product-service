@@ -4,6 +4,6 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 import org.springframework.data.mongodb.core.mapping.Document;
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
-@Document(collection = "ProductSecondarySizeCategory")
+@Document(collection = "ProductSecondarySize")
 public class SecondarySizeCategory extends SizeCategory {
 }

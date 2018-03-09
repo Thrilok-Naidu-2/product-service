@@ -59,7 +59,7 @@ server:
 
 ---
 spring:
-  profiles: test
+  profiles: acceptanceTest
   data:
     mongodb:
       port: 27077

@@ -77,7 +77,7 @@ public class I0022MessageUtils {
 
 		ReferenceDataType referenceDataType = getReferenceDataType(basicData);
 
-		boolean isValid = expectedDataType != referenceDataType;
+		boolean isValid = expectedDataType == referenceDataType;
 
 		if (!isValid) {
 			logger.warn("Unexpected data type in document. [Expected: " + expectedDataType + ", Was: " + referenceDataType + "]");

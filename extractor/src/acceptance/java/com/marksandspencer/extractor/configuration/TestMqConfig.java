@@ -1,10 +1,9 @@
 package com.marksandspencer.extractor.configuration;
 
 
-import com.marksandspencer.extractor.handler.referencedata.I0022MessageProcessor;
-import org.mockito.Mockito;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.context.annotation.Profile;
 import org.springframework.jms.annotation.EnableJms;
 import org.springframework.jms.config.DefaultJmsListenerContainerFactory;
 import org.springframework.jms.connection.JmsTransactionManager;
@@ -19,6 +18,7 @@ import java.util.function.Consumer;
 
 @Configuration
 @EnableJms
+@Profile({"acceptanceTest"})
 public class TestMqConfig {
 	List<String> receivedMessages = new CopyOnWriteArrayList<>();
 
@@ -51,12 +51,6 @@ public class TestMqConfig {
 
 	public boolean hasReceivedMessages() {
 		return !receivedMessages.isEmpty();
-	}
-
-	//TODO temporary solution, just to make the tests passing until fully developed
-	@Bean
-	public I0022MessageProcessor i0022MessageProcessor() {
-		return Mockito.mock(I0022MessageProcessor.class);
 	}
 
 }

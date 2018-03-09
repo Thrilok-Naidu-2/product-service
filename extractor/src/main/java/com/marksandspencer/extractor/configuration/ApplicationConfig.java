@@ -24,7 +24,7 @@ import java.util.Collection;
 @EnableWebMvc
 @EnableCaching
 @Configuration
-@ComponentScan(value = {"com.marksandspencer.utils"})
+@ComponentScan(value = {"com.marksandspencer.utils", "com.marksandspencer.extractor"})
 public class ApplicationConfig extends WebMvcConfigurerAdapter {
 
 	/**

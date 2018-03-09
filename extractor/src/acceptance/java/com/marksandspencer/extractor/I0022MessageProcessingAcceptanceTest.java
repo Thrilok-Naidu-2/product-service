@@ -1,14 +1,14 @@
 package com.marksandspencer.extractor;
 
 
-import com.marksandspencer.extractor.configuration.ApplicationConfig;
-import com.marksandspencer.extractor.configuration.SecurityConfig;
 import com.marksandspencer.extractor.configuration.TestMqConfig;
-import com.marksandspencer.extractor.mq.MqListener;
 import com.marksandspencer.utils.files.FileUtils;
+import com.marksandspencer.utils.middleware.domain.M030;
+import com.marksandspencer.utils.middleware.service.M030Service;
 import com.netflix.hystrix.Hystrix;
 import org.junit.After;
 import org.junit.AfterClass;
+import org.junit.Before;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -24,14 +24,14 @@ import org.springframework.test.context.junit4.SpringRunner;
 import javax.inject.Inject;
 import java.util.concurrent.TimeUnit;
 
+import static java.util.Arrays.asList;
 import static org.awaitility.Awaitility.await;
 import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
 
-
 @RunWith(SpringRunner.class)
-@SpringBootTest (webEnvironment = RANDOM_PORT, classes = { TestMqConfig.class, ApplicationConfig.class, SecurityConfig.class, MqListener.class}, properties = {"spring.artemis.mode=embedded"} )
+@SpringBootTest (webEnvironment = RANDOM_PORT, properties = {"spring.artemis.mode=embedded"} )
 @EnableAutoConfiguration
-@ActiveProfiles("test")
+@ActiveProfiles("acceptanceTest")
 @EnableJms
 @DirtiesContext
 public class I0022MessageProcessingAcceptanceTest {
@@ -42,17 +42,22 @@ public class I0022MessageProcessingAcceptanceTest {
 
 	private static final String I0022_SECONDARY_SIZE = "I022-size2.xml";
 
-	@Autowired
-    private MqListener listener;
-
     @Autowired
     private JmsTemplate jmsTemplate;
+
+    @Autowired
+    private M030Service m030Service;
 
     @Inject
     private TestMqConfig testConfig;
 
     @Value("${mq.queue}")
     private String queue;
+
+    @Before
+    public void setup() {
+        setUpM30Records();
+    }
 
     @After
     public void tearDown() throws Exception {
@@ -90,6 +95,15 @@ public class I0022MessageProcessingAcceptanceTest {
         await().atMost(sendMessageDelay, TimeUnit.MILLISECONDS)
                 .until(testConfig::hasReceivedMessages);
         Thread.sleep(receiveMessageDelay);  //additional wait for messages to be processed and database populated
+    }
+
+    private void setUpM30Records() {
+        M030.M030Record english = new M030.M030Record();
+        english.setLangKeyOneChar("E");
+        english.setLangKeyTwoChar("EN");
+        english.setLangKeyThreeChar("ENG");
+
+        m030Service.save(asList(english));
     }
 
 }

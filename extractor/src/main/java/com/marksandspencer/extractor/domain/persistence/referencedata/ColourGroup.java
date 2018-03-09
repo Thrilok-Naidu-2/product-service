@@ -12,7 +12,7 @@ import java.time.Instant;
 import java.util.List;
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
-@Document(collection = "ProductColourGroup")
+@Document(collection = "ProductColour")
 public class ColourGroup {
 
 	@Id
@@ -22,7 +22,7 @@ public class ColourGroup {
 
 	private List<ColourGroupDescription> groupDescriptions;
 
-	private List<Colour> productColours;
+	private List<Colour> colours;
 
 	@LastModifiedDate
 	private Instant lastUpdated;
@@ -34,11 +34,11 @@ public class ColourGroup {
 	public ColourGroup() {
 	}
 
-	public ColourGroup(final String groupId, final String groupCode, final List<ColourGroupDescription> groupDescriptions, final List<Colour> productColours) {
+	public ColourGroup(final String groupId, final String groupCode, final List<ColourGroupDescription> groupDescriptions, final List<Colour> colours) {
 		this.groupId = groupId;
 		this.groupCode = groupCode;
 		this.groupDescriptions = groupDescriptions;
-		this.productColours = productColours;
+		this.colours = colours;
 	}
 
 	public String getGroupId() {
@@ -65,12 +65,12 @@ public class ColourGroup {
 		this.groupDescriptions = groupDescriptions;
 	}
 
-	public List<Colour> getProductColours() {
-		return productColours;
+	public List<Colour> getColours() {
+		return colours;
 	}
 
-	public void setProductColours(final List<Colour> productColours) {
-		this.productColours = productColours;
+	public void setColours(final List<Colour> colours) {
+		this.colours = colours;
 	}
 
 	public Instant getLastUpdated() {
@@ -113,7 +113,7 @@ public class ColourGroup {
 				.append(groupId, that.groupId)
 				.append(groupCode, that.groupCode)
 				.append(groupDescriptions, that.groupDescriptions)
-				.append(productColours, that.productColours)
+				.append(colours, that.colours)
 				.isEquals();
 	}
 
@@ -123,7 +123,7 @@ public class ColourGroup {
 				.append(groupId)
 				.append(groupCode)
 				.append(groupDescriptions)
-				.append(productColours)
+				.append(colours)
 				.toHashCode();
 	}
 
@@ -133,7 +133,7 @@ public class ColourGroup {
 				.append("groupId", groupId)
 				.append("groupCode", groupCode)
 				.append("groupDescriptions", groupDescriptions)
-				.append("productColours", productColours)
+				.append("colours", colours)
 				.append("lastUpdated", lastUpdated)
 				.append("lastUpdatedSource", lastUpdatedSource)
 				.append("messageId", messageId)
