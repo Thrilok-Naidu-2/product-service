@@ -44,6 +44,8 @@ public class ProductUpdateHandler {
     public void processMessage(final I0016Message message) {
         final List<Product> products = getProductsFromMessage(message);
         products.forEach(this::processProduct);
+        final List<ProductPack> productPacks = getProductPacksFromMessage(message);
+        productPacks.forEach(this::processProductPack);
     }
 
     private List<Product> getProductsFromMessage(final I0016Message message) {
@@ -85,6 +87,20 @@ public class ProductUpdateHandler {
                 && cmp >= 0 );
     }
 
+    private boolean productPackIsMoreRecentOrSameAsProductPack(final ProductPack productPack, final ProductPack comparisonProductPack) {
+        if (comparisonProductPack == null) {
+            return true;
+        }
+        final Instant productPackCreationTimestamp = productPack.getLastUpdatedSource();
+        final Instant comparisonProductPackCreationTimestamp = comparisonProductPack.getLastUpdatedSource();
+        final int cmp = productPackCreationTimestamp.compareTo(comparisonProductPackCreationTimestamp);
+        if (cmp == 0 ) {
+            logger.info("Duplicate product pack");
+        }
+        return comparisonProductPackCreationTimestamp == null || (productPackCreationTimestamp != null
+                && cmp >= 0 );
+    }
+
     protected void saveProduct(final Product product, final Product existingProduct) {
         if (existingProduct != null) {
             logger.info("Product exists in database and will be updated");
@@ -119,12 +135,11 @@ public class ProductUpdateHandler {
         MDC.put(LOGGING_FIELD_PACKID, productPack.getPackID());
         try {
             final ProductPack existingProductPack = productPackRepository.findByPackID(productPack.getPackID());
-            //TODO logic to update/delete a product
-            //if (productIsMoreRecentOrSameAsProduct(productPack, existingProductPack)) {
-            saveProductPack(productPack, existingProductPack);
-            /*} else {
+            if (productPackIsMoreRecentOrSameAsProductPack(productPack, existingProductPack)) {
+                saveProductPack(productPack, existingProductPack);
+            } else {
                 logger.info("Product Pack not most recent Ignoring");
-            }*/
+            }
         } finally {
             MDC.remove(LOGGING_FIELD_PACKID);
         }

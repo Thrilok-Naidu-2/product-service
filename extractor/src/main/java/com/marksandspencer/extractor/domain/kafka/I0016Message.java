@@ -235,6 +235,9 @@ public class I0016Message {
         @XStreamImplicit(itemFieldName = "POS")
         private List<Pos> posList;
 
+        @XStreamAlias("FoodsTrayWeight")
+        private FoodsTrayWeight foodsTrayWeight;
+
         @XStreamAlias("TillCardInd")
         private String tillCardInd;
 
@@ -449,7 +452,6 @@ public class I0016Message {
             this.barcodeIndicator = barcodeIndicator;
         }
 
-
         public String getTotalShelfLife() {
             return totalShelfLife;
         }
@@ -528,6 +530,14 @@ public class I0016Message {
 
         public void setSuspendedDate(final String suspendedDate) {
             this.suspendedDate = suspendedDate;
+        }
+
+        public FoodsTrayWeight getFoodsTrayWeight() {
+            return foodsTrayWeight;
+        }
+
+        public void setFoodsTrayWeight(final FoodsTrayWeight foodsTrayWeight) {
+            this.foodsTrayWeight = foodsTrayWeight;
         }
     }
 
@@ -621,9 +631,6 @@ public class I0016Message {
 
         @XStreamAlias("UoMToBaseUoMNumerator")
         private String uomToBaseUoMNumerator;
-
-        @XStreamAlias("FoodsTrayWeight")
-        private FoodsTrayWeight foodsTrayWeight;
 
         @XStreamAlias("VendorEAN")
         private VendorEAN vendorEAN;

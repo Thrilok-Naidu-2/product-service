@@ -6,5 +6,8 @@ import org.springframework.stereotype.Repository;
 
 @Repository
 public interface ProductPackRepository extends MongoRepository<ProductPack, String> {
+
 	public ProductPack findByPackID(String packID);
+
+	public void deleteByProductId(String productId);
 }

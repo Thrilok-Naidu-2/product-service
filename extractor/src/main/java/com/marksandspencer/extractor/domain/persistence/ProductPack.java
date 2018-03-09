@@ -1,14 +1,17 @@
 package com.marksandspencer.extractor.domain.persistence;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.marksandspencer.extractor.domain.persistence.ProductPackEnums.TradeItemFormat;
+import com.marksandspencer.utils.json.serializer.CustomInstantIsoSerializer;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.mapping.Document;
 import org.springframework.data.mongodb.core.mapping.Field;
 
+import java.time.Instant;
 import java.util.List;
 
-@Document(collection = "#{applicationConfig.getCollectionName()}")
+@Document(collection = "#{applicationConfig.getPackCollectionName()}")
 public class ProductPack {
 
 	@JsonProperty
@@ -27,6 +30,10 @@ public class ProductPack {
 
 	@JsonProperty
 	private List<PackVersion> packVersion;
+
+	@JsonProperty
+	@JsonSerialize(using = CustomInstantIsoSerializer.class)
+	private Instant lastUpdatedSource;
 
 	public String getPackID() {
 		return packID;
@@ -66,6 +73,14 @@ public class ProductPack {
 
 	public void setPackVersion(final List<PackVersion> packVersion) {
 		this.packVersion = packVersion;
+	}
+
+	public Instant getLastUpdatedSource() {
+		return lastUpdatedSource;
+	}
+
+	public void setLastUpdatedSource(final Instant lastUpdatedSource) {
+		this.lastUpdatedSource = lastUpdatedSource;
 	}
 
 	public static class PackVersion {

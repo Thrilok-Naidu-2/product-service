@@ -43,6 +43,7 @@ import static org.apache.commons.lang3.StringUtils.isBlank;
 
 @Component
 public class I0016UpdateParser {
+
     private static final String LOGGING_FIELD_PRODUCTID = "productId";
 
     private static final String LOGGING_FIELD_PACKID = "packID";
@@ -66,7 +67,7 @@ public class I0016UpdateParser {
     public List<ProductPack> parseMessageToProductPack(final I0016Message i0016Message) {
         try {
             final List<I0016Message.Article> articles = ParserUtils.getArticlesFromI0016Message(i0016Message);
-            final List<ProductPack> productPacks = articles.stream().filter(this::isArticleToUpdate).map(article -> parseArticleToProductPack(article)).flatMap(List::stream).collect(Collectors.toList());
+            final List<ProductPack> productPacks = articles.stream().filter(this::isArticleToUpdate).map(article -> parseArticleToProductPack(i0016Message, article)).flatMap(List::stream).collect(Collectors.toList());
             return productPacks;
         } catch (Exception e) {
             logger.error("Articles could not be parsed", e);
@@ -74,9 +75,9 @@ public class I0016UpdateParser {
         }
     }
 
-    private List<ProductPack> parseArticleToProductPack(final I0016Message.Article article) {
+    private List<ProductPack> parseArticleToProductPack(final I0016Message message, final I0016Message.Article article) {
         try {
-            final List<ProductPack> productPack = createProductPack(article);
+            final List<ProductPack> productPack = createProductPack(message, article);
             return productPack;
         } catch (Exception e) {
             logger.error("Article could not be parsed", e);
@@ -820,7 +821,7 @@ public class I0016UpdateParser {
         }
     }
 
-    private List<ProductPack> createProductPack(final I0016Message.Article article) {
+    private List<ProductPack> createProductPack(final I0016Message i0016Message, final I0016Message.Article article) {
         List<ProductPack> productPacks = new ArrayList<ProductPack>();
         for (final I0016Message.Uom uom : article.getUomList()) {
             if (!uom.getUomName().equalsIgnoreCase("KG") && !uom.getUomName().equalsIgnoreCase("EA") && !uom.getUomName().equalsIgnoreCase("POR")) {
@@ -829,7 +830,8 @@ public class I0016UpdateParser {
                 productPack.setProductId(article.getArticleNo());
                 productPack.setTradeItemFormat(createTradeItemFormat(uom.getUomName()));
                 productPack.setQuantityUnits(convertToInteger(uom.getUomToBaseUoMNumerator()));
-                productPack.setPackVersion(createPackVersions(uom, parseAssortmentListType(article.getAssortmentListType())));
+                productPack.setPackVersion(createPackVersions(uom, parseAssortmentListType(article.getAssortmentListType()), article.getFoodsTrayWeight()));
+                productPack.setLastUpdatedSource(getLastUpdatedSource(i0016Message));
                 productPacks.add(productPack);
             }
         }
@@ -853,7 +855,7 @@ public class I0016UpdateParser {
         return tradeItemFormat;
     }
 
-    private List<ProductPack.PackVersion> createPackVersions(I0016Message.Uom uom, ProductEnums.AssortmentListType assortmentListType) {
+    private List<ProductPack.PackVersion> createPackVersions(I0016Message.Uom uom, ProductEnums.AssortmentListType assortmentListType, I0016Message.FoodsTrayWeight foodsTrayWeight) {
         List<ProductPack.PackVersion> productPackVersions = new ArrayList<ProductPack.PackVersion>();
         if (!uom.getUomName().equalsIgnoreCase("KG") && !uom.getUomName().equalsIgnoreCase("EA") && !uom.getUomName().equalsIgnoreCase("POR")) {
             ProductPack.PackVersion packVersion = new ProductPack.PackVersion();
@@ -862,10 +864,9 @@ public class I0016UpdateParser {
             packVersion.setHeight(uom.getHeight());
             packVersion.setWidth(uom.getWidth());
             packVersion.setUnitsOfDimension(uom.getUoDiso());
-            //TODO - Set net weight and gross weight
-            packVersion.setNetWeight(uom.getGrossWeight());
+            packVersion.setNetWeight(foodsTrayWeight.getVendorNetWeight());
             if (assortmentListType.equals(ProductEnums.AssortmentListType.FOODS)) {
-                packVersion.setGrossWeight(uom.getGrossWeight());
+                packVersion.setGrossWeight(foodsTrayWeight.getVendorGrossWeight());
             } else if (assortmentListType.equals(ProductEnums.AssortmentListType.C_AND_H)) {
                 packVersion.setGrossWeight(uom.getGrossWeight());
             }
@@ -881,8 +882,10 @@ public class I0016UpdateParser {
     private ProductPack.Barcodes createProductPackBarcode(I0016Message.Uom uom) {
         ProductPack.Barcodes productPackBarcode = new ProductPack.Barcodes();
         List<String> gTINs = new ArrayList<String>();
-        for (final I0016Message.Ean ean : uom.getEan()) {
-            gTINs.add(ean.getIntlArticleNo());
+        if (uom.getEan() != null) {
+            for (final I0016Message.Ean ean : uom.getEan()) {
+                gTINs.add(ean.getIntlArticleNo());
+            }
         }
         return productPackBarcode;
     }
