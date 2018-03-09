@@ -146,6 +146,14 @@ public class I0016UpdateParser {
 
         final StoreDisplaySales storeDisplaySales = new StoreDisplaySales();
         storeDisplaySales.setDisplayMethod(parsedDisplayMethod);
+        if (notEmptyCollection(article.getPosList())) {
+            for (I0016Message.Pos pos : article.getPosList()) {
+                if (checkPosSegmentUK(pos.getSalesOrg(), pos.getDistrributionChannel())) {
+                    storeDisplaySales.setCouponAccepted(isCouponAccepted(pos.getCouponAcceptInd()));
+                    storeDisplaySales.setServiceWarranty(isServiceWarranty(pos.getServiceWarranty()));
+                }
+            }
+        }
         return storeDisplaySales;
     }
 
@@ -793,5 +801,14 @@ public class I0016UpdateParser {
         }
 
 
+    }
+
+    private boolean isCouponAccepted(final String couponAcceptInd) {
+        return "00".equals(trimField(couponAcceptInd));
+
+    }
+
+    private boolean isServiceWarranty(final String serviceWarranty) {
+        return "01".equals(trimField(serviceWarranty));
     }
 }

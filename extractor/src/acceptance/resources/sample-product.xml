@@ -397,7 +397,7 @@
                     <UnitType>LI</UnitType>
                     <TVLicenseRqd />
                     <CouponAcceptInd>00</CouponAcceptInd>
-                    <ServiceWarranty>00</ServiceWarranty>
+                    <ServiceWarranty>01</ServiceWarranty>
                     <EatInInd />
                     <QtyRepeatLmt />
                     <ScalesGroup>1</ScalesGroup>
@@ -413,7 +413,7 @@
                     <UnitType />
                     <TVLicenseRqd />
                     <CouponAcceptInd>00</CouponAcceptInd>
-                    <ServiceWarranty>00</ServiceWarranty>
+                    <ServiceWarranty>01</ServiceWarranty>
                     <EatInInd />
                     <QtyRepeatLmt />
                 </POS>
@@ -1022,7 +1022,7 @@
                     <UnitType>LI</UnitType>
                     <TVLicenseRqd />
                     <CouponAcceptInd>00</CouponAcceptInd>
-                    <ServiceWarranty>00</ServiceWarranty>
+                    <ServiceWarranty>01</ServiceWarranty>
                     <EatInInd />
                     <QtyRepeatLmt />
                     <ScalesGroup>2</ScalesGroup>
@@ -1038,7 +1038,7 @@
                     <UnitType />
                     <TVLicenseRqd />
                     <CouponAcceptInd>00</CouponAcceptInd>
-                    <ServiceWarranty>00</ServiceWarranty>
+                    <ServiceWarranty>01</ServiceWarranty>
                     <EatInInd />
                     <QtyRepeatLmt />
                 </POS>
