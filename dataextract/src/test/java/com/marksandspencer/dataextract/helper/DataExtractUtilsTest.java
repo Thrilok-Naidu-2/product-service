@@ -12,11 +12,14 @@ import org.junit.Ignore;
 import org.junit.Test;
 
 import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.PrintWriter;
 import java.nio.file.Files;
 import java.nio.file.Paths;
 import java.util.List;
+import java.util.zip.GZIPInputStream;
 
 import static java.util.Arrays.asList;
 import static org.junit.Assert.assertEquals;
@@ -29,6 +32,10 @@ public class DataExtractUtilsTest {
     public static final String TEST_TEXT_2 = "[{test:21},{test:22}]";
 
     public static final String MERGED_TEST_TEXT = "[{test:11},{test:12},{test:21},{test:22}]";
+
+    public static final String TEMP_UNZIP_FILE = "test1948.json";
+
+    private byte[] buffer = new byte[1024];
 
     private DataExtractUtils dataExtractUtils;
 
@@ -60,12 +67,15 @@ public class DataExtractUtilsTest {
 
         String mergedFilePath = dataExtractUtils.mergeJsonArrayChunkFiles(asList(tempfile1Path, tempfile2Path));
 
-        assertFileContent(mergedFilePath, MERGED_TEST_TEXT);
+        unZipFile(mergedFilePath);
+
+        assertFileContent(TEMP_UNZIP_FILE, MERGED_TEST_TEXT);
 
         //cleanup
         new File(tempfile1Path).delete();
         new File(tempfile2Path).delete();
         new File(mergedFilePath).delete();
+        new File(TEMP_UNZIP_FILE).delete();
     }
 
     @Test
@@ -75,11 +85,14 @@ public class DataExtractUtilsTest {
 
         String mergedFilePath = dataExtractUtils.mergeJsonArrayChunkFiles(asList(tempfile1Path));
 
-        assertFileContent(mergedFilePath, TEST_TEXT_1);
+        unZipFile(mergedFilePath);
+
+        assertFileContent(TEMP_UNZIP_FILE, TEST_TEXT_1);
 
         //cleanup
         new File(tempfile1Path).delete();
         new File(mergedFilePath).delete();
+        new File(TEMP_UNZIP_FILE).delete();
     }
 
     @Test(expected = IllegalArgumentException.class)
@@ -103,6 +116,18 @@ public class DataExtractUtilsTest {
             fail("IllegalArgumentException expected");
         } catch (IllegalArgumentException exception) {
             new File(tempfile1Path).delete();
+        }
+    }
+
+    private void unZipFile(String mergedFilePath) throws IOException {
+        try (
+                GZIPInputStream gzis = new GZIPInputStream(new FileInputStream(mergedFilePath));
+                FileOutputStream out = new FileOutputStream(TEMP_UNZIP_FILE)) {
+
+            int len;
+            while ((len = gzis.read(buffer)) > 0) {
+                out.write(buffer, 0, len);
+            }
         }
     }
 

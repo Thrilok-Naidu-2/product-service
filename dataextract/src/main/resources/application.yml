@@ -81,15 +81,15 @@ storage:
       fullExtract:
         storageAccessPolicyName: productExtractSasPolicy
         containerName:  productextracts
-        blobName: product.json
+        blobName: product.json.zip
       foodsExtract:
         storageAccessPolicyName: foodProductExtractSasPolicy
         containerName:  productextracts
-        blobName: foodproduct.json
+        blobName: foodproduct.json.zip
       candhExtract:
         storageAccessPolicyName: candhProductExtractSasPolicy
         containerName:  productextracts
-        blobName: candhproduct.json
+        blobName: candhproduct.json.zip
 ---
 spring:
   profiles: test

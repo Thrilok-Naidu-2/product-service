@@ -5,9 +5,13 @@ import org.apache.commons.logging.Log;
 import org.apache.commons.logging.LogFactory;
 
 import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
 import java.io.IOException;
+import java.io.InputStream;
 import java.util.Collection;
 import java.util.List;
+import java.util.zip.GZIPOutputStream;
 
 import static org.apache.commons.io.FileUtils.readFileToString;
 import static org.apache.commons.io.FileUtils.writeStringToFile;
@@ -57,6 +61,7 @@ public class DataExtractUtils {
 		notNull(chunkFilePaths);
 
 		File fullExtractFile = File.createTempFile("products_all_", ".json");
+		File zipFile = File.createTempFile(fullExtractFile.getName(), ".zip");
 
 		try {
 			writeStringToFile(fullExtractFile, "[", UTF_8, APPEND);
@@ -73,9 +78,14 @@ public class DataExtractUtils {
 
 			writeStringToFile(fullExtractFile, "]", UTF_8, APPEND);
 
+			compress(fullExtractFile, zipFile);
+
+			fullExtractFile.delete();
+
 		} catch (Throwable throwable) {
 			try {
 				fullExtractFile.delete();
+				zipFile.delete();
 			} catch (Throwable throwable1) {
 				//nop
 			}
@@ -83,7 +93,24 @@ public class DataExtractUtils {
 			throw throwable;
 		}
 
-		return fullExtractFile.getAbsolutePath();
+		return zipFile.getAbsolutePath();
+	}
+
+	private void compress(File fullExtractFile, File zipFile) throws IOException {
+		try (
+
+				FileOutputStream outputStream = new FileOutputStream(zipFile);
+				GZIPOutputStream gzipOutputStream = new GZIPOutputStream(outputStream);
+				InputStream inputStream = new FileInputStream(fullExtractFile)
+		) {
+
+			byte[] buf = new byte[1024 * 4];
+			int len;
+			while ((len = inputStream.read(buf)) > 0) {
+				gzipOutputStream.write(buf, 0, len);
+			}
+
+		}
 	}
 
 	private File validateAndGetFileFromPath(String filePath) {

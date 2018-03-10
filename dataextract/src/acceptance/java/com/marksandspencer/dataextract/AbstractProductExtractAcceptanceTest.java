@@ -1,5 +1,6 @@
 package com.marksandspencer.dataextract;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.marksandspencer.dataextract.configuration.DataExtractBlobContext;
 import com.marksandspencer.dataextract.configuration.ProcessingConfig;
 import com.marksandspencer.dataextract.configuration.ProductConfig;
@@ -13,7 +14,7 @@ import com.marksandspencer.dataextract.repository.ProductRepository;
 import com.marksandspencer.dataextract.testutils.ProductFactory;
 import io.restassured.RestAssured;
 import io.restassured.module.jsv.JsonSchemaValidator;
-import io.restassured.parsing.Parser;
+import io.restassured.response.Response;
 import io.restassured.response.ValidatableResponse;
 import org.junit.After;
 import org.junit.Before;
@@ -26,6 +27,10 @@ import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.context.junit4.SpringRunner;
 
+import java.io.BufferedReader;
+import java.io.ByteArrayInputStream;
+import java.io.IOException;
+import java.io.InputStreamReader;
 import java.io.UnsupportedEncodingException;
 import java.net.URLDecoder;
 import java.time.Instant;
@@ -33,6 +38,7 @@ import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
+import java.util.zip.GZIPInputStream;
 
 import static com.marksandspencer.dataextract.domain.ProductEnums.AssortmentListType.C_AND_H;
 import static com.marksandspencer.dataextract.domain.ProductEnums.AssortmentListType.FOODS;
@@ -209,7 +215,7 @@ public abstract class AbstractProductExtractAcceptanceTest {
     }
 
     @Test
-    public void shouldProvideValidBlobUrlInCompletedMessage() throws UnsupportedEncodingException {
+    public void shouldProvideValidBlobUrlInCompletedMessage() throws IOException {
         givenFirstExtract();
 
         startExtraction();
@@ -220,22 +226,46 @@ public abstract class AbstractProductExtractAcceptanceTest {
 
         String sasUri = getSasUri(completedMessage);
 
-        ValidatableResponse blobContent =
-                when()
-                        .get(sasUri)
+        Response response = when()
+                .get(sasUri)
                 .then()
-                        .statusCode(HTTP_CODE_OK)
-                        .body(JsonSchemaValidator.matchesJsonSchemaInClasspath(EXTRACT_CONTENT_SCHEMA_JSON));
+                .statusCode(HTTP_CODE_OK)
+                .extract().response();
 
-        Product[] products =
-                blobContent
-                        .defaultParser(Parser.JSON) //need to specify the JSON parser explicitly because the response comes back as application/octet-stream
-                        .extract().as(Product[].class);
+        String content = extractUnZipValidateAndReturnContent(response);
+
+        ObjectMapper mapper = new ObjectMapper();
+
+        Product[] products = mapper.readValue(content, Product[].class);
 
         Collection<Product> expectedProducts = getExpectedProducts();
 
         assertThat(products.length, is(expectedProducts.size()));
         assertTrue("Expected products missing from results", asList(products).containsAll(expectedProducts));
+    }
+
+    private String extractUnZipValidateAndReturnContent(Response response) throws IOException {
+        byte[] contentAsByte = response.asByteArray();
+
+        String content = "";
+        try (
+                GZIPInputStream gzis = new GZIPInputStream(new ByteArrayInputStream(contentAsByte));
+                InputStreamReader reader = new InputStreamReader(gzis);
+                BufferedReader in = new BufferedReader(reader)
+        ) {
+
+
+            String read;
+            while ((read = in.readLine()) != null) {
+                content = content + read;
+            }
+        }
+
+        JsonSchemaValidator jsonSchemaValidator = JsonSchemaValidator.matchesJsonSchemaInClasspath(EXTRACT_CONTENT_SCHEMA_JSON);
+
+        assertTrue("Expected schema to validate json", jsonSchemaValidator.matches(content));
+
+        return content;
     }
 
     private ValidatableResponse sendExtractRequestAndAssertCompletedResponse() {
