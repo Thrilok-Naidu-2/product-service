@@ -61,7 +61,7 @@ public class DataExtractUtils {
 		notNull(chunkFilePaths);
 
 		File fullExtractFile = File.createTempFile("products_all_", ".json");
-		File zipFile = File.createTempFile(fullExtractFile.getName(), ".zip");
+		File zipFile = File.createTempFile(fullExtractFile.getName(), ".gz");
 
 		try {
 			writeStringToFile(fullExtractFile, "[", UTF_8, APPEND);
@@ -80,7 +80,6 @@ public class DataExtractUtils {
 
 			compress(fullExtractFile, zipFile);
 
-			fullExtractFile.delete();
 
 		} catch (Throwable throwable) {
 			try {
@@ -91,6 +90,8 @@ public class DataExtractUtils {
 			}
 
 			throw throwable;
+		} finally {
+			fullExtractFile.delete();
 		}
 
 		return zipFile.getAbsolutePath();
