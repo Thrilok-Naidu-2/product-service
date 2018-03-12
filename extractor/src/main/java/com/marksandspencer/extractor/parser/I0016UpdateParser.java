@@ -809,11 +809,11 @@ public class I0016UpdateParser {
     }
 
     private boolean isCouponAccepted(final String couponAcceptInd) {
-        return "00".equals(trimField(couponAcceptInd));
+        return ProductConstants.COUPON_ACCEPTED.equals(trimField(couponAcceptInd));
 
     }
 
     private boolean isServiceWarranty(final String serviceWarranty) {
-        return "01".equals(trimField(serviceWarranty));
+        return ProductConstants.SERVICE_WARRANTY_APPLICABLE.equals(trimField(serviceWarranty));
     }
 }

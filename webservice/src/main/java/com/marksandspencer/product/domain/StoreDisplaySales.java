@@ -63,6 +63,8 @@ public class StoreDisplaySales {
 
         return new EqualsBuilder()
                 .append(displayMethod, storeDisplaySales.displayMethod)
+                .append(couponAccepted, storeDisplaySales.couponAccepted)
+                .append(serviceWarranty, storeDisplaySales.serviceWarranty)
                 .isEquals();
     }
 
@@ -70,6 +72,8 @@ public class StoreDisplaySales {
     public int hashCode() {
         return new HashCodeBuilder(17, 37)
                 .append(displayMethod)
+                .append(couponAccepted)
+                .append(serviceWarranty)
                 .toHashCode();
     }
 

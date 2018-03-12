@@ -81,6 +81,12 @@ public class I0016UpdateParserTest {
 
 	private static final String EMPTY_STRING = "";
 
+	private static final String ZERO_ZERO_AS_STRING = "00";
+
+	private static final String ZERO_ONE_AS_STRING = "01";
+
+
+
 	@Before
 	public void setUp() {
 		ReflectionTestUtils.setField(i0016UpdateParser, "commonUtils", new CommonUtils());
@@ -1405,14 +1411,14 @@ public class I0016UpdateParserTest {
 
 	@Test
 	public void shouldSetCouponAcceptedTrueForValidCouponAcceptInd() {
-		validateCouponAccepted("00", true);
+		validateCouponAccepted(ProductConstants.COUPON_ACCEPTED, true);
 		validateCouponAccepted(" 00 ", true);
 
 	}
 
 	@Test
 	public void shouldSetCouponAcceptedFalseForInvalidCouponAcceptInd() {
-		validateCouponAccepted("01", false);
+		validateCouponAccepted(ZERO_ONE_AS_STRING, false);
 		validateCouponAccepted(null, false);
 		validateCouponAccepted(EMPTY_STRING, false);
 	}
@@ -1433,13 +1439,13 @@ public class I0016UpdateParserTest {
 
 	@Test
 	public void shouldSetServiceWarrantyTrueForValidServiceWarranty() {
-		validateServiceWarranty("01" , true);
+		validateServiceWarranty(ProductConstants.SERVICE_WARRANTY_APPLICABLE , true);
 		validateServiceWarranty(" 01 " , true);
 	}
 
 	@Test
 	public void shouldSetServiceWarrantyFalseForInValidServiceWarranty() {
-		validateServiceWarranty("00" , false);
+		validateServiceWarranty(ZERO_ZERO_AS_STRING , false);
 		validateServiceWarranty(null , false);
 		validateServiceWarranty(EMPTY_STRING , false);
 	}
