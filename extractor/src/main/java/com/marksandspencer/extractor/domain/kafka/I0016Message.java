@@ -1161,6 +1161,12 @@ public class I0016Message {
         @XStreamAlias("DistrributionChannel")
         private String distrributionChannel;
 
+        @XStreamAlias("CouponAcceptInd")
+        private String couponAcceptInd;
+
+        @XStreamAlias("ServiceWarranty")
+        private String serviceWarranty;
+
         public String getSalesOrg() {
             return salesOrg;
         }
@@ -1191,6 +1197,22 @@ public class I0016Message {
 
         public void setDistrributionChannel(final String distrributionChannel) {
             this.distrributionChannel = distrributionChannel;
+        }
+
+        public String getCouponAcceptInd() {
+            return couponAcceptInd;
+        }
+
+        public void setCouponAcceptInd(String couponAcceptInd) {
+            this.couponAcceptInd = couponAcceptInd;
+        }
+
+        public String getServiceWarranty() {
+            return serviceWarranty;
+        }
+
+        public void setServiceWarranty(String serviceWarranty) {
+            this.serviceWarranty = serviceWarranty;
         }
     }
 }
