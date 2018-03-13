@@ -33,7 +33,7 @@ public class DataExtractUtilsTest {
 
     public static final String MERGED_TEST_TEXT = "[{test:11},{test:12},{test:21},{test:22}]";
 
-    public static final String TEMP_UNZIP_FILE = "test1948.json";
+    public static final String TEMP_UNZIP_FILE = "unzipFile";
 
     private byte[] buffer = new byte[1024];
 
@@ -67,15 +67,15 @@ public class DataExtractUtilsTest {
 
         String mergedFilePath = dataExtractUtils.mergeJsonArrayChunkFiles(asList(tempfile1Path, tempfile2Path));
 
-        unZipFile(mergedFilePath);
+        String unzippedFilePath = unZipFile(mergedFilePath);
 
-        assertFileContent(TEMP_UNZIP_FILE, MERGED_TEST_TEXT);
+        assertFileContent(unzippedFilePath, MERGED_TEST_TEXT);
 
         //cleanup
         new File(tempfile1Path).delete();
         new File(tempfile2Path).delete();
         new File(mergedFilePath).delete();
-        new File(TEMP_UNZIP_FILE).delete();
+        new File(unzippedFilePath).delete();
     }
 
     @Test
@@ -85,14 +85,14 @@ public class DataExtractUtilsTest {
 
         String mergedFilePath = dataExtractUtils.mergeJsonArrayChunkFiles(asList(tempfile1Path));
 
-        unZipFile(mergedFilePath);
+        String unzippedFilePath = unZipFile(mergedFilePath);
 
-        assertFileContent(TEMP_UNZIP_FILE, TEST_TEXT_1);
+        assertFileContent(unzippedFilePath, TEST_TEXT_1);
 
         //cleanup
         new File(tempfile1Path).delete();
         new File(mergedFilePath).delete();
-        new File(TEMP_UNZIP_FILE).delete();
+        new File(unzippedFilePath).delete();
     }
 
     @Test(expected = IllegalArgumentException.class)
@@ -119,16 +119,20 @@ public class DataExtractUtilsTest {
         }
     }
 
-    private void unZipFile(String mergedFilePath) throws IOException {
+    private String unZipFile(String mergedFilePath) throws IOException {
+        String unzippedFilePath = createTempFile(TEMP_UNZIP_FILE);
+
         try (
                 GZIPInputStream gzis = new GZIPInputStream(new FileInputStream(mergedFilePath));
-                FileOutputStream out = new FileOutputStream(TEMP_UNZIP_FILE)) {
+                FileOutputStream out = new FileOutputStream(unzippedFilePath)) {
 
             int len;
             while ((len = gzis.read(buffer)) > 0) {
                 out.write(buffer, 0, len);
             }
         }
+
+        return unzippedFilePath;
     }
 
     private List<TestData> deserialize(final String jsonFile) throws IOException {
@@ -144,6 +148,11 @@ public class DataExtractUtilsTest {
         out.println(content);
         out.flush();
         out.close();
+        return tempfile.getAbsolutePath();
+    }
+
+    private String createTempFile(String prefix) throws IOException {
+        File tempfile = File.createTempFile(prefix, ".txt");
         return tempfile.getAbsolutePath();
     }
 
