@@ -81,9 +81,9 @@ public class I0016UpdateParserTest {
 
 	private static final String EMPTY_STRING = "";
 
-	private static final String ZERO_ZERO_AS_STRING = "00";
+	private static final String SERVICE_WARRANTY_NOT_APPLICABLE = "00";
 
-	private static final String ZERO_ONE_AS_STRING = "01";
+	private static final String COUPON_NOT_ACCEPTED = "01";
 
 
 
@@ -1418,7 +1418,7 @@ public class I0016UpdateParserTest {
 
 	@Test
 	public void shouldSetCouponAcceptedFalseForInvalidCouponAcceptInd() {
-		validateCouponAccepted(ZERO_ONE_AS_STRING, false);
+		validateCouponAccepted(COUPON_NOT_ACCEPTED, false);
 		validateCouponAccepted(null, false);
 		validateCouponAccepted(EMPTY_STRING, false);
 	}
@@ -1445,7 +1445,7 @@ public class I0016UpdateParserTest {
 
 	@Test
 	public void shouldSetServiceWarrantyFalseForInValidServiceWarranty() {
-		validateServiceWarranty(ZERO_ZERO_AS_STRING , false);
+		validateServiceWarranty(SERVICE_WARRANTY_NOT_APPLICABLE , false);
 		validateServiceWarranty(null , false);
 		validateServiceWarranty(EMPTY_STRING , false);
 	}
