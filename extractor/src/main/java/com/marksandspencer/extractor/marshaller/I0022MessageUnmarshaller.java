@@ -23,7 +23,6 @@ public class I0022MessageUnmarshaller {
 		try {
 			tracer.start(traceMessage);
 
-			//TODO is this the right method to use to unmarshall?
 			I0022Message i0160Message = (I0022Message) FileUtils.unmarshal(message.getText(), I0022Message.class, false, null);
 
 			tracer.end(traceMessage);

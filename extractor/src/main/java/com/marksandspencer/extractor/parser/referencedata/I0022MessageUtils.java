@@ -87,7 +87,7 @@ public class I0022MessageUtils {
 	}
 
 	public List<CharacteristicsBasicData> getBasicData(I0022Message i0160Message) {
-		//It is OK to propagate any potential exception because it is a fatal error, for the whole message processing, if we cannot get the basic data.
+		//It is OK to propagate any potential exception because it is a fatal error if we cannot get the basic data.
 		List<CharacteristicsBasicData> basicData = i0160Message.getPayload().getCharacteristicsStorage().getIdocs().stream().map(IDoc::getCharacteristicsBasicData).filter(Objects::nonNull).collect(toList());
 
 		if (basicData.isEmpty()) {

@@ -12,6 +12,7 @@ import com.marksandspencer.extractor.domain.persistence.referencedata.SizeCatego
 import com.marksandspencer.extractor.domain.persistence.referencedata.SizeCategoryDescription;
 import com.marksandspencer.extractor.domain.persistence.referencedata.SizeDescription;
 import com.marksandspencer.extractor.domain.persistence.referencedata.SizeRange;
+import com.marksandspencer.extractor.logging.Tracer;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -25,6 +26,8 @@ import static java.util.stream.Collectors.toList;
 public abstract class SizeParser<T extends SizeCategory> implements ReferenceDataParser<T> {
 
 	private final Logger logger = LoggerFactory.getLogger(this.getClass());
+
+	private final Tracer tracer = new Tracer(logger);
 
 	private static String SIZE_CATEGORY_NODE_LEVEL = "01";
 
@@ -42,14 +45,23 @@ public abstract class SizeParser<T extends SizeCategory> implements ReferenceDat
 
 	@Override
 	public List<T> parse(final I0022Message i0022Message) {
+		String traceMessage = "Parsing I0022 message.";
 
-		List<CharacteristicsBasicData> basicData = i0022MessageUtils.getBasicData(i0022Message);
+		try {
+			tracer.start(traceMessage);
 
-		List<T> sizeCategories = basicData.stream().flatMap(this::parseDocument).filter(Objects::nonNull).collect(toList());
+			List<CharacteristicsBasicData> basicData = i0022MessageUtils.getBasicData(i0022Message);
 
-		setAuditParameters(sizeCategories, i0022Message);
+			List<T> sizeCategories = basicData.stream().flatMap(this::parseDocument).filter(Objects::nonNull).collect(toList());
 
-		return sizeCategories;
+			setAuditParameters(sizeCategories, i0022Message);
+
+			tracer.end(traceMessage);
+			return sizeCategories;
+		} catch (Exception exception) {
+			tracer.failed(traceMessage, exception);
+			throw exception;
+		}
 	}
 
 	private Stream<T> parseDocument(CharacteristicsBasicData basicData) {
@@ -70,7 +82,6 @@ public abstract class SizeParser<T extends SizeCategory> implements ReferenceDat
 			logger.error("Document parsing failed. Skipping: " + basicData.info(), exception);
 			return null;
 		}
-
 	}
 
 	private T parseSizeCategory(CharacteristicsNode categoryNode, List<CharacteristicsNode> rangeNodes) {
@@ -90,7 +101,7 @@ public abstract class SizeParser<T extends SizeCategory> implements ReferenceDat
 			return createSizeCategory(categoryId, categoryName, categoryDescriptions, ranges);
 
 		} catch (Exception exception) {
-			logger.error("Colour group parsing failed. Skipping: " + categoryNode.info(), exception);
+			logger.error("Size category parsing failed. Skipping: " + categoryNode.info(), exception);
 			return null;
 		}
 	}

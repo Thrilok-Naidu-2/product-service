@@ -51,7 +51,7 @@ public class ReferenceDataProcessorSelector {
 			}
 
 			case ATTRIBUTE: {
-				return secondarySizesMessageProcessor;
+				return attributesDataProcessor;
 			}
 
 			default: {

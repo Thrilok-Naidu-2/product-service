@@ -10,6 +10,7 @@ import com.marksandspencer.extractor.domain.persistence.referencedata.Colour;
 import com.marksandspencer.extractor.domain.persistence.referencedata.ColourDescription;
 import com.marksandspencer.extractor.domain.persistence.referencedata.ColourGroup;
 import com.marksandspencer.extractor.domain.persistence.referencedata.ColourGroupDescription;
+import com.marksandspencer.extractor.logging.Tracer;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -27,6 +28,8 @@ import static java.util.stream.Collectors.toList;
 public class ColoursParser implements ReferenceDataParser<ColourGroup> {
 	private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
+	private final Tracer tracer = new Tracer(logger);
+
 	private static String COLOUR_GROUP_NODE_LEVEL = "02";
 
 	private final I0022MessageUtils i0022MessageUtils;
@@ -38,14 +41,23 @@ public class ColoursParser implements ReferenceDataParser<ColourGroup> {
 
 	@Override
 	public List<ColourGroup> parse(final I0022Message i0022Message) {
+		String traceMessage = "Parsing I0022 message.";
 
-		List<CharacteristicsBasicData> basicData = i0022MessageUtils.getBasicData(i0022Message);
+		try {
+			tracer.start(traceMessage);
 
-		List<ColourGroup> colourGroups = basicData.stream().flatMap(this::parseDocument).filter(Objects::nonNull).collect(toList());
+			List<CharacteristicsBasicData> basicData = i0022MessageUtils.getBasicData(i0022Message);
 
-		setAuditParameters(colourGroups, i0022Message);
+			List<ColourGroup> colourGroups = basicData.stream().flatMap(this::parseDocument).filter(Objects::nonNull).collect(toList());
 
-		return colourGroups;
+			setAuditParameters(colourGroups, i0022Message);
+
+			tracer.end(traceMessage);
+			return colourGroups;
+		} catch (Exception exception) {
+			tracer.failed(traceMessage, exception);
+			throw exception;
+		}
 	}
 
 	private Stream<ColourGroup> parseDocument(CharacteristicsBasicData basicData) {
@@ -62,7 +74,6 @@ public class ColoursParser implements ReferenceDataParser<ColourGroup> {
 			logger.error("Document parsing failed. Skipping: " + basicData.info(), exception);
 			return null;
 		}
-
 	}
 
 	private ColourGroup parseColourGroup(CharacteristicsNode node) {
