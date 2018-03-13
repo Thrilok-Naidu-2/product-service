@@ -130,7 +130,9 @@
       }
     ],
     "storeDisplaySales":{
-      "displayMethod": "Unit"
+      "displayMethod": "Unit",
+      "couponAccepted": true,
+      "serviceWarranty": true
     }
   }
 ]

@@ -119,7 +119,7 @@
                 <Facing>00</Facing>
                 <Front>0</Front>
                 <BarcodeReqInd />
-                <DisplayMethod />
+                <DisplayMethod>U</DisplayMethod>
                 <DisplayOrientation />
                 <SuspRevDate>00000000</SuspRevDate>
                 <DeliveryMethod />
@@ -413,7 +413,7 @@
                     <UnitType />
                     <TVLicenseRqd />
                     <CouponAcceptInd>00</CouponAcceptInd>
-                    <ServiceWarranty>00</ServiceWarranty>
+                    <ServiceWarranty>01</ServiceWarranty>
                     <EatInInd />
                     <QtyRepeatLmt />
                     <ScalesGroup>2</ScalesGroup>
@@ -429,7 +429,7 @@
                     <UnitType />
                     <TVLicenseRqd />
                     <CouponAcceptInd>00</CouponAcceptInd>
-                    <ServiceWarranty>00</ServiceWarranty>
+                    <ServiceWarranty>01</ServiceWarranty>
                     <EatInInd />
                     <QtyRepeatLmt />
                 </POS>

@@ -79,6 +79,14 @@ public class I0016UpdateParserTest {
 
 	private static final String SAMPLE_STROKE_DESCRIPTION = "1136  PANA PTX60 H/THEA";
 
+	private static final String EMPTY_STRING = "";
+
+	private static final String SERVICE_WARRANTY_NOT_APPLICABLE = "00";
+
+	private static final String COUPON_NOT_ACCEPTED = "01";
+
+
+
 	@Before
 	public void setUp() {
 		ReflectionTestUtils.setField(i0016UpdateParser, "commonUtils", new CommonUtils());
@@ -1399,5 +1407,60 @@ public class I0016UpdateParserTest {
 		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setCommodityCode(null);
 		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
 		assertEquals(resultProductList.get(0).getCustoms(), null);
+	}
+
+	@Test
+	public void shouldSetCouponAcceptedTrueForValidCouponAcceptInd() {
+		validateCouponAccepted(ProductConstants.COUPON_ACCEPTED, true);
+		validateCouponAccepted(" 00 ", true);
+
+	}
+
+	@Test
+	public void shouldSetCouponAcceptedFalseForInvalidCouponAcceptInd() {
+		validateCouponAccepted(COUPON_NOT_ACCEPTED, false);
+		validateCouponAccepted(null, false);
+		validateCouponAccepted(EMPTY_STRING, false);
+	}
+
+	public void validateCouponAccepted(final String couponAcceptInd , final boolean expectedCouponAccepted ) {
+		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
+        sapMessage.getPayload().getArticleHeader().getArticle().get(0).setDisplayMethod("S");
+		List<I0016Message.Pos> posList = new ArrayList<I0016Message.Pos>();
+		I0016Message.Pos pos = new I0016Message.Pos();
+		pos.setCouponAcceptInd(couponAcceptInd);
+		pos.setSalesOrg(ProductConstants.SALES_ORG_UK);
+		pos.setDistrributionChannel(ProductConstants.WHOLESALE_DISTRIBUTION_CHANNEL);
+		posList.add(pos);
+		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setPosList(posList);
+		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
+		assertThat(resultProductList.get(0).getStoreDisplaySales().isCouponAccepted(), is(expectedCouponAccepted));
+	}
+
+	@Test
+	public void shouldSetServiceWarrantyTrueForValidServiceWarranty() {
+		validateServiceWarranty(ProductConstants.SERVICE_WARRANTY_APPLICABLE , true);
+		validateServiceWarranty(" 01 " , true);
+	}
+
+	@Test
+	public void shouldSetServiceWarrantyFalseForInValidServiceWarranty() {
+		validateServiceWarranty(SERVICE_WARRANTY_NOT_APPLICABLE , false);
+		validateServiceWarranty(null , false);
+		validateServiceWarranty(EMPTY_STRING , false);
+	}
+
+	public void validateServiceWarranty(final String serviceWarranty , final boolean expectedServiceWarranty) {
+		final I0016Message message = I0016MessageCreator.createBareMinimumI0016Message();
+		message.getPayload().getArticleHeader().getArticle().get(0).setDisplayMethod("U");
+		List<I0016Message.Pos> posList = new ArrayList<I0016Message.Pos>();
+		I0016Message.Pos pos = new I0016Message.Pos();
+		pos.setServiceWarranty(serviceWarranty);
+		pos.setSalesOrg(ProductConstants.SALES_ORG_UK);
+		pos.setDistrributionChannel(ProductConstants.WHOLESALE_DISTRIBUTION_CHANNEL);
+		posList.add(pos);
+		message.getPayload().getArticleHeader().getArticle().get(0).setPosList(posList);
+		final List<Product> resultProductList = i0016UpdateParser.parseMessage(message);
+		assertThat(resultProductList.get(0).getStoreDisplaySales().isServiceWarranty(), is(expectedServiceWarranty));
 	}
 }
