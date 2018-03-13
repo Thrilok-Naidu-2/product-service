@@ -226,11 +226,13 @@ public abstract class AbstractProductExtractAcceptanceTest {
 
         String sasUri = getSasUri(completedMessage);
 
-        Response response = when()
-                .get(sasUri)
+        Response response =
+                when()
+                        .get(sasUri)
                 .then()
-                .statusCode(HTTP_CODE_OK)
-                .extract().response();
+                        .statusCode(HTTP_CODE_OK)
+                        .extract()
+                        .response();
 
         String content = extractUnZipValidateAndReturnContent(response);
 

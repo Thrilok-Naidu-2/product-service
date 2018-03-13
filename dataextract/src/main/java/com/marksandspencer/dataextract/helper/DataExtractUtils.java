@@ -83,15 +83,18 @@ public class DataExtractUtils {
 
 		} catch (Throwable throwable) {
 			try {
-				fullExtractFile.delete();
 				zipFile.delete();
 			} catch (Throwable throwable1) {
-				//nop
+				logger.warn("Error whilst deleting zipped dataextract file. The file is being deleted because there was an error during the dataextraction process");
 			}
 
 			throw throwable;
 		} finally {
-			fullExtractFile.delete();
+			try {
+				fullExtractFile.delete();
+			} catch (Throwable throwable1) {
+				logger.warn("Error whilst deleting temporary json file used in the process of creating a dataextract");
+			}
 		}
 
 		return zipFile.getAbsolutePath();
