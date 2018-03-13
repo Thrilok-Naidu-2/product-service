@@ -397,7 +397,7 @@
                     <UnitType>CW</UnitType>
                     <TVLicenseRqd />
                     <CouponAcceptInd>00</CouponAcceptInd>
-                    <ServiceWarranty>00</ServiceWarranty>
+                    <ServiceWarranty>01</ServiceWarranty>
                     <EatInInd />
                     <QtyRepeatLmt />
                 </POS>
@@ -412,7 +412,7 @@
                     <UnitType />
                     <TVLicenseRqd />
                     <CouponAcceptInd>00</CouponAcceptInd>
-                    <ServiceWarranty>00</ServiceWarranty>
+                    <ServiceWarranty>01</ServiceWarranty>
                     <EatInInd />
                     <QtyRepeatLmt />
                 </POS>
@@ -568,9 +568,9 @@
                     <AgeRestrictionCode />
                     <CountLineInd />
                     <TradingPattern />
-                    <SalesProfile />
+                    <SalesProfile >2517</SalesProfile>
                     <TradingPatternDesc />
-                    <SalesProfileDesc />
+                    <SalesProfileDesc >STANDARD TRADE</SalesProfileDesc>
                     <WharehousingData1 />
                     <WharehousingData2 />
                     <WharehousingData3 />
@@ -579,7 +579,7 @@
                     <WharehousingData6 />
                     <PackagingGrp />
                     <CatalogueGrp />
-                    <EstimationDate>00000000</EstimationDate>
+                    <EstimationDate>20180312</EstimationDate>
                 </Site>
                 <Site>
                     <Function>005</Function>
@@ -641,9 +641,9 @@
                     <AgeRestrictionCode />
                     <CountLineInd />
                     <TradingPattern />
-                    <SalesProfile />
+                    <SalesProfile >2519</SalesProfile>
                     <TradingPatternDesc />
-                    <SalesProfileDesc />
+                    <SalesProfileDesc >WINES &amp; DRINKS</SalesProfileDesc>
                     <WharehousingData1 />
                     <WharehousingData2 />
                     <WharehousingData3 />
@@ -652,7 +652,7 @@
                     <WharehousingData6 />
                     <PackagingGrp />
                     <CatalogueGrp />
-                    <EstimationDate>00000000</EstimationDate>
+                    <EstimationDate>20180312</EstimationDate>
                 </Site>
             </Article>
             <Article>
@@ -1020,7 +1020,7 @@
                     <UnitType>LI</UnitType>
                     <TVLicenseRqd />
                     <CouponAcceptInd>00</CouponAcceptInd>
-                    <ServiceWarranty>00</ServiceWarranty>
+                    <ServiceWarranty>01</ServiceWarranty>
                     <EatInInd />
                     <QtyRepeatLmt />
                 </POS>
@@ -1035,7 +1035,7 @@
                     <UnitType />
                     <TVLicenseRqd />
                     <CouponAcceptInd>00</CouponAcceptInd>
-                    <ServiceWarranty>00</ServiceWarranty>
+                    <ServiceWarranty>01</ServiceWarranty>
                     <EatInInd />
                     <QtyRepeatLmt />
                 </POS>
@@ -1179,9 +1179,9 @@
                     <AgeRestrictionCode />
                     <CountLineInd />
                     <TradingPattern />
-                    <SalesProfile />
+                    <SalesProfile >2590</SalesProfile>
                     <TradingPatternDesc />
-                    <SalesProfileDesc />
+                    <SalesProfileDesc >MEALS</SalesProfileDesc>
                     <WharehousingData1 />
                     <WharehousingData2 />
                     <WharehousingData3 />
@@ -1253,9 +1253,9 @@
                     <AgeRestrictionCode />
                     <CountLineInd />
                     <TradingPattern />
-                    <SalesProfile />
+                    <SalesProfile >2520</SalesProfile>
                     <TradingPatternDesc />
-                    <SalesProfileDesc />
+                    <SalesProfileDesc >TO GO</SalesProfileDesc>
                     <WharehousingData1 />
                     <WharehousingData2 />
                     <WharehousingData3 />
@@ -1264,7 +1264,7 @@
                     <WharehousingData6 />
                     <PackagingGrp />
                     <CatalogueGrp />
-                    <EstimationDate>00000000</EstimationDate>
+                    <EstimationDate>20180312</EstimationDate>
                 </Site>
             </Article>
         </ns0:ArticleHeader>

@@ -19,12 +19,34 @@ public class StoreDisplaySales {
     @JsonProperty
     private DisplayMethod displayMethod;
 
+    @JsonProperty
+    private boolean couponAccepted;
+
+    @JsonProperty
+    private boolean serviceWarranty;
+
     public DisplayMethod getDisplayMethod() {
         return displayMethod;
     }
 
     public void setDisplayMethod(DisplayMethod displayMethod) {
         this.displayMethod = displayMethod;
+    }
+
+    public boolean isCouponAccepted() {
+        return couponAccepted;
+    }
+
+    public void setCouponAccepted(boolean couponAccepted) {
+        this.couponAccepted = couponAccepted;
+    }
+
+    public boolean isServiceWarranty() {
+        return serviceWarranty;
+    }
+
+    public void setServiceWarranty(boolean serviceWarranty) {
+        this.serviceWarranty = serviceWarranty;
     }
 
     @Override
@@ -41,6 +63,8 @@ public class StoreDisplaySales {
 
         return new EqualsBuilder()
                 .append(displayMethod, storeDisplaySales.displayMethod)
+                .append(couponAccepted, storeDisplaySales.couponAccepted)
+                .append(serviceWarranty, storeDisplaySales.serviceWarranty)
                 .isEquals();
     }
 
@@ -48,6 +72,8 @@ public class StoreDisplaySales {
     public int hashCode() {
         return new HashCodeBuilder(17, 37)
                 .append(displayMethod)
+                .append(couponAccepted)
+                .append(serviceWarranty)
                 .toHashCode();
     }
 
@@ -55,6 +81,8 @@ public class StoreDisplaySales {
     public String toString() {
         return "StoreDisplaySales{"
                 + "displayMethod='" + displayMethod + '\''
+                + "couponAccepted='" + couponAccepted + '\''
+                + "serviceWarranty='" + serviceWarranty + '\''
                 + '}';
     }
 
