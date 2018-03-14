@@ -1,6 +1,10 @@
 package com.marksandspencer.extractor.domain.persistence.referencedata;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.marksandspencer.utils.json.serializer.CustomInstantIsoDeserializer;
+import com.marksandspencer.utils.json.serializer.CustomInstantIsoSerializer;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 import org.apache.commons.lang3.builder.ToStringBuilder;
@@ -25,8 +29,12 @@ public class ColourGroup {
 	private List<Colour> colours;
 
 	@LastModifiedDate
+	@JsonSerialize(using = CustomInstantIsoSerializer.class)
+	@JsonDeserialize(using = CustomInstantIsoDeserializer.class)
 	private Instant lastUpdated;
 
+	@JsonSerialize(using = CustomInstantIsoSerializer.class)
+	@JsonDeserialize(using = CustomInstantIsoDeserializer.class)
 	private Instant lastUpdatedSource;
 
 	private String messageId;
@@ -114,6 +122,8 @@ public class ColourGroup {
 				.append(groupCode, that.groupCode)
 				.append(groupDescriptions, that.groupDescriptions)
 				.append(colours, that.colours)
+				.append(lastUpdatedSource, that.lastUpdatedSource)
+				.append(messageId, that.messageId)
 				.isEquals();
 	}
 
@@ -124,6 +134,8 @@ public class ColourGroup {
 				.append(groupCode)
 				.append(groupDescriptions)
 				.append(colours)
+				.append(lastUpdatedSource)
+				.append(messageId)
 				.toHashCode();
 	}
 

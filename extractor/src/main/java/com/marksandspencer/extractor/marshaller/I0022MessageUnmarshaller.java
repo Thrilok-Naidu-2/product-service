@@ -18,7 +18,7 @@ public class I0022MessageUnmarshaller {
 	private final Tracer tracer = new Tracer(logger);
 
 	public I0022Message unmarshall(TextMessage message) throws JMSException {
-		String traceMessage = "Unmarshalling MQ message.";
+		String traceMessage = "Unmarshalling I0022 message.";
 
 		try {
 			tracer.start(traceMessage);

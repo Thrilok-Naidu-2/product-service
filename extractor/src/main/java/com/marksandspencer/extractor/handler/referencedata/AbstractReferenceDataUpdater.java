@@ -24,7 +24,7 @@ public abstract class AbstractReferenceDataUpdater<T> implements ReferenceDataUp
 	 */
 	@Override
 	public void update(final List<T> referenceData) {
-		String traceMessage = "Updating reference data with new values.";
+		String traceMessage = "Updating reference data to current I0022 values.";
 
 		try {
 			tracer.start(traceMessage);

@@ -50,7 +50,4 @@ public class I0022MessageProcessor {
 			logger.warn("Could not retrieve MessageID from SAP message.");
 		}
 	}
-
-
-
 }

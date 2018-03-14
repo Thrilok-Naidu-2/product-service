@@ -93,6 +93,7 @@ public class SizeCategory {
 		this.messageId = messageId;
 	}
 
+
 	@Override
 	public boolean equals(final Object o) {
 		if (this == o) {
@@ -110,6 +111,8 @@ public class SizeCategory {
 				.append(categoryName, that.categoryName)
 				.append(categoryDescriptions, that.categoryDescriptions)
 				.append(ranges, that.ranges)
+				.append(lastUpdatedSource, that.lastUpdatedSource)
+				.append(messageId, that.messageId)
 				.isEquals();
 	}
 
@@ -120,6 +123,8 @@ public class SizeCategory {
 				.append(categoryName)
 				.append(categoryDescriptions)
 				.append(ranges)
+				.append(lastUpdatedSource)
+				.append(messageId)
 				.toHashCode();
 	}
 
