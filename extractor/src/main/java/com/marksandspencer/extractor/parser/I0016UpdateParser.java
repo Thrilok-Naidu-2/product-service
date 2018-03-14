@@ -64,6 +64,7 @@ public class I0016UpdateParser {
         }
     }
 
+
     public List<ProductPack> parseMessageToProductPack(final I0016Message i0016Message) {
         try {
             final List<I0016Message.Article> articles = ParserUtils.getArticlesFromI0016Message(i0016Message);
@@ -851,8 +852,6 @@ public class I0016UpdateParser {
             tradeItemFormat = ProductPackEnums.TradeItemFormat.OUTER_PACK;
         } else if (trimField(uomName).matches("I0*")) {
             tradeItemFormat = ProductPackEnums.TradeItemFormat.INNER_PACK;
-        } else {
-            tradeItemFormat = ProductPackEnums.TradeItemFormat.NOT_DEFINED;
         }
         return tradeItemFormat;
     }
@@ -892,6 +891,7 @@ public class I0016UpdateParser {
             productPackBarcode = new ProductPack.Barcodes();
             for (final I0016Message.Ean ean : uom.getEan()) {
                 gTINs.add(ean.getIntlArticleNo());
+                productPackBarcode.setgTIN(gTINs);
             }
         }
         return productPackBarcode;

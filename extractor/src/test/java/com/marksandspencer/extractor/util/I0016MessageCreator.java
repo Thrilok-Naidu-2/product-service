@@ -142,6 +142,33 @@ public class I0016MessageCreator {
         return uomList;
     }
 
+    public static List<I0016Message.Uom> createUomListForPack() {
+        final List<I0016Message.Uom> uomList = new ArrayList<>(1);
+        final I0016Message.Uom uom = new I0016Message.Uom();
+        final I0016Message.Ean ean = new I0016Message.Ean();
+        uom.setUomName("DIS");
+        uom.setUomToBaseUoMNumerator("1");
+        uom.setLength("1.000");
+        uom.setWidth("1.000");
+        uom.setHeight("1.000");
+        uom.setVolume("1.000");
+        uom.setGrossWeight("400.0000");
+        uom.setUoDiso("CMT");
+        uom.setWeightUoMiso("KGM");
+        uom.setVolumeUoMiso("CMQ");
+        ean.setIntlArticleNo(BARCODE_MED);
+        ean.setIntlArticleNoCat("Z1");
+        uom.setEan(Arrays.asList(ean));
+        uomList.add(uom);
+        return uomList;
+    }
+
+    public static I0016Message.FoodsTrayWeight createFoodTrayWeight() {
+        I0016Message.FoodsTrayWeight foodsTrayWeight = new I0016Message.FoodsTrayWeight();
+        foodsTrayWeight.setVendorNetWeight("400.0000");
+        return foodsTrayWeight;
+    }
+
     public static List<I0016Message.ArticleDescription> createArticleDescription() {
         final List<I0016Message.ArticleDescription> articleDescriptionList = new ArrayList<>(1);
         final I0016Message.ArticleDescription articleDescription = new I0016Message.ArticleDescription();
