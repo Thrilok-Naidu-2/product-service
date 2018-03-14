@@ -48,6 +48,9 @@ public class ApplicationConfig extends WebMvcConfigurerAdapter {
 	@Value("${spring.data.mongodb.collectionName}")
 	private String collectionName;
 
+	@Value("${spring.data.mongodb.packCollectionName}")
+	private String packCollectionName;
+
 	@Value("${spring.data.mongodb.maxConnectionIdleTimeInMs}")
 	private String maxConnectionIdleTimeInMs;
 
@@ -59,8 +62,15 @@ public class ApplicationConfig extends WebMvcConfigurerAdapter {
 		this.collectionName = collectionName;
 	}
 
+    public String getPackCollectionName() {
+        return packCollectionName;
+    }
 
-	@Override
+    public void setPackCollectionName(String packCollectionName) {
+        this.packCollectionName = packCollectionName;
+    }
+
+    @Override
 	public void addResourceHandlers(final ResourceHandlerRegistry registry) {
 		registry.addResourceHandler("/static/**").addResourceLocations("/static/").setCachePeriod(3600);
 		registry.addResourceHandler("swagger-ui.html")
