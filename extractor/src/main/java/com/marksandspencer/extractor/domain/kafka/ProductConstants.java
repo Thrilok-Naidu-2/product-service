@@ -128,6 +128,12 @@ public class ProductConstants {
     public static final String SALES_ORG_UK = "1000";
 
     public static final String WHOLESALE_DISTRIBUTION_CHANNEL = "01";
+
+    public static final String COUPON_ACCEPTED = "00";
+
+    public static final String SERVICE_WARRANTY_APPLICABLE = "01";
+
+
 }
 
 /* For INFO Barcode Cats
