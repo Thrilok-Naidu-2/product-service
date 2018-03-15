@@ -9,5 +9,7 @@ public interface ProductPackRepository extends MongoRepository<ProductPack, Stri
 
 	public ProductPack findByPackID(String packID);
 
+	public ProductPack findByProductId(String productId);
+
 	public void deleteByProductId(String productId);
 }
