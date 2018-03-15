@@ -28,7 +28,7 @@ logging:
   level.root: ERROR
 logging.level.com.marksandspencer: info
 kafka:
-  bootstrap-server: 51.140.97.12:9092
+  bootstrap-server: localhost:9092
   timeout: 10000
   topic: I0016
   group: local_prodex_03
@@ -66,6 +66,7 @@ spring:
       database: stage-es-0001
       authentication-database: admin
       collectionName: Product_v3_03
+      packCollectionName: ProductPack
 security:
   azureConn: true
 
@@ -114,6 +115,7 @@ spring:
       database: prod-es-0001
       authentication-database: admin
       collectionName: Product_v3_02
+      packCollectionName: ProductPack
 
 security:
   azureConn: true
