@@ -25,6 +25,18 @@ public class I0016MessageCreator {
 
 	private static final String DEMAND_PLANNING_COUNTRY_VALID = "Z102";
 
+    private static final String ONE_POINT_ZERO = "1.000";
+
+    private static final String FOUR_HUNDRED_POINT_ZERO = "400.0000";
+
+    private static final String UoDISO = "CMT";
+
+    private static final String WEIGHT_UoM_ISO = "KGM";
+
+    private static final String VOLUME_UoM_ISO = "CMQ";
+
+    private static final String DIS = "DIS";
+
 	public static I0016Message createBareMinimumI0016Message() {
         return createBareMinimumI0016MessageWithGivenArticleNumber("000000898");
     }
@@ -146,16 +158,16 @@ public class I0016MessageCreator {
         final List<I0016Message.Uom> uomList = new ArrayList<>(1);
         final I0016Message.Uom uom = new I0016Message.Uom();
         final I0016Message.Ean ean = new I0016Message.Ean();
-        uom.setUomName("DIS");
+        uom.setUomName(DIS);
         uom.setUomToBaseUoMNumerator("1");
-        uom.setLength("1.000");
-        uom.setWidth("1.000");
-        uom.setHeight("1.000");
-        uom.setVolume("1.000");
-        uom.setGrossWeight("400.0000");
-        uom.setUoDiso("CMT");
-        uom.setWeightUoMiso("KGM");
-        uom.setVolumeUoMiso("CMQ");
+        uom.setLength(ONE_POINT_ZERO);
+        uom.setWidth(ONE_POINT_ZERO);
+        uom.setHeight(ONE_POINT_ZERO);
+        uom.setVolume(ONE_POINT_ZERO);
+        uom.setGrossWeight(FOUR_HUNDRED_POINT_ZERO);
+        uom.setUoDiso(UoDISO);
+        uom.setWeightUoMiso(WEIGHT_UoM_ISO);
+        uom.setVolumeUoMiso(VOLUME_UoM_ISO);
         ean.setIntlArticleNo(BARCODE_MED);
         ean.setIntlArticleNoCat("Z1");
         uom.setEan(Arrays.asList(ean));
@@ -165,7 +177,7 @@ public class I0016MessageCreator {
 
     public static I0016Message.FoodsTrayWeight createFoodTrayWeight() {
         I0016Message.FoodsTrayWeight foodsTrayWeight = new I0016Message.FoodsTrayWeight();
-        foodsTrayWeight.setVendorNetWeight("400.0000");
+        foodsTrayWeight.setVendorNetWeight(FOUR_HUNDRED_POINT_ZERO);
         return foodsTrayWeight;
     }
 
