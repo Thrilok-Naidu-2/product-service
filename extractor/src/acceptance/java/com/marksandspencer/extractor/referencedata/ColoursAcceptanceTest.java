@@ -13,9 +13,9 @@ public class ColoursAcceptanceTest extends AbstractReferenceDataAcceptanceTest<C
 
     private static final String I0022_COLOUR_DEFAULT = "referencedata/colour/messages/I0022-colour-default.xml";
 
-    private static final String I0022_COLOUR_DEFAULT_OTHER_MESSAGE_TYPE = "referencedata/colour/messages/I0022-colour-other-message-type.xml";
+    private static final String I0022_COLOUR_DEFAULT_OTHER_MESSAGE_TYPE = "referencedata/colour/messages/I0022-colour-default-other-message-type.xml";
 
-    private static final String I0022_COLOUR_DEFAULT_WITH_WHITESPACE = "referencedata/colour/messages/I0022-colour-with-whitespace.xml";
+    private static final String I0022_COLOUR_DEFAULT_WITH_WHITESPACE = "referencedata/colour/messages/I0022-colour-default-with-whitespace.xml";
 
     private static final String I0022_COLOUR_GROUP_ADDED = "referencedata/colour/messages/I0022-colour-group-added.xml";
 
@@ -188,16 +188,6 @@ public class ColoursAcceptanceTest extends AbstractReferenceDataAcceptanceTest<C
 
     @Test
     public void shouldRemoveColourDescription() throws Exception {
-        sendAndAssertDefaultMessage();
-
-        prepareForNextMessage();
-
-        sendAndProcess(I0022_COLOUR_DESCRIPTION_REMOVED);
-        assertResultsAreAs(RESULT_COLOUR_DESCRIPTION_REMOVED);
-    }
-
-    @Test
-    public void shouldTrimWhiteSpaces() throws Exception {
         sendAndAssertDefaultMessage();
 
         prepareForNextMessage();
