@@ -6,8 +6,6 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.marksandspencer.extractor.domain.persistence.referencedata.ColourGroup;
 import com.marksandspencer.extractor.mq.MqListener;
 import com.marksandspencer.extractor.repository.ColourRepository;
-import com.marksandspencer.extractor.repository.PrimarySizeRepository;
-import com.marksandspencer.extractor.repository.SecondarySizeRepository;
 import com.marksandspencer.utils.files.FileUtils;
 import com.marksandspencer.utils.middleware.domain.M030;
 import com.marksandspencer.utils.middleware.service.M030Service;
@@ -21,7 +19,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.autoconfigure.EnableAutoConfiguration;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.data.mongodb.repository.MongoRepository;
 import org.springframework.jms.annotation.EnableJms;
 import org.springframework.jms.core.JmsTemplate;
 import org.springframework.test.annotation.DirtiesContext;
@@ -49,7 +46,7 @@ import static org.springframework.boot.test.context.SpringBootTest.WebEnvironmen
 @ActiveProfiles("acceptanceTest")
 @EnableJms
 @DirtiesContext
-public class I0022AllProcessingAcceptanceTest {
+public class ColoursAcceptanceTest {
 
     private static final String I0022_COLOUR_DEFAULT = "referencedata/messages/I0022-colour-default.xml";
 
@@ -100,11 +97,6 @@ public class I0022AllProcessingAcceptanceTest {
 
     private static final String RESULT_COLOUR_DESCRIPTION_REMOVED = "referencedata/results/result-colour-description-removed.json";
 
-
-    private static final String I0022_PRIMARY_SIZE = "referencedata/I022-size1.xml";
-
-    private static final String I0022_SECONDARY_SIZE = "referencedata/I022-size2.xml";
-
     @Autowired
     private MqListener mqListener;
 
@@ -116,12 +108,6 @@ public class I0022AllProcessingAcceptanceTest {
 
     @Autowired
     private ColourRepository colourRepository;
-
-    @Autowired
-    private PrimarySizeRepository primarySizeRepository;
-
-    @Autowired
-    private SecondarySizeRepository secondarySizeRepository;
 
     @Value("${mq.queue}")
     private String queue;
@@ -139,8 +125,6 @@ public class I0022AllProcessingAcceptanceTest {
     @After
     public void tearDown() {
         colourRepository.deleteAll();
-        primarySizeRepository.deleteAll();
-        secondarySizeRepository.deleteAll();
         mqListener.removeFinishedCallback(finishedCallback);
         resetMessages();
     }
@@ -281,38 +265,6 @@ public class I0022AllProcessingAcceptanceTest {
 
         sendAndProcess(I0022_COLOUR_DESCRIPTION_REMOVED);
         assertResultsAreAs(RESULT_COLOUR_DESCRIPTION_REMOVED);
-    }
-
-    @Test
-    public void processPrimarySize() throws Exception {
-        sendAndAssertPrimarySizeMessage(I0022_PRIMARY_SIZE, 0, 24);
-    }
-
-    @Test
-    public void processSecondarySize() throws Exception {
-        sendAndAssertSecondarySizeMessage(I0022_SECONDARY_SIZE, 0, 4);
-    }
-
-    private void sendAndAssertColourMessage(String messageFile, int expectedCountBefore, int expectedCountAfter) throws Exception {
-        sendAndAssert(messageFile, colourRepository, expectedCountBefore, expectedCountAfter);
-    }
-
-    private void sendAndAssertPrimarySizeMessage(String messageFile, int expectedCountBefore, int expectedCountAfter) throws Exception {
-        sendAndAssert(messageFile, primarySizeRepository, expectedCountBefore, expectedCountAfter);
-    }
-
-    private void sendAndAssertSecondarySizeMessage(String messageFile, int expectedCountBefore, int expectedCountAfter) throws Exception {
-        sendAndAssert(messageFile, secondarySizeRepository, expectedCountBefore, expectedCountAfter);
-    }
-
-    private void sendAndAssert(String messageFile, MongoRepository repository, int expectedCountBefore, int expectedCountAfter) throws Exception {
-        long countBefore = repository.count();
-        assertEquals(expectedCountBefore, countBefore);
-
-        sendAndProcess(messageFile);
-
-        long countAfter = repository.count();
-        assertEquals(expectedCountAfter, countAfter);
     }
 
     private void sendAndProcess(String messageFile) throws Exception {
