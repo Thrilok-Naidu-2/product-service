@@ -11,54 +11,54 @@ import org.springframework.data.mongodb.repository.MongoRepository;
 @EnableAutoConfiguration
 public class ColoursAcceptanceTest extends AbstractReferenceDataAcceptanceTest<ColourGroup> {
 
-    private static final String I0022_COLOUR_DEFAULT = "referencedata/messages/I0022-colour-default.xml";
+    private static final String I0022_COLOUR_DEFAULT = "referencedata/colour/messages/I0022-colour-default.xml";
 
-    private static final String I0022_COLOUR_DEFAULT_OTHER_MESSAGE_TYPE = "referencedata/messages/I0022-colour-other-message-type.xml";
+    private static final String I0022_COLOUR_DEFAULT_OTHER_MESSAGE_TYPE = "referencedata/colour/messages/I0022-colour-other-message-type.xml";
 
-    private static final String I0022_COLOUR_DEFAULT_WITH_WHITESPACE = "referencedata/messages/I0022-colour-with-whitespace.xml";
+    private static final String I0022_COLOUR_DEFAULT_WITH_WHITESPACE = "referencedata/colour/messages/I0022-colour-with-whitespace.xml";
 
-    private static final String I0022_COLOUR_GROUP_ADDED = "referencedata/messages/I0022-colour-group-added.xml";
+    private static final String I0022_COLOUR_GROUP_ADDED = "referencedata/colour/messages/I0022-colour-group-added.xml";
 
-    private static final String I0022_COLOUR_GROUP_REMOVED = "referencedata/messages/I0022-colour-group-removed.xml";
+    private static final String I0022_COLOUR_GROUP_REMOVED = "referencedata/colour/messages/I0022-colour-group-removed.xml";
 
-    private static final String I0022_COLOUR_GROUP_DESCRIPTION_CHANGED = "referencedata/messages/I0022-colour-group-description-changed.xml";
+    private static final String I0022_COLOUR_GROUP_DESCRIPTION_CHANGED = "referencedata/colour/messages/I0022-colour-group-description-changed.xml";
 
-    private static final String I0022_COLOUR_GROUP_DESCRIPTION_ADDED = "referencedata/messages/I0022-colour-group-description-added.xml";
+    private static final String I0022_COLOUR_GROUP_DESCRIPTION_ADDED = "referencedata/colour/messages/I0022-colour-group-description-added.xml";
 
-    private static final String I0022_COLOUR_GROUP_DESCRIPTION_REMOVED = "referencedata/messages/I0022-colour-group-description-removed.xml";
+    private static final String I0022_COLOUR_GROUP_DESCRIPTION_REMOVED = "referencedata/colour/messages/I0022-colour-group-description-removed.xml";
 
-    private static final String I0022_COLOUR_ADDED = "referencedata/messages/I0022-colour-added.xml";
+    private static final String I0022_COLOUR_ADDED = "referencedata/colour/messages/I0022-colour-added.xml";
 
-    private static final String I0022_COLOUR_REMOVED = "referencedata/messages/I0022-colour-removed.xml";
+    private static final String I0022_COLOUR_REMOVED = "referencedata/colour/messages/I0022-colour-removed.xml";
 
-    private static final String I0022_COLOUR_DESCRIPTION_CHANGED = "referencedata/messages/I0022-colour-description-changed.xml";
+    private static final String I0022_COLOUR_DESCRIPTION_CHANGED = "referencedata/colour/messages/I0022-colour-description-changed.xml";
 
-    private static final String I0022_COLOUR_DESCRIPTION_ADDED = "referencedata/messages/I0022-colour-description-added.xml";
+    private static final String I0022_COLOUR_DESCRIPTION_ADDED = "referencedata/colour/messages/I0022-colour-description-added.xml";
 
-    private static final String I0022_COLOUR_DESCRIPTION_REMOVED = "referencedata/messages/I0022-colour-description-removed.xml";
+    private static final String I0022_COLOUR_DESCRIPTION_REMOVED = "referencedata/colour/messages/I0022-colour-description-removed.xml";
 
 
-    private static final String RESULT_COLOUR_DEFAULT = "referencedata/results/result-colour-default.json";
+    private static final String RESULT_COLOUR_DEFAULT = "referencedata/colour/results/result-colour-default.json";
 
-    private static final String RESULT_COLOUR_GROUP_ADDED = "referencedata/results/result-colour-group-added.json";
+    private static final String RESULT_COLOUR_GROUP_ADDED = "referencedata/colour/results/result-colour-group-added.json";
 
-    private static final String RESULT_COLOUR_GROUP_REMOVED = "referencedata/results/result-colour-group-removed.json";
+    private static final String RESULT_COLOUR_GROUP_REMOVED = "referencedata/colour/results/result-colour-group-removed.json";
 
-    private static final String RESULT_COLOUR_GROUP_DESCRIPTION_CHANGED = "referencedata/results/result-colour-group-description-changed.json";
+    private static final String RESULT_COLOUR_GROUP_DESCRIPTION_CHANGED = "referencedata/colour/results/result-colour-group-description-changed.json";
 
-    private static final String RESULT_COLOUR_GROUP_DESCRIPTION_ADDED = "referencedata/results/result-colour-group-description-added.json";
+    private static final String RESULT_COLOUR_GROUP_DESCRIPTION_ADDED = "referencedata/colour/results/result-colour-group-description-added.json";
 
-    private static final String RESULT_COLOUR_GROUP_DESCRIPTION_REMOVED = "referencedata/results/result-colour-group-description-removed.json";
+    private static final String RESULT_COLOUR_GROUP_DESCRIPTION_REMOVED = "referencedata/colour/results/result-colour-group-description-removed.json";
 
-    private static final String RESULT_COLOUR_ADDED = "referencedata/results/result-colour-added.json";
+    private static final String RESULT_COLOUR_ADDED = "referencedata/colour/results/result-colour-added.json";
 
-    private static final String RESULT_COLOUR_REMOVED = "referencedata/results/result-colour-removed.json";
+    private static final String RESULT_COLOUR_REMOVED = "referencedata/colour/results/result-colour-removed.json";
 
-    private static final String RESULT_COLOUR_DESCRIPTION_CHANGED = "referencedata/results/result-colour-description-changed.json";
+    private static final String RESULT_COLOUR_DESCRIPTION_CHANGED = "referencedata/colour/results/result-colour-description-changed.json";
 
-    private static final String RESULT_COLOUR_DESCRIPTION_ADDED = "referencedata/results/result-colour-description-added.json";
+    private static final String RESULT_COLOUR_DESCRIPTION_ADDED = "referencedata/colour/results/result-colour-description-added.json";
 
-    private static final String RESULT_COLOUR_DESCRIPTION_REMOVED = "referencedata/results/result-colour-description-removed.json";
+    private static final String RESULT_COLOUR_DESCRIPTION_REMOVED = "referencedata/colour/results/result-colour-description-removed.json";
 
     @Autowired
     private ColourRepository colourRepository;
