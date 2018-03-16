@@ -1,52 +1,15 @@
 package com.marksandspencer.extractor.referencedata;
 
 
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import com.marksandspencer.extractor.domain.persistence.referencedata.ColourGroup;
-import com.marksandspencer.extractor.mq.MqListener;
 import com.marksandspencer.extractor.repository.ColourRepository;
-import com.marksandspencer.utils.files.FileUtils;
-import com.marksandspencer.utils.middleware.domain.M030;
-import com.marksandspencer.utils.middleware.service.M030Service;
-import com.netflix.hystrix.Hystrix;
-import org.junit.After;
-import org.junit.AfterClass;
-import org.junit.Before;
 import org.junit.Test;
-import org.junit.runner.RunWith;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.autoconfigure.EnableAutoConfiguration;
-import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.jms.annotation.EnableJms;
-import org.springframework.jms.core.JmsTemplate;
-import org.springframework.test.annotation.DirtiesContext;
-import org.springframework.test.context.ActiveProfiles;
-import org.springframework.test.context.junit4.SpringRunner;
+import org.springframework.data.mongodb.repository.MongoRepository;
 
-import java.io.File;
-import java.io.IOException;
-import java.net.URISyntaxException;
-import java.net.URL;
-import java.util.List;
-import java.util.concurrent.TimeUnit;
-import java.util.function.Consumer;
-
-import static java.util.Arrays.asList;
-import static org.assertj.core.api.Assertions.assertThat;
-import static org.awaitility.Awaitility.await;
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertTrue;
-import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
-
-@RunWith(SpringRunner.class)
-@SpringBootTest (webEnvironment = RANDOM_PORT, properties = {"spring.artemis.mode=embedded"} )
 @EnableAutoConfiguration
-@ActiveProfiles("acceptanceTest")
-@EnableJms
-@DirtiesContext
-public class ColoursAcceptanceTest {
+public class ColoursAcceptanceTest extends AbstractReferenceDataAcceptanceTest<ColourGroup> {
 
     private static final String I0022_COLOUR_DEFAULT = "referencedata/messages/I0022-colour-default.xml";
 
@@ -98,43 +61,19 @@ public class ColoursAcceptanceTest {
     private static final String RESULT_COLOUR_DESCRIPTION_REMOVED = "referencedata/results/result-colour-description-removed.json";
 
     @Autowired
-    private MqListener mqListener;
-
-    @Autowired
-    private JmsTemplate jmsTemplate;
-
-    @Autowired
-    private M030Service m030Service;
-
-    @Autowired
     private ColourRepository colourRepository;
 
-    @Value("${mq.queue}")
-    private String queue;
+	@Override
+	protected MongoRepository<ColourGroup, String> getRepository() {
+		return colourRepository;
+	}
 
-    private boolean messageReceived = false;
+	@Override
+	protected Class<ColourGroup[]> getResultArrayClass() {
+		return ColourGroup[].class;
+	}
 
-    private Consumer<String> finishedCallback = this::mqMessageReceived;
-
-    @Before
-    public void setup() {
-        setUpM30Records();
-        mqListener.addFinishedCallback(finishedCallback);
-    }
-
-    @After
-    public void tearDown() {
-        colourRepository.deleteAll();
-        mqListener.removeFinishedCallback(finishedCallback);
-        resetMessages();
-    }
-
-    @AfterClass
-    public static void tearDownAfterClass() {
-        Hystrix.reset();
-    }
-
-    @Test
+	@Test
     public void shouldAddColours() throws Exception {
         sendAndAssertDefaultMessage();
     }
@@ -265,78 +204,6 @@ public class ColoursAcceptanceTest {
 
         sendAndProcess(I0022_COLOUR_DESCRIPTION_REMOVED);
         assertResultsAreAs(RESULT_COLOUR_DESCRIPTION_REMOVED);
-    }
-
-    private void sendAndProcess(String messageFile) throws Exception {
-        String fileContent = FileUtils.readFile(messageFile);
-
-        jmsTemplate.convertAndSend(queue, fileContent);
-
-        waitForCompletion(10000);
-    }
-
-    private void waitForCompletion(int sendMessageDelay) {
-        await().atMost(sendMessageDelay, TimeUnit.MILLISECONDS)
-                .until(this::hasMessageReceived);
-    }
-
-    private void setUpM30Records() {
-        M030.M030Record english = new M030.M030Record();
-        english.setLangKeyOneChar("E");
-        english.setLangKeyTwoChar("EN");
-        english.setLangKeyThreeChar("ENG");
-
-        M030.M030Record french = new M030.M030Record();
-        french.setLangKeyOneChar("F");
-        french.setLangKeyTwoChar("FR");
-        french.setLangKeyThreeChar("FRE");
-
-        m030Service.save(asList(english, french));
-    }
-
-    private void mqMessageReceived(String messageId) {
-        messageReceived = true;
-    }
-
-    private boolean hasMessageReceived() {
-        return messageReceived;
-    }
-
-    private void resetMessages() {
-        messageReceived = false;
-    }
-
-    private List<ColourGroup> getResults() {
-        return colourRepository.findAll();
-    }
-
-    private void assertResultsAreAs(String jsonFileName) throws URISyntaxException, IOException {
-        List<ColourGroup> results = getResults();
-
-        ObjectMapper mapper = new ObjectMapper();
-
-        URL resource = this.getClass().getClassLoader().getResource(jsonFileName);
-
-        List<ColourGroup> expected = asList(mapper.readValue(new File(resource.toURI()), ColourGroup[].class));
-
-        assertEquals(expected, results);
-
-        results.forEach(cg -> assertThat(cg.getLastUpdated()).isNotNull());
-    }
-
-    private void prepareForNextMessage() {
-        resetMessages();
-        assertTrue(colourRepository.count() > 0);
-    }
-
-
-    //Left here because very useful when adding new testcases
-    private String getResultAsJson() throws JsonProcessingException {
-        return asJson(getResults());
-    }
-
-    private String asJson(List<ColourGroup> response) throws JsonProcessingException {
-        return new ObjectMapper().writeValueAsString(response);
     }
 
 }

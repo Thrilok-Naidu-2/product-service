@@ -9,7 +9,7 @@ import org.springframework.data.annotation.LastModifiedDate;
 import java.time.Instant;
 import java.util.List;
 
-public class SizeCategory {
+public class SizeCategory implements ProductReferenceData {
 
 	private String categoryId;
 
@@ -69,6 +69,7 @@ public class SizeCategory {
 		this.ranges = ranges;
 	}
 
+	@Override
 	public Instant getLastUpdated() {
 		return lastUpdated;
 	}
@@ -77,6 +78,7 @@ public class SizeCategory {
 		this.lastUpdated = lastUpdated;
 	}
 
+	@Override
 	public Instant getLastUpdatedSource() {
 		return lastUpdatedSource;
 	}
@@ -85,6 +87,7 @@ public class SizeCategory {
 		this.lastUpdatedSource = lastUpdatedSource;
 	}
 
+	@Override
 	public String getMessageId() {
 		return messageId;
 	}

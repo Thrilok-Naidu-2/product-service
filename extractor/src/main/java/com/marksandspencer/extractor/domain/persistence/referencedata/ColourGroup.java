@@ -17,7 +17,7 @@ import java.util.List;
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @Document(collection = "ProductColour")
-public class ColourGroup {
+public class ColourGroup implements ProductReferenceData {
 
 	@Id
 	private String groupId;
@@ -81,6 +81,7 @@ public class ColourGroup {
 		this.colours = colours;
 	}
 
+	@Override
 	public Instant getLastUpdated() {
 		return lastUpdated;
 	}
@@ -89,6 +90,7 @@ public class ColourGroup {
 		this.lastUpdated = lastUpdated;
 	}
 
+	@Override
 	public Instant getLastUpdatedSource() {
 		return lastUpdatedSource;
 	}
@@ -97,6 +99,7 @@ public class ColourGroup {
 		this.lastUpdatedSource = lastUpdatedSource;
 	}
 
+	@Override
 	public String getMessageId() {
 		return messageId;
 	}
