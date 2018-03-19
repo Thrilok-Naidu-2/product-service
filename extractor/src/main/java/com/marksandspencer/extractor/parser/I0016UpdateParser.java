@@ -838,11 +838,11 @@ public class I0016UpdateParser {
     private List<ProductPack> createProductPack(final I0016Message i0016Message, final I0016Message.Article article) {
         List<ProductPack> productPacks = new ArrayList<ProductPack>();
         for (final I0016Message.Uom uom : article.getUomList()) {
-            if (!uom.getUomName().equalsIgnoreCase("KG") && !uom.getUomName().equalsIgnoreCase("EA") && !uom.getUomName().equalsIgnoreCase("POR")) {
+            if (doesUomHaveDisplayOrReplenishmentPackDetails(uom)) {
                 ProductPack productPack = new ProductPack();
                 productPack.setPackID(article.getArticleNo() + uom.getUomName());
                 productPack.setProductId(article.getArticleNo());
-                productPack.setTradeItemFormat(createTradeItemFormat(uom.getUomName()));
+                productPack.setTradeItemFormat(createTradeItemFormat(trimField(uom.getUomName())));
                 productPack.setQuantityUnits(convertToInteger(uom.getUomToBaseUoMNumerator()));
                 productPack.setPackVersion(createPackVersions(uom, parseAssortmentListType(article.getAssortmentListType()), article.getFoodsTrayWeight()));
                 productPack.setLastUpdatedSource(getLastUpdatedSource(i0016Message));
@@ -854,11 +854,11 @@ public class I0016UpdateParser {
 
     private ProductPackEnums.TradeItemFormat createTradeItemFormat(final String uomName) {
         ProductPackEnums.TradeItemFormat tradeItemFormat = ProductPackEnums.TradeItemFormat.NOT_DEFINED;
-        if (trimField(uomName).equals("DIS")) {
+        if (uomName.equals(ProductConstants.UoM_DIS)) {
             tradeItemFormat = ProductPackEnums.TradeItemFormat.DISPLAY_PACK;
-        } else if (trimField(uomName).matches("O0*")) {
+        } else if (uomName.matches("O0*")) {
             tradeItemFormat = ProductPackEnums.TradeItemFormat.OUTER_PACK;
-        } else if (trimField(uomName).matches("I0*")) {
+        } else if (uomName.matches("I0*")) {
             tradeItemFormat = ProductPackEnums.TradeItemFormat.INNER_PACK;
         }
         return tradeItemFormat;
@@ -866,29 +866,27 @@ public class I0016UpdateParser {
 
     private List<ProductPack.PackVersion> createPackVersions(I0016Message.Uom uom, ProductEnums.AssortmentListType assortmentListType, I0016Message.FoodsTrayWeight foodsTrayWeight) {
         List<ProductPack.PackVersion> productPackVersions = new ArrayList<ProductPack.PackVersion>();
-        if (!uom.getUomName().equalsIgnoreCase("KG") && !uom.getUomName().equalsIgnoreCase("EA") && !uom.getUomName().equalsIgnoreCase("POR")) {
-            ProductPack.PackVersion packVersion = new ProductPack.PackVersion();
-            packVersion.setVersion(0);
-            packVersion.setDepth(uom.getLength());
-            packVersion.setHeight(uom.getHeight());
-            packVersion.setWidth(uom.getWidth());
-            packVersion.setUnitsOfDimension(uom.getUoDiso());
-            if (foodsTrayWeight != null) {
-                packVersion.setNetWeight(foodsTrayWeight.getVendorNetWeight());
-            }
-            if (assortmentListType.equals(ProductEnums.AssortmentListType.FOODS)) {
-                if (foodsTrayWeight != null) {
-                    packVersion.setGrossWeight(foodsTrayWeight.getVendorGrossWeight());
-                }
-            } else if (assortmentListType.equals(ProductEnums.AssortmentListType.C_AND_H)) {
-                packVersion.setGrossWeight(uom.getGrossWeight());
-            }
-            packVersion.setUnitsOfWeight(uom.getWeightUoMiso());
-            packVersion.setVolume(uom.getVolume());
-            packVersion.setUnitsOfVolume(uom.getVolumeUoMiso());
-            packVersion.setBarcodes(createProductPackBarcode(uom));
-            productPackVersions.add(packVersion);
+        ProductPack.PackVersion packVersion = new ProductPack.PackVersion();
+        packVersion.setVersion(0);
+        packVersion.setDepth(uom.getLength());
+        packVersion.setHeight(uom.getHeight());
+        packVersion.setWidth(uom.getWidth());
+        packVersion.setUnitsOfDimension(uom.getUoDiso());
+        if (foodsTrayWeight != null) {
+            packVersion.setNetWeight(foodsTrayWeight.getVendorNetWeight());
         }
+        if (assortmentListType.equals(ProductEnums.AssortmentListType.FOODS)) {
+            if (foodsTrayWeight != null) {
+                packVersion.setGrossWeight(foodsTrayWeight.getVendorGrossWeight());
+            }
+        } else if (assortmentListType.equals(ProductEnums.AssortmentListType.C_AND_H)) {
+            packVersion.setGrossWeight(uom.getGrossWeight());
+        }
+        packVersion.setUnitsOfWeight(uom.getWeightUoMiso());
+        packVersion.setVolume(uom.getVolume());
+        packVersion.setUnitsOfVolume(uom.getVolumeUoMiso());
+        packVersion.setBarcodes(createProductPackBarcode(uom));
+        productPackVersions.add(packVersion);
         return productPackVersions;
     }
 
@@ -903,6 +901,11 @@ public class I0016UpdateParser {
             }
         }
         return productPackBarcode;
+    }
+
+    private boolean doesUomHaveDisplayOrReplenishmentPackDetails(final I0016Message.Uom uom) {
+        return !uom.getUomName().equalsIgnoreCase(ProductConstants.UoM_KG) && !uom.getUomName().equalsIgnoreCase(ProductConstants.UoM_EA) && !uom.getUomName().equalsIgnoreCase(ProductConstants.UoM_POR);
+
     }
 
     private boolean isCouponAccepted(final String couponAcceptInd) {

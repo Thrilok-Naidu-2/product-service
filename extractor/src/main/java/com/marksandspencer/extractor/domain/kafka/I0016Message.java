@@ -632,9 +632,6 @@ public class I0016Message {
         @XStreamAlias("UoMToBaseUoMNumerator")
         private String uomToBaseUoMNumerator;
 
-        @XStreamAlias("VendorEAN")
-        private VendorEAN vendorEAN;
-
         public List<Ean> getEan() {
             return ean;
         }
@@ -762,20 +759,6 @@ public class I0016Message {
 
         public void setVendorGrossWeight(final String vendorGrossWeight) {
             this.vendorGrossWeight = vendorGrossWeight;
-        }
-    }
-
-    public static class VendorEAN {
-
-        @XStreamAlias("IntlArticleNo")
-        private String intlArticleNo;
-
-        public String getIntlArticleNo() {
-            return intlArticleNo;
-        }
-
-        public void setIntlArticleNo(final String intlArticleNo) {
-            this.intlArticleNo = intlArticleNo;
         }
     }
 

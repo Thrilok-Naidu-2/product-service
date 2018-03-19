@@ -42,6 +42,7 @@ public class ProductUpdateHandler {
     private I0016UpdateParser i0016UpdateParser;
 
     public void processMessage(final I0016Message message) {
+        //Splitting the logic to process Product and Product Pack from the IOO16Message and have it saved in their corresponding collection
         final List<Product> products = getProductsFromMessage(message);
         products.forEach(this::processProduct);
         final List<ProductPack> productPacks = getProductPacksFromMessage(message);

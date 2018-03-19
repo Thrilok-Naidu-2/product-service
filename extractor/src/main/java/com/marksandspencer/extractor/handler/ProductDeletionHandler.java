@@ -50,6 +50,7 @@ public class ProductDeletionHandler {
     }
 
     private void deleteProductsAndPacks(final List<String> ids) {
+        //Splitting the logic to delete Product and Product Pack from their corresponding collection based on ProductIds
         ids.stream().forEach(this::deleteProduct);
         ids.stream().forEach(this::deleteProductPack);
     }
