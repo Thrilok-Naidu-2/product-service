@@ -75,13 +75,17 @@ public class I0016UpdateParserTest {
 
 	private static final String SEVEN_AS_STRING = "7";
 
-	private static final String INT_NOT_DEFINED = "-1";
-
-	private static final String STRING_NOT_DEFINED = "NotDefined";
-
 	private static final String DIS = "DIS";
 
 	private static final String SAMPLE_STROKE_DESCRIPTION = "1136  PANA PTX60 H/THEA";
+
+	private static final String EMPTY_STRING = "";
+
+	private static final String SERVICE_WARRANTY_NOT_APPLICABLE = "00";
+
+	private static final String COUPON_NOT_ACCEPTED = "01";
+
+
 
 	@Before
 	public void setUp() {
@@ -1406,82 +1410,57 @@ public class I0016UpdateParserTest {
 	}
 
 	@Test
-	public void shouldSetColourDescriptionsIfColourCodeAvailable() {
-		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
-		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setColourCode("Y0");
-		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setColourDesc(("BLACK"));
+	public void shouldSetCouponAcceptedTrueForValidCouponAcceptInd() {
+		validateCouponAccepted(ProductConstants.COUPON_ACCEPTED, true);
+		validateCouponAccepted(" 00 ", true);
 
+	}
+
+	@Test
+	public void shouldSetCouponAcceptedFalseForInvalidCouponAcceptInd() {
+		validateCouponAccepted(COUPON_NOT_ACCEPTED, false);
+		validateCouponAccepted(null, false);
+		validateCouponAccepted(EMPTY_STRING, false);
+	}
+
+	public void validateCouponAccepted(final String couponAcceptInd , final boolean expectedCouponAccepted ) {
+		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
+        sapMessage.getPayload().getArticleHeader().getArticle().get(0).setDisplayMethod("S");
+		List<I0016Message.Pos> posList = new ArrayList<I0016Message.Pos>();
+		I0016Message.Pos pos = new I0016Message.Pos();
+		pos.setCouponAcceptInd(couponAcceptInd);
+		pos.setSalesOrg(ProductConstants.SALES_ORG_UK);
+		pos.setDistrributionChannel(ProductConstants.WHOLESALE_DISTRIBUTION_CHANNEL);
+		posList.add(pos);
+		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setPosList(posList);
 		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
-		assertThat(resultProductList.get(0).getColour().get(0).getChart(), is(ProductEnums.Chart.MANDS));
-		assertThat(resultProductList.get(0).getColour().get(0).getCode(), is("Y0"));
-		assertThat(resultProductList.get(0).getColour().get(0).getDescriptions().get(0).getDescription(), is("BLACK"));
-		assertThat(resultProductList.get(0).getColour().get(0).getDescriptions().get(0).getLanguage(), is("EN"));
-
-
+		assertThat(resultProductList.get(0).getStoreDisplaySales().isCouponAccepted(), is(expectedCouponAccepted));
 	}
 
 	@Test
-	public void shouldNotSetColourDescriptionsIfColourCodeNotAvailable() {
-		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
-		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setColourCode("");
-		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setColourDesc(("BLACK"));
-
-		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
-		assertNull(resultProductList.get(0).getColour());
-
+	public void shouldSetServiceWarrantyTrueForValidServiceWarranty() {
+		validateServiceWarranty(ProductConstants.SERVICE_WARRANTY_APPLICABLE , true);
+		validateServiceWarranty(" 01 " , true);
 	}
 
 	@Test
-	public void shouldNotLegacySizeIfNonefTheAttributesNotSet() {
-		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
-		List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
-		assertNull(resultProductList.get(0).getLegacySize());
-
+	public void shouldSetServiceWarrantyFalseForInValidServiceWarranty() {
+		validateServiceWarranty(SERVICE_WARRANTY_NOT_APPLICABLE , false);
+		validateServiceWarranty(null , false);
+		validateServiceWarranty(EMPTY_STRING , false);
 	}
 
-	@Test
-	public void shouldSetLegacySize() {
-		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
-		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setPrimSizeRange("R2");
-		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setPrimarySizeIndex("01");
-		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setSecSizeRange("S2");
-		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setSecondarySizeIndex("02");
-
-		List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
-		assertThat(resultProductList.get(0).getLegacySize().getPrimarySizeRange(), is("R2"));
-		assertThat(String.valueOf(resultProductList.get(0).getLegacySize().getPrimarySizeIndex()), is(ONE_AS_STRING));
-		assertThat(resultProductList.get(0).getLegacySize().getSecondarySizeRange(), is("S2"));
-		assertThat(String.valueOf(resultProductList.get(0).getLegacySize().getSecondarySizeIndex()), is(TWO_AS_STRING));
+	public void validateServiceWarranty(final String serviceWarranty , final boolean expectedServiceWarranty) {
+		final I0016Message message = I0016MessageCreator.createBareMinimumI0016Message();
+		message.getPayload().getArticleHeader().getArticle().get(0).setDisplayMethod("U");
+		List<I0016Message.Pos> posList = new ArrayList<I0016Message.Pos>();
+		I0016Message.Pos pos = new I0016Message.Pos();
+		pos.setServiceWarranty(serviceWarranty);
+		pos.setSalesOrg(ProductConstants.SALES_ORG_UK);
+		pos.setDistrributionChannel(ProductConstants.WHOLESALE_DISTRIBUTION_CHANNEL);
+		posList.add(pos);
+		message.getPayload().getArticleHeader().getArticle().get(0).setPosList(posList);
+		final List<Product> resultProductList = i0016UpdateParser.parseMessage(message);
+		assertThat(resultProductList.get(0).getStoreDisplaySales().isServiceWarranty(), is(expectedServiceWarranty));
 	}
-
-	@Test
-	public void shouldSetLegacySizeIfPrimarySizeAndRangeisEmpty() {
-		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
-		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setPrimSizeRange("");
-		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setPrimarySizeIndex("");
-		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setSecSizeRange("S2");
-		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setSecondarySizeIndex("02");
-
-		List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
-		assertThat(resultProductList.get(0).getLegacySize().getPrimarySizeRange(), is(STRING_NOT_DEFINED));
-		assertThat(String.valueOf(resultProductList.get(0).getLegacySize().getPrimarySizeIndex()), is(INT_NOT_DEFINED));
-		assertThat(resultProductList.get(0).getLegacySize().getSecondarySizeRange(), is("S2"));
-		assertThat(String.valueOf(resultProductList.get(0).getLegacySize().getSecondarySizeIndex()), is(TWO_AS_STRING));
-	}
-
-	@Test
-	public void shouldSetLegacySizeIfSecondarySizeAndRangeisEmpty() {
-		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
-		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setPrimSizeRange("R2");
-		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setPrimarySizeIndex("01");
-		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setSecSizeRange("");
-		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setSecondarySizeIndex("");
-
-		List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
-		assertThat(resultProductList.get(0).getLegacySize().getPrimarySizeRange(), is("R2"));
-		assertThat(String.valueOf(resultProductList.get(0).getLegacySize().getPrimarySizeIndex()), is(ONE_AS_STRING));
-		assertNull(resultProductList.get(0).getLegacySize().getSecondarySizeRange());
-		assertThat(String.valueOf(resultProductList.get(0).getLegacySize().getSecondarySizeIndex()), is("0"));
-	}
-
 }

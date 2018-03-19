@@ -289,6 +289,8 @@ public class ProductFactory {
 		product.setStrokeDesc(strokeDescriptions);
 		StoreDisplaySales storeDisplaySales = new StoreDisplaySales();
 		storeDisplaySales.setDisplayMethod(StoreDisplaySales.DisplayMethod.UNIT);
+		storeDisplaySales.setCouponAccepted(true);
+		storeDisplaySales.setServiceWarranty(true);
 		product.setStoreDisplaySales(storeDisplaySales);
 		final FreshChilled freshChilled = new FreshChilled();
 		freshChilled.setTillcard(true);

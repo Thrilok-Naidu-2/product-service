@@ -396,7 +396,12 @@
           ],
           "splitTaxRate" : []
         }
-      ]
+      ],
+      "storeDisplaySales": {
+        "displayMethod": "DisplayPack",
+        "couponAccepted": true,
+        "serviceWarranty": true
+      }
     }
   ]
 }

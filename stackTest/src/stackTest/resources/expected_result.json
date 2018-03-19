@@ -223,6 +223,11 @@
       "description": "PANA PTX60 H/THEA"
     }
   ],
+  "storeDisplaySales": {
+    "displayMethod": "DisplayPack",
+    "couponAccepted": true,
+    "serviceWarranty": true
+  },
   "freshChilled": {
     "tillcard": true,
     "typeCode": true

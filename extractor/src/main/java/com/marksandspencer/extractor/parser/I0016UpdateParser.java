@@ -2,7 +2,6 @@ package com.marksandspencer.extractor.parser;
 
 import com.marksandspencer.extractor.domain.kafka.I0016Message;
 import com.marksandspencer.extractor.domain.kafka.ProductConstants;
-import com.marksandspencer.extractor.domain.persistence.Colour;
 import com.marksandspencer.extractor.domain.persistence.Customs;
 import com.marksandspencer.extractor.domain.persistence.FreshChilled;
 import com.marksandspencer.extractor.domain.persistence.Product;
@@ -69,16 +68,12 @@ public class I0016UpdateParser {
             final ProductGroups productGroups = createProductGroups(article);
             final StoreDisplaySales storeDisplaySales = createStoreDisplaySales(article);
             final FreshChilled freshChilled = createFreshChilled(article);
-            final List<Colour> colourList = createColour(article);
-            final Product.LegacySize legacySize = createLegacySize(article);
             product.setCustoms(customs);
             product.setProductRestrictions(productRestrictions);
             product.setSeason(productSeason);
             product.setGroups(productGroups);
             product.setStoreDisplaySales(storeDisplaySales);
             product.setFreshChilled(freshChilled);
-            product.setColour(colourList);
-            product.setLegacySize(legacySize);
             // validate
             return product;
         } catch (Exception e) {
@@ -151,6 +146,14 @@ public class I0016UpdateParser {
 
         final StoreDisplaySales storeDisplaySales = new StoreDisplaySales();
         storeDisplaySales.setDisplayMethod(parsedDisplayMethod);
+        if (notEmptyCollection(article.getPosList())) {
+            for (I0016Message.Pos pos : article.getPosList()) {
+                if (checkPosSegmentUK(pos.getSalesOrg(), pos.getDistrributionChannel())) {
+                    storeDisplaySales.setCouponAccepted(isCouponAccepted(pos.getCouponAcceptInd()));
+                    storeDisplaySales.setServiceWarranty(isServiceWarranty(pos.getServiceWarranty()));
+                }
+            }
+        }
         return storeDisplaySales;
     }
 
@@ -701,21 +704,6 @@ public class I0016UpdateParser {
         return size;
     }
 
-    private Product.LegacySize createLegacySize(final I0016Message.Article article) {
-
-        if (StringUtils.isBlank(article.getPrimSizeRange()) &&  StringUtils.isBlank(article.getPrimarySizeIndex())  && StringUtils.isBlank(article.getSecSizeRange()) && StringUtils.isBlank(article.getSecondarySizeIndex())) {
-            return null;
-        }
-        final Product.LegacySize legacySize = new Product.LegacySize();
-        legacySize.setPrimarySizeRange(trimField((String) commonUtils.requiredFieldConversion(article.getPrimSizeRange(), "PrimSizeRange")));
-        legacySize.setPrimarySizeIndex(convertToInteger((trimField(article.getPrimarySizeIndex()))));
-        legacySize.setSecondarySizeRange(StringUtils.isNotBlank(article.getSecSizeRange()) ? trimField(article.getSecSizeRange()) : null);
-        if (StringUtils.isNotBlank(article.getSecondarySizeIndex())) {
-            legacySize.setSecondarySizeIndex(convertToInteger(trimField(article.getSecondarySizeIndex())));
-        }
-        return legacySize;
-    }
-
     private boolean isArticleToUpdate(final I0016Message.Article article) {
         MDC.put(LOGGING_FIELD_PRODUCTID, article.getArticleNo());
         if (ParserUtils.articleShouldBeSaved(article) && ParserUtils.isArticleCategoryToProcess(article.getArticleCategory())) {
@@ -820,25 +808,12 @@ public class I0016UpdateParser {
 
     }
 
-    private List<Colour> createColour(final I0016Message.Article article) {
-        List<Colour> colourList = null;
+    private boolean isCouponAccepted(final String couponAcceptInd) {
+        return ProductConstants.COUPON_ACCEPTED.equals(trimField(couponAcceptInd));
 
-        if (StringUtils.isNotBlank(article.getColourCode())) {
-            colourList = new ArrayList<>();
-            final Colour colour = new Colour();
-            final Colour.ColourDescription colourDescription = new Colour.ColourDescription();
-            final List<Colour.ColourDescription> colourDescriptions = new ArrayList<>();
+    }
 
-            //defaulting to MandS as per Schema
-            colour.setChart(ProductEnums.Chart.MANDS);
-            colour.setCode(article.getColourCode());
-
-            colourDescription.setDescription((String) commonUtils.requiredFieldConversion(article.getColourDesc(), "ColourDesc"));
-            colourDescription.setLanguage("EN"); //Defaulting to EN for now
-            colourDescriptions.add(colourDescription);
-            colour.setDescriptions(colourDescriptions);
-            colourList.add(colour);
-        }
-        return colourList;
+    private boolean isServiceWarranty(final String serviceWarranty) {
+        return ProductConstants.SERVICE_WARRANTY_APPLICABLE.equals(trimField(serviceWarranty));
     }
 }
