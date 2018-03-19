@@ -1,6 +1,5 @@
 package com.marksandspencer.dataextract.repository;
 
-import com.marksandspencer.dataextract.domain.Product;
 import com.marksandspencer.dataextract.domain.ProductPack;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
