@@ -12,13 +12,13 @@ import com.marksandspencer.extractor.domain.persistence.referencedata.SizeCatego
 import com.marksandspencer.extractor.domain.persistence.referencedata.SizeCategoryDescription;
 import com.marksandspencer.extractor.domain.persistence.referencedata.SizeDescription;
 import com.marksandspencer.extractor.domain.persistence.referencedata.SizeRange;
+import com.marksandspencer.extractor.exception.ReferenceDataParseException;
 import com.marksandspencer.extractor.logging.Tracer;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import java.time.Instant;
 import java.util.List;
-import java.util.Objects;
 import java.util.stream.Stream;
 
 import static java.util.stream.Collectors.toList;
@@ -52,7 +52,7 @@ public abstract class SizeParser<T extends SizeCategory> implements ReferenceDat
 
 			List<CharacteristicsBasicData> basicData = i0022MessageUtils.getBasicData(i0022Message);
 
-			List<T> sizeCategories = basicData.stream().flatMap(this::parseDocument).filter(Objects::nonNull).collect(toList());
+			List<T> sizeCategories = basicData.stream().flatMap(this::parseDocument).collect(toList());
 
 			setAuditParameters(sizeCategories, i0022Message);
 
@@ -76,11 +76,10 @@ public abstract class SizeParser<T extends SizeCategory> implements ReferenceDat
 
 			List<CharacteristicsNode> sizeRangeNodes = nodes.stream().filter(this::isSizeRangeNode).collect(toList());
 
-			return sizeCategoryNodes.stream().map(node -> parseSizeCategory(node, sizeRangeNodes)).filter(Objects::nonNull);
+			return sizeCategoryNodes.stream().map(node -> parseSizeCategory(node, sizeRangeNodes));
 
 		} catch (Exception exception) {
-			logger.error("Document parsing failed. Skipping: " + basicData.info(), exception);
-			return null;
+			throw new ReferenceDataParseException("Document parsing failed. " + basicData.info(), exception);
 		}
 	}
 
@@ -101,8 +100,7 @@ public abstract class SizeParser<T extends SizeCategory> implements ReferenceDat
 			return createSizeCategory(categoryId, categoryName, categoryDescriptions, ranges);
 
 		} catch (Exception exception) {
-			logger.error("Size category parsing failed. Skipping: " + categoryNode.info(), exception);
-			return null;
+			throw new ReferenceDataParseException("Size category parsing failed. " + categoryNode.info(), exception);
 		}
 	}
 
