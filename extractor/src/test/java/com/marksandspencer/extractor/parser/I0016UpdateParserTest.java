@@ -75,6 +75,10 @@ public class I0016UpdateParserTest {
 
 	private static final String SEVEN_AS_STRING = "7";
 
+	private static final String INT_NOT_DEFINED = "-1";
+
+	private static final String STRING_NOT_DEFINED = "NotDefined";
+
 	private static final String DIS = "DIS";
 
 	private static final String SAMPLE_STROKE_DESCRIPTION = "1136  PANA PTX60 H/THEA";
@@ -1462,5 +1466,82 @@ public class I0016UpdateParserTest {
 		message.getPayload().getArticleHeader().getArticle().get(0).setPosList(posList);
 		final List<Product> resultProductList = i0016UpdateParser.parseMessage(message);
 		assertThat(resultProductList.get(0).getStoreDisplaySales().isServiceWarranty(), is(expectedServiceWarranty));
+	}
+
+	@Test
+	public void shouldNotSetColourDescriptionsIfColourCodeNotAvailable() {
+		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
+		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setColourCode("");
+		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setColourDesc(("BLACK"));
+
+		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
+		assertNull(resultProductList.get(0).getColour());
+
+	}
+
+	@Test
+	public void shouldSetColourDescriptionsIfColourCodeAvailable() {
+		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
+		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setColourCode("Y0");
+		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setColourDesc(("BLACK"));
+
+		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
+		assertThat(resultProductList.get(0).getColour().get(0).getChart(), is(ProductEnums.Chart.MANDS));
+		assertThat(resultProductList.get(0).getColour().get(0).getCode(), is("Y0"));
+		assertThat(resultProductList.get(0).getColour().get(0).getDescriptions().get(0).getDescription(), is("BLACK"));
+		assertThat(resultProductList.get(0).getColour().get(0).getDescriptions().get(0).getLanguage(), is("EN"));
+	}
+
+	@Test
+	public void shouldNotLegacySizeIfNoneOfTheAttributesNotSet() {
+		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
+		List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
+		assertNull(resultProductList.get(0).getLegacySize());
+
+	}
+
+	@Test
+	public void shouldSetLegacySize() {
+		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
+		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setPrimSizeRange("R2");
+		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setPrimarySizeIndex("01");
+		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setSecSizeRange("S2");
+		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setSecondarySizeIndex("02");
+
+		List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
+		assertThat(resultProductList.get(0).getLegacySize().getPrimarySizeRange(), is("R2"));
+		assertThat(String.valueOf(resultProductList.get(0).getLegacySize().getPrimarySizeIndex()), is(ONE_AS_STRING));
+		assertThat(resultProductList.get(0).getLegacySize().getSecondarySizeRange(), is("S2"));
+		assertThat(String.valueOf(resultProductList.get(0).getLegacySize().getSecondarySizeIndex()), is(TWO_AS_STRING));
+	}
+
+	@Test
+	public void shouldSetLegacySizeIfPrimarySizeAndRangeIsEmpty() {
+		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
+		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setPrimSizeRange("");
+		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setPrimarySizeIndex("");
+		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setSecSizeRange("S2");
+		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setSecondarySizeIndex("02");
+
+		List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
+		assertThat(resultProductList.get(0).getLegacySize().getPrimarySizeRange(), is(STRING_NOT_DEFINED));
+		assertThat(String.valueOf(resultProductList.get(0).getLegacySize().getPrimarySizeIndex()), is(INT_NOT_DEFINED));
+		assertThat(resultProductList.get(0).getLegacySize().getSecondarySizeRange(), is("S2"));
+		assertThat(String.valueOf(resultProductList.get(0).getLegacySize().getSecondarySizeIndex()), is(TWO_AS_STRING));
+	}
+
+	@Test
+	public void shouldSetLegacySizeIfSecondarySizeAndRangeIsEmpty() {
+		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
+		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setPrimSizeRange("R2");
+		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setPrimarySizeIndex("01");
+		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setSecSizeRange("");
+		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setSecondarySizeIndex("");
+
+		List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
+		assertThat(resultProductList.get(0).getLegacySize().getPrimarySizeRange(), is("R2"));
+		assertThat(String.valueOf(resultProductList.get(0).getLegacySize().getPrimarySizeIndex()), is(ONE_AS_STRING));
+		assertNull(resultProductList.get(0).getLegacySize().getSecondarySizeRange());
+		assertThat(String.valueOf(resultProductList.get(0).getLegacySize().getSecondarySizeIndex()), is("0"));
 	}
 }
