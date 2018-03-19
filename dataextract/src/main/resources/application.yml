@@ -13,6 +13,7 @@ spring:
       port: 27017
       database: regDB
       collectionName: Product
+      packCollectionName: ProductPack
       maxConnectionIdleTimeInMs: 1740000
 # Setting our own beans for what Error Controller to use so we don't want the autoconfig to run
   autoconfigure:
@@ -70,7 +71,20 @@ processing:
       #The following parameters take effect only if testMode is enabled
       firstChunkNo: 0
       maxNumOfChunks: 4
-
+  productPackExtract:
+    type: CHUNKED
+    extractInterval:  16
+    estimatedTimeToCreateInSec: 10
+    chunkSize: 10000
+    queryThreadNo: 2
+    maxAttempts: 3
+    waitBetweenAttemptsMs: 3000
+    deleteTempFiles: true
+    testMode:
+      enabled: false
+      #The following parameters take effect only if testMode is enabled
+      firstChunkNo: 0
+      maxNumOfChunks: 4
 storage:
   blob:
     account:
@@ -90,6 +104,10 @@ storage:
         storageAccessPolicyName: candhProductExtractSasPolicy
         containerName:  productextracts
         blobName: candhproduct.json
+      productPackExtract:
+        storageAccessPolicyName: productPackExtractSasPolicy
+        containerName:  productextracts
+        blobName: productpack.json
 ---
 spring:
   profiles: test
@@ -114,6 +132,9 @@ processing:
   candhExtract:
     chunkSize: 3
     estimatedTimeToCreateInSec: 5
+  productPackExtract:
+    chunkSize: 3
+    estimatedTimeToCreateInSec: 5
 
 storage:
   blob:
@@ -124,6 +145,8 @@ storage:
         containerName: acceptancetest-productextracts
       candhExtract:
         containerName: acceptancetest-productextracts
+      productPackExtract:
+        containerName: acceptancetest-productpackextracts
 
 ---
 spring:
@@ -136,6 +159,7 @@ spring:
       database: stage-es-0001
       authentication-database: admin
       collectionName: Product_v3_03
+      packCollectionName: ProductPack
 
 processing:
   fullExtract:
@@ -143,6 +167,8 @@ processing:
   foodsExtract:
     estimatedTimeToCreateInSec: 1200
   candhExtract:
+    estimatedTimeToCreateInSec: 7200
+  productPackExtract:
     estimatedTimeToCreateInSec: 7200
 
 storage:
@@ -153,6 +179,8 @@ storage:
       foodsExtract:
         containerName: stage-productextracts
       candhExtract:
+        containerName: stage-productextracts
+      productPackExtract:
         containerName: stage-productextracts
 
 security:
@@ -169,6 +197,7 @@ spring:
       database: dev-es-0001
       authentication-database: admin
       collectionName: Product_V3_05
+      packCollectionName: ProductPack
 
 processing:
   fullExtract:
@@ -176,6 +205,8 @@ processing:
   foodsExtract:
     estimatedTimeToCreateInSec: 1200
   candhExtract:
+    estimatedTimeToCreateInSec: 7200
+  productPackExtract:
     estimatedTimeToCreateInSec: 7200
 
 storage:
@@ -186,6 +217,8 @@ storage:
       foodsExtract:
         containerName: dev-productextracts
       candhExtract:
+        containerName: dev-productextracts
+      productPackExtract:
         containerName: dev-productextracts
 
 security:
@@ -202,6 +235,7 @@ spring:
       database: prod-es-0001
       authentication-database: admin
       collectionName: Product_v3_02
+      packCollectionName: ProductPack
 
 processing:
   fullExtract:
@@ -209,6 +243,8 @@ processing:
   foodsExtract:
     estimatedTimeToCreateInSec: 21600
   candhExtract:
+    estimatedTimeToCreateInSec: 21600
+  productPackExtract:
     estimatedTimeToCreateInSec: 21600
 
 storage:
@@ -219,6 +255,8 @@ storage:
       foodsExtract:
         containerName: prod-productextracts
       candhExtract:
+        containerName: prod-productextracts
+      productPackExtract:
         containerName: prod-productextracts
 
 security:
