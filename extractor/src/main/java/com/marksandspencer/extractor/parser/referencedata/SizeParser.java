@@ -21,6 +21,7 @@ import java.time.Instant;
 import java.util.List;
 import java.util.stream.Stream;
 
+import static com.marksandspencer.extractor.parser.referencedata.I0022MessageUtils.required;
 import static java.util.stream.Collectors.toList;
 
 public abstract class SizeParser<T extends SizeCategory> implements ReferenceDataParser<T> {
@@ -85,13 +86,13 @@ public abstract class SizeParser<T extends SizeCategory> implements ReferenceDat
 
 	private T parseSizeCategory(CharacteristicsNode categoryNode, List<CharacteristicsNode> rangeNodes) {
 		try {
-			String categoryId = categoryNode.getNodeId();
+			String categoryId = required(categoryNode.getNodeId(), "categoryId");
 
-			String categoryName = categoryNode.getNodeName();
+			String categoryName = required(categoryNode.getNodeName(), "categoryName");
 
 			List<CharacteristicsNodeDescription> nodeDescriptions = i0022MessageUtils.getNodeDescriptions(categoryNode);
 
-			List<SizeCategoryDescription> categoryDescriptions = nodeDescriptions.stream().map(this::parseCategoryDescription).collect(toList());
+			List<SizeCategoryDescription> categoryDescriptions = required(nodeDescriptions.stream().map(this::parseCategoryDescription).collect(toList()));
 
 			List<CharacteristicsNode> rangeNodesForCategory = rangeNodes.stream().filter(rangeNode -> rangeNode.getParentNodeId().equals(categoryId)).collect(toList());
 
@@ -114,9 +115,9 @@ public abstract class SizeParser<T extends SizeCategory> implements ReferenceDat
 	}
 
 	private SizeRange parseSizeRange(CharacteristicsNode rangeNode) {
-		String rangeId = rangeNode.getNodeId();
+		String rangeId = required(rangeNode.getNodeId(), "rangeId");
 
-		String rangeCode = rangeNode.getNodeName();
+		String rangeCode = required(rangeNode.getNodeName(), "rangeCode");
 
 		List<CharacteristicsValue> nodeValues = i0022MessageUtils.getNodeValues(rangeNode);
 
@@ -129,24 +130,24 @@ public abstract class SizeParser<T extends SizeCategory> implements ReferenceDat
 
 		String index = nodeValue.getField3();
 
-		String position = nodeValue.getField4();
+		String position = required(nodeValue.getField4(), "position");
 
 		List<CharacteristicsValueDescription> valueDescriptions = i0022MessageUtils.getValueDescriptions(nodeValue);
 
-		List<SizeDescription> sizeDescriptions = valueDescriptions.stream().map(this::parseSizeDescription).collect(toList());
+		List<SizeDescription> descriptions = required(valueDescriptions.stream().map(this::parseSizeDescription).collect(toList()));
 
-		return new Size(index, position, sizeDescriptions);
+		return new Size(index, position, descriptions);
 	}
 
 	private SizeDescription parseSizeDescription(CharacteristicsValueDescription valueDescription) {
 
-		String languageCode = i0022MessageUtils.getLanguageCode(valueDescription.getLanguage());
+		String language = required(i0022MessageUtils.getLanguageCode(valueDescription.getLanguage()), "language");
 
-		String description = valueDescription.getObjDesc();
+		String description = required(valueDescription.getObjDesc(), "description");
 
-		String id = valueDescription.getObjId();
+		String id = required(valueDescription.getObjId(), "id");
 
-		return new SizeDescription(languageCode, description, id);
+		return new SizeDescription(language, description, id);
 	}
 
 	private void setAuditParameters(List<T> sizeCategories, I0022Message i0022Message) {

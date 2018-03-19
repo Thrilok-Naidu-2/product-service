@@ -22,6 +22,7 @@ import java.util.List;
 import java.util.stream.Stream;
 
 import static com.marksandspencer.extractor.domain.persistence.referencedata.ReferenceDataType.COLOUR;
+import static com.marksandspencer.extractor.parser.referencedata.I0022MessageUtils.required;
 import static java.util.stream.Collectors.toList;
 
 @Component
@@ -81,13 +82,13 @@ public class ColoursParser implements ReferenceDataParser<ColourGroup> {
 				return null;
 			}
 
-			String groupId = node.getNodeId();
+			String groupId = required(node.getNodeId(), "groupId");
 
-			String groupCode = node.getNodeName();
+			String groupCode = required(node.getNodeName(), "groupCode");
 
 			List<CharacteristicsNodeDescription> nodeDescriptions = i0022MessageUtils.getNodeDescriptions(node);
 
-			List<ColourGroupDescription> groupDescriptions = nodeDescriptions.stream().map(this::parseGroupDescription).collect(toList());
+			List<ColourGroupDescription> groupDescriptions = required(nodeDescriptions.stream().map(this::parseGroupDescription).collect(toList()));
 
 			List<CharacteristicsValue> nodeValues = i0022MessageUtils.getNodeValues(node);
 
@@ -102,33 +103,33 @@ public class ColoursParser implements ReferenceDataParser<ColourGroup> {
 
 	private ColourGroupDescription parseGroupDescription(CharacteristicsNodeDescription nodeDescription) {
 
-		String languageCode = i0022MessageUtils.getLanguageCode(nodeDescription.getLanguage());
+		String language = required(i0022MessageUtils.getLanguageCode(nodeDescription.getLanguage()), "language");
 
-		String description = nodeDescription.getNodeDesc();
+		String description = required(nodeDescription.getNodeDesc(), "description");
 
-		return new ColourGroupDescription(languageCode, description);
+		return new ColourGroupDescription(language, description);
 	}
 
 	private Colour parseColour(CharacteristicsValue nodeValue) {
 
-		String colourCode = nodeValue.getObjName();
+		String code = required(nodeValue.getObjName(), "code");
 
 		List<CharacteristicsValueDescription> valueDescriptions = i0022MessageUtils.getValueDescriptions(nodeValue);
 
-		List<ColourDescription> colourDescriptions = valueDescriptions.stream().map(this::parseColourDescription).collect(toList());
+		List<ColourDescription> descriptions = required(valueDescriptions.stream().map(this::parseColourDescription).collect(toList()));
 
-		return new Colour(colourCode, colourDescriptions);
+		return new Colour(code, descriptions);
 	}
 
 	private ColourDescription parseColourDescription(CharacteristicsValueDescription valueDescription) {
 
-		String languageCode = i0022MessageUtils.getLanguageCode(valueDescription.getLanguage());
+		String language = required(i0022MessageUtils.getLanguageCode(valueDescription.getLanguage()), "language");
 
-		String description = valueDescription.getObjDesc();
+		String description = required(valueDescription.getObjDesc(), "description");
 
-		String id = valueDescription.getObjId();
+		String id = required(valueDescription.getObjId(), "id");
 
-		return new ColourDescription(languageCode, description, id);
+		return new ColourDescription(language, description, id);
 	}
 
 	private void setAuditParameters(List<ColourGroup> colourGroups, I0022Message i0022Message) {

@@ -8,8 +8,10 @@ import com.marksandspencer.extractor.domain.mq.I0022Message.CharacteristicsValue
 import com.marksandspencer.extractor.domain.mq.I0022Message.CharacteristicsValueDescription;
 import com.marksandspencer.extractor.domain.mq.I0022Message.IDoc;
 import com.marksandspencer.extractor.domain.persistence.referencedata.ReferenceDataType;
+import com.marksandspencer.extractor.exception.ReferenceDataProcessingException;
 import com.marksandspencer.utils.middleware.service.M030Service;
 import com.marksandspencer.utils.xstream.CommonUtils;
+import org.apache.commons.lang3.StringUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -159,6 +161,18 @@ public class I0022MessageUtils {
 		}
 
 		return descriptions;
+	}
+
+	public static String required(String value, String attributeName) {
+		if (StringUtils.isBlank(value)) {
+			throw new ReferenceDataProcessingException("Required field was blank: " + attributeName);
+		}
+
+		return value;
+	}
+
+	public static <T> List<T> required(List<T> list) {
+		return list != null ? list : emptyList();
 	}
 
 }
