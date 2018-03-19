@@ -7,7 +7,7 @@ public enum ReferenceDataType {
 	COLOUR("0"),
 	PRIMARY_SIZE("1"),
 	SECONDARY_SIZE("2"),
-	ATTRIBUTE("3");
+	FLEXIBLE_ATTRIBUTE("3");
 
 	private String code;
 

@@ -6,7 +6,7 @@ import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Component;
 
 @Component
-public class AttributesDataProcessor implements ReferenceDataProcessor {
+public class FlexibleAttributesDataProcessor implements ReferenceDataProcessor {
 
 	private final Logger logger = LoggerFactory.getLogger(this.getClass());
 

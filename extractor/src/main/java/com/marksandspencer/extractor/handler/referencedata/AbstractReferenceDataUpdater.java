@@ -8,9 +8,9 @@ import org.springframework.data.mongodb.repository.MongoRepository;
 import java.util.List;
 
 public abstract class AbstractReferenceDataUpdater<T> implements ReferenceDataUpdater<T> {
-	private final Logger logger = LoggerFactory.getLogger(this.getClass());
+	protected final Logger logger = LoggerFactory.getLogger(this.getClass());
 
-	private final Tracer tracer = new Tracer(logger);
+	protected final Tracer tracer = new Tracer(logger);
 
 	protected final MongoRepository<T, String> repository;
 

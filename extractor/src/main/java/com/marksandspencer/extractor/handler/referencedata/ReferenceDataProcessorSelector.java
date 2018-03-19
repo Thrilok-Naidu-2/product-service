@@ -10,27 +10,27 @@ import org.springframework.stereotype.Component;
 @Component
 public class ReferenceDataProcessorSelector {
 
-	private final ColoursDataProcessor coloursMessageProcessor;
+	private final ColoursDataProcessor coloursDataProcessor;
 
-	private final PrimarySizesDataProcessor primarySizesMessageProcessor;
+	private final PrimarySizesDataProcessor primarySizesDataProcessor;
 
-	private final SecondarySizesDataProcessor secondarySizesMessageProcessor;
+	private final SecondarySizesDataProcessor secondarySizesDataProcessor;
 
-	private	final AttributesDataProcessor attributesDataProcessor;
+	private	final FlexibleAttributesDataProcessor flexibleAttributesDataProcessor;
 
 	private final I0022MessageUtils i0022MessageUtils;
 
 	@Autowired
 	public ReferenceDataProcessorSelector(
-			final ColoursDataProcessor coloursMessageProcessor,
-			final PrimarySizesDataProcessor primarySizesMessageProcessor,
-			final SecondarySizesDataProcessor secondarySizesMessageProcessor,
-			final AttributesDataProcessor attributesDataProcessor,
+			final ColoursDataProcessor coloursDataProcessor,
+			final PrimarySizesDataProcessor primarySizesDataProcessor,
+			final SecondarySizesDataProcessor secondarySizesDataProcessor,
+			final FlexibleAttributesDataProcessor flexibleAttributesDataProcessor,
 			final I0022MessageUtils i0022MessageUtils) {
-		this.coloursMessageProcessor = coloursMessageProcessor;
-		this.primarySizesMessageProcessor = primarySizesMessageProcessor;
-		this.secondarySizesMessageProcessor = secondarySizesMessageProcessor;
-		this.attributesDataProcessor = attributesDataProcessor;
+		this.coloursDataProcessor = coloursDataProcessor;
+		this.primarySizesDataProcessor = primarySizesDataProcessor;
+		this.secondarySizesDataProcessor = secondarySizesDataProcessor;
+		this.flexibleAttributesDataProcessor = flexibleAttributesDataProcessor;
 		this.i0022MessageUtils = i0022MessageUtils;
 	}
 
@@ -39,19 +39,19 @@ public class ReferenceDataProcessorSelector {
 
 		switch (messageType) {
 			case COLOUR: {
-				return coloursMessageProcessor;
+				return coloursDataProcessor;
 			}
 
 			case PRIMARY_SIZE: {
-				return primarySizesMessageProcessor;
+				return primarySizesDataProcessor;
 			}
 
 			case SECONDARY_SIZE: {
-				return secondarySizesMessageProcessor;
+				return secondarySizesDataProcessor;
 			}
 
-			case ATTRIBUTE: {
-				return attributesDataProcessor;
+			case FLEXIBLE_ATTRIBUTE: {
+				return flexibleAttributesDataProcessor;
 			}
 
 			default: {
