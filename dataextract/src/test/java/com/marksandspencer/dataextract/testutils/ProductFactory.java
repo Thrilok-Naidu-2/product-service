@@ -1,5 +1,6 @@
 package com.marksandspencer.dataextract.testutils;
 
+import com.marksandspencer.dataextract.domain.Colour;
 import com.marksandspencer.dataextract.domain.Customs;
 import com.marksandspencer.dataextract.domain.FreshChilled;
 import com.marksandspencer.dataextract.domain.Product;
@@ -218,6 +219,24 @@ public class ProductFactory {
 		freshChilled.setCatchweightType(ProductEnums.CatchweightType.CATCHWEIGHT);
 		product.setFreshChilled(freshChilled);
 		product.setSuspendedDate(SUSPENDED_DATE);
+		final Product.LegacySize legacySize = new Product.LegacySize();
+		legacySize.setPrimarySizeIndex(3);
+		legacySize.setPrimarySizeRange("P2");
+		legacySize.setSecondarySizeIndex(4);
+		legacySize.setSecondarySizeRange("S2");
+		product.setLegacySize(legacySize);
+		List<Colour> colourList = new ArrayList<>();
+		Colour colour = new Colour();
+		colour.setChart(ProductEnums.Chart.MANDS);
+		colour.setCode("Y0");
+		Colour.ColourDescription colourDescription = new Colour.ColourDescription();
+		colourDescription.setDescription("BLACK");
+		colourDescription.setLanguage("EN");
+		List<Colour.ColourDescription> descriptionList = new ArrayList<>();
+		descriptionList.add(colourDescription);
+		colour.setDescriptions(descriptionList);
+		colourList.add(colour);
+		product.setColour(colourList);
 		return product;
 	}
 }

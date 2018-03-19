@@ -1,5 +1,6 @@
 package com.marksandspencer.product.factory;
 
+import com.marksandspencer.product.domain.Colour;
 import com.marksandspencer.product.domain.Customs;
 import com.marksandspencer.product.domain.FreshChilled;
 import com.marksandspencer.product.domain.Group;
@@ -37,6 +38,8 @@ public class ProductFactory {
 
     private static final String DATE_FORMAT = "yyyy-mm-dd";
 
+	private static final String DEFAULT_LANGUAGE = "EN";
+
 	/**
 	 * Create a mock list of products.
 	 *
@@ -51,7 +54,7 @@ public class ProductFactory {
 		final ProductDescription description_one = new ProductDescription();
 		description_one.setTextDesc("Lovely black dress");
 		description_one.setTextDescType(ProductEnums.TextDescType.LONG);
-		description_one.setTextLanguage("EN");
+		description_one.setTextLanguage(DEFAULT_LANGUAGE);
 		final List<ProductDescription> descriptionList_one = new ArrayList<>();
 		descriptionList_one.add(description_one);
 		list_one.setProductDescriptions(descriptionList_one);
@@ -96,7 +99,7 @@ public class ProductFactory {
 		final ProductDescription description_one = new ProductDescription();
 		description_one.setTextDesc("Lovely black dress");
 		description_one.setTextDescType(ProductEnums.TextDescType.LONG);
-		description_one.setTextLanguage("EN");
+		description_one.setTextLanguage(DEFAULT_LANGUAGE);
 		final List<ProductDescription> descriptionList_one = new ArrayList<>();
 		descriptionList_one.add(description_one);
 		list_one.setProductDescriptions(descriptionList_one);
@@ -220,7 +223,7 @@ public class ProductFactory {
 		final ProductDescription description_1 = new ProductDescription();
 		description_1.setTextDesc("Flared trousers");
 		description_1.setTextDescType(ProductEnums.TextDescType.LONG);
-		description_1.setTextLanguage("EN");
+		description_1.setTextLanguage(DEFAULT_LANGUAGE);
 		final ProductDescription description_2 = new ProductDescription();
 		description_2.setTextDescType(ProductEnums.TextDescType.TILL);
 		description_2.setTextDesc("Fashion");
@@ -280,7 +283,7 @@ public class ProductFactory {
 		setProductRestrictions(product);
 		final List<StrokeDescription> strokeDescriptions = new ArrayList<StrokeDescription>();
 		StrokeDescription strokeDescription = new StrokeDescription();
-		strokeDescription.setLanguage("EN");
+		strokeDescription.setLanguage(DEFAULT_LANGUAGE);
 		strokeDescription.setDescription("PANA PTX60 H/THEA");
 		strokeDescriptions.add(strokeDescription);
 		product.setStrokeDesc(strokeDescriptions);
@@ -296,6 +299,9 @@ public class ProductFactory {
 		final Customs customs = new Customs();
 		customs.setCommodityCode("1904101000");
 		product.setCustoms(customs);
+		setLegacySize(product);
+		setColourDetails(product);
+
 		return product;
 	}
 
@@ -403,6 +409,30 @@ public class ProductFactory {
         taxList.add(tax);
         product.setTax(taxList);
     }
+
+	private static void setLegacySize(Product product) {
+		final Product.LegacySize legacySize = new Product.LegacySize();
+		legacySize.setPrimarySizeIndex(3);
+		legacySize.setPrimarySizeRange("P2");
+		legacySize.setSecondarySizeIndex(4);
+		legacySize.setSecondarySizeRange("S2");
+		product.setLegacySize(legacySize);
+	}
+
+	private static void setColourDetails(Product product) {
+		final List<Colour> colourList = new ArrayList<>();
+		final Colour colour = new Colour();
+		colour.setChart(ProductEnums.Chart.MANDS);
+		colour.setCode("Y0");
+		final Colour.ColourDescription colourDescription = new Colour.ColourDescription();
+		colourDescription.setDescription("BLACK");
+		colourDescription.setLanguage(DEFAULT_LANGUAGE);
+		final List<Colour.ColourDescription> descriptionList = new ArrayList<>();
+		descriptionList.add(colourDescription);
+		colour.setDescriptions(descriptionList);
+		colourList.add(colour);
+		product.setColour(colourList);
+	}
 
 	private static Instant getFormattedTimestamp() {
         return Instant.now();

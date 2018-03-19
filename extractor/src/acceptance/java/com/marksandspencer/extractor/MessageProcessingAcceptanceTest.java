@@ -2,6 +2,7 @@ package com.marksandspencer.extractor;
 
 import com.marksandspencer.extractor.domain.kafka.I0016Message;
 import com.marksandspencer.extractor.domain.persistence.Product;
+import com.marksandspencer.extractor.domain.persistence.ProductEnums;
 import com.marksandspencer.extractor.kafka.Listener;
 import com.marksandspencer.extractor.parser.KafkaMessageParser;
 import com.marksandspencer.extractor.repository.ProductRepository;
@@ -68,6 +69,10 @@ public class MessageProcessingAcceptanceTest {
     private static final String FILE_NAME_MISSING_AUDIT_PARAMS = "sample-product-missing-audit-params.xml";
 
     private static final String FILE_NAME_NO_INTEGRATION_EXTENSION = "sample-product-missing-audit-params-and-integration-extension.xml";
+
+    private static final String FILE_NAME_LEGACY_SIZE = "sample-product-legacysize.xml";
+
+    private static final String FILE_NAME_COLOUR = "sample-product-colour.xml";
 
     private static final String DEFAULT_MESSAGE_ID = "58C5FE66B1B62510E10080000A9020E8";
 
@@ -293,6 +298,31 @@ public class MessageProcessingAcceptanceTest {
         sendAndProcessDefaultMessage();
 
         assertEquals(DEFAULT_CREATED_ON, products.get(0).getCreatedOn());
+    }
+
+    @Test
+    public void shouldSetLegacySizeFieldsFromMessage() throws InterruptedException {
+        sendAndProcessSingleMessage(FILE_NAME_LEGACY_SIZE);
+
+        Product product = products.get(0);
+
+        assertEquals("R2", product.getLegacySize().getPrimarySizeRange());
+        assertEquals("2", String.valueOf(product.getLegacySize().getPrimarySizeIndex()));
+        assertEquals("P2", product.getLegacySize().getSecondarySizeRange());
+        assertEquals("3", String.valueOf(product.getLegacySize().getSecondarySizeIndex()));
+
+    }
+
+    @Test
+    public void shouldSetColurDescriptionFieldsFromMessage() throws InterruptedException {
+        sendAndProcessSingleMessage(FILE_NAME_COLOUR);
+
+        Product product = products.get(0);
+
+        assertEquals(ProductEnums.Chart.MANDS, product.getColour().get(0).getChart());
+        assertEquals("Y0", product.getColour().get(0).getCode());
+        assertEquals("BLACK", product.getColour().get(0).getDescriptions().get(0).getDescription());
+        assertEquals("EN", product.getColour().get(0).getDescriptions().get(0).getLanguage());
     }
 
     private void assertNumberOfRepositoryUpdates(final int expectedUpdates) throws InterruptedException {

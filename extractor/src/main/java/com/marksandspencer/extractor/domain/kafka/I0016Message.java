@@ -241,6 +241,12 @@ public class I0016Message {
         @XStreamAlias("SuspendedDate")
         private String suspendedDate;
 
+        @XStreamAlias("PrimSizeRange")
+        private String primSizeRange;
+
+        @XStreamAlias("SecSizeRange")
+        private String secSizeRange;
+
         public String getOrderType() {
             return orderType;
         }
@@ -528,6 +534,22 @@ public class I0016Message {
 
         public void setSuspendedDate(final String suspendedDate) {
             this.suspendedDate = suspendedDate;
+        }
+
+        public String getPrimSizeRange() {
+            return primSizeRange;
+        }
+
+        public void setPrimSizeRange(String primSizeRange) {
+            this.primSizeRange = primSizeRange;
+        }
+
+        public String getSecSizeRange() {
+            return secSizeRange;
+        }
+
+        public void setSecSizeRange(String secSizeRange) {
+            this.secSizeRange = secSizeRange;
         }
     }
 

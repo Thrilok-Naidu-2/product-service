@@ -518,4 +518,51 @@ public class ProductEnums {
 			return this.value;
 		}
 	}
+
+	public enum Chart {
+		MANDS("MandS"),
+		NOT_DEFINED(ProductEnums.NOT_DEFINED);
+
+		private String value;
+
+		private static final Map<String, Chart> CONSTANTS = new HashMap<String, Chart>(2);
+
+		static {
+			for (Chart c : values()) {
+				CONSTANTS.put(c.value, c);
+			}
+		}
+
+		Chart(final String value) {
+			this.value = value;
+		}
+
+		/**
+		 * Map the string values of Chart types to the enum.
+		 *
+		 * @param value
+		 * 		string name of the state
+		 * @return State enum matching the Chart type
+		 */
+		@JsonCreator
+		public static Chart fromValue(final String value) {
+			final Chart constant = CONSTANTS.get(value);
+			if (constant == null) {
+				throw new IllegalArgumentException(value);
+			} else {
+				return constant;
+			}
+		}
+
+		@JsonValue
+		public String value() {
+			return value;
+		}
+
+		@Override
+		public String toString() {
+			return value;
+		}
+	}
+
 }
