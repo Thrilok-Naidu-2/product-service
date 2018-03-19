@@ -2,6 +2,7 @@ package com.marksandspencer.extractor.configuration;
 
 import com.marksandspencer.common.service.EventHubService;
 import com.marksandspencer.extractor.domain.kafka.I0016Message;
+import com.marksandspencer.extractor.domain.mq.I0022Message;
 import com.marksandspencer.utils.json.util.ValidationJsonUtils;
 import com.marksandspencer.utils.xstream.XStreamFactory;
 import com.mongodb.MongoClientOptions;
@@ -62,8 +63,13 @@ public class ApplicationConfig extends WebMvcConfigurerAdapter {
 	}
 
 	@Bean
-	public XStream xStream() {
+	public XStream i0016XStream() {
 		return XStreamFactory.buildXStream(I0016Message.class);
+	}
+
+	@Bean
+	public XStream i0022XStream() {
+		return XStreamFactory.buildXStream(I0022Message.class);
 	}
 
 	@Bean

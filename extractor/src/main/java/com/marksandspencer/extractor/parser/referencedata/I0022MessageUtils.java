@@ -42,7 +42,7 @@ public class I0022MessageUtils {
 	 * Use this method with special care.
 	 */
 	public String getMessageTypeCode(I0022Message i0022Message) {
-		return i0022Message.getPayload().getCharacteristicsStorage().getIdocs().get(0).getCharacteristicsBasicData().getCharType().trim();
+		return i0022Message.getPayload().getCharacteristicsStorage().getIdocs().get(0).getCharacteristicsBasicData().getCharType();
 	}
 
 	public ReferenceDataType getReferenceDataType(I0022Message i0022Message) {
@@ -51,7 +51,7 @@ public class I0022MessageUtils {
 	}
 
 	public ReferenceDataType getReferenceDataType(CharacteristicsBasicData basicData) {
-		String charType = basicData.getCharType().trim();
+		String charType = basicData.getCharType();
 		return getReferenceDataType(charType);
 	}
 
@@ -61,14 +61,14 @@ public class I0022MessageUtils {
 
 	public String getMessageId(I0022Message i0022Message) {
 		I0022Message.Header header = i0022Message.getHeader();
-		String messageId =  header != null ? header.getMessageId().trim() : null;
+		String messageId =  header != null ? header.getMessageId() : null;
 
 		return (String) commonUtils.requiredFieldConversion(messageId, "MessageId");
 	}
 
 	public Instant getMessageTimestamp(I0022Message i005Message) {
 		I0022Message.Header header = i005Message.getHeader();
-		String createdAt = header != null ? header.getCreatedAt().trim() : null;
+		String createdAt = header != null ? header.getCreatedAt() : null;
 
 		return (Instant) commonUtils.requiredFieldConversion(createdAt, "CreatedTimestamp", Instant.class);
 	}
@@ -143,7 +143,7 @@ public class I0022MessageUtils {
 	}
 
 	public String getLanguageCode(String messageLanguageCode) {
-		return m030Service.getTwoCharLangCodeFromOneCharLangKey(messageLanguageCode.trim());
+		return m030Service.getTwoCharLangCodeFromOneCharLangKey(messageLanguageCode);
 	}
 
 	public List<CharacteristicsValueDescription> getValueDescriptions(final CharacteristicsValue nodeValue) {

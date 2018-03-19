@@ -86,9 +86,9 @@ public abstract class SizeParser<T extends SizeCategory> implements ReferenceDat
 
 	private T parseSizeCategory(CharacteristicsNode categoryNode, List<CharacteristicsNode> rangeNodes) {
 		try {
-			String categoryId = categoryNode.getNodeId().trim();
+			String categoryId = categoryNode.getNodeId();
 
-			String categoryName = categoryNode.getNodeName().trim();
+			String categoryName = categoryNode.getNodeName();
 
 			List<CharacteristicsNodeDescription> nodeDescriptions = i0022MessageUtils.getNodeDescriptions(categoryNode);
 
@@ -110,15 +110,15 @@ public abstract class SizeParser<T extends SizeCategory> implements ReferenceDat
 
 		String languageCode = i0022MessageUtils.getLanguageCode(nodeDescription.getLanguage());
 
-		String description = nodeDescription.getNodeDesc().trim();
+		String description = nodeDescription.getNodeDesc();
 
 		return new SizeCategoryDescription(languageCode, description);
 	}
 
 	private SizeRange parseSizeRange(CharacteristicsNode rangeNode) {
-		String rangeId = rangeNode.getNodeId().trim();
+		String rangeId = rangeNode.getNodeId();
 
-		String rangeCode = rangeNode.getNodeName().trim();
+		String rangeCode = rangeNode.getNodeName();
 
 		List<CharacteristicsValue> nodeValues = i0022MessageUtils.getNodeValues(rangeNode);
 
@@ -129,9 +129,9 @@ public abstract class SizeParser<T extends SizeCategory> implements ReferenceDat
 
 	private Size parseSize(CharacteristicsValue nodeValue) {
 
-		String index = nodeValue.getField3().trim();
+		String index = nodeValue.getField3();
 
-		String position = nodeValue.getField4().trim();
+		String position = nodeValue.getField4();
 
 		List<CharacteristicsValueDescription> valueDescriptions = i0022MessageUtils.getValueDescriptions(nodeValue);
 
@@ -144,9 +144,9 @@ public abstract class SizeParser<T extends SizeCategory> implements ReferenceDat
 
 		String languageCode = i0022MessageUtils.getLanguageCode(valueDescription.getLanguage());
 
-		String description = valueDescription.getObjDesc().trim();
+		String description = valueDescription.getObjDesc();
 
-		String id = valueDescription.getObjId().trim();
+		String id = valueDescription.getObjId();
 
 		return new SizeDescription(languageCode, description, id);
 	}
@@ -162,11 +162,11 @@ public abstract class SizeParser<T extends SizeCategory> implements ReferenceDat
 	}
 
 	private boolean isSizeCategoryNode(final CharacteristicsNode node) {
-		return SIZE_CATEGORY_NODE_LEVEL.equals(node.getNodeLevel().trim());
+		return SIZE_CATEGORY_NODE_LEVEL.equals(node.getNodeLevel());
 	}
 
 	private boolean isSizeRangeNode(final CharacteristicsNode node) {
-		return SIZE_RANGE_NODE_LEVEL.equals(node.getNodeLevel().trim());
+		return SIZE_RANGE_NODE_LEVEL.equals(node.getNodeLevel());
 	}
 
 }

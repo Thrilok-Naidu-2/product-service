@@ -82,9 +82,9 @@ public class ColoursParser implements ReferenceDataParser<ColourGroup> {
 				return null;
 			}
 
-			String groupId = node.getNodeId().trim();
+			String groupId = node.getNodeId();
 
-			String groupCode = node.getNodeName().trim();
+			String groupCode = node.getNodeName();
 
 			List<CharacteristicsNodeDescription> nodeDescriptions = i0022MessageUtils.getNodeDescriptions(node);
 
@@ -106,14 +106,14 @@ public class ColoursParser implements ReferenceDataParser<ColourGroup> {
 
 		String languageCode = i0022MessageUtils.getLanguageCode(nodeDescription.getLanguage());
 
-		String description = nodeDescription.getNodeDesc().trim();
+		String description = nodeDescription.getNodeDesc();
 
 		return new ColourGroupDescription(languageCode, description);
 	}
 
 	private Colour parseColour(CharacteristicsValue nodeValue) {
 
-		String colourCode = nodeValue.getObjName().trim();
+		String colourCode = nodeValue.getObjName();
 
 		List<CharacteristicsValueDescription> valueDescriptions = i0022MessageUtils.getValueDescriptions(nodeValue);
 
@@ -126,9 +126,9 @@ public class ColoursParser implements ReferenceDataParser<ColourGroup> {
 
 		String languageCode = i0022MessageUtils.getLanguageCode(valueDescription.getLanguage());
 
-		String description = valueDescription.getObjDesc().trim();
+		String description = valueDescription.getObjDesc();
 
-		String id = valueDescription.getObjId().trim();
+		String id = valueDescription.getObjId();
 
 		return new ColourDescription(languageCode, description, id);
 	}
@@ -144,7 +144,7 @@ public class ColoursParser implements ReferenceDataParser<ColourGroup> {
 	}
 
 	private boolean isColourGroupNode(final CharacteristicsNode node) {
-		boolean isColourGroupNode = COLOUR_GROUP_NODE_LEVEL.equals(node.getNodeLevel().trim());
+		boolean isColourGroupNode = COLOUR_GROUP_NODE_LEVEL.equals(node.getNodeLevel());
 
 		if (!isColourGroupNode) {
 			logger.debug("Not colour group node. Skipping: " + node.info());

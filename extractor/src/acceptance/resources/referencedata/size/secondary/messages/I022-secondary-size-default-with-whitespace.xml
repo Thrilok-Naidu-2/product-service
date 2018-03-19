@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <ns0:MnSDocument xmlns:ns0="marksspencer.com/is/2009/schemas/envelope/">
     <ns0:Header>
-        <MessageId>55A298FE7A881500E10080000A9020E8</MessageId>
+        <MessageId> 55A298FE7A881500E10080000A9020E8 </MessageId>
         <CreatedTimestamp> 2015-07-15T06:32:46 </CreatedTimestamp>
         <SourceApplicationName>SAP</SourceApplicationName>
         <InterfaceId>I022</InterfaceId>
@@ -38,7 +38,7 @@
                 </EDI_DC40>
                 <Z1MD_CABNM SEGMENT="1">
                     <ATNAM>SS0016</ATNAM>
-                    <CHARTYP>2</CHARTYP>
+                    <CHARTYP> 2 </CHARTYP>
                     <ATFOR>CHAR</ATFOR>
                     <ANZST>5</ANZST>
                     <ANZDZ>0</ANZDZ>

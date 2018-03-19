@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <ns0:MnSDocument xmlns:ns0="marksspencer.com/is/2009/schemas/envelope/">
     <ns0:Header>
-        <MessageId>55A1B3ACC8B913C0E10080000A9020E8</MessageId>
-        <CreatedTimestamp>2015-07-15T06:26:01</CreatedTimestamp>
+        <MessageId> 55A1B3ACC8B913C0E10080000A9020E8 </MessageId>
+        <CreatedTimestamp> 2015-07-15T06:26:01 </CreatedTimestamp>
         <SourceApplicationName>SAP</SourceApplicationName>
         <InterfaceId>I022</InterfaceId>
         <InterfaceName>LookupData</InterfaceName>
@@ -59,7 +59,7 @@
                         <NODE_ID> 000031 </NODE_ID>
                         <NODE_LEVEL> 02 </NODE_LEVEL>
                         <NODE_NAME> 31 </NODE_NAME>
-                        <PARENT_NODE_ID>000001</PARENT_NODE_ID>
+                        <PARENT_NODE_ID> 000001 </PARENT_NODE_ID>
                         <CREATOR>P1204926</CREATOR>
                         <CREATE_DATE>20100120</CREATE_DATE>
                         <MODIFIER>P1204926</MODIFIER>
@@ -68,7 +68,7 @@
                         <Z1MD_W1RFNODT SEGMENT="1">
                             <APP_ID>02</APP_ID>
                             <HIER_ID>0T</HIER_ID>
-                            <NODE_ID>000031</NODE_ID>
+                            <NODE_ID> 000031 </NODE_ID>
                             <SPRAS> E </SPRAS>
                             <NODE_DESC> LILAC DARK </NODE_DESC>
                         </Z1MD_W1RFNODT>
@@ -77,7 +77,7 @@
                             <Z1MD_W1RFOBJT SEGMENT="1">
                                 <APP_ID>02</APP_ID>
                                 <HIER_ID>0T</HIER_ID>
-                                <NODE_ID>000031</NODE_ID>
+                                <NODE_ID> 000031 </NODE_ID>
                                 <OBJ_ID> 000583 </OBJ_ID>
                                 <SPRAS> E </SPRAS>
                                 <OBJ_DESC> DARK LAVENDER </OBJ_DESC>
@@ -88,10 +88,10 @@
                             <Z1MD_W1RFOBJT SEGMENT="1">
                                 <APP_ID>02</APP_ID>
                                 <HIER_ID>0T</HIER_ID>
-                                <NODE_ID>000031</NODE_ID>
-                                <OBJ_ID>000584</OBJ_ID>
-                                <SPRAS>E</SPRAS>
-                                <OBJ_DESC>DARK LILAC</OBJ_DESC>
+                                <NODE_ID> 000031 </NODE_ID>
+                                <OBJ_ID> 000584 </OBJ_ID>
+                                <SPRAS> E </SPRAS>
+                                <OBJ_DESC> DARK LILAC </OBJ_DESC>
                             </Z1MD_W1RFOBJT>
                         </Z1MD_W1RFOBJ>
                     </Z1MD_W1RFNOD>
