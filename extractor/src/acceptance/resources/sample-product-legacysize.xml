@@ -146,7 +146,7 @@
                 <PartPackNo>00000000</PartPackNo>
                 <PartPackMasterComponent />
                 <PrimSizeDesc>1SIZE</PrimSizeDesc>
-                <SecSizeDesc />
+                <SecSizeDesc>2SIZE</SecSizeDesc>
                 <TransGroupDesc>Boxed</TransGroupDesc>
                 <PriceBandCatDesc>Better</PriceBandCatDesc>
                 <ColourGrpCode>000008</ColourGrpCode>

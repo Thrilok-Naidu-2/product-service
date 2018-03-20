@@ -11,7 +11,6 @@ import com.marksandspencer.utils.json.serializer.CustomLocalDateIsoDeserializer;
 import com.marksandspencer.utils.json.serializer.CustomLocalDateIsoSerializer;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
-import org.apache.commons.lang3.builder.ToStringBuilder;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.mapping.Document;
 import org.springframework.data.mongodb.core.mapping.Field;
@@ -124,8 +123,8 @@ public class Product {
     @JsonProperty
     private LegacySize legacySize;
 
-    @JsonProperty
-    private List<Colour> colour;
+    @JsonProperty("colour")
+    private List<Colour> colours;
 
     @JsonProperty
     private Season season;
@@ -407,11 +406,11 @@ public class Product {
     }
 
     public List<Colour> getColour() {
-        return colour;
+        return colours;
     }
 
     public void setColour(List<Colour> colour) {
-        this.colour = colour;
+        this.colours = colour;
     }
 
     @Override
@@ -458,7 +457,7 @@ public class Product {
                 .append(freshChilled, product.freshChilled)
                 .append(suspendedDate, product.suspendedDate)
                 .append(legacySize, product.legacySize)
-                .append(colour, product.colour)
+                .append(colours, product.colours)
                 .isEquals();
     }
 
@@ -496,7 +495,7 @@ public class Product {
                 .append(freshChilled)
                 .append(suspendedDate)
                 .append(legacySize)
-                .append(colour)
+                .append(colours)
                 .toHashCode();
     }
 
@@ -534,7 +533,7 @@ public class Product {
                 + ", freshChilled='" + freshChilled + '\''
                 + ", suspendedDate='" + suspendedDate + '\''
                 + ", legacySize='" + legacySize + '\''
-                + ", colour='" + colour + '\''
+                + ", colours='" + colours + '\''
                 + '}';
     }
 
@@ -989,85 +988,6 @@ public class Product {
         public int hashCode() {
             final long temp = Double.doubleToLongBits(alcoholPercentage);
             return (int) (temp ^ (temp >>> 32));
-        }
-    }
-
-    public static class LegacySize {
-
-        private String primarySizeRange;
-
-        private int primarySizeIndex;
-
-        private String secondarySizeRange;
-
-        private int secondarySizeIndex;
-
-        public String getPrimarySizeRange() {
-            return primarySizeRange;
-        }
-
-        public void setPrimarySizeRange(String primarySizeRange) {
-            this.primarySizeRange = primarySizeRange;
-        }
-
-        public int getPrimarySizeIndex() {
-            return primarySizeIndex;
-        }
-
-        public void setPrimarySizeIndex(int primarySizeIndex) {
-            this.primarySizeIndex = primarySizeIndex;
-        }
-
-        public String getSecondarySizeRange() {
-            return secondarySizeRange;
-        }
-
-        public void setSecondarySizeRange(String secondarySizeRange) {
-            this.secondarySizeRange = secondarySizeRange;
-        }
-
-        public int getSecondarySizeIndex() {
-            return secondarySizeIndex;
-        }
-
-        public void setSecondarySizeIndex(int secondarySizeIndex) {
-            this.secondarySizeIndex = secondarySizeIndex;
-        }
-
-        @Override
-        public boolean equals(Object o) {
-            if (this == o) return true;
-
-            if (o == null || getClass() != o.getClass()) return false;
-
-            LegacySize that = (LegacySize) o;
-
-            return new EqualsBuilder()
-                    .append(primarySizeIndex, that.primarySizeIndex)
-                    .append(secondarySizeIndex, that.secondarySizeIndex)
-                    .append(primarySizeRange, that.primarySizeRange)
-                    .append(secondarySizeRange, that.secondarySizeRange)
-                    .isEquals();
-        }
-
-        @Override
-        public int hashCode() {
-            return new HashCodeBuilder(17, 37)
-                    .append(primarySizeRange)
-                    .append(primarySizeIndex)
-                    .append(secondarySizeRange)
-                    .append(secondarySizeIndex)
-                    .toHashCode();
-        }
-
-        @Override
-        public String toString() {
-            return new ToStringBuilder(this)
-                    .append("primarySizeRange", primarySizeRange)
-                    .append("primarySizeIndex", primarySizeIndex)
-                    .append("secondarySizeRange", secondarySizeRange)
-                    .append("secondarySizeIndex", secondarySizeIndex)
-                    .toString();
         }
     }
 

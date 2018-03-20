@@ -215,7 +215,7 @@ public class ProductServiceTest {
 		assertThat(String.valueOf(product.getLegacySize().getPrimarySizeIndex()), is("3"));
 		assertThat(product.getLegacySize().getSecondarySizeRange(), is("S2"));
 		assertThat(String.valueOf(product.getLegacySize().getSecondarySizeIndex()), is("4"));
-		assertThat(product.getColour().get(0).getChart(), is(ProductEnums.Chart.MANDS));
+		assertThat(product.getColour().get(0).getChart(), is(ProductEnums.ColourChart.MANDS));
 		assertThat(product.getColour().get(0).getCode(), is("Y0"));
 		assertThat(product.getColour().get(0).getDescriptions().get(0).getDescription(), is("BLACK"));
 		assertThat(product.getColour().get(0).getDescriptions().get(0).getLanguage(), is("EN"));

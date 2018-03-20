@@ -1,9 +1,11 @@
 package com.marksandspencer.product.factory;
 
 import com.marksandspencer.product.domain.Colour;
+import com.marksandspencer.product.domain.ColourDescription;
 import com.marksandspencer.product.domain.Customs;
 import com.marksandspencer.product.domain.FreshChilled;
 import com.marksandspencer.product.domain.Group;
+import com.marksandspencer.product.domain.LegacySize;
 import com.marksandspencer.product.domain.Product;
 import com.marksandspencer.product.domain.ProductEnums;
 import com.marksandspencer.product.domain.ProductGroups;
@@ -413,7 +415,7 @@ public class ProductFactory {
     }
 
 	private static void setLegacySize(Product product) {
-		final Product.LegacySize legacySize = new Product.LegacySize();
+		final LegacySize legacySize = new LegacySize();
 		legacySize.setPrimarySizeIndex(3);
 		legacySize.setPrimarySizeRange("P2");
 		legacySize.setSecondarySizeIndex(4);
@@ -424,12 +426,12 @@ public class ProductFactory {
 	private static void setColourDetails(Product product) {
 		final List<Colour> colourList = new ArrayList<>();
 		final Colour colour = new Colour();
-		colour.setChart(ProductEnums.Chart.MANDS);
+		colour.setChart(ProductEnums.ColourChart.MANDS);
 		colour.setCode("Y0");
-		final Colour.ColourDescription colourDescription = new Colour.ColourDescription();
+		final ColourDescription colourDescription = new ColourDescription();
 		colourDescription.setDescription("BLACK");
 		colourDescription.setLanguage(DEFAULT_LANGUAGE);
-		final List<Colour.ColourDescription> descriptionList = new ArrayList<>();
+		final List<ColourDescription> descriptionList = new ArrayList<>();
 		descriptionList.add(colourDescription);
 		colour.setDescriptions(descriptionList);
 		colourList.add(colour);

@@ -198,6 +198,12 @@ public class I0016Message {
         @XStreamAlias("SecSizeIndex")
         private String secondarySizeIndex;
 
+        @XStreamAlias("PrimSizeRange")
+        private String primSizeRange;
+
+        @XStreamAlias("SecSizeRange")
+        private String secSizeRange;
+
         @XStreamImplicit(itemFieldName = "Season")
         private List<Season> season;
 
@@ -240,12 +246,6 @@ public class I0016Message {
 
         @XStreamAlias("SuspendedDate")
         private String suspendedDate;
-
-        @XStreamAlias("PrimSizeRange")
-        private String primSizeRange;
-
-        @XStreamAlias("SecSizeRange")
-        private String secSizeRange;
 
         public String getOrderType() {
             return orderType;

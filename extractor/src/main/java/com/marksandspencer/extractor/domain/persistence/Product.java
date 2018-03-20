@@ -157,10 +157,10 @@ public class Product {
     private Size size;
 
     @JsonProperty
-    private List<Colour> colour;
-
-    @JsonProperty
     private LegacySize legacySize;
+
+    @JsonProperty("colour")
+    private List<Colour> colours;
 
     @JsonProperty
     private boolean isEcomExclusive;
@@ -484,11 +484,11 @@ public class Product {
     }
 
     public List<Colour> getColour() {
-        return colour;
+        return colours;
     }
 
     public void setColour(List<Colour> colour) {
-        this.colour = colour;
+        this.colours = colour;
     }
 
     public LegacySize getLegacySize() {
@@ -547,7 +547,7 @@ public class Product {
                 .append(strokeDesc, product.strokeDesc)
                 .append(storeDisplaySales, product.storeDisplaySales)
                 .append(freshChilled, product.freshChilled)
-                .append(colour, product.colour)
+                .append(colours, product.colours)
                 .append(legacySize, product.legacySize)
                 .isEquals();
     }
@@ -590,7 +590,7 @@ public class Product {
                 .append(strokeDesc)
                 .append(storeDisplaySales)
                 .append(freshChilled)
-                .append(colour)
+                .append(colours)
                 .append(legacySize)
                 .toHashCode();
     }
@@ -633,7 +633,7 @@ public class Product {
                 .append("tax", tax)
                 .append("strokeDesc", strokeDesc)
                 .append("storeDisplaySales", storeDisplaySales)
-                .append("colour", colour)
+                .append("colours", colours)
                 .append("legacySize", legacySize)
                 .toString();
     }
@@ -875,85 +875,6 @@ public class Product {
 
         public void setSecondarySizePosition(final int secondarySizePosition) {
             this.secondarySizePosition = secondarySizePosition;
-        }
-    }
-
-    public static class LegacySize {
-
-        private String primarySizeRange;
-
-        private int primarySizeIndex;
-
-        private String secondarySizeRange;
-
-        private int secondarySizeIndex;
-
-        public String getPrimarySizeRange() {
-            return primarySizeRange;
-        }
-
-        public void setPrimarySizeRange(String primarySizeRange) {
-            this.primarySizeRange = primarySizeRange;
-        }
-
-        public int getPrimarySizeIndex() {
-            return primarySizeIndex;
-        }
-
-        public void setPrimarySizeIndex(int primarySizeIndex) {
-            this.primarySizeIndex = primarySizeIndex;
-        }
-
-        public String getSecondarySizeRange() {
-            return secondarySizeRange;
-        }
-
-        public void setSecondarySizeRange(String secondarySizeRange) {
-            this.secondarySizeRange = secondarySizeRange;
-        }
-
-        public int getSecondarySizeIndex() {
-            return secondarySizeIndex;
-        }
-
-        public void setSecondarySizeIndex(int secondarySizeIndex) {
-            this.secondarySizeIndex = secondarySizeIndex;
-        }
-
-        @Override
-        public boolean equals(Object o) {
-            if (this == o) return true;
-
-            if (o == null || getClass() != o.getClass()) return false;
-
-            LegacySize that = (LegacySize) o;
-
-            return new EqualsBuilder()
-                    .append(primarySizeIndex, that.primarySizeIndex)
-                    .append(secondarySizeIndex, that.secondarySizeIndex)
-                    .append(primarySizeRange, that.primarySizeRange)
-                    .append(secondarySizeRange, that.secondarySizeRange)
-                    .isEquals();
-        }
-
-        @Override
-        public int hashCode() {
-            return new HashCodeBuilder(17, 37)
-                    .append(primarySizeRange)
-                    .append(primarySizeIndex)
-                    .append(secondarySizeRange)
-                    .append(secondarySizeIndex)
-                    .toHashCode();
-        }
-
-        @Override
-        public String toString() {
-            return new ToStringBuilder(this)
-                    .append("primarySizeRange", primarySizeRange)
-                    .append("primarySizeIndex", primarySizeIndex)
-                    .append("secondarySizeRange", secondarySizeRange)
-                    .append("secondarySizeIndex", secondarySizeIndex)
-                    .toString();
         }
     }
 
