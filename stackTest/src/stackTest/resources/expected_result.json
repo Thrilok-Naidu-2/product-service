@@ -45,6 +45,15 @@
     "season": "Spring",
     "year": "2014"
   },
+  "suppliers": {
+    "supplierID": "M09664",
+    "factories":[
+      {
+        "factoryID": "1000003478",
+        "primaryFactory": false
+      }
+    ]
+  },
   "productLife": {
     "periodIndicator": "Day",
     "totalShelfLife": "0"

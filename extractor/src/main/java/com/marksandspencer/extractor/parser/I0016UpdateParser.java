@@ -13,6 +13,7 @@ import com.marksandspencer.extractor.domain.persistence.ProductSeason;
 import com.marksandspencer.extractor.domain.persistence.StoreDisplaySales;
 import com.marksandspencer.extractor.domain.persistence.StoreDisplaySales.DisplayMethod;
 import com.marksandspencer.extractor.domain.persistence.StrokeDescription;
+import com.marksandspencer.extractor.domain.persistence.Supplier;
 import com.marksandspencer.extractor.domain.persistence.Tax;
 import com.marksandspencer.extractor.domain.persistence.Version;
 import com.marksandspencer.helper.product.ParserUtils;
@@ -28,6 +29,7 @@ import org.springframework.stereotype.Component;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -74,6 +76,7 @@ public class I0016UpdateParser {
             product.setGroups(productGroups);
             product.setStoreDisplaySales(storeDisplaySales);
             product.setFreshChilled(freshChilled);
+            product.setSuppliers(createSuppliers(article));
             // validate
             return product;
         } catch (Exception e) {
@@ -228,7 +231,6 @@ public class I0016UpdateParser {
         product.setDemandPlanning(parseDemandPlanning(article.getSite()));
         product.setStrokeDesc(createStrokeDescriptions(article));
         product.setSuspendedDate(createSuspendedDate(article));
-
         if (StringUtils.isNotBlank(article.getTotalShelfLife())) {
             product.setProductLife(createProductLife(article));
         }
@@ -815,5 +817,37 @@ public class I0016UpdateParser {
 
     private boolean isServiceWarranty(final String serviceWarranty) {
         return ProductConstants.SERVICE_WARRANTY_APPLICABLE.equals(trimField(serviceWarranty));
+    }
+
+    private List<Supplier> createSuppliers(final I0016Message.Article article) {
+        final List<I0016Message.Vendor> vendorList = article.getVendorList();
+        if (vendorList == null || vendorList.isEmpty()) {
+            return Collections.EMPTY_LIST;
+        }
+        //Group vendorList by vendorID
+        final Map<String, List<I0016Message.Vendor>> map = vendorList.stream()
+                .filter(Objects::nonNull)
+                .filter(this::isValidVendor)
+                .collect(Collectors.groupingBy(vendor -> vendor.getVendorNo().trim()));
+        return map.values().stream().map(this::parseSupplier).collect(Collectors.toList());
+    }
+
+    private Supplier parseSupplier(final List<I0016Message.Vendor> vendorList) {
+        final Supplier supplier = new Supplier();
+        supplier.setSupplierID(vendorList.get(0).getVendorNo().trim());
+        supplier.setFactories(vendorList.stream().map(this::parseSupplierFactory).collect(Collectors.toList()));
+        return supplier;
+    }
+
+    private Supplier.Factory parseSupplierFactory(final I0016Message.Vendor vendor) {
+        final Supplier.Factory factory = new Supplier.Factory();
+        factory.setFactoryID(vendor.getFactoryNo().trim());
+        // If RegVendorFlag comes as "X" or x set as true , else set as false
+        factory.setPrimaryFactory(vendor.getRegVendorFlag() != null && vendor.getRegVendorFlag().trim().equalsIgnoreCase("X"));
+        return factory;
+    }
+
+    private boolean isValidVendor(I0016Message.Vendor vendor) {
+        return !(isBlank(vendor.getVendorNo()) || isBlank(vendor.getFactoryNo()));
     }
 }

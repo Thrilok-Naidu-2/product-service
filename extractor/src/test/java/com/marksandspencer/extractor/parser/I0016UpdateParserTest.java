@@ -555,10 +555,14 @@ public class I0016UpdateParserTest {
 		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
 		// This message has no reference to any demand planning attributes so empty list at least is expected.
 		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setSite(null);
+		//setting vendor list as null and expecting suppliers list as empty.
+		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setVendorList(null);
 
 		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
 
 		assertEquals(0, resultProductList.get(0).getDemandPlanning().size());
+
+		assertEquals(0, resultProductList.get(0).getSuppliers().size());
 	}
 
 	@Test
@@ -1423,9 +1427,9 @@ public class I0016UpdateParserTest {
 		validateCouponAccepted(EMPTY_STRING, false);
 	}
 
-	public void validateCouponAccepted(final String couponAcceptInd , final boolean expectedCouponAccepted ) {
+	public void validateCouponAccepted(final String couponAcceptInd, final boolean expectedCouponAccepted) {
 		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
-        sapMessage.getPayload().getArticleHeader().getArticle().get(0).setDisplayMethod("S");
+		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setDisplayMethod("S");
 		List<I0016Message.Pos> posList = new ArrayList<I0016Message.Pos>();
 		I0016Message.Pos pos = new I0016Message.Pos();
 		pos.setCouponAcceptInd(couponAcceptInd);
@@ -1439,18 +1443,18 @@ public class I0016UpdateParserTest {
 
 	@Test
 	public void shouldSetServiceWarrantyTrueForValidServiceWarranty() {
-		validateServiceWarranty(ProductConstants.SERVICE_WARRANTY_APPLICABLE , true);
-		validateServiceWarranty(" 01 " , true);
+		validateServiceWarranty(ProductConstants.SERVICE_WARRANTY_APPLICABLE, true);
+		validateServiceWarranty(" 01 ", true);
 	}
 
 	@Test
 	public void shouldSetServiceWarrantyFalseForInValidServiceWarranty() {
-		validateServiceWarranty(SERVICE_WARRANTY_NOT_APPLICABLE , false);
-		validateServiceWarranty(null , false);
-		validateServiceWarranty(EMPTY_STRING , false);
+		validateServiceWarranty(SERVICE_WARRANTY_NOT_APPLICABLE, false);
+		validateServiceWarranty(null, false);
+		validateServiceWarranty(EMPTY_STRING, false);
 	}
 
-	public void validateServiceWarranty(final String serviceWarranty , final boolean expectedServiceWarranty) {
+	public void validateServiceWarranty(final String serviceWarranty, final boolean expectedServiceWarranty) {
 		final I0016Message message = I0016MessageCreator.createBareMinimumI0016Message();
 		message.getPayload().getArticleHeader().getArticle().get(0).setDisplayMethod("U");
 		List<I0016Message.Pos> posList = new ArrayList<I0016Message.Pos>();
@@ -1463,4 +1467,55 @@ public class I0016UpdateParserTest {
 		final List<Product> resultProductList = i0016UpdateParser.parseMessage(message);
 		assertThat(resultProductList.get(0).getStoreDisplaySales().isServiceWarranty(), is(expectedServiceWarranty));
 	}
+
+	@Test
+	public void shouldSetSuppliers() {
+		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
+		final List<I0016Message.Vendor> vendorList = I0016MessageCreator.createValidVendorList();
+		//this will set 3 valid vendors and expecting 3 suppliers as output
+		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setVendorList(vendorList);
+
+		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
+
+		assertEquals(3, resultProductList.get(0).getSuppliers().size());
+	}
+
+	@Test
+	public void shouldNotSetSupplierWithOutRequiredFields() {
+		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
+		final List<I0016Message.Vendor> vendorList = I0016MessageCreator.createInValidVendorList();
+		//this will set invalid valid vendor details and expecting empty supplier list as output
+		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setVendorList(vendorList);
+
+		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
+
+		assertEquals(0, resultProductList.get(0).getSuppliers().size());
+	}
+
+	@Test
+	public void shouldSetPrimaryFactoryFalse() {
+		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
+		final I0016Message.Article article = I0016MessageCreator.createBareMinimumArticle();
+		final List<I0016Message.Vendor> vendorList = I0016MessageCreator.createFactoryListSetFalse();
+		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setVendorList(vendorList);
+
+		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
+		resultProductList.stream()
+				.map(product -> product.getSuppliers().get(0).getFactories().get(0).isPrimaryFactory())
+				.forEach(org.junit.Assert::assertFalse);
+	}
+
+	@Test
+	public void shouldSetPrimaryFactoryTrue() {
+		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
+		final I0016Message.Article article = I0016MessageCreator.createBareMinimumArticle();
+		final List<I0016Message.Vendor> vendorList = I0016MessageCreator.createFactoryListSetTrue();
+		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setVendorList(vendorList);
+
+		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
+		resultProductList.stream()
+				.map(product -> product.getSuppliers().get(0).getFactories().get(0).isPrimaryFactory())
+				.forEach(org.junit.Assert::assertTrue);
+	}
+
 }

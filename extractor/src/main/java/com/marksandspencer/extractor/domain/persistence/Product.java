@@ -54,7 +54,8 @@ import java.util.Map;
         "strokeDesc",
         "storeDisplaySales",
         "freshChilled",
-        "suspendedDate"
+        "suspendedDate",
+        "suppliers"
         })
 // This is the annotation for MongoDB
 @Document(collection = "#{applicationConfig.getCollectionName()}")
@@ -186,6 +187,9 @@ public class Product {
 
     @JsonProperty
     private FreshChilled freshChilled;
+
+    @JsonProperty
+    private List<Supplier> suppliers;
 
     public String getProductId() {
         return productId;
@@ -475,6 +479,14 @@ public class Product {
         this.baseTradeItemFormat = baseTradeItemFormat;
     }
 
+    public List<Supplier> getSuppliers() {
+        return suppliers;
+    }
+
+    public void setSuppliers(final List<Supplier> suppliers) {
+        this.suppliers = suppliers;
+    }
+
     @Override
     public boolean equals(final Object o) {
         if (this == o) {
@@ -523,6 +535,7 @@ public class Product {
                 .append(strokeDesc, product.strokeDesc)
                 .append(storeDisplaySales, product.storeDisplaySales)
                 .append(freshChilled, product.freshChilled)
+                .append(suppliers, product.suppliers)
                 .isEquals();
     }
 
@@ -564,6 +577,7 @@ public class Product {
                 .append(strokeDesc)
                 .append(storeDisplaySales)
                 .append(freshChilled)
+                .append(suppliers)
                 .toHashCode();
     }
 
@@ -606,6 +620,7 @@ public class Product {
                 .append("strokeDesc", strokeDesc)
                 .append("storeDisplaySales", storeDisplaySales)
                 .append("freshChilled", freshChilled)
+                .append("suppliers", suppliers)
                 .toString();
     }
 

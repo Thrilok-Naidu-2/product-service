@@ -776,6 +776,45 @@
           "required": [
             "commodityCode"
           ]
+        },
+        "suppliers": {
+          "description": "Suppliers of the Product.",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "supplierID": {
+                "description": "Supplier of the Product. Mapping  I0016/ArticleHeader/Article/Vendor/VendorNo",
+                "type": "string",
+                "maxLength": 10
+              },
+              "factories": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "factoryID": {
+                      "description": "Used in the supplier has multiple factories that could deliver the product. Mapping  I0016/ArticleHeader/Article/Vendor/Factory",
+                      "type": "string",
+                      "maxLength": 10
+                    },
+                    "primaryFactory": {
+                      "description": "Defines the primary supplier and factory. Mapping  I0016/ArticleHeader/Article/Vendor/RegVendorFlag. True if value is 'X' or'x' else false",
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "factoryID",
+                    "primaryFactory"
+                  ]
+                }
+              }
+            },
+            "required": [
+              "supplierID",
+              "factories"
+            ]
+          }
         }
       }
     }
@@ -876,6 +915,9 @@
         },
         "customs": {
           "$ref": "#/definitions/product/definitions/customs"
+        },
+        "suppliers": {
+          "$ref": "#/definitions/product/definitions/suppliers"
         }
       },
       "required": [
