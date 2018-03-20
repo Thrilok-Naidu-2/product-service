@@ -32,10 +32,10 @@ public class I0022MessageUnmarshaller {
 		try {
 			tracer.start(traceMessage);
 
-			I0022Message i0160Message = (I0022Message) xStream.fromXML(message.getText());
+			I0022Message i0022Message = (I0022Message) xStream.fromXML(message.getText());
 
 			tracer.end(traceMessage);
-			return i0160Message;
+			return i0022Message;
 		} catch (Exception exception) {
 			tracer.failed(traceMessage, exception);
 			throw exception;
