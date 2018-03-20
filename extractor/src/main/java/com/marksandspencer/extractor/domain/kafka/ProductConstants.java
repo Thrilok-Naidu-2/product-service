@@ -141,6 +141,10 @@ public class ProductConstants {
 
     public static final String UoM_DIS = "DIS";
 
+    public static final String UoM_OUTER = "O0*";
+
+    public static final String UoM_INNER = "I0*";
+
 }
 
 /* For INFO Barcode Cats

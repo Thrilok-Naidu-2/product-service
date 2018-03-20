@@ -856,9 +856,9 @@ public class I0016UpdateParser {
         ProductPackEnums.TradeItemFormat tradeItemFormat = ProductPackEnums.TradeItemFormat.NOT_DEFINED;
         if (uomName.equals(ProductConstants.UoM_DIS)) {
             tradeItemFormat = ProductPackEnums.TradeItemFormat.DISPLAY_PACK;
-        } else if (uomName.matches("O0*")) {
+        } else if (uomName.matches(ProductConstants.UoM_OUTER)) {
             tradeItemFormat = ProductPackEnums.TradeItemFormat.OUTER_PACK;
-        } else if (uomName.matches("I0*")) {
+        } else if (uomName.matches(ProductConstants.UoM_INNER)) {
             tradeItemFormat = ProductPackEnums.TradeItemFormat.INNER_PACK;
         }
         return tradeItemFormat;
