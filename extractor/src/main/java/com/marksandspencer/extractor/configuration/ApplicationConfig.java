@@ -33,6 +33,9 @@ public class ApplicationConfig extends WebMvcConfigurerAdapter {
 	@Value("${spring.data.mongodb.collectionName}")
 	private String collectionName;
 
+	@Value("${spring.data.mongodb.packCollectionName}")
+	private String packCollectionName;
+
 	@Value("${spring.data.mongodb.maxConnectionIdleTimeInMs}")
 	private int maxConnectionIdleTimeInMs;
 
@@ -59,6 +62,14 @@ public class ApplicationConfig extends WebMvcConfigurerAdapter {
 
 	public void setCollectionName(final String collectionName) {
 		this.collectionName = collectionName;
+	}
+
+	public String getPackCollectionName() {
+		return packCollectionName;
+	}
+
+	public void setPackCollectionName(final String packCollectionName) {
+		this.packCollectionName = packCollectionName;
 	}
 
 	@Bean

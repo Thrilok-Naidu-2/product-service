@@ -862,7 +862,7 @@
                     <Function>005</Function>
                     <UoM>I01</UoM>
                     <UoMISO>I01</UoMISO>
-                    <UoMToBaseUoMNumerator>1</UoMToBaseUoMNumerator>
+                    <UoMToBaseUoMNumerator>2</UoMToBaseUoMNumerator>
                     <UoMToBaseUoMDenominator>1</UoMToBaseUoMDenominator>
                     <Length>360.000</Length>
                     <Width>640.000</Width>
