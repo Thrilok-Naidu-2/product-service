@@ -108,7 +108,7 @@ public class I0016UpdateParser {
             product.setGroups(productGroups);
             product.setStoreDisplaySales(storeDisplaySales);
             product.setFreshChilled(freshChilled);
-            product.setColour(colourList);
+            product.setColours(colourList);
             product.setLegacySize(legacySize);
             // validate
             return product;
@@ -952,12 +952,12 @@ public class I0016UpdateParser {
             return null;
         }
         final LegacySize legacySize = new LegacySize();
-        legacySize.setPrimarySizeRange((String) commonUtils.requiredFieldConversion(trimField(article.getPrimSizeRange()), "PrimSizeRange"));
-        legacySize.setPrimarySizeIndex((Integer) commonUtils.requiredFieldConversion(trimField(article.getPrimarySizeIndex()), "PrimSizeIndex", Integer.class));
-        legacySize.setSecondarySizeRange(StringUtils.isNotBlank(article.getSecSizeRange()) ? trimField(article.getSecSizeRange()) : null);
+        legacySize.setPrimarySizeRange((String) commonUtils.requiredFieldConversion(article.getPrimSizeRange(), "PrimSizeRange"));
+        legacySize.setPrimarySizeIndex((Integer) commonUtils.requiredFieldConversion(article.getPrimarySizeIndex(), "PrimSizeIndex", Integer.class));
+        legacySize.setSecondarySizeRange(StringUtils.isNotBlank(article.getSecSizeRange()) ? article.getSecSizeRange() : null);
 
         if (StringUtils.isNotBlank(article.getSecondarySizeIndex())) {
-            legacySize.setSecondarySizeIndex(convertToInteger(trimField(article.getSecondarySizeIndex())));
+            legacySize.setSecondarySizeIndex(convertToInteger(article.getSecondarySizeIndex()));
         }
         return legacySize;
     }

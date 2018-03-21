@@ -276,7 +276,7 @@
             "primarySizeIndex"
           ]
         },
-        "colour": {
+        "colours": {
           "type": "array",
           "items": {
             "type": "object",
@@ -924,8 +924,8 @@
         "legacySize": {
           "$ref": "#/definitions/product/definitions/legacySize"
         },
-        "colour": {
-          "$ref": "#/definitions/product/definitions/colour"
+        "colours": {
+          "$ref": "#/definitions/product/definitions/colours"
         },
         "ecomExclusive": {
           "$ref": "#/definitions/product/definitions/ecomExclusive"

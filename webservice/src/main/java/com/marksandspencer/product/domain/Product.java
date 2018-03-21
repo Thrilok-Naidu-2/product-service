@@ -44,7 +44,7 @@ import java.util.List;
         "consumerInformation",
         "size",
         "legacySize",
-        "colour",
+        "colours",
         "ecomExclusive",
         "season",
         "productLife",
@@ -131,7 +131,6 @@ public class Product {
     @JsonProperty
     private LegacySize legacySize;
 
-    @JsonProperty("colour")
     private List<Colour> colours;
 
     @JsonProperty
@@ -423,13 +422,14 @@ public class Product {
         this.legacySize = legacySize;
     }
 
-    public List<Colour> getColour() {
+    public List<Colour> getColours() {
         return colours;
     }
 
-    public void setColour(List<Colour> colour) {
-        this.colours = colour;
+    public void setColours(List<Colour> colours) {
+        this.colours = colours;
     }
+
 
     @Override
     public boolean equals(final Object o) {

@@ -45,7 +45,7 @@ import java.util.Map;
         "productDescriptions",
         "size",
         "legacySize",
-        "colour",
+        "colours",
         "isEcomExclusive",
         "season",
         "baseTradeItemFormat",
@@ -159,7 +159,6 @@ public class Product {
     @JsonProperty
     private LegacySize legacySize;
 
-    @JsonProperty("colour")
     private List<Colour> colours;
 
     @JsonProperty
@@ -483,12 +482,12 @@ public class Product {
         this.baseTradeItemFormat = baseTradeItemFormat;
     }
 
-    public List<Colour> getColour() {
+    public List<Colour> getColours() {
         return colours;
     }
 
-    public void setColour(List<Colour> colour) {
-        this.colours = colour;
+    public void setColours(List<Colour> colours) {
+        this.colours = colours;
     }
 
     public LegacySize getLegacySize() {

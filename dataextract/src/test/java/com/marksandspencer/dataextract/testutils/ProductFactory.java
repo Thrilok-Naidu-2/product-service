@@ -240,7 +240,7 @@ public class ProductFactory {
 		descriptionList.add(colourDescription);
 		colour.setDescriptions(descriptionList);
 		colourList.add(colour);
-		product.setColour(colourList);
+		product.setColours(colourList);
 		return product;
 	}
 }

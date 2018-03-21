@@ -48,7 +48,7 @@
         "secondarySizeRange": "S2",
         "secondarySizeIndex": 0
       },
-      "colour": [
+      "colours": [
         {
           "chart": "MandS",
           "code": "Y0",
@@ -298,9 +298,9 @@
         "primarySizeRange": "R2",
         "primarySizeIndex": 1,
         "secondarySizeRange": "S2",
-        "secondarySizeIndex": 0
+        "secondarySizeIndex": 2
       },
-      "colour": [
+      "colours": [
         {
           "chart": "MandS",
           "code": "Y0",

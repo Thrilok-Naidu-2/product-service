@@ -335,11 +335,11 @@ public class MessageProcessingAcceptanceTest {
         sendAndProcessSingleMessage(FILE_NAME_COLOUR);
 
         Product product = products.get(0);
-        Colour colour =  products.get(0).getColour().get(0);
+        Colour colour =  products.get(0).getColours().get(0);
 
         assertEquals("Y0", product.getColourCode());
         assertEquals("BLACK", product.getColourDesc());
-        assertEquals(1, product.getColour().size());
+        assertEquals(1, product.getColours().size());
         assertEquals(ProductEnums.ColourChart.MANDS, colour.getChart());
         assertEquals("Y0", colour.getCode());
         assertEquals("BLACK", colour.getDescriptions().get(0).getDescription());

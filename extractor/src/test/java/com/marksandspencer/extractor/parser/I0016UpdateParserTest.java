@@ -28,7 +28,6 @@ import java.util.List;
 
 import static com.marksandspencer.utils.logging.LoggingConstants.INSTANT_NOT_DEFINED;
 import static com.marksandspencer.utils.logging.LoggingConstants.LOCAL_DATE_NOT_DEFINED;
-import static com.marksandspencer.utils.logging.LoggingConstants.STRING_NOT_DEFINED;
 import static org.hamcrest.Matchers.is;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
@@ -1497,7 +1496,7 @@ public class I0016UpdateParserTest {
 		article.setColourDesc(("BLACK"));
 
 		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
-		assertNull(resultProductList.get(0).getColour());
+		assertNull(resultProductList.get(0).getColours());
 
 	}
 
@@ -1509,7 +1508,7 @@ public class I0016UpdateParserTest {
 		article.setColourDesc(("BLACK"));
 
 		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
-		final Colour colour = resultProductList.get(0).getColour().get(0);
+		final Colour colour = resultProductList.get(0).getColours().get(0);
 
 		assertThat(colour.getChart(), is(ProductEnums.ColourChart.MANDS));
 		assertThat(colour.getCode(), is("Y0"));
