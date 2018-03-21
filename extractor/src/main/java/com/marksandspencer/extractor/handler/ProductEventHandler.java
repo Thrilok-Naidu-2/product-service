@@ -38,7 +38,7 @@ public class ProductEventHandler {
 
     private static final String version = "v1/";
 
-    private static final String EVENT_SCHEMA_VERSION = "v1";
+    private static final String EVENT_SCHEMA_VERSION = "1.0";
 
     @Value("${kafka.handler.baseProductUrl}")
     private String baseUrl;
