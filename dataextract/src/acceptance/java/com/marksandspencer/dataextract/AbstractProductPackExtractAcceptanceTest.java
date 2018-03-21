@@ -16,7 +16,6 @@ import io.restassured.parsing.Parser;
 import io.restassured.response.ValidatableResponse;
 import org.junit.After;
 import org.junit.Before;
-import org.junit.Ignore;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -88,7 +87,9 @@ public abstract class AbstractProductPackExtractAcceptanceTest {
 
     protected static final String TEST_ID_BASE = "0000";
 
-    protected static final String PRODUCT_PACK_ID_BASE = TEST_ID_BASE + "1";
+    protected static final String PRODUCT_PACK_ID_BASE = TEST_ID_BASE + "0000000000000000001";
+
+    protected static final String PRODUCT_ID_BASE = TEST_ID_BASE + "002";
 
 
     @LocalServerPort
@@ -194,8 +195,6 @@ public abstract class AbstractProductPackExtractAcceptanceTest {
         sendExtractRequestAndAssertCompletedResponse();
     }
 
-    // Being ignore until I clarify the schema
-    @Ignore
     @Test
     public void shouldProvideValidBlobUrlInCompletedMessage() throws UnsupportedEncodingException {
         givenFirstExtract();
@@ -257,19 +256,20 @@ public abstract class AbstractProductPackExtractAcceptanceTest {
     }
 
     private void createTestProductPacks() {
-        createTestProductPacks(NUM_OF_PRODUCT_PACKS, PRODUCT_PACK_ID_BASE, productPacks);
+        createTestProductPacks(NUM_OF_PRODUCT_PACKS, PRODUCT_ID_BASE, PRODUCT_PACK_ID_BASE, productPacks);
     }
 
-    private void createTestProductPacks(int number, String idBase, Collection<ProductPack> testProductPacks) {
+    private void createTestProductPacks(int number, String productIdBase, String productPackIdBase, Collection<ProductPack> testProductPacks) {
         for (int index = 0; index < number; index++) {
-            ProductPack testProductPack = createTestProductPack(idBase + (index + 1));
+            ProductPack testProductPack = createTestProductPack(productIdBase + (index + 1), productPackIdBase + (index + 1));
             testProductPacks.add(testProductPack);
         }
     }
 
-    private ProductPack createTestProductPack(String id) {
+    private ProductPack createTestProductPack(String productId, String productPackId) {
         ProductPack testProductPack = ProductPackFactory.getDefaultProductPack();
-        testProductPack.setProductId(id);
+        testProductPack.setProductId(productId);
+        testProductPack.setPackID(productPackId);
         productPackRepository.save(testProductPack);
         return testProductPack;
     }
