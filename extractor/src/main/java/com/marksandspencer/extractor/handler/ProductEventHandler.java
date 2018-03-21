@@ -1,5 +1,6 @@
 package com.marksandspencer.extractor.handler;
 
+import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 import com.fasterxml.jackson.databind.node.POJONode;
@@ -20,6 +21,7 @@ import org.springframework.stereotype.Component;
 
 import java.util.HashMap;
 import java.util.Map;
+import java.util.UUID;
 
 @Component
 public class ProductEventHandler {
@@ -35,6 +37,8 @@ public class ProductEventHandler {
     private static final String pathToProduct = "id/";
 
     private static final String version = "v1/";
+
+    private static final String EVENT_SCHEMA_VERSION = "v1";
 
     @Value("${kafka.handler.baseProductUrl}")
     private String baseUrl;
@@ -70,9 +74,13 @@ public class ProductEventHandler {
     }
 
     protected ProductUpdateEvent buildUpdateEvent(final Product product , final Product existingProduct) {
+        UUID eventId = UUID.randomUUID();
+
         final ProductUpdateEvent event = new ProductUpdateEvent();
+        event.setEventId(eventId.toString());
         event.setEventTime(generateEventTime());
         event.setEventType(UPDATE_EVENT_TYPE);
+        event.setVersion(EVENT_SCHEMA_VERSION);
 
         final EventMetaData eventMetaData = new EventMetaData();
         eventMetaData.setEventMessage(UPDATE_EVENT_MESSAGE);
@@ -108,6 +116,7 @@ public class ProductEventHandler {
     protected void emitUpdateEvent(final ProductUpdateEvent event) {
 
         final ObjectMapper mapper = new ObjectMapper();
+        mapper.setSerializationInclusion(JsonInclude.Include.NON_NULL);
         try {
 
 
