@@ -621,6 +621,12 @@ public class Product {
         @JsonProperty
         private LocalDate activationDate;
 
+        @JsonProperty
+        private String salesProfile;
+
+        @JsonProperty
+        private String salesProfileDesc;
+
         public String getCountry() {
             return country;
         }
@@ -645,12 +651,26 @@ public class Product {
             this.activationDate = activationDate;
         }
 
+        public String getSalesProfile() {
+            return salesProfile; }
+
+        public void setSalesProfile(String salesProfile) {
+            this.salesProfile = salesProfile; }
+
+        public String getSalesProfileDesc() {
+            return salesProfileDesc; }
+
+        public void setSalesProfileDesc(String salesProfileDesc) {
+            this.salesProfileDesc = salesProfileDesc; }
+
         @Override
         public String toString() {
             final StringBuffer sb = new StringBuffer("DemandPlanning{");
             sb.append("country='").append(country).append('\'');
             sb.append(", demandPlanningStatus=").append(demandPlanningStatus);
             sb.append(", activationDate=").append(activationDate);
+            sb.append(", salesProfile='").append(salesProfile).append('\'');
+            sb.append(", salesProfileDesc='").append(salesProfileDesc).append('\'');
             sb.append('}');
             return sb.toString();
         }

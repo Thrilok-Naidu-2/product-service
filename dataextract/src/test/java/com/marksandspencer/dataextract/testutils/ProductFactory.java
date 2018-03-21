@@ -108,6 +108,8 @@ public class ProductFactory {
 		demandPlanning.setActivationDate(ACTIVATION_DATE);
 		demandPlanning.setCountry("GB");
 		demandPlanning.setStatus(ProductEnums.Status.ACTIVE);
+		demandPlanning.setSalesProfile("2590");
+		demandPlanning.setSalesProfileDesc("MEALS");
 		product.setDemandPlanning(Collections.singletonList(demandPlanning));
 
 		final Product.ConsumerInformation consumerInformation = new Product.ConsumerInformation();

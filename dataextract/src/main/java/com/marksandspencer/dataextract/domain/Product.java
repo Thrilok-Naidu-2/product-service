@@ -528,6 +528,10 @@ public class Product {
         @JsonSerialize(using = CustomLocalDateIsoSerializer.class)
         private LocalDate activationDate;
 
+        private String salesProfile;
+
+        private String salesProfileDesc;
+
         public String getCountry() {
             return country;
         }
@@ -552,6 +556,22 @@ public class Product {
             this.activationDate = activationDate;
         }
 
+        public String getSalesProfile() {
+            return salesProfile;
+        }
+
+        public void setSalesProfile(String salesProfile) {
+            this.salesProfile = salesProfile;
+        }
+
+        public String getSalesProfileDesc() {
+            return salesProfileDesc;
+        }
+
+        public void setSalesProfileDesc(String salesProfileDesc) {
+            this.salesProfileDesc = salesProfileDesc;
+        }
+
         @Override
         public boolean equals(final Object o) {
             if (this == o) return true;
@@ -564,6 +584,8 @@ public class Product {
                     .append(country, that.country)
                     .append(status, that.status)
                     .append(activationDate, that.activationDate)
+                    .append(salesProfile, that.salesProfile)
+                    .append(salesProfileDesc, that.salesProfileDesc)
                     .isEquals();
         }
 
@@ -573,6 +595,8 @@ public class Product {
                     .append(country)
                     .append(status)
                     .append(activationDate)
+                    .append(salesProfile)
+                    .append(salesProfileDesc)
                     .toHashCode();
         }
 
@@ -582,6 +606,8 @@ public class Product {
             sb.append("country='").append(country).append('\'');
             sb.append(", status=").append(status);
             sb.append(", activationDate=").append(activationDate);
+            sb.append(", salesProfile='").append(salesProfile).append('\'');
+            sb.append(", salesProfileDesc='").append(salesProfileDesc).append('\'');
             sb.append('}');
             return sb.toString();
         }
