@@ -130,6 +130,7 @@ public class ProductPack {
 				+ '}';
 
 	}
+
 	public static class PackVersion {
 
 		@JsonProperty
