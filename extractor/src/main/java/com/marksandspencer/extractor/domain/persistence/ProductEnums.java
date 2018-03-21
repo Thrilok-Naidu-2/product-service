@@ -518,4 +518,50 @@ public class ProductEnums {
 			return this.value;
 		}
 	}
+
+	public enum ColourChart {
+		MANDS("MandS"),
+		NOT_DEFINED(ProductEnums.NOT_DEFINED);
+
+		private String value;
+
+		private static final Map<String, ColourChart> CONSTANTS = new HashMap<String, ColourChart>(2);
+
+		static {
+			for (ColourChart c : values()) {
+				CONSTANTS.put(c.value, c);
+			}
+		}
+
+		ColourChart(final String value) {
+			this.value = value;
+		}
+
+		/**
+		 * Map the string values of ColourChart types to the enum.
+		 *
+		 * @param value
+		 * 		string name of the state
+		 * @return State enum matching the ColourChart type
+		 */
+		@JsonCreator
+		public static ColourChart fromValue(final String value) {
+			final ColourChart constant = CONSTANTS.get(value);
+			if (constant == null) {
+				throw new IllegalArgumentException(value);
+			} else {
+				return constant;
+			}
+		}
+
+		@JsonValue
+		public String value() {
+			return value;
+		}
+
+		@Override
+		public String toString() {
+			return value;
+		}
+	}
 }

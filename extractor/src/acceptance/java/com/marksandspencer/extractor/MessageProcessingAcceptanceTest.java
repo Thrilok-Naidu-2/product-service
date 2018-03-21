@@ -1,7 +1,10 @@
 package com.marksandspencer.extractor;
 
 import com.marksandspencer.extractor.domain.kafka.I0016Message;
+import com.marksandspencer.extractor.domain.persistence.Colour;
+import com.marksandspencer.extractor.domain.persistence.LegacySize;
 import com.marksandspencer.extractor.domain.persistence.Product;
+import com.marksandspencer.extractor.domain.persistence.ProductEnums;
 import com.marksandspencer.extractor.domain.persistence.ProductPack;
 import com.marksandspencer.extractor.kafka.Listener;
 import com.marksandspencer.extractor.parser.KafkaMessageParser;
@@ -74,6 +77,10 @@ public class MessageProcessingAcceptanceTest {
     private static final String FILE_NAME_MISSING_AUDIT_PARAMS = "sample-product-missing-audit-params.xml";
 
     private static final String FILE_NAME_NO_INTEGRATION_EXTENSION = "sample-product-missing-audit-params-and-integration-extension.xml";
+
+    private static final String FILE_NAME_LEGACY_SIZE = "sample-product-legacysize.xml";
+
+    private static final String FILE_NAME_COLOUR = "sample-product-colour.xml";
 
     private static final String DEFAULT_MESSAGE_ID = "58C5FE66B1B62510E10080000A9020E8";
 
@@ -311,6 +318,41 @@ public class MessageProcessingAcceptanceTest {
         sendAndProcessDefaultMessage();
 
         assertEquals(DEFAULT_CREATED_ON, products.get(0).getCreatedOn());
+    }
+
+    @Test
+    public void shouldSetSizeAndLegacySizeFieldsFromMessage() throws InterruptedException {
+        sendAndProcessSingleMessage(FILE_NAME_LEGACY_SIZE);
+
+        Product product = products.get(0);
+        Product.Size size  = product.getSize();
+        LegacySize legacySize = product.getLegacySize();
+
+        assertEquals("1SIZE", size.getPrimarySizeDesc());
+        assertEquals(2, size.getPrimarySizePosition());
+        assertEquals("2SIZE", size.getSecondarySizeDesc());
+        assertEquals(3, size.getSecondarySizePosition());
+        assertEquals("R2", legacySize.getPrimarySizeRange());
+        assertEquals(2, legacySize.getPrimarySizeIndex());
+        assertEquals("P2", legacySize.getSecondarySizeRange());
+        assertEquals(Integer.valueOf(3), legacySize.getSecondarySizeIndex());
+
+    }
+
+    @Test
+    public void shouldSetColourDescriptionFieldsFromMessage() throws InterruptedException {
+        sendAndProcessSingleMessage(FILE_NAME_COLOUR);
+
+        Product product = products.get(0);
+        Colour colour =  products.get(0).getColours().get(0);
+
+        assertEquals("Y0", product.getColourCode());
+        assertEquals("BLACK", product.getColourDesc());
+        assertEquals(1, product.getColours().size());
+        assertEquals(ProductEnums.ColourChart.MANDS, colour.getChart());
+        assertEquals("Y0", colour.getCode());
+        assertEquals("BLACK", colour.getDescriptions().get(0).getDescription());
+        assertEquals("EN", colour.getDescriptions().get(0).getLanguage());
     }
 
     @Test
