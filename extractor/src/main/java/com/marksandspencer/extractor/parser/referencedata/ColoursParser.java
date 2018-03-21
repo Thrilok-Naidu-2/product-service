@@ -19,6 +19,7 @@ import org.springframework.stereotype.Component;
 
 import java.time.Instant;
 import java.util.List;
+import java.util.Objects;
 import java.util.stream.Stream;
 
 import static com.marksandspencer.extractor.domain.persistence.referencedata.ReferenceDataType.COLOUR;
@@ -49,7 +50,7 @@ public class ColoursParser implements ReferenceDataParser<ColourGroup> {
 
 			List<CharacteristicsBasicData> basicData = i0022MessageUtils.getBasicData(i0022Message);
 
-			List<ColourGroup> colourGroups = basicData.stream().flatMap(this::parseDocument).collect(toList());
+			List<ColourGroup> colourGroups = basicData.stream().flatMap(this::parseDocument).filter(Objects::nonNull).collect(toList());
 
 			setAuditParameters(colourGroups, i0022Message);
 
@@ -69,7 +70,7 @@ public class ColoursParser implements ReferenceDataParser<ColourGroup> {
 
 			List<CharacteristicsNode> nodes = i0022MessageUtils.getNodes(basicData);
 
-			return nodes.stream().map(this::parseColourGroup);
+			return nodes.stream().map(this::parseColourGroup).filter(Objects::nonNull);
 
 		} catch (Exception exception) {
 			throw new ReferenceDataParseException("Document parsing failed. " + basicData.info(), exception);

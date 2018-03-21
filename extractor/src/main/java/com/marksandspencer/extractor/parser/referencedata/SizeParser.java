@@ -19,6 +19,7 @@ import org.slf4j.LoggerFactory;
 
 import java.time.Instant;
 import java.util.List;
+import java.util.Objects;
 import java.util.stream.Stream;
 
 import static com.marksandspencer.extractor.parser.referencedata.I0022MessageUtils.required;
@@ -53,7 +54,7 @@ public abstract class SizeParser<T extends SizeCategory> implements ReferenceDat
 
 			List<CharacteristicsBasicData> basicData = i0022MessageUtils.getBasicData(i0022Message);
 
-			List<T> sizeCategories = basicData.stream().flatMap(this::parseDocument).collect(toList());
+			List<T> sizeCategories = basicData.stream().flatMap(this::parseDocument).filter(Objects::nonNull).collect(toList());
 
 			setAuditParameters(sizeCategories, i0022Message);
 
