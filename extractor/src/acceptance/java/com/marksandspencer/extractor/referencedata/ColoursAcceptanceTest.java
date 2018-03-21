@@ -13,8 +13,6 @@ public class ColoursAcceptanceTest extends AbstractReferenceDataAcceptanceTest<C
 
     private static final String I0022_COLOUR_DEFAULT = "referencedata/colour/messages/I0022-colour-default.xml";
 
-    private static final String I0022_COLOUR_DEFAULT_OTHER_MESSAGE_TYPE = "referencedata/colour/messages/I0022-colour-default-other-message-type.xml";
-
     private static final String I0022_COLOUR_DEFAULT_WITH_WHITESPACE = "referencedata/colour/messages/I0022-colour-default-with-whitespace.xml";
 
     private static final String I0022_COLOUR_GROUP_ADDED = "referencedata/colour/messages/I0022-colour-group-added.xml";
@@ -78,12 +76,6 @@ public class ColoursAcceptanceTest extends AbstractReferenceDataAcceptanceTest<C
         sendAndProcess(I0022_COLOUR_DEFAULT);
         assertResultsAreAs(RESULT_COLOUR_DEFAULT);
 
-    }
-
-    @Test
-    public void shouldAddColours_otherMessageType() throws Exception {
-        sendAndProcess(I0022_COLOUR_DEFAULT_OTHER_MESSAGE_TYPE);
-        assertResultsAreAs(RESULT_COLOUR_DEFAULT);
     }
 
     @Test

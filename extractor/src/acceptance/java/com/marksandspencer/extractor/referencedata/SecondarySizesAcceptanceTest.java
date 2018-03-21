@@ -13,8 +13,6 @@ public class SecondarySizesAcceptanceTest extends AbstractReferenceDataAcceptanc
 
     private static final String I0022_SECONDARY_SIZE_DEFAULT = "referencedata/size/secondary/messages/I022-secondary-size-default.xml";
 
-    private static final String I0022_SECONDARY_SIZE_DEFAULT_OTHER_MESSAGE_TYPE = "referencedata/size/secondary/messages/I022-secondary-size-default-other-message-type.xml";
-
     private static final String I0022_SECONDARY_SIZE_DEFAULT_WITH_WHITESPACE = "referencedata/size/secondary/messages/I022-secondary-size-default-with-whitespace.xml";
 
     private static final String I0022_SECONDARY_SIZE_CATEGORY_ADDED = "referencedata/size/secondary/messages/I022-secondary-size-category-added.xml";
@@ -76,12 +74,6 @@ public class SecondarySizesAcceptanceTest extends AbstractReferenceDataAcceptanc
 
     private void sendAndAssertDefaultMessage() throws Exception {
         sendAndProcess(I0022_SECONDARY_SIZE_DEFAULT);
-        assertResultsAreAs(RESULT_SECONDARY_SIZE_DEFAULT);
-    }
-
-    @Test
-    public void shouldAddSecondarySize_otherMessageType() throws Exception {
-        sendAndProcess(I0022_SECONDARY_SIZE_DEFAULT_OTHER_MESSAGE_TYPE);
         assertResultsAreAs(RESULT_SECONDARY_SIZE_DEFAULT);
     }
 

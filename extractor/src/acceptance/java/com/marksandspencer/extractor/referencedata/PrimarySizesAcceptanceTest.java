@@ -13,8 +13,6 @@ public class PrimarySizesAcceptanceTest extends AbstractReferenceDataAcceptanceT
 
     private static final String I0022_PRIMARY_SIZE_DEFAULT = "referencedata/size/primary/messages/I022-primary-size-default.xml";
 
-    private static final String I0022_PRIMARY_SIZE_DEFAULT_OTHER_MESSAGE_TYPE = "referencedata/size/primary/messages/I022-primary-size-default-other-message-type.xml";
-
     private static final String I0022_PRIMARY_SIZE_DEFAULT_WITH_WHITESPACE = "referencedata/size/primary/messages/I022-primary-size-default-with-whitespace.xml";
 
     private static final String I0022_PRIMARY_SIZE_CATEGORY_ADDED = "referencedata/size/primary/messages/I022-primary-size-category-added.xml";
@@ -76,12 +74,6 @@ public class PrimarySizesAcceptanceTest extends AbstractReferenceDataAcceptanceT
 
     private void sendAndAssertDefaultMessage() throws Exception {
         sendAndProcess(I0022_PRIMARY_SIZE_DEFAULT);
-        assertResultsAreAs(RESULT_PRIMARY_SIZE_DEFAULT);
-    }
-
-    @Test
-    public void shouldAddPrimarySize_otherMessageType() throws Exception {
-        sendAndProcess(I0022_PRIMARY_SIZE_DEFAULT_OTHER_MESSAGE_TYPE);
         assertResultsAreAs(RESULT_PRIMARY_SIZE_DEFAULT);
     }
 

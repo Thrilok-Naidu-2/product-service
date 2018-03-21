@@ -62,26 +62,17 @@ public class I0022Message {
 
     public static class Payload {
 
-        //TODO should be either this or the other
-        @XStreamAlias("ZMDE_NCHRMAS01")
+        @XStreamAlias("ZMDB_NCHRMAS01")
         private CharacteristicsStorage characteristicsStorage;
 
-        //TODO should be either this or the other
-        @XStreamAlias("ZMDB_NCHRMAS01")
-        private CharacteristicsStorage characteristicsStorageB;
-
-        //TODO temporary solution to handle both ZMDB_NCHRMAS01 and ZMDE_NCHRMAS01 since the example I0022 messages come with both value. Need to figure out (under discussion) what will be the final value and remove the duplicate logic.
         public CharacteristicsStorage getCharacteristicsStorage() {
-            return characteristicsStorage != null ? characteristicsStorage : characteristicsStorageB;
+            return characteristicsStorage;
         }
 
         public void setCharacteristicsStorage(final CharacteristicsStorage characteristicsStorage) {
             this.characteristicsStorage = characteristicsStorage;
         }
 
-        public void setCharacteristicsStorageB(final CharacteristicsStorage characteristicsStorageB) {
-            this.characteristicsStorageB = characteristicsStorageB;
-        }
     }
 
     public static class CharacteristicsStorage {

@@ -11,7 +11,7 @@
         <BatchRecordCount>1</BatchRecordCount>
     </ns0:Header>
     <ns0:Payload>
-        <ns0:ZMDE_NCHRMAS01>
+        <ns0:ZMDB_NCHRMAS01>
             <IDOC BEGIN="1">
                 <EDI_DC40 SEGMENT="1">
                     <TABNAM>EDI_DC40</TABNAM>
@@ -346,6 +346,6 @@
                     </Z1MD_W1RFNOD>
                 </Z1MD_CABNM>
             </IDOC>
-        </ns0:ZMDE_NCHRMAS01>
+        </ns0:ZMDB_NCHRMAS01>
     </ns0:Payload>
 </ns0:MnSDocument>
