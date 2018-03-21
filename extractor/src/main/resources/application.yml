@@ -91,6 +91,7 @@ spring:
       database: dev-es-0001
       authentication-database: admin
       collectionName: Product_V3_05
+      packCollectionName: ProductPack
 
 security:
   azureConn: true
