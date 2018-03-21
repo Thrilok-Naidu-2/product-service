@@ -25,8 +25,6 @@ public class ColoursAcceptanceTest extends AbstractReferenceDataAcceptanceTest<C
 
     private static final String I0022_COLOUR_GROUP_DESCRIPTION_ADDED = "referencedata/colour/messages/I0022-colour-group-description-added.xml";
 
-    private static final String I0022_COLOUR_GROUP_DESCRIPTION_REMOVED = "referencedata/colour/messages/I0022-colour-group-description-removed.xml";
-
     private static final String I0022_COLOUR_ADDED = "referencedata/colour/messages/I0022-colour-added.xml";
 
     private static final String I0022_COLOUR_REMOVED = "referencedata/colour/messages/I0022-colour-removed.xml";
@@ -47,8 +45,6 @@ public class ColoursAcceptanceTest extends AbstractReferenceDataAcceptanceTest<C
     private static final String RESULT_COLOUR_GROUP_DESCRIPTION_CHANGED = "referencedata/colour/results/result-colour-group-description-changed.json";
 
     private static final String RESULT_COLOUR_GROUP_DESCRIPTION_ADDED = "referencedata/colour/results/result-colour-group-description-added.json";
-
-    private static final String RESULT_COLOUR_GROUP_DESCRIPTION_REMOVED = "referencedata/colour/results/result-colour-group-description-removed.json";
 
     private static final String RESULT_COLOUR_ADDED = "referencedata/colour/results/result-colour-added.json";
 
@@ -138,12 +134,12 @@ public class ColoursAcceptanceTest extends AbstractReferenceDataAcceptanceTest<C
 
     @Test
     public void shouldRemoveColourGroupDescription() throws Exception {
-        sendAndAssertDefaultMessage();
+		sendAndProcess(I0022_COLOUR_GROUP_DESCRIPTION_ADDED);
+		assertResultsAreAs(RESULT_COLOUR_GROUP_DESCRIPTION_ADDED);
 
         prepareForNextMessage();
 
-        sendAndProcess(I0022_COLOUR_GROUP_DESCRIPTION_REMOVED);
-        assertResultsAreAs(RESULT_COLOUR_GROUP_DESCRIPTION_REMOVED);
+        sendAndAssertDefaultMessage();
     }
 
     @Test

@@ -25,11 +25,7 @@ public class SecondarySizesAcceptanceTest extends AbstractReferenceDataAcceptanc
 
     private static final String I0022_SECONDARY_SIZE_CATEGORY_DESCRIPTION_ADDED = "referencedata/size/secondary/messages/I022-secondary-size-category-description-added.xml";
 
-    private static final String I0022_SECONDARY_SIZE_CATEGORY_DESCRIPTION_REMOVED = "referencedata/size/secondary/messages/I022-secondary-size-category-description-removed.xml";
-
     private static final String I0022_SECONDARY_SIZE_RANGE_ADDED = "referencedata/size/secondary/messages/I022-secondary-size-range-added.xml";
-
-    private static final String I0022_SECONDARY_SIZE_RANGE_REMOVED = "referencedata/size/secondary/messages/I022-secondary-size-range-removed.xml";
 
     private static final String I0022_SECONDARY_SIZE_ADDED = "referencedata/size/secondary/messages/I022-secondary-size-added.xml";
 
@@ -38,8 +34,6 @@ public class SecondarySizesAcceptanceTest extends AbstractReferenceDataAcceptanc
     private static final String I0022_SECONDARY_SIZE_DESCRIPTION_CHANGED = "referencedata/size/secondary/messages/I022-secondary-size-description-changed.xml";
 
     private static final String I0022_SECONDARY_SIZE_DESCRIPTION_ADDED = "referencedata/size/secondary/messages/I022-secondary-size-description-added.xml";
-
-    private static final String I0022_SECONDARY_SIZE_DESCRIPTION_REMOVED = "referencedata/size/secondary/messages/I022-secondary-size-description-removed.xml";
 
 
     private static final String RESULT_SECONDARY_SIZE_DEFAULT = "referencedata/size/secondary/results/result-secondary-size-default.json";
@@ -52,11 +46,7 @@ public class SecondarySizesAcceptanceTest extends AbstractReferenceDataAcceptanc
 
     private static final String RESULT_SECONDARY_SIZE_CATEGORY_DESCRIPTION_ADDED = "referencedata/size/secondary/results/result-secondary-size-category-description-added.json";
 
-    private static final String RESULT_SECONDARY_SIZE_CATEGORY_DESCRIPTION_REMOVED = "referencedata/size/secondary/results/result-secondary-size-category-description-removed.json";
-
     private static final String RESULT_SECONDARY_SIZE_RANGE_ADDED = "referencedata/size/secondary/results/result-secondary-size-range-added.json";
-
-    private static final String RESULT_SECONDARY_SIZE_RANGE_REMOVED = "referencedata/size/secondary/results/result-secondary-size-range-removed.json";
 
     private static final String RESULT_SECONDARY_SIZE_ADDED = "referencedata/size/secondary/results/result-secondary-size-added.json";
 
@@ -65,8 +55,6 @@ public class SecondarySizesAcceptanceTest extends AbstractReferenceDataAcceptanc
     private static final String RESULT_SECONDARY_SIZE_DESCRIPTION_CHANGED = "referencedata/size/secondary/results/result-secondary-size-description-changed.json";
 
     private static final String RESULT_SECONDARY_SIZE_DESCRIPTION_ADDED = "referencedata/size/secondary/results/result-secondary-size-description-added.json";
-
-    private static final String RESULT_SECONDARY_SIZE_DESCRIPTION_REMOVED = "referencedata/size/secondary/results/result-secondary-size-description-removed.json";
 
     @Autowired
     private SecondarySizeRepository secondarySizeRepository;
@@ -145,12 +133,12 @@ public class SecondarySizesAcceptanceTest extends AbstractReferenceDataAcceptanc
 
     @Test
     public void shouldRemoveSizeCategoryDescription() throws Exception {
-        sendAndAssertDefaultMessage();
+        sendAndProcess(I0022_SECONDARY_SIZE_CATEGORY_DESCRIPTION_ADDED);
+        assertResultsAreAs(RESULT_SECONDARY_SIZE_CATEGORY_DESCRIPTION_ADDED);
 
         prepareForNextMessage();
 
-        sendAndProcess(I0022_SECONDARY_SIZE_CATEGORY_DESCRIPTION_REMOVED);
-        assertResultsAreAs(RESULT_SECONDARY_SIZE_CATEGORY_DESCRIPTION_REMOVED);
+        sendAndAssertDefaultMessage();
     }
 
     @Test
@@ -165,12 +153,12 @@ public class SecondarySizesAcceptanceTest extends AbstractReferenceDataAcceptanc
 
     @Test
     public void shouldRemoveSizeRange() throws Exception {
-        sendAndAssertDefaultMessage();
+        sendAndProcess(I0022_SECONDARY_SIZE_RANGE_ADDED);
+        assertResultsAreAs(RESULT_SECONDARY_SIZE_RANGE_ADDED);
 
         prepareForNextMessage();
 
-        sendAndProcess(I0022_SECONDARY_SIZE_RANGE_REMOVED);
-        assertResultsAreAs(RESULT_SECONDARY_SIZE_RANGE_REMOVED);
+        sendAndAssertDefaultMessage();
     }
 
     @Test
@@ -215,12 +203,12 @@ public class SecondarySizesAcceptanceTest extends AbstractReferenceDataAcceptanc
 
     @Test
     public void shouldRemoveSizeDescription() throws Exception {
-        sendAndAssertDefaultMessage();
+        sendAndProcess(I0022_SECONDARY_SIZE_DESCRIPTION_ADDED);
+        assertResultsAreAs(RESULT_SECONDARY_SIZE_DESCRIPTION_ADDED);
 
         prepareForNextMessage();
 
-        sendAndProcess(I0022_SECONDARY_SIZE_DESCRIPTION_REMOVED);
-        assertResultsAreAs(RESULT_SECONDARY_SIZE_DESCRIPTION_REMOVED);
+        sendAndAssertDefaultMessage();
     }
 
 }

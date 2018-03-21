@@ -25,11 +25,7 @@ public class PrimarySizesAcceptanceTest extends AbstractReferenceDataAcceptanceT
 
     private static final String I0022_PRIMARY_SIZE_CATEGORY_DESCRIPTION_ADDED = "referencedata/size/primary/messages/I022-primary-size-category-description-added.xml";
 
-    private static final String I0022_PRIMARY_SIZE_CATEGORY_DESCRIPTION_REMOVED = "referencedata/size/primary/messages/I022-primary-size-category-description-removed.xml";
-
     private static final String I0022_PRIMARY_SIZE_RANGE_ADDED = "referencedata/size/primary/messages/I022-primary-size-range-added.xml";
-
-    private static final String I0022_PRIMARY_SIZE_RANGE_REMOVED = "referencedata/size/primary/messages/I022-primary-size-range-removed.xml";
 
     private static final String I0022_PRIMARY_SIZE_ADDED = "referencedata/size/primary/messages/I022-primary-size-added.xml";
 
@@ -38,8 +34,6 @@ public class PrimarySizesAcceptanceTest extends AbstractReferenceDataAcceptanceT
     private static final String I0022_PRIMARY_SIZE_DESCRIPTION_CHANGED = "referencedata/size/primary/messages/I022-primary-size-description-changed.xml";
 
     private static final String I0022_PRIMARY_SIZE_DESCRIPTION_ADDED = "referencedata/size/primary/messages/I022-primary-size-description-added.xml";
-
-    private static final String I0022_PRIMARY_SIZE_DESCRIPTION_REMOVED = "referencedata/size/primary/messages/I022-primary-size-description-removed.xml";
 
 
     private static final String RESULT_PRIMARY_SIZE_DEFAULT = "referencedata/size/primary/results/result-primary-size-default.json";
@@ -52,11 +46,7 @@ public class PrimarySizesAcceptanceTest extends AbstractReferenceDataAcceptanceT
 
     private static final String RESULT_PRIMARY_SIZE_CATEGORY_DESCRIPTION_ADDED = "referencedata/size/primary/results/result-primary-size-category-description-added.json";
 
-    private static final String RESULT_PRIMARY_SIZE_CATEGORY_DESCRIPTION_REMOVED = "referencedata/size/primary/results/result-primary-size-category-description-removed.json";
-
     private static final String RESULT_PRIMARY_SIZE_RANGE_ADDED = "referencedata/size/primary/results/result-primary-size-range-added.json";
-
-    private static final String RESULT_PRIMARY_SIZE_RANGE_REMOVED = "referencedata/size/primary/results/result-primary-size-range-removed.json";
 
     private static final String RESULT_PRIMARY_SIZE_ADDED = "referencedata/size/primary/results/result-primary-size-added.json";
 
@@ -65,8 +55,6 @@ public class PrimarySizesAcceptanceTest extends AbstractReferenceDataAcceptanceT
     private static final String RESULT_PRIMARY_SIZE_DESCRIPTION_CHANGED = "referencedata/size/primary/results/result-primary-size-description-changed.json";
 
     private static final String RESULT_PRIMARY_SIZE_DESCRIPTION_ADDED = "referencedata/size/primary/results/result-primary-size-description-added.json";
-
-    private static final String RESULT_PRIMARY_SIZE_DESCRIPTION_REMOVED = "referencedata/size/primary/results/result-primary-size-description-removed.json";
 
     @Autowired
     private PrimarySizeRepository primarySizeRepository;
@@ -145,12 +133,12 @@ public class PrimarySizesAcceptanceTest extends AbstractReferenceDataAcceptanceT
 
     @Test
     public void shouldRemoveSizeCategoryDescription() throws Exception {
-        sendAndAssertDefaultMessage();
+        sendAndProcess(I0022_PRIMARY_SIZE_CATEGORY_DESCRIPTION_ADDED);
+        assertResultsAreAs(RESULT_PRIMARY_SIZE_CATEGORY_DESCRIPTION_ADDED);
 
         prepareForNextMessage();
 
-        sendAndProcess(I0022_PRIMARY_SIZE_CATEGORY_DESCRIPTION_REMOVED);
-        assertResultsAreAs(RESULT_PRIMARY_SIZE_CATEGORY_DESCRIPTION_REMOVED);
+        sendAndAssertDefaultMessage();
     }
 
     @Test
@@ -165,12 +153,12 @@ public class PrimarySizesAcceptanceTest extends AbstractReferenceDataAcceptanceT
 
     @Test
     public void shouldRemoveSizeRange() throws Exception {
-        sendAndAssertDefaultMessage();
+        sendAndProcess(I0022_PRIMARY_SIZE_RANGE_ADDED);
+        assertResultsAreAs(RESULT_PRIMARY_SIZE_RANGE_ADDED);
 
         prepareForNextMessage();
 
-        sendAndProcess(I0022_PRIMARY_SIZE_RANGE_REMOVED);
-        assertResultsAreAs(RESULT_PRIMARY_SIZE_RANGE_REMOVED);
+        sendAndAssertDefaultMessage();
     }
 
     @Test
@@ -215,12 +203,12 @@ public class PrimarySizesAcceptanceTest extends AbstractReferenceDataAcceptanceT
 
 	@Test
 	public void shouldRemoveSizeDescription() throws Exception {
-		sendAndAssertDefaultMessage();
+        sendAndProcess(I0022_PRIMARY_SIZE_DESCRIPTION_ADDED);
+        assertResultsAreAs(RESULT_PRIMARY_SIZE_DESCRIPTION_ADDED);
 
 		prepareForNextMessage();
 
-		sendAndProcess(I0022_PRIMARY_SIZE_DESCRIPTION_REMOVED);
-		assertResultsAreAs(RESULT_PRIMARY_SIZE_DESCRIPTION_REMOVED);
+        sendAndAssertDefaultMessage();
 	}
 
 }
