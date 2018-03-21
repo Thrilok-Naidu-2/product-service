@@ -235,6 +235,9 @@ public class I0016Message {
         @XStreamImplicit(itemFieldName = "POS")
         private List<Pos> posList;
 
+        @XStreamAlias("FoodsTrayWeight")
+        private FoodsTrayWeight foodsTrayWeight;
+
         @XStreamAlias("TillCardInd")
         private String tillCardInd;
 
@@ -452,7 +455,6 @@ public class I0016Message {
             this.barcodeIndicator = barcodeIndicator;
         }
 
-
         public String getTotalShelfLife() {
             return totalShelfLife;
         }
@@ -531,6 +533,14 @@ public class I0016Message {
 
         public void setSuspendedDate(final String suspendedDate) {
             this.suspendedDate = suspendedDate;
+        }
+
+        public FoodsTrayWeight getFoodsTrayWeight() {
+            return foodsTrayWeight;
+        }
+
+        public void setFoodsTrayWeight(final FoodsTrayWeight foodsTrayWeight) {
+            this.foodsTrayWeight = foodsTrayWeight;
         }
 
         public List<Vendor> getVendorList() {
@@ -630,6 +640,9 @@ public class I0016Message {
         @XStreamAlias("WeightUoMISO")
         private String weightUoMiso;
 
+        @XStreamAlias("UoMToBaseUoMNumerator")
+        private String uomToBaseUoMNumerator;
+
         public List<Ean> getEan() {
             return ean;
         }
@@ -724,6 +737,39 @@ public class I0016Message {
 
         public void setWeightUoMiso(String weightUoMiso) {
             this.weightUoMiso = weightUoMiso;
+        }
+
+        public String getUomToBaseUoMNumerator() {
+            return uomToBaseUoMNumerator;
+        }
+
+        public void setUomToBaseUoMNumerator(final String uomToBaseUoMNumerator) {
+            this.uomToBaseUoMNumerator = uomToBaseUoMNumerator;
+        }
+    }
+
+    public static class FoodsTrayWeight {
+
+        @XStreamAlias("VendorNetWeight")
+        private String vendorNetWeight;
+
+        @XStreamAlias("VendorGrossWeight")
+        private String vendorGrossWeight;
+
+        public String getVendorNetWeight() {
+            return vendorNetWeight;
+        }
+
+        public void setVendorNetWeight(final String vendorNetWeight) {
+            this.vendorNetWeight = vendorNetWeight;
+        }
+
+        public String getVendorGrossWeight() {
+            return vendorGrossWeight;
+        }
+
+        public void setVendorGrossWeight(final String vendorGrossWeight) {
+            this.vendorGrossWeight = vendorGrossWeight;
         }
     }
 

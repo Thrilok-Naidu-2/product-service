@@ -25,6 +25,18 @@ public class I0016MessageCreator {
 
 	private static final String DEMAND_PLANNING_COUNTRY_VALID = "Z102";
 
+    private static final String ONE_POINT_ZERO = "1.000";
+
+    private static final String FOUR_HUNDRED_POINT_ZERO = "400.0000";
+
+    private static final String UoDISO = "CMT";
+
+    private static final String WEIGHT_UoM_ISO = "KGM";
+
+    private static final String VOLUME_UoM_ISO = "CMQ";
+
+    private static final String DIS = "DIS";
+
     private static final String VENDOR_NO = "M00091";
 
     private static final String FACTORY_NO = "1000004092";
@@ -154,6 +166,33 @@ public class I0016MessageCreator {
         uom.setEan(Arrays.asList(ean, ean2, ean3, ean4));
         uomList.add(uom);
         return uomList;
+    }
+
+    public static List<I0016Message.Uom> createUomListForPack(final String uomName) {
+        final List<I0016Message.Uom> uomList = new ArrayList<>(1);
+        final I0016Message.Uom uom = new I0016Message.Uom();
+        final I0016Message.Ean ean = new I0016Message.Ean();
+        uom.setUomName(uomName);
+        uom.setUomToBaseUoMNumerator("1");
+        uom.setLength(ONE_POINT_ZERO);
+        uom.setWidth(ONE_POINT_ZERO);
+        uom.setHeight(ONE_POINT_ZERO);
+        uom.setVolume(ONE_POINT_ZERO);
+        uom.setGrossWeight(FOUR_HUNDRED_POINT_ZERO);
+        uom.setUoDiso(UoDISO);
+        uom.setWeightUoMiso(WEIGHT_UoM_ISO);
+        uom.setVolumeUoMiso(VOLUME_UoM_ISO);
+        ean.setIntlArticleNo(BARCODE_MED);
+        ean.setIntlArticleNoCat("Z1");
+        uom.setEan(Arrays.asList(ean));
+        uomList.add(uom);
+        return uomList;
+    }
+
+    public static I0016Message.FoodsTrayWeight createFoodTrayWeight() {
+        I0016Message.FoodsTrayWeight foodsTrayWeight = new I0016Message.FoodsTrayWeight();
+        foodsTrayWeight.setVendorNetWeight(FOUR_HUNDRED_POINT_ZERO);
+        return foodsTrayWeight;
     }
 
     public static List<I0016Message.ArticleDescription> createArticleDescription() {
