@@ -2,8 +2,10 @@ package com.marksandspencer.extractor;
 
 import com.marksandspencer.extractor.domain.kafka.I0016Message;
 import com.marksandspencer.extractor.domain.persistence.Product;
+import com.marksandspencer.extractor.domain.persistence.ProductPack;
 import com.marksandspencer.extractor.kafka.Listener;
 import com.marksandspencer.extractor.parser.KafkaMessageParser;
+import com.marksandspencer.extractor.repository.ProductPackRepository;
 import com.marksandspencer.extractor.repository.ProductRepository;
 import com.marksandspencer.utils.files.FileUtils;
 import com.netflix.hystrix.Hystrix;
@@ -91,6 +93,9 @@ public class MessageProcessingAcceptanceTest {
     private ProductRepository productRepository;
 
     @Autowired
+    private ProductPackRepository productPackRepository;
+
+    @Autowired
     private KafkaMessageParser kafkaMessageParser;
 
     @Autowired
@@ -103,7 +108,11 @@ public class MessageProcessingAcceptanceTest {
 
     private final List<ProductMessage> messages = new ArrayList<>();
 
+    private final List<ProductMessage> messagesPack = new ArrayList<>();
+
     private final List<Product> products = new ArrayList<>();
+
+    private final List<ProductPack> productPacks = new ArrayList<>();
 
     @BeforeClass
     public static void setUpBeforeClass() throws Exception {
@@ -304,6 +313,45 @@ public class MessageProcessingAcceptanceTest {
         assertEquals(DEFAULT_CREATED_ON, products.get(0).getCreatedOn());
     }
 
+    @Test
+    public void shouldAddProductPackFromKafkaMessage() throws InterruptedException {
+        addMessageFromFileForPack(FILE_NAME_PRODUCT);
+
+        processMessagesIntoProductPacks();
+
+        assertNumberOfRepositoryUpdatesForPack(1);
+    }
+
+    @Test
+    public void shouldUpdateProductPackFromKafkaMessage() throws InterruptedException {
+        addMessageFromFileForPack(FILE_NAME_PRODUCT);
+        addMessageFromFileForPack(FILE_NAME_PRODUCT_UPDATED);
+
+        processMessagesIntoProductPacks();
+
+        assertNumberOfRepositoryUpdatesForPack(2);
+    }
+
+    @Test
+    public void shouldDeleteProductPackWhenDeletingProduct() throws InterruptedException {
+        addMessageFromFileForPack(FILE_NAME_PRODUCT);
+        addMessageFromFileForPack(FILE_NAME_PRODUCT_08_STATUS);
+
+        processMessagesIntoProductPacks();
+
+        assertNumberOfRepositoryDeletionsForPack(1);
+    }
+
+    @Test
+    public void shouldNotUpdateOutdatedProductPackFromKafkaMessage() throws InterruptedException {
+        addMessageFromFileForPack(FILE_NAME_PRODUCT);
+        addMessageFromFileForPack(FILE_NAME_PRODUCT_OUTDATED);
+
+        processMessagesIntoProductPacks();
+
+        assertNumberOfRepositoryUpdatesForPack(1);
+    }
+
     private void assertNumberOfRepositoryUpdates(final int expectedUpdates) throws InterruptedException {
         final Set<String> differingAttributes = getDifferingAttributeInProducts();
         assertThat(differingAttributes.size()).isEqualTo(expectedUpdates);
@@ -315,9 +363,25 @@ public class MessageProcessingAcceptanceTest {
         assertThat(deletions).isEqualTo(expectedDeletions);
     }
 
+    private void assertNumberOfRepositoryUpdatesForPack(final int expectedUpdates) throws InterruptedException {
+        final Set<Integer> differingAttributes = getDifferingAttributeInProductPacks();
+        assertThat(differingAttributes.size()).isEqualTo(expectedUpdates);
+    }
+
+    private void assertNumberOfRepositoryDeletionsForPack(final int expectedDeletions) throws InterruptedException {
+        final Set<Integer> differingAttributes = getDifferingAttributeInProductPacks();
+        final int deletions = productPacks.size() - differingAttributes.size();
+        assertThat(deletions).isEqualTo(expectedDeletions);
+    }
+
     private void addMessageFromFile(final String fileName) {
         final ProductMessage message = buildProductMessageFromFile(fileName);
         messages.add(message);
+    }
+
+    private void addMessageFromFileForPack(final String fileName) {
+        final ProductMessage message = buildProductMessageFromFile(fileName);
+        messagesPack.add(message);
     }
 
     private ProductMessage buildProductMessageFromFile(final String fileName) {
@@ -345,8 +409,19 @@ public class MessageProcessingAcceptanceTest {
         }
     }
 
+    private void processMessagesIntoProductPacks() throws InterruptedException {
+        for (final ProductMessage message : messagesPack) {
+            putMessageOnKafka(message.getMessage());
+            productPacks.addAll(findProductPacksInRepositoryByMessage(message));
+        }
+    }
+
     private List<Product> findProductsInRepositoryByMessage(final ProductMessage message) {
         return message.getProductIds().stream().map(productId -> findByProductId(productId)).collect(Collectors.toList());
+    }
+
+    private List<ProductPack> findProductPacksInRepositoryByMessage(final ProductMessage message) {
+        return message.getProductIds().stream().map(productId -> findByProductPackByProductId(productId)).collect(Collectors.toList());
     }
 
     private void putMessageOnKafka(final String message) throws InterruptedException {
@@ -359,10 +434,21 @@ public class MessageProcessingAcceptanceTest {
         return productRepository.findByProductId(productId);
     }
 
+    private ProductPack findByProductPackByProductId(final String productId) {
+        return productPackRepository.findByProductId(productId);
+    }
+
     private Set<String> getDifferingAttributeInProducts() {
         return products.stream()
                 .filter(product -> product != null)
                 .map(product -> product.getMerchandiseCat())
+                .collect(Collectors.toSet());
+    }
+
+    private Set<Integer> getDifferingAttributeInProductPacks() {
+        return productPacks.stream()
+                .filter(productPack -> productPack != null)
+                .map(productPack -> productPack.getQuantityUnits())
                 .collect(Collectors.toSet());
     }
 

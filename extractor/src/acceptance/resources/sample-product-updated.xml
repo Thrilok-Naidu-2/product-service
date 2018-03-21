@@ -186,7 +186,7 @@
                     <Function>005</Function>
                     <UoM>DIS</UoM>
                     <UoMISO>DIS</UoMISO>
-                    <UoMToBaseUoMNumerator>1</UoMToBaseUoMNumerator>
+                    <UoMToBaseUoMNumerator>2</UoMToBaseUoMNumerator>
                     <UoMToBaseUoMDenominator>1</UoMToBaseUoMDenominator>
                     <Length>0.000</Length>
                     <Width>0.000</Width>
@@ -797,7 +797,7 @@
                     <Function>005</Function>
                     <UoM>DIS</UoM>
                     <UoMISO>DIS</UoMISO>
-                    <UoMToBaseUoMNumerator>1</UoMToBaseUoMNumerator>
+                    <UoMToBaseUoMNumerator>2</UoMToBaseUoMNumerator>
                     <UoMToBaseUoMDenominator>1</UoMToBaseUoMDenominator>
                     <Length>0.000</Length>
                     <Width>0.000</Width>
