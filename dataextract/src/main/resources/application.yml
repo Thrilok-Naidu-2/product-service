@@ -2,6 +2,10 @@ product:
   apiKey: DummyKey
   endpoint: http://localhost
 
+productPack:
+  apiKey: DummyKey
+  endpoint: http://localhost
+
 security:
   azureConn: false
   ignored: /metrics
