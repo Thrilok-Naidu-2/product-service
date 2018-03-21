@@ -1,11 +1,9 @@
 {
 	"$schema": "http://json-schema.org/draft-04/schema#",
+	"description": "Definition of any packs related to a product. This could  be display or replenishment pack. The UOMs KG and EA define the consumable and not the pack so are omitted. The UOM POR defines a portion so also omitted",
 	"type": "object",
 	"properties": {
-		"pack": {
-			"description": "Definition of any packs related to a product. This could  be display or replenishment pack. The UOMs KG and EA define the consumable and not the pack so are omitted. The UOM POR defines a portion so also omitted",
-			"type": "object",
-			"properties": {
+		
 				"packID": {
 					"description": "Unique ID of the pack type which would be used for ordering and stock keeping. Suppliers with their own barcodes may deliver with a different STIG. Mapping  I0016/ArticleHeader/Article/ArticleNo concatenated with I0016/ArticleHeader/Article/UoM/UoM (e.g. 000000021200085001DIS) where UOM not equal to KG, EA or POR",
 					"type": "string",
@@ -119,7 +117,6 @@
 				"quantityUnits",
 				"packVersion"
 			]
-		}
-	},
-	"additionalProperties": false
+		
+	
 }
