@@ -154,11 +154,11 @@ public class I0016MessageCreator {
         return uomList;
     }
 
-    public static List<I0016Message.Uom> createUomListForPack() {
+    public static List<I0016Message.Uom> createUomListForPack(final String uomName) {
         final List<I0016Message.Uom> uomList = new ArrayList<>(1);
         final I0016Message.Uom uom = new I0016Message.Uom();
         final I0016Message.Ean ean = new I0016Message.Ean();
-        uom.setUomName(DIS);
+        uom.setUomName(uomName);
         uom.setUomToBaseUoMNumerator("1");
         uom.setLength(ONE_POINT_ZERO);
         uom.setWidth(ONE_POINT_ZERO);

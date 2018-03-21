@@ -17,7 +17,7 @@ mediaType: application/json
 securitySchemes:
   basic:
     description: |
-      This API supports Basic Authentication (API Keys) using the [trusted sub-system pattern] (https://confluence.platform.mnscorp.net/display/SER/Authorisation+and+Authentication+Patterns)
+      This API supports Basic Authentication (API Keys) using the [trusted sub-system pattern](https://confluence.platform.mnscorp.net/display/SER/Authorisation+and+Authentication+Patterns)
     type: Basic Authentication
 securedBy: [basic]
 schemas: 
@@ -32,6 +32,12 @@ documentation:
       - what data is required in the request,
       - what additional queries are present.
 
+      Enterprise Services validate incoming data from the source systems and filter out anything that doesn't match certain criteria.  The criteria is as follows:
+      - SAP status one of 03, 04, 05, 06, 07
+      - Article Category one of 00, 02, 10
+      - Article Number exists and is composed of digits only
+      - Article has an EAN in its UoM (valid barcode)
+      
       The schema and examples for the request and response contracts are also defined. Further information about the data entities within a request can be found in the [Glossary] (https://mnscorp.sharepoint.com/sites/Glossary/Lists/Enterprise%20Data%20Glossary/Glossary.aspx)
 resourceTypes: 
   general-types: !include common/header-resourcetypes-trait.yaml

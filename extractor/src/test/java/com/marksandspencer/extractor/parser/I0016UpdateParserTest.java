@@ -12,6 +12,7 @@ import com.marksandspencer.extractor.domain.persistence.Tax;
 import com.marksandspencer.extractor.util.I0016MessageCreator;
 import com.marksandspencer.utils.logging.LoggingConstants;
 import com.marksandspencer.utils.xstream.CommonUtils;
+import org.hamcrest.collection.IsEmptyCollection;
 import org.junit.Before;
 import org.junit.Test;
 import org.springframework.test.util.ReflectionTestUtils;
@@ -1486,13 +1487,39 @@ public class I0016UpdateParserTest {
 
 	@Test
 	public void shouldSetProductPack() {
+		final I0016Message sapMessage = createSapMessageForPack(ProductConstants.UoM_DIS);
+		final List<ProductPack> resultProductPackList = i0016UpdateParser.parseMessageToProductPack(sapMessage);
+		validateProductPackRequiredAttributes(resultProductPackList);
+	}
+
+	@Test
+	public void shouldNotSetProductPackWhereUoMIsKG() {
+		final I0016Message sapMessage = createSapMessageForPack(ProductConstants.UoM_KG);
+		final List<ProductPack> resultProductPackList = i0016UpdateParser.parseMessageToProductPack(sapMessage);
+		assertThat(resultProductPackList, IsEmptyCollection.empty());
+	}
+
+	@Test
+	public void shouldNotSetProductPackWhereUoMIsEA() {
+		final I0016Message sapMessage = createSapMessageForPack(ProductConstants.UoM_EA);
+		final List<ProductPack> resultProductPackList = i0016UpdateParser.parseMessageToProductPack(sapMessage);
+		assertThat(resultProductPackList, IsEmptyCollection.empty());
+	}
+
+	@Test
+	public void shouldNotSetProductPackWhereUoMIsPOR() {
+		final I0016Message sapMessage = createSapMessageForPack(ProductConstants.UoM_POR);
+		final List<ProductPack> resultProductPackList = i0016UpdateParser.parseMessageToProductPack(sapMessage);
+		assertThat(resultProductPackList, IsEmptyCollection.empty());
+	}
+
+	private I0016Message createSapMessageForPack(final String uomName) {
 		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
-		final List<I0016Message.Uom> list = I0016MessageCreator.createUomListForPack();
+		final List<I0016Message.Uom> list = I0016MessageCreator.createUomListForPack(uomName);
 		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setUomList(list);
 		final I0016Message.FoodsTrayWeight foodsTrayWeight = I0016MessageCreator.createFoodTrayWeight();
 		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setFoodsTrayWeight(foodsTrayWeight);
-		final List<ProductPack> resultProductPackList = i0016UpdateParser.parseMessageToProductPack(sapMessage);
-		validateProductPackRequiredAttributes(resultProductPackList);
+		return sapMessage;
 	}
 
 	private void validateProductPackRequiredAttributes(final List<ProductPack> resultProductPackList) {

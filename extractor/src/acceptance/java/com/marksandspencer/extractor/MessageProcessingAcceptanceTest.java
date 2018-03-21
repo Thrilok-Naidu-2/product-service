@@ -330,6 +330,16 @@ public class MessageProcessingAcceptanceTest {
 
         processMessagesIntoProductPacks();
 
+        assertNumberOfRepositoryDeletionsForPack(1);
+    }
+
+    @Test
+    public void shouldNotUpdateOutdatedProductPackFromKafkaMessage() throws InterruptedException {
+        addMessageFromFileForPack(FILE_NAME_PRODUCT);
+        addMessageFromFileForPack(FILE_NAME_PRODUCT_OUTDATED);
+
+        processMessagesIntoProductPacks();
+
         assertNumberOfRepositoryUpdatesForPack(1);
     }
 
