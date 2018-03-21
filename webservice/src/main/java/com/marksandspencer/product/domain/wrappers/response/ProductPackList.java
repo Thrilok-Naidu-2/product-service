@@ -4,23 +4,40 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.fasterxml.jackson.annotation.JsonRootName;
-import com.marksandspencer.product.domain.ProductPack;
-
-import javax.xml.bind.annotation.XmlType;
-import java.util.List;
+import com.fasterxml.jackson.annotation.JsonTypeInfo;
+import com.fasterxml.jackson.annotation.JsonTypeName;
+import com.marksandspencer.product.domain.ProductPackListing;
+import org.springframework.data.domain.PageImpl;
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @JsonPropertyOrder( {
-        "productPack"
-})
-@JsonRootName(value = "productPack")
-@XmlType(propOrder = {
-        "productPack"
-})
+        "listing"
+        })
+@JsonRootName(value = "productPacks")
 // the below two lines put a wrapper around the json
+@JsonTypeInfo(use = JsonTypeInfo.Id.NAME, include = JsonTypeInfo.As.WRAPPER_OBJECT)
+@JsonTypeName("productPacks")
 public class ProductPackList {
-    @JsonProperty("productPack")
-    private List<ProductPack> productPack;
 
+    @JsonProperty("listing")
+    private PageImpl<ProductPackListing> listing;
 
+    public ProductPackList(PageImpl<ProductPackListing> listing) {
+        this.listing = listing;
+    }
+
+    public PageImpl<ProductPackListing> getListing() {
+        return listing;
+    }
+
+    public void setListing(PageImpl<ProductPackListing> listing) {
+        this.listing = listing;
+    }
+
+    @Override
+    public String toString() {
+        return "ProductPacks{"
+                + "listing=" + listing.toString() + this.getListing()
+                + '}';
+    }
 }
