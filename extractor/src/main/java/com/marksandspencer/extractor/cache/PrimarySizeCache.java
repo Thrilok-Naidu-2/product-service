@@ -56,15 +56,14 @@ public class PrimarySizeCache implements ApplicationListener<ApplicationReadyEve
 
     private Stream<SizeRange> getRanges(final PrimarySizeCategory primarySizeCategory) {
 
-        return primarySizeCategory.getRanges().stream();
+        return primarySizeCategory.getRanges().stream().filter(range -> notEmptyCollection(range.getSizes()));
     }
 
     private  synchronized  Map<SizeKey, Size> constructSizes(final List<SizeRange> ranges) {
+
         final Map<SizeKey, Size> sizeInfo = new HashMap<>();
 
-        if (notEmptyCollection(ranges)) {
-            ranges.forEach(range -> buildSize(range, range.getSizes(), sizeInfo));
-        }
+        ranges.forEach(range -> buildSize(range, sizeInfo));
 
         sizeDetails = sizeInfo;
 
@@ -72,15 +71,15 @@ public class PrimarySizeCache implements ApplicationListener<ApplicationReadyEve
     }
 
 
-    private void buildSize(final SizeRange range, final List<Size> sizes , final Map<SizeKey, Size> sizeInfo) {
+    private void buildSize(final SizeRange range, final Map<SizeKey, Size> sizeInfo) {
 
-        if(notEmptyCollection(sizes)) {
-            sizes.forEach(size -> mapSizeKeyWithSize(range, size, sizeInfo));
-        }
-
+         range.getSizes().forEach(size -> mapSizeKeyWithSize(range, size, sizeInfo));
     }
 
+
+
     private void mapSizeKeyWithSize(final SizeRange range, final Size size, Map<SizeKey, Size> sizeInfo) {
+
 
         final List<SizeDescription> sizeDescriptions = size.getDescriptions();
 
