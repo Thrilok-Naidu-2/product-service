@@ -60,22 +60,10 @@ public class PrimarySizeCache implements ApplicationListener<ApplicationReadyEve
     }
 
     private  synchronized  Map<SizeKey, Size> constructSizes(final List<SizeRange> ranges) {
-        Map<SizeKey, Size> sizeInfo = new HashMap<>();
+        final Map<SizeKey, Size> sizeInfo = new HashMap<>();
+
         if (notEmptyCollection(ranges)) {
-            for (SizeRange range : ranges) {
-                final List<Size> sizes = range.getSizes();
-                if (notEmptyCollection(sizes)) {
-                    for (Size size : sizes) {
-                        final List<SizeDescription> sizeDescriptions = size.getDescriptions();
-                        if (notEmptyCollection(sizeDescriptions)) {
-                            for (SizeDescription sizeDesc : sizeDescriptions) {
-                                SizeKey sizeKey = getSizeKey(range, sizeDesc);
-                                sizeInfo.put(sizeKey, size);
-                            }
-                        }
-                    }
-                }
-            }
+            ranges.forEach(range -> buildSize(range, range.getSizes(), sizeInfo));
         }
 
         sizeDetails = sizeInfo;
@@ -83,6 +71,24 @@ public class PrimarySizeCache implements ApplicationListener<ApplicationReadyEve
         return sizeDetails;
     }
 
+
+    private void buildSize(final SizeRange range, final List<Size> sizes , final Map<SizeKey, Size> sizeInfo) {
+
+        if(notEmptyCollection(sizes)) {
+            sizes.forEach(size -> mapSizeKeyWithSize(range, size, sizeInfo));
+        }
+
+    }
+
+    private void mapSizeKeyWithSize(final SizeRange range, final Size size, Map<SizeKey, Size> sizeInfo) {
+
+        final List<SizeDescription> sizeDescriptions = size.getDescriptions();
+
+        if(notEmptyCollection(sizeDescriptions)) {
+            sizeDescriptions.forEach(sizeDesc -> sizeInfo.put(getSizeKey(range,sizeDesc), size ));
+        }
+
+    }
 
 
     private SizeKey getSizeKey(final SizeRange range, final SizeDescription sizeDesc) {
