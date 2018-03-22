@@ -250,6 +250,86 @@
           "description": "This is the secondary size description of the article. Tactical Mapping I0016/ArticleHeader/Article/SecSizeDesc",
           "type": "string"
         },
+        "legacySize": {
+          "description": "TECHNICAL DEBT. TO BE REMOVED LATER Legacy Sizs definitions",
+          "type": "object",
+          "properties": {
+            "primarySizeRange": {
+              "description": "This is the primary size range group of the article.  Mapping I0016/ArticleHeader/Article/PrimSizeRange",
+              "type": "string"
+            },
+            "primarySizeIndex": {
+              "description": "This defines the value within the sizeRange. Mapping I0016/ArticleHeader/Article/PrimSizeIndex",
+              "type": "integer"
+            },
+            "secondarySizeRange": {
+              "description": "This is the secondary size range group of the article.  Mapping I0016/ArticleHeader/Article/SecSizeRange",
+              "type": "string"
+            },
+            "secondarySizeIndex": {
+              "description": "This defines the value within the secondary sizeRange. Mapping I0016/ArticleHeader/Article/SecSizeIndex",
+              "type": "integer"
+            }
+          },
+          "required": [
+            "primarySizeRange",
+            "primarySizeIndex"
+          ]
+        },
+        "colours": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "chart": {
+                "description": "Defines which colour chart is used MandS, Pantone",
+                "type": "string",
+                "enum": [
+                  "MandS",
+                  "NotDefined"
+                ],
+                "default": "MandS"
+              },
+              "code": {
+                "description": "Colour code ID. For MandS mapping I0016/ArticleHeader/Article/ColourCode",
+                "type": "string",
+                "maxLength": 18
+              },
+              "descriptions": {
+                "description": "enables multi-lingual descriptions",
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "minProperties": 1,
+                  "properties": {
+                    "description": {
+                      "description": "Colour Definition. For MandS tactical mapping I0016/ArticleHeader/Article/ColourDesc (should be I0022 when available). Strategic I0022 W1RFNOD/W1RFOBJ/Z1MD_W1RFOBJT/OBJ_DESC, where Z1MD_CABNM/CHARTYP = 0 and Z1MD_CABNM/W1RFNOD/NODE_LEVEL = 02 and Z1MD_W1RFNOD/Z1MD_W1RFOBJ/OBJ_NAME = colourCode and language (W1RFNOD/W1RFOBJ/Z1MD_W1RFOBJT/SPRAS = E) for EN (based of middleware table M030 table ). Else create extra description/lang combination",
+                      "type": "string",
+                      "maxLength": 40
+                    },
+                    "language": {
+                      "description": "Language ISO used for Communication or Description. Mapping LangKeyISO. based of middleware table M030 table",
+                      "type": "string",
+                      "minLength": 2,
+                      "maxLength": 2,
+                      "default": "EN"
+                    }
+                  },
+                  "required": [
+                    "description",
+                    "language"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "chart",
+              "code",
+              "descriptions"
+            ]
+          }
+        },
         "ecomExclusive": {
           "description": "Ecom exclusive product flag. Mapping I0016/ArticleHeader/Article/EcomExclDesc. True is YES (in any form of small and capital letters) everything else is false",
           "type": "boolean"
@@ -879,6 +959,12 @@
         },
         "size": {
           "$ref": "#/definitions/product/definitions/size"
+        },
+        "legacySize": {
+          "$ref": "#/definitions/product/definitions/legacySize"
+        },
+        "colours": {
+          "$ref": "#/definitions/product/definitions/colours"
         },
         "ecomExclusive": {
           "$ref": "#/definitions/product/definitions/ecomExclusive"

@@ -2,8 +2,11 @@ package com.marksandspencer.extractor.parser;
 
 import com.marksandspencer.extractor.domain.kafka.I0016Message;
 import com.marksandspencer.extractor.domain.kafka.ProductConstants;
+import com.marksandspencer.extractor.domain.persistence.Colour;
+import com.marksandspencer.extractor.domain.persistence.ColourDescription;
 import com.marksandspencer.extractor.domain.persistence.Customs;
 import com.marksandspencer.extractor.domain.persistence.FreshChilled;
+import com.marksandspencer.extractor.domain.persistence.LegacySize;
 import com.marksandspencer.extractor.domain.persistence.Product;
 import com.marksandspencer.extractor.domain.persistence.ProductEnums;
 import com.marksandspencer.extractor.domain.persistence.ProductGroups;
@@ -99,12 +102,16 @@ public class I0016UpdateParser {
             final ProductGroups productGroups = createProductGroups(article);
             final StoreDisplaySales storeDisplaySales = createStoreDisplaySales(article);
             final FreshChilled freshChilled = createFreshChilled(article);
+            final List<Colour> colourList = createColour(article);
+            final LegacySize legacySize = createLegacySize(article);
             product.setCustoms(customs);
             product.setProductRestrictions(productRestrictions);
             product.setSeason(productSeason);
             product.setGroups(productGroups);
             product.setStoreDisplaySales(storeDisplaySales);
             product.setFreshChilled(freshChilled);
+            product.setColours(colourList);
+            product.setLegacySize(legacySize);
             product.setSuppliers(createSuppliers(article));
             // validate
             return product;
@@ -260,6 +267,7 @@ public class I0016UpdateParser {
         product.setDemandPlanning(parseDemandPlanning(article.getSite()));
         product.setStrokeDesc(createStrokeDescriptions(article));
         product.setSuspendedDate(createSuspendedDate(article));
+
         if (StringUtils.isNotBlank(article.getTotalShelfLife())) {
             product.setProductLife(createProductLife(article));
         }
@@ -917,6 +925,49 @@ public class I0016UpdateParser {
 
     private boolean isServiceWarranty(final String serviceWarranty) {
         return ProductConstants.SERVICE_WARRANTY_APPLICABLE.equals(trimField(serviceWarranty));
+    }
+
+    private List<Colour> createColour(final I0016Message.Article article) {
+        List<Colour> colourList = null;
+
+        if (StringUtils.isNotBlank(article.getColourCode())) {
+            colourList = new ArrayList<>();
+            final Colour colour = new Colour();
+            final ColourDescription colourDescription = new ColourDescription();
+            final List<ColourDescription> colourDescriptions = new ArrayList<>();
+
+            //defaulting to MandS as per Schema
+            colour.setChart(ProductEnums.ColourChart.MANDS);
+            colour.setCode(article.getColourCode());
+
+            colourDescription.setDescription((String) commonUtils.requiredFieldConversion(article.getColourDesc(), "ColourDesc"));
+            colourDescription.setLanguage("EN"); //Defaulting to EN for now
+            colourDescriptions.add(colourDescription);
+            colour.setDescriptions(colourDescriptions);
+            colourList.add(colour);
+        }
+        return colourList;
+    }
+
+    private LegacySize createLegacySize(final I0016Message.Article article) {
+
+        if (isLegacySizeNotAvailable(article)) {
+            return null;
+        }
+        final LegacySize legacySize = new LegacySize();
+        legacySize.setPrimarySizeRange((String) commonUtils.requiredFieldConversion(article.getPrimSizeRange(), "PrimSizeRange"));
+        legacySize.setPrimarySizeIndex((Integer) commonUtils.requiredFieldConversion(article.getPrimarySizeIndex(), "PrimSizeIndex", Integer.class));
+        legacySize.setSecondarySizeRange(StringUtils.isNotBlank(article.getSecSizeRange()) ? article.getSecSizeRange() : null);
+
+        if (StringUtils.isNotBlank(article.getSecondarySizeIndex())) {
+            legacySize.setSecondarySizeIndex(convertToInteger(article.getSecondarySizeIndex()));
+        }
+        return legacySize;
+    }
+
+
+    private boolean isLegacySizeNotAvailable(final I0016Message.Article article) {
+        return StringUtils.isBlank(article.getPrimSizeRange()) &&  StringUtils.isBlank(article.getPrimarySizeIndex())  && StringUtils.isBlank(article.getSecSizeRange()) && StringUtils.isBlank(article.getSecondarySizeIndex());
     }
 
     private List<Supplier> createSuppliers(final I0016Message.Article article) {

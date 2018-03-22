@@ -44,6 +44,8 @@ import java.util.Map;
         "customs",
         "productDescriptions",
         "size",
+        "legacySize",
+        "colours",
         "isEcomExclusive",
         "season",
         "baseTradeItemFormat",
@@ -154,6 +156,11 @@ public class Product {
     private ProductRestrictions productRestrictions;
 
     private Size size;
+
+    @JsonProperty
+    private LegacySize legacySize;
+
+    private List<Colour> colours;
 
     @JsonProperty
     private boolean isEcomExclusive;
@@ -479,6 +486,22 @@ public class Product {
         this.baseTradeItemFormat = baseTradeItemFormat;
     }
 
+    public List<Colour> getColours() {
+        return colours;
+    }
+
+    public void setColours(List<Colour> colours) {
+        this.colours = colours;
+    }
+
+    public LegacySize getLegacySize() {
+        return legacySize;
+    }
+
+    public void setLegacySize(LegacySize legacySize) {
+        this.legacySize = legacySize;
+    }
+
     public List<Supplier> getSuppliers() {
         return suppliers;
     }
@@ -535,6 +558,8 @@ public class Product {
                 .append(strokeDesc, product.strokeDesc)
                 .append(storeDisplaySales, product.storeDisplaySales)
                 .append(freshChilled, product.freshChilled)
+                .append(colours, product.colours)
+                .append(legacySize, product.legacySize)
                 .append(suppliers, product.suppliers)
                 .isEquals();
     }
@@ -577,6 +602,8 @@ public class Product {
                 .append(strokeDesc)
                 .append(storeDisplaySales)
                 .append(freshChilled)
+                .append(colours)
+                .append(legacySize)
                 .append(suppliers)
                 .toHashCode();
     }
@@ -619,6 +646,8 @@ public class Product {
                 .append("tax", tax)
                 .append("strokeDesc", strokeDesc)
                 .append("storeDisplaySales", storeDisplaySales)
+                .append("colours", colours)
+                .append("legacySize", legacySize)
                 .append("freshChilled", freshChilled)
                 .append("suppliers", suppliers)
                 .toString();

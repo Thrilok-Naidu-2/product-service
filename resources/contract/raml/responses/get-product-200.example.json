@@ -40,6 +40,24 @@
     "secondarySizePosition" : 1,
     "secondarySizeDesc" : "secondary"
   },
+  "legacySize": {
+    "primarySizeRange": "R2",
+    "primarySizeIndex": 1,
+    "secondarySizeRange": "S2",
+    "secondarySizeIndex": 2
+  },
+  "colours": [
+    {
+      "chart": "MandS",
+      "code": "Y0",
+      "descriptions": [
+        {
+          "description": "BLACK",
+          "language": "EN"
+        }
+      ]
+    }
+  ],
   "ecomExclusive" : false,
   "season": {
     "season" : "Summer",

@@ -198,6 +198,12 @@ public class I0016Message {
         @XStreamAlias("SecSizeIndex")
         private String secondarySizeIndex;
 
+        @XStreamAlias("PrimSizeRange")
+        private String primSizeRange;
+
+        @XStreamAlias("SecSizeRange")
+        private String secSizeRange;
+
         @XStreamImplicit(itemFieldName = "Season")
         private List<Season> season;
 
@@ -533,6 +539,22 @@ public class I0016Message {
 
         public void setSuspendedDate(final String suspendedDate) {
             this.suspendedDate = suspendedDate;
+        }
+
+        public String getPrimSizeRange() {
+            return primSizeRange;
+        }
+
+        public void setPrimSizeRange(String primSizeRange) {
+            this.primSizeRange = primSizeRange;
+        }
+
+        public String getSecSizeRange() {
+            return secSizeRange;
+        }
+
+        public void setSecSizeRange(String secSizeRange) {
+            this.secSizeRange = secSizeRange;
         }
 
         public FoodsTrayWeight getFoodsTrayWeight() {

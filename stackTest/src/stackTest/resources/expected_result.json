@@ -244,5 +244,21 @@
   "suspendedDate": "2016-09-27",
   "customs": {
     "commodityCode": "1904101000"
-  }
+  },
+  "legacySize": {
+    "primarySizeRange": "R2",
+    "primarySizeIndex": 1
+  },
+  "colours": [
+    {
+      "chart": "MandS",
+      "code": "Y0",
+      "descriptions": [
+        {
+          "description": "BLACK",
+          "language": "EN"
+        }
+      ]
+    }
+  ]
 }

@@ -43,6 +43,8 @@ import java.util.List;
         "colourDesc",
         "consumerInformation",
         "size",
+        "legacySize",
+        "colours",
         "ecomExclusive",
         "season",
         "productLife",
@@ -126,6 +128,11 @@ public class Product {
 
     @JsonProperty
     private Size size;
+
+    @JsonProperty
+    private LegacySize legacySize;
+
+    private List<Colour> colours;
 
     @JsonProperty
     private boolean ecomExclusive;
@@ -411,6 +418,23 @@ public class Product {
         this.customs = customs;
     }
 
+    public LegacySize getLegacySize() {
+        return legacySize;
+    }
+
+    public void setLegacySize(LegacySize legacySize) {
+        this.legacySize = legacySize;
+    }
+
+    public List<Colour> getColours() {
+        return colours;
+    }
+
+    public void setColours(List<Colour> colours) {
+        this.colours = colours;
+    }
+
+
     public List<Supplier> getSuppliers() {
         return suppliers;
     }
@@ -462,6 +486,8 @@ public class Product {
                 .append(freshChilled, product.freshChilled)
                 .append(suspendedDate, product.suspendedDate)
                 .append(customs, product.customs)
+                .append(legacySize, product.legacySize)
+                .append(colours, product.colours)
                 .append(suppliers, product.suppliers)
                 .isEquals();
     }
@@ -499,6 +525,8 @@ public class Product {
                 .append(freshChilled)
                 .append(suspendedDate)
                 .append(customs)
+                .append(legacySize)
+                .append(colours)
                 .append(suppliers)
                 .toHashCode();
     }
@@ -536,6 +564,8 @@ public class Product {
                 + ", freshChilled" + freshChilled + '\''
                 + ", suspendedDate" + suspendedDate + '\''
                 + ", customs" + customs + '\''
+                + ", legacySize" + legacySize + '\''
+                + ", colours" + colours + '\''
                 + ", suppliers=" + suppliers + '\''
                 + '}';
     }
@@ -842,4 +872,5 @@ public class Product {
             return (int) (temp ^ (temp >>> 32));
         }
     }
+
 }

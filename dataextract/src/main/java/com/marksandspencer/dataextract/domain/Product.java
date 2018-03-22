@@ -40,6 +40,8 @@ import java.util.List;
         "productRestrictions",
         "customs",
         "size",
+        "legacySize",
+        "colours",
         "ecomExclusive",
         "season",
         "baseTradeItemFormat",
@@ -108,7 +110,7 @@ public class Product {
     private Customs customs;
 
     @JsonProperty
-    private List<Product.Description> productDescriptions;
+    private List<Description> productDescriptions;
 
     @JsonProperty
     private ConsumerInformation consumerInformation;
@@ -118,6 +120,11 @@ public class Product {
 
     @JsonProperty
     private Size size;
+
+    @JsonProperty
+    private LegacySize legacySize;
+
+    private List<Colour> colours;
 
     @JsonProperty
     private Season season;
@@ -132,7 +139,7 @@ public class Product {
     private ProductEnums.BaseTradeItemFormat baseTradeItemFormat;
 
     @JsonProperty
-    private List<Product.DemandPlanning> demandPlanning;
+    private List<DemandPlanning> demandPlanning;
 
     @JsonProperty
     private List<Version> version;
@@ -393,6 +400,23 @@ public class Product {
         this.suspendedDate = suspendedDate;
     }
 
+    public LegacySize getLegacySize() {
+        return legacySize;
+    }
+
+    public void setLegacySize(LegacySize legacySize) {
+        this.legacySize = legacySize;
+    }
+
+    public List<Colour> getColours() {
+        return colours;
+    }
+
+    public void setColours(List<Colour> colours) {
+        this.colours = colours;
+    }
+
+
     @Override
 	public boolean equals(final Object o) {
 		if (this == o) {
@@ -436,6 +460,8 @@ public class Product {
                 .append(storeDisplaySales, product.storeDisplaySales)
                 .append(freshChilled, product.freshChilled)
                 .append(suspendedDate, product.suspendedDate)
+                .append(legacySize, product.legacySize)
+                .append(colours, product.colours)
                 .append(suppliers, product.suppliers)
                 .isEquals();
     }
@@ -473,6 +499,8 @@ public class Product {
                 .append(storeDisplaySales)
                 .append(freshChilled)
                 .append(suspendedDate)
+                .append(legacySize)
+                .append(colours)
                 .append(suppliers)
                 .toHashCode();
     }
@@ -510,6 +538,8 @@ public class Product {
                 + ", storeDisplaySales='" + storeDisplaySales + '\''
                 + ", freshChilled='" + freshChilled + '\''
                 + ", suspendedDate='" + suspendedDate + '\''
+                + ", legacySize='" + legacySize + '\''
+                + ", colours='" + colours + '\''
                 + ", suppliers='" + suppliers + '\''
                 + '}';
     }
