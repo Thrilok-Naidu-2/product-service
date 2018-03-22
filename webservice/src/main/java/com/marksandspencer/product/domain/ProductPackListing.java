@@ -41,6 +41,9 @@ public class ProductPackListing {
     @JsonProperty
     private Instant lastUpdatedSource;
 
+    public ProductPackListing() {
+    }
+
     public ProductPackListing(final ProductPack productPack) {
         this.packID = productPack.getPackID();
         this.productId = productPack.getProductId();
