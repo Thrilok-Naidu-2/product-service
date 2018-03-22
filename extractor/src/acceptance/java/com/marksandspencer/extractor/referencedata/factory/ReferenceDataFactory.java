@@ -8,7 +8,7 @@ import com.marksandspencer.extractor.domain.persistence.referencedata.ColourGrou
 import java.util.ArrayList;
 import java.util.List;
 
-import static org.codehaus.groovy.runtime.InvokerHelper.asList;
+import static java.util.Arrays.asList;
 
 public class ReferenceDataFactory {
 
@@ -20,9 +20,13 @@ public class ReferenceDataFactory {
 
     private static final String COLOUR_CODE = "COLOUR_";
 
-    private static final String COLOUR_DESC = "COLOUR_DESC_";
+    private static final String COLOUR_DESC1 = "COLOUR_DESC1_";
 
-    private static final String COLOUR_DESC_ID = "COLOUR_DESC_ID_";
+    private static final String COLOUR_DESC2 = "COLOUR_DESC2_";
+
+    private static final String COLOUR_DESC_ID1 = "COLOUR_DESC_ID1_";
+
+    private static final String COLOUR_DESC_ID2 = "COLOUR_DESC_ID2_";
 
 
 
@@ -41,13 +45,18 @@ public class ReferenceDataFactory {
             colourGroupDescriptions.add(colourGroupDescription);
             colourGroup.setGroupDescriptions(colourGroupDescriptions);
             Colour colour = new Colour();
-            ColourDescription colourDescription = new ColourDescription();
+            ColourDescription colourDescription1 = new ColourDescription();
+            ColourDescription colourDescription2 = new ColourDescription();
             final List<ColourDescription> colourDescriptions = new ArrayList<>();
             colour.setCode(COLOUR_CODE + i);
-            colourDescription.setLanguage("EN");
-            colourDescription.setId(COLOUR_DESC_ID + i);
-            colourDescription.setDescription(COLOUR_DESC + i);
-            colourDescriptions.add(colourDescription);
+            colourDescription1.setLanguage("EN");
+            colourDescription1.setId(COLOUR_DESC_ID1 + i);
+            colourDescription1.setDescription(COLOUR_DESC1 + i);
+            colourDescriptions.add(colourDescription1);
+            colourDescription1.setLanguage("FR");
+            colourDescription2.setId(COLOUR_DESC_ID2 + i);
+            colourDescription2.setDescription(COLOUR_DESC2 + i);
+            colourDescriptions.add(colourDescription2);
             colour.setDescriptions(colourDescriptions);
             colourGroup.setColours(asList(colour));
             colourGroups.add(colourGroup);
