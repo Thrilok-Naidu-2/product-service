@@ -167,7 +167,7 @@
 							"type": "object",
 							"properties": {
 								"factoryID": {
-									"description": "Used in the supplier has multiple factories that could deliver the product. Mapping  I0016/ArticleHeader/Article/Vendor/Factory",
+									"description": "Used in the supplier has multiple factories that could deliver the product. Mapping  I0016/ArticleHeader/Article/Vendor/Factory, if no factory field present under vendor segment use I0016/ArticleHeader/Article/Vendor/VendorNo",
 									"type": "string",
 									"maxLength": 10
 								},
@@ -295,7 +295,7 @@
 				]
 			}
 		},
-		"colour": {
+		"colours": {
 			"type": "array",
 			"items": {
 				"type": "object",
