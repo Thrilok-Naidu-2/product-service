@@ -1,0 +1,95 @@
+package com.marksandspencer.extractor.mq;
+
+import com.marksandspencer.extractor.handler.referencedata.I0022MessageProcessor;
+import com.marksandspencer.extractor.logging.Tracer;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.jms.annotation.JmsListener;
+import org.springframework.stereotype.Component;
+
+import javax.jms.JMSException;
+import javax.jms.TextMessage;
+import java.util.HashSet;
+import java.util.Set;
+import java.util.UUID;
+import java.util.function.Consumer;
+
+import static com.marksandspencer.extractor.logging.MdcUtils.clearMdc;
+import static com.marksandspencer.extractor.logging.MdcUtils.setMdc;
+
+@Component
+public class MqListener {
+
+	private static final String TRANSACTION_ID = "TransactionID";
+
+	private static final String JMS_MESSAGE_ID = "JMSMessageID";
+
+	private static final String JMS_CORRELATION_ID = "JMSCorrelationID";
+
+	private final Logger logger = LoggerFactory.getLogger(this.getClass());
+
+	private final Tracer tracer = new Tracer(logger);
+
+	private final I0022MessageProcessor messageProcessor;
+
+	private volatile Set<Consumer<String>> finishedCallbacks;
+
+	@Autowired
+	public MqListener(final I0022MessageProcessor messageProcessor) {
+		this.messageProcessor = messageProcessor;
+	}
+
+	@JmsListener(destination = "${mq.queue}", containerFactory = "defaultJmsListenerContainerFactory")
+	public void receiveMessage(TextMessage message) throws Exception {
+		String traceMessage = "Processing MQ message.";
+
+		try {
+			setTransactionMdc();
+			setMqMessageMdc(message);
+
+			tracer.start(traceMessage);
+
+			messageProcessor.processMessage(message);
+
+			sendFinishedNotification(message.getJMSMessageID());
+
+			tracer.end(traceMessage);
+		} catch (Exception exception) {
+			tracer.failed(traceMessage, exception);
+			throw exception;
+		} finally {
+			clearMdc();
+		}
+	}
+
+	public synchronized void addFinishedCallback(Consumer<String> finishedCallback) {
+		if (finishedCallbacks == null) {
+			finishedCallbacks = new HashSet<>();
+		}
+
+		finishedCallbacks.add(finishedCallback);
+	}
+
+	public synchronized void removeFinishedCallback(Consumer<String> finishedCallback) {
+		if (finishedCallbacks == null) {
+			return;
+		}
+
+		finishedCallbacks.remove(finishedCallback);
+	}
+
+	private void setTransactionMdc() throws JMSException {
+		setMdc(TRANSACTION_ID, UUID.randomUUID().toString());
+	}
+
+	private void setMqMessageMdc(TextMessage message) throws JMSException {
+		setMdc(JMS_MESSAGE_ID, message.getJMSMessageID());
+		setMdc(JMS_CORRELATION_ID, message.getJMSCorrelationID());
+	}
+
+	private synchronized void sendFinishedNotification(String messageId) {
+		finishedCallbacks.forEach(c -> c.accept(messageId));
+	}
+
+}
