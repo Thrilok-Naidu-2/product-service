@@ -28,6 +28,7 @@ public class Listener {
     public void listen(final ConsumerRecord<?, ?> record, Acknowledgment acknowledgment) {
         try {
             kafkaMessageHandler.process(record);
+            acknowledgment.acknowledge();
             latch.countDown();
         } catch (Exception e) {
             logger.error("Listener could not process message.", e);
