@@ -295,7 +295,7 @@
 				]
 			}
 		},
-		"colour": {
+		"colours": {
 			"type": "array",
 			"items": {
 				"type": "object",
