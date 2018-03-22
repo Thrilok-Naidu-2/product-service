@@ -9,7 +9,7 @@ import java.util.List;
 
 
 /**
- * Class for the Colour object which is a new view  that holds attributes for Product Colour.
+ * Class for the Colour object which is  a new view  that holds attributes for Product Colour.
  */
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
