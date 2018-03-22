@@ -36,7 +36,8 @@ public class ColourGroupCache  implements ApplicationListener<ApplicationReadyEv
             refresh();
         }
 
-        return unmodifiableList(colourDescriptions.get(colourCode));
+        return colourDescriptions.get(colourCode) != null ? unmodifiableList(colourDescriptions.get(colourCode)) : null;
+
     }
 
     public void refresh() {
