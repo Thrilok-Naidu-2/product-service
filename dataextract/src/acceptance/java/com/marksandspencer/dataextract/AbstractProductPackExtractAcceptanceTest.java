@@ -22,7 +22,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.context.embedded.LocalServerPort;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.ActiveProfiles;
-import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.context.junit4.SpringRunner;
 
 import java.io.UnsupportedEncodingException;
@@ -51,7 +50,6 @@ import static org.springframework.boot.test.context.SpringBootTest.WebEnvironmen
 
 @RunWith(SpringRunner.class)
 @SpringBootTest(webEnvironment = RANDOM_PORT)
-@TestPropertySource(properties = {"security.basic.enabled = false"})
 @ActiveProfiles("acceptancetest")
 public abstract class AbstractProductPackExtractAcceptanceTest {
 
@@ -222,7 +220,8 @@ public abstract class AbstractProductPackExtractAcceptanceTest {
         Collection<ProductPack> expectedProductPacks = getExpectedProductPacks();
 
         assertThat(productPacks.length, is(expectedProductPacks.size()));
-        assertTrue("Expected productPacks missing from results", asList(productPacks).containsAll(expectedProductPacks));
+        final String missMatchBetweenResultAndExpected = "Expected productPacks missing from results";
+        assertTrue(missMatchBetweenResultAndExpected, asList(productPacks).containsAll(expectedProductPacks));
     }
 
     private ValidatableResponse sendExtractRequestAndAssertCompletedResponse() {
@@ -260,8 +259,8 @@ public abstract class AbstractProductPackExtractAcceptanceTest {
     }
 
     private void createTestProductPacks(int number, String productIdBase, String productPackIdBase, Collection<ProductPack> testProductPacks) {
-        for (int index = 0; index < number; index++) {
-            ProductPack testProductPack = createTestProductPack(productIdBase + (index + 1), productPackIdBase + (index + 1));
+        for (int index = 1; !(index > number); index++) {
+            ProductPack testProductPack = createTestProductPack(productIdBase + index, productPackIdBase + index);
             testProductPacks.add(testProductPack);
         }
     }
@@ -339,8 +338,9 @@ public abstract class AbstractProductPackExtractAcceptanceTest {
             try {
                 Thread.sleep( 1000);
             } catch (InterruptedException e) {
+                final String failMessage = "Waiting for extraction completion has been interrupted unexpectedly.";
                 e.printStackTrace();
-                fail("Waiting for extraction completion has been interrupted unexpectedly.");
+                fail(failMessage);
             }
 
             DataExtractStatus dataExtractStatus  = dataExtractStatusRepository.findByExtractName(getExtractName());

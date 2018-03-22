@@ -106,7 +106,33 @@ public class ProductPack {
 				.append(tradeItemFormat, productPack.tradeItemFormat)
 				.append(quantityUnits, productPack.quantityUnits)
 				.append(packVersion, productPack.packVersion)
+				.append(lastUpdatedSource, productPack.lastUpdatedSource)
 				.isEquals();
+	}
+
+
+	@Override
+	public int hashCode() {
+		return new HashCodeBuilder(17, 37)
+				.append(packID)
+				.append(productId)
+				.append(tradeItemFormat)
+				.append(quantityUnits)
+				.append(packVersion)
+				.append(lastUpdatedSource)
+				.toHashCode();
+	}
+
+	@Override
+	public String toString() {
+		return new ToStringBuilder(this)
+				.append("packID", packID)
+				.append("productId", productId)
+				.append("tradeItemFormat", tradeItemFormat)
+				.append("quantityUnits", quantityUnits)
+				.append("packVersion", packVersion)
+				.append("lastUpdatedSource", lastUpdatedSource)
+				.toString();
 	}
 
 	@JsonInclude(JsonInclude.Include.NON_NULL)
