@@ -42,7 +42,7 @@ public class ReferenceDataFactory {
             colourGroup.setGroupDescriptions(colourGroupDescriptions);
             Colour colour = new Colour();
             ColourDescription colourDescription = new ColourDescription();
-            List<ColourDescription> colourDescriptions = new ArrayList<>();
+            final List<ColourDescription> colourDescriptions = new ArrayList<>();
             colour.setCode(COLOUR_CODE + i);
             colourDescription.setLanguage("EN");
             colourDescription.setId(COLOUR_DESC_ID + i);
@@ -57,19 +57,5 @@ public class ReferenceDataFactory {
 
         return colourGroups;
     }
-
-   /* public  static Colour getColour(final String colourCode, final String colourDesc) {
-
-        final Colour colour = new Colour();
-        colour.setCode(colourCode);
-        final ColourDescription colourDescription = new ColourDescription();
-        final List<ColourDescription> colourDescriptions = new ArrayList<>();
-        colourDescription.setDescription(colourDesc);
-        colourDescription.setLanguage("EN");
-        colourDescriptions.add(colourDescription);
-        colour.setDescriptions(colourDescriptions);
-
-        return colour;
-    }*/
 
 }
