@@ -295,7 +295,7 @@
 				]
 			}
 		},
-		"colour": {
+		"colours": {
 			"type": "array",
 			"items": {
 				"type": "object",
@@ -489,7 +489,7 @@
 						"maxLength": 18
 					},
 					"salesProfile": {
-						"description": "Defines the sales profile the product is assigned to in the country.  Mapped from I0016/ArticleHeader/Article/Site/salesProfile",
+						"description": "Defines the sales profile the product is assigned to in the country.  Mapped from I0016/ArticleHeader/Article/Site/SalesProfile",
 						"type": "string",
 						"maxLength": 4
 					},
