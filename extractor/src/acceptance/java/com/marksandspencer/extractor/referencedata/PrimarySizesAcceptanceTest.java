@@ -13,7 +13,9 @@ public class PrimarySizesAcceptanceTest extends AbstractReferenceDataAcceptanceT
 
     private static final String I0022_PRIMARY_SIZE_UNKNOWN_TYPE = "referencedata/size/primary/messages/I022-unknown-type.xml";
 
-    private static final String I0022_PRIMARY_SIZE_DEFAULT_AND_UNKNOWN_TYPE = "referencedata/size/primary/messages/I022-primary-size-default-with-unknown-type.xml";
+    private static final String I0022_PRIMARY_SIZE_DEFAULT_WITH_UNKNOWN_TYPE = "referencedata/size/primary/messages/I022-primary-size-default-with-unknown-type.xml";
+
+    private static final String I0022_PRIMARY_SIZE_DEFAULT_WITH_MIXED_TYPE = "referencedata/size/primary/messages/I022-primary-size-default-with-mixed-type.xml";
 
     private static final String I0022_PRIMARY_SIZE_DEFAULT = "referencedata/size/primary/messages/I022-primary-size-default.xml";
 
@@ -79,7 +81,13 @@ public class PrimarySizesAcceptanceTest extends AbstractReferenceDataAcceptanceT
 
     @Test
     public void shouldNotProcessMessageWithAdditionalUnknownDocType() throws Exception {
-        sendAndProcess(I0022_PRIMARY_SIZE_DEFAULT_AND_UNKNOWN_TYPE);
+        sendAndProcess(I0022_PRIMARY_SIZE_DEFAULT_WITH_UNKNOWN_TYPE);
+        assertNoDataSaved();
+    }
+
+    @Test
+    public void shouldNotProcessMessageWithMixedKnownDocType() throws Exception {
+        sendAndProcess(I0022_PRIMARY_SIZE_DEFAULT_WITH_MIXED_TYPE);
         assertNoDataSaved();
     }
 

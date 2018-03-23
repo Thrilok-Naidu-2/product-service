@@ -13,7 +13,9 @@ public class ColoursAcceptanceTest extends AbstractReferenceDataAcceptanceTest<C
 
     private static final String I0022_COLOUR_UNKNOWN_TYPE = "referencedata/colour/messages/I0022-unkown-type.xml";
 
-    private static final String I0022_COLOUR_DEFAULT_AND_UNKNOWN_TYPE = "referencedata/colour/messages/I0022-colour-default-with-unknown-type.xml";
+    private static final String I0022_COLOUR_DEFAULT_WITH_UNKNOWN_TYPE = "referencedata/colour/messages/I0022-colour-default-with-unknown-type.xml";
+
+    private static final String I0022_COLOUR_DEFAULT_WITH_MIXED_TYPE = "referencedata/colour/messages/I0022-colour-default-with-mixed-type.xml";
 
     private static final String I0022_COLOUR_DEFAULT = "referencedata/colour/messages/I0022-colour-default.xml";
 
@@ -79,7 +81,13 @@ public class ColoursAcceptanceTest extends AbstractReferenceDataAcceptanceTest<C
 
     @Test
     public void shouldNotProcessMessageWithAdditionalUnknownDocType() throws Exception {
-        sendAndProcess(I0022_COLOUR_DEFAULT_AND_UNKNOWN_TYPE);
+        sendAndProcess(I0022_COLOUR_DEFAULT_WITH_UNKNOWN_TYPE);
+        assertNoDataSaved();
+    }
+
+    @Test
+    public void shouldNotProcessMessageWithMixedKnownDocType() throws Exception {
+        sendAndProcess(I0022_COLOUR_DEFAULT_WITH_MIXED_TYPE);
         assertNoDataSaved();
     }
 
