@@ -1,6 +1,7 @@
 package com.marksandspencer.extractor.parser;
 
 import com.github.fge.jsonschema.core.exceptions.ProcessingException;
+import com.github.fge.jsonschema.core.report.ProcessingReport;
 import com.marksandspencer.extractor.domain.kafka.I0016Message;
 import com.marksandspencer.extractor.domain.persistence.Product;
 import com.marksandspencer.extractor.domain.persistence.Tax;
@@ -18,6 +19,7 @@ import java.util.List;
 
 import static junit.framework.TestCase.assertTrue;
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNotNull;
 
 public class I0016ValidateParserTest {
@@ -35,7 +37,10 @@ public class I0016ValidateParserTest {
 	public void testValidatedProduct() throws IOException, ProcessingException {
 		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
 		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
-		assertTrue(validationJsonUtils.getJsonValidationReport(resultProductList.get(0)).isSuccess());
+		final ProcessingReport result = validationJsonUtils.getJsonValidationReport(resultProductList.get(0));
+		assertEquals(1, resultProductList.size());
+		assertTrue(getReportResponse(result), result.isSuccess());
+
 	}
 
 	/**
@@ -51,7 +56,8 @@ public class I0016ValidateParserTest {
 	 * "productDescriptions",
 	 * "merchandiseCat",
 	 * "hierarchyLevel8",
-	 * "status"
+	 * "status",
+	 * "tax"
 	 * ]
 	 *
 	 * @throws IOException
@@ -81,9 +87,6 @@ public class I0016ValidateParserTest {
 		article.setAssortmentListType(null);
 		article.setCreatedOn(null);
 
-		// These are set to null to not distract the test
-		article.setArticleDescription(null);
-
 		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
 		assertEquals(1, resultProductList.size());
 
@@ -97,7 +100,8 @@ public class I0016ValidateParserTest {
 		assertEquals(LoggingConstants.STRING_NOT_DEFINED, product.getHierarchyLevel8());
 		assertEquals(LoggingConstants.STRING_NOT_DEFINED, product.getAssortmentListType().value());
 
-		assertTrue(validationJsonUtils.getJsonValidationReport(product).isSuccess());
+		final ProcessingReport result = validationJsonUtils.getJsonValidationReport(product);
+		assertTrue(getReportResponse(result), result.isSuccess());
 	}
 
 	/*
@@ -138,7 +142,8 @@ public class I0016ValidateParserTest {
 		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
 		assertEquals(1, resultProductList.get(0).getProductDescriptions().size());
 
-		assertTrue(validationJsonUtils.getJsonValidationReport(resultProductList.get(0)).isSuccess());
+		final ProcessingReport result = validationJsonUtils.getJsonValidationReport(resultProductList.get(0));
+		assertTrue(getReportResponse(result), result.isSuccess());
 	}
 
 	/**
@@ -159,16 +164,21 @@ public class I0016ValidateParserTest {
 
 		List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
 		assertEquals(0, resultProductList.get(0).getTax().size());
-		assertTrue(validationJsonUtils.getJsonValidationReport(resultProductList.get(0)).isSuccess());
+
+		ProcessingReport result = validationJsonUtils.getJsonValidationReport(resultProductList.get(0));
+		assertFalse(getReportResponse(result), result.isSuccess());
 
 		tax.setInputTaxInd("1");
+		tax.setOutputTaxClass1("s");
+		tax.setOutputTaxCat1("s");
 		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setTax(Collections.singletonList(tax));
 
 		resultProductList = i0016UpdateParser.parseMessage(sapMessage);
 		assertEquals(1, resultProductList.get(0).getTax().size());
 		assertEquals(LoggingConstants.STRING_SHORT_NOT_DEFINED, resultProductList.get(0).getTax().get(0).getCountry());
 
-		assertTrue(validationJsonUtils.getJsonValidationReport(resultProductList.get(0)).isSuccess());
+		result = validationJsonUtils.getJsonValidationReport(resultProductList.get(0));
+		assertTrue(getReportResponse(result), result.isSuccess());
 	}
 
 	/**
@@ -196,7 +206,9 @@ public class I0016ValidateParserTest {
 
 		assertEquals(LoggingConstants.STRING_SHORT_NOT_DEFINED, outputTax.get(0).getClassification());
 		assertNotNull(outputTax.get(0).getOutputTaxType());
-		assertTrue(validationJsonUtils.getJsonValidationReport(resultProductList.get(0)).isSuccess());
+
+		final ProcessingReport result = validationJsonUtils.getJsonValidationReport(resultProductList.get(0));
+		assertTrue(getReportResponse(result), result.isSuccess());
 	}
 
 	/**
@@ -226,7 +238,9 @@ public class I0016ValidateParserTest {
 
 		assertEquals(LoggingConstants.STRING_SHORT_NOT_DEFINED, splitTaxList.get(0).getClassificationValue());
 		assertEquals(LoggingConstants.DOUBLE_NOT_DEFINED, splitTaxList.get(0).getPercentage(), 0);
-		assertTrue(validationJsonUtils.getJsonValidationReport(resultProductList.get(0)).isSuccess());
+
+		ProcessingReport result = validationJsonUtils.getJsonValidationReport(resultProductList.get(0));
+		assertTrue(getReportResponse(result), result.isSuccess());
 
 		final I0016Message.SplitRateTax splitRateTax2 = new I0016Message.SplitRateTax();
 		splitRateTax2.setTaxClassification("1");
@@ -241,7 +255,9 @@ public class I0016ValidateParserTest {
 
 		assertEquals(LoggingConstants.STRING_SHORT_NOT_DEFINED, splitTaxList.get(0).getCategoryValue());
 		assertEquals(LoggingConstants.DOUBLE_NOT_DEFINED, splitTaxList.get(0).getPercentage(), 0);
-		assertTrue(validationJsonUtils.getJsonValidationReport(resultProductList.get(0)).isSuccess());
+
+		result = validationJsonUtils.getJsonValidationReport(resultProductList.get(0));
+		assertTrue(getReportResponse(result), result.isSuccess());
 	}
 
 	/**
@@ -279,7 +295,16 @@ public class I0016ValidateParserTest {
 		// default is currently EN
 		assertEquals("EN", resultProductList.get(0).getStrokeDesc().get(0).getLanguage());
 		assertEquals(LoggingConstants.STRING_NOT_DEFINED, resultProductList.get(0).getStrokeDesc().get(0).getDescription());
-		assertTrue(validationJsonUtils.getJsonValidationReport(resultProductList.get(0)).isSuccess());
+
+		final ProcessingReport result = validationJsonUtils.getJsonValidationReport(resultProductList.get(0));
+		assertTrue(getReportResponse(result), result.isSuccess());
 	}
 
+	private String getReportResponse(final ProcessingReport result) {
+		final String[] resultString = {""};
+
+		result.iterator().forEachRemaining(processingMessage -> resultString[0] = resultString[0].concat(processingMessage.getMessage()));
+
+		return resultString[0];
+	}
 }

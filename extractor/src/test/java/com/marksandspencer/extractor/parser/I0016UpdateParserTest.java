@@ -595,7 +595,7 @@ public class I0016UpdateParserTest {
 	}
 
 	@Test
-	public void shouldBypassNonmappedCountry() {
+	public void shouldSetNotDefinedNonmappedCountry() {
 		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
 		final List<I0016Message.Site> demandPlanningList = new ArrayList<>();
 		final I0016Message.Site demandPlanning = new I0016Message.Site("Z000", "ACTIVE", "20171001", "2519", "WINES & DRINKS");
@@ -605,11 +605,12 @@ public class I0016UpdateParserTest {
 
 		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
 
-		assertEquals(0, resultProductList.get(0).getDemandPlanning().size());
+		assertEquals(1, resultProductList.get(0).getDemandPlanning().size());
+		assertEquals("ND", resultProductList.get(0).getDemandPlanning().get(0).getCountry());
 	}
 
 	@Test
-	public void shouldNotSaveNonDate() {
+	public void shouldSaveNonDate() {
 		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
 		final List<I0016Message.Site> demandPlanningList = new ArrayList<>();
 		final I0016Message.Site demandPlanning = new I0016Message.Site("Z102", "ACTIVE", "00000000", "2519", "WINES & DRINKS");
@@ -619,7 +620,26 @@ public class I0016UpdateParserTest {
 
 		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
 
-		assertEquals(0, resultProductList.get(0).getDemandPlanning().size());
+		assertEquals(1, resultProductList.get(0).getDemandPlanning().size());
+		assertNotNull(resultProductList.get(0).getDemandPlanning().get(0).getSalesProfile());
+		assertNotNull(resultProductList.get(0).getDemandPlanning().get(0).getSalesProfileDesc());
+	}
+
+
+	@Test
+	public void shouldSaveSalesProfileNonDateNonStatus() {
+		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
+		final List<I0016Message.Site> demandPlanningList = new ArrayList<>();
+		final I0016Message.Site demandPlanning = new I0016Message.Site(null, null, "00000000", "2519", "WINES & DRINKS");
+		demandPlanningList.add(demandPlanning);
+
+		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setSite(demandPlanningList);
+
+		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
+
+		assertEquals(1, resultProductList.get(0).getDemandPlanning().size());
+		assertNotNull(resultProductList.get(0).getDemandPlanning().get(0).getSalesProfile());
+		assertNotNull(resultProductList.get(0).getDemandPlanning().get(0).getSalesProfileDesc());
 	}
 
 	@Test
@@ -634,6 +654,8 @@ public class I0016UpdateParserTest {
 		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
 
 		assertEquals(1, resultProductList.get(0).getDemandPlanning().size());
+		assertNull(resultProductList.get(0).getDemandPlanning().get(0).getSalesProfile());
+		assertNull(resultProductList.get(0).getDemandPlanning().get(0).getSalesProfileDesc());
 	}
 
 	@Test
@@ -648,6 +670,8 @@ public class I0016UpdateParserTest {
 		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
 
 		assertEquals(1, resultProductList.get(0).getDemandPlanning().size());
+		assertEquals(EMPTY_STRING, resultProductList.get(0).getDemandPlanning().get(0).getSalesProfile());
+		assertEquals(EMPTY_STRING, resultProductList.get(0).getDemandPlanning().get(0).getSalesProfileDesc());
 	}
 
 	@Test
