@@ -20,6 +20,14 @@ public class I0022Message {
     @XStreamAlias("Payload")
     private Payload payload;
 
+    public I0022Message() {
+    }
+
+    public I0022Message(final Header header, final Payload payload) {
+        this.header = header;
+        this.payload = payload;
+    }
+
     public Header getHeader() {
         return header;
     }
@@ -43,6 +51,14 @@ public class I0022Message {
         @XStreamAlias("MessageId")
         private String messageId;
 
+        public Header() {
+        }
+
+        public Header(final String createdAt, final String messageId) {
+            this.createdAt = createdAt;
+            this.messageId = messageId;
+        }
+
         public String getCreatedAt() {
             return createdAt;
         }
@@ -65,6 +81,13 @@ public class I0022Message {
         @XStreamAlias("ZMDB_NCHRMAS01")
         private CharacteristicsStorage characteristicsStorage;
 
+        public Payload() {
+        }
+
+        public Payload(final CharacteristicsStorage characteristicsStorage) {
+            this.characteristicsStorage = characteristicsStorage;
+        }
+
         public CharacteristicsStorage getCharacteristicsStorage() {
             return characteristicsStorage;
         }
@@ -80,6 +103,13 @@ public class I0022Message {
         @XStreamImplicit(itemFieldName = "IDOC")
         private List<IDoc> idocs;
 
+        public CharacteristicsStorage() {
+        }
+
+        public CharacteristicsStorage(final List<IDoc> idocs) {
+            this.idocs = idocs;
+        }
+
         public List<IDoc> getIdocs() {
             return idocs;
         }
@@ -93,6 +123,13 @@ public class I0022Message {
 
         @XStreamAlias("Z1MD_CABNM")
         private CharacteristicsBasicData characteristicsBasicData;
+
+        public IDoc() {
+        }
+
+        public IDoc(final CharacteristicsBasicData characteristicsBasicData) {
+            this.characteristicsBasicData = characteristicsBasicData;
+        }
 
         public CharacteristicsBasicData getCharacteristicsBasicData() {
             return characteristicsBasicData;
@@ -110,6 +147,14 @@ public class I0022Message {
 
         @XStreamImplicit(itemFieldName = "Z1MD_W1RFNOD")
         private List<CharacteristicsNode> nodes;
+
+        public CharacteristicsBasicData() {
+        }
+
+        public CharacteristicsBasicData(final String charType, final List<CharacteristicsNode> nodes) {
+            this.charType = charType;
+            this.nodes = nodes;
+        }
 
         public String getCharType() {
             return charType;
@@ -161,6 +206,18 @@ public class I0022Message {
 
         @XStreamImplicit(itemFieldName = "Z1MD_W1RFOBJ")
         private List<CharacteristicsValue> values;
+
+        public CharacteristicsNode() {
+        }
+
+        public CharacteristicsNode(final String nodeId, final String nodeName, final String nodeLevel, final String parentNodeId, final List<CharacteristicsNodeDescription> descriptions, final List<CharacteristicsValue> values) {
+            this.nodeId = nodeId;
+            this.nodeName = nodeName;
+            this.nodeLevel = nodeLevel;
+            this.parentNodeId = parentNodeId;
+            this.descriptions = descriptions;
+            this.values = values;
+        }
 
         public String getNodeId() {
             return nodeId;
@@ -234,29 +291,22 @@ public class I0022Message {
 
     public static class CharacteristicsNodeDescription {
 
-        @XStreamAlias("NODE_ID")
-        private String nodeId;
+        @XStreamAlias("SPRAS")
+        private String language;
 
         @XStreamAlias("NODE_DESC")
         private String nodeDesc;
 
-        @XStreamAlias("SPRAS")
-        private String language;
+        @XStreamAlias("NODE_ID")
+        private String nodeId;
 
-        public String getNodeId() {
-            return nodeId;
+        public CharacteristicsNodeDescription() {
         }
 
-        public void setNodeId(final String nodeId) {
-            this.nodeId = nodeId;
-        }
-
-        public String getNodeDesc() {
-            return nodeDesc;
-        }
-
-        public void setNodeDesc(final String nodeDesc) {
+        public CharacteristicsNodeDescription(final String language, final String nodeDesc, final String nodeId) {
+            this.language = language;
             this.nodeDesc = nodeDesc;
+            this.nodeId = nodeId;
         }
 
         public String getLanguage() {
@@ -267,6 +317,22 @@ public class I0022Message {
             this.language = language;
         }
 
+        public String getNodeDesc() {
+            return nodeDesc;
+        }
+
+        public void setNodeDesc(final String nodeDesc) {
+            this.nodeDesc = nodeDesc;
+        }
+
+        public String getNodeId() {
+            return nodeId;
+        }
+
+        public void setNodeId(final String nodeId) {
+            this.nodeId = nodeId;
+        }
+
         public String info() {
             return toString();
         }
@@ -274,9 +340,9 @@ public class I0022Message {
         @Override
         public String toString() {
             return new ToStringBuilder(this)
-                    .append("nodeId", nodeId)
-                    .append("nodeDesc", nodeDesc)
                     .append("language", language)
+                    .append("nodeDesc", nodeDesc)
+                    .append("nodeId", nodeId)
                     .toString();
         }
     }
@@ -294,6 +360,16 @@ public class I0022Message {
 
         @XStreamImplicit(itemFieldName = "Z1MD_W1RFOBJT")
         private List<CharacteristicsValueDescription> descriptions;
+
+        public CharacteristicsValue() {
+        }
+
+        public CharacteristicsValue(final String objName, final String field3, final String field4, final List<CharacteristicsValueDescription> descriptions) {
+            this.objName = objName;
+            this.field3 = field3;
+            this.field4 = field4;
+            this.descriptions = descriptions;
+        }
 
         public String getObjName() {
             return objName;
@@ -348,32 +424,22 @@ public class I0022Message {
 
     public static class CharacteristicsValueDescription {
 
-        @XStreamAlias("OBJ_ID")
-        private String objId;
+        @XStreamAlias("SPRAS")
+        private String language;
 
         @XStreamAlias("OBJ_DESC")
         private String objDesc;
 
-        @XStreamAlias("SPRAS")
-        private String language;
+        @XStreamAlias("OBJ_ID")
+        private String objId;
 
-        @XStreamAlias("NODE_ID")
-        private String nodeId;
-
-        public String getObjId() {
-            return objId;
+        public CharacteristicsValueDescription() {
         }
 
-        public void setObjId(final String objId) {
-            this.objId = objId;
-        }
-
-        public String getObjDesc() {
-            return objDesc;
-        }
-
-        public void setObjDesc(final String objDesc) {
+        public CharacteristicsValueDescription(final String language, final String objDesc, final String objId) {
+            this.language = language;
             this.objDesc = objDesc;
+            this.objId = objId;
         }
 
         public String getLanguage() {
@@ -384,12 +450,20 @@ public class I0022Message {
             this.language = language;
         }
 
-        public String getNodeId() {
-            return nodeId;
+        public String getObjDesc() {
+            return objDesc;
         }
 
-        public void setNodeId(final String nodeId) {
-            this.nodeId = nodeId;
+        public void setObjDesc(final String objDesc) {
+            this.objDesc = objDesc;
+        }
+
+        public String getObjId() {
+            return objId;
+        }
+
+        public void setObjId(final String objId) {
+            this.objId = objId;
         }
 
         public String info() {
@@ -399,10 +473,9 @@ public class I0022Message {
         @Override
         public String toString() {
             return new ToStringBuilder(this)
-                    .append("objId", objId)
-                    .append("objDesc", objDesc)
                     .append("language", language)
-                    .append("nodeId", nodeId)
+                    .append("objDesc", objDesc)
+                    .append("objId", objId)
                     .toString();
         }
     }

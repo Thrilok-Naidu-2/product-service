@@ -43,10 +43,16 @@ public class ColourGroup implements ProductReferenceData {
 	}
 
 	public ColourGroup(final String groupId, final String groupCode, final List<ColourGroupDescription> groupDescriptions, final List<Colour> colours) {
+		this(groupId, groupCode, groupDescriptions, colours, null, null);
+	}
+
+	public ColourGroup(final String groupId, final String groupCode, final List<ColourGroupDescription> groupDescriptions, final List<Colour> colours, final Instant lastUpdatedSource, final String messageId) {
 		this.groupId = groupId;
 		this.groupCode = groupCode;
 		this.groupDescriptions = groupDescriptions;
 		this.colours = colours;
+		this.lastUpdatedSource = lastUpdatedSource;
+		this.messageId = messageId;
 	}
 
 	public String getGroupId() {
