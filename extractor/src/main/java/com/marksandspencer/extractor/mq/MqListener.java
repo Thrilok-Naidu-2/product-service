@@ -63,6 +63,15 @@ public class MqListener {
 		}
 	}
 
+	private void setTransactionMdc() throws JMSException {
+		setMdc(TRANSACTION_ID, UUID.randomUUID().toString());
+	}
+
+	private void setMqMessageMdc(TextMessage message) throws JMSException {
+		setMdc(JMS_MESSAGE_ID, message.getJMSMessageID());
+		setMdc(JMS_CORRELATION_ID, message.getJMSCorrelationID());
+	}
+
 	public synchronized void addFinishedCallback(Consumer<String> finishedCallback) {
 		if (finishedCallbacks == null) {
 			finishedCallbacks = new HashSet<>();
@@ -79,17 +88,10 @@ public class MqListener {
 		finishedCallbacks.remove(finishedCallback);
 	}
 
-	private void setTransactionMdc() throws JMSException {
-		setMdc(TRANSACTION_ID, UUID.randomUUID().toString());
-	}
-
-	private void setMqMessageMdc(TextMessage message) throws JMSException {
-		setMdc(JMS_MESSAGE_ID, message.getJMSMessageID());
-		setMdc(JMS_CORRELATION_ID, message.getJMSCorrelationID());
-	}
-
 	private synchronized void sendFinishedNotification(String messageId) {
-		finishedCallbacks.forEach(c -> c.accept(messageId));
+		if (finishedCallbacks != null) {
+			finishedCallbacks.forEach(c -> c.accept(messageId));
+		}
 	}
 
 }
