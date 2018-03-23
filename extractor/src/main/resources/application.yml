@@ -42,6 +42,16 @@ eventhub:
   storageAccountName: es-dev-eventhub
   nameSpaceName: es-eventhub
   eventHubName: es-eventhub
+
+mq:
+  host: dev-eun-mqqm-es-pip-0001.northeurope.cloudapp.azure.com
+  port: 9414
+  queue: MS_AZ.SAP_REF_DATA_I022.ERQ
+  queue-manager: AZMQES01
+  channel: CONNECT.SVRCONN
+  username: admin
+  receive-timeout: 10000
+
 parser:
   I0016:
     itemIdHierarchyLevel: "08"
@@ -50,10 +60,21 @@ server:
 
 ---
 spring:
-  profiles: test
+  profiles: acceptanceTest
   data:
     mongodb:
       port: 27077
+  artemis:
+    mode: embedded
+
+mq:
+  host: localhost
+  port: 1414
+  queue: LQ1
+  queue-manager: QM1
+  channel: CONNECT.SVRCONN
+  username: admin
+  receive-timeout: 10000
 
 ---
 spring:
@@ -65,7 +86,7 @@ spring:
       username: botman
       database: stage-es-0001
       authentication-database: admin
-      collectionName: Product_v3_03
+      collectionName: Product_v3_04
       packCollectionName: ProductPack
 security:
   azureConn: true
@@ -75,11 +96,15 @@ kafka:
   bootstrap-server: dev-eun-kafka-pip-0001.northeurope.cloudapp.azure.com:9092
   timeout: 10000
   topic: I0016
-  group: stage_productextractor_V3_03
+  group: stage_productextractor_V3_04
   concurrency: 2
   handler:
     baseProductUrl: product-service-stage.dev.platform.mnscorp.net
 
+mq:
+  host: dev-eun-mqqm-es-pip-0001.northeurope.cloudapp.azure.com
+  port: 9414
+  queue: MS_AZ.SAP_REF_DATA_I022.STAGE.ERQ
 ---
 spring:
   profiles: dev
@@ -90,7 +115,7 @@ spring:
       username: botman
       database: dev-es-0001
       authentication-database: admin
-      collectionName: Product_V3_05
+      collectionName: Product_V3_06
       packCollectionName: ProductPack
 
 security:
@@ -100,11 +125,15 @@ kafka:
   bootstrap-server: dev-eun-kafka-pip-0001.northeurope.cloudapp.azure.com:9092
   timeout: 10000
   topic: I0016_dev
-  group: dev_productextractor_v3_05
+  group: dev_productextractor_v3_06
   concurrency: 2
   handler:
     baseProductUrl: product-service.dev.platform.mnscorp.net
 
+mq:
+  host: dev-eun-mqqm-es-pip-0001.northeurope.cloudapp.azure.com
+  port: 9414
+  queue: MS_AZ.SAP_REF_DATA_I022.ERQ
 ---
 spring:
   profiles: prod
@@ -131,5 +160,8 @@ kafka:
   handler:
     baseProductUrl: product-service.prod.services.mnscorp.net
 
-
+mq:
+  host: prod-eun-mqqm-es-pip-0001.northeurope.cloudapp.azure.com
+  port: 9414
+  queue: MS_AZ.SAP_REF_DATA_I022.ERQ
 ---

@@ -33,6 +33,7 @@ public class Listener {
             logger.error("Listener could not process message.", e);
         } finally {
             MDC.clear();
+            acknowledgment.acknowledge();
         }
     }
 

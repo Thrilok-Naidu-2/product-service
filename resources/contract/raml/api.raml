@@ -561,6 +561,27 @@ traits: !include common/common-traits.yaml
             schema: !include responses/get-dataextract-inprogress-response.schema.json
             example: !include responses/get-dataextract-inprogress-response.example.json
 
+/dataextract/productpack:
+  displayName: Extract_all_product_pack
+  description: Extracting all product pack
+  type: general-types
+  get:
+    displayName: GET_all_product_pack_extract
+    description: Getting all product pack
+    securedBy: basic
+    is: [with-common-error-responses-json]
+    responses:
+      201:
+        body:
+          application/json:
+            schema: !include responses/get-dataextract-completed-response.schema.json
+            example: !include responses/get-dataextract-completed-response.example.json
+      202:
+        body:
+          application/json:
+            schema: !include responses/get-dataextract-inprogress-response.schema.json
+            example: !include responses/get-dataextract-inprogress-response.example.json
+
 /context/dataextract/supplyChainMethod:
   displayName: Extract_all_products_supplyChain_methods
   description: |

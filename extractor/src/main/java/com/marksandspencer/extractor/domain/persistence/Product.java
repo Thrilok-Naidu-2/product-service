@@ -47,6 +47,8 @@ import java.util.Map;
         "customs",
         "productDescriptions",
         "size",
+        "legacySize",
+        "colours",
         "isEcomExclusive",
         "season",
         "baseTradeItemFormat",
@@ -166,6 +168,11 @@ public class Product {
     @JsonProperty
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private Size size;
+
+    @JsonProperty
+    private LegacySize legacySize;
+
+    private List<Colour> colours;
 
     @JsonProperty
     private boolean isEcomExclusive;
@@ -505,6 +512,22 @@ public class Product {
         this.baseTradeItemFormat = baseTradeItemFormat;
     }
 
+    public List<Colour> getColours() {
+        return colours;
+    }
+
+    public void setColours(List<Colour> colours) {
+        this.colours = colours;
+    }
+
+    public LegacySize getLegacySize() {
+        return legacySize;
+    }
+
+    public void setLegacySize(LegacySize legacySize) {
+        this.legacySize = legacySize;
+    }
+
     @Override
     public boolean equals(final Object o) {
         if (this == o) {
@@ -554,6 +577,8 @@ public class Product {
                 .append(strokeDesc, product.strokeDesc)
                 .append(storeDisplaySales, product.storeDisplaySales)
                 .append(freshChilled, product.freshChilled)
+                .append(colours, product.colours)
+                .append(legacySize, product.legacySize)
                 .isEquals();
     }
 
@@ -596,6 +621,8 @@ public class Product {
                 .append(strokeDesc)
                 .append(storeDisplaySales)
                 .append(freshChilled)
+                .append(colours)
+                .append(legacySize)
                 .toHashCode();
     }
 
@@ -638,7 +665,8 @@ public class Product {
                 .append("tax", tax)
                 .append("strokeDesc", strokeDesc)
                 .append("storeDisplaySales", storeDisplaySales)
-                .append("freshChilled", freshChilled)
+                .append("colours", colours)
+                .append("legacySize", legacySize)
                 .toString();
     }
 
