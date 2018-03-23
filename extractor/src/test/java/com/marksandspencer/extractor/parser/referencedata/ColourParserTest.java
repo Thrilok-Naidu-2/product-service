@@ -2,6 +2,7 @@ package com.marksandspencer.extractor.parser.referencedata;
 
 import com.marksandspencer.extractor.domain.mq.I0022Message;
 import com.marksandspencer.extractor.domain.persistence.referencedata.ColourGroup;
+import com.marksandspencer.extractor.domain.persistence.referencedata.ReferenceDataType;
 import com.marksandspencer.utils.middleware.service.M030Service;
 import com.marksandspencer.utils.xstream.CommonUtils;
 import org.junit.Before;
@@ -11,6 +12,7 @@ import org.mockito.Mock;
 import org.mockito.runners.MockitoJUnitRunner;
 
 import java.time.Instant;
+import java.util.ArrayList;
 import java.util.List;
 
 import static com.marksandspencer.extractor.domain.mq.I0022MessageFactory.i0022_createdAt;
@@ -27,6 +29,7 @@ import static com.marksandspencer.extractor.domain.persistence.referencedata.Col
 import static com.marksandspencer.extractor.domain.persistence.referencedata.ColoursFactory.groupDescription;
 import static java.util.Arrays.asList;
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertTrue;
 import static org.mockito.Mockito.when;
 
 @RunWith(MockitoJUnitRunner.class)
@@ -92,6 +95,8 @@ public class ColourParserTest {
 
 	private static String NOT_COLOUR_GROUP_NODE_LEVEL = "01";
 
+	private static String NOT_COLOUR_MESSAGE = ReferenceDataType.PRIMARY_SIZE.getcode();
+
 	private I0022Message message;
 
 	private List<ColourGroup> result;
@@ -108,7 +113,48 @@ public class ColourParserTest {
 	}
 
 	@Test
-	public void test() {
+	public void shouldParseStructureWithMultipleColourGroupsAndColoursAndDescriptions() {
+
+		givenDefaultColoursMessage();
+
+		whenMessageParsedSuccessfully();
+
+		expectedDefaultColours();
+	}
+
+	@Test
+	public void shouldNotParseIfNotColourMessage() {
+
+		givenDefaultColoursMessage();
+
+		message.getPayload().getCharacteristicsStorage().getIdocs().forEach(idoc -> idoc.getCharacteristicsBasicData().setCharType(NOT_COLOUR_MESSAGE));
+
+		whenMessageParsedSuccessfully();
+
+		expectedNoColours();
+	}
+
+	@Test
+	public void shouldNotParseNodesThatAreNotColourGroups() {
+
+		givenDefaultColoursMessage();
+
+		message.getPayload().getCharacteristicsStorage().getIdocs().get(0).getCharacteristicsBasicData().getNodes().get(0).setNodeLevel(NOT_COLOUR_GROUP_NODE_LEVEL);
+
+		whenMessageParsedSuccessfully();
+
+		List<ColourGroup> expectedColours = new ArrayList<>(getDefaultColours());
+
+		expectedColours.remove(0);
+
+		expected(expectedColours);
+	}
+
+	private static <T> List<T> list(T... elements) {
+		return new ArrayList<T>(asList(elements));
+	}
+
+	private void givenDefaultColoursMessage() {
 
 		given(
 				i0022_message(
@@ -185,9 +231,18 @@ public class ColourParserTest {
 				)
 		);
 
-		whenMessageParsedSuccessfully();
+	}
+
+	private void expectedDefaultColours() {
 
 		expected(
+				getDefaultColours()
+		);
+
+	}
+
+	private List<ColourGroup> getDefaultColours() {
+		return asList(
 				colourGroup(
 						LAST_UPDATED_SOURCE,
 						MESSAGE_ID,
@@ -255,9 +310,7 @@ public class ColourParserTest {
 						)
 				)
 		);
-
 	}
-
 
 	private void setupM030Service() {
 		when(m030Service.getTwoCharLangCodeFromOneCharLangKey(LANG_EN_1)).thenReturn(LANG_EN_2);
@@ -279,6 +332,10 @@ public class ColourParserTest {
 
 	private void expected(List<ColourGroup> colourGroups) {
 		assertEquals(colourGroups, result);
+	}
+
+	private void expectedNoColours() {
+		assertTrue(result.isEmpty());
 	}
 
 }
