@@ -52,14 +52,13 @@ public class MqListener {
 
 			messageProcessor.processMessage(message);
 
-			sendFinishedNotification(message.getJMSMessageID());
-
 			tracer.end(traceMessage);
 		} catch (Exception exception) {
 			tracer.failed(traceMessage, exception);
 			throw exception;
 		} finally {
 			clearMdc();
+			sendFinishedNotification(message.getJMSMessageID());
 		}
 	}
 

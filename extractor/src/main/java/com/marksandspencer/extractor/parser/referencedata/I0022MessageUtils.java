@@ -11,7 +11,6 @@ import com.marksandspencer.extractor.domain.persistence.referencedata.ReferenceD
 import com.marksandspencer.extractor.exception.ReferenceDataProcessingException;
 import com.marksandspencer.utils.middleware.service.M030Service;
 import com.marksandspencer.utils.xstream.CommonUtils;
-import org.apache.commons.lang3.StringUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -23,6 +22,7 @@ import java.util.Objects;
 
 import static java.util.Collections.emptyList;
 import static java.util.stream.Collectors.toList;
+import static org.apache.commons.lang3.StringUtils.isBlank;
 
 @Component
 public class I0022MessageUtils {
@@ -40,11 +40,21 @@ public class I0022MessageUtils {
 	}
 
 	/**
-	 * For this method, It is assumed that all messages have at least 1 idocs and all idocs has the same charType that specified the message type (for the whole message).
-	 * Use this method with special care.
+	 * It is assumed that if there are more than 1 idocs in a document then all idocs should have the same charType (that specifies the mesage type).
+	 * This method throws a runtime exception if that criteria is not fulfilled, or the message type is missing.
 	 */
 	public String getMessageTypeCode(I0022Message i0022Message) {
-		return i0022Message.getPayload().getCharacteristicsStorage().getIdocs().get(0).getCharacteristicsBasicData().getCharType();
+		List<IDoc> idocs = i0022Message.getPayload().getCharacteristicsStorage().getIdocs();
+		List<String> charTypes = idocs.stream().map(this::getMessageTypeCode).filter(Objects::nonNull).distinct().collect(toList());
+
+		if (charTypes.size() != 1 || isBlank(charTypes.get(0))) {
+			throw new ReferenceDataProcessingException("There should be one and only one message type within an I0022 message, but the following were found: " + charTypes);
+		}
+		return charTypes.get(0);
+	}
+
+	private String getMessageTypeCode(IDoc idoc) {
+		return idoc.getCharacteristicsBasicData().getCharType();
 	}
 
 	public ReferenceDataType getReferenceDataType(I0022Message i0022Message) {
@@ -164,7 +174,7 @@ public class I0022MessageUtils {
 	}
 
 	public static String required(String value, String attributeName) {
-		if (StringUtils.isBlank(value)) {
+		if (isBlank(value)) {
 			throw new ReferenceDataProcessingException("Required field was blank: " + attributeName);
 		}
 
