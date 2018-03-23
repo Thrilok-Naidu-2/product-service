@@ -636,7 +636,7 @@ public class I0016Message {
         @XStreamAlias("UoDISO")
         private String uoDiso;
 
-        @XStreamAlias("volume")
+        @XStreamAlias("Volume")
         private String volume;
 
         @XStreamAlias("VolumeUoMISO")
