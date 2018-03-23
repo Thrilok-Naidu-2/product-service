@@ -3,7 +3,6 @@ package com.marksandspencer.extractor.referencedata;
 
 import com.marksandspencer.extractor.domain.persistence.referencedata.ColourGroup;
 import com.marksandspencer.extractor.repository.ColourRepository;
-import org.junit.Assert;
 import org.junit.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.autoconfigure.EnableAutoConfiguration;
@@ -13,6 +12,8 @@ import org.springframework.data.mongodb.repository.MongoRepository;
 public class ColoursAcceptanceTest extends AbstractReferenceDataAcceptanceTest<ColourGroup> {
 
     private static final String I0022_COLOUR_UNKNOWN_TYPE = "referencedata/colour/messages/I0022-unkown-type.xml";
+
+    private static final String I0022_COLOUR_DEFAULT_AND_UNKNOWN_TYPE = "referencedata/colour/messages/I0022-colour-default-with-unknown-type.xml";
 
     private static final String I0022_COLOUR_DEFAULT = "referencedata/colour/messages/I0022-colour-default.xml";
 
@@ -71,9 +72,15 @@ public class ColoursAcceptanceTest extends AbstractReferenceDataAcceptanceTest<C
 	}
 
     @Test
-    public void shouldFailForUnknownMessageType() throws Exception {
+    public void shouldNotProcessMessageWithOnlyUnknownDocType() throws Exception {
         sendAndProcess(I0022_COLOUR_UNKNOWN_TYPE);
-        Assert.assertEquals(0, colourRepository.count());
+        assertNoDataSaved();
+    }
+
+    @Test
+    public void shouldNotProcessMessageWithAdditionalUnknownDocType() throws Exception {
+        sendAndProcess(I0022_COLOUR_DEFAULT_AND_UNKNOWN_TYPE);
+        assertNoDataSaved();
     }
 
     @Test
