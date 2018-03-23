@@ -13,7 +13,7 @@ import com.marksandspencer.extractor.domain.persistence.referencedata.ReferenceD
 
 import java.util.List;
 
-import static java.util.Arrays.asList;
+import static com.google.common.collect.Lists.newArrayList;
 
 public class I0022MessageFactory {
 
@@ -30,7 +30,7 @@ public class I0022MessageFactory {
 	}
 
 	public static Payload i0022_payload(IDoc... idocs) {
-		return new Payload(new CharacteristicsStorage(asList(idocs)));
+		return new Payload(new CharacteristicsStorage(newArrayList(idocs)));
 	}
 
 	public static String i0022_createdAt(String createdAt) {
@@ -46,7 +46,7 @@ public class I0022MessageFactory {
 	}
 
 	public static IDoc i0022_idoc(String messageType, CharacteristicsNode... nodes) {
-		return new IDoc(new CharacteristicsBasicData(messageType, asList(nodes)));
+		return new IDoc(new CharacteristicsBasicData(messageType, newArrayList(nodes)));
 	}
 
 	public static CharacteristicsNode i0022_node(String nodeId, String nodeName, String nodeLevel, List<CharacteristicsNodeDescription> descriptions, List<CharacteristicsValue> values) {
@@ -66,11 +66,11 @@ public class I0022MessageFactory {
 	}
 
 	public static CharacteristicsValue i0022_nodeValue(String objName, CharacteristicsValueDescription... descriptions) {
-		return new CharacteristicsValue(objName, null, null, asList(descriptions));
+		return new CharacteristicsValue(objName, null, null, newArrayList(descriptions));
 	}
 
 	public static CharacteristicsValue i0022_nodeValue(String objName, String field3, String field4, CharacteristicsValueDescription... descriptions) {
-		return new CharacteristicsValue(objName, field3, field4, asList(descriptions));
+		return new CharacteristicsValue(objName, field3, field4, newArrayList(descriptions));
 	}
 	
 	public static CharacteristicsValueDescription i0022_nodeValueDescription(String language, String objDesc, String objId) {

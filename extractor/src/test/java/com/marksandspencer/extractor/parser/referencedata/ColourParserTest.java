@@ -12,9 +12,9 @@ import org.mockito.Mock;
 import org.mockito.runners.MockitoJUnitRunner;
 
 import java.time.Instant;
-import java.util.ArrayList;
 import java.util.List;
 
+import static com.google.common.collect.Lists.newArrayList;
 import static com.marksandspencer.extractor.domain.mq.I0022MessageFactory.i0022_createdAt;
 import static com.marksandspencer.extractor.domain.mq.I0022MessageFactory.i0022_idoc;
 import static com.marksandspencer.extractor.domain.mq.I0022MessageFactory.i0022_message;
@@ -143,15 +143,11 @@ public class ColourParserTest {
 
 		whenMessageParsedSuccessfully();
 
-		List<ColourGroup> expectedColours = new ArrayList<>(getDefaultColours());
+		List<ColourGroup> expectedColours = getDefaultColours();
 
 		expectedColours.remove(0);
 
 		expected(expectedColours);
-	}
-
-	private static <T> List<T> list(T... elements) {
-		return new ArrayList<T>(asList(elements));
 	}
 
 	private void givenDefaultColoursMessage() {
@@ -165,7 +161,7 @@ public class ColourParserTest {
 										COLOUR_GROUP_ID_1,
 										COLOUR_GROUP_CODE_1,
 										COLOUR_GROUP_NODE_LEVEL,
-										asList(
+										newArrayList(
 												i0022_nodeDescription(
 														LANG_EN_1,
 														COLOUR_GROUP_DESCRIPTION_1
@@ -175,7 +171,7 @@ public class ColourParserTest {
 														COLOUR_GROUP_DESCRIPTION_2
 												)
 										),
-										asList(
+										newArrayList(
 												i0022_nodeValue(
 														COLOUR_CODE_1,
 														i0022_nodeValueDescription(
@@ -210,13 +206,13 @@ public class ColourParserTest {
 										COLOUR_GROUP_ID_2,
 										COLOUR_GROUP_CODE_2,
 										COLOUR_GROUP_NODE_LEVEL,
-										asList(
+										newArrayList(
 												i0022_nodeDescription(
 														LANG_EN_1,
 														COLOUR_GROUP_DESCRIPTION_3
 												)
 										),
-										asList(
+										newArrayList(
 												i0022_nodeValue(
 														COLOUR_CODE_3,
 														i0022_nodeValueDescription(
@@ -242,13 +238,13 @@ public class ColourParserTest {
 	}
 
 	private List<ColourGroup> getDefaultColours() {
-		return asList(
+		return newArrayList(
 				colourGroup(
 						LAST_UPDATED_SOURCE,
 						MESSAGE_ID,
 						COLOUR_GROUP_ID_1,
 						COLOUR_GROUP_CODE_1,
-						asList(
+						newArrayList(
 								groupDescription(
 										LANG_EN_2,
 										COLOUR_GROUP_DESCRIPTION_1
@@ -258,7 +254,7 @@ public class ColourParserTest {
 										COLOUR_GROUP_DESCRIPTION_2
 								)
 						),
-						asList(
+						newArrayList(
 								colour(
 										COLOUR_CODE_1,
 										colourDescription(
@@ -292,13 +288,13 @@ public class ColourParserTest {
 						MESSAGE_ID,
 						COLOUR_GROUP_ID_2,
 						COLOUR_GROUP_CODE_2,
-						asList(
+						newArrayList(
 								groupDescription(
 										LANG_EN_2,
 										COLOUR_GROUP_DESCRIPTION_3
 								)
 						),
-						asList(
+						newArrayList(
 								colour(
 										COLOUR_CODE_3,
 										colourDescription(
