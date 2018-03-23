@@ -397,7 +397,7 @@
               "description": "Defines the planned status in the country."
             },
             "activationDate": {
-              "type": "object",
+              "type": "string",
               "description": "Date at which the planned status is expected to take effect."
             },
             "salesProfile": {

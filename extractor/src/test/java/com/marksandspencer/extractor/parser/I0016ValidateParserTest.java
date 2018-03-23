@@ -303,7 +303,7 @@ public class I0016ValidateParserTest {
 	private String getReportResponse(final ProcessingReport result) {
 		final String[] resultString = {""};
 
-		result.iterator().forEachRemaining(processingMessage -> resultString[0] = resultString[0].concat(processingMessage.getMessage()));
+		result.iterator().forEachRemaining(processingMessage -> resultString[0] = resultString[0].concat(processingMessage.getMessage().concat("\n")));
 
 		return resultString[0];
 	}
