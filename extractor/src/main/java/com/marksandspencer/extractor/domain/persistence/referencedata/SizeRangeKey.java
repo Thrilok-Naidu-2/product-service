@@ -4,13 +4,13 @@ import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 import org.apache.commons.lang3.builder.ToStringBuilder;
 
-public class SizeKey {
+public class SizeRangeKey {
 
     private String rangeCode;
 
     private String sizeDescId;
 
-    public SizeKey(final String rangeCode, final String sizeDescId) {
+    public SizeRangeKey(final String rangeCode, final String sizeDescId) {
         this.rangeCode = rangeCode;
         this.sizeDescId = sizeDescId;
     }
@@ -29,11 +29,11 @@ public class SizeKey {
 
         if (o == null || getClass() != o.getClass()) return false;
 
-        SizeKey sizeKey = (SizeKey) o;
+        SizeRangeKey sizeRangeKey = (SizeRangeKey) o;
 
         return new EqualsBuilder()
-                .append(rangeCode, sizeKey.rangeCode)
-                .append(sizeDescId, sizeKey.sizeDescId)
+                .append(rangeCode, sizeRangeKey.rangeCode)
+                .append(sizeDescId, sizeRangeKey.sizeDescId)
                 .isEquals();
     }
 

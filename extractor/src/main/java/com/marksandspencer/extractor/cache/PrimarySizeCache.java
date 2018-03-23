@@ -4,7 +4,7 @@ package com.marksandspencer.extractor.cache;
 import com.marksandspencer.extractor.domain.persistence.referencedata.PrimarySizeCategory;
 import com.marksandspencer.extractor.domain.persistence.referencedata.Size;
 import com.marksandspencer.extractor.domain.persistence.referencedata.SizeDescription;
-import com.marksandspencer.extractor.domain.persistence.referencedata.SizeKey;
+import com.marksandspencer.extractor.domain.persistence.referencedata.SizeRangeKey;
 import com.marksandspencer.extractor.domain.persistence.referencedata.SizeRange;
 import com.marksandspencer.extractor.repository.PrimarySizeRepository;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -25,7 +25,7 @@ public class PrimarySizeCache implements ApplicationListener<ApplicationReadyEve
 
     private final PrimarySizeRepository primarySizeRepository;
 
-    private volatile Map<SizeKey, Size> sizeDetails;
+    private volatile Map<SizeRangeKey, Size> sizeDetails;
 
     @Autowired
     public PrimarySizeCache(PrimarySizeRepository primarySizeRepository) {
@@ -33,15 +33,13 @@ public class PrimarySizeCache implements ApplicationListener<ApplicationReadyEve
     }
 
 
-    public Size getSize(final SizeKey sizeKey ) {
+    public Size getSize(final SizeRangeKey sizeRangeKey) {
         if (sizeDetails == null) {
             refresh();
         }
-
-        Size size =  sizeDetails.get(sizeKey);
+        Size size =  sizeDetails.get(sizeRangeKey);
 
         return size;
-
     }
 
     public void refresh() {
@@ -50,7 +48,7 @@ public class PrimarySizeCache implements ApplicationListener<ApplicationReadyEve
 
         List<SizeRange> ranges = primarySizeCategories.parallelStream().flatMap(this::getRanges).collect(toList());
 
-        constructSizes(ranges);
+        reconstructRangeWithSizes(ranges);
 
     }
 
@@ -59,39 +57,36 @@ public class PrimarySizeCache implements ApplicationListener<ApplicationReadyEve
         return primarySizeCategory.getRanges().stream().filter(range -> notEmptyCollection(range.getSizes()));
     }
 
-    private  synchronized  Map<SizeKey, Size> constructSizes(final List<SizeRange> ranges) {
+    private  synchronized  Map<SizeRangeKey, Size> reconstructRangeWithSizes(final List<SizeRange> ranges) {
 
-        final Map<SizeKey, Size> sizeInfo = new HashMap<>();
-
-        ranges.forEach(range -> buildSize(range, sizeInfo));
-
+        final Map<SizeRangeKey, Size> sizeInfo = new HashMap<>();
+        ranges.forEach(range -> constructSize(range, sizeInfo));
         sizeDetails = sizeInfo;
 
         return sizeDetails;
     }
 
 
-    private void buildSize(final SizeRange range, final Map<SizeKey, Size> sizeInfo) {
+    private void constructSize(final SizeRange range, final Map<SizeRangeKey, Size> sizeInfo) {
 
-         range.getSizes().forEach(size -> mapSizeKeyWithSize(range, size, sizeInfo));
+        range.getSizes().forEach(size -> mapSizeKeyWithSize(range, size, sizeInfo));
     }
 
 
 
-    private void mapSizeKeyWithSize(final SizeRange range, final Size size, Map<SizeKey, Size> sizeInfo) {
-
+    private void mapSizeKeyWithSize(final SizeRange range, final Size size, Map<SizeRangeKey, Size> sizeInfo) {
 
         final List<SizeDescription> sizeDescriptions = size.getDescriptions();
 
-        if(notEmptyCollection(sizeDescriptions)) {
-            sizeDescriptions.forEach(sizeDesc -> sizeInfo.put(getSizeKey(range,sizeDesc), size ));
+        if (notEmptyCollection(sizeDescriptions)) {
+            sizeDescriptions.forEach(sizeDesc -> sizeInfo.put(getSizeKey(range, sizeDesc), size ));
         }
 
     }
 
 
-    private SizeKey getSizeKey(final SizeRange range, final SizeDescription sizeDesc) {
-        return new SizeKey(range.getRangeCode(), sizeDesc.getId());
+    private SizeRangeKey getSizeKey(final SizeRange range, final SizeDescription sizeDesc) {
+        return new SizeRangeKey(range.getRangeCode(), sizeDesc.getId());
     }
 
     @Override

@@ -3,7 +3,7 @@ package com.marksandspencer.extractor.referencedata;
 import com.marksandspencer.extractor.cache.ColourGroupCache;
 import com.marksandspencer.extractor.domain.persistence.referencedata.ColourDescription;
 import com.marksandspencer.extractor.domain.persistence.referencedata.ColourGroup;
-import com.marksandspencer.extractor.referencedata.factory.ReferenceDataFactory;
+import com.marksandspencer.extractor.factory.ReferenceDataFactory;
 import com.marksandspencer.extractor.repository.ColourRepository;
 import com.netflix.hystrix.Hystrix;
 import org.junit.After;
