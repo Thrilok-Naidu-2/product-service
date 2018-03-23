@@ -1,5 +1,6 @@
 package com.marksandspencer.extractor.domain.persistence;
 
+import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.marksandspencer.extractor.domain.persistence.ProductPackEnums.TradeItemFormat;
@@ -26,12 +27,14 @@ public class ProductPack {
 	private String productId;
 
 	@JsonProperty
+	@JsonInclude(JsonInclude.Include.NON_EMPTY)
 	private TradeItemFormat tradeItemFormat;
 
 	@JsonProperty
 	private int quantityUnits;
 
 	@JsonProperty
+	@JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
 	private List<PackVersion> packVersion;
 
 	@JsonProperty
@@ -140,6 +143,7 @@ public class ProductPack {
 		private String unitsOfVolume;
 
 		@JsonProperty
+		@JsonInclude(JsonInclude.Include.NON_EMPTY)
 		private Barcodes barcodes;
 
 		public int getVersion() {
@@ -292,9 +296,11 @@ public class ProductPack {
 		}
 	}
 
+	@JsonInclude(JsonInclude.Include.NON_EMPTY)
 	public static class Barcodes {
 
 		@JsonProperty
+		@JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
 		private List<String> gTIN;
 
 		public List<String> getgTIN() {
