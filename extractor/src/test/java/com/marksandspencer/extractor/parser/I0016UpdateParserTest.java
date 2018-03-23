@@ -1648,12 +1648,12 @@ public class I0016UpdateParserTest {
 	public void shouldSetSuppliers() {
 		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
 		final List<I0016Message.Vendor> vendorList = I0016MessageCreator.createValidVendorList();
-		//this will set 3 valid vendors and expecting 3 suppliers as output
+		//this will set 5 valid vendors and expecting 5 suppliers as output
 		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setVendorList(vendorList);
 
 		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
 
-		assertEquals(3, resultProductList.get(0).getSuppliers().size());
+		assertEquals(5, resultProductList.get(0).getSuppliers().size());
 	}
 
 	@Test

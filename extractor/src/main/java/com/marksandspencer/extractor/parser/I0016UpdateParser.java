@@ -45,6 +45,7 @@ import static com.marksandspencer.utils.datetime.DateParserUtils.formatDate;
 import static com.marksandspencer.utils.xstream.CommonUtils.notEmptyCollection;
 import static com.marksandspencer.utils.xstream.CommonUtils.trimField;
 import static org.apache.commons.lang3.StringUtils.isBlank;
+import static org.apache.commons.lang3.StringUtils.isNotBlank;
 
 @Component
 public class I0016UpdateParser {
@@ -978,7 +979,7 @@ public class I0016UpdateParser {
         //Group vendorList by vendorID
         final Map<String, List<I0016Message.Vendor>> map = vendorList.stream()
                 .filter(Objects::nonNull)
-                .filter(this::isValidVendor)
+                .filter(vendor -> isNotBlank(vendor.getVendorNo()))
                 .collect(Collectors.groupingBy(vendor -> vendor.getVendorNo().trim()));
         return map.values().stream().map(this::parseSupplier).collect(Collectors.toList());
     }
@@ -992,13 +993,15 @@ public class I0016UpdateParser {
 
     private Supplier.Factory parseSupplierFactory(final I0016Message.Vendor vendor) {
         final Supplier.Factory factory = new Supplier.Factory();
-        factory.setFactoryID(vendor.getFactoryNo().trim());
+        //if factory field is not present then setting vendor number as factory
+        if (isBlank(vendor.getFactoryNo())) {
+            vendor.setFactoryNo(vendor.getVendorNo());
+        } else {
+            factory.setFactoryID(vendor.getFactoryNo().trim());
+        }
         // If RegVendorFlag comes as "X" or x set as true , else set as false
         factory.setPrimaryFactory(vendor.getRegVendorFlag() != null && vendor.getRegVendorFlag().trim().equalsIgnoreCase("X"));
         return factory;
     }
 
-    private boolean isValidVendor(I0016Message.Vendor vendor) {
-        return !(isBlank(vendor.getVendorNo()) || isBlank(vendor.getFactoryNo()));
-    }
 }
