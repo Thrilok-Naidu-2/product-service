@@ -41,27 +41,35 @@ public class ReferenceDataFactory {
 
     private static final String RANGE_ID = "RANGE_ID_";
 
-
-
     private static final String RANGE_CODE = "RANGE_CODE_";
 
-    private static final String SIZE_INDEX = "INDEX_";
+    private static final String SIZE_INDEX1 = "SIZE_INDEX1_";
 
-    private static final String SIZE_POSITION = "POSITION_";
+    private static final String SIZE_POSITION1 = "SIZE_POSITION1_";
 
-    private static final String SIZE_DESC_ID = "0001";
+    private static final String SIZE_INDEX2 = "SIZE_INDEX2_";
+
+    private static final String SIZE_POSITION2 = "SIZE_POSITION2_";
 
     private static final String LANGUAGE_1 = "EN";
 
     private static final String LANGUAGE_2 = "FR";
 
-    private static final String SIZE_DESC1 = "SIZE_DESC1";
+    private static final String SIZE_DESC_ID1 = "0001";
 
-    private static final String SIZE_DESC2 = "SIZE_DESC2";
+    private static final String SIZE_DESC_ID2 = "0002";
 
-    private static final String SEPARATOR_STR = "_";
+    private static final String SIZE_DESC_ID3 = "0003";
 
+    private static final String SIZE_DESC_ID4 = "0004";
 
+    private static final String SIZE_DESC1 = "SIZE_DESC1_";
+
+    private static final String SIZE_DESC2 = "SIZE_DESC2_";
+
+    private static final String SIZE_DESC3 = "SIZE_DESC3_";
+
+    private static final String SIZE_DESC4 = "SIZE_DESC4_";
 
     public  static List<ColourGroup> getDefaultColourGroups(int groupSize ) {
 
@@ -77,9 +85,9 @@ public class ReferenceDataFactory {
             colourGroupDescription.setLanguage("EN");
             colourGroupDescriptions.add(colourGroupDescription);
             colourGroup.setGroupDescriptions(colourGroupDescriptions);
-            Colour colour = new Colour();
-            ColourDescription colourDescription1 = new ColourDescription();
-            ColourDescription colourDescription2 = new ColourDescription();
+            final Colour colour = new Colour();
+            final ColourDescription colourDescription1 = new ColourDescription();
+            final ColourDescription colourDescription2 = new ColourDescription();
             final List<ColourDescription> colourDescriptions = new ArrayList<>();
             colour.setCode(COLOUR_CODE + i);
             colourDescription1.setLanguage("EN");
@@ -113,35 +121,55 @@ public class ReferenceDataFactory {
             sizeCategoryDescription.setDescription(CATEGORY_DESC + i);
             sizeCategoryDescription.setLanguage(LANGUAGE_1);
             sizeCategoryDescriptions.add(sizeCategoryDescription);
-            List<SizeRange> ranges = new ArrayList<>();
-            for (int j = 0; j < 5 ; j++) {
-                final SizeRange range = new SizeRange();
-                range.setRangeCode(RANGE_CODE +  i + SEPARATOR_STR +  j);
-                range.setRangeId(RANGE_ID + i + "_" +  j);
-                List<Size> sizes = new ArrayList<>();
-                Size size = new Size();
-                size.setIndex(SIZE_INDEX +  i + SEPARATOR_STR +  j);
-                size.setPosition(SIZE_POSITION +  i + SEPARATOR_STR +  j);
-                List<SizeDescription> descs = new ArrayList<>();
-                SizeDescription desc1 = new SizeDescription();
-                desc1.setLanguage(LANGUAGE_1);
-                desc1.setDescription(SIZE_DESC1 + i + SEPARATOR_STR +  j);
-                SizeDescription desc2 = new SizeDescription();
-                desc1.setLanguage(LANGUAGE_2);
-                desc1.setDescription(SIZE_DESC2 + i + SEPARATOR_STR +  j);
-                descs.add(desc1);
-                descs.add(desc2);
-                size.setDescriptions(descs);
-                sizes.add(size);
-                ranges.add(range);
+            final List<SizeRange> ranges = new ArrayList<>();
+            final SizeRange range = new SizeRange();
+            range.setRangeCode(RANGE_CODE +  i);
+            range.setRangeId(RANGE_ID + i);
+            range.setRangeCode(RANGE_CODE +  i);
+            range.setRangeId(RANGE_ID + i);
+            final List<Size> sizes = buildSizeAndSizeDescriptions(i);
+            range.setSizes(sizes);
+            ranges.add(range);
             }
 
+            return primarySizeCategories;
+    }
 
-
-
-        }
-
-        return primarySizeCategories;
+    public static List<Size> buildSizeAndSizeDescriptions(int i) {
+        final List<Size> sizes = new ArrayList<>();
+        final Size size1 = new Size();
+        size1.setIndex(SIZE_INDEX1 +  i);
+        size1.setPosition(SIZE_POSITION1 +  i);
+        final Size size2 = new Size();
+        size2.setIndex(SIZE_INDEX2 +  i);
+        size2.setPosition(SIZE_POSITION2 +  i);
+        final List<SizeDescription> sizeDescriptions1 = new ArrayList<>();
+        final List<SizeDescription> sizeDescriptions2 = new ArrayList<>();
+        final SizeDescription sizeDescription1 = new SizeDescription();
+        sizeDescription1.setLanguage(LANGUAGE_1);
+        sizeDescription1.setId(SIZE_DESC_ID1 + i);
+        sizeDescription1.setDescription(SIZE_DESC1 + i);
+        final SizeDescription sizeDescription2 = new SizeDescription();
+        sizeDescription2.setId(SIZE_DESC_ID2 + i);
+        sizeDescription2.setLanguage(LANGUAGE_2);
+        sizeDescription2.setDescription(SIZE_DESC2 + i);
+        final SizeDescription sizeDescription3 = new SizeDescription();
+        sizeDescription3.setLanguage(LANGUAGE_1);
+        sizeDescription3.setId(SIZE_DESC_ID3 + i);
+        sizeDescription3.setDescription(SIZE_DESC3 + i);
+        final SizeDescription sizeDescription4 = new SizeDescription();
+        sizeDescription4.setId(SIZE_DESC_ID4 + i);
+        sizeDescription4.setLanguage(LANGUAGE_2);
+        sizeDescription4.setDescription(SIZE_DESC4 + i);
+        sizeDescriptions1.add(sizeDescription1);
+        sizeDescriptions1.add(sizeDescription2);
+        sizeDescriptions2.add(sizeDescription3);
+        sizeDescriptions2.add(sizeDescription4);
+        size1.setDescriptions(sizeDescriptions1);
+        size2.setDescriptions(sizeDescriptions2);
+        sizes.add(size1);
+        sizes.add(size2);
+        return sizes;
     }
 
 
