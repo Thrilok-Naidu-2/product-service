@@ -993,11 +993,8 @@ public class I0016UpdateParser {
     private Supplier.Factory parseSupplierFactory(final I0016Message.Vendor vendor) {
         final Supplier.Factory factory = new Supplier.Factory();
         //if factory field is not present then setting vendor number as factory
-        if (isBlank(vendor.getFactoryNo())) {
-            vendor.setFactoryNo(vendor.getVendorNo());
-        } else {
-            factory.setFactoryID(vendor.getFactoryNo().trim());
-        }
+        factory.setFactoryID(isBlank(vendor.getFactoryNo()) ? vendor.getVendorNo().trim() : vendor.getFactoryNo().trim());
+
         // If RegVendorFlag comes as "X" or x set as true , else set as false
         factory.setPrimaryFactory(vendor.getRegVendorFlag() != null && vendor.getRegVendorFlag().trim().equalsIgnoreCase("X"));
         return factory;
