@@ -1,9 +1,7 @@
 package com.marksandspencer.product.service;
 
-import com.marksandspencer.product.domain.Product;
 import com.marksandspencer.product.domain.ProductPack;
 import com.marksandspencer.product.domain.ProductPackListing;
-import com.marksandspencer.product.factory.ProductFactory;
 import com.marksandspencer.product.factory.ProductPackFactory;
 import com.marksandspencer.product.repository.ProductPackRepository;
 import com.marksandspencer.product.service.impl.ProductPackServiceImpl;

@@ -1,6 +1,5 @@
 package com.marksandspencer.product.factory;
 
-import com.marksandspencer.product.domain.Product;
 import com.marksandspencer.product.domain.ProductPack;
 import com.marksandspencer.product.domain.ProductPackEnums;
 import com.marksandspencer.product.domain.ProductPackListing;
@@ -102,7 +101,7 @@ public class ProductPackFactory {
         final ProductPack productPack = new ProductPack();
 
         productPack.setProductId(productId);
-        productPack.setPackID("000000000060110794DIS");
+        productPack.setPackID("123");
         productPack.setTradeItemFormat(ProductPackEnums.TradeItemFormat.INNER_PACK);
         productPack.setQuantityUnits(1);
         final List<ProductPack.PackVersion> packVersion = new ArrayList<>();

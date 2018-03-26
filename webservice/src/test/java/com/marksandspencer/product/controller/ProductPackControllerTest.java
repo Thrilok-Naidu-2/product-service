@@ -21,7 +21,11 @@ import static io.restassured.module.mockmvc.RestAssuredMockMvc.given;
 import static org.apache.http.HttpStatus.SC_NOT_FOUND;
 import static org.apache.http.HttpStatus.SC_OK;
 import static org.mockito.Matchers.any;
-import static org.mockito.Mockito.*;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.times;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.when;
+import static org.mockito.Mockito.eq;
 import static org.springframework.http.MediaType.APPLICATION_JSON_VALUE;
 
 public class ProductPackControllerTest {
@@ -30,7 +34,7 @@ public class ProductPackControllerTest {
 
     private static final String PRODUCT_SERVICE_PATH = "/api/products/v1/";
 
-    private static final String LISTING_PATH = PRODUCT_SERVICE_PATH + "listing/packs/id/"+ PRODUCT_ID;
+    private static final String LISTING_PATH = PRODUCT_SERVICE_PATH + "packs/listing/id/" + PRODUCT_ID;
 
     private static final String PARAMETER_PAGE_NO = "page";
 
@@ -59,6 +63,7 @@ public class ProductPackControllerTest {
     final PageImpl<ProductPackListing> pagedProductPackList = new PageImpl<>(defaultProductPackList.getContent(), pageRequest, PAGE_TOTAL_ELEMENTS);
 
     private final ProductPackService productPackService = mock(ProductPackServiceImpl.class);
+
     @Before
     public void setup() {
         final MockMvcBuilder mocMvcBuilder = MockMvcBuilders.standaloneSetup(new ProductPackController(productPackService)).setCustomArgumentResolvers(new PageableHandlerMethodArgumentResolver()).setControllerAdvice(new RestResponseEntityExceptionHandler());
@@ -66,32 +71,32 @@ public class ProductPackControllerTest {
     }
 
     @Test
-    public void shouldGetPackListingByProductIdForJson(){
-        when(productPackService.getProductPackByProductId(any(Pageable.class), PRODUCT_ID)).thenReturn(defaultProductPackList);
+    public void shouldGetPackListingByProductIdForJson() {
+        when(productPackService.getProductPackByProductId(any(Pageable.class), eq(PRODUCT_ID))).thenReturn(defaultProductPackList);
 
 
         given()
                 .accept(APPLICATION_JSON_VALUE)
                 .queryParam(PARAMETER_PAGE_NO, PAGE_NO)
                 .queryParam(PARAMETER_PAGE_SIZE, PAGE_SIZE)
-                .when()
+        .when()
                 .get(LISTING_PATH)
-                .then()
+        .then()
                 .statusCode(SC_OK)
                 .body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCTS_LISTING_PAGED_200_SCHEMA_JSON));
 
-        verify(productPackService, times(1)).getProductPackByProductId(any(Pageable.class), PRODUCT_ID);
+        verify(productPackService, times(1)).getProductPackByProductId(any(Pageable.class), eq(PRODUCT_ID));
     }
 
     @Test
     public void shouldGet404ForUnavailableProductByProductId() {
-        when(productPackService.getProductPackByProductId(any(Pageable.class), PRODUCT_ID)).thenThrow(new NoProductFoundException("No product pack for product ID " + PRODUCT_ID + " found."));
+        when(productPackService.getProductPackByProductId(any(Pageable.class), eq(PRODUCT_ID))).thenThrow(new NoProductFoundException("No product pack for product ID " + PRODUCT_ID + " found."));
 
         given()
                 .accept(MediaType.APPLICATION_JSON_VALUE)
-                .when()
+        .when()
                 .get(LISTING_PATH)
-                .then()
+        .then()
                 .statusCode(SC_NOT_FOUND)
                 .body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_ERROR_SCHEMA_JSON));
     }

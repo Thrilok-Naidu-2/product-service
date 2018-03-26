@@ -1,0 +1,40 @@
+{  "productPacks": {
+    "listing": {
+      "content": [
+        {
+          "productId": "000000000060110794",
+          "packID": "000000000060110794DIS",
+          "tradeItemFormat": "DisplayPack",
+          "quantityUnits": 1,
+          "packVersion": [
+            {
+              "version": 0,
+              "depth": "0.000",
+              "height": "0.000",
+              "width": "0.000",
+              "unitsOfDimension": null,
+              "netWeight": null,
+              "grossWeight": "0.000",
+              "unitsOfWeight": "KGM",
+              "volume": null,
+              "unitsOfVolume": null,
+              "barcodes": null
+            }
+          ],
+          "lastUpdatedSource": {
+            "epochSecond": 1504228136,
+            "nano": 0
+          }
+        }
+      ],
+      "last": true,
+      "totalPages": 1,
+      "totalElements": 1,
+      "size": 7,
+      "number": 0,
+      "first": true,
+      "sort": null,
+      "numberOfElements": 1
+    }
+  }
+}

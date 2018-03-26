@@ -28,7 +28,7 @@ public class ProductPackController {
      * Get Product Listing.
      * @return {@link ProductPackList}
      */
-    @RequestMapping(value = "/v1/listing/packs/id/{productId}", method = RequestMethod.GET, produces = "application/json")
+    @RequestMapping(value = "/v1/packs/listing/id/{productId}", method = RequestMethod.GET, produces = "application/json")
     @ApiImplicitParams({
             @ApiImplicitParam(name = "page", dataType = "integer", paramType = "query",
                     value = "Results page you want to retrieve (0..N)"),
