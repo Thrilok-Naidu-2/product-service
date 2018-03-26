@@ -23,10 +23,10 @@ import static com.marksandspencer.extractor.domain.mq.I0022MessageFactory.i0022_
 import static com.marksandspencer.extractor.domain.mq.I0022MessageFactory.i0022_nodeDescription;
 import static com.marksandspencer.extractor.domain.mq.I0022MessageFactory.i0022_nodeValue;
 import static com.marksandspencer.extractor.domain.mq.I0022MessageFactory.i0022_nodeValueDescription;
-import static com.marksandspencer.extractor.domain.persistence.referencedata.ColoursFactory.colour;
-import static com.marksandspencer.extractor.domain.persistence.referencedata.ColoursFactory.colourDescription;
-import static com.marksandspencer.extractor.domain.persistence.referencedata.ColoursFactory.colourGroup;
-import static com.marksandspencer.extractor.domain.persistence.referencedata.ColoursFactory.groupDescription;
+import static com.marksandspencer.extractor.domain.persistence.referencedata.ColourFactory.colour;
+import static com.marksandspencer.extractor.domain.persistence.referencedata.ColourFactory.colourDescription;
+import static com.marksandspencer.extractor.domain.persistence.referencedata.ColourFactory.colourGroup;
+import static com.marksandspencer.extractor.domain.persistence.referencedata.ColourFactory.groupDescription;
 import static java.util.Arrays.asList;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertTrue;
@@ -34,6 +34,10 @@ import static org.mockito.Mockito.when;
 
 @RunWith(MockitoJUnitRunner.class)
 public class ColourParserTest {
+
+	private static final String COLOUR_MESSAGE = ReferenceDataType.COLOUR.getcode();
+
+	private static String NOT_COLOUR_MESSAGE = ReferenceDataType.PRIMARY_SIZE.getcode();
 
 	private static final String LANG_EN_1 = "E";
 
@@ -50,6 +54,10 @@ public class ColourParserTest {
 	private static final Instant LAST_UPDATED_SOURCE = Instant.parse(MESSAGE_CREATED_AT_PARSED);
 
 	private static final String MESSAGE_ID = "58A21E99F2840C30E10080000A9020E8";
+
+	private static String COLOUR_GROUP_NODE_LEVEL = "02";
+
+	private static String NOT_COLOUR_GROUP_NODE_LEVEL = "01";
 
 	private static final String COLOUR_GROUP_ID_1 = "groupId1";
 
@@ -90,12 +98,6 @@ public class ColourParserTest {
 	private static final String COLOUR_ID_4 = "colourId4";
 
 	private static final String COLOUR_ID_5 = "colourId5";
-
-	private static String COLOUR_GROUP_NODE_LEVEL = "02";
-
-	private static String NOT_COLOUR_GROUP_NODE_LEVEL = "01";
-
-	private static String NOT_COLOUR_MESSAGE = ReferenceDataType.PRIMARY_SIZE.getcode();
 
 	private I0022Message message;
 
@@ -157,6 +159,7 @@ public class ColourParserTest {
 						i0022_createdAt(MESSAGE_CREATED_AT),
 						i0022_messageId(MESSAGE_ID),
 						i0022_idoc(
+								COLOUR_MESSAGE,
 								i0022_node(
 										COLOUR_GROUP_ID_1,
 										COLOUR_GROUP_CODE_1,
@@ -202,6 +205,7 @@ public class ColourParserTest {
 								)
 						),
 						i0022_idoc(
+								COLOUR_MESSAGE,
 								i0022_node(
 										COLOUR_GROUP_ID_2,
 										COLOUR_GROUP_CODE_2,
@@ -226,15 +230,12 @@ public class ColourParserTest {
 						)
 				)
 		);
-
 	}
 
 	private void expectedDefaultColours() {
-
 		expected(
 				getDefaultColours()
 		);
-
 	}
 
 	private List<ColourGroup> getDefaultColours() {

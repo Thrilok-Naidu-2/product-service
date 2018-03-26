@@ -5,7 +5,7 @@ import java.util.List;
 
 import static java.util.Arrays.asList;
 
-public class ColoursFactory {
+public class ColourFactory {
 
 	public static ColourGroup colourGroup(Instant lastUpdatedSource, String messageId, String groupId, String groupCode, List<ColourGroupDescription> groupDescriptions, List<Colour> colours) {
 		return new ColourGroup(groupId, groupCode, groupDescriptions, colours, lastUpdatedSource, messageId);

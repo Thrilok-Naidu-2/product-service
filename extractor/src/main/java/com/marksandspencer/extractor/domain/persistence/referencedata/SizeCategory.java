@@ -39,10 +39,16 @@ public class SizeCategory implements ProductReferenceData {
 	}
 
 	public SizeCategory(final String categoryId, final String categoryName, final List<SizeCategoryDescription> categoryDescriptions, final List<SizeRange> ranges) {
+		this(categoryId, categoryName, categoryDescriptions, ranges, null, null);
+	}
+
+	public SizeCategory(final String categoryId, final String categoryName, final List<SizeCategoryDescription> categoryDescriptions, final List<SizeRange> ranges, final Instant lastUpdatedSource, final String messageId) {
 		this.categoryId = categoryId;
 		this.categoryName = categoryName;
 		this.categoryDescriptions = categoryDescriptions;
 		this.ranges = ranges;
+		this.lastUpdatedSource = lastUpdatedSource;
+		this.messageId = messageId;
 	}
 
 	public String getCategoryId() {

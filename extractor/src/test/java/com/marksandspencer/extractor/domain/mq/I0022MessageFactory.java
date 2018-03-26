@@ -9,7 +9,6 @@ import com.marksandspencer.extractor.domain.mq.I0022Message.CharacteristicsValue
 import com.marksandspencer.extractor.domain.mq.I0022Message.Header;
 import com.marksandspencer.extractor.domain.mq.I0022Message.IDoc;
 import com.marksandspencer.extractor.domain.mq.I0022Message.Payload;
-import com.marksandspencer.extractor.domain.persistence.referencedata.ReferenceDataType;
 
 import java.util.List;
 
@@ -41,12 +40,16 @@ public class I0022MessageFactory {
 		return messageId;
 	}
 
-	public static IDoc i0022_idoc(CharacteristicsNode... nodes) {
-		return i0022_idoc(ReferenceDataType.COLOUR.getcode(), nodes);
-	}
-
 	public static IDoc i0022_idoc(String messageType, CharacteristicsNode... nodes) {
 		return new IDoc(new CharacteristicsBasicData(messageType, newArrayList(nodes)));
+	}
+
+	public static CharacteristicsNode i0022_node(String nodeId, String nodeName, String nodeLevel, String parentNodeId, CharacteristicsValue... values) {
+		return i0022_node(nodeId, nodeName, nodeLevel, parentNodeId, null, newArrayList(values));
+	}
+
+	public static CharacteristicsNode i0022_node(String nodeId, String nodeName, String nodeLevel, CharacteristicsNodeDescription... descriptions) {
+		return i0022_node(nodeId, nodeName, nodeLevel, null, newArrayList(descriptions), null);
 	}
 
 	public static CharacteristicsNode i0022_node(String nodeId, String nodeName, String nodeLevel, List<CharacteristicsNodeDescription> descriptions, List<CharacteristicsValue> values) {
@@ -69,8 +72,8 @@ public class I0022MessageFactory {
 		return new CharacteristicsValue(objName, null, null, newArrayList(descriptions));
 	}
 
-	public static CharacteristicsValue i0022_nodeValue(String objName, String field3, String field4, CharacteristicsValueDescription... descriptions) {
-		return new CharacteristicsValue(objName, field3, field4, newArrayList(descriptions));
+	public static CharacteristicsValue i0022_nodeValue(String field3, String field4, CharacteristicsValueDescription... descriptions) {
+		return new CharacteristicsValue(null, field3, field4, newArrayList(descriptions));
 	}
 	
 	public static CharacteristicsValueDescription i0022_nodeValueDescription(String language, String objDesc, String objId) {
