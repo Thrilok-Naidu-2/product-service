@@ -72,7 +72,7 @@
         },
         "merchandiseCat": {
           "type": "string",
-          "description": "Defines the Merchadise category link. Mapping I0016/ArticleHeader/MerchandiseCat - just ue code for now",
+          "description": "Defines the Merchandise category link. Mapping I0016/ArticleHeader/MerchandiseCat - just ue code for now",
           "maxLength": 12
         },
         "lastUpdatedSource": {

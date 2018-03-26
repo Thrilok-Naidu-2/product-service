@@ -96,7 +96,7 @@ kafka:
   bootstrap-server: dev-eun-kafka-pip-0001.northeurope.cloudapp.azure.com:9092
   timeout: 10000
   topic: I0016
-  group: stage_productextractor_V3_04
+  group: stage_productextractor_04
   concurrency: 2
   handler:
     baseProductUrl: product-service-stage.dev.platform.mnscorp.net
@@ -115,7 +115,7 @@ spring:
       username: botman
       database: dev-es-0001
       authentication-database: admin
-      collectionName: Product_V3_06
+      collectionName: Product
       packCollectionName: ProductPack
 
 security:
@@ -125,7 +125,7 @@ kafka:
   bootstrap-server: dev-eun-kafka-pip-0001.northeurope.cloudapp.azure.com:9092
   timeout: 10000
   topic: I0016_dev
-  group: dev_productextractor_v3_06
+  group: dev_productextractor_01
   concurrency: 2
   handler:
     baseProductUrl: product-service.dev.platform.mnscorp.net

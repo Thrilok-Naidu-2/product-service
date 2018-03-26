@@ -206,13 +206,17 @@ public class Version {
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     public static class Barcodes {
 
+        @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
         private List<String> shortCode;
 
+        @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
         private List<String> ean13;
 
+        @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
         private List<String> ean8;
 
         @Indexed(name = "upc_1")
+        @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
         private List<String> upc;
 
         public List<String> getShortCode() {
