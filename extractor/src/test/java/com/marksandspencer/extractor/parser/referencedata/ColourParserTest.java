@@ -51,45 +51,45 @@ public class ColourParserTest {
 
 	private static final String MESSAGE_ID = "58A21E99F2840C30E10080000A9020E8";
 
-	public static final String COLOUR_GROUP_ID_1 = "groupId1";
+	private static final String COLOUR_GROUP_ID_1 = "groupId1";
 
-	public static final String COLOUR_GROUP_ID_2 = "groupId2";
+	private static final String COLOUR_GROUP_ID_2 = "groupId2";
 
-	public static final String COLOUR_GROUP_CODE_1 = "groupCode1";
+	private static final String COLOUR_GROUP_CODE_1 = "groupCode1";
 
-	public static final String COLOUR_GROUP_CODE_2 = "groupCode2";
+	private static final String COLOUR_GROUP_CODE_2 = "groupCode2";
 
-	public static final String COLOUR_GROUP_DESCRIPTION_1 = "colourGroupDescription1";
+	private static final String COLOUR_GROUP_DESCRIPTION_1 = "colourGroupDescription1";
 
-	public static final String COLOUR_GROUP_DESCRIPTION_2 = "colourGroupDescription2";
+	private static final String COLOUR_GROUP_DESCRIPTION_2 = "colourGroupDescription2";
 
-	public static final String COLOUR_GROUP_DESCRIPTION_3 = "colourGroupDescription3";
+	private static final String COLOUR_GROUP_DESCRIPTION_3 = "colourGroupDescription3";
 
-	public static final String COLOUR_CODE_1 = "colourCode1";
+	private static final String COLOUR_CODE_1 = "colourCode1";
 
-	public static final String COLOUR_CODE_2 = "colourCode2";
+	private static final String COLOUR_CODE_2 = "colourCode2";
 
-	public static final String COLOUR_CODE_3 = "colourCode3";
+	private static final String COLOUR_CODE_3 = "colourCode3";
 
-	public static final String COLOUR_DESCRIPTION_1 = "colourDescription1";
+	private static final String COLOUR_DESCRIPTION_1 = "colourDescription1";
 
-	public static final String COLOUR_DESCRIPTION_2 = "colourDescription2";
+	private static final String COLOUR_DESCRIPTION_2 = "colourDescription2";
 
-	public static final String COLOUR_DESCRIPTION_3 = "colourDescription3";
+	private static final String COLOUR_DESCRIPTION_3 = "colourDescription3";
 
-	public static final String COLOUR_DESCRIPTION_4 = "colourDescription4";
+	private static final String COLOUR_DESCRIPTION_4 = "colourDescription4";
 
-	public static final String COLOUR_DESCRIPTION_5 = "colourDescription5";
+	private static final String COLOUR_DESCRIPTION_5 = "colourDescription5";
 
-	public static final String COLOUR_ID_1 = "colourId1";
+	private static final String COLOUR_ID_1 = "colourId1";
 
-	public static final String COLOUR_ID_2 = "colourId2";
+	private static final String COLOUR_ID_2 = "colourId2";
 
-	public static final String COLOUR_ID_3 = "colourId3";
+	private static final String COLOUR_ID_3 = "colourId3";
 
-	public static final String COLOUR_ID_4 = "colourId4";
+	private static final String COLOUR_ID_4 = "colourId4";
 
-	public static final String COLOUR_ID_5 = "colourId5";
+	private static final String COLOUR_ID_5 = "colourId5";
 
 	private static String COLOUR_GROUP_NODE_LEVEL = "02";
 
