@@ -1,6 +1,7 @@
 package com.marksandspencer.extractor.domain.persistence;
 
 import com.fasterxml.jackson.annotation.JsonCreator;
+import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonValue;
 import org.apache.commons.lang3.builder.EqualsBuilder;
@@ -12,9 +13,11 @@ import java.util.Map;
 /**
  * Class for the StoreDisplaySales object which is a new view that holds attributes for store display or means of sale.
  */
+@JsonInclude(JsonInclude.Include.NON_EMPTY)
 public class StoreDisplaySales {
 
     @JsonProperty
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private DisplayMethod displayMethod;
 
     @JsonProperty

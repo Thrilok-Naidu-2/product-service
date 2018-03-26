@@ -1,11 +1,13 @@
 package com.marksandspencer.extractor.domain.persistence;
 
 import com.fasterxml.jackson.annotation.JsonCreator;
+import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonValue;
 
 import java.util.HashMap;
 import java.util.Map;
 
+@JsonInclude(JsonInclude.Include.NON_EMPTY)
 public class ProductEnums {
 
 	public static final String NOT_DEFINED = "NotDefined";

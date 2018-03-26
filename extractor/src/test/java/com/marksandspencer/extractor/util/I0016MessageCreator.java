@@ -94,7 +94,22 @@ public class I0016MessageCreator {
         article.setBarcodeIndicator("X");
         article.setArticleNo(articleNo);
         article.setAssortmentListType("A");
+
+        List<I0016Message.Tax> taxList = new ArrayList<>();
+        I0016Message.Tax tax = new I0016Message.Tax();
+        tax.setOutputTaxCat1("1");
+        tax.setOutputTaxClass1("1");
+        tax.setDepCtryISO("GB");
+        taxList.add(tax);
+        article.setTax(taxList);
+
+        List<I0016Message.ArticleDescription> articleDescriptionList = new ArrayList<>();
+        I0016Message.ArticleDescription articleDescription = new I0016Message.ArticleDescription();
+        articleDescription.setArticleDesc("s");
+        articleDescriptionList.add(articleDescription);
+        article.setArticleDescription(articleDescriptionList);
         article.setUomList(createMinimumUomList());
+
         I0016Message.HierarchyLevel hierarchyLevel = new I0016Message.HierarchyLevel();
         hierarchyLevel.setHierarchyNode("G8-T0441V");
         hierarchyLevel.setHierarchyLevel("08");

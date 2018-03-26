@@ -282,6 +282,7 @@ public class I0016UpdateParser {
         product.setCreatedOn((LocalDate) commonUtils.requiredFieldConversion(article.getCreatedOn(), "CreatedOn", LocalDate.class));
         product.setLastUpdatedSource(getLastUpdatedSource(i0016Message));
         product.setSourceTransactionId(getSourceTransactionId(i0016Message));
+        product.setOffset(MDC.get("offset"));
         product.setMessageId(getMessageId(i0016Message));
         product.setProductCategory(parseProductCategory(article.getArticleCategory()));
         product.setParentProductId((String) commonUtils.requiredFieldConversion(articleHeader.getParentArticleNo(), "ParentArticleNo"));
@@ -296,8 +297,8 @@ public class I0016UpdateParser {
     }
 
     private Instant getLastUpdatedSource(final I0016Message i0016Message) {
-		String cratedAt = i0016Message.getHeader() != null ? i0016Message.getHeader().getCreatedAt() : null;
-		return (Instant) commonUtils.requiredFieldConversion(cratedAt, "CreatedAt", Instant.class);
+		String createdAt = i0016Message.getHeader() != null ? i0016Message.getHeader().getCreatedAt() : null;
+		return (Instant) commonUtils.requiredFieldConversion(createdAt, "CreatedAt", Instant.class);
 	}
 
 	private String getSourceTransactionId(final I0016Message i0016Message) {
@@ -401,7 +402,7 @@ public class I0016UpdateParser {
             return new ArrayList<Product.DemandPlanning>(0);
         }
         // Only saving non null objects
-        return unparsedDemandPlanning.stream().filter(demandPlanning -> isValidCountry(demandPlanning.getCountry())).map(this::createProductDemandPlanning).filter(Objects::nonNull).collect(Collectors.toList());
+        return unparsedDemandPlanning.stream().map(this::createProductDemandPlanning).filter(Objects::nonNull).collect(Collectors.toList());
     }
 
     /**
@@ -414,22 +415,20 @@ public class I0016UpdateParser {
      */
     private Product.DemandPlanning createProductDemandPlanning(final I0016Message.Site demandPlanning) {
         final Product.DemandPlanning productDemandPlanning = new Product.DemandPlanning();
+
         // we only get to this point if country is valid
-        productDemandPlanning.setCountry(ProductConstants.iso2DigitCountryCodeMap.get(demandPlanning.getCountry()));
+        productDemandPlanning.setCountry((String) commonUtils.requiredShortFieldConversion(ProductConstants.iso2DigitCountryCodeMap.get(demandPlanning.getCountry()), "Site/Site"));
         productDemandPlanning.setDemandPlanningStatus(parseDpStatus(demandPlanning.getStatus()));
+
         // Only set a date value if there is a valid date from XML.
         if (StringUtils.isNotBlank(demandPlanning.getActivationDate()) && !demandPlanning.getActivationDate().matches("^0*$")) {
             productDemandPlanning.setActivationDate(formatDate(demandPlanning.getActivationDate()));
         }
-        //Set salesProfile and salesProfileDesc if activation date is there
-        if (productDemandPlanning.getActivationDate() != null) {
-            productDemandPlanning.setSalesProfile(demandPlanning.getSalesProfile());
-            productDemandPlanning.setSalesProfileDesc(demandPlanning.getSalesProfileDesc());
-        }
-        if (productDemandPlanning.getDemandPlanningStatus() != null && productDemandPlanning.getActivationDate() != null) {
-            return productDemandPlanning;
-        }
-        return null;
+
+        productDemandPlanning.setSalesProfile(demandPlanning.getSalesProfile());
+        productDemandPlanning.setSalesProfileDesc(demandPlanning.getSalesProfileDesc());
+
+        return productDemandPlanning;
     }
 
     /**
@@ -503,7 +502,7 @@ public class I0016UpdateParser {
                             && uom.getUoMArtText() != null
                             && uom.getUoMArtText().getUoMArticleDesc() != null) {
                         final Product.Description description = new Product.Description();
-                        description.setTextDesc(uom.getUoMArtText().getUoMArticleDesc());
+                        description.setTextDesc((String) commonUtils.requiredFieldConversion(uom.getUoMArtText().getUoMArticleDesc(), "UoMArticleDesc"));
                         description.setTextDescType(ProductEnums.TextDescType.TILL);
                         description.setTextLanguage(uom.getUoMArtText().getLangKeyIso() != null ? uom.getUoMArtText().getLangKeyIso() : "EN");
                         productDescriptions.add(description);

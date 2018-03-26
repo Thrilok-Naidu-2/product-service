@@ -3,9 +3,12 @@ package com.marksandspencer.extractor.domain.persistence;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.marksandspencer.extractor.domain.persistence.ProductEnums.TextDescType;
 import com.marksandspencer.utils.json.serializer.CustomInstantIsoSerializer;
+import com.marksandspencer.utils.json.serializer.CustomLocalDateIsoDeserializer;
+import com.marksandspencer.utils.json.serializer.CustomLocalDateIsoSerializer;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 import org.apache.commons.lang3.builder.ToStringBuilder;
@@ -21,11 +24,14 @@ import java.time.LocalDate;
 import java.util.List;
 import java.util.Map;
 
-@JsonInclude(JsonInclude.Include.NON_NULL)
+// This annotation says to save these variables only if the are not empty
+// This means not empty string and not null
+@JsonInclude(JsonInclude.Include.NON_EMPTY)
 @JsonPropertyOrder( {
         "productId",
         "messageId",
         "sourceTransactionId",
+        "offset",
         "lastUpdated",
         "lastUpdatedSource",
         "createdOn",
@@ -82,6 +88,10 @@ public class Product {
     @JsonProperty
     private String sourceTransactionId;
 
+    @JsonProperty
+    private String offset;
+
+    @JsonProperty
     @LastModifiedDate
     @JsonSerialize(using = CustomInstantIsoSerializer.class)
     private Instant lastUpdated;
@@ -143,18 +153,24 @@ public class Product {
     private String outletProduct;
 
     @JsonProperty
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private Customs customs;
 
     @JsonProperty
     @Indexed(name = "productDescription_1")
+    @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
     private List<Product.Description> productDescriptions;
 
     @JsonProperty
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private ConsumerInformation consumerInformation;
 
     @JsonProperty
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private ProductRestrictions productRestrictions;
 
+    @JsonProperty
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private Size size;
 
     @JsonProperty
@@ -166,33 +182,42 @@ public class Product {
     private boolean isEcomExclusive;
 
     @JsonProperty
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private ProductSeason season;
 
     @JsonProperty
     private ProductEnums.BaseTradeItemFormat baseTradeItemFormat;
 
     @JsonProperty
+    @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
     private List<Version> version;
 
     @JsonProperty
     @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
     private List<DemandPlanning> demandPlanning;
 
+    @JsonProperty
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private ProductLife productLife;
 
     @JsonProperty
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private ProductGroups groups;
 
     @JsonProperty
+    @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
     private List<Tax> tax;
 
     @JsonProperty
+    @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
     private List<StrokeDescription> strokeDesc;
 
     @JsonProperty
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private StoreDisplaySales storeDisplaySales;
 
     @JsonProperty
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private FreshChilled freshChilled;
 
     @JsonProperty
@@ -228,6 +253,14 @@ public class Product {
 
     public void setLastUpdatedSource(final Instant lastUpdatedSource) {
         this.lastUpdatedSource = lastUpdatedSource;
+    }
+
+    public String getOffset() {
+        return offset;
+    }
+
+    public void setOffset(final String offset) {
+        this.offset = offset;
     }
 
     public String getSourceTransactionId() {
@@ -528,6 +561,7 @@ public class Product {
                 .append(productId, product.productId)
                 .append(messageId, product.messageId)
                 .append(sourceTransactionId, product.sourceTransactionId)
+                .append(offset, product.offset)
                 .append(lastUpdatedSource, product.lastUpdatedSource)
                 .append(createdOn, product.createdOn)
                 .append(parentProductId, product.parentProductId)
@@ -570,6 +604,7 @@ public class Product {
                 .append(productId)
                 .append(messageId)
                 .append(sourceTransactionId)
+                .append(offset)
                 .append(lastUpdatedSource)
                 .append(createdOn)
                 .append(parentProductId)
@@ -614,6 +649,7 @@ public class Product {
                 .append("productId", productId)
                 .append("messageId", messageId)
                 .append("sourceTransactionId", sourceTransactionId)
+                .append("offset", offset)
                 .append("lastUpdated", lastUpdated)
                 .append("lastUpdatedSource", lastUpdatedSource)
                 .append("createdOn", createdOn)
@@ -663,6 +699,8 @@ public class Product {
         private ProductEnums.DemandPlanningStatus demandPlanningStatus;
 
         @JsonProperty
+        @JsonSerialize(using = CustomLocalDateIsoSerializer.class)
+        @JsonDeserialize(using = CustomLocalDateIsoDeserializer.class)
         private LocalDate activationDate;
 
         @JsonProperty
@@ -720,13 +758,17 @@ public class Product {
         }
     }
 
-    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
     public static class Description {
 
+        @JsonProperty
+        @JsonInclude(JsonInclude.Include.NON_EMPTY)
         private TextDescType textDescType;
 
+        @JsonProperty
         private String textDesc;
 
+        @JsonProperty
         private String textLanguage;
 
         public TextDescType getTextDescType() {
@@ -792,10 +834,13 @@ public class Product {
         }
     }
 
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
     public static class ProductLife {
 
+        @JsonProperty
         private ProductEnums.PeriodIndicatorEnum periodIndicator;
 
+        @JsonProperty
         private String totalShelfLife;
 
         public ProductEnums.PeriodIndicatorEnum getPeriodIndicator() {
@@ -850,14 +895,19 @@ public class Product {
         }
     }
 
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
     public static class Size {
 
+        @JsonProperty
         private String primarySizeDesc;
 
+        @JsonProperty
         private String secondarySizeDesc;
 
+        @JsonProperty
         private int primarySizePosition;
 
+        @JsonProperty
         private int secondarySizePosition;
 
         public String getPrimarySizeDesc() {
@@ -893,6 +943,7 @@ public class Product {
         }
     }
 
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
     public static class ConsumerInformation {
 
         @JsonProperty
