@@ -59,45 +59,45 @@ public class ColourParserTest {
 
 	private static String NOT_COLOUR_GROUP_NODE_LEVEL = "01";
 
-	private static final String COLOUR_GROUP_ID_1 = "groupId1";
+	private static final String COLOUR_GROUP_ID_1 = "groupId_1";
 
-	private static final String COLOUR_GROUP_ID_2 = "groupId2";
+	private static final String COLOUR_GROUP_ID_2 = "groupId_2";
 
-	private static final String COLOUR_GROUP_CODE_1 = "groupCode1";
+	private static final String COLOUR_GROUP_CODE_1 = "groupCode_1";
 
-	private static final String COLOUR_GROUP_CODE_2 = "groupCode2";
+	private static final String COLOUR_GROUP_CODE_2 = "groupCode_2";
 
-	private static final String COLOUR_GROUP_DESCRIPTION_1 = "colourGroupDescription1";
+	private static final String COLOUR_GROUP_DESCRIPTION_1_1 = "colourGroupDescription_1_1";
 
-	private static final String COLOUR_GROUP_DESCRIPTION_2 = "colourGroupDescription2";
+	private static final String COLOUR_GROUP_DESCRIPTION_1_2 = "colourGroupDescription_1_2";
 
-	private static final String COLOUR_GROUP_DESCRIPTION_3 = "colourGroupDescription3";
+	private static final String COLOUR_GROUP_DESCRIPTION_2_1 = "colourGroupDescription_2_1";
 
-	private static final String COLOUR_CODE_1 = "colourCode1";
+	private static final String COLOUR_CODE_1_1 = "colourCode_1_1";
 
-	private static final String COLOUR_CODE_2 = "colourCode2";
+	private static final String COLOUR_CODE_1_2 = "colourCode_1_2";
 
-	private static final String COLOUR_CODE_3 = "colourCode3";
+	private static final String COLOUR_CODE_2_1 = "colourCode_2_1";
 
-	private static final String COLOUR_DESCRIPTION_1 = "colourDescription1";
+	private static final String COLOUR_DESCRIPTION_1_1_1 = "colourDescription_1_1_1";
 
-	private static final String COLOUR_DESCRIPTION_2 = "colourDescription2";
+	private static final String COLOUR_DESCRIPTION_1_1_2 = "colourDescription_1_1_2";
 
-	private static final String COLOUR_DESCRIPTION_3 = "colourDescription3";
+	private static final String COLOUR_DESCRIPTION_1_2_1 = "colourDescription_1_2_1";
 
-	private static final String COLOUR_DESCRIPTION_4 = "colourDescription4";
+	private static final String COLOUR_DESCRIPTION_1_2_2 = "colourDescription_1_2_2";
 
-	private static final String COLOUR_DESCRIPTION_5 = "colourDescription5";
+	private static final String COLOUR_DESCRIPTION_2_1_1 = "colourDescription_2_1_1";
 
-	private static final String COLOUR_ID_1 = "colourId1";
+	private static final String COLOUR_ID_1_1_1 = "colourId_1_1_1";
 
-	private static final String COLOUR_ID_2 = "colourId2";
+	private static final String COLOUR_ID_1_1_2 = "colourId_1_1_2";
 
-	private static final String COLOUR_ID_3 = "colourId3";
+	private static final String COLOUR_ID_1_2_1 = "colourId_1_2_1";
 
-	private static final String COLOUR_ID_4 = "colourId4";
+	private static final String COLOUR_ID_1_2_2 = "colourId_1_2_2";
 
-	private static final String COLOUR_ID_5 = "colourId5";
+	private static final String COLOUR_ID_2_1_1 = "colourId_2_1_1";
 
 	private I0022Message message;
 
@@ -167,38 +167,38 @@ public class ColourParserTest {
 										newArrayList(
 												i0022_nodeDescription(
 														LANG_EN_1,
-														COLOUR_GROUP_DESCRIPTION_1
+														COLOUR_GROUP_DESCRIPTION_1_1
 												),
 												i0022_nodeDescription(
 														LANG_FR_1,
-														COLOUR_GROUP_DESCRIPTION_2
+														COLOUR_GROUP_DESCRIPTION_1_2
 												)
 										),
 										newArrayList(
 												i0022_nodeValue(
-														COLOUR_CODE_1,
+														COLOUR_CODE_1_1,
 														i0022_nodeValueDescription(
 																LANG_EN_1,
-																COLOUR_DESCRIPTION_1,
-																COLOUR_ID_1
+																COLOUR_DESCRIPTION_1_1_1,
+																COLOUR_ID_1_1_1
 														),
 														i0022_nodeValueDescription(
 																LANG_EN_1,
-																COLOUR_DESCRIPTION_2,
-																COLOUR_ID_2
+																COLOUR_DESCRIPTION_1_1_2,
+																COLOUR_ID_1_1_2
 														)
 												),
 												i0022_nodeValue(
-														COLOUR_CODE_2,
+														COLOUR_CODE_1_2,
 														i0022_nodeValueDescription(
 																LANG_EN_1,
-																COLOUR_DESCRIPTION_3,
-																COLOUR_ID_3
+																COLOUR_DESCRIPTION_1_2_1,
+																COLOUR_ID_1_2_1
 														),
 														i0022_nodeValueDescription(
 																LANG_EN_1,
-																COLOUR_DESCRIPTION_4,
-																COLOUR_ID_4
+																COLOUR_DESCRIPTION_1_2_2,
+																COLOUR_ID_1_2_2
 														)
 												)
 										)
@@ -213,16 +213,16 @@ public class ColourParserTest {
 										newArrayList(
 												i0022_nodeDescription(
 														LANG_EN_1,
-														COLOUR_GROUP_DESCRIPTION_3
+														COLOUR_GROUP_DESCRIPTION_2_1
 												)
 										),
 										newArrayList(
 												i0022_nodeValue(
-														COLOUR_CODE_3,
+														COLOUR_CODE_2_1,
 														i0022_nodeValueDescription(
 																LANG_EN_1,
-																COLOUR_DESCRIPTION_5,
-																COLOUR_ID_5
+																COLOUR_DESCRIPTION_2_1_1,
+																COLOUR_ID_2_1_1
 														)
 												)
 										)
@@ -248,38 +248,38 @@ public class ColourParserTest {
 						newArrayList(
 								groupDescription(
 										LANG_EN_2,
-										COLOUR_GROUP_DESCRIPTION_1
+										COLOUR_GROUP_DESCRIPTION_1_1
 								),
 								groupDescription(
 										LANG_FR_2,
-										COLOUR_GROUP_DESCRIPTION_2
+										COLOUR_GROUP_DESCRIPTION_1_2
 								)
 						),
 						newArrayList(
 								colour(
-										COLOUR_CODE_1,
+										COLOUR_CODE_1_1,
 										colourDescription(
 												LANG_EN_2,
-												COLOUR_DESCRIPTION_1,
-												COLOUR_ID_1
+												COLOUR_DESCRIPTION_1_1_1,
+												COLOUR_ID_1_1_1
 										),
 										colourDescription(
 												LANG_EN_2,
-												COLOUR_DESCRIPTION_2,
-												COLOUR_ID_2
+												COLOUR_DESCRIPTION_1_1_2,
+												COLOUR_ID_1_1_2
 										)
 								),
 								colour(
-										COLOUR_CODE_2,
+										COLOUR_CODE_1_2,
 										colourDescription(
 												LANG_EN_2,
-												COLOUR_DESCRIPTION_3,
-												COLOUR_ID_3
+												COLOUR_DESCRIPTION_1_2_1,
+												COLOUR_ID_1_2_1
 										),
 										colourDescription(
 												LANG_EN_2,
-												COLOUR_DESCRIPTION_4,
-												COLOUR_ID_4
+												COLOUR_DESCRIPTION_1_2_2,
+												COLOUR_ID_1_2_2
 										)
 								)
 						)
@@ -292,16 +292,16 @@ public class ColourParserTest {
 						newArrayList(
 								groupDescription(
 										LANG_EN_2,
-										COLOUR_GROUP_DESCRIPTION_3
+										COLOUR_GROUP_DESCRIPTION_2_1
 								)
 						),
 						newArrayList(
 								colour(
-										COLOUR_CODE_3,
+										COLOUR_CODE_2_1,
 										colourDescription(
 												LANG_EN_2,
-												COLOUR_DESCRIPTION_5,
-												COLOUR_ID_5
+												COLOUR_DESCRIPTION_2_1_1,
+												COLOUR_ID_2_1_1
 										)
 								)
 						)
