@@ -6,6 +6,7 @@ spring:
     mongodb:
       database: regDB
       collectionName: Product
+      packCollectionName: ProductPack
 product:
   apiKey: DummyKey
 mq:
@@ -26,6 +27,7 @@ spring:
       database: dev-es-0001
       authentication-database: admin
       collectionName: Product_V3_05
+      packCollectionName: ProductPack
 product:
   endpoint: http://product-service.dev.platform.mnscorp.net
 mq:
@@ -41,6 +43,7 @@ spring:
       database: stage-es-0001
       authentication-database: admin
       collectionName: Product_v3_03
+      packCollectionName: ProductPack
 product:
   endpoint: http://product-service-stage.dev.platform.mnscorp.net
 mq:

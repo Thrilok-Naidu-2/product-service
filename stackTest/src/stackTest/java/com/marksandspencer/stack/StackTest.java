@@ -4,8 +4,10 @@ import com.fasterxml.jackson.databind.JsonNode;
 import com.marksandspencer.stack.configuration.ApplicationConfig;
 import com.marksandspencer.stack.configuration.MongoConfig;
 import com.marksandspencer.stack.configuration.SecurityConfig;
+import com.marksandspencer.stack.domain.ProductPackPlaceholder;
 import com.marksandspencer.stack.domain.ProductPlaceholder;
 import com.marksandspencer.stack.helper.HttpUtils;
+import com.marksandspencer.stack.repository.ProductPackRespository;
 import com.marksandspencer.stack.repository.ProductRepository;
 import org.apache.http.HttpResponse;
 import org.apache.http.auth.AuthenticationException;
@@ -42,6 +44,9 @@ public class StackTest {
 
     private static final String EXPECTED_RESULT_JSON_FILENAME = "expected_result.json";
 
+    private static final String EXPECTED_RESULT_PACK_JSON_FILENAME = "expected_result_packs.json";
+
+
     private static final String MESSAGE_XML_FILENAME = "sample-product.xml";
 
     private static final String FIELD_ID = "productId";
@@ -49,6 +54,10 @@ public class StackTest {
     private static final String PATH_BASE = "/api/products/v1/";
 
     private static final String PATH_ID = "id/";
+
+    private static final String PACK_PATH_ID = "packs/listing/id/";
+
+    private static final String PACK_ID = "packId";
 
     private static final int POLLING_INTERVAL_MS = 1000;
 
@@ -65,6 +74,9 @@ public class StackTest {
     private ProductRepository productRepository;
 
     @Autowired
+    private ProductPackRespository productPackRepository;
+
+    @Autowired
     private HttpUtils httpUtils;
 
     private String baseApiPath;
@@ -77,6 +89,8 @@ public class StackTest {
 
     private HttpResponse response;
 
+    private String expectedPackId;
+
     @Before
     public void setup() {
         baseApiPath = applicationConfig.getEndpoint() + PATH_BASE;
@@ -85,6 +99,8 @@ public class StackTest {
     @After
     public void tearDown() {
         productRepository.delete(expectedId);
+
+       // productPackRepository.delete(expectedPackId);
     }
 
     @Test
@@ -100,11 +116,28 @@ public class StackTest {
         assertResponseAsExpected();
     }
 
+    @Test
+    public void shouldGetProductPackWhenMessageIsPushedToMQ() throws Exception {
+        useXmlFromFile(MESSAGE_XML_FILENAME);
+        expectPackFromFile(EXPECTED_RESULT_PACK_JSON_FILENAME);
+
+        assertExpectedPackNotInDatabase();
+
+        sendToMQ();
+        pollRequests(PACK_PATH_ID + expectedId);
+
+        assertResponseAsExpected();
+    }
+
     private void expectFromFile(final String fileName) {
         expected = getJsonFromFile(fileName);
         expectedId = getProductId();
     }
 
+    private void expectPackFromFile(final String fileName){
+        expectFromFile(fileName);
+        expectedPackId = getPackId();
+    }
     private void useXmlFromFile(final String fileName) throws ParserConfigurationException, SAXException, IOException {
         document = getDocumentFromFile(fileName);
     }
@@ -169,4 +202,15 @@ public class StackTest {
         return response.getStatusLine().getStatusCode() == HttpStatus.OK.value();
     }
 
+    private String getPackId() {
+        return expected.get(PACK_ID).asText();
+    }
+
+    private void assertExpectedPackNotInDatabase() {
+        final ProductPackPlaceholder pack = productPackRepository.findOne(expectedPackId);
+        if (pack != null) {
+            System.out.println("WARNING: Product Pack ID '" + pack.getPackId() + "' left in db, probably from previous failed test. This should not have happened, please investigate the reason... Deleting now ...");
+            productPackRepository.delete(expectedPackId);
+        }
+    }
 }
