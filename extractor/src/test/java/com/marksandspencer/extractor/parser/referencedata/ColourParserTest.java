@@ -29,6 +29,8 @@ import static com.marksandspencer.extractor.domain.persistence.referencedata.Col
 import static com.marksandspencer.extractor.domain.persistence.referencedata.ColourFactory.colourDescription;
 import static com.marksandspencer.extractor.domain.persistence.referencedata.ColourFactory.colourGroup;
 import static com.marksandspencer.extractor.domain.persistence.referencedata.ColourFactory.groupDescription;
+import static com.marksandspencer.utils.logging.LoggingConstants.INSTANT_NOT_DEFINED;
+import static com.marksandspencer.utils.logging.LoggingConstants.STRING_NOT_DEFINED;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertTrue;
 import static org.mockito.Mockito.when;
@@ -155,6 +157,38 @@ public class ColourParserTest {
 		List<ColourGroup> expectedColours = getDefaultColours();
 
 		expectedColours.remove(FIRST_GROUP_INDEX);
+
+		expected(expectedColours);
+	}
+
+	@Test
+	public void shouldHandleNotDefinedValuesForMessageId() {
+
+		givenDefaultColoursMessage();
+
+		message.getHeader().setMessageId("");
+
+		whenMessageParsed();
+
+		List<ColourGroup> expectedColours = getDefaultColours();
+
+		expectedColours.forEach(group -> group.setMessageId(STRING_NOT_DEFINED));
+
+		expected(expectedColours);
+	}
+
+	@Test
+	public void shouldHandleNotDefinedValuesForMessageTimeStamp() {
+
+		givenDefaultColoursMessage();
+
+		message.getHeader().setCreatedAt("");
+
+		whenMessageParsed();
+
+		List<ColourGroup> expectedColours = getDefaultColours();
+
+		expectedColours.forEach(group -> group.setLastUpdatedSource(INSTANT_NOT_DEFINED));
 
 		expected(expectedColours);
 	}

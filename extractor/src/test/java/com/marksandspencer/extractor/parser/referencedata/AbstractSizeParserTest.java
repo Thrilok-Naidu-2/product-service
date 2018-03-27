@@ -31,6 +31,8 @@ import static com.marksandspencer.extractor.domain.persistence.referencedata.Siz
 import static com.marksandspencer.extractor.domain.persistence.referencedata.SizeFactory.range;
 import static com.marksandspencer.extractor.domain.persistence.referencedata.SizeFactory.size;
 import static com.marksandspencer.extractor.domain.persistence.referencedata.SizeFactory.sizeDescription;
+import static com.marksandspencer.utils.logging.LoggingConstants.INSTANT_NOT_DEFINED;
+import static com.marksandspencer.utils.logging.LoggingConstants.STRING_NOT_DEFINED;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertTrue;
 import static org.mockito.Mockito.when;
@@ -232,6 +234,39 @@ public abstract class AbstractSizeParserTest<T extends SizeCategory> {
 
 		expected(defaultSizes);
 	}
+
+	@Test
+	public void shouldHandleNotDefinedValuesForMessageId() {
+
+		givenDefaultSizeMessage();
+
+		message.getHeader().setMessageId("");
+
+		whenMessageParsed();
+
+		List<T> expectedColours = getDefaultSizes();
+
+		expectedColours.forEach(group -> group.setMessageId(STRING_NOT_DEFINED));
+
+		expected(expectedColours);
+	}
+
+	@Test
+	public void shouldHandleNotDefinedValuesForMessageTimeStamp() {
+
+		givenDefaultSizeMessage();
+
+		message.getHeader().setCreatedAt("");
+
+		whenMessageParsed();
+
+		List<T> expectedColours = getDefaultSizes();
+
+		expectedColours.forEach(group -> group.setLastUpdatedSource(INSTANT_NOT_DEFINED));
+
+		expected(expectedColours);
+	}
+
 
 	@Test(expected = Exception.class)
 	public void shouldThrowExceptionIfNotSet_categoryId() {
