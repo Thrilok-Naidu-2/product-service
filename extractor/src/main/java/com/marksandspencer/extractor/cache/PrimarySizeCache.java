@@ -7,6 +7,9 @@ import com.marksandspencer.extractor.domain.persistence.referencedata.SizeDescri
 import com.marksandspencer.extractor.domain.persistence.referencedata.SizeRangeKey;
 import com.marksandspencer.extractor.domain.persistence.referencedata.SizeRange;
 import com.marksandspencer.extractor.repository.PrimarySizeRepository;
+import org.apache.commons.lang.StringUtils;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.context.event.ApplicationReadyEvent;
 import org.springframework.context.ApplicationListener;
@@ -22,6 +25,8 @@ import static java.util.stream.Collectors.toList;
 
 @Component
 public class PrimarySizeCache implements ApplicationListener<ApplicationReadyEvent> {
+
+    private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
     private final PrimarySizeRepository primarySizeRepository;
 
@@ -48,45 +53,73 @@ public class PrimarySizeCache implements ApplicationListener<ApplicationReadyEve
 
         List<SizeRange> ranges = primarySizeCategories.parallelStream().flatMap(this::getRanges).collect(toList());
 
-        reconstructRangeWithSizes(ranges);
+        final Map<SizeRangeKey, Size> sizeInfo = reconstructRangeWithSizes(ranges);
+
+        sizeDetails = sizeInfo;
 
     }
 
     private Stream<SizeRange> getRanges(final PrimarySizeCategory primarySizeCategory) {
+        Stream<SizeRange>  ranges = null;
+        if (notEmptyCollection(primarySizeCategory.getRanges())) {
+            ranges = primarySizeCategory.getRanges().stream().filter(range -> notEmptyCollection(range.getSizes()));
+        }
 
-        return primarySizeCategory.getRanges().stream().filter(range -> notEmptyCollection(range.getSizes()));
+        return ranges;
     }
 
-    private  synchronized  Map<SizeRangeKey, Size> reconstructRangeWithSizes(final List<SizeRange> ranges) {
+    private Map<SizeRangeKey, Size> reconstructRangeWithSizes(final List<SizeRange> ranges) {
 
         final Map<SizeRangeKey, Size> sizeInfo = new HashMap<>();
         ranges.forEach(range -> constructSize(range, sizeInfo));
-        sizeDetails = sizeInfo;
 
-        return sizeDetails;
+        return sizeInfo;
     }
 
 
     private void constructSize(final SizeRange range, final Map<SizeRangeKey, Size> sizeInfo) {
 
-        range.getSizes().forEach(size -> mapSizeKeyWithSize(range, size, sizeInfo));
+        range.getSizes().forEach(size -> mapSizeRangeKeyWithSize(range, size, sizeInfo));
     }
 
 
 
-    private void mapSizeKeyWithSize(final SizeRange range, final Size size, Map<SizeRangeKey, Size> sizeInfo) {
+    private void mapSizeRangeKeyWithSize(final SizeRange range, final Size size, Map<SizeRangeKey, Size> sizeInfo) {
 
-        final List<SizeDescription> sizeDescriptions = size.getDescriptions();
+        size.getDescriptions().forEach(sizeDesc -> addSizeInfo(sizeInfo, range, sizeDesc, size));
 
-        if (notEmptyCollection(sizeDescriptions)) {
-            sizeDescriptions.forEach(sizeDesc -> sizeInfo.put(getSizeKey(range, sizeDesc), size ));
+    }
+
+
+
+    private void addSizeInfo(final Map<SizeRangeKey, Size> sizeInfo,  final SizeRange range, final SizeDescription sizeDesc, final Size size) {
+        final SizeRangeKey sizeRangeKey = getSizeRangeKey(range, sizeDesc);
+
+        if (!sizeInfo.containsKey(sizeRangeKey)) {
+            sizeInfo.put(sizeRangeKey, size);
+        } else {
+            logger.error("Duplicate Primary Range Code: " +  range.getRangeCode() + " and Size DescriptionId: " + sizeDesc.getId() + " exists.");
+            sizeInfo.put(sizeRangeKey, null);
+        }
+    }
+
+    /* The below code will strip of leading zeros from Description Id and return the value ex: 000009 will return as 09 .
+       If any case the description id contains only zeros- Ex- 000000 it will return as 00.
+       If the return value is single char , it will form the two char description id by appending '0' to compare against the I0016 PrimSizeIndex which is of 2 char value.
+    */
+    private SizeRangeKey getSizeRangeKey(final SizeRange range, final SizeDescription sizeDesc) {
+        String strPattern = "^0+(?!$)";
+        String sizeDescUpdated = null;
+        String zeroStr = "0";
+
+        if (sizeDesc != null && StringUtils.isNotBlank(sizeDesc.getId())) {
+            sizeDescUpdated =   sizeDesc.getId().replaceAll(strPattern, "");
+            if (sizeDescUpdated.length() == 1) {
+                sizeDescUpdated = zeroStr + sizeDescUpdated;
+            }
         }
 
-    }
-
-
-    private SizeRangeKey getSizeKey(final SizeRange range, final SizeDescription sizeDesc) {
-        return new SizeRangeKey(range.getRangeCode(), sizeDesc.getId());
+        return new SizeRangeKey(range.getRangeCode(), sizeDescUpdated);
     }
 
     @Override

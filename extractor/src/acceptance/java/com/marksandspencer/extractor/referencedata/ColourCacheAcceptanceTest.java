@@ -39,6 +39,8 @@ public class ColourCacheAcceptanceTest {
 
     private static final String COLOUR_CODE = "COLOUR_4";
 
+    private static final String COLOUR_CODE_INVALID = "INVALID";
+
     private static final String  COLOUR_GROUP_ID = "GROUP_ID_4";
 
     @Autowired
@@ -78,19 +80,19 @@ public class ColourCacheAcceptanceTest {
 
     @Test
     public void runTestsInSpecificOrder() {
-        shouldNotContainColourDescriptionsBeforeRefresh();
-        shouldContainColourDescriptionsAfterRefresh();
+        shouldNotHaveColourDescriptionsBeforeRefresh();
+        shouldHaveColourDescriptionsAfterRefresh();
     }
 
 
-    public void shouldNotContainColourDescriptionsBeforeRefresh() {
+    public void shouldNotHaveColourDescriptionsBeforeRefresh() {
 
         List<ColourDescription> colourDescription = colourGroupCache.getColourDescriptions(COLOUR_CODE);
         assertNull(colourDescription);
     }
 
 
-    public void shouldContainColourDescriptionsAfterRefresh() {
+    public void shouldHaveColourDescriptionsAfterRefresh() {
 
         colourGroupCache.refresh();
 
@@ -101,6 +103,15 @@ public class ColourCacheAcceptanceTest {
         List<ColourDescription> colourDescriptions = colourGroup.getColours().get(0).getDescriptions();
         assertEquals(2, colourDescriptions.size());
         assertEquals(colourDescriptions, colourDescriptionsCache);
+
+    }
+
+    public void shouldNotHaveColourDescriptionsForInvalidColourCode() {
+
+        colourGroupCache.refresh();
+
+        List<ColourDescription> colourDescription = colourGroupCache.getColourDescriptions(COLOUR_CODE_INVALID);
+        assertNull(colourDescription);
 
     }
 

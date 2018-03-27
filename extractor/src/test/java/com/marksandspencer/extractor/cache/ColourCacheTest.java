@@ -21,7 +21,7 @@ import static org.junit.Assert.assertNull;
 import static org.mockito.Mockito.when;
 
 @RunWith(MockitoJUnitRunner.class)
-public class ProductColourCacheTest {
+public class ColourCacheTest {
 
     private static final int COLOUR_GROUP_SIZE = 100;
 
@@ -71,13 +71,13 @@ public class ProductColourCacheTest {
     }
 
     @Test
-    public void shouldNotHaveColourDescriptionIfColourCodeisNull() {
+    public void shouldNotHaveColourDescriptionIfColourCodeIsNull() {
         when(colourRepository.findAll()).thenReturn(colourGroups);
         assertNull(colourGroupCache.getColourDescriptions(null));
     }
 
     @Test
-    public void shouldReturnValidColourDescriptionForColourCode() {
+    public void shouldReturnValidColourDescriptionsForColourCode() {
         when(colourRepository.findAll()).thenReturn(colourGroups);
 
         List<ColourDescription> colourDescriptions = colourGroupCache.getColourDescriptions(COLOUR_CODE_1);
