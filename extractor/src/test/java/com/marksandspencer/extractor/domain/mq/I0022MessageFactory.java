@@ -20,6 +20,10 @@ public class I0022MessageFactory {
 		return new I0022Message(header, payload);
 	}
 
+	public static I0022Message i0022_message(IDoc... idocs) {
+		return i0022_message(i0022_header(null, null), i0022_payload(idocs));
+	}
+
 	public static I0022Message i0022_message(String createdAt, String messageId, IDoc... idocs) {
 		return i0022_message(i0022_header(createdAt, messageId), i0022_payload(idocs));
 	}

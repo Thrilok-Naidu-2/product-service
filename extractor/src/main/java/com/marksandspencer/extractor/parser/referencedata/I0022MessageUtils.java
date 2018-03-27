@@ -40,7 +40,7 @@ public class I0022MessageUtils {
 	}
 
 	/**
-	 * It is assumed that if there are more than 1 idocs in a document then all idocs should have the same charType (that specifies the mesage type).
+	 * It is assumed that if there are more than 1 idocs in a document then all idocs should have the same charType (that specifies the message type).
 	 * This method throws a runtime exception if that criteria is not fulfilled, or the message type is missing.
 	 */
 	public String getMessageTypeCode(I0022Message i0022Message) {
