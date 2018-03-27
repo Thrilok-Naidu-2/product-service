@@ -105,6 +105,7 @@ public class I0016UpdateParser {
             final FreshChilled freshChilled = createFreshChilled(article);
             final List<Colour> colourList = createColour(article);
             final LegacySize legacySize = createLegacySize(article);
+            final List<Product.Pack> productPacks = createPack(message, article);
             product.setCustoms(customs);
             product.setProductRestrictions(productRestrictions);
             product.setSeason(productSeason);
@@ -114,6 +115,7 @@ public class I0016UpdateParser {
             product.setColours(colourList);
             product.setLegacySize(legacySize);
             product.setSuppliers(createSuppliers(article));
+            product.setPack(productPacks);
             // validate
             return product;
         } catch (Exception e) {
@@ -914,7 +916,7 @@ public class I0016UpdateParser {
     }
 
     private boolean doesUomHaveDisplayOrReplenishmentPackDetails(final I0016Message.Uom uom) {
-        return !uom.getUomName().equalsIgnoreCase(ProductConstants.UoM_KG) && !uom.getUomName().equalsIgnoreCase(ProductConstants.UoM_EA) && !uom.getUomName().equalsIgnoreCase(ProductConstants.UoM_POR);
+        return uom.getUomName() != null && !uom.getUomName().equalsIgnoreCase(ProductConstants.UoM_KG) && !uom.getUomName().equalsIgnoreCase(ProductConstants.UoM_EA) && !uom.getUomName().equalsIgnoreCase(ProductConstants.UoM_POR);
 
     }
 
@@ -998,6 +1000,19 @@ public class I0016UpdateParser {
         // If RegVendorFlag comes as "X" or x set as true , else set as false
         factory.setPrimaryFactory(vendor.getRegVendorFlag() != null && vendor.getRegVendorFlag().trim().equalsIgnoreCase("X"));
         return factory;
+    }
+
+
+    private List<Product.Pack> createPack(final I0016Message i0016Message, final I0016Message.Article article) {
+        List<Product.Pack> productPacks = new ArrayList<Product.Pack>();
+        for (final I0016Message.Uom uom : article.getUomList()) {
+            if (doesUomHaveDisplayOrReplenishmentPackDetails(uom)) {
+                Product.Pack productPack = new Product.Pack();
+                productPack.setPackID(article.getArticleNo() + uom.getUomName());
+                productPacks.add(productPack);
+            }
+        }
+        return productPacks;
     }
 
 }
