@@ -52,6 +52,7 @@ import java.util.List;
 		"storeDisplaySales",
         "freshChilled",
         "suspendedDate",
+        "suppliers"
         })
 @Document(collection = "#{applicationConfig.getCollectionName()}")
 public class Product {
@@ -170,6 +171,9 @@ public class Product {
     @JsonSerialize(using = CustomLocalDateIsoSerializer.class)
     @JsonDeserialize(using = CustomLocalDateIsoDeserializer.class)
     private LocalDate suspendedDate;
+
+    @JsonProperty
+    private List<Supplier> suppliers;
 
     public ProductEnums.BaseTradeItemFormat getBaseTradeItemFormat() {
         return baseTradeItemFormat;
@@ -458,6 +462,7 @@ public class Product {
                 .append(suspendedDate, product.suspendedDate)
                 .append(legacySize, product.legacySize)
                 .append(colours, product.colours)
+                .append(suppliers, product.suppliers)
                 .isEquals();
     }
 
@@ -496,6 +501,7 @@ public class Product {
                 .append(suspendedDate)
                 .append(legacySize)
                 .append(colours)
+                .append(suppliers)
                 .toHashCode();
     }
 
@@ -534,6 +540,7 @@ public class Product {
                 + ", suspendedDate='" + suspendedDate + '\''
                 + ", legacySize='" + legacySize + '\''
                 + ", colours='" + colours + '\''
+                + ", suppliers='" + suppliers + '\''
                 + '}';
     }
 
@@ -545,6 +552,13 @@ public class Product {
         this.ecomExclusive = ecomExclusive;
     }
 
+    public List<Supplier> getSuppliers() {
+        return suppliers;
+    }
+
+    public void setSuppliers(final List<Supplier> suppliers) {
+        this.suppliers = suppliers;
+    }
 
     public static class DemandPlanning {
 

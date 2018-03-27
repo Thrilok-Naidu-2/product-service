@@ -433,6 +433,18 @@
                     <EatInInd />
                     <QtyRepeatLmt />
                 </POS>
+                <Vendor>
+                    <Function>005</Function>
+                    <VendorNo>M09664</VendorNo>
+                    <Factory>1000003478</Factory>
+                    <CountryOfOrigin>GB</CountryOfOrigin>
+                </Vendor>
+                <Vendor>
+                    <Function>005</Function>
+                    <VendorNo>M00188</VendorNo>
+                    <CountryOfOrigin>GB</CountryOfOrigin>
+                    <RegVendorFlag>X</RegVendorFlag>
+                </Vendor>
                 <HierarchyLevel>
                     <HierarchyID>MS</HierarchyID>
                     <HierarchyStatus>02</HierarchyStatus>
