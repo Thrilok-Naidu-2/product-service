@@ -250,6 +250,9 @@ public class I0016Message {
         @XStreamAlias("SuspendedDate")
         private String suspendedDate;
 
+        @XStreamImplicit(itemFieldName = "Vendor")
+        private List<Vendor> vendorList;
+
         public String getOrderType() {
             return orderType;
         }
@@ -560,6 +563,14 @@ public class I0016Message {
 
         public void setFoodsTrayWeight(final FoodsTrayWeight foodsTrayWeight) {
             this.foodsTrayWeight = foodsTrayWeight;
+        }
+
+        public List<Vendor> getVendorList() {
+            return vendorList;
+        }
+
+        public void setVendorList(final List<Vendor> vendorList) {
+            this.vendorList = vendorList;
         }
     }
 
@@ -1281,6 +1292,51 @@ public class I0016Message {
 
         public void setServiceWarranty(String serviceWarranty) {
             this.serviceWarranty = serviceWarranty;
+        }
+    }
+
+    public static class Vendor {
+
+        @XStreamAlias("VendorNo")
+        private String vendorNo;
+
+        @XStreamAlias("Factory")
+        private String factoryNo;
+
+        @XStreamAlias("RegVendorFlag")
+        private String regVendorFlag;
+
+        public Vendor() {
+        }
+
+        public Vendor(final String vendorNo, final String factoryNo, final String regVendorFlag) {
+            this.vendorNo = vendorNo;
+            this.factoryNo = factoryNo;
+            this.regVendorFlag = regVendorFlag;
+        }
+
+        public String getVendorNo() {
+            return vendorNo;
+        }
+
+        public void setVendorNo(final String vendorNo) {
+            this.vendorNo = vendorNo;
+        }
+
+        public String getFactoryNo() {
+            return factoryNo;
+        }
+
+        public void setFactoryNo(final String factoryNo) {
+            this.factoryNo = factoryNo;
+        }
+
+        public String getRegVendorFlag() {
+            return regVendorFlag;
+        }
+
+        public void setRegVendorFlag(final String regVendorFlag) {
+            this.regVendorFlag = regVendorFlag;
         }
     }
 }
