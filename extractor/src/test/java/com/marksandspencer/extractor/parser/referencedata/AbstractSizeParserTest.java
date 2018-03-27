@@ -31,7 +31,6 @@ import static com.marksandspencer.extractor.domain.persistence.referencedata.Siz
 import static com.marksandspencer.extractor.domain.persistence.referencedata.SizeFactory.range;
 import static com.marksandspencer.extractor.domain.persistence.referencedata.SizeFactory.size;
 import static com.marksandspencer.extractor.domain.persistence.referencedata.SizeFactory.sizeDescription;
-import static java.util.Arrays.asList;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertTrue;
 import static org.mockito.Mockito.when;
@@ -39,15 +38,15 @@ import static org.mockito.Mockito.when;
 @RunWith(MockitoJUnitRunner.class)
 public abstract class AbstractSizeParserTest<T extends SizeCategory> {
 
-	private static final int FIRST_CATEGORY_NODE_INDEX = 0;
-
 	private static final int FIRST_IDOC_INDEX = 0;
+
+	private static final int FIRST_CATEGORY_NODE_INDEX = 0;
 
 	private static final int FIRST_RANGE_NODE_INDEX = 1;
 
-	private static final int FIRST_RANGE_INDEX = 0;
-
 	private static final int FIRST_CATEGORY_INDEX = 0;
+
+	private static final int FIRST_RANGE_INDEX = 0;
 
 	private static String NOT_SIZE_MESSAGE = ReferenceDataType.COLOUR.getcode();
 
@@ -324,10 +323,6 @@ public abstract class AbstractSizeParserTest<T extends SizeCategory> {
 		whenMessageParsed();
 	}
 
-	private void whenMessageParsed() {
-		result =  parser.parse(message);
-	}
-
 	private void givenDefaultSizeMessage() {
 
 		given(
@@ -523,7 +518,7 @@ public abstract class AbstractSizeParserTest<T extends SizeCategory> {
 	}
 
 	private CharacteristicsNode getNode(int idocIndex, int nodeIndex) {
-		return message.getPayload().getCharacteristicsStorage().getIdocs().get(0).getCharacteristicsBasicData().getNodes().get(nodeIndex);
+		return message.getPayload().getCharacteristicsStorage().getIdocs().get(idocIndex).getCharacteristicsBasicData().getNodes().get(nodeIndex);
 	}
 
 	private CharacteristicsNode firstCategoryNode() {
@@ -546,8 +541,8 @@ public abstract class AbstractSizeParserTest<T extends SizeCategory> {
 		message = i0022Message;
 	}
 
-	private void expected(T... sizeCategories) {
-		assertEquals(asList(sizeCategories), result);
+	private void whenMessageParsed() {
+		result =  parser.parse(message);
 	}
 
 	private void expected(List<T> sizeCategories) {

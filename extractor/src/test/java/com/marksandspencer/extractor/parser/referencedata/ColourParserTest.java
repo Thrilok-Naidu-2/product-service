@@ -1,6 +1,8 @@
 package com.marksandspencer.extractor.parser.referencedata;
 
 import com.marksandspencer.extractor.domain.mq.I0022Message;
+import com.marksandspencer.extractor.domain.mq.I0022Message.CharacteristicsNode;
+import com.marksandspencer.extractor.domain.mq.I0022Message.CharacteristicsValue;
 import com.marksandspencer.extractor.domain.persistence.referencedata.ColourGroup;
 import com.marksandspencer.extractor.domain.persistence.referencedata.ReferenceDataType;
 import com.marksandspencer.utils.middleware.service.M030Service;
@@ -27,13 +29,18 @@ import static com.marksandspencer.extractor.domain.persistence.referencedata.Col
 import static com.marksandspencer.extractor.domain.persistence.referencedata.ColourFactory.colourDescription;
 import static com.marksandspencer.extractor.domain.persistence.referencedata.ColourFactory.colourGroup;
 import static com.marksandspencer.extractor.domain.persistence.referencedata.ColourFactory.groupDescription;
-import static java.util.Arrays.asList;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertTrue;
 import static org.mockito.Mockito.when;
 
 @RunWith(MockitoJUnitRunner.class)
 public class ColourParserTest {
+
+	private static final int FIRST_IDOC_INDEX = 0;
+
+	private static final int FIRST_GROUP_NODE_INDEX = 0;
+
+	private static final int FIRST_GROUP_INDEX = 0;
 
 	private static final String COLOUR_MESSAGE = ReferenceDataType.COLOUR.getcode();
 
@@ -119,7 +126,7 @@ public class ColourParserTest {
 
 		givenDefaultColoursMessage();
 
-		whenMessageParsedSuccessfully();
+		whenMessageParsed();
 
 		expectedDefaultColours();
 	}
@@ -131,7 +138,7 @@ public class ColourParserTest {
 
 		message.getPayload().getCharacteristicsStorage().getIdocs().forEach(idoc -> idoc.getCharacteristicsBasicData().setCharType(NOT_COLOUR_MESSAGE));
 
-		whenMessageParsedSuccessfully();
+		whenMessageParsed();
 
 		expectedNoColours();
 	}
@@ -141,15 +148,87 @@ public class ColourParserTest {
 
 		givenDefaultColoursMessage();
 
-		message.getPayload().getCharacteristicsStorage().getIdocs().get(0).getCharacteristicsBasicData().getNodes().get(0).setNodeLevel(NOT_COLOUR_GROUP_NODE_LEVEL);
+		firstGroupNode().setNodeLevel(NOT_COLOUR_GROUP_NODE_LEVEL);
 
-		whenMessageParsedSuccessfully();
+		whenMessageParsed();
 
 		List<ColourGroup> expectedColours = getDefaultColours();
 
-		expectedColours.remove(0);
+		expectedColours.remove(FIRST_GROUP_INDEX);
 
 		expected(expectedColours);
+	}
+
+	@Test(expected = Exception.class)
+	public void shouldThrowExceptionIfNotSet_groupId() {
+		givenDefaultColoursMessage();
+
+		firstGroupNode().setNodeId("");
+
+		whenMessageParsed();
+	}
+
+	@Test(expected = Exception.class)
+	public void shouldThrowExceptionIfNotSet_groupCode() {
+		givenDefaultColoursMessage();
+
+		firstGroupNode().setNodeName("");
+
+		whenMessageParsed();
+	}
+
+	@Test(expected = Exception.class)
+	public void shouldThrowExceptionIfNotSet_groupDescriptionLanguage() {
+		givenDefaultColoursMessage();
+
+		firstGroupNode().getDescriptions().get(0).setLanguage("");
+
+		whenMessageParsed();
+	}
+
+	@Test(expected = Exception.class)
+	public void shouldThrowExceptionIfNotSet_groupDescriptionText() {
+		givenDefaultColoursMessage();
+
+		firstGroupNode().getDescriptions().get(0).setNodeDesc("");
+
+		whenMessageParsed();
+	}
+
+	@Test(expected = Exception.class)
+	public void shouldThrowExceptionIfNotSet_colourCode() {
+		givenDefaultColoursMessage();
+
+		firstColour().setObjName("");
+
+		whenMessageParsed();
+	}
+
+	@Test(expected = Exception.class)
+	public void shouldThrowExceptionIfNotSet_colourDescriptionLanguage() {
+		givenDefaultColoursMessage();
+
+		firstColour().getDescriptions().get(0).setLanguage("");
+
+		whenMessageParsed();
+	}
+
+	@Test(expected = Exception.class)
+	public void shouldThrowExceptionIfNotSet_colourDescriptionText() {
+		givenDefaultColoursMessage();
+
+		firstColour().getDescriptions().get(0).setObjDesc("");
+
+		whenMessageParsed();
+	}
+
+	@Test(expected = Exception.class)
+	public void shouldThrowExceptionIfNotSet_colourDescriptionId() {
+		givenDefaultColoursMessage();
+
+		firstColour().getDescriptions().get(0).setObjId("");
+
+		whenMessageParsed();
 	}
 
 	private void givenDefaultColoursMessage() {
@@ -309,22 +388,31 @@ public class ColourParserTest {
 		);
 	}
 
+	private CharacteristicsNode firstGroupNode() {
+		CharacteristicsNode groupNode = getNode(FIRST_IDOC_INDEX, FIRST_GROUP_NODE_INDEX);
+		assertEquals(COLOUR_GROUP_NODE_LEVEL, groupNode.getNodeLevel());
+		return groupNode;
+	}
+
+	private CharacteristicsValue firstColour() {
+		return firstGroupNode().getValues().get(0);
+	}
+
+	private CharacteristicsNode getNode(int idocIndex, int nodeIndex) {
+		return message.getPayload().getCharacteristicsStorage().getIdocs().get(idocIndex).getCharacteristicsBasicData().getNodes().get(nodeIndex);
+	}
+
 	private void setupM030Service() {
 		when(m030Service.getTwoCharLangCodeFromOneCharLangKey(LANG_EN_1)).thenReturn(LANG_EN_2);
 		when(m030Service.getTwoCharLangCodeFromOneCharLangKey(LANG_FR_1)).thenReturn(LANG_FR_2);
 	}
 
-	private void whenMessageParsedSuccessfully() {
+	private void whenMessageParsed() {
 		result =  colourParser.parse(message);
 	}
 
-
 	private void given(I0022Message i0022Message) {
 		message = i0022Message;
-	}
-
-	private void expected(ColourGroup... colourGroups) {
-		assertEquals(asList(colourGroups), result);
 	}
 
 	private void expected(List<ColourGroup> colourGroups) {

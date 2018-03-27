@@ -61,11 +61,7 @@ public class I0022MessageFactory {
 	}
 
 	public static CharacteristicsNodeDescription i0022_nodeDescription(String language, String nodeDesc) {
-		return new CharacteristicsNodeDescription(language, nodeDesc, null);
-	}
-
-	public static CharacteristicsNodeDescription i0022_nodeDescription(String language, String nodeDesc, String nodeId) {
-		return new CharacteristicsNodeDescription(language, nodeDesc, nodeId);
+		return new CharacteristicsNodeDescription(language, nodeDesc);
 	}
 
 	public static CharacteristicsValue i0022_nodeValue(String objName, CharacteristicsValueDescription... descriptions) {

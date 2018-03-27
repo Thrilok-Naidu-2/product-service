@@ -297,16 +297,12 @@ public class I0022Message {
         @XStreamAlias("NODE_DESC")
         private String nodeDesc;
 
-        @XStreamAlias("NODE_ID")
-        private String nodeId;
-
         public CharacteristicsNodeDescription() {
         }
 
-        public CharacteristicsNodeDescription(final String language, final String nodeDesc, final String nodeId) {
+        public CharacteristicsNodeDescription(final String language, final String nodeDesc) {
             this.language = language;
             this.nodeDesc = nodeDesc;
-            this.nodeId = nodeId;
         }
 
         public String getLanguage() {
@@ -325,14 +321,6 @@ public class I0022Message {
             this.nodeDesc = nodeDesc;
         }
 
-        public String getNodeId() {
-            return nodeId;
-        }
-
-        public void setNodeId(final String nodeId) {
-            this.nodeId = nodeId;
-        }
-
         public String info() {
             return toString();
         }
@@ -342,7 +330,6 @@ public class I0022Message {
             return new ToStringBuilder(this)
                     .append("language", language)
                     .append("nodeDesc", nodeDesc)
-                    .append("nodeId", nodeId)
                     .toString();
         }
     }
