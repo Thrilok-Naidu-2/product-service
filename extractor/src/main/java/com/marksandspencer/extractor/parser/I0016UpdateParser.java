@@ -102,6 +102,7 @@ public class I0016UpdateParser {
             final FreshChilled freshChilled = createFreshChilled(article);
             final List<Colour> colourList = createColour(article);
             final LegacySize legacySize = createLegacySize(article);
+            final List<Product.Pack> productPacks = createPack(message, article);
             product.setCustoms(customs);
             product.setProductRestrictions(productRestrictions);
             product.setSeason(productSeason);
@@ -110,6 +111,7 @@ public class I0016UpdateParser {
             product.setFreshChilled(freshChilled);
             product.setColours(colourList);
             product.setLegacySize(legacySize);
+            product.setPack(productPacks);
             // validate
             return product;
         } catch (Exception e) {
@@ -910,7 +912,7 @@ public class I0016UpdateParser {
     }
 
     private boolean doesUomHaveDisplayOrReplenishmentPackDetails(final I0016Message.Uom uom) {
-        return !uom.getUomName().equalsIgnoreCase(ProductConstants.UoM_KG) && !uom.getUomName().equalsIgnoreCase(ProductConstants.UoM_EA) && !uom.getUomName().equalsIgnoreCase(ProductConstants.UoM_POR);
+        return uom.getUomName() != null && !uom.getUomName().equalsIgnoreCase(ProductConstants.UoM_KG) && !uom.getUomName().equalsIgnoreCase(ProductConstants.UoM_EA) && !uom.getUomName().equalsIgnoreCase(ProductConstants.UoM_POR);
 
     }
 
@@ -965,4 +967,17 @@ public class I0016UpdateParser {
     private boolean isLegacySizeNotAvailable(final I0016Message.Article article) {
         return StringUtils.isBlank(article.getPrimSizeRange()) &&  StringUtils.isBlank(article.getPrimarySizeIndex())  && StringUtils.isBlank(article.getSecSizeRange()) && StringUtils.isBlank(article.getSecondarySizeIndex());
     }
+
+    private List<Product.Pack> createPack(final I0016Message i0016Message, final I0016Message.Article article) {
+        List<Product.Pack> productPacks = new ArrayList<Product.Pack>();
+        for (final I0016Message.Uom uom : article.getUomList()) {
+            if (doesUomHaveDisplayOrReplenishmentPackDetails(uom)) {
+                Product.Pack productPack = new Product.Pack();
+                productPack.setPackID(article.getArticleNo() + uom.getUomName());
+                productPacks.add(productPack);
+            }
+        }
+        return productPacks;
+    }
+
 }

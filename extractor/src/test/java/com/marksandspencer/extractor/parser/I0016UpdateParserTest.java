@@ -1663,4 +1663,36 @@ public class I0016UpdateParserTest {
 		assertEquals(VOLUME_UoM_ISO, packVersion.get(0).getUnitsOfVolume());
 		assertEquals(barcodeMed, packVersion.get(0).getBarcodes().getgTIN().get(0));
 	}
+
+	@Test
+	public void shouldSetPackIdForProduct() {
+		final I0016Message sapMessage = createSapMessageForPack(ProductConstants.UoM_DIS);
+		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
+		validateProductPackId(resultProductList.get(0).getPack());
+	}
+
+	@Test
+	public void shouldNotSetPackIdForProductWhereUoMIsKG() {
+		final I0016Message sapMessage = createSapMessageForPack(ProductConstants.UoM_KG);
+		final List<ProductPack> resultProductPackList = i0016UpdateParser.parseMessageToProductPack(sapMessage);
+		assertThat(resultProductPackList, IsEmptyCollection.empty());
+	}
+
+	@Test
+	public void shouldNotSetPackIdForProductWhereUoMIsEA() {
+		final I0016Message sapMessage = createSapMessageForPack(ProductConstants.UoM_EA);
+		final List<ProductPack> resultProductPackList = i0016UpdateParser.parseMessageToProductPack(sapMessage);
+		assertThat(resultProductPackList, IsEmptyCollection.empty());
+	}
+
+	@Test
+	public void shouldNotSetPackIdForProductWhereUoMIsPOR() {
+		final I0016Message sapMessage = createSapMessageForPack(ProductConstants.UoM_POR);
+		final List<ProductPack> resultProductPackList = i0016UpdateParser.parseMessageToProductPack(sapMessage);
+		assertThat(resultProductPackList, IsEmptyCollection.empty());
+	}
+
+	private void validateProductPackId(final List<Product.Pack> resultProductPackList) {
+		assertEquals(PACK_ID, resultProductPackList.get(0).getPackID());
+	}
 }

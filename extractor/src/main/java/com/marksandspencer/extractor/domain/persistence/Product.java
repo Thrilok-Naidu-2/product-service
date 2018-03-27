@@ -219,6 +219,18 @@ public class Product {
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private FreshChilled freshChilled;
 
+    @JsonProperty
+    @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
+    private List<Pack> pack;
+
+    public List<Pack> getPack() {
+        return pack;
+    }
+
+    public void setPack(List<Pack> pack) {
+        this.pack = pack;
+    }
+
     public String getProductId() {
         return productId;
     }
@@ -966,6 +978,43 @@ public class Product {
         public int hashCode() {
             final long temp = Double.doubleToLongBits(alcoholPercentage);
             return (int) (temp ^ (temp >>> 32));
+        }
+    }
+
+    public static class Pack {
+
+        @JsonProperty
+        private String packID;
+
+        @Override
+        public boolean equals(Object o) {
+            if (this == o) return true;
+            if (o == null || getClass() != o.getClass()) return false;
+
+            Pack pack = (Pack) o;
+
+            return packID != null ? packID.equals(pack.packID) : pack.packID == null;
+        }
+
+        @Override
+        public int hashCode() {
+            return packID != null ? packID.hashCode() : 0;
+        }
+
+        public String getPackID() {
+
+            return packID;
+        }
+
+        public void setPackID(String packID) {
+            this.packID = packID;
+        }
+
+        @Override
+        public String toString() {
+            return "Pack{"
+                    + "packID='" + packID + '\''
+                    + '}';
         }
     }
 }
