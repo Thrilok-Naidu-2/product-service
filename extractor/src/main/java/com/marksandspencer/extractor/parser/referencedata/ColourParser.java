@@ -27,7 +27,7 @@ import static com.marksandspencer.extractor.parser.referencedata.I0022MessageUti
 import static java.util.stream.Collectors.toList;
 
 @Component
-public class ColoursParser implements ReferenceDataParser<ColourGroup> {
+public class ColourParser implements ReferenceDataParser<ColourGroup> {
 	private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
 	private final Tracer tracer = new Tracer(logger);
@@ -37,7 +37,7 @@ public class ColoursParser implements ReferenceDataParser<ColourGroup> {
 	private final I0022MessageUtils i0022MessageUtils;
 
 	@Autowired
-	public ColoursParser(final I0022MessageUtils i0022MessageUtils) {
+	public ColourParser(final I0022MessageUtils i0022MessageUtils) {
 		this.i0022MessageUtils = i0022MessageUtils;
 	}
 

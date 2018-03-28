@@ -11,6 +11,12 @@ import org.springframework.data.mongodb.repository.MongoRepository;
 @EnableAutoConfiguration
 public class SecondarySizesAcceptanceTest extends AbstractReferenceDataAcceptanceTest<SecondarySizeCategory> {
 
+    private static final String I0022_SECONDARY_SIZE_UNKNOWN_TYPE = "referencedata/size/secondary/messages/I022-unknown-type.xml";
+
+    private static final String I0022_SECONDARY_SIZE_DEFAULT_WITH_UNKNOWN_TYPE = "referencedata/size/secondary/messages/I022-secondary-size-default-with-unknown-type.xml";
+
+    private static final String I0022_SECONDARY_SIZE_DEFAULT_WITH_MIXED_TYPE = "referencedata/size/secondary/messages/I022-secondary-size-default-with-mixed-type.xml";
+
     private static final String I0022_SECONDARY_SIZE_DEFAULT = "referencedata/size/secondary/messages/I022-secondary-size-default.xml";
 
     private static final String I0022_SECONDARY_SIZE_DEFAULT_WITH_WHITESPACE = "referencedata/size/secondary/messages/I022-secondary-size-default-with-whitespace.xml";
@@ -65,6 +71,24 @@ public class SecondarySizesAcceptanceTest extends AbstractReferenceDataAcceptanc
     @Override
     protected Class<SecondarySizeCategory[]> getResultArrayClass() {
         return SecondarySizeCategory[].class;
+    }
+
+    @Test
+    public void shouldNotProcessMessageWithOnlyUnknownDocType() throws Exception {
+        sendAndProcess(I0022_SECONDARY_SIZE_UNKNOWN_TYPE);
+        assertNoDataSaved();
+    }
+
+    @Test
+    public void shouldNotProcessMessageWithAdditionalUnknownDocType() throws Exception {
+        sendAndProcess(I0022_SECONDARY_SIZE_DEFAULT_WITH_UNKNOWN_TYPE);
+        assertNoDataSaved();
+    }
+
+    @Test
+    public void shouldNotProcessMessageWithMixedKnownDocType() throws Exception {
+        sendAndProcess(I0022_SECONDARY_SIZE_DEFAULT_WITH_MIXED_TYPE);
+        assertNoDataSaved();
     }
 
     @Test
