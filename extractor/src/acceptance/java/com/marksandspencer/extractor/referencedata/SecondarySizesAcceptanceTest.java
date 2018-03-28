@@ -3,12 +3,14 @@ package com.marksandspencer.extractor.referencedata;
 
 import com.marksandspencer.extractor.domain.persistence.referencedata.SecondarySizeCategory;
 import com.marksandspencer.extractor.repository.SecondarySizeRepository;
+import org.junit.Ignore;
 import org.junit.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.autoconfigure.EnableAutoConfiguration;
 import org.springframework.data.mongodb.repository.MongoRepository;
 
 @EnableAutoConfiguration
+@Ignore
 public class SecondarySizesAcceptanceTest extends AbstractReferenceDataAcceptanceTest<SecondarySizeCategory> {
 
     private static final String I0022_SECONDARY_SIZE_UNKNOWN_TYPE = "referencedata/size/secondary/messages/I022-unknown-type.xml";
