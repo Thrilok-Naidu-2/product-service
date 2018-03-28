@@ -108,11 +108,11 @@ public abstract class SizeParser<T extends SizeCategory> implements ReferenceDat
 
 	private SizeCategoryDescription parseCategoryDescription(CharacteristicsNodeDescription nodeDescription) {
 
-		String languageCode = i0022MessageUtils.getLanguageCode(nodeDescription.getLanguage());
+		String language = required(i0022MessageUtils.getLanguageCode(nodeDescription.getLanguage()), "language");
 
-		String description = nodeDescription.getNodeDesc();
+		String description = required(nodeDescription.getNodeDesc(), "description");
 
-		return new SizeCategoryDescription(languageCode, description);
+		return new SizeCategoryDescription(language, description);
 	}
 
 	private SizeRange parseSizeRange(CharacteristicsNode rangeNode) {

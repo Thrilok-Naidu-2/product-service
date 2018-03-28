@@ -18,4 +18,9 @@ public enum ReferenceDataType {
 	public static ReferenceDataType fromCode(String code) {
 		return stream(ReferenceDataType.values()).filter(e -> e.code.equals(code)).findFirst().orElseThrow(() -> new IllegalArgumentException("Could not find enum value to code: " + code));
 	}
+
+	public String getcode() {
+		return code;
+	}
+
 }

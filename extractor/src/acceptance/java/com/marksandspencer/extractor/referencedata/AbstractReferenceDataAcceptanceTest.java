@@ -149,6 +149,10 @@ public abstract class AbstractReferenceDataAcceptanceTest<T extends ProductRefer
         results.forEach(cg -> assertThat(cg.getLastUpdated()).isNotNull());
     }
 
+    protected void assertNoDataSaved() {
+        assertEquals(0, repository.count());
+    }
+
     protected void prepareForNextMessage() {
         resetMessages();
         assertTrue(repository.count() > 0);
