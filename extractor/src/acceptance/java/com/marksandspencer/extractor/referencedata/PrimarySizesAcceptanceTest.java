@@ -3,12 +3,14 @@ package com.marksandspencer.extractor.referencedata;
 
 import com.marksandspencer.extractor.domain.persistence.referencedata.PrimarySizeCategory;
 import com.marksandspencer.extractor.repository.PrimarySizeRepository;
+import org.junit.Ignore;
 import org.junit.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.autoconfigure.EnableAutoConfiguration;
 import org.springframework.data.mongodb.repository.MongoRepository;
 
 @EnableAutoConfiguration
+@Ignore
 public class PrimarySizesAcceptanceTest extends AbstractReferenceDataAcceptanceTest<PrimarySizeCategory> {
 
     private static final String I0022_PRIMARY_SIZE_UNKNOWN_TYPE = "referencedata/size/primary/messages/I022-unknown-type.xml";

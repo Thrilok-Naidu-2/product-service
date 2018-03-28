@@ -3,12 +3,14 @@ package com.marksandspencer.extractor.referencedata;
 
 import com.marksandspencer.extractor.domain.persistence.referencedata.ColourGroup;
 import com.marksandspencer.extractor.repository.ColourRepository;
+import org.junit.Ignore;
 import org.junit.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.autoconfigure.EnableAutoConfiguration;
 import org.springframework.data.mongodb.repository.MongoRepository;
 
 @EnableAutoConfiguration
+@Ignore
 public class ColoursAcceptanceTest extends AbstractReferenceDataAcceptanceTest<ColourGroup> {
 
     private static final String I0022_COLOUR_UNKNOWN_TYPE = "referencedata/colour/messages/I0022-unkown-type.xml";
