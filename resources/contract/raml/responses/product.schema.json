@@ -72,7 +72,7 @@
         },
         "merchandiseCat": {
           "type": "string",
-          "description": "Defines the Merchadise category link. Mapping I0016/ArticleHeader/MerchandiseCat - just ue code for now",
+          "description": "Defines the Merchandise category link. Mapping I0016/ArticleHeader/MerchandiseCat - just ue code for now",
           "maxLength": 12
         },
         "lastUpdatedSource": {
@@ -249,6 +249,86 @@
         "secondarySizeDesc": {
           "description": "This is the secondary size description of the article. Tactical Mapping I0016/ArticleHeader/Article/SecSizeDesc",
           "type": "string"
+        },
+        "legacySize": {
+          "description": "TECHNICAL DEBT. TO BE REMOVED LATER Legacy Sizs definitions",
+          "type": "object",
+          "properties": {
+            "primarySizeRange": {
+              "description": "This is the primary size range group of the article.  Mapping I0016/ArticleHeader/Article/PrimSizeRange",
+              "type": "string"
+            },
+            "primarySizeIndex": {
+              "description": "This defines the value within the sizeRange. Mapping I0016/ArticleHeader/Article/PrimSizeIndex",
+              "type": "integer"
+            },
+            "secondarySizeRange": {
+              "description": "This is the secondary size range group of the article.  Mapping I0016/ArticleHeader/Article/SecSizeRange",
+              "type": "string"
+            },
+            "secondarySizeIndex": {
+              "description": "This defines the value within the secondary sizeRange. Mapping I0016/ArticleHeader/Article/SecSizeIndex",
+              "type": "integer"
+            }
+          },
+          "required": [
+            "primarySizeRange",
+            "primarySizeIndex"
+          ]
+        },
+        "colours": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "chart": {
+                "description": "Defines which colour chart is used MandS, Pantone",
+                "type": "string",
+                "enum": [
+                  "MandS",
+                  "NotDefined"
+                ],
+                "default": "MandS"
+              },
+              "code": {
+                "description": "Colour code ID. For MandS mapping I0016/ArticleHeader/Article/ColourCode",
+                "type": "string",
+                "maxLength": 18
+              },
+              "descriptions": {
+                "description": "enables multi-lingual descriptions",
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "minProperties": 1,
+                  "properties": {
+                    "description": {
+                      "description": "Colour Definition. For MandS tactical mapping I0016/ArticleHeader/Article/ColourDesc (should be I0022 when available). Strategic I0022 W1RFNOD/W1RFOBJ/Z1MD_W1RFOBJT/OBJ_DESC, where Z1MD_CABNM/CHARTYP = 0 and Z1MD_CABNM/W1RFNOD/NODE_LEVEL = 02 and Z1MD_W1RFNOD/Z1MD_W1RFOBJ/OBJ_NAME = colourCode and language (W1RFNOD/W1RFOBJ/Z1MD_W1RFOBJT/SPRAS = E) for EN (based of middleware table M030 table ). Else create extra description/lang combination",
+                      "type": "string",
+                      "maxLength": 40
+                    },
+                    "language": {
+                      "description": "Language ISO used for Communication or Description. Mapping LangKeyISO. based of middleware table M030 table",
+                      "type": "string",
+                      "minLength": 2,
+                      "maxLength": 2,
+                      "default": "EN"
+                    }
+                  },
+                  "required": [
+                    "description",
+                    "language"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "chart",
+              "code",
+              "descriptions"
+            ]
+          }
         },
         "ecomExclusive": {
           "description": "Ecom exclusive product flag. Mapping I0016/ArticleHeader/Article/EcomExclDesc. True is YES (in any form of small and capital letters) everything else is false",
@@ -776,6 +856,60 @@
           "required": [
             "commodityCode"
           ]
+        },
+        "suppliers": {
+          "description": "Suppliers of the Product.",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "supplierID": {
+                "description": "Supplier of the Product. Mapping  I0016/ArticleHeader/Article/Vendor/VendorNo",
+                "type": "string",
+                "maxLength": 10
+              },
+              "factories": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "factoryID": {
+                      "description": "Used in the supplier has multiple factories that could deliver the product. Mapping  I0016/ArticleHeader/Article/Vendor/Factory, if no factory field present under vendor segment use I0016/ArticleHeader/Article/Vendor/VendorNo",
+                      "type": "string",
+                      "maxLength": 10
+                    },
+                    "primaryFactory": {
+                      "description": "Defines the primary supplier and factory. Mapping  I0016/ArticleHeader/Article/Vendor/RegVendorFlag. True if value is 'X' or'x' else false",
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "factoryID",
+                    "primaryFactory"
+                  ]
+                }
+              }
+            },
+            "required": [
+              "supplierID",
+              "factories"
+            ]
+          }
+        },
+        "pack": {
+          "description": "Definition of any packs related to a product. This could  be display or replenishment pack. The UOMs KG and EA define the consumable and not the pack so are omitted. The UOM POR defines a portion so also omitted",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "packID": {
+                "description": "Unique ID of the pack type which would be used for ordering and stock keeping. Suppliers with their own barcodes may deliver with a different STIG. Mapping  I0016/ArticleHeader/Article/ArticleNo concatenated with I0016/ArticleHeader/Article/UoM/UoM (e.g. 000000021200085001DIS) where UOM not equal to KG, EA or POR",
+                "type": "string",
+                "minLength": 18,
+                "maxLength": 128
+              }
+            }
+          }
         }
       }
     }
@@ -841,6 +975,12 @@
         "size": {
           "$ref": "#/definitions/product/definitions/size"
         },
+        "legacySize": {
+          "$ref": "#/definitions/product/definitions/legacySize"
+        },
+        "colours": {
+          "$ref": "#/definitions/product/definitions/colours"
+        },
         "ecomExclusive": {
           "$ref": "#/definitions/product/definitions/ecomExclusive"
         },
@@ -876,6 +1016,9 @@
         },
         "customs": {
           "$ref": "#/definitions/product/definitions/customs"
+        },
+        "suppliers": {
+          "$ref": "#/definitions/product/definitions/suppliers"
         }
       },
       "required": [

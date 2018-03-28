@@ -2,6 +2,8 @@ package com.marksandspencer.extractor.parser;
 
 import com.marksandspencer.extractor.domain.kafka.I0016Message;
 import com.marksandspencer.extractor.domain.kafka.ProductConstants;
+import com.marksandspencer.extractor.domain.persistence.Colour;
+import com.marksandspencer.extractor.domain.persistence.LegacySize;
 import com.marksandspencer.extractor.domain.persistence.Product;
 import com.marksandspencer.extractor.domain.persistence.ProductEnums;
 import com.marksandspencer.extractor.domain.persistence.ProductGroups;
@@ -26,7 +28,6 @@ import java.util.List;
 
 import static com.marksandspencer.utils.logging.LoggingConstants.INSTANT_NOT_DEFINED;
 import static com.marksandspencer.utils.logging.LoggingConstants.LOCAL_DATE_NOT_DEFINED;
-import static com.marksandspencer.utils.logging.LoggingConstants.STRING_NOT_DEFINED;
 import static org.hamcrest.Matchers.is;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
@@ -77,6 +78,8 @@ public class I0016UpdateParserTest {
 	private static final String SIX_AS_STRING = "6";
 
 	private static final String SEVEN_AS_STRING = "7";
+
+	private static final String STRING_NOT_DEFINED = "NotDefined";
 
 	private static final String DIS = "DIS";
 
@@ -576,10 +579,14 @@ public class I0016UpdateParserTest {
 		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
 		// This message has no reference to any demand planning attributes so empty list at least is expected.
 		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setSite(null);
+		//setting vendor list as null and expecting suppliers list as empty.
+		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setVendorList(null);
 
 		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
 
 		assertEquals(0, resultProductList.get(0).getDemandPlanning().size());
+
+		assertEquals(0, resultProductList.get(0).getSuppliers().size());
 	}
 
 	@Test
@@ -595,7 +602,7 @@ public class I0016UpdateParserTest {
 	}
 
 	@Test
-	public void shouldBypassNonmappedCountry() {
+	public void shouldSetNotDefinedNonmappedCountry() {
 		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
 		final List<I0016Message.Site> demandPlanningList = new ArrayList<>();
 		final I0016Message.Site demandPlanning = new I0016Message.Site("Z000", "ACTIVE", "20171001", "2519", "WINES & DRINKS");
@@ -605,11 +612,12 @@ public class I0016UpdateParserTest {
 
 		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
 
-		assertEquals(0, resultProductList.get(0).getDemandPlanning().size());
+		assertEquals(1, resultProductList.get(0).getDemandPlanning().size());
+		assertEquals("ND", resultProductList.get(0).getDemandPlanning().get(0).getCountry());
 	}
 
 	@Test
-	public void shouldNotSaveNonDate() {
+	public void shouldSaveNonDate() {
 		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
 		final List<I0016Message.Site> demandPlanningList = new ArrayList<>();
 		final I0016Message.Site demandPlanning = new I0016Message.Site("Z102", "ACTIVE", "00000000", "2519", "WINES & DRINKS");
@@ -619,7 +627,26 @@ public class I0016UpdateParserTest {
 
 		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
 
-		assertEquals(0, resultProductList.get(0).getDemandPlanning().size());
+		assertEquals(1, resultProductList.get(0).getDemandPlanning().size());
+		assertNotNull(resultProductList.get(0).getDemandPlanning().get(0).getSalesProfile());
+		assertNotNull(resultProductList.get(0).getDemandPlanning().get(0).getSalesProfileDesc());
+	}
+
+
+	@Test
+	public void shouldSaveSalesProfileNonDateNonStatus() {
+		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
+		final List<I0016Message.Site> demandPlanningList = new ArrayList<>();
+		final I0016Message.Site demandPlanning = new I0016Message.Site(null, null, "00000000", "2519", "WINES & DRINKS");
+		demandPlanningList.add(demandPlanning);
+
+		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setSite(demandPlanningList);
+
+		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
+
+		assertEquals(1, resultProductList.get(0).getDemandPlanning().size());
+		assertNotNull(resultProductList.get(0).getDemandPlanning().get(0).getSalesProfile());
+		assertNotNull(resultProductList.get(0).getDemandPlanning().get(0).getSalesProfileDesc());
 	}
 
 	@Test
@@ -634,6 +661,8 @@ public class I0016UpdateParserTest {
 		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
 
 		assertEquals(1, resultProductList.get(0).getDemandPlanning().size());
+		assertNull(resultProductList.get(0).getDemandPlanning().get(0).getSalesProfile());
+		assertNull(resultProductList.get(0).getDemandPlanning().get(0).getSalesProfileDesc());
 	}
 
 	@Test
@@ -648,6 +677,8 @@ public class I0016UpdateParserTest {
 		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
 
 		assertEquals(1, resultProductList.get(0).getDemandPlanning().size());
+		assertEquals(EMPTY_STRING, resultProductList.get(0).getDemandPlanning().get(0).getSalesProfile());
+		assertEquals(EMPTY_STRING, resultProductList.get(0).getDemandPlanning().get(0).getSalesProfileDesc());
 	}
 
 	@Test
@@ -1486,6 +1517,99 @@ public class I0016UpdateParserTest {
 	}
 
 	@Test
+	public void shouldNotSetColourDescriptionsIfColourCodeNotAvailable() {
+		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
+		final I0016Message.Article article = sapMessage.getPayload().getArticleHeader().getArticle().get(0);
+		article.setColourCode("");
+		article.setColourDesc(("BLACK"));
+
+		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
+		assertNull(resultProductList.get(0).getColours());
+
+	}
+
+	@Test
+	public void shouldSetColourDescriptionsIfColourCodeAvailable() {
+		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
+		final I0016Message.Article article = sapMessage.getPayload().getArticleHeader().getArticle().get(0);
+		article.setColourCode("Y0");
+		article.setColourDesc(("BLACK"));
+
+		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
+		final Colour colour = resultProductList.get(0).getColours().get(0);
+
+		assertThat(colour.getChart(), is(ProductEnums.ColourChart.MANDS));
+		assertThat(colour.getCode(), is("Y0"));
+		assertThat(colour.getDescriptions().get(0).getDescription(), is("BLACK"));
+		assertThat(colour.getDescriptions().get(0).getLanguage(), is("EN"));
+	}
+
+	@Test
+	public void shouldNotSetLegacySizeIfAllAttributesNotAvailable() {
+		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
+		List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
+		assertNull(resultProductList.get(0).getLegacySize());
+
+	}
+
+	@Test
+	public void shouldSetLegacySize() {
+		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
+		final I0016Message.Article article = sapMessage.getPayload().getArticleHeader().getArticle().get(0);
+
+		article.setPrimSizeRange("R2");
+		article.setPrimarySizeIndex("01");
+		article.setSecSizeRange("S2");
+		article.setSecondarySizeIndex("02");
+
+		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
+		final LegacySize legacySize = resultProductList.get(0).getLegacySize();
+
+		assertThat(legacySize.getPrimarySizeRange(), is("R2"));
+		assertThat(legacySize.getPrimarySizeIndex(), is(1));
+		assertThat(legacySize.getSecondarySizeRange(), is("S2"));
+		assertThat(legacySize.getSecondarySizeIndex(), is(2));
+	}
+
+	@Test
+	public void shouldSetLegacySizeIfPrimarySizeAndRangeIsEmpty() {
+		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
+		final I0016Message.Article article = sapMessage.getPayload().getArticleHeader().getArticle().get(0);
+
+		article.setPrimSizeRange("");
+		article.setPrimarySizeIndex("");
+		article.setSecSizeRange("S2");
+		article.setSecondarySizeIndex("02");
+
+		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
+		final LegacySize legacySize = resultProductList.get(0).getLegacySize();
+
+		assertThat(legacySize.getPrimarySizeRange(), is(STRING_NOT_DEFINED));
+		assertThat(legacySize.getPrimarySizeIndex(), is(LoggingConstants.INT_NOT_DEFINED));
+		assertThat(legacySize.getSecondarySizeRange(), is("S2"));
+		assertThat(legacySize.getSecondarySizeIndex(), is(2));
+	}
+
+	@Test
+	public void shouldSetLegacySizeIfSecondarySizeAndRangeIsEmpty() {
+		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
+		final I0016Message.Article article = sapMessage.getPayload().getArticleHeader().getArticle().get(0);
+
+		article.setPrimSizeRange("R2");
+		article.setPrimarySizeIndex("01");
+		article.setSecSizeRange("");
+		article.setSecondarySizeIndex("");
+
+		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
+		final LegacySize legacySize = resultProductList.get(0).getLegacySize();
+
+		assertThat(legacySize.getPrimarySizeRange(), is("R2"));
+		assertThat(legacySize.getPrimarySizeIndex(), is(1));
+		assertNull(legacySize.getSecondarySizeRange());
+		assertNull(legacySize.getSecondarySizeIndex());
+	}
+
+	@Test
 	public void shouldSetProductPack() {
 		final I0016Message sapMessage = createSapMessageForPack(ProductConstants.UoM_DIS);
 		final List<ProductPack> resultProductPackList = i0016UpdateParser.parseMessageToProductPack(sapMessage);
@@ -1542,5 +1666,88 @@ public class I0016UpdateParserTest {
 		assertEquals(ONE_POINT_ZERO, packVersion.get(0).getVolume());
 		assertEquals(VOLUME_UoM_ISO, packVersion.get(0).getUnitsOfVolume());
 		assertEquals(barcodeMed, packVersion.get(0).getBarcodes().getgTIN().get(0));
+	}
+
+	@Test
+	public void shouldSetSuppliers() {
+		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
+		final List<I0016Message.Vendor> vendorList = I0016MessageCreator.createValidVendorList();
+		//this will set 5 valid vendors and expecting 5 suppliers as output
+		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setVendorList(vendorList);
+
+		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
+
+		assertEquals(5, resultProductList.get(0).getSuppliers().size());
+	}
+
+	@Test
+	public void shouldNotSetSupplierWithOutRequiredFields() {
+		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
+		final List<I0016Message.Vendor> vendorList = I0016MessageCreator.createInValidVendorList();
+		//this will set invalid valid vendor details and expecting empty supplier list as output
+		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setVendorList(vendorList);
+
+		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
+
+		assertEquals(0, resultProductList.get(0).getSuppliers().size());
+	}
+
+	@Test
+	public void shouldSetPrimaryFactoryFalse() {
+		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
+		final I0016Message.Article article = I0016MessageCreator.createBareMinimumArticle();
+		final List<I0016Message.Vendor> vendorList = I0016MessageCreator.createFactoryListSetFalse();
+		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setVendorList(vendorList);
+
+		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
+		resultProductList.stream()
+				.map(product -> product.getSuppliers().get(0).getFactories().get(0).isPrimaryFactory())
+				.forEach(org.junit.Assert::assertFalse);
+	}
+
+	@Test
+	public void shouldSetPrimaryFactoryTrue() {
+		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
+		final I0016Message.Article article = I0016MessageCreator.createBareMinimumArticle();
+		final List<I0016Message.Vendor> vendorList = I0016MessageCreator.createFactoryListSetTrue();
+		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setVendorList(vendorList);
+
+		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
+		resultProductList.stream()
+				.map(product -> product.getSuppliers().get(0).getFactories().get(0).isPrimaryFactory())
+				.forEach(org.junit.Assert::assertTrue);
+	}
+
+
+	@Test
+	public void shouldSetPackIdForProduct() {
+		final I0016Message sapMessage = createSapMessageForPack(ProductConstants.UoM_DIS);
+		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
+		validateProductPackId(resultProductList.get(0).getPack());
+	}
+
+	@Test
+	public void shouldNotSetPackIdForProductWhereUoMIsKG() {
+		final I0016Message sapMessage = createSapMessageForPack(ProductConstants.UoM_KG);
+		final List<ProductPack> resultProductPackList = i0016UpdateParser.parseMessageToProductPack(sapMessage);
+		assertThat(resultProductPackList, IsEmptyCollection.empty());
+	}
+
+	@Test
+	public void shouldNotSetPackIdForProductWhereUoMIsEA() {
+		final I0016Message sapMessage = createSapMessageForPack(ProductConstants.UoM_EA);
+		final List<ProductPack> resultProductPackList = i0016UpdateParser.parseMessageToProductPack(sapMessage);
+		assertThat(resultProductPackList, IsEmptyCollection.empty());
+	}
+
+	@Test
+	public void shouldNotSetPackIdForProductWhereUoMIsPOR() {
+		final I0016Message sapMessage = createSapMessageForPack(ProductConstants.UoM_POR);
+		final List<ProductPack> resultProductPackList = i0016UpdateParser.parseMessageToProductPack(sapMessage);
+		assertThat(resultProductPackList, IsEmptyCollection.empty());
+	}
+
+	private void validateProductPackId(final List<Product.Pack> resultProductPackList) {
+		assertEquals(PACK_ID, resultProductPackList.get(0).getPackID());
 	}
 }
