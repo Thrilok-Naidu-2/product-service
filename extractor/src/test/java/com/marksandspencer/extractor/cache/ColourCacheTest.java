@@ -1,5 +1,6 @@
 package com.marksandspencer.extractor.cache;
 
+import com.marksandspencer.extractor.domain.persistence.referencedata.Colour;
 import com.marksandspencer.extractor.domain.persistence.referencedata.ColourDescription;
 import com.marksandspencer.extractor.domain.persistence.referencedata.ColourGroup;
 import com.marksandspencer.extractor.factory.ReferenceDataFactory;
@@ -37,52 +38,53 @@ public class ColourCacheTest {
     private List<ColourGroup> colourGroups = ReferenceDataFactory.getDefaultColourGroups(COLOUR_GROUP_SIZE);
 
     @InjectMocks
-    private ColourGroupCache colourGroupCache;
+    private ColourCache colourCache;
 
 
     @Test
-    public void shouldNotHaveColourDescriptionBeforeRefresh() {
+    public void shouldNotHaveColourBeforeRefresh() {
 
-        assertNull(colourGroupCache.getColourDescriptions(COLOUR_CODE));
+        assertNull(colourCache.getColour(COLOUR_CODE));
 
     }
 
 
     @Test
-    public void shouldHaveColourDescriptionAfterRefresh() {
+    public void shouldHaveColourAfterRefresh() {
         when(colourRepository.findAll()).thenReturn(colourGroups);
-        assertNotNull(colourGroupCache.getColourDescriptions(COLOUR_CODE));
+        assertNotNull(colourCache.getColour(COLOUR_CODE));
 
     }
 
     @Test
-    public void shouldRefreshColourGroupCacheAndReturnValidResult() {
-        assertNull(colourGroupCache.getColourDescriptions(COLOUR_CODE));
+    public void shouldRefreshColourCacheAndReturnValidResult() {
+        assertNull(colourCache.getColour(COLOUR_CODE));
         when(colourRepository.findAll()).thenReturn(colourGroups);
-        colourGroupCache.refresh();
-        assertNotNull(colourGroupCache.getColourDescriptions(COLOUR_CODE));
+        colourCache.refresh();
+        assertNotNull(colourCache.getColour(COLOUR_CODE));
 
     }
 
     @Test
-    public void shouldNotHaveColourDescriptionForInvalidColourCode() {
+    public void shouldNotHaveColourForInvalidColourCode() {
         when(colourRepository.findAll()).thenReturn(colourGroups);
-        assertNull(colourGroupCache.getColourDescriptions(INVALID_COLOUR_CODE));
+        assertNull(colourCache.getColour(INVALID_COLOUR_CODE));
     }
 
     @Test
-    public void shouldNotHaveColourDescriptionIfColourCodeIsNull() {
+    public void shouldNotHaveColourIfColourCodeIsNull() {
         when(colourRepository.findAll()).thenReturn(colourGroups);
-        assertNull(colourGroupCache.getColourDescriptions(null));
+        assertNull(colourCache.getColour(null));
     }
 
     @Test
-    public void shouldReturnValidColourDescriptionsForColourCode() {
+    public void shouldReturnValidColourDetailsForColourCode() {
         when(colourRepository.findAll()).thenReturn(colourGroups);
 
-        List<ColourDescription> colourDescriptions = colourGroupCache.getColourDescriptions(COLOUR_CODE_1);
+        Colour colour = colourCache.getColour(COLOUR_CODE_1);
+        List<ColourDescription> colourDescriptions = colour.getDescriptions();
 
-        assertNotNull(colourGroupCache.getColourDescriptions(COLOUR_CODE_1));
+        assertNotNull(colourCache.getColour(COLOUR_CODE_1));
         assertEquals(2, colourDescriptions.size());
         assertThat(colourDescriptions.get(0).getId(),  is("COLOUR_DESC_ID1_5"));
         assertThat(colourDescriptions.get(0).getDescription(),  is("COLOUR_DESC1_5"));

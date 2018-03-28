@@ -3,7 +3,7 @@ package com.marksandspencer.extractor.cache;
 import com.marksandspencer.extractor.domain.persistence.referencedata.SecondarySizeCategory;
 import com.marksandspencer.extractor.domain.persistence.referencedata.Size;
 import com.marksandspencer.extractor.domain.persistence.referencedata.SizeDescription;
-import com.marksandspencer.extractor.domain.persistence.referencedata.SizeRangeKey;
+import com.marksandspencer.extractor.domain.persistence.referencedata.SizeCacheKey;
 import com.marksandspencer.extractor.factory.ReferenceDataFactory;
 import com.marksandspencer.extractor.repository.SecondarySizeRepository;
 import org.junit.Test;
@@ -60,7 +60,7 @@ public class SecondarySizeCacheTest {
     @Test
     public void shouldNotHaveSecondarySizeBeforeRefresh() {
 
-        assertNull(secondarySizeCache.getSize(new SizeRangeKey(RANGE_CODE1, SIZE_DESC_ID1)));
+        assertNull(secondarySizeCache.getSize(new SizeCacheKey(RANGE_CODE1, SIZE_DESC_ID1)));
 
     }
 
@@ -68,35 +68,35 @@ public class SecondarySizeCacheTest {
     @Test
     public void shouldHaveSecondarySizeAfterRefresh() {
         when(secondarySizeRepository.findAll()).thenReturn(secondarySizeCategory);
-        assertNotNull(secondarySizeCache.getSize(new SizeRangeKey(RANGE_CODE1, SIZE_DESC_ID1)));
+        assertNotNull(secondarySizeCache.getSize(new SizeCacheKey(RANGE_CODE1, SIZE_DESC_ID1)));
 
     }
 
     @Test
     public void shouldRefreshSecondarySizeCacheAndReturnValidResult() {
-        assertNull(secondarySizeCache.getSize(new SizeRangeKey(RANGE_CODE1, SIZE_DESC_ID1)));
+        assertNull(secondarySizeCache.getSize(new SizeCacheKey(RANGE_CODE1, SIZE_DESC_ID1)));
         when(secondarySizeRepository.findAll()).thenReturn(secondarySizeCategory);
         secondarySizeCache.refresh();
-        assertNotNull(secondarySizeCache.getSize(new SizeRangeKey(RANGE_CODE1, SIZE_DESC_ID1)));
+        assertNotNull(secondarySizeCache.getSize(new SizeCacheKey(RANGE_CODE1, SIZE_DESC_ID1)));
 
     }
 
     @Test
     public void shouldNotHaveSecondarySizeForInvalidRangeCodeAndValidSizeDescriptionId() {
         when(secondarySizeRepository.findAll()).thenReturn(secondarySizeCategory);
-        assertNull(secondarySizeCache.getSize(new SizeRangeKey(RANGE_CODE_INVALID, SIZE_DESC_ID1)));
+        assertNull(secondarySizeCache.getSize(new SizeCacheKey(RANGE_CODE_INVALID, SIZE_DESC_ID1)));
     }
 
     @Test
     public void shouldNotHaveSecondarySizeForBothInvalidRangeCodeAndSizeDescriptionId() {
         when(secondarySizeRepository.findAll()).thenReturn(secondarySizeCategory);
-        assertNull(secondarySizeCache.getSize(new SizeRangeKey(RANGE_CODE_INVALID, SIZE_DESC_ID_INVALID)));
+        assertNull(secondarySizeCache.getSize(new SizeCacheKey(RANGE_CODE_INVALID, SIZE_DESC_ID_INVALID)));
     }
 
     @Test
     public void shouldReturnValidSizeValuesForGivenRangeCodeAndSizeDescription() {
         when(secondarySizeRepository.findAll()).thenReturn(secondarySizeCategory);
-        Size size = secondarySizeCache.getSize(new SizeRangeKey(RANGE_CODE1, SIZE_DESC_ID1));
+        Size size = secondarySizeCache.getSize(new SizeCacheKey(RANGE_CODE1, SIZE_DESC_ID1));
 
         assertNotNull(size);
 
@@ -113,7 +113,7 @@ public class SecondarySizeCacheTest {
     @Test
     public void shouldReturnValidSizeValuesForGivenRangeCodeAndSizeDescHavingMoreThanTwoDigits() {
         when(secondarySizeRepository.findAll()).thenReturn(secondarySizeCategory);
-        Size size = secondarySizeCache.getSize(new SizeRangeKey(RANGE_CODE2, SIZE_DESC_ID2));
+        Size size = secondarySizeCache.getSize(new SizeCacheKey(RANGE_CODE2, SIZE_DESC_ID2));
 
         assertNotNull(size);
 
@@ -130,7 +130,7 @@ public class SecondarySizeCacheTest {
     @Test
     public void shouldReturnValidSizeForRangeCodeAndSizeDescriptionIdHavingOnlyZeros() {
         when(secondarySizeRepository.findAll()).thenReturn(secondarySizeCategory);
-        Size size = secondarySizeCache.getSize(new SizeRangeKey(RANGE_CODE3, SIZE_DESC_ID3));
+        Size size = secondarySizeCache.getSize(new SizeCacheKey(RANGE_CODE3, SIZE_DESC_ID3));
 
         assertNotNull(size);
 
@@ -146,7 +146,7 @@ public class SecondarySizeCacheTest {
     @Test
     public void shouldReturnValidSizeForRangeCodeAndSizeDescriptionIdHavingOnlyOneDigit() {
         when(secondarySizeRepository.findAll()).thenReturn(secondarySizeCategory);
-        Size size = secondarySizeCache.getSize(new SizeRangeKey(RANGE_CODE4, SIZE_DESC_ID4));
+        Size size = secondarySizeCache.getSize(new SizeCacheKey(RANGE_CODE4, SIZE_DESC_ID4));
 
         assertNotNull(size);
 
@@ -163,7 +163,7 @@ public class SecondarySizeCacheTest {
     @Test
     public void shouldNotHaveSizeDescriptionForDuplicateRangeCodeAndSizeDescription() {
         when(secondarySizeRepository.findAll()).thenReturn(ReferenceDataFactory.getDefaultSecondarySizeCategoriesWithDuplicateRangeCodeAndDescId());
-        Size size = secondarySizeCache.getSize(new SizeRangeKey(RANGE_CODE_DUPLICATE, SIZE_DESC_ID1));
+        Size size = secondarySizeCache.getSize(new SizeCacheKey(RANGE_CODE_DUPLICATE, SIZE_DESC_ID1));
 
         assertNull(size);
 

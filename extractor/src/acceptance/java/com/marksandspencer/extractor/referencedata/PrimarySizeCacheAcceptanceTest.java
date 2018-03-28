@@ -3,7 +3,7 @@ package com.marksandspencer.extractor.referencedata;
 import com.marksandspencer.extractor.cache.PrimarySizeCache;
 import com.marksandspencer.extractor.domain.persistence.referencedata.PrimarySizeCategory;
 import com.marksandspencer.extractor.domain.persistence.referencedata.Size;
-import com.marksandspencer.extractor.domain.persistence.referencedata.SizeRangeKey;
+import com.marksandspencer.extractor.domain.persistence.referencedata.SizeCacheKey;
 import com.marksandspencer.extractor.factory.ReferenceDataFactory;
 import com.marksandspencer.extractor.repository.PrimarySizeRepository;
 import com.netflix.hystrix.Hystrix;
@@ -91,7 +91,7 @@ public class PrimarySizeCacheAcceptanceTest {
 
     public void shouldNotHavePrimarySizeDescriptionsBeforeRefresh() {
 
-        Size size = primarySizeCache.getSize(new SizeRangeKey(RANGE_CODE1, SIZE_DESC_ID1));
+        Size size = primarySizeCache.getSize(new SizeCacheKey(RANGE_CODE1, SIZE_DESC_ID1));
         assertNull(size);
     }
 
@@ -100,7 +100,7 @@ public class PrimarySizeCacheAcceptanceTest {
 
         primarySizeCache.refresh();
 
-        Size sizeFromCache = primarySizeCache.getSize(new SizeRangeKey(RANGE_CODE1, SIZE_DESC_ID1));
+        Size sizeFromCache = primarySizeCache.getSize(new SizeCacheKey(RANGE_CODE1, SIZE_DESC_ID1));
         assertNotNull(sizeFromCache);
 
         PrimarySizeCategory primarySizeCategory = primarySizeRepository.findOne("CATEGORY_NAME_10");
@@ -114,7 +114,7 @@ public class PrimarySizeCacheAcceptanceTest {
 
         primarySizeCache.refresh();
 
-        Size size = primarySizeCache.getSize(new SizeRangeKey(RANGE_CODE_INVALID, SIZE_DESC_ID_INVALID));
+        Size size = primarySizeCache.getSize(new SizeCacheKey(RANGE_CODE_INVALID, SIZE_DESC_ID_INVALID));
         assertNull(size);
 
     }
