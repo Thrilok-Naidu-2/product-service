@@ -25,7 +25,7 @@ spring:
       username: botman
       database: dev-es-0001
       authentication-database: admin
-      collectionName: Product_V3_05
+      collectionName: Product
 product:
   endpoint: http://product-service.dev.platform.mnscorp.net
 mq:

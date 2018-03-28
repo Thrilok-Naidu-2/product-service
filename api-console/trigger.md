@@ -10,3 +10,4 @@
 * triggering production redeploy
 * trigger with path fix
 * nexus repo
+* triggering build for productPack

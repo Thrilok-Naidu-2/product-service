@@ -13,7 +13,7 @@ import java.util.Map;
 /**
  * Class for the ProductGroups object which is a new view that holds attributes for groups.
  */
-@JsonInclude(JsonInclude.Include.NON_NULL)
+@JsonInclude(JsonInclude.Include.NON_EMPTY)
 public class ProductGroups {
 
     @JsonProperty
@@ -58,6 +58,7 @@ public class ProductGroups {
                 + '}';
     }
 
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
     public enum OrderType {
         NORMAL("Normal"),
         DEPOSIT_PAID("DepositPaid"),

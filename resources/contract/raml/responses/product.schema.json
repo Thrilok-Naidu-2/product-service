@@ -72,7 +72,7 @@
         },
         "merchandiseCat": {
           "type": "string",
-          "description": "Defines the Merchadise category link. Mapping I0016/ArticleHeader/MerchandiseCat - just ue code for now",
+          "description": "Defines the Merchandise category link. Mapping I0016/ArticleHeader/MerchandiseCat - just ue code for now",
           "maxLength": 12
         },
         "lastUpdatedSource": {
@@ -856,6 +856,60 @@
           "required": [
             "commodityCode"
           ]
+        },
+        "suppliers": {
+          "description": "Suppliers of the Product.",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "supplierID": {
+                "description": "Supplier of the Product. Mapping  I0016/ArticleHeader/Article/Vendor/VendorNo",
+                "type": "string",
+                "maxLength": 10
+              },
+              "factories": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "factoryID": {
+                      "description": "Used in the supplier has multiple factories that could deliver the product. Mapping  I0016/ArticleHeader/Article/Vendor/Factory, if no factory field present under vendor segment use I0016/ArticleHeader/Article/Vendor/VendorNo",
+                      "type": "string",
+                      "maxLength": 10
+                    },
+                    "primaryFactory": {
+                      "description": "Defines the primary supplier and factory. Mapping  I0016/ArticleHeader/Article/Vendor/RegVendorFlag. True if value is 'X' or'x' else false",
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "factoryID",
+                    "primaryFactory"
+                  ]
+                }
+              }
+            },
+            "required": [
+              "supplierID",
+              "factories"
+            ]
+          }
+        },
+        "pack": {
+          "description": "Definition of any packs related to a product. This could  be display or replenishment pack. The UOMs KG and EA define the consumable and not the pack so are omitted. The UOM POR defines a portion so also omitted",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "packID": {
+                "description": "Unique ID of the pack type which would be used for ordering and stock keeping. Suppliers with their own barcodes may deliver with a different STIG. Mapping  I0016/ArticleHeader/Article/ArticleNo concatenated with I0016/ArticleHeader/Article/UoM/UoM (e.g. 000000021200085001DIS) where UOM not equal to KG, EA or POR",
+                "type": "string",
+                "minLength": 18,
+                "maxLength": 128
+              }
+            }
+          }
         }
       }
     }
@@ -962,6 +1016,9 @@
         },
         "customs": {
           "$ref": "#/definitions/product/definitions/customs"
+        },
+        "suppliers": {
+          "$ref": "#/definitions/product/definitions/suppliers"
         }
       },
       "required": [

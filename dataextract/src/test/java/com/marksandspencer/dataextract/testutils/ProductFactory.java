@@ -14,6 +14,7 @@ import com.marksandspencer.dataextract.domain.StoreDisplaySales;
 import com.marksandspencer.dataextract.domain.StrokeDescription;
 import com.marksandspencer.dataextract.domain.Tax;
 import com.marksandspencer.dataextract.domain.Version;
+import com.marksandspencer.dataextract.domain.Supplier;
 
 import java.time.Instant;
 import java.time.LocalDate;
@@ -241,6 +242,15 @@ public class ProductFactory {
 		colour.setDescriptions(descriptionList);
 		colourList.add(colour);
 		product.setColours(colourList);
+
+		Supplier supplier = new Supplier();
+		product.setSuppliers(Collections.singletonList(supplier));
+		supplier.setSupplierID("M02391");
+		Supplier.Factory factory = new Supplier.Factory();
+		supplier.setFactories(Collections.singletonList(factory));
+		factory.setFactoryID("1000009386");
+		factory.setPrimaryFactory(false);
+
 		return product;
 	}
 }
