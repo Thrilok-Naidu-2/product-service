@@ -375,7 +375,30 @@ public class I0016UpdateParser {
     private Product.ConsumerInformation createConsumerInformation(final I0016Message.Article article) {
         Product.ConsumerInformation consumerInformation = new Product.ConsumerInformation();
         consumerInformation.setAlcoholPercentage(convertToDouble(trimField(article.getAlcoholPercentage())));
+        parseNumberOfServings(consumerInformation, article.getUomList());
         return consumerInformation;
+    }
+
+    private void parseNumberOfServings(Product.ConsumerInformation consumerInformation, List<I0016Message.Uom> uomList) {
+        if (uomList != null) {
+            for (I0016Message.Uom uom : uomList) {
+                if (uom.getUomName() != null && trimField(uom.getUomName()).equalsIgnoreCase("POR")) {
+                    try {
+                        int baseUoMNumerator = convertToInteger(trimField(uom.getUomToBaseUoMNumerator()));
+                        int baseUoMDenominator = convertToInteger(trimField(uom.getUoMToBaseUoMDenominator()));
+
+                        if (baseUoMNumerator != -1 && baseUoMDenominator != -1) {
+                            consumerInformation.setNumberOfServings(String.valueOf((baseUoMNumerator / baseUoMDenominator)));
+                        }
+
+                        break;
+                    } catch (Exception e) {
+                        logger.error("Unable to calculate NumberOfServings " + e);
+                    }
+
+                }
+            }
+        }
     }
 
     private String findIfOutlet(final String aRMethodOutlets) {

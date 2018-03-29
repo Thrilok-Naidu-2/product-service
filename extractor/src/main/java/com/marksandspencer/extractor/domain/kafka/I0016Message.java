@@ -665,6 +665,9 @@ public class I0016Message {
         @XStreamAlias("UoMToBaseUoMNumerator")
         private String uomToBaseUoMNumerator;
 
+        @XStreamAlias("UoMToBaseUoMDenominator")
+        private String uoMToBaseUoMDenominator;
+
         public List<Ean> getEan() {
             return ean;
         }
@@ -767,6 +770,14 @@ public class I0016Message {
 
         public void setUomToBaseUoMNumerator(final String uomToBaseUoMNumerator) {
             this.uomToBaseUoMNumerator = uomToBaseUoMNumerator;
+        }
+
+        public String getUoMToBaseUoMDenominator() {
+            return uoMToBaseUoMDenominator;
+        }
+
+        public void setUoMToBaseUoMDenominator(String uoMToBaseUoMDenominator) {
+            this.uoMToBaseUoMDenominator = uoMToBaseUoMDenominator;
         }
     }
 

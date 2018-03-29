@@ -961,6 +961,9 @@ public class Product {
         @JsonProperty
         private double alcoholPercentage;
 
+        @JsonProperty
+        private String numberOfServings;
+
         public double getAlcoholPercentage() {
             return alcoholPercentage;
         }
@@ -969,31 +972,42 @@ public class Product {
             this.alcoholPercentage = alcoholPercentage;
         }
 
-        @Override
-        public String toString() {
-            return "ConsumerInformation{"
-                    + "alcoholPercentage=" + alcoholPercentage
-                    + '}';
+        public String getNumberOfServings() {
+            return numberOfServings;
+        }
+
+        public void setNumberOfServings(String numberOfServings) {
+            this.numberOfServings = numberOfServings;
         }
 
         @Override
-        public boolean equals(final Object o) {
-            if (this == o) {
-                return true;
-            }
-            if (o == null || getClass() != o.getClass()) {
-                return false;
-            }
+        public String toString() {
+            return new ToStringBuilder(this)
+                    .append("alcoholPercentage", alcoholPercentage)
+                    .append("numberOfServings", numberOfServings)
+                    .toString();
+        }
 
-            final ConsumerInformation that = (ConsumerInformation) o;
+        @Override
+        public boolean equals(Object o) {
+            if (this == o) return true;
 
-            return Double.compare(that.alcoholPercentage, alcoholPercentage) == 0;
+            if (o == null || getClass() != o.getClass()) return false;
+
+            ConsumerInformation that = (ConsumerInformation) o;
+
+            return new EqualsBuilder()
+                    .append(alcoholPercentage, that.alcoholPercentage)
+                    .append(numberOfServings, that.numberOfServings)
+                    .isEquals();
         }
 
         @Override
         public int hashCode() {
-            final long temp = Double.doubleToLongBits(alcoholPercentage);
-            return (int) (temp ^ (temp >>> 32));
+            return new HashCodeBuilder(17, 37)
+                    .append(alcoholPercentage)
+                    .append(numberOfServings)
+                    .toHashCode();
         }
     }
 
