@@ -650,7 +650,7 @@ public class I0016Message {
         @XStreamAlias("Volume")
         private String volume;
 
-        @XStreamAlias("VolumeUoMISO")
+        @XStreamAlias("VolumeUOMISO")
         private String volumeUoMiso;
 
         @XStreamAlias("GrossWeight")
