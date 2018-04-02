@@ -79,6 +79,71 @@ public class ProductPackFactory {
         return pageProductPackListings;
     }
 
+    public static List<ProductPack> getProductPacksList() {
+
+        final List<ProductPack> productPacks  = new ArrayList<>();
+
+        final ProductPack list_one = new ProductPack();
+
+        list_one.setPackID("000000000060110794DIS");
+        list_one.setProductId("1235");
+        list_one.setTradeItemFormat(ProductPackEnums.TradeItemFormat.INNER_PACK);
+        list_one.setQuantityUnits(1);
+        final List<ProductPack.PackVersion> packVersionListOne = new ArrayList<>();
+        final ProductPack.PackVersion packVersionOne = new ProductPack.PackVersion();
+        packVersionOne.setVersion(0);
+        packVersionOne.setDepth("180.000");
+        packVersionOne.setHeight("70.000");
+        packVersionOne.setWidth("90.000");
+        packVersionOne.setUnitsOfDimension("MMT");
+        packVersionOne.setNetWeight("100.00");
+        packVersionOne.setGrossWeight("108.00");
+        packVersionOne.setUnitsOfWeight("GRM");
+        packVersionOne.setVolume("73728000.00");
+        packVersionOne.setUnitsOfVolume("MMQ");
+        final ProductPack.Barcodes barcodesOne = new ProductPack.Barcodes();
+        final List<String> gTINListOne = new ArrayList<>();
+        gTINListOne.add("123");
+        gTINListOne.add("456");
+        barcodesOne.setgTIN(gTINListOne);
+        packVersionOne.setBarCodes(barcodesOne);
+        packVersionListOne.add(packVersionOne);
+        list_one.setPackVersion(packVersionListOne);
+
+
+        final ProductPack list_two = new ProductPack();
+
+        list_one.setPackID("000000000060110794DIS");
+        list_one.setProductId("1235");
+        list_one.setTradeItemFormat(ProductPackEnums.TradeItemFormat.DISPLAY_PACK);
+        list_one.setQuantityUnits(1);
+        final List<ProductPack.PackVersion> packVersionListTwo = new ArrayList<>();
+        final ProductPack.PackVersion packVersionTwo = new ProductPack.PackVersion();
+        packVersionTwo.setVersion(1);
+        packVersionTwo.setDepth("190.000");
+        packVersionTwo.setHeight("70.000");
+        packVersionTwo.setWidth("100.000");
+        packVersionTwo.setUnitsOfDimension("MMT");
+        packVersionTwo.setNetWeight("100.00");
+        packVersionTwo.setGrossWeight("108.00");
+        packVersionTwo.setUnitsOfWeight("KGM");
+        packVersionTwo.setVolume("73728.00");
+        packVersionTwo.setUnitsOfVolume("MMQ");
+        final ProductPack.Barcodes barcodesTwo = new ProductPack.Barcodes();
+        final List<String> gTINListTwo = new ArrayList<>();
+        gTINListTwo.add("123");
+        gTINListTwo.add("456");
+        barcodesTwo.setgTIN(gTINListTwo);
+        packVersionTwo.setBarCodes(barcodesTwo);
+        packVersionListTwo.add(packVersionTwo);
+        list_one.setPackVersion(packVersionListTwo);
+
+        productPacks.add(list_one);
+        productPacks.add(list_two);
+
+        return productPacks;
+    }
+
     /**
      * Default Product.
      *

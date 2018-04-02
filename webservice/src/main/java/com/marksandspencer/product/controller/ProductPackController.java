@@ -2,6 +2,7 @@ package com.marksandspencer.product.controller;
 
 import com.marksandspencer.product.domain.ProductPackListing;
 import com.marksandspencer.product.domain.wrappers.response.ProductPackList;
+import com.marksandspencer.product.domain.wrappers.response.ProductPacksList;
 import com.marksandspencer.product.service.ProductPackService;
 import io.swagger.annotations.ApiImplicitParam;
 import io.swagger.annotations.ApiImplicitParams;
@@ -15,7 +16,7 @@ import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
-@RequestMapping(value = "/api/products", produces = {"application/json"})
+@RequestMapping(value = "/api/products/v1/packs", produces = {"application/json"})
 public class ProductPackController {
 
     private final ProductPackService productPackService;
@@ -28,7 +29,7 @@ public class ProductPackController {
      * Get Product Listing.
      * @return {@link ProductPackList}
      */
-    @RequestMapping(value = "/v1/packs/listing/id/{productId}", method = RequestMethod.GET, produces = "application/json")
+    @RequestMapping(value = "/listing/id/{productId}", method = RequestMethod.GET, produces = "application/json")
     @ApiImplicitParams({
             @ApiImplicitParam(name = "page", dataType = "integer", paramType = "query",
                     value = "Results page you want to retrieve (0..N)"),
@@ -42,5 +43,16 @@ public class ProductPackController {
     public ResponseEntity<ProductPackList> getProductPacksByProductId(final Pageable pageable, @PathVariable final String productId) {
 
         return new ResponseEntity(new ProductPackList((PageImpl<ProductPackListing>) productPackService.getProductPackByProductId(pageable, productId)), HttpStatus.OK);
+    }
+
+    /**
+     * Get ProductPacks List.
+     * @return {@link ProductPacksList}
+     */
+
+    @RequestMapping(value = "/details/productId/{productId}", method = RequestMethod.GET, produces = "application/json")
+    public ResponseEntity<ProductPacksList> getProductPackByProductId(final Pageable pageable, @PathVariable final String productId) {
+
+        return new ResponseEntity(new ProductPacksList(productPackService.getProductPacksByProductId(productId)), HttpStatus.OK);
     }
 }

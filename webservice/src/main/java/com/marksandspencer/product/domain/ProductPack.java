@@ -1,24 +1,22 @@
 package com.marksandspencer.product.domain;
 
+import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
-import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.marksandspencer.product.domain.ProductPackEnums.TradeItemFormat;
-import com.marksandspencer.utils.json.serializer.CustomInstantIsoSerializer;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
+import org.apache.commons.lang3.builder.ToStringBuilder;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.mapping.Document;
-import org.springframework.data.mongodb.core.mapping.Field;
 
-import java.time.Instant;
 import java.util.List;
 
+@JsonInclude(JsonInclude.Include.NON_NULL)
 @Document(collection = "#{applicationConfig.getPackCollectionName()}")
 public class ProductPack {
 
 	@JsonProperty
 	@Id
-	@Field(value = "_id")
 	private String packID;
 
 	@JsonProperty
@@ -31,11 +29,8 @@ public class ProductPack {
 	private int quantityUnits;
 
 	@JsonProperty
+    @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
 	private List<PackVersion> packVersion;
-
-	@JsonProperty
-	@JsonSerialize(using = CustomInstantIsoSerializer.class)
-	private Instant lastUpdatedSource;
 
 	public String getPackID() {
 		return packID;
@@ -53,11 +48,11 @@ public class ProductPack {
 		this.productId = productId;
 	}
 
-	public ProductPackEnums.TradeItemFormat getTradeItemFormat() {
+	public TradeItemFormat getTradeItemFormat() {
 		return tradeItemFormat;
 	}
 
-	public void setTradeItemFormat(final ProductPackEnums.TradeItemFormat tradeItemFormat) {
+	public void setTradeItemFormat(final TradeItemFormat tradeItemFormat) {
 		this.tradeItemFormat = tradeItemFormat;
 	}
 
@@ -75,14 +70,6 @@ public class ProductPack {
 
 	public void setPackVersion(final List<PackVersion> packVersion) {
 		this.packVersion = packVersion;
-	}
-
-	public Instant getLastUpdatedSource() {
-		return lastUpdatedSource;
-	}
-
-	public void setLastUpdatedSource(final Instant lastUpdatedSource) {
-		this.lastUpdatedSource = lastUpdatedSource;
 	}
 
 	@Override
@@ -103,7 +90,6 @@ public class ProductPack {
 				.append(tradeItemFormat, productPack.tradeItemFormat)
 				.append(quantityUnits, productPack.quantityUnits)
 				.append(packVersion, productPack.packVersion)
-				.append(lastUpdatedSource, productPack.lastUpdatedSource)
 				.isEquals();
 	}
 
@@ -114,20 +100,18 @@ public class ProductPack {
 				.append(productId)
 				.append(tradeItemFormat)
 				.append(packVersion)
-				.append(lastUpdatedSource)
 				.toHashCode();
 
 	}
 
 	@Override
 	public String toString() {
-		return "ProductPack{"
-				+ "packID='" + packID + '\''
-				+ ", productId='" + productId + '\''
-				+ ", tradeItemFormat=" + tradeItemFormat
-				+ ", packVersion=" + packVersion
-				+ ", lastUpdatedSource=" + lastUpdatedSource
-				+ '}';
+		return new ToStringBuilder(this)
+				.append("packID", packID)
+				.append("productId", productId)
+				.append("tradeItemFormat", tradeItemFormat)
+				.append("packVersion", packVersion)
+				.toString();
 
 	}
 
@@ -254,21 +238,65 @@ public class ProductPack {
 			this.barcodes = barcodes;
 		}
 
+        @Override
+        public boolean equals(final Object o) {
+            if (this == o) {
+                return true;
+            }
+
+            if (o == null || getClass() != o.getClass()) {
+                return false;
+            }
+
+            final PackVersion packVersion = (PackVersion) o;
+
+            return new EqualsBuilder()
+                    .append(version, packVersion.version)
+                    .append(depth, packVersion.depth)
+                    .append(height, packVersion.height)
+                    .append(width, packVersion.width)
+                    .append(unitsOfDimension, packVersion.unitsOfDimension)
+                    .append(netWeight, packVersion.netWeight)
+                    .append(grossWeight, packVersion.grossWeight)
+                    .append(unitsOfVolume, packVersion.unitsOfVolume)
+                    .append(volume, packVersion.volume)
+                    .append(unitsOfWeight, packVersion.unitsOfWeight)
+                    .append(barcodes, packVersion.barcodes)
+                    .isEquals();
+        }
+
+        @Override
+        public int hashCode() {
+            return new HashCodeBuilder(17, 37)
+                    .append(version)
+                    .append(depth)
+                    .append(height)
+                    .append(width)
+                    .append(unitsOfDimension)
+                    .append(netWeight)
+                    .append(grossWeight)
+                    .append(volume)
+                    .append(unitsOfVolume)
+                    .append(unitsOfWeight)
+                    .append(barcodes)
+                    .toHashCode();
+        }
+
 		@Override
         public String toString() {
-            return "PackVersion{"
-                    + "version=" + version
-                    + ", depth='" + depth + '\''
-                    + ", height='" + height + '\''
-                    + ", width='" + width + '\''
-                    + ", unitsOfDimension='" + unitsOfDimension + '\''
-                    + ", netWeight='" + netWeight + '\''
-                    + ", grossWeight='" + grossWeight + '\''
-                    + ", unitsOfWeight='" + unitsOfWeight + '\''
-                    + ", volume='" + volume + '\''
-                    + ", unitsOfVolume='" + unitsOfVolume + '\''
-                    + ", barCodes=" + barcodes
-                    + '}';
+            return new ToStringBuilder(this)
+					.append("version", version)
+					.append("depth", depth)
+					.append("height", height)
+					.append("width", width)
+					.append("unitsOfDimension", unitsOfDimension)
+					.append("netWeight", netWeight)
+					.append("grossWeight", grossWeight)
+					.append("unitsOfWeight", unitsOfWeight)
+					.append("volume", volume)
+					.append("unitsOfVolume", unitsOfVolume)
+					.append("barCodes", barcodes)
+                    .toString();
         }
 	}
 
@@ -286,10 +314,35 @@ public class ProductPack {
 		}
 
         @Override
+        public boolean equals(final Object o) {
+            if (this == o) {
+                return true;
+            }
+
+            if (o == null || getClass() != o.getClass()) {
+                return false;
+            }
+
+            final Barcodes barcodes = (Barcodes) o;
+
+            return new EqualsBuilder()
+                    .append(gTIN, barcodes.gTIN)
+                    .isEquals();
+        }
+
+        @Override
+        public int hashCode() {
+            return new HashCodeBuilder(17, 37)
+                    .append(gTIN)
+                    .toHashCode();
+        }
+
+
+        @Override
         public String toString() {
-            return "BarCodes{"
-                    + "gTIN='" + gTIN + '\''
-                    + '}';
+            return new ToStringBuilder(this)
+					.append("gTIN", gTIN)
+                    .toString();
         }
 
 	}

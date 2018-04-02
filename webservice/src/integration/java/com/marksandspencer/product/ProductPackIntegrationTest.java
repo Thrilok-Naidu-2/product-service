@@ -44,10 +44,6 @@ public class ProductPackIntegrationTest {
 
     private static final String PRODUCT_ID = "1234";
 
-    private static final String PARAMETER_PAGE_NO = "page";
-
-    private static final String PARAMETER_PAGE_SIZE = "size";
-
     private static final String CONTRACT_RAML_RESPONSES_PATH = "contract/raml/responses/";
 
     private static final String CONTRACT_RAML_RESPONSES_GET_PRODUCTS_PACK_LISTINGS_PAGED_200_SCHEMA_JSON = CONTRACT_RAML_RESPONSES_PATH + "get-products-pack-listings-paging-200.schema.json";
@@ -73,9 +69,9 @@ public class ProductPackIntegrationTest {
 
     private List<ProductPack> newlyCreatedProductPacks;
 
-    private ProductPack testService = buildTestService();
+    private ProductPack productPack = buildProductPack();
 
-    private ProductPack buildTestService() {
+    private ProductPack buildProductPack() {
         return ProductPackFactory.getProductPack();
     }
     private final RestAssuredConfig relaxedValidationConfig = RestAssured.config().sslConfig(new SSLConfig().relaxedHTTPSValidation());
@@ -94,9 +90,9 @@ public class ProductPackIntegrationTest {
         newlyCreatedProductPacks = new ArrayList<>();
 
         initialData = (int) productPackRepository.count();
-        productPackRepository.save(testService);
-        newlyCreatedProductPacks.add(testService);
-        mongoTemplate.updateMulti(query(where("_id").is("1234")), update("productPack", "N"), ProductPack.class);
+        productPackRepository.save(productPack);
+        newlyCreatedProductPacks.add(productPack);
+        mongoTemplate.updateMulti(query(where("_id").is(PRODUCT_ID)), update("productPack", "N"), ProductPack.class);
     }
 
     @After
@@ -109,15 +105,14 @@ public class ProductPackIntegrationTest {
     @Test
     public void getProductPackById(){
 
-        System.out.println("newlyCreatedProductPacks.size() "+ newlyCreatedProductPacks.size());
-        System.out.println("initialData "+initialData);
+
         given()
                 .config(relaxedValidationConfig)
         .when()
-                .get(path + V1 + PRODUCT_PACK_PATH + testService.getProductId())
+                .get(path + V1 + PRODUCT_PACK_PATH + productPack.getProductId())
         .then()
                 .statusCode(200)
-                .body(matchesJsonSchemaInClasspath("contract/raml/responses/get-products-pack-listings-paging-200.schema.json"))
+                .body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCTS_PACK_LISTINGS_PAGED_200_SCHEMA_JSON))
                 .body("productPacks.listing.totalElements", equalTo(initialData + newlyCreatedProductPacks.size()));
 
 

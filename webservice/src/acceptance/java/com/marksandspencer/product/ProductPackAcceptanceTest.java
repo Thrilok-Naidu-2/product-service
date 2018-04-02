@@ -60,7 +60,7 @@ public class ProductPackAcceptanceTest {
 
     private final String productId = "1234";
 
-    private final String getProductPackPath = "packs/listing/id/";
+    private final String productPackPath = "packs/listing/id/";
 
     private final PageImpl<ProductPackListing> defaultProductPackList = ProductPackFactory.getProductPackList();
 
@@ -70,7 +70,7 @@ public class ProductPackAcceptanceTest {
 
     private static final String CONTRACT_RAML_RESPONSES_PATH = CONTRACT_RAML_PATH + "/responses";
 
-    private static final String CONTRACT_RAML_RESPONSES_GET_PRODUCTS_LISTING_PAGED_200_SCHEMA_JSON = CONTRACT_RAML_RESPONSES_PATH + "/get-products-pack-listings-paging-200.schema.json";
+    private static final String PRODUCTS_LISTING_PAGED_200_SCHEMA_JSON = CONTRACT_RAML_RESPONSES_PATH + "/get-products-pack-listings-paging-200.schema.json";
 
 
     @Autowired
@@ -93,7 +93,7 @@ public class ProductPackAcceptanceTest {
     @Test
     public void shouldGetProductPackById(){
 
-        final String path = baseUrl + port + productServiceUri + getProductPackPath + productId;
+        final String path = baseUrl + port + productServiceUri + productPackPath + productId;
 
         when(mockService.getProductPackByProductId(any(Pageable.class), eq(productId))).thenReturn(defaultProductPackList);
 
@@ -101,7 +101,7 @@ public class ProductPackAcceptanceTest {
                 .get(path)
         .then()
                 .statusCode(SC_OK)
-                .body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCTS_LISTING_PAGED_200_SCHEMA_JSON));
+                .body(matchesJsonSchemaInClasspath(PRODUCTS_LISTING_PAGED_200_SCHEMA_JSON));
 
         verify(mockService, times(1)).getProductPackByProductId(any(Pageable.class), eq(productId));
     }

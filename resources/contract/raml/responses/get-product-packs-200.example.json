@@ -1,0 +1,108 @@
+{  "productPacks": [
+    {
+      "packID": "000000000060110794DIS",
+      "productId": "000000000060110794",
+      "tradeItemFormat": "DisplayPack",
+      "quantityUnits": 1,
+      "packVersion": [
+        {
+          "version": 0,
+          "depth": "0.000",
+          "height": "0.000",
+          "width": "0.000",
+          "unitsOfDimension": null,
+          "netWeight": null,
+          "grossWeight": "0.000",
+          "unitsOfWeight": "KGM",
+          "volume": null,
+          "unitsOfVolume": null,
+          "barcodes": null
+        }
+      ]
+    },
+    {
+      "packID": "000000000060110794E01",
+      "productId": "000000000060110794",
+      "tradeItemFormat": "NotDefined",
+      "quantityUnits": 1,
+      "packVersion": [
+        {
+          "version": 0,
+          "depth": "220.000",
+          "height": "65.000",
+          "width": "155.000",
+          "unitsOfDimension": "MMT",
+          "netWeight": null,
+          "grossWeight": "267.000",
+          "unitsOfWeight": "GRM",
+          "volume": null,
+          "unitsOfVolume": null,
+          "barcodes": null
+        }
+      ]
+    },
+    {
+      "packID": "000000000060110794I01",
+      "productId": "000000000060110794",
+      "tradeItemFormat": "NotDefined",
+      "quantityUnits": 12,
+      "packVersion": [
+        {
+          "version": 0,
+          "depth": "462.000",
+          "height": "213.000",
+          "width": "315.000",
+          "unitsOfDimension": "MMT",
+          "netWeight": null,
+          "grossWeight": "0.000",
+          "unitsOfWeight": "KGM",
+          "volume": null,
+          "unitsOfVolume": null,
+          "barcodes": null
+        }
+      ]
+    },
+    {
+      "packID": "000000000060110794O01",
+      "productId": "000000000060110794",
+      "tradeItemFormat": "NotDefined",
+      "quantityUnits": 12,
+      "packVersion": [
+        {
+          "version": 0,
+          "depth": "454.000",
+          "height": "218.000",
+          "width": "322.000",
+          "unitsOfDimension": "MMT",
+          "netWeight": null,
+          "grossWeight": "3600.000",
+          "unitsOfWeight": "GRM",
+          "volume": null,
+          "unitsOfVolume": null,
+          "barcodes": null
+        }
+      ]
+    },
+    {
+      "packID": "000000000060110794WEA",
+      "productId": "000000000060110794",
+      "tradeItemFormat": "NotDefined",
+      "quantityUnits": 1,
+      "packVersion": [
+        {
+          "version": 0,
+          "depth": "220.000",
+          "height": "65.000",
+          "width": "155.000",
+          "unitsOfDimension": "MMT",
+          "netWeight": null,
+          "grossWeight": "267.000",
+          "unitsOfWeight": "GRM",
+          "volume": null,
+          "unitsOfVolume": null,
+          "barcodes": null
+        }
+      ]
+    }
+  ]
+}

@@ -12,19 +12,15 @@
               "depth": "0.000",
               "height": "0.000",
               "width": "0.000",
-              "unitsOfDimension": null,
-              "netWeight": null,
+              "unitsOfDimension": "GRM",
+              "netWeight": "0.000",
               "grossWeight": "0.000",
               "unitsOfWeight": "KGM",
-              "volume": null,
-              "unitsOfVolume": null,
+              "volume": "0.000",
+              "unitsOfVolume": "MMQ",
               "barcodes": null
             }
-          ],
-          "lastUpdatedSource": {
-            "epochSecond": 1504228136,
-            "nano": 0
-          }
+          ]
         }
       ],
       "last": true,

@@ -7,8 +7,8 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.fasterxml.jackson.annotation.JsonRootName;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
+import org.apache.commons.lang3.builder.ToStringBuilder;
 
-import java.time.Instant;
 import java.util.List;
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
@@ -38,9 +38,6 @@ public class ProductPackListing {
     @JsonProperty
     private List<ProductPack.PackVersion> packVersion;
 
-    @JsonProperty
-    private Instant lastUpdatedSource;
-
     public ProductPackListing() {
     }
 
@@ -50,7 +47,6 @@ public class ProductPackListing {
         this.tradeItemFormat = productPack.getTradeItemFormat();
         this.quantityUnits = productPack.getQuantityUnits();
         this.packVersion = productPack.getPackVersion();
-        this.lastUpdatedSource = productPack.getLastUpdatedSource();
     }
 
     public String getPackID() {
@@ -93,14 +89,6 @@ public class ProductPackListing {
         this.packVersion = packVersion;
     }
 
-    public Instant getLastUpdatedSource() {
-        return lastUpdatedSource;
-    }
-
-    public void setLastUpdatedSource(Instant lastUpdatedSource) {
-        this.lastUpdatedSource = lastUpdatedSource;
-    }
-
     @Override
     public boolean equals(final Object o) {
         if (this == o) {
@@ -119,7 +107,6 @@ public class ProductPackListing {
                 .append(tradeItemFormat, productPackListing.tradeItemFormat)
                 .append(quantityUnits, productPackListing.quantityUnits)
                 .append(packVersion, productPackListing.packVersion)
-                .append(lastUpdatedSource, productPackListing.lastUpdatedSource)
                 .isEquals();
     }
 
@@ -130,20 +117,18 @@ public class ProductPackListing {
                 .append(productId)
                 .append(tradeItemFormat)
                 .append(packVersion)
-                .append(lastUpdatedSource)
                 .toHashCode();
 
     }
 
     @Override
     public String toString() {
-        return "ProductPackListing{"
-                + "packID='" + packID + '\''
-                + ", productId='" + productId + '\''
-                + ", tradeItemFormat=" + tradeItemFormat
-                + ", packVersion=" + packVersion
-                + ", lastUpdatedSource=" + lastUpdatedSource
-                + '}';
+        return new ToStringBuilder(this)
+                .append("packID", packID)
+                .append("productId", productId)
+                .append("tradeItemFormat", tradeItemFormat)
+                .append("packVersion", packVersion)
+                .toString();
 
     }
 }
