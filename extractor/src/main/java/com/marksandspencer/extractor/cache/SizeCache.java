@@ -5,7 +5,6 @@ import com.marksandspencer.extractor.domain.persistence.referencedata.SizeCatego
 import com.marksandspencer.extractor.domain.persistence.referencedata.SizeDescription;
 import com.marksandspencer.extractor.domain.persistence.referencedata.SizeRange;
 import com.marksandspencer.extractor.domain.persistence.referencedata.SizeCacheKey;
-import org.apache.commons.lang.StringUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.boot.context.event.ApplicationReadyEvent;
@@ -50,7 +49,7 @@ public abstract class SizeCache<T extends SizeCategory>  implements ApplicationL
                 final Map<SizeCacheKey, Size> sizeInfo = reconstructRangeWithSizes(ranges);
                 sizeDetails = sizeInfo;
             } else {
-                logger.error("No Size data found to load/reload the cache");
+                logger.error("No Size data is found to load/reload the cache");
             }
         } catch (Exception e) {
             logger.error("Error occurred while refreshing the Size Cache.", e);
@@ -106,7 +105,7 @@ public abstract class SizeCache<T extends SizeCategory>  implements ApplicationL
         String sizeDescUpdated = null;
         String zeroStr = "0";
 
-        if (sizeDesc != null && StringUtils.isNotBlank(sizeDesc.getId())) {
+        if (sizeDesc != null) {
             sizeDescUpdated = SizeCacheUtil.getSizeDescriptionId(sizeDesc.getId());
         }
 

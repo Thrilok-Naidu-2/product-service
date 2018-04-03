@@ -127,11 +127,11 @@ public abstract class AbstractSizeCacheTest<T extends SizeCategory> {
     }
 
     @Test
-    public void shouldNotHaveSizeIfNoSizeAvailableForaSpecificRange() {
+    public void shouldNotHaveSizeIfNoSizesAvailableForaSpecificRange() {
         when(repository.findAll()).thenReturn(sizeCategories);
         Size sizeFromCache = sizeCache.getSize(new SizeCacheKey(RANGE_CODE_2_1, SIZE_DESCRIPTION_ID_2_1_2_1));
         assertNotNull(sizeFromCache);
-        sizeCategories.get(1).getRanges().get(0).getSizes().remove(1);
+        sizeCategories.get(1).getRanges().get(0).setSizes(null);
         when(repository.findAll()).thenReturn(sizeCategories);
         sizeCache.refresh();
         sizeFromCache = sizeCache.getSize(new SizeCacheKey(RANGE_CODE_2_1, SIZE_DESCRIPTION_ID_2_1_2_1));

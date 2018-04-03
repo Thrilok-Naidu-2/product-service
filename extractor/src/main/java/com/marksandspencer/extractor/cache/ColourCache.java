@@ -52,7 +52,7 @@ public class ColourCache implements ApplicationListener<ApplicationReadyEvent> {
                 colours.forEach(colour -> colourInfo.put(colour.getCode(), colour));
                 colourDetails = colourInfo;
             } else {
-                logger.error("No Colour Group data found to load/reload the cache");
+                logger.error("No Colour Group data is found to load/reload the cache");
             }
         } catch (Exception e) {
             logger.error("Error occurred while refreshing the Colour Cache.", e);
