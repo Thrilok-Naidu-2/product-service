@@ -285,6 +285,11 @@ public abstract class AbstractProductExtractAcceptanceTest {
         Product testProduct = ProductFactory.getDefaultProduct();
         testProduct.setProductId(id);
         testProduct.setAssortmentListType(type);
+
+        if ( Math.random() < 0.7 && testProduct.getConsumerInformation() != null ) {
+            testProduct.getConsumerInformation().setNumberOfServings(2);
+        }
+
         productRepository.save(testProduct);
         return testProduct;
     }
