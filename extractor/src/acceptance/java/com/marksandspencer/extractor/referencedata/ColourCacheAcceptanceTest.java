@@ -21,9 +21,7 @@ import org.springframework.test.context.junit4.SpringRunner;
 import java.util.ArrayList;
 import java.util.List;
 
-import static org.hamcrest.Matchers.is;
 import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertThat;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertNull;
 import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
@@ -35,13 +33,11 @@ import static org.springframework.boot.test.context.SpringBootTest.WebEnvironmen
 @DirtiesContext
 public class ColourCacheAcceptanceTest {
 
-    private static final int COLOUR_GROUP_SIZE = 100;
+    private static final String COLOUR_CODE_2_2 = "COLOUR_CODE_2_2";
 
-    private static final String COLOUR_CODE = "COLOUR_4";
+    private static final String COLOUR_CODE_NO_MATCH = "INVALID";
 
-    private static final String COLOUR_CODE_INVALID = "INVALID";
-
-    private static final String  COLOUR_GROUP_ID = "GROUP_ID_4";
+    private static final String  COLOUR_GROUP_ID_2 = "GROUP_ID_2";
 
     @Autowired
     private ColourCache colourCache;
@@ -67,53 +63,33 @@ public class ColourCacheAcceptanceTest {
     }
 
     private void buildTestFixture() {
-        final int initialData = (int) colourRepository.count();
-        assertThat(initialData, is(0));
 
-        colourGroups = ReferenceDataFactory.getDefaultColourGroups(COLOUR_GROUP_SIZE);
-
+        colourGroups = ReferenceDataFactory.getDefaultColourGroups();
         colourRepository.save(colourGroups);
+        colourCache.refresh();
 
-        final int newCount = (int) colourRepository.count();
-        assertThat(newCount, is(initialData + COLOUR_GROUP_SIZE));
     }
 
     @Test
-    public void runTestsInSpecificOrder() {
-        shouldNotHaveColourBeforeRefresh();
-        shouldHaveColourAfterRefresh();
-    }
+    public void shouldHaveColourFromCacheWithValidDataAvailable() {
 
-
-    public void shouldNotHaveColourBeforeRefresh() {
-
-        Colour colour = colourCache.getColour(COLOUR_CODE);
-        assertNull(colour);
-    }
-
-
-    public void shouldHaveColourAfterRefresh() {
-
-        colourCache.refresh();
-
-        Colour colourFromCache = colourCache.getColour(COLOUR_CODE);
+        Colour colourFromCache = colourCache.getColour(COLOUR_CODE_2_2);
         assertNotNull(colourFromCache);
-        assertNotNull(colourFromCache.getDescriptions());
 
-        ColourGroup colourGroup = colourRepository.findOne(COLOUR_GROUP_ID);
-        Colour colour = colourGroup.getColours().get(0);
+        ColourGroup colourGroup = colourRepository.findOne(COLOUR_GROUP_ID_2);
+        Colour colourFromDb = colourGroup.getColours().get(1);
 
-        assertEquals(colourFromCache, colour);
+        assertEquals(colourFromCache, colourFromDb);
 
     }
 
-    public void shouldNotHaveColourForInvalidColourCode() {
+    @Test
+    public void shouldNotHaveColourForUnMatchingColourCode() {
 
-        colourCache.refresh();
-
-        Colour colour = colourCache.getColour(COLOUR_CODE_INVALID);
+        Colour colour = colourCache.getColour(COLOUR_CODE_NO_MATCH);
         assertNull(colour);
 
     }
+
 
 }

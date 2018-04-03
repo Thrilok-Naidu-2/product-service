@@ -38,25 +38,24 @@ public abstract class SizeCache<T extends SizeCategory>  implements ApplicationL
         if (sizeDetails == null) {
             refresh();
         }
-        return sizeDetails.get(sizeCacheKey);
+        return sizeDetails != null ? sizeDetails.get(sizeCacheKey) : null;
 
     }
 
     public void refresh() {
         try {
-
             List<T> sizeCategories = sizeRepository.findAll();
-
-            List<SizeRange> ranges = sizeCategories.parallelStream().flatMap(this::getRanges).collect(toList());
-
-            final Map<SizeCacheKey, Size> sizeInfo = reconstructRangeWithSizes(ranges);
-
-            sizeDetails = sizeInfo;
+            if (notEmptyCollection(sizeCategories)) {
+                List<SizeRange> ranges = sizeCategories.parallelStream().flatMap(this::getRanges).collect(toList());
+                final Map<SizeCacheKey, Size> sizeInfo = reconstructRangeWithSizes(ranges);
+                sizeDetails = sizeInfo;
+            } else {
+                logger.error("No Size data found to load/reload the cache");
+            }
         } catch (Exception e) {
             logger.error("Error occurred while refreshing the Size Cache.", e);
             throw e;
         }
-
     }
 
     private Stream<SizeRange> getRanges(final T sizeCategory) {
@@ -75,7 +74,6 @@ public abstract class SizeCache<T extends SizeCategory>  implements ApplicationL
 
         return sizeInfo;
     }
-
 
     private void constructSize(final SizeRange range, final Map<SizeCacheKey, Size> sizeInfo) {
 
@@ -109,10 +107,7 @@ public abstract class SizeCache<T extends SizeCategory>  implements ApplicationL
         String zeroStr = "0";
 
         if (sizeDesc != null && StringUtils.isNotBlank(sizeDesc.getId())) {
-            sizeDescUpdated =   sizeDesc.getId().replaceAll(strPattern, "");
-            if (sizeDescUpdated.length() == 1) {
-                sizeDescUpdated = zeroStr + sizeDescUpdated;
-            }
+            sizeDescUpdated = SizeCacheUtil.getSizeDescriptionId(sizeDesc.getId());
         }
 
         return new SizeCacheKey(range.getRangeCode(), sizeDescUpdated);

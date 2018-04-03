@@ -16,6 +16,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.stream.Stream;
 
+import static com.marksandspencer.utils.xstream.CommonUtils.notEmptyCollection;
 import static java.util.stream.Collectors.toList;
 
 @Component
@@ -38,18 +39,21 @@ public class ColourCache implements ApplicationListener<ApplicationReadyEvent> {
             refresh();
         }
 
-        return colourDetails.get(colourCode);
+        return colourDetails != null ? colourDetails.get(colourCode) : null;
     }
 
     public void refresh() {
         try {
             List<ColourGroup> colourGroups = colourRepository.findAll();
+            if (notEmptyCollection(colourGroups)) {
+                List<Colour> colours = colourGroups.parallelStream().flatMap(this::getColourInfo).collect(toList());
 
-            List<Colour> colours = colourGroups.parallelStream().flatMap(this::getColourInfo).collect(toList());
-
-            HashMap<String, Colour> colourInfo = new HashMap<>();
-            colours.forEach(colour -> colourInfo.put(colour.getCode(), colour));
-            colourDetails = colourInfo;
+                HashMap<String, Colour> colourInfo = new HashMap<>();
+                colours.forEach(colour -> colourInfo.put(colour.getCode(), colour));
+                colourDetails = colourInfo;
+            } else {
+                logger.error("No Colour Group data found to load/reload the cache");
+            }
         } catch (Exception e) {
             logger.error("Error occurred while refreshing the Colour Cache.", e);
             throw e;
