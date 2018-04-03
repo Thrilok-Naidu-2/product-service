@@ -1,5 +1,7 @@
 package com.marksandspencer.extractor.parser;
 
+import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.marksandspencer.extractor.domain.kafka.I0016Message;
 import com.marksandspencer.extractor.domain.kafka.ProductConstants;
 import com.marksandspencer.extractor.domain.persistence.Colour;
@@ -28,7 +30,9 @@ import java.util.List;
 
 import static com.marksandspencer.utils.logging.LoggingConstants.INSTANT_NOT_DEFINED;
 import static com.marksandspencer.utils.logging.LoggingConstants.LOCAL_DATE_NOT_DEFINED;
+import static org.hamcrest.Matchers.containsString;
 import static org.hamcrest.Matchers.is;
+import static org.hamcrest.Matchers.not;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNotNull;
@@ -1043,6 +1047,58 @@ public class I0016UpdateParserTest {
 		assertTrue("CAT".equals(resultProductList.get(0).getTax().get(0).getSplitTaxRate().get(0).getCategoryValue()));
 		assertTrue(THREE_AS_STRING.equals(resultProductList.get(0).getTax().get(0).getSplitTaxRate().get(0).getClassificationValue()));
 		assertEquals(2.0, resultProductList.get(0).getTax().get(0).getSplitTaxRate().get(0).getPercentage(), 0);
+	}
+
+	@Test
+	public void shouldParseNumberOfServings() throws JsonProcessingException {
+
+		List<Product> resultProductList = i0016UpdateParser.parseMessage(makeConsumerInformationSAPMessage("8", "2"));
+		assertEquals("Number of servings is not matching", "4", resultProductList.get(0).getConsumerInformation().getNumberOfServings().toString());
+
+		resultProductList = i0016UpdateParser.parseMessage(makeConsumerInformationSAPMessage(" 9 ", " 3 "));
+		assertEquals("Number of servings is not matching", "3", resultProductList.get(0).getConsumerInformation().getNumberOfServings().toString());
+
+		resultProductList = i0016UpdateParser.parseMessage(makeConsumerInformationSAPMessage(" 9 ", " 0 "));
+		assertNull("Number of servings is not null", resultProductList.get(0).getConsumerInformation().getNumberOfServings());
+
+		resultProductList = i0016UpdateParser.parseMessage(makeConsumerInformationSAPMessage("  ", "  "));
+		assertNull("Number of servings is not null", resultProductList.get(0).getConsumerInformation().getNumberOfServings());
+
+		ObjectMapper mapper = new ObjectMapper();
+		String productAsString = mapper.writeValueAsString(resultProductList.get(0));
+
+		assertThat(productAsString, not(containsString("numberOfServings")));
+	}
+
+	private I0016Message makeConsumerInformationSAPMessage(String baseUoMNumerator, String baseUoMDenominator) {
+		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
+		final List<I0016Message.Uom> uomList = new ArrayList<>();
+
+		I0016Message.Uom uom = new I0016Message.Uom();
+
+		uom.setUomName(ProductConstants.UoM_POR);
+		uom.setUomToBaseUoMNumerator(baseUoMNumerator);
+		uom.setUoMToBaseUoMDenominator(baseUoMDenominator);
+		uomList.add(uom);
+
+		uom = new I0016Message.Uom();
+		uom.setUomName(EA);
+
+		List<I0016Message.Ean> eanList = new ArrayList<>();
+		uom.setEan(eanList);
+
+		I0016Message.Ean ean = new I0016Message.Ean();
+		ean.setIntlArticleNo("UPC-ZZ");
+		ean.setIntlArticleNoCat("ZZ");
+		eanList.add(ean);
+
+		uomList.add(uom);
+
+		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setUomList(uomList);
+
+		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setBaseUoM(EA);
+
+		return sapMessage;
 	}
 
 	private void assertValidOutputTax(List<Tax.OutputTax> outputTaxList) {
