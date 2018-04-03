@@ -1,6 +1,7 @@
 arunkumar.venmany@mnscorp.net
 avinash.premanath@tcs.com
 blackbox-registry-ci@mainframe-services.marks-and-spencer.com
+charls.aldrin@tcs.com
 chris.hughes@mnscorp.net
 elizabeth.colgate@marksandspencer.com
 hisham.hassanpm@marks-and-spencer.com
