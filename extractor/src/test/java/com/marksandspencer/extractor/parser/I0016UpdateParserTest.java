@@ -1050,55 +1050,27 @@ public class I0016UpdateParserTest {
 	}
 
 	@Test
-	public void shouldParseNumberOfServings() throws JsonProcessingException {
+	public void shouldParseNumberOfServings() {
 
-		List<Product> resultProductList = i0016UpdateParser.parseMessage(makeConsumerInformationSAPMessage("8", "2"));
+		List<Product> resultProductList = i0016UpdateParser.parseMessage(I0016MessageCreator.createBareMinimumI0016MessageWithNumberOfServing("8", "2"));
 		assertEquals("Number of servings is not matching", "4", resultProductList.get(0).getConsumerInformation().getNumberOfServings().toString());
 
-		resultProductList = i0016UpdateParser.parseMessage(makeConsumerInformationSAPMessage(" 9 ", " 3 "));
+		resultProductList = i0016UpdateParser.parseMessage(I0016MessageCreator.createBareMinimumI0016MessageWithNumberOfServing(" 9 ", " 3 "));
 		assertEquals("Number of servings is not matching", "3", resultProductList.get(0).getConsumerInformation().getNumberOfServings().toString());
+	}
 
-		resultProductList = i0016UpdateParser.parseMessage(makeConsumerInformationSAPMessage(" 9 ", " 0 "));
+	@Test
+	public void shouldParseNumberOfServingsAsNullAndNotBeIncludedInJson() throws JsonProcessingException {
+		List<Product> resultProductList = i0016UpdateParser.parseMessage(I0016MessageCreator.createBareMinimumI0016MessageWithNumberOfServing(" 9 ", " 0 "));
 		assertNull("Number of servings is not null", resultProductList.get(0).getConsumerInformation().getNumberOfServings());
 
-		resultProductList = i0016UpdateParser.parseMessage(makeConsumerInformationSAPMessage("  ", "  "));
+		resultProductList = i0016UpdateParser.parseMessage(I0016MessageCreator.createBareMinimumI0016MessageWithNumberOfServing("  ", "  "));
 		assertNull("Number of servings is not null", resultProductList.get(0).getConsumerInformation().getNumberOfServings());
 
 		ObjectMapper mapper = new ObjectMapper();
 		String productAsString = mapper.writeValueAsString(resultProductList.get(0));
 
 		assertThat(productAsString, not(containsString("numberOfServings")));
-	}
-
-	private I0016Message makeConsumerInformationSAPMessage(String baseUoMNumerator, String baseUoMDenominator) {
-		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
-		final List<I0016Message.Uom> uomList = new ArrayList<>();
-
-		I0016Message.Uom uom = new I0016Message.Uom();
-
-		uom.setUomName(ProductConstants.UoM_POR);
-		uom.setUomToBaseUoMNumerator(baseUoMNumerator);
-		uom.setUoMToBaseUoMDenominator(baseUoMDenominator);
-		uomList.add(uom);
-
-		uom = new I0016Message.Uom();
-		uom.setUomName(EA);
-
-		List<I0016Message.Ean> eanList = new ArrayList<>();
-		uom.setEan(eanList);
-
-		I0016Message.Ean ean = new I0016Message.Ean();
-		ean.setIntlArticleNo("UPC-ZZ");
-		ean.setIntlArticleNoCat("ZZ");
-		eanList.add(ean);
-
-		uomList.add(uom);
-
-		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setUomList(uomList);
-
-		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setBaseUoM(EA);
-
-		return sapMessage;
 	}
 
 	private void assertValidOutputTax(List<Tax.OutputTax> outputTaxList) {
