@@ -272,6 +272,9 @@ public abstract class AbstractProductExtractAcceptanceTest {
         createTestProducts(FOODS, NUM_OF_FOOD_PRODUCTS, FOOD_ID_BASE, foodProducts);
         createTestProducts(C_AND_H, NUM_OF_CANDH_PRODUCTS, CANDH_ID_BASE, candhProducts);
         createTestProducts(OUTLET, NUM_OF_OUTLET_PRODUCTS, OUTLET_ID_BASE, outletProducts);
+        setConsumerInformationNumberOfServing(foodProducts.get(0));
+        setConsumerInformationNumberOfServing(candhProducts.get(0));
+        setConsumerInformationNumberOfServing(outletProducts.get(0));
     }
 
     private void createTestProducts(ProductEnums.AssortmentListType type, int number, String idBase, Collection<Product> testProducts) {
@@ -285,11 +288,6 @@ public abstract class AbstractProductExtractAcceptanceTest {
         Product testProduct = ProductFactory.getDefaultProduct();
         testProduct.setProductId(id);
         testProduct.setAssortmentListType(type);
-
-        if ( Math.random() < 0.7 && testProduct.getConsumerInformation() != null ) {
-            testProduct.getConsumerInformation().setNumberOfServings(2);
-        }
-
         productRepository.save(testProduct);
         return testProduct;
     }
@@ -297,6 +295,13 @@ public abstract class AbstractProductExtractAcceptanceTest {
     private void clearUpTestFixure() {
         deleteTestProducts();
         ensureStatusEmpty();
+    }
+
+    private void setConsumerInformationNumberOfServing(Product testProduct) {
+        if ( testProduct.getConsumerInformation() != null ) {
+            testProduct.getConsumerInformation().setNumberOfServings(2);
+            productRepository.save(testProduct);
+        }
     }
 
     private void deleteTestProducts() {
