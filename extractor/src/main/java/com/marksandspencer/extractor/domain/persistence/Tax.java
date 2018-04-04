@@ -11,8 +11,10 @@ public class Tax {
 
     private String country;
 
+    @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
     private List<OutputTax> outputTax;
 
+    @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
     private List<SplitTaxRate> splitTaxRate;
 
     private String inputTaxIndicator;
@@ -99,6 +101,7 @@ public class Tax {
                 + '}';
     }
 
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
     public static class OutputTax {
 
         private int outputTaxType;
@@ -165,6 +168,7 @@ public class Tax {
         }
     }
 
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
     public static class SplitTaxRate {
 
         private String categoryValue;

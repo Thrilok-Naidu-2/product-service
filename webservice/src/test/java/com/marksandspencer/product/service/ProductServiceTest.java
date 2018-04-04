@@ -11,6 +11,7 @@ import com.marksandspencer.product.exception.NoProductFoundException;
 import com.marksandspencer.product.factory.ProductFactory;
 import com.marksandspencer.product.repository.ProductRepository;
 import com.marksandspencer.product.service.impl.ProductServiceImpl;
+
 import org.junit.Before;
 import org.junit.Rule;
 import org.junit.Test;
@@ -210,6 +211,14 @@ public class ProductServiceTest {
 		assertThat(product.getFreshChilled().isTypeCode(), is(false));
 		assertThat(product.getSuspendedDate(), is(SUSPENDED_DATE));
 		assertThat(product.getCustoms().getCommodityCode(), is("1904101000"));
+		assertThat(product.getLegacySize().getPrimarySizeRange(), is("P2"));
+		assertThat(String.valueOf(product.getLegacySize().getPrimarySizeIndex()), is("3"));
+		assertThat(product.getLegacySize().getSecondarySizeRange(), is("S2"));
+		assertThat(String.valueOf(product.getLegacySize().getSecondarySizeIndex()), is("4"));
+		assertThat(product.getColours().get(0).getChart(), is(ProductEnums.ColourChart.MANDS));
+		assertThat(product.getColours().get(0).getCode(), is("Y0"));
+		assertThat(product.getColours().get(0).getDescriptions().get(0).getDescription(), is("BLACK"));
+		assertThat(product.getColours().get(0).getDescriptions().get(0).getLanguage(), is("EN"));
 	}
 
 	@Test

@@ -133,6 +133,17 @@ public class ProductConstants {
 
     public static final String SERVICE_WARRANTY_APPLICABLE = "01";
 
+    public static final String UoM_KG = "KG";
+
+    public static final String UoM_EA = "EA";
+
+    public static final String UoM_POR = "POR";
+
+    public static final String UoM_DIS = "DIS";
+
+    public static final String UoM_OUTER = "O0(.*)";
+
+    public static final String UoM_INNER = "I0(.*)";
 
 }
 

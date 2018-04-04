@@ -1,7 +1,10 @@
 package com.marksandspencer.dataextract.testutils;
 
+import com.marksandspencer.dataextract.domain.Colour;
+import com.marksandspencer.dataextract.domain.ColourDescription;
 import com.marksandspencer.dataextract.domain.Customs;
 import com.marksandspencer.dataextract.domain.FreshChilled;
+import com.marksandspencer.dataextract.domain.LegacySize;
 import com.marksandspencer.dataextract.domain.Product;
 import com.marksandspencer.dataextract.domain.ProductEnums;
 import com.marksandspencer.dataextract.domain.ProductGroups;
@@ -11,6 +14,7 @@ import com.marksandspencer.dataextract.domain.StoreDisplaySales;
 import com.marksandspencer.dataextract.domain.StrokeDescription;
 import com.marksandspencer.dataextract.domain.Tax;
 import com.marksandspencer.dataextract.domain.Version;
+import com.marksandspencer.dataextract.domain.Supplier;
 
 import java.time.Instant;
 import java.time.LocalDate;
@@ -220,6 +224,33 @@ public class ProductFactory {
 		freshChilled.setCatchweightType(ProductEnums.CatchweightType.CATCHWEIGHT);
 		product.setFreshChilled(freshChilled);
 		product.setSuspendedDate(SUSPENDED_DATE);
+		final LegacySize legacySize = new LegacySize();
+		legacySize.setPrimarySizeIndex(3);
+		legacySize.setPrimarySizeRange("P2");
+		legacySize.setSecondarySizeIndex(4);
+		legacySize.setSecondarySizeRange("S2");
+		product.setLegacySize(legacySize);
+		List<Colour> colourList = new ArrayList<>();
+		Colour colour = new Colour();
+		colour.setChart(ProductEnums.ColourChart.MANDS);
+		colour.setCode("Y0");
+		ColourDescription colourDescription = new ColourDescription();
+		colourDescription.setDescription("BLACK");
+		colourDescription.setLanguage("EN");
+		List<ColourDescription> descriptionList = new ArrayList<>();
+		descriptionList.add(colourDescription);
+		colour.setDescriptions(descriptionList);
+		colourList.add(colour);
+		product.setColours(colourList);
+
+		Supplier supplier = new Supplier();
+		product.setSuppliers(Collections.singletonList(supplier));
+		supplier.setSupplierID("M02391");
+		Supplier.Factory factory = new Supplier.Factory();
+		supplier.setFactories(Collections.singletonList(factory));
+		factory.setFactoryID("1000009386");
+		factory.setPrimaryFactory(false);
+
 		return product;
 	}
 }

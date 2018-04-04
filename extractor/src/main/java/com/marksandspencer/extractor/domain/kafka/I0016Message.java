@@ -198,6 +198,12 @@ public class I0016Message {
         @XStreamAlias("SecSizeIndex")
         private String secondarySizeIndex;
 
+        @XStreamAlias("PrimSizeRange")
+        private String primSizeRange;
+
+        @XStreamAlias("SecSizeRange")
+        private String secSizeRange;
+
         @XStreamImplicit(itemFieldName = "Season")
         private List<Season> season;
 
@@ -235,11 +241,17 @@ public class I0016Message {
         @XStreamImplicit(itemFieldName = "POS")
         private List<Pos> posList;
 
+        @XStreamAlias("FoodsTrayWeight")
+        private FoodsTrayWeight foodsTrayWeight;
+
         @XStreamAlias("TillCardInd")
         private String tillCardInd;
 
         @XStreamAlias("SuspendedDate")
         private String suspendedDate;
+
+        @XStreamImplicit(itemFieldName = "Vendor")
+        private List<Vendor> vendorList;
 
         public String getOrderType() {
             return orderType;
@@ -449,7 +461,6 @@ public class I0016Message {
             this.barcodeIndicator = barcodeIndicator;
         }
 
-
         public String getTotalShelfLife() {
             return totalShelfLife;
         }
@@ -529,6 +540,38 @@ public class I0016Message {
         public void setSuspendedDate(final String suspendedDate) {
             this.suspendedDate = suspendedDate;
         }
+
+        public String getPrimSizeRange() {
+            return primSizeRange;
+        }
+
+        public void setPrimSizeRange(String primSizeRange) {
+            this.primSizeRange = primSizeRange;
+        }
+
+        public String getSecSizeRange() {
+            return secSizeRange;
+        }
+
+        public void setSecSizeRange(String secSizeRange) {
+            this.secSizeRange = secSizeRange;
+        }
+
+        public FoodsTrayWeight getFoodsTrayWeight() {
+            return foodsTrayWeight;
+        }
+
+        public void setFoodsTrayWeight(final FoodsTrayWeight foodsTrayWeight) {
+            this.foodsTrayWeight = foodsTrayWeight;
+        }
+
+        public List<Vendor> getVendorList() {
+            return vendorList;
+        }
+
+        public void setVendorList(final List<Vendor> vendorList) {
+            this.vendorList = vendorList;
+        }
     }
 
     public static class Ean {
@@ -604,10 +647,10 @@ public class I0016Message {
         @XStreamAlias("UoDISO")
         private String uoDiso;
 
-        @XStreamAlias("volume")
+        @XStreamAlias("Volume")
         private String volume;
 
-        @XStreamAlias("VolumeUoMISO")
+        @XStreamAlias("VolumeUOMISO")
         private String volumeUoMiso;
 
         @XStreamAlias("GrossWeight")
@@ -618,6 +661,9 @@ public class I0016Message {
 
         @XStreamAlias("WeightUoMISO")
         private String weightUoMiso;
+
+        @XStreamAlias("UoMToBaseUoMNumerator")
+        private String uomToBaseUoMNumerator;
 
         public List<Ean> getEan() {
             return ean;
@@ -713,6 +759,39 @@ public class I0016Message {
 
         public void setWeightUoMiso(String weightUoMiso) {
             this.weightUoMiso = weightUoMiso;
+        }
+
+        public String getUomToBaseUoMNumerator() {
+            return uomToBaseUoMNumerator;
+        }
+
+        public void setUomToBaseUoMNumerator(final String uomToBaseUoMNumerator) {
+            this.uomToBaseUoMNumerator = uomToBaseUoMNumerator;
+        }
+    }
+
+    public static class FoodsTrayWeight {
+
+        @XStreamAlias("VendorNetWeight")
+        private String vendorNetWeight;
+
+        @XStreamAlias("VendorGrossWeight")
+        private String vendorGrossWeight;
+
+        public String getVendorNetWeight() {
+            return vendorNetWeight;
+        }
+
+        public void setVendorNetWeight(final String vendorNetWeight) {
+            this.vendorNetWeight = vendorNetWeight;
+        }
+
+        public String getVendorGrossWeight() {
+            return vendorGrossWeight;
+        }
+
+        public void setVendorGrossWeight(final String vendorGrossWeight) {
+            this.vendorGrossWeight = vendorGrossWeight;
         }
     }
 
@@ -1213,6 +1292,51 @@ public class I0016Message {
 
         public void setServiceWarranty(String serviceWarranty) {
             this.serviceWarranty = serviceWarranty;
+        }
+    }
+
+    public static class Vendor {
+
+        @XStreamAlias("VendorNo")
+        private String vendorNo;
+
+        @XStreamAlias("Factory")
+        private String factoryNo;
+
+        @XStreamAlias("RegVendorFlag")
+        private String regVendorFlag;
+
+        public Vendor() {
+        }
+
+        public Vendor(final String vendorNo, final String factoryNo, final String regVendorFlag) {
+            this.vendorNo = vendorNo;
+            this.factoryNo = factoryNo;
+            this.regVendorFlag = regVendorFlag;
+        }
+
+        public String getVendorNo() {
+            return vendorNo;
+        }
+
+        public void setVendorNo(final String vendorNo) {
+            this.vendorNo = vendorNo;
+        }
+
+        public String getFactoryNo() {
+            return factoryNo;
+        }
+
+        public void setFactoryNo(final String factoryNo) {
+            this.factoryNo = factoryNo;
+        }
+
+        public String getRegVendorFlag() {
+            return regVendorFlag;
+        }
+
+        public void setRegVendorFlag(final String regVendorFlag) {
+            this.regVendorFlag = regVendorFlag;
         }
     }
 }

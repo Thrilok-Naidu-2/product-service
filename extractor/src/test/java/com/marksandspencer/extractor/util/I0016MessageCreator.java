@@ -25,6 +25,31 @@ public class I0016MessageCreator {
 
 	private static final String DEMAND_PLANNING_COUNTRY_VALID = "Z102";
 
+    private static final String ONE_POINT_ZERO = "1.000";
+
+    private static final String FOUR_HUNDRED_POINT_ZERO = "400.0000";
+
+    private static final String UoDISO = "CMT";
+
+    private static final String WEIGHT_UoM_ISO = "KGM";
+
+    private static final String VOLUME_UoM_ISO = "CMQ";
+
+    private static final String DIS = "DIS";
+
+    private static final String VENDOR_NO = "M00091";
+
+    private static final String FACTORY_NO = "1000004092";
+
+    private static final String BLANK = "";
+
+    private static final String WHITE_SPACE = "  ";
+
+    private static final String REG_VENDOR_FLAG_TRUE_1 = "X";
+
+    private static final String REG_VENDOR_FLAG_TRUE_2 = "x";
+
+
 	public static I0016Message createBareMinimumI0016Message() {
         return createBareMinimumI0016MessageWithGivenArticleNumber("000000898");
     }
@@ -69,7 +94,22 @@ public class I0016MessageCreator {
         article.setBarcodeIndicator("X");
         article.setArticleNo(articleNo);
         article.setAssortmentListType("A");
+
+        List<I0016Message.Tax> taxList = new ArrayList<>();
+        I0016Message.Tax tax = new I0016Message.Tax();
+        tax.setOutputTaxCat1("1");
+        tax.setOutputTaxClass1("1");
+        tax.setDepCtryISO("GB");
+        taxList.add(tax);
+        article.setTax(taxList);
+
+        List<I0016Message.ArticleDescription> articleDescriptionList = new ArrayList<>();
+        I0016Message.ArticleDescription articleDescription = new I0016Message.ArticleDescription();
+        articleDescription.setArticleDesc("s");
+        articleDescriptionList.add(articleDescription);
+        article.setArticleDescription(articleDescriptionList);
         article.setUomList(createMinimumUomList());
+
         I0016Message.HierarchyLevel hierarchyLevel = new I0016Message.HierarchyLevel();
         hierarchyLevel.setHierarchyNode("G8-T0441V");
         hierarchyLevel.setHierarchyLevel("08");
@@ -80,6 +120,7 @@ public class I0016MessageCreator {
         article.setSite(createDemandPlanning());
         article.setCommodityCode("1904101000");
         article.setCreatedOn(CREATED_ON);
+        article.setVendorList(createValidVendorList());
         return article;
     }
 
@@ -142,6 +183,33 @@ public class I0016MessageCreator {
         return uomList;
     }
 
+    public static List<I0016Message.Uom> createUomListForPack(final String uomName) {
+        final List<I0016Message.Uom> uomList = new ArrayList<>(1);
+        final I0016Message.Uom uom = new I0016Message.Uom();
+        final I0016Message.Ean ean = new I0016Message.Ean();
+        uom.setUomName(uomName);
+        uom.setUomToBaseUoMNumerator("1");
+        uom.setLength(ONE_POINT_ZERO);
+        uom.setWidth(ONE_POINT_ZERO);
+        uom.setHeight(ONE_POINT_ZERO);
+        uom.setVolume(ONE_POINT_ZERO);
+        uom.setGrossWeight(FOUR_HUNDRED_POINT_ZERO);
+        uom.setUoDiso(UoDISO);
+        uom.setWeightUoMiso(WEIGHT_UoM_ISO);
+        uom.setVolumeUoMiso(VOLUME_UoM_ISO);
+        ean.setIntlArticleNo(BARCODE_MED);
+        ean.setIntlArticleNoCat("Z1");
+        uom.setEan(Arrays.asList(ean));
+        uomList.add(uom);
+        return uomList;
+    }
+
+    public static I0016Message.FoodsTrayWeight createFoodTrayWeight() {
+        I0016Message.FoodsTrayWeight foodsTrayWeight = new I0016Message.FoodsTrayWeight();
+        foodsTrayWeight.setVendorNetWeight(FOUR_HUNDRED_POINT_ZERO);
+        return foodsTrayWeight;
+    }
+
     public static List<I0016Message.ArticleDescription> createArticleDescription() {
         final List<I0016Message.ArticleDescription> articleDescriptionList = new ArrayList<>(1);
         final I0016Message.ArticleDescription articleDescription = new I0016Message.ArticleDescription();
@@ -153,5 +221,46 @@ public class I0016MessageCreator {
 
     private static I0016Message.Site createValidDemandPlanning() {
         return new I0016Message.Site(DEMAND_PLANNING_COUNTRY_VALID, "ND", "20161114", "2519", "WINES & DRINKS");
+    }
+
+    public static List<I0016Message.Vendor> createValidVendorList() {
+        List<I0016Message.Vendor> vendorList = new ArrayList<>(5);
+        vendorList.add(new I0016Message.Vendor("M00091", "1000004092", REG_VENDOR_FLAG_TRUE_1));
+        vendorList.add(new I0016Message.Vendor("M02319", "1000009115", REG_VENDOR_FLAG_TRUE_2));
+        vendorList.add(new I0016Message.Vendor("M09664", "1000003478", null));
+        vendorList.add(new I0016Message.Vendor("M09662", BLANK, null));
+        vendorList.add(new I0016Message.Vendor("M09663", null, null));
+        return vendorList;
+    }
+
+    public static List<I0016Message.Vendor> createInValidVendorList() {
+        List<I0016Message.Vendor> vendorList = Arrays.asList(
+                new I0016Message.Vendor(BLANK, FACTORY_NO, REG_VENDOR_FLAG_TRUE_1),
+                new I0016Message.Vendor(WHITE_SPACE, FACTORY_NO, REG_VENDOR_FLAG_TRUE_1),
+                new I0016Message.Vendor(null, FACTORY_NO, REG_VENDOR_FLAG_TRUE_1),
+                new I0016Message.Vendor(BLANK, BLANK, null),
+                new I0016Message.Vendor(null, null, null),
+                new I0016Message.Vendor(null, null, REG_VENDOR_FLAG_TRUE_1));
+        return vendorList;
+    }
+
+    public static List<I0016Message.Vendor> createFactoryListSetFalse() {
+        //True if value is 'X' or'x' else false
+        final List<I0016Message.Vendor> vendorList = new ArrayList<>(4);
+        vendorList.add(new I0016Message.Vendor(VENDOR_NO, FACTORY_NO, WHITE_SPACE));
+        vendorList.add(new I0016Message.Vendor(VENDOR_NO, FACTORY_NO, BLANK));
+        vendorList.add(new I0016Message.Vendor(VENDOR_NO, FACTORY_NO, "Z"));
+        vendorList.add(new I0016Message.Vendor(VENDOR_NO, FACTORY_NO, null));
+        return vendorList;
+    }
+
+    public static List<I0016Message.Vendor> createFactoryListSetTrue() {
+        //True if value is 'X' or'x' else false
+        final List<I0016Message.Vendor> vendorList = new ArrayList<>(4);
+        vendorList.add(new I0016Message.Vendor(VENDOR_NO, FACTORY_NO, REG_VENDOR_FLAG_TRUE_1));
+        vendorList.add(new I0016Message.Vendor(VENDOR_NO, FACTORY_NO, REG_VENDOR_FLAG_TRUE_1 + WHITE_SPACE));
+        vendorList.add(new I0016Message.Vendor(VENDOR_NO, FACTORY_NO, REG_VENDOR_FLAG_TRUE_2));
+        vendorList.add(new I0016Message.Vendor(VENDOR_NO, FACTORY_NO, REG_VENDOR_FLAG_TRUE_2 + WHITE_SPACE));
+        return vendorList;
     }
 }

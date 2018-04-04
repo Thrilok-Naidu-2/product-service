@@ -45,6 +45,26 @@
     "season": "Spring",
     "year": "2014"
   },
+  "suppliers": [
+    {
+      "supplierID": "M09664",
+      "factories":[
+        {
+          "factoryID": "1000003478",
+          "primaryFactory": false
+        }
+      ]
+    },
+    {
+      "supplierID": "M00188",
+      "factories":[
+        {
+          "factoryID": "M00188",
+          "primaryFactory": true
+        }
+      ]
+    }
+  ],
   "productLife": {
     "periodIndicator": "Day",
     "totalShelfLife": "0"
@@ -235,5 +255,21 @@
   "suspendedDate": "2016-09-27",
   "customs": {
     "commodityCode": "1904101000"
-  }
+  },
+  "legacySize": {
+    "primarySizeRange": "R2",
+    "primarySizeIndex": 1
+  },
+  "colours": [
+    {
+      "chart": "MandS",
+      "code": "Y0",
+      "descriptions": [
+        {
+          "description": "BLACK",
+          "language": "EN"
+        }
+      ]
+    }
+  ]
 }

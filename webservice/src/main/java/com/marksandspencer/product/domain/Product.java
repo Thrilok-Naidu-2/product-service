@@ -43,6 +43,8 @@ import java.util.List;
         "colourDesc",
         "consumerInformation",
         "size",
+        "legacySize",
+        "colours",
         "ecomExclusive",
         "season",
         "productLife",
@@ -55,7 +57,8 @@ import java.util.List;
         "productRestrictions",
         "freshChilled",
         "suspendedDate",
-        "customs"
+        "customs",
+        "suppliers"
         })
 /*
  The @Field annotations are the field names in the Mongo database we want to interact with.
@@ -127,6 +130,11 @@ public class Product {
     private Size size;
 
     @JsonProperty
+    private LegacySize legacySize;
+
+    private List<Colour> colours;
+
+    @JsonProperty
     private boolean ecomExclusive;
 
     @JsonProperty
@@ -166,6 +174,21 @@ public class Product {
 
     @JsonProperty
     private Customs customs;
+
+    @JsonProperty
+    private List<Supplier> suppliers;
+
+    @JsonProperty
+    @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
+    private List<Pack> pack;
+
+    public List<Pack> getPack() {
+        return pack;
+    }
+
+    public void setPack(List<Pack> pack) {
+        this.pack = pack;
+    }
 
     public ProductGroups getGroups() {
         return groups;
@@ -407,6 +430,31 @@ public class Product {
         this.customs = customs;
     }
 
+    public LegacySize getLegacySize() {
+        return legacySize;
+    }
+
+    public void setLegacySize(LegacySize legacySize) {
+        this.legacySize = legacySize;
+    }
+
+    public List<Colour> getColours() {
+        return colours;
+    }
+
+    public void setColours(List<Colour> colours) {
+        this.colours = colours;
+    }
+
+
+    public List<Supplier> getSuppliers() {
+        return suppliers;
+    }
+
+    public void setSuppliers(final List<Supplier> suppliers) {
+        this.suppliers = suppliers;
+    }
+
     @Override
     public boolean equals(final Object o) {
         if (this == o) {
@@ -450,6 +498,9 @@ public class Product {
                 .append(freshChilled, product.freshChilled)
                 .append(suspendedDate, product.suspendedDate)
                 .append(customs, product.customs)
+                .append(legacySize, product.legacySize)
+                .append(colours, product.colours)
+                .append(suppliers, product.suppliers)
                 .isEquals();
     }
 
@@ -486,6 +537,9 @@ public class Product {
                 .append(freshChilled)
                 .append(suspendedDate)
                 .append(customs)
+                .append(legacySize)
+                .append(colours)
+                .append(suppliers)
                 .toHashCode();
     }
 
@@ -522,6 +576,9 @@ public class Product {
                 + ", freshChilled" + freshChilled + '\''
                 + ", suspendedDate" + suspendedDate + '\''
                 + ", customs" + customs + '\''
+                + ", legacySize" + legacySize + '\''
+                + ", colours" + colours + '\''
+                + ", suppliers=" + suppliers + '\''
                 + '}';
     }
 
@@ -827,4 +884,42 @@ public class Product {
             return (int) (temp ^ (temp >>> 32));
         }
     }
+
+    public static class Pack {
+
+        @JsonProperty
+        private String packID;
+
+        @Override
+        public boolean equals(Object o) {
+            if (this == o) return true;
+            if (o == null || getClass() != o.getClass()) return false;
+
+            Pack pack = (Pack) o;
+
+            return packID != null ? packID.equals(pack.packID) : pack.packID == null;
+        }
+
+        @Override
+        public int hashCode() {
+            return packID != null ? packID.hashCode() : 0;
+        }
+
+        public String getPackID() {
+
+            return packID;
+        }
+
+        public void setPackID(String packID) {
+            this.packID = packID;
+        }
+
+        @Override
+        public String toString() {
+            return "Pack{"
+                    + "packID='" + packID + '\''
+                    + '}';
+        }
+    }
+
 }

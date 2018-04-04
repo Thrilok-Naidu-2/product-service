@@ -53,7 +53,7 @@ spring:
       username: botman
       database: stage-es-0001
       authentication-database: admin
-      collectionName: Product_v3_03
+      collectionName: Product_v3_04
 
 security:
   azureConn: true
@@ -68,7 +68,7 @@ spring:
       username: botman
       database: dev-es-0001
       authentication-database: admin
-      collectionName: Product_V3_05
+      collectionName: Product
 
 security:
   azureConn: true
