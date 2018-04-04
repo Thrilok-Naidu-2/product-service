@@ -67,15 +67,14 @@ public class DataExtractUtilsTest {
 
         String mergedFilePath = dataExtractUtils.mergeJsonArrayChunkFiles(asList(tempfile1Path, tempfile2Path));
 
-        String unzippedFilePath = unZipFile(mergedFilePath);
+//        String unzippedFilePath = unZipFile(mergedFilePath);
 
-        assertFileContent(unzippedFilePath, MERGED_TEST_TEXT);
+        assertFileContent(mergedFilePath, MERGED_TEST_TEXT);
 
         //cleanup
         new File(tempfile1Path).delete();
         new File(tempfile2Path).delete();
         new File(mergedFilePath).delete();
-        new File(unzippedFilePath).delete();
     }
 
     @Test
@@ -85,13 +84,33 @@ public class DataExtractUtilsTest {
 
         String mergedFilePath = dataExtractUtils.mergeJsonArrayChunkFiles(asList(tempfile1Path));
 
-        String unzippedFilePath = unZipFile(mergedFilePath);
+//        String unzippedFilePath = unZipFile(mergedFilePath);
 
-        assertFileContent(unzippedFilePath, TEST_TEXT_1);
+        assertFileContent(mergedFilePath, TEST_TEXT_1);
 
         //cleanup
         new File(tempfile1Path).delete();
         new File(mergedFilePath).delete();
+    }
+
+    @Test
+    public void mergeAndCompressJsonArrayChunkFiles() throws IOException {
+
+        String tempfile1Path = createTempFileWithContent(TEST_TEXT_1);
+        String tempfile2Path = createTempFileWithContent(TEST_TEXT_2);
+
+        String mergedFilePath = dataExtractUtils.mergeJsonArrayChunkFiles(asList(tempfile1Path, tempfile2Path));
+        String zippedFilePath = dataExtractUtils.compress(mergedFilePath);
+
+        String unzippedFilePath = unZipFile(zippedFilePath);
+
+        assertFileContent(unzippedFilePath, MERGED_TEST_TEXT);
+
+        //cleanup
+        new File(tempfile1Path).delete();
+        new File(tempfile2Path).delete();
+        new File(mergedFilePath).delete();
+        new File(zippedFilePath).delete();
         new File(unzippedFilePath).delete();
     }
 

@@ -61,7 +61,7 @@ public class DataExtractUtils {
 		notNull(chunkFilePaths);
 
 		File fullExtractFile = File.createTempFile("products_all_", ".json");
-		File zipFile = File.createTempFile(fullExtractFile.getName(), ".gz");
+
 
 		try {
 			writeStringToFile(fullExtractFile, "[", UTF_8, APPEND);
@@ -78,43 +78,51 @@ public class DataExtractUtils {
 
 			writeStringToFile(fullExtractFile, "]", UTF_8, APPEND);
 
-			compress(fullExtractFile, zipFile);
+//			compress(fullExtractFile, zipFile);
 
 
 		} catch (Throwable throwable) {
-			try {
-				zipFile.delete();
-			} catch (Throwable throwable1) {
-				logger.warn("Error whilst deleting zipped dataextract file. The file is being deleted because there was an error during the dataextraction process");
-			}
-
 			throw throwable;
-		} finally {
-			try {
-				fullExtractFile.delete();
-			} catch (Throwable throwable1) {
-				logger.warn("Error whilst deleting temporary json file used in the process of creating a dataextract");
-			}
 		}
+// finally {
+//			try {
+//				fullExtractFile.delete();
+//			} catch (Throwable throwable1) {
+//				logger.warn("Error whilst deleting temporary json file used in the process of creating a dataextract");
+//			}
+//		}
 
-		return zipFile.getAbsolutePath();
+		return fullExtractFile.getAbsolutePath();
 	}
 
-	private void compress(File fullExtractFile, File zipFile) throws IOException {
-		try (
+	public String compress(String fullExtractFileUrl) throws IOException {
 
+		File fullExtractFile = validateAndGetFileFromPath(fullExtractFileUrl);
+
+		File zipFile = File.createTempFile(fullExtractFile.getName(), ".gz");
+
+		try (
 				FileOutputStream outputStream = new FileOutputStream(zipFile);
 				GZIPOutputStream gzipOutputStream = new GZIPOutputStream(outputStream);
 				InputStream inputStream = new FileInputStream(fullExtractFile)
 		) {
-
 			byte[] buf = new byte[1024 * 4];
 			int len;
 			while ((len = inputStream.read(buf)) > 0) {
 				gzipOutputStream.write(buf, 0, len);
 			}
 
+		} catch (Throwable throwable) {
+			// If the json file was not found we end up in this catch
+			try {
+				zipFile.delete();
+			} catch (Throwable throwable1) {
+				logger.warn("Error whilst deleting zipped dataextract file. The file is being deleted because there was an error during the dataextraction process");
+			}
+			throw throwable;
 		}
+
+		return zipFile.getAbsolutePath();
 	}
 
 	private File validateAndGetFileFromPath(String filePath) {

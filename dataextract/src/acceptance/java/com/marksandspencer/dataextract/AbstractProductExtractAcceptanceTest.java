@@ -14,6 +14,7 @@ import com.marksandspencer.dataextract.repository.ProductRepository;
 import com.marksandspencer.dataextract.testutils.ProductFactory;
 import io.restassured.RestAssured;
 import io.restassured.module.jsv.JsonSchemaValidator;
+import io.restassured.parsing.Parser;
 import io.restassured.response.Response;
 import io.restassured.response.ValidatableResponse;
 import org.junit.After;
@@ -79,6 +80,8 @@ public abstract class AbstractProductExtractAcceptanceTest {
 
     protected static final String RESOURCE_URL_FIELD = "resourceUrl";
 
+    protected static final String ZIPPED_RESOURCE_URL_FIELD = "zippedResourceUrl";
+
     protected static final String STARTED_TIME_FIELD = "started";
 
     protected static final String EXPECTED_TIME_FIELD = "expected";
@@ -134,6 +137,8 @@ public abstract class AbstractProductExtractAcceptanceTest {
 
     protected abstract DataExtractBlobContext getBlobContext();
 
+    protected abstract DataExtractBlobContext getZippedBlobContext();
+
     protected abstract ProcessingConfig getProcessingConfig();
 
     protected abstract Collection<Product> getExpectedProducts();
@@ -151,12 +156,12 @@ public abstract class AbstractProductExtractAcceptanceTest {
     }
 
     @Test
-    public void shouldStartExtractionWhenFristExtract() {
+    public void shouldStartExtractionWhenFirstExtract() {
         givenFirstExtract();
 
         sendExtractRequestAndAssertStartedResponse();
 
-        //Not to effect the subsequent tests
+        //Not to affect the subsequent tests
         waitForCompletion();
     }
 
@@ -178,7 +183,8 @@ public abstract class AbstractProductExtractAcceptanceTest {
                         .statusCode(HTTP_CODE_ACCEPTED)
                         .body(JsonSchemaValidator.matchesJsonSchemaInClasspath(IN_PROGRESS_RESPONSE_SCHEMA_JSON))
                         .body(STATUS_FIELD, is(STARTED.name()))
-                        .body(RESOURCE_URL_FIELD, startsWith(getResourceUrlHead()));
+                        .body(RESOURCE_URL_FIELD, startsWith(getResourceUrlHead()))
+                        .body(ZIPPED_RESOURCE_URL_FIELD, startsWith(getZippedResourceUrlHead()));
 
         assertStartAndExpectedTime(body);
     }
@@ -198,7 +204,8 @@ public abstract class AbstractProductExtractAcceptanceTest {
                         .statusCode(HTTP_CODE_ACCEPTED)
                         .body(JsonSchemaValidator.matchesJsonSchemaInClasspath(IN_PROGRESS_RESPONSE_SCHEMA_JSON))
                         .body(STATUS_FIELD, is(ExtractStatus.IN_PROGRESS.name()))
-                        .body(RESOURCE_URL_FIELD, startsWith(getResourceUrlHead()));
+                        .body(RESOURCE_URL_FIELD, startsWith(getResourceUrlHead()))
+                        .body(ZIPPED_RESOURCE_URL_FIELD, startsWith(getZippedResourceUrlHead()));
 
         assertStartAndExpectedTime(body);
     }
@@ -226,10 +233,40 @@ public abstract class AbstractProductExtractAcceptanceTest {
 
         String sasUri = getSasUri(completedMessage);
 
+        ValidatableResponse blobContent =
+                when()
+                    .get(sasUri)
+                .then()
+                    .statusCode(HTTP_CODE_OK)
+                    .body(JsonSchemaValidator.matchesJsonSchemaInClasspath(EXTRACT_CONTENT_SCHEMA_JSON));
+
+        Product[] products =
+                blobContent
+                        .defaultParser(Parser.JSON) //need to specify the JSON parser explicitly because the response comes back as application/octet-stream
+                        .extract().as(Product[].class);
+
+        Collection<Product> expectedProducts = getExpectedProducts();
+
+        assertThat(products.length, is(expectedProducts.size()));
+        assertTrue("Expected products missing from results", asList(products).containsAll(expectedProducts));
+    }
+
+    @Test
+    public void shouldProvideValidZippedBlobUrlInCompletedMessage() throws IOException {
+        givenFirstExtract();
+
+        startExtraction();
+
+        waitForCompletion();
+
+        ValidatableResponse completedMessage = sendExtractRequestAndAssertCompletedResponse();
+
+        String sasZippedUri = getSasZippedUri(completedMessage);
+
         Response response =
                 when()
-                        .get(sasUri)
-                .then()
+                        .get(sasZippedUri)
+                        .then()
                         .statusCode(HTTP_CODE_OK)
                         .extract()
                         .response();
@@ -278,7 +315,8 @@ public abstract class AbstractProductExtractAcceptanceTest {
                         .statusCode(HTTP_CODE_CREATED)
                         .body(JsonSchemaValidator.matchesJsonSchemaInClasspath(COMPLETED_RESPONSE_SCHEMA_JSON))
                         .body(STATUS_FIELD, is(COMPLETED.name()))
-                        .body(RESOURCE_URL_FIELD, startsWith(getResourceUrlHead()));
+                        .body(RESOURCE_URL_FIELD, startsWith(getResourceUrlHead()))
+                        .body(ZIPPED_RESOURCE_URL_FIELD, startsWith(getZippedResourceUrlHead()));
 
         assertCreatedAndExpiryTime(completedMessage);
 
@@ -340,6 +378,12 @@ public abstract class AbstractProductExtractAcceptanceTest {
         String sasUri = body.extract().path(RESOURCE_URL_FIELD);
 
         return URLDecoder.decode(sasUri, "UTF-8");
+    }
+
+    private String getSasZippedUri(ValidatableResponse body) throws UnsupportedEncodingException {
+        String sasZipUri = body.extract().path(ZIPPED_RESOURCE_URL_FIELD);
+
+        return URLDecoder.decode(sasZipUri, "UTF-8");
     }
 
     private void givenFirstExtract() {
@@ -425,6 +469,10 @@ public abstract class AbstractProductExtractAcceptanceTest {
 
     private String getResourceUrlHead() {
         return RESOURCE_URL_HEAD + "/" + getBlobContext().getContainerName() + "/" + getBlobContext().getBlobName();
+    }
+
+    private String getZippedResourceUrlHead() {
+        return RESOURCE_URL_HEAD + "/" + getZippedBlobContext().getContainerName() + "/" + getZippedBlobContext().getBlobName();
     }
 
     protected <T> Collection<T> allElementsOf(Collection<T>... collections) {
