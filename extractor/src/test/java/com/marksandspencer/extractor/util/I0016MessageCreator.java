@@ -1,6 +1,7 @@
 package com.marksandspencer.extractor.util;
 
 import com.marksandspencer.extractor.domain.kafka.I0016Message;
+import com.marksandspencer.extractor.domain.kafka.ProductConstants;
 import com.marksandspencer.extractor.domain.persistence.ProductEnums;
 
 import java.util.ArrayList;
@@ -48,6 +49,8 @@ public class I0016MessageCreator {
     private static final String REG_VENDOR_FLAG_TRUE_1 = "X";
 
     private static final String REG_VENDOR_FLAG_TRUE_2 = "x";
+
+    private static final String EA = "EA";
 
 
 	public static I0016Message createBareMinimumI0016Message() {
@@ -217,6 +220,37 @@ public class I0016MessageCreator {
         articleDescription.setLangKeyIso("EN");
         articleDescriptionList.add(articleDescription);
         return articleDescriptionList;
+    }
+
+    public static I0016Message createBareMinimumI0016MessageWithNumberOfServing(String baseUoMNumerator, String baseUoMDenominator) {
+        final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
+        final List<I0016Message.Uom> uomList = new ArrayList<>();
+
+        I0016Message.Uom uom = new I0016Message.Uom();
+
+        uom.setUomName(ProductConstants.UoM_POR);
+        uom.setUomToBaseUoMNumerator(baseUoMNumerator);
+        uom.setUoMToBaseUoMDenominator(baseUoMDenominator);
+        uomList.add(uom);
+
+        uom = new I0016Message.Uom();
+        uom.setUomName(EA);
+
+        List<I0016Message.Ean> eanList = new ArrayList<>();
+        uom.setEan(eanList);
+
+        I0016Message.Ean ean = new I0016Message.Ean();
+        ean.setIntlArticleNo("UPC-ZZ");
+        ean.setIntlArticleNoCat("ZZ");
+        eanList.add(ean);
+
+        uomList.add(uom);
+
+        sapMessage.getPayload().getArticleHeader().getArticle().get(0).setUomList(uomList);
+
+        sapMessage.getPayload().getArticleHeader().getArticle().get(0).setBaseUoM(EA);
+
+        return sapMessage;
     }
 
     private static I0016Message.Site createValidDemandPlanning() {
