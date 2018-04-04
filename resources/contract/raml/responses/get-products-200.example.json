@@ -35,7 +35,7 @@
       "colourDesc": "Red",
       "consumerInformation": {
         "alcoholPercentage": 0.0,
-        "numberOfServings": "2"
+        "numberOfServings": 2
       },
       "size": {
         "primarySizeDesc" : "primary",
@@ -288,7 +288,7 @@
       "colourCode": "Y0",
       "consumerInformation": {
         "alcoholPercentage": 0.0,
-        "numberOfServings": "2"
+        "numberOfServings": 2
       },
       "size": {
         "primarySizeDesc" : "primary",
