@@ -38,13 +38,15 @@ public abstract class AbstractExtractControllerTest {
 
 	protected static final String SAS_TEST_URL = "https://sastesturl";
 
+	protected static final String SAS_TEST_ZIP_URL = "https://sastestzipurl";
+
 	protected static final HttpStatus ANY_STATUS_CODE = HttpStatus.ACCEPTED;
 
 	protected static final int HTTP_CODE_INTERNAL_SERVER_ERROR = 500;
 
 	protected static final String TEST_EXCEPTION_MESSAGE = "TestException";
 
-	protected static final OngoingResponse DUMMY_RESPONSE = new OngoingResponse(STARTED, SAS_TEST_URL, CURRENT_TIME, EXPECTED_AT);
+	protected static final OngoingResponse DUMMY_RESPONSE = new OngoingResponse(STARTED, SAS_TEST_URL, SAS_TEST_ZIP_URL, CURRENT_TIME, EXPECTED_AT);
 
 	protected static final ErrorResponse ERROR_RESPONSE = new ErrorResponse(TEST_EXCEPTION_MESSAGE);
 
@@ -84,7 +86,7 @@ public abstract class AbstractExtractControllerTest {
 	public void shouldReturnErrorMessageForException() throws Exception {
 		Throwable throwable = new NullPointerException(TEST_EXCEPTION_MESSAGE);
 		when(dataExtractService.extractData()).thenThrow(throwable);
-		when(responseBuilder.createErrorReponse(anyString())).thenReturn(ERROR_RESPONSE);
+		when(responseBuilder.createErrorResponse(anyString())).thenReturn(ERROR_RESPONSE);
 
 		mockMvc
 				.perform(get(getPath()))
@@ -92,7 +94,7 @@ public abstract class AbstractExtractControllerTest {
 				.andExpect(content().json(asJson(ERROR_RESPONSE)));
 
 		ArgumentCaptor<String> argument = ArgumentCaptor.forClass(String.class);
-		verify(responseBuilder).createErrorReponse(argument.capture());
+		verify(responseBuilder).createErrorResponse(argument.capture());
 		String message = argument.getValue();
 		assertThat(message, startsWith(AbstractExtractController.ERROR_MESSAGE_HEAD));
 		//TODO: validate UUID

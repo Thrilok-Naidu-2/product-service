@@ -11,6 +11,7 @@ import com.marksandspencer.utils.json.serializer.CustomLocalDateIsoDeserializer;
 import com.marksandspencer.utils.json.serializer.CustomLocalDateIsoSerializer;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
+import org.apache.commons.lang3.builder.ToStringBuilder;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.mapping.Document;
 import org.springframework.data.mongodb.core.mapping.Field;
@@ -979,10 +980,14 @@ public class Product {
         }
     }
 
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
     public static class ConsumerInformation {
 
         @JsonProperty
         private double alcoholPercentage;
+
+        @JsonProperty
+        private Integer numberOfServings;
 
         public double getAlcoholPercentage() {
             return alcoholPercentage;
@@ -992,27 +997,42 @@ public class Product {
             this.alcoholPercentage = alcoholPercentage;
         }
 
-        @Override
-        public String toString() {
-            return "ConsumerInformation{"
-                    + "alcoholPercentage=" + alcoholPercentage
-                    + '}';
+        public Integer getNumberOfServings() {
+            return numberOfServings;
+        }
+
+        public void setNumberOfServings(Integer numberOfServings) {
+            this.numberOfServings = numberOfServings;
         }
 
         @Override
-        public boolean equals(final Object o) {
+        public String toString() {
+            return new ToStringBuilder(this)
+                    .append("alcoholPercentage", alcoholPercentage)
+                    .append("numberOfServings", numberOfServings)
+                    .toString();
+        }
+
+        @Override
+        public boolean equals(Object o) {
             if (this == o) return true;
+
             if (o == null || getClass() != o.getClass()) return false;
 
-            final ConsumerInformation that = (ConsumerInformation) o;
+            ConsumerInformation that = (ConsumerInformation) o;
 
-            return Double.compare(that.alcoholPercentage, alcoholPercentage) == 0;
+            return new EqualsBuilder()
+                    .append(alcoholPercentage, that.alcoholPercentage)
+                    .append(numberOfServings, that.numberOfServings)
+                    .isEquals();
         }
 
         @Override
         public int hashCode() {
-            final long temp = Double.doubleToLongBits(alcoholPercentage);
-            return (int) (temp ^ (temp >>> 32));
+            return new HashCodeBuilder(17, 37)
+                    .append(alcoholPercentage)
+                    .append(numberOfServings)
+                    .toHashCode();
         }
     }
 

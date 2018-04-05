@@ -21,6 +21,10 @@ public class FoodsExtractAcceptanceTest extends AbstractProductExtractAcceptance
     private DataExtractBlobContext blobContext;
 
     @Autowired
+    @Qualifier("foodsExtractZippedBlobContext")
+    private DataExtractBlobContext zippedBlobContext;
+
+    @Autowired
     private FoodsExtractProcessingConfig processingConfig;
 
     @Override
@@ -36,6 +40,11 @@ public class FoodsExtractAcceptanceTest extends AbstractProductExtractAcceptance
     @Override
     protected DataExtractBlobContext getBlobContext() {
         return blobContext;
+    }
+
+    @Override
+    protected DataExtractBlobContext getZippedBlobContext() {
+        return zippedBlobContext;
     }
 
     @Override

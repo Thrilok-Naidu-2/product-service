@@ -27,7 +27,9 @@ public class ChunkedAsyncExtractor<T> implements AsyncExtractor {
 
 	private final Log logger = LogFactory.getLog(getClass());
 
-	private final BlobManager blobManager;
+	private final BlobManager jsonBlobManager;
+
+	private final BlobManager zippedBlobManager;
 
 	private final FailSafeDataExtractStatusHelper statusHelper;
 
@@ -41,12 +43,14 @@ public class ChunkedAsyncExtractor<T> implements AsyncExtractor {
 
 	public ChunkedAsyncExtractor(
 			BlobManager blobManager,
+			BlobManager zippedBlobManager,
 			FailSafeDataExtractStatusHelper statusHelper,
 			DataExtractUtils dataExtractUtils,
 			Chunker<T> chunker,
 			FailSafeChunkExtractor<T> chunkExtractor,
 			ChunkedProcessingConfig chunkedProcessingConfig) {
-		this.blobManager = blobManager;
+		this.jsonBlobManager = blobManager;
+		this.zippedBlobManager = zippedBlobManager;
 		this.statusHelper = statusHelper;
 		this.dataExtractUtils = dataExtractUtils;
 		this.chunker = chunker;
@@ -80,11 +84,16 @@ public class ChunkedAsyncExtractor<T> implements AsyncExtractor {
 			String mergedExtractFile = dataExtractUtils.mergeJsonArrayChunkFiles(chunkExtractFilesInOrder);
 
 			logger.debug("Uploading merged extract: " + mergedExtractFile);
-			blobManager.uploadFile(mergedExtractFile);
+			jsonBlobManager.uploadFile(mergedExtractFile);
+
+			String zippedExtractFile = dataExtractUtils.compress(mergedExtractFile);
+			// this is the zip file ... need to make zip the same extract
+			logger.debug("Uploading zipped extract: " + zippedExtractFile);
+			zippedBlobManager.uploadFile(zippedExtractFile);
 
 			statusHelper.setExtractStatusRetryIfFails(COMPLETED);
 
-			deleteTempFiles(chunkExtractFilesInOrder, mergedExtractFile);
+			deleteTempFiles(chunkExtractFilesInOrder, mergedExtractFile, zippedExtractFile);
 
 		} catch (Throwable throwable) {
 			logger.error("Data extract failed", throwable);
@@ -95,7 +104,7 @@ public class ChunkedAsyncExtractor<T> implements AsyncExtractor {
 		return new AsyncResult<>("");
 	}
 
-	private void deleteTempFiles(Collection<String> chunkExtractFiles, String mergedExtractFile) {
+	private void deleteTempFiles(Collection<String> chunkExtractFiles, String mergedExtractFile, String zippedExtractFile) {
 		if (chunkedProcessingConfig.isDeleteTempFiles()) {
 			Set<String> filesToDelete = new HashSet<>(chunkExtractFiles);
 			filesToDelete.add(mergedExtractFile);
