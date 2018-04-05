@@ -2,7 +2,7 @@ package com.marksandspencer.dataextract;
 
 import com.marksandspencer.dataextract.configuration.DataExtractBlobContext;
 import com.marksandspencer.dataextract.configuration.ProcessingConfig;
-import com.marksandspencer.dataextract.configuration.ProductPackConfig;
+import com.marksandspencer.dataextract.configuration.ProductConfig;
 import com.marksandspencer.dataextract.configuration.UserConfig;
 import com.marksandspencer.dataextract.domain.ProductPack;
 import com.marksandspencer.dataextract.domain.status.DataExtractStatus;
@@ -96,7 +96,7 @@ public abstract class AbstractProductPackExtractAcceptanceTest {
     protected int port;
 
     @Autowired
-    protected ProductPackConfig productPackConfig;
+    protected ProductConfig productConfig;
 
     @Autowired
     protected DataExtractStatusRepository dataExtractStatusRepository;
@@ -285,7 +285,7 @@ public abstract class AbstractProductPackExtractAcceptanceTest {
     }
 
     private String getPath() {
-        return productPackConfig.getEndpoint() + ":" + port + getRequestPath();
+        return productConfig.getEndpoint() + ":" + port + getRequestPath();
     }
 
     private String getSasUri(ValidatableResponse body) throws UnsupportedEncodingException {

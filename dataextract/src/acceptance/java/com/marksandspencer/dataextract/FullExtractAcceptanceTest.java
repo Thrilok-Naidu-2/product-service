@@ -21,8 +21,11 @@ public class FullExtractAcceptanceTest extends AbstractProductExtractAcceptanceT
     private DataExtractBlobContext blobContext;
 
     @Autowired
-    private FullExtractProcessingConfig processingConfig;
+    @Qualifier("fullExtractZippedBlobContext")
+    private DataExtractBlobContext zippedBlobContext;
 
+    @Autowired
+    private FullExtractProcessingConfig processingConfig;
 
     @Override
     protected String getExtractName() {
@@ -37,6 +40,11 @@ public class FullExtractAcceptanceTest extends AbstractProductExtractAcceptanceT
     @Override
     protected DataExtractBlobContext getBlobContext() {
         return blobContext;
+    }
+
+    @Override
+    protected DataExtractBlobContext getZippedBlobContext() {
+        return zippedBlobContext;
     }
 
     @Override
