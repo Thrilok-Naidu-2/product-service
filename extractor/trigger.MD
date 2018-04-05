@@ -29,3 +29,5 @@
 * versions gone out of sync - trigger to reset
 * trigger stack test
 * trigger acceptance tests in pipeline
+* triggering build
+* triggering build for staging

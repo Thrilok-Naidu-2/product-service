@@ -17,11 +17,14 @@ public class ResponseBuilder {
 
     private final DataExtractTimeUtils dataExtractTimeUtils;
 
-    private final BlobManager blobManager;
+    private final BlobManager jsonBlobManager;
 
-    public ResponseBuilder(final DataExtractTimeUtils dataExtractTimeUtils, final BlobManager blobManager) {
+    private final BlobManager zippedBlobManager;
+
+    public ResponseBuilder(final DataExtractTimeUtils dataExtractTimeUtils, final BlobManager blobManager, final BlobManager zippedBlobManager) {
         this.dataExtractTimeUtils = dataExtractTimeUtils;
-        this.blobManager = blobManager;
+        this.jsonBlobManager = blobManager;
+        this.zippedBlobManager = zippedBlobManager;
     }
 
     public DataExtractResponse createResponse(final DataExtractStatus dataExtractStatus) {
@@ -30,14 +33,14 @@ public class ResponseBuilder {
 
         switch (extractStatus) {
             case STARTED: {
-                return createStartedReponse(dataExtractStatus);
+                return createStartedResponse(dataExtractStatus);
             }
             case IN_PROGRESS: {
-                return createInProgressReponse(dataExtractStatus);
+                return createInProgressResponse(dataExtractStatus);
             }
 
             case COMPLETED: {
-                return createCompletedReponse(dataExtractStatus);
+                return createCompletedResponse(dataExtractStatus);
             }
 
             case FAILED: {
@@ -78,46 +81,50 @@ public class ResponseBuilder {
 
     }
 
-    private OngoingResponse createStartedReponse(final DataExtractStatus dataExtractStatus) {
+    private OngoingResponse createStartedResponse(final DataExtractStatus dataExtractStatus) {
 
-        return createOngoingReponse(dataExtractStatus, ExtractStatus.STARTED);
+        return createOngoingResponse(dataExtractStatus, ExtractStatus.STARTED);
     }
 
-    private OngoingResponse createInProgressReponse(final DataExtractStatus dataExtractStatus) {
+    private OngoingResponse createInProgressResponse(final DataExtractStatus dataExtractStatus) {
 
-        return createOngoingReponse(dataExtractStatus, ExtractStatus.IN_PROGRESS);
+        return createOngoingResponse(dataExtractStatus, ExtractStatus.IN_PROGRESS);
     }
 
-    private OngoingResponse createOngoingReponse(final DataExtractStatus dataExtractStatus, final ExtractStatus extractStatus) {
+    private OngoingResponse createOngoingResponse(final DataExtractStatus dataExtractStatus, final ExtractStatus extractStatus) {
         final Instant startedAt = dataExtractStatus.getExtractTime();
 
         final Instant expectedAt = dataExtractTimeUtils.getExpectedTime(startedAt);
 
-        final OngoingResponse response = new OngoingResponse(extractStatus, getSasUrl(), startedAt, expectedAt);
+        final OngoingResponse response = new OngoingResponse(extractStatus, getSasUrl(), getZippedSasUrl(), startedAt, expectedAt);
 
         return response;
     }
 
-    private CompletedResponse createCompletedReponse(final DataExtractStatus dataExtractStatus) {
+    private CompletedResponse createCompletedResponse(final DataExtractStatus dataExtractStatus) {
 
         final Instant createdAt = dataExtractStatus.getExtractTime();
 
         final Instant expiresAt = dataExtractTimeUtils.getExpiryTime(createdAt);
 
-        final CompletedResponse response = new CompletedResponse(ExtractStatus.COMPLETED, getSasUrl(), createdAt, expiresAt);
+        final CompletedResponse response = new CompletedResponse(ExtractStatus.COMPLETED, getSasUrl(), getZippedSasUrl(), createdAt, expiresAt);
 
         return response;
     }
 
-    public ErrorResponse createErrorReponse(final Throwable throwable) {
-        return createErrorReponse(throwable.getMessage());
+    public ErrorResponse createErrorResponse(final Throwable throwable) {
+        return createErrorResponse(throwable.getMessage());
     }
 
-    public ErrorResponse createErrorReponse(String message) {
+    public ErrorResponse createErrorResponse(String message) {
         return new ErrorResponse(message);
     }
 
     private String getSasUrl() {
-        return blobManager.getSharedAccessSignatureUriWithPolicy();
+        return jsonBlobManager.getSharedAccessSignatureUriWithPolicy();
+    }
+
+    private String getZippedSasUrl() {
+        return zippedBlobManager.getSharedAccessSignatureUriWithPolicy();
     }
 }
