@@ -65,7 +65,7 @@ public class ReferenceDataServiceTest {
     private Size size;
 
     @Test
-    public void shoudGetColourCacheForValidColourCode() {
+    public void shouldGetColourCacheForValidColourCode() {
 
         ReferenceDataServiceImpl refData = new ReferenceDataServiceImpl(colourCache, primarySizeCache, secondarySizeCache);
         final Colour colourRef = new com.marksandspencer.extractor.domain.persistence.referencedata.Colour(COLOUR_CODE, getDefaultColourDescriptions());
@@ -76,10 +76,10 @@ public class ReferenceDataServiceTest {
         assertThat(colour.getCode(), is(COLOUR_CODE));
         assertThat(colour.getDescriptions().size(), is(2));
         assertThat( colour.getDescriptions().get(0).getDescription(), is(COLOUR_DESC_1));
-        assertThat( colour.getDescriptions().get(0).getId(), is("ID1"));
+        assertThat( colour.getDescriptions().get(0).getId(), is(COLOUR_ID_1));
         assertThat( colour.getDescriptions().get(0).getLanguage(), is(LANGUAGE_EN));
         assertThat( colour.getDescriptions().get(1).getDescription(), is(COLOUR_DESC_2));
-        assertThat( colour.getDescriptions().get(1).getId(), is("ID2"));
+        assertThat( colour.getDescriptions().get(1).getId(), is(COLOUR_ID_2));
         assertThat( colour.getDescriptions().get(1).getLanguage(), is(LANGUAGE_FR));
     }
 
@@ -160,7 +160,7 @@ public class ReferenceDataServiceTest {
     }
 
     private Size buildSize() {
-        Size size = new Size(SIZE_INDEX, SIZE_POSITION, asList(new SizeDescription(LANGUAGE_EN, "Leg lengths", SIZE_DESC_ID_1)));
+        Size size = new Size(SIZE_INDEX, SIZE_POSITION, asList(new SizeDescription(LANGUAGE_EN, SIZE_DESC, SIZE_DESC_ID_1)));
         return size;
 
     }

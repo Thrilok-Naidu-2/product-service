@@ -869,10 +869,11 @@ public class I0016UpdateParserTest {
 	}
 
 	private void addSizeParameters(I0016Message sapMessage) {
-		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setPrimSizeRange(PRIMARY_SIZE_RANGE_CODE);
-		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setPrimarySizeIndex(PRIMARY_SIZE_DESC_ID);
-		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setSecSizeRange(SECONDARY_SIZE_RANGE_CODE);
-		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setSecondarySizeIndex(SECONDARY_SIZE_DESC_ID);
+		final I0016Message.Article article = sapMessage.getPayload().getArticleHeader().getArticle().get(0);
+		article.setPrimSizeRange(PRIMARY_SIZE_RANGE_CODE);
+		article.setPrimarySizeIndex(PRIMARY_SIZE_DESC_ID);
+		article.setSecSizeRange(SECONDARY_SIZE_RANGE_CODE);
+		article.setSecondarySizeIndex(SECONDARY_SIZE_DESC_ID);
 	}
 
 	@Test
