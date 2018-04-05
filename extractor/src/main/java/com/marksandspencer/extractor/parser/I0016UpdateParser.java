@@ -21,6 +21,7 @@ import com.marksandspencer.extractor.domain.persistence.StrokeDescription;
 import com.marksandspencer.extractor.domain.persistence.Supplier;
 import com.marksandspencer.extractor.domain.persistence.Tax;
 import com.marksandspencer.extractor.domain.persistence.Version;
+import com.marksandspencer.extractor.service.ReferenceDataService;
 import com.marksandspencer.helper.product.ParserUtils;
 import com.marksandspencer.utils.logging.LoggingConstants;
 import com.marksandspencer.utils.xstream.CommonUtils;
@@ -54,10 +55,19 @@ public class I0016UpdateParser {
 
     private static final String LOGGING_FIELD_PACKID = "packID";
 
+    private static final String LANGUAGE_EN = "EN";
+
     private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
+    private final CommonUtils commonUtils;
+
+    private final ReferenceDataService referenceDataService;
+
     @Autowired
-    private CommonUtils commonUtils;
+    public I0016UpdateParser(CommonUtils commonUtils, ReferenceDataService referenceDataService) {
+        this.commonUtils = commonUtils;
+        this.referenceDataService = referenceDataService;
+    }
 
     public List<Product> parseMessage(final I0016Message i0016Message) {
         try {
@@ -489,7 +499,7 @@ public class I0016UpdateParser {
                     description = new Product.Description();
                     description.setTextDescType(ProductEnums.TextDescType.LONG);
                     description.setTextDesc((String) commonUtils.requiredFieldConversion(articleDescription.getArticleDesc(), "UoMArticleDesc"));
-                    description.setTextLanguage(articleDescription.getLangKeyIso() != null ? articleDescription.getLangKeyIso() : "EN");
+                    description.setTextLanguage(articleDescription.getLangKeyIso() != null ? articleDescription.getLangKeyIso() : LANGUAGE_EN);
                     productDescriptions.add(description);
                 }
             }
@@ -506,7 +516,7 @@ public class I0016UpdateParser {
                         final Product.Description description = new Product.Description();
                         description.setTextDesc((String) commonUtils.requiredFieldConversion(uom.getUoMArtText().getUoMArticleDesc(), "UoMArticleDesc"));
                         description.setTextDescType(ProductEnums.TextDescType.TILL);
-                        description.setTextLanguage(uom.getUoMArtText().getLangKeyIso() != null ? uom.getUoMArtText().getLangKeyIso() : "EN");
+                        description.setTextLanguage(uom.getUoMArtText().getLangKeyIso() != null ? uom.getUoMArtText().getLangKeyIso() : LANGUAGE_EN);
                         productDescriptions.add(description);
                     }
                 }
@@ -732,17 +742,51 @@ public class I0016UpdateParser {
     }
 
     private Product.Size findSize(final I0016Message.Article article) {
-        if (StringUtils.isBlank(article.getPrimarySizeDesc())) {
+        final String primSizeRange = article.getPrimSizeRange();
+        final String primSizeIndex = article.getPrimarySizeIndex();
+        final String secSizeRange = article.getSecSizeRange();
+        final String secSizeIndex = article.getSecondarySizeIndex();
+
+        if (StringUtils.isBlank(primSizeRange) || StringUtils.isBlank(primSizeIndex)) {
             return null;
         }
+
         final Product.Size size = new Product.Size();
-        size.setPrimarySizeDesc(trimField(article.getPrimarySizeDesc()));
-        size.setPrimarySizePosition(convertToInteger(trimField(article.getPrimarySizeIndex())));
-        if (StringUtils.isNotBlank(article.getSecondarySizeDesc())) {
-            size.setSecondarySizeDesc(trimField(article.getSecondarySizeDesc()));
-            size.setSecondarySizePosition(convertToInteger(trimField(article.getSecondarySizeIndex())));
-        }
+        setPrimarySize(size, primSizeRange, primSizeIndex);
+        setSecondarySize(size, secSizeRange, secSizeIndex);
+
         return size;
+    }
+
+    private void setPrimarySize(final Product.Size size, final String primSizeRange, String primSizeIndex) {
+        com.marksandspencer.extractor.domain.persistence.referencedata.Size  primarySizeRefData = referenceDataService.getPrimarySize(primSizeRange, primSizeIndex);
+        if (primarySizeRefData != null) {
+            size.setPrimarySizePosition(convertToInteger(primarySizeRefData.getPosition()));
+            com.marksandspencer.extractor.domain.persistence.referencedata.SizeDescription primarySizeDescRefData  = primarySizeRefData.getDescriptions().stream().filter(desc -> desc.getLanguage().equals(LANGUAGE_EN)).findFirst().orElse(null);
+            if (primarySizeDescRefData != null) {
+                size.setPrimarySizeDesc(primarySizeDescRefData.getDescription());
+            } else {
+                size.setPrimarySizeDesc(LoggingConstants.STRING_NOT_DEFINED);
+            }
+        } else {
+            size.setPrimarySizeDesc(LoggingConstants.STRING_NOT_DEFINED);
+            size.setPrimarySizePosition(LoggingConstants.INT_NOT_DEFINED);
+        }
+    }
+
+    private void setSecondarySize(final Product.Size size, final String secSizeRange, String secSizeIndex) {
+        if (StringUtils.isNotBlank(secSizeRange) && StringUtils.isNotBlank(secSizeIndex)) {
+            com.marksandspencer.extractor.domain.persistence.referencedata.Size  secondarySizeRefData = referenceDataService.getSecondarySize(secSizeRange, secSizeIndex);
+            if (secondarySizeRefData != null) {
+                size.setSecondarySizePosition(convertToInteger(secondarySizeRefData.getPosition()));
+                com.marksandspencer.extractor.domain.persistence.referencedata.SizeDescription secondarySizeDescReferenceData  = secondarySizeRefData.getDescriptions().stream().filter(desc -> desc.getLanguage().equals(LANGUAGE_EN)).findFirst().orElse(null);
+                if (secondarySizeDescReferenceData != null) {
+                    size.setSecondarySizeDesc(secondarySizeDescReferenceData.getDescription());
+                } else {
+                    size.setSecondarySizeDesc(LoggingConstants.STRING_NOT_DEFINED);
+                }
+            }
+        }
     }
 
     private boolean isArticleToUpdate(final I0016Message.Article article) {
@@ -790,7 +834,7 @@ public class I0016UpdateParser {
 
                         for (final I0016Message.ArticleDescription articleDescription : article.getArticleDescription()) {
                             strokeDescription = new StrokeDescription();
-                            strokeDescription.setLanguage(articleDescription.getLangKeyIso() != null ? articleDescription.getLangKeyIso() : "EN");
+                            strokeDescription.setLanguage(articleDescription.getLangKeyIso() != null ? articleDescription.getLangKeyIso() : LANGUAGE_EN);
                             strokeDescription.setDescription((String) commonUtils.requiredFieldConversion(uom.getUoMArtText().getUoMArticleDesc(), "UoMArticleDesc"));
                             strokeDescriptions.add(strokeDescription);
                         }
@@ -930,25 +974,41 @@ public class I0016UpdateParser {
     }
 
     private List<Colour> createColour(final I0016Message.Article article) {
-        List<Colour> colourList = null;
+        String colourCode = article.getColourCode();
+        List<Colour> colours = null;
 
-        if (StringUtils.isNotBlank(article.getColourCode())) {
-            colourList = new ArrayList<>();
-            final Colour colour = new Colour();
-            final ColourDescription colourDescription = new ColourDescription();
-            final List<ColourDescription> colourDescriptions = new ArrayList<>();
-
+        if (StringUtils.isNotBlank(colourCode)) {
+            colours = new ArrayList<>();
+            Colour colour = new Colour();
+            List<ColourDescription> colourDescriptions = new ArrayList<>();
             //defaulting to MandS as per Schema
             colour.setChart(ProductEnums.ColourChart.MANDS);
-            colour.setCode(article.getColourCode());
+            colour.setCode(colourCode);
 
-            colourDescription.setDescription((String) commonUtils.requiredFieldConversion(article.getColourDesc(), "ColourDesc"));
-            colourDescription.setLanguage("EN"); //Defaulting to EN for now
-            colourDescriptions.add(colourDescription);
-            colour.setDescriptions(colourDescriptions);
-            colourList.add(colour);
+            com.marksandspencer.extractor.domain.persistence.referencedata.Colour colourReferenceData = referenceDataService.getColour(colourCode);
+            if (colourReferenceData != null) {
+                if (notEmptyCollection(colourReferenceData.getDescriptions())) {
+                    colourDescriptions = colourReferenceData.getDescriptions().stream().map(this::createColourDescriptions).collect(Collectors.toList());
+                    colour.setDescriptions(colourDescriptions);
+                }
+            } else {
+                final ColourDescription colourDescription = new ColourDescription();
+                colourDescription.setDescription(LoggingConstants.STRING_NOT_DEFINED);
+                colourDescription.setLanguage(LANGUAGE_EN);
+                colour.setDescriptions(colourDescriptions);
+            }
+            colours.add(colour);
         }
-        return colourList;
+
+        return colours;
+    }
+
+    private ColourDescription createColourDescriptions(final com.marksandspencer.extractor.domain.persistence.referencedata.ColourDescription colourDescriptionReferenceData) {
+        final ColourDescription colourDescription = new ColourDescription();
+        colourDescription.setDescription(colourDescriptionReferenceData.getDescription() != null ? colourDescriptionReferenceData.getDescription() : LoggingConstants.STRING_NOT_DEFINED);
+        colourDescription.setLanguage(colourDescriptionReferenceData.getLanguage() != null ? colourDescriptionReferenceData.getLanguage() : LANGUAGE_EN );
+
+        return colourDescription;
     }
 
     private LegacySize createLegacySize(final I0016Message.Article article) {

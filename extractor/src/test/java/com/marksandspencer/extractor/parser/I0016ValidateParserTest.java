@@ -5,13 +5,13 @@ import com.github.fge.jsonschema.core.report.ProcessingReport;
 import com.marksandspencer.extractor.domain.kafka.I0016Message;
 import com.marksandspencer.extractor.domain.persistence.Product;
 import com.marksandspencer.extractor.domain.persistence.Tax;
+import com.marksandspencer.extractor.service.impl.ReferenceDataServiceImpl;
 import com.marksandspencer.extractor.util.I0016MessageCreator;
 import com.marksandspencer.utils.json.util.ValidationJsonUtils;
 import com.marksandspencer.utils.logging.LoggingConstants;
 import com.marksandspencer.utils.xstream.CommonUtils;
 import org.junit.Before;
 import org.junit.Test;
-import org.springframework.test.util.ReflectionTestUtils;
 
 import java.io.IOException;
 import java.util.Collections;
@@ -26,11 +26,11 @@ public class I0016ValidateParserTest {
 
 	private ValidationJsonUtils validationJsonUtils = new ValidationJsonUtils("resource:/contract/raml/responses/product.schema.json#/properties/product");
 
-	private I0016UpdateParser i0016UpdateParser = new I0016UpdateParser();
+	private I0016UpdateParser i0016UpdateParser;
 
 	@Before
 	public void setUp() {
-		ReflectionTestUtils.setField(i0016UpdateParser, "commonUtils", new CommonUtils());
+		i0016UpdateParser = new I0016UpdateParser(new CommonUtils(), new ReferenceDataServiceImpl());
 	}
 
 	@Test
