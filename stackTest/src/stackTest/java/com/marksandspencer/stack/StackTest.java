@@ -100,7 +100,7 @@ public class StackTest {
     public void tearDown() {
         productRepository.delete(expectedId);
 
-       // productPackRepository.delete(expectedPackId);
+        productPackRepository.delete(expectedPackId);
     }
 
     @Test

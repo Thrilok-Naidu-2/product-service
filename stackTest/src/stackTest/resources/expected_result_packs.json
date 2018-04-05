@@ -15,7 +15,9 @@
       "unitsOfWeight": "KGM",
       "volume": "0.000",
       "unitsOfVolume": "MMQ",
-      "barcodes": null
+      "barcodes": {
+        "gTIN": ["09751194"]
+      }
     }
   ]
 }

@@ -67,6 +67,10 @@ public class ProductPackServiceTest {
         assertThat(productPacks.get(0).getProductId(), is(DEFAULT_PRODUCT_PACK.get(0).getProductId()));
         assertThat(productPacks.get(0).getPackID(), is(DEFAULT_PRODUCT_PACK.get(0).getPackID()));
         assertThat(productPacks.get(0).getPackVersion().get(0).getVersion(), is(DEFAULT_PRODUCT_PACK.get(0).getPackVersion().get(0).getVersion()));
+        assertThat(productPacks.get(0).getTradeItemFormat(), is(DEFAULT_PRODUCT_PACK.get(0).getTradeItemFormat()));
+        assertThat(productPacks.get(0).getQuantityUnits(), is(DEFAULT_PRODUCT_PACK.get(0).getQuantityUnits()));
+
+
     }
 
 }

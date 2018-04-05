@@ -27,6 +27,7 @@ import java.util.List;
 import static io.restassured.RestAssured.basic;
 import static io.restassured.RestAssured.given;
 import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInClasspath;
+import static org.apache.http.HttpStatus.SC_OK;
 import static org.hamcrest.core.IsEqual.equalTo;
 import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
 import static org.springframework.data.mongodb.core.query.Criteria.where;
@@ -35,7 +36,6 @@ import static org.springframework.data.mongodb.core.query.Update.update;
 
 @RunWith(SpringRunner.class)
 @SpringBootTest(webEnvironment = RANDOM_PORT)
-@ActiveProfiles("test")
 public class ProductPackIntegrationTest {
 
     private static final String V1 = "v1/";
@@ -46,7 +46,9 @@ public class ProductPackIntegrationTest {
 
     private static final String CONTRACT_RAML_RESPONSES_PATH = "contract/raml/responses/";
 
-    private static final String CONTRACT_RAML_RESPONSES_GET_PRODUCTS_PACK_LISTINGS_PAGED_200_SCHEMA_JSON = CONTRACT_RAML_RESPONSES_PATH + "get-products-pack-listings-paging-200.schema.json";
+    private static final String PRODUCTS_PACK_LISTINGS_PAGED_200_SCHEMA_JSON = CONTRACT_RAML_RESPONSES_PATH + "get-products-pack-listings-paging-200.schema.json";
+
+    private static final String PRODUCT_PACKS_200_SCHEMA_JSON = CONTRACT_RAML_RESPONSES_PATH + "/get-product-packs-200.schema.json";
 
     @Autowired
     ProductPackRepository productPackRepository;
@@ -74,6 +76,7 @@ public class ProductPackIntegrationTest {
     private ProductPack buildProductPack() {
         return ProductPackFactory.getProductPack();
     }
+
     private final RestAssuredConfig relaxedValidationConfig = RestAssured.config().sslConfig(new SSLConfig().relaxedHTTPSValidation());
 
     @AfterClass
@@ -84,11 +87,12 @@ public class ProductPackIntegrationTest {
     @Before
     public void setUp(){
 
-        path = productConfig.getEndpoint() + ":" + port + "/api/products/";
+
         final UserConfig.User user = userConfig.getUser();
         RestAssured.authentication = basic(user.getName(), user.getPassword());
-        newlyCreatedProductPacks = new ArrayList<>();
 
+        path = productConfig.getEndpoint() + ":" + port + "/api/products/";
+        newlyCreatedProductPacks = new ArrayList<>();
         initialData = (int) productPackRepository.count();
         productPackRepository.save(productPack);
         newlyCreatedProductPacks.add(productPack);
@@ -111,12 +115,22 @@ public class ProductPackIntegrationTest {
         .when()
                 .get(path + V1 + PRODUCT_PACK_PATH + productPack.getProductId())
         .then()
-                .statusCode(200)
-                .body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCTS_PACK_LISTINGS_PAGED_200_SCHEMA_JSON))
+                .statusCode(SC_OK)
+                .body(matchesJsonSchemaInClasspath(PRODUCTS_PACK_LISTINGS_PAGED_200_SCHEMA_JSON))
                 .body("productPacks.listing.totalElements", equalTo(initialData + newlyCreatedProductPacks.size()));
+    }
 
+    @Test
+    public void getProductPacksByProductId(){
 
-
+        given()
+                .config(relaxedValidationConfig)
+        .when()
+                .get(path + V1 + PRODUCT_PACK_PATH + productPack.getProductId())
+        .then()
+                .statusCode(SC_OK)
+                .body(matchesJsonSchemaInClasspath(PRODUCT_PACKS_200_SCHEMA_JSON))
+                .body("productPacks.listing.totalElements", equalTo(initialData + newlyCreatedProductPacks.size()));
     }
 
 }

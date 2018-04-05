@@ -51,7 +51,7 @@ public class ProductPackController {
      */
 
     @RequestMapping(value = "/details/productId/{productId}", method = RequestMethod.GET, produces = "application/json")
-    public ResponseEntity<ProductPacksList> getProductPackByProductId(final Pageable pageable, @PathVariable final String productId) {
+    public ResponseEntity<ProductPacksList> getProductPackByProductId(@PathVariable final String productId) {
 
         return new ResponseEntity(new ProductPacksList(productPackService.getProductPacksByProductId(productId)), HttpStatus.OK);
     }
