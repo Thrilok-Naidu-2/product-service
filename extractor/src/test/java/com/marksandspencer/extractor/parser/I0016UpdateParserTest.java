@@ -1,5 +1,7 @@
 package com.marksandspencer.extractor.parser;
 
+import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.marksandspencer.extractor.domain.kafka.I0016Message;
 import com.marksandspencer.extractor.domain.kafka.ProductConstants;
 import com.marksandspencer.extractor.domain.persistence.Colour;
@@ -28,7 +30,9 @@ import java.util.List;
 
 import static com.marksandspencer.utils.logging.LoggingConstants.INSTANT_NOT_DEFINED;
 import static com.marksandspencer.utils.logging.LoggingConstants.LOCAL_DATE_NOT_DEFINED;
+import static org.hamcrest.Matchers.containsString;
 import static org.hamcrest.Matchers.is;
+import static org.hamcrest.Matchers.not;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNotNull;
@@ -1043,6 +1047,30 @@ public class I0016UpdateParserTest {
 		assertTrue("CAT".equals(resultProductList.get(0).getTax().get(0).getSplitTaxRate().get(0).getCategoryValue()));
 		assertTrue(THREE_AS_STRING.equals(resultProductList.get(0).getTax().get(0).getSplitTaxRate().get(0).getClassificationValue()));
 		assertEquals(2.0, resultProductList.get(0).getTax().get(0).getSplitTaxRate().get(0).getPercentage(), 0);
+	}
+
+	@Test
+	public void shouldParseNumberOfServings() {
+
+		List<Product> resultProductList = i0016UpdateParser.parseMessage(I0016MessageCreator.createBareMinimumI0016MessageWithNumberOfServing("8", "2"));
+		assertEquals("Number of servings is not matching", "4", resultProductList.get(0).getConsumerInformation().getNumberOfServings().toString());
+
+		resultProductList = i0016UpdateParser.parseMessage(I0016MessageCreator.createBareMinimumI0016MessageWithNumberOfServing(" 9 ", " 3 "));
+		assertEquals("Number of servings is not matching", "3", resultProductList.get(0).getConsumerInformation().getNumberOfServings().toString());
+	}
+
+	@Test
+	public void shouldParseNumberOfServingsAsNullAndNotBeIncludedInJson() throws JsonProcessingException {
+		List<Product> resultProductList = i0016UpdateParser.parseMessage(I0016MessageCreator.createBareMinimumI0016MessageWithNumberOfServing(" 9 ", " 0 "));
+		assertNull("Number of servings is not null", resultProductList.get(0).getConsumerInformation().getNumberOfServings());
+
+		resultProductList = i0016UpdateParser.parseMessage(I0016MessageCreator.createBareMinimumI0016MessageWithNumberOfServing("  ", "  "));
+		assertNull("Number of servings is not null", resultProductList.get(0).getConsumerInformation().getNumberOfServings());
+
+		ObjectMapper mapper = new ObjectMapper();
+		String productAsString = mapper.writeValueAsString(resultProductList.get(0));
+
+		assertThat(productAsString, not(containsString("numberOfServings")));
 	}
 
 	private void assertValidOutputTax(List<Tax.OutputTax> outputTaxList) {
