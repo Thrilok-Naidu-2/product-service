@@ -17,6 +17,8 @@ import static java.util.Arrays.asList;
 import static org.hamcrest.CoreMatchers.is;
 import static org.junit.Assert.assertThat;
 import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.times;
+import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 import static org.junit.Assert.assertNotNull;
@@ -72,6 +74,7 @@ public class ReferenceDataServiceTest {
         when(colourCache.getColour(COLOUR_CODE)).thenReturn(colourRef);
         final Colour colour = refData.getColour(COLOUR_CODE);
 
+        verify(colourCache, times(1)).getColour(COLOUR_CODE);
         assertNotNull(colour);
         assertThat(colour.getCode(), is(COLOUR_CODE));
         assertThat(colour.getDescriptions().size(), is(2));
@@ -81,16 +84,18 @@ public class ReferenceDataServiceTest {
         assertThat( colour.getDescriptions().get(1).getDescription(), is(COLOUR_DESC_2));
         assertThat( colour.getDescriptions().get(1).getId(), is(COLOUR_ID_2));
         assertThat( colour.getDescriptions().get(1).getLanguage(), is(LANGUAGE_FR));
+
     }
 
     @Test
     public void shouldNotGetColourCacheForUnMatchingColourCode() {
 
         ReferenceDataServiceImpl referenceDataService = new ReferenceDataServiceImpl(colourCache, primarySizeCache, secondarySizeCache);
-        final Colour colourRef = new com.marksandspencer.extractor.domain.persistence.referencedata.Colour(COLOUR_CODE, getDefaultColourDescriptions());
-        when(colourCache.getColour(COLOUR_CODE)).thenReturn(colourRef);
+        when(colourCache.getColour(COLOUR_CODE_NO_MATCH)).thenReturn(null);
         final Colour colour = referenceDataService.getColour(COLOUR_CODE_NO_MATCH);
+        verify(colourCache, times(1)).getColour(COLOUR_CODE_NO_MATCH);
         assertNull(colour);
+
 
     }
 
@@ -100,6 +105,7 @@ public class ReferenceDataServiceTest {
         size = buildSize();
         when(primarySizeCache.getSize(new SizeCacheKey(RANGE_CODE, SIZE_DESC_ID))).thenReturn(size);
         final Size size = referenceDataService.getPrimarySize(RANGE_CODE, SIZE_DESC_ID);
+        verify(primarySizeCache, times(1)).getSize(new SizeCacheKey(RANGE_CODE, SIZE_DESC_ID));
         assertSize(size);
     }
 
@@ -108,6 +114,7 @@ public class ReferenceDataServiceTest {
         ReferenceDataServiceImpl referenceDataService = new ReferenceDataServiceImpl(colourCache, primarySizeCache, secondarySizeCache);
         when(primarySizeCache.getSize(new SizeCacheKey(RANGE_CODE_NO_MATCH, SIZE_DESC_ID))).thenReturn(null);
         final Size size = referenceDataService.getPrimarySize(RANGE_CODE_NO_MATCH, SIZE_DESC_ID);
+        verify(primarySizeCache, times(1)).getSize(new SizeCacheKey(RANGE_CODE_NO_MATCH, SIZE_DESC_ID));
         assertNull(size);
     }
 
@@ -116,6 +123,7 @@ public class ReferenceDataServiceTest {
         ReferenceDataServiceImpl referenceDataService = new ReferenceDataServiceImpl(colourCache, primarySizeCache, secondarySizeCache);
         when(primarySizeCache.getSize(new SizeCacheKey(RANGE_CODE, SIZE_DESC_ID_NO_MATCH))).thenReturn(size);
         final Size size = referenceDataService.getPrimarySize(RANGE_CODE, SIZE_DESC_ID_NO_MATCH);
+        verify(primarySizeCache, times(1)).getSize(new SizeCacheKey(RANGE_CODE, SIZE_DESC_ID_NO_MATCH));
         assertNull(size);
     }
 
@@ -126,6 +134,7 @@ public class ReferenceDataServiceTest {
         size = buildSize();
         when(secondarySizeCache.getSize(new SizeCacheKey(RANGE_CODE, SIZE_DESC_ID ))).thenReturn(size);
         final Size size = referenceDataService.getSecondarySize(RANGE_CODE, SIZE_DESC_ID);
+        verify(secondarySizeCache, times(1)).getSize(new SizeCacheKey(RANGE_CODE, SIZE_DESC_ID));
         assertSize(size);
     }
 
@@ -134,6 +143,7 @@ public class ReferenceDataServiceTest {
         ReferenceDataServiceImpl referenceDataService = new ReferenceDataServiceImpl(colourCache, primarySizeCache, secondarySizeCache);
         when(secondarySizeCache.getSize(new SizeCacheKey(RANGE_CODE_NO_MATCH, SIZE_DESC_ID))).thenReturn(null);
         final Size size = referenceDataService.getSecondarySize(RANGE_CODE_NO_MATCH, SIZE_DESC_ID);
+        verify(secondarySizeCache, times(1)).getSize(new SizeCacheKey(RANGE_CODE_NO_MATCH, SIZE_DESC_ID));
         assertNull(size);
     }
 
@@ -142,6 +152,7 @@ public class ReferenceDataServiceTest {
         ReferenceDataServiceImpl referenceDataService = new ReferenceDataServiceImpl(colourCache, primarySizeCache, secondarySizeCache);
         when(secondarySizeCache.getSize(new SizeCacheKey(RANGE_CODE, SIZE_DESC_ID_NO_MATCH))).thenReturn(null);
         final Size size = referenceDataService.getSecondarySize(RANGE_CODE, SIZE_DESC_ID_NO_MATCH);
+        verify(secondarySizeCache, times(1)).getSize(new SizeCacheKey(RANGE_CODE, SIZE_DESC_ID_NO_MATCH));
         assertNull(size);
     }
 
