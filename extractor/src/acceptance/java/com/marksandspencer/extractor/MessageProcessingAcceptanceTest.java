@@ -103,12 +103,6 @@ public class MessageProcessingAcceptanceTest {
 
     private static final LocalDate DEFAULT_CREATED_ON = LocalDate.parse("20110217", DateTimeFormatter.BASIC_ISO_DATE);
 
-    private static final String CATEGORY_NAME = "SS001";
-
-    private static final String CATEGORY_DESC = "SS001_DESC";
-
-    private static final String CATEGORY_ID = "00001";
-
     private static final String COLOUR_CODE = "Y0";
 
     private static final String COLOUR_DESC_1 = "BLACK";
