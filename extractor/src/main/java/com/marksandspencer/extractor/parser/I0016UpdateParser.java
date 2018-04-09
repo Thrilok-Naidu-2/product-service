@@ -1023,10 +1023,10 @@ public class I0016UpdateParser {
                     colourDescriptions = colourReferenceData.getDescriptions().stream().map(this::createColourDescriptions).collect(Collectors.toList());
                     colour.setDescriptions(colourDescriptions);
                 } else {
-                    logger.warn("Colour Descriptions Reference Data is found for Colour Code: " + colourCode);
+                    logger.warn("Colour Descriptions Reference Data is not found for Colour Code: " + colourCode);
                 }
             } else {
-                logger.warn("Colour Reference Data is found for Colour Code: " + colourCode);
+                logger.warn("Colour Reference Data is not found for Colour Code: " + colourCode);
                 final ColourDescription colourDescription = new ColourDescription();
                 colourDescription.setDescription(LoggingConstants.STRING_NOT_DEFINED);
                 colourDescription.setLanguage(LANGUAGE_EN);
