@@ -14,6 +14,7 @@ import com.marksandspencer.extractor.domain.persistence.ProductPackEnums;
 import com.marksandspencer.extractor.domain.persistence.StoreDisplaySales;
 import com.marksandspencer.extractor.domain.persistence.Tax;
 import com.marksandspencer.extractor.domain.persistence.referencedata.ColourDescription;
+import com.marksandspencer.extractor.domain.persistence.referencedata.Size;
 import com.marksandspencer.extractor.domain.persistence.referencedata.SizeDescription;
 import com.marksandspencer.extractor.service.ReferenceDataService;
 import com.marksandspencer.extractor.util.I0016MessageCreator;
@@ -145,6 +146,19 @@ public class I0016UpdateParserTest {
 	private static final String SIZE_INDEX = "05";
 
 	private static final String SIZE_POSITION = "08";
+
+	private static final int SIZE_POSITION_REF_DATA = 8;
+
+	private static final String COLOUR_DESC_1 = "BLACK";
+
+	private static final String COLOUR_DESC_2 = "BLUE";
+
+	private static final String COLOUR_CODE = "Y0";
+
+	private static final String COLOUR_ID1 = "ID1";
+
+	private static final String COLOUR_ID2 = "ID2";
+
 
 	@Mock
 	ReferenceDataService referenceDataService;
@@ -505,70 +519,95 @@ public class I0016UpdateParserTest {
 	public void shouldGetPrimarySizeDescAndPosition() {
 		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
 		addSizeParameters(sapMessage);
-		final List<SizeDescription> sizeDescriptions = getDefaultSizeDescriptions();
-		final com.marksandspencer.extractor.domain.persistence.referencedata.Size size = getDefaultSize(sizeDescriptions);
+		com.marksandspencer.extractor.domain.persistence.referencedata.Size size = getDefaultSize();
 		when(referenceDataService.getPrimarySize(PRIMARY_SIZE_RANGE_CODE, PRIMARY_SIZE_DESC_ID)).thenReturn(size);
-
-		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
+		List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
 		assertThat(resultProductList.get(0).getSize().getPrimarySizeDesc(), is(SIZE_DESC_1));
-		assertThat(resultProductList.get(0).getSize().getPrimarySizePosition(), is(8));
+		assertThat(resultProductList.get(0).getSize().getPrimarySizePosition(), is(SIZE_POSITION_REF_DATA));
 	}
 
 	@Test
 	public void shouldGetSecondarySizeDescAndPosition() {
 		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
 		addSizeParameters(sapMessage);
-		final List<SizeDescription> sizeDescriptions = getDefaultSizeDescriptions();
-		final com.marksandspencer.extractor.domain.persistence.referencedata.Size size = getDefaultSize(sizeDescriptions);
+		com.marksandspencer.extractor.domain.persistence.referencedata.Size size = getDefaultSize();
 		when(referenceDataService.getSecondarySize(SECONDARY_SIZE_RANGE_CODE, SECONDARY_SIZE_DESC_ID )).thenReturn(size);
 		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
 		assertThat(resultProductList.get(0).getSize().getSecondarySizeDesc(), is(SIZE_DESC_1));
-		assertThat(resultProductList.get(0).getSize().getSecondarySizePosition(), is(8));
+		assertThat(resultProductList.get(0).getSize().getSecondarySizePosition(), is(SIZE_POSITION_REF_DATA));
 	}
 
 	@Test
-	public void shouldNotGetBothPrimaryAndSecondarySizeIfPrimarySizeRangeOrIndexIsNotGiven() {
+	public void shouldNotGetPrimarySizeIfPrimaryRangeIsNotGiven() {
 		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
 		final I0016Message.Article article = sapMessage.getPayload().getArticleHeader().getArticle().get(0);
 		addSizeParameters(sapMessage);
 		article.setPrimSizeRange(EMPTY_STRING);
-		final List<SizeDescription> sizeDescriptions = getDefaultSizeDescriptions();
-		final com.marksandspencer.extractor.domain.persistence.referencedata.Size size = getDefaultSize(sizeDescriptions);
+		com.marksandspencer.extractor.domain.persistence.referencedata.Size size = getDefaultSize();
 		when(referenceDataService.getPrimarySize(anyString(), anyString())).thenReturn(size);
 		when(referenceDataService.getSecondarySize(anyString(), anyString())).thenReturn(size);
 		List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
-		assertNull(resultProductList.get(0).getSize());
-		article.setPrimSizeRange(PRIMARY_SIZE_RANGE_CODE);
-		article.setPrimarySizeIndex(EMPTY_STRING);
-		resultProductList = i0016UpdateParser.parseMessage(sapMessage);
-		assertNull(resultProductList.get(0).getSize());
+		assertNull(resultProductList.get(0).getSize().getPrimarySizeDesc());
+		assertEquals(resultProductList.get(0).getSize().getPrimarySizePosition(), 0);
+		assertThat(resultProductList.get(0).getSize().getSecondarySizeDesc(), is(SIZE_DESC_1));
+		assertThat(resultProductList.get(0).getSize().getSecondarySizePosition(), is(SIZE_POSITION_REF_DATA));
 
 	}
 
 	@Test
-	public void shouldNotGetSecondarySizeIfSecondaryRangeOrIndexIsNotGiven() {
+	public void shouldNotGetPrimarySizeIfPrimaryIndexIsNotGiven() {
+		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
+		final I0016Message.Article article = sapMessage.getPayload().getArticleHeader().getArticle().get(0);
+		addSizeParameters(sapMessage);
+		article.setPrimarySizeIndex(EMPTY_STRING);
+		com.marksandspencer.extractor.domain.persistence.referencedata.Size size = getDefaultSize();
+		when(referenceDataService.getPrimarySize(anyString(), anyString())).thenReturn(size);
+		when(referenceDataService.getSecondarySize(anyString(), anyString())).thenReturn(size);
+		List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
+		assertNull(resultProductList.get(0).getSize().getPrimarySizeDesc());
+		assertEquals(resultProductList.get(0).getSize().getPrimarySizePosition(), 0);
+		assertThat(resultProductList.get(0).getSize().getSecondarySizeDesc(), is(SIZE_DESC_1));
+		assertThat(resultProductList.get(0).getSize().getSecondarySizePosition(), is(SIZE_POSITION_REF_DATA));
+
+	}
+
+	@Test
+	public void shouldNotGetSecondarySizeIfSecondaryRangeIsNotGiven() {
 		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
 		final I0016Message.Article article = sapMessage.getPayload().getArticleHeader().getArticle().get(0);
 		addSizeParameters(sapMessage);
 		article.setSecSizeRange(EMPTY_STRING);
-		final List<SizeDescription> sizeDescriptions = getDefaultSizeDescriptions();
-		final com.marksandspencer.extractor.domain.persistence.referencedata.Size size = getDefaultSize(sizeDescriptions);
+		com.marksandspencer.extractor.domain.persistence.referencedata.Size size = getDefaultSize();
+		when(referenceDataService.getPrimarySize(anyString(), anyString())).thenReturn(size);
 		when(referenceDataService.getSecondarySize(anyString(), anyString())).thenReturn(size);
 		List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
-		assertNull(article.getSecondarySizeDesc());
-		assertThat(resultProductList.get(0).getSize().getSecondarySizePosition(), is(0));
-		article.setSecSizeRange(SECONDARY_SIZE_RANGE_CODE);
+		assertThat(resultProductList.get(0).getSize().getPrimarySizeDesc(), is(SIZE_DESC_1));
+		assertThat(resultProductList.get(0).getSize().getPrimarySizePosition(), is(SIZE_POSITION_REF_DATA));
+		assertNull(resultProductList.get(0).getSize().getSecondarySizeDesc());
+		assertNull(resultProductList.get(0).getSize().getSecondarySizePosition());
+
+	}
+
+	@Test
+	public void shouldNotGetSecondarySizeIfSecondaryIndexIsNotGiven() {
+		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
+		final I0016Message.Article article = sapMessage.getPayload().getArticleHeader().getArticle().get(0);
+		addSizeParameters(sapMessage);
 		article.setSecondarySizeIndex(EMPTY_STRING);
-		resultProductList = i0016UpdateParser.parseMessage(sapMessage);
-		assertNull(article.getSecondarySizeDesc());
-		assertThat(resultProductList.get(0).getSize().getSecondarySizePosition(), is(0));
+		com.marksandspencer.extractor.domain.persistence.referencedata.Size size = getDefaultSize();
+		when(referenceDataService.getPrimarySize(anyString(), anyString())).thenReturn(size);
+		when(referenceDataService.getSecondarySize(anyString(), anyString())).thenReturn(size);
+		List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
+		assertThat(resultProductList.get(0).getSize().getPrimarySizeDesc(), is(SIZE_DESC_1));
+		assertThat(resultProductList.get(0).getSize().getPrimarySizePosition(), is(SIZE_POSITION_REF_DATA));
+		assertNull(resultProductList.get(0).getSize().getSecondarySizeDesc());
+		assertNull(resultProductList.get(0).getSize().getSecondarySizePosition());
 
 	}
 
 	@Test
 	public void shouldSetDefaultPrimarySizeValuesIfNoPrimaryReferenceDataFound() {
 		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
-		final I0016Message.Article article = sapMessage.getPayload().getArticleHeader().getArticle().get(0);
 		addSizeParameters(sapMessage);
 		when(referenceDataService.getPrimarySize(PRIMARY_SIZE_RANGE_CODE, PRIMARY_SIZE_DESC_ID)).thenReturn(null);
 		List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
@@ -580,50 +619,49 @@ public class I0016UpdateParserTest {
 	@Test
 	public void shouldNotSetSecondarySizeIfNoSecondarySizeReferenceDataFound() {
 		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
-		final I0016Message.Article article = sapMessage.getPayload().getArticleHeader().getArticle().get(0);
 		addSizeParameters(sapMessage);
 		when(referenceDataService.getSecondarySize(SECONDARY_SIZE_RANGE_CODE, SECONDARY_SIZE_DESC_ID )).thenReturn(null);
 		List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
 		assertNull(resultProductList.get(0).getSize().getSecondarySizeDesc());
-		assertThat(resultProductList.get(0).getSize().getSecondarySizePosition(), is(0));
+		assertNull(resultProductList.get(0).getSize().getSecondarySizePosition());
 
 	}
 
 	@Test
 	public void shouldSetDefaultSizeDescIfNoPrimaryReferenceDescriptionDataFoundForLanguageEN() {
 		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
-		final I0016Message.Article article = sapMessage.getPayload().getArticleHeader().getArticle().get(0);
 		addSizeParameters(sapMessage);
-		final SizeDescription sizeDescription = new SizeDescription(LANGUAGE_FR, SIZE_DESC_1, SIZE_DESC_ID_1);
-		final com.marksandspencer.extractor.domain.persistence.referencedata.Size sizeRef = getDefaultSize(asList(sizeDescription));
+		com.marksandspencer.extractor.domain.persistence.referencedata.Size sizeRef = getDefaultSizeWithSingleSizeDescription();
 		when(referenceDataService.getPrimarySize(PRIMARY_SIZE_RANGE_CODE, PRIMARY_SIZE_DESC_ID)).thenReturn(sizeRef);
 		List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
 		assertThat(resultProductList.get(0).getSize().getPrimarySizeDesc(), is(LoggingConstants.STRING_NOT_DEFINED));
-		assertThat(resultProductList.get(0).getSize().getPrimarySizePosition(), is(8));
+		assertThat(resultProductList.get(0).getSize().getPrimarySizePosition(), is(SIZE_POSITION_REF_DATA));
 
 	}
 
 	@Test
-	public void shouldSetDefaultSizeDescIfNoSecondaryReferenceDescriptionDataFoundForLanguageEN() {
+	public void shouldNotSetSizeDescIfNoSecondaryReferenceDescriptionDataFoundForLanguageEN() {
 		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
-		final I0016Message.Article article = sapMessage.getPayload().getArticleHeader().getArticle().get(0);
 		addSizeParameters(sapMessage);
-		final SizeDescription sizeDescription = new SizeDescription(LANGUAGE_FR, SIZE_DESC_2, SIZE_DESC_ID_2);
-		final com.marksandspencer.extractor.domain.persistence.referencedata.Size sizeRef = getDefaultSize(asList(sizeDescription));
+		com.marksandspencer.extractor.domain.persistence.referencedata.Size sizeRef = getDefaultSizeWithSingleSizeDescription();
 		when(referenceDataService.getSecondarySize(SECONDARY_SIZE_RANGE_CODE, SECONDARY_SIZE_DESC_ID)).thenReturn(sizeRef);
 		List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
-		assertThat(resultProductList.get(0).getSize().getSecondarySizeDesc(), is(LoggingConstants.STRING_NOT_DEFINED));
-		assertThat(resultProductList.get(0).getSize().getSecondarySizePosition(), is(8));
+		assertNull(resultProductList.get(0).getSize().getSecondarySizeDesc());
+		assertThat(resultProductList.get(0).getSize().getSecondarySizePosition(), is(SIZE_POSITION_REF_DATA));
 
 	}
 
 
-	private List<SizeDescription> getDefaultSizeDescriptions() {
-		return asList(new SizeDescription(LANGUAGE_EN, SIZE_DESC_1, SIZE_DESC_ID_1), new SizeDescription(LANGUAGE_FR, SIZE_DESC_2, SIZE_DESC_ID_2));
+	private com.marksandspencer.extractor.domain.persistence.referencedata.Size getDefaultSize() {
+		List<SizeDescription> sizeDescriptions = asList(new SizeDescription(LANGUAGE_EN, SIZE_DESC_1, SIZE_DESC_ID_1), new SizeDescription(LANGUAGE_FR, SIZE_DESC_2, SIZE_DESC_ID_2));
+		Size size = new com.marksandspencer.extractor.domain.persistence.referencedata.Size(SIZE_INDEX, SIZE_POSITION, sizeDescriptions);
+		return size;
 	}
 
-	private com.marksandspencer.extractor.domain.persistence.referencedata.Size getDefaultSize(final List<SizeDescription> sizeDescriptions) {
-		return new com.marksandspencer.extractor.domain.persistence.referencedata.Size(SIZE_INDEX, SIZE_POSITION, sizeDescriptions);
+	private com.marksandspencer.extractor.domain.persistence.referencedata.Size getDefaultSizeWithSingleSizeDescription() {
+		List<SizeDescription> sizeDescriptions = asList(new SizeDescription(LANGUAGE_FR, SIZE_DESC_2, SIZE_DESC_ID_2));
+		Size size = new com.marksandspencer.extractor.domain.persistence.referencedata.Size(SIZE_INDEX, SIZE_POSITION, sizeDescriptions);
+		return size;
 	}
 
 	@Test
@@ -1658,8 +1696,8 @@ public class I0016UpdateParserTest {
 	public void shouldNotSetColourDescriptionsIfColourCodeNotAvailable() {
 		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
 		final I0016Message.Article article = sapMessage.getPayload().getArticleHeader().getArticle().get(0);
-		article.setColourCode("");
-		article.setColourDesc(("BLACK"));
+		article.setColourCode(EMPTY_STRING);
+		article.setColourDesc((COLOUR_DESC_1));
 
 		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
 		assertNull(resultProductList.get(0).getColours());
@@ -1670,20 +1708,22 @@ public class I0016UpdateParserTest {
 	public void shouldSetColourDescriptionsIfColourCodeAvailable() {
 		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
 		final I0016Message.Article article = sapMessage.getPayload().getArticleHeader().getArticle().get(0);
-		article.setColourCode("Y0");
+		article.setColourCode(COLOUR_CODE);
 
-		final com.marksandspencer.extractor.domain.persistence.referencedata.Colour colourRef = new com.marksandspencer.extractor.domain.persistence.referencedata.Colour("Y0", asList(new ColourDescription(LANGUAGE_EN, "BLACK", "ID1"), new ColourDescription(LANGUAGE_FR, "BLUE", "ID2")));
+		ColourDescription colourDescription1 = new ColourDescription(LANGUAGE_EN, COLOUR_DESC_1, COLOUR_ID1);
+		ColourDescription colourDescription2 = new ColourDescription(LANGUAGE_FR, COLOUR_DESC_2, COLOUR_ID2);
+		final com.marksandspencer.extractor.domain.persistence.referencedata.Colour colourRef = new com.marksandspencer.extractor.domain.persistence.referencedata.Colour(COLOUR_CODE, asList(colourDescription1, colourDescription2));
 		when(referenceDataService.getColour(anyString())).thenReturn(colourRef);
 
 		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
 		final Colour colour = resultProductList.get(0).getColours().get(0);
 
 		assertThat(colour.getChart(), is(ProductEnums.ColourChart.MANDS));
-		assertThat(colour.getCode(), is("Y0"));
+		assertThat(colour.getCode(), is(COLOUR_CODE));
 		assertThat(colour.getDescriptions().size(), is(2));
-		assertThat(colour.getDescriptions().get(0).getDescription(), is("BLACK"));
+		assertThat(colour.getDescriptions().get(0).getDescription(), is(COLOUR_DESC_1));
 		assertThat(colour.getDescriptions().get(0).getLanguage(), is(LANGUAGE_EN));
-		assertThat(colour.getDescriptions().get(1).getDescription(), is("BLUE"));
+		assertThat(colour.getDescriptions().get(1).getDescription(), is(COLOUR_DESC_2));
 		assertThat(colour.getDescriptions().get(1).getLanguage(), is(LANGUAGE_FR));
 	}
 

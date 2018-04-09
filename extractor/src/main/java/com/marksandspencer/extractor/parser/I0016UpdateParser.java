@@ -769,10 +769,6 @@ public class I0016UpdateParser {
         final String secSizeRange = article.getSecSizeRange();
         final String secSizeIndex = article.getSecondarySizeIndex();
 
-        if (StringUtils.isBlank(primSizeRange) || StringUtils.isBlank(primSizeIndex)) {
-            return null;
-        }
-
         final Product.Size size = new Product.Size();
         setPrimarySize(size, primSizeRange, primSizeIndex);
         setSecondarySize(size, secSizeRange, secSizeIndex);
@@ -781,19 +777,25 @@ public class I0016UpdateParser {
     }
 
     private void setPrimarySize(final Product.Size size, final String primSizeRange, String primSizeIndex) {
-        com.marksandspencer.extractor.domain.persistence.referencedata.Size  primarySizeRefData = referenceDataService.getPrimarySize(primSizeRange, primSizeIndex);
-        if (primarySizeRefData != null) {
-            size.setPrimarySizePosition(convertToInteger(primarySizeRefData.getPosition()));
-            com.marksandspencer.extractor.domain.persistence.referencedata.SizeDescription primarySizeDescRefData  = primarySizeRefData.getDescriptions().stream().filter(desc -> desc.getLanguage().equals(LANGUAGE_EN)).findFirst().orElse(null);
-            if (primarySizeDescRefData != null) {
-                size.setPrimarySizeDesc(primarySizeDescRefData.getDescription());
+
+        if (StringUtils.isNotBlank(primSizeRange) && StringUtils.isNotBlank(primSizeIndex)) {
+            com.marksandspencer.extractor.domain.persistence.referencedata.Size  primarySizeRefData = referenceDataService.getPrimarySize(primSizeRange, primSizeIndex);
+            if (primarySizeRefData != null) {
+                size.setPrimarySizePosition(convertToInteger(primarySizeRefData.getPosition()));
+                com.marksandspencer.extractor.domain.persistence.referencedata.SizeDescription primarySizeDescRefData  = getSizeDescription(primarySizeRefData);
+                if (primarySizeDescRefData != null) {
+                    size.setPrimarySizeDesc((String) commonUtils.requiredFieldConversion(primarySizeDescRefData.getDescription(), "description"));
+                } else {
+                    logger.warn("Primary Size Description reference Data is not found for Range: " + primSizeRange + " and Index: " + primSizeIndex);
+                    size.setPrimarySizeDesc(LoggingConstants.STRING_NOT_DEFINED);
+                }
             } else {
+                logger.warn("Primary Size reference Data is not found for Range: " + primSizeRange + " and Index: " + primSizeIndex);
                 size.setPrimarySizeDesc(LoggingConstants.STRING_NOT_DEFINED);
+                size.setPrimarySizePosition(LoggingConstants.INT_NOT_DEFINED);
             }
-        } else {
-            size.setPrimarySizeDesc(LoggingConstants.STRING_NOT_DEFINED);
-            size.setPrimarySizePosition(LoggingConstants.INT_NOT_DEFINED);
         }
+
     }
 
     private void setSecondarySize(final Product.Size size, final String secSizeRange, String secSizeIndex) {
@@ -801,14 +803,22 @@ public class I0016UpdateParser {
             com.marksandspencer.extractor.domain.persistence.referencedata.Size  secondarySizeRefData = referenceDataService.getSecondarySize(secSizeRange, secSizeIndex);
             if (secondarySizeRefData != null) {
                 size.setSecondarySizePosition(convertToInteger(secondarySizeRefData.getPosition()));
-                com.marksandspencer.extractor.domain.persistence.referencedata.SizeDescription secondarySizeDescReferenceData  = secondarySizeRefData.getDescriptions().stream().filter(desc -> desc.getLanguage().equals(LANGUAGE_EN)).findFirst().orElse(null);
+                com.marksandspencer.extractor.domain.persistence.referencedata.SizeDescription secondarySizeDescReferenceData  = getSizeDescription(secondarySizeRefData);
                 if (secondarySizeDescReferenceData != null) {
-                    size.setSecondarySizeDesc(secondarySizeDescReferenceData.getDescription());
+                    size.setSecondarySizeDesc(StringUtils.isNotBlank(secondarySizeDescReferenceData.getDescription()) ? secondarySizeDescReferenceData.getDescription() : null);
                 } else {
-                    size.setSecondarySizeDesc(LoggingConstants.STRING_NOT_DEFINED);
+                    logger.warn("Secondary Size Description reference Data is not found for Range: " + secSizeRange + " and Index: " + secSizeIndex);
                 }
+            } else {
+                logger.warn("Secondary Size reference Data is not found for Range: " + secSizeRange + " and Index: " + secSizeIndex);
             }
         }
+    }
+
+    private com.marksandspencer.extractor.domain.persistence.referencedata.SizeDescription getSizeDescription(final com.marksandspencer.extractor.domain.persistence.referencedata.Size sizeReference) {
+
+        return sizeReference.getDescriptions() != null ?  sizeReference.getDescriptions().stream().filter(desc -> LANGUAGE_EN.equals(desc.getLanguage())).findFirst().orElse(null) : null;
+
     }
 
     private boolean isArticleToUpdate(final I0016Message.Article article) {
@@ -1012,8 +1022,11 @@ public class I0016UpdateParser {
                 if (notEmptyCollection(colourReferenceData.getDescriptions())) {
                     colourDescriptions = colourReferenceData.getDescriptions().stream().map(this::createColourDescriptions).collect(Collectors.toList());
                     colour.setDescriptions(colourDescriptions);
+                } else {
+                    logger.warn("Colour Descriptions Reference Data is found for Colour Code: " + colourCode);
                 }
             } else {
+                logger.warn("Colour Reference Data is found for Colour Code: " + colourCode);
                 final ColourDescription colourDescription = new ColourDescription();
                 colourDescription.setDescription(LoggingConstants.STRING_NOT_DEFINED);
                 colourDescription.setLanguage(LANGUAGE_EN);
@@ -1040,7 +1053,7 @@ public class I0016UpdateParser {
         }
         final LegacySize legacySize = new LegacySize();
         legacySize.setPrimarySizeRange((String) commonUtils.requiredFieldConversion(article.getPrimSizeRange(), "PrimSizeRange"));
-        legacySize.setPrimarySizeIndex((Integer) commonUtils.requiredFieldConversion(article.getPrimarySizeIndex(), "PrimSizeIndex", Integer.class));
+        legacySize.setPrimarySizeIndex(convertToInteger(article.getPrimarySizeIndex()));
         legacySize.setSecondarySizeRange(StringUtils.isNotBlank(article.getSecSizeRange()) ? article.getSecSizeRange() : null);
 
         if (StringUtils.isNotBlank(article.getSecondarySizeIndex())) {

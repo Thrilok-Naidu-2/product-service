@@ -20,7 +20,6 @@ import com.marksandspencer.extractor.repository.PrimarySizeRepository;
 import com.marksandspencer.extractor.repository.ProductPackRepository;
 import com.marksandspencer.extractor.repository.ProductRepository;
 import com.marksandspencer.extractor.repository.SecondarySizeRepository;
-import com.marksandspencer.extractor.service.ReferenceDataService;
 import com.marksandspencer.utils.files.FileUtils;
 import com.netflix.hystrix.Hystrix;
 import org.junit.After;
@@ -29,7 +28,6 @@ import org.junit.BeforeClass;
 import org.junit.ClassRule;
 import org.junit.Test;
 import org.junit.runner.RunWith;
-import org.mockito.Mock;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -157,9 +155,6 @@ public class MessageProcessingAcceptanceTest {
     private static final String LANGUAGE_EN = "EN";
 
     private static final String LANGUAGE_FR = "FR";
-
-    @Mock
-    ReferenceDataService referenceDataService;
 
     @BeforeClass
     public static void setUpBeforeClass() throws Exception {
@@ -387,7 +382,7 @@ public class MessageProcessingAcceptanceTest {
         assertEquals("Leg lengths", size.getPrimarySizeDesc());
         assertEquals(7, size.getPrimarySizePosition());
         assertEquals("Leg lengths Secondary", size.getSecondarySizeDesc());
-        assertEquals(8, size.getSecondarySizePosition());
+        assertEquals(Integer.valueOf(8), size.getSecondarySizePosition());
         assertEquals("R2", legacySize.getPrimarySizeRange());
         assertEquals(2, legacySize.getPrimarySizeIndex());
         assertEquals("P2", legacySize.getSecondarySizeRange());

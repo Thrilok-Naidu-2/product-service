@@ -13,13 +13,11 @@ import org.springframework.stereotype.Service;
 @Service
 public class ReferenceDataServiceImpl implements ReferenceDataService {
 
-    private ColourCache colourCache;
+    private final ColourCache colourCache;
 
-    private PrimarySizeCache primarySizeCache;
+    private final PrimarySizeCache primarySizeCache;
 
-    private SecondarySizeCache secondarySizeCache;
-
-    public ReferenceDataServiceImpl() {}
+    private final SecondarySizeCache secondarySizeCache;
 
     @Autowired
     public ReferenceDataServiceImpl(final ColourCache colourCache, final PrimarySizeCache primarySizeCache, final SecondarySizeCache secondarySizeCache) {

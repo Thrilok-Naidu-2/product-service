@@ -10,25 +10,22 @@ import com.marksandspencer.extractor.domain.persistence.referencedata.SizeCacheK
 import com.marksandspencer.extractor.domain.persistence.referencedata.SizeDescription;
 import com.marksandspencer.extractor.service.impl.ReferenceDataServiceImpl;
 import org.junit.Test;
+import org.junit.runner.RunWith;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.runners.MockitoJUnitRunner;
 
 import java.util.List;
 
 import static java.util.Arrays.asList;
-import static org.hamcrest.CoreMatchers.is;
-import static org.junit.Assert.assertThat;
-import static org.mockito.Mockito.mock;
-import static org.mockito.Mockito.times;
-import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
-import static org.junit.Assert.assertNotNull;
-import static org.junit.Assert.assertNull;
+import static org.junit.Assert.assertEquals;
 
+@RunWith(MockitoJUnitRunner.class)
 public class ReferenceDataServiceTest {
 
     private static final String COLOUR_CODE = "Y0";
-
-    private static final String COLOUR_CODE_NO_MATCH = "Y1";
 
     private static final String COLOUR_DESC_1 = "BLACK";
 
@@ -54,120 +51,49 @@ public class ReferenceDataServiceTest {
 
     private static final String SIZE_DESC_ID_1 = "000001";
 
-    private static final String RANGE_CODE_NO_MATCH = "R3";
+    @Mock
+    private ColourCache colourCache;
 
-    private static final String SIZE_DESC_ID_NO_MATCH = "XX";
+    @Mock
+    private PrimarySizeCache primarySizeCache;
 
-    private final ColourCache colourCache = mock(ColourCache.class);
+    @Mock
+    private SecondarySizeCache secondarySizeCache;
 
-    private final PrimarySizeCache primarySizeCache = mock(PrimarySizeCache.class);
+    @InjectMocks
+    private ReferenceDataServiceImpl referenceDataService;
 
-    private final SecondarySizeCache secondarySizeCache = mock(SecondarySizeCache.class);
-
-    private Size size;
 
     @Test
     public void shouldGetColourCacheForValidColourCode() {
-
-        ReferenceDataServiceImpl refData = new ReferenceDataServiceImpl(colourCache, primarySizeCache, secondarySizeCache);
-        final Colour colourRef = new com.marksandspencer.extractor.domain.persistence.referencedata.Colour(COLOUR_CODE, getDefaultColourDescriptions());
+        Colour colourRef = getDefaultColour();
         when(colourCache.getColour(COLOUR_CODE)).thenReturn(colourRef);
-        final Colour colour = refData.getColour(COLOUR_CODE);
-
-        verify(colourCache, times(1)).getColour(COLOUR_CODE);
-        assertNotNull(colour);
-        assertThat(colour.getCode(), is(COLOUR_CODE));
-        assertThat(colour.getDescriptions().size(), is(2));
-        assertThat( colour.getDescriptions().get(0).getDescription(), is(COLOUR_DESC_1));
-        assertThat( colour.getDescriptions().get(0).getId(), is(COLOUR_ID_1));
-        assertThat( colour.getDescriptions().get(0).getLanguage(), is(LANGUAGE_EN));
-        assertThat( colour.getDescriptions().get(1).getDescription(), is(COLOUR_DESC_2));
-        assertThat( colour.getDescriptions().get(1).getId(), is(COLOUR_ID_2));
-        assertThat( colour.getDescriptions().get(1).getLanguage(), is(LANGUAGE_FR));
-
-    }
-
-    @Test
-    public void shouldNotGetColourCacheForUnMatchingColourCode() {
-
-        ReferenceDataServiceImpl referenceDataService = new ReferenceDataServiceImpl(colourCache, primarySizeCache, secondarySizeCache);
-        when(colourCache.getColour(COLOUR_CODE_NO_MATCH)).thenReturn(null);
-        final Colour colour = referenceDataService.getColour(COLOUR_CODE_NO_MATCH);
-        verify(colourCache, times(1)).getColour(COLOUR_CODE_NO_MATCH);
-        assertNull(colour);
-
+        Colour colour = referenceDataService.getColour(COLOUR_CODE);
+        assertEquals(colour, colourRef);
 
     }
 
     @Test
     public void shouldGetPrimarySizeCache() {
-        ReferenceDataServiceImpl referenceDataService = new ReferenceDataServiceImpl(colourCache, primarySizeCache, secondarySizeCache);
-        size = buildSize();
-        when(primarySizeCache.getSize(new SizeCacheKey(RANGE_CODE, SIZE_DESC_ID))).thenReturn(size);
-        final Size size = referenceDataService.getPrimarySize(RANGE_CODE, SIZE_DESC_ID);
-        verify(primarySizeCache, times(1)).getSize(new SizeCacheKey(RANGE_CODE, SIZE_DESC_ID));
-        assertSize(size);
+        Size sizeRef = buildSize();
+        when(primarySizeCache.getSize(new SizeCacheKey(RANGE_CODE, SIZE_DESC_ID))).thenReturn(sizeRef);
+        Size size = referenceDataService.getPrimarySize(RANGE_CODE, SIZE_DESC_ID);
+        assertEquals(size, sizeRef);
     }
 
-    @Test
-    public void shouldNotGetPrimarySizeCacheForUnMatchingRangeCode() {
-        ReferenceDataServiceImpl referenceDataService = new ReferenceDataServiceImpl(colourCache, primarySizeCache, secondarySizeCache);
-        when(primarySizeCache.getSize(new SizeCacheKey(RANGE_CODE_NO_MATCH, SIZE_DESC_ID))).thenReturn(null);
-        final Size size = referenceDataService.getPrimarySize(RANGE_CODE_NO_MATCH, SIZE_DESC_ID);
-        verify(primarySizeCache, times(1)).getSize(new SizeCacheKey(RANGE_CODE_NO_MATCH, SIZE_DESC_ID));
-        assertNull(size);
-    }
-
-    @Test
-    public void shouldNotGetPrimarySizeCacheForUnMatchingSizeDescId() {
-        ReferenceDataServiceImpl referenceDataService = new ReferenceDataServiceImpl(colourCache, primarySizeCache, secondarySizeCache);
-        when(primarySizeCache.getSize(new SizeCacheKey(RANGE_CODE, SIZE_DESC_ID_NO_MATCH))).thenReturn(size);
-        final Size size = referenceDataService.getPrimarySize(RANGE_CODE, SIZE_DESC_ID_NO_MATCH);
-        verify(primarySizeCache, times(1)).getSize(new SizeCacheKey(RANGE_CODE, SIZE_DESC_ID_NO_MATCH));
-        assertNull(size);
-    }
 
     @Test
     public void shouldGetSecondarySizeCache() {
-
-        ReferenceDataServiceImpl referenceDataService = new ReferenceDataServiceImpl(colourCache, primarySizeCache, secondarySizeCache);
-        size = buildSize();
-        when(secondarySizeCache.getSize(new SizeCacheKey(RANGE_CODE, SIZE_DESC_ID ))).thenReturn(size);
-        final Size size = referenceDataService.getSecondarySize(RANGE_CODE, SIZE_DESC_ID);
-        verify(secondarySizeCache, times(1)).getSize(new SizeCacheKey(RANGE_CODE, SIZE_DESC_ID));
-        assertSize(size);
+        Size sizeRef = buildSize();
+        when(secondarySizeCache.getSize(new SizeCacheKey(RANGE_CODE, SIZE_DESC_ID ))).thenReturn(sizeRef);
+        Size size = referenceDataService.getSecondarySize(RANGE_CODE, SIZE_DESC_ID);
+        assertEquals(size, sizeRef);
     }
 
-    @Test
-    public void shouldNotGetSecondarySizeCacheForUnMatchingRangeCode() {
-        ReferenceDataServiceImpl referenceDataService = new ReferenceDataServiceImpl(colourCache, primarySizeCache, secondarySizeCache);
-        when(secondarySizeCache.getSize(new SizeCacheKey(RANGE_CODE_NO_MATCH, SIZE_DESC_ID))).thenReturn(null);
-        final Size size = referenceDataService.getSecondarySize(RANGE_CODE_NO_MATCH, SIZE_DESC_ID);
-        verify(secondarySizeCache, times(1)).getSize(new SizeCacheKey(RANGE_CODE_NO_MATCH, SIZE_DESC_ID));
-        assertNull(size);
-    }
-
-    @Test
-    public void shouldNotGetSecondarySizeCacheForUnMatchingSizeDescId() {
-        ReferenceDataServiceImpl referenceDataService = new ReferenceDataServiceImpl(colourCache, primarySizeCache, secondarySizeCache);
-        when(secondarySizeCache.getSize(new SizeCacheKey(RANGE_CODE, SIZE_DESC_ID_NO_MATCH))).thenReturn(null);
-        final Size size = referenceDataService.getSecondarySize(RANGE_CODE, SIZE_DESC_ID_NO_MATCH);
-        verify(secondarySizeCache, times(1)).getSize(new SizeCacheKey(RANGE_CODE, SIZE_DESC_ID_NO_MATCH));
-        assertNull(size);
-    }
-
-    private List<ColourDescription> getDefaultColourDescriptions() {
-        return asList(new ColourDescription(LANGUAGE_EN, COLOUR_DESC_1, COLOUR_ID_1), new ColourDescription(LANGUAGE_FR, COLOUR_DESC_2,  COLOUR_ID_2) );
-    }
-
-    private void assertSize(final Size size) {
-        assertNotNull(size);
-        assertThat(size.getIndex(), is(SIZE_INDEX));
-        assertThat(size.getPosition(), is(SIZE_POSITION));
-        assertThat(size.getDescriptions().get(0).getDescription(), is(SIZE_DESC));
-        assertThat(size.getDescriptions().get(0).getLanguage(), is(LANGUAGE_EN));
-        assertThat(size.getDescriptions().get(0).getId(), is(SIZE_DESC_ID_1));
-
+    private Colour getDefaultColour() {
+        List<ColourDescription> colourDescs = asList(new ColourDescription(LANGUAGE_EN, COLOUR_DESC_1, COLOUR_ID_1), new ColourDescription(LANGUAGE_FR, COLOUR_DESC_2,  COLOUR_ID_2));
+        Colour colour = new com.marksandspencer.extractor.domain.persistence.referencedata.Colour(COLOUR_CODE, colourDescs);
+        return colour;
     }
 
     private Size buildSize() {
