@@ -77,18 +77,25 @@ public class ColoursAcceptanceTest extends AbstractReferenceDataAcceptanceTest<C
     public void shouldNotProcessMessageWithOnlyUnknownDocType() throws Exception {
         sendAndProcess(I0022_COLOUR_UNKNOWN_TYPE);
         assertNoDataSaved();
+
+        stopResendingErroredMessages();
     }
 
     @Test
     public void shouldNotProcessMessageWithAdditionalUnknownDocType() throws Exception {
+
         sendAndProcess(I0022_COLOUR_DEFAULT_WITH_UNKNOWN_TYPE);
         assertNoDataSaved();
-    }
+
+        stopResendingErroredMessages();
+	}
 
     @Test
     public void shouldNotProcessMessageWithMixedKnownDocType() throws Exception {
         sendAndProcess(I0022_COLOUR_DEFAULT_WITH_MIXED_TYPE);
         assertNoDataSaved();
+
+        stopResendingErroredMessages();
     }
 
     @Test

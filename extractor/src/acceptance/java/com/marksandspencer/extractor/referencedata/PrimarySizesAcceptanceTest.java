@@ -77,18 +77,24 @@ public class PrimarySizesAcceptanceTest extends AbstractReferenceDataAcceptanceT
     public void shouldNotProcessMessageWithOnlyUnknownDocType() throws Exception {
         sendAndProcess(I0022_PRIMARY_SIZE_UNKNOWN_TYPE);
         assertNoDataSaved();
+
+        stopResendingErroredMessages();
     }
 
     @Test
     public void shouldNotProcessMessageWithAdditionalUnknownDocType() throws Exception {
         sendAndProcess(I0022_PRIMARY_SIZE_DEFAULT_WITH_UNKNOWN_TYPE);
         assertNoDataSaved();
+
+        stopResendingErroredMessages();
     }
 
     @Test
     public void shouldNotProcessMessageWithMixedKnownDocType() throws Exception {
         sendAndProcess(I0022_PRIMARY_SIZE_DEFAULT_WITH_MIXED_TYPE);
         assertNoDataSaved();
+
+        stopResendingErroredMessages();
     }
 
     @Test
