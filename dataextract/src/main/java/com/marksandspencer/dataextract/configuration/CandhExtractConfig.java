@@ -18,6 +18,7 @@ import com.marksandspencer.dataextract.service.DataExtractStatusHelper;
 import com.marksandspencer.dataextract.service.FailSafeChunkExtractor;
 import com.marksandspencer.dataextract.service.FailSafeDataExtractStatusHelper;
 import com.marksandspencer.dataextract.service.impl.DataExtractServiceImpl;
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -30,7 +31,7 @@ public class CandhExtractConfig {
 	//This is a global name that needs to be unique across all services.
 	public static final String EXTRACT_STATUS_RECORD_NAME = "candhproduct";
 
-	@Bean
+	@Bean("candhExtractBlobContext")
 	public DataExtractBlobContext candhExtractBlobContext(@Value("${storage.blob.resourceContext.candhExtract.blobName}") String blobName,
 											  			@Value("${storage.blob.resourceContext.candhExtract.storageAccessPolicyName}") String storageAccessPolicyName,
 											  			@Value("${storage.blob.resourceContext.candhExtract.containerName}") String containerName,
@@ -38,9 +39,22 @@ public class CandhExtractConfig {
 		return new DataExtractBlobContext(blobName, storageAccessPolicyName, containerName, processingConfig);
 	}
 
-	@Bean
-	public BlobManager candhExtractBlobManager(CloudBlobService cloudBlobService, BlobContext candhExtractBlobContext) {
+	@Bean("candhExtractZippedBlobContext")
+	public DataExtractBlobContext candhExtractZippedBlobContext(@Value("${storage.blob.resourceContext.candhExtract.blobNameZipped}") String blobName,
+	                                                      @Value("${storage.blob.resourceContext.candhExtract.storageAccessPolicyName}") String storageAccessPolicyName,
+	                                                      @Value("${storage.blob.resourceContext.candhExtract.containerName}") String containerName,
+	                                                      CandhExtractProcessingConfig processingConfig) {
+		return new DataExtractBlobContext(blobName, storageAccessPolicyName, containerName, processingConfig);
+	}
+
+	@Bean("candhExtractBlobManager")
+	public BlobManager candhExtractBlobManager(CloudBlobService cloudBlobService, @Qualifier("candhExtractBlobContext") BlobContext candhExtractBlobContext) {
 		return new BlobManager(cloudBlobService, candhExtractBlobContext);
+	}
+
+	@Bean("candhExtractZippedBlobManager")
+	public BlobManager candhExtractZippedBlobManager(CloudBlobService cloudBlobService, @Qualifier("candhExtractZippedBlobContext") BlobContext candhExtractZippedBlobContext) {
+		return new BlobManager(cloudBlobService, candhExtractZippedBlobContext);
 	}
 
 	@Bean
@@ -54,8 +68,10 @@ public class CandhExtractConfig {
 	}
 
 	@Bean
-	public ResponseBuilder candhExtractResponseBuilder(DataExtractTimeUtils candhExtractDataExtractTimeUtils, BlobManager candhExtractBlobManager) {
-		return new ResponseBuilder(candhExtractDataExtractTimeUtils, candhExtractBlobManager);
+	public ResponseBuilder candhExtractResponseBuilder(DataExtractTimeUtils candhExtractDataExtractTimeUtils,
+	                                                   @Qualifier("candhExtractBlobManager") BlobManager candhExtractBlobManager,
+	                                                   @Qualifier("candhExtractZippedBlobManager") BlobManager candhExtractZippedBlobManager) {
+		return new ResponseBuilder(candhExtractDataExtractTimeUtils, candhExtractBlobManager, candhExtractZippedBlobManager);
 	}
 
 	@Bean
@@ -96,13 +112,16 @@ public class CandhExtractConfig {
 
 	@Bean
 	public ChunkedAsyncExtractor<Product> candhExtractChunkedAsyncExtractor(
-			BlobManager candhExtractBlobManager,
+			@Qualifier("candhExtractBlobManager")
+					BlobManager candhExtractBlobManager,
+			@Qualifier("candhExtractZippedBlobManager")
+					BlobManager candhExtractZippedBlobManager,
 			FailSafeDataExtractStatusHelper candhExtractFailSafeDataExtractStatusHelper,
 			DataExtractUtils candhExtractDataExtractUtils,
 			Chunker<Product> candhExtractChunker,
 			FailSafeChunkExtractor<Product> candhExtractFailSafeChunkExtractor,
 			CandhExtractProcessingConfig processingConfig) {
-		return new ChunkedAsyncExtractor<>(candhExtractBlobManager, candhExtractFailSafeDataExtractStatusHelper, candhExtractDataExtractUtils, candhExtractChunker, candhExtractFailSafeChunkExtractor, processingConfig);
+		return new ChunkedAsyncExtractor<>(candhExtractBlobManager, candhExtractZippedBlobManager, candhExtractFailSafeDataExtractStatusHelper, candhExtractDataExtractUtils, candhExtractChunker, candhExtractFailSafeChunkExtractor, processingConfig);
 	}
 
 	@Bean

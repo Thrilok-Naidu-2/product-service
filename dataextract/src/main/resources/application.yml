@@ -1,11 +1,6 @@
 product:
   apiKey: DummyKey
   endpoint: http://localhost
-
-productPack:
-  apiKey: DummyKey
-  endpoint: http://localhost
-
 security:
   azureConn: false
   ignored: /metrics
@@ -30,7 +25,7 @@ spring:
       write-dates-as-timestamps: false
 logging:
   level.root: ERROR
-logging.level.com.marksandspencer: DEBUG
+logging.level.com.marksandspencer: INFO
 
 processing:
   fullExtract:
@@ -100,18 +95,23 @@ storage:
         storageAccessPolicyName: productExtractSasPolicy
         containerName:  productextracts
         blobName: product.json
+        blobNameZipped: product.json.gz
       foodsExtract:
         storageAccessPolicyName: foodProductExtractSasPolicy
         containerName:  productextracts
         blobName: foodproduct.json
+        blobNameZipped: foodproduct.json.gz
       candhExtract:
         storageAccessPolicyName: candhProductExtractSasPolicy
         containerName:  productextracts
         blobName: candhproduct.json
+        blobNameZipped: candhproduct.json.gz
       productPackExtract:
         storageAccessPolicyName: productPackExtractSasPolicy
         containerName:  productextracts
         blobName: productpack.json
+        blobNameZipped: productpack.json.gz
+
 ---
 spring:
   profiles: test
@@ -162,8 +162,8 @@ spring:
       username: botman
       database: stage-es-0001
       authentication-database: admin
-      collectionName: Product_v3_04
-      packCollectionName: ProductPack
+      collectionName: Product_v3_05
+      packCollectionName: ProductPack_2
 
 processing:
   fullExtract:

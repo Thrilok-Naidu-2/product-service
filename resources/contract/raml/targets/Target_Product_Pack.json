@@ -77,12 +77,12 @@
 								"maxLength": 3
 							},
 							"volume": {
-								"description": "The weight of a given product. This is used to determine how products are to be displayed. Mapped from I0016/ArticleHeader/Article/UoM/volume, where UOM.UoM = Article.BaseUoM",
+								"description": "The weight of a given product. This is used to determine how products are to be displayed. Mapped from I0016/ArticleHeader/Article/UoM/Volume, where UOM.UoM = Article.BaseUoM",
 								"type": "string",
 								"maxLength": 15
 							},
 							"unitsOfVolume": {
-								"description": "ISO 3 digit dimension code for height, width, depth. Mapped from I0016/ArticleHeader/Article/UoM/VolumeUoMISO, where UOM.UoM = Article.BaseUoM",
+								"description": "ISO 3 digit dimension code for height, width, depth. Mapped from I0016/ArticleHeader/Article/UoM/VolumeUOMISO, where UOM.UoM = Article.BaseUoM",
 								"type": "string",
 								"maxLength": 3
 							},
