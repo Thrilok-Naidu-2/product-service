@@ -44,7 +44,7 @@ public class I0022MessageProcessor {
 			messageId = i0022Message.getHeader().getMessageId();
 		}
 
-		setMdc("MessageID", messageId);
+		setMdc("messageId", messageId);
 
 		if (messageId == null) {
 			logger.warn("Could not retrieve MessageID from SAP message.");
