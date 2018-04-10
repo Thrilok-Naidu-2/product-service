@@ -241,8 +241,8 @@ public class I0016Message {
         @XStreamImplicit(itemFieldName = "POS")
         private List<Pos> posList;
 
-        @XStreamAlias("FoodsTrayWeight")
-        private FoodsTrayWeight foodsTrayWeight;
+        @XStreamImplicit(itemFieldName = "FoodsTrayWeight")
+        private List<FoodsTrayWeight> foodsTrayWeight;
 
         @XStreamAlias("TillCardInd")
         private String tillCardInd;
@@ -557,11 +557,11 @@ public class I0016Message {
             this.secSizeRange = secSizeRange;
         }
 
-        public FoodsTrayWeight getFoodsTrayWeight() {
+        public List<FoodsTrayWeight> getFoodsTrayWeight() {
             return foodsTrayWeight;
         }
 
-        public void setFoodsTrayWeight(final FoodsTrayWeight foodsTrayWeight) {
+        public void setFoodsTrayWeight(final List<FoodsTrayWeight> foodsTrayWeight) {
             this.foodsTrayWeight = foodsTrayWeight;
         }
 
@@ -789,6 +789,12 @@ public class I0016Message {
         @XStreamAlias("VendorGrossWeight")
         private String vendorGrossWeight;
 
+        @XStreamAlias("StartDate")
+        public String startDate;
+
+        @XStreamAlias("EndDate")
+        public String endDate;
+
         public String getVendorNetWeight() {
             return vendorNetWeight;
         }
@@ -803,6 +809,22 @@ public class I0016Message {
 
         public void setVendorGrossWeight(final String vendorGrossWeight) {
             this.vendorGrossWeight = vendorGrossWeight;
+        }
+
+        public String getStartDate() {
+            return startDate;
+        }
+
+        public void setStartDate(final String startDate) {
+            this.startDate = startDate;
+        }
+
+        public String getEndDate() {
+            return endDate;
+        }
+
+        public void setEndDate(final String endDate) {
+            this.endDate = endDate;
         }
     }
 

@@ -22,6 +22,7 @@ import com.marksandspencer.extractor.domain.persistence.Supplier;
 import com.marksandspencer.extractor.domain.persistence.Tax;
 import com.marksandspencer.extractor.domain.persistence.Version;
 import com.marksandspencer.helper.product.ParserUtils;
+import com.marksandspencer.utils.datetime.DateUtils;
 import com.marksandspencer.utils.logging.LoggingConstants;
 import com.marksandspencer.utils.xstream.CommonUtils;
 import org.apache.commons.lang3.StringUtils;
@@ -878,7 +879,7 @@ public class I0016UpdateParser {
                 productPack.setProductId(article.getArticleNo());
                 productPack.setTradeItemFormat(createTradeItemFormat(trimField(uom.getUomName())));
                 productPack.setQuantityUnits(convertToInteger(uom.getUomToBaseUoMNumerator()));
-                productPack.setPackVersion(createPackVersions(uom, parseAssortmentListType(article.getAssortmentListType()), article.getFoodsTrayWeight()));
+                productPack.setPackVersion(createPackVersions(uom, parseAssortmentListType(article.getAssortmentListType()), article.getFoodsTrayWeight(), article.getBaseUoM()));
                 productPack.setLastUpdatedSource(getLastUpdatedSource(i0016Message));
                 productPacks.add(productPack);
             }
@@ -898,7 +899,7 @@ public class I0016UpdateParser {
         return tradeItemFormat;
     }
 
-    private List<ProductPack.PackVersion> createPackVersions(I0016Message.Uom uom, ProductEnums.AssortmentListType assortmentListType, I0016Message.FoodsTrayWeight foodsTrayWeight) {
+    private List<ProductPack.PackVersion> createPackVersions(I0016Message.Uom uom, ProductEnums.AssortmentListType assortmentListType, List<I0016Message.FoodsTrayWeight> foodsTrayWeight, String baseUoM) {
         List<ProductPack.PackVersion> productPackVersions = new ArrayList<ProductPack.PackVersion>();
         ProductPack.PackVersion packVersion = new ProductPack.PackVersion();
         packVersion.setVersion(0);
@@ -906,22 +907,42 @@ public class I0016UpdateParser {
         packVersion.setHeight(uom.getHeight());
         packVersion.setWidth(uom.getWidth());
         packVersion.setUnitsOfDimension(uom.getUoDiso());
-        if (foodsTrayWeight != null) {
-            packVersion.setNetWeight(foodsTrayWeight.getVendorNetWeight());
+        if (foodsTrayWeight != null && foodsTrayWeight.size() > 0) {
+            for (I0016Message.FoodsTrayWeight foodsTrayWeightItem : foodsTrayWeight) {
+                if (isFoodsTrayWeightToParse(foodsTrayWeightItem)) {
+                    packVersion.setNetWeight(foodsTrayWeightItem.getVendorNetWeight());
+                }
+            }
         }
         if (assortmentListType.equals(ProductEnums.AssortmentListType.FOODS)) {
-            if (foodsTrayWeight != null) {
-                packVersion.setGrossWeight(foodsTrayWeight.getVendorGrossWeight());
+            if (foodsTrayWeight != null && foodsTrayWeight.size() > 0) {
+                for (I0016Message.FoodsTrayWeight foodsTrayWeightItem : foodsTrayWeight) {
+                    if (isFoodsTrayWeightToParse(foodsTrayWeightItem)) {
+                        packVersion.setGrossWeight(foodsTrayWeightItem.getVendorGrossWeight());
+                    }
+                }
             }
         } else if (assortmentListType.equals(ProductEnums.AssortmentListType.C_AND_H)) {
             packVersion.setGrossWeight(uom.getGrossWeight());
         }
-        packVersion.setUnitsOfWeight(uom.getWeightUoMiso());
-        packVersion.setVolume(uom.getVolume());
-        packVersion.setUnitsOfVolume(uom.getVolumeUoMiso());
+        if (baseUoM.equalsIgnoreCase(uom.getUomName())) {
+            packVersion.setUnitsOfWeight(uom.getWeightUoMiso());
+            packVersion.setVolume(uom.getVolume());
+            packVersion.setUnitsOfVolume(uom.getVolumeUoMiso());
+        }
         packVersion.setBarcodes(createProductPackBarcode(uom));
         productPackVersions.add(packVersion);
         return productPackVersions;
+    }
+
+    private boolean isFoodsTrayWeightToParse(I0016Message.FoodsTrayWeight foodsTrayWeight) {
+        LocalDate startDate;
+        LocalDate endDate;
+        LocalDate currentDate = LocalDate.now();
+        startDate = DateUtils.parseStringIntoLocalDate(foodsTrayWeight.getStartDate());
+        endDate = DateUtils.parseStringIntoLocalDate(foodsTrayWeight.getEndDate());
+        return DateUtils.compareTimestamp(DateUtils.parseLocalDateToInstant(startDate), DateUtils.parseLocalDateToInstant(currentDate))
+                && DateUtils.compareTimestamp(DateUtils.parseLocalDateToInstant(currentDate), DateUtils.parseLocalDateToInstant(endDate));
     }
 
     private ProductPack.Barcodes createProductPackBarcode(I0016Message.Uom uom) {
