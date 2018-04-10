@@ -9,6 +9,7 @@ import com.marksandspencer.utils.files.FileUtils;
 import com.marksandspencer.utils.middleware.domain.M030;
 import com.marksandspencer.utils.middleware.service.M030Service;
 import com.netflix.hystrix.Hystrix;
+import org.apache.activemq.artemis.core.server.embedded.EmbeddedActiveMQ;
 import org.junit.After;
 import org.junit.AfterClass;
 import org.junit.Before;
@@ -55,6 +56,9 @@ public abstract class AbstractReferenceDataAcceptanceTest<T extends ProductRefer
 
     @Autowired
     protected M030Service m030Service;
+
+    @Autowired
+    private EmbeddedActiveMQ embeddedActiveMQ;
 
     protected MongoRepository<T, String> repository;
 
@@ -166,6 +170,17 @@ public abstract class AbstractReferenceDataAcceptanceTest<T extends ProductRefer
 
     protected String asJson(List<T> response) throws JsonProcessingException {
         return new ObjectMapper().writeValueAsString(response);
+    }
+
+    /**
+     * This is a workaround to stop re-sending messages that legitimately throw error during processing.
+     * The broker re-sends them automatically that can effect the tests coming next since they may receive those messages that breaks those tests.
+     * The ideal solution would be to configure the broker no to re-send failed messages but the way could not be found, during an allocated time.
+     * If ever found, please replace the current solution with it.
+     */
+    protected void stopResendingErroredMessages() throws Exception {
+        embeddedActiveMQ.stop();
+        embeddedActiveMQ.start();
     }
 
 }
