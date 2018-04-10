@@ -20,7 +20,7 @@ import java.util.List;
 @Component
 public class ProductUpdateHandler {
 
-    private static final String LOGGING_FIELD_PRODUCTID = "productID";
+    private static final String LOGGING_FIELD_PRODUCTID = "productId";
 
     private static final String LOGGING_FIELD_PACKID = "packID";
 
