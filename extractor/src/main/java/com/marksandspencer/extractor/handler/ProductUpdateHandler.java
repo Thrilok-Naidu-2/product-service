@@ -3,6 +3,7 @@ package com.marksandspencer.extractor.handler;
 import com.marksandspencer.extractor.domain.kafka.I0016Message;
 import com.marksandspencer.extractor.domain.persistence.Product;
 import com.marksandspencer.extractor.domain.persistence.ProductPack;
+import com.marksandspencer.extractor.logging.ProductLoggingConstants;
 import com.marksandspencer.extractor.parser.I0016UpdateParser;
 import com.marksandspencer.extractor.repository.ProductPackRepository;
 import com.marksandspencer.extractor.repository.ProductRepository;
@@ -19,10 +20,6 @@ import java.util.List;
 
 @Component
 public class ProductUpdateHandler {
-
-    private static final String LOGGING_FIELD_PRODUCTID = "productId";
-
-    private static final String LOGGING_FIELD_PACKID = "packID";
 
     private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
@@ -61,7 +58,7 @@ public class ProductUpdateHandler {
     }
 
     private void processProduct(final Product product) {
-        MDC.put(LOGGING_FIELD_PRODUCTID, product.getProductId());
+        MDC.put(ProductLoggingConstants.LOGGING_FIELD_PRODUCTID, product.getProductId());
         try {
             final Product existingProduct = productRepository.findByProductId(product.getProductId());
             if (productIsMoreRecentOrSameAsProduct(product, existingProduct)) {
@@ -70,7 +67,7 @@ public class ProductUpdateHandler {
                 logger.info("Product not most recent Ignoring");
             }
         } finally {
-            MDC.remove(LOGGING_FIELD_PRODUCTID);
+            MDC.remove(ProductLoggingConstants.LOGGING_FIELD_PRODUCTID);
         }
     }
 
@@ -133,7 +130,7 @@ public class ProductUpdateHandler {
     }
 
     private void processProductPack(final ProductPack productPack) {
-        MDC.put(LOGGING_FIELD_PACKID, productPack.getPackID());
+        MDC.put(ProductLoggingConstants.LOGGING_FIELD_PACKID, productPack.getPackID());
         try {
             final ProductPack existingProductPack = productPackRepository.findByPackID(productPack.getPackID());
             if (productPackIsMoreRecentOrSameAsProductPack(productPack, existingProductPack)) {
@@ -142,7 +139,7 @@ public class ProductUpdateHandler {
                 logger.info("Product Pack not most recent Ignoring");
             }
         } finally {
-            MDC.remove(LOGGING_FIELD_PACKID);
+            MDC.remove(ProductLoggingConstants.LOGGING_FIELD_PACKID);
         }
     }
 

@@ -21,6 +21,7 @@ import com.marksandspencer.extractor.domain.persistence.StrokeDescription;
 import com.marksandspencer.extractor.domain.persistence.Supplier;
 import com.marksandspencer.extractor.domain.persistence.Tax;
 import com.marksandspencer.extractor.domain.persistence.Version;
+import com.marksandspencer.extractor.logging.ProductLoggingConstants;
 import com.marksandspencer.helper.product.ParserUtils;
 import com.marksandspencer.utils.logging.LoggingConstants;
 import com.marksandspencer.utils.xstream.CommonUtils;
@@ -49,10 +50,6 @@ import static org.apache.commons.lang3.StringUtils.isNotBlank;
 
 @Component
 public class I0016UpdateParser {
-
-    private static final String LOGGING_FIELD_PRODUCTID = "productId";
-
-    private static final String LOGGING_FIELD_PACKID = "packID";
 
     private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
@@ -90,7 +87,7 @@ public class I0016UpdateParser {
             logger.error("Article could not be parsed", e);
             throw e;
         } finally {
-            MDC.remove(LOGGING_FIELD_PACKID);
+            MDC.remove(ProductLoggingConstants.LOGGING_FIELD_PACKID);
         }
     }
 
@@ -122,7 +119,7 @@ public class I0016UpdateParser {
             logger.error("Article could not be parsed", e);
             throw e;
         } finally {
-            MDC.remove(LOGGING_FIELD_PRODUCTID);
+            MDC.remove(ProductLoggingConstants.LOGGING_FIELD_PRODUCTID);
         }
     }
 
@@ -768,12 +765,12 @@ public class I0016UpdateParser {
     }
 
     private boolean isArticleToUpdate(final I0016Message.Article article) {
-        MDC.put(LOGGING_FIELD_PRODUCTID, article.getArticleNo());
+        MDC.put(ProductLoggingConstants.LOGGING_FIELD_PRODUCTID, article.getArticleNo());
         if (ParserUtils.articleShouldBeSaved(article) && ParserUtils.isArticleCategoryToProcess(article.getArticleCategory())) {
             return true;
         } else {
             logger.info("Product should not be saved due to filters.");
-            MDC.remove(LOGGING_FIELD_PRODUCTID);
+            MDC.remove(ProductLoggingConstants.LOGGING_FIELD_PRODUCTID);
             return false;
         }
     }
