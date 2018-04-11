@@ -879,7 +879,7 @@ public class I0016UpdateParser {
                 productPack.setProductId(article.getArticleNo());
                 productPack.setTradeItemFormat(createTradeItemFormat(trimField(uom.getUomName())));
                 productPack.setQuantityUnits(convertToInteger(uom.getUomToBaseUoMNumerator()));
-                productPack.setPackVersion(createPackVersions(uom, parseAssortmentListType(article.getAssortmentListType()), article.getFoodsTrayWeight(), article.getBaseUoM()));
+                productPack.setPackVersion(createPackVersions(uom, parseAssortmentListType(article.getAssortmentListType()), article.getFoodsTrayWeight(), article.getBaseUoM(), article.getPoUoM()));
                 productPack.setLastUpdatedSource(getLastUpdatedSource(i0016Message));
                 productPacks.add(productPack);
             }
@@ -899,7 +899,7 @@ public class I0016UpdateParser {
         return tradeItemFormat;
     }
 
-    private List<ProductPack.PackVersion> createPackVersions(I0016Message.Uom uom, ProductEnums.AssortmentListType assortmentListType, List<I0016Message.FoodsTrayWeight> foodsTrayWeight, String baseUoM) {
+    private List<ProductPack.PackVersion> createPackVersions(I0016Message.Uom uom, ProductEnums.AssortmentListType assortmentListType, List<I0016Message.FoodsTrayWeight> foodsTrayWeight, String baseUoM, String poUoM) {
         List<ProductPack.PackVersion> productPackVersions = new ArrayList<ProductPack.PackVersion>();
         ProductPack.PackVersion packVersion = new ProductPack.PackVersion();
         packVersion.setVersion(0);
@@ -909,7 +909,7 @@ public class I0016UpdateParser {
         packVersion.setUnitsOfDimension(uom.getUoDiso());
         if (foodsTrayWeight != null && foodsTrayWeight.size() > 0) {
             for (I0016Message.FoodsTrayWeight foodsTrayWeightItem : foodsTrayWeight) {
-                if (isFoodsTrayWeightToParse(foodsTrayWeightItem)) {
+                if (isFoodsTrayWeightToParse(foodsTrayWeightItem) && poUoM.equalsIgnoreCase(uom.getUomName())) {
                     packVersion.setNetWeight(foodsTrayWeightItem.getVendorNetWeight());
                 }
             }
@@ -917,7 +917,7 @@ public class I0016UpdateParser {
         if (assortmentListType.equals(ProductEnums.AssortmentListType.FOODS)) {
             if (foodsTrayWeight != null && foodsTrayWeight.size() > 0) {
                 for (I0016Message.FoodsTrayWeight foodsTrayWeightItem : foodsTrayWeight) {
-                    if (isFoodsTrayWeightToParse(foodsTrayWeightItem)) {
+                    if (isFoodsTrayWeightToParse(foodsTrayWeightItem) && poUoM.equalsIgnoreCase(uom.getUomName())) {
                         packVersion.setGrossWeight(foodsTrayWeightItem.getVendorGrossWeight());
                     }
                 }

@@ -180,6 +180,9 @@ public class I0016Message {
         @XStreamAlias("BaseUoM")
         private String baseUoM;
 
+        @XStreamAlias("POUoM")
+        private String poUoM ;
+
         @XStreamAlias("AssortmentListType")
         private String assortmentListType;
 
@@ -363,6 +366,14 @@ public class I0016Message {
 
         public void setBaseUoM(final String baseUoM) {
             this.baseUoM = baseUoM;
+        }
+
+        public String getPoUoM() {
+            return poUoM;
+        }
+
+        public void setPoUoM(final String poUoM) {
+            this.poUoM = poUoM;
         }
 
         public String getAlcoholPercentage() {

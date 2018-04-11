@@ -1669,6 +1669,7 @@ public class I0016UpdateParserTest {
 		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
 		final List<I0016Message.Uom> list = I0016MessageCreator.createUomListForPack(uomName);
 		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setBaseUoM(DIS);
+		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setPoUoM(DIS);
 		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setUomList(list);
 		final List<I0016Message.FoodsTrayWeight> foodsTrayWeight = I0016MessageCreator.createFoodTrayWeight();
 		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setFoodsTrayWeight(foodsTrayWeight);
