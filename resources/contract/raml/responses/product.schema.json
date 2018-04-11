@@ -405,7 +405,7 @@
             },
             "activationDate": {
               "type": "string",
-              "description": "Date at which the planned status is expected to take effect. Mapped from I0016/ArticleHeader/Article/Site/EstimationDate. If the date provided is 0, then do not populate the field.",
+              "description": "Date at which the planned status is expected to take effect. Mapped from I0016/ArticleHeader/Article/Site/EstimationDate. If the date provided is 0, then do not populate the field."
             },
             "salesProfile": {
               "type": "string",
