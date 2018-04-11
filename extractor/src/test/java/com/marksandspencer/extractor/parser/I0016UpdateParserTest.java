@@ -1823,8 +1823,10 @@ public class I0016UpdateParserTest {
 	private I0016Message createSapMessageForPack(final String uomName) {
 		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
 		final List<I0016Message.Uom> list = I0016MessageCreator.createUomListForPack(uomName);
+		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setBaseUoM(DIS);
+		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setPoUoM(DIS);
 		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setUomList(list);
-		final I0016Message.FoodsTrayWeight foodsTrayWeight = I0016MessageCreator.createFoodTrayWeight();
+		final List<I0016Message.FoodsTrayWeight> foodsTrayWeight = I0016MessageCreator.createFoodTrayWeight();
 		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setFoodsTrayWeight(foodsTrayWeight);
 		return sapMessage;
 	}
