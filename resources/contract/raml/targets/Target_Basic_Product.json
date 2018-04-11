@@ -455,7 +455,7 @@
 				"type": "object",
 				"properties": {
 					"country": {
-						"description": "Planned country for product - ISO 2 character standard. Mapped from I0016/ArticleHeader/Article/Site/Site where Z102 to GB, Z106 to IE, Z113 to FR, Z117 to NL, Z139 to BE. This is equivalent to M35, therefore any M35 chnages need to update this as well",
+						"description": "Planned country for product - ISO 2 character standard. Mapped from I0016/ArticleHeader/Article/Site/Site where Z102 to GB, Z106 to IE, Z113 to FR, Z117 to NL, Z139 to BE. This is equivalent to M35, therefore any M35 chnages need to update this as well. Only sites starting with Z1xx should be defined as countries, any other sites  numbers should be ignored.",
 						"type": "string",
 						"minLength": 2,
 						"maxLength": 2,
