@@ -21,6 +21,7 @@ import com.marksandspencer.extractor.domain.persistence.StrokeDescription;
 import com.marksandspencer.extractor.domain.persistence.Supplier;
 import com.marksandspencer.extractor.domain.persistence.Tax;
 import com.marksandspencer.extractor.domain.persistence.Version;
+import com.marksandspencer.extractor.service.ReferenceDataService;
 import com.marksandspencer.helper.product.ParserUtils;
 import com.marksandspencer.utils.logging.LoggingConstants;
 import com.marksandspencer.utils.xstream.CommonUtils;
@@ -44,6 +45,8 @@ import java.util.stream.Collectors;
 import static com.marksandspencer.utils.datetime.DateParserUtils.formatDate;
 import static com.marksandspencer.utils.xstream.CommonUtils.notEmptyCollection;
 import static com.marksandspencer.utils.xstream.CommonUtils.trimField;
+import static java.util.Collections.emptyList;
+import static java.util.Optional.of;
 import static org.apache.commons.lang3.StringUtils.isBlank;
 import static org.apache.commons.lang3.StringUtils.isNotBlank;
 
@@ -54,10 +57,19 @@ public class I0016UpdateParser {
 
     private static final String LOGGING_FIELD_PACKID = "packID";
 
+    private static final String LANGUAGE_EN = "EN";
+
     private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
+    private final CommonUtils commonUtils;
+
+    private final ReferenceDataService referenceDataService;
+
     @Autowired
-    private CommonUtils commonUtils;
+    public I0016UpdateParser(CommonUtils commonUtils, ReferenceDataService referenceDataService) {
+        this.commonUtils = commonUtils;
+        this.referenceDataService = referenceDataService;
+    }
 
     public List<Product> parseMessage(final I0016Message i0016Message) {
         try {
@@ -271,7 +283,7 @@ public class I0016UpdateParser {
         product.setStrokeDesc(createStrokeDescriptions(article));
         product.setSuspendedDate(createSuspendedDate(article));
 
-        if (StringUtils.isNotBlank(article.getTotalShelfLife())) {
+        if (isNotBlank(article.getTotalShelfLife())) {
             product.setProductLife(createProductLife(article));
         }
 
@@ -445,7 +457,7 @@ public class I0016UpdateParser {
         productDemandPlanning.setDemandPlanningStatus(parseDpStatus(demandPlanning.getStatus()));
 
         // Only set a date value if there is a valid date from XML.
-        if (StringUtils.isNotBlank(demandPlanning.getActivationDate()) && !demandPlanning.getActivationDate().matches("^0*$")) {
+        if (isNotBlank(demandPlanning.getActivationDate()) && !demandPlanning.getActivationDate().matches("^0*$")) {
             productDemandPlanning.setActivationDate(formatDate(demandPlanning.getActivationDate()));
         }
 
@@ -473,12 +485,12 @@ public class I0016UpdateParser {
     }
 
     private boolean isValidCountry(String country) {
-        return StringUtils.isNotBlank(country) && ProductConstants.iso2DigitCountryCodeMap.get(country) != null;
+        return isNotBlank(country) && ProductConstants.iso2DigitCountryCodeMap.get(country) != null;
     }
 
     private Product.ProductLife createProductLife(final I0016Message.Article article) {
         final Product.ProductLife productLife = new Product.ProductLife();
-        productLife.setTotalShelfLife(StringUtils.isNotBlank(article.getTotalShelfLife())
+        productLife.setTotalShelfLife(isNotBlank(article.getTotalShelfLife())
                 ? article.getTotalShelfLife()
                 : null);
         productLife.setPeriodIndicator(article.getPeriodIndicator() == null
@@ -511,7 +523,7 @@ public class I0016UpdateParser {
                     description = new Product.Description();
                     description.setTextDescType(ProductEnums.TextDescType.LONG);
                     description.setTextDesc((String) commonUtils.requiredFieldConversion(articleDescription.getArticleDesc(), "UoMArticleDesc"));
-                    description.setTextLanguage(articleDescription.getLangKeyIso() != null ? articleDescription.getLangKeyIso() : "EN");
+                    description.setTextLanguage(articleDescription.getLangKeyIso() != null ? articleDescription.getLangKeyIso() : LANGUAGE_EN);
                     productDescriptions.add(description);
                 }
             }
@@ -519,7 +531,7 @@ public class I0016UpdateParser {
 
         // check if there is a base UoM
         // if so then will match it. if not then skip
-        if (StringUtils.isNotBlank(article.getBaseUoM())) {
+        if (isNotBlank(article.getBaseUoM())) {
             if (notEmptyCollection(article.getUomList())) {
                 for (I0016Message.Uom uom : article.getUomList()) {
                     if (StringUtils.equals(article.getBaseUoM(), uom.getUomName())
@@ -528,7 +540,7 @@ public class I0016UpdateParser {
                         final Product.Description description = new Product.Description();
                         description.setTextDesc((String) commonUtils.requiredFieldConversion(uom.getUoMArtText().getUoMArticleDesc(), "UoMArticleDesc"));
                         description.setTextDescType(ProductEnums.TextDescType.TILL);
-                        description.setTextLanguage(uom.getUoMArtText().getLangKeyIso() != null ? uom.getUoMArtText().getLangKeyIso() : "EN");
+                        description.setTextLanguage(uom.getUoMArtText().getLangKeyIso() != null ? uom.getUoMArtText().getLangKeyIso() : LANGUAGE_EN);
                         productDescriptions.add(description);
                     }
                 }
@@ -547,7 +559,7 @@ public class I0016UpdateParser {
                 tax.setOutputTax(extractOutputTax(i0016Tax));
                 tax.setSplitTaxRate(extractSplitRateTax(i0016Tax.getSplitRateTax()));
                 tax.setInputTaxIndicator(i0016Tax.getInputTaxInd());
-                if (notEmptyCollection(tax.getOutputTax()) || notEmptyCollection(tax.getSplitTaxRate()) || StringUtils.isNotBlank(tax.getInputTaxIndicator())) {
+                if (notEmptyCollection(tax.getOutputTax()) || notEmptyCollection(tax.getSplitTaxRate()) || isNotBlank(tax.getInputTaxIndicator())) {
                     tax.setCountry((String) commonUtils.requiredShortFieldConversion(i0016Tax.getDepCtryISO(), "DepCtryISO"));
                     taxList.add(tax);
                 }
@@ -560,7 +572,7 @@ public class I0016UpdateParser {
         final List<Version> versions = new ArrayList<>();
         // check if there is a base UoM
         // if so then will match it. if not then skip
-        if (StringUtils.isNotBlank(article.getBaseUoM())) {
+        if (isNotBlank(article.getBaseUoM())) {
             if (notEmptyCollection(article.getUomList())) {
                 for (final I0016Message.Uom uom : article.getUomList()) {
                     if (StringUtils.equals(article.getBaseUoM(), uom.getUomName())) {
@@ -754,17 +766,69 @@ public class I0016UpdateParser {
     }
 
     private Product.Size findSize(final I0016Message.Article article) {
-        if (StringUtils.isBlank(article.getPrimarySizeDesc())) {
-            return null;
-        }
+        final String primSizeRange = article.getPrimSizeRange();
+        final String primSizeIndex = article.getPrimarySizeIndex();
+        final String secSizeRange = article.getSecSizeRange();
+        final String secSizeIndex = article.getSecondarySizeIndex();
+
         final Product.Size size = new Product.Size();
-        size.setPrimarySizeDesc(trimField(article.getPrimarySizeDesc()));
-        size.setPrimarySizePosition(convertToInteger(trimField(article.getPrimarySizeIndex())));
-        if (StringUtils.isNotBlank(article.getSecondarySizeDesc())) {
-            size.setSecondarySizeDesc(trimField(article.getSecondarySizeDesc()));
-            size.setSecondarySizePosition(convertToInteger(trimField(article.getSecondarySizeIndex())));
-        }
+        setPrimarySize(size, primSizeRange, primSizeIndex);
+        setSecondarySize(size, secSizeRange, secSizeIndex);
+
         return size;
+    }
+
+    private void setPrimarySize(final Product.Size size, final String primSizeRange, String primSizeIndex) {
+
+        if (isNotBlank(primSizeRange) && isNotBlank(primSizeIndex)) {
+            com.marksandspencer.extractor.domain.persistence.referencedata.Size primarySizeRefData = referenceDataService.getPrimarySize(primSizeRange, primSizeIndex);
+            if (primarySizeRefData != null) {
+
+                int position = convertToInteger(primarySizeRefData.getPosition());
+                size.setPrimarySizePosition(position);
+
+                String description = (String) commonUtils.requiredFieldConversion(getSizeDescriptionText(primarySizeRefData), "description");
+                size.setPrimarySizeDesc(description);
+            } else {
+                logger.warn("Primary Size reference Data is not found for Range: " + primSizeRange + " and Index: " + primSizeIndex);
+                size.setPrimarySizeDesc(LoggingConstants.STRING_NOT_DEFINED);
+                size.setPrimarySizePosition(LoggingConstants.INT_NOT_DEFINED);
+            }
+        } else {
+            logger.warn("Primary size cannot be set because size range and/or index is missing from the message. Range: " + primSizeRange + ", Index: " + primSizeIndex);
+        }
+
+    }
+
+    private void setSecondarySize(final Product.Size size, final String secSizeRange, String secSizeIndex) {
+        if (isNotBlank(secSizeRange) && isNotBlank(secSizeIndex)) {
+            com.marksandspencer.extractor.domain.persistence.referencedata.Size secondarySizeRefData = referenceDataService.getSecondarySize(secSizeRange, secSizeIndex);
+            if (secondarySizeRefData != null) {
+
+                Integer position = convertToIntegerOptional(secondarySizeRefData.getPosition());
+                size.setSecondarySizePosition(position);
+
+                String description = getSizeDescriptionText(secondarySizeRefData);
+                size.setSecondarySizeDesc(description);
+            } else {
+                logger.warn("Secondary Size reference Data is not found for Range: " + secSizeRange + " and Index: " + secSizeIndex);
+            }
+        } else {
+            logger.debug("Secondary size cannot be set because size range and/or index is missing from the message. Range: " + secSizeRange + ", Index: " + secSizeIndex);
+        }
+    }
+
+    private String getSizeDescriptionText(com.marksandspencer.extractor.domain.persistence.referencedata.Size size) {
+
+        com.marksandspencer.extractor.domain.persistence.referencedata.SizeDescription primarySizeDescRefData  = getSizeDescription(size);
+
+        String descriptionText = primarySizeDescRefData != null ? primarySizeDescRefData.getDescription() : null;
+
+        return isNotBlank(descriptionText) ? descriptionText : null;
+    }
+
+    private com.marksandspencer.extractor.domain.persistence.referencedata.SizeDescription getSizeDescription(final com.marksandspencer.extractor.domain.persistence.referencedata.Size sizeReference) {
+        return of(sizeReference.getDescriptions()).orElse(emptyList()).stream().filter(desc -> LANGUAGE_EN.equals(desc.getLanguage())).findFirst().orElse(null);
     }
 
     private boolean isArticleToUpdate(final I0016Message.Article article) {
@@ -800,9 +864,20 @@ public class I0016UpdateParser {
         return LoggingConstants.INT_NOT_DEFINED;
     }
 
+    public Integer convertToIntegerOptional(final String number) {
+        if (isNotBlank(number)) {
+            try {
+                return Integer.parseInt(number);
+            } catch (NumberFormatException e) {
+                logger.warn("Could not parse as integer : " + number);
+            }
+        }
+        return null;
+    }
+
     private List<StrokeDescription> createStrokeDescriptions(final I0016Message.Article article) {
         final List<StrokeDescription> strokeDescriptions = new ArrayList<>();
-        if (StringUtils.isNotBlank(article.getBaseUoM()) && notEmptyCollection(article.getUomList())) {
+        if (isNotBlank(article.getBaseUoM()) && notEmptyCollection(article.getUomList())) {
             for (final I0016Message.Uom uom : article.getUomList()) {
                 if (StringUtils.equals(article.getBaseUoM(), uom.getUomName())
                         && uom.getUoMArtText() != null
@@ -812,7 +887,7 @@ public class I0016UpdateParser {
 
                         for (final I0016Message.ArticleDescription articleDescription : article.getArticleDescription()) {
                             strokeDescription = new StrokeDescription();
-                            strokeDescription.setLanguage(articleDescription.getLangKeyIso() != null ? articleDescription.getLangKeyIso() : "EN");
+                            strokeDescription.setLanguage(articleDescription.getLangKeyIso() != null ? articleDescription.getLangKeyIso() : LANGUAGE_EN);
                             strokeDescription.setDescription((String) commonUtils.requiredFieldConversion(uom.getUoMArtText().getUoMArticleDesc(), "UoMArticleDesc"));
                             strokeDescriptions.add(strokeDescription);
                         }
@@ -952,25 +1027,44 @@ public class I0016UpdateParser {
     }
 
     private List<Colour> createColour(final I0016Message.Article article) {
-        List<Colour> colourList = null;
+        String colourCode = article.getColourCode();
+        List<Colour> colours = null;
 
-        if (StringUtils.isNotBlank(article.getColourCode())) {
-            colourList = new ArrayList<>();
-            final Colour colour = new Colour();
-            final ColourDescription colourDescription = new ColourDescription();
-            final List<ColourDescription> colourDescriptions = new ArrayList<>();
-
+        if (isNotBlank(colourCode)) {
+            colours = new ArrayList<>();
+            Colour colour = new Colour();
+            List<ColourDescription> colourDescriptions = new ArrayList<>();
             //defaulting to MandS as per Schema
             colour.setChart(ProductEnums.ColourChart.MANDS);
-            colour.setCode(article.getColourCode());
+            colour.setCode(colourCode);
 
-            colourDescription.setDescription((String) commonUtils.requiredFieldConversion(article.getColourDesc(), "ColourDesc"));
-            colourDescription.setLanguage("EN"); //Defaulting to EN for now
-            colourDescriptions.add(colourDescription);
-            colour.setDescriptions(colourDescriptions);
-            colourList.add(colour);
+            com.marksandspencer.extractor.domain.persistence.referencedata.Colour colourReferenceData = referenceDataService.getColour(colourCode);
+            if (colourReferenceData != null) {
+                if (notEmptyCollection(colourReferenceData.getDescriptions())) {
+                    colourDescriptions = colourReferenceData.getDescriptions().stream().map(this::createColourDescriptions).collect(Collectors.toList());
+                    colour.setDescriptions(colourDescriptions);
+                } else {
+                    logger.warn("Colour Descriptions Reference Data is not found for Colour Code: " + colourCode);
+                }
+            } else {
+                logger.warn("Colour Reference Data is not found for Colour Code: " + colourCode);
+                final ColourDescription colourDescription = new ColourDescription();
+                colourDescription.setDescription(LoggingConstants.STRING_NOT_DEFINED);
+                colourDescription.setLanguage(LANGUAGE_EN);
+                colour.setDescriptions(colourDescriptions);
+            }
+            colours.add(colour);
         }
-        return colourList;
+
+        return colours;
+    }
+
+    private ColourDescription createColourDescriptions(final com.marksandspencer.extractor.domain.persistence.referencedata.ColourDescription colourDescriptionReferenceData) {
+        final ColourDescription colourDescription = new ColourDescription();
+        colourDescription.setDescription(colourDescriptionReferenceData.getDescription() != null ? colourDescriptionReferenceData.getDescription() : LoggingConstants.STRING_NOT_DEFINED);
+        colourDescription.setLanguage(colourDescriptionReferenceData.getLanguage() != null ? colourDescriptionReferenceData.getLanguage() : LANGUAGE_EN );
+
+        return colourDescription;
     }
 
     private LegacySize createLegacySize(final I0016Message.Article article) {
@@ -980,10 +1074,10 @@ public class I0016UpdateParser {
         }
         final LegacySize legacySize = new LegacySize();
         legacySize.setPrimarySizeRange((String) commonUtils.requiredFieldConversion(article.getPrimSizeRange(), "PrimSizeRange"));
-        legacySize.setPrimarySizeIndex((Integer) commonUtils.requiredFieldConversion(article.getPrimarySizeIndex(), "PrimSizeIndex", Integer.class));
-        legacySize.setSecondarySizeRange(StringUtils.isNotBlank(article.getSecSizeRange()) ? article.getSecSizeRange() : null);
+        legacySize.setPrimarySizeIndex(convertToInteger(article.getPrimarySizeIndex()));
+        legacySize.setSecondarySizeRange(isNotBlank(article.getSecSizeRange()) ? article.getSecSizeRange() : null);
 
-        if (StringUtils.isNotBlank(article.getSecondarySizeIndex())) {
+        if (isNotBlank(article.getSecondarySizeIndex())) {
             legacySize.setSecondarySizeIndex(convertToInteger(article.getSecondarySizeIndex()));
         }
         return legacySize;
