@@ -430,28 +430,31 @@ public class I0016UpdateParser {
     }
 
     /**
-     * Only want to save a demand planning object if there is a status and activation date.
+     * Only want to save a demand planning object if the site starts with Z1.
      * However if there is an object the country is a required attribute.
      *
      * @param demandPlanning
      *         xml values for demand planning object
-     * @return null if no status/date else create object
+     * @return null if no valid country else create object
      */
     private Product.DemandPlanning createProductDemandPlanning(final I0016Message.Site demandPlanning) {
-        final Product.DemandPlanning productDemandPlanning = new Product.DemandPlanning();
+    	Product.DemandPlanning productDemandPlanning = null;
 
-        // we only get to this point if country is valid
-        productDemandPlanning.setCountry((String) commonUtils.requiredShortFieldConversion(ProductConstants.iso2DigitCountryCodeMap.get(demandPlanning.getCountry()), "Site/Site"));
-        productDemandPlanning.setDemandPlanningStatus(parseDpStatus(demandPlanning.getStatus()));
+    	// country is valid if begins with Z1
+        if (demandPlanning.getCountry().startsWith(ProductConstants.VALID_SITE_PREFIX)) {
+	        productDemandPlanning = new Product.DemandPlanning();
+	        productDemandPlanning.setCountry((String) commonUtils.requiredShortFieldConversion(ProductConstants.iso2DigitCountryCodeMap.get(demandPlanning.getCountry()), "Site/Site"));
+	        productDemandPlanning.setDemandPlanningStatus(parseDpStatus(demandPlanning.getStatus()));
 
-        // Only set a date value if there is a valid date from XML.
-        if (StringUtils.isNotBlank(demandPlanning.getActivationDate()) && !demandPlanning.getActivationDate().matches("^0*$")) {
-            productDemandPlanning.setActivationDate(formatDate(demandPlanning.getActivationDate()));
+	        // Only set a date value if there is a valid date from XML.
+	        if (StringUtils.isNotBlank(demandPlanning.getActivationDate()) && !demandPlanning.getActivationDate().matches("^0*$")) {
+		        productDemandPlanning.setActivationDate(formatDate(demandPlanning.getActivationDate()));
+	        }
+
+	        productDemandPlanning.setSalesProfile(demandPlanning.getSalesProfile());
+	        productDemandPlanning.setSalesProfileDesc(demandPlanning.getSalesProfileDesc());
+
         }
-
-        productDemandPlanning.setSalesProfile(demandPlanning.getSalesProfile());
-        productDemandPlanning.setSalesProfileDesc(demandPlanning.getSalesProfileDesc());
-
         return productDemandPlanning;
     }
 
