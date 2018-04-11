@@ -370,7 +370,7 @@
           "maxLength": 4
         },
         "demandPlanning": {
-          "description": "Used currently by foods to determine which countries the product can be sold to and the date to start the demand planning",
+          "description": "TECHNICAL DEBT. TO BE MOVED LATER - Used currently by foods to determine which countries the product can be sold to and the date to start the demand planning.",
           "type": "array",
           "items": {
             "type": "object",
@@ -381,7 +381,7 @@
           "properties": {
             "country": {
               "type": "string",
-              "description": "Planned country for product - ISO 2 character standard.",
+              "description": "Planned country for product - ISO 2 character standard. Mapped from I0016/ArticleHeader/Article/Site/Site where Z102 to GB, Z106 to IE, Z113 to FR, Z117 to NL, Z139 to BE. This is equivalent to M35, therefore any M35 chnages need to update this as well. Only sites starting with Z1xx should be defined as countries, any other sites  numbers should be ignored.",
               "minLength": 2,
               "maxLength": 2,
               "enum": [
@@ -401,20 +401,20 @@
                 "NotPlanned",
                 "NotDefined"
               ],
-              "description": "Defines the planned status in the country."
+              "description": "Defines the planned status in the country.  Mapped from I0016/ArticleHeader/Article/Site/RPType. ND is Not Planned, Z1 is active, Z2 is inactive"
             },
             "activationDate": {
               "type": "string",
-              "description": "Date at which the planned status is expected to take effect."
+              "description": "Date at which the planned status is expected to take effect. Mapped from I0016/ArticleHeader/Article/Site/EstimationDate. If the date provided is 0, then do not populate the field."
             },
             "salesProfile": {
               "type": "string",
-              "description": "Defines the sales profile the product is assigned to in the country.",
+              "description": "Defines the sales profile the product is assigned to in the country.  Mapped from I0016/ArticleHeader/Article/Site/SalesProfile",
               "maxLength": 4
             },
             "salesProfileDesc": {
               "type": "string",
-              "description": "Defines the sales profile description in english only.",
+              "description": "Defines the sales profile description in english only.  Mapped from I0016/ArticleHeader/Article/Site/salesProfileDesc",
               "maxLength": 50
             }
           },

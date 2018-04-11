@@ -120,7 +120,7 @@ public class I0016MessageCreator {
         article.setSeason(createSeasons());
         article.setPeriodIndicator("M");
         article.setTotalShelfLife("10");
-        article.setSite(createDemandPlanning());
+        article.setSite(createValidDemandPlanningList());
         article.setCommodityCode("1904101000");
         article.setCreatedOn(CREATED_ON);
         article.setVendorList(createValidVendorList());
