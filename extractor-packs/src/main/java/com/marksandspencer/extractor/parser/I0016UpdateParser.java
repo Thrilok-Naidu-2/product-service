@@ -1,0 +1,176 @@
+package com.marksandspencer.extractor.parser;
+
+import com.marksandspencer.extractor.domain.kafka.I0016Message;
+import com.marksandspencer.extractor.domain.kafka.ProductPackConstants;
+import com.marksandspencer.extractor.domain.persistence.ProductEnums;
+import com.marksandspencer.extractor.domain.persistence.ProductPack;
+import com.marksandspencer.extractor.domain.persistence.ProductPackEnums;
+import com.marksandspencer.helper.product.ParserUtils;
+import com.marksandspencer.utils.logging.LoggingConstants;
+import com.marksandspencer.utils.xstream.CommonUtils;
+import org.apache.commons.lang3.StringUtils;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.slf4j.MDC;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Component;
+
+import java.time.Instant;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.stream.Collectors;
+
+import static com.marksandspencer.utils.xstream.CommonUtils.trimField;
+
+@Component
+public class I0016UpdateParser {
+
+	private static final String LOGGING_FIELD_PRODUCTID = "productId";
+
+	private static final String LOGGING_FIELD_PACKID = "packID";
+
+	private final Logger logger = LoggerFactory.getLogger(this.getClass());
+
+	@Autowired
+	private CommonUtils commonUtils;
+
+	public List<ProductPack> parseMessageToProductPack(final I0016Message i0016Message) {
+		try {
+			final List<I0016Message.Article> articles = ParserUtils.getArticlesFromI0016Message(i0016Message);
+			final List<ProductPack> productPacks = articles.stream().filter(this::isArticleToUpdate).map(article -> parseArticleToProductPack(i0016Message, article)).flatMap(List::stream).collect(Collectors.toList());
+			return productPacks;
+		} catch (Exception e) {
+			logger.error("Articles could not be parsed", e);
+			throw e;
+		}
+	}
+
+	private List<ProductPack> parseArticleToProductPack(final I0016Message message, final I0016Message.Article article) {
+		try {
+			final List<ProductPack> productPack = createProductPack(message, article);
+			return productPack;
+		} catch (Exception e) {
+			logger.error("Article could not be parsed", e);
+			throw e;
+		} finally {
+			MDC.remove(LOGGING_FIELD_PACKID);
+		}
+	}
+
+	private Instant getLastUpdatedSource(final I0016Message i0016Message) {
+		String createdAt = i0016Message.getHeader() != null ? i0016Message.getHeader().getCreatedAt() : null;
+		return (Instant) commonUtils.requiredFieldConversion(createdAt, "CreatedAt", Instant.class);
+	}
+
+	/**
+	 * Assortment List Type is a required attribute so we want to set a default value and log if it is missing.
+	 *
+	 * @param assortmentListType
+	 * 		from the xml in a code form that we will map
+	 * @return an enum value
+	 */
+	private ProductEnums.AssortmentListType parseAssortmentListType(final String assortmentListType) {
+		if (StringUtils.isBlank(assortmentListType) || ProductPackConstants.assortmentListTypeMap.get(assortmentListType) == null) {
+			LoggingConstants.logRequiredAttributeMsg("AssortmentListType");
+			return ProductEnums.AssortmentListType.NOT_DEFINED;
+		}
+
+		return ProductPackConstants.assortmentListTypeMap.get(assortmentListType);
+	}
+
+	private boolean isArticleToUpdate(final I0016Message.Article article) {
+		MDC.put(LOGGING_FIELD_PRODUCTID, article.getArticleNo());
+		if (ParserUtils.articleShouldBeSaved(article) && ParserUtils.isArticleCategoryToProcess(article.getArticleCategory())) {
+			return true;
+		} else {
+			logger.info("Product Pack should not be saved due to filters.");
+			MDC.remove(LOGGING_FIELD_PRODUCTID);
+			return false;
+		}
+	}
+
+	public int convertToInteger(final String number) {
+		if (number != null) {
+			try {
+				return Integer.parseInt(number);
+			} catch (NumberFormatException e) {
+				return LoggingConstants.INT_NOT_DEFINED;
+			}
+		}
+		return LoggingConstants.INT_NOT_DEFINED;
+	}
+
+	private List<ProductPack> createProductPack(final I0016Message i0016Message, final I0016Message.Article article) {
+		List<ProductPack> productPacks = new ArrayList<ProductPack>();
+		for (final I0016Message.Uom uom : article.getUomList()) {
+			if (doesUomHaveDisplayOrReplenishmentPackDetails(uom)) {
+				ProductPack productPack = new ProductPack();
+				productPack.setPackID(article.getArticleNo() + uom.getUomName());
+				productPack.setProductId(article.getArticleNo());
+				productPack.setTradeItemFormat(createTradeItemFormat(trimField(uom.getUomName())));
+				productPack.setQuantityUnits(convertToInteger(uom.getUomToBaseUoMNumerator()));
+				productPack.setPackVersion(createPackVersions(uom, parseAssortmentListType(article.getAssortmentListType()), article.getFoodsTrayWeight()));
+				productPack.setLastUpdatedSource(getLastUpdatedSource(i0016Message));
+				productPacks.add(productPack);
+			}
+		}
+		return productPacks;
+	}
+
+	private ProductPackEnums.TradeItemFormat createTradeItemFormat(final String uomName) {
+		ProductPackEnums.TradeItemFormat tradeItemFormat = ProductPackEnums.TradeItemFormat.NOT_DEFINED;
+		if (uomName.equals(ProductPackConstants.UoM_DIS)) {
+			tradeItemFormat = ProductPackEnums.TradeItemFormat.DISPLAY_PACK;
+		} else if (uomName.matches(ProductPackConstants.UoM_OUTER)) {
+			tradeItemFormat = ProductPackEnums.TradeItemFormat.OUTER_PACK;
+		} else if (uomName.matches(ProductPackConstants.UoM_INNER)) {
+			tradeItemFormat = ProductPackEnums.TradeItemFormat.INNER_PACK;
+		}
+		return tradeItemFormat;
+	}
+
+	private List<ProductPack.PackVersion> createPackVersions(I0016Message.Uom uom, ProductEnums.AssortmentListType assortmentListType, I0016Message.FoodsTrayWeight foodsTrayWeight) {
+		List<ProductPack.PackVersion> productPackVersions = new ArrayList<ProductPack.PackVersion>();
+		ProductPack.PackVersion packVersion = new ProductPack.PackVersion();
+		packVersion.setVersion(0);
+		packVersion.setDepth(uom.getLength());
+		packVersion.setHeight(uom.getHeight());
+		packVersion.setWidth(uom.getWidth());
+		packVersion.setUnitsOfDimension(uom.getUoDiso());
+		if (foodsTrayWeight != null) {
+			packVersion.setNetWeight(foodsTrayWeight.getVendorNetWeight());
+		}
+		if (assortmentListType.equals(ProductEnums.AssortmentListType.FOODS)) {
+			if (foodsTrayWeight != null) {
+				packVersion.setGrossWeight(foodsTrayWeight.getVendorGrossWeight());
+			}
+		} else if (assortmentListType.equals(ProductEnums.AssortmentListType.C_AND_H)) {
+			packVersion.setGrossWeight(uom.getGrossWeight());
+		}
+		packVersion.setUnitsOfWeight(uom.getWeightUoMiso());
+		packVersion.setVolume(uom.getVolume());
+		packVersion.setUnitsOfVolume(uom.getVolumeUoMiso());
+		packVersion.setBarcodes(createProductPackBarcode(uom));
+		productPackVersions.add(packVersion);
+		return productPackVersions;
+	}
+
+	private ProductPack.Barcodes createProductPackBarcode(I0016Message.Uom uom) {
+		ProductPack.Barcodes productPackBarcode = null;
+		List<String> gTINs = new ArrayList<String>();
+		if (uom.getEan() != null) {
+			productPackBarcode = new ProductPack.Barcodes();
+			for (final I0016Message.Ean ean : uom.getEan()) {
+				gTINs.add(ean.getIntlArticleNo());
+				productPackBarcode.setgTIN(gTINs);
+			}
+		}
+		return productPackBarcode;
+	}
+
+	private boolean doesUomHaveDisplayOrReplenishmentPackDetails(final I0016Message.Uom uom) {
+		return uom.getUomName() != null && !uom.getUomName().equalsIgnoreCase(ProductPackConstants.UoM_KG) && !uom.getUomName().equalsIgnoreCase(ProductPackConstants.UoM_EA) && !uom.getUomName().equalsIgnoreCase(ProductPackConstants.UoM_POR);
+
+	}
+
+}
