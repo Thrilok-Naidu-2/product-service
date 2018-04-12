@@ -27,6 +27,10 @@ public class MqListener {
 
 	private static final String JMS_CORRELATION_ID = "JMSCorrelationID";
 
+	private static final String MESSAGE_TYPE = "MessageType";
+
+	private static final String I0022_REF_DATA = "I0022RefData";
+
 	private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
 	private final Tracer tracer = new Tracer(logger);
@@ -47,12 +51,11 @@ public class MqListener {
 		try {
 			setTransactionMdc();
 			setMqMessageMdc(message);
+			setMessageTypeMdc();
 
 			tracer.start(traceMessage);
 
 			messageProcessor.processMessage(message);
-
-			sendFinishedNotification(message.getJMSMessageID());
 
 			tracer.end(traceMessage);
 		} catch (Exception exception) {
@@ -60,6 +63,7 @@ public class MqListener {
 			throw exception;
 		} finally {
 			clearMdc();
+			sendFinishedNotification(message.getJMSMessageID());
 		}
 	}
 
@@ -70,6 +74,10 @@ public class MqListener {
 	private void setMqMessageMdc(TextMessage message) throws JMSException {
 		setMdc(JMS_MESSAGE_ID, message.getJMSMessageID());
 		setMdc(JMS_CORRELATION_ID, message.getJMSCorrelationID());
+	}
+
+	private void setMessageTypeMdc() {
+		setMdc(MESSAGE_TYPE, I0022_REF_DATA);
 	}
 
 	public synchronized void addFinishedCallback(Consumer<String> finishedCallback) {

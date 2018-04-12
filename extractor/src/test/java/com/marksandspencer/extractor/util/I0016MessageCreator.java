@@ -1,6 +1,7 @@
 package com.marksandspencer.extractor.util;
 
 import com.marksandspencer.extractor.domain.kafka.I0016Message;
+import com.marksandspencer.extractor.domain.kafka.ProductConstants;
 import com.marksandspencer.extractor.domain.persistence.ProductEnums;
 
 import java.util.ArrayList;
@@ -48,6 +49,8 @@ public class I0016MessageCreator {
     private static final String REG_VENDOR_FLAG_TRUE_1 = "X";
 
     private static final String REG_VENDOR_FLAG_TRUE_2 = "x";
+
+    private static final String EA = "EA";
 
 
 	public static I0016Message createBareMinimumI0016Message() {
@@ -117,7 +120,7 @@ public class I0016MessageCreator {
         article.setSeason(createSeasons());
         article.setPeriodIndicator("M");
         article.setTotalShelfLife("10");
-        article.setSite(createDemandPlanning());
+        article.setSite(createValidDemandPlanningList());
         article.setCommodityCode("1904101000");
         article.setCreatedOn(CREATED_ON);
         article.setVendorList(createValidVendorList());
@@ -204,10 +207,19 @@ public class I0016MessageCreator {
         return uomList;
     }
 
-    public static I0016Message.FoodsTrayWeight createFoodTrayWeight() {
-        I0016Message.FoodsTrayWeight foodsTrayWeight = new I0016Message.FoodsTrayWeight();
-        foodsTrayWeight.setVendorNetWeight(FOUR_HUNDRED_POINT_ZERO);
-        return foodsTrayWeight;
+    public static List<I0016Message.FoodsTrayWeight> createFoodTrayWeight() {
+        List<I0016Message.FoodsTrayWeight> foodsTrayWeightList = new ArrayList<I0016Message.FoodsTrayWeight>();
+        I0016Message.FoodsTrayWeight foodsTrayWeight1 = new I0016Message.FoodsTrayWeight();
+        foodsTrayWeight1.setVendorNetWeight(ONE_POINT_ZERO);
+        foodsTrayWeight1.setStartDate("20121010");
+        foodsTrayWeight1.setEndDate("20180407");
+        I0016Message.FoodsTrayWeight foodsTrayWeight2 = new I0016Message.FoodsTrayWeight();
+        foodsTrayWeight2.setVendorNetWeight(FOUR_HUNDRED_POINT_ZERO);
+        foodsTrayWeight2.setStartDate("20180408");
+        foodsTrayWeight2.setEndDate("99991231");
+        foodsTrayWeightList.add(foodsTrayWeight1);
+        foodsTrayWeightList.add(foodsTrayWeight2);
+        return foodsTrayWeightList;
     }
 
     public static List<I0016Message.ArticleDescription> createArticleDescription() {
@@ -217,6 +229,37 @@ public class I0016MessageCreator {
         articleDescription.setLangKeyIso("EN");
         articleDescriptionList.add(articleDescription);
         return articleDescriptionList;
+    }
+
+    public static I0016Message createBareMinimumI0016MessageWithNumberOfServing(String baseUoMNumerator, String baseUoMDenominator) {
+        final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
+        final List<I0016Message.Uom> uomList = new ArrayList<>();
+
+        I0016Message.Uom uom = new I0016Message.Uom();
+
+        uom.setUomName(ProductConstants.UoM_POR);
+        uom.setUomToBaseUoMNumerator(baseUoMNumerator);
+        uom.setUoMToBaseUoMDenominator(baseUoMDenominator);
+        uomList.add(uom);
+
+        uom = new I0016Message.Uom();
+        uom.setUomName(EA);
+
+        List<I0016Message.Ean> eanList = new ArrayList<>();
+        uom.setEan(eanList);
+
+        I0016Message.Ean ean = new I0016Message.Ean();
+        ean.setIntlArticleNo("UPC-ZZ");
+        ean.setIntlArticleNoCat("ZZ");
+        eanList.add(ean);
+
+        uomList.add(uom);
+
+        sapMessage.getPayload().getArticleHeader().getArticle().get(0).setUomList(uomList);
+
+        sapMessage.getPayload().getArticleHeader().getArticle().get(0).setBaseUoM(EA);
+
+        return sapMessage;
     }
 
     private static I0016Message.Site createValidDemandPlanning() {

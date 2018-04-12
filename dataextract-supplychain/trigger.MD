@@ -12,3 +12,5 @@
 * trigger dev cluster v3
 * trigger API tests
 * trigger due to tag exists in remote error v2
+* triggering build
+* triggering build to deploy to stage

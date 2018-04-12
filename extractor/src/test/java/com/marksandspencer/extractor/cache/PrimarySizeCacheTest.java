@@ -1,0 +1,39 @@
+package com.marksandspencer.extractor.cache;
+
+import com.marksandspencer.extractor.domain.persistence.referencedata.PrimarySizeCategory;
+import com.marksandspencer.extractor.factory.ReferenceDataFactory;
+import com.marksandspencer.extractor.repository.PrimarySizeRepository;
+import org.junit.runner.RunWith;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.runners.MockitoJUnitRunner;
+import org.springframework.data.mongodb.repository.MongoRepository;
+
+import java.util.List;
+
+@RunWith(MockitoJUnitRunner.class)
+public class PrimarySizeCacheTest extends AbstractSizeCacheTest<PrimarySizeCategory> {
+
+    @InjectMocks
+    private PrimarySizeCache primarySizeCache;
+
+    @Mock
+    private PrimarySizeRepository primarySizeRepository;
+
+    @Override
+    protected MongoRepository<PrimarySizeCategory, String> getRepository() {
+        return primarySizeRepository;
+    }
+
+    @Override
+    protected List<PrimarySizeCategory> getCategories() {
+        return  ReferenceDataFactory.getDefaultPrimarySizeCategories();
+    }
+
+    @Override
+    protected PrimarySizeCache getCache() {
+        return  primarySizeCache;
+    }
+
+}
+
