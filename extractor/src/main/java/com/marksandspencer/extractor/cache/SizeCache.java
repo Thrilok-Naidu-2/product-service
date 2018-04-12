@@ -101,9 +101,7 @@ public abstract class SizeCache<T extends SizeCategory>  implements ApplicationL
        If the return value is single char , it will form the two char description id by appending '0' to compare against the I0016 PrimSizeIndex which is of 2 char value.
     */
     private SizeCacheKey getSizeRangeKey(final SizeRange range, final SizeDescription sizeDesc) {
-        String strPattern = "^0+(?!$)";
         String sizeDescUpdated = null;
-        String zeroStr = "0";
 
         if (sizeDesc != null) {
             sizeDescUpdated = SizeCacheUtil.getSizeDescriptionId(sizeDesc.getId());

@@ -31,7 +31,9 @@ public class ProductConstants {
 
     public static final Map<String, ProductEnums.CatchweightType> catchweightTypeMap;
 
-    static {
+    public static final String VALID_SITE_PREFIX = "Z1";
+
+	static {
 
         final Map<String, ProductEnums.ProductCategory> productCategories = new HashMap<String, ProductEnums.ProductCategory>();
         productCategories.put("00", ProductEnums.ProductCategory.SINGLE_ART);
