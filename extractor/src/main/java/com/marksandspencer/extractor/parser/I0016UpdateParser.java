@@ -21,8 +21,10 @@ import com.marksandspencer.extractor.domain.persistence.StrokeDescription;
 import com.marksandspencer.extractor.domain.persistence.Supplier;
 import com.marksandspencer.extractor.domain.persistence.Tax;
 import com.marksandspencer.extractor.domain.persistence.Version;
+import com.marksandspencer.extractor.logging.ProductLoggingConstants;
 import com.marksandspencer.extractor.service.ReferenceDataService;
 import com.marksandspencer.helper.product.ParserUtils;
+import com.marksandspencer.utils.datetime.DateUtils;
 import com.marksandspencer.utils.logging.LoggingConstants;
 import com.marksandspencer.utils.xstream.CommonUtils;
 import org.apache.commons.lang3.StringUtils;
@@ -52,10 +54,6 @@ import static org.apache.commons.lang3.StringUtils.isNotBlank;
 
 @Component
 public class I0016UpdateParser {
-
-    private static final String LOGGING_FIELD_PRODUCTID = "productId";
-
-    private static final String LOGGING_FIELD_PACKID = "packID";
 
     private static final String LANGUAGE_EN = "EN";
 
@@ -102,7 +100,7 @@ public class I0016UpdateParser {
             logger.error("Article could not be parsed", e);
             throw e;
         } finally {
-            MDC.remove(LOGGING_FIELD_PACKID);
+            MDC.remove(ProductLoggingConstants.LOGGING_FIELD_PACKID);
         }
     }
 
@@ -134,7 +132,7 @@ public class I0016UpdateParser {
             logger.error("Article could not be parsed", e);
             throw e;
         } finally {
-            MDC.remove(LOGGING_FIELD_PRODUCTID);
+            MDC.remove(ProductLoggingConstants.LOGGING_FIELD_PRODUCTID);
         }
     }
 
@@ -442,28 +440,31 @@ public class I0016UpdateParser {
     }
 
     /**
-     * Only want to save a demand planning object if there is a status and activation date.
+     * Only want to save a demand planning object if the site starts with Z1.
      * However if there is an object the country is a required attribute.
      *
      * @param demandPlanning
      *         xml values for demand planning object
-     * @return null if no status/date else create object
+     * @return null if no valid country else create object
      */
     private Product.DemandPlanning createProductDemandPlanning(final I0016Message.Site demandPlanning) {
-        final Product.DemandPlanning productDemandPlanning = new Product.DemandPlanning();
+    	Product.DemandPlanning productDemandPlanning = null;
 
-        // we only get to this point if country is valid
-        productDemandPlanning.setCountry((String) commonUtils.requiredShortFieldConversion(ProductConstants.iso2DigitCountryCodeMap.get(demandPlanning.getCountry()), "Site/Site"));
-        productDemandPlanning.setDemandPlanningStatus(parseDpStatus(demandPlanning.getStatus()));
+    	// country is valid if begins with Z1
+        if (demandPlanning.getCountry().startsWith(ProductConstants.VALID_SITE_PREFIX)) {
+	        productDemandPlanning = new Product.DemandPlanning();
+	        productDemandPlanning.setCountry((String) commonUtils.requiredShortFieldConversion(ProductConstants.iso2DigitCountryCodeMap.get(demandPlanning.getCountry()), "Site/Site"));
+	        productDemandPlanning.setDemandPlanningStatus(parseDpStatus(demandPlanning.getStatus()));
 
-        // Only set a date value if there is a valid date from XML.
-        if (isNotBlank(demandPlanning.getActivationDate()) && !demandPlanning.getActivationDate().matches("^0*$")) {
-            productDemandPlanning.setActivationDate(formatDate(demandPlanning.getActivationDate()));
+	        // Only set a date value if there is a valid date from XML.
+	        if (isNotBlank(demandPlanning.getActivationDate()) && !demandPlanning.getActivationDate().matches("^0*$")) {
+		        productDemandPlanning.setActivationDate(formatDate(demandPlanning.getActivationDate()));
+	        }
+	        
+	        productDemandPlanning.setSalesProfile(demandPlanning.getSalesProfile());
+	        productDemandPlanning.setSalesProfileDesc(demandPlanning.getSalesProfileDesc());
+
         }
-
-        productDemandPlanning.setSalesProfile(demandPlanning.getSalesProfile());
-        productDemandPlanning.setSalesProfileDesc(demandPlanning.getSalesProfileDesc());
-
         return productDemandPlanning;
     }
 
@@ -848,12 +849,12 @@ public class I0016UpdateParser {
     }
 
     private boolean isArticleToUpdate(final I0016Message.Article article) {
-        MDC.put(LOGGING_FIELD_PRODUCTID, article.getArticleNo());
+        MDC.put(ProductLoggingConstants.LOGGING_FIELD_PRODUCTID, article.getArticleNo());
         if (ParserUtils.articleShouldBeSaved(article) && ParserUtils.isArticleCategoryToProcess(article.getArticleCategory())) {
             return true;
         } else {
             logger.info("Product should not be saved due to filters.");
-            MDC.remove(LOGGING_FIELD_PRODUCTID);
+            MDC.remove(ProductLoggingConstants.LOGGING_FIELD_PRODUCTID);
             return false;
         }
     }
@@ -969,7 +970,7 @@ public class I0016UpdateParser {
                 productPack.setProductId(article.getArticleNo());
                 productPack.setTradeItemFormat(createTradeItemFormat(trimField(uom.getUomName())));
                 productPack.setQuantityUnits(convertToInteger(uom.getUomToBaseUoMNumerator()));
-                productPack.setPackVersion(createPackVersions(uom, parseAssortmentListType(article.getAssortmentListType()), article.getFoodsTrayWeight()));
+                productPack.setPackVersion(createPackVersions(uom, parseAssortmentListType(article.getAssortmentListType()), article.getFoodsTrayWeight(), article.getBaseUoM(), article.getPoUoM()));
                 productPack.setLastUpdatedSource(getLastUpdatedSource(i0016Message));
                 productPacks.add(productPack);
             }
@@ -989,7 +990,7 @@ public class I0016UpdateParser {
         return tradeItemFormat;
     }
 
-    private List<ProductPack.PackVersion> createPackVersions(I0016Message.Uom uom, ProductEnums.AssortmentListType assortmentListType, I0016Message.FoodsTrayWeight foodsTrayWeight) {
+    private List<ProductPack.PackVersion> createPackVersions(I0016Message.Uom uom, ProductEnums.AssortmentListType assortmentListType, List<I0016Message.FoodsTrayWeight> foodsTrayWeight, String baseUoM, String poUoM) {
         List<ProductPack.PackVersion> productPackVersions = new ArrayList<ProductPack.PackVersion>();
         ProductPack.PackVersion packVersion = new ProductPack.PackVersion();
         packVersion.setVersion(0);
@@ -997,22 +998,42 @@ public class I0016UpdateParser {
         packVersion.setHeight(uom.getHeight());
         packVersion.setWidth(uom.getWidth());
         packVersion.setUnitsOfDimension(uom.getUoDiso());
-        if (foodsTrayWeight != null) {
-            packVersion.setNetWeight(foodsTrayWeight.getVendorNetWeight());
+        if (foodsTrayWeight != null && foodsTrayWeight.size() > 0) {
+            for (I0016Message.FoodsTrayWeight foodsTrayWeightItem : foodsTrayWeight) {
+                if (isFoodsTrayWeightToParse(foodsTrayWeightItem) && poUoM.equalsIgnoreCase(uom.getUomName())) {
+                    packVersion.setNetWeight(foodsTrayWeightItem.getVendorNetWeight());
+                }
+            }
         }
         if (assortmentListType.equals(ProductEnums.AssortmentListType.FOODS)) {
-            if (foodsTrayWeight != null) {
-                packVersion.setGrossWeight(foodsTrayWeight.getVendorGrossWeight());
+            if (foodsTrayWeight != null && foodsTrayWeight.size() > 0) {
+                for (I0016Message.FoodsTrayWeight foodsTrayWeightItem : foodsTrayWeight) {
+                    if (isFoodsTrayWeightToParse(foodsTrayWeightItem) && poUoM.equalsIgnoreCase(uom.getUomName())) {
+                        packVersion.setGrossWeight(foodsTrayWeightItem.getVendorGrossWeight());
+                    }
+                }
             }
         } else if (assortmentListType.equals(ProductEnums.AssortmentListType.C_AND_H)) {
             packVersion.setGrossWeight(uom.getGrossWeight());
         }
-        packVersion.setUnitsOfWeight(uom.getWeightUoMiso());
-        packVersion.setVolume(uom.getVolume());
-        packVersion.setUnitsOfVolume(uom.getVolumeUoMiso());
+        if (baseUoM.equalsIgnoreCase(uom.getUomName())) {
+            packVersion.setUnitsOfWeight(uom.getWeightUoMiso());
+            packVersion.setVolume(uom.getVolume());
+            packVersion.setUnitsOfVolume(uom.getVolumeUoMiso());
+        }
         packVersion.setBarcodes(createProductPackBarcode(uom));
         productPackVersions.add(packVersion);
         return productPackVersions;
+    }
+
+    private boolean isFoodsTrayWeightToParse(I0016Message.FoodsTrayWeight foodsTrayWeight) {
+        LocalDate startDate;
+        LocalDate endDate;
+        LocalDate currentDate = LocalDate.now();
+        startDate = DateUtils.parseStringIntoLocalDate(foodsTrayWeight.getStartDate());
+        endDate = DateUtils.parseStringIntoLocalDate(foodsTrayWeight.getEndDate());
+        return DateUtils.compareTimestamp(DateUtils.parseLocalDateToInstant(startDate), DateUtils.parseLocalDateToInstant(currentDate))
+                && DateUtils.compareTimestamp(DateUtils.parseLocalDateToInstant(currentDate), DateUtils.parseLocalDateToInstant(endDate));
     }
 
     private ProductPack.Barcodes createProductPackBarcode(I0016Message.Uom uom) {

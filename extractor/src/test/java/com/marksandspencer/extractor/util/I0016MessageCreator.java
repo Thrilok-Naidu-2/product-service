@@ -120,7 +120,7 @@ public class I0016MessageCreator {
         article.setSeason(createSeasons());
         article.setPeriodIndicator("M");
         article.setTotalShelfLife("10");
-        article.setSite(createDemandPlanning());
+        article.setSite(createValidDemandPlanningList());
         article.setCommodityCode("1904101000");
         article.setCreatedOn(CREATED_ON);
         article.setVendorList(createValidVendorList());
@@ -207,10 +207,19 @@ public class I0016MessageCreator {
         return uomList;
     }
 
-    public static I0016Message.FoodsTrayWeight createFoodTrayWeight() {
-        I0016Message.FoodsTrayWeight foodsTrayWeight = new I0016Message.FoodsTrayWeight();
-        foodsTrayWeight.setVendorNetWeight(FOUR_HUNDRED_POINT_ZERO);
-        return foodsTrayWeight;
+    public static List<I0016Message.FoodsTrayWeight> createFoodTrayWeight() {
+        List<I0016Message.FoodsTrayWeight> foodsTrayWeightList = new ArrayList<I0016Message.FoodsTrayWeight>();
+        I0016Message.FoodsTrayWeight foodsTrayWeight1 = new I0016Message.FoodsTrayWeight();
+        foodsTrayWeight1.setVendorNetWeight(ONE_POINT_ZERO);
+        foodsTrayWeight1.setStartDate("20121010");
+        foodsTrayWeight1.setEndDate("20180407");
+        I0016Message.FoodsTrayWeight foodsTrayWeight2 = new I0016Message.FoodsTrayWeight();
+        foodsTrayWeight2.setVendorNetWeight(FOUR_HUNDRED_POINT_ZERO);
+        foodsTrayWeight2.setStartDate("20180408");
+        foodsTrayWeight2.setEndDate("99991231");
+        foodsTrayWeightList.add(foodsTrayWeight1);
+        foodsTrayWeightList.add(foodsTrayWeight2);
+        return foodsTrayWeightList;
     }
 
     public static List<I0016Message.ArticleDescription> createArticleDescription() {
