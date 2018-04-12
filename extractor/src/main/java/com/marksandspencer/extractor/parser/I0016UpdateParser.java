@@ -35,7 +35,6 @@ import org.springframework.stereotype.Component;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -1091,14 +1090,16 @@ public class I0016UpdateParser {
     private List<Supplier> createSuppliers(final I0016Message.Article article) {
         final List<I0016Message.Vendor> vendorList = article.getVendorList();
         if (vendorList == null || vendorList.isEmpty()) {
-            return Collections.EMPTY_LIST;
+            return null;
         }
         //Group vendorList by vendorID
         final Map<String, List<I0016Message.Vendor>> map = vendorList.stream()
                 .filter(Objects::nonNull)
                 .filter(vendor -> isNotBlank(vendor.getVendorNo()))
                 .collect(Collectors.groupingBy(vendor -> vendor.getVendorNo().trim()));
-        return map.values().stream().map(this::parseSupplier).collect(Collectors.toList());
+
+        return map.isEmpty() ? null : map.values().stream().map(this::parseSupplier).collect(Collectors.toList());
+
     }
 
     private Supplier parseSupplier(final List<I0016Message.Vendor> vendorList) {

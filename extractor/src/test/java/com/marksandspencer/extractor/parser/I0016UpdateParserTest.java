@@ -737,7 +737,7 @@ public class I0016UpdateParserTest {
 
 		assertEquals(0, resultProductList.get(0).getDemandPlanning().size());
 
-		assertEquals(0, resultProductList.get(0).getSuppliers().size());
+		assertNull( resultProductList.get(0).getSuppliers());
 	}
 
 	@Test
@@ -1872,7 +1872,7 @@ public class I0016UpdateParserTest {
 
 		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
 
-		assertEquals(0, resultProductList.get(0).getSuppliers().size());
+		assertNull(resultProductList.get(0).getSuppliers());
 	}
 
 	@Test
