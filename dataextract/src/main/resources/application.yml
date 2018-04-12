@@ -12,7 +12,6 @@ spring:
       port: 27017
       database: regDB
       collectionName: Product
-      packCollectionName: ProductPack
       maxConnectionIdleTimeInMs: 1740000
 # Setting our own beans for what Error Controller to use so we don't want the autoconfig to run
   autoconfigure:
@@ -163,7 +162,6 @@ spring:
       database: stage-es-0001
       authentication-database: admin
       collectionName: Product_v3_05
-      packCollectionName: ProductPack_2
 
 processing:
   fullExtract:
@@ -201,7 +199,6 @@ spring:
       database: dev-es-0001
       authentication-database: admin
       collectionName: Product
-      packCollectionName: ProductPack
 
 processing:
   fullExtract:
@@ -239,7 +236,6 @@ spring:
       database: prod-es-0001
       authentication-database: admin
       collectionName: Product_v3_02
-      packCollectionName: ProductPack
 
 processing:
   fullExtract:

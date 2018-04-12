@@ -11,8 +11,6 @@ import com.marksandspencer.extractor.domain.persistence.Product;
 import com.marksandspencer.extractor.domain.persistence.ProductEnums;
 import com.marksandspencer.extractor.domain.persistence.ProductGroups;
 import com.marksandspencer.extractor.domain.persistence.ProductGroups.OrderType;
-import com.marksandspencer.extractor.domain.persistence.ProductPack;
-import com.marksandspencer.extractor.domain.persistence.ProductPackEnums;
 import com.marksandspencer.extractor.domain.persistence.ProductRestrictions;
 import com.marksandspencer.extractor.domain.persistence.ProductSeason;
 import com.marksandspencer.extractor.domain.persistence.StoreDisplaySales;
@@ -24,7 +22,6 @@ import com.marksandspencer.extractor.domain.persistence.Version;
 import com.marksandspencer.extractor.logging.ProductLoggingConstants;
 import com.marksandspencer.extractor.service.ReferenceDataService;
 import com.marksandspencer.helper.product.ParserUtils;
-import com.marksandspencer.utils.datetime.DateUtils;
 import com.marksandspencer.utils.logging.LoggingConstants;
 import com.marksandspencer.utils.xstream.CommonUtils;
 import org.apache.commons.lang3.StringUtils;
@@ -77,30 +74,6 @@ public class I0016UpdateParser {
         } catch (Exception e) {
             logger.error("Articles could not be parsed", e);
             throw e;
-        }
-    }
-
-
-    public List<ProductPack> parseMessageToProductPack(final I0016Message i0016Message) {
-        try {
-            final List<I0016Message.Article> articles = ParserUtils.getArticlesFromI0016Message(i0016Message);
-            final List<ProductPack> productPacks = articles.stream().filter(this::isArticleToUpdate).map(article -> parseArticleToProductPack(i0016Message, article)).flatMap(List::stream).collect(Collectors.toList());
-            return productPacks;
-        } catch (Exception e) {
-            logger.error("Articles could not be parsed", e);
-            throw e;
-        }
-    }
-
-    private List<ProductPack> parseArticleToProductPack(final I0016Message message, final I0016Message.Article article) {
-        try {
-            final List<ProductPack> productPack = createProductPack(message, article);
-            return productPack;
-        } catch (Exception e) {
-            logger.error("Article could not be parsed", e);
-            throw e;
-        } finally {
-            MDC.remove(ProductLoggingConstants.LOGGING_FIELD_PACKID);
         }
     }
 
@@ -943,94 +916,6 @@ public class I0016UpdateParser {
         } else {
             return null;
         }
-    }
-
-    private List<ProductPack> createProductPack(final I0016Message i0016Message, final I0016Message.Article article) {
-        List<ProductPack> productPacks = new ArrayList<ProductPack>();
-        for (final I0016Message.Uom uom : article.getUomList()) {
-            if (doesUomHaveDisplayOrReplenishmentPackDetails(uom)) {
-                ProductPack productPack = new ProductPack();
-                productPack.setPackID(article.getArticleNo() + uom.getUomName());
-                productPack.setProductId(article.getArticleNo());
-                productPack.setTradeItemFormat(createTradeItemFormat(trimField(uom.getUomName())));
-                productPack.setQuantityUnits(convertToInteger(uom.getUomToBaseUoMNumerator()));
-                productPack.setPackVersion(createPackVersions(uom, parseAssortmentListType(article.getAssortmentListType()), article.getFoodsTrayWeight(), article.getBaseUoM(), article.getPoUoM()));
-                productPack.setLastUpdatedSource(getLastUpdatedSource(i0016Message));
-                productPacks.add(productPack);
-            }
-        }
-        return productPacks;
-    }
-
-    private ProductPackEnums.TradeItemFormat createTradeItemFormat(final String uomName) {
-        ProductPackEnums.TradeItemFormat tradeItemFormat = ProductPackEnums.TradeItemFormat.NOT_DEFINED;
-        if (uomName.equals(ProductConstants.UoM_DIS)) {
-            tradeItemFormat = ProductPackEnums.TradeItemFormat.DISPLAY_PACK;
-        } else if (uomName.matches(ProductConstants.UoM_OUTER)) {
-            tradeItemFormat = ProductPackEnums.TradeItemFormat.OUTER_PACK;
-        } else if (uomName.matches(ProductConstants.UoM_INNER)) {
-            tradeItemFormat = ProductPackEnums.TradeItemFormat.INNER_PACK;
-        }
-        return tradeItemFormat;
-    }
-
-    private List<ProductPack.PackVersion> createPackVersions(I0016Message.Uom uom, ProductEnums.AssortmentListType assortmentListType, List<I0016Message.FoodsTrayWeight> foodsTrayWeight, String baseUoM, String poUoM) {
-        List<ProductPack.PackVersion> productPackVersions = new ArrayList<ProductPack.PackVersion>();
-        ProductPack.PackVersion packVersion = new ProductPack.PackVersion();
-        packVersion.setVersion(0);
-        packVersion.setDepth(uom.getLength());
-        packVersion.setHeight(uom.getHeight());
-        packVersion.setWidth(uom.getWidth());
-        packVersion.setUnitsOfDimension(uom.getUoDiso());
-        if (foodsTrayWeight != null && foodsTrayWeight.size() > 0) {
-            for (I0016Message.FoodsTrayWeight foodsTrayWeightItem : foodsTrayWeight) {
-                if (isFoodsTrayWeightToParse(foodsTrayWeightItem) && poUoM.equalsIgnoreCase(uom.getUomName())) {
-                    packVersion.setNetWeight(foodsTrayWeightItem.getVendorNetWeight());
-                }
-            }
-        }
-        if (assortmentListType.equals(ProductEnums.AssortmentListType.FOODS)) {
-            if (foodsTrayWeight != null && foodsTrayWeight.size() > 0) {
-                for (I0016Message.FoodsTrayWeight foodsTrayWeightItem : foodsTrayWeight) {
-                    if (isFoodsTrayWeightToParse(foodsTrayWeightItem) && poUoM.equalsIgnoreCase(uom.getUomName())) {
-                        packVersion.setGrossWeight(foodsTrayWeightItem.getVendorGrossWeight());
-                    }
-                }
-            }
-        } else if (assortmentListType.equals(ProductEnums.AssortmentListType.C_AND_H)) {
-            packVersion.setGrossWeight(uom.getGrossWeight());
-        }
-        if (baseUoM.equalsIgnoreCase(uom.getUomName())) {
-            packVersion.setUnitsOfWeight(uom.getWeightUoMiso());
-            packVersion.setVolume(uom.getVolume());
-            packVersion.setUnitsOfVolume(uom.getVolumeUoMiso());
-        }
-        packVersion.setBarcodes(createProductPackBarcode(uom));
-        productPackVersions.add(packVersion);
-        return productPackVersions;
-    }
-
-    private boolean isFoodsTrayWeightToParse(I0016Message.FoodsTrayWeight foodsTrayWeight) {
-        LocalDate startDate;
-        LocalDate endDate;
-        LocalDate currentDate = LocalDate.now();
-        startDate = DateUtils.parseStringIntoLocalDate(foodsTrayWeight.getStartDate());
-        endDate = DateUtils.parseStringIntoLocalDate(foodsTrayWeight.getEndDate());
-        return DateUtils.compareTimestamp(DateUtils.parseLocalDateToInstant(startDate), DateUtils.parseLocalDateToInstant(currentDate))
-                && DateUtils.compareTimestamp(DateUtils.parseLocalDateToInstant(currentDate), DateUtils.parseLocalDateToInstant(endDate));
-    }
-
-    private ProductPack.Barcodes createProductPackBarcode(I0016Message.Uom uom) {
-        ProductPack.Barcodes productPackBarcode = null;
-        List<String> gTINs = new ArrayList<String>();
-        if (uom.getEan() != null) {
-            productPackBarcode = new ProductPack.Barcodes();
-            for (final I0016Message.Ean ean : uom.getEan()) {
-                gTINs.add(ean.getIntlArticleNo());
-                productPackBarcode.setgTIN(gTINs);
-            }
-        }
-        return productPackBarcode;
     }
 
     private boolean doesUomHaveDisplayOrReplenishmentPackDetails(final I0016Message.Uom uom) {

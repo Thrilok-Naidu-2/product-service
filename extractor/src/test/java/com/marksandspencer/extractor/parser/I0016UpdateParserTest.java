@@ -9,8 +9,6 @@ import com.marksandspencer.extractor.domain.persistence.LegacySize;
 import com.marksandspencer.extractor.domain.persistence.Product;
 import com.marksandspencer.extractor.domain.persistence.ProductEnums;
 import com.marksandspencer.extractor.domain.persistence.ProductGroups;
-import com.marksandspencer.extractor.domain.persistence.ProductPack;
-import com.marksandspencer.extractor.domain.persistence.ProductPackEnums;
 import com.marksandspencer.extractor.domain.persistence.StoreDisplaySales;
 import com.marksandspencer.extractor.domain.persistence.Tax;
 import com.marksandspencer.extractor.domain.persistence.referencedata.ColourDescription;
@@ -36,8 +34,8 @@ import java.util.List;
 
 import static com.marksandspencer.utils.logging.LoggingConstants.INSTANT_NOT_DEFINED;
 import static com.marksandspencer.utils.logging.LoggingConstants.LOCAL_DATE_NOT_DEFINED;
-import static org.hamcrest.Matchers.containsString;
 import static java.util.Arrays.asList;
+import static org.hamcrest.Matchers.containsString;
 import static org.hamcrest.Matchers.is;
 import static org.hamcrest.Matchers.not;
 import static org.junit.Assert.assertEquals;
@@ -1806,34 +1804,6 @@ public class I0016UpdateParserTest {
 		assertNull(legacySize.getSecondarySizeIndex());
 	}
 
-	@Test
-	public void shouldSetProductPack() {
-		final I0016Message sapMessage = createSapMessageForPack(ProductConstants.UoM_DIS);
-		final List<ProductPack> resultProductPackList = i0016UpdateParser.parseMessageToProductPack(sapMessage);
-		validateProductPackRequiredAttributes(resultProductPackList);
-	}
-
-	@Test
-	public void shouldNotSetProductPackWhereUoMIsKG() {
-		final I0016Message sapMessage = createSapMessageForPack(ProductConstants.UoM_KG);
-		final List<ProductPack> resultProductPackList = i0016UpdateParser.parseMessageToProductPack(sapMessage);
-		assertThat(resultProductPackList, IsEmptyCollection.empty());
-	}
-
-	@Test
-	public void shouldNotSetProductPackWhereUoMIsEA() {
-		final I0016Message sapMessage = createSapMessageForPack(ProductConstants.UoM_EA);
-		final List<ProductPack> resultProductPackList = i0016UpdateParser.parseMessageToProductPack(sapMessage);
-		assertThat(resultProductPackList, IsEmptyCollection.empty());
-	}
-
-	@Test
-	public void shouldNotSetProductPackWhereUoMIsPOR() {
-		final I0016Message sapMessage = createSapMessageForPack(ProductConstants.UoM_POR);
-		final List<ProductPack> resultProductPackList = i0016UpdateParser.parseMessageToProductPack(sapMessage);
-		assertThat(resultProductPackList, IsEmptyCollection.empty());
-	}
-
 	private I0016Message createSapMessageForPack(final String uomName) {
 		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
 		final List<I0016Message.Uom> list = I0016MessageCreator.createUomListForPack(uomName);
@@ -1843,28 +1813,6 @@ public class I0016UpdateParserTest {
 		final List<I0016Message.FoodsTrayWeight> foodsTrayWeight = I0016MessageCreator.createFoodTrayWeight();
 		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setFoodsTrayWeight(foodsTrayWeight);
 		return sapMessage;
-	}
-
-	private void validateProductPackRequiredAttributes(final List<ProductPack> resultProductPackList) {
-		assertEquals(PACK_ID, resultProductPackList.get(0).getPackID());
-		assertEquals(PRODUCT_ID, resultProductPackList.get(0).getProductId());
-		assertEquals(ProductPackEnums.TradeItemFormat.DISPLAY_PACK, resultProductPackList.get(0).getTradeItemFormat());
-		assertEquals(ONE, resultProductPackList.get(0).getQuantityUnits());
-		validateProductPackVersionAttributes(resultProductPackList.get(0).getPackVersion());
-	}
-
-	private void validateProductPackVersionAttributes(final List<ProductPack.PackVersion> packVersion) {
-		assertEquals(ZERO, packVersion.get(0).getVersion());
-		assertEquals(ONE_POINT_ZERO, packVersion.get(0).getDepth());
-		assertEquals(ONE_POINT_ZERO, packVersion.get(0).getHeight());
-		assertEquals(ONE_POINT_ZERO, packVersion.get(0).getWidth());
-		assertEquals(UoDISO, packVersion.get(0).getUnitsOfDimension());
-		assertEquals(FOUR_HUNDRED_POINT_ZERO, packVersion.get(0).getNetWeight());
-		assertEquals(FOUR_HUNDRED_POINT_ZERO, packVersion.get(0).getGrossWeight());
-		assertEquals(WEIGHT_UoM_ISO, packVersion.get(0).getUnitsOfWeight());
-		assertEquals(ONE_POINT_ZERO, packVersion.get(0).getVolume());
-		assertEquals(VOLUME_UoM_ISO, packVersion.get(0).getUnitsOfVolume());
-		assertEquals(barcodeMed, packVersion.get(0).getBarcodes().getgTIN().get(0));
 	}
 
 	@Test
@@ -1928,22 +1876,22 @@ public class I0016UpdateParserTest {
 	@Test
 	public void shouldNotSetPackIdForProductWhereUoMIsKG() {
 		final I0016Message sapMessage = createSapMessageForPack(ProductConstants.UoM_KG);
-		final List<ProductPack> resultProductPackList = i0016UpdateParser.parseMessageToProductPack(sapMessage);
-		assertThat(resultProductPackList, IsEmptyCollection.empty());
+		final List<Product> resultProducts = i0016UpdateParser.parseMessage(sapMessage);
+		assertThat(resultProducts.get(0).getPack(), IsEmptyCollection.empty());
 	}
 
 	@Test
 	public void shouldNotSetPackIdForProductWhereUoMIsEA() {
 		final I0016Message sapMessage = createSapMessageForPack(ProductConstants.UoM_EA);
-		final List<ProductPack> resultProductPackList = i0016UpdateParser.parseMessageToProductPack(sapMessage);
-		assertThat(resultProductPackList, IsEmptyCollection.empty());
+		final List<Product> resultProducts = i0016UpdateParser.parseMessage(sapMessage);
+		assertThat(resultProducts.get(0).getPack(), IsEmptyCollection.empty());
 	}
 
 	@Test
 	public void shouldNotSetPackIdForProductWhereUoMIsPOR() {
 		final I0016Message sapMessage = createSapMessageForPack(ProductConstants.UoM_POR);
-		final List<ProductPack> resultProductPackList = i0016UpdateParser.parseMessageToProductPack(sapMessage);
-		assertThat(resultProductPackList, IsEmptyCollection.empty());
+		final List<Product> resultProducts = i0016UpdateParser.parseMessage(sapMessage);
+		assertThat(resultProducts.get(0).getPack(), IsEmptyCollection.empty());
 	}
 
 	private void validateProductPackId(final List<Product.Pack> resultProductPackList) {
