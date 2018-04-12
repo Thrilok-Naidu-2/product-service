@@ -8,16 +8,16 @@
 			"type": "string",
 			"maxLength": 18
 		},
-		"BOMs": {
+		"boms": {
 			"type": "array",
 			"items": {
 				"type": "object",
 				"properties": {
-					"BOM": {
+					"bom": {
 						"description": "To find if the BOM component is a Raw Material or Sellable Unit, then the Product definition of the BOMProductID is required",
 						"type": "object",
 						"properties": {
-							"BOMProductId": {
+							"bomProductId": {
 								"description": "Unique identifier of the BOM product. Mapping I0016/ArticleHeader/Article/BOM/BOMCompIntlArtNo",
 								"type": "string",
 								"maxLength": 18
@@ -42,7 +42,7 @@
 							}
 						},
 						"required": [
-							"BOMProductId",
+							"bomProductId",
 							"quantity",
 							"unitQuantity"
 						]
