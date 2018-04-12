@@ -11,10 +11,9 @@ public class ProductPackFactory {
     private static final String DEFAULT_PRODUCT_ID = "1234";
 
 
-
     public static List<ProductPack> getProductPacksList() {
 
-        final List<ProductPack> productPacks  = new ArrayList<>();
+        final List<ProductPack> productPacks = new ArrayList<>();
 
         final ProductPack list_one = new ProductPack();
 
@@ -85,7 +84,6 @@ public class ProductPackFactory {
     public static ProductPack getProductPack() {
         return getProductPack(DEFAULT_PRODUCT_ID);
     }
-
 
 
     /**

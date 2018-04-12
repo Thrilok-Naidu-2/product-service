@@ -9,37 +9,37 @@ import javax.validation.constraints.NotNull;
 @ConfigurationProperties(prefix = "test")
 public class UserConfig {
 
-	private User user = new User();
+    private User user = new User();
 
-	public class User {
-		@NotNull
-		private String name;
+    public class User {
+        @NotNull
+        private String name;
 
-		@NotNull
-		private String password;
+        @NotNull
+        private String password;
 
-		public String getName() {
-			return name;
-		}
+        public String getName() {
+            return name;
+        }
 
-		public void setName(final String name) {
-			this.name = name;
-		}
+        public void setName(final String name) {
+            this.name = name;
+        }
 
-		public String getPassword() {
-			return password;
-		}
+        public String getPassword() {
+            return password;
+        }
 
-		public void setPassword(final String password) {
-			this.password = password;
-		}
-	}
+        public void setPassword(final String password) {
+            this.password = password;
+        }
+    }
 
-	public User getUser() {
-		return user;
-	}
+    public User getUser() {
+        return user;
+    }
 
-	public void setUser(final User user) {
-		this.user = user;
-	}
+    public void setUser(final User user) {
+        this.user = user;
+    }
 }

@@ -1,10 +1,10 @@
 package com.marksandspencer.pack.configuration;
 
 import ch.qos.logback.access.tomcat.LogbackValve;
+import com.marksandspencer.pack.logging.LoggingFilter;
 import com.marksandspencer.pack.repository.ProductPackRepository;
 import com.marksandspencer.pack.service.ProductPackService;
 import com.marksandspencer.pack.service.impl.ProductPackServiceImpl;
-import com.marksandspencer.pack.logging.LoggingFilter;
 import com.mongodb.MongoClientOptions;
 import io.prometheus.client.exporter.MetricsServlet;
 import io.prometheus.client.hotspot.DefaultExports;
@@ -42,15 +42,15 @@ import java.util.List;
 @Order(0)
 public class ApplicationConfig extends WebMvcConfigurerAdapter {
 
-	/**
-	 * This is used in the Product persistence class when setting the name of the collection in the database.
-	 */
+    /**
+     * This is used in the Product persistence class when setting the name of the collection in the database.
+     */
 
-	@Value("${spring.data.mongodb.packCollectionName}")
-	private String packCollectionName;
+    @Value("${spring.data.mongodb.packCollectionName}")
+    private String packCollectionName;
 
-	@Value("${spring.data.mongodb.maxConnectionIdleTimeInMs}")
-	private String maxConnectionIdleTimeInMs;
+    @Value("${spring.data.mongodb.maxConnectionIdleTimeInMs}")
+    private String maxConnectionIdleTimeInMs;
 
     public String getPackCollectionName() {
         return packCollectionName;
@@ -61,92 +61,92 @@ public class ApplicationConfig extends WebMvcConfigurerAdapter {
     }
 
     @Override
-	public void addResourceHandlers(final ResourceHandlerRegistry registry) {
-		registry.addResourceHandler("/static/**").addResourceLocations("/static/").setCachePeriod(3600);
-		registry.addResourceHandler("swagger-ui.html")
-				.addResourceLocations("classpath:/META-INF/resources/");
-		registry.addResourceHandler("/webjars/**")
-				.addResourceLocations("classpath:/META-INF/resources/webjars/");
-	}
+    public void addResourceHandlers(final ResourceHandlerRegistry registry) {
+        registry.addResourceHandler("/static/**").addResourceLocations("/static/").setCachePeriod(3600);
+        registry.addResourceHandler("swagger-ui.html")
+                .addResourceLocations("classpath:/META-INF/resources/");
+        registry.addResourceHandler("/webjars/**")
+                .addResourceLocations("classpath:/META-INF/resources/webjars/");
+    }
 
-	@Override
-	public void addArgumentResolvers(final List<HandlerMethodArgumentResolver> argumentResolvers) {
-		final PageableHandlerMethodArgumentResolver resolver = new PageableHandlerMethodArgumentResolver();
-		resolver.setFallbackPageable(new PageRequest(0, 7));
-		argumentResolvers.add(resolver);
-	}
+    @Override
+    public void addArgumentResolvers(final List<HandlerMethodArgumentResolver> argumentResolvers) {
+        final PageableHandlerMethodArgumentResolver resolver = new PageableHandlerMethodArgumentResolver();
+        resolver.setFallbackPageable(new PageRequest(0, 7));
+        argumentResolvers.add(resolver);
+    }
 
-	@Bean
-	public MongoClientOptions mongoClientOptions(final SecurityConfig securityConfig) {
-		if (securityConfig.getAzureConn()) {
-			return MongoClientOptions.builder().sslEnabled(true).maxConnectionIdleTime(Integer.parseInt(maxConnectionIdleTimeInMs)).build();
-		} else {
-			return MongoClientOptions.builder().sslEnabled(false).maxConnectionIdleTime(Integer.parseInt(maxConnectionIdleTimeInMs)).build();
-		}
-	}
+    @Bean
+    public MongoClientOptions mongoClientOptions(final SecurityConfig securityConfig) {
+        if (securityConfig.getAzureConn()) {
+            return MongoClientOptions.builder().sslEnabled(true).maxConnectionIdleTime(Integer.parseInt(maxConnectionIdleTimeInMs)).build();
+        } else {
+            return MongoClientOptions.builder().sslEnabled(false).maxConnectionIdleTime(Integer.parseInt(maxConnectionIdleTimeInMs)).build();
+        }
+    }
 
-	@Bean(name = "templateResolver")
-	public ClassLoaderTemplateResolver getTemplateResolver() {
-		final ClassLoaderTemplateResolver templateResolver = new ClassLoaderTemplateResolver();
-		//templateResolver.setPrefix("WEB-INF/views/");
-		templateResolver.setSuffix(".html");
-		templateResolver.setTemplateMode("HTML5");
-		return templateResolver;
-	}
+    @Bean(name = "templateResolver")
+    public ClassLoaderTemplateResolver getTemplateResolver() {
+        final ClassLoaderTemplateResolver templateResolver = new ClassLoaderTemplateResolver();
+        //templateResolver.setPrefix("WEB-INF/views/");
+        templateResolver.setSuffix(".html");
+        templateResolver.setTemplateMode("HTML5");
+        return templateResolver;
+    }
 
-	@Bean(name = "templateEngine")
-	public SpringTemplateEngine getTemplateEngine() {
-		final SpringTemplateEngine templateEngine = new SpringTemplateEngine();
-		templateEngine.setTemplateResolver(getTemplateResolver());
-		return templateEngine;
-	}
+    @Bean(name = "templateEngine")
+    public SpringTemplateEngine getTemplateEngine() {
+        final SpringTemplateEngine templateEngine = new SpringTemplateEngine();
+        templateEngine.setTemplateResolver(getTemplateResolver());
+        return templateEngine;
+    }
 
-	@Bean(name = "viewResolver")
-	public ThymeleafViewResolver getViewResolver() {
-		final ThymeleafViewResolver viewResolver = new ThymeleafViewResolver();
-		viewResolver.setTemplateEngine(getTemplateEngine());
-		return viewResolver;
-	}
+    @Bean(name = "viewResolver")
+    public ThymeleafViewResolver getViewResolver() {
+        final ThymeleafViewResolver viewResolver = new ThymeleafViewResolver();
+        viewResolver.setTemplateEngine(getTemplateEngine());
+        return viewResolver;
+    }
 
-	@Bean
-	public FilterRegistrationBean filterBean() {
-		final FilterRegistrationBean filterRegBean = new FilterRegistrationBean();
-		filterRegBean.setFilter(new LoggingFilter());
-		filterRegBean.addUrlPatterns("/api/products/v1/*");
-		filterRegBean.setEnabled(Boolean.TRUE);
-		filterRegBean.setName("Requestloggingfilter");
-		return filterRegBean;
-	}
+    @Bean
+    public FilterRegistrationBean filterBean() {
+        final FilterRegistrationBean filterRegBean = new FilterRegistrationBean();
+        filterRegBean.setFilter(new LoggingFilter());
+        filterRegBean.addUrlPatterns("/api/products/v1/*");
+        filterRegBean.setEnabled(Boolean.TRUE);
+        filterRegBean.setName("Requestloggingfilter");
+        return filterRegBean;
+    }
 
-	@Bean
-	public EmbeddedServletContainerFactory servletContainer() {
-		final TomcatEmbeddedServletContainerFactory tomcat = new TomcatEmbeddedServletContainerFactory();
-		final LogbackValve logbackValve = new LogbackValve();
-		logbackValve.setFilename("logback-access.xml");
-		tomcat.addContextValves(logbackValve);
-		return tomcat;
-	}
+    @Bean
+    public EmbeddedServletContainerFactory servletContainer() {
+        final TomcatEmbeddedServletContainerFactory tomcat = new TomcatEmbeddedServletContainerFactory();
+        final LogbackValve logbackValve = new LogbackValve();
+        logbackValve.setFilename("logback-access.xml");
+        tomcat.addContextValves(logbackValve);
+        return tomcat;
+    }
 
-	@Bean
-	public ProductPackService productPackService(final ProductPackRepository repo) {
-		return new ProductPackServiceImpl(repo);
-	}
+    @Bean
+    public ProductPackService productPackService(final ProductPackRepository repo) {
+        return new ProductPackServiceImpl(repo);
+    }
 
-	@Bean
-	SpringBootMetricsCollector springBootMetricsCollector(final Collection<PublicMetrics> publicMetrics) {
-		final SpringBootMetricsCollector springBootMetricsCollector = new SpringBootMetricsCollector(publicMetrics);
-		springBootMetricsCollector.register();
-		return springBootMetricsCollector;
-	}
+    @Bean
+    SpringBootMetricsCollector springBootMetricsCollector(final Collection<PublicMetrics> publicMetrics) {
+        final SpringBootMetricsCollector springBootMetricsCollector = new SpringBootMetricsCollector(publicMetrics);
+        springBootMetricsCollector.register();
+        return springBootMetricsCollector;
+    }
 
-	/**
-	 * Servlet registration bean.
-	 *
-	 * @return the servlet registration bean
-	 */
-	@Bean
-	ServletRegistrationBean servletRegistrationBean() {
-		DefaultExports.initialize();
-		return new ServletRegistrationBean(new MetricsServlet(), "/metrics");
-	}
+    /**
+     * Servlet registration bean.
+     *
+     * @return the servlet registration bean
+     */
+    @Bean
+    ServletRegistrationBean servletRegistrationBean() {
+        DefaultExports.initialize();
+        return new ServletRegistrationBean(new MetricsServlet(), "/metrics");
+    }
 }

@@ -25,7 +25,7 @@ import java.util.List;
 public class WebSecurityConfig extends WebSecurityConfigurerAdapter {
 
     @Autowired
-    private  User user;
+    private User user;
 
     @Override
     protected void configure(final HttpSecurity http) throws Exception {
@@ -57,7 +57,7 @@ public class WebSecurityConfig extends WebSecurityConfigurerAdapter {
 
     @Autowired
     public void configureGlobal(AuthenticationManagerBuilder auth) throws Exception {
-        for ( String credential:user.getCredentials() ) {
+        for (String credential : user.getCredentials()) {
             auth.inMemoryAuthentication()
                     .withUser(credential.split(":")[0]).password(credential.split(":")[1]).roles("USER");
         }

@@ -3,6 +3,8 @@ package com.marksandspencer.pack.logging;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.slf4j.MDC;
+
+
 import javax.servlet.Filter;
 import javax.servlet.FilterConfig;
 import javax.servlet.ServletException;
@@ -17,7 +19,8 @@ public class LoggingFilter implements Filter {
 
     Logger logger = LoggerFactory.getLogger(LoggingFilter.class);
 
-    public void init(final FilterConfig filterConfig) throws ServletException { }
+    public void init(final FilterConfig filterConfig) throws ServletException {
+    }
 
     public void doFilter(final ServletRequest servletRequest, final ServletResponse servletResponse,
                          final FilterChain filterChain) throws IOException, ServletException {
@@ -32,6 +35,7 @@ public class LoggingFilter implements Filter {
         }
     }
 
-    public void destroy() { }
+    public void destroy() {
+    }
 
 }

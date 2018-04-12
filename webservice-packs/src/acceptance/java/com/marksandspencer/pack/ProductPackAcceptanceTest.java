@@ -12,6 +12,7 @@ import io.restassured.config.SSLConfig;
 import org.junit.After;
 import org.junit.AfterClass;
 import org.junit.Before;
+import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.context.embedded.LocalServerPort;
@@ -34,13 +35,13 @@ import static org.springframework.boot.test.context.SpringBootTest.WebEnvironmen
 @ActiveProfiles("acceptanceTest")
 public class ProductPackAcceptanceTest {
 
-    private final String PRODUCT_ID = "1234";
+    private static final String PRODUCT_ID = "1234";
 
-    private final String PATH = "/api/packs/";
+    private static final String PATH = "/api/packs/";
 
-    private static final String PRODUCT_PACKS_PATH = "v1/productId/";
+    private static final String PRODUCT_PACKS_PATH = "v1/details/productId/";
 
-    private final List<ProductPack> DEFAULT_PRODUCT_PACK = ProductPackFactory.getProductPacksList();
+    private static final List<ProductPack> DEFAULT_PRODUCT_PACK = ProductPackFactory.getProductPacksList();
 
     private static final String CONTRACT_RAML_PATH = "contract/raml";
 
@@ -48,7 +49,7 @@ public class ProductPackAcceptanceTest {
 
     private static final String PRODUCT_PACKS_200_SCHEMA_JSON = CONTRACT_RAML_RESPONSES_PATH + "/get-product-packs-200.schema.json";
 
-    private final RestAssuredConfig VALIDATION_CONFIG = RestAssured.config().sslConfig(new SSLConfig().relaxedHTTPSValidation());
+    private final RestAssuredConfig validationConfig = RestAssured.config().sslConfig(new SSLConfig().relaxedHTTPSValidation());
 
     private List<ProductPack> newlyCreatedProductPacks;
 
@@ -67,7 +68,7 @@ public class ProductPackAcceptanceTest {
     /**
      * Pre-test method to prepare the database for the tests.
      */
-   @Before
+    @Before
     public void setup() {
         final UserConfig.User user = userConfig.getUser();
         RestAssured.authentication = basic(user.getName(), user.getPassword());
@@ -77,7 +78,7 @@ public class ProductPackAcceptanceTest {
 
 
     @After
-    public void tearDown(){
+    public void tearDown() {
         if (newlyCreatedProductPacks != null && newlyCreatedProductPacks.size() > 0) {
             productPackRepository.delete(newlyCreatedProductPacks);
         }
@@ -88,21 +89,11 @@ public class ProductPackAcceptanceTest {
         Hystrix.reset();
     }
 
-    /*@Test
-    public void shouldGetProductPackById(){
+    @Test
+    public void shouldGetPackByProductId() {
 
-        final String path = baseUrl + port + productServiceUri + PRODUCT_PACK_PATH + PRODUCT_ID;
+    }
 
-        when(mockService.getProductPackByProductId(any(Pageable.class), eq(PRODUCT_ID))).thenReturn(DEFAULT_PRODUCT_PACK_LISTING);
-
-        given().config(VALIDATION_CONFIG).contentType(ContentType.JSON)
-                .get(path)
-        .then()
-                .statusCode(SC_OK)
-                .body(matchesJsonSchemaInClasspath(PRODUCTS_LISTING_PAGED_200_SCHEMA_JSON));
-
-        verify(mockService, times(1)).getProductPackByProductId(any(Pageable.class), eq(PRODUCT_ID));
-    } */
 
    /* @Test
     public void shouldGetProductPacksByProductId(){
@@ -122,7 +113,7 @@ public class ProductPackAcceptanceTest {
         verify(mockService, times(1)).getProductPacksByProductId(eq(PRODUCT_ID));
     }*/
 
-   private void buildTestSetUp() {
+    private void buildTestSetUp() {
 
         final int initialData = (int) productPackRepository.count();
         assertThat(initialData, is(0));
@@ -134,7 +125,7 @@ public class ProductPackAcceptanceTest {
     }
 
 
-    private void createAndAddProductPack(){
+    private void createAndAddProductPack() {
 
         final ProductPack productPack = createProductPack();
         newlyCreatedProductPacks = new ArrayList<>();
