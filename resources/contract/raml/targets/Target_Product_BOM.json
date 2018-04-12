@@ -31,12 +31,12 @@
 								"type": "string",
 								"maxLength": 3,
 								"enum": [
-									"percent",
-									"each",
-									"gram",
-									"millilitre",
-									"portion",
-									"Not Defined"
+									"P1",
+									"EA",
+									"GR",
+									"ML",
+									"POR",
+									"ND"
 								],
 								"default": "EA"
 							}
