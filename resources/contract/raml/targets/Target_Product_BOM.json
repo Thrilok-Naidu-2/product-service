@@ -51,5 +51,8 @@
 				"additionalProperties": false
 			}
 		}
-	}
+	},
+	"required": [
+		"productId"
+	]
 }
