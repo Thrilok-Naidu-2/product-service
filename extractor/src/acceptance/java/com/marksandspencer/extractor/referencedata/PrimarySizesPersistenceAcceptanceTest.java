@@ -11,54 +11,54 @@ import org.springframework.data.mongodb.repository.MongoRepository;
 @EnableAutoConfiguration
 public class PrimarySizesPersistenceAcceptanceTest extends AbstractReferenceDataAcceptanceTest<PrimarySizeCategory> {
 
-    private static final String I0022_PRIMARY_SIZE_UNKNOWN_TYPE = "referencedata/size/primary/messages/I022-unknown-type.xml";
+    private static final String I0022_PRIMARY_SIZE_UNKNOWN_TYPE = "referencedata/persistence/size/primary/messages/I022-unknown-type.xml";
 
-    private static final String I0022_PRIMARY_SIZE_DEFAULT_WITH_UNKNOWN_TYPE = "referencedata/size/primary/messages/I022-primary-size-default-with-unknown-type.xml";
+    private static final String I0022_PRIMARY_SIZE_DEFAULT_WITH_UNKNOWN_TYPE = "referencedata/persistence/size/primary/messages/I022-primary-size-default-with-unknown-type.xml";
 
-    private static final String I0022_PRIMARY_SIZE_DEFAULT_WITH_MIXED_TYPE = "referencedata/size/primary/messages/I022-primary-size-default-with-mixed-type.xml";
+    private static final String I0022_PRIMARY_SIZE_DEFAULT_WITH_MIXED_TYPE = "referencedata/persistence/size/primary/messages/I022-primary-size-default-with-mixed-type.xml";
 
-    private static final String I0022_PRIMARY_SIZE_DEFAULT = "referencedata/size/primary/messages/I022-primary-size-default.xml";
+    private static final String I0022_PRIMARY_SIZE_DEFAULT = "referencedata/persistence/size/primary/messages/I022-primary-size-default.xml";
 
-    private static final String I0022_PRIMARY_SIZE_DEFAULT_WITH_WHITESPACE = "referencedata/size/primary/messages/I022-primary-size-default-with-whitespace.xml";
+    private static final String I0022_PRIMARY_SIZE_DEFAULT_WITH_WHITESPACE = "referencedata/persistence/size/primary/messages/I022-primary-size-default-with-whitespace.xml";
 
-    private static final String I0022_PRIMARY_SIZE_CATEGORY_ADDED = "referencedata/size/primary/messages/I022-primary-size-category-added.xml";
+    private static final String I0022_PRIMARY_SIZE_CATEGORY_ADDED = "referencedata/persistence/size/primary/messages/I022-primary-size-category-added.xml";
 
-    private static final String I0022_PRIMARY_SIZE_CATEGORY_REMOVED = "referencedata/size/primary/messages/I022-primary-size-category-removed.xml";
+    private static final String I0022_PRIMARY_SIZE_CATEGORY_REMOVED = "referencedata/persistence/size/primary/messages/I022-primary-size-category-removed.xml";
 
-    private static final String I0022_PRIMARY_SIZE_CATEGORY_DESCRIPTION_CHANGED = "referencedata/size/primary/messages/I022-primary-size-category-description-changed.xml";
+    private static final String I0022_PRIMARY_SIZE_CATEGORY_DESCRIPTION_CHANGED = "referencedata/persistence/size/primary/messages/I022-primary-size-category-description-changed.xml";
 
-    private static final String I0022_PRIMARY_SIZE_CATEGORY_DESCRIPTION_ADDED = "referencedata/size/primary/messages/I022-primary-size-category-description-added.xml";
+    private static final String I0022_PRIMARY_SIZE_CATEGORY_DESCRIPTION_ADDED = "referencedata/persistence/size/primary/messages/I022-primary-size-category-description-added.xml";
 
-    private static final String I0022_PRIMARY_SIZE_RANGE_ADDED = "referencedata/size/primary/messages/I022-primary-size-range-added.xml";
+    private static final String I0022_PRIMARY_SIZE_RANGE_ADDED = "referencedata/persistence/size/primary/messages/I022-primary-size-range-added.xml";
 
-    private static final String I0022_PRIMARY_SIZE_ADDED = "referencedata/size/primary/messages/I022-primary-size-added.xml";
+    private static final String I0022_PRIMARY_SIZE_ADDED = "referencedata/persistence/size/primary/messages/I022-primary-size-added.xml";
 
-    private static final String I0022_PRIMARY_SIZE_REMOVED = "referencedata/size/primary/messages/I022-primary-size-removed.xml";
+    private static final String I0022_PRIMARY_SIZE_REMOVED = "referencedata/persistence/size/primary/messages/I022-primary-size-removed.xml";
 
-    private static final String I0022_PRIMARY_SIZE_DESCRIPTION_CHANGED = "referencedata/size/primary/messages/I022-primary-size-description-changed.xml";
+    private static final String I0022_PRIMARY_SIZE_DESCRIPTION_CHANGED = "referencedata/persistence/size/primary/messages/I022-primary-size-description-changed.xml";
 
-    private static final String I0022_PRIMARY_SIZE_DESCRIPTION_ADDED = "referencedata/size/primary/messages/I022-primary-size-description-added.xml";
+    private static final String I0022_PRIMARY_SIZE_DESCRIPTION_ADDED = "referencedata/persistence/size/primary/messages/I022-primary-size-description-added.xml";
 
 
-    private static final String RESULT_PRIMARY_SIZE_DEFAULT = "referencedata/size/primary/results/result-primary-size-default.json";
+    private static final String RESULT_PRIMARY_SIZE_DEFAULT = "referencedata/persistence/size/primary/results/result-primary-size-default.json";
 
-    private static final String RESULT_PRIMARY_SIZE_CATEGORY_ADDED = "referencedata/size/primary/results/result-primary-size-category-added.json";
+    private static final String RESULT_PRIMARY_SIZE_CATEGORY_ADDED = "referencedata/persistence/size/primary/results/result-primary-size-category-added.json";
 
-    private static final String RESULT_PRIMARY_SIZE_CATEGORY_REMOVED = "referencedata/size/primary/results/result-primary-size-category-removed.json";
+    private static final String RESULT_PRIMARY_SIZE_CATEGORY_REMOVED = "referencedata/persistence/size/primary/results/result-primary-size-category-removed.json";
 
-    private static final String RESULT_PRIMARY_SIZE_CATEGORY_DESCRIPTION_CHANGED = "referencedata/size/primary/results/result-primary-size-category-description-changed.json";
+    private static final String RESULT_PRIMARY_SIZE_CATEGORY_DESCRIPTION_CHANGED = "referencedata/persistence/size/primary/results/result-primary-size-category-description-changed.json";
 
-    private static final String RESULT_PRIMARY_SIZE_CATEGORY_DESCRIPTION_ADDED = "referencedata/size/primary/results/result-primary-size-category-description-added.json";
+    private static final String RESULT_PRIMARY_SIZE_CATEGORY_DESCRIPTION_ADDED = "referencedata/persistence/size/primary/results/result-primary-size-category-description-added.json";
 
-    private static final String RESULT_PRIMARY_SIZE_RANGE_ADDED = "referencedata/size/primary/results/result-primary-size-range-added.json";
+    private static final String RESULT_PRIMARY_SIZE_RANGE_ADDED = "referencedata/persistence/size/primary/results/result-primary-size-range-added.json";
 
-    private static final String RESULT_PRIMARY_SIZE_ADDED = "referencedata/size/primary/results/result-primary-size-added.json";
+    private static final String RESULT_PRIMARY_SIZE_ADDED = "referencedata/persistence/size/primary/results/result-primary-size-added.json";
 
-    private static final String RESULT_PRIMARY_SIZE_REMOVED = "referencedata/size/primary/results/result-primary-size-removed.json";
+    private static final String RESULT_PRIMARY_SIZE_REMOVED = "referencedata/persistence/size/primary/results/result-primary-size-removed.json";
 
-    private static final String RESULT_PRIMARY_SIZE_DESCRIPTION_CHANGED = "referencedata/size/primary/results/result-primary-size-description-changed.json";
+    private static final String RESULT_PRIMARY_SIZE_DESCRIPTION_CHANGED = "referencedata/persistence/size/primary/results/result-primary-size-description-changed.json";
 
-    private static final String RESULT_PRIMARY_SIZE_DESCRIPTION_ADDED = "referencedata/size/primary/results/result-primary-size-description-added.json";
+    private static final String RESULT_PRIMARY_SIZE_DESCRIPTION_ADDED = "referencedata/persistence/size/primary/results/result-primary-size-description-added.json";
 
     @Autowired
     private PrimarySizeRepository primarySizeRepository;

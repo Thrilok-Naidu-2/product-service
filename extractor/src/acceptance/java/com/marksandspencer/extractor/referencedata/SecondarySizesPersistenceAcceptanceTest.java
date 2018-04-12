@@ -11,54 +11,54 @@ import org.springframework.data.mongodb.repository.MongoRepository;
 @EnableAutoConfiguration
 public class SecondarySizesPersistenceAcceptanceTest extends AbstractReferenceDataAcceptanceTest<SecondarySizeCategory> {
 
-    private static final String I0022_SECONDARY_SIZE_UNKNOWN_TYPE = "referencedata/size/secondary/messages/I022-unknown-type.xml";
+    private static final String I0022_SECONDARY_SIZE_UNKNOWN_TYPE = "referencedata/persistence/size/secondary/messages/I022-unknown-type.xml";
 
-    private static final String I0022_SECONDARY_SIZE_DEFAULT_WITH_UNKNOWN_TYPE = "referencedata/size/secondary/messages/I022-secondary-size-default-with-unknown-type.xml";
+    private static final String I0022_SECONDARY_SIZE_DEFAULT_WITH_UNKNOWN_TYPE = "referencedata/persistence/size/secondary/messages/I022-secondary-size-default-with-unknown-type.xml";
 
-    private static final String I0022_SECONDARY_SIZE_DEFAULT_WITH_MIXED_TYPE = "referencedata/size/secondary/messages/I022-secondary-size-default-with-mixed-type.xml";
+    private static final String I0022_SECONDARY_SIZE_DEFAULT_WITH_MIXED_TYPE = "referencedata/persistence/size/secondary/messages/I022-secondary-size-default-with-mixed-type.xml";
 
-    private static final String I0022_SECONDARY_SIZE_DEFAULT = "referencedata/size/secondary/messages/I022-secondary-size-default.xml";
+    private static final String I0022_SECONDARY_SIZE_DEFAULT = "referencedata/persistence/size/secondary/messages/I022-secondary-size-default.xml";
 
-    private static final String I0022_SECONDARY_SIZE_DEFAULT_WITH_WHITESPACE = "referencedata/size/secondary/messages/I022-secondary-size-default-with-whitespace.xml";
+    private static final String I0022_SECONDARY_SIZE_DEFAULT_WITH_WHITESPACE = "referencedata/persistence/size/secondary/messages/I022-secondary-size-default-with-whitespace.xml";
 
-    private static final String I0022_SECONDARY_SIZE_CATEGORY_ADDED = "referencedata/size/secondary/messages/I022-secondary-size-category-added.xml";
+    private static final String I0022_SECONDARY_SIZE_CATEGORY_ADDED = "referencedata/persistence/size/secondary/messages/I022-secondary-size-category-added.xml";
 
-    private static final String I0022_SECONDARY_SIZE_CATEGORY_REMOVED = "referencedata/size/secondary/messages/I022-secondary-size-category-removed.xml";
+    private static final String I0022_SECONDARY_SIZE_CATEGORY_REMOVED = "referencedata/persistence/size/secondary/messages/I022-secondary-size-category-removed.xml";
 
-    private static final String I0022_SECONDARY_SIZE_CATEGORY_DESCRIPTION_CHANGED = "referencedata/size/secondary/messages/I022-secondary-size-category-description-changed.xml";
+    private static final String I0022_SECONDARY_SIZE_CATEGORY_DESCRIPTION_CHANGED = "referencedata/persistence/size/secondary/messages/I022-secondary-size-category-description-changed.xml";
 
-    private static final String I0022_SECONDARY_SIZE_CATEGORY_DESCRIPTION_ADDED = "referencedata/size/secondary/messages/I022-secondary-size-category-description-added.xml";
+    private static final String I0022_SECONDARY_SIZE_CATEGORY_DESCRIPTION_ADDED = "referencedata/persistence/size/secondary/messages/I022-secondary-size-category-description-added.xml";
 
-    private static final String I0022_SECONDARY_SIZE_RANGE_ADDED = "referencedata/size/secondary/messages/I022-secondary-size-range-added.xml";
+    private static final String I0022_SECONDARY_SIZE_RANGE_ADDED = "referencedata/persistence/size/secondary/messages/I022-secondary-size-range-added.xml";
 
-    private static final String I0022_SECONDARY_SIZE_ADDED = "referencedata/size/secondary/messages/I022-secondary-size-added.xml";
+    private static final String I0022_SECONDARY_SIZE_ADDED = "referencedata/persistence/size/secondary/messages/I022-secondary-size-added.xml";
 
-    private static final String I0022_SECONDARY_SIZE_REMOVED = "referencedata/size/secondary/messages/I022-secondary-size-removed.xml";
+    private static final String I0022_SECONDARY_SIZE_REMOVED = "referencedata/persistence/size/secondary/messages/I022-secondary-size-removed.xml";
 
-    private static final String I0022_SECONDARY_SIZE_DESCRIPTION_CHANGED = "referencedata/size/secondary/messages/I022-secondary-size-description-changed.xml";
+    private static final String I0022_SECONDARY_SIZE_DESCRIPTION_CHANGED = "referencedata/persistence/size/secondary/messages/I022-secondary-size-description-changed.xml";
 
-    private static final String I0022_SECONDARY_SIZE_DESCRIPTION_ADDED = "referencedata/size/secondary/messages/I022-secondary-size-description-added.xml";
+    private static final String I0022_SECONDARY_SIZE_DESCRIPTION_ADDED = "referencedata/persistence/size/secondary/messages/I022-secondary-size-description-added.xml";
 
 
-    private static final String RESULT_SECONDARY_SIZE_DEFAULT = "referencedata/size/secondary/results/result-secondary-size-default.json";
+    private static final String RESULT_SECONDARY_SIZE_DEFAULT = "referencedata/persistence/size/secondary/results/result-secondary-size-default.json";
 
-    private static final String RESULT_SECONDARY_SIZE_CATEGORY_ADDED = "referencedata/size/secondary/results/result-secondary-size-category-added.json";
+    private static final String RESULT_SECONDARY_SIZE_CATEGORY_ADDED = "referencedata/persistence/size/secondary/results/result-secondary-size-category-added.json";
 
-    private static final String RESULT_SECONDARY_SIZE_CATEGORY_REMOVED = "referencedata/size/secondary/results/result-secondary-size-category-removed.json";
+    private static final String RESULT_SECONDARY_SIZE_CATEGORY_REMOVED = "referencedata/persistence/size/secondary/results/result-secondary-size-category-removed.json";
 
-    private static final String RESULT_SECONDARY_SIZE_CATEGORY_DESCRIPTION_CHANGED = "referencedata/size/secondary/results/result-secondary-size-category-description-changed.json";
+    private static final String RESULT_SECONDARY_SIZE_CATEGORY_DESCRIPTION_CHANGED = "referencedata/persistence/size/secondary/results/result-secondary-size-category-description-changed.json";
 
-    private static final String RESULT_SECONDARY_SIZE_CATEGORY_DESCRIPTION_ADDED = "referencedata/size/secondary/results/result-secondary-size-category-description-added.json";
+    private static final String RESULT_SECONDARY_SIZE_CATEGORY_DESCRIPTION_ADDED = "referencedata/persistence/size/secondary/results/result-secondary-size-category-description-added.json";
 
-    private static final String RESULT_SECONDARY_SIZE_RANGE_ADDED = "referencedata/size/secondary/results/result-secondary-size-range-added.json";
+    private static final String RESULT_SECONDARY_SIZE_RANGE_ADDED = "referencedata/persistence/size/secondary/results/result-secondary-size-range-added.json";
 
-    private static final String RESULT_SECONDARY_SIZE_ADDED = "referencedata/size/secondary/results/result-secondary-size-added.json";
+    private static final String RESULT_SECONDARY_SIZE_ADDED = "referencedata/persistence/size/secondary/results/result-secondary-size-added.json";
 
-    private static final String RESULT_SECONDARY_SIZE_REMOVED = "referencedata/size/secondary/results/result-secondary-size-removed.json";
+    private static final String RESULT_SECONDARY_SIZE_REMOVED = "referencedata/persistence/size/secondary/results/result-secondary-size-removed.json";
 
-    private static final String RESULT_SECONDARY_SIZE_DESCRIPTION_CHANGED = "referencedata/size/secondary/results/result-secondary-size-description-changed.json";
+    private static final String RESULT_SECONDARY_SIZE_DESCRIPTION_CHANGED = "referencedata/persistence/size/secondary/results/result-secondary-size-description-changed.json";
 
-    private static final String RESULT_SECONDARY_SIZE_DESCRIPTION_ADDED = "referencedata/size/secondary/results/result-secondary-size-description-added.json";
+    private static final String RESULT_SECONDARY_SIZE_DESCRIPTION_ADDED = "referencedata/persistence/size/secondary/results/result-secondary-size-description-added.json";
 
     @Autowired
     private SecondarySizeRepository secondarySizeRepository;
