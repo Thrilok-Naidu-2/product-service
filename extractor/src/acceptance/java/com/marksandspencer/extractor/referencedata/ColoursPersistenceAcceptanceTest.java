@@ -9,7 +9,7 @@ import org.springframework.boot.autoconfigure.EnableAutoConfiguration;
 import org.springframework.data.mongodb.repository.MongoRepository;
 
 @EnableAutoConfiguration
-public class ColoursAcceptanceTest extends AbstractReferenceDataAcceptanceTest<ColourGroup> {
+public class ColoursPersistenceAcceptanceTest extends AbstractReferenceDataAcceptanceTest<ColourGroup> {
 
     private static final String I0022_COLOUR_UNKNOWN_TYPE = "referencedata/colour/messages/I0022-unkown-type.xml";
 

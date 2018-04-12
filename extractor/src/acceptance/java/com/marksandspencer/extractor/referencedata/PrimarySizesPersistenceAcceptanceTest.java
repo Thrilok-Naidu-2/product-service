@@ -9,7 +9,7 @@ import org.springframework.boot.autoconfigure.EnableAutoConfiguration;
 import org.springframework.data.mongodb.repository.MongoRepository;
 
 @EnableAutoConfiguration
-public class PrimarySizesAcceptanceTest extends AbstractReferenceDataAcceptanceTest<PrimarySizeCategory> {
+public class PrimarySizesPersistenceAcceptanceTest extends AbstractReferenceDataAcceptanceTest<PrimarySizeCategory> {
 
     private static final String I0022_PRIMARY_SIZE_UNKNOWN_TYPE = "referencedata/size/primary/messages/I022-unknown-type.xml";
 
