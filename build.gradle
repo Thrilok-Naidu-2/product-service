@@ -75,7 +75,7 @@ subprojects {
 
 
 // These are all java code applications
-configure(subprojects.findAll {it.name in ["extractor","webservice","dataextract","dataextract-supplychain","stackTest"]}){
+configure(subprojects.findAll {it.name in ["extractor","webservice","dataextract","dataextract-supplychain","stackTest","webservice-packs"]}){
     // all java
     apply plugin: "application"
     apply plugin: "java"
@@ -123,7 +123,7 @@ configure(subprojects.findAll {it.name in ["extractor","webservice","dataextract
     // These are all exposed java modules now
     // we use allprojects because we are already in a loop, they are no longer subprojects but each actual project
     //configure(allprojects.findAll {it.name != "stackTest"}) {
-    configure(subprojects.findAll {it.name in ["extractor","webservice","dataextract","dataextract-supplychain"]}){
+    configure(subprojects.findAll {it.name in ["extractor","webservice","dataextract","dataextract-supplychain","webservice-packs"]}){
         // not stack
         apply plugin: "com.bmuschko.docker-remote-api"
         apply plugin: "com.bmuschko.docker-java-application"
