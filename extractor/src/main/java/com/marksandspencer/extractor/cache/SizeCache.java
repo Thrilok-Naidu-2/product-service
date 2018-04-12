@@ -19,7 +19,7 @@ import java.util.stream.Stream;
 import static com.marksandspencer.utils.xstream.CommonUtils.notEmptyCollection;
 import static java.util.stream.Collectors.toList;
 
-public abstract class SizeCache<T extends SizeCategory>  implements ApplicationListener<ApplicationReadyEvent> {
+public abstract class SizeCache<T extends SizeCategory>  implements ApplicationListener<ApplicationReadyEvent>, ReferenceDataCache {
 
     private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
@@ -41,6 +41,7 @@ public abstract class SizeCache<T extends SizeCategory>  implements ApplicationL
 
     }
 
+    @Override
     public void refresh() {
         try {
             List<T> sizeCategories = sizeRepository.findAll();

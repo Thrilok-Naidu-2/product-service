@@ -20,7 +20,7 @@ import static com.marksandspencer.utils.xstream.CommonUtils.notEmptyCollection;
 import static java.util.stream.Collectors.toList;
 
 @Component
-public class ColourCache implements ApplicationListener<ApplicationReadyEvent> {
+public class ColourCache implements ApplicationListener<ApplicationReadyEvent>, ReferenceDataCache {
 
     private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
@@ -42,6 +42,7 @@ public class ColourCache implements ApplicationListener<ApplicationReadyEvent> {
         return colourDetails != null ? colourDetails.get(colourCode) : null;
     }
 
+    @Override
     public void refresh() {
         try {
             List<ColourGroup> colourGroups = colourRepository.findAll();
