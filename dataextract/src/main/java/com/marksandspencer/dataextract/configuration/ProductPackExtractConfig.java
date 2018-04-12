@@ -18,6 +18,7 @@ import com.marksandspencer.dataextract.service.DataExtractStatusHelper;
 import com.marksandspencer.dataextract.service.FailSafeChunkExtractor;
 import com.marksandspencer.dataextract.service.FailSafeDataExtractStatusHelper;
 import com.marksandspencer.dataextract.service.impl.DataExtractServiceImpl;
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -30,7 +31,7 @@ public class ProductPackExtractConfig {
 	//This is a global name that needs to be unique across all services.
 	public static final String EXTRACT_STATUS_RECORD_NAME = "productpack";
 
-	@Bean
+	@Bean("productPackExtractBlobContext")
 	public DataExtractBlobContext productPackExtractBlobContext(@Value("${storage.blob.resourceContext.productPackExtract.blobName}") String blobName,
 											  			@Value("${storage.blob.resourceContext.productPackExtract.storageAccessPolicyName}") String storageAccessPolicyName,
 											  			@Value("${storage.blob.resourceContext.productPackExtract.containerName}") String containerName,
@@ -38,9 +39,26 @@ public class ProductPackExtractConfig {
 		return new DataExtractBlobContext(blobName, storageAccessPolicyName, containerName, processingConfig);
 	}
 
-	@Bean
-	public BlobManager productPackExtractBlobManager(CloudBlobService cloudBlobService, BlobContext productPackExtractBlobContext) {
+	@Bean("productPackExtractZippedBlobContext")
+	public DataExtractBlobContext productPackExtractZippedBlobContext(@Value("${storage.blob.resourceContext.productPackExtract.blobNameZipped}") String blobName,
+	                                                            @Value("${storage.blob.resourceContext.productPackExtract.storageAccessPolicyName}") String storageAccessPolicyName,
+	                                                            @Value("${storage.blob.resourceContext.productPackExtract.containerName}") String containerName,
+	                                                            ProductPackExtractProcessingConfig processingConfig) {
+		return new DataExtractBlobContext(blobName, storageAccessPolicyName, containerName, processingConfig);
+	}
+
+	@Bean("productPackExtractBlobManager")
+	public BlobManager productPackExtractBlobManager(CloudBlobService cloudBlobService,
+	                                                 @Qualifier("productPackExtractBlobContext")
+			                                                 BlobContext productPackExtractBlobContext) {
 		return new BlobManager(cloudBlobService, productPackExtractBlobContext);
+	}
+
+	@Bean("productPackExtractZippedBlobManager")
+	public BlobManager productPackExtractZippedBlobManager(CloudBlobService cloudBlobService,
+	                                                 @Qualifier("productPackExtractZippedBlobContext")
+			                                                 BlobContext productPackExtractZippedBlobContext) {
+		return new BlobManager(cloudBlobService, productPackExtractZippedBlobContext);
 	}
 
 	@Bean
@@ -54,8 +72,12 @@ public class ProductPackExtractConfig {
 	}
 
 	@Bean
-	public ResponseBuilder productPackExtractResponseBuilder(DataExtractTimeUtils productPackExtractDataExtractTimeUtils, BlobManager productPackExtractBlobManager) {
-		return new ResponseBuilder(productPackExtractDataExtractTimeUtils, productPackExtractBlobManager);
+	public ResponseBuilder productPackExtractResponseBuilder(DataExtractTimeUtils productPackExtractDataExtractTimeUtils,
+	                                                         @Qualifier("productPackExtractBlobManager")
+			                                                         BlobManager productPackExtractBlobManager,
+	                                                         @Qualifier("productPackExtractZippedBlobManager")
+	                                                            BlobManager productPackExtractZippedBlobManager) {
+		return new ResponseBuilder(productPackExtractDataExtractTimeUtils, productPackExtractBlobManager, productPackExtractZippedBlobManager);
 	}
 
 	@Bean
@@ -96,13 +118,14 @@ public class ProductPackExtractConfig {
 
 	@Bean
 	public ChunkedAsyncExtractor<ProductPack> productPackExtractChunkedAsyncExtractor(
-			BlobManager productPackExtractBlobManager,
+			@Qualifier("productPackExtractBlobManager") BlobManager productPackExtractBlobManager,
+			@Qualifier("productPackExtractZippedBlobManager") BlobManager productPackExtractZippedBlobManager,
 			FailSafeDataExtractStatusHelper productPackExtractFailSafeDataExtractStatusHelper,
 			DataExtractUtils productPackExtractDataExtractUtils,
 			Chunker<ProductPack> productPackExtractChunker,
 			FailSafeChunkExtractor<ProductPack> productPackExtractFailSafeChunkExtractor,
 			ProductPackExtractProcessingConfig processingConfig) {
-		return new ChunkedAsyncExtractor<>(productPackExtractBlobManager, productPackExtractFailSafeDataExtractStatusHelper, productPackExtractDataExtractUtils, productPackExtractChunker, productPackExtractFailSafeChunkExtractor, processingConfig);
+		return new ChunkedAsyncExtractor<>(productPackExtractBlobManager, productPackExtractZippedBlobManager, productPackExtractFailSafeDataExtractStatusHelper, productPackExtractDataExtractUtils, productPackExtractChunker, productPackExtractFailSafeChunkExtractor, processingConfig);
 	}
 
 	@Bean

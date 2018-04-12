@@ -18,6 +18,7 @@ import com.marksandspencer.dataextract.service.DataExtractStatusHelper;
 import com.marksandspencer.dataextract.service.FailSafeChunkExtractor;
 import com.marksandspencer.dataextract.service.FailSafeDataExtractStatusHelper;
 import com.marksandspencer.dataextract.service.impl.DataExtractServiceImpl;
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -30,7 +31,7 @@ public class FullExtractConfig {
 	//This is a global name that needs to be unique across all services.
 	public static final String EXTRACT_STATUS_RECORD_NAME = "product";
 
-	@Bean
+	@Bean("fullExtractBlobContext")
 	public DataExtractBlobContext fullExtractBlobContext(@Value("${storage.blob.resourceContext.fullExtract.blobName}") String blobName,
 											  			@Value("${storage.blob.resourceContext.fullExtract.storageAccessPolicyName}") String storageAccessPolicyName,
 											  			@Value("${storage.blob.resourceContext.fullExtract.containerName}") String containerName,
@@ -38,9 +39,24 @@ public class FullExtractConfig {
 		return new DataExtractBlobContext(blobName, storageAccessPolicyName, containerName, processingConfig);
 	}
 
-	@Bean
-	public BlobManager fullExtractBlobManager(CloudBlobService cloudBlobService, BlobContext fullExtractBlobContext) {
+	@Bean("fullExtractZippedBlobContext")
+	public DataExtractBlobContext fullExtractZippedBlobContext(@Value("${storage.blob.resourceContext.fullExtract.blobNameZipped}") String blobName,
+	                                                     @Value("${storage.blob.resourceContext.fullExtract.storageAccessPolicyName}") String storageAccessPolicyName,
+	                                                     @Value("${storage.blob.resourceContext.fullExtract.containerName}") String containerName,
+	                                                     FullExtractProcessingConfig processingConfig) {
+		return new DataExtractBlobContext(blobName, storageAccessPolicyName, containerName, processingConfig);
+	}
+
+	@Bean("fullExtractBlobManager")
+	public BlobManager fullExtractBlobManager(CloudBlobService cloudBlobService, @Qualifier("fullExtractBlobContext")BlobContext fullExtractBlobContext) {
 		return new BlobManager(cloudBlobService, fullExtractBlobContext);
+	}
+
+	// each blob has it's own manager so it can have a separate URI
+	@Bean("fullExtractZippedBlobManager")
+	public BlobManager fullExtractZippedBlobManager(CloudBlobService cloudBlobService,
+	                                                @Qualifier("fullExtractZippedBlobContext") BlobContext fullExtractZippedBlobContext) {
+		return new BlobManager(cloudBlobService, fullExtractZippedBlobContext);
 	}
 
 	@Bean
@@ -54,8 +70,10 @@ public class FullExtractConfig {
 	}
 
 	@Bean
-	public ResponseBuilder fullExtractResponseBuilder(DataExtractTimeUtils fullExtractDataExtractTimeUtils, BlobManager fullExtractBlobManager) {
-		return new ResponseBuilder(fullExtractDataExtractTimeUtils, fullExtractBlobManager);
+	public ResponseBuilder fullExtractResponseBuilder(DataExtractTimeUtils fullExtractDataExtractTimeUtils,
+	                                                  @Qualifier("fullExtractBlobManager") BlobManager fullExtractBlobManager,
+	                                                  @Qualifier("fullExtractZippedBlobManager") BlobManager fullExtractZippedBlobManager) {
+		return new ResponseBuilder(fullExtractDataExtractTimeUtils, fullExtractBlobManager, fullExtractZippedBlobManager);
 	}
 
 	@Bean
@@ -96,13 +114,14 @@ public class FullExtractConfig {
 
 	@Bean
 	public ChunkedAsyncExtractor<Product> fullExtractChunkedAsyncExtractor(
-			BlobManager fullExtractBlobManager,
+			@Qualifier("fullExtractBlobManager") BlobManager fullExtractBlobManager,
+			@Qualifier("fullExtractZippedBlobManager") BlobManager fullExtractZippedBlobManager,
 			FailSafeDataExtractStatusHelper fullExtractFailSafeDataExtractStatusHelper,
 			DataExtractUtils fullExtractDataExtractUtils,
 			Chunker<Product> fullExtractChunker,
 			FailSafeChunkExtractor<Product> fullExtractFailSafeChunkExtractor,
 			FullExtractProcessingConfig processingConfig) {
-		return new ChunkedAsyncExtractor<>(fullExtractBlobManager, fullExtractFailSafeDataExtractStatusHelper, fullExtractDataExtractUtils, fullExtractChunker, fullExtractFailSafeChunkExtractor, processingConfig);
+		return new ChunkedAsyncExtractor<>(fullExtractBlobManager, fullExtractZippedBlobManager, fullExtractFailSafeDataExtractStatusHelper, fullExtractDataExtractUtils, fullExtractChunker, fullExtractFailSafeChunkExtractor, processingConfig);
 	}
 
 	@Bean

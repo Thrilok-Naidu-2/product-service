@@ -180,6 +180,9 @@ public class I0016Message {
         @XStreamAlias("BaseUoM")
         private String baseUoM;
 
+        @XStreamAlias("POUoM")
+        private String poUoM ;
+
         @XStreamAlias("AssortmentListType")
         private String assortmentListType;
 
@@ -241,8 +244,8 @@ public class I0016Message {
         @XStreamImplicit(itemFieldName = "POS")
         private List<Pos> posList;
 
-        @XStreamAlias("FoodsTrayWeight")
-        private FoodsTrayWeight foodsTrayWeight;
+        @XStreamImplicit(itemFieldName = "FoodsTrayWeight")
+        private List<FoodsTrayWeight> foodsTrayWeight;
 
         @XStreamAlias("TillCardInd")
         private String tillCardInd;
@@ -363,6 +366,14 @@ public class I0016Message {
 
         public void setBaseUoM(final String baseUoM) {
             this.baseUoM = baseUoM;
+        }
+
+        public String getPoUoM() {
+            return poUoM;
+        }
+
+        public void setPoUoM(final String poUoM) {
+            this.poUoM = poUoM;
         }
 
         public String getAlcoholPercentage() {
@@ -557,11 +568,11 @@ public class I0016Message {
             this.secSizeRange = secSizeRange;
         }
 
-        public FoodsTrayWeight getFoodsTrayWeight() {
+        public List<FoodsTrayWeight> getFoodsTrayWeight() {
             return foodsTrayWeight;
         }
 
-        public void setFoodsTrayWeight(final FoodsTrayWeight foodsTrayWeight) {
+        public void setFoodsTrayWeight(final List<FoodsTrayWeight> foodsTrayWeight) {
             this.foodsTrayWeight = foodsTrayWeight;
         }
 
@@ -664,6 +675,9 @@ public class I0016Message {
 
         @XStreamAlias("UoMToBaseUoMNumerator")
         private String uomToBaseUoMNumerator;
+
+        @XStreamAlias("UoMToBaseUoMDenominator")
+        private String uoMToBaseUoMDenominator;
 
         public List<Ean> getEan() {
             return ean;
@@ -768,6 +782,14 @@ public class I0016Message {
         public void setUomToBaseUoMNumerator(final String uomToBaseUoMNumerator) {
             this.uomToBaseUoMNumerator = uomToBaseUoMNumerator;
         }
+
+        public String getUoMToBaseUoMDenominator() {
+            return uoMToBaseUoMDenominator;
+        }
+
+        public void setUoMToBaseUoMDenominator(String uoMToBaseUoMDenominator) {
+            this.uoMToBaseUoMDenominator = uoMToBaseUoMDenominator;
+        }
     }
 
     public static class FoodsTrayWeight {
@@ -777,6 +799,12 @@ public class I0016Message {
 
         @XStreamAlias("VendorGrossWeight")
         private String vendorGrossWeight;
+
+        @XStreamAlias("StartDate")
+        public String startDate;
+
+        @XStreamAlias("EndDate")
+        public String endDate;
 
         public String getVendorNetWeight() {
             return vendorNetWeight;
@@ -792,6 +820,22 @@ public class I0016Message {
 
         public void setVendorGrossWeight(final String vendorGrossWeight) {
             this.vendorGrossWeight = vendorGrossWeight;
+        }
+
+        public String getStartDate() {
+            return startDate;
+        }
+
+        public void setStartDate(final String startDate) {
+            this.startDate = startDate;
+        }
+
+        public String getEndDate() {
+            return endDate;
+        }
+
+        public void setEndDate(final String endDate) {
+            this.endDate = endDate;
         }
     }
 

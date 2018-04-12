@@ -11,3 +11,5 @@
 * trigger with path fix
 * nexus repo
 * triggering build for productPack
+* triggering build
+* triggering build to deploy to stage

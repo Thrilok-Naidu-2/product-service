@@ -21,8 +21,11 @@ public class CandhExtractAcceptanceTest extends AbstractProductExtractAcceptance
     private DataExtractBlobContext blobContext;
 
     @Autowired
-    private CandhExtractProcessingConfig processingConfig;
+    @Qualifier("candhExtractZippedBlobContext")
+    private DataExtractBlobContext zippedBlobContext;
 
+    @Autowired
+    private CandhExtractProcessingConfig processingConfig;
 
     @Override
     protected String getExtractName() {
@@ -37,6 +40,11 @@ public class CandhExtractAcceptanceTest extends AbstractProductExtractAcceptance
     @Override
     protected DataExtractBlobContext getBlobContext() {
         return blobContext;
+    }
+
+    @Override
+    protected DataExtractBlobContext getZippedBlobContext() {
+        return zippedBlobContext;
     }
 
     @Override

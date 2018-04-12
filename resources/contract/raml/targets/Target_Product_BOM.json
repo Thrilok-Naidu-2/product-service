@@ -8,17 +8,17 @@
 			"type": "string",
 			"maxLength": 18
 		},
-		"BOMs": {
+		"boms": {
 			"type": "array",
 			"items": {
 				"type": "object",
 				"properties": {
-					"BOM": {
+					"bom": {
 						"description": "To find if the BOM component is a Raw Material or Sellable Unit, then the Product definition of the BOMProductID is required",
 						"type": "object",
 						"properties": {
-							"BOMProductId": {
-								"description": "Unique identifier of the BOM product. Mapping I0016/ArticleHeader/Article/BOM/BOMCompIntlArtNo",
+							"bomProductId": {
+								"description": "Unique identifier of the BOM product. Mapping I0016/ArticleHeader/Article/BOM/BOMComponentArtNo ",
 								"type": "string",
 								"maxLength": 18
 							},
@@ -27,14 +27,22 @@
 								"type": "number"
 							},
 							"unitQuantity": {
-								"description": "Units of Measure of the quantity. ISO 3 digits (ISO 20022 Unit Of Measure 2 Code ). EA = Each, P1 = Percent, GR = Gram, ML Milliletre, POR = Portion. Article.BOM/ComponentUoM",
+								"description": "Units of Measure of the quantity. ISO 3 digits (ISO 20022 Unit Of Measure 2 Code ). EA = Each, P1 = Percent, GR = Gram, ML Millilitre, POR = Portion. Article.BOM/ComponentUOM",
 								"type": "string",
 								"maxLength": 3,
+								"enum": [
+									"P1",
+									"EA",
+									"GR",
+									"ML",
+									"POR",
+									"ND"
+								],
 								"default": "EA"
 							}
 						},
 						"required": [
-							"BOMProductId",
+							"bomProductId",
 							"quantity",
 							"unitQuantity"
 						]
