@@ -18,7 +18,7 @@
 						"type": "object",
 						"properties": {
 							"bomProductId": {
-								"description": "Unique identifier of the BOM product. Mapping I0016/ArticleHeader/Article/BOM/BOMCompIntlArtNo",
+								"description": "Unique identifier of the BOM product. Mapping I0016/ArticleHeader/Article/BOM/BOMComponentArtNo ",
 								"type": "string",
 								"maxLength": 18
 							},
@@ -27,7 +27,7 @@
 								"type": "number"
 							},
 							"unitQuantity": {
-								"description": "Units of Measure of the quantity. ISO 3 digits (ISO 20022 Unit Of Measure 2 Code ). EA = Each, P1 = Percent, GR = Gram, ML Millilitre, POR = Portion. Article.BOM/ComponentUoM",
+								"description": "Units of Measure of the quantity. ISO 3 digits (ISO 20022 Unit Of Measure 2 Code ). EA = Each, P1 = Percent, GR = Gram, ML Millilitre, POR = Portion. Article.BOM/ComponentUOM",
 								"type": "string",
 								"maxLength": 3,
 								"enum": [
