@@ -1,0 +1,15 @@
+### Trigger file for Data Extract concourse pipeline
+
+* Changed infra to not use https
+* Trigger build after ingress change
+* cpu/mem values
+* staging in application yml
+* changed kubeconfig for the new cluster
+* dev cluster
+* trigger memory units
+* trigger ingress change
+* trigger dev cluster v3 change
+* trigger API tests
+* triggering build
+* triggering build to deploy to stage
+ 

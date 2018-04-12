@@ -1,0 +1,265 @@
+product:
+  apiKey: DummyKey
+  endpoint: http://localhost
+security:
+  azureConn: false
+  ignored: /metrics
+spring.profiles.include: 'credentials'
+spring:
+  data:
+    mongodb:
+      host: localhost
+      port: 27017
+      database: regDB
+      collectionName: ProductPack
+      maxConnectionIdleTimeInMs: 1740000
+# Setting our own beans for what Error Controller to use so we don't want the autoconfig to run
+  autoconfigure:
+    exclude: com.marksandspencer.logging.LoggingAutoConfiguration
+  aop:
+    # We want output names of classes rather than the name of the proxy class
+    proxy-target-class: true
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+logging:
+  level.root: ERROR
+logging.level.com.marksandspencer: INFO
+
+processing:
+  fullExtract:
+    type: CHUNKED
+    extractInterval:  16
+    estimatedTimeToCreateInSec: 10
+    chunkSize: 10000
+    queryThreadNo: 2
+    maxAttempts: 3
+    waitBetweenAttemptsMs: 3000
+    deleteTempFiles: true
+    testMode:
+      enabled: false
+      #The following parameters take effect only if testMode is enabled
+      firstChunkNo: 0
+      maxNumOfChunks: 4
+  foodsExtract:
+    type: CHUNKED
+    extractInterval:  16
+    estimatedTimeToCreateInSec: 10
+    chunkSize: 10000
+    queryThreadNo: 2
+    maxAttempts: 3
+    waitBetweenAttemptsMs: 3000
+    deleteTempFiles: true
+    testMode:
+      enabled: false
+      #The following parameters take effect only if testMode is enabled
+      firstChunkNo: 0
+      maxNumOfChunks: 4
+  candhExtract:
+    type: CHUNKED
+    extractInterval:  16
+    estimatedTimeToCreateInSec: 10
+    chunkSize: 10000
+    queryThreadNo: 2
+    maxAttempts: 3
+    waitBetweenAttemptsMs: 3000
+    deleteTempFiles: true
+    testMode:
+      enabled: false
+      #The following parameters take effect only if testMode is enabled
+      firstChunkNo: 0
+      maxNumOfChunks: 4
+  productPackExtract:
+    type: CHUNKED
+    extractInterval:  16
+    estimatedTimeToCreateInSec: 10
+    chunkSize: 10000
+    queryThreadNo: 2
+    maxAttempts: 3
+    waitBetweenAttemptsMs: 3000
+    deleteTempFiles: true
+    testMode:
+      enabled: false
+      #The following parameters take effect only if testMode is enabled
+      firstChunkNo: 0
+      maxNumOfChunks: 4
+storage:
+  blob:
+    account:
+      defaultEndPointProtocol: https
+      accountName: devdataextractblob
+      endPointSuffix: core.windows.net
+    resourceContext:
+      fullExtract:
+        storageAccessPolicyName: productExtractSasPolicy
+        containerName:  productextracts
+        blobName: product.json
+        blobNameZipped: product.json.gz
+      foodsExtract:
+        storageAccessPolicyName: foodProductExtractSasPolicy
+        containerName:  productextracts
+        blobName: foodproduct.json
+        blobNameZipped: foodproduct.json.gz
+      candhExtract:
+        storageAccessPolicyName: candhProductExtractSasPolicy
+        containerName:  productextracts
+        blobName: candhproduct.json
+        blobNameZipped: candhproduct.json.gz
+      productPackExtract:
+        storageAccessPolicyName: productPackExtractSasPolicy
+        containerName:  productextracts
+        blobName: productpack.json
+        blobNameZipped: productpack.json.gz
+
+---
+spring:
+  profiles: test
+  data:
+    mongodb:
+      port: 27027
+
+---
+spring:
+  profiles: acceptancetest
+  data:
+    mongodb:
+      port: 27027
+
+processing:
+  fullExtract:
+    chunkSize: 4
+    estimatedTimeToCreateInSec: 5
+  foodsExtract:
+    chunkSize: 1
+    estimatedTimeToCreateInSec: 5
+  candhExtract:
+    chunkSize: 3
+    estimatedTimeToCreateInSec: 5
+  productPackExtract:
+    chunkSize: 3
+    estimatedTimeToCreateInSec: 5
+
+storage:
+  blob:
+    resourceContext:
+      fullExtract:
+        containerName: acceptancetest-productextracts
+      foodsExtract:
+        containerName: acceptancetest-productextracts
+      candhExtract:
+        containerName: acceptancetest-productextracts
+      productPackExtract:
+        containerName: acceptancetest-productpackextracts
+
+---
+spring:
+  profiles: stage
+  data:
+    mongodb:
+      host: dev-es-azure-eun-0001-shard-00-00-o2trl.azure.mongodb.net
+      port: 27017
+      username: botman
+      database: stage-es-0001
+      authentication-database: admin
+      collectionName: ProductPack_2
+
+processing:
+  fullExtract:
+    estimatedTimeToCreateInSec: 7200
+  foodsExtract:
+    estimatedTimeToCreateInSec: 1200
+  candhExtract:
+    estimatedTimeToCreateInSec: 7200
+  productPackExtract:
+    estimatedTimeToCreateInSec: 7200
+
+storage:
+  blob:
+    resourceContext:
+      fullExtract:
+        containerName: stage-productextracts
+      foodsExtract:
+        containerName: stage-productextracts
+      candhExtract:
+        containerName: stage-productextracts
+      productPackExtract:
+        containerName: stage-productextracts
+
+security:
+  azureConn: true
+
+---
+spring:
+  profiles: dev
+  data:
+    mongodb:
+      host: dev-es-azure-eun-0001-shard-00-00-o2trl.azure.mongodb.net
+      port: 27017
+      username: botman
+      database: dev-es-0001
+      authentication-database: admin
+      collectionName: ProductPack
+
+processing:
+  fullExtract:
+    estimatedTimeToCreateInSec: 7200
+  foodsExtract:
+    estimatedTimeToCreateInSec: 1200
+  candhExtract:
+    estimatedTimeToCreateInSec: 7200
+  productPackExtract:
+    estimatedTimeToCreateInSec: 7200
+
+storage:
+  blob:
+    resourceContext:
+      fullExtract:
+        containerName: dev-productextracts
+      foodsExtract:
+        containerName: dev-productextracts
+      candhExtract:
+        containerName: dev-productextracts
+      productPackExtract:
+        containerName: dev-productextracts
+
+security:
+  azureConn: true
+
+---
+spring:
+  profiles: prod
+  data:
+    mongodb:
+      host: prod-es-azure-eun-0001-shard-00-00-ycaky.azure.mongodb.net
+      port: 27017
+      username: botman
+      database: prod-es-0001
+      authentication-database: admin
+      collectionName: ProductPack
+
+processing:
+  fullExtract:
+    estimatedTimeToCreateInSec: 21600
+  foodsExtract:
+    estimatedTimeToCreateInSec: 21600
+  candhExtract:
+    estimatedTimeToCreateInSec: 21600
+  productPackExtract:
+    estimatedTimeToCreateInSec: 21600
+
+storage:
+  blob:
+    resourceContext:
+      fullExtract:
+        containerName: prod-productextracts
+      foodsExtract:
+        containerName: prod-productextracts
+      candhExtract:
+        containerName: prod-productextracts
+      productPackExtract:
+        containerName: prod-productextracts
+
+security:
+  azureConn: true
+
+---
