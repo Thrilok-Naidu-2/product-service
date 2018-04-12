@@ -21,7 +21,7 @@ public class ProductPackFactory {
 
 	private static final String productFileName_changed = "sample-product-updated.xml";
 
-	public static final String ZERO_POINT_ZERO = "0.000";
+	private static final String ZERO_POINT_ZERO = "0.000";
 
 	public static String getI0016Message_SingleArticle_001() {
 		return FileUtils.readFile(productFileName);
