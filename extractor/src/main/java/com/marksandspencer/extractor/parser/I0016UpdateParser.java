@@ -771,6 +771,10 @@ public class I0016UpdateParser {
         final String secSizeRange = article.getSecSizeRange();
         final String secSizeIndex = article.getSecondarySizeIndex();
 
+        if (isSizeNotAvailable(article)) {
+            return null;
+        }
+
         final Product.Size size = new Product.Size();
         setPrimarySize(size, primSizeRange, primSizeIndex);
         setSecondarySize(size, secSizeRange, secSizeIndex);
@@ -791,13 +795,21 @@ public class I0016UpdateParser {
                 size.setPrimarySizeDesc(description);
             } else {
                 logger.warn("Primary Size reference Data is not found for Range: " + primSizeRange + " and Index: " + primSizeIndex);
-                size.setPrimarySizeDesc(LoggingConstants.STRING_NOT_DEFINED);
-                size.setPrimarySizePosition(LoggingConstants.INT_NOT_DEFINED);
+                setDefaultPrimarySizeValues(size);
             }
         } else {
             logger.warn("Primary size cannot be set because size range and/or index is missing from the message. Range: " + primSizeRange + ", Index: " + primSizeIndex);
+            setDefaultPrimarySizeValues(size);
         }
 
+    }
+
+    private Product.Size setDefaultPrimarySizeValues(final Product.Size size) {
+
+        size.setPrimarySizeDesc(LoggingConstants.STRING_NOT_DEFINED);
+        size.setPrimarySizePosition(LoggingConstants.INT_NOT_DEFINED);
+
+        return size;
     }
 
     private void setSecondarySize(final Product.Size size, final String secSizeRange, String secSizeIndex) {
@@ -829,6 +841,10 @@ public class I0016UpdateParser {
 
     private com.marksandspencer.extractor.domain.persistence.referencedata.SizeDescription getSizeDescription(final com.marksandspencer.extractor.domain.persistence.referencedata.Size sizeReference) {
         return of(sizeReference.getDescriptions()).orElse(emptyList()).stream().filter(desc -> LANGUAGE_EN.equals(desc.getLanguage())).findFirst().orElse(null);
+    }
+
+    private boolean isSizeNotAvailable(final I0016Message.Article article) {
+        return StringUtils.isBlank(article.getPrimSizeRange()) &&  StringUtils.isBlank(article.getPrimarySizeIndex())  && StringUtils.isBlank(article.getSecSizeRange()) && StringUtils.isBlank(article.getSecondarySizeIndex());
     }
 
     private boolean isArticleToUpdate(final I0016Message.Article article) {
