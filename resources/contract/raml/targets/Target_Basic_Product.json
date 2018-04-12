@@ -243,7 +243,11 @@
 					"description": "the code used to define which range group. Used for sizing - future proof",
 					"type": "string"
 				}
-			}
+			},
+			"required": [
+				"primarySizeDesc",
+				"primarySizePosition"
+			]
 		},
 		"legacySize": {
 			"description": "TECHNICAL DEBT. TO BE REMOVED LATER Legacy Sizs definitions",
