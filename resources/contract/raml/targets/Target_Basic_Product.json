@@ -845,7 +845,7 @@
 					]
 				},
 				"customMade": {
-					"description": "Defines whether the product has been custom made for customer. True implies it is custom made. mapped from I0016/Article/CustomMadeInd",
+					"description": "Defines whether the product has been custom made for customer. True implies it is custom made. mapped from I0016/Article/CustomMadeInd. 'X' or 'x' is yes, blank or anything else is no",
 					"type": "boolean"
 				}
 			}
