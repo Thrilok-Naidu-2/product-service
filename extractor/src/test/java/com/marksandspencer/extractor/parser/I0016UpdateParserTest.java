@@ -1949,4 +1949,24 @@ public class I0016UpdateParserTest {
 	private void validateProductPackId(final List<Product.Pack> resultProductPackList) {
 		assertEquals(PACK_ID, resultProductPackList.get(0).getPackID());
 	}
+
+	@Test
+	public void shouldCorrectlySetProductProperties() {
+		validateProductProperties("Z001", "X", ProductEnums.BoxedHanging.BOXED, true);
+		validateProductProperties(" Z002", "x", ProductEnums.BoxedHanging.HANGING, true);
+		validateProductProperties("Z003 ", " X ", ProductEnums.BoxedHanging.FREIGHT_BOX_STANDARD_HANGING, true);
+		validateProductProperties(" Z004 ", "", ProductEnums.BoxedHanging.STANDARD_BOX_DISPLAY_HANGING, false);
+		validateProductProperties("Z005 ", " ", ProductEnums.BoxedHanging.FOODS, false);
+		validateProductProperties("Z006", " Z ", ProductEnums.BoxedHanging.NOT_DEFINED, false);
+		validateProductProperties(null, null, null, false);
+	}
+
+	private void validateProductProperties(String transportationGroup, String customMadeInd, ProductEnums.BoxedHanging expectedBoxedHanging, boolean expectedCustomMade) {
+		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
+		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setTransportationGroup(transportationGroup);
+		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setCustomMadeInd(customMadeInd);
+		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
+		assertEquals(expectedBoxedHanging, resultProductList.get(0).getProperties().getBoxedHanging());
+		assertEquals(expectedCustomMade, resultProductList.get(0).getProperties().getCustomMade());
+	}
 }

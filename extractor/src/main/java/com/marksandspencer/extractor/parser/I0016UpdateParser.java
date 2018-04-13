@@ -13,6 +13,7 @@ import com.marksandspencer.extractor.domain.persistence.ProductGroups;
 import com.marksandspencer.extractor.domain.persistence.ProductGroups.OrderType;
 import com.marksandspencer.extractor.domain.persistence.ProductPack;
 import com.marksandspencer.extractor.domain.persistence.ProductPackEnums;
+import com.marksandspencer.extractor.domain.persistence.ProductProperties;
 import com.marksandspencer.extractor.domain.persistence.ProductRestrictions;
 import com.marksandspencer.extractor.domain.persistence.ProductSeason;
 import com.marksandspencer.extractor.domain.persistence.StoreDisplaySales;
@@ -62,6 +63,8 @@ public class I0016UpdateParser {
     private final CommonUtils commonUtils;
 
     private final ReferenceDataService referenceDataService;
+
+    private static final String VALUE_X = "X";
 
     @Autowired
     public I0016UpdateParser(CommonUtils commonUtils, ReferenceDataService referenceDataService) {
@@ -126,6 +129,7 @@ public class I0016UpdateParser {
             product.setLegacySize(legacySize);
             product.setSuppliers(createSuppliers(article));
             product.setPack(productPacks);
+            product.setProperties(createProductProperties(article));
             // validate
             return product;
         } catch (Exception e) {
@@ -275,7 +279,7 @@ public class I0016UpdateParser {
         product.setSize(findSize(article));
         product.setEcomExclusive(findIfEcomExclusive(article.getEcomExclusiveIndicator()));
         // If barcode indicator comes as "X" or x set as true , else set as false
-        product.setBarcodeIndicator(StringUtils.equalsIgnoreCase(article.getBarcodeIndicator(), "X"));
+        product.setBarcodeIndicator(StringUtils.equalsIgnoreCase(article.getBarcodeIndicator(), VALUE_X));
         product.setBaseTradeItemFormat(parseBaseTradeItemFormat(article.getBaseUoM()));
         product.setDemandPlanning(parseDemandPlanning(article.getSite()));
         product.setStrokeDesc(createStrokeDescriptions(article));
@@ -1135,7 +1139,7 @@ public class I0016UpdateParser {
         factory.setFactoryID(isBlank(vendor.getFactoryNo()) ? vendor.getVendorNo().trim() : vendor.getFactoryNo().trim());
 
         // If RegVendorFlag comes as "X" or x set as true , else set as false
-        factory.setPrimaryFactory(vendor.getRegVendorFlag() != null && vendor.getRegVendorFlag().trim().equalsIgnoreCase("X"));
+        factory.setPrimaryFactory(vendor.getRegVendorFlag() != null && vendor.getRegVendorFlag().trim().equalsIgnoreCase(VALUE_X));
         return factory;
     }
 
@@ -1150,6 +1154,21 @@ public class I0016UpdateParser {
             }
         }
         return productPacks;
+    }
+
+    private ProductProperties createProductProperties(final I0016Message.Article article) {
+        ProductProperties productProperties = new ProductProperties();
+        productProperties.setBoxedHanging(parseTransportationGroup(article.getTransportationGroup()));
+        productProperties.setCustomMade(article.getCustomMadeInd() != null && StringUtils.equalsIgnoreCase(article.getCustomMadeInd().trim(), VALUE_X));
+        return productProperties;
+    }
+
+    private ProductEnums.BoxedHanging parseTransportationGroup(String transportationGroup) {
+        if (isBlank(transportationGroup)) {
+            return null;
+        }
+        final ProductEnums.BoxedHanging mappedBoxedHanging = ProductConstants.boxedHangingMap.get(trimField(transportationGroup));
+        return mappedBoxedHanging != null ? mappedBoxedHanging : ProductEnums.BoxedHanging.NOT_DEFINED;
     }
 
 }
