@@ -64,37 +64,37 @@ public class SecondarySizesPersistenceAcceptanceTest extends AbstractReferenceDa
     private SecondarySizeRepository secondarySizeRepository;
 
     @Override
-    protected MongoRepository<SecondarySizeCategory, String> getRepository() {
+    protected MongoRepository<SecondarySizeCategory, String> getReferenceDataRepository() {
         return secondarySizeRepository;
     }
 
     @Override
-    protected Class<SecondarySizeCategory[]> getResultArrayClass() {
+    protected Class<SecondarySizeCategory[]> getReferenceDataArrayClass() {
         return SecondarySizeCategory[].class;
     }
 
     @Test
     public void shouldNotProcessMessageWithOnlyUnknownDocType() throws Exception {
-        sendAndProcess(I0022_SECONDARY_SIZE_UNKNOWN_TYPE);
-        assertNoDataSaved();
+        sendAndProcessMqMessage(I0022_SECONDARY_SIZE_UNKNOWN_TYPE);
+        assertNoReferenceDataSaved();
 
-        stopResendingErroredMessages();
+        stopResendingErroredMqMessages();
     }
 
     @Test
     public void shouldNotProcessMessageWithAdditionalUnknownDocType() throws Exception {
-        sendAndProcess(I0022_SECONDARY_SIZE_DEFAULT_WITH_UNKNOWN_TYPE);
-        assertNoDataSaved();
+        sendAndProcessMqMessage(I0022_SECONDARY_SIZE_DEFAULT_WITH_UNKNOWN_TYPE);
+        assertNoReferenceDataSaved();
 
-        stopResendingErroredMessages();
+        stopResendingErroredMqMessages();
     }
 
     @Test
     public void shouldNotProcessMessageWithMixedKnownDocType() throws Exception {
-        sendAndProcess(I0022_SECONDARY_SIZE_DEFAULT_WITH_MIXED_TYPE);
-        assertNoDataSaved();
+        sendAndProcessMqMessage(I0022_SECONDARY_SIZE_DEFAULT_WITH_MIXED_TYPE);
+        assertNoReferenceDataSaved();
 
-        stopResendingErroredMessages();
+        stopResendingErroredMqMessages();
     }
 
     @Test
@@ -103,62 +103,62 @@ public class SecondarySizesPersistenceAcceptanceTest extends AbstractReferenceDa
     }
 
     private void sendAndAssertDefaultMessage() throws Exception {
-        sendAndProcess(I0022_SECONDARY_SIZE_DEFAULT);
-        assertResultsAreAs(RESULT_SECONDARY_SIZE_DEFAULT);
+        sendAndProcessMqMessage(I0022_SECONDARY_SIZE_DEFAULT);
+        assertReferenceDataIsAs(RESULT_SECONDARY_SIZE_DEFAULT);
     }
 
     @Test
     public void shouldIgnoreWhitespaces() throws Exception {
-        sendAndProcess(I0022_SECONDARY_SIZE_DEFAULT_WITH_WHITESPACE);
-        assertResultsAreAs(RESULT_SECONDARY_SIZE_DEFAULT);
+        sendAndProcessMqMessage(I0022_SECONDARY_SIZE_DEFAULT_WITH_WHITESPACE);
+        assertReferenceDataIsAs(RESULT_SECONDARY_SIZE_DEFAULT);
     }
 
     @Test
     public void shouldAddSizeCategory() throws Exception {
         sendAndAssertDefaultMessage();
 
-        prepareForNextMessage();
+        prepareForNextMqMessage();
 
-        sendAndProcess(I0022_SECONDARY_SIZE_CATEGORY_ADDED);
-        assertResultsAreAs(RESULT_SECONDARY_SIZE_CATEGORY_ADDED);
+        sendAndProcessMqMessage(I0022_SECONDARY_SIZE_CATEGORY_ADDED);
+        assertReferenceDataIsAs(RESULT_SECONDARY_SIZE_CATEGORY_ADDED);
     }
 
     @Test
     public void shouldRemoveSizeCategory() throws Exception {
         sendAndAssertDefaultMessage();
 
-        prepareForNextMessage();
+        prepareForNextMqMessage();
 
-        sendAndProcess(I0022_SECONDARY_SIZE_CATEGORY_REMOVED);
-        assertResultsAreAs(RESULT_SECONDARY_SIZE_CATEGORY_REMOVED);
+        sendAndProcessMqMessage(I0022_SECONDARY_SIZE_CATEGORY_REMOVED);
+        assertReferenceDataIsAs(RESULT_SECONDARY_SIZE_CATEGORY_REMOVED);
     }
 
     @Test
     public void shouldChangeSizeCategoryDescription() throws Exception {
         sendAndAssertDefaultMessage();
 
-        prepareForNextMessage();
+        prepareForNextMqMessage();
 
-        sendAndProcess(I0022_SECONDARY_SIZE_CATEGORY_DESCRIPTION_CHANGED);
-        assertResultsAreAs(RESULT_SECONDARY_SIZE_CATEGORY_DESCRIPTION_CHANGED);
+        sendAndProcessMqMessage(I0022_SECONDARY_SIZE_CATEGORY_DESCRIPTION_CHANGED);
+        assertReferenceDataIsAs(RESULT_SECONDARY_SIZE_CATEGORY_DESCRIPTION_CHANGED);
     }
 
     @Test
     public void shouldAddSizeCategoryDescription() throws Exception {
         sendAndAssertDefaultMessage();
 
-        prepareForNextMessage();
+        prepareForNextMqMessage();
 
-        sendAndProcess(I0022_SECONDARY_SIZE_CATEGORY_DESCRIPTION_ADDED);
-        assertResultsAreAs(RESULT_SECONDARY_SIZE_CATEGORY_DESCRIPTION_ADDED);
+        sendAndProcessMqMessage(I0022_SECONDARY_SIZE_CATEGORY_DESCRIPTION_ADDED);
+        assertReferenceDataIsAs(RESULT_SECONDARY_SIZE_CATEGORY_DESCRIPTION_ADDED);
     }
 
     @Test
     public void shouldRemoveSizeCategoryDescription() throws Exception {
-        sendAndProcess(I0022_SECONDARY_SIZE_CATEGORY_DESCRIPTION_ADDED);
-        assertResultsAreAs(RESULT_SECONDARY_SIZE_CATEGORY_DESCRIPTION_ADDED);
+        sendAndProcessMqMessage(I0022_SECONDARY_SIZE_CATEGORY_DESCRIPTION_ADDED);
+        assertReferenceDataIsAs(RESULT_SECONDARY_SIZE_CATEGORY_DESCRIPTION_ADDED);
 
-        prepareForNextMessage();
+        prepareForNextMqMessage();
 
         sendAndAssertDefaultMessage();
     }
@@ -167,18 +167,18 @@ public class SecondarySizesPersistenceAcceptanceTest extends AbstractReferenceDa
     public void shouldAddSizeRange() throws Exception {
         sendAndAssertDefaultMessage();
 
-        prepareForNextMessage();
+        prepareForNextMqMessage();
 
-        sendAndProcess(I0022_SECONDARY_SIZE_RANGE_ADDED);
-        assertResultsAreAs(RESULT_SECONDARY_SIZE_RANGE_ADDED);
+        sendAndProcessMqMessage(I0022_SECONDARY_SIZE_RANGE_ADDED);
+        assertReferenceDataIsAs(RESULT_SECONDARY_SIZE_RANGE_ADDED);
     }
 
     @Test
     public void shouldRemoveSizeRange() throws Exception {
-        sendAndProcess(I0022_SECONDARY_SIZE_RANGE_ADDED);
-        assertResultsAreAs(RESULT_SECONDARY_SIZE_RANGE_ADDED);
+        sendAndProcessMqMessage(I0022_SECONDARY_SIZE_RANGE_ADDED);
+        assertReferenceDataIsAs(RESULT_SECONDARY_SIZE_RANGE_ADDED);
 
-        prepareForNextMessage();
+        prepareForNextMqMessage();
 
         sendAndAssertDefaultMessage();
     }
@@ -187,48 +187,48 @@ public class SecondarySizesPersistenceAcceptanceTest extends AbstractReferenceDa
     public void shouldAddSize() throws Exception {
         sendAndAssertDefaultMessage();
 
-        prepareForNextMessage();
+        prepareForNextMqMessage();
 
-        sendAndProcess(I0022_SECONDARY_SIZE_ADDED);
-        assertResultsAreAs(RESULT_SECONDARY_SIZE_ADDED);
+        sendAndProcessMqMessage(I0022_SECONDARY_SIZE_ADDED);
+        assertReferenceDataIsAs(RESULT_SECONDARY_SIZE_ADDED);
     }
 
     @Test
     public void shouldRemoveSize() throws Exception {
         sendAndAssertDefaultMessage();
 
-        prepareForNextMessage();
+        prepareForNextMqMessage();
 
-        sendAndProcess(I0022_SECONDARY_SIZE_REMOVED);
-        assertResultsAreAs(RESULT_SECONDARY_SIZE_REMOVED);
+        sendAndProcessMqMessage(I0022_SECONDARY_SIZE_REMOVED);
+        assertReferenceDataIsAs(RESULT_SECONDARY_SIZE_REMOVED);
     }
 
     @Test
     public void shouldChangeSizeDescription() throws Exception {
         sendAndAssertDefaultMessage();
 
-        prepareForNextMessage();
+        prepareForNextMqMessage();
 
-        sendAndProcess(I0022_SECONDARY_SIZE_DESCRIPTION_CHANGED);
-        assertResultsAreAs(RESULT_SECONDARY_SIZE_DESCRIPTION_CHANGED);
+        sendAndProcessMqMessage(I0022_SECONDARY_SIZE_DESCRIPTION_CHANGED);
+        assertReferenceDataIsAs(RESULT_SECONDARY_SIZE_DESCRIPTION_CHANGED);
     }
 
     @Test
     public void shouldAddSizeDescription() throws Exception {
         sendAndAssertDefaultMessage();
 
-        prepareForNextMessage();
+        prepareForNextMqMessage();
 
-        sendAndProcess(I0022_SECONDARY_SIZE_DESCRIPTION_ADDED);
-        assertResultsAreAs(RESULT_SECONDARY_SIZE_DESCRIPTION_ADDED);
+        sendAndProcessMqMessage(I0022_SECONDARY_SIZE_DESCRIPTION_ADDED);
+        assertReferenceDataIsAs(RESULT_SECONDARY_SIZE_DESCRIPTION_ADDED);
     }
 
     @Test
     public void shouldRemoveSizeDescription() throws Exception {
-        sendAndProcess(I0022_SECONDARY_SIZE_DESCRIPTION_ADDED);
-        assertResultsAreAs(RESULT_SECONDARY_SIZE_DESCRIPTION_ADDED);
+        sendAndProcessMqMessage(I0022_SECONDARY_SIZE_DESCRIPTION_ADDED);
+        assertReferenceDataIsAs(RESULT_SECONDARY_SIZE_DESCRIPTION_ADDED);
 
-        prepareForNextMessage();
+        prepareForNextMqMessage();
 
         sendAndAssertDefaultMessage();
     }

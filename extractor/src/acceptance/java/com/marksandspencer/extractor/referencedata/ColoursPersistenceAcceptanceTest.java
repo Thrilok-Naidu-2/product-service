@@ -64,38 +64,38 @@ public class ColoursPersistenceAcceptanceTest extends AbstractReferenceDataAccep
     private ColourRepository colourRepository;
 
 	@Override
-	protected MongoRepository<ColourGroup, String> getRepository() {
+	protected MongoRepository<ColourGroup, String> getReferenceDataRepository() {
 		return colourRepository;
 	}
 
 	@Override
-	protected Class<ColourGroup[]> getResultArrayClass() {
+	protected Class<ColourGroup[]> getReferenceDataArrayClass() {
 		return ColourGroup[].class;
 	}
 
     @Test
     public void shouldNotProcessMessageWithOnlyUnknownDocType() throws Exception {
-        sendAndProcess(I0022_COLOUR_UNKNOWN_TYPE);
-        assertNoDataSaved();
+        sendAndProcessMqMessage(I0022_COLOUR_UNKNOWN_TYPE);
+        assertNoReferenceDataSaved();
 
-        stopResendingErroredMessages();
+        stopResendingErroredMqMessages();
     }
 
     @Test
     public void shouldNotProcessMessageWithAdditionalUnknownDocType() throws Exception {
 
-        sendAndProcess(I0022_COLOUR_DEFAULT_WITH_UNKNOWN_TYPE);
-        assertNoDataSaved();
+        sendAndProcessMqMessage(I0022_COLOUR_DEFAULT_WITH_UNKNOWN_TYPE);
+        assertNoReferenceDataSaved();
 
-        stopResendingErroredMessages();
+        stopResendingErroredMqMessages();
 	}
 
     @Test
     public void shouldNotProcessMessageWithMixedKnownDocType() throws Exception {
-        sendAndProcess(I0022_COLOUR_DEFAULT_WITH_MIXED_TYPE);
-        assertNoDataSaved();
+        sendAndProcessMqMessage(I0022_COLOUR_DEFAULT_WITH_MIXED_TYPE);
+        assertNoReferenceDataSaved();
 
-        stopResendingErroredMessages();
+        stopResendingErroredMqMessages();
     }
 
     @Test
@@ -104,63 +104,63 @@ public class ColoursPersistenceAcceptanceTest extends AbstractReferenceDataAccep
     }
 
     private void sendAndAssertDefaultMessage() throws Exception {
-        sendAndProcess(I0022_COLOUR_DEFAULT);
-        assertResultsAreAs(RESULT_COLOUR_DEFAULT);
+        sendAndProcessMqMessage(I0022_COLOUR_DEFAULT);
+        assertReferenceDataIsAs(RESULT_COLOUR_DEFAULT);
 
     }
 
     @Test
     public void shouldIgnoreWhitespaces() throws Exception {
-        sendAndProcess(I0022_COLOUR_DEFAULT_WITH_WHITESPACE);
-        assertResultsAreAs(RESULT_COLOUR_DEFAULT);
+        sendAndProcessMqMessage(I0022_COLOUR_DEFAULT_WITH_WHITESPACE);
+        assertReferenceDataIsAs(RESULT_COLOUR_DEFAULT);
     }
 
     @Test
     public void shouldAddColourGroups() throws Exception {
         sendAndAssertDefaultMessage();
 
-        prepareForNextMessage();
+        prepareForNextMqMessage();
 
-        sendAndProcess(I0022_COLOUR_GROUP_ADDED);
-        assertResultsAreAs(RESULT_COLOUR_GROUP_ADDED);
+        sendAndProcessMqMessage(I0022_COLOUR_GROUP_ADDED);
+        assertReferenceDataIsAs(RESULT_COLOUR_GROUP_ADDED);
     }
 
     @Test
     public void shouldRemoveColourGroups() throws Exception {
         sendAndAssertDefaultMessage();
 
-        prepareForNextMessage();
+        prepareForNextMqMessage();
 
-        sendAndProcess(I0022_COLOUR_GROUP_REMOVED);
-        assertResultsAreAs(RESULT_COLOUR_GROUP_REMOVED);
+        sendAndProcessMqMessage(I0022_COLOUR_GROUP_REMOVED);
+        assertReferenceDataIsAs(RESULT_COLOUR_GROUP_REMOVED);
     }
 
     @Test
     public void shouldChangeColourGroupDescription() throws Exception {
         sendAndAssertDefaultMessage();
 
-        prepareForNextMessage();
+        prepareForNextMqMessage();
 
-        sendAndProcess(I0022_COLOUR_GROUP_DESCRIPTION_CHANGED);
-        assertResultsAreAs(RESULT_COLOUR_GROUP_DESCRIPTION_CHANGED);
+        sendAndProcessMqMessage(I0022_COLOUR_GROUP_DESCRIPTION_CHANGED);
+        assertReferenceDataIsAs(RESULT_COLOUR_GROUP_DESCRIPTION_CHANGED);
     }
 
     @Test
     public void shouldAddColourGroupDescription() throws Exception {
         sendAndAssertDefaultMessage();
 
-        prepareForNextMessage();
+        prepareForNextMqMessage();
 
-        sendAndProcess(I0022_COLOUR_GROUP_DESCRIPTION_ADDED);
-        assertResultsAreAs(RESULT_COLOUR_GROUP_DESCRIPTION_ADDED);
+        sendAndProcessMqMessage(I0022_COLOUR_GROUP_DESCRIPTION_ADDED);
+        assertReferenceDataIsAs(RESULT_COLOUR_GROUP_DESCRIPTION_ADDED);
     }
 
     @Test
     public void shouldRemoveColourGroupDescription() throws Exception {
-		sendAndProcess(I0022_COLOUR_GROUP_DESCRIPTION_ADDED);
-		assertResultsAreAs(RESULT_COLOUR_GROUP_DESCRIPTION_ADDED);
+		sendAndProcessMqMessage(I0022_COLOUR_GROUP_DESCRIPTION_ADDED);
+		assertReferenceDataIsAs(RESULT_COLOUR_GROUP_DESCRIPTION_ADDED);
 
-        prepareForNextMessage();
+        prepareForNextMqMessage();
 
         sendAndAssertDefaultMessage();
     }
@@ -169,50 +169,50 @@ public class ColoursPersistenceAcceptanceTest extends AbstractReferenceDataAccep
     public void shouldAddColour() throws Exception {
         sendAndAssertDefaultMessage();
 
-        prepareForNextMessage();
+        prepareForNextMqMessage();
 
-        sendAndProcess(I0022_COLOUR_ADDED);
-        assertResultsAreAs(RESULT_COLOUR_ADDED);
+        sendAndProcessMqMessage(I0022_COLOUR_ADDED);
+        assertReferenceDataIsAs(RESULT_COLOUR_ADDED);
     }
 
     @Test
     public void shouldRemoveColour() throws Exception {
         sendAndAssertDefaultMessage();
 
-        prepareForNextMessage();
+        prepareForNextMqMessage();
 
-        sendAndProcess(I0022_COLOUR_REMOVED);
-        assertResultsAreAs(RESULT_COLOUR_REMOVED);
+        sendAndProcessMqMessage(I0022_COLOUR_REMOVED);
+        assertReferenceDataIsAs(RESULT_COLOUR_REMOVED);
     }
 
     @Test
     public void shouldChangeColourDescription() throws Exception {
         sendAndAssertDefaultMessage();
 
-        prepareForNextMessage();
+        prepareForNextMqMessage();
 
-        sendAndProcess(I0022_COLOUR_DESCRIPTION_CHANGED);
-        assertResultsAreAs(RESULT_COLOUR_DESCRIPTION_CHANGED);
+        sendAndProcessMqMessage(I0022_COLOUR_DESCRIPTION_CHANGED);
+        assertReferenceDataIsAs(RESULT_COLOUR_DESCRIPTION_CHANGED);
     }
 
     @Test
     public void shouldAddColourDescription() throws Exception {
         sendAndAssertDefaultMessage();
 
-        prepareForNextMessage();
+        prepareForNextMqMessage();
 
-        sendAndProcess(I0022_COLOUR_DESCRIPTION_ADDED);
-        assertResultsAreAs(RESULT_COLOUR_DESCRIPTION_ADDED);
+        sendAndProcessMqMessage(I0022_COLOUR_DESCRIPTION_ADDED);
+        assertReferenceDataIsAs(RESULT_COLOUR_DESCRIPTION_ADDED);
     }
 
     @Test
     public void shouldRemoveColourDescription() throws Exception {
         sendAndAssertDefaultMessage();
 
-        prepareForNextMessage();
+        prepareForNextMqMessage();
 
-        sendAndProcess(I0022_COLOUR_DESCRIPTION_REMOVED);
-        assertResultsAreAs(RESULT_COLOUR_DESCRIPTION_REMOVED);
+        sendAndProcessMqMessage(I0022_COLOUR_DESCRIPTION_REMOVED);
+        assertReferenceDataIsAs(RESULT_COLOUR_DESCRIPTION_REMOVED);
     }
 
 }

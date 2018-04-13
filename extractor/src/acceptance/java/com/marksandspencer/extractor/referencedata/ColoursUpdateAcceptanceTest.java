@@ -71,12 +71,12 @@ public class ColoursUpdateAcceptanceTest extends AbstractReferenceDataAcceptance
     private ColourRepository colourRepository;
 
 	@Override
-	protected MongoRepository<ColourGroup, String> getRepository() {
+	protected MongoRepository<ColourGroup, String> getReferenceDataRepository() {
 		return colourRepository;
 	}
 
 	@Override
-	protected Class<ColourGroup[]> getResultArrayClass() {
+	protected Class<ColourGroup[]> getReferenceDataArrayClass() {
 		return ColourGroup[].class;
 	}
 
@@ -139,8 +139,8 @@ public class ColoursUpdateAcceptanceTest extends AbstractReferenceDataAcceptance
 	}
 
 	private void sendAndAssertColourMessage(String messageFile, String expectedColoursFile) throws Exception {
-		sendAndProcess(messageFile);
-		assertResultsAreAs(expectedColoursFile);
+		sendAndProcessMqMessage(messageFile);
+		assertReferenceDataIsAs(expectedColoursFile);
 	}
 
 	private void sendProductMessage(String fileName) throws Exception {
