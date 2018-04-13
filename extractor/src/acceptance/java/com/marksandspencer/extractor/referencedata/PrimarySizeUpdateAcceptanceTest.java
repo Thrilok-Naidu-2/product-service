@@ -1,0 +1,78 @@
+package com.marksandspencer.extractor.referencedata;
+
+
+import com.marksandspencer.extractor.domain.persistence.Product;
+import com.marksandspencer.extractor.domain.persistence.referencedata.PrimarySizeCategory;
+import com.marksandspencer.extractor.repository.PrimarySizeRepository;
+import org.junit.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.autoconfigure.EnableAutoConfiguration;
+import org.springframework.data.mongodb.repository.MongoRepository;
+
+import static org.junit.Assert.assertEquals;
+
+@EnableAutoConfiguration
+public class PrimarySizeUpdateAcceptanceTest extends AbstractReferenceDataUpdateAcceptanceTest<PrimarySizeCategory> {
+
+	private static final String I0022_PRIMARY_SIZE_DEFAULT = "referencedata/update/size/primary/messages/I022-primary-size-default.xml";
+
+	private static final String I0022_PRIMARY_SIZE_CHANGED_DESCRIPTION = "referencedata/update/size/primary/messages/I022-primary-size-changed-description.xml";
+
+	private static final String RESULT_PRIMARY_SIZE_DEFAULT = "referencedata/update/size/primary/results/result-primary-size-default.json";
+
+	private static final String RESULT_PRIMARY_SIZE_CHANGED_DESCRIPTION = "referencedata/update/size/primary/results/result-primary-size-changed-description.json";
+
+	private static final String I0016_PRODUCT_DEFAULT = "referencedata/update/size/primary/messages/I0016-product-default.xml";
+
+	private static final String DEFAULT_PRODUCT_ID = "000000021200085999";
+
+	private static final String DEFAULT_SIZE_DESCRIPTION = "5FT";
+
+	private static final String CHANGED_SIZE_DESCRIPTION = "5FT2";
+
+	@Autowired
+	private PrimarySizeRepository primarySizeRepository;
+
+	@Override
+	protected MongoRepository<PrimarySizeCategory, String> getReferenceDataRepository() {
+		return primarySizeRepository;
+	}
+
+	@Override
+	protected Class<PrimarySizeCategory[]> getReferenceDataArrayClass() {
+		return PrimarySizeCategory[].class;
+	}
+
+	@Test
+	public void productParserShouldUseNewPrimarySizeValuesThatChangedByNewI0022Message() throws Exception {
+		//Setting the scene with default values
+		sendAndAssertReferenceDataMessage(I0022_PRIMARY_SIZE_DEFAULT, RESULT_PRIMARY_SIZE_DEFAULT);
+
+		sendProductMessage(I0016_PRODUCT_DEFAULT);
+
+		assertPrimarySizeDescriptionForDefaultProduct(DEFAULT_SIZE_DESCRIPTION);
+
+		//Sending the new values in new reference data message
+		sendAndAssertReferenceDataMessage(I0022_PRIMARY_SIZE_CHANGED_DESCRIPTION, RESULT_PRIMARY_SIZE_CHANGED_DESCRIPTION);
+
+		//Product should not be updated yet
+		assertPrimarySizeDescriptionForDefaultProduct(DEFAULT_SIZE_DESCRIPTION);
+
+		//But should be updated when processing the next product message
+		sendProductMessage(I0016_PRODUCT_DEFAULT);
+
+		assertPrimarySizeDescriptionForDefaultProduct(CHANGED_SIZE_DESCRIPTION);
+	}
+
+	private void assertPrimarySizeDescriptionForDefaultProduct(String descriptionText) {
+		Product defaultProduct = productRepository.findOne(DEFAULT_PRODUCT_ID);
+
+		Product.Size size = defaultProduct.getSize();
+
+		String primarySizeDesc = size.getPrimarySizeDesc();
+
+		assertEquals(descriptionText, primarySizeDesc);
+	}
+
+}
+

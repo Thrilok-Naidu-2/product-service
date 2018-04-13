@@ -738,10 +738,10 @@
                 <Stroke>1136</Stroke>
                 <ColourCode>G3</ColourCode>
                 <ReprocesComplexInd />
-                <PrimSizeRange>R2</PrimSizeRange>
-                <PrimSizeIndex>01</PrimSizeIndex>
-                <SecSizeRange />
-                <SecSizeIndex />
+                <PrimSizeRange>ZC</PrimSizeRange>
+                <PrimSizeIndex>03</PrimSizeIndex>
+                <SecSizeRange>ZP</SecSizeRange>
+                <SecSizeIndex>02</SecSizeIndex>
                 <BuyingRatio>1</BuyingRatio>
                 <CoreNewness>02</CoreNewness>
                 <TillCardInd></TillCardInd>
