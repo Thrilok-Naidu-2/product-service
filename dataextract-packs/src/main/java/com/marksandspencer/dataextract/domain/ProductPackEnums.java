@@ -2,6 +2,7 @@ package com.marksandspencer.dataextract.domain;
 
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonValue;
+import com.marksandspencer.utils.logging.LoggingConstants;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -12,7 +13,7 @@ public class ProductPackEnums {
 		INNER_PACK("InnerPack"),
 		OUTER_PACK("OuterPack"),
 		DISPLAY_PACK("DisplayPack"),
-		NOT_DEFINED("NotDefined");
+		NOT_DEFINED(LoggingConstants.STRING_NOT_DEFINED);
 
 		private String value;
 

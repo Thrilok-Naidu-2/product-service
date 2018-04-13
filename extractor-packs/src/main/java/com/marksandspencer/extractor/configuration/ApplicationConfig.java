@@ -86,6 +86,6 @@ public class ApplicationConfig extends WebMvcConfigurerAdapter {
 
 	@Bean
 	ValidationJsonUtils validationJsonUtils() {
-		return new ValidationJsonUtils("resource:/contract/raml/responses/product.schema.json#/properties/product");
+		return new ValidationJsonUtils("resource:/contract/raml/responses/product-pack.schema.json");
 	}
 }

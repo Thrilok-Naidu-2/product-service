@@ -90,7 +90,6 @@ public class I0016DeletionParserTest {
 		article.setArticleNo(EXPECTED_PRODUCT_PACK.getProductId());
 		article.setCreationStatus(CREATION_STATUS_TO_SAVE);
 		article.setUomList(createUomList());
-		article.setHierarchyLevel(new ArrayList<>());
 		return article;
 	}
 

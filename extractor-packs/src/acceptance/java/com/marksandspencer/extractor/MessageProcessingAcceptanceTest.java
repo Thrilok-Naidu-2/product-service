@@ -93,7 +93,7 @@ public class MessageProcessingAcceptanceTest {
 
         for (String id : ids) {
             //System.out.println("id to be deleted is :" + id);
-            productPackRepository.delete(id);
+           // productPackRepository.delete(id);
         }
     }
 
@@ -104,7 +104,7 @@ public class MessageProcessingAcceptanceTest {
 
     @Test
     public void shouldAddProductPackFromKafkaMessage() throws InterruptedException {
-        addMessageFromFileForPack(FILE_NAME_PRODUCT);
+        addMessageFromFile(FILE_NAME_PRODUCT);
 
         processMessagesIntoProductPacks();
 
@@ -113,8 +113,8 @@ public class MessageProcessingAcceptanceTest {
 
     @Test
     public void shouldUpdateProductPackFromKafkaMessage() throws InterruptedException {
-        addMessageFromFileForPack(FILE_NAME_PRODUCT);
-        addMessageFromFileForPack(FILE_NAME_PRODUCT_UPDATED);
+        addMessageFromFile(FILE_NAME_PRODUCT);
+        addMessageFromFile(FILE_NAME_PRODUCT_UPDATED);
 
         processMessagesIntoProductPacks();
 
@@ -123,8 +123,8 @@ public class MessageProcessingAcceptanceTest {
 
     @Test
     public void shouldDeleteProductPackWhenDeletingProduct() throws InterruptedException {
-        addMessageFromFileForPack(FILE_NAME_PRODUCT);
-        addMessageFromFileForPack(FILE_NAME_PRODUCT_08_STATUS);
+        addMessageFromFile(FILE_NAME_PRODUCT);
+        addMessageFromFile(FILE_NAME_PRODUCT_08_STATUS);
 
         processMessagesIntoProductPacks();
 
@@ -133,8 +133,8 @@ public class MessageProcessingAcceptanceTest {
 
     @Test
     public void shouldNotUpdateOutdatedProductPackFromKafkaMessage() throws InterruptedException {
-        addMessageFromFileForPack(FILE_NAME_PRODUCT);
-        addMessageFromFileForPack(FILE_NAME_PRODUCT_OUTDATED);
+        addMessageFromFile(FILE_NAME_PRODUCT);
+        addMessageFromFile(FILE_NAME_PRODUCT_OUTDATED);
 
         processMessagesIntoProductPacks();
 
@@ -153,11 +153,6 @@ public class MessageProcessingAcceptanceTest {
     }
 
     private void addMessageFromFile(final String fileName) {
-        final ProductMessage message = buildProductMessageFromFile(fileName);
-        messages.add(message);
-    }
-
-    private void addMessageFromFileForPack(final String fileName) {
         final ProductMessage message = buildProductMessageFromFile(fileName);
         messagesPack.add(message);
     }

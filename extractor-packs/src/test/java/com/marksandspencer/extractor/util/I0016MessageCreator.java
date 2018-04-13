@@ -1,11 +1,9 @@
 package com.marksandspencer.extractor.util;
 
 import com.marksandspencer.extractor.domain.kafka.I0016Message;
-import com.marksandspencer.extractor.domain.persistence.ProductEnums;
 
 import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.Collections;
 import java.util.List;
 
 public class I0016MessageCreator {
@@ -32,14 +30,7 @@ public class I0016MessageCreator {
 
     private static final String DIS = "DIS";
 
-    private static final String BLANK = "";
-
-    private static final String REG_VENDOR_FLAG_TRUE_1 = "X";
-
-    private static final String REG_VENDOR_FLAG_TRUE_2 = "x";
-
-
-	public static I0016Message createBareMinimumI0016Message() {
+    public static I0016Message createBareMinimumI0016Message() {
         return createBareMinimumI0016MessageWithGivenArticleNumber("111111220000000898");
     }
 
@@ -51,10 +42,6 @@ public class I0016MessageCreator {
         header.setCreatedAt(CREATED_AT);
         message.setHeader(header);
 
-        final I0016Message.IntegrationExtension integrationExtension = new I0016Message.IntegrationExtension();
-        integrationExtension.setiDocNum(IDOC_NUM);
-        header.setIntegrationExtension(integrationExtension);
-
         final I0016Message.Payload payload = new I0016Message.Payload();
         message.setPayload(payload);
 
@@ -65,72 +52,22 @@ public class I0016MessageCreator {
         final I0016Message.Article article = createBareMinimumArticle(articleNo);
         articleList.add(article);
         articleHeader.setArticle(articleList);
-        articleHeader.setParentArticleNo("000000000021200085");
-        articleHeader.setMerchandiseCat("A51020102");
-        articleHeader.setArticleType("Z001");
 
         return message;
-    }
-
-    public static I0016Message.Article createBareMinimumArticle() {
-        return createBareMinimumArticle("000000898");
     }
 
     public static I0016Message.Article createBareMinimumArticle(String articleNo) {
         final I0016Message.Article article = new I0016Message.Article();
         article.setArticleCategory("02");
         article.setCreationStatus("05");
-        article.setBarcodeIndicator("X");
         article.setArticleNo(articleNo);
         article.setAssortmentListType("A");
         article.setFoodsTrayWeight(createFoodTrayWeight());
         article.setBaseUoM(DIS);
         article.setPoUoM(DIS);
-        List<I0016Message.Tax> taxList = new ArrayList<>();
-        I0016Message.Tax tax = new I0016Message.Tax();
-        tax.setOutputTaxCat1("1");
-        tax.setOutputTaxClass1("1");
-        tax.setDepCtryISO("GB");
-        taxList.add(tax);
-        article.setTax(taxList);
-
-        List<I0016Message.ArticleDescription> articleDescriptionList = new ArrayList<>();
-        I0016Message.ArticleDescription articleDescription = new I0016Message.ArticleDescription();
-        articleDescription.setArticleDesc("s");
-        articleDescriptionList.add(articleDescription);
-        article.setArticleDescription(articleDescriptionList);
         article.setUomList(createUomListForPack(DIS));
-
-        I0016Message.HierarchyLevel hierarchyLevel = new I0016Message.HierarchyLevel();
-        hierarchyLevel.setHierarchyNode("G8-T0441V");
-        hierarchyLevel.setHierarchyLevel("08");
-        article.setHierarchyLevel(Collections.singletonList(hierarchyLevel));
-        article.setSeason(createSeasons());
-        article.setPeriodIndicator("M");
-        article.setTotalShelfLife("10");
-        article.setSite(createDemandPlanning());
-        article.setCommodityCode("1904101000");
         article.setCreatedOn(CREATED_ON);
-        article.setVendorList(createValidVendorList());
         return article;
-    }
-
-    public static List<I0016Message.Season> createSeasons() {
-        List<I0016Message.Season> seasons = new ArrayList<>(5);
-        seasons.add(new I0016Message.Season(ProductEnums.SeasonCode.WI.name(), "2016"));
-        seasons.add(new I0016Message.Season(ProductEnums.SeasonCode.SP.name(), "2017"));
-        seasons.add(new I0016Message.Season(ProductEnums.SeasonCode.SU.name(), "2017"));
-        seasons.add(new I0016Message.Season(ProductEnums.SeasonCode.AU.name(), "2017"));
-        seasons.add(new I0016Message.Season(ProductEnums.SeasonCode.WI.name(), "2017"));
-        return seasons;
-    }
-
-    public static List<I0016Message.Site> createDemandPlanning() {
-        List<I0016Message.Site> demandPlanning = new ArrayList<>(3);
-        demandPlanning.add(new I0016Message.Site("Z100", "ND", "20161114", "2517", "STANDARD TRADE"));
-        demandPlanning.add(new I0016Message.Site("Z101", "ND", "20161114", "2520", "TO GO"));
-        demandPlanning.add(new I0016Message.Site("Z100", "ND", "00000000", "2590", "MEALS"));
-        return demandPlanning;
     }
 
     public static List<I0016Message.Uom> createUomListForPack(final String uomName) {
@@ -148,7 +85,6 @@ public class I0016MessageCreator {
         uom.setWeightUoMiso(WEIGHT_UoM_ISO);
         uom.setVolumeUoMiso(VOLUME_UoM_ISO);
         ean.setIntlArticleNo(BARCODE_LONG);
-        ean.setIntlArticleNoCat("Z1");
         uom.setEan(Arrays.asList(ean));
         uomList.add(uom);
         return uomList;
@@ -168,25 +104,4 @@ public class I0016MessageCreator {
         foodsTrayWeightList.add(foodsTrayWeight2);
         return foodsTrayWeightList;
     }
-
-    public static List<I0016Message.ArticleDescription> createArticleDescription() {
-        final List<I0016Message.ArticleDescription> articleDescriptionList = new ArrayList<>(1);
-        final I0016Message.ArticleDescription articleDescription = new I0016Message.ArticleDescription();
-        articleDescription.setArticleDesc("Chocolate Cake");
-        articleDescription.setLangKeyIso("EN");
-        articleDescriptionList.add(articleDescription);
-        return articleDescriptionList;
-    }
-
-    public static List<I0016Message.Vendor> createValidVendorList() {
-        List<I0016Message.Vendor> vendorList = new ArrayList<>(5);
-        vendorList.add(new I0016Message.Vendor("M00091", "1000004092", REG_VENDOR_FLAG_TRUE_1));
-        vendorList.add(new I0016Message.Vendor("M02319", "1000009115", REG_VENDOR_FLAG_TRUE_2));
-        vendorList.add(new I0016Message.Vendor("M09664", "1000003478", null));
-        vendorList.add(new I0016Message.Vendor("M09662", BLANK, null));
-        vendorList.add(new I0016Message.Vendor("M09663", null, null));
-        return vendorList;
-    }
-
-
 }

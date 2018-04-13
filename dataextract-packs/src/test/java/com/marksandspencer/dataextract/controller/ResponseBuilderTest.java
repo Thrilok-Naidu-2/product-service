@@ -56,10 +56,10 @@ public class ResponseBuilderTest {
     @Mock
     private DataExtractTimeUtils dataExtractTimeUtils;
 
-    @Mock(name = "fullExtractBlobManager")
+    @Mock(name = "productPackExtractBlobManager")
     private BlobManager jsonBlobManager;
 
-    @Mock(name = "fullExtractZippedBlobManager")
+    @Mock(name = "productPackExtractZippedBlobManager")
     private BlobManager zipBlobManager;
 
     private ResponseBuilder responseBuilder;

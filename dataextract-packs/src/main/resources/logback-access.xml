@@ -21,7 +21,7 @@
                 <fieldsContentLength>[ignore]</fieldsContentLength>
                 <fieldsElapsedTime>duration</fieldsElapsedTime>
             </fieldNames>
-            <customFields>{"app": "product-service"}</customFields>
+            <customFields>{"app": "product-pack-service-dataextract"}</customFields>
         </encoder>
         <filter class="ch.qos.logback.core.filter.EvaluatorFilter">
             <!-- in the absence of a class attribute the <evaluator> element

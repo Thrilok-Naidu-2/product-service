@@ -1,8 +1,5 @@
 package com.marksandspencer.dataextract;
 
-/**
- * Created by b8569616_Sachin_Shetty on 20/04/2017.
- */
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;

@@ -69,20 +69,6 @@ processing:
       #The following parameters take effect only if testMode is enabled
       firstChunkNo: 0
       maxNumOfChunks: 4
-  productPackExtract:
-    type: CHUNKED
-    extractInterval:  16
-    estimatedTimeToCreateInSec: 10
-    chunkSize: 10000
-    queryThreadNo: 2
-    maxAttempts: 3
-    waitBetweenAttemptsMs: 3000
-    deleteTempFiles: true
-    testMode:
-      enabled: false
-      #The following parameters take effect only if testMode is enabled
-      firstChunkNo: 0
-      maxNumOfChunks: 4
 storage:
   blob:
     account:
@@ -105,11 +91,6 @@ storage:
         containerName:  productextracts
         blobName: candhproduct.json
         blobNameZipped: candhproduct.json.gz
-      productPackExtract:
-        storageAccessPolicyName: productPackExtractSasPolicy
-        containerName:  productextracts
-        blobName: productpack.json
-        blobNameZipped: productpack.json.gz
 
 ---
 spring:
@@ -135,9 +116,6 @@ processing:
   candhExtract:
     chunkSize: 3
     estimatedTimeToCreateInSec: 5
-  productPackExtract:
-    chunkSize: 3
-    estimatedTimeToCreateInSec: 5
 
 storage:
   blob:
@@ -148,8 +126,6 @@ storage:
         containerName: acceptancetest-productextracts
       candhExtract:
         containerName: acceptancetest-productextracts
-      productPackExtract:
-        containerName: acceptancetest-productpackextracts
 
 ---
 spring:
@@ -170,8 +146,6 @@ processing:
     estimatedTimeToCreateInSec: 1200
   candhExtract:
     estimatedTimeToCreateInSec: 7200
-  productPackExtract:
-    estimatedTimeToCreateInSec: 7200
 
 storage:
   blob:
@@ -182,9 +156,6 @@ storage:
         containerName: stage-productextracts
       candhExtract:
         containerName: stage-productextracts
-      productPackExtract:
-        containerName: stage-productextracts
-
 security:
   azureConn: true
 
@@ -207,8 +178,6 @@ processing:
     estimatedTimeToCreateInSec: 1200
   candhExtract:
     estimatedTimeToCreateInSec: 7200
-  productPackExtract:
-    estimatedTimeToCreateInSec: 7200
 
 storage:
   blob:
@@ -219,9 +188,6 @@ storage:
         containerName: dev-productextracts
       candhExtract:
         containerName: dev-productextracts
-      productPackExtract:
-        containerName: dev-productextracts
-
 security:
   azureConn: true
 
@@ -244,8 +210,6 @@ processing:
     estimatedTimeToCreateInSec: 21600
   candhExtract:
     estimatedTimeToCreateInSec: 21600
-  productPackExtract:
-    estimatedTimeToCreateInSec: 21600
 
 storage:
   blob:
@@ -255,8 +219,6 @@ storage:
       foodsExtract:
         containerName: prod-productextracts
       candhExtract:
-        containerName: prod-productextracts
-      productPackExtract:
         containerName: prod-productextracts
 
 security:

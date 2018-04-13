@@ -10,16 +10,15 @@ repositories {
 mainClassName = "com.marksandspencer.extractor.ExtractorApplication"
 
 jar {
-    baseName = 'product-service-pack-extractor'
+    baseName = 'product-pack-extractor-service'
     version = project.hasProperty("projVersion") ? project["projVersion"] : "1.0.0"
     manifest {
-        attributes 'Implementation-Title': 'Product-Service-Extractor',
+        attributes 'Implementation-Title': 'Product-Pack-Extractor-Service',
                 'Implementation-Version': version
     }
 }
 
 dependencies {
-    compile "org.springframework.boot:spring-boot-starter-thymeleaf"
     compile "com.marksandspencer:mands-springboot-logging:1.0.0"
     compile "com.marksandspencer:mands-springboot-hystrix:1.0.0"
     compile "org.apache.commons:commons-lang3:3.5"
@@ -27,8 +26,6 @@ dependencies {
     compile "org.springframework.boot:spring-boot-starter-data-mongodb:1.5.10.RELEASE"
     compile "org.springframework:spring-jms:4.3.8.RELEASE"
     compile "com.github.fge:json-schema-validator:2.2.6"
-    compile "io.springfox:springfox-swagger2:2.5.0"
-    compile "io.springfox:springfox-swagger-ui:2.5.0"
     compile "org.apache.tomcat.embed:tomcat-embed-core"
     compile "org.springframework:spring-oxm:4.3.6.RELEASE"
     compile "net.logstash.logback:logstash-logback-encoder:4.8"
@@ -43,11 +40,6 @@ dependencies {
 
     compile "javax.jms:javax.jms-api:2.0.1"
     compile "javax.jms:jms-api:1.1-rev-1"
-    compile "com.ibm:com.ibm.mqjms"
-    compile "com.ibm:com.ibm.mq"
-    compile "com.ibm:com.ibm.mq.jmqi"
-    compile "com.ibm:com.ibm.mq.headers"
-    compile "com.ibm:dhbcore"
 
     testCompile "io.rest-assured:spring-mock-mvc:3.0.2"
     testCompile "io.rest-assured:json-schema-validator:3.0.2"

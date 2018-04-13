@@ -2,7 +2,7 @@ package com.marksandspencer.extractor.parser;
 
 import com.marksandspencer.extractor.domain.kafka.I0016Message;
 import com.marksandspencer.extractor.domain.kafka.ProductPackConstants;
-import com.marksandspencer.extractor.domain.persistence.ProductEnums;
+import com.marksandspencer.extractor.domain.persistence.AssortmentListType;
 import com.marksandspencer.extractor.domain.persistence.ProductPack;
 import com.marksandspencer.extractor.domain.persistence.ProductPackEnums;
 import com.marksandspencer.extractor.logging.ProductLoggingConstants;
@@ -68,10 +68,10 @@ public class I0016UpdateParser {
 	 * 		from the xml in a code form that we will map
 	 * @return an enum value
 	 */
-	private ProductEnums.AssortmentListType parseAssortmentListType(final String assortmentListType) {
+	private AssortmentListType parseAssortmentListType(final String assortmentListType) {
 		if (StringUtils.isBlank(assortmentListType) || ProductPackConstants.assortmentListTypeMap.get(assortmentListType) == null) {
 			LoggingConstants.logRequiredAttributeMsg("AssortmentListType");
-			return ProductEnums.AssortmentListType.NOT_DEFINED;
+			return AssortmentListType.NOT_DEFINED;
 		}
 
 		return ProductPackConstants.assortmentListTypeMap.get(assortmentListType);
@@ -128,7 +128,7 @@ public class I0016UpdateParser {
 		return tradeItemFormat;
 	}
 
-	private List<ProductPack.PackVersion> createPackVersions(I0016Message.Uom uom, ProductEnums.AssortmentListType assortmentListType, List<I0016Message.FoodsTrayWeight> foodsTrayWeight, String baseUoM, String poUoM) {
+	private List<ProductPack.PackVersion> createPackVersions(I0016Message.Uom uom, AssortmentListType assortmentListType, List<I0016Message.FoodsTrayWeight> foodsTrayWeight, String baseUoM, String poUoM) {
 		List<ProductPack.PackVersion> productPackVersions = new ArrayList<ProductPack.PackVersion>();
 		ProductPack.PackVersion packVersion = new ProductPack.PackVersion();
 		packVersion.setVersion(0);
@@ -143,7 +143,7 @@ public class I0016UpdateParser {
 				}
 			}
 		}
-		if (assortmentListType.equals(ProductEnums.AssortmentListType.FOODS)) {
+		if (assortmentListType.equals(AssortmentListType.FOODS)) {
 			if (foodsTrayWeight != null && foodsTrayWeight.size() > 0) {
 				for (I0016Message.FoodsTrayWeight foodsTrayWeightItem : foodsTrayWeight) {
 					if (isFoodsTrayWeightToParse(foodsTrayWeightItem) && poUoM.equalsIgnoreCase(uom.getUomName())) {
@@ -151,7 +151,7 @@ public class I0016UpdateParser {
 					}
 				}
 			}
-		} else if (assortmentListType.equals(ProductEnums.AssortmentListType.C_AND_H)) {
+		} else if (assortmentListType.equals(AssortmentListType.C_AND_H)) {
 			packVersion.setGrossWeight(uom.getGrossWeight());
 		}
 		if (baseUoM.equalsIgnoreCase(uom.getUomName())) {
