@@ -8,34 +8,22 @@ import com.marksandspencer.extractor.repository.ColourRepository;
 import com.marksandspencer.extractor.repository.ProductRepository;
 import com.marksandspencer.utils.files.FileUtils;
 import org.junit.After;
-import org.junit.Before;
+import org.junit.BeforeClass;
 import org.junit.ClassRule;
 import org.junit.Test;
-import org.junit.runner.RunWith;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.boot.autoconfigure.EnableAutoConfiguration;
 import org.springframework.data.mongodb.repository.MongoRepository;
-import org.springframework.jms.annotation.EnableJms;
 import org.springframework.kafka.core.DefaultKafkaProducerFactory;
 import org.springframework.kafka.core.KafkaTemplate;
 import org.springframework.kafka.test.rule.KafkaEmbedded;
 import org.springframework.kafka.test.utils.KafkaTestUtils;
-import org.springframework.test.annotation.DirtiesContext;
-import org.springframework.test.context.ActiveProfiles;
-import org.springframework.test.context.junit4.SpringRunner;
 
 import java.util.Map;
 import java.util.concurrent.TimeUnit;
 
-import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
-
-//@EnableAutoConfiguration
-@RunWith(SpringRunner.class)
-@SpringBootTest(webEnvironment = RANDOM_PORT, properties = {"spring.artemis.mode=embedded"} )
-@ActiveProfiles("acceptanceTest")
-@EnableJms
-@DirtiesContext
+@EnableAutoConfiguration
 public class ColoursUpdateAcceptanceTest extends AbstractReferenceDataAcceptanceTest<ColourGroup> {
 
     private static final String I0022_COLOUR_DEFAULT = "referencedata/update/colour/messages/I0022-colour-default.xml";
@@ -74,10 +62,8 @@ public class ColoursUpdateAcceptanceTest extends AbstractReferenceDataAcceptance
 		return ColourGroup[].class;
 	}
 
-	@Before
-	@Override
-	public void setup() {
-		super.setup();
+	@BeforeClass
+	public static void setupBeforeClass() {
 		System.setProperty("kafka.bootstrap-server", embeddedKafka.getBrokersAsString());
 		final Map<String, Object> senderProps = KafkaTestUtils.senderProps(embeddedKafka.getBrokersAsString());
 		final DefaultKafkaProducerFactory<Product, String> pf = new DefaultKafkaProducerFactory<>(senderProps);
@@ -87,7 +73,7 @@ public class ColoursUpdateAcceptanceTest extends AbstractReferenceDataAcceptance
 	@After
 	@Override
 	public void tearDown() {
-		super.tearDown();
+//		super.tearDown();
 //		productRepository.deleteAll();
 	}
 
