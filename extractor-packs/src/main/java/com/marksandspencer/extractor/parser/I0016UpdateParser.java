@@ -23,8 +23,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
 
-import static com.marksandspencer.utils.xstream.CommonUtils.trimField;
-
 @Component
 public class I0016UpdateParser {
 
@@ -99,15 +97,24 @@ public class I0016UpdateParser {
 		return LoggingConstants.INT_NOT_DEFINED;
 	}
 
+	/**
+	 * required fields
+	 * "packID",
+	 * "productId",
+	 * "tradeItemFormat",
+	 * "quantityUnits",
+	 * "packVersion.version"
+	 *
+	 */
 	private List<ProductPack> createProductPack(final I0016Message i0016Message, final I0016Message.Article article) {
 		List<ProductPack> productPacks = new ArrayList<ProductPack>();
 		for (final I0016Message.Uom uom : article.getUomList()) {
 			if (doesUomHaveDisplayOrReplenishmentPackDetails(uom)) {
 				ProductPack productPack = new ProductPack();
-				productPack.setPackID(article.getArticleNo() + uom.getUomName());
-				productPack.setProductId(article.getArticleNo());
-				productPack.setTradeItemFormat(createTradeItemFormat(trimField(uom.getUomName())));
-				productPack.setQuantityUnits(convertToInteger(uom.getUomToBaseUoMNumerator()));
+				productPack.setPackID((String) commonUtils.requiredFieldConversion(article.getArticleNo() + uom.getUomName(), "packID"));
+				productPack.setProductId((String) commonUtils.requiredFieldConversion(article.getArticleNo(), "productId"));
+				productPack.setTradeItemFormat(createTradeItemFormat(uom.getUomName()));
+				productPack.setQuantityUnits((Integer) commonUtils.requiredFieldConversion((uom.getUomToBaseUoMNumerator()), "quantityUnits", Integer.class));
 				productPack.setPackVersion(createPackVersions(uom, parseAssortmentListType(article.getAssortmentListType()), article.getFoodsTrayWeight(), article.getBaseUoM(), article.getPoUoM()));
 				productPack.setLastUpdatedSource(getLastUpdatedSource(i0016Message));
 				productPacks.add(productPack);

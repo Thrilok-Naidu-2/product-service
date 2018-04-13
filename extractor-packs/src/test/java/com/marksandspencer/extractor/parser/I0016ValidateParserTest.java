@@ -35,8 +35,17 @@ public class I0016ValidateParserTest {
 		final ProcessingReport result = validationJsonUtils.getJsonValidationReport(resultProductPackList.get(0));
 		assertEquals(1, resultProductPackList.size());
 		assertTrue(getReportResponse(result), result.isSuccess());
-
 	}
+
+	/**
+	 * required fields
+	 * "packID",
+	 * "productId",
+	 * "tradeItemFormat",
+	 * "quantityUnits",
+	 * "packVersion.version"
+	 * As per code required fields will be always not null. Hence requuired field missing tests cannot be written
+	 */
 
 	private String getReportResponse(final ProcessingReport result) {
 		final String[] resultString = {""};

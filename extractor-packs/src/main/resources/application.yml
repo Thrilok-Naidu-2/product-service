@@ -42,9 +42,6 @@ eventhub:
   nameSpaceName: es-eventhub
   eventHubName: es-eventhub
 
-parser:
-  I0016:
-    itemIdHierarchyLevel: "08"
 server:
   port: 8080
 
@@ -121,7 +118,6 @@ security:
   azureConn: true
 
 kafka:
-#  bootstrap-server: preprod-eun-kafka-0001.northeurope.cloudapp.azure.com:9092
   bootstrap-server: prod-eun-kafka-pip-0001.northeurope.cloudapp.azure.com:9092
   timeout: 10000
   topic: I0016
