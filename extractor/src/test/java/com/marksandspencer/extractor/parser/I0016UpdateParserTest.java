@@ -665,10 +665,10 @@ public class I0016UpdateParserTest {
 	}
 
 	@Test
-	public void alcoholPercentageShouldNotFailIfNoAlcoholPercentageGiven() {
-		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
+	public void alcoholPercentageShouldSetAsNullIfValueNotGiven() {
+		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016MessageWithNumberOfServing("8", "2");
 		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
-		assertEquals("Alcohol Percentage value not returned correctly", LoggingConstants.DOUBLE_NOT_DEFINED, resultProductList.get(0).getConsumerInformation().getAlcoholPercentage(), 0);
+		assertNull("Alcohol Percentage value not returned correctly", resultProductList.get(0).getConsumerInformation().getAlcoholPercentage());
 	}
 
 	@Test
@@ -1138,14 +1138,68 @@ public class I0016UpdateParserTest {
 
 	@Test
 	public void shouldSetNullOrderForNullOrEmpty() {
-		validateOrderEquals(null, null);
-		validateOrderEquals("", null);
-		validateOrderEquals(" ", null);
+		validateOrderNotSet(null, null);
+		validateOrderNotSet("", null);
+		validateOrderNotSet(" ", null);
 	}
 
 	@Test
 	public void taxExtraction() {
 		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
+		final List<I0016Message.Tax> taxList = buildDefaultTax();
+
+		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setTax(taxList);
+
+		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
+
+		assertTrue("SA".equals(resultProductList.get(0).getTax().get(0).getCountry()));
+		assertTrue(SEVEN_AS_STRING.equals(resultProductList.get(0).getTax().get(0).getInputTaxIndicator()));
+
+		assertValidOutputTax(resultProductList.get(0).getTax().get(0).getOutputTax());
+
+		assertTrue("CAT".equals(resultProductList.get(0).getTax().get(0).getSplitTaxRate().get(0).getCategoryValue()));
+		assertTrue(THREE_AS_STRING.equals(resultProductList.get(0).getTax().get(0).getSplitTaxRate().get(0).getClassificationValue()));
+		assertEquals(2.0, resultProductList.get(0).getTax().get(0).getSplitTaxRate().get(0).getPercentage(), 0);
+	}
+
+	@Test
+	public void shouldNotSetTaxIfTaxFieldsNotPresent() {
+		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
+		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setTax(null);
+		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
+		assertNull(resultProductList.get(0).getTax());
+	}
+
+	@Test
+	public void shouldNotSetOutputTaxListIfOutputTaxCategoriesNotAvailable() {
+		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
+		final List<I0016Message.Tax> taxList = buildDefaultTax();
+		taxList.get(0).setOutputTaxCat1(null);
+		taxList.get(0).setOutputTaxCat2(null);
+		taxList.get(0).setOutputTaxCat3(null);
+		taxList.get(0).setOutputTaxCat4(null);
+		taxList.get(0).setOutputTaxCat5(null);
+		taxList.get(0).setOutputTaxCat6(null);
+		taxList.get(0).setOutputTaxCat7(null);
+		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setTax(taxList);
+		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
+		assertNotNull(resultProductList.get(0).getTax());
+		assertNotNull(resultProductList.get(0).getTax().get(0).getSplitTaxRate());
+		assertNull(resultProductList.get(0).getTax().get(0).getOutputTax());
+	}
+
+	@Test
+	public void shouldNotSetSplitTaxListIftSplitRateTaxNotAvailable() {
+		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
+		final List<I0016Message.Tax> taxList = buildDefaultTax();
+		taxList.get(0).setSplitRateTax(null);
+		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
+		assertNotNull(resultProductList.get(0).getTax());
+		assertNotNull(resultProductList.get(0).getTax().get(0).getOutputTax());
+		assertNull(resultProductList.get(0).getTax().get(0).getSplitTaxRate());
+	}
+
+	private  List<I0016Message.Tax> buildDefaultTax() {
 		final List<I0016Message.Tax> taxList = new ArrayList<>();
 		final I0016Message.Tax tax = new I0016Message.Tax();
 		tax.setDepCtryISO("SA");
@@ -1179,23 +1233,9 @@ public class I0016UpdateParserTest {
 
 		taxList.add(tax);
 
-		final I0016Message.ArticleDescription articleDescription = new I0016Message.ArticleDescription();
-		final List<I0016Message.ArticleDescription> articleDescriptions = new ArrayList<>();
-		articleDescriptions.add(articleDescription);
-		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setArticleDescription(articleDescriptions);
-		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setTax(taxList);
-
-		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
-
-		assertTrue("SA".equals(resultProductList.get(0).getTax().get(0).getCountry()));
-		assertTrue(SEVEN_AS_STRING.equals(resultProductList.get(0).getTax().get(0).getInputTaxIndicator()));
-
-		assertValidOutputTax(resultProductList.get(0).getTax().get(0).getOutputTax());
-
-		assertTrue("CAT".equals(resultProductList.get(0).getTax().get(0).getSplitTaxRate().get(0).getCategoryValue()));
-		assertTrue(THREE_AS_STRING.equals(resultProductList.get(0).getTax().get(0).getSplitTaxRate().get(0).getClassificationValue()));
-		assertEquals(2.0, resultProductList.get(0).getTax().get(0).getSplitTaxRate().get(0).getPercentage(), 0);
+		return taxList;
 	}
+
 
 	@Test
 	public void shouldParseNumberOfServings() {
@@ -1209,10 +1249,16 @@ public class I0016UpdateParserTest {
 
 	@Test
 	public void shouldParseNumberOfServingsAsNullAndNotBeIncludedInJson() throws JsonProcessingException {
-		List<Product> resultProductList = i0016UpdateParser.parseMessage(I0016MessageCreator.createBareMinimumI0016MessageWithNumberOfServing(" 9 ", " 0 "));
+		I0016Message i0016Message = I0016MessageCreator.createBareMinimumI0016MessageWithNumberOfServing(" 9 ", " 0 ");
+		i0016Message.getPayload().getArticleHeader().getArticle().get(0).setAlcoholPercentage(ONE_AS_STRING);
+		List<Product> resultProductList = i0016UpdateParser.parseMessage(i0016Message);
+
 		assertNull("Number of servings is not null", resultProductList.get(0).getConsumerInformation().getNumberOfServings());
 
-		resultProductList = i0016UpdateParser.parseMessage(I0016MessageCreator.createBareMinimumI0016MessageWithNumberOfServing("  ", "  "));
+		i0016Message = I0016MessageCreator.createBareMinimumI0016MessageWithNumberOfServing("  ", "  ");
+		i0016Message.getPayload().getArticleHeader().getArticle().get(0).setAlcoholPercentage(ONE_AS_STRING);
+
+		resultProductList = i0016UpdateParser.parseMessage(i0016Message);
 		assertNull("Number of servings is not null", resultProductList.get(0).getConsumerInformation().getNumberOfServings());
 
 		ObjectMapper mapper = new ObjectMapper();
@@ -1220,6 +1266,30 @@ public class I0016UpdateParserTest {
 
 		assertThat(productAsString, not(containsString("numberOfServings")));
 	}
+
+	@Test
+	public void shouldNotSetConsumerInfoIfBothAlcoholPercentAndNumberOfServingsNotSet() {
+		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
+		List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
+		assertNull(resultProductList.get(0).getConsumerInformation());
+	}
+
+	@Test
+	public void shouldSetConsumerInfoIfEitherAlcoholPercentOrNumberOfServingsPresent() {
+		I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
+		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setAlcoholPercentage("1 ");
+		List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
+		assertNotNull(resultProductList.get(0).getConsumerInformation());
+		assertThat(resultProductList.get(0).getConsumerInformation().getAlcoholPercentage(), is(1.0));
+		assertNull( resultProductList.get(0).getConsumerInformation().getNumberOfServings());
+		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setAlcoholPercentage(null);
+		sapMessage = I0016MessageCreator.createBareMinimumI0016MessageWithNumberOfServing("8", "2");
+		resultProductList = i0016UpdateParser.parseMessage(sapMessage);
+		assertNull(resultProductList.get(0).getConsumerInformation().getAlcoholPercentage());
+		assertEquals( "4", resultProductList.get(0).getConsumerInformation().getNumberOfServings().toString());
+
+	}
+
 
 	private void assertValidOutputTax(List<Tax.OutputTax> outputTaxList) {
 		if (outputTaxList != null) {
@@ -1267,6 +1337,13 @@ public class I0016UpdateParserTest {
 		sapMessageOrderType.getPayload().getArticleHeader().getArticle().get(0).setOrderType(sapOrderType);
 		final List<Product> resultProductListOrderType = i0016UpdateParser.parseMessage(sapMessageOrderType);
 		assertEquals(expectedOrder, resultProductListOrderType.get(0).getGroups().getOrder());
+	}
+
+	private void validateOrderNotSet(final String sapOrderType, final ProductGroups.OrderType expectedOrder) {
+		final I0016Message sapMessageOrderType = I0016MessageCreator.createBareMinimumI0016Message();
+		sapMessageOrderType.getPayload().getArticleHeader().getArticle().get(0).setOrderType(sapOrderType);
+		final List<Product> resultProductListOrderType = i0016UpdateParser.parseMessage(sapMessageOrderType);
+		assertNull(resultProductListOrderType.get(0).getGroups());
 	}
 
 	@Test

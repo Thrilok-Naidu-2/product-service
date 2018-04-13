@@ -959,16 +959,16 @@ public class Product {
     public static class ConsumerInformation {
 
         @JsonProperty
-        private double alcoholPercentage;
+        private Double alcoholPercentage;
 
         @JsonProperty
         private Integer numberOfServings;
 
-        public double getAlcoholPercentage() {
+        public Double getAlcoholPercentage() {
             return alcoholPercentage;
         }
 
-        public void setAlcoholPercentage(final double alcoholPercentage) {
+        public void setAlcoholPercentage(final Double alcoholPercentage) {
             this.alcoholPercentage = alcoholPercentage;
         }
 
