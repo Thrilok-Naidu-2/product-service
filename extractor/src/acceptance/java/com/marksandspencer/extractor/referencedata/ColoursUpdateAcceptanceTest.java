@@ -6,31 +6,18 @@ import com.marksandspencer.extractor.domain.persistence.ColourDescription;
 import com.marksandspencer.extractor.domain.persistence.Product;
 import com.marksandspencer.extractor.domain.persistence.ProductEnums;
 import com.marksandspencer.extractor.domain.persistence.referencedata.ColourGroup;
-import com.marksandspencer.extractor.kafka.Listener;
 import com.marksandspencer.extractor.repository.ColourRepository;
-import com.marksandspencer.extractor.repository.ProductRepository;
-import com.marksandspencer.utils.files.FileUtils;
-import org.junit.After;
-import org.junit.BeforeClass;
-import org.junit.ClassRule;
 import org.junit.Test;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.autoconfigure.EnableAutoConfiguration;
 import org.springframework.data.mongodb.repository.MongoRepository;
-import org.springframework.kafka.core.DefaultKafkaProducerFactory;
-import org.springframework.kafka.core.KafkaTemplate;
-import org.springframework.kafka.test.rule.KafkaEmbedded;
-import org.springframework.kafka.test.utils.KafkaTestUtils;
 
 import java.util.List;
-import java.util.Map;
-import java.util.concurrent.TimeUnit;
 
 import static org.junit.Assert.assertEquals;
 
 @EnableAutoConfiguration
-public class ColoursUpdateAcceptanceTest extends AbstractReferenceDataAcceptanceTest<ColourGroup> {
+public class ColoursUpdateAcceptanceTest extends AbstractReferenceDataUpdateAcceptanceTest<ColourGroup> {
 
 	private static final String I0022_COLOUR_DEFAULT = "referencedata/update/colour/messages/I0022-colour-default.xml";
 
@@ -50,23 +37,6 @@ public class ColoursUpdateAcceptanceTest extends AbstractReferenceDataAcceptance
 
 	private static final String CHANGED_COLOUR_DESCRIPTION = "DARK LILAC 2";
 
-	@Value("${kafka.topic}")
-	private String topic;
-
-	@Value("${kafka.timeout}")
-	private int kafkaTimeout;
-
-	private static KafkaTemplate<Product, String> template;
-
-	@ClassRule
-	public static KafkaEmbedded embeddedKafka = new KafkaEmbedded(1, false);
-
-	@Autowired
-	private Listener productExtractor;
-
-	@Autowired
-	private ProductRepository productRepository;
-
 	@Autowired
     private ColourRepository colourRepository;
 
@@ -78,21 +48,6 @@ public class ColoursUpdateAcceptanceTest extends AbstractReferenceDataAcceptance
 	@Override
 	protected Class<ColourGroup[]> getReferenceDataArrayClass() {
 		return ColourGroup[].class;
-	}
-
-	@BeforeClass
-	public static void setupBeforeClass() {
-		System.setProperty("kafka.bootstrap-server", embeddedKafka.getBrokersAsString());
-		final Map<String, Object> senderProps = KafkaTestUtils.senderProps(embeddedKafka.getBrokersAsString());
-		final DefaultKafkaProducerFactory<Product, String> pf = new DefaultKafkaProducerFactory<>(senderProps);
-		template = new KafkaTemplate<>(pf);
-	}
-
-	@After
-	@Override
-	public void tearDown() {
-		super.tearDown();
-		productRepository.deleteAll();
 	}
 
 	@Test
@@ -138,20 +93,8 @@ public class ColoursUpdateAcceptanceTest extends AbstractReferenceDataAcceptance
 		assertEquals(descriptionText, colourDescriptionText);
 	}
 
-	private void sendAndAssertColourMessage(String messageFile, String expectedColoursFile) throws Exception {
-		sendAndProcessMqMessage(messageFile);
-		assertReferenceDataIsAs(expectedColoursFile);
-	}
-
-	private void sendProductMessage(String fileName) throws Exception {
-		final String fileContents = FileUtils.readFile(fileName);
-		putMessageOnKafka(fileContents);
-	}
-
-	private void putMessageOnKafka(final String message) throws InterruptedException {
-		template.send(topic, message);
-		productExtractor.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
-		productExtractor.resetLatch();
+	private void sendAndAssertColourMessage(String colourMessageFile, String expectedColoursFile) throws Exception {
+		sendAndAssertReferenceDataMessage(colourMessageFile, expectedColoursFile);
 	}
 
 }
