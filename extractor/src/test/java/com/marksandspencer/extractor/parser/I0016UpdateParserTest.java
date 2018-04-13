@@ -514,6 +514,12 @@ public class I0016UpdateParserTest {
 		assertEquals("Barcode type UPC is not matching the inputted barcode", barcodeMed, resultProductList.get(0).getBarcodes().get(ProductEnums.BarcodeType.UPC));
 	}
 
+	@Test
+	public void shouldNotSetSizeIfAllAttributesNotAvailable() {
+		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
+		List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
+		assertNull(resultProductList.get(0).getSize());
+	}
 
 	@Test
 	public void shouldGetPrimarySizeDescAndPosition() {
@@ -547,8 +553,8 @@ public class I0016UpdateParserTest {
 		when(referenceDataService.getPrimarySize(anyString(), anyString())).thenReturn(size);
 		when(referenceDataService.getSecondarySize(anyString(), anyString())).thenReturn(size);
 		List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
-		assertNull(resultProductList.get(0).getSize().getPrimarySizeDesc());
-		assertEquals(resultProductList.get(0).getSize().getPrimarySizePosition(), 0);
+		assertThat(resultProductList.get(0).getSize().getPrimarySizeDesc(), is(LoggingConstants.STRING_NOT_DEFINED));
+		assertEquals(resultProductList.get(0).getSize().getPrimarySizePosition(), LoggingConstants.INT_NOT_DEFINED);
 		assertThat(resultProductList.get(0).getSize().getSecondarySizeDesc(), is(SIZE_DESC_1));
 		assertThat(resultProductList.get(0).getSize().getSecondarySizePosition(), is(SIZE_POSITION_REF_DATA));
 
@@ -564,8 +570,8 @@ public class I0016UpdateParserTest {
 		when(referenceDataService.getPrimarySize(anyString(), anyString())).thenReturn(size);
 		when(referenceDataService.getSecondarySize(anyString(), anyString())).thenReturn(size);
 		List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
-		assertNull(resultProductList.get(0).getSize().getPrimarySizeDesc());
-		assertEquals(resultProductList.get(0).getSize().getPrimarySizePosition(), 0);
+		assertThat(resultProductList.get(0).getSize().getPrimarySizeDesc(), is(LoggingConstants.STRING_NOT_DEFINED));
+		assertEquals(resultProductList.get(0).getSize().getPrimarySizePosition(), LoggingConstants.INT_NOT_DEFINED);
 		assertThat(resultProductList.get(0).getSize().getSecondarySizeDesc(), is(SIZE_DESC_1));
 		assertThat(resultProductList.get(0).getSize().getSecondarySizePosition(), is(SIZE_POSITION_REF_DATA));
 
@@ -756,7 +762,7 @@ public class I0016UpdateParserTest {
 	public void shouldSetNotDefinedNonmappedCountry() {
 		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
 		final List<I0016Message.Site> demandPlanningList = new ArrayList<>();
-		final I0016Message.Site demandPlanning = new I0016Message.Site("Z000", "ACTIVE", "20171001", "2519", "WINES & DRINKS");
+		final I0016Message.Site demandPlanning = new I0016Message.Site("Z100", "ACTIVE", "20171001", "2519", "WINES & DRINKS");
 		demandPlanningList.add(demandPlanning);
 
 		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setSite(demandPlanningList);
@@ -765,6 +771,20 @@ public class I0016UpdateParserTest {
 
 		assertEquals(1, resultProductList.get(0).getDemandPlanning().size());
 		assertEquals("ND", resultProductList.get(0).getDemandPlanning().get(0).getCountry());
+	}
+
+	@Test
+	public void shouldNotSetDemandPlanningInvalidSite() {
+		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
+		final List<I0016Message.Site> demandPlanningList = new ArrayList<>(1);
+		final I0016Message.Site demandPlanning = new I0016Message.Site("Z200", "ACTIVE", "20171001", "2519", "WINES & DRINKS");
+		demandPlanningList.add(demandPlanning);
+
+		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setSite(demandPlanningList);
+
+		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
+
+		assertEquals(0, resultProductList.get(0).getDemandPlanning().size());
 	}
 
 	@Test
@@ -788,7 +808,7 @@ public class I0016UpdateParserTest {
 	public void shouldSaveSalesProfileNonDateNonStatus() {
 		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
 		final List<I0016Message.Site> demandPlanningList = new ArrayList<>();
-		final I0016Message.Site demandPlanning = new I0016Message.Site(null, null, "00000000", "2519", "WINES & DRINKS");
+		final I0016Message.Site demandPlanning = new I0016Message.Site("Z102", null, "00000000", "2519", "WINES & DRINKS");
 		demandPlanningList.add(demandPlanning);
 
 		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setSite(demandPlanningList);
@@ -1900,8 +1920,10 @@ public class I0016UpdateParserTest {
 	private I0016Message createSapMessageForPack(final String uomName) {
 		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
 		final List<I0016Message.Uom> list = I0016MessageCreator.createUomListForPack(uomName);
+		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setBaseUoM(DIS);
+		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setPoUoM(DIS);
 		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setUomList(list);
-		final I0016Message.FoodsTrayWeight foodsTrayWeight = I0016MessageCreator.createFoodTrayWeight();
+		final List<I0016Message.FoodsTrayWeight> foodsTrayWeight = I0016MessageCreator.createFoodTrayWeight();
 		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setFoodsTrayWeight(foodsTrayWeight);
 		return sapMessage;
 	}
