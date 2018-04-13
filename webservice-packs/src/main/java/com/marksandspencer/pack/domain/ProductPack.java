@@ -10,6 +10,8 @@ import org.springframework.data.mongodb.core.mapping.Document;
 
 import java.util.List;
 
+import static com.marksandspencer.pack.domain.ProductPackEnums.TradeItemFormat;
+
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @Document(collection = "#{applicationConfig.getPackCollectionName()}")
 public class ProductPack {
@@ -22,7 +24,7 @@ public class ProductPack {
     private String productId;
 
     @JsonProperty
-    private ProductPackEnums.TradeItemFormat tradeItemFormat;
+    private TradeItemFormat tradeItemFormat;
 
     @JsonProperty
     private int quantityUnits;
@@ -47,11 +49,11 @@ public class ProductPack {
         this.productId = productId;
     }
 
-    public ProductPackEnums.TradeItemFormat getTradeItemFormat() {
+    public TradeItemFormat getTradeItemFormat() {
         return tradeItemFormat;
     }
 
-    public void setTradeItemFormat(final ProductPackEnums.TradeItemFormat tradeItemFormat) {
+    public void setTradeItemFormat(final TradeItemFormat tradeItemFormat) {
         this.tradeItemFormat = tradeItemFormat;
     }
 

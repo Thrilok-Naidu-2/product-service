@@ -9,6 +9,8 @@ import com.netflix.hystrix.Hystrix;
 import io.restassured.RestAssured;
 import io.restassured.config.RestAssuredConfig;
 import io.restassured.config.SSLConfig;
+import io.restassured.http.ContentType;
+import io.restassured.response.ValidatableResponse;
 import org.junit.After;
 import org.junit.AfterClass;
 import org.junit.Before;
@@ -22,9 +24,14 @@ import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.context.junit4.SpringRunner;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 import static io.restassured.RestAssured.basic;
+import static io.restassured.RestAssured.given;
+import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInClasspath;
+import static org.apache.http.HttpStatus.SC_OK;
 import static org.hamcrest.Matchers.is;
 import static org.junit.Assert.assertThat;
 import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
@@ -39,9 +46,9 @@ public class ProductPackAcceptanceTest {
 
     private static final String PATH = "/api/packs/";
 
-    private static final String PRODUCT_PACKS_PATH = "v1/details/productId/";
+    private static final String PRODUCT_PACKS_PATH = "v1/details";
 
-    private static final List<ProductPack> DEFAULT_PRODUCT_PACK = ProductPackFactory.getProductPacksList();
+    private static final String PARAMETER_PRODUCT_ID = "productId";
 
     private static final String CONTRACT_RAML_PATH = "contract/raml";
 
@@ -52,6 +59,19 @@ public class ProductPackAcceptanceTest {
     private final RestAssuredConfig validationConfig = RestAssured.config().sslConfig(new SSLConfig().relaxedHTTPSValidation());
 
     private List<ProductPack> newlyCreatedProductPacks;
+
+    private Map<String, Object> parameters = new HashMap<>();
+
+    private static final String PACK_ID_PATH = "packs[0].packID";
+
+    private static final String PACK_VERSION_PATH = "packs[0].packVersion[0].version";
+
+    private static final String TRADE_ITEM_FORMAT_PATH = "packs[0].tradeItemFormat";
+
+    private static final String PRODUCT_ID_PATH = "packs[0].productId";
+
+    private static final String QUANTITY_UNITS_PATH = "packs[0].quantityUnits";
+
 
     @Autowired
     private ProductPackRepository productPackRepository;
@@ -95,23 +115,49 @@ public class ProductPackAcceptanceTest {
     }
 
 
-   /* @Test
-    public void shouldGetProductPacksByProductId(){
+    @Test
+    public void shouldGetPacksByProductId() {
 
-        final String path = baseUrl + port + productServiceUri + PRODUCT_PACKS_PATH + PRODUCT_ID;
+        withParameter(PARAMETER_PRODUCT_ID, PRODUCT_ID);
 
-        when(mockService.getProductPacksByProductId(eq(PRODUCT_ID))).thenReturn(DEFAULT_PRODUCT_PACK);
+        assertResponseHasProductPacks();
 
-        given()
-                .config(VALIDATION_CONFIG)
-                .contentType(ContentType.JSON)
-                .get(path)
-        .then()
-                .statusCode(SC_OK)
-                .body(matchesJsonSchemaInClasspath(PRODUCT_PACKS_200_SCHEMA_JSON));
+    }
 
-        verify(mockService, times(1)).getProductPacksByProductId(eq(PRODUCT_ID));
-    }*/
+    private void withParameter(final String parameterName, final Object value) {
+
+        parameters.put(parameterName, value);
+    }
+
+    private void assertResponseHasProductPacks() {
+
+        final ValidatableResponse response = searchAndAssertSuccess(parameters);
+        assertResponseContainsProductPack(response);
+    }
+
+    private ValidatableResponse searchAndAssertSuccess(final Map<String, ?> parametersMap) {
+        return
+               given()
+                       .config(validationConfig)
+                       .contentType(ContentType.JSON)
+                       .queryParams(parametersMap)
+               .when()
+                       .get(getDetailsPath())
+               .then()
+                       .statusCode(SC_OK)
+                       .body(matchesJsonSchemaInClasspath(PRODUCT_PACKS_200_SCHEMA_JSON));
+
+    }
+
+    private void assertResponseContainsProductPack(final ValidatableResponse response) {
+
+        response.body(PACK_ID_PATH, is(newlyCreatedProductPacks.get(0).getPackID()));
+        response.body(PRODUCT_ID_PATH, is(newlyCreatedProductPacks.get(0).getProductId()));
+        response.body(PACK_VERSION_PATH, is(newlyCreatedProductPacks.get(0).getPackVersion().get(0).getVersion()));
+        response.body(TRADE_ITEM_FORMAT_PATH, is(newlyCreatedProductPacks.get(0).getTradeItemFormat().value()));
+        response.body(QUANTITY_UNITS_PATH, is(newlyCreatedProductPacks.get(0).getQuantityUnits()));
+
+    }
 
     private void buildTestSetUp() {
 

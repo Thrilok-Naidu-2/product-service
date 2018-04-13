@@ -55,7 +55,7 @@ public class StackTest {
 
     private static final String PATH_ID = "id/";
 
-    private static final String PACK_PATH_ID = "packs/listing/id/";
+    private static final String PACK_PATH_ID = "/api/packs/v1/details";
 
     private static final String PACK_ID = "packId";
 
