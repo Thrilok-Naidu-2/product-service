@@ -917,6 +917,28 @@
               }
             }
           }
+        },
+        "properties": {
+          "description": "additional properties of a product",
+          "type": "object",
+          "properties": {
+            "boxedHanging": {
+              "description": "Defines whether the product is purchased boxed or hanging. Mapped from I0016/Article/TransportationGroup -  Z001= Boxed, Z002= Hanging, Z003 = FreightBoxStandardHanging, Z004 = StandardBoxDisplayHanging, Z005 = Foods",
+              "type": "string",
+              "enum": [
+                "Foods",
+                "StandardBoxDisplayHanging",
+                "FreightBoxStandardHanging",
+                "Boxed",
+                "Hanging",
+                "NotDefined"
+              ]
+            },
+            "customMade": {
+              "description": "Defines whether the product has been custom made for customer. True implies it is custom made. mapped from I0016/Article/CustomMadeInd",
+              "type": "boolean"
+            }
+          }
         }
       }
     }
@@ -1026,6 +1048,9 @@
         },
         "suppliers": {
           "$ref": "#/definitions/product/definitions/suppliers"
+        },
+        "properties": {
+          "$ref": "#/definitions/product/definitions/properties"
         }
       },
       "required": [

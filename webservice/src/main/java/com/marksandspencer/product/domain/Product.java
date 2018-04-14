@@ -59,7 +59,8 @@ import java.util.List;
         "freshChilled",
         "suspendedDate",
         "customs",
-        "suppliers"
+        "suppliers",
+        "properties"
         })
 /*
  The @Field annotations are the field names in the Mongo database we want to interact with.
@@ -182,6 +183,9 @@ public class Product {
     @JsonProperty
     @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
     private List<Pack> pack;
+
+    @JsonProperty
+    private ProductProperties properties;
 
     public List<Pack> getPack() {
         return pack;
@@ -456,6 +460,14 @@ public class Product {
         this.suppliers = suppliers;
     }
 
+    public ProductProperties getProperties() {
+        return properties;
+    }
+
+    public void setProperties(ProductProperties properties) {
+        this.properties = properties;
+    }
+
     @Override
     public boolean equals(final Object o) {
         if (this == o) {
@@ -502,6 +514,7 @@ public class Product {
                 .append(legacySize, product.legacySize)
                 .append(colours, product.colours)
                 .append(suppliers, product.suppliers)
+                .append(properties, product.properties)
                 .isEquals();
     }
 
@@ -541,6 +554,7 @@ public class Product {
                 .append(legacySize)
                 .append(colours)
                 .append(suppliers)
+                .append(properties)
                 .toHashCode();
     }
 
@@ -580,6 +594,7 @@ public class Product {
                 + ", legacySize" + legacySize + '\''
                 + ", colours" + colours + '\''
                 + ", suppliers=" + suppliers + '\''
+                + ", properties=" + properties + '\''
                 + '}';
     }
 
