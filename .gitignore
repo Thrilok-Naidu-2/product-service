@@ -34,8 +34,11 @@ npm-debug.log
 /infra/concourse/gpg-public.key
 /infra/concourse/gpg_private.key
 /extractor/gradle.properties
+/extractor-packs/gradle.properties
+/extractor-packs/build/*
 /dataextract/gradle.properties
 /dataextract/build/*
+/dataextract-packs/build/*
 dataextract-supplychain/gradle.properties
 dataextract-supplychain/build/*
 classes
@@ -44,8 +47,10 @@ stackTest/build
 /infra/k8s/staging-kubeconfig.yaml
 /infra/k8s/prod-kubeconfig.yaml
 /extractor/src/main/resources/application-credentials.yml
+/extractor-packs/src/main/resources/application-credentials.yml
 /webservice/src/main/resources/application-credentials.yml
 /dataextract/src/main/resources/application-credentials.yml
+/dataextract-packs/src/main/resources/application-credentials.yml
 /dataextract-supplychain/src/main/resources/application-credentials.yml
 /stackTest/src/stackTest/resources/application-credentials.yml
 api-console/bower_components
