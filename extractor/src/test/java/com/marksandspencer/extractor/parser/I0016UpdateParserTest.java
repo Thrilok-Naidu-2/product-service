@@ -512,6 +512,12 @@ public class I0016UpdateParserTest {
 		assertEquals("Barcode type UPC is not matching the inputted barcode", barcodeMed, resultProductList.get(0).getBarcodes().get(ProductEnums.BarcodeType.UPC));
 	}
 
+	@Test
+	public void shouldNotSetSizeIfAllAttributesNotAvailable() {
+		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
+		List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
+		assertNull(resultProductList.get(0).getSize());
+	}
 
 	@Test
 	public void shouldGetPrimarySizeDescAndPosition() {
@@ -545,8 +551,8 @@ public class I0016UpdateParserTest {
 		when(referenceDataService.getPrimarySize(anyString(), anyString())).thenReturn(size);
 		when(referenceDataService.getSecondarySize(anyString(), anyString())).thenReturn(size);
 		List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
-		assertNull(resultProductList.get(0).getSize().getPrimarySizeDesc());
-		assertEquals(resultProductList.get(0).getSize().getPrimarySizePosition(), 0);
+		assertThat(resultProductList.get(0).getSize().getPrimarySizeDesc(), is(LoggingConstants.STRING_NOT_DEFINED));
+		assertEquals(resultProductList.get(0).getSize().getPrimarySizePosition(), LoggingConstants.INT_NOT_DEFINED);
 		assertThat(resultProductList.get(0).getSize().getSecondarySizeDesc(), is(SIZE_DESC_1));
 		assertThat(resultProductList.get(0).getSize().getSecondarySizePosition(), is(SIZE_POSITION_REF_DATA));
 
@@ -562,8 +568,8 @@ public class I0016UpdateParserTest {
 		when(referenceDataService.getPrimarySize(anyString(), anyString())).thenReturn(size);
 		when(referenceDataService.getSecondarySize(anyString(), anyString())).thenReturn(size);
 		List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
-		assertNull(resultProductList.get(0).getSize().getPrimarySizeDesc());
-		assertEquals(resultProductList.get(0).getSize().getPrimarySizePosition(), 0);
+		assertThat(resultProductList.get(0).getSize().getPrimarySizeDesc(), is(LoggingConstants.STRING_NOT_DEFINED));
+		assertEquals(resultProductList.get(0).getSize().getPrimarySizePosition(), LoggingConstants.INT_NOT_DEFINED);
 		assertThat(resultProductList.get(0).getSize().getSecondarySizeDesc(), is(SIZE_DESC_1));
 		assertThat(resultProductList.get(0).getSize().getSecondarySizePosition(), is(SIZE_POSITION_REF_DATA));
 
