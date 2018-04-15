@@ -60,15 +60,12 @@ public class DataExtractUtilsTest {
     }
 
     @Test
-    @Ignore
     public void mergeJsonArrayChunkFiles() throws IOException {
 
         String tempfile1Path = createTempFileWithContent(TEST_TEXT_1);
         String tempfile2Path = createTempFileWithContent(TEST_TEXT_2);
 
         String mergedFilePath = dataExtractUtils.mergeJsonArrayChunkFiles(asList(tempfile1Path, tempfile2Path));
-
-//        String unzippedFilePath = unZipFile(mergedFilePath);
 
         assertFileContent(mergedFilePath, MERGED_TEST_TEXT);
 
@@ -79,14 +76,11 @@ public class DataExtractUtilsTest {
     }
 
     @Test
-    @Ignore
     public void mergeSingleChunk() throws IOException {
 
         String tempfile1Path = createTempFileWithContent(TEST_TEXT_1);
 
         String mergedFilePath = dataExtractUtils.mergeJsonArrayChunkFiles(asList(tempfile1Path));
-
-//        String unzippedFilePath = unZipFile(mergedFilePath);
 
         assertFileContent(mergedFilePath, TEST_TEXT_1);
 
@@ -96,7 +90,6 @@ public class DataExtractUtilsTest {
     }
 
     @Test
-    @Ignore
     public void mergeAndCompressJsonArrayChunkFiles() throws IOException {
 
         String tempfile1Path = createTempFileWithContent(TEST_TEXT_1);
