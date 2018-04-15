@@ -11,6 +11,7 @@ import com.marksandspencer.extractor.domain.persistence.Product;
 import com.marksandspencer.extractor.domain.persistence.ProductEnums;
 import com.marksandspencer.extractor.domain.persistence.ProductGroups;
 import com.marksandspencer.extractor.domain.persistence.ProductGroups.OrderType;
+import com.marksandspencer.extractor.domain.persistence.ProductProperties;
 import com.marksandspencer.extractor.domain.persistence.ProductRestrictions;
 import com.marksandspencer.extractor.domain.persistence.ProductSeason;
 import com.marksandspencer.extractor.domain.persistence.StoreDisplaySales;

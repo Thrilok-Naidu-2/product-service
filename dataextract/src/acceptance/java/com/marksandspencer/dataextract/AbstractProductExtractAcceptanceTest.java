@@ -292,8 +292,6 @@ public abstract class AbstractProductExtractAcceptanceTest {
                 InputStreamReader reader = new InputStreamReader(gzis);
                 BufferedReader in = new BufferedReader(reader)
         ) {
-
-
             String read;
             while ((read = in.readLine()) != null) {
                 content = content + read;

@@ -11,7 +11,6 @@ import org.junit.Before;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.mockito.InOrder;
-import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.runners.MockitoJUnitRunner;
 
@@ -37,7 +36,10 @@ public class AsyncExtractorTest {
     private ProductRepository productRepository;
 
     @Mock
-    private BlobManager blobManager;
+    private BlobManager blobManagerJson;
+
+    @Mock
+    private BlobManager blobManagerZipped;
 
     @Mock
     private ExtractUtility extractUtility;
@@ -45,7 +47,6 @@ public class AsyncExtractorTest {
     @Mock
     private DataExtractStatusHelper statusHelper;
 
-    @InjectMocks
     private AsyncExtractor asyncExtractor;
 
     private List<Product> products;
@@ -53,6 +54,7 @@ public class AsyncExtractorTest {
     @Before
     public void setup() {
         products = asList(ProductFactory.getDefaultProduct());
+        asyncExtractor = new AsyncExtractor(productRepository, blobManagerJson, blobManagerZipped, extractUtility, statusHelper);
     }
 
     @Test
@@ -62,9 +64,9 @@ public class AsyncExtractorTest {
 
         asyncExtractor.startDataExtractAsync();
 
-        final InOrder inOrder = inOrder(blobManager, statusHelper);
+        final InOrder inOrder = inOrder(blobManagerJson, statusHelper);
 
-        inOrder.verify(blobManager, times(1)).uploadFile(JSON_FILE_PATH);
+        inOrder.verify(blobManagerJson, times(1)).uploadFile(JSON_FILE_PATH);
         inOrder.verify(statusHelper, times(1)).setExtractionStatus(COMPLETED);
     }
 
@@ -79,7 +81,7 @@ public class AsyncExtractorTest {
             //nop
         }
 
-        verify(blobManager, never()).uploadFile(anyString());
+        verify(blobManagerJson, never()).uploadFile(anyString());
         verify(statusHelper, times(1)).setExtractionStatus(FAILED);
     }
 
