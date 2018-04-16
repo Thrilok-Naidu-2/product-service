@@ -43,12 +43,16 @@ public abstract class SizeCache<T extends SizeCategory>  implements ApplicationL
 
     @Override
     public void refresh() {
+        logger.info("Refreshing cache.");
+
         try {
             List<T> sizeCategories = sizeRepository.findAll();
             if (notEmptyCollection(sizeCategories)) {
                 List<SizeRange> ranges = sizeCategories.parallelStream().flatMap(this::getRanges).collect(toList());
                 final Map<SizeCacheKey, Size> sizeInfo = reconstructRangeWithSizes(ranges);
                 sizeDetails = sizeInfo;
+
+                logger.info("Cache refreshed.");
             } else {
                 logger.error("No Size data is found to load/reload the cache");
             }

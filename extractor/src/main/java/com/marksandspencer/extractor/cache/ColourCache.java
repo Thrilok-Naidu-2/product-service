@@ -44,6 +44,8 @@ public class ColourCache implements ApplicationListener<ApplicationReadyEvent>, 
 
     @Override
     public void refresh() {
+        logger.info("Refreshing cache.");
+
         try {
             List<ColourGroup> colourGroups = colourRepository.findAll();
             if (notEmptyCollection(colourGroups)) {
@@ -52,6 +54,8 @@ public class ColourCache implements ApplicationListener<ApplicationReadyEvent>, 
                 HashMap<String, Colour> colourInfo = new HashMap<>();
                 colours.forEach(colour -> colourInfo.put(colour.getCode(), colour));
                 colourDetails = colourInfo;
+
+                logger.info("Cache refreshed.");
             } else {
                 logger.error("No Colour Group data is found to load/reload the cache");
             }
