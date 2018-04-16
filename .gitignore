@@ -37,6 +37,7 @@ npm-debug.log
 /extractor-packs/gradle.properties
 /extractor-packs/build/*
 /dataextract/gradle.properties
+/dataextract-packs/gradle.properties
 /dataextract/build/*
 /dataextract-packs/build/*
 dataextract-supplychain/gradle.properties
