@@ -67,8 +67,6 @@ public class DataExtractUtilsTest {
 
         String mergedFilePath = dataExtractUtils.mergeJsonArrayChunkFiles(asList(tempfile1Path, tempfile2Path));
 
-//        String unzippedFilePath = unZipFile(mergedFilePath);
-
         assertFileContent(mergedFilePath, MERGED_TEST_TEXT);
 
         //cleanup
@@ -83,8 +81,6 @@ public class DataExtractUtilsTest {
         String tempfile1Path = createTempFileWithContent(TEST_TEXT_1);
 
         String mergedFilePath = dataExtractUtils.mergeJsonArrayChunkFiles(asList(tempfile1Path));
-
-//        String unzippedFilePath = unZipFile(mergedFilePath);
 
         assertFileContent(mergedFilePath, TEST_TEXT_1);
 

@@ -34,6 +34,8 @@ public class DataExtractControllerTest {
 
     private static final String SAS_TEST_URL = "https://sastesturl";
 
+    private static final String SAS_ZIPPED_TEST_URL = "https://sastesturlzipped";
+
     private static final HttpStatus ANY_STATUS_CODE = HttpStatus.ACCEPTED;
 
     private static final int HTTP_CODE_INTERNAL_SERVER_ERROR = 500;
@@ -42,7 +44,7 @@ public class DataExtractControllerTest {
 
     private static final String TEST_EXCEPTION_MESSAGE = "TestException";
 
-    private static final OngoingResponse DUMMY_RESPONSE = new OngoingResponse(STARTED, SAS_TEST_URL, CURRENT_TIME, EXPECTED_AT);
+    private static final OngoingResponse DUMMY_RESPONSE = new OngoingResponse(STARTED, SAS_TEST_URL, SAS_ZIPPED_TEST_URL, CURRENT_TIME, EXPECTED_AT);
 
     private static final ErrorResponse ERROR_RESPONSE = new ErrorResponse(TEST_EXCEPTION_MESSAGE);
 
@@ -81,7 +83,7 @@ public class DataExtractControllerTest {
     public void shouldReturnErrorMessageForException() throws Exception {
         final Throwable throwable = new NullPointerException(TEST_EXCEPTION_MESSAGE);
         when(dataExtractService.extractData()).thenThrow(throwable);
-        when(responseBuilder.createErrorReponse(throwable)).thenReturn(ERROR_RESPONSE);
+        when(responseBuilder.createErrorResponse(throwable)).thenReturn(ERROR_RESPONSE);
 
         mockMvc
                 .perform(get(PRODUCTS_DATAEXTRACT_PATH))

@@ -10,6 +10,7 @@ import com.marksandspencer.dataextract.domain.response.OngoingResponse;
 import com.marksandspencer.dataextract.helper.ExtractTimeUtils;
 import org.apache.commons.lang3.NotImplementedException;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Component;
 
@@ -20,12 +21,17 @@ public class ResponseBuilder {
 
     private final ExtractTimeUtils extractTimeUtils;
 
-    private final BlobManager blobManager;
+    private final BlobManager blobManagerJson;
+
+    private final BlobManager blobManagerZipped;
 
     @Autowired
-    public ResponseBuilder(final ExtractTimeUtils extractTimeUtils, final BlobManager blobManager) {
+    public ResponseBuilder(final ExtractTimeUtils extractTimeUtils,
+                           @Qualifier(value = "blobManagerJson") final BlobManager blobManagerJson,
+                           @Qualifier(value = "blobManagerZipped") final BlobManager blobManagerZipped) {
         this.extractTimeUtils = extractTimeUtils;
-        this.blobManager = blobManager;
+        this.blobManagerJson = blobManagerJson;
+        this.blobManagerZipped = blobManagerZipped;
     }
 
     public DataExtractResponse createResponse(final DataExtractStatus dataExtractStatus) {
@@ -34,15 +40,15 @@ public class ResponseBuilder {
 
         switch (extractStatus) {
             case STARTED: {
-                return createStartedReponse(dataExtractStatus);
+                return createStartedResponse(dataExtractStatus);
             }
 
             case IN_PROGRESS: {
-                return createInProgressReponse(dataExtractStatus);
+                return createInProgressResponse(dataExtractStatus);
             }
 
             case COMPLETED: {
-                return createCompletedReponse(dataExtractStatus);
+                return createCompletedResponse(dataExtractStatus);
             }
 
             case FAILED: {
@@ -84,43 +90,47 @@ public class ResponseBuilder {
 
     }
 
-    private OngoingResponse createStartedReponse(final DataExtractStatus dataExtractStatus) {
+    private OngoingResponse createStartedResponse(final DataExtractStatus dataExtractStatus) {
 
-        return createOngoingReponse(dataExtractStatus, ExtractStatus.STARTED);
+        return createOngoingResponse(dataExtractStatus, ExtractStatus.STARTED);
     }
 
-    private OngoingResponse createInProgressReponse(final DataExtractStatus dataExtractStatus) {
+    private OngoingResponse createInProgressResponse(final DataExtractStatus dataExtractStatus) {
 
-        return createOngoingReponse(dataExtractStatus, ExtractStatus.IN_PROGRESS);
+        return createOngoingResponse(dataExtractStatus, ExtractStatus.IN_PROGRESS);
     }
 
-    private OngoingResponse createOngoingReponse(final DataExtractStatus dataExtractStatus, final ExtractStatus extractStatus) {
+    private OngoingResponse createOngoingResponse(final DataExtractStatus dataExtractStatus, final ExtractStatus extractStatus) {
         final Instant startedAt = dataExtractStatus.getExtractTime();
 
         final Instant expectedAt = extractTimeUtils.getExpectedTime(startedAt);
 
-        final OngoingResponse response = new OngoingResponse(extractStatus, getSasUrl(), startedAt, expectedAt);
+        final OngoingResponse response = new OngoingResponse(extractStatus, getSasUrl(), getZippedSasUrl(), startedAt, expectedAt);
 
         return response;
     }
 
-    private CompletedResponse createCompletedReponse(final DataExtractStatus dataExtractStatus) {
+    private CompletedResponse createCompletedResponse(final DataExtractStatus dataExtractStatus) {
 
         final Instant createdAt = dataExtractStatus.getExtractTime();
 
         final Instant expiresAt = extractTimeUtils.getExpiryTime(createdAt);
 
-        final CompletedResponse response = new CompletedResponse(ExtractStatus.COMPLETED, getSasUrl(), createdAt, expiresAt);
+        final CompletedResponse response = new CompletedResponse(ExtractStatus.COMPLETED, getSasUrl(), getZippedSasUrl(), createdAt, expiresAt);
 
         return response;
     }
 
-    public ErrorResponse createErrorReponse(final Throwable throwable) {
+    public ErrorResponse createErrorResponse(final Throwable throwable) {
         return new ErrorResponse(throwable.getMessage());
     }
 
     private String getSasUrl() {
-        return blobManager.getSharedAccessSignatureUriWithPolicy();
+        return blobManagerJson.getSharedAccessSignatureUriWithPolicy();
+    }
+
+    private String getZippedSasUrl() {
+        return blobManagerZipped.getSharedAccessSignatureUriWithPolicy();
     }
 
 }

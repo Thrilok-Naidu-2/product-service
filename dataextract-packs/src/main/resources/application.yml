@@ -50,7 +50,7 @@ storage:
     resourceContext:
       productPackExtract:
         storageAccessPolicyName: productPackExtractSasPolicy
-        containerName:  productextracts
+        containerName:  productPackExtracts
         blobName: productpack.json
         blobNameZipped: productpack.json.gz
 
@@ -100,7 +100,7 @@ storage:
   blob:
     resourceContext:
       productPackExtract:
-        containerName: stage-productextracts
+        containerName: stage-productPackExtracts
 
 security:
   azureConn: true
@@ -125,7 +125,7 @@ storage:
   blob:
     resourceContext:
       productPackExtract:
-        containerName: dev-productextracts
+        containerName: dev-productPackExtracts
 
 security:
   azureConn: true
@@ -150,7 +150,7 @@ storage:
   blob:
     resourceContext:
       productPackExtract:
-        containerName: prod-productextracts
+        containerName: prod-productPackExtracts
 
 security:
   azureConn: true
