@@ -30,6 +30,10 @@ public class SecondarySizeUpdateAcceptanceTest extends AbstractReferenceDataUpda
 
 	private static final String CHANGED_SIZE_DESCRIPTION = "1.27";
 
+	private static final int DEFAULT_SIZE_POSITION = 2;
+
+	private static final int CHANGED_SIZE_POSITION = 22;
+
 	@Autowired
 	private SecondarySizeRepository secondarySizeRepository;
 
@@ -50,24 +54,28 @@ public class SecondarySizeUpdateAcceptanceTest extends AbstractReferenceDataUpda
 
 		sendProductMessage(I0016_PRODUCT_DEFAULT);
 
-		assertSecondarySizeDescriptionForDefaultProduct(DEFAULT_SIZE_DESCRIPTION);
+		assertSecondarySizeDescriptionForDefaultProduct(DEFAULT_SIZE_POSITION, DEFAULT_SIZE_DESCRIPTION);
 
 		//Sending the new values in new reference data message
 		sendAndAssertReferenceDataMessage(I0022_SECONDARY_SIZE_CHANGED_DESCRIPTION, RESULT_SECONDARY_SIZE_CHANGED_DESCRIPTION);
 
 		//Product should not be updated yet
-		assertSecondarySizeDescriptionForDefaultProduct(DEFAULT_SIZE_DESCRIPTION);
+		assertSecondarySizeDescriptionForDefaultProduct(DEFAULT_SIZE_POSITION, DEFAULT_SIZE_DESCRIPTION);
 
 		//But should be updated when processing the next product message
 		sendProductMessage(I0016_PRODUCT_DEFAULT);
 
-		assertSecondarySizeDescriptionForDefaultProduct(CHANGED_SIZE_DESCRIPTION);
+		assertSecondarySizeDescriptionForDefaultProduct(CHANGED_SIZE_POSITION, CHANGED_SIZE_DESCRIPTION);
 	}
 
-	private void assertSecondarySizeDescriptionForDefaultProduct(String descriptionText) {
+	private void assertSecondarySizeDescriptionForDefaultProduct(int position, String descriptionText) {
 		Product defaultProduct = productRepository.findOne(DEFAULT_PRODUCT_ID);
 
 		Product.Size size = defaultProduct.getSize();
+
+		int secondarySizePosition = size.getSecondarySizePosition();
+
+		assertEquals(position, secondarySizePosition);
 
 		String secondarySizeDesc = size.getSecondarySizeDesc();
 

@@ -114,7 +114,7 @@
                             <OBJ_NAME>1.27</OBJ_NAME>
                             <CSTFLD02>ZP</CSTFLD02>
                             <CSTFLD03>02</CSTFLD03>
-                            <CSTFLD04>02</CSTFLD04>
+                            <CSTFLD04>022</CSTFLD04>
                             <Z1MD_W1RFOBJT SEGMENT="1">
                                 <APP_ID>02</APP_ID>
                                 <HIER_ID>0G</HIER_ID>

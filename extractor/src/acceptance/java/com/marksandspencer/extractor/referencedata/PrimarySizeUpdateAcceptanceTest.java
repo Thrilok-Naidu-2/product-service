@@ -30,6 +30,10 @@ public class PrimarySizeUpdateAcceptanceTest extends AbstractReferenceDataUpdate
 
 	private static final String CHANGED_SIZE_DESCRIPTION = "5FT2";
 
+	private static final int DEFAULT_SIZE_POSITION = 3;
+
+	private static final int CHANGED_SIZE_POSITION = 32;
+
 	@Autowired
 	private PrimarySizeRepository primarySizeRepository;
 
@@ -50,28 +54,33 @@ public class PrimarySizeUpdateAcceptanceTest extends AbstractReferenceDataUpdate
 
 		sendProductMessage(I0016_PRODUCT_DEFAULT);
 
-		assertPrimarySizeDescriptionForDefaultProduct(DEFAULT_SIZE_DESCRIPTION);
+		assertPrimarySizeDescriptionForDefaultProduct(DEFAULT_SIZE_POSITION, DEFAULT_SIZE_DESCRIPTION);
 
 		//Sending the new values in new reference data message
 		sendAndAssertReferenceDataMessage(I0022_PRIMARY_SIZE_CHANGED_DESCRIPTION, RESULT_PRIMARY_SIZE_CHANGED_DESCRIPTION);
 
 		//Product should not be updated yet
-		assertPrimarySizeDescriptionForDefaultProduct(DEFAULT_SIZE_DESCRIPTION);
+		assertPrimarySizeDescriptionForDefaultProduct(DEFAULT_SIZE_POSITION, DEFAULT_SIZE_DESCRIPTION);
 
 		//But should be updated when processing the next product message
 		sendProductMessage(I0016_PRODUCT_DEFAULT);
 
-		assertPrimarySizeDescriptionForDefaultProduct(CHANGED_SIZE_DESCRIPTION);
+		assertPrimarySizeDescriptionForDefaultProduct(CHANGED_SIZE_POSITION, CHANGED_SIZE_DESCRIPTION);
 	}
 
-	private void assertPrimarySizeDescriptionForDefaultProduct(String descriptionText) {
+	private void assertPrimarySizeDescriptionForDefaultProduct(int position, String descriptionText) {
 		Product defaultProduct = productRepository.findOne(DEFAULT_PRODUCT_ID);
 
 		Product.Size size = defaultProduct.getSize();
 
+		int primarySizePosition = size.getPrimarySizePosition();
+
+		assertEquals(position, primarySizePosition);
+
 		String primarySizeDesc = size.getPrimarySizeDesc();
 
 		assertEquals(descriptionText, primarySizeDesc);
+
 	}
 
 }

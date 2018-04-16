@@ -335,7 +335,7 @@
                             <OBJ_NAME>5FT2</OBJ_NAME>
                             <CSTFLD02>ZC</CSTFLD02>
                             <CSTFLD03>03</CSTFLD03>
-                            <CSTFLD04>03</CSTFLD04>
+                            <CSTFLD04>032</CSTFLD04>
                             <Z1MD_W1RFOBJT SEGMENT="1">
                                 <APP_ID>02</APP_ID>
                                 <HIER_ID>03</HIER_ID>
