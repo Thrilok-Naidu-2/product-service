@@ -59,7 +59,7 @@
                 <DocSheetsNo>000</DocSheetsNo>
                 <PurchValueKey>3</PurchValueKey>
                 <NetWeight>1.000</NetWeight>
-                <TransportationGroup>Z001</TransportationGroup>
+                <TransportationGroup>Z002</TransportationGroup>
                 <QtyGRSlips>0.000</QtyGRSlips>
                 <Season>SP10</Season>
                 <AllowedPackWeight>0.000</AllowedPackWeight>
@@ -135,7 +135,7 @@
                 <LicensedCharacter>00</LicensedCharacter>
                 <CustomsDutyPrefInd>N</CustomsDutyPrefInd>
                 <MASRange>000</MASRange>
-                <CustomMadeInd />
+                <CustomMadeInd>x</CustomMadeInd>
                 <DesignRefNo />
                 <FlowLineInd>X</FlowLineInd>
                 <CustomsDutyGrp>0.0</CustomsDutyGrp>
@@ -668,7 +668,7 @@
                 <DocSheetsNo>000</DocSheetsNo>
                 <PurchValueKey>3</PurchValueKey>
                 <NetWeight>1.000</NetWeight>
-                <TransportationGroup>Z001</TransportationGroup>
+                <TransportationGroup>Z002</TransportationGroup>
                 <QtyGRSlips>0.000</QtyGRSlips>
                 <Season>SP10</Season>
                 <AllowedPackWeight>0.000</AllowedPackWeight>
@@ -746,7 +746,7 @@
                 <LicensedCharacter>00</LicensedCharacter>
                 <CustomsDutyPrefInd>N</CustomsDutyPrefInd>
                 <MASRange>000</MASRange>
-                <CustomMadeInd />
+                <CustomMadeInd>X</CustomMadeInd>
                 <DesignRefNo />
                 <FlowLineInd>X</FlowLineInd>
                 <CustomsDutyGrp>0.0</CustomsDutyGrp>

@@ -256,6 +256,12 @@ public class I0016Message {
         @XStreamImplicit(itemFieldName = "Vendor")
         private List<Vendor> vendorList;
 
+        @XStreamAlias("TransportationGroup")
+        private String transportationGroup;
+
+        @XStreamAlias("CustomMadeInd")
+        private String customMadeInd;
+
         public String getOrderType() {
             return orderType;
         }
@@ -582,6 +588,22 @@ public class I0016Message {
 
         public void setVendorList(final List<Vendor> vendorList) {
             this.vendorList = vendorList;
+        }
+
+        public String getTransportationGroup() {
+            return transportationGroup;
+        }
+
+        public void setTransportationGroup(String transportationGroup) {
+            this.transportationGroup = transportationGroup;
+        }
+
+        public String getCustomMadeInd() {
+            return customMadeInd;
+        }
+
+        public void setCustomMadeInd(String customMadeInd) {
+            this.customMadeInd = customMadeInd;
         }
     }
 

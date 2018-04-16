@@ -271,5 +271,9 @@
         }
       ]
     }
-  ]
+  ],
+  "properties": {
+    "boxedHanging": "Boxed",
+    "customMade": false
+  }
 }

@@ -38,7 +38,7 @@ public class DataExtractController {
 
     @ExceptionHandler(Throwable.class)
     public ResponseEntity<DataExtractResponse> genericExceptionHandler(final Throwable throwable) {
-        final DataExtractResponse dataExtractResponse = responseBuilder.createErrorReponse(throwable);
+        final DataExtractResponse dataExtractResponse = responseBuilder.createErrorResponse(throwable);
         return new ResponseEntity<>(dataExtractResponse, HttpStatus.INTERNAL_SERVER_ERROR);
     }
 }
