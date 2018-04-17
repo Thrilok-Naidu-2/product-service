@@ -3,7 +3,6 @@ dataextract-supplychain/gradle.properties
 dataextract-supplychain/src/main/resources/application-credentials.yml
 dataextract/gradle.properties
 dataextract/src/main/resources/application-credentials.yml
-extractor-packs/src/main/resources/application-credentials.yml
 extractor/gradle.properties
 extractor/src/main/resources/application-credentials.yml
 infra/concourse/credentials.yml
