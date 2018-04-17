@@ -87,15 +87,15 @@ public class MessageProcessingAcceptanceTest {
         template = new KafkaTemplate<>(pf);
     }
 
-    @After
-    public void tearDown() {
-        final Set<String> ids = getUniqueProductIdsFromMessages();
+	@After
+	public void tearDown() {
+		final Set<String> ids = getUniqueProductIdsFromMessages();
 
-        for (String id : ids) {
-            //System.out.println("id to be deleted is :" + id);
-           // productPackRepository.delete(id);
-        }
-    }
+		for (String id : ids) {
+			//System.out.println("id to be deleted is :" + id);
+			productPackRepository.delete(id);
+		}
+	}
 
     @AfterClass
     public static void tearDownAfterClass() {
