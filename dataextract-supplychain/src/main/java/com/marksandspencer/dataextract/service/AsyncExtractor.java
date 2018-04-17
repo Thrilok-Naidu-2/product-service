@@ -9,6 +9,7 @@ import com.marksandspencer.dataextract.repository.ProductRepository;
 import org.apache.commons.logging.Log;
 import org.apache.commons.logging.LogFactory;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.scheduling.annotation.Async;
 import org.springframework.scheduling.annotation.AsyncResult;
 import org.springframework.stereotype.Service;
@@ -26,7 +27,9 @@ public class AsyncExtractor {
 
     private final ProductRepository productRepository;
 
-    private final BlobManager blobManager;
+    private final BlobManager blobManagerJson;
+
+    private final BlobManager blobManagerZipped;
 
     private final ExtractUtility extractUtility;
 
@@ -35,11 +38,13 @@ public class AsyncExtractor {
     @Autowired
     public AsyncExtractor(
             final ProductRepository productRepository,
-            final BlobManager blobManager,
+            @Qualifier(value = "blobManagerJson") final BlobManager blobManagerJson,
+            @Qualifier(value = "blobManagerZipped") final BlobManager blobManagerZipped,
             final ExtractUtility extractUtility,
             final DataExtractStatusHelper statusHelper) {
         this.productRepository = productRepository;
-        this.blobManager = blobManager;
+        this.blobManagerJson = blobManagerJson;
+        this.blobManagerZipped = blobManagerZipped;
         this.extractUtility = extractUtility;
         this.statusHelper = statusHelper;
     }
@@ -49,7 +54,13 @@ public class AsyncExtractor {
         try {
             final List<Product> products = productRepository.findBySupplyChainmethod("Y");
             final String jsonExtract = extractUtility.createJsonFile(products);
-            blobManager.uploadFile(jsonExtract);
+            blobManagerJson.uploadFile(jsonExtract);
+
+            String zippedExtractFile = extractUtility.compress(jsonExtract);
+            // this is the zip file ... need to make zip the same extract
+            logger.debug("Uploading zipped extract: " + zippedExtractFile);
+            blobManagerZipped.uploadFile(zippedExtractFile);
+
             statusHelper.setExtractionStatus(COMPLETED);
         } catch (Throwable throwable) {
             logger.error("Data extract failed", throwable);

@@ -11,8 +11,7 @@ import com.marksandspencer.extractor.domain.persistence.Product;
 import com.marksandspencer.extractor.domain.persistence.ProductEnums;
 import com.marksandspencer.extractor.domain.persistence.ProductGroups;
 import com.marksandspencer.extractor.domain.persistence.ProductGroups.OrderType;
-import com.marksandspencer.extractor.domain.persistence.ProductPack;
-import com.marksandspencer.extractor.domain.persistence.ProductPackEnums;
+import com.marksandspencer.extractor.domain.persistence.ProductProperties;
 import com.marksandspencer.extractor.domain.persistence.ProductRestrictions;
 import com.marksandspencer.extractor.domain.persistence.ProductSeason;
 import com.marksandspencer.extractor.domain.persistence.StoreDisplaySales;
@@ -24,7 +23,6 @@ import com.marksandspencer.extractor.domain.persistence.Version;
 import com.marksandspencer.extractor.logging.ProductLoggingConstants;
 import com.marksandspencer.extractor.service.ReferenceDataService;
 import com.marksandspencer.helper.product.ParserUtils;
-import com.marksandspencer.utils.datetime.DateUtils;
 import com.marksandspencer.utils.logging.LoggingConstants;
 import com.marksandspencer.utils.xstream.CommonUtils;
 import org.apache.commons.lang3.StringUtils;
@@ -37,7 +35,6 @@ import org.springframework.stereotype.Component;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -63,6 +60,8 @@ public class I0016UpdateParser {
 
     private final ReferenceDataService referenceDataService;
 
+    private static final String VALUE_X = "X";
+
     @Autowired
     public I0016UpdateParser(CommonUtils commonUtils, ReferenceDataService referenceDataService) {
         this.commonUtils = commonUtils;
@@ -77,30 +76,6 @@ public class I0016UpdateParser {
         } catch (Exception e) {
             logger.error("Articles could not be parsed", e);
             throw e;
-        }
-    }
-
-
-    public List<ProductPack> parseMessageToProductPack(final I0016Message i0016Message) {
-        try {
-            final List<I0016Message.Article> articles = ParserUtils.getArticlesFromI0016Message(i0016Message);
-            final List<ProductPack> productPacks = articles.stream().filter(this::isArticleToUpdate).map(article -> parseArticleToProductPack(i0016Message, article)).flatMap(List::stream).collect(Collectors.toList());
-            return productPacks;
-        } catch (Exception e) {
-            logger.error("Articles could not be parsed", e);
-            throw e;
-        }
-    }
-
-    private List<ProductPack> parseArticleToProductPack(final I0016Message message, final I0016Message.Article article) {
-        try {
-            final List<ProductPack> productPack = createProductPack(message, article);
-            return productPack;
-        } catch (Exception e) {
-            logger.error("Article could not be parsed", e);
-            throw e;
-        } finally {
-            MDC.remove(ProductLoggingConstants.LOGGING_FIELD_PACKID);
         }
     }
 
@@ -126,6 +101,7 @@ public class I0016UpdateParser {
             product.setLegacySize(legacySize);
             product.setSuppliers(createSuppliers(article));
             product.setPack(productPacks);
+            product.setProperties(createProductProperties(article));
             // validate
             return product;
         } catch (Exception e) {
@@ -171,10 +147,15 @@ public class I0016UpdateParser {
     }
 
     private ProductGroups createProductGroups(final I0016Message.Article article) {
-        final ProductGroups productGroups = new ProductGroups();
+        ProductGroups productGroups = null;
 
         final OrderType parsedOrderType = parseOrderType(article.getOrderType());
-        productGroups.setOrder(parsedOrderType);
+
+        if (parsedOrderType != null) {
+            productGroups = new ProductGroups();
+            productGroups.setOrder(parsedOrderType);
+        }
+
 
         return productGroups;
     }
@@ -275,7 +256,7 @@ public class I0016UpdateParser {
         product.setSize(findSize(article));
         product.setEcomExclusive(findIfEcomExclusive(article.getEcomExclusiveIndicator()));
         // If barcode indicator comes as "X" or x set as true , else set as false
-        product.setBarcodeIndicator(StringUtils.equalsIgnoreCase(article.getBarcodeIndicator(), "X"));
+        product.setBarcodeIndicator(StringUtils.equalsIgnoreCase(article.getBarcodeIndicator(), VALUE_X));
         product.setBaseTradeItemFormat(parseBaseTradeItemFormat(article.getBaseUoM()));
         product.setDemandPlanning(parseDemandPlanning(article.getSite()));
         product.setStrokeDesc(createStrokeDescriptions(article));
@@ -383,13 +364,20 @@ public class I0016UpdateParser {
     }
 
     private Product.ConsumerInformation createConsumerInformation(final I0016Message.Article article) {
-        Product.ConsumerInformation consumerInformation = new Product.ConsumerInformation();
-        consumerInformation.setAlcoholPercentage(convertToDouble(trimField(article.getAlcoholPercentage())));
-        parseNumberOfServings(consumerInformation, article.getUomList());
+        Product.ConsumerInformation consumerInformation = null;
+        Double alcoholPercentage = isNotBlank(article.getAlcoholPercentage()) ? convertToDouble(trimField(article.getAlcoholPercentage())) : null;
+        Integer numberOfServings = parseNumberOfServings(article.getUomList());
+        if (alcoholPercentage != null || numberOfServings != null) {
+            consumerInformation = new Product.ConsumerInformation();
+            consumerInformation.setAlcoholPercentage(alcoholPercentage);
+            consumerInformation.setNumberOfServings(numberOfServings);
+        }
+
         return consumerInformation;
     }
 
-    private void parseNumberOfServings(Product.ConsumerInformation consumerInformation, List<I0016Message.Uom> uomList) {
+    private Integer parseNumberOfServings(List<I0016Message.Uom> uomList) {
+        Integer numberOfServings = null;
         if (uomList != null) {
             for (I0016Message.Uom uom : uomList) {
                 if (uom.getUomName() != null && trimField(uom.getUomName()).equalsIgnoreCase(ProductConstants.UoM_POR)) {
@@ -398,7 +386,7 @@ public class I0016UpdateParser {
                         int baseUoMDenominator = convertToInteger(trimField(uom.getUoMToBaseUoMDenominator()));
 
                         if (baseUoMNumerator != -1 && baseUoMDenominator != -1) {
-                            consumerInformation.setNumberOfServings(baseUoMNumerator / baseUoMDenominator);
+                            numberOfServings = baseUoMNumerator / baseUoMDenominator;
                         }
 
                     } catch (Exception e) {
@@ -408,7 +396,10 @@ public class I0016UpdateParser {
                 }
             }
         }
+        return numberOfServings;
     }
+
+
 
     private String findIfOutlet(final String aRMethodOutlets) {
         return aRMethodOutlets != null && trimField(aRMethodOutlets).matches("0*[123]0*") ? "Y" : "N";
@@ -551,9 +542,10 @@ public class I0016UpdateParser {
     }
 
     private List<Tax> createTax(final I0016Message.Article article) {
-        final List<Tax> taxList = new ArrayList<>();
+        List<Tax> taxList = null;
 
         if (notEmptyCollection(article.getTax())) {
+            taxList = new ArrayList<>();
             for (final I0016Message.Tax i0016Tax : article.getTax()) {
                 Tax tax = new Tax();
 
@@ -625,8 +617,9 @@ public class I0016UpdateParser {
     }
 
     private List<Tax.SplitTaxRate> extractSplitRateTax(final List<I0016Message.SplitRateTax> i0016SplitRateTaxList) {
-        final List<Tax.SplitTaxRate> splitTaxRateList = new ArrayList<>();
+        List<Tax.SplitTaxRate> splitTaxRateList = null;
         if (notEmptyCollection(i0016SplitRateTaxList)) {
+            splitTaxRateList = new ArrayList<>();
 
             Tax.SplitTaxRate splitTaxRate = null;
 
@@ -646,35 +639,41 @@ public class I0016UpdateParser {
     }
 
     private List<Tax.OutputTax> extractOutputTax(final I0016Message.Tax i0016Tax) {
-        final List<Tax.OutputTax> outputTaxList = new ArrayList<>();
+        List<Tax.OutputTax> outputTaxList = null;
 
-        if (i0016Tax.getOutputTaxCat1() != null) {
-            outputTaxList.add(createOutputTax(1, i0016Tax.getOutputTaxCat1(), i0016Tax.getOutputTaxClass1()));
+        if (isOutPutTaxAvailable(i0016Tax.getOutputTaxCat1(), i0016Tax.getOutputTaxCat2(), i0016Tax.getOutputTaxCat3() , i0016Tax.getOutputTaxCat4(), i0016Tax.getOutputTaxCat5(), i0016Tax.getOutputTaxCat6(), i0016Tax.getOutputTaxCat7())) {
+            outputTaxList = new ArrayList<>();
+
+            if (i0016Tax.getOutputTaxCat1() != null) {
+                outputTaxList.add(createOutputTax(1, i0016Tax.getOutputTaxCat1(), i0016Tax.getOutputTaxClass1()));
+            }
+
+            if (i0016Tax.getOutputTaxCat2() != null) {
+                outputTaxList.add(createOutputTax(2, i0016Tax.getOutputTaxCat2(), i0016Tax.getOutputTaxClass2()));
+            }
+
+            if (i0016Tax.getOutputTaxCat3() != null) {
+                outputTaxList.add(createOutputTax(3, i0016Tax.getOutputTaxCat3(), i0016Tax.getOutputTaxClass3()));
+            }
+
+            if (i0016Tax.getOutputTaxCat4() != null) {
+                outputTaxList.add(createOutputTax(4, i0016Tax.getOutputTaxCat4(), i0016Tax.getOutputTaxClass4()));
+            }
+
+            if (i0016Tax.getOutputTaxCat5() != null) {
+                outputTaxList.add(createOutputTax(5, i0016Tax.getOutputTaxCat5(), i0016Tax.getOutputTaxClass5()));
+            }
+
+            if (i0016Tax.getOutputTaxCat6() != null) {
+                outputTaxList.add(createOutputTax(6, i0016Tax.getOutputTaxCat6(), i0016Tax.getOutputTaxClass6()));
+            }
+
+            if (i0016Tax.getOutputTaxCat7() != null) {
+                outputTaxList.add(createOutputTax(7, i0016Tax.getOutputTaxCat7(), i0016Tax.getOutputTaxClass7()));
+            }
         }
 
-        if (i0016Tax.getOutputTaxCat2() != null) {
-            outputTaxList.add(createOutputTax(2, i0016Tax.getOutputTaxCat2(), i0016Tax.getOutputTaxClass2()));
-        }
 
-        if (i0016Tax.getOutputTaxCat3() != null) {
-            outputTaxList.add(createOutputTax(3, i0016Tax.getOutputTaxCat3(), i0016Tax.getOutputTaxClass3()));
-        }
-
-        if (i0016Tax.getOutputTaxCat4() != null) {
-            outputTaxList.add(createOutputTax(4, i0016Tax.getOutputTaxCat4(), i0016Tax.getOutputTaxClass4()));
-        }
-
-        if (i0016Tax.getOutputTaxCat5() != null) {
-            outputTaxList.add(createOutputTax(5, i0016Tax.getOutputTaxCat5(), i0016Tax.getOutputTaxClass5()));
-        }
-
-        if (i0016Tax.getOutputTaxCat6() != null) {
-            outputTaxList.add(createOutputTax(6, i0016Tax.getOutputTaxCat6(), i0016Tax.getOutputTaxClass6()));
-        }
-
-        if (i0016Tax.getOutputTaxCat7() != null) {
-            outputTaxList.add(createOutputTax(7, i0016Tax.getOutputTaxCat7(), i0016Tax.getOutputTaxClass7()));
-        }
 
         return outputTaxList;
     }
@@ -686,6 +685,16 @@ public class I0016UpdateParser {
         outputTax.setClassification((String) commonUtils.requiredShortFieldConversion(classification, "OutputTaxClass" + outputTaxType));
 
         return outputTax;
+    }
+
+    private boolean isOutPutTaxAvailable(String... values) {
+        for (String value: values) {
+            if (value != null) {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     private void extractBarcode(final I0016Message.Article article, final I0016Message.Uom uom, final List<String> shortCode,
@@ -772,6 +781,10 @@ public class I0016UpdateParser {
         final String secSizeRange = article.getSecSizeRange();
         final String secSizeIndex = article.getSecondarySizeIndex();
 
+        if (isSizeNotAvailable(article)) {
+            return null;
+        }
+
         final Product.Size size = new Product.Size();
         setPrimarySize(size, primSizeRange, primSizeIndex);
         setSecondarySize(size, secSizeRange, secSizeIndex);
@@ -792,13 +805,21 @@ public class I0016UpdateParser {
                 size.setPrimarySizeDesc(description);
             } else {
                 logger.warn("Primary Size reference Data is not found for Range: " + primSizeRange + " and Index: " + primSizeIndex);
-                size.setPrimarySizeDesc(LoggingConstants.STRING_NOT_DEFINED);
-                size.setPrimarySizePosition(LoggingConstants.INT_NOT_DEFINED);
+                setDefaultPrimarySizeValues(size);
             }
         } else {
             logger.warn("Primary size cannot be set because size range and/or index is missing from the message. Range: " + primSizeRange + ", Index: " + primSizeIndex);
+            setDefaultPrimarySizeValues(size);
         }
 
+    }
+
+    private Product.Size setDefaultPrimarySizeValues(final Product.Size size) {
+
+        size.setPrimarySizeDesc(LoggingConstants.STRING_NOT_DEFINED);
+        size.setPrimarySizePosition(LoggingConstants.INT_NOT_DEFINED);
+
+        return size;
     }
 
     private void setSecondarySize(final Product.Size size, final String secSizeRange, String secSizeIndex) {
@@ -830,6 +851,10 @@ public class I0016UpdateParser {
 
     private com.marksandspencer.extractor.domain.persistence.referencedata.SizeDescription getSizeDescription(final com.marksandspencer.extractor.domain.persistence.referencedata.Size sizeReference) {
         return of(sizeReference.getDescriptions()).orElse(emptyList()).stream().filter(desc -> LANGUAGE_EN.equals(desc.getLanguage())).findFirst().orElse(null);
+    }
+
+    private boolean isSizeNotAvailable(final I0016Message.Article article) {
+        return StringUtils.isBlank(article.getPrimSizeRange()) &&  StringUtils.isBlank(article.getPrimarySizeIndex())  && StringUtils.isBlank(article.getSecSizeRange()) && StringUtils.isBlank(article.getSecondarySizeIndex());
     }
 
     private boolean isArticleToUpdate(final I0016Message.Article article) {
@@ -945,94 +970,6 @@ public class I0016UpdateParser {
         }
     }
 
-    private List<ProductPack> createProductPack(final I0016Message i0016Message, final I0016Message.Article article) {
-        List<ProductPack> productPacks = new ArrayList<ProductPack>();
-        for (final I0016Message.Uom uom : article.getUomList()) {
-            if (doesUomHaveDisplayOrReplenishmentPackDetails(uom)) {
-                ProductPack productPack = new ProductPack();
-                productPack.setPackID(article.getArticleNo() + uom.getUomName());
-                productPack.setProductId(article.getArticleNo());
-                productPack.setTradeItemFormat(createTradeItemFormat(trimField(uom.getUomName())));
-                productPack.setQuantityUnits(convertToInteger(uom.getUomToBaseUoMNumerator()));
-                productPack.setPackVersion(createPackVersions(uom, parseAssortmentListType(article.getAssortmentListType()), article.getFoodsTrayWeight(), article.getBaseUoM(), article.getPoUoM()));
-                productPack.setLastUpdatedSource(getLastUpdatedSource(i0016Message));
-                productPacks.add(productPack);
-            }
-        }
-        return productPacks;
-    }
-
-    private ProductPackEnums.TradeItemFormat createTradeItemFormat(final String uomName) {
-        ProductPackEnums.TradeItemFormat tradeItemFormat = ProductPackEnums.TradeItemFormat.NOT_DEFINED;
-        if (uomName.equals(ProductConstants.UoM_DIS)) {
-            tradeItemFormat = ProductPackEnums.TradeItemFormat.DISPLAY_PACK;
-        } else if (uomName.matches(ProductConstants.UoM_OUTER)) {
-            tradeItemFormat = ProductPackEnums.TradeItemFormat.OUTER_PACK;
-        } else if (uomName.matches(ProductConstants.UoM_INNER)) {
-            tradeItemFormat = ProductPackEnums.TradeItemFormat.INNER_PACK;
-        }
-        return tradeItemFormat;
-    }
-
-    private List<ProductPack.PackVersion> createPackVersions(I0016Message.Uom uom, ProductEnums.AssortmentListType assortmentListType, List<I0016Message.FoodsTrayWeight> foodsTrayWeight, String baseUoM, String poUoM) {
-        List<ProductPack.PackVersion> productPackVersions = new ArrayList<ProductPack.PackVersion>();
-        ProductPack.PackVersion packVersion = new ProductPack.PackVersion();
-        packVersion.setVersion(0);
-        packVersion.setDepth(uom.getLength());
-        packVersion.setHeight(uom.getHeight());
-        packVersion.setWidth(uom.getWidth());
-        packVersion.setUnitsOfDimension(uom.getUoDiso());
-        if (foodsTrayWeight != null && foodsTrayWeight.size() > 0) {
-            for (I0016Message.FoodsTrayWeight foodsTrayWeightItem : foodsTrayWeight) {
-                if (isFoodsTrayWeightToParse(foodsTrayWeightItem) && poUoM.equalsIgnoreCase(uom.getUomName())) {
-                    packVersion.setNetWeight(foodsTrayWeightItem.getVendorNetWeight());
-                }
-            }
-        }
-        if (assortmentListType.equals(ProductEnums.AssortmentListType.FOODS)) {
-            if (foodsTrayWeight != null && foodsTrayWeight.size() > 0) {
-                for (I0016Message.FoodsTrayWeight foodsTrayWeightItem : foodsTrayWeight) {
-                    if (isFoodsTrayWeightToParse(foodsTrayWeightItem) && poUoM.equalsIgnoreCase(uom.getUomName())) {
-                        packVersion.setGrossWeight(foodsTrayWeightItem.getVendorGrossWeight());
-                    }
-                }
-            }
-        } else if (assortmentListType.equals(ProductEnums.AssortmentListType.C_AND_H)) {
-            packVersion.setGrossWeight(uom.getGrossWeight());
-        }
-        if (baseUoM.equalsIgnoreCase(uom.getUomName())) {
-            packVersion.setUnitsOfWeight(uom.getWeightUoMiso());
-            packVersion.setVolume(uom.getVolume());
-            packVersion.setUnitsOfVolume(uom.getVolumeUoMiso());
-        }
-        packVersion.setBarcodes(createProductPackBarcode(uom));
-        productPackVersions.add(packVersion);
-        return productPackVersions;
-    }
-
-    private boolean isFoodsTrayWeightToParse(I0016Message.FoodsTrayWeight foodsTrayWeight) {
-        LocalDate startDate;
-        LocalDate endDate;
-        LocalDate currentDate = LocalDate.now();
-        startDate = DateUtils.parseStringIntoLocalDate(foodsTrayWeight.getStartDate());
-        endDate = DateUtils.parseStringIntoLocalDate(foodsTrayWeight.getEndDate());
-        return DateUtils.compareTimestamp(DateUtils.parseLocalDateToInstant(startDate), DateUtils.parseLocalDateToInstant(currentDate))
-                && DateUtils.compareTimestamp(DateUtils.parseLocalDateToInstant(currentDate), DateUtils.parseLocalDateToInstant(endDate));
-    }
-
-    private ProductPack.Barcodes createProductPackBarcode(I0016Message.Uom uom) {
-        ProductPack.Barcodes productPackBarcode = null;
-        List<String> gTINs = new ArrayList<String>();
-        if (uom.getEan() != null) {
-            productPackBarcode = new ProductPack.Barcodes();
-            for (final I0016Message.Ean ean : uom.getEan()) {
-                gTINs.add(ean.getIntlArticleNo());
-                productPackBarcode.setgTIN(gTINs);
-            }
-        }
-        return productPackBarcode;
-    }
-
     private boolean doesUomHaveDisplayOrReplenishmentPackDetails(final I0016Message.Uom uom) {
         return uom.getUomName() != null && !uom.getUomName().equalsIgnoreCase(ProductConstants.UoM_KG) && !uom.getUomName().equalsIgnoreCase(ProductConstants.UoM_EA) && !uom.getUomName().equalsIgnoreCase(ProductConstants.UoM_POR);
 
@@ -1112,14 +1049,16 @@ public class I0016UpdateParser {
     private List<Supplier> createSuppliers(final I0016Message.Article article) {
         final List<I0016Message.Vendor> vendorList = article.getVendorList();
         if (vendorList == null || vendorList.isEmpty()) {
-            return Collections.EMPTY_LIST;
+            return null;
         }
         //Group vendorList by vendorID
         final Map<String, List<I0016Message.Vendor>> map = vendorList.stream()
                 .filter(Objects::nonNull)
                 .filter(vendor -> isNotBlank(vendor.getVendorNo()))
                 .collect(Collectors.groupingBy(vendor -> vendor.getVendorNo().trim()));
-        return map.values().stream().map(this::parseSupplier).collect(Collectors.toList());
+
+        return map.isEmpty() ? null : map.values().stream().map(this::parseSupplier).collect(Collectors.toList());
+
     }
 
     private Supplier parseSupplier(final List<I0016Message.Vendor> vendorList) {
@@ -1135,7 +1074,7 @@ public class I0016UpdateParser {
         factory.setFactoryID(isBlank(vendor.getFactoryNo()) ? vendor.getVendorNo().trim() : vendor.getFactoryNo().trim());
 
         // If RegVendorFlag comes as "X" or x set as true , else set as false
-        factory.setPrimaryFactory(vendor.getRegVendorFlag() != null && vendor.getRegVendorFlag().trim().equalsIgnoreCase("X"));
+        factory.setPrimaryFactory(vendor.getRegVendorFlag() != null && vendor.getRegVendorFlag().trim().equalsIgnoreCase(VALUE_X));
         return factory;
     }
 
@@ -1150,6 +1089,21 @@ public class I0016UpdateParser {
             }
         }
         return productPacks;
+    }
+
+    private ProductProperties createProductProperties(final I0016Message.Article article) {
+        ProductProperties productProperties = new ProductProperties();
+        productProperties.setBoxedHanging(parseTransportationGroup(article.getTransportationGroup()));
+        productProperties.setCustomMade(article.getCustomMadeInd() != null && StringUtils.equalsIgnoreCase(article.getCustomMadeInd().trim(), VALUE_X));
+        return productProperties;
+    }
+
+    private ProductEnums.BoxedHanging parseTransportationGroup(String transportationGroup) {
+        if (isBlank(transportationGroup)) {
+            return null;
+        }
+        final ProductEnums.BoxedHanging mappedBoxedHanging = ProductConstants.boxedHangingMap.get(trimField(transportationGroup));
+        return mappedBoxedHanging != null ? mappedBoxedHanging : ProductEnums.BoxedHanging.NOT_DEFINED;
     }
 
 }

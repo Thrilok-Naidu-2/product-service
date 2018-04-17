@@ -5,6 +5,7 @@ import com.marksandspencer.blob.config.StorageAccountConfig;
 import com.marksandspencer.blob.model.BlobContext;
 import com.marksandspencer.blob.service.BlobManager;
 import com.marksandspencer.blob.service.CloudBlobService;
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -30,16 +31,29 @@ public class BlobStorageConfig {
         return new CloudBlobService(storageAccountManager);
     }
 
-    @Bean
-    public BlobContext blobContext(@Value("${blob.blobName}") final String blobName,
-                                                   @Value("${blob.storageAccessPolicyName}") final String storageAccessPolicyName,
-                                                   @Value("${blob.containerName}") final String containerName,
-                                                   @Value("${blob.extractInterval}") final int extractInterval) {
+    @Bean("blobContextJson")
+    public BlobContext blobContextJson(@Value("${blob.blobName}") final String blobName,
+                                       @Value("${blob.storageAccessPolicyName}") final String storageAccessPolicyName,
+                                       @Value("${blob.containerName}") final String containerName,
+                                       @Value("${blob.extractInterval}") final int extractInterval) {
         return new BlobContext(blobName, storageAccessPolicyName, containerName, getAccessPolicyDuration(extractInterval));
     }
 
-    @Bean
-    public BlobManager blobManager(CloudBlobService cloudBlobService, BlobContext blobContext) {
+    @Bean("blobContextZipped")
+    public BlobContext blobContextZipped(@Value("${blob.blobNameZipped}") final String blobName,
+                                       @Value("${blob.storageAccessPolicyName}") final String storageAccessPolicyName,
+                                       @Value("${blob.containerName}") final String containerName,
+                                       @Value("${blob.extractInterval}") final int extractInterval) {
+        return new BlobContext(blobName, storageAccessPolicyName, containerName, getAccessPolicyDuration(extractInterval));
+    }
+
+    @Bean("blobManagerJson")
+    public BlobManager blobManagerJson(CloudBlobService cloudBlobService, @Qualifier(value = "blobContextJson") BlobContext blobContext) {
+        return new BlobManager(cloudBlobService, blobContext);
+    }
+
+    @Bean("blobManagerZipped")
+    public BlobManager blobManagerZipped(CloudBlobService cloudBlobService, @Qualifier(value = "blobContextZipped") BlobContext blobContext) {
         return new BlobManager(cloudBlobService, blobContext);
     }
 

@@ -34,8 +34,11 @@ npm-debug.log
 /infra/concourse/gpg-public.key
 /infra/concourse/gpg_private.key
 /extractor/gradle.properties
+/extractor-packs/build/*
 /dataextract/gradle.properties
+/dataextract-packs/gradle.properties
 /dataextract/build/*
+/dataextract-packs/build/*
 dataextract-supplychain/gradle.properties
 dataextract-supplychain/build/*
 classes
@@ -46,6 +49,7 @@ stackTest/build
 /extractor/src/main/resources/application-credentials.yml
 /webservice/src/main/resources/application-credentials.yml
 /dataextract/src/main/resources/application-credentials.yml
+/dataextract-packs/src/main/resources/application-credentials.yml
 /dataextract-supplychain/src/main/resources/application-credentials.yml
 /stackTest/src/stackTest/resources/application-credentials.yml
 api-console/bower_components
@@ -57,3 +61,5 @@ api-console/node_modules
 /infra/helm/product-service-jmsbridge/credentials_stage.yaml
 jmeter/.gradle
 jmeter/build
+/extractor-packs/gradle.properties
+/extractor-packs/src/main/resources/application-credentials.yml
