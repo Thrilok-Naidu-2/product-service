@@ -62,3 +62,4 @@ api-console/node_modules
 jmeter/.gradle
 jmeter/build
 /extractor-packs/gradle.properties
+/extractor-packs/src/main/resources/application-credentials.yml
