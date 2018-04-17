@@ -21,4 +21,5 @@ infra/k8s/staging-kubeconfig.yaml
 infra/k8s/test-kubeconfig.yaml
 stackTest/src/stackTest/resources/application-credentials.yml
 stackTest/src/stackTest/resources/productservice_keystore.jks
+webservice-packs/src/main/resources/application-credentials.yml
 webservice/src/main/resources/application-credentials.yml
