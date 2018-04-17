@@ -1,3 +1,4 @@
+dataextract-packs/gradle.properties
 dataextract-packs/src/main/resources/application-credentials.yml
 dataextract-supplychain/gradle.properties
 dataextract-supplychain/src/main/resources/application-credentials.yml
