@@ -3,12 +3,19 @@ package com.marksandspencer.extractor.handler.referencedata;
 import com.marksandspencer.extractor.cache.PrimarySizeCache;
 import com.marksandspencer.extractor.cache.ReferenceDataCache;
 import com.marksandspencer.extractor.domain.persistence.referencedata.PrimarySizeCategory;
+import com.marksandspencer.extractor.handler.referencedata.bulkupdate.PrimarySizesDeltaUpdater;
+import com.marksandspencer.extractor.handler.referencedata.bulkupdate.ReferenceDataDeltaUpdater;
 import com.marksandspencer.extractor.parser.referencedata.PrimarySizeParser;
 import com.marksandspencer.extractor.parser.referencedata.ReferenceDataParser;
+import com.marksandspencer.extractor.repository.PrimarySizeRepository;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
+import org.springframework.data.mongodb.repository.MongoRepository;
 
 public class PrimarySizesDataProcessorTest extends AbstractReferenceDataProcessorTest<PrimarySizeCategory> {
+
+	@Mock
+	private PrimarySizeRepository repository;
 
 	@Mock
 	private PrimarySizeParser parser;
@@ -19,8 +26,16 @@ public class PrimarySizesDataProcessorTest extends AbstractReferenceDataProcesso
 	@Mock
 	private PrimarySizeCache cache;
 
+	@Mock
+	private PrimarySizesDeltaUpdater deltaUpdater;
+
 	@InjectMocks
 	private PrimarySizesDataProcessor processor;
+
+	@Override
+	protected MongoRepository<PrimarySizeCategory, String> repository() {
+		return repository;
+	}
 
 	@Override
 	protected ReferenceDataParser<PrimarySizeCategory> parser() {
@@ -40,5 +55,10 @@ public class PrimarySizesDataProcessorTest extends AbstractReferenceDataProcesso
 	@Override
 	protected ReferenceDataProcessor processor() {
 		return processor;
+	}
+
+	@Override
+	protected ReferenceDataDeltaUpdater<PrimarySizeCategory> deltaUpdater() {
+		return deltaUpdater;
 	}
 }

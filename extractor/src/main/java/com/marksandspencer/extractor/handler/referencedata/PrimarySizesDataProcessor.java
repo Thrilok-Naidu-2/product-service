@@ -2,7 +2,9 @@ package com.marksandspencer.extractor.handler.referencedata;
 
 import com.marksandspencer.extractor.cache.PrimarySizeCache;
 import com.marksandspencer.extractor.domain.persistence.referencedata.PrimarySizeCategory;
+import com.marksandspencer.extractor.handler.referencedata.bulkupdate.PrimarySizesDeltaUpdater;
 import com.marksandspencer.extractor.parser.referencedata.PrimarySizeParser;
+import com.marksandspencer.extractor.repository.PrimarySizeRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
@@ -10,7 +12,7 @@ import org.springframework.stereotype.Component;
 public class PrimarySizesDataProcessor extends AbstractReferenceDataProcessor<PrimarySizeCategory> {
 
 	@Autowired
-	public PrimarySizesDataProcessor(final PrimarySizeParser parser, final PrimarySizesUpdater updater, final PrimarySizeCache cache) {
-		super(parser, updater, cache);
+	public PrimarySizesDataProcessor(final PrimarySizeRepository repository, final PrimarySizeParser parser, final PrimarySizesUpdater updater, final PrimarySizeCache cache, final PrimarySizesDeltaUpdater deltaUpdater) {
+		super(repository, parser, updater, cache, deltaUpdater);
 	}
 }

@@ -4,16 +4,19 @@ import com.marksandspencer.extractor.cache.ReferenceDataCache;
 import com.marksandspencer.extractor.domain.mq.I0022Message;
 import com.marksandspencer.extractor.exception.ReferenceDataParseException;
 import com.marksandspencer.extractor.exception.ReferenceDataProcessingException;
+import com.marksandspencer.extractor.handler.referencedata.bulkupdate.ReferenceDataDeltaUpdater;
 import com.marksandspencer.extractor.parser.referencedata.ReferenceDataParser;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.mockito.InOrder;
 import org.mockito.Mock;
 import org.mockito.runners.MockitoJUnitRunner;
+import org.springframework.data.mongodb.repository.MongoRepository;
 
 import java.util.List;
 
 import static org.junit.Assert.fail;
+import static org.mockito.Matchers.any;
 import static org.mockito.Mockito.doThrow;
 import static org.mockito.Mockito.inOrder;
 import static org.mockito.Mockito.never;
@@ -28,7 +31,12 @@ public abstract class AbstractReferenceDataProcessorTest<T> {
 	private I0022Message i0022Message;
 
 	@Mock
-	private List<T> referenceData;
+	private List<T> currentReferenceData;
+
+	@Mock
+	private List<T> newReferenceData;
+
+	protected abstract MongoRepository<T, String> repository();
 
 	protected abstract ReferenceDataParser<T> parser();
 
@@ -38,18 +46,26 @@ public abstract class AbstractReferenceDataProcessorTest<T> {
 
 	protected abstract ReferenceDataProcessor processor();
 
+	protected abstract ReferenceDataDeltaUpdater<T> deltaUpdater();
+
 	@Test
 	public void shouldProcessInRightOrder() {
 
-		when(parser().parse(i0022Message)).thenReturn(referenceData);
+		when(repository().findAll()).thenReturn(currentReferenceData);
+
+		when(parser().parse(i0022Message)).thenReturn(newReferenceData);
 
 		processor().processData(i0022Message);
 
-		InOrder inOrder = inOrder(updater(), cache());
+		InOrder inOrder = inOrder(repository(), updater(), cache(), deltaUpdater());
 
-		inOrder.verify(updater()).update(referenceData);
+		inOrder.verify(repository()).findAll();
+
+		inOrder.verify(updater()).update(newReferenceData);
 
 		inOrder.verify(cache()).refresh();
+
+		inOrder.verify(deltaUpdater()).updateDelta(currentReferenceData, newReferenceData);
 	}
 
 	@Test
@@ -61,24 +77,26 @@ public abstract class AbstractReferenceDataProcessorTest<T> {
 
 			fail();
 		} catch (Exception exception) {
-			verify(updater(), never()).update(referenceData);
+			verify(updater(), never()).update(newReferenceData);
 			verify(cache(), never()).refresh();
+			verify(deltaUpdater(), never()).updateDelta(any(), any());
 		}
 	}
 
 	@Test
 	public void shouldNotCallCallRefreshIfUpdateFailed() {
 		try {
-			when(parser().parse(i0022Message)).thenReturn(referenceData);
+			when(parser().parse(i0022Message)).thenReturn(newReferenceData);
 
-			doThrow(new ReferenceDataProcessingException("Test")).when(updater()).update(referenceData);
+			doThrow(new ReferenceDataProcessingException("Test")).when(updater()).update(newReferenceData);
 
 			processor().processData(i0022Message);
 
 			fail();
 		} catch (Exception exception) {
-			verify(updater(), times(1)).update(referenceData);
+			verify(updater(), times(1)).update(newReferenceData);
 			verify(cache(), never()).refresh();
+			verify(deltaUpdater(), never()).updateDelta(any(), any());
 		}
 	}
 
