@@ -423,11 +423,12 @@ public class I0016UpdateParser {
     }
 
     private List<Product.DemandPlanning> parseDemandPlanning(final List<I0016Message.Site> unparsedDemandPlanning) {
-        if (unparsedDemandPlanning == null) {
-            return new ArrayList<Product.DemandPlanning>(0);
+        List<Product.DemandPlanning> demandPlanning = null;
+        if (notEmptyCollection(unparsedDemandPlanning)) {
+            // Only saving non null objects
+            demandPlanning = unparsedDemandPlanning.stream().map(this::createProductDemandPlanning).filter(Objects::nonNull).collect(Collectors.toList());
         }
-        // Only saving non null objects
-        return unparsedDemandPlanning.stream().map(this::createProductDemandPlanning).filter(Objects::nonNull).collect(Collectors.toList());
+        return notEmptyCollection(demandPlanning) ? demandPlanning : null;
     }
 
     /**
@@ -440,20 +441,28 @@ public class I0016UpdateParser {
      */
     private Product.DemandPlanning createProductDemandPlanning(final I0016Message.Site demandPlanning) {
     	Product.DemandPlanning productDemandPlanning = null;
+        LocalDate activateDate = null;
 
     	// country is valid if begins with Z1
         if (demandPlanning.getCountry().startsWith(ProductConstants.VALID_SITE_PREFIX)) {
-	        productDemandPlanning = new Product.DemandPlanning();
-	        productDemandPlanning.setCountry((String) commonUtils.requiredShortFieldConversion(ProductConstants.iso2DigitCountryCodeMap.get(demandPlanning.getCountry()), "Site/Site"));
-	        productDemandPlanning.setDemandPlanningStatus(parseDpStatus(demandPlanning.getStatus()));
+            String countryCode = (String) commonUtils.requiredShortFieldConversion(ProductConstants.iso2DigitCountryCodeMap.get(demandPlanning.getCountry()), "Site/Site");
+            ProductEnums.DemandPlanningStatus demandPlanningStatus = parseDpStatus(demandPlanning.getStatus());
+            String salesProfile = isNotBlank(demandPlanning.getSalesProfile()) ? demandPlanning.getSalesProfile() : null;
+            String salesProfileDesc = isNotBlank(demandPlanning.getSalesProfileDesc()) ? demandPlanning.getSalesProfileDesc() : null;
 
 	        // Only set a date value if there is a valid date from XML.
 	        if (isNotBlank(demandPlanning.getActivationDate()) && !demandPlanning.getActivationDate().matches("^0*$")) {
-		        productDemandPlanning.setActivationDate(formatDate(demandPlanning.getActivationDate()));
+                activateDate = formatDate(demandPlanning.getActivationDate());
 	        }
-	        
-	        productDemandPlanning.setSalesProfile(demandPlanning.getSalesProfile());
-	        productDemandPlanning.setSalesProfileDesc(demandPlanning.getSalesProfileDesc());
+	        //If countryCode is ND along with all other invalid values then will not create demand planning object
+            if (!(countryCode.equals(LoggingConstants.STRING_SHORT_NOT_DEFINED) && (demandPlanningStatus == null || demandPlanningStatus.equals(ProductEnums.DemandPlanningStatus.NOT_DEFINED)) && activateDate == null && salesProfile == null && salesProfileDesc == null)) {
+                productDemandPlanning = new Product.DemandPlanning();
+                productDemandPlanning.setCountry(countryCode);
+                productDemandPlanning.setDemandPlanningStatus(demandPlanningStatus);
+                productDemandPlanning.setActivationDate(activateDate);
+                productDemandPlanning.setSalesProfile(salesProfile);
+                productDemandPlanning.setSalesProfileDesc(salesProfileDesc);
+            }
 
         }
         return productDemandPlanning;
