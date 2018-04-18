@@ -77,9 +77,9 @@ public class ProductPackFactory {
     }
 
     /**
-     * Default Product.
+     * Default Product pack.
      *
-     * @return default mock product object
+     * @return default mock product pack object
      */
     public static ProductPack getProductPack() {
         return getProductPack(DEFAULT_PRODUCT_ID);
@@ -87,9 +87,9 @@ public class ProductPackFactory {
 
 
     /**
-     * The fields of Product with mock data added in.
+     * The fields of Product pack with mock data added in.
      *
-     * @return mocked product object
+     * @return mocked product pack   object
      */
 
     private static ProductPack getProductPack(String productId) {

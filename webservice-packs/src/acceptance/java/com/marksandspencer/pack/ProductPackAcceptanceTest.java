@@ -109,11 +109,6 @@ public class ProductPackAcceptanceTest {
         Hystrix.reset();
     }
 
-    @Test
-    public void shouldGetPackByProductId() {
-
-    }
-
 
     @Test
     public void shouldGetPacksByProductId() {

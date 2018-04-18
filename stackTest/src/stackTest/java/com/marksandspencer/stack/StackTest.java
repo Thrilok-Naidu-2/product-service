@@ -32,7 +32,8 @@ import java.time.temporal.ChronoUnit;
 
 import static com.marksandspencer.stack.helper.FileUtils.getDocumentFromFile;
 import static com.marksandspencer.stack.helper.FileUtils.getJsonFromFile;
-import static com.marksandspencer.stack.helper.FileUtils.serialize;import static com.marksandspencer.stack.helper.JsonUtil.getJsonFromHttpResponse;
+import static com.marksandspencer.stack.helper.FileUtils.serialize;
+import static com.marksandspencer.stack.helper.JsonUtil.getJsonFromHttpResponse;
 import static org.junit.Assert.assertTrue;
 
 @RunWith(SpringRunner.class)

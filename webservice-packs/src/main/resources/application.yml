@@ -25,8 +25,8 @@ spring:
     serialization:
       write-dates-as-timestamps: false
 logging:
-  level: debug
-logging.level.org.springframework: INFO
+  level.root: ERROR
+logging.level.com.marksandspencer: INFO
 eventhub:
   sasKeyName: mfs
   storageAccountName: centralservices
@@ -57,7 +57,7 @@ spring:
       username: botman
       database: stage-es-0001
       authentication-database: admin
-      packCollectionName: ProductPack
+      packCollectionName: ProductPack_2
 
 security:
   azureConn: true
