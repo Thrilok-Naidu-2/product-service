@@ -21,6 +21,9 @@ public class I0016Message {
         @XStreamAlias("MessageId")
         private String messageId;
 
+        @XStreamAlias("IntegrationExtension")
+        private IntegrationExtension integrationExtension;
+
         public String getCreatedAt() {
             return createdAt;
         }
@@ -37,6 +40,28 @@ public class I0016Message {
             this.messageId = messageId;
         }
 
+        public IntegrationExtension getIntegrationExtension() {
+            return integrationExtension;
+        }
+
+        public void setIntegrationExtension(final IntegrationExtension integrationExtension) {
+            this.integrationExtension = integrationExtension;
+        }
+
+    }
+
+    public static class IntegrationExtension {
+
+        @XStreamAlias("IDocNum")
+        private String iDocNum;
+
+        public String getiDocNum() {
+            return iDocNum;
+        }
+
+        public void setiDocNum(final String iDocNum) {
+            this.iDocNum = iDocNum;
+        }
     }
 
     public static class Payload {
