@@ -1,6 +1,7 @@
 package com.marksandspencer.pack.controller;
 
 import com.marksandspencer.pack.domain.ProductPack;
+import com.marksandspencer.pack.exceptions.NoProductPackFoundException;
 import com.marksandspencer.pack.factory.ProductPackFactory;
 import com.marksandspencer.pack.service.ProductPackService;
 import com.marksandspencer.pack.service.impl.ProductPackServiceImpl;
@@ -14,12 +15,12 @@ import java.util.List;
 
 import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInClasspath;
 import static io.restassured.module.mockmvc.RestAssuredMockMvc.given;
+import static org.apache.http.HttpStatus.SC_NOT_FOUND;
 import static org.apache.http.HttpStatus.SC_OK;
-
 import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
-import static org.mockito.Mockito.times;
 import static org.springframework.http.MediaType.APPLICATION_JSON_VALUE;
 
 public class ProductPackControllerTest {
@@ -34,9 +35,13 @@ public class ProductPackControllerTest {
 
     private static final String CONTRACT_RAML_PATH = "contract/raml";
 
+    private static final String CONTRACT_RAML_COMMON_PATH = CONTRACT_RAML_PATH + "/common";
+
     private static final String CONTRACT_RAML_RESPONSES_PATH = CONTRACT_RAML_PATH + "/responses";
 
     private static final String PRODUCT_PACKS_200_SCHEMA_JSON = CONTRACT_RAML_RESPONSES_PATH + "/get-product-packs-200.schema.json";
+
+    private static final String RESPONSES_ERROR_SCHEMA_JSON = CONTRACT_RAML_COMMON_PATH + "/common-error-response.schema.json";
 
     private final List<ProductPack> defaultProductPack = ProductPackFactory.getProductPacksList();
 
@@ -44,7 +49,7 @@ public class ProductPackControllerTest {
 
     @Before
     public void setup() {
-        final MockMvcBuilder mockMvcBuilder = MockMvcBuilders.standaloneSetup(new ProductPackController(productPackService));
+        final MockMvcBuilder mockMvcBuilder = MockMvcBuilders.standaloneSetup(new ProductPackController(productPackService)).setControllerAdvice(new RestResponseEntityExceptionHandler());
         RestAssuredMockMvc.standaloneSetup(mockMvcBuilder);
     }
 
@@ -65,5 +70,17 @@ public class ProductPackControllerTest {
         verify(productPackService, times(1)).getPacksByProductId(PRODUCT_ID);
     }
 
+    @Test
+    public void shouldGet404ForUnavailableProductPacksByProductId() {
+        when(productPackService.getPacksByProductId(PRODUCT_ID)).thenThrow(new NoProductPackFoundException("Product pack for Product id " + PRODUCT_ID + " could not be found."));
 
+        given()
+                .accept(APPLICATION_JSON_VALUE)
+                .queryParam(PARAMETER_PRODUCT_ID, PRODUCT_ID)
+        .when()
+                .get(PATH)
+        .then()
+                .statusCode(SC_NOT_FOUND)
+                .body(matchesJsonSchemaInClasspath(RESPONSES_ERROR_SCHEMA_JSON));
+    }
 }

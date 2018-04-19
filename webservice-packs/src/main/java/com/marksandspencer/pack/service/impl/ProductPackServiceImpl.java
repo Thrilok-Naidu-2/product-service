@@ -2,6 +2,7 @@ package com.marksandspencer.pack.service.impl;
 
 
 import com.marksandspencer.pack.domain.ProductPack;
+import com.marksandspencer.pack.exceptions.NoProductPackFoundException;
 import com.marksandspencer.pack.repository.ProductPackRepository;
 import com.marksandspencer.pack.service.ProductPackService;
 import org.springframework.stereotype.Service;
@@ -22,6 +23,9 @@ public class ProductPackServiceImpl implements ProductPackService {
 
         final List<ProductPack> productPacks = productPackRepository.findProductPacksByProductId(productId);
 
+        if (productPacks.isEmpty()) {
+            throw new NoProductPackFoundException("Product pack for Product id " + productId + " could not be found.");
+        }
         return productPacks;
     }
 }

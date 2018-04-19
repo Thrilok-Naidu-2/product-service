@@ -2,6 +2,7 @@ package com.marksandspencer.pack.domain;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
+import com.marksandspencer.pack.domain.enums.TradeItemFormat;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 import org.apache.commons.lang3.builder.ToStringBuilder;
@@ -10,9 +11,7 @@ import org.springframework.data.mongodb.core.mapping.Document;
 
 import java.util.List;
 
-import static com.marksandspencer.pack.domain.ProductPackEnums.TradeItemFormat;
 
-@JsonInclude(JsonInclude.Include.NON_NULL)
 @Document(collection = "#{applicationConfig.getPackCollectionName()}")
 public class ProductPack {
 
@@ -122,33 +121,43 @@ public class ProductPack {
         private int version;
 
         @JsonProperty
+        @JsonInclude(JsonInclude.Include.NON_NULL)
         private String depth;
 
         @JsonProperty
+        @JsonInclude(JsonInclude.Include.NON_NULL)
         private String height;
 
         @JsonProperty
+        @JsonInclude(JsonInclude.Include.NON_NULL)
         private String width;
 
         @JsonProperty
+        @JsonInclude(JsonInclude.Include.NON_NULL)
         private String unitsOfDimension;
 
         @JsonProperty
+        @JsonInclude(JsonInclude.Include.NON_NULL)
         private String netWeight;
 
         @JsonProperty
+        @JsonInclude(JsonInclude.Include.NON_NULL)
         private String grossWeight;
 
         @JsonProperty
+        @JsonInclude(JsonInclude.Include.NON_NULL)
         private String unitsOfWeight;
 
         @JsonProperty
+        @JsonInclude(JsonInclude.Include.NON_NULL)
         private String volume;
 
         @JsonProperty
+        @JsonInclude(JsonInclude.Include.NON_NULL)
         private String unitsOfVolume;
 
         @JsonProperty
+        @JsonInclude(JsonInclude.Include.NON_EMPTY)
         private Barcodes barcodes;
 
         public int getVersion() {
@@ -301,6 +310,7 @@ public class ProductPack {
         }
     }
 
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
     public static class Barcodes {
 
         @JsonProperty

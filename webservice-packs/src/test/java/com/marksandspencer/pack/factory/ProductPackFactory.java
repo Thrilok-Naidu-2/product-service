@@ -1,7 +1,7 @@
 package com.marksandspencer.pack.factory;
 
 import com.marksandspencer.pack.domain.ProductPack;
-import com.marksandspencer.pack.domain.ProductPackEnums;
+import com.marksandspencer.pack.domain.enums.TradeItemFormat;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -19,7 +19,7 @@ public class ProductPackFactory {
 
         list_one.setPackID("000000000060110794DIS");
         list_one.setProductId("1235");
-        list_one.setTradeItemFormat(ProductPackEnums.TradeItemFormat.INNER_PACK);
+        list_one.setTradeItemFormat(TradeItemFormat.INNER_PACK);
         list_one.setQuantityUnits(1);
         final List<ProductPack.PackVersion> packVersionListOne = new ArrayList<>();
         final ProductPack.PackVersion packVersionOne = new ProductPack.PackVersion();
@@ -47,7 +47,7 @@ public class ProductPackFactory {
 
         list_one.setPackID("000000000060110794DIS");
         list_one.setProductId("1235");
-        list_one.setTradeItemFormat(ProductPackEnums.TradeItemFormat.DISPLAY_PACK);
+        list_one.setTradeItemFormat(TradeItemFormat.DISPLAY_PACK);
         list_one.setQuantityUnits(1);
         final List<ProductPack.PackVersion> packVersionListTwo = new ArrayList<>();
         final ProductPack.PackVersion packVersionTwo = new ProductPack.PackVersion();
@@ -98,7 +98,7 @@ public class ProductPackFactory {
 
         productPack.setProductId(productId);
         productPack.setPackID("123");
-        productPack.setTradeItemFormat(ProductPackEnums.TradeItemFormat.INNER_PACK);
+        productPack.setTradeItemFormat(TradeItemFormat.INNER_PACK);
         productPack.setQuantityUnits(1);
         final List<ProductPack.PackVersion> packVersion = new ArrayList<>();
         final ProductPack.PackVersion packVersions = new ProductPack.PackVersion();

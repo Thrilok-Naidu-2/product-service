@@ -1,7 +1,6 @@
 package com.marksandspencer.pack.controller;
 
 
-import com.marksandspencer.pack.domain.ProductPack;
 import com.marksandspencer.pack.domain.wrappers.response.ProductPacksList;
 import com.marksandspencer.pack.service.ProductPackService;
 import org.springframework.http.HttpStatus;
@@ -29,7 +28,7 @@ public class ProductPackController {
      */
 
     @RequestMapping(value = "/v1/details", method = RequestMethod.GET, produces = "application/json")
-    public ResponseEntity<ProductPack> getPacksByProductId(@RequestParam(value = "productId") final String productId) {
+    public ResponseEntity<ProductPacksList> getPacksByProductId(@RequestParam(value = "productId") final String productId) {
 
         return new ResponseEntity(new ProductPacksList(productPackService.getPacksByProductId(productId)), HttpStatus.OK);
     }

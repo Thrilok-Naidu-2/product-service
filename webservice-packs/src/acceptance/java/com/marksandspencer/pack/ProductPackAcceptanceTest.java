@@ -31,6 +31,7 @@ import java.util.Map;
 import static io.restassured.RestAssured.basic;
 import static io.restassured.RestAssured.given;
 import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInClasspath;
+import static org.apache.http.HttpStatus.SC_NOT_FOUND;
 import static org.apache.http.HttpStatus.SC_OK;
 import static org.hamcrest.Matchers.is;
 import static org.junit.Assert.assertThat;
@@ -43,6 +44,8 @@ import static org.springframework.boot.test.context.SpringBootTest.WebEnvironmen
 public class ProductPackAcceptanceTest {
 
     private static final String PRODUCT_ID = "1234";
+
+    private static final String PRODUCT_ID_2 = "15423";
 
     private static final String PATH = "/api/packs/";
 
@@ -115,7 +118,17 @@ public class ProductPackAcceptanceTest {
 
         withParameter(PARAMETER_PRODUCT_ID, PRODUCT_ID);
 
-        assertResponseHasProductPacks();
+        final ValidatableResponse response = getPacksAndAssertSuccess(parameters);
+        assertResponseContainsProductPack(response);
+
+    }
+
+    @Test
+    public void shouldGetNotFoundIfNoPackForProductId() {
+
+        withParameter(PARAMETER_PRODUCT_ID, PRODUCT_ID_2);
+
+        final ValidatableResponse response = shouldNotGetPacksAndAssert(parameters);
 
     }
 
@@ -124,13 +137,8 @@ public class ProductPackAcceptanceTest {
         parameters.put(parameterName, value);
     }
 
-    private void assertResponseHasProductPacks() {
 
-        final ValidatableResponse response = searchAndAssertSuccess(parameters);
-        assertResponseContainsProductPack(response);
-    }
-
-    private ValidatableResponse searchAndAssertSuccess(final Map<String, ?> parametersMap) {
+    private ValidatableResponse getPacksAndAssertSuccess(final Map<String, ?> parametersMap) {
         return
                given()
                        .config(validationConfig)
@@ -152,6 +160,18 @@ public class ProductPackAcceptanceTest {
         response.body(TRADE_ITEM_FORMAT_PATH, is(newlyCreatedProductPacks.get(0).getTradeItemFormat().value()));
         response.body(QUANTITY_UNITS_PATH, is(newlyCreatedProductPacks.get(0).getQuantityUnits()));
 
+    }
+
+    private ValidatableResponse shouldNotGetPacksAndAssert(final Map<String, ?> parametersMap) {
+        return
+               given()
+                       .config(validationConfig)
+                       .contentType(ContentType.JSON)
+                       .queryParams(parametersMap)
+               .when()
+                       .get(getDetailsPath())
+               .then()
+                       .statusCode(SC_NOT_FOUND) ;
     }
 
     private void buildTestSetUp() {

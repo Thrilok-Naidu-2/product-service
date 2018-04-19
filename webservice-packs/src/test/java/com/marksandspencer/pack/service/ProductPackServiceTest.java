@@ -1,21 +1,27 @@
 package com.marksandspencer.pack.service;
 
 import com.marksandspencer.pack.domain.ProductPack;
+import com.marksandspencer.pack.exceptions.NoProductPackFoundException;
 import com.marksandspencer.pack.factory.ProductPackFactory;
 import com.marksandspencer.pack.repository.ProductPackRepository;
 import com.marksandspencer.pack.service.impl.ProductPackServiceImpl;
 import org.junit.Before;
+import org.junit.Rule;
 import org.junit.Test;
+import org.junit.rules.ExpectedException;
 import org.mockito.Mock;
 
+import java.util.ArrayList;
 import java.util.List;
 
-import static org.hamcrest.CoreMatchers.is;
-import static org.junit.Assert.assertThat;
+import static org.junit.Assert.assertEquals;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
 public class ProductPackServiceTest {
+
+    @Rule
+    public ExpectedException thrown = ExpectedException.none();
 
     private static final String PRODUCT_ID = "1235";
 
@@ -39,12 +45,18 @@ public class ProductPackServiceTest {
 
         final List<ProductPack> productPacks = productPackService.getPacksByProductId(PRODUCT_ID);
 
-        assertThat(productPacks.size(), is(2));
-        assertThat(productPacks.get(0).getProductId(), is(defaultProductPackList.get(0).getProductId()));
-        assertThat(productPacks.get(0).getPackID(), is(defaultProductPackList.get(0).getPackID()));
-        assertThat(productPacks.get(0).getPackVersion().get(0).getVersion(), is(defaultProductPackList.get(0).getPackVersion().get(0).getVersion()));
-        assertThat(productPacks.get(0).getTradeItemFormat(), is(defaultProductPackList.get(0).getTradeItemFormat()));
-        assertThat(productPacks.get(0).getQuantityUnits(), is(defaultProductPackList.get(0).getQuantityUnits()));
+        assertEquals(defaultProductPackList, productPacks);
+
+    }
+
+    @Test
+    public void shouldThrowNoProductPackFoundException() {
+
+        List<ProductPack> emptyList = new ArrayList<>();
+        when(productPackRepository.findProductPacksByProductId(PRODUCT_ID)).thenReturn(emptyList);
+        thrown.expect(NoProductPackFoundException.class);
+        thrown.expectMessage("Product pack for Product id " + PRODUCT_ID + " could not be found.");
+        productPackService.getPacksByProductId(PRODUCT_ID);
     }
 
 }
