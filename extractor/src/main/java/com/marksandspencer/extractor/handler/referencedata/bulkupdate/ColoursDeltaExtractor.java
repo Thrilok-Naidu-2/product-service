@@ -9,8 +9,8 @@ import java.util.Map;
 import java.util.Set;
 import java.util.function.Function;
 import java.util.function.Predicate;
-import java.util.stream.Collectors;
 
+import static java.util.stream.Collectors.toMap;
 import static java.util.stream.Collectors.toSet;
 
 @Component
@@ -32,7 +32,7 @@ public class ColoursDeltaExtractor {
 	}
 
 	private Map<String, Colour> getAllColours(List<ColourGroup> referenceData) {
-		return referenceData.stream().flatMap(cg -> cg.getColours().stream()).collect(Collectors.toMap(Colour::getCode, Function.identity()));
+		return referenceData.stream().flatMap(cg -> cg.getColours().stream()).collect(toMap(Colour::getCode, Function.identity()));
 	}
 
 	private Set<Colour> extractAddedColours(final Map<String, Colour> currentColours, final Map<String, Colour> newColours) {
