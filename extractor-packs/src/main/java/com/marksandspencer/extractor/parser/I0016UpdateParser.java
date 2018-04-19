@@ -1,10 +1,10 @@
 package com.marksandspencer.extractor.parser;
 
+import com.marksandspencer.extractor.domain.enums.TradeItemFormat;
 import com.marksandspencer.extractor.domain.kafka.I0016Message;
 import com.marksandspencer.extractor.domain.kafka.ProductPackConstants;
 import com.marksandspencer.extractor.domain.persistence.AssortmentListType;
 import com.marksandspencer.extractor.domain.persistence.ProductPack;
-import com.marksandspencer.extractor.domain.persistence.ProductPackEnums;
 import com.marksandspencer.extractor.logging.ProductLoggingConstants;
 import com.marksandspencer.helper.product.ParserUtils;
 import com.marksandspencer.utils.datetime.DateUtils;
@@ -117,20 +117,28 @@ public class I0016UpdateParser {
 				productPack.setQuantityUnits((Integer) commonUtils.requiredFieldConversion((uom.getUomToBaseUoMNumerator()), "quantityUnits", Integer.class));
 				productPack.setPackVersion(createPackVersions(uom, parseAssortmentListType(article.getAssortmentListType()), article.getFoodsTrayWeight(), article.getBaseUoM(), article.getPoUoM()));
 				productPack.setLastUpdatedSource(getLastUpdatedSource(i0016Message));
+				productPack.setSourceTransactionId(getSourceTransactionId(i0016Message));
+				productPack.setMessageId(getMessageId(i0016Message));
+				productPack.setOffset(MDC.get("offset"));
 				productPacks.add(productPack);
 			}
 		}
 		return productPacks;
 	}
 
-	private ProductPackEnums.TradeItemFormat createTradeItemFormat(final String uomName) {
-		ProductPackEnums.TradeItemFormat tradeItemFormat = ProductPackEnums.TradeItemFormat.NOT_DEFINED;
-		if (uomName.equals(ProductPackConstants.UoM_DIS)) {
-			tradeItemFormat = ProductPackEnums.TradeItemFormat.DISPLAY_PACK;
-		} else if (uomName.matches(ProductPackConstants.UoM_OUTER)) {
-			tradeItemFormat = ProductPackEnums.TradeItemFormat.OUTER_PACK;
-		} else if (uomName.matches(ProductPackConstants.UoM_INNER)) {
-			tradeItemFormat = ProductPackEnums.TradeItemFormat.INNER_PACK;
+	private String getMessageId(final I0016Message i0016Message) {
+		String messageId = i0016Message.getHeader() != null ? i0016Message.getHeader().getMessageId() : null;
+		return (String) commonUtils.requiredFieldConversion(messageId, "MessageId");
+	}
+
+	private TradeItemFormat createTradeItemFormat(final String uomName) {
+		TradeItemFormat tradeItemFormat = TradeItemFormat.NOT_DEFINED;
+		if (ProductPackConstants.UoM_DIS.equals(uomName)) {
+			tradeItemFormat = TradeItemFormat.DISPLAY_PACK;
+		} else if (ProductPackConstants.UoM_OUTER.matches(uomName)) {
+			tradeItemFormat = TradeItemFormat.OUTER_PACK;
+		} else if (ProductPackConstants.UoM_INNER.matches(uomName)) {
+			tradeItemFormat = TradeItemFormat.INNER_PACK;
 		}
 		return tradeItemFormat;
 	}
@@ -145,7 +153,7 @@ public class I0016UpdateParser {
 		packVersion.setUnitsOfDimension(uom.getUoDiso());
 		if (foodsTrayWeight != null && foodsTrayWeight.size() > 0) {
 			for (I0016Message.FoodsTrayWeight foodsTrayWeightItem : foodsTrayWeight) {
-				if (isFoodsTrayWeightToParse(foodsTrayWeightItem) && poUoM.equalsIgnoreCase(uom.getUomName())) {
+				if (isFoodsTrayWeightToParse(foodsTrayWeightItem) && poUoM != null && poUoM.equalsIgnoreCase(uom.getUomName())) {
 					packVersion.setNetWeight(foodsTrayWeightItem.getVendorNetWeight());
 				}
 			}
@@ -153,7 +161,7 @@ public class I0016UpdateParser {
 		if (assortmentListType.equals(AssortmentListType.FOODS)) {
 			if (foodsTrayWeight != null && foodsTrayWeight.size() > 0) {
 				for (I0016Message.FoodsTrayWeight foodsTrayWeightItem : foodsTrayWeight) {
-					if (isFoodsTrayWeightToParse(foodsTrayWeightItem) && poUoM.equalsIgnoreCase(uom.getUomName())) {
+					if (isFoodsTrayWeightToParse(foodsTrayWeightItem) && poUoM != null && poUoM.equalsIgnoreCase(uom.getUomName())) {
 						packVersion.setGrossWeight(foodsTrayWeightItem.getVendorGrossWeight());
 					}
 				}
@@ -161,7 +169,7 @@ public class I0016UpdateParser {
 		} else if (assortmentListType.equals(AssortmentListType.C_AND_H)) {
 			packVersion.setGrossWeight(uom.getGrossWeight());
 		}
-		if (baseUoM.equalsIgnoreCase(uom.getUomName())) {
+		if (baseUoM != null && baseUoM.equalsIgnoreCase(uom.getUomName())) {
 			packVersion.setUnitsOfWeight(uom.getWeightUoMiso());
 			packVersion.setVolume(uom.getVolume());
 			packVersion.setUnitsOfVolume(uom.getVolumeUoMiso());
@@ -181,6 +189,10 @@ public class I0016UpdateParser {
 				&& DateUtils.compareTimestamp(DateUtils.parseLocalDateToInstant(currentDate), DateUtils.parseLocalDateToInstant(endDate));
 	}
 
+	private String getSourceTransactionId(final I0016Message i0016Message) {
+		String sourceTransactionId = i0016Message.getHeader() != null && i0016Message.getHeader().getIntegrationExtension() != null ? i0016Message.getHeader().getIntegrationExtension().getiDocNum() : null;
+		return (String) commonUtils.requiredFieldConversion(sourceTransactionId, "IDocNum");
+	}
 
 	private ProductPack.Barcodes createProductPackBarcode(I0016Message.Uom uom) {
 		ProductPack.Barcodes productPackBarcode = null;
