@@ -451,7 +451,7 @@ public class I0016UpdateParser {
 	        if (isNotBlank(demandPlanning.getActivationDate()) && !demandPlanning.getActivationDate().matches("^0*$")) {
 		        productDemandPlanning.setActivationDate(formatDate(demandPlanning.getActivationDate()));
 	        }
-	        
+
 	        productDemandPlanning.setSalesProfile(demandPlanning.getSalesProfile());
 	        productDemandPlanning.setSalesProfileDesc(demandPlanning.getSalesProfileDesc());
 

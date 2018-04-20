@@ -27,7 +27,7 @@ public class I0016DeletionParser {
     }
 
     private boolean isArticleToDelete(final I0016Message.Article article) {
-        return !ParserUtils.articleShouldBeSaved(article);
+        return !ParserUtils.articleShouldBeSavedByCreationStatus(article);
     }
 
     public void setRepository(final ProductRepository repository) {

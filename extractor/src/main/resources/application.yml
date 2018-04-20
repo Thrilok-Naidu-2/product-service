@@ -27,16 +27,16 @@ logging:
   level.root: ERROR
 logging.level.com.marksandspencer: info
 kafka:
-  bootstrap-server: localhost:9092
+  bootstrap-server: dev-eun-kafka-pip-0001.northeurope.cloudapp.azure.com:9092
   timeout: 10000
   topic: I0016
-  group: local_prodex_03
+  group: local_prodex_04
   concurrency: 2
   handler:
     baseProductUrl: product-service-local.dev.platform.mnscorp.net
 
 eventhub:
-  sendEvents: true
+  sendEvents: false
   sasKeyName: es
   storageAccountName: es-dev-eventhub
   nameSpaceName: es-eventhub

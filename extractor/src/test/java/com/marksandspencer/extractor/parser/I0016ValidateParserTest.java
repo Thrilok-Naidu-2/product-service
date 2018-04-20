@@ -86,7 +86,7 @@ public class I0016ValidateParserTest {
 		articleHeader.setArticleType(null);
 		articleHeader.setMerchandiseCat(null);
 
-		final I0016Message.Article article = articleHeader.getArticle().get(0);
+		final I0016Message.Article article = articleHeader.getArticles().get(0);
 		article.setHierarchyLevel(null);
 		article.setAssortmentListType(null);
 		article.setCreatedOn(null);
@@ -141,7 +141,7 @@ public class I0016ValidateParserTest {
 		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
 		final I0016Message.ArticleDescription artDesc = new I0016Message.ArticleDescription();
 		artDesc.setArticleDesc("Any Desc");
-		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setArticleDescription(Collections.singletonList(artDesc));
+		sapMessage.getPayload().getArticleHeader().getArticles().get(0).setArticleDescription(Collections.singletonList(artDesc));
 
 		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
 		assertEquals(1, resultProductList.get(0).getProductDescriptions().size());
@@ -164,7 +164,7 @@ public class I0016ValidateParserTest {
 		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
 		final I0016Message.Tax tax = new I0016Message.Tax();
 		tax.setDepCtryISO(null);
-		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setTax(Collections.singletonList(tax));
+		sapMessage.getPayload().getArticleHeader().getArticles().get(0).setTax(Collections.singletonList(tax));
 
 		List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
 		assertEquals(0, resultProductList.get(0).getTax().size());
@@ -175,7 +175,7 @@ public class I0016ValidateParserTest {
 		tax.setInputTaxInd("1");
 		tax.setOutputTaxClass1("s");
 		tax.setOutputTaxCat1("s");
-		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setTax(Collections.singletonList(tax));
+		sapMessage.getPayload().getArticleHeader().getArticles().get(0).setTax(Collections.singletonList(tax));
 
 		resultProductList = i0016UpdateParser.parseMessage(sapMessage);
 		assertEquals(1, resultProductList.get(0).getTax().size());
@@ -200,7 +200,7 @@ public class I0016ValidateParserTest {
 		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
 		final I0016Message.Tax tax = new I0016Message.Tax();
 		tax.setOutputTaxCat1("1");
-		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setTax(Collections.singletonList(tax));
+		sapMessage.getPayload().getArticleHeader().getArticles().get(0).setTax(Collections.singletonList(tax));
 
 		List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
 		assertEquals(1, resultProductList.get(0).getTax().size());
@@ -232,7 +232,7 @@ public class I0016ValidateParserTest {
 		final I0016Message.SplitRateTax splitRateTax = new I0016Message.SplitRateTax();
 		splitRateTax.setTaxCategory("1");
 		tax.setSplitRateTax(Collections.singletonList(splitRateTax));
-		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setTax(Collections.singletonList(tax));
+		sapMessage.getPayload().getArticleHeader().getArticles().get(0).setTax(Collections.singletonList(tax));
 
 		List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
 		assertEquals(1, resultProductList.get(0).getTax().size());
@@ -249,7 +249,7 @@ public class I0016ValidateParserTest {
 		final I0016Message.SplitRateTax splitRateTax2 = new I0016Message.SplitRateTax();
 		splitRateTax2.setTaxClassification("1");
 		tax.setSplitRateTax(Collections.singletonList(splitRateTax2));
-		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setTax(Collections.singletonList(tax));
+		sapMessage.getPayload().getArticleHeader().getArticles().get(0).setTax(Collections.singletonList(tax));
 
 		resultProductList = i0016UpdateParser.parseMessage(sapMessage);
 		assertEquals(1, resultProductList.get(0).getTax().size());
@@ -280,17 +280,17 @@ public class I0016ValidateParserTest {
 	@Test
 	public void testValidProductMissingRequiredStrokeDescAttrs() throws IOException, ProcessingException {
 		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
-		final I0016Message.Uom uom = sapMessage.getPayload().getArticleHeader().getArticle().get(0).getUomList().get(0);
+		final I0016Message.Uom uom = sapMessage.getPayload().getArticleHeader().getArticles().get(0).getUomList().get(0);
 		// These have to match for the parser to process
 		uom.setUomName("EA");
 		uom.getEan().get(0).setIntlArticleNoCat("");
-		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setBaseUoM("EA");
-		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setArticleDescription(Collections.singletonList(new I0016Message.ArticleDescription()));
+		sapMessage.getPayload().getArticleHeader().getArticles().get(0).setBaseUoM("EA");
+		sapMessage.getPayload().getArticleHeader().getArticles().get(0).setArticleDescription(Collections.singletonList(new I0016Message.ArticleDescription()));
 		final I0016Message.UoMArtText uomArtText = new I0016Message.UoMArtText();
 		// Has to be non null to be processed
 		uomArtText.setUoMArticleDesc("");
 		uom.setUoMArtText(uomArtText);
-		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setUomList(Collections.singletonList(uom));
+		sapMessage.getPayload().getArticleHeader().getArticles().get(0).setUomList(Collections.singletonList(uom));
 
 		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
 		assertEquals(1, resultProductList.size());

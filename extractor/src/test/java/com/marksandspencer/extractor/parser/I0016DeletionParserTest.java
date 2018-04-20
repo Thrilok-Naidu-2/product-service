@@ -84,7 +84,7 @@ public class I0016DeletionParserTest {
         final List<I0016Message.Article> articleList = new ArrayList<>();
         final I0016Message.Article article = createBareMinimumArticle();
         articleList.add(article);
-        articleHeader.setArticle(articleList);
+        articleHeader.setArticles(articleList);
         payload.setArticleHeader(articleHeader);
         message.setPayload(payload);
         return message;
@@ -129,7 +129,7 @@ public class I0016DeletionParserTest {
     }
 
     private I0016Message.Article getArticleFromMessage() {
-        return message.getPayload().getArticleHeader().getArticle().get(0);
+        return message.getPayload().getArticleHeader().getArticles().get(0);
     }
 
     private void mockExistingProduct(final Product product) {

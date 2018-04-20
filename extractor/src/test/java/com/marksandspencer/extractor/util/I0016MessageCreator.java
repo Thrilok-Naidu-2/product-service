@@ -78,7 +78,7 @@ public class I0016MessageCreator {
         final List<I0016Message.Article> articleList = new ArrayList<>(1);
         final I0016Message.Article article = createBareMinimumArticle(articleNo);
         articleList.add(article);
-        articleHeader.setArticle(articleList);
+        articleHeader.setArticles(articleList);
         articleHeader.setParentArticleNo("000000000021200085");
         articleHeader.setMerchandiseCat("A51020102");
         articleHeader.setArticleType("Z001");
@@ -255,9 +255,9 @@ public class I0016MessageCreator {
 
         uomList.add(uom);
 
-        sapMessage.getPayload().getArticleHeader().getArticle().get(0).setUomList(uomList);
+        sapMessage.getPayload().getArticleHeader().getArticles().get(0).setUomList(uomList);
 
-        sapMessage.getPayload().getArticleHeader().getArticle().get(0).setBaseUoM(EA);
+        sapMessage.getPayload().getArticleHeader().getArticles().get(0).setBaseUoM(EA);
 
         return sapMessage;
     }
