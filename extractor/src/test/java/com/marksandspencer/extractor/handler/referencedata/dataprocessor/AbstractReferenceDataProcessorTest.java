@@ -1,0 +1,104 @@
+package com.marksandspencer.extractor.handler.referencedata.dataprocessor;
+
+import com.marksandspencer.extractor.cache.ReferenceDataCache;
+import com.marksandspencer.extractor.domain.mq.I0022Message;
+import com.marksandspencer.extractor.exception.ReferenceDataParseException;
+import com.marksandspencer.extractor.exception.ReferenceDataProcessingException;
+import com.marksandspencer.extractor.handler.referencedata.delta.ReferenceDataDeltaUpdater;
+import com.marksandspencer.extractor.handler.referencedata.update.ReferenceDataUpdater;
+import com.marksandspencer.extractor.parser.referencedata.ReferenceDataParser;
+import org.junit.Test;
+import org.junit.runner.RunWith;
+import org.mockito.InOrder;
+import org.mockito.Mock;
+import org.mockito.runners.MockitoJUnitRunner;
+import org.springframework.data.mongodb.repository.MongoRepository;
+
+import java.util.List;
+
+import static org.junit.Assert.fail;
+import static org.mockito.Matchers.any;
+import static org.mockito.Mockito.doThrow;
+import static org.mockito.Mockito.inOrder;
+import static org.mockito.Mockito.never;
+import static org.mockito.Mockito.times;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.when;
+
+@RunWith(MockitoJUnitRunner.class)
+public abstract class AbstractReferenceDataProcessorTest<T> {
+
+	@Mock
+	private I0022Message i0022Message;
+
+	@Mock
+	private List<T> currentReferenceData;
+
+	@Mock
+	private List<T> newReferenceData;
+
+	protected abstract MongoRepository<T, String> repository();
+
+	protected abstract ReferenceDataParser<T> parser();
+
+	protected abstract ReferenceDataUpdater<T> updater();
+
+	protected abstract ReferenceDataCache cache();
+
+	protected abstract ReferenceDataProcessor processor();
+
+	protected abstract ReferenceDataDeltaUpdater<T> deltaUpdater();
+
+	@Test
+	public void shouldProcessInRightOrder() {
+
+		when(repository().findAll()).thenReturn(currentReferenceData);
+
+		when(parser().parse(i0022Message)).thenReturn(newReferenceData);
+
+		processor().processData(i0022Message);
+
+		InOrder inOrder = inOrder(repository(), updater(), cache(), deltaUpdater());
+
+		inOrder.verify(repository()).findAll();
+
+		inOrder.verify(updater()).update(newReferenceData);
+
+		inOrder.verify(cache()).refresh();
+
+		inOrder.verify(deltaUpdater()).updateDelta(currentReferenceData, newReferenceData);
+	}
+
+	@Test
+	public void shouldNotCallUpdateIfParseFailed() {
+		try {
+			when(parser().parse(i0022Message)).thenThrow(new ReferenceDataParseException("Test"));
+
+			processor().processData(i0022Message);
+
+			fail();
+		} catch (Exception exception) {
+			verify(updater(), never()).update(newReferenceData);
+			verify(cache(), never()).refresh();
+			verify(deltaUpdater(), never()).updateDelta(any(), any());
+		}
+	}
+
+	@Test
+	public void shouldNotCallCallRefreshIfUpdateFailed() {
+		try {
+			when(parser().parse(i0022Message)).thenReturn(newReferenceData);
+
+			doThrow(new ReferenceDataProcessingException("Test")).when(updater()).update(newReferenceData);
+
+			processor().processData(i0022Message);
+
+			fail();
+		} catch (Exception exception) {
+			verify(updater(), times(1)).update(newReferenceData);
+			verify(cache(), never()).refresh();
+			verify(deltaUpdater(), never()).updateDelta(any(), any());
+		}
+	}
+
+}

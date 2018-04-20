@@ -1,5 +1,6 @@
 package com.marksandspencer.extractor.handler.referencedata.bulkupdate;
 
+import com.marksandspencer.extractor.handler.referencedata.delta.extractor.DeltaExtractorUtils;
 import org.junit.Test;
 
 import java.util.HashMap;
