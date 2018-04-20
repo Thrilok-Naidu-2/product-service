@@ -20,6 +20,7 @@ import java.util.List;
 import static com.marksandspencer.dataextract.domain.ExtractStatus.COMPLETED;
 import static com.marksandspencer.dataextract.domain.ExtractStatus.FAILED;
 import static java.util.Arrays.asList;
+import static org.mockito.Matchers.anyInt;
 import static org.mockito.Matchers.anyString;
 import static org.mockito.Mockito.inOrder;
 import static org.mockito.Mockito.never;
@@ -51,6 +52,10 @@ public class AsyncExtractorTest {
 
     private List<Product> products;
 
+    private static final int WAITING_TIME_MS = 300000; //5 MIN
+
+    private static final int SLEEPING_TIME_MS = 5000; // 5 Seconds
+
     @Before
     public void setup() {
         products = asList(ProductFactory.getDefaultProduct());
@@ -58,7 +63,7 @@ public class AsyncExtractorTest {
     }
 
     @Test
-    public void startDataExtract() throws IOException {
+    public void startDataExtract() throws IOException, InterruptedException {
         when(productRepository.findBySupplyChainmethod("Y")).thenReturn(products);
         when(extractUtility.createJsonFile(products)).thenReturn(JSON_FILE_PATH);
 
@@ -66,12 +71,12 @@ public class AsyncExtractorTest {
 
         final InOrder inOrder = inOrder(blobManagerJson, statusHelper);
 
-        inOrder.verify(blobManagerJson, times(1)).uploadFile(JSON_FILE_PATH);
+        inOrder.verify(blobManagerJson, times(1)).uploadFileAndWaitForCompletion(JSON_FILE_PATH , WAITING_TIME_MS , SLEEPING_TIME_MS);
         inOrder.verify(statusHelper, times(1)).setExtractionStatus(COMPLETED);
     }
 
     @Test
-    public void shouldSetStatusFailedIfThereIsExceptionWhenExtractingData() throws IOException {
+    public void shouldSetStatusFailedIfThereIsExceptionWhenExtractingData() throws IOException, InterruptedException {
         when(productRepository.findBySupplyChainmethod("Y")).thenThrow(new IllegalArgumentException("Test exception"));
 
         try {
@@ -81,7 +86,7 @@ public class AsyncExtractorTest {
             //nop
         }
 
-        verify(blobManagerJson, never()).uploadFile(anyString());
+        verify(blobManagerJson, never()).uploadFileAndWaitForCompletion(anyString() , anyInt() , anyInt());
         verify(statusHelper, times(1)).setExtractionStatus(FAILED);
     }
 
