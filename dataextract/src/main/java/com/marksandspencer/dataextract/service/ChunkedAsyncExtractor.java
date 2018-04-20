@@ -9,6 +9,7 @@ import org.apache.commons.logging.LogFactory;
 import org.springframework.data.domain.Pageable;
 import org.springframework.scheduling.annotation.Async;
 import org.springframework.scheduling.annotation.AsyncResult;
+import com.marksandspencer.blob.exception.ExtractUploadConfirmationException;
 
 import java.util.Collection;
 import java.util.HashSet;
@@ -41,14 +42,18 @@ public class ChunkedAsyncExtractor<T> implements AsyncExtractor {
 
 	private final ChunkedProcessingConfig chunkedProcessingConfig;
 
+	private static final int WAITING_TIME_MS = 300000; //5 MIN
+
+	private static final int SLEEPING_TIME_MS = 5000; // 5 Seconds
+
 	public ChunkedAsyncExtractor(
-			BlobManager blobManager,
-			BlobManager zippedBlobManager,
-			FailSafeDataExtractStatusHelper statusHelper,
-			DataExtractUtils dataExtractUtils,
-			Chunker<T> chunker,
-			FailSafeChunkExtractor<T> chunkExtractor,
-			ChunkedProcessingConfig chunkedProcessingConfig) {
+			final BlobManager blobManager,
+			final BlobManager zippedBlobManager,
+			final FailSafeDataExtractStatusHelper statusHelper,
+			final DataExtractUtils dataExtractUtils,
+			final Chunker<T> chunker,
+			final FailSafeChunkExtractor<T> chunkExtractor,
+			final ChunkedProcessingConfig chunkedProcessingConfig) {
 		this.jsonBlobManager = blobManager;
 		this.zippedBlobManager = zippedBlobManager;
 		this.statusHelper = statusHelper;
@@ -69,7 +74,7 @@ public class ChunkedAsyncExtractor<T> implements AsyncExtractor {
 
 			final ConcurrentHashMap<Pageable, String> chunksWithExtractFiles = new ConcurrentHashMap<>(chunkRequests.size());
 
-			ExecutorService executor = newFixedThreadPool(chunkedProcessingConfig.getQueryThreadNo());
+			final ExecutorService executor = newFixedThreadPool(chunkedProcessingConfig.getQueryThreadNo());
 
 			chunkRequests.forEach(chunkRequest -> executor.execute(() -> chunkExtractor.extractChunkRetryIfFails(chunkRequest, chunksWithExtractFiles)));
 
@@ -79,17 +84,26 @@ public class ChunkedAsyncExtractor<T> implements AsyncExtractor {
 
 			chunker.verifyAllChunksSucceeded(chunkRequests, chunksWithExtractFiles);
 
-			List<String> chunkExtractFilesInOrder = chunker.getChunkExtractFilesInOrder(chunksWithExtractFiles);
+			final List<String> chunkExtractFilesInOrder = chunker.getChunkExtractFilesInOrder(chunksWithExtractFiles);
 
-			String mergedExtractFile = dataExtractUtils.mergeJsonArrayChunkFiles(chunkExtractFilesInOrder);
+			final String mergedExtractFile = dataExtractUtils.mergeJsonArrayChunkFiles(chunkExtractFilesInOrder);
 
-			logger.debug("Uploading merged extract: " + mergedExtractFile);
-			jsonBlobManager.uploadFile(mergedExtractFile);
+			try {
+				logger.debug("Uploading merged extract: " + mergedExtractFile);
+				jsonBlobManager.uploadFileAndWaitForCompletion(mergedExtractFile , WAITING_TIME_MS , SLEEPING_TIME_MS );
 
-			String zippedExtractFile = dataExtractUtils.compress(mergedExtractFile);
+			} catch (ExtractUploadConfirmationException exception) {
+				logger.error("Merged extract upload confirmation timedout " + exception.getMessage() , exception);
+			}
+
+			final String zippedExtractFile = dataExtractUtils.compress(mergedExtractFile);
+			try {
 			// this is the zip file ... need to make zip the same extract
-			logger.debug("Uploading zipped extract: " + zippedExtractFile);
-			zippedBlobManager.uploadFile(zippedExtractFile);
+				logger.debug("Uploading zipped extract: " + zippedExtractFile);
+				zippedBlobManager.uploadFileAndWaitForCompletion(zippedExtractFile , WAITING_TIME_MS , SLEEPING_TIME_MS );
+			} catch (ExtractUploadConfirmationException exception) {
+				logger.error("Zipped extract upload confirmation timedout " + exception.getMessage() , exception);
+			}
 
 			statusHelper.setExtractStatusRetryIfFails(COMPLETED);
 
@@ -104,9 +118,9 @@ public class ChunkedAsyncExtractor<T> implements AsyncExtractor {
 		return new AsyncResult<>("");
 	}
 
-	private void deleteTempFiles(Collection<String> chunkExtractFiles, String mergedExtractFile, String zippedExtractFile) {
+	private void deleteTempFiles(final Collection<String> chunkExtractFiles, final String mergedExtractFile, final String zippedExtractFile) {
 		if (chunkedProcessingConfig.isDeleteTempFiles()) {
-			Set<String> filesToDelete = new HashSet<>(chunkExtractFiles);
+			final Set<String> filesToDelete = new HashSet<>(chunkExtractFiles);
 			filesToDelete.add(mergedExtractFile);
 			dataExtractUtils.deleteFilesIgnoreError(filesToDelete);
 		}
