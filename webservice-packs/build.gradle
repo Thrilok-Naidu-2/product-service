@@ -12,7 +12,6 @@ jar {
 }
 
 dependencies {
-    compile "org.springframework.boot:spring-boot-starter-thymeleaf"
     compile "com.marksandspencer:mands-springboot-logging:1.0.0"
     compile "com.marksandspencer:mands-springboot-hystrix:1.0.0"
     compile "org.springframework.boot:spring-boot-starter-data-mongodb:1.4.7.RELEASE"

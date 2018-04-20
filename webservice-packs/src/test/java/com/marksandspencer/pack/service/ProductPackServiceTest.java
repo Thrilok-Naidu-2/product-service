@@ -1,7 +1,6 @@
 package com.marksandspencer.pack.service;
 
 import com.marksandspencer.pack.domain.ProductPack;
-import com.marksandspencer.pack.exceptions.NoProductPackFoundException;
 import com.marksandspencer.pack.factory.ProductPackFactory;
 import com.marksandspencer.pack.repository.ProductPackRepository;
 import com.marksandspencer.pack.service.impl.ProductPackServiceImpl;
@@ -11,7 +10,6 @@ import org.junit.Test;
 import org.junit.rules.ExpectedException;
 import org.mockito.Mock;
 
-import java.util.ArrayList;
 import java.util.List;
 
 import static org.junit.Assert.assertEquals;
@@ -47,16 +45,6 @@ public class ProductPackServiceTest {
 
         assertEquals(defaultProductPackList, productPacks);
 
-    }
-
-    @Test
-    public void shouldThrowNoProductPackFoundException() {
-
-        List<ProductPack> emptyList = new ArrayList<>();
-        when(productPackRepository.findProductPacksByProductId(PRODUCT_ID)).thenReturn(emptyList);
-        thrown.expect(NoProductPackFoundException.class);
-        thrown.expectMessage("Product pack for Product id " + PRODUCT_ID + " could not be found.");
-        productPackService.getPacksByProductId(PRODUCT_ID);
     }
 
 }

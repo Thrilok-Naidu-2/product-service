@@ -31,7 +31,6 @@ import java.util.Map;
 import static io.restassured.RestAssured.basic;
 import static io.restassured.RestAssured.given;
 import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInClasspath;
-import static org.apache.http.HttpStatus.SC_NOT_FOUND;
 import static org.apache.http.HttpStatus.SC_OK;
 import static org.hamcrest.Matchers.is;
 import static org.junit.Assert.assertThat;
@@ -58,6 +57,8 @@ public class ProductPackAcceptanceTest {
     private static final String CONTRACT_RAML_RESPONSES_PATH = CONTRACT_RAML_PATH + "/responses";
 
     private static final String PRODUCT_PACKS_200_SCHEMA_JSON = CONTRACT_RAML_RESPONSES_PATH + "/get-product-packs-200.schema.json";
+
+    private static final String EMPTY_PRODUCT_PACKS_200_SCHEMA_JSON = CONTRACT_RAML_RESPONSES_PATH + "/empty-list-product-packs-200.schema.json";
 
     private final RestAssuredConfig validationConfig = RestAssured.config().sslConfig(new SSLConfig().relaxedHTTPSValidation());
 
@@ -124,19 +125,17 @@ public class ProductPackAcceptanceTest {
     }
 
     @Test
-    public void shouldGetNotFoundIfNoPackForProductId() {
+    public void shouldGetEmptyArrayNoPackPresentForProductId() {
 
         withParameter(PARAMETER_PRODUCT_ID, PRODUCT_ID_2);
 
-        final ValidatableResponse response = shouldNotGetPacksAndAssert(parameters);
-
+        final ValidatableResponse response = shouldNotGetPacksAndAssertSuccess(parameters);
     }
 
     private void withParameter(final String parameterName, final Object value) {
 
         parameters.put(parameterName, value);
     }
-
 
     private ValidatableResponse getPacksAndAssertSuccess(final Map<String, ?> parametersMap) {
         return
@@ -162,7 +161,7 @@ public class ProductPackAcceptanceTest {
 
     }
 
-    private ValidatableResponse shouldNotGetPacksAndAssert(final Map<String, ?> parametersMap) {
+    private ValidatableResponse shouldNotGetPacksAndAssertSuccess(final Map<String, ?> parametersMap) {
         return
                given()
                        .config(validationConfig)
@@ -171,7 +170,8 @@ public class ProductPackAcceptanceTest {
                .when()
                        .get(getDetailsPath())
                .then()
-                       .statusCode(SC_NOT_FOUND) ;
+                       .statusCode(SC_OK)
+                       .body(matchesJsonSchemaInClasspath((EMPTY_PRODUCT_PACKS_200_SCHEMA_JSON)));
     }
 
     private void buildTestSetUp() {

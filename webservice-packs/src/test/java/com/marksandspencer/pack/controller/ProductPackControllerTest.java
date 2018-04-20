@@ -1,7 +1,6 @@
 package com.marksandspencer.pack.controller;
 
 import com.marksandspencer.pack.domain.ProductPack;
-import com.marksandspencer.pack.exceptions.NoProductPackFoundException;
 import com.marksandspencer.pack.factory.ProductPackFactory;
 import com.marksandspencer.pack.service.ProductPackService;
 import com.marksandspencer.pack.service.impl.ProductPackServiceImpl;
@@ -15,7 +14,6 @@ import java.util.List;
 
 import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInClasspath;
 import static io.restassured.module.mockmvc.RestAssuredMockMvc.given;
-import static org.apache.http.HttpStatus.SC_NOT_FOUND;
 import static org.apache.http.HttpStatus.SC_OK;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.times;
@@ -49,7 +47,7 @@ public class ProductPackControllerTest {
 
     @Before
     public void setup() {
-        final MockMvcBuilder mockMvcBuilder = MockMvcBuilders.standaloneSetup(new ProductPackController(productPackService)).setControllerAdvice(new RestResponseEntityExceptionHandler());
+        final MockMvcBuilder mockMvcBuilder = MockMvcBuilders.standaloneSetup(new ProductPackController(productPackService));
         RestAssuredMockMvc.standaloneSetup(mockMvcBuilder);
     }
 
@@ -70,17 +68,4 @@ public class ProductPackControllerTest {
         verify(productPackService, times(1)).getPacksByProductId(PRODUCT_ID);
     }
 
-    @Test
-    public void shouldGet404ForUnavailableProductPacksByProductId() {
-        when(productPackService.getPacksByProductId(PRODUCT_ID)).thenThrow(new NoProductPackFoundException("Product pack for Product id " + PRODUCT_ID + " could not be found."));
-
-        given()
-                .accept(APPLICATION_JSON_VALUE)
-                .queryParam(PARAMETER_PRODUCT_ID, PRODUCT_ID)
-        .when()
-                .get(PATH)
-        .then()
-                .statusCode(SC_NOT_FOUND)
-                .body(matchesJsonSchemaInClasspath(RESPONSES_ERROR_SCHEMA_JSON));
-    }
 }
