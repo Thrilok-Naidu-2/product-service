@@ -74,6 +74,8 @@ public class ProductPackAcceptanceTest {
 
     private static final String QUANTITY_UNITS_PATH = "packs[0].quantityUnits";
 
+    private static final String LIST_SIZE = "packs.size()";
+
 
     @Autowired
     private ProductPackRepository productPackRepository;
@@ -169,7 +171,8 @@ public class ProductPackAcceptanceTest {
                        .get(getDetailsPath())
                .then()
                        .statusCode(SC_OK)
-                       .body(matchesJsonSchemaInClasspath((PRODUCT_PACKS_200_SCHEMA_JSON)));
+                       .body(matchesJsonSchemaInClasspath((PRODUCT_PACKS_200_SCHEMA_JSON)))
+                       .body(LIST_SIZE, is(0));
     }
 
     private void buildTestSetUp() {
