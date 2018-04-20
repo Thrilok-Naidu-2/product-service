@@ -33,13 +33,9 @@ public class ProductPackControllerTest {
 
     private static final String CONTRACT_RAML_PATH = "contract/raml";
 
-    private static final String CONTRACT_RAML_COMMON_PATH = CONTRACT_RAML_PATH + "/common";
-
     private static final String CONTRACT_RAML_RESPONSES_PATH = CONTRACT_RAML_PATH + "/responses";
 
     private static final String PRODUCT_PACKS_200_SCHEMA_JSON = CONTRACT_RAML_RESPONSES_PATH + "/get-product-packs-200.schema.json";
-
-    private static final String RESPONSES_ERROR_SCHEMA_JSON = CONTRACT_RAML_COMMON_PATH + "/common-error-response.schema.json";
 
     private final List<ProductPack> defaultProductPack = ProductPackFactory.getProductPacksList();
 
