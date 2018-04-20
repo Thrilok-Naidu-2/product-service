@@ -2,31 +2,31 @@ package com.marksandspencer.extractor.handler.referencedata.bulkupdate;
 
 import com.marksandspencer.extractor.domain.persistence.referencedata.Colour;
 
-import java.util.Collection;
+import java.util.Map;
 
 public class ColoursDelta {
 
-	private final Collection<Colour> coloursAdded;
+	private final Map<String, Colour> coloursAdded;
 
-	private final Collection<Colour> coloursRemoved;
+	private final Map<String, Colour> coloursRemoved;
 
-	private final Collection<Colour> coloursChanged;
+	private final Map<String, Colour> coloursChanged;
 
-	public ColoursDelta(final Collection<Colour> coloursAdded, final Collection<Colour> coloursRemoved, final Collection<Colour> coloursChanged) {
+	public ColoursDelta(final Map<String, Colour> coloursAdded, final Map<String, Colour> coloursRemoved, final Map<String, Colour> coloursChanged) {
 		this.coloursAdded = coloursAdded;
 		this.coloursRemoved = coloursRemoved;
 		this.coloursChanged = coloursChanged;
 	}
 
-	public Collection<Colour> getColoursAdded() {
+	public Map<String, Colour> getColoursAdded() {
 		return coloursAdded;
 	}
 
-	public Collection<Colour> getColoursRemoved() {
+	public Map<String, Colour> getColoursRemoved() {
 		return coloursRemoved;
 	}
 
-	public Collection<Colour> getColoursChanged() {
+	public Map<String, Colour> getColoursChanged() {
 		return coloursChanged;
 	}
 }

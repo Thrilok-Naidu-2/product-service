@@ -16,12 +16,13 @@ import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
 import java.util.Objects;
-import java.util.Optional;
 import java.util.stream.Collectors;
 
 import static com.marksandspencer.extractor.handler.referencedata.ReferenceDataConstants.LANGUAGE_EN;
+import static com.marksandspencer.extractor.handler.referencedata.bulkupdate.DeltaExtractorUtils.changedItems;
+import static com.marksandspencer.extractor.handler.referencedata.bulkupdate.DeltaExtractorUtils.itemsNotInOther;
+import static com.marksandspencer.extractor.handler.referencedata.bulkupdate.DeltaExtractorUtils.listOf;
 import static java.util.Arrays.asList;
-import static java.util.Collections.emptyList;
 import static org.apache.commons.lang3.StringUtils.isBlank;
 
 @Component
@@ -200,19 +201,15 @@ public class SizesDeltaExtractor {
 	}
 
 	private Map<SizeCacheKey, Size> extractAddedSizes(final Map<SizeCacheKey, Size> currentSizes, final Map<SizeCacheKey, Size> newSizes) {
-		return null;
+		return itemsNotInOther(newSizes, currentSizes);
 	}
 
 	private Map<SizeCacheKey, Size> extractRemovedSizes(final Map<SizeCacheKey, Size> currentSizes, final Map<SizeCacheKey, Size> newSizes) {
-		return null;
+		return itemsNotInOther(currentSizes, newSizes);
 	}
 
 	private Map<SizeCacheKey, Size> extractChangedSizes(final Map<SizeCacheKey, Size> currentSizes, final Map<SizeCacheKey, Size> newSizes) {
-		return null;
-	}
-
-	private <T> List<T> listOf(List<T> list) {
-		return Optional.of(list).orElse(emptyList());
+		return changedItems(currentSizes, newSizes);
 	}
 
 	private static class SizeWithCategory {
