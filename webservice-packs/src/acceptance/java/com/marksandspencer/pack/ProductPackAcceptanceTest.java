@@ -58,8 +58,6 @@ public class ProductPackAcceptanceTest {
 
     private static final String PRODUCT_PACKS_200_SCHEMA_JSON = CONTRACT_RAML_RESPONSES_PATH + "/get-product-packs-200.schema.json";
 
-    private static final String EMPTY_PRODUCT_PACKS_200_SCHEMA_JSON = CONTRACT_RAML_RESPONSES_PATH + "/empty-list-product-packs-200.schema.json";
-
     private final RestAssuredConfig validationConfig = RestAssured.config().sslConfig(new SSLConfig().relaxedHTTPSValidation());
 
     private List<ProductPack> newlyCreatedProductPacks;
@@ -171,7 +169,7 @@ public class ProductPackAcceptanceTest {
                        .get(getDetailsPath())
                .then()
                        .statusCode(SC_OK)
-                       .body(matchesJsonSchemaInClasspath((EMPTY_PRODUCT_PACKS_200_SCHEMA_JSON)));
+                       .body(matchesJsonSchemaInClasspath((PRODUCT_PACKS_200_SCHEMA_JSON)));
     }
 
     private void buildTestSetUp() {
