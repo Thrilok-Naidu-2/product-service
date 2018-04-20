@@ -8,17 +8,6 @@ extractor-packs/gradle.properties
 extractor-packs/src/main/resources/application-credentials.yml
 extractor/gradle.properties
 extractor/src/main/resources/application-credentials.yml
-infra/concourse/credentials.yml
-infra/concourse/gpg-public.key
-infra/concourse/gpg_private.key
-infra/helm/product-service-jmsbridge/credentials_dev.yaml
-infra/helm/product-service-jmsbridge/credentials_prod.yaml
-infra/helm/product-service-jmsbridge/credentials_stage.yaml
-infra/k8s/dev-kubeconfig.yaml
-infra/k8s/platform-kubeconfig.yaml
-infra/k8s/prod-kubeconfig.yaml
-infra/k8s/staging-kubeconfig.yaml
-infra/k8s/test-kubeconfig.yaml
 stackTest/src/stackTest/resources/application-credentials.yml
 stackTest/src/stackTest/resources/productservice_keystore.jks
 webservice-packs/src/main/resources/application-credentials.yml
