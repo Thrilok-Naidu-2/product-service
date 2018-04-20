@@ -9,10 +9,15 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Component;
 
+import java.util.AbstractMap.SimpleEntry;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Map.Entry;
+import java.util.Objects;
 import java.util.Optional;
+import java.util.stream.Collectors;
 
 import static com.marksandspencer.extractor.handler.referencedata.ReferenceDataConstants.LANGUAGE_EN;
 import static java.util.Arrays.asList;
@@ -137,7 +142,61 @@ public class SizesDeltaExtractor {
 	}
 
 	private Map<SizeCacheKey, Size> mergeSizesFromCategories(final Map<String, Map<SizeCacheKey, Size>> sizesPerCategory) {
-		return null;
+
+		Map<SizeCacheKey, List<SizeWithCategory>> allSizesForAllCategories = new HashMap<>();
+
+		sizesPerCategory.entrySet().forEach(sizePerCategory -> mergeSizesPerCategory(allSizesForAllCategories, sizePerCategory.getKey(), sizePerCategory.getValue()));
+
+		Map<SizeCacheKey, Size> allSizes = allSizesForAllCategories.entrySet().stream().filter(this::noDuplicateSize).map(this::toSingleSizePerKey).filter(Objects::nonNull).collect(Collectors.toMap(Entry::getKey, Entry::getValue));
+
+		return allSizes;
+	}
+
+	private void mergeSizesPerCategory(Map<SizeCacheKey, List<SizeWithCategory>> allSizes, String category, Map<SizeCacheKey, Size> sizesForCategory) {
+
+		if (sizesForCategory == null) {
+			logger.error("No sizes were found for category: " + category);
+			return;
+		}
+
+		sizesForCategory.entrySet().forEach(sizeForCategory -> addSize(allSizes, category, sizeForCategory.getKey(), sizeForCategory.getValue()));
+	}
+
+	private void addSize(Map<SizeCacheKey, List<SizeWithCategory>> allSizes, String category, SizeCacheKey key, Size size) {
+
+		if (!allSizes.containsKey(key)) {
+			allSizes.put(key, new ArrayList<>(1));
+		}
+
+		List<SizeWithCategory> sizesWithCategory = allSizes.get(key);
+
+		sizesWithCategory.add(new SizeWithCategory(category, size));
+	}
+
+	private boolean noDuplicateSize(Entry<SizeCacheKey, List<SizeWithCategory>> sizesPerKey) {
+
+		List<SizeWithCategory> sizesWithCategory = sizesPerKey.getValue();
+
+		if (sizesWithCategory.size() > 1) {
+			for (SizeWithCategory sizeWithCategory : sizesWithCategory) {
+				logger.error("Multiple sizes were for the same key. Key:  " + sizesPerKey.getKey() + ", Category: " + sizeWithCategory.getCategory() + ", size: " + sizeWithCategory.getSize());
+			}
+			return false;
+		} else {
+			return true;
+		}
+	}
+
+	private Entry<SizeCacheKey, Size> toSingleSizePerKey(Entry<SizeCacheKey, List<SizeWithCategory>> sizeWithCategory) {
+		SizeCacheKey key = sizeWithCategory.getKey();
+		List<SizeWithCategory> values = sizeWithCategory.getValue();
+
+		if (values.size() < 1) {
+			logger.error("No size was found for key: " + key);
+			return null;
+		}
+
+		return new SimpleEntry<>(key, values.get(0).getSize());
 	}
 
 	private Map<SizeCacheKey, Size> extractAddedSizes(final Map<SizeCacheKey, Size> currentSizes, final Map<SizeCacheKey, Size> newSizes) {
@@ -154,6 +213,26 @@ public class SizesDeltaExtractor {
 
 	private <T> List<T> listOf(List<T> list) {
 		return Optional.of(list).orElse(emptyList());
+	}
+
+	private static class SizeWithCategory {
+
+		private final String category;
+
+		private final Size size;
+
+		public SizeWithCategory(final String category, final Size size) {
+			this.category = category;
+			this.size = size;
+		}
+
+		public String getCategory() {
+			return category;
+		}
+
+		public Size getSize() {
+			return size;
+		}
 	}
 
 }
