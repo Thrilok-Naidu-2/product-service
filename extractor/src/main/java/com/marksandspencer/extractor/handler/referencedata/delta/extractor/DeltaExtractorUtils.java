@@ -34,7 +34,7 @@ public class DeltaExtractorUtils {
 	}
 
 	public static <T> List<T> listOf(List<T> list) {
-		return Optional.of(list).orElse(emptyList());
+		return Optional.ofNullable(list).orElse(emptyList());
 	}
 
 }
