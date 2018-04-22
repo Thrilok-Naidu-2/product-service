@@ -7,6 +7,7 @@ import com.marksandspencer.extractor.domain.persistence.referencedata.SizeDescri
 import com.marksandspencer.extractor.domain.persistence.referencedata.SizeRange;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.stereotype.Component;
 
 import java.util.AbstractMap;
 import java.util.ArrayList;
@@ -21,6 +22,7 @@ import static com.marksandspencer.extractor.handler.referencedata.delta.extracto
 import static java.util.Arrays.asList;
 import static org.apache.commons.lang3.StringUtils.isBlank;
 
+@Component
 public class SizesLookupDataExtractor {
 
 	private final Logger logger = LoggerFactory.getLogger(this.getClass());
