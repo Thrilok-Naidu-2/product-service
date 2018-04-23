@@ -50,7 +50,7 @@ public class StackTestPacks {
 
     private static final String PACK_PATH_ID = "details";
 
-    private static final String PACK_ID = "packId";
+    private static final String PACK_ID = "packID";
 
     private static final int POLLING_INTERVAL_MS = 1000;
 
@@ -83,7 +83,7 @@ public class StackTestPacks {
 
     @Before
     public void setup() {
-        baseApiPath = applicationConfig.getEndpoint() + PATH_BASE;
+        baseApiPath = applicationConfig.getPackendpoint() + PATH_BASE;
     }
 
     @After
