@@ -1,23 +1,20 @@
 {
-  "productId": "111111111100011111",
-  "packID": "111111111100011111DIS",
-  "tradeItemFormat": "DisplayPack",
-  "quantityUnits": 1,
-  "packVersion": [
+  "packs": [
     {
-      "version": 0,
-      "depth": "0.000",
-      "height": "0.000",
-      "width": "0.000",
-      "unitsOfDimension": "GRM",
-      "netWeight": "0.000",
-      "grossWeight": "0.000",
-      "unitsOfWeight": "KGM",
-      "volume": "0.000",
-      "unitsOfVolume": "MMQ",
-      "barcodes": {
-        "gTIN": ["09751194"]
-      }
+      "packID": "111111111100011111DIS",
+      "productId": "111111111100011111",
+      "tradeItemFormat": "DisplayPack",
+      "quantityUnits": 1,
+      "packVersion": [
+        {
+          "version": 0,
+          "depth": "0.000",
+          "height": "0.000",
+          "width": "0.000",
+          "unitsOfDimension": "MMT",
+          "grossWeight": "0.000"
+        }
+      ]
     }
   ]
 }
