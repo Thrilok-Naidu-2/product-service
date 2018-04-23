@@ -62,9 +62,9 @@
   "demandPlanning": [
     {
       "country": "ND",
-      "activationDate": "2016-11-14",
-      "salesProfile": "2590",
-      "salesProfileDesc": "MEALS",
+      "activationDate": null,
+      "salesProfile": null,
+      "salesProfileDesc": null,
       "status": "NotPlanned"
     },
     {
