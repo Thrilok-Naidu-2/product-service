@@ -30,6 +30,7 @@ spring:
       packCollectionName: ProductPack
 product:
   endpoint: http://product-service.dev.platform.mnscorp.net
+  packendpoint: http://productpack-service.dev.platform.mnscorp.net
 mq:
   queue: MS_AZ.ARTICLE_DISTR_CDF_I0016.ERQ
 ---
@@ -43,8 +44,9 @@ spring:
       database: stage-es-0001
       authentication-database: admin
       collectionName: Product_v3_03
-      packCollectionName: ProductPack
+      packCollectionName: ProductPack_2
 product:
   endpoint: http://product-service-stage.dev.platform.mnscorp.net
+  packendpoint: http://productpack-service-stage.dev.platform.mnscorp.net
 mq:
   queue: MS_AZ.ARTICLE_DISTR_CDF_I0016.STAGE.ERQ

@@ -77,8 +77,6 @@ public class StackTest {
 
     private HttpResponse response;
 
-    private String expectedPackId;
-
     @Before
     public void setup() {
         baseApiPath = applicationConfig.getEndpoint() + PATH_BASE;
