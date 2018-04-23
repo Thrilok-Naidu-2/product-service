@@ -49,12 +49,10 @@ public abstract class AbstractReferenceDataProcessor<T> implements ReferenceData
 		updateDelta(currentReferenceData, newReferenceData);
 	}
 
-	/**
-	 * We do not calculate and update delta for initial loads. This is to avoid the situation
-	 * of bulk update of all products at initial load, that would be very expensive.
-	 */
 	private void updateDelta(final List<T> currentReferenceData, List<T> newReferenceData) {
 		if (isEmpty(currentReferenceData)) {
+			// We do not calculate and update delta for initial loads.
+			// This is to avoid the situation of bulk update of all products at initial load, because it would be very expensive.
 			logger.info("Skipping delta update because no existing reference data was found. Avoiding full update.");
 			return;
 		}

@@ -12,9 +12,9 @@ import java.util.List;
 
 public abstract class AbstractSizesDeltaUpdater<T extends SizeCategory> implements ReferenceDataDeltaUpdater<T> {
 
-	protected final Logger logger = LoggerFactory.getLogger(this.getClass());
+	private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
-	protected final Tracer tracer = new Tracer(logger);
+	private final Tracer tracer = new Tracer(logger);
 
 	private final SizesDeltaExtractor deltaExtractor;
 
