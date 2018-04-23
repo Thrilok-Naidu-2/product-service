@@ -19,6 +19,7 @@ import java.util.stream.Collectors;
 
 import static com.marksandspencer.extractor.handler.referencedata.ReferenceDataConstants.LANGUAGE_EN;
 import static com.marksandspencer.extractor.handler.referencedata.delta.extractor.DeltaExtractorUtils.listOf;
+import static com.marksandspencer.extractor.utils.ReferenceDataUtils.as2PaddedIntegerString;
 import static java.util.Arrays.asList;
 import static org.apache.commons.lang3.StringUtils.isBlank;
 
@@ -110,18 +111,22 @@ public class SizesLookupDataExtractor {
 
 	private void addSizeForDescription(Map<SizeCacheKey, Size> sizesPerIndex, String rangeCode, Size size, SizeDescription description) {
 
-		String index = description.getId();
+		String descriptionId = description.getId();
 
-		SizeCacheKey sizeKey = new SizeCacheKey(rangeCode, index);
+		SizeCacheKey sizeKey = createKey(rangeCode, descriptionId);
 
 		if (sizesPerIndex.containsKey(sizeKey)) {
 			logger.error("Ignoring duplicate '" + description.getLanguage() + "' language size description for range '" + rangeCode + "'. Size being processed: " + size + ". Size kept in map: " + sizesPerIndex.get(sizeKey));
 			return;
 		}
 
-		Size extractedSize = new Size(index, size.getPosition(), asList(description));
+		Size extractedSize = new Size(size.getIndex(), size.getPosition(), asList(description));
 
 		sizesPerIndex.put(sizeKey, extractedSize);
+	}
+
+	private SizeCacheKey createKey(String rangeCode, String descriptionId) {
+		return new SizeCacheKey(rangeCode, as2PaddedIntegerString(descriptionId));
 	}
 
 	private Map<SizeCacheKey, Size> mergeSizesFromCategories(final Map<String, Map<SizeCacheKey, Size>> sizesPerCategory) {
