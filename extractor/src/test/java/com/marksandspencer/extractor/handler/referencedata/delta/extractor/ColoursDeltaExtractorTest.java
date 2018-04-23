@@ -98,7 +98,7 @@ public class ColoursDeltaExtractorTest {
 	}
 
 	@Test
-	public void shouldGetChangedColours() {
+	public void shouldGetChangedColoursForChangedDescription() {
 
 		when(lookupDataExtractor.extractLookupData(currentReferenceData)).thenReturn(getDefaultColours());
 
