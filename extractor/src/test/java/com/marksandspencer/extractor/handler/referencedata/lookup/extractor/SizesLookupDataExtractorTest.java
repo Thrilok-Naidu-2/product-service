@@ -55,6 +55,7 @@ public class SizesLookupDataExtractorTest {
 		expectedExtractedSizes.put(key(RANGE_CODE_1_1, SIZE_ID_PADDED_1_1_2_1), size_1_1_2(sizeDescription_1_1_2_1()));
 		expectedExtractedSizes.put(key(RANGE_CODE_1_2, SIZE_ID_PADDED_1_2_1_1), size_1_2_1(sizeDescription_1_2_1_1()));
 		expectedExtractedSizes.put(key(RANGE_CODE_2_1, SIZE_ID_PADDED_2_1_1_1), size_2_1_1(sizeDescription_2_1_1_1()));
+		//Please note that the non-English size description is excluded: sizeDescription_1_1_1_2
 
 		assertEquals(expectedExtractedSizes, extractedSizes);
 	}
