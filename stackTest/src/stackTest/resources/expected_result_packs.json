@@ -1,0 +1,23 @@
+{
+  "productId": "000000000060110794",
+  "packID": "000000000060110794DIS",
+  "tradeItemFormat": "DisplayPack",
+  "quantityUnits": 1,
+  "packVersion": [
+    {
+      "version": 0,
+      "depth": "0.000",
+      "height": "0.000",
+      "width": "0.000",
+      "unitsOfDimension": "GRM",
+      "netWeight": "0.000",
+      "grossWeight": "0.000",
+      "unitsOfWeight": "KGM",
+      "volume": "0.000",
+      "unitsOfVolume": "MMQ",
+      "barcodes": {
+        "gTIN": ["09751194"]
+      }
+    }
+  ]
+}
