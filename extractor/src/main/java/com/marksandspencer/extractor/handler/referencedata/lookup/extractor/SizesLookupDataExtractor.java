@@ -84,7 +84,7 @@ public class SizesLookupDataExtractor {
 
 		Map<SizeCacheKey, Size> sizesPerIndex = new HashMap<>();
 
-		listOf(size.getDescriptions()).stream().filter(this::english).filter(this::hasIndex).forEach(description -> addSizeForDescription(sizesPerIndex, rangeCode, size, description));
+		listOf(size.getDescriptions()).stream().filter(this::isEnglish).filter(this::hasIndex).forEach(description -> addSizeForDescription(sizesPerIndex, rangeCode, size, description));
 
 		return sizesPerIndex;
 	}
@@ -92,7 +92,7 @@ public class SizesLookupDataExtractor {
 	/**
 	 * At the moment we set the EN description to the product only so this is also what we extract only to avoid bulk update if irrelevant description is changing.
 	 */
-	private boolean english(SizeDescription description) {
+	private boolean isEnglish(SizeDescription description) {
 		return LANGUAGE_EN.equalsIgnoreCase(description.getLanguage());
 	}
 
@@ -161,13 +161,19 @@ public class SizesLookupDataExtractor {
 		sizesWithCategory.add(new SizeWithCategory(category, size));
 	}
 
+	/**
+	 * The service design assumed that the range codes are unique globally but turned out that they can technically be the same under
+	 * different category. The decision was made (by the business stake holders) that in the current solution we exclude these
+	 * items (to avoid ambiguity) and log an error to be able to detect these cases and do the right action to correct it.
+	 * (We do not expect that this ever happen, but need to report if happens.)
+	 */
 	private boolean noDuplicateSize(Map.Entry<SizeCacheKey, List<SizeWithCategory>> sizesPerKey) {
 
 		List<SizeWithCategory> sizesWithCategory = sizesPerKey.getValue();
 
 		if (sizesWithCategory.size() > 1) {
 			for (SizeWithCategory sizeWithCategory : sizesWithCategory) {
-				logger.error("Multiple sizes were for the same key. Key:  " + sizesPerKey.getKey() + ", Category: " + sizeWithCategory.getCategory() + ", size: " + sizeWithCategory.getSize());
+				logger.error("Multiple sizes were found for the same key. Key:  " + sizesPerKey.getKey() + ", Category: " + sizeWithCategory.getCategory() + ", size: " + sizeWithCategory.getSize());
 			}
 			return false;
 		} else {

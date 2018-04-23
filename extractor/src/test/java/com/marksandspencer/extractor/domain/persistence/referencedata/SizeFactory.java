@@ -86,9 +86,7 @@ public class SizeFactory {
 								)
 						),
 						newArrayList(
-								range(
-										RANGE_ID_1_1,
-										RANGE_CODE_1_1,
+								range_1_1(
 										size_1_1_1(
 												sizeDescription_1_1_1_1(),
 												sizeDescription_1_1_1_2()
@@ -97,9 +95,7 @@ public class SizeFactory {
 												sizeDescription_1_1_2_1()
 										)
 								),
-								range(
-										RANGE_ID_1_2,
-										RANGE_CODE_1_2,
+								range_1_2(
 										size_1_2_1(
 												sizeDescription_1_2_1_1()
 										)
@@ -119,15 +115,37 @@ public class SizeFactory {
 								)
 						),
 						newArrayList(
-								range(
-										RANGE_ID_2_1,
-										RANGE_CODE_2_1,
+								range_2_1(
 										size_2_1_1(
 												sizeDescription_2_1_1_1()
 										)
 								)
 						)
 				)
+		);
+	}
+
+	public static SizeRange range_1_1(Size... sizes) {
+		return range(
+				RANGE_ID_1_1,
+				RANGE_CODE_1_1,
+				sizes
+		);
+	}
+
+	public static SizeRange range_1_2(Size... sizes) {
+		return range(
+				RANGE_ID_1_2,
+				RANGE_CODE_1_2,
+				sizes
+		);
+	}
+
+	public static SizeRange range_2_1(Size... sizes) {
+		return range(
+				RANGE_ID_2_1,
+				RANGE_CODE_2_1,
+				sizes
 		);
 	}
 
