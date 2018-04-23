@@ -89,41 +89,19 @@ public class SizeFactory {
 								range(
 										RANGE_ID_1_1,
 										RANGE_CODE_1_1,
-										size(
-												SIZE_INDEX_1_1_1,
-												SIZE_POSITION_1_1_1,
-												sizeDescription(
-														LANG_EN,
-														SIZE_DESCRIPTION_1_1_1_1,
-														SIZE_ID_1_1_1_1
-												),
-												sizeDescription(
-														LANG_FR,
-														SIZE_DESCRIPTION_1_1_1_2,
-														SIZE_ID_1_1_1_2
-												)
+										size_1_1_1(
+												sizeDescription_1_1_1_1(),
+												sizeDescription_1_1_1_2()
 										),
-										size(
-												SIZE_INDEX_1_1_2,
-												SIZE_POSITION_1_1_2,
-												sizeDescription(
-														LANG_EN,
-														SIZE_DESCRIPTION_1_1_2_1,
-														SIZE_ID_1_1_2_1
-												)
+										size_1_1_2(
+												sizeDescription_1_1_2_1()
 										)
 								),
 								range(
 										RANGE_ID_1_2,
 										RANGE_CODE_1_2,
-										size(
-												SIZE_INDEX_1_2_1,
-												SIZE_POSITION_1_2_1,
-												sizeDescription(
-														LANG_EN,
-														SIZE_DESCRIPTION_1_2_1_1,
-														SIZE_ID_1_2_1_1
-												)
+										size_1_2_1(
+												sizeDescription_1_2_1_1()
 										)
 								)
 						)
@@ -144,18 +122,84 @@ public class SizeFactory {
 								range(
 										RANGE_ID_2_1,
 										RANGE_CODE_2_1,
-										size(
-												SIZE_INDEX_2_1_1,
-												SIZE_POSITION_2_1_1,
-												sizeDescription(
-														LANG_EN,
-														SIZE_DESCRIPTION_2_1_1_1,
-														SIZE_ID_2_1_1_1
-												)
+										size_2_1_1(
+												sizeDescription_2_1_1_1()
 										)
 								)
 						)
 				)
+		);
+	}
+
+	public static Size size_1_1_1(SizeDescription... descriptions) {
+		return size(
+				SIZE_INDEX_1_1_1,
+				SIZE_POSITION_1_1_1,
+				descriptions
+		);
+	}
+
+	public static Size size_1_1_2(SizeDescription... descriptions) {
+		return size(
+				SIZE_INDEX_1_1_2,
+				SIZE_POSITION_1_1_2,
+				descriptions
+		);
+	}
+
+	public static Size size_1_2_1(SizeDescription... descriptions) {
+		return size(
+				SIZE_INDEX_1_2_1,
+				SIZE_POSITION_1_2_1,
+				descriptions
+		);
+	}
+
+	public static Size size_2_1_1(SizeDescription... descriptions) {
+		return size(
+				SIZE_INDEX_2_1_1,
+				SIZE_POSITION_2_1_1,
+				descriptions
+		);
+	}
+
+	public static SizeDescription sizeDescription_1_1_1_1() {
+		return sizeDescription(
+				LANG_EN,
+				SIZE_DESCRIPTION_1_1_1_1,
+				SIZE_ID_1_1_1_1
+		);
+	}
+
+	public static SizeDescription sizeDescription_1_1_1_2() {
+		return sizeDescription(
+				LANG_FR,
+				SIZE_DESCRIPTION_1_1_1_2,
+				SIZE_ID_1_1_1_2
+		);
+	}
+
+	public static SizeDescription sizeDescription_1_1_2_1() {
+		return sizeDescription(
+				LANG_EN,
+				SIZE_DESCRIPTION_1_1_2_1,
+				SIZE_ID_1_1_2_1
+		);
+	}
+
+	public static SizeDescription sizeDescription_1_2_1_1() {
+		return sizeDescription(
+				LANG_EN,
+				SIZE_DESCRIPTION_1_2_1_1,
+				SIZE_ID_1_2_1_1
+		);
+	}
+
+	public static SizeDescription sizeDescription_2_1_1_1() {
+		return sizeDescription(
+				LANG_EN,
+				SIZE_DESCRIPTION_2_1_1_1,
+				SIZE_ID_2_1_1_1
 		);
 	}
 
