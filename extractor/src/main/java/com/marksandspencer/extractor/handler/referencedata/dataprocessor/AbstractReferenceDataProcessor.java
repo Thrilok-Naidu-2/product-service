@@ -5,11 +5,17 @@ import com.marksandspencer.extractor.domain.mq.I0022Message;
 import com.marksandspencer.extractor.handler.referencedata.delta.ReferenceDataDeltaUpdater;
 import com.marksandspencer.extractor.handler.referencedata.update.ReferenceDataUpdater;
 import com.marksandspencer.extractor.parser.referencedata.ReferenceDataParser;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.data.mongodb.repository.MongoRepository;
 
 import java.util.List;
 
+import static org.apache.commons.collections.CollectionUtils.isEmpty;
+
 public abstract class AbstractReferenceDataProcessor<T> implements ReferenceDataProcessor {
+
+	private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
 	private final MongoRepository<T, String> repository;
 
@@ -40,6 +46,27 @@ public abstract class AbstractReferenceDataProcessor<T> implements ReferenceData
 
 		cache.refresh();
 
+		updateDelta(currentReferenceData, newReferenceData);
+	}
+
+	/**
+	 * We do not calculate and update delta for initial loads. This is to avoid the situation
+	 * of bulk update of all products at initial load, that would be very expensive.
+	 */
+	private void updateDelta(final List<T> currentReferenceData, List<T> newReferenceData) {
+		if (isEmpty(currentReferenceData)) {
+			logger.info("Skipping delta update because no existing reference data was found. Avoiding full update.");
+			return;
+		}
+
+		if (isEmpty(newReferenceData)) {
+			//We would like to avoid removing all reference data from all products because of any unexpected data error.
+			// It would be expensive to set it back.
+			logger.error("Skipping delta update because no new reference data was found. Unexpected state of data.");
+			return;
+		}
+
 		deltaUpdater.updateDelta(currentReferenceData, newReferenceData);
 	}
+
 }

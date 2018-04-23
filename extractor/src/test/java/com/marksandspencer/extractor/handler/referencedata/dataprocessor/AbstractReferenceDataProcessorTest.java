@@ -101,4 +101,39 @@ public abstract class AbstractReferenceDataProcessorTest<T> {
 		}
 	}
 
+	@Test
+	public void shouldNotUpdateDeltaIfHasNoCurrentReferenceData() {
+
+		when(currentReferenceData.isEmpty()).thenReturn(true);
+
+		shouldNotUpdateDelta();
+	}
+
+	@Test
+	public void shouldNotUpdateDeltaIfHasNoNewReferenceData() {
+
+		when(newReferenceData.isEmpty()).thenReturn(true);
+
+		shouldNotUpdateDelta();
+	}
+
+	private void shouldNotUpdateDelta() {
+
+		when(repository().findAll()).thenReturn(currentReferenceData);
+
+		when(parser().parse(i0022Message)).thenReturn(newReferenceData);
+
+		processor().processData(i0022Message);
+
+		InOrder inOrder = inOrder(repository(), updater(), cache(), deltaUpdater());
+
+		inOrder.verify(repository()).findAll();
+
+		inOrder.verify(updater()).update(newReferenceData);
+
+		inOrder.verify(cache()).refresh();
+
+		verify(deltaUpdater(), never()).updateDelta(any(), any());
+	}
+
 }
