@@ -62,6 +62,9 @@ public class ApplicationConfig {
 	@NotBlank
 	private String apiKey;
 
+	@NotNull
+	private String packendpoint;
+
 	public void setEndpoint(final String endpoint) {
 		this.endpoint = endpoint;
 	}
@@ -92,6 +95,14 @@ public class ApplicationConfig {
 
 	public void setPackCollectionName(String packCollectionName) {
 		this.packCollectionName = packCollectionName;
+	}
+
+	public String getPackendpoint() {
+		return packendpoint;
+	}
+
+	public void setPackendpoint(String packendpoint) {
+		this.packendpoint = packendpoint;
 	}
 
 	@Bean
