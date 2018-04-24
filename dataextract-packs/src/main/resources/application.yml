@@ -50,7 +50,7 @@ storage:
     resourceContext:
       productPackExtract:
         storageAccessPolicyName: productPackExtractSasPolicy
-        containerName:  productPackExtracts
+        containerName:  productpackextracts
         blobName: productpack.json
         blobNameZipped: productpack.json.gz
 
@@ -92,15 +92,14 @@ spring:
       collectionName: ProductPack_2
 
 processing:
-  fullExtract:
   productPackExtract:
     estimatedTimeToCreateInSec: 1200
 
 storage:
   blob:
     resourceContext:
-      productPackExtract:
-        containerName: stage-productPackExtracts
+     productPackExtract:
+        containerName: stage-productpackextracts
 
 security:
   azureConn: true
@@ -125,7 +124,7 @@ storage:
   blob:
     resourceContext:
       productPackExtract:
-        containerName: dev-productPackExtracts
+        containerName: dev-productpackextracts
 
 security:
   azureConn: true
@@ -150,7 +149,7 @@ storage:
   blob:
     resourceContext:
       productPackExtract:
-        containerName: prod-productPackExtracts
+        containerName: prod-productpackextracts
 
 security:
   azureConn: true

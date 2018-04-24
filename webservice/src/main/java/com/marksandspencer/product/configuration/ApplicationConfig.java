@@ -59,8 +59,7 @@ public class ApplicationConfig extends WebMvcConfigurerAdapter {
 		this.collectionName = collectionName;
 	}
 
-
-	@Override
+    @Override
 	public void addResourceHandlers(final ResourceHandlerRegistry registry) {
 		registry.addResourceHandler("/static/**").addResourceLocations("/static/").setCachePeriod(3600);
 		registry.addResourceHandler("swagger-ui.html")

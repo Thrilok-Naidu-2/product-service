@@ -1,19 +1,23 @@
 package com.marksandspencer.extractor.parser;
 
+import com.marksandspencer.extractor.domain.enums.TradeItemFormat;
 import com.marksandspencer.extractor.domain.kafka.I0016Message;
 import com.marksandspencer.extractor.domain.kafka.ProductPackConstants;
 import com.marksandspencer.extractor.domain.persistence.ProductPack;
-import com.marksandspencer.extractor.domain.persistence.ProductPackEnums;
 import com.marksandspencer.extractor.util.I0016MessageCreator;
+import com.marksandspencer.utils.logging.LoggingConstants;
 import com.marksandspencer.utils.xstream.CommonUtils;
 import org.hamcrest.collection.IsEmptyCollection;
 import org.junit.Before;
 import org.junit.Test;
 import org.springframework.test.util.ReflectionTestUtils;
 
+import java.time.Instant;
 import java.util.List;
 
+import static com.marksandspencer.utils.logging.LoggingConstants.INSTANT_NOT_DEFINED;
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertThat;
 
 public class I0016UpdateParserTest {
@@ -91,7 +95,7 @@ public class I0016UpdateParserTest {
 	private void validateProductPackRequiredAttributes(final List<ProductPack> resultProductPackList) {
 		assertEquals(PACK_ID, resultProductPackList.get(0).getPackID());
 		assertEquals(PRODUCT_ID, resultProductPackList.get(0).getProductId());
-		assertEquals(ProductPackEnums.TradeItemFormat.DISPLAY_PACK, resultProductPackList.get(0).getTradeItemFormat());
+		assertEquals(TradeItemFormat.DISPLAY_PACK, resultProductPackList.get(0).getTradeItemFormat());
 		assertEquals(ONE, resultProductPackList.get(0).getQuantityUnits());
 		validateProductPackVersionAttributes(resultProductPackList.get(0).getPackVersion());
 	}
@@ -130,4 +134,95 @@ public class I0016UpdateParserTest {
 		final List<ProductPack> resultProductPackList = i0016UpdateParser.parseMessageToProductPack(sapMessage);
 		assertThat(resultProductPackList, IsEmptyCollection.empty());
 	}
+
+	@Test
+	public void shouldSetMessageId() {
+		String messageId = "58C5FE66B1B62510E10080000A9020E9";
+		parseAndAssertMessageId(messageId, messageId);
+	}
+
+	@Test
+	public void shouldSetToNotDefinedIfMessageIdIsMissing() {
+		parseAndAssertMessageId(null, LoggingConstants.STRING_NOT_DEFINED);
+	}
+
+	private void parseAndAssertMessageId(String receivedValue, String parsedValue) {
+		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
+
+		sapMessage.getHeader().setMessageId(receivedValue);
+
+		List<ProductPack> packs = i0016UpdateParser.parseMessageToProductPack(sapMessage);
+
+		assertEquals(1, packs.size());
+		assertEquals(parsedValue, packs.get(0).getMessageId());
+	}
+
+	@Test
+	public void shouldSetSourceTransactionId() {
+		String sourceTransactionId = "0000000011600594";
+		parseAndAssertSourceTransactionId(sourceTransactionId, sourceTransactionId);
+	}
+
+	@Test
+	public void shouldSetToNotDefinedIfSourceTransactionIdIsMissing() {
+		parseAndAssertSourceTransactionId(null, LoggingConstants.STRING_NOT_DEFINED);
+	}
+
+	@Test
+	public void shouldSetSourceTransactionIdToNotDefinedIfIntegrationExtensionIsMissing() {
+		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
+
+		sapMessage.getHeader().setIntegrationExtension(null);
+
+		List<ProductPack> packs = i0016UpdateParser.parseMessageToProductPack(sapMessage);
+
+		assertEquals(1, packs.size());
+		assertEquals(LoggingConstants.STRING_NOT_DEFINED, packs.get(0).getSourceTransactionId());
+	}
+
+	private void parseAndAssertSourceTransactionId(String receivedValue, String parsedValue) {
+		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
+
+		sapMessage.getHeader().getIntegrationExtension().setiDocNum(receivedValue);
+
+		List<ProductPack> packs = i0016UpdateParser.parseMessageToProductPack(sapMessage);
+
+		assertEquals(1, packs.size());
+		assertEquals(parsedValue, packs.get(0).getSourceTransactionId());
+	}
+
+	@Test
+	public void shouldNotSetLastUpdated() {
+		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
+
+		List<ProductPack> packs = i0016UpdateParser.parseMessageToProductPack(sapMessage);
+
+		assertEquals(1, packs.size());
+		assertNull(packs.get(0).getLastUpdated());
+	}
+
+
+	@Test
+	public void shouldSetLastUpdatedSource() {
+		String lastUpdatedSource = "2017-03-15T13:23:03";
+		Instant parsedLastUpdatedSource = Instant.parse(lastUpdatedSource + "Z");
+		parseAndAssertLastUpdatedSource(lastUpdatedSource, parsedLastUpdatedSource);
+	}
+
+	@Test
+	public void shouldSetToNotDefinedIfLastUpdatedSourceIsMissing() {
+		parseAndAssertLastUpdatedSource(null, INSTANT_NOT_DEFINED);
+	}
+
+	private void parseAndAssertLastUpdatedSource(String receivedValue, Instant parsedValue) {
+		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
+
+		sapMessage.getHeader().setCreatedAt(receivedValue);
+
+		List<ProductPack> packs = i0016UpdateParser.parseMessageToProductPack(sapMessage);
+
+		assertEquals(1, packs.size());
+		assertEquals(parsedValue, packs.get(0).getLastUpdatedSource());
+	}
+
 }

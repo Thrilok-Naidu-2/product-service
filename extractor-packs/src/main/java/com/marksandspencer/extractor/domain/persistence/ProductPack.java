@@ -3,12 +3,13 @@ package com.marksandspencer.extractor.domain.persistence;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.marksandspencer.extractor.domain.persistence.ProductPackEnums.TradeItemFormat;
+import com.marksandspencer.extractor.domain.enums.TradeItemFormat;
 import com.marksandspencer.utils.json.serializer.CustomInstantIsoSerializer;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 import org.apache.commons.lang3.builder.ToStringBuilder;
 import org.springframework.data.annotation.Id;
+import org.springframework.data.annotation.LastModifiedDate;
 import org.springframework.data.mongodb.core.index.Indexed;
 import org.springframework.data.mongodb.core.mapping.Document;
 import org.springframework.data.mongodb.core.mapping.Field;
@@ -43,6 +44,21 @@ public class ProductPack {
 	@JsonSerialize(using = CustomInstantIsoSerializer.class)
 	private Instant lastUpdatedSource;
 
+
+	@JsonProperty
+	private String messageId;
+
+	@JsonProperty
+	private String offset;
+
+	@JsonProperty
+	private String sourceTransactionId;
+
+	@JsonProperty
+	@LastModifiedDate
+	@JsonSerialize(using = CustomInstantIsoSerializer.class)
+	private Instant lastUpdated;
+
 	public String getPackID() {
 		return packID;
 	}
@@ -59,11 +75,11 @@ public class ProductPack {
 		this.productId = productId;
 	}
 
-	public ProductPackEnums.TradeItemFormat getTradeItemFormat() {
+	public TradeItemFormat getTradeItemFormat() {
 		return tradeItemFormat;
 	}
 
-	public void setTradeItemFormat(final ProductPackEnums.TradeItemFormat tradeItemFormat) {
+	public void setTradeItemFormat(final TradeItemFormat tradeItemFormat) {
 		this.tradeItemFormat = tradeItemFormat;
 	}
 
@@ -110,6 +126,38 @@ public class ProductPack {
 				.append(quantityUnits, productPack.quantityUnits)
 				.append(packVersion, productPack.packVersion)
 				.isEquals();
+	}
+
+	public String getMessageId() {
+		return messageId;
+	}
+
+	public void setMessageId(final String messageId) {
+		this.messageId = messageId;
+	}
+
+	public String getOffset() {
+		return offset;
+	}
+
+	public void setOffset(final String offset) {
+		this.offset = offset;
+	}
+
+	public String getSourceTransactionId() {
+		return sourceTransactionId;
+	}
+
+	public void setSourceTransactionId(final String sourceTransactionId) {
+		this.sourceTransactionId = sourceTransactionId;
+	}
+
+	public Instant getLastUpdated() {
+		return lastUpdated;
+	}
+
+	public void setLastUpdated(final Instant lastUpdated) {
+		this.lastUpdated = lastUpdated;
 	}
 
 	public static class PackVersion {

@@ -586,6 +586,7 @@ public class Product {
         this.suppliers = suppliers;
     }
 
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
     public static class DemandPlanning {
 
         private String country;
