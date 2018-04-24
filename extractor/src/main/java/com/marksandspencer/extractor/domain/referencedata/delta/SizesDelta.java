@@ -2,6 +2,7 @@ package com.marksandspencer.extractor.domain.referencedata.delta;
 
 import com.marksandspencer.extractor.domain.persistence.referencedata.Size;
 import com.marksandspencer.extractor.domain.persistence.referencedata.SizeCacheKey;
+import org.apache.commons.lang3.builder.ToStringBuilder;
 
 import java.util.Map;
 
@@ -29,5 +30,14 @@ public class SizesDelta {
 
 	public Map<SizeCacheKey, Size> getSizesChanged() {
 		return sizesChanged;
+	}
+
+	@Override
+	public String toString() {
+		return new ToStringBuilder(this)
+				.append("sizesAdded", sizesAdded)
+				.append("sizesRemoved", sizesRemoved)
+				.append("sizesChanged", sizesChanged)
+				.toString();
 	}
 }

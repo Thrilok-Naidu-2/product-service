@@ -1,6 +1,7 @@
 package com.marksandspencer.extractor.domain.referencedata.delta;
 
 import com.marksandspencer.extractor.domain.persistence.referencedata.Colour;
+import org.apache.commons.lang3.builder.ToStringBuilder;
 
 import java.util.Map;
 
@@ -28,5 +29,14 @@ public class ColoursDelta {
 
 	public Map<String, Colour> getColoursChanged() {
 		return coloursChanged;
+	}
+
+	@Override
+	public String toString() {
+		return new ToStringBuilder(this)
+				.append("coloursAdded", coloursAdded)
+				.append("coloursRemoved", coloursRemoved)
+				.append("coloursChanged", coloursChanged)
+				.toString();
 	}
 }
