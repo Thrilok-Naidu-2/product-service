@@ -42,6 +42,10 @@ public class I0016MessageCreator {
         header.setCreatedAt(CREATED_AT);
         message.setHeader(header);
 
+        final I0016Message.IntegrationExtension integrationExtension = new I0016Message.IntegrationExtension();
+        integrationExtension.setiDocNum(IDOC_NUM);
+        header.setIntegrationExtension(integrationExtension);
+
         final I0016Message.Payload payload = new I0016Message.Payload();
         message.setPayload(payload);
 
