@@ -50,7 +50,8 @@ public class StackTestPacks {
 
     private static final String PACK_PATH_ID = "details";
 
-    private static final String PACK_ID = "packID";
+    private static final String PACKS = "packs";
+
 
     private static final int POLLING_INTERVAL_MS = 1000;
 
@@ -73,13 +74,11 @@ public class StackTestPacks {
 
     private JsonNode expected;
 
-    private String expectedId;
+    private String expectedProductId;
 
     private Document document;
 
     private HttpResponse response;
-
-    private String expectedPackId;
 
     @Before
     public void setup() {
@@ -89,7 +88,7 @@ public class StackTestPacks {
     @After
     public void tearDown() {
 
-        productPackRepository.delete(expectedPackId);
+        productPackRepository.delete(expectedProductId);
     }
 
     @Test
@@ -100,19 +99,18 @@ public class StackTestPacks {
         assertExpectedPackNotInDatabase();
 
         sendToMQ();
-        pollRequests(PACK_PATH_ID + "?"+ FIELD_ID +"=" + expectedId);
+        pollRequests(PACK_PATH_ID + "?"+ FIELD_ID +"=" + expectedProductId);
 
         assertResponseAsExpected();
     }
 
     private void expectFromFile(final String fileName) {
         expected = getJsonFromFile(fileName);
-        expectedId = getProductId();
+        expectedProductId = getProductId();
     }
 
     private void expectPackFromFile(final String fileName){
         expectFromFile(fileName);
-        expectedPackId = getPackId();
     }
     private void useXmlFromFile(final String fileName) throws ParserConfigurationException, SAXException, IOException {
         document = getDocumentFromFile(fileName);
@@ -144,7 +142,7 @@ public class StackTestPacks {
     }
 
     private String getProductId() {
-        return expected.get(FIELD_ID).asText();
+        return expected.get(PACKS).get(0).get(FIELD_ID).asText();
     }
 
     private void sendRequest(final String path) throws AuthenticationException, IOException {
@@ -171,15 +169,11 @@ public class StackTestPacks {
         return response.getStatusLine().getStatusCode() == HttpStatus.OK.value();
     }
 
-    private String getPackId() {
-        return expected.get(PACK_ID).asText();
-    }
-
     private void assertExpectedPackNotInDatabase() {
-        final ProductPackPlaceholder pack = productPackRepository.findOne(expectedPackId);
+        final ProductPackPlaceholder pack = productPackRepository.findOne(expectedProductId);
         if (pack != null) {
             System.out.println("WARNING: Product Pack ID '" + pack.getPackId() + "' left in db, probably from previous failed test. This should not have happened, please investigate the reason... Deleting now ...");
-            productPackRepository.delete(expectedPackId);
+            productPackRepository.delete(expectedProductId);
         }
     }
 }
