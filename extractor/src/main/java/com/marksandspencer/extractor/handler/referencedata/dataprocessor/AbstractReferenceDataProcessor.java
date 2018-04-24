@@ -37,15 +37,19 @@ public abstract class AbstractReferenceDataProcessor<T> implements ReferenceData
 
 	@Override
 	public void processData(final I0022Message i0022Message) {
+		//The processing order of the different stages is important.
 
+		//We need the get the current reference data before we save the new one.
 		List<T> currentReferenceData = repository.findAll();
 
 		List<T> newReferenceData = parser.parse(i0022Message);
 
 		updater.update(newReferenceData);
 
+		//The cache should be refresh after the new reference data is saved.
 		cache.refresh();
 
+		//Bulk update should be started after cache refresh finished to avoid data inconsistency due to race conditions.
 		updateDelta(currentReferenceData, newReferenceData);
 	}
 
