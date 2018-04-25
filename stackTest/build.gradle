@@ -55,6 +55,7 @@ task stackTestPacks(type: Test) {
     classpath = sourceSets.stackTestPacks.runtimeClasspath
     mainClassName = "com.marksandspencer.stack.StackTestPacks"
 }
+
 stackTest {
     systemProperties = System.properties
 }
@@ -62,6 +63,5 @@ stackTest {
 stackTestPacks {
     systemProperties = System.properties
 }
-stackTest.shouldRunAfter stackTestPacks
 
-println "sourceSets.stackTest.compileClasspath"
+stackTest.shouldRunAfter stackTestPacks
