@@ -64,4 +64,4 @@ stackTestPacks {
     systemProperties = System.properties
 }
 
-stackTest.shouldRunAfter stackTestPacks
+stackTestPacks.shouldRunAfter stackTest
