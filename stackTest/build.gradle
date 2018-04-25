@@ -10,10 +10,18 @@ sourceSets {
         compileClasspath += main.output + test.output
         runtimeClasspath += main.output + test.output
     }
+
+    stackTestPacks {
+        compileClasspath += main.output + test.output
+        runtimeClasspath += main.output + test.output
+    }
+
 }
 configurations {
     stackTestCompile.extendsFrom testCompile
     stackTestRuntime.extendsFrom testRuntime
+    stackTestPacksCompile.extendsFrom testCompile
+    stackTestPacksRuntime.extendsFrom testRuntime
 }
 
 dependencies {
@@ -25,13 +33,35 @@ dependencies {
     stackTestCompile "com.ibm:com.ibm.mq"
     stackTestCompile "com.ibm:com.ibm.mq.jmqi"
     stackTestCompile "com.ibm:com.ibm.mq.headers"
+
+    stackTestPacksCompile "org.springframework.boot:spring-boot-starter-data-mongodb:1.4.7.RELEASE"
+    stackTestPacksCompile "org.springframework:spring-jms:4.3.8.RELEASE"
+    stackTestPacksCompile "junit:junit:4.12"
+    stackTestPacksCompile "javax.jms:jms-api:1.1-rev-1"
+    stackTestPacksCompile "com.ibm:com.ibm.mqjms"
+    stackTestPacksCompile "com.ibm:com.ibm.mq"
+    stackTestPacksCompile "com.ibm:com.ibm.mq.jmqi"
+    stackTestPacksCompile "com.ibm:com.ibm.mq.headers"
 }
 
 task stackTest(type: Test) {
     testClassesDir = sourceSets.stackTest.output.classesDir
     classpath = sourceSets.stackTest.runtimeClasspath
+    mainClassName = "com.marksandspencer.stack.StackTest"
 }
 
+task stackTestPacks(type: Test) {
+    testClassesDir = sourceSets.stackTestPacks.output.classesDir
+    classpath = sourceSets.stackTestPacks.runtimeClasspath
+    mainClassName = "com.marksandspencer.stack.StackTestPacks"
+}
 stackTest {
     systemProperties = System.properties
 }
+
+stackTestPacks {
+    systemProperties = System.properties
+}
+stackTest.shouldRunAfter stackTestPacks
+
+println "sourceSets.stackTest.compileClasspath"
