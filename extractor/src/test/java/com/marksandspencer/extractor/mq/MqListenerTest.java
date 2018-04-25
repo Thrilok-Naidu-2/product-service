@@ -1,7 +1,7 @@
 package com.marksandspencer.extractor.mq;
 
 import com.marksandspencer.extractor.exception.ReferenceDataParseException;
-import com.marksandspencer.extractor.handler.referencedata.I0022MessageProcessor;
+import com.marksandspencer.extractor.handler.referencedata.message.I0022MessageProcessor;
 import org.junit.Before;
 import org.junit.Test;
 import org.junit.runner.RunWith;

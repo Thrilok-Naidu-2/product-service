@@ -201,7 +201,7 @@ public class ReferenceDataFactory {
 
     private static final String SIZE_DESCRIPTION_ID_2_2_2_1 = "111111";
 
-    private static final String SIZE_DESCRIPTION_ID_2_2_2_2 = "ABCDEF";
+    private static final String SIZE_DESCRIPTION_ID_2_2_2_2 = "001234";
 
 
     private static final String LANGUAGE1 = "EN";

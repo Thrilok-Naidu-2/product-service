@@ -14,11 +14,11 @@ import java.util.List;
 @RunWith(MockitoJUnitRunner.class)
 public class PrimarySizeCacheTest extends AbstractSizeCacheTest<PrimarySizeCategory> {
 
-    @InjectMocks
-    private PrimarySizeCache primarySizeCache;
-
     @Mock
     private PrimarySizeRepository primarySizeRepository;
+
+    @InjectMocks
+    private PrimarySizeCache primarySizeCache;
 
     @Override
     protected MongoRepository<PrimarySizeCategory, String> getRepository() {

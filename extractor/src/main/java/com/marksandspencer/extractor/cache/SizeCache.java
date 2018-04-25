@@ -1,10 +1,10 @@
 package com.marksandspencer.extractor.cache;
 
 import com.marksandspencer.extractor.domain.persistence.referencedata.Size;
+import com.marksandspencer.extractor.domain.persistence.referencedata.SizeCacheKey;
 import com.marksandspencer.extractor.domain.persistence.referencedata.SizeCategory;
 import com.marksandspencer.extractor.domain.persistence.referencedata.SizeDescription;
 import com.marksandspencer.extractor.domain.persistence.referencedata.SizeRange;
-import com.marksandspencer.extractor.domain.persistence.referencedata.SizeCacheKey;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.boot.context.event.ApplicationReadyEvent;
@@ -16,6 +16,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.stream.Stream;
 
+import static com.marksandspencer.extractor.utils.ReferenceDataUtils.as2PaddedIntegerString;
 import static com.marksandspencer.utils.xstream.CommonUtils.notEmptyCollection;
 import static java.util.stream.Collectors.toList;
 
@@ -109,12 +110,11 @@ public abstract class SizeCache<T extends SizeCategory>  implements ApplicationL
         String sizeDescUpdated = null;
 
         if (sizeDesc != null) {
-            sizeDescUpdated = SizeCacheUtil.getSizeDescriptionId(sizeDesc.getId());
+            sizeDescUpdated = as2PaddedIntegerString(sizeDesc.getId());
         }
 
         return new SizeCacheKey(range.getRangeCode(), sizeDescUpdated);
     }
-
 
     @Override
     public void onApplicationEvent(ApplicationReadyEvent event) {
