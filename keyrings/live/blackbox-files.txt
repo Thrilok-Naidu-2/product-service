@@ -8,6 +8,7 @@ extractor-packs/gradle.properties
 extractor-packs/src/main/resources/application-credentials.yml
 extractor/gradle.properties
 extractor/src/main/resources/application-credentials.yml
+gradle.properties
 stackTest/src/stackTest/resources/application-credentials.yml
 stackTest/src/stackTest/resources/productservice_keystore.jks
 webservice-packs/src/main/resources/application-credentials.yml
