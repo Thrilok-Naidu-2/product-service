@@ -2,24 +2,25 @@ package com.marksandspencer.extractor.parser;
 
 import com.marksandspencer.extractor.domain.kafka.I0016Message;
 import com.marksandspencer.extractor.domain.kafka.ProductConstants;
+import com.marksandspencer.extractor.domain.persistence.Product;
+import com.marksandspencer.extractor.domain.persistence.Version;
+import com.marksandspencer.extractor.domain.persistence.ProductEnums;
+import com.marksandspencer.extractor.domain.persistence.Tax;
 import com.marksandspencer.extractor.domain.persistence.Colour;
-import com.marksandspencer.extractor.domain.persistence.ColourDescription;
 import com.marksandspencer.extractor.domain.persistence.Customs;
+import com.marksandspencer.extractor.domain.persistence.ProductGroups;
+import com.marksandspencer.extractor.domain.persistence.StoreDisplaySales;
 import com.marksandspencer.extractor.domain.persistence.FreshChilled;
 import com.marksandspencer.extractor.domain.persistence.LegacySize;
-import com.marksandspencer.extractor.domain.persistence.Product;
-import com.marksandspencer.extractor.domain.persistence.ProductEnums;
-import com.marksandspencer.extractor.domain.persistence.ProductGroups;
-import com.marksandspencer.extractor.domain.persistence.ProductGroups.OrderType;
-import com.marksandspencer.extractor.domain.persistence.ProductProperties;
-import com.marksandspencer.extractor.domain.persistence.ProductRestrictions;
-import com.marksandspencer.extractor.domain.persistence.ProductSeason;
-import com.marksandspencer.extractor.domain.persistence.StoreDisplaySales;
-import com.marksandspencer.extractor.domain.persistence.StoreDisplaySales.DisplayMethod;
 import com.marksandspencer.extractor.domain.persistence.StrokeDescription;
 import com.marksandspencer.extractor.domain.persistence.Supplier;
-import com.marksandspencer.extractor.domain.persistence.Tax;
-import com.marksandspencer.extractor.domain.persistence.Version;
+import com.marksandspencer.extractor.domain.persistence.Hierarchies;
+import com.marksandspencer.extractor.domain.persistence.ProductProperties;
+import com.marksandspencer.extractor.domain.persistence.ColourDescription;
+import com.marksandspencer.extractor.domain.persistence.ProductGroups.OrderType;
+import com.marksandspencer.extractor.domain.persistence.ProductRestrictions;
+import com.marksandspencer.extractor.domain.persistence.ProductSeason;
+import com.marksandspencer.extractor.domain.persistence.StoreDisplaySales.DisplayMethod;
 import com.marksandspencer.extractor.logging.ProductLoggingConstants;
 import com.marksandspencer.extractor.service.ReferenceDataService;
 import com.marksandspencer.helper.product.ParserUtils;
@@ -286,6 +287,7 @@ public class I0016UpdateParser {
         product.setHierarchyLevel8((String) commonUtils.requiredFieldConversion(getHierarchyLevel8(article), "HierarchyLevel-08"));
         product.setStatus((String) commonUtils.requiredShortFieldConversion(article.getCreationStatus(), "CreationStatus"));
         product.setTax(createTax(article));
+        product.setHierarchies(createHierarchies(i0016Message, article));
         return product;
     }
 
@@ -1100,6 +1102,14 @@ public class I0016UpdateParser {
         return productPacks;
     }
 
+    private Hierarchies createHierarchies(final I0016Message i0016Message, final I0016Message.Article article) {
+        final I0016Message.ArticleHeader articleHeader = i0016Message.getPayload().getArticleHeader();
+        Hierarchies hierarchies = new Hierarchies();
+        hierarchies.setProduct((String) commonUtils.requiredFieldConversion(getProduct(article), "Product"));
+        hierarchies.setMerchandising((String) commonUtils.requiredFieldConversion(articleHeader.getMerchandiseCat(), "Merchandising"));
+        return hierarchies;
+    }
+
     private ProductProperties createProductProperties(final I0016Message.Article article) {
         ProductProperties productProperties = new ProductProperties();
         productProperties.setBoxedHanging(parseTransportationGroup(article.getTransportationGroup()));
@@ -1115,4 +1125,17 @@ public class I0016UpdateParser {
         return mappedBoxedHanging != null ? mappedBoxedHanging : ProductEnums.BoxedHanging.NOT_DEFINED;
     }
 
+    private String getProduct(final I0016Message.Article article) {
+        String product = "";
+        if (notEmptyCollection(article.getHierarchyLevel())) {
+            for (final I0016Message.HierarchyLevel hierarchyLevel : article.getHierarchyLevel()) {
+                final String hierarchyLevel8Number = "08";
+                final String hierarchyIdMS = "MS";
+                if ((hierarchyLevel.getHierarchyID().equals(hierarchyIdMS)) && (hierarchyLevel.getHierarchyLevel().equals(hierarchyLevel8Number))) {
+                    return hierarchyLevel.getHierarchyNode();
+                }
+            }
+        }
+        return product;
+    }
 }

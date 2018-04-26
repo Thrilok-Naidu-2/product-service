@@ -61,6 +61,7 @@ import java.util.Map;
         "groups",
         "strokeDesc",
         "storeDisplaySales",
+        "hierarchies",
         "freshChilled",
         "suspendedDate",
         "suppliers"
@@ -230,6 +231,8 @@ public class Product {
     @JsonProperty
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private ProductProperties properties;
+
+    private Hierarchies hierarchies;
 
     public List<Pack> getPack() {
         return pack;
@@ -567,106 +570,12 @@ public class Product {
         this.properties = properties;
     }
 
-    @Override
-    public boolean equals(final Object o) {
-        if (this == o) {
-            return true;
-        }
-
-        if (o == null || getClass() != o.getClass()) {
-            return false;
-        }
-
-        final Product product = (Product) o;
-
-        return new EqualsBuilder()
-                .append(barcodeIndicator, product.barcodeIndicator)
-                .append(isEcomExclusive, product.isEcomExclusive)
-                .append(productId, product.productId)
-                .append(messageId, product.messageId)
-                .append(sourceTransactionId, product.sourceTransactionId)
-                .append(offset, product.offset)
-                .append(lastUpdatedSource, product.lastUpdatedSource)
-                .append(createdOn, product.createdOn)
-                .append(parentProductId, product.parentProductId)
-                .append(productType, product.productType)
-                .append(merchandiseCat, product.merchandiseCat)
-                .append(productCategory, product.productCategory)
-                .append(barcodes, product.barcodes)
-                .append(status, product.status)
-                .append(assortmentListType, product.assortmentListType)
-                .append(strokeNumber, product.strokeNumber)
-                .append(hierarchyLevel8, product.hierarchyLevel8)
-                .append(colourDesc, product.colourDesc)
-                .append(colourCode, product.colourCode)
-                .append(suspendedDate, product.suspendedDate)
-                .append(outletProduct, product.outletProduct)
-                .append(customs, product.customs)
-                .append(productDescriptions, product.productDescriptions)
-                .append(consumerInformation, product.consumerInformation)
-                .append(productRestrictions, product.productRestrictions)
-                .append(size, product.size)
-                .append(season, product.season)
-                .append(baseTradeItemFormat, product.baseTradeItemFormat)
-                .append(version, product.version)
-                .append(demandPlanning, product.demandPlanning)
-                .append(productLife, product.productLife)
-                .append(groups, product.groups)
-                .append(tax, product.tax)
-                .append(strokeDesc, product.strokeDesc)
-                .append(storeDisplaySales, product.storeDisplaySales)
-                .append(freshChilled, product.freshChilled)
-                .append(colours, product.colours)
-                .append(legacySize, product.legacySize)
-                .append(suppliers, product.suppliers)
-                .append(properties, product.properties)
-                .isEquals();
+    public Hierarchies getHierarchies() {
+        return hierarchies;
     }
 
-    @Override
-    public int hashCode() {
-        return new HashCodeBuilder(17, 37)
-                .append(productId)
-                .append(messageId)
-                .append(sourceTransactionId)
-                .append(offset)
-                .append(lastUpdatedSource)
-                .append(createdOn)
-                .append(parentProductId)
-                .append(productType)
-                .append(merchandiseCat)
-                .append(productCategory)
-                .append(barcodes)
-                .append(status)
-                .append(assortmentListType)
-                .append(barcodeIndicator)
-                .append(strokeNumber)
-                .append(hierarchyLevel8)
-                .append(colourDesc)
-                .append(colourCode)
-                .append(suspendedDate)
-                .append(outletProduct)
-                .append(customs)
-                .append(productDescriptions)
-                .append(consumerInformation)
-                .append(productRestrictions)
-                .append(size)
-                .append(isEcomExclusive)
-                .append(season)
-                .append(baseTradeItemFormat)
-                .append(version)
-                .append(demandPlanning)
-                .append(productLife)
-                .append(groups)
-                .append(tax)
-                .append(strokeDesc)
-                .append(storeDisplaySales)
-                .append(freshChilled)
-                .append(colours)
-                .append(legacySize)
-                .append(suppliers)
-                .append(properties)
-                .toHashCode();
+    public void setHierarchies(Hierarchies hierarchies) {
+        this.hierarchies = hierarchies;
     }
 
     @Override
@@ -698,6 +607,8 @@ public class Product {
                 .append("consumerInformation", consumerInformation)
                 .append("productRestrictions", productRestrictions)
                 .append("size", size)
+                .append("legacySize", legacySize)
+                .append("colours", colours)
                 .append("isEcomExclusive", isEcomExclusive)
                 .append("season", season)
                 .append("baseTradeItemFormat", baseTradeItemFormat)
@@ -708,12 +619,116 @@ public class Product {
                 .append("tax", tax)
                 .append("strokeDesc", strokeDesc)
                 .append("storeDisplaySales", storeDisplaySales)
-                .append("colours", colours)
-                .append("legacySize", legacySize)
                 .append("freshChilled", freshChilled)
                 .append("suppliers", suppliers)
+                .append("pack", pack)
                 .append("properties", properties)
+                .append("hierarchies", hierarchies)
                 .toString();
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+
+        if (o == null || getClass() != o.getClass()) return false;
+
+        Product product = (Product) o;
+
+        return new EqualsBuilder()
+                .append(barcodeIndicator, product.barcodeIndicator)
+                .append(isEcomExclusive, product.isEcomExclusive)
+                .append(productId, product.productId)
+                .append(messageId, product.messageId)
+                .append(sourceTransactionId, product.sourceTransactionId)
+                .append(offset, product.offset)
+                .append(lastUpdated, product.lastUpdated)
+                .append(lastUpdatedSource, product.lastUpdatedSource)
+                .append(createdOn, product.createdOn)
+                .append(parentProductId, product.parentProductId)
+                .append(productType, product.productType)
+                .append(merchandiseCat, product.merchandiseCat)
+                .append(productCategory, product.productCategory)
+                .append(barcodes, product.barcodes)
+                .append(status, product.status)
+                .append(assortmentListType, product.assortmentListType)
+                .append(strokeNumber, product.strokeNumber)
+                .append(hierarchyLevel8, product.hierarchyLevel8)
+                .append(colourDesc, product.colourDesc)
+                .append(colourCode, product.colourCode)
+                .append(suspendedDate, product.suspendedDate)
+                .append(outletProduct, product.outletProduct)
+                .append(customs, product.customs)
+                .append(productDescriptions, product.productDescriptions)
+                .append(consumerInformation, product.consumerInformation)
+                .append(productRestrictions, product.productRestrictions)
+                .append(size, product.size)
+                .append(legacySize, product.legacySize)
+                .append(colours, product.colours)
+                .append(season, product.season)
+                .append(baseTradeItemFormat, product.baseTradeItemFormat)
+                .append(version, product.version)
+                .append(demandPlanning, product.demandPlanning)
+                .append(productLife, product.productLife)
+                .append(groups, product.groups)
+                .append(tax, product.tax)
+                .append(strokeDesc, product.strokeDesc)
+                .append(storeDisplaySales, product.storeDisplaySales)
+                .append(freshChilled, product.freshChilled)
+                .append(suppliers, product.suppliers)
+                .append(pack, product.pack)
+                .append(properties, product.properties)
+                .append(hierarchies, product.hierarchies)
+                .isEquals();
+    }
+
+    @Override
+    public int hashCode() {
+        return new HashCodeBuilder(17, 37)
+                .append(productId)
+                .append(messageId)
+                .append(sourceTransactionId)
+                .append(offset)
+                .append(lastUpdated)
+                .append(lastUpdatedSource)
+                .append(createdOn)
+                .append(parentProductId)
+                .append(productType)
+                .append(merchandiseCat)
+                .append(productCategory)
+                .append(barcodes)
+                .append(status)
+                .append(assortmentListType)
+                .append(barcodeIndicator)
+                .append(strokeNumber)
+                .append(hierarchyLevel8)
+                .append(colourDesc)
+                .append(colourCode)
+                .append(suspendedDate)
+                .append(outletProduct)
+                .append(customs)
+                .append(productDescriptions)
+                .append(consumerInformation)
+                .append(productRestrictions)
+                .append(size)
+                .append(legacySize)
+                .append(colours)
+                .append(isEcomExclusive)
+                .append(season)
+                .append(baseTradeItemFormat)
+                .append(version)
+                .append(demandPlanning)
+                .append(productLife)
+                .append(groups)
+                .append(tax)
+                .append(strokeDesc)
+                .append(storeDisplaySales)
+                .append(freshChilled)
+                .append(suppliers)
+                .append(pack)
+                .append(properties)
+                .append(hierarchies)
+                .toHashCode();
     }
 
     @JsonInclude(JsonInclude.Include.NON_EMPTY)

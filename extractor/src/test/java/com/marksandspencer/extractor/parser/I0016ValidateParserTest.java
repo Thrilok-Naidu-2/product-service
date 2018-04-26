@@ -61,7 +61,8 @@ public class I0016ValidateParserTest {
 	 * "merchandiseCat",
 	 * "hierarchyLevel8",
 	 * "status",
-	 * "tax"
+	 * "tax",
+	 * "hierarchies"
 	 * ]
 	 *
 	 * @throws IOException
@@ -103,6 +104,8 @@ public class I0016ValidateParserTest {
 		assertEquals(LoggingConstants.STRING_NOT_DEFINED, product.getMerchandiseCat());
 		assertEquals(LoggingConstants.STRING_NOT_DEFINED, product.getHierarchyLevel8());
 		assertEquals(LoggingConstants.STRING_NOT_DEFINED, product.getAssortmentListType().value());
+		assertEquals(LoggingConstants.STRING_NOT_DEFINED, product.getHierarchies().getMerchandising());
+		assertEquals(LoggingConstants.STRING_NOT_DEFINED, product.getHierarchies().getProduct());
 
 		final ProcessingReport result = validationJsonUtils.getJsonValidationReport(product);
 		assertTrue(getReportResponse(result), result.isSuccess());
@@ -303,6 +306,21 @@ public class I0016ValidateParserTest {
 		final ProcessingReport result = validationJsonUtils.getJsonValidationReport(resultProductList.get(0));
 		assertTrue(getReportResponse(result), result.isSuccess());
 	}
+/*
+	@Test
+	public void testValidProductMissingRequiredHierarchies() throws IOException, ProcessingException {
+		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
+
+		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setHierarchyLevel(null);
+		sapMessage.getPayload().getArticleHeader().setMerchandiseCat(null);
+
+        final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
+
+        assertEquals(1, resultProductList.size());
+        assertEquals(LoggingConstants.STRING_NOT_DEFINED, resultProductList.get(0).getHierarchies().getMerchandising());
+        assertEquals(LoggingConstants.STRING_NOT_DEFINED, resultProductList.get(0).getHierarchies().getProduct());
+
+    }*/
 
 	private String getReportResponse(final ProcessingReport result) {
 		final String[] resultString = {""};
