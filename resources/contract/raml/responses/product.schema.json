@@ -918,6 +918,23 @@
             }
           }
         },
+        "hierarchies": {
+          "type": "object",
+          "properties": {
+            "product": {
+              "description": "Defines link to product hierarchy node. Mapping I0016/ArticleHeader/Article/HierarchyLevel/HierarchyNode where HierarchyID = MS and HierarchyLevel = 8",
+              "type": "string"
+            },
+            "merchandising": {
+              "description": "Defines link to merchandising hierarchy node.   Mapping I0016/ArticleHeader/MerchandiseCat",
+              "type": "string"
+            }
+          },
+          "required": [
+            "product",
+            "merchandising"
+          ]
+        },
         "properties": {
           "description": "additional properties of a product",
           "type": "object",
@@ -1049,6 +1066,12 @@
         "suppliers": {
           "$ref": "#/definitions/product/definitions/suppliers"
         },
+        "pack": {
+          "$ref": "#/definitions/product/definitions/pack"
+        },
+        "hierarchies": {
+          "$ref": "#/definitions/product/definitions/hierarchies"
+        },
         "properties": {
           "$ref": "#/definitions/product/definitions/properties"
         }
@@ -1064,7 +1087,8 @@
         "merchandiseCat",
         "hierarchyLevel8",
         "status",
-        "tax"
+        "tax",
+        "hierarchies"
       ]
     }
   },
