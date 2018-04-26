@@ -44,6 +44,14 @@ public class I0022Message {
         this.payload = payload;
     }
 
+    @Override
+    public String toString() {
+        return new ToStringBuilder(this)
+                .append("header", header)
+                .append("payload", payload)
+                .toString();
+    }
+
     public static class Header {
         @XStreamAlias("CreatedTimestamp")
         private String createdAt;
@@ -74,6 +82,14 @@ public class I0022Message {
         public void setMessageId(final String messageId) {
             this.messageId = messageId;
         }
+
+        @Override
+        public String toString() {
+            return new ToStringBuilder(this)
+                    .append("createdAt", createdAt)
+                    .append("messageId", messageId)
+                    .toString();
+        }
     }
 
     public static class Payload {
@@ -96,6 +112,12 @@ public class I0022Message {
             this.characteristicsStorage = characteristicsStorage;
         }
 
+        @Override
+        public String toString() {
+            return new ToStringBuilder(this)
+                    .append("characteristicsStorage", characteristicsStorage)
+                    .toString();
+        }
     }
 
     public static class CharacteristicsStorage {
@@ -117,6 +139,13 @@ public class I0022Message {
         public void setIdocs(final List<IDoc> idocs) {
             this.idocs = idocs;
         }
+
+        @Override
+        public String toString() {
+            return new ToStringBuilder(this)
+                    .append("idocs", idocs)
+                    .toString();
+        }
     }
 
     public static class IDoc {
@@ -137,6 +166,13 @@ public class I0022Message {
 
         public void setCharacteristicsBasicData(final CharacteristicsBasicData characteristicsBasicData) {
             this.characteristicsBasicData = characteristicsBasicData;
+        }
+
+        @Override
+        public String toString() {
+            return new ToStringBuilder(this)
+                    .append("characteristicsBasicData", characteristicsBasicData)
+                    .toString();
         }
     }
 
