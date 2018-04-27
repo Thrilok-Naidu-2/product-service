@@ -23,6 +23,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
+import static com.marksandspencer.extractor.domain.persistence.ProductEnums.ColourChart.MANDS;
 import static java.util.stream.Collectors.toList;
 
 @Component("ProductColoursBulkUpdater")
@@ -30,9 +31,19 @@ public class ProductColoursBulkUpdater implements ProductColoursUpdater {
 
 	private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
-	private static final String COLOUR_CODE = "colours.code";
+	private static final String COLOURS_FIELD = "colours";
 
-	private static final String COLOUR_DESCRIPTIONS = "colours.$.descriptions";
+	private static final String COLOUR_CODE_FIELD = "code";
+
+	private static final String COLOUR_CHART_FIELD = "chart";
+
+	private static final String COLOUR_DESCRIPTIONS_FIELD = "descriptions";
+
+	private static final String DESCRIPTION_FIELD = "description";
+
+	private static final String LANGUAGE_FIELD = "language";
+
+	private static final String COLOUR_DESCRIPTIONS_UPDATE_PATH = COLOURS_FIELD + ".$." + COLOUR_DESCRIPTIONS_FIELD;
 
 	private final MongoTemplate mongoTemplate;
 
@@ -82,9 +93,9 @@ public class ProductColoursBulkUpdater implements ProductColoursUpdater {
 	}
 
 	private Pair<Query, Update> getColourUpdateQuery(String colourCode, Colour colour) {
-		Criteria criteria = new Criteria(COLOUR_CODE).is(colourCode);
+		Criteria criteria = new Criteria(COLOURS_FIELD).elemMatch(new Criteria(COLOUR_CODE_FIELD).is(colourCode).and(COLOUR_CHART_FIELD).is(MANDS.name()));
 		Query query = new Query().addCriteria(criteria);
-		return Pair.of(query, new Update().set(COLOUR_DESCRIPTIONS, buildDescriptionsAsBson(colour.getDescriptions())));
+		return Pair.of(query, new Update().set(COLOUR_DESCRIPTIONS_UPDATE_PATH, buildDescriptionsAsBson(colour.getDescriptions())));
 	}
 
 	private BsonArray buildDescriptionsAsBson(List<ColourDescription> colourDescriptions) {
@@ -93,8 +104,8 @@ public class ProductColoursBulkUpdater implements ProductColoursUpdater {
 				.stream()
 				.map(desc ->
 						new BsonDocument()
-								.append("description", new BsonString(desc.getDescription()))
-								.append("language", new BsonString(desc.getLanguage())))
+								.append(DESCRIPTION_FIELD, new BsonString(desc.getDescription()))
+								.append(LANGUAGE_FIELD, new BsonString(desc.getLanguage())))
 				.collect(toList());
 
 		return new BsonArray(bsonDescriptions);
