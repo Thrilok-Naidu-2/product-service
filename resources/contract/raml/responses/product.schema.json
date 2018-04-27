@@ -1089,7 +1089,7 @@
         "status",
         "tax",
         "hierarchies"
-      ]
+        ]
     }
   },
   "type": "object"
