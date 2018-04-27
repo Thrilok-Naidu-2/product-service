@@ -1105,8 +1105,8 @@ public class I0016UpdateParser {
     private Hierarchies createHierarchies(final I0016Message i0016Message, final I0016Message.Article article) {
         final I0016Message.ArticleHeader articleHeader = i0016Message.getPayload().getArticleHeader();
         Hierarchies hierarchies = new Hierarchies();
-        hierarchies.setProduct((String) commonUtils.requiredFieldConversion(getProduct(article), "Product"));
-        hierarchies.setMerchandising((String) commonUtils.requiredFieldConversion(articleHeader.getMerchandiseCat(), "Merchandising"));
+        hierarchies.setProduct((String) commonUtils.requiredFieldConversion(getProduct(article), "HierarchiesProduct"));
+        hierarchies.setMerchandising((String) commonUtils.requiredFieldConversion(articleHeader.getMerchandiseCat(), "HierarchiesMerchandising"));
         return hierarchies;
     }
 
@@ -1131,7 +1131,7 @@ public class I0016UpdateParser {
             for (final I0016Message.HierarchyLevel hierarchyLevel : article.getHierarchyLevel()) {
                 final String hierarchyLevel8Number = "08";
                 final String hierarchyIdMS = "MS";
-                if ((hierarchyLevel.getHierarchyID().equals(hierarchyIdMS)) && (hierarchyLevel.getHierarchyLevel().equals(hierarchyLevel8Number))) {
+                if ((trimField(hierarchyLevel.getHierarchyID()).equals(hierarchyIdMS)) && (trimField(hierarchyLevel.getHierarchyLevel()).equals(hierarchyLevel8Number))) {
                     return hierarchyLevel.getHierarchyNode();
                 }
             }

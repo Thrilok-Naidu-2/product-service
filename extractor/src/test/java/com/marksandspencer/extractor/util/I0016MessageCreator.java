@@ -82,7 +82,7 @@ public class I0016MessageCreator {
         articleHeader.setParentArticleNo("000000000021200085");
         articleHeader.setMerchandiseCat("A51020102");
         articleHeader.setArticleType("Z001");
-        
+
         return message;
     }
 

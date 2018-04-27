@@ -2027,15 +2027,14 @@ public class I0016UpdateParserTest {
 	@Test
 	public void shouldSetProductForValidHierarchyIDAndHierarchyLevel() {
         validateProduct(HIERARCHY_ID, HIERARCHY_LEVEL, EXPECTED_HIERARCHIES_PRODUCT);
-    }
+		validateProduct(" MS ", " 08 ", EXPECTED_HIERARCHIES_PRODUCT);
+
+	}
 
     @Test
     public void shouldNotSetProductForInValidHierarchyIDAndHierarchyLevel() {
-
-        validateProduct(" MS ", " 08 ", STRING_NOT_DEFINED);
         validateProduct("MS", "05", STRING_NOT_DEFINED);
         validateProduct("AA", "08", STRING_NOT_DEFINED);
-
     }
 
     public void validateProduct(final String hierarchyID , final String hierarchyLevel, final String expectedProduct ) {
