@@ -232,6 +232,7 @@ public class Product {
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private ProductProperties properties;
 
+    @JsonProperty
     private Hierarchies hierarchies;
 
     public List<Pack> getPack() {
