@@ -1,21 +1,21 @@
 package com.marksandspencer.dataextract.testutils;
 
-import com.marksandspencer.dataextract.domain.Colour;
-import com.marksandspencer.dataextract.domain.ColourDescription;
-import com.marksandspencer.dataextract.domain.Customs;
-import com.marksandspencer.dataextract.domain.FreshChilled;
-import com.marksandspencer.dataextract.domain.LegacySize;
 import com.marksandspencer.dataextract.domain.Product;
 import com.marksandspencer.dataextract.domain.ProductEnums;
-import com.marksandspencer.dataextract.domain.ProductGroups;
-import com.marksandspencer.dataextract.domain.ProductRestrictions;
 import com.marksandspencer.dataextract.domain.Season;
-import com.marksandspencer.dataextract.domain.StoreDisplaySales;
-import com.marksandspencer.dataextract.domain.StrokeDescription;
-import com.marksandspencer.dataextract.domain.Tax;
 import com.marksandspencer.dataextract.domain.Version;
+import com.marksandspencer.dataextract.domain.StrokeDescription;
+import com.marksandspencer.dataextract.domain.ProductGroups;
+import com.marksandspencer.dataextract.domain.StoreDisplaySales;
+import com.marksandspencer.dataextract.domain.FreshChilled;
+import com.marksandspencer.dataextract.domain.Customs;
+import com.marksandspencer.dataextract.domain.ProductRestrictions;
+import com.marksandspencer.dataextract.domain.LegacySize;
+import com.marksandspencer.dataextract.domain.Colour;
+import com.marksandspencer.dataextract.domain.ColourDescription;
+import com.marksandspencer.dataextract.domain.Hierarchies;
+import com.marksandspencer.dataextract.domain.Tax;
 import com.marksandspencer.dataextract.domain.Supplier;
-
 import java.time.Instant;
 import java.time.LocalDate;
 import java.time.Month;
@@ -251,6 +251,10 @@ public class ProductFactory {
 		factory.setFactoryID("1000009386");
 		factory.setPrimaryFactory(false);
 
+		Hierarchies hierarchies = new Hierarchies();
+        hierarchies.setMerchandising("Womenswear");
+        hierarchies.setProduct("G10-1000T");
+        product.setHierarchies(hierarchies);
 		return product;
 	}
 }
