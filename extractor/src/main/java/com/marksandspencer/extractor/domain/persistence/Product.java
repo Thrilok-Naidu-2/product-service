@@ -231,6 +231,10 @@ public class Product {
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private ProductProperties properties;
 
+    @JsonProperty
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private List<BillOfMaterial> boms;
+
     public List<Pack> getPack() {
         return pack;
     }
@@ -567,6 +571,14 @@ public class Product {
         this.properties = properties;
     }
 
+    public List<BillOfMaterial> getBoms() {
+        return boms;
+    }
+
+    public void setBoms(final List<BillOfMaterial> boms) {
+        this.boms = boms;
+    }
+
     @Override
     public boolean equals(final Object o) {
         if (this == o) {
@@ -620,6 +632,7 @@ public class Product {
                 .append(legacySize, product.legacySize)
                 .append(suppliers, product.suppliers)
                 .append(properties, product.properties)
+                .append(boms, product.boms)
                 .isEquals();
     }
 
@@ -666,6 +679,7 @@ public class Product {
                 .append(legacySize)
                 .append(suppliers)
                 .append(properties)
+                .append(boms)
                 .toHashCode();
     }
 
@@ -713,6 +727,7 @@ public class Product {
                 .append("freshChilled", freshChilled)
                 .append("suppliers", suppliers)
                 .append("properties", properties)
+                .append("boms", boms)
                 .toString();
     }
 

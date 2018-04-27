@@ -20,11 +20,13 @@ import com.marksandspencer.extractor.domain.persistence.StrokeDescription;
 import com.marksandspencer.extractor.domain.persistence.Supplier;
 import com.marksandspencer.extractor.domain.persistence.Tax;
 import com.marksandspencer.extractor.domain.persistence.Version;
+import com.marksandspencer.extractor.domain.persistence.BillOfMaterial;
 import com.marksandspencer.extractor.logging.ProductLoggingConstants;
 import com.marksandspencer.extractor.service.ReferenceDataService;
 import com.marksandspencer.helper.product.ParserUtils;
 import com.marksandspencer.utils.logging.LoggingConstants;
 import com.marksandspencer.utils.xstream.CommonUtils;
+import org.apache.commons.collections.CollectionUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -286,6 +288,7 @@ public class I0016UpdateParser {
         product.setHierarchyLevel8((String) commonUtils.requiredFieldConversion(getHierarchyLevel8(article), "HierarchyLevel-08"));
         product.setStatus((String) commonUtils.requiredShortFieldConversion(article.getCreationStatus(), "CreationStatus"));
         product.setTax(createTax(article));
+        product.setBoms(createBillOfMaterials(article));
         return product;
     }
 
@@ -1113,6 +1116,38 @@ public class I0016UpdateParser {
         }
         final ProductEnums.BoxedHanging mappedBoxedHanging = ProductConstants.boxedHangingMap.get(trimField(transportationGroup));
         return mappedBoxedHanging != null ? mappedBoxedHanging : ProductEnums.BoxedHanging.NOT_DEFINED;
+    }
+
+    private List<BillOfMaterial> createBillOfMaterials(final I0016Message.Article article) {
+
+        List<BillOfMaterial> billOfMaterialsList = null;
+
+        if (! CollectionUtils.isEmpty(article.getBomList())) {
+
+            billOfMaterialsList = article.getBomList().stream()
+                    .filter(bom -> isNotBlank(bom.getbOMComponentArtNo()))
+                    .filter(bom -> isNotBlank(bom.getComponentQty()))
+                    .map(this::setBillOfMaterial)
+                    .collect(Collectors.toList());
+
+        }
+
+        return billOfMaterialsList;
+    }
+
+    private BillOfMaterial setBillOfMaterial(final I0016Message.Bom billOfMaterialsList) {
+
+        BillOfMaterial billOfMaterial = new BillOfMaterial();
+        billOfMaterial.setBomProductId(billOfMaterialsList.getbOMComponentArtNo().trim());
+        billOfMaterial.setQuantity(Double.parseDouble(billOfMaterialsList.getComponentQty().trim()));
+        billOfMaterial.setUnitQuantity(parseComponentUom(billOfMaterialsList.getComponentUOM()));
+        return billOfMaterial;
+
+    }
+
+    private ProductEnums.BomUnitQuantity parseComponentUom(String componentUom) {
+
+        return (componentUom != null) ? ProductEnums.BomUnitQuantity.fromValue(componentUom) : ProductEnums.BomUnitQuantity.EA;
     }
 
 }

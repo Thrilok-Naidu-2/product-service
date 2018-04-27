@@ -262,6 +262,9 @@ public class I0016Message {
         @XStreamAlias("CustomMadeInd")
         private String customMadeInd;
 
+        @XStreamImplicit(itemFieldName = "BOM")
+        private List<Bom> bomList;
+
         public String getOrderType() {
             return orderType;
         }
@@ -444,6 +447,14 @@ public class I0016Message {
 
         public void setAssortmentListType(final String assortmentListType) {
             this.assortmentListType = assortmentListType;
+        }
+
+        public List<Bom> getBomList() {
+            return bomList;
+        }
+
+        public void setBomList(final List<Bom> bomList) {
+            this.bomList = bomList;
         }
 
         public Boolean containsAlcohol() {
@@ -1403,6 +1414,51 @@ public class I0016Message {
 
         public void setRegVendorFlag(final String regVendorFlag) {
             this.regVendorFlag = regVendorFlag;
+        }
+    }
+
+    public static class Bom {
+
+        @XStreamAlias("BOMComponentArtNo")
+        private String bOMComponentArtNo;
+
+        @XStreamAlias("ComponentQty")
+        private String componentQty;
+
+        @XStreamAlias("ComponentUOM")
+        private String componentUOM;
+
+        public Bom() {
+        }
+
+        public Bom(final String bOMComponentArtNo, final String componentQty, final String componentUOM) {
+            this.bOMComponentArtNo = bOMComponentArtNo;
+            this.componentQty = componentQty;
+            this.componentUOM = componentUOM;
+        }
+
+        public String getbOMComponentArtNo() {
+            return bOMComponentArtNo;
+        }
+
+        public void setbOMComponentArtNo(final String bOMComponentArtNo) {
+            this.bOMComponentArtNo = bOMComponentArtNo;
+        }
+
+        public String getComponentQty() {
+            return componentQty;
+        }
+
+        public void setComponentQty(final String componentQty) {
+            this.componentQty = componentQty;
+        }
+
+        public String getComponentUOM() {
+            return componentUOM;
+        }
+
+        public void setComponentUOM(final String componentUOM) {
+            this.componentUOM = componentUOM;
         }
     }
 }
