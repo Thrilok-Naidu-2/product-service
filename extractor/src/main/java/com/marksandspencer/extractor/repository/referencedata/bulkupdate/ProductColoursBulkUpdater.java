@@ -4,6 +4,7 @@ import com.marksandspencer.extractor.domain.persistence.Product;
 import com.marksandspencer.extractor.domain.persistence.referencedata.Colour;
 import com.marksandspencer.extractor.domain.persistence.referencedata.ColourDescription;
 import com.marksandspencer.extractor.domain.referencedata.delta.ColoursDelta;
+import com.marksandspencer.extractor.logging.Tracer;
 import com.mongodb.BulkWriteResult;
 import org.bson.BsonArray;
 import org.bson.BsonDocument;
@@ -31,6 +32,8 @@ public class ProductColoursBulkUpdater implements ProductColoursUpdater {
 
 	private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
+	protected final Tracer tracer = new Tracer(logger);
+
 	private static final String COLOURS_FIELD = "colours";
 
 	private static final String COLOUR_CODE_FIELD = "code";
@@ -54,9 +57,22 @@ public class ProductColoursBulkUpdater implements ProductColoursUpdater {
 
 	@Override
 	public void updateProductColours(ColoursDelta delta) {
-		//TODO add proper logging and tracing
+		String traceMessage = "Bulk update of product colours.";
 
-		logger.info("Bul update is started for delta: " + delta);
+		try {
+			tracer.start(traceMessage);
+
+			bulkUpdate(delta);
+
+			tracer.end(traceMessage);
+		} catch (Exception exception) {
+			tracer.failed(traceMessage, exception);
+			throw exception;
+		}
+	}
+
+	private void bulkUpdate(ColoursDelta delta) {
+		logger.info("Colours delta: " + delta);
 
 		List<Pair<Query, Update>> bulkOperations = new ArrayList<>();
 
@@ -79,7 +95,7 @@ public class ProductColoursBulkUpdater implements ProductColoursUpdater {
 		BulkWriteResult bulkWriteResult = bulkUpdate.execute();
 
 		if (!bulkWriteResult.isAcknowledged()) {
-			logger.error("BulkOperations were not acknowledged for delta: " + delta);
+			logger.error("BulkOperations were not acknowledged.");
 		}
 
 		logger.info("Matched count: " + bulkWriteResult.getMatchedCount());
