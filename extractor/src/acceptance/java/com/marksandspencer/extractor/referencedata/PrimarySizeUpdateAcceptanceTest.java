@@ -3,7 +3,7 @@ package com.marksandspencer.extractor.referencedata;
 
 import com.marksandspencer.extractor.domain.persistence.Product;
 import com.marksandspencer.extractor.domain.persistence.referencedata.PrimarySizeCategory;
-import com.marksandspencer.extractor.repository.PrimarySizeRepository;
+import com.marksandspencer.extractor.repository.referencedata.PrimarySizeRepository;
 import org.junit.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.autoconfigure.EnableAutoConfiguration;

@@ -1,9 +1,10 @@
-package com.marksandspencer.extractor.repository;
+package com.marksandspencer.extractor.repository.referencedata.bulkupdate;
 
 import com.marksandspencer.extractor.domain.persistence.Product;
 import com.marksandspencer.extractor.domain.persistence.referencedata.Colour;
 import com.marksandspencer.extractor.domain.referencedata.delta.ColoursDelta;
 import com.marksandspencer.extractor.factory.ProductFactory;
+import com.marksandspencer.extractor.repository.ProductRepository;
 import org.junit.After;
 import org.junit.Before;
 import org.junit.Test;
@@ -26,7 +27,7 @@ import static org.junit.Assert.assertEquals;
 @RunWith(SpringRunner.class)
 @SpringBootTest
 @DirtiesContext
-public class ProductReferenceDataBulkUpdateTest {
+public class ProductColoursBulkUpdaterTest {
 
 	private static final String LANG_EN = "EN";
 
@@ -90,7 +91,7 @@ public class ProductReferenceDataBulkUpdateTest {
 
 		ColoursDelta delta = new ColoursDelta(emptyMap(), emptyMap(), emptyMap());
 
-		productRepository.bulkUpdateColours(delta);
+		productRepository.updateProductColours(delta);
 
 		assertProductsAreSameAs(testProducts);
 	}
@@ -128,7 +129,7 @@ public class ProductReferenceDataBulkUpdateTest {
 
 		ColoursDelta delta = new ColoursDelta(emptyMap(), emptyMap(), changedColours);
 
-		productRepository.bulkUpdateColours(delta);
+		productRepository.updateProductColours(delta);
 
 		com.marksandspencer.extractor.domain.persistence.Colour changedProductColourForCode1 = ProductFactory.colour(
 				COLOUR_CODE_1,
@@ -159,10 +160,10 @@ public class ProductReferenceDataBulkUpdateTest {
 
 	private void updateProductColourForCode(final Collection<Product> testProducts, final String colourCode, final com.marksandspencer.extractor.domain.persistence.Colour changedProductColourForCode) {
 		testProducts.forEach(product ->
-						product.getColours()
-								.stream()
-								.filter(colour -> colour.getCode().equals(colourCode))
-								.forEach(colour -> colour.setDescriptions(changedProductColourForCode.getDescriptions())));
+				product.getColours()
+						.stream()
+						.filter(colour -> colour.getCode().equals(colourCode))
+						.forEach(colour -> colour.setDescriptions(changedProductColourForCode.getDescriptions())));
 	}
 
 	private void assertProductsAreSameAs(final Collection<Product> expectedProducts) {
