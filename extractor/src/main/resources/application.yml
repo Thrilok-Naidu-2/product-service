@@ -23,6 +23,8 @@ spring:
   jackson:
     serialization:
       write-dates-as-timestamps: false
+  profiles:
+    active: dev
 logging:
   level.root: ERROR
 logging.level.com.marksandspencer: info
@@ -65,6 +67,10 @@ spring:
       port: 27077
   artemis:
     mode: embedded
+  mongodb:
+    embedded.:
+      features: ONLY_WITH_SSL
+      version: 3.6.4
 
 mq:
   host: localhost
@@ -109,10 +115,10 @@ spring:
   profiles: dev
   data:
     mongodb:
-      host: dev-es-azure-eun-0001-shard-00-00-o2trl.azure.mongodb.net
+      host: dev-es-azure-eun-0002-shard-00-00-o2trl.azure.mongodb.net
       port: 27017
       username: botman
-      database: dev-es-0001
+      database: dev-es-0002
       authentication-database: admin
       collectionName: Product
 
@@ -123,7 +129,7 @@ kafka:
   bootstrap-server: dev-eun-kafka-pip-0001.northeurope.cloudapp.azure.com:9092
   timeout: 10000
   topic: I0016_dev
-  group: dev_productextractor_03
+  group: loc_productextractor_03
   concurrency: 2
   handler:
     baseProductUrl: product-service.dev.platform.mnscorp.net
