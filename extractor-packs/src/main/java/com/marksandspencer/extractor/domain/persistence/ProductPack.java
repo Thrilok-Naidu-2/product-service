@@ -44,7 +44,6 @@ public class ProductPack {
 	@JsonSerialize(using = CustomInstantIsoSerializer.class)
 	private Instant lastUpdatedSource;
 
-
 	@JsonProperty
 	private String messageId;
 
