@@ -617,7 +617,7 @@ public class ProductEnums {
 		}
 	}
 
-	public enum BomUnitQuantity{
+	public enum BomUnitQuantity {
 
 		P1("Percent"),
 		EA("Each"),

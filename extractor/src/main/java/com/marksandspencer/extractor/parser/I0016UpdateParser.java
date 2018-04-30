@@ -289,6 +289,7 @@ public class I0016UpdateParser {
         product.setStatus((String) commonUtils.requiredShortFieldConversion(article.getCreationStatus(), "CreationStatus"));
         product.setTax(createTax(article));
         product.setBoms(createBillOfMaterials(article));
+
         return product;
     }
 
@@ -1123,31 +1124,29 @@ public class I0016UpdateParser {
         List<BillOfMaterial> billOfMaterialsList = null;
 
         if (! CollectionUtils.isEmpty(article.getBomList())) {
+            billOfMaterialsList = new ArrayList<>();
+            for (final I0016Message.Bom i0016Bom : article.getBomList()) {
 
-            billOfMaterialsList = article.getBomList().stream()
-                    .filter(bom -> isNotBlank(bom.getbOMComponentArtNo()))
-                    .filter(bom -> isNotBlank(bom.getComponentQty()))
-                    .map(this::setBillOfMaterial)
-                    .collect(Collectors.toList());
-
+                if ( isNotBlank(i0016Bom.getbOMComponentArtNo()) && isNotBlank(i0016Bom.getComponentQty())) {
+                    BillOfMaterial billOfMaterial = new BillOfMaterial();
+                    billOfMaterial.setBomProductId(i0016Bom.getbOMComponentArtNo().trim());
+                    billOfMaterial.setQuantity(Double.parseDouble(i0016Bom.getComponentQty().trim()));
+                    billOfMaterial.setUnitQuantity(parseComponentUom(i0016Bom.getComponentUOM()));
+                    billOfMaterialsList.add(billOfMaterial);
+                }
+            }
         }
-
         return billOfMaterialsList;
-    }
-
-    private BillOfMaterial setBillOfMaterial(final I0016Message.Bom billOfMaterialsList) {
-
-        BillOfMaterial billOfMaterial = new BillOfMaterial();
-        billOfMaterial.setBomProductId(billOfMaterialsList.getbOMComponentArtNo().trim());
-        billOfMaterial.setQuantity(Double.parseDouble(billOfMaterialsList.getComponentQty().trim()));
-        billOfMaterial.setUnitQuantity(parseComponentUom(billOfMaterialsList.getComponentUOM()));
-        return billOfMaterial;
-
     }
 
     private ProductEnums.BomUnitQuantity parseComponentUom(String componentUom) {
 
-        return (componentUom != null) ? ProductEnums.BomUnitQuantity.fromValue(componentUom) : ProductEnums.BomUnitQuantity.EA;
+        if (isBlank(componentUom)) {
+            return ProductEnums.BomUnitQuantity.EA;
+        }
+        final ProductEnums.BomUnitQuantity mappedBomUnitQuantity = ProductConstants.bomUnitQuantityMap.get(trimField(componentUom));
+        return mappedBomUnitQuantity != null ? mappedBomUnitQuantity : ProductEnums.BomUnitQuantity.EA;
+
     }
 
 }

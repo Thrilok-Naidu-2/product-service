@@ -29,6 +29,8 @@ public class ProductConstants {
 
     public static final Map<String, ProductEnums.BoxedHanging> boxedHangingMap;
 
+    public static final Map<String, ProductEnums.BomUnitQuantity> bomUnitQuantityMap;
+
     public static final List<String> STATUS_CODES_AVAILABLE = new ArrayList<>(Arrays.asList("03", "04", "05", "06", "07"));
 
     public static final Map<String, ProductEnums.CatchweightType> catchweightTypeMap;
@@ -134,6 +136,16 @@ public class ProductConstants {
         boxedHanging.put("Z004", ProductEnums.BoxedHanging.STANDARD_BOX_DISPLAY_HANGING);
         boxedHanging.put("Z005", ProductEnums.BoxedHanging.FOODS);
         boxedHangingMap = Collections.unmodifiableMap(boxedHanging);
+
+        final Map<String, ProductEnums.BomUnitQuantity> bomUnitQuantity = new HashMap<>();
+        bomUnitQuantity.put("P1", ProductEnums.BomUnitQuantity.P1);
+        bomUnitQuantity.put("EA", ProductEnums.BomUnitQuantity.EA);
+        bomUnitQuantity.put("GR", ProductEnums.BomUnitQuantity.GR);
+        bomUnitQuantity.put("ML", ProductEnums.BomUnitQuantity.ML);
+        bomUnitQuantity.put("POR", ProductEnums.BomUnitQuantity.POR);
+        bomUnitQuantity.put("ND", ProductEnums.BomUnitQuantity.ND);
+        bomUnitQuantityMap = Collections.unmodifiableMap(bomUnitQuantity);
+
     }
 
     public static final String SALES_ORG_UK = "1000";

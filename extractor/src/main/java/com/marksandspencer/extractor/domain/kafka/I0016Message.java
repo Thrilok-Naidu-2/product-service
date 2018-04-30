@@ -1428,13 +1428,17 @@ public class I0016Message {
         @XStreamAlias("ComponentUOM")
         private String componentUOM;
 
+        @XStreamAlias("BOMArticleType")
+        private String bomArticleType;
+
         public Bom() {
         }
 
-        public Bom(final String bOMComponentArtNo, final String componentQty, final String componentUOM) {
+        public Bom(final String bOMComponentArtNo, final String componentQty, final String componentUOM, final String bomArticleType) {
             this.bOMComponentArtNo = bOMComponentArtNo;
             this.componentQty = componentQty;
             this.componentUOM = componentUOM;
+            this.bomArticleType = bomArticleType;
         }
 
         public String getbOMComponentArtNo() {
@@ -1459,6 +1463,14 @@ public class I0016Message {
 
         public void setComponentUOM(final String componentUOM) {
             this.componentUOM = componentUOM;
+        }
+
+        public String getBomArticleType() {
+            return bomArticleType;
+        }
+
+        public void setBomArticleType(final String bomArticleType) {
+            this.bomArticleType = bomArticleType;
         }
     }
 }

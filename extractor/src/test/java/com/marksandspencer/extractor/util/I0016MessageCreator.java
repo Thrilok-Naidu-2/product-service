@@ -306,4 +306,21 @@ public class I0016MessageCreator {
         vendorList.add(new I0016Message.Vendor(VENDOR_NO, FACTORY_NO, REG_VENDOR_FLAG_TRUE_2 + WHITE_SPACE));
         return vendorList;
     }
+
+    public static List<I0016Message.Bom> createBomList() {
+        final List<I0016Message.Bom> bomList = new ArrayList<>(5);
+        bomList.add(new I0016Message.Bom("000000000060064564","1.000","POR",""));
+        bomList.add(new I0016Message.Bom("000000000060064565","1.000","",""));
+        bomList.add(new I0016Message.Bom("000000000060064566","1.000","GR",""));
+        bomList.add(new I0016Message.Bom("000000000060064567","1.000","P1",""));
+        bomList.add(new I0016Message.Bom("000000000060064568","1.000","EA",""));
+        bomList.add(new I0016Message.Bom("000000000060064569","1.000","ML",""));
+        bomList.add(new I0016Message.Bom("000000000060064570","1.000","ND",""));
+        bomList.add(new I0016Message.Bom("000000000060064571","1.000","TEST",""));
+        bomList.add(new I0016Message.Bom("","1.000","ND",""));
+        bomList.add(new I0016Message.Bom("","","ND",""));
+
+
+        return bomList;
+    }
 }

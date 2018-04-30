@@ -2016,4 +2016,12 @@ public class I0016UpdateParserTest {
 		assertEquals(expectedBoxedHanging, resultProductList.get(0).getProperties().getBoxedHanging());
 		assertEquals(expectedCustomMade, resultProductList.get(0).getProperties().getCustomMade());
 	}
+
+	@Test
+	public void shouldSetBillOfMaterial() {
+		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
+		//sapMessage.getPayload().getArticleHeader().getArticle().get(0).set;
+		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
+		assertThat(resultProductList.get(0).getCustoms().getCommodityCode(), is("1904101000"));
+	}
 }
