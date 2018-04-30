@@ -54,7 +54,9 @@ import static org.apache.commons.lang3.StringUtils.isNotBlank;
 public class I0016UpdateParser {
 
     private static final String LANGUAGE_EN = "EN";
+
     public static final String HIERARCHY_LEVEL = "08";
+
     public static final String HIERARCHY_ID_MS = "MS";
 
     private final Logger logger = LoggerFactory.getLogger(this.getClass());
