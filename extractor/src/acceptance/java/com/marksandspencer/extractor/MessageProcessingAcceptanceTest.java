@@ -5,11 +5,19 @@ import com.marksandspencer.extractor.domain.persistence.Colour;
 import com.marksandspencer.extractor.domain.persistence.LegacySize;
 import com.marksandspencer.extractor.domain.persistence.Product;
 import com.marksandspencer.extractor.domain.persistence.ProductEnums;
-import com.marksandspencer.extractor.domain.persistence.ProductPack;
+import com.marksandspencer.extractor.domain.persistence.referencedata.ColourDescription;
+import com.marksandspencer.extractor.domain.persistence.referencedata.ColourGroup;
+import com.marksandspencer.extractor.domain.persistence.referencedata.PrimarySizeCategory;
+import com.marksandspencer.extractor.domain.persistence.referencedata.SecondarySizeCategory;
+import com.marksandspencer.extractor.domain.persistence.referencedata.Size;
+import com.marksandspencer.extractor.domain.persistence.referencedata.SizeDescription;
+import com.marksandspencer.extractor.domain.persistence.referencedata.SizeRange;
 import com.marksandspencer.extractor.kafka.Listener;
 import com.marksandspencer.extractor.parser.KafkaMessageParser;
-import com.marksandspencer.extractor.repository.ProductPackRepository;
+import com.marksandspencer.extractor.repository.ColourRepository;
+import com.marksandspencer.extractor.repository.PrimarySizeRepository;
 import com.marksandspencer.extractor.repository.ProductRepository;
+import com.marksandspencer.extractor.repository.SecondarySizeRepository;
 import com.marksandspencer.utils.files.FileUtils;
 import com.netflix.hystrix.Hystrix;
 import org.junit.After;
@@ -44,6 +52,7 @@ import java.util.stream.Collectors;
 import static com.marksandspencer.helper.product.ParserUtils.isArticleCategoryToProcess;
 import static com.marksandspencer.utils.logging.LoggingConstants.INSTANT_NOT_DEFINED;
 import static com.marksandspencer.utils.logging.LoggingConstants.STRING_NOT_DEFINED;
+import static java.util.Arrays.asList;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
@@ -78,7 +87,7 @@ public class MessageProcessingAcceptanceTest {
 
     private static final String FILE_NAME_NO_INTEGRATION_EXTENSION = "sample-product-missing-audit-params-and-integration-extension.xml";
 
-    private static final String FILE_NAME_LEGACY_SIZE = "sample-product-legacysize.xml";
+    private static final String FILE_NAME_SIZE = "sample-product-size.xml";
 
     private static final String FILE_NAME_COLOUR = "sample-product-colour.xml";
 
@@ -90,6 +99,17 @@ public class MessageProcessingAcceptanceTest {
 
     private static final LocalDate DEFAULT_CREATED_ON = LocalDate.parse("20110217", DateTimeFormatter.BASIC_ISO_DATE);
 
+    private static final String COLOUR_CODE = "Y0";
+
+    private static final String COLOUR_DESC_1 = "BLACK";
+
+    private static final String COLOUR_DESC_2 = "BLACK_FR";
+
+    private static final String COLOUR_ID_1 = "ID1";
+
+    private static final String COLOUR_ID_2 = "ID2";
+
+
     @Value("${kafka.topic}")
     private String topic;
 
@@ -100,13 +120,19 @@ public class MessageProcessingAcceptanceTest {
     private ProductRepository productRepository;
 
     @Autowired
-    private ProductPackRepository productPackRepository;
-
-    @Autowired
     private KafkaMessageParser kafkaMessageParser;
 
     @Autowired
     private Listener productExtractor;
+
+    @Autowired
+    ColourRepository colourRepository;
+
+    @Autowired
+    PrimarySizeRepository primarySizeRepository;
+
+    @Autowired
+    SecondarySizeRepository secondarySizeRepository;
 
     @ClassRule
     public static KafkaEmbedded embeddedKafka = new KafkaEmbedded(1, false);
@@ -119,7 +145,9 @@ public class MessageProcessingAcceptanceTest {
 
     private final List<Product> products = new ArrayList<>();
 
-    private final List<ProductPack> productPacks = new ArrayList<>();
+    private static final String LANGUAGE_EN = "EN";
+
+    private static final String LANGUAGE_FR = "FR";
 
     @BeforeClass
     public static void setUpBeforeClass() throws Exception {
@@ -137,6 +165,11 @@ public class MessageProcessingAcceptanceTest {
             //System.out.println("id to be deleted is :" + id);
             productRepository.delete(id);
         }
+
+        colourRepository.delete(colourRepository.findAll());
+        primarySizeRepository.delete(primarySizeRepository.findAll());
+        secondarySizeRepository.delete(secondarySizeRepository.findAll());
+
     }
 
     @AfterClass
@@ -322,76 +355,58 @@ public class MessageProcessingAcceptanceTest {
 
     @Test
     public void shouldSetSizeAndLegacySizeFieldsFromMessage() throws InterruptedException {
-        sendAndProcessSingleMessage(FILE_NAME_LEGACY_SIZE);
+
+        final PrimarySizeCategory primarySizeCategory = new PrimarySizeCategory();
+        final Size primarySize = new Size("01", "07",  asList(new SizeDescription(LANGUAGE_EN,  "Leg lengths", "000002")));
+        primarySizeCategory.setRanges(asList(new SizeRange("00001", "R2", asList(primarySize))));
+        primarySizeRepository.save(primarySizeCategory);
+
+        final SecondarySizeCategory secondarySizeCategory = new SecondarySizeCategory();
+        final Size secondarySize = new Size("01", "08", asList(new SizeDescription(LANGUAGE_EN,  "Leg lengths Secondary", "000003" )));
+        secondarySizeCategory.setRanges(asList(new SizeRange("00001", "P2", asList(secondarySize))));
+        secondarySizeRepository.save(secondarySizeCategory);
+
+        sendAndProcessSingleMessage(FILE_NAME_SIZE);
 
         Product product = products.get(0);
         Product.Size size  = product.getSize();
         LegacySize legacySize = product.getLegacySize();
 
-        assertEquals("1SIZE", size.getPrimarySizeDesc());
-        assertEquals(2, size.getPrimarySizePosition());
-        assertEquals("2SIZE", size.getSecondarySizeDesc());
-        assertEquals(3, size.getSecondarySizePosition());
+        assertEquals("Leg lengths", size.getPrimarySizeDesc());
+        assertEquals(7, size.getPrimarySizePosition());
+        assertEquals("Leg lengths Secondary", size.getSecondarySizeDesc());
+        assertEquals(Integer.valueOf(8), size.getSecondarySizePosition());
         assertEquals("R2", legacySize.getPrimarySizeRange());
         assertEquals(2, legacySize.getPrimarySizeIndex());
         assertEquals("P2", legacySize.getSecondarySizeRange());
         assertEquals(Integer.valueOf(3), legacySize.getSecondarySizeIndex());
-
     }
 
     @Test
     public void shouldSetColourDescriptionFieldsFromMessage() throws InterruptedException {
+        final ColourDescription colourDescription1 = new ColourDescription(LANGUAGE_EN, COLOUR_DESC_1, COLOUR_ID_1);
+        final ColourDescription colourDescription2 = new ColourDescription(LANGUAGE_FR, COLOUR_DESC_2, COLOUR_ID_2);
+
+        final com.marksandspencer.extractor.domain.persistence.referencedata.Colour colourRef = new com.marksandspencer.extractor.domain.persistence.referencedata.Colour(COLOUR_CODE, asList(colourDescription1, colourDescription2 ));
+        ColourGroup colourGroup = new  ColourGroup();
+        colourGroup.setColours(asList(colourRef));
+        colourRepository.save(colourGroup);
+
         sendAndProcessSingleMessage(FILE_NAME_COLOUR);
 
         Product product = products.get(0);
         Colour colour =  products.get(0).getColours().get(0);
 
-        assertEquals("Y0", product.getColourCode());
-        assertEquals("BLACK", product.getColourDesc());
+        assertEquals(COLOUR_CODE, product.getColourCode());
+        assertEquals(COLOUR_DESC_1, product.getColourDesc());
         assertEquals(1, product.getColours().size());
         assertEquals(ProductEnums.ColourChart.MANDS, colour.getChart());
-        assertEquals("Y0", colour.getCode());
-        assertEquals("BLACK", colour.getDescriptions().get(0).getDescription());
-        assertEquals("EN", colour.getDescriptions().get(0).getLanguage());
-    }
-
-    @Test
-    public void shouldAddProductPackFromKafkaMessage() throws InterruptedException {
-        addMessageFromFileForPack(FILE_NAME_PRODUCT);
-
-        processMessagesIntoProductPacks();
-
-        assertNumberOfRepositoryUpdatesForPack(1);
-    }
-
-    @Test
-    public void shouldUpdateProductPackFromKafkaMessage() throws InterruptedException {
-        addMessageFromFileForPack(FILE_NAME_PRODUCT);
-        addMessageFromFileForPack(FILE_NAME_PRODUCT_UPDATED);
-
-        processMessagesIntoProductPacks();
-
-        assertNumberOfRepositoryUpdatesForPack(2);
-    }
-
-    @Test
-    public void shouldDeleteProductPackWhenDeletingProduct() throws InterruptedException {
-        addMessageFromFileForPack(FILE_NAME_PRODUCT);
-        addMessageFromFileForPack(FILE_NAME_PRODUCT_08_STATUS);
-
-        processMessagesIntoProductPacks();
-
-        assertNumberOfRepositoryDeletionsForPack(1);
-    }
-
-    @Test
-    public void shouldNotUpdateOutdatedProductPackFromKafkaMessage() throws InterruptedException {
-        addMessageFromFileForPack(FILE_NAME_PRODUCT);
-        addMessageFromFileForPack(FILE_NAME_PRODUCT_OUTDATED);
-
-        processMessagesIntoProductPacks();
-
-        assertNumberOfRepositoryUpdatesForPack(1);
+        assertEquals(COLOUR_CODE, colour.getCode());
+        assertEquals(2, colour.getDescriptions().size());
+        assertEquals(COLOUR_DESC_1, colour.getDescriptions().get(0).getDescription());
+        assertEquals(LANGUAGE_EN, colour.getDescriptions().get(0).getLanguage());
+        assertEquals(COLOUR_DESC_2, colour.getDescriptions().get(1).getDescription());
+        assertEquals(LANGUAGE_FR, colour.getDescriptions().get(1).getLanguage());
     }
 
     private void assertNumberOfRepositoryUpdates(final int expectedUpdates) throws InterruptedException {
@@ -405,25 +420,9 @@ public class MessageProcessingAcceptanceTest {
         assertThat(deletions).isEqualTo(expectedDeletions);
     }
 
-    private void assertNumberOfRepositoryUpdatesForPack(final int expectedUpdates) throws InterruptedException {
-        final Set<Integer> differingAttributes = getDifferingAttributeInProductPacks();
-        assertThat(differingAttributes.size()).isEqualTo(expectedUpdates);
-    }
-
-    private void assertNumberOfRepositoryDeletionsForPack(final int expectedDeletions) throws InterruptedException {
-        final Set<Integer> differingAttributes = getDifferingAttributeInProductPacks();
-        final int deletions = productPacks.size() - differingAttributes.size();
-        assertThat(deletions).isEqualTo(expectedDeletions);
-    }
-
     private void addMessageFromFile(final String fileName) {
         final ProductMessage message = buildProductMessageFromFile(fileName);
         messages.add(message);
-    }
-
-    private void addMessageFromFileForPack(final String fileName) {
-        final ProductMessage message = buildProductMessageFromFile(fileName);
-        messagesPack.add(message);
     }
 
     private ProductMessage buildProductMessageFromFile(final String fileName) {
@@ -451,19 +450,8 @@ public class MessageProcessingAcceptanceTest {
         }
     }
 
-    private void processMessagesIntoProductPacks() throws InterruptedException {
-        for (final ProductMessage message : messagesPack) {
-            putMessageOnKafka(message.getMessage());
-            productPacks.addAll(findProductPacksInRepositoryByMessage(message));
-        }
-    }
-
     private List<Product> findProductsInRepositoryByMessage(final ProductMessage message) {
         return message.getProductIds().stream().map(productId -> findByProductId(productId)).collect(Collectors.toList());
-    }
-
-    private List<ProductPack> findProductPacksInRepositoryByMessage(final ProductMessage message) {
-        return message.getProductIds().stream().map(productId -> findByProductPackByProductId(productId)).collect(Collectors.toList());
     }
 
     private void putMessageOnKafka(final String message) throws InterruptedException {
@@ -476,21 +464,10 @@ public class MessageProcessingAcceptanceTest {
         return productRepository.findByProductId(productId);
     }
 
-    private ProductPack findByProductPackByProductId(final String productId) {
-        return productPackRepository.findByProductId(productId);
-    }
-
     private Set<String> getDifferingAttributeInProducts() {
         return products.stream()
                 .filter(product -> product != null)
                 .map(product -> product.getMerchandiseCat())
-                .collect(Collectors.toSet());
-    }
-
-    private Set<Integer> getDifferingAttributeInProductPacks() {
-        return productPacks.stream()
-                .filter(productPack -> productPack != null)
-                .map(productPack -> productPack.getQuantityUnits())
                 .collect(Collectors.toSet());
     }
 

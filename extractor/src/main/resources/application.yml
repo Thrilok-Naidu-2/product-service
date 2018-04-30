@@ -13,7 +13,6 @@ spring:
       port: 27017
       database: regDB
       collectionName: Product
-      packCollectionName: ProductPack
       maxConnectionIdleTimeInMs: 1740000
 # Setting our own beans for what Error Controller to use so we don't want the autoconfig to run
   autoconfigure:
@@ -86,7 +85,7 @@ spring:
       username: botman
       database: stage-es-0001
       authentication-database: admin
-      collectionName: Product_v3_05
+      collectionName: Product_v3_06
       packCollectionName: ProductPack_2
 security:
   azureConn: true
@@ -115,8 +114,7 @@ spring:
       username: botman
       database: dev-es-0001
       authentication-database: admin
-      collectionName: Product
-      packCollectionName: ProductPack
+      collectionName: Product_02
 
 security:
   azureConn: true
@@ -125,7 +123,7 @@ kafka:
   bootstrap-server: dev-eun-kafka-pip-0001.northeurope.cloudapp.azure.com:9092
   timeout: 10000
   topic: I0016_dev
-  group: dev_productextractor_02
+  group: dev_productextractor_03
   concurrency: 2
   handler:
     baseProductUrl: product-service.dev.platform.mnscorp.net
@@ -144,14 +142,12 @@ spring:
       username: botman
       database: prod-es-0001
       authentication-database: admin
-      collectionName: Product_v3_02
-      packCollectionName: ProductPack
+      collectionName: Product_v3_03
 
 security:
   azureConn: true
 
 kafka:
-#  bootstrap-server: preprod-eun-kafka-0001.northeurope.cloudapp.azure.com:9092
   bootstrap-server: prod-eun-kafka-pip-0001.northeurope.cloudapp.azure.com:9092
   timeout: 10000
   topic: I0016

@@ -1,5 +1,8 @@
 package com.marksandspencer.dataextract;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.marksandspencer.blob.model.BlobContext;
+import com.marksandspencer.dataextract.configuration.BlobStorageConfig;
 import com.marksandspencer.dataextract.configuration.ProductConfig;
 import com.marksandspencer.dataextract.configuration.UserConfig;
 import com.marksandspencer.dataextract.domain.DataExtractStatus;
@@ -11,24 +14,30 @@ import com.marksandspencer.dataextract.testutils.ProductFactory;
 import io.restassured.RestAssured;
 import io.restassured.module.jsv.JsonSchemaValidator;
 import io.restassured.parsing.Parser;
+import io.restassured.response.Response;
 import io.restassured.response.ValidatableResponse;
 import org.junit.After;
 import org.junit.Before;
+import org.junit.Ignore;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.context.embedded.LocalServerPort;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.context.junit4.SpringRunner;
 
+import java.io.BufferedReader;
+import java.io.ByteArrayInputStream;
+import java.io.IOException;
+import java.io.InputStreamReader;
 import java.io.UnsupportedEncodingException;
 import java.net.URLDecoder;
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
 import java.util.Arrays;
+import java.util.zip.GZIPInputStream;
 
 import static com.marksandspencer.dataextract.configuration.Constant.EXTRACT_NAME;
 import static com.marksandspencer.dataextract.domain.ExtractStatus.COMPLETED;
@@ -68,6 +77,8 @@ public class DataExtractIntegrationTest {
 
     private static final String RESOURCE_URL_FIELD = "resourceUrl";
 
+    private static final String RESOURCE_URL_ZIPPED_FIELD = "zippedResourceUrl";
+
     private static final String STARTED_TIME_FIELD = "started";
 
     private static final String EXPECTED_TIME_FIELD = "expected";
@@ -86,22 +97,22 @@ public class DataExtractIntegrationTest {
     private int port;
 
     @Autowired
+    private BlobStorageConfig blobStorageConfig;
+
+    @Autowired
     private ProductConfig productConfig;
+
+    @Autowired
+    private BlobContext blobContextJson;
+
+    @Autowired
+    private BlobContext blobContextZipped;
 
     @Autowired
     private DataExtractStatusRepository dataExtractStatusRepository;
 
     @Autowired
     private ProductRepository productRepository;
-
-    @Value("${blob.extractInterval}")
-    private int extractInterval;
-
-    @Value("${blob.containerName}")
-    private String containerName;
-
-    @Value("${blob.blobName}")
-    private String blobName;
 
     @Autowired
     protected UserConfig userConfig;
@@ -147,7 +158,8 @@ public class DataExtractIntegrationTest {
                         .statusCode(HTTP_CODE_ACCEPTED)
                         .body(JsonSchemaValidator.matchesJsonSchemaInClasspath(IN_PROGRESS_RESPONSE_SCHEMA_JSON))
                         .body(STATUS_FIELD, is(STARTED.name()))
-                        .body(RESOURCE_URL_FIELD, startsWith(getResourceUrlHead()));
+                        .body(RESOURCE_URL_FIELD, startsWith(getResourceUrlHead()))
+                        .body(RESOURCE_URL_ZIPPED_FIELD, startsWith(getZippedResourceUrlHead()));
 
         assertStartAndExpectedTime(body);
     }
@@ -167,7 +179,8 @@ public class DataExtractIntegrationTest {
                         .statusCode(HTTP_CODE_ACCEPTED)
                         .body(JsonSchemaValidator.matchesJsonSchemaInClasspath(IN_PROGRESS_RESPONSE_SCHEMA_JSON))
                         .body(STATUS_FIELD, is(ExtractStatus.IN_PROGRESS.name()))
-                        .body(RESOURCE_URL_FIELD, startsWith(getResourceUrlHead()));
+                        .body(RESOURCE_URL_FIELD, startsWith(getResourceUrlHead()))
+                        .body(RESOURCE_URL_ZIPPED_FIELD, startsWith(getZippedResourceUrlHead()));
 
         assertStartAndExpectedTime(body);
     }
@@ -211,6 +224,37 @@ public class DataExtractIntegrationTest {
         assertTrue(Arrays.stream(products).allMatch(product -> product.getSupplyChainmethod().equals("Y")));
     }
 
+    @Ignore
+    @Test
+    public void shouldProvideValidZippedBlobUrlInCompletedMessage() throws IOException {
+        givenFirstExtract();
+
+        startExtraction();
+
+        waitForCompletion();
+
+        final ValidatableResponse completedMessage = sendExtractRequestAndAssertCompletedResponse();
+
+        final String sasZipUri = getZippedSasUri(completedMessage);
+
+        final Response blobContent =
+                when()
+                        .get(sasZipUri)
+                .then()
+                        .statusCode(HTTP_CODE_OK)
+                        .body(JsonSchemaValidator.matchesJsonSchemaInClasspath(EXTRACT_CONTENT_SCHEMA_JSON))
+                .extract().response();
+
+        final String content = extractUnZipValidateAndReturnContent(blobContent);
+
+        final ObjectMapper mapper = new ObjectMapper();
+
+        final Product[] products = mapper.readValue(content, Product[].class);
+
+        assertThat(products.length, greaterThanOrEqualTo(1));
+        assertTrue(Arrays.stream(products).allMatch(product -> product.getSupplyChainmethod().equals("Y")));
+    }
+
     private ValidatableResponse sendExtractRequestAndAssertCompletedResponse() {
         final ValidatableResponse completedMessage =
                 when()
@@ -219,11 +263,34 @@ public class DataExtractIntegrationTest {
                         .statusCode(HTTP_CODE_CREATED)
                         .body(JsonSchemaValidator.matchesJsonSchemaInClasspath(COMPLETED_RESPONSE_SCHEMA_JSON))
                         .body(STATUS_FIELD, is(COMPLETED.name()))
-                        .body(RESOURCE_URL_FIELD, startsWith(getResourceUrlHead()));
+                        .body(RESOURCE_URL_FIELD, startsWith(getResourceUrlHead()))
+                        .body(RESOURCE_URL_ZIPPED_FIELD, startsWith(getZippedResourceUrlHead()));
 
         assertCreatedAndExpiryTime(completedMessage);
 
         return completedMessage;
+    }
+
+    private String extractUnZipValidateAndReturnContent(final Response response) throws IOException {
+        final byte[] contentAsByte = response.asByteArray();
+
+        String content = "";
+        try (
+                GZIPInputStream gzis = new GZIPInputStream(new ByteArrayInputStream(contentAsByte));
+                InputStreamReader reader = new InputStreamReader(gzis);
+                BufferedReader in = new BufferedReader(reader)
+        ) {
+            String read;
+            while ((read = in.readLine()) != null) {
+                content = content + read;
+            }
+        }
+
+        final JsonSchemaValidator jsonSchemaValidator = JsonSchemaValidator.matchesJsonSchemaInClasspath(EXTRACT_CONTENT_SCHEMA_JSON);
+
+        assertTrue("Expected schema to validate json", jsonSchemaValidator.matches(content));
+
+        return content;
     }
 
     private void buildTestFixture() {
@@ -263,6 +330,12 @@ public class DataExtractIntegrationTest {
         return decodedSasUri;
     }
 
+    private String getZippedSasUri(final ValidatableResponse body) throws UnsupportedEncodingException {
+        final String sasUri = body.extract().path(RESOURCE_URL_ZIPPED_FIELD);
+
+        return URLDecoder.decode(sasUri, "UTF-8");
+    }
+
     private void givenFirstExtract() {
         ensureStatusEmpty();
     }
@@ -289,7 +362,7 @@ public class DataExtractIntegrationTest {
     }
 
     private Instant getTimeOutsideInterval() {
-        return Instant.now().minus(extractInterval + 1, HOURS);
+        return Instant.now().minus(blobContextJson.getAccessExpiryInHours(), HOURS);
     }
 
     private Instant getCurrentTime() {
@@ -347,11 +420,15 @@ public class DataExtractIntegrationTest {
         final Instant createdAt = Instant.parse(created);
         final Instant expiresAt = Instant.parse(expires);
 
-        assertEquals(extractInterval, ChronoUnit.HOURS.between(createdAt, expiresAt));
+        assertEquals(blobContextJson.getAccessExpiryInHours() - 1, ChronoUnit.HOURS.between(createdAt, expiresAt));
     }
 
     private String getResourceUrlHead() {
-        return RESOURCE_URL_HEAD + "/" + containerName + "/" + blobName;
+        return RESOURCE_URL_HEAD + "/" + blobContextJson.getContainerName() + "/" + blobContextJson.getBlobName();
+    }
+
+    private String getZippedResourceUrlHead() {
+        return RESOURCE_URL_HEAD + "/" + blobContextZipped.getContainerName() + "/" + blobContextZipped.getBlobName();
     }
 
 }

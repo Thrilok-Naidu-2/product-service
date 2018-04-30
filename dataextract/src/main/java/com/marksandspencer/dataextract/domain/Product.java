@@ -20,7 +20,7 @@ import java.time.Instant;
 import java.time.LocalDate;
 import java.util.List;
 
-@JsonInclude(JsonInclude.Include.NON_NULL)
+@JsonInclude(JsonInclude.Include.NON_EMPTY)
 @JsonPropertyOrder({
         "productId",
         "lastUpdatedSource",
@@ -53,7 +53,8 @@ import java.util.List;
 		"storeDisplaySales",
         "freshChilled",
         "suspendedDate",
-        "suppliers"
+        "suppliers",
+        "properties"
         })
 @Document(collection = "#{applicationConfig.getCollectionName()}")
 public class Product {
@@ -179,6 +180,9 @@ public class Product {
     @JsonProperty
     @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
     private List<Pack> pack;
+
+    @JsonProperty
+    private ProductProperties properties;
 
     public ProductEnums.BaseTradeItemFormat getBaseTradeItemFormat() {
         return baseTradeItemFormat;
@@ -428,6 +432,13 @@ public class Product {
         this.colours = colours;
     }
 
+    public ProductProperties getProperties() {
+        return properties;
+    }
+
+    public void setProperties(ProductProperties properties) {
+        this.properties = properties;
+    }
 
     @Override
 	public boolean equals(final Object o) {
@@ -475,6 +486,7 @@ public class Product {
                 .append(legacySize, product.legacySize)
                 .append(colours, product.colours)
                 .append(suppliers, product.suppliers)
+                .append(properties, product.properties)
                 .isEquals();
     }
 
@@ -514,6 +526,7 @@ public class Product {
                 .append(legacySize)
                 .append(colours)
                 .append(suppliers)
+                .append(properties)
                 .toHashCode();
     }
 
@@ -553,6 +566,7 @@ public class Product {
                 + ", legacySize='" + legacySize + '\''
                 + ", colours='" + colours + '\''
                 + ", suppliers='" + suppliers + '\''
+                + ", properties='" + properties + '\''
                 + '}';
     }
 
@@ -572,6 +586,7 @@ public class Product {
         this.suppliers = suppliers;
     }
 
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
     public static class DemandPlanning {
 
         private String country;

@@ -32,50 +32,53 @@
   "colourCode": "Y0",
   "colourDesc": "BLACK",
   "consumerInformation": {
-    "alcoholPercentage": 0.0
+    "alcoholPercentage": 0
   },
   "size": {
-    "primarySizeDesc": "1SIZE",
-    "primarySizePosition": 1,
+    "primarySizeDesc": "NotDefined",
+    "primarySizePosition": -1,
     "secondarySizeDesc": null,
     "secondarySizePosition": 0
   },
+  "legacySize": {
+    "primarySizeRange": "R2",
+    "primarySizeIndex": 1
+  },
+  "colours": [
+    {
+      "chart": "MandS",
+      "code": "Y0",
+      "descriptions": [
+        {
+          "description": "BLACK",
+          "language": "EN"
+        }
+      ]
+    }
+  ],
   "ecomExclusive": false,
   "season": {
     "season": "Spring",
     "year": "2014"
   },
-  "suppliers": [
-    {
-      "supplierID": "M09664",
-      "factories":[
-        {
-          "factoryID": "1000003478",
-          "primaryFactory": false
-        }
-      ]
-    },
-    {
-      "supplierID": "M00188",
-      "factories":[
-        {
-          "factoryID": "M00188",
-          "primaryFactory": true
-        }
-      ]
-    }
-  ],
   "productLife": {
     "periodIndicator": "Day",
     "totalShelfLife": "0"
   },
   "demandPlanning": [
     {
+      "country": "ND",
+      "activationDate": null,
+      "salesProfile": null,
+      "salesProfileDesc": null,
+      "status": "NotPlanned"
+    },
+    {
       "country": "GB",
-      "demandPlanningStatus": "Inactive",
       "activationDate": "2016-11-14",
       "salesProfile": "2590",
-      "salesProfileDesc": "MEALS"
+      "salesProfileDesc": "MEALS",
+      "status": "Inactive"
     }
   ],
   "version": [
@@ -85,11 +88,11 @@
       "height": "0.000",
       "width": "0.000",
       "unitsOfDimension": "MMT",
-      "volume": null,
-      "unitsOfVolume": null,
+      "volume": "0.000",
+      "unitsOfVolume": "MMQ",
       "grossWeight": "0.000",
-      "unitNetWeight": 0.0,
-      "drainedWeight": 0.0,
+      "unitNetWeight": 0,
+      "drainedWeight": 0,
       "unitsOfWeight": "KGM",
       "barcodes": {
         "shortCode": [],
@@ -100,7 +103,7 @@
         ]
       },
       "comparativePricing": {
-        "value": 0.0,
+        "value": 0,
         "unitsOfComparison": null
       }
     }
@@ -114,8 +117,7 @@
           "category": "MWST",
           "classification": "1"
         }
-      ],
-      "splitTaxRate": []
+      ]
     },
     {
       "country": "GB",
@@ -126,7 +128,6 @@
           "classification": "1"
         }
       ],
-      "splitTaxRate": [],
       "inputTaxIndicator": "1"
     },
     {
@@ -137,8 +138,7 @@
           "category": "MWST",
           "classification": "1"
         }
-      ],
-      "splitTaxRate": []
+      ]
     },
     {
       "country": "HK",
@@ -148,8 +148,7 @@
           "category": "MWST",
           "classification": "0"
         }
-      ],
-      "splitTaxRate": []
+      ]
     },
     {
       "country": "IE",
@@ -160,7 +159,6 @@
           "classification": "1"
         }
       ],
-      "splitTaxRate": [],
       "inputTaxIndicator": "1"
     },
     {
@@ -186,8 +184,7 @@
           "category": "JTX4",
           "classification": "1"
         }
-      ],
-      "splitTaxRate": []
+      ]
     },
     {
       "country": "JE",
@@ -197,8 +194,7 @@
           "category": "MWST",
           "classification": "1"
         }
-      ],
-      "splitTaxRate": []
+      ]
     },
     {
       "country": "LK",
@@ -208,8 +204,7 @@
           "category": "MWST",
           "classification": "0"
         }
-      ],
-      "splitTaxRate": []
+      ]
     },
     {
       "country": "SG",
@@ -219,8 +214,7 @@
           "category": "MWST",
           "classification": "0"
         }
-      ],
-      "splitTaxRate": []
+      ]
     },
     {
       "country": "TR",
@@ -230,13 +224,9 @@
           "category": "MWST",
           "classification": "0"
         }
-      ],
-      "splitTaxRate": []
+      ]
     }
   ],
-  "groups": {
-    "order": null
-  },
   "strokeDesc": [
     {
       "language": "EN",
@@ -244,7 +234,7 @@
     }
   ],
   "storeDisplaySales": {
-    "displayMethod": "DisplayPack",
+    "displayMethod": "Unit",
     "couponAccepted": true,
     "serviceWarranty": true
   },
@@ -256,20 +246,36 @@
   "customs": {
     "commodityCode": "1904101000"
   },
-  "legacySize": {
-    "primarySizeRange": "R2",
-    "primarySizeIndex": 1
-  },
-  "colours": [
+  "suppliers": [
     {
-      "chart": "MandS",
-      "code": "Y0",
-      "descriptions": [
+      "supplierID": "M00188",
+      "factories": [
         {
-          "description": "BLACK",
-          "language": "EN"
+          "factoryID": "M00188",
+          "primaryFactory": true
         }
       ]
+    },
+    {
+      "supplierID": "M09664",
+      "factories": [
+        {
+          "factoryID": "1000003478",
+          "primaryFactory": false
+        }
+      ]
+    }
+  ],
+  "properties": {
+    "boxedHanging": "Boxed",
+    "customMade": false
+  },
+  "pack": [
+    {
+      "packID": "111111111100011111DIS"
+    },
+    {
+      "packID": "111111111100011111I01"
     }
   ]
 }

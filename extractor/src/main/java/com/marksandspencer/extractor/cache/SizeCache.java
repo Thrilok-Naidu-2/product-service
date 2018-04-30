@@ -1,10 +1,10 @@
 package com.marksandspencer.extractor.cache;
 
 import com.marksandspencer.extractor.domain.persistence.referencedata.Size;
+import com.marksandspencer.extractor.domain.persistence.referencedata.SizeCacheKey;
 import com.marksandspencer.extractor.domain.persistence.referencedata.SizeCategory;
 import com.marksandspencer.extractor.domain.persistence.referencedata.SizeDescription;
 import com.marksandspencer.extractor.domain.persistence.referencedata.SizeRange;
-import com.marksandspencer.extractor.domain.persistence.referencedata.SizeCacheKey;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.boot.context.event.ApplicationReadyEvent;
@@ -16,10 +16,11 @@ import java.util.List;
 import java.util.Map;
 import java.util.stream.Stream;
 
+import static com.marksandspencer.extractor.utils.ReferenceDataUtils.as2PaddedIntegerString;
 import static com.marksandspencer.utils.xstream.CommonUtils.notEmptyCollection;
 import static java.util.stream.Collectors.toList;
 
-public abstract class SizeCache<T extends SizeCategory>  implements ApplicationListener<ApplicationReadyEvent> {
+public abstract class SizeCache<T extends SizeCategory>  implements ApplicationListener<ApplicationReadyEvent>, ReferenceDataCache {
 
     private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
@@ -41,13 +42,18 @@ public abstract class SizeCache<T extends SizeCategory>  implements ApplicationL
 
     }
 
+    @Override
     public void refresh() {
+        logger.info("Refreshing cache.");
+
         try {
             List<T> sizeCategories = sizeRepository.findAll();
             if (notEmptyCollection(sizeCategories)) {
                 List<SizeRange> ranges = sizeCategories.parallelStream().flatMap(this::getRanges).collect(toList());
                 final Map<SizeCacheKey, Size> sizeInfo = reconstructRangeWithSizes(ranges);
                 sizeDetails = sizeInfo;
+
+                logger.info("Cache refreshed.");
             } else {
                 logger.error("No Size data is found to load/reload the cache");
             }
@@ -101,17 +107,14 @@ public abstract class SizeCache<T extends SizeCategory>  implements ApplicationL
        If the return value is single char , it will form the two char description id by appending '0' to compare against the I0016 PrimSizeIndex which is of 2 char value.
     */
     private SizeCacheKey getSizeRangeKey(final SizeRange range, final SizeDescription sizeDesc) {
-        String strPattern = "^0+(?!$)";
         String sizeDescUpdated = null;
-        String zeroStr = "0";
 
         if (sizeDesc != null) {
-            sizeDescUpdated = SizeCacheUtil.getSizeDescriptionId(sizeDesc.getId());
+            sizeDescUpdated = as2PaddedIntegerString(sizeDesc.getId());
         }
 
         return new SizeCacheKey(range.getRangeCode(), sizeDescUpdated);
     }
-
 
     @Override
     public void onApplicationEvent(ApplicationReadyEvent event) {

@@ -2,18 +2,17 @@ package com.marksandspencer.dataextract.domain;
 
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonValue;
+import com.marksandspencer.utils.logging.LoggingConstants;
 
 import java.util.HashMap;
 import java.util.Map;
 
 public class ProductEnums {
 
-	public static final String NOT_DEFINED = "NotDefined";
-
 	public enum TextDescType {
 		TILL("TILL"),
 		LONG("LONG"),
-		NOT_DEFINED(ProductEnums.NOT_DEFINED);
+		NOT_DEFINED(LoggingConstants.STRING_NOT_DEFINED);
 
 		private String value;
 
@@ -58,7 +57,7 @@ public class ProductEnums {
 	}
 
 	public enum BaseTradeItemFormat {
-	    EA("EA"), KGM("KGM"), UNKNOWN(""), NOT_DEFINED(ProductEnums.NOT_DEFINED);
+	    EA("EA"), KGM("KGM"), UNKNOWN(""), NOT_DEFINED(LoggingConstants.STRING_NOT_DEFINED);
 
 	    private String value;
 
@@ -106,7 +105,7 @@ public class ProductEnums {
 	    SINGLE_ART("SingleArticle"),
 	    SALES_SET("SalesSet"),
 	    VARIANT_ART("VariantArticle"),
-	    NOT_DEFINED(ProductEnums.NOT_DEFINED);
+	    NOT_DEFINED(LoggingConstants.STRING_NOT_DEFINED);
 
 	    private String value;
 
@@ -156,7 +155,7 @@ public class ProductEnums {
 	    W("Week"),
 	    M("Month"),
 	    Y("Year"),
-	    NOT_DEFINED(ProductEnums.NOT_DEFINED);
+	    NOT_DEFINED(LoggingConstants.STRING_NOT_DEFINED);
 
 	    private String value;
 
@@ -200,61 +199,12 @@ public class ProductEnums {
 		}
 	}
 
-	public enum BarcodeType {
-	    UPC("UPC"),
-	    EAN13("EAN13"),
-	    EAN8("EAN8"),
-	    SHORTCODE("SHORTCODE"),
-	    NOT_DEFINED(ProductEnums.NOT_DEFINED);
-
-	    private String value;
-
-	    private static final Map<String, BarcodeType> CONSTANTS = new HashMap<String, BarcodeType>(5);
-
-	    static {
-	        for (BarcodeType c : values()) {
-	            CONSTANTS.put(c.value, c);
-	        }
-	    }
-
-	    BarcodeType(final String value) {
-	        this.value = value;
-	    }
-
-	    /**
-	     * Map the string values of Barcode type to the enum.
-	     *
-	     * @param value
-	     * 		string name of the barcode type
-	     * @return State enum matching the barcode type
-	     */
-	    @JsonCreator
-	    public static BarcodeType fromValue(final String value) {
-	        final BarcodeType constant = CONSTANTS.get(value);
-	        if (constant == null) {
-	            throw new IllegalArgumentException(value);
-	        } else {
-	            return constant;
-	        }
-	    }
-
-	    @Override
-	    public String toString() {
-	        return this.value;
-	    }
-
-	    @JsonValue
-	    public String value() {
-	        return this.value;
-	    }
-	}
-
 	public enum SeasonCode {
 	    SP("Spring"),
 	    SU("Summer"),
 	    AU("Autumn"),
 	    WI("Winter"),
-	    NOT_DEFINED(ProductEnums.NOT_DEFINED);
+	    NOT_DEFINED(LoggingConstants.STRING_NOT_DEFINED);
 
 		private String value;
 
@@ -330,7 +280,7 @@ public class ProductEnums {
 	    CONSUMABLES("Consumables"),
 	    REFERENCE_ARTICLE("ReferenceProduct"),
 	    OTHER("Other"),
-	    NOT_DEFINED(ProductEnums.NOT_DEFINED);
+	    NOT_DEFINED(LoggingConstants.STRING_NOT_DEFINED);
 
 	    private String value;
 
@@ -378,7 +328,7 @@ public class ProductEnums {
 	    C_AND_H("ClothingAndHome"),
 	    FOODS("Foods"),
 	    OUTLET("Outlet"),
-	    NOT_DEFINED(ProductEnums.NOT_DEFINED);
+	    NOT_DEFINED(LoggingConstants.STRING_NOT_DEFINED);
 
 	    private String value;
 
@@ -426,7 +376,7 @@ public class ProductEnums {
 		ACTIVE("Active"),
 		INACTIVE("Inactive"),
 		NOT_PLANNED("NotPlanned"),
-		NOT_DEFINED(ProductEnums.NOT_DEFINED);
+		NOT_DEFINED(LoggingConstants.STRING_NOT_DEFINED);
 
 		private String value;
 
@@ -475,7 +425,7 @@ public class ProductEnums {
 		LOOSE_ITEM("LooseItem"),
 		LOOSE_WEIGHED("LooseWeighed"),
 		SLICED("Sliced"),
-		NOT_DEFINED("NotDefined");
+		NOT_DEFINED(LoggingConstants.STRING_NOT_DEFINED);
 
 		private String value;
 
@@ -521,7 +471,7 @@ public class ProductEnums {
 
 	public enum ColourChart {
 		MANDS("MandS"),
-		NOT_DEFINED(ProductEnums.NOT_DEFINED);
+		NOT_DEFINED(LoggingConstants.STRING_NOT_DEFINED);
 
 		private String value;
 
@@ -565,4 +515,53 @@ public class ProductEnums {
 		}
 	}
 
+	public enum BoxedHanging {
+		BOXED("Boxed"),
+		HANGING("Hanging"),
+		FREIGHT_BOX_STANDARD_HANGING("FreightBoxStandardHanging"),
+		STANDARD_BOX_DISPLAY_HANGING("StandardBoxDisplayHanging"),
+		FOODS("Foods"),
+		NOT_DEFINED(LoggingConstants.STRING_NOT_DEFINED);
+
+		private String value;
+
+		private static final Map<String, BoxedHanging> CONSTANTS = new HashMap<String, BoxedHanging>();
+
+		static {
+			for (BoxedHanging c : values()) {
+				CONSTANTS.put(c.value, c);
+			}
+		}
+
+		BoxedHanging(final String value) {
+			this.value = value;
+		}
+
+		/**
+		 * Map the string values of BoxedHanging types to the enum.
+		 *
+		 * @param value
+		 * 		string name of the state
+		 * @return State enum matching the BoxedHanging type
+		 */
+		@JsonCreator
+		public static BoxedHanging fromValue(final String value) {
+			final BoxedHanging constant = CONSTANTS.get(value);
+			if (constant == null) {
+				throw new IllegalArgumentException(value);
+			} else {
+				return constant;
+			}
+		}
+
+		@JsonValue
+		public String value() {
+			return value;
+		}
+
+		@Override
+		public String toString() {
+			return value;
+		}
+	}
 }

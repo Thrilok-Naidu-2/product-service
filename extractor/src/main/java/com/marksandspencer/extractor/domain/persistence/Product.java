@@ -227,6 +227,10 @@ public class Product {
     @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
     private List<Pack> pack;
 
+    @JsonProperty
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private ProductProperties properties;
+
     public List<Pack> getPack() {
         return pack;
     }
@@ -555,6 +559,14 @@ public class Product {
         this.suppliers = suppliers;
     }
 
+    public ProductProperties getProperties() {
+        return properties;
+    }
+
+    public void setProperties(ProductProperties properties) {
+        this.properties = properties;
+    }
+
     @Override
     public boolean equals(final Object o) {
         if (this == o) {
@@ -607,6 +619,7 @@ public class Product {
                 .append(colours, product.colours)
                 .append(legacySize, product.legacySize)
                 .append(suppliers, product.suppliers)
+                .append(properties, product.properties)
                 .isEquals();
     }
 
@@ -652,6 +665,7 @@ public class Product {
                 .append(colours)
                 .append(legacySize)
                 .append(suppliers)
+                .append(properties)
                 .toHashCode();
     }
 
@@ -698,6 +712,7 @@ public class Product {
                 .append("legacySize", legacySize)
                 .append("freshChilled", freshChilled)
                 .append("suppliers", suppliers)
+                .append("properties", properties)
                 .toString();
     }
 
@@ -920,7 +935,7 @@ public class Product {
         private int primarySizePosition;
 
         @JsonProperty
-        private int secondarySizePosition;
+        private Integer secondarySizePosition;
 
         public String getPrimarySizeDesc() {
             return primarySizeDesc;
@@ -946,11 +961,11 @@ public class Product {
             this.primarySizePosition = primarySizePosition;
         }
 
-        public int getSecondarySizePosition() {
+        public Integer getSecondarySizePosition() {
             return secondarySizePosition;
         }
 
-        public void setSecondarySizePosition(final int secondarySizePosition) {
+        public void setSecondarySizePosition(final Integer secondarySizePosition) {
             this.secondarySizePosition = secondarySizePosition;
         }
     }
@@ -959,16 +974,16 @@ public class Product {
     public static class ConsumerInformation {
 
         @JsonProperty
-        private double alcoholPercentage;
+        private Double alcoholPercentage;
 
         @JsonProperty
         private Integer numberOfServings;
 
-        public double getAlcoholPercentage() {
+        public Double getAlcoholPercentage() {
             return alcoholPercentage;
         }
 
-        public void setAlcoholPercentage(final double alcoholPercentage) {
+        public void setAlcoholPercentage(final Double alcoholPercentage) {
             this.alcoholPercentage = alcoholPercentage;
         }
 

@@ -1,5 +1,6 @@
 package com.marksandspencer.dataextract.service;
 
+import com.marksandspencer.blob.exception.ExtractUploadConfirmationException;
 import com.marksandspencer.blob.service.BlobManager;
 import com.marksandspencer.dataextract.domain.ExtractStatus;
 import com.marksandspencer.dataextract.domain.Product;
@@ -9,6 +10,7 @@ import com.marksandspencer.dataextract.repository.ProductRepository;
 import org.apache.commons.logging.Log;
 import org.apache.commons.logging.LogFactory;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.scheduling.annotation.Async;
 import org.springframework.scheduling.annotation.AsyncResult;
 import org.springframework.stereotype.Service;
@@ -26,20 +28,28 @@ public class AsyncExtractor {
 
     private final ProductRepository productRepository;
 
-    private final BlobManager blobManager;
+    private final BlobManager blobManagerJson;
+
+    private final BlobManager blobManagerZipped;
 
     private final ExtractUtility extractUtility;
 
     private final DataExtractStatusHelper statusHelper;
 
+    private static final int WAITING_TIME_MS = 300000; //5 MIN
+
+    private static final int SLEEPING_TIME_MS = 5000; // 5 Seconds
+
     @Autowired
     public AsyncExtractor(
             final ProductRepository productRepository,
-            final BlobManager blobManager,
+            @Qualifier(value = "blobManagerJson") final BlobManager blobManagerJson,
+            @Qualifier(value = "blobManagerZipped") final BlobManager blobManagerZipped,
             final ExtractUtility extractUtility,
             final DataExtractStatusHelper statusHelper) {
         this.productRepository = productRepository;
-        this.blobManager = blobManager;
+        this.blobManagerJson = blobManagerJson;
+        this.blobManagerZipped = blobManagerZipped;
         this.extractUtility = extractUtility;
         this.statusHelper = statusHelper;
     }
@@ -49,8 +59,25 @@ public class AsyncExtractor {
         try {
             final List<Product> products = productRepository.findBySupplyChainmethod("Y");
             final String jsonExtract = extractUtility.createJsonFile(products);
-            blobManager.uploadFile(jsonExtract);
+            try {
+                logger.debug("Uploading json extract: " + jsonExtract);
+                blobManagerJson.uploadFileAndWaitForCompletion(jsonExtract , WAITING_TIME_MS , SLEEPING_TIME_MS);
+            } catch (ExtractUploadConfirmationException exception) {
+                logger.error("Json extract upload confirmation timedout " + exception.getMessage() , exception);
+            }
+
+            final String zippedExtractFile = extractUtility.compress(jsonExtract);
+
+            try {
+                // this is the zip file ... need to make zip the same extract
+                logger.debug("Uploading zipped extract: " + zippedExtractFile);
+                blobManagerZipped.uploadFileAndWaitForCompletion(zippedExtractFile , WAITING_TIME_MS , SLEEPING_TIME_MS);
+            } catch (ExtractUploadConfirmationException exception) {
+                logger.error("Zipped extract upload confirmation timedout " + exception.getMessage() , exception);
+            }
+
             statusHelper.setExtractionStatus(COMPLETED);
+
         } catch (Throwable throwable) {
             logger.error("Data extract failed", throwable);
 
