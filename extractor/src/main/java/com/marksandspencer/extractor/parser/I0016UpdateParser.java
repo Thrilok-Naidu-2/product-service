@@ -54,6 +54,8 @@ import static org.apache.commons.lang3.StringUtils.isNotBlank;
 public class I0016UpdateParser {
 
     private static final String LANGUAGE_EN = "EN";
+    public static final String HIERARCHY_LEVEL = "08";
+    public static final String HIERARCHY_ID_MS = "MS";
 
     private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
@@ -62,6 +64,8 @@ public class I0016UpdateParser {
     private final ReferenceDataService referenceDataService;
 
     private static final String VALUE_X = "X";
+
+
 
     @Autowired
     public I0016UpdateParser(CommonUtils commonUtils, ReferenceDataService referenceDataService) {
@@ -1129,9 +1133,7 @@ public class I0016UpdateParser {
         String product = "";
         if (notEmptyCollection(article.getHierarchyLevel())) {
             for (final I0016Message.HierarchyLevel hierarchyLevel : article.getHierarchyLevel()) {
-                final String hierarchyLevel8Number = "08";
-                final String hierarchyIdMS = "MS";
-                if ((trimField(hierarchyLevel.getHierarchyID()).equals(hierarchyIdMS)) && (trimField(hierarchyLevel.getHierarchyLevel()).equals(hierarchyLevel8Number))) {
+                if ((trimField(hierarchyLevel.getHierarchyID()).equals(HIERARCHY_ID_MS)) && (trimField(hierarchyLevel.getHierarchyLevel()).equals(HIERARCHY_LEVEL))) {
                     return hierarchyLevel.getHierarchyNode();
                 }
             }

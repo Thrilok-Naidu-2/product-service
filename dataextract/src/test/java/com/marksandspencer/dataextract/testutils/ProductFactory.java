@@ -250,7 +250,6 @@ public class ProductFactory {
 		supplier.setFactories(Collections.singletonList(factory));
 		factory.setFactoryID("1000009386");
 		factory.setPrimaryFactory(false);
-
 		Hierarchies hierarchies = new Hierarchies();
         hierarchies.setMerchandising("Womenswear");
         hierarchies.setProduct("G10-1000T");
