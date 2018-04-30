@@ -3,7 +3,6 @@ dataextract-supplychain/src/main/resources/application-credentials.yml
 dataextract/src/main/resources/application-credentials.yml
 extractor-packs/src/main/resources/application-credentials.yml
 extractor/src/main/resources/application-credentials.yml
-gradle.properties
 stackTest/src/stackTest/resources/application-credentials.yml
 stackTest/src/stackTest/resources/productservice_keystore.jks
 webservice-packs/src/main/resources/application-credentials.yml
