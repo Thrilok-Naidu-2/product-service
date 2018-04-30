@@ -31,7 +31,9 @@ import java.io.IOException;
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
 
-import static com.marksandspencer.stack.helper.FileUtils.*;
+import static com.marksandspencer.stack.helper.FileUtils.getDocumentFromFile;
+import static com.marksandspencer.stack.helper.FileUtils.getJsonFromFile;
+import static com.marksandspencer.stack.helper.FileUtils.serialize;
 import static com.marksandspencer.stack.helper.JsonUtil.getJsonFromHttpResponse;
 import static org.junit.Assert.assertTrue;
 
@@ -99,7 +101,7 @@ public class StackTestPacks {
         assertExpectedPackNotInDatabase();
 
         sendToMQ();
-        pollRequests(PACK_PATH_ID + "?"+ FIELD_ID +"=" + expectedProductId);
+        pollRequests(PACK_PATH_ID + "?" + FIELD_ID + "=" + expectedProductId);
 
         assertResponseAsExpected();
     }
@@ -109,9 +111,10 @@ public class StackTestPacks {
         expectedProductId = getProductId();
     }
 
-    private void expectPackFromFile(final String fileName){
+    private void expectPackFromFile(final String fileName) {
         expectFromFile(fileName);
     }
+
     private void useXmlFromFile(final String fileName) throws ParserConfigurationException, SAXException, IOException {
         document = getDocumentFromFile(fileName);
     }
