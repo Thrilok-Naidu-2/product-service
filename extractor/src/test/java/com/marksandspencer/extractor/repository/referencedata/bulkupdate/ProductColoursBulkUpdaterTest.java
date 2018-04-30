@@ -20,6 +20,7 @@ import java.util.Map;
 
 import static com.marksandspencer.extractor.domain.persistence.referencedata.ColourFactory.colour;
 import static com.marksandspencer.extractor.domain.persistence.referencedata.ColourFactory.colourDescription;
+import static com.marksandspencer.utils.logging.LoggingConstants.STRING_NOT_DEFINED;
 import static java.util.Arrays.asList;
 import static java.util.Collections.emptyMap;
 import static org.junit.Assert.assertEquals;
@@ -41,6 +42,10 @@ public class ProductColoursBulkUpdaterTest {
 
 	private static final String PRODUCT_ID_4 = "productId_4";
 
+	private static final String PRODUCT_ID_5 = "productId_5";
+
+	private static final String PRODUCT_ID_6 = "productId_6";
+
 	private static final String COLOUR_CODE_1 = "colourCode_1";
 
 	private static final String COLOUR_CODE_2 = "colourCode_2";
@@ -48,6 +53,10 @@ public class ProductColoursBulkUpdaterTest {
 	private static final String COLOUR_CODE_3 = "colourCode_3";
 
 	private static final String COLOUR_CODE_4 = "colourCode_4";
+
+	private static final String COLOUR_CODE_5 = "colourCode_5";
+
+	private static final String COLOUR_CODE_6 = "colourCode_6";
 
 	private static final String COLOUR_DESCRIPTION_1_1 = "colourDescription_1_1";
 
@@ -61,15 +70,17 @@ public class ProductColoursBulkUpdaterTest {
 
 	private static final String COLOUR_DESCRIPTION_2_2 = "colourDescription_2_2";
 
-	private static final String COLOUR_DESCRIPTION_3_1 = "colourDescription_3_1";
-
-	private static final String COLOUR_DESCRIPTION_3_2 = "colourDescription_3_2";
-
 	private static final String COLOUR_DESCRIPTION_4_1 = "colourDescription_4_1";
 
 	private static final String COLOUR_DESCRIPTION_4_1_CHANGED = "colourDescription_4_1_changed";
 
 	private static final String COLOUR_DESCRIPTION_4_2 = "colourDescription_4_2";
+
+	private static final String COLOUR_DESCRIPTION_5_1 = "colourDescription_5_1";
+
+	private static final String COLOUR_DESCRIPTION_5_2 = "colourDescription_5_2";
+
+	private static final String COLOUR_DESCRIPTION_6_1 = "colourDescription_6_1";
 
 	public static final String DUMMY_ID = "dummy_ID";
 
@@ -97,7 +108,7 @@ public class ProductColoursBulkUpdaterTest {
 	}
 
 	@Test
-	public void bulkUpdateColourChanged() {
+	public void bulkUpdateChangedColours() {
 		givenDefaultProducts();
 
 		Colour changedColourForCode1 = colour(
@@ -152,6 +163,126 @@ public class ProductColoursBulkUpdaterTest {
 		);
 
 		Collection<Product> expectedProducts =  getDefaultProducts();
+		updateProductColourForCode(expectedProducts, COLOUR_CODE_1, changedProductColourForCode1);
+		updateProductColourForCode(expectedProducts, COLOUR_CODE_4, changedProductColourForCode4);
+
+		assertProductsAreSameAs(expectedProducts);
+	}
+
+	@Test
+	public void bulkUpdateAddedColours() {
+		givenDefaultProducts();
+
+		Colour addedColourForCode5 = colour(
+				COLOUR_CODE_5,
+				colourDescription(
+						LANG_EN,
+						COLOUR_DESCRIPTION_5_1,
+						DUMMY_ID
+				),
+				colourDescription(
+						LANG_FR,
+						COLOUR_DESCRIPTION_5_2,
+						DUMMY_ID
+				)
+		);
+
+		Colour addedColourForCode6 = colour(
+				COLOUR_CODE_6,
+				colourDescription(
+						LANG_EN,
+						COLOUR_DESCRIPTION_6_1,
+						DUMMY_ID
+				)
+		);
+
+		Map<String, Colour> addedColours = new HashMap<>();
+		addedColours.put(COLOUR_CODE_5, addedColourForCode5);
+		addedColours.put(COLOUR_CODE_6, addedColourForCode6);
+
+		ColoursDelta delta = new ColoursDelta(addedColours, emptyMap(), emptyMap());
+
+		productRepository.updateProductColours(delta);
+
+		com.marksandspencer.extractor.domain.persistence.Colour changedProductColourForCode5 = ProductFactory.colour(
+				COLOUR_CODE_5,
+				ProductFactory.colourDescription(
+						COLOUR_DESCRIPTION_5_1,
+						LANG_EN
+				),
+				ProductFactory.colourDescription(
+						COLOUR_DESCRIPTION_5_2,
+						LANG_FR
+				)
+		);
+
+		com.marksandspencer.extractor.domain.persistence.Colour changedProductColourForCode6 = ProductFactory.colour(
+				COLOUR_CODE_6,
+				ProductFactory.colourDescription(
+						COLOUR_DESCRIPTION_6_1,
+						LANG_EN
+				)
+		);
+
+		Collection<Product> expectedProducts = getDefaultProducts();
+		updateProductColourForCode(expectedProducts, COLOUR_CODE_5, changedProductColourForCode5);
+		updateProductColourForCode(expectedProducts, COLOUR_CODE_6, changedProductColourForCode6);
+
+		assertProductsAreSameAs(expectedProducts);
+	}
+
+	@Test
+	public void bulkUpdateRemovedColours() {
+		givenDefaultProducts();
+
+		Colour removedColourForCode1 = colour(
+				COLOUR_CODE_1,
+				colourDescription(
+						LANG_EN,
+						COLOUR_DESCRIPTION_1_1,
+						DUMMY_ID
+				),
+				colourDescription(
+						LANG_FR,
+						COLOUR_DESCRIPTION_1_2,
+						DUMMY_ID
+				)
+		);
+
+		Colour removedColourForCode4 = colour(
+				COLOUR_CODE_4,
+				colourDescription(
+						LANG_EN,
+						COLOUR_DESCRIPTION_4_1,
+						DUMMY_ID
+				)
+		);
+
+		Map<String, Colour> removedColours = new HashMap<>();
+		removedColours.put(COLOUR_CODE_1, removedColourForCode1);
+		removedColours.put(COLOUR_CODE_4, removedColourForCode4);
+
+		ColoursDelta delta = new ColoursDelta(emptyMap(), removedColours, emptyMap());
+
+		productRepository.updateProductColours(delta);
+
+		com.marksandspencer.extractor.domain.persistence.Colour changedProductColourForCode1 = ProductFactory.colour(
+				COLOUR_CODE_1,
+				ProductFactory.colourDescription(
+						STRING_NOT_DEFINED,
+						LANG_EN
+				)
+		);
+
+		com.marksandspencer.extractor.domain.persistence.Colour changedProductColourForCode4 = ProductFactory.colour(
+				COLOUR_CODE_4,
+				ProductFactory.colourDescription(
+						STRING_NOT_DEFINED,
+						LANG_EN
+				)
+		);
+
+		Collection<Product> expectedProducts = getDefaultProducts();
 		updateProductColourForCode(expectedProducts, COLOUR_CODE_1, changedProductColourForCode1);
 		updateProductColourForCode(expectedProducts, COLOUR_CODE_4, changedProductColourForCode4);
 
@@ -245,6 +376,22 @@ public class ProductColoursBulkUpdaterTest {
 										COLOUR_DESCRIPTION_4_2,
 										LANG_FR
 								)
+						)
+				),
+				product(
+						PRODUCT_ID_5,
+						ProductFactory.colour(
+								COLOUR_CODE_5,
+								ProductFactory.colourDescription(
+										STRING_NOT_DEFINED,
+										LANG_EN
+								)
+						)
+				),
+				product(
+						PRODUCT_ID_6,
+						ProductFactory.colour(
+								COLOUR_CODE_6
 						)
 				)
 		);
