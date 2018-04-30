@@ -1,4 +1,7 @@
 //Product-Service-gradle
+plugins {
+    id "org.sonarqube" version "2.6.2"
+}
 
 mainClassName = "com.marksandspencer.product.Application"
 
