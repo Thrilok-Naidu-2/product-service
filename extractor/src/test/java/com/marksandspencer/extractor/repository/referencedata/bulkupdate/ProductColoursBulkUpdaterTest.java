@@ -58,6 +58,8 @@ public class ProductColoursBulkUpdaterTest {
 
 	private static final String COLOUR_CODE_6 = "colourCode_6";
 
+	private static final String COLOUR_CODE_7 = "colourCode_7";
+
 	private static final String COLOUR_DESCRIPTION_1_1 = "colourDescription_1_1";
 
 	private static final String COLOUR_DESCRIPTION_1_1_CHANGED = "colourDescription_1_1_changed";
@@ -81,6 +83,8 @@ public class ProductColoursBulkUpdaterTest {
 	private static final String COLOUR_DESCRIPTION_5_2 = "colourDescription_5_2";
 
 	private static final String COLOUR_DESCRIPTION_6_1 = "colourDescription_6_1";
+
+	private static final String COLOUR_DESCRIPTION_7_1 = "colourDescription_7_1";
 
 	public static final String DUMMY_ID = "dummy_ID";
 
@@ -170,6 +174,29 @@ public class ProductColoursBulkUpdaterTest {
 	}
 
 	@Test
+	public void changedColourNotSetForAnyProduct() {
+		Collection<Product> testProducts = givenDefaultProducts();
+
+		Colour changedColourForCode7 = colour(
+				COLOUR_CODE_7,
+				colourDescription(
+						LANG_EN,
+						COLOUR_DESCRIPTION_7_1,
+						DUMMY_ID
+				)
+		);
+
+		Map<String, Colour> changedColours = new HashMap<>();
+		changedColours.put(COLOUR_CODE_7, changedColourForCode7);
+
+		ColoursDelta delta = new ColoursDelta(emptyMap(), emptyMap(), changedColours);
+
+		productRepository.updateProductColours(delta);
+
+		assertProductsAreSameAs(testProducts);
+	}
+
+	@Test
 	public void bulkUpdateAddedColours() {
 		givenDefaultProducts();
 
@@ -232,6 +259,29 @@ public class ProductColoursBulkUpdaterTest {
 	}
 
 	@Test
+	public void addedColourNotSetForAnyProduct() {
+		Collection<Product> testProducts = givenDefaultProducts();
+
+		Colour addedColourForCode7 = colour(
+				COLOUR_CODE_7,
+				colourDescription(
+						LANG_EN,
+						COLOUR_DESCRIPTION_7_1,
+						DUMMY_ID
+				)
+		);
+
+		Map<String, Colour> addedColours = new HashMap<>();
+		addedColours.put(COLOUR_CODE_7, addedColourForCode7);
+
+		ColoursDelta delta = new ColoursDelta(addedColours, emptyMap(), emptyMap());
+
+		productRepository.updateProductColours(delta);
+
+		assertProductsAreSameAs(testProducts);
+	}
+
+	@Test
 	public void bulkUpdateRemovedColours() {
 		givenDefaultProducts();
 
@@ -287,6 +337,29 @@ public class ProductColoursBulkUpdaterTest {
 		updateProductColourForCode(expectedProducts, COLOUR_CODE_4, changedProductColourForCode4);
 
 		assertProductsAreSameAs(expectedProducts);
+	}
+
+	@Test
+	public void removedColourNotSetForAnyProduct() {
+		Collection<Product> testProducts = givenDefaultProducts();
+
+		Colour removedColourForCode7 = colour(
+				COLOUR_CODE_7,
+				colourDescription(
+						LANG_EN,
+						COLOUR_DESCRIPTION_7_1,
+						DUMMY_ID
+				)
+		);
+
+		Map<String, Colour> removedColours = new HashMap<>();
+		removedColours.put(COLOUR_CODE_7, removedColourForCode7);
+
+		ColoursDelta delta = new ColoursDelta(emptyMap(), removedColours, emptyMap());
+
+		productRepository.updateProductColours(delta);
+
+		assertProductsAreSameAs(testProducts);
 	}
 
 	private void updateProductColourForCode(final Collection<Product> testProducts, final String colourCode, final com.marksandspencer.extractor.domain.persistence.Colour changedProductColourForCode) {
