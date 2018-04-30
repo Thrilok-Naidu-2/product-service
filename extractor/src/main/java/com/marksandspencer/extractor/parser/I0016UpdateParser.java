@@ -734,7 +734,8 @@ public class I0016UpdateParser {
                         ean8.add(ean.getIntlArticleNo());
                         break;
                     default:
-                        logger.trace("Unrecognised BarcodeType Ignoring: TypeCode:" + ean.getIntlArticleNoCat() + "product: " + article.getArticleNo());
+                        logger.warn("Unrecognised BarcodeType Ignoring: TypeCode:" + ean.getIntlArticleNoCat() + "product: " + article.getArticleNo());
+                        break;
                 }
             }
         }
@@ -771,8 +772,7 @@ public class I0016UpdateParser {
                                     barcodes.put(ProductEnums.BarcodeType.EAN8, ean.getIntlArticleNo());
                                     break;
                                 default:
-                                    barcodes.put(ProductEnums.BarcodeType.NOT_DEFINED, ean.getIntlArticleNo());
-                                    logger.trace("Unrecognised BarcodeType Ignoring: TypeCode:" + ean.getIntlArticleNoCat() + "product: " + article.getArticleNo());
+                                    logger.warn("Unrecognised BarcodeType Ignoring: TypeCode:" + ean.getIntlArticleNoCat() + "product: " + article.getArticleNo());
                             }
                         } else {
                             logger.error("EAN Object missing parameters  CAT:" + ean.getIntlArticleNoCat() + "  NO: " + ean.getIntlArticleNo() + " product: " + article.getArticleNo());
