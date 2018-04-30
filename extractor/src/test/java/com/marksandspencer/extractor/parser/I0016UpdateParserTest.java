@@ -414,8 +414,7 @@ public class I0016UpdateParserTest {
 		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setUomList(uomList);
 
 		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
-		assertEquals("Number of barcodes is not matching", 2, resultProductList.get(0).getBarcodes().size());
-		assertNotNull(resultProductList.get(0).getBarcodes().get(ProductEnums.BarcodeType.NOT_DEFINED));
+		assertEquals("Number of barcodes is not matching", 1, resultProductList.get(0).getBarcodes().size());
 	}
 
 	@Test

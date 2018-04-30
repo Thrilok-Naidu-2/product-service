@@ -17,8 +17,7 @@ hs_err_pid*
 .gradle/*
 
 /build/
-/webservice/build/
-/webservice-packs/build/
+/*/build/
 **/out/
 /out/*
 /node_modules/*
@@ -35,16 +34,11 @@ npm-debug.log
 /infra/concourse/gpg-public.key
 /infra/concourse/gpg_private.key
 /extractor/gradle.properties
-/extractor-packs/build/*
 /dataextract/gradle.properties
 /dataextract-packs/gradle.properties
-/dataextract/build/*
-/dataextract-packs/build/*
 dataextract-supplychain/gradle.properties
-dataextract-supplychain/build/*
 classes
 stackTest/.gradle
-stackTest/build
 /infra/k8s/staging-kubeconfig.yaml
 /infra/k8s/prod-kubeconfig.yaml
 /extractor/src/main/resources/application-credentials.yml
@@ -54,14 +48,12 @@ stackTest/build
 /dataextract-supplychain/src/main/resources/application-credentials.yml
 /stackTest/src/stackTest/resources/application-credentials.yml
 api-console/bower_components
-api-console/build
 api-console/node_modules
 /stackTest/src/stackTest/resources/productservice_keystore.jks
 /infra/helm/product-service-jmsbridge/credentials_dev.yaml
 /infra/helm/product-service-jmsbridge/credentials_prod.yaml
 /infra/helm/product-service-jmsbridge/credentials_stage.yaml
 jmeter/.gradle
-jmeter/build
 /extractor-packs/gradle.properties
 /extractor-packs/src/main/resources/application-credentials.yml
 /webservice-packs/src/main/resources/application-credentials.yml
