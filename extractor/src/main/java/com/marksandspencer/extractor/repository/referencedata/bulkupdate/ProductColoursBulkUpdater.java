@@ -1,20 +1,15 @@
 package com.marksandspencer.extractor.repository.referencedata.bulkupdate;
 
-import com.marksandspencer.extractor.domain.persistence.Product;
 import com.marksandspencer.extractor.domain.persistence.referencedata.Colour;
 import com.marksandspencer.extractor.domain.persistence.referencedata.ColourDescription;
 import com.marksandspencer.extractor.domain.referencedata.delta.ColoursDelta;
+import com.marksandspencer.extractor.domain.referencedata.delta.ReferenceDataDelta;
 import com.marksandspencer.extractor.handler.referencedata.ReferenceDataConstants;
-import com.marksandspencer.extractor.logging.Tracer;
 import com.marksandspencer.utils.logging.LoggingConstants;
-import com.mongodb.BulkWriteResult;
 import org.bson.BsonArray;
 import org.bson.BsonDocument;
 import org.bson.BsonString;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.data.mongodb.core.BulkOperations;
 import org.springframework.data.mongodb.core.MongoTemplate;
 import org.springframework.data.mongodb.core.query.Criteria;
 import org.springframework.data.mongodb.core.query.Query;
@@ -31,11 +26,7 @@ import static java.util.stream.Collectors.toList;
 import static org.codehaus.groovy.runtime.InvokerHelper.asList;
 
 @Component("ProductColoursBulkUpdater")
-public class ProductColoursBulkUpdater implements ProductColoursUpdater {
-
-	private final Logger logger = LoggerFactory.getLogger(this.getClass());
-
-	private final Tracer tracer = new Tracer(logger);
+public class ProductColoursBulkUpdater extends AbstractProductAttributeBulkUpdater implements ProductColoursUpdater {
 
 	private static final String COLOURS_FIELD = "colours";
 
@@ -51,67 +42,32 @@ public class ProductColoursBulkUpdater implements ProductColoursUpdater {
 
 	private static final String COLOUR_DESCRIPTIONS_UPDATE_PATH = COLOURS_FIELD + ".$." + COLOUR_DESCRIPTIONS_FIELD;
 
-	private final MongoTemplate mongoTemplate;
-
 	@Autowired
 	public ProductColoursBulkUpdater(final MongoTemplate mongoTemplate) {
-		this.mongoTemplate = mongoTemplate;
+		super(mongoTemplate);
 	}
 
 	@Override
 	public void updateProductColours(ColoursDelta delta) {
-		String traceMessage = "Bulk update of product colours.";
-
-		try {
-			tracer.start(traceMessage);
-
-			bulkUpdate(delta);
-
-			tracer.end(traceMessage);
-		} catch (Exception exception) {
-			tracer.failed(traceMessage, exception);
-			throw exception;
-		}
+		updateProductAttributes(delta, "colour");
 	}
 
-	private void bulkUpdate(ColoursDelta delta) {
-		logger.info("Colours delta: " + delta);
+	@Override
+	protected List<Pair<Query, Update>> createUpdateOperations(ReferenceDataDelta delta) {
+		ColoursDelta coloursDelta = (ColoursDelta) delta;
 
 		List<Pair<Query, Update>> updateOperations = new ArrayList<>();
 
-		List<Pair<Query, Update>> operationsToUpdateChangedColours = createColourSettingOperations(delta.getColoursChanged());
+		List<Pair<Query, Update>> operationsToUpdateChangedColours = createColourSettingOperations(coloursDelta.getColoursChanged());
 		updateOperations.addAll(operationsToUpdateChangedColours);
 
-		List<Pair<Query, Update>> operationsToSetNewColours = createColourSettingOperations(delta.getColoursAdded());
+		List<Pair<Query, Update>> operationsToSetNewColours = createColourSettingOperations(coloursDelta.getColoursAdded());
 		updateOperations.addAll(operationsToSetNewColours);
 
-		List<Pair<Query, Update>> operationsToUnsetRemovedColours = createColourUnsettingOperations(delta.getColoursRemoved());
+		List<Pair<Query, Update>> operationsToUnsetRemovedColours = createColourUnsettingOperations(coloursDelta.getColoursRemoved());
 		updateOperations.addAll(operationsToUnsetRemovedColours);
 
-		runBulkUpdate(updateOperations);
-	}
-
-	private void runBulkUpdate(List<Pair<Query, Update>> updateOperations) {
-
-		if (updateOperations.isEmpty()) {
-			logger.info("Nothing to update for colours.");
-			return;
-		}
-
-		BulkOperations bulkUpdate = mongoTemplate.bulkOps(BulkOperations.BulkMode.UNORDERED, Product.class);
-
-		bulkUpdate.updateMulti(updateOperations);
-
-		BulkWriteResult bulkUpdateResult = bulkUpdate.execute();
-
-		if (!bulkUpdateResult.isAcknowledged()) {
-			logger.error("Bulk updates were not acknowledged.");
-		}
-
-		logger.info("Matched count: " + bulkUpdateResult.getMatchedCount());
-		logger.info("Inserted count: " + bulkUpdateResult.getInsertedCount());
-		logger.info("Removed count: " + bulkUpdateResult.getRemovedCount());
-		logger.info("Modified count: " + bulkUpdateResult.getModifiedCount());
+		return updateOperations;
 	}
 
 	private List<Pair<Query, Update>> createColourSettingOperations(Map<String, Colour> colours) {

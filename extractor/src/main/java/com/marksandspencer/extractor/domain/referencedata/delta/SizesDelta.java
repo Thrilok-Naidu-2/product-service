@@ -6,7 +6,7 @@ import org.apache.commons.lang3.builder.ToStringBuilder;
 
 import java.util.Map;
 
-public class SizesDelta {
+public class SizesDelta implements ReferenceDataDelta {
 
 	private final Map<SizeCacheKey, Size> sizesAdded;
 
