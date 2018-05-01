@@ -16,10 +16,10 @@ import static com.marksandspencer.extractor.domain.SizeFactoryConstants.CATEGORY
 import static com.marksandspencer.extractor.domain.SizeFactoryConstants.RANGE_CODE_1_1;
 import static com.marksandspencer.extractor.domain.SizeFactoryConstants.RANGE_CODE_1_2;
 import static com.marksandspencer.extractor.domain.SizeFactoryConstants.RANGE_CODE_2_1;
-import static com.marksandspencer.extractor.domain.SizeFactoryConstants.SIZE_ID_PADDED_1_1_1_1;
-import static com.marksandspencer.extractor.domain.SizeFactoryConstants.SIZE_ID_PADDED_1_1_2_1;
-import static com.marksandspencer.extractor.domain.SizeFactoryConstants.SIZE_ID_PADDED_1_2_1_1;
-import static com.marksandspencer.extractor.domain.SizeFactoryConstants.SIZE_ID_PADDED_2_1_1_1;
+import static com.marksandspencer.extractor.domain.SizeFactoryConstants.SIZE_DESCRIPTION_ID_PADDED_1_1_1_1;
+import static com.marksandspencer.extractor.domain.SizeFactoryConstants.SIZE_DESCRIPTION_ID_PADDED_1_1_2_1;
+import static com.marksandspencer.extractor.domain.SizeFactoryConstants.SIZE_DESCRIPTION_ID_PADDED_1_2_1_1;
+import static com.marksandspencer.extractor.domain.SizeFactoryConstants.SIZE_DESCRIPTION_ID_PADDED_2_1_1_1;
 import static com.marksandspencer.extractor.domain.persistence.referencedata.SizeFactory.getDefaultSizes;
 import static com.marksandspencer.extractor.domain.persistence.referencedata.SizeFactory.sizeDescription_1_1_1_1;
 import static com.marksandspencer.extractor.domain.persistence.referencedata.SizeFactory.sizeDescription_1_1_2_1;
@@ -51,10 +51,10 @@ public class SizesLookupDataExtractorTest {
 		Map<SizeCacheKey, Size> extractedSizes = lookupDataExtractor.extractLookupData(defaultSizes);
 
 		Map<SizeCacheKey, Size> expectedExtractedSizes = new HashMap<>();
-		expectedExtractedSizes.put(key(RANGE_CODE_1_1, SIZE_ID_PADDED_1_1_1_1), size_1_1_1(sizeDescription_1_1_1_1()));
-		expectedExtractedSizes.put(key(RANGE_CODE_1_1, SIZE_ID_PADDED_1_1_2_1), size_1_1_2(sizeDescription_1_1_2_1()));
-		expectedExtractedSizes.put(key(RANGE_CODE_1_2, SIZE_ID_PADDED_1_2_1_1), size_1_2_1(sizeDescription_1_2_1_1()));
-		expectedExtractedSizes.put(key(RANGE_CODE_2_1, SIZE_ID_PADDED_2_1_1_1), size_2_1_1(sizeDescription_2_1_1_1()));
+		expectedExtractedSizes.put(key(RANGE_CODE_1_1, SIZE_DESCRIPTION_ID_PADDED_1_1_1_1), size_1_1_1(sizeDescription_1_1_1_1()));
+		expectedExtractedSizes.put(key(RANGE_CODE_1_1, SIZE_DESCRIPTION_ID_PADDED_1_1_2_1), size_1_1_2(sizeDescription_1_1_2_1()));
+		expectedExtractedSizes.put(key(RANGE_CODE_1_2, SIZE_DESCRIPTION_ID_PADDED_1_2_1_1), size_1_2_1(sizeDescription_1_2_1_1()));
+		expectedExtractedSizes.put(key(RANGE_CODE_2_1, SIZE_DESCRIPTION_ID_PADDED_2_1_1_1), size_2_1_1(sizeDescription_2_1_1_1()));
 		//Please note that the non-English size description is excluded: sizeDescription_1_1_1_2
 
 		assertEquals(expectedExtractedSizes, extractedSizes);
@@ -78,9 +78,9 @@ public class SizesLookupDataExtractorTest {
 		Map<SizeCacheKey, Size> extractedSizes = lookupDataExtractor.extractLookupData(defaultSizes);
 
 		Map<SizeCacheKey, Size> expectedExtractedSizes = new HashMap<>();
-		expectedExtractedSizes.put(key(RANGE_CODE_1_1, SIZE_ID_PADDED_1_1_1_1), size_1_1_1(sizeDescription_1_1_1_1()));
-		expectedExtractedSizes.put(key(RANGE_CODE_1_1, SIZE_ID_PADDED_1_1_2_1), size_1_1_2(sizeDescription_1_1_2_1()));
-		expectedExtractedSizes.put(key(RANGE_CODE_1_2, SIZE_ID_PADDED_1_2_1_1), size_1_2_1(sizeDescription_1_2_1_1()));
+		expectedExtractedSizes.put(key(RANGE_CODE_1_1, SIZE_DESCRIPTION_ID_PADDED_1_1_1_1), size_1_1_1(sizeDescription_1_1_1_1()));
+		expectedExtractedSizes.put(key(RANGE_CODE_1_1, SIZE_DESCRIPTION_ID_PADDED_1_1_2_1), size_1_1_2(sizeDescription_1_1_2_1()));
+		expectedExtractedSizes.put(key(RANGE_CODE_1_2, SIZE_DESCRIPTION_ID_PADDED_1_2_1_1), size_1_2_1(sizeDescription_1_2_1_1()));
 
 		assertEquals(expectedExtractedSizes, extractedSizes);
 	}
@@ -103,9 +103,9 @@ public class SizesLookupDataExtractorTest {
 		Map<SizeCacheKey, Size> extractedSizes = lookupDataExtractor.extractLookupData(defaultSizes);
 
 		Map<SizeCacheKey, Size> expectedExtractedSizes = new HashMap<>();
-		expectedExtractedSizes.put(key(RANGE_CODE_1_1, SIZE_ID_PADDED_1_1_1_1), size_1_1_1(sizeDescription_1_1_1_1()));
-		expectedExtractedSizes.put(key(RANGE_CODE_1_1, SIZE_ID_PADDED_1_1_2_1), size_1_1_2(sizeDescription_1_1_2_1()));
-		expectedExtractedSizes.put(key(RANGE_CODE_2_1, SIZE_ID_PADDED_2_1_1_1), size_2_1_1(sizeDescription_2_1_1_1()));
+		expectedExtractedSizes.put(key(RANGE_CODE_1_1, SIZE_DESCRIPTION_ID_PADDED_1_1_1_1), size_1_1_1(sizeDescription_1_1_1_1()));
+		expectedExtractedSizes.put(key(RANGE_CODE_1_1, SIZE_DESCRIPTION_ID_PADDED_1_1_2_1), size_1_1_2(sizeDescription_1_1_2_1()));
+		expectedExtractedSizes.put(key(RANGE_CODE_2_1, SIZE_DESCRIPTION_ID_PADDED_2_1_1_1), size_2_1_1(sizeDescription_2_1_1_1()));
 
 		assertEquals(expectedExtractedSizes, extractedSizes);
 	}
@@ -129,9 +129,9 @@ public class SizesLookupDataExtractorTest {
 		Map<SizeCacheKey, Size> extractedSizes = lookupDataExtractor.extractLookupData(defaultSizes);
 
 		Map<SizeCacheKey, Size> expectedExtractedSizes = new HashMap<>();
-		expectedExtractedSizes.put(key(RANGE_CODE_1_1, SIZE_ID_PADDED_1_1_1_1), size_1_1_1(sizeDescription_1_1_1_1()));
-		expectedExtractedSizes.put(key(RANGE_CODE_1_1, SIZE_ID_PADDED_1_1_2_1), size_1_1_2(sizeDescription_1_1_2_1()));
-		expectedExtractedSizes.put(key(RANGE_CODE_2_1, SIZE_ID_PADDED_2_1_1_1), size_2_1_1(sizeDescription_2_1_1_1()));
+		expectedExtractedSizes.put(key(RANGE_CODE_1_1, SIZE_DESCRIPTION_ID_PADDED_1_1_1_1), size_1_1_1(sizeDescription_1_1_1_1()));
+		expectedExtractedSizes.put(key(RANGE_CODE_1_1, SIZE_DESCRIPTION_ID_PADDED_1_1_2_1), size_1_1_2(sizeDescription_1_1_2_1()));
+		expectedExtractedSizes.put(key(RANGE_CODE_2_1, SIZE_DESCRIPTION_ID_PADDED_2_1_1_1), size_2_1_1(sizeDescription_2_1_1_1()));
 
 		assertEquals(expectedExtractedSizes, extractedSizes);
 	}

@@ -5,7 +5,9 @@ import com.marksandspencer.extractor.domain.persistence.referencedata.Colour;
 import com.marksandspencer.extractor.domain.referencedata.delta.ColoursDelta;
 import com.marksandspencer.extractor.factory.ProductFactory;
 import com.marksandspencer.extractor.repository.ProductRepository;
+import com.netflix.hystrix.Hystrix;
 import org.junit.After;
+import org.junit.AfterClass;
 import org.junit.Before;
 import org.junit.Test;
 import org.junit.runner.RunWith;
@@ -100,6 +102,11 @@ public class ProductColoursBulkUpdaterTest {
 		deleteTestFixtures();
 	}
 
+	@AfterClass
+	public static void tearDownAfterClass() {
+		Hystrix.reset();
+	}
+
 	@Test
 	public void bulkUpdateWithNoChange() {
 		Collection<Product> testProducts = givenDefaultProducts();
@@ -167,8 +174,8 @@ public class ProductColoursBulkUpdaterTest {
 		);
 
 		Collection<Product> expectedProducts =  getDefaultProducts();
-		updateProductColourForCode(expectedProducts, COLOUR_CODE_1, changedProductColourForCode1);
-		updateProductColourForCode(expectedProducts, COLOUR_CODE_4, changedProductColourForCode4);
+		updateProductColourForCode(expectedProducts, changedProductColourForCode1);
+		updateProductColourForCode(expectedProducts, changedProductColourForCode4);
 
 		assertProductsAreSameAs(expectedProducts);
 	}
@@ -252,8 +259,8 @@ public class ProductColoursBulkUpdaterTest {
 		);
 
 		Collection<Product> expectedProducts = getDefaultProducts();
-		updateProductColourForCode(expectedProducts, COLOUR_CODE_5, changedProductColourForCode5);
-		updateProductColourForCode(expectedProducts, COLOUR_CODE_6, changedProductColourForCode6);
+		updateProductColourForCode(expectedProducts, changedProductColourForCode5);
+		updateProductColourForCode(expectedProducts, changedProductColourForCode6);
 
 		assertProductsAreSameAs(expectedProducts);
 	}
@@ -333,14 +340,14 @@ public class ProductColoursBulkUpdaterTest {
 		);
 
 		Collection<Product> expectedProducts = getDefaultProducts();
-		updateProductColourForCode(expectedProducts, COLOUR_CODE_1, changedProductColourForCode1);
-		updateProductColourForCode(expectedProducts, COLOUR_CODE_4, changedProductColourForCode4);
+		updateProductColourForCode(expectedProducts, changedProductColourForCode1);
+		updateProductColourForCode(expectedProducts, changedProductColourForCode4);
 
 		assertProductsAreSameAs(expectedProducts);
 	}
 
 	@Test
-	public void removedColourNotSetForAnyProduct() {
+	public void removedColourNotRemovedFromAnyProduct() {
 		Collection<Product> testProducts = givenDefaultProducts();
 
 		Colour removedColourForCode7 = colour(
@@ -362,12 +369,12 @@ public class ProductColoursBulkUpdaterTest {
 		assertProductsAreSameAs(testProducts);
 	}
 
-	private void updateProductColourForCode(final Collection<Product> testProducts, final String colourCode, final com.marksandspencer.extractor.domain.persistence.Colour changedProductColourForCode) {
+	private void updateProductColourForCode(final Collection<Product> testProducts, final com.marksandspencer.extractor.domain.persistence.Colour changedProductColour) {
 		testProducts.forEach(product ->
 				product.getColours()
 						.stream()
-						.filter(colour -> colour.getCode().equals(colourCode))
-						.forEach(colour -> colour.setDescriptions(changedProductColourForCode.getDescriptions())));
+						.filter(colour -> colour.getCode().equals(changedProductColour.getCode()))
+						.forEach(colour -> colour.setDescriptions(changedProductColour.getDescriptions())));
 	}
 
 	private void assertProductsAreSameAs(final Collection<Product> expectedProducts) {
@@ -395,6 +402,7 @@ public class ProductColoursBulkUpdaterTest {
 
 	private Collection<Product> getDefaultProducts() {
 		return asList(
+				//Involved in change and remove
 				product(
 						PRODUCT_ID_1,
 						ProductFactory.colour(
@@ -409,6 +417,7 @@ public class ProductColoursBulkUpdaterTest {
 								)
 						)
 				),
+				//Never changes
 				product(
 						PRODUCT_ID_2,
 						ProductFactory.colour(
@@ -423,6 +432,7 @@ public class ProductColoursBulkUpdaterTest {
 								)
 						)
 				),
+				//Involved in change and remove
 				product(
 						PRODUCT_ID_3,
 						ProductFactory.colour(
@@ -437,6 +447,7 @@ public class ProductColoursBulkUpdaterTest {
 								)
 						)
 				),
+				//Involved in change and remove
 				product(
 						PRODUCT_ID_4,
 						ProductFactory.colour(
@@ -451,6 +462,7 @@ public class ProductColoursBulkUpdaterTest {
 								)
 						)
 				),
+				//Involved in add
 				product(
 						PRODUCT_ID_5,
 						ProductFactory.colour(
@@ -461,6 +473,7 @@ public class ProductColoursBulkUpdaterTest {
 								)
 						)
 				),
+				//Involved in add
 				product(
 						PRODUCT_ID_6,
 						ProductFactory.colour(

@@ -2,6 +2,7 @@ package com.marksandspencer.extractor.factory;
 
 import com.marksandspencer.extractor.domain.persistence.Colour;
 import com.marksandspencer.extractor.domain.persistence.ColourDescription;
+import com.marksandspencer.extractor.domain.persistence.LegacySize;
 import com.marksandspencer.extractor.domain.persistence.Product;
 import com.marksandspencer.extractor.domain.persistence.ProductEnums;
 import com.marksandspencer.extractor.domain.persistence.Tax;
@@ -82,6 +83,12 @@ public class ProductFactory {
         return new ColourDescription(description, language);
     }
 
+    public static Product.Size size(String primarySizeDesc, int primarySizePosition, String secondarySizeDesc, Integer secondarySizePosition) {
+        return new Product.Size(primarySizeDesc, primarySizePosition, secondarySizeDesc, secondarySizePosition);
+    }
 
+    public static LegacySize legacySize(String primarySizeRange, int primarySizeIndex, String secondarySizeRange, Integer secondarySizeIndex) {
+        return new LegacySize(primarySizeRange, primarySizeIndex, secondarySizeRange, secondarySizeIndex);
+    }
 
 }
