@@ -1844,6 +1844,28 @@ public class I0016UpdateParserTest {
 		assertThat(colour.getDescriptions().get(1).getLanguage(), is(LANGUAGE_FR));
 	}
 
+	/**
+	 * It is required to set the color code in the colour attribute even if there is no related color description.
+	 * This is used e.g. by reference data bulk update when missing reference data for colour code becomes available.
+	 */
+	@Test
+	public void shouldSetColourCodeEvenIfNoDescriptionFound() {
+		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
+		final I0016Message.Article article = sapMessage.getPayload().getArticleHeader().getArticle().get(0);
+		article.setColourCode(COLOUR_CODE);
+
+		when(referenceDataService.getColour(anyString())).thenReturn(null);
+
+		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
+		final Colour colour = resultProductList.get(0).getColours().get(0);
+
+		assertThat(colour.getChart(), is(ProductEnums.ColourChart.MANDS));
+		assertThat(colour.getCode(), is(COLOUR_CODE));
+		assertThat(colour.getDescriptions().size(), is(1));
+		assertThat(colour.getDescriptions().get(0).getDescription(), is(STRING_NOT_DEFINED));
+		assertThat(colour.getDescriptions().get(0).getLanguage(), is(LANGUAGE_EN));
+	}
+
 	@Test
 	public void shouldNotSetLegacySizeIfAllAttributesNotAvailable() {
 		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
