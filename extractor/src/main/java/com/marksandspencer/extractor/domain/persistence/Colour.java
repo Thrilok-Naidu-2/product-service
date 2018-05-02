@@ -22,6 +22,15 @@ public class Colour {
     @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
     private List<ColourDescription> descriptions;
 
+    public Colour() {
+    }
+
+    public Colour(final ProductEnums.ColourChart chart, final String code, final List<ColourDescription> descriptions) {
+        this.chart = chart;
+        this.code = code;
+        this.descriptions = descriptions;
+    }
+
     public ProductEnums.ColourChart getChart() {
         return chart;
     }
