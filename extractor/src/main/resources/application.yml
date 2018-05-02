@@ -65,6 +65,10 @@ spring:
       port: 27077
   artemis:
     mode: embedded
+  mongodb:
+    embedded:
+      features: ONLY_WITH_SSL,sync_delay,no_http_interface_arg
+      version: 3.6.4
 
 mq:
   host: localhost
@@ -85,7 +89,7 @@ spring:
       username: botman
       database: stage-es-0001
       authentication-database: admin
-      collectionName: Product_v3_05
+      collectionName: Product_v3_06
       packCollectionName: ProductPack_2
 security:
   azureConn: true
@@ -114,7 +118,7 @@ spring:
       username: botman
       database: dev-es-0001
       authentication-database: admin
-      collectionName: Product
+      collectionName: Product_02
 
 security:
   azureConn: true
@@ -123,7 +127,7 @@ kafka:
   bootstrap-server: dev-eun-kafka-pip-0001.northeurope.cloudapp.azure.com:9092
   timeout: 10000
   topic: I0016_dev
-  group: dev_productextractor_03
+  group: loc_productextractor_03
   concurrency: 2
   handler:
     baseProductUrl: product-service.dev.platform.mnscorp.net
@@ -142,13 +146,12 @@ spring:
       username: botman
       database: prod-es-0001
       authentication-database: admin
-      collectionName: Product_v3_02
+      collectionName: Product_v3_03
 
 security:
   azureConn: true
 
 kafka:
-#  bootstrap-server: preprod-eun-kafka-0001.northeurope.cloudapp.azure.com:9092
   bootstrap-server: prod-eun-kafka-pip-0001.northeurope.cloudapp.azure.com:9092
   timeout: 10000
   topic: I0016

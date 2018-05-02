@@ -270,6 +270,10 @@
     "boxedHanging": "Boxed",
     "customMade": false
   },
+  "hierarchies": {
+    "product": "G8-T0441V",
+    "merchandising": "A51020102"
+  },
   "pack": [
     {
       "packID": "111111111100011111DIS"

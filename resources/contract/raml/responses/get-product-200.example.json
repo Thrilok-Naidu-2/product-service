@@ -254,5 +254,14 @@
   ],
   "storeDisplaySales":{
     "displayMethod":"Unit"
-  }
+  },
+  "hierarchies": {
+    "product": "G8-T0114V",
+    "merchandising": "Pants"
+  },
+  "pack": [
+    {
+      "packID": "000000022422218004DIS"
+    }
+  ]
 }
