@@ -151,13 +151,13 @@
 			"type": "boolean"
 		},
 		"suppliers": {
-			"description": "Suppliers of the Product.",
+			"description": "Suppliers of the Product. Suppliers are set up at the generic level, and not exploded to the variant levels. Therefore the suppliers for a variant product is the union of the generic article suppliers and any variant ones.",
 			"type": "array",
 			"items": {
 				"type": "object",
 				"properties": {
 					"supplierID": {
-						"description": "Supplier of the Product. Mapping  I0016/ArticleHeader/Article/Vendor/VendorNo",
+						"description": "Supplier of the Product. Mapping  I0016/ArticleHeader/Article/Vendor/VendorNo for the related generic (if this is a variant), and the variant ones ",
 						"type": "string",
 						"maxLength": 10
 					},

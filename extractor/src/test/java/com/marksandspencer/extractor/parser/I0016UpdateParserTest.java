@@ -147,6 +147,13 @@ public class I0016UpdateParserTest {
 
 	private static final String DEMAND_PLANNING_SALES_PROFILE_DESC = "WINES & DRINKS";
 
+	private static final String HIERARCHY_ID = "MS";
+
+	private static final String HIERARCHY_LEVEL = "08";
+
+	private static final String HIERARCHY_NODE = "G8-T0441V";
+
+	private static final String EXPECTED_HIERARCHIES_PRODUCT = "G8-T0441V";
 
 	@Mock
 	ReferenceDataService referenceDataService;
@@ -2015,4 +2022,31 @@ public class I0016UpdateParserTest {
 		assertEquals(expectedBoxedHanging, resultProductList.get(0).getProperties().getBoxedHanging());
 		assertEquals(expectedCustomMade, resultProductList.get(0).getProperties().getCustomMade());
 	}
+
+	@Test
+	public void shouldSetProductForValidHierarchyIDAndHierarchyLevel() {
+        validateProduct(HIERARCHY_ID, HIERARCHY_LEVEL, EXPECTED_HIERARCHIES_PRODUCT);
+		validateProduct(" MS ", " 08 ", EXPECTED_HIERARCHIES_PRODUCT);
+
+	}
+
+    @Test
+    public void shouldNotSetProductForInValidHierarchyIDAndHierarchyLevel() {
+        validateProduct("MS", "05", STRING_NOT_DEFINED);
+        validateProduct("AA", "08", STRING_NOT_DEFINED);
+    }
+
+    public void validateProduct(final String hierarchyID , final String hierarchyLevel, final String expectedProduct ) {
+        final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
+
+        List<I0016Message.HierarchyLevel> hierarchyLevels = sapMessage.getPayload().getArticleHeader().getArticle().get(0).getHierarchyLevel();
+        hierarchyLevels.get(0).setHierarchyID(hierarchyID);
+        hierarchyLevels.get(0).setHierarchyLevel(hierarchyLevel);
+        hierarchyLevels.get(0).setHierarchyNode(HIERARCHY_NODE);
+
+        final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
+
+        assertThat(resultProductList.get(0).getHierarchies().getProduct(), is(expectedProduct));
+
+    }
 }
