@@ -61,8 +61,6 @@ public abstract class AbstractProductAttributeBulkUpdater {
 		}
 
 		logger.info("Matched count: " + bulkUpdateResult.getMatchedCount());
-		logger.info("Inserted count: " + bulkUpdateResult.getInsertedCount());
-		logger.info("Removed count: " + bulkUpdateResult.getRemovedCount());
 		logger.info("Modified count: " + bulkUpdateResult.getModifiedCount());
 	}
 
