@@ -34,8 +34,6 @@ public abstract class AbstractProductAttributeBulkUpdater {
 		try {
 			tracer.start(traceMessage);
 
-			logger.info("Product " + attributeType + " delta: " + delta);
-
 			bulkUpdate(createUpdateOperations(delta));
 
 			tracer.end(traceMessage);
