@@ -4,7 +4,6 @@ import com.marksandspencer.extractor.domain.persistence.referencedata.Size;
 import com.marksandspencer.extractor.domain.persistence.referencedata.SizeCacheKey;
 import com.marksandspencer.extractor.domain.referencedata.delta.ReferenceDataDelta;
 import com.marksandspencer.extractor.domain.referencedata.delta.SizesDelta;
-import com.marksandspencer.extractor.handler.referencedata.ReferenceDataConstants;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.data.mongodb.core.MongoTemplate;
 import org.springframework.data.mongodb.core.query.Criteria;
@@ -99,9 +98,7 @@ public abstract class AbstractProductSizesBulkUpdater extends AbstractProductAtt
 
 	private String getDescription(Size size) {
 		//size.getDescriptions() cannot be null here
-		//Filtering out non-English  descriptions is not strictly necessary because the delta should contain only English descriptions but left here to be fool proof.
 		List<String> englishDescriptions = size.getDescriptions().stream()
-				.filter(description -> ReferenceDataConstants.LANGUAGE_EN.equals(description.getLanguage()))
 				.map(description -> description.getDescription())
 				.filter(StringUtils::isNotBlank)
 				.distinct()
