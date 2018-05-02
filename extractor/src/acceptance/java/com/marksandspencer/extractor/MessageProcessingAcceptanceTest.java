@@ -61,7 +61,7 @@ import static org.springframework.boot.test.context.SpringBootTest.WebEnvironmen
 
 @RunWith(SpringRunner.class)
 @SpringBootTest(webEnvironment = RANDOM_PORT)
-//@ActiveProfiles("acceptanceTest")
+@ActiveProfiles("acceptanceTest")
 @DirtiesContext
 public class MessageProcessingAcceptanceTest {
 
@@ -165,7 +165,7 @@ public class MessageProcessingAcceptanceTest {
 
         for (String id : ids) {
             //System.out.println("id to be deleted is :" + id);
-            //productRepository.delete(id);
+            productRepository.delete(id);
         }
 
         colourRepository.delete(colourRepository.findAll());

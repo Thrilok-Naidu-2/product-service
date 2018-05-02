@@ -52,6 +52,8 @@ public class I0016MessageCreator {
 
     private static final String EA = "EA";
 
+    private static final String ND = "ND";
+
 
 	public static I0016Message createBareMinimumI0016Message() {
         return createBareMinimumI0016MessageWithGivenArticleNumber("000000898");
@@ -124,6 +126,7 @@ public class I0016MessageCreator {
         article.setCommodityCode("1904101000");
         article.setCreatedOn(CREATED_ON);
         article.setVendorList(createValidVendorList());
+        article.setBomList(createBomList());
         return article;
     }
 
@@ -150,9 +153,9 @@ public class I0016MessageCreator {
 
     public static List<I0016Message.Site> createDemandPlanning() {
         List<I0016Message.Site> demandPlanning = new ArrayList<>(3);
-        demandPlanning.add(new I0016Message.Site("Z100", "ND", "20161114", "2517", "STANDARD TRADE"));
-        demandPlanning.add(new I0016Message.Site("Z101", "ND", "20161114", "2520", "TO GO"));
-        demandPlanning.add(new I0016Message.Site("Z100", "ND", "00000000", "2590", "MEALS"));
+        demandPlanning.add(new I0016Message.Site("Z100", ND, "20161114", "2517", "STANDARD TRADE"));
+        demandPlanning.add(new I0016Message.Site("Z101", ND, "20161114", "2520", "TO GO"));
+        demandPlanning.add(new I0016Message.Site("Z100", ND, "00000000", "2590", "MEALS"));
         return demandPlanning;
     }
 
@@ -263,7 +266,7 @@ public class I0016MessageCreator {
     }
 
     private static I0016Message.Site createValidDemandPlanning() {
-        return new I0016Message.Site(DEMAND_PLANNING_COUNTRY_VALID, "ND", "20161114", "2519", "WINES & DRINKS");
+        return new I0016Message.Site(DEMAND_PLANNING_COUNTRY_VALID, ND, "20161114", "2519", "WINES & DRINKS");
     }
 
     public static List<I0016Message.Vendor> createValidVendorList() {
@@ -308,19 +311,18 @@ public class I0016MessageCreator {
     }
 
     public static List<I0016Message.Bom> createBomList() {
-        final List<I0016Message.Bom> bomList = new ArrayList<>(5);
-        bomList.add(new I0016Message.Bom("000000000060064564","1.000","POR",""));
-        bomList.add(new I0016Message.Bom("000000000060064565","1.000","",""));
-        bomList.add(new I0016Message.Bom("000000000060064566","1.000","GR",""));
-        bomList.add(new I0016Message.Bom("000000000060064567","1.000","P1",""));
-        bomList.add(new I0016Message.Bom("000000000060064568","1.000","EA",""));
-        bomList.add(new I0016Message.Bom("000000000060064569","1.000","ML",""));
-        bomList.add(new I0016Message.Bom("000000000060064570","1.000","ND",""));
-        bomList.add(new I0016Message.Bom("000000000060064571","1.000","TEST",""));
-        bomList.add(new I0016Message.Bom("","1.000","ND",""));
-        bomList.add(new I0016Message.Bom("","","ND",""));
-
-
+        final List<I0016Message.Bom> bomList = new ArrayList<>(10);
+        bomList.add(new I0016Message.Bom("000000000060064565", "1.000", "POR"));
+        bomList.add(new I0016Message.Bom("000000000060064566", "2.000", "GR"));
+        bomList.add(new I0016Message.Bom("000000000060064567", "3.000", "P1"));
+        bomList.add(new I0016Message.Bom("000000000060064568", "4.000", EA));
+        bomList.add(new I0016Message.Bom("000000000060064569", "5.000", "ML"));
+        bomList.add(new I0016Message.Bom("000000000060064570", "6.000", ND));
+        bomList.add(new I0016Message.Bom("000000000060064571", "7.000", "TEST"));
+        bomList.add(new I0016Message.Bom("000000000060064572", "8.000", ""));
+        bomList.add(new I0016Message.Bom("", "9.000", ""));
+        bomList.add(new I0016Message.Bom("000000000060064573", "", ""));
+        bomList.add(new I0016Message.Bom("", "", ""));
         return bomList;
     }
 }

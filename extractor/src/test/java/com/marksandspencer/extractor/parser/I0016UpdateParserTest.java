@@ -2018,10 +2018,23 @@ public class I0016UpdateParserTest {
 	}
 
 	@Test
-	public void shouldSetBillOfMaterial() {
+	public void shouldSetBillOfMaterials() {
 		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
-		//sapMessage.getPayload().getArticleHeader().getArticle().get(0).set;
 		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
-		assertThat(resultProductList.get(0).getCustoms().getCommodityCode(), is("1904101000"));
+		assertThat(resultProductList.get(0).getBoms().get(0).getUnitQuantity(), is(ProductEnums.BomUnitQuantity.POR));
+		assertThat(resultProductList.get(0).getBoms().get(1).getUnitQuantity(), is(ProductEnums.BomUnitQuantity.GR));
+		assertThat(resultProductList.get(0).getBoms().get(2).getUnitQuantity(), is(ProductEnums.BomUnitQuantity.P1));
+		assertThat(resultProductList.get(0).getBoms().get(3).getUnitQuantity(), is(ProductEnums.BomUnitQuantity.EA));
+		assertThat(resultProductList.get(0).getBoms().get(4).getUnitQuantity(), is(ProductEnums.BomUnitQuantity.ML));
+		assertThat(resultProductList.get(0).getBoms().get(5).getUnitQuantity(), is(ProductEnums.BomUnitQuantity.ND));
+		assertThat(resultProductList.get(0).getBoms().get(6).getUnitQuantity(), is(ProductEnums.BomUnitQuantity.EA));
+		assertThat(resultProductList.get(0).getBoms().get(7).getUnitQuantity(), is(ProductEnums.BomUnitQuantity.EA));
+	}
+
+	@Test
+	public void shouldNotSetBillOfMaterialsForEmptyBOMComponentArtNoAndEmptyComponentQty() {
+		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
+		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
+		assertEquals(8, resultProductList.get(0).getBoms().size());
 	}
 }
