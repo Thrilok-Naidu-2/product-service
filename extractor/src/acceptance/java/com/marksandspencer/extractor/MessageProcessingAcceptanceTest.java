@@ -14,10 +14,10 @@ import com.marksandspencer.extractor.domain.persistence.referencedata.SizeDescri
 import com.marksandspencer.extractor.domain.persistence.referencedata.SizeRange;
 import com.marksandspencer.extractor.kafka.Listener;
 import com.marksandspencer.extractor.parser.KafkaMessageParser;
-import com.marksandspencer.extractor.repository.ColourRepository;
-import com.marksandspencer.extractor.repository.PrimarySizeRepository;
+import com.marksandspencer.extractor.repository.referencedata.ColourRepository;
+import com.marksandspencer.extractor.repository.referencedata.PrimarySizeRepository;
 import com.marksandspencer.extractor.repository.ProductRepository;
-import com.marksandspencer.extractor.repository.SecondarySizeRepository;
+import com.marksandspencer.extractor.repository.referencedata.SecondarySizeRepository;
 import com.marksandspencer.utils.files.FileUtils;
 import com.netflix.hystrix.Hystrix;
 import org.junit.After;

@@ -1,22 +1,24 @@
 package com.marksandspencer.product.factory;
 
-import com.marksandspencer.product.domain.Colour;
-import com.marksandspencer.product.domain.ColourDescription;
-import com.marksandspencer.product.domain.Customs;
-import com.marksandspencer.product.domain.FreshChilled;
-import com.marksandspencer.product.domain.Group;
-import com.marksandspencer.product.domain.LegacySize;
+
 import com.marksandspencer.product.domain.Product;
-import com.marksandspencer.product.domain.ProductEnums;
-import com.marksandspencer.product.domain.ProductGroups;
 import com.marksandspencer.product.domain.ProductDescription;
+import com.marksandspencer.product.domain.ProductEnums;
 import com.marksandspencer.product.domain.ProductListing;
-import com.marksandspencer.product.domain.ProductRestrictions;
+import com.marksandspencer.product.domain.Group;
 import com.marksandspencer.product.domain.Season;
 import com.marksandspencer.product.domain.Version;
 import com.marksandspencer.product.domain.StrokeDescription;
-import com.marksandspencer.product.domain.Tax;
+import com.marksandspencer.product.domain.ProductGroups;
 import com.marksandspencer.product.domain.StoreDisplaySales;
+import com.marksandspencer.product.domain.FreshChilled;
+import com.marksandspencer.product.domain.Customs;
+import com.marksandspencer.product.domain.ProductRestrictions;
+import com.marksandspencer.product.domain.LegacySize;
+import com.marksandspencer.product.domain.Colour;
+import com.marksandspencer.product.domain.ColourDescription;
+import com.marksandspencer.product.domain.Hierarchies;
+import com.marksandspencer.product.domain.Tax;
 import com.marksandspencer.product.domain.wrappers.response.GroupList;
 import org.springframework.data.domain.PageImpl;
 
@@ -305,7 +307,7 @@ public class ProductFactory {
 		product.setCustoms(customs);
 		setLegacySize(product);
 		setColourDetails(product);
-
+		setHierarchies(product);
 		return product;
 	}
 
@@ -436,6 +438,13 @@ public class ProductFactory {
 		colour.setDescriptions(descriptionList);
 		colourList.add(colour);
 		product.setColours(colourList);
+	}
+
+	private static void setHierarchies(Product product) {
+		final Hierarchies hierarchies = new Hierarchies();
+		hierarchies.setMerchandising("Womenswear");
+		hierarchies.setProduct("G10-1000T");
+		product.setHierarchies(hierarchies);
 	}
 
 	private static Instant getFormattedTimestamp() {

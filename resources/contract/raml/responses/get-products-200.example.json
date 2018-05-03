@@ -255,7 +255,11 @@
           ],
           "splitTaxRate" : []
         }
-      ]
+      ],
+      "hierarchies": {
+        "product": "G8-T0114V",
+        "merchandising": "A11020210"
+      }
     },
     {
       "productId": "000000000010009125",
@@ -403,6 +407,10 @@
         "displayMethod": "DisplayPack",
         "couponAccepted": true,
         "serviceWarranty": true
+      },
+      "hierarchies": {
+        "product": "G8-T0114V",
+        "merchandising": "A22020910"
       }
     }
   ]

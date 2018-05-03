@@ -68,24 +68,24 @@ public class SizeFactoryConstants {
 
 	public static final String SIZE_DESCRIPTION_2_1_1_1 = "sizeDescription_2_1_1_1";
 
-	public static final String SIZE_ID_1_1_1_1 = "01";
+	public static final String SIZE_DESCRIPTION_ID_1_1_1_1 = "01";
 
-	public static final String SIZE_ID_PADDED_1_1_1_1 = "01";
+	public static final String SIZE_DESCRIPTION_ID_PADDED_1_1_1_1 = "01";
 
-	public static final String SIZE_ID_1_1_1_2 = "12";
+	public static final String SIZE_DESCRIPTION_ID_1_1_1_2 = "12";
 
-	public static final String SIZE_ID_PADDED_1_1_1_2 = "12";
+	public static final String SIZE_DESCRIPTION_ID_PADDED_1_1_1_2 = "12";
 
-	public static final String SIZE_ID_1_1_2_1 = "121";
+	public static final String SIZE_DESCRIPTION_ID_1_1_2_1 = "121";
 
-	public static final String SIZE_ID_PADDED_1_1_2_1 = "121";
+	public static final String SIZE_DESCRIPTION_ID_PADDED_1_1_2_1 = "121";
 
-	public static final String SIZE_ID_1_2_1_1 = "1211";
+	public static final String SIZE_DESCRIPTION_ID_1_2_1_1 = "1211";
 
-	public static final String SIZE_ID_PADDED_1_2_1_1 = "1211";
+	public static final String SIZE_DESCRIPTION_ID_PADDED_1_2_1_1 = "1211";
 
-	public static final String SIZE_ID_2_1_1_1 = "2";
+	public static final String SIZE_DESCRIPTION_ID_2_1_1_1 = "2";
 
-	public static final String SIZE_ID_PADDED_2_1_1_1 = "02";
+	public static final String SIZE_DESCRIPTION_ID_PADDED_2_1_1_1 = "02";
 
 }

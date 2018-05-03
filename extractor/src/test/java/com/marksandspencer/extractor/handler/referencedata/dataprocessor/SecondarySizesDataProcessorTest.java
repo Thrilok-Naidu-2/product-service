@@ -9,7 +9,7 @@ import com.marksandspencer.extractor.handler.referencedata.update.ReferenceDataU
 import com.marksandspencer.extractor.handler.referencedata.update.SecondarySizesUpdater;
 import com.marksandspencer.extractor.parser.referencedata.ReferenceDataParser;
 import com.marksandspencer.extractor.parser.referencedata.SecondarySizeParser;
-import com.marksandspencer.extractor.repository.SecondarySizeRepository;
+import com.marksandspencer.extractor.repository.referencedata.SecondarySizeRepository;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.springframework.data.mongodb.repository.MongoRepository;

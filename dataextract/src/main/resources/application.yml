@@ -105,6 +105,10 @@ spring:
   data:
     mongodb:
       port: 27027
+  mongodb:
+    embedded:
+      features: ONLY_WITH_SSL,sync_delay,no_http_interface_arg
+      version: 3.6.4
 
 processing:
   fullExtract:
@@ -137,7 +141,7 @@ spring:
       username: botman
       database: stage-es-0001
       authentication-database: admin
-      collectionName: Product_v3_05
+      collectionName: Product_v3_06
 
 processing:
   fullExtract:
@@ -169,7 +173,7 @@ spring:
       username: botman
       database: dev-es-0001
       authentication-database: admin
-      collectionName: Product
+      collectionName: Product_02
 
 processing:
   fullExtract:
@@ -201,7 +205,7 @@ spring:
       username: botman
       database: prod-es-0001
       authentication-database: admin
-      collectionName: Product_v3_02
+      collectionName: Product_v3_03
 
 processing:
   fullExtract:
