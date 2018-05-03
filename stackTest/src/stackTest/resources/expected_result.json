@@ -48,12 +48,13 @@
     {
       "chart": "MandS",
       "code": "Y0",
-      "descriptions": [
-        {
-          "description": "BLACK",
-          "language": "EN"
-        }
-      ]
+      "descriptions" : [
+      {
+        "description" : "BLACK",
+        "language" : "EN"
+      }
+    ]
+
     }
   ],
   "ecomExclusive": false,

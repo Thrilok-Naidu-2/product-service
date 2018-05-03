@@ -46,7 +46,7 @@ public class MqListenerTest {
 	@Test
 	public void shouldProcessMessageWithoutCallback() throws Exception {
 
-		mqListener.receiveMessage(message);
+		mqListener.messageProcessing(message, "shouldProcessMessageWithoutCallback");
 
 		verify(messageProcessor).processMessage(message);
 	}
@@ -58,7 +58,7 @@ public class MqListenerTest {
 
 		mqListener.addFinishedCallback(this::mqMessageReceived);
 
-		mqListener.receiveMessage(message);
+		mqListener.messageProcessing(message, "shouldProcessMessageWithCallback");
 
 		verify(messageProcessor).processMessage(message);
 
@@ -69,7 +69,7 @@ public class MqListenerTest {
 	public void shouldPropagateMessageProcessingException() throws Exception {
 		doThrow(new ReferenceDataParseException("Test exception")).when(messageProcessor).processMessage(message);
 
-		mqListener.receiveMessage(message);
+		mqListener.messageProcessing(message, "shouldPropagateMessageProcessingException");
 	}
 
 	@Test
@@ -82,7 +82,7 @@ public class MqListenerTest {
 		mqListener.addFinishedCallback(this::mqMessageReceived);
 
 		try {
-			mqListener.receiveMessage(message);
+			mqListener.messageProcessing(message, "testing");
 			fail("Exception expected");
 		} catch (Exception e) {
 			//NOP
