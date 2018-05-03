@@ -21,6 +21,7 @@ import com.marksandspencer.extractor.domain.persistence.Supplier;
 import com.marksandspencer.extractor.domain.persistence.Tax;
 import com.marksandspencer.extractor.domain.persistence.Version;
 import com.marksandspencer.extractor.domain.persistence.BillOfMaterial;
+import com.marksandspencer.extractor.enums.BillOfMaterialEnums;
 import com.marksandspencer.extractor.logging.ProductLoggingConstants;
 import com.marksandspencer.extractor.service.ReferenceDataService;
 import com.marksandspencer.helper.product.ParserUtils;
@@ -1129,8 +1130,8 @@ public class I0016UpdateParser {
 
                 if ( isNotBlank(i0016Bom.getbOMComponentArtNo()) && isNotBlank(i0016Bom.getComponentQty())) {
                     BillOfMaterial billOfMaterial = new BillOfMaterial();
-                    billOfMaterial.setBomProductId(i0016Bom.getbOMComponentArtNo().trim());
-                    billOfMaterial.setQuantity(Double.parseDouble(i0016Bom.getComponentQty().trim()));
+                    billOfMaterial.setBomProductId(i0016Bom.getbOMComponentArtNo());
+                    billOfMaterial.setQuantity(Double.parseDouble(i0016Bom.getComponentQty()));
                     billOfMaterial.setUnitQuantity(parseComponentUom(i0016Bom.getComponentUOM()));
                     billOfMaterialsList.add(billOfMaterial);
                 }
@@ -1139,13 +1140,13 @@ public class I0016UpdateParser {
         return billOfMaterialsList;
     }
 
-    private ProductEnums.BomUnitQuantity parseComponentUom(String componentUom) {
+    private BillOfMaterialEnums.BomUnitQuantity parseComponentUom(String componentUom) {
 
         if (isBlank(componentUom)) {
-            return ProductEnums.BomUnitQuantity.EA;
+            return BillOfMaterialEnums.BomUnitQuantity.EA;
         }
-        final ProductEnums.BomUnitQuantity mappedBomUnitQuantity = ProductConstants.bomUnitQuantityMap.get(trimField(componentUom));
-        return mappedBomUnitQuantity != null ? mappedBomUnitQuantity : ProductEnums.BomUnitQuantity.EA;
+        final BillOfMaterialEnums.BomUnitQuantity mappedBomUnitQuantity = ProductConstants.bomUnitQuantityMap.get(trimField(componentUom));
+        return mappedBomUnitQuantity != null ? mappedBomUnitQuantity : BillOfMaterialEnums.BomUnitQuantity.EA;
 
     }
 

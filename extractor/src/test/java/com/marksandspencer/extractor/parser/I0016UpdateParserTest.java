@@ -14,6 +14,7 @@ import com.marksandspencer.extractor.domain.persistence.Tax;
 import com.marksandspencer.extractor.domain.persistence.referencedata.ColourDescription;
 import com.marksandspencer.extractor.domain.persistence.referencedata.Size;
 import com.marksandspencer.extractor.domain.persistence.referencedata.SizeDescription;
+import com.marksandspencer.extractor.enums.BillOfMaterialEnums;
 import com.marksandspencer.extractor.service.ReferenceDataService;
 import com.marksandspencer.extractor.util.I0016MessageCreator;
 import com.marksandspencer.utils.logging.LoggingConstants;
@@ -29,6 +30,7 @@ import java.time.Instant;
 import java.time.LocalDate;
 import java.time.Month;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 
@@ -2017,23 +2019,31 @@ public class I0016UpdateParserTest {
 		assertEquals(expectedCustomMade, resultProductList.get(0).getProperties().getCustomMade());
 	}
 
-	@Test
+	@Test()
 	public void shouldSetBillOfMaterials() {
 		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
 		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
-		assertThat(resultProductList.get(0).getBoms().get(0).getUnitQuantity(), is(ProductEnums.BomUnitQuantity.POR));
-		assertThat(resultProductList.get(0).getBoms().get(1).getUnitQuantity(), is(ProductEnums.BomUnitQuantity.GR));
-		assertThat(resultProductList.get(0).getBoms().get(2).getUnitQuantity(), is(ProductEnums.BomUnitQuantity.P1));
-		assertThat(resultProductList.get(0).getBoms().get(3).getUnitQuantity(), is(ProductEnums.BomUnitQuantity.EA));
-		assertThat(resultProductList.get(0).getBoms().get(4).getUnitQuantity(), is(ProductEnums.BomUnitQuantity.ML));
-		assertThat(resultProductList.get(0).getBoms().get(5).getUnitQuantity(), is(ProductEnums.BomUnitQuantity.ND));
-		assertThat(resultProductList.get(0).getBoms().get(6).getUnitQuantity(), is(ProductEnums.BomUnitQuantity.EA));
-		assertThat(resultProductList.get(0).getBoms().get(7).getUnitQuantity(), is(ProductEnums.BomUnitQuantity.EA));
+		assertThat(resultProductList.get(0).getBoms().get(0).getUnitQuantity(), is(BillOfMaterialEnums.BomUnitQuantity.POR));
+		assertThat(resultProductList.get(0).getBoms().get(1).getUnitQuantity(), is(BillOfMaterialEnums.BomUnitQuantity.GR));
+		assertThat(resultProductList.get(0).getBoms().get(2).getUnitQuantity(), is(BillOfMaterialEnums.BomUnitQuantity.P1));
+		assertThat(resultProductList.get(0).getBoms().get(3).getUnitQuantity(), is(BillOfMaterialEnums.BomUnitQuantity.EA));
+		assertThat(resultProductList.get(0).getBoms().get(4).getUnitQuantity(), is(BillOfMaterialEnums.BomUnitQuantity.ML));
+		assertThat(resultProductList.get(0).getBoms().get(5).getUnitQuantity(), is(BillOfMaterialEnums.BomUnitQuantity.ND));
+		assertThat(resultProductList.get(0).getBoms().get(6).getUnitQuantity(), is(BillOfMaterialEnums.BomUnitQuantity.EA));
+		assertThat(resultProductList.get(0).getBoms().get(7).getUnitQuantity(), is(BillOfMaterialEnums.BomUnitQuantity.EA));
 	}
 
-	@Test
+	@Test()
 	public void shouldNotSetBillOfMaterialsForEmptyBOMComponentArtNoAndEmptyComponentQty() {
 		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
+		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
+		assertEquals(8, resultProductList.get(0).getBoms().size());
+	}
+
+	@Test(expected = NumberFormatException.class)
+	public void shouldThrowNumberFormatExceptionForInvalidComponentQty() {
+		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
+		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setBomList(Arrays.asList(new I0016Message.Bom("000000000060064573", "8W", "GR")));
 		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
 		assertEquals(8, resultProductList.get(0).getBoms().size());
 	}

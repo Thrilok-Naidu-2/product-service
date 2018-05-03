@@ -232,7 +232,7 @@ public class Product {
     private ProductProperties properties;
 
     @JsonProperty
-    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
     private List<BillOfMaterial> boms;
 
     public List<Pack> getPack() {
