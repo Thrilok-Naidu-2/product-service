@@ -21,10 +21,6 @@ import com.marksandspencer.extractor.domain.persistence.ProductGroups.OrderType;
 import com.marksandspencer.extractor.domain.persistence.ProductRestrictions;
 import com.marksandspencer.extractor.domain.persistence.ProductSeason;
 import com.marksandspencer.extractor.domain.persistence.StoreDisplaySales.DisplayMethod;
-import com.marksandspencer.extractor.domain.persistence.StrokeDescription;
-import com.marksandspencer.extractor.domain.persistence.Supplier;
-import com.marksandspencer.extractor.domain.persistence.Tax;
-import com.marksandspencer.extractor.domain.persistence.Version;
 import com.marksandspencer.extractor.domain.persistence.BillOfMaterial;
 import com.marksandspencer.extractor.enums.BillOfMaterialEnums;
 import com.marksandspencer.extractor.logging.ProductLoggingConstants;
@@ -1151,6 +1147,7 @@ public class I0016UpdateParser {
         }
         return product;
     }
+
     private List<BillOfMaterial> createBillOfMaterials(final I0016Message.Article article) {
 
         List<BillOfMaterial> billOfMaterialsList = null;
