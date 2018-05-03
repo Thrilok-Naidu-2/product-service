@@ -320,7 +320,6 @@ public class I0016MessageCreator {
         bomList.add(new I0016Message.Bom("000000000060064570", "6.000", ND));
         bomList.add(new I0016Message.Bom("000000000060064571", "7.000", "TEST"));
         bomList.add(new I0016Message.Bom("000000000060064572", "8.000", ""));
-        bomList.add(new I0016Message.Bom("000000000060064573", "8W", "GR")); // Invalid Double value
         bomList.add(new I0016Message.Bom("", "9.000", ""));
         bomList.add(new I0016Message.Bom("000000000060064573", "", ""));
         bomList.add(new I0016Message.Bom("", "", ""));
