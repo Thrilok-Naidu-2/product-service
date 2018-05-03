@@ -1,7 +1,6 @@
 spring:
   profiles:
     include: credentials
-    active: dev
   data:
     mongodb:
       database: regDB
@@ -10,8 +9,10 @@ spring:
 product:
   apiKey: DummyKey
 mq:
-  broker: dev-eun-mqqm-es-pip-0001.northeurope.cloudapp.azure.com
-  queueManager: AZMQES01
+  broker1: dev-eun-mqqm-es-pip-0001.northeurope.cloudapp.azure.com
+  broker2: dev-eun-mqqm-es-pip-0002.northeurope.cloudapp.azure.com
+  queueManager1: AZMQES01
+  queueManager2: AZMQES02
   channel: CONNECT.SVRCONN
   port: 9414
 wait:

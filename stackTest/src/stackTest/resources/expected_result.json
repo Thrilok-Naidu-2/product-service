@@ -47,7 +47,13 @@
   "colours": [
     {
       "chart": "MandS",
-      "code": "Y0"
+      "code": "Y0",
+      "descriptions" : [
+      {
+        "description" : "BLACK",
+        "language" : "EN"
+      }
+    ]
     }
   ],
   "ecomExclusive": false,

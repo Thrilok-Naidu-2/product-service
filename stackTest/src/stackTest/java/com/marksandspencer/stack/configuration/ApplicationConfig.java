@@ -12,6 +12,7 @@ import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.context.annotation.Primary;
 import org.springframework.jms.core.JmsTemplate;
 
 import javax.jms.ConnectionFactory;
@@ -41,14 +42,20 @@ public class ApplicationConfig {
 	@Value("${spring.data.mongodb.packCollectionName}")
 	private String packCollectionName;
 
-	@Value("${mq.broker}")
-	private String defaultBrokerUrl;
+	@Value("${mq.broker1}")
+	private String defaultBrokerUrl1;
+
+	@Value("${mq.broker1}")
+	private String defaultBrokerUrl2;
+
+	@Value("${mq.queueManager1}")
+	private String mqQueueManager1;
+
+	@Value("${mq.queueManager2}")
+	private String mqQueueManager2;
 
 	@Value("${mq.queue}")
 	private String mqQueue;
-
-	@Value("${mq.queueManager}")
-	private String mqQueueManager;
 
 	@Value("${mq.channel}")
 	private String mqChannel;
@@ -105,21 +112,41 @@ public class ApplicationConfig {
 		this.packendpoint = packendpoint;
 	}
 
-	@Bean
-	public ConnectionFactory connectionFactory() throws JMSException {
+	@Bean("ConnectionFactory1")
+	@Primary
+	public ConnectionFactory connectionFactory1() throws JMSException {
 		final MQConnectionFactory connectionFactory = new MQConnectionFactory();
 		connectionFactory.setTransportType(WMQConstants.WMQ_CM_CLIENT);
-		connectionFactory.setHostName(defaultBrokerUrl);
+		connectionFactory.setHostName(defaultBrokerUrl1);
 		connectionFactory.setPort(mqPort);
 		connectionFactory.setChannel(mqChannel);
-		connectionFactory.setQueueManager(mqQueueManager);
+		connectionFactory.setQueueManager(mqQueueManager1);
 		return connectionFactory;
 	}
 
-	@Bean
-	public JmsTemplate jmsTemplate() throws JMSException {
+	@Bean("ConnectionFactory2")
+	public ConnectionFactory connectionFactory2() throws JMSException {
+		final MQConnectionFactory connectionFactory = new MQConnectionFactory();
+		connectionFactory.setTransportType(WMQConstants.WMQ_CM_CLIENT);
+		connectionFactory.setHostName(defaultBrokerUrl2);
+		connectionFactory.setPort(mqPort);
+		connectionFactory.setChannel(mqChannel);
+		connectionFactory.setQueueManager(mqQueueManager2);
+		return connectionFactory;
+	}
+
+	@Bean("jmsTemplate1")
+	public JmsTemplate jmsTemplate1() throws JMSException {
 		final JmsTemplate template = new JmsTemplate();
-		template.setConnectionFactory(connectionFactory());
+		template.setConnectionFactory(connectionFactory1());
+		template.setDefaultDestinationName(mqQueue);
+		return template;
+	}
+
+	@Bean("jmsTemplate2")
+	public JmsTemplate jmsTemplate2() throws JMSException {
+		final JmsTemplate template = new JmsTemplate();
+		template.setConnectionFactory(connectionFactory1());
 		template.setDefaultDestinationName(mqQueue);
 		return template;
 	}

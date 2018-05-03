@@ -43,10 +43,10 @@ eventhub:
   eventHubName: es-eventhub
 
 mq:
-  host: dev-eun-mqqm-es-pip-0001.northeurope.cloudapp.azure.com
+  host1: dev-eun-mqqm-es-pip-0001.northeurope.cloudapp.azure.com
   port: 9414
   queue: MS_AZ.SAP_REF_DATA_I022.ERQ
-  queue-manager: AZMQES01
+  queue-manager1: AZMQES01
   channel: CONNECT.SVRCONN
   username: admin
   receive-timeout: 10000
@@ -67,10 +67,10 @@ spring:
     mode: embedded
 
 mq:
-  host: localhost
+  host1: localhost
   port: 1414
   queue: LQ1
-  queue-manager: QM1
+  queue-manager1: QM1
   channel: CONNECT.SVRCONN
   username: admin
   receive-timeout: 10000
@@ -101,7 +101,10 @@ kafka:
     baseProductUrl: product-service-stage.dev.platform.mnscorp.net
 
 mq:
-  host: dev-eun-mqqm-es-pip-0001.northeurope.cloudapp.azure.com
+  host1: dev-eun-mqqm-es-pip-0001.northeurope.cloudapp.azure.com
+  host2: dev-eun-mqqm-es-pip-0002.northeurope.cloudapp.azure.com
+  queue-manager1: AZMQES01
+  queue-manager2: AZMQES02
   port: 9414
   queue: MS_AZ.SAP_REF_DATA_I022.STAGE.ERQ
 ---
@@ -129,9 +132,12 @@ kafka:
     baseProductUrl: product-service.dev.platform.mnscorp.net
 
 mq:
-  host: dev-eun-mqqm-es-pip-0001.northeurope.cloudapp.azure.com
+  host1: dev-eun-mqqm-es-pip-0001.northeurope.cloudapp.azure.com
+  host2: dev-eun-mqqm-es-pip-0002.northeurope.cloudapp.azure.com
+  queue-manager1: AZMQES01
+  queue-manager2: AZMQES02
   port: 9414
-  queue: MS_AZ.SAP_REF_DATA_I022.ERQ
+  queue: MS_AZ.COST_PRICE_I0152.ERQ
 ---
 spring:
   profiles: prod
@@ -158,7 +164,8 @@ kafka:
     baseProductUrl: product-service.prod.services.mnscorp.net
 
 mq:
-  host: prod-eun-mqqm-es-pip-0001.northeurope.cloudapp.azure.com
+  host1: prod-eun-mqqm-es-pip-0001.northeurope.cloudapp.azure.com
+  queue-manager1: AZMQES01
   port: 9414
   queue: MS_AZ.SAP_REF_DATA_I022.ERQ
 ---
