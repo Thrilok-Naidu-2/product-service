@@ -59,12 +59,6 @@ public class SecondarySizeUpdateAcceptanceTest extends AbstractReferenceDataUpda
 		//Sending the new values in new reference data message
 		sendAndAssertReferenceDataMessage(I0022_SECONDARY_SIZE_CHANGED_DESCRIPTION, RESULT_SECONDARY_SIZE_CHANGED_DESCRIPTION);
 
-		//Product should not be updated yet
-		assertSecondarySizeDescriptionForDefaultProduct(DEFAULT_SIZE_POSITION, DEFAULT_SIZE_DESCRIPTION);
-
-		//But should be updated when processing the next product message
-		sendProductMessage(I0016_PRODUCT_DEFAULT);
-
 		assertSecondarySizeDescriptionForDefaultProduct(CHANGED_SIZE_POSITION, CHANGED_SIZE_DESCRIPTION);
 	}
 

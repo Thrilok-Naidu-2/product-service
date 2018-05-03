@@ -59,12 +59,6 @@ public class PrimarySizeUpdateAcceptanceTest extends AbstractReferenceDataUpdate
 		//Sending the new values in new reference data message
 		sendAndAssertReferenceDataMessage(I0022_PRIMARY_SIZE_CHANGED_DESCRIPTION, RESULT_PRIMARY_SIZE_CHANGED_DESCRIPTION);
 
-		//Product should not be updated yet
-		assertPrimarySizeDescriptionForDefaultProduct(DEFAULT_SIZE_POSITION, DEFAULT_SIZE_DESCRIPTION);
-
-		//But should be updated when processing the next product message
-		sendProductMessage(I0016_PRODUCT_DEFAULT);
-
 		assertPrimarySizeDescriptionForDefaultProduct(CHANGED_SIZE_POSITION, CHANGED_SIZE_DESCRIPTION);
 	}
 

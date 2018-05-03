@@ -62,12 +62,6 @@ public class ColoursUpdateAcceptanceTest extends AbstractReferenceDataUpdateAcce
 		//Sending the new colour values in new colour message
 		sendAndAssertColourMessage(I0022_COLOUR_CHANGED_DESCRIPTION, RESULT_COLOUR_CHANGED_DESCRIPTION);
 
-		//Product should not be updated yet
-		assertColourDescriptionForDefaultProduct(DEFAULT_COLOUR_DESCRIPTION);
-
-		//But should be updated when processing the next product message
-		sendProductMessage(I0016_PRODUCT_DEFAULT);
-
 		assertColourDescriptionForDefaultProduct(CHANGED_COLOUR_DESCRIPTION);
 	}
 
