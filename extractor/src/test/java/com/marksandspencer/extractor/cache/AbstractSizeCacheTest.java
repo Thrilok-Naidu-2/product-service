@@ -35,21 +35,19 @@ public abstract class AbstractSizeCacheTest<T extends SizeCategory> {
 
     private static final String SIZE_DESCRIPTION_ID_2_2_2_1 = "111111";
 
-    private static final String SIZE_DESCRIPTION_ID_2_2_2_2 = "ABCDEF";
-
     private static final String SIZE_DESCRIPTION_ID_2_1_2_1 = "10";
 
     private MongoRepository<T, String> repository;
-
-    protected abstract MongoRepository<T, String> getRepository();
 
     private SizeCache<T> sizeCache;
 
     private List<T> sizeCategories;
 
-    protected abstract List<T>   getCategories();
+    protected abstract MongoRepository<T, String> getRepository();
 
     protected abstract SizeCache getCache();
+
+    protected abstract List<T>   getCategories();
 
     @Before
     public void setup() {
@@ -63,7 +61,6 @@ public abstract class AbstractSizeCacheTest<T extends SizeCategory> {
         sizeCategories = new ArrayList<>();
         when(repository.findAll()).thenReturn(sizeCategories);
         assertNull(sizeCache.getSize(new SizeCacheKey(RANGE_CODE_1_2, SIZE_DESCRIPTION_ID_1_2_1_1)));
-
     }
 
     @Test
@@ -72,7 +69,6 @@ public abstract class AbstractSizeCacheTest<T extends SizeCategory> {
         Size sizeFromCache = sizeCache.getSize(new SizeCacheKey(RANGE_CODE_1_2, SIZE_DESCRIPTION_ID_1_2_1_1));
         Size sizeFromDb = sizeCategories.get(0).getRanges().get(1).getSizes().get(0);
         assertSize(sizeFromCache, sizeFromDb);
-
     }
 
     @Test
@@ -97,15 +93,6 @@ public abstract class AbstractSizeCacheTest<T extends SizeCategory> {
     }
 
     @Test
-    public void testSizeForSizeDescriptionIdHavingOnlyCharactersForGivenRangeCode() {
-        when(repository.findAll()).thenReturn(sizeCategories);
-        Size sizeFromCache = sizeCache.getSize(new SizeCacheKey(RANGE_CODE_2_2, SIZE_DESCRIPTION_ID_2_2_2_2));
-        Size sizeFromDb = sizeCategories.get(1).getRanges().get(1).getSizes().get(1);
-        assertSize(sizeFromCache, sizeFromDb);
-
-    }
-
-    @Test
     public void testSizeForSizeDescriptionIdHavingNoLeadingZerosForGivenRangeCode() {
         when(repository.findAll()).thenReturn(sizeCategories);
         Size sizeFromCache = sizeCache.getSize(new SizeCacheKey(RANGE_CODE_2_2, SIZE_DESCRIPTION_ID_2_2_2_1));
@@ -123,7 +110,6 @@ public abstract class AbstractSizeCacheTest<T extends SizeCategory> {
         when(repository.findAll()).thenReturn(sizeCategories);
         sizeFromCache = sizeCache.getSize(new SizeCacheKey(RANGE_CODE_1_1, SIZE_DESCRIPTION_ID_1_1_1_1));
         assertNotNull(sizeFromCache);
-
     }
 
     @Test
@@ -136,7 +122,6 @@ public abstract class AbstractSizeCacheTest<T extends SizeCategory> {
         sizeCache.refresh();
         sizeFromCache = sizeCache.getSize(new SizeCacheKey(RANGE_CODE_2_1, SIZE_DESCRIPTION_ID_2_1_2_1));
         assertNull(sizeFromCache);
-
     }
 
     @Test
@@ -145,7 +130,6 @@ public abstract class AbstractSizeCacheTest<T extends SizeCategory> {
         when(repository.findAll()).thenReturn(sizeCategories);
         Size size = sizeCache.getSize(new SizeCacheKey(RANGE_CODE_1_2, SIZE_DESCRIPTION_ID_1_2_1_1));
         assertNull(size);
-
     }
 
     private void assertSize(Size sizeFromCache, Size sizeFromDb) {

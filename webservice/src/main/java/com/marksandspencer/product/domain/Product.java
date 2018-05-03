@@ -60,7 +60,8 @@ import java.util.List;
         "suspendedDate",
         "customs",
         "suppliers",
-        "properties"
+        "properties",
+        "hierarchies"
         })
 /*
  The @Field annotations are the field names in the Mongo database we want to interact with.
@@ -186,6 +187,17 @@ public class Product {
 
     @JsonProperty
     private ProductProperties properties;
+
+    @JsonProperty
+    private Hierarchies hierarchies;
+
+    public Hierarchies getHierarchies() {
+        return hierarchies;
+    }
+
+    public void setHierarchies(Hierarchies hierarchies) {
+        this.hierarchies = hierarchies;
+    }
 
     public List<Pack> getPack() {
         return pack;
@@ -469,40 +481,39 @@ public class Product {
     }
 
     @Override
-    public boolean equals(final Object o) {
-        if (this == o) {
-            return true;
-        }
+    public boolean equals(Object o) {
+        if (this == o) return true;
 
-        if (o == null || getClass() != o.getClass()) {
-            return false;
-        }
+        if (o == null || getClass() != o.getClass()) return false;
 
-        final Product product = (Product) o;
+        Product product = (Product) o;
 
         return new EqualsBuilder()
+                .append(barcodeIndicator, product.barcodeIndicator)
+                .append(ecomExclusive, product.ecomExclusive)
                 .append(productId, product.productId)
                 .append(parentProductId, product.parentProductId)
                 .append(productType, product.productType)
-                .append(assortmentListType, product.assortmentListType)
                 .append(merchandiseCat, product.merchandiseCat)
                 .append(productCategory, product.productCategory)
                 .append(lastUpdatedSource, product.lastUpdatedSource)
                 .append(productDescriptions, product.productDescriptions)
+                .append(baseTradeItemFormat, product.baseTradeItemFormat)
                 .append(barcodes, product.barcodes)
                 .append(status, product.status)
+                .append(assortmentListType, product.assortmentListType)
                 .append(strokeNumber, product.strokeNumber)
-                .append(barcodeIndicator, product.barcodeIndicator)
                 .append(hierarchyLevel8, product.hierarchyLevel8)
                 .append(colourCode, product.colourCode)
                 .append(colourDesc, product.colourDesc)
                 .append(consumerInformation, product.consumerInformation)
                 .append(size, product.size)
-                .append(ecomExclusive, product.ecomExclusive)
+                .append(legacySize, product.legacySize)
+                .append(colours, product.colours)
                 .append(season, product.season)
-                .append(baseTradeItemFormat, baseTradeItemFormat)
                 .append(productLife, product.productLife)
                 .append(demandPlanning, product.demandPlanning)
+                .append(version, product.version)
                 .append(groups, product.groups)
                 .append(tax, product.tax)
                 .append(strokeDesc, product.strokeDesc)
@@ -511,10 +522,10 @@ public class Product {
                 .append(freshChilled, product.freshChilled)
                 .append(suspendedDate, product.suspendedDate)
                 .append(customs, product.customs)
-                .append(legacySize, product.legacySize)
-                .append(colours, product.colours)
                 .append(suppliers, product.suppliers)
+                .append(pack, product.pack)
                 .append(properties, product.properties)
+                .append(hierarchies, product.hierarchies)
                 .isEquals();
     }
 
@@ -524,25 +535,28 @@ public class Product {
                 .append(productId)
                 .append(parentProductId)
                 .append(productType)
-                .append(assortmentListType)
                 .append(merchandiseCat)
                 .append(productCategory)
                 .append(lastUpdatedSource)
                 .append(productDescriptions)
+                .append(baseTradeItemFormat)
                 .append(barcodes)
                 .append(status)
+                .append(assortmentListType)
                 .append(strokeNumber)
-                .append(barcodeIndicator)
                 .append(hierarchyLevel8)
                 .append(colourCode)
                 .append(colourDesc)
                 .append(consumerInformation)
+                .append(barcodeIndicator)
                 .append(size)
+                .append(legacySize)
+                .append(colours)
                 .append(ecomExclusive)
                 .append(season)
-                .append(baseTradeItemFormat)
                 .append(productLife)
                 .append(demandPlanning)
+                .append(version)
                 .append(groups)
                 .append(tax)
                 .append(strokeDesc)
@@ -551,51 +565,54 @@ public class Product {
                 .append(freshChilled)
                 .append(suspendedDate)
                 .append(customs)
-                .append(legacySize)
-                .append(colours)
                 .append(suppliers)
+                .append(pack)
                 .append(properties)
+                .append(hierarchies)
                 .toHashCode();
     }
 
     @Override
     public String toString() {
-        return "Product{"
-                + "productId='" + productId + '\''
-                + ", productDescriptions='" + productDescriptions + '\''
-                + ", parentProductId='" + parentProductId + '\''
-                + ", productType='" + productType + '\''
-                + ", assortmentListType='" + assortmentListType + '\''
-                + ", merchandiseCat='" + merchandiseCat + '\''
-                + ", productCategory='" + productCategory + '\''
-                + ", lastUpdatedSource=" + lastUpdatedSource
-                + ", barcodes='" + barcodes + '\''
-                + ", status='" + status + '\''
-                + ", strokeNumber='" + strokeNumber + '\''
-                + ", barcodeIndicator='" + barcodeIndicator + '\''
-                + ", hierarchyLevel8='" + hierarchyLevel8 + '\''
-                + ", colourCode='" + colourCode + '\''
-                + ", colourDesc='" + colourDesc + '\''
-                + ", consumerInformation='" + consumerInformation + '\''
-                + ", size='" + size + '\''
-                + ", ecomExclusive" + ecomExclusive + '\''
-                + ", season='" + season + '\''
-                + ", baseTradeItemFormat" + baseTradeItemFormat + '\''
-                + ", productLife" + productLife + '\''
-                + ", demandPlanning" + demandPlanning + '\''
-                + ", tax='" + tax + '\''
-                + ", groups" + groups + '\''
-                + ", strokeDesc" + strokeDesc + '\''
-                + ", storeDisplaySales" + storeDisplaySales + '\''
-                + ", productRestrictions" + productRestrictions + '\''
-                + ", freshChilled" + freshChilled + '\''
-                + ", suspendedDate" + suspendedDate + '\''
-                + ", customs" + customs + '\''
-                + ", legacySize" + legacySize + '\''
-                + ", colours" + colours + '\''
-                + ", suppliers=" + suppliers + '\''
-                + ", properties=" + properties + '\''
-                + '}';
+        return new ToStringBuilder(this)
+                .append("productId", productId)
+                .append("parentProductId", parentProductId)
+                .append("productType", productType)
+                .append("merchandiseCat", merchandiseCat)
+                .append("productCategory", productCategory)
+                .append("lastUpdatedSource", lastUpdatedSource)
+                .append("productDescriptions", productDescriptions)
+                .append("baseTradeItemFormat", baseTradeItemFormat)
+                .append("barcodes", barcodes)
+                .append("status", status)
+                .append("assortmentListType", assortmentListType)
+                .append("strokeNumber", strokeNumber)
+                .append("hierarchyLevel8", hierarchyLevel8)
+                .append("colourCode", colourCode)
+                .append("colourDesc", colourDesc)
+                .append("consumerInformation", consumerInformation)
+                .append("barcodeIndicator", barcodeIndicator)
+                .append("size", size)
+                .append("legacySize", legacySize)
+                .append("colours", colours)
+                .append("ecomExclusive", ecomExclusive)
+                .append("season", season)
+                .append("productLife", productLife)
+                .append("demandPlanning", demandPlanning)
+                .append("version", version)
+                .append("groups", groups)
+                .append("tax", tax)
+                .append("strokeDesc", strokeDesc)
+                .append("storeDisplaySales", storeDisplaySales)
+                .append("productRestrictions", productRestrictions)
+                .append("freshChilled", freshChilled)
+                .append("suspendedDate", suspendedDate)
+                .append("customs", customs)
+                .append("suppliers", suppliers)
+                .append("pack", pack)
+                .append("properties", properties)
+                .append("hierarchies", hierarchies)
+                .toString();
     }
 
     public List<Version> getVersion() {

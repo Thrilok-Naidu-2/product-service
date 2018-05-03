@@ -16,6 +16,15 @@ public class LegacySize {
 
     private Integer secondarySizeIndex;
 
+    public LegacySize() {
+    }
+
+    public LegacySize(final String primarySizeRange, final int primarySizeIndex, final String secondarySizeRange, final Integer secondarySizeIndex) {
+        this.primarySizeRange = primarySizeRange;
+        this.primarySizeIndex = primarySizeIndex;
+        this.secondarySizeRange = secondarySizeRange;
+        this.secondarySizeIndex = secondarySizeIndex;
+    }
 
     public String getPrimarySizeRange() {
         return primarySizeRange;

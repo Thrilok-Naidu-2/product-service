@@ -54,6 +54,7 @@
         "language" : "EN"
       }
     ]
+
     }
   ],
   "ecomExclusive": false,
@@ -269,6 +270,10 @@
   "properties": {
     "boxedHanging": "Boxed",
     "customMade": false
+  },
+  "hierarchies": {
+    "product": "G8-T0441V",
+    "merchandising": "A51020102"
   },
   "pack": [
     {

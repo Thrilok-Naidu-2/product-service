@@ -3,7 +3,7 @@ package com.marksandspencer.extractor.cache;
 import com.marksandspencer.extractor.domain.persistence.referencedata.Colour;
 import com.marksandspencer.extractor.domain.persistence.referencedata.ColourGroup;
 import com.marksandspencer.extractor.factory.ReferenceDataFactory;
-import com.marksandspencer.extractor.repository.ColourRepository;
+import com.marksandspencer.extractor.repository.referencedata.ColourRepository;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.mockito.InjectMocks;

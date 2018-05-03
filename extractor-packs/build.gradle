@@ -1,4 +1,7 @@
 //product-Service-gradle
+plugins {
+    id "org.sonarqube" version "2.6.2"
+}
 
 repositories {
     mavenCentral()
@@ -35,7 +38,7 @@ dependencies {
     compile "com.thoughtworks.xstream:xstream:1.4.10"
     compile "org.springframework.kafka:spring-kafka:1.3.2.RELEASE"
     compile "org.springframework.kafka:spring-kafka-test:1.3.2.RELEASE"
-    compile "com.marksandspencer:common-utils:0.8"
+    compile "com.marksandspencer:common-utils:1.0.6"
     compile "com.microsoft.azure:azure-eventhubs:0.15.1"
 
     compile "javax.jms:javax.jms-api:2.0.1"
@@ -49,6 +52,6 @@ dependencies {
     acceptanceTestCompile "org.springframework.boot:spring-boot-starter-test"
     acceptanceTestCompile 'org.apache.activemq:artemis-jms-server:1.3.0'
     acceptanceTestCompile "io.rest-assured:rest-assured:3.0.2"
-    acceptanceTestCompile "de.flapdoodle.embed:de.flapdoodle.embed.mongo:1.50.0"
+    acceptanceTestCompile "de.flapdoodle.embed:de.flapdoodle.embed.mongo:2.0.3"
     acceptanceTestCompile 'org.awaitility:awaitility:2.0.0'
 }
