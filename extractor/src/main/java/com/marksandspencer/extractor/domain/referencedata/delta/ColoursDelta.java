@@ -5,7 +5,7 @@ import org.apache.commons.lang3.builder.ToStringBuilder;
 
 import java.util.Map;
 
-public class ColoursDelta {
+public class ColoursDelta implements ReferenceDataDelta {
 
 	private final Map<String, Colour> coloursAdded;
 

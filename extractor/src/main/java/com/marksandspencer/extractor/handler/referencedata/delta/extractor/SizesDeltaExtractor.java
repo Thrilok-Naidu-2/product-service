@@ -5,6 +5,8 @@ import com.marksandspencer.extractor.domain.persistence.referencedata.SizeCacheK
 import com.marksandspencer.extractor.domain.persistence.referencedata.SizeCategory;
 import com.marksandspencer.extractor.domain.referencedata.delta.SizesDelta;
 import com.marksandspencer.extractor.handler.referencedata.lookup.extractor.SizesLookupDataExtractor;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Component;
 
 import java.util.List;
@@ -15,6 +17,8 @@ import static com.marksandspencer.extractor.handler.referencedata.delta.extracto
 
 @Component
 public class SizesDeltaExtractor {
+
+	private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
 	private final SizesLookupDataExtractor lookupDataExtractor;
 
@@ -34,7 +38,11 @@ public class SizesDeltaExtractor {
 
 		Map<SizeCacheKey, Size> changed = extractChangedSizes(currentSizes, newSizes);
 
-		return new SizesDelta(added, removed, changed);
+		SizesDelta delta = new SizesDelta(added, removed, changed);
+
+		logger.info("Sizes delta: " + delta);
+
+		return delta;
 	}
 
 	private Map<SizeCacheKey, Size> extractAddedSizes(final Map<SizeCacheKey, Size> currentSizes, final Map<SizeCacheKey, Size> newSizes) {

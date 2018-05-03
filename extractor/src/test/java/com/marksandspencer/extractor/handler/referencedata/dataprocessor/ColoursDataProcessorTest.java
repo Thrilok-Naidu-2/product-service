@@ -9,7 +9,7 @@ import com.marksandspencer.extractor.handler.referencedata.update.ColoursUpdater
 import com.marksandspencer.extractor.handler.referencedata.update.ReferenceDataUpdater;
 import com.marksandspencer.extractor.parser.referencedata.ColourParser;
 import com.marksandspencer.extractor.parser.referencedata.ReferenceDataParser;
-import com.marksandspencer.extractor.repository.ColourRepository;
+import com.marksandspencer.extractor.repository.referencedata.ColourRepository;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.springframework.data.mongodb.repository.MongoRepository;

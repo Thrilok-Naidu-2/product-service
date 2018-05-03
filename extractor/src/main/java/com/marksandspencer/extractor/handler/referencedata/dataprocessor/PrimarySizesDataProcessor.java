@@ -5,7 +5,7 @@ import com.marksandspencer.extractor.domain.persistence.referencedata.PrimarySiz
 import com.marksandspencer.extractor.handler.referencedata.update.PrimarySizesUpdater;
 import com.marksandspencer.extractor.handler.referencedata.delta.PrimarySizesDeltaUpdater;
 import com.marksandspencer.extractor.parser.referencedata.PrimarySizeParser;
-import com.marksandspencer.extractor.repository.PrimarySizeRepository;
+import com.marksandspencer.extractor.repository.referencedata.PrimarySizeRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 

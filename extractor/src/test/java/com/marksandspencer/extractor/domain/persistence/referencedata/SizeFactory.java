@@ -24,11 +24,11 @@ import static com.marksandspencer.extractor.domain.SizeFactoryConstants.SIZE_DES
 import static com.marksandspencer.extractor.domain.SizeFactoryConstants.SIZE_DESCRIPTION_1_1_2_1;
 import static com.marksandspencer.extractor.domain.SizeFactoryConstants.SIZE_DESCRIPTION_1_2_1_1;
 import static com.marksandspencer.extractor.domain.SizeFactoryConstants.SIZE_DESCRIPTION_2_1_1_1;
-import static com.marksandspencer.extractor.domain.SizeFactoryConstants.SIZE_ID_1_1_1_1;
-import static com.marksandspencer.extractor.domain.SizeFactoryConstants.SIZE_ID_1_1_1_2;
-import static com.marksandspencer.extractor.domain.SizeFactoryConstants.SIZE_ID_1_1_2_1;
-import static com.marksandspencer.extractor.domain.SizeFactoryConstants.SIZE_ID_1_2_1_1;
-import static com.marksandspencer.extractor.domain.SizeFactoryConstants.SIZE_ID_2_1_1_1;
+import static com.marksandspencer.extractor.domain.SizeFactoryConstants.SIZE_DESCRIPTION_ID_1_1_1_1;
+import static com.marksandspencer.extractor.domain.SizeFactoryConstants.SIZE_DESCRIPTION_ID_1_1_1_2;
+import static com.marksandspencer.extractor.domain.SizeFactoryConstants.SIZE_DESCRIPTION_ID_1_1_2_1;
+import static com.marksandspencer.extractor.domain.SizeFactoryConstants.SIZE_DESCRIPTION_ID_1_2_1_1;
+import static com.marksandspencer.extractor.domain.SizeFactoryConstants.SIZE_DESCRIPTION_ID_2_1_1_1;
 import static com.marksandspencer.extractor.domain.SizeFactoryConstants.SIZE_INDEX_1_1_1;
 import static com.marksandspencer.extractor.domain.SizeFactoryConstants.SIZE_INDEX_1_1_2;
 import static com.marksandspencer.extractor.domain.SizeFactoryConstants.SIZE_INDEX_1_2_1;
@@ -185,7 +185,7 @@ public class SizeFactory {
 		return sizeDescription(
 				LANG_EN,
 				SIZE_DESCRIPTION_1_1_1_1,
-				SIZE_ID_1_1_1_1
+				SIZE_DESCRIPTION_ID_1_1_1_1
 		);
 	}
 
@@ -193,7 +193,7 @@ public class SizeFactory {
 		return sizeDescription(
 				LANG_FR,
 				SIZE_DESCRIPTION_1_1_1_2,
-				SIZE_ID_1_1_1_2
+				SIZE_DESCRIPTION_ID_1_1_1_2
 		);
 	}
 
@@ -201,7 +201,7 @@ public class SizeFactory {
 		return sizeDescription(
 				LANG_EN,
 				SIZE_DESCRIPTION_1_1_2_1,
-				SIZE_ID_1_1_2_1
+				SIZE_DESCRIPTION_ID_1_1_2_1
 		);
 	}
 
@@ -209,7 +209,7 @@ public class SizeFactory {
 		return sizeDescription(
 				LANG_EN,
 				SIZE_DESCRIPTION_1_2_1_1,
-				SIZE_ID_1_2_1_1
+				SIZE_DESCRIPTION_ID_1_2_1_1
 		);
 	}
 
@@ -217,7 +217,7 @@ public class SizeFactory {
 		return sizeDescription(
 				LANG_EN,
 				SIZE_DESCRIPTION_2_1_1_1,
-				SIZE_ID_2_1_1_1
+				SIZE_DESCRIPTION_ID_2_1_1_1
 		);
 	}
 

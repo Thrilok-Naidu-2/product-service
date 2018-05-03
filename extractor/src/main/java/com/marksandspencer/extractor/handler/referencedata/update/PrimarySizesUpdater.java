@@ -1,7 +1,7 @@
 package com.marksandspencer.extractor.handler.referencedata.update;
 
 import com.marksandspencer.extractor.domain.persistence.referencedata.PrimarySizeCategory;
-import com.marksandspencer.extractor.repository.PrimarySizeRepository;
+import com.marksandspencer.extractor.repository.referencedata.PrimarySizeRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 

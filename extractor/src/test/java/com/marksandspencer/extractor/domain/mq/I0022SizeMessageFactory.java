@@ -22,11 +22,11 @@ import static com.marksandspencer.extractor.domain.SizeFactoryConstants.SIZE_DES
 import static com.marksandspencer.extractor.domain.SizeFactoryConstants.SIZE_DESCRIPTION_1_1_2_1;
 import static com.marksandspencer.extractor.domain.SizeFactoryConstants.SIZE_DESCRIPTION_1_2_1_1;
 import static com.marksandspencer.extractor.domain.SizeFactoryConstants.SIZE_DESCRIPTION_2_1_1_1;
-import static com.marksandspencer.extractor.domain.SizeFactoryConstants.SIZE_ID_1_1_1_1;
-import static com.marksandspencer.extractor.domain.SizeFactoryConstants.SIZE_ID_1_1_1_2;
-import static com.marksandspencer.extractor.domain.SizeFactoryConstants.SIZE_ID_1_1_2_1;
-import static com.marksandspencer.extractor.domain.SizeFactoryConstants.SIZE_ID_1_2_1_1;
-import static com.marksandspencer.extractor.domain.SizeFactoryConstants.SIZE_ID_2_1_1_1;
+import static com.marksandspencer.extractor.domain.SizeFactoryConstants.SIZE_DESCRIPTION_ID_1_1_1_1;
+import static com.marksandspencer.extractor.domain.SizeFactoryConstants.SIZE_DESCRIPTION_ID_1_1_1_2;
+import static com.marksandspencer.extractor.domain.SizeFactoryConstants.SIZE_DESCRIPTION_ID_1_1_2_1;
+import static com.marksandspencer.extractor.domain.SizeFactoryConstants.SIZE_DESCRIPTION_ID_1_2_1_1;
+import static com.marksandspencer.extractor.domain.SizeFactoryConstants.SIZE_DESCRIPTION_ID_2_1_1_1;
 import static com.marksandspencer.extractor.domain.SizeFactoryConstants.SIZE_INDEX_1_1_1;
 import static com.marksandspencer.extractor.domain.SizeFactoryConstants.SIZE_INDEX_1_1_2;
 import static com.marksandspencer.extractor.domain.SizeFactoryConstants.SIZE_INDEX_1_2_1;
@@ -80,12 +80,12 @@ public class I0022SizeMessageFactory {
 										i0022_nodeValueDescription(
 												LANG_EN,
 												SIZE_DESCRIPTION_1_1_1_1,
-												SIZE_ID_1_1_1_1
+												SIZE_DESCRIPTION_ID_1_1_1_1
 										),
 										i0022_nodeValueDescription(
 												LANG_FR,
 												SIZE_DESCRIPTION_1_1_1_2,
-												SIZE_ID_1_1_1_2
+												SIZE_DESCRIPTION_ID_1_1_1_2
 										)
 								),
 								i0022_nodeValue(
@@ -94,7 +94,7 @@ public class I0022SizeMessageFactory {
 										i0022_nodeValueDescription(
 												LANG_EN,
 												SIZE_DESCRIPTION_1_1_2_1,
-												SIZE_ID_1_1_2_1
+												SIZE_DESCRIPTION_ID_1_1_2_1
 										)
 								)
 						),
@@ -109,7 +109,7 @@ public class I0022SizeMessageFactory {
 										i0022_nodeValueDescription(
 												LANG_EN,
 												SIZE_DESCRIPTION_1_2_1_1,
-												SIZE_ID_1_2_1_1
+												SIZE_DESCRIPTION_ID_1_2_1_1
 										)
 								)
 						)
@@ -136,7 +136,7 @@ public class I0022SizeMessageFactory {
 										i0022_nodeValueDescription(
 												LANG_EN,
 												SIZE_DESCRIPTION_2_1_1_1,
-												SIZE_ID_2_1_1_1
+												SIZE_DESCRIPTION_ID_2_1_1_1
 										)
 								)
 						)
