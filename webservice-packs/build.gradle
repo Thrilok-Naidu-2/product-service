@@ -1,4 +1,7 @@
 //Product-Pack-Service-gradle
+plugins {
+    id "org.sonarqube" version "2.6.2"
+}
 
 mainClassName = "com.marksandspencer.pack.Application"
 
@@ -24,7 +27,7 @@ dependencies {
     compile "ch.qos.logback:logback-access:1.2.1"
     compile "org.javers:javers-core:3.1.0"
     compile "org.apache.httpcomponents:httpclient:4.5.2"
-    compile "com.marksandspencer:common-utils:0.5"
+    compile "com.marksandspencer:common-utils:1.0.6"
     compile "org.codehaus.janino:janino:3.0.7"
 
     testCompile "org.springframework.boot:spring-boot-starter-test"

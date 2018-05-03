@@ -1,6 +1,6 @@
 package com.marksandspencer.extractor.mq;
 
-import com.marksandspencer.extractor.handler.referencedata.I0022MessageProcessor;
+import com.marksandspencer.extractor.handler.referencedata.message.I0022MessageProcessor;
 import com.marksandspencer.extractor.logging.Tracer;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;

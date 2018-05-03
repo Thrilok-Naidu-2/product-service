@@ -61,7 +61,8 @@ public class I0016ValidateParserTest {
 	 * "merchandiseCat",
 	 * "hierarchyLevel8",
 	 * "status",
-	 * "tax"
+	 * "tax",
+	 * "hierarchies"
 	 * ]
 	 *
 	 * @throws IOException
@@ -103,6 +104,8 @@ public class I0016ValidateParserTest {
 		assertEquals(LoggingConstants.STRING_NOT_DEFINED, product.getMerchandiseCat());
 		assertEquals(LoggingConstants.STRING_NOT_DEFINED, product.getHierarchyLevel8());
 		assertEquals(LoggingConstants.STRING_NOT_DEFINED, product.getAssortmentListType().value());
+		assertEquals(LoggingConstants.STRING_NOT_DEFINED, product.getHierarchies().getMerchandising());
+		assertEquals(LoggingConstants.STRING_NOT_DEFINED, product.getHierarchies().getProduct());
 
 		final ProcessingReport result = validationJsonUtils.getJsonValidationReport(product);
 		assertTrue(getReportResponse(result), result.isSuccess());

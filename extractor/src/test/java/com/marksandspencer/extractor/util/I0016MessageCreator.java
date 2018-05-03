@@ -116,6 +116,7 @@ public class I0016MessageCreator {
         I0016Message.HierarchyLevel hierarchyLevel = new I0016Message.HierarchyLevel();
         hierarchyLevel.setHierarchyNode("G8-T0441V");
         hierarchyLevel.setHierarchyLevel("08");
+        hierarchyLevel.setHierarchyID("MS");
         article.setHierarchyLevel(Collections.singletonList(hierarchyLevel));
         article.setSeason(createSeasons());
         article.setPeriodIndicator("M");
