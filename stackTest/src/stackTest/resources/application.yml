@@ -15,6 +15,7 @@ mq:
   queueManager2: AZMQES02
   channel: CONNECT.SVRCONN
   port: 9414
+  queue: MS_AZ.ARTICLE_DISTR_CDF_I0016.ERQ
 wait:
   time: 15
 ---

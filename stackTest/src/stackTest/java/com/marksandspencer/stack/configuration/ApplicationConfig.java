@@ -45,7 +45,7 @@ public class ApplicationConfig {
 	@Value("${mq.broker1}")
 	private String defaultBrokerUrl1;
 
-	@Value("${mq.broker1}")
+	@Value("${mq.broker2}")
 	private String defaultBrokerUrl2;
 
 	@Value("${mq.queueManager1}")
@@ -146,7 +146,7 @@ public class ApplicationConfig {
 	@Bean("jmsTemplate2")
 	public JmsTemplate jmsTemplate2() throws JMSException {
 		final JmsTemplate template = new JmsTemplate();
-		template.setConnectionFactory(connectionFactory1());
+		template.setConnectionFactory(connectionFactory2());
 		template.setDefaultDestinationName(mqQueue);
 		return template;
 	}
