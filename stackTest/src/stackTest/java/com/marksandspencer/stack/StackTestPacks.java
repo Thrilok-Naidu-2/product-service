@@ -64,7 +64,10 @@ public class StackTestPacks {
     private ApplicationConfig applicationConfig;
 
     @Autowired
-    private JmsTemplate jmsTemplate;
+    private JmsTemplate jmsTemplate1;
+
+    @Autowired
+    private JmsTemplate jmsTemplate2;
 
     @Autowired
     private ProductPackRepository productPackRepository;
@@ -94,17 +97,31 @@ public class StackTestPacks {
     }
 
     @Test
-    public void shouldGetProductPackWhenMessageIsPushedToMQ() throws Exception {
+    public void shouldGetProductPackWhenMessageIsPushedToMQ1() throws Exception {
         useXmlFromFile(MESSAGE_XML_FILENAME);
         expectPackFromFile(EXPECTED_RESULT_PACK_JSON_FILENAME);
 
         assertExpectedPackNotInDatabase();
 
-        sendToMQ();
-        pollRequests(PACK_PATH_ID + "?" + FIELD_ID + "=" + expectedProductId);
+        sendToMQ1();
+        pollRequests(PACK_PATH_ID + "?"+ FIELD_ID +"=" + expectedId);
 
         assertResponseAsExpected();
     }
+    @Test
+    public void shouldGetProductPackWhenMessageIsPushedToMQ2() throws Exception {
+        useXmlFromFile(MESSAGE_XML_FILENAME);
+        expectPackFromFile(EXPECTED_RESULT_PACK_JSON_FILENAME);
+
+        assertExpectedPackNotInDatabase();
+
+        sendToMQ2();
+        pollRequests(PACK_PATH_ID + "?"+ FIELD_ID +"=" + expectedId);
+
+
+        assertResponseAsExpected();
+    }
+
 
     private void expectFromFile(final String fileName) {
         expected = getJsonFromFile(fileName);
@@ -119,10 +136,15 @@ public class StackTestPacks {
         document = getDocumentFromFile(fileName);
     }
 
-    private void sendToMQ() throws TransformerException {
+    private void sendToMQ1() throws TransformerException {
         final String message = serialize(document);
-        jmsTemplate.send(session -> session.createTextMessage(message));
+        jmsTemplate1.send(session -> session.createTextMessage(message));
     }
+    private void sendToMQ2() throws TransformerException {
+        final String message = serialize(document);
+        jmsTemplate2.send(session -> session.createTextMessage(message));
+    }
+
 
     private void pollRequests(final String path) throws InterruptedException, AuthenticationException, IOException {
         Instant start = getCurrentTime();
@@ -145,7 +167,9 @@ public class StackTestPacks {
     }
 
     private String getProductId() {
-        return expected.get(PACKS).get(0).get(FIELD_ID).asText();
+
+        return expected.get("packs").get(0).get(FIELD_ID).asText();
+
     }
 
     private void sendRequest(final String path) throws AuthenticationException, IOException {
@@ -170,6 +194,11 @@ public class StackTestPacks {
 
     private boolean isResponseStatusSuccess() {
         return response.getStatusLine().getStatusCode() == HttpStatus.OK.value();
+    }
+
+
+    private String getPackId() {
+        return expected.get("packs").get(0).get(PACK_ID).asText();
     }
 
     private void assertExpectedPackNotInDatabase() {

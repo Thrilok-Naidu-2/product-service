@@ -59,7 +59,10 @@ public class StackTest {
     private ApplicationConfig applicationConfig;
 
     @Autowired
-    private JmsTemplate jmsTemplate;
+    private JmsTemplate jmsTemplate1;
+
+    @Autowired
+    private JmsTemplate jmsTemplate2;
 
     @Autowired
     private ProductRepository productRepository;
@@ -88,13 +91,26 @@ public class StackTest {
     }
 
     @Test
-    public void shouldGetProductWhenMessageIsPushedToMQ() throws Exception {
+    public void shouldGetProductWhenMessageIsPushedToMQ1() throws Exception {
         useXmlFromFile(MESSAGE_XML_FILENAME);
         expectFromFile(EXPECTED_RESULT_JSON_FILENAME);
 
         assertExpectedNotInDatabase();
 
-        sendToMQ();
+        sendToMQ1();
+        pollRequests(PATH_ID + expectedId);
+
+        assertResponseAsExpected();
+    }
+
+    @Test
+    public void shouldGetProductWhenMessageIsPushedToMQ2() throws Exception {
+        useXmlFromFile(MESSAGE_XML_FILENAME);
+        expectFromFile(EXPECTED_RESULT_JSON_FILENAME);
+
+        assertExpectedNotInDatabase();
+
+        sendToMQ2();
         pollRequests(PATH_ID + expectedId);
 
         assertResponseAsExpected();
@@ -109,9 +125,14 @@ public class StackTest {
         document = getDocumentFromFile(fileName);
     }
 
-    private void sendToMQ() throws TransformerException {
+    private void sendToMQ1() throws TransformerException {
         final String message = serialize(document);
-        jmsTemplate.send(session -> session.createTextMessage(message));
+        jmsTemplate1.send(session -> session.createTextMessage(message));
+    }
+
+    private void sendToMQ2() throws TransformerException {
+        final String message = serialize(document);
+        jmsTemplate2.send(session -> session.createTextMessage(message));
     }
 
     private void pollRequests(final String path) throws InterruptedException, AuthenticationException, IOException {
