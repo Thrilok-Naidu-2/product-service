@@ -38,7 +38,7 @@ public class I0016MessageCreator {
 
     private static final String DIS = "DIS";
 
-    private static final String VENDOR_NO = "M00091";
+    private static final String VENDOR_NO = "M00092";
 
     private static final String FACTORY_NO = "1000004092";
 
@@ -124,7 +124,6 @@ public class I0016MessageCreator {
         article.setSite(createValidDemandPlanningList());
         article.setCommodityCode("1904101000");
         article.setCreatedOn(CREATED_ON);
-        article.setVendorList(createValidVendorList());
         return article;
     }
 

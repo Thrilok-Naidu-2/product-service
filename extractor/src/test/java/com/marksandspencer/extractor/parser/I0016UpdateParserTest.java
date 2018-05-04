@@ -1970,6 +1970,24 @@ public class I0016UpdateParserTest {
 				.forEach(org.junit.Assert::assertTrue);
 	}
 
+	@Test
+	public void shouldSetSuppliersFromParentArticleVendorListForVariantArticle() {
+		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
+		//Creating Parent Article
+		final I0016Message.Article parentArticle = I0016MessageCreator.createBareMinimumArticle("000000000021200085");
+		parentArticle.setArticleCategory("00");
+		//Setting vendor list for the parent article
+		final List<I0016Message.Vendor> vendorListParentArticle = I0016MessageCreator.createValidVendorList();
+		parentArticle.setVendorList(vendorListParentArticle);
+		sapMessage.getPayload().getArticleHeader().getArticle().add(parentArticle);
+		//Setting vendor list for the variant article
+		final List<I0016Message.Vendor> vendorListVariantArticle = I0016MessageCreator.createFactoryListSetTrue();
+		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setVendorList(vendorListVariantArticle);
+		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
+		//Assert suppliers for a variant product is the union of the generic article suppliers and any variant one.
+		assertEquals(6, resultProductList.get(0).getSuppliers().size());
+	}
+
 
 	@Test
 	public void shouldSetPackIdForProduct() {

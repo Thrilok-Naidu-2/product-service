@@ -36,11 +36,14 @@ import org.springframework.stereotype.Component;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Optional;
 import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
 import static com.marksandspencer.utils.datetime.DateParserUtils.formatDate;
 import static com.marksandspencer.utils.xstream.CommonUtils.notEmptyCollection;
@@ -106,7 +109,7 @@ public class I0016UpdateParser {
             product.setFreshChilled(freshChilled);
             product.setColours(colourList);
             product.setLegacySize(legacySize);
-            product.setSuppliers(createSuppliers(article));
+            product.setSuppliers(createSuppliers(message, article, product.getProductCategory()));
             product.setPack(productPacks);
             product.setProperties(createProductProperties(article));
             // validate
@@ -1063,10 +1066,35 @@ public class I0016UpdateParser {
         return StringUtils.isBlank(article.getPrimSizeRange()) &&  StringUtils.isBlank(article.getPrimarySizeIndex())  && StringUtils.isBlank(article.getSecSizeRange()) && StringUtils.isBlank(article.getSecondarySizeIndex());
     }
 
-    private List<Supplier> createSuppliers(final I0016Message.Article article) {
-        final List<I0016Message.Vendor> vendorList = article.getVendorList();
+    private List<Supplier> createSuppliers(final I0016Message message, final I0016Message.Article article, ProductEnums.ProductCategory productCategory) {
+        List<Supplier> suppliers;
+        //Suppliers for a variant product is the union of the generic article suppliers and any variant ones.
+        if (ProductEnums.ProductCategory.VARIANT_ART.equals(productCategory)) {
+            List<Supplier> suppliersGenericLevel = Collections.emptyList();
+            List<Supplier> suppliersVariantLevel;
+            Optional<I0016Message.Article> parentArticle = getParentArticle(message);
+            if (parentArticle.isPresent()) {
+                suppliersGenericLevel = getSuppliersFromVendorList(parentArticle.get().getVendorList());
+            }
+            suppliersVariantLevel = getSuppliersFromVendorList(article.getVendorList());
+            suppliers = Stream.concat(suppliersGenericLevel.stream(), suppliersVariantLevel.stream()).distinct().collect(Collectors.toList());
+        } else {
+            suppliers = getSuppliersFromVendorList(article.getVendorList());
+        }
+        return suppliers.isEmpty() ? null : suppliers;
+    }
+
+    private Optional<I0016Message.Article> getParentArticle(final I0016Message message) {
+        return message.getPayload().getArticleHeader().getArticle().stream().filter(article -> isParentArticle(message.getPayload().getArticleHeader().getParentArticleNo(), article)).findFirst();
+    }
+
+    private boolean isParentArticle(String parentArticleNo, final I0016Message.Article article) {
+        return parentArticleNo != null && parentArticleNo.equalsIgnoreCase(article.getArticleNo());
+    }
+
+    private List<Supplier> getSuppliersFromVendorList(final List<I0016Message.Vendor> vendorList) {
         if (vendorList == null || vendorList.isEmpty()) {
-            return null;
+            return Collections.emptyList();
         }
         //Group vendorList by vendorID
         final Map<String, List<I0016Message.Vendor>> map = vendorList.stream()
@@ -1074,8 +1102,7 @@ public class I0016UpdateParser {
                 .filter(vendor -> isNotBlank(vendor.getVendorNo()))
                 .collect(Collectors.groupingBy(vendor -> vendor.getVendorNo().trim()));
 
-        return map.isEmpty() ? null : map.values().stream().map(this::parseSupplier).collect(Collectors.toList());
-
+        return map.isEmpty() ? Collections.emptyList() : map.values().stream().map(this::parseSupplier).collect(Collectors.toList());
     }
 
     private Supplier parseSupplier(final List<I0016Message.Vendor> vendorList) {
