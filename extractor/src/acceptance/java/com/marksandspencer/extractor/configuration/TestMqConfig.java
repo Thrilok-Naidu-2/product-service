@@ -24,10 +24,9 @@ public class TestMqConfig {
 	}
 
 	@Bean
-	public DefaultJmsListenerContainerFactory defaultJmsListenerContainerFactory(PlatformTransactionManager transactionManager, ConnectionFactory connectionFactory) {
+	public DefaultJmsListenerContainerFactory defaultJmsListenerContainerFactory1(ConnectionFactory connectionFactory) {
 		DefaultJmsListenerContainerFactory factory = new DefaultJmsListenerContainerFactory();
 		factory.setConnectionFactory(connectionFactory);
-		factory.setTransactionManager(transactionManager);
 		factory.setConcurrency("5-10");
 		factory.setSessionAcknowledgeMode(Session.CLIENT_ACKNOWLEDGE);
 		factory.setSessionTransacted(true);
@@ -35,7 +34,7 @@ public class TestMqConfig {
 	}
 
 	@Bean
-	public JmsTemplate jmsTemplate(ConnectionFactory connectionFactory) {
+	public JmsTemplate jmsTemplate1(ConnectionFactory connectionFactory) {
 		JmsTemplate jmsTemplate = new JmsTemplate(connectionFactory);
 		return jmsTemplate;
 	}

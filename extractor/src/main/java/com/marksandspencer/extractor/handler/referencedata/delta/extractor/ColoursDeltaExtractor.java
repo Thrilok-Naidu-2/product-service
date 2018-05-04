@@ -4,6 +4,8 @@ import com.marksandspencer.extractor.domain.persistence.referencedata.Colour;
 import com.marksandspencer.extractor.domain.persistence.referencedata.ColourGroup;
 import com.marksandspencer.extractor.domain.referencedata.delta.ColoursDelta;
 import com.marksandspencer.extractor.handler.referencedata.lookup.extractor.ColoursLookupDataExtractor;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Component;
 
 import java.util.List;
@@ -14,6 +16,8 @@ import static com.marksandspencer.extractor.handler.referencedata.delta.extracto
 
 @Component
 public class ColoursDeltaExtractor {
+
+	private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
 	private final ColoursLookupDataExtractor lookupDataExtractor;
 
@@ -33,7 +37,11 @@ public class ColoursDeltaExtractor {
 
 		Map<String, Colour> changed = extractChangedColours(currentColours, newColours);
 
-		return new ColoursDelta(added, removed, changed);
+		ColoursDelta delta = new ColoursDelta(added, removed, changed);
+
+		logger.info("Colours delta: " + delta);
+
+		return delta;
 	}
 
 	private Map<String, Colour> extractAddedColours(final Map<String, Colour> currentColours, final Map<String, Colour> newColours) {

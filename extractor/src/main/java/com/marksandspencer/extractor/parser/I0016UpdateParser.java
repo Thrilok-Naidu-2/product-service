@@ -21,11 +21,14 @@ import com.marksandspencer.extractor.domain.persistence.ProductGroups.OrderType;
 import com.marksandspencer.extractor.domain.persistence.ProductRestrictions;
 import com.marksandspencer.extractor.domain.persistence.ProductSeason;
 import com.marksandspencer.extractor.domain.persistence.StoreDisplaySales.DisplayMethod;
+import com.marksandspencer.extractor.domain.persistence.BillOfMaterial;
+import com.marksandspencer.extractor.enums.BomUnitQuantityEnum;
 import com.marksandspencer.extractor.logging.ProductLoggingConstants;
 import com.marksandspencer.extractor.service.ReferenceDataService;
 import com.marksandspencer.helper.product.ParserUtils;
 import com.marksandspencer.utils.logging.LoggingConstants;
 import com.marksandspencer.utils.xstream.CommonUtils;
+import org.apache.commons.collections.CollectionUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -294,6 +297,8 @@ public class I0016UpdateParser {
         product.setStatus((String) commonUtils.requiredShortFieldConversion(article.getCreationStatus(), "CreationStatus"));
         product.setTax(createTax(article));
         product.setHierarchies(createHierarchies(i0016Message, article));
+        product.setBoms(createBillOfMaterials(article));
+
         return product;
     }
 
@@ -1142,4 +1147,35 @@ public class I0016UpdateParser {
         }
         return product;
     }
+
+    private List<BillOfMaterial> createBillOfMaterials(final I0016Message.Article article) {
+
+        List<BillOfMaterial> billOfMaterialsList = null;
+
+        if (! CollectionUtils.isEmpty(article.getBomList())) {
+            billOfMaterialsList = new ArrayList<>();
+            for (final I0016Message.Bom i0016Bom : article.getBomList()) {
+
+                if ( isNotBlank(i0016Bom.getbOMComponentArtNo()) && isNotBlank(i0016Bom.getComponentQty())) {
+                    BillOfMaterial billOfMaterial = new BillOfMaterial();
+                    billOfMaterial.setBomProductId(i0016Bom.getbOMComponentArtNo());
+                    billOfMaterial.setQuantity(Double.parseDouble(i0016Bom.getComponentQty()));
+                    billOfMaterial.setUnitQuantity(parseComponentUom(i0016Bom.getComponentUOM()));
+                    billOfMaterialsList.add(billOfMaterial);
+                }
+            }
+        }
+        return billOfMaterialsList;
+    }
+
+    private BomUnitQuantityEnum parseComponentUom(String componentUom) {
+
+        if (isBlank(componentUom)) {
+            return BomUnitQuantityEnum.EA;
+        }
+        final BomUnitQuantityEnum mappedBomUnitQuantity = ProductConstants.bomUnitQuantityMap.get(trimField(componentUom));
+        return mappedBomUnitQuantity != null ? mappedBomUnitQuantity : BomUnitQuantityEnum.EA;
+
+    }
+
 }

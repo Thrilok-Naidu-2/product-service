@@ -2,7 +2,7 @@ package com.marksandspencer.extractor.cache;
 
 import com.marksandspencer.extractor.domain.persistence.referencedata.SecondarySizeCategory;
 import com.marksandspencer.extractor.factory.ReferenceDataFactory;
-import com.marksandspencer.extractor.repository.SecondarySizeRepository;
+import com.marksandspencer.extractor.repository.referencedata.SecondarySizeRepository;
 import org.junit.runner.RunWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;

@@ -4,7 +4,7 @@ import com.marksandspencer.extractor.cache.ColourCache;
 import com.marksandspencer.extractor.domain.persistence.referencedata.Colour;
 import com.marksandspencer.extractor.domain.persistence.referencedata.ColourGroup;
 import com.marksandspencer.extractor.factory.ReferenceDataFactory;
-import com.marksandspencer.extractor.repository.ColourRepository;
+import com.marksandspencer.extractor.repository.referencedata.ColourRepository;
 import com.netflix.hystrix.Hystrix;
 import org.junit.After;
 import org.junit.AfterClass;
