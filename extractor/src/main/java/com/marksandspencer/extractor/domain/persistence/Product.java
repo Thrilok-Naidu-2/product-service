@@ -71,7 +71,9 @@ import java.util.Map;
 @CompoundIndexes( {
         @CompoundIndex(def = "{'colourCode':1, 'strokeNumber':1}", name = "colourCode_1_strokeNumber_1"),
         @CompoundIndex(def = "{'colourCode':1, 'outletProduct':1, 'strokeNumber':1}", name = "colourCode_1_outletProduct_1_strokeNumber_1"),
-        @CompoundIndex(def = "{'hierarchyLevel8':1, 'outletProduct':1, 'strokeNumber':1}", name = "hierarchyLevel8_1_outletProduct_1_strokeNumber_1")
+        @CompoundIndex(def = "{'hierarchyLevel8':1, 'outletProduct':1, 'strokeNumber':1}", name = "hierarchyLevel8_1_outletProduct_1_strokeNumber_1"),
+        @CompoundIndex(def = "{'legacySize.primarySizeRange':1, 'legacySize.primarySizeIndex':1}", name = "legacySize.primarySizeRange_1_legacySize.primarySizeIndex_1"),
+        @CompoundIndex(def = "{'legacySize.secondarySizeRange':1, 'legacySize.secondarySizeIndex':1}", name = "legacySize.secondarySizeRange_1_legacySize.secondarySizeIndex_1")
         })
 public class Product {
 

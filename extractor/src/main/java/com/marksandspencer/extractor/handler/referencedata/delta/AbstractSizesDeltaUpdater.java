@@ -34,8 +34,7 @@ public abstract class AbstractSizesDeltaUpdater<T extends SizeCategory> implemen
 
 			SizesDelta delta = deltaExtractor.getDelta(currentReferenceData, newReferenceData);
 
-			//TODO: switching off the actual update until the minimum performance tests are finished, to enable review but to ensure bulk update does not cause too much load on prod db, if the code is deployed with other codes in the meantime
-//			productSizesUpdate.accept(delta);
+			productSizesUpdate.accept(delta);
 
 			tracer.end(traceMessage);
 

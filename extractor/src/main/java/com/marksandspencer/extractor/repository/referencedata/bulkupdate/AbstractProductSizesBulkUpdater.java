@@ -55,6 +55,8 @@ public abstract class AbstractProductSizesBulkUpdater extends AbstractProductAtt
 		List<Pair<Query, Update>> operationsToUnsetRemovedSizes = createSizeUnsettingOperations(sizesDelta.getSizesRemoved());
 		updateOperations.addAll(operationsToUnsetRemovedSizes);
 
+		logger.debug("Update operations: " + updateOperations);
+
 		return updateOperations;
 	}
 

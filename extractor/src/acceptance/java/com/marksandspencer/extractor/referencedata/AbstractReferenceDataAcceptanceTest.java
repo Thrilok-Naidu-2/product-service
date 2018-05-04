@@ -46,7 +46,7 @@ import static org.springframework.boot.test.context.SpringBootTest.WebEnvironmen
 @DirtiesContext
 public abstract class AbstractReferenceDataAcceptanceTest<T extends ProductReferenceData> {
 
-    protected static final int MAX_WAIT_FOR_MQ_MESSAGE_PROCESSING = 10000;
+    protected static final int MAX_WAIT_FOR_MQ_MESSAGE_PROCESSING = 30000;
 
     @Autowired
     protected MqListener mqListener;
