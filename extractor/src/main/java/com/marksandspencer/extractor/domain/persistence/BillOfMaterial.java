@@ -2,7 +2,7 @@ package com.marksandspencer.extractor.domain.persistence;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
-import com.marksandspencer.extractor.enums.BillOfMaterialEnums;
+import com.marksandspencer.extractor.enums.BomUnitQuantityEnum;
 import org.apache.commons.lang.builder.EqualsBuilder;
 import org.apache.commons.lang.builder.HashCodeBuilder;
 import org.apache.commons.lang.builder.ToStringBuilder;
@@ -17,7 +17,7 @@ public class BillOfMaterial {
 	private Double quantity;
 
 	@JsonProperty
-	private BillOfMaterialEnums.BomUnitQuantity unitQuantity;
+	private BomUnitQuantityEnum unitQuantity;
 
 	public String getBomProductId() {
 		return bomProductId;
@@ -35,11 +35,11 @@ public class BillOfMaterial {
 		this.quantity = quantity;
 	}
 
-	public BillOfMaterialEnums.BomUnitQuantity getUnitQuantity() {
+	public BomUnitQuantityEnum getUnitQuantity() {
 		return unitQuantity;
 	}
 
-	public void setUnitQuantity(final BillOfMaterialEnums.BomUnitQuantity unitQuantity) {
+	public void setUnitQuantity(final BomUnitQuantityEnum unitQuantity) {
 		this.unitQuantity = unitQuantity;
 	}
 

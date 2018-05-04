@@ -22,7 +22,7 @@ import com.marksandspencer.extractor.domain.persistence.ProductRestrictions;
 import com.marksandspencer.extractor.domain.persistence.ProductSeason;
 import com.marksandspencer.extractor.domain.persistence.StoreDisplaySales.DisplayMethod;
 import com.marksandspencer.extractor.domain.persistence.BillOfMaterial;
-import com.marksandspencer.extractor.enums.BillOfMaterialEnums;
+import com.marksandspencer.extractor.enums.BomUnitQuantityEnum;
 import com.marksandspencer.extractor.logging.ProductLoggingConstants;
 import com.marksandspencer.extractor.service.ReferenceDataService;
 import com.marksandspencer.helper.product.ParserUtils;
@@ -1168,13 +1168,13 @@ public class I0016UpdateParser {
         return billOfMaterialsList;
     }
 
-    private BillOfMaterialEnums.BomUnitQuantity parseComponentUom(String componentUom) {
+    private BomUnitQuantityEnum parseComponentUom(String componentUom) {
 
         if (isBlank(componentUom)) {
-            return BillOfMaterialEnums.BomUnitQuantity.EA;
+            return BomUnitQuantityEnum.EA;
         }
-        final BillOfMaterialEnums.BomUnitQuantity mappedBomUnitQuantity = ProductConstants.bomUnitQuantityMap.get(trimField(componentUom));
-        return mappedBomUnitQuantity != null ? mappedBomUnitQuantity : BillOfMaterialEnums.BomUnitQuantity.EA;
+        final BomUnitQuantityEnum mappedBomUnitQuantity = ProductConstants.bomUnitQuantityMap.get(trimField(componentUom));
+        return mappedBomUnitQuantity != null ? mappedBomUnitQuantity : BomUnitQuantityEnum.EA;
 
     }
 

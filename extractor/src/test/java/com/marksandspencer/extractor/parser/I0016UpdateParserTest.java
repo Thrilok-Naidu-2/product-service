@@ -14,7 +14,7 @@ import com.marksandspencer.extractor.domain.persistence.Tax;
 import com.marksandspencer.extractor.domain.persistence.referencedata.ColourDescription;
 import com.marksandspencer.extractor.domain.persistence.referencedata.Size;
 import com.marksandspencer.extractor.domain.persistence.referencedata.SizeDescription;
-import com.marksandspencer.extractor.enums.BillOfMaterialEnums;
+import com.marksandspencer.extractor.enums.BomUnitQuantityEnum;
 import com.marksandspencer.extractor.service.ReferenceDataService;
 import com.marksandspencer.extractor.util.I0016MessageCreator;
 import com.marksandspencer.utils.logging.LoggingConstants;
@@ -2056,14 +2056,14 @@ public class I0016UpdateParserTest {
 	public void shouldSetBillOfMaterials() {
 		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
 		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
-		assertThat(resultProductList.get(0).getBoms().get(0).getUnitQuantity(), is(BillOfMaterialEnums.BomUnitQuantity.POR));
-		assertThat(resultProductList.get(0).getBoms().get(1).getUnitQuantity(), is(BillOfMaterialEnums.BomUnitQuantity.GR));
-		assertThat(resultProductList.get(0).getBoms().get(2).getUnitQuantity(), is(BillOfMaterialEnums.BomUnitQuantity.P1));
-		assertThat(resultProductList.get(0).getBoms().get(3).getUnitQuantity(), is(BillOfMaterialEnums.BomUnitQuantity.EA));
-		assertThat(resultProductList.get(0).getBoms().get(4).getUnitQuantity(), is(BillOfMaterialEnums.BomUnitQuantity.ML));
-		assertThat(resultProductList.get(0).getBoms().get(5).getUnitQuantity(), is(BillOfMaterialEnums.BomUnitQuantity.ND));
-		assertThat(resultProductList.get(0).getBoms().get(6).getUnitQuantity(), is(BillOfMaterialEnums.BomUnitQuantity.EA));
-		assertThat(resultProductList.get(0).getBoms().get(7).getUnitQuantity(), is(BillOfMaterialEnums.BomUnitQuantity.EA));
+		assertThat(resultProductList.get(0).getBoms().get(0).getUnitQuantity(), is(BomUnitQuantityEnum.POR));
+		assertThat(resultProductList.get(0).getBoms().get(1).getUnitQuantity(), is(BomUnitQuantityEnum.GR));
+		assertThat(resultProductList.get(0).getBoms().get(2).getUnitQuantity(), is(BomUnitQuantityEnum.P1));
+		assertThat(resultProductList.get(0).getBoms().get(3).getUnitQuantity(), is(BomUnitQuantityEnum.EA));
+		assertThat(resultProductList.get(0).getBoms().get(4).getUnitQuantity(), is(BomUnitQuantityEnum.ML));
+		assertThat(resultProductList.get(0).getBoms().get(5).getUnitQuantity(), is(BomUnitQuantityEnum.ND));
+		assertThat(resultProductList.get(0).getBoms().get(6).getUnitQuantity(), is(BomUnitQuantityEnum.EA));
+		assertThat(resultProductList.get(0).getBoms().get(7).getUnitQuantity(), is(BomUnitQuantityEnum.EA));
 	}
 
 	@Test()
