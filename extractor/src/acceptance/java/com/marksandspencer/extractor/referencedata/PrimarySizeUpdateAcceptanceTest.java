@@ -48,7 +48,7 @@ public class PrimarySizeUpdateAcceptanceTest extends AbstractReferenceDataUpdate
 	}
 
 	@Test
-	public void productParserShouldUseNewPrimarySizeValuesThatChangedByNewI0022Message() throws Exception {
+	public void shouldUpdateProductPrimarySizesForChangedReferenceData() throws Exception {
 		//Setting the scene with default values
 		sendAndAssertReferenceDataMessage(I0022_PRIMARY_SIZE_DEFAULT, RESULT_PRIMARY_SIZE_DEFAULT);
 
@@ -59,6 +59,7 @@ public class PrimarySizeUpdateAcceptanceTest extends AbstractReferenceDataUpdate
 		//Sending the new values in new reference data message
 		sendAndAssertReferenceDataMessage(I0022_PRIMARY_SIZE_CHANGED_DESCRIPTION, RESULT_PRIMARY_SIZE_CHANGED_DESCRIPTION);
 
+		//Updated by bulk update
 		assertPrimarySizeDescriptionForDefaultProduct(CHANGED_SIZE_POSITION, CHANGED_SIZE_DESCRIPTION);
 	}
 

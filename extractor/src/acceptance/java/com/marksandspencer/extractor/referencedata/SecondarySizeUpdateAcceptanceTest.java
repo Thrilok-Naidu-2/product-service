@@ -48,7 +48,7 @@ public class SecondarySizeUpdateAcceptanceTest extends AbstractReferenceDataUpda
 	}
 
 	@Test
-	public void productParserShouldUseNewSecondarySizeValuesThatChangedByNewI0022Message() throws Exception {
+	public void shouldUpdateProductSecondarySizesForChangedReferenceData() throws Exception {
 		//Setting the scene with default values
 		sendAndAssertReferenceDataMessage(I0022_SECONDARY_SIZE_DEFAULT, RESULT_SECONDARY_SIZE_DEFAULT);
 
@@ -59,6 +59,7 @@ public class SecondarySizeUpdateAcceptanceTest extends AbstractReferenceDataUpda
 		//Sending the new values in new reference data message
 		sendAndAssertReferenceDataMessage(I0022_SECONDARY_SIZE_CHANGED_DESCRIPTION, RESULT_SECONDARY_SIZE_CHANGED_DESCRIPTION);
 
+		//Updated by bulk update
 		assertSecondarySizeDescriptionForDefaultProduct(CHANGED_SIZE_POSITION, CHANGED_SIZE_DESCRIPTION);
 	}
 
