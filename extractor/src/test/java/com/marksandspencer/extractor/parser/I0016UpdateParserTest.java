@@ -14,6 +14,7 @@ import com.marksandspencer.extractor.domain.persistence.Tax;
 import com.marksandspencer.extractor.domain.persistence.referencedata.ColourDescription;
 import com.marksandspencer.extractor.domain.persistence.referencedata.Size;
 import com.marksandspencer.extractor.domain.persistence.referencedata.SizeDescription;
+import com.marksandspencer.extractor.enums.BomUnitQuantityEnum;
 import com.marksandspencer.extractor.service.ReferenceDataService;
 import com.marksandspencer.extractor.util.I0016MessageCreator;
 import com.marksandspencer.utils.logging.LoggingConstants;
@@ -29,6 +30,7 @@ import java.time.Instant;
 import java.time.LocalDate;
 import java.time.Month;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 
@@ -1844,6 +1846,28 @@ public class I0016UpdateParserTest {
 		assertThat(colour.getDescriptions().get(1).getLanguage(), is(LANGUAGE_FR));
 	}
 
+	/**
+	 * It is required to set the color code in the colour attribute even if there is no related color description.
+	 * This is used e.g. by reference data bulk update when missing reference data for colour code becomes available.
+	 */
+	@Test
+	public void shouldSetColourCodeEvenIfNoDescriptionFound() {
+		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
+		final I0016Message.Article article = sapMessage.getPayload().getArticleHeader().getArticle().get(0);
+		article.setColourCode(COLOUR_CODE);
+
+		when(referenceDataService.getColour(anyString())).thenReturn(null);
+
+		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
+		final Colour colour = resultProductList.get(0).getColours().get(0);
+
+		assertThat(colour.getChart(), is(ProductEnums.ColourChart.MANDS));
+		assertThat(colour.getCode(), is(COLOUR_CODE));
+		assertThat(colour.getDescriptions().size(), is(1));
+		assertThat(colour.getDescriptions().get(0).getDescription(), is(STRING_NOT_DEFINED));
+		assertThat(colour.getDescriptions().get(0).getLanguage(), is(LANGUAGE_EN));
+	}
+
 	@Test
 	public void shouldNotSetLegacySizeIfAllAttributesNotAvailable() {
 		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
@@ -2067,4 +2091,33 @@ public class I0016UpdateParserTest {
         assertThat(resultProductList.get(0).getHierarchies().getProduct(), is(expectedProduct));
 
     }
+
+	@Test()
+	public void shouldSetBillOfMaterials() {
+		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
+		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
+		assertThat(resultProductList.get(0).getBoms().get(0).getUnitQuantity(), is(BomUnitQuantityEnum.POR));
+		assertThat(resultProductList.get(0).getBoms().get(1).getUnitQuantity(), is(BomUnitQuantityEnum.GR));
+		assertThat(resultProductList.get(0).getBoms().get(2).getUnitQuantity(), is(BomUnitQuantityEnum.P1));
+		assertThat(resultProductList.get(0).getBoms().get(3).getUnitQuantity(), is(BomUnitQuantityEnum.EA));
+		assertThat(resultProductList.get(0).getBoms().get(4).getUnitQuantity(), is(BomUnitQuantityEnum.ML));
+		assertThat(resultProductList.get(0).getBoms().get(5).getUnitQuantity(), is(BomUnitQuantityEnum.ND));
+		assertThat(resultProductList.get(0).getBoms().get(6).getUnitQuantity(), is(BomUnitQuantityEnum.EA));
+		assertThat(resultProductList.get(0).getBoms().get(7).getUnitQuantity(), is(BomUnitQuantityEnum.EA));
+	}
+
+	@Test()
+	public void shouldNotSetBillOfMaterialsForEmptyBOMComponentArtNoAndEmptyComponentQty() {
+		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
+		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
+		assertEquals(8, resultProductList.get(0).getBoms().size());
+	}
+
+	@Test(expected = NumberFormatException.class)
+	public void shouldThrowNumberFormatExceptionForInvalidComponentQty() {
+		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
+		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setBomList(Arrays.asList(new I0016Message.Bom("000000000060064573", "8W", "GR")));
+		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
+		assertEquals(8, resultProductList.get(0).getBoms().size());
+	}
 }

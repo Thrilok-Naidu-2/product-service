@@ -3,7 +3,7 @@ package com.marksandspencer.extractor.referencedata;
 
 import com.marksandspencer.extractor.domain.persistence.Product;
 import com.marksandspencer.extractor.domain.persistence.referencedata.PrimarySizeCategory;
-import com.marksandspencer.extractor.repository.PrimarySizeRepository;
+import com.marksandspencer.extractor.repository.referencedata.PrimarySizeRepository;
 import org.junit.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.autoconfigure.EnableAutoConfiguration;
@@ -48,7 +48,7 @@ public class PrimarySizeUpdateAcceptanceTest extends AbstractReferenceDataUpdate
 	}
 
 	@Test
-	public void productParserShouldUseNewPrimarySizeValuesThatChangedByNewI0022Message() throws Exception {
+	public void shouldUpdateProductPrimarySizesForChangedReferenceData() throws Exception {
 		//Setting the scene with default values
 		sendAndAssertReferenceDataMessage(I0022_PRIMARY_SIZE_DEFAULT, RESULT_PRIMARY_SIZE_DEFAULT);
 
@@ -59,12 +59,7 @@ public class PrimarySizeUpdateAcceptanceTest extends AbstractReferenceDataUpdate
 		//Sending the new values in new reference data message
 		sendAndAssertReferenceDataMessage(I0022_PRIMARY_SIZE_CHANGED_DESCRIPTION, RESULT_PRIMARY_SIZE_CHANGED_DESCRIPTION);
 
-		//Product should not be updated yet
-		assertPrimarySizeDescriptionForDefaultProduct(DEFAULT_SIZE_POSITION, DEFAULT_SIZE_DESCRIPTION);
-
-		//But should be updated when processing the next product message
-		sendProductMessage(I0016_PRODUCT_DEFAULT);
-
+		//Updated by bulk update
 		assertPrimarySizeDescriptionForDefaultProduct(CHANGED_SIZE_POSITION, CHANGED_SIZE_DESCRIPTION);
 	}
 

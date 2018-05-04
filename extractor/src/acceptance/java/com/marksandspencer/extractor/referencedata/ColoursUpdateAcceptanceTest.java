@@ -6,7 +6,7 @@ import com.marksandspencer.extractor.domain.persistence.ColourDescription;
 import com.marksandspencer.extractor.domain.persistence.Product;
 import com.marksandspencer.extractor.domain.persistence.ProductEnums;
 import com.marksandspencer.extractor.domain.persistence.referencedata.ColourGroup;
-import com.marksandspencer.extractor.repository.ColourRepository;
+import com.marksandspencer.extractor.repository.referencedata.ColourRepository;
 import org.junit.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.autoconfigure.EnableAutoConfiguration;
@@ -51,7 +51,7 @@ public class ColoursUpdateAcceptanceTest extends AbstractReferenceDataUpdateAcce
 	}
 
 	@Test
-	public void productParserShouldUseNewColourValuesThatChangedByNewI0022Message() throws Exception {
+	public void shouldUpdateProductColoursForChangedReferenceData() throws Exception {
 		//Setting the scene with default values
 		sendAndAssertColourMessage(I0022_COLOUR_DEFAULT, RESULT_COLOUR_DEFAULT);
 
@@ -62,12 +62,7 @@ public class ColoursUpdateAcceptanceTest extends AbstractReferenceDataUpdateAcce
 		//Sending the new colour values in new colour message
 		sendAndAssertColourMessage(I0022_COLOUR_CHANGED_DESCRIPTION, RESULT_COLOUR_CHANGED_DESCRIPTION);
 
-		//Product should not be updated yet
-		assertColourDescriptionForDefaultProduct(DEFAULT_COLOUR_DESCRIPTION);
-
-		//But should be updated when processing the next product message
-		sendProductMessage(I0016_PRODUCT_DEFAULT);
-
+		//Updated by bulk update
 		assertColourDescriptionForDefaultProduct(CHANGED_COLOUR_DESCRIPTION);
 	}
 

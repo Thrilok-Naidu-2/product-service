@@ -1,4 +1,4 @@
-package com.marksandspencer.extractor.repository;
+package com.marksandspencer.extractor.repository.referencedata;
 
 import com.marksandspencer.extractor.domain.persistence.referencedata.ColourGroup;
 import org.springframework.data.mongodb.repository.MongoRepository;
