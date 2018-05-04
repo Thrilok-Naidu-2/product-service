@@ -44,9 +44,11 @@ eventhub:
 
 mq:
   host1: dev-eun-mqqm-es-pip-0001.northeurope.cloudapp.azure.com
+  host2: dev-eun-mqqm-es-pip-0002.northeurope.cloudapp.azure.com
   port: 9414
   queue: MS_AZ.SAP_REF_DATA_I022.ERQ
   queue-manager1: AZMQES01
+  queue-manager2: AZMQES02
   channel: CONNECT.SVRCONN
   username: admin
   receive-timeout: 10000
@@ -55,7 +57,7 @@ parser:
   I0016:
     itemIdHierarchyLevel: "08"
 server:
-  port: 8080
+  port: 8083
 
 ---
 spring:
@@ -141,7 +143,7 @@ mq:
   queue-manager1: AZMQES01
   queue-manager2: AZMQES02
   port: 9414
-  queue: MS_AZ.COST_PRICE_I0152.ERQ
+  queue: MS_AZ.SAP_REF_DATA_I022.ERQ
 ---
 spring:
   profiles: prod
