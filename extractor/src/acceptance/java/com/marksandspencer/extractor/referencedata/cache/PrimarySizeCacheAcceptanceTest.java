@@ -1,4 +1,4 @@
-package com.marksandspencer.extractor.referencedata;
+package com.marksandspencer.extractor.referencedata.cache;
 
 import com.marksandspencer.extractor.cache.PrimarySizeCache;
 import com.marksandspencer.extractor.domain.persistence.referencedata.PrimarySizeCategory;

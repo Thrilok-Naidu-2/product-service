@@ -1,4 +1,4 @@
-package com.marksandspencer.extractor.referencedata;
+package com.marksandspencer.extractor.referencedata.update;
 
 
 import com.marksandspencer.extractor.domain.persistence.Product;
