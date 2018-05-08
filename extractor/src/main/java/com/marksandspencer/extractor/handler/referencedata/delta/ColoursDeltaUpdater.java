@@ -38,8 +38,7 @@ public class ColoursDeltaUpdater implements ReferenceDataDeltaUpdater<ColourGrou
 
 			ColoursDelta delta = deltaExtractor.getDelta(currentReferenceData, newReferenceData);
 
-			//TODO: switching off the actual update until the minimum performance tests are finished, to enable review but to ensure bulk update does not cause too much load on prod db, if the code is deployed with other codes in the meantime
-//			productRepository.updateProductColours(delta);
+			productRepository.updateProductColours(delta);
 
 			tracer.end(traceMessage);
 

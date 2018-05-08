@@ -2,30 +2,33 @@ package com.marksandspencer.extractor.parser;
 
 import com.marksandspencer.extractor.domain.kafka.I0016Message;
 import com.marksandspencer.extractor.domain.kafka.ProductConstants;
-import com.marksandspencer.extractor.domain.persistence.Product;
-import com.marksandspencer.extractor.domain.persistence.Version;
-import com.marksandspencer.extractor.domain.persistence.ProductEnums;
-import com.marksandspencer.extractor.domain.persistence.Tax;
+import com.marksandspencer.extractor.domain.persistence.BillOfMaterial;
 import com.marksandspencer.extractor.domain.persistence.Colour;
-import com.marksandspencer.extractor.domain.persistence.Customs;
-import com.marksandspencer.extractor.domain.persistence.ProductGroups;
-import com.marksandspencer.extractor.domain.persistence.StoreDisplaySales;
-import com.marksandspencer.extractor.domain.persistence.FreshChilled;
-import com.marksandspencer.extractor.domain.persistence.LegacySize;
-import com.marksandspencer.extractor.domain.persistence.StrokeDescription;
-import com.marksandspencer.extractor.domain.persistence.Supplier;
-import com.marksandspencer.extractor.domain.persistence.Hierarchies;
-import com.marksandspencer.extractor.domain.persistence.ProductProperties;
 import com.marksandspencer.extractor.domain.persistence.ColourDescription;
+import com.marksandspencer.extractor.domain.persistence.Customs;
+import com.marksandspencer.extractor.domain.persistence.FreshChilled;
+import com.marksandspencer.extractor.domain.persistence.Hierarchies;
+import com.marksandspencer.extractor.domain.persistence.LegacySize;
+import com.marksandspencer.extractor.domain.persistence.Product;
+import com.marksandspencer.extractor.domain.persistence.ProductEnums;
+import com.marksandspencer.extractor.domain.persistence.ProductGroups;
 import com.marksandspencer.extractor.domain.persistence.ProductGroups.OrderType;
+import com.marksandspencer.extractor.domain.persistence.ProductProperties;
 import com.marksandspencer.extractor.domain.persistence.ProductRestrictions;
 import com.marksandspencer.extractor.domain.persistence.ProductSeason;
+import com.marksandspencer.extractor.domain.persistence.StoreDisplaySales;
 import com.marksandspencer.extractor.domain.persistence.StoreDisplaySales.DisplayMethod;
+import com.marksandspencer.extractor.domain.persistence.StrokeDescription;
+import com.marksandspencer.extractor.domain.persistence.Supplier;
+import com.marksandspencer.extractor.domain.persistence.Tax;
+import com.marksandspencer.extractor.domain.persistence.Version;
+import com.marksandspencer.extractor.enums.BomUnitQuantityEnum;
 import com.marksandspencer.extractor.logging.ProductLoggingConstants;
 import com.marksandspencer.extractor.service.ReferenceDataService;
 import com.marksandspencer.helper.product.ParserUtils;
 import com.marksandspencer.utils.logging.LoggingConstants;
 import com.marksandspencer.utils.xstream.CommonUtils;
+import org.apache.commons.collections.CollectionUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -36,15 +39,19 @@ import org.springframework.stereotype.Component;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Optional;
 import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
 import static com.marksandspencer.utils.datetime.DateParserUtils.formatDate;
 import static com.marksandspencer.utils.xstream.CommonUtils.notEmptyCollection;
 import static com.marksandspencer.utils.xstream.CommonUtils.trimField;
+import static java.util.Arrays.asList;
 import static java.util.Collections.emptyList;
 import static java.util.Optional.of;
 import static org.apache.commons.lang3.StringUtils.isBlank;
@@ -106,7 +113,7 @@ public class I0016UpdateParser {
             product.setFreshChilled(freshChilled);
             product.setColours(colourList);
             product.setLegacySize(legacySize);
-            product.setSuppliers(createSuppliers(article));
+            product.setSuppliers(createSuppliers(message, article, product.getProductCategory()));
             product.setPack(productPacks);
             product.setProperties(createProductProperties(article));
             // validate
@@ -294,6 +301,8 @@ public class I0016UpdateParser {
         product.setStatus((String) commonUtils.requiredShortFieldConversion(article.getCreationStatus(), "CreationStatus"));
         product.setTax(createTax(article));
         product.setHierarchies(createHierarchies(i0016Message, article));
+        product.setBoms(createBillOfMaterials(article));
+
         return product;
     }
 
@@ -1008,7 +1017,6 @@ public class I0016UpdateParser {
         if (isNotBlank(colourCode)) {
             colours = new ArrayList<>();
             Colour colour = new Colour();
-            List<ColourDescription> colourDescriptions = new ArrayList<>();
             //defaulting to MandS as per Schema
             colour.setChart(ProductEnums.ColourChart.MANDS);
             colour.setCode(colourCode);
@@ -1016,7 +1024,7 @@ public class I0016UpdateParser {
             com.marksandspencer.extractor.domain.persistence.referencedata.Colour colourReferenceData = referenceDataService.getColour(colourCode);
             if (colourReferenceData != null) {
                 if (notEmptyCollection(colourReferenceData.getDescriptions())) {
-                    colourDescriptions = colourReferenceData.getDescriptions().stream().map(this::createColourDescriptions).collect(Collectors.toList());
+                    List<ColourDescription> colourDescriptions = colourReferenceData.getDescriptions().stream().map(this::createColourDescriptions).collect(Collectors.toList());
                     colour.setDescriptions(colourDescriptions);
                 } else {
                     logger.warn("Colour Descriptions Reference Data is not found for Colour Code: " + colourCode);
@@ -1026,7 +1034,7 @@ public class I0016UpdateParser {
                 final ColourDescription colourDescription = new ColourDescription();
                 colourDescription.setDescription(LoggingConstants.STRING_NOT_DEFINED);
                 colourDescription.setLanguage(LANGUAGE_EN);
-                colour.setDescriptions(colourDescriptions);
+                colour.setDescriptions(asList(colourDescription));
             }
             colours.add(colour);
         }
@@ -1063,10 +1071,35 @@ public class I0016UpdateParser {
         return StringUtils.isBlank(article.getPrimSizeRange()) &&  StringUtils.isBlank(article.getPrimarySizeIndex())  && StringUtils.isBlank(article.getSecSizeRange()) && StringUtils.isBlank(article.getSecondarySizeIndex());
     }
 
-    private List<Supplier> createSuppliers(final I0016Message.Article article) {
-        final List<I0016Message.Vendor> vendorList = article.getVendorList();
+    private List<Supplier> createSuppliers(final I0016Message message, final I0016Message.Article article, ProductEnums.ProductCategory productCategory) {
+        List<Supplier> suppliers;
+        //Suppliers for a variant product is the union of the generic article suppliers and any variant ones.
+        if (ProductEnums.ProductCategory.VARIANT_ART.equals(productCategory)) {
+            List<Supplier> suppliersGenericLevel = Collections.emptyList();
+            List<Supplier> suppliersVariantLevel;
+            Optional<I0016Message.Article> parentArticle = getParentArticle(message);
+            if (parentArticle.isPresent()) {
+                suppliersGenericLevel = getSuppliersFromVendorList(parentArticle.get().getVendorList());
+            }
+            suppliersVariantLevel = getSuppliersFromVendorList(article.getVendorList());
+            suppliers = Stream.concat(suppliersGenericLevel.stream(), suppliersVariantLevel.stream()).distinct().collect(Collectors.toList());
+        } else {
+            suppliers = getSuppliersFromVendorList(article.getVendorList());
+        }
+        return suppliers.isEmpty() ? null : suppliers;
+    }
+
+    private Optional<I0016Message.Article> getParentArticle(final I0016Message message) {
+        return message.getPayload().getArticleHeader().getArticle().stream().filter(article -> isParentArticle(message.getPayload().getArticleHeader().getParentArticleNo(), article)).findFirst();
+    }
+
+    private boolean isParentArticle(String parentArticleNo, final I0016Message.Article article) {
+        return parentArticleNo != null && parentArticleNo.equalsIgnoreCase(article.getArticleNo());
+    }
+
+    private List<Supplier> getSuppliersFromVendorList(final List<I0016Message.Vendor> vendorList) {
         if (vendorList == null || vendorList.isEmpty()) {
-            return null;
+            return Collections.emptyList();
         }
         //Group vendorList by vendorID
         final Map<String, List<I0016Message.Vendor>> map = vendorList.stream()
@@ -1074,8 +1107,7 @@ public class I0016UpdateParser {
                 .filter(vendor -> isNotBlank(vendor.getVendorNo()))
                 .collect(Collectors.groupingBy(vendor -> vendor.getVendorNo().trim()));
 
-        return map.isEmpty() ? null : map.values().stream().map(this::parseSupplier).collect(Collectors.toList());
-
+        return map.isEmpty() ? Collections.emptyList() : map.values().stream().map(this::parseSupplier).collect(Collectors.toList());
     }
 
     private Supplier parseSupplier(final List<I0016Message.Vendor> vendorList) {
@@ -1142,4 +1174,35 @@ public class I0016UpdateParser {
         }
         return product;
     }
+
+    private List<BillOfMaterial> createBillOfMaterials(final I0016Message.Article article) {
+
+        List<BillOfMaterial> billOfMaterialsList = null;
+
+        if (! CollectionUtils.isEmpty(article.getBomList())) {
+            billOfMaterialsList = new ArrayList<>();
+            for (final I0016Message.Bom i0016Bom : article.getBomList()) {
+
+                if ( isNotBlank(i0016Bom.getbOMComponentArtNo()) && isNotBlank(i0016Bom.getComponentQty())) {
+                    BillOfMaterial billOfMaterial = new BillOfMaterial();
+                    billOfMaterial.setBomProductId(i0016Bom.getbOMComponentArtNo());
+                    billOfMaterial.setQuantity(Double.parseDouble(i0016Bom.getComponentQty()));
+                    billOfMaterial.setUnitQuantity(parseComponentUom(i0016Bom.getComponentUOM()));
+                    billOfMaterialsList.add(billOfMaterial);
+                }
+            }
+        }
+        return billOfMaterialsList;
+    }
+
+    private BomUnitQuantityEnum parseComponentUom(String componentUom) {
+
+        if (isBlank(componentUom)) {
+            return BomUnitQuantityEnum.EA;
+        }
+        final BomUnitQuantityEnum mappedBomUnitQuantity = ProductConstants.bomUnitQuantityMap.get(trimField(componentUom));
+        return mappedBomUnitQuantity != null ? mappedBomUnitQuantity : BomUnitQuantityEnum.EA;
+
+    }
+
 }

@@ -67,6 +67,8 @@ public class ProductColoursBulkUpdater extends AbstractProductAttributeBulkUpdat
 		List<Pair<Query, Update>> operationsToUnsetRemovedColours = createColourUnsettingOperations(coloursDelta.getColoursRemoved());
 		updateOperations.addAll(operationsToUnsetRemovedColours);
 
+		logger.debug("Update operations: " + updateOperations);
+
 		return updateOperations;
 	}
 
