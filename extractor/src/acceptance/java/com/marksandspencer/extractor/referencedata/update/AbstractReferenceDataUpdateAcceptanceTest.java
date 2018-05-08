@@ -1,9 +1,10 @@
-package com.marksandspencer.extractor.referencedata;
+package com.marksandspencer.extractor.referencedata.update;
 
 
 import com.marksandspencer.extractor.domain.persistence.Product;
 import com.marksandspencer.extractor.domain.persistence.referencedata.ProductReferenceData;
 import com.marksandspencer.extractor.kafka.Listener;
+import com.marksandspencer.extractor.referencedata.AbstractReferenceDataAcceptanceTest;
 import com.marksandspencer.extractor.repository.ProductRepository;
 import com.marksandspencer.utils.files.FileUtils;
 import org.junit.After;
