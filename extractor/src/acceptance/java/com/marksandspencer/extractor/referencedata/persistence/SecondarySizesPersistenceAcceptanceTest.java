@@ -1,7 +1,8 @@
-package com.marksandspencer.extractor.referencedata;
+package com.marksandspencer.extractor.referencedata.persistence;
 
 
 import com.marksandspencer.extractor.domain.persistence.referencedata.SecondarySizeCategory;
+import com.marksandspencer.extractor.referencedata.AbstractReferenceDataAcceptanceTest;
 import com.marksandspencer.extractor.repository.referencedata.SecondarySizeRepository;
 import org.junit.Test;
 import org.springframework.beans.factory.annotation.Autowired;
