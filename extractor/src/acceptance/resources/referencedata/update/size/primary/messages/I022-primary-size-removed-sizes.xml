@@ -332,34 +332,6 @@
                             </Z1MD_W1RFOBJT>
                         </Z1MD_W1RFOBJ>
                         <Z1MD_W1RFOBJ SEGMENT="1">
-                            <OBJ_NAME>5FT2</OBJ_NAME>
-                            <CSTFLD02>ZC</CSTFLD02>
-                            <CSTFLD03>03</CSTFLD03>
-                            <CSTFLD04>032</CSTFLD04>
-                            <Z1MD_W1RFOBJT SEGMENT="1">
-                                <APP_ID>02</APP_ID>
-                                <HIER_ID>03</HIER_ID>
-                                <NODE_ID>000002</NODE_ID>
-                                <OBJ_ID>000003</OBJ_ID>
-                                <SPRAS>E</SPRAS>
-                                <OBJ_DESC>5FT2</OBJ_DESC>
-                            </Z1MD_W1RFOBJT>
-                        </Z1MD_W1RFOBJ>
-                        <Z1MD_W1RFOBJ SEGMENT="1">
-                            <OBJ_NAME>6-12</OBJ_NAME>
-                            <CSTFLD02>ZC</CSTFLD02>
-                            <CSTFLD03>14</CSTFLD03>
-                            <CSTFLD04>14</CSTFLD04>
-                            <Z1MD_W1RFOBJT SEGMENT="1">
-                                <APP_ID>02</APP_ID>
-                                <HIER_ID>03</HIER_ID>
-                                <NODE_ID>000002</NODE_ID>
-                                <OBJ_ID>000014</OBJ_ID>
-                                <SPRAS>E</SPRAS>
-                                <OBJ_DESC>6-12</OBJ_DESC>
-                            </Z1MD_W1RFOBJT>
-                        </Z1MD_W1RFOBJ>
-                        <Z1MD_W1RFOBJ SEGMENT="1">
                             <OBJ_NAME>6FT</OBJ_NAME>
                             <CSTFLD02>ZC</CSTFLD02>
                             <CSTFLD03>04</CSTFLD03>

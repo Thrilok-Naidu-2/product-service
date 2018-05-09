@@ -15,22 +15,22 @@
         "sizes": [
           {
             "index": "01",
-            "position": "01",
+            "position": "013",
             "descriptions": [
               {
                 "language": "EN",
-                "description": "1",
+                "description": "11",
                 "id": "000001"
               }
             ]
           },
           {
             "index": "02",
-            "position": "02",
+            "position": "022",
             "descriptions": [
               {
                 "language": "EN",
-                "description": "1.25",
+                "description": "1.27",
                 "id": "000002"
               }
             ]
@@ -79,11 +79,11 @@
           },
           {
             "index": "03",
-            "position": "032",
+            "position": "03",
             "descriptions": [
               {
                 "language": "EN",
-                "description": "5FT2",
+                "description": "5FT",
                 "id": "000003"
               }
             ]

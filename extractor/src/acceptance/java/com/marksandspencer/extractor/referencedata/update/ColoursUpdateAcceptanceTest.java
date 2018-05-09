@@ -1,6 +1,8 @@
 package com.marksandspencer.extractor.referencedata.update;
 
 
+import com.marksandspencer.extractor.cache.ColourCache;
+import com.marksandspencer.extractor.cache.ReferenceDataCache;
 import com.marksandspencer.extractor.domain.persistence.Colour;
 import com.marksandspencer.extractor.domain.persistence.ColourDescription;
 import com.marksandspencer.extractor.domain.persistence.Product;
@@ -14,6 +16,7 @@ import org.springframework.data.mongodb.repository.MongoRepository;
 
 import java.util.List;
 
+import static com.marksandspencer.utils.logging.LoggingConstants.STRING_NOT_DEFINED;
 import static org.junit.Assert.assertEquals;
 
 @EnableAutoConfiguration
@@ -23,22 +26,51 @@ public class ColoursUpdateAcceptanceTest extends AbstractReferenceDataUpdateAcce
 
 	private static final String I0022_COLOUR_CHANGED_DESCRIPTION = "referencedata/update/colour/messages/I0022-colour-changed-description.xml";
 
+	private static final String I0022_COLOUR_REMOVED_COLOURS = "referencedata/update/colour/messages/I0022-colour-removed-colours.xml";
+
 	private static final String RESULT_COLOUR_DEFAULT = "referencedata/update/colour/results/result-colour-default.json";
 
 	private static final String RESULT_COLOUR_CHANGED_DESCRIPTION = "referencedata/update/colour/results/result-colour-changed-description.json";
 
-	private static final String I0016_PRODUCT_DEFAULT = "referencedata/update/colour/messages/I0016-product-default.xml";
+	private static final String RESULT_COLOUR_REMOVED_COLOURS = "referencedata/update/colour/results/result-colour-removed-colours.json";
 
-	private static final String DEFAULT_PRODUCT_ID = "000000021200085999";
+	private static final String I0016_PRODUCT_1_COLOUR_1 = "referencedata/update/colour/messages/I0016-product-1-colour-1.xml";
 
-	private static final String DEFAULT_COLOUR_CODE = "G3";
+	private static final String I0016_PRODUCT_2_COLOUR_1 = "referencedata/update/colour/messages/I0016-product-2-colour-1.xml";
 
-	private static final String DEFAULT_COLOUR_DESCRIPTION = "DARK LILAC";
+	private static final String I0016_PRODUCT_3_COLOUR_2 = "referencedata/update/colour/messages/I0016-product-3-colour-2.xml";
 
-	private static final String CHANGED_COLOUR_DESCRIPTION = "DARK LILAC 2";
+	private static final String I0016_PRODUCT_4_COLOUR_3 = "referencedata/update/colour/messages/I0016-product-4-colour-3.xml";
+
+	private static final String PRODUCT_1_ID = "000000021200086001";
+
+	private static final String PRODUCT_2_ID = "000000021200086002";
+
+	private static final String PRODUCT_3_ID = "000000021200086003";
+
+	private static final String PRODUCT_4_ID = "000000021200086004";
+
+	private static final String COLOUR_1_CODE = "G3";
+
+	private static final String COLOUR_2_CODE = "JG";
+
+	private static final String COLOUR_3_CODE = "UP";
+
+	private static final String DEFAULT_COLOUR_1_DESCRIPTION = "DARK LILAC";
+
+	private static final String DEFAULT_COLOUR_2_DESCRIPTION = "DARK AQUA";
+
+	private static final String DEFAULT_COLOUR_3_DESCRIPTION = "DARK KINGFISHER";
+
+	private static final String CHANGED_COLOUR_1_DESCRIPTION = "DARK LILAC 2";
+
+	private static final String CHANGED_COLOUR_2_DESCRIPTION = "DARK AQUA 2";
 
 	@Autowired
-    private ColourRepository colourRepository;
+	private ColourRepository colourRepository;
+
+	@Autowired
+	private ColourCache colourCache;
 
 	@Override
 	protected MongoRepository<ColourGroup, String> getReferenceDataRepository() {
@@ -50,24 +82,123 @@ public class ColoursUpdateAcceptanceTest extends AbstractReferenceDataUpdateAcce
 		return ColourGroup[].class;
 	}
 
-	@Test
-	public void shouldUpdateProductColoursForChangedReferenceData() throws Exception {
-		//Setting the scene with default values
-		sendAndAssertColourMessage(I0022_COLOUR_DEFAULT, RESULT_COLOUR_DEFAULT);
-
-		sendProductMessage(I0016_PRODUCT_DEFAULT);
-
-		assertColourDescriptionForDefaultProduct(DEFAULT_COLOUR_DESCRIPTION);
-
-		//Sending the new colour values in new colour message
-		sendAndAssertColourMessage(I0022_COLOUR_CHANGED_DESCRIPTION, RESULT_COLOUR_CHANGED_DESCRIPTION);
-
-		//Updated by bulk update
-		assertColourDescriptionForDefaultProduct(CHANGED_COLOUR_DESCRIPTION);
+	@Override
+	protected ReferenceDataCache getCache() {
+		return colourCache;
 	}
 
-	private void assertColourDescriptionForDefaultProduct(String descriptionText) {
-		Product defaultProduct = productRepository.findOne(DEFAULT_PRODUCT_ID);
+	@Test
+	public void bulkUpdateShouldNotTakeEffectForFirstReferenceDataMessage() throws Exception {
+
+		//Sending products when there is no reference data in db
+		sendProductMessage(I0016_PRODUCT_1_COLOUR_1);
+		sendProductMessage(I0016_PRODUCT_2_COLOUR_1);
+		sendProductMessage(I0016_PRODUCT_3_COLOUR_2);
+		sendProductMessage(I0016_PRODUCT_4_COLOUR_3);
+
+		//Product colours should be NotDefined for all products
+		assertColourDescriptionForProduct(PRODUCT_1_ID, COLOUR_1_CODE, STRING_NOT_DEFINED);
+		assertColourDescriptionForProduct(PRODUCT_2_ID, COLOUR_1_CODE, STRING_NOT_DEFINED);
+		assertColourDescriptionForProduct(PRODUCT_3_ID, COLOUR_2_CODE, STRING_NOT_DEFINED);
+		assertColourDescriptionForProduct(PRODUCT_4_ID, COLOUR_3_CODE, STRING_NOT_DEFINED);
+
+		//Sending default reference data values as first message
+		sendAndAssertColourMessage(I0022_COLOUR_DEFAULT, RESULT_COLOUR_DEFAULT);
+
+		//Product colours still should be NotDefined for all products, because bulk update does not take effect if the collection was empty
+		assertColourDescriptionForProduct(PRODUCT_1_ID, COLOUR_1_CODE, STRING_NOT_DEFINED);
+		assertColourDescriptionForProduct(PRODUCT_2_ID, COLOUR_1_CODE, STRING_NOT_DEFINED);
+		assertColourDescriptionForProduct(PRODUCT_3_ID, COLOUR_2_CODE, STRING_NOT_DEFINED);
+		assertColourDescriptionForProduct(PRODUCT_4_ID, COLOUR_3_CODE, STRING_NOT_DEFINED);
+	}
+
+	@Test
+	public void shouldSetUptodateColoursForProductMessages() throws Exception {
+
+		bulkUpdateShouldNotTakeEffectForFirstReferenceDataMessage();
+
+		sendProductMessage(I0016_PRODUCT_1_COLOUR_1);
+		sendProductMessage(I0016_PRODUCT_2_COLOUR_1);
+		sendProductMessage(I0016_PRODUCT_3_COLOUR_2);
+		sendProductMessage(I0016_PRODUCT_4_COLOUR_3);
+
+		assertColourDescriptionForProduct(PRODUCT_1_ID, COLOUR_1_CODE, DEFAULT_COLOUR_1_DESCRIPTION);
+		assertColourDescriptionForProduct(PRODUCT_2_ID, COLOUR_1_CODE, DEFAULT_COLOUR_1_DESCRIPTION);
+		assertColourDescriptionForProduct(PRODUCT_3_ID, COLOUR_2_CODE, DEFAULT_COLOUR_2_DESCRIPTION);
+		assertColourDescriptionForProduct(PRODUCT_4_ID, COLOUR_3_CODE, DEFAULT_COLOUR_3_DESCRIPTION);
+	}
+
+	@Test
+	public void shouldUpdateProductColoursForAddedReferenceData() throws Exception {
+
+		sendAndAssertColourMessage(I0022_COLOUR_REMOVED_COLOURS, RESULT_COLOUR_REMOVED_COLOURS);
+
+		sendProductMessage(I0016_PRODUCT_1_COLOUR_1);
+		sendProductMessage(I0016_PRODUCT_2_COLOUR_1);
+		sendProductMessage(I0016_PRODUCT_3_COLOUR_2);
+		sendProductMessage(I0016_PRODUCT_4_COLOUR_3);
+
+		assertColourDescriptionForProduct(PRODUCT_1_ID, COLOUR_1_CODE, STRING_NOT_DEFINED);
+		assertColourDescriptionForProduct(PRODUCT_2_ID, COLOUR_1_CODE, STRING_NOT_DEFINED);
+		assertColourDescriptionForProduct(PRODUCT_3_ID, COLOUR_2_CODE, STRING_NOT_DEFINED);
+		assertColourDescriptionForProduct(PRODUCT_4_ID, COLOUR_3_CODE, DEFAULT_COLOUR_3_DESCRIPTION);
+
+		sendAndAssertColourMessage(I0022_COLOUR_DEFAULT, RESULT_COLOUR_DEFAULT);
+
+		assertColourDescriptionForProduct(PRODUCT_1_ID, COLOUR_1_CODE, DEFAULT_COLOUR_1_DESCRIPTION);
+		assertColourDescriptionForProduct(PRODUCT_2_ID, COLOUR_1_CODE, DEFAULT_COLOUR_1_DESCRIPTION);
+		assertColourDescriptionForProduct(PRODUCT_3_ID, COLOUR_2_CODE, DEFAULT_COLOUR_2_DESCRIPTION);
+		assertColourDescriptionForProduct(PRODUCT_4_ID, COLOUR_3_CODE, DEFAULT_COLOUR_3_DESCRIPTION);
+	}
+
+	@Test
+	public void shouldUpdateProductColoursForRemovedReferenceData() throws Exception {
+
+		sendAndAssertColourMessage(I0022_COLOUR_DEFAULT, RESULT_COLOUR_DEFAULT);
+
+		sendProductMessage(I0016_PRODUCT_1_COLOUR_1);
+		sendProductMessage(I0016_PRODUCT_2_COLOUR_1);
+		sendProductMessage(I0016_PRODUCT_3_COLOUR_2);
+		sendProductMessage(I0016_PRODUCT_4_COLOUR_3);
+
+		assertColourDescriptionForProduct(PRODUCT_1_ID, COLOUR_1_CODE, DEFAULT_COLOUR_1_DESCRIPTION);
+		assertColourDescriptionForProduct(PRODUCT_2_ID, COLOUR_1_CODE, DEFAULT_COLOUR_1_DESCRIPTION);
+		assertColourDescriptionForProduct(PRODUCT_3_ID, COLOUR_2_CODE, DEFAULT_COLOUR_2_DESCRIPTION);
+		assertColourDescriptionForProduct(PRODUCT_4_ID, COLOUR_3_CODE, DEFAULT_COLOUR_3_DESCRIPTION);
+
+		sendAndAssertColourMessage(I0022_COLOUR_REMOVED_COLOURS, RESULT_COLOUR_REMOVED_COLOURS);
+
+		assertColourDescriptionForProduct(PRODUCT_1_ID, COLOUR_1_CODE, STRING_NOT_DEFINED);
+		assertColourDescriptionForProduct(PRODUCT_2_ID, COLOUR_1_CODE, STRING_NOT_DEFINED);
+		assertColourDescriptionForProduct(PRODUCT_3_ID, COLOUR_2_CODE, STRING_NOT_DEFINED);
+		assertColourDescriptionForProduct(PRODUCT_4_ID, COLOUR_3_CODE, DEFAULT_COLOUR_3_DESCRIPTION);
+	}
+
+	@Test
+	public void shouldUpdateProductColoursForChangedReferenceData() throws Exception {
+
+		sendAndAssertColourMessage(I0022_COLOUR_DEFAULT, RESULT_COLOUR_DEFAULT);
+
+		sendProductMessage(I0016_PRODUCT_1_COLOUR_1);
+		sendProductMessage(I0016_PRODUCT_2_COLOUR_1);
+		sendProductMessage(I0016_PRODUCT_3_COLOUR_2);
+		sendProductMessage(I0016_PRODUCT_4_COLOUR_3);
+
+		assertColourDescriptionForProduct(PRODUCT_1_ID, COLOUR_1_CODE, DEFAULT_COLOUR_1_DESCRIPTION);
+		assertColourDescriptionForProduct(PRODUCT_2_ID, COLOUR_1_CODE, DEFAULT_COLOUR_1_DESCRIPTION);
+		assertColourDescriptionForProduct(PRODUCT_3_ID, COLOUR_2_CODE, DEFAULT_COLOUR_2_DESCRIPTION);
+		assertColourDescriptionForProduct(PRODUCT_4_ID, COLOUR_3_CODE, DEFAULT_COLOUR_3_DESCRIPTION);
+
+		sendAndAssertColourMessage(I0022_COLOUR_CHANGED_DESCRIPTION, RESULT_COLOUR_CHANGED_DESCRIPTION);
+
+		assertColourDescriptionForProduct(PRODUCT_1_ID, COLOUR_1_CODE, CHANGED_COLOUR_1_DESCRIPTION);
+		assertColourDescriptionForProduct(PRODUCT_2_ID, COLOUR_1_CODE, CHANGED_COLOUR_1_DESCRIPTION);
+		assertColourDescriptionForProduct(PRODUCT_3_ID, COLOUR_2_CODE, CHANGED_COLOUR_2_DESCRIPTION);
+		assertColourDescriptionForProduct(PRODUCT_4_ID, COLOUR_3_CODE, DEFAULT_COLOUR_3_DESCRIPTION);
+	}
+
+	private void assertColourDescriptionForProduct(String productId, String colourCode, String descriptionText) {
+		Product defaultProduct = productRepository.findOne(productId);
 
 		List<Colour> colours = defaultProduct.getColours();
 		assertEquals(1, colours.size());
@@ -75,7 +206,7 @@ public class ColoursUpdateAcceptanceTest extends AbstractReferenceDataUpdateAcce
 		Colour colour = colours.get(0);
 
 		String code = colour.getCode();
-		assertEquals(DEFAULT_COLOUR_CODE, code);
+		assertEquals(colourCode, code);
 
 		ProductEnums.ColourChart chart = colour.getChart();
 		assertEquals(ProductEnums.ColourChart.MANDS, chart);
@@ -91,6 +222,5 @@ public class ColoursUpdateAcceptanceTest extends AbstractReferenceDataUpdateAcce
 	private void sendAndAssertColourMessage(String colourMessageFile, String expectedColoursFile) throws Exception {
 		sendAndAssertReferenceDataMessage(colourMessageFile, expectedColoursFile);
 	}
-
 }
 
