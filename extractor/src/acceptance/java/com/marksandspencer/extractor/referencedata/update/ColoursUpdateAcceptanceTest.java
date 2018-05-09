@@ -13,7 +13,6 @@ import org.junit.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.autoconfigure.EnableAutoConfiguration;
 import org.springframework.data.mongodb.repository.MongoRepository;
-import org.springframework.test.annotation.DirtiesContext;
 
 import java.util.List;
 
@@ -21,7 +20,6 @@ import static com.marksandspencer.utils.logging.LoggingConstants.STRING_NOT_DEFI
 import static org.junit.Assert.assertEquals;
 
 @EnableAutoConfiguration
-@DirtiesContext
 public class ColoursUpdateAcceptanceTest extends AbstractReferenceDataUpdateAcceptanceTest<ColourGroup> {
 
 	private static final String I0022_COLOUR_DEFAULT = "referencedata/update/colour/messages/I0022-colour-default.xml";
