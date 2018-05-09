@@ -26,11 +26,11 @@
           },
           {
             "index": "02",
-            "position": "022",
+            "position": "02",
             "descriptions": [
               {
                 "language": "EN",
-                "description": "1.27",
+                "description": "1.25",
                 "id": "000002"
               }
             ]
@@ -79,22 +79,22 @@
           },
           {
             "index": "03",
-            "position": "03",
+            "position": "032",
             "descriptions": [
               {
                 "language": "EN",
-                "description": "5FT",
+                "description": "5FT2",
                 "id": "000003"
               }
             ]
           },
           {
             "index": "14",
-            "position": "14",
+            "position": "142",
             "descriptions": [
               {
                 "language": "EN",
-                "description": "6-12",
+                "description": "6-12-2",
                 "id": "000014"
               }
             ]

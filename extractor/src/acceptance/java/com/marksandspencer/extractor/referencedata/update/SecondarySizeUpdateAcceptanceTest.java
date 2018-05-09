@@ -18,23 +18,51 @@ public class SecondarySizeUpdateAcceptanceTest extends AbstractReferenceDataUpda
 
 	private static final String I0022_SECONDARY_SIZE_DEFAULT = "referencedata/update/size/secondary/messages/I022-secondary-size-default.xml";
 
-	private static final String I0022_SECONDARY_SIZE_CHANGED_DESCRIPTION = "referencedata/update/size/secondary/messages/I022-secondary-size-changed-description.xml";
+	private static final String I0022_SECONDARY_SIZE_CHANGED_SIZES = "referencedata/update/size/secondary/messages/I022-secondary-size-changed-sizes.xml";
+
+	private static final String I0022_SECONDARY_SIZE_REMOVED_SIZES = "referencedata/update/size/secondary/messages/I022-secondary-size-removed-sizes.xml";
 
 	private static final String RESULT_SECONDARY_SIZE_DEFAULT = "referencedata/update/size/secondary/results/result-secondary-size-default.json";
 
-	private static final String RESULT_SECONDARY_SIZE_CHANGED_DESCRIPTION = "referencedata/update/size/secondary/results/result-secondary-size-changed-description.json";
+	private static final String RESULT_SECONDARY_SIZE_CHANGED_SIZES = "referencedata/update/size/secondary/results/result-secondary-size-changed-sizes.json";
 
-	private static final String I0016_PRODUCT_DEFAULT = "referencedata/update/size/secondary/messages/I0016-product-default.xml";
+	private static final String RESULT_SECONDARY_SIZE_REMOVED_SIZES = "referencedata/update/size/secondary/results/result-secondary-size-removed-sizes.json";
 
-	private static final String DEFAULT_PRODUCT_ID = "000000021200085999";
+	private static final String I0016_PRODUCT_1_SIZE_1 = "referencedata/update/size/common/messages/I0016-product-1-size-1.xml";
 
-	private static final String DEFAULT_SIZE_DESCRIPTION = "1.25";
+	private static final String I0016_PRODUCT_2_SIZE_1 = "referencedata/update/size/common/messages/I0016-product-2-size-1.xml";
 
-	private static final String CHANGED_SIZE_DESCRIPTION = "1.27";
+	private static final String I0016_PRODUCT_3_SIZE_2 = "referencedata/update/size/common/messages/I0016-product-3-size-2.xml";
 
-	private static final int DEFAULT_SIZE_POSITION = 2;
+	private static final String I0016_PRODUCT_4_SIZE_3 = "referencedata/update/size/common/messages/I0016-product-4-size-3.xml";
 
-	private static final int CHANGED_SIZE_POSITION = 22;
+	private static final String PRODUCT_1_ID = "000000021200086001";
+
+	private static final String PRODUCT_2_ID = "000000021200086002";
+
+	private static final String PRODUCT_3_ID = "000000021200086003";
+
+	private static final String PRODUCT_4_ID = "000000021200086004";
+
+	private static final String DEFAULT_SIZE_1_DESCRIPTION = "1.25";
+
+	private static final String DEFAULT_SIZE_2_DESCRIPTION = "1";
+
+	private static final String DEFAULT_SIZE_3_DESCRIPTION = "1.5";
+
+	private static final String CHANGED_SIZE_1_DESCRIPTION = "1.27";
+
+	private static final String CHANGED_SIZE_2_DESCRIPTION = "11";
+
+	private static final int DEFAULT_SIZE_1_POSITION = 2;
+
+	private static final int DEFAULT_SIZE_2_POSITION = 1;
+
+	private static final int DEFAULT_SIZE_3_POSITION = 3;
+
+	private static final int CHANGED_SIZE_1_POSITION = 22;
+
+	private static final int CHANGED_SIZE_2_POSITION = 13;
 
 	@Autowired
 	private SecondarySizeRepository secondarySizeRepository;
@@ -58,27 +86,120 @@ public class SecondarySizeUpdateAcceptanceTest extends AbstractReferenceDataUpda
 	}
 
 	@Test
-	public void shouldUpdateProductSecondarySizesForChangedReferenceData() throws Exception {
-		//Setting the scene with default values
+	public void bulkUpdateShouldNotTakeEffectForFirstReferenceDataMessage() throws Exception {
+
+		//Sending products when there is no reference data in db
+		sendProductMessage(I0016_PRODUCT_1_SIZE_1);
+		sendProductMessage(I0016_PRODUCT_2_SIZE_1);
+		sendProductMessage(I0016_PRODUCT_3_SIZE_2);
+		sendProductMessage(I0016_PRODUCT_4_SIZE_3);
+
+		//Product secondary sizes should be null for all products
+		assertSecondarySizeValuesForProduct(PRODUCT_1_ID, null, null);
+		assertSecondarySizeValuesForProduct(PRODUCT_2_ID, null, null);
+		assertSecondarySizeValuesForProduct(PRODUCT_3_ID, null, null);
+		assertSecondarySizeValuesForProduct(PRODUCT_4_ID, null, null);
+
+		//Sending default reference data values as first message
 		sendAndAssertReferenceDataMessage(I0022_SECONDARY_SIZE_DEFAULT, RESULT_SECONDARY_SIZE_DEFAULT);
 
-		sendProductMessage(I0016_PRODUCT_DEFAULT);
-
-		assertSecondarySizeDescriptionForDefaultProduct(DEFAULT_SIZE_POSITION, DEFAULT_SIZE_DESCRIPTION);
-
-		//Sending the new values in new reference data message
-		sendAndAssertReferenceDataMessage(I0022_SECONDARY_SIZE_CHANGED_DESCRIPTION, RESULT_SECONDARY_SIZE_CHANGED_DESCRIPTION);
-
-		//Updated by bulk update
-		assertSecondarySizeDescriptionForDefaultProduct(CHANGED_SIZE_POSITION, CHANGED_SIZE_DESCRIPTION);
+		//Product escondary sizes still should be null for all products, because bulk update does not take effect if the collection was empty
+		assertSecondarySizeValuesForProduct(PRODUCT_1_ID, null, null);
+		assertSecondarySizeValuesForProduct(PRODUCT_2_ID, null, null);
+		assertSecondarySizeValuesForProduct(PRODUCT_3_ID, null, null);
+		assertSecondarySizeValuesForProduct(PRODUCT_4_ID, null, null);
 	}
 
-	private void assertSecondarySizeDescriptionForDefaultProduct(int position, String descriptionText) {
-		Product defaultProduct = productRepository.findOne(DEFAULT_PRODUCT_ID);
+	@Test
+	public void shouldSetUptodateSecondarySizesForProductMessages() throws Exception {
+
+		bulkUpdateShouldNotTakeEffectForFirstReferenceDataMessage();
+
+		sendProductMessage(I0016_PRODUCT_1_SIZE_1);
+		sendProductMessage(I0016_PRODUCT_2_SIZE_1);
+		sendProductMessage(I0016_PRODUCT_3_SIZE_2);
+		sendProductMessage(I0016_PRODUCT_4_SIZE_3);
+
+		assertSecondarySizeValuesForProduct(PRODUCT_1_ID, DEFAULT_SIZE_1_POSITION, DEFAULT_SIZE_1_DESCRIPTION);
+		assertSecondarySizeValuesForProduct(PRODUCT_2_ID, DEFAULT_SIZE_1_POSITION, DEFAULT_SIZE_1_DESCRIPTION);
+		assertSecondarySizeValuesForProduct(PRODUCT_3_ID, DEFAULT_SIZE_2_POSITION, DEFAULT_SIZE_2_DESCRIPTION);
+		assertSecondarySizeValuesForProduct(PRODUCT_4_ID, DEFAULT_SIZE_3_POSITION, DEFAULT_SIZE_3_DESCRIPTION);
+	}
+
+	@Test
+	public void shouldUpdateProductSecondarySizesForAddedReferenceData() throws Exception {
+
+		sendAndAssertReferenceDataMessage(I0022_SECONDARY_SIZE_REMOVED_SIZES, RESULT_SECONDARY_SIZE_REMOVED_SIZES);
+
+		sendProductMessage(I0016_PRODUCT_1_SIZE_1);
+		sendProductMessage(I0016_PRODUCT_2_SIZE_1);
+		sendProductMessage(I0016_PRODUCT_3_SIZE_2);
+		sendProductMessage(I0016_PRODUCT_4_SIZE_3);
+
+		assertSecondarySizeValuesForProduct(PRODUCT_1_ID, null, null);
+		assertSecondarySizeValuesForProduct(PRODUCT_2_ID, null, null);
+		assertSecondarySizeValuesForProduct(PRODUCT_3_ID, null, null);
+		assertSecondarySizeValuesForProduct(PRODUCT_4_ID, DEFAULT_SIZE_3_POSITION, DEFAULT_SIZE_3_DESCRIPTION);
+
+		sendAndAssertReferenceDataMessage(I0022_SECONDARY_SIZE_DEFAULT, RESULT_SECONDARY_SIZE_DEFAULT);
+
+		assertSecondarySizeValuesForProduct(PRODUCT_1_ID, DEFAULT_SIZE_1_POSITION, DEFAULT_SIZE_1_DESCRIPTION);
+		assertSecondarySizeValuesForProduct(PRODUCT_2_ID, DEFAULT_SIZE_1_POSITION, DEFAULT_SIZE_1_DESCRIPTION);
+		assertSecondarySizeValuesForProduct(PRODUCT_3_ID, DEFAULT_SIZE_2_POSITION, DEFAULT_SIZE_2_DESCRIPTION);
+		assertSecondarySizeValuesForProduct(PRODUCT_4_ID, DEFAULT_SIZE_3_POSITION, DEFAULT_SIZE_3_DESCRIPTION);
+	}
+
+	@Test
+	public void shouldUpdateProductSecondarySizesForRemovedReferenceData() throws Exception {
+
+		sendAndAssertReferenceDataMessage(I0022_SECONDARY_SIZE_DEFAULT, RESULT_SECONDARY_SIZE_DEFAULT);
+
+		sendProductMessage(I0016_PRODUCT_1_SIZE_1);
+		sendProductMessage(I0016_PRODUCT_2_SIZE_1);
+		sendProductMessage(I0016_PRODUCT_3_SIZE_2);
+		sendProductMessage(I0016_PRODUCT_4_SIZE_3);
+
+		assertSecondarySizeValuesForProduct(PRODUCT_1_ID, DEFAULT_SIZE_1_POSITION, DEFAULT_SIZE_1_DESCRIPTION);
+		assertSecondarySizeValuesForProduct(PRODUCT_2_ID, DEFAULT_SIZE_1_POSITION, DEFAULT_SIZE_1_DESCRIPTION);
+		assertSecondarySizeValuesForProduct(PRODUCT_3_ID, DEFAULT_SIZE_2_POSITION, DEFAULT_SIZE_2_DESCRIPTION);
+		assertSecondarySizeValuesForProduct(PRODUCT_4_ID, DEFAULT_SIZE_3_POSITION, DEFAULT_SIZE_3_DESCRIPTION);
+
+		sendAndAssertReferenceDataMessage(I0022_SECONDARY_SIZE_REMOVED_SIZES, RESULT_SECONDARY_SIZE_REMOVED_SIZES);
+
+		assertSecondarySizeValuesForProduct(PRODUCT_1_ID, null, null);
+		assertSecondarySizeValuesForProduct(PRODUCT_2_ID, null, null);
+		assertSecondarySizeValuesForProduct(PRODUCT_3_ID, null, null);
+		assertSecondarySizeValuesForProduct(PRODUCT_4_ID, DEFAULT_SIZE_3_POSITION, DEFAULT_SIZE_3_DESCRIPTION);
+	}
+
+	@Test
+	public void shouldUpdateProductSecondarySizesForChangedReferenceData() throws Exception {
+		sendAndAssertReferenceDataMessage(I0022_SECONDARY_SIZE_DEFAULT, RESULT_SECONDARY_SIZE_DEFAULT);
+
+		sendProductMessage(I0016_PRODUCT_1_SIZE_1);
+		sendProductMessage(I0016_PRODUCT_2_SIZE_1);
+		sendProductMessage(I0016_PRODUCT_3_SIZE_2);
+		sendProductMessage(I0016_PRODUCT_4_SIZE_3);
+
+		assertSecondarySizeValuesForProduct(PRODUCT_1_ID, DEFAULT_SIZE_1_POSITION, DEFAULT_SIZE_1_DESCRIPTION);
+		assertSecondarySizeValuesForProduct(PRODUCT_2_ID, DEFAULT_SIZE_1_POSITION, DEFAULT_SIZE_1_DESCRIPTION);
+		assertSecondarySizeValuesForProduct(PRODUCT_3_ID, DEFAULT_SIZE_2_POSITION, DEFAULT_SIZE_2_DESCRIPTION);
+		assertSecondarySizeValuesForProduct(PRODUCT_4_ID, DEFAULT_SIZE_3_POSITION, DEFAULT_SIZE_3_DESCRIPTION);
+
+		sendAndAssertReferenceDataMessage(I0022_SECONDARY_SIZE_CHANGED_SIZES, RESULT_SECONDARY_SIZE_CHANGED_SIZES);
+
+		assertSecondarySizeValuesForProduct(PRODUCT_1_ID, CHANGED_SIZE_1_POSITION, CHANGED_SIZE_1_DESCRIPTION);
+		assertSecondarySizeValuesForProduct(PRODUCT_2_ID, CHANGED_SIZE_1_POSITION, CHANGED_SIZE_1_DESCRIPTION);
+		assertSecondarySizeValuesForProduct(PRODUCT_3_ID, CHANGED_SIZE_2_POSITION, CHANGED_SIZE_2_DESCRIPTION);
+		assertSecondarySizeValuesForProduct(PRODUCT_4_ID, DEFAULT_SIZE_3_POSITION, DEFAULT_SIZE_3_DESCRIPTION);
+	}
+
+	private void assertSecondarySizeValuesForProduct(String productId, Integer position, String descriptionText) {
+		Product defaultProduct = productRepository.findOne(productId);
 
 		Product.Size size = defaultProduct.getSize();
 
-		int secondarySizePosition = size.getSecondarySizePosition();
+		Integer secondarySizePosition = size.getSecondarySizePosition();
 
 		assertEquals(position, secondarySizePosition);
 

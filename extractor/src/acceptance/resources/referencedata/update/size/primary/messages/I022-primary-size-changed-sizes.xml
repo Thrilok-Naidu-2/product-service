@@ -24,7 +24,7 @@
                     <IDOCTYP>ZMDB_NCHRMAS01</IDOCTYP>
                     <CIMTYP>ZMDE_NCHRMAS01</CIMTYP>
                     <MESTYP>ZMDB_NCHRMAS01</MESTYP>
-                    <MESCOD>Z02</MESCOD>
+                    <MESCOD>Z01</MESCOD>
                     <SNDPOR>SAPFCI</SNDPOR>
                     <SNDPRT>LS</SNDPRT>
                     <SNDPRN>FCICLNT400</SNDPRN>
@@ -37,8 +37,8 @@
                     <SERIAL>20150715061811</SERIAL>
                 </EDI_DC40>
                 <Z1MD_CABNM SEGMENT="1">
-                    <ATNAM>SS0016</ATNAM>
-                    <CHARTYP>2</CHARTYP>
+                    <ATNAM>PS0016</ATNAM>
+                    <CHARTYP>1</CHARTYP>
                     <ATFOR>CHAR</ATFOR>
                     <ANZST>5</ANZST>
                     <ANZDZ>0</ANZDZ>
@@ -111,17 +111,17 @@
                             </Z1MD_W1RFOBJT>
                         </Z1MD_W1RFOBJ>
                         <Z1MD_W1RFOBJ SEGMENT="1">
-                            <OBJ_NAME>1.27</OBJ_NAME>
+                            <OBJ_NAME>1.25</OBJ_NAME>
                             <CSTFLD02>ZP</CSTFLD02>
                             <CSTFLD03>02</CSTFLD03>
-                            <CSTFLD04>022</CSTFLD04>
+                            <CSTFLD04>02</CSTFLD04>
                             <Z1MD_W1RFOBJT SEGMENT="1">
                                 <APP_ID>02</APP_ID>
                                 <HIER_ID>0G</HIER_ID>
                                 <NODE_ID>000002</NODE_ID>
                                 <OBJ_ID>000002</OBJ_ID>
                                 <SPRAS>E</SPRAS>
-                                <OBJ_DESC>1.27</OBJ_DESC>
+                                <OBJ_DESC>1.25</OBJ_DESC>
                             </Z1MD_W1RFOBJT>
                         </Z1MD_W1RFOBJ>
                         <Z1MD_W1RFOBJ SEGMENT="1">
@@ -196,7 +196,7 @@
                     <IDOCTYP>ZMDB_NCHRMAS01</IDOCTYP>
                     <CIMTYP>ZMDE_NCHRMAS01</CIMTYP>
                     <MESTYP>ZMDB_NCHRMAS01</MESTYP>
-                    <MESCOD>Z02</MESCOD>
+                    <MESCOD>Z01</MESCOD>
                     <SNDPOR>SAPFCI</SNDPOR>
                     <SNDPRT>LS</SNDPRT>
                     <SNDPRN>FCICLNT400</SNDPRN>
@@ -209,8 +209,8 @@
                     <SERIAL>20150715061810</SERIAL>
                 </EDI_DC40>
                 <Z1MD_CABNM SEGMENT="1">
-                    <ATNAM>SS0003</ATNAM>
-                    <CHARTYP>2</CHARTYP>
+                    <ATNAM>PS0003</ATNAM>
+                    <CHARTYP>1</CHARTYP>
                     <ATFOR>CHAR</ATFOR>
                     <ANZST>5</ANZST>
                     <ANZDZ>0</ANZDZ>
@@ -332,31 +332,31 @@
                             </Z1MD_W1RFOBJT>
                         </Z1MD_W1RFOBJ>
                         <Z1MD_W1RFOBJ SEGMENT="1">
-                            <OBJ_NAME>5FT</OBJ_NAME>
+                            <OBJ_NAME>5FT2</OBJ_NAME>
                             <CSTFLD02>ZC</CSTFLD02>
                             <CSTFLD03>03</CSTFLD03>
-                            <CSTFLD04>03</CSTFLD04>
+                            <CSTFLD04>032</CSTFLD04>
                             <Z1MD_W1RFOBJT SEGMENT="1">
                                 <APP_ID>02</APP_ID>
                                 <HIER_ID>03</HIER_ID>
                                 <NODE_ID>000002</NODE_ID>
                                 <OBJ_ID>000003</OBJ_ID>
                                 <SPRAS>E</SPRAS>
-                                <OBJ_DESC>5FT</OBJ_DESC>
+                                <OBJ_DESC>5FT2</OBJ_DESC>
                             </Z1MD_W1RFOBJT>
                         </Z1MD_W1RFOBJ>
                         <Z1MD_W1RFOBJ SEGMENT="1">
-                            <OBJ_NAME>6-12</OBJ_NAME>
+                            <OBJ_NAME>6-12-2</OBJ_NAME>
                             <CSTFLD02>ZC</CSTFLD02>
                             <CSTFLD03>14</CSTFLD03>
-                            <CSTFLD04>14</CSTFLD04>
+                            <CSTFLD04>142</CSTFLD04>
                             <Z1MD_W1RFOBJT SEGMENT="1">
                                 <APP_ID>02</APP_ID>
                                 <HIER_ID>03</HIER_ID>
                                 <NODE_ID>000002</NODE_ID>
                                 <OBJ_ID>000014</OBJ_ID>
                                 <SPRAS>E</SPRAS>
-                                <OBJ_DESC>6-12</OBJ_DESC>
+                                <OBJ_DESC>6-12-2</OBJ_DESC>
                             </Z1MD_W1RFOBJT>
                         </Z1MD_W1RFOBJ>
                         <Z1MD_W1RFOBJ SEGMENT="1">
