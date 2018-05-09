@@ -259,7 +259,12 @@
       "hierarchies": {
         "product": "G8-T0114V",
         "merchandising": "A11020210"
-      }
+      },
+      "pack": [
+        {
+          "packID": "000000022422218004DIS"
+        }
+      ]
     },
     {
       "productId": "000000000010009125",
@@ -411,7 +416,12 @@
       "hierarchies": {
         "product": "G8-T0114V",
         "merchandising": "A22020910"
-      }
+      },
+      "pack": [
+        {
+          "packID": "000000022422218004DIS"
+        }
+      ]
     }
   ]
 }
