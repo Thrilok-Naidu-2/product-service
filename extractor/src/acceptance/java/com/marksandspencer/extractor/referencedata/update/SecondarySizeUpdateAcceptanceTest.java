@@ -1,6 +1,8 @@
 package com.marksandspencer.extractor.referencedata.update;
 
 
+import com.marksandspencer.extractor.cache.ReferenceDataCache;
+import com.marksandspencer.extractor.cache.SecondarySizeCache;
 import com.marksandspencer.extractor.domain.persistence.Product;
 import com.marksandspencer.extractor.domain.persistence.referencedata.SecondarySizeCategory;
 import com.marksandspencer.extractor.repository.referencedata.SecondarySizeRepository;
@@ -37,6 +39,9 @@ public class SecondarySizeUpdateAcceptanceTest extends AbstractReferenceDataUpda
 	@Autowired
 	private SecondarySizeRepository secondarySizeRepository;
 
+	@Autowired
+	private SecondarySizeCache secondarySizeCache;
+
 	@Override
 	protected MongoRepository<SecondarySizeCategory, String> getReferenceDataRepository() {
 		return secondarySizeRepository;
@@ -45,6 +50,11 @@ public class SecondarySizeUpdateAcceptanceTest extends AbstractReferenceDataUpda
 	@Override
 	protected Class<SecondarySizeCategory[]> getReferenceDataArrayClass() {
 		return SecondarySizeCategory[].class;
+	}
+
+	@Override
+	protected ReferenceDataCache getCache() {
+		return secondarySizeCache;
 	}
 
 	@Test

@@ -1,6 +1,7 @@
 package com.marksandspencer.extractor.referencedata.update;
 
 
+import com.marksandspencer.extractor.cache.ReferenceDataCache;
 import com.marksandspencer.extractor.domain.persistence.Product;
 import com.marksandspencer.extractor.domain.persistence.referencedata.ProductReferenceData;
 import com.marksandspencer.extractor.kafka.Listener;
@@ -8,6 +9,7 @@ import com.marksandspencer.extractor.referencedata.AbstractReferenceDataAcceptan
 import com.marksandspencer.extractor.repository.ProductRepository;
 import com.marksandspencer.utils.files.FileUtils;
 import org.junit.After;
+import org.junit.Before;
 import org.junit.BeforeClass;
 import org.junit.ClassRule;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -39,6 +41,10 @@ public abstract class AbstractReferenceDataUpdateAcceptanceTest<T extends Produc
 	@Autowired
 	protected ProductRepository productRepository;
 
+	protected ReferenceDataCache cache;
+
+	protected abstract ReferenceDataCache getCache();
+
 	@BeforeClass
 	public static void setupBeforeClass() {
 		System.setProperty("kafka.bootstrap-server", embeddedKafka.getBrokersAsString());
@@ -47,11 +53,19 @@ public abstract class AbstractReferenceDataUpdateAcceptanceTest<T extends Produc
 		template = new KafkaTemplate<>(pf);
 	}
 
+	@Before
+	@Override
+	public void setup() {
+		super.setup();
+		cache = getCache();
+	}
+
 	@After
 	@Override
 	public void tearDown() {
 		super.tearDown();
 		productRepository.deleteAll();
+		cache.clear();
 	}
 
 	protected void sendProductMessage(String fileName) throws Exception {

@@ -1,6 +1,8 @@
 package com.marksandspencer.extractor.referencedata.update;
 
 
+import com.marksandspencer.extractor.cache.PrimarySizeCache;
+import com.marksandspencer.extractor.cache.ReferenceDataCache;
 import com.marksandspencer.extractor.domain.persistence.Product;
 import com.marksandspencer.extractor.domain.persistence.referencedata.PrimarySizeCategory;
 import com.marksandspencer.extractor.repository.referencedata.PrimarySizeRepository;
@@ -37,6 +39,9 @@ public class PrimarySizeUpdateAcceptanceTest extends AbstractReferenceDataUpdate
 	@Autowired
 	private PrimarySizeRepository primarySizeRepository;
 
+	@Autowired
+	private PrimarySizeCache primarySizeCache;
+
 	@Override
 	protected MongoRepository<PrimarySizeCategory, String> getReferenceDataRepository() {
 		return primarySizeRepository;
@@ -45,6 +50,11 @@ public class PrimarySizeUpdateAcceptanceTest extends AbstractReferenceDataUpdate
 	@Override
 	protected Class<PrimarySizeCategory[]> getReferenceDataArrayClass() {
 		return PrimarySizeCategory[].class;
+	}
+
+	@Override
+	protected ReferenceDataCache getCache() {
+		return primarySizeCache;
 	}
 
 	@Test
