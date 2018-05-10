@@ -10,7 +10,6 @@ import org.springframework.stereotype.Repository;
 
 import java.util.List;
 
-import static com.marksandspencer.product.repository.ProductQuery.FIND_BOM_BY_PRODUCT_ID;
 
 /**
  * This class is the list of mongo queries that return Product objects.

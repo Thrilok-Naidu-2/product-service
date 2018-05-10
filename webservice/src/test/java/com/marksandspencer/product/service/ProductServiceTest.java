@@ -6,6 +6,8 @@ import com.marksandspencer.product.domain.ProductEnums;
 import com.marksandspencer.product.domain.ProductGroups;
 import com.marksandspencer.product.domain.ProductListing;
 import com.marksandspencer.product.domain.StoreDisplaySales;
+import com.marksandspencer.product.domain.projections.ProductWithBom;
+import com.marksandspencer.product.domain.projections.ProductWithBomImpl;
 import com.marksandspencer.product.domain.wrappers.response.GroupList;
 import com.marksandspencer.product.exception.NoProductFoundException;
 import com.marksandspencer.product.factory.ProductFactory;
@@ -28,6 +30,7 @@ import java.util.HashMap;
 import java.util.List;
 
 import static org.hamcrest.CoreMatchers.is;
+import static org.junit.Assert.assertArrayEquals;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertThat;
 import static org.junit.Assert.assertTrue;
@@ -133,6 +136,8 @@ public class ProductServiceTest {
 	private final List<String> barcodes =  Arrays.asList(BARCODE, BARCODE_2);
 
 	private final Product defaultProduct = ProductFactory.getProduct();
+
+	private final ProductWithBomImpl defaultProductBom = ProductFactory.getProductBom();
 
 	private final ProductRepository productRepository = mock(ProductRepository.class);
 
@@ -475,6 +480,19 @@ public class ProductServiceTest {
 		verify(productRepository, times(1)).findByProductIdInAndStrokeNumberAndColourCode(anyList(), anyString(), anyString());
 		assertTrue(products.size() == 2);
 	}
+
+	@Test
+	public void shouldGetBomByProductId() {
+		when(productRepository.findBomByProductId(PRODUCT_ID)).thenReturn(defaultProductBom);
+
+		final ProductWithBom productWithBom = productService.getBomByProductId(PRODUCT_ID);
+
+		assertNotNull(productWithBom);
+		assertThat(productWithBom.getProductId(), is(PRODUCT_ID));
+		assertTrue(productWithBom.getBoms().size()== 2);
+
+	}
+
 
 	private void assertGroupsByGroupingWithOptionalFilterMatchGroups() {
 		final String grouping = (String) parameters.get(PARAMETER_GROUPING);
