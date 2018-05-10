@@ -1,12 +1,9 @@
 // All gradle modules
 include 'extractor'
-include 'extractor-packs'
 include 'webservice'
 include 'dataextract'
 include 'dataextract-supplychain'
-include 'dataextract-packs'
 include 'stackTest'
-include 'webservice-packs'
 // until we have fixed up gradle cache commenting these as it is taking too long to download dependencies for all projects
 //include 'soapui'
 //include 'jmeter'
