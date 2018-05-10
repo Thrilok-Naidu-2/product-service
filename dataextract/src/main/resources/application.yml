@@ -209,11 +209,11 @@ spring:
 
 processing:
   fullExtract:
-    estimatedTimeToCreateInSec: 21600
+    estimatedTimeToCreateInSec: 1860
   foodsExtract:
-    estimatedTimeToCreateInSec: 21600
+    estimatedTimeToCreateInSec: 180
   candhExtract:
-    estimatedTimeToCreateInSec: 21600
+    estimatedTimeToCreateInSec: 1800
 
 storage:
   blob:

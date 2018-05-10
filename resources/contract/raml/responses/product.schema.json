@@ -593,11 +593,11 @@
         "comparativePricing": {
           "type": "object",
           "properties": {
-            "Value": {
+            "value": {
               "description": "The amount of units used in comparative pricing of the comparative pricing of the product (e.g. 100ml). Mapped from I0016/ArticleHeader/Article/NetContents",
               "type": "number"
             },
-            "UnitsOfComparison": {
+            "unitsOfComparison": {
               "description": "3 digit ISO value to define the units of dimension for the comparative pricing (e.g. millilitres) (IO 20022 Unit Of Measure 2 Code ). Mapped from I0016/ArticleHeader/Article/ContentUnitISO",
               "type": "string"
             }

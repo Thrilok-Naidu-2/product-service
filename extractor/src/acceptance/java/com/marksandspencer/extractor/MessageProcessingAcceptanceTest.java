@@ -14,10 +14,10 @@ import com.marksandspencer.extractor.domain.persistence.referencedata.SizeDescri
 import com.marksandspencer.extractor.domain.persistence.referencedata.SizeRange;
 import com.marksandspencer.extractor.kafka.Listener;
 import com.marksandspencer.extractor.parser.KafkaMessageParser;
-import com.marksandspencer.extractor.repository.ColourRepository;
-import com.marksandspencer.extractor.repository.PrimarySizeRepository;
+import com.marksandspencer.extractor.repository.referencedata.ColourRepository;
+import com.marksandspencer.extractor.repository.referencedata.PrimarySizeRepository;
 import com.marksandspencer.extractor.repository.ProductRepository;
-import com.marksandspencer.extractor.repository.SecondarySizeRepository;
+import com.marksandspencer.extractor.repository.referencedata.SecondarySizeRepository;
 import com.marksandspencer.utils.files.FileUtils;
 import com.netflix.hystrix.Hystrix;
 import org.junit.After;
@@ -90,6 +90,8 @@ public class MessageProcessingAcceptanceTest {
     private static final String FILE_NAME_SIZE = "sample-product-size.xml";
 
     private static final String FILE_NAME_COLOUR = "sample-product-colour.xml";
+
+    private static final String FILE_NAME_PRODUCT_BOM = "sample-product-bom.xml";
 
     private static final String DEFAULT_MESSAGE_ID = "58C5FE66B1B62510E10080000A9020E8";
 
@@ -408,6 +410,16 @@ public class MessageProcessingAcceptanceTest {
         assertEquals(COLOUR_DESC_2, colour.getDescriptions().get(1).getDescription());
         assertEquals(LANGUAGE_FR, colour.getDescriptions().get(1).getLanguage());
     }
+
+    @Test
+    public void shouldAddProductBomDetailsFromKafkaMessage() throws InterruptedException {
+        addMessageFromFile(FILE_NAME_PRODUCT_BOM);
+
+        processMessagesIntoProducts();
+
+        assertNumberOfRepositoryUpdates(1);
+    }
+
 
     private void assertNumberOfRepositoryUpdates(final int expectedUpdates) throws InterruptedException {
         final Set<String> differingAttributes = getDifferingAttributeInProducts();

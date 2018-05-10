@@ -3,7 +3,7 @@ package com.marksandspencer.extractor.cache;
 
 import com.marksandspencer.extractor.domain.persistence.referencedata.Colour;
 import com.marksandspencer.extractor.domain.persistence.referencedata.ColourGroup;
-import com.marksandspencer.extractor.repository.ColourRepository;
+import com.marksandspencer.extractor.repository.referencedata.ColourRepository;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -63,6 +63,11 @@ public class ColourCache implements ApplicationListener<ApplicationReadyEvent>, 
             logger.error("Error occurred while refreshing the Colour Cache.", e);
             throw e;
         }
+    }
+
+    @Override
+    public void clear() {
+        colourDetails = null;
     }
 
     private Stream<Colour> getColourInfo(final ColourGroup colourGroup) {
