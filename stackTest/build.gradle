@@ -20,8 +20,6 @@ sourceSets {
 configurations {
     stackTestCompile.extendsFrom testCompile
     stackTestRuntime.extendsFrom testRuntime
-    stackTestPacksCompile.extendsFrom testCompile
-    stackTestPacksRuntime.extendsFrom testRuntime
 }
 
 dependencies {
@@ -50,18 +48,6 @@ task stackTest(type: Test) {
     mainClassName = "com.marksandspencer.stack.StackTest"
 }
 
-task stackTestPacks(type: Test) {
-    testClassesDir = sourceSets.stackTestPacks.output.classesDir
-    classpath = sourceSets.stackTestPacks.runtimeClasspath
-    mainClassName = "com.marksandspencer.stack.StackTestPacks"
-}
-
 stackTest {
     systemProperties = System.properties
 }
-
-stackTestPacks {
-    systemProperties = System.properties
-}
-
-stackTestPacks.shouldRunAfter stackTest
