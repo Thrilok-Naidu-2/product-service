@@ -39,9 +39,6 @@ public class ApplicationConfig {
 	@Value("${spring.data.mongodb.collectionName}")
 	private String collectionName;
 
-	@Value("${spring.data.mongodb.packCollectionName}")
-	private String packCollectionName;
-
 	@Value("${mq.broker1}")
 	private String defaultBrokerUrl1;
 
@@ -53,6 +50,8 @@ public class ApplicationConfig {
 
 	@Value("${mq.queueManager2}")
 	private String mqQueueManager2;
+	@Value("${mq.broker}")
+	private String defaultBrokerUrl;
 
 	@Value("${mq.queue}")
 	private String mqQueue;
@@ -94,14 +93,6 @@ public class ApplicationConfig {
 
 	public void setCollectionName(final String collectionName) {
 		this.collectionName = collectionName;
-	}
-
-	public String getPackCollectionName() {
-		return packCollectionName;
-	}
-
-	public void setPackCollectionName(String packCollectionName) {
-		this.packCollectionName = packCollectionName;
 	}
 
 	public String getPackendpoint() {
