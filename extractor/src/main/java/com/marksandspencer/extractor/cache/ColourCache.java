@@ -65,6 +65,11 @@ public class ColourCache implements ApplicationListener<ApplicationReadyEvent>, 
         }
     }
 
+    @Override
+    public void clear() {
+        colourDetails = null;
+    }
+
     private Stream<Colour> getColourInfo(final ColourGroup colourGroup) {
 
         return colourGroup.getColours().stream();

@@ -63,6 +63,11 @@ public abstract class SizeCache<T extends SizeCategory>  implements ApplicationL
         }
     }
 
+    @Override
+    public void clear() {
+        sizeDetails = null;
+    }
+
     private Stream<SizeRange> getRanges(final T sizeCategory) {
         Stream<SizeRange>  ranges = null;
         if (notEmptyCollection(sizeCategory.getRanges())) {

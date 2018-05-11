@@ -1,0 +1,60 @@
+[
+  {
+    "groupId": "000031",
+    "groupCode": "31",
+    "groupDescriptions": [
+      {
+        "language": "EN",
+        "description": "LILAC DARK"
+      }
+    ],
+    "colours": [
+      {
+        "code": "BU",
+        "descriptions": [
+          {
+            "language": "EN",
+            "description": "DARK LAVENDER",
+            "id": "000583"
+          }
+        ]
+      }
+    ],
+    "lastUpdatedSource": "2015-07-16T06:26:01Z",
+    "messageId": "55A1B3ACC8B913C0E10080000A9020E9"
+  },
+  {
+    "groupId": "000002",
+    "groupCode": "01",
+    "groupDescriptions": [
+      {
+        "language": "EN",
+        "description": "AQUA DARK"
+      }
+    ],
+    "colours": [
+      {
+        "code": "H3",
+        "descriptions": [
+          {
+            "language": "EN",
+            "description": "DARK TURQUOISE",
+            "id": "000001"
+          }
+        ]
+      },
+      {
+        "code": "UP",
+        "descriptions": [
+          {
+            "language": "EN",
+            "description": "DARK KINGFISHER",
+            "id": "000003"
+          }
+        ]
+      }
+    ],
+    "lastUpdatedSource": "2015-07-16T06:26:01Z",
+    "messageId": "55A1B3ACC8B913C0E10080000A9020E9"
+  }
+]

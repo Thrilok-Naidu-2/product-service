@@ -109,7 +109,7 @@ blob:
   containerName:  prod-productsupplychainextracts
 
 product:
-  estimatedTimeToCreateInSec: 600
+  estimatedTimeToCreateInSec: 180
 
 security:
   azureConn: true
