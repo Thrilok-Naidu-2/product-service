@@ -30,7 +30,6 @@ import java.util.HashMap;
 import java.util.List;
 
 import static org.hamcrest.CoreMatchers.is;
-import static org.junit.Assert.assertArrayEquals;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertThat;
 import static org.junit.Assert.assertTrue;
@@ -489,7 +488,7 @@ public class ProductServiceTest {
 
 		assertNotNull(productWithBom);
 		assertThat(productWithBom.getProductId(), is(PRODUCT_ID));
-		assertTrue(productWithBom.getBoms().size()== 2);
+		assertTrue(productWithBom.getBoms().size() == 2);
 
 	}
 

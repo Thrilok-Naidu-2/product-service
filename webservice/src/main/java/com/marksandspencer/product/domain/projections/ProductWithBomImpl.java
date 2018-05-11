@@ -9,6 +9,7 @@ public class ProductWithBomImpl implements ProductWithBom {
 	private String productId;
 
 	private List<BillOfMaterial> boms;
+
 	@Override
 	public String getProductId() {
 		return productId;

@@ -7,7 +7,7 @@ import java.util.List;
 @JsonPropertyOrder({
 		"productId",
 		"boms"
-	})
+		})
 public interface ProductWithBom {
 
 	String getProductId();

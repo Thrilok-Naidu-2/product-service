@@ -99,6 +99,7 @@ public class ProductController {
 	 * Search Product.
 	 * @return {@link ProductList}
 	 */
+
 	@RequestMapping(value = "/v1/search", method = RequestMethod.GET, produces = "application/json")
 	@ApiImplicitParams({
 			@ApiImplicitParam(name = "page", dataType = "integer", paramType = "query",
