@@ -94,8 +94,8 @@ public abstract class AbstractProductSizesBulkUpdater extends AbstractProductAtt
 	}
 
 	private int getIndex(SizeLookupKey sizeKey) {
-		//It is expected that getSizeDescId is always padded integer at this stage therefore there is no error handling for potential parsing exceptions
-		return parseInt(sizeKey.getSizeDescId());
+		//It is expected that getSizeIndex is always padded integer at this stage therefore there is no error handling for potential parsing exceptions
+		return parseInt(sizeKey.getSizeIndex());
 	}
 
 	private String getDescription(Size size) {

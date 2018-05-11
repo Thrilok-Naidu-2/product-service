@@ -8,19 +8,19 @@ public final class SizeLookupKey {
 
     private final String rangeCode;
 
-    private final String sizeDescId;
+    private final String sizeIndex;
 
-    public SizeLookupKey(final String rangeCode, final String sizeDescId) {
+    public SizeLookupKey(final String rangeCode, final String sizeIndex) {
         this.rangeCode = rangeCode;
-        this.sizeDescId = sizeDescId;
+        this.sizeIndex = sizeIndex;
     }
 
     public String getRangeCode() {
         return rangeCode;
     }
 
-    public String getSizeDescId() {
-        return sizeDescId;
+    public String getSizeIndex() {
+        return sizeIndex;
     }
 
     @Override
@@ -33,7 +33,7 @@ public final class SizeLookupKey {
 
         return new EqualsBuilder()
                 .append(rangeCode, sizeLookupKey.rangeCode)
-                .append(sizeDescId, sizeLookupKey.sizeDescId)
+                .append(sizeIndex, sizeLookupKey.sizeIndex)
                 .isEquals();
     }
 
@@ -41,7 +41,7 @@ public final class SizeLookupKey {
     public int hashCode() {
         return new HashCodeBuilder(17, 37)
                 .append(rangeCode)
-                .append(sizeDescId)
+                .append(sizeIndex)
                 .toHashCode();
     }
 
@@ -49,7 +49,7 @@ public final class SizeLookupKey {
     public String toString() {
         return new ToStringBuilder(this)
                 .append("rangeCode", rangeCode)
-                .append("sizeDescId", sizeDescId)
+                .append("sizeIndex", sizeIndex)
                 .toString();
     }
 }
