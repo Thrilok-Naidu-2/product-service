@@ -1,15 +1,19 @@
 {
-  "productId": "000000000060120661",
-  "boms": [
+  "productId":"000000000060120661",
+  "boms":[
     {
-      "bomProductId": "000000000060120486",
-      "quantity": 1,
-      "unitQuantity": "Portion"
-    },
-    {
-      "bomProductId": "000000000060120487",
-      "quantity": 2,
-      "unitQuantity": "Gram"
+      "bom":{
+        "bomProductId":"000000000060120486",
+        "quantity":1,
+        "unitQuantity":"POR"
+      },
+      "bom":{
+        "bomProductId":"000000000060120487",
+        "quantity":2,
+        "unitQuantity":"GR"
+      }
     }
   ]
 }
+
+

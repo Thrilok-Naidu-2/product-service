@@ -459,13 +459,10 @@ public class ProductFactory {
     }
 
 	public static ProductWithBomImpl getProductBom() {
-		final Product productWithBom = setProductBom(DEFAULT_PRODUCT_ID);
-		return new ProductWithBomImpl(productWithBom.getProductId(), productWithBom.getBoms());
+		return new ProductWithBomImpl(DEFAULT_PRODUCT_ID, getBomList());
 	}
 
-	private static Product setProductBom(final String productId) {
-		final Product product = new Product();
-		product.setProductId(productId);
+	private static List<BillOfMaterial> getBomList() {
 		final BillOfMaterial billOfMaterial_1 = new BillOfMaterial();
 		billOfMaterial_1.setBomProductId("000000000060120486");
 		billOfMaterial_1.setQuantity(2.0);
@@ -477,8 +474,7 @@ public class ProductFactory {
 		final List<BillOfMaterial> billOfMaterialList = new ArrayList<>(2);
 		billOfMaterialList.add(billOfMaterial_1);
 		billOfMaterialList.add(billOfMaterial_2);
-		product.setBoms(billOfMaterialList);
-		return product;
+		return billOfMaterialList;
 	}
 
 }
