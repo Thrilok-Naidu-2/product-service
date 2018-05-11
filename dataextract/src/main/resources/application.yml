@@ -69,6 +69,20 @@ processing:
       #The following parameters take effect only if testMode is enabled
       firstChunkNo: 0
       maxNumOfChunks: 4
+  bomExtract:
+      type: CHUNKED
+      extractInterval:  16
+      estimatedTimeToCreateInSec: 10
+      chunkSize: 10000
+      queryThreadNo: 2
+      maxAttempts: 3
+      waitBetweenAttemptsMs: 3000
+      deleteTempFiles: true
+      testMode:
+        enabled: false
+        #The following parameters take effect only if testMode is enabled
+        firstChunkNo: 0
+        maxNumOfChunks: 4
 storage:
   blob:
     account:
@@ -91,6 +105,11 @@ storage:
         containerName:  productextracts
         blobName: candhproduct.json
         blobNameZipped: candhproduct.json.gz
+      bomExtract:
+        storageAccessPolicyName: bomProductExtractSasPolicy
+        containerName:  productextracts
+        blobName: bomproduct.json
+        blobNameZipped: bomproduct.json.gz
 
 ---
 spring:
@@ -120,6 +139,9 @@ processing:
   candhExtract:
     chunkSize: 3
     estimatedTimeToCreateInSec: 5
+  bomExtract:
+    chunkSize: 3
+    estimatedTimeToCreateInSec: 5
 
 storage:
   blob:
@@ -129,6 +151,8 @@ storage:
       foodsExtract:
         containerName: acceptancetest-productextracts
       candhExtract:
+        containerName: acceptancetest-productextracts
+      bomExtract:
         containerName: acceptancetest-productextracts
 
 ---
@@ -150,6 +174,8 @@ processing:
     estimatedTimeToCreateInSec: 1200
   candhExtract:
     estimatedTimeToCreateInSec: 7200
+  bomExtract:
+      estimatedTimeToCreateInSec: 7200
 
 storage:
   blob:
@@ -159,6 +185,8 @@ storage:
       foodsExtract:
         containerName: stage-productextracts
       candhExtract:
+        containerName: stage-productextracts
+      bomExtract:
         containerName: stage-productextracts
 security:
   azureConn: true
