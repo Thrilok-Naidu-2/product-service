@@ -1,7 +1,7 @@
 package com.marksandspencer.extractor.cache;
 
 import com.marksandspencer.extractor.domain.persistence.referencedata.Size;
-import com.marksandspencer.extractor.domain.persistence.referencedata.SizeCacheKey;
+import com.marksandspencer.extractor.domain.persistence.referencedata.SizeLookupKey;
 import com.marksandspencer.extractor.domain.persistence.referencedata.SizeCategory;
 import com.marksandspencer.extractor.handler.referencedata.lookup.extractor.SizesLookupDataExtractor;
 import org.slf4j.Logger;
@@ -23,18 +23,18 @@ public abstract class SizeCache<T extends SizeCategory>  implements ApplicationL
 
     private final SizesLookupDataExtractor lookupDataExtractor;
 
-    private volatile Map<SizeCacheKey, Size> sizeDetails;
+    private volatile Map<SizeLookupKey, Size> sizeDetails;
 
     public SizeCache(MongoRepository<T, String> sizeRepository, SizesLookupDataExtractor lookupDataExtractor) {
         this.sizeRepository = sizeRepository;
         this.lookupDataExtractor = lookupDataExtractor;
     }
 
-    public Size getSize(final SizeCacheKey sizeCacheKey) {
+    public Size getSize(final SizeLookupKey sizeLookupKey) {
         if (sizeDetails == null) {
             refresh();
         }
-        return sizeDetails != null ? sizeDetails.get(sizeCacheKey) : null;
+        return sizeDetails != null ? sizeDetails.get(sizeLookupKey) : null;
 
     }
 

@@ -6,7 +6,7 @@ import com.marksandspencer.extractor.cache.SecondarySizeCache;
 import com.marksandspencer.extractor.domain.persistence.referencedata.Colour;
 import com.marksandspencer.extractor.domain.persistence.referencedata.ColourDescription;
 import com.marksandspencer.extractor.domain.persistence.referencedata.Size;
-import com.marksandspencer.extractor.domain.persistence.referencedata.SizeCacheKey;
+import com.marksandspencer.extractor.domain.persistence.referencedata.SizeLookupKey;
 import com.marksandspencer.extractor.domain.persistence.referencedata.SizeDescription;
 import com.marksandspencer.extractor.service.impl.ReferenceDataServiceImpl;
 import org.junit.Test;
@@ -76,7 +76,7 @@ public class ReferenceDataServiceTest {
     @Test
     public void shouldGetPrimarySizeCache() {
         Size sizeRef = buildSize();
-        when(primarySizeCache.getSize(new SizeCacheKey(RANGE_CODE, SIZE_DESC_ID))).thenReturn(sizeRef);
+        when(primarySizeCache.getSize(new SizeLookupKey(RANGE_CODE, SIZE_DESC_ID))).thenReturn(sizeRef);
         Size size = referenceDataService.getPrimarySize(RANGE_CODE, SIZE_DESC_ID);
         assertEquals(size, sizeRef);
     }
@@ -85,7 +85,7 @@ public class ReferenceDataServiceTest {
     @Test
     public void shouldGetSecondarySizeCache() {
         Size sizeRef = buildSize();
-        when(secondarySizeCache.getSize(new SizeCacheKey(RANGE_CODE, SIZE_DESC_ID ))).thenReturn(sizeRef);
+        when(secondarySizeCache.getSize(new SizeLookupKey(RANGE_CODE, SIZE_DESC_ID ))).thenReturn(sizeRef);
         Size size = referenceDataService.getSecondarySize(RANGE_CODE, SIZE_DESC_ID);
         assertEquals(size, sizeRef);
     }

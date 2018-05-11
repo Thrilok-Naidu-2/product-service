@@ -1,7 +1,7 @@
 package com.marksandspencer.extractor.repository.referencedata.bulkupdate;
 
 import com.marksandspencer.extractor.domain.persistence.referencedata.Size;
-import com.marksandspencer.extractor.domain.persistence.referencedata.SizeCacheKey;
+import com.marksandspencer.extractor.domain.persistence.referencedata.SizeLookupKey;
 import com.marksandspencer.extractor.domain.referencedata.delta.ReferenceDataDelta;
 import com.marksandspencer.extractor.domain.referencedata.delta.SizesDelta;
 import org.apache.commons.lang3.StringUtils;
@@ -60,27 +60,27 @@ public abstract class AbstractProductSizesBulkUpdater extends AbstractProductAtt
 		return updateOperations;
 	}
 
-	private List<Pair<Query, Update>> createSizeSettingOperations(Map<SizeCacheKey, Size> sizes) {
+	private List<Pair<Query, Update>> createSizeSettingOperations(Map<SizeLookupKey, Size> sizes) {
 		return sizes.entrySet().stream().map(entry -> createSizeSettingOperation(entry.getKey(), entry.getValue())).collect(toList());
 	}
 
-	private Pair<Query, Update> createSizeSettingOperation(SizeCacheKey sizeKey, Size size) {
+	private Pair<Query, Update> createSizeSettingOperation(SizeLookupKey sizeKey, Size size) {
 		Query query = getQueryToFindSize(sizeKey);
 		Update update = createSizeUpdateOperation(size);
 		return Pair.of(query, update);
 	}
 
-	private List<Pair<Query, Update>> createSizeUnsettingOperations(Map<SizeCacheKey, Size> sizes) {
+	private List<Pair<Query, Update>> createSizeUnsettingOperations(Map<SizeLookupKey, Size> sizes) {
 		return sizes.entrySet().stream().map(entry -> createSizeUnsettingOperation(entry.getKey())).collect(toList());
 	}
 
-	private Pair<Query, Update> createSizeUnsettingOperation(SizeCacheKey sizeKey) {
+	private Pair<Query, Update> createSizeUnsettingOperation(SizeLookupKey sizeKey) {
 		Query query = getQueryToFindSize(sizeKey);
 		Update update = createSizeUpdateOperation(getNotDefinedDescriptionValue(), getNotDefinedPositionValue());
 		return Pair.of(query, update);
 	}
 
-	private Query getQueryToFindSize(SizeCacheKey sizeKey) {
+	private Query getQueryToFindSize(SizeLookupKey sizeKey) {
 		Criteria criteria = new Criteria(sizeRangePath).is(sizeKey.getRangeCode()).and(sizeIndexPath).is(getIndex(sizeKey));
 		return new Query().addCriteria(criteria);
 	}
@@ -93,9 +93,9 @@ public abstract class AbstractProductSizesBulkUpdater extends AbstractProductAtt
 		return new Update().set(sizeDescriptionPath, description).set(sizePositionPath, position);
 	}
 
-	private int getIndex(SizeCacheKey sizeKey) {
-		//It is expected that getSizeDescId is always padded integer at this stage therefore there is no error handling for potential parsing exceptions
-		return parseInt(sizeKey.getSizeDescId());
+	private int getIndex(SizeLookupKey sizeKey) {
+		//It is expected that getSizeIndex is always padded integer at this stage therefore there is no error handling for potential parsing exceptions
+		return parseInt(sizeKey.getSizeIndex());
 	}
 
 	private String getDescription(Size size) {

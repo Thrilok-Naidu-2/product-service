@@ -1,7 +1,7 @@
 package com.marksandspencer.extractor.handler.referencedata.lookup.extractor;
 
 import com.marksandspencer.extractor.domain.persistence.referencedata.Size;
-import com.marksandspencer.extractor.domain.persistence.referencedata.SizeCacheKey;
+import com.marksandspencer.extractor.domain.persistence.referencedata.SizeLookupKey;
 import com.marksandspencer.extractor.domain.persistence.referencedata.SizeCategory;
 import com.marksandspencer.extractor.domain.persistence.referencedata.SizeDescription;
 import com.marksandspencer.extractor.domain.persistence.referencedata.SizeRange;
@@ -28,13 +28,13 @@ public class SizesLookupDataExtractor {
 
 	private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
-	public <T extends SizeCategory> Map<SizeCacheKey, Size> extractLookupData(final List<T> currentReferenceData) {
+	public <T extends SizeCategory> Map<SizeLookupKey, Size> extractLookupData(final List<T> currentReferenceData) {
 
-		Map<String, Map<SizeCacheKey, Size>> sizesPerCategory = new HashMap<>();
+		Map<String, Map<SizeLookupKey, Size>> sizesPerCategory = new HashMap<>();
 
 		listOf(currentReferenceData).stream().filter(this::validCategoryName).forEach(category -> sizesPerCategory.put(category.getCategoryName(), getSizesForCategory(category)));
 
-		Map<SizeCacheKey, Size> allSizes = mergeSizesFromCategories(sizesPerCategory);
+		Map<SizeLookupKey, Size> allSizes = mergeSizesFromCategories(sizesPerCategory);
 
 		return allSizes;
 	}
@@ -49,9 +49,9 @@ public class SizesLookupDataExtractor {
 		return true;
 	}
 
-	private <T extends SizeCategory> Map<SizeCacheKey, Size> getSizesForCategory(T category) {
+	private <T extends SizeCategory> Map<SizeLookupKey, Size> getSizesForCategory(T category) {
 
-		Map<SizeCacheKey, Size> sizesForCategory = new HashMap<>();
+		Map<SizeLookupKey, Size> sizesForCategory = new HashMap<>();
 
 		listOf(category.getRanges()).stream().filter(this::validRangeCode).forEach(range -> sizesForCategory.putAll(getSizesForRange(range)));
 
@@ -70,19 +70,19 @@ public class SizesLookupDataExtractor {
 		return true;
 	}
 
-	private Map<SizeCacheKey, Size> getSizesForRange(SizeRange range) {
+	private Map<SizeLookupKey, Size> getSizesForRange(SizeRange range) {
 		String rangeCode = range.getRangeCode();
 
-		Map<SizeCacheKey, Size> sizesForRange = new HashMap<>();
+		Map<SizeLookupKey, Size> sizesForRange = new HashMap<>();
 
 		listOf(range.getSizes()).forEach(size -> sizesForRange.putAll(getSizesPerIndex(rangeCode, size)));
 
 		return sizesForRange;
 	}
 
-	private Map<SizeCacheKey, Size> getSizesPerIndex(String rangeCode, Size size) {
+	private Map<SizeLookupKey, Size> getSizesPerIndex(String rangeCode, Size size) {
 
-		Map<SizeCacheKey, Size> sizesPerIndex = new HashMap<>();
+		Map<SizeLookupKey, Size> sizesPerIndex = new HashMap<>();
 
 		listOf(size.getDescriptions()).stream().filter(this::isEnglish).filter(this::hasIndex).forEach(description -> addSizeForDescription(sizesPerIndex, rangeCode, size, description));
 
@@ -109,11 +109,11 @@ public class SizesLookupDataExtractor {
 		return true;
 	}
 
-	private void addSizeForDescription(Map<SizeCacheKey, Size> sizesPerIndex, String rangeCode, Size size, SizeDescription description) {
+	private void addSizeForDescription(Map<SizeLookupKey, Size> sizesPerIndex, String rangeCode, Size size, SizeDescription description) {
 
 		String descriptionId = description.getId();
 
-		SizeCacheKey sizeKey = createKey(rangeCode, descriptionId);
+		SizeLookupKey sizeKey = createKey(rangeCode, descriptionId);
 
 		if (sizesPerIndex.containsKey(sizeKey)) {
 			logger.error("Ignoring duplicate '" + description.getLanguage() + "' language size description for range '" + rangeCode + "'. Size being processed: " + size + ". Size kept in map: " + sizesPerIndex.get(sizeKey));
@@ -125,22 +125,22 @@ public class SizesLookupDataExtractor {
 		sizesPerIndex.put(sizeKey, extractedSize);
 	}
 
-	private SizeCacheKey createKey(String rangeCode, String descriptionId) {
-		return new SizeCacheKey(rangeCode, as2PaddedIntegerString(descriptionId));
+	private SizeLookupKey createKey(String rangeCode, String descriptionId) {
+		return new SizeLookupKey(rangeCode, as2PaddedIntegerString(descriptionId));
 	}
 
-	private Map<SizeCacheKey, Size> mergeSizesFromCategories(final Map<String, Map<SizeCacheKey, Size>> sizesPerCategory) {
+	private Map<SizeLookupKey, Size> mergeSizesFromCategories(final Map<String, Map<SizeLookupKey, Size>> sizesPerCategory) {
 
-		Map<SizeCacheKey, List<SizeWithCategory>> allSizesForAllCategories = new HashMap<>();
+		Map<SizeLookupKey, List<SizeWithCategory>> allSizesForAllCategories = new HashMap<>();
 
 		sizesPerCategory.entrySet().forEach(sizePerCategory -> mergeSizesPerCategory(allSizesForAllCategories, sizePerCategory.getKey(), sizePerCategory.getValue()));
 
-		Map<SizeCacheKey, Size> allSizes = allSizesForAllCategories.entrySet().stream().filter(this::noDuplicateSize).map(this::toSingleSizePerKey).filter(Objects::nonNull).collect(Collectors.toMap(Map.Entry::getKey, Map.Entry::getValue));
+		Map<SizeLookupKey, Size> allSizes = allSizesForAllCategories.entrySet().stream().filter(this::noDuplicateSize).map(this::toSingleSizePerKey).filter(Objects::nonNull).collect(Collectors.toMap(Map.Entry::getKey, Map.Entry::getValue));
 
 		return allSizes;
 	}
 
-	private void mergeSizesPerCategory(Map<SizeCacheKey, List<SizeWithCategory>> allSizes, String category, Map<SizeCacheKey, Size> sizesForCategory) {
+	private void mergeSizesPerCategory(Map<SizeLookupKey, List<SizeWithCategory>> allSizes, String category, Map<SizeLookupKey, Size> sizesForCategory) {
 
 		if (sizesForCategory == null) {
 			logger.error("No sizes were found for category: " + category);
@@ -150,7 +150,7 @@ public class SizesLookupDataExtractor {
 		sizesForCategory.entrySet().forEach(sizeForCategory -> addSize(allSizes, category, sizeForCategory.getKey(), sizeForCategory.getValue()));
 	}
 
-	private void addSize(Map<SizeCacheKey, List<SizeWithCategory>> allSizes, String category, SizeCacheKey key, Size size) {
+	private void addSize(Map<SizeLookupKey, List<SizeWithCategory>> allSizes, String category, SizeLookupKey key, Size size) {
 
 		if (!allSizes.containsKey(key)) {
 			allSizes.put(key, new ArrayList<>(1));
@@ -167,7 +167,7 @@ public class SizesLookupDataExtractor {
 	 * items (to avoid ambiguity) and log an error to be able to detect these cases and do the right action to correct it.
 	 * (We do not expect that this ever happen, but need to report if happens.)
 	 */
-	private boolean noDuplicateSize(Map.Entry<SizeCacheKey, List<SizeWithCategory>> sizesPerKey) {
+	private boolean noDuplicateSize(Map.Entry<SizeLookupKey, List<SizeWithCategory>> sizesPerKey) {
 
 		List<SizeWithCategory> sizesWithCategory = sizesPerKey.getValue();
 
@@ -181,8 +181,8 @@ public class SizesLookupDataExtractor {
 		}
 	}
 
-	private Map.Entry<SizeCacheKey, Size> toSingleSizePerKey(Map.Entry<SizeCacheKey, List<SizeWithCategory>> sizeWithCategory) {
-		SizeCacheKey key = sizeWithCategory.getKey();
+	private Map.Entry<SizeLookupKey, Size> toSingleSizePerKey(Map.Entry<SizeLookupKey, List<SizeWithCategory>> sizeWithCategory) {
+		SizeLookupKey key = sizeWithCategory.getKey();
 		List<SizeWithCategory> values = sizeWithCategory.getValue();
 
 		if (values.size() < 1) {

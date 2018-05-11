@@ -4,23 +4,23 @@ import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 import org.apache.commons.lang3.builder.ToStringBuilder;
 
-public final class SizeCacheKey {
+public final class SizeLookupKey {
 
     private final String rangeCode;
 
-    private final String sizeDescId;
+    private final String sizeIndex;
 
-    public SizeCacheKey(final String rangeCode, final String sizeDescId) {
+    public SizeLookupKey(final String rangeCode, final String sizeIndex) {
         this.rangeCode = rangeCode;
-        this.sizeDescId = sizeDescId;
+        this.sizeIndex = sizeIndex;
     }
 
     public String getRangeCode() {
         return rangeCode;
     }
 
-    public String getSizeDescId() {
-        return sizeDescId;
+    public String getSizeIndex() {
+        return sizeIndex;
     }
 
     @Override
@@ -29,11 +29,11 @@ public final class SizeCacheKey {
 
         if (o == null || getClass() != o.getClass()) return false;
 
-        SizeCacheKey sizeCacheKey = (SizeCacheKey) o;
+        SizeLookupKey sizeLookupKey = (SizeLookupKey) o;
 
         return new EqualsBuilder()
-                .append(rangeCode, sizeCacheKey.rangeCode)
-                .append(sizeDescId, sizeCacheKey.sizeDescId)
+                .append(rangeCode, sizeLookupKey.rangeCode)
+                .append(sizeIndex, sizeLookupKey.sizeIndex)
                 .isEquals();
     }
 
@@ -41,7 +41,7 @@ public final class SizeCacheKey {
     public int hashCode() {
         return new HashCodeBuilder(17, 37)
                 .append(rangeCode)
-                .append(sizeDescId)
+                .append(sizeIndex)
                 .toHashCode();
     }
 
@@ -49,7 +49,7 @@ public final class SizeCacheKey {
     public String toString() {
         return new ToStringBuilder(this)
                 .append("rangeCode", rangeCode)
-                .append("sizeDescId", sizeDescId)
+                .append("sizeIndex", sizeIndex)
                 .toString();
     }
 }
