@@ -282,6 +282,7 @@ public class ProductFactory {
 		product.setVersion(Arrays.asList(version));
 		ProductGroups groups = new ProductGroups();
 		groups.setOrder(ProductGroups.OrderType.NORMAL);
+		groups.setHospOrderingGrpID("random");
 		product.setGroups(groups);
 		setProductTax(product);
 		setProductRestrictions(product);

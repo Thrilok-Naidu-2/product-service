@@ -17,12 +17,22 @@ public class ProductGroups {
     @JsonProperty
     private OrderType order;
 
+    private String hospOrderingGrpID;
+
     public OrderType getOrder() {
         return order;
     }
 
     public void setOrder(OrderType order) {
         this.order = order;
+    }
+
+    public String getHospOrderingGrpID() {
+        return hospOrderingGrpID;
+    }
+
+    public void setHospOrderingGrpID(String hospOrderingGrpID) {
+        this.hospOrderingGrpID = hospOrderingGrpID;
     }
 
     @Override
@@ -53,6 +63,7 @@ public class ProductGroups {
     public String toString() {
         return "ProductGroups{"
                 + "order='" + order + '\''
+                + "HospOrderingGrpID='" + hospOrderingGrpID + '\''
                 + '}';
     }
 

@@ -654,6 +654,11 @@
                 "ChilledHampers",
                 "NotDefined"
               ]
+            },
+            "hospOrderingGrpID": {
+              "description": "Represents the ordering group of Articles used in hospitality to manage stock of a product that is used in multiple locations within the store. The HospOrderingGrpID is the ProductID of the Product that is ordered (the parent), whereas this product is the child that is sold/stock adjusted. Mapped from I0016/ArticleHeader/HospOrderingGrpID",
+              "type": "string",
+              "maxLength": 18
             }
           }
         },
