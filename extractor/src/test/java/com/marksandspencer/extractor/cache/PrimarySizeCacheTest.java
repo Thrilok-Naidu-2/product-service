@@ -2,9 +2,9 @@ package com.marksandspencer.extractor.cache;
 
 import com.marksandspencer.extractor.domain.persistence.referencedata.PrimarySizeCategory;
 import com.marksandspencer.extractor.factory.ReferenceDataFactory;
+import com.marksandspencer.extractor.handler.referencedata.lookup.extractor.SizesLookupDataExtractor;
 import com.marksandspencer.extractor.repository.referencedata.PrimarySizeRepository;
 import org.junit.runner.RunWith;
-import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.runners.MockitoJUnitRunner;
 import org.springframework.data.mongodb.repository.MongoRepository;
@@ -17,9 +17,6 @@ public class PrimarySizeCacheTest extends AbstractSizeCacheTest<PrimarySizeCateg
     @Mock
     private PrimarySizeRepository primarySizeRepository;
 
-    @InjectMocks
-    private PrimarySizeCache primarySizeCache;
-
     @Override
     protected MongoRepository<PrimarySizeCategory, String> getRepository() {
         return primarySizeRepository;
@@ -31,8 +28,8 @@ public class PrimarySizeCacheTest extends AbstractSizeCacheTest<PrimarySizeCateg
     }
 
     @Override
-    protected PrimarySizeCache getCache() {
-        return  primarySizeCache;
+    protected PrimarySizeCache createCache() {
+        return new PrimarySizeCache(primarySizeRepository, new SizesLookupDataExtractor());
     }
 
 }

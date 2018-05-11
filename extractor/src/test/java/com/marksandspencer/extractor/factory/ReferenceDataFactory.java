@@ -203,7 +203,6 @@ public class ReferenceDataFactory {
 
     private static final String SIZE_DESCRIPTION_ID_2_2_2_2 = "001234";
 
-
     private static final String LANGUAGE1 = "EN";
 
     private static final String LANGUAGE2 = "FR";

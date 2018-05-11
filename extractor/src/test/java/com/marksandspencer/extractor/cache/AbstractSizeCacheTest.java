@@ -10,6 +10,8 @@ import org.springframework.data.mongodb.repository.MongoRepository;
 import java.util.ArrayList;
 import java.util.List;
 
+import static com.marksandspencer.extractor.handler.referencedata.ReferenceDataConstants.LANGUAGE_EN;
+import static java.util.stream.Collectors.toList;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertNull;
@@ -45,14 +47,14 @@ public abstract class AbstractSizeCacheTest<T extends SizeCategory> {
 
     protected abstract MongoRepository<T, String> getRepository();
 
-    protected abstract SizeCache getCache();
+    protected abstract SizeCache<T> createCache();
 
-    protected abstract List<T>   getCategories();
+    protected abstract List<T> getCategories();
 
     @Before
     public void setup() {
         repository = getRepository();
-        sizeCache = getCache();
+        sizeCache = createCache();
         sizeCategories = getCategories();
     }
 
@@ -67,8 +69,8 @@ public abstract class AbstractSizeCacheTest<T extends SizeCategory> {
     public void shouldHaveSizeFromCacheWithValidDataAvailable() {
         when(repository.findAll()).thenReturn(sizeCategories);
         Size sizeFromCache = sizeCache.getSize(new SizeCacheKey(RANGE_CODE_1_2, SIZE_DESCRIPTION_ID_1_2_1_1));
-        Size sizeFromDb = sizeCategories.get(0).getRanges().get(1).getSizes().get(0);
-        assertSize(sizeFromCache, sizeFromDb);
+        Size expectedSize = withEnglishDescriptionOnly(sizeCategories.get(0).getRanges().get(1).getSizes().get(0));
+        assertSize(expectedSize, sizeFromCache);
     }
 
     @Test
@@ -88,16 +90,16 @@ public abstract class AbstractSizeCacheTest<T extends SizeCategory> {
     public void testSizeForSizeDescriptionIdHavingOnlyZerosForGivenRangeCode() {
         when(repository.findAll()).thenReturn(sizeCategories);
         Size sizeFromCache = sizeCache.getSize(new SizeCacheKey(RANGE_CODE_1_1, SIZE_DESCRIPTION_ID_1_1_1_1));
-        Size sizeFromDb = sizeCategories.get(0).getRanges().get(0).getSizes().get(0);
-        assertSize(sizeFromCache, sizeFromDb);
+        Size expectedSize = withEnglishDescriptionOnly(sizeCategories.get(0).getRanges().get(0).getSizes().get(0));
+        assertSize(expectedSize, sizeFromCache);
     }
 
     @Test
     public void testSizeForSizeDescriptionIdHavingNoLeadingZerosForGivenRangeCode() {
         when(repository.findAll()).thenReturn(sizeCategories);
         Size sizeFromCache = sizeCache.getSize(new SizeCacheKey(RANGE_CODE_2_2, SIZE_DESCRIPTION_ID_2_2_2_1));
-        Size sizeFromDb = sizeCategories.get(1).getRanges().get(1).getSizes().get(1);
-        assertSize(sizeFromCache, sizeFromDb);
+        Size expectedSize = withEnglishDescriptionOnly(sizeCategories.get(1).getRanges().get(1).getSizes().get(1));
+        assertSize(expectedSize, sizeFromCache);
     }
 
     @Test
@@ -135,6 +137,14 @@ public abstract class AbstractSizeCacheTest<T extends SizeCategory> {
     private void assertSize(Size sizeFromCache, Size sizeFromDb) {
         assertNotNull(sizeFromCache);
         assertEquals(sizeFromCache, sizeFromDb);
+    }
+
+    private Size withEnglishDescriptionOnly(Size size) {
+        return new Size(
+                size.getIndex(),
+                size.getPosition(),
+                size.getDescriptions().stream().filter(desc -> LANGUAGE_EN.equals(desc.getLanguage())).collect(toList())
+        );
     }
 
 }

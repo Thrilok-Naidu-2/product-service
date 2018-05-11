@@ -100,6 +100,7 @@ public abstract class AbstractProductSizesBulkUpdater extends AbstractProductAtt
 
 	private String getDescription(Size size) {
 		//size.getDescriptions() cannot be null here
+		//Size should have only English descriptions here. If those will not be filtered out at a previous stage in the future, they need to be filtered here
 		List<String> englishDescriptions = size.getDescriptions().stream()
 				.map(description -> description.getDescription())
 				.filter(StringUtils::isNotBlank)
