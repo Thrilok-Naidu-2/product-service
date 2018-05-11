@@ -136,8 +136,8 @@ public class SizesLookupDataExtractorTest {
 		assertEquals(expectedExtractedSizes, extractedSizes);
 	}
 
-	private SizeLookupKey key(String rangeCode, String sizeDescId) {
-		return new SizeLookupKey(rangeCode, sizeDescId);
+	private SizeLookupKey key(String rangeCode, String sizeIndex) {
+		return new SizeLookupKey(rangeCode, sizeIndex);
 	}
 
 	private SizeCategory getCategory(List<SizeCategory> sizes, String categoryName) {
