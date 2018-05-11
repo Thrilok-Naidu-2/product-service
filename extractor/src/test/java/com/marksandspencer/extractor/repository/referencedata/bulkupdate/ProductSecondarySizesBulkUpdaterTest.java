@@ -3,7 +3,7 @@ package com.marksandspencer.extractor.repository.referencedata.bulkupdate;
 import com.marksandspencer.extractor.domain.persistence.LegacySize;
 import com.marksandspencer.extractor.domain.persistence.Product;
 import com.marksandspencer.extractor.domain.persistence.referencedata.Size;
-import com.marksandspencer.extractor.domain.persistence.referencedata.SizeCacheKey;
+import com.marksandspencer.extractor.domain.persistence.referencedata.SizeLookupKey;
 import com.marksandspencer.extractor.domain.persistence.referencedata.SizeFactory;
 import com.marksandspencer.extractor.domain.referencedata.delta.SizesDelta;
 import com.marksandspencer.extractor.factory.ProductFactory;
@@ -162,9 +162,9 @@ public class ProductSecondarySizesBulkUpdaterTest {
 						SIZE_DESCRIPTION_ID_4_1_1
 				));
 
-		Map<SizeCacheKey, Size> changedSizes = new HashMap<>();
-		changedSizes.put(new SizeCacheKey(RANGE_CODE_1, SIZE_DESCRIPTION_ID_1_1_1), changedSizeForRangeCode1Id1);
-		changedSizes.put(new SizeCacheKey(RANGE_CODE_4, SIZE_DESCRIPTION_ID_4_1_1), changedSizeForRangeCode4Id4);
+		Map<SizeLookupKey, Size> changedSizes = new HashMap<>();
+		changedSizes.put(new SizeLookupKey(RANGE_CODE_1, SIZE_DESCRIPTION_ID_1_1_1), changedSizeForRangeCode1Id1);
+		changedSizes.put(new SizeLookupKey(RANGE_CODE_4, SIZE_DESCRIPTION_ID_4_1_1), changedSizeForRangeCode4Id4);
 
 		SizesDelta delta = new SizesDelta(emptyMap(), emptyMap(), changedSizes);
 
@@ -205,8 +205,8 @@ public class ProductSecondarySizesBulkUpdaterTest {
 						SIZE_DESCRIPTION_ID_1_1_1
 				));
 
-		Map<SizeCacheKey, Size> changedSizes = new HashMap<>();
-		changedSizes.put(new SizeCacheKey(RANGE_CODE_1, SIZE_DESCRIPTION_ID_1_1_1), changedSizeForRangeCode1Id1);
+		Map<SizeLookupKey, Size> changedSizes = new HashMap<>();
+		changedSizes.put(new SizeLookupKey(RANGE_CODE_1, SIZE_DESCRIPTION_ID_1_1_1), changedSizeForRangeCode1Id1);
 
 		SizesDelta delta = new SizesDelta(emptyMap(), emptyMap(), changedSizes);
 
@@ -239,8 +239,8 @@ public class ProductSecondarySizesBulkUpdaterTest {
 						SIZE_DESCRIPTION_ID_1_1_1
 				));
 
-		Map<SizeCacheKey, Size> changedSizes = new HashMap<>();
-		changedSizes.put(new SizeCacheKey(RANGE_CODE_2, SIZE_DESCRIPTION_ID_1_1_1), sizeForRangeCode2Id1);
+		Map<SizeLookupKey, Size> changedSizes = new HashMap<>();
+		changedSizes.put(new SizeLookupKey(RANGE_CODE_2, SIZE_DESCRIPTION_ID_1_1_1), sizeForRangeCode2Id1);
 
 		SizesDelta delta = new SizesDelta(emptyMap(), emptyMap(), changedSizes);
 
@@ -271,9 +271,9 @@ public class ProductSecondarySizesBulkUpdaterTest {
 						SIZE_DESCRIPTION_ID_7_1_1
 				));
 
-		Map<SizeCacheKey, Size> addedSizes = new HashMap<>();
-		addedSizes.put(new SizeCacheKey(RANGE_CODE_5, SIZE_DESCRIPTION_ID_5_1_1), addedSizeForRangeCode5Id5);
-		addedSizes.put(new SizeCacheKey(RANGE_CODE_7, SIZE_DESCRIPTION_ID_7_1_1), addedSizeForRangeCode7Id7);
+		Map<SizeLookupKey, Size> addedSizes = new HashMap<>();
+		addedSizes.put(new SizeLookupKey(RANGE_CODE_5, SIZE_DESCRIPTION_ID_5_1_1), addedSizeForRangeCode5Id5);
+		addedSizes.put(new SizeLookupKey(RANGE_CODE_7, SIZE_DESCRIPTION_ID_7_1_1), addedSizeForRangeCode7Id7);
 
 		SizesDelta delta = new SizesDelta(addedSizes, emptyMap(), emptyMap());
 
@@ -315,8 +315,8 @@ public class ProductSecondarySizesBulkUpdaterTest {
 						SIZE_DESCRIPTION_ID_5_1_1
 				));
 
-		Map<SizeCacheKey, Size> addedSizes = new HashMap<>();
-		addedSizes.put(new SizeCacheKey(RANGE_CODE_5, SIZE_DESCRIPTION_ID_5_1_1), addedSizeForRangeCode5Id5);
+		Map<SizeLookupKey, Size> addedSizes = new HashMap<>();
+		addedSizes.put(new SizeLookupKey(RANGE_CODE_5, SIZE_DESCRIPTION_ID_5_1_1), addedSizeForRangeCode5Id5);
 
 		SizesDelta delta = new SizesDelta(addedSizes, emptyMap(), emptyMap());
 
@@ -349,8 +349,8 @@ public class ProductSecondarySizesBulkUpdaterTest {
 						SIZE_DESCRIPTION_ID_1_1_1
 				));
 
-		Map<SizeCacheKey, Size> addedSizes = new HashMap<>();
-		addedSizes.put(new SizeCacheKey(RANGE_CODE_2, SIZE_DESCRIPTION_ID_1_1_1), sizeForRangeCode2Id1);
+		Map<SizeLookupKey, Size> addedSizes = new HashMap<>();
+		addedSizes.put(new SizeLookupKey(RANGE_CODE_2, SIZE_DESCRIPTION_ID_1_1_1), sizeForRangeCode2Id1);
 
 		SizesDelta delta = new SizesDelta(addedSizes, emptyMap(), emptyMap());
 
@@ -381,9 +381,9 @@ public class ProductSecondarySizesBulkUpdaterTest {
 						SIZE_DESCRIPTION_ID_4_1_1
 				));
 
-		Map<SizeCacheKey, Size> removedSizes = new HashMap<>();
-		removedSizes.put(new SizeCacheKey(RANGE_CODE_1, SIZE_DESCRIPTION_ID_1_1_1), removedSizeForRangeCode1Id1);
-		removedSizes.put(new SizeCacheKey(RANGE_CODE_4, SIZE_DESCRIPTION_ID_4_1_1), removedSizeForRangeCode4Id4);
+		Map<SizeLookupKey, Size> removedSizes = new HashMap<>();
+		removedSizes.put(new SizeLookupKey(RANGE_CODE_1, SIZE_DESCRIPTION_ID_1_1_1), removedSizeForRangeCode1Id1);
+		removedSizes.put(new SizeLookupKey(RANGE_CODE_4, SIZE_DESCRIPTION_ID_4_1_1), removedSizeForRangeCode4Id4);
 
 		SizesDelta delta = new SizesDelta(emptyMap(), removedSizes, emptyMap());
 
@@ -417,8 +417,8 @@ public class ProductSecondarySizesBulkUpdaterTest {
 						SIZE_DESCRIPTION_ID_1_1_1
 				));
 
-		Map<SizeCacheKey, Size> removedSizes = new HashMap<>();
-		removedSizes.put(new SizeCacheKey(RANGE_CODE_2, SIZE_DESCRIPTION_ID_1_1_1), sizeForRangeCode2Id1);
+		Map<SizeLookupKey, Size> removedSizes = new HashMap<>();
+		removedSizes.put(new SizeLookupKey(RANGE_CODE_2, SIZE_DESCRIPTION_ID_1_1_1), sizeForRangeCode2Id1);
 
 		SizesDelta delta = new SizesDelta(emptyMap(), removedSizes, emptyMap());
 
