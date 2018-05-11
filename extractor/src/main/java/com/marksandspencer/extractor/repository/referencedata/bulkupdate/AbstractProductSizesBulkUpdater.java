@@ -108,7 +108,7 @@ public abstract class AbstractProductSizesBulkUpdater extends AbstractProductAtt
 				.collect(toList());
 
 		if (englishDescriptions.size() < 1) {
-			logger.error("No description was found for size: " + size);
+			logger.error("No English description was found for size: " + size);
 			return getNotDefinedDescriptionValue();
 		}
 
