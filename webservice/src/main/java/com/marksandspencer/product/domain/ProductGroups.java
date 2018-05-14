@@ -49,6 +49,7 @@ public class ProductGroups {
 
         return new EqualsBuilder()
                 .append(order, productGroups.order)
+                .append(hospOrderingGrpID, productGroups.hospOrderingGrpID)
                 .isEquals();
     }
 
@@ -56,6 +57,7 @@ public class ProductGroups {
     public int hashCode() {
         return new HashCodeBuilder(17, 37)
                 .append(order)
+                .append(hospOrderingGrpID)
                 .toHashCode();
     }
 
