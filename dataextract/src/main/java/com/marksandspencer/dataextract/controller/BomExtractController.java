@@ -20,7 +20,7 @@ public class BomExtractController extends AbstractExtractController {
         super(dataExtractService, responseBuilder);
     }
 
-    @RequestMapping(value = "/dataextract/bom", method = RequestMethod.GET)
+    @RequestMapping(value = "/bom/dataextract", method = RequestMethod.GET)
     public ResponseEntity<DataExtractResponse> getDataExtract() {
         return super.getDataExtract();
     }

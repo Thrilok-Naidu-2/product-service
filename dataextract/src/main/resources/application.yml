@@ -106,7 +106,7 @@ storage:
         blobName: candhproduct.json
         blobNameZipped: candhproduct.json.gz
       bomExtract:
-        storageAccessPolicyName: bomProductExtractSasPolicy
+        storageAccessPolicyName: productExtractSasPolicy
         containerName:  productextracts
         blobName: bomproduct.json
         blobNameZipped: bomproduct.json.gz
