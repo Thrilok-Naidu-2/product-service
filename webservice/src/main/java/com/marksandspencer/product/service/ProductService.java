@@ -3,6 +3,7 @@ package com.marksandspencer.product.service;
 import com.marksandspencer.product.domain.Product;
 import com.marksandspencer.product.domain.ProductListing;
 import com.marksandspencer.product.domain.projections.ProductWithBom;
+import com.marksandspencer.product.domain.projections.ProductWithBomImpl;
 import com.marksandspencer.product.domain.wrappers.response.GroupList;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -15,7 +16,7 @@ public interface ProductService {
 
 	Product getProductByProductId(final String productId);
 
-	ProductWithBom getBomByProductId(final String productId);
+	ProductWithBomImpl getBomByProductId(final String productId);
 
 	//List<Product> getProductByProductId(final List<String> productIds);
 

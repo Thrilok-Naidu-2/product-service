@@ -5,6 +5,7 @@ import com.github.fge.jsonschema.core.report.ProcessingReport;
 import com.marksandspencer.product.domain.Product;
 import com.marksandspencer.product.domain.ProductListing;
 import com.marksandspencer.product.domain.projections.ProductWithBom;
+import com.marksandspencer.product.domain.projections.ProductWithBomImpl;
 import com.marksandspencer.product.domain.wrappers.request.BarcodesListWrapper;
 import com.marksandspencer.product.domain.wrappers.request.HierarchyLevel8Values;
 import com.marksandspencer.product.domain.wrappers.request.ProductIds;
@@ -92,7 +93,7 @@ public class ProductController {
 	}
 
 	@RequestMapping(value = "/v1/bom/id/{productId}", method = RequestMethod.GET, produces = "application/json")
-	public ResponseEntity<ProductWithBom> getBillOfMaterialByProductId(@PathVariable final String productId) {
+	public ResponseEntity<ProductWithBomImpl> getBillOfMaterialByProductId(@PathVariable final String productId) {
 		return new ResponseEntity<>(productService.getBomByProductId(productId), HttpStatus.OK);
 	}
 	/**

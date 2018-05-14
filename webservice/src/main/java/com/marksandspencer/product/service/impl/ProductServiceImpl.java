@@ -4,6 +4,7 @@ import com.marksandspencer.product.domain.Group;
 import com.marksandspencer.product.domain.Product;
 import com.marksandspencer.product.domain.ProductListing;
 import com.marksandspencer.product.domain.projections.ProductWithBom;
+import com.marksandspencer.product.domain.projections.ProductWithBomImpl;
 import com.marksandspencer.product.domain.request.Grouping;
 import com.marksandspencer.product.domain.wrappers.response.GroupList;
 import com.marksandspencer.product.exception.NoProductFoundException;
@@ -50,8 +51,8 @@ public class ProductServiceImpl implements ProductService {
 	}
 
 	@Override
-	public ProductWithBom getBomByProductId(final String productId) {
-		final ProductWithBom product = productRepository.findBomByProductId(productId);
+	public ProductWithBomImpl getBomByProductId(final String productId) {
+		final ProductWithBomImpl product = productRepository.findBomByProductId(productId);
 		if (product == null) {
 			throw new NoProductFoundException("Product with id " + productId + " could not be found.");
 		}
