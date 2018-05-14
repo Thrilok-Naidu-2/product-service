@@ -111,17 +111,17 @@
                             </Z1MD_W1RFOBJT>
                         </Z1MD_W1RFOBJ>
                         <Z1MD_W1RFOBJ SEGMENT="1">
-                            <OBJ_NAME>1.25</OBJ_NAME>
+                            <OBJ_NAME>1.27</OBJ_NAME>
                             <CSTFLD02>ZP</CSTFLD02>
                             <CSTFLD03>02</CSTFLD03>
-                            <CSTFLD04>102</CSTFLD04>
+                            <CSTFLD04>1022</CSTFLD04>
                             <Z1MD_W1RFOBJT SEGMENT="1">
                                 <APP_ID>02</APP_ID>
                                 <HIER_ID>0G</HIER_ID>
                                 <NODE_ID>000002</NODE_ID>
-                                <OBJ_ID>001002</OBJ_ID>
+                                <OBJ_ID>0010022</OBJ_ID>
                                 <SPRAS>E</SPRAS>
-                                <OBJ_DESC>1.25</OBJ_DESC>
+                                <OBJ_DESC>1.27</OBJ_DESC>
                             </Z1MD_W1RFOBJT>
                         </Z1MD_W1RFOBJ>
                         <Z1MD_W1RFOBJ SEGMENT="1">
