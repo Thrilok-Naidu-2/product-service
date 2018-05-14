@@ -56,15 +56,15 @@ public class PrimarySizeUpdateAcceptanceTest extends AbstractReferenceDataUpdate
 
 	private static final String CHANGED_SIZE_2_DESCRIPTION = "6-12-2";
 
-	private static final int DEFAULT_SIZE_1_POSITION = 3;
+	private static final int DEFAULT_SIZE_1_POSITION = 103;
 
-	private static final int DEFAULT_SIZE_2_POSITION = 14;
+	private static final int DEFAULT_SIZE_2_POSITION = 114;
 
-	private static final int DEFAULT_SIZE_3_POSITION = 4;
+	private static final int DEFAULT_SIZE_3_POSITION = 104;
 
-	private static final int CHANGED_SIZE_1_POSITION = 32;
+	private static final int CHANGED_SIZE_1_POSITION = 1032;
 
-	private static final int CHANGED_SIZE_2_POSITION = 142;
+	private static final int CHANGED_SIZE_2_POSITION = 1142;
 
 	@Autowired
 	private PrimarySizeRepository primarySizeRepository;
