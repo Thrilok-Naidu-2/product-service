@@ -2,7 +2,6 @@ package com.marksandspencer.product.service;
 
 import com.marksandspencer.product.domain.Product;
 import com.marksandspencer.product.domain.ProductListing;
-import com.marksandspencer.product.domain.projections.ProductWithBom;
 import com.marksandspencer.product.domain.projections.ProductWithBomImpl;
 import com.marksandspencer.product.domain.wrappers.response.GroupList;
 import org.springframework.data.domain.Page;

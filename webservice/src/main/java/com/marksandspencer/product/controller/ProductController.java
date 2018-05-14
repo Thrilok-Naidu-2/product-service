@@ -4,7 +4,6 @@ import com.github.fge.jsonschema.core.exceptions.ProcessingException;
 import com.github.fge.jsonschema.core.report.ProcessingReport;
 import com.marksandspencer.product.domain.Product;
 import com.marksandspencer.product.domain.ProductListing;
-import com.marksandspencer.product.domain.projections.ProductWithBom;
 import com.marksandspencer.product.domain.projections.ProductWithBomImpl;
 import com.marksandspencer.product.domain.wrappers.request.BarcodesListWrapper;
 import com.marksandspencer.product.domain.wrappers.request.HierarchyLevel8Values;
