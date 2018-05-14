@@ -100,12 +100,12 @@
                             <OBJ_NAME>11</OBJ_NAME>
                             <CSTFLD02>ZP</CSTFLD02>
                             <CSTFLD03>01</CSTFLD03>
-                            <CSTFLD04>013</CSTFLD04>
+                            <CSTFLD04>1011</CSTFLD04>
                             <Z1MD_W1RFOBJT SEGMENT="1">
                                 <APP_ID>02</APP_ID>
                                 <HIER_ID>0G</HIER_ID>
                                 <NODE_ID>000002</NODE_ID>
-                                <OBJ_ID>000001</OBJ_ID>
+                                <OBJ_ID>0010011</OBJ_ID>
                                 <SPRAS>E</SPRAS>
                                 <OBJ_DESC>11</OBJ_DESC>
                             </Z1MD_W1RFOBJT>
@@ -114,12 +114,12 @@
                             <OBJ_NAME>1.27</OBJ_NAME>
                             <CSTFLD02>ZP</CSTFLD02>
                             <CSTFLD03>02</CSTFLD03>
-                            <CSTFLD04>022</CSTFLD04>
+                            <CSTFLD04>1022</CSTFLD04>
                             <Z1MD_W1RFOBJT SEGMENT="1">
                                 <APP_ID>02</APP_ID>
                                 <HIER_ID>0G</HIER_ID>
                                 <NODE_ID>000002</NODE_ID>
-                                <OBJ_ID>000002</OBJ_ID>
+                                <OBJ_ID>0010022</OBJ_ID>
                                 <SPRAS>E</SPRAS>
                                 <OBJ_DESC>1.27</OBJ_DESC>
                             </Z1MD_W1RFOBJT>
@@ -128,12 +128,12 @@
                             <OBJ_NAME>1.5</OBJ_NAME>
                             <CSTFLD02>ZP</CSTFLD02>
                             <CSTFLD03>03</CSTFLD03>
-                            <CSTFLD04>03</CSTFLD04>
+                            <CSTFLD04>103</CSTFLD04>
                             <Z1MD_W1RFOBJT SEGMENT="1">
                                 <APP_ID>02</APP_ID>
                                 <HIER_ID>0G</HIER_ID>
                                 <NODE_ID>000002</NODE_ID>
-                                <OBJ_ID>000003</OBJ_ID>
+                                <OBJ_ID>001003</OBJ_ID>
                                 <SPRAS>E</SPRAS>
                                 <OBJ_DESC>1.5</OBJ_DESC>
                             </Z1MD_W1RFOBJT>
@@ -321,12 +321,12 @@
                             <OBJ_NAME>0-6</OBJ_NAME>
                             <CSTFLD02>ZC</CSTFLD02>
                             <CSTFLD03>13</CSTFLD03>
-                            <CSTFLD04>13</CSTFLD04>
+                            <CSTFLD04>113</CSTFLD04>
                             <Z1MD_W1RFOBJT SEGMENT="1">
                                 <APP_ID>02</APP_ID>
                                 <HIER_ID>03</HIER_ID>
                                 <NODE_ID>000002</NODE_ID>
-                                <OBJ_ID>000013</OBJ_ID>
+                                <OBJ_ID>001013</OBJ_ID>
                                 <SPRAS>E</SPRAS>
                                 <OBJ_DESC>0-6</OBJ_DESC>
                             </Z1MD_W1RFOBJT>
@@ -335,12 +335,12 @@
                             <OBJ_NAME>5FT</OBJ_NAME>
                             <CSTFLD02>ZC</CSTFLD02>
                             <CSTFLD03>03</CSTFLD03>
-                            <CSTFLD04>03</CSTFLD04>
+                            <CSTFLD04>103</CSTFLD04>
                             <Z1MD_W1RFOBJT SEGMENT="1">
                                 <APP_ID>02</APP_ID>
                                 <HIER_ID>03</HIER_ID>
                                 <NODE_ID>000002</NODE_ID>
-                                <OBJ_ID>000003</OBJ_ID>
+                                <OBJ_ID>001003</OBJ_ID>
                                 <SPRAS>E</SPRAS>
                                 <OBJ_DESC>5FT</OBJ_DESC>
                             </Z1MD_W1RFOBJT>
@@ -349,12 +349,12 @@
                             <OBJ_NAME>6-12</OBJ_NAME>
                             <CSTFLD02>ZC</CSTFLD02>
                             <CSTFLD03>14</CSTFLD03>
-                            <CSTFLD04>14</CSTFLD04>
+                            <CSTFLD04>114</CSTFLD04>
                             <Z1MD_W1RFOBJT SEGMENT="1">
                                 <APP_ID>02</APP_ID>
                                 <HIER_ID>03</HIER_ID>
                                 <NODE_ID>000002</NODE_ID>
-                                <OBJ_ID>000014</OBJ_ID>
+                                <OBJ_ID>001014</OBJ_ID>
                                 <SPRAS>E</SPRAS>
                                 <OBJ_DESC>6-12</OBJ_DESC>
                             </Z1MD_W1RFOBJT>
@@ -363,12 +363,12 @@
                             <OBJ_NAME>6FT</OBJ_NAME>
                             <CSTFLD02>ZC</CSTFLD02>
                             <CSTFLD03>04</CSTFLD03>
-                            <CSTFLD04>04</CSTFLD04>
+                            <CSTFLD04>104</CSTFLD04>
                             <Z1MD_W1RFOBJT SEGMENT="1">
                                 <APP_ID>02</APP_ID>
                                 <HIER_ID>03</HIER_ID>
                                 <NODE_ID>000002</NODE_ID>
-                                <OBJ_ID>000004</OBJ_ID>
+                                <OBJ_ID>001004</OBJ_ID>
                                 <SPRAS>E</SPRAS>
                                 <OBJ_DESC>6FT</OBJ_DESC>
                             </Z1MD_W1RFOBJT>

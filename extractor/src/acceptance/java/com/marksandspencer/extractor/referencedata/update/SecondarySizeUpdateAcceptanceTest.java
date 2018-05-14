@@ -54,15 +54,15 @@ public class SecondarySizeUpdateAcceptanceTest extends AbstractReferenceDataUpda
 
 	private static final String CHANGED_SIZE_2_DESCRIPTION = "11";
 
-	private static final int DEFAULT_SIZE_1_POSITION = 2;
+	private static final int DEFAULT_SIZE_1_POSITION = 102;
 
-	private static final int DEFAULT_SIZE_2_POSITION = 1;
+	private static final int DEFAULT_SIZE_2_POSITION = 101;
 
-	private static final int DEFAULT_SIZE_3_POSITION = 3;
+	private static final int DEFAULT_SIZE_3_POSITION = 103;
 
-	private static final int CHANGED_SIZE_1_POSITION = 22;
+	private static final int CHANGED_SIZE_1_POSITION = 1022;
 
-	private static final int CHANGED_SIZE_2_POSITION = 13;
+	private static final int CHANGED_SIZE_2_POSITION = 1011;
 
 	@Autowired
 	private SecondarySizeRepository secondarySizeRepository;
