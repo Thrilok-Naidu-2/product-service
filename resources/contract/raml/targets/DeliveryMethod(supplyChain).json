@@ -1,0 +1,72 @@
+{
+	"$schema": "http://json-schema.org/draft-04/schema#",
+	"description": "if no Delivery Method is found then the appropriate HTTP response should be sent (204)",
+	"type": "object",
+	"properties": {
+		"productID": {
+			"description": " Mapped from I0016/ArticleHeader/Article/ArticlleNo",
+			"type": "string",
+			"maxLength": 18
+		},
+		"deliveryMethod": {
+			"description": "Defines the future delivery method for foods, which is active on the deliveryMethod data. This is tactical and will be reworked when a SupplyOrder domain is ready. Mapped from I0016/ArticleHeader/Article/StorageConditions",
+			"type": "string",
+			"enum": [
+				"A",
+				"B",
+				"C",
+				"D",
+				"F",
+				"G",
+				"H",
+				"L",
+				"R",
+				"S",
+				"T",
+				"W",
+				"X",
+				"Y",
+				"ND"
+			]
+		},
+		"delMethDesc": {
+			"description": "static mapping to the deliveryMethod A = AMBIENT,B = REPLENISHMENT 2, C = COLD CHAIN, D = DIRECT VIA DEPOT 2, F = FROZEN, G = HORT AMBIENT, H = DIRECT VIA DEPOT, L = LONG LIFE AMBIENT, R = REPLENISHMENT, S = PICK AND PACK, T = ENGLISH MILK, W = LONG LIFE AMBIENT 2, X = AMBIENT ORDERING, Y = COLD CHAIN ORDERING, ND = NOT DEFINED",
+			"type": "string"
+		},
+		"futureDeliveryMethod": {
+			"description": "Defines the future delivery method for foods, which is active on the deliveryMethod data. This is tactical and will be reworked when a SupplyOrder domain is ready. Mapped from I0016/ArticleHeader/Article/DeliveryMethod",
+			"type": "string",
+			"enum": [
+				"A",
+				"B",
+				"C",
+				"D",
+				"F",
+				"G",
+				"H",
+				"L",
+				"R",
+				"S",
+				"T",
+				"W",
+				"X",
+				"Y",
+				"ND"
+			]
+		},
+		"futDelMethDesc": {
+			"description": "static mapping to the futureDeliveryMethod A = AMBIENT,B = REPLENISHMENT 2, C = COLD CHAIN, D = DIRECT VIA DEPOT 2, F = FROZEN, G = HORT AMBIENT, H = DIRECT VIA DEPOT, L = LONG LIFE AMBIENT, R = REPLENISHMENT, S = PICK AND PACK, T = ENGLISH MILK, W = LONG LIFE AMBIENT 2, X = AMBIENT ORDERING, Y = COLD CHAIN ORDERING, ND = NOT DEFINED",
+			"type": "string"
+		},
+		"futDelMethDate": {
+			"description": "Date at which the future Delivery Method becomes active. Mapped from I0016/ArticleHeader/Article/DeliveryMethodStartDate",
+			"type": "string",
+			"pattern": "^[0-9]{4}-[0-1][0-9]-[0-3][0-9]"
+		}
+	},
+	"required": [
+		"productID",
+		"deliveryMethod",
+		"delMethDesc"
+	]
+}
