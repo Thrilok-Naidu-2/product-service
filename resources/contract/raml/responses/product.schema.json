@@ -829,6 +829,14 @@
             "serviceWarranty": {
               "description": "True indicates Service Warranty is applicable. Mapped from I0016/ArticleHeader/Article/POS/ServiceWarranty where SalesOrg = 1000 (in I0016, 00 is service warranty not applicable, 01 is service warranty applicable)",
               "type": "boolean"
+            },
+            "hospStkMovementType": {
+              "description": "This defines whether the hospitality stock movement is manual via a HTT, or automatic through a recipe. The Values are ‘manual’ / ‘automatic’. Mapped from I0016/ArticleHeader/HospStkMovementType",
+              "type": "string",
+              "enum": [
+                "manual",
+                "automatic"
+              ]
             }
           }
         },
