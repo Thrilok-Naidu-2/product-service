@@ -210,6 +210,8 @@ processing:
     estimatedTimeToCreateInSec: 1200
   candhExtract:
     estimatedTimeToCreateInSec: 7200
+  bomExtract:
+      estimatedTimeToCreateInSec: 7200
 
 storage:
   blob:
@@ -220,6 +222,8 @@ storage:
         containerName: dev-productextracts
       candhExtract:
         containerName: dev-productextracts
+      bomExtract:
+              containerName: dev-productextracts
 security:
   azureConn: true
 
@@ -242,6 +246,8 @@ processing:
     estimatedTimeToCreateInSec: 180
   candhExtract:
     estimatedTimeToCreateInSec: 1800
+  bomExtract:
+    estimatedTimeToCreateInSec: 1800
 
 storage:
   blob:
@@ -251,6 +257,8 @@ storage:
       foodsExtract:
         containerName: prod-productextracts
       candhExtract:
+        containerName: prod-productextracts
+      bomExtract:
         containerName: prod-productextracts
 
 security:
