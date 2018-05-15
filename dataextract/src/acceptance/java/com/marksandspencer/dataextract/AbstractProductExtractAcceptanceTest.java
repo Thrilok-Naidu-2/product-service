@@ -100,6 +100,8 @@ public abstract class AbstractProductExtractAcceptanceTest {
 
     protected static final int NUM_OF_CANDH_PRODUCTS = 7;
 
+    protected static final int NUM_OF_BOM_PRODUCTS = 2;
+
     protected static final int NUM_OF_OUTLET_PRODUCTS = 9;
 
     protected static final String TEST_ID_BASE = "0000";

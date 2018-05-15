@@ -4,7 +4,7 @@ import com.marksandspencer.blob.model.BlobContext;
 import com.marksandspencer.blob.service.BlobManager;
 import com.marksandspencer.blob.service.CloudBlobService;
 import com.marksandspencer.dataextract.controller.ResponseBuilder;
-import com.marksandspencer.dataextract.domain.projections.ProductBomImpl;
+import com.marksandspencer.dataextract.domain.projections.ProductWithBom;
 import com.marksandspencer.dataextract.helper.DataExtractTimeUtils;
 import com.marksandspencer.dataextract.helper.DataExtractUtils;
 import com.marksandspencer.dataextract.helper.FailSafeProcessor;
@@ -96,30 +96,30 @@ public class BomExtractConfig {
 	}
 
 	@Bean
-	public Chunker<ProductBomImpl> bomExtractChunker(BomExtractQueries dataExtractQueries, BomExtractProcessingConfig processingConfig) {
+	public Chunker<ProductWithBom> bomExtractChunker(BomExtractQueries dataExtractQueries, BomExtractProcessingConfig processingConfig) {
 		return new Chunker<>(dataExtractQueries, processingConfig);
 	}
 
 	@Bean
-	public ChunkExtractor<ProductBomImpl> bomExtractChunkExtractor(BomExtractQueries dataExtractQueries, DataExtractUtils bomExtractDataExtractUtils) {
+	public ChunkExtractor<ProductWithBom> bomExtractChunkExtractor(BomExtractQueries dataExtractQueries, DataExtractUtils bomExtractDataExtractUtils) {
 		return new ChunkExtractor<>(dataExtractQueries, bomExtractDataExtractUtils);
 	}
 
 	@Bean
-	public FailSafeChunkExtractor<ProductBomImpl> bomExtractFailSafeChunkExtractor(ChunkExtractor<ProductBomImpl> bomExtractChunkExtractor, FailSafeProcessor bomExtractFailSafeProcessor) {
+	public FailSafeChunkExtractor<ProductWithBom> bomExtractFailSafeChunkExtractor(ChunkExtractor<ProductWithBom> bomExtractChunkExtractor, FailSafeProcessor bomExtractFailSafeProcessor) {
 		return new FailSafeChunkExtractor<>(bomExtractChunkExtractor, bomExtractFailSafeProcessor);
 	}
 
 	@Bean
-	public ChunkedAsyncExtractor<ProductBomImpl> bomExtractChunkedAsyncExtractor(
+	public ChunkedAsyncExtractor<ProductWithBom> bomExtractChunkedAsyncExtractor(
 			@Qualifier("bomExtractBlobManager")
 					BlobManager bomExtractBlobManager,
 			@Qualifier("bomExtractZippedBlobManager")
 					BlobManager bomExtractZippedBlobManager,
 			FailSafeDataExtractStatusHelper bomExtractFailSafeDataExtractStatusHelper,
 			DataExtractUtils bomExtractDataExtractUtils,
-			Chunker<ProductBomImpl> bomExtractChunker,
-			FailSafeChunkExtractor<ProductBomImpl> bomExtractFailSafeChunkExtractor,
+			Chunker<ProductWithBom> bomExtractChunker,
+			FailSafeChunkExtractor<ProductWithBom> bomExtractFailSafeChunkExtractor,
 			BomExtractProcessingConfig processingConfig) {
 		return new ChunkedAsyncExtractor<>(bomExtractBlobManager, bomExtractZippedBlobManager, bomExtractFailSafeDataExtractStatusHelper, bomExtractDataExtractUtils, bomExtractChunker, bomExtractFailSafeChunkExtractor, processingConfig);
 	}
@@ -127,7 +127,7 @@ public class BomExtractConfig {
 	@Bean
 	public DataExtractService bomExtractDataExtractService(
 			DataExtractStatusHelper bomExtractDataExtractStatusHelper,
-			ChunkedAsyncExtractor<ProductBomImpl> bomExtractChunkedAsyncExtractor) {
+			ChunkedAsyncExtractor<ProductWithBom> bomExtractChunkedAsyncExtractor) {
 		return new DataExtractServiceImpl(bomExtractDataExtractStatusHelper, bomExtractChunkedAsyncExtractor);
 	}
 
