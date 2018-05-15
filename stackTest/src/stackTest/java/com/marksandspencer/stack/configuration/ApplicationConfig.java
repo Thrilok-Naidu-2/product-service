@@ -50,6 +50,7 @@ public class ApplicationConfig {
 
 	@Value("${mq.queueManager2}")
 	private String mqQueueManager2;
+
 	@Value("${mq.broker}")
 	private String defaultBrokerUrl;
 

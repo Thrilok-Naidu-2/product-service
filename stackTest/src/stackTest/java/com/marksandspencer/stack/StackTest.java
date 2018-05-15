@@ -171,7 +171,7 @@ public class StackTest {
         }
     }
 
-    private void assertResponseAsExpected() throws IOException {
+    private void assertResponseAsExpected() throws Exception {
         assertResponseStatusIsSuccess();
         assertResponseFieldsAsExpected();
     }
@@ -180,7 +180,7 @@ public class StackTest {
         assertTrue(isResponseStatusSuccess());
     }
 
-    private void assertResponseFieldsAsExpected() throws IOException {
+    private void assertResponseFieldsAsExpected() throws Exception   {
         final JsonNode json = getJsonFromHttpResponse(response);
         //  No extra attributes, and non-strict array ordering
         JSONAssert.assertEquals(expected.toString(), json.toString(), JSONCompareMode.NON_EXTENSIBLE);
