@@ -1,5 +1,6 @@
 package com.marksandspencer.dataextract.testutils;
 
+import com.marksandspencer.dataextract.domain.BillOfMaterial;
 import com.marksandspencer.dataextract.domain.Product;
 import com.marksandspencer.dataextract.domain.ProductEnums;
 import com.marksandspencer.dataextract.domain.Season;
@@ -16,6 +17,8 @@ import com.marksandspencer.dataextract.domain.ColourDescription;
 import com.marksandspencer.dataextract.domain.Hierarchies;
 import com.marksandspencer.dataextract.domain.Tax;
 import com.marksandspencer.dataextract.domain.Supplier;
+import com.marksandspencer.dataextract.enums.BomUnitQuantityEnum;
+
 import java.time.Instant;
 import java.time.LocalDate;
 import java.time.Month;
@@ -254,6 +257,22 @@ public class ProductFactory {
         hierarchies.setMerchandising("Womenswear");
         hierarchies.setProduct("G10-1000T");
         product.setHierarchies(hierarchies);
+        product.setBoms(getBomList());
 		return product;
+	}
+
+	private static List<BillOfMaterial> getBomList() {
+		final BillOfMaterial billOfMaterial_1 = new BillOfMaterial();
+		billOfMaterial_1.setBomProductId("000000000060120486");
+		billOfMaterial_1.setQuantity(2.0);
+		billOfMaterial_1.setUnitQuantity(BomUnitQuantityEnum.P1);
+		final BillOfMaterial billOfMaterial_2 = new BillOfMaterial();
+		billOfMaterial_2.setBomProductId("000000000060120487");
+		billOfMaterial_2.setQuantity(3.0);
+		billOfMaterial_2.setUnitQuantity(BomUnitQuantityEnum.EA);
+		final List<BillOfMaterial> billOfMaterialList = new ArrayList<>(2);
+		billOfMaterialList.add(billOfMaterial_1);
+		billOfMaterialList.add(billOfMaterial_2);
+		return billOfMaterialList;
 	}
 }
