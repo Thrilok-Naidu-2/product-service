@@ -15,12 +15,12 @@
         "sizes": [
           {
             "index": "03",
-            "position": "03",
+            "position": "103",
             "descriptions": [
               {
                 "language": "EN",
                 "description": "1.5",
-                "id": "000003"
+                "id": "001003"
               }
             ]
           }
@@ -46,45 +46,34 @@
         "sizes": [
           {
             "index": "13",
-            "position": "13",
+            "position": "113",
             "descriptions": [
               {
                 "language": "EN",
                 "description": "0-6",
-                "id": "000013"
-              }
-            ]
-          },
-          {
-            "index": "03",
-            "position": "03",
-            "descriptions": [
-              {
-                "language": "EN",
-                "description": "5FT",
-                "id": "000003"
+                "id": "001013"
               }
             ]
           },
           {
             "index": "14",
-            "position": "14",
+            "position": "114",
             "descriptions": [
               {
                 "language": "EN",
                 "description": "6-12",
-                "id": "000014"
+                "id": "001014"
               }
             ]
           },
           {
             "index": "04",
-            "position": "04",
+            "position": "104",
             "descriptions": [
               {
                 "language": "EN",
                 "description": "6FT",
-                "id": "000004"
+                "id": "001004"
               }
             ]
           }

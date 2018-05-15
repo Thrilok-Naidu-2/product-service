@@ -1,6 +1,7 @@
 package com.marksandspencer.product.repository;
 
 import com.marksandspencer.product.domain.Product;
+import com.marksandspencer.product.domain.projections.ProductWithBom;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.mongodb.repository.MongoRepository;
@@ -8,6 +9,7 @@ import org.springframework.data.mongodb.repository.Query;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
+
 
 /**
  * This class is the list of mongo queries that return Product objects.
@@ -19,6 +21,8 @@ public interface ProductRepository extends MongoRepository<Product, String>, Pro
 	Product findByProductId(String productId);
 
 	List<Product> findByProductIdIn(List<String> productIds);
+
+	ProductWithBom findBomByProductId(String productId);
 
 	@Query("{?0:{$in:?1}}")
 	List<Product> findByAttributeIn(String attribute, List<String> values);

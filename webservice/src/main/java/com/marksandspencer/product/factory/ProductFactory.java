@@ -1,6 +1,7 @@
 package com.marksandspencer.product.factory;
 
 
+import com.marksandspencer.product.domain.BillOfMaterial;
 import com.marksandspencer.product.domain.Product;
 import com.marksandspencer.product.domain.ProductDescription;
 import com.marksandspencer.product.domain.ProductEnums;
@@ -19,7 +20,9 @@ import com.marksandspencer.product.domain.Colour;
 import com.marksandspencer.product.domain.ColourDescription;
 import com.marksandspencer.product.domain.Hierarchies;
 import com.marksandspencer.product.domain.Tax;
+import com.marksandspencer.product.domain.projections.ProductWithBom;
 import com.marksandspencer.product.domain.wrappers.response.GroupList;
+import com.marksandspencer.product.enums.BomUnitQuantityEnum;
 import org.springframework.data.domain.PageImpl;
 
 import java.time.Instant;
@@ -455,4 +458,24 @@ public class ProductFactory {
 	private static LocalDate getFormattedDate() {
         return LocalDate.now();
     }
+
+	public static ProductWithBom getProductBom() {
+		return new ProductWithBom(DEFAULT_PRODUCT_ID, getBomList());
+	}
+
+	private static List<BillOfMaterial> getBomList() {
+		final BillOfMaterial billOfMaterial_1 = new BillOfMaterial();
+		billOfMaterial_1.setBomProductId("000000000060120486");
+		billOfMaterial_1.setQuantity(2.0);
+		billOfMaterial_1.setUnitQuantity(BomUnitQuantityEnum.P1);
+		final BillOfMaterial billOfMaterial_2 = new BillOfMaterial();
+		billOfMaterial_2.setBomProductId("000000000060120487");
+		billOfMaterial_2.setQuantity(3.0);
+		billOfMaterial_2.setUnitQuantity(BomUnitQuantityEnum.EA);
+		final List<BillOfMaterial> billOfMaterialList = new ArrayList<>(2);
+		billOfMaterialList.add(billOfMaterial_1);
+		billOfMaterialList.add(billOfMaterial_2);
+		return billOfMaterialList;
+	}
+
 }

@@ -4,16 +4,17 @@ import com.marksandspencer.extractor.domain.persistence.referencedata.Colour;
 import com.marksandspencer.extractor.domain.persistence.referencedata.ColourGroup;
 import org.junit.Test;
 
-import java.util.Collection;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.function.Function;
 
 import static com.marksandspencer.extractor.domain.ColourFactoryConstants.COLOUR_GROUP_CODE_2;
 import static com.marksandspencer.extractor.domain.persistence.referencedata.ColourFactory.colour_1_1;
 import static com.marksandspencer.extractor.domain.persistence.referencedata.ColourFactory.colour_1_2;
 import static com.marksandspencer.extractor.domain.persistence.referencedata.ColourFactory.getDefaultColourGroups;
 import static com.marksandspencer.extractor.domain.persistence.referencedata.ColourFactory.getDefaultColoursForAllGroups;
+import static java.util.stream.Collectors.toMap;
 import static org.junit.Assert.assertEquals;
 
 public class ColoursLookupDataExtractorTest {
@@ -27,14 +28,7 @@ public class ColoursLookupDataExtractorTest {
 
 		Map<String, Colour> extractedColours = lookupDataExtractor.extractLookupData(defaultColourGroups);
 
-		Collection<Colour> defaultColours = getDefaultColoursForAllGroups();
-
-		Map<String, Colour> expectedExtractedColours = new HashMap<>();
-		for (Colour colour : defaultColours) {
-			expectedExtractedColours.put(colour.getCode(), colour);
-		}
-
-		assertEquals(expectedExtractedColours, extractedColours);
+		assertEquals(getDefaultColoursLookupData(), extractedColours);
 	}
 
 	@Test
@@ -51,5 +45,10 @@ public class ColoursLookupDataExtractorTest {
 
 		assertEquals(expectedExtractedColours, extractedColours);
 	}
+
+	private Map<String, Colour> getDefaultColoursLookupData() {
+		return getDefaultColoursForAllGroups().stream().collect(toMap(Colour::getCode, Function.identity()));
+	}
+
 
 }
