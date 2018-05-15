@@ -36,7 +36,11 @@ public abstract class SizeCache<T extends SizeCategory>  implements ApplicationL
 
     public Size getSize(final SizeLookupKey sizeLookupKey) {
         if (sizeDetails == null) {
-            refresh();
+            try {
+                refresh();
+            } catch (Exception exception) {
+                //If refresh failed with exception we do not want to propagate it to the client only return null object, but it is handled automatically by the following code.
+            }
         }
         return sizeDetails != null ? sizeDetails.get(sizeLookupKey) : null;
 

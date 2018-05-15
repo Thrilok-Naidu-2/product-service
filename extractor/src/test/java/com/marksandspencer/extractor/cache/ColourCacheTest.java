@@ -139,6 +139,25 @@ public class ColourCacheTest {
         verify(lookupDataExtractor, times(1)).extractLookupData(colourGroups);
     }
 
+    @Test(expected = Exception.class)
+    public void shouldPropagateExceptionsForRefresh() {
+
+        when(colourRepository.findAll()).thenThrow(new IllegalArgumentException("Test"));
+
+        colourCache.refresh();
+    }
+
+    @Test
+    public void shouldNotPropagateExceptionsForRefreshWhenGettingColour() {
+
+        when(colourRepository.findAll()).thenThrow(new IllegalArgumentException("Test"));
+
+        Colour colourFromCache = colourCache.getColour(COLOUR_CODE_1_2);
+
+        assertNull(colourFromCache);
+    }
+
+
     private Map<String, Colour> getDefaultColoursLookupData() {
         return getDefaultColoursForAllGroups().stream().collect(toMap(Colour::getCode, Function.identity()));
     }
