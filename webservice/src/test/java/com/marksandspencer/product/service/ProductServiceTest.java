@@ -7,7 +7,6 @@ import com.marksandspencer.product.domain.ProductGroups;
 import com.marksandspencer.product.domain.ProductListing;
 import com.marksandspencer.product.domain.StoreDisplaySales;
 import com.marksandspencer.product.domain.projections.ProductWithBom;
-import com.marksandspencer.product.domain.projections.ProductWithBomImpl;
 import com.marksandspencer.product.domain.wrappers.response.GroupList;
 import com.marksandspencer.product.exception.NoProductFoundException;
 import com.marksandspencer.product.factory.ProductFactory;
@@ -136,7 +135,7 @@ public class ProductServiceTest {
 
 	private final Product defaultProduct = ProductFactory.getProduct();
 
-	private final ProductWithBomImpl defaultProductBom = ProductFactory.getProductBom();
+	private final ProductWithBom defaultProductBom = ProductFactory.getProductBom();
 
 	private final ProductRepository productRepository = mock(ProductRepository.class);
 

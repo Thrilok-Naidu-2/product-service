@@ -1,7 +1,7 @@
 package com.marksandspencer.product.repository;
 
 import com.marksandspencer.product.domain.Product;
-import com.marksandspencer.product.domain.projections.ProductWithBomImpl;
+import com.marksandspencer.product.domain.projections.ProductWithBom;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.mongodb.repository.MongoRepository;
@@ -22,7 +22,7 @@ public interface ProductRepository extends MongoRepository<Product, String>, Pro
 
 	List<Product> findByProductIdIn(List<String> productIds);
 
-	ProductWithBomImpl findBomByProductId(String productId);
+	ProductWithBom findBomByProductId(String productId);
 
 	@Query("{?0:{$in:?1}}")
 	List<Product> findByAttributeIn(String attribute, List<String> values);

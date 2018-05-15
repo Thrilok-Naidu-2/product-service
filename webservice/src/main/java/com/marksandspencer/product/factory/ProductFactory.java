@@ -20,7 +20,7 @@ import com.marksandspencer.product.domain.Colour;
 import com.marksandspencer.product.domain.ColourDescription;
 import com.marksandspencer.product.domain.Hierarchies;
 import com.marksandspencer.product.domain.Tax;
-import com.marksandspencer.product.domain.projections.ProductWithBomImpl;
+import com.marksandspencer.product.domain.projections.ProductWithBom;
 import com.marksandspencer.product.domain.wrappers.response.GroupList;
 import com.marksandspencer.product.enums.BomUnitQuantityEnum;
 import org.springframework.data.domain.PageImpl;
@@ -458,8 +458,8 @@ public class ProductFactory {
         return LocalDate.now();
     }
 
-	public static ProductWithBomImpl getProductBom() {
-		return new ProductWithBomImpl(DEFAULT_PRODUCT_ID, getBomList());
+	public static ProductWithBom getProductBom() {
+		return new ProductWithBom(DEFAULT_PRODUCT_ID, getBomList());
 	}
 
 	private static List<BillOfMaterial> getBomList() {

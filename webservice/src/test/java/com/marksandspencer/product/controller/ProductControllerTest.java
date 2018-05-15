@@ -3,7 +3,7 @@ package com.marksandspencer.product.controller;
 
 import com.marksandspencer.product.domain.Product;
 import com.marksandspencer.product.domain.ProductListing;
-import com.marksandspencer.product.domain.projections.ProductWithBomImpl;
+import com.marksandspencer.product.domain.projections.ProductWithBom;
 import com.marksandspencer.product.domain.wrappers.response.GroupList;
 import com.marksandspencer.product.exception.NoProductFoundException;
 import com.marksandspencer.product.exception.ValidationException;
@@ -210,7 +210,7 @@ public class ProductControllerTest {
 
 	private final Product defaultProduct = ProductFactory.getProduct();
 
-	private final ProductWithBomImpl defaultProductBom = ProductFactory.getProductBom();
+	private final ProductWithBom defaultProductBom = ProductFactory.getProductBom();
 
 	private final PageImpl<ProductListing> defaultProductList = ProductFactory.getProductList();
 
