@@ -139,8 +139,8 @@ public class ColourCacheTest {
         verify(lookupDataExtractor, times(1)).extractLookupData(colourGroups);
     }
 
-    @Test(expected = Exception.class)
-    public void shouldPropagateExceptionsForRefresh() {
+    @Test
+    public void shouldNotPropagateExceptionsForRefresh() {
 
         when(colourRepository.findAll()).thenThrow(new IllegalArgumentException("Test"));
 

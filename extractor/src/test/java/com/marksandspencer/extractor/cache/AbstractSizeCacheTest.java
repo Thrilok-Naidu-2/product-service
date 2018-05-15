@@ -161,8 +161,8 @@ public abstract class AbstractSizeCacheTest<T extends SizeCategory> {
         assertNull(sizeFromCache);
     }
 
-    @Test(expected = Exception.class)
-    public void shouldPropagateExceptionsForRefresh() {
+    @Test
+    public void shouldNotPropagateExceptionsForRefresh() {
 
         when(repository.findAll()).thenThrow(new IllegalArgumentException("Test"));
 
