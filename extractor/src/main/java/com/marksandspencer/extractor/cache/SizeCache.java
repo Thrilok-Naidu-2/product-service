@@ -1,8 +1,8 @@
 package com.marksandspencer.extractor.cache;
 
 import com.marksandspencer.extractor.domain.persistence.referencedata.Size;
-import com.marksandspencer.extractor.domain.persistence.referencedata.SizeLookupKey;
 import com.marksandspencer.extractor.domain.persistence.referencedata.SizeCategory;
+import com.marksandspencer.extractor.domain.persistence.referencedata.SizeLookupKey;
 import com.marksandspencer.extractor.handler.referencedata.lookup.extractor.SizesLookupDataExtractor;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -30,6 +30,10 @@ public abstract class SizeCache<T extends SizeCategory>  implements ApplicationL
         this.lookupDataExtractor = lookupDataExtractor;
     }
 
+    Map<SizeLookupKey, Size> getCachedData() {
+        return sizeDetails;
+    }
+
     public Size getSize(final SizeLookupKey sizeLookupKey) {
         if (sizeDetails == null) {
             refresh();
@@ -49,7 +53,7 @@ public abstract class SizeCache<T extends SizeCategory>  implements ApplicationL
 
                 logger.info("Cache refreshed.");
             } else {
-                logger.error("No Size data is found to load/reload the cache");
+                logger.error("No Size data was found to load/reload the cache");
             }
         } catch (Exception e) {
             logger.error("Error occurred while refreshing the Size Cache.", e);
