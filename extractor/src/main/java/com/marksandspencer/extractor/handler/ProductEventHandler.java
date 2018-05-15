@@ -19,7 +19,9 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
+import java.util.Arrays;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 
@@ -40,6 +42,8 @@ public class ProductEventHandler {
 
     private static final String EVENT_SCHEMA_VERSION = "1.0";
 
+    private static final List<String> EVENT_CHANGE_ATTRIBUTES = Arrays.asList("STATUS");
+
     @Value("${kafka.handler.baseProductUrl}")
     private String baseUrl;
 
@@ -47,12 +51,18 @@ public class ProductEventHandler {
     private EventHubService eventHubService;
 
     public void process(final Product product, final Product existingProduct) {
-        if (shouldSendStatusChangedEvent(product, existingProduct)) {
+        // TODO - only emit event if the buildupdate event returns something
+        /*if (shouldSendStatusChangedEvent(product, existingProduct)) {
             emitUpdateEvent(buildUpdateEvent(product, existingProduct));
+        }*/
+        Map changedAttributes = getChangedAttributes(product, existingProduct);
+        if (!changedAttributes.isEmpty()){
+            emitUpdateEvent(buildUpdateEventNew(product, changedAttributes));
         }
     }
 
     private boolean shouldSendStatusChangedEvent(Product product, Product existingProduct) {
+        //TODO - build up a map of any attribute that has changed that should trigger an event
         return existingProduct != null && isSapStatusChanged(product, existingProduct);
     }
 
@@ -77,31 +87,50 @@ public class ProductEventHandler {
         UUID eventId = UUID.randomUUID();
 
         final ProductUpdateEvent event = new ProductUpdateEvent();
+
+        //TODO - call common utility method to create common event attributes
         event.setEventId(eventId.toString());
         event.setEventTime(generateEventTime());
         event.setEventType(UPDATE_EVENT_TYPE);
         event.setVersion(EVENT_SCHEMA_VERSION);
 
-        final EventMetaData eventMetaData = new EventMetaData();
-        eventMetaData.setEventMessage(UPDATE_EVENT_MESSAGE);
-        eventMetaData.setProductId(product.getProductId());
+        //final EventMetaData eventMetaData = new EventMetaData();
+        //eventMetaData.setEventMessage(UPDATE_EVENT_MESSAGE);
+        //eventMetaData.setProductId(product.getProductId());
         final Map changedAttributes = new HashMap();
 
         final Diff diff = findDelta(product, existingProduct);
         for (Change change : diff.getChanges()) {
             if (change instanceof ValueChange) {
                 final ValueChange valueChange = (ValueChange) change;
-                changedAttributes.put(valueChange.getPropertyName(), valueChange.getRight());
+                // TODO - check that the changed property name is one that will trigger an event
+                if (EVENT_CHANGE_ATTRIBUTES.contains(valueChange.getPropertyName())) {
+                    changedAttributes.put(valueChange.getPropertyName(), valueChange.getRight());
+                }
             }
         }
+        return event;
+    }
+
+    protected EventMetaData buildUpdateEventNew(Product product, Map changedAttributes) {
+        UUID eventId = UUID.randomUUID();
+
+
+        //TODO - if changed attributes then create the ProductUpdateEvent - which now must become a more generic EventMetaData object from eventhub-framework
+
+        EventMetaData eventMetaData = new EventMetaData();
+
+        EventTrigger eventTrigger = new EventTrigger();
+
 
         eventMetaData.setChangedAttributes(changedAttributes);
-        event.setUrl(generateUri(product));
-        event.setEventHash(generateEventHash(changedAttributes));
-        event.setEventMetaData(eventMetaData);
-        return event;
+        eventMetaData.setProductId(product.getProductId());
+
+        return eventMetaData;
 
     }
+
+
 
     private String generateEventTime() {
         final long timeinMillis = System.currentTimeMillis();
@@ -133,6 +162,35 @@ public class ProductEventHandler {
         }
 
     }
+
+
+
+    protected void emitUpdateEventNew(final EventMetaData eventMetaData) {
+
+        try {
+            eventHubService.sendEventNew(eventMetaData);
+
+        } catch (Exception e) {
+            logger.error("Error Thrown in Event Hub " + e.getMessage());
+        }
+
+    }
+
+    private Map<String, String> getChangedAttributes(Product product, Product existingProduct) {
+        final Map changedAttributes = new HashMap();
+        final Diff diff = findDelta(product, existingProduct);
+        for (Change change : diff.getChanges()) {
+            if (change instanceof ValueChange) {
+                final ValueChange valueChange = (ValueChange) change;
+                // TODO - check that the changed property name is one that will trigger an event
+                if(EVENT_CHANGE_ATTRIBUTES.contains(valueChange.getPropertyName())) {
+                    changedAttributes.put(valueChange.getPropertyName(), valueChange.getRight());
+                }
+            }
+        }
+        return changedAttributes;
+    }
+
 
     private String generateUri(final Product product) {
         final String apiKey = baseUrl + pathToResource + version + pathToProduct + product.getProductId();
