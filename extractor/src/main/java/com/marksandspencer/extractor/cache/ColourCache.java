@@ -40,11 +40,7 @@ public class ColourCache implements ApplicationListener<ApplicationReadyEvent>, 
 
     public Colour getColour(final String colourCode) {
         if (colourDetails == null) {
-            try {
-                refresh();
-            } catch (Exception exception) {
-                //If refresh failed with exception we do not want to propagate it to the client only return null object, but it is handled automatically by the following code.
-            }
+            refresh();
         }
 
         return colourDetails != null ? colourDetails.get(colourCode) : null;
@@ -65,7 +61,6 @@ public class ColourCache implements ApplicationListener<ApplicationReadyEvent>, 
             }
         } catch (Exception e) {
             logger.error("Error occurred while refreshing the Colour Cache.", e);
-            throw e;
         }
     }
 
