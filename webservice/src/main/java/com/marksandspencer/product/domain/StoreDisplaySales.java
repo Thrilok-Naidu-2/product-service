@@ -25,6 +25,9 @@ public class StoreDisplaySales {
     @JsonProperty
     private boolean serviceWarranty;
 
+    @JsonProperty
+    private String hospStkMovementType;
+
     public DisplayMethod getDisplayMethod() {
         return displayMethod;
     }
@@ -49,6 +52,17 @@ public class StoreDisplaySales {
         this.serviceWarranty = serviceWarranty;
     }
 
+    public String getHospStkMovementType() {
+        return hospStkMovementType;
+    }
+
+    public void setHospStkMovementType(String hospStkMovementType) {
+        this.hospStkMovementType = hospStkMovementType;
+    }
+
+
+
+
     @Override
     public boolean equals(final Object o) {
         if (this == o) {
@@ -65,6 +79,7 @@ public class StoreDisplaySales {
                 .append(displayMethod, storeDisplaySales.displayMethod)
                 .append(couponAccepted, storeDisplaySales.couponAccepted)
                 .append(serviceWarranty, storeDisplaySales.serviceWarranty)
+                .append(hospStkMovementType, storeDisplaySales.hospStkMovementType)
                 .isEquals();
     }
 
@@ -74,6 +89,7 @@ public class StoreDisplaySales {
                 .append(displayMethod)
                 .append(couponAccepted)
                 .append(serviceWarranty)
+                .append(hospStkMovementType)
                 .toHashCode();
     }
 
@@ -83,6 +99,7 @@ public class StoreDisplaySales {
                 + "displayMethod='" + displayMethod + '\''
                 + "couponAccepted='" + couponAccepted + '\''
                 + "serviceWarranty='" + serviceWarranty + '\''
+                + "hospStkMovementType='" + hospStkMovementType + '\''
                 + '}';
     }
 
