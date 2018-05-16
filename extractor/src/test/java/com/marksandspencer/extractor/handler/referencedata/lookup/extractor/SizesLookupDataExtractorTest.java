@@ -18,17 +18,23 @@ import static com.marksandspencer.extractor.domain.SizeFactoryConstants.RANGE_CO
 import static com.marksandspencer.extractor.domain.SizeFactoryConstants.RANGE_CODE_2_1;
 import static com.marksandspencer.extractor.domain.SizeFactoryConstants.SIZE_INDEX_1_1_1;
 import static com.marksandspencer.extractor.domain.SizeFactoryConstants.SIZE_INDEX_1_1_2;
+import static com.marksandspencer.extractor.domain.SizeFactoryConstants.SIZE_INDEX_1_1_3;
 import static com.marksandspencer.extractor.domain.SizeFactoryConstants.SIZE_INDEX_PADDED_1_1_1;
 import static com.marksandspencer.extractor.domain.SizeFactoryConstants.SIZE_INDEX_PADDED_1_1_2;
+import static com.marksandspencer.extractor.domain.SizeFactoryConstants.SIZE_INDEX_PADDED_1_1_4;
 import static com.marksandspencer.extractor.domain.SizeFactoryConstants.SIZE_INDEX_PADDED_1_2_1;
 import static com.marksandspencer.extractor.domain.SizeFactoryConstants.SIZE_INDEX_PADDED_2_1_1;
 import static com.marksandspencer.extractor.domain.persistence.referencedata.SizeFactory.getDefaultSizes;
 import static com.marksandspencer.extractor.domain.persistence.referencedata.SizeFactory.sizeDescription_1_1_1_1;
 import static com.marksandspencer.extractor.domain.persistence.referencedata.SizeFactory.sizeDescription_1_1_2_1;
+import static com.marksandspencer.extractor.domain.persistence.referencedata.SizeFactory.sizeDescription_1_1_3_1;
+import static com.marksandspencer.extractor.domain.persistence.referencedata.SizeFactory.sizeDescription_1_1_4_1;
 import static com.marksandspencer.extractor.domain.persistence.referencedata.SizeFactory.sizeDescription_1_2_1_1;
 import static com.marksandspencer.extractor.domain.persistence.referencedata.SizeFactory.sizeDescription_2_1_1_1;
 import static com.marksandspencer.extractor.domain.persistence.referencedata.SizeFactory.size_1_1_1;
 import static com.marksandspencer.extractor.domain.persistence.referencedata.SizeFactory.size_1_1_2;
+import static com.marksandspencer.extractor.domain.persistence.referencedata.SizeFactory.size_1_1_3;
+import static com.marksandspencer.extractor.domain.persistence.referencedata.SizeFactory.size_1_1_4;
 import static com.marksandspencer.extractor.domain.persistence.referencedata.SizeFactory.size_1_2_1;
 import static com.marksandspencer.extractor.domain.persistence.referencedata.SizeFactory.size_2_1_1;
 import static org.junit.Assert.assertEquals;
@@ -123,14 +129,21 @@ public class SizesLookupDataExtractorTest {
 	}
 
 	private void shouldRemoveSizeEntriesHaveSameKeyForSameCategory(ReferenceDataType type) {
+		//Having odd number of sizes with the same indexes is a better test for the algorithm than even numbers
+		//Therefore additional sizes are added in this test
 
 		List<SizeCategory> defaultSizes = getDefaultSizes(type);
 		SizeRange range = getRange(getCategory(defaultSizes, CATEGORY_NAME_1), RANGE_CODE_1_1);
+		range.getSizes().add(size_1_1_3(sizeDescription_1_1_3_1()));
+		range.getSizes().add(size_1_1_4(sizeDescription_1_1_4_1()));
+
 		getSize(range, SIZE_INDEX_1_1_2).setIndex(SIZE_INDEX_1_1_1);
+		getSize(range, SIZE_INDEX_1_1_3).setIndex(SIZE_INDEX_1_1_1);
 
 		Map<SizeLookupKey, Size> extractedSizes = lookupDataExtractor.extractLookupData(defaultSizes);
 
 		Map<SizeLookupKey, Size> expectedExtractedSizes = new HashMap<>();
+		expectedExtractedSizes.put(key(RANGE_CODE_1_1, SIZE_INDEX_PADDED_1_1_4), size_1_1_4(sizeDescription_1_1_4_1()));
 		expectedExtractedSizes.put(key(RANGE_CODE_1_2, SIZE_INDEX_PADDED_1_2_1), size_1_2_1(sizeDescription_1_2_1_1()));
 		expectedExtractedSizes.put(key(RANGE_CODE_2_1, SIZE_INDEX_PADDED_2_1_1), size_2_1_1(sizeDescription_2_1_1_1()));
 
