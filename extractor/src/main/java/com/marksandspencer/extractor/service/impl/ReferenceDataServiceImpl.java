@@ -5,7 +5,7 @@ import com.marksandspencer.extractor.cache.PrimarySizeCache;
 import com.marksandspencer.extractor.cache.SecondarySizeCache;
 import com.marksandspencer.extractor.domain.persistence.referencedata.Colour;
 import com.marksandspencer.extractor.domain.persistence.referencedata.Size;
-import com.marksandspencer.extractor.domain.persistence.referencedata.SizeCacheKey;
+import com.marksandspencer.extractor.domain.persistence.referencedata.SizeLookupKey;
 import com.marksandspencer.extractor.service.ReferenceDataService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -35,12 +35,12 @@ public class ReferenceDataServiceImpl implements ReferenceDataService {
     @Override
     public Size getPrimarySize(final String rangeCode, final String sizeDescriptionId) {
 
-        return primarySizeCache.getSize(new SizeCacheKey(rangeCode, sizeDescriptionId));
+        return primarySizeCache.getSize(new SizeLookupKey(rangeCode, sizeDescriptionId));
     }
 
     @Override
     public Size getSecondarySize(final String rangeCode, final String sizeDescriptionId) {
 
-        return secondarySizeCache.getSize(new SizeCacheKey(rangeCode, sizeDescriptionId));
+        return secondarySizeCache.getSize(new SizeLookupKey(rangeCode, sizeDescriptionId));
     }
 }

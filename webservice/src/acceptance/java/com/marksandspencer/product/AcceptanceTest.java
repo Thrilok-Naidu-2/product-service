@@ -68,6 +68,8 @@ public class AcceptanceTest {
 
 	private final String getProductPath = "id/";
 
+	private final String getProductBomPath = "bom/";
+
 	private final String getProductByProductId = "details";
 
 	private final String message = "message";
@@ -103,6 +105,15 @@ public class AcceptanceTest {
 		given().config(relaxedValidationConfig).contentType(ContentType.JSON)
 				.get(path).then().statusCode(HttpStatus.SC_OK).body("productId", equalTo(productId));
 		verify(mockProductService, times(1)).getProductByProductId(anyString());
+	}
+
+	@Test
+	public void shouldGetProductBom() {
+		final String path = baseUrl + port + productServiceUri + getProductBomPath + getProductPath + productId;
+		when(mockProductService.getBomByProductId(productId)).thenReturn(ProductFactory.getProductBom());
+		given().config(relaxedValidationConfig).contentType(ContentType.JSON)
+				.get(path).then().statusCode(HttpStatus.SC_OK).body("productId", equalTo(productId));
+		verify(mockProductService, times(1)).getBomByProductId(anyString());
 	}
 
 	@Test

@@ -829,7 +829,7 @@ public class Product {
 
         @JsonProperty(value = "secondarySizePosition")
         @Field(value = "secondarySizePosition")
-        private int secondarySizePosition;
+        private Integer secondarySizePosition;
 
         public String getPrimarySizeDesc() {
             return primarySizeDesc;
@@ -855,11 +855,11 @@ public class Product {
             this.secondarySizeDesc = secondarySizeDesc;
         }
 
-        public int getSecondarySizePosition() {
+        public Integer getSecondarySizePosition() {
             return secondarySizePosition;
         }
 
-        public void setSecondarySizePosition(final int secondarySizePosition) {
+        public void setSecondarySizePosition(Integer secondarySizePosition) {
             this.secondarySizePosition = secondarySizePosition;
         }
 

@@ -36,6 +36,8 @@ public class SecondarySizeUpdateAcceptanceTest extends AbstractReferenceDataUpda
 
 	private static final String I0016_PRODUCT_4_SIZE_3 = "referencedata/update/size/common/messages/I0016-product-4-size-3.xml";
 
+	private static final String I0016_PRODUCT_5_SIZE_4 = "referencedata/update/size/common/messages/I0016-product-5-size-4.xml";
+
 	private static final String PRODUCT_1_ID = "000000021200086001";
 
 	private static final String PRODUCT_2_ID = "000000021200086002";
@@ -44,25 +46,35 @@ public class SecondarySizeUpdateAcceptanceTest extends AbstractReferenceDataUpda
 
 	private static final String PRODUCT_4_ID = "000000021200086004";
 
+	private static final String PRODUCT_5_ID = "000000021200086005";
+
 	private static final String DEFAULT_SIZE_1_DESCRIPTION = "1.25";
 
 	private static final String DEFAULT_SIZE_2_DESCRIPTION = "1";
 
 	private static final String DEFAULT_SIZE_3_DESCRIPTION = "1.5";
 
+	private static final String DEFAULT_SIZE_4_DESCRIPTION = "5FT";
+
 	private static final String CHANGED_SIZE_1_DESCRIPTION = "1.27";
 
 	private static final String CHANGED_SIZE_2_DESCRIPTION = "11";
 
-	private static final int DEFAULT_SIZE_1_POSITION = 2;
+	private static final String CHANGED_SIZE_4_DESCRIPTION = "5FT2";
 
-	private static final int DEFAULT_SIZE_2_POSITION = 1;
+	private static final int DEFAULT_SIZE_1_POSITION = 102;
 
-	private static final int DEFAULT_SIZE_3_POSITION = 3;
+	private static final int DEFAULT_SIZE_2_POSITION = 101;
 
-	private static final int CHANGED_SIZE_1_POSITION = 22;
+	private static final int DEFAULT_SIZE_3_POSITION = 103;
 
-	private static final int CHANGED_SIZE_2_POSITION = 13;
+	private static final int DEFAULT_SIZE_4_POSITION = 103;
+
+	private static final int CHANGED_SIZE_1_POSITION = 1022;
+
+	private static final int CHANGED_SIZE_2_POSITION = 1011;
+
+	private static final int CHANGED_SIZE_4_POSITION = 1032;
 
 	@Autowired
 	private SecondarySizeRepository secondarySizeRepository;
@@ -93,12 +105,14 @@ public class SecondarySizeUpdateAcceptanceTest extends AbstractReferenceDataUpda
 		sendProductMessage(I0016_PRODUCT_2_SIZE_1);
 		sendProductMessage(I0016_PRODUCT_3_SIZE_2);
 		sendProductMessage(I0016_PRODUCT_4_SIZE_3);
+		sendProductMessage(I0016_PRODUCT_5_SIZE_4);
 
 		//Product secondary sizes should be null for all products
 		assertSecondarySizeValuesForProduct(PRODUCT_1_ID, null, null);
 		assertSecondarySizeValuesForProduct(PRODUCT_2_ID, null, null);
 		assertSecondarySizeValuesForProduct(PRODUCT_3_ID, null, null);
 		assertSecondarySizeValuesForProduct(PRODUCT_4_ID, null, null);
+		assertSecondarySizeValuesForProduct(PRODUCT_5_ID, null, null);
 
 		//Sending default reference data values as first message
 		sendAndAssertReferenceDataMessage(I0022_SECONDARY_SIZE_DEFAULT, RESULT_SECONDARY_SIZE_DEFAULT);
@@ -108,6 +122,7 @@ public class SecondarySizeUpdateAcceptanceTest extends AbstractReferenceDataUpda
 		assertSecondarySizeValuesForProduct(PRODUCT_2_ID, null, null);
 		assertSecondarySizeValuesForProduct(PRODUCT_3_ID, null, null);
 		assertSecondarySizeValuesForProduct(PRODUCT_4_ID, null, null);
+		assertSecondarySizeValuesForProduct(PRODUCT_5_ID, null, null);
 	}
 
 	@Test
@@ -119,11 +134,13 @@ public class SecondarySizeUpdateAcceptanceTest extends AbstractReferenceDataUpda
 		sendProductMessage(I0016_PRODUCT_2_SIZE_1);
 		sendProductMessage(I0016_PRODUCT_3_SIZE_2);
 		sendProductMessage(I0016_PRODUCT_4_SIZE_3);
+		sendProductMessage(I0016_PRODUCT_5_SIZE_4);
 
 		assertSecondarySizeValuesForProduct(PRODUCT_1_ID, DEFAULT_SIZE_1_POSITION, DEFAULT_SIZE_1_DESCRIPTION);
 		assertSecondarySizeValuesForProduct(PRODUCT_2_ID, DEFAULT_SIZE_1_POSITION, DEFAULT_SIZE_1_DESCRIPTION);
 		assertSecondarySizeValuesForProduct(PRODUCT_3_ID, DEFAULT_SIZE_2_POSITION, DEFAULT_SIZE_2_DESCRIPTION);
 		assertSecondarySizeValuesForProduct(PRODUCT_4_ID, DEFAULT_SIZE_3_POSITION, DEFAULT_SIZE_3_DESCRIPTION);
+		assertSecondarySizeValuesForProduct(PRODUCT_5_ID, DEFAULT_SIZE_4_POSITION, DEFAULT_SIZE_4_DESCRIPTION);
 	}
 
 	@Test
@@ -135,11 +152,13 @@ public class SecondarySizeUpdateAcceptanceTest extends AbstractReferenceDataUpda
 		sendProductMessage(I0016_PRODUCT_2_SIZE_1);
 		sendProductMessage(I0016_PRODUCT_3_SIZE_2);
 		sendProductMessage(I0016_PRODUCT_4_SIZE_3);
+		sendProductMessage(I0016_PRODUCT_5_SIZE_4);
 
 		assertSecondarySizeValuesForProduct(PRODUCT_1_ID, null, null);
 		assertSecondarySizeValuesForProduct(PRODUCT_2_ID, null, null);
 		assertSecondarySizeValuesForProduct(PRODUCT_3_ID, null, null);
 		assertSecondarySizeValuesForProduct(PRODUCT_4_ID, DEFAULT_SIZE_3_POSITION, DEFAULT_SIZE_3_DESCRIPTION);
+		assertSecondarySizeValuesForProduct(PRODUCT_5_ID, null, null);
 
 		sendAndAssertReferenceDataMessage(I0022_SECONDARY_SIZE_DEFAULT, RESULT_SECONDARY_SIZE_DEFAULT);
 
@@ -147,6 +166,7 @@ public class SecondarySizeUpdateAcceptanceTest extends AbstractReferenceDataUpda
 		assertSecondarySizeValuesForProduct(PRODUCT_2_ID, DEFAULT_SIZE_1_POSITION, DEFAULT_SIZE_1_DESCRIPTION);
 		assertSecondarySizeValuesForProduct(PRODUCT_3_ID, DEFAULT_SIZE_2_POSITION, DEFAULT_SIZE_2_DESCRIPTION);
 		assertSecondarySizeValuesForProduct(PRODUCT_4_ID, DEFAULT_SIZE_3_POSITION, DEFAULT_SIZE_3_DESCRIPTION);
+		assertSecondarySizeValuesForProduct(PRODUCT_5_ID, DEFAULT_SIZE_4_POSITION, DEFAULT_SIZE_4_DESCRIPTION);
 	}
 
 	@Test
@@ -158,11 +178,13 @@ public class SecondarySizeUpdateAcceptanceTest extends AbstractReferenceDataUpda
 		sendProductMessage(I0016_PRODUCT_2_SIZE_1);
 		sendProductMessage(I0016_PRODUCT_3_SIZE_2);
 		sendProductMessage(I0016_PRODUCT_4_SIZE_3);
+		sendProductMessage(I0016_PRODUCT_5_SIZE_4);
 
 		assertSecondarySizeValuesForProduct(PRODUCT_1_ID, DEFAULT_SIZE_1_POSITION, DEFAULT_SIZE_1_DESCRIPTION);
 		assertSecondarySizeValuesForProduct(PRODUCT_2_ID, DEFAULT_SIZE_1_POSITION, DEFAULT_SIZE_1_DESCRIPTION);
 		assertSecondarySizeValuesForProduct(PRODUCT_3_ID, DEFAULT_SIZE_2_POSITION, DEFAULT_SIZE_2_DESCRIPTION);
 		assertSecondarySizeValuesForProduct(PRODUCT_4_ID, DEFAULT_SIZE_3_POSITION, DEFAULT_SIZE_3_DESCRIPTION);
+		assertSecondarySizeValuesForProduct(PRODUCT_5_ID, DEFAULT_SIZE_4_POSITION, DEFAULT_SIZE_4_DESCRIPTION);
 
 		sendAndAssertReferenceDataMessage(I0022_SECONDARY_SIZE_REMOVED_SIZES, RESULT_SECONDARY_SIZE_REMOVED_SIZES);
 
@@ -170,6 +192,7 @@ public class SecondarySizeUpdateAcceptanceTest extends AbstractReferenceDataUpda
 		assertSecondarySizeValuesForProduct(PRODUCT_2_ID, null, null);
 		assertSecondarySizeValuesForProduct(PRODUCT_3_ID, null, null);
 		assertSecondarySizeValuesForProduct(PRODUCT_4_ID, DEFAULT_SIZE_3_POSITION, DEFAULT_SIZE_3_DESCRIPTION);
+		assertSecondarySizeValuesForProduct(PRODUCT_5_ID, null, null);
 	}
 
 	@Test
@@ -180,11 +203,13 @@ public class SecondarySizeUpdateAcceptanceTest extends AbstractReferenceDataUpda
 		sendProductMessage(I0016_PRODUCT_2_SIZE_1);
 		sendProductMessage(I0016_PRODUCT_3_SIZE_2);
 		sendProductMessage(I0016_PRODUCT_4_SIZE_3);
+		sendProductMessage(I0016_PRODUCT_5_SIZE_4);
 
 		assertSecondarySizeValuesForProduct(PRODUCT_1_ID, DEFAULT_SIZE_1_POSITION, DEFAULT_SIZE_1_DESCRIPTION);
 		assertSecondarySizeValuesForProduct(PRODUCT_2_ID, DEFAULT_SIZE_1_POSITION, DEFAULT_SIZE_1_DESCRIPTION);
 		assertSecondarySizeValuesForProduct(PRODUCT_3_ID, DEFAULT_SIZE_2_POSITION, DEFAULT_SIZE_2_DESCRIPTION);
 		assertSecondarySizeValuesForProduct(PRODUCT_4_ID, DEFAULT_SIZE_3_POSITION, DEFAULT_SIZE_3_DESCRIPTION);
+		assertSecondarySizeValuesForProduct(PRODUCT_5_ID, DEFAULT_SIZE_4_POSITION, DEFAULT_SIZE_4_DESCRIPTION);
 
 		sendAndAssertReferenceDataMessage(I0022_SECONDARY_SIZE_CHANGED_SIZES, RESULT_SECONDARY_SIZE_CHANGED_SIZES);
 
@@ -192,6 +217,7 @@ public class SecondarySizeUpdateAcceptanceTest extends AbstractReferenceDataUpda
 		assertSecondarySizeValuesForProduct(PRODUCT_2_ID, CHANGED_SIZE_1_POSITION, CHANGED_SIZE_1_DESCRIPTION);
 		assertSecondarySizeValuesForProduct(PRODUCT_3_ID, CHANGED_SIZE_2_POSITION, CHANGED_SIZE_2_DESCRIPTION);
 		assertSecondarySizeValuesForProduct(PRODUCT_4_ID, DEFAULT_SIZE_3_POSITION, DEFAULT_SIZE_3_DESCRIPTION);
+		assertSecondarySizeValuesForProduct(PRODUCT_5_ID, CHANGED_SIZE_4_POSITION, CHANGED_SIZE_4_DESCRIPTION);
 	}
 
 	private void assertSecondarySizeValuesForProduct(String productId, Integer position, String descriptionText) {

@@ -191,6 +191,10 @@ public class Product {
     @JsonProperty
     private Hierarchies hierarchies;
 
+    @JsonProperty
+    @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
+    private List<BillOfMaterial> boms;
+
     public Hierarchies getHierarchies() {
         return hierarchies;
     }
@@ -480,6 +484,14 @@ public class Product {
         this.properties = properties;
     }
 
+    public List<BillOfMaterial> getBoms() {
+        return boms;
+    }
+
+    public void setBoms(final List<BillOfMaterial> boms) {
+        this.boms = boms;
+    }
+
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;
@@ -526,6 +538,7 @@ public class Product {
                 .append(pack, product.pack)
                 .append(properties, product.properties)
                 .append(hierarchies, product.hierarchies)
+                .append(boms, product.boms)
                 .isEquals();
     }
 
@@ -569,6 +582,7 @@ public class Product {
                 .append(pack)
                 .append(properties)
                 .append(hierarchies)
+                .append(boms)
                 .toHashCode();
     }
 
@@ -612,6 +626,7 @@ public class Product {
                 .append("pack", pack)
                 .append("properties", properties)
                 .append("hierarchies", hierarchies)
+                .append("boms", boms)
                 .toString();
     }
 
@@ -780,7 +795,7 @@ public class Product {
 
         @JsonProperty(value = "secondarySizePosition")
         @Field(value = "secondarySizePosition")
-        private int secondarySizePosition;
+        private Integer secondarySizePosition;
 
         public String getPrimarySizeDesc() {
             return primarySizeDesc;
@@ -806,11 +821,11 @@ public class Product {
             this.secondarySizeDesc = secondarySizeDesc;
         }
 
-        public int getSecondarySizePosition() {
+        public Integer getSecondarySizePosition() {
             return secondarySizePosition;
         }
 
-        public void setSecondarySizePosition(final int secondarySizePosition) {
+        public void setSecondarySizePosition(Integer secondarySizePosition) {
             this.secondarySizePosition = secondarySizePosition;
         }
 

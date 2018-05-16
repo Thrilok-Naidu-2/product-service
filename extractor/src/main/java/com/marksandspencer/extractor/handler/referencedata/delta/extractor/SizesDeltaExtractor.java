@@ -1,7 +1,7 @@
 package com.marksandspencer.extractor.handler.referencedata.delta.extractor;
 
 import com.marksandspencer.extractor.domain.persistence.referencedata.Size;
-import com.marksandspencer.extractor.domain.persistence.referencedata.SizeCacheKey;
+import com.marksandspencer.extractor.domain.persistence.referencedata.SizeLookupKey;
 import com.marksandspencer.extractor.domain.persistence.referencedata.SizeCategory;
 import com.marksandspencer.extractor.domain.referencedata.delta.SizesDelta;
 import com.marksandspencer.extractor.handler.referencedata.lookup.extractor.SizesLookupDataExtractor;
@@ -28,15 +28,15 @@ public class SizesDeltaExtractor {
 
 	public <T extends SizeCategory> SizesDelta getDelta(final List<T> currentReferenceData, final List<T> newReferenceData) {
 
-		Map<SizeCacheKey, Size> currentSizes = lookupDataExtractor.extractLookupData(currentReferenceData);
+		Map<SizeLookupKey, Size> currentSizes = lookupDataExtractor.extractLookupData(currentReferenceData);
 
-		Map<SizeCacheKey, Size> newSizes = lookupDataExtractor.extractLookupData(newReferenceData);
+		Map<SizeLookupKey, Size> newSizes = lookupDataExtractor.extractLookupData(newReferenceData);
 
-		Map<SizeCacheKey, Size> added = extractAddedSizes(currentSizes, newSizes);
+		Map<SizeLookupKey, Size> added = extractAddedSizes(currentSizes, newSizes);
 
-		Map<SizeCacheKey, Size> removed = extractRemovedSizes(currentSizes, newSizes);
+		Map<SizeLookupKey, Size> removed = extractRemovedSizes(currentSizes, newSizes);
 
-		Map<SizeCacheKey, Size> changed = extractChangedSizes(currentSizes, newSizes);
+		Map<SizeLookupKey, Size> changed = extractChangedSizes(currentSizes, newSizes);
 
 		SizesDelta delta = new SizesDelta(added, removed, changed);
 
@@ -45,15 +45,15 @@ public class SizesDeltaExtractor {
 		return delta;
 	}
 
-	private Map<SizeCacheKey, Size> extractAddedSizes(final Map<SizeCacheKey, Size> currentSizes, final Map<SizeCacheKey, Size> newSizes) {
+	private Map<SizeLookupKey, Size> extractAddedSizes(final Map<SizeLookupKey, Size> currentSizes, final Map<SizeLookupKey, Size> newSizes) {
 		return itemsNotInOther(newSizes, currentSizes);
 	}
 
-	private Map<SizeCacheKey, Size> extractRemovedSizes(final Map<SizeCacheKey, Size> currentSizes, final Map<SizeCacheKey, Size> newSizes) {
+	private Map<SizeLookupKey, Size> extractRemovedSizes(final Map<SizeLookupKey, Size> currentSizes, final Map<SizeLookupKey, Size> newSizes) {
 		return itemsNotInOther(currentSizes, newSizes);
 	}
 
-	private Map<SizeCacheKey, Size> extractChangedSizes(final Map<SizeCacheKey, Size> currentSizes, final Map<SizeCacheKey, Size> newSizes) {
+	private Map<SizeLookupKey, Size> extractChangedSizes(final Map<SizeLookupKey, Size> currentSizes, final Map<SizeLookupKey, Size> newSizes) {
 		return changedItems(currentSizes, newSizes);
 	}
 

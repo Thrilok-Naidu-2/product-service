@@ -1,8 +1,8 @@
 package com.marksandspencer.extractor.handler.referencedata.delta.extractor;
 
 import com.marksandspencer.extractor.domain.persistence.referencedata.Size;
-import com.marksandspencer.extractor.domain.persistence.referencedata.SizeCacheKey;
 import com.marksandspencer.extractor.domain.persistence.referencedata.SizeCategory;
+import com.marksandspencer.extractor.domain.persistence.referencedata.SizeLookupKey;
 import com.marksandspencer.extractor.domain.referencedata.delta.SizesDelta;
 import com.marksandspencer.extractor.handler.referencedata.lookup.extractor.SizesLookupDataExtractor;
 import org.junit.Test;
@@ -18,10 +18,10 @@ import java.util.Map;
 import static com.marksandspencer.extractor.domain.SizeFactoryConstants.RANGE_CODE_1_1;
 import static com.marksandspencer.extractor.domain.SizeFactoryConstants.RANGE_CODE_1_2;
 import static com.marksandspencer.extractor.domain.SizeFactoryConstants.RANGE_CODE_2_1;
-import static com.marksandspencer.extractor.domain.SizeFactoryConstants.SIZE_DESCRIPTION_ID_PADDED_1_1_1_1;
-import static com.marksandspencer.extractor.domain.SizeFactoryConstants.SIZE_DESCRIPTION_ID_PADDED_1_1_2_1;
-import static com.marksandspencer.extractor.domain.SizeFactoryConstants.SIZE_DESCRIPTION_ID_PADDED_1_2_1_1;
-import static com.marksandspencer.extractor.domain.SizeFactoryConstants.SIZE_DESCRIPTION_ID_PADDED_2_1_1_1;
+import static com.marksandspencer.extractor.domain.SizeFactoryConstants.SIZE_INDEX_PADDED_1_1_1;
+import static com.marksandspencer.extractor.domain.SizeFactoryConstants.SIZE_INDEX_PADDED_1_1_2;
+import static com.marksandspencer.extractor.domain.SizeFactoryConstants.SIZE_INDEX_PADDED_1_2_1;
+import static com.marksandspencer.extractor.domain.SizeFactoryConstants.SIZE_INDEX_PADDED_2_1_1;
 import static com.marksandspencer.extractor.domain.persistence.referencedata.SizeFactory.sizeDescription_1_1_1_1;
 import static com.marksandspencer.extractor.domain.persistence.referencedata.SizeFactory.sizeDescription_1_1_2_1;
 import static com.marksandspencer.extractor.domain.persistence.referencedata.SizeFactory.sizeDescription_1_2_1_1;
@@ -69,11 +69,11 @@ public class SizesDeltaExtractorTest {
 
 		when(lookupDataExtractor.extractLookupData(currentReferenceData)).thenReturn(getDefaultSizes());
 
-		Map<SizeCacheKey, Size> addedSizes = new HashMap<>();
-		addedSizes.put(key(RANGE_CODE_1_2, SIZE_DESCRIPTION_ID_PADDED_1_1_1_1), size_1_1_1(sizeDescription_1_1_1_1()));
-		addedSizes.put(key(RANGE_CODE_2_1, SIZE_DESCRIPTION_ID_PADDED_1_1_1_1), size_1_1_1(sizeDescription_1_1_1_1()));
+		Map<SizeLookupKey, Size> addedSizes = new HashMap<>();
+		addedSizes.put(key(RANGE_CODE_1_2, SIZE_INDEX_PADDED_1_1_1), size_1_1_1(sizeDescription_1_1_1_1()));
+		addedSizes.put(key(RANGE_CODE_2_1, SIZE_INDEX_PADDED_1_1_1), size_1_1_1(sizeDescription_1_1_1_1()));
 
-		Map<SizeCacheKey, Size> newSizes = getDefaultSizes();
+		Map<SizeLookupKey, Size> newSizes = getDefaultSizes();
 		newSizes.putAll(addedSizes);
 
 		when(lookupDataExtractor.extractLookupData(newReferenceData)).thenReturn(newSizes);
@@ -90,17 +90,17 @@ public class SizesDeltaExtractorTest {
 
 		when(lookupDataExtractor.extractLookupData(currentReferenceData)).thenReturn(getDefaultSizes());
 
-		Map<SizeCacheKey, Size> newSizes = getDefaultSizes();
-		newSizes.remove(key(RANGE_CODE_1_1, SIZE_DESCRIPTION_ID_PADDED_1_1_2_1));
-		newSizes.remove(key(RANGE_CODE_2_1, SIZE_DESCRIPTION_ID_PADDED_2_1_1_1));
+		Map<SizeLookupKey, Size> newSizes = getDefaultSizes();
+		newSizes.remove(key(RANGE_CODE_1_1, SIZE_INDEX_PADDED_1_1_2));
+		newSizes.remove(key(RANGE_CODE_2_1, SIZE_INDEX_PADDED_2_1_1));
 
 		when(lookupDataExtractor.extractLookupData(newReferenceData)).thenReturn(newSizes);
 
 		SizesDelta delta = sizesDeltaExtractor.getDelta(currentReferenceData, newReferenceData);
 
-		Map<SizeCacheKey, Size> removedSizes = new HashMap<>();
-		removedSizes.put(key(RANGE_CODE_1_1, SIZE_DESCRIPTION_ID_PADDED_1_1_2_1), size_1_1_2(sizeDescription_1_1_2_1()));
-		removedSizes.put(key(RANGE_CODE_2_1, SIZE_DESCRIPTION_ID_PADDED_2_1_1_1), size_2_1_1(sizeDescription_2_1_1_1()));
+		Map<SizeLookupKey, Size> removedSizes = new HashMap<>();
+		removedSizes.put(key(RANGE_CODE_1_1, SIZE_INDEX_PADDED_1_1_2), size_1_1_2(sizeDescription_1_1_2_1()));
+		removedSizes.put(key(RANGE_CODE_2_1, SIZE_INDEX_PADDED_2_1_1), size_2_1_1(sizeDescription_2_1_1_1()));
 
 		assertEquals(0, delta.getSizesAdded().size());
 		assertEquals(removedSizes, delta.getSizesRemoved());
@@ -112,17 +112,17 @@ public class SizesDeltaExtractorTest {
 
 		when(lookupDataExtractor.extractLookupData(currentReferenceData)).thenReturn(getDefaultSizes());
 
-		Map<SizeCacheKey, Size> newSizes = getDefaultSizes();
-		newSizes.get(key(RANGE_CODE_1_1, SIZE_DESCRIPTION_ID_PADDED_1_1_2_1)).setPosition(CHANGED_VALUE);
-		newSizes.get(key(RANGE_CODE_2_1, SIZE_DESCRIPTION_ID_PADDED_2_1_1_1)).setPosition(CHANGED_VALUE);
+		Map<SizeLookupKey, Size> newSizes = getDefaultSizes();
+		newSizes.get(key(RANGE_CODE_1_1, SIZE_INDEX_PADDED_1_1_2)).setPosition(CHANGED_VALUE);
+		newSizes.get(key(RANGE_CODE_2_1, SIZE_INDEX_PADDED_2_1_1)).setPosition(CHANGED_VALUE);
 
 		when(lookupDataExtractor.extractLookupData(newReferenceData)).thenReturn(newSizes);
 
 		SizesDelta delta = sizesDeltaExtractor.getDelta(currentReferenceData, newReferenceData);
 
-		Map<SizeCacheKey, Size> changedSizes = new HashMap<>();
-		changedSizes.put(key(RANGE_CODE_1_1, SIZE_DESCRIPTION_ID_PADDED_1_1_2_1), newSizes.get(key(RANGE_CODE_1_1, SIZE_DESCRIPTION_ID_PADDED_1_1_2_1)));
-		changedSizes.put(key(RANGE_CODE_2_1, SIZE_DESCRIPTION_ID_PADDED_2_1_1_1), newSizes.get(key(RANGE_CODE_2_1, SIZE_DESCRIPTION_ID_PADDED_2_1_1_1)));
+		Map<SizeLookupKey, Size> changedSizes = new HashMap<>();
+		changedSizes.put(key(RANGE_CODE_1_1, SIZE_INDEX_PADDED_1_1_2), newSizes.get(key(RANGE_CODE_1_1, SIZE_INDEX_PADDED_1_1_2)));
+		changedSizes.put(key(RANGE_CODE_2_1, SIZE_INDEX_PADDED_2_1_1), newSizes.get(key(RANGE_CODE_2_1, SIZE_INDEX_PADDED_2_1_1)));
 
 		assertEquals(0, delta.getSizesAdded().size());
 		assertEquals(0, delta.getSizesRemoved().size());
@@ -134,34 +134,34 @@ public class SizesDeltaExtractorTest {
 
 		when(lookupDataExtractor.extractLookupData(currentReferenceData)).thenReturn(getDefaultSizes());
 
-		Map<SizeCacheKey, Size> newSizes = getDefaultSizes();
-		newSizes.get(key(RANGE_CODE_1_1, SIZE_DESCRIPTION_ID_PADDED_1_1_2_1)).getDescriptions().get(0).setDescription(CHANGED_VALUE);
-		newSizes.get(key(RANGE_CODE_2_1, SIZE_DESCRIPTION_ID_PADDED_2_1_1_1)).getDescriptions().get(0).setDescription(CHANGED_VALUE);
+		Map<SizeLookupKey, Size> newSizes = getDefaultSizes();
+		newSizes.get(key(RANGE_CODE_1_1, SIZE_INDEX_PADDED_1_1_2)).getDescriptions().get(0).setDescription(CHANGED_VALUE);
+		newSizes.get(key(RANGE_CODE_2_1, SIZE_INDEX_PADDED_2_1_1)).getDescriptions().get(0).setDescription(CHANGED_VALUE);
 
 		when(lookupDataExtractor.extractLookupData(newReferenceData)).thenReturn(newSizes);
 
 		SizesDelta delta = sizesDeltaExtractor.getDelta(currentReferenceData, newReferenceData);
 
-		Map<SizeCacheKey, Size> changedSizes = new HashMap<>();
-		changedSizes.put(key(RANGE_CODE_1_1, SIZE_DESCRIPTION_ID_PADDED_1_1_2_1), newSizes.get(key(RANGE_CODE_1_1, SIZE_DESCRIPTION_ID_PADDED_1_1_2_1)));
-		changedSizes.put(key(RANGE_CODE_2_1, SIZE_DESCRIPTION_ID_PADDED_2_1_1_1), newSizes.get(key(RANGE_CODE_2_1, SIZE_DESCRIPTION_ID_PADDED_2_1_1_1)));
+		Map<SizeLookupKey, Size> changedSizes = new HashMap<>();
+		changedSizes.put(key(RANGE_CODE_1_1, SIZE_INDEX_PADDED_1_1_2), newSizes.get(key(RANGE_CODE_1_1, SIZE_INDEX_PADDED_1_1_2)));
+		changedSizes.put(key(RANGE_CODE_2_1, SIZE_INDEX_PADDED_2_1_1), newSizes.get(key(RANGE_CODE_2_1, SIZE_INDEX_PADDED_2_1_1)));
 
 		assertEquals(0, delta.getSizesAdded().size());
 		assertEquals(0, delta.getSizesRemoved().size());
 		assertEquals(changedSizes, delta.getSizesChanged());
 	}
 
-	private Map<SizeCacheKey, Size> getDefaultSizes() {
-		Map<SizeCacheKey, Size> sizes = new HashMap<>();
-		sizes.put(key(RANGE_CODE_1_1, SIZE_DESCRIPTION_ID_PADDED_1_1_1_1), size_1_1_1(sizeDescription_1_1_1_1()));
-		sizes.put(key(RANGE_CODE_1_1, SIZE_DESCRIPTION_ID_PADDED_1_1_2_1), size_1_1_2(sizeDescription_1_1_2_1()));
-		sizes.put(key(RANGE_CODE_1_2, SIZE_DESCRIPTION_ID_PADDED_1_2_1_1), size_1_2_1(sizeDescription_1_2_1_1()));
-		sizes.put(key(RANGE_CODE_2_1, SIZE_DESCRIPTION_ID_PADDED_2_1_1_1), size_2_1_1(sizeDescription_2_1_1_1()));
+	private Map<SizeLookupKey, Size> getDefaultSizes() {
+		Map<SizeLookupKey, Size> sizes = new HashMap<>();
+		sizes.put(key(RANGE_CODE_1_1, SIZE_INDEX_PADDED_1_1_1), size_1_1_1(sizeDescription_1_1_1_1()));
+		sizes.put(key(RANGE_CODE_1_1, SIZE_INDEX_PADDED_1_1_2), size_1_1_2(sizeDescription_1_1_2_1()));
+		sizes.put(key(RANGE_CODE_1_2, SIZE_INDEX_PADDED_1_2_1), size_1_2_1(sizeDescription_1_2_1_1()));
+		sizes.put(key(RANGE_CODE_2_1, SIZE_INDEX_PADDED_2_1_1), size_2_1_1(sizeDescription_2_1_1_1()));
 		return sizes;
 	}
 
-	private SizeCacheKey key(String rangeCode, String sizeDescId) {
-		return new SizeCacheKey(rangeCode, sizeDescId);
+	private SizeLookupKey key(String rangeCode, String sizeIndex) {
+		return new SizeLookupKey(rangeCode, sizeIndex);
 	}
 
 }
