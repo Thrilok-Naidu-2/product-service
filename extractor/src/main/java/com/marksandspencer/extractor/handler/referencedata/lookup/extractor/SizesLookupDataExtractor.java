@@ -128,7 +128,7 @@ public class SizesLookupDataExtractor {
 		List<Size> sizes = sizesForSameIndex.getValue();
 
 		if (sizes.size() > 1) {
-			logger.error("More than one size was found for the same key. Key: [" + key + "], Sizes: [" + sizes + "]");
+			logger.error("Multiple sizes were found for the same key within the same category. Key: " + key + ", Sizes: [" + sizes + "]");
 			return false;
 		}
 
