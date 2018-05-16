@@ -15,13 +15,14 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
-import java.util.function.Function;
-import java.util.stream.Collectors;
+import java.util.function.BinaryOperator;
 
+import static com.google.common.collect.Lists.newArrayList;
 import static com.marksandspencer.extractor.handler.referencedata.ReferenceDataConstants.LANGUAGE_EN;
 import static com.marksandspencer.extractor.handler.referencedata.delta.extractor.DeltaExtractorUtils.listOf;
 import static com.marksandspencer.extractor.utils.ReferenceDataUtils.as2PaddedIntegerString;
 import static java.util.stream.Collectors.toList;
+import static java.util.stream.Collectors.toMap;
 import static org.apache.commons.lang3.StringUtils.isBlank;
 
 @Component
@@ -74,10 +75,17 @@ public class SizesLookupDataExtractor {
 	private Map<SizeLookupKey, Size> getSizesForRange(SizeRange range) {
 		String rangeCode = range.getRangeCode();
 
-		return listOf(range.getSizes()).stream()
+		Map<SizeLookupKey, List<Size>> allSizes = listOf(range.getSizes()).stream()
 				.filter(this::hasIndex)
 				.map(this::sizeWithEnglishDescriptionOnly)
-				.collect(Collectors.toMap(size -> createKey(rangeCode, size.getIndex()), Function.identity()));
+				.collect(toMap((size) -> createKey(rangeCode, size.getIndex()), (size) -> newArrayList(size), collectValuesForSameIndex()));
+
+		Map<SizeLookupKey, Size> sizesWithUniqueIndex = allSizes.entrySet().stream()
+				.filter(this::sizeWithUniqueIndexWithinRange)
+				.map(this::toSingleSizeEntry)
+				.collect(toMap(Map.Entry::getKey, Map.Entry::getValue));
+
+		return sizesWithUniqueIndex;
 	}
 
 	/**
@@ -108,6 +116,34 @@ public class SizesLookupDataExtractor {
 		return new Size(originalSize.getIndex(), originalSize.getPosition(), englishDescriptions);
 	}
 
+	private <T extends List<Size>> BinaryOperator<T> collectValuesForSameIndex() {
+		return (s, a) -> {
+			s.addAll(a);
+			return s;
+		};
+	}
+
+	private boolean sizeWithUniqueIndexWithinRange(Map.Entry<SizeLookupKey, List<Size>> sizesForSameIndex) {
+		SizeLookupKey key = sizesForSameIndex.getKey();
+		List<Size> sizes = sizesForSameIndex.getValue();
+
+		if (sizes.size() > 1) {
+			logger.error("More than one size was found for the same key. Key: [" + key + "], Sizes: [" + sizes + "]");
+			return false;
+		}
+
+		if (sizes.size() < 1) {
+			logger.warn("No size for key: [" + key + "]");
+			return false;
+		}
+
+		return true;
+	}
+
+	private Map.Entry<SizeLookupKey, Size> toSingleSizeEntry(Map.Entry<SizeLookupKey, List<Size>> sizesForSameIndex) {
+		return new AbstractMap.SimpleEntry<>(sizesForSameIndex.getKey(), sizesForSameIndex.getValue().get(0));
+	}
+
 	/**
 	 * At the moment we set the EN description to the product only so this is also what we extract only to avoid bulk update if irrelevant description is changing.
 	 */
@@ -125,7 +161,7 @@ public class SizesLookupDataExtractor {
 
 		sizesPerCategory.entrySet().forEach(sizePerCategory -> mergeSizesPerCategory(allSizesForAllCategories, sizePerCategory.getKey(), sizePerCategory.getValue()));
 
-		Map<SizeLookupKey, Size> allSizes = allSizesForAllCategories.entrySet().stream().filter(this::noDuplicateSize).map(this::toSingleSizePerKey).filter(Objects::nonNull).collect(Collectors.toMap(Map.Entry::getKey, Map.Entry::getValue));
+		Map<SizeLookupKey, Size> allSizes = allSizesForAllCategories.entrySet().stream().filter(this::noDuplicateSize).map(this::toSingleSizePerKey).filter(Objects::nonNull).collect(toMap(Map.Entry::getKey, Map.Entry::getValue));
 
 		return allSizes;
 	}
