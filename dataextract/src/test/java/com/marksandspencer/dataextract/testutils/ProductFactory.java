@@ -207,6 +207,7 @@ public class ProductFactory {
 		product.setTax(taxes);
 		ProductGroups groups = new ProductGroups();
 		groups.setOrder(ProductGroups.OrderType.DEPOSIT_PAID);
+		groups.setHospOrderingGrpID("testId");
 		product.setGroups(groups);
 		List<StrokeDescription> strokeDescriptions = new ArrayList<StrokeDescription>();
 		StrokeDescription strokeDescription = new StrokeDescription();
@@ -217,6 +218,7 @@ public class ProductFactory {
 		storeDisplaySales.setDisplayMethod(StoreDisplaySales.DisplayMethod.UNIT);
 		storeDisplaySales.setCouponAccepted(true);
 		storeDisplaySales.setServiceWarranty(true);
+		storeDisplaySales.setHospStkMovementType("automatic");
 		product.setStoreDisplaySales(storeDisplaySales);
 		FreshChilled freshChilled = new FreshChilled();
 		freshChilled.setTillcard(true);
