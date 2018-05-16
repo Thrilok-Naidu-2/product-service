@@ -59,7 +59,7 @@ function login() {
 
 function importCredentials(){
   for(i=0;i<credentialFilePaths.length;i++){
-   vaultSecret= config.application[credentialFilePaths[i]]
+   vaultSecret= config.credentials[credentialFilePaths[i]]
    getCredentialsFromVault(vaultSecret, credentialFilePaths[i]);
   }
 }
@@ -91,7 +91,7 @@ function initConfig(){
     return console.log(err);
   }
   config = JSON.parse(data)
-  credentialFilePaths = Object.keys(config.application)
+  credentialFilePaths = Object.keys(config.credentials)
   login();
 });
 }
