@@ -22,19 +22,27 @@ import static com.marksandspencer.extractor.domain.SizeFactoryConstants.RANGE_ID
 import static com.marksandspencer.extractor.domain.SizeFactoryConstants.SIZE_DESCRIPTION_1_1_1_1;
 import static com.marksandspencer.extractor.domain.SizeFactoryConstants.SIZE_DESCRIPTION_1_1_1_2;
 import static com.marksandspencer.extractor.domain.SizeFactoryConstants.SIZE_DESCRIPTION_1_1_2_1;
+import static com.marksandspencer.extractor.domain.SizeFactoryConstants.SIZE_DESCRIPTION_1_1_3_1;
+import static com.marksandspencer.extractor.domain.SizeFactoryConstants.SIZE_DESCRIPTION_1_1_4_1;
 import static com.marksandspencer.extractor.domain.SizeFactoryConstants.SIZE_DESCRIPTION_1_2_1_1;
 import static com.marksandspencer.extractor.domain.SizeFactoryConstants.SIZE_DESCRIPTION_2_1_1_1;
 import static com.marksandspencer.extractor.domain.SizeFactoryConstants.SIZE_DESCRIPTION_ID_1_1_1_1;
 import static com.marksandspencer.extractor.domain.SizeFactoryConstants.SIZE_DESCRIPTION_ID_1_1_1_2;
 import static com.marksandspencer.extractor.domain.SizeFactoryConstants.SIZE_DESCRIPTION_ID_1_1_2_1;
+import static com.marksandspencer.extractor.domain.SizeFactoryConstants.SIZE_DESCRIPTION_ID_1_1_3_1;
+import static com.marksandspencer.extractor.domain.SizeFactoryConstants.SIZE_DESCRIPTION_ID_1_1_4_1;
 import static com.marksandspencer.extractor.domain.SizeFactoryConstants.SIZE_DESCRIPTION_ID_1_2_1_1;
 import static com.marksandspencer.extractor.domain.SizeFactoryConstants.SIZE_DESCRIPTION_ID_2_1_1_1;
 import static com.marksandspencer.extractor.domain.SizeFactoryConstants.SIZE_INDEX_1_1_1;
 import static com.marksandspencer.extractor.domain.SizeFactoryConstants.SIZE_INDEX_1_1_2;
+import static com.marksandspencer.extractor.domain.SizeFactoryConstants.SIZE_INDEX_1_1_3;
+import static com.marksandspencer.extractor.domain.SizeFactoryConstants.SIZE_INDEX_1_1_4;
 import static com.marksandspencer.extractor.domain.SizeFactoryConstants.SIZE_INDEX_1_2_1;
 import static com.marksandspencer.extractor.domain.SizeFactoryConstants.SIZE_INDEX_2_1_1;
 import static com.marksandspencer.extractor.domain.SizeFactoryConstants.SIZE_POSITION_1_1_1;
 import static com.marksandspencer.extractor.domain.SizeFactoryConstants.SIZE_POSITION_1_1_2;
+import static com.marksandspencer.extractor.domain.SizeFactoryConstants.SIZE_POSITION_1_1_3;
+import static com.marksandspencer.extractor.domain.SizeFactoryConstants.SIZE_POSITION_1_1_4;
 import static com.marksandspencer.extractor.domain.SizeFactoryConstants.SIZE_POSITION_1_2_1;
 import static com.marksandspencer.extractor.domain.SizeFactoryConstants.SIZE_POSITION_2_1_1;
 import static com.marksandspencer.extractor.domain.persistence.referencedata.PrimarySizeFactory.primarySizeCategory;
@@ -165,6 +173,22 @@ public class SizeFactory {
 		);
 	}
 
+	public static Size size_1_1_3(SizeDescription... descriptions) {
+		return size(
+				SIZE_INDEX_1_1_3,
+				SIZE_POSITION_1_1_3,
+				descriptions
+		);
+	}
+
+	public static Size size_1_1_4(SizeDescription... descriptions) {
+		return size(
+				SIZE_INDEX_1_1_4,
+				SIZE_POSITION_1_1_4,
+				descriptions
+		);
+	}
+
 	public static Size size_1_2_1(SizeDescription... descriptions) {
 		return size(
 				SIZE_INDEX_1_2_1,
@@ -202,6 +226,22 @@ public class SizeFactory {
 				LANG_EN,
 				SIZE_DESCRIPTION_1_1_2_1,
 				SIZE_DESCRIPTION_ID_1_1_2_1
+		);
+	}
+
+	public static SizeDescription sizeDescription_1_1_3_1() {
+		return sizeDescription(
+				LANG_EN,
+				SIZE_DESCRIPTION_1_1_3_1,
+				SIZE_DESCRIPTION_ID_1_1_3_1
+		);
+	}
+
+	public static SizeDescription sizeDescription_1_1_4_1() {
+		return sizeDescription(
+				LANG_EN,
+				SIZE_DESCRIPTION_1_1_4_1,
+				SIZE_DESCRIPTION_ID_1_1_4_1
 		);
 	}
 

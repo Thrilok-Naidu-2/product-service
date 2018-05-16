@@ -50,6 +50,14 @@ public class SizeFactoryConstants {
 
 	public static final String SIZE_INDEX_PADDED_1_1_2 = "02";
 
+	public static final String SIZE_INDEX_1_1_3 = "03";
+
+	public static final String SIZE_INDEX_PADDED_1_1_3 = "03";
+
+	public static final String SIZE_INDEX_1_1_4 = "04";
+
+	public static final String SIZE_INDEX_PADDED_1_1_4 = "04";
+
 	public static final String SIZE_INDEX_1_2_1 = "121";
 
 	public static final String SIZE_INDEX_PADDED_1_2_1 = "121";
@@ -62,6 +70,10 @@ public class SizeFactoryConstants {
 
 	public static final String SIZE_POSITION_1_1_2 = "2112";
 
+	public static final String SIZE_POSITION_1_1_3 = "2113";
+
+	public static final String SIZE_POSITION_1_1_4 = "2114";
+
 	public static final String SIZE_POSITION_1_2_1 = "2121";
 
 	public static final String SIZE_POSITION_2_1_1 = "2211";
@@ -72,6 +84,10 @@ public class SizeFactoryConstants {
 
 	public static final String SIZE_DESCRIPTION_1_1_2_1 = "sizeDescription_1_1_2_1";
 
+	public static final String SIZE_DESCRIPTION_1_1_3_1 = "sizeDescription_1_1_3_1";
+
+	public static final String SIZE_DESCRIPTION_1_1_4_1 = "sizeDescription_1_1_4_1";
+
 	public static final String SIZE_DESCRIPTION_1_2_1_1 = "sizeDescription_1_2_1_1";
 
 	public static final String SIZE_DESCRIPTION_2_1_1_1 = "sizeDescription_2_1_1_1";
@@ -81,6 +97,10 @@ public class SizeFactoryConstants {
 	public static final String SIZE_DESCRIPTION_ID_1_1_1_2 = "31112";
 
 	public static final String SIZE_DESCRIPTION_ID_1_1_2_1 = "31121";
+
+	public static final String SIZE_DESCRIPTION_ID_1_1_3_1 = "31131";
+
+	public static final String SIZE_DESCRIPTION_ID_1_1_4_1 = "31141";
 
 	public static final String SIZE_DESCRIPTION_ID_1_2_1_1 = "31211";
 
