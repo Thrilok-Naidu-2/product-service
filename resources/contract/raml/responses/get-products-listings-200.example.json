@@ -17,10 +17,10 @@
         ],
         "productType": "Fashion",
         "barcodes": {
-          "UPC": "12351234",
-          "EAN8": "12345678",
-          "EAN13": "1234512345123",
-          "SHORTCODE": "1234512345123"
+          "upc": "12351234",
+          "ean8": "12345678",
+          "ean13": "1234512345123",
+          "shortCode": "1234512345123"
         },
         "strokeNumber": "1137",
         "colourCode": "Y0"
@@ -41,7 +41,7 @@
         ],
         "productType": "Fashion",
         "barcodes": {
-          "UPC": "12351234"
+          "upc": "12351234"
         },
         "strokeNumber": "1138",
         "colourCode": "Y1"
