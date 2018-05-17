@@ -35,6 +35,14 @@ Has 4 types:
 
 ### Data
 
+### MQ Messages
+
+The production messages are backed up in blob store and can be downloaded from there.
+
+When downloaded, launching the `extractor/script/processMessages.sh` script from the directory where the files are stored can help to identify the different type of messages and format them to be more readable.
+
+Note: at the time of writing there are 2 MQ messages for each type, but those are semantically the same, so either can be used. This duplication is considered to be a middleware bug and should be resolved later.
+
 #### Useful Queries
 
 Finding duplicate range codes:
