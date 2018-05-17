@@ -3,6 +3,7 @@ package com.marksandspencer.product.controller;
 
 import com.marksandspencer.product.domain.Product;
 import com.marksandspencer.product.domain.ProductListing;
+import com.marksandspencer.product.domain.projections.ProductWithBom;
 import com.marksandspencer.product.domain.wrappers.response.GroupList;
 import com.marksandspencer.product.exception.NoProductFoundException;
 import com.marksandspencer.product.exception.ValidationException;
@@ -56,6 +57,8 @@ public class ProductControllerTest {
 
 	private static final String PRODUCT_SERVICE_PATH = "/api/products/v1/";
 
+	private static final String PRODUCT_SERVICE_PATH_BOM = "/api/products/v1/bom/";
+
 	private static final String LISTING_PATH = PRODUCT_SERVICE_PATH + "listing";
 
 	private static final String LISTINGS_HIERARCHY_LEVEL_8_PATH = LISTING_PATH + "/items";
@@ -63,6 +66,8 @@ public class ProductControllerTest {
 	private static final String LISTINGS_STROKE_NUMBER_PATH = LISTING_PATH + "/strokes";
 
 	private static final String SINGLE_RESOURCE_PATH = PRODUCT_SERVICE_PATH + "id/" + PRODUCT_ID;
+
+	private static final String SINGLE_RESOURCE_PATH_BOM = PRODUCT_SERVICE_PATH_BOM + "id/" + PRODUCT_ID;
 
 	private static final String SEARCH_PATH = PRODUCT_SERVICE_PATH + "search";
 
@@ -148,6 +153,8 @@ public class ProductControllerTest {
 
 	private static final String CONTRACT_RAML_RESPONSES_GET_PRODUCT_200_SCHEMA_JSON = CONTRACT_RAML_RESPONSES_PATH + "/get-product-200.schema.json";
 
+	private static final String CONTRACT_RAML_RESPONSES_GET_PRODUCT_BOM_200_SCHEMA_JSON = CONTRACT_RAML_RESPONSES_PATH + "/get-product-bom-200.schema.json";
+
 	private static final String CONTRACT_RAML_RESPONSES_GET_PRODUCTS_LISTING_PAGED_200_SCHEMA_JSON = CONTRACT_RAML_RESPONSES_PATH + "/get-products-listings-paging-200.schema.json";
 
 	private static final String CONTRACT_RAML_RESPONSES_POST_ITEM_IDS_GROUP_200_SCHEMA_JSON = CONTRACT_RAML_RESPONSES_PATH + "/group-200.schema.json";
@@ -203,6 +210,8 @@ public class ProductControllerTest {
 
 	private final Product defaultProduct = ProductFactory.getProduct();
 
+	private final ProductWithBom defaultProductBom = ProductFactory.getProductBom();
+
 	private final PageImpl<ProductListing> defaultProductList = ProductFactory.getProductList();
 
 	private final PageRequest pageRequest = new PageRequest(PAGE_NO, PAGE_SIZE);
@@ -255,6 +264,19 @@ public class ProductControllerTest {
 		.then()
 				.statusCode(SC_OK)
 				.body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCT_200_SCHEMA_JSON));
+	}
+
+	@Test
+	public void shouldGetBomByProductIdForJson() {
+		when(productService.getBomByProductId(PRODUCT_ID)).thenReturn(defaultProductBom);
+
+		given()
+				.accept(APPLICATION_JSON_VALUE)
+				.when()
+				.get(SINGLE_RESOURCE_PATH_BOM)
+				.then()
+				.statusCode(SC_OK)
+				.body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCT_BOM_200_SCHEMA_JSON));
 	}
 
     @Test

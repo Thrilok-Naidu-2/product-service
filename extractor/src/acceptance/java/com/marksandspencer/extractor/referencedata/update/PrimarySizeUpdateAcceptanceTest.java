@@ -38,6 +38,8 @@ public class PrimarySizeUpdateAcceptanceTest extends AbstractReferenceDataUpdate
 
 	private static final String I0016_PRODUCT_4_SIZE_3 = "referencedata/update/size/common/messages/I0016-product-4-size-3.xml";
 
+	private static final String I0016_PRODUCT_5_SIZE_4 = "referencedata/update/size/common/messages/I0016-product-5-size-4.xml";
+
 	private static final String PRODUCT_1_ID = "000000021200086001";
 
 	private static final String PRODUCT_2_ID = "000000021200086002";
@@ -46,25 +48,35 @@ public class PrimarySizeUpdateAcceptanceTest extends AbstractReferenceDataUpdate
 
 	private static final String PRODUCT_4_ID = "000000021200086004";
 
+	private static final String PRODUCT_5_ID = "000000021200086005";
+
 	private static final String DEFAULT_SIZE_1_DESCRIPTION = "5FT";
 
 	private static final String DEFAULT_SIZE_2_DESCRIPTION = "6-12";
 
 	private static final String DEFAULT_SIZE_3_DESCRIPTION = "6FT";
 
+	private static final String DEFAULT_SIZE_4_DESCRIPTION = "1.25";
+
 	private static final String CHANGED_SIZE_1_DESCRIPTION = "5FT2";
 
 	private static final String CHANGED_SIZE_2_DESCRIPTION = "6-12-2";
 
-	private static final int DEFAULT_SIZE_1_POSITION = 3;
+	private static final String CHANGED_SIZE_4_DESCRIPTION = "1.27";
 
-	private static final int DEFAULT_SIZE_2_POSITION = 14;
+	private static final int DEFAULT_SIZE_1_POSITION = 103;
 
-	private static final int DEFAULT_SIZE_3_POSITION = 4;
+	private static final int DEFAULT_SIZE_2_POSITION = 114;
 
-	private static final int CHANGED_SIZE_1_POSITION = 32;
+	private static final int DEFAULT_SIZE_3_POSITION = 104;
 
-	private static final int CHANGED_SIZE_2_POSITION = 142;
+	private static final int DEFAULT_SIZE_4_POSITION = 102;
+
+	private static final int CHANGED_SIZE_1_POSITION = 1032;
+
+	private static final int CHANGED_SIZE_2_POSITION = 1142;
+
+	private static final int CHANGED_SIZE_4_POSITION = 1022;
 
 	@Autowired
 	private PrimarySizeRepository primarySizeRepository;
@@ -95,12 +107,14 @@ public class PrimarySizeUpdateAcceptanceTest extends AbstractReferenceDataUpdate
 		sendProductMessage(I0016_PRODUCT_2_SIZE_1);
 		sendProductMessage(I0016_PRODUCT_3_SIZE_2);
 		sendProductMessage(I0016_PRODUCT_4_SIZE_3);
+		sendProductMessage(I0016_PRODUCT_5_SIZE_4);
 
 		//Product primary sizes should be NotDefined for all products
 		assertPrimarySizeValuesForProduct(PRODUCT_1_ID, INT_NOT_DEFINED, STRING_NOT_DEFINED);
 		assertPrimarySizeValuesForProduct(PRODUCT_2_ID, INT_NOT_DEFINED, STRING_NOT_DEFINED);
 		assertPrimarySizeValuesForProduct(PRODUCT_3_ID, INT_NOT_DEFINED, STRING_NOT_DEFINED);
 		assertPrimarySizeValuesForProduct(PRODUCT_4_ID, INT_NOT_DEFINED, STRING_NOT_DEFINED);
+		assertPrimarySizeValuesForProduct(PRODUCT_5_ID, INT_NOT_DEFINED, STRING_NOT_DEFINED);
 
 		//Sending default reference data values as first message
 		sendAndAssertReferenceDataMessage(I0022_PRIMARY_SIZE_DEFAULT, RESULT_PRIMARY_SIZE_DEFAULT);
@@ -110,6 +124,7 @@ public class PrimarySizeUpdateAcceptanceTest extends AbstractReferenceDataUpdate
 		assertPrimarySizeValuesForProduct(PRODUCT_2_ID, INT_NOT_DEFINED, STRING_NOT_DEFINED);
 		assertPrimarySizeValuesForProduct(PRODUCT_3_ID, INT_NOT_DEFINED, STRING_NOT_DEFINED);
 		assertPrimarySizeValuesForProduct(PRODUCT_4_ID, INT_NOT_DEFINED, STRING_NOT_DEFINED);
+		assertPrimarySizeValuesForProduct(PRODUCT_5_ID, INT_NOT_DEFINED, STRING_NOT_DEFINED);
 	}
 
 	@Test
@@ -121,11 +136,13 @@ public class PrimarySizeUpdateAcceptanceTest extends AbstractReferenceDataUpdate
 		sendProductMessage(I0016_PRODUCT_2_SIZE_1);
 		sendProductMessage(I0016_PRODUCT_3_SIZE_2);
 		sendProductMessage(I0016_PRODUCT_4_SIZE_3);
+		sendProductMessage(I0016_PRODUCT_5_SIZE_4);
 
 		assertPrimarySizeValuesForProduct(PRODUCT_1_ID, DEFAULT_SIZE_1_POSITION, DEFAULT_SIZE_1_DESCRIPTION);
 		assertPrimarySizeValuesForProduct(PRODUCT_2_ID, DEFAULT_SIZE_1_POSITION, DEFAULT_SIZE_1_DESCRIPTION);
 		assertPrimarySizeValuesForProduct(PRODUCT_3_ID, DEFAULT_SIZE_2_POSITION, DEFAULT_SIZE_2_DESCRIPTION);
 		assertPrimarySizeValuesForProduct(PRODUCT_4_ID, DEFAULT_SIZE_3_POSITION, DEFAULT_SIZE_3_DESCRIPTION);
+		assertPrimarySizeValuesForProduct(PRODUCT_5_ID, DEFAULT_SIZE_4_POSITION, DEFAULT_SIZE_4_DESCRIPTION);
 	}
 
 	@Test
@@ -137,11 +154,13 @@ public class PrimarySizeUpdateAcceptanceTest extends AbstractReferenceDataUpdate
 		sendProductMessage(I0016_PRODUCT_2_SIZE_1);
 		sendProductMessage(I0016_PRODUCT_3_SIZE_2);
 		sendProductMessage(I0016_PRODUCT_4_SIZE_3);
+		sendProductMessage(I0016_PRODUCT_5_SIZE_4);
 
 		assertPrimarySizeValuesForProduct(PRODUCT_1_ID, INT_NOT_DEFINED, STRING_NOT_DEFINED);
 		assertPrimarySizeValuesForProduct(PRODUCT_2_ID, INT_NOT_DEFINED, STRING_NOT_DEFINED);
 		assertPrimarySizeValuesForProduct(PRODUCT_3_ID, INT_NOT_DEFINED, STRING_NOT_DEFINED);
 		assertPrimarySizeValuesForProduct(PRODUCT_4_ID, DEFAULT_SIZE_3_POSITION, DEFAULT_SIZE_3_DESCRIPTION);
+		assertPrimarySizeValuesForProduct(PRODUCT_5_ID, INT_NOT_DEFINED, STRING_NOT_DEFINED);
 
 		sendAndAssertReferenceDataMessage(I0022_PRIMARY_SIZE_DEFAULT, RESULT_PRIMARY_SIZE_DEFAULT);
 
@@ -149,6 +168,7 @@ public class PrimarySizeUpdateAcceptanceTest extends AbstractReferenceDataUpdate
 		assertPrimarySizeValuesForProduct(PRODUCT_2_ID, DEFAULT_SIZE_1_POSITION, DEFAULT_SIZE_1_DESCRIPTION);
 		assertPrimarySizeValuesForProduct(PRODUCT_3_ID, DEFAULT_SIZE_2_POSITION, DEFAULT_SIZE_2_DESCRIPTION);
 		assertPrimarySizeValuesForProduct(PRODUCT_4_ID, DEFAULT_SIZE_3_POSITION, DEFAULT_SIZE_3_DESCRIPTION);
+		assertPrimarySizeValuesForProduct(PRODUCT_5_ID, DEFAULT_SIZE_4_POSITION, DEFAULT_SIZE_4_DESCRIPTION);
 	}
 
 	@Test
@@ -160,11 +180,13 @@ public class PrimarySizeUpdateAcceptanceTest extends AbstractReferenceDataUpdate
 		sendProductMessage(I0016_PRODUCT_2_SIZE_1);
 		sendProductMessage(I0016_PRODUCT_3_SIZE_2);
 		sendProductMessage(I0016_PRODUCT_4_SIZE_3);
+		sendProductMessage(I0016_PRODUCT_5_SIZE_4);
 
 		assertPrimarySizeValuesForProduct(PRODUCT_1_ID, DEFAULT_SIZE_1_POSITION, DEFAULT_SIZE_1_DESCRIPTION);
 		assertPrimarySizeValuesForProduct(PRODUCT_2_ID, DEFAULT_SIZE_1_POSITION, DEFAULT_SIZE_1_DESCRIPTION);
 		assertPrimarySizeValuesForProduct(PRODUCT_3_ID, DEFAULT_SIZE_2_POSITION, DEFAULT_SIZE_2_DESCRIPTION);
 		assertPrimarySizeValuesForProduct(PRODUCT_4_ID, DEFAULT_SIZE_3_POSITION, DEFAULT_SIZE_3_DESCRIPTION);
+		assertPrimarySizeValuesForProduct(PRODUCT_5_ID, DEFAULT_SIZE_4_POSITION, DEFAULT_SIZE_4_DESCRIPTION);
 
 		sendAndAssertReferenceDataMessage(I0022_PRIMARY_SIZE_REMOVED_SIZES, RESULT_PRIMARY_SIZE_REMOVED_SIZES);
 
@@ -172,6 +194,7 @@ public class PrimarySizeUpdateAcceptanceTest extends AbstractReferenceDataUpdate
 		assertPrimarySizeValuesForProduct(PRODUCT_2_ID, INT_NOT_DEFINED, STRING_NOT_DEFINED);
 		assertPrimarySizeValuesForProduct(PRODUCT_3_ID, INT_NOT_DEFINED, STRING_NOT_DEFINED);
 		assertPrimarySizeValuesForProduct(PRODUCT_4_ID, DEFAULT_SIZE_3_POSITION, DEFAULT_SIZE_3_DESCRIPTION);
+		assertPrimarySizeValuesForProduct(PRODUCT_5_ID, INT_NOT_DEFINED, STRING_NOT_DEFINED);
 	}
 
 	@Test
@@ -182,11 +205,13 @@ public class PrimarySizeUpdateAcceptanceTest extends AbstractReferenceDataUpdate
 		sendProductMessage(I0016_PRODUCT_2_SIZE_1);
 		sendProductMessage(I0016_PRODUCT_3_SIZE_2);
 		sendProductMessage(I0016_PRODUCT_4_SIZE_3);
+		sendProductMessage(I0016_PRODUCT_5_SIZE_4);
 
 		assertPrimarySizeValuesForProduct(PRODUCT_1_ID, DEFAULT_SIZE_1_POSITION, DEFAULT_SIZE_1_DESCRIPTION);
 		assertPrimarySizeValuesForProduct(PRODUCT_2_ID, DEFAULT_SIZE_1_POSITION, DEFAULT_SIZE_1_DESCRIPTION);
 		assertPrimarySizeValuesForProduct(PRODUCT_3_ID, DEFAULT_SIZE_2_POSITION, DEFAULT_SIZE_2_DESCRIPTION);
 		assertPrimarySizeValuesForProduct(PRODUCT_4_ID, DEFAULT_SIZE_3_POSITION, DEFAULT_SIZE_3_DESCRIPTION);
+		assertPrimarySizeValuesForProduct(PRODUCT_5_ID, DEFAULT_SIZE_4_POSITION, DEFAULT_SIZE_4_DESCRIPTION);
 
 		sendAndAssertReferenceDataMessage(I0022_PRIMARY_SIZE_CHANGED_SIZES, RESULT_PRIMARY_SIZE_CHANGED_SIZES);
 
@@ -194,6 +219,7 @@ public class PrimarySizeUpdateAcceptanceTest extends AbstractReferenceDataUpdate
 		assertPrimarySizeValuesForProduct(PRODUCT_2_ID, CHANGED_SIZE_1_POSITION, CHANGED_SIZE_1_DESCRIPTION);
 		assertPrimarySizeValuesForProduct(PRODUCT_3_ID, CHANGED_SIZE_2_POSITION, CHANGED_SIZE_2_DESCRIPTION);
 		assertPrimarySizeValuesForProduct(PRODUCT_4_ID, DEFAULT_SIZE_3_POSITION, DEFAULT_SIZE_3_DESCRIPTION);
+		assertPrimarySizeValuesForProduct(PRODUCT_5_ID, CHANGED_SIZE_4_POSITION, CHANGED_SIZE_4_DESCRIPTION);
 	}
 
 	private void assertPrimarySizeValuesForProduct(String productId, int position, String descriptionText) {

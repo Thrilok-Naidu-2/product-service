@@ -14,9 +14,9 @@ import com.marksandspencer.extractor.domain.persistence.referencedata.SizeDescri
 import com.marksandspencer.extractor.domain.persistence.referencedata.SizeRange;
 import com.marksandspencer.extractor.kafka.Listener;
 import com.marksandspencer.extractor.parser.KafkaMessageParser;
+import com.marksandspencer.extractor.repository.ProductRepository;
 import com.marksandspencer.extractor.repository.referencedata.ColourRepository;
 import com.marksandspencer.extractor.repository.referencedata.PrimarySizeRepository;
-import com.marksandspencer.extractor.repository.ProductRepository;
 import com.marksandspencer.extractor.repository.referencedata.SecondarySizeRepository;
 import com.marksandspencer.utils.files.FileUtils;
 import com.netflix.hystrix.Hystrix;
@@ -111,6 +111,9 @@ public class MessageProcessingAcceptanceTest {
 
     private static final String COLOUR_ID_2 = "ID2";
 
+    private static final String PRIMARY_SIZE_DESC = "Leg lengths";
+
+    private static final String SECONDARY_SIZE_DESC = "Leg lengths Secondary";
 
     @Value("${kafka.topic}")
     private String topic;
@@ -359,13 +362,13 @@ public class MessageProcessingAcceptanceTest {
     public void shouldSetSizeAndLegacySizeFieldsFromMessage() throws InterruptedException {
 
         final PrimarySizeCategory primarySizeCategory = new PrimarySizeCategory();
-        final Size primarySize = new Size("01", "07",  asList(new SizeDescription(LANGUAGE_EN,  "Leg lengths", "000002")));
-        primarySizeCategory.setRanges(asList(new SizeRange("00001", "R2", asList(primarySize))));
+        final Size primarySize = new Size("02", "07",  asList(new SizeDescription(LANGUAGE_EN, PRIMARY_SIZE_DESC, "000004")));
+        primarySizeCategory.setRanges(asList(new SizeRange("00010", "R2", asList(primarySize))));
         primarySizeRepository.save(primarySizeCategory);
 
         final SecondarySizeCategory secondarySizeCategory = new SecondarySizeCategory();
-        final Size secondarySize = new Size("01", "08", asList(new SizeDescription(LANGUAGE_EN,  "Leg lengths Secondary", "000003" )));
-        secondarySizeCategory.setRanges(asList(new SizeRange("00001", "P2", asList(secondarySize))));
+        final Size secondarySize = new Size("03", "08", asList(new SizeDescription(LANGUAGE_EN, SECONDARY_SIZE_DESC, "000005" )));
+        secondarySizeCategory.setRanges(asList(new SizeRange("00011", "P2", asList(secondarySize))));
         secondarySizeRepository.save(secondarySizeCategory);
 
         sendAndProcessSingleMessage(FILE_NAME_SIZE);
@@ -374,9 +377,9 @@ public class MessageProcessingAcceptanceTest {
         Product.Size size  = product.getSize();
         LegacySize legacySize = product.getLegacySize();
 
-        assertEquals("Leg lengths", size.getPrimarySizeDesc());
+        assertEquals(PRIMARY_SIZE_DESC, size.getPrimarySizeDesc());
         assertEquals(7, size.getPrimarySizePosition());
-        assertEquals("Leg lengths Secondary", size.getSecondarySizeDesc());
+        assertEquals(SECONDARY_SIZE_DESC, size.getSecondarySizeDesc());
         assertEquals(Integer.valueOf(8), size.getSecondarySizePosition());
         assertEquals("R2", legacySize.getPrimarySizeRange());
         assertEquals(2, legacySize.getPrimarySizeIndex());

@@ -34,6 +34,9 @@ public class ColourCache implements ApplicationListener<ApplicationReadyEvent>, 
         this.lookupDataExtractor = lookupDataExtractor;
     }
 
+    Map<String, Colour> getCachedData() {
+        return colourDetails;
+    }
 
     public Colour getColour(final String colourCode) {
         if (colourDetails == null) {
@@ -54,11 +57,10 @@ public class ColourCache implements ApplicationListener<ApplicationReadyEvent>, 
 
                 logger.info("Cache refreshed.");
             } else {
-                logger.error("No Colour Group data is found to load/reload the cache");
+                logger.error("No Colour Group data was found to load/reload the cache");
             }
         } catch (Exception e) {
             logger.error("Error occurred while refreshing the Colour Cache.", e);
-            throw e;
         }
     }
 
