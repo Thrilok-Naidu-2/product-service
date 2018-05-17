@@ -12,10 +12,10 @@
     "parentProductId": "000000000010008563",
     "merchandiseCat": "A11020210",
     "barcodes": {
-      "UPC":"01234567",
-      "EAN8":"01234567",
-      "EAN13":"0123456701234",
-      "SHORTCODE":"0123456701234"
+      "upc":"01234567",
+      "ean8":"01234567",
+      "ean13":"0123456701234",
+      "shortCode":"0123456701234"
     },
     "status": "05",
     "productType": "Perishables",
@@ -63,10 +63,10 @@
     "parentProductId": "000000000010009120",
     "merchandiseCat": "A22020910",
     "barcodes": {
-      "UPC":"01234567",
-      "EAN8":"01234567",
-      "EAN13":"0123456701234",
-      "SHORTCODE":"0123456701234"
+      "upc":"01234567",
+      "ean8":"01234567",
+      "ean13":"0123456701234",
+      "shortCode":"0123456701234"
     },
     "status": "05",
     "productType": "Perishables",
