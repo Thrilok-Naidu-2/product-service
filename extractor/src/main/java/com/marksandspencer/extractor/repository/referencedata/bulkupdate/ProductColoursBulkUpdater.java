@@ -6,9 +6,8 @@ import com.marksandspencer.extractor.domain.referencedata.delta.ColoursDelta;
 import com.marksandspencer.extractor.domain.referencedata.delta.ReferenceDataDelta;
 import com.marksandspencer.extractor.handler.referencedata.ReferenceDataConstants;
 import com.marksandspencer.utils.logging.LoggingConstants;
-import org.bson.BsonArray;
-import org.bson.BsonDocument;
-import org.bson.BsonString;
+import com.mongodb.BasicDBObject;
+import com.mongodb.DBObject;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.mongodb.core.MongoTemplate;
 import org.springframework.data.mongodb.core.query.Criteria;
@@ -78,7 +77,7 @@ public class ProductColoursBulkUpdater extends AbstractProductAttributeBulkUpdat
 
 	private Pair<Query, Update> createColourSettingOperation(String colourCode, Colour colour) {
 		Query query = getQueryToFindColour(colourCode);
-		Update update = createDescriptionsUpdateOperation(getDescriptionsAsBson(colour.getDescriptions()));
+		Update update = createDescriptionsUpdateOperation(createDescriptionDocuments(colour.getDescriptions()));
 		return Pair.of(query, update);
 	}
 
@@ -88,7 +87,7 @@ public class ProductColoursBulkUpdater extends AbstractProductAttributeBulkUpdat
 
 	private Pair<Query, Update> createColourUnsettingOperation(String colourCode) {
 		Query query = getQueryToFindColour(colourCode);
-		Update update = createDescriptionsUpdateOperation(getUndefinedDescriptionsAsBson());
+		Update update = createDescriptionsUpdateOperation(createUndefinedDescriptionDocument());
 		return Pair.of(query, update);
 	}
 
@@ -97,28 +96,26 @@ public class ProductColoursBulkUpdater extends AbstractProductAttributeBulkUpdat
 		return new Query().addCriteria(criteria);
 	}
 
-	private Update createDescriptionsUpdateOperation(BsonArray descriptions) {
+	private Update createDescriptionsUpdateOperation(List<DBObject> descriptions) {
 		return new Update().set(COLOUR_DESCRIPTIONS_UPDATE_PATH, descriptions);
 	}
 
-	private BsonArray getDescriptionsAsBson(List<ColourDescription> colourDescriptions) {
+	private List<DBObject> createDescriptionDocuments(List<ColourDescription> colourDescriptions) {
 
-		List<BsonDocument> bsonDescriptions = colourDescriptions
+		return colourDescriptions
 				.stream()
-				.map(desc -> getDescriptionAsBson(desc.getDescription(), desc.getLanguage()))
+				.map(desc -> createDescriptionDocument(desc.getDescription(), desc.getLanguage()))
 				.collect(toList());
-
-		return new BsonArray(bsonDescriptions);
 	}
 
-	private BsonDocument getDescriptionAsBson(String descriptionText, String language) {
-		return new BsonDocument()
-				.append(DESCRIPTION_FIELD, new BsonString(descriptionText))
-				.append(LANGUAGE_FIELD, new BsonString(language));
+	private DBObject createDescriptionDocument(String descriptionText, String language) {
+		return new BasicDBObject()
+				.append(DESCRIPTION_FIELD, descriptionText)
+				.append(LANGUAGE_FIELD, language);
 	}
 
-	private BsonArray getUndefinedDescriptionsAsBson() {
-		return new BsonArray(asList(getDescriptionAsBson(LoggingConstants.STRING_NOT_DEFINED, ReferenceDataConstants.LANGUAGE_EN)));
+	private List<DBObject> createUndefinedDescriptionDocument() {
+		return asList(createDescriptionDocument(LoggingConstants.STRING_NOT_DEFINED, ReferenceDataConstants.LANGUAGE_EN));
 	}
 
 }
