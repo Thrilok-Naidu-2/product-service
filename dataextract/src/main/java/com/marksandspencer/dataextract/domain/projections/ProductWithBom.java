@@ -1,6 +1,9 @@
 package com.marksandspencer.dataextract.domain.projections;
 
 import com.marksandspencer.dataextract.domain.BillOfMaterial;
+import org.apache.commons.lang.builder.ToStringBuilder;
+import org.apache.commons.lang3.builder.EqualsBuilder;
+import org.apache.commons.lang3.builder.HashCodeBuilder;
 
 import java.util.List;
 
@@ -18,8 +21,46 @@ public class ProductWithBom {
 		return productId;
 	}
 
+
+	public ProductWithBom() {
+	}
+
 	public ProductWithBom(final String productId, final List<BillOfMaterial> boms) {
 		this.productId = productId;
 		this.boms = boms;
+	}
+
+	@Override
+	public boolean equals(final Object o) {
+		if (this == o) {
+			return true;
+		}
+
+		if (o == null || getClass() != o.getClass()) {
+			return false;
+		}
+
+		final ProductWithBom that = (ProductWithBom) o;
+
+		return new EqualsBuilder()
+				.append(productId, that.productId)
+				.append(boms, that.boms)
+				.isEquals();
+	}
+
+	@Override
+	public int hashCode() {
+		return new HashCodeBuilder(17, 37)
+				.append(productId)
+				.append(boms)
+				.toHashCode();
+	}
+
+	@Override
+	public String toString() {
+		return new ToStringBuilder(this)
+				.append("productId", productId)
+				.append("boms", boms)
+				.toString();
 	}
 }

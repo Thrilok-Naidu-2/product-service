@@ -598,7 +598,7 @@ public class Product {
                 .append("pack", pack)
                 .append("properties", properties)
                 .append("hierarchies", hierarchies)
-                .append("boms",boms)
+                .append("boms", boms)
                 .toString();
     }
 
