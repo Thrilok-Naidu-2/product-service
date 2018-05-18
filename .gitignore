@@ -19,6 +19,7 @@ hs_err_pid*
 /build/
 /*/build/
 **/out/
+/api-console/expanded-raml/*/*.json
 /out/*
 /node_modules/*
 /aml/target/*
