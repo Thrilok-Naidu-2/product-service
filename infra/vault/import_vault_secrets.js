@@ -64,8 +64,8 @@ function login() {
 }
 
 function importCredentials(){
-  for( i=0; i<credentialFilePaths.length; i++ ){
-   vaultSecret= config.credentials[credentialFilePaths[i]]
+  for( i = 0; i < credentialFilePaths.length; i++ ){
+   vaultSecret = config.credentials[credentialFilePaths[i]]
    getCredentialsFromVault(vaultSecret, credentialFilePaths[i]);
   }
 }
@@ -80,13 +80,13 @@ function getCredentialsFromVault(vaultSecret,credentialFile) {
         console.log(vaultSecret + " missing in vault!");
         return;
     }
-    cred= cred.split('\n').slice(2).join('\n');
+    cred = cred.split('\n').slice(2).join('\n');
     var credAry = cred.split('\n');
-    for( i=0; i<credAry.length; i++ ){
+    for( i = 0; i < credAry.length; i++ ){
      credTemp = credAry[i].slice(4);
      credAry[i] = credTemp;
     }
-    cred=credAry.join('\n')
+    cred = credAry.join('\n')
     fs.writeFile("../../"+credentialFile+".yml", cred, function(err) {
         if(err) {
             return console.log(err);
