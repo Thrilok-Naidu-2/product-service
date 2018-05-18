@@ -73,7 +73,13 @@ function importCredentials(){
 function getCredentialsFromVault(vaultSecret,credentialFile) {
  var header =  JSON.parse("{\"X-Vault-Token\":\""+ clientToken + "\"}")
   performRequest(baseURI + vaultSecret , 'GET', {}, header, function(data) {
-    var cred = data.data.value;
+    try{
+        var cred = data.data.value;
+    }
+    catch(err){
+        console.log(vaultSecret + " missing in vault!");
+        return;
+    }
     cred= cred.split('\n').slice(2).join('\n');
     var credAry = cred.split('\n');
     for( i=0; i<credAry.length; i++ ){
