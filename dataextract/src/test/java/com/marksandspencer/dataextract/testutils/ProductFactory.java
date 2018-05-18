@@ -173,8 +173,14 @@ public class ProductFactory {
 		version.setGrossWeight("GrossWeight");
 
 		List<String> shortCodes = asList("12345", "67890");
+		List<String> ean8 = asList("12345678");
+		List<String> ean13 = asList("0123456701234");
+		List<String> upc = asList("01234567");
 
 		Version.Barcodes barcode = new Version.Barcodes();
+		barcode.setEan8(ean8);
+		barcode.setUpc(upc);
+		barcode.setEan13(ean13);
 		barcode.setShortCode(shortCodes);
 
 		version.setBarcodes(barcode);
