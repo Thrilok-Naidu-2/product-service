@@ -190,7 +190,7 @@ public abstract class AbstractProductBomExtractAcceptanceTest {
     public void shouldProvideCompletedMessageWhenExtractionCompletedAndNotExpired() {
         givenFirstExtract();
 
-        startExtraction();
+        sendExtractRequestAndAssertStartedResponse();
 
         waitForCompletion();
 
@@ -201,7 +201,7 @@ public abstract class AbstractProductBomExtractAcceptanceTest {
     public void shouldProvideValidBlobUrlInCompletedMessage() throws IOException {
         givenFirstExtract();
 
-        startExtraction();
+        sendExtractRequestAndAssertStartedResponse();
 
         waitForCompletion();
 
@@ -229,7 +229,7 @@ public abstract class AbstractProductBomExtractAcceptanceTest {
     public void shouldProvideValidZippedBlobUrlInCompletedMessage() throws IOException {
         givenFirstExtract();
 
-        startExtraction();
+        sendExtractRequestAndAssertStartedResponse();
 
         waitForCompletion();
 
@@ -376,9 +376,7 @@ public abstract class AbstractProductBomExtractAcceptanceTest {
         return Instant.now();
     }
 
-    private void startExtraction() {
-        sendExtractRequestAndAssertStartedResponse();
-    }
+
 
     private void waitForCompletion() {
         Instant start = getCurrentTime();
