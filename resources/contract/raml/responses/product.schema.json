@@ -1125,7 +1125,26 @@
         "status",
         "tax",
         "hierarchies"
-        ]
+      ]
+    },
+    "bom": {
+      "type": "object",
+      "properties": {
+        "bomProductId": {
+          "$ref": "#/definitions/product/definitions/bomProductId"
+        },
+        "quantity": {
+          "$ref": "#/definitions/product/definitions/quantity"
+        },
+        "unitQuantity": {
+          "$ref": "#/definitions/product/definitions/unitQuantity"
+        }
+      },
+      "required": [
+        "bomProductId",
+        "quantity",
+        "unitQuantity"
+      ]
     }
   },
   "type": "object"

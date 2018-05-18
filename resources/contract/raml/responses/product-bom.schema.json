@@ -1,24 +1,4 @@
 {
   "$schema": "http://json-schema.org/draft-06/schema#",
-  "properties": {
-    "bom": {
-      "type": "object",
-      "properties": {
-        "bomProductId": {
-          "$ref": "../responses/product.schema.json#/definitions/product/definitions/bomProductId"
-        },
-        "quantity": {
-          "$ref": "../responses/product.schema.json#/definitions/product/definitions/quantity"
-        },
-        "unitQuantity": {
-          "$ref": "../responses/product.schema.json#/definitions/product/definitions/unitQuantity"
-        }
-      },
-      "required": [
-        "bomProductId",
-        "quantity",
-        "unitQuantity"
-      ]
-    }
-  }
+  "$ref": "../responses/product.schema.json#/properties/bom"
 }
