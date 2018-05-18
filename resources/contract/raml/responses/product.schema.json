@@ -969,6 +969,29 @@
               "type": "boolean"
             }
           }
+        },
+        "bomProductId": {
+          "description": "Unique identifier of the BOM product. Mapping I0016/ArticleHeader/Article/BOM/BOMComponentArtNo ",
+          "type": "string",
+          "maxLength": 18
+        },
+        "quantity": {
+          "description": "Indicates the number of raw materials of type BOMProductID in one selling product based on the quantityUnit. Mapped from Article.BOM/ComponentQty",
+          "type": "number"
+        },
+        "unitQuantity": {
+          "description": "Units of Measure of the quantity. ISO 3 digits (ISO 20022 Unit Of Measure 2 Code ). EA = Each, P1 = Percent, GR = Gram, ML Millilitre, POR = Portion. Article.BOM/ComponentUOM",
+          "type": "string",
+          "maxLength": 3,
+          "enum": [
+            "P1",
+            "EA",
+            "GR",
+            "ML",
+            "POR",
+            "ND"
+          ],
+          "default": "EA"
         }
       }
     }
