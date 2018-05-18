@@ -134,7 +134,7 @@
     ],
     "demandPlanning": [{
       "country":"GB",
-      "status":"NOT_PLANNED",
+      "status":"NotPlanned",
       "activationDate":"00000000",
       "salesProfile": "",
       "salesProfileDesc": ""}

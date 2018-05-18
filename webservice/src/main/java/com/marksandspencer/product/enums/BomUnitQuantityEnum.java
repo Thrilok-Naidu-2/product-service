@@ -11,12 +11,12 @@ import java.util.Map;
 @JsonInclude(JsonInclude.Include.NON_EMPTY)
 public enum BomUnitQuantityEnum {
 
-	P1("Percent"),
-	EA("Each"),
-	GR("Gram"),
-	ML("Millilitre"),
-	POR("Portion"),
-	ND(LoggingConstants.STRING_NOT_DEFINED);
+	P1("P1"),
+	EA("EA"),
+	GR("GR"),
+	ML("ML"),
+	POR("PR"),
+	ND(LoggingConstants.STRING_SHORT_NOT_DEFINED);
 
 	private String value;
 
