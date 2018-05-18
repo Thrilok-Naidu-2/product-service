@@ -32,19 +32,15 @@ function performRequest(endpoint, method, data,head, success) {
 
   var req = https.request(options, function(res) {
     res.setEncoding('utf-8');
-
     var responseString = '';
-
     res.on('data', function(data) {
       responseString += data;
     });
-
     res.on('end', function() {
       var responseObject = JSON.parse(responseString);
       success(responseObject);
     });
   });
-
   req.write(dataString);
   req.end();
 }
