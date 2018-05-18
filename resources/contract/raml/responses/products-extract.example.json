@@ -8,7 +8,7 @@
         "textLanguage" : "EN"
       }
     ],
-    "productCategory": "Single article",
+    "productCategory": "SingleArticle",
     "parentProductId": "000000000010008563",
     "merchandiseCat": "A11020210",
     "barcodes": {
@@ -18,6 +18,7 @@
       "shortCode":"0123456701234"
     },
     "status": "05",
+    "assortmentListType" : "Outlet",
     "productType": "Perishables",
     "lastUpdatedSource": "2001-05-03T18:24:22Z",
     "strokeNumber": "2104",
@@ -39,7 +40,7 @@
     },
     "demandPlanning": [{
       "country":"GB",
-      "status":"ACTIVE",
+      "status":"Active",
       "activationDate":"2016-11-14",
       "salesProfile": "2590",
       "salesProfileDesc": "MEALS"
@@ -48,7 +49,25 @@
     "hierarchies": {
       "product": "G8-T0114V",
       "merchandising": "A11020210"
-    }
+    },
+    "tax" : [
+      {
+        "country" : "IE",
+        "outputTax" : [
+          {
+            "outputTaxType":1,
+            "category" : "MWST",
+            "classification" : "1"
+          },
+          {
+            "outputTaxType":2,
+            "category" : "MWST",
+            "classification" : "1"
+          }
+        ],
+        "splitTaxRate" : []
+      }
+    ]
   },
   {
     "productId": "000000000010009125",
@@ -59,7 +78,7 @@
         "textLanguage" : "EN"
       }
     ],
-    "productCategory": "Single article",
+    "productCategory": "SingleArticle",
     "parentProductId": "000000000010009120",
     "merchandiseCat": "A22020910",
     "barcodes": {
@@ -69,6 +88,7 @@
       "shortCode":"0123456701234"
     },
     "status": "05",
+    "assortmentListType" : "Foods",
     "productType": "Perishables",
     "lastUpdatedSource": "2001-05-14T18:24:22Z",
     "strokeNumber": "10784",
@@ -141,7 +161,25 @@
     "hierarchies": {
       "product": "G8-T0114V",
       "merchandising": "A11020210"
-    }
+    },
+    "tax" : [
+      {
+        "country" : "IE",
+        "outputTax" : [
+          {
+            "outputTaxType":1,
+            "category" : "MWST",
+            "classification" : "1"
+          },
+          {
+            "outputTaxType":2,
+            "category" : "MWST",
+            "classification" : "1"
+          }
+        ],
+        "splitTaxRate" : []
+      }
+    ]
   }
 
 ]

@@ -1145,6 +1145,25 @@
         "quantity",
         "unitQuantity"
       ]
+    },
+    "bomView": {
+      "type": "object",
+      "properties": {
+        "productId": {
+          "$ref": "#/definitions/product/definitions/productId"
+        },
+        "boms": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/properties/bom"
+          }
+        }
+      },
+      "required": [
+        "productId",
+        "boms"
+      ]
     }
   },
   "type": "object"

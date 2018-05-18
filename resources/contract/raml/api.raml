@@ -25,18 +25,31 @@ securedBy: [basic]
 protocols: [HTTP, HTTPS]
 types:
   common-error-response-json: !include common/common-error-response.schema.json
-  BasicProduct: !include responses/product.schema.json#/properties/product
-  ProductListing: !include responses/product-listing.schema.json
-  ProductBom: !include responses/product-bom.schema.json
-  DataExtract: !include responses/products-extract.schema.json
-  DataExtract-SupplyChain: !include responses/products-extract-supplychain.schema.json
+  BasicProduct:
+    type: !include responses/get-product-200.schema.json
+    example: !include responses/get-product-200.example.json
+  ProductListing:
+    type: !include responses/product-listing.schema.json
+    example: !include responses/get-products-listings-200.example.json
+  ProductBom:
+    type: !include responses/get-product-bom-200.schema.json
+    example: !include responses/get-product-bom-200.example.json
+  DataExtract:
+    type: !include responses/products-extract.schema.json
+    example: !include responses/products-extract.example.json
+  DataExtract-Bom:
+    type: !include responses/products-extract-boms.schema.json
+    example: !include responses/products-extract-boms.example.json
+  DataExtract-SupplyChain:
+    type: !include responses/products-extract-supplychain.schema.json
+    example: !include responses/products-extract-supplychain.example.json
 documentation:
   - title: Overview
     content: |
-      The Product Service Domain contains the definition of all endpoints (operation and events) that are part of the Product Service Domain. 
-      
+      The Product Service Domain contains the definition of all endpoints (operation and events) that are part of the Product Service Domain.
+
       Each Resource (Operation / Event) described here provides:
-      - a list of the request URL, 
+      - a list of the request URL,
       - what data is required in the request,
       - what additional queries are present.
 
@@ -45,17 +58,17 @@ documentation:
       - Article Category one of 00, 02, 10
       - Article Number exists and is composed of digits only
       - Article has an EAN in its UoM (valid barcode)
-      
+
       The schema and examples for the request and response contracts are also defined. Further information about the data entities within a request can be found in the [Glossary] (https://mnscorp.sharepoint.com/sites/Glossary/Lists/Enterprise%20Data%20Glossary/Glossary.aspx)
-resourceTypes: 
+resourceTypes:
   general-types: !include common/header-resourcetypes-trait.yaml
 traits: !include common/common-traits.yaml
 /listing:
   description: |
-    This returns a listing of all of the datasets available for the api. 
-    This is a reduced data set, and can be filtered using parameter. This is a GET only api, and no ID is passed. 
+    This returns a listing of all of the datasets available for the api.
+    This is a reduced data set, and can be filtered using parameter. This is a GET only api, and no ID is passed.
     It is our basic search facility and does not return all attributes of the object just:
-    - ProductID, 
+    - ProductID,
     - Product description
     - Product Type
     - Barcode values
@@ -84,7 +97,7 @@ traits: !include common/common-traits.yaml
       displayName: POST_hierarchy_level_8_values
       description: |
         TACTICAL DO NOT Re-use, as should be refactored to use /listings
-        Product ids based on the passed hierarchy level 8 value 
+        Product ids based on the passed hierarchy level 8 value
         Optionally filtered by stroke number and/or replenishment method
       securedBy: basic
       is: [with-common-error-responses-json, with-paging]
@@ -133,7 +146,7 @@ traits: !include common/common-traits.yaml
           description: filter by replenishment method
           type: string
           enum: ["outlet", "mainchain"]
-          example: "outlet"        
+          example: "outlet"
       body:
         application/json:
           type: !include requests/request-post-stroke-numbers.schema.json
@@ -147,11 +160,11 @@ traits: !include common/common-traits.yaml
 /grouping:
   description: |
       TACTICAL DO NOT Re-use, as should be refactored to use /listings.
-      This provides a list of Product IDs based on the search / group parameter. 
+      This provides a list of Product IDs based on the search / group parameter.
       See https://confluence.platform.mnscorp.net/display/SER/Scaffolding#Scaffolding-BasicURIStructure .
   /items:
     description: |
-        TACTICAL DO NOT Re-use, as should be refactored to use /listings 
+        TACTICAL DO NOT Re-use, as should be refactored to use /listings
         Get product IDs for the passed hierarchy level 8 values
     type: general-types
     post:
@@ -175,7 +188,7 @@ traits: !include common/common-traits.yaml
           displayName: stroke filter
           description: stroke number to filter by
           type: string
-          example: "12234"        
+          example: "12234"
       body:
         application/json:
           type: !include requests/request-post-hierarchy-level-8-values.schema.json
@@ -487,6 +500,25 @@ traits: !include common/common-traits.yaml
     get:
       displayName: GET_all_clothing_and_home_products_extract
       description: Getting all C&H products extract
+      securedBy: basic
+      is: [with-common-error-responses-json]
+      responses:
+        201:
+          body:
+            application/json:
+              type: !include responses/get-dataextract-completed-response.schema.json
+              example: !include responses/get-dataextract-completed-response.example.json
+        202:
+          body:
+            application/json:
+              type: !include responses/get-dataextract-inprogress-response.schema.json
+              example: !include responses/get-dataextract-inprogress-response.example.json
+  /boms:
+    description: Extracting all Products with a BOM in the BOM view.
+    type: general-types
+    get:
+      displayName: GET_all_bom_products_extract
+      description: Getting all BOM products extract
       securedBy: basic
       is: [with-common-error-responses-json]
       responses:
