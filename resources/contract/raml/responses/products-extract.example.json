@@ -46,6 +46,16 @@
       "salesProfileDesc": "MEALS"
       }
     ],
+    "groups": {
+      "order": "DepositPaid",
+      "hospOrderingGrpID" : "000000060105750003"
+    },
+    "storeDisplaySales":{
+      "displayMethod": "Unit",
+      "couponAccepted": true,
+      "serviceWarranty": true,
+      "hospStkMovementType" : "manual"
+    },
     "hierarchies": {
       "product": "G8-T0114V",
       "merchandising": "A11020210"
@@ -145,7 +155,8 @@
     },
     "baseTradeFormat" : "EA",
     "groups": {
-      "order": "DepositPaid"
+      "order": "DepositPaid",
+      "hospOrderingGrpID" : "000000060105750002"
     },
     "strokeDesc" : [
       {
@@ -156,7 +167,8 @@
     "storeDisplaySales":{
       "displayMethod": "Unit",
       "couponAccepted": true,
-      "serviceWarranty": true
+      "serviceWarranty": true,
+      "hospStkMovementType" : "manual"
     },
     "hierarchies": {
       "product": "G8-T0114V",
