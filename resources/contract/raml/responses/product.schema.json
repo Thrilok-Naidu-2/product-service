@@ -82,30 +82,30 @@
         },
         "barcodes": {
           "type": "object",
-          "description": "A product may have multiple barcodes. The length of the barcode is determined by the barcode category. Mapping is from I0016/ArticleHeader/Article/UoM/EAN where UoM is the baseUoM. The barcode type (IntlArticleNoCat) defines the property, IntlArticleNo the barcode value",
+          "description": "TO BE REMOVED. Please refer to version/barcodes. Mapping is from I0016/ArticleHeader/Article/UoM/EAN where UoM is the baseUoM. The barcode type (IntlArticleNoCat) defines the property, IntlArticleNo the barcode value",
           "properties": {
-            "UPC": {
+            "upc": {
               "type": [
                 "string",
                 "null"
               ],
               "pattern": "^([0-9]{8}|null)$"
             },
-            "EAN8": {
+            "ean8": {
               "type": [
                 "string",
                 "null"
               ],
               "pattern": "^([0-9]{8}|null)$"
             },
-            "EAN13": {
+            "ean13": {
               "type": [
                 "string",
                 "null"
               ],
               "pattern": "^([0-9]{13}|null)$"
             },
-            "SHORTCODE": {
+            "shortCode": {
               "type": [
                 "string",
                 "null"

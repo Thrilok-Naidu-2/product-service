@@ -173,7 +173,7 @@ security:
   azureConn: true
 
 kafka:
-  bootstrap-server: prod-eun-kafka-pip-0001.northeurope.cloudapp.azure.com:9092
+  bootstrap-server: prod-eun-kafka-cls-pip-0001.northeurope.cloudapp.azure.com:9092
   timeout: 10000
   topic: I0016
   group: prod_productextractor_v3_04
