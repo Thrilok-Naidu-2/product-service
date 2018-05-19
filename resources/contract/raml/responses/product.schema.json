@@ -834,8 +834,8 @@
               "description": "This defines whether the hospitality stock movement is manual via a HTT, or automatic through a recipe. The Values are ‘manual’ / ‘automatic’. Mapped from I0016/ArticleHeader/HospStkMovementType",
               "type": "string",
               "enum": [
-                "manual",
-                "automatic"
+                "Manual",
+                "Automatic"
               ]
             }
           }

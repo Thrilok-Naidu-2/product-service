@@ -54,7 +54,7 @@
       "displayMethod": "Unit",
       "couponAccepted": true,
       "serviceWarranty": true,
-      "hospStkMovementType" : "manual"
+      "hospStkMovementType" : "Manual"
     },
     "hierarchies": {
       "product": "G8-T0114V",
@@ -128,11 +128,9 @@
         "drainedWeight" : 1.0,
         "unitsOfWeight" : "KGM",
         "barcodes" : {
-          "shortCode" : [],
           "ean13" : [
             "3595890219030"
           ],
-          "ean8" : [],
           "upc" : [
             "06367602"
           ]
@@ -168,7 +166,7 @@
       "displayMethod": "Unit",
       "couponAccepted": true,
       "serviceWarranty": true,
-      "hospStkMovementType" : "manual"
+      "hospStkMovementType" : "Manual"
     },
     "hierarchies": {
       "product": "G8-T0114V",

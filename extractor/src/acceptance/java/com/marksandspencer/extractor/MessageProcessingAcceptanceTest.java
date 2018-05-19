@@ -57,6 +57,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.assertNull;
 import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
 
 @RunWith(SpringRunner.class)
@@ -92,6 +93,8 @@ public class MessageProcessingAcceptanceTest {
     private static final String FILE_NAME_COLOUR = "sample-product-colour.xml";
 
     private static final String FILE_NAME_PRODUCT_BOM = "sample-product-bom.xml";
+
+    private static final String FILE_NAME_PRODUCT_MINIMAL = "sample-product-minimal.xml";
 
     private static final String DEFAULT_MESSAGE_ID = "58C5FE66B1B62510E10080000A9020E8";
 
@@ -423,6 +426,17 @@ public class MessageProcessingAcceptanceTest {
         assertNumberOfRepositoryUpdates(1);
     }
 
+    @Test
+    public void shouldAddMinimalProductDetailsFromKafkaMessage() throws InterruptedException {
+        addMessageFromFile(FILE_NAME_PRODUCT_MINIMAL);
+
+        processMessagesIntoProducts();
+
+        assertNumberOfRepositoryUpdates(1);
+
+        Product product = productRepository.findByProductId("222222222200022222");
+        assertNull(product.getGroups());
+    }
 
     private void assertNumberOfRepositoryUpdates(final int expectedUpdates) throws InterruptedException {
         final Set<String> differingAttributes = getDifferingAttributeInProducts();

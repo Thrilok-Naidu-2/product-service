@@ -1,4 +1,3 @@
-*.class
 
 # Mobile Tools for Java (J2ME)
 .mtj.tmp/
@@ -9,53 +8,33 @@
 *.ear
 *.idea
 *.iml
-/infra/concourse/credentials.yml
 
 # virtual machine crash logs, see http://www.java.com/en/download/help/error_hotspot.xml
 hs_err_pid*
 /lib/*
-.gradle/*
+**/.gradle
 
-/build/
-/*/build/
-**/out/
-/api-console/expanded-raml/*/*.json
-/out/*
-/node_modules/*
-/aml/target/*
-/aml/apiproxy/resources/node/node_modules/*
-npm-debug.log
 /keyrings/live/pubring.gpg~
 /keyrings/live/pubring.kbx~
 /keyrings/live/secring.gpg
-/infra/k8s/dev-kubeconfig.yaml
-/infra/k8s/platform-kubeconfig.yaml
-/infra/k8s/test-kubeconfig.yaml
+/webservice/src/main/resources/application-credentials.yml
+/stackTest/src/stackTest/resources/application-credentials.yml
+/extractor/src/main/resources/application-credentials.yml
+/dataextract/src/main/resources/application-credentials.yml
+/stackTest/src/stackTest/resources/productservice_keystore.jks
+**/build
+**/out
+**/node_modules
+**/bower_components
+**/target
+**/classes
+
+/api-console/expanded-raml/*/*.json
+npm-debug.log
 /keystore.p12
-/infra/concourse/gpg-public.key
-/infra/concourse/gpg_private.key
 /extractor/gradle.properties
 /dataextract/gradle.properties
-/dataextract-packs/gradle.properties
 dataextract-supplychain/gradle.properties
-classes
-stackTest/.gradle
-/infra/k8s/staging-kubeconfig.yaml
-/infra/k8s/prod-kubeconfig.yaml
-/extractor/src/main/resources/application-credentials.yml
-/webservice/src/main/resources/application-credentials.yml
-/dataextract/src/main/resources/application-credentials.yml
-/dataextract-packs/src/main/resources/application-credentials.yml
 /dataextract-supplychain/src/main/resources/application-credentials.yml
-/stackTest/src/stackTest/resources/application-credentials.yml
-api-console/bower_components
-api-console/node_modules
-/stackTest/src/stackTest/resources/productservice_keystore.jks
-/infra/helm/product-service-jmsbridge/credentials_dev.yaml
-/infra/helm/product-service-jmsbridge/credentials_prod.yaml
-/infra/helm/product-service-jmsbridge/credentials_stage.yaml
-jmeter/.gradle
-/extractor-packs/gradle.properties
-/extractor-packs/src/main/resources/application-credentials.yml
-/webservice-packs/src/main/resources/application-credentials.yml
 /gradle.properties
+

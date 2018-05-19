@@ -257,7 +257,7 @@
     "displayMethod":"Unit",
     "couponAccepted": true,
     "serviceWarranty": true,
-    "hospStkMovementType" : "manual"
+    "hospStkMovementType" : "Manual"
   },
   "hierarchies": {
     "product": "G8-T0114V",
