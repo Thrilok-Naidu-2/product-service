@@ -57,7 +57,6 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNotNull;
-import static org.junit.Assert.assertNull;
 import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
 
 @RunWith(SpringRunner.class)
@@ -433,9 +432,6 @@ public class MessageProcessingAcceptanceTest {
         processMessagesIntoProducts();
 
         assertNumberOfRepositoryUpdates(1);
-
-        Product product = productRepository.findByProductId("222222222200022222");
-        assertNull(product.getGroups());
     }
 
     private void assertNumberOfRepositoryUpdates(final int expectedUpdates) throws InterruptedException {
