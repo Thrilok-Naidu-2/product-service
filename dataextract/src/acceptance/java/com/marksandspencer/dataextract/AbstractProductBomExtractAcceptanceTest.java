@@ -87,7 +87,7 @@ public abstract class AbstractProductBomExtractAcceptanceTest {
 
     protected static final String EXPIRY_TIME_FIELD = "expires";
 
-    protected static final String EXTRACT_PRODUCT_BOM_CONTENT_SCHEMA_JSON = "contract/raml/responses/get-dataextract-products-bom-200.schema.json";
+    protected static final String EXTRACT_PRODUCT_BOM_CONTENT_SCHEMA_JSON = "contract/raml/responses/products-extract-boms.schema.json";
 
     protected static final String IN_PROGRESS_RESPONSE_SCHEMA_JSON = "contract/raml/responses/get-dataextract-inprogress-response.schema.json";
 

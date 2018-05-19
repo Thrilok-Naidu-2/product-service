@@ -94,6 +94,11 @@ public class I0016Message {
         @XStreamImplicit(itemFieldName = "Article")
         private List<Article> article;
 
+        @XStreamAlias("HospOrderingGrpID")
+        private String hospOrderingGrpID;
+
+        @XStreamAlias("HospStkMovementType")
+        private String hospStkMovementType;
 
         public String getParentArticleNo() {
             return parentArticleNo;
@@ -133,6 +138,22 @@ public class I0016Message {
 
         public void setArticle(final List<Article> article) {
             this.article = article;
+        }
+
+        public String getHospOrderingGrpID() {
+            return hospOrderingGrpID;
+        }
+
+        public void setHospOrderingGrpID(final String hospOrderingGrpID) {
+            this.hospOrderingGrpID = hospOrderingGrpID;
+        }
+
+        public String getHospStkMovementType() {
+            return hospStkMovementType;
+        }
+
+        public void setHospStkMovementType(final String hospStkMovementType) {
+            this.hospStkMovementType = hospStkMovementType;
         }
     }
 

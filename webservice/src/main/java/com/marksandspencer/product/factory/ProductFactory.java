@@ -295,10 +295,11 @@ public class ProductFactory {
 		strokeDescription.setDescription("PANA PTX60 H/THEA");
 		strokeDescriptions.add(strokeDescription);
 		product.setStrokeDesc(strokeDescriptions);
-		StoreDisplaySales storeDisplaySales = new StoreDisplaySales();
+		final StoreDisplaySales storeDisplaySales = new StoreDisplaySales();
 		storeDisplaySales.setDisplayMethod(StoreDisplaySales.DisplayMethod.UNIT);
 		storeDisplaySales.setCouponAccepted(true);
 		storeDisplaySales.setServiceWarranty(true);
+		storeDisplaySales.setHospStkMovementType(StoreDisplaySales.HospStkMoveType.AUTOMATIC);
 		product.setStoreDisplaySales(storeDisplaySales);
 		final FreshChilled freshChilled = new FreshChilled();
 		freshChilled.setTillcard(true);

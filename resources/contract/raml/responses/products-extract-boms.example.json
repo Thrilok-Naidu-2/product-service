@@ -1,0 +1,32 @@
+[
+  {
+    "productId": "000000000060120661",
+    "boms": [
+      {
+        "bomProductId": "000000000060120486",
+        "quantity": 1,
+        "unitQuantity": "POR"
+      },
+      {
+        "bomProductId": "000000000060120482",
+        "quantity": 1,
+        "unitQuantity": "POR"
+      }
+    ]
+  },
+  {
+    "productId": "000000000060120511",
+    "boms": [
+      {
+        "bomProductId": "000000000060120416",
+        "quantity": 1,
+        "unitQuantity": "POR"
+      },
+      {
+        "bomProductId": "000000000060124582",
+        "quantity": 1,
+        "unitQuantity": "POR"
+      }
+    ]
+  }
+]

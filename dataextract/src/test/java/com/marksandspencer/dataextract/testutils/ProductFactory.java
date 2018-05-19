@@ -214,22 +214,22 @@ public class ProductFactory {
 
 		taxes.add(tax);
 		product.setTax(taxes);
-		ProductGroups groups = new ProductGroups();
+		final ProductGroups groups = new ProductGroups();
 		groups.setOrder(ProductGroups.OrderType.DEPOSIT_PAID);
 		groups.setHospOrderingGrpID("testId");
 		product.setGroups(groups);
-		List<StrokeDescription> strokeDescriptions = new ArrayList<StrokeDescription>();
+		final List<StrokeDescription> strokeDescriptions = new ArrayList<StrokeDescription>();
 		StrokeDescription strokeDescription = new StrokeDescription();
 		strokeDescription.setDescription("PANA PTX60 H/THEA");
 		strokeDescription.setLanguage("EN");
 		strokeDescriptions.add(strokeDescription);
-		StoreDisplaySales storeDisplaySales = new StoreDisplaySales();
+		final StoreDisplaySales storeDisplaySales = new StoreDisplaySales();
 		storeDisplaySales.setDisplayMethod(StoreDisplaySales.DisplayMethod.UNIT);
 		storeDisplaySales.setCouponAccepted(true);
 		storeDisplaySales.setServiceWarranty(true);
-		storeDisplaySales.setHospStkMovementType("automatic");
+		storeDisplaySales.setHospStkMovementType(StoreDisplaySales.HospStkMoveType.AUTOMATIC);
 		product.setStoreDisplaySales(storeDisplaySales);
-		FreshChilled freshChilled = new FreshChilled();
+		final FreshChilled freshChilled = new FreshChilled();
 		freshChilled.setTillcard(true);
 		freshChilled.setTypeCode(false);
 		freshChilled.setCatchweightType(ProductEnums.CatchweightType.CATCHWEIGHT);
