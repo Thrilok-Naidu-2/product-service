@@ -8,7 +8,7 @@ import com.marksandspencer.utils.logging.LoggingConstants;
 import java.util.HashMap;
 import java.util.Map;
 
-@JsonInclude(JsonInclude.Include.NON_EMPTY)
+@JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
 public enum BomUnitQuantityEnum {
 
 	P1("P1"),

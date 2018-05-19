@@ -1,12 +1,16 @@
 package com.marksandspencer.product.domain;
 
+import com.fasterxml.jackson.annotation.JsonInclude;
+import com.fasterxml.jackson.annotation.JsonProperty;
 
+@JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
 public class Season {
 
+	@JsonProperty
 	private String season;
 
+	@JsonProperty
 	private String year;
-
 
 	public Season(final String season, final String year) {
 		this.season = season;
@@ -62,7 +66,5 @@ public class Season {
 				+ '}';
 
 	}
-
-
 
 }
