@@ -8,13 +8,14 @@ import org.apache.commons.lang3.builder.HashCodeBuilder;
 
 import java.util.List;
 
-@JsonInclude(JsonInclude.Include.NON_NULL)
+@JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
 public class Supplier {
 
 	@JsonProperty
 	private String supplierID;
 
 	@JsonProperty
+	@JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
 	private List<Factory> factories;
 
 	public String getSupplierID() {
@@ -67,6 +68,7 @@ public class Supplier {
 				+ '}';
 	}
 
+	@JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
 	public static class Factory {
 
 		@JsonProperty

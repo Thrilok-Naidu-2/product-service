@@ -24,7 +24,7 @@ import java.util.List;
 /**
  * This class holds the full details of the product objects.
  */
-@JsonInclude(JsonInclude.Include.NON_NULL)
+@JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
 @JsonPropertyOrder({
         "productId",
         "productDescriptions",
@@ -97,12 +97,15 @@ public class Product {
     private Instant lastUpdatedSource;
 
     @JsonProperty(value = "productDescriptions")
+    @JsonInclude(JsonInclude.Include.ALWAYS)
+    // required field
     private List<ProductDescription> productDescriptions;
 
     @JsonProperty
     private ProductEnums.BaseTradeItemFormat baseTradeItemFormat;
 
     @JsonProperty
+    @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
     private Barcodes barcodes;
 
     @JsonProperty
@@ -124,50 +127,64 @@ public class Product {
     private String colourDesc;
 
     @JsonProperty
+    @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
     private ConsumerInformation consumerInformation;
 
     @JsonProperty
     private boolean barcodeIndicator;
 
     @JsonProperty
+    @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
     private Size size;
 
     @JsonProperty
+    @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
     private LegacySize legacySize;
 
+    @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
     private List<Colour> colours;
 
     @JsonProperty
     private boolean ecomExclusive;
 
     @JsonProperty
+    @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
     private Season season;
 
     @JsonProperty
+    @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
     private ProductLife productLife;
 
-    @JsonProperty()
+    @JsonProperty
+    @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
     private List<DemandPlanning> demandPlanning;
 
-    @JsonProperty()
+    @JsonProperty
+    @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
     private List<Version> version;
 
     @JsonProperty
+    @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
     private ProductGroups groups;
 
     @JsonProperty
+    @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
     private List<Tax> tax;
 
     @JsonProperty
+    @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
     private List<StrokeDescription> strokeDesc;
 
     @JsonProperty
+    @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
     private StoreDisplaySales storeDisplaySales;
 
     @JsonProperty
+    @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
     private ProductRestrictions productRestrictions;
 
     @JsonProperty
+    @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
     private FreshChilled freshChilled;
 
     @JsonProperty
@@ -176,9 +193,11 @@ public class Product {
     private LocalDate suspendedDate;
 
     @JsonProperty
+    @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
     private Customs customs;
 
     @JsonProperty
+    @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
     private List<Supplier> suppliers;
 
     @JsonProperty
@@ -186,9 +205,11 @@ public class Product {
     private List<Pack> pack;
 
     @JsonProperty
+    @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
     private ProductProperties properties;
 
     @JsonProperty
+    @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
     private Hierarchies hierarchies;
 
     @JsonProperty
@@ -467,7 +488,6 @@ public class Product {
         this.colours = colours;
     }
 
-
     public List<Supplier> getSuppliers() {
         return suppliers;
     }
@@ -638,20 +658,25 @@ public class Product {
         this.version = version;
     }
 
+    @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
     public static class DemandPlanning {
 
+        @JsonProperty
         private String country;
 
         @JsonProperty(value = "status")
         @Field(value = "demandPlanningStatus")
         private ProductEnums.Status demandPlanningStatus;
 
+        @JsonProperty
         @JsonDeserialize(using = CustomLocalDateIsoDeserializer.class)
         @JsonSerialize(using = CustomLocalDateIsoSerializer.class)
         private LocalDate activationDate;
 
+        @JsonProperty
         private String salesProfile;
 
+        @JsonProperty
         private String salesProfileDesc;
 
         public String getCountry() {
@@ -710,6 +735,7 @@ public class Product {
      * This class is a specific map in the database and these fields are an enum in the extractor.
      * However to respond in the correct XML format was not working.
      */
+    @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
     public static class Barcodes {
 
         /**
@@ -778,8 +804,8 @@ public class Product {
 
     }
 
+    @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
     public static class Size {
-
 
         @JsonProperty(value = "primarySizeDesc")
         @Field(value = "primarySizeDesc")
@@ -840,11 +866,13 @@ public class Product {
 
     }
 
+    @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
     public static class ProductLife {
-        @JsonProperty(value = "totalShelfLife")
-        @Field(value = "totalShelfLife")
+
+        @JsonProperty
         private String totalShelfLife;
 
+        @JsonProperty
         private ProductEnums.PeriodIndicatorEnum periodIndicator;
 
         public ProductEnums.PeriodIndicatorEnum getPeriodIndicator() {
@@ -896,7 +924,7 @@ public class Product {
         }
     }
 
-    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
     public static class ConsumerInformation {
 
         @JsonProperty
@@ -952,6 +980,7 @@ public class Product {
         }
     }
 
+    @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
     public static class Pack {
 
         @JsonProperty

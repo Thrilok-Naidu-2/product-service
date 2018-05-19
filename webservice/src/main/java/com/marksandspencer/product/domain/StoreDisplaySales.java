@@ -14,10 +14,11 @@ import java.util.Map;
 /**
  * Class for the StoreDisplaySales object which is a new view that holds attributes for store display or means of sale.
  */
-@JsonInclude(JsonInclude.Include.NON_NULL)
+@JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
 public class StoreDisplaySales {
 
     @JsonProperty
+    @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
     private DisplayMethod displayMethod;
 
     @JsonProperty
@@ -27,6 +28,7 @@ public class StoreDisplaySales {
     private boolean serviceWarranty;
 
     @JsonProperty
+    @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
     private HospStkMoveType hospStkMovementType;
 
     public DisplayMethod getDisplayMethod() {
@@ -101,8 +103,9 @@ public class StoreDisplaySales {
                 + '}';
     }
 
-    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
     public enum DisplayMethod {
+
         UNIT("Unit"),
         DISPLAY_PACK("DisplayPack"),
         NOT_DEFINED(LoggingConstants.STRING_NOT_DEFINED);
@@ -149,8 +152,9 @@ public class StoreDisplaySales {
         }
     }
 
-    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
     public enum HospStkMoveType {
+
         AUTOMATIC("Automatic"),
         MANUAL("Manual"),
         NOT_DEFINED(LoggingConstants.STRING_NOT_DEFINED);

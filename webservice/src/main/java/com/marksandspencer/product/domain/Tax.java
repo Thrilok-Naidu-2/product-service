@@ -1,21 +1,30 @@
 package com.marksandspencer.product.domain;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
+import com.fasterxml.jackson.annotation.JsonProperty;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 
 import java.util.List;
 
-@JsonInclude(JsonInclude.Include.NON_NULL)
+@JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
 public class Tax {
+
+    @JsonProperty
     private String country;
 
+    @JsonProperty
+    @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
     private List<OutputTax> outputTax;
 
+    @JsonProperty
+    @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
     private List<SplitTaxRate> splitTaxRate;
 
+    @JsonProperty
     private String inputTaxIndicator;
 
+    @JsonProperty
     private String agencyCode;
 
     public String getCountry() {
@@ -97,13 +106,16 @@ public class Tax {
                 + '}';
     }
 
-    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
     public static class OutputTax {
 
+        @JsonProperty
         private int outputTaxType;
 
+        @JsonProperty
         private String category;
 
+        @JsonProperty
         private String classification;
 
         public int getOutputTaxType() {
@@ -165,13 +177,16 @@ public class Tax {
         }
     }
 
-    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
     public static class SplitTaxRate {
 
+        @JsonProperty
         private String categoryValue;
 
+        @JsonProperty
         private String classificationValue;
 
+        @JsonProperty
         private double percentage;
 
         public String getCategoryValue() {
