@@ -42,7 +42,11 @@ public class StackTest {
 
     private static final String EXPECTED_RESULT_JSON_FILENAME = "expected_result.json";
 
+    private static final String EXPECTED_RESULT_MINIMAL_JSON_FILENAME = "expected_result_minimal.json";
+
     private static final String MESSAGE_XML_FILENAME = "sample-product.xml";
+
+    private static final String MESSAGE_XML_MINIMAL_FILENAME = "sample-product-minimal.xml";
 
     private static final String FIELD_ID = "productId";
 
@@ -111,6 +115,19 @@ public class StackTest {
         assertExpectedNotInDatabase();
 
         sendToMQ2();
+        pollRequests(PATH_ID + expectedId);
+
+        assertResponseAsExpected();
+    }
+
+    @Test
+    public void shouldGetProductWhenMinimalMessageIsPushed() throws Exception {
+        useXmlFromFile(MESSAGE_XML_MINIMAL_FILENAME);
+        expectFromFile(EXPECTED_RESULT_MINIMAL_JSON_FILENAME);
+
+        assertExpectedNotInDatabase();
+
+        sendToMQ1();
         pollRequests(PATH_ID + expectedId);
 
         assertResponseAsExpected();

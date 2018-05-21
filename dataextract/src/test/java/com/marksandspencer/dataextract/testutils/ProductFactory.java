@@ -173,8 +173,14 @@ public class ProductFactory {
 		version.setGrossWeight("GrossWeight");
 
 		List<String> shortCodes = asList("12345", "67890");
+		List<String> ean8 = asList("12345678");
+		List<String> ean13 = asList("0123456701234");
+		List<String> upc = asList("01234567");
 
 		Version.Barcodes barcode = new Version.Barcodes();
+		barcode.setEan8(ean8);
+		barcode.setUpc(upc);
+		barcode.setEan13(ean13);
 		barcode.setShortCode(shortCodes);
 
 		version.setBarcodes(barcode);
@@ -208,22 +214,22 @@ public class ProductFactory {
 
 		taxes.add(tax);
 		product.setTax(taxes);
-		ProductGroups groups = new ProductGroups();
+		final ProductGroups groups = new ProductGroups();
 		groups.setOrder(ProductGroups.OrderType.DEPOSIT_PAID);
 		groups.setHospOrderingGrpID("testId");
 		product.setGroups(groups);
-		List<StrokeDescription> strokeDescriptions = new ArrayList<StrokeDescription>();
+		final List<StrokeDescription> strokeDescriptions = new ArrayList<StrokeDescription>();
 		StrokeDescription strokeDescription = new StrokeDescription();
 		strokeDescription.setDescription("PANA PTX60 H/THEA");
 		strokeDescription.setLanguage("EN");
 		strokeDescriptions.add(strokeDescription);
-		StoreDisplaySales storeDisplaySales = new StoreDisplaySales();
+		final StoreDisplaySales storeDisplaySales = new StoreDisplaySales();
 		storeDisplaySales.setDisplayMethod(StoreDisplaySales.DisplayMethod.UNIT);
 		storeDisplaySales.setCouponAccepted(true);
 		storeDisplaySales.setServiceWarranty(true);
-		storeDisplaySales.setHospStkMovementType("automatic");
+		storeDisplaySales.setHospStkMovementType(StoreDisplaySales.HospStkMoveType.AUTOMATIC);
 		product.setStoreDisplaySales(storeDisplaySales);
-		FreshChilled freshChilled = new FreshChilled();
+		final FreshChilled freshChilled = new FreshChilled();
 		freshChilled.setTillcard(true);
 		freshChilled.setTypeCode(false);
 		freshChilled.setCatchweightType(ProductEnums.CatchweightType.CATCHWEIGHT);

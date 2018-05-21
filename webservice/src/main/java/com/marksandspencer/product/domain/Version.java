@@ -1,11 +1,13 @@
 package com.marksandspencer.product.domain;
 
+import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 
 import java.util.List;
 
+@JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
 public class Version {
 
 	@JsonProperty
@@ -42,9 +44,11 @@ public class Version {
 	private String unitsOfWeight;
 
 	@JsonProperty
+	@JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
 	private Barcodes barcodes;
 
 	@JsonProperty
+	@JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
 	private ComparativePricing comparativePricing;
 
 	public int getVersion() {
@@ -214,14 +218,23 @@ public class Version {
 				+ '}';
 	}
 
+	@JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
 	public static class Barcodes {
 
+		@JsonProperty
+		@JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
 		private List<String> shortCode;
 
+		@JsonProperty
+		@JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
 		private List<String> ean13;
 
+		@JsonProperty
+		@JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
 		private List<String> ean8;
 
+		@JsonProperty
+		@JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
 		private List<String> upc;
 
 		public List<String> getShortCode() {
@@ -294,10 +307,13 @@ public class Version {
 		}
 	}
 
+	@JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
 	public static class ComparativePricing {
 
+		@JsonProperty
 		private double value;
 
+		@JsonProperty
 		private String unitsOfComparison;
 
 		public double getValue() {

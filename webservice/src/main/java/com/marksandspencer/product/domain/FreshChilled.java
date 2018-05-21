@@ -5,7 +5,7 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 
-@JsonInclude(JsonInclude.Include.NON_NULL)
+@JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
 public class FreshChilled {
 
 	@JsonProperty
@@ -15,6 +15,7 @@ public class FreshChilled {
 	private boolean typeCode;
 
 	@JsonProperty
+	@JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
 	private ProductEnums.CatchweightType catchweightType;
 
 	public boolean isTillcard() {

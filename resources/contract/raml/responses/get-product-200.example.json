@@ -144,7 +144,8 @@
     }
   ],
   "groups": {
-    "order": "DepositPaid"
+    "order": "DepositPaid",
+    "hospOrderingGrpID" : "000000060105750003"
   },
   "productRestrictions" : {
     "ageRestriction" : [
@@ -253,7 +254,10 @@
     }
   ],
   "storeDisplaySales":{
-    "displayMethod":"Unit"
+    "displayMethod":"Unit",
+    "couponAccepted": true,
+    "serviceWarranty": true,
+    "hospStkMovementType" : "Manual"
   },
   "hierarchies": {
     "product": "G8-T0114V",

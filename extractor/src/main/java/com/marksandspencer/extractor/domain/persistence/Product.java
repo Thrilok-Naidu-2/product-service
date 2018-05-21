@@ -6,6 +6,7 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.marksandspencer.extractor.domain.persistence.ProductEnums.TextDescType;
+import com.marksandspencer.utils.json.serializer.CustomInstantIsoDeserializer;
 import com.marksandspencer.utils.json.serializer.CustomInstantIsoSerializer;
 import com.marksandspencer.utils.json.serializer.CustomLocalDateIsoDeserializer;
 import com.marksandspencer.utils.json.serializer.CustomLocalDateIsoSerializer;
@@ -26,7 +27,7 @@ import java.util.Map;
 
 // This annotation says to save these variables only if the are not empty
 // This means not empty string and not null
-@JsonInclude(JsonInclude.Include.NON_EMPTY)
+@JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
 @JsonPropertyOrder( {
         "productId",
         "messageId",
@@ -97,13 +98,17 @@ public class Product {
     @JsonProperty
     @LastModifiedDate
     @JsonSerialize(using = CustomInstantIsoSerializer.class)
+    @JsonDeserialize(using = CustomInstantIsoDeserializer.class)
     private Instant lastUpdated;
 
     @JsonProperty
     @JsonSerialize(using = CustomInstantIsoSerializer.class)
+    @JsonDeserialize(using = CustomInstantIsoDeserializer.class)
     private Instant lastUpdatedSource;
 
     @JsonProperty
+    @JsonSerialize(using = CustomLocalDateIsoSerializer.class)
+    @JsonDeserialize(using = CustomLocalDateIsoDeserializer.class)
     private LocalDate createdOn;
 
     @JsonProperty
@@ -147,6 +152,8 @@ public class Product {
     private String colourCode;
 
     @JsonProperty
+    @JsonSerialize(using = CustomLocalDateIsoSerializer.class)
+    @JsonDeserialize(using = CustomLocalDateIsoDeserializer.class)
     private LocalDate suspendedDate;
 
     /**
@@ -185,6 +192,7 @@ public class Product {
     private boolean isEcomExclusive;
 
     @JsonProperty
+    @JsonDeserialize(as = ProductSeason.class)
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private ProductSeason season;
 
@@ -204,7 +212,7 @@ public class Product {
     private ProductLife productLife;
 
     @JsonProperty
-    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    @JsonInclude(value = JsonInclude.Include.NON_DEFAULT, content = JsonInclude.Include.NON_DEFAULT)
     private ProductGroups groups;
 
     @JsonProperty

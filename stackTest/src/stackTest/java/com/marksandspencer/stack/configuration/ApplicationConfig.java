@@ -51,7 +51,7 @@ public class ApplicationConfig {
 	@Value("${mq.queueManager2}")
 	private String mqQueueManager2;
 
-	@Value("${mq.broker}")
+	@Value("${mq.broker1}")
 	private String defaultBrokerUrl;
 
 	@Value("${mq.queue}")
@@ -68,9 +68,6 @@ public class ApplicationConfig {
 
 	@NotBlank
 	private String apiKey;
-
-	@NotNull
-	private String packendpoint;
 
 	public void setEndpoint(final String endpoint) {
 		this.endpoint = endpoint;
@@ -94,14 +91,6 @@ public class ApplicationConfig {
 
 	public void setCollectionName(final String collectionName) {
 		this.collectionName = collectionName;
-	}
-
-	public String getPackendpoint() {
-		return packendpoint;
-	}
-
-	public void setPackendpoint(String packendpoint) {
-		this.packendpoint = packendpoint;
 	}
 
 	@Bean("ConnectionFactory1")
