@@ -55,6 +55,7 @@ plugins {
 }
 
 
+def springBootVersion = '1.5.12.RELEASE'
 
 subprojects {
     // same for all subprojects
@@ -81,10 +82,17 @@ configure(subprojects.findAll {it.name in ["extractor","webservice","dataextract
     apply plugin: "java"
     apply plugin: 'checkstyle'
     apply plugin: "io.spring.dependency-management"
-
+    apply plugin: 'project-report'
     // all java apps
     sourceCompatibility = 1.8
-//    generateGitProperties.enabled = false
+    //generateGitProperties.enabled = false
+
+    dependencies {
+        compile "org.springframework.boot:spring-boot-actuator:${springBootVersion}"
+        compile "org.springframework.boot:spring-boot-starter:${springBootVersion}"
+        compile "org.springframework.boot:spring-boot-starter-security:${springBootVersion}"
+        compile "org.springframework.boot:spring-boot-starter-web:${springBootVersion}"
+    }
 
     // all java apps
     checkstyle {
@@ -130,7 +138,6 @@ configure(subprojects.findAll {it.name in ["extractor","webservice","dataextract
         // these are across all the java apps since concourse will call the tests even if there are none in the project
         apply plugin: "com.marksandspencer.integration-test"
         apply plugin: "com.marksandspencer.acceptance-test"
-        apply plugin: "io.spring.dependency-management"
 
         // not stack
         dependencies {
@@ -141,33 +148,23 @@ configure(subprojects.findAll {it.name in ["extractor","webservice","dataextract
             compile "io.prometheus:simpleclient_pushgateway:0.0.23"
             compile "io.prometheus:simpleclient_spring_boot:0.0.23"
             compile "org.codehaus.janino:janino:3.0.7"
-
-            compile('org.springframework.boot:spring-boot-actuator:1.5.12.RELEASE')
-            // provides: spring boot, beans, context
-            compile('org.springframework.boot:spring-boot-starter:1.5.12.RELEASE')
-            // provides: spring-security-web,spring-security-config
-            compile('org.springframework.boot:spring-boot-starter-security:1.5.12.RELEASE')
-            // provides: spring-webmvc,spring-web,jackson-databind
-            compile('org.springframework.boot:spring-boot-starter-web:1.5.12.RELEASE')
-            compile('org.springframework.boot:spring-boot-autoconfigure:1.5.12.RELEASE')
-            compile "org.springframework.boot:spring-boot-starter-data-mongodb:1.5.12.RELEASE"
+            compile "org.springframework.boot:spring-boot-autoconfigure:${springBootVersion}"
+            compile "org.springframework.boot:spring-boot-starter-data-mongodb:${springBootVersion}"
             compile "commons-lang:commons-lang:2.6"
             compile "commons-collections:commons-collections:3.2"
             compile "com.netflix.hystrix:hystrix-core:1.5.3"
             compile "org.apache.commons:commons-lang3:3.5"
+
             compile "ch.qos.logback:logback-core:1.1.11"
             compile "ch.qos.logback:logback-access:1.2.3"
             compile "net.logstash.logback:logstash-logback-encoder:4.8"
+            compile "log4j:log4j:1.2.17"
 
-            testCompile "org.springframework.boot:spring-boot-starter-test:1.5.12.RELEASE"
+            testCompile "org.springframework.boot:spring-boot-starter-test:${springBootVersion}"
             testCompile "io.rest-assured:spring-mock-mvc:3.0.2"
             testCompile "io.rest-assured:json-schema-validator:3.0.2"
             testCompile "junit:junit:4.12"
             testCompile "de.flapdoodle.embed:de.flapdoodle.embed.mongo:2.0.3"
-
-
-
-
         }
 
         // not stack

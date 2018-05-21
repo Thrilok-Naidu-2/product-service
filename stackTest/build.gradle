@@ -23,24 +23,22 @@ configurations {
 }
 
 dependencies {
-    compile('org.springframework.boot:spring-boot-starter:1.5.12.RELEASE')
-    compile('org.springframework.boot:spring-boot-starter-web:1.5.12.RELEASE')
-    compile('org.springframework.boot:spring-boot-actuator:1.5.12.RELEASE')
-    compile('org.springframework.boot:spring-boot-starter-security:1.5.12.RELEASE')
-    compile group: 'org.apache.httpcomponents', name: 'httpclient', version: '4.3.6'
+    compile "com.ibm:com.ibm.mq"
 
-    testCompile group: 'org.skyscreamer', name: 'jsonassert', version: '1.5.0'
-    testCompile "org.springframework.boot:spring-boot-starter-test:1.5.12.RELEASE"
-    testCompile "io.rest-assured:spring-mock-mvc:3.0.2"
-    testCompile "io.rest-assured:json-schema-validator:3.0.2"
-    testCompile "junit:junit:4.12"
+    stackTestCompile group: 'org.apache.httpcomponents', name: 'httpclient', version: '4.3.6'
+
+    stackTestCompile group: 'org.skyscreamer', name: 'jsonassert', version: '1.5.0'
+    stackTestCompile "org.springframework.boot:spring-boot-starter-test:1.5.12.RELEASE"
+    stackTestCompile "io.rest-assured:spring-mock-mvc:3.0.2"
+    stackTestCompile "io.rest-assured:json-schema-validator:3.0.2"
+    stackTestCompile "junit:junit:4.12"
 
     stackTestCompile "org.springframework.boot:spring-boot-starter-data-mongodb:1.5.12.RELEASE"
     stackTestCompile "org.springframework:spring-jms:4.3.8.RELEASE"
     stackTestCompile "junit:junit:4.12"
     stackTestCompile "javax.jms:jms-api:1.1-rev-1"
     stackTestCompile "com.ibm:com.ibm.mqjms"
-    stackTestCompile "com.ibm:com.ibm.mq"
+
     stackTestCompile "com.ibm:com.ibm.mq.jmqi"
     stackTestCompile "com.ibm:com.ibm.mq.headers"
 
