@@ -992,7 +992,7 @@ public class I0016UpdateParserTest {
 		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setArticleDescription(articleDescriptions);
 		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setUomList(uomList);
 
-		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setNetContents(ONE_AS_STRING);
+		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setCompPriceUnit(ONE_AS_STRING);
 		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setContentUnitISO("contentUnitISO");
 
 
