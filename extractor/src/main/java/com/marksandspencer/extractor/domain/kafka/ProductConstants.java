@@ -38,6 +38,10 @@ public class ProductConstants {
 
     public static final String VALID_SITE_PREFIX = "Z1";
 
+    public static final String HOSP_STK_MOVE_TYPE_CODE_AUTOMATIC = "S";
+
+    public static final String HOSP_STK_MOVE_TYPE_CODE_MANUAL = "G";
+
 	static {
 
         final Map<String, ProductEnums.ProductCategory> productCategories = new HashMap<String, ProductEnums.ProductCategory>();

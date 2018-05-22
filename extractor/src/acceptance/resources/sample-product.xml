@@ -47,7 +47,7 @@
             <LogisticsStoreViewInd>X</LogisticsStoreViewInd>
             <POSViewInd>X</POSViewInd>
             <HospOrderingGrpID>000000060105750003</HospOrderingGrpID>
-            <HospStkMovementType>automatic</HospStkMovementType>
+            <HospStkMovementType>S</HospStkMovementType>
             <Article>
                 <Function>005</Function>
                 <ArticleNo>000000000021200085</ArticleNo>
