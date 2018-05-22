@@ -50,7 +50,6 @@ dependencies {
     testCompile "de.flapdoodle.embed:de.flapdoodle.embed.mongo:2.0.3"
 
     acceptanceTestCompile "org.springframework.boot:spring-boot-starter-artemis:1.5.12.RELEASE"
-    acceptanceTestCompile "org.springframework.boot:spring-boot-starter-test:1.5.12.RELEASE"
     acceptanceTestCompile "org.apache.activemq:artemis-jms-server:1.5.6"
     acceptanceTestCompile "io.rest-assured:rest-assured:3.0.2"
     acceptanceTestCompile "org.awaitility:awaitility:2.0.0"
