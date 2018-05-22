@@ -26,6 +26,7 @@ import org.springframework.test.context.junit4.SpringRunner;
 import java.util.Map;
 import java.util.concurrent.TimeUnit;
 
+import static org.mockito.Matchers.anyObject;
 import static org.mockito.Matchers.anyString;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
@@ -78,7 +79,6 @@ public class ProductUpdateEventAcceptanceTest {
     }
 
     @Test
-    @Ignore //TODO: This test is brittle, with eventual failures. Needs to be fixed/refactored
     public void processKafkaMessageForExistingProductShouldEmitEvents() throws Exception {
         final String messageForProdUpdate = ProductFactory.getI0016Message_SingleArticle_001_Changed();
         when(productRepository.findByProductId(mockedProductId)).thenReturn(product);
@@ -86,11 +86,10 @@ public class ProductUpdateEventAcceptanceTest {
         putMessageOnKafka(topic, messageForProdUpdate);
         listener.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
         Thread.sleep(500);
-        verify(eventHubService).sendEvent(anyString());
+        verify(eventHubService).sendUpdateEvent(anyObject(),anyString());
     }
 
     @Test
-    @Ignore //TODO: This test is brittle, with eventual failures. Needs to be fixed/refactored
     public void processKafkaMessageForNewProductShouldNotEmitEvents() throws Exception {
         when(productRepository.findByProductId(product.getProductId())).thenReturn(null);
         putMessageOnKafka(topic, productMessage);

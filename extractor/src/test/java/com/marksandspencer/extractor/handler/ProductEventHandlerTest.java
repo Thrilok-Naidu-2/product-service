@@ -1,11 +1,13 @@
 package com.marksandspencer.extractor.handler;
 
-import com.marksandspencer.extractor.domain.event.ProductUpdateEvent;
+import com.marksandspencer.common.service.EventMetaData;
 import com.marksandspencer.extractor.domain.persistence.Product;
 import com.marksandspencer.extractor.factory.ProductFactory;
 import org.junit.Test;
 import org.springframework.test.util.ReflectionTestUtils;
 
+import java.time.Instant;
+import java.util.HashMap;
 import java.util.Map;
 
 import static junit.framework.TestCase.assertEquals;
@@ -30,41 +32,37 @@ public class ProductEventHandlerTest {
 
     @Test
     public void testHandlerIfEventHasMandatoryAttributesWhenTheProductIsChanged() throws Exception {
+        Map<String, String> changedAttributes = new HashMap();
+        changedAttributes.put("status", "05");
         ReflectionTestUtils.setField(productEventHandler, BASE_URL, URL);
-        final ProductUpdateEvent event = productEventHandler.buildUpdateEvent(PRODUCT_UPDATED, PRODUCT);
-        assertNotNull(event.getEventHash());
-        assertNotNull(event.getEventMetaData());
-        assertNotNull(event.getEventTime());
-        assertNotNull(event.getEventType());
-        assertNotNull(event.getUrl());
-        assertNotNull(event.getEventMetaData().getEventMessage());
-        assertNotNull(event.getEventMetaData().getProductId());
-        assertNotNull(event.getEventMetaData().getChangedAttributes());
+        final EventMetaData eventMetaData = productEventHandler.buildUpdateEvent(buildProduct(), changedAttributes);
+        assertNotNull(eventMetaData.getId());
+        assertNotNull(eventMetaData.getChangedAttributes());
+        assertNotNull(eventMetaData.getUrl());
+        assertNotNull(eventMetaData.getEventTrigger());
 
     }
 
     @Test
     public void testHandlerIfEventAttributesAreValidWhenTheProductIsChanged() throws Exception {
+        Map<String, String> changedAttributes = new HashMap();
+        changedAttributes.put("status", "05");
         ReflectionTestUtils.setField(productEventHandler, BASE_URL, URL);
-        final ProductUpdateEvent event = productEventHandler.buildUpdateEvent(PRODUCT_UPDATED, PRODUCT);
+        final EventMetaData eventMetaData = productEventHandler.buildUpdateEvent(PRODUCT_UPDATED, changedAttributes);
 
-        assertEquals("Event Type should be "
-                + UPDATE_EVENT_TYPE, UPDATE_EVENT_TYPE , event.getEventType());
-        assertEquals("EventMessage is not valid"
-                + UPDATE_EVENT_MESSAGE , UPDATE_EVENT_MESSAGE , event.getEventMetaData().getEventMessage());
-        assertTrue("Changed Attributes in eventmetadata should not be empty", event.getEventMetaData().getChangedAttributes().size() > 0);
-
+        assertTrue("Changed Attributes map should have one entry", eventMetaData.getChangedAttributes().size() == 1);
+        assertTrue("EventTrigger should be SAP", eventMetaData.getChangedAttributes().get("status").equals("05"));
+        assertEquals(eventMetaData.getEventTrigger().getSourceTriggerID(), PRODUCT_UPDATED.getMessageId());
+        assertEquals(eventMetaData.getEventTrigger().getTriggerTimestamp().toString(), PRODUCT_UPDATED.getLastUpdatedSource().toString());
     }
 
-    @Test
-    public void testHandlerIfEventMetaDataHasValidChangeAttributesWhenTheProductIsChanged() throws Exception {
-        ReflectionTestUtils.setField(productEventHandler, BASE_URL, URL);
-        final ProductUpdateEvent event = productEventHandler.buildUpdateEvent(PRODUCT_UPDATED, PRODUCT);
-
-        assertTrue("Changed Attributes in eventmetadata should not be empty", event.getEventMetaData().getChangedAttributes().size() > 0);
-        final Map changedAttributes = event.getEventMetaData().getChangedAttributes();
-        assertTrue(changedAttributes.containsKey("textDesc") || changedAttributes.containsKey("lastUpdatedSource"));
-
+    Product buildProduct() {
+        Product product = new Product();
+        product.setProductId("1234567");
+        product.setStatus("05");
+        product.setLastUpdatedSource(Instant.now());
+        product.setMessageId("afc74b2342d911e8a3cb00001a760314");
+        return product;
 
     }
 }

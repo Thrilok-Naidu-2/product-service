@@ -7,6 +7,7 @@ import com.marksandspencer.common.service.EventHubService;
 import org.junit.Before;
 import org.junit.Test;
 
+import static org.mockito.Matchers.anyObject;
 import static org.mockito.Matchers.anyString;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.never;
@@ -57,7 +58,7 @@ public class ProductUpdateHandlerTest {
         setField(productEventHandler, BASE_URL, URL);
         productUpdateHandler.saveProduct(PRODUCT_UPDATED, PRODUCT);
 
-        verify(eventHubService , times(1)).sendEvent(anyString());
+        verify(eventHubService , times(1)).sendUpdateEvent(anyObject(), anyString());
         verify(productRepository , times(1)).save(PRODUCT_UPDATED);
 
     }
