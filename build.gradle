@@ -82,7 +82,7 @@ configure(subprojects.findAll {it.name in ["extractor","webservice","dataextract
     apply plugin: "java"
     apply plugin: 'checkstyle'
     apply plugin: "io.spring.dependency-management"
-    apply plugin: 'project-report'
+
     // all java apps
     sourceCompatibility = 1.8
     //generateGitProperties.enabled = false
@@ -152,19 +152,16 @@ configure(subprojects.findAll {it.name in ["extractor","webservice","dataextract
             compile "org.springframework.boot:spring-boot-starter-data-mongodb:${springBootVersion}"
             compile "commons-lang:commons-lang:2.6"
             compile "commons-collections:commons-collections:3.2"
-            compile "com.netflix.hystrix:hystrix-core:1.5.3"
             compile "org.apache.commons:commons-lang3:3.5"
 
             compile "ch.qos.logback:logback-core:1.1.11"
             compile "ch.qos.logback:logback-access:1.2.3"
             compile "net.logstash.logback:logstash-logback-encoder:4.8"
-            compile "log4j:log4j:1.2.17"
 
             testCompile "org.springframework.boot:spring-boot-starter-test:${springBootVersion}"
             testCompile "io.rest-assured:spring-mock-mvc:3.0.2"
             testCompile "io.rest-assured:json-schema-validator:3.0.2"
             testCompile "junit:junit:4.12"
-            testCompile "de.flapdoodle.embed:de.flapdoodle.embed.mongo:2.0.3"
         }
 
         // not stack

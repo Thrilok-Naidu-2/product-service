@@ -30,8 +30,8 @@ dependencies {
     compile "com.marksandspencer:common-utils:1.0.6"
     compile "org.codehaus.janino:janino:3.0.7"
     compile "commons-lang:commons-lang:2.6"
-    compile "com.netflix.hystrix:hystrix-core:1.5.3"
-
+    
+    testCompile "de.flapdoodle.embed:de.flapdoodle.embed.mongo:2.0.3"
     acceptanceTestCompile "io.rest-assured:rest-assured:3.0.2"
     integrationTestCompile "com.github.tomakehurst:wiremock:2.3.1"
 }

@@ -47,6 +47,8 @@ dependencies {
     compile "com.ibm:com.ibm.mq.headers"
     compile "com.ibm:dhbcore"
 
+    testCompile "de.flapdoodle.embed:de.flapdoodle.embed.mongo:2.0.3"
+
     acceptanceTestCompile group: 'org.springframework.boot', name: 'spring-boot-starter-artemis', version: '1.5.12.RELEASE'
     acceptanceTestCompile "org.springframework.boot:spring-boot-starter-test:1.5.12.RELEASE"
     acceptanceTestCompile 'org.apache.activemq:artemis-jms-server:1.5.6'

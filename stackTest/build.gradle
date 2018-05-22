@@ -23,7 +23,7 @@ configurations {
 }
 
 dependencies {
-    compile "com.ibm:com.ibm.mq"
+    stackTestCompile "com.ibm:com.ibm.mq"
 
     stackTestCompile group: 'org.apache.httpcomponents', name: 'httpclient', version: '4.3.6'
 
