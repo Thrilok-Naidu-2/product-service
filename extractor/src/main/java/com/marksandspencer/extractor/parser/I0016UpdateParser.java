@@ -670,7 +670,7 @@ public class I0016UpdateParser {
 
                         final Version.ComparativePricing comparativePricing = new Version.ComparativePricing();
 
-                        comparativePricing.setValue(convertToDouble(trimField(article.getNetContents())));
+                        comparativePricing.setValue(convertToDouble(trimField(article.getCompPriceUnit())));
 
                         comparativePricing.setUnitsOfComparison(article.getContentUnitISO());
                         version.setComparativePricing(comparativePricing);
