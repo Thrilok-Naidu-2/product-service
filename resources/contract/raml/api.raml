@@ -402,6 +402,75 @@ traits: !include common/common-traits.yaml
             application/json:
               type: !include responses/get-products-listings-paging-200.schema.json
               example: !include responses/get-products-listings-paging-200.example.json
+  /hierarchyLevel8Values:
+      type: general-types
+      post:
+        displayName: POST_product_details_hierarchy_level_8_listings
+        description: |
+          TO BE REFACTORED - should return basic product.
+          Post a list of hierarchy level 8 values to get a list of product listings back.
+          With optional filters available.
+        securedBy: basic
+        is: [with-common-error-responses-json, with-paging]
+        queryParameters:
+          stroke?:
+            displayName: stroke filter
+            description: stroke number to filter by
+            type: string
+            example: "12234"
+          replenishmentMethod?:
+            description: filter by replenishment method
+            type: string
+            enum: ["outlet", "mainchain"]
+            example: "outlet"
+        body:
+          application/json:
+            type: !include requests/request-post-hierarchy-level-8-values.schema.json
+            example: !include requests/request-post-hierarchy-level-8-values.example.json
+        responses:
+          200:
+            body:
+              application/json:
+                type: !include responses/get-products-listings-paging-200.schema.json
+                example: !include responses/get-products-listings-paging-200.example.json
+/ids:
+  description: |
+    NEEDS REFACTORING.  Returns the complete products definitions based on search attributes of productId, barcodes, or hierarchyLevel8.
+    This is a search API.
+  type: general-types
+  post:
+    displayName: POST_product_details_list
+    description: |
+      NEEDS REFACTORING - Should be /ids post, and no query parameters
+      Post a list of product Ids and get a list of products back with optional filters.
+    securedBy: basic
+    queryParameters:
+      stroke?:
+        displayName: stroke filter
+        description: stroke number to filter by
+        type: string
+        example: "12234"
+      replenishmentMethod?:
+        description: filter by replenishment method
+        type: string
+        enum: ["outlet", "mainchain"]
+        example: "outlet"
+      colourCode?:
+        displayName: Colour Code
+        description: Colour code of the product
+        type: string
+        example: "Y0"
+    body:
+      application/json:
+        type: !include requests/request-details-products-productIds.schema.json
+        example: !include requests/request-details-products-productIds.example.json
+    is: [with-common-error-responses-json]
+    responses:
+      200:
+        body:
+          application/json:
+            type: !include responses/get-products-200.schema.json
+            example: !include responses/get-products-200.example.json
 /search:
   description: listing of products matching regex from query parameters
   type: general-types
