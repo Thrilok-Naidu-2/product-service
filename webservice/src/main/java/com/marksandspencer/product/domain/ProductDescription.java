@@ -1,15 +1,22 @@
 package com.marksandspencer.product.domain;
 
 
+import com.fasterxml.jackson.annotation.JsonInclude;
+import com.fasterxml.jackson.annotation.JsonProperty;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 
+@JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
 public class ProductDescription {
 
+	@JsonProperty
+	@JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
 	private ProductEnums.TextDescType textDescType;
 
+	@JsonProperty
 	private String textDesc;
 
+	@JsonProperty
 	private String textLanguage;
 
 	public ProductEnums.TextDescType getTextDescType() {

@@ -93,6 +93,8 @@ public class MessageProcessingAcceptanceTest {
 
     private static final String FILE_NAME_PRODUCT_BOM = "sample-product-bom.xml";
 
+    private static final String FILE_NAME_PRODUCT_MINIMAL = "sample-product-minimal.xml";
+
     private static final String DEFAULT_MESSAGE_ID = "58C5FE66B1B62510E10080000A9020E8";
 
     private static final String DEFAULT_SOURCE_TRANSACTION_ID = "0000000011600593";
@@ -423,6 +425,14 @@ public class MessageProcessingAcceptanceTest {
         assertNumberOfRepositoryUpdates(1);
     }
 
+    @Test
+    public void shouldAddMinimalProductDetailsFromKafkaMessage() throws InterruptedException {
+        addMessageFromFile(FILE_NAME_PRODUCT_MINIMAL);
+
+        processMessagesIntoProducts();
+
+        assertNumberOfRepositoryUpdates(1);
+    }
 
     private void assertNumberOfRepositoryUpdates(final int expectedUpdates) throws InterruptedException {
         final Set<String> differingAttributes = getDifferingAttributeInProducts();

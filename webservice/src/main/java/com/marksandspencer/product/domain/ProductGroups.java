@@ -1,6 +1,7 @@
 package com.marksandspencer.product.domain;
 
 import com.fasterxml.jackson.annotation.JsonCreator;
+import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonValue;
 import org.apache.commons.lang3.builder.EqualsBuilder;
@@ -12,11 +13,14 @@ import java.util.Map;
 /**
  * Class for the ProductGroups object which is a new view that holds attributes for groups.
  */
+@JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
 public class ProductGroups {
 
     @JsonProperty
+    @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
     private OrderType order;
 
+    @JsonProperty
     private String hospOrderingGrpID;
 
     public OrderType getOrder() {
@@ -69,7 +73,9 @@ public class ProductGroups {
                 + '}';
     }
 
+    @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
     public enum OrderType {
+
         NORMAL("Normal"),
         DEPOSIT_PAID("DepositPaid"),
         PERSONALISED_CAKE("PersonalizedCake"),

@@ -2,12 +2,18 @@ package com.marksandspencer.product.domain;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.marksandspencer.product.enums.BomUnitQuantityEnum;
 import org.apache.commons.lang.builder.EqualsBuilder;
 import org.apache.commons.lang.builder.HashCodeBuilder;
 import org.apache.commons.lang.builder.ToStringBuilder;
 
-@JsonInclude(JsonInclude.Include.NON_EMPTY)
+@JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
+@JsonPropertyOrder( {
+		"bomProductId",
+		"quantity",
+		"unitQuantity"
+		})
 public class BillOfMaterial {
 
 	@JsonProperty
@@ -17,6 +23,7 @@ public class BillOfMaterial {
 	private Double quantity;
 
 	@JsonProperty
+	@JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
 	private BomUnitQuantityEnum unitQuantity;
 
 	public String getBomProductId() {

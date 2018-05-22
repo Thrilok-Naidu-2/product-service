@@ -155,7 +155,7 @@
   ],
   "groups": {
     "order": "DepositPaid",
-    "hospOrderingGrpID":"1234"
+    "hospOrderingGrpID" : "000000060105750003"
   },
   "productRestrictions" : {
     "ageRestriction" : [
@@ -272,9 +272,9 @@
   ],
   "storeDisplaySales":{
     "displayMethod":"Unit",
-    "hospStkMovementType":"manual",
     "couponAccepted": true,
-    "serviceWarranty": true
+    "serviceWarranty": true,
+    "hospStkMovementType" : "Manual"
   },
   "freshChilled": {
     "tillcard": true,

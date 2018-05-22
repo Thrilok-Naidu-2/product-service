@@ -2,7 +2,6 @@
 title: Product-Service
 version: v1
 baseUri: http://{host}/api/products/v{apiversion}
-#baseUri: https://mocksvc.mulesoft.com/mocks/1719cf19-7993-4c48-b949-bf7b24995cfb/product/{apiversion}
 description: This is the definition of the Product Service Domain.
 baseUriParameters:
   host:
@@ -14,21 +13,43 @@ baseUriParameters:
    type: string
    enum: [ "1" ]
 mediaType: application/json
+annotationTypes:
+  deprecate:
+  admin:
 securitySchemes:
   basic:
     description: |
       This API supports Basic Authentication (API Keys) using the [trusted sub-system pattern](https://confluence.platform.mnscorp.net/display/SER/Authorisation+and+Authentication+Patterns)
     type: Basic Authentication
 securedBy: [basic]
-schemas: 
+protocols: [HTTP, HTTPS]
+types:
   common-error-response-json: !include common/common-error-response.schema.json
+  BasicProduct:
+    type: !include responses/get-product-200.schema.json
+    example: !include responses/get-product-200.example.json
+  ProductListing:
+    type: !include responses/get-products-listings-200.schema.json
+    example: !include responses/get-products-listings-200.example.json
+  ProductBom:
+    type: !include responses/get-product-bom-200.schema.json
+    example: !include responses/get-product-bom-200.example.json
+  DataExtract:
+    type: !include responses/products-extract.schema.json
+    example: !include responses/products-extract.example.json
+  DataExtract-Bom:
+    type: !include responses/products-extract-boms.schema.json
+    example: !include responses/products-extract-boms.example.json
+  DataExtract-SupplyChain:
+    type: !include responses/products-extract-supplychain.schema.json
+    example: !include responses/products-extract-supplychain.example.json
 documentation:
   - title: Overview
     content: |
-      The Product Service Domain contains the definition of all endpoints (operation and events) that are part of the Product Service Domain. 
-      
+      The Product Service Domain contains the definition of all endpoints (operation and events) that are part of the Product Service Domain.
+
       Each Resource (Operation / Event) described here provides:
-      - a list of the request URL, 
+      - a list of the request URL,
       - what data is required in the request,
       - what additional queries are present.
 
@@ -37,17 +58,17 @@ documentation:
       - Article Category one of 00, 02, 10
       - Article Number exists and is composed of digits only
       - Article has an EAN in its UoM (valid barcode)
-      
+
       The schema and examples for the request and response contracts are also defined. Further information about the data entities within a request can be found in the [Glossary] (https://mnscorp.sharepoint.com/sites/Glossary/Lists/Enterprise%20Data%20Glossary/Glossary.aspx)
-resourceTypes: 
+resourceTypes:
   general-types: !include common/header-resourcetypes-trait.yaml
 traits: !include common/common-traits.yaml
 /listing:
   description: |
-    This returns a listing of all of the datasets available for the api. 
-    This is a reduced data set, and can be filtered using parameter. This is a GET only api, and no ID is passed. 
+    This returns a listing of all of the datasets available for the api.
+    This is a reduced data set, and can be filtered using parameter. This is a GET only api, and no ID is passed.
     It is our basic search facility and does not return all attributes of the object just:
-    - ProductID, 
+    - ProductID,
     - Product description
     - Product Type
     - Barcode values
@@ -56,151 +77,98 @@ traits: !include common/common-traits.yaml
   type: general-types
   get:
     displayName: GET_products_listing
-    description: This will return a list of all the products with some key attributes and the hypermedia for paging
-    queryParameters:
-      page:
-        displayName: Page number
-        description: Page to be retrieved
-        type: number
-        required: false
-        example: 0
-      size:
-        displayName: Page size
-        description: Page size of page to be retrieved
-        type: number
-        required: false
-        example: 7
+    description: This will return a list of all the products with some key attributes and the hypermedia for paging.
     securedBy: basic
-    is: [with-common-error-responses-json]
+    is: [with-common-error-responses-json, with-paging]
     responses:
       200:
         body:
           application/json:
-            schema: !include responses/get-products-listings-paging-200.schema.json
+            type: !include responses/get-products-listings-paging-200.schema.json
             example: !include responses/get-products-listings-paging-200.example.json
   /items:
     description: |
-         TACTICAL DO NOT Re-use, as should be refactored to use /listing with parameter /hierarchy8
-         List of product IDs and some key attributes for the passed hierarchy level 8 values
-         see https://confluence.platform.mnscorp.net/display/SER/Scaffolding#Scaffolding-BasicURIStructure
+         TACTICAL DO NOT Re-use, as should be refactored to use /listing with parameter hierarchy8.
+         List of product IDs and some key attributes for the passed hierarchy level 8 values.
+         See https://confluence.platform.mnscorp.net/display/SER/Scaffolding#Scaffolding-BasicURIStructure .
     type: general-types
-    displayName: grouped product ids
     post:
-      displayName: POST_hierarchy_level_8_values_groupings
+      (deprecate): To be removed
+      displayName: POST_hierarchy_level_8_values
       description: |
         TACTICAL DO NOT Re-use, as should be refactored to use /listings
-        Product ids based on the passed hierarchy level 8 value 
-        Grouped by the grouping parameter and optionally filtered by stroke number
+        Product ids based on the passed hierarchy level 8 value
+        Optionally filtered by stroke number and/or replenishment method
       securedBy: basic
-      is: [with-common-error-responses-json]
+      is: [with-common-error-responses-json, with-paging]
       queryParameters:
-        grouping:
-          displayName: grouping parameter
-          description: attribute to group by
-          required: true
-          example: strokeNumber
-          enum:
-            - strokeNumber
-            - parentProductId
-            - colourCode
-        stroke:
+        stroke?:
           displayName: stroke filter
           description: stroke number to filter by
           type: string
-          required: false
           example: "12234"
-        page:
-          displayName: Page number
-          description: Page to be retrieved (not supported by grouping)
-          type: number
-          required: false
-          example: 0
-        size:
-          displayName: Page size
-          description: Page size of page to be retrieved (not supported by grouping)
-          type: number
-          required: false
-          example: 7
+        replenishmentMethod?:
+          description: filter by replenishment method
+          type: string
+          enum: ["outlet", "mainchain"]
+          example: "outlet"
       body:
         application/json:
-          schema: !include requests/request-post-hierarchy-level-8-values.schema.json
+          type: !include requests/request-post-hierarchy-level-8-values.schema.json
           example: !include requests/request-post-hierarchy-level-8-values.example.json
       responses:
         200:
           body:
             application/json:
-              schema: !include responses/listings-or-groups-200.schema.json
-              examples:
-                listings:
-                    description: response for paged listings, when grouping parameter is not used
-                    value: !include responses/get-products-listings-paging-200.example.json
+              type: !include responses/get-products-listings-paging-200.schema.json
+              example: !include responses/get-products-listings-paging-200.example.json
   /strokes:
     description: |
-       TACTICAL DO NOT Re-use, as should be refactored to use /listing
-       Get product IDs for the passed stroke numbers, this can be further filtered by Colour Code
+       TACTICAL DO NOT Re-use, as should be refactored to use /listing.
+       Get product IDs for the passed stroke numbers, this can be further filtered by Colour Code.
     type: general-types
-    displayName: grouped product ids
     post:
+      (deprecate): To be removed
       displayName: POST_stroke_numbers_groupings
       description: |
         TACTICAL DO NOT Re-use, as should be refactored to use /listings
         Product ids for the passed stroke numbers
-        Grouped by the grouping attribute attribute and optionally filtered by colour code
+        Optionally filtered by colour code and/or replenishment method
       securedBy: basic
-      is: [with-common-error-responses-json]
+      is: [with-common-error-responses-json, with-paging]
       queryParameters:
-        grouping:
-          displayName: grouping parameter
-          description: attribute to group by
-          required: true
-          example: strokeNumber
-          enum:
-            - strokeNumber
-            - parentProductId
-            - colourCode
-        colourCode:
+        colourCode?:
           displayName: colour code filter
           description: colour code to filter by
           type: string
-          required: false
           example: "Y0"
-        page:
-          displayName: Page number
-          description: Page to be retrieved (not supported by grouping)
-          type: number
-          required: false
-          example: 0
-        size:
-          displayName: Page size
-          description: Page size of page to be retrieved (not supported by grouping)
-          type: number
-          required: false
-          example: 7
+        replenishmentMethod?:
+          description: filter by replenishment method
+          type: string
+          enum: ["outlet", "mainchain"]
+          example: "outlet"
       body:
         application/json:
-          schema: !include requests/request-post-stroke-numbers.schema.json
+          type: !include requests/request-post-stroke-numbers.schema.json
           example: !include requests/request-post-stroke-numbers.example.json
       responses:
         200:
           body:
             application/json:
-              schema: !include responses/listings-or-groups-200.schema.json
-              examples:
-                listings:
-                    description: response for paged listings, when grouping parameter is not used
-                    value: !include responses/get-products-listings-paging-200.example.json
+              type: !include responses/get-products-listings-paging-200.schema.json
+              example: !include responses/get-products-listings-paging-200.example.json
 /grouping:
   description: |
-      TACTICAL DO NOT Re-use, as should be refactored to use /listings
-      This provides a list of Product IDs based on the search / group parameter. 
-      see https://confluence.platform.mnscorp.net/display/SER/Scaffolding#Scaffolding-BasicURIStructure
+      TACTICAL DO NOT Re-use, as should be refactored to use /listings.
+      This provides a list of Product IDs based on the search / group parameter.
+      See https://confluence.platform.mnscorp.net/display/SER/Scaffolding#Scaffolding-BasicURIStructure .
   /items:
     description: |
-        TACTICAL DO NOT Re-use, as should be refactored to use /listings 
+        TACTICAL DO NOT Re-use, as should be refactored to use /listings
         Get product IDs for the passed hierarchy level 8 values
     type: general-types
-    displayName: grouped product ids
     post:
+      (deprecate): To be removed
       displayName: POST_hierarchy_level_8_values_groupings
       description: |
         List of Product ids for the passed hierarchy level 8 values
@@ -211,36 +179,31 @@ traits: !include common/common-traits.yaml
         grouping:
           displayName: grouping parameter
           description: attribute to group by
-          required: true
           example: strokeNumber
           enum:
             - strokeNumber
             - parentProductId
             - colourCode
-        stroke:
+        stroke?:
           displayName: stroke filter
           description: stroke number to filter by
           type: string
-          required: false
           example: "12234"
       body:
         application/json:
-          schema: !include requests/request-post-hierarchy-level-8-values.schema.json
+          type: !include requests/request-post-hierarchy-level-8-values.schema.json
           example: !include requests/request-post-hierarchy-level-8-values.example.json
       responses:
         200:
           body:
             application/json:
-              schema: !include responses/listings-or-groups-200.schema.json
-              examples:
-                groups:
-                    description: response for grouped ids, when grouping parameter is used
-                    value: !include responses/group-200.example.json
+              type: !include responses/group-200.schema.json
+              example: !include responses/group-200.example.json
   /strokes:
     description: Get product IDs for the passed stroke numbers
     type: general-types
-    displayName: List of product IDs for the passed stroke numbers
     post:
+      (deprecate): To be removed
       displayName: POST_stroke_numbers_groupings
       description: |
         List of product IDs for the passed stroke numbers
@@ -251,63 +214,54 @@ traits: !include common/common-traits.yaml
         grouping:
           displayName: grouping parameter
           description: attribute to group by
-          required: true
           example: strokeNumber
           enum:
             - strokeNumber
             - parentProductId
             - colourCode
-        colourCode:
+        colourCode?:
           displayName: colour code filter
           description: colour code to filter by
           type: string
-          required: false
           example: "Y0"
       body:
         application/json:
-          schema: !include requests/request-post-stroke-numbers.schema.json
+          type: !include requests/request-post-stroke-numbers.schema.json
           example: !include requests/request-post-stroke-numbers.example.json
       responses:
         200:
           body:
             application/json:
-              schema: !include responses/listings-or-groups-200.schema.json
-              examples:
-                groups:
-                    description: response for grouped ids, when grouping parameter is used
-                    value: !include responses/group-200.example.json
+              type: !include responses/group-200.schema.json
+              example: !include responses/group-200.example.json
 /id/{productId}:
-  description: Returns consumable product details based on Product ID
+  description: Interact with a product details based on a unique Product ID
   type: general-types
-  displayName: product details
   uriParameters:
     productId:
       displayName: productId
       description: unique ID of the product (SAP Article Number)
       example: "63423223001"
-      required: true
   get:
     displayName: GET_product_details_id
-    description: Returns the complete definition of the consumable Product
+    description: Returns the Basic Product details
     securedBy: basic
     is: [with-common-error-responses-json]
     responses:
       200:
         body:
           application/json:
-            schema: !include responses/get-product-200.schema.json
+            type: BasicProduct
+#            type: !include responses/get-product-200.schema.json
             example: !include responses/get-product-200.example.json
-
 /bom/id/{productId}:
-  description: Returns bom details based on Product ID
+  description: Returns BOM details based on Product ID
   type: general-types
-  displayName: product bom details
   uriParameters:
     productId:
       displayName: productId
       description: unique ID of the product (SAP Article Number)
       example: "63423223001"
-      required: true
   get:
     displayName: GET_bill_of_materials_by_id
     description: Returns the bom details of the Product
@@ -317,11 +271,11 @@ traits: !include common/common-traits.yaml
       200:
         body:
           application/json:
-            schema: !include responses/get-product-bom-200.schema.json
+            type: !include responses/get-product-bom-200.schema.json
             example: !include responses/get-product-bom-200.example.json
 /details:
   description: |
-    Returns the complete product definition based barcodes. 
+    NEEDS REFACTORING.  Returns the complete products definitions based on search attributes of productId, barcodes, or hierarchyLevel8.
     This is a search API.
   type: general-types
   get:
@@ -329,199 +283,180 @@ traits: !include common/common-traits.yaml
     description: Get a product from searching barcodes. This may be one of multiple matches.
     securedBy: basic
     queryParameters:
-      barcodes:
-        displayName: barcodes parameter
-        description: Also known as UPC, EAN
+      barcode:
+        displayName: barcode parameter
+        description: Current search is only for UPCs
         type: string
-        required: true
         example: "865724"
-      status:
+      status?:
         displayName: SAP status
         description: Status of product set in SAP
         type: string
-        required: false
-        example: "01"
+        example: "05"
+        enum: ["01","02","03","04","05","06","07","08"]
     is: [with-common-error-responses-json]
     responses:
       200:
         body:
           application/json:
-            schema: !include responses/get-product-200.schema.json
+            type: !include responses/get-product-200.schema.json
             example: !include responses/get-product-200.example.json
   post:
+    (deprecate): Move to /ids
     displayName: POST_product_details_list
     description: |
-      NEEDS REFACTORING - Should be /id post, and no query parameters
-      Post a list of product Ids and get a list of products back
+      NEEDS REFACTORING - Should be /ids post, and no query parameters
+      Post a list of product Ids and get a list of products back with optional filters.
     securedBy: basic
     queryParameters:
-      strokeNumber:
-        displayName: Stroke Number
-        description: Stroke ID
+      stroke?:
+        displayName: stroke filter
+        description: stroke number to filter by
         type: string
-        required: false
-        example: "1136"
-      colourCode:
+        example: "12234"
+      replenishmentMethod?:
+        description: filter by replenishment method
+        type: string
+        enum: ["outlet", "mainchain"]
+        example: "outlet"
+      colourCode?:
         displayName: Colour Code
         description: Colour code of the product
         type: string
-        required: false
         example: "Y0"
     body:
       application/json:
-        schema: !include requests/request-details-products-productIds.schema.json
+        type: !include requests/request-details-products-productIds.schema.json
         example: !include requests/request-details-products-productIds.example.json
     is: [with-common-error-responses-json]
     responses:
       200:
         body:
           application/json:
-            schema: !include responses/get-products-200.schema.json
+            type: !include responses/get-products-200.schema.json
             example: !include responses/get-products-200.example.json
   /barcodes:
-    displayName: Get products from barcodes Id
     type: general-types
     post:
       displayName: POST_product_details_barcode_list
       description: |
         NEEDS REFACTORING - Should be /id post, and no query parameters
-        Post a list of barcodes to get a list of products back
+        Post a list of barcodes to get a list of products back with optional filters.
       securedBy: basic
       is: [with-common-error-responses-json]
       queryParameters:
-        stroke:
-          displayName: Stroke number
-          description: Stroke number of the product
-          required: false
+        stroke?:
+          displayName: stroke filter
+          description: stroke number to filter by
+          type: string
           example: "12234"
+        replenishmentMethod?:
+          description: filter by replenishment method
           type: string
-        colourCode:
-          displayName: colour Code
-          description: Unique code of the colour
-          required: false
+          enum: ["outlet", "mainchain"]
+          example: "outlet"
+        colourCode?:
+          displayName: Colour Code
+          description: Colour code of the product
+          type: string
           example: "Y0"
-          type: string
       body:
         application/json:
-          schema: !include requests/request-details-products-barcodes.schema.json
+          type: !include requests/request-details-products-barcodes.schema.json
           example: !include requests/request-details-products-barcodes.example.json
       responses:
         200:
           body:
             application/json:
-              schema: !include responses/get-products-200.schema.json
+              type: !include responses/get-products-200.schema.json
               example: !include responses/get-products-200.example.json
   /item:
-    displayName: TACTICAL - Get products from hierarchy level 8 values
     type: general-types
     post:
-      displayName: POST_product_details_hierarchy_level_8_list
+      (deprecate): Rename to /hierarchyLevel8Values
+      displayName: POST_product_details_hierarchy_level_8_listings
       description: |
-        REMOV - should use /listings
-        Post a list of hierarchy level 8 values to get a list of products back
+        TO BE REFACTORED - should return basic product.
+        Post a list of hierarchy level 8 values to get a list of product listings back.
+        With optional filters available.
       securedBy: basic
-      is: [with-common-error-responses-json]
+      is: [with-common-error-responses-json, with-paging]
       queryParameters:
-        page:
-          displayName: Page number
-          description: Page to be retrieved
-          type: number
-          required: false
-          example: 0
-        size:
-          displayName: Page size
-          description: Page size of page to be retrieved
-          type: number
-          required: false
-          example: 7
-        stroke:
-          displayName: Stroke number
-          description: Stroke number of the product
-          required: false
-          example: "12234"
+        stroke?:
+          displayName: stroke filter
+          description: stroke number to filter by
           type: string
+          example: "12234"
+        replenishmentMethod?:
+          description: filter by replenishment method
+          type: string
+          enum: ["outlet", "mainchain"]
+          example: "outlet"
       body:
         application/json:
-          schema: !include requests/request-post-hierarchy-level-8-values.schema.json
+          type: !include requests/request-post-hierarchy-level-8-values.schema.json
           example: !include requests/request-post-hierarchy-level-8-values.example.json
       responses:
         200:
           body:
             application/json:
-              schema: !include responses/get-products-listings-paging-200.schema.json
+              type: !include responses/get-products-listings-paging-200.schema.json
               example: !include responses/get-products-listings-paging-200.example.json
 /search:
   description: listing of products matching regex from query parameters
   type: general-types
   get:
+    (deprecate): In the future this will be removed.
     displayName: GET_products_search_regex
-    description: This will return a collection list of all the products that contain a match from the regex
+    description: This will return a with-paging listing of all the products that contain a match from the regex
     queryParameters:
-        productDescriptions:
-          displayName: Product name
-          description: Partial/Full name of product set in SAP
-          type: string
-          required: false
-          example: "cake"
-        productId:
-          displayName: Product Id
-          description: Unique Product Id
-          type: string
-          required: false
-          example: "234"
-        barcodes:
-          displayName: Barcode
-          description: Unique barcodes
-          type: string
-          required: false
-          example: "06478636"
-        strokeNumber:
-          displayName: Stroke Number
-          description: Stroke ID
-          type: string
-          required: false
-          example: "1136"
-        colourCode:
-          displayName: Colour Code
-          description: Colour code of the product
-          type: string
-          required: false
-          example: "Y0"
-        assortmentListType:
-          displayName: Assortment List Type
-          description: Defines whether the article is foods or Clothing&Home
-          type: string
-          required: false
-          example: "Foods"
-        status:
-          displayName: Status
-          description: Defines the state in the lifecycle of a product
-          type: string
-          required: false
-          example: "05"
-        page:
-          displayName: Page number
-          description: Page to be retrieved
-          type: number
-          required: false
-          example: 0
-        size:
-          displayName: Page size
-          description: Page size of page to be retrieved
-          type: number
-          required: false
-          example: 7
+      productId?:
+        displayName: Product Id
+        description: Unique Product Id
+        type: string
+        example: "0000244415634"
+      productDescription?:
+        displayName: Product name
+        description: Partial/Full name of product set in SAP
+        type: string
+        example: "cake"
+      barcode?:
+        displayName: Barcode
+        description: partial/full upc barcode
+        type: string
+        example: "06478636"
+      strokeNumber?:
+        displayName: Stroke Number
+        description: Stroke ID
+        type: string
+        example: "1136"
+      colourCode?:
+        displayName: Colour Code
+        description: Colour code of the product
+        type: string
+        example: "Y0"
+      assortmentListType?:
+        displayName: Assortment List Type
+        description: Defines whether the article is Foods, Outlet or Clothing and Home
+        type: string
+        example: "Foods"
+        enum: ["Foods", "ClothingAndHome", "Outlet"]
+      status?:
+        displayName: SAP product Status
+        description: Defines the state in the lifecycle of a product
+        type: string
+        example: "05"
+        enum: ["01","02","03","04","05","06","07","08"]
     securedBy: basic
-    is: [with-common-error-responses-json]
+    is: [with-common-error-responses-json, with-paging]
     responses:
       200:
         body:
           application/json:
-            schema: !include responses/get-products-listings-paging-200.schema.json
+            type: !include responses/get-products-listings-paging-200.schema.json
             example: !include responses/get-products-listings-paging-200.example.json
 
 /dataextract:
-  displayName: Extract_all_products
   description: Extracting all products
   type: general-types
   get:
@@ -533,60 +468,74 @@ traits: !include common/common-traits.yaml
       201:
         body:
           application/json:
-            schema: !include responses/get-dataextract-completed-response.schema.json
+            type: !include responses/get-dataextract-completed-response.schema.json
             example: !include responses/get-dataextract-completed-response.example.json
       202:
         body:
           application/json:
-            schema: !include responses/get-dataextract-inprogress-response.schema.json
+            type: !include responses/get-dataextract-inprogress-response.schema.json
             example: !include responses/get-dataextract-inprogress-response.example.json
-
-/dataextract/foods:
-  displayName: Extract_all_food_products
-  description: Extracting all food products using assortmentListType. This is the primary partition of product
-  type: general-types
-  get:
-    displayName: GET_all_food_products_extract
-    description: Getting all food products extract
-    securedBy: basic
-    is: [with-common-error-responses-json]
-    responses:
-      201:
-        body:
-          application/json:
-            schema: !include responses/get-dataextract-completed-response.schema.json
-            example: !include responses/get-dataextract-completed-response.example.json
-      202:
-        body:
-          application/json:
-            schema: !include responses/get-dataextract-inprogress-response.schema.json
-            example: !include responses/get-dataextract-inprogress-response.example.json
-
-/dataextract/candh:
-  displayName: Extract_all_clothing_and_home_products
-  description: Extracting all C&H products using assortmentListType. This is the primary partition of product
-  type: general-types
-  get:
-    displayName: GET_all_clothing_and_home_products_extract
-    description: Getting all C&H products extract
-    securedBy: basic
-    is: [with-common-error-responses-json]
-    responses:
-      201:
-        body:
-          application/json:
-            schema: !include responses/get-dataextract-completed-response.schema.json
-            example: !include responses/get-dataextract-completed-response.example.json
-      202:
-        body:
-          application/json:
-            schema: !include responses/get-dataextract-inprogress-response.schema.json
-            example: !include responses/get-dataextract-inprogress-response.example.json
+  /foods:
+    description: Extracting all food products using assortmentListType. This is the primary partition of product.
+    type: general-types
+    get:
+      displayName: GET_all_food_products_extract
+      description: Getting all food products extract
+      securedBy: basic
+      is: [with-common-error-responses-json]
+      responses:
+        201:
+          body:
+            application/json:
+              type: !include responses/get-dataextract-completed-response.schema.json
+              example: !include responses/get-dataextract-completed-response.example.json
+        202:
+          body:
+            application/json:
+              type: !include responses/get-dataextract-inprogress-response.schema.json
+              example: !include responses/get-dataextract-inprogress-response.example.json
+  /candh:
+    description: Extracting all C&H products using assortmentListType. This is the primary partition of product.
+    type: general-types
+    get:
+      displayName: GET_all_clothing_and_home_products_extract
+      description: Getting all C&H products extract
+      securedBy: basic
+      is: [with-common-error-responses-json]
+      responses:
+        201:
+          body:
+            application/json:
+              type: !include responses/get-dataextract-completed-response.schema.json
+              example: !include responses/get-dataextract-completed-response.example.json
+        202:
+          body:
+            application/json:
+              type: !include responses/get-dataextract-inprogress-response.schema.json
+              example: !include responses/get-dataextract-inprogress-response.example.json
+  /boms:
+    description: Extracting all Products with a BOM in the BOM view.
+    type: general-types
+    get:
+      displayName: GET_all_bom_products_extract
+      description: Getting all BOM products extract
+      securedBy: basic
+      is: [with-common-error-responses-json]
+      responses:
+        201:
+          body:
+            application/json:
+              type: !include responses/get-dataextract-completed-response.schema.json
+              example: !include responses/get-dataextract-completed-response.example.json
+        202:
+          body:
+            application/json:
+              type: !include responses/get-dataextract-inprogress-response.schema.json
+              example: !include responses/get-dataextract-inprogress-response.example.json
 
 /context/dataextract/supplyChainMethod:
-  displayName: Extract_all_products_supplyChain_methods
   description: |
-    NEEDS Refactoring as part of Supply Chain Domain
+    NEEDS Refactoring as part of Supply Chain Domain.
     Extracting all products supplyChain methods
   type: general-types
   get:
@@ -598,10 +547,10 @@ traits: !include common/common-traits.yaml
       201:
         body:
           application/json:
-            schema: !include responses/get-dataextract-completed-response.schema.json
+            type: !include responses/get-dataextract-completed-response.schema.json
             example: !include responses/get-dataextract-completed-response.example.json
       202:
         body:
           application/json:
-            schema: !include responses/get-dataextract-inprogress-response.schema.json
+            type: !include responses/get-dataextract-inprogress-response.schema.json
             example: !include responses/get-dataextract-inprogress-response.example.json

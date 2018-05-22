@@ -56,6 +56,7 @@ import static java.util.Collections.emptyList;
 import static java.util.Optional.of;
 import static org.apache.commons.lang3.StringUtils.isBlank;
 import static org.apache.commons.lang3.StringUtils.isNotBlank;
+import static org.springframework.util.StringUtils.isEmpty;
 
 @Component
 public class I0016UpdateParser {
@@ -99,8 +100,8 @@ public class I0016UpdateParser {
             final Customs customs = createCustoms(article);
             final ProductRestrictions productRestrictions = createProductRestrictions(article);
             final ProductSeason productSeason = createSeason(article);
-            final ProductGroups productGroups = createProductGroups(article);
-            final StoreDisplaySales storeDisplaySales = createStoreDisplaySales(article);
+            final ProductGroups productGroups = createProductGroups(message, article);
+            final StoreDisplaySales storeDisplaySales = createStoreDisplaySales(message, article);
             final FreshChilled freshChilled = createFreshChilled(article);
             final List<Colour> colourList = createColour(article);
             final LegacySize legacySize = createLegacySize(article);
@@ -160,16 +161,16 @@ public class I0016UpdateParser {
         return ageRestriction;
     }
 
-    private ProductGroups createProductGroups(final I0016Message.Article article) {
-        ProductGroups productGroups = null;
+    private ProductGroups createProductGroups(final I0016Message message, final I0016Message.Article article) {
+        ProductGroups productGroups = new ProductGroups();
 
         final OrderType parsedOrderType = parseOrderType(article.getOrderType());
 
-        if (parsedOrderType != null) {
-            productGroups = new ProductGroups();
-            productGroups.setOrder(parsedOrderType);
-        }
+        productGroups.setOrder(parsedOrderType);
+        productGroups.setHospOrderingGrpID(message.getPayload().getArticleHeader().getHospOrderingGrpID());
+//        if (parsedOrderType != null) {
 
+//        }
 
         return productGroups;
     }
@@ -184,24 +185,64 @@ public class I0016UpdateParser {
         return mappedOrderType != null ? mappedOrderType : OrderType.NOT_DEFINED;
     }
 
-    private StoreDisplaySales createStoreDisplaySales(final I0016Message.Article article) {
-        final DisplayMethod parsedDisplayMethod = parseDisplayMethod(article.getDisplayMethod());
-
-        if (parsedDisplayMethod == null) {
-            return null;
-        }
+	/**
+	 * Create storeDisplaySales object. Try to add hospStkMoveType.
+	 * Parse display method.
+	 * If there is a value, set it and then attempt to find values for coupon and service warranty.
+	 *
+	 * @param message
+	 * 		needed for hospStk value.
+	 * @param article
+	 * 		contains the raw values for store display sales attributes.
+	 * @return empty object or populated object
+	 */
+    private StoreDisplaySales createStoreDisplaySales(final I0016Message message, final I0016Message.Article article) {
 
         final StoreDisplaySales storeDisplaySales = new StoreDisplaySales();
-        storeDisplaySales.setDisplayMethod(parsedDisplayMethod);
-        if (notEmptyCollection(article.getPosList())) {
-            for (I0016Message.Pos pos : article.getPosList()) {
-                if (checkPosSegmentUK(pos.getSalesOrg(), pos.getDistrributionChannel())) {
-                    storeDisplaySales.setCouponAccepted(isCouponAccepted(pos.getCouponAcceptInd()));
-                    storeDisplaySales.setServiceWarranty(isServiceWarranty(pos.getServiceWarranty()));
+        storeDisplaySales.setHospStkMovementType(parseHospStkType(message));
+
+        final DisplayMethod parsedDisplayMethod = parseDisplayMethod(article.getDisplayMethod());
+
+        if (parsedDisplayMethod != null) {
+            storeDisplaySales.setDisplayMethod(parsedDisplayMethod);
+            if (notEmptyCollection(article.getPosList())) {
+                for (I0016Message.Pos pos : article.getPosList()) {
+                    if (checkPosSegmentUK(pos.getSalesOrg(), pos.getDistrributionChannel())) {
+                        storeDisplaySales.setCouponAccepted(isCouponAccepted(pos.getCouponAcceptInd()));
+                        storeDisplaySales.setServiceWarranty(isServiceWarranty(pos.getServiceWarranty()));
+                    }
                 }
             }
         }
         return storeDisplaySales;
+    }
+
+    /**
+     *
+     * <p>If there is no xml value or it's empty, return null.
+     * If xml matches valid value return the corresponding HospStkMoveType.
+     * If there is value that doesn't match, return NotDefined.
+     * </p>
+     *
+     * @param message contains article header and hosp stock type
+     * @return null or HospStkMoveType
+     */
+    private StoreDisplaySales.HospStkMoveType parseHospStkType(final I0016Message message) {
+        final String xmlHospType = message.getPayload().getArticleHeader().getHospStkMovementType();
+
+        if (xmlHospType == null || isEmpty(xmlHospType)) {
+            return null;
+        }
+
+        // automatic and manual has been taken from the schema.
+        switch (xmlHospType.toUpperCase()) {
+            case "AUTOMATIC" :
+                return StoreDisplaySales.HospStkMoveType.AUTOMATIC;
+            case "MANUAL" :
+                return StoreDisplaySales.HospStkMoveType.MANUAL;
+            default:
+                return StoreDisplaySales.HospStkMoveType.NOT_DEFINED;
+        }
     }
 
     private DisplayMethod parseDisplayMethod(String displayMethod) {
@@ -629,7 +670,7 @@ public class I0016UpdateParser {
 
                         final Version.ComparativePricing comparativePricing = new Version.ComparativePricing();
 
-                        comparativePricing.setValue(convertToDouble(trimField(article.getNetContents())));
+                        comparativePricing.setValue(convertToDouble(trimField(article.getCompPriceUnit())));
 
                         comparativePricing.setUnitsOfComparison(article.getContentUnitISO());
                         version.setComparativePricing(comparativePricing);

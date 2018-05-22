@@ -95,11 +95,11 @@ public class ProductController {
 	public ResponseEntity<ProductWithBom> getBillOfMaterialByProductId(@PathVariable final String productId) {
 		return new ResponseEntity<>(productService.getBomByProductId(productId), HttpStatus.OK);
 	}
+
 	/**
 	 * Search Product.
 	 * @return {@link ProductList}
 	 */
-
 	@RequestMapping(value = "/v1/search", method = RequestMethod.GET, produces = "application/json")
 	@ApiImplicitParams({
 			@ApiImplicitParam(name = "page", dataType = "integer", paramType = "query",

@@ -274,7 +274,7 @@
       ],
       "storeDisplaySales":{
         "displayMethod":"Unit",
-        "hospStkMovementType":"manual",
+        "hospStkMovementType":"Manual",
         "couponAccepted": true,
         "serviceWarranty": true
       },
@@ -530,7 +530,7 @@
         "displayMethod": "DisplayPack",
         "couponAccepted": true,
         "serviceWarranty": true,
-        "hospStkMovementType":"manual"
+        "hospStkMovementType":"Manual"
       },
       "freshChilled": {
         "tillcard": true,
