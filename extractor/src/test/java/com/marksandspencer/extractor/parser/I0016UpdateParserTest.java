@@ -2133,7 +2133,7 @@ public class I0016UpdateParserTest {
 	@Test
 	public void setValidHospStkMoveInStoreDispSales() {
 		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
-		sapMessage.getPayload().getArticleHeader().setHospStkMovementType("automatic");
+		sapMessage.getPayload().getArticleHeader().setHospStkMovementType(ProductConstants.HOSP_STK_MOVE_TYPE_CODE_AUTOMATIC);
 
 		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
 		assertEquals(StoreDisplaySales.HospStkMoveType.AUTOMATIC, resultProductList.get(0).getStoreDisplaySales().getHospStkMovementType());
@@ -2145,7 +2145,7 @@ public class I0016UpdateParserTest {
 		sapMessage.getPayload().getArticleHeader().setHospStkMovementType("faulty");
 
 		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
-		assertEquals(StoreDisplaySales.HospStkMoveType.NOT_DEFINED, resultProductList.get(0).getStoreDisplaySales().getHospStkMovementType());
+		assertNull(resultProductList.get(0).getStoreDisplaySales().getHospStkMovementType());
 	}
 
 	@Test
