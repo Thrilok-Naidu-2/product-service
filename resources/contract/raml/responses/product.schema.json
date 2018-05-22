@@ -970,6 +970,25 @@
             }
           }
         },
+        "bom": {
+          "type": "object",
+          "properties": {
+            "bomProductId": {
+              "$ref": "#/definitions/product/definitions/bomProductId"
+            },
+            "quantity": {
+              "$ref": "#/definitions/product/definitions/quantity"
+            },
+            "unitQuantity": {
+              "$ref": "#/definitions/product/definitions/unitQuantity"
+            }
+          },
+          "required": [
+            "bomProductId",
+            "quantity",
+            "unitQuantity"
+          ]
+        },
         "bomProductId": {
           "description": "Unique identifier of the BOM product. Mapping I0016/ArticleHeader/Article/BOM/BOMComponentArtNo ",
           "type": "string",
@@ -1127,25 +1146,6 @@
         "hierarchies"
       ]
     },
-    "bom": {
-      "type": "object",
-      "properties": {
-        "bomProductId": {
-          "$ref": "#/definitions/product/definitions/bomProductId"
-        },
-        "quantity": {
-          "$ref": "#/definitions/product/definitions/quantity"
-        },
-        "unitQuantity": {
-          "$ref": "#/definitions/product/definitions/unitQuantity"
-        }
-      },
-      "required": [
-        "bomProductId",
-        "quantity",
-        "unitQuantity"
-      ]
-    },
     "bomView": {
       "type": "object",
       "properties": {
@@ -1156,7 +1156,7 @@
           "type": "array",
           "minItems": 1,
           "items": {
-            "$ref": "#/properties/bom"
+            "$ref": "#/definitions/product/definitions/bom"
           }
         }
       },
