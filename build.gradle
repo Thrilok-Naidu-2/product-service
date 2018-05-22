@@ -52,6 +52,7 @@ plugins {
     id "java"
     id "com.bmuschko.docker-remote-api" version "3.0.5"
     id "com.bmuschko.docker-java-application" version "3.0.11"
+    id "com.moowork.node" version "1.2.0"
 }
 
 
@@ -173,9 +174,48 @@ configure(subprojects.findAll {it.name in ["extractor","webservice","dataextract
         acceptanceTest {
             systemProperties = System.properties
         }
-        
+
         // not all java apps
         integrationTest {
             systemProperties = System.properties
         }
+}
+
+configure(subprojects.findAll {it.name in ["webservice","dataextract","dataextract-supplychain"]}) {
+    apply plugin: "com.moowork.node"
+
+    dependencies {
+        compile "org.raml:raml-parser-2:1.0.9"
+    }
+
+    npm_install{
+        copy {
+            from '../api-console/deref.js'
+            into '/'
+        }
+        copy {
+            from '../api-console/package.json'
+            into '/'
+        }
+    }
+
+    task derefSchema(type: NodeTask) {
+        copy {
+            from '../resources/contract/raml/'
+            into '../resources/contract/raml-deref/'
+        }
+        script = file('deref.js')
+        args = ['../resources/contract/raml-deref/']
+    }
+
+    task cleanDerefFiles(type: Delete){
+        delete '../resources/contract/raml-deref/'
+        delete '/deref.js'
+        delete '/package.json'
+
+    }
+
+    derefSchema.dependsOn npmInstall
+    processResources.dependsOn derefSchema
+    acceptanceTest.finalizedBy(cleanDerefFiles)
 }

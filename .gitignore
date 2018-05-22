@@ -58,3 +58,16 @@ jmeter/.gradle
 /extractor-packs/src/main/resources/application-credentials.yml
 /webservice-packs/src/main/resources/application-credentials.yml
 /gradle.properties
+/webservice/node_modules
+/webservice/deref.js
+/webservice/package.json
+/webservice/package-lock.json
+/dataextract/package-lock.json
+/dataextract/node_modules
+/dataextract/deref.js
+/dataextract/package.json
+/dataextract-supplychain/node_modules
+/dataextract-supplychain/deref.js
+/dataextract-supplychain/package.json
+/dataextract-supplychain/package-lock.json
+/resources/contract/raml-deref
