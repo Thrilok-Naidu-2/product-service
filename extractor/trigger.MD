@@ -30,7 +30,7 @@
 * trigger stack test
 * trigger acceptance tests in pipeline
 * triggering build
-* triggering build for staging
+* triggering build for staging 
 * triggering build for Dev
 * retriggering build in dev
 * to redeploy on dev
