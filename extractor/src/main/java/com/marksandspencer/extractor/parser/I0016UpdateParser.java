@@ -221,7 +221,7 @@ public class I0016UpdateParser {
      *
      * <p>If there is no xml value or it's empty, return null.
      * If xml matches valid value return the corresponding HospStkMoveType.
-     * If there is value that doesn't match, return NotDefined.
+     * If there is value that doesn't match, ignore the field.
      * </p>
      *
      * @param message contains article header and hosp stock type
@@ -236,12 +236,12 @@ public class I0016UpdateParser {
 
         // automatic and manual has been taken from the schema.
         switch (xmlHospType.toUpperCase()) {
-            case "AUTOMATIC" :
+            case ProductConstants.HOSP_STK_MOVE_TYPE_CODE_AUTOMATIC :
                 return StoreDisplaySales.HospStkMoveType.AUTOMATIC;
-            case "MANUAL" :
+            case ProductConstants.HOSP_STK_MOVE_TYPE_CODE_MANUAL :
                 return StoreDisplaySales.HospStkMoveType.MANUAL;
             default:
-                return StoreDisplaySales.HospStkMoveType.NOT_DEFINED;
+                return null;
         }
     }
 

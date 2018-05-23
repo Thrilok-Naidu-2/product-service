@@ -831,7 +831,7 @@
               "type": "boolean"
             },
             "hospStkMovementType": {
-              "description": "This defines whether the hospitality stock movement is manual via a HTT, or automatic through a recipe. The Values are ‘manual’ / ‘automatic’. Mapped from I0016/ArticleHeader/HospStkMovementType",
+              "description": "This defines whether the hospitality stock movement is manual via a HTT, or automatic through a recipe. The Values are ‘manual’ / ‘automatic’. Mapping ‘S’ –Automatic, ‘G’ - Manual, else drop the field. Mapped from I0016/ArticleHeader/HospStkMovementType",
               "type": "string",
               "enum": [
                 "Manual",
@@ -969,6 +969,25 @@
               "type": "boolean"
             }
           }
+        },
+        "bom": {
+          "type": "object",
+          "properties": {
+            "bomProductId": {
+              "$ref": "#/definitions/product/definitions/bomProductId"
+            },
+            "quantity": {
+              "$ref": "#/definitions/product/definitions/quantity"
+            },
+            "unitQuantity": {
+              "$ref": "#/definitions/product/definitions/unitQuantity"
+            }
+          },
+          "required": [
+            "bomProductId",
+            "quantity",
+            "unitQuantity"
+          ]
         },
         "bomProductId": {
           "description": "Unique identifier of the BOM product. Mapping I0016/ArticleHeader/Article/BOM/BOMComponentArtNo ",
@@ -1127,25 +1146,6 @@
         "hierarchies"
       ]
     },
-    "bom": {
-      "type": "object",
-      "properties": {
-        "bomProductId": {
-          "$ref": "#/definitions/product/definitions/bomProductId"
-        },
-        "quantity": {
-          "$ref": "#/definitions/product/definitions/quantity"
-        },
-        "unitQuantity": {
-          "$ref": "#/definitions/product/definitions/unitQuantity"
-        }
-      },
-      "required": [
-        "bomProductId",
-        "quantity",
-        "unitQuantity"
-      ]
-    },
     "bomView": {
       "type": "object",
       "properties": {
@@ -1156,7 +1156,7 @@
           "type": "array",
           "minItems": 1,
           "items": {
-            "$ref": "#/properties/bom"
+            "$ref": "#/definitions/product/definitions/bom"
           }
         }
       },
