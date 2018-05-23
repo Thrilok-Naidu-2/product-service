@@ -223,7 +223,7 @@ storage:
       candhExtract:
         containerName: dev-productextracts
       bomExtract:
-              containerName: dev-productextracts
+        containerName: dev-productbomextracts
 security:
   azureConn: true
 
