@@ -434,7 +434,7 @@
 				"type": "object",
 				"properties": {
 					"country": {
-						"description": "Planned country for product - ISO 2 character standard. Mapped from I0016/ArticleHeader/Article/Site/Site where Z102 to GB, Z106 to IE, Z113 to FR, Z117 to NL, Z139 to BE. This is equivalent to M35, therefore any M35 chnages need to update this as well. Only sites starting with Z1 should be defined as countries, any other sites  numbers should be dropped",
+						"description": "Planned country for product - ISO 2 character standard. Mapped from I0016/ArticleHeader/Article/Site/Site where Z102 to GB, Z106 to IE, Z113 to FR, Z117 to NL, Z139 to BE. This is equivalent to M35, therefore any M35 changes need to update this as well. Only sites starting with Z1 and Distribution Channel = 01 in M035 should be defined as countries, any other sites  numbers should be dropped",
 						"type": "string",
 						"minLength": 2,
 						"maxLength": 2,
@@ -639,7 +639,7 @@
 					"type": "boolean"
 				},
 				"hospStkMovementType": {
-					"description": "This defines whether the hospitality stock movement is manual via a HTT, or automatic through a recipe. The Values are ‘manual’ / ‘automatic’. Mapped from I0016/ArticleHeader/HospStkMovementType",
+					"description": "This defines whether the hospitality stock movement is manual via a HTT, or automatic through a recipe. The Values are ‘manual’ / ‘automatic’. Mapping ‘S’ –Automatic, ‘G’ - Manual, else drop the field\r\nMapped from I0016/ArticleHeader/HospStkMovementType",
 					"type": "string",
 					"enum": [
 						"manual",

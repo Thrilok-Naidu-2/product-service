@@ -17,7 +17,7 @@ public interface ProductRepository extends MongoRepository<Product, String> {
 
 	Page<Product> findByAssortmentListTypeIn(Collection<ProductEnums.AssortmentListType> assortmentListType, Pageable pageable);
 
-	Page<ProductWithBom> findByProductIdNotNull(Pageable pageable);
+	Page<ProductWithBom> findByBomsNotNull(Pageable pageable);
 
 	long countByAssortmentListType(ProductEnums.AssortmentListType assortmentListType);
 
