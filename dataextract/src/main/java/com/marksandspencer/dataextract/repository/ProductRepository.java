@@ -6,6 +6,7 @@ import com.marksandspencer.dataextract.domain.projections.ProductWithBom;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.mongodb.repository.MongoRepository;
+import org.springframework.data.mongodb.repository.Query;
 import org.springframework.stereotype.Repository;
 
 import java.util.Collection;
@@ -17,7 +18,7 @@ public interface ProductRepository extends MongoRepository<Product, String> {
 
 	Page<Product> findByAssortmentListTypeIn(Collection<ProductEnums.AssortmentListType> assortmentListType, Pageable pageable);
 
-	Page<ProductWithBom> findByProductIdNotNull(Pageable pageable);
+	Page<ProductWithBom> findByBomsNotNull(Pageable pageable);
 
 	long countByAssortmentListType(ProductEnums.AssortmentListType assortmentListType);
 
