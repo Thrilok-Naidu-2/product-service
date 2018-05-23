@@ -19,9 +19,7 @@ import com.marksandspencer.extractor.repository.referencedata.ColourRepository;
 import com.marksandspencer.extractor.repository.referencedata.PrimarySizeRepository;
 import com.marksandspencer.extractor.repository.referencedata.SecondarySizeRepository;
 import com.marksandspencer.utils.files.FileUtils;
-import com.netflix.hystrix.Hystrix;
 import org.junit.After;
-import org.junit.AfterClass;
 import org.junit.BeforeClass;
 import org.junit.ClassRule;
 import org.junit.Test;
@@ -177,11 +175,6 @@ public class MessageProcessingAcceptanceTest {
         primarySizeRepository.delete(primarySizeRepository.findAll());
         secondarySizeRepository.delete(secondarySizeRepository.findAll());
 
-    }
-
-    @AfterClass
-    public static void tearDownAfterClass() {
-        Hystrix.reset();
     }
 
     @Test
