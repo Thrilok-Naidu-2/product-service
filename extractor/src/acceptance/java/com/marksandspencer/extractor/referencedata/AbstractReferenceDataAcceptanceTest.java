@@ -8,10 +8,8 @@ import com.marksandspencer.extractor.mq.MqListener;
 import com.marksandspencer.utils.files.FileUtils;
 import com.marksandspencer.utils.middleware.domain.M030;
 import com.marksandspencer.utils.middleware.service.M030Service;
-import com.netflix.hystrix.Hystrix;
 import org.apache.activemq.artemis.core.server.embedded.EmbeddedActiveMQ;
 import org.junit.After;
-import org.junit.AfterClass;
 import org.junit.Before;
 import org.junit.runner.RunWith;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -89,12 +87,6 @@ public abstract class AbstractReferenceDataAcceptanceTest<T extends ProductRefer
         mqListener.removeFinishedCallback(mqMessageFinishedCallback);
         resetMqMessages();
     }
-
-    @AfterClass
-    public static void tearDownAfterClass() {
-        Hystrix.reset();
-    }
-
 
     protected void sendAndProcessMqMessage(String messageFile) throws Exception {
         String fileContent = FileUtils.readFile(messageFile);

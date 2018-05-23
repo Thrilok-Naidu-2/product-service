@@ -34,3 +34,4 @@
 * triggering build for Dev
 * retriggering build in dev
 * to redeploy on dev
+* to redeploy on dev as PR failed
