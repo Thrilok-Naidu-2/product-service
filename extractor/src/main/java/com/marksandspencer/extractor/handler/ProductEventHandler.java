@@ -1,5 +1,6 @@
 package com.marksandspencer.extractor.handler;
 
+import com.marksandspencer.common.service.ChangeTypeEnums;
 import com.marksandspencer.common.service.EventEnums;
 import com.marksandspencer.common.service.EventTrigger;
 import com.marksandspencer.common.service.EventMetaData;
@@ -38,9 +39,9 @@ public class ProductEventHandler {
 
     private static final String STATUS = "status";
 
-    private static final String PRODUCT_CATEGORY = "productCategory";
+    private static final String PRODUCT_CATEGORY = "productType";
 
-    private static final List<String> EVENT_CHANGE_ATTRIBUTES = Arrays.asList(STATUS, PRODUCT_CATEGORY);
+    private static final List<String> EVENT_CHANGE_ATTRIBUTES = Arrays.asList(STATUS, PRODUCT_CATEGORY);   //TODO move to feature Toggle
 
 
     @Value("${eventhub.sendEvents}")
@@ -61,17 +62,19 @@ public class ProductEventHandler {
     public void process(final Product product, final Product existingProduct) {
         if (sendStatusChangeEvents || sendAttributeChangeEvents) {
             Map<String, String> changedAttributesMap = getChangedAttributes(product, existingProduct);
-            Map<String, String> statusChangeMap = new HashMap<String, String>(1);
-            statusChangeMap.put(STATUS, changedAttributesMap.get(STATUS));
-            changedAttributesMap.entrySet().removeIf(entry -> entry.getKey().equals(STATUS));
+            if (changedAttributesMap.size() > 0) {
+                Map<String, String> statusChangeMap = new HashMap<String, String>(1);
+                statusChangeMap.put(STATUS, changedAttributesMap.get(STATUS));
+                changedAttributesMap.entrySet().removeIf(entry -> entry.getKey().equals(STATUS));
 
-            // TODO - we need to have a feature toggle to decide what events to fire to replace below logic
-            if (statusChangeMap.containsKey(STATUS) && statusChangeMap.get(STATUS).equals("05") && sendStatusChangeEvents) {
-                emitUpdateEvent(product, buildUpdateEvent(product, statusChangeMap));
-                changedAttributesMap.remove(STATUS);
-            }
-            if (changedAttributesMap.size() > 0 && sendAttributeChangeEvents) {
-                emitUpdateEvent(product, buildUpdateEvent(product, changedAttributesMap));
+                // TODO - we need to have a feature toggle to decide what events to fire to replace below logic
+                if (statusChangeMap.containsKey(STATUS) && statusChangeMap.get(STATUS).equals("05") && sendStatusChangeEvents) {
+                    emitUpdateEvent(product, buildUpdateEvent(product, statusChangeMap));
+                    changedAttributesMap.remove(STATUS);
+                }
+                if (changedAttributesMap.size() > 0 && sendAttributeChangeEvents) {
+                    emitUpdateEvent(product, buildUpdateEvent(product, changedAttributesMap));
+                }
             }
         }
 
@@ -118,7 +121,7 @@ public class ProductEventHandler {
             } else if (product.getAssortmentListType().equals(ProductEnums.AssortmentListType.FOODS)) {
                 eventType = EventEnums.PRODUCT_FOODS.value();
             }
-            eventHubService.sendUpdateEvent(eventMetaData, eventType);
+            eventHubService.sendEvent(eventMetaData, eventType, ChangeTypeEnums.UPDATE);
 
         } catch (Exception e) {
             logger.error("Error Thrown in Event Hub " + e.getMessage());

@@ -9,7 +9,6 @@ import com.netflix.hystrix.Hystrix;
 import org.junit.AfterClass;
 import org.junit.BeforeClass;
 import org.junit.ClassRule;
-import org.junit.Ignore;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -86,7 +85,7 @@ public class ProductUpdateEventAcceptanceTest {
         putMessageOnKafka(topic, messageForProdUpdate);
         listener.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
         Thread.sleep(500);
-        verify(eventHubService).sendUpdateEvent(anyObject(),anyString());
+        verify(eventHubService).sendEvent(anyObject(), anyString(), anyObject());
     }
 
     @Test

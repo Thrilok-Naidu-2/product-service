@@ -22,7 +22,7 @@ public class ProductUpdateHandler {
     private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
     @Value("${eventhub.sendEvents}")
-    private boolean sendEvents;   //TODO - this will nolonger just be a boolean, we want some king of Togglz switch with at least 2 switches. one for attribute changes and one for status changes
+    private boolean sendEvents;
 
     @Autowired
     private ProductRepository productRepository;

@@ -41,27 +41,20 @@ public class ProductUpdateHandlerTest {
         productUpdateHandler.setProductRepository(productRepository);
         setField(productUpdateHandler, "sendEvents", true);
         productEventHandler.setEventHubService(eventHubService);
+        setField(productEventHandler, "sendStatusChangeEvents", true);
+        setField(productEventHandler, "sendAttributeChangeEvents", true);
         productUpdateHandler.setProductEventHandler(productEventHandler);
 
     }
 
     @Test
-    public void testHandlerIfProductIsUpdatedInDb() throws Exception {
+    public void testHandlerIfProductIsUpdatedInDbAndEventIsEmitted() throws Exception {
         setField(productEventHandler , BASE_URL , URL);
         productUpdateHandler.saveProduct(PRODUCT_UPDATED, PRODUCT);
-
+        verify(eventHubService , times(2)).sendEvent(anyObject(), anyString(), anyObject());
         verify(productRepository , times(1)).save(PRODUCT_UPDATED);
     }
 
-    @Test
-    public void testHandlerIfEventIsEmitted() throws Exception {
-        setField(productEventHandler, BASE_URL, URL);
-        productUpdateHandler.saveProduct(PRODUCT_UPDATED, PRODUCT);
-
-        verify(eventHubService , times(1)).sendUpdateEvent(anyObject(), anyString());
-        verify(productRepository , times(1)).save(PRODUCT_UPDATED);
-
-    }
 
     @Test
     public void testHandlerIfNoEventIsEmittedWhenValuesAreNotChanged() throws Exception {
@@ -72,5 +65,6 @@ public class ProductUpdateHandlerTest {
         verify(productRepository , never()).save(PRODUCT_UPDATED);
 
     }
+
 
 }

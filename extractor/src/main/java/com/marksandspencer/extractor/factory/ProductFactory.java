@@ -24,7 +24,7 @@ public class ProductFactory {
         final Product product = new Product();
         product.setProductId("000000021200085999");
         product.setParentProductId("000000000021200085");
-        product.setProductType(ProductEnums.ProductType.HARD_GOODS);
+        product.setProductType(ProductEnums.ProductType.FASHION);
         product.setMerchandiseCat("A51020102");
         product.setStatus("05");
         product.setHierarchyLevel8("F8-1123");
