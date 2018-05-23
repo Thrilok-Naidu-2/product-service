@@ -73,7 +73,7 @@ public class ProductControllerTest {
 
 	private static final String DETAILS_PATH = PRODUCT_SERVICE_PATH + "details";
 
-	public static final String DETAILS_HEIRARCHYLEVEL8_VALUES_PATH = DETAILS_PATH + "/hierarchyLevel8Values";
+	public static final String DETAILS_HIERARCHYLEVEL8_VALUES_PATH = DETAILS_PATH + "/hierarchyLevel8Values";
 
 	private static final String IDS_PATH = PRODUCT_SERVICE_PATH + "ids";
 
@@ -1018,7 +1018,7 @@ public class ProductControllerTest {
 				.queryParam(PARAMETER_PAGE_SIZE, PAGE_SIZE)
 				.body(JSON_HIERARCHY_LEVEL_8_LIST_START + HIERARCHY_LEVEL_8_1 + JSON_LIST_SEPARATOR + HIERARCHY_LEVEL_8_2 + JSON_LIST_OBJECT_END)
 				.when()
-				.post(DETAILS_HEIRARCHYLEVEL8_VALUES_PATH)
+				.post(DETAILS_HIERARCHYLEVEL8_VALUES_PATH)
 				.then()
 				.statusCode(SC_OK)
 				.body(matchesJsonSchemaInClasspath(GET_PRODUCTS_LISTING_200_SCHEMA_JSON));
@@ -1035,7 +1035,7 @@ public class ProductControllerTest {
 				.queryParam(PARAMETER_PAGE_SIZE, PAGE_SIZE)
 				.body(HIERARCHY_XML)
 				.when()
-				.post(DETAILS_HEIRARCHYLEVEL8_VALUES_PATH)
+				.post(DETAILS_HIERARCHYLEVEL8_VALUES_PATH)
 				.then()
 				.statusCode(SC_UNSUPPORTED_MEDIA_TYPE);
 	}
@@ -1052,7 +1052,7 @@ public class ProductControllerTest {
 				.queryParam(PARAMETER_STROKE, STROKE)
 				.body(JSON_HIERARCHY_LEVEL_8_LIST_START + HIERARCHY_LEVEL_8_1 + JSON_LIST_SEPARATOR + HIERARCHY_LEVEL_8_2 + JSON_LIST_OBJECT_END)
 				.when()
-				.post(DETAILS_HEIRARCHYLEVEL8_VALUES_PATH)
+				.post(DETAILS_HIERARCHYLEVEL8_VALUES_PATH)
 				.then()
 				.statusCode(SC_OK)
 				.body(matchesJsonSchemaInClasspath(GET_PRODUCTS_LISTING_200_SCHEMA_JSON));
