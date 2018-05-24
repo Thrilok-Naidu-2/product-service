@@ -4,9 +4,6 @@ product:
 security:
   azureConn: false
   ignored: /metrics
-management:
-  security:
-    enabled: false
 spring.profiles.include: 'credentials'
 spring:
   data:
