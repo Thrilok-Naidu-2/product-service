@@ -187,7 +187,7 @@ storage:
       candhExtract:
         containerName: stage-productextracts
       bomExtract:
-        containerName: stage-productextracts
+        containerName: stage-productbomextracts
 security:
   azureConn: true
 
@@ -259,7 +259,7 @@ storage:
       candhExtract:
         containerName: prod-productextracts
       bomExtract:
-        containerName: prod-productextracts
+        containerName: prod-productbomextracts
 
 security:
   azureConn: true
