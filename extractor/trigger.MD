@@ -8,7 +8,7 @@
 * increased CPU to process load
 * altered cpu - 2
 * altered cpu - 2
-* altered memory - 4  
+* altered memory - 4   
 * dev cluster
 * altered memory
 * using free cluster
