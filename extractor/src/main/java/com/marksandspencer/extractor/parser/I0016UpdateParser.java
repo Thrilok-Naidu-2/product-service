@@ -861,7 +861,7 @@ public class I0016UpdateParser {
         return size;
     }
 
-    private void setPrimarySize(final Product.Size size, final String primSizeRange, String primSizeIndex, ProductEnums.ProductCategory productCategory, ProductEnums.AssortmentListType assortmentListType) {
+    private void setPrimarySize(final Product.Size size, final String primSizeRange, String primSizeIndex, final ProductEnums.ProductCategory productCategory, final ProductEnums.AssortmentListType assortmentListType) {
 
         if (isNotBlank(primSizeRange) && isNotBlank(primSizeIndex)) {
             com.marksandspencer.extractor.domain.persistence.referencedata.Size primarySizeRefData = referenceDataService.getPrimarySize(primSizeRange, primSizeIndex);
@@ -883,7 +883,7 @@ public class I0016UpdateParser {
 
     }
 
-    private boolean isSingleArticle(ProductEnums.ProductCategory productCategory, ProductEnums.AssortmentListType assortmentListType) {
+    private boolean isSingleArticle(final ProductEnums.ProductCategory productCategory, final ProductEnums.AssortmentListType assortmentListType) {
         return ProductEnums.ProductCategory.SINGLE_ART.equals(productCategory) && (ProductEnums.AssortmentListType.C_AND_H.equals(assortmentListType) || ProductEnums.AssortmentListType.OUTLET.equals(assortmentListType));
     }
 
