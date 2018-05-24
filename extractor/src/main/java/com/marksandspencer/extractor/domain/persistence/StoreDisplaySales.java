@@ -4,6 +4,7 @@ import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonValue;
+import com.marksandspencer.utils.logging.LoggingConstants;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 
@@ -25,6 +26,9 @@ public class StoreDisplaySales {
 
     @JsonProperty
     private boolean serviceWarranty;
+
+    @JsonProperty
+    private HospStkMoveType hospStkMovementType;
 
     public DisplayMethod getDisplayMethod() {
         return displayMethod;
@@ -50,6 +54,14 @@ public class StoreDisplaySales {
         this.serviceWarranty = serviceWarranty;
     }
 
+    public HospStkMoveType getHospStkMovementType() {
+        return hospStkMovementType;
+    }
+
+    public void setHospStkMovementType(final HospStkMoveType hospStkMovementType) {
+        this.hospStkMovementType = hospStkMovementType;
+    }
+
     @Override
     public boolean equals(final Object o) {
         if (this == o) {
@@ -66,6 +78,7 @@ public class StoreDisplaySales {
                 .append(displayMethod, storeDisplaySales.displayMethod)
                 .append(couponAccepted, storeDisplaySales.couponAccepted)
                 .append(serviceWarranty, storeDisplaySales.serviceWarranty)
+                .append(hospStkMovementType, hospStkMovementType)
                 .isEquals();
     }
 
@@ -75,6 +88,7 @@ public class StoreDisplaySales {
                 .append(displayMethod)
                 .append(couponAccepted)
                 .append(serviceWarranty)
+                .append(hospStkMovementType)
                 .toHashCode();
     }
 
@@ -84,13 +98,14 @@ public class StoreDisplaySales {
                 + "displayMethod='" + displayMethod + '\''
                 + "couponAccepted='" + couponAccepted + '\''
                 + "serviceWarranty='" + serviceWarranty + '\''
+                + "hospStkMovementType='" + hospStkMovementType + '\''
                 + '}';
     }
 
     public enum DisplayMethod {
         UNIT("Unit"),
         DISPLAY_PACK("DisplayPack"),
-        NOT_DEFINED("NotDefined");
+        NOT_DEFINED(LoggingConstants.STRING_NOT_DEFINED);
 
         private String value;
 
@@ -116,6 +131,53 @@ public class StoreDisplaySales {
         @JsonCreator
         public static DisplayMethod fromValue(final String value) {
             final DisplayMethod constant = CONSTANTS.get(value);
+            if (constant == null) {
+                throw new IllegalArgumentException(value);
+            } else {
+                return constant;
+            }
+        }
+
+        @Override
+        public String toString() {
+            return this.value;
+        }
+
+        @JsonValue
+        public String value() {
+            return this.value;
+        }
+    }
+
+    @JsonInclude(JsonInclude.Include.NON_DEFAULT)
+    public enum HospStkMoveType {
+        AUTOMATIC("Automatic"),
+        MANUAL("Manual");
+
+        private String value;
+
+        private static final Map<String, HospStkMoveType> CONSTANTS = new HashMap<String, HospStkMoveType>();
+
+        static {
+            for (HospStkMoveType c : values()) {
+                CONSTANTS.put(c.value, c);
+            }
+        }
+
+        HospStkMoveType(final String value) {
+            this.value = value;
+        }
+
+        /**
+         * Map the string values of DisplayMethod types to the enum.
+         *
+         * @param value
+         * 		string name of the displayMethod
+         * @return enum matching the DisplayMethod displayMethod
+         */
+        @JsonCreator
+        public static HospStkMoveType fromValue(final String value) {
+            final HospStkMoveType constant = CONSTANTS.get(value);
             if (constant == null) {
                 throw new IllegalArgumentException(value);
             } else {

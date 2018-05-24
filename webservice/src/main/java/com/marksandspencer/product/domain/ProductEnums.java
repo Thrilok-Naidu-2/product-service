@@ -1,15 +1,18 @@
 package com.marksandspencer.product.domain;
 
 import com.fasterxml.jackson.annotation.JsonCreator;
+import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonValue;
+import com.marksandspencer.utils.logging.LoggingConstants;
 
 import java.util.HashMap;
 import java.util.Map;
 
 public class ProductEnums {
 
-	public static final String NOT_DEFINED = "NotDefined";
+	public static final String NOT_DEFINED = LoggingConstants.STRING_NOT_DEFINED;
 
+	@JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
 	public enum TextDescType {
 		TILL("TILL"),
 		LONG("LONG"),
@@ -57,6 +60,7 @@ public class ProductEnums {
 		}
 	}
 
+	@JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
 	public enum BaseTradeItemFormat {
 	    EA("EA"), KGM("KGM"), UNKNOWN(""), NOT_DEFINED(ProductEnums.NOT_DEFINED);
 
@@ -102,6 +106,7 @@ public class ProductEnums {
 		}
 	}
 
+	@JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
 	public enum ProductCategory {
 	    SINGLE_ART("SingleArticle"),
 	    SALES_SET("SalesSet"),
@@ -150,6 +155,7 @@ public class ProductEnums {
 		}
 	}
 
+	@JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
 	public enum PeriodIndicatorEnum {
 	    H("Hour"),
 	    D("Day"),
@@ -200,104 +206,7 @@ public class ProductEnums {
 		}
 	}
 
-	public enum BarcodeType {
-	    UPC("UPC"),
-	    EAN13("EAN13"),
-	    EAN8("EAN8"),
-	    SHORTCODE("SHORTCODE"),
-	    NOT_DEFINED(ProductEnums.NOT_DEFINED);
-
-	    private String value;
-
-	    private static final Map<String, BarcodeType> CONSTANTS = new HashMap<String, BarcodeType>(5);
-
-	    static {
-	        for (BarcodeType c : values()) {
-	            CONSTANTS.put(c.value, c);
-	        }
-	    }
-
-	    BarcodeType(final String value) {
-	        this.value = value;
-	    }
-
-	    /**
-	     * Map the string values of Barcode type to the enum.
-	     *
-	     * @param value
-	     * 		string name of the barcode type
-	     * @return State enum matching the barcode type
-	     */
-	    @JsonCreator
-	    public static BarcodeType fromValue(final String value) {
-	        final BarcodeType constant = CONSTANTS.get(value);
-	        if (constant == null) {
-	            throw new IllegalArgumentException(value);
-	        } else {
-	            return constant;
-	        }
-	    }
-
-	    @Override
-	    public String toString() {
-	        return this.value;
-	    }
-
-	    @JsonValue
-	    public String value() {
-	        return this.value;
-	    }
-	}
-
-	public enum SeasonCode {
-	    SP("Spring"),
-	    SU("Summer"),
-	    AU("Autumn"),
-	    WI("Winter"),
-	    NOT_DEFINED(ProductEnums.NOT_DEFINED);
-
-		private String value;
-
-		private static final Map<String, SeasonCode> CONSTANTS = new HashMap<String, SeasonCode>(5);
-
-		static {
-			for (SeasonCode c : values()) {
-				CONSTANTS.put(c.value, c);
-			}
-		}
-
-		SeasonCode(final String value) {
-			this.value = value;
-		}
-
-		/**
-		 * Map the string values of SeasonCode to the enum.
-		 *
-		 * @param value
-		 * 		string name of the SeasonCode
-		 * @return State enum matching the SeasonCode
-		 */
-		@JsonCreator
-		public static SeasonCode fromValue(final String value) {
-			final SeasonCode constant = CONSTANTS.get(value);
-			if (constant == null) {
-				throw new IllegalArgumentException(value);
-			} else {
-				return constant;
-			}
-		}
-
-		@Override
-		public String toString() {
-			return this.value;
-		}
-
-		@JsonValue
-		public String value() {
-			return this.value;
-		}
-	}
-
+	@JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
 	public enum ProductType {
 	    FASHION("Fashion"),
 	    HARD_GOODS("HardGoods"),
@@ -374,6 +283,7 @@ public class ProductEnums {
 	    }
 	}
 
+	@JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
 	public enum AssortmentListType {
 	    C_AND_H("ClothingAndHome"),
 	    FOODS("Foods"),
@@ -422,6 +332,7 @@ public class ProductEnums {
 	    }
 	}
 
+	@JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
 	public enum Status {
 		ACTIVE("Active"),
 		INACTIVE("Inactive"),
@@ -470,6 +381,7 @@ public class ProductEnums {
 		}
 	}
 
+	@JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
 	public enum CatchweightType {
 		CATCHWEIGHT("Catchweight"),
 		LOOSE_ITEM("LooseItem"),
@@ -519,6 +431,7 @@ public class ProductEnums {
 		}
 	}
 
+	@JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
 	public enum ColourChart {
 		MANDS("MandS"),
 		NOT_DEFINED(ProductEnums.NOT_DEFINED);
@@ -565,6 +478,7 @@ public class ProductEnums {
 		}
 	}
 
+	@JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
 	public enum BoxedHanging {
 		BOXED("Boxed"),
 		HANGING("Hanging"),
