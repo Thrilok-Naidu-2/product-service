@@ -847,28 +847,30 @@ public class I0016UpdateParser {
         final String primSizeIndex = article.getPrimarySizeIndex();
         final String secSizeRange = article.getSecSizeRange();
         final String secSizeIndex = article.getSecondarySizeIndex();
+        final ProductEnums.ProductCategory productCategory = parseProductCategory(article.getArticleCategory());
+        final ProductEnums.AssortmentListType assortmentListType = parseAssortmentListType(article.getAssortmentListType());
 
         if (isSizeNotAvailable(article)) {
             return null;
         }
 
         final Product.Size size = new Product.Size();
-        setPrimarySize(size, primSizeRange, primSizeIndex);
+        setPrimarySize(size, primSizeRange, primSizeIndex, productCategory, assortmentListType);
         setSecondarySize(size, secSizeRange, secSizeIndex);
 
         return size;
     }
 
-    private void setPrimarySize(final Product.Size size, final String primSizeRange, String primSizeIndex) {
+    private void setPrimarySize(final Product.Size size, final String primSizeRange, String primSizeIndex, ProductEnums.ProductCategory productCategory, ProductEnums.AssortmentListType assortmentListType) {
 
         if (isNotBlank(primSizeRange) && isNotBlank(primSizeIndex)) {
             com.marksandspencer.extractor.domain.persistence.referencedata.Size primarySizeRefData = referenceDataService.getPrimarySize(primSizeRange, primSizeIndex);
             if (primarySizeRefData != null) {
 
-                int position = convertToInteger(primarySizeRefData.getPosition());
+                int position = isSingleArticle(productCategory, assortmentListType) ? ProductConstants.INTEGER_ONE : convertToInteger(primarySizeRefData.getPosition());
                 size.setPrimarySizePosition(position);
 
-                String description = (String) commonUtils.requiredFieldConversion(getSizeDescriptionText(primarySizeRefData), "description");
+                String description = isSingleArticle(productCategory, assortmentListType) ? ProductConstants.ONE_SIZE : (String) commonUtils.requiredFieldConversion(getSizeDescriptionText(primarySizeRefData), "description");
                 size.setPrimarySizeDesc(description);
             } else {
                 logger.warn("Primary Size reference Data is not found for Range: " + primSizeRange + " and Index: " + primSizeIndex);
@@ -879,6 +881,10 @@ public class I0016UpdateParser {
             setDefaultPrimarySizeValues(size);
         }
 
+    }
+
+    private boolean isSingleArticle(ProductEnums.ProductCategory productCategory, ProductEnums.AssortmentListType assortmentListType) {
+        return ProductEnums.ProductCategory.SINGLE_ART.equals(productCategory) && (ProductEnums.AssortmentListType.C_AND_H.equals(assortmentListType) || ProductEnums.AssortmentListType.OUTLET.equals(assortmentListType));
     }
 
     private Product.Size setDefaultPrimarySizeValues(final Product.Size size) {
