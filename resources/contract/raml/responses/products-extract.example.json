@@ -8,16 +8,17 @@
         "textLanguage" : "EN"
       }
     ],
-    "productCategory": "Single article",
+    "productCategory": "SingleArticle",
     "parentProductId": "000000000010008563",
     "merchandiseCat": "A11020210",
     "barcodes": {
-      "UPC":"01234567",
-      "EAN8":"01234567",
-      "EAN13":"0123456701234",
-      "SHORTCODE":"0123456701234"
+      "upc":"01234567",
+      "ean8":"01234567",
+      "ean13":"0123456701234",
+      "shortCode":"0123456701234"
     },
     "status": "05",
+    "assortmentListType" : "Outlet",
     "productType": "Perishables",
     "lastUpdatedSource": "2001-05-03T18:24:22Z",
     "strokeNumber": "2104",
@@ -39,16 +40,44 @@
     },
     "demandPlanning": [{
       "country":"GB",
-      "status":"ACTIVE",
+      "status":"Active",
       "activationDate":"2016-11-14",
       "salesProfile": "2590",
       "salesProfileDesc": "MEALS"
       }
     ],
+    "groups": {
+      "order": "DepositPaid",
+      "hospOrderingGrpID" : "000000060105750003"
+    },
+    "storeDisplaySales":{
+      "displayMethod": "Unit",
+      "couponAccepted": true,
+      "serviceWarranty": true,
+      "hospStkMovementType" : "Manual"
+    },
     "hierarchies": {
       "product": "G8-T0114V",
       "merchandising": "A11020210"
-    }
+    },
+    "tax" : [
+      {
+        "country" : "IE",
+        "outputTax" : [
+          {
+            "outputTaxType":1,
+            "category" : "MWST",
+            "classification" : "1"
+          },
+          {
+            "outputTaxType":2,
+            "category" : "MWST",
+            "classification" : "1"
+          }
+        ],
+        "splitTaxRate" : []
+      }
+    ]
   },
   {
     "productId": "000000000010009125",
@@ -59,16 +88,17 @@
         "textLanguage" : "EN"
       }
     ],
-    "productCategory": "Single article",
+    "productCategory": "SingleArticle",
     "parentProductId": "000000000010009120",
     "merchandiseCat": "A22020910",
     "barcodes": {
-      "UPC":"01234567",
-      "EAN8":"01234567",
-      "EAN13":"0123456701234",
-      "SHORTCODE":"0123456701234"
+      "upc":"01234567",
+      "ean8":"01234567",
+      "ean13":"0123456701234",
+      "shortCode":"0123456701234"
     },
     "status": "05",
+    "assortmentListType" : "Foods",
     "productType": "Perishables",
     "lastUpdatedSource": "2001-05-14T18:24:22Z",
     "strokeNumber": "10784",
@@ -98,11 +128,9 @@
         "drainedWeight" : 1.0,
         "unitsOfWeight" : "KGM",
         "barcodes" : {
-          "shortCode" : [],
           "ean13" : [
             "3595890219030"
           ],
-          "ean8" : [],
           "upc" : [
             "06367602"
           ]
@@ -114,7 +142,7 @@
     ],
     "demandPlanning": [{
       "country":"GB",
-      "status":"NOT_PLANNED",
+      "status":"NotPlanned",
       "activationDate":"00000000",
       "salesProfile": "",
       "salesProfileDesc": ""}
@@ -125,7 +153,8 @@
     },
     "baseTradeFormat" : "EA",
     "groups": {
-      "order": "DepositPaid"
+      "order": "DepositPaid",
+      "hospOrderingGrpID" : "000000060105750002"
     },
     "strokeDesc" : [
       {
@@ -136,12 +165,31 @@
     "storeDisplaySales":{
       "displayMethod": "Unit",
       "couponAccepted": true,
-      "serviceWarranty": true
+      "serviceWarranty": true,
+      "hospStkMovementType" : "Manual"
     },
     "hierarchies": {
       "product": "G8-T0114V",
       "merchandising": "A11020210"
-    }
+    },
+    "tax" : [
+      {
+        "country" : "IE",
+        "outputTax" : [
+          {
+            "outputTaxType":1,
+            "category" : "MWST",
+            "classification" : "1"
+          },
+          {
+            "outputTaxType":2,
+            "category" : "MWST",
+            "classification" : "1"
+          }
+        ],
+        "splitTaxRate" : []
+      }
+    ]
   }
 
 ]

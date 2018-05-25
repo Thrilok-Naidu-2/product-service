@@ -7,14 +7,12 @@ import com.marksandspencer.product.domain.ProductDescription;
 import com.marksandspencer.product.domain.ProductEnums;
 import com.marksandspencer.product.factory.ProductFactory;
 import com.marksandspencer.product.repository.ProductRepository;
-import com.netflix.hystrix.Hystrix;
 import io.restassured.RestAssured;
 import io.restassured.config.RestAssuredConfig;
 import io.restassured.config.SSLConfig;
 import io.restassured.http.ContentType;
 import io.restassured.response.ValidatableResponse;
 import org.junit.After;
-import org.junit.AfterClass;
 import org.junit.Before;
 import org.junit.Test;
 import org.junit.runner.RunWith;
@@ -35,7 +33,6 @@ import java.util.stream.Collectors;
 
 import static io.restassured.RestAssured.basic;
 import static io.restassured.RestAssured.given;
-//import static io.restassured.RestAssured.with;
 import static io.restassured.RestAssured.withArgs;
 import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInClasspath;
 import static java.util.Arrays.stream;
@@ -170,11 +167,6 @@ public class ProductSearchAcceptanceTest {
 	@After
 	public void tearDown() {
 		productRepository.delete(newlyCreatedProducts.values());
-	}
-
-	@AfterClass
-	public static void tearDownAfterClass() {
-		Hystrix.reset();
 	}
 
 	@Test

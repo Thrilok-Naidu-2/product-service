@@ -7,6 +7,7 @@ spring:
       collectionName: Product
 product:
   apiKey: DummyKey
+  endpoint: http://product-service.dev.platform.mnscorp.net
 mq:
   broker1: dev-eun-mqqm-es-pip-0001.northeurope.cloudapp.azure.com
   broker2: dev-eun-mqqm-es-pip-0002.northeurope.cloudapp.azure.com

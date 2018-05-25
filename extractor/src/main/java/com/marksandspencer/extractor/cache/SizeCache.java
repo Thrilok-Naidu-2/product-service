@@ -57,7 +57,6 @@ public abstract class SizeCache<T extends SizeCategory>  implements ApplicationL
             }
         } catch (Exception e) {
             logger.error("Error occurred while refreshing the Size Cache.", e);
-            throw e;
         }
     }
 

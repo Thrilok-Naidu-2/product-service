@@ -1,14 +1,16 @@
 package com.marksandspencer.product.domain;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
+import com.fasterxml.jackson.annotation.JsonProperty;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 
 import java.util.List;
 
-@JsonInclude(JsonInclude.Include.NON_NULL)
+@JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
 public class ProductRestrictions {
 
+    @JsonProperty
     @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
     private List<AgeRestriction> ageRestriction;
 
@@ -47,10 +49,13 @@ public class ProductRestrictions {
                 + '}';
     }
 
+    @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
     public static class AgeRestriction {
 
+        @JsonProperty
         private String country;
 
+        @JsonProperty
         private int value;
 
         public String getCountry() {

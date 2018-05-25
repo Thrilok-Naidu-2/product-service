@@ -4,13 +4,11 @@ import com.marksandspencer.product.configuration.UserConfig;
 import com.marksandspencer.product.factory.ProductFactory;
 import com.marksandspencer.product.service.ProductService;
 import com.mongodb.MongoException;
-import com.netflix.hystrix.Hystrix;
 import io.restassured.RestAssured;
 import io.restassured.config.RestAssuredConfig;
 import io.restassured.config.SSLConfig;
 import io.restassured.http.ContentType;
 import org.apache.http.HttpStatus;
-import org.junit.AfterClass;
 import org.junit.Before;
 import org.junit.Test;
 import org.junit.runner.RunWith;
@@ -68,6 +66,8 @@ public class AcceptanceTest {
 
 	private final String getProductPath = "id/";
 
+	private final String getProductBomPath = "bom/";
+
 	private final String getProductByProductId = "details";
 
 	private final String message = "message";
@@ -90,11 +90,6 @@ public class AcceptanceTest {
 		RestAssured.authentication = basic(user.getName(), user.getPassword());
 	}
 
-	@AfterClass
-	public static void tearDownAfterClass() {
-		Hystrix.reset();
-	}
-
 	@Test
 	public void shouldGetProduct() {
 		final String path = baseUrl + port + productServiceUri + getProductPath + productId;
@@ -103,6 +98,15 @@ public class AcceptanceTest {
 		given().config(relaxedValidationConfig).contentType(ContentType.JSON)
 				.get(path).then().statusCode(HttpStatus.SC_OK).body("productId", equalTo(productId));
 		verify(mockProductService, times(1)).getProductByProductId(anyString());
+	}
+
+	@Test
+	public void shouldGetProductBom() {
+		final String path = baseUrl + port + productServiceUri + getProductBomPath + getProductPath + productId;
+		when(mockProductService.getBomByProductId(productId)).thenReturn(ProductFactory.getProductBom());
+		given().config(relaxedValidationConfig).contentType(ContentType.JSON)
+				.get(path).then().statusCode(HttpStatus.SC_OK).body("productId", equalTo(productId));
+		verify(mockProductService, times(1)).getBomByProductId(anyString());
 	}
 
 	@Test

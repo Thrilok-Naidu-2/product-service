@@ -94,6 +94,11 @@ public class I0016Message {
         @XStreamImplicit(itemFieldName = "Article")
         private List<Article> article;
 
+        @XStreamAlias("HospOrderingGrpID")
+        private String hospOrderingGrpID;
+
+        @XStreamAlias("HospStkMovementType")
+        private String hospStkMovementType;
 
         public String getParentArticleNo() {
             return parentArticleNo;
@@ -133,6 +138,22 @@ public class I0016Message {
 
         public void setArticle(final List<Article> article) {
             this.article = article;
+        }
+
+        public String getHospOrderingGrpID() {
+            return hospOrderingGrpID;
+        }
+
+        public void setHospOrderingGrpID(final String hospOrderingGrpID) {
+            this.hospOrderingGrpID = hospOrderingGrpID;
+        }
+
+        public String getHospStkMovementType() {
+            return hospStkMovementType;
+        }
+
+        public void setHospStkMovementType(final String hospStkMovementType) {
+            this.hospStkMovementType = hospStkMovementType;
         }
     }
 
@@ -226,9 +247,6 @@ public class I0016Message {
         @XStreamImplicit(itemFieldName = "Site")
         private List<Site> site;
 
-        @XStreamAlias("NetContents")
-        private String netContents;
-
         @XStreamAlias("ContentUnitISO")
         private String contentUnitISO;
 
@@ -264,6 +282,9 @@ public class I0016Message {
 
         @XStreamImplicit(itemFieldName = "BOM")
         private List<Bom> bomList;
+
+        @XStreamAlias("CompPriceUnit")
+        private String compPriceUnit;
 
         public String getOrderType() {
             return orderType;
@@ -513,14 +534,6 @@ public class I0016Message {
             this.site = site;
         }
 
-        public String getNetContents() {
-            return netContents;
-        }
-
-        public void setNetContents(String netContents) {
-            this.netContents = netContents;
-        }
-
         public String getContentUnitISO() {
             return contentUnitISO;
         }
@@ -615,6 +628,14 @@ public class I0016Message {
 
         public void setCustomMadeInd(String customMadeInd) {
             this.customMadeInd = customMadeInd;
+        }
+
+        public String getCompPriceUnit() {
+            return compPriceUnit;
+        }
+
+        public void setCompPriceUnit(String compPriceUnit) {
+            this.compPriceUnit = compPriceUnit;
         }
     }
 

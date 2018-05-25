@@ -5,6 +5,8 @@ import com.marksandspencer.extractor.domain.persistence.ColourDescription;
 import com.marksandspencer.extractor.domain.persistence.LegacySize;
 import com.marksandspencer.extractor.domain.persistence.Product;
 import com.marksandspencer.extractor.domain.persistence.ProductEnums;
+import com.marksandspencer.extractor.domain.persistence.ProductGroups;
+import com.marksandspencer.extractor.domain.persistence.StoreDisplaySales;
 import com.marksandspencer.extractor.domain.persistence.Tax;
 import org.springframework.stereotype.Component;
 
@@ -44,6 +46,16 @@ public class ProductFactory {
         description.setTextDescType(ProductEnums.TextDescType.LONG);
         productDescriptions.add(description);
         product.setProductDescriptions(productDescriptions);
+        final ProductGroups productGroups = new ProductGroups();
+        productGroups.setOrder(ProductGroups.OrderType.NORMAL);
+        productGroups.setHospOrderingGrpID("11223344");
+        product.setGroups(productGroups);
+        final StoreDisplaySales storeDisplaySales = new StoreDisplaySales();
+        storeDisplaySales.setCouponAccepted(true);
+        storeDisplaySales.setDisplayMethod(StoreDisplaySales.DisplayMethod.DISPLAY_PACK);
+        storeDisplaySales.setServiceWarranty(false);
+        storeDisplaySales.setHospStkMovementType(StoreDisplaySales.HospStkMoveType.AUTOMATIC);
+        product.setStoreDisplaySales(storeDisplaySales);
         final Instant instant = Instant.parse("2016-03-14T13:23:03Z");
         product.setLastUpdatedSource(instant);
         return product;
