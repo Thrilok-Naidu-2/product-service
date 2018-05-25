@@ -1,0 +1,70 @@
+package com.marksandspencer.product.domain;
+
+import com.fasterxml.jackson.annotation.JsonInclude;
+import com.fasterxml.jackson.annotation.JsonProperty;
+
+@JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
+public class Season {
+
+	@JsonProperty
+	private String season;
+
+	@JsonProperty
+	private String year;
+
+	public Season(final String season, final String year) {
+		this.season = season;
+		this.year = year;
+	}
+
+	public String getSeason() {
+		return season;
+	}
+
+	public String getYear() {
+		return year;
+	}
+
+	public void setYear(final String year) {
+		this.year = year;
+	}
+
+	@Override
+	public boolean equals(final Object o) {
+		if (this == o) {
+
+			return true;
+		}
+		if (o == null || getClass() != o.getClass()) {
+			return false;
+		}
+
+		final Season season1 = (Season) o;
+
+		if (season != season1.season) {
+			return false;
+		}
+		return year.equals(season1.year);
+	}
+
+	@Override
+	public int hashCode() {
+		int result = season.hashCode();
+		result = 31 * result + year.hashCode();
+		return result;
+	}
+
+	public void setSeason(final String season) {
+		this.season = season;
+	}
+
+	@Override
+	public String toString() {
+		return "Season{"
+				+ "season='" + season + '\''
+				+ ", year='" + year + '\''
+				+ '}';
+
+	}
+
+}
