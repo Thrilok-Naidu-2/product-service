@@ -173,6 +173,10 @@ public class ProductConstants {
 
     public static final String UoM_INNER = "I0(.*)";
 
+    public static final String ONE_SIZE = "1SIZE";
+
+    public static final int INTEGER_ONE = 1;
+
 }
 
 /* For INFO Barcode Cats

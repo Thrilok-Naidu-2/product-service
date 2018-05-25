@@ -2157,4 +2157,17 @@ public class I0016UpdateParserTest {
 		assertNotNull(resultProductList.get(0).getStoreDisplaySales());
 		assertNull(resultProductList.get(0).getStoreDisplaySales().getHospStkMovementType());
 	}
+
+	@Test
+	public void shouldSetPrimarySizeDescAsOneSize() {
+		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
+		addSizeParameters(sapMessage);
+		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setArticleCategory("00");
+		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setAssortmentListType("A");
+		com.marksandspencer.extractor.domain.persistence.referencedata.Size size = getDefaultSize();
+		when(referenceDataService.getPrimarySize(PRIMARY_SIZE_RANGE_CODE, PRIMARY_SIZE_DESC_ID)).thenReturn(size);
+		List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
+		assertThat(resultProductList.get(0).getSize().getPrimarySizeDesc(), is(ProductConstants.ONE_SIZE));
+		assertThat(resultProductList.get(0).getSize().getPrimarySizePosition(), is(1));
+	}
 }
