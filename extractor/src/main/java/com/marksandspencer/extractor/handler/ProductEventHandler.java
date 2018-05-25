@@ -1,9 +1,9 @@
 package com.marksandspencer.extractor.handler;
 
 import com.marksandspencer.common.service.ChangeTypeEnums;
-import com.marksandspencer.common.service.EventEnums;
 import com.marksandspencer.common.service.EventTrigger;
 import com.marksandspencer.common.service.EventMetaData;
+import com.marksandspencer.extractor.domain.event.EventEnums;
 import com.marksandspencer.extractor.domain.persistence.Product;
 import com.marksandspencer.common.service.EventHubService;
 import com.marksandspencer.extractor.domain.persistence.ProductEnums;
@@ -67,7 +67,6 @@ public class ProductEventHandler {
                 statusChangeMap.put(STATUS, changedAttributesMap.get(STATUS));
                 changedAttributesMap.entrySet().removeIf(entry -> entry.getKey().equals(STATUS));
 
-                // TODO - we need to have a feature toggle to decide what events to fire to replace below logic
                 if (statusChangeMap.containsKey(STATUS) && statusChangeMap.get(STATUS).equals("05") && sendStatusChangeEvents) {
                     emitUpdateEvent(product, buildUpdateEvent(product, statusChangeMap));
                     changedAttributesMap.remove(STATUS);
@@ -113,7 +112,6 @@ public class ProductEventHandler {
 
     protected void emitUpdateEvent(Product product, final EventMetaData eventMetaData) {
 
-        //TODO put logic in here to check switches for events. check update attributes and check status change update. so may trigger 2 events!
         try {
             String eventType = EventEnums.NOT_DEFINED.value();
             if (product.getAssortmentListType().equals(ProductEnums.AssortmentListType.C_AND_H)) {
