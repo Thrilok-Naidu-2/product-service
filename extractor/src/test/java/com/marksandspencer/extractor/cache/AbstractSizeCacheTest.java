@@ -161,6 +161,24 @@ public abstract class AbstractSizeCacheTest<T extends SizeCategory> {
         assertNull(sizeFromCache);
     }
 
+    @Test
+    public void shouldNotPropagateExceptionsForRefresh() {
+
+        when(repository.findAll()).thenThrow(new IllegalArgumentException("Test"));
+
+        sizeCache.refresh();
+    }
+
+    @Test
+    public void shouldNotPropagateExceptionsForRefreshWhenGettingSize() {
+
+        when(repository.findAll()).thenThrow(new IllegalArgumentException("Test"));
+
+        Size sizeFromCache = sizeCache.getSize(key(RANGE_CODE_1_1, SIZE_INDEX_PADDED_1_1_1));
+
+        assertNull(sizeFromCache);
+    }
+
     private Map<SizeLookupKey, Size> getDefaultSizesLookupData() {
         Map<SizeLookupKey, Size> defaultSizesLookupData = new HashMap<>();
         defaultSizesLookupData.put(key(RANGE_CODE_1_1, SIZE_INDEX_PADDED_1_1_1), size_1_1_1(sizeDescription_1_1_1_1()));

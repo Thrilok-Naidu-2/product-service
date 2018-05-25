@@ -9,6 +9,7 @@ import com.marksandspencer.stack.helper.HttpUtils;
 import com.marksandspencer.stack.repository.ProductRepository;
 import org.apache.http.HttpResponse;
 import org.apache.http.auth.AuthenticationException;
+import org.json.JSONException;
 import org.junit.After;
 import org.junit.Before;
 import org.junit.Test;
@@ -42,7 +43,11 @@ public class StackTest {
 
     private static final String EXPECTED_RESULT_JSON_FILENAME = "expected_result.json";
 
+    private static final String EXPECTED_RESULT_MINIMAL_JSON_FILENAME = "expected_result_minimal.json";
+
     private static final String MESSAGE_XML_FILENAME = "sample-product.xml";
+
+    private static final String MESSAGE_XML_MINIMAL_FILENAME = "sample-product-minimal.xml";
 
     private static final String FIELD_ID = "productId";
 
@@ -116,6 +121,19 @@ public class StackTest {
         assertResponseAsExpected();
     }
 
+    @Test
+    public void shouldGetProductWhenMinimalMessageIsPushed() throws Exception {
+        useXmlFromFile(MESSAGE_XML_MINIMAL_FILENAME);
+        expectFromFile(EXPECTED_RESULT_MINIMAL_JSON_FILENAME);
+
+        assertExpectedNotInDatabase();
+
+        sendToMQ1();
+        pollRequests(PATH_ID + expectedId);
+
+        assertResponseAsExpected();
+    }
+
     private void expectFromFile(final String fileName) {
         expected = getJsonFromFile(fileName);
         expectedId = getProductId();
@@ -171,7 +189,7 @@ public class StackTest {
         }
     }
 
-    private void assertResponseAsExpected() throws IOException {
+    private void assertResponseAsExpected() throws IOException, JSONException {
         assertResponseStatusIsSuccess();
         assertResponseFieldsAsExpected();
     }
@@ -180,7 +198,7 @@ public class StackTest {
         assertTrue(isResponseStatusSuccess());
     }
 
-    private void assertResponseFieldsAsExpected() throws IOException {
+    private void assertResponseFieldsAsExpected() throws JSONException, IOException {
         final JsonNode json = getJsonFromHttpResponse(response);
         //  No extra attributes, and non-strict array ordering
         JSONAssert.assertEquals(expected.toString(), json.toString(), JSONCompareMode.NON_EXTENSIBLE);

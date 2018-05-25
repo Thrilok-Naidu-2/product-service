@@ -146,8 +146,8 @@ security:
 kafka:
   bootstrap-server: dev-eun-kafka-pip-0001.northeurope.cloudapp.azure.com:9092
   timeout: 10000
-  topic: I0016
-  group: loc_productextractor_03
+  topic: I0016_dev
+  group: dev_productextractor_07
   concurrency: 2
   handler:
     baseProductUrl: product-service.dev.platform.mnscorp.net
@@ -175,7 +175,7 @@ security:
   azureConn: true
 
 kafka:
-  bootstrap-server: prod-eun-kafka-pip-0001.northeurope.cloudapp.azure.com:9092
+  bootstrap-server: prod-eun-kafka-cls-pip-0001.northeurope.cloudapp.azure.com:9092,prod-eun-kafka-cls-pip-0002.northeurope.cloudapp.azure.com:9092,prod-eun-kafka-cls-pip-0003.northeurope.cloudapp.azure.com:9092
   timeout: 10000
   topic: I0016
   group: prod_productextractor_v3_04

@@ -8,9 +8,7 @@ import com.marksandspencer.extractor.domain.persistence.referencedata.SizeFactor
 import com.marksandspencer.extractor.domain.referencedata.delta.SizesDelta;
 import com.marksandspencer.extractor.factory.ProductFactory;
 import com.marksandspencer.extractor.repository.ProductRepository;
-import com.netflix.hystrix.Hystrix;
 import org.junit.After;
-import org.junit.AfterClass;
 import org.junit.Before;
 import org.junit.Test;
 import org.junit.runner.RunWith;
@@ -122,11 +120,6 @@ public class ProductSecondarySizesBulkUpdaterTest {
 	@After
 	public void tearDown() {
 		deleteTestFixtures();
-	}
-
-	@AfterClass
-	public static void tearDownAfterClass() {
-		Hystrix.reset();
 	}
 
 	@Test

@@ -61,7 +61,6 @@ public class ColourCache implements ApplicationListener<ApplicationReadyEvent>, 
             }
         } catch (Exception e) {
             logger.error("Error occurred while refreshing the Colour Cache.", e);
-            throw e;
         }
     }
 

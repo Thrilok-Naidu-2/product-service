@@ -1,6 +1,7 @@
 package com.marksandspencer.product.domain;
 
 import com.fasterxml.jackson.annotation.JsonCreator;
+import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonValue;
 import org.apache.commons.lang3.builder.EqualsBuilder;
@@ -12,10 +13,15 @@ import java.util.Map;
 /**
  * Class for the ProductGroups object which is a new view that holds attributes for groups.
  */
+@JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
 public class ProductGroups {
 
     @JsonProperty
+    @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
     private OrderType order;
+
+    @JsonProperty
+    private String hospOrderingGrpID;
 
     public OrderType getOrder() {
         return order;
@@ -23,6 +29,14 @@ public class ProductGroups {
 
     public void setOrder(OrderType order) {
         this.order = order;
+    }
+
+    public String getHospOrderingGrpID() {
+        return hospOrderingGrpID;
+    }
+
+    public void setHospOrderingGrpID(String hospOrderingGrpID) {
+        this.hospOrderingGrpID = hospOrderingGrpID;
     }
 
     @Override
@@ -39,6 +53,7 @@ public class ProductGroups {
 
         return new EqualsBuilder()
                 .append(order, productGroups.order)
+                .append(hospOrderingGrpID, productGroups.hospOrderingGrpID)
                 .isEquals();
     }
 
@@ -46,6 +61,7 @@ public class ProductGroups {
     public int hashCode() {
         return new HashCodeBuilder(17, 37)
                 .append(order)
+                .append(hospOrderingGrpID)
                 .toHashCode();
     }
 
@@ -53,10 +69,13 @@ public class ProductGroups {
     public String toString() {
         return "ProductGroups{"
                 + "order='" + order + '\''
+                + "HospOrderingGrpID='" + hospOrderingGrpID + '\''
                 + '}';
     }
 
+    @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
     public enum OrderType {
+
         NORMAL("Normal"),
         DEPOSIT_PAID("DepositPaid"),
         PERSONALISED_CAKE("PersonalizedCake"),

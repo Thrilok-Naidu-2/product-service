@@ -19,9 +19,7 @@ import com.marksandspencer.extractor.repository.referencedata.ColourRepository;
 import com.marksandspencer.extractor.repository.referencedata.PrimarySizeRepository;
 import com.marksandspencer.extractor.repository.referencedata.SecondarySizeRepository;
 import com.marksandspencer.utils.files.FileUtils;
-import com.netflix.hystrix.Hystrix;
 import org.junit.After;
-import org.junit.AfterClass;
 import org.junit.BeforeClass;
 import org.junit.ClassRule;
 import org.junit.Test;
@@ -92,6 +90,8 @@ public class MessageProcessingAcceptanceTest {
     private static final String FILE_NAME_COLOUR = "sample-product-colour.xml";
 
     private static final String FILE_NAME_PRODUCT_BOM = "sample-product-bom.xml";
+
+    private static final String FILE_NAME_PRODUCT_MINIMAL = "sample-product-minimal.xml";
 
     private static final String DEFAULT_MESSAGE_ID = "58C5FE66B1B62510E10080000A9020E8";
 
@@ -175,11 +175,6 @@ public class MessageProcessingAcceptanceTest {
         primarySizeRepository.delete(primarySizeRepository.findAll());
         secondarySizeRepository.delete(secondarySizeRepository.findAll());
 
-    }
-
-    @AfterClass
-    public static void tearDownAfterClass() {
-        Hystrix.reset();
     }
 
     @Test
@@ -423,6 +418,14 @@ public class MessageProcessingAcceptanceTest {
         assertNumberOfRepositoryUpdates(1);
     }
 
+    @Test
+    public void shouldAddMinimalProductDetailsFromKafkaMessage() throws InterruptedException {
+        addMessageFromFile(FILE_NAME_PRODUCT_MINIMAL);
+
+        processMessagesIntoProducts();
+
+        assertNumberOfRepositoryUpdates(1);
+    }
 
     private void assertNumberOfRepositoryUpdates(final int expectedUpdates) throws InterruptedException {
         final Set<String> differingAttributes = getDifferingAttributeInProducts();

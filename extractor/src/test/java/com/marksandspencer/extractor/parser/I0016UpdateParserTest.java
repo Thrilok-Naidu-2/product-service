@@ -992,7 +992,7 @@ public class I0016UpdateParserTest {
 		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setArticleDescription(articleDescriptions);
 		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setUomList(uomList);
 
-		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setNetContents(ONE_AS_STRING);
+		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setCompPriceUnit(ONE_AS_STRING);
 		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setContentUnitISO("contentUnitISO");
 
 
@@ -1013,7 +1013,6 @@ public class I0016UpdateParserTest {
 		assertTrue("123456".equals(resultProductList.get(0).getVersion().get(0).getBarcodes().getUpc().get(0)));
 
 	}
-
 
 	@Test
 	public void versionBarcodeExtraction() {
@@ -1385,7 +1384,8 @@ public class I0016UpdateParserTest {
 		final I0016Message sapMessageOrderType = I0016MessageCreator.createBareMinimumI0016Message();
 		sapMessageOrderType.getPayload().getArticleHeader().getArticle().get(0).setOrderType(sapOrderType);
 		final List<Product> resultProductListOrderType = i0016UpdateParser.parseMessage(sapMessageOrderType);
-		assertNull(resultProductListOrderType.get(0).getGroups());
+
+		assertNull(resultProductListOrderType.get(0).getGroups().getOrder());
 	}
 
 	@Test
@@ -1462,7 +1462,7 @@ public class I0016UpdateParserTest {
 		validateDisplayMethodEquals("N", StoreDisplaySales.DisplayMethod.NOT_DEFINED);
 	}
 
-	@Test(expected = java.lang.NullPointerException.class)
+	@Test
 	public void shouldSetNullDisplayMethodForNullOrEmpty() {
 		validateDisplayMethodEquals(null, null);
 		validateDisplayMethodEquals("", null);
@@ -2119,5 +2119,55 @@ public class I0016UpdateParserTest {
 		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setBomList(Arrays.asList(new I0016Message.Bom("000000000060064573", "8W", "GR")));
 		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
 		assertEquals(8, resultProductList.get(0).getBoms().size());
+	}
+
+	@Test
+	public void setHospGroupIdInGroups() {
+		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
+		sapMessage.getPayload().getArticleHeader().setHospOrderingGrpID("1122334");
+
+		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
+		assertEquals("1122334", resultProductList.get(0).getGroups().getHospOrderingGrpID());
+	}
+
+	@Test
+	public void setValidHospStkMoveInStoreDispSales() {
+		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
+		sapMessage.getPayload().getArticleHeader().setHospStkMovementType(ProductConstants.HOSP_STK_MOVE_TYPE_CODE_AUTOMATIC);
+
+		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
+		assertEquals(StoreDisplaySales.HospStkMoveType.AUTOMATIC, resultProductList.get(0).getStoreDisplaySales().getHospStkMovementType());
+	}
+
+	@Test
+	public void setNonValidHospStkMoveInStoreDispSales() {
+		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
+		sapMessage.getPayload().getArticleHeader().setHospStkMovementType("faulty");
+
+		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
+		assertNull(resultProductList.get(0).getStoreDisplaySales().getHospStkMovementType());
+	}
+
+	@Test
+	public void setNoneHospStkMoveInStoreDispSales() {
+		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
+		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setDisplayMethod("S");
+
+		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
+		assertNotNull(resultProductList.get(0).getStoreDisplaySales());
+		assertNull(resultProductList.get(0).getStoreDisplaySales().getHospStkMovementType());
+	}
+
+	@Test
+	public void shouldSetPrimarySizeDescAsOneSize() {
+		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
+		addSizeParameters(sapMessage);
+		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setArticleCategory("00");
+		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setAssortmentListType("A");
+		com.marksandspencer.extractor.domain.persistence.referencedata.Size size = getDefaultSize();
+		when(referenceDataService.getPrimarySize(PRIMARY_SIZE_RANGE_CODE, PRIMARY_SIZE_DESC_ID)).thenReturn(size);
+		List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
+		assertThat(resultProductList.get(0).getSize().getPrimarySizeDesc(), is(ProductConstants.ONE_SIZE));
+		assertThat(resultProductList.get(0).getSize().getPrimarySizePosition(), is(1));
 	}
 }
