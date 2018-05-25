@@ -38,3 +38,4 @@ dataextract-supplychain/gradle.properties
 /dataextract-supplychain/src/main/resources/application-credentials.yml
 /gradle.properties
 
+/webservice-meta/src/main/resources/application-credentials.yml
