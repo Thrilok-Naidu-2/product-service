@@ -171,7 +171,7 @@ public class I0016ValidateParserTest {
         assertEquals(2, resultProductList.get(0).getProductDescriptions().size());
 
         // default is currently EN
-        assertEquals("EN", resultProductList.get(0).getProductDescriptions().get(0).getTextLanguage());
+        assertEquals("EN", resultProductList.get(0).getProductDescriptions().get(1).getTextLanguage());
         assertEquals(ProductEnums.TextDescType.TILL, resultProductList.get(0).getProductDescriptions().get(1).getTextDescType());
         assertEquals(LoggingConstants.STRING_NOT_DEFINED, resultProductList.get(0).getProductDescriptions().get(1).getTextDesc());
 
@@ -333,7 +333,6 @@ public class I0016ValidateParserTest {
 		assertEquals(LoggingConstants.STRING_NOT_DEFINED, resultProductList.get(0).getStrokeDesc().get(0).getDescription());
 
 		final ProcessingReport result = validationJsonUtils.getJsonValidationReport(resultProductList.get(0));
-
 		assertTrue(getReportResponse(result), result.isSuccess());
 	}
 
