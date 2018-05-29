@@ -424,10 +424,10 @@ public class I0016UpdateParserTest {
 		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
 		final List<I0016Message.Uom> uomList = new ArrayList<>();
 		final I0016Message.Uom uom = new I0016Message.Uom();
-		uom.setUomName(EA);
 		final I0016Message.UoMArtText uoMArtText = new I0016Message.UoMArtText();
 		uoMArtText.setUoMArticleDesc("This is Till Desc");
 		uoMArtText.setLangKeyIso(LANGUAGE_FR);
+		uoMArtText.setTextId("02");
 		uom.setUoMArtText(uoMArtText);
 
 		I0016Message.Ean ean = new I0016Message.Ean();
@@ -438,7 +438,6 @@ public class I0016UpdateParserTest {
 		uom.setEan(eanList);
 
 		uomList.add(uom);
-		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setBaseUoM(EA);
 		final I0016Message.ArticleDescription articleDescription = new I0016Message.ArticleDescription();
 		articleDescription.setArticleDesc("This is Long Desc");
 		final List<I0016Message.ArticleDescription> articleDescriptions = new ArrayList<>();
