@@ -5,6 +5,7 @@ import com.marksandspencer.product.domain.BillOfMaterial;
 import com.marksandspencer.product.domain.Product;
 import com.marksandspencer.product.domain.ProductDescription;
 import com.marksandspencer.product.domain.ProductEnums;
+import com.marksandspencer.product.domain.ProductIntegrityData;
 import com.marksandspencer.product.domain.ProductListing;
 import com.marksandspencer.product.domain.Group;
 import com.marksandspencer.product.domain.Season;
@@ -22,12 +23,14 @@ import com.marksandspencer.product.domain.Hierarchies;
 import com.marksandspencer.product.domain.Tax;
 import com.marksandspencer.product.domain.projections.ProductWithBom;
 import com.marksandspencer.product.domain.wrappers.response.GroupList;
+import com.marksandspencer.product.domain.wrappers.response.SourceTransactionIds;
 import com.marksandspencer.product.enums.BomUnitQuantityEnum;
 import org.springframework.data.domain.PageImpl;
 
 import java.time.Instant;
 import java.time.LocalDate;
 import java.time.Month;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -41,9 +44,9 @@ public class ProductFactory {
 
 	private static final String COLOUR_CODE = "Y0";
 
-    private static final String TIMESTAMP_FORMAT = "yyyy-mm-dd hh:mm:ss";
+	private static final String TIMESTAMP_FORMAT = "yyyy-mm-dd hh:mm:ss";
 
-    private static final String DATE_FORMAT = "yyyy-mm-dd";
+	private static final String DATE_FORMAT = "yyyy-mm-dd";
 
 	private static final String DEFAULT_LANGUAGE = "EN";
 
@@ -54,7 +57,7 @@ public class ProductFactory {
 	 */
 	public static PageImpl<ProductListing> getProductList() {
 
-		final List<ProductListing> productListings  = new ArrayList<>();
+		final List<ProductListing> productListings = new ArrayList<>();
 
 		final ProductListing list_one = new ProductListing();
 		list_one.setProductId("1234");
@@ -99,7 +102,7 @@ public class ProductFactory {
 
 	public static List<ProductListing> getProductListNoPage() {
 
-		final List<ProductListing> productListings  = new ArrayList<>();
+		final List<ProductListing> productListings = new ArrayList<>();
 
 		final ProductListing list_one = new ProductListing();
 		list_one.setProductId("1234");
@@ -255,13 +258,13 @@ public class ProductFactory {
 		product.setHierarchyLevel8("G10-1000T");
 		product.setColourCode(COLOUR_CODE);
 		product.setAssortmentListType(ProductEnums.AssortmentListType.OUTLET);
-        product.setLastUpdatedSource(getFormattedTimestamp());
-        final Product.ConsumerInformation consumerInformation = new Product.ConsumerInformation();
-        consumerInformation.setAlcoholPercentage(0.0);
-        product.setConsumerInformation(consumerInformation);
-        product.setBarcodeIndicator(true);
-        final Product.Size size =  new Product.Size();
-        size.setPrimarySizeDesc("primary");
+		product.setLastUpdatedSource(getFormattedTimestamp());
+		final Product.ConsumerInformation consumerInformation = new Product.ConsumerInformation();
+		consumerInformation.setAlcoholPercentage(0.0);
+		product.setConsumerInformation(consumerInformation);
+		product.setBarcodeIndicator(true);
+		final Product.Size size = new Product.Size();
+		size.setPrimarySizeDesc("primary");
 		size.setPrimarySizePosition(0);
 		size.setSecondarySizeDesc("secondary");
 		size.setSecondarySizePosition(1);
@@ -370,56 +373,56 @@ public class ProductFactory {
 		return version;
 	}
 
-    private static void setProductTax(Product product) {
-        final List<Tax> taxList = new ArrayList<>(1);
-        Tax tax = new Tax();
-        final String countryGB = "GB";
-        final String code = "Code";
-        final String one = "1";
-        final String categoryMwst = "MWST";
-        final String categoryJTX1 = "JTX1";
-        tax.setCountry(countryGB);
-        tax.setAgencyCode(code);
-        tax.setInputTaxIndicator(one);
+	private static void setProductTax(Product product) {
+		final List<Tax> taxList = new ArrayList<>(1);
+		Tax tax = new Tax();
+		final String countryGB = "GB";
+		final String code = "Code";
+		final String one = "1";
+		final String categoryMwst = "MWST";
+		final String categoryJTX1 = "JTX1";
+		tax.setCountry(countryGB);
+		tax.setAgencyCode(code);
+		tax.setInputTaxIndicator(one);
 
-        Tax.OutputTax outputTaxOne = new Tax.OutputTax();
-        outputTaxOne.setOutputTaxType(1);
-        outputTaxOne.setCategory(categoryMwst);
-        outputTaxOne.setClassification(one);
+		Tax.OutputTax outputTaxOne = new Tax.OutputTax();
+		outputTaxOne.setOutputTaxType(1);
+		outputTaxOne.setCategory(categoryMwst);
+		outputTaxOne.setClassification(one);
 
-        Tax.OutputTax outputTaxTwo = new Tax.OutputTax();
-        outputTaxTwo.setOutputTaxType(2);
-        outputTaxTwo.setCategory(categoryMwst);
-        outputTaxTwo.setClassification(one);
+		Tax.OutputTax outputTaxTwo = new Tax.OutputTax();
+		outputTaxTwo.setOutputTaxType(2);
+		outputTaxTwo.setCategory(categoryMwst);
+		outputTaxTwo.setClassification(one);
 
-        Tax.OutputTax outputTaxThree = new Tax.OutputTax();
-        outputTaxThree.setOutputTaxType(3);
-        outputTaxThree.setCategory(categoryJTX1);
-        outputTaxThree.setClassification(one);
+		Tax.OutputTax outputTaxThree = new Tax.OutputTax();
+		outputTaxThree.setOutputTaxType(3);
+		outputTaxThree.setCategory(categoryJTX1);
+		outputTaxThree.setClassification(one);
 
-        Tax.OutputTax outputTaxFour = new Tax.OutputTax();
-        outputTaxFour.setOutputTaxType(4);
-        outputTaxFour.setCategory(categoryJTX1);
-        outputTaxFour.setClassification(one);
+		Tax.OutputTax outputTaxFour = new Tax.OutputTax();
+		outputTaxFour.setOutputTaxType(4);
+		outputTaxFour.setCategory(categoryJTX1);
+		outputTaxFour.setClassification(one);
 
-        List<Tax.OutputTax> outputTaxList = new  ArrayList<Tax.OutputTax>(1);
-        outputTaxList.add(outputTaxOne);
-        outputTaxList.add(outputTaxTwo);
-        outputTaxList.add(outputTaxThree);
-        outputTaxList.add(outputTaxFour);
-        tax.setOutputTax(outputTaxList);
+		List<Tax.OutputTax> outputTaxList = new ArrayList<Tax.OutputTax>(1);
+		outputTaxList.add(outputTaxOne);
+		outputTaxList.add(outputTaxTwo);
+		outputTaxList.add(outputTaxThree);
+		outputTaxList.add(outputTaxFour);
+		tax.setOutputTax(outputTaxList);
 
-        final List<Tax.SplitTaxRate> splitTaxRates = new ArrayList<>(1);
-        Tax.SplitTaxRate splitTaxRate = new Tax.SplitTaxRate();
-        splitTaxRate.setCategoryValue(categoryJTX1);
-        splitTaxRate.setClassificationValue(one);
-        splitTaxRate.setPercentage(1.0);
-        splitTaxRates.add(splitTaxRate);
-        tax.setSplitTaxRate(splitTaxRates);
+		final List<Tax.SplitTaxRate> splitTaxRates = new ArrayList<>(1);
+		Tax.SplitTaxRate splitTaxRate = new Tax.SplitTaxRate();
+		splitTaxRate.setCategoryValue(categoryJTX1);
+		splitTaxRate.setClassificationValue(one);
+		splitTaxRate.setPercentage(1.0);
+		splitTaxRates.add(splitTaxRate);
+		tax.setSplitTaxRate(splitTaxRates);
 
-        taxList.add(tax);
-        product.setTax(taxList);
-    }
+		taxList.add(tax);
+		product.setTax(taxList);
+	}
 
 	private static void setLegacySize(Product product) {
 		final LegacySize legacySize = new LegacySize();
@@ -453,12 +456,12 @@ public class ProductFactory {
 	}
 
 	private static Instant getFormattedTimestamp() {
-        return Instant.now();
-    }
+		return Instant.now();
+	}
 
 	private static LocalDate getFormattedDate() {
-        return LocalDate.now();
-    }
+		return LocalDate.now();
+	}
 
 	public static ProductWithBom getProductBom() {
 		return new ProductWithBom(DEFAULT_PRODUCT_ID, getBomList());
@@ -479,4 +482,30 @@ public class ProductFactory {
 		return billOfMaterialList;
 	}
 
+	public static List<SourceTransactionIds> getSourceTransactionIds() {
+		final List<SourceTransactionIds> transactionIdsList = new ArrayList<>();
+		final SourceTransactionIds sourceTransactionIds1 = new SourceTransactionIds();
+		final SourceTransactionIds sourceTransactionIds2 = new SourceTransactionIds();
+		sourceTransactionIds1.setSourceTransactionId("0000001641373308");
+		sourceTransactionIds1.setTotal(32L);
+		sourceTransactionIds2.setSourceTransactionId("0000001643171231");
+		sourceTransactionIds2.setTotal(25L);
+		transactionIdsList.add(sourceTransactionIds1);
+		transactionIdsList.add(sourceTransactionIds2);
+		return transactionIdsList;
+	}
+
+	public static ProductIntegrityData getProductIntegrityData() {
+		final String fromDateStr = "28-05-2018";
+		final String toDateStr = "29-05-2018";
+		final DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd-MM-yyyy");
+		final LocalDate dateFrom = LocalDate.parse(fromDateStr, formatter);
+		final LocalDate dateTo = LocalDate.parse(toDateStr, formatter);
+		List<String> presentInCSVnotInDB = new ArrayList<String>();
+		presentInCSVnotInDB.add("0000001643171231");
+		List<String> presentInDBnotInCSV = new ArrayList<String>();
+		presentInDBnotInCSV.add("0000001641373308");
+		return new ProductIntegrityData(dateFrom, dateTo, presentInDBnotInCSV, presentInCSVnotInDB, "Additional IDocs Present in CSV,Additional IDocs Present in DB");
+
+	}
 }

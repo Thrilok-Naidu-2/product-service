@@ -2,6 +2,7 @@ package com.marksandspencer.product.configuration;
 
 import ch.qos.logback.access.tomcat.LogbackValve;
 import com.marksandspencer.product.logging.LoggingFilter;
+import com.marksandspencer.product.repository.ProductIntegrityDataRepository;
 import com.marksandspencer.product.repository.ProductRepository;
 import com.marksandspencer.product.service.ProductMetaService;
 import com.marksandspencer.product.service.impl.ProductMetaServiceImpl;
@@ -59,7 +60,7 @@ public class ApplicationConfig extends WebMvcConfigurerAdapter {
 		this.collectionName = collectionName;
 	}
 
-    @Override
+	@Override
 	public void addResourceHandlers(final ResourceHandlerRegistry registry) {
 		registry.addResourceHandler("/static/**").addResourceLocations("/static/").setCachePeriod(3600);
 		registry.addResourceHandler("swagger-ui.html")
@@ -127,8 +128,8 @@ public class ApplicationConfig extends WebMvcConfigurerAdapter {
 	}
 
 	@Bean
-	public ProductMetaService productMetaService(final ProductRepository repo) {
-		return new ProductMetaServiceImpl(repo);
+	public ProductMetaService productMetaService(final ProductRepository productRepository, final ProductIntegrityDataRepository productIntegrityDataRepository) {
+		return new ProductMetaServiceImpl(productRepository, productIntegrityDataRepository);
 	}
 
 	@Bean
