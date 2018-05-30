@@ -75,6 +75,8 @@ public class I0016UpdateParser {
 
     private static final String VALUE_X = "X";
 
+    private static final String TEXT_ID = "02";
+
 
 
     @Autowired
@@ -588,23 +590,20 @@ public class I0016UpdateParser {
             }
         }
 
-        // check if there is a base UoM
+        // removing check for base UoM
         // if so then will match it. if not then skip
-        if (isNotBlank(article.getBaseUoM())) {
-            if (notEmptyCollection(article.getUomList())) {
-                for (I0016Message.Uom uom : article.getUomList()) {
-                    if (StringUtils.equals(article.getBaseUoM(), uom.getUomName())
-                            && uom.getUoMArtText() != null
-                            && uom.getUoMArtText().getUoMArticleDesc() != null) {
-                        final Product.Description description = new Product.Description();
-                        description.setTextDesc((String) commonUtils.requiredFieldConversion(uom.getUoMArtText().getUoMArticleDesc(), "UoMArticleDesc"));
-                        description.setTextDescType(ProductEnums.TextDescType.TILL);
-                        description.setTextLanguage(uom.getUoMArtText().getLangKeyIso() != null ? uom.getUoMArtText().getLangKeyIso() : LANGUAGE_EN);
-                        productDescriptions.add(description);
-                    }
+        if (notEmptyCollection(article.getUomList())) {
+            for (I0016Message.Uom uom : article.getUomList()) {
+                if (uom.getUoMArtText() != null && uom.getUoMArtText().getUoMArticleDesc() != null && StringUtils.equals(uom.getUoMArtText().getTextId(), TEXT_ID)) {
+                    final Product.Description description = new Product.Description();
+                    description.setTextDesc((String) commonUtils.requiredFieldConversion(uom.getUoMArtText().getUoMArticleDesc(), "UoMArticleDesc"));
+                    description.setTextDescType(ProductEnums.TextDescType.TILL);
+                    description.setTextLanguage(uom.getUoMArtText().getLangKeyIso() != null ? uom.getUoMArtText().getLangKeyIso() : LANGUAGE_EN);
+                    productDescriptions.add(description);
                 }
             }
         }
+
         return productDescriptions;
     }
 

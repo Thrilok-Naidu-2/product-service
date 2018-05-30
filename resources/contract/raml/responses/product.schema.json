@@ -28,7 +28,7 @@
             },
             "textDesc": {
               "type": "string",
-              "description": "Mapping Desc in appropriate segment",
+              "description": "Mapping Desc in appropriate segment- LONG description is from segment I0016/ArticleHeader/Article/ArticleDescription; TILL is from I0016/ArticleHeader/Article/UoM/UoMArtText where TextT ID = 02 (remove UoM from query as SAP Users do not follow it)",
               "maxLength": 500
             },
             "textLanguage": {

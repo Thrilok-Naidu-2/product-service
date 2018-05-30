@@ -671,6 +671,9 @@ public class I0016Message {
         @XStreamAlias("LangKeyISO")
         private String langKeyIso;
 
+        @XStreamAlias("TextID")
+        private String textId;
+
 
         public String getUoMArticleDesc() {
             return uoMArticleDesc;
@@ -686,6 +689,14 @@ public class I0016Message {
 
         public void setLangKeyIso(final String langKeyIso) {
             this.langKeyIso = langKeyIso;
+        }
+
+        public String getTextId() {
+            return textId;
+        }
+
+        public void setTextId(String textId) {
+            this.textId = textId;
         }
     }
 
