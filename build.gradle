@@ -188,6 +188,13 @@ configure(subprojects.findAll {it.name in ["webservice","dataextract","dataextra
         compile "org.raml:raml-parser-2:1.0.9"
     }
 
+    node {
+        version = '8.1.4'
+        npmVersion = '5.0.3'
+        download = true
+        // distBaseUrl = Custom artifactory location here for node/npm.
+    }
+
     npm_install{
         copy {
             from '../api-console/deref.js'
