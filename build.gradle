@@ -218,7 +218,7 @@ configure(subprojects.findAll {it.name in ["webservice","dataextract","dataextra
             into "${project.projectDir}/src/main/resources/contract/raml-deref/"
         }
         script = file('deref.js')
-        args = [ "${project.projectDir}/src/main/resources/contract/raml-deref/"]
+        args = [ "/src/main/resources/contract/raml-deref/"]
     }
 
     task cleanDerefFiles(type: Delete){
