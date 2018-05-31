@@ -149,11 +149,10 @@ public class StoreDisplaySales {
         }
     }
 
-    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonInclude(JsonInclude.Include.NON_DEFAULT)
     public enum HospStkMoveType {
         AUTOMATIC("Automatic"),
-        MANUAL("Manual"),
-        NOT_DEFINED(LoggingConstants.STRING_NOT_DEFINED);
+        MANUAL("Manual");
 
         private String value;
 

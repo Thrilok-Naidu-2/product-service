@@ -75,6 +75,8 @@ public class I0016UpdateParser {
 
     private static final String VALUE_X = "X";
 
+    private static final String TEXT_ID = "02";
+
 
 
     @Autowired
@@ -221,7 +223,7 @@ public class I0016UpdateParser {
      *
      * <p>If there is no xml value or it's empty, return null.
      * If xml matches valid value return the corresponding HospStkMoveType.
-     * If there is value that doesn't match, return NotDefined.
+     * If there is value that doesn't match, ignore the field.
      * </p>
      *
      * @param message contains article header and hosp stock type
@@ -236,12 +238,12 @@ public class I0016UpdateParser {
 
         // automatic and manual has been taken from the schema.
         switch (xmlHospType.toUpperCase()) {
-            case "AUTOMATIC" :
+            case ProductConstants.HOSP_STK_MOVE_TYPE_CODE_AUTOMATIC :
                 return StoreDisplaySales.HospStkMoveType.AUTOMATIC;
-            case "MANUAL" :
+            case ProductConstants.HOSP_STK_MOVE_TYPE_CODE_MANUAL :
                 return StoreDisplaySales.HospStkMoveType.MANUAL;
             default:
-                return StoreDisplaySales.HospStkMoveType.NOT_DEFINED;
+                return null;
         }
     }
 
@@ -588,23 +590,20 @@ public class I0016UpdateParser {
             }
         }
 
-        // check if there is a base UoM
+        // removing check for base UoM
         // if so then will match it. if not then skip
-        if (isNotBlank(article.getBaseUoM())) {
-            if (notEmptyCollection(article.getUomList())) {
-                for (I0016Message.Uom uom : article.getUomList()) {
-                    if (StringUtils.equals(article.getBaseUoM(), uom.getUomName())
-                            && uom.getUoMArtText() != null
-                            && uom.getUoMArtText().getUoMArticleDesc() != null) {
-                        final Product.Description description = new Product.Description();
-                        description.setTextDesc((String) commonUtils.requiredFieldConversion(uom.getUoMArtText().getUoMArticleDesc(), "UoMArticleDesc"));
-                        description.setTextDescType(ProductEnums.TextDescType.TILL);
-                        description.setTextLanguage(uom.getUoMArtText().getLangKeyIso() != null ? uom.getUoMArtText().getLangKeyIso() : LANGUAGE_EN);
-                        productDescriptions.add(description);
-                    }
+        if (notEmptyCollection(article.getUomList())) {
+            for (I0016Message.Uom uom : article.getUomList()) {
+                if (uom.getUoMArtText() != null && uom.getUoMArtText().getUoMArticleDesc() != null && StringUtils.equals(uom.getUoMArtText().getTextId(), TEXT_ID)) {
+                    final Product.Description description = new Product.Description();
+                    description.setTextDesc((String) commonUtils.requiredFieldConversion(uom.getUoMArtText().getUoMArticleDesc(), "UoMArticleDesc"));
+                    description.setTextDescType(ProductEnums.TextDescType.TILL);
+                    description.setTextLanguage(uom.getUoMArtText().getLangKeyIso() != null ? uom.getUoMArtText().getLangKeyIso() : LANGUAGE_EN);
+                    productDescriptions.add(description);
                 }
             }
         }
+
         return productDescriptions;
     }
 
@@ -847,28 +846,30 @@ public class I0016UpdateParser {
         final String primSizeIndex = article.getPrimarySizeIndex();
         final String secSizeRange = article.getSecSizeRange();
         final String secSizeIndex = article.getSecondarySizeIndex();
+        final ProductEnums.ProductCategory productCategory = parseProductCategory(article.getArticleCategory());
+        final ProductEnums.AssortmentListType assortmentListType = parseAssortmentListType(article.getAssortmentListType());
 
         if (isSizeNotAvailable(article)) {
             return null;
         }
 
         final Product.Size size = new Product.Size();
-        setPrimarySize(size, primSizeRange, primSizeIndex);
+        setPrimarySize(size, primSizeRange, primSizeIndex, productCategory, assortmentListType);
         setSecondarySize(size, secSizeRange, secSizeIndex);
 
         return size;
     }
 
-    private void setPrimarySize(final Product.Size size, final String primSizeRange, String primSizeIndex) {
+    private void setPrimarySize(final Product.Size size, final String primSizeRange, String primSizeIndex, final ProductEnums.ProductCategory productCategory, final ProductEnums.AssortmentListType assortmentListType) {
 
         if (isNotBlank(primSizeRange) && isNotBlank(primSizeIndex)) {
             com.marksandspencer.extractor.domain.persistence.referencedata.Size primarySizeRefData = referenceDataService.getPrimarySize(primSizeRange, primSizeIndex);
             if (primarySizeRefData != null) {
 
-                int position = convertToInteger(primarySizeRefData.getPosition());
+                int position = isSingleArticle(productCategory, assortmentListType) ? ProductConstants.INTEGER_ONE : convertToInteger(primarySizeRefData.getPosition());
                 size.setPrimarySizePosition(position);
 
-                String description = (String) commonUtils.requiredFieldConversion(getSizeDescriptionText(primarySizeRefData), "description");
+                String description = isSingleArticle(productCategory, assortmentListType) ? ProductConstants.ONE_SIZE : (String) commonUtils.requiredFieldConversion(getSizeDescriptionText(primarySizeRefData), "description");
                 size.setPrimarySizeDesc(description);
             } else {
                 logger.warn("Primary Size reference Data is not found for Range: " + primSizeRange + " and Index: " + primSizeIndex);
@@ -879,6 +880,10 @@ public class I0016UpdateParser {
             setDefaultPrimarySizeValues(size);
         }
 
+    }
+
+    private boolean isSingleArticle(final ProductEnums.ProductCategory productCategory, final ProductEnums.AssortmentListType assortmentListType) {
+        return ProductEnums.ProductCategory.SINGLE_ART.equals(productCategory) && (ProductEnums.AssortmentListType.C_AND_H.equals(assortmentListType) || ProductEnums.AssortmentListType.OUTLET.equals(assortmentListType));
     }
 
     private Product.Size setDefaultPrimarySizeValues(final Product.Size size) {

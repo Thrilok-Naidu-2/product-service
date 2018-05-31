@@ -5,13 +5,11 @@ import com.marksandspencer.product.factory.ProductFactory;
 import com.marksandspencer.product.service.ProductService;
 import com.marksandspencer.utils.raml.RamlValidator;
 import com.mongodb.MongoException;
-import com.netflix.hystrix.Hystrix;
 import io.restassured.RestAssured;
 import io.restassured.config.RestAssuredConfig;
 import io.restassured.config.SSLConfig;
 import io.restassured.http.ContentType;
 import org.apache.http.HttpStatus;
-import org.junit.AfterClass;
 import org.junit.Before;
 import org.junit.Test;
 import org.junit.runner.RunWith;
@@ -96,11 +94,6 @@ public class AcceptanceTest {
 	public void setup() {
 		final UserConfig.User user = userConfig.getUser();
 		RestAssured.authentication = basic(user.getName(), user.getPassword());
-	}
-
-	@AfterClass
-	public static void tearDownAfterClass() {
-		Hystrix.reset();
 	}
 
 	@Test

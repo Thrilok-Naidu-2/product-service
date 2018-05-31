@@ -1,7 +1,7 @@
 {
   "products": [
     {
-      "productId": "7845",
+      "productId": "000000000010008565",
       "productDescriptions" : [
         {
           "textDescType" : "LONG",
@@ -19,7 +19,7 @@
         "upc" : "12351234",
         "ean8" : "12345678",
         "ean13" : "1234512345123",
-        "shortCode" : "1234512345123"
+        "shortCode" : "12345"
       },
       "status" : "05",
       "assortmentListType" : "Outlet",
@@ -121,7 +121,7 @@
           "drainedWeight": 33,
           "unitsOfWeight": "KGM",
           "barcodes": {
-            "shortCode" : ["1234512345123"],
+            "shortCode" : ["12345"],
             "ean13" : ["1234512345123"],
             "ean8" : ["12345678"],
             "upc" : ["12351234"]
@@ -144,7 +144,7 @@
           "drainedWeight": 43,
           "unitsOfWeight": "KGM",
           "barcodes": {
-            "shortCode" : ["1234512345123"],
+            "shortCode" : ["12345"],
             "ean13" : ["1234512345123"],
             "ean8" : ["12345678"],
             "upc" : ["12351234"]
@@ -340,7 +340,7 @@
       "merchandiseCat": "A22020910",
       "barcodes": {
         "upc" : "12351234",
-        "ean13" : null,
+        "ean13" : "1235123412345",
         "ean8" : "12351234",
         "shortCode" : "1234"
       },

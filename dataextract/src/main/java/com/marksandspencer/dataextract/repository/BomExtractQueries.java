@@ -23,6 +23,6 @@ public class BomExtractQueries implements DataExtractQueries<ProductWithBom> {
 
 	@Override
 	public Page<ProductWithBom> findAll(final Pageable pageable) {
-		return productRepository.findByProductIdNotNull(pageable);
+		return productRepository.findByBomsNotNull(pageable);
 	}
 }
