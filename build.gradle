@@ -195,34 +195,31 @@ configure(subprojects.findAll {it.name in ["webservice","dataextract","dataextra
         // distBaseUrl = Custom artifactory location here for node/npm.
     }
 
-    npm_install{
-        copy {
-            from '../api-console/deref.js'
-            into '/'
-        }
-        copy {
-            from '../api-console/package.json'
-            into '/'
-        }
+    task copyRamlConfigFiles(type: Copy) {
+        from '../resources/contract/raml/'
+        into 'src/main/resources/contract/raml-deref/'
+    }
+
+    task copyDerefJs(type: Copy) {
+        from '../api-console/deref.js'
+        into '/'
+    }
+
+    task copyPackageJson(type: Copy) {
+        from '../api-console/package.json'
+        into '/'
     }
 
     task derefSchema(type: NodeTask) {
-        copy {
-            from '../resources/contract/raml/'
-            into '../resources/contract/raml-deref/'
-        }
         script = file('deref.js')
-        args = ['../resources/contract/raml-deref/']
+        args = ['src/main/resources/contract/raml-deref/']
     }
 
     task cleanDerefFiles(type: Delete){
-        delete '../resources/contract/raml-deref/'
-        delete '/deref.js'
-        delete '/package.json'
-
+        delete 'src/main/resources/contract/raml-deref/'
     }
 
-    derefSchema.dependsOn npmInstall
+    derefSchema.dependsOn copyRamlConfigFiles,copyDerefJs,copyPackageJson,npmInstall
     processResources.dependsOn derefSchema
     acceptanceTest.finalizedBy(cleanDerefFiles)
 }
