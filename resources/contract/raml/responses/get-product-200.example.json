@@ -16,8 +16,7 @@
   "barcodes": {
     "upc" : "12351234",
     "ean8" : "12345678",
-    "ean13" : "1234512345123",
-    "shortCode" : "1234512345123"
+    "ean13" : "1234512345123"
   },
   "status" : "05",
   "assortmentListType" : "Outlet",

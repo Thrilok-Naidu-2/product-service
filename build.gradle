@@ -199,6 +199,12 @@ configure(subprojects.findAll {it.name in ["webservice","dataextract","dataextra
             from "${project.projectDir}/../api-console/package.json"
             into "${project.projectDir}"
         }
+        copy {
+            println "Copy raml files for ${project.projectDir}"
+            from "${project.projectDir}/../resources/contract/raml/"
+            into "${project.projectDir}/../resources/contract/raml-deref/"
+        }
+
         doLast {
             println("npm install complete")
         }
@@ -212,17 +218,15 @@ configure(subprojects.findAll {it.name in ["webservice","dataextract","dataextra
     }
 
     task derefSchema(type: NodeTask) {
-        copy {
-            println "Copy raml files for ${project.projectDir}"
-            from "${project.projectDir}/../resources/contract/raml/"
-            into "${project.projectDir}/src/main/resources/contract/raml-deref/"
-        }
         script = file('deref.js')
-        args = [ "/src/main/resources/contract/raml-deref/"]
+        args = [ "../resources/contract/raml-deref/"]
+        doLast {
+            println("derefSchema complete")
+        }
     }
 
     task cleanDerefFiles(type: Delete){
-        delete  "${project.projectDir}/src/main/resources/contract/raml-deref/"
+        delete  "${project.projectDir}/../resources/contract/raml-deref/"
         delete  "${project.projectDir}/package.json"
         delete  "${project.projectDir}/deref.js"
     }
