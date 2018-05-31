@@ -213,17 +213,14 @@ configure(subprojects.findAll {it.name in ["webservice","dataextract","dataextra
 
     npm_install{
         copy {
-            println "Copy deref.js for ${project.projectDir}"
             from "${project.projectDir}/../api-console/deref.js"
             into "${project.projectDir}"
         }
         copy {
-            println "Copy package.json for ${project.projectDir}"
             from "${project.projectDir}/../api-console/package.json"
             into "${project.projectDir}"
         }
         copy {
-            println "Copy raml files for ${project.projectDir}"
             from "${project.projectDir}/../resources/contract/raml/"
             into "${project.projectDir}/../resources/contract/raml-deref/"
         }
@@ -233,12 +230,12 @@ configure(subprojects.findAll {it.name in ["webservice","dataextract","dataextra
         }
     }
 
-   /* node {
+    node {
         version = '8.1.4'
         npmVersion = '5.0.3'
         download = true
         // distBaseUrl = Custom artifactory location here for node/npm.
-    }*/
+    }
 
     task derefSchema(type: NodeTask) {
         script = file('deref.js')
