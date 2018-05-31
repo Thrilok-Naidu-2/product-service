@@ -188,6 +188,22 @@ configure(subprojects.findAll {it.name in ["webservice","dataextract","dataextra
         compile "org.raml:raml-parser-2:1.0.9"
     }
 
+    npm_install{
+        copy {
+            println "Copy deref.js for ${project.projectDir}"
+            from "${project.projectDir}/../api-console/deref.js"
+            into "${project.projectDir}"
+        }
+        copy {
+            println "Copy package.json for ${project.projectDir}"
+            from "${project.projectDir}/../api-console/package.json"
+            into "${project.projectDir}"
+        }
+        doLast {
+            println("npm install complete")
+        }
+    }
+
     node {
         version = '8.1.4'
         npmVersion = '5.0.3'
@@ -195,31 +211,23 @@ configure(subprojects.findAll {it.name in ["webservice","dataextract","dataextra
         // distBaseUrl = Custom artifactory location here for node/npm.
     }
 
-    task copyRamlConfigFiles(type: Copy) {
-        from '../resources/contract/raml/'
-        into 'src/main/resources/contract/raml-deref/'
-    }
-
-    task copyDerefJs(type: Copy) {
-        from '../api-console/deref.js'
-        into '/'
-    }
-
-    task copyPackageJson(type: Copy) {
-        from '../api-console/package.json'
-        into '/'
-    }
-
     task derefSchema(type: NodeTask) {
+        copy {
+            println "Copy raml files for ${project.projectDir}"
+            from "${project.projectDir}/../resources/contract/raml/"
+            into "${project.projectDir}/src/main/resources/contract/raml-deref/"
+        }
         script = file('deref.js')
-        args = ['src/main/resources/contract/raml-deref/']
+        args = [ "${project.projectDir}/src/main/resources/contract/raml-deref/"]
     }
 
     task cleanDerefFiles(type: Delete){
-        delete 'src/main/resources/contract/raml-deref/'
+        delete  "${project.projectDir}/src/main/resources/contract/raml-deref/"
+        delete  "${project.projectDir}/package.json"
+        delete  "${project.projectDir}/deref.js"
     }
 
-    derefSchema.dependsOn copyRamlConfigFiles,copyDerefJs,copyPackageJson,npmInstall
+    derefSchema.dependsOn npmInstall
     processResources.dependsOn derefSchema
     acceptanceTest.finalizedBy(cleanDerefFiles)
 }
