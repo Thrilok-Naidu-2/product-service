@@ -11,6 +11,7 @@
     "productCategory": "SingleArticle",
     "parentProductId": "000000000010008563",
     "merchandiseCat": "A11020210",
+    "baseTradeItemFormat": "EA",
     "barcodes": {
       "upc":"01234567",
       "ean8":"01234567",
@@ -27,13 +28,35 @@
     "colourCode": "Y0",
     "colourDesc": "Red",
     "alcoholPercentage":0.0,
+    "consumerInformation": {
+      "alcoholPercentage": 0.0,
+      "numberOfServings": 2
+    },
     "size": {
       "primarySizeDesc" : "primary",
       "primarySizePosition" : 0,
       "secondarySizePosition" : 1,
       "secondarySizeDesc" : "secondary"
     },
-    "isEcomExclusive" : false,
+    "legacySize": {
+      "primarySizeRange": "R2",
+      "primarySizeIndex": 1,
+      "secondarySizeRange": "S2",
+      "secondarySizeIndex": 2
+    },
+    "colours": [
+      {
+        "chart": "MandS",
+        "code": "Y0",
+        "descriptions": [
+          {
+            "description": "BLACK",
+            "language": "EN"
+          }
+        ]
+      }
+    ],
+    "ecomExclusive" : false,
     "season": {
       "season" : "Spring",
       "year" : "2017"
@@ -44,22 +67,138 @@
       "activationDate":"2016-11-14",
       "salesProfile": "2590",
       "salesProfileDesc": "MEALS"
+    }
+    ],
+    "productLife": {
+      "totalShelfLife" : "0",
+      "periodIndicator" : "Month"
+    },
+    "version": [
+      {
+        "version": 1,
+        "depth": "360.00",
+        "height": "220.00",
+        "width": "640.00",
+        "unitsOfDimension": "mm",
+        "volume": "73728000.00",
+        "unitsOfVolume": "MMQ",
+        "grossWeight": "0.00",
+        "unitNetWeight": 55,
+        "drainedWeight": 33,
+        "unitsOfWeight": "KGM",
+        "barcodes": {
+          "shortCode" : ["1234512345123"],
+          "ean13" : ["1234512345123"],
+          "ean8" : ["12345678"],
+          "upc" : ["12351234"]
+        },
+        "comparativePricing": {
+          "value": 0.00,
+          "unitsOfComparison": "ml"
+        }
+      },
+      {
+        "version": 2,
+        "depth": "460.00",
+        "height": "320.00",
+        "width": "740.00",
+        "unitsOfDimension": "mm",
+        "volume": "83728000.00",
+        "unitsOfVolume": "MMQ",
+        "grossWeight": "0.00",
+        "unitNetWeight": 65,
+        "drainedWeight": 43,
+        "unitsOfWeight": "KGM",
+        "barcodes": {
+          "shortCode" : ["1234512345123"],
+          "ean13" : ["1234512345123"],
+          "ean8" : ["12345678"],
+          "upc" : ["12351234"]
+        },
+        "comparativePricing": {
+          "value": 0.00,
+          "unitsOfComparison": "ml"
+        }
       }
     ],
     "groups": {
       "order": "DepositPaid",
       "hospOrderingGrpID" : "000000060105750003"
     },
+    "productRestrictions" : {
+      "ageRestriction" : [
+        {
+          "country" : "BE",
+          "value" : 1
+        },
+        {
+          "country" : "GB",
+          "value" : 2
+        },
+        {
+          "country" : "IE",
+          "value" : 0
+        },
+        {
+          "country" : "FR",
+          "value" : 0
+        }
+      ]
+    },
+    "strokeDesc" : [
+      {
+        "language" : "EN",
+        "description" : "PANA PTX60 H/THEA"
+      }
+    ],
     "storeDisplaySales":{
-      "displayMethod": "Unit",
+      "hospStkMovementType" : "Manual",
+      "displayMethod":"Unit",
       "couponAccepted": true,
-      "serviceWarranty": true,
-      "hospStkMovementType" : "Manual"
+      "serviceWarranty": true
+    },
+    "freshChilled": {
+      "tillcard": true,
+      "typeCode": true,
+      "catchweightType":"Catchweight"
+    },
+    "suspendedDate": "2016-09-27",
+    "customs": {
+      "commodityCode": "1904101000"
+    },
+    "suppliers": [
+      {
+        "supplierID": "M00188",
+        "factories": [
+          {
+            "factoryID": "M00188",
+            "primaryFactory": true
+          }
+        ]
+      },
+      {
+        "supplierID": "M09664",
+        "factories": [
+          {
+            "factoryID": "1000003478",
+            "primaryFactory": false
+          }
+        ]
+      }
+    ],
+    "properties": {
+      "boxedHanging": "Boxed",
+      "customMade": false
     },
     "hierarchies": {
       "product": "G8-T0114V",
       "merchandising": "A11020210"
     },
+    "pack": [
+      {
+        "packID": "000000022422218004DIS"
+      }
+    ],
     "tax" : [
       {
         "country" : "IE",
@@ -75,7 +214,9 @@
             "classification" : "1"
           }
         ],
-        "splitTaxRate" : []
+        "splitTaxRate" : [],
+        "inputTaxIndicator" : "1",
+        "agencyCode":"Revenue Canada"
       }
     ]
   },
@@ -91,6 +232,7 @@
     "productCategory": "SingleArticle",
     "parentProductId": "000000000010009120",
     "merchandiseCat": "A22020910",
+    "baseTradeItemFormat": "EA",
     "barcodes": {
       "upc":"01234567",
       "ean8":"01234567",
@@ -102,16 +244,40 @@
     "productType": "Perishables",
     "lastUpdatedSource": "2001-05-14T18:24:22Z",
     "strokeNumber": "10784",
+    "barcodeIndicator": true,
     "hierarchyLevel8": "G8-T0114V",
     "colourCode": "Y0",
+    "colourDesc": "Red",
     "alcoholPercentage":0.0,
+    "consumerInformation": {
+      "alcoholPercentage": 0.0,
+      "numberOfServings": 2
+    },
     "size": {
       "primarySizeDesc" : "primary",
       "primarySizePosition" : 0,
       "secondarySizePosition" : 1,
       "secondarySizeDesc" : "secondary"
     },
-    "isEcomExclusive" : false,
+    "legacySize": {
+      "primarySizeRange": "R2",
+      "primarySizeIndex": 1,
+      "secondarySizeRange": "S2",
+      "secondarySizeIndex": 2
+    },
+    "colours": [
+      {
+        "chart": "MandS",
+        "code": "Y0",
+        "descriptions": [
+          {
+            "description": "BLACK",
+            "language": "EN"
+          }
+        ]
+      }
+    ],
+    "ecomExclusive" : false,
     "season": {
       "season" : "Spring",
       "year" : "2017"
@@ -123,20 +289,21 @@
         "height" : "0.000",
         "width" : "0.000",
         "unitsOfDimension" : "MMT",
+        "volume": "73728000.00",
+        "unitsOfVolume": "MMQ",
         "grossWeight" : "0.000",
         "unitNetWeight" : 11.0,
         "drainedWeight" : 1.0,
         "unitsOfWeight" : "KGM",
         "barcodes" : {
-          "ean13" : [
-            "3595890219030"
-          ],
-          "upc" : [
-            "06367602"
-          ]
+          "shortCode" : ["1234512345123"],
+          "ean13" : ["1234512345123"],
+          "ean8" : ["12345678"],
+          "upc" : ["12351234"]
         },
         "comparativePricing" : {
-          "value" : 0.0
+          "value" : 0.0,
+          "unitsOfComparison": "ml"
         }
       }
     ],
@@ -156,6 +323,26 @@
       "order": "DepositPaid",
       "hospOrderingGrpID" : "000000060105750002"
     },
+    "productRestrictions" : {
+      "ageRestriction" : [
+        {
+          "country" : "BE",
+          "value" : 1
+        },
+        {
+          "country" : "GB",
+          "value" : 2
+        },
+        {
+          "country" : "IE",
+          "value" : 0
+        },
+        {
+          "country" : "FR",
+          "value" : 0
+        }
+      ]
+    },
     "strokeDesc" : [
       {
         "language" : "EN",
@@ -163,15 +350,53 @@
       }
     ],
     "storeDisplaySales":{
-      "displayMethod": "Unit",
+      "hospStkMovementType" : "Manual",
+      "displayMethod":"Unit",
       "couponAccepted": true,
-      "serviceWarranty": true,
-      "hospStkMovementType" : "Manual"
+      "serviceWarranty": true
+    },
+    "freshChilled": {
+      "tillcard": true,
+      "typeCode": true,
+      "catchweightType":"Catchweight"
+    },
+    "suspendedDate": "2016-09-27",
+    "customs": {
+      "commodityCode": "1904101000"
+    },
+    "suppliers": [
+      {
+        "supplierID": "M00188",
+        "factories": [
+          {
+            "factoryID": "M00188",
+            "primaryFactory": true
+          }
+        ]
+      },
+      {
+        "supplierID": "M09664",
+        "factories": [
+          {
+            "factoryID": "1000003478",
+            "primaryFactory": false
+          }
+        ]
+      }
+    ],
+    "properties": {
+      "boxedHanging": "Boxed",
+      "customMade": false
     },
     "hierarchies": {
       "product": "G8-T0114V",
       "merchandising": "A11020210"
     },
+    "pack": [
+      {
+        "packID": "000000022422218004DIS"
+      }
+    ],
     "tax" : [
       {
         "country" : "IE",
@@ -187,7 +412,9 @@
             "classification" : "1"
           }
         ],
-        "splitTaxRate" : []
+        "splitTaxRate" : [],
+        "inputTaxIndicator" : "1",
+        "agencyCode":"CA"
       }
     ]
   }

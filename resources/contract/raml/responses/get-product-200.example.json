@@ -17,7 +17,7 @@
     "upc" : "12351234",
     "ean8" : "12345678",
     "ean13" : "1234512345123",
-    "shortCode" : "1234512345123"
+    "shortCode" : "12345"
   },
   "status" : "05",
   "assortmentListType" : "Outlet",
@@ -72,27 +72,37 @@
     {
       "country": "GB",
       "status": "Active",
-      "activationDate": "2016-11-14"
+      "activationDate": "2016-11-14",
+      "salesProfile": "2590",
+      "salesProfileDesc": "MEALS"
     },
     {
       "country": "IE",
       "status": "Active",
-      "activationDate": "2016-11-14"
+      "activationDate": "2016-11-14",
+      "salesProfile": "2517",
+      "salesProfileDesc": "STANDARD TRADE"
     },
     {
       "country": "FR",
       "status": "Active",
-      "activationDate": "2016-11-14"
+      "activationDate": "2016-11-14",
+      "salesProfile": "239",
+      "salesProfileDesc": "HORTICULTURE"
     },
     {
       "country": "NL",
       "status": "Active",
-      "activationDate": "2016-11-14"
+      "activationDate": "2016-11-14",
+      "salesProfile": "2520",
+      "salesProfileDesc": "TO GO"
     },
     {
       "country": "BE",
       "status": "Active",
-      "activationDate": "2016-11-14"
+      "activationDate": "2016-11-14",
+      "salesProfile": "2519",
+      "salesProfileDesc": "WINES & DRINKS"
     }
   ],
   "version": [
@@ -109,7 +119,7 @@
       "drainedWeight": 33,
       "unitsOfWeight": "KGM",
       "barcodes": {
-        "shortCode" : ["1234512345123"],
+        "shortCode" : ["12345"],
         "ean13" : ["1234512345123"],
         "ean8" : ["12345678"],
         "upc" : ["12351234"]
@@ -132,7 +142,7 @@
       "drainedWeight": 43,
       "unitsOfWeight": "KGM",
       "barcodes": {
-        "shortCode" : ["1234512345123"],
+        "shortCode" : ["12345"],
         "ean13" : ["1234512345123"],
         "ean8" : ["12345678"],
         "upc" : ["12351234"]
@@ -182,7 +192,9 @@
           "classification" : "1"
         }
       ],
-      "splitTaxRate" : []
+      "splitTaxRate" : [],
+      "inputTaxIndicator" : "1",
+      "agencyCode":"Revenue Canada"
     },
 
     {
@@ -199,7 +211,9 @@
           "classification" : "1"
         }
       ],
-      "splitTaxRate" : []
+      "splitTaxRate" : [],
+      "inputTaxIndicator" : "2",
+      "agencyCode":"CA"
     },
 
     {
@@ -217,7 +231,8 @@
         }
       ],
       "splitTaxRate" : [],
-      "inputTaxIndicator" : "1"
+      "inputTaxIndicator" : "1",
+      "agencyCode":"Customs"
     },
 
     {
@@ -244,7 +259,9 @@
           "classification" : "1"
         }
       ],
-      "splitTaxRate" : []
+      "splitTaxRate" : [],
+      "inputTaxIndicator" : "2",
+      "agencyCode":"Excise"
     }
   ],
   "strokeDesc" : [
@@ -258,6 +275,39 @@
     "couponAccepted": true,
     "serviceWarranty": true,
     "hospStkMovementType" : "Manual"
+  },
+  "freshChilled": {
+    "tillcard": true,
+    "typeCode": true,
+    "catchweightType":"Catchweight"
+  },
+  "suspendedDate": "2016-09-27",
+  "customs": {
+    "commodityCode": "1904101000"
+  },
+  "suppliers": [
+    {
+      "supplierID": "M00188",
+      "factories": [
+        {
+          "factoryID": "M00188",
+          "primaryFactory": true
+        }
+      ]
+    },
+    {
+      "supplierID": "M09664",
+      "factories": [
+        {
+          "factoryID": "1000003478",
+          "primaryFactory": false
+        }
+      ]
+    }
+  ],
+  "properties": {
+    "boxedHanging": "Boxed",
+    "customMade": false
   },
   "hierarchies": {
     "product": "G8-T0114V",
