@@ -3,13 +3,13 @@ package com.marksandspencer.product.service.impl;
 import com.google.common.collect.Iterators;
 import com.google.common.collect.PeekingIterator;
 import com.marksandspencer.product.domain.ProductIntegrityData;
-import com.marksandspencer.product.domain.response.MessageResponse;
 import com.marksandspencer.product.domain.response.ProductCountResponse;
 import com.marksandspencer.product.domain.wrappers.response.SourceTransactionIds;
 import com.marksandspencer.product.helper.CSVUtils;
 import com.marksandspencer.product.repository.ProductIntegrityDataRepository;
 import com.marksandspencer.product.repository.ProductRepository;
 import com.marksandspencer.product.service.ProductMetaService;
+import org.apache.commons.lang3.StringUtils;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 
@@ -40,15 +40,18 @@ public class ProductMetaServiceImpl implements ProductMetaService {
 		return new ProductCountResponse(productRepository.count());
 	}
 
+	/*
+	* This method will read the IDoc Numbers from CSV , compare the same with list retrieved data.
+	* Then save the comparison results to separate collection
+	* */
 	@Override
 	public ProductIntegrityData reconcileProductData(final String fromDate, final String toDate, final MultipartFile multipartFile) throws IOException, ParseException {
 		DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd-MM-yyyy");
 		LocalDate dateFrom = LocalDate.parse(fromDate, formatter);
 		LocalDate dateTo = LocalDate.parse(toDate, formatter);
 		List<String> sourceTransactionIds = new ArrayList<String>();
-		List<String> presentInCSVnotInDB = new ArrayList<String>();
-		List<String> presentInDBnotInCSV = new ArrayList<String>();
-		MessageResponse message = new MessageResponse();
+		List<String> presentInCsvNotInDb = new ArrayList<String>();
+		List<String> presentInDbNotInCsv = new ArrayList<String>();
 		List<String> iDocNumberList = getCSVContents(multipartFile);
 		iDocNumberList.sort(null);
 		List<SourceTransactionIds> productsList = productRepository.findSourceTransactionIdsBetweenDates(dateFrom, dateTo);
@@ -58,20 +61,28 @@ public class ProductMetaServiceImpl implements ProductMetaService {
 
 		compareSortedLists(
 				iDocNumberList, sourceTransactionIds,
-				presentInCSVnotInDB, presentInDBnotInCSV);
-		ProductIntegrityData productIntegrityData = new ProductIntegrityData(dateFrom, dateTo, presentInCSVnotInDB, presentInDBnotInCSV, getStatus(presentInCSVnotInDB, presentInDBnotInCSV));
+				presentInCsvNotInDb, presentInDbNotInCsv);
+		ProductIntegrityData productIntegrityData = new ProductIntegrityData(dateFrom, dateTo, presentInCsvNotInDb, presentInDbNotInCsv, getStatus(presentInCsvNotInDb, presentInDbNotInCsv));
 		productIntegrityDataRepository.save(productIntegrityData);
 
 		return productIntegrityData;
 	}
 
-	private String getStatus(final List<String> presentInCSVnotInDB, final List<String> presentInDBnotInCSV) {
+	@Override
+	public List<ProductIntegrityData> getProductIntegrityDataListForDateRange(final String fromDate, final String toDate) {
+		DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd-MM-yyyy");
+		LocalDate dateFrom = LocalDate.parse(fromDate, formatter);
+		LocalDate dateTo = LocalDate.parse(toDate, formatter);
+		return productIntegrityDataRepository.findByFromDateAndToDate(dateFrom, dateTo);
+	}
+
+	private String getStatus(final List<String> presentInCsvNotInDb, final List<String> presentInDbNotInCsv) {
 		String message = "";
-		message = !presentInCSVnotInDB.isEmpty() ? "Additional IDocs Present in CSV" : "";
+		message = !presentInCsvNotInDb.isEmpty() ? "Additional IDocs Present in CSV" : "";
 		if (!message.isEmpty()) {
-			message += !presentInDBnotInCSV.isEmpty() ? ",Additional IDocs Present in DB" : "";
+			message += !presentInDbNotInCsv.isEmpty() ? ",Additional IDocs Present in DB" : "";
 		} else {
-			message += !presentInDBnotInCSV.isEmpty() ? "Additional IDocs Present in DB" : "";
+			message += !presentInDbNotInCsv.isEmpty() ? "Additional IDocs Present in DB" : "";
 		}
 
 		return message;
@@ -85,7 +96,11 @@ public class ProductMetaServiceImpl implements ProductMetaService {
 
 		while (scanner.hasNext()) {
 			List<String> line = CSVUtils.parseLine(scanner.nextLine());
-			iDocNumberList.add(line.get(0));
+			if (StringUtils.isNumeric(line.get(0))) {
+				// Format Idoc number to 16 digit string with preceding zeros to make it equal with data in mongodb
+				String formatted = String.format("%016d", Integer.parseUnsignedInt(line.get(0)));
+				iDocNumberList.add(formatted);
+			}
 		}
 		scanner.close();
 		return iDocNumberList;

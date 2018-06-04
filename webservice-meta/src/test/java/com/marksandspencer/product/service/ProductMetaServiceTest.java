@@ -50,6 +50,8 @@ public class ProductMetaServiceTest {
 
 	private final LocalDate dateTo = LocalDate.parse(toDateStr, formatter);
 
+	private final List<ProductIntegrityData> defaultProductIntegrityDataList = ProductFactory.getProductIntegrityDataList();
+
 	@Before
 	public void setup() {
 		productMetaService = new ProductMetaServiceImpl(productRepository, productIntegrityDataRepository);
@@ -112,5 +114,17 @@ public class ProductMetaServiceTest {
 		assertEquals(result.getStatus(), "");
 		assertEquals(result.getAdditionalIDocsInDB().isEmpty(), true);
 		assertEquals(result.getAdditionalIDocsInCSV().isEmpty(), true);
+	}
+
+	@Test
+	public void shouldReturnProductIntegrityDataForDateRange() throws IOException, ParseException {
+		when(productIntegrityDataRepository.findByFromDateAndToDate(dateFrom, dateTo)).thenReturn(defaultProductIntegrityDataList);
+
+		final List<ProductIntegrityData> result = productMetaService.getProductIntegrityDataListForDateRange(fromDateStr, toDateStr);
+		verify(productIntegrityDataRepository, times(1)).findByFromDateAndToDate(dateFrom, dateTo);
+		assertEquals(result.get(0).getAdditionalIDocsInCSV(), defaultProductIntegrityDataList.get(0).getAdditionalIDocsInCSV());
+		assertEquals(result.get(0).getAdditionalIDocsInDB(), defaultProductIntegrityDataList.get(0).getAdditionalIDocsInDB());
+		assertEquals(result.get(0).getStatus(), defaultProductIntegrityDataList.get(0).getStatus());
+
 	}
 }

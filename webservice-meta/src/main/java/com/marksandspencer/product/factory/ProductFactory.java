@@ -1,31 +1,25 @@
 package com.marksandspencer.product.factory;
 
 
-import com.marksandspencer.product.domain.BillOfMaterial;
+import com.marksandspencer.product.domain.Colour;
+import com.marksandspencer.product.domain.ColourDescription;
+import com.marksandspencer.product.domain.Customs;
+import com.marksandspencer.product.domain.FreshChilled;
+import com.marksandspencer.product.domain.Group;
+import com.marksandspencer.product.domain.Hierarchies;
+import com.marksandspencer.product.domain.LegacySize;
 import com.marksandspencer.product.domain.Product;
 import com.marksandspencer.product.domain.ProductDescription;
 import com.marksandspencer.product.domain.ProductEnums;
-import com.marksandspencer.product.domain.ProductIntegrityData;
-import com.marksandspencer.product.domain.ProductListing;
-import com.marksandspencer.product.domain.Group;
-import com.marksandspencer.product.domain.Season;
-import com.marksandspencer.product.domain.Version;
-import com.marksandspencer.product.domain.StrokeDescription;
 import com.marksandspencer.product.domain.ProductGroups;
-import com.marksandspencer.product.domain.StoreDisplaySales;
-import com.marksandspencer.product.domain.FreshChilled;
-import com.marksandspencer.product.domain.Customs;
+import com.marksandspencer.product.domain.ProductIntegrityData;
 import com.marksandspencer.product.domain.ProductRestrictions;
-import com.marksandspencer.product.domain.LegacySize;
-import com.marksandspencer.product.domain.Colour;
-import com.marksandspencer.product.domain.ColourDescription;
-import com.marksandspencer.product.domain.Hierarchies;
+import com.marksandspencer.product.domain.Season;
+import com.marksandspencer.product.domain.StoreDisplaySales;
+import com.marksandspencer.product.domain.StrokeDescription;
 import com.marksandspencer.product.domain.Tax;
-import com.marksandspencer.product.domain.projections.ProductWithBom;
-import com.marksandspencer.product.domain.wrappers.response.GroupList;
+import com.marksandspencer.product.domain.Version;
 import com.marksandspencer.product.domain.wrappers.response.SourceTransactionIds;
-import com.marksandspencer.product.enums.BomUnitQuantityEnum;
-import org.springframework.data.domain.PageImpl;
 
 import java.time.Instant;
 import java.time.LocalDate;
@@ -44,120 +38,7 @@ public class ProductFactory {
 
 	private static final String COLOUR_CODE = "Y0";
 
-	private static final String TIMESTAMP_FORMAT = "yyyy-mm-dd hh:mm:ss";
-
-	private static final String DATE_FORMAT = "yyyy-mm-dd";
-
 	private static final String DEFAULT_LANGUAGE = "EN";
-
-	/**
-	 * Create a mock list of products.
-	 *
-	 * @return list of mocked products
-	 */
-	public static PageImpl<ProductListing> getProductList() {
-
-		final List<ProductListing> productListings = new ArrayList<>();
-
-		final ProductListing list_one = new ProductListing();
-		list_one.setProductId("1234");
-		final ProductDescription description_one = new ProductDescription();
-		description_one.setTextDesc("Lovely black dress");
-		description_one.setTextDescType(ProductEnums.TextDescType.LONG);
-		description_one.setTextLanguage(DEFAULT_LANGUAGE);
-		final List<ProductDescription> descriptionList_one = new ArrayList<>();
-		descriptionList_one.add(description_one);
-		list_one.setProductDescriptions(descriptionList_one);
-		list_one.setProductType(ProductEnums.ProductType.FASHION);
-		final Product.Barcodes barcodes_one = new Product.Barcodes();
-		barcodes_one.setUpc("06478637");
-		list_one.setBarcodes(barcodes_one);
-		list_one.setStrokeNumber("1137");
-		list_one.setColourCode(COLOUR_CODE);
-
-		final ProductListing list_two = new ProductListing();
-		list_two.setProductId("78945");
-		final ProductDescription description_two = new ProductDescription();
-		description_two.setTextDesc("Suave blue trousers");
-		description_two.setTextDescType(ProductEnums.TextDescType.LONG);
-		description_two.setTextLanguage("FR");
-		final List<ProductDescription> descriptionList_two = new ArrayList<>();
-		descriptionList_two.add(description_two);
-		list_two.setProductDescriptions(descriptionList_two);
-		list_two.setProductType(ProductEnums.ProductType.FASHION);
-		final Product.Barcodes barcodes_two = new Product.Barcodes();
-		barcodes_two.setUpc("06478638");
-		list_two.setBarcodes(barcodes_two);
-		list_two.setStrokeNumber("1138");
-		list_two.setColourCode("Y1");
-
-		productListings.add(list_one);
-		productListings.add(list_two);
-
-		final PageImpl<ProductListing> pageProductListings;
-		pageProductListings = new PageImpl<>(productListings);
-
-		return pageProductListings;
-	}
-
-	public static List<ProductListing> getProductListNoPage() {
-
-		final List<ProductListing> productListings = new ArrayList<>();
-
-		final ProductListing list_one = new ProductListing();
-		list_one.setProductId("1234");
-		final ProductDescription description_one = new ProductDescription();
-		description_one.setTextDesc("Lovely black dress");
-		description_one.setTextDescType(ProductEnums.TextDescType.LONG);
-		description_one.setTextLanguage(DEFAULT_LANGUAGE);
-		final List<ProductDescription> descriptionList_one = new ArrayList<>();
-		descriptionList_one.add(description_one);
-		list_one.setProductDescriptions(descriptionList_one);
-		list_one.setProductType(ProductEnums.ProductType.FASHION);
-		final Product.Barcodes barcodes_one = new Product.Barcodes();
-		barcodes_one.setUpc("06478637");
-		list_one.setBarcodes(barcodes_one);
-		list_one.setStrokeNumber("1137");
-		list_one.setColourCode(COLOUR_CODE);
-
-		final ProductListing list_two = new ProductListing();
-		list_two.setProductId("78945");
-		final ProductDescription description_two = new ProductDescription();
-		description_two.setTextDesc("Suave blue trousers");
-		description_two.setTextDescType(ProductEnums.TextDescType.LONG);
-		description_two.setTextLanguage("FR");
-		final List<ProductDescription> descriptionList_two = new ArrayList<>();
-		descriptionList_two.add(description_two);
-		list_two.setProductDescriptions(descriptionList_two);
-		list_two.setProductType(ProductEnums.ProductType.FASHION);
-		final Product.Barcodes barcodes_two = new Product.Barcodes();
-		barcodes_two.setUpc("06478638");
-		list_two.setBarcodes(barcodes_two);
-		list_two.setStrokeNumber("1138");
-		list_two.setColourCode("Y1");
-
-		productListings.add(list_one);
-		productListings.add(list_two);
-
-		final List<ProductListing> pageProductListings;
-		pageProductListings = new ArrayList<>(productListings);
-
-		return pageProductListings;
-	}
-
-	public static List<Product> getProductsList() {
-		final List<Product> list = new ArrayList<>();
-		list.add(getProduct(DEFAULT_PRODUCT_ID));
-		list.add(getProduct("5678"));
-		return list;
-	}
-
-	public static PageImpl<Product> getPageProductsList() {
-		final List<Product> list = new ArrayList<>();
-		list.add(getProduct(DEFAULT_PRODUCT_ID));
-		list.add(getProduct("5678"));
-		return new PageImpl<>(list);
-	}
 
 	private static List<String> getProductIdList(final String prefix) {
 		final List<String> productIds = new ArrayList<>();
@@ -192,24 +73,6 @@ public class ProductFactory {
 		topLevelGroup.setGroup(group);
 		topLevelGroup.setNestedGroups(groups);
 		return topLevelGroup;
-	}
-
-	public static List<Group> getNestedGroups() {
-		final List<Group> groupList = getGroups();
-		final List<Group> nestedGroupList = new ArrayList<>();
-		nestedGroupList.add(nestGroups(groupList, COLOUR_CODE));
-		nestedGroupList.add(nestGroups(groupList, "Y1"));
-		return nestedGroupList;
-	}
-
-	public static GroupList getGroupList() {
-		final List<Group> groupList = getGroups();
-		return new GroupList(groupList, "strokeNumber");
-	}
-
-	public static GroupList getNestedGroupList() {
-		final List<Group> nestedGroupList = getNestedGroups();
-		return new GroupList(nestedGroupList, "colourCode");
 	}
 
 	/**
@@ -463,25 +326,6 @@ public class ProductFactory {
 		return LocalDate.now();
 	}
 
-	public static ProductWithBom getProductBom() {
-		return new ProductWithBom(DEFAULT_PRODUCT_ID, getBomList());
-	}
-
-	private static List<BillOfMaterial> getBomList() {
-		final BillOfMaterial billOfMaterial_1 = new BillOfMaterial();
-		billOfMaterial_1.setBomProductId("000000000060120486");
-		billOfMaterial_1.setQuantity(2.0);
-		billOfMaterial_1.setUnitQuantity(BomUnitQuantityEnum.P1);
-		final BillOfMaterial billOfMaterial_2 = new BillOfMaterial();
-		billOfMaterial_2.setBomProductId("000000000060120487");
-		billOfMaterial_2.setQuantity(3.0);
-		billOfMaterial_2.setUnitQuantity(BomUnitQuantityEnum.EA);
-		final List<BillOfMaterial> billOfMaterialList = new ArrayList<>(2);
-		billOfMaterialList.add(billOfMaterial_1);
-		billOfMaterialList.add(billOfMaterial_2);
-		return billOfMaterialList;
-	}
-
 	public static List<SourceTransactionIds> getSourceTransactionIds() {
 		final List<SourceTransactionIds> transactionIdsList = new ArrayList<>();
 		final SourceTransactionIds sourceTransactionIds1 = new SourceTransactionIds();
@@ -507,5 +351,11 @@ public class ProductFactory {
 		presentInDBnotInCSV.add("0000001641373308");
 		return new ProductIntegrityData(dateFrom, dateTo, presentInDBnotInCSV, presentInCSVnotInDB, "Additional IDocs Present in CSV,Additional IDocs Present in DB");
 
+	}
+
+	public static List<ProductIntegrityData> getProductIntegrityDataList() {
+		List<ProductIntegrityData> list = new ArrayList<>();
+		list.add(getProductIntegrityData());
+		return list;
 	}
 }

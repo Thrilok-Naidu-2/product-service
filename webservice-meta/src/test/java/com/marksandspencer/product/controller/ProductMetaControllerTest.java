@@ -16,6 +16,7 @@ import org.springframework.test.web.servlet.MockMvcBuilder;
 import org.springframework.test.web.servlet.setup.MockMvcBuilders;
 
 import java.io.File;
+import java.util.List;
 
 import static io.restassured.module.mockmvc.RestAssuredMockMvc.given;
 import static org.apache.http.HttpStatus.SC_METHOD_NOT_ALLOWED;
@@ -39,6 +40,8 @@ public class ProductMetaControllerTest {
 	private final String toDateStr = "29-05-2018";
 
 	private final ProductIntegrityData defaultProductIntegrityData = ProductFactory.getProductIntegrityData();
+
+	private final List<ProductIntegrityData> defaultProductIntegrityDataList = ProductFactory.getProductIntegrityDataList();
 
 	private final ProductMetaService productMetaService = mock(ProductMetaServiceImpl.class);
 
@@ -93,6 +96,20 @@ public class ProductMetaControllerTest {
 				.then()
 				.statusCode(SC_OK);
 		verify(productMetaService, times(0)).reconcileProductData(fromDateStr, toDateStr, firstFile);
+	}
+
+	@Test
+	public void shouldReturnSuccessForProductIntegrityDataListForDateRange() throws Exception {
+		when(productMetaService.getProductIntegrityDataListForDateRange(fromDateStr, toDateStr)).thenReturn(defaultProductIntegrityDataList);
+
+		given()
+				.queryParam("fromdate", fromDateStr)
+				.queryParam("toDate", toDateStr)
+				.when()
+				.get(DATA_INTEGRITY_PATH)
+				.then()
+				.statusCode(SC_OK);
+		verify(productMetaService, times(0)).getProductIntegrityDataListForDateRange(fromDateStr, toDateStr);
 	}
 
 }
