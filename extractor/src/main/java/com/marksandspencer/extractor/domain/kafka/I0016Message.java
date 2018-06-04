@@ -1164,6 +1164,9 @@ public class I0016Message {
         @XStreamAlias("HierarchyID")
         private String hierarchyID;
 
+        @XStreamAlias("HierarchyNodeDesc")
+        private String hierarchyNodeDesc;
+
         public String getHierarchyLevel() {
             return hierarchyLevel;
         }
@@ -1186,6 +1189,14 @@ public class I0016Message {
 
         public void setHierarchyID(String hierarchyID) {
             this.hierarchyID = hierarchyID;
+        }
+
+        public String getHierarchyNodeDesc() {
+            return hierarchyNodeDesc;
+        }
+
+        public void setHierarchyNodeDesc(String hierarchyNodeDesc) {
+            this.hierarchyNodeDesc = hierarchyNodeDesc;
         }
     }
 
