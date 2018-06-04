@@ -10,7 +10,6 @@ import io.restassured.module.mockmvc.RestAssuredMockMvc;
 import org.junit.Before;
 import org.junit.Test;
 import org.springframework.data.web.PageableHandlerMethodArgumentResolver;
-import org.springframework.http.MediaType;
 import org.springframework.mock.web.MockMultipartFile;
 import org.springframework.test.web.servlet.MockMvcBuilder;
 import org.springframework.test.web.servlet.setup.MockMvcBuilders;
@@ -19,7 +18,6 @@ import java.io.File;
 import java.util.List;
 
 import static io.restassured.module.mockmvc.RestAssuredMockMvc.given;
-import static org.apache.http.HttpStatus.SC_METHOD_NOT_ALLOWED;
 import static org.apache.http.HttpStatus.SC_OK;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.times;
@@ -61,24 +59,6 @@ public class ProductMetaControllerTest {
 				.then()
 				.statusCode(SC_OK);
 		verify(productMetaService, times(1)).getProductsCount();
-	}
-
-	@Test
-	public void shouldThrowMethodNotAllowedForProductDataIntegrityCheck() throws Exception {
-
-		MockMultipartFile firstFile = new MockMultipartFile("data", "filename.txt", "text/plain", "0000001643171231".getBytes());
-		when(productMetaService.reconcileProductData(fromDateStr, toDateStr, firstFile)).thenReturn(defaultProductIntegrityData);
-
-		given()
-				.accept(MediaType.APPLICATION_JSON_VALUE)
-				.queryParam("fromdate", fromDateStr)
-				.queryParam("toDate", toDateStr)
-				.when()
-				.get(DATA_INTEGRITY_PATH)
-				.then()
-				.statusCode(SC_METHOD_NOT_ALLOWED);
-		verify(productMetaService, times(0)).reconcileProductData(fromDateStr, toDateStr, firstFile);
-
 	}
 
 	@Test

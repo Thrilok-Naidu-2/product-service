@@ -2,7 +2,9 @@ package com.marksandspencer.product;
 
 import com.marksandspencer.product.configuration.UserConfig;
 import com.marksandspencer.product.domain.response.ProductCountResponse;
+import com.marksandspencer.product.factory.ProductFactory;
 import com.marksandspencer.product.service.ProductMetaService;
+import com.mongodb.MongoException;
 import io.restassured.RestAssured;
 import io.restassured.config.RestAssuredConfig;
 import io.restassured.config.SSLConfig;
@@ -19,12 +21,14 @@ import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.context.junit4.SpringRunner;
+import org.springframework.web.context.request.async.AsyncRequestTimeoutException;
 
 import java.util.Arrays;
-import java.util.List;
 
 import static io.restassured.RestAssured.basic;
 import static io.restassured.RestAssured.given;
+import static org.hamcrest.CoreMatchers.containsString;
+import static org.hamcrest.CoreMatchers.not;
 import static org.hamcrest.core.IsEqual.equalTo;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
@@ -52,25 +56,20 @@ public class AcceptanceTest {
 	@MockBean(name = "productMetaService")
 	private ProductMetaService productMetaService;
 
-	private final String productId = "1234";
-
-	private final String productId2 = "5678";
-
-	private final List<String> productIds =  Arrays.asList(productId, productId2);
 
 	private final String getProductCountsPath = "count/";
 
-	private final String getProductBomPath = "bom/";
+	private final String getProductsDataIntegrityPath = "data/integrity";
 
-	private final String getProductByProductId = "details";
+	private final String fromDateStr = "28-05-2018";
+
+	private final String toDateStr = "29-05-2018";
+
+	private static final String hiddenErrorMessage = "test error message that should not be output in response body";
 
 	private final String message = "message";
 
 	private final RestAssuredConfig relaxedValidationConfig = RestAssured.config().sslConfig(new SSLConfig().relaxedHTTPSValidation());
-
-	private static final String errorMessage = "test error message that should be output in response body";
-
-	private static final String hiddenErrorMessage = "test error message that should not be output in response body";
 
 	@Autowired
 	private UserConfig userConfig;
@@ -85,13 +84,52 @@ public class AcceptanceTest {
 	}
 
 	@Test
-	public void shouldGetProduct() {
-		final String path = baseUrl + port + productMetaServiceUri + getProductCountsPath ;
+	public void shouldGetProductCount() {
+		final String path = baseUrl + port + productMetaServiceUri + getProductCountsPath;
 		when(productMetaService.getProductsCount()).thenReturn(new ProductCountResponse(100L));
 
 		given().config(relaxedValidationConfig).contentType(ContentType.JSON)
-				.get(path).then().statusCode(HttpStatus.SC_OK).body("count", equalTo(100L));
+				.get(path).then().statusCode(HttpStatus.SC_OK).body("count", equalTo(100));
 		verify(productMetaService, times(1)).getProductsCount();
 	}
 
+	@Test
+	public void shouldThrowInternalServerErrorForDbDownException() {
+		final String path = baseUrl + port + productMetaServiceUri + getProductsDataIntegrityPath;
+		when(productMetaService.getProductIntegrityDataListForDateRange(fromDateStr, toDateStr)).thenThrow(new MongoException(hiddenErrorMessage));
+
+		given().config(relaxedValidationConfig)
+				.queryParam("fromdate", fromDateStr)
+				.queryParam("todate", toDateStr)
+				.get(path).then().statusCode(org.apache.http.HttpStatus.SC_INTERNAL_SERVER_ERROR)
+				.body(message, not(containsString(hiddenErrorMessage)));
+		verify(productMetaService, times(1)).getProductIntegrityDataListForDateRange(fromDateStr, toDateStr);
+	}
+
+	@Test
+	public void shouldThrowInternalServerErrorForErrorHandledByResponseEntityExceptionHandler() {
+		final String path = baseUrl + port + productMetaServiceUri + getProductsDataIntegrityPath;
+		when(productMetaService.getProductIntegrityDataListForDateRange(fromDateStr, toDateStr)).thenThrow(new AsyncRequestTimeoutException());
+
+		given().config(relaxedValidationConfig)
+				.queryParam("fromdate", fromDateStr)
+				.queryParam("todate", toDateStr)
+				.get(path).then().statusCode(HttpStatus.SC_SERVICE_UNAVAILABLE)
+				.body(message, not(containsString(hiddenErrorMessage)))
+				.and().body(message, containsString(org.springframework.http.HttpStatus.SERVICE_UNAVAILABLE.getReasonPhrase()));
+		verify(productMetaService, times(1)).getProductIntegrityDataListForDateRange(fromDateStr, toDateStr);
+	}
+
+	@Test
+	public void shouldReturnProductIntegrityDataListForDateRange() {
+		final String path = baseUrl + port + productMetaServiceUri + getProductsDataIntegrityPath;
+		when(productMetaService.getProductIntegrityDataListForDateRange(fromDateStr, toDateStr)).thenReturn(ProductFactory.getProductIntegrityDataList());
+
+		given().config(relaxedValidationConfig)
+				.queryParam("fromdate", fromDateStr)
+				.queryParam("todate", toDateStr)
+				.get(path).then().statusCode(HttpStatus.SC_OK)
+				.body("status", equalTo(Arrays.asList("Additional IDocs Present in CSV,Additional IDocs Present in DB")));
+		verify(productMetaService, times(1)).getProductIntegrityDataListForDateRange(fromDateStr, toDateStr);
+	}
 }
