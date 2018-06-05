@@ -25,6 +25,7 @@ public class ProductEventHandlerTest {
     private static final String STATUS_05 = "05";
 
     private static final String DUMMY_PRODUCT_ID = "1234567";
+
     private static final String DUMMY_MESSAGE_ID = "afc74b2342d911e8a3cb00001a760314";
 
 
