@@ -24,11 +24,11 @@ import org.springframework.test.context.junit4.SpringRunner;
 
 import java.io.File;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
 
 import static io.restassured.RestAssured.basic;
 import static io.restassured.RestAssured.given;
+import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInClasspath;
 import static org.apache.http.HttpStatus.SC_INTERNAL_SERVER_ERROR;
 import static org.hamcrest.core.IsEqual.equalTo;
 import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
@@ -98,6 +98,12 @@ public class DownstreamIntegrationTest {
 
 	private final RestAssuredConfig relaxedValidationConfig = RestAssured.config().sslConfig(new SSLConfig().relaxedHTTPSValidation());
 
+
+	private static final String CONTRACT_RAML_RESPONSES_PATH = "contract/raml/responses/";
+	
+	private static final String CONTRACT_RAML_RESPONSES_GET_PRODUCT_INTEGRITY_DATA_200_SCHEMA_JSON = CONTRACT_RAML_RESPONSES_PATH + "get-product-integrity-data-200.example.json";
+
+
 	/**
 	 * Pre-test method to prepare the database for the tests.
 	 */
@@ -146,7 +152,7 @@ public class DownstreamIntegrationTest {
 				.when()
 				.get(path + DATA_INTEGRITY_PATH)
 				.then().statusCode(HttpStatus.SC_OK)
-				.body("status", equalTo(Arrays.asList("Additional IDocs Present in CSV,Additional IDocs Present in DB")));
+				.body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCT_INTEGRITY_DATA_200_SCHEMA_JSON));
 	}
 
 	@Test
