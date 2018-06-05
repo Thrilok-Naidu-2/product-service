@@ -16,15 +16,17 @@ import static org.junit.Assert.assertTrue;
 
 public class ProductEventHandlerTest {
 
-    private static final String UPDATE_EVENT_TYPE = "Product update";
-
-    private static final String UPDATE_EVENT_MESSAGE = "changed attributes";
-
     private static final String BASE_URL = "baseUrl";
 
     private static final String URL = "product-service.dev.platform.mnscorp.net";
 
-    private static final Product PRODUCT = ProductFactory.getProduct_001();
+    private static final String STATUS = "status";
+
+    private static final String STATUS_05 = "05";
+
+    private static final String DUMMY_PRODUCT_ID = "1234567";
+    private static final String DUMMY_MESSAGE_ID = "afc74b2342d911e8a3cb00001a760314";
+
 
     private static final Product PRODUCT_UPDATED = ProductFactory.getProduct_001_Changed();
 
@@ -33,7 +35,7 @@ public class ProductEventHandlerTest {
     @Test
     public void testHandlerIfEventHasMandatoryAttributesWhenTheProductIsChanged() throws Exception {
         Map<String, String> changedAttributes = new HashMap();
-        changedAttributes.put("status", "05");
+        changedAttributes.put(STATUS, STATUS_05);
         ReflectionTestUtils.setField(productEventHandler, BASE_URL, URL);
         final EventMetaData eventMetaData = productEventHandler.buildUpdateEvent(buildProduct(), changedAttributes);
         assertNotNull(eventMetaData.getId());
@@ -46,7 +48,7 @@ public class ProductEventHandlerTest {
     @Test
     public void testHandlerIfEventAttributesAreValidWhenTheProductIsChanged() throws Exception {
         Map<String, String> changedAttributes = new HashMap();
-        changedAttributes.put("status", "05");
+        changedAttributes.put(STATUS, STATUS_05);
         ReflectionTestUtils.setField(productEventHandler, BASE_URL, URL);
         final EventMetaData eventMetaData = productEventHandler.buildUpdateEvent(PRODUCT_UPDATED, changedAttributes);
 
@@ -58,10 +60,10 @@ public class ProductEventHandlerTest {
 
     Product buildProduct() {
         Product product = new Product();
-        product.setProductId("1234567");
-        product.setStatus("05");
+        product.setProductId(DUMMY_PRODUCT_ID);
+        product.setStatus(STATUS_05);
         product.setLastUpdatedSource(Instant.now());
-        product.setMessageId("afc74b2342d911e8a3cb00001a760314");
+        product.setMessageId(DUMMY_MESSAGE_ID);
         return product;
 
     }

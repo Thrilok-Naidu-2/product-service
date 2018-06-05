@@ -176,7 +176,6 @@ public class MessageProcessingAcceptanceTest {
         final Set<String> ids = getUniqueProductIdsFromMessages();
 
         for (String id : ids) {
-            //System.out.println("id to be deleted is :" + id);
             productRepository.delete(id);
         }
 
