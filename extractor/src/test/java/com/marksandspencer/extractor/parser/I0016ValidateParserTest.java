@@ -4,6 +4,7 @@ import com.github.fge.jsonschema.core.exceptions.ProcessingException;
 import com.github.fge.jsonschema.core.report.ProcessingReport;
 import com.marksandspencer.extractor.domain.kafka.I0016Message;
 import com.marksandspencer.extractor.domain.persistence.Product;
+import com.marksandspencer.extractor.domain.persistence.ProductEnums;
 import com.marksandspencer.extractor.domain.persistence.Tax;
 import com.marksandspencer.extractor.service.ReferenceDataService;
 import com.marksandspencer.extractor.util.I0016MessageCreator;
@@ -153,6 +154,33 @@ public class I0016ValidateParserTest {
 		assertTrue(getReportResponse(result), result.isSuccess());
 	}
 
+	@Test
+	public void testValidProductMissingRequiredProdShortDescAttrs() throws IOException, ProcessingException {
+        final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
+        final I0016Message.Uom uom = sapMessage.getPayload().getArticleHeader().getArticle().get(0).getUomList().get(0);
+
+        final I0016Message.UoMArtText uomArtText = new I0016Message.UoMArtText();
+        // Has to be non null to be processed
+        uomArtText.setUoMArticleDesc("");
+        uomArtText.setTextId("02");
+        uom.setUoMArtText(uomArtText);
+        sapMessage.getPayload().getArticleHeader().getArticle().get(0).setUomList(Collections.singletonList(uom));
+
+        final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
+        assertEquals(1, resultProductList.size());
+        assertEquals(2, resultProductList.get(0).getProductDescriptions().size());
+
+        // default is currently EN
+        assertEquals("EN", resultProductList.get(0).getProductDescriptions().get(1).getTextLanguage());
+        assertEquals(ProductEnums.TextDescType.TILL, resultProductList.get(0).getProductDescriptions().get(1).getTextDescType());
+        assertEquals(LoggingConstants.STRING_NOT_DEFINED, resultProductList.get(0).getProductDescriptions().get(1).getTextDesc());
+
+        final ProcessingReport result = validationJsonUtils.getJsonValidationReport(resultProductList.get(0));
+        assertTrue(getReportResponse(result), result.isSuccess());
+
+	}
+
+
 	/**
 	 * Firstly, if there are no tax details we don't want to make a tax object with only country.
 	 * Secondly, if there are any details at all we check the country is set with ND.
@@ -292,6 +320,7 @@ public class I0016ValidateParserTest {
 		final I0016Message.UoMArtText uomArtText = new I0016Message.UoMArtText();
 		// Has to be non null to be processed
 		uomArtText.setUoMArticleDesc("");
+		uomArtText.setTextId("02");
 		uom.setUoMArtText(uomArtText);
 		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setUomList(Collections.singletonList(uom));
 

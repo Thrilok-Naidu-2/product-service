@@ -62,7 +62,7 @@
 			]
 		},
 		"productDescriptions": {
-			"description": "defines the description interms of description types and language. LONG description is from segment I0016/ArticleHeader/Article/ArticleDescription; TILL is from I0016/ArticleHeader/Article/UoM/UoMArtText where UoM is the base UoM and TextT ID = 02",
+			"description": "defines the description interms of description types and language. LONG description is from segment I0016/ArticleHeader/Article/ArticleDescription; TILL is from I0016/ArticleHeader/Article/UoM/UoMArtText where TextT ID = 02 (remove UoM from query as SAP Users do not follow it)",
 			"type": "array",
 			"items": {
 				"type": "object",

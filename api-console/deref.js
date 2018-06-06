@@ -1,8 +1,12 @@
 var deref = require('json-schema-deref');
 var fs = require('fs');
 
+var base = process.argv[2];
+
+if(base==undefined){
 // relative to current file position
-var base = "../resources/contract/raml/";
+ base = "../resources/contract/raml/";
+ }
 
 var schemas = require('require-all')({
     dirname: __dirname + "/" + base,

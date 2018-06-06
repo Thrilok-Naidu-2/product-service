@@ -28,7 +28,7 @@
             },
             "textDesc": {
               "type": "string",
-              "description": "Mapping Desc in appropriate segment",
+              "description": "Mapping Desc in appropriate segment- LONG description is from segment I0016/ArticleHeader/Article/ArticleDescription; TILL is from I0016/ArticleHeader/Article/UoM/UoMArtText where TextT ID = 02 (remove UoM from query as SAP Users do not follow it)",
               "maxLength": 500
             },
             "textLanguage": {
@@ -831,7 +831,7 @@
               "type": "boolean"
             },
             "hospStkMovementType": {
-              "description": "This defines whether the hospitality stock movement is manual via a HTT, or automatic through a recipe. The Values are ‘manual’ / ‘automatic’. Mapping ‘S’ –Automatic, ‘G’ - Manual, else drop the field. Mapped from I0016/ArticleHeader/HospStkMovementType",
+              "description": "This defines whether the hospitality stock movement is manual via a HTT, or automatic through a recipe. The Values are manual / automatic. Mapping S-Automatic, G -Manual, else drop the field. Mapped from I0016/ArticleHeader/HospStkMovementType",
               "type": "string",
               "enum": [
                 "Manual",
