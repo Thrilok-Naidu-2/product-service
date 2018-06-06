@@ -1,24 +1,8 @@
 package com.marksandspencer.product.factory;
 
 
-import com.marksandspencer.product.domain.Colour;
-import com.marksandspencer.product.domain.ColourDescription;
-import com.marksandspencer.product.domain.Customs;
-import com.marksandspencer.product.domain.FreshChilled;
-import com.marksandspencer.product.domain.Group;
-import com.marksandspencer.product.domain.Hierarchies;
-import com.marksandspencer.product.domain.LegacySize;
 import com.marksandspencer.product.domain.Product;
-import com.marksandspencer.product.domain.ProductDescription;
-import com.marksandspencer.product.domain.ProductEnums;
-import com.marksandspencer.product.domain.ProductGroups;
 import com.marksandspencer.product.domain.ProductIntegrityData;
-import com.marksandspencer.product.domain.ProductRestrictions;
-import com.marksandspencer.product.domain.Season;
-import com.marksandspencer.product.domain.StoreDisplaySales;
-import com.marksandspencer.product.domain.StrokeDescription;
-import com.marksandspencer.product.domain.Tax;
-import com.marksandspencer.product.domain.Version;
 import com.marksandspencer.product.domain.wrappers.response.SourceTransactionIds;
 
 import java.time.Instant;
@@ -26,54 +10,12 @@ import java.time.LocalDate;
 import java.time.Month;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
 
 
 public class ProductFactory {
 
 	private static final String DEFAULT_PRODUCT_ID = "1234";
-
-	private static final String DEFAULT_PRODUCT_ID_2 = "5678";
-
-	private static final String COLOUR_CODE = "Y0";
-
-	private static final String DEFAULT_LANGUAGE = "EN";
-
-	private static List<String> getProductIdList(final String prefix) {
-		final List<String> productIds = new ArrayList<>();
-		productIds.add(prefix + "0");
-		productIds.add(prefix + "1");
-		return productIds;
-	}
-
-	public static List<Group> getGroups() {
-		final List<Group> groupList = new ArrayList<>();
-
-		final Group group1 = new Group();
-		group1.setGrouping("strokeNumber");
-		group1.setGroup("1111");
-		group1.setProductIds(getProductIdList(DEFAULT_PRODUCT_ID));
-
-		final Group group2 = new Group();
-		group2.setGrouping("strokeNumber");
-		group2.setGroup("2222");
-		group2.setProductIds(getProductIdList(DEFAULT_PRODUCT_ID_2));
-
-		groupList.add(group1);
-		groupList.add(group2);
-
-		return groupList;
-	}
-
-	private static Group nestGroups(final List<Group> groups, final String group) {
-		final Group topLevelGroup = new Group();
-		topLevelGroup.setGrouping("strokeNumber");
-		topLevelGroup.setNestedGrouping("colourCode");
-		topLevelGroup.setGroup(group);
-		topLevelGroup.setNestedGroups(groups);
-		return topLevelGroup;
-	}
 
 	/**
 	 * Default Product.
@@ -93,238 +35,17 @@ public class ProductFactory {
 	private static Product getProduct(final String productId) {
 		final Product product = new Product();
 		product.setProductId(productId);
-		final ProductDescription description_1 = new ProductDescription();
-		description_1.setTextDesc("Flared trousers");
-		description_1.setTextDescType(ProductEnums.TextDescType.LONG);
-		description_1.setTextLanguage(DEFAULT_LANGUAGE);
-		final ProductDescription description_2 = new ProductDescription();
-		description_2.setTextDescType(ProductEnums.TextDescType.TILL);
-		description_2.setTextDesc("Fashion");
-		description_2.setTextLanguage("FR");
-		final List<ProductDescription> descriptionList_1 = new ArrayList<>();
-		descriptionList_1.add(description_1);
-		descriptionList_1.add(description_2);
-		product.setProductDescriptions(descriptionList_1);
-		product.setBaseTradeItemFormat(ProductEnums.BaseTradeItemFormat.EA);
-		product.setProductCategory(ProductEnums.ProductCategory.SINGLE_ART);
 		product.setParentProductId("1-2-1");
-		product.setMerchandiseCat("Womenswear");
-		final Product.Barcodes barcodes_2 = new Product.Barcodes();
-		barcodes_2.setUpc("06478638");
-		barcodes_2.setEan13("4445615533451");
-		barcodes_2.setEan8("12345678");
-		barcodes_2.setShortCode("123");
-		product.setBarcodes(barcodes_2);
 		product.setStatus("01");
-		product.setProductType(ProductEnums.ProductType.FASHION);
-		product.setStrokeNumber("100");
-		product.setHierarchyLevel8("G10-1000T");
-		product.setColourCode(COLOUR_CODE);
-		product.setAssortmentListType(ProductEnums.AssortmentListType.OUTLET);
 		product.setLastUpdatedSource(getFormattedTimestamp());
-		final Product.ConsumerInformation consumerInformation = new Product.ConsumerInformation();
-		consumerInformation.setAlcoholPercentage(0.0);
-		product.setConsumerInformation(consumerInformation);
-		product.setBarcodeIndicator(true);
-		final Product.Size size = new Product.Size();
-		size.setPrimarySizeDesc("primary");
-		size.setPrimarySizePosition(0);
-		size.setSecondarySizeDesc("secondary");
-		size.setSecondarySizePosition(1);
-		product.setSize(size);
-		product.setSeason(new Season("Summer", "2017"));
-		final Product.ProductLife productLife = new Product.ProductLife();
-		productLife.setTotalShelfLife("0");
-		productLife.setPeriodIndicator(ProductEnums.PeriodIndicatorEnum.M);
-		product.setProductLife(productLife);
-		final List<Product.DemandPlanning> demandPlanningList = new ArrayList<>(1);
-		Product.DemandPlanning demandPlanning = new Product.DemandPlanning();
-		demandPlanning.setCountry("IE");
-		demandPlanning.setStatus(ProductEnums.Status.ACTIVE);
-		demandPlanning.setActivationDate(getFormattedDate());
-		demandPlanning.setSalesProfile("2590");
-		demandPlanning.setSalesProfileDesc("MEALS");
-		demandPlanningList.add(demandPlanning);
-		product.setDemandPlanning(demandPlanningList);
-		final Version.Barcodes barcodes = new Version.Barcodes();
-		Version version = getVersion();
-		product.setVersion(Arrays.asList(version));
-		ProductGroups groups = new ProductGroups();
-		groups.setOrder(ProductGroups.OrderType.NORMAL);
-		groups.setHospOrderingGrpID("random");
-		product.setGroups(groups);
-		setProductTax(product);
-		setProductRestrictions(product);
-		final List<StrokeDescription> strokeDescriptions = new ArrayList<StrokeDescription>();
-		StrokeDescription strokeDescription = new StrokeDescription();
-		strokeDescription.setLanguage(DEFAULT_LANGUAGE);
-		strokeDescription.setDescription("PANA PTX60 H/THEA");
-		strokeDescriptions.add(strokeDescription);
-		product.setStrokeDesc(strokeDescriptions);
-		final StoreDisplaySales storeDisplaySales = new StoreDisplaySales();
-		storeDisplaySales.setDisplayMethod(StoreDisplaySales.DisplayMethod.UNIT);
-		storeDisplaySales.setCouponAccepted(true);
-		storeDisplaySales.setServiceWarranty(true);
-		storeDisplaySales.setHospStkMovementType(StoreDisplaySales.HospStkMoveType.AUTOMATIC);
-		product.setStoreDisplaySales(storeDisplaySales);
-		final FreshChilled freshChilled = new FreshChilled();
-		freshChilled.setTillcard(true);
-		freshChilled.setTypeCode(false);
-		freshChilled.setCatchweightType(ProductEnums.CatchweightType.CATCHWEIGHT);
-		product.setFreshChilled(freshChilled);
 		product.setSuspendedDate(LocalDate.of(2016, Month.SEPTEMBER, 27));
-		final Customs customs = new Customs();
-		customs.setCommodityCode("1904101000");
-		product.setCustoms(customs);
-		setLegacySize(product);
-		setColourDetails(product);
-		setHierarchies(product);
 		return product;
-	}
-
-	private static void setProductRestrictions(Product product) {
-		final ProductRestrictions productRestrictions = new ProductRestrictions();
-		final List<ProductRestrictions.AgeRestriction> ageRestrictionList = new ArrayList<>();
-		ProductRestrictions.AgeRestriction ageRestriction = new ProductRestrictions.AgeRestriction();
-		ageRestriction.setCountry("BE");
-		ageRestriction.setValue(1);
-		ageRestrictionList.add(ageRestriction);
-
-		ageRestriction = new ProductRestrictions.AgeRestriction();
-		ageRestriction.setCountry("GB");
-		ageRestriction.setValue(2);
-		ageRestrictionList.add(ageRestriction);
-
-		ageRestriction = new ProductRestrictions.AgeRestriction();
-		ageRestriction.setCountry("IE");
-		ageRestriction.setValue(0);
-		ageRestrictionList.add(ageRestriction);
-
-		ageRestriction = new ProductRestrictions.AgeRestriction();
-		ageRestriction.setCountry("FR");
-		ageRestriction.setValue(0);
-		ageRestrictionList.add(ageRestriction);
-
-		productRestrictions.setAgeRestriction(ageRestrictionList);
-
-		product.setProductRestrictions(productRestrictions);
-	}
-
-	private static Version getVersion() {
-		final Version.Barcodes barcodes = new Version.Barcodes();
-		barcodes.setUpc(Arrays.asList("06478638"));
-		barcodes.setEan13(Arrays.asList("4445615533451"));
-		barcodes.setEan8(Arrays.asList("12345678"));
-		barcodes.setShortCode(Arrays.asList("123"));
-		Version version = new Version();
-		version.setBarcodes(barcodes);
-		version.setVersion(1);
-		version.setDepth("360.00");
-		version.setHeight("220.00");
-		version.setWidth("640.00");
-		version.setUnitsOfDimension("mm");
-		version.setGrossWeight("5.00");
-		version.setUnitNetWeight(55);
-		version.setDrainedWeight(33);
-		version.setUnitsOfWeight("KGM");
-		version.setVolume("73728000.00");
-		version.setUnitsOfVolume("MMQ");
-		Version.ComparativePricing comparativePricing = new Version.ComparativePricing();
-		comparativePricing.setUnitsOfComparison("MMQ");
-		comparativePricing.setValue(33);
-		version.setComparativePricing(comparativePricing);
-		return version;
-	}
-
-	private static void setProductTax(Product product) {
-		final List<Tax> taxList = new ArrayList<>(1);
-		Tax tax = new Tax();
-		final String countryGB = "GB";
-		final String code = "Code";
-		final String one = "1";
-		final String categoryMwst = "MWST";
-		final String categoryJTX1 = "JTX1";
-		tax.setCountry(countryGB);
-		tax.setAgencyCode(code);
-		tax.setInputTaxIndicator(one);
-
-		Tax.OutputTax outputTaxOne = new Tax.OutputTax();
-		outputTaxOne.setOutputTaxType(1);
-		outputTaxOne.setCategory(categoryMwst);
-		outputTaxOne.setClassification(one);
-
-		Tax.OutputTax outputTaxTwo = new Tax.OutputTax();
-		outputTaxTwo.setOutputTaxType(2);
-		outputTaxTwo.setCategory(categoryMwst);
-		outputTaxTwo.setClassification(one);
-
-		Tax.OutputTax outputTaxThree = new Tax.OutputTax();
-		outputTaxThree.setOutputTaxType(3);
-		outputTaxThree.setCategory(categoryJTX1);
-		outputTaxThree.setClassification(one);
-
-		Tax.OutputTax outputTaxFour = new Tax.OutputTax();
-		outputTaxFour.setOutputTaxType(4);
-		outputTaxFour.setCategory(categoryJTX1);
-		outputTaxFour.setClassification(one);
-
-		List<Tax.OutputTax> outputTaxList = new ArrayList<Tax.OutputTax>(1);
-		outputTaxList.add(outputTaxOne);
-		outputTaxList.add(outputTaxTwo);
-		outputTaxList.add(outputTaxThree);
-		outputTaxList.add(outputTaxFour);
-		tax.setOutputTax(outputTaxList);
-
-		final List<Tax.SplitTaxRate> splitTaxRates = new ArrayList<>(1);
-		Tax.SplitTaxRate splitTaxRate = new Tax.SplitTaxRate();
-		splitTaxRate.setCategoryValue(categoryJTX1);
-		splitTaxRate.setClassificationValue(one);
-		splitTaxRate.setPercentage(1.0);
-		splitTaxRates.add(splitTaxRate);
-		tax.setSplitTaxRate(splitTaxRates);
-
-		taxList.add(tax);
-		product.setTax(taxList);
-	}
-
-	private static void setLegacySize(Product product) {
-		final LegacySize legacySize = new LegacySize();
-		legacySize.setPrimarySizeIndex(3);
-		legacySize.setPrimarySizeRange("P2");
-		legacySize.setSecondarySizeIndex(4);
-		legacySize.setSecondarySizeRange("S2");
-		product.setLegacySize(legacySize);
-	}
-
-	private static void setColourDetails(Product product) {
-		final List<Colour> colourList = new ArrayList<>();
-		final Colour colour = new Colour();
-		colour.setChart(ProductEnums.ColourChart.MANDS);
-		colour.setCode("Y0");
-		final ColourDescription colourDescription = new ColourDescription();
-		colourDescription.setDescription("BLACK");
-		colourDescription.setLanguage(DEFAULT_LANGUAGE);
-		final List<ColourDescription> descriptionList = new ArrayList<>();
-		descriptionList.add(colourDescription);
-		colour.setDescriptions(descriptionList);
-		colourList.add(colour);
-		product.setColours(colourList);
-	}
-
-	private static void setHierarchies(Product product) {
-		final Hierarchies hierarchies = new Hierarchies();
-		hierarchies.setMerchandising("Womenswear");
-		hierarchies.setProduct("G10-1000T");
-		product.setHierarchies(hierarchies);
 	}
 
 	private static Instant getFormattedTimestamp() {
 		return Instant.now();
 	}
 
-	private static LocalDate getFormattedDate() {
-		return LocalDate.now();
-	}
 
 	public static List<SourceTransactionIds> getSourceTransactionIds() {
 		final List<SourceTransactionIds> transactionIdsList = new ArrayList<>();
@@ -352,6 +73,7 @@ public class ProductFactory {
 		return new ProductIntegrityData(dateFrom, dateTo, presentInDBnotInCSV, presentInCSVnotInDB, "Additional IDocs Present in CSV,Additional IDocs Present in DB");
 
 	}
+
 
 	public static List<ProductIntegrityData> getProductIntegrityDataList() {
 		List<ProductIntegrityData> list = new ArrayList<>();
