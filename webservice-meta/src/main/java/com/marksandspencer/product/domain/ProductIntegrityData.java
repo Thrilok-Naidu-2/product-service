@@ -26,6 +26,9 @@ public class ProductIntegrityData {
 	@JsonProperty
 	private String status;
 
+	@JsonProperty
+	private LocalDate lastUpdated;
+
 	@Override
 	public boolean equals(final Object o) {
 		if (this == o) {
@@ -83,6 +86,7 @@ public class ProductIntegrityData {
 		this.additionalIDocsInCSV = additionalIDocsInCSV;
 		this.additionalIDocsInDB = additionalIDocsInDB;
 		this.status = status;
+		this.lastUpdated = LocalDate.now();
 	}
 
 	public void setStatus(final String status) {
@@ -119,6 +123,14 @@ public class ProductIntegrityData {
 
 	public void setAdditionalIDocsInDB(final List<String> additionalIDocsInDB) {
 		this.additionalIDocsInDB = additionalIDocsInDB;
+	}
+
+	public LocalDate getLastUpdated() {
+		return lastUpdated;
+	}
+
+	public void setLastUpdated(final LocalDate lastUpdated) {
+		this.lastUpdated = lastUpdated;
 	}
 
 }
