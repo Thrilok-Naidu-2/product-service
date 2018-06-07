@@ -1,6 +1,8 @@
 package com.marksandspencer.product.controller;
 
 import com.marksandspencer.product.domain.response.MessageResponse;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.boot.autoconfigure.web.ErrorAttributes;
 import org.springframework.boot.autoconfigure.web.ErrorController;
 import org.springframework.boot.autoconfigure.web.ServerProperties;
@@ -27,6 +29,8 @@ public class LoggingErrorControllerProduct implements ErrorController {
 
 	private final ServerProperties serverProperties;
 
+	Logger logger = LoggerFactory.getLogger(LoggingErrorControllerProduct.class);
+
 	public LoggingErrorControllerProduct(final ServerProperties serverProperties, final ErrorAttributes errorAttributes) {
 		this.errorAttributes = errorAttributes;
 		this.serverProperties = serverProperties;
@@ -41,6 +45,9 @@ public class LoggingErrorControllerProduct implements ErrorController {
 	public @ResponseBody MessageResponse handleException(final HttpServletRequest request) {
 		final RequestAttributes requestAttributes = new ServletRequestAttributes(request);
 		final Map<String, Object> props = this.errorAttributes.getErrorAttributes(requestAttributes, false);
+		props.forEach((k, v) -> {
+			logger.info("key->" + k + ";value->" + v.toString());
+		});
 		return new MessageResponse(((String) props.get("message")));
 	}
 }

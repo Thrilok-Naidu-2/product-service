@@ -1,11 +1,10 @@
 package com.marksandspencer.extractor.mq;
 
-import com.marksandspencer.extractor.handler.referencedata.I0022MessageProcessor;
+import com.marksandspencer.extractor.handler.referencedata.message.I0022MessageProcessor;
 import com.marksandspencer.extractor.logging.Tracer;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.jms.annotation.JmsListener;
 import org.springframework.stereotype.Component;
 
 import javax.jms.JMSException;
@@ -44,10 +43,7 @@ public class MqListener {
 		this.messageProcessor = messageProcessor;
 	}
 
-	@JmsListener(destination = "${mq.queue}", containerFactory = "defaultJmsListenerContainerFactory")
-	public void receiveMessage(TextMessage message) throws Exception {
-		String traceMessage = "Processing MQ message.";
-
+	public void messageProcessing(TextMessage message, String traceMessage) throws JMSException  {
 		try {
 			setTransactionMdc();
 			setMqMessageMdc(message);

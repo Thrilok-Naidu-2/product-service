@@ -9,6 +9,7 @@ import com.marksandspencer.stack.helper.HttpUtils;
 import com.marksandspencer.stack.repository.ProductRepository;
 import org.apache.http.HttpResponse;
 import org.apache.http.auth.AuthenticationException;
+import org.json.JSONException;
 import org.junit.After;
 import org.junit.Before;
 import org.junit.Test;
@@ -42,7 +43,11 @@ public class StackTest {
 
     private static final String EXPECTED_RESULT_JSON_FILENAME = "expected_result.json";
 
+    private static final String EXPECTED_RESULT_MINIMAL_JSON_FILENAME = "expected_result_minimal.json";
+
     private static final String MESSAGE_XML_FILENAME = "sample-product.xml";
+
+    private static final String MESSAGE_XML_MINIMAL_FILENAME = "sample-product-minimal.xml";
 
     private static final String FIELD_ID = "productId";
 
@@ -59,7 +64,10 @@ public class StackTest {
     private ApplicationConfig applicationConfig;
 
     @Autowired
-    private JmsTemplate jmsTemplate;
+    private JmsTemplate jmsTemplate1;
+
+    @Autowired
+    private JmsTemplate jmsTemplate2;
 
     @Autowired
     private ProductRepository productRepository;
@@ -88,13 +96,39 @@ public class StackTest {
     }
 
     @Test
-    public void shouldGetProductWhenMessageIsPushedToMQ() throws Exception {
+    public void shouldGetProductWhenMessageIsPushedToMQ1() throws Exception {
         useXmlFromFile(MESSAGE_XML_FILENAME);
         expectFromFile(EXPECTED_RESULT_JSON_FILENAME);
 
         assertExpectedNotInDatabase();
 
-        sendToMQ();
+        sendToMQ1();
+        pollRequests(PATH_ID + expectedId);
+
+        assertResponseAsExpected();
+    }
+
+    @Test
+    public void shouldGetProductWhenMessageIsPushedToMQ2() throws Exception {
+        useXmlFromFile(MESSAGE_XML_FILENAME);
+        expectFromFile(EXPECTED_RESULT_JSON_FILENAME);
+
+        assertExpectedNotInDatabase();
+
+        sendToMQ2();
+        pollRequests(PATH_ID + expectedId);
+
+        assertResponseAsExpected();
+    }
+
+    @Test
+    public void shouldGetProductWhenMinimalMessageIsPushed() throws Exception {
+        useXmlFromFile(MESSAGE_XML_MINIMAL_FILENAME);
+        expectFromFile(EXPECTED_RESULT_MINIMAL_JSON_FILENAME);
+
+        assertExpectedNotInDatabase();
+
+        sendToMQ1();
         pollRequests(PATH_ID + expectedId);
 
         assertResponseAsExpected();
@@ -109,9 +143,14 @@ public class StackTest {
         document = getDocumentFromFile(fileName);
     }
 
-    private void sendToMQ() throws TransformerException {
+    private void sendToMQ1() throws TransformerException {
         final String message = serialize(document);
-        jmsTemplate.send(session -> session.createTextMessage(message));
+        jmsTemplate1.send(session -> session.createTextMessage(message));
+    }
+
+    private void sendToMQ2() throws TransformerException {
+        final String message = serialize(document);
+        jmsTemplate2.send(session -> session.createTextMessage(message));
     }
 
     private void pollRequests(final String path) throws InterruptedException, AuthenticationException, IOException {
@@ -150,7 +189,7 @@ public class StackTest {
         }
     }
 
-    private void assertResponseAsExpected() throws IOException {
+    private void assertResponseAsExpected() throws IOException, JSONException {
         assertResponseStatusIsSuccess();
         assertResponseFieldsAsExpected();
     }
@@ -159,7 +198,7 @@ public class StackTest {
         assertTrue(isResponseStatusSuccess());
     }
 
-    private void assertResponseFieldsAsExpected() throws IOException {
+    private void assertResponseFieldsAsExpected() throws JSONException, IOException {
         final JsonNode json = getJsonFromHttpResponse(response);
         //  No extra attributes, and non-strict array ordering
         JSONAssert.assertEquals(expected.toString(), json.toString(), JSONCompareMode.NON_EXTENSIBLE);

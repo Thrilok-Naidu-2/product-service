@@ -69,6 +69,20 @@ processing:
       #The following parameters take effect only if testMode is enabled
       firstChunkNo: 0
       maxNumOfChunks: 4
+  bomExtract:
+      type: CHUNKED
+      extractInterval:  16
+      estimatedTimeToCreateInSec: 10
+      chunkSize: 10000
+      queryThreadNo: 2
+      maxAttempts: 3
+      waitBetweenAttemptsMs: 3000
+      deleteTempFiles: true
+      testMode:
+        enabled: false
+        #The following parameters take effect only if testMode is enabled
+        firstChunkNo: 0
+        maxNumOfChunks: 4
 storage:
   blob:
     account:
@@ -91,6 +105,11 @@ storage:
         containerName:  productextracts
         blobName: candhproduct.json
         blobNameZipped: candhproduct.json.gz
+      bomExtract:
+        storageAccessPolicyName: productBomExtractSasPolicy
+        containerName:  productbomextracts
+        blobName: bomproduct.json
+        blobNameZipped: bomproduct.json.gz
 
 ---
 spring:
@@ -105,6 +124,10 @@ spring:
   data:
     mongodb:
       port: 27027
+  mongodb:
+    embedded:
+      features: ONLY_WITH_SSL,sync_delay,no_http_interface_arg
+      version: 3.6.4
 
 processing:
   fullExtract:
@@ -114,6 +137,9 @@ processing:
     chunkSize: 1
     estimatedTimeToCreateInSec: 5
   candhExtract:
+    chunkSize: 3
+    estimatedTimeToCreateInSec: 5
+  bomExtract:
     chunkSize: 3
     estimatedTimeToCreateInSec: 5
 
@@ -126,6 +152,8 @@ storage:
         containerName: acceptancetest-productextracts
       candhExtract:
         containerName: acceptancetest-productextracts
+      bomExtract:
+        containerName: acceptancetest-productextracts
 
 ---
 spring:
@@ -137,7 +165,7 @@ spring:
       username: botman
       database: stage-es-0001
       authentication-database: admin
-      collectionName: Product_v3_05
+      collectionName: Product_v3_06
 
 processing:
   fullExtract:
@@ -146,6 +174,8 @@ processing:
     estimatedTimeToCreateInSec: 1200
   candhExtract:
     estimatedTimeToCreateInSec: 7200
+  bomExtract:
+      estimatedTimeToCreateInSec: 7200
 
 storage:
   blob:
@@ -156,6 +186,8 @@ storage:
         containerName: stage-productextracts
       candhExtract:
         containerName: stage-productextracts
+      bomExtract:
+        containerName: stage-productbomextracts
 security:
   azureConn: true
 
@@ -169,7 +201,7 @@ spring:
       username: botman
       database: dev-es-0001
       authentication-database: admin
-      collectionName: Product
+      collectionName: Product_02
 
 processing:
   fullExtract:
@@ -178,6 +210,8 @@ processing:
     estimatedTimeToCreateInSec: 1200
   candhExtract:
     estimatedTimeToCreateInSec: 7200
+  bomExtract:
+      estimatedTimeToCreateInSec: 7200
 
 storage:
   blob:
@@ -188,6 +222,8 @@ storage:
         containerName: dev-productextracts
       candhExtract:
         containerName: dev-productextracts
+      bomExtract:
+        containerName: dev-productbomextracts
 security:
   azureConn: true
 
@@ -201,15 +237,17 @@ spring:
       username: botman
       database: prod-es-0001
       authentication-database: admin
-      collectionName: Product_v3_02
+      collectionName: Product_v3_03
 
 processing:
   fullExtract:
-    estimatedTimeToCreateInSec: 21600
+    estimatedTimeToCreateInSec: 1860
   foodsExtract:
-    estimatedTimeToCreateInSec: 21600
+    estimatedTimeToCreateInSec: 180
   candhExtract:
-    estimatedTimeToCreateInSec: 21600
+    estimatedTimeToCreateInSec: 1800
+  bomExtract:
+    estimatedTimeToCreateInSec: 1800
 
 storage:
   blob:
@@ -220,6 +258,8 @@ storage:
         containerName: prod-productextracts
       candhExtract:
         containerName: prod-productextracts
+      bomExtract:
+        containerName: prod-productbomextracts
 
 security:
   azureConn: true

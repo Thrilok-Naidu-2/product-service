@@ -13,3 +13,8 @@
 * triggering build for productPack
 * triggering build
 * triggering build to deploy to stage
+* triggering build to deploy to fix bug
+* triggering build to deploy to update API Console Schema
+* triggering build to deploy to update barcode description in schema
+* Updating mapping for Comparative Pricing in Product Schema
+* Updating mapping for Product short description in Product schema

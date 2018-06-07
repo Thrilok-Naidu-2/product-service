@@ -4,6 +4,7 @@ import com.github.fge.jsonschema.core.exceptions.ProcessingException;
 import com.github.fge.jsonschema.core.report.ProcessingReport;
 import com.marksandspencer.product.domain.Product;
 import com.marksandspencer.product.domain.ProductListing;
+import com.marksandspencer.product.domain.projections.ProductWithBom;
 import com.marksandspencer.product.domain.wrappers.request.BarcodesListWrapper;
 import com.marksandspencer.product.domain.wrappers.request.HierarchyLevel8Values;
 import com.marksandspencer.product.domain.wrappers.request.ProductIds;
@@ -90,6 +91,10 @@ public class ProductController {
 		return new ResponseEntity<>(productService.getProductByProductId(productId), HttpStatus.OK);
 	}
 
+	@RequestMapping(value = "/v1/bom/id/{productId}", method = RequestMethod.GET, produces = "application/json")
+	public ResponseEntity<ProductWithBom> getBillOfMaterialByProductId(@PathVariable final String productId) {
+		return new ResponseEntity<>(productService.getBomByProductId(productId), HttpStatus.OK);
+	}
 
 	/**
 	 * Search Product.
@@ -183,14 +188,13 @@ public class ProductController {
 		return new ResponseEntity<>(productService.getProductByBarcodeAndStatus(barcode, status), HttpStatus.OK);
 	}
 
-	@RequestMapping(value = "/v1/details", method = RequestMethod.POST , consumes = {"application/json"}, produces = {"application/json"})
+	@RequestMapping(value = {"/v1/details", "/v1/ids"}, method = RequestMethod.POST , consumes = {"application/json"}, produces = {"application/json"})
 	public ResponseEntity<ProductsList> getProductId(@Valid @RequestBody final ProductIds productIds, @RequestParam(required = false, value = "stroke", defaultValue = "") final String stroke,
 									   @RequestParam(required = false, value = "colourCode", defaultValue = "") final String colourCode, @RequestParam(required = false, value = "replenishmentMethod", defaultValue = "") final String replenishmentMethod) {
-		validateSearchRequest(schemaProductIdsRequestPath, productIds);
-		return new ResponseEntity<>(new ProductsList(productService.getProductsByProductIdsFilterStrokeColourCodeAndReplenishmentMethod(productIds.getProductId(), stroke, colourCode, convertReplenishmentMethod(replenishmentMethod))), HttpStatus.OK);
+		return getProductsListResponseEntity(productIds, stroke, colourCode, replenishmentMethod);
 	}
 
-	@RequestMapping(value = "/v1/details/item", method = RequestMethod.POST , consumes = {"application/json"}, produces = {"application/json"})
+	@RequestMapping(value = {"/v1/details/item", "/v1/details/hierarchyLevel8Values"}, method = RequestMethod.POST , consumes = {"application/json"}, produces = {"application/json"})
 	@ApiImplicitParams({
 			@ApiImplicitParam(name = "sort", allowMultiple = true, dataType = "string", paramType = "query",
 					value = "Sorting criteria in the format: property(,asc|desc). "
@@ -199,6 +203,12 @@ public class ProductController {
 	public ResponseEntity<ProductListingList> getProductsByHierarchyLevel8WithStrokeFilter(@Valid @RequestBody final HierarchyLevel8Values hierarchyLevel8Values,
 																	   @RequestParam(value = "stroke", defaultValue = "") final String strokeNumber,
 																	   @RequestParam(required = false, value = "replenishmentMethod", defaultValue = "") final String replenishmentMethod) {
+		return getProductListingListResponseEntity(hierarchyLevel8Values, strokeNumber, replenishmentMethod);
+	}
+
+	private ResponseEntity<ProductListingList> getProductListingListResponseEntity(final @Valid @RequestBody HierarchyLevel8Values hierarchyLevel8Values,
+																				   final @RequestParam(value = "stroke", defaultValue = "") String strokeNumber,
+																				   final @RequestParam(required = false, value = "replenishmentMethod", defaultValue = "") String replenishmentMethod) {
 		validateSearchRequest(schemaHierarchyLevel8ValuesRequestPath, hierarchyLevel8Values);
 		return getProductListingByAttributeValuesWithOptionalFilter(hierarchyLevel8Values, "strokeNumber", strokeNumber, "outletProduct", convertReplenishmentMethod(replenishmentMethod));
 	}
@@ -244,5 +254,12 @@ public class ProductController {
 		} else {
 			return replenishmentMethod;
 		}
+	}
+
+	private ResponseEntity<ProductsList> getProductsListResponseEntity(final @Valid @RequestBody ProductIds productIds, final @RequestParam(required = false, value = "stroke", defaultValue = "") String stroke,
+																	   final @RequestParam(required = false, value = "colourCode", defaultValue = "") String colourCode,
+																	   final @RequestParam(required = false, value = "replenishmentMethod", defaultValue = "") String replenishmentMethod) {
+		validateSearchRequest(schemaProductIdsRequestPath, productIds);
+		return new ResponseEntity<>(new ProductsList(productService.getProductsByProductIdsFilterStrokeColourCodeAndReplenishmentMethod(productIds.getProductId(), stroke, colourCode, convertReplenishmentMethod(replenishmentMethod))), HttpStatus.OK);
 	}
 }

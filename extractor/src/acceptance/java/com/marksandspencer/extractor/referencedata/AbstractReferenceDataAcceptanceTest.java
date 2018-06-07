@@ -8,10 +8,8 @@ import com.marksandspencer.extractor.mq.MqListener;
 import com.marksandspencer.utils.files.FileUtils;
 import com.marksandspencer.utils.middleware.domain.M030;
 import com.marksandspencer.utils.middleware.service.M030Service;
-import com.netflix.hystrix.Hystrix;
 import org.apache.activemq.artemis.core.server.embedded.EmbeddedActiveMQ;
 import org.junit.After;
-import org.junit.AfterClass;
 import org.junit.Before;
 import org.junit.runner.RunWith;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -46,7 +44,7 @@ import static org.springframework.boot.test.context.SpringBootTest.WebEnvironmen
 @DirtiesContext
 public abstract class AbstractReferenceDataAcceptanceTest<T extends ProductReferenceData> {
 
-    protected static final int MAX_WAIT_FOR_MESSAGE_PROCESSING = 10000;
+    protected static final int MAX_WAIT_FOR_MQ_MESSAGE_PROCESSING = 30000;
 
     @Autowired
     protected MqListener mqListener;
@@ -60,53 +58,47 @@ public abstract class AbstractReferenceDataAcceptanceTest<T extends ProductRefer
     @Autowired
     private EmbeddedActiveMQ embeddedActiveMQ;
 
-    protected MongoRepository<T, String> repository;
+    protected MongoRepository<T, String> referenceDataRepository;
 
-    protected abstract MongoRepository<T, String> getRepository();
+    protected abstract MongoRepository<T, String> getReferenceDataRepository();
 
-    protected abstract Class<T[]> getResultArrayClass();
+    protected abstract Class<T[]> getReferenceDataArrayClass();
 
     @Value("${mq.queue}")
     protected String queue;
 
-    protected boolean messageReceived = false;
+    protected boolean mqMessageReceived = false;
 
-    protected Consumer<String> finishedCallback = this::mqMessageReceived;
+    protected Consumer<String> mqMessageFinishedCallback = this::mqMessageReceived;
 
-    protected Class<T[]> resultArrayClass;
+    protected Class<T[]> referenceDataArrayClass;
 
     @Before
     public void setup() {
         setUpM30Records();
-        mqListener.addFinishedCallback(finishedCallback);
-        repository = getRepository();
-        resultArrayClass = getResultArrayClass();
+        mqListener.addFinishedCallback(mqMessageFinishedCallback);
+        referenceDataRepository = getReferenceDataRepository();
+        referenceDataArrayClass = getReferenceDataArrayClass();
     }
 
     @After
     public void tearDown() {
-        repository.deleteAll();
-        mqListener.removeFinishedCallback(finishedCallback);
-        resetMessages();
+        referenceDataRepository.deleteAll();
+        mqListener.removeFinishedCallback(mqMessageFinishedCallback);
+        resetMqMessages();
     }
 
-    @AfterClass
-    public static void tearDownAfterClass() {
-        Hystrix.reset();
-    }
-
-
-    protected void sendAndProcess(String messageFile) throws Exception {
+    protected void sendAndProcessMqMessage(String messageFile) throws Exception {
         String fileContent = FileUtils.readFile(messageFile);
 
         jmsTemplate.convertAndSend(queue, fileContent);
 
-        waitForCompletion(MAX_WAIT_FOR_MESSAGE_PROCESSING);
+        waitForCompletion(MAX_WAIT_FOR_MQ_MESSAGE_PROCESSING);
     }
 
     protected void waitForCompletion(int sendMessageDelay) {
         await().atMost(sendMessageDelay, TimeUnit.MILLISECONDS)
-                .until(this::hasMessageReceived);
+                .until(this::hasMqMessageReceived);
     }
 
     protected void setUpM30Records() {
@@ -124,48 +116,48 @@ public abstract class AbstractReferenceDataAcceptanceTest<T extends ProductRefer
     }
 
     protected void mqMessageReceived(String messageId) {
-        messageReceived = true;
+        mqMessageReceived = true;
     }
 
-    protected boolean hasMessageReceived() {
-        return messageReceived;
+    protected boolean hasMqMessageReceived() {
+        return mqMessageReceived;
     }
 
-    protected void resetMessages() {
-        messageReceived = false;
+    protected void resetMqMessages() {
+        mqMessageReceived = false;
     }
 
-    protected List<T> getResults() {
-        return repository.findAll();
+    protected List<T> getReferenceData() {
+        return referenceDataRepository.findAll();
     }
 
-    protected void assertResultsAreAs(String jsonFileName) throws URISyntaxException, IOException {
-        List<T> results = getResults();
+    protected void assertReferenceDataIsAs(String jsonFileName) throws URISyntaxException, IOException {
+        List<T> referenceData = getReferenceData();
 
         ObjectMapper mapper = new ObjectMapper();
 
         URL resource = this.getClass().getClassLoader().getResource(jsonFileName);
 
-        List<T> expected = (List<T>) asList(mapper.readValue(new File(resource.toURI()), resultArrayClass));
+        List<T> expected = (List<T>) asList(mapper.readValue(new File(resource.toURI()), referenceDataArrayClass));
 
-        assertEquals(expected, results);
+        assertEquals(expected, referenceData);
 
-        results.forEach(cg -> assertThat(cg.getLastUpdated()).isNotNull());
+        referenceData.forEach(cg -> assertThat(cg.getLastUpdated()).isNotNull());
     }
 
-    protected void assertNoDataSaved() {
-        assertEquals(0, repository.count());
+    protected void assertNoReferenceDataSaved() {
+        assertEquals(0, referenceDataRepository.count());
     }
 
-    protected void prepareForNextMessage() {
-        resetMessages();
-        assertTrue(repository.count() > 0);
+    protected void prepareForNextMqMessage() {
+        resetMqMessages();
+        assertTrue(referenceDataRepository.count() > 0);
     }
 
 
     //Left here because very useful when adding new testcases
-    protected String getResultAsJson() throws JsonProcessingException {
-        return asJson(getResults());
+    protected String getReferenceDataAsJson() throws JsonProcessingException {
+        return asJson(getReferenceData());
     }
 
     protected String asJson(List<T> response) throws JsonProcessingException {
@@ -178,7 +170,7 @@ public abstract class AbstractReferenceDataAcceptanceTest<T extends ProductRefer
      * The ideal solution would be to configure the broker no to re-send failed messages but the way could not be found, during an allocated time.
      * If ever found, please replace the current solution with it.
      */
-    protected void stopResendingErroredMessages() throws Exception {
+    protected void stopResendingErroredMqMessages() throws Exception {
         embeddedActiveMQ.stop();
         embeddedActiveMQ.start();
     }

@@ -67,6 +67,10 @@ public class ChunkedAsyncExtractorTest {
     @Mock
     private Pageable chunkRequest3;
 
+    private static final int WAITING_TIME_MS = 300000; //5 MIN
+
+    private static final int SLEEPING_TIME_MS = 5000; // 5 Seconds
+
     private List<Pageable> chunkRequests;
 
     private String chunkFile1 = "chunkFile1";
@@ -85,7 +89,7 @@ public class ChunkedAsyncExtractorTest {
     }
 
     @Test
-    public void successfulDataExtract() throws IOException {
+    public void successfulDataExtract() throws IOException , InterruptedException {
         defaultSetupForSuccessfulExecution();
 
         chunkedAsyncExtractor.startDataExtractAsync();
@@ -94,7 +98,7 @@ public class ChunkedAsyncExtractorTest {
     }
 
     @Test
-    public void noChunkRequested() throws IOException {
+    public void noChunkRequested() throws IOException , InterruptedException {
         chunkRequests = emptyList();
         chunkExtractFilesInOrder = emptyList();
 
@@ -108,7 +112,7 @@ public class ChunkedAsyncExtractorTest {
     }
 
     @Test
-    public void chunkExtractExceptionIsNotPropagated() throws IOException {
+    public void chunkExtractExceptionIsNotPropagated() throws IOException , InterruptedException {
         defaultSetupForSuccessfulExecution();
 
         doThrow(new NullPointerException("Test")).when(chunkExtractor).extractChunkRetryIfFails(eq(chunkRequest2), any(ConcurrentHashMap.class));
@@ -120,7 +124,7 @@ public class ChunkedAsyncExtractorTest {
     }
 
     @Test
-    public void verificationExceptionIsPropagated() throws IOException {
+    public void verificationExceptionIsPropagated() throws IOException, InterruptedException {
         defaultSetupForSuccessfulExecution();
 
         doThrow(new NullPointerException("Test")).when(chunker).verifyAllChunksSucceeded(eq(chunkRequests), any(ConcurrentHashMap.class));
@@ -131,7 +135,7 @@ public class ChunkedAsyncExtractorTest {
         } catch (NoExtractCreatedException exception) {
             assertSuccessFor(true, true, false, false, false);
 
-            verify(blobManager, never()).uploadFile(mergedExtractFile);
+            verify(blobManager, never()).uploadFileAndWaitForCompletion(mergedExtractFile , WAITING_TIME_MS , SLEEPING_TIME_MS);
 
             verify(statusHelper).setExtractionStatusIgnoreError(FAILED);
         }
@@ -146,11 +150,11 @@ public class ChunkedAsyncExtractorTest {
         when(chunkedProcessingConfig.isDeleteTempFiles()).thenReturn(true);
     }
 
-    private void assertSuccessForDefaultSetup() {
+    private void assertSuccessForDefaultSetup() throws IOException, InterruptedException {
         assertSuccessFor(true, true, true, true, true);
     }
 
-    private void assertSuccessFor(boolean forChunkExtractor, boolean forChunker, boolean forBlobManager, boolean forStatusHelper, boolean forExtractUtility) {
+    private void assertSuccessFor(boolean forChunkExtractor, boolean forChunker, boolean forBlobManager, boolean forStatusHelper, boolean forExtractUtility) throws IOException, InterruptedException {
         InOrder inOrder = inOrder(chunkExtractor, chunker, blobManager, statusHelper, dataExtractUtils);
 
         if (forChunkExtractor) {
@@ -165,7 +169,7 @@ public class ChunkedAsyncExtractorTest {
         }
 
         if (forBlobManager) {
-            inOrder.verify(blobManager).uploadFile(mergedExtractFile);
+            inOrder.verify(blobManager).uploadFileAndWaitForCompletion(mergedExtractFile , WAITING_TIME_MS , SLEEPING_TIME_MS);
         }
 
         if (forStatusHelper) {

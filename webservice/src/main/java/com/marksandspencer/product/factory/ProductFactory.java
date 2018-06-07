@@ -1,23 +1,28 @@
 package com.marksandspencer.product.factory;
 
-import com.marksandspencer.product.domain.Colour;
-import com.marksandspencer.product.domain.ColourDescription;
-import com.marksandspencer.product.domain.Customs;
-import com.marksandspencer.product.domain.FreshChilled;
-import com.marksandspencer.product.domain.Group;
-import com.marksandspencer.product.domain.LegacySize;
+
+import com.marksandspencer.product.domain.BillOfMaterial;
 import com.marksandspencer.product.domain.Product;
-import com.marksandspencer.product.domain.ProductEnums;
-import com.marksandspencer.product.domain.ProductGroups;
 import com.marksandspencer.product.domain.ProductDescription;
+import com.marksandspencer.product.domain.ProductEnums;
 import com.marksandspencer.product.domain.ProductListing;
-import com.marksandspencer.product.domain.ProductRestrictions;
+import com.marksandspencer.product.domain.Group;
 import com.marksandspencer.product.domain.Season;
 import com.marksandspencer.product.domain.Version;
 import com.marksandspencer.product.domain.StrokeDescription;
-import com.marksandspencer.product.domain.Tax;
+import com.marksandspencer.product.domain.ProductGroups;
 import com.marksandspencer.product.domain.StoreDisplaySales;
+import com.marksandspencer.product.domain.FreshChilled;
+import com.marksandspencer.product.domain.Customs;
+import com.marksandspencer.product.domain.ProductRestrictions;
+import com.marksandspencer.product.domain.LegacySize;
+import com.marksandspencer.product.domain.Colour;
+import com.marksandspencer.product.domain.ColourDescription;
+import com.marksandspencer.product.domain.Hierarchies;
+import com.marksandspencer.product.domain.Tax;
+import com.marksandspencer.product.domain.projections.ProductWithBom;
 import com.marksandspencer.product.domain.wrappers.response.GroupList;
+import com.marksandspencer.product.enums.BomUnitQuantityEnum;
 import org.springframework.data.domain.PageImpl;
 
 import java.time.Instant;
@@ -280,6 +285,7 @@ public class ProductFactory {
 		product.setVersion(Arrays.asList(version));
 		ProductGroups groups = new ProductGroups();
 		groups.setOrder(ProductGroups.OrderType.NORMAL);
+		groups.setHospOrderingGrpID("random");
 		product.setGroups(groups);
 		setProductTax(product);
 		setProductRestrictions(product);
@@ -289,10 +295,11 @@ public class ProductFactory {
 		strokeDescription.setDescription("PANA PTX60 H/THEA");
 		strokeDescriptions.add(strokeDescription);
 		product.setStrokeDesc(strokeDescriptions);
-		StoreDisplaySales storeDisplaySales = new StoreDisplaySales();
+		final StoreDisplaySales storeDisplaySales = new StoreDisplaySales();
 		storeDisplaySales.setDisplayMethod(StoreDisplaySales.DisplayMethod.UNIT);
 		storeDisplaySales.setCouponAccepted(true);
 		storeDisplaySales.setServiceWarranty(true);
+		storeDisplaySales.setHospStkMovementType(StoreDisplaySales.HospStkMoveType.AUTOMATIC);
 		product.setStoreDisplaySales(storeDisplaySales);
 		final FreshChilled freshChilled = new FreshChilled();
 		freshChilled.setTillcard(true);
@@ -305,7 +312,7 @@ public class ProductFactory {
 		product.setCustoms(customs);
 		setLegacySize(product);
 		setColourDetails(product);
-
+		setHierarchies(product);
 		return product;
 	}
 
@@ -438,6 +445,13 @@ public class ProductFactory {
 		product.setColours(colourList);
 	}
 
+	private static void setHierarchies(Product product) {
+		final Hierarchies hierarchies = new Hierarchies();
+		hierarchies.setMerchandising("Womenswear");
+		hierarchies.setProduct("G10-1000T");
+		product.setHierarchies(hierarchies);
+	}
+
 	private static Instant getFormattedTimestamp() {
         return Instant.now();
     }
@@ -445,4 +459,24 @@ public class ProductFactory {
 	private static LocalDate getFormattedDate() {
         return LocalDate.now();
     }
+
+	public static ProductWithBom getProductBom() {
+		return new ProductWithBom(DEFAULT_PRODUCT_ID, getBomList());
+	}
+
+	private static List<BillOfMaterial> getBomList() {
+		final BillOfMaterial billOfMaterial_1 = new BillOfMaterial();
+		billOfMaterial_1.setBomProductId("000000000060120486");
+		billOfMaterial_1.setQuantity(2.0);
+		billOfMaterial_1.setUnitQuantity(BomUnitQuantityEnum.P1);
+		final BillOfMaterial billOfMaterial_2 = new BillOfMaterial();
+		billOfMaterial_2.setBomProductId("000000000060120487");
+		billOfMaterial_2.setQuantity(3.0);
+		billOfMaterial_2.setUnitQuantity(BomUnitQuantityEnum.EA);
+		final List<BillOfMaterial> billOfMaterialList = new ArrayList<>(2);
+		billOfMaterialList.add(billOfMaterial_1);
+		billOfMaterialList.add(billOfMaterial_2);
+		return billOfMaterialList;
+	}
+
 }

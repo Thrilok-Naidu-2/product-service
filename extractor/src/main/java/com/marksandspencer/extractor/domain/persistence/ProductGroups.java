@@ -4,6 +4,7 @@ import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonValue;
+import com.marksandspencer.utils.logging.LoggingConstants;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 
@@ -13,11 +14,19 @@ import java.util.Map;
 /**
  * Class for the ProductGroups object which is a new view that holds attributes for groups.
  */
-@JsonInclude(JsonInclude.Include.NON_EMPTY)
+@JsonInclude(value = JsonInclude.Include.NON_DEFAULT, content = JsonInclude.Include.NON_DEFAULT)
 public class ProductGroups {
 
     @JsonProperty
+    @JsonInclude(value = JsonInclude.Include.NON_DEFAULT, content = JsonInclude.Include.NON_DEFAULT)
     private OrderType order;
+
+    @JsonProperty
+    @JsonInclude(value = JsonInclude.Include.NON_DEFAULT, content = JsonInclude.Include.NON_DEFAULT)
+    private String hospOrderingGrpID;
+
+    public ProductGroups() {
+    }
 
     public OrderType getOrder() {
         return order;
@@ -25,6 +34,14 @@ public class ProductGroups {
 
     public void setOrder(OrderType order) {
         this.order = order;
+    }
+
+    public String getHospOrderingGrpID() {
+        return hospOrderingGrpID;
+    }
+
+    public void setHospOrderingGrpID(final String hospOrderingGrpID) {
+        this.hospOrderingGrpID = hospOrderingGrpID;
     }
 
     @Override
@@ -41,6 +58,7 @@ public class ProductGroups {
 
         return new EqualsBuilder()
                 .append(order, productGroups.order)
+                .append(hospOrderingGrpID, productGroups.hospOrderingGrpID)
                 .isEquals();
     }
 
@@ -48,6 +66,7 @@ public class ProductGroups {
     public int hashCode() {
         return new HashCodeBuilder(17, 37)
                 .append(order)
+                .append(hospOrderingGrpID)
                 .toHashCode();
     }
 
@@ -55,10 +74,11 @@ public class ProductGroups {
     public String toString() {
         return "ProductGroups{"
                 + "order='" + order + '\''
+                + ", hospOrderingGrpID='" + hospOrderingGrpID + '\''
                 + '}';
     }
 
-    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    @JsonInclude(content = JsonInclude.Include.NON_DEFAULT, value = JsonInclude.Include.NON_DEFAULT)
     public enum OrderType {
         NORMAL("Normal"),
         DEPOSIT_PAID("DepositPaid"),
@@ -69,7 +89,7 @@ public class ProductGroups {
         HOSPITALITY("Hospitality"),
         ENERGY_PRODUCTS("EnergyProducts"),
         CHILLED_HAMPERS("ChilledHampers"),
-        NOT_DEFINED("NotDefined");
+        NOT_DEFINED(LoggingConstants.STRING_NOT_DEFINED);
 
         private String value;
 
@@ -112,5 +132,6 @@ public class ProductGroups {
             return this.value;
         }
     }
+
 
 }

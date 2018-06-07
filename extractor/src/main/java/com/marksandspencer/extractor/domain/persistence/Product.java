@@ -6,6 +6,7 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.marksandspencer.extractor.domain.persistence.ProductEnums.TextDescType;
+import com.marksandspencer.utils.json.serializer.CustomInstantIsoDeserializer;
 import com.marksandspencer.utils.json.serializer.CustomInstantIsoSerializer;
 import com.marksandspencer.utils.json.serializer.CustomLocalDateIsoDeserializer;
 import com.marksandspencer.utils.json.serializer.CustomLocalDateIsoSerializer;
@@ -26,7 +27,7 @@ import java.util.Map;
 
 // This annotation says to save these variables only if the are not empty
 // This means not empty string and not null
-@JsonInclude(JsonInclude.Include.NON_EMPTY)
+@JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
 @JsonPropertyOrder( {
         "productId",
         "messageId",
@@ -61,6 +62,7 @@ import java.util.Map;
         "groups",
         "strokeDesc",
         "storeDisplaySales",
+        "hierarchies",
         "freshChilled",
         "suspendedDate",
         "suppliers"
@@ -70,7 +72,9 @@ import java.util.Map;
 @CompoundIndexes( {
         @CompoundIndex(def = "{'colourCode':1, 'strokeNumber':1}", name = "colourCode_1_strokeNumber_1"),
         @CompoundIndex(def = "{'colourCode':1, 'outletProduct':1, 'strokeNumber':1}", name = "colourCode_1_outletProduct_1_strokeNumber_1"),
-        @CompoundIndex(def = "{'hierarchyLevel8':1, 'outletProduct':1, 'strokeNumber':1}", name = "hierarchyLevel8_1_outletProduct_1_strokeNumber_1")
+        @CompoundIndex(def = "{'hierarchyLevel8':1, 'outletProduct':1, 'strokeNumber':1}", name = "hierarchyLevel8_1_outletProduct_1_strokeNumber_1"),
+        @CompoundIndex(def = "{'legacySize.primarySizeRange':1, 'legacySize.primarySizeIndex':1}", name = "legacySize.primarySizeRange_1_legacySize.primarySizeIndex_1"),
+        @CompoundIndex(def = "{'legacySize.secondarySizeRange':1, 'legacySize.secondarySizeIndex':1}", name = "legacySize.secondarySizeRange_1_legacySize.secondarySizeIndex_1")
         })
 public class Product {
 
@@ -94,13 +98,17 @@ public class Product {
     @JsonProperty
     @LastModifiedDate
     @JsonSerialize(using = CustomInstantIsoSerializer.class)
+    @JsonDeserialize(using = CustomInstantIsoDeserializer.class)
     private Instant lastUpdated;
 
     @JsonProperty
     @JsonSerialize(using = CustomInstantIsoSerializer.class)
+    @JsonDeserialize(using = CustomInstantIsoDeserializer.class)
     private Instant lastUpdatedSource;
 
     @JsonProperty
+    @JsonSerialize(using = CustomLocalDateIsoSerializer.class)
+    @JsonDeserialize(using = CustomLocalDateIsoDeserializer.class)
     private LocalDate createdOn;
 
     @JsonProperty
@@ -144,6 +152,8 @@ public class Product {
     private String colourCode;
 
     @JsonProperty
+    @JsonSerialize(using = CustomLocalDateIsoSerializer.class)
+    @JsonDeserialize(using = CustomLocalDateIsoDeserializer.class)
     private LocalDate suspendedDate;
 
     /**
@@ -182,6 +192,7 @@ public class Product {
     private boolean isEcomExclusive;
 
     @JsonProperty
+    @JsonDeserialize(as = ProductSeason.class)
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private ProductSeason season;
 
@@ -201,7 +212,7 @@ public class Product {
     private ProductLife productLife;
 
     @JsonProperty
-    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    @JsonInclude(value = JsonInclude.Include.NON_DEFAULT, content = JsonInclude.Include.NON_DEFAULT)
     private ProductGroups groups;
 
     @JsonProperty
@@ -230,6 +241,13 @@ public class Product {
     @JsonProperty
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private ProductProperties properties;
+
+    @JsonProperty
+    @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
+    private List<BillOfMaterial> boms;
+
+    @JsonProperty
+    private Hierarchies hierarchies;
 
     public List<Pack> getPack() {
         return pack;
@@ -567,17 +585,29 @@ public class Product {
         this.properties = properties;
     }
 
+    public List<BillOfMaterial> getBoms() {
+        return boms;
+    }
+
+    public void setBoms(final List<BillOfMaterial> boms) {
+        this.boms = boms;
+    }
+
+    public Hierarchies getHierarchies() {
+        return hierarchies;
+    }
+
+    public void setHierarchies(Hierarchies hierarchies) {
+        this.hierarchies = hierarchies;
+    }
+
     @Override
-    public boolean equals(final Object o) {
-        if (this == o) {
-            return true;
-        }
+    public boolean equals(Object o) {
+        if (this == o) return true;
 
-        if (o == null || getClass() != o.getClass()) {
-            return false;
-        }
+        if (o == null || getClass() != o.getClass()) return false;
 
-        final Product product = (Product) o;
+        Product product = (Product) o;
 
         return new EqualsBuilder()
                 .append(barcodeIndicator, product.barcodeIndicator)
@@ -606,6 +636,8 @@ public class Product {
                 .append(consumerInformation, product.consumerInformation)
                 .append(productRestrictions, product.productRestrictions)
                 .append(size, product.size)
+                .append(legacySize, product.legacySize)
+                .append(colours, product.colours)
                 .append(season, product.season)
                 .append(baseTradeItemFormat, product.baseTradeItemFormat)
                 .append(version, product.version)
@@ -616,10 +648,11 @@ public class Product {
                 .append(strokeDesc, product.strokeDesc)
                 .append(storeDisplaySales, product.storeDisplaySales)
                 .append(freshChilled, product.freshChilled)
-                .append(colours, product.colours)
-                .append(legacySize, product.legacySize)
                 .append(suppliers, product.suppliers)
+                .append(pack, product.pack)
                 .append(properties, product.properties)
+                .append(hierarchies, product.hierarchies)
+                .append(boms, product.boms)
                 .isEquals();
     }
 
@@ -651,6 +684,8 @@ public class Product {
                 .append(consumerInformation)
                 .append(productRestrictions)
                 .append(size)
+                .append(legacySize)
+                .append(colours)
                 .append(isEcomExclusive)
                 .append(season)
                 .append(baseTradeItemFormat)
@@ -662,10 +697,11 @@ public class Product {
                 .append(strokeDesc)
                 .append(storeDisplaySales)
                 .append(freshChilled)
-                .append(colours)
-                .append(legacySize)
                 .append(suppliers)
+                .append(pack)
                 .append(properties)
+                .append(hierarchies)
+                .append(boms)
                 .toHashCode();
     }
 
@@ -713,6 +749,8 @@ public class Product {
                 .append("freshChilled", freshChilled)
                 .append("suppliers", suppliers)
                 .append("properties", properties)
+                .append("hierarchies", hierarchies)
+                .append("boms", boms)
                 .toString();
     }
 
@@ -929,13 +967,23 @@ public class Product {
         private String primarySizeDesc;
 
         @JsonProperty
-        private String secondarySizeDesc;
-
-        @JsonProperty
         private int primarySizePosition;
 
         @JsonProperty
+        private String secondarySizeDesc;
+
+        @JsonProperty
         private Integer secondarySizePosition;
+
+        public Size() {
+        }
+
+        public Size(final String primarySizeDesc, final int primarySizePosition, final String secondarySizeDesc, final Integer secondarySizePosition) {
+            this.primarySizeDesc = primarySizeDesc;
+            this.primarySizePosition = primarySizePosition;
+            this.secondarySizeDesc = secondarySizeDesc;
+            this.secondarySizePosition = secondarySizePosition;
+        }
 
         public String getPrimarySizeDesc() {
             return primarySizeDesc;
@@ -943,14 +991,6 @@ public class Product {
 
         public void setPrimarySizeDesc(final String primarySizeDesc) {
             this.primarySizeDesc = primarySizeDesc;
-        }
-
-        public String getSecondarySizeDesc() {
-            return secondarySizeDesc;
-        }
-
-        public void setSecondarySizeDesc(final String secondarySizeDesc) {
-            this.secondarySizeDesc = secondarySizeDesc;
         }
 
         public int getPrimarySizePosition() {
@@ -961,12 +1001,60 @@ public class Product {
             this.primarySizePosition = primarySizePosition;
         }
 
+        public String getSecondarySizeDesc() {
+            return secondarySizeDesc;
+        }
+
+        public void setSecondarySizeDesc(final String secondarySizeDesc) {
+            this.secondarySizeDesc = secondarySizeDesc;
+        }
+
         public Integer getSecondarySizePosition() {
             return secondarySizePosition;
         }
 
         public void setSecondarySizePosition(final Integer secondarySizePosition) {
             this.secondarySizePosition = secondarySizePosition;
+        }
+
+        @Override
+        public boolean equals(final Object o) {
+            if (this == o) {
+                return true;
+            }
+
+            if (o == null || getClass() != o.getClass()) {
+                return false;
+            }
+
+            final Size size = (Size) o;
+
+            return new EqualsBuilder()
+                    .append(primarySizePosition, size.primarySizePosition)
+                    .append(primarySizeDesc, size.primarySizeDesc)
+                    .append(secondarySizeDesc, size.secondarySizeDesc)
+                    .append(secondarySizePosition, size.secondarySizePosition)
+                    .isEquals();
+        }
+
+        @Override
+        public int hashCode() {
+            return new HashCodeBuilder(17, 37)
+                    .append(primarySizeDesc)
+                    .append(primarySizePosition)
+                    .append(secondarySizeDesc)
+                    .append(secondarySizePosition)
+                    .toHashCode();
+        }
+
+        @Override
+        public String toString() {
+            return new ToStringBuilder(this)
+                    .append("primarySizeDesc", primarySizeDesc)
+                    .append("primarySizePosition", primarySizePosition)
+                    .append("secondarySizeDesc", secondarySizeDesc)
+                    .append("secondarySizePosition", secondarySizePosition)
+                    .toString();
         }
     }
 

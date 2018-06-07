@@ -2,6 +2,7 @@ package com.marksandspencer.product.service;
 
 import com.marksandspencer.product.domain.Product;
 import com.marksandspencer.product.domain.ProductListing;
+import com.marksandspencer.product.domain.projections.ProductWithBom;
 import com.marksandspencer.product.domain.wrappers.response.GroupList;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -13,6 +14,8 @@ public interface ProductService {
 	Page<ProductListing> getProductsListings(final Pageable pageable);
 
 	Product getProductByProductId(final String productId);
+
+	ProductWithBom getBomByProductId(final String productId);
 
 	//List<Product> getProductByProductId(final List<String> productIds);
 
@@ -33,6 +36,7 @@ public interface ProductService {
 	Product getProductByBarcodeAndStatus(final String barcode, final String status);
 
 	Page<ProductListing> searchProductsByParamValueRegex(final String productIdRegex, final String productDescriptionRegex, final String barcodeRegex, final String strokeRegex, final String colourCodeRegex, final String assortmentListTypeRegex, final String statusRegex, final Pageable pageable);
+
 
 	/**
 	 * Get a list of products from the barcodes and optional stroke and/or colourCode filter.

@@ -1,7 +1,12 @@
 package com.marksandspencer.extractor.factory;
 
+import com.marksandspencer.extractor.domain.persistence.Colour;
+import com.marksandspencer.extractor.domain.persistence.ColourDescription;
+import com.marksandspencer.extractor.domain.persistence.LegacySize;
 import com.marksandspencer.extractor.domain.persistence.Product;
 import com.marksandspencer.extractor.domain.persistence.ProductEnums;
+import com.marksandspencer.extractor.domain.persistence.ProductGroups;
+import com.marksandspencer.extractor.domain.persistence.StoreDisplaySales;
 import com.marksandspencer.extractor.domain.persistence.Tax;
 import org.springframework.stereotype.Component;
 
@@ -11,6 +16,8 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+import static java.util.Arrays.asList;
+
 
 @Component
 public class ProductFactory {
@@ -19,14 +26,13 @@ public class ProductFactory {
         final Product product = new Product();
         product.setProductId("000000021200085999");
         product.setParentProductId("000000000021200085");
-        product.setProductType(ProductEnums.ProductType.HARD_GOODS);
+        product.setProductType(ProductEnums.ProductType.FASHION);
         product.setMerchandiseCat("A51020102");
-        product.setStatus("05");
         product.setHierarchyLevel8("F8-1123");
         product.setProductCategory(ProductEnums.ProductCategory.VARIANT_ART);
         product.setStatus("04");
         product.setOutletProduct("N");
-        product.setAssortmentListType(ProductEnums.AssortmentListType.OUTLET);
+        product.setAssortmentListType(ProductEnums.AssortmentListType.C_AND_H);
         Map<ProductEnums.BarcodeType, String> barcodes = new HashMap<ProductEnums.BarcodeType, String>();
         barcodes.put(ProductEnums.BarcodeType.UPC, "12345678");
         product.setBarcodes(barcodes);
@@ -39,6 +45,16 @@ public class ProductFactory {
         description.setTextDescType(ProductEnums.TextDescType.LONG);
         productDescriptions.add(description);
         product.setProductDescriptions(productDescriptions);
+        final ProductGroups productGroups = new ProductGroups();
+        productGroups.setOrder(ProductGroups.OrderType.NORMAL);
+        productGroups.setHospOrderingGrpID("11223344");
+        product.setGroups(productGroups);
+        final StoreDisplaySales storeDisplaySales = new StoreDisplaySales();
+        storeDisplaySales.setCouponAccepted(true);
+        storeDisplaySales.setDisplayMethod(StoreDisplaySales.DisplayMethod.DISPLAY_PACK);
+        storeDisplaySales.setServiceWarranty(false);
+        storeDisplaySales.setHospStkMovementType(StoreDisplaySales.HospStkMoveType.AUTOMATIC);
+        product.setStoreDisplaySales(storeDisplaySales);
         final Instant instant = Instant.parse("2016-03-14T13:23:03Z");
         product.setLastUpdatedSource(instant);
         return product;
@@ -50,11 +66,10 @@ public class ProductFactory {
         product.setParentProductId("000000000021200085");
         product.setProductType(ProductEnums.ProductType.HARD_GOODS);
         product.setMerchandiseCat("A51020102");
-        product.setStatus("05");
         product.setProductCategory(ProductEnums.ProductCategory.VARIANT_ART);
         product.setStatus("05");
         product.setOutletProduct("Y");
-        product.setAssortmentListType(ProductEnums.AssortmentListType.OUTLET);
+        product.setAssortmentListType(ProductEnums.AssortmentListType.C_AND_H);
         Map<ProductEnums.BarcodeType, String> barcodes = new HashMap<ProductEnums.BarcodeType, String>();
         barcodes.put(ProductEnums.BarcodeType.UPC, "123");
         product.setBarcodes(barcodes);
@@ -70,5 +85,20 @@ public class ProductFactory {
         return product;
     }
 
+    public static Colour colour(String code, ColourDescription... descriptions) {
+        return new Colour(ProductEnums.ColourChart.MANDS, code, asList(descriptions));
+    }
+
+    public static ColourDescription colourDescription(String description, String language)  {
+        return new ColourDescription(description, language);
+    }
+
+    public static Product.Size size(String primarySizeDesc, int primarySizePosition, String secondarySizeDesc, Integer secondarySizePosition) {
+        return new Product.Size(primarySizeDesc, primarySizePosition, secondarySizeDesc, secondarySizePosition);
+    }
+
+    public static LegacySize legacySize(String primarySizeRange, int primarySizeIndex, String secondarySizeRange, Integer secondarySizeIndex) {
+        return new LegacySize(primarySizeRange, primarySizeIndex, secondarySizeRange, secondarySizeIndex);
+    }
 
 }

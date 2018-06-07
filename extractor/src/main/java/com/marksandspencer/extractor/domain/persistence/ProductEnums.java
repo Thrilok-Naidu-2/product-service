@@ -206,8 +206,7 @@ public class ProductEnums {
 		UPC("UPC"),
 		EAN13("EAN13"),
 		EAN8("EAN8"),
-		SHORTCODE("SHORTCODE"),
-		NOT_DEFINED(ProductEnums.NOT_DEFINED);
+		SHORTCODE("SHORTCODE");
 
 		private String value;
 
@@ -616,4 +615,6 @@ public class ProductEnums {
 			return value;
 		}
 	}
+
+
 }

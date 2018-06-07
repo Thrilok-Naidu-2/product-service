@@ -1,3 +1,18 @@
+with-paging:
+  queryParameters:
+    page?:
+      displayName: Page number
+      description: Page to be retrieved (not supported by grouping)
+      type: number
+      example: 0
+      minimum: 0
+    size?:
+      displayName: Page size
+      description: Number of records to be retrieved per page (not supported by grouping)
+      type: number
+      example: 7
+      maximum: 50
+      minimum: 1
 with-common-params:
     description: Adds query parameters for the entries in the fl3x common api wrapper.
     queryParameters:

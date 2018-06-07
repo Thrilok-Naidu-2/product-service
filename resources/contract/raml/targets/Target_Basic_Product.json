@@ -62,7 +62,7 @@
 			]
 		},
 		"productDescriptions": {
-			"description": "defines the description interms of description types and language. LONG description is from segment I0016/ArticleHeader/Article/ArticleDescription; TILL is from I0016/ArticleHeader/Article/UoM/UoMArtText where UoM is the base UoM and TextT ID = 02",
+			"description": "defines the description interms of description types and language. LONG description is from segment I0016/ArticleHeader/Article/ArticleDescription; TILL is from I0016/ArticleHeader/Article/UoM/UoMArtText where TextT ID = 02 (remove UoM from query as SAP Users do not follow it)",
 			"type": "array",
 			"items": {
 				"type": "object",
@@ -151,13 +151,13 @@
 			"type": "boolean"
 		},
 		"suppliers": {
-			"description": "Suppliers of the Product.",
+			"description": "Suppliers of the Product. Suppliers are set up at the generic level, and not exploded to the variant levels. Therefore the suppliers for a variant product is the union of the generic article suppliers and any variant ones.",
 			"type": "array",
 			"items": {
 				"type": "object",
 				"properties": {
 					"supplierID": {
-						"description": "Supplier of the Product. Mapping  I0016/ArticleHeader/Article/Vendor/VendorNo",
+						"description": "Supplier organisation of the Product. Mapping  I0016/ArticleHeader/Article/Vendor/VendorNo for the related generic (if this is a variant), and the variant ones ",
 						"type": "string",
 						"maxLength": 10
 					},
@@ -216,15 +216,15 @@
 			"additionalProperties": false
 		},
 		"size": {
-			"description": "Size - used to define clothes product structure: Stroke, colour, size. ",
+			"description": "Size - used to define clothes product structure: Stroke, colour, size.  If no primary size exists drop this segment",
 			"type": "object",
 			"properties": {
 				"primarySizeDesc": {
-					"description": "This is the primary size description of the article. Tactical I0016/ArticleHeader/Article/PrimSizeDesc. Strategic Mapping I0022/Z1MD_W1RFNOD/Z1MD_W1RFOBJ/Z1MD_W1RFOBJT/OBJ_DESC, where language is english, Z1MD_CABNM/CHARTYP =1, Z1MD_W1RFNOD/NODE_NAME = I0016/article/PrimSizeRange and Z1MD_W1RFNOD/NODE_LEVEL = 02, I0022 Z1MD_W1RFNOD/Z1MD_W1RFOBJ/Z1MD_W1RFOBJT/OBJ_ID (last 2 chars due to I0016 CDF defn) = PrimSizeIndex",
+					"description": "This is the primary size description of the article.  Mapping IF productCategory = singleArticle AND Assortment Type = (A or C) then set to '1SIZE', ELSEIF I0022/Z1MD_W1RFNOD/Z1MD_W1RFOBJ/Z1MD_W1RFOBJT/OBJ_DESC, where language is english, Z1MD_CABNM/CHARTYP =1, Z1MD_W1RFNOD/NODE_NAME = I0016/article/PrimSizeRange and Z1MD_W1RFNOD/NODE_LEVEL = 02, I0022/Z1MD_W1RFNOD/Z1MD_W1RFOBJ/CSTFLD03 (last 2 chars due to I0016 CDF defn) = PrimSizeIndex",
 					"type": "string"
 				},
 				"primarySizePosition": {
-					"description": "This defines the sequence in which the variant primary sizes should be displayed (i0022 - SizePosition). Tactical Mapping I0016/ArticleHeader/Article/PrimSizeIndex. Strategic Mapping I0022/Z1MD_W1RFNOD/Z1MD_W1RFOBJ/CSTFLD04, where Z1MD_CABNM/CHARTYP =1, Z1MD_W1RFNOD/NODE_NAME = I0016/article/PrimSizeRange and Z1MD_W1RFNOD/NODE_LEVEL = 02, I0022 Z1MD_W1RFNOD/Z1MD_W1RFOBJ/Z1MD_W1RFOBJT/OBJ_ID (last 2 chars due to I0016 CDF defn) = PrimSizeIndex",
+					"description": "This defines the sequence in which the variant primary sizes should be displayed (i0022 - SizePosition). Mapping IF productCategory = singleArticle AND Assortment Type = (A or C) then set to '1', ELSEIF  I0022/Z1MD_W1RFNOD/Z1MD_W1RFOBJ/CSTFLD04, where Z1MD_CABNM/CHARTYP =1, Z1MD_W1RFNOD/NODE_NAME = I0016/article/PrimSizeRange and Z1MD_W1RFNOD/NODE_LEVEL = 02, I0022/Z1MD_W1RFNOD/Z1MD_W1RFOBJ/CSTFLD03 (last 2 chars due to I0016 CDF defn) = PrimSizeIndex",
 					"type": "integer"
 				},
 				"primaryRangeCode": {
@@ -232,11 +232,11 @@
 					"type": "string"
 				},
 				"secondarySizeDesc": {
-					"description": "This is the secondary size description of the article. Tactical Mapping I0016/ArticleHeader/Article/SecSizeDesc. Strategic Mapping I0022/Z1MD_W1RFNOD/Z1MD_W1RFOBJ/Z1MD_W1RFOBJT/OBJ_DESC, where language is english, Z1MD_CABNM/CHARTYP =2, Z1MD_W1RFNOD/NODE_NAME  = I0016/article/SecSizeRange and Z1MD_W1RFNOD/NODE_LEVEL = 02, I0022 Z1MD_W1RFNOD/Z1MD_W1RFOBJ/Z1MD_W1RFOBJT/OBJ_ID (last 2 chars due to I0016 CDF defn) = SecSizeIndex",
+					"description": "This is the secondary size description of the article. Tactical Mapping I0016/ArticleHeader/Article/SecSizeDesc. Strategic Mapping I0022/Z1MD_W1RFNOD/Z1MD_W1RFOBJ/Z1MD_W1RFOBJT/OBJ_DESC, where language is english, Z1MD_CABNM/CHARTYP =2, Z1MD_W1RFNOD/NODE_NAME  = I0016/article/SecSizeRange and Z1MD_W1RFNOD/NODE_LEVEL = 02, I0022/Z1MD_W1RFNOD/Z1MD_W1RFOBJ/CSTFLD03 (last 2 chars due to I0016 CDF defn) = SecSizeIndex",
 					"type": "string"
 				},
 				"secondarySizePosition": {
-					"description": "This defines the sequence in which the variant secondary sizes should be should be displayed (i0022 - size position). Tactical Mapping I0016/ArticleHeader/Article/SecSizeIndex. Strategic Mapping I0022/Z1MD_W1RFNOD/Z1MD_W1RFOBJ/CSTFLD04, where Z1MD_CABNM/CHARTYP =2, Z1MD_W1RFNOD/NODE_NAME = I0016/article/SecSizeRange and Z1MD_W1RFNOD/NODE_LEVEL = 02, I0022 Z1MD_W1RFNOD/Z1MD_W1RFOBJ/Z1MD_W1RFOBJT/OBJ_ID (last 2 chars due to I0016 CDF defn) = SecSizeIndex",
+					"description": "This defines the sequence in which the variant secondary sizes should be should be displayed (i0022 - size position). Tactical Mapping I0016/ArticleHeader/Article/SecSizeIndex. Strategic Mapping I0022/Z1MD_W1RFNOD/Z1MD_W1RFOBJ/CSTFLD04, where Z1MD_CABNM/CHARTYP =2, Z1MD_W1RFNOD/NODE_NAME = I0016/article/SecSizeRange and Z1MD_W1RFNOD/NODE_LEVEL = 02, I0022/Z1MD_W1RFNOD/Z1MD_W1RFOBJ/CSTFLD03 (last 2 chars due to I0016 CDF defn) = SecSizeIndex",
 					"type": "integer"
 				},
 				"secondaryRangeCode": {
@@ -424,31 +424,6 @@
 							"value"
 						]
 					}
-				},
-				"minPrice": {
-					"description": "The legal minimum price the product can be sold for. Initially driven by Minimum Scottish Alcohol Pricing. Awaiting SAP design",
-					"type": "array",
-					"items": {
-						"type": "object",
-						"properties": {
-							"country": {
-								"description": "ISO 2 digit country code. Mapped from I0016/ArticleHeader/Article/Site/Site and M035",
-								"type": "string",
-								"minLength": 2,
-								"maxLength": 2
-							},
-							"value": {
-								"description": "Mapped from I0016/ArticleHeader/Article/Site/???. If value blank then drop this array instance. In integration this is current char20, but limited to 12 in the PriceService",
-								"type": "string",
-								"maxLength": 12,
-								"minimum": 0
-							}
-						},
-						"required": [
-							"country",
-							"value"
-						]
-					}
 				}
 			}
 		},
@@ -459,7 +434,7 @@
 				"type": "object",
 				"properties": {
 					"country": {
-						"description": "Planned country for product - ISO 2 character standard. Mapped from I0016/ArticleHeader/Article/Site/Site where Z102 to GB, Z106 to IE, Z113 to FR, Z117 to NL, Z139 to BE. This is equivalent to M35, therefore any M35 chnages need to update this as well. Only sites starting with Z1xx should be defined as countries, any other sites  numbers should be ignored.",
+						"description": "Planned country for product - ISO 2 character standard. Mapped from I0016/ArticleHeader/Article/Site/Site where Z102 to GB, Z106 to IE, Z113 to FR, Z117 to NL, Z139 to BE. This is equivalent to M35, therefore any M35 changes need to update this as well. Only sites starting with Z1 and Distribution Channel = 01 in M035 should be defined as countries, any other sites  numbers should be dropped",
 						"type": "string",
 						"minLength": 2,
 						"maxLength": 2,
@@ -515,7 +490,7 @@
 				"type": "object",
 				"properties": {
 					"version": {
-						"description": "Defines version of the consumable product incase multiple versions are available. ",
+						"description": "Defines version of the consumable product incase multiple versions are available. default production version is 0",
 						"type": "number",
 						"default": 0
 					},
@@ -584,7 +559,7 @@
 									"type": "string"
 								}
 							},
-							"EAN13": {
+							"ean13": {
 								"description": "Defines the type of barcode - EAN8, EAN13, UPC. Mapping  is from I0016/ArticleHeader/Article/UoM/EAN/IntlArticleNoCat where UoM is the baseUoM. Z4, Z5, Z6, Z7, Z8, ZE are EAN 13",
 								"type": "array",
 								"minItems": 1,
@@ -595,7 +570,7 @@
 									"maxLength": 13
 								}
 							},
-							"EAN8": {
+							"ean8": {
 								"description": "Defines the type of barcode - EAN8, EAN13, UPC. Mapping  is from I0016/ArticleHeader/Article/UoM/EAN/IntlArticleNoCat where UoM is the baseUoM. ZB, ZC are EAN 8",
 								"type": "array",
 								"minItems": 1,
@@ -606,7 +581,7 @@
 									"maxLength": 8
 								}
 							},
-							"UPC": {
+							"upc": {
 								"description": "Defines the type of barcode - EAN8, EAN13, UPC. Mapping  is from I0016/ArticleHeader/Article/UoM/EAN/IntlArticleNoCat where UoM is the baseUoM. Z1, Z2, Z9, ZA are UPC",
 								"type": "array",
 								"minItems": 1,
@@ -623,7 +598,7 @@
 						"type": "object",
 						"properties": {
 							"value": {
-								"description": "The amount of units used in comparative pricing of the comparative pricing of the product (e.g. 100ml). Mapped from I0016/ArticleHeader/Article/NetContents",
+								"description": "The amount of units used in comparative pricing of the comparative pricing of the product (e.g. 100ml). Mapped from I0016/ArticleHeader/Article/CompPriceUnit",
 								"type": "number"
 							},
 							"unitsOfComparison": {
@@ -664,7 +639,7 @@
 					"type": "boolean"
 				},
 				"hospStkMovementType": {
-					"description": "This defines whether the hospitality stock movement is manual via a HTT, or automatic through a recipe. The Values are ‘manual’ / ‘automatic’. Mapped from I0016/ArticleHeader/HospStkMovementType",
+					"description": "This defines whether the hospitality stock movement is manual via a HTT, or automatic through a recipe. The Values are ‘manual’ / ‘automatic’. Mapping ‘S’ –Automatic, ‘G’ - Manual, else drop the field\r\nMapped from I0016/ArticleHeader/HospStkMovementType",
 					"type": "string",
 					"enum": [
 						"manual",

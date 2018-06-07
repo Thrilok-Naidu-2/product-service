@@ -6,29 +6,29 @@
         {
           "textDescType" : "LONG",
           "textDesc" : "6078Q  O/LET FLOCK A0, 16",
-          "textLanguage" : "EN"
+          "textLanguage": "EN"
         },
         {
           "textDescType" : "TILL",
           "textDesc" : "O/LET FLOCK",
-          "textLanguage" : "EN"
+          "textLanguage": "EN"
         }
       ],
-      "baseTradeItemFormat" : "EA",
-      "productCategory": "SingleArticle",
-      "parentProductId": "000000000010008563",
-      "merchandiseCat": "A11020210",
+      "baseTradeItemFormat": "EA",
       "barcodes": {
-        "UPC" : "12351234",
-        "EAN8" : "12345678",
-        "EAN13" : "1234512345123",
-        "SHORTCODE" : "12345"
+        "upc" : "12351234",
+        "ean8" : "12345678",
+        "ean13" : "1234512345123",
+        "shortCode" : "12345"
       },
+      "status" : "05",
       "assortmentListType" : "Outlet",
-      "status": "05",
-      "productType": "Fashion",
-      "lastUpdatedSource": "2011-02-17T00:00:00.000Z",
-      "strokeNumber": "2104",
+      "parentProductId" : "12309",
+      "productType" : "Fashion",
+      "merchandiseCat" : "Pants",
+      "productCategory" : "SingleArticle",
+      "lastUpdatedSource" : "2011-02-17T00:00:00.000Z",
+      "strokeNumber" : "1004",
       "barcodeIndicator": true,
       "hierarchyLevel8": "G8-T0114V",
       "colourCode": "Y0",
@@ -47,7 +47,7 @@
         "primarySizeRange": "R2",
         "primarySizeIndex": 1,
         "secondarySizeRange": "S2",
-        "secondarySizeIndex": 0
+        "secondarySizeIndex": 2
       },
       "colours": [
         {
@@ -66,10 +66,9 @@
         "season" : "Summer",
         "year" : "2017"
       },
-
       "productLife": {
-        "totalShelfLife" : "10",
-        "periodIndicator" : "Day"
+        "totalShelfLife" : "0",
+        "periodIndicator" : "Month"
       },
       "demandPlanning": [
         {
@@ -122,10 +121,10 @@
           "drainedWeight": 33,
           "unitsOfWeight": "KGM",
           "barcodes": {
-            "shortCode" : ["1234512345123"],
-            "EAN13" : ["1234512345123"],
-            "EAN8" : ["12345678"],
-            "UPC" : ["12351234"]
+            "shortCode" : ["12345"],
+            "ean13" : ["1234512345123"],
+            "ean8" : ["12345678"],
+            "upc" : ["12351234"]
           },
           "comparativePricing": {
             "value": 0.00,
@@ -145,10 +144,10 @@
           "drainedWeight": 43,
           "unitsOfWeight": "KGM",
           "barcodes": {
-            "shortCode" : ["1234512345123"],
-            "EAN13" : ["1234512345123"],
-            "EAN8" : ["12345678"],
-            "UPC" : ["12351234"]
+            "shortCode" : ["12345"],
+            "ean13" : ["1234512345123"],
+            "ean8" : ["12345678"],
+            "upc" : ["12351234"]
           },
           "comparativePricing": {
             "value": 0.00,
@@ -156,6 +155,10 @@
           }
         }
       ],
+      "groups": {
+        "order": "DepositPaid",
+        "hospOrderingGrpID":"1234"
+      },
       "productRestrictions" : {
         "ageRestriction" : [
           {
@@ -191,11 +194,13 @@
               "classification" : "1"
             }
           ],
-          "splitTaxRate" : []
+          "splitTaxRate" : [],
+          "inputTaxIndicator" : "1",
+          "agencyCode":"Revenue Canada"
         },
 
         {
-          "country" : "GB",
+          "country" : "FR",
           "outputTax" : [
             {
               "outputTaxType":1,
@@ -208,7 +213,9 @@
               "classification" : "1"
             }
           ],
-          "splitTaxRate" : []
+          "splitTaxRate" : [],
+          "inputTaxIndicator" : "2",
+          "agencyCode":"CA"
         },
 
         {
@@ -226,11 +233,12 @@
             }
           ],
           "splitTaxRate" : [],
-          "inputTaxIndicator" : "1"
+          "inputTaxIndicator" : "1",
+          "agencyCode":"Customs"
         },
 
         {
-          "country" : "FR",
+          "country" : "GB",
           "outputTax" : [
             {
               "outputTaxType":1,
@@ -253,7 +261,63 @@
               "classification" : "1"
             }
           ],
-          "splitTaxRate" : []
+          "splitTaxRate" : [],
+          "inputTaxIndicator" : "2",
+          "agencyCode":"Excise"
+        }
+      ],
+      "strokeDesc" : [
+        {
+          "language" : "EN",
+          "description" : "PANA PTX60 H/THEA"
+        }
+      ],
+      "storeDisplaySales":{
+        "displayMethod":"Unit",
+        "hospStkMovementType":"Manual",
+        "couponAccepted": true,
+        "serviceWarranty": true
+      },
+      "freshChilled": {
+        "tillcard": true,
+        "typeCode": true,
+        "catchweightType":"Catchweight"
+      },
+      "suspendedDate": "2016-09-27",
+      "customs": {
+        "commodityCode": "1904101000"
+      },
+      "suppliers": [
+        {
+          "supplierID": "M00188",
+          "factories": [
+            {
+              "factoryID": "M00188",
+              "primaryFactory": true
+            }
+          ]
+        },
+        {
+          "supplierID": "M09664",
+          "factories": [
+            {
+              "factoryID": "1000003478",
+              "primaryFactory": false
+            }
+          ]
+        }
+      ],
+      "properties": {
+        "boxedHanging": "Boxed",
+        "customMade": false
+      },
+      "hierarchies": {
+        "product": "G8-T0114V",
+        "merchandising": "Pants"
+      },
+      "pack": [
+        {
+          "packID": "000000022422218004DIS"
         }
       ]
     },
@@ -275,8 +339,10 @@
       "parentProductId": "000000000010009120",
       "merchandiseCat": "A22020910",
       "barcodes": {
-        "UPC" : "12351234",
-        "EAN13" : null
+        "upc" : "12351234",
+        "ean13" : "1235123412345",
+        "ean8" : "12351234",
+        "shortCode" : "1234"
       },
       "assortmentListType" : "Outlet",
       "status": "05",
@@ -286,6 +352,7 @@
       "barcodeIndicator": false,
       "hierarchyLevel8": "G8-T0114V",
       "colourCode": "Y0",
+      "colourDesc": "Blue",
       "consumerInformation": {
         "alcoholPercentage": 0.0,
         "numberOfServings": 2
@@ -323,6 +390,58 @@
       "productLife": {
         "totalShelfLife" : "0",
         "periodIndicator" : "Month"
+      },
+      "version": [
+        {
+          "version": 1,
+          "depth": "360.00",
+          "height": "220.00",
+          "width": "640.00",
+          "unitsOfDimension": "mm",
+          "volume": "73728000.00",
+          "unitsOfVolume": "MMQ",
+          "grossWeight": "0.00",
+          "unitNetWeight": 55,
+          "drainedWeight": 33,
+          "unitsOfWeight": "KGM",
+          "barcodes": {
+            "shortCode" : ["1234512345123"],
+            "ean13" : ["1234512345123"],
+            "ean8" : ["12345678"],
+            "upc" : ["12351234"]
+          },
+          "comparativePricing": {
+            "value": 0.00,
+            "unitsOfComparison": "ml"
+          }
+        },
+        {
+          "version": 2,
+          "depth": "460.00",
+          "height": "320.00",
+          "width": "740.00",
+          "unitsOfDimension": "mm",
+          "volume": "83728000.00",
+          "unitsOfVolume": "MMQ",
+          "grossWeight": "0.00",
+          "unitNetWeight": 65,
+          "drainedWeight": 43,
+          "unitsOfWeight": "KGM",
+          "barcodes": {
+            "shortCode" : ["1234512345123"],
+            "ean13" : ["1234512345123"],
+            "ean8" : ["12345678"],
+            "upc" : ["12351234"]
+          },
+          "comparativePricing": {
+            "value": 0.00,
+            "unitsOfComparison": "ml"
+          }
+        }
+      ],
+      "groups": {
+        "order": "DepositPaid",
+        "hospOrderingGrpID":"1234"
       },
       "productRestrictions" : {
         "ageRestriction" : [
@@ -396,14 +515,65 @@
               "classification" : "1"
             }
           ],
-          "splitTaxRate" : []
+          "splitTaxRate" : [],
+          "inputTaxIndicator" : "2",
+          "agencyCode":"Excise"
+        }
+      ],
+      "strokeDesc" : [
+        {
+          "language" : "EN",
+          "description" : "PANA PTX60 H/THEA"
         }
       ],
       "storeDisplaySales": {
         "displayMethod": "DisplayPack",
         "couponAccepted": true,
-        "serviceWarranty": true
-      }
+        "serviceWarranty": true,
+        "hospStkMovementType":"Manual"
+      },
+      "freshChilled": {
+        "tillcard": true,
+        "typeCode": true,
+        "catchweightType":"Catchweight"
+      },
+      "suspendedDate": "2016-09-27",
+      "customs": {
+        "commodityCode": "1904101000"
+      },
+      "suppliers": [
+        {
+          "supplierID": "M00188",
+          "factories": [
+            {
+              "factoryID": "M00188",
+              "primaryFactory": true
+            }
+          ]
+        },
+        {
+          "supplierID": "M09664",
+          "factories": [
+            {
+              "factoryID": "1000003478",
+              "primaryFactory": false
+            }
+          ]
+        }
+      ],
+      "properties": {
+        "boxedHanging": "Boxed",
+        "customMade": false
+      },
+      "hierarchies": {
+        "product": "G8-T0114V",
+        "merchandising": "A22020910"
+      },
+      "pack": [
+        {
+          "packID": "000000022422218004DIS"
+        }
+      ]
     }
   ]
 }

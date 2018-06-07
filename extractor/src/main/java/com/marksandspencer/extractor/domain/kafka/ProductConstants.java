@@ -3,6 +3,7 @@ package com.marksandspencer.extractor.domain.kafka;
 import com.marksandspencer.extractor.domain.persistence.ProductEnums;
 import com.marksandspencer.extractor.domain.persistence.ProductGroups;
 import com.marksandspencer.extractor.domain.persistence.StoreDisplaySales;
+import com.marksandspencer.extractor.enums.BomUnitQuantityEnum;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -29,11 +30,17 @@ public class ProductConstants {
 
     public static final Map<String, ProductEnums.BoxedHanging> boxedHangingMap;
 
+    public static final Map<String, BomUnitQuantityEnum> bomUnitQuantityMap;
+
     public static final List<String> STATUS_CODES_AVAILABLE = new ArrayList<>(Arrays.asList("03", "04", "05", "06", "07"));
 
     public static final Map<String, ProductEnums.CatchweightType> catchweightTypeMap;
 
     public static final String VALID_SITE_PREFIX = "Z1";
+
+    public static final String HOSP_STK_MOVE_TYPE_CODE_AUTOMATIC = "S";
+
+    public static final String HOSP_STK_MOVE_TYPE_CODE_MANUAL = "G";
 
 	static {
 
@@ -134,6 +141,16 @@ public class ProductConstants {
         boxedHanging.put("Z004", ProductEnums.BoxedHanging.STANDARD_BOX_DISPLAY_HANGING);
         boxedHanging.put("Z005", ProductEnums.BoxedHanging.FOODS);
         boxedHangingMap = Collections.unmodifiableMap(boxedHanging);
+
+        final Map<String, BomUnitQuantityEnum> bomUnitQuantity = new HashMap<>();
+        bomUnitQuantity.put("P1", BomUnitQuantityEnum.P1);
+        bomUnitQuantity.put("EA", BomUnitQuantityEnum.EA);
+        bomUnitQuantity.put("GR", BomUnitQuantityEnum.GR);
+        bomUnitQuantity.put("ML", BomUnitQuantityEnum.ML);
+        bomUnitQuantity.put("POR", BomUnitQuantityEnum.POR);
+        bomUnitQuantity.put("ND", BomUnitQuantityEnum.ND);
+        bomUnitQuantityMap = Collections.unmodifiableMap(bomUnitQuantity);
+
     }
 
     public static final String SALES_ORG_UK = "1000";
@@ -155,6 +172,10 @@ public class ProductConstants {
     public static final String UoM_OUTER = "O0(.*)";
 
     public static final String UoM_INNER = "I0(.*)";
+
+    public static final String ONE_SIZE = "1SIZE";
+
+    public static final int INTEGER_ONE = 1;
 
 }
 

@@ -94,6 +94,11 @@ public class I0016Message {
         @XStreamImplicit(itemFieldName = "Article")
         private List<Article> articles;
 
+        @XStreamAlias("HospOrderingGrpID")
+        private String hospOrderingGrpID;
+
+        @XStreamAlias("HospStkMovementType")
+        private String hospStkMovementType;
 
         public String getParentArticleNo() {
             return parentArticleNo;
@@ -133,6 +138,22 @@ public class I0016Message {
 
         public void setArticles(final List<Article> articles) {
             this.articles = articles;
+        }
+
+        public String getHospOrderingGrpID() {
+            return hospOrderingGrpID;
+        }
+
+        public void setHospOrderingGrpID(final String hospOrderingGrpID) {
+            this.hospOrderingGrpID = hospOrderingGrpID;
+        }
+
+        public String getHospStkMovementType() {
+            return hospStkMovementType;
+        }
+
+        public void setHospStkMovementType(final String hospStkMovementType) {
+            this.hospStkMovementType = hospStkMovementType;
         }
     }
 
@@ -226,9 +247,6 @@ public class I0016Message {
         @XStreamImplicit(itemFieldName = "Site")
         private List<Site> site;
 
-        @XStreamAlias("NetContents")
-        private String netContents;
-
         @XStreamAlias("ContentUnitISO")
         private String contentUnitISO;
 
@@ -261,6 +279,12 @@ public class I0016Message {
 
         @XStreamAlias("CustomMadeInd")
         private String customMadeInd;
+
+        @XStreamImplicit(itemFieldName = "BOM")
+        private List<Bom> bomList;
+
+        @XStreamAlias("CompPriceUnit")
+        private String compPriceUnit;
 
         public String getOrderType() {
             return orderType;
@@ -446,6 +470,14 @@ public class I0016Message {
             this.assortmentListType = assortmentListType;
         }
 
+        public List<Bom> getBomList() {
+            return bomList;
+        }
+
+        public void setBomList(final List<Bom> bomList) {
+            this.bomList = bomList;
+        }
+
         public Boolean containsAlcohol() {
             try {
                 return alcoholPercentage == null ? null : Double.parseDouble(alcoholPercentage) > 0;
@@ -500,14 +532,6 @@ public class I0016Message {
 
         public void setSite(List<Site> site) {
             this.site = site;
-        }
-
-        public String getNetContents() {
-            return netContents;
-        }
-
-        public void setNetContents(String netContents) {
-            this.netContents = netContents;
         }
 
         public String getContentUnitISO() {
@@ -605,6 +629,14 @@ public class I0016Message {
         public void setCustomMadeInd(String customMadeInd) {
             this.customMadeInd = customMadeInd;
         }
+
+        public String getCompPriceUnit() {
+            return compPriceUnit;
+        }
+
+        public void setCompPriceUnit(String compPriceUnit) {
+            this.compPriceUnit = compPriceUnit;
+        }
     }
 
     public static class Ean {
@@ -639,6 +671,9 @@ public class I0016Message {
         @XStreamAlias("LangKeyISO")
         private String langKeyIso;
 
+        @XStreamAlias("TextID")
+        private String textId;
+
 
         public String getUoMArticleDesc() {
             return uoMArticleDesc;
@@ -654,6 +689,14 @@ public class I0016Message {
 
         public void setLangKeyIso(final String langKeyIso) {
             this.langKeyIso = langKeyIso;
+        }
+
+        public String getTextId() {
+            return textId;
+        }
+
+        public void setTextId(String textId) {
+            this.textId = textId;
         }
     }
 
@@ -1118,6 +1161,9 @@ public class I0016Message {
         @XStreamAlias("HierarchyNode")
         private String hierarchyNode;
 
+        @XStreamAlias("HierarchyID")
+        private String hierarchyID;
+
         public String getHierarchyLevel() {
             return hierarchyLevel;
         }
@@ -1132,6 +1178,14 @@ public class I0016Message {
 
         public void setHierarchyNode(final String hierarchyNode) {
             this.hierarchyNode = hierarchyNode;
+        }
+
+        public String getHierarchyID() {
+            return hierarchyID;
+        }
+
+        public void setHierarchyID(String hierarchyID) {
+            this.hierarchyID = hierarchyID;
         }
     }
 
@@ -1404,5 +1458,51 @@ public class I0016Message {
         public void setRegVendorFlag(final String regVendorFlag) {
             this.regVendorFlag = regVendorFlag;
         }
+    }
+
+    public static class Bom {
+
+        @XStreamAlias("BOMComponentArtNo")
+        private String bOMComponentArtNo;
+
+        @XStreamAlias("ComponentQty")
+        private String componentQty;
+
+        @XStreamAlias("ComponentUOM")
+        private String componentUOM;
+
+        public Bom() {
+        }
+
+        public Bom(final String bOMComponentArtNo, final String componentQty, final String componentUOM) {
+            this.bOMComponentArtNo = bOMComponentArtNo;
+            this.componentQty = componentQty;
+            this.componentUOM = componentUOM;
+        }
+
+        public String getbOMComponentArtNo() {
+            return bOMComponentArtNo;
+        }
+
+        public void setbOMComponentArtNo(final String bOMComponentArtNo) {
+            this.bOMComponentArtNo = bOMComponentArtNo;
+        }
+
+        public String getComponentQty() {
+            return componentQty;
+        }
+
+        public void setComponentQty(final String componentQty) {
+            this.componentQty = componentQty;
+        }
+
+        public String getComponentUOM() {
+            return componentUOM;
+        }
+
+        public void setComponentUOM(final String componentUOM) {
+            this.componentUOM = componentUOM;
+        }
+
     }
 }

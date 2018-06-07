@@ -1,5 +1,6 @@
 package com.marksandspencer.extractor;
 
+import com.marksandspencer.common.service.EventHubService;
 import com.marksandspencer.extractor.domain.kafka.I0016Message;
 import com.marksandspencer.extractor.domain.persistence.Colour;
 import com.marksandspencer.extractor.domain.persistence.LegacySize;
@@ -14,14 +15,12 @@ import com.marksandspencer.extractor.domain.persistence.referencedata.SizeDescri
 import com.marksandspencer.extractor.domain.persistence.referencedata.SizeRange;
 import com.marksandspencer.extractor.kafka.Listener;
 import com.marksandspencer.extractor.parser.KafkaMessageParser;
-import com.marksandspencer.extractor.repository.ColourRepository;
-import com.marksandspencer.extractor.repository.PrimarySizeRepository;
 import com.marksandspencer.extractor.repository.ProductRepository;
-import com.marksandspencer.extractor.repository.SecondarySizeRepository;
+import com.marksandspencer.extractor.repository.referencedata.ColourRepository;
+import com.marksandspencer.extractor.repository.referencedata.PrimarySizeRepository;
+import com.marksandspencer.extractor.repository.referencedata.SecondarySizeRepository;
 import com.marksandspencer.utils.files.FileUtils;
-import com.netflix.hystrix.Hystrix;
 import org.junit.After;
-import org.junit.AfterClass;
 import org.junit.BeforeClass;
 import org.junit.ClassRule;
 import org.junit.Test;
@@ -29,6 +28,7 @@ import org.junit.runner.RunWith;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.boot.test.mock.mockito.MockBean;
 import org.springframework.kafka.core.DefaultKafkaProducerFactory;
 import org.springframework.kafka.core.KafkaTemplate;
 import org.springframework.kafka.test.rule.KafkaEmbedded;
@@ -54,9 +54,13 @@ import static com.marksandspencer.utils.logging.LoggingConstants.INSTANT_NOT_DEF
 import static com.marksandspencer.utils.logging.LoggingConstants.STRING_NOT_DEFINED;
 import static java.util.Arrays.asList;
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.junit.Assert.fail;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNotNull;
+import static org.mockito.Matchers.anyObject;
+import static org.mockito.Matchers.anyString;
+import static org.mockito.Mockito.verify;
 import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
 
 @RunWith(SpringRunner.class)
@@ -91,6 +95,10 @@ public class MessageProcessingAcceptanceTest {
 
     private static final String FILE_NAME_COLOUR = "sample-product-colour.xml";
 
+    private static final String FILE_NAME_PRODUCT_BOM = "sample-product-bom.xml";
+
+    private static final String FILE_NAME_PRODUCT_MINIMAL = "sample-product-minimal.xml";
+
     private static final String DEFAULT_MESSAGE_ID = "58C5FE66B1B62510E10080000A9020E8";
 
     private static final String DEFAULT_SOURCE_TRANSACTION_ID = "0000000011600593";
@@ -109,6 +117,9 @@ public class MessageProcessingAcceptanceTest {
 
     private static final String COLOUR_ID_2 = "ID2";
 
+    private static final String PRIMARY_SIZE_DESC = "Leg lengths";
+
+    private static final String SECONDARY_SIZE_DESC = "Leg lengths Secondary";
 
     @Value("${kafka.topic}")
     private String topic;
@@ -133,6 +144,9 @@ public class MessageProcessingAcceptanceTest {
 
     @Autowired
     SecondarySizeRepository secondarySizeRepository;
+
+    @MockBean(name = "eventHubService")
+    EventHubService eventHubService;
 
     @ClassRule
     public static KafkaEmbedded embeddedKafka = new KafkaEmbedded(1, false);
@@ -162,7 +176,6 @@ public class MessageProcessingAcceptanceTest {
         final Set<String> ids = getUniqueProductIdsFromMessages();
 
         for (String id : ids) {
-            //System.out.println("id to be deleted is :" + id);
             productRepository.delete(id);
         }
 
@@ -170,11 +183,6 @@ public class MessageProcessingAcceptanceTest {
         primarySizeRepository.delete(primarySizeRepository.findAll());
         secondarySizeRepository.delete(secondarySizeRepository.findAll());
 
-    }
-
-    @AfterClass
-    public static void tearDownAfterClass() {
-        Hystrix.reset();
     }
 
     @Test
@@ -263,6 +271,11 @@ public class MessageProcessingAcceptanceTest {
 
         assertNumberOfRepositoryUpdates(1);
         //TODO - assert that the eventhub has been called
+        try {
+            verify(eventHubService).sendEvent(anyObject(), anyString(), anyObject());
+        } catch (Exception e) {
+            fail("Unexpected Exception thrown calling eventhub");
+        }
     }
 
     @Test
@@ -357,13 +370,13 @@ public class MessageProcessingAcceptanceTest {
     public void shouldSetSizeAndLegacySizeFieldsFromMessage() throws InterruptedException {
 
         final PrimarySizeCategory primarySizeCategory = new PrimarySizeCategory();
-        final Size primarySize = new Size("01", "07",  asList(new SizeDescription(LANGUAGE_EN,  "Leg lengths", "000002")));
-        primarySizeCategory.setRanges(asList(new SizeRange("00001", "R2", asList(primarySize))));
+        final Size primarySize = new Size("02", "07",  asList(new SizeDescription(LANGUAGE_EN, PRIMARY_SIZE_DESC, "000004")));
+        primarySizeCategory.setRanges(asList(new SizeRange("00010", "R2", asList(primarySize))));
         primarySizeRepository.save(primarySizeCategory);
 
         final SecondarySizeCategory secondarySizeCategory = new SecondarySizeCategory();
-        final Size secondarySize = new Size("01", "08", asList(new SizeDescription(LANGUAGE_EN,  "Leg lengths Secondary", "000003" )));
-        secondarySizeCategory.setRanges(asList(new SizeRange("00001", "P2", asList(secondarySize))));
+        final Size secondarySize = new Size("03", "08", asList(new SizeDescription(LANGUAGE_EN, SECONDARY_SIZE_DESC, "000005" )));
+        secondarySizeCategory.setRanges(asList(new SizeRange("00011", "P2", asList(secondarySize))));
         secondarySizeRepository.save(secondarySizeCategory);
 
         sendAndProcessSingleMessage(FILE_NAME_SIZE);
@@ -372,9 +385,9 @@ public class MessageProcessingAcceptanceTest {
         Product.Size size  = product.getSize();
         LegacySize legacySize = product.getLegacySize();
 
-        assertEquals("Leg lengths", size.getPrimarySizeDesc());
+        assertEquals(PRIMARY_SIZE_DESC, size.getPrimarySizeDesc());
         assertEquals(7, size.getPrimarySizePosition());
-        assertEquals("Leg lengths Secondary", size.getSecondarySizeDesc());
+        assertEquals(SECONDARY_SIZE_DESC, size.getSecondarySizeDesc());
         assertEquals(Integer.valueOf(8), size.getSecondarySizePosition());
         assertEquals("R2", legacySize.getPrimarySizeRange());
         assertEquals(2, legacySize.getPrimarySizeIndex());
@@ -407,6 +420,24 @@ public class MessageProcessingAcceptanceTest {
         assertEquals(LANGUAGE_EN, colour.getDescriptions().get(0).getLanguage());
         assertEquals(COLOUR_DESC_2, colour.getDescriptions().get(1).getDescription());
         assertEquals(LANGUAGE_FR, colour.getDescriptions().get(1).getLanguage());
+    }
+
+    @Test
+    public void shouldAddProductBomDetailsFromKafkaMessage() throws InterruptedException {
+        addMessageFromFile(FILE_NAME_PRODUCT_BOM);
+
+        processMessagesIntoProducts();
+
+        assertNumberOfRepositoryUpdates(1);
+    }
+
+    @Test
+    public void shouldAddMinimalProductDetailsFromKafkaMessage() throws InterruptedException {
+        addMessageFromFile(FILE_NAME_PRODUCT_MINIMAL);
+
+        processMessagesIntoProducts();
+
+        assertNumberOfRepositoryUpdates(1);
     }
 
     private void assertNumberOfRepositoryUpdates(final int expectedUpdates) throws InterruptedException {

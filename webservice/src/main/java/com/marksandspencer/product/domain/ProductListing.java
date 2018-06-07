@@ -12,7 +12,7 @@ import java.util.List;
 /**
  * This class creates the product summary objects to go into the products list.
  */
-@JsonInclude(JsonInclude.Include.NON_NULL)
+@JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
 @JsonPropertyOrder({
 		"productId",
 		"productDescriptions",
@@ -30,12 +30,16 @@ public class ProductListing {
 	private String productId;
 
 	@JsonProperty
+    @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
 	private List<ProductDescription> productDescriptions;
 
     @JsonProperty
+    @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
     private ProductEnums.ProductType productType;
 
     @JsonProperty
+    @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
+    // TODO: change this to version/barcodes
     private Product.Barcodes barcodes;
 
     @JsonProperty

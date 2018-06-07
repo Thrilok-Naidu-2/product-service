@@ -1,5 +1,6 @@
 package com.marksandspencer.dataextract.service;
 
+import com.marksandspencer.blob.exception.ExtractUploadConfirmationException;
 import com.marksandspencer.blob.service.BlobManager;
 import com.marksandspencer.dataextract.domain.ExtractStatus;
 import com.marksandspencer.dataextract.domain.Product;
@@ -35,6 +36,10 @@ public class AsyncExtractor {
 
     private final DataExtractStatusHelper statusHelper;
 
+    private static final int WAITING_TIME_MS = 300000; //5 MIN
+
+    private static final int SLEEPING_TIME_MS = 5000; // 5 Seconds
+
     @Autowired
     public AsyncExtractor(
             final ProductRepository productRepository,
@@ -54,14 +59,25 @@ public class AsyncExtractor {
         try {
             final List<Product> products = productRepository.findBySupplyChainmethod("Y");
             final String jsonExtract = extractUtility.createJsonFile(products);
-            blobManagerJson.uploadFile(jsonExtract);
+            try {
+                logger.debug("Uploading json extract: " + jsonExtract);
+                blobManagerJson.uploadFileAndWaitForCompletion(jsonExtract , WAITING_TIME_MS , SLEEPING_TIME_MS);
+            } catch (ExtractUploadConfirmationException exception) {
+                logger.error("Json extract upload confirmation timedout " + exception.getMessage() , exception);
+            }
 
-            String zippedExtractFile = extractUtility.compress(jsonExtract);
-            // this is the zip file ... need to make zip the same extract
-            logger.debug("Uploading zipped extract: " + zippedExtractFile);
-            blobManagerZipped.uploadFile(zippedExtractFile);
+            final String zippedExtractFile = extractUtility.compress(jsonExtract);
+
+            try {
+                // this is the zip file ... need to make zip the same extract
+                logger.debug("Uploading zipped extract: " + zippedExtractFile);
+                blobManagerZipped.uploadFileAndWaitForCompletion(zippedExtractFile , WAITING_TIME_MS , SLEEPING_TIME_MS);
+            } catch (ExtractUploadConfirmationException exception) {
+                logger.error("Zipped extract upload confirmation timedout " + exception.getMessage() , exception);
+            }
 
             statusHelper.setExtractionStatus(COMPLETED);
+
         } catch (Throwable throwable) {
             logger.error("Data extract failed", throwable);
 

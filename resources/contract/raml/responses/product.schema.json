@@ -28,7 +28,7 @@
             },
             "textDesc": {
               "type": "string",
-              "description": "Mapping Desc in appropriate segment",
+              "description": "Mapping Desc in appropriate segment- LONG description is from segment I0016/ArticleHeader/Article/ArticleDescription; TILL is from I0016/ArticleHeader/Article/UoM/UoMArtText where TextT ID = 02 (remove UoM from query as SAP Users do not follow it)",
               "maxLength": 500
             },
             "textLanguage": {
@@ -82,30 +82,30 @@
         },
         "barcodes": {
           "type": "object",
-          "description": "A product may have multiple barcodes. The length of the barcode is determined by the barcode category. Mapping is from I0016/ArticleHeader/Article/UoM/EAN where UoM is the baseUoM. The barcode type (IntlArticleNoCat) defines the property, IntlArticleNo the barcode value",
+          "description": "TO BE REMOVED. Please refer to version/barcodes. Mapping is from I0016/ArticleHeader/Article/UoM/EAN where UoM is the baseUoM. The barcode type (IntlArticleNoCat) defines the property, IntlArticleNo the barcode value",
           "properties": {
-            "UPC": {
+            "upc": {
               "type": [
                 "string",
                 "null"
               ],
               "pattern": "^([0-9]{8}|null)$"
             },
-            "EAN8": {
+            "ean8": {
               "type": [
                 "string",
                 "null"
               ],
               "pattern": "^([0-9]{8}|null)$"
             },
-            "EAN13": {
+            "ean13": {
               "type": [
                 "string",
                 "null"
               ],
               "pattern": "^([0-9]{13}|null)$"
             },
-            "SHORTCODE": {
+            "shortCode": {
               "type": [
                 "string",
                 "null"
@@ -242,11 +242,11 @@
           }
         },
         "primarySizeDesc": {
-          "description": "This is the primary size description of the article. Tactical Mapping I0016/ArticleHeader/Article/PrimSizeDesc",
+          "description": "This is the primary size description of the article.  Mapping IF productCategory = singleArticle AND Assortment Type = (A or C) then set to '1SIZE', ELSEIF I0022/Z1MD_W1RFNOD/Z1MD_W1RFOBJ/Z1MD_W1RFOBJT/OBJ_DESC, where language is english, Z1MD_CABNM/CHARTYP =1, Z1MD_W1RFNOD/NODE_NAME = I0016/article/PrimSizeRange and Z1MD_W1RFNOD/NODE_LEVEL = 02, I0022/Z1MD_W1RFNOD/Z1MD_W1RFOBJ/CSTFLD03 (last 2 chars due to I0016 CDF defn) = PrimSizeIndex",
           "type": "string"
         },
         "primarySizePosition": {
-          "description": "This defines the sequence in which the variant primary sizes should be displayed (i0022 - SizePosition). Tactical Mapping I0016/ArticleHeader/Article/PrimSizeIndex",
+          "description": "This defines the sequence in which the variant primary sizes should be displayed (i0022 - SizePosition). Mapping IF productCategory = singleArticle AND Assortment Type = (A or C) then set to '1', ELSEIF  I0022/Z1MD_W1RFNOD/Z1MD_W1RFOBJ/CSTFLD04, where Z1MD_CABNM/CHARTYP =1, Z1MD_W1RFNOD/NODE_NAME = I0016/article/PrimSizeRange and Z1MD_W1RFNOD/NODE_LEVEL = 02, I0022/Z1MD_W1RFNOD/Z1MD_W1RFOBJ/CSTFLD03 (last 2 chars due to I0016 CDF defn) = PrimSizeIndex",
           "type": "integer"
         },
         "secondarySizePosition": {
@@ -540,19 +540,19 @@
             "shortCode": {
               "$ref": "#/definitions/product/definitions/shortCode"
             },
-            "EAN13": {
-              "$ref": "#/definitions/product/definitions/EAN13"
+            "ean13": {
+              "$ref": "#/definitions/product/definitions/ean13"
             },
-            "EAN8": {
-              "$ref": "#/definitions/product/definitions/EAN8"
+            "ean8": {
+              "$ref": "#/definitions/product/definitions/ean8"
             },
-            "UPC": {
-              "$ref": "#/definitions/product/definitions/UPC"
+            "upc": {
+              "$ref": "#/definitions/product/definitions/upc"
             }
           }
         },
         "shortCode": {
-          "description": "Defines the type of barcode - EAn8, EAN13, UPC. Mapping  is from I0016/ArticleHeader/Article/UoM/EAN/IntlArticleNoCat where UoM is the baseUoM.",
+          "description": "Defines the type of barcode - EAN8, EAN13, UPC. Mapping  is from I0016/ArticleHeader/Article/UoM/EAN/IntlArticleNoCat where UoM is the baseUoM.",
           "type": "array",
           "minItems": 1,
           "items": {
@@ -560,8 +560,8 @@
             "type": "string"
           }
         },
-        "EAN13": {
-          "description": "Defines the type of barcode - EAn8, EAN13, UPC. Mapping  is from I0016/ArticleHeader/Article/UoM/EAN/IntlArticleNoCat where UoM is the baseUoM.",
+        "ean13": {
+          "description": "Defines the type of barcode - EAN8, EAN13, UPC. Mapping  is from I0016/ArticleHeader/Article/UoM/EAN/IntlArticleNoCat where UoM is the baseUoM.",
           "type": "array",
           "minItems": 1,
           "items": {
@@ -570,8 +570,8 @@
             "maxLength": 13
           }
         },
-        "EAN8": {
-          "description": "Defines the type of barcode - EAn8, EAN13, UPC. Mapping  is from I0016/ArticleHeader/Article/UoM/EAN/IntlArticleNoCat where UoM is the baseUoM.",
+        "ean8": {
+          "description": "Defines the type of barcode - EAN8, EAN13, UPC. Mapping  is from I0016/ArticleHeader/Article/UoM/EAN/IntlArticleNoCat where UoM is the baseUoM.",
           "type": "array",
           "minItems": 1,
           "items": {
@@ -580,8 +580,8 @@
             "maxLength": 8
           }
         },
-        "UPC": {
-          "description": "Defines the type of barcode - EAn8, EAN13, UPC. Mapping  is from I0016/ArticleHeader/Article/UoM/EAN/IntlArticleNoCat where UoM is the baseUoM.",
+        "upc": {
+          "description": "Defines the type of barcode - EAN8, EAN13, UPC. Mapping  is from I0016/ArticleHeader/Article/UoM/EAN/IntlArticleNoCat where UoM is the baseUoM.",
           "type": "array",
           "minItems": 1,
           "items": {
@@ -593,11 +593,11 @@
         "comparativePricing": {
           "type": "object",
           "properties": {
-            "Value": {
-              "description": "The amount of units used in comparative pricing of the comparative pricing of the product (e.g. 100ml). Mapped from I0016/ArticleHeader/Article/NetContents",
+            "value": {
+              "description": "The amount of units used in comparative pricing of the comparative pricing of the product (e.g. 100ml). Mapped from I0016/ArticleHeader/Article/CompPriceUnit",
               "type": "number"
             },
-            "UnitsOfComparison": {
+            "unitsOfComparison": {
               "description": "3 digit ISO value to define the units of dimension for the comparative pricing (e.g. millilitres) (IO 20022 Unit Of Measure 2 Code ). Mapped from I0016/ArticleHeader/Article/ContentUnitISO",
               "type": "string"
             }
@@ -654,6 +654,11 @@
                 "ChilledHampers",
                 "NotDefined"
               ]
+            },
+            "hospOrderingGrpID": {
+              "description": "Represents the ordering group of Articles used in hospitality to manage stock of a product that is used in multiple locations within the store. The HospOrderingGrpID is the ProductID of the Product that is ordered (the parent), whereas this product is the child that is sold/stock adjusted. Mapped from I0016/ArticleHeader/HospOrderingGrpID",
+              "type": "string",
+              "maxLength": 18
             }
           }
         },
@@ -824,6 +829,14 @@
             "serviceWarranty": {
               "description": "True indicates Service Warranty is applicable. Mapped from I0016/ArticleHeader/Article/POS/ServiceWarranty where SalesOrg = 1000 (in I0016, 00 is service warranty not applicable, 01 is service warranty applicable)",
               "type": "boolean"
+            },
+            "hospStkMovementType": {
+              "description": "This defines whether the hospitality stock movement is manual via a HTT, or automatic through a recipe. The Values are manual / automatic. Mapping S-Automatic, G -Manual, else drop the field. Mapped from I0016/ArticleHeader/HospStkMovementType",
+              "type": "string",
+              "enum": [
+                "Manual",
+                "Automatic"
+              ]
             }
           }
         },
@@ -918,6 +931,23 @@
             }
           }
         },
+        "hierarchies": {
+          "type": "object",
+          "properties": {
+            "product": {
+              "description": "Defines link to product hierarchy node. Mapping I0016/ArticleHeader/Article/HierarchyLevel/HierarchyNode where HierarchyID = MS and HierarchyLevel = 8",
+              "type": "string"
+            },
+            "merchandising": {
+              "description": "Defines link to merchandising hierarchy node.   Mapping I0016/ArticleHeader/MerchandiseCat",
+              "type": "string"
+            }
+          },
+          "required": [
+            "product",
+            "merchandising"
+          ]
+        },
         "properties": {
           "description": "additional properties of a product",
           "type": "object",
@@ -939,6 +969,48 @@
               "type": "boolean"
             }
           }
+        },
+        "bom": {
+          "type": "object",
+          "properties": {
+            "bomProductId": {
+              "$ref": "#/definitions/product/definitions/bomProductId"
+            },
+            "quantity": {
+              "$ref": "#/definitions/product/definitions/quantity"
+            },
+            "unitQuantity": {
+              "$ref": "#/definitions/product/definitions/unitQuantity"
+            }
+          },
+          "required": [
+            "bomProductId",
+            "quantity",
+            "unitQuantity"
+          ]
+        },
+        "bomProductId": {
+          "description": "Unique identifier of the BOM product. Mapping I0016/ArticleHeader/Article/BOM/BOMComponentArtNo ",
+          "type": "string",
+          "maxLength": 18
+        },
+        "quantity": {
+          "description": "Indicates the number of raw materials of type BOMProductID in one selling product based on the quantityUnit. Mapped from Article.BOM/ComponentQty",
+          "type": "number"
+        },
+        "unitQuantity": {
+          "description": "Units of Measure of the quantity. ISO 3 digits (ISO 20022 Unit Of Measure 2 Code ). EA = Each, P1 = Percent, GR = Gram, ML Millilitre, POR = Portion. Article.BOM/ComponentUOM",
+          "type": "string",
+          "maxLength": 3,
+          "enum": [
+            "P1",
+            "EA",
+            "GR",
+            "ML",
+            "POR",
+            "ND"
+          ],
+          "default": "EA"
         }
       }
     }
@@ -1049,6 +1121,12 @@
         "suppliers": {
           "$ref": "#/definitions/product/definitions/suppliers"
         },
+        "pack": {
+          "$ref": "#/definitions/product/definitions/pack"
+        },
+        "hierarchies": {
+          "$ref": "#/definitions/product/definitions/hierarchies"
+        },
         "properties": {
           "$ref": "#/definitions/product/definitions/properties"
         }
@@ -1064,7 +1142,27 @@
         "merchandiseCat",
         "hierarchyLevel8",
         "status",
-        "tax"
+        "tax",
+        "hierarchies"
+      ]
+    },
+    "bomView": {
+      "type": "object",
+      "properties": {
+        "productId": {
+          "$ref": "#/definitions/product/definitions/productId"
+        },
+        "boms": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/definitions/product/definitions/bom"
+          }
+        }
+      },
+      "required": [
+        "productId",
+        "boms"
       ]
     }
   },

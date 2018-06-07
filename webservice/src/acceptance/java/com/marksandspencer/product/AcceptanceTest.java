@@ -3,14 +3,13 @@ package com.marksandspencer.product;
 import com.marksandspencer.product.configuration.UserConfig;
 import com.marksandspencer.product.factory.ProductFactory;
 import com.marksandspencer.product.service.ProductService;
+import com.marksandspencer.utils.raml.RamlValidator;
 import com.mongodb.MongoException;
-import com.netflix.hystrix.Hystrix;
 import io.restassured.RestAssured;
 import io.restassured.config.RestAssuredConfig;
 import io.restassured.config.SSLConfig;
 import io.restassured.http.ContentType;
 import org.apache.http.HttpStatus;
-import org.junit.AfterClass;
 import org.junit.Before;
 import org.junit.Test;
 import org.junit.runner.RunWith;
@@ -32,6 +31,7 @@ import static io.restassured.RestAssured.given;
 import static org.hamcrest.CoreMatchers.containsString;
 import static org.hamcrest.CoreMatchers.not;
 import static org.hamcrest.core.IsEqual.equalTo;
+import static org.junit.Assert.assertTrue;
 import static org.mockito.Matchers.anyList;
 import static org.mockito.Matchers.anyString;
 import static org.mockito.Mockito.times;
@@ -68,6 +68,8 @@ public class AcceptanceTest {
 
 	private final String getProductPath = "id/";
 
+	private final String getProductBomPath = "bom/";
+
 	private final String getProductByProductId = "details";
 
 	private final String message = "message";
@@ -77,6 +79,10 @@ public class AcceptanceTest {
 	private static final String errorMessage = "test error message that should be output in response body";
 
 	private static final String hiddenErrorMessage = "test error message that should not be output in response body";
+
+	private static final String RAML_FOLDER_PATH = "contract/raml-deref/";
+
+	private static final String[] SCHEMA_EXTENSIONS = {"schema.json"};
 
 	@Autowired
 	private UserConfig userConfig;
@@ -90,11 +96,6 @@ public class AcceptanceTest {
 		RestAssured.authentication = basic(user.getName(), user.getPassword());
 	}
 
-	@AfterClass
-	public static void tearDownAfterClass() {
-		Hystrix.reset();
-	}
-
 	@Test
 	public void shouldGetProduct() {
 		final String path = baseUrl + port + productServiceUri + getProductPath + productId;
@@ -103,6 +104,15 @@ public class AcceptanceTest {
 		given().config(relaxedValidationConfig).contentType(ContentType.JSON)
 				.get(path).then().statusCode(HttpStatus.SC_OK).body("productId", equalTo(productId));
 		verify(mockProductService, times(1)).getProductByProductId(anyString());
+	}
+
+	@Test
+	public void shouldGetProductBom() {
+		final String path = baseUrl + port + productServiceUri + getProductBomPath + getProductPath + productId;
+		when(mockProductService.getBomByProductId(productId)).thenReturn(ProductFactory.getProductBom());
+		given().config(relaxedValidationConfig).contentType(ContentType.JSON)
+				.get(path).then().statusCode(HttpStatus.SC_OK).body("productId", equalTo(productId));
+		verify(mockProductService, times(1)).getBomByProductId(anyString());
 	}
 
 	@Test
@@ -144,5 +154,11 @@ public class AcceptanceTest {
 		verify(mockProductService, times(1)).getProductByProductId(anyString());
 	}
 
+	@Test
+	public void shouldValidateRamlForApiConsole() {
+		final List<String> validationResults = RamlValidator.validateRamlForApiConsole(RAML_FOLDER_PATH, "api.raml", SCHEMA_EXTENSIONS);
+		validationResults.forEach(validationResult -> System.out.println(validationResult));
+		assertTrue(validationResults.isEmpty());
+	}
 
 }
