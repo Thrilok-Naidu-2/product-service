@@ -2,6 +2,7 @@ package com.marksandspencer.product.service.impl;
 
 import com.marksandspencer.product.domain.Group;
 import com.marksandspencer.product.domain.Product;
+import com.marksandspencer.product.domain.ProductEnums.Barcodes;
 import com.marksandspencer.product.domain.ProductListing;
 import com.marksandspencer.product.domain.projections.ProductWithBom;
 import com.marksandspencer.product.domain.request.Grouping;
@@ -22,7 +23,9 @@ import java.util.List;
 @Service
 public class ProductServiceImpl implements ProductService {
 
-	private static final String BARCODE_UPC = "barcodes.UPC";
+	//private static final String BARCODE_UPC = "barcodes.UPC";
+
+	private static final String BARCODES = "version.barcodes.";
 
 	private final ProductRepository productRepository;
 
@@ -136,12 +139,12 @@ public class ProductServiceImpl implements ProductService {
 	}
 
 	@Override
-	public Product getProductByBarcodeAndStatus(final String barcode, final String status) {
+	public Product getProductByBarcodeAndStatus(final String barcode, final String status, final String barcodeType) {
 		Product product;
 		if (status != null) {
-			product = productRepository.findProductByBarcodeAndStatus(barcode, status);
+			product = productRepository.findProductByBarcodeAndStatus(BARCODES + barcodeType, barcode,  status);
 		} else {
-			product = productRepository.findProductByBarcode(barcode);
+			product = productRepository.findProductByBarcode(BARCODES + barcodeType,barcode );
 		}
 		if (product == null && status != null) {
 			throw new NoProductFoundException("Product with barcode " + barcode + " and status " + status + " could not be found.");
@@ -153,8 +156,8 @@ public class ProductServiceImpl implements ProductService {
 
 	@Override
 	public Page<ProductListing> searchProductsByParamValueRegex(final String productIdRegex, final String productDescriptionRegex, final String barcodeRegex, final String strokeRegex, final String colourCodeRegex,
-	                                                            final String assortmentListTypeRegex, final String statusRegex,
-	                                                            final Pageable pageable) {
+																final String assortmentListTypeRegex, final String statusRegex,
+																final Pageable pageable) {
 		final Page<Product> pageProduct = productRepository.findByParamsMatchRegex(productIdRegex, productDescriptionRegex, barcodeRegex, strokeRegex, colourCodeRegex, assortmentListTypeRegex, statusRegex, pageable);
 
 		return pageProduct.map(ProductListing::new);
@@ -188,23 +191,23 @@ public class ProductServiceImpl implements ProductService {
 	}
 
 	@Override
-	public List<Product> getProductsByBarcodesFilterStrokeColourCodeAndReplenishmentMethod(final List<String> barcodes, final String stroke, final String colourCode, final String replenishmentMethod) {
+	public List<Product> getProductsByBarcodesFilterStrokeColourCodeAndReplenishmentMethod(final List<String> barcodes, final String stroke, final String colourCode, final String replenishmentMethod, final String barcodeType) {
 		if (!stroke.isEmpty() && !colourCode.isEmpty() && !replenishmentMethod.isEmpty()) {
-			return productRepository.findByFilteredAttributeIn(BARCODE_UPC, barcodes, STROKE_NUMBER, stroke, "colourCode", colourCode, OUTLET_PRODUCT, replenishmentMethod);
+			return productRepository.findByFilteredAttributeIn(BARCODES + barcodeType, barcodes, STROKE_NUMBER, stroke, "colourCode", colourCode, OUTLET_PRODUCT, replenishmentMethod);
 		} else if (!stroke.isEmpty() && !colourCode.isEmpty()) {
-			return productRepository.findByBarcodeInAndStrokeNumberAndColourCode(barcodes, stroke, colourCode);
+			return productRepository.findByBarcodeInAndStrokeNumberAndColourCode(BARCODES + barcodeType,barcodes, stroke, colourCode);
 		} else if (!stroke.isEmpty() && !replenishmentMethod.isEmpty()) {
-			return productRepository.findByFilteredAttributeIn(BARCODE_UPC, barcodes, STROKE_NUMBER, stroke, OUTLET_PRODUCT, replenishmentMethod);
+			return productRepository.findByFilteredAttributeIn(BARCODES + barcodeType, barcodes, STROKE_NUMBER, stroke, OUTLET_PRODUCT, replenishmentMethod);
 		} else if (!colourCode.isEmpty() && !replenishmentMethod.isEmpty()) {
-			return productRepository.findByFilteredAttributeIn(BARCODE_UPC, barcodes, "colourCode", colourCode, OUTLET_PRODUCT, replenishmentMethod);
+			return productRepository.findByFilteredAttributeIn(BARCODES + barcodeType, barcodes, "colourCode", colourCode, OUTLET_PRODUCT, replenishmentMethod);
 		} else if (!stroke.isEmpty()) {
-			return productRepository.findByBarcodeInAndStrokeNumber(barcodes, stroke);
+			return productRepository.findByBarcodeInAndStrokeNumber(BARCODES + barcodeType, barcodes, stroke);
 		} else if (!colourCode.isEmpty()) {
-			return productRepository.findByBarcodeInAndColourCode(barcodes, colourCode);
+			return productRepository.findByBarcodeInAndColourCode(BARCODES + barcodeType, barcodes, colourCode);
 		} else if (!replenishmentMethod.isEmpty()) {
-			return productRepository.findByFilteredAttributeIn(BARCODE_UPC, barcodes, OUTLET_PRODUCT, replenishmentMethod);
+			return productRepository.findByFilteredAttributeIn(BARCODES + barcodeType, barcodes, OUTLET_PRODUCT, replenishmentMethod);
 		} else {
-			return productRepository.findByBarcodeIn(barcodes);
+			return productRepository.findByBarcodeIn(BARCODES + barcodeType, barcodes);
 		}
 	}
 

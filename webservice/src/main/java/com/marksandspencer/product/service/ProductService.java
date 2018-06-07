@@ -33,7 +33,7 @@ public interface ProductService {
 
 	void deleteByProductId(final String productId);
 
-	Product getProductByBarcodeAndStatus(final String barcode, final String status);
+	Product getProductByBarcodeAndStatus(final String barcode, final String status, final String barCodeType);
 
 	Page<ProductListing> searchProductsByParamValueRegex(final String productIdRegex, final String productDescriptionRegex, final String barcodeRegex, final String strokeRegex, final String colourCodeRegex, final String assortmentListTypeRegex, final String statusRegex, final Pageable pageable);
 
@@ -44,12 +44,11 @@ public interface ProductService {
 	 * @param barcodes
 	 * 		required list of barcodes to search for
 	 * @param stroke
-	 * 		optional filter by strokenumber
-	 * @param colourCode
+	 * 		optional filter by strokenumbergetProductByBarcodeAndStatus
 	 * 		optional filter by colourCode
 	 * @return list of products that match the requirements
 	 */
-	List<Product> getProductsByBarcodesFilterStrokeColourCodeAndReplenishmentMethod(final List<String> barcodes, final String stroke, final String colourCode, final String replenishmentMethod);
+	List<Product> getProductsByBarcodesFilterStrokeColourCodeAndReplenishmentMethod(final List<String> barcodes, final String stroke, final String colourCode, final String replenishmentMethod, final String barcodeType);
 
 	/**
 	 * Get a list of products from the productIds and optional stroke and/or colourCode filter.

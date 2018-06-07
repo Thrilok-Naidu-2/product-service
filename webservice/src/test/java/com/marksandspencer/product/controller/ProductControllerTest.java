@@ -95,6 +95,8 @@ public class ProductControllerTest {
 
 	private static final String PARAMETER_BARCODE = "barcode";
 
+	private static final String PARAMETER_BARCODE_TYPE = "barcodeType";
+
 	private static final String PARAMETER_STROKE = "stroke";
 
 	private static final String PARAMETER_STROKENUMBER = "strokeNumber";
@@ -120,6 +122,8 @@ public class ProductControllerTest {
 	private static final String ATTRIBUTE_WEIGHT = "weight";
 
 	private static final String BARCODE = "999999";
+
+	private static final String BARCODE_TYPE = "shortCode";
 
 	private static final String STATUS = "01";
 
@@ -260,9 +264,9 @@ public class ProductControllerTest {
 				.accept(APPLICATION_JSON_VALUE)
 				.queryParam(PARAMETER_PAGE_NO, PAGE_NO)
 				.queryParam(PARAMETER_PAGE_SIZE, PAGE_SIZE)
-		.when()
+				.when()
 				.get(LISTING_PATH)
-		.then()
+				.then()
 				.statusCode(SC_OK)
 				.body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCTS_LISTING_PAGED_200_SCHEMA_JSON));
 
@@ -275,9 +279,9 @@ public class ProductControllerTest {
 
 		given()
 				.accept(APPLICATION_JSON_VALUE)
-		.when()
+				.when()
 				.get(SINGLE_RESOURCE_PATH)
-		.then()
+				.then()
 				.statusCode(SC_OK)
 				.body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCT_200_SCHEMA_JSON));
 	}
@@ -295,27 +299,27 @@ public class ProductControllerTest {
 				.body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCT_BOM_200_SCHEMA_JSON));
 	}
 
-    @Test
-    public void shouldGetNotAcceptableForGetProductByProductIdForXml() {
-        when(productService.getProductByProductId(PRODUCT_ID)).thenReturn(defaultProduct);
+	@Test
+	public void shouldGetNotAcceptableForGetProductByProductIdForXml() {
+		when(productService.getProductByProductId(PRODUCT_ID)).thenReturn(defaultProduct);
 
-        given()
+		given()
 				.accept(MediaType.APPLICATION_XML_VALUE)
-		.when()
+				.when()
 				.get(SINGLE_RESOURCE_PATH)
-		.then()
+				.then()
 				.statusCode(SC_NOT_ACCEPTABLE);
-    }
+	}
 
-    @Test
+	@Test
 	public void shouldGet404ForUnavailableProductByProductId() {
 		when(productService.getProductByProductId(PRODUCT_ID)).thenThrow(new NoProductFoundException("No product with product ID " + PRODUCT_ID + " found."));
 
 		given()
 				.accept(MediaType.APPLICATION_JSON_VALUE)
-		.when()
+				.when()
 				.get(SINGLE_RESOURCE_PATH)
-		.then()
+				.then()
 				.statusCode(SC_NOT_FOUND)
 				.body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_ERROR_SCHEMA_JSON));
 	}
@@ -335,9 +339,9 @@ public class ProductControllerTest {
 				.queryParam(PARAMETER_ASSORTMENT_LIST_TYPE, ASSORTMENT_LIST_TYPE_REGEX)
 				.queryParam(PARAMETER_STATUS, STATUS_REGEX)
 				.queryParam(PARAMETER_PAGE_SIZE, PAGE_SIZE)
-		.when()
+				.when()
 				.get(SEARCH_PATH)
-		.then()
+				.then()
 				.statusCode(SC_OK)
 				.body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCTS_LISTING_PAGED_200_SCHEMA_JSON))
 				.body("products.listing.content.size()", equalTo(pagedProductList.getContent().size()))
@@ -360,9 +364,9 @@ public class ProductControllerTest {
 				.queryParam(PARAMETER_COLOUR_CODE, COLOUR_CODE_REGEX)
 				.queryParam(PARAMETER_ASSORTMENT_LIST_TYPE, ASSORTMENT_LIST_TYPE_REGEX)
 				.queryParam(PARAMETER_STATUS, STATUS_REGEX)
-		.when()
+				.when()
 				.get(SEARCH_PATH)
-		.then()
+				.then()
 				.statusCode(SC_OK)
 				.body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCTS_LISTING_PAGED_200_SCHEMA_JSON))
 				.body("products.listing.content.size()", equalTo(0));
@@ -374,9 +378,9 @@ public class ProductControllerTest {
 
 		given()
 				.accept(APPLICATION_JSON_VALUE)
-		.when()
+				.when()
 				.get(SEARCH_PATH)
-		.then()
+				.then()
 				.statusCode(SC_OK)
 				.body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCTS_LISTING_PAGED_200_SCHEMA_JSON))
 				.body("products.listing.content.size()", equalTo(defaultProductList.getContent().size()));
@@ -384,40 +388,43 @@ public class ProductControllerTest {
 
 	@Test
 	public void shouldGetProductByBarcodeAndStatusForJson() {
-		when(productService.getProductByBarcodeAndStatus(BARCODE, STATUS)).thenReturn(defaultProduct);
+		when(productService.getProductByBarcodeAndStatus(BARCODE, STATUS, BARCODE_TYPE)).thenReturn(defaultProduct);
 
 		given()
 				.accept(MediaType.APPLICATION_JSON_VALUE)
 				.queryParam(PARAMETER_BARCODE, BARCODE)
 				.queryParam(PARAMETER_STATUS, STATUS)
-		.when()
+				.queryParam(PARAMETER_BARCODE_TYPE, BARCODE_TYPE)
+				.when()
 				.get(DETAILS_PATH)
-		.then()
+				.then()
 				.statusCode(SC_OK)
 				.body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCT_200_SCHEMA_JSON));
 	}
 
-    @Test
-    public void shouldGetNotAcceptableForGetProductByBarcodeAndStatusForXml() {
-	    when(productService.getProductByBarcodeAndStatus(BARCODE, STATUS)).thenReturn(defaultProduct);
+	@Test
+	public void shouldGetNotAcceptableForGetProductByBarcodeAndStatusForXml() {
+		when(productService.getProductByBarcodeAndStatus(BARCODE, STATUS, BARCODE_TYPE)).thenReturn(defaultProduct);
 
-	    given()
-			    .accept(MediaType.APPLICATION_XML_VALUE)
-			    .queryParam(PARAMETER_BARCODE, BARCODE)
-			    .queryParam(PARAMETER_STATUS, STATUS)
-			    .when()
-			    .get(DETAILS_PATH)
-			    .then()
-			    .statusCode(SC_NOT_ACCEPTABLE);
-    }
+		given()
+				.accept(MediaType.APPLICATION_XML_VALUE)
+				.queryParam(PARAMETER_BARCODE, BARCODE)
+				.queryParam(PARAMETER_STATUS, STATUS)
+				.queryParam(PARAMETER_BARCODE_TYPE, BARCODE_TYPE)
+				.when()
+				.get(DETAILS_PATH)
+				.then()
+				.statusCode(SC_NOT_ACCEPTABLE);
+	}
 
 	@Test
 	public void shouldGetProductByBarcodeForJson() {
-		when(productService.getProductByBarcodeAndStatus(BARCODE, null)).thenReturn(defaultProduct);
+		when(productService.getProductByBarcodeAndStatus(BARCODE, null, BARCODE_TYPE)).thenReturn(defaultProduct);
 
 		given()
 				.accept(MediaType.APPLICATION_JSON_VALUE)
 				.queryParam(PARAMETER_BARCODE, BARCODE)
+				.queryParam(PARAMETER_BARCODE_TYPE, BARCODE_TYPE)
 				.when()
 				.get(DETAILS_PATH)
 				.then()
@@ -427,11 +434,12 @@ public class ProductControllerTest {
 
 	@Test
 	public void shouldGetNotAcceptableForGetProductByBarcodeForXml() {
-		when(productService.getProductByBarcodeAndStatus(BARCODE, null)).thenReturn(defaultProduct);
+		when(productService.getProductByBarcodeAndStatus(BARCODE, null, BARCODE_TYPE)).thenReturn(defaultProduct);
 
 		given()
 				.accept(MediaType.APPLICATION_XML_VALUE)
 				.queryParam(PARAMETER_BARCODE, BARCODE)
+				.queryParam(PARAMETER_BARCODE_TYPE, BARCODE_TYPE)
 				.when()
 				.get(DETAILS_PATH)
 				.then()
@@ -440,12 +448,13 @@ public class ProductControllerTest {
 
 	@Test
 	public void shouldGet404ForUnavailableProductByBarcodeAndStatus() {
-		when(productService.getProductByBarcodeAndStatus(BARCODE, STATUS)).thenThrow(new NoProductFoundException("No product with barcode " + BARCODE + " and " + STATUS + " found."));
+		when(productService.getProductByBarcodeAndStatus(BARCODE, STATUS, BARCODE_TYPE)).thenThrow(new NoProductFoundException("No product with barcode " + BARCODE + " and " + STATUS + " found."));
 
 		given()
 				.accept(MediaType.APPLICATION_JSON_VALUE)
 				.queryParam(PARAMETER_BARCODE, BARCODE)
 				.queryParam(PARAMETER_STATUS, STATUS)
+				.queryParam(PARAMETER_BARCODE_TYPE, BARCODE_TYPE)
 				.when()
 				.get(DETAILS_PATH)
 				.then()
@@ -455,11 +464,12 @@ public class ProductControllerTest {
 
 	@Test
 	public void shouldGet404ForUnavailableProductByBarcode() {
-		when(productService.getProductByBarcodeAndStatus(BARCODE, null)).thenThrow(new NoProductFoundException("No product with barcode " + BARCODE + " and " + STATUS + " found."));
+		when(productService.getProductByBarcodeAndStatus(BARCODE, null, BARCODE_TYPE)).thenThrow(new NoProductFoundException("No product with barcode " + BARCODE + " and " + STATUS + " found."));
 
 		given()
 				.accept(MediaType.APPLICATION_JSON_VALUE)
 				.queryParam(PARAMETER_BARCODE, BARCODE)
+				.queryParam(PARAMETER_BARCODE_TYPE, BARCODE_TYPE)
 				.when()
 				.get(DETAILS_PATH)
 				.then()
@@ -505,7 +515,7 @@ public class ProductControllerTest {
 
 	@Test
 	public void shouldGetProductsByPostBarcodesForJson() {
-		when(productService.getProductsByBarcodesFilterStrokeColourCodeAndReplenishmentMethod(Arrays.asList(BARCODE_1, BARCODE_2), "", "", "")).thenReturn(ProductFactory.getProductsList());
+		when(productService.getProductsByBarcodesFilterStrokeColourCodeAndReplenishmentMethod(Arrays.asList(BARCODE_1, BARCODE_2), "", "", "", "")).thenReturn(ProductFactory.getProductsList());
 
 		given().accept(MediaType.APPLICATION_JSON_VALUE)
 				.contentType(ContentType.JSON).body("{ \"barcodes\": [\"1234\", \"5678\"]}")
@@ -515,7 +525,7 @@ public class ProductControllerTest {
 
 	@Test
 	public void shouldGetUNsupportedMediaTypeForGetProductsByPostBarcodesForXml() {
-		when(productService.getProductsByBarcodesFilterStrokeColourCodeAndReplenishmentMethod(Arrays.asList(BARCODE_1, BARCODE_2), "", "", "")).thenReturn(ProductFactory.getProductsList());
+		when(productService.getProductsByBarcodesFilterStrokeColourCodeAndReplenishmentMethod(Arrays.asList(BARCODE_1, BARCODE_2), "", "", "", "")).thenReturn(ProductFactory.getProductsList());
 
 		given().accept(MediaType.APPLICATION_XML_VALUE)
 				.contentType(ContentType.XML).body("<barcodes>\n"
@@ -535,9 +545,9 @@ public class ProductControllerTest {
 				.queryParam(PARAMETER_PAGE_NO, PAGE_NO)
 				.queryParam(PARAMETER_PAGE_SIZE, PAGE_SIZE)
 				.body(JSON_HIERARCHY_LEVEL_8_LIST_START + HIERARCHY_LEVEL_8_1 + JSON_LIST_SEPARATOR + HIERARCHY_LEVEL_8_2 + JSON_LIST_OBJECT_END)
-		.when()
+				.when()
 				.post(LISTINGS_HIERARCHY_LEVEL_8_PATH)
-		.then()
+				.then()
 				.statusCode(SC_OK)
 				.body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCTS_LISTING_PAGED_200_SCHEMA_JSON));
 	}
@@ -552,9 +562,9 @@ public class ProductControllerTest {
 				.queryParam(PARAMETER_PAGE_NO, PAGE_NO)
 				.queryParam(PARAMETER_PAGE_SIZE, PAGE_SIZE)
 				.body(HIERARCHY_XML)
-		.when()
+				.when()
 				.post(LISTINGS_HIERARCHY_LEVEL_8_PATH)
-		.then()
+				.then()
 				.statusCode(SC_UNSUPPORTED_MEDIA_TYPE);
 	}
 
@@ -569,9 +579,9 @@ public class ProductControllerTest {
 				.queryParam(PARAMETER_PAGE_NO, PAGE_NO)
 				.queryParam(PARAMETER_PAGE_SIZE, PAGE_SIZE)
 				.body(JSON_HIERARCHY_LEVEL_8_LIST_START + HIERARCHY_LEVEL_8_1 + JSON_LIST_SEPARATOR + HIERARCHY_LEVEL_8_2 + JSON_LIST_OBJECT_END)
-		.when()
+				.when()
 				.post(LISTINGS_HIERARCHY_LEVEL_8_PATH)
-		.then()
+				.then()
 				.statusCode(SC_OK)
 				.body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCTS_LISTING_PAGED_200_SCHEMA_JSON));
 	}
@@ -587,9 +597,9 @@ public class ProductControllerTest {
 				.queryParam(PARAMETER_PAGE_NO, PAGE_NO)
 				.queryParam(PARAMETER_PAGE_SIZE, PAGE_SIZE)
 				.body(HIERARCHY_XML)
-		.when()
+				.when()
 				.post(LISTINGS_HIERARCHY_LEVEL_8_PATH)
-		.then()
+				.then()
 				.statusCode(SC_UNSUPPORTED_MEDIA_TYPE);
 	}
 
@@ -604,9 +614,9 @@ public class ProductControllerTest {
 				.queryParam(PARAMETER_PAGE_NO, PAGE_NO)
 				.queryParam(PARAMETER_PAGE_SIZE, PAGE_SIZE)
 				.body(STROKE_NUMBER_LIST_JSON)
-		.when()
+				.when()
 				.post(LISTINGS_STROKE_NUMBER_PATH)
-		.then()
+				.then()
 				.statusCode(SC_OK)
 				.body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCTS_LISTING_PAGED_200_SCHEMA_JSON));
 	}
@@ -622,9 +632,9 @@ public class ProductControllerTest {
 				.queryParam(PARAMETER_PAGE_NO, PAGE_NO)
 				.queryParam(PARAMETER_PAGE_SIZE, PAGE_SIZE)
 				.body(STROKE_NUMBER_LIST_JSON)
-		.when()
+				.when()
 				.post(LISTINGS_STROKE_NUMBER_PATH)
-		.then()
+				.then()
 				.statusCode(SC_OK)
 				.body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCTS_LISTING_PAGED_200_SCHEMA_JSON));
 	}
@@ -640,9 +650,9 @@ public class ProductControllerTest {
 				.queryParam(PARAMETER_PAGE_NO, PAGE_NO)
 				.queryParam(PARAMETER_PAGE_SIZE, PAGE_SIZE)
 				.body(STROKE_NUMBER_LIST_XML)
-		.when()
+				.when()
 				.post(LISTINGS_STROKE_NUMBER_PATH)
-		.then()
+				.then()
 				.statusCode(SC_UNSUPPORTED_MEDIA_TYPE);
 	}
 
@@ -658,16 +668,16 @@ public class ProductControllerTest {
 				.queryParam(PARAMETER_PAGE_NO, PAGE_NO)
 				.queryParam(PARAMETER_PAGE_SIZE, PAGE_SIZE)
 				.body(STROKE_NUMBER_LIST_JSON)
-		.when()
+				.when()
 				.post(LISTINGS_STROKE_NUMBER_PATH)
-		.then()
+				.then()
 				.statusCode(SC_OK)
 				.body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCTS_LISTING_PAGED_200_SCHEMA_JSON));
 	}
 
 	@Test
 	public void shouldGetProductsByPostBarcodesAndStrokeForJson() {
-		when(productService.getProductsByBarcodesFilterStrokeColourCodeAndReplenishmentMethod(Arrays.asList(BARCODE_1, BARCODE_2), STROKE, "", "")).thenReturn(ProductFactory.getProductsList());
+		when(productService.getProductsByBarcodesFilterStrokeColourCodeAndReplenishmentMethod(Arrays.asList(BARCODE_1, BARCODE_2), STROKE, "", "", "")).thenReturn(ProductFactory.getProductsList());
 
 		given().accept(MediaType.APPLICATION_JSON_VALUE)
 				.contentType(ContentType.JSON).body("{ \"barcodes\": [\"1234\", \"5678\"]}")
@@ -679,20 +689,20 @@ public class ProductControllerTest {
 
 	@Test
 	public void shouldGetUnsupportedMediaTypeForPostProductsByPostBarcodesAndStrokeForXml() {
-		when(productService.getProductsByBarcodesFilterStrokeColourCodeAndReplenishmentMethod(Arrays.asList(BARCODE_1, BARCODE_2), STROKE, "", "")).thenReturn(ProductFactory.getProductsList());
+		when(productService.getProductsByBarcodesFilterStrokeColourCodeAndReplenishmentMethod(Arrays.asList(BARCODE_1, BARCODE_2), STROKE, "", "", "")).thenReturn(ProductFactory.getProductsList());
 
 		given().accept(MediaType.APPLICATION_XML_VALUE)
 				.contentType(ContentType.XML).body("<barcodes>\n"
-						+ "    <barcode>1234</barcode>\n"
-						+ "    <barcode>5678</barcode>\n"
-						+ "</barcodes>")
+				+ "    <barcode>1234</barcode>\n"
+				+ "    <barcode>5678</barcode>\n"
+				+ "</barcodes>")
 				.queryParam(PARAMETER_STROKE, STROKE)
 				.when().post(BARCODES_PATH).then().statusCode(SC_UNSUPPORTED_MEDIA_TYPE);
 	}
 
 	@Test
 	public void shouldGetProductsByPostBarcodesAndColourCodeForJson() {
-		when(productService.getProductsByBarcodesFilterStrokeColourCodeAndReplenishmentMethod(Arrays.asList(BARCODE_1, BARCODE_2), "", COLOUR_CODE, "")).thenReturn(ProductFactory.getProductsList());
+		when(productService.getProductsByBarcodesFilterStrokeColourCodeAndReplenishmentMethod(Arrays.asList(BARCODE_1, BARCODE_2), "", COLOUR_CODE, "", "")).thenReturn(ProductFactory.getProductsList());
 
 		given().accept(MediaType.APPLICATION_JSON_VALUE)
 				.contentType(ContentType.JSON).body("{ \"barcodes\": [\"1234\", \"5678\"]}")
@@ -703,7 +713,7 @@ public class ProductControllerTest {
 
 	@Test
 	public void shouldGetUnsupportedMediaTypeForPostProductsByPostBarcodesAndColourCodeForXml() {
-		when(productService.getProductsByBarcodesFilterStrokeColourCodeAndReplenishmentMethod(Arrays.asList(BARCODE_1, BARCODE_2), "", COLOUR_CODE, "")).thenReturn(ProductFactory.getProductsList());
+		when(productService.getProductsByBarcodesFilterStrokeColourCodeAndReplenishmentMethod(Arrays.asList(BARCODE_1, BARCODE_2), "", COLOUR_CODE, "", "")).thenReturn(ProductFactory.getProductsList());
 
 		given().accept(MediaType.APPLICATION_XML_VALUE)
 				.contentType(ContentType.XML).body("<barcodes>\n"
@@ -716,7 +726,7 @@ public class ProductControllerTest {
 
 	@Test
 	public void shouldGetProductsByPostBarcodesAndStrokeAndColourCodeForJson() {
-		when(productService.getProductsByBarcodesFilterStrokeColourCodeAndReplenishmentMethod(Arrays.asList(BARCODE_1, BARCODE_2), STROKE, COLOUR_CODE, "")).thenReturn(ProductFactory.getProductsList());
+		when(productService.getProductsByBarcodesFilterStrokeColourCodeAndReplenishmentMethod(Arrays.asList(BARCODE_1, BARCODE_2), STROKE, COLOUR_CODE, "", "")).thenReturn(ProductFactory.getProductsList());
 
 		given().accept(MediaType.APPLICATION_JSON_VALUE)
 				.contentType(ContentType.JSON).body("{ \"barcodes\": [\"1234\", \"5678\"]}")
@@ -728,7 +738,7 @@ public class ProductControllerTest {
 
 	@Test
 	public void shouldNotGetProductsByPostBarcodesAndStrokeAndColourCodeForXml() {
-		when(productService.getProductsByBarcodesFilterStrokeColourCodeAndReplenishmentMethod(Arrays.asList(BARCODE_1, BARCODE_2), STROKE, COLOUR_CODE, "")).thenReturn(ProductFactory.getProductsList());
+		when(productService.getProductsByBarcodesFilterStrokeColourCodeAndReplenishmentMethod(Arrays.asList(BARCODE_1, BARCODE_2), STROKE, COLOUR_CODE, "", "")).thenReturn(ProductFactory.getProductsList());
 
 		given().accept(MediaType.APPLICATION_XML_VALUE)
 				.contentType(ContentType.XML).body("<barcodes>\n"
@@ -749,9 +759,9 @@ public class ProductControllerTest {
 				.contentType(ContentType.JSON)
 				.queryParam(PARAMETER_STROKE, STROKE)
 				.body(TWO_PRODUCT_IDS_LIST_JSON)
-		.when()
+				.when()
 				.post(DETAILS_PATH)
-		.then()
+				.then()
 				.statusCode(SC_OK)
 				.body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCTS_200_SCHEMA_JSON));
 	}
@@ -964,9 +974,9 @@ public class ProductControllerTest {
 				.contentType(request.get(REQUEST_CONTENT_TYPE))
 				.queryParams(parameters)
 				.body(request.get(REQUEST_BODY))
-		.when()
+				.when()
 				.post(request.get(REQUEST_PATH))
-		.then()
+				.then()
 				.statusCode(statusCode)
 				.body(matchesJsonSchemaInClasspath(expected.get(EXPECTED_SCHEMA)));
 	}
