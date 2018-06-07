@@ -252,7 +252,6 @@ public class Product {
 
     @JsonProperty
     @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
-    @Indexed(name = "productHierarchies_1")
     private List<ProductHierarchy> productHierarchies;
 
     public List<Pack> getPack() {
