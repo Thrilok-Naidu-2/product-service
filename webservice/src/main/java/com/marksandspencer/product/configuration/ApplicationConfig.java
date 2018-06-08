@@ -44,7 +44,7 @@ public class ApplicationConfig extends WebMvcConfigurerAdapter {
 	 */
 	@Value("${spring.data.mongodb.collectionName}")
 	private String collectionName;
-	
+
 	@Value("${spring.data.mongodb.maxConnectionIdleTimeInMs}")
 	private String maxConnectionIdleTimeInMs;
 

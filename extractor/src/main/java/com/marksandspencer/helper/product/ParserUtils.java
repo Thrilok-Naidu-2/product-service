@@ -55,6 +55,10 @@ public class ParserUtils {
         return ProductConstants.STATUS_CODES_AVAILABLE.contains(article.getCreationStatus());
     }
 
+    public static boolean articleShouldBeDeletedByStatus(final I0016Message.Article article) {
+        return ProductConstants.STATUS_CODES_DELETE.contains(article.getCreationStatus());
+    }
+
     private static boolean articleShouldBeSavedByInternationalArticleNumber(final I0016Message.Article article) {
         final List<I0016Message.Uom> uomList = article.getUomList();
         return uomList != null && uomList.stream().anyMatch(ParserUtils::uomShouldBeSavedByInternationalArticleNumber);

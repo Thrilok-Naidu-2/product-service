@@ -22,13 +22,13 @@ public class I0016DeletionParser {
 
     private List<String> parseArticlesForProductIdsToDelete(final List<I0016Message.Article> articles) {
         return articles.stream()
-                .filter(article -> isArticleToDelete(article))
-                .map(article -> article.getArticleNo())
+                .filter(this::isArticleToDelete)
+                .map(I0016Message.Article::getArticleNo)
                 .collect(Collectors.toList());
     }
 
     private boolean isArticleToDelete(final I0016Message.Article article) {
-        return !ParserUtils.articleShouldBeSavedByCreationStatus(article);
+        return ParserUtils.articleShouldBeDeletedByStatus(article);
     }
 
     public void setRepository(final ProductRepository repository) {

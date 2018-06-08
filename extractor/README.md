@@ -11,8 +11,8 @@ Product data received in I0016 messages.
     * If any product has a **later or same timestamp** than product in db we will process message.
 * If both above checks are false - we **will not process** the xml message.
 * If any check was true - we process message. First check for deletion.
-    * If any article gives `ParserUtils.articleShouldBeSavedByCreationStatus` as false then we will run through the Deletion handler.
-        * Creation status 03 to 07.  Rather than setting status 08 as deletion.
+    * If any article gives `ParserUtils.articleShouldBeDeletedByStatus` as true then we will run through the Deletion handler.
+        * Creation status 08.  Set in ProductConstants.
     * If all articles should be saved by creationStatus then we continue to Update handler. 
 * DeletionHandler - parses each product in message, checks if should be deleted, collects the productIds and deletes them all at once.
     * _TODO_ deletion events to go here.

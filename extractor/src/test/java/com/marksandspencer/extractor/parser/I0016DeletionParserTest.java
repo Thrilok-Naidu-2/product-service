@@ -9,7 +9,6 @@ import org.junit.Test;
 
 import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.Collections;
 import java.util.List;
 
 import static org.junit.Assert.assertEquals;
@@ -21,6 +20,8 @@ public class I0016DeletionParserTest {
     private static Product EXPECTED_PRODUCT = ProductFactory.getProduct_001();
 
     private static String CREATION_STATUS_NOT_TO_SAVE = "01";
+
+    private static String CREATION_STATUS_TO_DELETE = "08";
 
     private static String CREATION_STATUS_TO_SAVE = "05";
 
@@ -45,36 +46,25 @@ public class I0016DeletionParserTest {
     }
 
     @Test
-    public void shouldParseForDeletionExistingProductWithCreationStatusNotToSave() {
+    public void shouldParseForDeletionExistingProductWithCreationStatusToDelete() {
+        mockExistingProduct(EXPECTED_PRODUCT);
+
+        setMessageCreationStatus(CREATION_STATUS_TO_DELETE);
+
+        parseMessage();
+
+        assertResponseContainsOnlyExpectedProduct();
+    }
+
+    @Test
+    public void shouldNotParseForDeletionExistingProductWithCreationStatusNotToSave() {
         mockExistingProduct(EXPECTED_PRODUCT);
 
         setMessageCreationStatus(CREATION_STATUS_NOT_TO_SAVE);
 
         parseMessage();
 
-        assertResponseContainsOnlyExpectedProduct();
-    }
-
-    @Test
-    public void shouldParseForDeletionExistingProductWithoutUom() {
-        mockExistingProduct(EXPECTED_PRODUCT);
-
-        emptyMessageUomList();
-
-        parseMessage();
-
-        assertResponseContainsOnlyExpectedProduct();
-    }
-
-    @Test
-    public void shouldParseForDeletionExistingProductWithoutIntlArticleNo() {
-        mockExistingProduct(EXPECTED_PRODUCT);
-
-        setMessageIntlArticleNo(null);
-
-        parseMessage();
-
-        assertResponseContainsOnlyExpectedProduct();
+        assertResponseIsEmpty();
     }
 
     private I0016Message createBareMinimumI0016Message() {
@@ -118,26 +108,12 @@ public class I0016DeletionParserTest {
         article.setCreationStatus(creationStatus);
     }
 
-    private void emptyMessageUomList() {
-        final I0016Message.Article article = getArticleFromMessage();
-        article.setUomList(Collections.emptyList());
-    }
-
-    private void setMessageIntlArticleNo(final String intlArticleNo) {
-        final I0016Message.Article article = getArticleFromMessage();
-        article.getUomList().get(0).getEan().get(0).setIntlArticleNo(intlArticleNo);
-    }
-
     private I0016Message.Article getArticleFromMessage() {
         return message.getPayload().getArticleHeader().getArticles().get(0);
     }
 
     private void mockExistingProduct(final Product product) {
         when(repository.findByProductId(product.getProductId())).thenReturn(product);
-    }
-
-    private void mockNonExistingProduct(final Product product) {
-        when(repository.findByProductId(product.getProductId())).thenReturn(null);
     }
 
     private void assertResponseContainsOnlyExpectedProduct() {
