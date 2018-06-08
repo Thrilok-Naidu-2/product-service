@@ -92,7 +92,7 @@ public class I0016Message {
         private String merchandiseCat;
 
         @XStreamImplicit(itemFieldName = "Article")
-        private List<Article> article;
+        private List<Article> articles;
 
         @XStreamAlias("HospOrderingGrpID")
         private String hospOrderingGrpID;
@@ -132,12 +132,12 @@ public class I0016Message {
             this.merchandiseCat = merchandiseCat;
         }
 
-        public List<Article> getArticle() {
-            return article;
+        public List<Article> getArticles() {
+            return articles;
         }
 
-        public void setArticle(final List<Article> article) {
-            this.article = article;
+        public void setArticles(final List<Article> articles) {
+            this.articles = articles;
         }
 
         public String getHospOrderingGrpID() {

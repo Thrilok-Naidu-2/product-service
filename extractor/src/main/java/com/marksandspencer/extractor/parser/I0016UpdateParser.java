@@ -514,6 +514,7 @@ public class I0016UpdateParser {
 	        if (isNotBlank(demandPlanning.getActivationDate()) && !demandPlanning.getActivationDate().matches("^0*$")) {
                 activateDate = formatDate(demandPlanning.getActivationDate());
 	        }
+
 	        //If countryCode is ND along with all other invalid values then will not create demand planning object
             if (!(countryCode.equals(LoggingConstants.STRING_SHORT_NOT_DEFINED) && (demandPlanningStatus == null || demandPlanningStatus.equals(ProductEnums.DemandPlanningStatus.NOT_DEFINED)) && activateDate == null && salesProfile == null && salesProfileDesc == null)) {
                 productDemandPlanning = new Product.DemandPlanning();
@@ -1136,7 +1137,7 @@ public class I0016UpdateParser {
     }
 
     private Optional<I0016Message.Article> getParentArticle(final I0016Message message) {
-        return message.getPayload().getArticleHeader().getArticle().stream().filter(article -> isParentArticle(message.getPayload().getArticleHeader().getParentArticleNo(), article)).findFirst();
+        return message.getPayload().getArticleHeader().getArticles().stream().filter(article -> isParentArticle(message.getPayload().getArticleHeader().getParentArticleNo(), article)).findFirst();
     }
 
     private boolean isParentArticle(String parentArticleNo, final I0016Message.Article article) {
