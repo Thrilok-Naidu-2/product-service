@@ -14,9 +14,6 @@ spring:
       database: regDB
       collectionName: Product
       maxConnectionIdleTimeInMs: 1740000
-# Setting our own beans for what Error Controller to use so we don't want the autoconfig to run
-  autoconfigure:
-    exclude: com.marksandspencer.logging.LoggingAutoConfiguration
   aop:
     # We want output names of classes rather than the name of the proxy class
     proxy-target-class: true
@@ -25,7 +22,7 @@ spring:
       write-dates-as-timestamps: false
 logging:
   level.root: ERROR
-logging.level.com.marksandspencer: DEBUG
+logging.level.com.marksandspencer: INFO
 blob:
   defaultEndPointProtocol: https
   accountName: devdataextractblob

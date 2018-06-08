@@ -34,6 +34,8 @@ public class ProductConstants {
 
     public static final List<String> STATUS_CODES_AVAILABLE = new ArrayList<>(Arrays.asList("03", "04", "05", "06", "07"));
 
+    public static final List<String> STATUS_CODES_DELETE = new ArrayList<>(Collections.singletonList("08"));
+
     public static final Map<String, ProductEnums.CatchweightType> catchweightTypeMap;
 
     public static final String VALID_SITE_PREFIX = "Z1";

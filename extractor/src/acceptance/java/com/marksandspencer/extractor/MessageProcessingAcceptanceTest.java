@@ -459,7 +459,7 @@ public class MessageProcessingAcceptanceTest {
     private ProductMessage buildProductMessageFromFile(final String fileName) {
         final String fileContents = FileUtils.readFile(fileName);
         final I0016Message i0016Message = getI0016FromMessage(fileContents);
-        final List<String> productIds = getProductIdsFromArticles(i0016Message.getPayload().getArticleHeader().getArticle());
+        final List<String> productIds = getProductIdsFromArticles(i0016Message.getPayload().getArticleHeader().getArticles());
         return new ProductMessage(productIds, fileContents);
     }
 

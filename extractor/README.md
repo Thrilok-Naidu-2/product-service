@@ -4,6 +4,29 @@
 
 Product data received in I0016 messages.
 
+### Update/Delete Logic
+* Receive message and parse for articles in KafkaMessageHandler.
+* Collect all productIds and run exists check in db. 
+    * If any product is **not** in db we will process message.
+    * If any product has a **later or same timestamp** than product in db we will process message.
+* If both above checks are false - we **will not process** the xml message.
+* If any check was true - we process message. First check for deletion.
+    * If any article gives `ParserUtils.articleShouldBeDeletedByStatus` as true then we will run through the Deletion handler.
+        * Creation status 08.  Set in ProductConstants.
+    * If all articles should be saved by creationStatus then we continue to Update handler. 
+* DeletionHandler - parses each product in message, checks if should be deleted, collects the productIds and deletes them all at once.
+    * _TODO_ deletion events to go here.
+* UpdateHandler - First runs `i0016UpdateParser.parseMessage` to get all products from the message.
+* The i0016Parser contains further checks on saving the product or not - isArticleToUpdate()
+    * articleShouldBeSavedByCreationStatus - 03 to 07
+    * articleShouldBeSavedByInternationalArticleNumber - any ean has an International Article number
+    * articleWithValidArticleNoShouldBeSaved - not null and digits only
+    * isArticleCategoryToProcess - 00, 02, 10
+* If any of these checks fail, output `Product should not be saved due to filters.` and continue to next product.
+* Once all message is parsed, end up with a list of Products. 
+* The UpdateHandler now processes each product, checking against db and updating only if timestamp is same or later. 
+* After saving the product, events are processed.
+
 ### Data
 
 #### Useful Queries
