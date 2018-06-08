@@ -16,7 +16,6 @@ import org.springframework.web.multipart.MultipartFile;
 
 import java.io.IOException;
 import java.text.ParseException;
-import java.util.List;
 
 @RestController
 @RequestMapping(value = "/api/meta", produces = {"application/json"})
@@ -70,8 +69,8 @@ public class ProductMetaController {
 	public ResponseEntity<ProductIntegrityData> getProductIntegrityDataListForDateRange(
 			@RequestParam(required = true, value = "fromdate", defaultValue = "") final String fromdate,
 			@RequestParam(required = true, value = "todate", defaultValue = "") final String todate) {
-		List<ProductIntegrityData> result = null;
-		result = productMetaService.getProductIntegrityDataListForDateRange(fromdate, todate);
+		ProductIntegrityData result = null;
+		result = productMetaService.getProductIntegrityDataForDateRange(fromdate, todate);
 		return new ResponseEntity(result, HttpStatus.OK);
 	}
 }

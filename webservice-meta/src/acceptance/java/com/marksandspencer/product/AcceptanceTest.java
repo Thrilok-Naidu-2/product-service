@@ -23,8 +23,6 @@ import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.context.junit4.SpringRunner;
 import org.springframework.web.context.request.async.AsyncRequestTimeoutException;
 
-import java.util.Arrays;
-
 import static io.restassured.RestAssured.basic;
 import static io.restassured.RestAssured.given;
 import static org.hamcrest.CoreMatchers.containsString;
@@ -96,20 +94,20 @@ public class AcceptanceTest {
 	@Test
 	public void shouldThrowInternalServerErrorForDbDownException() {
 		final String path = baseUrl + port + productMetaServiceUri + getProductsDataIntegrityPath;
-		when(productMetaService.getProductIntegrityDataListForDateRange(fromDateStr, toDateStr)).thenThrow(new MongoException(hiddenErrorMessage));
+		when(productMetaService.getProductIntegrityDataForDateRange(fromDateStr, toDateStr)).thenThrow(new MongoException(hiddenErrorMessage));
 
 		given().config(relaxedValidationConfig)
 				.queryParam("fromdate", fromDateStr)
 				.queryParam("todate", toDateStr)
 				.get(path).then().statusCode(org.apache.http.HttpStatus.SC_INTERNAL_SERVER_ERROR)
 				.body(message, not(containsString(hiddenErrorMessage)));
-		verify(productMetaService, times(1)).getProductIntegrityDataListForDateRange(fromDateStr, toDateStr);
+		verify(productMetaService, times(1)).getProductIntegrityDataForDateRange(fromDateStr, toDateStr);
 	}
 
 	@Test
 	public void shouldThrowInternalServerErrorForErrorHandledByResponseEntityExceptionHandler() {
 		final String path = baseUrl + port + productMetaServiceUri + getProductsDataIntegrityPath;
-		when(productMetaService.getProductIntegrityDataListForDateRange(fromDateStr, toDateStr)).thenThrow(new AsyncRequestTimeoutException());
+		when(productMetaService.getProductIntegrityDataForDateRange(fromDateStr, toDateStr)).thenThrow(new AsyncRequestTimeoutException());
 
 		given().config(relaxedValidationConfig)
 				.queryParam("fromdate", fromDateStr)
@@ -117,19 +115,19 @@ public class AcceptanceTest {
 				.get(path).then().statusCode(HttpStatus.SC_SERVICE_UNAVAILABLE)
 				.body(message, not(containsString(hiddenErrorMessage)))
 				.and().body(message, containsString(org.springframework.http.HttpStatus.SERVICE_UNAVAILABLE.getReasonPhrase()));
-		verify(productMetaService, times(1)).getProductIntegrityDataListForDateRange(fromDateStr, toDateStr);
+		verify(productMetaService, times(1)).getProductIntegrityDataForDateRange(fromDateStr, toDateStr);
 	}
 
 	@Test
-	public void shouldReturnProductIntegrityDataListForDateRange() {
+	public void shouldReturnProductIntegrityDataForDateRange() {
 		final String path = baseUrl + port + productMetaServiceUri + getProductsDataIntegrityPath;
-		when(productMetaService.getProductIntegrityDataListForDateRange(fromDateStr, toDateStr)).thenReturn(ProductFactory.getProductIntegrityDataList());
+		when(productMetaService.getProductIntegrityDataForDateRange(fromDateStr, toDateStr)).thenReturn(ProductFactory.getProductIntegrityData());
 
 		given().config(relaxedValidationConfig)
 				.queryParam("fromdate", fromDateStr)
 				.queryParam("todate", toDateStr)
 				.get(path).then().statusCode(HttpStatus.SC_OK)
-				.body("status", equalTo(Arrays.asList("Additional IDocs Present in CSV,Additional IDocs Present in DB")));
-		verify(productMetaService, times(1)).getProductIntegrityDataListForDateRange(fromDateStr, toDateStr);
+				.body("status", equalTo("Completed"));
+		verify(productMetaService, times(1)).getProductIntegrityDataForDateRange(fromDateStr, toDateStr);
 	}
 }

@@ -80,7 +80,7 @@ public class ProductMetaControllerTest {
 
 	@Test
 	public void shouldReturnSuccessForProductIntegrityDataListForDateRange() throws Exception {
-		when(productMetaService.getProductIntegrityDataListForDateRange(fromDateStr, toDateStr)).thenReturn(defaultProductIntegrityDataList);
+		when(productMetaService.getProductIntegrityDataForDateRange(fromDateStr, toDateStr)).thenReturn(defaultProductIntegrityData);
 
 		given()
 				.queryParam("fromdate", fromDateStr)
@@ -89,7 +89,7 @@ public class ProductMetaControllerTest {
 				.get(DATA_INTEGRITY_PATH)
 				.then()
 				.statusCode(SC_OK);
-		verify(productMetaService, times(0)).getProductIntegrityDataListForDateRange(fromDateStr, toDateStr);
+		verify(productMetaService, times(0)).getProductIntegrityDataForDateRange(fromDateStr, toDateStr);
 	}
 
 }

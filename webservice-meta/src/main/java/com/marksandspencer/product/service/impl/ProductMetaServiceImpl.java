@@ -1,15 +1,14 @@
 package com.marksandspencer.product.service.impl;
 
-import com.google.common.collect.Iterators;
-import com.google.common.collect.PeekingIterator;
 import com.marksandspencer.product.domain.ProductIntegrityData;
 import com.marksandspencer.product.domain.response.ProductCountResponse;
 import com.marksandspencer.product.domain.wrappers.response.SourceTransactionIds;
-import com.marksandspencer.product.helper.CSVUtils;
+import com.marksandspencer.product.helper.DataReconciliationHelper;
 import com.marksandspencer.product.repository.ProductIntegrityDataRepository;
 import com.marksandspencer.product.repository.ProductRepository;
 import com.marksandspencer.product.service.ProductMetaService;
-import org.apache.commons.lang3.StringUtils;
+import org.springframework.scheduling.annotation.Async;
+import org.springframework.scheduling.annotation.AsyncResult;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 
@@ -18,12 +17,15 @@ import java.text.ParseException;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
-import java.util.Collection;
 import java.util.List;
-import java.util.Scanner;
+import java.util.concurrent.Future;
 
 @Service
 public class ProductMetaServiceImpl implements ProductMetaService {
+
+	public static final String COMPLETED = "Completed";
+
+	public static final String STARTED = "Started";
 
 	private final ProductRepository productRepository;
 
@@ -49,81 +51,49 @@ public class ProductMetaServiceImpl implements ProductMetaService {
 		DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd-MM-yyyy");
 		LocalDate dateFrom = LocalDate.parse(fromDate, formatter);
 		LocalDate dateTo = LocalDate.parse(toDate, formatter);
-		List<String> sourceTransactionIds = new ArrayList<String>();
-		List<String> presentInCsvNotInDb = new ArrayList<String>();
-		List<String> presentInDbNotInCsv = new ArrayList<String>();
-		List<String> iDocNumberList = getCSVContents(multipartFile);
-		iDocNumberList.sort(null);
-		List<SourceTransactionIds> productsList = productRepository.findSourceTransactionIdsBetweenDates(dateFrom, dateTo);
-		productsList.forEach(product -> {
-			sourceTransactionIds.add(product.getSourceTransactionId());
-		});
-
-		compareSortedLists(
-				iDocNumberList, sourceTransactionIds,
-				presentInCsvNotInDb, presentInDbNotInCsv);
-		ProductIntegrityData productIntegrityData = new ProductIntegrityData(dateFrom, dateTo, presentInCsvNotInDb, presentInDbNotInCsv, getStatus(presentInCsvNotInDb, presentInDbNotInCsv));
+		ProductIntegrityData productIntegrityData = productIntegrityDataRepository.findByFromDateAndToDate(dateFrom, dateTo);
+		if (productIntegrityData != null) {
+			return productIntegrityData;
+		}
+		productIntegrityData = new ProductIntegrityData(dateFrom, dateTo, null, null, STARTED);
 		productIntegrityDataRepository.save(productIntegrityData);
-
+		startDataIntegrityCheckAsync(productIntegrityData, multipartFile);
 		return productIntegrityData;
 	}
 
 	@Override
-	public List<ProductIntegrityData> getProductIntegrityDataListForDateRange(final String fromDate, final String toDate) {
+	public ProductIntegrityData getProductIntegrityDataForDateRange(final String fromDate, final String toDate) {
 		DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd-MM-yyyy");
 		LocalDate dateFrom = LocalDate.parse(fromDate, formatter);
 		LocalDate dateTo = LocalDate.parse(toDate, formatter);
 		return productIntegrityDataRepository.findByFromDateAndToDate(dateFrom, dateTo);
 	}
 
-	private String getStatus(final List<String> presentInCsvNotInDb, final List<String> presentInDbNotInCsv) {
-		String message = "";
-		message = !presentInCsvNotInDb.isEmpty() ? "Additional IDocs Present in CSV" : "";
-		if (!message.isEmpty()) {
-			message += !presentInDbNotInCsv.isEmpty() ? ",Additional IDocs Present in DB" : "";
-		} else {
-			message += !presentInDbNotInCsv.isEmpty() ? "Additional IDocs Present in DB" : "";
-		}
+	@Async
+	public Future<String> startDataIntegrityCheckAsync(ProductIntegrityData productIntegrityData, final MultipartFile multipartFile) {
+		try {
+			List<String> sourceTransactionIds = new ArrayList<String>();
+			List<String> presentInCsvNotInDb = new ArrayList<String>();
+			List<String> presentInDbNotInCsv = new ArrayList<String>();
+			List<String> iDocNumberList = DataReconciliationHelper.getCSVContents(multipartFile);
+			iDocNumberList.sort(null);
+			List<SourceTransactionIds> productsList = productRepository.findSourceTransactionIdsBetweenDates(productIntegrityData.getFromDate(), productIntegrityData.getToDate());
+			productsList.forEach(product -> {
+				sourceTransactionIds.add(product.getSourceTransactionId());
+			});
 
-		return message;
+			DataReconciliationHelper.compareSortedLists(
+					iDocNumberList, sourceTransactionIds,
+					presentInCsvNotInDb, presentInDbNotInCsv);
+			productIntegrityData.setAdditionalIDocsInCSV(presentInCsvNotInDb);
+			productIntegrityData.setAdditionalIDocsInDB(presentInDbNotInCsv);
+			productIntegrityData.setStatus(COMPLETED);
+			productIntegrityDataRepository.save(productIntegrityData);
+		} catch (Throwable throwable) {
+			productIntegrityDataRepository.delete(productIntegrityData);
+		}
+		return new AsyncResult<>("");
 	}
 
-	private List<String> getCSVContents(final MultipartFile multipartFile) throws IOException {
-		final Scanner scanner;
-		scanner = new Scanner(multipartFile.getInputStream());
-		List<String> iDocNumberList = new ArrayList<String>();
-
-
-		while (scanner.hasNext()) {
-			List<String> line = CSVUtils.parseLine(scanner.nextLine());
-			if (StringUtils.isNumeric(line.get(0))) {
-				// Format Idoc number to 16 digit string with preceding zeros to make it equal with data in mongodb
-				String formatted = String.format("%016d", Integer.parseUnsignedInt(line.get(0)));
-				iDocNumberList.add(formatted);
-			}
-		}
-		scanner.close();
-		return iDocNumberList;
-	}
-
-	public static <T extends Comparable<? super T>> void compareSortedLists(
-			Iterable<T> list1, Iterable<T> list2,
-			Collection<T> onlyInList1, Collection<T> onlyInList2) {
-		PeekingIterator<T> it1 = Iterators.peekingIterator(list1.iterator());
-		PeekingIterator<T> it2 = Iterators.peekingIterator(list2.iterator());
-		while (it1.hasNext() && it2.hasNext()) {
-			int comp = it1.peek().compareTo(it2.peek());
-			if (comp < 0) {
-				onlyInList1.add(it1.next());
-			} else if (comp > 0) {
-				onlyInList2.add(it2.next());
-			} else /* comp == 0 */ {
-				it1.next();
-				it2.next();
-			}
-		}
-		it1.forEachRemaining(onlyInList1::add);
-		it2.forEachRemaining(onlyInList2::add);
-	}
 }
 

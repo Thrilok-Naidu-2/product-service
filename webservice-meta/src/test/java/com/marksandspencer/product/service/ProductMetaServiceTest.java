@@ -29,6 +29,14 @@ import static org.mockito.Mockito.when;
 
 public class ProductMetaServiceTest {
 
+	public static final String COMPLETED = "Completed";
+
+	public static final String DATA = "data";
+
+	public static final String FILENAME_TXT = "filename.txt";
+
+	public static final String TEXT_PLAIN = "text/plain";
+
 	@Rule
 	public ExpectedException thrown = ExpectedException.none();
 
@@ -50,7 +58,7 @@ public class ProductMetaServiceTest {
 
 	private final LocalDate dateTo = LocalDate.parse(toDateStr, formatter);
 
-	private final List<ProductIntegrityData> defaultProductIntegrityDataList = ProductFactory.getProductIntegrityDataList();
+	private final ProductIntegrityData defaultProductIntegrityData = ProductFactory.getProductIntegrityData();
 
 	@Before
 	public void setup() {
@@ -65,66 +73,96 @@ public class ProductMetaServiceTest {
 	}
 
 	@Test
-	public void shouldReturnAdditionalRecordsDataFromDB() throws IOException, ParseException {
-		when(productRepository.findSourceTransactionIdsBetweenDates(dateFrom, dateTo)).thenReturn(defaultSourceTransactionIDs);
-		MockMultipartFile firstFile = new MockMultipartFile("data", "filename.txt", "text/plain", "0000001643171231".getBytes());
+	public void shouldReturnCompletedIfCheckAlreadyCompleted() throws IOException, ParseException {
+		when(productIntegrityDataRepository.findByFromDateAndToDate(dateFrom, dateTo)).thenReturn(defaultProductIntegrityData);
+		MockMultipartFile firstFile = new MockMultipartFile(DATA, FILENAME_TXT, TEXT_PLAIN, "0000001643171231".getBytes());
 
 		final ProductIntegrityData result = productMetaService.reconcileProductData(fromDateStr, toDateStr, firstFile);
-		verify(productRepository, times(1)).findSourceTransactionIdsBetweenDates(dateFrom, dateTo);
-		verify(productIntegrityDataRepository, times(1)).save(result);
-		assertEquals(result.getStatus(), "Additional IDocs Present in DB");
+		verify(productIntegrityDataRepository, times(1)).findByFromDateAndToDate(dateFrom, dateTo);
+		assertEquals(result.getStatus(), COMPLETED);
+		assertEquals(result.getAdditionalIDocsInCSV().contains("0000001641373308"), true);
+		assertEquals(result.getAdditionalIDocsInDB().contains("0000001643171231"), true);
+
+	}
+
+	@Test
+	public void shouldReturnStartedIfCheckAlreadyStarted() throws IOException, ParseException {
+		when(productIntegrityDataRepository.findByFromDateAndToDate(dateFrom, dateTo)).thenReturn(ProductFactory.getProductIntegrityDataStarted());
+		when(productRepository.findSourceTransactionIdsBetweenDates(dateFrom, dateTo)).thenReturn(defaultSourceTransactionIDs);
+		MockMultipartFile firstFile = new MockMultipartFile(DATA, FILENAME_TXT, TEXT_PLAIN, "0000001643171231".getBytes());
+
+		final ProductIntegrityData result = productMetaService.reconcileProductData(fromDateStr, toDateStr, firstFile);
+		verify(productIntegrityDataRepository, times(1)).findByFromDateAndToDate(dateFrom, dateTo);
+		assertEquals(result.getStatus(), "Started");
+		assertEquals(result.getAdditionalIDocsInCSV().isEmpty(), true);
+		assertEquals(result.getAdditionalIDocsInDB().isEmpty(), true);
+	}
+
+	@Test
+	public void shouldReturnStartedForNew() throws IOException, ParseException {
+		when(productIntegrityDataRepository.findByFromDateAndToDate(dateFrom, dateTo)).thenReturn(null);
+		when(productRepository.findSourceTransactionIdsBetweenDates(dateFrom, dateTo)).thenReturn(defaultSourceTransactionIDs);
+		MockMultipartFile firstFile = new MockMultipartFile(DATA, FILENAME_TXT, TEXT_PLAIN, "0000001643171231".getBytes());
+
+		final ProductIntegrityData result = productMetaService.reconcileProductData(fromDateStr, toDateStr, firstFile);
+		verify(productIntegrityDataRepository, times(1)).findByFromDateAndToDate(dateFrom, dateTo);
+		assertEquals(result.getStatus(), COMPLETED);
 		assertEquals(result.getAdditionalIDocsInCSV().isEmpty(), true);
 		assertEquals(result.getAdditionalIDocsInDB().contains("0000001641373308"), true);
 	}
 
+
 	@Test
 	public void shouldReturnAdditionalRecordsDataFromCSV() throws IOException, ParseException {
+		when(productIntegrityDataRepository.findByFromDateAndToDate(dateFrom, dateTo)).thenReturn(null);
 		when(productRepository.findSourceTransactionIdsBetweenDates(dateFrom, dateTo)).thenReturn(defaultSourceTransactionIDs);
-		MockMultipartFile firstFile = new MockMultipartFile("data", "filename.txt", "text/plain", "0000001643171231\n0000001641373308\n0000001597522208".getBytes());
+		MockMultipartFile firstFile = new MockMultipartFile(DATA, FILENAME_TXT, TEXT_PLAIN, "0000001643171231\n0000001641373308\n0000001597522208".getBytes());
 
 		final ProductIntegrityData result = productMetaService.reconcileProductData(fromDateStr, toDateStr, firstFile);
+		verify(productIntegrityDataRepository, times(1)).findByFromDateAndToDate(dateFrom, dateTo);
 		verify(productRepository, times(1)).findSourceTransactionIdsBetweenDates(dateFrom, dateTo);
-		verify(productIntegrityDataRepository, times(1)).save(result);
-		assertEquals(result.getStatus(), "Additional IDocs Present in CSV");
+		assertEquals(result.getStatus(), COMPLETED);
 		assertEquals(result.getAdditionalIDocsInDB().isEmpty(), true);
 		assertEquals(result.getAdditionalIDocsInCSV().contains("0000001597522208"), true);
 	}
 
 	@Test
 	public void shouldReturnAdditionalRecordsDataFromDBAndCSV() throws IOException, ParseException {
+		when(productIntegrityDataRepository.findByFromDateAndToDate(dateFrom, dateTo)).thenReturn(null);
 		when(productRepository.findSourceTransactionIdsBetweenDates(dateFrom, dateTo)).thenReturn(defaultSourceTransactionIDs);
-		MockMultipartFile firstFile = new MockMultipartFile("data", "filename.txt", "text/plain", "0000001643171231\n0000001597522208".getBytes());
+		MockMultipartFile firstFile = new MockMultipartFile(DATA, FILENAME_TXT, TEXT_PLAIN, "0000001643171231\n0000001597522208".getBytes());
 
 		final ProductIntegrityData result = productMetaService.reconcileProductData(fromDateStr, toDateStr, firstFile);
 		verify(productRepository, times(1)).findSourceTransactionIdsBetweenDates(dateFrom, dateTo);
-		verify(productIntegrityDataRepository, times(1)).save(result);
-		assertEquals(result.getStatus(), "Additional IDocs Present in CSV,Additional IDocs Present in DB");
+		verify(productIntegrityDataRepository, times(1)).findByFromDateAndToDate(dateFrom, dateTo);
+		assertEquals(result.getStatus(), COMPLETED);
 		assertEquals(result.getAdditionalIDocsInDB().contains("0000001641373308"), true);
 		assertEquals(result.getAdditionalIDocsInCSV().contains("0000001597522208"), true);
 	}
 
 	@Test
 	public void shouldReturnNoAdditionalRecordsData() throws IOException, ParseException {
+		when(productIntegrityDataRepository.findByFromDateAndToDate(dateFrom, dateTo)).thenReturn(null);
 		when(productRepository.findSourceTransactionIdsBetweenDates(dateFrom, dateTo)).thenReturn(defaultSourceTransactionIDs);
-		MockMultipartFile firstFile = new MockMultipartFile("data", "filename.txt", "text/plain", "0000001643171231\n0000001641373308".getBytes());
+		MockMultipartFile firstFile = new MockMultipartFile(DATA, FILENAME_TXT, TEXT_PLAIN, "0000001643171231\n0000001641373308".getBytes());
 
 		final ProductIntegrityData result = productMetaService.reconcileProductData(fromDateStr, toDateStr, firstFile);
 		verify(productRepository, times(1)).findSourceTransactionIdsBetweenDates(dateFrom, dateTo);
-		verify(productIntegrityDataRepository, times(1)).save(result);
-		assertEquals(result.getStatus(), "");
+		assertEquals(result.getStatus(), COMPLETED);
 		assertEquals(result.getAdditionalIDocsInDB().isEmpty(), true);
 		assertEquals(result.getAdditionalIDocsInCSV().isEmpty(), true);
 	}
 
 	@Test
 	public void shouldReturnProductIntegrityDataForDateRange() throws IOException, ParseException {
-		when(productIntegrityDataRepository.findByFromDateAndToDate(dateFrom, dateTo)).thenReturn(defaultProductIntegrityDataList);
+		when(productIntegrityDataRepository.findByFromDateAndToDate(dateFrom, dateTo)).thenReturn(null);
+		when(productIntegrityDataRepository.findByFromDateAndToDate(dateFrom, dateTo)).thenReturn(defaultProductIntegrityData);
 
-		final List<ProductIntegrityData> result = productMetaService.getProductIntegrityDataListForDateRange(fromDateStr, toDateStr);
+		final ProductIntegrityData result = productMetaService.getProductIntegrityDataForDateRange(fromDateStr, toDateStr);
 		verify(productIntegrityDataRepository, times(1)).findByFromDateAndToDate(dateFrom, dateTo);
-		assertEquals(result.get(0).getAdditionalIDocsInCSV(), defaultProductIntegrityDataList.get(0).getAdditionalIDocsInCSV());
-		assertEquals(result.get(0).getAdditionalIDocsInDB(), defaultProductIntegrityDataList.get(0).getAdditionalIDocsInDB());
-		assertEquals(result.get(0).getStatus(), defaultProductIntegrityDataList.get(0).getStatus());
+		assertEquals(result.getAdditionalIDocsInCSV(), defaultProductIntegrityData.getAdditionalIDocsInCSV());
+		assertEquals(result.getAdditionalIDocsInDB(), defaultProductIntegrityData.getAdditionalIDocsInDB());
+		assertEquals(result.getStatus(), defaultProductIntegrityData.getStatus());
 
 	}
 }

@@ -70,9 +70,22 @@ public class ProductFactory {
 		presentInCSVnotInDB.add("0000001643171231");
 		List<String> presentInDBnotInCSV = new ArrayList<String>();
 		presentInDBnotInCSV.add("0000001641373308");
-		return new ProductIntegrityData(dateFrom, dateTo, presentInDBnotInCSV, presentInCSVnotInDB, "Additional IDocs Present in CSV,Additional IDocs Present in DB");
+		return new ProductIntegrityData(dateFrom, dateTo, presentInDBnotInCSV, presentInCSVnotInDB, "Completed");
 
 	}
+
+	public static ProductIntegrityData getProductIntegrityDataStarted() {
+		final String fromDateStr = "28-05-2018";
+		final String toDateStr = "29-05-2018";
+		final DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd-MM-yyyy");
+		final LocalDate dateFrom = LocalDate.parse(fromDateStr, formatter);
+		final LocalDate dateTo = LocalDate.parse(toDateStr, formatter);
+		List<String> presentInCSVnotInDB = new ArrayList<String>();
+		List<String> presentInDBnotInCSV = new ArrayList<String>();
+		return new ProductIntegrityData(dateFrom, dateTo, presentInDBnotInCSV, presentInCSVnotInDB, "Started");
+
+	}
+
 
 
 	public static List<ProductIntegrityData> getProductIntegrityDataList() {
