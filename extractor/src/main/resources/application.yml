@@ -37,6 +37,8 @@ kafka:
 
 eventhub:
   sendEvents: true
+  statusChangeUpdateEvents: true
+  attributeChangeUpdateEvents: false
   sasKeyName: es
   storageAccountName: es-dev-eventhub
   nameSpaceName: es-eventhub
