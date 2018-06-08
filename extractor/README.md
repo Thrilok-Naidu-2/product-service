@@ -56,8 +56,6 @@ Has 4 types:
 - Secondary Size
 - Special Atttributes (we ignore these at the moment)
 
-### Data
-
 ### MQ Messages
 
 The production messages are backed up in blob store and can be downloaded from there.
@@ -65,6 +63,8 @@ The production messages are backed up in blob store and can be downloaded from t
 When downloaded, launching the `extractor/script/processMessages.sh` script from the directory where the files are stored can help to identify the different type of messages and format them to be more readable.
 
 Note: at the time of writing there are 2 MQ messages for each type, but those are semantically the same, so either can be used. This duplication is considered to be a middleware bug and should be resolved later.
+
+### Data
 
 #### Useful Queries
 
@@ -78,4 +78,37 @@ Finding duplicate rangeCode - sizeIndex pairs:
 ```
 db.getCollection('ProductPrimarySize').aggregate([{$unwind : "$ranges"}, {$unwind : "$ranges.sizes"}, {$group : {_id : {rangeCode : "$ranges.rangeCode", index : "$ranges.sizes.index"}, count : {$sum : 1}}}, {$sort : {count : -1}}, {$match : {count : {$gt : 1}}}])
 db.getCollection('ProductSecondarySize').aggregate([{$unwind : "$ranges"}, {$unwind : "$ranges.sizes"}, {$group : {_id : {rangeCode : "$ranges.rangeCode", index : "$ranges.sizes.index"}, count : {$sum : 1}}}, {$sort : {count : -1}}, {$match : {count : {$gt : 1}}}])
+```
+
+## I0022 Reconciliation
+
+Not full procedure, just hints that can be helpful.
+
+Creating temporary indexes that help the queries.
+```
+db.Product.createIndex({"legacySize.primarySizeIndex" : 1, "size.primarySizeDesc" : 1}, {background : true})
+db.Product.createIndex({"legacySize.primarySizeIndex" : 1, "size.primarySizePosition" : 1}, {background : true})
+db.Product.createIndex({"legacySize.secondarySizeIndex" : 1, "size.secondarySizeDesc" : 1}, {background : true})
+db.Product.createIndex({"legacySize.secondarySizeIndex" : 1, "size.secondarySizePosition" : 1}, {background : true})
+```
+
+Checking all Product fields, that should be set, are set to I0022 mapped data. The results for these queries should be `0`.
+```
+db.Product.find({"legacySize.primarySizeIndex" : {$exists : true}, "size.primarySizeDesc" : {$exists : false}}).count()
+db.Product.find({"legacySize.primarySizeIndex" : {$exists : true}, "size.primarySizeDesc" : "NotDefined"}).count()
+db.Product.find({"legacySize.primarySizeIndex" : {$exists : true}, "size.primarySizePosition" : {$exists : false}}).count()
+db.Product.find({"legacySize.primarySizeIndex" : {$exists : true}, "size.primarySizePosition" : -1}).count()
+
+db.Product.find({"legacySize.secondarySizeIndex" : {$exists : true}, "size.secondarySizeDesc" : {$exists : false}}).count()
+db.Product.find({"legacySize.secondarySizeIndex" : {$exists : true}, "size.secondarySizeDesc" : "NotDefined"}).count()
+db.Product.find({"legacySize.secondarySizeIndex" : {$exists : true}, "size.secondarySizePosition" : {$exists : false}}).count()
+db.Product.find({"legacySize.secondarySizeIndex" : {$exists : true}, "size.secondarySizePosition" : -1}).count()
+```
+
+Dropping temporary indexes.
+```
+db.Product.dropIndex({"legacySize.primarySizeIndex" : 1, "size.primarySizeDesc" : 1})
+db.Product.dropIndex({"legacySize.primarySizeIndex" : 1, "size.primarySizePosition" : 1})
+db.Product.dropIndex({"legacySize.secondarySizeIndex" : 1, "size.secondarySizeDesc" : 1})
+db.Product.dropIndex({"legacySize.secondarySizeIndex" : 1, "size.secondarySizePosition" : 1})
 ```
