@@ -24,7 +24,7 @@ public class ParserUtils {
     }
 
     private static List<I0016Message.Article> getArticlesFromArticleHeader(final I0016Message.ArticleHeader header) {
-        final List<I0016Message.Article> articles = header.getArticle();
+        final List<I0016Message.Article> articles = header.getArticles();
         return notEmptyCollection(articles) ? articles : Collections.emptyList();
     }
 
@@ -51,8 +51,12 @@ public class ParserUtils {
         return article.getArticleNo() != null && article.getArticleNo().matches("\\d+");
     }
 
-    private static boolean articleShouldBeSavedByCreationStatus(final I0016Message.Article article) {
+    public static boolean articleShouldBeSavedByCreationStatus(final I0016Message.Article article) {
         return ProductConstants.STATUS_CODES_AVAILABLE.contains(article.getCreationStatus());
+    }
+
+    public static boolean articleShouldBeDeletedByStatus(final I0016Message.Article article) {
+        return ProductConstants.STATUS_CODES_DELETE.contains(article.getCreationStatus());
     }
 
     private static boolean articleShouldBeSavedByInternationalArticleNumber(final I0016Message.Article article) {
@@ -68,8 +72,8 @@ public class ParserUtils {
     private static boolean i0016MessageNotEmpty(final I0016Message message) {
         return message.getPayload() != null
                 && message.getPayload().getArticleHeader() != null
-                && message.getPayload().getArticleHeader().getArticle() != null
-                && message.getPayload().getArticleHeader().getArticle().size() > 0;
+                && message.getPayload().getArticleHeader().getArticles() != null
+                && message.getPayload().getArticleHeader().getArticles().size() > 0;
     }
 
 }
