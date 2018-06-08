@@ -192,6 +192,10 @@ public class Product {
     @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
     private List<BillOfMaterial> boms;
 
+    @JsonProperty
+    @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
+    private List<ProductHierarchy> productHierarchies;
+
     public ProductEnums.BaseTradeItemFormat getBaseTradeItemFormat() {
         return baseTradeItemFormat;
     }
@@ -464,6 +468,14 @@ public class Product {
         this.boms = boms;
     }
 
+    public List<ProductHierarchy> getProductHierarchies() {
+        return productHierarchies;
+    }
+
+    public void setProductHierarchies(List<ProductHierarchy> productHierarchies) {
+        this.productHierarchies = productHierarchies;
+    }
+
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;
@@ -511,6 +523,7 @@ public class Product {
                 .append(properties, product.properties)
                 .append(hierarchies, product.hierarchies)
                 .append(boms, product.boms)
+                .append(productHierarchies, product.productHierarchies)
                 .isEquals();
     }
 
@@ -555,6 +568,7 @@ public class Product {
                 .append(properties)
                 .append(hierarchies)
                 .append(boms)
+                .append(productHierarchies)
                 .toHashCode();
     }
 
@@ -599,6 +613,7 @@ public class Product {
                 .append("properties", properties)
                 .append("hierarchies", hierarchies)
                 .append("boms", boms)
+                .append("productHierarchies", productHierarchies)
                 .toString();
     }
 
