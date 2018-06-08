@@ -55,7 +55,8 @@ import java.util.List;
         "freshChilled",
         "suspendedDate",
         "suppliers",
-        "properties"
+        "properties",
+        "productHierarchies"
         })
 @Document(collection = "#{applicationConfig.getCollectionName()}")
 public class Product {
