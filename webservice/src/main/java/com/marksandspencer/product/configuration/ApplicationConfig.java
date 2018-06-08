@@ -27,9 +27,6 @@ import org.springframework.web.method.support.HandlerMethodArgumentResolver;
 import org.springframework.web.servlet.config.annotation.EnableWebMvc;
 import org.springframework.web.servlet.config.annotation.ResourceHandlerRegistry;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurerAdapter;
-import org.thymeleaf.spring4.SpringTemplateEngine;
-import org.thymeleaf.spring4.view.ThymeleafViewResolver;
-import org.thymeleaf.templateresolver.ClassLoaderTemplateResolver;
 
 import java.util.Collection;
 import java.util.List;
@@ -47,7 +44,7 @@ public class ApplicationConfig extends WebMvcConfigurerAdapter {
 	 */
 	@Value("${spring.data.mongodb.collectionName}")
 	private String collectionName;
-
+	
 	@Value("${spring.data.mongodb.maxConnectionIdleTimeInMs}")
 	private String maxConnectionIdleTimeInMs;
 
@@ -82,29 +79,6 @@ public class ApplicationConfig extends WebMvcConfigurerAdapter {
 		} else {
 			return MongoClientOptions.builder().sslEnabled(false).maxConnectionIdleTime(Integer.parseInt(maxConnectionIdleTimeInMs)).build();
 		}
-	}
-
-	@Bean(name = "templateResolver")
-	public ClassLoaderTemplateResolver getTemplateResolver() {
-		final ClassLoaderTemplateResolver templateResolver = new ClassLoaderTemplateResolver();
-		//templateResolver.setPrefix("WEB-INF/views/");
-		templateResolver.setSuffix(".html");
-		templateResolver.setTemplateMode("HTML5");
-		return templateResolver;
-	}
-
-	@Bean(name = "templateEngine")
-	public SpringTemplateEngine getTemplateEngine() {
-		final SpringTemplateEngine templateEngine = new SpringTemplateEngine();
-		templateEngine.setTemplateResolver(getTemplateResolver());
-		return templateEngine;
-	}
-
-	@Bean(name = "viewResolver")
-	public ThymeleafViewResolver getViewResolver() {
-		final ThymeleafViewResolver viewResolver = new ThymeleafViewResolver();
-		viewResolver.setTemplateEngine(getTemplateEngine());
-		return viewResolver;
 	}
 
 	@Bean

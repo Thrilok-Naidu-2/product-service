@@ -11,6 +11,7 @@ import java.util.stream.Collectors;
 
 @Component
 public class I0016DeletionParser {
+
     @Autowired
     private ProductRepository repository;
 

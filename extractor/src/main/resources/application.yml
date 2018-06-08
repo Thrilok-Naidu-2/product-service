@@ -14,9 +14,6 @@ spring:
       database: regDB
       collectionName: Product
       maxConnectionIdleTimeInMs: 1740000
-# Setting our own beans for what Error Controller to use so we don't want the autoconfig to run
-  autoconfigure:
-    exclude: com.marksandspencer.logging.LoggingAutoConfiguration
   aop:
     # We want output names of classes rather than the name of the proxy class
     proxy-target-class: true
@@ -107,13 +104,12 @@ spring:
       database: stage-es-0001
       authentication-database: admin
       collectionName: Product_v3_06
-      packCollectionName: ProductPack_2
 security:
   azureConn: true
 
 
 kafka:
-  bootstrap-server: dev-eun-kafka-pip-0001.northeurope.cloudapp.azure.com:9092
+  bootstrap-server: dev-eun-kafka-pip-0001.northeurope.cloudapp.azure.com:9092, dev-eun-kafka-pip-0002.northeurope.cloudapp.azure.com:9092, dev-eun-kafka-pip-0003.northeurope.cloudapp.azure.com:9092
   timeout: 10000
   topic: I0016
   group: stage_productextractor_05
@@ -144,7 +140,7 @@ security:
   azureConn: true
 
 kafka:
-  bootstrap-server: dev-eun-kafka-pip-0001.northeurope.cloudapp.azure.com:9092
+  bootstrap-server: dev-eun-kafka-pip-0001.northeurope.cloudapp.azure.com:9092, dev-eun-kafka-pip-0002.northeurope.cloudapp.azure.com:9092, dev-eun-kafka-pip-0003.northeurope.cloudapp.azure.com:9092
   timeout: 10000
   topic: I0016_dev
   group: dev_productextractor_07

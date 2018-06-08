@@ -157,14 +157,14 @@ public class I0016ValidateParserTest {
 	@Test
 	public void testValidProductMissingRequiredProdShortDescAttrs() throws IOException, ProcessingException {
         final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
-        final I0016Message.Uom uom = sapMessage.getPayload().getArticleHeader().getArticle().get(0).getUomList().get(0);
+        final I0016Message.Uom uom = sapMessage.getPayload().getArticleHeader().getArticles().get(0).getUomList().get(0);
 
         final I0016Message.UoMArtText uomArtText = new I0016Message.UoMArtText();
         // Has to be non null to be processed
         uomArtText.setUoMArticleDesc("");
         uomArtText.setTextId("02");
         uom.setUoMArtText(uomArtText);
-        sapMessage.getPayload().getArticleHeader().getArticle().get(0).setUomList(Collections.singletonList(uom));
+        sapMessage.getPayload().getArticleHeader().getArticles().get(0).setUomList(Collections.singletonList(uom));
 
         final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
         assertEquals(1, resultProductList.size());
