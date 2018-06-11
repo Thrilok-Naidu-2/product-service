@@ -36,9 +36,6 @@ public interface ProductRepository extends MongoRepository<Product, String>, Pro
 	@Query(value = "{?0 : {$in : ?1}, ?2: {$eq : ?3}, ?4: {$eq : ?5}}")
 	Page<Product> findByFilteredAttributeIn(Pageable pageable, String attribute, List<String> values, String filterAttribute, String filterValue, String filterAttribute2, String filterValue2);
 
-	@Query(value = "{?0 : {$in : ?1}, ?2: {$eq : ?3}, ?4: {$eq : ?5}, ?6: {$eq : ?7}}")
-	Page<Product> findByFilteredAttributeIn(Pageable pageable, String attribute, List<String> values, String filterAttribute, String filterValue, String filterAttribute2, String filterValue2, String filterAttribute3, String filterValue3);
-
 	@Query(value = "{?0 : {$in : ?1}, ?2: {$eq : ?3}, ?4: {$eq : ?5}}")
 	List<Product> findByFilteredAttributeIn(String attribute, List<String> values, String filterAttribute, String filterValue, String filterAttribute2, String filterValue2);
 
@@ -48,6 +45,18 @@ public interface ProductRepository extends MongoRepository<Product, String>, Pro
 	@Query(value = "{?0 : {$in : ?1}, ?2: {$eq : ?3}}")
 	List<Product> findByFilteredAttributeIn(String attribute, List<String> values, String filterAttribute, String filterValue);
 
+	@Query(value = "{?0:{ $elemMatch: { barcodes.upc: {$in : ?1} } }, ?2: {$eq : ?3}, ?4: {$eq : ?5}, ?6: {$eq : ?7}}")
+	List<Product> findByBarcodeStrokeColourCodeAndRM(String version, List<String> values, String filterAttribute, String filterValue, String filterAttribute2, String filterValue2, String filterAttribute3, String filterValue3);
+
+	@Query(value = "{?0:{ $elemMatch: { ?1: {$in : ?2} } }, ?3: {$eq : ?4}, ?5: {$eq : ?6}, ?7: {$eq : ?8}}")
+	List<Product> findByAll(String version, String barcodeType, List<String> values, String filterAttribute, String filterValue, String filterAttribute2, String filterValue2, String filterAttribute3, String filterValue3);
+
+	@Query(value = "{?0:{ $elemMatch: { ?1: {$in : ?2} } }, ?3: {$eq : ?4}, ?5: {$eq : ?6}}")
+	List<Product> findByBarcodeAndFilteredAttributeIn(String version, String barcodeType, List<String> values, String filterAttribute, String filterValue, String filterAttribute2, String filterValue2);
+
+	@Query(value = "{?0:{ $elemMatch: { ?1: {$in : ?2} } }}")
+	List<Product> findByBarcodeAndFilteredAttributeIn(String version, String barcodeType, List<String> values);
+
 	/**
 	 * Get a list of products from a list of barcodes.
 	 *
@@ -55,59 +64,40 @@ public interface ProductRepository extends MongoRepository<Product, String>, Pro
 	 * 		list of barcodes to search for
 	 * @return list of products that contain the barcodes
 	 */
-	@Query(value = "{ ?0: { $in: ?1 } }")
-	List<Product> findByBarcodeIn(String barCodeType, List<String> barcodes);
+	@Query(value = "{?0:{ $elemMatch: { ?1: {$in : ?2} } }}")
+	List<Product> findByBarcodeIn(String version, String barcodeType, List<String> barcodes);
 
-	@Query(value = "{ ?0: ?1 }")
-	Product findProductByBarcode(String barCodeType, String barcode);
+	@Query(value = "{ version.barcodes.upc: ?0 }")
+	Product findProductByBarcode(String barcode);
 
-	@Query(value = "{ ?0: ?1, status:  {$regex: ?2, $options: 'i'}}")
-	Product findProductByBarcodeAndStatus(String barCodeType, String barcode, String status);
+	@Query(value = "{ ?0:{ $elemMatch: { barcodes.upc: ?1 } }, status:  {$regex: ?2, $options: 'i'}}")
+	Product findProductByBarcodeAndStatus(String version, String barcode, String status);
 
-	/**
-	 * Get a list of products that match a barcode and the stroke passed.
-	 *
-	 * @param barcodes
-	 * 		a list of barcodes to search for
-	 * @param stroke
-	 * 		the stroke to filter by
-	 * @return products that match barcode and stroke
-	 */
-	@Query(value = "{ ?0: { $in: ?1 }, strokeNumber: { $eq: ?2 } }")
-	List<Product> findByBarcodeInAndStrokeNumber(String barCodeType, List<String> barcodes, String stroke);
+	@Query(value = "{ ?0:{ $elemMatch: {?1: ?2 } } }")
+	Product findProductByBarcodeAndType(String version, String barCodeType, String barcode);
 
-	/**
-	 * Get a list of products that match a barcode and the colourCode passed.
-	 * NOTE: the colourCode is regex due to dodgy codes in the MongoDB. Expect this to be fixed, see ticket MFS-344
-	 *
-	 * @param barcodes
-	 * 		a list of barcodes to search for
-	 * @param colourCode
-	 * 		the colourCode to filter by
-	 * @return products that match barcode and stroke
-	 */
-	@Query(value = "{ ?0: { $in: ?1 }, colourCode: { $eq: ?2 } }")
-	List<Product> findByBarcodeInAndColourCode(String barCodeType, List<String> barcodes, String colourCode);
+	@Query(value = "{ ?0:{ $elemMatch: {?1: ?2 } } , status:{$regex: ?3, $options: 'i'} }")
+	Product findProductByBarcodeAndStatusAndType(String version, String barCodeType, String barcode, String status);
 
-	/**
-	 * Get a list of products that match a barcode and the stroke and the colourCode passed.
-	 * NOTE: the colourCode is regex due to dodgy codes in the MongoDB. Expect this to be fixed, see ticket MFS-344
-	 *
-	 * @param barcodes
-	 * 		a list of barcodes to search for
-	 * @param stroke
-	 * 		the stroke to filter by
-	 * @param colourCode
-	 * 		the colourCode to filter by
-	 * @return products that match barcode and stroke
-	 */
-	@Query(value = "{ ?0: { $in: ?1 }, strokeNumber: { $eq: ?2 }, colourCode: { $eq: ?3} }")
-	List<Product> findByBarcodeInAndStrokeNumberAndColourCode(String barCodeType, List<String> barcodes, String stroke, String colourCode);
+	@Query(value = "{?0:{ $elemMatch: { barcodes.upc: {$in : ?1} } }, ?2: { $eq: ?3 }, ?4: { $eq: ?5} }")
+	List<Product> findByBarcodeInAndTwoFilters(String version, List<String> values, String filterAttribute, String filterValue, String filterAttribute2, String filterValue2);
+
+	@Query(value = "{ ?0:{ $elemMatch: { ?1: {$in : ?2} } }, strokeNumber: { $eq: ?3 } }")
+	List<Product> findByBarcodeInAndStrokeNumberAndBarcodeType(String version, String barcodeType, List<String> barcodes, String stroke);
+
+	@Query(value = "{ ?0:{ $elemMatch: { ?1: {$in : ?2} } }, outletProduct: { $eq: ?3 } }")
+	List<Product> findByBarcodeInBarcodeTypeAndReplenishmentMethod(String version, String barcodeType, List<String> barcodes, String replenishment);
+
+	@Query(value = "{ ?0:{ $elemMatch: { ?1: {$in : ?2} } }, colourCode: { $eq: ?3 } }")
+	List<Product> findByBarcodeInAndColourCodeAndBarcodeType(String version, String barcodeType, List<String> barcodes, String colourCode);
 
 	List<Product> findByProductIdInAndStrokeNumberAndColourCode(List<String> productIds, String stroke, String colourCode);
 
 	List<Product> findByProductIdInAndStrokeNumber(List<String> productIds, String stroke);
 
 	List<Product> findByProductIdInAndColourCode(List<String> productIds, String colourCode);
+
+	@Query(value = "{?0:{ $elemMatch: { barcodes.upc: {$in : ?1} } }, ?2: {$eq : ?3}}")
+	List<Product> findByBarcodeInAndOneFilter(String version, List<String> values, String filterAttribute, String filterValue);
 
 }

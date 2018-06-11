@@ -528,4 +528,52 @@ public class ProductEnums {
 			return value;
 		}
 	}
+
+	@JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
+	public enum Barcodes {
+		UPC("upc"),
+		SHORTCODE("shortCode"),
+		EAN13("ean13"),
+		EAN8("ean8");
+		private String value;
+
+		private static final Map<String, Barcodes> CONSTANTS = new HashMap<String, Barcodes>();
+
+		static {
+			for (Barcodes c : values()) {
+				CONSTANTS.put(c.value, c);
+			}
+		}
+
+		Barcodes(final String value) {
+			this.value = value;
+		}
+
+		/**
+		 * Map the string values of BoxedHanging types to the enum.
+		 *
+		 * @param value
+		 * 		string name of the state
+		 * @return State enum matching the BoxedHanging type
+		 */
+		@JsonCreator
+		public static Barcodes fromValue(final String value) {
+			final Barcodes constant = CONSTANTS.get(value);
+			if (constant == null) {
+				throw new IllegalArgumentException(value);
+			} else {
+				return constant;
+			}
+		}
+
+		@JsonValue
+		public String value() {
+			return value;
+		}
+
+		@Override
+		public String toString() {
+			return value;
+		}
+	}
 }

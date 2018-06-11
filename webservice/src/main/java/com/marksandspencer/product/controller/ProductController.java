@@ -75,8 +75,8 @@ public class ProductController {
 			@ApiImplicitParam(name = "sort", allowMultiple = true, dataType = "string", paramType = "query",
 					value = "Sorting criteria in the format: property(,asc|desc). "
 							+ "Default sort order is ascending. "
-							+ "Multiple sort criteria are supported.")
-	})
+							+ "Multiple sort criteria are supported.")})
+
 	public ResponseEntity<ProductList> getAllProducts(final Pageable pageable) {
 		return new ResponseEntity(new ProductList((PageImpl<ProductListing>) productService.getProductsListings(pageable)),  HttpStatus.OK);
 	}
@@ -217,7 +217,7 @@ public class ProductController {
 	@RequestMapping(value = "/v1/details/barcodes", method = RequestMethod.POST , consumes = {"application/json"})
 	public ResponseEntity<ProductsList> getProductsByBarcodes(@Valid @RequestBody final BarcodesListWrapper barcodes, @RequestParam(required = false, value = "stroke", defaultValue = "") final String stroke, @RequestParam(required = false,
 			value = "colourCode", defaultValue = "") final String colourCode, @RequestParam(required = false, value = "replenishmentMethod", defaultValue = "") final String replenishmentMethod,
-															  @RequestParam(required = false, value = "barcodeType") final String barCodeType) {
+															  @RequestParam(required = false, value = "barcodeType",  defaultValue = "") final String barCodeType) {
 		validateSearchRequest(schemaBarcodesRequestPath, barcodes);
 		return new ResponseEntity<>(new ProductsList(productService.getProductsByBarcodesFilterStrokeColourCodeAndReplenishmentMethod(barcodes.getBarcode(), stroke, colourCode, convertReplenishmentMethod(replenishmentMethod), barCodeType)), HttpStatus.OK);
 	}

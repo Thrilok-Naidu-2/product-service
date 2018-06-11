@@ -87,6 +87,7 @@ public class ProductRepositoryImpl implements ProductRepositoryGrouping, Product
     public Page<Product> findByParamsMatchRegex(String productIdRegex, String descriptionRegex, String barcodeRegex, String strokeNumberRegex, String colourCodeRegex, String assortmentListTypeRegex, String statusRegex, Pageable pageable) {
         Criteria criteria = new Criteria();
 
+        System.out.println("BARCODE REGEX........" + barcodeRegex);
         if (isNotEmpty(productIdRegex)) {
             criteria = criteria.and(PRODUCT_FIELD_ID).regex(productIdRegex);
         }
@@ -96,7 +97,7 @@ public class ProductRepositoryImpl implements ProductRepositoryGrouping, Product
         }
 
         if (isNotEmpty(barcodeRegex)) {
-            criteria = criteria.and(PRODUCT_FIELD_BARCODES_UPC).regex(barcodeRegex);
+            criteria = criteria.and(PRODUCT_FIELD_BARCODES_UPC).and(PRODUCT_FIELD_BARCODES_UPC).regex(barcodeRegex);
         }
 
         if (isNotEmpty(strokeNumberRegex)) {
