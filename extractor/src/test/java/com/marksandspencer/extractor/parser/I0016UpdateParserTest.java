@@ -2196,7 +2196,7 @@ public class I0016UpdateParserTest {
 	@Test()
 	public void shouldNotSetProductHierarchiesIfEmpty() {
 		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
-		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setHierarchyLevel(null);
+		sapMessage.getPayload().getArticleHeader().getArticles().get(0).setHierarchyLevel(null);
 		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
 		assertNull(resultProductList.get(0).getProductHierarchies());
 	}
@@ -2204,14 +2204,14 @@ public class I0016UpdateParserTest {
 	@Test
 	public void shouldNotSetProductHierarchiesIfHierarchyIdIsNotMS() {
 		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
-		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setHierarchyLevel(null);
+		sapMessage.getPayload().getArticleHeader().getArticles().get(0).setHierarchyLevel(null);
 		final List<I0016Message.HierarchyLevel> hierarchyLevels = new ArrayList<>();
 		I0016Message.HierarchyLevel hierarchyLevel8 = new I0016Message.HierarchyLevel();
 		hierarchyLevel8.setHierarchyNode("G8-T0441V");
 		hierarchyLevel8.setHierarchyLevel(HIERARCHY_LEVEL);
 		hierarchyLevel8.setHierarchyID("MS1");
 		hierarchyLevel8.setHierarchyNodeDesc("PANASONIC");
-		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setHierarchyLevel(asList(hierarchyLevel8));
+		sapMessage.getPayload().getArticleHeader().getArticles().get(0).setHierarchyLevel(asList(hierarchyLevel8));
 		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
 		assertNull(resultProductList.get(0).getProductHierarchies());
 	}
