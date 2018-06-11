@@ -19,100 +19,100 @@ import java.util.List;
 @Component
 public class ProductUpdateHandler {
 
-    private final Logger logger = LoggerFactory.getLogger(this.getClass());
+	private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
-    @Value("${eventhub.sendEvents}")
-    private boolean sendEvents;
+	@Value("${eventhub.sendEvents}")
+	private boolean sendEvents;
 
-    @Autowired
-    private ProductRepository productRepository;
+	@Autowired
+	private ProductRepository productRepository;
 
-    @Autowired
-    private ProductEventHandler productEventHandler;
+	@Autowired
+	private ProductEventHandler productEventHandler;
 
-    @Autowired
-    private I0016UpdateParser i0016UpdateParser;
+	@Autowired
+	private I0016UpdateParser i0016UpdateParser;
 
-    public void processMessage(final I0016Message message) {
-        //Splitting the logic to process Product and Product Pack from the IOO16Message and have it saved in their corresponding collection
-        final List<Product> products = getProductsFromMessage(message);
-        products.forEach(this::processProduct);
-    }
+	public void processMessage(final I0016Message message) {
+		final List<Product> products = getProductsFromMessage(message);
+		products.forEach(this::processProduct);
+	}
 
-    private List<Product> getProductsFromMessage(final I0016Message message) {
-        List<Product> products = Collections.emptyList();
-        try {
-            products = i0016UpdateParser.parseMessage(message);
-            logger.info("Successfully parsed record for saving");
-        } catch (Exception e) {
-            logger.error("Unsuccessfully parsed record for saving", e);
-        }
-        return products;
-    }
+	private List<Product> getProductsFromMessage(final I0016Message message) {
+		List<Product> products = Collections.emptyList();
 
-    private void processProduct(final Product product) {
-        MDC.put(ProductLoggingConstants.LOGGING_FIELD_PRODUCTID, product.getProductId());
-        try {
-            final Product existingProduct = productRepository.findByProductId(product.getProductId());
-            if (productIsMoreRecentOrSameAsProduct(product, existingProduct)) {
-                saveProduct(product, existingProduct);
-            } else {
-                logger.info("Product not most recent Ignoring");
-            }
-        } finally {
-            MDC.remove(ProductLoggingConstants.LOGGING_FIELD_PRODUCTID);
-        }
-    }
+		try {
+			products = i0016UpdateParser.parseMessage(message);
+			logger.info("Successfully parsed record for saving");
+		} catch (Exception e) {
+			logger.error("Unsuccessfully parsed record for saving", e);
+		}
+		return products;
+	}
 
-    private boolean productIsMoreRecentOrSameAsProduct(final Product product, final Product comparisonProduct) {
-        if (comparisonProduct == null) {
-            return true;
-        }
-        final Instant productCreationTimestamp = product.getLastUpdatedSource();
-        final Instant comparisonProductCreationTimestamp = comparisonProduct.getLastUpdatedSource();
-        final int cmp = productCreationTimestamp.compareTo(comparisonProductCreationTimestamp);
-        if (cmp == 0 ) {
-            logger.info("Duplicate product");
-        }
-        return comparisonProductCreationTimestamp == null || (productCreationTimestamp != null
-                && cmp >= 0 );
-    }
+	private void processProduct(final Product product) {
+		MDC.put(ProductLoggingConstants.LOGGING_FIELD_PRODUCTID, product.getProductId());
+		try {
+			final Product existingProduct = productRepository.findByProductId(product.getProductId());
+			if (productIsMoreRecentOrSameAsProduct(product, existingProduct)) {
+				saveProduct(product, existingProduct);
+			} else {
+				logger.info("Product not most recent Ignoring");
+			}
+		} finally {
+			MDC.remove(ProductLoggingConstants.LOGGING_FIELD_PRODUCTID);
+		}
+	}
 
-    protected void saveProduct(final Product product, final Product existingProduct) {
-        if (existingProduct != null) {
-            logger.info("Product exists in database and will be updated");
-        }
-        saveProduct(product);
-        if (existingProduct != null && sendEvents) {
-            productEventHandler.process(product, existingProduct);
-        }
-    }
+	private boolean productIsMoreRecentOrSameAsProduct(final Product product, final Product comparisonProduct) {
+		if (comparisonProduct == null) {
+			return true;
+		}
+		final Instant productCreationTimestamp = product.getLastUpdatedSource();
+		final Instant comparisonProductCreationTimestamp = comparisonProduct.getLastUpdatedSource();
+		final int cmp = productCreationTimestamp.compareTo(comparisonProductCreationTimestamp);
+		if (cmp == 0) {
+			logger.info("Duplicate product");
+		}
+		return comparisonProductCreationTimestamp == null || (productCreationTimestamp != null
+				&& cmp >= 0);
+	}
 
-    private void saveProduct(final Product product) {
-        try {
-            productRepository.save(product);
-            logger.info("Product saved successfully");
-        } catch (Exception e) {
-            logger.error("Product could not be saved", e);
-        }
-    }
+	protected void saveProduct(final Product product, final Product existingProduct) {
+		if (existingProduct != null) {
+			logger.info("Product exists in database and will be updated");
+		}
+		saveProduct(product);
+		if (sendEvents) {
+			productEventHandler.process(product, existingProduct);
+		}
+	}
 
-    public ProductRepository getProductRepository() {
-        return productRepository;
-    }
+	private void saveProduct(final Product product) {
+		try {
+			productRepository.save(product);
+			logger.info("Product saved successfully");
+		} catch (Exception e) {
+			logger.error("Product could not be saved", e);
+		}
+	}
 
-    //TODO - do injection through constructor
-    public void setProductRepository(final ProductRepository productRepository) {
-        this.productRepository = productRepository;
-    }
+	public ProductRepository getProductRepository() {
+		return productRepository;
+	}
 
-    public ProductEventHandler getProductEventHandler() {
-        return productEventHandler;
-    }
+	//TODO - do injection through constructor
+	public void setProductRepository(final ProductRepository productRepository) {
+		this.productRepository = productRepository;
+	}
 
-    //TODO - do injection through constructor
-    public void setProductEventHandler(final ProductEventHandler productEventHandler) {
-        this.productEventHandler = productEventHandler;
-    }
+	public ProductEventHandler getProductEventHandler() {
+		return productEventHandler;
+	}
+
+	//TODO - do injection through constructor
+	public void setProductEventHandler(final ProductEventHandler productEventHandler) {
+		this.productEventHandler = productEventHandler;
+	}
 }
 
