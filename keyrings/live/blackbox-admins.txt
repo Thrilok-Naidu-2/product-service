@@ -15,6 +15,7 @@ john.harvey@mnscorp.net
 liam.smith@mnscorp.net
 michael.george@mnscorp.net
 navaneeth.shenoy@tcs.com
+n.george@tcs.com
 oluwagbemileke.afariogun@mnscorp.net
 renganayaki.k.parathalwar@mnscorp.net
 richard.hammans@mnscorp.net
