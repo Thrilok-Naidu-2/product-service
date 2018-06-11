@@ -101,7 +101,7 @@ public class DownstreamIntegrationTest {
 
 	private static final String CONTRACT_RAML_RESPONSES_PATH = "contract/raml/responses/";
 	
-	private static final String CONTRACT_RAML_RESPONSES_GET_PRODUCT_INTEGRITY_DATA_200_SCHEMA_JSON = CONTRACT_RAML_RESPONSES_PATH + "get-product-integrity-data-200.example.json";
+	private static final String CONTRACT_RAML_RESPONSES_GET_PRODUCT_INTEGRITY_DATA_200_SCHEMA_JSON = CONTRACT_RAML_RESPONSES_PATH + "get-product-integrity-data-200.schema.json";
 
 
 	/**
@@ -178,7 +178,7 @@ public class DownstreamIntegrationTest {
 				.when()
 				.post(path + DATA_INTEGRITY_PATH)
 				.then().statusCode(HttpStatus.SC_OK)
-				.body("status", equalTo("Additional IDocs Present in CSV"));
+				.body("status", equalTo("Completed"));
 	}
 
 	@Test

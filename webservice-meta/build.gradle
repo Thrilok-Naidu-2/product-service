@@ -15,13 +15,11 @@ jar {
 }
 
 dependencies {
-    compile "org.springframework.boot:spring-boot-starter-thymeleaf:1.5.12.RELEASE"
     compile "com.github.fge:json-schema-validator:2.2.6"
     compile "io.springfox:springfox-swagger2:2.5.0"
     compile "io.springfox:springfox-swagger-ui:2.5.0"
     compile "org.apache.tomcat.embed:tomcat-embed-core"
     compile "org.springframework:spring-oxm:4.3.6.RELEASE"
-    compile "com.thoughtworks.xstream:xstream:1.4.9"
     compile "org.javers:javers-core:3.1.0"
     compile "org.apache.httpcomponents:httpclient:4.5.2"
     compile "com.marksandspencer:common-utils:1.0.6"

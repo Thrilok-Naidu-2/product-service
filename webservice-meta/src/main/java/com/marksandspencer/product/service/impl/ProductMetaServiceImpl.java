@@ -7,6 +7,8 @@ import com.marksandspencer.product.helper.DataReconciliationHelper;
 import com.marksandspencer.product.repository.ProductIntegrityDataRepository;
 import com.marksandspencer.product.repository.ProductRepository;
 import com.marksandspencer.product.service.ProductMetaService;
+import org.apache.commons.logging.Log;
+import org.apache.commons.logging.LogFactory;
 import org.springframework.scheduling.annotation.Async;
 import org.springframework.scheduling.annotation.AsyncResult;
 import org.springframework.stereotype.Service;
@@ -18,7 +20,9 @@ import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.concurrent.Future;
+import java.util.concurrent.ExecutorService;
+
+import static java.util.concurrent.Executors.newFixedThreadPool;
 
 @Service
 public class ProductMetaServiceImpl implements ProductMetaService {
@@ -31,6 +35,7 @@ public class ProductMetaServiceImpl implements ProductMetaService {
 
 	private final ProductIntegrityDataRepository productIntegrityDataRepository;
 
+	private final Log logger = LogFactory.getLog(getClass());
 
 	public ProductMetaServiceImpl(final ProductRepository productRepository, final ProductIntegrityDataRepository productIntegrityDataRepository) {
 		this.productRepository = productRepository;
@@ -51,8 +56,10 @@ public class ProductMetaServiceImpl implements ProductMetaService {
 		DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd-MM-yyyy");
 		LocalDate dateFrom = LocalDate.parse(fromDate, formatter);
 		LocalDate dateTo = LocalDate.parse(toDate, formatter);
+		logger.debug("reconcileProductData for " + dateFrom + " - " + dateTo);
 		ProductIntegrityData productIntegrityData = productIntegrityDataRepository.findByFromDateAndToDate(dateFrom, dateTo);
 		if (productIntegrityData != null) {
+			logger.debug("productIntegrityData already present in product admin document for " + dateFrom + " - " + dateTo);
 			return productIntegrityData;
 		}
 		productIntegrityData = new ProductIntegrityData(dateFrom, dateTo, null, null, STARTED);
@@ -70,30 +77,44 @@ public class ProductMetaServiceImpl implements ProductMetaService {
 	}
 
 	@Async
-	public Future<String> startDataIntegrityCheckAsync(ProductIntegrityData productIntegrityData, final MultipartFile multipartFile) {
+	@Override
+	public AsyncResult<ProductIntegrityData> startDataIntegrityCheckAsync(ProductIntegrityData productIntegrityData, final MultipartFile multipartFile) {
 		try {
 			List<String> sourceTransactionIds = new ArrayList<String>();
 			List<String> presentInCsvNotInDb = new ArrayList<String>();
 			List<String> presentInDbNotInCsv = new ArrayList<String>();
-			List<String> iDocNumberList = DataReconciliationHelper.getCSVContents(multipartFile);
-			iDocNumberList.sort(null);
-			List<SourceTransactionIds> productsList = productRepository.findSourceTransactionIdsBetweenDates(productIntegrityData.getFromDate(), productIntegrityData.getToDate());
-			productsList.forEach(product -> {
-				sourceTransactionIds.add(product.getSourceTransactionId());
+
+			final ExecutorService executor = newFixedThreadPool(10);
+			executor.execute(() -> {
+				try {
+					compareData(productIntegrityData, multipartFile, sourceTransactionIds, presentInCsvNotInDb, presentInDbNotInCsv);
+				} catch (IOException e) {
+					logger.error("exception occured while running comparison " + e.getMessage());
+				}
 			});
 
-			DataReconciliationHelper.compareSortedLists(
-					iDocNumberList, sourceTransactionIds,
-					presentInCsvNotInDb, presentInDbNotInCsv);
-			productIntegrityData.setAdditionalIDocsInCSV(presentInCsvNotInDb);
-			productIntegrityData.setAdditionalIDocsInDB(presentInDbNotInCsv);
-			productIntegrityData.setStatus(COMPLETED);
-			productIntegrityDataRepository.save(productIntegrityData);
 		} catch (Throwable throwable) {
 			productIntegrityDataRepository.delete(productIntegrityData);
+			logger.error("exception occured while executing threads " + throwable.getMessage());
 		}
-		return new AsyncResult<>("");
+		return new AsyncResult<ProductIntegrityData>(productIntegrityData);
 	}
 
+	private void compareData(final ProductIntegrityData productIntegrityData, final MultipartFile multipartFile, final List<String> sourceTransactionIds, final List<String> presentInCsvNotInDb, final List<String> presentInDbNotInCsv) throws IOException {
+		List<String> iDocNumberList = DataReconciliationHelper.getCSVContents(multipartFile);
+		iDocNumberList.sort(null);
+		List<SourceTransactionIds> productsList = productRepository.findSourceTransactionIdsBetweenDates(productIntegrityData.getFromDate(), productIntegrityData.getToDate());
+		productsList.forEach(product -> {
+			sourceTransactionIds.add(product.getSourceTransactionId());
+		});
+
+		DataReconciliationHelper.compareSortedLists(
+				iDocNumberList, sourceTransactionIds,
+				presentInCsvNotInDb, presentInDbNotInCsv);
+		productIntegrityData.setAdditionalIDocsInCSV(presentInCsvNotInDb);
+		productIntegrityData.setAdditionalIDocsInDB(presentInDbNotInCsv);
+		productIntegrityData.setStatus(COMPLETED);
+		productIntegrityDataRepository.save(productIntegrityData);
+	}
 }
 

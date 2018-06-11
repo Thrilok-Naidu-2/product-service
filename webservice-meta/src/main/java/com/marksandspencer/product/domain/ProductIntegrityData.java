@@ -2,6 +2,11 @@ package com.marksandspencer.product.domain;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.marksandspencer.utils.json.serializer.CustomLocalDateIsoDeserializer;
+import com.marksandspencer.utils.json.serializer.CustomLocalDateIsoSerializer;
+import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.mapping.Document;
 
 import java.time.LocalDate;
@@ -11,10 +16,19 @@ import java.util.List;
 @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
 public class ProductIntegrityData {
 
+
 	@JsonProperty
+	@Id
+	private String id;
+
+	@JsonProperty
+	@JsonSerialize(using = CustomLocalDateIsoSerializer.class)
+	@JsonDeserialize(using = CustomLocalDateIsoDeserializer.class)
 	private LocalDate fromDate;
 
 	@JsonProperty
+	@JsonSerialize(using = CustomLocalDateIsoSerializer.class)
+	@JsonDeserialize(using = CustomLocalDateIsoDeserializer.class)
 	private LocalDate toDate;
 
 	@JsonProperty
@@ -27,60 +41,25 @@ public class ProductIntegrityData {
 	private String status;
 
 	@JsonProperty
+	@JsonSerialize(using = CustomLocalDateIsoSerializer.class)
+	@JsonDeserialize(using = CustomLocalDateIsoDeserializer.class)
 	private LocalDate lastUpdated;
 
-	@Override
-	public boolean equals(final Object o) {
-		if (this == o) {
-			return true;
-		}
-		if (o == null || getClass() != o.getClass()) {
-			return false;
-		}
-
-		final ProductIntegrityData that = (ProductIntegrityData) o;
-
-		if (!fromDate.equals(that.fromDate)) {
-			return false;
-		}
-		if (!toDate.equals(that.toDate)) {
-			return false;
-		}
-		if (!additionalIDocsInCSV.equals(that.additionalIDocsInCSV)) {
-			return false;
-		}
-		if (!additionalIDocsInDB.equals(that.additionalIDocsInDB)) {
-			return false;
-		}
-		return status.equals(that.status);
+	public String getId() {
+		return id;
 	}
 
-	@Override
-	public int hashCode() {
-		int result = fromDate.hashCode();
-		result = 31 * result + toDate.hashCode();
-		result = 31 * result + additionalIDocsInCSV.hashCode();
-		result = 31 * result + additionalIDocsInDB.hashCode();
-		result = 31 * result + status.hashCode();
-		return result;
+	public void setId(final String id) {
+		this.id = id;
 	}
 
-	@Override
-	public String toString() {
-		return "ProductIntegrityData{"
-				+ "fromDate=" + fromDate
-				+ ", toDate=" + toDate
-				+ ", additionalIDocsInCSV=" + additionalIDocsInCSV
-				+ ", additionalIDocsInDB=" + additionalIDocsInDB
-				+ ", status='" + status + '\''
-				+ '}';
-	}
 
 	public String getStatus() {
 		return status;
 	}
 
 	public ProductIntegrityData(final LocalDate fromDate, final LocalDate toDate, final List<String> additionalIDocsInCSV, final List<String> additionalIDocsInDB, final String status) {
+		this.id = String.valueOf(System.currentTimeMillis());
 		this.fromDate = fromDate;
 		this.toDate = toDate;
 		this.additionalIDocsInCSV = additionalIDocsInCSV;
@@ -133,4 +112,16 @@ public class ProductIntegrityData {
 		this.lastUpdated = lastUpdated;
 	}
 
+	@Override
+	public String toString() {
+		return "ProductIntegrityData{"
+				+ "id=" + id
+				+ ", fromDate=" + fromDate
+				+ ", toDate=" + toDate
+				+ ", additionalIDocsInCSV=" + additionalIDocsInCSV
+				+ ", additionalIDocsInDB=" + additionalIDocsInDB
+				+ ", status='" + status + '\''
+				+ ", lastUpdated=" + lastUpdated
+				+ '}';
+	}
 }
