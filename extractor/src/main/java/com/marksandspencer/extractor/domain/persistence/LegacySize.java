@@ -10,7 +10,8 @@ public class LegacySize {
 
     private String primarySizeRange;
 
-    private int primarySizeIndex;
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private Integer primarySizeIndex;
     
     private String secondarySizeRange;
 
@@ -19,7 +20,7 @@ public class LegacySize {
     public LegacySize() {
     }
 
-    public LegacySize(final String primarySizeRange, final int primarySizeIndex, final String secondarySizeRange, final Integer secondarySizeIndex) {
+    public LegacySize(final String primarySizeRange, final Integer primarySizeIndex, final String secondarySizeRange, final Integer secondarySizeIndex) {
         this.primarySizeRange = primarySizeRange;
         this.primarySizeIndex = primarySizeIndex;
         this.secondarySizeRange = secondarySizeRange;
@@ -34,11 +35,11 @@ public class LegacySize {
         this.primarySizeRange = primarySizeRange;
     }
 
-    public int getPrimarySizeIndex() {
+    public Integer getPrimarySizeIndex() {
         return primarySizeIndex;
     }
 
-    public void setPrimarySizeIndex(int primarySizeIndex) {
+    public void setPrimarySizeIndex(Integer primarySizeIndex) {
         this.primarySizeIndex = primarySizeIndex;
     }
 

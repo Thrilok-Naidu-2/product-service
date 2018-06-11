@@ -10,7 +10,7 @@ import java.util.List;
 @JsonInclude(JsonInclude.Include.NON_EMPTY)
 public class Version {
 
-    private int version;
+    private Integer version;
 
     private String depth;
 
@@ -26,9 +26,9 @@ public class Version {
 
     private String grossWeight;
 
-    private double unitNetWeight;
+    private Double unitNetWeight;
 
-    private double drainedWeight;
+    private Double drainedWeight;
 
     private String unitsOfWeight;
 
@@ -36,11 +36,11 @@ public class Version {
 
     private ComparativePricing comparativePricing;
 
-    public int getVersion() {
+    public Integer getVersion() {
         return version;
     }
 
-    public void setVersion(int version) {
+    public void setVersion(Integer version) {
         this.version = version;
     }
 
@@ -100,19 +100,19 @@ public class Version {
         this.grossWeight = grossWeight;
     }
 
-    public double getUnitNetWeight() {
+    public Double getUnitNetWeight() {
         return unitNetWeight;
     }
 
-    public void setUnitNetWeight(double unitNetWeight) {
+    public void setUnitNetWeight(Double unitNetWeight) {
         this.unitNetWeight = unitNetWeight;
     }
 
-    public double getDrainedWeight() {
+    public Double getDrainedWeight() {
         return drainedWeight;
     }
 
-    public void setDrainedWeight(double drainedWeight) {
+    public void setDrainedWeight(Double drainedWeight) {
         this.drainedWeight = drainedWeight;
     }
 

@@ -387,11 +387,11 @@ public class MessageProcessingAcceptanceTest {
         LegacySize legacySize = product.getLegacySize();
 
         assertEquals(PRIMARY_SIZE_DESC, size.getPrimarySizeDesc());
-        assertEquals(7, size.getPrimarySizePosition());
+        assertEquals(Integer.valueOf(7), size.getPrimarySizePosition());
         assertEquals(SECONDARY_SIZE_DESC, size.getSecondarySizeDesc());
         assertEquals(Integer.valueOf(8), size.getSecondarySizePosition());
         assertEquals("R2", legacySize.getPrimarySizeRange());
-        assertEquals(2, legacySize.getPrimarySizeIndex());
+        assertEquals(Integer.valueOf(2), legacySize.getPrimarySizeIndex());
         assertEquals("P2", legacySize.getSecondarySizeRange());
         assertEquals(Integer.valueOf(3), legacySize.getSecondarySizeIndex());
     }

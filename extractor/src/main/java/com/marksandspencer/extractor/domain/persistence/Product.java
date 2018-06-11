@@ -983,7 +983,7 @@ public class Product {
         private String primarySizeDesc;
 
         @JsonProperty
-        private int primarySizePosition;
+        private Integer primarySizePosition;
 
         @JsonProperty
         private String secondarySizeDesc;
@@ -994,7 +994,7 @@ public class Product {
         public Size() {
         }
 
-        public Size(final String primarySizeDesc, final int primarySizePosition, final String secondarySizeDesc, final Integer secondarySizePosition) {
+        public Size(final String primarySizeDesc, final Integer primarySizePosition, final String secondarySizeDesc, final Integer secondarySizePosition) {
             this.primarySizeDesc = primarySizeDesc;
             this.primarySizePosition = primarySizePosition;
             this.secondarySizeDesc = secondarySizeDesc;
@@ -1009,11 +1009,11 @@ public class Product {
             this.primarySizeDesc = primarySizeDesc;
         }
 
-        public int getPrimarySizePosition() {
+        public Integer getPrimarySizePosition() {
             return primarySizePosition;
         }
 
-        public void setPrimarySizePosition(final int primarySizePosition) {
+        public void setPrimarySizePosition(final Integer primarySizePosition) {
             this.primarySizePosition = primarySizePosition;
         }
 
