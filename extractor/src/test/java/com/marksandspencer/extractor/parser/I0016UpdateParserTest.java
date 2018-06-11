@@ -9,6 +9,7 @@ import com.marksandspencer.extractor.domain.persistence.LegacySize;
 import com.marksandspencer.extractor.domain.persistence.Product;
 import com.marksandspencer.extractor.domain.persistence.ProductEnums;
 import com.marksandspencer.extractor.domain.persistence.ProductGroups;
+import com.marksandspencer.extractor.domain.persistence.ProductHierarchy;
 import com.marksandspencer.extractor.domain.persistence.StoreDisplaySales;
 import com.marksandspencer.extractor.domain.persistence.Tax;
 import com.marksandspencer.extractor.domain.persistence.referencedata.ColourDescription;
@@ -2168,5 +2169,50 @@ public class I0016UpdateParserTest {
 		List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
 		assertThat(resultProductList.get(0).getSize().getPrimarySizeDesc(), is(ProductConstants.ONE_SIZE));
 		assertThat(resultProductList.get(0).getSize().getPrimarySizePosition(), is(1));
+	}
+
+	@Test()
+	public void shouldSetProductHierarchies() {
+		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
+		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
+		List<ProductHierarchy> productHierarchies = resultProductList.get(0).getProductHierarchies();
+		assertThat(productHierarchies.size(), is(8));
+		assertProductHierarchyValues(productHierarchies.get(0), "G8-T0441V", HIERARCHY_LEVEL, "PANASONIC");
+		assertProductHierarchyValues(productHierarchies.get(1), "G7-T0456", "07", "HOME THEATRE");
+		assertProductHierarchyValues(productHierarchies.get(2), "G6-T048", "06", "HOME VIDEO");
+		assertProductHierarchyValues(productHierarchies.get(3), "G5-T04", "05", "TECHNOLOGY");
+		assertProductHierarchyValues(productHierarchies.get(4), "G4-30", "04", "Gifting");
+		assertProductHierarchyValues(productHierarchies.get(5), "G3-05", "03", "HOME FURNISHINGS");
+		assertProductHierarchyValues(productHierarchies.get(6), "G2-GM", "02", "GM1");
+		assertProductHierarchyValues(productHierarchies.get(7), "MS", "01", "M&S Active Hierarchy");
+	}
+
+	private void assertProductHierarchyValues(ProductHierarchy productHierarchy, String nodeId, String level, String nodeDescription) {
+		assertThat(productHierarchy.getNodeId(), is(nodeId));
+		assertThat(productHierarchy.getLevel(), is(level));
+		assertThat(productHierarchy.getNodeDescription(), is(nodeDescription));
+	}
+
+	@Test()
+	public void shouldNotSetProductHierarchiesIfEmpty() {
+		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
+		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setHierarchyLevel(null);
+		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
+		assertNull(resultProductList.get(0).getProductHierarchies());
+	}
+
+	@Test
+	public void shouldNotSetProductHierarchiesIfHierarchyIdIsNotMS() {
+		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
+		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setHierarchyLevel(null);
+		final List<I0016Message.HierarchyLevel> hierarchyLevels = new ArrayList<>();
+		I0016Message.HierarchyLevel hierarchyLevel8 = new I0016Message.HierarchyLevel();
+		hierarchyLevel8.setHierarchyNode("G8-T0441V");
+		hierarchyLevel8.setHierarchyLevel(HIERARCHY_LEVEL);
+		hierarchyLevel8.setHierarchyID("MS1");
+		hierarchyLevel8.setHierarchyNodeDesc("PANASONIC");
+		sapMessage.getPayload().getArticleHeader().getArticle().get(0).setHierarchyLevel(asList(hierarchyLevel8));
+		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
+		assertNull(resultProductList.get(0).getProductHierarchies());
 	}
 }
