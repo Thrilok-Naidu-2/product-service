@@ -107,12 +107,18 @@ public class ProductMetaServiceImpl implements ProductMetaService {
 		productsList.forEach(product -> {
 			sourceTransactionIds.add(product.getSourceTransactionId());
 		});
-
+		logger.debug(" db contents size " + sourceTransactionIds.size());
+		logger.debug(" csv contents size " + sourceTransactionIds.size());
 		DataReconciliationHelper.compareSortedLists(
 				iDocNumberList, sourceTransactionIds,
 				presentInCsvNotInDb, presentInDbNotInCsv);
+
 		productIntegrityData.setAdditionalIDocsInCSV(presentInCsvNotInDb);
 		productIntegrityData.setAdditionalIDocsInDB(presentInDbNotInCsv);
+
+		logger.debug(" presentInCsvNotInDb contents size " + presentInCsvNotInDb.size());
+		logger.debug(" presentInDbNotInCsv contents size " + presentInDbNotInCsv.size());
+
 		productIntegrityData.setStatus(COMPLETED);
 		productIntegrityDataRepository.save(productIntegrityData);
 	}
