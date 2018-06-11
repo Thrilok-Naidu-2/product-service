@@ -5,6 +5,7 @@ import com.marksandspencer.extractor.domain.persistence.Product;
 import com.marksandspencer.extractor.parser.KafkaMessageParser;
 import com.marksandspencer.extractor.repository.ProductRepository;
 import com.marksandspencer.helper.product.ParserUtils;
+import com.marksandspencer.utils.datetime.InstantUtils;
 import org.apache.kafka.clients.consumer.ConsumerRecord;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -12,7 +13,6 @@ import org.slf4j.MDC;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
-import java.time.Instant;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -89,7 +89,7 @@ public class KafkaMessageHandler {
 
     private boolean productIsOlderOrSameAsArticle(final Product product, final I0016Message message) {
         // if message later than product, result will be greater than 0
-        final int cmp = product.getLastUpdatedSource().compareTo(Instant.parse(message.getHeader().getCreatedAt()));
+        final int cmp = product.getLastUpdatedSource().compareTo(InstantUtils.fromIsoDateTime(message.getHeader().getCreatedAt()));
         return cmp >= 0;
     }
 
