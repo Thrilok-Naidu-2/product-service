@@ -15,7 +15,7 @@ public class CSVUtilsTest {
 	public static final String VALUE_10 = "10";
 
 	@Test
-	public void test_no_quote() {
+	public void testNoQuoteInColumn() {
 
 		String line = "10,AU,Australia";
 		List<String> result = CSVUtils.parseLine(line);
@@ -29,7 +29,7 @@ public class CSVUtilsTest {
 	}
 
 	@Test
-	public void test_no_quote_but_double_quotes_in_column() throws Exception {
+	public void shouldReturnNoQuotesWhereQuotesInColumn() throws Exception {
 
 		String line = "10,AU,Aus\"\"tralia";
 
@@ -43,7 +43,7 @@ public class CSVUtilsTest {
 	}
 
 	@Test
-	public void test_double_quotes() {
+	public void shouldIgnoreDoubleQuotes() {
 
 		String line = "\"10\",\"AU\",\"Australia\"";
 		List<String> result = CSVUtils.parseLine(line);
@@ -57,7 +57,7 @@ public class CSVUtilsTest {
 	}
 
 	@Test
-	public void test_double_quotes_but_double_quotes_in_column() {
+	public void shouldReturnDoubleQuotes() {
 
 		String line = "\"10\",\"AU\",\"Aus\"\"tralia\"";
 		List<String> result = CSVUtils.parseLine(line);
@@ -71,7 +71,7 @@ public class CSVUtilsTest {
 	}
 
 	@Test
-	public void test_double_quotes_but_comma_in_column() {
+	public void shouldReturnCommaInColumn() {
 
 		String line = "\"10\",\"AU\",\"Aus,tralia\"";
 		List<String> result = CSVUtils.parseLine(line);

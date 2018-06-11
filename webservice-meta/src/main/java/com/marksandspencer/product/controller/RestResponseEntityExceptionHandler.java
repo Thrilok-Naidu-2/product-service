@@ -1,7 +1,6 @@
 package com.marksandspencer.product.controller;
 
 import com.marksandspencer.product.domain.response.MessageResponse;
-import com.marksandspencer.product.exception.NoProductFoundException;
 import com.marksandspencer.product.exception.ServerException;
 import com.marksandspencer.product.exception.ValidationException;
 import org.slf4j.Logger;
@@ -42,12 +41,6 @@ public class RestResponseEntityExceptionHandler extends ResponseEntityExceptionH
 	public ResponseEntity<MessageResponse> serverExceptionHandler(final ServerException ex) {
 		String errorRef = logError(ex);
 		return new ResponseEntity<>(new MessageResponse(ex.getMessage() + COLON + errorRef), HttpStatus.INTERNAL_SERVER_ERROR);
-	}
-
-	@ExceptionHandler(NoProductFoundException.class)
-	public ResponseEntity<MessageResponse> noProductFoundExceptionHandler(final NoProductFoundException ex) {
-		String errorRef = logError(ex);
-		return new ResponseEntity<>(new MessageResponse(ex.getMessage() + COLON + errorRef), HttpStatus.NOT_FOUND);
 	}
 
 	@Override
