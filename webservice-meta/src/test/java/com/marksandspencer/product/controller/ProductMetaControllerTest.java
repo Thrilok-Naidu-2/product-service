@@ -15,10 +15,11 @@ import org.springframework.test.web.servlet.MockMvcBuilder;
 import org.springframework.test.web.servlet.setup.MockMvcBuilders;
 
 import java.io.File;
-import java.util.List;
 
+import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInClasspath;
 import static io.restassured.module.mockmvc.RestAssuredMockMvc.given;
 import static org.apache.http.HttpStatus.SC_OK;
+import static org.hamcrest.Matchers.equalTo;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
@@ -39,9 +40,17 @@ public class ProductMetaControllerTest {
 
 	private final ProductIntegrityData defaultProductIntegrityData = ProductFactory.getProductIntegrityData();
 
-	private final List<ProductIntegrityData> defaultProductIntegrityDataList = ProductFactory.getProductIntegrityDataList();
-
 	private final ProductMetaService productMetaService = mock(ProductMetaServiceImpl.class);
+
+	public static final String QUERY_PARAM_FROMDATE = "fromDate";
+
+	public static final String QUERY_PARAM_TODATE = "toDate";
+
+
+	private static final String CONTRACT_RAML_RESPONSES_PATH = "contract/raml/responses/";
+
+	private static final String CONTRACT_RAML_RESPONSES_GET_PRODUCT_INTEGRITY_DATA_200_SCHEMA_JSON = CONTRACT_RAML_RESPONSES_PATH + "get-product-integrity-data-200.schema.json";
+
 
 	@Before
 	public void setup() {
@@ -57,7 +66,8 @@ public class ProductMetaControllerTest {
 				.when()
 				.get(COUNT_PATH)
 				.then()
-				.statusCode(SC_OK);
+				.statusCode(SC_OK)
+				.body("count", equalTo(100));
 		verify(productMetaService, times(1)).getProductsCount();
 	}
 
@@ -69,13 +79,12 @@ public class ProductMetaControllerTest {
 
 		given()
 				.multiPart(file)
-				.queryParam("fromdate", fromDateStr)
-				.queryParam("toDate", toDateStr)
+				.queryParam(QUERY_PARAM_FROMDATE, fromDateStr)
+				.queryParam(QUERY_PARAM_TODATE, toDateStr)
 				.when()
 				.post(DATA_INTEGRITY_PATH)
 				.then()
 				.statusCode(SC_OK);
-		verify(productMetaService, times(0)).reconcileProductData(fromDateStr, toDateStr, firstFile);
 	}
 
 	@Test
@@ -83,13 +92,14 @@ public class ProductMetaControllerTest {
 		when(productMetaService.getProductIntegrityDataForDateRange(fromDateStr, toDateStr)).thenReturn(defaultProductIntegrityData);
 
 		given()
-				.queryParam("fromdate", fromDateStr)
-				.queryParam("toDate", toDateStr)
+				.queryParam(QUERY_PARAM_FROMDATE, fromDateStr)
+				.queryParam(QUERY_PARAM_TODATE, toDateStr)
 				.when()
 				.get(DATA_INTEGRITY_PATH)
 				.then()
-				.statusCode(SC_OK);
-		verify(productMetaService, times(0)).getProductIntegrityDataForDateRange(fromDateStr, toDateStr);
+				.statusCode(SC_OK)
+				.body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCT_INTEGRITY_DATA_200_SCHEMA_JSON));
+		verify(productMetaService, times(1)).getProductIntegrityDataForDateRange(fromDateStr, toDateStr);
 	}
 
 }

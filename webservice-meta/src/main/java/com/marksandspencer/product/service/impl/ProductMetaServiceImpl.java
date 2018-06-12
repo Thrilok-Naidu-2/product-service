@@ -52,7 +52,7 @@ public class ProductMetaServiceImpl implements ProductMetaService {
 	* Then save the comparison results to separate collection
 	* */
 	@Override
-	public ProductIntegrityData reconcileProductData(final String fromDate, final String toDate, final MultipartFile multipartFile) throws IOException, ParseException {
+	public ProductIntegrityData reconcileProductData(final String fromDate, final String toDate, final MultipartFile multipartFile) throws ParseException, IOException {
 		DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd-MM-yyyy");
 		LocalDate dateFrom = LocalDate.parse(fromDate, formatter);
 		LocalDate dateTo = LocalDate.parse(toDate, formatter);
@@ -90,11 +90,13 @@ public class ProductMetaServiceImpl implements ProductMetaService {
 					compareData(productIntegrityData, multipartFile, sourceTransactionIds, presentInCsvNotInDb, presentInDbNotInCsv);
 				} catch (IOException e) {
 					logger.error("exception occured while running comparison " + e.getMessage());
+					productIntegrityData.setStatus(e.getMessage());
 				}
 			});
 
 		} catch (Throwable throwable) {
 			productIntegrityDataRepository.delete(productIntegrityData);
+			productIntegrityData.setStatus(throwable.getMessage());
 			logger.error("exception occured while executing threads " + throwable.getMessage());
 		}
 		return new AsyncResult<ProductIntegrityData>(productIntegrityData);

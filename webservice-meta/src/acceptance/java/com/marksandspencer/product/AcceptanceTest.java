@@ -17,7 +17,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.context.embedded.LocalServerPort;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.mock.mockito.MockBean;
-import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.context.junit4.SpringRunner;
@@ -41,8 +40,11 @@ import static org.springframework.boot.test.context.SpringBootTest.WebEnvironmen
 @SpringBootTest(webEnvironment = RANDOM_PORT)
 @TestPropertySource(properties = {"security.basic.enabled = false"})
 @ActiveProfiles("test")
-@DirtiesContext
 public class AcceptanceTest {
+
+	public static final String QUERY_PARAM_FROMDATE = "fromDate";
+
+	public static final String QUERY_PARAM_TODATE = "toDate";
 
 	@LocalServerPort
 	private int port;
@@ -97,8 +99,8 @@ public class AcceptanceTest {
 		when(productMetaService.getProductIntegrityDataForDateRange(fromDateStr, toDateStr)).thenThrow(new MongoException(hiddenErrorMessage));
 
 		given().config(relaxedValidationConfig)
-				.queryParam("fromdate", fromDateStr)
-				.queryParam("todate", toDateStr)
+				.queryParam(QUERY_PARAM_FROMDATE, fromDateStr)
+				.queryParam(QUERY_PARAM_TODATE, toDateStr)
 				.get(path).then().statusCode(org.apache.http.HttpStatus.SC_INTERNAL_SERVER_ERROR)
 				.body(message, not(containsString(hiddenErrorMessage)));
 		verify(productMetaService, times(1)).getProductIntegrityDataForDateRange(fromDateStr, toDateStr);
@@ -110,8 +112,8 @@ public class AcceptanceTest {
 		when(productMetaService.getProductIntegrityDataForDateRange(fromDateStr, toDateStr)).thenThrow(new AsyncRequestTimeoutException());
 
 		given().config(relaxedValidationConfig)
-				.queryParam("fromdate", fromDateStr)
-				.queryParam("todate", toDateStr)
+				.queryParam(QUERY_PARAM_FROMDATE, fromDateStr)
+				.queryParam(QUERY_PARAM_TODATE, toDateStr)
 				.get(path).then().statusCode(HttpStatus.SC_SERVICE_UNAVAILABLE)
 				.body(message, not(containsString(hiddenErrorMessage)))
 				.and().body(message, containsString(org.springframework.http.HttpStatus.SERVICE_UNAVAILABLE.getReasonPhrase()));
@@ -124,8 +126,8 @@ public class AcceptanceTest {
 		when(productMetaService.getProductIntegrityDataForDateRange(fromDateStr, toDateStr)).thenReturn(ProductFactory.getProductIntegrityData());
 
 		given().config(relaxedValidationConfig)
-				.queryParam("fromdate", fromDateStr)
-				.queryParam("todate", toDateStr)
+				.queryParam(QUERY_PARAM_FROMDATE, fromDateStr)
+				.queryParam(QUERY_PARAM_TODATE, toDateStr)
 				.get(path).then().statusCode(HttpStatus.SC_OK)
 				.body("status", equalTo("Completed"));
 		verify(productMetaService, times(1)).getProductIntegrityDataForDateRange(fromDateStr, toDateStr);

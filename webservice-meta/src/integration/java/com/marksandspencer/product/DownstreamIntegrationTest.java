@@ -32,9 +32,6 @@ import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInC
 import static org.apache.http.HttpStatus.SC_INTERNAL_SERVER_ERROR;
 import static org.hamcrest.core.IsEqual.equalTo;
 import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
-import static org.springframework.data.mongodb.core.query.Criteria.where;
-import static org.springframework.data.mongodb.core.query.Query.query;
-import static org.springframework.data.mongodb.core.query.Update.update;
 
 /**
  * These tests are to check the whole pipeline, from populating the database to what the API returns.
@@ -90,9 +87,9 @@ public class DownstreamIntegrationTest {
 		return ProductFactory.getProductIntegrityData();
 	}
 
-	private Product testService = buildTestService();
+	private Product testProducts = buildTestProducts();
 
-	private Product buildTestService() {
+	private Product buildTestProducts() {
 		return ProductFactory.getProduct();
 	}
 
@@ -103,6 +100,9 @@ public class DownstreamIntegrationTest {
 	
 	private static final String CONTRACT_RAML_RESPONSES_GET_PRODUCT_INTEGRITY_DATA_200_SCHEMA_JSON = CONTRACT_RAML_RESPONSES_PATH + "get-product-integrity-data-200.schema.json";
 
+	public static final String QUERY_PARAM_FROMDATE = "fromDate";
+
+	public static final String QUERY_PARAM_TODATE = "toDate";
 
 	/**
 	 * Pre-test method to prepare the database for the tests.
@@ -115,9 +115,8 @@ public class DownstreamIntegrationTest {
 		newlyCreatedProducts = new ArrayList<>();
 
 		initialData = (int) productRepository.count();
-		productRepository.save(testService);
-		newlyCreatedProducts.add(testService);
-		mongoTemplate.updateMulti(query(where("_id").is("1234")), update("outletProduct", "N"), Product.class);
+		productRepository.save(testProducts);
+		newlyCreatedProducts.add(testProducts);
 
 		productIntegrityDatas = new ArrayList<>();
 		productIntegrityDatas.add(testIntegrityDataService);
@@ -147,8 +146,8 @@ public class DownstreamIntegrationTest {
 	public void shouldGetProductIntegrityDataListForDateRange() {
 		given()
 				.config(relaxedValidationConfig)
-				.queryParam("fromdate", fromDateStr)
-				.queryParam("todate", toDateStr)
+				.queryParam(QUERY_PARAM_FROMDATE, fromDateStr)
+				.queryParam(QUERY_PARAM_TODATE, toDateStr)
 				.when()
 				.get(path + DATA_INTEGRITY_PATH)
 				.then().statusCode(HttpStatus.SC_OK)
@@ -156,10 +155,10 @@ public class DownstreamIntegrationTest {
 	}
 
 	@Test
-	public void shouldGetInternalServerErrorByProductIntegrityDataListForDateRangeForXml() {
+	public void shouldGetInternalServerErrorByProductIntegrityDataListForMissingQueryParam() {
 		given()
 				.config(relaxedValidationConfig)
-				.queryParam("fromdate", fromDateStr)
+				.queryParam(QUERY_PARAM_FROMDATE, fromDateStr)
 				.when()
 				.post(path + DATA_INTEGRITY_PATH)
 				.then()
@@ -173,8 +172,8 @@ public class DownstreamIntegrationTest {
 		given()
 				.config(relaxedValidationConfig)
 				.multiPart(file)
-				.queryParam("fromdate", fromDateStr)
-				.queryParam("todate", toDateStr)
+				.queryParam(QUERY_PARAM_FROMDATE, fromDateStr)
+				.queryParam(QUERY_PARAM_TODATE, toDateStr)
 				.when()
 				.post(path + DATA_INTEGRITY_PATH)
 				.then().statusCode(HttpStatus.SC_OK)
@@ -185,8 +184,8 @@ public class DownstreamIntegrationTest {
 	public void shouldThrowErrorIfFileIsMissingPostProductIntegrityDataListForDateRange() {
 		given()
 				.config(relaxedValidationConfig)
-				.queryParam("fromdate", fromDateStr)
-				.queryParam("todate", toDateStr)
+				.queryParam(QUERY_PARAM_FROMDATE, fromDateStr)
+				.queryParam(QUERY_PARAM_TODATE, toDateStr)
 				.when()
 				.post(path + DATA_INTEGRITY_PATH)
 				.then().statusCode(HttpStatus.SC_INTERNAL_SERVER_ERROR);

@@ -28,15 +28,6 @@ spring:
 logging:
   level.ROOT: ERROR
 logging.level.com.marksandspencer: INFO
-eventhub:
-  sasKeyName: mfs
-  storageAccountName: centralservices
-  nameSpaceName: pot-eventhub
-  eventHubName: central-pot-eventhub
-paging:
-  postHierarchyLevel8Values:
-    size:
-      max: 100
 ---
 spring:
   profiles: test

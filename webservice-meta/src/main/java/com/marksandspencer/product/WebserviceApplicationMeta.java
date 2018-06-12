@@ -8,8 +8,8 @@ import org.springframework.data.mongodb.repository.config.EnableMongoRepositorie
 @SpringBootApplication
 @EnableConfigurationProperties
 @EnableMongoRepositories
-public class Application {
+public class WebserviceApplicationMeta {
 	public static void main(final String[] args) {
-		SpringApplication.run(Application.class, args);
+		SpringApplication.run(WebserviceApplicationMeta.class, args);
 	}
 }

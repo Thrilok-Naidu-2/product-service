@@ -38,9 +38,6 @@ public class ProductRepositoryImpl implements ProductRepositoryDistinct {
 
 	@Override
 	public List<SourceTransactionIds> findSourceTransactionIdsBetweenDates(final LocalDate dateFrom, final LocalDate dateTo) {
-		Criteria criteria = new Criteria();
-		criteria = criteria.where("lastUpdated").gte(Date.from(dateFrom.atStartOfDay().toInstant(ZoneOffset.UTC)))
-				.lt(Date.from(dateTo.atStartOfDay().toInstant(ZoneOffset.UTC)));
 
 		Aggregation agg = newAggregation(
 				match(Criteria.where("lastUpdated").gte(Date.from(dateFrom.atStartOfDay().toInstant(ZoneOffset.UTC)))
@@ -48,19 +45,14 @@ public class ProductRepositoryImpl implements ProductRepositoryDistinct {
 				group("sourceTransactionId").count().as("total"),
 				project("total").and("sourceTransactionId").previousOperation(),
 				sort(Sort.Direction.ASC, "sourceTransactionId")
-
 		);
-
 
 		//Convert the aggregation result into a List
 		AggregationResults<SourceTransactionIds> groupResults
 				= mongoTemplate.aggregate(agg, Product.class, SourceTransactionIds.class);
 		List<SourceTransactionIds> result = groupResults.getMappedResults();
 
-//		Query query = new Query();
-//		query.addCriteria(criteria).fields().include("sourceTransactionId");
-//		List<Product> list = mongoTemplate
-//				.find(query, Product.class);
+
 		return result;
 	}
 }

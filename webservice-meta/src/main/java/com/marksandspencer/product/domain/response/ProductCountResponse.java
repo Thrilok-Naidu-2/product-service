@@ -3,12 +3,9 @@ package com.marksandspencer.product.domain.response;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonRootName;
 
-import javax.xml.bind.annotation.XmlRootElement;
-
 /**
- * Used to make consistent response for json or xml.
+ * Used to make consistent response for json .
  */
-@XmlRootElement(name = "productCount")
 @JsonRootName(value = "productCount")
 public class ProductCountResponse {
 

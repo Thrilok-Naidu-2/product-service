@@ -3,7 +3,7 @@ plugins {
     id "org.sonarqube" version "2.6.2"
 }
 
-mainClassName = "com.marksandspencer.product.Application"
+mainClassName = "com.marksandspencer.product.WebserviceApplicationMeta"
 
 jar {
     baseName = 'product-service-webservice-meta'

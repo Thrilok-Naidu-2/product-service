@@ -2,10 +2,6 @@ package com.marksandspencer.product.configuration;
 
 import ch.qos.logback.access.tomcat.LogbackValve;
 import com.marksandspencer.product.logging.LoggingFilter;
-import com.marksandspencer.product.repository.ProductIntegrityDataRepository;
-import com.marksandspencer.product.repository.ProductRepository;
-import com.marksandspencer.product.service.ProductMetaService;
-import com.marksandspencer.product.service.impl.ProductMetaServiceImpl;
 import com.mongodb.MongoClientOptions;
 import io.prometheus.client.exporter.MetricsServlet;
 import io.prometheus.client.hotspot.DefaultExports;
@@ -86,7 +82,7 @@ public class ApplicationConfig extends WebMvcConfigurerAdapter {
 	public FilterRegistrationBean filterBean() {
 		final FilterRegistrationBean filterRegBean = new FilterRegistrationBean();
 		filterRegBean.setFilter(new LoggingFilter());
-		filterRegBean.addUrlPatterns("/api/products/v1/*");
+		filterRegBean.addUrlPatterns("/api/meta/*");
 		filterRegBean.setEnabled(Boolean.TRUE);
 		filterRegBean.setName("Requestloggingfilter");
 		return filterRegBean;
@@ -99,11 +95,6 @@ public class ApplicationConfig extends WebMvcConfigurerAdapter {
 		logbackValve.setFilename("logback-access.xml");
 		tomcat.addContextValves(logbackValve);
 		return tomcat;
-	}
-
-	@Bean
-	public ProductMetaService productMetaService(final ProductRepository productRepository, final ProductIntegrityDataRepository productIntegrityDataRepository) {
-		return new ProductMetaServiceImpl(productRepository, productIntegrityDataRepository);
 	}
 
 	@Bean

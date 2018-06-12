@@ -28,11 +28,9 @@ public class ProductMetaController {
 	}
 
 	/**
-	 * Get Product Listing.
-	 *
+	 * Get Product count.
 	 * @return {@link ProductCountResponse}
 	 */
-
 	@RequestMapping(value = "/count", method = RequestMethod.GET, produces = "application/json")
 	public ResponseEntity<ProductCountResponse> getProductsCount() {
 		final ProductCountResponse result = productMetaService.getProductsCount();
@@ -40,18 +38,19 @@ public class ProductMetaController {
 	}
 
 	@ApiImplicitParams( {
-			@ApiImplicitParam(name = "fromdate", dataType = "date", paramType = "query",
+			@ApiImplicitParam(name = "fromDate", dataType = "date", paramType = "query",
 					value = "Date format is expected dd-mm-yyyy"),
-			@ApiImplicitParam(name = "todate", dataType = "date", paramType = "query",
+			@ApiImplicitParam(name = "toDate", dataType = "date", paramType = "query",
 					value = "Date format is expected dd-mm-yyyy")})
 	@RequestMapping(value = "/data/integrity", method = RequestMethod.POST, produces = "application/json")
 	public ResponseEntity<ProductIntegrityData> getDataIntegrityStatusForIdocNumbers(
-			@RequestParam(required = true, value = "fromdate", defaultValue = "") final String fromdate,
-			@RequestParam(required = true, value = "todate", defaultValue = "") final String todate,
+			@RequestParam(required = true, value = "fromDate", defaultValue = "") final String fromDate,
+			@RequestParam(required = true, value = "toDate", defaultValue = "") final String toDate,
 			@RequestParam(required = true) MultipartFile file) {
 		ProductIntegrityData result = null;
 		try {
-			result = productMetaService.reconcileProductData(fromdate, todate, file);
+
+			result = productMetaService.reconcileProductData(fromDate, toDate, file);
 		} catch (IOException e) {
 			throw new ValidationException("Unable to read file Contents" + e.getMessage());
 		} catch (ParseException e) {
@@ -61,16 +60,16 @@ public class ProductMetaController {
 	}
 
 	@ApiImplicitParams( {
-			@ApiImplicitParam(name = "fromdate", dataType = "date", paramType = "query",
+			@ApiImplicitParam(name = "fromDate", dataType = "date", paramType = "query",
 					value = "Date format is expected dd-mm-yyyy"),
-			@ApiImplicitParam(name = "todate", dataType = "date", paramType = "query",
+			@ApiImplicitParam(name = "toDate", dataType = "date", paramType = "query",
 					value = "Date format is expected dd-mm-yyyy")})
 	@RequestMapping(value = "/data/integrity", method = RequestMethod.GET, produces = "application/json")
 	public ResponseEntity<ProductIntegrityData> getProductIntegrityDataListForDateRange(
-			@RequestParam(required = true, value = "fromdate", defaultValue = "") final String fromdate,
-			@RequestParam(required = true, value = "todate", defaultValue = "") final String todate) {
+			@RequestParam(required = true, value = "fromDate", defaultValue = "") final String fromDate,
+			@RequestParam(required = true, value = "toDate", defaultValue = "") final String toDate) {
 		ProductIntegrityData result = null;
-		result = productMetaService.getProductIntegrityDataForDateRange(fromdate, todate);
+		result = productMetaService.getProductIntegrityDataForDateRange(fromDate, toDate);
 		return new ResponseEntity(result, HttpStatus.OK);
 	}
 }
