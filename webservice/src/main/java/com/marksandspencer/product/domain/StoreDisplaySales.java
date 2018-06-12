@@ -22,10 +22,12 @@ public class StoreDisplaySales {
     private DisplayMethod displayMethod;
 
     @JsonProperty
-    private boolean couponAccepted;
+    @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
+    private Boolean couponAccepted;
 
     @JsonProperty
-    private boolean serviceWarranty;
+    @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
+    private Boolean serviceWarranty;
 
     @JsonProperty
     @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
@@ -39,19 +41,19 @@ public class StoreDisplaySales {
         this.displayMethod = displayMethod;
     }
 
-    public boolean isCouponAccepted() {
+    public Boolean isCouponAccepted() {
         return couponAccepted;
     }
 
-    public void setCouponAccepted(boolean couponAccepted) {
+    public void setCouponAccepted(Boolean couponAccepted) {
         this.couponAccepted = couponAccepted;
     }
 
-    public boolean isServiceWarranty() {
+    public Boolean isServiceWarranty() {
         return serviceWarranty;
     }
 
-    public void setServiceWarranty(boolean serviceWarranty) {
+    public void setServiceWarranty(Boolean serviceWarranty) {
         this.serviceWarranty = serviceWarranty;
     }
 

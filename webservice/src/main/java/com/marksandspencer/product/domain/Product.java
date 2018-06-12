@@ -131,7 +131,8 @@ public class Product {
     private ConsumerInformation consumerInformation;
 
     @JsonProperty
-    private boolean barcodeIndicator;
+    @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
+    private Boolean barcodeIndicator;
 
     @JsonProperty
     @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
@@ -145,7 +146,8 @@ public class Product {
     private List<Colour> colours;
 
     @JsonProperty
-    private boolean ecomExclusive;
+    @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
+    private Boolean ecomExclusive;
 
     @JsonProperty
     @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
@@ -384,11 +386,11 @@ public class Product {
         this.assortmentListType = assortmentListType;
     }
 
-    public boolean isBarcodeIndicator() {
+    public Boolean isBarcodeIndicator() {
         return barcodeIndicator;
     }
 
-    public void setBarcodeIndicator(final boolean barcodeIndicator) {
+    public void setBarcodeIndicator(final Boolean barcodeIndicator) {
         this.barcodeIndicator = barcodeIndicator;
     }
 
@@ -408,11 +410,11 @@ public class Product {
         this.baseTradeItemFormat = baseTradeItemFormat;
     }
 
-    public boolean isEcomExclusive() {
+    public Boolean isEcomExclusive() {
         return ecomExclusive;
     }
 
-    public void setEcomExclusive(final boolean ecomExclusive) {
+    public void setEcomExclusive(final Boolean ecomExclusive) {
         this.ecomExclusive = ecomExclusive;
     }
 
