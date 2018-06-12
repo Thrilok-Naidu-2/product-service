@@ -102,7 +102,6 @@ public class Tax {
     @JsonInclude(JsonInclude.Include.NON_NULL)
     public static class OutputTax {
 
-        @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
         private Integer outputTaxType;
 
         private String category;
@@ -173,7 +172,6 @@ public class Tax {
 
         private String classificationValue;
 
-        @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
         private Double percentage;
 
         public String getCategoryValue() {

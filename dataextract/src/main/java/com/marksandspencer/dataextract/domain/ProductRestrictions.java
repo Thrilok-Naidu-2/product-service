@@ -54,7 +54,6 @@ public class ProductRestrictions {
 
         private String country;
 
-        @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
         private Integer value;
 
         public String getCountry() {

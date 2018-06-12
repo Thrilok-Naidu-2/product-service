@@ -9,7 +9,6 @@ import java.util.List;
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class Version {
 
-    @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
     private Integer version;
 
     private String depth;
@@ -26,10 +25,8 @@ public class Version {
 
     private String grossWeight;
 
-    @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
     private Double unitNetWeight;
 
-    @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
     private Double drainedWeight;
 
     private String unitsOfWeight;
@@ -287,7 +284,6 @@ public class Version {
 
     public static class ComparativePricing {
 
-        @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
         private Double value;
 
         private String unitsOfComparison;

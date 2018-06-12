@@ -11,7 +11,6 @@ import java.util.List;
 public class Version {
 
 	@JsonProperty
-	@JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
 	private Integer version;
 
 	@JsonProperty
@@ -36,7 +35,6 @@ public class Version {
 	private String grossWeight;
 
 	@JsonProperty
-	@JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
 	private Double unitNetWeight;
 
 	@JsonProperty
@@ -117,7 +115,7 @@ public class Version {
 		this.grossWeight = grossWeight;
 	}
 
-	public double getUnitNetWeight() {
+	public Double getUnitNetWeight() {
 		return unitNetWeight;
 	}
 
@@ -125,7 +123,7 @@ public class Version {
 		this.unitNetWeight = unitNetWeight;
 	}
 
-	public double getDrainedWeight() {
+	public Double getDrainedWeight() {
 		return drainedWeight;
 	}
 
@@ -313,7 +311,6 @@ public class Version {
 	public static class ComparativePricing {
 
 		@JsonProperty
-        @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
 		private Double value;
 
 		@JsonProperty

@@ -105,7 +105,6 @@ public class Product {
     private String colourCode;
 
     @JsonProperty
-    @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
     private Boolean barcodeIndicator;
 
     @JsonProperty
@@ -135,7 +134,6 @@ public class Product {
     private Season season;
 
     @JsonProperty
-    @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
     private Boolean ecomExclusive;
 
     @JsonProperty
@@ -839,7 +837,6 @@ public class Product {
 
         @JsonProperty(value = "primarySizePosition")
         @Field(value = "primarySizePosition")
-        @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
         private Integer primarySizePosition;
 
         @JsonProperty(value = "secondarySizeDesc")
@@ -1050,7 +1047,6 @@ public class Product {
     public static class ConsumerInformation {
 
         @JsonProperty
-        @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
         private Double alcoholPercentage;
 
         @JsonProperty

@@ -73,7 +73,6 @@ public class Supplier {
 		private String factoryID;
 
 		@JsonProperty
-		@JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
 		private Boolean primaryFactory;
 
 		public String getFactoryID() {

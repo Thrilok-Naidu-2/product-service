@@ -110,7 +110,6 @@ public class Tax {
     public static class OutputTax {
 
         @JsonProperty
-        @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
         private Integer outputTaxType;
 
         @JsonProperty
@@ -188,7 +187,6 @@ public class Tax {
         private String classificationValue;
 
         @JsonProperty
-        @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
         private Double percentage;
 
         public String getCategoryValue() {

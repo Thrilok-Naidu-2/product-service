@@ -10,7 +10,6 @@ public class LegacySize {
 
     private String primarySizeRange;
 
-    @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
     private Integer primarySizeIndex;
     
     private String secondarySizeRange;

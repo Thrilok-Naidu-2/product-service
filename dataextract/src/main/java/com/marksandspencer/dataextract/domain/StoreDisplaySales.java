@@ -20,11 +20,9 @@ public class StoreDisplaySales {
     private DisplayMethod displayMethod;
 
     @JsonProperty
-    @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
     private Boolean couponAccepted;
 
     @JsonProperty
-    @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
     private Boolean serviceWarranty;
 
     @JsonProperty

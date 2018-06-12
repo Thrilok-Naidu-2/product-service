@@ -9,11 +9,9 @@ import org.apache.commons.lang3.builder.HashCodeBuilder;
 public class FreshChilled {
 
 	@JsonProperty
-	@JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
 	private Boolean tillcard;
 
 	@JsonProperty
-    @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
 	private Boolean typeCode;
 
 	@JsonProperty
