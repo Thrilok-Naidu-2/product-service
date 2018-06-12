@@ -2,6 +2,7 @@ package com.marksandspencer.product.repository;
 
 import com.marksandspencer.product.domain.Group;
 import com.marksandspencer.product.domain.Product;
+import com.marksandspencer.product.domain.ProductEnums;
 import com.mongodb.BasicDBObject;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
@@ -37,6 +38,14 @@ public class ProductRepositoryImpl implements ProductRepositoryGrouping, Product
     private static final String REGEX_OPTION_CASE_INSENSITIVE = "i";
 
     private static final String PRODUCT_FIELD_BARCODES_UPC = "barcodes.UPC";
+
+    private static final String PRODUCT_FIELD_UPC = "upc";
+
+    private static final String PRODUCT_FIELD_EAN8 = "ean8";
+
+    private static final String PRODUCT_FIELD_EAN13 = "ean13";
+
+    private static final String PRODUCT_FIELD_SHORTCODE = "shortCode";
 
     private static final String PRODUCT_FIELD_STROKE_NUMBER = "strokeNumber";
 
@@ -84,7 +93,7 @@ public class ProductRepositoryImpl implements ProductRepositoryGrouping, Product
     }
 
     @Override
-    public Page<Product> findByParamsMatchRegex(String productIdRegex, String descriptionRegex, String barcodeRegex, String strokeNumberRegex, String colourCodeRegex, String assortmentListTypeRegex, String statusRegex, Pageable pageable) {
+    public Page<Product> findByParamsMatchRegex(String productIdRegex, String descriptionRegex, String barcodeRegex, String barcodeTypeRegex, String strokeNumberRegex, String colourCodeRegex, String assortmentListTypeRegex, String statusRegex, Pageable pageable) {
         Criteria criteria = new Criteria();
 
         System.out.println("BARCODE REGEX........" + barcodeRegex);
@@ -96,8 +105,16 @@ public class ProductRepositoryImpl implements ProductRepositoryGrouping, Product
             criteria = criteria.and(PRODUCT_FIELD_DESCRIPTIONS).elemMatch(Criteria.where(PRODUCT_FIELD_DESCRIPTIONS_TEXT_DESC).regex(descriptionRegex, REGEX_OPTION_CASE_INSENSITIVE));
         }
 
-        if (isNotEmpty(barcodeRegex)) {
-            criteria = criteria.and(PRODUCT_FIELD_BARCODES_UPC).and(PRODUCT_FIELD_BARCODES_UPC).regex(barcodeRegex);
+        if (isNotEmpty(barcodeRegex) && isNotEmpty(barcodeTypeRegex)) {
+            if (barcodeTypeRegex.equals(ProductEnums.Barcodes.UPC)) {
+                criteria = criteria.and(PRODUCT_FIELD_UPC).regex(barcodeRegex);
+            } else if (barcodeTypeRegex.equals(ProductEnums.Barcodes.EAN8)) {
+                criteria = criteria.and(PRODUCT_FIELD_EAN8).regex(barcodeRegex);
+            } else if (barcodeTypeRegex.equals(ProductEnums.Barcodes.EAN13)) {
+                criteria = criteria.and(PRODUCT_FIELD_EAN13).regex(barcodeRegex);
+            } else if (barcodeTypeRegex.equals(ProductEnums.Barcodes.SHORTCODE)) {
+                criteria = criteria.and(PRODUCT_FIELD_SHORTCODE).regex(barcodeRegex);
+            }
         }
 
         if (isNotEmpty(strokeNumberRegex)) {
