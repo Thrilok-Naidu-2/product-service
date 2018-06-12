@@ -54,6 +54,8 @@ public class I0016MessageCreator {
 
     private static final String ND = "ND";
 
+    private static final String HIERARCHY_ID = "MS";
+
 
 	public static I0016Message createBareMinimumI0016Message() {
         return createBareMinimumI0016MessageWithGivenArticleNumber("000000898");
@@ -80,7 +82,7 @@ public class I0016MessageCreator {
         final List<I0016Message.Article> articleList = new ArrayList<>(1);
         final I0016Message.Article article = createBareMinimumArticle(articleNo);
         articleList.add(article);
-        articleHeader.setArticle(articleList);
+        articleHeader.setArticles(articleList);
         articleHeader.setParentArticleNo("000000000021200085");
         articleHeader.setMerchandiseCat("A51020102");
         articleHeader.setArticleType("Z001");
@@ -115,11 +117,8 @@ public class I0016MessageCreator {
         article.setArticleDescription(articleDescriptionList);
         article.setUomList(createMinimumUomList());
 
-        I0016Message.HierarchyLevel hierarchyLevel = new I0016Message.HierarchyLevel();
-        hierarchyLevel.setHierarchyNode("G8-T0441V");
-        hierarchyLevel.setHierarchyLevel("08");
-        hierarchyLevel.setHierarchyID("MS");
-        article.setHierarchyLevel(Collections.singletonList(hierarchyLevel));
+        List<I0016Message.HierarchyLevel> hierarchyLevels = createDefaultProductHierarchies();
+        article.setHierarchyLevel(hierarchyLevels);
         article.setSeason(createSeasons());
         article.setPeriodIndicator("M");
         article.setTotalShelfLife("10");
@@ -128,6 +127,63 @@ public class I0016MessageCreator {
         article.setCreatedOn(CREATED_ON);
         article.setBomList(createBomList());
         return article;
+    }
+
+    private static List<I0016Message.HierarchyLevel> createDefaultProductHierarchies() {
+
+        final List<I0016Message.HierarchyLevel> hierarchyLevels = new ArrayList<>();
+
+        I0016Message.HierarchyLevel hierarchyLevel8 = new I0016Message.HierarchyLevel();
+        hierarchyLevel8.setHierarchyNode("G8-T0441V");
+        hierarchyLevel8.setHierarchyLevel("08");
+        hierarchyLevel8.setHierarchyID(HIERARCHY_ID);
+        hierarchyLevel8.setHierarchyNodeDesc("PANASONIC");
+
+        I0016Message.HierarchyLevel hierarchyLevel7 = new I0016Message.HierarchyLevel();
+        hierarchyLevel7.setHierarchyNode("G7-T0456");
+        hierarchyLevel7.setHierarchyLevel("07");
+        hierarchyLevel7.setHierarchyID(HIERARCHY_ID);
+        hierarchyLevel7.setHierarchyNodeDesc("HOME THEATRE");
+
+        I0016Message.HierarchyLevel hierarchyLevel6 = new I0016Message.HierarchyLevel();
+        hierarchyLevel6.setHierarchyNode("G6-T048");
+        hierarchyLevel6.setHierarchyLevel("06");
+        hierarchyLevel6.setHierarchyID(HIERARCHY_ID);
+        hierarchyLevel6.setHierarchyNodeDesc("HOME VIDEO");
+
+        I0016Message.HierarchyLevel hierarchyLevel5 = new I0016Message.HierarchyLevel();
+        hierarchyLevel5.setHierarchyNode("G5-T04");
+        hierarchyLevel5.setHierarchyLevel("05");
+        hierarchyLevel5.setHierarchyID(HIERARCHY_ID);
+        hierarchyLevel5.setHierarchyNodeDesc("TECHNOLOGY");
+
+        I0016Message.HierarchyLevel hierarchyLevel4 = new I0016Message.HierarchyLevel();
+        hierarchyLevel4.setHierarchyNode("G4-30");
+        hierarchyLevel4.setHierarchyLevel("04");
+        hierarchyLevel4.setHierarchyID(HIERARCHY_ID);
+        hierarchyLevel4.setHierarchyNodeDesc("Gifting");
+
+        I0016Message.HierarchyLevel hierarchyLevel3 = new I0016Message.HierarchyLevel();
+        hierarchyLevel3.setHierarchyNode("G3-05");
+        hierarchyLevel3.setHierarchyLevel("03");
+        hierarchyLevel3.setHierarchyID(HIERARCHY_ID);
+        hierarchyLevel3.setHierarchyNodeDesc("HOME FURNISHINGS");
+
+        I0016Message.HierarchyLevel hierarchyLevel2 = new I0016Message.HierarchyLevel();
+        hierarchyLevel2.setHierarchyNode("G2-GM");
+        hierarchyLevel2.setHierarchyLevel("02");
+        hierarchyLevel2.setHierarchyID(HIERARCHY_ID);
+        hierarchyLevel2.setHierarchyNodeDesc("GM1");
+
+        I0016Message.HierarchyLevel hierarchyLevel1 = new I0016Message.HierarchyLevel();
+        hierarchyLevel1.setHierarchyNode("MS");
+        hierarchyLevel1.setHierarchyLevel("01");
+        hierarchyLevel1.setHierarchyID(HIERARCHY_ID);
+        hierarchyLevel1.setHierarchyNodeDesc("M&S Active Hierarchy");
+
+        hierarchyLevels.addAll(Arrays.asList(hierarchyLevel8, hierarchyLevel7, hierarchyLevel6, hierarchyLevel5, hierarchyLevel4, hierarchyLevel3, hierarchyLevel2, hierarchyLevel1));
+
+        return hierarchyLevels;
     }
 
     public static List<I0016Message.Uom> createMinimumUomList() {
@@ -258,9 +314,9 @@ public class I0016MessageCreator {
 
         uomList.add(uom);
 
-        sapMessage.getPayload().getArticleHeader().getArticle().get(0).setUomList(uomList);
+        sapMessage.getPayload().getArticleHeader().getArticles().get(0).setUomList(uomList);
 
-        sapMessage.getPayload().getArticleHeader().getArticle().get(0).setBaseUoM(EA);
+        sapMessage.getPayload().getArticleHeader().getArticles().get(0).setBaseUoM(EA);
 
         return sapMessage;
     }

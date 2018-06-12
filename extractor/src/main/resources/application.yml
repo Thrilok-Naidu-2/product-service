@@ -14,9 +14,6 @@ spring:
       database: regDB
       collectionName: Product
       maxConnectionIdleTimeInMs: 1740000
-# Setting our own beans for what Error Controller to use so we don't want the autoconfig to run
-  autoconfigure:
-    exclude: com.marksandspencer.logging.LoggingAutoConfiguration
   aop:
     # We want output names of classes rather than the name of the proxy class
     proxy-target-class: true
@@ -37,6 +34,8 @@ kafka:
 
 eventhub:
   sendEvents: true
+  statusChangeUpdateEvents: true
+  attributeChangeUpdateEvents: false
   sasKeyName: es
   storageAccountName: es-dev-eventhub
   nameSpaceName: es-eventhub
@@ -99,19 +98,18 @@ spring:
   profiles: stage
   data:
     mongodb:
-      host: dev-es-azure-eun-0001-shard-00-00-o2trl.azure.mongodb.net
+      host: dev-es-azure-eun-0002-shard-00-00-o2trl.azure.mongodb.net
       port: 27017
       username: botman
-      database: stage-es-0001
+      database: prod-es-0001
       authentication-database: admin
       collectionName: Product_v3_06
-      packCollectionName: ProductPack_2
 security:
   azureConn: true
 
 
 kafka:
-  bootstrap-server: dev-eun-kafka-pip-0001.northeurope.cloudapp.azure.com:9092
+  bootstrap-server: dev-eun-kafka-pip-0001.northeurope.cloudapp.azure.com:9092, dev-eun-kafka-pip-0002.northeurope.cloudapp.azure.com:9092, dev-eun-kafka-pip-0003.northeurope.cloudapp.azure.com:9092
   timeout: 10000
   topic: I0016
   group: stage_productextractor_05
@@ -131,18 +129,18 @@ spring:
   profiles: dev
   data:
     mongodb:
-      host: dev-es-azure-eun-0001-shard-00-00-o2trl.azure.mongodb.net
+      host: dev-es-azure-eun-0002-shard-00-00-o2trl.azure.mongodb.net
       port: 27017
       username: botman
-      database: dev-es-0001
+      database: prod-es-0001
       authentication-database: admin
-      collectionName: Product_02
+      collectionName: Product_v3_03
 
 security:
   azureConn: true
 
 kafka:
-  bootstrap-server: dev-eun-kafka-pip-0001.northeurope.cloudapp.azure.com:9092
+  bootstrap-server: dev-eun-kafka-pip-0001.northeurope.cloudapp.azure.com:9092, dev-eun-kafka-pip-0002.northeurope.cloudapp.azure.com:9092, dev-eun-kafka-pip-0003.northeurope.cloudapp.azure.com:9092
   timeout: 10000
   topic: I0016_dev
   group: dev_productextractor_07

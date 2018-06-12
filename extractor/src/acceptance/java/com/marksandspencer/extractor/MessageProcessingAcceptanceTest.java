@@ -1,10 +1,12 @@
 package com.marksandspencer.extractor;
 
+import com.marksandspencer.common.service.EventHubService;
 import com.marksandspencer.extractor.domain.kafka.I0016Message;
 import com.marksandspencer.extractor.domain.persistence.Colour;
 import com.marksandspencer.extractor.domain.persistence.LegacySize;
 import com.marksandspencer.extractor.domain.persistence.Product;
 import com.marksandspencer.extractor.domain.persistence.ProductEnums;
+import com.marksandspencer.extractor.domain.persistence.ProductHierarchy;
 import com.marksandspencer.extractor.domain.persistence.referencedata.ColourDescription;
 import com.marksandspencer.extractor.domain.persistence.referencedata.ColourGroup;
 import com.marksandspencer.extractor.domain.persistence.referencedata.PrimarySizeCategory;
@@ -27,6 +29,7 @@ import org.junit.runner.RunWith;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.boot.test.mock.mockito.MockBean;
 import org.springframework.kafka.core.DefaultKafkaProducerFactory;
 import org.springframework.kafka.core.KafkaTemplate;
 import org.springframework.kafka.test.rule.KafkaEmbedded;
@@ -52,9 +55,13 @@ import static com.marksandspencer.utils.logging.LoggingConstants.INSTANT_NOT_DEF
 import static com.marksandspencer.utils.logging.LoggingConstants.STRING_NOT_DEFINED;
 import static java.util.Arrays.asList;
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.junit.Assert.fail;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNotNull;
+import static org.mockito.Matchers.anyObject;
+import static org.mockito.Matchers.anyString;
+import static org.mockito.Mockito.verify;
 import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
 
 @RunWith(SpringRunner.class)
@@ -139,6 +146,9 @@ public class MessageProcessingAcceptanceTest {
     @Autowired
     SecondarySizeRepository secondarySizeRepository;
 
+    @MockBean(name = "eventHubService")
+    EventHubService eventHubService;
+
     @ClassRule
     public static KafkaEmbedded embeddedKafka = new KafkaEmbedded(1, false);
 
@@ -167,7 +177,6 @@ public class MessageProcessingAcceptanceTest {
         final Set<String> ids = getUniqueProductIdsFromMessages();
 
         for (String id : ids) {
-            //System.out.println("id to be deleted is :" + id);
             productRepository.delete(id);
         }
 
@@ -263,6 +272,11 @@ public class MessageProcessingAcceptanceTest {
 
         assertNumberOfRepositoryUpdates(1);
         //TODO - assert that the eventhub has been called
+        try {
+            verify(eventHubService).sendEvent(anyObject(), anyString(), anyObject());
+        } catch (Exception e) {
+            fail("Unexpected Exception thrown calling eventhub");
+        }
     }
 
     @Test
@@ -427,6 +441,30 @@ public class MessageProcessingAcceptanceTest {
         assertNumberOfRepositoryUpdates(1);
     }
 
+    @Test
+    public void shouldAddProductHierarchiesFromKafkaMessage() throws InterruptedException {
+
+        sendAndProcessSingleMessage(FILE_NAME_PRODUCT);
+
+        Product product = products.get(0);
+        List<ProductHierarchy> productHierarchies =  products.get(0).getProductHierarchies();
+        assertEquals(8, productHierarchies.size());
+        assertProductHierarchyValues(productHierarchies.get(0), "G8-T0441V", "08", "PANASONIC");
+        assertProductHierarchyValues(productHierarchies.get(1), "G7-T0456", "07", "HOME THEATRE");
+        assertProductHierarchyValues(productHierarchies.get(2), "G6-T048", "06", "HOME VIDEO");
+        assertProductHierarchyValues(productHierarchies.get(3), "G5-T04", "05", "TECHNOLOGY");
+        assertProductHierarchyValues(productHierarchies.get(4), "G4-30", "04", "Gifting");
+        assertProductHierarchyValues(productHierarchies.get(5), "G3-05", "03", "HOME FURNISHINGS");
+        assertProductHierarchyValues(productHierarchies.get(6), "G2-GM", "02", "GM1");
+        assertProductHierarchyValues(productHierarchies.get(7), "MS", "01", "M&S Active Hierarchy");
+    }
+
+    private void assertProductHierarchyValues(ProductHierarchy productHierarchy, String nodeId, String level, String nodeDescription) {
+        assertEquals(productHierarchy.getNodeId(), nodeId);
+        assertEquals(productHierarchy.getLevel(), level);
+        assertEquals(productHierarchy.getNodeDescription(), nodeDescription);
+    }
+
     private void assertNumberOfRepositoryUpdates(final int expectedUpdates) throws InterruptedException {
         final Set<String> differingAttributes = getDifferingAttributeInProducts();
         assertThat(differingAttributes.size()).isEqualTo(expectedUpdates);
@@ -446,7 +484,7 @@ public class MessageProcessingAcceptanceTest {
     private ProductMessage buildProductMessageFromFile(final String fileName) {
         final String fileContents = FileUtils.readFile(fileName);
         final I0016Message i0016Message = getI0016FromMessage(fileContents);
-        final List<String> productIds = getProductIdsFromArticles(i0016Message.getPayload().getArticleHeader().getArticle());
+        final List<String> productIds = getProductIdsFromArticles(i0016Message.getPayload().getArticleHeader().getArticles());
         return new ProductMessage(productIds, fileContents);
     }
 

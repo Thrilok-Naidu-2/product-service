@@ -1,7 +1,11 @@
 package com.marksandspencer.extractor.handler;
 
 import com.marksandspencer.extractor.domain.kafka.I0016Message;
+import com.marksandspencer.extractor.domain.persistence.Product;
 import com.marksandspencer.extractor.parser.KafkaMessageParser;
+import com.marksandspencer.extractor.repository.ProductRepository;
+import com.marksandspencer.helper.product.ParserUtils;
+import com.marksandspencer.utils.datetime.InstantUtils;
 import org.apache.kafka.clients.consumer.ConsumerRecord;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -9,8 +13,12 @@ import org.slf4j.MDC;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
+import java.util.List;
+import java.util.stream.Collectors;
+
 @Component
 public class KafkaMessageHandler {
+
     @Autowired
     private KafkaMessageParser kafkaMessageParser;
 
@@ -19,6 +27,9 @@ public class KafkaMessageHandler {
 
     @Autowired
     private ProductDeletionHandler productDeletionHandler;
+
+    @Autowired
+    private ProductRepository productRepository;
 
     private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
@@ -36,8 +47,13 @@ public class KafkaMessageHandler {
     private void process(final I0016Message message) {
         logWithMessageId(message);
         logger.info("Processing message.");
-        productDeletionHandler.processMessage(message);
-        productUpdateHandler.processMessage(message);
+        final List<I0016Message.Article> articles = ParserUtils.getArticlesFromI0016Message(message);
+        if (shouldProcessMessage(articles, message)) {
+            if (shouldProcessDeletion(articles)) {
+                productDeletionHandler.processMessage(message);
+            }
+            productUpdateHandler.processMessage(message);
+        }
     }
 
     private void logWithMessageId(final I0016Message i0016Message) {
@@ -48,5 +64,34 @@ public class KafkaMessageHandler {
             logger.warn("No Message ID found for message");
         }
     }
+
+    /**
+     * We will only want to process a message if we are going to change the database.
+     * This means only if there is no article in the db already, or if the new article has a later timestamp than the one in the db, will we update.
+     *
+     * @param articles List of articles pulled from the xml message.
+     * @return true if will edit database
+     */
+    private boolean shouldProcessMessage(List<I0016Message.Article> articles, final I0016Message message) {
+        List<String> articleIds = articles.stream().map(I0016Message.Article::getArticleNo).distinct().collect(Collectors.toList());
+        List<Product> products = productRepository.findAllByProductIdIn(articleIds);
+        // there were some articles not in db. So we have to process message.
+        if (articleIds.size() != products.size()) {
+            return true;
+        }
+        // Say all products are in the db. We only process message if db date is older or same as new date.
+        return products.stream().anyMatch(prod -> productIsOlderOrSameAsArticle(prod, message));
+    }
+
+    private boolean shouldProcessDeletion(List<I0016Message.Article> articles) {
+        return articles.stream().anyMatch(art -> !ParserUtils.articleShouldBeSavedByCreationStatus(art));
+    }
+
+    private boolean productIsOlderOrSameAsArticle(final Product product, final I0016Message message) {
+        // if message later than product, result will be greater than 0
+        final int cmp = product.getLastUpdatedSource().compareTo(InstantUtils.fromIsoDateTime(message.getHeader().getCreatedAt()));
+        return cmp >= 0;
+    }
+
 
 }

@@ -1,13 +1,12 @@
 package com.marksandspencer.extractor.handler;
 
-import com.fasterxml.jackson.annotation.JsonInclude;
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.databind.node.ObjectNode;
-import com.fasterxml.jackson.databind.node.POJONode;
-import com.marksandspencer.extractor.domain.event.EventMetaData;
-import com.marksandspencer.extractor.domain.event.ProductUpdateEvent;
+import com.marksandspencer.common.service.ChangeTypeEnums;
+import com.marksandspencer.common.service.EventTrigger;
+import com.marksandspencer.common.service.EventMetaData;
+import com.marksandspencer.extractor.domain.event.EventEnums;
 import com.marksandspencer.extractor.domain.persistence.Product;
 import com.marksandspencer.common.service.EventHubService;
+import com.marksandspencer.extractor.domain.persistence.ProductEnums;
 import org.javers.core.Javers;
 import org.javers.core.JaversBuilder;
 import org.javers.core.diff.Change;
@@ -19,18 +18,18 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
+import java.util.Arrays;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
-import java.util.UUID;
 
 @Component
 public class ProductEventHandler {
 
     private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
-    private static final String UPDATE_EVENT_TYPE = "Product update";
 
-    private static final String UPDATE_EVENT_MESSAGE = "changed attributes";
+    private static final String PRODUCT_UPDATE_TRIGGER = "SAP Message";
 
     private static final String pathToResource = "/api/products/";
 
@@ -38,7 +37,21 @@ public class ProductEventHandler {
 
     private static final String version = "v1/";
 
-    private static final String EVENT_SCHEMA_VERSION = "1.0";
+    private static final String STATUS = "status";
+
+    private static final String PRODUCT_CATEGORY = "productType";
+
+    private static final List<String> EVENT_CHANGE_ATTRIBUTES = Arrays.asList(STATUS, PRODUCT_CATEGORY);   //TODO move to feature Toggle
+
+
+    @Value("${eventhub.sendEvents}")
+    private boolean sendEvents;
+
+    @Value("${eventhub.statusChangeUpdateEvents}")
+    private boolean sendStatusChangeEvents;
+
+    @Value("${eventhub.attributeChangeUpdateEvents}")
+    private boolean sendAttributeChangeEvents;
 
     @Value("${kafka.handler.baseProductUrl}")
     private String baseUrl;
@@ -47,25 +60,25 @@ public class ProductEventHandler {
     private EventHubService eventHubService;
 
     public void process(final Product product, final Product existingProduct) {
-        if (shouldSendStatusChangedEvent(product, existingProduct)) {
-            emitUpdateEvent(buildUpdateEvent(product, existingProduct));
+        if (sendStatusChangeEvents || sendAttributeChangeEvents) {
+            Map<String, String> changedAttributesMap = getChangedAttributes(product, existingProduct);
+            if (changedAttributesMap.size() > 0) {
+                Map<String, String> statusChangeMap = new HashMap<String, String>(1);
+                statusChangeMap.put(STATUS, changedAttributesMap.get(STATUS));
+                changedAttributesMap.entrySet().removeIf(entry -> entry.getKey().equals(STATUS));
+
+                if (statusChangeMap.containsKey(STATUS) && statusChangeMap.get(STATUS).equals("05") && sendStatusChangeEvents) {
+                    emitUpdateEvent(product, buildUpdateEvent(product, statusChangeMap));
+                    changedAttributesMap.remove(STATUS);
+                }
+                if (changedAttributesMap.size() > 0 && sendAttributeChangeEvents) {
+                    emitUpdateEvent(product, buildUpdateEvent(product, changedAttributesMap));
+                }
+            }
         }
+
     }
 
-    private boolean shouldSendStatusChangedEvent(Product product, Product existingProduct) {
-        return existingProduct != null && isSapStatusChanged(product, existingProduct);
-    }
-
-    private boolean isSapStatusChanged(Product newProduct, Product existingProduct) {
-        // TODO - can we move this logic out to a Rules Engine ?
-        return existingProduct.getStatus().equals("04") && newProduct.getStatus().equals("05");
-    }
-
-    private boolean shouldSendEvent(final ProductUpdateEvent event) {
-        return event.getEventMetaData() != null
-                && event.getEventMetaData().getChangedAttributes() != null
-                && event.getEventMetaData().getChangedAttributes().size() > 0;
-    }
 
     private Diff findDelta(final Product product, final Product existingProduct) {
         final Javers javers = JaversBuilder.javers().build();
@@ -73,60 +86,40 @@ public class ProductEventHandler {
         return diff;
     }
 
-    protected ProductUpdateEvent buildUpdateEvent(final Product product , final Product existingProduct) {
-        UUID eventId = UUID.randomUUID();
+    protected EventMetaData buildUpdateEvent(Product product, Map changedAttributes) {
 
-        final ProductUpdateEvent event = new ProductUpdateEvent();
-        event.setEventId(eventId.toString());
-        event.setEventTime(generateEventTime());
-        event.setEventType(UPDATE_EVENT_TYPE);
-        event.setVersion(EVENT_SCHEMA_VERSION);
 
-        final EventMetaData eventMetaData = new EventMetaData();
-        eventMetaData.setEventMessage(UPDATE_EVENT_MESSAGE);
-        eventMetaData.setProductId(product.getProductId());
-        final Map changedAttributes = new HashMap();
+        //TODO - if changed attributes then create the ProductUpdateEvent - which now must become a more generic EventMetaData object from eventhub-framework
 
-        final Diff diff = findDelta(product, existingProduct);
-        for (Change change : diff.getChanges()) {
-            if (change instanceof ValueChange) {
-                final ValueChange valueChange = (ValueChange) change;
-                changedAttributes.put(valueChange.getPropertyName(), valueChange.getRight());
-            }
-        }
+        EventMetaData eventMetaData = new EventMetaData();
+
+        EventTrigger eventTrigger = new EventTrigger();
+        eventTrigger.setSourceTriggerID(product.getMessageId());
+        eventTrigger.setTrigger(PRODUCT_UPDATE_TRIGGER);
+        eventTrigger.setTriggerTimestamp(String.valueOf(product.getLastUpdatedSource()));
+
 
         eventMetaData.setChangedAttributes(changedAttributes);
-        event.setUrl(generateUri(product));
-        event.setEventHash(generateEventHash(changedAttributes));
-        event.setEventMetaData(eventMetaData);
-        return event;
+        eventMetaData.setId(product.getProductId());
+        eventMetaData.setUrl(generateUri(product));
+        eventMetaData.setEventTrigger(eventTrigger);
+
+        return eventMetaData;
 
     }
 
-    private String generateEventTime() {
-        final long timeinMillis = System.currentTimeMillis();
-        return Long.toString(timeinMillis);
-    }
 
-    private String generateEventHash(final Map changedAttributes) {
-        return Integer.toHexString(changedAttributes.hashCode() % Integer.MAX_VALUE);
 
-    }
+    protected void emitUpdateEvent(Product product, final EventMetaData eventMetaData) {
 
-    protected void emitUpdateEvent(final ProductUpdateEvent event) {
-
-        final ObjectMapper mapper = new ObjectMapper();
-        mapper.setSerializationInclusion(JsonInclude.Include.NON_NULL);
         try {
-
-
-            final ObjectNode objectNode = mapper.createObjectNode();
-            objectNode.set("event" , new POJONode(event));
-
-            final String eventString = mapper.writeValueAsString(objectNode);
-
-            eventHubService.sendEvent(eventString);
-
+            String eventType = EventEnums.NOT_DEFINED.value();
+            if (product.getAssortmentListType().equals(ProductEnums.AssortmentListType.C_AND_H)) {
+                eventType = EventEnums.PRODUCT_C_AND_H.value();
+            } else if (product.getAssortmentListType().equals(ProductEnums.AssortmentListType.FOODS)) {
+                eventType = EventEnums.PRODUCT_FOODS.value();
+            }
+            eventHubService.sendEvent(eventMetaData, eventType, ChangeTypeEnums.UPDATE);
 
         } catch (Exception e) {
             logger.error("Error Thrown in Event Hub " + e.getMessage());
@@ -134,15 +127,26 @@ public class ProductEventHandler {
 
     }
 
+    private Map<String, String> getChangedAttributes(Product product, Product existingProduct) {
+        final Map changedAttributes = new HashMap();
+        final Diff diff = findDelta(product, existingProduct);
+        for (Change change : diff.getChanges()) {
+            if (change instanceof ValueChange) {
+                final ValueChange valueChange = (ValueChange) change;
+                if (EVENT_CHANGE_ATTRIBUTES.contains(valueChange.getPropertyName())) {
+                    changedAttributes.put(valueChange.getPropertyName(), valueChange.getRight());
+                }
+            }
+        }
+        return changedAttributes;
+    }
+
+
     private String generateUri(final Product product) {
         final String apiKey = baseUrl + pathToResource + version + pathToProduct + product.getProductId();
         return apiKey;
     }
 
-
-    public EventHubService getEventHubService() {
-        return eventHubService;
-    }
 
     public void setEventHubService(EventHubService eventHubService) {
         this.eventHubService = eventHubService;
