@@ -51,7 +51,7 @@ public class AcceptanceTest {
 
 	private String baseUrl = "http://localhost:";
 
-	private String productMetaServiceUri = "/api/meta/";
+	private String productMetaServiceUri = "/api/meta/v1/";
 
 	@MockBean(name = "productMetaService")
 	private ProductMetaService productMetaService;

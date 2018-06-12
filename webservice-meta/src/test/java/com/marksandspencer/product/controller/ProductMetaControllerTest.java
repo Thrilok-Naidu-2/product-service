@@ -28,7 +28,7 @@ import static org.mockito.Mockito.when;
 
 public class ProductMetaControllerTest {
 
-	private static final String META_SERVICE_PATH = "/api/meta/";
+	private static final String META_SERVICE_PATH = "/api/meta/v1/";
 
 	private static final String COUNT_PATH = META_SERVICE_PATH + "count";
 

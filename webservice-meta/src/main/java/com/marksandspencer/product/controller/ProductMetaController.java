@@ -31,7 +31,7 @@ public class ProductMetaController {
 	 * Get Product count.
 	 * @return {@link ProductCountResponse}
 	 */
-	@RequestMapping(value = "/count", method = RequestMethod.GET, produces = "application/json")
+	@RequestMapping(value = "/v1/count", method = RequestMethod.GET, produces = "application/json")
 	public ResponseEntity<ProductCountResponse> getProductsCount() {
 		final ProductCountResponse result = productMetaService.getProductsCount();
 		return new ResponseEntity(result, HttpStatus.OK);
@@ -42,7 +42,7 @@ public class ProductMetaController {
 					value = "Date format is expected dd-mm-yyyy"),
 			@ApiImplicitParam(name = "toDate", dataType = "date", paramType = "query",
 					value = "Date format is expected dd-mm-yyyy")})
-	@RequestMapping(value = "/data/integrity", method = RequestMethod.POST, produces = "application/json")
+	@RequestMapping(value = "/v1/data/integrity", method = RequestMethod.POST, produces = "application/json")
 	public ResponseEntity<ProductIntegrityData> getDataIntegrityStatusForIdocNumbers(
 			@RequestParam(required = true, value = "fromDate", defaultValue = "") final String fromDate,
 			@RequestParam(required = true, value = "toDate", defaultValue = "") final String toDate,
@@ -64,7 +64,7 @@ public class ProductMetaController {
 					value = "Date format is expected dd-mm-yyyy"),
 			@ApiImplicitParam(name = "toDate", dataType = "date", paramType = "query",
 					value = "Date format is expected dd-mm-yyyy")})
-	@RequestMapping(value = "/data/integrity", method = RequestMethod.GET, produces = "application/json")
+	@RequestMapping(value = "/v1/data/integrity", method = RequestMethod.GET, produces = "application/json")
 	public ResponseEntity<ProductIntegrityData> getProductIntegrityDataListForDateRange(
 			@RequestParam(required = true, value = "fromDate", defaultValue = "") final String fromDate,
 			@RequestParam(required = true, value = "toDate", defaultValue = "") final String toDate) {

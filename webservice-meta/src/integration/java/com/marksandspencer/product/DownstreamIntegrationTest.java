@@ -109,7 +109,7 @@ public class DownstreamIntegrationTest {
 	 */
 	@Before
 	public void setup() {
-		path = productConfig.getEndpoint() + ":" + port + "/api/meta";
+		path = productConfig.getEndpoint() + ":" + port + "/api/meta/v1";
 		final UserConfig.User user = userConfig.getUser();
 		RestAssured.authentication = basic(user.getName(), user.getPassword());
 		newlyCreatedProducts = new ArrayList<>();
