@@ -10,7 +10,8 @@ public class LegacySize {
 
     private String primarySizeRange;
 
-    private int primarySizeIndex;
+    @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
+    private Integer primarySizeIndex;
     
     private String secondarySizeRange;
 
@@ -25,11 +26,11 @@ public class LegacySize {
         this.primarySizeRange = primarySizeRange;
     }
 
-    public int getPrimarySizeIndex() {
+    public Integer getPrimarySizeIndex() {
         return primarySizeIndex;
     }
 
-    public void setPrimarySizeIndex(int primarySizeIndex) {
+    public void setPrimarySizeIndex(Integer primarySizeIndex) {
         this.primarySizeIndex = primarySizeIndex;
     }
 

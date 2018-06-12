@@ -102,17 +102,18 @@ public class Tax {
     @JsonInclude(JsonInclude.Include.NON_NULL)
     public static class OutputTax {
 
-        private int outputTaxType;
+        @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
+        private Integer outputTaxType;
 
         private String category;
 
         private String classification;
 
-        public int getOutputTaxType() {
+        public Integer getOutputTaxType() {
             return outputTaxType;
         }
 
-        public void setOutputTaxType(int outputTaxType) {
+        public void setOutputTaxType(Integer outputTaxType) {
             this.outputTaxType = outputTaxType;
         }
 
@@ -172,7 +173,8 @@ public class Tax {
 
         private String classificationValue;
 
-        private double percentage;
+        @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
+        private Double percentage;
 
         public String getCategoryValue() {
             return categoryValue;
@@ -190,11 +192,11 @@ public class Tax {
             this.classificationValue = classificationValue;
         }
 
-        public double getPercentage() {
+        public Double getPercentage() {
             return percentage;
         }
 
-        public void setPercentage(double percentage) {
+        public void setPercentage(Double percentage) {
             this.percentage = percentage;
         }
 

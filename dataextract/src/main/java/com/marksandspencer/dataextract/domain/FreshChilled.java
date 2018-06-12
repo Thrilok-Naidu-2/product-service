@@ -9,27 +9,29 @@ import org.apache.commons.lang3.builder.HashCodeBuilder;
 public class FreshChilled {
 
 	@JsonProperty
-	private boolean tillcard;
+	@JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
+	private Boolean tillcard;
 
 	@JsonProperty
-	private boolean typeCode;
+    @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
+	private Boolean typeCode;
 
 	@JsonProperty
 	private ProductEnums.CatchweightType catchweightType;
 
-	public boolean isTillcard() {
+	public Boolean isTillcard() {
 		return tillcard;
 	}
 
-	public void setTillcard(final boolean tillcard) {
+	public void setTillcard(final Boolean tillcard) {
 		this.tillcard = tillcard;
 	}
 
-	public boolean isTypeCode() {
+	public Boolean isTypeCode() {
 		return typeCode;
 	}
 
-	public void setTypeCode(final boolean typeCode) {
+	public void setTypeCode(final Boolean typeCode) {
 		this.typeCode = typeCode;
 	}
 

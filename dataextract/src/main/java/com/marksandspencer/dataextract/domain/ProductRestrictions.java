@@ -54,7 +54,8 @@ public class ProductRestrictions {
 
         private String country;
 
-        private int value;
+        @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
+        private Integer value;
 
         public String getCountry() {
             return country;
@@ -64,11 +65,11 @@ public class ProductRestrictions {
             this.country = country;
         }
 
-        public int getValue() {
+        public Integer getValue() {
             return value;
         }
 
-        public void setValue(int value) {
+        public void setValue(Integer value) {
             this.value = value;
         }
 
