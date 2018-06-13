@@ -2,7 +2,6 @@ package com.marksandspencer.product.service.impl;
 
 import com.marksandspencer.product.domain.Group;
 import com.marksandspencer.product.domain.Product;
-import com.marksandspencer.product.domain.ProductEnums;
 import com.marksandspencer.product.domain.ProductListing;
 import com.marksandspencer.product.domain.ProductEnums.Barcodes;
 import com.marksandspencer.product.domain.projections.ProductWithBom;
@@ -31,7 +30,9 @@ public class ProductServiceImpl implements ProductService {
 
 	private static final String BARCODES = "barcodes.";
 
-	private static final String UPC = "upc";
+	//private static final String UPC = "upc";
+
+	private static final String INVALIDBARCODETYPE_MESSAGE = "Invalid barcodeType. No Product found with the entered barcodeType ";
 
 	private final ProductRepository productRepository;
 
@@ -152,9 +153,9 @@ public class ProductServiceImpl implements ProductService {
 		Barcodes[] enumValues = Barcodes.values();
 		Barcodes enumValue = Arrays.stream(enumValues).filter(barcodeTypeEnumValue -> barcodeTypeEnumValue.toString().equals(barcodeType)).findAny().orElse(null);
 		if ( enumValue == null && barcodeType != null && status != null ) {
-			throw new NoProductFoundException("Invalid barcodeType. No Product found with the entered barcodeType " + barcodeType);
+			throw new NoProductFoundException(INVALIDBARCODETYPE_MESSAGE + barcodeType);
 		} else if (enumValue == null && barcodeType != null ) {
-			throw new NoProductFoundException("Invalid barcodeType. No Product found with the entered barcodeType " + barcodeType);
+			throw new NoProductFoundException(INVALIDBARCODETYPE_MESSAGE + barcodeType);
 		} else if (enumValue != null && barcodeType != null && status !=  null ) {
 			product = productRepository.findProductByBarcodeAndStatusAndType(VERSION, BARCODES + barcodeType, barcode, status);
 		} else if (enumValue != null && barcodeType != null) {
@@ -173,8 +174,7 @@ public class ProductServiceImpl implements ProductService {
 	}
 
 	@Override
-	public Page<ProductListing> searchProductsByParamValueRegex(final String productIdRegex, final String productDescriptionRegex, final String barcodeRegex, final String barcodeTypeRegex, final String strokeRegex, final String colourCodeRegex,
-																final String assortmentListTypeRegex, final String statusRegex,
+	public Page<ProductListing> searchProductsByParamValueRegex(final String productIdRegex, final String productDescriptionRegex, final String barcodeRegex, final String barcodeTypeRegex, final String strokeRegex, final String colourCodeRegex, final String assortmentListTypeRegex, final String statusRegex,
 																final Pageable pageable) {
 		final Page<Product> pageProduct = productRepository.findByParamsMatchRegex(productIdRegex, productDescriptionRegex, barcodeRegex,barcodeTypeRegex, strokeRegex, colourCodeRegex, assortmentListTypeRegex, statusRegex, pageable);
 
@@ -213,30 +213,29 @@ public class ProductServiceImpl implements ProductService {
 		Product product;
 		Barcodes[] enumValues = Barcodes.values();
 		Barcodes enumValue = Arrays.stream(enumValues).filter(barcodeTypeEnumValue -> barcodeTypeEnumValue.toString().equals(barcodeType)).findAny().orElse(null);
-		System.out.println("barcodeType......." + barcodeType);
 		if (!stroke.isEmpty() && !colourCode.isEmpty() && !replenishmentMethod.isEmpty() && !barcodeType.isEmpty()) {
-			if(enumValue != null) {
+			if (enumValue != null) {
 				return productRepository.findByAll(VERSION, BARCODES + barcodeType, barcodes, STROKE_NUMBER, stroke, COLOUR_CODE, colourCode, OUTLET_PRODUCT, replenishmentMethod);
 			} else {
-				throw new NoProductFoundException("Invalid barcodeType. No Product found with the entered barcodeType " + barcodeType);
+				throw new NoProductFoundException(INVALIDBARCODETYPE_MESSAGE + barcodeType);
 			}
 		}  else if (!stroke.isEmpty() && !colourCode.isEmpty() && !barcodeType.isEmpty()) {
-			if(enumValue != null) {
+			if (enumValue != null) {
 				return productRepository.findByBarcodeAndFilteredAttributeIn(VERSION, BARCODES + barcodeType, barcodes, STROKE_NUMBER, stroke, COLOUR_CODE, colourCode);
 			} else {
-				throw new NoProductFoundException("Invalid barcodeType. No Product found with the entered barcodeType " + barcodeType);
+				throw new NoProductFoundException(INVALIDBARCODETYPE_MESSAGE + barcodeType);
 			}
 		} else if (!stroke.isEmpty() && !replenishmentMethod.isEmpty() && !barcodeType.isEmpty()) {
 			if (enumValue != null) {
 				return productRepository.findByBarcodeAndFilteredAttributeIn(VERSION, BARCODES + barcodeType, barcodes, STROKE_NUMBER, stroke, OUTLET_PRODUCT, replenishmentMethod);
 			} else {
-				throw new NoProductFoundException("Invalid barcodeType. No Product found with the entered barcodeType " + barcodeType);
+				throw new NoProductFoundException(INVALIDBARCODETYPE_MESSAGE + barcodeType);
 			}
 		} else if (!colourCode.isEmpty() && !replenishmentMethod.isEmpty() && !barcodeType.isEmpty()) {
 			if (enumValue != null) {
 				return productRepository.findByBarcodeAndFilteredAttributeIn(VERSION, BARCODES + barcodeType, barcodes, COLOUR_CODE, colourCode, OUTLET_PRODUCT, replenishmentMethod);
 			} else {
-				throw new NoProductFoundException("Invalid barcodeType. No Product found with the entered barcodeType " + barcodeType);
+				throw new NoProductFoundException(INVALIDBARCODETYPE_MESSAGE + barcodeType);
 			}
 		} else if (!stroke.isEmpty() && !colourCode.isEmpty() && !replenishmentMethod.isEmpty()) {
 			return productRepository.findByBarcodeStrokeColourCodeAndRM(VERSION, barcodes, STROKE_NUMBER, stroke, COLOUR_CODE, colourCode, OUTLET_PRODUCT, replenishmentMethod);
@@ -244,19 +243,19 @@ public class ProductServiceImpl implements ProductService {
 			if (enumValue != null) {
 				return productRepository.findByBarcodeInAndStrokeNumberAndBarcodeType(VERSION, BARCODES + barcodeType, barcodes, stroke);
 			} else {
-				throw new NoProductFoundException("Invalid barcodeType. No Product found with the entered barcodeType " + barcodeType);
+				throw new NoProductFoundException(INVALIDBARCODETYPE_MESSAGE + barcodeType);
 			}
 		} else if (!colourCode.isEmpty() && !barcodeType.isEmpty()) {
 			if (enumValue != null) {
 				return productRepository.findByBarcodeInAndColourCodeAndBarcodeType(VERSION, BARCODES + barcodeType, barcodes, colourCode);
 			} else {
-				throw new NoProductFoundException("Invalid barcodeType. No Product found with the entered barcodeType " + barcodeType);
+				throw new NoProductFoundException(INVALIDBARCODETYPE_MESSAGE + barcodeType);
 			}
 		} else if (!barcodeType.isEmpty() && !replenishmentMethod.isEmpty()) {
 			if (enumValue != null) {
 				return productRepository.findByBarcodeInBarcodeTypeAndReplenishmentMethod(VERSION, BARCODES + barcodeType, barcodes, replenishmentMethod);
 			} else {
-				throw new NoProductFoundException("Invalid barcodeType. No Product found with the entered barcodeType " + barcodeType);
+				throw new NoProductFoundException(INVALIDBARCODETYPE_MESSAGE + barcodeType);
 			}
 		} else if (!stroke.isEmpty() && !colourCode.isEmpty()) {
 			return productRepository.findByBarcodeInAndTwoFilters(VERSION, barcodes, STROKE_NUMBER, stroke, COLOUR_CODE, colourCode);
@@ -274,7 +273,7 @@ public class ProductServiceImpl implements ProductService {
 			if (enumValue != null) {
 				return productRepository.findByBarcodeAndFilteredAttributeIn(VERSION, BARCODES + barcodeType, barcodes);
 			} else {
-				throw new NoProductFoundException("Invalid barcodeType. No Product found with the entered barcodeType " + barcodeType);
+				throw new NoProductFoundException(INVALIDBARCODETYPE_MESSAGE + barcodeType);
 			}
 		}  else {
 			return productRepository.findByBarcodeIn(VERSION, BARCODE_UPC, barcodes);

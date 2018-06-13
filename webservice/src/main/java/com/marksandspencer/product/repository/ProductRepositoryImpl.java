@@ -2,7 +2,6 @@ package com.marksandspencer.product.repository;
 
 import com.marksandspencer.product.domain.Group;
 import com.marksandspencer.product.domain.Product;
-import com.marksandspencer.product.domain.ProductEnums;
 import com.mongodb.BasicDBObject;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
@@ -36,8 +35,6 @@ public class ProductRepositoryImpl implements ProductRepositoryGrouping, Product
     private static final String PRODUCT_FIELD_DESCRIPTIONS_TEXT_DESC = "textDesc";
 
     private static final String REGEX_OPTION_CASE_INSENSITIVE = "i";
-
-    private static final String PRODUCT_FIELD_BARCODES_UPC = "barcodes.UPC";
 
     private static final String PRODUCT_FIELD_UPC = "upc";
 
@@ -95,13 +92,6 @@ public class ProductRepositoryImpl implements ProductRepositoryGrouping, Product
     @Override
     public Page<Product> findByParamsMatchRegex(String productIdRegex, String descriptionRegex, String barcodeRegex, String barcodeTypeRegex, String strokeNumberRegex, String colourCodeRegex, String assortmentListTypeRegex, String statusRegex, Pageable pageable) {
         Criteria criteria = new Criteria();
-        System.out.println(".................................");
-        System.out.println(".................................");
-        System.out.println(".................................");
-        System.out.println(".................................");
-        System.out.println(".................................");
-        System.out.println(".................................");
-        System.out.println("BARCODE TYPE REGEX........" + barcodeTypeRegex);
         if (isNotEmpty(productIdRegex)) {
             criteria = criteria.and(PRODUCT_FIELD_ID).regex(productIdRegex);
         }
