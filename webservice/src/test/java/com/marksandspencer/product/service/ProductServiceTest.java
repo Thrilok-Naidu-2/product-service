@@ -89,6 +89,8 @@ public class ProductServiceTest {
 
 	private static final String BARCODE_REGEX = "dummyRegex3";
 
+	private static final String BARCODETYPE_REGEX = "upc";
+
 	private static final String STROKE_REGEX = "dummyRegex4";
 
 	private static final String COLOUR_CODE_REGEX = "dummyRegex5";
@@ -285,7 +287,7 @@ public class ProductServiceTest {
 
 	@Test
 	public void shouldGetProductListingForParameterValuesRegex() {
-		when(productRepository.findByParamsMatchRegex(PRODUCT_ID_REGEX, PRODUCT_DESCRIPTION_REGEX, BARCODE_REGEX, STROKE_REGEX, COLOUR_CODE_REGEX, ASSORTMENT_LIST_TYPE_REGEX, STATUS_REGEX, defaultPageRequest)).thenReturn(defaultPageProductsList);
+		when(productRepository.findByParamsMatchRegex(PRODUCT_ID_REGEX, PRODUCT_DESCRIPTION_REGEX, BARCODE_REGEX, BARCODETYPE_SHORTCODE, STROKE_REGEX, COLOUR_CODE_REGEX, ASSORTMENT_LIST_TYPE_REGEX, STATUS_REGEX, defaultPageRequest)).thenReturn(defaultPageProductsList);
 
 		final Page<ProductListing> listing = productService.searchProductsByParamValueRegex(PRODUCT_ID_REGEX, PRODUCT_DESCRIPTION_REGEX, BARCODE_REGEX, BARCODETYPE_SHORTCODE, STROKE_REGEX, COLOUR_CODE_REGEX, ASSORTMENT_LIST_TYPE_REGEX, STATUS_REGEX, defaultPageRequest);
 
