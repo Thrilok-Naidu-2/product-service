@@ -229,7 +229,7 @@ public class ProductSearchAcceptanceTest {
 	@Test
 	public void shouldReturnProductForExactUniqueBarcode() {
 		withParameter(PARAMETER_BARCODE, BARCODE_2);
-		withParameter(PARAMETER_BARCODETYPE, REGEX_BARCODETYPE);
+		withParameter(PARAMETER_BARCODETYPE, "upc");
 
 		expectProducts(ID_2);
 
@@ -414,7 +414,7 @@ public class ProductSearchAcceptanceTest {
 	@Test
 	public void shouldReturnProductForUniqueBarcodeRegex() {
 		withParameter(PARAMETER_BARCODE, REGEX_BARCODE_3);
-		withParameter(PARAMETER_BARCODETYPE, REGEX_BARCODETYPE);
+		withParameter(PARAMETER_BARCODETYPE, "upc");
 
 		expectProducts(ID_3);
 
