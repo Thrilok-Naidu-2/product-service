@@ -292,15 +292,15 @@ public class Version {
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     public static class ComparativePricing {
 
-        private double value;
+        private Double value;
 
         private String unitsOfComparison;
 
-        public double getValue() {
+        public Double getValue() {
             return value;
         }
 
-        public void setValue(double value) {
+        public void setValue(Double value) {
             this.value = value;
         }
 

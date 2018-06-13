@@ -835,7 +835,7 @@ public class Product {
             return primarySizePosition;
         }
 
-        public void setPrimarySizePosition(final int primarySizePosition) {
+        public void setPrimarySizePosition(final Integer primarySizePosition) {
             this.primarySizePosition = primarySizePosition;
         }
 
@@ -933,11 +933,11 @@ public class Product {
         @JsonProperty
         private Integer numberOfServings;
 
-        public double getAlcoholPercentage() {
+        public Double getAlcoholPercentage() {
             return alcoholPercentage;
         }
 
-        public void setAlcoholPercentage(final double alcoholPercentage) {
+        public void setAlcoholPercentage(final Double alcoholPercentage) {
             this.alcoholPercentage = alcoholPercentage;
         }
 
