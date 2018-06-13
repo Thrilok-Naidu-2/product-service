@@ -81,6 +81,7 @@ public class KafkaMessageHandler {
      * @param articles List of articles pulled from the xml message.
      * @return true if will edit database
      */
+
     private boolean shouldProcessMessage(List<I0016Message.Article> articles, final I0016Message message) {
         List<String> articleIds = articles.stream().map(I0016Message.Article::getArticleNo).distinct().collect(Collectors.toList());
         List<Product> products = productRepository.findAllByProductIdIn(articleIds);
