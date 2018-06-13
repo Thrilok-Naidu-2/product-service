@@ -550,7 +550,7 @@ public class I0016UpdateParserTest {
 		when(referenceDataService.getSecondarySize(anyString(), anyString())).thenReturn(size);
 		List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
 		assertThat(resultProductList.get(0).getSize().getPrimarySizeDesc(), is(LoggingConstants.STRING_NOT_DEFINED));
-		assertEquals(resultProductList.get(0).getSize().getPrimarySizePosition(), LoggingConstants.INT_NOT_DEFINED);
+		assertEquals(resultProductList.get(0).getSize().getPrimarySizePosition(), Integer.valueOf(LoggingConstants.INT_NOT_DEFINED));
 		assertThat(resultProductList.get(0).getSize().getSecondarySizeDesc(), is(SIZE_DESC_1));
 		assertThat(resultProductList.get(0).getSize().getSecondarySizePosition(), is(SIZE_POSITION_REF_DATA));
 
@@ -567,7 +567,7 @@ public class I0016UpdateParserTest {
 		when(referenceDataService.getSecondarySize(anyString(), anyString())).thenReturn(size);
 		List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
 		assertThat(resultProductList.get(0).getSize().getPrimarySizeDesc(), is(LoggingConstants.STRING_NOT_DEFINED));
-		assertEquals(resultProductList.get(0).getSize().getPrimarySizePosition(), LoggingConstants.INT_NOT_DEFINED);
+		assertEquals(resultProductList.get(0).getSize().getPrimarySizePosition(), Integer.valueOf(LoggingConstants.INT_NOT_DEFINED));
 		assertThat(resultProductList.get(0).getSize().getSecondarySizeDesc(), is(SIZE_DESC_1));
 		assertThat(resultProductList.get(0).getSize().getSecondarySizePosition(), is(SIZE_POSITION_REF_DATA));
 

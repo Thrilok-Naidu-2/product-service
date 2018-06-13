@@ -110,7 +110,7 @@ public class Tax {
     public static class OutputTax {
 
         @JsonProperty
-        private int outputTaxType;
+        private Integer outputTaxType;
 
         @JsonProperty
         private String category;
@@ -118,11 +118,11 @@ public class Tax {
         @JsonProperty
         private String classification;
 
-        public int getOutputTaxType() {
+        public Integer getOutputTaxType() {
             return outputTaxType;
         }
 
-        public void setOutputTaxType(final int outputTaxType) {
+        public void setOutputTaxType(final Integer outputTaxType) {
             this.outputTaxType = outputTaxType;
         }
 
@@ -187,7 +187,7 @@ public class Tax {
         private String classificationValue;
 
         @JsonProperty
-        private double percentage;
+        private Double percentage;
 
         public String getCategoryValue() {
             return categoryValue;
@@ -205,11 +205,11 @@ public class Tax {
             this.classificationValue = classificationValue;
         }
 
-        public double getPercentage() {
+        public Double getPercentage() {
             return percentage;
         }
 
-        public void setPercentage(double percentage) {
+        public void setPercentage(Double percentage) {
             this.percentage = percentage;
         }
 

@@ -166,6 +166,7 @@ public class ProductFactory {
 
 		List<Version> versions = new ArrayList<>();
 		Version version = new Version();
+		version.setVersion(0);
 		version.setDepth("Depth");
 		version.setHeight("Height");
 		version.setUnitsOfDimension("cm");
