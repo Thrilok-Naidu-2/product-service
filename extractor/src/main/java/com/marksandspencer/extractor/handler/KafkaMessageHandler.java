@@ -46,6 +46,7 @@ public class KafkaMessageHandler {
 
     private void process(final I0016Message message) {
         logWithMessageId(message);
+        logWithIDocNum(message);
         logger.info("Processing message.");
         final List<I0016Message.Article> articles = ParserUtils.getArticlesFromI0016Message(message);
         if (shouldProcessMessage(articles, message)) {
@@ -65,6 +66,14 @@ public class KafkaMessageHandler {
         }
     }
 
+    private void logWithIDocNum(final I0016Message i0016Message) {
+        if (i0016Message != null && i0016Message.getHeader() != null && i0016Message.getHeader().getIntegrationExtension() != null ) {
+            String iDocNum = i0016Message.getHeader().getIntegrationExtension().getiDocNum();
+            MDC.put("sourceTransactionId", iDocNum);
+        } else {
+            logger.warn("No IDocNum found for message");
+        }
+    }
     /**
      * We will only want to process a message if we are going to change the database.
      * This means only if there is no article in the db already, or if the new article has a later timestamp than the one in the db, will we update.
