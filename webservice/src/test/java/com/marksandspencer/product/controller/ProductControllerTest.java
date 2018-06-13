@@ -326,13 +326,14 @@ public class ProductControllerTest {
 
 	@Test
 	public void shouldGetPaginatedProductListWhenSearchByParamValueRegex() {
-		when(productService.searchProductsByParamValueRegex(eq(PRODUCT_ID_REGEX), eq(DESCRIPTION_REGEX), eq(BARCODE_REGEX), eq(STROKE_REGEX), eq(COLOUR_CODE_REGEX), eq(ASSORTMENT_LIST_TYPE_REGEX), eq(STATUS_REGEX), eq(pageRequest))).thenReturn(pagedProductList);
+		when(productService.searchProductsByParamValueRegex(eq(PRODUCT_ID_REGEX), eq(DESCRIPTION_REGEX), eq(BARCODE_REGEX), eq(BARCODE_TYPE), eq(STROKE_REGEX), eq(COLOUR_CODE_REGEX), eq(ASSORTMENT_LIST_TYPE_REGEX), eq(STATUS_REGEX), eq(pageRequest))).thenReturn(pagedProductList);
 
 		given()
 				.accept(APPLICATION_JSON_VALUE)
 				.queryParam(PARAMETER_PRODUCT_ID, PRODUCT_ID_REGEX)
 				.queryParam(PARAMETER_PRODUCT_DESCRIPTION, DESCRIPTION_REGEX)
 				.queryParam(PARAMETER_BARCODE, BARCODE_REGEX)
+				.queryParam(PARAMETER_BARCODE_TYPE, BARCODE_TYPE)
 				.queryParam(PARAMETER_STROKENUMBER, STROKE_REGEX)
 				.queryParam(PARAMETER_COLOUR_CODE, COLOUR_CODE_REGEX)
 				.queryParam(PARAMETER_PAGE_NO, PAGE_NO)
@@ -353,13 +354,14 @@ public class ProductControllerTest {
 	@Test
 	public void shouldGetEmptyProductListWhenSearchFoundNoProduct() {
 		final Page<ProductListing> noProductResult = new PageImpl<>(Collections.emptyList());
-		when(productService.searchProductsByParamValueRegex(eq(PRODUCT_ID_REGEX), eq(DESCRIPTION_REGEX), eq(BARCODE_REGEX), eq(STROKE_REGEX), eq(COLOUR_CODE_REGEX), eq(ASSORTMENT_LIST_TYPE_REGEX), eq(STATUS_REGEX), any(Pageable.class))).thenReturn(noProductResult);
+		when(productService.searchProductsByParamValueRegex(eq(PRODUCT_ID_REGEX), eq(DESCRIPTION_REGEX), eq(BARCODE_REGEX), eq(BARCODE_TYPE), eq(STROKE_REGEX), eq(COLOUR_CODE_REGEX), eq(ASSORTMENT_LIST_TYPE_REGEX), eq(STATUS_REGEX), any(Pageable.class))).thenReturn(noProductResult);
 
 		given()
 				.accept(APPLICATION_JSON_VALUE)
 				.queryParam(PARAMETER_PRODUCT_ID, PRODUCT_ID_REGEX)
 				.queryParam(PARAMETER_PRODUCT_DESCRIPTION, DESCRIPTION_REGEX)
 				.queryParam(PARAMETER_BARCODE, BARCODE_REGEX)
+				.queryParam(PARAMETER_BARCODE_TYPE, BARCODE_TYPE)
 				.queryParam(PARAMETER_STROKENUMBER, STROKE_REGEX)
 				.queryParam(PARAMETER_COLOUR_CODE, COLOUR_CODE_REGEX)
 				.queryParam(PARAMETER_ASSORTMENT_LIST_TYPE, ASSORTMENT_LIST_TYPE_REGEX)
@@ -374,7 +376,7 @@ public class ProductControllerTest {
 
 	@Test
 	public void searchShouldHandleOptionalParamRegex() {
-		when(productService.searchProductsByParamValueRegex(isNull(String.class), isNull(String.class), isNull(String.class), isNull(String.class), isNull(String.class), isNull(String.class), isNull(String.class), any(Pageable.class))).thenReturn(defaultProductList);
+		when(productService.searchProductsByParamValueRegex(isNull(String.class), isNull(String.class), isNull(String.class),isNull(String.class), isNull(String.class), isNull(String.class), isNull(String.class), isNull(String.class), any(Pageable.class))).thenReturn(defaultProductList);
 
 		given()
 				.accept(APPLICATION_JSON_VALUE)
