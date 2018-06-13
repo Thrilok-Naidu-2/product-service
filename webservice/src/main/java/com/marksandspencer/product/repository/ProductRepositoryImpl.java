@@ -36,6 +36,10 @@ public class ProductRepositoryImpl implements ProductRepositoryGrouping, Product
 
     private static final String REGEX_OPTION_CASE_INSENSITIVE = "i";
 
+    private static final String PRODUCT_FIELD_VERSION = "version";
+
+    private static final String PRODUCT_FIELD_BARCODES = "barcodes";
+
     private static final String PRODUCT_FIELD_UPC = "upc";
 
     private static final String PRODUCT_FIELD_EAN8 = "ean8";
@@ -101,10 +105,10 @@ public class ProductRepositoryImpl implements ProductRepositoryGrouping, Product
         }
 
         if (isNotEmpty(barcode)) {
-            criteria = criteria.and(PRODUCT_FIELD_UPC).regex(barcode);
-//            criteria = criteria.and(PRODUCT_FIELD_EAN8).regex(barcode);
-//            criteria = criteria.and(PRODUCT_FIELD_EAN13).regex(barcode);
-//            criteria = criteria.and(PRODUCT_FIELD_SHORTCODE).regex(barcode);
+            criteria = criteria.and(PRODUCT_FIELD_VERSION).elemMatch(Criteria.where(PRODUCT_FIELD_BARCODES).elemMatch(Criteria.where(PRODUCT_FIELD_UPC).regex(barcode)));
+//            criteria = criteria.and(PRODUCT_FIELD_VERSION).elemMatch(Criteria.where(PRODUCT_FIELD_BARCODES).elemMatch(Criteria.where(PRODUCT_FIELD_EAN8).regex(barcode)));
+//            criteria = criteria.and(PRODUCT_FIELD_VERSION).elemMatch(Criteria.where(PRODUCT_FIELD_BARCODES).elemMatch(Criteria.where(PRODUCT_FIELD_EAN13).regex(barcode)));
+//            criteria = criteria.and(PRODUCT_FIELD_VERSION).elemMatch(Criteria.where(PRODUCT_FIELD_BARCODES).elemMatch(Criteria.where(PRODUCT_FIELD_SHORTCODE).regex(barcode)));
         }
 
         if (isNotEmpty(strokeNumber)) {
