@@ -376,7 +376,7 @@ public class ProductControllerTest {
 
 	@Test
 	public void searchShouldHandleOptionalParamRegex() {
-		when(productService.searchProductsByParamValueRegex(isNull(String.class), isNull(String.class), isNull(String.class),isNull(String.class), isNull(String.class), isNull(String.class), isNull(String.class), isNull(String.class), any(Pageable.class))).thenReturn(defaultProductList);
+		when(productService.searchProductsByParamValueRegex(isNull(String.class), isNull(String.class), isNull(String.class), isNull(String.class), isNull(String.class), isNull(String.class), isNull(String.class), isNull(String.class), any(Pageable.class))).thenReturn(defaultProductList);
 
 		given()
 				.accept(APPLICATION_JSON_VALUE)

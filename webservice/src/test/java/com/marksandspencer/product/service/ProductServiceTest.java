@@ -320,8 +320,6 @@ public class ProductServiceTest {
 		assertPagedListingSimilarToPagedList(listing, defaultPageProductsList);
 	}
 
-	/** Product By Barcodes :GET and POST**/
-
 	@Test
 	public void shouldGetProductByBarcodeAndStatus() {
 		when(productRepository.findProductByBarcodeAndStatus(VERSION, BARCODE, ACTIVE)).thenReturn(defaultProduct);
@@ -583,7 +581,7 @@ public class ProductServiceTest {
 
 		thrown.expect(NoProductFoundException.class);
 		thrown.expectMessage("Invalid barcodeType. No Product found with the entered barcodeType " + INVALIDBARCODETYPE);
-		productService.getProductsByBarcodesFilterStrokeColourCodeAndReplenishmentMethod(barcodes, STROKE,"", "",  INVALIDBARCODETYPE);
+		productService.getProductsByBarcodesFilterStrokeColourCodeAndReplenishmentMethod(barcodes, STROKE, "", "",  INVALIDBARCODETYPE);
 	}
 
 	@Test
