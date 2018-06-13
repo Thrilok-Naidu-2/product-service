@@ -136,7 +136,7 @@ public class Product {
     private ProductEnums.AssortmentListType assortmentListType;
 
     @JsonProperty
-    private boolean barcodeIndicator;
+    private Boolean barcodeIndicator;
 
     @JsonProperty
     @Indexed(name = "strokeNumber_1")
@@ -190,7 +190,7 @@ public class Product {
     private List<Colour> colours;
 
     @JsonProperty
-    private boolean isEcomExclusive;
+    private Boolean isEcomExclusive;
 
     @JsonProperty
     @JsonDeserialize(as = ProductSeason.class)
@@ -454,19 +454,19 @@ public class Product {
         this.assortmentListType = assortmentListType;
     }
 
-    public boolean isEcomExclusive() {
+    public Boolean isEcomExclusive() {
         return isEcomExclusive;
     }
 
-    public void setEcomExclusive(final boolean isEcomExclusive) {
+    public void setEcomExclusive(final Boolean isEcomExclusive) {
         this.isEcomExclusive = isEcomExclusive;
     }
 
-    public boolean isBarcodeIndicator() {
+    public Boolean isBarcodeIndicator() {
         return barcodeIndicator;
     }
 
-    public void setBarcodeIndicator(final boolean barcodeIndicator) {
+    public void setBarcodeIndicator(final Boolean barcodeIndicator) {
         this.barcodeIndicator = barcodeIndicator;
     }
 
