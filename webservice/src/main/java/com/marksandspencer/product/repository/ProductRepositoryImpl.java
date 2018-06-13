@@ -90,37 +90,37 @@ public class ProductRepositoryImpl implements ProductRepositoryGrouping, Product
     }
 
     @Override
-    public Page<Product> findByParamsMatchRegex(String productIdRegex, String descriptionRegex, String barcodeRegex, String barcodeTypeRegex, String strokeNumberRegex, String colourCodeRegex, String assortmentListTypeRegex, String statusRegex, Pageable pageable) {
+    public Page<Product> findByParamsMatchRegex(String productId, String description, String barcode, String barcodeType, String strokeNumber, String colourCode, String assortmentListType, String status, Pageable pageable) {
         Criteria criteria = new Criteria();
-        if (isNotEmpty(productIdRegex)) {
-            criteria = criteria.and(PRODUCT_FIELD_ID).regex(productIdRegex);
+        if (isNotEmpty(productId)) {
+            criteria = criteria.and(PRODUCT_FIELD_ID).regex(productId);
         }
 
-        if (isNotEmpty(descriptionRegex)) {
-            criteria = criteria.and(PRODUCT_FIELD_DESCRIPTIONS).elemMatch(Criteria.where(PRODUCT_FIELD_DESCRIPTIONS_TEXT_DESC).regex(descriptionRegex, REGEX_OPTION_CASE_INSENSITIVE));
+        if (isNotEmpty(description)) {
+            criteria = criteria.and(PRODUCT_FIELD_DESCRIPTIONS).elemMatch(Criteria.where(PRODUCT_FIELD_DESCRIPTIONS_TEXT_DESC).regex(description, REGEX_OPTION_CASE_INSENSITIVE));
         }
 
-        if (isNotEmpty(barcodeRegex) && isNotEmpty(barcodeTypeRegex)) {
-            criteria = criteria.and(PRODUCT_FIELD_UPC).regex(barcodeRegex);
-            criteria = criteria.and(PRODUCT_FIELD_EAN8).regex(barcodeRegex);
-            criteria = criteria.and(PRODUCT_FIELD_EAN13).regex(barcodeRegex);
-            criteria = criteria.and(PRODUCT_FIELD_SHORTCODE).regex(barcodeRegex);
+        if (isNotEmpty(barcode) && isNotEmpty(barcodeType)) {
+            criteria = criteria.and(PRODUCT_FIELD_UPC).regex(barcode);
+            criteria = criteria.and(PRODUCT_FIELD_EAN8).regex(barcode);
+            criteria = criteria.and(PRODUCT_FIELD_EAN13).regex(barcode);
+            criteria = criteria.and(PRODUCT_FIELD_SHORTCODE).regex(barcode);
         }
 
-        if (isNotEmpty(strokeNumberRegex)) {
-            criteria = criteria.and(PRODUCT_FIELD_STROKE_NUMBER).regex(strokeNumberRegex);
+        if (isNotEmpty(strokeNumber)) {
+            criteria = criteria.and(PRODUCT_FIELD_STROKE_NUMBER).regex(strokeNumber);
         }
 
-        if (isNotEmpty(colourCodeRegex)) {
-            criteria = criteria.and(PRODUCT_FIELD_COLOUR_CODE).regex(colourCodeRegex, REGEX_OPTION_CASE_INSENSITIVE);
+        if (isNotEmpty(colourCode)) {
+            criteria = criteria.and(PRODUCT_FIELD_COLOUR_CODE).regex(colourCode, REGEX_OPTION_CASE_INSENSITIVE);
         }
 
-        if (isNotEmpty(assortmentListTypeRegex)) {
-            criteria = criteria.and(PRODUCT_FIELD_ASSORTMENT_LIST_TYPE).regex(assortmentListTypeRegex);
+        if (isNotEmpty(assortmentListType)) {
+            criteria = criteria.and(PRODUCT_FIELD_ASSORTMENT_LIST_TYPE).regex(assortmentListType);
         }
 
-        if (isNotEmpty(statusRegex)) {
-            criteria = criteria.and(PRODUCT_FIELD_STATUS).regex(statusRegex);
+        if (isNotEmpty(status)) {
+            criteria = criteria.and(PRODUCT_FIELD_STATUS).regex(status);
         }
 
         Query query = new Query().addCriteria(criteria).with(pageable);

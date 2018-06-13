@@ -174,9 +174,9 @@ public class ProductServiceImpl implements ProductService {
 	}
 
 	@Override
-	public Page<ProductListing> searchProductsByParamValueRegex(final String productIdRegex, final String productDescriptionRegex, final String barcodeRegex, final String barcodeTypeRegex, final String strokeRegex, final String colourCodeRegex, final String assortmentListTypeRegex, final String statusRegex,
-																final Pageable pageable) {
-		final Page<Product> pageProduct = productRepository.findByParamsMatchRegex(productIdRegex, productDescriptionRegex, barcodeRegex,barcodeTypeRegex, strokeRegex, colourCodeRegex, assortmentListTypeRegex, statusRegex, pageable);
+	public Page<ProductListing> searchProductsByParamValueRegex(final String productId, final String productDescription, final String barcode, final String barcodeType, final String stroke, final String colourCode, final String assortmentListType, final String status, final Pageable pageable) {
+		final Page<Product> pageProduct = productRepository
+				.findByParamsMatchRegex(productId, productDescription, barcode, barcodeType, stroke, colourCode, assortmentListType, status, pageable);
 
 		return pageProduct.map(ProductListing::new);
 	}
