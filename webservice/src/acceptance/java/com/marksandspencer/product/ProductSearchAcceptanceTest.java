@@ -110,6 +110,8 @@ public class ProductSearchAcceptanceTest {
 
 	private static final String PARAMETER_BARCODE = "barcode";
 
+	private static final String PARAMETER_BARCODETYPE = "barcodeType";
+
 	private static final String PARAMETER_STROKE = "strokeNumber";
 
 	private static final String PARAMETER_COLOUR_CODE = "colourCode";
@@ -123,6 +125,8 @@ public class ProductSearchAcceptanceTest {
 	private static final String REGEX_ID_3 = "^000000021200085003$";
 
 	private static final String REGEX_DESCRIPTION_3 = "^Des.*ion3";
+
+	private static final String REGEX_BARCODETYPE = "shortCode";
 
 	private static final String REGEX_BARCODE_3 = "[\\d]+8$";
 
@@ -408,6 +412,7 @@ public class ProductSearchAcceptanceTest {
 	@Test
 	public void shouldReturnProductForUniqueBarcodeRegex() {
 		withParameter(PARAMETER_BARCODE, REGEX_BARCODE_3);
+		withParameter(PARAMETER_BARCODETYPE, REGEX_BARCODETYPE);
 
 		expectProducts(ID_3);
 
