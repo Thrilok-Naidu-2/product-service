@@ -90,7 +90,7 @@ public class ProductRepositoryImpl implements ProductRepositoryGrouping, Product
     }
 
     @Override
-    public Page<Product> findByParamsMatchRegex(String productId, String description, String barcode, String barcodeType, String strokeNumber, String colourCode, String assortmentListType, String status, Pageable pageable) {
+    public Page<Product> findByParamsMatchRegex(String productId, String description, String barcode, String strokeNumber, String colourCode, String assortmentListType, String status, Pageable pageable) {
         Criteria criteria = new Criteria();
         if (isNotEmpty(productId)) {
             criteria = criteria.and(PRODUCT_FIELD_ID).regex(productId);
@@ -100,11 +100,11 @@ public class ProductRepositoryImpl implements ProductRepositoryGrouping, Product
             criteria = criteria.and(PRODUCT_FIELD_DESCRIPTIONS).elemMatch(Criteria.where(PRODUCT_FIELD_DESCRIPTIONS_TEXT_DESC).regex(description, REGEX_OPTION_CASE_INSENSITIVE));
         }
 
-        if (isNotEmpty(barcode) && isNotEmpty(barcodeType)) {
+        if (isNotEmpty(barcode)) {
             criteria = criteria.and(PRODUCT_FIELD_UPC).regex(barcode);
-            criteria = criteria.and(PRODUCT_FIELD_EAN8).regex(barcode);
-            criteria = criteria.and(PRODUCT_FIELD_EAN13).regex(barcode);
-            criteria = criteria.and(PRODUCT_FIELD_SHORTCODE).regex(barcode);
+//            criteria = criteria.and(PRODUCT_FIELD_EAN8).regex(barcode);
+//            criteria = criteria.and(PRODUCT_FIELD_EAN13).regex(barcode);
+//            criteria = criteria.and(PRODUCT_FIELD_SHORTCODE).regex(barcode);
         }
 
         if (isNotEmpty(strokeNumber)) {
