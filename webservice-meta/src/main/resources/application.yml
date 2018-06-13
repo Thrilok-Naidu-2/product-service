@@ -25,7 +25,7 @@ spring:
     multipart:
       max-file-size: 10Mb
       max-request-size: 10Mb
-      location: /data/upload_tmp
+      location: /
 logging:
   level.ROOT: ERROR
 logging.level.com.marksandspencer: INFO
