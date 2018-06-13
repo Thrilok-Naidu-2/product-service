@@ -213,7 +213,7 @@ public class ProductServiceImpl implements ProductService {
 		Product product;
 		Barcodes[] enumValues = Barcodes.values();
 		Barcodes enumValue = Arrays.stream(enumValues).filter(barcodeTypeEnumValue -> barcodeTypeEnumValue.toString().equals(barcodeType)).findAny().orElse(null);
-
+		System.out.println("barcodeType......." + barcodeType);
 		if (!stroke.isEmpty() && !colourCode.isEmpty() && !replenishmentMethod.isEmpty() && !barcodeType.isEmpty()) {
 			if(enumValue != null) {
 				return productRepository.findByAll(VERSION, BARCODES + barcodeType, barcodes, STROKE_NUMBER, stroke, COLOUR_CODE, colourCode, OUTLET_PRODUCT, replenishmentMethod);

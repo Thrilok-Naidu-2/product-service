@@ -95,8 +95,13 @@ public class ProductRepositoryImpl implements ProductRepositoryGrouping, Product
     @Override
     public Page<Product> findByParamsMatchRegex(String productIdRegex, String descriptionRegex, String barcodeRegex, String barcodeTypeRegex, String strokeNumberRegex, String colourCodeRegex, String assortmentListTypeRegex, String statusRegex, Pageable pageable) {
         Criteria criteria = new Criteria();
-
-        System.out.println("BARCODE REGEX........" + barcodeRegex);
+        System.out.println(".................................");
+        System.out.println(".................................");
+        System.out.println(".................................");
+        System.out.println(".................................");
+        System.out.println(".................................");
+        System.out.println(".................................");
+        System.out.println("BARCODE TYPE REGEX........" + barcodeTypeRegex);
         if (isNotEmpty(productIdRegex)) {
             criteria = criteria.and(PRODUCT_FIELD_ID).regex(productIdRegex);
         }
@@ -106,15 +111,10 @@ public class ProductRepositoryImpl implements ProductRepositoryGrouping, Product
         }
 
         if (isNotEmpty(barcodeRegex) && isNotEmpty(barcodeTypeRegex)) {
-            if (barcodeTypeRegex.equals(ProductEnums.Barcodes.UPC)) {
-                criteria = criteria.and(PRODUCT_FIELD_UPC).regex(barcodeRegex);
-            } else if (barcodeTypeRegex.equals(ProductEnums.Barcodes.EAN8)) {
-                criteria = criteria.and(PRODUCT_FIELD_EAN8).regex(barcodeRegex);
-            } else if (barcodeTypeRegex.equals(ProductEnums.Barcodes.EAN13)) {
-                criteria = criteria.and(PRODUCT_FIELD_EAN13).regex(barcodeRegex);
-            } else if (barcodeTypeRegex.equals(ProductEnums.Barcodes.SHORTCODE)) {
-                criteria = criteria.and(PRODUCT_FIELD_SHORTCODE).regex(barcodeRegex);
-            }
+            criteria = criteria.and(PRODUCT_FIELD_UPC).regex(barcodeRegex);
+            criteria = criteria.and(PRODUCT_FIELD_EAN8).regex(barcodeRegex);
+            criteria = criteria.and(PRODUCT_FIELD_EAN13).regex(barcodeRegex);
+            criteria = criteria.and(PRODUCT_FIELD_SHORTCODE).regex(barcodeRegex);
         }
 
         if (isNotEmpty(strokeNumberRegex)) {
