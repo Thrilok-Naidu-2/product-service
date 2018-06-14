@@ -39,6 +39,7 @@ eventhub:
   sendEvents: true
   statusChangeUpdateEvents: true
   attributeChangeUpdateEvents: false
+  deleteEvents: true
   sasKeyName: es
   storageAccountName: es-dev-eventhub
   nameSpaceName: es-eventhub

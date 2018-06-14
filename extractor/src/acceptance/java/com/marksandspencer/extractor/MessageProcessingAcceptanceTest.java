@@ -279,6 +279,38 @@ public class MessageProcessingAcceptanceTest {
     }
 
     @Test
+    public void shouldSendUpcDeleteUpdateEvent() throws InterruptedException {
+        addMessageFromFile(FILE_NAME_STATUS_04);
+        addMessageFromFile(FILE_NAME_STATUS_05);
+
+        processMessagesIntoProducts();
+
+        assertNumberOfRepositoryUpdates(1);
+        //TODO - assert that the eventhub has been called
+        try {
+            verify(eventHubService).sendEvent(anyObject(), anyString(), anyObject());
+        } catch (Exception e) {
+            fail("Unexpected Exception thrown calling eventhub");
+        }
+    }
+
+    @Test
+    public void shouldSendDeleteEvent() throws InterruptedException {
+        addMessageFromFile(FILE_NAME_PRODUCT);
+        addMessageFromFile(FILE_NAME_PRODUCT_08_STATUS);
+
+        processMessagesIntoProducts();
+
+        assertNumberOfRepositoryDeletions(1);
+        //TODO - assert that the eventhub has been called
+        try {
+            verify(eventHubService).sendEvent(anyObject(), anyString(), anyObject());
+        } catch (Exception e) {
+            fail("Unexpected Exception thrown calling eventhub");
+        }
+    }
+
+    @Test
     public void shouldSendSuspendedDate() throws InterruptedException {
         addMessageFromFile(FILE_NAME_SUSPENDED_DATE);
 

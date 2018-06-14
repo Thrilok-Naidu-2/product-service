@@ -2,6 +2,8 @@ package com.marksandspencer.extractor.handler;
 
 import com.marksandspencer.extractor.domain.kafka.I0016Message;
 import com.marksandspencer.extractor.domain.persistence.Product;
+import com.marksandspencer.extractor.handler.event.ProductUpcDeleteEventHandler;
+import com.marksandspencer.extractor.handler.event.ProductUpdateEventHandler;
 import com.marksandspencer.extractor.logging.ProductLoggingConstants;
 import com.marksandspencer.extractor.parser.I0016UpdateParser;
 import com.marksandspencer.extractor.repository.ProductRepository;
@@ -28,7 +30,10 @@ public class ProductUpdateHandler {
     private ProductRepository productRepository;
 
     @Autowired
-    private ProductEventHandler productEventHandler;
+    private ProductUpdateEventHandler productUpdateEventHandler;
+
+    @Autowired
+    private ProductUpcDeleteEventHandler productUpcDeleteEventHandler;
 
     @Autowired
     private I0016UpdateParser i0016UpdateParser;
@@ -84,7 +89,8 @@ public class ProductUpdateHandler {
         }
         saveProduct(product);
         if (existingProduct != null && sendEvents) {
-            productEventHandler.process(product, existingProduct);
+            productUpdateEventHandler.process(product, existingProduct);
+            productUpcDeleteEventHandler.process(product, existingProduct);
         }
     }
 
@@ -106,13 +112,22 @@ public class ProductUpdateHandler {
         this.productRepository = productRepository;
     }
 
-    public ProductEventHandler getProductEventHandler() {
-        return productEventHandler;
+    public ProductUpdateEventHandler getProductUpdateEventHandler() {
+        return productUpdateEventHandler;
     }
 
     //TODO - do injection through constructor
-    public void setProductEventHandler(final ProductEventHandler productEventHandler) {
-        this.productEventHandler = productEventHandler;
+    public void setProductUpdateEventHandler(final ProductUpdateEventHandler productUpdateEventHandler) {
+        this.productUpdateEventHandler = productUpdateEventHandler;
+    }
+
+    public ProductUpcDeleteEventHandler getProductUpcDeleteEventHandler() {
+        return productUpcDeleteEventHandler;
+    }
+
+    //TODO - do injection through constructor
+    public void setProductUpcDeleteEventHandler(final ProductUpcDeleteEventHandler productUpcDeleteEventHandler) {
+        this.productUpcDeleteEventHandler = productUpcDeleteEventHandler;
     }
 }
 

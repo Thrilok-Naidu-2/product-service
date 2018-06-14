@@ -1,4 +1,4 @@
-package com.marksandspencer.extractor.handler;
+package com.marksandspencer.extractor.handler.event;
 
 import com.marksandspencer.common.service.ChangeTypeEnums;
 import com.marksandspencer.common.service.EventTrigger;
@@ -24,7 +24,7 @@ import java.util.List;
 import java.util.Map;
 
 @Component
-public class ProductEventHandler {
+public class ProductUpdateEventHandler {
 
     private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
@@ -86,7 +86,7 @@ public class ProductEventHandler {
         return diff;
     }
 
-    protected EventMetaData buildUpdateEvent(Product product, Map changedAttributes) {
+    public EventMetaData buildUpdateEvent(Product product, Map changedAttributes) {
 
 
         //TODO - if changed attributes then create the ProductUpdateEvent - which now must become a more generic EventMetaData object from eventhub-framework
@@ -119,7 +119,7 @@ public class ProductEventHandler {
             } else if (product.getAssortmentListType().equals(ProductEnums.AssortmentListType.FOODS)) {
                 eventType = EventEnums.PRODUCT_FOODS.value();
             }
-            eventHubService.sendEvent(eventMetaData, eventType, ChangeTypeEnums.UPDATE);
+            eventHubService.sendEvent(eventMetaData, "ProductUpdated", ChangeTypeEnums.UPDATE);
 
         } catch (Exception e) {
             logger.error("Error Thrown in Event Hub " + e.getMessage());

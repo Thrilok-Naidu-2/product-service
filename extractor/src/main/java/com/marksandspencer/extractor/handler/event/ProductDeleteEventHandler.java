@@ -1,0 +1,87 @@
+package com.marksandspencer.extractor.handler.event;
+
+import com.marksandspencer.common.service.ChangeTypeEnums;
+import com.marksandspencer.common.service.EventHubService;
+import com.marksandspencer.common.service.EventMetaData;
+import com.marksandspencer.common.service.EventTrigger;
+import com.marksandspencer.extractor.domain.persistence.Product;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.stereotype.Component;
+
+import java.util.HashMap;
+import java.util.Map;
+
+@Component
+public class ProductDeleteEventHandler {
+
+	private final Logger logger = LoggerFactory.getLogger(this.getClass());
+
+	private static final String PRODUCT_DELETE_TRIGGER = "SAP Message";
+
+	private static final String UPC = "UPC";
+
+	private static final String PRODUCT_DELETE_EVENT = "ProductDeleted";
+
+	private static final String pathToResource = "/api/products/";
+
+	private static final String pathToProduct = "id/";
+
+	private static final String version = "v1/";
+
+	@Value("${eventhub.deleteEvents}")
+	private boolean sendDeleteEventsEvents;
+
+	@Value("${kafka.handler.baseProductUrl}")
+	private String baseUrl;
+
+	@Autowired
+	private EventHubService eventHubService;
+
+	public void process(final Product existingProduct) {
+		Map<String, String> changedAttributesMap = new HashMap<>();
+		if (existingProduct.getBarcodes().containsKey(UPC)) {
+			changedAttributesMap.put(UPC, existingProduct.getBarcodes().get(UPC));
+		}
+		if (sendDeleteEventsEvents) {
+			emitDeleteEvent(buildDeleteEvent(existingProduct, changedAttributesMap));
+		}
+	}
+
+	public EventMetaData buildDeleteEvent(Product product, Map changedAttributes) {
+
+		EventMetaData eventMetaData = new EventMetaData();
+
+		EventTrigger eventTrigger = new EventTrigger();
+		eventTrigger.setSourceTriggerID(product.getMessageId());
+		eventTrigger.setTrigger(PRODUCT_DELETE_TRIGGER);
+		eventTrigger.setTriggerTimestamp(String.valueOf(product.getLastUpdatedSource()));
+
+		eventMetaData.setId(product.getProductId());
+		eventMetaData.setChangedAttributes(changedAttributes);
+		eventMetaData.setUrl(generateUri(product));
+		eventMetaData.setEventTrigger(eventTrigger);
+
+		return eventMetaData;
+	}
+
+	protected void emitDeleteEvent(final EventMetaData eventMetaData) {
+
+		try {
+			eventHubService.sendEvent(eventMetaData, PRODUCT_DELETE_EVENT, ChangeTypeEnums.DELETE);
+		} catch (Exception e) {
+			logger.error("Error Thrown in Event Hub " + e.getMessage());
+		}
+	}
+
+	private String generateUri(final Product product) {
+		final String apiKey = baseUrl + pathToResource + version + pathToProduct + product.getProductId();
+		return apiKey;
+	}
+
+	public void setEventHubService(EventHubService eventHubService) {
+		this.eventHubService = eventHubService;
+	}
+}

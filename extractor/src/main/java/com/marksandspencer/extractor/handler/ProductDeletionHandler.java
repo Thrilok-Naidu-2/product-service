@@ -1,12 +1,15 @@
 package com.marksandspencer.extractor.handler;
 
 import com.marksandspencer.extractor.domain.kafka.I0016Message;
+import com.marksandspencer.extractor.domain.persistence.Product;
+import com.marksandspencer.extractor.handler.event.ProductDeleteEventHandler;
 import com.marksandspencer.extractor.parser.I0016DeletionParser;
 import com.marksandspencer.extractor.repository.ProductRepository;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.slf4j.MDC;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
 import java.util.Collections;
@@ -18,11 +21,17 @@ public class ProductDeletionHandler {
 
     public static final String LOGGING_FIELD_DELETIONIDS = "deletionIds";
 
+    @Value("${eventhub.sendEvents}")
+    private boolean sendEvents;
+
     @Autowired
     private I0016DeletionParser i0016DeletionParser;
 
     @Autowired
     private ProductRepository productRepository;
+
+    @Autowired
+    private ProductDeleteEventHandler productDeleteEventHandler;
 
     private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
@@ -52,11 +61,17 @@ public class ProductDeletionHandler {
 
     private void deleteProduct(final String id) {
         try {
+            createDeleteEvent(id);
             productRepository.delete(id);
             logger.info("Product with ID: " + id + " deleted successfully");
         } catch (Exception e) {
             logger.error("Product with ID: " + id + " was not deleted successfully", e);
         }
+    }
+
+    private void createDeleteEvent(final String id) {
+        final Product existingProduct = productRepository.findByProductId(id);
+        productDeleteEventHandler.process(existingProduct);
     }
 
 }
