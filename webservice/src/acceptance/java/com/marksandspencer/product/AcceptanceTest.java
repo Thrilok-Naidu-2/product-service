@@ -155,7 +155,7 @@ public class AcceptanceTest {
 	}
 
 	@Test
-	public void shouldValidateRamlForApiConsole() {
+	public void shouldValidateTheRamlForApiConsole() {
 		final List<String> validationResults = RamlValidator.validateRamlForApiConsole(RAML_FOLDER_PATH, "api.raml", SCHEMA_EXTENSIONS);
 		validationResults.forEach(validationResult -> System.out.println(validationResult));
 		assertTrue(validationResults.isEmpty());
