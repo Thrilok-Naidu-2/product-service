@@ -10,7 +10,7 @@ public class LegacySize {
 
     private String primarySizeRange;
 
-    private int primarySizeIndex;
+    private Integer primarySizeIndex;
     
     private String secondarySizeRange;
 
@@ -25,11 +25,11 @@ public class LegacySize {
         this.primarySizeRange = primarySizeRange;
     }
 
-    public int getPrimarySizeIndex() {
+    public Integer getPrimarySizeIndex() {
         return primarySizeIndex;
     }
 
-    public void setPrimarySizeIndex(int primarySizeIndex) {
+    public void setPrimarySizeIndex(Integer primarySizeIndex) {
         this.primarySizeIndex = primarySizeIndex;
     }
 

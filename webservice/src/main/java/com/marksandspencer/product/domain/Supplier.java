@@ -75,7 +75,7 @@ public class Supplier {
 		private String factoryID;
 
 		@JsonProperty
-		private boolean primaryFactory;
+		private Boolean primaryFactory;
 
 		public String getFactoryID() {
 			return factoryID;
@@ -85,11 +85,11 @@ public class Supplier {
 			this.factoryID = factoryID;
 		}
 
-		public boolean isPrimaryFactory() {
+		public Boolean isPrimaryFactory() {
 			return primaryFactory;
 		}
 
-		public void setPrimaryFactory(final boolean primaryFactory) {
+		public void setPrimaryFactory(final Boolean primaryFactory) {
 			this.primaryFactory = primaryFactory;
 		}
 

@@ -12,7 +12,6 @@ import com.marksandspencer.product.exception.NoProductFoundException;
 import com.marksandspencer.product.factory.ProductFactory;
 import com.marksandspencer.product.repository.ProductRepository;
 import com.marksandspencer.product.service.impl.ProductServiceImpl;
-
 import org.junit.Before;
 import org.junit.Rule;
 import org.junit.Test;
@@ -30,6 +29,7 @@ import java.util.List;
 
 import static org.hamcrest.CoreMatchers.is;
 import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertThat;
 import static org.junit.Assert.assertTrue;
 import static org.mockito.Matchers.anyList;
@@ -219,7 +219,7 @@ public class ProductServiceTest {
 		assertThat(product.isBarcodeIndicator(), is(true));
 		assertThat(product.getProductLife().getPeriodIndicator(), is(PERIOD_IND));
 		assertThat(product.getProductLife().getTotalShelfLife(), is(SHELF_LIFE));
-		assertThat(product.isEcomExclusive(), is(false));
+		assertNull(product.isEcomExclusive());
 		assertThat(product.getBaseTradeItemFormat(), is(ProductEnums.BaseTradeItemFormat.EA));
 		assertThat(product.getGroups().getOrder(), is(ProductGroups.OrderType.NORMAL));
 		assertThat(product.getTax().get(0).getCountry(), is(COUNTRY_GB));

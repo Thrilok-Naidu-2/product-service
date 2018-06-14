@@ -136,7 +136,7 @@ public class Product {
     private ProductEnums.AssortmentListType assortmentListType;
 
     @JsonProperty
-    private boolean barcodeIndicator;
+    private Boolean barcodeIndicator;
 
     @JsonProperty
     @Indexed(name = "strokeNumber_1")
@@ -190,7 +190,7 @@ public class Product {
     private List<Colour> colours;
 
     @JsonProperty
-    private boolean isEcomExclusive;
+    private Boolean isEcomExclusive;
 
     @JsonProperty
     @JsonDeserialize(as = ProductSeason.class)
@@ -454,19 +454,19 @@ public class Product {
         this.assortmentListType = assortmentListType;
     }
 
-    public boolean isEcomExclusive() {
+    public Boolean isEcomExclusive() {
         return isEcomExclusive;
     }
 
-    public void setEcomExclusive(final boolean isEcomExclusive) {
+    public void setEcomExclusive(final Boolean isEcomExclusive) {
         this.isEcomExclusive = isEcomExclusive;
     }
 
-    public boolean isBarcodeIndicator() {
+    public Boolean isBarcodeIndicator() {
         return barcodeIndicator;
     }
 
-    public void setBarcodeIndicator(final boolean barcodeIndicator) {
+    public void setBarcodeIndicator(final Boolean barcodeIndicator) {
         this.barcodeIndicator = barcodeIndicator;
     }
 
@@ -983,7 +983,7 @@ public class Product {
         private String primarySizeDesc;
 
         @JsonProperty
-        private int primarySizePosition;
+        private Integer primarySizePosition;
 
         @JsonProperty
         private String secondarySizeDesc;
@@ -994,7 +994,7 @@ public class Product {
         public Size() {
         }
 
-        public Size(final String primarySizeDesc, final int primarySizePosition, final String secondarySizeDesc, final Integer secondarySizePosition) {
+        public Size(final String primarySizeDesc, final Integer primarySizePosition, final String secondarySizeDesc, final Integer secondarySizePosition) {
             this.primarySizeDesc = primarySizeDesc;
             this.primarySizePosition = primarySizePosition;
             this.secondarySizeDesc = secondarySizeDesc;
@@ -1009,11 +1009,11 @@ public class Product {
             this.primarySizeDesc = primarySizeDesc;
         }
 
-        public int getPrimarySizePosition() {
+        public Integer getPrimarySizePosition() {
             return primarySizePosition;
         }
 
-        public void setPrimarySizePosition(final int primarySizePosition) {
+        public void setPrimarySizePosition(final Integer primarySizePosition) {
             this.primarySizePosition = primarySizePosition;
         }
 
