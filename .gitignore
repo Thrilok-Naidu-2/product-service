@@ -51,3 +51,4 @@ dataextract-supplychain/gradle.properties
 /dataextract-supplychain/package.json
 /dataextract-supplychain/package-lock.json
 /resources/contract/raml-deref
+/webservice-meta/src/main/resources/application-credentials.yml
