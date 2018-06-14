@@ -119,7 +119,7 @@ public class ProductUpdateEventHandler {
             } else if (product.getAssortmentListType().equals(ProductEnums.AssortmentListType.FOODS)) {
                 eventType = EventEnums.PRODUCT_FOODS.value();
             }
-            eventHubService.sendEvent(eventMetaData, "ProductUpdated", ChangeTypeEnums.UPDATE);
+            eventHubService.sendEvent(eventMetaData, eventType, ChangeTypeEnums.UPDATE);
 
         } catch (Exception e) {
             logger.error("Error Thrown in Event Hub " + e.getMessage());

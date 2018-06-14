@@ -19,58 +19,77 @@ import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.springframework.test.util.ReflectionTestUtils.setField;
 
-
 public class ProductUpdateHandlerTest {
 
-    private static final String BASE_URL = "baseUrl";
+	private static final String BASE_URL = "baseUrl";
 
-    private static final String URL = "product-service.dev.platform.mnscorp.net";
+	private static final String URL = "product-service.dev.platform.mnscorp.net";
 
-    private static final Product PRODUCT = ProductFactory.getProduct_001();
+	private static final Product PRODUCT = ProductFactory.getProduct_001();
 
-    private static final Product PRODUCT_UPDATED = ProductFactory.getProduct_001_Changed();
+	private static final Product PRODUCT_UPDATED = ProductFactory.getProduct_001_Changed();
 
-    private final ProductRepository productRepository = mock(ProductRepository.class);
+	private static final Product PRODUCT_UPC_REMOVED = ProductFactory.getProduct_001_UPC_Removed();
 
-    private final ProductUpdateEventHandler productUpdateEventHandler = new ProductUpdateEventHandler();
+	private final ProductRepository productRepository = mock(ProductRepository.class);
 
-    private final EventHubService eventHubService = mock(EventHubService.class);
+	private final ProductUpdateEventHandler productUpdateEventHandler = new ProductUpdateEventHandler();
 
+	private final EventHubService eventHubService = mock(EventHubService.class);
 
-    private final ProductUpdateHandler productUpdateHandler = new ProductUpdateHandler();
+	private final ProductUpdateHandler productUpdateHandler = new ProductUpdateHandler();
 
-    private final ProductUpcDeleteEventHandler productUpcDeleteEventHandler = new ProductUpcDeleteEventHandler();
+	private final ProductUpcDeleteEventHandler productUpcDeleteEventHandler = new ProductUpcDeleteEventHandler();
 
-    @Before
-    public void before() {
-        productUpdateHandler.setProductUpdateEventHandler(productUpdateEventHandler);
-        productUpdateHandler.setProductRepository(productRepository);
-        setField(productUpdateHandler, "sendEvents", true);
-        productUpdateEventHandler.setEventHubService(eventHubService);
-        setField(productUpdateEventHandler, "sendStatusChangeEvents", true);
-        setField(productUpdateEventHandler, "sendAttributeChangeEvents", true);
-        productUpdateHandler.setProductUpcDeleteEventHandler(productUpcDeleteEventHandler);
+	private static final String PRODUCT_CLOTHING_AND_HOME = "ProductClothingAndHome";
 
-    }
+	private static final String PRODUCT_UPC_DELETE_EVENT = "ProductUpcDeleted";
 
-    @Test
-    public void testHandlerIfProductIsUpdatedInDbAndEventIsEmitted() throws Exception {
-        setField(productUpdateEventHandler, BASE_URL , URL);
-        productUpdateHandler.saveProduct(PRODUCT_UPDATED, PRODUCT);
-        verify(eventHubService , times(2)).sendEvent(anyObject(), eq("ProductClothingAndHome"), eq(ChangeTypeEnums.UPDATE));
-        verify(productRepository , times(1)).save(PRODUCT_UPDATED);
-    }
+	private static final String SEND_EVENTS_FLAG = "sendEvents";
 
+	private static final String SEND_STATUS_CHANGE_EVENTS_FLAG = "sendStatusChangeEvents";
 
-    @Test
-    public void testHandlerIfNoEventIsEmittedWhenValuesAreNotChanged() throws Exception {
-        setField(productUpdateEventHandler, BASE_URL, URL);
-        productUpdateHandler.saveProduct(PRODUCT, PRODUCT);
+	private static final String SEND_ATTRIBUTE_CHANGE_EVENTS = "sendAttributeChangeEvents";
 
-        verify(eventHubService , never()).sendEvent(anyObject(), anyString(), anyObject());
-        verify(productRepository , never()).save(PRODUCT_UPDATED);
+	private static final String SEND_DELETE_EVENTS = "sendDeleteEvents";
 
-    }
+	@Before
+	public void before() {
+		productUpdateHandler.setProductRepository(productRepository);
+		productUpdateEventHandler.setEventHubService(eventHubService);
+		productUpdateHandler.setProductUpdateEventHandler(productUpdateEventHandler);
+		productUpdateHandler.setProductUpcDeleteEventHandler(productUpcDeleteEventHandler);
+		setField(productUpdateHandler, SEND_EVENTS_FLAG, true);
+		setField(productUpdateEventHandler, SEND_STATUS_CHANGE_EVENTS_FLAG, true);
+		setField(productUpdateEventHandler, SEND_ATTRIBUTE_CHANGE_EVENTS, true);
+		setField(productUpcDeleteEventHandler, SEND_DELETE_EVENTS, true);
+	}
 
+	@Test
+	public void testHandlerIfProductIsUpdatedInDbAndEventIsEmitted() throws Exception {
+		setField(productUpdateEventHandler, BASE_URL, URL);
+		productUpdateHandler.saveProduct(PRODUCT_UPDATED, PRODUCT);
+
+		verify(eventHubService, times(2)).sendEvent(anyObject(), eq(PRODUCT_CLOTHING_AND_HOME), eq(ChangeTypeEnums.UPDATE));
+		verify(productRepository, times(1)).save(PRODUCT_UPDATED);
+	}
+
+	@Test
+	public void testHandlerIfNoEventIsEmittedWhenValuesAreNotChanged() throws Exception {
+		setField(productUpdateEventHandler, BASE_URL, URL);
+		productUpdateHandler.saveProduct(PRODUCT, PRODUCT);
+
+		verify(eventHubService, never()).sendEvent(anyObject(), anyString(), anyObject());
+		verify(productRepository, never()).save(PRODUCT_UPDATED);
+	}
+
+	@Test
+	public void testHandlerIfProductUpcIsRemovedAndEventIsEmitted() throws Exception {
+		setField(productUpdateEventHandler, BASE_URL, URL);
+		productUpdateHandler.saveProduct(PRODUCT_UPC_REMOVED, PRODUCT_UPDATED);
+
+		verify(eventHubService, times(1)).sendEvent(anyObject(), eq(PRODUCT_UPC_DELETE_EVENT), eq(ChangeTypeEnums.UPDATE));
+		verify(productRepository, times(1)).save(PRODUCT_UPC_REMOVED);
+	}
 
 }
