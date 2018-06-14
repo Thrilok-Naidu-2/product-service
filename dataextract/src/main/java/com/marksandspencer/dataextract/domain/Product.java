@@ -55,7 +55,8 @@ import java.util.List;
         "freshChilled",
         "suspendedDate",
         "suppliers",
-        "properties"
+        "properties",
+        "productHierarchies"
         })
 @Document(collection = "#{applicationConfig.getCollectionName()}")
 public class Product {
@@ -104,7 +105,7 @@ public class Product {
     private String colourCode;
 
     @JsonProperty
-    private boolean barcodeIndicator;
+    private Boolean barcodeIndicator;
 
     @JsonProperty
     private String colourDesc;
@@ -133,7 +134,7 @@ public class Product {
     private Season season;
 
     @JsonProperty
-    private boolean ecomExclusive;
+    private Boolean ecomExclusive;
 
     @JsonProperty
     private ProductLife productLife;
@@ -191,6 +192,10 @@ public class Product {
     @JsonProperty
     @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
     private List<BillOfMaterial> boms;
+
+    @JsonProperty
+    @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
+    private List<ProductHierarchy> productHierarchies;
 
     public ProductEnums.BaseTradeItemFormat getBaseTradeItemFormat() {
         return baseTradeItemFormat;
@@ -360,11 +365,11 @@ public class Product {
         this.assortmentListType = assortmentListType;
     }
 
-    public boolean isBarcodeIndicator() {
+    public Boolean isBarcodeIndicator() {
         return barcodeIndicator;
     }
 
-    public void setBarcodeIndicator(final boolean barcodeIndicator) {
+    public void setBarcodeIndicator(final Boolean barcodeIndicator) {
         this.barcodeIndicator = barcodeIndicator;
     }
 
@@ -464,6 +469,14 @@ public class Product {
         this.boms = boms;
     }
 
+    public List<ProductHierarchy> getProductHierarchies() {
+        return productHierarchies;
+    }
+
+    public void setProductHierarchies(List<ProductHierarchy> productHierarchies) {
+        this.productHierarchies = productHierarchies;
+    }
+
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;
@@ -511,6 +524,7 @@ public class Product {
                 .append(properties, product.properties)
                 .append(hierarchies, product.hierarchies)
                 .append(boms, product.boms)
+                .append(productHierarchies, product.productHierarchies)
                 .isEquals();
     }
 
@@ -555,6 +569,7 @@ public class Product {
                 .append(properties)
                 .append(hierarchies)
                 .append(boms)
+                .append(productHierarchies)
                 .toHashCode();
     }
 
@@ -599,14 +614,15 @@ public class Product {
                 .append("properties", properties)
                 .append("hierarchies", hierarchies)
                 .append("boms", boms)
+                .append("productHierarchies", productHierarchies)
                 .toString();
     }
 
-    public boolean isEcomExclusive() {
+    public Boolean isEcomExclusive() {
         return ecomExclusive;
     }
 
-    public void setEcomExclusive(final boolean ecomExclusive) {
+    public void setEcomExclusive(final Boolean ecomExclusive) {
         this.ecomExclusive = ecomExclusive;
     }
 
@@ -821,7 +837,7 @@ public class Product {
 
         @JsonProperty(value = "primarySizePosition")
         @Field(value = "primarySizePosition")
-        private int primarySizePosition;
+        private Integer primarySizePosition;
 
         @JsonProperty(value = "secondarySizeDesc")
         @Field(value = "secondarySizeDesc")
@@ -839,11 +855,11 @@ public class Product {
             this.primarySizeDesc = primarySizeDesc;
         }
 
-        public int getPrimarySizePosition() {
+        public Integer getPrimarySizePosition() {
             return primarySizePosition;
         }
 
-        public void setPrimarySizePosition(final int primarySizePosition) {
+        public void setPrimarySizePosition(final Integer primarySizePosition) {
             this.primarySizePosition = primarySizePosition;
         }
 
@@ -1031,16 +1047,16 @@ public class Product {
     public static class ConsumerInformation {
 
         @JsonProperty
-        private double alcoholPercentage;
+        private Double alcoholPercentage;
 
         @JsonProperty
         private Integer numberOfServings;
 
-        public double getAlcoholPercentage() {
+        public Double getAlcoholPercentage() {
             return alcoholPercentage;
         }
 
-        public void setAlcoholPercentage(final double alcoholPercentage) {
+        public void setAlcoholPercentage(final Double alcoholPercentage) {
             this.alcoholPercentage = alcoholPercentage;
         }
 
