@@ -426,7 +426,7 @@ public class ProductServiceTest {
 	@Test
 	public void shouldGetProductsByBarcodeList() {
 		when(productRepository.findByBarcodeIn(VERSION, BARCODES + BARCODETYPE1, barcodes1)).thenReturn(ProductFactory.getProductsList());
-		final List<Product> products = productService.getProductsByBarcodesFilterStrokeColourCodeAndReplenishmentMethod(barcodes1, "", "", "", "");
+		final List<Product> products = productService.getProductsByBarcodesFilterStrokeColourCodeAndReplenishmentMethod(barcodes1, "", "", "", null);
 		System.out.println("size.... " + products.size());
 		verify(productRepository, times(1)).findByBarcodeIn(anyString(), anyString(), anyList());
 		assertTrue(products.size() == 2);
@@ -471,7 +471,7 @@ public class ProductServiceTest {
 	@Test
 	public void shouldGetProductsByBarcodeListAndAllFitersExceptBarcodeType() {
 		when(productRepository.findByBarcodeStrokeColourCodeAndRM(VERSION, barcodes1, STROKE_NUMBER, STROKE, COLOUR_CODE, COLOUR_CODE_VALUE, ATTRIBUTE_REPLENISHMENT_METHOD, ATTRIBUTE_REPLENISHMENT_METHOD_VALUE)).thenReturn(ProductFactory.getProductsList());
-		final List<Product> products = productService.getProductsByBarcodesFilterStrokeColourCodeAndReplenishmentMethod(barcodes1, STROKE, COLOUR_CODE_VALUE, ATTRIBUTE_REPLENISHMENT_METHOD_VALUE, "");
+		final List<Product> products = productService.getProductsByBarcodesFilterStrokeColourCodeAndReplenishmentMethod(barcodes1, STROKE, COLOUR_CODE_VALUE, ATTRIBUTE_REPLENISHMENT_METHOD_VALUE, null);
 
 		verify(productRepository, times(1)).findByBarcodeStrokeColourCodeAndRM(anyString(), anyList(), anyString(), anyString(), anyString(), anyString(), anyString(), anyString());
 		assertTrue(products.size() == 2);
@@ -507,7 +507,7 @@ public class ProductServiceTest {
 	@Test
 	public void shouldGetProductsByBarcodeListAndStrokeAndColourCode() {
 		when(productRepository.findByBarcodeInAndTwoFilters(VERSION, barcodes, STROKE_NUMBER, STROKE, COLOUR_CODE, COLOUR_CODE_VALUE)).thenReturn(ProductFactory.getProductsList());
-		final List<Product> products = productService.getProductsByBarcodesFilterStrokeColourCodeAndReplenishmentMethod(barcodes, STROKE, COLOUR_CODE_VALUE, "", "");
+		final List<Product> products = productService.getProductsByBarcodesFilterStrokeColourCodeAndReplenishmentMethod(barcodes, STROKE, COLOUR_CODE_VALUE, "", null);
 
 		verify(productRepository, times(1)).findByBarcodeInAndTwoFilters(anyString(), anyList(), anyString(), anyString(), anyString(), anyString());
 		assertTrue(products.size() == 2);
@@ -516,7 +516,7 @@ public class ProductServiceTest {
 	@Test
 	public void shouldGetProductsByBarcodeListAndStrokeAndReplenishment() {
 		when(productRepository.findByBarcodeInAndTwoFilters(VERSION, barcodes, STROKE_NUMBER, STROKE, ATTRIBUTE_REPLENISHMENT_METHOD, ATTRIBUTE_REPLENISHMENT_METHOD_VALUE)).thenReturn(ProductFactory.getProductsList());
-		final List<Product> products = productService.getProductsByBarcodesFilterStrokeColourCodeAndReplenishmentMethod(barcodes, STROKE, "", ATTRIBUTE_REPLENISHMENT_METHOD_VALUE, "");
+		final List<Product> products = productService.getProductsByBarcodesFilterStrokeColourCodeAndReplenishmentMethod(barcodes, STROKE, "", ATTRIBUTE_REPLENISHMENT_METHOD_VALUE, null);
 
 		verify(productRepository, times(1)).findByBarcodeInAndTwoFilters(anyString(), anyList(), anyString(), anyString(), anyString(), anyString());
 		assertTrue(products.size() == 2);
@@ -525,7 +525,7 @@ public class ProductServiceTest {
 	@Test
 	public void shouldGetProductsByBarcodeListAndColourCodeAndReplenishment() {
 		when(productRepository.findByBarcodeInAndTwoFilters(VERSION, barcodes, COLOUR_CODE, COLOUR_CODE_VALUE, ATTRIBUTE_REPLENISHMENT_METHOD, ATTRIBUTE_REPLENISHMENT_METHOD_VALUE)).thenReturn(ProductFactory.getProductsList());
-		final List<Product> products = productService.getProductsByBarcodesFilterStrokeColourCodeAndReplenishmentMethod(barcodes, "", COLOUR_CODE_VALUE, ATTRIBUTE_REPLENISHMENT_METHOD_VALUE, "");
+		final List<Product> products = productService.getProductsByBarcodesFilterStrokeColourCodeAndReplenishmentMethod(barcodes, "", COLOUR_CODE_VALUE, ATTRIBUTE_REPLENISHMENT_METHOD_VALUE, null);
 
 		verify(productRepository, times(1)).findByBarcodeInAndTwoFilters(anyString(), anyList(), anyString(), anyString(), anyString(), anyString());
 		assertTrue(products.size() == 2);
@@ -534,7 +534,7 @@ public class ProductServiceTest {
 	@Test
 	public void shouldGetProductsByBarcodeListAndColourCode() {
 		when(productRepository.findByBarcodeInAndOneFilter(VERSION, barcodes, COLOUR_CODE, COLOUR_CODE_VALUE)).thenReturn(ProductFactory.getProductsList());
-		final List<Product> products = productService.getProductsByBarcodesFilterStrokeColourCodeAndReplenishmentMethod(barcodes, "", COLOUR_CODE_VALUE, "", "");
+		final List<Product> products = productService.getProductsByBarcodesFilterStrokeColourCodeAndReplenishmentMethod(barcodes, "", COLOUR_CODE_VALUE, "", null);
 
 		verify(productRepository, times(1)).findByBarcodeInAndOneFilter(anyString(), anyList(), anyString(), anyString());
 		assertTrue(products.size() == 2);
@@ -543,7 +543,7 @@ public class ProductServiceTest {
 	@Test
 	public void shouldGetProductsByBarcodeListAndStroke() {
 		when(productRepository.findByBarcodeInAndOneFilter(VERSION, barcodes, STROKE_NUMBER, STROKE)).thenReturn(ProductFactory.getProductsList());
-		final List<Product> products = productService.getProductsByBarcodesFilterStrokeColourCodeAndReplenishmentMethod(barcodes, STROKE, "", "", "");
+		final List<Product> products = productService.getProductsByBarcodesFilterStrokeColourCodeAndReplenishmentMethod(barcodes, STROKE, "", "", null);
 
 		verify(productRepository, times(1)).findByBarcodeInAndOneFilter(anyString(), anyList(), anyString(), anyString());
 		assertTrue(products.size() == 2);
@@ -552,7 +552,7 @@ public class ProductServiceTest {
 	@Test
 	public void shouldGetProductsByBarcodeListAndReplenishment() {
 		when(productRepository.findByBarcodeInAndOneFilter(VERSION, barcodes, ATTRIBUTE_REPLENISHMENT_METHOD, ATTRIBUTE_REPLENISHMENT_METHOD_VALUE)).thenReturn(ProductFactory.getProductsList());
-		final List<Product> products = productService.getProductsByBarcodesFilterStrokeColourCodeAndReplenishmentMethod(barcodes, "", "", ATTRIBUTE_REPLENISHMENT_METHOD_VALUE, "");
+		final List<Product> products = productService.getProductsByBarcodesFilterStrokeColourCodeAndReplenishmentMethod(barcodes, "", "", ATTRIBUTE_REPLENISHMENT_METHOD_VALUE, null);
 
 		verify(productRepository, times(1)).findByBarcodeInAndOneFilter(anyString(), anyList(), anyString(), anyString());
 		assertTrue(products.size() == 2);
@@ -570,7 +570,7 @@ public class ProductServiceTest {
 	@Test
 	public void shouldGetProductsByBarcodeListAlone() {
 		when(productRepository.findByBarcodeIn(VERSION, BARCODES + BARCODETYPE1, barcodes)).thenReturn(ProductFactory.getProductsList());
-		final List<Product> products = productService.getProductsByBarcodesFilterStrokeColourCodeAndReplenishmentMethod(barcodes, "", "", "", "");
+		final List<Product> products = productService.getProductsByBarcodesFilterStrokeColourCodeAndReplenishmentMethod(barcodes, "", "", "", null);
 
 		verify(productRepository, times(1)).findByBarcodeIn(anyString(), anyString(), anyList());
 		assertTrue(products.size() == 2);

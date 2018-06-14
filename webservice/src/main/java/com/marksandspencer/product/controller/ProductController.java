@@ -116,7 +116,7 @@ public class ProductController {
 			@RequestParam(value = "productDescription", required = false) final String descriptionRegex,
 			@RequestParam(value = "barcode", required = false) final String barcodeRegex,
 			@RequestParam(value = "barcodeType", required = false) final String barcodeTypeRegex,
-        	@RequestParam(value = "strokeNumber", required = false) final String strokeRegex,
+			@RequestParam(value = "strokeNumber", required = false) final String strokeRegex,
 			@RequestParam(value = "colourCode", required = false) final String colourCodeRegex,
 			@RequestParam(value = "assortmentListType", required = false) final String assortmentListTypeRegex,
 			@RequestParam(value = "status", required = false) final String statusRegex) {
@@ -218,7 +218,7 @@ public class ProductController {
 	@RequestMapping(value = "/v1/details/barcodes", method = RequestMethod.POST , consumes = {"application/json"})
 	public ResponseEntity<ProductsList> getProductsByBarcodes(@Valid @RequestBody final BarcodesListWrapper barcodes, @RequestParam(required = false, value = "stroke", defaultValue = "") final String stroke, @RequestParam(required = false,
 			value = "colourCode", defaultValue = "") final String colourCode, @RequestParam(required = false, value = "replenishmentMethod", defaultValue = "") final String replenishmentMethod,
-															  @RequestParam(required = false, value = "barcodeType",  defaultValue = "") final String barCodeType) {
+															  @RequestParam(required = false, value = "barcodeType") final String barCodeType) {
 		validateSearchRequest(schemaBarcodesRequestPath, barcodes);
 		return new ResponseEntity<>(new ProductsList(productService.getProductsByBarcodesFilterStrokeColourCodeAndReplenishmentMethod(barcodes.getBarcode(), stroke, colourCode, convertReplenishmentMethod(replenishmentMethod), barCodeType)), HttpStatus.OK);
 	}

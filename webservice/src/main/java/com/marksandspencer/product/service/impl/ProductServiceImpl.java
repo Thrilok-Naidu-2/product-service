@@ -2,6 +2,7 @@ package com.marksandspencer.product.service.impl;
 
 import com.marksandspencer.product.domain.Group;
 import com.marksandspencer.product.domain.Product;
+import com.marksandspencer.product.domain.ProductEnums;
 import com.marksandspencer.product.domain.ProductListing;
 import com.marksandspencer.product.domain.ProductEnums.Barcodes;
 import com.marksandspencer.product.domain.projections.ProductWithBom;
@@ -30,10 +31,6 @@ public class ProductServiceImpl implements ProductService {
 
 	private static final String BARCODES = "barcodes.";
 
-	//private static final String UPC = "upc";
-
-	private static final String INVALIDBARCODETYPE_MESSAGE = "Invalid barcodeType. No Product found with the entered barcodeType ";
-
 	private final ProductRepository productRepository;
 
 	private static final String STROKE_NUMBER = "strokeNumber";
@@ -41,6 +38,8 @@ public class ProductServiceImpl implements ProductService {
 	private static final String OUTLET_PRODUCT = "outletProduct";
 
 	private static final String COLOUR_CODE = "colourCode";
+
+	private static final String INVALIDBARCODETYPE_MESSAGE = "Invalid barcodeType. No Product found with the entered barcodeType ";
 
 	public ProductServiceImpl(final ProductRepository productRepository) {
 		this.productRepository = productRepository;
@@ -149,21 +148,21 @@ public class ProductServiceImpl implements ProductService {
 
 	@Override
 	public Product getProductByBarcodeAndStatus(final String barcode, final String status, final String barcodeType) {
-		Product product;
-		Barcodes[] enumValues = Barcodes.values();
-		Barcodes enumValue = Arrays.stream(enumValues).filter(barcodeTypeEnumValue -> barcodeTypeEnumValue.toString().equals(barcodeType)).findAny().orElse(null);
-		if ( enumValue == null && barcodeType != null && status != null ) {
-			throw new NoProductFoundException(INVALIDBARCODETYPE_MESSAGE + barcodeType);
-		} else if (enumValue == null && barcodeType != null ) {
-			throw new NoProductFoundException(INVALIDBARCODETYPE_MESSAGE + barcodeType);
-		} else if (enumValue != null && barcodeType != null && status !=  null ) {
-			product = productRepository.findProductByBarcodeAndStatusAndType(VERSION, BARCODES + barcodeType, barcode, status);
-		} else if (enumValue != null && barcodeType != null) {
-			product = productRepository.findProductByBarcodeAndType(VERSION , BARCODES + barcodeType, barcode );
-		} else if (status != null) {
-			product = productRepository.findProductByBarcodeAndStatus(VERSION, barcode, status);
+		Product product = new Product();
+		if (barcodeTypeIsValid(barcodeType)) {
+			if (barcodeType != null) {
+				if (status != null) {
+					product = productRepository.findProductByBarcodeAndStatusAndType(VERSION, BARCODES + barcodeType, barcode, status);
+				} else {
+					product = productRepository.findProductByBarcodeAndType(VERSION , BARCODES + barcodeType, barcode );
+				}
+			}
 		} else {
-			product = productRepository.findProductByBarcode(barcode);
+			if (status != null) {
+				product = productRepository.findProductByBarcodeAndStatus(VERSION, barcode, status);
+			} else {
+				product = productRepository.findProductByBarcode(barcode);
+			}
 		}
 		if (product == null && status != null) {
 			throw new NoProductFoundException("Product with barcode " + barcode + " and status " + status + " could not be found.");
@@ -171,6 +170,23 @@ public class ProductServiceImpl implements ProductService {
 			throw new NoProductFoundException("Product with barcode " + barcode + " could not be found.");
 		}
 		return product;
+	}
+
+	private boolean barcodeTypeIsValid(String barcodeType) {
+		boolean response = false;
+		System.out.println("barcodetype..............." +barcodeType);
+		try {
+			if(Barcodes.valueOf(barcodeType).toString().equals(barcodeType)) {
+				System.out.println("TRUEEEEEEEEEEEEEEEE");
+				response = true;
+			}
+		} catch (IllegalArgumentException e) {
+			throw new NoProductFoundException(INVALIDBARCODETYPE_MESSAGE + barcodeType);
+		} catch (NullPointerException e) {
+			System.out.println("FALSEEEEEEEEEEEEEEE");
+			response = false;
+		}
+		return response;
 	}
 
 	@Override
@@ -210,73 +226,51 @@ public class ProductServiceImpl implements ProductService {
 
 	@Override
 	public List<Product> getProductsByBarcodesFilterStrokeColourCodeAndReplenishmentMethod(final List<String> barcodes, final String stroke, final String colourCode, final String replenishmentMethod, final String barcodeType) {
-		Barcodes[] enumValues = Barcodes.values();
-		Barcodes enumValue = Arrays.stream(enumValues).filter(barcodeTypeEnumValue -> barcodeTypeEnumValue.toString().equals(barcodeType)).findAny().orElse(null);
-		if (!stroke.isEmpty() && !colourCode.isEmpty() && !replenishmentMethod.isEmpty() && !barcodeType.isEmpty()) {
-			if (enumValue != null) {
-				return productRepository.findByAll(VERSION, BARCODES + barcodeType, barcodes, STROKE_NUMBER, stroke, COLOUR_CODE, colourCode, OUTLET_PRODUCT, replenishmentMethod);
-			} else {
-				throw new NoProductFoundException(INVALIDBARCODETYPE_MESSAGE + barcodeType);
+
+		List<Product> productList = new ArrayList();
+		if (barcodeTypeIsValid(barcodeType)) {
+			if (barcodeType != null) {
+				if (!stroke.isEmpty() && !colourCode.isEmpty() && !replenishmentMethod.isEmpty()) {
+					productList = productRepository.findByAll(VERSION, BARCODES + barcodeType, barcodes, STROKE_NUMBER, stroke, COLOUR_CODE, colourCode, OUTLET_PRODUCT, replenishmentMethod);
+				}  else if (!stroke.isEmpty() && !colourCode.isEmpty()) {
+					productList = productRepository.findByBarcodeAndFilteredAttributeIn(VERSION, BARCODES + barcodeType, barcodes, STROKE_NUMBER, stroke, COLOUR_CODE, colourCode);
+				} else if (!stroke.isEmpty() && !replenishmentMethod.isEmpty()) {
+					productList = productRepository.findByBarcodeAndFilteredAttributeIn(VERSION, BARCODES + barcodeType, barcodes, STROKE_NUMBER, stroke, OUTLET_PRODUCT, replenishmentMethod);
+				} else if (!colourCode.isEmpty() && !replenishmentMethod.isEmpty()) {
+					productList = productRepository.findByBarcodeAndFilteredAttributeIn(VERSION, BARCODES + barcodeType, barcodes, COLOUR_CODE, colourCode, OUTLET_PRODUCT, replenishmentMethod);
+				} else if (!stroke.isEmpty()) {
+					productList = productRepository.findByBarcodeInAndStrokeNumberAndBarcodeType(VERSION, BARCODES + barcodeType, barcodes, stroke);
+				} else if (!colourCode.isEmpty()) {
+					productList = productRepository.findByBarcodeInAndColourCodeAndBarcodeType(VERSION, BARCODES + barcodeType, barcodes, colourCode);
+				} else if (!replenishmentMethod.isEmpty()) {
+					productList = productRepository.findByBarcodeInBarcodeTypeAndReplenishmentMethod(VERSION, BARCODES + barcodeType, barcodes, replenishmentMethod);
+				} else {
+					productList = productRepository.findByBarcodeAndFilteredAttributeIn(VERSION, BARCODES + barcodeType, barcodes);
+				}
 			}
-		}  else if (!stroke.isEmpty() && !colourCode.isEmpty() && !barcodeType.isEmpty()) {
-			if (enumValue != null) {
-				return productRepository.findByBarcodeAndFilteredAttributeIn(VERSION, BARCODES + barcodeType, barcodes, STROKE_NUMBER, stroke, COLOUR_CODE, colourCode);
+		} else {
+			if (!stroke.isEmpty() && !colourCode.isEmpty() && !replenishmentMethod.isEmpty()) {
+				productList = productRepository.findByBarcodeStrokeColourCodeAndRM(VERSION, barcodes, STROKE_NUMBER, stroke, COLOUR_CODE, colourCode, OUTLET_PRODUCT, replenishmentMethod);
+			} else if (!stroke.isEmpty() && !colourCode.isEmpty()) {
+				productList = productRepository.findByBarcodeInAndTwoFilters(VERSION, barcodes, STROKE_NUMBER, stroke, COLOUR_CODE, colourCode);
+			} else if (!stroke.isEmpty() && !replenishmentMethod.isEmpty()) {
+				productList = productRepository.findByBarcodeInAndTwoFilters(VERSION, barcodes, STROKE_NUMBER, stroke, OUTLET_PRODUCT, replenishmentMethod);
+			} else if (!colourCode.isEmpty() && !replenishmentMethod.isEmpty()) {
+				productList = productRepository.findByBarcodeInAndTwoFilters(VERSION, barcodes, COLOUR_CODE, colourCode, OUTLET_PRODUCT, replenishmentMethod);
+			} else if (!stroke.isEmpty()) {
+				productList = productRepository.findByBarcodeInAndOneFilter(VERSION, barcodes, STROKE_NUMBER, stroke);
+			} else if (!colourCode.isEmpty()) {
+				productList = productRepository.findByBarcodeInAndOneFilter(VERSION, barcodes, COLOUR_CODE, colourCode);
+			} else if (!replenishmentMethod.isEmpty()) {
+				productList = productRepository.findByBarcodeInAndOneFilter(VERSION, barcodes, OUTLET_PRODUCT, replenishmentMethod);
 			} else {
-				throw new NoProductFoundException(INVALIDBARCODETYPE_MESSAGE + barcodeType);
+				productList = productRepository.findByBarcodeIn(VERSION, BARCODE_UPC, barcodes);
 			}
-		} else if (!stroke.isEmpty() && !replenishmentMethod.isEmpty() && !barcodeType.isEmpty()) {
-			if (enumValue != null) {
-				return productRepository.findByBarcodeAndFilteredAttributeIn(VERSION, BARCODES + barcodeType, barcodes, STROKE_NUMBER, stroke, OUTLET_PRODUCT, replenishmentMethod);
-			} else {
-				throw new NoProductFoundException(INVALIDBARCODETYPE_MESSAGE + barcodeType);
-			}
-		} else if (!colourCode.isEmpty() && !replenishmentMethod.isEmpty() && !barcodeType.isEmpty()) {
-			if (enumValue != null) {
-				return productRepository.findByBarcodeAndFilteredAttributeIn(VERSION, BARCODES + barcodeType, barcodes, COLOUR_CODE, colourCode, OUTLET_PRODUCT, replenishmentMethod);
-			} else {
-				throw new NoProductFoundException(INVALIDBARCODETYPE_MESSAGE + barcodeType);
-			}
-		} else if (!stroke.isEmpty() && !colourCode.isEmpty() && !replenishmentMethod.isEmpty()) {
-			return productRepository.findByBarcodeStrokeColourCodeAndRM(VERSION, barcodes, STROKE_NUMBER, stroke, COLOUR_CODE, colourCode, OUTLET_PRODUCT, replenishmentMethod);
-		} else if (!stroke.isEmpty() && !barcodeType.isEmpty()) {
-			if (enumValue != null) {
-				return productRepository.findByBarcodeInAndStrokeNumberAndBarcodeType(VERSION, BARCODES + barcodeType, barcodes, stroke);
-			} else {
-				throw new NoProductFoundException(INVALIDBARCODETYPE_MESSAGE + barcodeType);
-			}
-		} else if (!colourCode.isEmpty() && !barcodeType.isEmpty()) {
-			if (enumValue != null) {
-				return productRepository.findByBarcodeInAndColourCodeAndBarcodeType(VERSION, BARCODES + barcodeType, barcodes, colourCode);
-			} else {
-				throw new NoProductFoundException(INVALIDBARCODETYPE_MESSAGE + barcodeType);
-			}
-		} else if (!barcodeType.isEmpty() && !replenishmentMethod.isEmpty()) {
-			if (enumValue != null) {
-				return productRepository.findByBarcodeInBarcodeTypeAndReplenishmentMethod(VERSION, BARCODES + barcodeType, barcodes, replenishmentMethod);
-			} else {
-				throw new NoProductFoundException(INVALIDBARCODETYPE_MESSAGE + barcodeType);
-			}
-		} else if (!stroke.isEmpty() && !colourCode.isEmpty()) {
-			return productRepository.findByBarcodeInAndTwoFilters(VERSION, barcodes, STROKE_NUMBER, stroke, COLOUR_CODE, colourCode);
-		} else if (!stroke.isEmpty() && !replenishmentMethod.isEmpty()) {
-			return productRepository.findByBarcodeInAndTwoFilters(VERSION, barcodes, STROKE_NUMBER, stroke, OUTLET_PRODUCT, replenishmentMethod);
-		} else if (!colourCode.isEmpty() && !replenishmentMethod.isEmpty()) {
-			return productRepository.findByBarcodeInAndTwoFilters(VERSION, barcodes, COLOUR_CODE, colourCode, OUTLET_PRODUCT, replenishmentMethod);
-		}  else if (!stroke.isEmpty()) {
-			return productRepository.findByBarcodeInAndOneFilter(VERSION, barcodes, STROKE_NUMBER, stroke);
-		} else if (!colourCode.isEmpty()) {
-			return productRepository.findByBarcodeInAndOneFilter(VERSION, barcodes, COLOUR_CODE, colourCode);
-		} else if (!replenishmentMethod.isEmpty()) {
-			return productRepository.findByBarcodeInAndOneFilter(VERSION, barcodes, OUTLET_PRODUCT, replenishmentMethod);
-		} else if (!barcodeType.isEmpty()) {
-			if (enumValue != null) {
-				return productRepository.findByBarcodeAndFilteredAttributeIn(VERSION, BARCODES + barcodeType, barcodes);
-			} else {
-				throw new NoProductFoundException(INVALIDBARCODETYPE_MESSAGE + barcodeType);
-			}
-		}  else {
-			return productRepository.findByBarcodeIn(VERSION, BARCODE_UPC, barcodes);
 		}
+		if (productList.size() == 0) {
+			throw new NoProductFoundException("No products with barcodes " + barcodes + " and provided filters are found.");
+		}
+		return productList;
 	}
 
 	@Override
