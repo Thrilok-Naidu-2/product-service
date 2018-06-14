@@ -45,7 +45,7 @@ public class ExceptionControllerTest {
      */
     @Before
     public void setup() {
-        path = productConfig.getEndpoint() + ":" + port + "/api";
+        path = productConfig.getEndpoint() + ":" + port + "/api/meta/v1";
         final UserConfig.User user = userConfig.getUser();
         RestAssured.authentication = basic(user.getName(), user.getPassword());
     }
@@ -53,7 +53,7 @@ public class ExceptionControllerTest {
     @Test()
     public void throwsUnauthorisedJson() {
 		RestAssured.authentication = basic("wrong", "wrong");
-        given().config(relaxedValidationConfig).accept(MediaType.APPLICATION_JSON_VALUE).get(path + "/meta/data/integrity")
+        given().config(relaxedValidationConfig).accept(MediaType.APPLICATION_JSON_VALUE).get(path + "/data/integrity")
                 .then()
                 .statusCode(HttpStatus.UNAUTHORIZED.value())
                 .body(matchesJsonSchemaInClasspath("contract/raml/common/common-error-response.schema.json"));
