@@ -115,6 +115,8 @@ public class ProductControllerTest {
 
 	private static final String ATTRIBUTE_REPLENISHMENT_METHOD = "outletProduct";
 
+	private static final String ATTRIBUTE_REPLENISHMENT_METHOD_VALUE = "outletProduct";
+
 	private static final String ATTRIBUTE_PARENT_PRODUCT_ID = "parentProductId";
 
 	private static final String ATTRIBUTE_COLOUR_CODE = "colourCode";
@@ -518,6 +520,136 @@ public class ProductControllerTest {
 	@Test
 	public void shouldGetProductsByPostBarcodesForJson() {
 		when(productService.getProductsByBarcodesFilterStrokeColourCodeAndReplenishmentMethod(Arrays.asList(BARCODE_1, BARCODE_2), "", "", "", "")).thenReturn(ProductFactory.getProductsList());
+
+		given().accept(MediaType.APPLICATION_JSON_VALUE)
+				.contentType(ContentType.JSON).body("{ \"barcodes\": [\"1234\", \"5678\"]}")
+				.when().post(BARCODES_PATH).then().statusCode(SC_OK)
+				.assertThat().body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCTS_200_SCHEMA_JSON));
+	}
+
+	@Test
+	public void shouldGetProductsByPostBarcodesForJsonWithAllFilters() {
+		when(productService.getProductsByBarcodesFilterStrokeColourCodeAndReplenishmentMethod(Arrays.asList(BARCODE_1, BARCODE_2), STROKE, COLOUR_CODE, ATTRIBUTE_REPLENISHMENT_METHOD_VALUE, BARCODE_TYPE)).thenReturn(ProductFactory.getProductsList());
+
+		given().accept(MediaType.APPLICATION_JSON_VALUE)
+				.contentType(ContentType.JSON).body("{ \"barcodes\": [\"1234\", \"5678\"]}")
+				.when().post(BARCODES_PATH).then().statusCode(SC_OK)
+				.assertThat().body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCTS_200_SCHEMA_JSON));
+	}
+
+	@Test
+	public void shouldGetProductsByPostBarcodesForJsonWithFiltersExceptReplenishment() {
+		when(productService.getProductsByBarcodesFilterStrokeColourCodeAndReplenishmentMethod(Arrays.asList(BARCODE_1, BARCODE_2), STROKE, COLOUR_CODE, "", BARCODE_TYPE)).thenReturn(ProductFactory.getProductsList());
+
+		given().accept(MediaType.APPLICATION_JSON_VALUE)
+				.contentType(ContentType.JSON).body("{ \"barcodes\": [\"1234\", \"5678\"]}")
+				.when().post(BARCODES_PATH).then().statusCode(SC_OK)
+				.assertThat().body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCTS_200_SCHEMA_JSON));
+	}
+
+	@Test
+	public void shouldGetProductsByPostBarcodesForJsonWithFiltersExceptColourCode() {
+		when(productService.getProductsByBarcodesFilterStrokeColourCodeAndReplenishmentMethod(Arrays.asList(BARCODE_1, BARCODE_2), STROKE, "", ATTRIBUTE_REPLENISHMENT_METHOD_VALUE, BARCODE_TYPE)).thenReturn(ProductFactory.getProductsList());
+
+		given().accept(MediaType.APPLICATION_JSON_VALUE)
+				.contentType(ContentType.JSON).body("{ \"barcodes\": [\"1234\", \"5678\"]}")
+				.when().post(BARCODES_PATH).then().statusCode(SC_OK)
+				.assertThat().body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCTS_200_SCHEMA_JSON));
+	}
+
+	@Test
+	public void shouldGetProductsByPostBarcodesForJsonWithFiltersExceptStroke() {
+		when(productService.getProductsByBarcodesFilterStrokeColourCodeAndReplenishmentMethod(Arrays.asList(BARCODE_1, BARCODE_2), "", COLOUR_CODE, ATTRIBUTE_REPLENISHMENT_METHOD_VALUE, BARCODE_TYPE)).thenReturn(ProductFactory.getProductsList());
+
+		given().accept(MediaType.APPLICATION_JSON_VALUE)
+				.contentType(ContentType.JSON).body("{ \"barcodes\": [\"1234\", \"5678\"]}")
+				.when().post(BARCODES_PATH).then().statusCode(SC_OK)
+				.assertThat().body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCTS_200_SCHEMA_JSON));
+	}
+
+	@Test
+	public void shouldGetProductsByPostBarcodesForJsonWithFiltersColourCodeAndBarcodeType() {
+		when(productService.getProductsByBarcodesFilterStrokeColourCodeAndReplenishmentMethod(Arrays.asList(BARCODE_1, BARCODE_2), "", COLOUR_CODE, "", BARCODE_TYPE)).thenReturn(ProductFactory.getProductsList());
+
+		given().accept(MediaType.APPLICATION_JSON_VALUE)
+				.contentType(ContentType.JSON).body("{ \"barcodes\": [\"1234\", \"5678\"]}")
+				.when().post(BARCODES_PATH).then().statusCode(SC_OK)
+				.assertThat().body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCTS_200_SCHEMA_JSON));
+	}
+
+	@Test
+	public void shouldGetProductsByPostBarcodesForJsonWithFiltersRMAndBarcodeType() {
+		when(productService.getProductsByBarcodesFilterStrokeColourCodeAndReplenishmentMethod(Arrays.asList(BARCODE_1, BARCODE_2), "", "", ATTRIBUTE_REPLENISHMENT_METHOD_VALUE, BARCODE_TYPE)).thenReturn(ProductFactory.getProductsList());
+
+		given().accept(MediaType.APPLICATION_JSON_VALUE)
+				.contentType(ContentType.JSON).body("{ \"barcodes\": [\"1234\", \"5678\"]}")
+				.when().post(BARCODES_PATH).then().statusCode(SC_OK)
+				.assertThat().body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCTS_200_SCHEMA_JSON));
+	}
+
+	@Test
+	public void shouldGetProductsByPostBarcodesForJsonWithFiltersStrokeAndColourCode() {
+		when(productService.getProductsByBarcodesFilterStrokeColourCodeAndReplenishmentMethod(Arrays.asList(BARCODE_1, BARCODE_2), STROKE, COLOUR_CODE, "", "")).thenReturn(ProductFactory.getProductsList());
+
+		given().accept(MediaType.APPLICATION_JSON_VALUE)
+				.contentType(ContentType.JSON).body("{ \"barcodes\": [\"1234\", \"5678\"]}")
+				.when().post(BARCODES_PATH).then().statusCode(SC_OK)
+				.assertThat().body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCTS_200_SCHEMA_JSON));
+	}
+
+	@Test
+	public void shouldGetProductsByPostBarcodesForJsonWithFiltersStrokeAndRM() {
+		when(productService.getProductsByBarcodesFilterStrokeColourCodeAndReplenishmentMethod(Arrays.asList(BARCODE_1, BARCODE_2), STROKE, "", ATTRIBUTE_REPLENISHMENT_METHOD_VALUE, "")).thenReturn(ProductFactory.getProductsList());
+
+		given().accept(MediaType.APPLICATION_JSON_VALUE)
+				.contentType(ContentType.JSON).body("{ \"barcodes\": [\"1234\", \"5678\"]}")
+				.when().post(BARCODES_PATH).then().statusCode(SC_OK)
+				.assertThat().body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCTS_200_SCHEMA_JSON));
+	}
+
+	@Test
+	public void shouldGetProductsByPostBarcodesForJsonWithFiltersColourCodeAndRM() {
+		when(productService.getProductsByBarcodesFilterStrokeColourCodeAndReplenishmentMethod(Arrays.asList(BARCODE_1, BARCODE_2), "", COLOUR_CODE, ATTRIBUTE_REPLENISHMENT_METHOD_VALUE, "")).thenReturn(ProductFactory.getProductsList());
+
+		given().accept(MediaType.APPLICATION_JSON_VALUE)
+				.contentType(ContentType.JSON).body("{ \"barcodes\": [\"1234\", \"5678\"]}")
+				.when().post(BARCODES_PATH).then().statusCode(SC_OK)
+				.assertThat().body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCTS_200_SCHEMA_JSON));
+	}
+
+	@Test
+	public void shouldGetProductsByPostBarcodesForJsonWithOnlyStrokeFilter() {
+		when(productService.getProductsByBarcodesFilterStrokeColourCodeAndReplenishmentMethod(Arrays.asList(BARCODE_1, BARCODE_2), STROKE, "", "", "")).thenReturn(ProductFactory.getProductsList());
+
+		given().accept(MediaType.APPLICATION_JSON_VALUE)
+				.contentType(ContentType.JSON).body("{ \"barcodes\": [\"1234\", \"5678\"]}")
+				.when().post(BARCODES_PATH).then().statusCode(SC_OK)
+				.assertThat().body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCTS_200_SCHEMA_JSON));
+	}
+
+	@Test
+	public void shouldGetProductsByPostBarcodesForJsonWithOnlyColourCodeFilter() {
+		when(productService.getProductsByBarcodesFilterStrokeColourCodeAndReplenishmentMethod(Arrays.asList(BARCODE_1, BARCODE_2), "", COLOUR_CODE, "", "")).thenReturn(ProductFactory.getProductsList());
+
+		given().accept(MediaType.APPLICATION_JSON_VALUE)
+				.contentType(ContentType.JSON).body("{ \"barcodes\": [\"1234\", \"5678\"]}")
+				.when().post(BARCODES_PATH).then().statusCode(SC_OK)
+				.assertThat().body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCTS_200_SCHEMA_JSON));
+	}
+
+	@Test
+	public void shouldGetProductsByPostBarcodesForJsonWithOnlyRMFilter() {
+		when(productService.getProductsByBarcodesFilterStrokeColourCodeAndReplenishmentMethod(Arrays.asList(BARCODE_1, BARCODE_2), "", "", ATTRIBUTE_REPLENISHMENT_METHOD_VALUE, "")).thenReturn(ProductFactory.getProductsList());
+
+		given().accept(MediaType.APPLICATION_JSON_VALUE)
+				.contentType(ContentType.JSON).body("{ \"barcodes\": [\"1234\", \"5678\"]}")
+				.when().post(BARCODES_PATH).then().statusCode(SC_OK)
+				.assertThat().body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCTS_200_SCHEMA_JSON));
+	}
+
+	@Test
+	public void shouldGetProductsByPostBarcodesForJsonWithOnlyBarcodeTypeFilter() {
+		when(productService.getProductsByBarcodesFilterStrokeColourCodeAndReplenishmentMethod(Arrays.asList(BARCODE_1, BARCODE_2), "", "", "", BARCODE_TYPE)).thenReturn(ProductFactory.getProductsList());
 
 		given().accept(MediaType.APPLICATION_JSON_VALUE)
 				.contentType(ContentType.JSON).body("{ \"barcodes\": [\"1234\", \"5678\"]}")

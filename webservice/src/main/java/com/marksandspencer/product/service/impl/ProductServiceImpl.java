@@ -210,7 +210,6 @@ public class ProductServiceImpl implements ProductService {
 
 	@Override
 	public List<Product> getProductsByBarcodesFilterStrokeColourCodeAndReplenishmentMethod(final List<String> barcodes, final String stroke, final String colourCode, final String replenishmentMethod, final String barcodeType) {
-		Product product;
 		Barcodes[] enumValues = Barcodes.values();
 		Barcodes enumValue = Arrays.stream(enumValues).filter(barcodeTypeEnumValue -> barcodeTypeEnumValue.toString().equals(barcodeType)).findAny().orElse(null);
 		if (!stroke.isEmpty() && !colourCode.isEmpty() && !replenishmentMethod.isEmpty() && !barcodeType.isEmpty()) {
