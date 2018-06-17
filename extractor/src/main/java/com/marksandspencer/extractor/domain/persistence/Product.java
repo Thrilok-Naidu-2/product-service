@@ -6,6 +6,7 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.marksandspencer.extractor.domain.persistence.ProductEnums.TextDescType;
+import com.marksandspencer.extractor.domain.persistence.DeliveryData;
 import com.marksandspencer.utils.json.serializer.CustomInstantIsoDeserializer;
 import com.marksandspencer.utils.json.serializer.CustomInstantIsoSerializer;
 import com.marksandspencer.utils.json.serializer.CustomLocalDateIsoDeserializer;
@@ -65,7 +66,8 @@ import java.util.Map;
         "hierarchies",
         "freshChilled",
         "suspendedDate",
-        "suppliers"
+        "suppliers",
+        "deliveryData"
         })
 // This is the annotation for MongoDB
 @Document(collection = "#{applicationConfig.getCollectionName()}")
@@ -244,10 +246,22 @@ public class Product {
 
     @JsonProperty
     @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
+    private DeliveryData deliveryData;
+
+    @JsonProperty
+    @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
     private List<BillOfMaterial> boms;
 
     @JsonProperty
     private Hierarchies hierarchies;
+
+    public DeliveryData getDeliveryData() {
+        return deliveryData;
+    }
+
+    public void setDeliveryData(DeliveryData deliveryData) {
+        this.deliveryData = deliveryData;
+    }
 
     public List<Pack> getPack() {
         return pack;
@@ -653,6 +667,7 @@ public class Product {
                 .append(properties, product.properties)
                 .append(hierarchies, product.hierarchies)
                 .append(boms, product.boms)
+                .append(deliveryData, product.deliveryData)
                 .isEquals();
     }
 
@@ -702,6 +717,7 @@ public class Product {
                 .append(properties)
                 .append(hierarchies)
                 .append(boms)
+                .append(deliveryData)
                 .toHashCode();
     }
 
@@ -751,6 +767,7 @@ public class Product {
                 .append("properties", properties)
                 .append("hierarchies", hierarchies)
                 .append("boms", boms)
+                .append("deliveryData", deliveryData)
                 .toString();
     }
 
@@ -859,6 +876,7 @@ public class Product {
         public void setTextLanguage(final String textLanguage) {
             this.textLanguage = textLanguage;
         }
+
 
         @Override
         public boolean equals(final Object o) {
@@ -1016,6 +1034,7 @@ public class Product {
         public void setSecondarySizePosition(final Integer secondarySizePosition) {
             this.secondarySizePosition = secondarySizePosition;
         }
+
 
         @Override
         public boolean equals(final Object o) {

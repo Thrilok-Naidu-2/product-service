@@ -167,6 +167,14 @@ public class I0016UpdateParserTest {
 	}
 
 	@Test
+	public void checkDeliveryType() {
+		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
+		sapMessage.getPayload().getArticleHeader().getArticles().get(0).setaRMethodOutlets("");
+		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
+		assertTrue(OUTLET_PRODUCT_SHOULD_BE_N_INSTEAD_OF_Y, N_STRING.equals(resultProductList.get(0).getOutletProduct()));
+	}
+
+	@Test
 	public void checkOutletIsNFromEmpty() {
 		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
 		sapMessage.getPayload().getArticleHeader().getArticles().get(0).setaRMethodOutlets("");
@@ -685,6 +693,18 @@ public class I0016UpdateParserTest {
 		sapMessage.getPayload().getArticleHeader().getArticles().get(0).setCreationStatus(CREATION_STATUS_NOT_TO_SAVE);
 		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
 		assertEquals(0, resultProductList.size());
+	}
+
+
+	@Test
+	public void shouldParseDeliveryDataToSave() {
+		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
+		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
+		assertEquals("A", resultProductList.get(0).getDeliveryData().getDeliveryMethod());
+		assertEquals("AMBIENT", resultProductList.get(0).getDeliveryData().getDelMethDesc());
+		assertEquals("A", resultProductList.get(0).getDeliveryData().getFutureDeliveryMethod());
+		assertEquals("AMBIENT", resultProductList.get(0).getDeliveryData().getFutDelMethDesc());
+		assertEquals("99991231", resultProductList.get(0).getDeliveryData().getFutDelMethDate());
 	}
 
 	@Test

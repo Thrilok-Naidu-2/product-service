@@ -1,10 +1,14 @@
 spring:
   profiles:
     include: credentials
+    active: dev
   data:
     mongodb:
+      host: localhost
+      port: 27017
       database: regDB
-      collectionName: Product
+      collectionName: Product1
+      maxConnectionIdleTimeInMs: 1740000
 product:
   apiKey: DummyKey
   endpoint: http://product-service.dev.platform.mnscorp.net
@@ -15,7 +19,7 @@ mq:
   queueManager2: AZMQES02
   channel: CONNECT.SVRCONN
   port: 9414
-  queue: MS_AZ.ARTICLE_DISTR_CDF_I0016.ERQ
+  queue: MS_AZ.STORETPR_CDF_I0165.ERQ
 wait:
   time: 15
 ---

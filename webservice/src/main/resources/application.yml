@@ -1,3 +1,4 @@
+server.port: 8090
 product:
   apiKey: DummyKey
   endpoint: http://localhost

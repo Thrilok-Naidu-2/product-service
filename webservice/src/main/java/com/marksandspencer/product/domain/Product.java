@@ -216,6 +216,10 @@ public class Product {
     @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
     private List<BillOfMaterial> boms;
 
+    @JsonProperty
+    @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
+    private DeliveryData deliveryData;
+
     public Hierarchies getHierarchies() {
         return hierarchies;
     }
@@ -510,6 +514,14 @@ public class Product {
 
     public void setBoms(final List<BillOfMaterial> boms) {
         this.boms = boms;
+    }
+
+    public DeliveryData getDeliveryData() {
+        return deliveryData;
+    }
+
+    public void setDeliveryData(DeliveryData deliveryData) {
+        this.deliveryData = deliveryData;
     }
 
     @Override
@@ -854,6 +866,8 @@ public class Product {
         public void setSecondarySizePosition(Integer secondarySizePosition) {
             this.secondarySizePosition = secondarySizePosition;
         }
+
+
 
         @Override
         public String toString() {

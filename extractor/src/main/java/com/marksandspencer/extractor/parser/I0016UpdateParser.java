@@ -22,6 +22,7 @@ import com.marksandspencer.extractor.domain.persistence.StrokeDescription;
 import com.marksandspencer.extractor.domain.persistence.Supplier;
 import com.marksandspencer.extractor.domain.persistence.Tax;
 import com.marksandspencer.extractor.domain.persistence.Version;
+import com.marksandspencer.extractor.domain.persistence.DeliveryData;
 import com.marksandspencer.extractor.enums.BomUnitQuantityEnum;
 import com.marksandspencer.extractor.logging.ProductLoggingConstants;
 import com.marksandspencer.extractor.service.ReferenceDataService;
@@ -96,6 +97,8 @@ public class I0016UpdateParser {
         }
     }
 
+
+
     private Product parseArticle(final I0016Message message, final I0016Message.Article article) {
         try {
             final Product product = createProduct(message, article);
@@ -119,6 +122,7 @@ public class I0016UpdateParser {
             product.setSuppliers(createSuppliers(message, article, product.getProductCategory()));
             product.setPack(productPacks);
             product.setProperties(createProductProperties(article));
+            product.setDeliveryData(createDeliveryMethodData(article));
             // validate
             return product;
         } catch (Exception e) {
@@ -127,6 +131,16 @@ public class I0016UpdateParser {
         } finally {
             MDC.remove(ProductLoggingConstants.LOGGING_FIELD_PRODUCTID);
         }
+    }
+
+    private DeliveryData createDeliveryMethodData(final I0016Message.Article article) {
+        DeliveryData deliveryDataObj = new DeliveryData();
+        deliveryDataObj.setDeliveryMethod(article.getStorageConditions());
+        deliveryDataObj.setDelMethDesc(ProductConstants.deliveryMethodDescMap.get(article.getStorageConditions()));
+        deliveryDataObj.setFutureDeliveryMethod(article.getDeliveryMethod());
+        deliveryDataObj.setFutDelMethDesc(ProductConstants.deliveryMethodDescMap.get(article.getDeliveryMethod()));
+        deliveryDataObj.setFutDelMethDate(article.getDeliveryMethodStartDate());
+        return deliveryDataObj;
     }
 
     private Customs createCustoms(final I0016Message.Article article) {
@@ -345,7 +359,6 @@ public class I0016UpdateParser {
         product.setTax(createTax(article));
         product.setHierarchies(createHierarchies(i0016Message, article));
         product.setBoms(createBillOfMaterials(article));
-
         return product;
     }
 
