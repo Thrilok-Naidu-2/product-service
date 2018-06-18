@@ -102,7 +102,7 @@ public class ProductRepositoryImpl implements ProductRepositoryGrouping, Product
         }
 
         if (isNotEmpty(barcode)) {
-            if(isEmpty(barcodeType)) {
+            if (isEmpty(barcodeType)) {
                 criteria = criteria.and(PRODUCT_FIELD_UPC).regex(barcode);
             } else if (isNotEmpty(barcodeType) && barcodeType.equals("upc")) {
                 criteria = criteria.and(PRODUCT_FIELD_UPC).regex(barcode);
