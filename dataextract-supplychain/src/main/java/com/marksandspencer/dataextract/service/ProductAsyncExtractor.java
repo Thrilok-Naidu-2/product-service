@@ -2,6 +2,7 @@ package com.marksandspencer.dataextract.service;
 
 import com.marksandspencer.blob.exception.ExtractUploadConfirmationException;
 import com.marksandspencer.blob.service.BlobManager;
+import com.marksandspencer.dataextract.configuration.Constant;
 import com.marksandspencer.dataextract.domain.ExtractStatus;
 import com.marksandspencer.dataextract.domain.Product;
 import com.marksandspencer.dataextract.exception.NoExtractCreatedException;
@@ -22,15 +23,15 @@ import static com.marksandspencer.dataextract.domain.ExtractStatus.COMPLETED;
 import static com.marksandspencer.dataextract.domain.ExtractStatus.FAILED;
 
 @Service
-public class AsyncExtractor {
+public class ProductAsyncExtractor {
 
     private final Log logger = LogFactory.getLog(getClass());
 
     private final ProductRepository productRepository;
 
-    private final BlobManager blobManagerJson;
+    private final BlobManager productBlobManagerJson;
 
-    private final BlobManager blobManagerZipped;
+    private final BlobManager productBlobManagerZipped;
 
     private final ExtractUtility extractUtility;
 
@@ -41,15 +42,15 @@ public class AsyncExtractor {
     private static final int SLEEPING_TIME_MS = 5000; // 5 Seconds
 
     @Autowired
-    public AsyncExtractor(
+    public ProductAsyncExtractor(
             final ProductRepository productRepository,
-            @Qualifier(value = "blobManagerJson") final BlobManager blobManagerJson,
-            @Qualifier(value = "blobManagerZipped") final BlobManager blobManagerZipped,
+            @Qualifier(value = "productBlobManagerJson") final BlobManager productBlobManagerJson,
+            @Qualifier(value = "productBlobManagerZipped") final BlobManager productBlobManagerZipped,
             final ExtractUtility extractUtility,
             final DataExtractStatusHelper statusHelper) {
         this.productRepository = productRepository;
-        this.blobManagerJson = blobManagerJson;
-        this.blobManagerZipped = blobManagerZipped;
+        this.productBlobManagerJson =productBlobManagerJson;
+        this.productBlobManagerZipped = productBlobManagerZipped;
         this.extractUtility = extractUtility;
         this.statusHelper = statusHelper;
     }
@@ -61,7 +62,7 @@ public class AsyncExtractor {
             final String jsonExtract = extractUtility.createJsonFile(products);
             try {
                 logger.debug("Uploading json extract: " + jsonExtract);
-                blobManagerJson.uploadFileAndWaitForCompletion(jsonExtract , WAITING_TIME_MS , SLEEPING_TIME_MS);
+                productBlobManagerJson.uploadFileAndWaitForCompletion(jsonExtract , WAITING_TIME_MS , SLEEPING_TIME_MS);
             } catch (ExtractUploadConfirmationException exception) {
                 logger.error("Json extract upload confirmation timedout " + exception.getMessage() , exception);
             }
@@ -71,12 +72,12 @@ public class AsyncExtractor {
             try {
                 // this is the zip file ... need to make zip the same extract
                 logger.debug("Uploading zipped extract: " + zippedExtractFile);
-                blobManagerZipped.uploadFileAndWaitForCompletion(zippedExtractFile , WAITING_TIME_MS , SLEEPING_TIME_MS);
+                productBlobManagerZipped.uploadFileAndWaitForCompletion(zippedExtractFile , WAITING_TIME_MS , SLEEPING_TIME_MS);
             } catch (ExtractUploadConfirmationException exception) {
                 logger.error("Zipped extract upload confirmation timedout " + exception.getMessage() , exception);
             }
 
-            statusHelper.setExtractionStatus(COMPLETED);
+            statusHelper.setExtractionStatus(COMPLETED,Constant.EXTRACT_NAME);
 
         } catch (Throwable throwable) {
             logger.error("Data extract failed", throwable);
@@ -94,7 +95,7 @@ public class AsyncExtractor {
      */
     private void setExtractionStatusIgnoreError(final ExtractStatus status) {
         try {
-            statusHelper.setExtractionStatus(status);
+            statusHelper.setExtractionStatus(status, Constant.EXTRACT_NAME);
         } catch (Throwable throwable) {
             //TODO: logging could be useful (once we agree on a logging policy), but exception should not bubble up from this method
         }

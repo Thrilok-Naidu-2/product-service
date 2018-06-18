@@ -4,6 +4,7 @@ import com.marksandspencer.dataextract.domain.DataExtractStatus;
 import com.marksandspencer.dataextract.domain.response.DataExtractResponse;
 import com.marksandspencer.dataextract.service.DataExtractService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.ExceptionHandler;
@@ -13,14 +14,14 @@ import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 @RequestMapping(value = "/api/products/v1")
-public class DataExtractController {
+public class ProductDataExtractController {
 
     private final DataExtractService dataExtractService;
 
     private final ResponseBuilder responseBuilder;
 
     @Autowired
-    public DataExtractController(final DataExtractService dataExtractService, final ResponseBuilder responseBuilder) {
+    public ProductDataExtractController( final DataExtractService dataExtractService, @Qualifier("productExtractResponseBuilder") final ResponseBuilder responseBuilder) {
         this.dataExtractService = dataExtractService;
         this.responseBuilder = responseBuilder;
     }

@@ -26,7 +26,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 @RunWith(MockitoJUnitRunner.class)
-public class DataExtractControllerTest {
+public class ProductDataExtractControllerTest {
 
     private static final Instant CURRENT_TIME = Instant.parse("2017-06-19T10:20:30.456Z");
 
@@ -40,7 +40,7 @@ public class DataExtractControllerTest {
 
     private static final int HTTP_CODE_INTERNAL_SERVER_ERROR = 500;
 
-    private static final String PRODUCTS_DATAEXTRACT_PATH = "/api/products/v1/context/dataextract/supplyChainMethod";
+    private static final String DELIVERY_DATAEXTRACT_PATH = "/api/delivery/v1/context/dataextract/deliverydata";
 
     private static final String TEST_EXCEPTION_MESSAGE = "TestException";
 
@@ -60,7 +60,7 @@ public class DataExtractControllerTest {
     private DataExtractStatus dataExtractStatus;
 
     @InjectMocks
-    private DataExtractController dataExtractController;
+    private DeliveryDataExtractController dataExtractController;
 
     @Before
     public void setup() {
@@ -74,7 +74,7 @@ public class DataExtractControllerTest {
         when(responseBuilder.selectStatusCode(dataExtractStatus)).thenReturn(ANY_STATUS_CODE);
 
         mockMvc
-                .perform(get(PRODUCTS_DATAEXTRACT_PATH))
+                .perform(get(DELIVERY_DATAEXTRACT_PATH))
                 .andExpect(status().is(ANY_STATUS_CODE.value()))
                 .andExpect(content().json(asJson(DUMMY_RESPONSE)));
     }
@@ -86,7 +86,7 @@ public class DataExtractControllerTest {
         when(responseBuilder.createErrorResponse(throwable)).thenReturn(ERROR_RESPONSE);
 
         mockMvc
-                .perform(get(PRODUCTS_DATAEXTRACT_PATH))
+                .perform(get(DELIVERY_DATAEXTRACT_PATH))
                 .andExpect(status().is(HTTP_CODE_INTERNAL_SERVER_ERROR))
                 .andExpect(content().json(asJson(ERROR_RESPONSE)));
     }

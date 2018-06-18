@@ -56,7 +56,7 @@ public class DataExtractStatusHelperTest {
     public void shouldSetStatusAndTimeForExistingStatusWhenSettingStatus() {
         when(dataExtractStatusRepository.findByExtractName(Constant.EXTRACT_NAME)).thenReturn(dataExtractStatus);
 
-        dataExtractStatusHelper.setExtractionStatus(COMPLETED);
+        dataExtractStatusHelper.setExtractionStatus(COMPLETED,Constant.EXTRACT_NAME);
 
         verify(dataExtractStatus).setExtractStatus(COMPLETED);
         verify(dataExtractStatus).setExtractTime(any(Instant.class));
@@ -71,7 +71,7 @@ public class DataExtractStatusHelperTest {
         when(dataExtractStatusRepository.findByExtractName(Constant.EXTRACT_NAME)).thenReturn(null);
         when(extractTimeUtils.getCurrentTime()).thenReturn(currentTime);
 
-        final DataExtractStatus dataExtractStatus = dataExtractStatusHelper.setExtractionStatus(IN_PROGRESS);
+        final DataExtractStatus dataExtractStatus = dataExtractStatusHelper.setExtractionStatus(IN_PROGRESS, Constant.EXTRACT_NAME);
 
         assertEquals(IN_PROGRESS, dataExtractStatus.getExtractStatus());
         assertEquals(Constant.EXTRACT_NAME, dataExtractStatus.getExtractName());

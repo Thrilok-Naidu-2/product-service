@@ -27,8 +27,8 @@ public class ResponseBuilder {
 
     @Autowired
     public ResponseBuilder(final ExtractTimeUtils extractTimeUtils,
-                           @Qualifier(value = "blobManagerJson") final BlobManager blobManagerJson,
-                           @Qualifier(value = "blobManagerZipped") final BlobManager blobManagerZipped) {
+                           final BlobManager blobManagerJson,
+                           final BlobManager blobManagerZipped) {
         this.extractTimeUtils = extractTimeUtils;
         this.blobManagerJson = blobManagerJson;
         this.blobManagerZipped = blobManagerZipped;

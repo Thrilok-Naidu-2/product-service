@@ -1,3 +1,4 @@
+server.port: 8085
 product:
   apiKey: DummyKey
   endpoint: http://localhost
@@ -21,17 +22,24 @@ spring:
     serialization:
       write-dates-as-timestamps: false
 logging:
-  level.root: ERROR
-logging.level.com.marksandspencer: INFO
+  level.root: INFO
+logging.level.com.marksandspencer: DEBUG
 blob:
-  defaultEndPointProtocol: https
-  accountName: devdataextractblob
-  endPointSuffix: core.windows.net
-  extractInterval:  16
-  storageAccessPolicyName: productSupplyChainExtractSasPolicy
-  containerName:  productsupplychainextracts
-  blobName: productSupplyChain.json
-  blobNameZipped: productSupplyChain.json.gz
+  account:
+    defaultEndPointProtocol: https
+    accountName: devdataextractblob
+    endPointSuffix: core.windows.net
+    extractInterval:  16
+  productExtract:
+    storageAccessPolicyName: productSupplyChainExtractSasPolicy
+    containerName:  productsupplychainextracts
+    blobName: productSupplyChain.json
+    blobNameZipped: productSupplyChain.json.gz
+  deliveryExtract:
+    storageAccessPolicyName: productSupplyChainExtractSasPolicy
+    containerName:  productsupplychainextracts
+    blobName: deliveryDataSupplyChain.json
+    blobNameZipped:  deliveryDataSupplyChain.json.gz
 
 
 ---
