@@ -149,21 +149,10 @@ public class ProductServiceImpl implements ProductService {
 	@Override
 	public Product getProductByBarcodeAndStatus(final String barcode, final String status, final String barcodeType) {
 		Product product = new Product();
-		if (barcodeTypeIsValid(barcodeType)) {
-			if (barcodeType != null) {
-				if (status != null) {
-					product = productRepository.findProductByBarcodeAndStatusAndType(VERSION, BARCODES + barcodeType, barcode, status);
-				} else {
-					product = productRepository.findProductByBarcodeAndType(VERSION , BARCODES + barcodeType, barcode );
-				}
-			}
-		} else {
-			if (status != null) {
-				product = productRepository.findProductByBarcodeAndStatus(VERSION, barcode, status);
-			} else {
-				product = productRepository.findProductByBarcode(barcode);
-			}
-		}
+
+		if (barcodeTypeIsValid(barcodeType)) product = getProductWithBarcodeType(barcode, status, barcodeType, product);
+		else product = getProductWithoutBarcodeType(barcode, status);
+
 		if (product == null && status != null) {
 			throw new NoProductFoundException("Product with barcode " + barcode + " and status " + status + " could not be found.");
 		} else if (product == null) {
@@ -172,18 +161,36 @@ public class ProductServiceImpl implements ProductService {
 		return product;
 	}
 
+	private Product getProductWithoutBarcodeType(String barcode, String status) {
+		Product product;
+		if (status != null) {
+				product = productRepository.findProductByBarcodeAndStatus(VERSION, barcode, status);
+			} else {
+				product = productRepository.findProductByBarcode(barcode);
+			}
+			return product;
+		}
+
+	private Product getProductWithBarcodeType(String barcode, String status, String barcodeType, Product product) {
+		if (barcodeType != null) {
+            if (status != null) {
+                product = productRepository.findProductByBarcodeAndStatusAndType(VERSION, BARCODES + barcodeType, barcode, status);
+            } else {
+                product = productRepository.findProductByBarcodeAndType(VERSION , BARCODES + barcodeType, barcode );
+            }
+        }
+		return product;
+	}
+
 	private boolean barcodeTypeIsValid(String barcodeType) {
 		boolean response = false;
-		System.out.println("barcodetype..............." +barcodeType);
 		try {
 			if(Barcodes.valueOf(barcodeType).toString().equals(barcodeType)) {
-				System.out.println("TRUEEEEEEEEEEEEEEEE");
 				response = true;
 			}
 		} catch (IllegalArgumentException e) {
 			throw new NoProductFoundException(INVALIDBARCODETYPE_MESSAGE + barcodeType);
 		} catch (NullPointerException e) {
-			System.out.println("FALSEEEEEEEEEEEEEEE");
 			response = false;
 		}
 		return response;
@@ -229,49 +236,61 @@ public class ProductServiceImpl implements ProductService {
 
 		List<Product> productList = new ArrayList();
 		if (barcodeTypeIsValid(barcodeType)) {
-			if (barcodeType != null) {
-				if (!stroke.isEmpty() && !colourCode.isEmpty() && !replenishmentMethod.isEmpty()) {
-					productList = productRepository.findByAll(VERSION, BARCODES + barcodeType, barcodes, STROKE_NUMBER, stroke, COLOUR_CODE, colourCode, OUTLET_PRODUCT, replenishmentMethod);
-				}  else if (!stroke.isEmpty() && !colourCode.isEmpty()) {
-					productList = productRepository.findByBarcodeAndFilteredAttributeIn(VERSION, BARCODES + barcodeType, barcodes, STROKE_NUMBER, stroke, COLOUR_CODE, colourCode);
-				} else if (!stroke.isEmpty() && !replenishmentMethod.isEmpty()) {
-					productList = productRepository.findByBarcodeAndFilteredAttributeIn(VERSION, BARCODES + barcodeType, barcodes, STROKE_NUMBER, stroke, OUTLET_PRODUCT, replenishmentMethod);
-				} else if (!colourCode.isEmpty() && !replenishmentMethod.isEmpty()) {
-					productList = productRepository.findByBarcodeAndFilteredAttributeIn(VERSION, BARCODES + barcodeType, barcodes, COLOUR_CODE, colourCode, OUTLET_PRODUCT, replenishmentMethod);
-				} else if (!stroke.isEmpty()) {
-					productList = productRepository.findByBarcodeInAndStrokeNumberAndBarcodeType(VERSION, BARCODES + barcodeType, barcodes, stroke);
-				} else if (!colourCode.isEmpty()) {
-					productList = productRepository.findByBarcodeInAndColourCodeAndBarcodeType(VERSION, BARCODES + barcodeType, barcodes, colourCode);
-				} else if (!replenishmentMethod.isEmpty()) {
-					productList = productRepository.findByBarcodeInBarcodeTypeAndReplenishmentMethod(VERSION, BARCODES + barcodeType, barcodes, replenishmentMethod);
-				} else {
-					productList = productRepository.findByBarcodeAndFilteredAttributeIn(VERSION, BARCODES + barcodeType, barcodes);
-				}
-			}
+			productList = getProductsWithBarcodeTypeNotNull(barcodes, stroke, colourCode, replenishmentMethod, barcodeType, productList);
 		} else {
-			if (!stroke.isEmpty() && !colourCode.isEmpty() && !replenishmentMethod.isEmpty()) {
-				productList = productRepository.findByBarcodeStrokeColourCodeAndRM(VERSION, barcodes, STROKE_NUMBER, stroke, COLOUR_CODE, colourCode, OUTLET_PRODUCT, replenishmentMethod);
-			} else if (!stroke.isEmpty() && !colourCode.isEmpty()) {
-				productList = productRepository.findByBarcodeInAndTwoFilters(VERSION, barcodes, STROKE_NUMBER, stroke, COLOUR_CODE, colourCode);
-			} else if (!stroke.isEmpty() && !replenishmentMethod.isEmpty()) {
-				productList = productRepository.findByBarcodeInAndTwoFilters(VERSION, barcodes, STROKE_NUMBER, stroke, OUTLET_PRODUCT, replenishmentMethod);
-			} else if (!colourCode.isEmpty() && !replenishmentMethod.isEmpty()) {
-				productList = productRepository.findByBarcodeInAndTwoFilters(VERSION, barcodes, COLOUR_CODE, colourCode, OUTLET_PRODUCT, replenishmentMethod);
-			} else if (!stroke.isEmpty()) {
-				productList = productRepository.findByBarcodeInAndOneFilter(VERSION, barcodes, STROKE_NUMBER, stroke);
-			} else if (!colourCode.isEmpty()) {
-				productList = productRepository.findByBarcodeInAndOneFilter(VERSION, barcodes, COLOUR_CODE, colourCode);
-			} else if (!replenishmentMethod.isEmpty()) {
-				productList = productRepository.findByBarcodeInAndOneFilter(VERSION, barcodes, OUTLET_PRODUCT, replenishmentMethod);
-			} else {
-				productList = productRepository.findByBarcodeIn(VERSION, BARCODE_UPC, barcodes);
-			}
+			productList = getProductsWhenBarcodeTypeNull(barcodes, stroke, colourCode, replenishmentMethod);
 		}
 		if (productList.size() == 0) {
 			throw new NoProductFoundException("No products with barcodes " + barcodes + " and provided filters are found.");
 		}
 		return productList;
 	}
+
+	private List<Product> getProductsWhenBarcodeTypeNull(List<String> barcodes, String stroke, String colourCode, String replenishmentMethod) {
+		List<Product> productList;
+		if (!stroke.isEmpty() && !colourCode.isEmpty() && !replenishmentMethod.isEmpty()) {
+			productList = productRepository.findByBarcodeStrokeColourCodeAndRM(VERSION, barcodes, STROKE_NUMBER, stroke, COLOUR_CODE, colourCode, OUTLET_PRODUCT, replenishmentMethod);
+		} else if (!stroke.isEmpty() && !colourCode.isEmpty()) {
+			productList = productRepository.findByBarcodeInAndTwoFilters(VERSION, barcodes, STROKE_NUMBER, stroke, COLOUR_CODE, colourCode);
+		} else if (!stroke.isEmpty() && !replenishmentMethod.isEmpty()) {
+			productList = productRepository.findByBarcodeInAndTwoFilters(VERSION, barcodes, STROKE_NUMBER, stroke, OUTLET_PRODUCT, replenishmentMethod);
+		} else if (!colourCode.isEmpty() && !replenishmentMethod.isEmpty()) {
+			productList = productRepository.findByBarcodeInAndTwoFilters(VERSION, barcodes, COLOUR_CODE, colourCode, OUTLET_PRODUCT, replenishmentMethod);
+		} else if (!stroke.isEmpty()) {
+			productList = productRepository.findByBarcodeInAndOneFilter(VERSION, barcodes, STROKE_NUMBER, stroke);
+		} else if (!colourCode.isEmpty()) {
+			productList = productRepository.findByBarcodeInAndOneFilter(VERSION, barcodes, COLOUR_CODE, colourCode);
+		} else if (!replenishmentMethod.isEmpty()) {
+			productList = productRepository.findByBarcodeInAndOneFilter(VERSION, barcodes, OUTLET_PRODUCT, replenishmentMethod);
+		} else {
+			productList = productRepository.findByBarcodeIn(VERSION, BARCODE_UPC, barcodes);
+		}
+		return productList;
+	}
+
+	private List<Product> getProductsWithBarcodeTypeNotNull(List<String> barcodes, String stroke, String colourCode, String replenishmentMethod, String barcodeType, List<Product> productList) {
+		if (barcodeType != null) {
+			if (!stroke.isEmpty() && !colourCode.isEmpty() && !replenishmentMethod.isEmpty()) {
+				productList = productRepository.findByAll(VERSION, BARCODES + barcodeType, barcodes, STROKE_NUMBER, stroke, COLOUR_CODE, colourCode, OUTLET_PRODUCT, replenishmentMethod);
+			}  else if (!stroke.isEmpty() && !colourCode.isEmpty()) {
+				productList = productRepository.findByBarcodeAndFilteredAttributeIn(VERSION, BARCODES + barcodeType, barcodes, STROKE_NUMBER, stroke, COLOUR_CODE, colourCode);
+			} else if (!stroke.isEmpty() && !replenishmentMethod.isEmpty()) {
+				productList = productRepository.findByBarcodeAndFilteredAttributeIn(VERSION, BARCODES + barcodeType, barcodes, STROKE_NUMBER, stroke, OUTLET_PRODUCT, replenishmentMethod);
+			} else if (!colourCode.isEmpty() && !replenishmentMethod.isEmpty()) {
+				productList = productRepository.findByBarcodeAndFilteredAttributeIn(VERSION, BARCODES + barcodeType, barcodes, COLOUR_CODE, colourCode, OUTLET_PRODUCT, replenishmentMethod);
+			} else if (!stroke.isEmpty()) {
+				productList = productRepository.findByBarcodeInAndStrokeNumberAndBarcodeType(VERSION, BARCODES + barcodeType, barcodes, stroke);
+			} else if (!colourCode.isEmpty()) {
+				productList = productRepository.findByBarcodeInAndColourCodeAndBarcodeType(VERSION, BARCODES + barcodeType, barcodes, colourCode);
+			} else if (!replenishmentMethod.isEmpty()) {
+				productList = productRepository.findByBarcodeInBarcodeTypeAndReplenishmentMethod(VERSION, BARCODES + barcodeType, barcodes, replenishmentMethod);
+			} else {
+				productList = productRepository.findByBarcodeAndFilteredAttributeIn(VERSION, BARCODES + barcodeType, barcodes);
+			}
+		}
+		return productList;
+	}
+
 
 	@Override
 	public List<Product> getProductsByProductIdsFilterStrokeColourCodeAndReplenishmentMethod(final List<String> productIds, final String stroke, final String colourCode, final String replenishmentMethod) {
