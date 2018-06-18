@@ -18,6 +18,7 @@ import org.springframework.data.mongodb.core.query.Query;
 import java.util.ArrayList;
 import java.util.List;
 
+import static org.apache.commons.lang3.StringUtils.isEmpty;
 import static org.apache.commons.lang3.StringUtils.isNotEmpty;
 import static org.springframework.data.mongodb.core.aggregation.Aggregation.group;
 import static org.springframework.data.mongodb.core.aggregation.Aggregation.match;
@@ -101,7 +102,9 @@ public class ProductRepositoryImpl implements ProductRepositoryGrouping, Product
         }
 
         if (isNotEmpty(barcode)) {
-            if (isNotEmpty(barcodeType) && barcodeType.equals("upc")) {
+            if(isEmpty(barcodeType)) {
+                criteria = criteria.and(PRODUCT_FIELD_UPC).regex(barcode);
+            } else if (isNotEmpty(barcodeType) && barcodeType.equals("upc")) {
                 criteria = criteria.and(PRODUCT_FIELD_UPC).regex(barcode);
             } else if (isNotEmpty(barcodeType) && barcodeType.equals("shortCode")) {
                 criteria = criteria.and(PRODUCT_FIELD_SHORTCODE).regex(barcode);
