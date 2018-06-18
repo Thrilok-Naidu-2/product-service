@@ -2,7 +2,6 @@ package com.marksandspencer.product.service.impl;
 
 import com.marksandspencer.product.domain.Group;
 import com.marksandspencer.product.domain.Product;
-import com.marksandspencer.product.domain.ProductEnums;
 import com.marksandspencer.product.domain.ProductListing;
 import com.marksandspencer.product.domain.ProductEnums.Barcodes;
 import com.marksandspencer.product.domain.projections.ProductWithBom;
@@ -18,7 +17,6 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
-import java.util.Arrays;
 import java.util.List;
 import java.util.ArrayList;
 
@@ -164,20 +162,20 @@ public class ProductServiceImpl implements ProductService {
 	private Product getProductWithoutBarcodeType(String barcode, String status) {
 		Product product;
 		if (status != null) {
-				product = productRepository.findProductByBarcodeAndStatus(VERSION, barcode, status);
-			} else {
-				product = productRepository.findProductByBarcode(barcode);
-			}
-			return product;
+		  product = productRepository.findProductByBarcodeAndStatus(VERSION, barcode, status);
+		} else {
+			product = productRepository.findProductByBarcode(barcode);
 		}
+		return product;
+	}
 
 	private Product getProductWithBarcodeType(String barcode, String status, String barcodeType, Product product) {
 		if (barcodeType != null) {
-            if (status != null) {
-                product = productRepository.findProductByBarcodeAndStatusAndType(VERSION, BARCODES + barcodeType, barcode, status);
-            } else {
-                product = productRepository.findProductByBarcodeAndType(VERSION , BARCODES + barcodeType, barcode );
-            }
+          if (status != null) {
+            product = productRepository.findProductByBarcodeAndStatusAndType(VERSION, BARCODES + barcodeType, barcode, status);
+          } else {
+             product = productRepository.findProductByBarcodeAndType(VERSION , BARCODES + barcodeType, barcode );
+          }
         }
 		return product;
 	}
@@ -185,7 +183,7 @@ public class ProductServiceImpl implements ProductService {
 	private boolean barcodeTypeIsValid(String barcodeType) {
 		boolean response = false;
 		try {
-			if(Barcodes.valueOf(barcodeType).toString().equals(barcodeType)) {
+			if (Barcodes.valueOf(barcodeType).toString().equals(barcodeType)) {
 				response = true;
 			}
 		} catch (IllegalArgumentException e) {
