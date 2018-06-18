@@ -66,7 +66,7 @@ import java.util.Map;
         "freshChilled",
         "suspendedDate",
         "suppliers",
-        "deliveryData"
+        "deliveryData",
         "productHierarchies"
         })
 // This is the annotation for MongoDB
