@@ -164,18 +164,18 @@ public class ProductServiceImpl implements ProductService {
 		if (status != null) {
 		    product = productRepository.findProductByBarcodeAndStatus(VERSION, barcode, status);
 		}  else {
-		 product = productRepository.findProductByBarcode(barcode);
+		    product = productRepository.findProductByBarcode(barcode);
 		}
 		return product;
 	}
 
 	private Product getProductWithBarcodeType(String barcode, String status, String barcodeType, Product product) {
 		if (barcodeType != null) {
-           if (status != null) {
-               product = productRepository.findProductByBarcodeAndStatusAndType(VERSION, BARCODES + barcodeType, barcode, status);
-           } else {
-            product = productRepository.findProductByBarcodeAndType(VERSION , BARCODES + barcodeType, barcode );
-          }
+            if (status != null) {
+                product = productRepository.findProductByBarcodeAndStatusAndType(VERSION, BARCODES + barcodeType, barcode, status);
+            } else {
+                product = productRepository.findProductByBarcodeAndType(VERSION , BARCODES + barcodeType, barcode );
+            }
         }
 		return product;
 	}
