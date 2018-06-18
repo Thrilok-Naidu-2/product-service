@@ -88,7 +88,7 @@ public class ProductAsyncExtractorTest {
         }
 
         verify(blobManagerJson, never()).uploadFileAndWaitForCompletion(anyString() , anyInt() , anyInt());
-        verify(statusHelper, times(1)).setExtractionStatus(FAILED,Constant.EXTRACT_NAME);
+        verify(statusHelper, times(1)).setExtractionStatus(FAILED, Constant.EXTRACT_NAME);
     }
 
 }

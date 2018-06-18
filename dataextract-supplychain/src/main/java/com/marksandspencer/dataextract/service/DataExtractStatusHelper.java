@@ -1,6 +1,5 @@
 package com.marksandspencer.dataextract.service;
 
-import com.marksandspencer.dataextract.configuration.Constant;
 import com.marksandspencer.dataextract.domain.DataExtractStatus;
 import com.marksandspencer.dataextract.domain.ExtractStatus;
 import com.marksandspencer.dataextract.helper.ExtractTimeUtils;
@@ -35,7 +34,7 @@ public class DataExtractStatusHelper {
         return dataExtractStatusRepository.findByExtractName(extractorName);
     }
 
-    public DataExtractStatus setExtractionStatus(final ExtractStatus status,String extractorName ) {
+    public DataExtractStatus setExtractionStatus(final ExtractStatus status, String extractorName ) {
         DataExtractStatus dataExtractStatus = getDataExtractStatus(extractorName);
         if (dataExtractStatus == null) {
             dataExtractStatus = new DataExtractStatus(extractorName, null, null);

@@ -69,7 +69,7 @@ public class DataExtractServiceImpl implements DataExtractService {
 
 
     private DataExtractStatus startDataExtractProduct(String extractorName) {
-        final DataExtractStatus dataExtractStatus = statusHelper.setExtractionStatus(STARTED,extractorName);
+        final DataExtractStatus dataExtractStatus = statusHelper.setExtractionStatus(STARTED, extractorName);
 
         asyncExtractor.startDataExtractAsync();
 
@@ -77,7 +77,7 @@ public class DataExtractServiceImpl implements DataExtractService {
     }
 
     private DataExtractStatus startDataExtractDelivery(String extractorName) {
-        final DataExtractStatus dataExtractStatus = statusHelper.setExtractionStatus(STARTED,extractorName);
+        final DataExtractStatus dataExtractStatus = statusHelper.setExtractionStatus(STARTED, extractorName);
 
         asyncExtractorDeliveryData.startDataExtractAsync();
 

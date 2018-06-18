@@ -44,12 +44,12 @@ public class DataExtractServiceTest {
     public void shouldStartNewExtractIfNeedNewExtract() throws IOException {
         when(statusHelper.getDataExtractStatus(Constant.EXTRACT_NAME)).thenReturn(dataExtractStatus);
         when(statusHelper.needNewExtract(dataExtractStatus)).thenReturn(true);
-        when(statusHelper.setExtractionStatus(STARTED,Constant.EXTRACT_NAME)).thenReturn(newDataExtractStatus);
+        when(statusHelper.setExtractionStatus(STARTED, Constant.EXTRACT_NAME)).thenReturn(newDataExtractStatus);
 
         final DataExtractStatus returnedStatus = dataExtractService.extractData();
 
         final InOrder inOrder = inOrder(statusHelper, asyncExtractor);
-        inOrder.verify(statusHelper).setExtractionStatus(STARTED,Constant.EXTRACT_NAME);
+        inOrder.verify(statusHelper).setExtractionStatus(STARTED, Constant.EXTRACT_NAME);
         inOrder.verify(asyncExtractor).startDataExtractAsync();
 
         assertEquals(newDataExtractStatus, returnedStatus);
@@ -68,7 +68,7 @@ public class DataExtractServiceTest {
 
         assertEquals(expectedStatus, returnedStatus);
 
-        verify(statusHelper, never()).setExtractionStatus(STARTED,Constant.EXTRACT_NAME);
+        verify(statusHelper, never()).setExtractionStatus(STARTED, Constant.EXTRACT_NAME);
         verify(asyncExtractor, never()).startDataExtractAsync();
     }
 

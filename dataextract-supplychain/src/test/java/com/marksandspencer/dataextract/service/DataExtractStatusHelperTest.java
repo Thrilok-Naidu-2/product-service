@@ -56,7 +56,7 @@ public class DataExtractStatusHelperTest {
     public void shouldSetStatusAndTimeForExistingStatusWhenSettingStatus() {
         when(dataExtractStatusRepository.findByExtractName(Constant.EXTRACT_NAME)).thenReturn(dataExtractStatus);
 
-        dataExtractStatusHelper.setExtractionStatus(COMPLETED,Constant.EXTRACT_NAME);
+        dataExtractStatusHelper.setExtractionStatus(COMPLETED, Constant.EXTRACT_NAME);
 
         verify(dataExtractStatus).setExtractStatus(COMPLETED);
         verify(dataExtractStatus).setExtractTime(any(Instant.class));

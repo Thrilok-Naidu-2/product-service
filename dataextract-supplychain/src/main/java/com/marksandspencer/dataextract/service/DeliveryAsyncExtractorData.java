@@ -4,11 +4,9 @@ import com.marksandspencer.blob.exception.ExtractUploadConfirmationException;
 import com.marksandspencer.blob.service.BlobManager;
 import com.marksandspencer.dataextract.configuration.Constant;
 import com.marksandspencer.dataextract.domain.ExtractStatus;
-import com.marksandspencer.dataextract.domain.Product;
 import com.marksandspencer.dataextract.domain.ProductWithDeliveryData;
 import com.marksandspencer.dataextract.exception.NoExtractCreatedException;
 import com.marksandspencer.dataextract.helper.ExtractUtility;
-import com.marksandspencer.dataextract.repository.ProductRepository;
 import com.marksandspencer.dataextract.repository.SupplyChainRepository;
 import org.apache.commons.logging.Log;
 import org.apache.commons.logging.LogFactory;
@@ -99,7 +97,7 @@ public class DeliveryAsyncExtractorData {
      */
     private void setExtractionDeliveryDataStatusIgnoreError(final ExtractStatus status) {
         try {
-            statusHelper.setExtractionStatus(status,Constant.EXTRACT_NAME_DELIVERY_DATA);
+            statusHelper.setExtractionStatus(status, Constant.EXTRACT_NAME_DELIVERY_DATA);
         } catch (Throwable throwable) {
             //TODO: logging could be useful (once we agree on a logging policy), but exception should not bubble up from this method
         }

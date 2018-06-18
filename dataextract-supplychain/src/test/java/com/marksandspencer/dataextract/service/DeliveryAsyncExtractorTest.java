@@ -2,14 +2,11 @@ package com.marksandspencer.dataextract.service;
 
 import com.marksandspencer.blob.service.BlobManager;
 import com.marksandspencer.dataextract.configuration.Constant;
-import com.marksandspencer.dataextract.domain.Product;
 import com.marksandspencer.dataextract.domain.ProductWithDeliveryData;
 import com.marksandspencer.dataextract.exception.NoExtractCreatedException;
 import com.marksandspencer.dataextract.helper.ExtractUtility;
-import com.marksandspencer.dataextract.repository.ProductRepository;
 import com.marksandspencer.dataextract.repository.SupplyChainRepository;
 import com.marksandspencer.dataextract.testutils.DeliveryFactory;
-import com.marksandspencer.dataextract.testutils.ProductFactory;
 import org.junit.Assert;
 import org.junit.Before;
 import org.junit.Test;
@@ -26,7 +23,12 @@ import static com.marksandspencer.dataextract.domain.ExtractStatus.FAILED;
 import static java.util.Arrays.asList;
 import static org.mockito.Matchers.anyInt;
 import static org.mockito.Matchers.anyString;
-import static org.mockito.Mockito.*;
+import static org.mockito.Mockito.inOrder;
+import static org.mockito.Mockito.never;
+import static org.mockito.Mockito.times;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.when;
+
 
 @RunWith(MockitoJUnitRunner.class)
 public class DeliveryAsyncExtractorTest {
@@ -50,7 +52,7 @@ public class DeliveryAsyncExtractorTest {
 
     private DeliveryAsyncExtractorData asyncExtractor;
 
-    private List<ProductWithDeliveryData> ProductWithDeliveryData;
+    private List<ProductWithDeliveryData> productWithDeliveryData;
 
     private static final int WAITING_TIME_MS = 300000; //5 MIN
 
@@ -58,14 +60,14 @@ public class DeliveryAsyncExtractorTest {
 
     @Before
     public void setup() {
-        ProductWithDeliveryData = asList(DeliveryFactory.getProductWithDeliveryData());
+        productWithDeliveryData = asList(DeliveryFactory.getProductWithDeliveryData());
         asyncExtractor = new DeliveryAsyncExtractorData(supplyChainRepository, blobManagerJson, blobManagerZipped, extractUtility, statusHelper);
     }
 
     @Test
     public void startDataExtract() throws IOException, InterruptedException {
-        when(supplyChainRepository.findByDeliveryDataNotNull()).thenReturn(ProductWithDeliveryData);
-        when(extractUtility.createDeliveryJsonFile(ProductWithDeliveryData)).thenReturn(JSON_FILE_PATH);
+        when(supplyChainRepository.findByDeliveryDataNotNull()).thenReturn(productWithDeliveryData);
+        when(extractUtility.createDeliveryJsonFile(productWithDeliveryData)).thenReturn(JSON_FILE_PATH);
 
         asyncExtractor.startDataExtractAsync();
 
@@ -87,7 +89,7 @@ public class DeliveryAsyncExtractorTest {
         }
 
         verify(blobManagerJson, never()).uploadFileAndWaitForCompletion(anyString() , anyInt() , anyInt());
-        verify(statusHelper, times(1)).setExtractionStatus(FAILED,Constant.EXTRACT_NAME_DELIVERY_DATA);
+        verify(statusHelper, times(1)).setExtractionStatus(FAILED, Constant.EXTRACT_NAME_DELIVERY_DATA);
     }
 
 }

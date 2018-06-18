@@ -49,7 +49,7 @@ public class ProductAsyncExtractor {
             final ExtractUtility extractUtility,
             final DataExtractStatusHelper statusHelper) {
         this.productRepository = productRepository;
-        this.productBlobManagerJson =productBlobManagerJson;
+        this.productBlobManagerJson = productBlobManagerJson;
         this.productBlobManagerZipped = productBlobManagerZipped;
         this.extractUtility = extractUtility;
         this.statusHelper = statusHelper;
@@ -77,7 +77,7 @@ public class ProductAsyncExtractor {
                 logger.error("Zipped extract upload confirmation timedout " + exception.getMessage() , exception);
             }
 
-            statusHelper.setExtractionStatus(COMPLETED,Constant.EXTRACT_NAME);
+            statusHelper.setExtractionStatus(COMPLETED, Constant.EXTRACT_NAME);
 
         } catch (Throwable throwable) {
             logger.error("Data extract failed", throwable);
