@@ -11,7 +11,7 @@ RUN apk add --update nodejs nodejs-npm git \
         && rm -rf /var/cache/apk/*
 
 # Install
-RUN npm install -g api-console-cli
+RUN npm install -g api-console-cli@0.2.12
 
 # Define working directory.
 WORKDIR /data
