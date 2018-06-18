@@ -40,7 +40,7 @@ public class ProductDataExtractControllerTest {
 
     private static final int HTTP_CODE_INTERNAL_SERVER_ERROR = 500;
 
-    private static final String DELIVERY_DATAEXTRACT_PATH = "/api/delivery/v1/context/dataextract/deliverydata";
+    private static final String PRODUCTS_DATAEXTRACT_PATH = "/api/products/v1/context/dataextract/supplyChainMethod";
 
     private static final String TEST_EXCEPTION_MESSAGE = "TestException";
 
@@ -60,7 +60,7 @@ public class ProductDataExtractControllerTest {
     private DataExtractStatus dataExtractStatus;
 
     @InjectMocks
-    private DeliveryDataExtractController dataExtractController;
+    private ProductDataExtractController dataExtractController;
 
     @Before
     public void setup() {
@@ -74,7 +74,7 @@ public class ProductDataExtractControllerTest {
         when(responseBuilder.selectStatusCode(dataExtractStatus)).thenReturn(ANY_STATUS_CODE);
 
         mockMvc
-                .perform(get(DELIVERY_DATAEXTRACT_PATH))
+                .perform(get(PRODUCTS_DATAEXTRACT_PATH))
                 .andExpect(status().is(ANY_STATUS_CODE.value()))
                 .andExpect(content().json(asJson(DUMMY_RESPONSE)));
     }
@@ -86,7 +86,7 @@ public class ProductDataExtractControllerTest {
         when(responseBuilder.createErrorResponse(throwable)).thenReturn(ERROR_RESPONSE);
 
         mockMvc
-                .perform(get(DELIVERY_DATAEXTRACT_PATH))
+                .perform(get(PRODUCTS_DATAEXTRACT_PATH))
                 .andExpect(status().is(HTTP_CODE_INTERNAL_SERVER_ERROR))
                 .andExpect(content().json(asJson(ERROR_RESPONSE)));
     }

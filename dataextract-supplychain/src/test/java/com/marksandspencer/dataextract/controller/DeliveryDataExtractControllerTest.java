@@ -40,7 +40,7 @@ public class DeliveryDataExtractControllerTest {
 
     private static final int HTTP_CODE_INTERNAL_SERVER_ERROR = 500;
 
-    private static final String PRODUCTS_DATAEXTRACT_PATH = "/api/products/v1/context/dataextract/supplyChainMethod";
+    private static final String DELIVERY_DATAEXTRACT_PATH = "/api/delivery/v1/context/dataextract/supplyChainMethod/deliveryData";
 
     private static final String TEST_EXCEPTION_MESSAGE = "TestException";
 
@@ -69,12 +69,12 @@ public class DeliveryDataExtractControllerTest {
 
     @Test
     public void shouldReturnResponseBasedOnStatus() throws Exception {
-        when(dataExtractService.extractData()).thenReturn(dataExtractStatus);
+        when(dataExtractService.extractDeliveryData()).thenReturn(dataExtractStatus);
         when(responseBuilder.createResponse(dataExtractStatus)).thenReturn(DUMMY_RESPONSE);
         when(responseBuilder.selectStatusCode(dataExtractStatus)).thenReturn(ANY_STATUS_CODE);
 
         mockMvc
-                .perform(get(PRODUCTS_DATAEXTRACT_PATH))
+                .perform(get(DELIVERY_DATAEXTRACT_PATH))
                 .andExpect(status().is(ANY_STATUS_CODE.value()))
                 .andExpect(content().json(asJson(DUMMY_RESPONSE)));
     }
@@ -82,11 +82,11 @@ public class DeliveryDataExtractControllerTest {
     @Test
     public void shouldReturnErrorMessageForException() throws Exception {
         final Throwable throwable = new NullPointerException(TEST_EXCEPTION_MESSAGE);
-        when(dataExtractService.extractData()).thenThrow(throwable);
+        when(dataExtractService.extractDeliveryData()).thenThrow(throwable);
         when(responseBuilder.createErrorResponse(throwable)).thenReturn(ERROR_RESPONSE);
 
         mockMvc
-                .perform(get(PRODUCTS_DATAEXTRACT_PATH))
+                .perform(get(DELIVERY_DATAEXTRACT_PATH))
                 .andExpect(status().is(HTTP_CODE_INTERNAL_SERVER_ERROR))
                 .andExpect(content().json(asJson(ERROR_RESPONSE)));
     }
