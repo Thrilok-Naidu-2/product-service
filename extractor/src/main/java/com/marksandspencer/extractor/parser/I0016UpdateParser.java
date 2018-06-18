@@ -13,6 +13,7 @@ import com.marksandspencer.extractor.domain.persistence.Product;
 import com.marksandspencer.extractor.domain.persistence.ProductEnums;
 import com.marksandspencer.extractor.domain.persistence.ProductGroups;
 import com.marksandspencer.extractor.domain.persistence.ProductGroups.OrderType;
+import com.marksandspencer.extractor.domain.persistence.ProductHierarchy;
 import com.marksandspencer.extractor.domain.persistence.ProductProperties;
 import com.marksandspencer.extractor.domain.persistence.ProductRestrictions;
 import com.marksandspencer.extractor.domain.persistence.ProductSeason;
@@ -123,6 +124,8 @@ public class I0016UpdateParser {
             product.setPack(productPacks);
             product.setProperties(createProductProperties(article));
             product.setDeliveryData(createDeliveryMethodData(article));
+            product.setProductHierarchies(createProductHierarchies(article));
+
             // validate
             return product;
         } catch (Exception e) {
@@ -1265,4 +1268,25 @@ public class I0016UpdateParser {
 
     }
 
+    private List<ProductHierarchy> createProductHierarchies(final I0016Message.Article article) {
+
+        List<ProductHierarchy> productHierarchies = null;
+        if (notEmptyCollection(article.getHierarchyLevel())) {
+            productHierarchies = new ArrayList<>();
+            for (final I0016Message.HierarchyLevel hierarchyLevel : article.getHierarchyLevel()) {
+                String hierarchyId = hierarchyLevel.getHierarchyID();;
+                if (isNotBlank(hierarchyId) && hierarchyId.equals(HIERARCHY_ID_MS)) {
+                    ProductHierarchy productHierarchy = new ProductHierarchy();
+                    productHierarchy.setNodeId((String) commonUtils.requiredFieldConversion(hierarchyLevel.getHierarchyNode(), "HierarchyNode"));
+                    productHierarchy.setLevel((String) commonUtils.requiredShortFieldConversion(hierarchyLevel.getHierarchyLevel(), "HierarchyLevel"));
+                    productHierarchy.setNodeDescription(hierarchyLevel.getHierarchyNodeDesc());
+                    productHierarchies.add(productHierarchy);
+                }
+            }
+        }
+
+        //The below check is to avoid empty arraylist is returned if no Hierarchy ID found with 'MS'
+        return (!(productHierarchies == null || productHierarchies.isEmpty())) ? productHierarchies : null;
+    }
 }
+

@@ -9,7 +9,7 @@
 			"maxLength": 18
 		},
 		"productCategory": {
-			"description": "This defines whether the Article is a variant, generic, single or BOM. Mapping I0016/ArticleHeader/Article/ArticleCategory and code to desc mapping",
+			"description": "This defines whether the Article is a variant, generic, single or BOM. Mapping I0016/ArticleHeader/Article/ArticleCategory and code to desc mapping (00 is SingleArticle, 02 is VariantArticle, 10 is SalesSet - for info 01 is GenericArticle)",
 			"type": "string",
 			"enum": [
 				"SingleArticle",
@@ -194,7 +194,7 @@
 			"type": "object",
 			"properties": {
 				"season": {
-					"description": "identifies the season in the GM Merchandising Planning calendar. Mapping  I0016/ArticleHeader/Article/Season - first to chars and mapping to enum values i.e. SP = Spring",
+					"description": "identifies the season in the GM Merchandising Planning calendar. Mapping  I0016/ArticleHeader/Article/Season - first two chars and mapping to enum values i.e. SP = Spring",
 					"type": "string",
 					"enum": [
 						"Spring",
