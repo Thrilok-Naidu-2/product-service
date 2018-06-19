@@ -18,6 +18,7 @@ import org.springframework.data.mongodb.core.query.Query;
 import java.util.ArrayList;
 import java.util.List;
 
+import static org.apache.commons.lang3.StringUtils.isEmpty;
 import static org.apache.commons.lang3.StringUtils.isNotEmpty;
 import static org.springframework.data.mongodb.core.aggregation.Aggregation.group;
 import static org.springframework.data.mongodb.core.aggregation.Aggregation.match;
@@ -36,7 +37,13 @@ public class ProductRepositoryImpl implements ProductRepositoryGrouping, Product
 
     private static final String REGEX_OPTION_CASE_INSENSITIVE = "i";
 
-    private static final String PRODUCT_FIELD_BARCODES_UPC = "barcodes.UPC";
+    private static final String PRODUCT_FIELD_UPC = "version.barcodes.upc";
+
+    private static final String PRODUCT_FIELD_EAN8 = "version.barcodes.ean8";
+
+    private static final String PRODUCT_FIELD_EAN13 = "version.barcodes.ean13";
+
+    private static final String PRODUCT_FIELD_SHORTCODE = "version.barcodes.shortCode";
 
     private static final String PRODUCT_FIELD_STROKE_NUMBER = "strokeNumber";
 
@@ -84,35 +91,44 @@ public class ProductRepositoryImpl implements ProductRepositoryGrouping, Product
     }
 
     @Override
-    public Page<Product> findByParamsMatchRegex(String productIdRegex, String descriptionRegex, String barcodeRegex, String strokeNumberRegex, String colourCodeRegex, String assortmentListTypeRegex, String statusRegex, Pageable pageable) {
+    public Page<Product> findByParamsMatchRegex(String productId, String description, String barcode, String barcodeType, String strokeNumber, String colourCode, String assortmentListType, String status, Pageable pageable) {
         Criteria criteria = new Criteria();
-
-        if (isNotEmpty(productIdRegex)) {
-            criteria = criteria.and(PRODUCT_FIELD_ID).regex(productIdRegex);
+        if (isNotEmpty(productId)) {
+            criteria = criteria.and(PRODUCT_FIELD_ID).regex(productId);
         }
 
-        if (isNotEmpty(descriptionRegex)) {
-            criteria = criteria.and(PRODUCT_FIELD_DESCRIPTIONS).elemMatch(Criteria.where(PRODUCT_FIELD_DESCRIPTIONS_TEXT_DESC).regex(descriptionRegex, REGEX_OPTION_CASE_INSENSITIVE));
+        if (isNotEmpty(description)) {
+            criteria = criteria.and(PRODUCT_FIELD_DESCRIPTIONS).elemMatch(Criteria.where(PRODUCT_FIELD_DESCRIPTIONS_TEXT_DESC).regex(description, REGEX_OPTION_CASE_INSENSITIVE));
         }
 
-        if (isNotEmpty(barcodeRegex)) {
-            criteria = criteria.and(PRODUCT_FIELD_BARCODES_UPC).regex(barcodeRegex);
+        if (isNotEmpty(barcode)) {
+            if (isEmpty(barcodeType)) {
+                criteria = criteria.and(PRODUCT_FIELD_UPC).regex(barcode);
+            } else if (isNotEmpty(barcodeType) && barcodeType.equals("upc")) {
+                criteria = criteria.and(PRODUCT_FIELD_UPC).regex(barcode);
+            } else if (isNotEmpty(barcodeType) && barcodeType.equals("shortCode")) {
+                criteria = criteria.and(PRODUCT_FIELD_SHORTCODE).regex(barcode);
+            } else if (isNotEmpty(barcodeType) && barcodeType.equals("ean8")) {
+                criteria = criteria.and(PRODUCT_FIELD_EAN8).regex(barcode);
+            } else if (isNotEmpty(barcodeType) && barcodeType.equals("ean13")) {
+                criteria = criteria.and(PRODUCT_FIELD_EAN13).regex(barcode);
+            }
         }
 
-        if (isNotEmpty(strokeNumberRegex)) {
-            criteria = criteria.and(PRODUCT_FIELD_STROKE_NUMBER).regex(strokeNumberRegex);
+        if (isNotEmpty(strokeNumber)) {
+            criteria = criteria.and(PRODUCT_FIELD_STROKE_NUMBER).regex(strokeNumber);
         }
 
-        if (isNotEmpty(colourCodeRegex)) {
-            criteria = criteria.and(PRODUCT_FIELD_COLOUR_CODE).regex(colourCodeRegex, REGEX_OPTION_CASE_INSENSITIVE);
+        if (isNotEmpty(colourCode)) {
+            criteria = criteria.and(PRODUCT_FIELD_COLOUR_CODE).regex(colourCode, REGEX_OPTION_CASE_INSENSITIVE);
         }
 
-        if (isNotEmpty(assortmentListTypeRegex)) {
-            criteria = criteria.and(PRODUCT_FIELD_ASSORTMENT_LIST_TYPE).regex(assortmentListTypeRegex);
+        if (isNotEmpty(assortmentListType)) {
+            criteria = criteria.and(PRODUCT_FIELD_ASSORTMENT_LIST_TYPE).regex(assortmentListType);
         }
 
-        if (isNotEmpty(statusRegex)) {
-            criteria = criteria.and(PRODUCT_FIELD_STATUS).regex(statusRegex);
+        if (isNotEmpty(status)) {
+            criteria = criteria.and(PRODUCT_FIELD_STATUS).regex(status);
         }
 
         Query query = new Query().addCriteria(criteria).with(pageable);
