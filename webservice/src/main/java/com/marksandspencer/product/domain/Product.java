@@ -131,7 +131,7 @@ public class Product {
     private ConsumerInformation consumerInformation;
 
     @JsonProperty
-    private boolean barcodeIndicator;
+    private Boolean barcodeIndicator;
 
     @JsonProperty
     @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
@@ -145,7 +145,7 @@ public class Product {
     private List<Colour> colours;
 
     @JsonProperty
-    private boolean ecomExclusive;
+    private Boolean ecomExclusive;
 
     @JsonProperty
     @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
@@ -384,11 +384,11 @@ public class Product {
         this.assortmentListType = assortmentListType;
     }
 
-    public boolean isBarcodeIndicator() {
+    public Boolean isBarcodeIndicator() {
         return barcodeIndicator;
     }
 
-    public void setBarcodeIndicator(final boolean barcodeIndicator) {
+    public void setBarcodeIndicator(final Boolean barcodeIndicator) {
         this.barcodeIndicator = barcodeIndicator;
     }
 
@@ -408,11 +408,11 @@ public class Product {
         this.baseTradeItemFormat = baseTradeItemFormat;
     }
 
-    public boolean isEcomExclusive() {
+    public Boolean isEcomExclusive() {
         return ecomExclusive;
     }
 
-    public void setEcomExclusive(final boolean ecomExclusive) {
+    public void setEcomExclusive(final Boolean ecomExclusive) {
         this.ecomExclusive = ecomExclusive;
     }
 
@@ -813,7 +813,7 @@ public class Product {
 
         @JsonProperty(value = "primarySizePosition")
         @Field(value = "primarySizePosition")
-        private int primarySizePosition;
+        private Integer primarySizePosition;
 
         @JsonProperty(value = "secondarySizeDesc")
         @Field(value = "secondarySizeDesc")
@@ -831,11 +831,11 @@ public class Product {
             this.primarySizeDesc = primarySizeDesc;
         }
 
-        public int getPrimarySizePosition() {
+        public Integer getPrimarySizePosition() {
             return primarySizePosition;
         }
 
-        public void setPrimarySizePosition(final int primarySizePosition) {
+        public void setPrimarySizePosition(final Integer primarySizePosition) {
             this.primarySizePosition = primarySizePosition;
         }
 
@@ -928,16 +928,16 @@ public class Product {
     public static class ConsumerInformation {
 
         @JsonProperty
-        private double alcoholPercentage;
+        private Double alcoholPercentage;
 
         @JsonProperty
         private Integer numberOfServings;
 
-        public double getAlcoholPercentage() {
+        public Double getAlcoholPercentage() {
             return alcoholPercentage;
         }
 
-        public void setAlcoholPercentage(final double alcoholPercentage) {
+        public void setAlcoholPercentage(final Double alcoholPercentage) {
             this.alcoholPercentage = alcoholPercentage;
         }
 

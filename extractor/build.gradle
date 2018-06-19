@@ -26,8 +26,6 @@ dependencies {
     compile "commons-io:commons-io:2.6"
     compile "org.springframework:spring-jms:4.3.8.RELEASE"
     compile "com.github.fge:json-schema-validator:2.2.6"
-    compile "io.springfox:springfox-swagger2:2.5.0"
-    compile "io.springfox:springfox-swagger-ui:2.5.0"
     compile "org.apache.tomcat.embed:tomcat-embed-core"
     compile "org.springframework:spring-oxm:4.3.6.RELEASE"
     compile "net.logstash.logback:logstash-logback-encoder:4.8"

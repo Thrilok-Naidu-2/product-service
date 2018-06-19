@@ -31,7 +31,24 @@
 		},
 		"delMethDesc": {
 			"description": "static mapping to the deliveryMethod A = AMBIENT,B = REPLENISHMENT 2, C = COLD CHAIN, D = DIRECT VIA DEPOT 2, F = FROZEN, G = HORT AMBIENT, H = DIRECT VIA DEPOT, L = LONG LIFE AMBIENT, R = REPLENISHMENT, S = PICK AND PACK, T = ENGLISH MILK, W = LONG LIFE AMBIENT 2, X = AMBIENT ORDERING, Y = COLD CHAIN ORDERING, ND = NOT DEFINED",
-			"type": "string"
+			"type": "string",
+			"enum": [
+				"Ambient",
+				"Replenishment2",
+				"ColdChain",
+				"DirectViaDepot2",
+				"Frozen",
+				"HortAmbient",
+				"DirectViaDepot",
+				"LongLifeAmbient",
+				"Replenishment",
+				"PickAndPack",
+				"EnglishMilk",
+				"LongLifeAmbient2",
+				"AmbientOrdering",
+				"ColdChainOrdering",
+				"NotDefined"
+			]
 		},
 		"futureDeliveryMethod": {
 			"description": "Defines the future delivery method for foods, which is active on the deliveryMethod data. This is tactical and will be reworked when a SupplyOrder domain is ready. Mapped from I0016/ArticleHeader/Article/DeliveryMethod",
@@ -56,7 +73,24 @@
 		},
 		"futDelMethDesc": {
 			"description": "static mapping to the futureDeliveryMethod A = AMBIENT,B = REPLENISHMENT 2, C = COLD CHAIN, D = DIRECT VIA DEPOT 2, F = FROZEN, G = HORT AMBIENT, H = DIRECT VIA DEPOT, L = LONG LIFE AMBIENT, R = REPLENISHMENT, S = PICK AND PACK, T = ENGLISH MILK, W = LONG LIFE AMBIENT 2, X = AMBIENT ORDERING, Y = COLD CHAIN ORDERING, ND = NOT DEFINED",
-			"type": "string"
+			"type": "string",
+			"enum": [
+				"Ambient",
+				"Replenishment2",
+				"ColdChain",
+				"DirectViaDepot2",
+				"Frozen",
+				"HortAmbient",
+				"DirectViaDepot",
+				"LongLifeAmbient",
+				"Replenishment",
+				"PickAndPack",
+				"EnglishMilk",
+				"LongLifeAmbient2",
+				"AmbientOrdering",
+				"ColdChainOrdering",
+				"NotDefined"
+			]
 		},
 		"futDelMethDate": {
 			"description": "Date at which the future Delivery Method becomes active. Mapped from I0016/ArticleHeader/Article/DeliveryMethodStartDate",

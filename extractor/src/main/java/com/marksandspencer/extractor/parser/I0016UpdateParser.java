@@ -13,6 +13,7 @@ import com.marksandspencer.extractor.domain.persistence.Product;
 import com.marksandspencer.extractor.domain.persistence.ProductEnums;
 import com.marksandspencer.extractor.domain.persistence.ProductGroups;
 import com.marksandspencer.extractor.domain.persistence.ProductGroups.OrderType;
+import com.marksandspencer.extractor.domain.persistence.ProductHierarchy;
 import com.marksandspencer.extractor.domain.persistence.ProductProperties;
 import com.marksandspencer.extractor.domain.persistence.ProductRestrictions;
 import com.marksandspencer.extractor.domain.persistence.ProductSeason;
@@ -119,6 +120,7 @@ public class I0016UpdateParser {
             product.setSuppliers(createSuppliers(message, article, product.getProductCategory()));
             product.setPack(productPacks);
             product.setProperties(createProductProperties(article));
+            product.setProductHierarchies(createProductHierarchies(article));
             // validate
             return product;
         } catch (Exception e) {
@@ -514,6 +516,7 @@ public class I0016UpdateParser {
 	        if (isNotBlank(demandPlanning.getActivationDate()) && !demandPlanning.getActivationDate().matches("^0*$")) {
                 activateDate = formatDate(demandPlanning.getActivationDate());
 	        }
+
 	        //If countryCode is ND along with all other invalid values then will not create demand planning object
             if (!(countryCode.equals(LoggingConstants.STRING_SHORT_NOT_DEFINED) && (demandPlanningStatus == null || demandPlanningStatus.equals(ProductEnums.DemandPlanningStatus.NOT_DEFINED)) && activateDate == null && salesProfile == null && salesProfileDesc == null)) {
                 productDemandPlanning = new Product.DemandPlanning();
@@ -1136,7 +1139,7 @@ public class I0016UpdateParser {
     }
 
     private Optional<I0016Message.Article> getParentArticle(final I0016Message message) {
-        return message.getPayload().getArticleHeader().getArticle().stream().filter(article -> isParentArticle(message.getPayload().getArticleHeader().getParentArticleNo(), article)).findFirst();
+        return message.getPayload().getArticleHeader().getArticles().stream().filter(article -> isParentArticle(message.getPayload().getArticleHeader().getParentArticleNo(), article)).findFirst();
     }
 
     private boolean isParentArticle(String parentArticleNo, final I0016Message.Article article) {
@@ -1251,4 +1254,25 @@ public class I0016UpdateParser {
 
     }
 
+    private List<ProductHierarchy> createProductHierarchies(final I0016Message.Article article) {
+
+        List<ProductHierarchy> productHierarchies = null;
+        if (notEmptyCollection(article.getHierarchyLevel())) {
+            productHierarchies = new ArrayList<>();
+            for (final I0016Message.HierarchyLevel hierarchyLevel : article.getHierarchyLevel()) {
+                String hierarchyId = hierarchyLevel.getHierarchyID();;
+                if (isNotBlank(hierarchyId) && hierarchyId.equals(HIERARCHY_ID_MS)) {
+                    ProductHierarchy productHierarchy = new ProductHierarchy();
+                    productHierarchy.setNodeId((String) commonUtils.requiredFieldConversion(hierarchyLevel.getHierarchyNode(), "HierarchyNode"));
+                    productHierarchy.setLevel((String) commonUtils.requiredShortFieldConversion(hierarchyLevel.getHierarchyLevel(), "HierarchyLevel"));
+                    productHierarchy.setNodeDescription(hierarchyLevel.getHierarchyNodeDesc());
+                    productHierarchies.add(productHierarchy);
+                }
+            }
+        }
+
+        //The below check is to avoid empty arraylist is returned if no Hierarchy ID found with 'MS'
+        return (!(productHierarchies == null || productHierarchies.isEmpty())) ? productHierarchies : null;
+    }
 }
+

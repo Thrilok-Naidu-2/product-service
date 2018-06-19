@@ -6,6 +6,7 @@ import com.marksandspencer.extractor.domain.persistence.Colour;
 import com.marksandspencer.extractor.domain.persistence.LegacySize;
 import com.marksandspencer.extractor.domain.persistence.Product;
 import com.marksandspencer.extractor.domain.persistence.ProductEnums;
+import com.marksandspencer.extractor.domain.persistence.ProductHierarchy;
 import com.marksandspencer.extractor.domain.persistence.referencedata.ColourDescription;
 import com.marksandspencer.extractor.domain.persistence.referencedata.ColourGroup;
 import com.marksandspencer.extractor.domain.persistence.referencedata.PrimarySizeCategory;
@@ -418,11 +419,11 @@ public class MessageProcessingAcceptanceTest {
         LegacySize legacySize = product.getLegacySize();
 
         assertEquals(PRIMARY_SIZE_DESC, size.getPrimarySizeDesc());
-        assertEquals(7, size.getPrimarySizePosition());
+        assertEquals(Integer.valueOf(7), size.getPrimarySizePosition());
         assertEquals(SECONDARY_SIZE_DESC, size.getSecondarySizeDesc());
         assertEquals(Integer.valueOf(8), size.getSecondarySizePosition());
         assertEquals("R2", legacySize.getPrimarySizeRange());
-        assertEquals(2, legacySize.getPrimarySizeIndex());
+        assertEquals(Integer.valueOf(2), legacySize.getPrimarySizeIndex());
         assertEquals("P2", legacySize.getSecondarySizeRange());
         assertEquals(Integer.valueOf(3), legacySize.getSecondarySizeIndex());
     }
@@ -472,6 +473,30 @@ public class MessageProcessingAcceptanceTest {
         assertNumberOfRepositoryUpdates(1);
     }
 
+    @Test
+    public void shouldAddProductHierarchiesFromKafkaMessage() throws InterruptedException {
+
+        sendAndProcessSingleMessage(FILE_NAME_PRODUCT);
+
+        Product product = products.get(0);
+        List<ProductHierarchy> productHierarchies =  products.get(0).getProductHierarchies();
+        assertEquals(8, productHierarchies.size());
+        assertProductHierarchyValues(productHierarchies.get(0), "G8-T0441V", "08", "PANASONIC");
+        assertProductHierarchyValues(productHierarchies.get(1), "G7-T0456", "07", "HOME THEATRE");
+        assertProductHierarchyValues(productHierarchies.get(2), "G6-T048", "06", "HOME VIDEO");
+        assertProductHierarchyValues(productHierarchies.get(3), "G5-T04", "05", "TECHNOLOGY");
+        assertProductHierarchyValues(productHierarchies.get(4), "G4-30", "04", "Gifting");
+        assertProductHierarchyValues(productHierarchies.get(5), "G3-05", "03", "HOME FURNISHINGS");
+        assertProductHierarchyValues(productHierarchies.get(6), "G2-GM", "02", "GM1");
+        assertProductHierarchyValues(productHierarchies.get(7), "MS", "01", "M&S Active Hierarchy");
+    }
+
+    private void assertProductHierarchyValues(ProductHierarchy productHierarchy, String nodeId, String level, String nodeDescription) {
+        assertEquals(productHierarchy.getNodeId(), nodeId);
+        assertEquals(productHierarchy.getLevel(), level);
+        assertEquals(productHierarchy.getNodeDescription(), nodeDescription);
+    }
+
     private void assertNumberOfRepositoryUpdates(final int expectedUpdates) throws InterruptedException {
         final Set<String> differingAttributes = getDifferingAttributeInProducts();
         assertThat(differingAttributes.size()).isEqualTo(expectedUpdates);
@@ -491,7 +516,7 @@ public class MessageProcessingAcceptanceTest {
     private ProductMessage buildProductMessageFromFile(final String fileName) {
         final String fileContents = FileUtils.readFile(fileName);
         final I0016Message i0016Message = getI0016FromMessage(fileContents);
-        final List<String> productIds = getProductIdsFromArticles(i0016Message.getPayload().getArticleHeader().getArticle());
+        final List<String> productIds = getProductIdsFromArticles(i0016Message.getPayload().getArticleHeader().getArticles());
         return new ProductMessage(productIds, fileContents);
     }
 
