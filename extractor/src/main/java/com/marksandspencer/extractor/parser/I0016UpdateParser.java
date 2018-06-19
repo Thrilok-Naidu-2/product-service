@@ -137,12 +137,23 @@ public class I0016UpdateParser {
     }
 
     private DeliveryData createDeliveryMethodData(final I0016Message.Article article) {
-        DeliveryData deliveryDataObj = new DeliveryData();
-        deliveryDataObj.setDeliveryMethod(article.getStorageConditions());
-        deliveryDataObj.setDelMethDesc(ProductConstants.deliveryMethodDescMap.get(article.getStorageConditions()));
-        deliveryDataObj.setFutureDeliveryMethod(article.getDeliveryMethod());
-        deliveryDataObj.setFutDelMethDesc(ProductConstants.deliveryMethodDescMap.get(article.getDeliveryMethod()));
-        deliveryDataObj.setFutDelMethDate(formatDate(article.getDeliveryMethodStartDate()));
+        DeliveryData deliveryDataObj = null;
+        if (isNotBlank(article.getStorageConditions())) {
+            deliveryDataObj = new DeliveryData();
+            if (isNotBlank(article.getStorageConditions())) {
+                deliveryDataObj.setDeliveryMethod(article.getStorageConditions());
+                deliveryDataObj.setDelMethDesc(ProductConstants.deliveryMethodDescMap.get(article.getStorageConditions()));
+            }
+
+            if (isNotBlank(article.getDeliveryMethod())) {
+                deliveryDataObj.setFutureDeliveryMethod(article.getDeliveryMethod());
+                deliveryDataObj.setFutDelMethDesc(ProductConstants.deliveryMethodDescMap.get(article.getDeliveryMethod()));
+            }
+
+            if (isNotBlank(article.getDeliveryMethodStartDate())) {
+                deliveryDataObj.setFutDelMethDate(formatDate(article.getDeliveryMethodStartDate()));
+            }
+        }
         return deliveryDataObj;
     }
 
