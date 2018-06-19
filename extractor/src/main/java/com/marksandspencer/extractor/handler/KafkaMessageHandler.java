@@ -54,6 +54,8 @@ public class KafkaMessageHandler {
                 productDeletionHandler.processMessage(message);
             }
             productUpdateHandler.processMessage(message);
+        } else {
+            logger.info("Message not most recent Ignoring");
         }
     }
 
@@ -99,7 +101,7 @@ public class KafkaMessageHandler {
 
     private boolean productIsOlderOrSameAsArticle(final Product product, final I0016Message message) {
         // if message later than product, result will be greater than 0
-        final int cmp = product.getLastUpdatedSource().compareTo(InstantUtils.fromIsoDateTime(message.getHeader().getCreatedAt()));
+        final int cmp = InstantUtils.fromIsoDateTime(message.getHeader().getCreatedAt()).compareTo(product.getLastUpdatedSource());
         return cmp >= 0;
     }
 
