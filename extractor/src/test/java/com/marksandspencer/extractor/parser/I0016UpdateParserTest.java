@@ -705,7 +705,6 @@ public class I0016UpdateParserTest {
 		assertEquals("AMBIENT", resultProductList.get(0).getDeliveryData().getDelMethDesc());
 		assertEquals("A", resultProductList.get(0).getDeliveryData().getFutureDeliveryMethod());
 		assertEquals("AMBIENT", resultProductList.get(0).getDeliveryData().getFutDelMethDesc());
-		assertEquals("99991231", resultProductList.get(0).getDeliveryData().getFutDelMethDate());
 	}
 
 	@Test
