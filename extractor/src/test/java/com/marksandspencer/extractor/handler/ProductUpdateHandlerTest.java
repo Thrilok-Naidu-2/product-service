@@ -58,6 +58,7 @@ public class ProductUpdateHandlerTest {
 		productUpdateHandler.setProductRepository(productRepository);
 		productUpdateEventHandler.setEventHubService(eventHubService);
 		productUpdateHandler.setProductUpdateEventHandler(productUpdateEventHandler);
+		productUpcDeleteEventHandler.setEventHubService(eventHubService);
 		productUpdateHandler.setProductUpcDeleteEventHandler(productUpcDeleteEventHandler);
 		setField(productUpdateHandler, SEND_EVENTS_FLAG, true);
 		setField(productUpdateEventHandler, SEND_STATUS_CHANGE_EVENTS_FLAG, true);
@@ -85,7 +86,7 @@ public class ProductUpdateHandlerTest {
 
 	@Test
 	public void testHandlerIfProductUpcIsRemovedAndEventIsEmitted() throws Exception {
-		setField(productUpdateEventHandler, BASE_URL, URL);
+		setField(productUpcDeleteEventHandler, BASE_URL, URL);
 		productUpdateHandler.saveProduct(PRODUCT_UPC_REMOVED, PRODUCT_UPDATED);
 
 		verify(eventHubService, times(1)).sendEvent(anyObject(), eq(PRODUCT_UPC_DELETE_EVENT), eq(ChangeTypeEnums.UPDATE));

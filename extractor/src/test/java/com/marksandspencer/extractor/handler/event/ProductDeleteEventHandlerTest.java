@@ -56,7 +56,7 @@ public class ProductDeleteEventHandlerTest {
         final EventMetaData eventMetaData = productDeleteEventHandler.buildDeleteEvent(PRODUCT_UPDATED, changedAttributes);
 
         assertTrue("Changed Attributes map should have one entry", eventMetaData.getChangedAttributes().size() == 1);
-        assertTrue("EventTrigger should be SAP", eventMetaData.getChangedAttributes().get(STATUS).equals(STATUS_08));
+        assertTrue("Changed Attributes map should have UPC", eventMetaData.getChangedAttributes().get(UPC).equals(UPC_VALUE));
         assertEquals(eventMetaData.getEventTrigger().getSourceTriggerID(), PRODUCT_UPDATED.getMessageId());
         assertEquals(eventMetaData.getEventTrigger().getTriggerTimestamp().toString(), PRODUCT_UPDATED.getLastUpdatedSource().toString());
     }
