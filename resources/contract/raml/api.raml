@@ -290,7 +290,7 @@ traits: !include common/common-traits.yaml
     queryParameters:
       barcode:
         displayName: barcode parameter
-        description: Current search is only for UPCs
+        description: search for all barcodeTypes
         type: string
         example: "865724"
       status?:
@@ -299,6 +299,12 @@ traits: !include common/common-traits.yaml
         type: string
         example: "05"
         enum: ["01","02","03","04","05","06","07","08"]
+      barcodeType:
+        displayName: barcodeType parameter
+        description: used to filter out the barcodeType
+        type: string
+        example: "shortCode"
+        enum: ["upc","shortCode","ean8","ean13"]
     is: [with-common-error-responses-json]
     responses:
       200:
@@ -365,6 +371,12 @@ traits: !include common/common-traits.yaml
           description: Colour code of the product
           type: string
           example: "Y0"
+        barcodeType:
+          displayName: barcodeType parameter
+          description: used to filter out the barcodeType
+          type: string
+          example: "shortCode"
+          enum: ["upc","shortCode","ean8","ean13"]
       body:
         application/json:
           type: !include requests/request-details-products-barcodes.schema.json
@@ -521,6 +533,12 @@ traits: !include common/common-traits.yaml
         type: string
         example: "05"
         enum: ["01","02","03","04","05","06","07","08"]
+      barcodeType:
+        displayName: barcodeType parameter
+        description: used to filter out the barcodeType
+        type: string
+        example: "shortCode"
+        enum: ["upc","shortCode","ean8","ean13"]
     securedBy: basic
     is: [with-common-error-responses-json, with-paging]
     responses:

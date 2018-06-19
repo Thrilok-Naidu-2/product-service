@@ -55,25 +55,41 @@ public class ProductServiceTest {
 
 	private static final ProductEnums.ProductType PRODUCT_TYPE = ProductEnums.ProductType.FASHION;
 
-    private static final String PRODUCT_DESCRIPTION = "Flared trousers";
+	private static final String PRODUCT_DESCRIPTION = "Flared trousers";
 
-    private static final String ACTIVE = "01";
+	private static final String VERSION = "version";
 
-    private static final String BARCODE = "999999";
+	private static final String ACTIVE = "01";
 
-    private static final String BARCODE_2 = "999999";
+	private static final String BARCODES = "barcodes.";
 
-    private static final String STROKE = "100";
+	private static final String BARCODETYPE1 = "upc";
+
+	private static final String BARCODETYPE_SHORTCODE = "shortCode";
+
+	private static final String INVALIDBARCODETYPE = "abcde";
+
+	private static final String BARCODE = "999999";
+
+	private static final String BARCODE_2 = "999999";
+
+	private static final String STROKE = "100";
 
 	private static final String STROKE_2 = "2245";
 
-    private static final String COLOUR_CODE = "Y0";
+	private static final String STROKE_NUMBER = "strokeNumber";
+
+	private static final String COLOUR_CODE_VALUE = "Y0";
+
+	private static final String COLOUR_CODE = "colourCode";
 
 	private static final String PRODUCT_ID_REGEX = "dummyRegex1";
 
 	private static final String PRODUCT_DESCRIPTION_REGEX = "dummyRegex2";
 
 	private static final String BARCODE_REGEX = "dummyRegex3";
+
+	private static final String BARCODETYPE_REGEX = "upc";
 
 	private static final String STROKE_REGEX = "dummyRegex4";
 
@@ -96,6 +112,8 @@ public class ProductServiceTest {
 	private static final String ATTRIBUTE_HIERARCHY_LEVEL_8 = "hierarchyLevel8";
 
 	private static final String ATTRIBUTE_REPLENISHMENT_METHOD = "outletProduct";
+
+	private static final String ATTRIBUTE_REPLENISHMENT_METHOD_VALUE = "N";
 
 	private static final String ATTRIBUTE_COLOUR_CODE = "colourCode";
 
@@ -121,6 +139,10 @@ public class ProductServiceTest {
 
 	private static final String SUMMER = "Summer";
 
+	private static final String NOT_FOUND = " could not be found.";
+
+	private static final String PRODUCT_WITH_ID = "Product with barcode ";
+
 	private final PageRequest defaultPageRequest = new PageRequest(PAGE_NO, PAGE_SIZE);
 
 	private final Page<Product> defaultPageProductsList = new PageImpl<>(ProductFactory.getPageProductsList().getContent(), defaultPageRequest, PAGE_TOTAL_ELEMENTS);
@@ -132,6 +154,8 @@ public class ProductServiceTest {
 	private final List<String> strokeNumbers = Arrays.asList(STROKE, STROKE_2);
 
 	private final List<String> barcodes =  Arrays.asList(BARCODE, BARCODE_2);
+
+	private final List<String> barcodes1 =  Arrays.asList("06478638", "06478638");
 
 	private final Product defaultProduct = ProductFactory.getProduct();
 
@@ -186,11 +210,11 @@ public class ProductServiceTest {
 		final Product product = productService.getProductByProductId(PRODUCT_ID);
 
 		assertNotNull(product);
-        assertThat(product.getProductId(), is(PRODUCT_ID));
-        assertThat(product.getProductType(), is(PRODUCT_TYPE));
-        assertThat(product.getProductDescriptions().get(0).getTextDesc(), is(PRODUCT_DESCRIPTION));
-        assertThat(product.getProductCategory(), is(PRODUCT_CATEGORY));
-        assertThat(product.getSeason().getSeason(), is(SUMMER));
+		assertThat(product.getProductId(), is(PRODUCT_ID));
+		assertThat(product.getProductType(), is(PRODUCT_TYPE));
+		assertThat(product.getProductDescriptions().get(0).getTextDesc(), is(PRODUCT_DESCRIPTION));
+		assertThat(product.getProductCategory(), is(PRODUCT_CATEGORY));
+		assertThat(product.getSeason().getSeason(), is(SUMMER));
 		assertThat(product.getSeason().getYear(), is("2017"));
 		assertThat(product.isBarcodeIndicator(), is(true));
 		assertThat(product.getProductLife().getPeriodIndicator(), is(PERIOD_IND));
@@ -205,10 +229,10 @@ public class ProductServiceTest {
 		assertThat(product.getStrokeDesc().get(0).getLanguage(), is("EN"));
 		assertThat(product.getStrokeDesc().get(0).getDescription(), is("PANA PTX60 H/THEA"));
 		assertThat(product.getStoreDisplaySales().getDisplayMethod(), is(StoreDisplaySales.DisplayMethod.UNIT));
-        assertThat(product.getProductRestrictions().getAgeRestriction().get(0).getCountry(), is(COUNTRY_BE));
-        assertThat(product.getProductRestrictions().getAgeRestriction().get(1).getCountry(), is(COUNTRY_GB));
-        assertThat(product.getProductRestrictions().getAgeRestriction().get(2).getCountry(), is(COUNTRY_IE));
-        assertThat(product.getProductRestrictions().getAgeRestriction().get(3).getCountry(), is(COUNTRY_FR));
+		assertThat(product.getProductRestrictions().getAgeRestriction().get(0).getCountry(), is(COUNTRY_BE));
+		assertThat(product.getProductRestrictions().getAgeRestriction().get(1).getCountry(), is(COUNTRY_GB));
+		assertThat(product.getProductRestrictions().getAgeRestriction().get(2).getCountry(), is(COUNTRY_IE));
+		assertThat(product.getProductRestrictions().getAgeRestriction().get(3).getCountry(), is(COUNTRY_FR));
 		assertThat(product.getFreshChilled().getCatchweightType(), is(ProductEnums.CatchweightType.CATCHWEIGHT));
 		assertThat(product.getFreshChilled().isTillcard(), is(true));
 		assertThat(product.getFreshChilled().isTypeCode(), is(false));
@@ -229,82 +253,43 @@ public class ProductServiceTest {
 		final String id = ProductFactory.getProduct().getProductId();
 		when(productRepository.findByProductId(id)).thenReturn(null);
 		thrown.expect(NoProductFoundException.class);
-		thrown.expectMessage("Product with id " + id + " could not be found.");
+		thrown.expectMessage("Product with id " + id + NOT_FOUND);
 		productService.getProductByProductId(id);
 	}
 
 
 	@Test
 	public void shouldDeleteProductByProductId() {
-        when(productRepository.findByProductId(PRODUCT_ID)).thenReturn(defaultProduct);
+		when(productRepository.findByProductId(PRODUCT_ID)).thenReturn(defaultProduct);
 
-        productService.deleteByProductId(PRODUCT_ID);
+		productService.deleteByProductId(PRODUCT_ID);
 
-        verify(productRepository, atLeastOnce()).delete(PRODUCT_ID);
+		verify(productRepository, atLeastOnce()).delete(PRODUCT_ID);
 	}
 
 	@Test
 	public void shouldCheckIfProductExistsByProductId_IsTrue() {
-        when(productRepository.findByProductId(PRODUCT_ID)).thenReturn(defaultProduct);
+		when(productRepository.findByProductId(PRODUCT_ID)).thenReturn(defaultProduct);
 
-        final boolean exists = productService.existsByProductId(PRODUCT_ID);
+		final boolean exists = productService.existsByProductId(PRODUCT_ID);
 
-        assertThat(exists, is(true));
-    }
-
-    @Test
-    public void shouldCheckIfProductExistsByProductId_IsFalse() {
-        when(productRepository.findByProductId(PRODUCT_ID)).thenReturn(null);
-
-        final boolean exists = productService.existsByProductId(PRODUCT_ID);
-
-        assertThat(exists, is(false));
-    }
-
-	@Test
-	public void shouldGetProductByBarcodeAndStatus() {
-		when(productRepository.findProductByBarcodeAndStatus(BARCODE, ACTIVE)).thenReturn(defaultProduct);
-
-		productService.getProductByBarcodeAndStatus(BARCODE, ACTIVE);
-        verify(productRepository, times(1)).findProductByBarcodeAndStatus(BARCODE, ACTIVE);
+		assertThat(exists, is(true));
 	}
 
 	@Test
-	public void shouldGetProductByBarcode() {
-		when(productRepository.findProductByBarcode(BARCODE)).thenReturn(defaultProduct);
+	public void shouldCheckIfProductExistsByProductId_IsFalse() {
+		when(productRepository.findByProductId(PRODUCT_ID)).thenReturn(null);
 
-		productService.getProductByBarcodeAndStatus(BARCODE, null);
-		verify(productRepository, times(1)).findProductByBarcode(BARCODE);
-	}
+		final boolean exists = productService.existsByProductId(PRODUCT_ID);
 
-
-	@Test
-	public void shouldThrowNoProductFoundExceptionForBarcodeAndStatus() {
-		final Product product = ProductFactory.getProduct();
-		final String barcode = product.getBarcodes().getUpc();
-		final String status = product.getStatus();
-		when(productRepository.findProductByBarcodeAndStatus(barcode, status)).thenReturn(null);
-		thrown.expect(NoProductFoundException.class);
-		thrown.expectMessage("Product with barcode " + barcode + " and status " + status + " could not be found.");
-		productService.getProductByBarcodeAndStatus(barcode, status);
-
-	}
-
-	@Test
-	public void shouldThrowNoProductFoundExceptionForBarcode() {
-		final Product product = ProductFactory.getProduct();
-		final String barcode = product.getBarcodes().getUpc();
-		when(productRepository.findProductByBarcode(barcode)).thenReturn(null);
-		thrown.expect(NoProductFoundException.class);
-		thrown.expectMessage("Product with barcode " + barcode + " could not be found.");
-		productService.getProductByBarcodeAndStatus(barcode, null);
+		assertThat(exists, is(false));
 	}
 
 	@Test
 	public void shouldGetProductListingForParameterValuesRegex() {
-		when(productRepository.findByParamsMatchRegex(PRODUCT_ID_REGEX, PRODUCT_DESCRIPTION_REGEX, BARCODE_REGEX, STROKE_REGEX, COLOUR_CODE_REGEX, ASSORTMENT_LIST_TYPE_REGEX, STATUS_REGEX, defaultPageRequest)).thenReturn(defaultPageProductsList);
+		when(productRepository.findByParamsMatchRegex(PRODUCT_ID_REGEX, PRODUCT_DESCRIPTION_REGEX, BARCODE_REGEX, BARCODETYPE_SHORTCODE, STROKE_REGEX, COLOUR_CODE_REGEX, ASSORTMENT_LIST_TYPE_REGEX, STATUS_REGEX, defaultPageRequest)).thenReturn(defaultPageProductsList);
 
-		final Page<ProductListing> listing = productService.searchProductsByParamValueRegex(PRODUCT_ID_REGEX, PRODUCT_DESCRIPTION_REGEX, BARCODE_REGEX, STROKE_REGEX, COLOUR_CODE_REGEX, ASSORTMENT_LIST_TYPE_REGEX, STATUS_REGEX, defaultPageRequest);
+		final Page<ProductListing> listing = productService.searchProductsByParamValueRegex(PRODUCT_ID_REGEX, PRODUCT_DESCRIPTION_REGEX, BARCODE_REGEX, BARCODETYPE_SHORTCODE, STROKE_REGEX, COLOUR_CODE_REGEX, ASSORTMENT_LIST_TYPE_REGEX, STATUS_REGEX, defaultPageRequest);
 
 		assertPagedListingSimilarToPagedList(listing, defaultPageProductsList);
 	}
@@ -338,39 +323,267 @@ public class ProductServiceTest {
 	}
 
 	@Test
+	public void shouldGetProductByBarcodeAndStatus() {
+		when(productRepository.findProductByBarcodeAndStatus(VERSION, BARCODE, ACTIVE)).thenReturn(defaultProduct);
+
+		productService.getProductByBarcodeAndStatus(BARCODE, ACTIVE, null);
+		verify(productRepository, times(1)).findProductByBarcodeAndStatus(VERSION, BARCODE, ACTIVE);
+	}
+
+	@Test
+	public void shouldGetProductByBarcode() {
+		when(productRepository.findProductByBarcode(BARCODE)).thenReturn(defaultProduct);
+
+		productService.getProductByBarcodeAndStatus(BARCODE, null, null );
+		verify(productRepository, times(1)).findProductByBarcode(BARCODE);
+	}
+
+	@Test
+	public void shouldGetProductByBarcodeStatusAndBarcodeType() {
+		when(productRepository.findProductByBarcodeAndStatusAndType(VERSION, BARCODES + BARCODETYPE1, BARCODE, ACTIVE)).thenReturn(defaultProduct);
+
+		productService.getProductByBarcodeAndStatus(BARCODE, ACTIVE, BARCODETYPE1);
+		verify(productRepository, times(1)).findProductByBarcodeAndStatusAndType(VERSION, BARCODES + BARCODETYPE1, BARCODE, ACTIVE);
+	}
+
+	@Test
+	public void shouldGetProductByBarcodeStatusAndBarcodeAnyTypeNotUpc() {
+		when(productRepository.findProductByBarcodeAndStatusAndType(VERSION, BARCODES + BARCODETYPE_SHORTCODE, BARCODE, ACTIVE)).thenReturn(defaultProduct);
+
+		productService.getProductByBarcodeAndStatus(BARCODE, ACTIVE, BARCODETYPE_SHORTCODE);
+		verify(productRepository, times(1)).findProductByBarcodeAndStatusAndType(VERSION, BARCODES + BARCODETYPE_SHORTCODE, BARCODE, ACTIVE);
+	}
+
+	@Test
+	public void shouldGetProductByBarcodeAndBarcodeType() {
+		when(productRepository.findProductByBarcodeAndType(VERSION, BARCODES + BARCODETYPE1, BARCODE)).thenReturn(defaultProduct);
+
+		productService.getProductByBarcodeAndStatus(BARCODE, null, BARCODETYPE1);
+		verify(productRepository, times(1)).findProductByBarcodeAndType(VERSION, BARCODES + BARCODETYPE1, BARCODE);
+	}
+
+	@Test
+	public void shouldThrowNoProductFoundExceptionForBarcodeAndStatus() {
+		final Product product = ProductFactory.getProduct();
+		final String barcode = product.getBarcodes().getUpc();
+		final String status = product.getStatus();
+
+		when(productRepository.findProductByBarcodeAndStatus(VERSION, BARCODE, ACTIVE)).thenReturn(null);
+		thrown.expect(NoProductFoundException.class);
+		thrown.expectMessage("Product with barcode " + barcode + " and status " + status + NOT_FOUND);
+		productService.getProductByBarcodeAndStatus(barcode, status, null);
+
+	}
+
+	@Test
+	public void shouldThrowNoProductFoundExceptionForBarcodeAndStatusAndBarcodeType() {
+		final Product product = ProductFactory.getProduct();
+		final String barcode = product.getBarcodes().getShortCode();
+		final String status = product.getStatus();
+
+		when(productRepository.findProductByBarcodeAndStatusAndType(VERSION, BARCODES + BARCODETYPE_SHORTCODE, BARCODE, ACTIVE)).thenReturn(null);
+		thrown.expect(NoProductFoundException.class);
+		thrown.expectMessage("Product with barcode " + barcode + " and status " + status + NOT_FOUND);
+		productService.getProductByBarcodeAndStatus(barcode, status, BARCODETYPE1);
+
+	}
+
+	@Test
+	public void shouldThrowNoProductFoundExceptionForBarcode() {
+		final Product product = ProductFactory.getProduct();
+		//final String barcode = product.getBarcodes().getUpc();
+		final String barcode = product.getBarcodes().getShortCode();
+		when(productRepository.findProductByBarcode(BARCODE)).thenReturn(null);
+		thrown.expect(NoProductFoundException.class);
+		thrown.expectMessage("Product with barcode " + BARCODE + NOT_FOUND);
+		productService.getProductByBarcodeAndStatus(BARCODE, null, null);
+	}
+
+	@Test
+	public void shouldThrowNoProductFoundExceptionForInvalidBarcodeType() {
+		final Product product = ProductFactory.getProduct();
+		final String barcode = product.getBarcodes().getShortCode();
+
+		when(productRepository.findProductByBarcodeAndType(VERSION , BARCODES + INVALIDBARCODETYPE, BARCODE )).thenReturn(defaultProduct);
+		thrown.expect(NoProductFoundException.class);
+		thrown.expectMessage("Invalid barcodeType. No Product found with the entered barcodeType " + INVALIDBARCODETYPE);
+
+		productService.getProductByBarcodeAndStatus(barcode, null, INVALIDBARCODETYPE);
+	}
+
+	@Test
+	public void shouldThrowNoProductFoundExceptionForBarcodeAndBarcodeType() {
+		final Product product = ProductFactory.getProduct();
+		//final String barcode = product.getBarcodes().getUpc();
+		final String barcode = product.getBarcodes().getShortCode();
+
+		when(productRepository.findProductByBarcodeAndType(VERSION , BARCODES + BARCODETYPE_SHORTCODE, BARCODE )).thenReturn(null);
+		thrown.expect(NoProductFoundException.class);
+		thrown.expectMessage(PRODUCT_WITH_ID + barcode + NOT_FOUND);
+		productService.getProductByBarcodeAndStatus(barcode, null, BARCODETYPE_SHORTCODE);
+	}
+
+	@Test
 	public void shouldGetProductsByBarcodeList() {
-		when(productRepository.findByBarcodeIn(barcodes)).thenReturn(ProductFactory.getProductsList());
-		final List<Product> products = productService.getProductsByBarcodesFilterStrokeColourCodeAndReplenishmentMethod(barcodes, "", "", "");
-
-		verify(productRepository, times(1)).findByBarcodeIn(anyList());
+		when(productRepository.findByBarcodeIn(VERSION, BARCODES + BARCODETYPE1, barcodes1)).thenReturn(ProductFactory.getProductsList());
+		final List<Product> products = productService.getProductsByBarcodesFilterStrokeColourCodeAndReplenishmentMethod(barcodes1, "", "", "", null);
+		System.out.println("size.... " + products.size());
+		verify(productRepository, times(1)).findByBarcodeIn(anyString(), anyString(), anyList());
 		assertTrue(products.size() == 2);
 	}
 
 	@Test
-	public void shouldGetProductsByBarcodeListAndStroke() {
-		when(productRepository.findByBarcodeInAndStrokeNumber(barcodes, STROKE)).thenReturn(ProductFactory.getProductsList());
-		final List<Product> products = productService.getProductsByBarcodesFilterStrokeColourCodeAndReplenishmentMethod(barcodes, STROKE, "", "");
+	public void shouldGetProductsByBarcodeListAndAllFilters() {
+		when(productRepository.findByAll(VERSION, BARCODES + BARCODETYPE_SHORTCODE, barcodes, STROKE_NUMBER, STROKE, COLOUR_CODE, COLOUR_CODE_VALUE, ATTRIBUTE_REPLENISHMENT_METHOD, ATTRIBUTE_REPLENISHMENT_METHOD_VALUE )).thenReturn(ProductFactory.getProductsList());
+		final List<Product> products = productService.getProductsByBarcodesFilterStrokeColourCodeAndReplenishmentMethod(barcodes, STROKE, COLOUR_CODE_VALUE, ATTRIBUTE_REPLENISHMENT_METHOD_VALUE, BARCODETYPE_SHORTCODE);
 
-		verify(productRepository, times(1)).findByBarcodeInAndStrokeNumber(anyList(), anyString());
+		verify(productRepository, times(1)).findByAll(anyString(), anyString(), anyList(), anyString(), anyString(), anyString(), anyString(), anyString(), anyString());
 		assertTrue(products.size() == 2);
 	}
 
 	@Test
-	public void shouldGetProductsByBarcodeListAndColourCode() {
-		when(productRepository.findByBarcodeInAndColourCode(barcodes, COLOUR_CODE)).thenReturn(ProductFactory.getProductsList());
-		final List<Product> products = productService.getProductsByBarcodesFilterStrokeColourCodeAndReplenishmentMethod(barcodes, "", COLOUR_CODE, "");
+	public void shouldGetProductsByBarcodeListAndAllFitersExceptRepenishment() {
+		when(productRepository.findByBarcodeAndFilteredAttributeIn(VERSION, BARCODES + BARCODETYPE1, barcodes1, STROKE_NUMBER, STROKE, COLOUR_CODE, COLOUR_CODE_VALUE)).thenReturn(ProductFactory.getProductsList());
+		final List<Product> products = productService.getProductsByBarcodesFilterStrokeColourCodeAndReplenishmentMethod(barcodes1, STROKE, COLOUR_CODE_VALUE, "", BARCODETYPE1);
 
-		verify(productRepository, times(1)).findByBarcodeInAndColourCode(anyList(), anyString());
+		verify(productRepository, times(1)).findByBarcodeAndFilteredAttributeIn(anyString(), anyString(), anyList(), anyString(), anyString(), anyString(), anyString());
+		assertTrue(products.size() == 2);
+	}
+
+	@Test
+	public void shouldGetProductsByBarcodeListAndAllFitersExceptColourCode() {
+		when(productRepository.findByBarcodeAndFilteredAttributeIn(VERSION, BARCODES + BARCODETYPE1, barcodes1, STROKE_NUMBER, STROKE, ATTRIBUTE_REPLENISHMENT_METHOD, ATTRIBUTE_REPLENISHMENT_METHOD_VALUE)).thenReturn(ProductFactory.getProductsList());
+		final List<Product> products = productService.getProductsByBarcodesFilterStrokeColourCodeAndReplenishmentMethod(barcodes1, STROKE, "", ATTRIBUTE_REPLENISHMENT_METHOD_VALUE, BARCODETYPE1);
+
+		verify(productRepository, times(1)).findByBarcodeAndFilteredAttributeIn(anyString(), anyString(), anyList(), anyString(), anyString(), anyString(), anyString());
+		assertTrue(products.size() == 2);
+	}
+
+	@Test
+	public void shouldGetProductsByBarcodeListAndAllFitersExceptStrokeNumber() {
+		when(productRepository.findByBarcodeAndFilteredAttributeIn(VERSION, BARCODES + BARCODETYPE1, barcodes1, COLOUR_CODE, COLOUR_CODE_VALUE, ATTRIBUTE_REPLENISHMENT_METHOD, ATTRIBUTE_REPLENISHMENT_METHOD_VALUE)).thenReturn(ProductFactory.getProductsList());
+		final List<Product> products = productService.getProductsByBarcodesFilterStrokeColourCodeAndReplenishmentMethod(barcodes1, "", COLOUR_CODE_VALUE, ATTRIBUTE_REPLENISHMENT_METHOD_VALUE, BARCODETYPE1);
+
+		verify(productRepository, times(1)).findByBarcodeAndFilteredAttributeIn(anyString(), anyString(), anyList(), anyString(), anyString(), anyString(), anyString());
+		assertTrue(products.size() == 2);
+	}
+
+	@Test
+	public void shouldGetProductsByBarcodeListAndAllFitersExceptBarcodeType() {
+		when(productRepository.findByBarcodeStrokeColourCodeAndRM(VERSION, barcodes1, STROKE_NUMBER, STROKE, COLOUR_CODE, COLOUR_CODE_VALUE, ATTRIBUTE_REPLENISHMENT_METHOD, ATTRIBUTE_REPLENISHMENT_METHOD_VALUE)).thenReturn(ProductFactory.getProductsList());
+		final List<Product> products = productService.getProductsByBarcodesFilterStrokeColourCodeAndReplenishmentMethod(barcodes1, STROKE, COLOUR_CODE_VALUE, ATTRIBUTE_REPLENISHMENT_METHOD_VALUE, null);
+
+		verify(productRepository, times(1)).findByBarcodeStrokeColourCodeAndRM(anyString(), anyList(), anyString(), anyString(), anyString(), anyString(), anyString(), anyString());
+		assertTrue(products.size() == 2);
+	}
+
+	@Test
+	public void shouldGetProductsByBarcodeListAndColourCodeAndBarcodeType() {
+		when(productRepository.findByBarcodeInAndColourCodeAndBarcodeType(VERSION, BARCODES + BARCODETYPE_SHORTCODE, barcodes, COLOUR_CODE_VALUE)).thenReturn(ProductFactory.getProductsList());
+		final List<Product> products = productService.getProductsByBarcodesFilterStrokeColourCodeAndReplenishmentMethod(barcodes, "", COLOUR_CODE_VALUE, "", BARCODETYPE_SHORTCODE);
+
+		verify(productRepository, times(1)).findByBarcodeInAndColourCodeAndBarcodeType(anyString(), anyString(), anyList(), anyString());
+		assertTrue(products.size() == 2);
+	}
+
+	@Test
+	public void shouldGetProductsByBarcodeListAndStrokeAndBarcodeType() {
+		when(productRepository.findByBarcodeInAndStrokeNumberAndBarcodeType(VERSION, BARCODES + BARCODETYPE_SHORTCODE, barcodes, STROKE)).thenReturn(ProductFactory.getProductsList());
+		final List<Product> products = productService.getProductsByBarcodesFilterStrokeColourCodeAndReplenishmentMethod(barcodes, STROKE, "", "", BARCODETYPE_SHORTCODE);
+
+		verify(productRepository, times(1)).findByBarcodeInAndStrokeNumberAndBarcodeType(anyString(), anyString(), anyList(), anyString());
+		assertTrue(products.size() == 2);
+	}
+
+	@Test
+	public void shouldGetProductsByBarcodeListAndReplenishmentMethodAndBarcodeType() {
+		when(productRepository.findByBarcodeInBarcodeTypeAndReplenishmentMethod(VERSION, BARCODES + BARCODETYPE_SHORTCODE, barcodes, ATTRIBUTE_REPLENISHMENT_METHOD_VALUE)).thenReturn(ProductFactory.getProductsList());
+		final List<Product> products = productService.getProductsByBarcodesFilterStrokeColourCodeAndReplenishmentMethod(barcodes, "", "", ATTRIBUTE_REPLENISHMENT_METHOD_VALUE, BARCODETYPE_SHORTCODE);
+
+		verify(productRepository, times(1)).findByBarcodeInBarcodeTypeAndReplenishmentMethod(anyString(), anyString(), anyList(), anyString());
 		assertTrue(products.size() == 2);
 	}
 
 	@Test
 	public void shouldGetProductsByBarcodeListAndStrokeAndColourCode() {
-		when(productRepository.findByBarcodeInAndStrokeNumberAndColourCode(barcodes, STROKE, COLOUR_CODE)).thenReturn(ProductFactory.getProductsList());
-		final List<Product> products = productService.getProductsByBarcodesFilterStrokeColourCodeAndReplenishmentMethod(barcodes, STROKE, COLOUR_CODE, "");
+		when(productRepository.findByBarcodeInAndTwoFilters(VERSION, barcodes, STROKE_NUMBER, STROKE, COLOUR_CODE, COLOUR_CODE_VALUE)).thenReturn(ProductFactory.getProductsList());
+		final List<Product> products = productService.getProductsByBarcodesFilterStrokeColourCodeAndReplenishmentMethod(barcodes, STROKE, COLOUR_CODE_VALUE, "", null);
 
-		verify(productRepository, times(1)).findByBarcodeInAndStrokeNumberAndColourCode(anyList(), anyString(), anyString());
+		verify(productRepository, times(1)).findByBarcodeInAndTwoFilters(anyString(), anyList(), anyString(), anyString(), anyString(), anyString());
 		assertTrue(products.size() == 2);
+	}
+
+	@Test
+	public void shouldGetProductsByBarcodeListAndStrokeAndReplenishment() {
+		when(productRepository.findByBarcodeInAndTwoFilters(VERSION, barcodes, STROKE_NUMBER, STROKE, ATTRIBUTE_REPLENISHMENT_METHOD, ATTRIBUTE_REPLENISHMENT_METHOD_VALUE)).thenReturn(ProductFactory.getProductsList());
+		final List<Product> products = productService.getProductsByBarcodesFilterStrokeColourCodeAndReplenishmentMethod(barcodes, STROKE, "", ATTRIBUTE_REPLENISHMENT_METHOD_VALUE, null);
+
+		verify(productRepository, times(1)).findByBarcodeInAndTwoFilters(anyString(), anyList(), anyString(), anyString(), anyString(), anyString());
+		assertTrue(products.size() == 2);
+	}
+
+	@Test
+	public void shouldGetProductsByBarcodeListAndColourCodeAndReplenishment() {
+		when(productRepository.findByBarcodeInAndTwoFilters(VERSION, barcodes, COLOUR_CODE, COLOUR_CODE_VALUE, ATTRIBUTE_REPLENISHMENT_METHOD, ATTRIBUTE_REPLENISHMENT_METHOD_VALUE)).thenReturn(ProductFactory.getProductsList());
+		final List<Product> products = productService.getProductsByBarcodesFilterStrokeColourCodeAndReplenishmentMethod(barcodes, "", COLOUR_CODE_VALUE, ATTRIBUTE_REPLENISHMENT_METHOD_VALUE, null);
+
+		verify(productRepository, times(1)).findByBarcodeInAndTwoFilters(anyString(), anyList(), anyString(), anyString(), anyString(), anyString());
+		assertTrue(products.size() == 2);
+	}
+
+	@Test
+	public void shouldGetProductsByBarcodeListAndColourCode() {
+		when(productRepository.findByBarcodeInAndOneFilter(VERSION, barcodes, COLOUR_CODE, COLOUR_CODE_VALUE)).thenReturn(ProductFactory.getProductsList());
+		final List<Product> products = productService.getProductsByBarcodesFilterStrokeColourCodeAndReplenishmentMethod(barcodes, "", COLOUR_CODE_VALUE, "", null);
+
+		verify(productRepository, times(1)).findByBarcodeInAndOneFilter(anyString(), anyList(), anyString(), anyString());
+		assertTrue(products.size() == 2);
+	}
+
+	@Test
+	public void shouldGetProductsByBarcodeListAndStroke() {
+		when(productRepository.findByBarcodeInAndOneFilter(VERSION, barcodes, STROKE_NUMBER, STROKE)).thenReturn(ProductFactory.getProductsList());
+		final List<Product> products = productService.getProductsByBarcodesFilterStrokeColourCodeAndReplenishmentMethod(barcodes, STROKE, "", "", null);
+
+		verify(productRepository, times(1)).findByBarcodeInAndOneFilter(anyString(), anyList(), anyString(), anyString());
+		assertTrue(products.size() == 2);
+	}
+
+	@Test
+	public void shouldGetProductsByBarcodeListAndReplenishment() {
+		when(productRepository.findByBarcodeInAndOneFilter(VERSION, barcodes, ATTRIBUTE_REPLENISHMENT_METHOD, ATTRIBUTE_REPLENISHMENT_METHOD_VALUE)).thenReturn(ProductFactory.getProductsList());
+		final List<Product> products = productService.getProductsByBarcodesFilterStrokeColourCodeAndReplenishmentMethod(barcodes, "", "", ATTRIBUTE_REPLENISHMENT_METHOD_VALUE, null);
+
+		verify(productRepository, times(1)).findByBarcodeInAndOneFilter(anyString(), anyList(), anyString(), anyString());
+		assertTrue(products.size() == 2);
+	}
+
+	@Test
+	public void shouldGetProductsByBarcodeListAndBarcodeType() {
+		when(productRepository.findByBarcodeAndFilteredAttributeIn(VERSION, BARCODES + BARCODETYPE_SHORTCODE, barcodes)).thenReturn(ProductFactory.getProductsList());
+		final List<Product> products = productService.getProductsByBarcodesFilterStrokeColourCodeAndReplenishmentMethod(barcodes, "", "", "", BARCODETYPE_SHORTCODE);
+
+		verify(productRepository, times(1)).findByBarcodeAndFilteredAttributeIn(anyString(), anyString(), anyList());
+		assertTrue(products.size() == 2);
+	}
+
+	@Test
+	public void shouldGetProductsByBarcodeListAlone() {
+		when(productRepository.findByBarcodeIn(VERSION, BARCODES + BARCODETYPE1, barcodes)).thenReturn(ProductFactory.getProductsList());
+		final List<Product> products = productService.getProductsByBarcodesFilterStrokeColourCodeAndReplenishmentMethod(barcodes, "", "", "", null);
+
+		verify(productRepository, times(1)).findByBarcodeIn(anyString(), anyString(), anyList());
+		assertTrue(products.size() == 2);
+	}
+
+	@Test
+	public void shouldThrowInvalidBarcodeExceptionByBarcodeListAndStrokeAndInvalidBarcodeType() {
+		final List<Product> products = ProductFactory.getProductsList();
+		when(productRepository.findByBarcodeInAndStrokeNumberAndBarcodeType(VERSION, BARCODES + INVALIDBARCODETYPE, barcodes, STROKE)).thenReturn(products);
+
+		thrown.expect(NoProductFoundException.class);
+		thrown.expectMessage("Invalid barcodeType. No Product found with the entered barcodeType " + INVALIDBARCODETYPE);
+		productService.getProductsByBarcodesFilterStrokeColourCodeAndReplenishmentMethod(barcodes, STROKE, "", "",  INVALIDBARCODETYPE);
 	}
 
 	@Test
