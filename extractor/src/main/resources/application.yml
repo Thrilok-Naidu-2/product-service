@@ -22,7 +22,7 @@ spring:
       write-dates-as-timestamps: false
 logging:
   level.root: ERROR
-logging.level.com.marksandspencer: info
+logging.level.com.marksandspencer: debug
 kafka:
   bootstrap-server: localhost:9092
   timeout: 10000

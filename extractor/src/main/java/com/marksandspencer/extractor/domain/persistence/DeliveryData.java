@@ -6,6 +6,8 @@ import org.apache.commons.lang.builder.EqualsBuilder;
 import org.apache.commons.lang.builder.HashCodeBuilder;
 import org.apache.commons.lang.builder.ToStringBuilder;
 
+import java.time.LocalDate;
+
 @JsonInclude(JsonInclude.Include.NON_EMPTY)
 public class DeliveryData {
 
@@ -22,7 +24,7 @@ public class DeliveryData {
 	private String futDelMethDesc;
 
 	@JsonProperty
-	private String futDelMethDate;
+	private LocalDate futDelMethDate;
 
 
 	public String getDeliveryMethod() {
@@ -57,11 +59,11 @@ public class DeliveryData {
 		this.futDelMethDesc = futDelMethDesc;
 	}
 
-	public String getFutDelMethDate() {
+	public LocalDate getFutDelMethDate() {
 		return futDelMethDate;
 	}
 
-	public void setFutDelMethDate(String futDelMethDate) {
+	public void setFutDelMethDate(LocalDate futDelMethDate) {
 		this.futDelMethDate = futDelMethDate;
 	}
 

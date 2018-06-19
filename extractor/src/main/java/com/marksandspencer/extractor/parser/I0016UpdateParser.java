@@ -142,7 +142,7 @@ public class I0016UpdateParser {
         deliveryDataObj.setDelMethDesc(ProductConstants.deliveryMethodDescMap.get(article.getStorageConditions()));
         deliveryDataObj.setFutureDeliveryMethod(article.getDeliveryMethod());
         deliveryDataObj.setFutDelMethDesc(ProductConstants.deliveryMethodDescMap.get(article.getDeliveryMethod()));
-        deliveryDataObj.setFutDelMethDate(article.getDeliveryMethodStartDate());
+        deliveryDataObj.setFutDelMethDate(formatDate(article.getDeliveryMethodStartDate()));
         return deliveryDataObj;
     }
 
