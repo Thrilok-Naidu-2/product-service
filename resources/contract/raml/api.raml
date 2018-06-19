@@ -300,7 +300,7 @@ traits: !include common/common-traits.yaml
         displayName: barcodeType parameter
         description: used to filter out the barcodeType
         type: string
-        example: "shortCode"
+        example: "12345"
         enum: ["upc","shortCode","ean8","ean13"]
     is: [with-common-error-responses-json]
     responses:
@@ -372,7 +372,7 @@ traits: !include common/common-traits.yaml
           displayName: barcodeType parameter
           description: used to filter out the barcodeType
           type: string
-          example: "shortCode"
+          example: "12345"
           enum: ["upc","shortCode","ean8","ean13"]
       body:
         application/json:
@@ -534,7 +534,7 @@ traits: !include common/common-traits.yaml
         displayName: barcodeType parameter
         description: used to filter out the barcodeType
         type: string
-        example: "shortCode"
+        example: "12345"
         enum: ["upc","shortCode","ean8","ean13"]
     securedBy: basic
     is: [with-common-error-responses-json, with-paging]
