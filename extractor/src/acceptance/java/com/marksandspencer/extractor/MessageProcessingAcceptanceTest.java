@@ -100,9 +100,11 @@ public class MessageProcessingAcceptanceTest {
 
     private static final String FILE_NAME_PRODUCT_MINIMAL = "sample-product-minimal.xml";
 
-    private static final String FILE_NAME_PRODUCT_SINGLE_ARTICLE_1 = "sample-product-single-article.xml";
+    private static final String FILE_NAME_PRODUCT_SINGLE_ARTICLE = "sample-product-single-article.xml";
 
-    private static final String FILE_NAME_PRODUCT_SINGLE_ARTICLE_2 = "sample-product-outdated-single-article.xml";
+    private static final String FILE_NAME_PRODUCT_SINGLE_ARTICLE_OLD_TIMESTAMP = "sample-product-outdated-single-article.xml";
+
+    private static final String FILE_NAME_PRODUCT_SINGLE_ARTICLE_DUPLICATE_TIMESTAMP = "sample-product-duplicate-single-article.xml";
 
     private static final String DEFAULT_MESSAGE_ID = "58C5FE66B1B62510E10080000A9020E8";
 
@@ -198,7 +200,7 @@ public class MessageProcessingAcceptanceTest {
 
         assertNumberOfRepositoryUpdates(1);
     }
-    
+
     @Test
     public void shouldUpdateProductFromKafkaMessage() throws InterruptedException {
 
@@ -209,7 +211,7 @@ public class MessageProcessingAcceptanceTest {
     @Test
     public void shouldUpdateProductWithSingleArticleMessageFromKafka() throws InterruptedException {
 
-        shouldUpdateProduct(FILE_NAME_PRODUCT_SINGLE_ARTICLE_2, FILE_NAME_PRODUCT_SINGLE_ARTICLE_1);
+        shouldUpdateProduct(FILE_NAME_PRODUCT_SINGLE_ARTICLE_OLD_TIMESTAMP, FILE_NAME_PRODUCT_SINGLE_ARTICLE);
 
     }
 
@@ -223,18 +225,21 @@ public class MessageProcessingAcceptanceTest {
     @Test
     public void shouldNotUpdateOutdatedProductWithSingleArticleMessageFromKafka() throws InterruptedException {
 
-        shouldNotUpdateOutdatedProduct(FILE_NAME_PRODUCT_SINGLE_ARTICLE_1, FILE_NAME_PRODUCT_SINGLE_ARTICLE_2);
+        shouldNotUpdateOutdatedProduct(FILE_NAME_PRODUCT_SINGLE_ARTICLE, FILE_NAME_PRODUCT_SINGLE_ARTICLE_OLD_TIMESTAMP);
 
     }
 
     @Test
+    public void shouldUpdateDuplicateProductWithSingleArticleMessageFromKafka() throws InterruptedException {
+
+        shouldUpdateDuplicateProduct(FILE_NAME_PRODUCT_SINGLE_ARTICLE, FILE_NAME_PRODUCT_SINGLE_ARTICLE_DUPLICATE_TIMESTAMP);
+    }
+
+    @Test
     public void shouldUpdateDuplicateProductFromKafkaMessage() throws InterruptedException {
-        addMessageFromFile(FILE_NAME_PRODUCT);
-        addMessageFromFile(FILE_NAME_PRODUCT_DUPLICATE_TIMESTAMP);
 
-        processMessagesIntoProducts();
+        shouldUpdateDuplicateProduct(FILE_NAME_PRODUCT, FILE_NAME_PRODUCT_DUPLICATE_TIMESTAMP);
 
-        assertNumberOfRepositoryUpdates(2);
     }
 
     @Test
@@ -604,6 +609,16 @@ public class MessageProcessingAcceptanceTest {
         processMessagesIntoProducts();
 
         assertNumberOfRepositoryUpdates(1);
+    }
+
+    public void shouldUpdateDuplicateProduct(final String productFile, final String duplicateProductFile) throws InterruptedException {
+
+        addMessageFromFile(productFile);
+        addMessageFromFile(duplicateProductFile);
+
+        processMessagesIntoProducts();
+
+        assertNumberOfRepositoryUpdates(2);
     }
 
 
