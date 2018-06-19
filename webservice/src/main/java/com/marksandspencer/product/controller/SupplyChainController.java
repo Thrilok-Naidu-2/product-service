@@ -20,7 +20,7 @@ public class SupplyChainController {
 	}
 
 
-	@RequestMapping(value = "/v1/supplychain/id/{productId}", method = RequestMethod.GET, produces = "application/json")
+	@RequestMapping(value = "/v1/context/supplychain/id/{productId}", method = RequestMethod.GET, produces = "application/json")
 	public ResponseEntity<ProductWithDeliveryData> getProductByProductId(@PathVariable final String productId) {
 		return new ResponseEntity<ProductWithDeliveryData>(supplyChainService.getDeliveryDataByProductId(productId), HttpStatus.OK);
 	}

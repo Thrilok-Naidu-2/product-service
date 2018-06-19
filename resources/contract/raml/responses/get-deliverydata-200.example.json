@@ -1,8 +1,8 @@
 {
-  "productId" : "7845",
-  "deliveryMethod" : "A",
-  "delMethDesc" : "Ambient",
-  "futureDeliveryMethod" : "A",
-  "futDelMethDesc" : "Ambient",
-  "futDelMethDate" : "2016-09-27"
+  "productId": "7845",
+  "deliveryMethod": "A",
+  "delMethDesc": "Ambient",
+  "futureDeliveryMethod": "C",
+  "futDelMethDesc": "ColdChain",
+  "futDelMethDate": "2018-09-27"
 }

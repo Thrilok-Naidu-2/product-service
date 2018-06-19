@@ -13,7 +13,7 @@ import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
-@RequestMapping(value = "/api/delivery/v1")
+@RequestMapping(value = "/api/products/v1")
 public class DeliveryDataExtractController {
 
     private final DataExtractService dataExtractService;
@@ -26,7 +26,7 @@ public class DeliveryDataExtractController {
         this.responseBuilder = responseBuilder;
     }
 
-    @RequestMapping(value = "/context/dataextract/supplyChainMethod/deliveryData", method = RequestMethod.GET)
+    @RequestMapping(value = "/context/dataextract/deliveryData", method = RequestMethod.GET)
     public ResponseEntity<DataExtractResponse> getDataExtractDeliveryData()  {
 
         final DataExtractStatus dataExtractStatus = dataExtractService.extractDeliveryData();

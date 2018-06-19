@@ -40,7 +40,7 @@ public class DeliveryDataExtractControllerTest {
 
     private static final int HTTP_CODE_INTERNAL_SERVER_ERROR = 500;
 
-    private static final String DELIVERY_DATAEXTRACT_PATH = "/api/delivery/v1/context/dataextract/supplyChainMethod/deliveryData";
+    private static final String DELIVERY_DATAEXTRACT_PATH = "/api/products/v1/context/dataextract/deliveryData";
 
     private static final String TEST_EXCEPTION_MESSAGE = "TestException";
 

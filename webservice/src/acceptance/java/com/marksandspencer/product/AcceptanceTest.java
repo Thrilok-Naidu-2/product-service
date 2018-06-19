@@ -154,6 +154,10 @@ public class AcceptanceTest {
 		verify(mockProductService, times(1)).getProductByProductId(anyString());
 	}
 
+	/**
+	 * If you have made a change and rerun from this method you won't see the changes reflected.
+	 * Instead, run the cleanDerefFiles task and the derefSchema task before rerunning this test.
+	 */
 	@Test
 	public void shouldValidateRamlForApiConsole() {
 		final List<String> validationResults = RamlValidator.validateRamlForApiConsole(RAML_FOLDER_PATH, "api.raml", SCHEMA_EXTENSIONS);

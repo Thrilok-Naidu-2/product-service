@@ -26,9 +26,9 @@ public class SupplyChainControllerTest {
 
 	private static final String PRODUCT_ID = BARCODE_1;
 
-	private static final String PRODUCT_SERVICE_PATH = "/api/products/v1/supplychain/";
+	private static final String PRODUCT_SERVICE_PATH = "/api/products/v1/context/supplychain";
 
-	private static final String SINGLE_RESOURCE_PATH = PRODUCT_SERVICE_PATH + "id/" + PRODUCT_ID;
+	private static final String SINGLE_RESOURCE_PATH = PRODUCT_SERVICE_PATH + "/id/" + PRODUCT_ID;
 
 	private final SupplyChainService supplyChainService = mock(SupplyChainServiceImpl.class);
 
