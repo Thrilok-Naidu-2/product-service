@@ -3,6 +3,7 @@ package com.marksandspencer.product;
 import com.marksandspencer.product.configuration.UserConfig;
 import com.marksandspencer.product.factory.ProductFactory;
 import com.marksandspencer.product.service.ProductService;
+import com.marksandspencer.product.service.SupplyChainService;
 import com.marksandspencer.utils.raml.RamlValidator;
 import com.mongodb.MongoException;
 import io.restassured.RestAssured;
@@ -57,8 +58,13 @@ public class AcceptanceTest {
 
 	private String productServiceUri = "/api/products/v1/";
 
+	private String getDeliveryDataPath ="context/supplychain/id/";
+
 	@MockBean(name = "productService")
 	private ProductService mockProductService;
+
+	@MockBean(name = "supplyChainService")
+	private SupplyChainService mockSupplyChainService;
 
 	private final String productId = "1234";
 
@@ -97,6 +103,15 @@ public class AcceptanceTest {
 	}
 
 	@Test
+	public void shouldGetDeliveryData() {
+		final String path = baseUrl + port + productServiceUri + getDeliveryDataPath + productId;
+		when(mockSupplyChainService.getDeliveryDataByProductId(productId)).thenReturn(ProductFactory.getProductWithDeliveryData());
+		given().config(relaxedValidationConfig).contentType(ContentType.JSON)
+				.get(path).then().statusCode(HttpStatus.SC_OK).body("productId", equalTo(productId));
+		verify(mockSupplyChainService, times(1)).getDeliveryDataByProductId(anyString());
+	}
+
+	@Test
 	public void shouldGetProduct() {
 		final String path = baseUrl + port + productServiceUri + getProductPath + productId;
 		when(mockProductService.getProductByProductId(productId)).thenReturn(ProductFactory.getProduct());
@@ -114,6 +129,7 @@ public class AcceptanceTest {
 				.get(path).then().statusCode(HttpStatus.SC_OK).body("productId", equalTo(productId));
 		verify(mockProductService, times(1)).getBomByProductId(anyString());
 	}
+
 
 	@Test
 	public void shouldGetProducts() {

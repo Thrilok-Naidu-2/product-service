@@ -138,10 +138,10 @@ public class I0016UpdateParser {
 
     private DeliveryData createDeliveryMethodData(final I0016Message.Article article) {
         DeliveryData deliveryDataObj = null;
-        if (isNotBlank(article.getStorageConditions()) || isNotBlank(article.getDeliveryMethod())) {
+        if (isNotBlank(article.getStorageConditions())) {
             deliveryDataObj = new DeliveryData();
             if (isNotBlank(article.getStorageConditions())) {
-                deliveryDataObj.setDeliveryMethod((String) commonUtils.requiredFieldConversion(article.getStorageConditions(), "StorageConditions"));
+                deliveryDataObj.setDeliveryMethod((String) commonUtils.requiredShortFieldConversion(article.getStorageConditions(), "StorageConditions"));
                 deliveryDataObj.setDelMethDesc((String) commonUtils.requiredFieldConversion(ProductConstants.deliveryMethodDescMap.get(article.getStorageConditions()), "DelMethDesc"));
             }
 
