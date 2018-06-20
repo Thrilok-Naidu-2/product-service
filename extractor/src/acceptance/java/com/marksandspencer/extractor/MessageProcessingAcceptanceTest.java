@@ -232,13 +232,13 @@ public class MessageProcessingAcceptanceTest {
     @Test
     public void shouldUpdateDuplicateProductWithSingleArticleMessageFromKafka() throws InterruptedException {
 
-        shouldUpdateDuplicateProduct(FILE_NAME_PRODUCT_SINGLE_ARTICLE, FILE_NAME_PRODUCT_SINGLE_ARTICLE_DUPLICATE_TIMESTAMP);
+        shouldUpdateProduct(FILE_NAME_PRODUCT_SINGLE_ARTICLE, FILE_NAME_PRODUCT_SINGLE_ARTICLE_DUPLICATE_TIMESTAMP);
     }
 
     @Test
     public void shouldUpdateDuplicateProductFromKafkaMessage() throws InterruptedException {
 
-        shouldUpdateDuplicateProduct(FILE_NAME_PRODUCT, FILE_NAME_PRODUCT_DUPLICATE_TIMESTAMP);
+        shouldUpdateProduct(FILE_NAME_PRODUCT, FILE_NAME_PRODUCT_DUPLICATE_TIMESTAMP);
 
     }
 
@@ -610,16 +610,5 @@ public class MessageProcessingAcceptanceTest {
 
         assertNumberOfRepositoryUpdates(1);
     }
-
-    public void shouldUpdateDuplicateProduct(final String productFile, final String duplicateProductFile) throws InterruptedException {
-
-        addMessageFromFile(productFile);
-        addMessageFromFile(duplicateProductFile);
-
-        processMessagesIntoProducts();
-
-        assertNumberOfRepositoryUpdates(2);
-    }
-
 
 }
