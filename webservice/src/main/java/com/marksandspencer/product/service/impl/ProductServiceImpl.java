@@ -145,7 +145,7 @@ public class ProductServiceImpl implements ProductService {
 	}
 
 	@Override
-	public Product getProductByBarcodeAndStatus(final String barcode, final String status, final String barcodeType) {
+	public Product getProductByBarcodeAndStatusAndType(final String barcode, final String status, final String barcodeType) {
 		Product product = new Product();
 
 		if (barcodeTypeIsValidAndNotNull(barcodeType)) product = getProductWithBarcodeType(barcode, status, barcodeType, product);
@@ -161,7 +161,7 @@ public class ProductServiceImpl implements ProductService {
 
 	private Product getProductWithoutBarcodeType(String barcode, String status) {
 		Product product;
-		if (status != null) {
+		if (!status.isEmpty()) {
 		    product = productRepository.findProductByBarcodeAndStatus(VERSION, barcode, status);
 		}  else {
 		    product = productRepository.findProductByBarcode(barcode);
@@ -170,8 +170,8 @@ public class ProductServiceImpl implements ProductService {
 	}
 
 	private Product getProductWithBarcodeType(String barcode, String status, String barcodeType, Product product) {
-		if (barcodeType != null) {
-            if (status != null) {
+		if (!barcodeType.isEmpty()) {
+            if (!status.isEmpty()) {
                 product = productRepository.findProductByBarcodeAndStatusAndType(VERSION, BARCODES + barcodeType, barcode, status);
             } else {
                 product = productRepository.findProductByBarcodeAndType(VERSION , BARCODES + barcodeType, barcode );
