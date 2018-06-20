@@ -394,7 +394,7 @@ public class ProductControllerTest {
 
 	@Test
 	public void shouldGetProductByBarcodeAndStatusForJson() {
-		when(productService.getProductByBarcodeAndStatus(BARCODE, STATUS, BARCODE_TYPE)).thenReturn(defaultProduct);
+		when(productService.getProductByBarcodeAndStatusAndType(BARCODE, STATUS, BARCODE_TYPE)).thenReturn(defaultProduct);
 
 		given()
 				.accept(MediaType.APPLICATION_JSON_VALUE)
@@ -410,7 +410,7 @@ public class ProductControllerTest {
 
 	@Test
 	public void shouldGetNotAcceptableForGetProductByBarcodeAndStatusForXml() {
-		when(productService.getProductByBarcodeAndStatus(BARCODE, STATUS, BARCODE_TYPE)).thenReturn(defaultProduct);
+		when(productService.getProductByBarcodeAndStatusAndType(BARCODE, STATUS, BARCODE_TYPE)).thenReturn(defaultProduct);
 
 		given()
 				.accept(MediaType.APPLICATION_XML_VALUE)
@@ -425,7 +425,7 @@ public class ProductControllerTest {
 
 	@Test
 	public void shouldGetProductByBarcodeForJson() {
-		when(productService.getProductByBarcodeAndStatus(BARCODE, null, BARCODE_TYPE)).thenReturn(defaultProduct);
+		when(productService.getProductByBarcodeAndStatusAndType(BARCODE, null, BARCODE_TYPE)).thenReturn(defaultProduct);
 
 		given()
 				.accept(MediaType.APPLICATION_JSON_VALUE)
@@ -440,7 +440,7 @@ public class ProductControllerTest {
 
 	@Test
 	public void shouldGetNotAcceptableForGetProductByBarcodeForXml() {
-		when(productService.getProductByBarcodeAndStatus(BARCODE, null, BARCODE_TYPE)).thenReturn(defaultProduct);
+		when(productService.getProductByBarcodeAndStatusAndType(BARCODE, null, BARCODE_TYPE)).thenReturn(defaultProduct);
 
 		given()
 				.accept(MediaType.APPLICATION_XML_VALUE)
@@ -454,7 +454,7 @@ public class ProductControllerTest {
 
 	@Test
 	public void shouldGet404ForUnavailableProductByBarcodeAndStatus() {
-		when(productService.getProductByBarcodeAndStatus(BARCODE, STATUS, BARCODE_TYPE)).thenThrow(new NoProductFoundException("No product with barcode " + BARCODE + " and " + STATUS + " found."));
+		when(productService.getProductByBarcodeAndStatusAndType(BARCODE, STATUS, BARCODE_TYPE)).thenThrow(new NoProductFoundException("No product with barcode " + BARCODE + " and " + STATUS + " found."));
 
 		given()
 				.accept(MediaType.APPLICATION_JSON_VALUE)
@@ -470,7 +470,7 @@ public class ProductControllerTest {
 
 	@Test
 	public void shouldGet404ForUnavailableProductByBarcode() {
-		when(productService.getProductByBarcodeAndStatus(BARCODE, null, BARCODE_TYPE)).thenThrow(new NoProductFoundException("No product with barcode " + BARCODE + " and " + STATUS + " found."));
+		when(productService.getProductByBarcodeAndStatusAndType(BARCODE, null, BARCODE_TYPE)).thenThrow(new NoProductFoundException("No product with barcode " + BARCODE + " and " + STATUS + " found."));
 
 		given()
 				.accept(MediaType.APPLICATION_JSON_VALUE)
