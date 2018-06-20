@@ -60,7 +60,7 @@ public class ProductEventHandler {
     private EventHubService eventHubService;
 
     public void process(final Product product, final Product existingProduct) {
-        if (sendStatusChangeEvents || sendAttributeChangeEvents) {
+        if ((sendStatusChangeEvents || sendAttributeChangeEvents) && null != existingProduct) {
             Map<String, String> changedAttributesMap = getChangedAttributes(product, existingProduct);
             if (changedAttributesMap.size() > 0) {
                 Map<String, String> statusChangeMap = new HashMap<String, String>(1);
@@ -76,7 +76,6 @@ public class ProductEventHandler {
                 }
             }
         }
-
     }
 
 
@@ -107,7 +106,6 @@ public class ProductEventHandler {
         return eventMetaData;
 
     }
-
 
 
     protected void emitUpdateEvent(Product product, final EventMetaData eventMetaData) {
@@ -151,7 +149,6 @@ public class ProductEventHandler {
     public void setEventHubService(EventHubService eventHubService) {
         this.eventHubService = eventHubService;
     }
-
 
 
 }

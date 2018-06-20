@@ -68,5 +68,14 @@ public class ProductUpdateHandlerTest {
 
     }
 
+    @Test
+    public void testHandlerIfNoEventIsEmittedWhenValuesAreInsertedInitially() throws Exception {
+        setField(productEventHandler, BASE_URL, URL);
+        productUpdateHandler.saveProduct(PRODUCT, null);
+
+        verify(eventHubService , never()).sendEvent(anyObject(), anyString(), anyObject());
+        verify(productRepository , times(1)).save(PRODUCT);
+    }
+
 
 }
