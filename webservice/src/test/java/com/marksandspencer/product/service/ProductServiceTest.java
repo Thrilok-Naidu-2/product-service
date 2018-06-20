@@ -326,7 +326,7 @@ public class ProductServiceTest {
 	public void shouldGetProductByBarcodeAndStatus() {
 		when(productRepository.findProductByBarcodeAndStatus(VERSION, BARCODE, ACTIVE)).thenReturn(defaultProduct);
 
-		productService.getProductByBarcodeAndStatus(BARCODE, ACTIVE, null);
+		productService.getProductByBarcodeAndStatusAndType(BARCODE, ACTIVE, null);
 		verify(productRepository, times(1)).findProductByBarcodeAndStatus(VERSION, BARCODE, ACTIVE);
 	}
 
@@ -334,7 +334,7 @@ public class ProductServiceTest {
 	public void shouldGetProductByBarcode() {
 		when(productRepository.findProductByBarcode(BARCODE)).thenReturn(defaultProduct);
 
-		productService.getProductByBarcodeAndStatus(BARCODE, null, null );
+		productService.getProductByBarcodeAndStatusAndType(BARCODE, null, null );
 		verify(productRepository, times(1)).findProductByBarcode(BARCODE);
 	}
 
@@ -342,7 +342,7 @@ public class ProductServiceTest {
 	public void shouldGetProductByBarcodeStatusAndBarcodeType() {
 		when(productRepository.findProductByBarcodeAndStatusAndType(VERSION, BARCODES + BARCODETYPE1, BARCODE, ACTIVE)).thenReturn(defaultProduct);
 
-		productService.getProductByBarcodeAndStatus(BARCODE, ACTIVE, BARCODETYPE1);
+		productService.getProductByBarcodeAndStatusAndType(BARCODE, ACTIVE, BARCODETYPE1);
 		verify(productRepository, times(1)).findProductByBarcodeAndStatusAndType(VERSION, BARCODES + BARCODETYPE1, BARCODE, ACTIVE);
 	}
 
@@ -350,7 +350,7 @@ public class ProductServiceTest {
 	public void shouldGetProductByBarcodeStatusAndBarcodeAnyTypeNotUpc() {
 		when(productRepository.findProductByBarcodeAndStatusAndType(VERSION, BARCODES + BARCODETYPE_SHORTCODE, BARCODE, ACTIVE)).thenReturn(defaultProduct);
 
-		productService.getProductByBarcodeAndStatus(BARCODE, ACTIVE, BARCODETYPE_SHORTCODE);
+		productService.getProductByBarcodeAndStatusAndType(BARCODE, ACTIVE, BARCODETYPE_SHORTCODE);
 		verify(productRepository, times(1)).findProductByBarcodeAndStatusAndType(VERSION, BARCODES + BARCODETYPE_SHORTCODE, BARCODE, ACTIVE);
 	}
 
@@ -358,7 +358,7 @@ public class ProductServiceTest {
 	public void shouldGetProductByBarcodeAndBarcodeType() {
 		when(productRepository.findProductByBarcodeAndType(VERSION, BARCODES + BARCODETYPE1, BARCODE)).thenReturn(defaultProduct);
 
-		productService.getProductByBarcodeAndStatus(BARCODE, null, BARCODETYPE1);
+		productService.getProductByBarcodeAndStatusAndType(BARCODE, null, BARCODETYPE1);
 		verify(productRepository, times(1)).findProductByBarcodeAndType(VERSION, BARCODES + BARCODETYPE1, BARCODE);
 	}
 
@@ -371,7 +371,7 @@ public class ProductServiceTest {
 		when(productRepository.findProductByBarcodeAndStatus(VERSION, BARCODE, ACTIVE)).thenReturn(null);
 		thrown.expect(NoProductFoundException.class);
 		thrown.expectMessage("Product with barcode " + barcode + " and status " + status + NOT_FOUND);
-		productService.getProductByBarcodeAndStatus(barcode, status, null);
+		productService.getProductByBarcodeAndStatusAndType(barcode, status, null);
 
 	}
 
@@ -384,7 +384,7 @@ public class ProductServiceTest {
 		when(productRepository.findProductByBarcodeAndStatusAndType(VERSION, BARCODES + BARCODETYPE_SHORTCODE, BARCODE, ACTIVE)).thenReturn(null);
 		thrown.expect(NoProductFoundException.class);
 		thrown.expectMessage("Product with barcode " + barcode + " and status " + status + NOT_FOUND);
-		productService.getProductByBarcodeAndStatus(barcode, status, BARCODETYPE1);
+		productService.getProductByBarcodeAndStatusAndType(barcode, status, BARCODETYPE1);
 
 	}
 
@@ -396,7 +396,7 @@ public class ProductServiceTest {
 		when(productRepository.findProductByBarcode(BARCODE)).thenReturn(null);
 		thrown.expect(NoProductFoundException.class);
 		thrown.expectMessage("Product with barcode " + BARCODE + NOT_FOUND);
-		productService.getProductByBarcodeAndStatus(BARCODE, null, null);
+		productService.getProductByBarcodeAndStatusAndType(BARCODE, null, null);
 	}
 
 	@Test
@@ -408,7 +408,7 @@ public class ProductServiceTest {
 		thrown.expect(NoProductFoundException.class);
 		thrown.expectMessage("Invalid barcodeType. No Product found with the entered barcodeType " + INVALIDBARCODETYPE);
 
-		productService.getProductByBarcodeAndStatus(barcode, null, INVALIDBARCODETYPE);
+		productService.getProductByBarcodeAndStatusAndType(barcode, null, INVALIDBARCODETYPE);
 	}
 
 	@Test
@@ -420,7 +420,7 @@ public class ProductServiceTest {
 		when(productRepository.findProductByBarcodeAndType(VERSION , BARCODES + BARCODETYPE_SHORTCODE, BARCODE )).thenReturn(null);
 		thrown.expect(NoProductFoundException.class);
 		thrown.expectMessage(PRODUCT_WITH_ID + barcode + NOT_FOUND);
-		productService.getProductByBarcodeAndStatus(barcode, null, BARCODETYPE_SHORTCODE);
+		productService.getProductByBarcodeAndStatusAndType(barcode, null, BARCODETYPE_SHORTCODE);
 	}
 
 	@Test
