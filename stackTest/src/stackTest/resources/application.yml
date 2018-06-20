@@ -7,7 +7,7 @@ spring:
       host: localhost
       port: 27017
       database: regDB
-      collectionName: Product1
+      collectionName: Product
       maxConnectionIdleTimeInMs: 1740000
 product:
   apiKey: DummyKey

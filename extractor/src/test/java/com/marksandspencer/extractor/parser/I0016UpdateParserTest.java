@@ -703,8 +703,41 @@ public class I0016UpdateParserTest {
 		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
 		assertEquals("A", resultProductList.get(0).getDeliveryData().getDeliveryMethod());
 		assertEquals("AMBIENT", resultProductList.get(0).getDeliveryData().getDelMethDesc());
-		assertEquals("A", resultProductList.get(0).getDeliveryData().getFutureDeliveryMethod());
-		assertEquals("AMBIENT", resultProductList.get(0).getDeliveryData().getFutDelMethDesc());
+		assertEquals("B", resultProductList.get(0).getDeliveryData().getFutureDeliveryMethod());
+		assertEquals("REPLENISHMENT", resultProductList.get(0).getDeliveryData().getFutDelMethDesc());
+	}
+
+	@Test
+	public void checkDeliveryDataIfStorageConditionsNull() {
+		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
+		sapMessage.getPayload().getArticleHeader().getArticles().get(0).setStorageConditions("");
+		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
+		assertEquals(null, resultProductList.get(0).getDeliveryData().getDeliveryMethod());
+		assertEquals(null, resultProductList.get(0).getDeliveryData().getDelMethDesc());
+		assertEquals("B", resultProductList.get(0).getDeliveryData().getFutureDeliveryMethod());
+		assertEquals("REPLENISHMENT", resultProductList.get(0).getDeliveryData().getFutDelMethDesc());
+		assertNotNull(resultProductList.get(0).getDeliveryData().getFutDelMethDate());
+	}
+
+	@Test
+	public void checkDeliveryDataIfDeliveryMethodNull() {
+		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
+		sapMessage.getPayload().getArticleHeader().getArticles().get(0).setDeliveryMethod("");
+		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
+		assertEquals("A", resultProductList.get(0).getDeliveryData().getDeliveryMethod());
+		assertEquals("AMBIENT", resultProductList.get(0).getDeliveryData().getDelMethDesc());
+		assertEquals(null, resultProductList.get(0).getDeliveryData().getFutureDeliveryMethod());
+		assertEquals(null, resultProductList.get(0).getDeliveryData().getFutDelMethDesc());
+		assertNotNull(resultProductList.get(0).getDeliveryData().getFutDelMethDate());
+	}
+
+	@Test
+	public void checkDeliveryDataIfDeliveryMethodAndStorageConditionsNull() {
+		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
+		sapMessage.getPayload().getArticleHeader().getArticles().get(0).setDeliveryMethod("");
+		sapMessage.getPayload().getArticleHeader().getArticles().get(0).setStorageConditions("");
+		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
+		assertEquals(null, resultProductList.get(0).getDeliveryData());
 	}
 
 	@Test

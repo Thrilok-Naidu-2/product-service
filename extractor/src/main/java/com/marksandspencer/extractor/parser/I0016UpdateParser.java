@@ -141,8 +141,8 @@ public class I0016UpdateParser {
         if (isNotBlank(article.getStorageConditions()) || isNotBlank(article.getDeliveryMethod())) {
             deliveryDataObj = new DeliveryData();
             if (isNotBlank(article.getStorageConditions())) {
-                deliveryDataObj.setDeliveryMethod(article.getStorageConditions());
-                deliveryDataObj.setDelMethDesc(ProductConstants.deliveryMethodDescMap.get(article.getStorageConditions()));
+                deliveryDataObj.setDeliveryMethod((String) commonUtils.requiredFieldConversion(article.getStorageConditions(), "StorageConditions"));
+                deliveryDataObj.setDelMethDesc((String) commonUtils.requiredFieldConversion(ProductConstants.deliveryMethodDescMap.get(article.getStorageConditions()), "DelMethDesc"));
             }
 
             if (isNotBlank(article.getDeliveryMethod())) {
@@ -412,6 +412,7 @@ public class I0016UpdateParser {
      *
      * @param articleCategory
      *         from the xml in a code form that we will map
+     *
      * @return an enum value
      */
     private ProductEnums.ProductCategory parseProductCategory(final String articleCategory) {

@@ -65,7 +65,7 @@ public class ProductConstants {
         futureDeliveryMethodDesc.put("W", "LONG LIFE AMBIENT 2");
         futureDeliveryMethodDesc.put("X", "AMBIENT ORDERING");
         futureDeliveryMethodDesc.put("Y", "COLD CHAIN ORDERING");
-        futureDeliveryMethodDesc.put("ND", LoggingConstants.STRING_SHORT_NOT_DEFINED);
+        futureDeliveryMethodDesc.put("ND", LoggingConstants. STRING_NOT_DEFINED);
         futureDeliveryMethodDescMap = Collections.unmodifiableMap(futureDeliveryMethodDesc);
 
         final Map<String, String> deliveryMethodDesc = new HashMap<>();
@@ -83,7 +83,7 @@ public class ProductConstants {
         deliveryMethodDesc.put("W", "LONG LIFE AMBIENT 2");
         deliveryMethodDesc.put("X", "AMBIENT ORDERING");
         deliveryMethodDesc.put("Y", "COLD CHAIN ORDERING");
-        deliveryMethodDesc.put("ND", LoggingConstants.STRING_SHORT_NOT_DEFINED);
+        deliveryMethodDesc.put("ND", LoggingConstants. STRING_NOT_DEFINED);
         deliveryMethodDescMap = Collections.unmodifiableMap(deliveryMethodDesc);
 
         final Map<String, ProductEnums.ProductCategory> productCategories = new HashMap<String, ProductEnums.ProductCategory>();

@@ -126,7 +126,7 @@ public class I0016MessageCreator {
         article.setCreatedOn(CREATED_ON);
         article.setBomList(createBomList());
         article.setStorageConditions("A");
-        article.setDeliveryMethod("A");
+        article.setDeliveryMethod("B");
         article.setDeliveryMethodStartDate("99991231");
         return article;
     }
