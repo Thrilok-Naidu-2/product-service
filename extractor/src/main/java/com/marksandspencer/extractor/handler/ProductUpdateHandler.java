@@ -32,9 +32,6 @@ public class ProductUpdateHandler {
     @Autowired
     private ProductUpdateEventHandler productUpdateEventHandler;
 
-    @Autowired
-    private ProductUpcDeleteEventHandler productUpcDeleteEventHandler;
-
 	@Autowired
 	private I0016UpdateParser i0016UpdateParser;
 
@@ -90,7 +87,6 @@ public class ProductUpdateHandler {
         saveProduct(product);
         if (existingProduct != null && sendEvents) {
             productUpdateEventHandler.process(product, existingProduct);
-            productUpcDeleteEventHandler.process(product, existingProduct);
         }
     }
 
@@ -121,13 +117,5 @@ public class ProductUpdateHandler {
         this.productUpdateEventHandler = productUpdateEventHandler;
     }
 
-    public ProductUpcDeleteEventHandler getProductUpcDeleteEventHandler() {
-        return productUpcDeleteEventHandler;
-    }
-
-    //TODO - do injection through constructor
-    public void setProductUpcDeleteEventHandler(final ProductUpcDeleteEventHandler productUpcDeleteEventHandler) {
-        this.productUpcDeleteEventHandler = productUpcDeleteEventHandler;
-    }
 }
 

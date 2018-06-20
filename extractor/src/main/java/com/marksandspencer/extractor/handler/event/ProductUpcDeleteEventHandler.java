@@ -41,12 +41,12 @@ public class ProductUpcDeleteEventHandler {
 	@Autowired
 	private EventHubService eventHubService;
 
-	public void process(final Product product, final Product existingProduct) {
+	public void process(final Product product, final Product existingProduct, final String eventType) {
 
 		Map<String, String> changedAttributesMap = new HashMap<>();
 		if (sendDeleteEvents && existingProduct.getBarcodes() != null && existingProduct.getBarcodes().containsKey(ProductEnums.BarcodeType.UPC) && (product.getBarcodes() == null || !product.getBarcodes().containsKey(ProductEnums.BarcodeType.UPC))) {
 			changedAttributesMap.put(UPC, existingProduct.getBarcodes().get(ProductEnums.BarcodeType.UPC));
-			emitDeleteEvent(buildDeleteEvent(product, changedAttributesMap));
+			emitDeleteEvent(buildDeleteEvent(product, changedAttributesMap), eventType);
 		}
 	}
 
@@ -67,10 +67,10 @@ public class ProductUpcDeleteEventHandler {
 		return eventMetaData;
 	}
 
-	protected void emitDeleteEvent(final EventMetaData eventMetaData) {
+	protected void emitDeleteEvent(final EventMetaData eventMetaData, String eventType) {
 
 		try {
-			eventHubService.sendEvent(eventMetaData, PRODUCT_UPC_DELETE_EVENT, ChangeTypeEnums.UPDATE);
+			eventHubService.sendEvent(eventMetaData, eventType, ChangeTypeEnums.DELETE);
 		} catch (Exception e) {
 			logger.error("Error Thrown in Event Hub " + e.getMessage());
 		}

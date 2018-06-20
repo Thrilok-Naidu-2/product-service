@@ -1,5 +1,6 @@
 package com.marksandspencer.extractor;
 
+import com.marksandspencer.common.service.ChangeTypeEnums;
 import com.marksandspencer.common.service.EventHubService;
 import com.marksandspencer.extractor.domain.kafka.I0016Message;
 import com.marksandspencer.extractor.domain.persistence.Colour;
@@ -61,6 +62,7 @@ import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNotNull;
 import static org.mockito.Matchers.anyObject;
 import static org.mockito.Matchers.anyString;
+import static org.mockito.Matchers.eq;
 import static org.mockito.Mockito.verify;
 import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
 
@@ -85,6 +87,8 @@ public class MessageProcessingAcceptanceTest {
     private static final String FILE_NAME_STATUS_04 = "sample-product-status-04.xml";
 
     private static final String FILE_NAME_STATUS_05 = "sample-product-status-05.xml";
+
+    private static final String FILE_NAME_STATUS_07_UPC_REMOVED = "sample-product-status-07-no-upc.xml";
 
     private static final String FILE_NAME_SUSPENDED_DATE = "sample-product-suspendedDate.xml";
 
@@ -121,6 +125,10 @@ public class MessageProcessingAcceptanceTest {
     private static final String PRIMARY_SIZE_DESC = "Leg lengths";
 
     private static final String SECONDARY_SIZE_DESC = "Leg lengths Secondary";
+
+    private static final String PRODUCT_UPC_DELETE_EVENT = "ProductUpcDeleted";
+
+    private static final String PRODUCT_DELETE_EVENT = "ProductDeleted";
 
     @Value("${kafka.topic}")
     private String topic;
@@ -282,14 +290,13 @@ public class MessageProcessingAcceptanceTest {
     @Test
     public void shouldSendUpcDeleteUpdateEvent() throws InterruptedException {
         addMessageFromFile(FILE_NAME_STATUS_04);
-        addMessageFromFile(FILE_NAME_STATUS_05);
+        addMessageFromFile(FILE_NAME_STATUS_07_UPC_REMOVED);
 
         processMessagesIntoProducts();
 
         assertNumberOfRepositoryUpdates(1);
-        //TODO - assert that the eventhub has been called
         try {
-            verify(eventHubService).sendEvent(anyObject(), anyString(), anyObject());
+            verify(eventHubService).sendEvent(anyObject(), eq(PRODUCT_UPC_DELETE_EVENT), eq(ChangeTypeEnums.DELETE));
         } catch (Exception e) {
             fail("Unexpected Exception thrown calling eventhub");
         }
@@ -303,9 +310,8 @@ public class MessageProcessingAcceptanceTest {
         processMessagesIntoProducts();
 
         assertNumberOfRepositoryDeletions(1);
-        //TODO - assert that the eventhub has been called
         try {
-            verify(eventHubService).sendEvent(anyObject(), anyString(), anyObject());
+            verify(eventHubService).sendEvent(anyObject(), eq(PRODUCT_DELETE_EVENT), eq(ChangeTypeEnums.DELETE));
         } catch (Exception e) {
             fail("Unexpected Exception thrown calling eventhub");
         }

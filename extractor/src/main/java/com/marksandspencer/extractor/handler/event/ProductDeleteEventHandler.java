@@ -5,6 +5,7 @@ import com.marksandspencer.common.service.EventHubService;
 import com.marksandspencer.common.service.EventMetaData;
 import com.marksandspencer.common.service.EventTrigger;
 import com.marksandspencer.extractor.domain.persistence.Product;
+import com.marksandspencer.extractor.domain.persistence.ProductEnums;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -32,7 +33,7 @@ public class ProductDeleteEventHandler {
 	private static final String version = "v1/";
 
 	@Value("${eventhub.deleteEvents}")
-	private boolean sendDeleteEventsEvents;
+	private boolean sendDeleteEvents;
 
 	@Value("${kafka.handler.baseProductUrl}")
 	private String baseUrl;
@@ -42,10 +43,8 @@ public class ProductDeleteEventHandler {
 
 	public void process(final Product existingProduct) {
 		Map<String, String> changedAttributesMap = new HashMap<>();
-		if (existingProduct.getBarcodes().containsKey(UPC)) {
-			changedAttributesMap.put(UPC, existingProduct.getBarcodes().get(UPC));
-		}
-		if (sendDeleteEventsEvents) {
+		if (sendDeleteEvents && existingProduct.getBarcodes() != null && existingProduct.getBarcodes().containsKey(ProductEnums.BarcodeType.UPC)) {
+			changedAttributesMap.put(UPC, existingProduct.getBarcodes().get(ProductEnums.BarcodeType.UPC));
 			emitDeleteEvent(buildDeleteEvent(existingProduct, changedAttributesMap));
 		}
 	}

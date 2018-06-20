@@ -34,14 +34,14 @@ public class ProductDeleteEventHandlerTest {
 
     private static final String UPC_VALUE = "02325927";
 
-    private final ProductDeleteEventHandler productDeleteEventHandler = new ProductDeleteEventHandler();
+    private final ProductUpcDeleteEventHandler productUpcDeleteEventHandler = new ProductUpcDeleteEventHandler();
 
     @Test
     public void testHandlerIfEventHasMandatoryAttributesWhenTheProductIsDeleted() throws Exception {
         Map<String, String> changedAttributes = new HashMap();
         changedAttributes.put(UPC, UPC_VALUE);
-        ReflectionTestUtils.setField(productDeleteEventHandler, BASE_URL, URL);
-        final EventMetaData eventMetaData = productDeleteEventHandler.buildDeleteEvent(buildProduct(), changedAttributes);
+        ReflectionTestUtils.setField(productUpcDeleteEventHandler, BASE_URL, URL);
+        final EventMetaData eventMetaData = productUpcDeleteEventHandler.buildDeleteEvent(buildProduct(), changedAttributes);
         assertNotNull(eventMetaData.getId());
         assertNotNull(eventMetaData.getChangedAttributes());
         assertNotNull(eventMetaData.getUrl());
@@ -52,8 +52,8 @@ public class ProductDeleteEventHandlerTest {
     public void testHandlerIfEventAttributesAreValidWhenTheProductIsChanged() throws Exception {
         Map<String, String> changedAttributes = new HashMap();
         changedAttributes.put(UPC, UPC_VALUE);
-        ReflectionTestUtils.setField(productDeleteEventHandler, BASE_URL, URL);
-        final EventMetaData eventMetaData = productDeleteEventHandler.buildDeleteEvent(PRODUCT_UPDATED, changedAttributes);
+        ReflectionTestUtils.setField(productUpcDeleteEventHandler, BASE_URL, URL);
+        final EventMetaData eventMetaData = productUpcDeleteEventHandler.buildDeleteEvent(PRODUCT_UPDATED, changedAttributes);
 
         assertTrue("Changed Attributes map should have one entry", eventMetaData.getChangedAttributes().size() == 1);
         assertTrue("Changed Attributes map should have UPC", eventMetaData.getChangedAttributes().get(UPC).equals(UPC_VALUE));
