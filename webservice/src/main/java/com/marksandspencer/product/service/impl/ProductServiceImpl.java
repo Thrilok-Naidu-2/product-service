@@ -200,27 +200,6 @@ public class ProductServiceImpl implements ProductService {
 		return product;
 	}
 
-	private boolean barcodeTypeIsValidAndNotNull(String barcodeType) {
-        boolean response = false;
-        try {
-            System.out.println(".........................................................");
-            System.out.println(".........................................................");
-            System.out.println(".........................................................");
-            System.out.println(".........................................................");
-            System.out.println(".........................................................");
-            System.out.println(".........................................................");
-            if (barcodeType.equals("")) {
-                response = true;
-            }
-            Barcodes.valueOf(barcodeType);
-        } catch (IllegalArgumentException e) {
-            throw new NoProductFoundException(INVALIDBARCODETYPE_MESSAGE + barcodeType);
-        } catch (NullPointerException e) {
-            response = false;
-        }
-        return response;
-    }
-
 	@Override
 	public Page<ProductListing> searchProductsByParamValueRegex(final String productId, final String productDescription, final String barcode, final String barcodeType, final String stroke, final String colourCode, final String assortmentListType, final String status, final Pageable pageable) {
 		final Page<Product> pageProduct = productRepository
