@@ -138,7 +138,7 @@ public class I0016UpdateParser {
 
     private DeliveryData createDeliveryMethodData(final I0016Message.Article article) {
         DeliveryData deliveryDataObj = null;
-        if (isNotBlank(article.getStorageConditions())) {
+        if (isNotBlank(article.getStorageConditions()) || isNotBlank(article.getDeliveryMethod())) {
             deliveryDataObj = new DeliveryData();
             if (isNotBlank(article.getStorageConditions())) {
                 deliveryDataObj.setDeliveryMethod(article.getStorageConditions());
