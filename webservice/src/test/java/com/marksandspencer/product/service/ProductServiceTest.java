@@ -326,7 +326,7 @@ public class ProductServiceTest {
 	public void shouldGetProductByBarcodeAndStatus() {
 		when(productRepository.findProductByBarcodeAndStatus(VERSION, BARCODE, ACTIVE)).thenReturn(defaultProduct);
 
-		productService.getProductByBarcodeAndStatusAndType(BARCODE, ACTIVE, null);
+		productService.getProductByBarcodeAndStatusAndType(BARCODE, ACTIVE, "");
 		verify(productRepository, times(1)).findProductByBarcodeAndStatus(VERSION, BARCODE, ACTIVE);
 	}
 
@@ -334,7 +334,7 @@ public class ProductServiceTest {
 	public void shouldGetProductByBarcode() {
 		when(productRepository.findProductByBarcode(BARCODE)).thenReturn(defaultProduct);
 
-		productService.getProductByBarcodeAndStatusAndType(BARCODE, null, null );
+		productService.getProductByBarcodeAndStatusAndType(BARCODE, null, "" );
 		verify(productRepository, times(1)).findProductByBarcode(BARCODE);
 	}
 
@@ -389,17 +389,6 @@ public class ProductServiceTest {
 	}
 
 	@Test
-	public void shouldThrowNoProductFoundExceptionForBarcode() {
-		final Product product = ProductFactory.getProduct();
-		//final String barcode = product.getBarcodes().getUpc();
-		final String barcode = product.getBarcodes().getShortCode();
-		when(productRepository.findProductByBarcode(BARCODE)).thenReturn(null);
-		thrown.expect(NoProductFoundException.class);
-		thrown.expectMessage("Product with barcode " + BARCODE + NOT_FOUND);
-		productService.getProductByBarcodeAndStatusAndType(BARCODE, null, null);
-	}
-
-	@Test
 	public void shouldThrowNoProductFoundExceptionForInvalidBarcodeType() {
 		final Product product = ProductFactory.getProduct();
 		final String barcode = product.getBarcodes().getShortCode();
@@ -419,15 +408,13 @@ public class ProductServiceTest {
 
 		when(productRepository.findProductByBarcodeAndType(VERSION , BARCODES + BARCODETYPE_SHORTCODE, BARCODE )).thenReturn(null);
 		thrown.expect(NoProductFoundException.class);
-		thrown.expectMessage(PRODUCT_WITH_ID + barcode + NOT_FOUND);
-		productService.getProductByBarcodeAndStatusAndType(barcode, null, BARCODETYPE_SHORTCODE);
+		productService.getProductByBarcodeAndStatusAndType(barcode, "", BARCODETYPE_SHORTCODE);
 	}
 
 	@Test
 	public void shouldGetProductsByBarcodeList() {
 		when(productRepository.findByBarcodeIn(VERSION, BARCODES + BARCODETYPE1, barcodes1)).thenReturn(ProductFactory.getProductsList());
 		final List<Product> products = productService.getProductsByBarcodesFilterStrokeColourCodeAndReplenishmentMethod(barcodes1, "", "", "", null);
-		System.out.println("size.... " + products.size());
 		verify(productRepository, times(1)).findByBarcodeIn(anyString(), anyString(), anyList());
 		assertTrue(products.size() == 2);
 	}
