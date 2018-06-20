@@ -145,10 +145,10 @@ public class ProductServiceImpl implements ProductService {
 	}
 
 	@Override
-	public Product getProductByBarcodeAndStatus(final String barcode, final String status, final String barcodeType) {
+	public Product getProductByBarcodeAndStatusAndType(final String barcode, final String status, final String barcodeType) {
 		Product product = new Product();
 
-		if (barcodeTypeIsValidAndNotNull(barcodeType)) product = getProductWithBarcodeType(barcode, status, barcodeType, product);
+        if (!checkBarCodeTypeInValid(barcodeType)) product = getProductWithBarcodeType(barcode, status, barcodeType, product);
 		else product = getProductWithoutBarcodeType(barcode, status);
 
 		if (product == null && status != null) {
@@ -159,18 +159,36 @@ public class ProductServiceImpl implements ProductService {
 		return product;
 	}
 
-	private Product getProductWithoutBarcodeType(String barcode, String status) {
+    private boolean checkBarCodeTypeInValid(String barcodeType) {
+        boolean isnull = false;
+
+        try {
+            if ( barcodeType.contentEquals("")) {
+                isnull = true;
+            }  else {
+                Barcodes.valueOf(barcodeType);
+                isnull = false;
+            }
+        } catch (IllegalArgumentException e) {
+            throw new NoProductFoundException(INVALIDBARCODETYPE_MESSAGE + barcodeType);
+        } catch (NullPointerException e) {
+            isnull = true;
+        }
+        return isnull;
+    }
+
+    private Product getProductWithoutBarcodeType(String barcode, String status) {
 		Product product;
-		if (status != null) {
-		    product = productRepository.findProductByBarcodeAndStatus(VERSION, barcode, status);
+		if (status == null) {
+            product = productRepository.findProductByBarcode(barcode);
 		}  else {
-		    product = productRepository.findProductByBarcode(barcode);
-		}
+            product = productRepository.findProductByBarcodeAndStatus(VERSION, barcode, status);
+        }
 		return product;
 	}
 
 	private Product getProductWithBarcodeType(String barcode, String status, String barcodeType, Product product) {
-		if (barcodeType != null) {
+		if (!barcodeType.isEmpty()) {
             if (status != null) {
                 product = productRepository.findProductByBarcodeAndStatusAndType(VERSION, BARCODES + barcodeType, barcode, status);
             } else {
@@ -178,20 +196,6 @@ public class ProductServiceImpl implements ProductService {
             }
         }
 		return product;
-	}
-
-	private boolean barcodeTypeIsValidAndNotNull(String barcodeType) {
-		boolean response = false;
-		try {
-			if (Barcodes.valueOf(barcodeType).toString().equals(barcodeType)) {
-				response = true;
-			}
-		} catch (IllegalArgumentException e) {
-			throw new NoProductFoundException(INVALIDBARCODETYPE_MESSAGE + barcodeType);
-		} catch (NullPointerException e) {
-			response = false;
-		}
-		return response;
 	}
 
 	@Override
@@ -233,7 +237,7 @@ public class ProductServiceImpl implements ProductService {
 	public List<Product> getProductsByBarcodesFilterStrokeColourCodeAndReplenishmentMethod(final List<String> barcodes, final String stroke, final String colourCode, final String replenishmentMethod, final String barcodeType) {
 
 		List<Product> productList = new ArrayList();
-		if (barcodeTypeIsValidAndNotNull(barcodeType)) {
+		if (!checkBarCodeTypeInValid(barcodeType)) {
 			productList = getProductsWithBarcodeTypeNotNull(barcodes, stroke, colourCode, replenishmentMethod, barcodeType, productList);
 		} else {
 			productList = getProductsWhenBarcodeTypeNull(barcodes, stroke, colourCode, replenishmentMethod);
