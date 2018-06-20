@@ -2,7 +2,6 @@ package com.marksandspencer.product.service.impl;
 
 import com.marksandspencer.product.domain.Group;
 import com.marksandspencer.product.domain.Product;
-import com.marksandspencer.product.domain.ProductEnums;
 import com.marksandspencer.product.domain.ProductListing;
 import com.marksandspencer.product.domain.ProductEnums.Barcodes;
 import com.marksandspencer.product.domain.projections.ProductWithBom;
@@ -166,8 +165,7 @@ public class ProductServiceImpl implements ProductService {
         try {
             if ( barcodeType.contentEquals("")) {
                 isnull = true;
-            }
-            else {
+            }  else {
                 Barcodes.valueOf(barcodeType);
                 isnull = false;
             }
