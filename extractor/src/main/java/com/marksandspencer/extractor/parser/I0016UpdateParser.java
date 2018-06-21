@@ -138,20 +138,22 @@ public class I0016UpdateParser {
 
     private DeliveryData createDeliveryMethodData(final I0016Message.Article article) {
         DeliveryData deliveryDataObj = null;
-        if (isNotBlank(article.getStorageConditions())) {
-            deliveryDataObj = new DeliveryData();
+        if (("B".equals(article.getAssortmentListType()))) {
             if (isNotBlank(article.getStorageConditions())) {
-                deliveryDataObj.setDeliveryMethod((String) commonUtils.requiredShortFieldConversion(article.getStorageConditions(), "StorageConditions"));
-                deliveryDataObj.setDelMethDesc((String) commonUtils.requiredFieldConversion(ProductConstants.deliveryMethodDescMap.get(article.getStorageConditions()), "DelMethDesc"));
-            }
+                deliveryDataObj = new DeliveryData();
+                if (isNotBlank(article.getStorageConditions())) {
+                    deliveryDataObj.setDeliveryMethod((String) commonUtils.requiredShortFieldConversion(article.getStorageConditions(), "StorageConditions"));
+                    deliveryDataObj.setDelMethDesc((String) commonUtils.requiredFieldConversion(ProductConstants.deliveryMethodDescMap.get(article.getStorageConditions()), "DelMethDesc"));
+                }
 
-            if (isNotBlank(article.getDeliveryMethod())) {
-                deliveryDataObj.setFutureDeliveryMethod(article.getDeliveryMethod());
-                deliveryDataObj.setFutDelMethDesc(ProductConstants.deliveryMethodDescMap.get(article.getDeliveryMethod()));
-            }
+                if (isNotBlank(article.getDeliveryMethod())) {
+                    deliveryDataObj.setFutureDeliveryMethod(article.getDeliveryMethod());
+                    deliveryDataObj.setFutDelMethDesc(ProductConstants.deliveryMethodDescMap.get(article.getDeliveryMethod()));
+                }
 
-            if (isNotBlank(article.getDeliveryMethodStartDate())) {
-                deliveryDataObj.setFutDelMethDate(formatDate(article.getDeliveryMethodStartDate()));
+                if (isNotBlank(article.getDeliveryMethodStartDate())) {
+                    deliveryDataObj.setFutDelMethDate(formatDate(article.getDeliveryMethodStartDate()));
+                }
             }
         }
         return deliveryDataObj;
