@@ -188,7 +188,7 @@ public class ProductServiceImpl implements ProductService {
 	}
 
 	private Product getProductWithBarcodeType(String barcode, String status, String barcodeType, Product product) {
-		if (barcodeType !=null) {
+		if (barcodeType != null) {
             if (!status.isEmpty()) {
                 product = productRepository.findProductByBarcodeAndStatusAndType(VERSION, BARCODES + barcodeType, barcode, status);
             } else {
