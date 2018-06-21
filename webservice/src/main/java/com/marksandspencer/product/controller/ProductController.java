@@ -185,7 +185,7 @@ public class ProductController {
 	 */
 	@RequestMapping(value = "/v1/details", method = RequestMethod.GET)
 	public ResponseEntity<Product> getProductByBarcodeAndStatus(@RequestParam(value = "barcode") final String barcode,
-																@RequestParam(value = "status", required = false, defaultValue = "") final String status,
+																@RequestParam(required = false, value = "status", defaultValue = "") final String status,
 																@RequestParam(required = false, value = "barcodeType", defaultValue = "") final String barCodeType) {
 		return new ResponseEntity<>(productService.getProductByBarcodeAndStatusAndType(barcode, status, barCodeType), HttpStatus.OK);
 	}
