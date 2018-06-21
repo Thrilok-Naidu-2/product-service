@@ -101,7 +101,6 @@ public class I0016MessageCreator {
         article.setBarcodeIndicator("X");
         article.setArticleNo(articleNo);
         article.setAssortmentListType("A");
-
         List<I0016Message.Tax> taxList = new ArrayList<>();
         I0016Message.Tax tax = new I0016Message.Tax();
         tax.setOutputTaxCat1("1");
@@ -126,6 +125,9 @@ public class I0016MessageCreator {
         article.setCommodityCode("1904101000");
         article.setCreatedOn(CREATED_ON);
         article.setBomList(createBomList());
+        article.setStorageConditions("A");
+        article.setDeliveryMethod("B");
+        article.setDeliveryMethodStartDate("99991231");
         return article;
     }
 

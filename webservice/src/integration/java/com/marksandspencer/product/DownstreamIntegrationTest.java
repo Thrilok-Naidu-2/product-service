@@ -53,6 +53,8 @@ public class DownstreamIntegrationTest {
 
 	private static final String DETAILS_PATH = "details/";
 
+	private static final String DELIVERY_PATH = "context/supplychain/id/";
+
 	private static final String ITEM_PATH = DETAILS_PATH + "item/";
 
 	private static final String BARCODES_PATH = DETAILS_PATH + "barcodes/";
@@ -102,6 +104,8 @@ public class DownstreamIntegrationTest {
 	private static final String CONTRACT_RAML_RESPONSES_GET_PRODUCTS_LISTINGS_200_SCHEMA_JSON = CONTRACT_RAML_RESPONSES_PATH + "get-products-listings-200.schema.json";
 
 	private static final String CONTRACT_RAML_RESPONSES_GET_PRODUCTS_200_SCHEMA_JSON = CONTRACT_RAML_RESPONSES_PATH + "get-products-200.schema.json";
+
+	private static final String CONTRACT_RAML_RESPONSES_GET_DELIVERY_200_SCHEMA_JSON = CONTRACT_RAML_RESPONSES_PATH + "get-deliverydata-200.schema.json";
 
 	private static final String CONTRACT_RAML_RESPONSES_POST_ITEM_IDS_GROUPED_PRODUCTS_SCHEMA_JSON = CONTRACT_RAML_RESPONSES_PATH + "group-200.schema.json";
 
@@ -188,6 +192,22 @@ public class DownstreamIntegrationTest {
 			productRepository.delete(newlyCreatedProducts);
 		}
 	}
+
+	@Test
+	public void getsDeliveryTypeByProductIds() {
+		given()
+				.config(relaxedValidationConfig)
+				.contentType(ContentType.JSON)
+				.body(getInputAsProductId(PRODUCT_ID))
+				.when()
+				.post(path + V1 + DELIVERY_PATH)
+				.then()
+				.statusCode(200)
+				.body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_DELIVERY_200_SCHEMA_JSON))
+				.body(MATCHER_COUNT_PRODUCTS_FROM_LIST_JSON, equalTo(1))
+				.body(PRODUCT_ID_PATH, equalTo(PRODUCT_ID));
+	}
+
 
 	@Test
 	public void getsProducts() {

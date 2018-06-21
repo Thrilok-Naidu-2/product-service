@@ -1,6 +1,5 @@
 package com.marksandspencer.dataextract.service;
 
-import com.marksandspencer.dataextract.configuration.Constant;
 import com.marksandspencer.dataextract.domain.DataExtractStatus;
 import com.marksandspencer.dataextract.domain.ExtractStatus;
 import com.marksandspencer.dataextract.helper.ExtractTimeUtils;
@@ -18,7 +17,7 @@ import static com.marksandspencer.dataextract.domain.ExtractStatus.STARTED;
 @Component
 public class DataExtractStatusHelper {
 
-    @Value("${blob.extractInterval}")
+    @Value("${blob.account.extractInterval}")
     private int extractInterval;
 
     private final DataExtractStatusRepository dataExtractStatusRepository;
@@ -31,14 +30,14 @@ public class DataExtractStatusHelper {
         this.extractTimeUtils = extractTimeUtils;
     }
 
-    public DataExtractStatus getDataExtractStatus() {
-        return dataExtractStatusRepository.findByExtractName(Constant.EXTRACT_NAME);
+    public DataExtractStatus getDataExtractStatus(String extractorName) {
+        return dataExtractStatusRepository.findByExtractName(extractorName);
     }
 
-    public DataExtractStatus setExtractionStatus(final ExtractStatus status) {
-        DataExtractStatus dataExtractStatus = getDataExtractStatus();
+    public DataExtractStatus setExtractionStatus(final ExtractStatus status, String extractorName ) {
+        DataExtractStatus dataExtractStatus = getDataExtractStatus(extractorName);
         if (dataExtractStatus == null) {
-            dataExtractStatus = new DataExtractStatus(Constant.EXTRACT_NAME, null, null);
+            dataExtractStatus = new DataExtractStatus(extractorName, null, null);
         }
         dataExtractStatus.setExtractStatus(status);
         dataExtractStatus.setExtractTime(extractTimeUtils.getCurrentTime());

@@ -23,6 +23,7 @@ import com.marksandspencer.extractor.domain.persistence.StrokeDescription;
 import com.marksandspencer.extractor.domain.persistence.Supplier;
 import com.marksandspencer.extractor.domain.persistence.Tax;
 import com.marksandspencer.extractor.domain.persistence.Version;
+import com.marksandspencer.extractor.domain.persistence.DeliveryData;
 import com.marksandspencer.extractor.enums.BomUnitQuantityEnum;
 import com.marksandspencer.extractor.logging.ProductLoggingConstants;
 import com.marksandspencer.extractor.service.ReferenceDataService;
@@ -97,6 +98,8 @@ public class I0016UpdateParser {
         }
     }
 
+
+
     private Product parseArticle(final I0016Message message, final I0016Message.Article article) {
         try {
             final Product product = createProduct(message, article);
@@ -120,7 +123,9 @@ public class I0016UpdateParser {
             product.setSuppliers(createSuppliers(message, article, product.getProductCategory()));
             product.setPack(productPacks);
             product.setProperties(createProductProperties(article));
+            product.setDeliveryData(createDeliveryMethodData(article));
             product.setProductHierarchies(createProductHierarchies(article));
+
             // validate
             return product;
         } catch (Exception e) {
@@ -129,6 +134,24 @@ public class I0016UpdateParser {
         } finally {
             MDC.remove(ProductLoggingConstants.LOGGING_FIELD_PRODUCTID);
         }
+    }
+
+    private DeliveryData createDeliveryMethodData(final I0016Message.Article article) {
+        DeliveryData deliveryDataObj = null;
+        if ( isNotBlank(article.getAssortmentListType()) && ("B".equals(article.getAssortmentListType())) && isNotBlank(article.getStorageConditions())) {
+            deliveryDataObj = new DeliveryData();
+            deliveryDataObj.setDeliveryMethod((String) commonUtils.requiredShortFieldConversion(article.getStorageConditions(), "StorageConditions"));
+            deliveryDataObj.setDelMethDesc((String) commonUtils.requiredFieldConversion(ProductConstants.deliveryMethodDescMap.get(article.getStorageConditions()), "DelMethDesc"));
+            if (isNotBlank(article.getDeliveryMethod())) {
+                deliveryDataObj.setFutureDeliveryMethod(article.getDeliveryMethod());
+                deliveryDataObj.setFutDelMethDesc(ProductConstants.deliveryMethodDescMap.get(article.getDeliveryMethod()));
+            }
+
+            if (isNotBlank(article.getDeliveryMethodStartDate())) {
+                deliveryDataObj.setFutDelMethDate(formatDate(article.getDeliveryMethodStartDate()));
+            }
+        }
+        return deliveryDataObj;
     }
 
     private Customs createCustoms(final I0016Message.Article article) {
@@ -347,7 +370,6 @@ public class I0016UpdateParser {
         product.setTax(createTax(article));
         product.setHierarchies(createHierarchies(i0016Message, article));
         product.setBoms(createBillOfMaterials(article));
-
         return product;
     }
 
@@ -387,6 +409,7 @@ public class I0016UpdateParser {
      *
      * @param articleCategory
      *         from the xml in a code form that we will map
+     *
      * @return an enum value
      */
     private ProductEnums.ProductCategory parseProductCategory(final String articleCategory) {

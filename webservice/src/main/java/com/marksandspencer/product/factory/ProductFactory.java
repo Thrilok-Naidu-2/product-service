@@ -1,6 +1,5 @@
 package com.marksandspencer.product.factory;
 
-
 import com.marksandspencer.product.domain.BillOfMaterial;
 import com.marksandspencer.product.domain.Product;
 import com.marksandspencer.product.domain.ProductDescription;
@@ -23,6 +22,9 @@ import com.marksandspencer.product.domain.Tax;
 import com.marksandspencer.product.domain.projections.ProductWithBom;
 import com.marksandspencer.product.domain.wrappers.response.GroupList;
 import com.marksandspencer.product.enums.BomUnitQuantityEnum;
+import com.marksandspencer.product.domain.DeliveryData;
+import com.marksandspencer.product.domain.projections.ProductWithDeliveryData;
+
 import org.springframework.data.domain.PageImpl;
 
 import java.time.Instant;
@@ -477,6 +479,20 @@ public class ProductFactory {
 		billOfMaterialList.add(billOfMaterial_1);
 		billOfMaterialList.add(billOfMaterial_2);
 		return billOfMaterialList;
+	}
+
+	public static ProductWithDeliveryData getProductWithDeliveryData() {
+		return new ProductWithDeliveryData(DEFAULT_PRODUCT_ID, getDeliveryData());
+	}
+
+	private static DeliveryData getDeliveryData() {
+		final DeliveryData deliveryData = new DeliveryData();
+		deliveryData.setDeliveryMethod("A");
+		deliveryData.setDelMethDesc("Ambient");
+		deliveryData.setFutureDeliveryMethod("A");
+		deliveryData.setFutDelMethDesc("Ambient");
+		deliveryData.setFutDelMethDate("1987-11-11");
+		return deliveryData;
 	}
 
 }

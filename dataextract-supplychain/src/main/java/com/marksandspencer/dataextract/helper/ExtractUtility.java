@@ -2,6 +2,7 @@ package com.marksandspencer.dataextract.helper;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.marksandspencer.dataextract.domain.Product;
+import com.marksandspencer.dataextract.domain.ProductWithDeliveryData;
 import org.apache.commons.logging.Log;
 import org.apache.commons.logging.LogFactory;
 import org.springframework.beans.factory.annotation.Value;
@@ -20,7 +21,7 @@ public class ExtractUtility {
 
     private final Log logger = LogFactory.getLog(getClass());
 
-    private static final String JSON_FILE_NAME = "products.json";
+    private static final String JSON_FILE_NAME = "deliverydata.json";
 
     @Value("${java.io.tmpdir}")
     private String tempDir;
@@ -34,6 +35,17 @@ public class ExtractUtility {
 
         return tempFile.getAbsolutePath();
     }
+
+    public String createDeliveryJsonFile(final List<ProductWithDeliveryData> deliveryDataList) throws IOException {
+        final ObjectMapper mapper = new ObjectMapper();
+
+        final File tempFile = new File(tempDir, JSON_FILE_NAME);
+
+        mapper.writeValue(tempFile, deliveryDataList);
+
+        return tempFile.getAbsolutePath();
+    }
+
 
     public String compress(String fullExtractFileUrl) throws IOException {
 

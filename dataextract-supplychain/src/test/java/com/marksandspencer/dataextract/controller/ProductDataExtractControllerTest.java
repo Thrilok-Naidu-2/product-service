@@ -26,7 +26,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 @RunWith(MockitoJUnitRunner.class)
-public class DataExtractControllerTest {
+public class ProductDataExtractControllerTest {
 
     private static final Instant CURRENT_TIME = Instant.parse("2017-06-19T10:20:30.456Z");
 
@@ -60,7 +60,7 @@ public class DataExtractControllerTest {
     private DataExtractStatus dataExtractStatus;
 
     @InjectMocks
-    private DataExtractController dataExtractController;
+    private ProductDataExtractController dataExtractController;
 
     @Before
     public void setup() {
