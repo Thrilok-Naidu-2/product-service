@@ -334,7 +334,7 @@ public class ProductServiceTest {
 	public void shouldGetProductByBarcode() {
 		when(productRepository.findProductByBarcode(BARCODE)).thenReturn(defaultProduct);
 
-		productService.getProductByBarcodeAndStatusAndType(BARCODE, null, "" );
+		productService.getProductByBarcodeAndStatusAndType(BARCODE, "", "" );
 		verify(productRepository, times(1)).findProductByBarcode(BARCODE);
 	}
 
@@ -358,7 +358,7 @@ public class ProductServiceTest {
 	public void shouldGetProductByBarcodeAndBarcodeType() {
 		when(productRepository.findProductByBarcodeAndType(VERSION, BARCODES + BARCODETYPE1, BARCODE)).thenReturn(defaultProduct);
 
-		productService.getProductByBarcodeAndStatusAndType(BARCODE, null, BARCODETYPE1);
+		productService.getProductByBarcodeAndStatusAndType(BARCODE, "", BARCODETYPE1);
 		verify(productRepository, times(1)).findProductByBarcodeAndType(VERSION, BARCODES + BARCODETYPE1, BARCODE);
 	}
 
