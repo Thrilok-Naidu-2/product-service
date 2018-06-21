@@ -60,7 +60,7 @@ public class ProductEventHandler {
     private EventHubService eventHubService;
 
     public void process(final Product product, final Product existingProduct) {
-        if ((sendStatusChangeEvents || sendAttributeChangeEvents) && null != existingProduct) {
+        if (sendStatusChangeEvents || sendAttributeChangeEvents) {
             Map<String, String> changedAttributesMap = getChangedAttributes(product, existingProduct);
             if (changedAttributesMap.size() > 0) {
                 Map<String, String> statusChangeMap = new HashMap<String, String>(1);

@@ -79,12 +79,12 @@ public class ProductUpdateHandler {
 	}
 
 	protected void saveProduct(final Product product, final Product existingProduct) {
-		if (existingProduct != null) {
-			logger.info("Product exists in database and will be updated");
-		}
 		saveProduct(product);
-		if (sendEvents) {
-			productEventHandler.process(product, existingProduct);
+		if (existingProduct != null) {
+			logger.info("Existing Product is updated");
+			if (sendEvents) {
+				productEventHandler.process(product, existingProduct);
+			}
 		}
 	}
 
