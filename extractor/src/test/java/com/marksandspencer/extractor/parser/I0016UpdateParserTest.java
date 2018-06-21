@@ -701,10 +701,10 @@ public class I0016UpdateParserTest {
 	public void shouldParseDeliveryDataToSave() {
 		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
         sapMessage.getPayload().getArticleHeader().getArticles().get(0).setAssortmentListType("B");
-        sapMessage.getPayload().getArticleHeader().getArticles().get(0).setStorageConditions("A");;
+        sapMessage.getPayload().getArticleHeader().getArticles().get(0).setStorageConditions("B");;
         final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
-        assertEquals("A", resultProductList.get(0).getDeliveryData().getDeliveryMethod());
-		assertEquals("AMBIENT", resultProductList.get(0).getDeliveryData().getDelMethDesc());
+        assertEquals("B", resultProductList.get(0).getDeliveryData().getDeliveryMethod());
+		assertEquals("REPLENISHMENT", resultProductList.get(0).getDeliveryData().getDelMethDesc());
 		assertEquals("B", resultProductList.get(0).getDeliveryData().getFutureDeliveryMethod());
 		assertEquals("REPLENISHMENT", resultProductList.get(0).getDeliveryData().getFutDelMethDesc());
 	}
