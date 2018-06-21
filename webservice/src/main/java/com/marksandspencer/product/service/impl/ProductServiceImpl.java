@@ -148,7 +148,7 @@ public class ProductServiceImpl implements ProductService {
 	public Product getProductByBarcodeAndStatusAndType(final String barcode, final String status, final String barcodeType) {
 		Product product = new Product();
 
-        if (!checkBarCodeTypeInValid(barcodeType)) product = getProductWithBarcodeType(barcode, status, barcodeType, product);
+        if (!checkBarCodeTypeInValidOrNull(barcodeType)) product = getProductWithBarcodeType(barcode, status, barcodeType, product);
 		else product = getProductWithoutBarcodeType(barcode, status);
 
 		if (product == null && status != null) {
@@ -159,7 +159,7 @@ public class ProductServiceImpl implements ProductService {
 		return product;
 	}
 
-    private boolean checkBarCodeTypeInValid(String barcodeType) {
+    private boolean checkBarCodeTypeInValidOrNull(String barcodeType) {
         boolean isnull = false;
 
         try {
@@ -237,7 +237,7 @@ public class ProductServiceImpl implements ProductService {
 	public List<Product> getProductsByBarcodesFilterStrokeColourCodeAndReplenishmentMethod(final List<String> barcodes, final String stroke, final String colourCode, final String replenishmentMethod, final String barcodeType) {
 
 		List<Product> productList = new ArrayList();
-		if (!checkBarCodeTypeInValid(barcodeType)) {
+		if (!checkBarCodeTypeInValidOrNull(barcodeType)) {
 			productList = getProductsWithBarcodeTypeNotNull(barcodes, stroke, colourCode, replenishmentMethod, barcodeType, productList);
 		} else {
 			productList = getProductsWhenBarcodeTypeNull(barcodes, stroke, colourCode, replenishmentMethod);
