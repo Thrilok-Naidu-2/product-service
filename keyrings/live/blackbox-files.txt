@@ -2,4 +2,3 @@ dataextract-supplychain/src/main/resources/application-credentials.yml
 gradle.properties
 stackTest/src/stackTest/resources/application-credentials.yml
 stackTest/src/stackTest/resources/productservice_keystore.jks
-webservice-meta/src/main/resources/application-credentials.yml
