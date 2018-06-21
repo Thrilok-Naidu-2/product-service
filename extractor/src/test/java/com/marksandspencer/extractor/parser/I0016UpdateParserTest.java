@@ -719,11 +719,11 @@ public class I0016UpdateParserTest {
 	}
 
 	@Test
-	public void checkDeliveryDataIfDeliveryMethodAndStorageConditionsNull() {
+	public void checkDeliveryDataIfDeliveryMethodAndStorageConditionsIsNull() {
 		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
 		sapMessage.getPayload().getArticleHeader().getArticles().get(0).setStorageConditions(null);
 		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
-		assertEquals(null, resultProductList.get(0).getDeliveryData());
+		assertNull(null, resultProductList.get(0).getDeliveryData());
 	}
 
 	@Test
@@ -731,7 +731,7 @@ public class I0016UpdateParserTest {
 		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
 		sapMessage.getPayload().getArticleHeader().getArticles().get(0).setAssortmentListType("A");
 		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
-		assertEquals(null, resultProductList.get(0).getDeliveryData());
+		assertNull(null, resultProductList.get(0).getDeliveryData());
 	}
 
 	@Test

@@ -45,13 +45,6 @@ public class SupplyChainServiceTest {
 		when(productRepository.findDeliveryDataByProductId(PRODUCT_ID)).thenReturn(defaultProduct);
 		final ProductWithDeliveryData productWithDeliveryData = supplyChainService.getDeliveryDataByProductId(PRODUCT_ID);
 		assertNotNull(productWithDeliveryData);
-	}
-
-	@Test
-	public void shouldGetProductByProductId() {
-		when(productRepository.findDeliveryDataByProductId(PRODUCT_ID)).thenReturn(defaultProduct);
-		final ProductWithDeliveryData productWithDeliveryData = supplyChainService.getDeliveryDataByProductId(PRODUCT_ID);
-		assertNotNull(productWithDeliveryData);
 		assertThat(productWithDeliveryData.getProductId(), is("1234"));
 		assertEquals(productWithDeliveryData.getDeliveryData().getDeliveryMethod(), "A");
 		assertEquals(productWithDeliveryData.getDeliveryData().getDelMethDesc(), "Ambient");
