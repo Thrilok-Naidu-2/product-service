@@ -161,9 +161,8 @@ public class ProductServiceImpl implements ProductService {
 
     private boolean checkBarCodeTypeInValidOrNull(String barcodeType) {
         boolean isnull = false;
-
-        try {
-            if ( barcodeType.contentEquals("")) {
+		try {
+            if ( barcodeType.contentEquals("") || barcodeType == null) {
                 isnull = true;
             }  else {
                 Barcodes.valueOf(barcodeType);
