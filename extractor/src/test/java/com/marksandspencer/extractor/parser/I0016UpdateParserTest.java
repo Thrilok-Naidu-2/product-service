@@ -703,9 +703,7 @@ public class I0016UpdateParserTest {
         sapMessage.getPayload().getArticleHeader().getArticles().get(0).setAssortmentListType("B");
         sapMessage.getPayload().getArticleHeader().getArticles().get(0).setStorageConditions("B");;
         final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
-        assertEquals("B", resultProductList.get(0).getDeliveryData().getDeliveryMethod());
 		assertEquals("REPLENISHMENT", resultProductList.get(0).getDeliveryData().getDelMethDesc());
-		assertEquals("B", resultProductList.get(0).getDeliveryData().getFutureDeliveryMethod());
 		assertEquals("REPLENISHMENT", resultProductList.get(0).getDeliveryData().getFutDelMethDesc());
 	}
 
