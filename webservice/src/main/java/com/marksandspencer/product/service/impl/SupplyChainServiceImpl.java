@@ -19,7 +19,10 @@ public class SupplyChainServiceImpl implements SupplyChainService {
 	@Override
 	public ProductWithDeliveryData getDeliveryDataByProductId(final String productId) {
 		final ProductWithDeliveryData deliveryData = productRepository.findDeliveryDataByProductId(productId);
-		if (deliveryData.getDeliveryData() == null) {
+		if (deliveryData == null ) {
+			throw new NoProductFoundException("Product with id" + productId + " could not be found.");
+		}
+		if(deliveryData.getDeliveryData() == null){
 			throw new NoProductFoundException("deliverydata with id " + productId + " could not be found.");
 		}
 		return deliveryData;
