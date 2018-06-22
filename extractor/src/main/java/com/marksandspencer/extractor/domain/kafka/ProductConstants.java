@@ -4,6 +4,7 @@ import com.marksandspencer.extractor.domain.persistence.ProductEnums;
 import com.marksandspencer.extractor.domain.persistence.ProductGroups;
 import com.marksandspencer.extractor.domain.persistence.StoreDisplaySales;
 import com.marksandspencer.extractor.enums.BomUnitQuantityEnum;
+import com.marksandspencer.utils.logging.LoggingConstants;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -44,7 +45,46 @@ public class ProductConstants {
 
     public static final String HOSP_STK_MOVE_TYPE_CODE_MANUAL = "G";
 
+    public static final Map<String, String> deliveryMethodDescMap;
+
+    public static final Map<String, String> futureDeliveryMethodDescMap;
+
 	static {
+        final Map<String, String> futureDeliveryMethodDesc = new HashMap<>();
+        futureDeliveryMethodDesc.put("A", "AMBIENT");
+        futureDeliveryMethodDesc.put("B", "REPLENISHMENT");
+        futureDeliveryMethodDesc.put("C", "COLD CHAIN");
+        futureDeliveryMethodDesc.put("D", "DIRECT VIA DEPOT 2");
+        futureDeliveryMethodDesc.put("F", "FROZEN");
+        futureDeliveryMethodDesc.put("G", "HORT AMBIENT");
+        futureDeliveryMethodDesc.put("H", "DIRECT VIA DEPOT");
+        futureDeliveryMethodDesc.put("L", "LONG LIFE AMBIENT");
+        futureDeliveryMethodDesc.put("R", "REPLENISHMENT");
+        futureDeliveryMethodDesc.put("S", "PICK AND PACK");
+        futureDeliveryMethodDesc.put("T", "ENGLISH MILK");
+        futureDeliveryMethodDesc.put("W", "LONG LIFE AMBIENT 2");
+        futureDeliveryMethodDesc.put("X", "AMBIENT ORDERING");
+        futureDeliveryMethodDesc.put("Y", "COLD CHAIN ORDERING");
+        futureDeliveryMethodDesc.put("ND", LoggingConstants. STRING_NOT_DEFINED);
+        futureDeliveryMethodDescMap = Collections.unmodifiableMap(futureDeliveryMethodDesc);
+
+        final Map<String, String> deliveryMethodDesc = new HashMap<>();
+        deliveryMethodDesc.put("A", "AMBIENT");
+        deliveryMethodDesc.put("B", "REPLENISHMENT");
+        deliveryMethodDesc.put("C", "COLD CHAIN");
+        deliveryMethodDesc.put("D", "DIRECT VIA DEPOT 2");
+        deliveryMethodDesc.put("F", "FROZEN");
+        deliveryMethodDesc.put("G", "HORT AMBIENT");
+        deliveryMethodDesc.put("H", "DIRECT VIA DEPOT");
+        deliveryMethodDesc.put("L", "LONG LIFE AMBIENT");
+        deliveryMethodDesc.put("R", "REPLENISHMENT");
+        deliveryMethodDesc.put("S", "PICK AND PACK");
+        deliveryMethodDesc.put("T", "ENGLISH MILK");
+        deliveryMethodDesc.put("W", "LONG LIFE AMBIENT 2");
+        deliveryMethodDesc.put("X", "AMBIENT ORDERING");
+        deliveryMethodDesc.put("Y", "COLD CHAIN ORDERING");
+        deliveryMethodDesc.put("ND", LoggingConstants. STRING_NOT_DEFINED);
+        deliveryMethodDescMap = Collections.unmodifiableMap(deliveryMethodDesc);
 
         final Map<String, ProductEnums.ProductCategory> productCategories = new HashMap<String, ProductEnums.ProductCategory>();
         productCategories.put("00", ProductEnums.ProductCategory.SINGLE_ART);

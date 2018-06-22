@@ -168,6 +168,14 @@ public class I0016UpdateParserTest {
 	}
 
 	@Test
+	public void checkDeliveryType() {
+		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
+		sapMessage.getPayload().getArticleHeader().getArticles().get(0).setaRMethodOutlets("");
+		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
+		assertTrue(OUTLET_PRODUCT_SHOULD_BE_N_INSTEAD_OF_Y, N_STRING.equals(resultProductList.get(0).getOutletProduct()));
+	}
+
+	@Test
 	public void checkOutletIsNFromEmpty() {
 		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
 		sapMessage.getPayload().getArticleHeader().getArticles().get(0).setaRMethodOutlets("");
@@ -686,6 +694,44 @@ public class I0016UpdateParserTest {
 		sapMessage.getPayload().getArticleHeader().getArticles().get(0).setCreationStatus(CREATION_STATUS_NOT_TO_SAVE);
 		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
 		assertEquals(0, resultProductList.size());
+	}
+
+
+	@Test
+	public void shouldParseDeliveryDataToSave() {
+		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
+        sapMessage.getPayload().getArticleHeader().getArticles().get(0).setAssortmentListType("B");
+        sapMessage.getPayload().getArticleHeader().getArticles().get(0).setStorageConditions("B");;
+        final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
+		assertEquals("REPLENISHMENT", resultProductList.get(0).getDeliveryData().getDelMethDesc());
+		assertEquals("REPLENISHMENT", resultProductList.get(0).getDeliveryData().getFutDelMethDesc());
+	}
+
+	@Test
+	public void checkDeliveryDataIfAssortmentListTypeIsForFoods() {
+		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
+		sapMessage.getPayload().getArticleHeader().getArticles().get(0).setAssortmentListType("B");
+		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
+		assertEquals("A", resultProductList.get(0).getDeliveryData().getDeliveryMethod());
+		assertEquals("AMBIENT", resultProductList.get(0).getDeliveryData().getDelMethDesc());
+		assertEquals("B", resultProductList.get(0).getDeliveryData().getFutureDeliveryMethod());
+		assertEquals("REPLENISHMENT", resultProductList.get(0).getDeliveryData().getFutDelMethDesc());
+	}
+
+	@Test
+	public void checkDeliveryDataIfDeliveryMethodAndStorageConditionsIsNull() {
+		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
+		sapMessage.getPayload().getArticleHeader().getArticles().get(0).setStorageConditions(null);
+		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
+		assertNull(null, resultProductList.get(0).getDeliveryData());
+	}
+
+	@Test
+	public void checkDeliveryDataIfAssortmentListTypeIsNOTForFoods() {
+		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
+		sapMessage.getPayload().getArticleHeader().getArticles().get(0).setAssortmentListType("A");
+		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
+		assertNull(null, resultProductList.get(0).getDeliveryData());
 	}
 
 	@Test

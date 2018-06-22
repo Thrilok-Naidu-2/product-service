@@ -66,6 +66,7 @@ import java.util.Map;
         "freshChilled",
         "suspendedDate",
         "suppliers",
+        "deliveryData",
         "productHierarchies"
         })
 // This is the annotation for MongoDB
@@ -245,10 +246,22 @@ public class Product {
 
     @JsonProperty
     @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
+    private DeliveryData deliveryData;
+
+    @JsonProperty
+    @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
     private List<BillOfMaterial> boms;
 
     @JsonProperty
     private Hierarchies hierarchies;
+
+    public DeliveryData getDeliveryData() {
+        return deliveryData;
+    }
+
+    public void setDeliveryData(DeliveryData deliveryData) {
+        this.deliveryData = deliveryData;
+    }
 
     @JsonProperty
     @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
@@ -666,6 +679,7 @@ public class Product {
                 .append(properties, product.properties)
                 .append(hierarchies, product.hierarchies)
                 .append(boms, product.boms)
+                .append(deliveryData, product.deliveryData)
                 .append(productHierarchies, product.productHierarchies)
                 .isEquals();
     }
@@ -716,6 +730,7 @@ public class Product {
                 .append(properties)
                 .append(hierarchies)
                 .append(boms)
+                .append(deliveryData)
                 .append(productHierarchies)
                 .toHashCode();
     }
@@ -766,6 +781,7 @@ public class Product {
                 .append("properties", properties)
                 .append("hierarchies", hierarchies)
                 .append("boms", boms)
+                .append("deliveryData", deliveryData)
                 .append("productHierarchies", productHierarchies)
                 .toString();
     }
@@ -875,6 +891,7 @@ public class Product {
         public void setTextLanguage(final String textLanguage) {
             this.textLanguage = textLanguage;
         }
+
 
         @Override
         public boolean equals(final Object o) {
@@ -1032,6 +1049,7 @@ public class Product {
         public void setSecondarySizePosition(final Integer secondarySizePosition) {
             this.secondarySizePosition = secondarySizePosition;
         }
+
 
         @Override
         public boolean equals(final Object o) {

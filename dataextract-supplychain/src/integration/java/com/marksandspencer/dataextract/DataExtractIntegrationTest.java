@@ -2,7 +2,7 @@ package com.marksandspencer.dataextract;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.marksandspencer.blob.model.BlobContext;
-import com.marksandspencer.dataextract.configuration.BlobStorageConfig;
+import com.marksandspencer.dataextract.configuration.ProductBlobStorageConfig;
 import com.marksandspencer.dataextract.configuration.ProductConfig;
 import com.marksandspencer.dataextract.configuration.UserConfig;
 import com.marksandspencer.dataextract.domain.DataExtractStatus;
@@ -97,7 +97,7 @@ public class DataExtractIntegrationTest {
     private int port;
 
     @Autowired
-    private BlobStorageConfig blobStorageConfig;
+    private ProductBlobStorageConfig blobStorageConfig;
 
     @Autowired
     private ProductConfig productConfig;

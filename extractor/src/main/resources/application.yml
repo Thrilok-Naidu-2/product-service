@@ -22,7 +22,7 @@ spring:
       write-dates-as-timestamps: false
 logging:
   level.root: ERROR
-logging.level.com.marksandspencer: info
+logging.level.com.marksandspencer: debug
 kafka:
   bootstrap-server: localhost:9092
   timeout: 10000
@@ -76,7 +76,7 @@ spring:
   profiles: acceptanceTest
   data:
     mongodb:
-      port: 27077
+      port: 27017
   artemis:
     mode: embedded
   mongodb:
