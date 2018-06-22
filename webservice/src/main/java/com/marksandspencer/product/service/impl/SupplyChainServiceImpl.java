@@ -22,7 +22,8 @@ public class SupplyChainServiceImpl implements SupplyChainService {
 		if (deliveryData == null ) {
 			throw new NoProductFoundException("Product with id" + productId + " could not be found.");
 		}
-		if(deliveryData.getDeliveryData() == null){
+		
+		if(deliveryData.getDeliveryData() == null) {
 			throw new NoProductFoundException("deliverydata with id " + productId + " could not be found.");
 		}
 		return deliveryData;
