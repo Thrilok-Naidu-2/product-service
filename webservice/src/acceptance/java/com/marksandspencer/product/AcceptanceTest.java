@@ -58,7 +58,7 @@ public class AcceptanceTest {
 
 	private String productServiceUri = "/api/products/v1/";
 
-	private String getDeliveryDataPath ="context/supplychain/id/";
+	private String getDeliveryDataPath = "context/supplychain/id/";
 
 	@MockBean(name = "productService")
 	private ProductService mockProductService;
