@@ -165,6 +165,7 @@ spring:
       username: botman
       database: prod-es-0001
       authentication-database: admin
+      #collectionName to be removed from application.yml. It's passed as javaopts in helm vales and will override this. Please change in Helm.
       collectionName: Product_06
 
 security:
@@ -173,6 +174,7 @@ security:
 kafka:
   bootstrap-server: prod-eun-kafka-cls-pip-0001.northeurope.cloudapp.azure.com:9092,prod-eun-kafka-cls-pip-0002.northeurope.cloudapp.azure.com:9092,prod-eun-kafka-cls-pip-0003.northeurope.cloudapp.azure.com:9092
   timeout: 10000
+  #Topic & Group to be removed from application.yml. It's passed as javaopts in helm vales and will override this. Please change in Helm.
   topic: I0016
   group: prod_product_07
   concurrency: 2
