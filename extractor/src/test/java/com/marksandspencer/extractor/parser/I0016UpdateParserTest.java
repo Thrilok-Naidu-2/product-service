@@ -11,6 +11,7 @@ import com.marksandspencer.extractor.domain.persistence.ProductEnums;
 import com.marksandspencer.extractor.domain.persistence.ProductGroups;
 import com.marksandspencer.extractor.domain.persistence.ProductHierarchy;
 import com.marksandspencer.extractor.domain.persistence.StoreDisplaySales;
+import com.marksandspencer.extractor.domain.persistence.DeliveryMethodEnums;
 import com.marksandspencer.extractor.domain.persistence.Tax;
 import com.marksandspencer.extractor.domain.persistence.referencedata.ColourDescription;
 import com.marksandspencer.extractor.domain.persistence.referencedata.Size;
@@ -701,12 +702,10 @@ public class I0016UpdateParserTest {
 	public void shouldParseDeliveryDataToSave() {
 		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
         sapMessage.getPayload().getArticleHeader().getArticles().get(0).setAssortmentListType("B");
-        sapMessage.getPayload().getArticleHeader().getArticles().get(0).setStorageConditions("A");;
+        sapMessage.getPayload().getArticleHeader().getArticles().get(0).setStorageConditions("B");;
         final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
-        assertEquals("A", resultProductList.get(0).getDeliveryData().getDeliveryMethod());
-		assertEquals("AMBIENT", resultProductList.get(0).getDeliveryData().getDelMethDesc());
-		assertEquals("B", resultProductList.get(0).getDeliveryData().getFutureDeliveryMethod());
-		assertEquals("REPLENISHMENT", resultProductList.get(0).getDeliveryData().getFutDelMethDesc());
+		assertEquals(DeliveryMethodEnums.DeliveryType.REPLENISHMENT2, resultProductList.get(0).getDeliveryData().getDelMethDesc());
+		assertEquals(DeliveryMethodEnums.FutureDeliveryType.REPLENISHMENT2, resultProductList.get(0).getDeliveryData().getFutDelMethDesc());
 	}
 
 	@Test
@@ -715,9 +714,9 @@ public class I0016UpdateParserTest {
 		sapMessage.getPayload().getArticleHeader().getArticles().get(0).setAssortmentListType("B");
 		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
 		assertEquals("A", resultProductList.get(0).getDeliveryData().getDeliveryMethod());
-		assertEquals("AMBIENT", resultProductList.get(0).getDeliveryData().getDelMethDesc());
+		assertEquals(DeliveryMethodEnums.DeliveryType.AMBIENT, resultProductList.get(0).getDeliveryData().getDelMethDesc());
 		assertEquals("B", resultProductList.get(0).getDeliveryData().getFutureDeliveryMethod());
-		assertEquals("REPLENISHMENT", resultProductList.get(0).getDeliveryData().getFutDelMethDesc());
+		assertEquals(DeliveryMethodEnums.FutureDeliveryType.REPLENISHMENT2, resultProductList.get(0).getDeliveryData().getFutDelMethDesc());
 	}
 
 	@Test

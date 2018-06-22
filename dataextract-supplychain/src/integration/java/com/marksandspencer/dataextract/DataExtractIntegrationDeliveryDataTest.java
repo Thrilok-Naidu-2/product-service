@@ -30,14 +30,18 @@ import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.context.junit4.SpringRunner;
 
-import java.io.*;
+import java.io.BufferedReader;
+import java.io.ByteArrayInputStream;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.io.UnsupportedEncodingException;
 import java.net.URLDecoder;
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
 import java.util.Arrays;
 import java.util.zip.GZIPInputStream;
 
-import static com.marksandspencer.dataextract.configuration.Constant.EXTRACT_NAME;
+import static com.marksandspencer.dataextract.configuration.Constant.EXTRACT_NAME_DELIVERY_DATA;
 import static com.marksandspencer.dataextract.domain.ExtractStatus.*;
 import static io.restassured.RestAssured.basic;
 import static io.restassured.RestAssured.when;
@@ -45,7 +49,10 @@ import static java.time.temporal.ChronoUnit.HOURS;
 import static org.hamcrest.CoreMatchers.is;
 import static org.hamcrest.Matchers.greaterThanOrEqualTo;
 import static org.hamcrest.Matchers.startsWith;
-import static org.junit.Assert.*;
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertThat;
+import static org.junit.Assert.assertTrue;
+import static org.junit.Assert.fail;
 import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
 
 @RunWith(SpringRunner.class)
@@ -60,7 +67,7 @@ public class DataExtractIntegrationDeliveryDataTest {
 
     private static final int HTTP_CODE_ACCEPTED = 202;
 
-    private static final String DATA_EXTRACT_PATH = "/api/delivery/v1/context/dataextract/supplyChainMethod/deliveryData";
+    private static final String DATA_EXTRACT_PATH = "/api/products/v1/context/dataextract/deliveryData";
 
     private static final String RESOURCE_URL_HEAD = "https://devdataextractblob.blob.core.windows.net";
 
@@ -80,7 +87,7 @@ public class DataExtractIntegrationDeliveryDataTest {
 
     private static final String EXPIRY_TIME_FIELD = "expires";
 
-    private static final String EXTRACT_CONTENT_SCHEMA_JSON = "contract/raml/responses/get-product-200.schema.json";
+    private static final String EXTRACT_CONTENT_SCHEMA_JSON = "contract/raml/responses/products-extract-deliverydata.schema.json";
 
     private static final String IN_PROGRESS_RESPONSE_SCHEMA_JSON = "contract/raml/responses/get-dataextract-inprogress-response.schema.json";
 
@@ -96,10 +103,10 @@ public class DataExtractIntegrationDeliveryDataTest {
     private ProductConfig productConfig;
 
     @Autowired
-    private BlobContext blobContextJson;
+    private BlobContext deliveryBlobContextJson;
 
     @Autowired
-    private BlobContext blobContextZipped;
+    private BlobContext deliveryBlobContextZipped;
 
     @Autowired
     private DataExtractStatusRepository dataExtractStatusRepository;
@@ -205,13 +212,12 @@ public class DataExtractIntegrationDeliveryDataTest {
                         .statusCode(HTTP_CODE_OK)
                         .body(JsonSchemaValidator.matchesJsonSchemaInClasspath(EXTRACT_CONTENT_SCHEMA_JSON));
 
-        final Product[] products =
+        final ProductWithDeliveryData[] deliveryData =
                 blobContent
                         .defaultParser(Parser.JSON) //need to specify the JSON parser explicitly because the response comes back as application/octet-stream
-                        .extract().as(Product[].class);
+                        .extract().as(ProductWithDeliveryData[].class);
 
-        assertThat(products.length, greaterThanOrEqualTo(1));
-        assertTrue(Arrays.stream(products).allMatch(product -> product.getSupplyChainmethod().equals("Y")));
+        assertThat(deliveryData.length, greaterThanOrEqualTo(1));
     }
 
     @Ignore
@@ -327,26 +333,26 @@ public class DataExtractIntegrationDeliveryDataTest {
     private void givenExtractExpired() {
         ensureStatusEmpty();
 
-        final DataExtractStatus dataExtractStatus  = new DataExtractStatus(EXTRACT_NAME, getTimeOutsideInterval(), COMPLETED);
+        final DataExtractStatus dataExtractStatus  = new DataExtractStatus(EXTRACT_NAME_DELIVERY_DATA, getTimeOutsideInterval(), COMPLETED);
         dataExtractStatusRepository.save(dataExtractStatus);
     }
 
     private void givenExtractStarted() {
         ensureStatusEmpty();
 
-        final DataExtractStatus dataExtractStatus  = new DataExtractStatus(EXTRACT_NAME, getCurrentTime(), STARTED);
+        final DataExtractStatus dataExtractStatus  = new DataExtractStatus(EXTRACT_NAME_DELIVERY_DATA, getCurrentTime(), STARTED);
         dataExtractStatusRepository.save(dataExtractStatus);
     }
 
     private void ensureStatusEmpty() {
-        final DataExtractStatus dataExtractStatus  = dataExtractStatusRepository.findByExtractName(EXTRACT_NAME);
+        final DataExtractStatus dataExtractStatus  = dataExtractStatusRepository.findByExtractName(EXTRACT_NAME_DELIVERY_DATA);
         if (dataExtractStatus != null) {
             dataExtractStatusRepository.delete(dataExtractStatus.getId());
         }
     }
 
     private Instant getTimeOutsideInterval() {
-        return Instant.now().minus(blobContextJson.getAccessExpiryInHours(), HOURS);
+        return Instant.now().minus(deliveryBlobContextJson.getAccessExpiryInHours(), HOURS);
     }
 
     private Instant getCurrentTime() {
@@ -376,7 +382,7 @@ public class DataExtractIntegrationDeliveryDataTest {
                 fail("Waiting for extraction completion has been interrupted unexpectedly.");
             }
 
-            final DataExtractStatus dataExtractStatus  = dataExtractStatusRepository.findByExtractName(EXTRACT_NAME);
+            final DataExtractStatus dataExtractStatus  = dataExtractStatusRepository.findByExtractName(EXTRACT_NAME_DELIVERY_DATA);
             if (dataExtractStatus.getExtractStatus().equals(COMPLETED)) {
                 return;
             } else if (dataExtractStatus.getExtractStatus().equals(FAILED)) {
@@ -404,15 +410,15 @@ public class DataExtractIntegrationDeliveryDataTest {
         final Instant createdAt = Instant.parse(created);
         final Instant expiresAt = Instant.parse(expires);
 
-        assertEquals(blobContextJson.getAccessExpiryInHours() - 1, ChronoUnit.HOURS.between(createdAt, expiresAt));
+        assertEquals(deliveryBlobContextJson.getAccessExpiryInHours() - 1, ChronoUnit.HOURS.between(createdAt, expiresAt));
     }
 
     private String getResourceUrlHead() {
-        return RESOURCE_URL_HEAD + "/" + blobContextJson.getContainerName() + "/" + blobContextJson.getBlobName();
+        return RESOURCE_URL_HEAD + "/" + deliveryBlobContextJson.getContainerName() + "/" + deliveryBlobContextJson.getBlobName();
     }
 
     private String getZippedResourceUrlHead() {
-        return RESOURCE_URL_HEAD + "/" + blobContextZipped.getContainerName() + "/" + blobContextZipped.getBlobName();
+        return RESOURCE_URL_HEAD + "/" + deliveryBlobContextZipped.getContainerName() + "/" + deliveryBlobContextZipped.getBlobName();
     }
 
 }

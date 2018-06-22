@@ -1,10 +1,10 @@
 package com.marksandspencer.extractor.domain.kafka;
 
+import com.marksandspencer.extractor.domain.persistence.DeliveryMethodEnums;
 import com.marksandspencer.extractor.domain.persistence.ProductEnums;
 import com.marksandspencer.extractor.domain.persistence.ProductGroups;
 import com.marksandspencer.extractor.domain.persistence.StoreDisplaySales;
 import com.marksandspencer.extractor.enums.BomUnitQuantityEnum;
-import com.marksandspencer.utils.logging.LoggingConstants;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -45,45 +45,45 @@ public class ProductConstants {
 
     public static final String HOSP_STK_MOVE_TYPE_CODE_MANUAL = "G";
 
-    public static final Map<String, String> deliveryMethodDescMap;
+    public static final Map<String, DeliveryMethodEnums.DeliveryType> deliveryMethodDescMap;
 
-    public static final Map<String, String> futureDeliveryMethodDescMap;
+    public static final Map<String, DeliveryMethodEnums.FutureDeliveryType> futureDeliveryMethodDescMap;
 
 	static {
-        final Map<String, String> futureDeliveryMethodDesc = new HashMap<>();
-        futureDeliveryMethodDesc.put("A", "AMBIENT");
-        futureDeliveryMethodDesc.put("B", "REPLENISHMENT");
-        futureDeliveryMethodDesc.put("C", "COLD CHAIN");
-        futureDeliveryMethodDesc.put("D", "DIRECT VIA DEPOT 2");
-        futureDeliveryMethodDesc.put("F", "FROZEN");
-        futureDeliveryMethodDesc.put("G", "HORT AMBIENT");
-        futureDeliveryMethodDesc.put("H", "DIRECT VIA DEPOT");
-        futureDeliveryMethodDesc.put("L", "LONG LIFE AMBIENT");
-        futureDeliveryMethodDesc.put("R", "REPLENISHMENT");
-        futureDeliveryMethodDesc.put("S", "PICK AND PACK");
-        futureDeliveryMethodDesc.put("T", "ENGLISH MILK");
-        futureDeliveryMethodDesc.put("W", "LONG LIFE AMBIENT 2");
-        futureDeliveryMethodDesc.put("X", "AMBIENT ORDERING");
-        futureDeliveryMethodDesc.put("Y", "COLD CHAIN ORDERING");
-        futureDeliveryMethodDesc.put("ND", LoggingConstants. STRING_NOT_DEFINED);
+        final Map<String, DeliveryMethodEnums.FutureDeliveryType> futureDeliveryMethodDesc = new HashMap<>();
+        futureDeliveryMethodDesc.put("A", DeliveryMethodEnums.FutureDeliveryType.AMBIENT);
+        futureDeliveryMethodDesc.put("B", DeliveryMethodEnums.FutureDeliveryType.REPLENISHMENT2);
+        futureDeliveryMethodDesc.put("C", DeliveryMethodEnums.FutureDeliveryType.COLDCHAIN);
+        futureDeliveryMethodDesc.put("D", DeliveryMethodEnums.FutureDeliveryType.DIRECTVIADEPOT2);
+        futureDeliveryMethodDesc.put("F", DeliveryMethodEnums.FutureDeliveryType.FROZEN);
+        futureDeliveryMethodDesc.put("G", DeliveryMethodEnums.FutureDeliveryType.HORTAMBIENT);
+        futureDeliveryMethodDesc.put("H", DeliveryMethodEnums.FutureDeliveryType.DIRECTVIADEPOT);
+        futureDeliveryMethodDesc.put("L", DeliveryMethodEnums.FutureDeliveryType.LONGLIFEAMBIENT);
+        futureDeliveryMethodDesc.put("R", DeliveryMethodEnums.FutureDeliveryType.REPLENISHMENT);
+        futureDeliveryMethodDesc.put("S", DeliveryMethodEnums.FutureDeliveryType.PICKANDPACK);
+        futureDeliveryMethodDesc.put("T", DeliveryMethodEnums.FutureDeliveryType.ENGLISHMILK);
+        futureDeliveryMethodDesc.put("W", DeliveryMethodEnums.FutureDeliveryType.LONGLIFEAMBIENT2);
+        futureDeliveryMethodDesc.put("X", DeliveryMethodEnums.FutureDeliveryType.AMBIENTORDERING);
+        futureDeliveryMethodDesc.put("Y", DeliveryMethodEnums.FutureDeliveryType.COLDCHAINORDERING);
+        futureDeliveryMethodDesc.put("ND", DeliveryMethodEnums.FutureDeliveryType.NOT_DEFINED);
         futureDeliveryMethodDescMap = Collections.unmodifiableMap(futureDeliveryMethodDesc);
 
-        final Map<String, String> deliveryMethodDesc = new HashMap<>();
-        deliveryMethodDesc.put("A", "AMBIENT");
-        deliveryMethodDesc.put("B", "REPLENISHMENT");
-        deliveryMethodDesc.put("C", "COLD CHAIN");
-        deliveryMethodDesc.put("D", "DIRECT VIA DEPOT 2");
-        deliveryMethodDesc.put("F", "FROZEN");
-        deliveryMethodDesc.put("G", "HORT AMBIENT");
-        deliveryMethodDesc.put("H", "DIRECT VIA DEPOT");
-        deliveryMethodDesc.put("L", "LONG LIFE AMBIENT");
-        deliveryMethodDesc.put("R", "REPLENISHMENT");
-        deliveryMethodDesc.put("S", "PICK AND PACK");
-        deliveryMethodDesc.put("T", "ENGLISH MILK");
-        deliveryMethodDesc.put("W", "LONG LIFE AMBIENT 2");
-        deliveryMethodDesc.put("X", "AMBIENT ORDERING");
-        deliveryMethodDesc.put("Y", "COLD CHAIN ORDERING");
-        deliveryMethodDesc.put("ND", LoggingConstants. STRING_NOT_DEFINED);
+        final Map<String, DeliveryMethodEnums.DeliveryType> deliveryMethodDesc = new HashMap<>();
+        deliveryMethodDesc.put("A", DeliveryMethodEnums.DeliveryType.AMBIENT);
+        deliveryMethodDesc.put("B", DeliveryMethodEnums.DeliveryType.REPLENISHMENT2);
+        deliveryMethodDesc.put("C", DeliveryMethodEnums.DeliveryType.COLDCHAIN);
+        deliveryMethodDesc.put("D", DeliveryMethodEnums.DeliveryType.DIRECTVIADEPOT2);
+        deliveryMethodDesc.put("F", DeliveryMethodEnums.DeliveryType.FROZEN);
+        deliveryMethodDesc.put("G", DeliveryMethodEnums.DeliveryType.HORTAMBIENT);
+        deliveryMethodDesc.put("H", DeliveryMethodEnums.DeliveryType.DIRECTVIADEPOT);
+        deliveryMethodDesc.put("L", DeliveryMethodEnums.DeliveryType.LONGLIFEAMBIENT);
+        deliveryMethodDesc.put("R", DeliveryMethodEnums.DeliveryType.REPLENISHMENT);
+        deliveryMethodDesc.put("S", DeliveryMethodEnums.DeliveryType.PICKANDPACK);
+        deliveryMethodDesc.put("T", DeliveryMethodEnums.DeliveryType.ENGLISHMILK);
+        deliveryMethodDesc.put("W", DeliveryMethodEnums.DeliveryType.LONGLIFEAMBIENT2);
+        deliveryMethodDesc.put("X", DeliveryMethodEnums.DeliveryType.AMBIENTORDERING);
+        deliveryMethodDesc.put("Y", DeliveryMethodEnums.DeliveryType.COLDCHAINORDERING);
+        deliveryMethodDesc.put("ND", DeliveryMethodEnums.DeliveryType.NOT_DEFINED);
         deliveryMethodDescMap = Collections.unmodifiableMap(deliveryMethodDesc);
 
         final Map<String, ProductEnums.ProductCategory> productCategories = new HashMap<String, ProductEnums.ProductCategory>();

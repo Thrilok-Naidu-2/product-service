@@ -103,10 +103,10 @@ public class DataExtractIntegrationTest {
     private ProductConfig productConfig;
 
     @Autowired
-    private BlobContext blobContextJson;
+    private BlobContext productBlobContextJson;
 
     @Autowired
-    private BlobContext blobContextZipped;
+    private BlobContext productBlobContextZipped;
 
     @Autowired
     private DataExtractStatusRepository dataExtractStatusRepository;
@@ -362,7 +362,7 @@ public class DataExtractIntegrationTest {
     }
 
     private Instant getTimeOutsideInterval() {
-        return Instant.now().minus(blobContextJson.getAccessExpiryInHours(), HOURS);
+        return Instant.now().minus(productBlobContextJson.getAccessExpiryInHours(), HOURS);
     }
 
     private Instant getCurrentTime() {
@@ -420,15 +420,15 @@ public class DataExtractIntegrationTest {
         final Instant createdAt = Instant.parse(created);
         final Instant expiresAt = Instant.parse(expires);
 
-        assertEquals(blobContextJson.getAccessExpiryInHours() - 1, ChronoUnit.HOURS.between(createdAt, expiresAt));
+        assertEquals(productBlobContextJson.getAccessExpiryInHours() - 1, ChronoUnit.HOURS.between(createdAt, expiresAt));
     }
 
     private String getResourceUrlHead() {
-        return RESOURCE_URL_HEAD + "/" + blobContextJson.getContainerName() + "/" + blobContextJson.getBlobName();
+        return RESOURCE_URL_HEAD + "/" + productBlobContextJson.getContainerName() + "/" + productBlobContextJson.getBlobName();
     }
 
     private String getZippedResourceUrlHead() {
-        return RESOURCE_URL_HEAD + "/" + blobContextZipped.getContainerName() + "/" + blobContextZipped.getBlobName();
+        return RESOURCE_URL_HEAD + "/" + productBlobContextZipped.getContainerName() + "/" + productBlobContextZipped.getBlobName();
     }
 
 }

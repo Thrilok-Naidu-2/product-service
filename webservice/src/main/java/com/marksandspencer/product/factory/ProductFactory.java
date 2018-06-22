@@ -1,28 +1,9 @@
 package com.marksandspencer.product.factory;
 
-import com.marksandspencer.product.domain.BillOfMaterial;
-import com.marksandspencer.product.domain.Product;
-import com.marksandspencer.product.domain.ProductDescription;
-import com.marksandspencer.product.domain.ProductEnums;
-import com.marksandspencer.product.domain.ProductListing;
-import com.marksandspencer.product.domain.Group;
-import com.marksandspencer.product.domain.Season;
-import com.marksandspencer.product.domain.Version;
-import com.marksandspencer.product.domain.StrokeDescription;
-import com.marksandspencer.product.domain.ProductGroups;
-import com.marksandspencer.product.domain.StoreDisplaySales;
-import com.marksandspencer.product.domain.FreshChilled;
-import com.marksandspencer.product.domain.Customs;
-import com.marksandspencer.product.domain.ProductRestrictions;
-import com.marksandspencer.product.domain.LegacySize;
-import com.marksandspencer.product.domain.Colour;
-import com.marksandspencer.product.domain.ColourDescription;
-import com.marksandspencer.product.domain.Hierarchies;
-import com.marksandspencer.product.domain.Tax;
+import com.marksandspencer.product.domain.*;
 import com.marksandspencer.product.domain.projections.ProductWithBom;
 import com.marksandspencer.product.domain.wrappers.response.GroupList;
 import com.marksandspencer.product.enums.BomUnitQuantityEnum;
-import com.marksandspencer.product.domain.DeliveryData;
 import com.marksandspencer.product.domain.projections.ProductWithDeliveryData;
 
 import org.springframework.data.domain.PageImpl;
@@ -273,6 +254,13 @@ public class ProductFactory {
 		productLife.setTotalShelfLife("0");
 		productLife.setPeriodIndicator(ProductEnums.PeriodIndicatorEnum.M);
 		product.setProductLife(productLife);
+		final DeliveryData deliveryData = new DeliveryData();
+		deliveryData.setDeliveryMethod("A");
+		deliveryData.setDelMethDesc(DeliveryMethodEnums.DeliveryType.AMBIENT);
+		deliveryData.setFutureDeliveryMethod("A");
+		deliveryData.setFutDelMethDesc(DeliveryMethodEnums.FutureDeliveryType.AMBIENT);
+		deliveryData.setFutDelMethDate("1987-11-11");
+		product.setDeliveryData(deliveryData);
 		final List<Product.DemandPlanning> demandPlanningList = new ArrayList<>(1);
 		Product.DemandPlanning demandPlanning = new Product.DemandPlanning();
 		demandPlanning.setCountry("IE");
@@ -488,9 +476,9 @@ public class ProductFactory {
 	private static DeliveryData getDeliveryData() {
 		final DeliveryData deliveryData = new DeliveryData();
 		deliveryData.setDeliveryMethod("A");
-		deliveryData.setDelMethDesc("Ambient");
+		deliveryData.setDelMethDesc(DeliveryMethodEnums.DeliveryType.AMBIENT);
 		deliveryData.setFutureDeliveryMethod("A");
-		deliveryData.setFutDelMethDesc("Ambient");
+		deliveryData.setFutDelMethDesc(DeliveryMethodEnums.FutureDeliveryType.AMBIENT);
 		deliveryData.setFutDelMethDate("1987-11-11");
 		return deliveryData;
 	}

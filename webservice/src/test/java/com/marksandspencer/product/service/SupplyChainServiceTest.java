@@ -1,6 +1,7 @@
 package com.marksandspencer.product.service;
 
 
+import com.marksandspencer.product.domain.DeliveryMethodEnums;
 import com.marksandspencer.product.domain.projections.ProductWithDeliveryData;
 import com.marksandspencer.product.exception.NoProductFoundException;
 import com.marksandspencer.product.factory.ProductFactory;
@@ -47,9 +48,9 @@ public class SupplyChainServiceTest {
 		assertNotNull(productWithDeliveryData);
 		assertThat(productWithDeliveryData.getProductId(), is("1234"));
 		assertEquals(productWithDeliveryData.getDeliveryData().getDeliveryMethod(), "A");
-		assertEquals(productWithDeliveryData.getDeliveryData().getDelMethDesc(), "Ambient");
+		assertEquals(productWithDeliveryData.getDeliveryData().getDelMethDesc(), DeliveryMethodEnums.DeliveryType.AMBIENT);
 		assertEquals(productWithDeliveryData.getDeliveryData().getFutureDeliveryMethod(), "A");
-		assertEquals(productWithDeliveryData.getDeliveryData().getFutDelMethDesc(), "Ambient");
+		assertEquals(productWithDeliveryData.getDeliveryData().getFutDelMethDesc(), DeliveryMethodEnums.FutureDeliveryType.AMBIENT);
 		assertNotNull(productWithDeliveryData.getDeliveryData().getFutDelMethDate());
 	}
 

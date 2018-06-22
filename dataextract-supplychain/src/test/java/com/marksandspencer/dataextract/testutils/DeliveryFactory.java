@@ -1,6 +1,7 @@
 package com.marksandspencer.dataextract.testutils;
 
 import com.marksandspencer.dataextract.domain.DeliveryData;
+import com.marksandspencer.dataextract.domain.DeliveryMethodEnums;
 import com.marksandspencer.dataextract.domain.ProductWithDeliveryData;
 
 public class DeliveryFactory {
@@ -16,9 +17,9 @@ public class DeliveryFactory {
 		final DeliveryData deliveryData = new DeliveryData();
 		product.setProductId(DEFAULT_PRODUCT_ID);
 		deliveryData.setDeliveryMethod("A");
-		deliveryData.setDelMethDesc("AMBIENT");
-		deliveryData.setFutDelMethDate("199856");
-		deliveryData.setFutDelMethDesc("AMBIENT");
+		deliveryData.setDelMethDesc(DeliveryMethodEnums.DeliveryType.AMBIENT);
+		deliveryData.setFutDelMethDate("2018-09-27");
+		deliveryData.setFutDelMethDesc(DeliveryMethodEnums.FutureDeliveryType.AMBIENT);
 		deliveryData.setFutureDeliveryMethod("A");
 		product.setDeliveryData(deliveryData);
 		return product;

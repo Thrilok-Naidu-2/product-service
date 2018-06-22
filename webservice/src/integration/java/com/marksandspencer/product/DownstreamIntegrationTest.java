@@ -5,6 +5,7 @@ import com.github.fge.jackson.JsonLoader;
 import com.marksandspencer.product.configuration.ProductConfig;
 import com.marksandspencer.product.configuration.UserConfig;
 import com.marksandspencer.product.domain.Product;
+import com.marksandspencer.product.domain.projections.ProductWithDeliveryData;
 import com.marksandspencer.product.factory.ProductFactory;
 import com.marksandspencer.product.repository.ProductRepository;
 import io.restassured.RestAssured;
@@ -162,7 +163,7 @@ public class DownstreamIntegrationTest {
 
 	private List<Product> newlyCreatedProducts;
 
-	private Product testService = buildTestService();
+	private Product testData = buildTestService();
 
 	private Product buildTestService() {
 		return ProductFactory.getProduct();
@@ -181,8 +182,8 @@ public class DownstreamIntegrationTest {
 		newlyCreatedProducts = new ArrayList<>();
 
 		initialData = (int) productRepository.count();
-		productRepository.save(testService);
-		newlyCreatedProducts.add(testService);
+		productRepository.save(testData);
+		newlyCreatedProducts.add(testData);
 		mongoTemplate.updateMulti(query(where("_id").is("1234")), update("outletProduct", "N"), Product.class);
 	}
 
@@ -194,20 +195,15 @@ public class DownstreamIntegrationTest {
 	}
 
 	@Test
-	public void getsDeliveryTypeByProductIds() {
+	public void getsDeliveryTypeByProductId() {
 		given()
 				.config(relaxedValidationConfig)
-				.contentType(ContentType.JSON)
-				.body(getInputAsProductId(PRODUCT_ID))
 				.when()
-				.post(path + V1 + DELIVERY_PATH)
+				.get(path + V1 + DELIVERY_PATH + testData.getProductId())
 				.then()
 				.statusCode(200)
-				.body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_DELIVERY_200_SCHEMA_JSON))
-				.body(MATCHER_COUNT_PRODUCTS_FROM_LIST_JSON, equalTo(1))
-				.body(PRODUCT_ID_PATH, equalTo(PRODUCT_ID));
+				.body(matchesJsonSchemaInClasspath("contract/raml/responses/get-deliverydata-200.schema.json"));
 	}
-
 
 	@Test
 	public void getsProducts() {
@@ -225,7 +221,7 @@ public class DownstreamIntegrationTest {
 		given()
 				.config(relaxedValidationConfig)
 		.when()
-				.get(path + V1 + PRODUCT_PATH + testService.getProductId())
+				.get(path + V1 + PRODUCT_PATH + testData.getProductId())
 		.then()
 				.statusCode(200)
 				.body(matchesJsonSchemaInClasspath("contract/raml/responses/get-product-200.schema.json"));

@@ -24,6 +24,8 @@ import com.marksandspencer.extractor.domain.persistence.Supplier;
 import com.marksandspencer.extractor.domain.persistence.Tax;
 import com.marksandspencer.extractor.domain.persistence.Version;
 import com.marksandspencer.extractor.domain.persistence.DeliveryData;
+import com.marksandspencer.extractor.domain.persistence.DeliveryMethodEnums;
+
 import com.marksandspencer.extractor.enums.BomUnitQuantityEnum;
 import com.marksandspencer.extractor.logging.ProductLoggingConstants;
 import com.marksandspencer.extractor.service.ReferenceDataService;
@@ -140,11 +142,11 @@ public class I0016UpdateParser {
         DeliveryData deliveryDataObj = null;
         if ( isNotBlank(article.getAssortmentListType()) && ("B".equals(article.getAssortmentListType())) && isNotBlank(article.getStorageConditions())) {
             deliveryDataObj = new DeliveryData();
-            deliveryDataObj.setDeliveryMethod((String) commonUtils.requiredShortFieldConversion(article.getStorageConditions(), "StorageConditions"));
-            deliveryDataObj.setDelMethDesc((String) commonUtils.requiredFieldConversion(ProductConstants.deliveryMethodDescMap.get(article.getStorageConditions()), "DelMethDesc"));
+            deliveryDataObj.setDeliveryMethod(article.getStorageConditions());
+            deliveryDataObj.setDelMethDesc(parseDeliveryMethod(article.getStorageConditions()));
             if (isNotBlank(article.getDeliveryMethod())) {
                 deliveryDataObj.setFutureDeliveryMethod(article.getDeliveryMethod());
-                deliveryDataObj.setFutDelMethDesc(ProductConstants.deliveryMethodDescMap.get(article.getDeliveryMethod()));
+                deliveryDataObj.setFutDelMethDesc(ProductConstants.futureDeliveryMethodDescMap.get(article.getDeliveryMethod()));
             }
 
             if (isNotBlank(article.getDeliveryMethodStartDate())) {
@@ -152,6 +154,14 @@ public class I0016UpdateParser {
             }
         }
         return deliveryDataObj;
+    }
+
+    private DeliveryMethodEnums.DeliveryType parseDeliveryMethod(String storageCondition) {
+        if (isBlank(storageCondition)) {
+            return null;
+        }
+        final DeliveryMethodEnums.DeliveryType mappedDeliveryType = ProductConstants.deliveryMethodDescMap.get(trimField(storageCondition));
+        return mappedDeliveryType != null ? mappedDeliveryType : DeliveryMethodEnums.DeliveryType.NOT_DEFINED;
     }
 
     private Customs createCustoms(final I0016Message.Article article) {
