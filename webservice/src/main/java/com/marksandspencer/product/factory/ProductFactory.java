@@ -273,6 +273,13 @@ public class ProductFactory {
 		productLife.setTotalShelfLife("0");
 		productLife.setPeriodIndicator(ProductEnums.PeriodIndicatorEnum.M);
 		product.setProductLife(productLife);
+		final DeliveryData deliveryData = new DeliveryData();
+		deliveryData.setDeliveryMethod("A");
+		deliveryData.setDelMethDesc("Ambient");
+		deliveryData.setFutureDeliveryMethod("A");
+		deliveryData.setFutDelMethDesc("Ambient");
+		deliveryData.setFutDelMethDate("1987-11-11");
+		product.setDeliveryData(deliveryData);
 		final List<Product.DemandPlanning> demandPlanningList = new ArrayList<>(1);
 		Product.DemandPlanning demandPlanning = new Product.DemandPlanning();
 		demandPlanning.setCountry("IE");
