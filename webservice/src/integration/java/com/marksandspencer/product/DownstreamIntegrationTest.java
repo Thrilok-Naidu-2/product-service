@@ -197,17 +197,12 @@ public class DownstreamIntegrationTest {
 	public void getsDeliveryTypeByProductIds() {
 		given()
 				.config(relaxedValidationConfig)
-				.contentType(ContentType.JSON)
-				.body(getInputAsProductId(PRODUCT_ID))
 				.when()
-				.post(path + V1 + DELIVERY_PATH)
+				.get(path + V1 + DELIVERY_PATH + testService.getProductId())
 				.then()
 				.statusCode(200)
-				.body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_DELIVERY_200_SCHEMA_JSON))
-				.body(MATCHER_COUNT_PRODUCTS_FROM_LIST_JSON, equalTo(1))
-				.body(PRODUCT_ID_PATH, equalTo(PRODUCT_ID));
+				.body(matchesJsonSchemaInClasspath("contract/raml/responses/get-deliverydata-200.schema.json"));
 	}
-
 
 	@Test
 	public void getsProducts() {
