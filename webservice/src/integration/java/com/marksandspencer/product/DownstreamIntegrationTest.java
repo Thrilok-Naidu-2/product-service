@@ -200,7 +200,7 @@ public class DownstreamIntegrationTest {
 				.when()
 				.get(path + V1 + DELIVERY_PATH + testService.getProductId())
 				.then()
-				.statusCode(200)
+				.statusCode(204)
 				.body(matchesJsonSchemaInClasspath("contract/raml/responses/get-deliverydata-200.schema.json"));
 	}
 
