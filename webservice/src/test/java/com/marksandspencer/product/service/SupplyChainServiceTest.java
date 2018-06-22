@@ -3,7 +3,6 @@ package com.marksandspencer.product.service;
 
 import com.marksandspencer.product.domain.DeliveryMethodEnums;
 import com.marksandspencer.product.domain.projections.ProductWithDeliveryData;
-import com.marksandspencer.product.exception.NoProductFoundException;
 import com.marksandspencer.product.factory.ProductFactory;
 import com.marksandspencer.product.repository.ProductRepository;
 import com.marksandspencer.product.service.impl.SupplyChainServiceImpl;
@@ -54,5 +53,5 @@ public class SupplyChainServiceTest {
 		assertNotNull(productWithDeliveryData.getDeliveryData().getFutDelMethDate());
 	}
 
-	
+
 }
