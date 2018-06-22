@@ -54,12 +54,5 @@ public class SupplyChainServiceTest {
 		assertNotNull(productWithDeliveryData.getDeliveryData().getFutDelMethDate());
 	}
 
-	@Test
-	public void shouldThrowNoProductFoundException() {
-		final String id = ProductFactory.getProduct().getProductId();
-		when(productRepository.findByProductId(id)).thenReturn(null);
-		thrown.expect(NoProductFoundException.class);
-		thrown.expectMessage("deliverydata with id " + id + NOT_FOUND);
-		supplyChainService.getDeliveryDataByProductId(id);
-	}
+	
 }
