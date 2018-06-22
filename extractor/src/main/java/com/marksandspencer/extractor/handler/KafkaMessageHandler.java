@@ -54,6 +54,8 @@ public class KafkaMessageHandler {
                 productDeletionHandler.processMessage(message);
             }
             productUpdateHandler.processMessage(message);
+        } else {
+            logger.info("Message not most recent Ignoring");
         }
     }
 
@@ -85,7 +87,7 @@ public class KafkaMessageHandler {
     private boolean shouldProcessMessage(List<I0016Message.Article> articles, final I0016Message message) {
         List<String> articleIds = articles.stream().map(I0016Message.Article::getArticleNo).distinct().collect(Collectors.toList());
         List<Product> products = productRepository.findAllByProductIdIn(articleIds);
-        // there were some articles not in db. So we have to process message.
+        // there were some articles not in db. So we have to process message
         if (articleIds.size() != products.size()) {
             return true;
         }
@@ -99,8 +101,7 @@ public class KafkaMessageHandler {
 
     private boolean productIsOlderOrSameAsArticle(final Product product, final I0016Message message) {
         // if message later than product, result will be greater than 0
-        final int cmp = product.getLastUpdatedSource().compareTo(InstantUtils.fromIsoDateTime(message.getHeader().getCreatedAt()));
-        return cmp >= 0;
+        return ! product.getLastUpdatedSource().isAfter(InstantUtils.fromIsoDateTime(message.getHeader().getCreatedAt()));
     }
 
 

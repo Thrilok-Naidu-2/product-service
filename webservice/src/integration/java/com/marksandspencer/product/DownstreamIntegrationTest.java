@@ -153,7 +153,6 @@ public class DownstreamIntegrationTest {
 
 	@Autowired
 	private MongoTemplate mongoTemplate;
-
 	@LocalServerPort
 	private int port;
 
@@ -200,6 +199,7 @@ public class DownstreamIntegrationTest {
 				.config(relaxedValidationConfig)
 				.when()
 				.get(path + V1 + DELIVERY_PATH + testData.getProductId())
+
 				.then()
 				.statusCode(200)
 				.body(matchesJsonSchemaInClasspath("contract/raml/responses/get-deliverydata-200.schema.json"));

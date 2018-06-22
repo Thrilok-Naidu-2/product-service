@@ -276,9 +276,11 @@ public class ProductFactory {
 		product.setProductLife(productLife);
 		final DeliveryData deliveryData = new DeliveryData();
 		deliveryData.setDeliveryMethod("A");
+
 		deliveryData.setDelMethDesc(DeliveryMethodEnums.DeliveryType.AMBIENT);
 		deliveryData.setFutureDeliveryMethod("A");
 		deliveryData.setFutDelMethDesc(DeliveryMethodEnums.FutureDeliveryType.AMBIENT);
+
 		deliveryData.setFutDelMethDate("1987-11-11");
 		product.setDeliveryData(deliveryData);
 		final List<Product.DemandPlanning> demandPlanningList = new ArrayList<>(1);
