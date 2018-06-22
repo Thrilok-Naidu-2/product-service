@@ -12,13 +12,13 @@ public class DeliveryData {
 	private String deliveryMethod;
 
 	@JsonProperty
-	private String delMethDesc;
+	private DeliveryMethodEnums.DeliveryType delMethDesc;
 
 	@JsonProperty
 	private String futureDeliveryMethod;
 
 	@JsonProperty
-	private String futDelMethDesc;
+	private DeliveryMethodEnums.FutureDeliveryType futDelMethDesc;
 
 	@JsonProperty
 	private String futDelMethDate;
@@ -31,14 +31,6 @@ public class DeliveryData {
 		this.deliveryMethod = deliveryMethod;
 	}
 
-	public String getDelMethDesc() {
-		return delMethDesc;
-	}
-
-	public void setDelMethDesc(String delMethDesc) {
-		this.delMethDesc = delMethDesc;
-	}
-
 	public String getFutureDeliveryMethod() {
 		return futureDeliveryMethod;
 	}
@@ -47,20 +39,28 @@ public class DeliveryData {
 		this.futureDeliveryMethod = futureDeliveryMethod;
 	}
 
-	public String getFutDelMethDesc() {
-		return futDelMethDesc;
-	}
-
-	public void setFutDelMethDesc(String futDelMethDesc) {
-		this.futDelMethDesc = futDelMethDesc;
-	}
-
 	public String getFutDelMethDate() {
 		return futDelMethDate;
 	}
 
 	public void setFutDelMethDate(String futDelMethDate) {
 		this.futDelMethDate = futDelMethDate;
+	}
+
+	public DeliveryMethodEnums.DeliveryType getDelMethDesc() {
+		return delMethDesc;
+	}
+
+	public void setDelMethDesc(DeliveryMethodEnums.DeliveryType delMethDesc) {
+		this.delMethDesc = delMethDesc;
+	}
+
+	public DeliveryMethodEnums.FutureDeliveryType getFutDelMethDesc() {
+		return futDelMethDesc;
+	}
+
+	public void setFutDelMethDesc(DeliveryMethodEnums.FutureDeliveryType futDelMethDesc) {
+		this.futDelMethDesc = futDelMethDesc;
 	}
 
 	@Override

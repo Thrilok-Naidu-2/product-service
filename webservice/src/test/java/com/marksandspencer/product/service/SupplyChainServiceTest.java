@@ -1,8 +1,8 @@
 package com.marksandspencer.product.service;
 
 
+import com.marksandspencer.product.domain.DeliveryMethodEnums;
 import com.marksandspencer.product.domain.projections.ProductWithDeliveryData;
-import com.marksandspencer.product.exception.NoProductFoundException;
 import com.marksandspencer.product.factory.ProductFactory;
 import com.marksandspencer.product.repository.ProductRepository;
 import com.marksandspencer.product.service.impl.SupplyChainServiceImpl;
@@ -47,18 +47,11 @@ public class SupplyChainServiceTest {
 		assertNotNull(productWithDeliveryData);
 		assertThat(productWithDeliveryData.getProductId(), is("1234"));
 		assertEquals(productWithDeliveryData.getDeliveryData().getDeliveryMethod(), "A");
-		assertEquals(productWithDeliveryData.getDeliveryData().getDelMethDesc(), "Ambient");
+		assertEquals(productWithDeliveryData.getDeliveryData().getDelMethDesc(), DeliveryMethodEnums.DeliveryType.AMBIENT);
 		assertEquals(productWithDeliveryData.getDeliveryData().getFutureDeliveryMethod(), "A");
-		assertEquals(productWithDeliveryData.getDeliveryData().getFutDelMethDesc(), "Ambient");
+		assertEquals(productWithDeliveryData.getDeliveryData().getFutDelMethDesc(), DeliveryMethodEnums.FutureDeliveryType.AMBIENT);
 		assertNotNull(productWithDeliveryData.getDeliveryData().getFutDelMethDate());
 	}
 
-	@Test
-	public void shouldThrowNoProductFoundException() {
-		final String id = ProductFactory.getProduct().getProductId();
-		when(productRepository.findByProductId(id)).thenReturn(null);
-		thrown.expect(NoProductFoundException.class);
-		thrown.expectMessage("deliverydata with id " + id + NOT_FOUND);
-		supplyChainService.getDeliveryDataByProductId(id);
-	}
+
 }

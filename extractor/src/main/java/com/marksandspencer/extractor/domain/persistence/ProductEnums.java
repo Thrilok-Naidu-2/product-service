@@ -108,6 +108,7 @@ public class ProductEnums {
 		SINGLE_ART("SingleArticle"),
 		SALES_SET("SalesSet"),
 		VARIANT_ART("VariantArticle"),
+
 		NOT_DEFINED(ProductEnums.NOT_DEFINED);
 
 		private String value;

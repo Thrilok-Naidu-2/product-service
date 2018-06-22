@@ -24,6 +24,7 @@ import com.marksandspencer.product.domain.wrappers.response.GroupList;
 import com.marksandspencer.product.enums.BomUnitQuantityEnum;
 import com.marksandspencer.product.domain.DeliveryData;
 import com.marksandspencer.product.domain.projections.ProductWithDeliveryData;
+import com.marksandspencer.product.domain.DeliveryMethodEnums;
 
 import org.springframework.data.domain.PageImpl;
 
@@ -275,9 +276,11 @@ public class ProductFactory {
 		product.setProductLife(productLife);
 		final DeliveryData deliveryData = new DeliveryData();
 		deliveryData.setDeliveryMethod("A");
-		deliveryData.setDelMethDesc("Ambient");
+
+		deliveryData.setDelMethDesc(DeliveryMethodEnums.DeliveryType.AMBIENT);
 		deliveryData.setFutureDeliveryMethod("A");
-		deliveryData.setFutDelMethDesc("Ambient");
+		deliveryData.setFutDelMethDesc(DeliveryMethodEnums.FutureDeliveryType.AMBIENT);
+
 		deliveryData.setFutDelMethDate("1987-11-11");
 		product.setDeliveryData(deliveryData);
 		final List<Product.DemandPlanning> demandPlanningList = new ArrayList<>(1);
@@ -495,9 +498,9 @@ public class ProductFactory {
 	private static DeliveryData getDeliveryData() {
 		final DeliveryData deliveryData = new DeliveryData();
 		deliveryData.setDeliveryMethod("A");
-		deliveryData.setDelMethDesc("Ambient");
+		deliveryData.setDelMethDesc(DeliveryMethodEnums.DeliveryType.AMBIENT);
 		deliveryData.setFutureDeliveryMethod("A");
-		deliveryData.setFutDelMethDesc("Ambient");
+		deliveryData.setFutDelMethDesc(DeliveryMethodEnums.FutureDeliveryType.AMBIENT);
 		deliveryData.setFutDelMethDate("1987-11-11");
 		return deliveryData;
 	}
