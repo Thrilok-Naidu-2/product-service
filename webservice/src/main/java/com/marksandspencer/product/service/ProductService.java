@@ -33,7 +33,7 @@ public interface ProductService {
 
 	void deleteByProductId(final String productId);
 
-	Product getProductByBarcodeAndStatus(final String barcode, final String status, final String barcodeType);
+	Product getProductByBarcodeAndStatusAndType(final String barcode, final String status, final String barcodeType);
 
 	Page<ProductListing> searchProductsByParamValueRegex(final String productId, final String productDescription, final String barcode, final String barcodeType, final String stroke, final String colourCode, final String assortmentListType, final String status, final Pageable pageable);
 

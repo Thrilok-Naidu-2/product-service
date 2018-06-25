@@ -534,8 +534,9 @@ public class ProductEnums {
 		upc("upc"),
 		shortCode("shortCode"),
 		ean13("ean13"),
-		ean8("ean8");
-		private String value;
+		ean8("ean8"),
+        empty("");
+        private String value;
 
 		private static final Map<String, Barcodes> CONSTANTS = new HashMap<String, Barcodes>();
 
@@ -559,7 +560,8 @@ public class ProductEnums {
 		@JsonCreator
 		public static Barcodes fromValue(final String value) {
 			final Barcodes constant = CONSTANTS.get(value);
-			if (constant == null) {
+            System.out.println("constant......" + constant);
+            if (constant == null) {
 				throw new IllegalArgumentException(value);
 			} else {
 				return constant;
@@ -573,7 +575,7 @@ public class ProductEnums {
 
 		@Override
 		public String toString() {
-			return value;
+			return this.value;
 		}
 	}
 }
