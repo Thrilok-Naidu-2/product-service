@@ -50,7 +50,6 @@ public class SupplyChainServiceTest {
 		assertEquals(productWithDeliveryData.getDeliveryData().getDelMethDesc(), DeliveryMethodEnums.DeliveryType.AMBIENT);
 		assertEquals(productWithDeliveryData.getDeliveryData().getFutureDeliveryMethod(), "A");
 		assertEquals(productWithDeliveryData.getDeliveryData().getFutDelMethDesc(), DeliveryMethodEnums.FutureDeliveryType.AMBIENT);
-		assertNotNull(productWithDeliveryData.getDeliveryData().getFutDelMethDate());
 	}
 
 

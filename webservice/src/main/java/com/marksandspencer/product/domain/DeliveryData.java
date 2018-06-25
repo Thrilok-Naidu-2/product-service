@@ -2,9 +2,15 @@ package com.marksandspencer.product.domain;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.marksandspencer.utils.json.serializer.CustomLocalDateIsoDeserializer;
+import com.marksandspencer.utils.json.serializer.CustomLocalDateIsoSerializer;
 import org.apache.commons.lang.builder.EqualsBuilder;
 import org.apache.commons.lang.builder.HashCodeBuilder;
 import org.apache.commons.lang.builder.ToStringBuilder;
+
+import java.time.LocalDate;
 
 @JsonInclude(JsonInclude.Include.NON_EMPTY)
 public class DeliveryData {
@@ -21,7 +27,9 @@ public class DeliveryData {
 	private DeliveryMethodEnums.FutureDeliveryType futDelMethDesc;
 
 	@JsonProperty
-	private String futDelMethDate;
+	@JsonSerialize(using = CustomLocalDateIsoSerializer.class)
+	@JsonDeserialize(using = CustomLocalDateIsoDeserializer.class)
+	private LocalDate futDelMethDate;
 
 	public String getDeliveryMethod() {
 		return deliveryMethod;
@@ -39,11 +47,11 @@ public class DeliveryData {
 		this.futureDeliveryMethod = futureDeliveryMethod;
 	}
 
-	public String getFutDelMethDate() {
+	public LocalDate getFutDelMethDate() {
 		return futDelMethDate;
 	}
 
-	public void setFutDelMethDate(String futDelMethDate) {
+	public void setFutDelMethDate(LocalDate futDelMethDate) {
 		this.futDelMethDate = futDelMethDate;
 	}
 

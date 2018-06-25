@@ -18,7 +18,6 @@ public class DeliveryFactory {
 		product.setProductId(DEFAULT_PRODUCT_ID);
 		deliveryData.setDeliveryMethod("A");
 		deliveryData.setDelMethDesc(DeliveryMethodEnums.DeliveryType.AMBIENT);
-		deliveryData.setFutDelMethDate("2018-09-27");
 		deliveryData.setFutDelMethDesc(DeliveryMethodEnums.FutureDeliveryType.AMBIENT);
 		deliveryData.setFutureDeliveryMethod("A");
 		product.setDeliveryData(deliveryData);

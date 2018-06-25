@@ -24,6 +24,7 @@ public class DeliveryData {
 	private DeliveryMethodEnums.FutureDeliveryType futDelMethDesc;
 
 	@JsonProperty
+
 	private LocalDate futDelMethDate;
 
 
