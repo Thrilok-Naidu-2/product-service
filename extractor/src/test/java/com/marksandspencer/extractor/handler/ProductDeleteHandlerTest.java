@@ -4,7 +4,7 @@ import com.marksandspencer.common.service.ChangeTypeEnums;
 import com.marksandspencer.common.service.EventHubService;
 import com.marksandspencer.extractor.domain.persistence.Product;
 import com.marksandspencer.extractor.factory.ProductFactory;
-import com.marksandspencer.extractor.handler.event.ProductUpcDeleteEventHandler;
+import com.marksandspencer.extractor.handler.event.ProductDeleteEventHandler;
 import com.marksandspencer.extractor.repository.ProductRepository;
 import org.junit.Before;
 import org.junit.Test;
@@ -35,7 +35,7 @@ public class ProductDeleteHandlerTest {
 
 	private final ProductDeletionHandler productDeletionHandler = new ProductDeletionHandler();
 
-	private final ProductUpcDeleteEventHandler productUpcDeleteEventHandler = new ProductUpcDeleteEventHandler();
+	private final ProductDeleteEventHandler productDeleteEventHandler = new ProductDeleteEventHandler();
 
 	private static final String PRODUCT_UPC_DELETE_EVENT = "ProductUpcDeleted";
 
@@ -48,25 +48,25 @@ public class ProductDeleteHandlerTest {
 	@Before
 	public void before() {
 		productDeletionHandler.setProductRepository(productRepository);
-		productDeletionHandler.setProductUpcDeleteEventHandler(productUpcDeleteEventHandler);
-		productUpcDeleteEventHandler.setEventHubService(eventHubService);
+		productDeletionHandler.setProductDeleteEventHandler(productDeleteEventHandler);
+		productDeleteEventHandler.setEventHubService(eventHubService);
 		setField(productDeletionHandler, SEND_EVENTS_FLAG, true);
-		setField(productUpcDeleteEventHandler, SEND_DELETE_EVENTS, true);
+		setField(productDeleteEventHandler, SEND_DELETE_EVENTS, true);
 		when(productRepository.findByProductId(PRODUCT.getProductId())).thenReturn(PRODUCT);
 	}
 
 	@Test
 	public void testHandlerIfProductUpcIsRemovedAndEventIsEmitted() throws Exception {
-		setField(productUpcDeleteEventHandler, BASE_URL, URL);
-		productDeletionHandler.createUPCDeleteEvent(PRODUCT_UPC_REMOVED);
+		setField(productDeleteEventHandler, BASE_URL, URL);
+		productDeletionHandler.createDeleteEvent(PRODUCT_UPC_REMOVED, PRODUCT_UPC_DELETE_EVENT);
 
 		verify(eventHubService, times(1)).sendEvent(anyObject(), eq(PRODUCT_UPC_DELETE_EVENT), eq(ChangeTypeEnums.DELETE));
 	}
 
 	@Test
 	public void testHandlerIfProductDeletedAndEventIsEmitted() throws Exception {
-		setField(productUpcDeleteEventHandler, BASE_URL, URL);
-		productDeletionHandler.createDeleteEvent(PRODUCT_UPC_DELETED);
+		setField(productDeleteEventHandler, BASE_URL, URL);
+		productDeletionHandler.createDeleteEvent(PRODUCT_UPC_DELETED, PRODUCT_DELETE_EVENT);
 
 		verify(eventHubService, times(1)).sendEvent(anyObject(), eq(PRODUCT_DELETE_EVENT), eq(ChangeTypeEnums.DELETE));
 	}

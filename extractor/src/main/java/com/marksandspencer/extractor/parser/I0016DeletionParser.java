@@ -62,7 +62,7 @@ public class I0016DeletionParser {
     }
 
     private boolean isArticleUpcRemovedAndNotInDeletedStatus(final I0016Message.Article article) {
-        return ParserUtils.articleHasUpcBarcode(article) && !ParserUtils.articleShouldBeDeletedByStatus(article);
+        return !ParserUtils.articleHasUpcBarcode(article) && !ParserUtils.articleShouldBeDeletedByStatus(article);
     }
 
     private Product parseArticleToDelete(final I0016Message message, final I0016Message.Article article) {

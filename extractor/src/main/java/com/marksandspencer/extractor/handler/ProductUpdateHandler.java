@@ -2,7 +2,6 @@ package com.marksandspencer.extractor.handler;
 
 import com.marksandspencer.extractor.domain.kafka.I0016Message;
 import com.marksandspencer.extractor.domain.persistence.Product;
-import com.marksandspencer.extractor.handler.event.ProductUpcDeleteEventHandler;
 import com.marksandspencer.extractor.handler.event.ProductUpdateEventHandler;
 import com.marksandspencer.extractor.logging.ProductLoggingConstants;
 import com.marksandspencer.extractor.parser.I0016UpdateParser;

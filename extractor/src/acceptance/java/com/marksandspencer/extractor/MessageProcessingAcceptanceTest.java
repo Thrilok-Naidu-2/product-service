@@ -88,8 +88,6 @@ public class MessageProcessingAcceptanceTest {
 
     private static final String FILE_NAME_STATUS_05 = "sample-product-status-05.xml";
 
-    private static final String FILE_NAME_STATUS_07_UPC_REMOVED = "sample-product-status-07-no-upc.xml";
-
     private static final String FILE_NAME_SUSPENDED_DATE = "sample-product-suspendedDate.xml";
 
     private static final String FILE_NAME_MISSING_AUDIT_PARAMS = "sample-product-missing-audit-params.xml";
@@ -305,13 +303,12 @@ public class MessageProcessingAcceptanceTest {
     }
 
     @Test
-    public void shouldSendUpcDeleteUpdateEvent() throws InterruptedException {
-        addMessageFromFile(FILE_NAME_STATUS_04);
-        addMessageFromFile(FILE_NAME_STATUS_07_UPC_REMOVED);
+    public void shouldSendUpcDeleteEvent() throws InterruptedException {
+        addMessageFromFile(FILE_NAME_PRODUCT);
+        addMessageFromFile(FILE_NAME_PRODUCT_NO_INTL_ARTICLE_NO);
 
         processMessagesIntoProducts();
 
-        assertNumberOfRepositoryUpdates(1);
         try {
             verify(eventHubService).sendEvent(anyObject(), eq(PRODUCT_UPC_DELETE_EVENT), eq(ChangeTypeEnums.DELETE));
         } catch (Exception e) {
@@ -326,7 +323,6 @@ public class MessageProcessingAcceptanceTest {
 
         processMessagesIntoProducts();
 
-        assertNumberOfRepositoryDeletions(1);
         try {
             verify(eventHubService).sendEvent(anyObject(), eq(PRODUCT_DELETE_EVENT), eq(ChangeTypeEnums.DELETE));
         } catch (Exception e) {

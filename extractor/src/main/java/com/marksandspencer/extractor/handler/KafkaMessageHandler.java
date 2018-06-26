@@ -96,7 +96,7 @@ public class KafkaMessageHandler {
     }
 
     private boolean shouldProcessDeletion(List<I0016Message.Article> articles) {
-        return articles.stream().anyMatch(art -> !ParserUtils.articleShouldBeSavedByCreationStatus(art));
+        return articles.stream().anyMatch(art -> (!ParserUtils.articleShouldBeSavedByCreationStatus(art) || !ParserUtils.articleHasUpcBarcode(art)));
     }
 
     private boolean productIsOlderOrSameAsArticle(final Product product, final I0016Message message) {

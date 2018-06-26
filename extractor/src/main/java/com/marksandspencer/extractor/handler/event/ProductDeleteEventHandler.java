@@ -24,8 +24,6 @@ public class ProductDeleteEventHandler {
 
 	private static final String UPC = "UPC";
 
-	private static final String PRODUCT_DELETE_EVENT = "ProductDeleted";
-
 	private static final String pathToResource = "/api/products/";
 
 	private static final String pathToProduct = "id/";
@@ -41,11 +39,12 @@ public class ProductDeleteEventHandler {
 	@Autowired
 	private EventHubService eventHubService;
 
-	public void process(final Product existingProduct) {
+	public void process(final Product product, final Product existingProduct, final String eventType) {
+
 		Map<String, String> changedAttributesMap = new HashMap<>();
-		if (sendDeleteEvents && existingProduct.getBarcodes() != null && existingProduct.getBarcodes().containsKey(ProductEnums.BarcodeType.UPC)) {
+		if (sendDeleteEvents && existingProduct.getBarcodes() != null && existingProduct.getBarcodes().containsKey(ProductEnums.BarcodeType.UPC) && (product.getBarcodes() == null || !product.getBarcodes().containsKey(ProductEnums.BarcodeType.UPC))) {
 			changedAttributesMap.put(UPC, existingProduct.getBarcodes().get(ProductEnums.BarcodeType.UPC));
-			emitDeleteEvent(buildDeleteEvent(existingProduct, changedAttributesMap));
+			emitDeleteEvent(buildDeleteEvent(product, changedAttributesMap), eventType);
 		}
 	}
 
@@ -66,10 +65,10 @@ public class ProductDeleteEventHandler {
 		return eventMetaData;
 	}
 
-	protected void emitDeleteEvent(final EventMetaData eventMetaData) {
+	protected void emitDeleteEvent(final EventMetaData eventMetaData, String eventType) {
 
 		try {
-			eventHubService.sendEvent(eventMetaData, PRODUCT_DELETE_EVENT, ChangeTypeEnums.DELETE);
+			eventHubService.sendEvent(eventMetaData, eventType, ChangeTypeEnums.DELETE);
 		} catch (Exception e) {
 			logger.error("Error Thrown in Event Hub " + e.getMessage());
 		}

@@ -3,7 +3,6 @@ package com.marksandspencer.extractor.handler;
 import com.marksandspencer.extractor.domain.kafka.I0016Message;
 import com.marksandspencer.extractor.domain.persistence.Product;
 import com.marksandspencer.extractor.handler.event.ProductDeleteEventHandler;
-import com.marksandspencer.extractor.handler.event.ProductUpcDeleteEventHandler;
 import com.marksandspencer.extractor.parser.I0016DeletionParser;
 import com.marksandspencer.extractor.repository.ProductRepository;
 import org.slf4j.Logger;
@@ -36,14 +35,14 @@ public class ProductDeletionHandler {
     private ProductRepository productRepository;
 
     @Autowired
-    private ProductUpcDeleteEventHandler productUpcDeleteEventHandler;
+    private ProductDeleteEventHandler productDeleteEventHandler;
 
     private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
     public void processMessage(final I0016Message message) {
+        processMessageToEmitDeleteEvents(message);
         List<String> ids = getDeletionIdsFromI0016Message(message);
         deleteProducts(ids);
-        processMessageToEmitDeleteEvents(message);
     }
 
     private List<String> getDeletionIdsFromI0016Message(final I0016Message message) {
@@ -78,18 +77,15 @@ public class ProductDeletionHandler {
     private void processMessageToEmitDeleteEvents(final I0016Message message) {
         List<Product> deletedProducts = i0016DeletionParser.parseMessageForDeletedProducts(message);
         List<Product> upcDeletedProducts = i0016DeletionParser.parseMessageForUpcDeletedProducts(message);
-        deletedProducts.forEach(this::createDeleteEvent);
-        upcDeletedProducts.forEach(this::createUPCDeleteEvent);
+        deletedProducts.forEach(product -> createDeleteEvent(product, PRODUCT_DELETE_EVENT));
+        upcDeletedProducts.forEach(product -> createDeleteEvent(product, PRODUCT_UPC_DELETE_EVENT));
     }
 
-    public void createDeleteEvent(final Product product) {
+    public void createDeleteEvent(final Product product, String eventType) {
         final Product existingProduct = getExistingProduct(product.getProductId());
-        productUpcDeleteEventHandler.process(product, existingProduct, PRODUCT_DELETE_EVENT);
-    }
-
-    public void createUPCDeleteEvent(final Product product) {
-        final Product existingProduct = getExistingProduct(product.getProductId());
-        productUpcDeleteEventHandler.process(product, existingProduct, PRODUCT_UPC_DELETE_EVENT);
+        if (product != null && existingProduct != null) {
+            productDeleteEventHandler.process(product, existingProduct, eventType);
+        }
     }
 
     private Product getExistingProduct(final String productId) {
@@ -104,12 +100,12 @@ public class ProductDeletionHandler {
         this.productRepository = productRepository;
     }
 
-    public ProductUpcDeleteEventHandler getProductUpcDeleteEventHandler() {
-        return productUpcDeleteEventHandler;
+    public ProductDeleteEventHandler getProductDeleteEventHandler() {
+        return productDeleteEventHandler;
     }
 
-    public void setProductUpcDeleteEventHandler(final ProductUpcDeleteEventHandler productUpcDeleteEventHandler) {
-        this.productUpcDeleteEventHandler = productUpcDeleteEventHandler;
+    public void setProductDeleteEventHandler(final ProductDeleteEventHandler productDeleteEventHandler) {
+        this.productDeleteEventHandler = productDeleteEventHandler;
     }
 
 }
