@@ -5,7 +5,6 @@ import com.github.fge.jackson.JsonLoader;
 import com.marksandspencer.product.configuration.ProductConfig;
 import com.marksandspencer.product.configuration.UserConfig;
 import com.marksandspencer.product.domain.Product;
-import com.marksandspencer.product.domain.projections.ProductWithDeliveryData;
 import com.marksandspencer.product.factory.ProductFactory;
 import com.marksandspencer.product.repository.ProductRepository;
 import io.restassured.RestAssured;
@@ -55,6 +54,8 @@ public class DownstreamIntegrationTest {
 	private static final String DETAILS_PATH = "details/";
 
 	private static final String DELIVERY_PATH = "context/supplychain/id/";
+
+	private static final String DELIVERY_DATA_LIST_PATH = "context/supplychain/ids";
 
 	private static final String ITEM_PATH = DETAILS_PATH + "item/";
 
@@ -106,7 +107,9 @@ public class DownstreamIntegrationTest {
 
 	private static final String CONTRACT_RAML_RESPONSES_GET_PRODUCTS_200_SCHEMA_JSON = CONTRACT_RAML_RESPONSES_PATH + "get-products-200.schema.json";
 
-	private static final String CONTRACT_RAML_RESPONSES_GET_DELIVERY_200_SCHEMA_JSON = CONTRACT_RAML_RESPONSES_PATH + "get-deliverydata-200.schema.json";
+	private static final String CONTRACT_RAML_RESPONSES_GET_DELIVERY__DATA_200_SCHEMA_JSON = CONTRACT_RAML_RESPONSES_PATH + "get-deliverydata-200.schema.json";
+
+    private static final String CONTRACT_RAML_RESPONSES_GET_DELIVERY_DATA_LIST_200_SCHEMA_JSON = CONTRACT_RAML_RESPONSES_PATH + "get-deliverydatalist-200.schema.json";
 
 	private static final String CONTRACT_RAML_RESPONSES_POST_ITEM_IDS_GROUPED_PRODUCTS_SCHEMA_JSON = CONTRACT_RAML_RESPONSES_PATH + "group-200.schema.json";
 
@@ -153,6 +156,7 @@ public class DownstreamIntegrationTest {
 
 	@Autowired
 	private MongoTemplate mongoTemplate;
+
 	@LocalServerPort
 	private int port;
 
@@ -202,8 +206,23 @@ public class DownstreamIntegrationTest {
 
 				.then()
 				.statusCode(200)
-				.body(matchesJsonSchemaInClasspath("contract/raml/responses/get-deliverydata-200.schema.json"));
+				.body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_DELIVERY__DATA_200_SCHEMA_JSON));
 	}
+
+	@Test
+	public void getDeliveryDataListByProductIds() {
+        given()
+                .config(relaxedValidationConfig)
+                .contentType(ContentType.JSON)
+                .body(getInputAsProductId(PRODUCT_ID))
+                .when()
+                .post(path + V1 + DELIVERY_DATA_LIST_PATH)
+                .then()
+                .statusCode(200)
+                .body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_DELIVERY_DATA_LIST_200_SCHEMA_JSON))
+                .body(MATCHER_COUNT_PRODUCTS_FROM_LIST_JSON, equalTo(1))
+                .body(PRODUCT_ID_PATH, equalTo(PRODUCT_ID));
+    }
 
 	@Test
 	public void getsProducts() {

@@ -21,6 +21,7 @@ import com.marksandspencer.product.domain.Hierarchies;
 import com.marksandspencer.product.domain.Tax;
 import com.marksandspencer.product.domain.projections.ProductWithBom;
 import com.marksandspencer.product.domain.wrappers.response.GroupList;
+import com.marksandspencer.product.domain.wrappers.response.ProductWithDeliveryDataList;
 import com.marksandspencer.product.enums.BomUnitQuantityEnum;
 import com.marksandspencer.product.domain.DeliveryData;
 import com.marksandspencer.product.domain.projections.ProductWithDeliveryData;
@@ -502,7 +503,17 @@ public class ProductFactory {
 		deliveryData.setDelMethDesc(DeliveryMethodEnums.DeliveryType.AMBIENT);
 		deliveryData.setFutureDeliveryMethod("A");
 		deliveryData.setFutDelMethDesc(DeliveryMethodEnums.FutureDeliveryType.AMBIENT);
+		deliveryData.setFutDelMethDate(LocalDate.parse("2099-01-20"));
 		return deliveryData;
+	}
+
+	public static ProductWithDeliveryDataList getProductWithDeliveryDataList() {
+	    final ProductWithDeliveryData deliveryDataOne = new ProductWithDeliveryData(DEFAULT_PRODUCT_ID, getDeliveryData());
+	    final ProductWithDeliveryData deliveryDataTwo = new ProductWithDeliveryData(DEFAULT_PRODUCT_ID_2, getDeliveryData());
+        final List<ProductWithDeliveryData> deliveryDataList = new ArrayList<>(2);
+        deliveryDataList.add(deliveryDataOne);
+        deliveryDataList.add(deliveryDataTwo);
+        return new ProductWithDeliveryDataList(deliveryDataList);
 	}
 
 }

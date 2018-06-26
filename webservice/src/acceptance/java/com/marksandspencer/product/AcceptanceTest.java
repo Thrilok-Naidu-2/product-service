@@ -60,6 +60,8 @@ public class AcceptanceTest {
 
 	private String getDeliveryDataPath = "context/supplychain/id/";
 
+	private String getDeliveryDataListPath = "context/supplychain/ids";
+
 	@MockBean(name = "productService")
 	private ProductService mockProductService;
 
@@ -110,6 +112,22 @@ public class AcceptanceTest {
 				.get(path).then().statusCode(HttpStatus.SC_OK).body("productId", equalTo(productId));
 		verify(mockSupplyChainService, times(1)).getDeliveryDataByProductId(anyString());
 	}
+
+	@Test
+	public void shouldGetDeliveryDataList() {
+	    final String path = baseUrl + port + productServiceUri + getDeliveryDataListPath;
+	    when(mockSupplyChainService.getDeliveryDataListByProductIds(productIds))
+                .thenReturn(ProductFactory.getProductWithDeliveryDataList().getDeliveryDataList());
+	    given().config(relaxedValidationConfig).contentType(ContentType.JSON).body("{\"productId\":[\""
+                + productId
+                + "\",\""
+                + productId2
+                + "\"]"
+                + "\n}")
+                .post(path).then().statusCode(HttpStatus.SC_OK)
+                .body("products.productId", equalTo(Arrays.asList(productId, productId2)));
+        verify(mockSupplyChainService, times(1)).getDeliveryDataListByProductIds(anyList());
+    }
 
 	@Test
 	public void shouldGetProduct() {

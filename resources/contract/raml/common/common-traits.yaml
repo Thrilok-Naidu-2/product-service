@@ -151,7 +151,7 @@ with-nocontent-product-json:
               example: |
                 {
                   "status": "pending",
-                  "product": "https://fl3x.io/order/api/1/orders"
+                  "product": "https://fl3x.io/order/api/1/orders",
                   "until": "2015-10-13T01:01:01"  
                 }
 with-common-put-response-json:
