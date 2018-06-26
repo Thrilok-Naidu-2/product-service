@@ -1,6 +1,5 @@
 package com.marksandspencer.product.factory;
 
-
 import com.marksandspencer.product.domain.BillOfMaterial;
 import com.marksandspencer.product.domain.Product;
 import com.marksandspencer.product.domain.ProductDescription;
@@ -23,6 +22,10 @@ import com.marksandspencer.product.domain.Tax;
 import com.marksandspencer.product.domain.projections.ProductWithBom;
 import com.marksandspencer.product.domain.wrappers.response.GroupList;
 import com.marksandspencer.product.enums.BomUnitQuantityEnum;
+import com.marksandspencer.product.domain.DeliveryData;
+import com.marksandspencer.product.domain.projections.ProductWithDeliveryData;
+import com.marksandspencer.product.domain.DeliveryMethodEnums;
+
 import org.springframework.data.domain.PageImpl;
 
 import java.time.Instant;
@@ -271,6 +274,16 @@ public class ProductFactory {
 		productLife.setTotalShelfLife("0");
 		productLife.setPeriodIndicator(ProductEnums.PeriodIndicatorEnum.M);
 		product.setProductLife(productLife);
+		final DeliveryData deliveryData = new DeliveryData();
+		deliveryData.setDeliveryMethod("A");
+
+		deliveryData.setDelMethDesc(DeliveryMethodEnums.DeliveryType.AMBIENT);
+		deliveryData.setFutureDeliveryMethod("A");
+		deliveryData.setFutDelMethDesc(DeliveryMethodEnums.FutureDeliveryType.AMBIENT);
+
+		deliveryData.setFutDelMethDate(LocalDate.of(2016, Month.SEPTEMBER, 27));
+
+		product.setDeliveryData(deliveryData);
 		final List<Product.DemandPlanning> demandPlanningList = new ArrayList<>(1);
 		Product.DemandPlanning demandPlanning = new Product.DemandPlanning();
 		demandPlanning.setCountry("IE");
@@ -477,6 +490,19 @@ public class ProductFactory {
 		billOfMaterialList.add(billOfMaterial_1);
 		billOfMaterialList.add(billOfMaterial_2);
 		return billOfMaterialList;
+	}
+
+	public static ProductWithDeliveryData getProductWithDeliveryData() {
+		return new ProductWithDeliveryData(DEFAULT_PRODUCT_ID, getDeliveryData());
+	}
+
+	private static DeliveryData getDeliveryData() {
+		final DeliveryData deliveryData = new DeliveryData();
+		deliveryData.setDeliveryMethod("A");
+		deliveryData.setDelMethDesc(DeliveryMethodEnums.DeliveryType.AMBIENT);
+		deliveryData.setFutureDeliveryMethod("A");
+		deliveryData.setFutDelMethDesc(DeliveryMethodEnums.FutureDeliveryType.AMBIENT);
+		return deliveryData;
 	}
 
 }

@@ -1,0 +1,92 @@
+{
+  "$schema": "http://json-schema.org/draft-06/schema#",
+  "definitions": {
+    "product": {
+      "definitions": {
+        "productId": {
+          "type": "string",
+          "description": "Unique identifier of the physical product in the units that stock is accounted for and demand calculated. In MnS a product ID can only have have one TradeItemFormat (i.e. EA, KG) Mapping I0016/ArticleHeader/Article/ArticleNo",
+          "maxLength": 18
+        },
+        "deliveryMethod": {
+          "description": "Defines the future delivery method for foods, which is active on the deliveryMethod data. This is tactical and will be reworked when a SupplyOrder domain is ready. Mapped from I0016/ArticleHeader/Article/StorageConditions",
+          "type": "string",
+          "enum": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "F",
+            "G",
+            "H",
+            "L",
+            "R",
+            "S",
+            "T",
+            "W",
+            "X",
+            "Y",
+            "ND"
+          ]
+        },
+        "delMethDesc": {
+          "description": "static mapping to the deliveryMethod A = AMBIENT,B = REPLENISHMENT 2, C = COLD CHAIN, D = DIRECT VIA DEPOT 2, F = FROZEN, G = HORT AMBIENT, H = DIRECT VIA DEPOT, L = LONG LIFE AMBIENT, R = REPLENISHMENT, S = PICK AND PACK, T = ENGLISH MILK, W = LONG LIFE AMBIENT 2, X = AMBIENT ORDERING, Y = COLD CHAIN ORDERING, ND = NOT DEFINED",
+          "type": "string",
+          "enum": [
+            "Ambient",
+            "Replenishment2",
+            "ColdChain",
+            "DirectViaDepot2",
+            "Frozen",
+            "HortAmbient",
+            "DirectViaDepot",
+            "LongLifeAmbient",
+            "Replenishment",
+            "PickAndPack",
+            "EnglishMilk",
+            "LongLifeAmbient2",
+            "AmbientOrdering",
+            "ColdChainOrdering",
+            "NotDefined"
+          ]
+        },
+        "futDelMethDate": {
+          "description": "Date at which the future Delivery Method becomes active. Mapped from I0016/ArticleHeader/Article/DeliveryMethodStartDate",
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-1][0-9]-[0-3][0-9]"
+        }
+      }
+    }
+  },
+  "properties": {
+    "product": {
+      "type": "object",
+      "properties": {
+        "productId": {
+          "$ref": "#/definitions/product/definitions/productId"
+        },
+        "deliveryMethod": {
+          "$ref": "#/definitions/product/definitions/deliveryMethod"
+        },
+        "delMethDesc": {
+          "$ref": "#/definitions/product/definitions/delMethDesc"
+        },
+        "futureDeliveryMethod": {
+          "$ref": "#/definitions/product/definitions/deliveryMethod"
+        },
+        "futDelMethDesc": {
+          "$ref": "#/definitions/product/definitions/delMethDesc"
+        },
+        "futDelMethDate": {
+          "$ref": "#/definitions/product/definitions/futDelMethDate"
+        }
+      },
+      "required": [
+        "productId",
+        "deliveryMethod",
+        "delMethDesc"
+      ]
+    }
+  },
+  "type": "object"
+}

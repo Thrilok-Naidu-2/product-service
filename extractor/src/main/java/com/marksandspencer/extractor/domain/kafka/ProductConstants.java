@@ -1,5 +1,6 @@
 package com.marksandspencer.extractor.domain.kafka;
 
+import com.marksandspencer.extractor.domain.persistence.DeliveryMethodEnums;
 import com.marksandspencer.extractor.domain.persistence.ProductEnums;
 import com.marksandspencer.extractor.domain.persistence.ProductGroups;
 import com.marksandspencer.extractor.domain.persistence.StoreDisplaySales;
@@ -44,7 +45,46 @@ public class ProductConstants {
 
     public static final String HOSP_STK_MOVE_TYPE_CODE_MANUAL = "G";
 
+    public static final Map<String, DeliveryMethodEnums.DeliveryType> deliveryMethodDescMap;
+
+    public static final Map<String, DeliveryMethodEnums.FutureDeliveryType> futureDeliveryMethodDescMap;
+
 	static {
+        final Map<String, DeliveryMethodEnums.FutureDeliveryType> futureDeliveryMethodDesc = new HashMap<>();
+        futureDeliveryMethodDesc.put("A", DeliveryMethodEnums.FutureDeliveryType.AMBIENT);
+        futureDeliveryMethodDesc.put("B", DeliveryMethodEnums.FutureDeliveryType.REPLENISHMENT2);
+        futureDeliveryMethodDesc.put("C", DeliveryMethodEnums.FutureDeliveryType.COLDCHAIN);
+        futureDeliveryMethodDesc.put("D", DeliveryMethodEnums.FutureDeliveryType.DIRECTVIADEPOT2);
+        futureDeliveryMethodDesc.put("F", DeliveryMethodEnums.FutureDeliveryType.FROZEN);
+        futureDeliveryMethodDesc.put("G", DeliveryMethodEnums.FutureDeliveryType.HORTAMBIENT);
+        futureDeliveryMethodDesc.put("H", DeliveryMethodEnums.FutureDeliveryType.DIRECTVIADEPOT);
+        futureDeliveryMethodDesc.put("L", DeliveryMethodEnums.FutureDeliveryType.LONGLIFEAMBIENT);
+        futureDeliveryMethodDesc.put("R", DeliveryMethodEnums.FutureDeliveryType.REPLENISHMENT);
+        futureDeliveryMethodDesc.put("S", DeliveryMethodEnums.FutureDeliveryType.PICKANDPACK);
+        futureDeliveryMethodDesc.put("T", DeliveryMethodEnums.FutureDeliveryType.ENGLISHMILK);
+        futureDeliveryMethodDesc.put("W", DeliveryMethodEnums.FutureDeliveryType.LONGLIFEAMBIENT2);
+        futureDeliveryMethodDesc.put("X", DeliveryMethodEnums.FutureDeliveryType.AMBIENTORDERING);
+        futureDeliveryMethodDesc.put("Y", DeliveryMethodEnums.FutureDeliveryType.COLDCHAINORDERING);
+        futureDeliveryMethodDesc.put("ND", DeliveryMethodEnums.FutureDeliveryType.NOT_DEFINED);
+        futureDeliveryMethodDescMap = Collections.unmodifiableMap(futureDeliveryMethodDesc);
+
+        final Map<String, DeliveryMethodEnums.DeliveryType> deliveryMethodDesc = new HashMap<>();
+        deliveryMethodDesc.put("A", DeliveryMethodEnums.DeliveryType.AMBIENT);
+        deliveryMethodDesc.put("B", DeliveryMethodEnums.DeliveryType.REPLENISHMENT2);
+        deliveryMethodDesc.put("C", DeliveryMethodEnums.DeliveryType.COLDCHAIN);
+        deliveryMethodDesc.put("D", DeliveryMethodEnums.DeliveryType.DIRECTVIADEPOT2);
+        deliveryMethodDesc.put("F", DeliveryMethodEnums.DeliveryType.FROZEN);
+        deliveryMethodDesc.put("G", DeliveryMethodEnums.DeliveryType.HORTAMBIENT);
+        deliveryMethodDesc.put("H", DeliveryMethodEnums.DeliveryType.DIRECTVIADEPOT);
+        deliveryMethodDesc.put("L", DeliveryMethodEnums.DeliveryType.LONGLIFEAMBIENT);
+        deliveryMethodDesc.put("R", DeliveryMethodEnums.DeliveryType.REPLENISHMENT);
+        deliveryMethodDesc.put("S", DeliveryMethodEnums.DeliveryType.PICKANDPACK);
+        deliveryMethodDesc.put("T", DeliveryMethodEnums.DeliveryType.ENGLISHMILK);
+        deliveryMethodDesc.put("W", DeliveryMethodEnums.DeliveryType.LONGLIFEAMBIENT2);
+        deliveryMethodDesc.put("X", DeliveryMethodEnums.DeliveryType.AMBIENTORDERING);
+        deliveryMethodDesc.put("Y", DeliveryMethodEnums.DeliveryType.COLDCHAINORDERING);
+        deliveryMethodDesc.put("ND", DeliveryMethodEnums.DeliveryType.NOT_DEFINED);
+        deliveryMethodDescMap = Collections.unmodifiableMap(deliveryMethodDesc);
 
         final Map<String, ProductEnums.ProductCategory> productCategories = new HashMap<String, ProductEnums.ProductCategory>();
         productCategories.put("00", ProductEnums.ProductCategory.SINGLE_ART);

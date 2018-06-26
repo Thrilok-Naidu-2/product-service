@@ -1,0 +1,6 @@
+{
+  "$schema": "http://json-schema.org/draft-06/schema#",
+  "description": "if no Delivery Method is found then the appropriate HTTP response should be sent (204)",
+  "type": "object",
+  "$ref": "../responses/product-deliverydata.schema.json#/properties/product"
+}

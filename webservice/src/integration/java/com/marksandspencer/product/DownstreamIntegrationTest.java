@@ -5,6 +5,7 @@ import com.github.fge.jackson.JsonLoader;
 import com.marksandspencer.product.configuration.ProductConfig;
 import com.marksandspencer.product.configuration.UserConfig;
 import com.marksandspencer.product.domain.Product;
+import com.marksandspencer.product.domain.projections.ProductWithDeliveryData;
 import com.marksandspencer.product.factory.ProductFactory;
 import com.marksandspencer.product.repository.ProductRepository;
 import io.restassured.RestAssured;
@@ -52,6 +53,8 @@ public class DownstreamIntegrationTest {
 	private static final String PRODUCT_PATH = "id/";
 
 	private static final String DETAILS_PATH = "details/";
+
+	private static final String DELIVERY_PATH = "context/supplychain/id/";
 
 	private static final String ITEM_PATH = DETAILS_PATH + "item/";
 
@@ -103,6 +106,8 @@ public class DownstreamIntegrationTest {
 
 	private static final String CONTRACT_RAML_RESPONSES_GET_PRODUCTS_200_SCHEMA_JSON = CONTRACT_RAML_RESPONSES_PATH + "get-products-200.schema.json";
 
+	private static final String CONTRACT_RAML_RESPONSES_GET_DELIVERY_200_SCHEMA_JSON = CONTRACT_RAML_RESPONSES_PATH + "get-deliverydata-200.schema.json";
+
 	private static final String CONTRACT_RAML_RESPONSES_POST_ITEM_IDS_GROUPED_PRODUCTS_SCHEMA_JSON = CONTRACT_RAML_RESPONSES_PATH + "group-200.schema.json";
 
 	private static final String STROKE = "100";
@@ -148,7 +153,6 @@ public class DownstreamIntegrationTest {
 
 	@Autowired
 	private MongoTemplate mongoTemplate;
-
 	@LocalServerPort
 	private int port;
 
@@ -158,7 +162,7 @@ public class DownstreamIntegrationTest {
 
 	private List<Product> newlyCreatedProducts;
 
-	private Product testService = buildTestService();
+	private Product testData = buildTestService();
 
 	private Product buildTestService() {
 		return ProductFactory.getProduct();
@@ -177,8 +181,8 @@ public class DownstreamIntegrationTest {
 		newlyCreatedProducts = new ArrayList<>();
 
 		initialData = (int) productRepository.count();
-		productRepository.save(testService);
-		newlyCreatedProducts.add(testService);
+		productRepository.save(testData);
+		newlyCreatedProducts.add(testData);
 		mongoTemplate.updateMulti(query(where("_id").is("1234")), update("outletProduct", "N"), Product.class);
 	}
 
@@ -187,6 +191,18 @@ public class DownstreamIntegrationTest {
 		if (newlyCreatedProducts != null && newlyCreatedProducts.size() > 0) {
 			productRepository.delete(newlyCreatedProducts);
 		}
+	}
+
+	@Test
+	public void getsDeliveryTypeByProductId() {
+		given()
+				.config(relaxedValidationConfig)
+				.when()
+				.get(path + V1 + DELIVERY_PATH + testData.getProductId())
+
+				.then()
+				.statusCode(200)
+				.body(matchesJsonSchemaInClasspath("contract/raml/responses/get-deliverydata-200.schema.json"));
 	}
 
 	@Test
@@ -205,7 +221,7 @@ public class DownstreamIntegrationTest {
 		given()
 				.config(relaxedValidationConfig)
 		.when()
-				.get(path + V1 + PRODUCT_PATH + testService.getProductId())
+				.get(path + V1 + PRODUCT_PATH + testData.getProductId())
 		.then()
 				.statusCode(200)
 				.body(matchesJsonSchemaInClasspath("contract/raml/responses/get-product-200.schema.json"));

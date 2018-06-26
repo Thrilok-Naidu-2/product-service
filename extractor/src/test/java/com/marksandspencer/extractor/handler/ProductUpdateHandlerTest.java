@@ -18,6 +18,7 @@ import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.springframework.test.util.ReflectionTestUtils.setField;
 
+
 public class ProductUpdateHandlerTest {
 
 	private static final String BASE_URL = "baseUrl";
@@ -72,4 +73,15 @@ public class ProductUpdateHandlerTest {
 		verify(eventHubService, never()).sendEvent(anyObject(), anyString(), anyObject());
 		verify(productRepository, never()).save(PRODUCT_UPDATED);
 	}
+
+    @Test
+    public void testHandlerIfNoEventIsEmittedWhenValuesAreInsertedInitially() throws Exception {
+        setField(productUpdateEventHandler, BASE_URL, URL);
+        productUpdateHandler.saveProduct(PRODUCT, null);
+
+        verify(eventHubService , never()).sendEvent(anyObject(), anyString(), anyObject());
+        verify(productRepository , times(1)).save(PRODUCT);
+    }
+
+
 }

@@ -1,6 +1,7 @@
 package com.marksandspencer.dataextract.service;
 
 import com.marksandspencer.blob.service.BlobManager;
+import com.marksandspencer.dataextract.configuration.Constant;
 import com.marksandspencer.dataextract.domain.Product;
 import com.marksandspencer.dataextract.exception.NoExtractCreatedException;
 import com.marksandspencer.dataextract.helper.ExtractUtility;
@@ -29,7 +30,7 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 @RunWith(MockitoJUnitRunner.class)
-public class AsyncExtractorTest {
+public class ProductAsyncExtractorTest {
 
     private static final String JSON_FILE_PATH = "jsonFilePath";
 
@@ -48,7 +49,7 @@ public class AsyncExtractorTest {
     @Mock
     private DataExtractStatusHelper statusHelper;
 
-    private AsyncExtractor asyncExtractor;
+    private ProductAsyncExtractor asyncExtractor;
 
     private List<Product> products;
 
@@ -59,7 +60,7 @@ public class AsyncExtractorTest {
     @Before
     public void setup() {
         products = asList(ProductFactory.getDefaultProduct());
-        asyncExtractor = new AsyncExtractor(productRepository, blobManagerJson, blobManagerZipped, extractUtility, statusHelper);
+        asyncExtractor = new ProductAsyncExtractor(productRepository, blobManagerJson, blobManagerZipped, extractUtility, statusHelper);
     }
 
     @Test
@@ -72,7 +73,7 @@ public class AsyncExtractorTest {
         final InOrder inOrder = inOrder(blobManagerJson, statusHelper);
 
         inOrder.verify(blobManagerJson, times(1)).uploadFileAndWaitForCompletion(JSON_FILE_PATH , WAITING_TIME_MS , SLEEPING_TIME_MS);
-        inOrder.verify(statusHelper, times(1)).setExtractionStatus(COMPLETED);
+        inOrder.verify(statusHelper, times(1)).setExtractionStatus(COMPLETED, Constant.EXTRACT_NAME);
     }
 
     @Test
@@ -87,7 +88,7 @@ public class AsyncExtractorTest {
         }
 
         verify(blobManagerJson, never()).uploadFileAndWaitForCompletion(anyString() , anyInt() , anyInt());
-        verify(statusHelper, times(1)).setExtractionStatus(FAILED);
+        verify(statusHelper, times(1)).setExtractionStatus(FAILED, Constant.EXTRACT_NAME);
     }
 
 }

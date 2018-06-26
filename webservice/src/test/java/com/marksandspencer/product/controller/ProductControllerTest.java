@@ -425,7 +425,7 @@ public class ProductControllerTest {
 
 	@Test
 	public void shouldGetProductByBarcodeForJson() {
-		when(productService.getProductByBarcodeAndStatusAndType(BARCODE, null, BARCODE_TYPE)).thenReturn(defaultProduct);
+		when(productService.getProductByBarcodeAndStatusAndType(BARCODE, "", BARCODE_TYPE)).thenReturn(defaultProduct);
 
 		given()
 				.accept(MediaType.APPLICATION_JSON_VALUE)
@@ -470,7 +470,7 @@ public class ProductControllerTest {
 
 	@Test
 	public void shouldGet404ForUnavailableProductByBarcode() {
-		when(productService.getProductByBarcodeAndStatusAndType(BARCODE, null, BARCODE_TYPE)).thenThrow(new NoProductFoundException("No product with barcode " + BARCODE + " and " + STATUS + " found."));
+		when(productService.getProductByBarcodeAndStatusAndType(BARCODE, "", BARCODE_TYPE)).thenThrow(new NoProductFoundException("No product with barcode " + BARCODE + " and " + STATUS + " found."));
 
 		given()
 				.accept(MediaType.APPLICATION_JSON_VALUE)

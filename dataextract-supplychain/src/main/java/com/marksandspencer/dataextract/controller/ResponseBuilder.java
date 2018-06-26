@@ -10,7 +10,6 @@ import com.marksandspencer.dataextract.domain.response.OngoingResponse;
 import com.marksandspencer.dataextract.helper.ExtractTimeUtils;
 import org.apache.commons.lang3.NotImplementedException;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Component;
 
@@ -27,8 +26,8 @@ public class ResponseBuilder {
 
     @Autowired
     public ResponseBuilder(final ExtractTimeUtils extractTimeUtils,
-                           @Qualifier(value = "blobManagerJson") final BlobManager blobManagerJson,
-                           @Qualifier(value = "blobManagerZipped") final BlobManager blobManagerZipped) {
+                           final BlobManager blobManagerJson,
+                           final BlobManager blobManagerZipped) {
         this.extractTimeUtils = extractTimeUtils;
         this.blobManagerJson = blobManagerJson;
         this.blobManagerZipped = blobManagerZipped;

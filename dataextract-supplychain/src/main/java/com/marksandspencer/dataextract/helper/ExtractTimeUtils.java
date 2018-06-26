@@ -11,7 +11,7 @@ import java.time.temporal.ChronoUnit;
 @Component
 public class ExtractTimeUtils {
 
-    @Value("${blob.extractInterval}")
+    @Value("${blob.account.extractInterval}")
     private int extractInterval;
 
     private final ProductConfig productConfig;

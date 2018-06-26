@@ -5,4 +5,6 @@ import com.marksandspencer.dataextract.domain.DataExtractStatus;
 public interface DataExtractService {
 
     DataExtractStatus extractData();
+
+    DataExtractStatus extractDeliveryData();
 }

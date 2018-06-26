@@ -76,7 +76,6 @@ public class ProductUpdateEventHandler {
                 }
             }
         }
-
     }
 
 
@@ -107,7 +106,6 @@ public class ProductUpdateEventHandler {
         return eventMetaData;
 
     }
-
 
 
     protected void emitUpdateEvent(Product product, final EventMetaData eventMetaData) {
@@ -151,7 +149,6 @@ public class ProductUpdateEventHandler {
     public void setEventHubService(EventHubService eventHubService) {
         this.eventHubService = eventHubService;
     }
-
 
 
 }

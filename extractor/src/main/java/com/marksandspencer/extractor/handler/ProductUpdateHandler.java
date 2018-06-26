@@ -79,15 +79,15 @@ public class ProductUpdateHandler {
 				&& cmp >= 0);
 	}
 
-    protected void saveProduct(final Product product, final Product existingProduct) {
-        if (existingProduct != null) {
-            logger.info("Product exists in database and will be updated");
-        }
-        saveProduct(product);
-        if (existingProduct != null && sendEvents) {
-            productUpdateEventHandler.process(product, existingProduct);
-        }
-    }
+	protected void saveProduct(final Product product, final Product existingProduct) {
+		saveProduct(product);
+		if (existingProduct != null) {
+			logger.info("Existing Product is updated");
+			if (sendEvents) {
+				productUpdateEventHandler.process(product, existingProduct);
+			}
+		}
+	}
 
 	private void saveProduct(final Product product) {
 		try {

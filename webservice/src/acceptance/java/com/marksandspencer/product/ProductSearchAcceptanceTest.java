@@ -290,7 +290,6 @@ public class ProductSearchAcceptanceTest {
 	@Test
 	public void shouldNotReturnAnyProductIfIdDoesNotMatch() {
 		withParameter(PARAMETER_ID, UNMATCHING_REGEX);
-
 		withParameter(PARAMETER_DESCRIPTION, DESCRIPTION_1);
 		withParameter(PARAMETER_BARCODE, BARCODE_1);
 		withParameter(PARAMETER_STROKE, STROKE_NUMBER_1);

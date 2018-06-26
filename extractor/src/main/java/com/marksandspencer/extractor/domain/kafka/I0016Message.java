@@ -162,6 +162,15 @@ public class I0016Message {
         @XStreamAlias("ArticleNo")
         private String articleNo;
 
+        @XStreamAlias("StorageConditions")
+        private String storageConditions;
+
+        @XStreamAlias("DeliveryMethod")
+        private String deliveryMethod;
+
+        @XStreamAlias("DeliveryMethodStartDate")
+        private String deliveryMethodStartDate;
+
         @XStreamAlias("ArticleCategory")
         private String articleCategory;
 
@@ -234,7 +243,6 @@ public class I0016Message {
         @XStreamAlias("EcomExclDesc")
         private String ecomExclusiveIndicator;
 
-
         @XStreamAlias("BarcodeReqInd")
         private String barcodeIndicator;
 
@@ -285,6 +293,31 @@ public class I0016Message {
 
         @XStreamAlias("CompPriceUnit")
         private String compPriceUnit;
+
+
+        public String getDeliveryMethodStartDate() {
+            return deliveryMethodStartDate;
+        }
+
+        public void setDeliveryMethodStartDate(String deliveryMethodStartDate) {
+            this.deliveryMethodStartDate = deliveryMethodStartDate;
+        }
+
+        public String getStorageConditions() {
+            return storageConditions;
+        }
+
+        public void setStorageConditions(String storageConditions) {
+            this.storageConditions = storageConditions;
+        }
+
+        public String getDeliveryMethod() {
+            return deliveryMethod;
+        }
+
+        public void setDeliveryMethod(String deliveryMethod) {
+            this.deliveryMethod = deliveryMethod;
+        }
 
         public String getOrderType() {
             return orderType;
