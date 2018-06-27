@@ -6,8 +6,6 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.fasterxml.jackson.annotation.JsonRootName;
 import com.marksandspencer.product.domain.projections.ProductWithDeliveryData;
 
-import javax.xml.bind.annotation.XmlElement;
-import javax.xml.bind.annotation.XmlRootElement;
 import java.util.List;
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
@@ -15,7 +13,6 @@ import java.util.List;
         "products"
         })
 @JsonRootName(value = "products")
-@XmlRootElement(name = "products")
 public class ProductWithDeliveryDataList {
 
     @JsonProperty(value = "products")
@@ -25,7 +22,6 @@ public class ProductWithDeliveryDataList {
         this.deliveryDataList = deliveryDataList;
     }
 
-    @XmlElement(name = "product")
     public List<ProductWithDeliveryData> getDeliveryDataList() {
         return deliveryDataList;
     }

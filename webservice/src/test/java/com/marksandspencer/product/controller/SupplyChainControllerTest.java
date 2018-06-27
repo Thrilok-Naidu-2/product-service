@@ -31,25 +31,21 @@ import static org.springframework.http.MediaType.APPLICATION_JSON_VALUE;
 
 public class SupplyChainControllerTest {
 
-	private static final String BARCODE_1 = "1234";
-
-	private static final String PRODUCT_ID = BARCODE_1;
+	private static final String PRODUCT_ID_1 = "1234";
 
     private static final String PRODUCT_ID_2 = "5678";
 
-    private static final List<String> PRODUCT_IDS = Arrays.asList(PRODUCT_ID, PRODUCT_ID_2);
+    private static final List<String> PRODUCT_IDS = Arrays.asList(PRODUCT_ID_1, PRODUCT_ID_2);
 
 	private static final String PRODUCT_SERVICE_PATH = "/api/products/v1/context/supplychain";
 
-	private static final String SINGLE_RESOURCE_PATH = PRODUCT_SERVICE_PATH + "/id/" + PRODUCT_ID;
+	private static final String SINGLE_RESOURCE_PATH = PRODUCT_SERVICE_PATH + "/id/" + PRODUCT_ID_1;
 
 	private static final String MULTIPLE_RESOURCE_PATH = PRODUCT_SERVICE_PATH + "/ids";
 
-    public static final String PRODUCT_ID1 = " \"productId\"";
+    private static final String TWO_PRODUCT_IDS_LIST_JSON = "{ \"productId\": [" + PRODUCT_ID_1 + ", " + PRODUCT_ID_2 + "]}";
 
-    public static final String TWO_PRODUCT_IDS_LIST_JSON = "{" + PRODUCT_ID1 + ": [\"1234\", \"5678\"]}";
-
-    public static final String INVALID_PRODUCT_IDS_LIST_JSON = "{" + PRODUCT_ID1 + ": []}";
+    private static final String INVALID_PRODUCT_IDS_LIST_JSON = "{\"productId\": []}";
 
 	private final SupplyChainService supplyChainService = mock(SupplyChainServiceImpl.class);
 
@@ -78,7 +74,7 @@ public class SupplyChainControllerTest {
 
 	@Test
 	public void shouldGetProductByProductIdForJson() {
-		when(supplyChainService.getDeliveryDataByProductId(PRODUCT_ID)).thenReturn(defaultDeliveryData);
+		when(supplyChainService.getDeliveryDataByProductId(PRODUCT_ID_1)).thenReturn(defaultDeliveryData);
 		given()
 				.accept(APPLICATION_JSON_VALUE)
 				.when()
@@ -91,7 +87,7 @@ public class SupplyChainControllerTest {
 
 	@Test
 	public void getNullProductDeliveryDataForInvalidProductId() {
-		when(supplyChainService.getDeliveryDataByProductId(PRODUCT_ID)).thenThrow(new NoProductFoundException("No product with product ID " + PRODUCT_ID + " found."));
+		when(supplyChainService.getDeliveryDataByProductId(PRODUCT_ID_1)).thenThrow(new NoProductFoundException("No product with product ID " + PRODUCT_ID_1 + " found."));
 		given()
 				.accept(MediaType.APPLICATION_JSON_VALUE)
 				.when()

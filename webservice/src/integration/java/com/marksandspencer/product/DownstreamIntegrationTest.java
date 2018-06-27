@@ -107,7 +107,7 @@ public class DownstreamIntegrationTest {
 
 	private static final String CONTRACT_RAML_RESPONSES_GET_PRODUCTS_200_SCHEMA_JSON = CONTRACT_RAML_RESPONSES_PATH + "get-products-200.schema.json";
 
-	private static final String CONTRACT_RAML_RESPONSES_GET_DELIVERY__DATA_200_SCHEMA_JSON = CONTRACT_RAML_RESPONSES_PATH + "get-deliverydata-200.schema.json";
+	private static final String CONTRACT_RAML_RESPONSES_GET_DELIVERY_DATA_200_SCHEMA_JSON = CONTRACT_RAML_RESPONSES_PATH + "get-deliverydata-200.schema.json";
 
     private static final String CONTRACT_RAML_RESPONSES_GET_DELIVERY_DATA_LIST_200_SCHEMA_JSON = CONTRACT_RAML_RESPONSES_PATH + "get-deliverydatalist-200.schema.json";
 
@@ -206,7 +206,7 @@ public class DownstreamIntegrationTest {
 
 				.then()
 				.statusCode(200)
-				.body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_DELIVERY__DATA_200_SCHEMA_JSON));
+				.body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_DELIVERY_DATA_200_SCHEMA_JSON));
 	}
 
 	@Test
