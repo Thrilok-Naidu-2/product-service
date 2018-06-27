@@ -85,6 +85,50 @@ public class ProductFactory {
         return product;
     }
 
+    public static Product getProduct_001_UPC_Removed() {
+        final Product product = new Product();
+        product.setProductId("000000021200085999");
+        product.setParentProductId("000000000021200085");
+        product.setProductType(ProductEnums.ProductType.HARD_GOODS);
+        product.setMerchandiseCat("A51020102");
+        product.setProductCategory(ProductEnums.ProductCategory.VARIANT_ART);
+        product.setStatus("07");
+        product.setOutletProduct("Y");
+        product.setAssortmentListType(ProductEnums.AssortmentListType.C_AND_H);
+        final List<Product.Description> productDescriptions = new ArrayList<>();
+        final Product.Description description = new Product.Description();
+        description.setTextDesc("Very Chocolatey Cake");
+        description.setTextLanguage("EN");
+        description.setTextDescType(ProductEnums.TextDescType.LONG);
+        productDescriptions.add(description);
+        product.setProductDescriptions(productDescriptions);
+        final Instant instant = Instant.parse("2017-03-14T13:23:03Z");
+        product.setLastUpdatedSource(instant);
+        return product;
+    }
+
+    public static Product getProduct_001_Deleted() {
+        final Product product = new Product();
+        product.setProductId("000000021200085999");
+        product.setParentProductId("000000000021200085");
+        product.setProductType(ProductEnums.ProductType.HARD_GOODS);
+        product.setMerchandiseCat("A51020102");
+        product.setProductCategory(ProductEnums.ProductCategory.VARIANT_ART);
+        product.setStatus("08");
+        product.setOutletProduct("Y");
+        product.setAssortmentListType(ProductEnums.AssortmentListType.C_AND_H);
+        final List<Product.Description> productDescriptions = new ArrayList<>();
+        final Product.Description description = new Product.Description();
+        description.setTextDesc("Very Chocolatey Cake");
+        description.setTextLanguage("EN");
+        description.setTextDescType(ProductEnums.TextDescType.LONG);
+        productDescriptions.add(description);
+        product.setProductDescriptions(productDescriptions);
+        final Instant instant = Instant.parse("2017-03-14T13:23:03Z");
+        product.setLastUpdatedSource(instant);
+        return product;
+    }
+
     public static Colour colour(String code, ColourDescription... descriptions) {
         return new Colour(ProductEnums.ColourChart.MANDS, code, asList(descriptions));
     }

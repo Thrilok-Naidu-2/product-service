@@ -1,4 +1,4 @@
-package com.marksandspencer.extractor.handler;
+package com.marksandspencer.extractor.handler.event;
 
 import com.marksandspencer.common.service.EventMetaData;
 import com.marksandspencer.extractor.domain.persistence.Product;
@@ -14,7 +14,7 @@ import static junit.framework.TestCase.assertEquals;
 import static junit.framework.TestCase.assertNotNull;
 import static org.junit.Assert.assertTrue;
 
-public class ProductEventHandlerTest {
+public class ProductDeleteEventHandlerTest {
 
     private static final String BASE_URL = "baseUrl";
 
@@ -22,39 +22,41 @@ public class ProductEventHandlerTest {
 
     private static final String STATUS = "status";
 
-    private static final String STATUS_05 = "05";
+    private static final String STATUS_08 = "08";
 
     private static final String DUMMY_PRODUCT_ID = "1234567";
 
     private static final String DUMMY_MESSAGE_ID = "afc74b2342d911e8a3cb00001a760314";
 
-
     private static final Product PRODUCT_UPDATED = ProductFactory.getProduct_001_Changed();
 
-    private final ProductEventHandler productEventHandler = new ProductEventHandler();
+    private static final String UPC = "UPC";
+
+    private static final String UPC_VALUE = "02325927";
+
+    private final ProductDeleteEventHandler productDeleteEventHandler = new ProductDeleteEventHandler();
 
     @Test
-    public void testHandlerIfEventHasMandatoryAttributesWhenTheProductIsChanged() throws Exception {
+    public void testHandlerIfEventHasMandatoryAttributesWhenTheProductIsDeleted() throws Exception {
         Map<String, String> changedAttributes = new HashMap();
-        changedAttributes.put(STATUS, STATUS_05);
-        ReflectionTestUtils.setField(productEventHandler, BASE_URL, URL);
-        final EventMetaData eventMetaData = productEventHandler.buildUpdateEvent(buildProduct(), changedAttributes);
+        changedAttributes.put(UPC, UPC_VALUE);
+        ReflectionTestUtils.setField(productDeleteEventHandler, BASE_URL, URL);
+        final EventMetaData eventMetaData = productDeleteEventHandler.buildDeleteEvent(buildProduct(), changedAttributes);
         assertNotNull(eventMetaData.getId());
         assertNotNull(eventMetaData.getChangedAttributes());
         assertNotNull(eventMetaData.getUrl());
         assertNotNull(eventMetaData.getEventTrigger());
-
     }
 
     @Test
     public void testHandlerIfEventAttributesAreValidWhenTheProductIsChanged() throws Exception {
         Map<String, String> changedAttributes = new HashMap();
-        changedAttributes.put(STATUS, STATUS_05);
-        ReflectionTestUtils.setField(productEventHandler, BASE_URL, URL);
-        final EventMetaData eventMetaData = productEventHandler.buildUpdateEvent(PRODUCT_UPDATED, changedAttributes);
+        changedAttributes.put(UPC, UPC_VALUE);
+        ReflectionTestUtils.setField(productDeleteEventHandler, BASE_URL, URL);
+        final EventMetaData eventMetaData = productDeleteEventHandler.buildDeleteEvent(PRODUCT_UPDATED, changedAttributes);
 
         assertTrue("Changed Attributes map should have one entry", eventMetaData.getChangedAttributes().size() == 1);
-        assertTrue("EventTrigger should be SAP", eventMetaData.getChangedAttributes().get("status").equals("05"));
+        assertTrue("Changed Attributes map should have UPC", eventMetaData.getChangedAttributes().get(UPC).equals(UPC_VALUE));
         assertEquals(eventMetaData.getEventTrigger().getSourceTriggerID(), PRODUCT_UPDATED.getMessageId());
         assertEquals(eventMetaData.getEventTrigger().getTriggerTimestamp().toString(), PRODUCT_UPDATED.getLastUpdatedSource().toString());
     }
@@ -62,10 +64,9 @@ public class ProductEventHandlerTest {
     Product buildProduct() {
         Product product = new Product();
         product.setProductId(DUMMY_PRODUCT_ID);
-        product.setStatus(STATUS_05);
+        product.setStatus(STATUS_08);
         product.setLastUpdatedSource(Instant.now());
         product.setMessageId(DUMMY_MESSAGE_ID);
         return product;
-
     }
 }

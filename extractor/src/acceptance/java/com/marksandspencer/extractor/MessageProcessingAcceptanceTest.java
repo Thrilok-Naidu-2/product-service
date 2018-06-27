@@ -1,6 +1,8 @@
 package com.marksandspencer.extractor;
 
+import com.marksandspencer.common.service.ChangeTypeEnums;
 import com.marksandspencer.common.service.EventHubService;
+import com.marksandspencer.extractor.domain.event.EventEnums;
 import com.marksandspencer.extractor.domain.kafka.I0016Message;
 import com.marksandspencer.extractor.domain.persistence.Colour;
 import com.marksandspencer.extractor.domain.persistence.LegacySize;
@@ -60,7 +62,7 @@ import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNotNull;
 import static org.mockito.Matchers.anyObject;
-import static org.mockito.Matchers.anyString;
+import static org.mockito.Matchers.eq;
 import static org.mockito.Mockito.verify;
 import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
 
@@ -290,7 +292,35 @@ public class MessageProcessingAcceptanceTest {
         assertNumberOfRepositoryUpdates(1);
         //TODO - assert that the eventhub has been called
         try {
-            verify(eventHubService).sendEvent(anyObject(), anyString(), anyObject());
+            verify(eventHubService).sendEvent(anyObject(), eq(EventEnums.PRODUCT_C_AND_H.value()), eq(ChangeTypeEnums.UPDATE));
+        } catch (Exception e) {
+            fail("Unexpected Exception thrown calling eventhub");
+        }
+    }
+
+    @Test
+    public void shouldSendUpcDeleteEvent() throws InterruptedException {
+        addMessageFromFile(FILE_NAME_PRODUCT);
+        addMessageFromFile(FILE_NAME_PRODUCT_NO_INTL_ARTICLE_NO);
+
+        processMessagesIntoProducts();
+
+        try {
+            verify(eventHubService).sendEvent(anyObject(), eq(EventEnums.PRODUCT_UPC_DELETE_EVENT.value()), eq(ChangeTypeEnums.DELETE));
+        } catch (Exception e) {
+            fail("Unexpected Exception thrown calling eventhub");
+        }
+    }
+
+    @Test
+    public void shouldSendDeleteEvent() throws InterruptedException {
+        addMessageFromFile(FILE_NAME_PRODUCT);
+        addMessageFromFile(FILE_NAME_PRODUCT_08_STATUS);
+
+        processMessagesIntoProducts();
+
+        try {
+            verify(eventHubService).sendEvent(anyObject(), eq(EventEnums.PRODUCT_DELETE_EVENT.value()), eq(ChangeTypeEnums.DELETE));
         } catch (Exception e) {
             fail("Unexpected Exception thrown calling eventhub");
         }

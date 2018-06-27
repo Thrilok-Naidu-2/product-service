@@ -42,7 +42,7 @@ public class ApplicationConfig extends WebMvcConfigurerAdapter {
 	                                       @Value("${eventhub.sasKeyName}") final String sasKeyName,
 	                                       @Value("${eventhub.nameSpaceName}") final String nameSpaceName,
 	                                       @Value("${eventhub.eventHubName}") final String eventHubName) {
-		return new EventHubService(sasKey, sasKeyName, nameSpaceName, eventHubName);
+		return new EventHubService(sasKey, sasKeyName, nameSpaceName, eventHubName, null);
 	}
 
 	@Bean

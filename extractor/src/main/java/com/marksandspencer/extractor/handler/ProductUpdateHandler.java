@@ -2,6 +2,7 @@ package com.marksandspencer.extractor.handler;
 
 import com.marksandspencer.extractor.domain.kafka.I0016Message;
 import com.marksandspencer.extractor.domain.persistence.Product;
+import com.marksandspencer.extractor.handler.event.ProductUpdateEventHandler;
 import com.marksandspencer.extractor.logging.ProductLoggingConstants;
 import com.marksandspencer.extractor.parser.I0016UpdateParser;
 import com.marksandspencer.extractor.repository.ProductRepository;
@@ -27,8 +28,8 @@ public class ProductUpdateHandler {
 	@Autowired
 	private ProductRepository productRepository;
 
-	@Autowired
-	private ProductEventHandler productEventHandler;
+    @Autowired
+    private ProductUpdateEventHandler productUpdateEventHandler;
 
 	@Autowired
 	private I0016UpdateParser i0016UpdateParser;
@@ -83,7 +84,7 @@ public class ProductUpdateHandler {
 		if (existingProduct != null) {
 			logger.info("Existing Product is updated");
 			if (sendEvents) {
-				productEventHandler.process(product, existingProduct);
+				productUpdateEventHandler.process(product, existingProduct);
 			}
 		}
 	}
@@ -106,13 +107,14 @@ public class ProductUpdateHandler {
 		this.productRepository = productRepository;
 	}
 
-	public ProductEventHandler getProductEventHandler() {
-		return productEventHandler;
-	}
+    public ProductUpdateEventHandler getProductUpdateEventHandler() {
+        return productUpdateEventHandler;
+    }
 
-	//TODO - do injection through constructor
-	public void setProductEventHandler(final ProductEventHandler productEventHandler) {
-		this.productEventHandler = productEventHandler;
-	}
+    //TODO - do injection through constructor
+    public void setProductUpdateEventHandler(final ProductUpdateEventHandler productUpdateEventHandler) {
+        this.productUpdateEventHandler = productUpdateEventHandler;
+    }
+
 }
 

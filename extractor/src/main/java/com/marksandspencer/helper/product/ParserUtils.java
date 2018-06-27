@@ -4,6 +4,7 @@ import com.marksandspencer.extractor.domain.kafka.I0016Message;
 import com.marksandspencer.extractor.domain.kafka.ProductConstants;
 import org.apache.commons.lang3.StringUtils;
 
+import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 
@@ -13,6 +14,8 @@ import static com.marksandspencer.utils.xstream.CommonUtils.notEmptyCollection;
  * Utility File to hold all common business methods
  */
 public class ParserUtils {
+
+    private static final List<String> UPC_BARCODE_INTL_ARTICLE_NOCAT_LIST = Arrays.asList("Z1", "Z2", "Z9", "ZA");
 
     public static List<I0016Message.Article> getArticlesFromI0016Message(final I0016Message message) {
         List<I0016Message.Article> articles = Collections.emptyList();
@@ -74,6 +77,16 @@ public class ParserUtils {
                 && message.getPayload().getArticleHeader() != null
                 && message.getPayload().getArticleHeader().getArticles() != null
                 && message.getPayload().getArticleHeader().getArticles().size() > 0;
+    }
+
+    public static boolean articleHasUpcBarcode(final I0016Message.Article article) {
+        final List<I0016Message.Uom> uomList = article.getUomList();
+        return uomList != null && uomList.stream().anyMatch(ParserUtils::uomHasUpcBarcode);
+    }
+
+    private static boolean uomHasUpcBarcode(final I0016Message.Uom uom) {
+        final List<I0016Message.Ean> eanList = uom.getEan();
+        return eanList != null && eanList.stream().anyMatch(ean -> ean.getIntlArticleNo() != null && UPC_BARCODE_INTL_ARTICLE_NOCAT_LIST.contains(ean.getIntlArticleNoCat()));
     }
 
 }
