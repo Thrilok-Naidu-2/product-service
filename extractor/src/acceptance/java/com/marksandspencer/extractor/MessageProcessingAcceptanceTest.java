@@ -130,10 +130,6 @@ public class MessageProcessingAcceptanceTest {
 
     private static final String SECONDARY_SIZE_DESC = "Leg lengths Secondary";
 
-    private static final String PRODUCT_UPC_DELETE_EVENT = "ProductUpcDeleted";
-
-    private static final String PRODUCT_DELETE_EVENT = "ProductDeleted";
-
     @Value("${kafka.topic}")
     private String topic;
 
