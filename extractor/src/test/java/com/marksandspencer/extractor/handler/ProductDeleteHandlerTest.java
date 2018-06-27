@@ -2,6 +2,7 @@ package com.marksandspencer.extractor.handler;
 
 import com.marksandspencer.common.service.ChangeTypeEnums;
 import com.marksandspencer.common.service.EventHubService;
+import com.marksandspencer.extractor.domain.event.EventEnums;
 import com.marksandspencer.extractor.domain.persistence.Product;
 import com.marksandspencer.extractor.factory.ProductFactory;
 import com.marksandspencer.extractor.handler.event.ProductDeleteEventHandler;
@@ -37,10 +38,6 @@ public class ProductDeleteHandlerTest {
 
 	private final ProductDeleteEventHandler productDeleteEventHandler = new ProductDeleteEventHandler();
 
-	private static final String PRODUCT_UPC_DELETE_EVENT = "ProductUpcDeleted";
-
-	private static final String PRODUCT_DELETE_EVENT = "ProductDeleted";
-
 	private static final String SEND_EVENTS_FLAG = "sendEvents";
 
 	private static final String SEND_DELETE_EVENTS = "sendDeleteEvents";
@@ -58,16 +55,16 @@ public class ProductDeleteHandlerTest {
 	@Test
 	public void testHandlerIfProductUpcIsRemovedAndEventIsEmitted() throws Exception {
 		setField(productDeleteEventHandler, BASE_URL, URL);
-		productDeletionHandler.createDeleteEvent(PRODUCT_UPC_REMOVED, PRODUCT_UPC_DELETE_EVENT);
+		productDeletionHandler.sendDeleteEvent(PRODUCT_UPC_REMOVED, EventEnums.PRODUCT_UPC_DELETE_EVENT);
 
-		verify(eventHubService, times(1)).sendEvent(anyObject(), eq(PRODUCT_UPC_DELETE_EVENT), eq(ChangeTypeEnums.DELETE));
+		verify(eventHubService, times(1)).sendEvent(anyObject(), eq(EventEnums.PRODUCT_UPC_DELETE_EVENT.value()), eq(ChangeTypeEnums.DELETE));
 	}
 
 	@Test
 	public void testHandlerIfProductDeletedAndEventIsEmitted() throws Exception {
 		setField(productDeleteEventHandler, BASE_URL, URL);
-		productDeletionHandler.createDeleteEvent(PRODUCT_UPC_DELETED, PRODUCT_DELETE_EVENT);
+		productDeletionHandler.sendDeleteEvent(PRODUCT_UPC_DELETED, EventEnums.PRODUCT_DELETE_EVENT);
 
-		verify(eventHubService, times(1)).sendEvent(anyObject(), eq(PRODUCT_DELETE_EVENT), eq(ChangeTypeEnums.DELETE));
+		verify(eventHubService, times(1)).sendEvent(anyObject(), eq(EventEnums.PRODUCT_DELETE_EVENT.value()), eq(ChangeTypeEnums.DELETE));
 	}
 }

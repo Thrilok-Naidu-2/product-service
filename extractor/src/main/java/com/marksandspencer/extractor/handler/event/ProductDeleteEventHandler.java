@@ -4,6 +4,7 @@ import com.marksandspencer.common.service.ChangeTypeEnums;
 import com.marksandspencer.common.service.EventHubService;
 import com.marksandspencer.common.service.EventMetaData;
 import com.marksandspencer.common.service.EventTrigger;
+import com.marksandspencer.extractor.domain.event.EventEnums;
 import com.marksandspencer.extractor.domain.persistence.Product;
 import com.marksandspencer.extractor.domain.persistence.ProductEnums;
 import org.slf4j.Logger;
@@ -39,7 +40,7 @@ public class ProductDeleteEventHandler {
 	@Autowired
 	private EventHubService eventHubService;
 
-	public void process(final Product product, final Product existingProduct, final String eventType) {
+	public void process(final Product product, final Product existingProduct, final EventEnums eventType) {
 
 		Map<String, String> changedAttributesMap = new HashMap<>();
 		if (sendDeleteEvents && existingProduct.getBarcodes() != null && existingProduct.getBarcodes().containsKey(ProductEnums.BarcodeType.UPC) && (product.getBarcodes() == null || !product.getBarcodes().containsKey(ProductEnums.BarcodeType.UPC))) {
@@ -65,10 +66,10 @@ public class ProductDeleteEventHandler {
 		return eventMetaData;
 	}
 
-	protected void emitDeleteEvent(final EventMetaData eventMetaData, String eventType) {
+	protected void emitDeleteEvent(final EventMetaData eventMetaData, EventEnums eventType) {
 
 		try {
-			eventHubService.sendEvent(eventMetaData, eventType, ChangeTypeEnums.DELETE);
+			eventHubService.sendEvent(eventMetaData, eventType.value(), ChangeTypeEnums.DELETE);
 		} catch (Exception e) {
 			logger.error("Error Thrown in Event Hub " + e.getMessage());
 		}

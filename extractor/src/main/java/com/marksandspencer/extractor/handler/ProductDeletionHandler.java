@@ -1,5 +1,6 @@
 package com.marksandspencer.extractor.handler;
 
+import com.marksandspencer.extractor.domain.event.EventEnums;
 import com.marksandspencer.extractor.domain.kafka.I0016Message;
 import com.marksandspencer.extractor.domain.persistence.Product;
 import com.marksandspencer.extractor.handler.event.ProductDeleteEventHandler;
@@ -21,10 +22,6 @@ public class ProductDeletionHandler {
 
     public static final String LOGGING_FIELD_DELETIONIDS = "deletionIds";
 
-    private static final String PRODUCT_UPC_DELETE_EVENT = "ProductUpcDeleted";
-
-    private static final String PRODUCT_DELETE_EVENT = "ProductDeleted";
-
     @Value("${eventhub.sendEvents}")
     private boolean sendEvents;
 
@@ -40,7 +37,9 @@ public class ProductDeletionHandler {
     private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
     public void processMessage(final I0016Message message) {
-        processMessageToEmitDeleteEvents(message);
+        if (sendEvents) {
+            processMessageToEmitDeleteEvents(message);
+        }
         List<String> ids = getDeletionIdsFromI0016Message(message);
         deleteProducts(ids);
     }
@@ -77,14 +76,16 @@ public class ProductDeletionHandler {
     private void processMessageToEmitDeleteEvents(final I0016Message message) {
         List<Product> deletedProducts = i0016DeletionParser.parseMessageForDeletedProducts(message);
         List<Product> upcDeletedProducts = i0016DeletionParser.parseMessageForUpcDeletedProducts(message);
-        deletedProducts.forEach(product -> createDeleteEvent(product, PRODUCT_DELETE_EVENT));
-        upcDeletedProducts.forEach(product -> createDeleteEvent(product, PRODUCT_UPC_DELETE_EVENT));
+        deletedProducts.forEach(product -> sendDeleteEvent(product, EventEnums.PRODUCT_DELETE_EVENT));
+        upcDeletedProducts.forEach(product -> sendDeleteEvent(product, EventEnums.PRODUCT_UPC_DELETE_EVENT));
     }
 
-    public void createDeleteEvent(final Product product, String eventType) {
-        final Product existingProduct = getExistingProduct(product.getProductId());
-        if (product != null && existingProduct != null) {
-            productDeleteEventHandler.process(product, existingProduct, eventType);
+    public void sendDeleteEvent(final Product product, EventEnums eventType) {
+        if (product != null) {
+            final Product existingProduct = getExistingProduct(product.getProductId());
+            if (existingProduct != null) {
+                productDeleteEventHandler.process(product, existingProduct, eventType);
+            }
         }
     }
 
