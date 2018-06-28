@@ -3,6 +3,8 @@ package com.marksandspencer.product.service;
 
 import com.marksandspencer.product.domain.DeliveryMethodEnums;
 import com.marksandspencer.product.domain.projections.ProductWithDeliveryData;
+import com.marksandspencer.product.domain.wrappers.response.ProductWithDeliveryDataList;
+import com.marksandspencer.product.exception.NoProductFoundException;
 import com.marksandspencer.product.factory.ProductFactory;
 import com.marksandspencer.product.repository.ProductRepository;
 import com.marksandspencer.product.service.impl.SupplyChainServiceImpl;
@@ -11,12 +13,18 @@ import org.junit.Rule;
 import org.junit.Test;
 import org.junit.rules.ExpectedException;
 
+import java.util.Arrays;
+import java.util.List;
+import java.util.Objects;
+import java.util.stream.Collectors;
+
 import static org.hamcrest.CoreMatchers.is;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNotNull;
-
 import static org.junit.Assert.assertThat;
 import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.times;
+import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 public class SupplyChainServiceTest {
@@ -26,13 +34,18 @@ public class SupplyChainServiceTest {
 
 	private final ProductWithDeliveryData defaultProduct = ProductFactory.getProductWithDeliveryData();
 
+	private final ProductWithDeliveryDataList deliveryDataList = ProductFactory.getProductWithDeliveryDataList();
+
 	private static final String PRODUCT_ID = "1234";
+
+	private static final String PRODUCT_ID_2 = "5678";
+
+	private static final List<String> PRODUCT_IDS = Arrays.asList(PRODUCT_ID, PRODUCT_ID_2);
 
 	private final ProductRepository productRepository = mock(ProductRepository.class);
 
 	private SupplyChainService supplyChainService;
 
-	private static final String NOT_FOUND = " could not be found.";
 
 	@Before
 	public void setup() {
@@ -52,5 +65,35 @@ public class SupplyChainServiceTest {
 		assertEquals(productWithDeliveryData.getDeliveryData().getFutDelMethDesc(), DeliveryMethodEnums.FutureDeliveryType.AMBIENT);
 	}
 
+    @Test
+	public void shouldGetDeliveryDataListByProductIds() {
+	    when(productRepository.findDeliveryDataByProductIdIn(PRODUCT_IDS)).thenReturn(deliveryDataList.getDeliveryDataList());
+	    final List<ProductWithDeliveryData> deliveryDataList = supplyChainService.getDeliveryDataListByProductIds(PRODUCT_IDS);
+	    verify(productRepository, times(1)).findDeliveryDataByProductIdIn(PRODUCT_IDS);
+	    assertNotNull(deliveryDataList);
+	    assertThat(deliveryDataList.size(), is(2));
+    }
 
+    @Test(expected = NoProductFoundException.class)
+    public void shouldNotGetDeliveryDataListByProductIds() {
+        when(productRepository.findDeliveryDataByProductIdIn(PRODUCT_IDS)).thenReturn(null);
+        supplyChainService.getDeliveryDataListByProductIds(PRODUCT_IDS);
+    }
+
+    @Test(expected = NoProductFoundException.class)
+    public void shouldThrowExceptionGetDeliveryDataListByProductIds() {
+        when(productRepository.findDeliveryDataByProductIdIn(PRODUCT_IDS)).thenReturn(getProductsWithEmptyDeliveryData(deliveryDataList.getDeliveryDataList()));
+        supplyChainService.getDeliveryDataListByProductIds(PRODUCT_IDS);
+    }
+
+    private List<ProductWithDeliveryData> getProductsWithEmptyDeliveryData(List<ProductWithDeliveryData> deliveryDataList) {
+	    return deliveryDataList
+                .stream()
+                .filter(Objects::nonNull)
+                .map(deliveryData -> {
+                    deliveryData.setDeliveryData(null);
+                    return deliveryData;
+                })
+                .collect(Collectors.toList());
+    }
 }

@@ -24,6 +24,8 @@ public interface ProductRepository extends MongoRepository<Product, String>, Pro
 
 	ProductWithDeliveryData findDeliveryDataByProductId(String productId);
 
+	List<ProductWithDeliveryData> findDeliveryDataByProductIdIn(List<String> productIds);
+
 	List<Product> findByProductIdIn(List<String> productIds);
 
 	ProductWithBom findBomByProductId(String productId);

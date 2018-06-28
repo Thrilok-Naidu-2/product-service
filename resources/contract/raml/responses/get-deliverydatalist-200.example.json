@@ -1,0 +1,28 @@
+{
+  "products" : [
+    {
+      "productId" : "7222845",
+      "deliveryMethod" : "A",
+      "delMethDesc" : "Ambient",
+      "futureDeliveryMethod" : "C",
+      "futDelMethDesc" : "ColdChain",
+      "futDelMethDate" : "2018-09-27"
+    },
+    {
+      "productId" : "781145",
+      "deliveryMethod" : "A",
+      "delMethDesc" : "Ambient",
+      "futureDeliveryMethod" : "C",
+      "futDelMethDesc" : "ColdChain",
+      "futDelMethDate" : "2018-09-07"
+    },
+    {
+      "productId" : "094187411",
+      "deliveryMethod" : "ND",
+      "delMethDesc" : "NotDefined",
+      "futureDeliveryMethod" : "A",
+      "futDelMethDesc" : "Ambient",
+      "futDelMethDate" : "2018-10-27"
+    }
+  ]
+}
