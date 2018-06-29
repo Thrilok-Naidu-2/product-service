@@ -70,6 +70,7 @@ public class I0016DeletionParser {
         product.setProductId((String) commonUtils.requiredFieldConversion(article.getArticleNo(), "ArticleNo"));
         product.setSourceTransactionId(getSourceTransactionId(message));
         product.setLastUpdatedSource(getLastUpdatedSource(message));
+        product.setMessageId(getMessageId(message));
         return product;
     }
 
@@ -81,5 +82,10 @@ public class I0016DeletionParser {
     private String getSourceTransactionId(final I0016Message i0016Message) {
         String sourceTransactionId = i0016Message.getHeader() != null && i0016Message.getHeader().getIntegrationExtension() != null ? i0016Message.getHeader().getIntegrationExtension().getiDocNum() : null;
         return (String) commonUtils.requiredFieldConversion(sourceTransactionId, "IDocNum");
+    }
+
+    private String getMessageId(final I0016Message i0016Message) {
+        String messageId = i0016Message.getHeader() != null ? i0016Message.getHeader().getMessageId() : null;
+        return (String) commonUtils.requiredFieldConversion(messageId, "MessageId");
     }
 }
