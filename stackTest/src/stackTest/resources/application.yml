@@ -27,10 +27,10 @@ spring:
   profiles: dev
   data:
     mongodb:
-      host: dev-es-azure-eun-0002-shard-00-00-o2trl.azure.mongodb.net
+      host: dev-es-azure-eun-0001-shard-00-00-o2trl.azure.mongodb.net
       port: 27017
       username: botman
-      database: prod-es-0001
+      database: dev-es-0001
       authentication-database: admin
       collectionName: Product_v3_03
 product:
@@ -45,9 +45,9 @@ spring:
       host: dev-es-azure-eun-0002-shard-00-00-o2trl.azure.mongodb.net
       port: 27017
       username: botman
-      database: prod-es-0001
+      database: stage-es-0001
       authentication-database: admin
-      collectionName: Product_v3_03
+      collectionName: Product_v3_07
 product:
   endpoint: http://product-service-stage.dev.platform.mnscorp.net
 mq:
