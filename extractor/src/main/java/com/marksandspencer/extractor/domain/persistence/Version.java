@@ -210,11 +210,9 @@ public class Version {
         @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
         private List<String> shortCode;
 
-        @Indexed(name = "ean13_1")
         @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
         private List<String> ean13;
 
-        @Indexed(name = "ean8_1")
         @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
         private List<String> ean8;
 
