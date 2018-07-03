@@ -5,6 +5,7 @@
     "dataextract/src/main/resources/application-credentials":"product-service-dataextract-credentials",
     "extractor/src/main/resources/application-credentials":"product-service-extractor-credentials",
     "stackTest/src/stackTest/resources/application-credentials":"product-service-stackTest-credentials",
+    "eventbridge/src/main/resources/application-credentials":"product-service-eventbridge-credentials",
     "dataextract-supplychain/src/main/resources/application-credentials":"product-service-dataextract-supplychain-credentials"
   },
   "keys" : {
