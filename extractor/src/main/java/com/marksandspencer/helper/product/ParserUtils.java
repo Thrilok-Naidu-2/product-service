@@ -2,6 +2,8 @@ package com.marksandspencer.helper.product;
 
 import com.marksandspencer.extractor.domain.kafka.I0016Message;
 import com.marksandspencer.extractor.domain.kafka.ProductConstants;
+import com.marksandspencer.extractor.domain.persistence.ProductEnums;
+import com.marksandspencer.utils.logging.LoggingConstants;
 import org.apache.commons.lang3.StringUtils;
 
 import java.util.Arrays;
@@ -87,6 +89,22 @@ public class ParserUtils {
     private static boolean uomHasUpcBarcode(final I0016Message.Uom uom) {
         final List<I0016Message.Ean> eanList = uom.getEan();
         return eanList != null && eanList.stream().anyMatch(ean -> ean.getIntlArticleNo() != null && UPC_BARCODE_INTL_ARTICLE_NOCAT_LIST.contains(ean.getIntlArticleNoCat()));
+    }
+
+    /**
+     * Assortment List Type is a required attribute so we want to set a default value and log if it is missing.
+     *
+     * @param assortmentListType
+     *         from the xml in a code form that we will map
+     * @return an enum value
+     */
+    public static ProductEnums.AssortmentListType parseAssortmentListType(final String assortmentListType) {
+        if (StringUtils.isBlank(assortmentListType) || ProductConstants.assortmentListTypeMap.get(assortmentListType) == null) {
+            LoggingConstants.logRequiredAttributeMsg("AssortmentListType");
+            return ProductEnums.AssortmentListType.NOT_DEFINED;
+        }
+
+        return ProductConstants.assortmentListTypeMap.get(assortmentListType);
     }
 
 }

@@ -5,6 +5,7 @@ import com.marksandspencer.extractor.domain.persistence.Product;
 import com.marksandspencer.extractor.repository.ProductRepository;
 import com.marksandspencer.helper.product.ParserUtils;
 import com.marksandspencer.utils.xstream.CommonUtils;
+import org.slf4j.MDC;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
@@ -71,6 +72,8 @@ public class I0016DeletionParser {
         product.setSourceTransactionId(getSourceTransactionId(message));
         product.setLastUpdatedSource(getLastUpdatedSource(message));
         product.setMessageId(getMessageId(message));
+        product.setOffset(MDC.get("offset"));
+        product.setAssortmentListType(ParserUtils.parseAssortmentListType(article.getAssortmentListType()));
         return product;
     }
 

@@ -2,9 +2,11 @@ package com.marksandspencer.extractor.handler;
 
 import com.marksandspencer.extractor.domain.kafka.I0016Message;
 import com.marksandspencer.extractor.domain.persistence.Product;
+import com.marksandspencer.extractor.domain.persistence.deletedupc.ProductDeleted;
 import com.marksandspencer.extractor.handler.event.ProductUpdateEventHandler;
 import com.marksandspencer.extractor.logging.ProductLoggingConstants;
 import com.marksandspencer.extractor.parser.I0016UpdateParser;
+import com.marksandspencer.extractor.repository.ProductDeletedRepository;
 import com.marksandspencer.extractor.repository.ProductRepository;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -27,6 +29,9 @@ public class ProductUpdateHandler {
 
 	@Autowired
 	private ProductRepository productRepository;
+
+	@Autowired
+	private ProductDeletedRepository productDeletedRepository;
 
     @Autowired
     private ProductUpdateEventHandler productUpdateEventHandler;
@@ -54,12 +59,20 @@ public class ProductUpdateHandler {
 	private void processProduct(final Product product) {
 		MDC.put(ProductLoggingConstants.LOGGING_FIELD_PRODUCTID, product.getProductId());
 		try {
-			final Product existingProduct = productRepository.findByProductId(product.getProductId());
-			if (productIsMoreRecentOrSameAsProduct(product, existingProduct)) {
-				saveProduct(product, existingProduct);
+			final ProductDeleted productDeleted = productDeletedRepository.findByProductId(product.getProductId());
+
+			if (isProductValidToBeProcessed(product, productDeleted)) {
+
+				final Product existingProduct = productRepository.findByProductId(product.getProductId());
+				if (productIsMoreRecentOrSameAsProduct(product, existingProduct)) {
+					saveProduct(product, existingProduct);
+				} else {
+					logger.info("Product not most recent Ignoring");
+				}
 			} else {
-				logger.info("Product not most recent Ignoring");
+				logger.warn("Unable to process Product Id: " + product.getProductId() + " since its present in the deleted product with recent date");
 			}
+
 		} finally {
 			MDC.remove(ProductLoggingConstants.LOGGING_FIELD_PRODUCTID);
 		}
@@ -77,6 +90,18 @@ public class ProductUpdateHandler {
 		}
 		return comparisonProductCreationTimestamp == null || (productCreationTimestamp != null
 				&& cmp >= 0);
+	}
+
+	private boolean isProductValidToBeProcessed(final Product product, final ProductDeleted productDeleted) {
+		if (productDeleted == null) {
+			return true;
+		}
+		final Instant productCreationTimestamp = product.getLastUpdatedSource();
+		final Instant comparisonProductCreationTimestamp = productDeleted.getLastUpdatedSource();
+		final int cmp = productCreationTimestamp.compareTo(comparisonProductCreationTimestamp);
+
+		return comparisonProductCreationTimestamp == null || (productCreationTimestamp != null
+				&& cmp > 0);
 	}
 
 	protected void saveProduct(final Product product, final Product existingProduct) {

@@ -372,7 +372,7 @@ public class I0016UpdateParser {
         product.setProductCategory(parseProductCategory(article.getArticleCategory()));
         product.setParentProductId((String) commonUtils.requiredFieldConversion(articleHeader.getParentArticleNo(), "ParentArticleNo"));
         product.setProductType(parseProductType(articleHeader.getArticleType()));
-        product.setAssortmentListType(parseAssortmentListType(article.getAssortmentListType()));
+        product.setAssortmentListType(ParserUtils.parseAssortmentListType(article.getAssortmentListType()));
         product.setProductDescriptions(createProductDescriptions(article));
         product.setMerchandiseCat((String) commonUtils.requiredFieldConversion(articleHeader.getMerchandiseCat(), "MerchandiseCat"));
         product.setHierarchyLevel8((String) commonUtils.requiredFieldConversion(getHierarchyLevel8(article), "HierarchyLevel-08"));
@@ -397,22 +397,6 @@ public class I0016UpdateParser {
 		String messageId = i0016Message.getHeader() != null ? i0016Message.getHeader().getMessageId() : null;
 		return (String) commonUtils.requiredFieldConversion(messageId, "MessageId");
 	}
-
-	/**
-     * Assortment List Type is a required attribute so we want to set a default value and log if it is missing.
-     *
-     * @param assortmentListType
-     *         from the xml in a code form that we will map
-     * @return an enum value
-     */
-    private ProductEnums.AssortmentListType parseAssortmentListType(final String assortmentListType) {
-        if (StringUtils.isBlank(assortmentListType) || ProductConstants.assortmentListTypeMap.get(assortmentListType) == null) {
-            LoggingConstants.logRequiredAttributeMsg("AssortmentListType");
-            return ProductEnums.AssortmentListType.NOT_DEFINED;
-        }
-
-        return ProductConstants.assortmentListTypeMap.get(assortmentListType);
-    }
 
     /**
      * Product Category is a required attribute so we want to set a default value and log if it is missing.
@@ -883,7 +867,7 @@ public class I0016UpdateParser {
         final String secSizeRange = article.getSecSizeRange();
         final String secSizeIndex = article.getSecondarySizeIndex();
         final ProductEnums.ProductCategory productCategory = parseProductCategory(article.getArticleCategory());
-        final ProductEnums.AssortmentListType assortmentListType = parseAssortmentListType(article.getAssortmentListType());
+        final ProductEnums.AssortmentListType assortmentListType = ParserUtils.parseAssortmentListType(article.getAssortmentListType());
 
         if (isSizeNotAvailable(article)) {
             return null;

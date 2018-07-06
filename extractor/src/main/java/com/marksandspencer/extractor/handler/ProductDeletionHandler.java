@@ -3,8 +3,11 @@ package com.marksandspencer.extractor.handler;
 import com.marksandspencer.extractor.domain.event.EventEnums;
 import com.marksandspencer.extractor.domain.kafka.I0016Message;
 import com.marksandspencer.extractor.domain.persistence.Product;
+import com.marksandspencer.extractor.domain.persistence.Version;
+import com.marksandspencer.extractor.domain.persistence.deletedupc.ProductDeleted;
 import com.marksandspencer.extractor.handler.event.ProductDeleteEventHandler;
 import com.marksandspencer.extractor.parser.I0016DeletionParser;
+import com.marksandspencer.extractor.repository.ProductDeletedRepository;
 import com.marksandspencer.extractor.repository.ProductRepository;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -16,6 +19,7 @@ import org.springframework.stereotype.Component;
 import java.util.Collections;
 import java.util.List;
 import java.util.Objects;
+import java.util.stream.Collectors;
 
 @Component
 public class ProductDeletionHandler {
@@ -32,16 +36,40 @@ public class ProductDeletionHandler {
     private ProductRepository productRepository;
 
     @Autowired
+    private ProductDeletedRepository productDeletedRepository;
+
+    @Autowired
     private ProductDeleteEventHandler productDeleteEventHandler;
 
     private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
     public void processMessage(final I0016Message message) {
-        if (sendEvents) {
-            processMessageToEmitDeleteEvents(message);
+
+        List<Product> deletedProducts = i0016DeletionParser.parseMessageForDeletedProducts(message);
+        List<Product> upcDeletedProducts = i0016DeletionParser.parseMessageForUpcDeletedProducts(message);
+
+        List<String> deletionIds = deletedProducts.stream().map(product -> product.getProductId()).collect(Collectors.toList());
+
+        if (deletionIds.size() > 0) {
+            MDC.put(LOGGING_FIELD_DELETIONIDS, Objects.toString(deletionIds));
         }
-        List<String> ids = getDeletionIdsFromI0016Message(message);
-        deleteProducts(ids);
+        logger.info("Successfully parsed records for deletion with Status 08, found {} to delete", deletionIds.size());
+
+        deletionIds = upcDeletedProducts.stream().map(product -> product.getProductId()).collect(Collectors.toList());
+
+        if (deletionIds.size() > 0) {
+            MDC.put(LOGGING_FIELD_DELETIONIDS, Objects.toString(deletionIds));
+        }
+        logger.info("Successfully parsed records without UPC for deletion, found {} to delete", deletionIds.size());
+
+        deletedProducts.stream().forEach(product -> processDeletedProduct(product));
+        upcDeletedProducts.stream().forEach(product -> processDeletedProduct(product));
+
+
+        if (sendEvents) {
+            processMessageToEmitDeleteEvents(message, deletedProducts, upcDeletedProducts);
+        }
+
     }
 
     private List<String> getDeletionIdsFromI0016Message(final I0016Message message) {
@@ -60,11 +88,8 @@ public class ProductDeletionHandler {
         return deletionIds;
     }
 
-    private void deleteProducts(final List<String> ids) {
-        ids.stream().forEach(this::deleteProduct);
-    }
 
-    private void deleteProduct(final String id) {
+    private void deleteExistingProduct(final String id) {
         try {
             productRepository.delete(id);
             logger.info("Product with ID: " + id + " deleted successfully");
@@ -73,9 +98,37 @@ public class ProductDeletionHandler {
         }
     }
 
-    private void processMessageToEmitDeleteEvents(final I0016Message message) {
-        List<Product> deletedProducts = i0016DeletionParser.parseMessageForDeletedProducts(message);
-        List<Product> upcDeletedProducts = i0016DeletionParser.parseMessageForUpcDeletedProducts(message);
+    private void saveDeletedProduct(final ProductDeleted product) {
+        try {
+            productDeletedRepository.save(product);
+            logger.info("Product saved successfully");
+        } catch (Exception e) {
+            logger.error("Product could not be saved", e);
+        }
+    }
+
+    private void processDeletedProduct(final Product product) {
+
+        Product existingProduct = productRepository.findByProductId(product.getProductId());
+        if (existingProduct != null) {
+            ProductDeleted productDeleted = new ProductDeleted();
+            List<Version> existingProductVersions = existingProduct.getVersion();
+            List<Version> versions = existingProductVersions.stream().map(this::getTargetVersion).collect(Collectors.toList());
+            productDeleted.setVersion(versions);
+            saveDeletedProduct(productDeleted);
+            deleteExistingProduct(product.getProductId());
+            logger.info("Product with ID: " + product.getProductId() + " deleted successfully");
+        }
+    }
+
+    private Version getTargetVersion(final Version existingVersion) {
+        Version targetVersion = new Version();
+        targetVersion.setVersion(existingVersion.getVersion());
+        targetVersion.setBarcodes(existingVersion.getBarcodes());
+        return targetVersion;
+    }
+
+    private void processMessageToEmitDeleteEvents(final I0016Message message, final List<Product> deletedProducts, final List<Product> upcDeletedProducts) {
         deletedProducts.forEach(product -> sendDeleteEvent(product, EventEnums.PRODUCT_DELETE_EVENT));
         upcDeletedProducts.forEach(product -> sendDeleteEvent(product, EventEnums.PRODUCT_UPC_DELETE_EVENT));
     }

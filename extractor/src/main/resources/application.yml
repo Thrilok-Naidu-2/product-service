@@ -13,6 +13,7 @@ spring:
       port: 27017
       database: regDB
       collectionName: Product
+      ProductDeletedCollectionName: Product-Deleted
       maxConnectionIdleTimeInMs: 1740000
   aop:
     # We want output names of classes rather than the name of the proxy class
