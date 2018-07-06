@@ -284,7 +284,7 @@ public class ProductFactory {
 
 		deliveryData.setFutDelMethDate(LocalDate.of(2016, Month.SEPTEMBER, 27));
 
-		product.setDeliveryData(deliveryData);
+		//product.setDeliveryData(deliveryData);
 		final List<Product.DemandPlanning> demandPlanningList = new ArrayList<>(1);
 		Product.DemandPlanning demandPlanning = new Product.DemandPlanning();
 		demandPlanning.setCountry("IE");
