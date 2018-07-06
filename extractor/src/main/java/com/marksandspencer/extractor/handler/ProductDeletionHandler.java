@@ -9,6 +9,7 @@ import com.marksandspencer.extractor.handler.event.ProductDeleteEventHandler;
 import com.marksandspencer.extractor.parser.I0016DeletionParser;
 import com.marksandspencer.extractor.repository.ProductDeletedRepository;
 import com.marksandspencer.extractor.repository.ProductRepository;
+import com.marksandspencer.helper.product.ParserUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.slf4j.MDC;
@@ -52,19 +53,17 @@ public class ProductDeletionHandler {
 
         if (deletionIds.size() > 0) {
             MDC.put(LOGGING_FIELD_DELETIONIDS, Objects.toString(deletionIds));
+            logger.info("Successfully parsed records for deletion with Status 08, found {} to delete", deletionIds.size());
         }
-        logger.info("Successfully parsed records for deletion with Status 08, found {} to delete", deletionIds.size());
-
         deletionIds = upcDeletedProducts.stream().map(product -> product.getProductId()).collect(Collectors.toList());
 
         if (deletionIds.size() > 0) {
             MDC.put(LOGGING_FIELD_DELETIONIDS, Objects.toString(deletionIds));
+            logger.info("Successfully parsed records without UPC for deletion, found {} to delete", deletionIds.size());
         }
-        logger.info("Successfully parsed records without UPC for deletion, found {} to delete", deletionIds.size());
 
         deletedProducts.stream().forEach(product -> processDeletedProduct(product));
         upcDeletedProducts.stream().forEach(product -> processDeletedProduct(product));
-
 
         if (sendEvents) {
             processMessageToEmitDeleteEvents(message, deletedProducts, upcDeletedProducts);
@@ -112,12 +111,18 @@ public class ProductDeletionHandler {
         Product existingProduct = productRepository.findByProductId(product.getProductId());
         if (existingProduct != null) {
             ProductDeleted productDeleted = new ProductDeleted();
+            productDeleted.setProductId(product.getProductId());
+            productDeleted.setSourceTransactionId(product.getSourceTransactionId());
+            productDeleted.setLastUpdatedSource(product.getLastUpdatedSource());
+            productDeleted.setMessageId(product.getMessageId());
+            productDeleted.setOffset(product.getOffset());
+            productDeleted.setAssortmentListType(product.getAssortmentListType());
             List<Version> existingProductVersions = existingProduct.getVersion();
             List<Version> versions = existingProductVersions.stream().map(this::getTargetVersion).collect(Collectors.toList());
             productDeleted.setVersion(versions);
             saveDeletedProduct(productDeleted);
             deleteExistingProduct(product.getProductId());
-            logger.info("Product with ID: " + product.getProductId() + " deleted successfully");
+
         }
     }
 
