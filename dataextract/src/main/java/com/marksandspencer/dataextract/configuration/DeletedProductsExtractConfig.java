@@ -21,7 +21,9 @@ import com.marksandspencer.dataextract.service.impl.DataExtractServiceImpl;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
 
+@Configuration
 public class DeletedProductsExtractConfig {
 
 	private static final String TEMP_FILE_PREFIX = "deleted_products_";
@@ -68,7 +70,7 @@ public class DeletedProductsExtractConfig {
 	}
 
 	@Bean
-	public ResponseBuilder deletedProductsExtractResponseBuilder(DataExtractTimeUtils deletedProductsExtractDataExtractTimeUtils,
+	public ResponseBuilder deletedProductsResponseBuilder(DataExtractTimeUtils deletedProductsExtractDataExtractTimeUtils,
 													   @Qualifier("deletedProductsExtractBlobManager") BlobManager deletedProductsExtractBlobManager,
 													   @Qualifier("deletedProductsExtractZippedBlobManager") BlobManager deletedProductsExtractZippedBlobManager) {
 		return new ResponseBuilder(deletedProductsExtractDataExtractTimeUtils, deletedProductsExtractBlobManager, deletedProductsExtractZippedBlobManager);
@@ -122,8 +124,8 @@ public class DeletedProductsExtractConfig {
 		return new ChunkedAsyncExtractor<>(deletedProductsExtractBlobManager, deletedProductsExtractZippedBlobManager, deletedProductsExtractFailSafeDataExtractStatusHelper, deletedProductsExtractDataExtractUtils, deletedProductsExtractChunker, deletedProductsExtractFailSafeChunkExtractor, processingConfig);
 	}
 
-	@Bean
-	public DataExtractService deletedProductsExtractDataExtractService(
+	@Bean("deletedProductsDataExtractService")
+	public DataExtractService deletedProductsDataExtractService(
 			DataExtractStatusHelper deletedProductsExtractDataExtractStatusHelper,
 			ChunkedAsyncExtractor<DeletedProduct> deletedProductsExtractChunkedAsyncExtractor) {
 		return new DataExtractServiceImpl(deletedProductsExtractDataExtractStatusHelper, deletedProductsExtractChunkedAsyncExtractor);

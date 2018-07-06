@@ -11,7 +11,7 @@ import org.springframework.data.mongodb.core.mapping.Document;
 import java.time.Instant;
 import java.util.List;
 
-@Document(collection = "#{applicationConfig.getDeletedProductCollectionName()}")
+@Document(collection = "#{applicationConfig.getProductsDeletedCollectionName()}")
 public class DeletedProduct {
 
 	@JsonProperty

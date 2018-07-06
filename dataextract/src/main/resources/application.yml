@@ -6,7 +6,6 @@ security:
   azureConn: false
   ignored: /metrics
 spring.profiles.include: 'credentials'
-spring.profiles.active: dev
 spring:
   data:
     mongodb:
@@ -14,6 +13,7 @@ spring:
       port: 27017
       database: regDB
       collectionName: Product
+      productsDeletedCollectionName: ProductsDeleted
       maxConnectionIdleTimeInMs: 1740000
   aop:
     # We want output names of classes rather than the name of the proxy class
@@ -123,6 +123,12 @@ storage:
         containerName:  productbomextracts
         blobName: bomproduct.json
         blobNameZipped: bomproduct.json.gz
+      deletedProductsExtract:
+        storageAccessPolicyName: deletedProductExtractSasPolicy
+        containerName:  deletedproductextracts
+        blobName: deletedproduct.json
+        blobNameZipped: deletedproduct.json.gz
+
 
 ---
 spring:
