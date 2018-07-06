@@ -177,7 +177,7 @@ kafka:
   timeout: 10000
   #Topic & Group to be removed from application.yml. It's passed as javaopts in helm vales and will override this. Please change in Helm.
   topic: I0016
-  group: prod_product_07
+  group: prod_product_08
   concurrency: 2
   handler:
     baseProductUrl: product-service.prod.services.mnscorp.net
