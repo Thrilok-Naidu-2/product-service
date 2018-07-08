@@ -197,32 +197,6 @@ public class DownstreamIntegrationTest {
 		}
 	}
 
-	@Test
-	public void getsDeliveryTypeByProductId() {
-		given()
-				.config(relaxedValidationConfig)
-				.when()
-				.get(path + V1 + DELIVERY_PATH + testData.getProductId())
-
-				.then()
-				.statusCode(200)
-				.body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_DELIVERY_DATA_200_SCHEMA_JSON));
-	}
-
-	@Test
-	public void getDeliveryDataListByProductIds() {
-        given()
-                .config(relaxedValidationConfig)
-                .contentType(ContentType.JSON)
-                .body(getInputAsProductId(PRODUCT_ID))
-                .when()
-                .post(path + V1 + DELIVERY_DATA_LIST_PATH)
-                .then()
-                .statusCode(200)
-                .body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_DELIVERY_DATA_LIST_200_SCHEMA_JSON))
-                .body(MATCHER_COUNT_PRODUCTS_FROM_LIST_JSON, equalTo(1))
-                .body(PRODUCT_ID_PATH, equalTo(PRODUCT_ID));
-    }
 
 	@Test
 	public void getsProducts() {
