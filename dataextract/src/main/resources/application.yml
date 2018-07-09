@@ -13,7 +13,7 @@ spring:
       port: 27017
       database: regDB
       collectionName: Product
-      productsDeletedCollectionName: ProductsDeleted
+      productDeletedCollectionName: ProductDeleted
       maxConnectionIdleTimeInMs: 1740000
   aop:
     # We want output names of classes rather than the name of the proxy class
@@ -91,6 +91,7 @@ processing:
     maxAttempts: 3
     waitBetweenAttemptsMs: 3000
     deleteTempFiles: true
+    queryTimeInMonths: 3
     testMode:
       enabled: false
       #The following parameters take effect only if testMode is enabled
@@ -124,10 +125,10 @@ storage:
         blobName: bomproduct.json
         blobNameZipped: bomproduct.json.gz
       deletedProductsExtract:
-        storageAccessPolicyName: deletedProductExtractSasPolicy
-        containerName:  deletedproductextracts
-        blobName: deletedproduct.json
-        blobNameZipped: deletedproduct.json.gz
+        storageAccessPolicyName: productDeletedExtractSasPolicy
+        containerName:  productdeletedextracts
+        blobName: productdeleted.json
+        blobNameZipped: productdeleted.json.gz
 
 
 ---
