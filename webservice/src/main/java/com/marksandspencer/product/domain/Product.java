@@ -216,10 +216,6 @@ public class Product {
     @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
     private List<BillOfMaterial> boms;
 
-    @JsonProperty
-    @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
-    private DeliveryData deliveryData;
-
     public Hierarchies getHierarchies() {
         return hierarchies;
     }
@@ -516,13 +512,6 @@ public class Product {
         this.boms = boms;
     }
 
-    public DeliveryData getDeliveryData() {
-        return deliveryData;
-    }
-
-    public void setDeliveryData(DeliveryData deliveryData) {
-        this.deliveryData = deliveryData;
-    }
 
     @Override
     public boolean equals(Object o) {
