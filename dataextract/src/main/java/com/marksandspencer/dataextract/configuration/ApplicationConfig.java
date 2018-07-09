@@ -25,11 +25,11 @@ public class ApplicationConfig {
         return collectionName;
     }
 
-    @Value("${spring.data.mongodb.productsDeletedCollectionName}")
-    private String productsDeletedCollectionName;
+    @Value("${spring.data.mongodb.productDeletedCollectionName}")
+    private String productDeletedCollectionName;
 
-    public String getProductsDeletedCollectionName() {
-        return productsDeletedCollectionName;
+    public String getProductDeletedCollectionName() {
+        return productDeletedCollectionName;
     }
 
     public void setCollectionName(final String collectionName) {
