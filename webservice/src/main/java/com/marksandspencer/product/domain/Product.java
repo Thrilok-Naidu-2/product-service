@@ -215,6 +215,18 @@ public class Product {
     @JsonProperty
     @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
     private List<BillOfMaterial> boms;
+        
+    @JsonIgnore
+    @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
+    private DeliveryData deliveryData;
+
+    public DeliveryData getDeliveryData() {
+    return deliveryData;
+    }
+
+    public void setDeliveryData(DeliveryData deliveryData) {
+    this.deliveryData = deliveryData;
+    }
 
     public Hierarchies getHierarchies() {
         return hierarchies;
