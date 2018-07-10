@@ -12,27 +12,27 @@ import java.time.ZoneOffset;
 import java.time.ZonedDateTime;
 
 @Component
-public class DeletedProductsExtractQueries implements DataExtractQueries<ProductDeleted>{
+public class ProductDeletedExtractQueries implements DataExtractQueries<ProductDeleted>{
 
-	private final DeletedProductRepository deletedProductRepository;
+	private final ProductDeletedRepository productDeletedRepository;
 
-	@Value("${processing.deletedProductsExtract.queryTimeInMonths}")
+	@Value("${processing.productDeletedExtract.queryTimeInMonths}")
 	private int monthsToMinus;
 
 	@Autowired
-	public DeletedProductsExtractQueries(final DeletedProductRepository deletedProductRepository) {
-		this.deletedProductRepository = deletedProductRepository;
+	public ProductDeletedExtractQueries(final ProductDeletedRepository productDeletedRepository) {
+		this.productDeletedRepository = productDeletedRepository;
 	}
 
 	@Override
 	public long count() {
 		Instant queryTime = ZonedDateTime.now(ZoneOffset.UTC).minusMonths(monthsToMinus).toInstant();
-		return deletedProductRepository.countByLastUpdatedSourceAfter(queryTime);
+		return productDeletedRepository.countByLastUpdatedSourceAfter(queryTime);
 	}
 
 	@Override
 	public Page<ProductDeleted> findAll(final Pageable pageable) {
 		Instant queryTime = ZonedDateTime.now(ZoneOffset.UTC).minusMonths(monthsToMinus).toInstant();
-		return deletedProductRepository.findByLastUpdatedSourceAfter(queryTime, pageable);
+		return productDeletedRepository.findByLastUpdatedSourceAfter(queryTime, pageable);
 	}
 }

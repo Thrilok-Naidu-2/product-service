@@ -12,10 +12,10 @@ import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 @RequestMapping(value = "/api/products/v1")
-public class DeletedProductsExtractController extends AbstractExtractController{
+public class ProductDeletedExtractController extends AbstractExtractController{
 
 	@Autowired
-	public DeletedProductsExtractController(
+	public ProductDeletedExtractController(
 			@Qualifier("deletedProductsDataExtractService") DataExtractService dataExtractService,
 			@Qualifier("deletedProductsResponseBuilder") ResponseBuilder responseBuilder) {
 		super(dataExtractService, responseBuilder);

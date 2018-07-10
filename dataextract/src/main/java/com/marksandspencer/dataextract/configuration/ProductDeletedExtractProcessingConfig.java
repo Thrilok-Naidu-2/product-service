@@ -3,7 +3,7 @@ package com.marksandspencer.dataextract.configuration;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.context.annotation.Configuration;
 
-@ConfigurationProperties(prefix = "processing.deletedProductsExtract")
+@ConfigurationProperties(prefix = "processing.productDeletedExtract")
 @Configuration
-public class DeletedProductsExtractProcessingConfig extends ChunkedProcessingConfig{
+public class ProductDeletedExtractProcessingConfig extends ChunkedProcessingConfig{
 }

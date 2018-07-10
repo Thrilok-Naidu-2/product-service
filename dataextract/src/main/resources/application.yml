@@ -82,7 +82,7 @@ processing:
       #The following parameters take effect only if testMode is enabled
       firstChunkNo: 0
       maxNumOfChunks: 4
-  deletedProductsExtract:
+  productDeletedExtract:
     type: CHUNKED
     extractInterval:  16
     estimatedTimeToCreateInSec: 10
@@ -124,7 +124,7 @@ storage:
         containerName:  productbomextracts
         blobName: bomproduct.json
         blobNameZipped: bomproduct.json.gz
-      deletedProductsExtract:
+      productDeletedExtract:
         storageAccessPolicyName: productDeletedExtractSasPolicy
         containerName:  productdeletedextracts
         blobName: productdeleted.json
@@ -162,8 +162,8 @@ processing:
   bomExtract:
     chunkSize: 3
     estimatedTimeToCreateInSec: 5
-  deletedProductsExtract:
-    chunkSize: 4
+  productDeletedExtract:
+    chunkSize: 1
     estimatedTimeToCreateInSec: 5
 
 storage:
@@ -177,7 +177,7 @@ storage:
         containerName: acceptancetest-productextracts
       bomExtract:
         containerName: acceptancetest-productextracts
-      deletedProductsExtract:
+      productDeletedExtract:
         containerName:  acceptancetest-productdeletedextracts
 
 ---
@@ -201,7 +201,7 @@ processing:
     estimatedTimeToCreateInSec: 7200
   bomExtract:
     estimatedTimeToCreateInSec: 7200
-  deletedProductsExtract:
+  productDeletedExtract:
     estimatedTimeToCreateInSec: 1200
 
 storage:
@@ -215,7 +215,7 @@ storage:
         containerName: stage-productextracts
       bomExtract:
         containerName: stage-productbomextracts
-      deletedProductsExtract:
+      productDeletedExtract:
         containerName: stage-productdeletedextracts
 security:
   azureConn: true
@@ -241,7 +241,7 @@ processing:
     estimatedTimeToCreateInSec: 7200
   bomExtract:
     estimatedTimeToCreateInSec: 7200
-  deletedProductsExtract:
+  productDeletedExtract:
     estimatedTimeToCreateInSec: 1200
 
 storage:
@@ -255,7 +255,7 @@ storage:
         containerName: dev-productextracts
       bomExtract:
         containerName: dev-productbomextracts
-      deletedProductsExtract:
+      productDeletedExtract:
         containerName: dev-productdeletedextracts
 security:
   azureConn: true
@@ -281,7 +281,7 @@ processing:
     estimatedTimeToCreateInSec: 1800
   bomExtract:
     estimatedTimeToCreateInSec: 1800
-  deletedProductsExtract:
+  productDeletedExtract:
     estimatedTimeToCreateInSec: 180
 
 storage:
@@ -295,7 +295,7 @@ storage:
         containerName: prod-productextracts
       bomExtract:
         containerName: prod-productbomextracts
-      deletedProductsExtract:
+      productDeletedExtract:
         containerName: prod-productdeletedextracts
 
 security:

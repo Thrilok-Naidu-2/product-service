@@ -7,7 +7,7 @@ import org.springframework.data.mongodb.repository.MongoRepository;
 
 import java.time.Instant;
 
-public interface DeletedProductRepository extends MongoRepository<ProductDeleted, String> {
+public interface ProductDeletedRepository extends MongoRepository<ProductDeleted, String> {
 
 	Page<ProductDeleted> findByLastUpdatedSourceAfter(Instant instant, Pageable pageable);
 

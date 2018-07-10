@@ -9,7 +9,7 @@ import com.marksandspencer.dataextract.helper.DataExtractTimeUtils;
 import com.marksandspencer.dataextract.helper.DataExtractUtils;
 import com.marksandspencer.dataextract.helper.FailSafeProcessor;
 import com.marksandspencer.dataextract.repository.DataExtractStatusRepository;
-import com.marksandspencer.dataextract.repository.DeletedProductsExtractQueries;
+import com.marksandspencer.dataextract.repository.ProductDeletedExtractQueries;
 import com.marksandspencer.dataextract.service.ChunkExtractor;
 import com.marksandspencer.dataextract.service.ChunkedAsyncExtractor;
 import com.marksandspencer.dataextract.service.Chunker;
@@ -24,7 +24,7 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
 @Configuration
-public class DeletedProductsExtractConfig {
+public class ProductDeletedExtractConfig {
 
 	private static final String TEMP_FILE_PREFIX = "deleted_products_";
 
@@ -32,18 +32,18 @@ public class DeletedProductsExtractConfig {
 	public static final String EXTRACT_STATUS_RECORD_NAME = "deletedproducts";
 
 	@Bean("deletedProductsExtractBlobContext")
-	public DataExtractBlobContext deletedProductsExtractBlobContext(@Value("${storage.blob.resourceContext.deletedProductsExtract.blobName}") String blobName,
-														  @Value("${storage.blob.resourceContext.deletedProductsExtract.storageAccessPolicyName}") String storageAccessPolicyName,
-														  @Value("${storage.blob.resourceContext.deletedProductsExtract.containerName}") String containerName,
-														  DeletedProductsExtractProcessingConfig processingConfig) {
+	public DataExtractBlobContext deletedProductsExtractBlobContext(@Value("${storage.blob.resourceContext.productDeletedExtract.blobName}") String blobName,
+														  @Value("${storage.blob.resourceContext.productDeletedExtract.storageAccessPolicyName}") String storageAccessPolicyName,
+														  @Value("${storage.blob.resourceContext.productDeletedExtract.containerName}") String containerName,
+														  ProductDeletedExtractProcessingConfig processingConfig) {
 		return new DataExtractBlobContext(blobName, storageAccessPolicyName, containerName, processingConfig);
 	}
 
 	@Bean("deletedProductsExtractZippedBlobContext")
-	public DataExtractBlobContext deletedProductsExtractZippedBlobContext(@Value("${storage.blob.resourceContext.deletedProductsExtract.blobNameZipped}") String blobName,
-																@Value("${storage.blob.resourceContext.deletedProductsExtract.storageAccessPolicyName}") String storageAccessPolicyName,
-																@Value("${storage.blob.resourceContext.deletedProductsExtract.containerName}") String containerName,
-																DeletedProductsExtractProcessingConfig processingConfig) {
+	public DataExtractBlobContext deletedProductsExtractZippedBlobContext(@Value("${storage.blob.resourceContext.productDeletedExtract.blobNameZipped}") String blobName,
+																@Value("${storage.blob.resourceContext.productDeletedExtract.storageAccessPolicyName}") String storageAccessPolicyName,
+																@Value("${storage.blob.resourceContext.productDeletedExtract.containerName}") String containerName,
+																ProductDeletedExtractProcessingConfig processingConfig) {
 		return new DataExtractBlobContext(blobName, storageAccessPolicyName, containerName, processingConfig);
 	}
 
@@ -60,7 +60,7 @@ public class DeletedProductsExtractConfig {
 	}
 
 	@Bean
-	public DataExtractTimeUtils deletedProductsExtractDataExtractTimeUtils(DeletedProductsExtractProcessingConfig processingConfig) {
+	public DataExtractTimeUtils deletedProductsExtractDataExtractTimeUtils(ProductDeletedExtractProcessingConfig processingConfig) {
 		return new DataExtractTimeUtils(processingConfig);
 	}
 
@@ -85,7 +85,7 @@ public class DeletedProductsExtractConfig {
 	}
 
 	@Bean
-	public FailSafeProcessor deletedProductsExtractFailSafeProcessor(DeletedProductsExtractProcessingConfig processingConfig) {
+	public FailSafeProcessor deletedProductsExtractFailSafeProcessor(ProductDeletedExtractProcessingConfig processingConfig) {
 		return new FailSafeProcessor(processingConfig);
 	}
 
@@ -98,12 +98,12 @@ public class DeletedProductsExtractConfig {
 	}
 
 	@Bean
-	public Chunker<ProductDeleted> deletedProductsExtractChunker(DeletedProductsExtractQueries deletedProductsExtractQueries, DeletedProductsExtractProcessingConfig processingConfig) {
-		return new Chunker<>(deletedProductsExtractQueries, processingConfig);
+	public Chunker<ProductDeleted> deletedProductsExtractChunker(ProductDeletedExtractQueries productDeletedExtractQueries, ProductDeletedExtractProcessingConfig processingConfig) {
+		return new Chunker<>(productDeletedExtractQueries, processingConfig);
 	}
 
 	@Bean
-	public ChunkExtractor<ProductDeleted> deletedProductsExtractChunkExtractor(DeletedProductsExtractQueries dataExtractQueries, DataExtractUtils deletedProductsExtractDataExtractUtils) {
+	public ChunkExtractor<ProductDeleted> deletedProductsExtractChunkExtractor(ProductDeletedExtractQueries dataExtractQueries, DataExtractUtils deletedProductsExtractDataExtractUtils) {
 		return new ChunkExtractor<>(dataExtractQueries, deletedProductsExtractDataExtractUtils);
 	}
 
@@ -120,7 +120,7 @@ public class DeletedProductsExtractConfig {
 			DataExtractUtils deletedProductsExtractDataExtractUtils,
 			Chunker<ProductDeleted> deletedProductsExtractChunker,
 			FailSafeChunkExtractor<ProductDeleted> deletedProductsExtractFailSafeChunkExtractor,
-			DeletedProductsExtractProcessingConfig processingConfig) {
+			ProductDeletedExtractProcessingConfig processingConfig) {
 		return new ChunkedAsyncExtractor<>(deletedProductsExtractBlobManager, deletedProductsExtractZippedBlobManager, deletedProductsExtractFailSafeDataExtractStatusHelper, deletedProductsExtractDataExtractUtils, deletedProductsExtractChunker, deletedProductsExtractFailSafeChunkExtractor, processingConfig);
 	}
 

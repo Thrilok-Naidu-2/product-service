@@ -1,15 +1,15 @@
 package com.marksandspencer.dataextract;
 
 import com.marksandspencer.dataextract.configuration.DataExtractBlobContext;
-import com.marksandspencer.dataextract.configuration.DeletedProductsExtractConfig;
-import com.marksandspencer.dataextract.configuration.DeletedProductsExtractProcessingConfig;
+import com.marksandspencer.dataextract.configuration.ProductDeletedExtractConfig;
+import com.marksandspencer.dataextract.configuration.ProductDeletedExtractProcessingConfig;
 import com.marksandspencer.dataextract.configuration.ProcessingConfig;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;
 
 public class ProductDeletedExtractAcceptanceTest extends AbstractProductDeletedExtractAcceptanceTest {
 
-    private static final String EXTRACT_NAME = DeletedProductsExtractConfig.EXTRACT_STATUS_RECORD_NAME;
+    private static final String EXTRACT_NAME = ProductDeletedExtractConfig.EXTRACT_STATUS_RECORD_NAME;
 
     private static final String DATA_EXTRACT_PATH = "/api/products/v1/dataextract/deletedProducts";
 
@@ -22,7 +22,7 @@ public class ProductDeletedExtractAcceptanceTest extends AbstractProductDeletedE
     private DataExtractBlobContext zippedBlobContext;
 
     @Autowired
-    private DeletedProductsExtractProcessingConfig processingConfig;
+    private ProductDeletedExtractProcessingConfig processingConfig;
 
     @Override
     protected String getExtractName() {

@@ -9,7 +9,7 @@ import com.marksandspencer.dataextract.domain.ProductDeleted;
 import com.marksandspencer.dataextract.domain.status.DataExtractStatus;
 import com.marksandspencer.dataextract.domain.status.ExtractStatus;
 import com.marksandspencer.dataextract.repository.DataExtractStatusRepository;
-import com.marksandspencer.dataextract.repository.DeletedProductRepository;
+import com.marksandspencer.dataextract.repository.ProductDeletedRepository;
 import com.marksandspencer.dataextract.testutils.ProductDeletedFactory;
 import io.restassured.RestAssured;
 import io.restassured.module.jsv.JsonSchemaValidator;
@@ -100,7 +100,7 @@ public abstract class AbstractProductDeletedExtractAcceptanceTest {
     protected DataExtractStatusRepository dataExtractStatusRepository;
 
     @Autowired
-    protected DeletedProductRepository deletedProductRepository;
+    protected ProductDeletedRepository productDeletedRepository;
 
     @Autowired
     protected UserConfig userConfig;
@@ -297,7 +297,7 @@ public abstract class AbstractProductDeletedExtractAcceptanceTest {
     }
 
     private void assertEmptyCollection() {
-        long numOfProductsBeforeTest = deletedProductRepository.count();
+        long numOfProductsBeforeTest = productDeletedRepository.count();
         assertThat(USAGE_MESSAGE, numOfProductsBeforeTest, is(0L));
     }
 
@@ -310,7 +310,7 @@ public abstract class AbstractProductDeletedExtractAcceptanceTest {
 
     private List<ProductDeleted> createTestProduct() {
         List<ProductDeleted> productDeleteds = ProductDeletedFactory.getProductsList();
-        productDeleteds.forEach(deletedProd -> deletedProductRepository.save(deletedProd));
+        productDeleteds.forEach(deletedProd -> productDeletedRepository.save(deletedProd));
         return productDeleteds;
     }
 
@@ -321,7 +321,7 @@ public abstract class AbstractProductDeletedExtractAcceptanceTest {
 
 
     private void deleteTestProducts() {
-        deletedProductRepository.deleteAll();
+        productDeletedRepository.deleteAll();
     }
 
     private String getPath() {
