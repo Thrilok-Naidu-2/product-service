@@ -12,7 +12,7 @@ import java.time.ZoneOffset;
 import java.time.ZonedDateTime;
 
 @Component
-public class ProductDeletedExtractQueries implements DataExtractQueries<ProductDeleted>{
+public class ProductDeletedExtractQueries implements DataExtractQueries<ProductDeleted> {
 
 	private final ProductDeletedRepository productDeletedRepository;
 

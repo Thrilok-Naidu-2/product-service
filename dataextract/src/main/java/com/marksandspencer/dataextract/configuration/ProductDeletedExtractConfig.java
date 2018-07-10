@@ -116,12 +116,12 @@ public class ProductDeletedExtractConfig {
 	public ChunkedAsyncExtractor<ProductDeleted> deletedProductsExtractChunkedAsyncExtractor(
 			@Qualifier("deletedProductsExtractBlobManager") BlobManager deletedProductsExtractBlobManager,
 			@Qualifier("deletedProductsExtractZippedBlobManager") BlobManager deletedProductsExtractZippedBlobManager,
-			FailSafeDataExtractStatusHelper deletedProductsExtractFailSafeDataExtractStatusHelper,
+			@Qualifier("deletedProductsExtractFailSafeDataExtractStatusHelper") FailSafeDataExtractStatusHelper failSafeDataExtractStatusHelper,
 			DataExtractUtils deletedProductsExtractDataExtractUtils,
 			Chunker<ProductDeleted> deletedProductsExtractChunker,
 			FailSafeChunkExtractor<ProductDeleted> deletedProductsExtractFailSafeChunkExtractor,
 			ProductDeletedExtractProcessingConfig processingConfig) {
-		return new ChunkedAsyncExtractor<>(deletedProductsExtractBlobManager, deletedProductsExtractZippedBlobManager, deletedProductsExtractFailSafeDataExtractStatusHelper, deletedProductsExtractDataExtractUtils, deletedProductsExtractChunker, deletedProductsExtractFailSafeChunkExtractor, processingConfig);
+		return new ChunkedAsyncExtractor<>(deletedProductsExtractBlobManager, deletedProductsExtractZippedBlobManager, failSafeDataExtractStatusHelper, deletedProductsExtractDataExtractUtils, deletedProductsExtractChunker, deletedProductsExtractFailSafeChunkExtractor, processingConfig);
 	}
 
 	@Bean("deletedProductsDataExtractService")
