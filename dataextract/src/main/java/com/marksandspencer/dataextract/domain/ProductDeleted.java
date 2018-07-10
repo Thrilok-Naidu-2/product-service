@@ -5,6 +5,9 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.marksandspencer.utils.json.serializer.CustomInstantIsoDeserializer;
 import com.marksandspencer.utils.json.serializer.CustomInstantIsoSerializer;
+import org.apache.commons.lang3.builder.EqualsBuilder;
+import org.apache.commons.lang3.builder.HashCodeBuilder;
+import org.apache.commons.lang3.builder.ToStringBuilder;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.mapping.Document;
 
@@ -12,7 +15,7 @@ import java.time.Instant;
 import java.util.List;
 
 @Document(collection = "#{applicationConfig.getProductDeletedCollectionName()}")
-public class DeletedProduct {
+public class ProductDeleted {
 
 	@JsonProperty
 	@Id
@@ -72,4 +75,44 @@ public class DeletedProduct {
 		this.lastUpdatedSource = lastUpdatedSource;
 	}
 
+	@Override
+	public String toString() {
+		return new ToStringBuilder(this)
+				.append("productId", productId)
+				.append("assortmentListType", assortmentListType)
+				.append("status", status)
+				.append("version", version)
+				.append("lastUpdatedSource", lastUpdatedSource)
+				.toString();
+	}
+
+	@Override
+	public boolean equals(final Object o) {
+		if (this == o) {
+			return true;
+		}
+
+		if (o == null || getClass() != o.getClass()) {
+			return false;
+		}
+
+		final ProductDeleted that = (ProductDeleted) o;
+
+		return new EqualsBuilder()
+				.append(productId, that.productId)
+				.append(assortmentListType, that.assortmentListType)
+				.append(status, that.status)
+				.append(version, that.version)
+				.isEquals();
+	}
+
+	@Override
+	public int hashCode() {
+		return new HashCodeBuilder(17, 37)
+				.append(productId)
+				.append(assortmentListType)
+				.append(status)
+				.append(version)
+				.toHashCode();
+	}
 }

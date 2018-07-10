@@ -162,6 +162,9 @@ processing:
   bomExtract:
     chunkSize: 3
     estimatedTimeToCreateInSec: 5
+  deletedProductsExtract:
+    chunkSize: 4
+    estimatedTimeToCreateInSec: 5
 
 storage:
   blob:
@@ -174,6 +177,8 @@ storage:
         containerName: acceptancetest-productextracts
       bomExtract:
         containerName: acceptancetest-productextracts
+      deletedProductsExtract:
+        containerName:  acceptancetest-productdeletedextracts
 
 ---
 spring:
@@ -195,7 +200,9 @@ processing:
   candhExtract:
     estimatedTimeToCreateInSec: 7200
   bomExtract:
-      estimatedTimeToCreateInSec: 7200
+    estimatedTimeToCreateInSec: 7200
+  deletedProductsExtract:
+    estimatedTimeToCreateInSec: 1200
 
 storage:
   blob:
@@ -208,6 +215,8 @@ storage:
         containerName: stage-productextracts
       bomExtract:
         containerName: stage-productbomextracts
+      deletedProductsExtract:
+        containerName: stage-productdeletedextracts
 security:
   azureConn: true
 
@@ -231,7 +240,9 @@ processing:
   candhExtract:
     estimatedTimeToCreateInSec: 7200
   bomExtract:
-      estimatedTimeToCreateInSec: 7200
+    estimatedTimeToCreateInSec: 7200
+  deletedProductsExtract:
+    estimatedTimeToCreateInSec: 1200
 
 storage:
   blob:
@@ -244,6 +255,8 @@ storage:
         containerName: dev-productextracts
       bomExtract:
         containerName: dev-productbomextracts
+      deletedProductsExtract:
+        containerName: dev-productdeletedextracts
 security:
   azureConn: true
 
@@ -268,6 +281,8 @@ processing:
     estimatedTimeToCreateInSec: 1800
   bomExtract:
     estimatedTimeToCreateInSec: 1800
+  deletedProductsExtract:
+    estimatedTimeToCreateInSec: 180
 
 storage:
   blob:
@@ -280,6 +295,8 @@ storage:
         containerName: prod-productextracts
       bomExtract:
         containerName: prod-productbomextracts
+      deletedProductsExtract:
+        containerName: prod-productdeletedextracts
 
 security:
   azureConn: true

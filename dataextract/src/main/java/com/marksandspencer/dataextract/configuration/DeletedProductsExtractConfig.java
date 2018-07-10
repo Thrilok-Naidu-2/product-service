@@ -4,7 +4,7 @@ import com.marksandspencer.blob.model.BlobContext;
 import com.marksandspencer.blob.service.BlobManager;
 import com.marksandspencer.blob.service.CloudBlobService;
 import com.marksandspencer.dataextract.controller.ResponseBuilder;
-import com.marksandspencer.dataextract.domain.DeletedProduct;
+import com.marksandspencer.dataextract.domain.ProductDeleted;
 import com.marksandspencer.dataextract.helper.DataExtractTimeUtils;
 import com.marksandspencer.dataextract.helper.DataExtractUtils;
 import com.marksandspencer.dataextract.helper.FailSafeProcessor;
@@ -98,28 +98,28 @@ public class DeletedProductsExtractConfig {
 	}
 
 	@Bean
-	public Chunker<DeletedProduct> deletedProductsExtractChunker(DeletedProductsExtractQueries deletedProductsExtractQueries, DeletedProductsExtractProcessingConfig processingConfig) {
+	public Chunker<ProductDeleted> deletedProductsExtractChunker(DeletedProductsExtractQueries deletedProductsExtractQueries, DeletedProductsExtractProcessingConfig processingConfig) {
 		return new Chunker<>(deletedProductsExtractQueries, processingConfig);
 	}
 
 	@Bean
-	public ChunkExtractor<DeletedProduct> deletedProductsExtractChunkExtractor(DeletedProductsExtractQueries dataExtractQueries, DataExtractUtils deletedProductsExtractDataExtractUtils) {
+	public ChunkExtractor<ProductDeleted> deletedProductsExtractChunkExtractor(DeletedProductsExtractQueries dataExtractQueries, DataExtractUtils deletedProductsExtractDataExtractUtils) {
 		return new ChunkExtractor<>(dataExtractQueries, deletedProductsExtractDataExtractUtils);
 	}
 
 	@Bean
-	public FailSafeChunkExtractor<DeletedProduct> deletedProductsExtractFailSafeChunkExtractor(ChunkExtractor<DeletedProduct> deletedProductsExtractChunkExtractor, FailSafeProcessor deletedProductsExtractFailSafeProcessor) {
+	public FailSafeChunkExtractor<ProductDeleted> deletedProductsExtractFailSafeChunkExtractor(ChunkExtractor<ProductDeleted> deletedProductsExtractChunkExtractor, FailSafeProcessor deletedProductsExtractFailSafeProcessor) {
 		return new FailSafeChunkExtractor<>(deletedProductsExtractChunkExtractor, deletedProductsExtractFailSafeProcessor);
 	}
 
 	@Bean
-	public ChunkedAsyncExtractor<DeletedProduct> deletedProductsExtractChunkedAsyncExtractor(
+	public ChunkedAsyncExtractor<ProductDeleted> deletedProductsExtractChunkedAsyncExtractor(
 			@Qualifier("deletedProductsExtractBlobManager") BlobManager deletedProductsExtractBlobManager,
 			@Qualifier("deletedProductsExtractZippedBlobManager") BlobManager deletedProductsExtractZippedBlobManager,
 			FailSafeDataExtractStatusHelper deletedProductsExtractFailSafeDataExtractStatusHelper,
 			DataExtractUtils deletedProductsExtractDataExtractUtils,
-			Chunker<DeletedProduct> deletedProductsExtractChunker,
-			FailSafeChunkExtractor<DeletedProduct> deletedProductsExtractFailSafeChunkExtractor,
+			Chunker<ProductDeleted> deletedProductsExtractChunker,
+			FailSafeChunkExtractor<ProductDeleted> deletedProductsExtractFailSafeChunkExtractor,
 			DeletedProductsExtractProcessingConfig processingConfig) {
 		return new ChunkedAsyncExtractor<>(deletedProductsExtractBlobManager, deletedProductsExtractZippedBlobManager, deletedProductsExtractFailSafeDataExtractStatusHelper, deletedProductsExtractDataExtractUtils, deletedProductsExtractChunker, deletedProductsExtractFailSafeChunkExtractor, processingConfig);
 	}
@@ -127,7 +127,7 @@ public class DeletedProductsExtractConfig {
 	@Bean("deletedProductsDataExtractService")
 	public DataExtractService deletedProductsDataExtractService(
 			DataExtractStatusHelper deletedProductsExtractDataExtractStatusHelper,
-			ChunkedAsyncExtractor<DeletedProduct> deletedProductsExtractChunkedAsyncExtractor) {
+			ChunkedAsyncExtractor<ProductDeleted> deletedProductsExtractChunkedAsyncExtractor) {
 		return new DataExtractServiceImpl(deletedProductsExtractDataExtractStatusHelper, deletedProductsExtractChunkedAsyncExtractor);
 	}
 }

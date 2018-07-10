@@ -1,6 +1,6 @@
 package com.marksandspencer.dataextract.repository;
 
-import com.marksandspencer.dataextract.domain.DeletedProduct;
+import com.marksandspencer.dataextract.domain.ProductDeleted;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.data.domain.Page;
@@ -12,7 +12,7 @@ import java.time.ZoneOffset;
 import java.time.ZonedDateTime;
 
 @Component
-public class DeletedProductsExtractQueries implements DataExtractQueries<DeletedProduct>{
+public class DeletedProductsExtractQueries implements DataExtractQueries<ProductDeleted>{
 
 	private final DeletedProductRepository deletedProductRepository;
 
@@ -26,11 +26,12 @@ public class DeletedProductsExtractQueries implements DataExtractQueries<Deleted
 
 	@Override
 	public long count() {
-		return deletedProductRepository.count();
+		Instant queryTime = ZonedDateTime.now(ZoneOffset.UTC).minusMonths(monthsToMinus).toInstant();
+		return deletedProductRepository.countByLastUpdatedSourceAfter(queryTime);
 	}
 
 	@Override
-	public Page<DeletedProduct> findAll(final Pageable pageable) {
+	public Page<ProductDeleted> findAll(final Pageable pageable) {
 		Instant queryTime = ZonedDateTime.now(ZoneOffset.UTC).minusMonths(monthsToMinus).toInstant();
 		return deletedProductRepository.findByLastUpdatedSourceAfter(queryTime, pageable);
 	}
