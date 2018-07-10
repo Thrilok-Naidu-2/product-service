@@ -11,7 +11,7 @@ public class ProductDeletedExtractAcceptanceTest extends AbstractProductDeletedE
 
     private static final String EXTRACT_NAME = DeletedProductsExtractConfig.EXTRACT_STATUS_RECORD_NAME;
 
-    private static final String DATA_EXTRACT_PATH = "/api/products/v1/dataextract/deleted";
+    private static final String DATA_EXTRACT_PATH = "/api/products/v1/dataextract/deletedProducts";
 
     @Autowired
     @Qualifier("deletedProductsExtractBlobContext")

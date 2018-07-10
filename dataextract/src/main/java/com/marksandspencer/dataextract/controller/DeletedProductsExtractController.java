@@ -21,7 +21,7 @@ public class DeletedProductsExtractController extends AbstractExtractController{
 		super(dataExtractService, responseBuilder);
 	}
 
-	@RequestMapping(value = "/dataextract/deleted", method = RequestMethod.GET)
+	@RequestMapping(value = "/dataextract/deletedProducts", method = RequestMethod.GET)
 	public ResponseEntity<DataExtractResponse> getDataExtract() {
 		return super.getDataExtract();
 	}
