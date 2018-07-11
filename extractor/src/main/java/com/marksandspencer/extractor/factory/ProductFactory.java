@@ -8,6 +8,7 @@ import com.marksandspencer.extractor.domain.persistence.ProductEnums;
 import com.marksandspencer.extractor.domain.persistence.ProductGroups;
 import com.marksandspencer.extractor.domain.persistence.StoreDisplaySales;
 import com.marksandspencer.extractor.domain.persistence.Tax;
+import com.marksandspencer.extractor.domain.persistence.deletedupc.ProductDeleted;
 import org.springframework.stereotype.Component;
 
 import java.time.Instant;
@@ -22,9 +23,11 @@ import static java.util.Arrays.asList;
 @Component
 public class ProductFactory {
 
+    private static final String DEFAULT_PRODUCT_ID = "000000021200085999";
+
     public static Product getProduct_001() {
         final Product product = new Product();
-        product.setProductId("000000021200085999");
+        product.setProductId(DEFAULT_PRODUCT_ID);
         product.setParentProductId("000000000021200085");
         product.setProductType(ProductEnums.ProductType.FASHION);
         product.setMerchandiseCat("A51020102");
@@ -62,7 +65,7 @@ public class ProductFactory {
 
     public static Product getProduct_001_Changed() {
         final Product product = new Product();
-        product.setProductId("000000021200085999");
+        product.setProductId(DEFAULT_PRODUCT_ID);
         product.setParentProductId("000000000021200085");
         product.setProductType(ProductEnums.ProductType.HARD_GOODS);
         product.setMerchandiseCat("A51020102");
@@ -87,7 +90,7 @@ public class ProductFactory {
 
     public static Product getProduct_001_UPC_Removed() {
         final Product product = new Product();
-        product.setProductId("000000021200085999");
+        product.setProductId(DEFAULT_PRODUCT_ID);
         product.setParentProductId("000000000021200085");
         product.setProductType(ProductEnums.ProductType.HARD_GOODS);
         product.setMerchandiseCat("A51020102");
@@ -109,7 +112,7 @@ public class ProductFactory {
 
     public static Product getProduct_001_Deleted() {
         final Product product = new Product();
-        product.setProductId("000000021200085999");
+        product.setProductId(DEFAULT_PRODUCT_ID);
         product.setParentProductId("000000000021200085");
         product.setProductType(ProductEnums.ProductType.HARD_GOODS);
         product.setMerchandiseCat("A51020102");
@@ -127,6 +130,24 @@ public class ProductFactory {
         final Instant instant = Instant.parse("2017-03-14T13:23:03Z");
         product.setLastUpdatedSource(instant);
         return product;
+    }
+
+    public static ProductDeleted getExistingProductDeleted() {
+        final ProductDeleted productDeleted = new ProductDeleted();
+        productDeleted.setProductId(DEFAULT_PRODUCT_ID);
+        productDeleted.setStatus("08");
+        productDeleted.setAssortmentListType(ProductEnums.AssortmentListType.C_AND_H);
+        productDeleted.setLastUpdatedSource(Instant.parse("2018-03-14T13:23:03Z"));
+        return productDeleted;
+    }
+
+    public static ProductDeleted getExistingOutDatedProductDeleted() {
+        final ProductDeleted productDeleted = new ProductDeleted();
+        productDeleted.setProductId(DEFAULT_PRODUCT_ID);
+        productDeleted.setStatus("08");
+        productDeleted.setAssortmentListType(ProductEnums.AssortmentListType.C_AND_H);
+        productDeleted.setLastUpdatedSource(Instant.parse("2016-03-13T13:23:03Z"));
+        return productDeleted;
     }
 
     public static Colour colour(String code, ColourDescription... descriptions) {

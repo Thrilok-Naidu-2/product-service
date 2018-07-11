@@ -2,8 +2,10 @@ package com.marksandspencer.extractor.handler;
 
 import com.marksandspencer.common.service.ChangeTypeEnums;
 import com.marksandspencer.extractor.domain.persistence.Product;
+import com.marksandspencer.extractor.domain.persistence.deletedupc.ProductDeleted;
 import com.marksandspencer.extractor.factory.ProductFactory;
 import com.marksandspencer.extractor.handler.event.ProductUpdateEventHandler;
+import com.marksandspencer.extractor.repository.ProductDeletedRepository;
 import com.marksandspencer.extractor.repository.ProductRepository;
 import com.marksandspencer.common.service.EventHubService;
 import org.junit.Before;
@@ -16,6 +18,7 @@ import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.when;
 import static org.springframework.test.util.ReflectionTestUtils.setField;
 
 
@@ -27,9 +30,15 @@ public class ProductUpdateHandlerTest {
 
 	private static final Product PRODUCT = ProductFactory.getProduct_001();
 
+	private static final ProductDeleted EXISTING_DELETED_PRODUCT = ProductFactory.getExistingProductDeleted();
+
+	private static final ProductDeleted EXISTING_DELETED_PRODUCT_OUTDATED = ProductFactory.getExistingOutDatedProductDeleted();
+
 	private static final Product PRODUCT_UPDATED = ProductFactory.getProduct_001_Changed();
 
 	private final ProductRepository productRepository = mock(ProductRepository.class);
+
+	private final ProductDeletedRepository productDeletedRepository = mock(ProductDeletedRepository.class);
 
 	private final ProductUpdateEventHandler productUpdateEventHandler = new ProductUpdateEventHandler();
 
@@ -48,6 +57,8 @@ public class ProductUpdateHandlerTest {
 
 	@Before
 	public void before() {
+		productUpdateHandler.setProductRepository(productRepository);
+		productUpdateHandler.setProductDeletedRepository(productDeletedRepository);
 		productUpdateHandler.setProductRepository(productRepository);
 		productUpdateEventHandler.setEventHubService(eventHubService);
 		productUpdateHandler.setProductUpdateEventHandler(productUpdateEventHandler);
@@ -83,5 +94,27 @@ public class ProductUpdateHandlerTest {
         verify(productRepository , times(1)).save(PRODUCT);
     }
 
+	@Test
+	public void testHandlerIfDeletedProductIsAvailable() throws Exception {
+		when(productDeletedRepository.findByProductId(PRODUCT.getProductId())).thenReturn(EXISTING_DELETED_PRODUCT);
+		productUpdateHandler.processProduct(PRODUCT);
+
+		verify(productRepository , never()).save(PRODUCT);
+	}
+
+	@Test
+	public void testHandlerIfDeletedProductIsAvailableWithOutDatedDate() throws Exception {
+		when(productDeletedRepository.findByProductId(PRODUCT.getProductId())).thenReturn(EXISTING_DELETED_PRODUCT_OUTDATED);
+		productUpdateHandler.processProduct(PRODUCT);
+		verify(productRepository , times(1)).save(PRODUCT);
+	}
+
+	@Test
+	public void testHandlerIfDeletedProductIsNotAvailable() throws Exception {
+		when(productDeletedRepository.findByProductId(PRODUCT.getProductId())).thenReturn(null);
+		productUpdateHandler.processProduct(PRODUCT);
+
+		verify(productRepository , times(1)).save(PRODUCT);
+	}
 
 }

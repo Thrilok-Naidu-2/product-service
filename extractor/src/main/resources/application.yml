@@ -13,7 +13,7 @@ spring:
       port: 27017
       database: regDB
       collectionName: Product
-      ProductDeletedCollectionName: ProductDeleted
+      productDeletedCollectionName: ProductDeleted
       maxConnectionIdleTimeInMs: 1740000
   aop:
     # We want output names of classes rather than the name of the proxy class
@@ -106,6 +106,7 @@ spring:
       database: stage-es-0001
       authentication-database: admin
       collectionName: Product_v3_07
+      productDeletedCollectionName: ProductDeleted
 security:
   azureConn: true
 
@@ -137,6 +138,7 @@ spring:
       database: dev-es-0001
       authentication-database: admin
       collectionName: Product_v3_03
+      productDeletedCollectionName: ProductDeleted
 
 security:
   azureConn: true
@@ -169,6 +171,7 @@ spring:
       authentication-database: admin
       #collectionName to be removed from application.yml. It's passed as javaopts in helm vales and will override this. Please change in Helm.
       collectionName: Product_06
+      productDeletedCollectionName: ProductDeleted
 
 security:
   azureConn: true

@@ -40,7 +40,7 @@ public class ApplicationConfig extends WebMvcConfigurerAdapter {
 	/**
 	 * This is used in the ProductDeleted  persistence class when setting the name of the collection in the database.
 	 */
-	@Value("${spring.data.mongodb.ProductDeletedCollectionName}")
+	@Value("${spring.data.mongodb.productDeletedCollectionName}")
 	private String productDeletedCollectionName;
 
 	@Bean

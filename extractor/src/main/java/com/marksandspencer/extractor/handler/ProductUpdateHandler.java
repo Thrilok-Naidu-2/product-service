@@ -56,7 +56,7 @@ public class ProductUpdateHandler {
 		return products;
 	}
 
-	private void processProduct(final Product product) {
+	protected void processProduct(final Product product) {
 		MDC.put(ProductLoggingConstants.LOGGING_FIELD_PRODUCTID, product.getProductId());
 		try {
 			final ProductDeleted productDeleted = productDeletedRepository.findByProductId(product.getProductId());
@@ -70,7 +70,7 @@ public class ProductUpdateHandler {
 					logger.info("Product not most recent Ignoring");
 				}
 			} else {
-				logger.warn("Unable to process Product Id: " + product.getProductId() + " since its present in the deleted product with recent date");
+				logger.warn("Product is not valid to process since it is already available in deleted Product with recent date");
 			}
 
 		} finally {
@@ -130,6 +130,14 @@ public class ProductUpdateHandler {
 	//TODO - do injection through constructor
 	public void setProductRepository(final ProductRepository productRepository) {
 		this.productRepository = productRepository;
+	}
+
+	public ProductDeletedRepository getProductDeletedRepository() {
+		return productDeletedRepository;
+	}
+
+	public void setProductDeletedRepository(ProductDeletedRepository productDeletedRepository) {
+		this.productDeletedRepository = productDeletedRepository;
 	}
 
     public ProductUpdateEventHandler getProductUpdateEventHandler() {

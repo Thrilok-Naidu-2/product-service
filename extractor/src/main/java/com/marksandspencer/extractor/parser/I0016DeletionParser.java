@@ -71,6 +71,7 @@ public class I0016DeletionParser {
         product.setProductId((String) commonUtils.requiredFieldConversion(article.getArticleNo(), "ArticleNo"));
         product.setSourceTransactionId(getSourceTransactionId(message));
         product.setLastUpdatedSource(getLastUpdatedSource(message));
+        product.setStatus(getStatus(article));
         product.setMessageId(getMessageId(message));
         product.setOffset(MDC.get("offset"));
         product.setAssortmentListType(ParserUtils.parseAssortmentListType(article.getAssortmentListType()));
@@ -90,5 +91,9 @@ public class I0016DeletionParser {
     private String getMessageId(final I0016Message i0016Message) {
         String messageId = i0016Message.getHeader() != null ? i0016Message.getHeader().getMessageId() : null;
         return (String) commonUtils.requiredFieldConversion(messageId, "MessageId");
+    }
+
+    private String getStatus(final I0016Message.Article article) {
+        return commonUtils.requiredShortFieldConversion(article.getCreationStatus(), "CreationStatus");
     }
 }

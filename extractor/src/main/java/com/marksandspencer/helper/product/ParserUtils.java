@@ -71,7 +71,7 @@ public class ParserUtils {
 
     private static boolean uomShouldBeSavedByInternationalArticleNumber(final I0016Message.Uom uom) {
         final List<I0016Message.Ean> eanList = uom.getEan();
-        return eanList != null && eanList.stream().anyMatch(ean -> ean.getIntlArticleNo() != null);
+        return eanList != null && eanList.stream().anyMatch(ean -> StringUtils.isNotBlank(ean.getIntlArticleNo()));
     }
 
     private static boolean i0016MessageNotEmpty(final I0016Message message) {
@@ -88,7 +88,7 @@ public class ParserUtils {
 
     private static boolean uomHasUpcBarcode(final I0016Message.Uom uom) {
         final List<I0016Message.Ean> eanList = uom.getEan();
-        return eanList != null && eanList.stream().anyMatch(ean -> ean.getIntlArticleNo() != null && UPC_BARCODE_INTL_ARTICLE_NOCAT_LIST.contains(ean.getIntlArticleNoCat()));
+        return eanList != null && eanList.stream().anyMatch(ean -> StringUtils.isNotBlank(ean.getIntlArticleNo()) && UPC_BARCODE_INTL_ARTICLE_NOCAT_LIST.contains(ean.getIntlArticleNoCat()));
     }
 
     /**
