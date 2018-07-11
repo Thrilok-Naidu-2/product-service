@@ -5,6 +5,7 @@ import com.marksandspencer.extractor.domain.kafka.I0016Message;
 import com.marksandspencer.extractor.domain.persistence.Product;
 import com.marksandspencer.extractor.domain.persistence.Version;
 import com.marksandspencer.extractor.domain.persistence.deletedupc.ProductDeleted;
+import com.marksandspencer.extractor.domain.persistence.deletedupc.ProductDeletedVersion;
 import com.marksandspencer.extractor.handler.event.ProductDeleteEventHandler;
 import com.marksandspencer.extractor.parser.I0016DeletionParser;
 import com.marksandspencer.extractor.repository.ProductDeletedRepository;
@@ -104,7 +105,7 @@ public class ProductDeletionHandler {
 
             List<Version> existingProductVersions = existingProduct.getVersion();
             if (notEmptyCollection(existingProductVersions)) {
-                List<Version> versions = existingProductVersions.stream().map(this::getTargetVersion).collect(Collectors.toList());
+                List<ProductDeletedVersion> versions = existingProductVersions.stream().map(this::getTargetVersion).collect(Collectors.toList());
                 productDeleted.setVersion(versions);
             }
 
@@ -115,11 +116,19 @@ public class ProductDeletionHandler {
         }
     }
 
-    private Version getTargetVersion(final Version existingVersion) {
-        Version targetVersion = new Version();
-        targetVersion.setVersion(existingVersion.getVersion());
-        targetVersion.setBarcodes(existingVersion.getBarcodes());
-        return targetVersion;
+    private ProductDeletedVersion getTargetVersion(final Version existingVersion) {
+        ProductDeletedVersion productDeletedVersion = new ProductDeletedVersion();
+        productDeletedVersion.setVersion(existingVersion.getVersion());
+        Version.Barcodes existingBarcodes = existingVersion.getBarcodes();
+        if(existingBarcodes != null) {
+            ProductDeletedVersion.Barcodes barcodes= new ProductDeletedVersion.Barcodes();
+            barcodes.setShortCode(existingBarcodes.getShortCode());
+            barcodes.setEan13(existingBarcodes.getEan13());
+            barcodes.setEan8(existingBarcodes.getEan8());
+            barcodes.setUpc(existingBarcodes.getUpc());
+            productDeletedVersion.setBarcodes(barcodes);
+        }
+        return productDeletedVersion;
     }
 
     private void processMessageToEmitDeleteEvents(final I0016Message message, final List<Product> deletedProducts, final List<Product> upcDeletedProducts) {

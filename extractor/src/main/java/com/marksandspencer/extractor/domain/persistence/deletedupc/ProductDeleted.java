@@ -6,7 +6,6 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.marksandspencer.extractor.domain.persistence.ProductEnums;
-import com.marksandspencer.extractor.domain.persistence.Version;
 import com.marksandspencer.utils.json.serializer.CustomInstantIsoDeserializer;
 import com.marksandspencer.utils.json.serializer.CustomInstantIsoSerializer;
 import org.apache.commons.lang3.builder.EqualsBuilder;
@@ -75,7 +74,7 @@ public class ProductDeleted {
 
     @JsonProperty
     @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
-    private List<Version> version;
+    private List<ProductDeletedVersion> version;
 
     public String getProductId() {
         return productId;
@@ -141,11 +140,11 @@ public class ProductDeleted {
         this.assortmentListType = assortmentListType;
     }
 
-    public List<Version> getVersion() {
+    public List<ProductDeletedVersion> getVersion() {
         return version;
     }
 
-    public void setVersion(List<Version> version) {
+    public void setVersion(List<ProductDeletedVersion> version) {
         this.version = version;
     }
 
