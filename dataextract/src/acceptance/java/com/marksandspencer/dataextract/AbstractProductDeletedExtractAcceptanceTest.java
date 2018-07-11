@@ -221,8 +221,8 @@ public abstract class AbstractProductDeletedExtractAcceptanceTest {
 
         ProductDeleted [] productDeleted = mapper.readValue(content, ProductDeleted [].class);
 
-        assertThat(productDeleted.length, is(expectedDeletedProducts().size()));
-        assertTrue("Expected products missing from results", CollectionUtils.isEqualCollection(Arrays.asList(productDeleted),(expectedDeletedProducts())));
+        assertThat( productDeleted.length, is(expectedDeletedProducts().size()));
+        assertTrue("Expected products missing from results", CollectionUtils.isEqualCollection(Arrays.asList(productDeleted), expectedDeletedProducts()));
     }
 
 	private void sendExtractRequestAndAssertStartedResponse() {
