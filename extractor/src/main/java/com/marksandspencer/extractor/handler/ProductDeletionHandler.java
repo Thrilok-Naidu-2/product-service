@@ -156,4 +156,20 @@ public class ProductDeletionHandler {
         this.productDeleteEventHandler = productDeleteEventHandler;
     }
 
+    public ProductDeletedRepository getProductDeletedRepository() {
+        return productDeletedRepository;
+    }
+
+    public void setProductDeletedRepository(ProductDeletedRepository productDeletedRepository) {
+        this.productDeletedRepository = productDeletedRepository;
+    }
+
+    public I0016DeletionParser getI0016DeletionParser() {
+        return i0016DeletionParser;
+    }
+
+    public void setI0016DeletionParser(I0016DeletionParser i0016DeletionParser) {
+        this.i0016DeletionParser = i0016DeletionParser;
+    }
+
 }

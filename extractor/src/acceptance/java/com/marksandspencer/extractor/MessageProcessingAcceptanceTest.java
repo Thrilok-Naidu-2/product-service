@@ -290,7 +290,7 @@ public class MessageProcessingAcceptanceTest {
         assertNumberOfRepositoryDeletions(1);
         assertNumberOfProductDeletedRepositoryAddtions(1);
 
-        ProductDeleted productDeleted= deletedProducts.get(0);
+        ProductDeleted productDeleted = deletedProducts.get(0);
         assertDeletedProduct(productDeleted, DELETED_PRODUCT_ID, DELETED_PRODUCT_MESSAGE_ID, DELETED_PRODUCT_LAST_UPDATE_SOURCE, DELETED_PRODUCT_SOURCE_TRANSACTION_ID, DELETED_PRODUCT_STATUS_1, DELETED_PRODUCT_ASSORTMENT_TYPE, DELETED_PRODUCT_BARCODE);
     }
 
@@ -314,7 +314,7 @@ public class MessageProcessingAcceptanceTest {
         assertNumberOfRepositoryDeletions(1);
         assertNumberOfProductDeletedRepositoryAddtions(1);
 
-        ProductDeleted productDeleted= deletedProducts.get(0);
+        ProductDeleted productDeleted = deletedProducts.get(0);
         assertDeletedProduct(productDeleted, DELETED_PRODUCT_ID, DELETED_PRODUCT_MESSAGE_ID, DELETED_PRODUCT_LAST_UPDATE_SOURCE, DELETED_PRODUCT_SOURCE_TRANSACTION_ID, DELETED_PRODUCT_STATUS_2, DELETED_PRODUCT_ASSORTMENT_TYPE, DELETED_PRODUCT_BARCODE);
     }
 
@@ -331,7 +331,7 @@ public class MessageProcessingAcceptanceTest {
         assertNumberOfProductDeletedRepositoryAddtions(1);
 
         assertNull(findByProductId(products.get(0).getProductId()));
-        ProductDeleted productDeleted= deletedProducts.get(0);
+        ProductDeleted productDeleted = deletedProducts.get(0);
         assertDeletedProduct(productDeleted, DELETED_PRODUCT_ID, DELETED_PRODUCT_MESSAGE_ID, DELETED_PRODUCT_LAST_UPDATE_SOURCE, DELETED_PRODUCT_SOURCE_TRANSACTION_ID, DELETED_PRODUCT_STATUS_1, DELETED_PRODUCT_ASSORTMENT_TYPE, DELETED_PRODUCT_BARCODE);
     }
 

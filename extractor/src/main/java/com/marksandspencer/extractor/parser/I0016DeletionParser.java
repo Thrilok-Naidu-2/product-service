@@ -16,11 +16,15 @@ import java.util.stream.Collectors;
 @Component
 public class I0016DeletionParser {
 
-    @Autowired
-    private ProductRepository repository;
+    private final ProductRepository repository;
+
+    private final CommonUtils commonUtils;
 
     @Autowired
-    private CommonUtils commonUtils;
+    public I0016DeletionParser(final ProductRepository repository, final CommonUtils commonUtils) {
+        this.repository = repository;
+        this.commonUtils = commonUtils;
+    }
 
     public List<String> parse(final I0016Message i0016Message) {
         final List<I0016Message.Article> messageArticles = ParserUtils.getArticlesFromI0016Message(i0016Message);
@@ -36,10 +40,6 @@ public class I0016DeletionParser {
 
     private boolean isArticleToDelete(final I0016Message.Article article) {
         return ParserUtils.articleShouldBeDeletedByStatus(article);
-    }
-
-    public void setRepository(final ProductRepository repository) {
-        this.repository = repository;
     }
 
     public List<Product> parseMessageForDeletedProducts(final I0016Message i0016Message) {
