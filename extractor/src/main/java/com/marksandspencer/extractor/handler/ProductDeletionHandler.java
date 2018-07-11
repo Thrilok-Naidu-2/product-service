@@ -65,7 +65,7 @@ public class ProductDeletionHandler {
 
         if (deletionIds.size() > 0) {
             MDC.put(LOGGING_FIELD_DELETIONIDS, Objects.toString(deletionIds));
-            logger.info("Successfully parsed records without UPC for deletion, found {} to delete", deletionIds.size());
+            logger.info("Successfully parsed records with removed UPC for deletion, found {} to delete", deletionIds.size());
             upcDeletedProducts.forEach(product -> processProductDeleted(product));
         }
 
