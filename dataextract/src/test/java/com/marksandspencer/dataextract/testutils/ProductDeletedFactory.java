@@ -1,6 +1,6 @@
 package com.marksandspencer.dataextract.testutils;
 
-import com.marksandspencer.dataextract.domain.ProductDeleted;
+import com.marksandspencer.dataextract.domain.deletedupc.ProductDeleted;
 import com.marksandspencer.dataextract.domain.ProductEnums;
 import com.marksandspencer.dataextract.domain.Version;
 

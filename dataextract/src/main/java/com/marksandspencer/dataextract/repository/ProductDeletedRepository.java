@@ -1,6 +1,6 @@
 package com.marksandspencer.dataextract.repository;
 
-import com.marksandspencer.dataextract.domain.ProductDeleted;
+import com.marksandspencer.dataextract.domain.deletedupc.ProductDeleted;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.mongodb.repository.MongoRepository;

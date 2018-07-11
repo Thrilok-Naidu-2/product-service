@@ -1,6 +1,6 @@
 package com.marksandspencer.dataextract.repository;
 
-import com.marksandspencer.dataextract.domain.ProductDeleted;
+import com.marksandspencer.dataextract.domain.deletedupc.ProductDeleted;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.data.domain.Page;

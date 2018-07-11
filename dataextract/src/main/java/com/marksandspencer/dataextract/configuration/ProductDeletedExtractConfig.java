@@ -4,7 +4,7 @@ import com.marksandspencer.blob.model.BlobContext;
 import com.marksandspencer.blob.service.BlobManager;
 import com.marksandspencer.blob.service.CloudBlobService;
 import com.marksandspencer.dataextract.controller.ResponseBuilder;
-import com.marksandspencer.dataextract.domain.ProductDeleted;
+import com.marksandspencer.dataextract.domain.deletedupc.ProductDeleted;
 import com.marksandspencer.dataextract.helper.DataExtractTimeUtils;
 import com.marksandspencer.dataextract.helper.DataExtractUtils;
 import com.marksandspencer.dataextract.helper.FailSafeProcessor;
