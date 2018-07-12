@@ -2,7 +2,7 @@ package com.marksandspencer.dataextract.testutils;
 
 import com.marksandspencer.dataextract.domain.deletedupc.ProductDeleted;
 import com.marksandspencer.dataextract.domain.ProductEnums;
-import com.marksandspencer.dataextract.domain.Version;
+import com.marksandspencer.dataextract.domain.deletedupc.Version;
 
 import java.time.Instant;
 import java.time.ZoneOffset;
@@ -78,12 +78,6 @@ public class ProductDeletedFactory {
 	private static Version getVersion() {
 		Version version = new Version();
 		version.setVersion(0);
-		version.setDepth("Depth");
-		version.setHeight("Height");
-		version.setUnitsOfDimension("cm");
-		version.setVolume("Volume");
-		version.setUnitsOfVolume("ml");
-		version.setGrossWeight("GrossWeight");
 		return version;
 	}
 }
