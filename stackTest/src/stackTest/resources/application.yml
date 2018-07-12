@@ -21,7 +21,7 @@ mq:
   port: 9414
   queue: MS_AZ.ARTICLE_DISTR_CDF_I0016.ERQ
 wait:
-  time: 15
+  time: 30
 ---
 spring:
   profiles: dev
@@ -34,7 +34,7 @@ spring:
       authentication-database: admin
       collectionName: Product_v3_03
 product:
-  endpoint: http://product-service.dev.platform.mnscorp.net
+  endpoint: http://localhost:8080
 mq:
   queue: MS_AZ.ARTICLE_DISTR_CDF_I0016.ERQ
 ---
@@ -49,6 +49,6 @@ spring:
       authentication-database: admin
       collectionName: Product_v3_07
 product:
-  endpoint: http://product-service-stage.dev.platform.mnscorp.net
+  endpoint: http://localhost:8080
 mq:
   queue: MS_AZ.ARTICLE_DISTR_CDF_I0016.STAGE.ERQ
