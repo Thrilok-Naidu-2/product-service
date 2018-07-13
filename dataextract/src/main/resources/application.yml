@@ -6,7 +6,6 @@ security:
   azureConn: false
   ignored: /metrics
 spring.profiles.include: 'credentials'
-spring.profiles.active: dev
 spring:
   data:
     mongodb:
@@ -14,6 +13,7 @@ spring:
       port: 27017
       database: regDB
       collectionName: Product
+      productDeletedCollectionName: ProductDeleted
       maxConnectionIdleTimeInMs: 1740000
   aop:
     # We want output names of classes rather than the name of the proxy class
@@ -69,19 +69,34 @@ processing:
       firstChunkNo: 0
       maxNumOfChunks: 4
   bomExtract:
-      type: CHUNKED
-      extractInterval:  16
-      estimatedTimeToCreateInSec: 10
-      chunkSize: 10000
-      queryThreadNo: 2
-      maxAttempts: 3
-      waitBetweenAttemptsMs: 3000
-      deleteTempFiles: true
-      testMode:
-        enabled: false
-        #The following parameters take effect only if testMode is enabled
-        firstChunkNo: 0
-        maxNumOfChunks: 4
+    type: CHUNKED
+    extractInterval:  16
+    estimatedTimeToCreateInSec: 10
+    chunkSize: 10000
+    queryThreadNo: 2
+    maxAttempts: 3
+    waitBetweenAttemptsMs: 3000
+    deleteTempFiles: true
+    testMode:
+      enabled: false
+      #The following parameters take effect only if testMode is enabled
+      firstChunkNo: 0
+      maxNumOfChunks: 4
+  productDeletedExtract:
+    type: CHUNKED
+    extractInterval:  16
+    estimatedTimeToCreateInSec: 10
+    chunkSize: 10000
+    queryThreadNo: 2
+    maxAttempts: 3
+    waitBetweenAttemptsMs: 3000
+    deleteTempFiles: true
+    queryTimeInMonths: 3
+    testMode:
+      enabled: false
+      #The following parameters take effect only if testMode is enabled
+      firstChunkNo: 0
+      maxNumOfChunks: 4
 storage:
   blob:
     account:
@@ -109,6 +124,12 @@ storage:
         containerName:  productbomextracts
         blobName: bomproduct.json
         blobNameZipped: bomproduct.json.gz
+      productDeletedExtract:
+        storageAccessPolicyName: productDeletedExtractSasPolicy
+        containerName:  productdeletedextracts
+        blobName: productdeleted.json
+        blobNameZipped: productdeleted.json.gz
+
 
 ---
 spring:
@@ -141,6 +162,9 @@ processing:
   bomExtract:
     chunkSize: 3
     estimatedTimeToCreateInSec: 5
+  productDeletedExtract:
+    chunkSize: 1
+    estimatedTimeToCreateInSec: 5
 
 storage:
   blob:
@@ -153,6 +177,8 @@ storage:
         containerName: acceptancetest-productextracts
       bomExtract:
         containerName: acceptancetest-productextracts
+      productDeletedExtract:
+        containerName:  acceptancetest-productdeletedextracts
 
 ---
 spring:
@@ -165,6 +191,7 @@ spring:
       database: stage-es-0001
       authentication-database: admin
       collectionName: Product_v3_07
+      productDeletedCollectionName: ProductDeleted_v3_07
 
 processing:
   fullExtract:
@@ -174,7 +201,9 @@ processing:
   candhExtract:
     estimatedTimeToCreateInSec: 7200
   bomExtract:
-      estimatedTimeToCreateInSec: 7200
+    estimatedTimeToCreateInSec: 7200
+  productDeletedExtract:
+    estimatedTimeToCreateInSec: 1200
 
 storage:
   blob:
@@ -187,6 +216,8 @@ storage:
         containerName: stage-productextracts
       bomExtract:
         containerName: stage-productbomextracts
+      productDeletedExtract:
+        containerName: stage-productdeletedextracts
 security:
   azureConn: true
 
@@ -201,6 +232,7 @@ spring:
       database: dev-es-0001
       authentication-database: admin
       collectionName: Product_v3_03
+      productDeletedCollectionName: ProductDeleted_v3_03
 
 processing:
   fullExtract:
@@ -210,7 +242,9 @@ processing:
   candhExtract:
     estimatedTimeToCreateInSec: 7200
   bomExtract:
-      estimatedTimeToCreateInSec: 7200
+    estimatedTimeToCreateInSec: 7200
+  productDeletedExtract:
+    estimatedTimeToCreateInSec: 1200
 
 storage:
   blob:
@@ -223,6 +257,8 @@ storage:
         containerName: dev-productextracts
       bomExtract:
         containerName: dev-productbomextracts
+      productDeletedExtract:
+        containerName: dev-productdeletedextracts
 security:
   azureConn: true
 
@@ -237,6 +273,7 @@ spring:
       database: prod-es-0001
       authentication-database: admin
       collectionName: Product_v3_03
+      productDeletedCollectionName: ProductDeleted_v3_03
 
 processing:
   fullExtract:
@@ -247,6 +284,8 @@ processing:
     estimatedTimeToCreateInSec: 1800
   bomExtract:
     estimatedTimeToCreateInSec: 1800
+  productDeletedExtract:
+    estimatedTimeToCreateInSec: 180
 
 storage:
   blob:
@@ -259,6 +298,8 @@ storage:
         containerName: prod-productextracts
       bomExtract:
         containerName: prod-productbomextracts
+      productDeletedExtract:
+        containerName: prod-productdeletedextracts
 
 security:
   azureConn: true
