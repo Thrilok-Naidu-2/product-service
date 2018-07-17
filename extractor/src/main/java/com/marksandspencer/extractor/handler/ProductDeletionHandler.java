@@ -137,7 +137,7 @@ public class ProductDeletionHandler {
 
         List<Version> existingProductVersions = existingProduct.getVersion();
         if (notEmptyCollection(existingProductVersions)) {
-            List<ProductDeletedVersion> versions = existingProductVersions.stream().map(this::getTargetVersion).collect(Collectors.toList());
+            List<ProductDeletedVersion> versions = existingProductVersions.stream().map(this::copyExistingVersiontoDeletedVersion).collect(Collectors.toList());
             productDeleted.setVersion(versions);
         }
 
@@ -156,7 +156,7 @@ public class ProductDeletionHandler {
                 && cmp > 0);
     }
 
-    private ProductDeletedVersion getTargetVersion(final Version existingVersion) {
+    private ProductDeletedVersion copyExistingVersiontoDeletedVersion(final Version existingVersion) {
         ProductDeletedVersion productDeletedVersion = new ProductDeletedVersion();
         productDeletedVersion.setVersion(existingVersion.getVersion());
         Version.Barcodes existingBarcodes = existingVersion.getBarcodes();
