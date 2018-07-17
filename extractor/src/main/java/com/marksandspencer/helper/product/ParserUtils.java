@@ -11,6 +11,8 @@ import java.util.Collections;
 import java.util.List;
 
 import static com.marksandspencer.utils.xstream.CommonUtils.notEmptyCollection;
+import static org.apache.commons.lang3.StringUtils.isBlank;
+import static org.apache.commons.lang3.StringUtils.isNotBlank;
 
 /*
  * Utility File to hold all common business methods
@@ -48,8 +50,7 @@ public class ParserUtils {
     }
 
     public static boolean articleShouldBeSaved(final I0016Message.Article article) {
-        return articleShouldBeSavedByCreationStatus(article) && articleShouldBeSavedByInternationalArticleNumber(article)
-                && articleWithValidArticleNoShouldBeSaved(article);
+        return articleShouldBeSavedByCreationStatus(article) && articleWithValidArticleNoShouldBeSaved(article);
     }
 
     private static boolean articleWithValidArticleNoShouldBeSaved(final I0016Message.Article article) {
@@ -62,16 +63,6 @@ public class ParserUtils {
 
     public static boolean articleShouldBeDeletedByStatus(final I0016Message.Article article) {
         return ProductConstants.STATUS_CODES_DELETE.contains(article.getCreationStatus());
-    }
-
-    private static boolean articleShouldBeSavedByInternationalArticleNumber(final I0016Message.Article article) {
-        final List<I0016Message.Uom> uomList = article.getUomList();
-        return uomList != null && uomList.stream().anyMatch(ParserUtils::uomShouldBeSavedByInternationalArticleNumber);
-    }
-
-    private static boolean uomShouldBeSavedByInternationalArticleNumber(final I0016Message.Uom uom) {
-        final List<I0016Message.Ean> eanList = uom.getEan();
-        return eanList != null && eanList.stream().anyMatch(ean -> StringUtils.isNotBlank(ean.getIntlArticleNo()));
     }
 
     private static boolean i0016MessageNotEmpty(final I0016Message message) {
@@ -88,7 +79,7 @@ public class ParserUtils {
 
     private static boolean uomHasUpcBarcode(final I0016Message.Uom uom) {
         final List<I0016Message.Ean> eanList = uom.getEan();
-        return eanList != null && eanList.stream().anyMatch(ean -> StringUtils.isNotBlank(ean.getIntlArticleNo()) && UPC_BARCODE_INTL_ARTICLE_NOCAT_LIST.contains(ean.getIntlArticleNoCat()));
+        return eanList != null && eanList.stream().anyMatch(ean -> isNotBlank(ean.getIntlArticleNo()) && UPC_BARCODE_INTL_ARTICLE_NOCAT_LIST.contains(ean.getIntlArticleNoCat()));
     }
 
     /**
@@ -99,7 +90,7 @@ public class ParserUtils {
      * @return an enum value
      */
     public static ProductEnums.AssortmentListType parseAssortmentListType(final String assortmentListType) {
-        if (StringUtils.isBlank(assortmentListType) || ProductConstants.assortmentListTypeMap.get(assortmentListType) == null) {
+        if (isBlank(assortmentListType) || ProductConstants.assortmentListTypeMap.get(assortmentListType) == null) {
             LoggingConstants.logRequiredAttributeMsg("AssortmentListType");
             return ProductEnums.AssortmentListType.NOT_DEFINED;
         }

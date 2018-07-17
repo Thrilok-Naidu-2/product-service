@@ -1,12 +1,12 @@
 package com.marksandspencer.extractor.handler;
 
+import com.marksandspencer.extractor.cache.ProductDeletedCache;
 import com.marksandspencer.extractor.domain.kafka.I0016Message;
 import com.marksandspencer.extractor.domain.persistence.Product;
 import com.marksandspencer.extractor.domain.persistence.deletedupc.ProductDeleted;
 import com.marksandspencer.extractor.handler.event.ProductUpdateEventHandler;
 import com.marksandspencer.extractor.logging.ProductLoggingConstants;
 import com.marksandspencer.extractor.parser.I0016UpdateParser;
-import com.marksandspencer.extractor.repository.ProductDeletedRepository;
 import com.marksandspencer.extractor.repository.ProductRepository;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -31,13 +31,13 @@ public class ProductUpdateHandler {
 	private ProductRepository productRepository;
 
 	@Autowired
-	private ProductDeletedRepository productDeletedRepository;
-
-    @Autowired
     private ProductUpdateEventHandler productUpdateEventHandler;
 
 	@Autowired
 	private I0016UpdateParser i0016UpdateParser;
+
+	@Autowired
+	private ProductDeletedCache productDeletedCache;
 
 	public void processMessage(final I0016Message message) {
 		final List<Product> products = getProductsFromMessage(message);
@@ -59,20 +59,23 @@ public class ProductUpdateHandler {
 	protected void processProduct(final Product product) {
 		MDC.put(ProductLoggingConstants.LOGGING_FIELD_PRODUCTID, product.getProductId());
 		try {
-			final ProductDeleted productDeleted = productDeletedRepository.findByProductId(product.getProductId());
 
-			if (isProductValidToBeProcessed(product, productDeleted)) {
+			/** If  any product is moved to Deleted collection by Deletion Handler due to Status 08 or UPC removed and if we
+			 * receive the same article again we need to reject and track it later. This is not bound to happen since the same article either would have reached status 08
+			 * or UPC removed and processed by Deletion Handler but we still want to log it. Please refer Deletion handler logic for more details.
+			 */
+			final ProductDeleted productDeleted = getDeletedProductFromCache(product.getProductId());
 
+			if (productDeleted != null) {
+				logger.warn("Product: " + product.getProductId() + " is not valid to be  processed since it is already part of Deleted Product");
+			} else {
 				final Product existingProduct = productRepository.findByProductId(product.getProductId());
 				if (productIsMoreRecentOrSameAsProduct(product, existingProduct)) {
 					saveProduct(product, existingProduct);
 				} else {
 					logger.info("Product not most recent Ignoring");
 				}
-			} else {
-				logger.warn("Product is not valid to process since it is already available in deleted Product with recent date");
 			}
-
 		} finally {
 			MDC.remove(ProductLoggingConstants.LOGGING_FIELD_PRODUCTID);
 		}
@@ -90,18 +93,6 @@ public class ProductUpdateHandler {
 		}
 		return comparisonProductCreationTimestamp == null || (productCreationTimestamp != null
 				&& cmp >= 0);
-	}
-
-	private boolean isProductValidToBeProcessed(final Product product, final ProductDeleted productDeleted) {
-		if (productDeleted == null) {
-			return true;
-		}
-		final Instant productCreationTimestamp = product.getLastUpdatedSource();
-		final Instant comparisonProductCreationTimestamp = productDeleted.getLastUpdatedSource();
-		final int cmp = productCreationTimestamp.compareTo(comparisonProductCreationTimestamp);
-
-		return comparisonProductCreationTimestamp == null || (productCreationTimestamp != null
-				&& cmp > 0);
 	}
 
 	protected void saveProduct(final Product product, final Product existingProduct) {
@@ -123,6 +114,11 @@ public class ProductUpdateHandler {
 		}
 	}
 
+	private ProductDeleted getDeletedProductFromCache(final String productId) {
+
+		return  productDeletedCache.getProductDeleted(productId);
+	}
+
 	public ProductRepository getProductRepository() {
 		return productRepository;
 	}
@@ -130,14 +126,6 @@ public class ProductUpdateHandler {
 	//TODO - do injection through constructor
 	public void setProductRepository(final ProductRepository productRepository) {
 		this.productRepository = productRepository;
-	}
-
-	public ProductDeletedRepository getProductDeletedRepository() {
-		return productDeletedRepository;
-	}
-
-	public void setProductDeletedRepository(ProductDeletedRepository productDeletedRepository) {
-		this.productDeletedRepository = productDeletedRepository;
 	}
 
     public ProductUpdateEventHandler getProductUpdateEventHandler() {
@@ -148,6 +136,14 @@ public class ProductUpdateHandler {
     public void setProductUpdateEventHandler(final ProductUpdateEventHandler productUpdateEventHandler) {
         this.productUpdateEventHandler = productUpdateEventHandler;
     }
+
+	public ProductDeletedCache getProductDeletedCache() {
+		return productDeletedCache;
+	}
+
+	public void setProductDeletedCache(ProductDeletedCache productDeletedCache) {
+		this.productDeletedCache = productDeletedCache;
+	}
 
 }
 

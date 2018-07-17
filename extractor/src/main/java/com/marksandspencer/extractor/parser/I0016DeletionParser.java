@@ -52,7 +52,7 @@ public class I0016DeletionParser {
         }
     }
 
-    public List<Product> parseMessageForUpcDeletedProducts(final I0016Message i0016Message) {
+    public List<Product> parseMessageForUpcRemovedProducts(final I0016Message i0016Message) {
         try {
             final List<I0016Message.Article> articles = ParserUtils.getArticlesFromI0016Message(i0016Message);
             final List<Product> products = articles.stream().filter(this::isArticleUpcRemovedAndNotInDeletedStatus).map(article -> parseArticleToDelete(i0016Message, article)).collect(Collectors.toList());

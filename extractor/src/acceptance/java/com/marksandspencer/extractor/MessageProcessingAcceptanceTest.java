@@ -2,6 +2,7 @@ package com.marksandspencer.extractor;
 
 import com.marksandspencer.common.service.ChangeTypeEnums;
 import com.marksandspencer.common.service.EventHubService;
+import com.marksandspencer.extractor.cache.ProductDeletedCache;
 import com.marksandspencer.extractor.domain.event.EventEnums;
 import com.marksandspencer.extractor.domain.kafka.I0016Message;
 import com.marksandspencer.extractor.domain.persistence.Colour;
@@ -161,6 +162,9 @@ public class MessageProcessingAcceptanceTest {
     @Resource
     private ProductDeletedRepository productDeletedRepository;
 
+    @Resource
+    private ProductDeletedCache productDeletedCache;
+
     @Autowired
     private KafkaMessageParser kafkaMessageParser;
 
@@ -213,6 +217,7 @@ public class MessageProcessingAcceptanceTest {
             productDeletedRepository.delete(id);
         }
 
+        productDeletedCache.refresh();
         colourRepository.delete(colourRepository.findAll());
         primarySizeRepository.delete(primarySizeRepository.findAll());
         secondarySizeRepository.delete(secondarySizeRepository.findAll());
@@ -295,16 +300,16 @@ public class MessageProcessingAcceptanceTest {
     }
 
     @Test
-    public void shouldNotAddProductWithoutIntlArticleNo() throws InterruptedException {
+    public void shouldAddProductWithoutIntlArticleNo() throws InterruptedException {
         addMessageFromFile(FILE_NAME_PRODUCT_NO_INTL_ARTICLE_NO);
 
         processMessagesIntoProducts();
 
-        assertNumberOfRepositoryUpdates(0);
+        assertNumberOfRepositoryUpdates(1);
     }
 
     @Test
-    public void shouldDeleteExistingProductWithoutIntlArticleNo() throws InterruptedException {
+    public void shouldDeleteExistingProductWithUPCIncomingArticleMissingUPC() throws InterruptedException {
         addMessageFromFile(FILE_NAME_PRODUCT);
         addMessageFromFile(FILE_NAME_PRODUCT_NO_INTL_ARTICLE_NO);
 
@@ -316,6 +321,19 @@ public class MessageProcessingAcceptanceTest {
 
         ProductDeleted productDeleted = deletedProducts.get(0);
         assertDeletedProduct(productDeleted, DELETED_PRODUCT_ID, DELETED_PRODUCT_MESSAGE_ID, DELETED_PRODUCT_LAST_UPDATE_SOURCE, DELETED_PRODUCT_SOURCE_TRANSACTION_ID, DELETED_PRODUCT_STATUS_2, DELETED_PRODUCT_ASSORTMENT_TYPE, DELETED_PRODUCT_BARCODE);
+    }
+
+    @Test
+    public void shouldNotDeleteExistingProductWithIncomingArticleMissingUPC() throws InterruptedException {
+        addMessageFromFile(FILE_NAME_PRODUCT_NO_INTL_ARTICLE_NO);
+        addMessageFromFile(FILE_NAME_PRODUCT_NO_INTL_ARTICLE_NO);
+
+        processMessagesIntoProducts();
+        setDeletedProductsFromMessages();
+
+        assertNumberOfRepositoryUpdates(1);
+        assertNumberOfProductDeletedRepositoryAddtions(0);
+
     }
 
     @Test
@@ -577,7 +595,7 @@ public class MessageProcessingAcceptanceTest {
     }
 
     private void assertNumberOfProductDeletedRepositoryAddtions(final int expectedAdditions) throws InterruptedException {
-        assertEquals(productDeletedRepository.count(), 1);
+        assertEquals(productDeletedRepository.count(), expectedAdditions);
     }
 
     private void addMessageFromFile(final String fileName) {

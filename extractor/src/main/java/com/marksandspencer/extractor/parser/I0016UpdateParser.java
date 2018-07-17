@@ -822,37 +822,39 @@ public class I0016UpdateParser {
         final Map<ProductEnums.BarcodeType, String> barcodes = new HashMap<>();
         if (notEmptyCollection(article.getUomList())) {
             for (final I0016Message.Uom uom : article.getUomList()) {
-                if (notEmptyCollection(uom.getEan())) {
-                    for (final I0016Message.Ean ean : uom.getEan()) {
-                        if (ean.getIntlArticleNo() != null && ean.getIntlArticleNoCat() != null) {
-                            //Barcode info found in ProductConstants
-                            switch (ean.getIntlArticleNoCat().toUpperCase()) {
-                                case "Z1":
-                                case "Z2":
-                                case "Z9":
-                                case "ZA":
-                                    barcodes.put(ProductEnums.BarcodeType.UPC, ean.getIntlArticleNo());
-                                    break;
-                                case "Z3":
-                                    barcodes.put(ProductEnums.BarcodeType.SHORTCODE, ean.getIntlArticleNo());
-                                    break;
-                                case "Z4":
-                                case "Z5":
-                                case "Z6":
-                                case "Z7":
-                                case "Z8":
-                                case "ZE":
-                                    barcodes.put(ProductEnums.BarcodeType.EAN13, ean.getIntlArticleNo());
-                                    break;
-                                case "ZB":
-                                case "ZC":
-                                    barcodes.put(ProductEnums.BarcodeType.EAN8, ean.getIntlArticleNo());
-                                    break;
-                                default:
-                                    logger.warn("Unrecognised BarcodeType Ignoring: TypeCode:" + ean.getIntlArticleNoCat() + "product: " + article.getArticleNo());
+                if (StringUtils.equals(article.getBaseUoM(), uom.getUomName())) {
+                    if (notEmptyCollection(uom.getEan())) {
+                        for (final I0016Message.Ean ean : uom.getEan()) {
+                            if (ean.getIntlArticleNo() != null && ean.getIntlArticleNoCat() != null) {
+                                //Barcode info found in ProductConstants
+                                switch (ean.getIntlArticleNoCat().toUpperCase()) {
+                                    case "Z1":
+                                    case "Z2":
+                                    case "Z9":
+                                    case "ZA":
+                                        barcodes.put(ProductEnums.BarcodeType.UPC, ean.getIntlArticleNo());
+                                        break;
+                                    case "Z3":
+                                        barcodes.put(ProductEnums.BarcodeType.SHORTCODE, ean.getIntlArticleNo());
+                                        break;
+                                    case "Z4":
+                                    case "Z5":
+                                    case "Z6":
+                                    case "Z7":
+                                    case "Z8":
+                                    case "ZE":
+                                        barcodes.put(ProductEnums.BarcodeType.EAN13, ean.getIntlArticleNo());
+                                        break;
+                                    case "ZB":
+                                    case "ZC":
+                                        barcodes.put(ProductEnums.BarcodeType.EAN8, ean.getIntlArticleNo());
+                                        break;
+                                    default:
+                                        logger.warn("Unrecognised BarcodeType Ignoring: TypeCode:" + ean.getIntlArticleNoCat() + "product: " + article.getArticleNo());
+                                }
+                            } else {
+                                logger.error("EAN Object missing parameters  CAT:" + ean.getIntlArticleNoCat() + "  NO: " + ean.getIntlArticleNo() + " product: " + article.getArticleNo());
                             }
-                        } else {
-                            logger.error("EAN Object missing parameters  CAT:" + ean.getIntlArticleNoCat() + "  NO: " + ean.getIntlArticleNo() + " product: " + article.getArticleNo());
                         }
                     }
                 }

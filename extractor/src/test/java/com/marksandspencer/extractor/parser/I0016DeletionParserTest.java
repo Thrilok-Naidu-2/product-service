@@ -92,7 +92,7 @@ public class I0016DeletionParserTest {
 
         setUPCEmpty();
 
-        parseMessageForUPCRemovedProduct();
+        parseMessageForUpcRemovedProduct();
 
         assertResponseContainsExpectedProductValues(deletedProducts.get(0), "05");
     }
@@ -146,8 +146,8 @@ public class I0016DeletionParserTest {
         deletedProducts = i0016DeletionParser.parseMessageForDeletedProducts(message);
     }
 
-    private void parseMessageForUPCRemovedProduct() {
-        deletedProducts = i0016DeletionParser.parseMessageForUpcDeletedProducts(message);
+    private void parseMessageForUpcRemovedProduct() {
+        deletedProducts = i0016DeletionParser.parseMessageForUpcRemovedProducts(message);
     }
 
     private void setMessageCreationStatus(final String creationStatus) {
