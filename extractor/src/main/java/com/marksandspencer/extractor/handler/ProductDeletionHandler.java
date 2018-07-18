@@ -57,10 +57,6 @@ public class ProductDeletionHandler {
         List<Product> deletedProducts = i0016DeletionParser.parseMessageForDeletedProducts(message);
         List<Product> upcDeletedProducts = i0016DeletionParser.parseMessageForUpcRemovedProducts(message);
 
-        if (sendEvents) {
-            processMessageToEmitDeleteEvents(message, deletedProducts, upcDeletedProducts);
-        }
-
         List<String> deletionIds = deletedProducts.stream().map(product -> product.getProductId()).collect(Collectors.toList());
 
         if (deletionIds.size() > 0) {
@@ -104,6 +100,9 @@ public class ProductDeletionHandler {
         if (existingProduct == null) {
             logger.warn("Existing Product with ID: " + product.getProductId() + " is not found for deletion");
         } else {
+            if (sendEvents) {
+                productDeleteEventHandler.process(product, existingProduct, EventEnums.PRODUCT_DELETE_EVENT);
+            }
             processDeletedProduct(product, existingProduct);
         }
     }
@@ -119,6 +118,9 @@ public class ProductDeletionHandler {
          */
 
         if (existingProduct != null && isProductHaveBarcodeUpc(existingProduct) && isProductValidToBeProcessed(product, existingProduct)) {
+            if (sendEvents) {
+                productDeleteEventHandler.process(product, existingProduct,  EventEnums.PRODUCT_UPC_DELETE_EVENT);
+            }
             processDeletedProduct(product, existingProduct);
         }
 
@@ -169,29 +171,6 @@ public class ProductDeletionHandler {
             productDeletedVersion.setBarcodes(barcodes);
         }
         return productDeletedVersion;
-    }
-
-    private void processMessageToEmitDeleteEvents(final I0016Message message, final List<Product> deletedProducts, final List<Product> upcDeletedProducts) {
-        deletedProducts.forEach(product -> sendDeleteEvent(product, EventEnums.PRODUCT_DELETE_EVENT));
-        upcDeletedProducts.forEach(product -> sendDeleteEventForUPRemoved(product, EventEnums.PRODUCT_UPC_DELETE_EVENT));
-    }
-
-    public void sendDeleteEvent(final Product product, EventEnums eventType) {
-        if (product != null) {
-            final Product existingProduct = getExistingProduct(product.getProductId());
-            if (existingProduct != null) {
-                productDeleteEventHandler.process(product, existingProduct, eventType);
-            }
-        }
-    }
-
-    public void sendDeleteEventForUPRemoved(final Product product, EventEnums eventType) {
-        if (product != null) {
-            final Product existingProduct = getExistingProduct(product.getProductId());
-            if (existingProduct != null &&  isProductHaveBarcodeUpc(existingProduct) && isProductValidToBeProcessed(product, existingProduct)) {
-                productDeleteEventHandler.process(product, existingProduct, eventType);
-            }
-        }
     }
 
     private boolean  isProductHaveBarcodeUpc(final Product product) {

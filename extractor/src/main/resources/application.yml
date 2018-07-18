@@ -106,7 +106,7 @@ spring:
       database: stage-es-0001
       authentication-database: admin
       collectionName: Product_v3_07
-      productDeletedCollectionName: ProductDeleted_v3_07
+      productDeletedCollectionName: ProductDeleted
 security:
   azureConn: true
 
@@ -138,7 +138,7 @@ spring:
       database: dev-es-0001
       authentication-database: admin
       collectionName: Product_v3_03
-      productDeletedCollectionName: ProductDeleted_v3_03
+      productDeletedCollectionName: ProductDeleted
 
 security:
   azureConn: true
@@ -171,7 +171,7 @@ spring:
       authentication-database: admin
       #collectionName to be removed from application.yml. It's passed as javaopts in helm vales and will override this. Please change in Helm.
       collectionName: Product_06
-      productDeletedCollectionName: ProductDeleted_06
+      productDeletedCollectionName: ProductDeleted
 
 security:
   azureConn: true

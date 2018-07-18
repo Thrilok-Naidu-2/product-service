@@ -293,7 +293,7 @@ public class MessageProcessingAcceptanceTest {
         setDeletedProductsFromMessages();
 
         assertNumberOfRepositoryDeletions(1);
-        assertNumberOfProductDeletedRepositoryAddtions(1);
+        assertNumberOfProductDeletedRepositoryAdditions(1);
 
         ProductDeleted productDeleted = deletedProducts.get(0);
         assertDeletedProduct(productDeleted, DELETED_PRODUCT_ID, DELETED_PRODUCT_MESSAGE_ID, DELETED_PRODUCT_LAST_UPDATE_SOURCE, DELETED_PRODUCT_SOURCE_TRANSACTION_ID, DELETED_PRODUCT_STATUS_1, DELETED_PRODUCT_ASSORTMENT_TYPE, DELETED_PRODUCT_BARCODE);
@@ -317,7 +317,7 @@ public class MessageProcessingAcceptanceTest {
         setDeletedProductsFromMessages();
 
         assertNumberOfRepositoryDeletions(1);
-        assertNumberOfProductDeletedRepositoryAddtions(1);
+        assertNumberOfProductDeletedRepositoryAdditions(1);
 
         ProductDeleted productDeleted = deletedProducts.get(0);
         assertDeletedProduct(productDeleted, DELETED_PRODUCT_ID, DELETED_PRODUCT_MESSAGE_ID, DELETED_PRODUCT_LAST_UPDATE_SOURCE, DELETED_PRODUCT_SOURCE_TRANSACTION_ID, DELETED_PRODUCT_STATUS_2, DELETED_PRODUCT_ASSORTMENT_TYPE, DELETED_PRODUCT_BARCODE);
@@ -332,7 +332,7 @@ public class MessageProcessingAcceptanceTest {
         setDeletedProductsFromMessages();
 
         assertNumberOfRepositoryUpdates(1);
-        assertNumberOfProductDeletedRepositoryAddtions(0);
+        assertNumberOfProductDeletedRepositoryAdditions(0);
 
     }
 
@@ -346,7 +346,7 @@ public class MessageProcessingAcceptanceTest {
         setDeletedProductsFromMessages();
 
         assertNumberOfRepositoryUpdates(1);
-        assertNumberOfProductDeletedRepositoryAddtions(1);
+        assertNumberOfProductDeletedRepositoryAdditions(1);
 
         assertNull(findByProductId(products.get(0).getProductId()));
         ProductDeleted productDeleted = deletedProducts.get(0);
@@ -594,7 +594,7 @@ public class MessageProcessingAcceptanceTest {
         assertThat(deletions).isEqualTo(expectedDeletions);
     }
 
-    private void assertNumberOfProductDeletedRepositoryAddtions(final int expectedAdditions) throws InterruptedException {
+    private void assertNumberOfProductDeletedRepositoryAdditions(final int expectedAdditions) throws InterruptedException {
         assertEquals(productDeletedRepository.count(), expectedAdditions);
     }
 
