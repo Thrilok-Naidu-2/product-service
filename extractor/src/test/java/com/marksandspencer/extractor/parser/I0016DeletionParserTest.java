@@ -2,11 +2,13 @@ package com.marksandspencer.extractor.parser;
 
 import com.marksandspencer.extractor.domain.kafka.I0016Message;
 import com.marksandspencer.extractor.domain.persistence.Product;
+import com.marksandspencer.extractor.domain.persistence.ProductEnums;
 import com.marksandspencer.extractor.factory.ProductFactory;
 import com.marksandspencer.extractor.repository.ProductRepository;
-import org.junit.Before;
+import com.marksandspencer.utils.xstream.CommonUtils;
 import org.junit.Test;
 
+import java.time.Instant;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -25,18 +27,24 @@ public class I0016DeletionParserTest {
 
     private static String CREATION_STATUS_TO_SAVE = "05";
 
-    private I0016DeletionParser i0016DeletionParser = new I0016DeletionParser();
+    private static final String PRODUCT_ID = "000000021200085999";
+
+    private static final String MESSAGE_ID = "58C5FE67";
+
+    private static final String SOURCE_TRANSACTION_ID = "0001237";
+
+    private static final String CREATION_TIME_STAMP = "2018-07-10T12:29:37.304Z";
 
     private ProductRepository repository = mock(ProductRepository.class);
+
+    private I0016DeletionParser i0016DeletionParser = new I0016DeletionParser(repository, new CommonUtils());
 
     private I0016Message message = createBareMinimumI0016Message();
 
     private List<String> deletionIds;
 
-    @Before
-    public void setup() {
-        i0016DeletionParser.setRepository(repository);
-    }
+    private List<Product> deletedProducts;
+
 
     @Test
     public void shouldNotParseForDeletionProductWithExpectedAttributes() {
@@ -67,10 +75,40 @@ public class I0016DeletionParserTest {
         assertResponseIsEmpty();
     }
 
+    @Test
+    public void testParsingMessageForDeletedProducts() {
+
+        setMessageCreationStatus(CREATION_STATUS_TO_DELETE);
+
+        parseMessageForDeletedProduct();
+
+        assertResponseContainsExpectedProductValues(deletedProducts.get(0), "08");
+    }
+
+    @Test
+    public void testParsingMessageForUPCRemovedProduct() {
+
+        setMessageCreationStatus(CREATION_STATUS_TO_SAVE);
+
+        setUPCEmpty();
+
+        parseMessageForUpcRemovedProduct();
+
+        assertResponseContainsExpectedProductValues(deletedProducts.get(0), "05");
+    }
+
     private I0016Message createBareMinimumI0016Message() {
         final I0016Message message = new I0016Message();
         final I0016Message.Payload payload = new I0016Message.Payload();
         final I0016Message.ArticleHeader articleHeader = new I0016Message.ArticleHeader();
+        final I0016Message.Header header = new I0016Message.Header();
+
+        header.setMessageId(MESSAGE_ID);
+        header.setCreatedAt(CREATION_TIME_STAMP);
+        final I0016Message.IntegrationExtension integrationExtension = new I0016Message.IntegrationExtension();
+        integrationExtension.setiDocNum(SOURCE_TRANSACTION_ID);
+        header.setIntegrationExtension(integrationExtension);
+        message.setHeader(header);
         final List<I0016Message.Article> articleList = new ArrayList<>();
         final I0016Message.Article article = createBareMinimumArticle();
         articleList.add(article);
@@ -84,6 +122,7 @@ public class I0016DeletionParserTest {
         final I0016Message.Article article = new I0016Message.Article();
         article.setArticleNo(EXPECTED_PRODUCT.getProductId());
         article.setCreationStatus(CREATION_STATUS_TO_SAVE);
+        article.setAssortmentListType("A");
         article.setUomList(createUomList());
         article.setHierarchyLevel(new ArrayList<>());
         return article;
@@ -103,9 +142,22 @@ public class I0016DeletionParserTest {
         deletionIds = i0016DeletionParser.parse(message);
     }
 
+    private void parseMessageForDeletedProduct() {
+        deletedProducts = i0016DeletionParser.parseMessageForDeletedProducts(message);
+    }
+
+    private void parseMessageForUpcRemovedProduct() {
+        deletedProducts = i0016DeletionParser.parseMessageForUpcRemovedProducts(message);
+    }
+
     private void setMessageCreationStatus(final String creationStatus) {
         final I0016Message.Article article = getArticleFromMessage();
         article.setCreationStatus(creationStatus);
+    }
+
+    private void setUPCEmpty() {
+        final I0016Message.Article article = getArticleFromMessage();
+        article.getUomList().get(0).getEan().get(0).setIntlArticleNo(null);
     }
 
     private I0016Message.Article getArticleFromMessage() {
@@ -119,6 +171,17 @@ public class I0016DeletionParserTest {
     private void assertResponseContainsOnlyExpectedProduct() {
         assertEquals(1, deletionIds.size());
         assertEquals(EXPECTED_PRODUCT.getProductId(), deletionIds.get(0));
+    }
+
+    private void assertResponseContainsExpectedProductValues(Product product, String status) {
+
+        assertEquals(product.getProductId(), PRODUCT_ID);
+        assertEquals(product.getMessageId(), MESSAGE_ID);
+        assertEquals(product.getAssortmentListType(), ProductEnums.AssortmentListType.C_AND_H);
+        assertEquals(product.getSourceTransactionId(), SOURCE_TRANSACTION_ID);
+        assertEquals(product.getStatus(), status);
+        assertEquals(product.getLastUpdatedSource(), Instant.parse(CREATION_TIME_STAMP));
+
     }
 
     private void assertResponseIsEmpty() {

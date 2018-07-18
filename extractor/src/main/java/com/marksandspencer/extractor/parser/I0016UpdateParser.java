@@ -372,7 +372,7 @@ public class I0016UpdateParser {
         product.setProductCategory(parseProductCategory(article.getArticleCategory()));
         product.setParentProductId((String) commonUtils.requiredFieldConversion(articleHeader.getParentArticleNo(), "ParentArticleNo"));
         product.setProductType(parseProductType(articleHeader.getArticleType()));
-        product.setAssortmentListType(parseAssortmentListType(article.getAssortmentListType()));
+        product.setAssortmentListType(ParserUtils.parseAssortmentListType(article.getAssortmentListType()));
         product.setProductDescriptions(createProductDescriptions(article));
         product.setMerchandiseCat((String) commonUtils.requiredFieldConversion(articleHeader.getMerchandiseCat(), "MerchandiseCat"));
         product.setHierarchyLevel8((String) commonUtils.requiredFieldConversion(getHierarchyLevel8(article), "HierarchyLevel-08"));
@@ -397,22 +397,6 @@ public class I0016UpdateParser {
 		String messageId = i0016Message.getHeader() != null ? i0016Message.getHeader().getMessageId() : null;
 		return (String) commonUtils.requiredFieldConversion(messageId, "MessageId");
 	}
-
-	/**
-     * Assortment List Type is a required attribute so we want to set a default value and log if it is missing.
-     *
-     * @param assortmentListType
-     *         from the xml in a code form that we will map
-     * @return an enum value
-     */
-    private ProductEnums.AssortmentListType parseAssortmentListType(final String assortmentListType) {
-        if (StringUtils.isBlank(assortmentListType) || ProductConstants.assortmentListTypeMap.get(assortmentListType) == null) {
-            LoggingConstants.logRequiredAttributeMsg("AssortmentListType");
-            return ProductEnums.AssortmentListType.NOT_DEFINED;
-        }
-
-        return ProductConstants.assortmentListTypeMap.get(assortmentListType);
-    }
 
     /**
      * Product Category is a required attribute so we want to set a default value and log if it is missing.
@@ -838,37 +822,39 @@ public class I0016UpdateParser {
         final Map<ProductEnums.BarcodeType, String> barcodes = new HashMap<>();
         if (notEmptyCollection(article.getUomList())) {
             for (final I0016Message.Uom uom : article.getUomList()) {
-                if (notEmptyCollection(uom.getEan())) {
-                    for (final I0016Message.Ean ean : uom.getEan()) {
-                        if (ean.getIntlArticleNo() != null && ean.getIntlArticleNoCat() != null) {
-                            //Barcode info found in ProductConstants
-                            switch (ean.getIntlArticleNoCat().toUpperCase()) {
-                                case "Z1":
-                                case "Z2":
-                                case "Z9":
-                                case "ZA":
-                                    barcodes.put(ProductEnums.BarcodeType.UPC, ean.getIntlArticleNo());
-                                    break;
-                                case "Z3":
-                                    barcodes.put(ProductEnums.BarcodeType.SHORTCODE, ean.getIntlArticleNo());
-                                    break;
-                                case "Z4":
-                                case "Z5":
-                                case "Z6":
-                                case "Z7":
-                                case "Z8":
-                                case "ZE":
-                                    barcodes.put(ProductEnums.BarcodeType.EAN13, ean.getIntlArticleNo());
-                                    break;
-                                case "ZB":
-                                case "ZC":
-                                    barcodes.put(ProductEnums.BarcodeType.EAN8, ean.getIntlArticleNo());
-                                    break;
-                                default:
-                                    logger.warn("Unrecognised BarcodeType Ignoring: TypeCode:" + ean.getIntlArticleNoCat() + "product: " + article.getArticleNo());
+                if (StringUtils.equals(article.getBaseUoM(), uom.getUomName())) {
+                    if (notEmptyCollection(uom.getEan())) {
+                        for (final I0016Message.Ean ean : uom.getEan()) {
+                            if (ean.getIntlArticleNo() != null && ean.getIntlArticleNoCat() != null) {
+                                //Barcode info found in ProductConstants
+                                switch (ean.getIntlArticleNoCat().toUpperCase()) {
+                                    case "Z1":
+                                    case "Z2":
+                                    case "Z9":
+                                    case "ZA":
+                                        barcodes.put(ProductEnums.BarcodeType.UPC, ean.getIntlArticleNo());
+                                        break;
+                                    case "Z3":
+                                        barcodes.put(ProductEnums.BarcodeType.SHORTCODE, ean.getIntlArticleNo());
+                                        break;
+                                    case "Z4":
+                                    case "Z5":
+                                    case "Z6":
+                                    case "Z7":
+                                    case "Z8":
+                                    case "ZE":
+                                        barcodes.put(ProductEnums.BarcodeType.EAN13, ean.getIntlArticleNo());
+                                        break;
+                                    case "ZB":
+                                    case "ZC":
+                                        barcodes.put(ProductEnums.BarcodeType.EAN8, ean.getIntlArticleNo());
+                                        break;
+                                    default:
+                                        logger.warn("Unrecognised BarcodeType Ignoring: TypeCode:" + ean.getIntlArticleNoCat() + "product: " + article.getArticleNo());
+                                }
+                            } else {
+                                logger.error("EAN Object missing parameters  CAT:" + ean.getIntlArticleNoCat() + "  NO: " + ean.getIntlArticleNo() + " product: " + article.getArticleNo());
                             }
-                        } else {
-                            logger.error("EAN Object missing parameters  CAT:" + ean.getIntlArticleNoCat() + "  NO: " + ean.getIntlArticleNo() + " product: " + article.getArticleNo());
                         }
                     }
                 }
@@ -883,7 +869,7 @@ public class I0016UpdateParser {
         final String secSizeRange = article.getSecSizeRange();
         final String secSizeIndex = article.getSecondarySizeIndex();
         final ProductEnums.ProductCategory productCategory = parseProductCategory(article.getArticleCategory());
-        final ProductEnums.AssortmentListType assortmentListType = parseAssortmentListType(article.getAssortmentListType());
+        final ProductEnums.AssortmentListType assortmentListType = ParserUtils.parseAssortmentListType(article.getAssortmentListType());
 
         if (isSizeNotAvailable(article)) {
             return null;
