@@ -250,6 +250,7 @@ public class Product {
 
     @JsonProperty
     @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
+    @Indexed(name = "boms_1")
     private List<BillOfMaterial> boms;
 
     @JsonProperty
