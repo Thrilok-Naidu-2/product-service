@@ -90,9 +90,10 @@ traits: !include common/common-traits.yaml
     This returns a listing of all of the datasets available for the api.
     This is a reduced data set, and can be filtered using parameter. This is a GET only api, and no ID is passed.
     It is our basic search facility and does not return all attributes of the object just:
-    - ProductID,
+    - ProductID
     - Product description
     - Product Type
+    - Last Updated Source
     - Barcode values
     - Stroke Number
     - Colour Code
@@ -102,6 +103,12 @@ traits: !include common/common-traits.yaml
     description: This will return a list of all the products with some key attributes and the hypermedia for paging.
     securedBy: basic
     is: [with-common-error-responses-json, with-paging]
+    queryParameters:
+      sinceUpdated?:
+        displayName: since updated
+        description: since updated to filter by. Supported ISO DateTime versions are [yyyy-MM-dd, yyyy-MM-dd'T'HH:mm:ss.SSSZ]
+        type: string
+        example: "2018-07-20"
     responses:
       200:
         body:
