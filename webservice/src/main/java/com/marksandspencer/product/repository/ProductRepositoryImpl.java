@@ -15,6 +15,8 @@ import org.springframework.data.mongodb.core.aggregation.MatchOperation;
 import org.springframework.data.mongodb.core.query.Criteria;
 import org.springframework.data.mongodb.core.query.Query;
 
+import java.sql.Date;
+import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -52,6 +54,8 @@ public class ProductRepositoryImpl implements ProductRepositoryGrouping, Product
     private static final String PRODUCT_FIELD_ASSORTMENT_LIST_TYPE = "assortmentListType";
 
     private static final String PRODUCT_FIELD_STATUS = "status";
+
+    private static final String PRODUCT_FIELD_LAST_UPDATE_SOURCE = "lastUpdatedSource";
 
     private final MongoTemplate mongoTemplate;
 
@@ -255,5 +259,17 @@ public class ProductRepositoryImpl implements ProductRepositoryGrouping, Product
     private List<Group> getAggregationResults(final List<AggregationOperation> aggregationOperations) {
         return mongoTemplate.aggregate(Aggregation.newAggregation(aggregationOperations),
                 Product.class, Group.class).getMappedResults();
+    }
+
+    @Override
+    public Page<Product> listProductsByLastUpdatedSource(final Instant lastUpdatedSource, final Pageable pageable) {
+        Criteria criteria = new Criteria();
+        if (null != lastUpdatedSource) {
+            criteria = criteria.where(PRODUCT_FIELD_LAST_UPDATE_SOURCE).gte(Date.from(lastUpdatedSource)).lte(Date.from(Instant.now()));
+        }
+        Query query = new Query().addCriteria(criteria).with(pageable);
+        long total = mongoTemplate.count(query, Product.class);
+        List<Product> products = mongoTemplate.find(query, Product.class);
+        return new PageImpl<Product>(products, pageable, total);
     }
 }

@@ -2,8 +2,8 @@ package com.marksandspencer.product.service.impl;
 
 import com.marksandspencer.product.domain.Group;
 import com.marksandspencer.product.domain.Product;
-import com.marksandspencer.product.domain.ProductListing;
 import com.marksandspencer.product.domain.ProductEnums.Barcodes;
+import com.marksandspencer.product.domain.ProductListing;
 import com.marksandspencer.product.domain.projections.ProductWithBom;
 import com.marksandspencer.product.domain.request.Grouping;
 import com.marksandspencer.product.domain.wrappers.response.GroupList;
@@ -17,8 +17,17 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
-import java.util.List;
+import java.time.Instant;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.time.ZoneOffset;
+import java.time.format.DateTimeFormatter;
+import java.time.format.DateTimeParseException;
+import java.time.temporal.TemporalAccessor;
 import java.util.ArrayList;
+import java.util.List;
+
+import static org.apache.commons.lang3.StringUtils.isNotEmpty;
 
 @Service
 public class ProductServiceImpl implements ProductService {
@@ -44,8 +53,14 @@ public class ProductServiceImpl implements ProductService {
 	}
 
 	@Override
-	public Page<ProductListing> getProductsListings(final Pageable pageable) {
-		final Page<Product> pageProduct = productRepository.findAll(pageable);
+	 public Page<ProductListing> getProductsListings(final Pageable pageable, final String sinceUpdatedRegex) {
+		Page<Product> pageProduct = null;
+		if (isNotEmpty(sinceUpdatedRegex)) {
+			final Instant sinceUpdated = getInstantFromParsedDate(sinceUpdatedRegex);
+			pageProduct = productRepository.listProductsByLastUpdatedSource(sinceUpdated, pageable);
+		} else {
+			pageProduct = productRepository.findAll(pageable);
+		}
 		return pageProduct.map(ProductListing::new);
 	}
 
@@ -328,6 +343,22 @@ public class ProductServiceImpl implements ProductService {
 
 	private void save(final Product Product) {
 		productRepository.save(Product);
+	}
+
+	public Instant getInstantFromParsedDate(final String sinceUpdatedRegex) throws DateTimeParseException {
+		try {
+			TemporalAccessor temporalAccessor = DateTimeFormatter.ISO_DATE.parse(sinceUpdatedRegex);
+			LocalDate localDate = LocalDate.from(temporalAccessor);
+			return localDate.atStartOfDay().toInstant(ZoneOffset.UTC);
+		} catch (DateTimeParseException dateException) {
+			try {
+				TemporalAccessor temporalAccessor = DateTimeFormatter.ISO_DATE_TIME.parse(sinceUpdatedRegex);
+				LocalDateTime localDateTime = LocalDateTime.from(temporalAccessor);
+				return localDateTime.toInstant(ZoneOffset.UTC);
+			} catch (DateTimeParseException dateTimeException) {
+				throw new ValidationException(sinceUpdatedRegex + " is an unsupported Date/DateTime Format. Only following ISO Formats are supported [yyyy-MM-dd, yyyy-MM-dd'T'HH:mm:ss.SSSZ].");
+			}
+		}
 	}
 
 }

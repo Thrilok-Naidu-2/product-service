@@ -9,6 +9,7 @@ import com.marksandspencer.product.domain.StoreDisplaySales;
 import com.marksandspencer.product.domain.projections.ProductWithBom;
 import com.marksandspencer.product.domain.wrappers.response.GroupList;
 import com.marksandspencer.product.exception.NoProductFoundException;
+import com.marksandspencer.product.exception.ValidationException;
 import com.marksandspencer.product.factory.ProductFactory;
 import com.marksandspencer.product.repository.ProductRepository;
 import com.marksandspencer.product.service.impl.ProductServiceImpl;
@@ -20,14 +21,20 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.PageRequest;
 
+import java.time.Instant;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.time.Month;
+import java.time.ZoneOffset;
+import java.time.format.DateTimeFormatter;
+import java.time.temporal.TemporalAccessor;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 
 import static org.hamcrest.CoreMatchers.is;
+import static org.hamcrest.number.OrderingComparison.greaterThanOrEqualTo;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertThat;
@@ -185,22 +192,70 @@ public class ProductServiceTest {
 
 	private static final LocalDate SUSPENDED_DATE = LocalDate.of(2016, Month.SEPTEMBER, 27);
 
+	private static final String SINCE_UPDATED_ISO_DATE = "2018-01-01";
+
+	private static final String SINCE_UPDATED_ISO_DATE_TIME = "2018-01-01T18:05:22.000Z";
+
+	private static final String SINCE_UPDATED_INVALID = "SINCE_UPDATED_INVALID";
+
 	@Before
 	public void setup() {
 		productService = new ProductServiceImpl(productRepository);
 	}
 
 	@Test
-	public void shouldGetProductListing() {
+	public void shouldGetProductListingWhenSinceUpdatedIsNull() {
 		final Page<Product> pageProduct = new PageImpl<>(Collections.singletonList(defaultProduct));
 		when(productRepository.findAll(defaultPageRequest)).thenReturn(pageProduct);
 
-		final Page<ProductListing> listing = productService.getProductsListings(defaultPageRequest);
+		final Page<ProductListing> listing = productService.getProductsListings(defaultPageRequest, null);
 
 		assertThat(listing.getContent().size(), is(1));
 		assertThat(listing.getContent().get(0).getProductId(), is(PRODUCT_ID));
 		assertThat(listing.getContent().get(0).getProductType(), is(PRODUCT_TYPE));
 		assertThat(listing.getContent().get(0).getProductDescriptions().get(0).getTextDesc(), is(PRODUCT_DESCRIPTION));
+	}
+
+	@Test
+	public void shouldGetProductListingWhenDateisProvidedInSinceUpdated() {
+		TemporalAccessor temporalAccessor = DateTimeFormatter.ISO_DATE.parse(SINCE_UPDATED_ISO_DATE);
+		final Instant sinceUpdatedInstant = LocalDate.from(temporalAccessor).atStartOfDay().toInstant(ZoneOffset.UTC);
+		final Page<Product> pageProduct = new PageImpl<>(Collections.singletonList(defaultProduct));
+		when(productRepository.listProductsByLastUpdatedSource(sinceUpdatedInstant, defaultPageRequest)).thenReturn(pageProduct);
+
+		final Page<ProductListing> listing = productService.getProductsListings(defaultPageRequest, SINCE_UPDATED_ISO_DATE);
+
+		assertThat(listing.getContent().size(), is(1));
+		assertThat(listing.getContent().get(0).getProductId(), is(PRODUCT_ID));
+		assertThat(listing.getContent().get(0).getProductType(), is(PRODUCT_TYPE));
+		assertThat(listing.getContent().get(0).getLastUpdatedSource(), greaterThanOrEqualTo(sinceUpdatedInstant));
+		assertThat(listing.getContent().get(0).getProductDescriptions().get(0).getTextDesc(), is(PRODUCT_DESCRIPTION));
+	}
+
+	@Test
+	public void shouldGetProductListingWhenDateTimeisProvidedInSinceUpdated() {
+
+		TemporalAccessor temporalAccessor = DateTimeFormatter.ISO_DATE_TIME.parse(SINCE_UPDATED_ISO_DATE_TIME);
+		final Instant sinceUpdatedInstant = LocalDateTime.from(temporalAccessor).toInstant(ZoneOffset.UTC);
+		final Page<Product> pageProduct = new PageImpl<>(Collections.singletonList(defaultProduct));
+		when(productRepository.listProductsByLastUpdatedSource(sinceUpdatedInstant, defaultPageRequest)).thenReturn(pageProduct);
+
+		final Page<ProductListing> listing = productService.getProductsListings(defaultPageRequest, SINCE_UPDATED_ISO_DATE_TIME);
+
+		assertThat(listing.getContent().size(), is(1));
+		assertThat(listing.getContent().get(0).getProductId(), is(PRODUCT_ID));
+		assertThat(listing.getContent().get(0).getProductType(), is(PRODUCT_TYPE));
+		assertThat(listing.getContent().get(0).getLastUpdatedSource(), greaterThanOrEqualTo(LocalDateTime.from(temporalAccessor).toInstant(ZoneOffset.UTC)));
+		assertThat(listing.getContent().get(0).getProductDescriptions().get(0).getTextDesc(), is(PRODUCT_DESCRIPTION));
+	}
+
+	@Test
+	public void shouldThrowValidationExceptionForGetProductListing() {
+		thrown.expect(ValidationException.class);
+		thrown.expectMessage(SINCE_UPDATED_INVALID + " is an unsupported Date/DateTime Format. Only following ISO Formats are supported [yyyy-MM-dd, yyyy-MM-dd'T'HH:mm:ss.SSSZ].");
+
+		final Page<ProductListing> listing = productService.getProductsListings(defaultPageRequest, SINCE_UPDATED_INVALID);
+
 	}
 
 	@Test
