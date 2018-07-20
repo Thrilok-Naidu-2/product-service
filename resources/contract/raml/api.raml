@@ -22,37 +22,47 @@ securitySchemes:
       This API supports Basic Authentication (API Keys) using the [trusted sub-system pattern](https://confluence.platform.mnscorp.net/display/SER/Authorisation+and+Authentication+Patterns)
     type: Basic Authentication
 securedBy: [basic]
-protocols: [HTTP, HTTPS]
+protocols: [HTTPS]
 types:
   common-error-response-json: !include common/common-error-response.schema.json
   BasicProduct:
     type: !include responses/get-product-200.schema.json
     example: !include responses/get-product-200.example.json
+    description: This is the main product details resource.
   ProductListing:
     type: !include responses/get-products-listings-200.schema.json
     example: !include responses/get-products-listings-200.example.json
+    description: A product object with a subset of the product attributes.  This resource is mostly used for gettings lists of products.
   ProductBom:
     type: !include responses/get-product-bom-200.schema.json
     example: !include responses/get-product-bom-200.example.json
+    description: This object is the product id and the bom details for that product.
   DeliveryData:
     type: !include responses/get-deliverydata-200.schema.json
     example: !include responses/get-deliverydata-200.example.json
+    description: The delivery data of the product is in this local context object for now until it moves into the Supply Chain Domain.
   DataExtract:
     type: !include responses/products-extract.schema.json
     example: !include responses/products-extract.example.json
+    description: This is the format of BasicProduct for a batch driven data extract.
   DataExtract-Bom:
     type: !include responses/products-extract-boms.schema.json
     example: !include responses/products-extract-boms.example.json
+    description: This is the format of product id and product bom details for a batch driven data extract.
   DataExtract-SupplyChain:
     type: !include responses/products-extract-supplychain.schema.json
     example: !include responses/products-extract-supplychain.example.json
+    description: This is the format of product id and replenishment method for a batch driven data extract.
   DataExtract-DeliveryData:
     type: !include responses/products-extract-deliverydata.schema.json
     example: !include responses/products-extract-deliverydata.example.json
+    description: This is the format of product id and delivery data for a batch driven data extract.
 documentation:
   - title: Overview
     content: |
       The Product Service Domain contains the definition of all endpoints (operation and events) that are part of the Product Service Domain.
+      For product packs visit the productpack-service-console.
+      For product assembly visit product-assembly-console.
 
       Each Resource (Operation / Event) described here provides:
       - a list of the request URL,
@@ -65,9 +75,13 @@ documentation:
       - Article Number exists and is composed of digits only
       - Article has an EAN in its UoM (valid barcode)
 
-      Products are deleted from the database when they reach status 08.
+      Products are deleted from the database when they reach status 08 or have the barcode removed.
 
       The schema and examples for the request and response contracts are also defined. Further information about the data entities within a request can be found in the [Glossary] (https://mnscorp.sharepoint.com/sites/Glossary/Lists/Enterprise%20Data%20Glossary/Glossary.aspx)
+  - title: Contact Us
+    content: |
+      Enterprise Services team can be emailed at grp-mainframeservicesteam@mnscorp.net.
+      Visit us in Stockley Park - Floor 2, NW corner.
 resourceTypes:
   general-types: !include common/header-resourcetypes-trait.yaml
 traits: !include common/common-traits.yaml
@@ -300,12 +314,13 @@ traits: !include common/common-traits.yaml
         description: Status of product set in SAP
         type: string
         example: "05"
-        enum: ["03","04","05","06","07","08"]
-      barcodeType:
+        enum: ["03","04","05","06","07"]
+      barcodeType?:
         displayName: barcodeType parameter
         description: used to filter out the barcodeType
         type: string
         example: "shortCode"
+        default: "upc"
         enum: ["upc","shortCode","ean8","ean13"]
     is: [with-common-error-responses-json]
     responses:
@@ -373,11 +388,12 @@ traits: !include common/common-traits.yaml
           description: Colour code of the product
           type: string
           example: "Y0"
-        barcodeType:
+        barcodeType?:
           displayName: barcodeType parameter
           description: used to filter out the barcodeType
           type: string
           example: "shortCode"
+          default: "upc"
           enum: ["upc","shortCode","ean8","ean13"]
       body:
         application/json:
@@ -510,7 +526,7 @@ traits: !include common/common-traits.yaml
         example: "cake"
       barcode?:
         displayName: Barcode
-        description: partial/full upc barcode
+        description: partial/full barcode
         type: string
         example: "06478636"
       strokeNumber?:
@@ -534,12 +550,13 @@ traits: !include common/common-traits.yaml
         description: Defines the state in the lifecycle of a product
         type: string
         example: "05"
-        enum: ["03","04","05","06","07","08"]
-      barcodeType:
+        enum: ["03","04","05","06","07"]
+      barcodeType?:
         displayName: barcodeType parameter
         description: used to filter out the barcodeType
         type: string
         example: "shortCode"
+        default: "upc"
         enum: ["upc","shortCode","ean8","ean13"]
     securedBy: basic
     is: [with-common-error-responses-json, with-paging]
@@ -613,6 +630,25 @@ traits: !include common/common-traits.yaml
     get:
       displayName: GET_all_bom_products_extract
       description: Getting all BOM products extract
+      securedBy: basic
+      is: [with-common-error-responses-json]
+      responses:
+        201:
+          body:
+            application/json:
+              type: !include responses/get-dataextract-completed-response.schema.json
+              example: !include responses/get-dataextract-completed-response.example.json
+        202:
+          body:
+            application/json:
+              type: !include responses/get-dataextract-inprogress-response.schema.json
+              example: !include responses/get-dataextract-inprogress-response.example.json
+  /deletedProducts:
+    description: Extracting deleted products for the past 3 months
+    type: general-types
+    get:
+      displayName: GET_Products_Deleted_extract
+      description: Getting deleted products from the past 3 months
       securedBy: basic
       is: [with-common-error-responses-json]
       responses:

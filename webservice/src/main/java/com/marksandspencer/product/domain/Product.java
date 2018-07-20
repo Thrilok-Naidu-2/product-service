@@ -1,5 +1,6 @@
 package com.marksandspencer.product.domain;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
@@ -63,6 +64,7 @@ import java.util.List;
         "properties",
         "hierarchies"
         })
+
 /*
  The @Field annotations are the field names in the Mongo database we want to interact with.
  */
@@ -216,9 +218,7 @@ public class Product {
     @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
     private List<BillOfMaterial> boms;
 
-    @JsonProperty
-    @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
-    private DeliveryData deliveryData;
+
 
     public Hierarchies getHierarchies() {
         return hierarchies;
@@ -515,6 +515,10 @@ public class Product {
     public void setBoms(final List<BillOfMaterial> boms) {
         this.boms = boms;
     }
+
+    @JsonIgnore
+    @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
+    private DeliveryData deliveryData;
 
     public DeliveryData getDeliveryData() {
         return deliveryData;
