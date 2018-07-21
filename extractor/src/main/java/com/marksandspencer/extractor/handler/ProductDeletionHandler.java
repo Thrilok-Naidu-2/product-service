@@ -54,23 +54,30 @@ public class ProductDeletionHandler {
 
     public void processMessage(final I0016Message message) {
 
-        List<Product> deletedProducts = i0016DeletionParser.parseMessageForDeletedProducts(message);
-        List<Product> upcDeletedProducts = i0016DeletionParser.parseMessageForUpcRemovedProducts(message);
+        try {
+            List<Product> deletedProducts = i0016DeletionParser.parseMessageForDeletedProducts(message);
+            List<Product> upcDeletedProducts = i0016DeletionParser.parseMessageForUpcRemovedProducts(message);
 
-        List<String> deletionIds = deletedProducts.stream().map(product -> product.getProductId()).collect(Collectors.toList());
+            List<String> deletionIds = deletedProducts.stream().map(product -> product.getProductId()).collect(Collectors.toList());
 
-        if (deletionIds.size() > 0) {
-            MDC.put(LOGGING_FIELD_DELETIONIDS, Objects.toString(deletionIds));
-            logger.info("Successfully parsed records for deletion with Status 08, found {} to delete", deletionIds.size());
-            deletedProducts.forEach(product -> processProductDeletedStatus(product));
-        }
+            if (deletionIds.size() > 0) {
+                MDC.put(LOGGING_FIELD_DELETIONIDS, Objects.toString(deletionIds));
+                logger.info("Successfully parsed records for deletion with Status 08, found {} to delete", deletionIds.size());
+                deletedProducts.forEach(product -> processProductDeletedStatus(product));
+            }
 
-        deletionIds = upcDeletedProducts.stream().map(product -> product.getProductId()).collect(Collectors.toList());
+            deletionIds = upcDeletedProducts.stream().map(product -> product.getProductId()).collect(Collectors.toList());
 
-        if (deletionIds.size() > 0) {
-            MDC.put(LOGGING_FIELD_DELETIONIDS, Objects.toString(deletionIds));
-            logger.info("Successfully parsed records with removed UPC for deletion, found {} to delete", deletionIds.size());
-            upcDeletedProducts.forEach(product -> processProductForUPCRemoved(product));
+            if (deletionIds.size() > 0) {
+                MDC.put(LOGGING_FIELD_DELETIONIDS, Objects.toString(deletionIds));
+                logger.info("Successfully parsed records with removed UPC for deletion, found {} to delete", deletionIds.size());
+                upcDeletedProducts.forEach(product -> processProductForUPCRemoved(product));
+            }
+
+        } catch (Exception e) {
+            logger.error("Unsuccessfully parsed records for deletion.", e);
+        } finally {
+            MDC.remove(LOGGING_FIELD_DELETIONIDS);
         }
 
     }
