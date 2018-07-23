@@ -2,13 +2,14 @@ package com.marksandspencer.product.service.impl;
 
 import com.marksandspencer.product.domain.Group;
 import com.marksandspencer.product.domain.Product;
-import com.marksandspencer.product.domain.ProductListing;
 import com.marksandspencer.product.domain.ProductEnums.Barcodes;
+import com.marksandspencer.product.domain.ProductListing;
 import com.marksandspencer.product.domain.projections.ProductWithBom;
 import com.marksandspencer.product.domain.request.Grouping;
 import com.marksandspencer.product.domain.wrappers.response.GroupList;
 import com.marksandspencer.product.exception.NoProductFoundException;
 import com.marksandspencer.product.exception.ValidationException;
+import com.marksandspencer.product.helper.DateTimeExtractUtils;
 import com.marksandspencer.product.repository.ProductRepository;
 import com.marksandspencer.product.service.ProductService;
 import org.apache.commons.lang.StringUtils;
@@ -17,8 +18,11 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
-import java.util.List;
+import java.time.Instant;
 import java.util.ArrayList;
+import java.util.List;
+
+import static org.apache.commons.lang3.StringUtils.isNotEmpty;
 
 @Service
 public class ProductServiceImpl implements ProductService {
@@ -44,8 +48,14 @@ public class ProductServiceImpl implements ProductService {
 	}
 
 	@Override
-	public Page<ProductListing> getProductsListings(final Pageable pageable) {
-		final Page<Product> pageProduct = productRepository.findAll(pageable);
+	 public Page<ProductListing> getProductsListings(final Pageable pageable, final String sinceUpdatedRegex) {
+		Page<Product> pageProduct = null;
+		if (isNotEmpty(sinceUpdatedRegex)) {
+			final Instant sinceUpdated = DateTimeExtractUtils.getInstantFromParsedDate(sinceUpdatedRegex);
+			pageProduct = productRepository.listProductsByLastUpdatedSource(sinceUpdated, pageable);
+		} else {
+			pageProduct = productRepository.findAll(pageable);
+		}
 		return pageProduct.map(ProductListing::new);
 	}
 

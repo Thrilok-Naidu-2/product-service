@@ -11,7 +11,7 @@ import java.util.List;
 
 public interface ProductService {
 
-	Page<ProductListing> getProductsListings(final Pageable pageable);
+	Page<ProductListing> getProductsListings(final Pageable pageable, final String sinceUpdatedRegex);
 
 	Product getProductByProductId(final String productId);
 

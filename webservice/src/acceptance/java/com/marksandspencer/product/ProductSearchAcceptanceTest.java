@@ -632,6 +632,7 @@ public class ProductSearchAcceptanceTest {
 				contentRoot.body("[%d].productDescriptions.textDesc", withArgs(i), is(product.getProductDescriptions().stream().map(ProductDescription::getTextDesc).collect(Collectors.toList())));
 			}
 			contentRoot.body("[%d].productType", withArgs(i), is(product.getProductType().value()));
+			contentRoot.body("[%d].lastUpdatedSource", withArgs(i), is(product.getLastUpdatedSource().toString()));
 			contentRoot.body("[%d].barcodes.UPC", withArgs(i), is(product.getBarcodes().getUpc()));
 			contentRoot.body("[%d].barcodes.EAN13", withArgs(i), is(product.getBarcodes().getEan13()));
 			contentRoot.body("[%d].barcodes.EAN8", withArgs(i), is(product.getBarcodes().getEan8()));
@@ -666,6 +667,7 @@ public class ProductSearchAcceptanceTest {
 				contentRoot.body("productDescriptions.textDesc", hasItem(product.getProductDescriptions().stream().map(ProductDescription::getTextDesc).collect(Collectors.toList())));
 			}
 			contentRoot.body("productType", hasItem(product.getProductType().value()));
+			contentRoot.body("lastUpdatedSource", hasItem(product.getLastUpdatedSource().toString()));
 			contentRoot.body("barcodes.UPC", hasItem(product.getBarcodes().getUpc()));
 			contentRoot.body("barcodes.EAN13", hasItem(product.getBarcodes().getEan13()));
 			contentRoot.body("barcodes.EAN8", hasItem(product.getBarcodes().getEan8()));
