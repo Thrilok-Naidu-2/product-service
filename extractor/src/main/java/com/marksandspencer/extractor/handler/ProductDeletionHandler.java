@@ -63,6 +63,7 @@ public class ProductDeletionHandler {
             if (deletionIds.size() > 0) {
                 MDC.put(LOGGING_FIELD_DELETIONIDS, Objects.toString(deletionIds));
                 logger.info("Successfully parsed records for deletion with Status 08, found {} to delete", deletionIds.size());
+                MDC.remove(LOGGING_FIELD_DELETIONIDS);
                 deletedProducts.forEach(product -> processProductDeletedStatus(product));
             }
 
@@ -71,6 +72,7 @@ public class ProductDeletionHandler {
             if (deletionIds.size() > 0) {
                 MDC.put(LOGGING_FIELD_DELETIONIDS, Objects.toString(deletionIds));
                 logger.info("Successfully parsed records with removed UPC for deletion, found {} to delete", deletionIds.size());
+                MDC.remove(LOGGING_FIELD_DELETIONIDS);
                 upcDeletedProducts.forEach(product -> processProductForUPCRemoved(product));
             }
 
