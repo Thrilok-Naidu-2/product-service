@@ -13,9 +13,6 @@
         "productType": {
           "$ref": "../responses/product.schema.json#/definitions/product/definitions/productType"
         },
-        "lastUpdatedSource": {
-          "$ref": "../responses/product.schema.json#/definitions/product/definitions/lastUpdatedSource"
-        },
         "barcodes": {
           "$ref": "../responses/product.schema.json#/definitions/product/definitions/barcodes"
         },
@@ -28,7 +25,6 @@
       },
       "required": [
         "productId",
-        "lastUpdatedSource",
         "barcodes"
       ]
     }
