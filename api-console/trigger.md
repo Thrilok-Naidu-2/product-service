@@ -20,3 +20,4 @@
 * Updating mapping for Product short description in Product schema
 * trigger for new Dockerfile
 * trigger for change in url
+* triggering build to deploy to dev
