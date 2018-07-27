@@ -106,6 +106,7 @@ public class Product {
     @JsonProperty
     @JsonSerialize(using = CustomInstantIsoSerializer.class)
     @JsonDeserialize(using = CustomInstantIsoDeserializer.class)
+    @Indexed(name = "lastUpdatedSource_1")
     private Instant lastUpdatedSource;
 
     @JsonProperty
