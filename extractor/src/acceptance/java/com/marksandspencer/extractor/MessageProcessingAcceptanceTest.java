@@ -2,7 +2,6 @@ package com.marksandspencer.extractor;
 
 import com.marksandspencer.common.service.ChangeTypeEnums;
 import com.marksandspencer.common.service.EventHubService;
-import com.marksandspencer.extractor.cache.ProductDeletedCache;
 import com.marksandspencer.extractor.domain.event.EventEnums;
 import com.marksandspencer.extractor.domain.kafka.I0016Message;
 import com.marksandspencer.extractor.domain.persistence.Colour;
@@ -162,9 +161,6 @@ public class MessageProcessingAcceptanceTest {
     @Resource
     private ProductDeletedRepository productDeletedRepository;
 
-    @Resource
-    private ProductDeletedCache productDeletedCache;
-
     @Autowired
     private KafkaMessageParser kafkaMessageParser;
 
@@ -217,7 +213,6 @@ public class MessageProcessingAcceptanceTest {
             productDeletedRepository.delete(id);
         }
 
-        productDeletedCache.refresh();
         colourRepository.delete(colourRepository.findAll());
         primarySizeRepository.delete(primarySizeRepository.findAll());
         secondarySizeRepository.delete(secondarySizeRepository.findAll());
