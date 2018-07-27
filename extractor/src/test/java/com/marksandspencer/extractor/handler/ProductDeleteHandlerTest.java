@@ -2,7 +2,6 @@ package com.marksandspencer.extractor.handler;
 
 import com.marksandspencer.common.service.ChangeTypeEnums;
 import com.marksandspencer.common.service.EventHubService;
-import com.marksandspencer.extractor.cache.ProductDeletedCache;
 import com.marksandspencer.extractor.domain.event.EventEnums;
 import com.marksandspencer.extractor.domain.kafka.I0016Message;
 import com.marksandspencer.extractor.domain.persistence.Product;
@@ -44,8 +43,6 @@ public class ProductDeleteHandlerTest {
 
 	private final ProductDeletedRepository productDeletedRepository = mock(ProductDeletedRepository.class);
 
-	private final ProductDeletedCache productDeletedCache = mock(ProductDeletedCache.class);
-
 	private final I0016DeletionParser i0016DeletionParser = mock(I0016DeletionParser.class);
 
 	private final EventHubService eventHubService = mock(EventHubService.class);
@@ -64,7 +61,6 @@ public class ProductDeleteHandlerTest {
 		productDeletionHandler.setProductDeletedRepository(productDeletedRepository);
 		productDeletionHandler.setProductDeleteEventHandler(productDeleteEventHandler);
 		productDeletionHandler.setI0016DeletionParser(i0016DeletionParser);
-		productDeletionHandler.setProductDeletedCache(productDeletedCache);
 		productDeleteEventHandler.setEventHubService(eventHubService);
 		setField(productDeletionHandler, SEND_EVENTS_FLAG, true);
 		setField(productDeleteEventHandler, SEND_DELETE_EVENTS, true);
@@ -83,7 +79,6 @@ public class ProductDeleteHandlerTest {
 		verify(eventHubService, times(1)).sendEvent(anyObject(), eq(EventEnums.PRODUCT_DELETE_EVENT.value()), eq(ChangeTypeEnums.DELETE));
 		verify(productRepository, times(1)).findByProductId(PRODUCT.getProductId());
 		verify(productDeletedRepository, times(1)).save(any(ProductDeleted.class));
-		verify(productDeletedCache, times(1)).refresh();
 		verify(productRepository, times(1)).delete(PRODUCT.getProductId());
 	}
 
@@ -98,7 +93,6 @@ public class ProductDeleteHandlerTest {
 		verify(eventHubService, times(1)).sendEvent(anyObject(), eq(EventEnums.PRODUCT_UPC_DELETE_EVENT.value()), eq(ChangeTypeEnums.DELETE));
 		verify(productRepository, times(1)).findByProductId(PRODUCT.getProductId());
 		verify(productDeletedRepository, times(1)).save(any(ProductDeleted.class));
-		verify(productDeletedCache, times(1)).refresh();
 		verify(productRepository, times(1)).delete(PRODUCT.getProductId());
 	}
 
