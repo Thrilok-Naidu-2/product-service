@@ -13,7 +13,6 @@ import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 import org.apache.commons.lang3.builder.ToStringBuilder;
 import org.springframework.data.annotation.Id;
-import org.springframework.data.annotation.LastModifiedDate;
 import org.springframework.data.mongodb.core.index.Indexed;
 import org.springframework.data.mongodb.core.mapping.Document;
 
@@ -47,21 +46,6 @@ public class ProductDeleted {
     private String productId;
 
     @JsonProperty
-    private String messageId;
-
-    @JsonProperty
-    private String sourceTransactionId;
-
-    @JsonProperty
-    private String offset;
-
-    @JsonProperty
-    @LastModifiedDate
-    @JsonSerialize(using = CustomInstantIsoSerializer.class)
-    @JsonDeserialize(using = CustomInstantIsoDeserializer.class)
-    private Instant lastUpdated;
-
-    @JsonProperty
     @JsonSerialize(using = CustomInstantIsoSerializer.class)
     @JsonDeserialize(using = CustomInstantIsoDeserializer.class)
     @Indexed(name = "lastUpdatedSource_1")
@@ -83,38 +67,6 @@ public class ProductDeleted {
 
     public void setProductId(String productId) {
         this.productId = productId;
-    }
-
-    public String getMessageId() {
-        return messageId;
-    }
-
-    public void setMessageId(String messageId) {
-        this.messageId = messageId;
-    }
-
-    public String getSourceTransactionId() {
-        return sourceTransactionId;
-    }
-
-    public void setSourceTransactionId(String sourceTransactionId) {
-        this.sourceTransactionId = sourceTransactionId;
-    }
-
-    public String getOffset() {
-        return offset;
-    }
-
-    public void setOffset(String offset) {
-        this.offset = offset;
-    }
-
-    public Instant getLastUpdated() {
-        return lastUpdated;
-    }
-
-    public void setLastUpdated(Instant lastUpdated) {
-        this.lastUpdated = lastUpdated;
     }
 
     public Instant getLastUpdatedSource() {
@@ -159,9 +111,6 @@ public class ProductDeleted {
 
         return new EqualsBuilder()
                 .append(productId, product.productId)
-                .append(messageId, product.messageId)
-                .append(sourceTransactionId, product.sourceTransactionId)
-                .append(offset, product.offset)
                 .append(status, product.status)
                 .append(assortmentListType, product.assortmentListType)
                 .append(version, product.version)
@@ -172,9 +121,6 @@ public class ProductDeleted {
     public int hashCode() {
         return new HashCodeBuilder(17, 37)
                 .append(productId)
-                .append(messageId)
-                .append(sourceTransactionId)
-                .append(offset)
                 .append(status)
                 .append(assortmentListType)
                 .append(version)
@@ -185,10 +131,6 @@ public class ProductDeleted {
     public String toString() {
         return new ToStringBuilder(this)
                 .append("productId", productId)
-                .append("messageId", messageId)
-                .append("sourceTransactionId", sourceTransactionId)
-                .append("offset", offset)
-                .append("lastUpdated", lastUpdated)
                 .append("lastUpdatedSource", lastUpdatedSource)
                 .append("status", status)
                 .append("assortmentListType", assortmentListType)
