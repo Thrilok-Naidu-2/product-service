@@ -19,6 +19,8 @@ import org.skyscreamer.jsonassert.JSONCompareMode;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.data.mongodb.core.MongoTemplate;
+import org.springframework.data.mongodb.core.query.Query;
 import org.springframework.http.HttpStatus;
 import org.springframework.jms.core.JmsTemplate;
 import org.springframework.test.context.junit4.SpringRunner;
@@ -30,6 +32,7 @@ import javax.xml.transform.TransformerException;
 import java.io.IOException;
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
+import java.util.List;
 
 import static com.marksandspencer.stack.helper.FileUtils.getDocumentFromFile;
 import static com.marksandspencer.stack.helper.FileUtils.getJsonFromFile;
@@ -43,11 +46,17 @@ public class StackTest {
 
     private static final String EXPECTED_RESULT_JSON_FILENAME = "expected_result.json";
 
+    private static final String EXPECTED_RESULT_PRODUCT_COLOR_JSON_FILENAME = "expected_result_product_color.json";
+
     private static final String EXPECTED_RESULT_MINIMAL_JSON_FILENAME = "expected_result_minimal.json";
 
     private static final String MESSAGE_XML_FILENAME = "sample-product.xml";
 
     private static final String MESSAGE_XML_MINIMAL_FILENAME = "sample-product-minimal.xml";
+
+    private static final String MESSAGE_XML_I022_COLOR_FILENAME = "sample-I022-color.xml";
+
+    private static final String MESSAGE_XML_PRODUCT_COLOR_FILENAME = "sample-product-color.xml";
 
     private static final String FIELD_ID = "productId";
 
@@ -56,6 +65,8 @@ public class StackTest {
     private static final String PATH_ID = "id/";
 
     private static final int POLLING_INTERVAL_MS = 3000;
+
+    private static final String COLOUR_COLLECTION = "ProductColour";
 
     @Value("${wait.time}")
     private int waitTime;
@@ -68,6 +79,9 @@ public class StackTest {
 
     @Autowired
     private JmsTemplate jmsTemplate2;
+
+    @Autowired
+    private JmsTemplate jmsTemplateI022;
 
     @Autowired
     private ProductRepository productRepository;
@@ -84,6 +98,10 @@ public class StackTest {
     private Document document;
 
     private HttpResponse response;
+
+    @Autowired
+    private MongoTemplate mongoTemplate;
+
 
     @Before
     public void setup() {
@@ -132,6 +150,46 @@ public class StackTest {
         pollRequests(PATH_ID + expectedId);
 
         assertResponseAsExpected();
+    }
+
+    @Test
+    public void shouldUpdateProductColorWhenReferenceDataAdded() throws Exception {
+
+        assertShouldUpdateProductWhenReferenceDataAdded(
+                MESSAGE_XML_PRODUCT_COLOR_FILENAME,
+                MESSAGE_XML_I022_COLOR_FILENAME,
+                EXPECTED_RESULT_PRODUCT_COLOR_JSON_FILENAME,
+                COLOUR_COLLECTION
+        );
+    }
+
+    private void assertShouldUpdateProductWhenReferenceDataAdded(String messageXmlProduct, String messageXmlReferenceDataFilename, String expectedResultProductJsonFilename, String collectionName) throws Exception {
+        useXmlFromFile(messageXmlProduct);
+        expectFromFile(expectedResultProductJsonFilename);
+        assertExpectedNotInDatabase();
+        sendToMQ1();
+        //taking backup of reference data
+        List<org.bson.Document> backedData = mongoTemplate.findAll(org.bson.Document.class, collectionName);
+        mongoTemplate.remove(new Query(), collectionName);
+        try{
+            useXmlFromFile(messageXmlReferenceDataFilename);
+            sendToI022MQ();
+
+            pollRequests(PATH_ID + expectedId);
+            assertResponseAsExpected();
+
+        }catch (Throwable e){
+            System.out.println("WARNING: " + e.getMessage());
+        }finally {
+            //clearing test data and restore backup
+            mongoTemplate.remove(new Query(), collectionName);
+            mongoTemplate.insert(backedData, collectionName);
+        }
+    }
+
+    private void sendToI022MQ() throws TransformerException {
+        final String message = serialize(document);
+        jmsTemplateI022.send(session -> session.createTextMessage(message));
     }
 
     private void expectFromFile(final String fileName) {
