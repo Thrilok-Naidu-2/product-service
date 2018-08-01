@@ -8,6 +8,8 @@ import com.marksandspencer.extractor.domain.persistence.ProductEnums;
 import com.marksandspencer.extractor.domain.persistence.ProductGroups;
 import com.marksandspencer.extractor.domain.persistence.StoreDisplaySales;
 import com.marksandspencer.extractor.domain.persistence.Tax;
+import com.marksandspencer.extractor.domain.persistence.Version;
+import com.marksandspencer.extractor.domain.persistence.deletedupc.ProductDeleted;
 import org.springframework.stereotype.Component;
 
 import java.time.Instant;
@@ -22,9 +24,11 @@ import static java.util.Arrays.asList;
 @Component
 public class ProductFactory {
 
+    private static final String DEFAULT_PRODUCT_ID = "000000021200085999";
+
     public static Product getProduct_001() {
         final Product product = new Product();
-        product.setProductId("000000021200085999");
+        product.setProductId(DEFAULT_PRODUCT_ID);
         product.setParentProductId("000000000021200085");
         product.setProductType(ProductEnums.ProductType.FASHION);
         product.setMerchandiseCat("A51020102");
@@ -36,6 +40,13 @@ public class ProductFactory {
         Map<ProductEnums.BarcodeType, String> barcodes = new HashMap<ProductEnums.BarcodeType, String>();
         barcodes.put(ProductEnums.BarcodeType.UPC, "12345678");
         product.setBarcodes(barcodes);
+        List<Version> versions = new ArrayList<>(1);
+        Version version = new Version();
+        Version.Barcodes versionBarcodes = new Version.Barcodes();
+        versionBarcodes.setUpc(asList("12345678"));
+        version.setBarcodes(versionBarcodes);
+        versions.add(version);
+        product.setVersion(versions);
         product.setTax(new ArrayList<Tax>());
 
         final List<Product.Description> productDescriptions = new ArrayList<>();
@@ -62,7 +73,7 @@ public class ProductFactory {
 
     public static Product getProduct_001_Changed() {
         final Product product = new Product();
-        product.setProductId("000000021200085999");
+        product.setProductId(DEFAULT_PRODUCT_ID);
         product.setParentProductId("000000000021200085");
         product.setProductType(ProductEnums.ProductType.HARD_GOODS);
         product.setMerchandiseCat("A51020102");
@@ -73,6 +84,7 @@ public class ProductFactory {
         Map<ProductEnums.BarcodeType, String> barcodes = new HashMap<ProductEnums.BarcodeType, String>();
         barcodes.put(ProductEnums.BarcodeType.UPC, "123");
         product.setBarcodes(barcodes);
+
         final List<Product.Description> productDescriptions = new ArrayList<>();
         final Product.Description description = new Product.Description();
         description.setTextDesc("Very Chocolatey Cake");
@@ -87,7 +99,7 @@ public class ProductFactory {
 
     public static Product getProduct_001_UPC_Removed() {
         final Product product = new Product();
-        product.setProductId("000000021200085999");
+        product.setProductId(DEFAULT_PRODUCT_ID);
         product.setParentProductId("000000000021200085");
         product.setProductType(ProductEnums.ProductType.HARD_GOODS);
         product.setMerchandiseCat("A51020102");
@@ -109,7 +121,7 @@ public class ProductFactory {
 
     public static Product getProduct_001_Deleted() {
         final Product product = new Product();
-        product.setProductId("000000021200085999");
+        product.setProductId(DEFAULT_PRODUCT_ID);
         product.setParentProductId("000000000021200085");
         product.setProductType(ProductEnums.ProductType.HARD_GOODS);
         product.setMerchandiseCat("A51020102");
@@ -128,6 +140,25 @@ public class ProductFactory {
         product.setLastUpdatedSource(instant);
         return product;
     }
+
+    public static ProductDeleted getDefaultProductDeleted() {
+        final ProductDeleted productDeleted = new ProductDeleted();
+        productDeleted.setProductId(DEFAULT_PRODUCT_ID);
+        productDeleted.setStatus("08");
+        productDeleted.setAssortmentListType(ProductEnums.AssortmentListType.C_AND_H);
+        productDeleted.setLastUpdatedSource(Instant.parse("2018-03-14T13:23:03Z"));
+        return productDeleted;
+    }
+
+    public static Product getDefaultProductOutDated() {
+        final Product product = new Product();
+        product.setProductId(DEFAULT_PRODUCT_ID);
+        product.setStatus("04");
+        product.setAssortmentListType(ProductEnums.AssortmentListType.C_AND_H);
+        product.setLastUpdatedSource(Instant.parse("2016-03-14T12:23:03Z"));
+        return product;
+    }
+
 
     public static Colour colour(String code, ColourDescription... descriptions) {
         return new Colour(ProductEnums.ColourChart.MANDS, code, asList(descriptions));

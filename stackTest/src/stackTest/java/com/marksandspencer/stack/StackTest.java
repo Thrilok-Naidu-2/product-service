@@ -64,7 +64,7 @@ public class StackTest {
 
     private static final String PATH_ID = "id/";
 
-    private static final int POLLING_INTERVAL_MS = 3000;
+    private static final int POLLING_INTERVAL_MS = 1000;
 
     private static final String COLOUR_COLLECTION = "ProductColour";
 

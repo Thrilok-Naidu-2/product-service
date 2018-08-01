@@ -2,9 +2,11 @@ package com.marksandspencer.extractor.handler;
 
 import com.marksandspencer.extractor.domain.kafka.I0016Message;
 import com.marksandspencer.extractor.domain.persistence.Product;
+import com.marksandspencer.extractor.domain.persistence.deletedupc.ProductDeleted;
 import com.marksandspencer.extractor.handler.event.ProductUpdateEventHandler;
 import com.marksandspencer.extractor.logging.ProductLoggingConstants;
 import com.marksandspencer.extractor.parser.I0016UpdateParser;
+import com.marksandspencer.extractor.repository.ProductDeletedRepository;
 import com.marksandspencer.extractor.repository.ProductRepository;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -28,11 +30,14 @@ public class ProductUpdateHandler {
 	@Autowired
 	private ProductRepository productRepository;
 
-    @Autowired
+	@Autowired
     private ProductUpdateEventHandler productUpdateEventHandler;
 
 	@Autowired
 	private I0016UpdateParser i0016UpdateParser;
+
+	@Autowired
+	private ProductDeletedRepository productDeletedRepository;
 
 	public void processMessage(final I0016Message message) {
 		final List<Product> products = getProductsFromMessage(message);
@@ -51,14 +56,25 @@ public class ProductUpdateHandler {
 		return products;
 	}
 
-	private void processProduct(final Product product) {
+	protected void processProduct(final Product product) {
 		MDC.put(ProductLoggingConstants.LOGGING_FIELD_PRODUCTID, product.getProductId());
 		try {
-			final Product existingProduct = productRepository.findByProductId(product.getProductId());
-			if (productIsMoreRecentOrSameAsProduct(product, existingProduct)) {
-				saveProduct(product, existingProduct);
+
+			/** If  any product is moved to Deleted collection by Deletion Handler due to Status 08 or UPC removed and if we
+			 * receive the same article again we need to reject and track it later. This is not bound to happen since the same article either would have reached status 08
+			 * or UPC removed and processed by Deletion Handler but we still want to log it. Please refer Deletion handler logic for more details.
+			 */
+			final ProductDeleted productDeleted = findDeletedProduct(product.getProductId());
+
+			if (productDeleted != null) {
+				logger.warn("Product: " + product.getProductId() + " is not valid to be  processed since it is already part of Deleted Product");
 			} else {
-				logger.info("Product not most recent Ignoring");
+				final Product existingProduct = productRepository.findByProductId(product.getProductId());
+				if (productIsMoreRecentOrSameAsProduct(product, existingProduct)) {
+					saveProduct(product, existingProduct);
+				} else {
+					logger.info("Product not most recent Ignoring");
+				}
 			}
 		} finally {
 			MDC.remove(ProductLoggingConstants.LOGGING_FIELD_PRODUCTID);
@@ -98,6 +114,11 @@ public class ProductUpdateHandler {
 		}
 	}
 
+	private ProductDeleted findDeletedProduct(final String productId) {
+
+		return  productDeletedRepository.findByProductId(productId);
+	}
+
 	public ProductRepository getProductRepository() {
 		return productRepository;
 	}
@@ -115,6 +136,15 @@ public class ProductUpdateHandler {
     public void setProductUpdateEventHandler(final ProductUpdateEventHandler productUpdateEventHandler) {
         this.productUpdateEventHandler = productUpdateEventHandler;
     }
+
+	public ProductDeletedRepository getProductDeletedRepository() {
+		return productDeletedRepository;
+	}
+
+	public void setProductDeletedRepository(ProductDeletedRepository productDeletedRepository) {
+		this.productDeletedRepository = productDeletedRepository;
+	}
+
 
 }
 

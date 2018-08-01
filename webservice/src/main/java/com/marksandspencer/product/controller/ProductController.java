@@ -66,20 +66,20 @@ public class ProductController {
 	 * @return {@link ProductList}
 	 */
 
-	@RequestMapping(value = "/v1/listing", method = RequestMethod.GET, produces = "application/json")
-	@ApiImplicitParams({
-			@ApiImplicitParam(name = "page", dataType = "integer", paramType = "query",
-					value = "Results page you want to retrieve (0..N)"),
-			@ApiImplicitParam(name = "size", dataType = "integer", paramType = "query",
-					value = "Number of records per page."),
-			@ApiImplicitParam(name = "sort", allowMultiple = true, dataType = "string", paramType = "query",
-					value = "Sorting criteria in the format: property(,asc|desc). "
-							+ "Default sort order is ascending. "
-							+ "Multiple sort criteria are supported.")})
+    @RequestMapping(value = "/v1/listing", method = RequestMethod.GET, produces = "application/json")
+    @ApiImplicitParams({
+            @ApiImplicitParam(name = "page", dataType = "integer", paramType = "query",
+                    value = "Results page you want to retrieve (0..N)"),
+            @ApiImplicitParam(name = "size", dataType = "integer", paramType = "query",
+                    value = "Number of records per page."),
+            @ApiImplicitParam(name = "sort", allowMultiple = true, dataType = "string", paramType = "query",
+                    value = "Sorting criteria in the format: property(,asc|desc). "
+                            + "Default sort order is ascending. "
+                            + "Multiple sort criteria are supported.")})
 
-	public ResponseEntity<ProductList> getAllProducts(final Pageable pageable) {
-		return new ResponseEntity(new ProductList((PageImpl<ProductListing>) productService.getProductsListings(pageable)),  HttpStatus.OK);
-	}
+    public ResponseEntity<ProductList> getAllProducts(final Pageable pageable, @RequestParam(value = "sinceUpdated", required = false) final String sinceUpdatedRegex) {
+        return new ResponseEntity(new ProductList((PageImpl<ProductListing>) productService.getProductsListings(pageable, sinceUpdatedRegex)), HttpStatus.OK);
+    }
 
 	/**
 	 * Get Product based on productId.

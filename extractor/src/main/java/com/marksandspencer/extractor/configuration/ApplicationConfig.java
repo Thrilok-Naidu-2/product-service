@@ -37,6 +37,12 @@ public class ApplicationConfig extends WebMvcConfigurerAdapter {
 	@Value("${spring.data.mongodb.maxConnectionIdleTimeInMs}")
 	private int maxConnectionIdleTimeInMs;
 
+	/**
+	 * This is used in the ProductDeleted  persistence class when setting the name of the collection in the database.
+	 */
+	@Value("${spring.data.mongodb.productDeletedCollectionName}")
+	private String productDeletedCollectionName;
+
 	@Bean
 	public EventHubService eventHubService(@Value("${eventhub.sasKey}") final String sasKey,
 	                                       @Value("${eventhub.sasKeyName}") final String sasKeyName,
@@ -60,6 +66,14 @@ public class ApplicationConfig extends WebMvcConfigurerAdapter {
 
 	public void setCollectionName(final String collectionName) {
 		this.collectionName = collectionName;
+	}
+
+	public String getProductDeletedCollectionName() {
+		return productDeletedCollectionName;
+	}
+
+	public void setProductDeletedCollectionName(String productDeletedCollectionName) {
+		this.productDeletedCollectionName = productDeletedCollectionName;
 	}
 
 	@Bean

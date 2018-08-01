@@ -9,6 +9,7 @@ import com.marksandspencer.extractor.domain.persistence.LegacySize;
 import com.marksandspencer.extractor.domain.persistence.Product;
 import com.marksandspencer.extractor.domain.persistence.ProductEnums;
 import com.marksandspencer.extractor.domain.persistence.ProductHierarchy;
+import com.marksandspencer.extractor.domain.persistence.deletedupc.ProductDeleted;
 import com.marksandspencer.extractor.domain.persistence.referencedata.ColourDescription;
 import com.marksandspencer.extractor.domain.persistence.referencedata.ColourGroup;
 import com.marksandspencer.extractor.domain.persistence.referencedata.PrimarySizeCategory;
@@ -18,6 +19,7 @@ import com.marksandspencer.extractor.domain.persistence.referencedata.SizeDescri
 import com.marksandspencer.extractor.domain.persistence.referencedata.SizeRange;
 import com.marksandspencer.extractor.kafka.Listener;
 import com.marksandspencer.extractor.parser.KafkaMessageParser;
+import com.marksandspencer.extractor.repository.ProductDeletedRepository;
 import com.marksandspencer.extractor.repository.ProductRepository;
 import com.marksandspencer.extractor.repository.referencedata.ColourRepository;
 import com.marksandspencer.extractor.repository.referencedata.PrimarySizeRepository;
@@ -57,6 +59,7 @@ import static com.marksandspencer.utils.logging.LoggingConstants.INSTANT_NOT_DEF
 import static com.marksandspencer.utils.logging.LoggingConstants.STRING_NOT_DEFINED;
 import static java.util.Arrays.asList;
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.junit.Assert.assertNull;
 import static org.junit.Assert.fail;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
@@ -130,6 +133,22 @@ public class MessageProcessingAcceptanceTest {
 
     private static final String SECONDARY_SIZE_DESC = "Leg lengths Secondary";
 
+    private static final String DELETED_PRODUCT_ID = "000000021200085999";
+
+    private static final String DELETED_PRODUCT_MESSAGE_ID = "58C5FE66B1B62510E10080000A9020E8";
+
+    private static final Instant DELETED_PRODUCT_LAST_UPDATE_SOURCE = Instant.parse("2018-06-22T13:23:03Z");
+
+    private static final String  DELETED_PRODUCT_SOURCE_TRANSACTION_ID = "0000000011600593";
+
+    private static final String  DELETED_PRODUCT_STATUS_1 = "08";
+
+    private static final String  DELETED_PRODUCT_STATUS_2 = "05";
+
+    private static final String DELETED_PRODUCT_ASSORTMENT_TYPE = "ClothingAndHome";
+
+    private static final String DELETED_PRODUCT_BARCODE = "06478636";
+
     @Value("${kafka.topic}")
     private String topic;
 
@@ -138,6 +157,9 @@ public class MessageProcessingAcceptanceTest {
 
     @Resource
     private ProductRepository productRepository;
+
+    @Resource
+    private ProductDeletedRepository productDeletedRepository;
 
     @Autowired
     private KafkaMessageParser kafkaMessageParser;
@@ -168,6 +190,8 @@ public class MessageProcessingAcceptanceTest {
 
     private final List<Product> products = new ArrayList<>();
 
+    private final List<ProductDeleted> deletedProducts = new ArrayList<>();
+
     private static final String LANGUAGE_EN = "EN";
 
     private static final String LANGUAGE_FR = "FR";
@@ -186,6 +210,7 @@ public class MessageProcessingAcceptanceTest {
 
         for (String id : ids) {
             productRepository.delete(id);
+            productDeletedRepository.delete(id);
         }
 
         colourRepository.delete(colourRepository.findAll());
@@ -260,26 +285,67 @@ public class MessageProcessingAcceptanceTest {
 
         processMessagesIntoProducts();
 
+        setDeletedProductsFromMessages();
+
         assertNumberOfRepositoryDeletions(1);
+        assertNumberOfProductDeletedRepositoryAdditions(1);
+
+        ProductDeleted productDeleted = deletedProducts.get(0);
+        assertDeletedProduct(productDeleted, DELETED_PRODUCT_ID, DELETED_PRODUCT_MESSAGE_ID, DELETED_PRODUCT_LAST_UPDATE_SOURCE, DELETED_PRODUCT_SOURCE_TRANSACTION_ID, DELETED_PRODUCT_STATUS_1, DELETED_PRODUCT_ASSORTMENT_TYPE, DELETED_PRODUCT_BARCODE);
     }
 
     @Test
-    public void shouldNotAddProductWithoutIntlArticleNo() throws InterruptedException {
+    public void shouldAddProductWithoutIntlArticleNo() throws InterruptedException {
         addMessageFromFile(FILE_NAME_PRODUCT_NO_INTL_ARTICLE_NO);
 
         processMessagesIntoProducts();
 
-        assertNumberOfRepositoryUpdates(0);
+        assertNumberOfRepositoryUpdates(1);
     }
 
     @Test
-    public void shouldDeleteExistingProductWithoutIntlArticleNo() throws InterruptedException {
+    public void shouldDeleteExistingProductWithUPCIncomingArticleMissingUPC() throws InterruptedException {
         addMessageFromFile(FILE_NAME_PRODUCT);
         addMessageFromFile(FILE_NAME_PRODUCT_NO_INTL_ARTICLE_NO);
 
         processMessagesIntoProducts();
+        setDeletedProductsFromMessages();
 
         assertNumberOfRepositoryDeletions(1);
+        assertNumberOfProductDeletedRepositoryAdditions(1);
+
+        ProductDeleted productDeleted = deletedProducts.get(0);
+        assertDeletedProduct(productDeleted, DELETED_PRODUCT_ID, DELETED_PRODUCT_MESSAGE_ID, DELETED_PRODUCT_LAST_UPDATE_SOURCE, DELETED_PRODUCT_SOURCE_TRANSACTION_ID, DELETED_PRODUCT_STATUS_2, DELETED_PRODUCT_ASSORTMENT_TYPE, DELETED_PRODUCT_BARCODE);
+    }
+
+    @Test
+    public void shouldNotDeleteExistingProductWithIncomingArticleMissingUPC() throws InterruptedException {
+        addMessageFromFile(FILE_NAME_PRODUCT_NO_INTL_ARTICLE_NO);
+        addMessageFromFile(FILE_NAME_PRODUCT_NO_INTL_ARTICLE_NO);
+
+        processMessagesIntoProducts();
+        setDeletedProductsFromMessages();
+
+        assertNumberOfRepositoryUpdates(1);
+        assertNumberOfProductDeletedRepositoryAdditions(0);
+
+    }
+
+    @Test
+    public void shouldHandleDuplicatedProductWithHavingExistingDeletedProduct() throws InterruptedException {
+        addMessageFromFile(FILE_NAME_PRODUCT);
+        addMessageFromFile(FILE_NAME_PRODUCT_08_STATUS);
+        addMessageFromFile(FILE_NAME_PRODUCT);
+
+        processMessagesIntoProducts();
+        setDeletedProductsFromMessages();
+
+        assertNumberOfRepositoryUpdates(1);
+        assertNumberOfProductDeletedRepositoryAdditions(1);
+
+        assertNull(findByProductId(products.get(0).getProductId()));
+        ProductDeleted productDeleted = deletedProducts.get(0);
+        assertDeletedProduct(productDeleted, DELETED_PRODUCT_ID, DELETED_PRODUCT_MESSAGE_ID, DELETED_PRODUCT_LAST_UPDATE_SOURCE, DELETED_PRODUCT_SOURCE_TRANSACTION_ID, DELETED_PRODUCT_STATUS_1, DELETED_PRODUCT_ASSORTMENT_TYPE, DELETED_PRODUCT_BARCODE);
     }
 
     @Test
@@ -523,6 +589,10 @@ public class MessageProcessingAcceptanceTest {
         assertThat(deletions).isEqualTo(expectedDeletions);
     }
 
+    private void assertNumberOfProductDeletedRepositoryAdditions(final int expectedAdditions) throws InterruptedException {
+        assertEquals(productDeletedRepository.count(), expectedAdditions);
+    }
+
     private void addMessageFromFile(final String fileName) {
         final ProductMessage message = buildProductMessageFromFile(fileName);
         messages.add(message);
@@ -553,8 +623,18 @@ public class MessageProcessingAcceptanceTest {
         }
     }
 
+    private void setDeletedProductsFromMessages() throws InterruptedException {
+        for (final ProductMessage message : messages) {
+            deletedProducts.addAll(findDeletedProductsInRepositoryByMessage(message));
+        }
+    }
+
     private List<Product> findProductsInRepositoryByMessage(final ProductMessage message) {
         return message.getProductIds().stream().map(productId -> findByProductId(productId)).collect(Collectors.toList());
+    }
+
+    private List<ProductDeleted> findDeletedProductsInRepositoryByMessage(final ProductMessage message) {
+        return message.getProductIds().stream().map(productId -> findByDeletedProductId(productId)).distinct().collect(Collectors.toList());
     }
 
     private void putMessageOnKafka(final String message) throws InterruptedException {
@@ -565,6 +645,10 @@ public class MessageProcessingAcceptanceTest {
 
     private Product findByProductId(final String productId) {
         return productRepository.findByProductId(productId);
+    }
+
+    private ProductDeleted findByDeletedProductId(final String productId) {
+        return productDeletedRepository.findByProductId(productId);
     }
 
     private Set<String> getDifferingAttributeInProducts() {
@@ -640,5 +724,17 @@ public class MessageProcessingAcceptanceTest {
 
         assertNumberOfRepositoryUpdates(1);
     }
+
+    private void assertDeletedProduct(ProductDeleted productDeleted, String productId, String messageId, Instant lastUpdateSource, String sourceTransactionId, String status, String assortmentType, String barcode) {
+        assertEquals(productId, productDeleted.getProductId());
+        assertEquals(messageId, productDeleted.getMessageId());
+        assertEquals(lastUpdateSource, productDeleted.getLastUpdatedSource());
+        assertEquals(sourceTransactionId, productDeleted.getSourceTransactionId());
+        assertEquals(status, productDeleted.getStatus());
+        assertEquals(assortmentType, productDeleted.getAssortmentListType().value());
+        assertEquals(barcode, productDeleted.getVersion().get(0).getBarcodes().getUpc().get(0));
+
+    }
+
 
 }

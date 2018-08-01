@@ -234,6 +234,7 @@ public class I0016MessageCreator {
         final I0016Message.Ean ean2 = new I0016Message.Ean();
         final I0016Message.Ean ean3 = new I0016Message.Ean();
         final I0016Message.Ean ean4 = new I0016Message.Ean();
+        uom.setUomName(EA);
         ean.setIntlArticleNo(BARCODE_MED);
         ean.setIntlArticleNoCat("Z1");
         ean2.setIntlArticleNo(BARCODE_LONG);

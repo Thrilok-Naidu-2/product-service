@@ -106,6 +106,7 @@ public class Product {
     @JsonProperty
     @JsonSerialize(using = CustomInstantIsoSerializer.class)
     @JsonDeserialize(using = CustomInstantIsoDeserializer.class)
+    @Indexed(name = "lastUpdatedSource_1")
     private Instant lastUpdatedSource;
 
     @JsonProperty
@@ -250,6 +251,7 @@ public class Product {
 
     @JsonProperty
     @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
+    @Indexed(name = "boms_1")
     private List<BillOfMaterial> boms;
 
     @JsonProperty
