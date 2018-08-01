@@ -57,6 +57,11 @@ types:
     type: !include responses/products-extract-deliverydata.schema.json
     example: !include responses/products-extract-deliverydata.example.json
     description: This is the format of product id and delivery data for a batch driven data extract.
+  DataExtract-DeletedProducts:
+    type: !include responses/products-extract-deleted.schema.json
+    example: !include responses/products-extract-deleted.example.json
+    description: This is the format of deleted product id [status 8 or no UPC] and associated deleted product data for a batch driven data extract.
+
 documentation:
   - title: Overview
     content: |
