@@ -13,7 +13,6 @@ import org.springframework.boot.context.embedded.LocalServerPort;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
-import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.junit4.SpringRunner;
 
 import static io.restassured.RestAssured.basic;
@@ -23,7 +22,6 @@ import static org.springframework.boot.test.context.SpringBootTest.WebEnvironmen
 
 @RunWith(SpringRunner.class)
 @SpringBootTest(webEnvironment = RANDOM_PORT)
-@ActiveProfiles("test")
 public class ExceptionControllerTest {
 
     @Autowired
@@ -36,6 +34,8 @@ public class ExceptionControllerTest {
     private int port;
 
     private String path;
+
+    private static final String META_SERVICE_PATH = "/api/meta/gettabdata";
 
     private final RestAssuredConfig relaxedValidationConfig = RestAssured.config().sslConfig(new SSLConfig().relaxedHTTPSValidation());
 
@@ -66,5 +66,16 @@ public class ExceptionControllerTest {
                 .statusCode(HttpStatus.NOT_FOUND.value())
                 .body(matchesJsonSchemaInClasspath("contract/raml/common/common-error-response.schema.json"));
     }
+
+    @Test()
+    public void throwsUnauthorisedUIJson() {
+        RestAssured.authentication = basic("wrong", "wrong");
+        given().config(relaxedValidationConfig).accept(MediaType.APPLICATION_JSON_VALUE).get(path + META_SERVICE_PATH)
+                .then()
+                .statusCode(HttpStatus.UNAUTHORIZED.value())
+                .body(matchesJsonSchemaInClasspath("contract/raml/common/common-error-response.schema.json"));
+    }
+
+
 
 }
