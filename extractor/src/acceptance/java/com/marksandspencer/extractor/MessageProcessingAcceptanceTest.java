@@ -304,18 +304,16 @@ public class MessageProcessingAcceptanceTest {
     }
 
     @Test
-    public void shouldDeleteExistingProductWithUPCIncomingArticleMissingUPC() throws InterruptedException {
+    public void shouldNotDeleteExistingProductWithUPCAndIncomingArticleMissingUPC() throws InterruptedException {
         addMessageFromFile(FILE_NAME_PRODUCT);
         addMessageFromFile(FILE_NAME_PRODUCT_NO_INTL_ARTICLE_NO);
 
         processMessagesIntoProducts();
         setDeletedProductsFromMessages();
 
-        assertNumberOfRepositoryDeletions(1);
-        assertNumberOfProductDeletedRepositoryAdditions(1);
+        assertNumberOfRepositoryUpdates(1);
+        assertNumberOfProductDeletedRepositoryAdditions(0);
 
-        ProductDeleted productDeleted = deletedProducts.get(0);
-        assertDeletedProduct(productDeleted, DELETED_PRODUCT_ID, DELETED_PRODUCT_MESSAGE_ID, DELETED_PRODUCT_LAST_UPDATE_SOURCE, DELETED_PRODUCT_SOURCE_TRANSACTION_ID, DELETED_PRODUCT_STATUS_2, DELETED_PRODUCT_ASSORTMENT_TYPE, DELETED_PRODUCT_BARCODE);
     }
 
     @Test

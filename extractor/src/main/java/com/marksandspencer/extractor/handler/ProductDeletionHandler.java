@@ -127,7 +127,7 @@ public class ProductDeletionHandler {
             if (sendEvents) {
                 productDeleteEventHandler.process(product, existingProduct,  EventEnums.PRODUCT_UPC_DELETE_EVENT);
             }
-            processDeletedProduct(product, existingProduct);
+
         }
 
     }
