@@ -1,6 +1,5 @@
 package com.marksandspencer.extractor.handler;
 
-import com.marksandspencer.extractor.cache.ProductDeletedCache;
 import com.marksandspencer.extractor.domain.event.EventEnums;
 import com.marksandspencer.extractor.domain.kafka.I0016Message;
 import com.marksandspencer.extractor.domain.persistence.Product;
@@ -47,8 +46,6 @@ public class ProductDeletionHandler {
     @Autowired
     private ProductDeleteEventHandler productDeleteEventHandler;
 
-    @Autowired
-    private ProductDeletedCache productDeletedCache;
 
     private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
@@ -63,6 +60,7 @@ public class ProductDeletionHandler {
             if (deletionIds.size() > 0) {
                 MDC.put(LOGGING_FIELD_DELETIONIDS, Objects.toString(deletionIds));
                 logger.info("Successfully parsed records for deletion with Status 08, found {} to delete", deletionIds.size());
+                MDC.remove(LOGGING_FIELD_DELETIONIDS);
                 deletedProducts.forEach(product -> processProductDeletedStatus(product));
             }
 
@@ -71,6 +69,7 @@ public class ProductDeletionHandler {
             if (deletionIds.size() > 0) {
                 MDC.put(LOGGING_FIELD_DELETIONIDS, Objects.toString(deletionIds));
                 logger.info("Successfully parsed records with removed UPC for deletion, found {} to delete", deletionIds.size());
+                MDC.remove(LOGGING_FIELD_DELETIONIDS);
                 upcDeletedProducts.forEach(product -> processProductForUPCRemoved(product));
             }
 
@@ -94,7 +93,7 @@ public class ProductDeletionHandler {
     private void saveProductDeleted(final ProductDeleted product) {
         try {
             productDeletedRepository.save(product);
-            productDeletedCache.refresh();
+
             logger.info("Deleted Product saved successfully");
         } catch (Exception e) {
             logger.error("Deleted Product could not be saved", e);
@@ -234,12 +233,5 @@ public class ProductDeletionHandler {
         this.i0016DeletionParser = i0016DeletionParser;
     }
 
-    public ProductDeletedCache getProductDeletedCache() {
-        return productDeletedCache;
-    }
-
-    public void setProductDeletedCache(ProductDeletedCache productDeletedCache) {
-        this.productDeletedCache = productDeletedCache;
-    }
 
 }

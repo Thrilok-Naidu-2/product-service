@@ -57,6 +57,11 @@ types:
     type: !include responses/products-extract-deliverydata.schema.json
     example: !include responses/products-extract-deliverydata.example.json
     description: This is the format of product id and delivery data for a batch driven data extract.
+  DataExtract-DeletedProducts:
+    type: !include responses/products-extract-deleted.schema.json
+    example: !include responses/products-extract-deleted.example.json
+    description: This is the format of deleted product id [status 8 or no UPC] and associated deleted product data for a batch driven data extract.
+
 documentation:
   - title: Overview
     content: |
@@ -75,9 +80,16 @@ documentation:
       - Article Number exists and is composed of digits only
       - Article has an EAN in its UoM (valid barcode)
 
+      DataExtract:
+        Provides a complete extract of the database view.
+        For more details about Product Service dataextract endpoints refer to documentation:
+        https://confluence.platform.mnscorp.net/display/EE/Data+Extract
+
       Products are deleted from the database when they reach status 08 or have the barcode removed.
 
       The schema and examples for the request and response contracts are also defined. Further information about the data entities within a request can be found in the [Glossary] (https://mnscorp.sharepoint.com/sites/Glossary/Lists/Enterprise%20Data%20Glossary/Glossary.aspx)
+
+
   - title: Contact Us
     content: |
       Enterprise Services team can be emailed at grp-mainframeservicesteam@mnscorp.net.
@@ -108,7 +120,7 @@ traits: !include common/common-traits.yaml
         displayName: since updated
         description: since updated to filter by. Supported ISO DateTime versions are [yyyy-MM-dd, yyyy-MM-dd'T'HH:mm:ss.SSSZ]
         type: string
-        example: "2018-07-20"
+        example: "2018-05-07T14:42:38Z"
     responses:
       200:
         body:

@@ -1,8 +1,11 @@
 package com.marksandspencer.dataextract.domain.deletedupc;
 
+import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+
 import com.marksandspencer.dataextract.domain.ProductEnums;
 import com.marksandspencer.utils.json.serializer.CustomInstantIsoDeserializer;
 import com.marksandspencer.utils.json.serializer.CustomInstantIsoSerializer;
@@ -10,110 +13,128 @@ import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 import org.apache.commons.lang3.builder.ToStringBuilder;
 import org.springframework.data.annotation.Id;
+import org.springframework.data.mongodb.core.index.Indexed;
 import org.springframework.data.mongodb.core.mapping.Document;
 
 import java.time.Instant;
 import java.util.List;
 
+// This annotation says to save these variables only if the are not empty
+// This means not empty string and not null
+@JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
+@JsonPropertyOrder( {
+        "productId",
+        "messageId",
+        "sourceTransactionId",
+        "offset",
+        "lastUpdated",
+        "lastUpdatedSource",
+        "status",
+        "assortmentListType",
+        "version"
+        })
+// This is the annotation for MongoDB
 @Document(collection = "#{applicationConfig.getProductDeletedCollectionName()}")
 public class ProductDeleted {
 
-	@JsonProperty
-	@Id
-	private String productId;
+    /**
+     * Please note the attributes below are currently not comprehensive of
+     * the entire product object. It has attributes needed to capture the Deleted product information
+     */
+    @JsonProperty
+    @Id
+    private String productId;
 
-	@JsonProperty
-	private ProductEnums.AssortmentListType assortmentListType;
+    @JsonProperty
+    @JsonSerialize(using = CustomInstantIsoSerializer.class)
+    @JsonDeserialize(using = CustomInstantIsoDeserializer.class)
+    @Indexed(name = "lastUpdatedSource_1")
+    private Instant lastUpdatedSource;
 
-	@JsonProperty
-	private String status;
+    @JsonProperty
+    private String status;
 
-	@JsonProperty
-	private List<Version> version;
+    @JsonProperty
+    private ProductEnums.AssortmentListType assortmentListType;
 
-	@JsonProperty
-	@JsonSerialize(using = CustomInstantIsoSerializer.class)
-	@JsonDeserialize(using = CustomInstantIsoDeserializer.class)
-	private Instant lastUpdatedSource;
+    @JsonProperty
+    @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
+    private List<ProductDeletedVersion> version;
 
-	public String getProductId() {
-		return productId;
-	}
+    public String getProductId() {
+        return productId;
+    }
 
-	public void setProductId(final String productId) {
-		this.productId = productId;
-	}
+    public void setProductId(String productId) {
+        this.productId = productId;
+    }
 
-	public ProductEnums.AssortmentListType getAssortmentListType() {
-		return assortmentListType;
-	}
+    public Instant getLastUpdatedSource() {
+        return lastUpdatedSource;
+    }
 
-	public void setAssortmentListType(final ProductEnums.AssortmentListType assortmentListType) {
-		this.assortmentListType = assortmentListType;
-	}
+    public void setLastUpdatedSource(Instant lastUpdatedSource) {
+        this.lastUpdatedSource = lastUpdatedSource;
+    }
 
-	public String getStatus() {
-		return status;
-	}
+    public String getStatus() {
+        return status;
+    }
 
-	public void setStatus(final String status) {
-		this.status = status;
-	}
+    public void setStatus(String status) {
+        this.status = status;
+    }
 
-	public List<Version> getVersion() {
-		return version;
-	}
+    public ProductEnums.AssortmentListType getAssortmentListType() {
+        return assortmentListType;
+    }
 
-	public void setVersion(List<Version> version) {
-		this.version = version;
-	}
+    public void setAssortmentListType(ProductEnums.AssortmentListType assortmentListType) {
+        this.assortmentListType = assortmentListType;
+    }
 
-	public Instant getLastUpdatedSource() {
-		return lastUpdatedSource;
-	}
+    public List<ProductDeletedVersion> getVersion() {
+        return version;
+    }
 
-	public void setLastUpdatedSource(final Instant lastUpdatedSource) {
-		this.lastUpdatedSource = lastUpdatedSource;
-	}
+    public void setVersion(List<ProductDeletedVersion> version) {
+        this.version = version;
+    }
 
-	@Override
-	public String toString() {
-		return new ToStringBuilder(this)
-				.append("productId", productId)
-				.append("assortmentListType", assortmentListType)
-				.append("status", status)
-				.append("version", version)
-				.append("lastUpdatedSource", lastUpdatedSource)
-				.toString();
-	}
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
 
-	@Override
-	public boolean equals(final Object o) {
-		if (this == o) {
-			return true;
-		}
+        if (o == null || getClass() != o.getClass()) return false;
 
-		if (o == null || getClass() != o.getClass()) {
-			return false;
-		}
+        ProductDeleted product = (ProductDeleted) o;
 
-		final ProductDeleted that = (ProductDeleted) o;
+        return new EqualsBuilder()
+                .append(productId, product.productId)
+                .append(status, product.status)
+                .append(assortmentListType, product.assortmentListType)
+                .append(version, product.version)
+                .isEquals();
+    }
 
-		return new EqualsBuilder()
-				.append(productId, that.productId)
-				.append(assortmentListType, that.assortmentListType)
-				.append(status, that.status)
-				.append(version, that.version)
-				.isEquals();
-	}
+    @Override
+    public int hashCode() {
+        return new HashCodeBuilder(17, 37)
+                .append(productId)
+                .append(status)
+                .append(assortmentListType)
+                .append(version)
+                .toHashCode();
+    }
 
-	@Override
-	public int hashCode() {
-		return new HashCodeBuilder(17, 37)
-				.append(productId)
-				.append(assortmentListType)
-				.append(status)
-				.append(version)
-				.toHashCode();
-	}
+    @Override
+    public String toString() {
+        return new ToStringBuilder(this)
+                .append("productId", productId)
+                .append("lastUpdatedSource", lastUpdatedSource)
+                .append("status", status)
+                .append("assortmentListType", assortmentListType)
+                .append("version", version)
+                .toString();
+    }
 }

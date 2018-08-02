@@ -2,7 +2,7 @@ package com.marksandspencer.dataextract.testutils;
 
 import com.marksandspencer.dataextract.domain.deletedupc.ProductDeleted;
 import com.marksandspencer.dataextract.domain.ProductEnums;
-import com.marksandspencer.dataextract.domain.deletedupc.Version;
+import com.marksandspencer.dataextract.domain.deletedupc.ProductDeletedVersion;
 
 import java.time.Instant;
 import java.time.ZoneOffset;
@@ -53,21 +53,21 @@ public class ProductDeletedFactory {
 		product.setStatus("05");
 		product.setAssortmentListType(ProductEnums.AssortmentListType.C_AND_H);
 		product.setLastUpdatedSource(lastUpdatedSource);
-		List<Version> versions = new ArrayList<>();
-		Version version = getVersion();
-		Version.Barcodes barCode = getStaticBarCode();
+		List<ProductDeletedVersion> versions = new ArrayList<>();
+		ProductDeletedVersion version = getVersion();
+		ProductDeletedVersion.Barcodes barCode = getStaticBarCode();
 		version.setBarcodes(barCode);
 		versions.add(version);
 		product.setVersion(versions);
 		return product;
 	}
 
-	private static Version.Barcodes getStaticBarCode() {
+	private static ProductDeletedVersion.Barcodes getStaticBarCode() {
 		List<String> shortCodes = asList("12345", "67890");
 		List<String> ean8 = asList("12345678");
 		List<String> ean13 = asList("0123456701234");
 		List<String> upc = asList("01234567");
-		Version.Barcodes barcode = new Version.Barcodes();
+		ProductDeletedVersion.Barcodes barcode = new ProductDeletedVersion.Barcodes();
 		barcode.setEan8(ean8);
 		barcode.setUpc(upc);
 		barcode.setEan13(ean13);
@@ -75,8 +75,8 @@ public class ProductDeletedFactory {
 		return barcode;
 	}
 
-	private static Version getVersion() {
-		Version version = new Version();
+	private static ProductDeletedVersion getVersion() {
+		ProductDeletedVersion version = new ProductDeletedVersion();
 		version.setVersion(0);
 		return version;
 	}

@@ -7,8 +7,8 @@ import org.apache.commons.lang3.builder.ToStringBuilder;
 
 import java.util.List;
 
-@JsonInclude(JsonInclude.Include.NON_NULL)
-public class Version {
+@JsonInclude(JsonInclude.Include.NON_EMPTY)
+public class ProductDeletedVersion {
 
     private Integer version;
 
@@ -18,7 +18,7 @@ public class Version {
         return version;
     }
 
-    public void setVersion(final Integer version) {
+    public void setVersion(Integer version) {
         this.version = version;
     }
 
@@ -26,52 +26,23 @@ public class Version {
         return barcodes;
     }
 
-    public void setBarcodes(final Barcodes barcodes) {
+    public void setBarcodes(Barcodes barcodes) {
         this.barcodes = barcodes;
     }
 
-    @Override
-    public boolean equals(final Object o) {
-        if (this == o) {
-            return true;
-        }
-
-        if (o == null || getClass() != o.getClass()) {
-            return false;
-        }
-
-        final Version version1 = (Version) o;
-
-        return new EqualsBuilder()
-                .append(version, version1.version)
-                .append(barcodes, version1.barcodes)
-                .isEquals();
-    }
-
-    @Override
-    public int hashCode() {
-        return new HashCodeBuilder(17, 37)
-                .append(version)
-                .append(barcodes)
-                .toHashCode();
-    }
-
-    @Override
-    public String toString() {
-        return new ToStringBuilder(this)
-                .append("version", version)
-                .append("barcodes", barcodes)
-                .toString();
-    }
-
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
     public static class Barcodes {
 
+        @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
         private List<String> shortCode;
 
+        @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
         private List<String> ean13;
 
+        @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
         private List<String> ean8;
 
+        @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
         private List<String> upc;
 
         public List<String> getShortCode() {
@@ -106,14 +77,17 @@ public class Version {
             this.upc = upc;
         }
 
-
         @Override
-        public boolean equals(Object o) {
-            if (this == o) return true;
+        public boolean equals(final Object o) {
+            if (this == o) {
+                return true;
+            }
 
-            if (o == null || getClass() != o.getClass()) return false;
+            if (o == null || getClass() != o.getClass()) {
+                return false;
+            }
 
-            com.marksandspencer.dataextract.domain.deletedupc.Version.Barcodes barcodes = (com.marksandspencer.dataextract.domain.deletedupc.Version.Barcodes) o;
+            final Barcodes barcodes = (Barcodes) o;
 
             return new EqualsBuilder()
                     .append(shortCode, barcodes.shortCode)
@@ -135,13 +109,46 @@ public class Version {
 
         @Override
         public String toString() {
-            return "Barcodes{"
-                    + "shortCode=" + shortCode
-                    + ", ean13=" + ean13
-                    + ", ean8=" + ean8
-                    + ", upc=" + upc
-                    + '}';
+            return new ToStringBuilder(this)
+                    .append("shortCode", shortCode)
+                    .append("ean13", ean13)
+                    .append("ean8", ean8)
+                    .append("upc", upc)
+                    .toString();
         }
     }
 
+    @Override
+    public boolean equals(final Object o) {
+        if (this == o) {
+            return true;
+        }
+
+        if (o == null || getClass() != o.getClass()) {
+            return false;
+        }
+
+        final ProductDeletedVersion that = (ProductDeletedVersion) o;
+
+        return new EqualsBuilder()
+                .append(version, that.version)
+                .append(barcodes, that.barcodes)
+                .isEquals();
+    }
+
+    @Override
+    public int hashCode() {
+        return new HashCodeBuilder(17, 37)
+                .append(version)
+                .append(barcodes)
+                .toHashCode();
+    }
+
+    @Override
+    public String toString() {
+        return new ToStringBuilder(this)
+                .append("version", version)
+                .append("barcodes", barcodes)
+                .toString();
+    }
 }
