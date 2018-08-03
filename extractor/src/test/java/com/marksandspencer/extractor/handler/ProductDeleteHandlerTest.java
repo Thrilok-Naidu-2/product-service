@@ -83,6 +83,21 @@ public class ProductDeleteHandlerTest {
 	}
 
 	@Test
+	public void testHandlerIfProductWithDeletedStatusIsProcessedWithoutExistingProduct() throws Exception {
+		setBaseUrl();
+		when(productRepository.findByProductId(PRODUCT.getProductId())).thenReturn(null);
+		when(i0016DeletionParser.parseMessageForDeletedProducts(any())).thenReturn(asList(PRODUCT_UPC_DELETED));
+		when(i0016DeletionParser.parseMessageForUpcRemovedProducts(any())).thenReturn(asList(new ArrayList<>()));
+
+		productDeletionHandler.processMessage(new I0016Message());
+
+		verify(eventHubService, never()).sendEvent(anyObject(), eq(EventEnums.PRODUCT_DELETE_EVENT.value()), eq(ChangeTypeEnums.DELETE));
+		verify(productRepository, times(1)).findByProductId(PRODUCT.getProductId());
+		verify(productDeletedRepository, times(1)).save(any(ProductDeleted.class));
+		verify(productRepository, never()).delete(PRODUCT.getProductId());
+	}
+
+	@Test
 	public void testHandlerIfProductWithUpcRemovedIsProcessed() throws Exception {
 		setBaseUrl();
 		when(productRepository.findByProductId(PRODUCT.getProductId())).thenReturn(PRODUCT);
@@ -97,23 +112,9 @@ public class ProductDeleteHandlerTest {
 	}
 
 	@Test
-	public void testHandlerIfProductWithUpcShouldNotBeProcessed() throws Exception {
+	public void testHandlerIfProductWithoutUpcShouldBeProcessed() throws Exception {
 		setBaseUrl();
 		when(productRepository.findByProductId(PRODUCT.getProductId())).thenReturn(PRODUCT_UPC_REMOVED);
-		when(i0016DeletionParser.parseMessageForDeletedProducts(any())).thenReturn(asList(new ArrayList<>()));
-		when(i0016DeletionParser.parseMessageForUpcRemovedProducts(any())).thenReturn(asList(PRODUCT_UPC_REMOVED));
-
-		productDeletionHandler.processMessage(new I0016Message());
-		verify(eventHubService, never()).sendEvent(anyObject(), eq(EventEnums.PRODUCT_UPC_DELETE_EVENT.value()), eq(ChangeTypeEnums.DELETE));
-		verify(productRepository, times(1)).findByProductId(PRODUCT.getProductId());
-		verify(productDeletedRepository, never()).save(any(ProductDeleted.class));
-		verify(productRepository, never()).delete(PRODUCT.getProductId());
-	}
-
-	@Test
-	public void testHandlerIfProductWithUpcRemovedShouldNotBeProcessedWithNoExistingArticle() throws Exception {
-		setBaseUrl();
-		when(productRepository.findByProductId(PRODUCT.getProductId())).thenReturn(null);
 		when(i0016DeletionParser.parseMessageForDeletedProducts(any())).thenReturn(asList(new ArrayList<>()));
 		when(i0016DeletionParser.parseMessageForUpcRemovedProducts(any())).thenReturn(asList(PRODUCT_UPC_REMOVED));
 

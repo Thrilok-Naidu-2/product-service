@@ -19,6 +19,7 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
 import java.time.Instant;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 import java.util.stream.Collectors;
@@ -104,7 +105,12 @@ public class ProductDeletionHandler {
 
         Product existingProduct = getExistingProduct(product.getProductId());
         if (existingProduct == null) {
+
             logger.warn("Existing Product with ID: " + product.getProductId() + " is not found for deletion");
+            /** Even there is no existing record we need to save the deleted product into Deleted Collection so that we can compare when valid or out of sequence article
+             * comes later with status 05 and it should be handled in ProductUpdateHandler.
+             */
+            processDeletedProduct(product);
         } else {
             if (sendEvents) {
                 productDeleteEventHandler.process(product, existingProduct, EventEnums.PRODUCT_DELETE_EVENT);
@@ -115,33 +121,29 @@ public class ProductDeletionHandler {
 
 
     private void processProductForUPCRemoved(final Product product) {
-
-        Product existingProduct = getExistingProduct(product.getProductId());
-
-        /** The below logic is to verify incoming article actually belong to UPC-Removed one or article without UPC and accordingly delete the product
-         * We might get the same article without  UPC in different status and we should not treat as UPC removed article unless ES-Mongo have the same
-         * article with UPC earlier . Also ensuring that the incoming product is the recent one to avoid out of sequence issues
-         */
-
-        if (existingProduct != null && isProductHaveBarcodeUpc(existingProduct) && isProductValidToBeProcessed(product, existingProduct)) {
-            if (sendEvents) {
-                productDeleteEventHandler.process(product, existingProduct,  EventEnums.PRODUCT_UPC_DELETE_EVENT);
+        if (sendEvents) {
+            Product existingProduct = getExistingProduct(product.getProductId());
+            if (existingProduct != null && isProductHaveBarcodeUpc(existingProduct) && isProductValidToBeProcessed(product, existingProduct)) {
+                productDeleteEventHandler.process(product, existingProduct, EventEnums.PRODUCT_UPC_DELETE_EVENT);
             }
-
         }
 
     }
 
-    private void processDeletedProduct(final Product product, Product existingProduct) {
+    private void processDeletedProduct(final Product product) {
+        final ProductDeleted productDeleted = buildProductDeleted(product);
+        final List<ProductDeletedVersion> versions = new ArrayList<>();
+        final ProductDeletedVersion version = new ProductDeletedVersion();
+        version.setVersion(0);
+        versions.add(version);
+        productDeleted.setVersion(versions);
+        saveProductDeleted(productDeleted);
 
-        ProductDeleted productDeleted = new ProductDeleted();
-        productDeleted.setProductId(product.getProductId());
-        productDeleted.setSourceTransactionId(product.getSourceTransactionId());
-        productDeleted.setLastUpdatedSource(product.getLastUpdatedSource());
-        productDeleted.setMessageId(product.getMessageId());
-        productDeleted.setOffset(product.getOffset());
-        productDeleted.setAssortmentListType(product.getAssortmentListType());
-        productDeleted.setStatus(product.getStatus());
+    }
+
+    private void processDeletedProduct(final Product product, final Product existingProduct) {
+
+        final ProductDeleted productDeleted = buildProductDeleted(product);
 
         List<Version> existingProductVersions = existingProduct.getVersion();
         if (notEmptyCollection(existingProductVersions)) {
@@ -151,6 +153,20 @@ public class ProductDeletionHandler {
 
         saveProductDeleted(productDeleted);
         deleteExistingProduct(product.getProductId());
+
+    }
+
+    private ProductDeleted buildProductDeleted(final Product product) {
+        ProductDeleted productDeleted = new ProductDeleted();
+        productDeleted.setProductId(product.getProductId());
+        productDeleted.setSourceTransactionId(product.getSourceTransactionId());
+        productDeleted.setLastUpdatedSource(product.getLastUpdatedSource());
+        productDeleted.setMessageId(product.getMessageId());
+        productDeleted.setOffset(product.getOffset());
+        productDeleted.setAssortmentListType(product.getAssortmentListType());
+        productDeleted.setStatus(product.getStatus());
+
+        return productDeleted;
 
     }
 
