@@ -35,6 +35,8 @@ public class I0016DeletionParserTest {
 
     private static final String CREATION_TIME_STAMP = "2018-07-10T12:29:37.304Z";
 
+    private static final String ARTICLE_CATEGORY = "02";
+
     private ProductRepository repository = mock(ProductRepository.class);
 
     private I0016DeletionParser i0016DeletionParser = new I0016DeletionParser(repository, new CommonUtils());
@@ -120,6 +122,7 @@ public class I0016DeletionParserTest {
 
     private I0016Message.Article createBareMinimumArticle() {
         final I0016Message.Article article = new I0016Message.Article();
+        article.setArticleCategory(ARTICLE_CATEGORY);
         article.setArticleNo(EXPECTED_PRODUCT.getProductId());
         article.setCreationStatus(CREATION_STATUS_TO_SAVE);
         article.setAssortmentListType("A");
