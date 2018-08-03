@@ -591,7 +591,6 @@ public class MessageProcessingAcceptanceTest {
     }
 
     private void assertNumberOfProductDeletedRepositoryAdditions(final int expectedAdditions) throws InterruptedException {
-        List<ProductDeleted> p = productDeletedRepository.findAll();
         assertEquals(expectedAdditions, productDeletedRepository.count());
     }
 
