@@ -40,8 +40,8 @@ public class ProductUIController {
             String text = null;
             File dirForRml = new File(ramlFolderPath);
             File dirForExample = new File(exampleFolderPath);
-            List<String> allLines = Files.readAllLines(Paths.get(dirForRml.getCanonicalPath() + "/" + "api.raml"));
-            uiDataList =  RamlParser.getRmlparser(allLines, dirForExample.getCanonicalPath());
+            List<String> allLines = Files.readAllLines(Paths.get(ramlFolderPath + "/" + "api.raml"));
+            uiDataList =  RamlParser.getRmlparser(allLines, exampleFolderPath);
 
         } catch (IOException e) {
             throw new ValidationException("Unable to read file Contents" + e.getMessage());
