@@ -26,9 +26,9 @@ public class ProductUIController {
    /* @Autowired
     private ProductUIServiceImpl productUIServiceImpl;*/
 
-    private final String ramlFolderPath = "resources/contract/raml";
+    private final String ramlFolderPath = "/contract/raml";
 
-    private final String exampleFolderPath = "resources/contract/raml/responses";
+    private final String exampleFolderPath = "/contract/raml/responses";
 
 
     @RequestMapping(value = "/gettabdata", method = RequestMethod.GET, produces = "application/json")
