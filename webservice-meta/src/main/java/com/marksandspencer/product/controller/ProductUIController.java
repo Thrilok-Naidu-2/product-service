@@ -30,7 +30,7 @@ public class ProductUIController {
 
     private final String ramlFolderPath = "/contract/raml";
 
-    private final String exampleFolderPath = "resources/contract/raml/responses";
+    private final String exampleFolderPath = "/contract/raml/responses";
 
 
     @RequestMapping(value = "/gettabdata", method = RequestMethod.GET, produces = "application/json")
@@ -46,7 +46,7 @@ public class ProductUIController {
             uiDataList =  RamlParser.getRmlparser(allLines, dirForExample.getCanonicalPath());
 
         } catch (IOException e) {
-            throw new ValidationException("Unable to read file Contents" + e.getStackTrace());
+            throw new ValidationException("Unable to read file Contents" + e.getMessage());
         }
         return new ResponseEntity<>(uiDataList, HttpStatus.OK);
     }
