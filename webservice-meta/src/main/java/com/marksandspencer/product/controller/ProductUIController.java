@@ -26,7 +26,7 @@ public class ProductUIController {
    /* @Autowired
     private ProductUIServiceImpl productUIServiceImpl;*/
 
-    private final String ramlFolderPath = "contract/raml";
+    private final String ramlFolderPath = "/contract/raml";
 
     private final String exampleFolderPath = "/contract/raml/responses";
 
@@ -40,10 +40,13 @@ public class ProductUIController {
             String text = null;
             File dirForRml = new File(ramlFolderPath);
             File dirForExample = new File(exampleFolderPath);
+            System.out.println("dirForRml.getCanonicalPath()"+dirForRml.getCanonicalPath());
+            System.out.println("dirForRml.getAbsolutePath()"+dirForRml.getAbsolutePath());
             List<String> allLines = Files.readAllLines(Paths.get(dirForRml.getCanonicalPath() + "/" + "api.raml"));
             uiDataList =  RamlParser.getRmlparser(allLines, dirForExample.getCanonicalPath());
 
         } catch (IOException e) {
+            e.printStackTrace();
             throw new ValidationException("Unable to read file Contents" + e.getMessage());
         }
         return new ResponseEntity<>(uiDataList, HttpStatus.OK);
