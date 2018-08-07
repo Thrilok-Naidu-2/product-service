@@ -26,7 +26,7 @@ public class ProductUIController {
    /* @Autowired
     private ProductUIServiceImpl productUIServiceImpl;*/
 
-    private final String ramlFolderPath = "/contract/raml";
+    private final String ramlFolderPath = "contract/raml";
 
     private final String exampleFolderPath = "/contract/raml/responses";
 
