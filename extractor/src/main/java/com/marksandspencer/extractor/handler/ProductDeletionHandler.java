@@ -108,14 +108,17 @@ public class ProductDeletionHandler {
 
             logger.warn("Existing Product with ID: " + product.getProductId() + " is not found for deletion");
             /** Even there is no existing record we need to save the deleted product into Deleted Collection so that we can compare when valid or out of sequence article
-             * comes later with status 05 and it should be handled in ProductUpdateHandler.
+             * comes later with status 05 and it should be handled in ProductUpdateHandler. Also we need to ensure to save first occurance of Deletion to retain the UPC info
              */
-            processDeletedProduct(product);
+            ProductDeleted productDeleted = getExistingDeletedProduct(product.getProductId());
+            if (productDeleted == null) {
+                processProductDeleted(product);
+            }
         } else {
             if (sendEvents) {
                 productDeleteEventHandler.process(product, existingProduct, EventEnums.PRODUCT_DELETE_EVENT);
             }
-            processDeletedProduct(product, existingProduct);
+            processProductDeleted(product, existingProduct);
         }
     }
 
@@ -130,7 +133,7 @@ public class ProductDeletionHandler {
 
     }
 
-    private void processDeletedProduct(final Product product) {
+    private void processProductDeleted(final Product product) {
         final ProductDeleted productDeleted = buildProductDeleted(product);
         final List<ProductDeletedVersion> versions = new ArrayList<>();
         final ProductDeletedVersion version = new ProductDeletedVersion();
@@ -141,7 +144,7 @@ public class ProductDeletionHandler {
 
     }
 
-    private void processDeletedProduct(final Product product, final Product existingProduct) {
+    private void processProductDeleted(final Product product, final Product existingProduct) {
 
         final ProductDeleted productDeleted = buildProductDeleted(product);
 
@@ -215,6 +218,10 @@ public class ProductDeletionHandler {
 
     private Product getExistingProduct(final String productId) {
         return productRepository.findByProductId(productId);
+    }
+
+    private ProductDeleted getExistingDeletedProduct(final String productId) {
+        return productDeletedRepository.findByProductId(productId);
     }
 
     public ProductRepository getProductRepository() {
