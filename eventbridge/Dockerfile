@@ -1,3 +1,3 @@
-FROM registry-mainframeservices.platform.mnscorp.net/services/eventbridge-eventbridge:1.0.16
+FROM registry-mainframeservices.platform.mnscorp.net/services/eventbridge-eventbridge:1.0.17
 
 ENV JAVA_OPTS="-Xms1000m -Xmx1000m -Dcom.sun.management.jmxremote"
