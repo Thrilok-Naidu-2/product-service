@@ -11,10 +11,10 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RestController;
 
-import java.io.File;
+import java.io.BufferedReader;
 import java.io.IOException;
-import java.net.URISyntaxException;
-import java.nio.file.Files;
+import java.io.InputStream;
+import java.io.InputStreamReader;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -31,19 +31,26 @@ public class ProductUIController {
     @RequestMapping(value = "/gettabdata", method = RequestMethod.GET, produces = "application/json")
     public ResponseEntity<List<UiTabData>> getStreamingFile() {
         List<UiTabData> uiDataList = new ArrayList<UiTabData>();
-
+        InputStream path1 = this.getClass().getClassLoader().getResourceAsStream(ramlFolderPath);
+        BufferedReader br = null;
         try {
-            File dirForRml = new File(this.getClass().getClassLoader().getResource(ramlFolderPath).toURI());
-            File dirForExample = new File(this.getClass().getClassLoader().getResource(exampleFolderPath).toURI());
-            List<String> allLines = Files.readAllLines(dirForRml.toPath());
-            uiDataList =  RamlParser.getRmlparser(allLines, dirForExample.getPath());
+            br = new BufferedReader(new InputStreamReader(path1));
+            StringBuilder sb = new StringBuilder();
+            List<String> allLines1 = new ArrayList<String>();
+            String line;
+            while ((line = br.readLine()) != null) {
+                sb.append(line);
+                allLines1.add(line);
+            }
+            uiDataList = RamlParser.getRmlparser(allLines1);
         } catch (IOException e) {
             throw new ValidationException("Unable to read file contents: " + e.getMessage());
-        } catch (URISyntaxException e) {
-            throw new ValidationException("Unable to create URI from URL: " + e.getMessage());
+        } catch (Exception e) {
+            throw new ValidationException("Error while processing: " + e.getMessage());
         }
         return new ResponseEntity<>(uiDataList, HttpStatus.OK);
     }
+
 }
 
 
