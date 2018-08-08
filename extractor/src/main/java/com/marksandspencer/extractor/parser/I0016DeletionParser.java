@@ -39,7 +39,7 @@ public class I0016DeletionParser {
     }
 
     private boolean isArticleToDelete(final I0016Message.Article article) {
-        return ParserUtils.articleShouldBeDeletedByStatus(article);
+        return ParserUtils.articleShouldBeDeletedByStatus(article) && ParserUtils.isArticleCategoryToProcess(article.getArticleCategory());
     }
 
     public List<Product> parseMessageForDeletedProducts(final I0016Message i0016Message) {
@@ -63,7 +63,7 @@ public class I0016DeletionParser {
     }
 
     private boolean isArticleUpcRemovedAndNotInDeletedStatus(final I0016Message.Article article) {
-        return !ParserUtils.articleHasUpcBarcode(article) && !ParserUtils.articleShouldBeDeletedByStatus(article);
+        return !ParserUtils.articleHasUpcBarcode(article) && !ParserUtils.articleShouldBeDeletedByStatus(article) && ParserUtils.isArticleCategoryToProcess(article.getArticleCategory());
     }
 
     private Product parseArticleToDelete(final I0016Message message, final I0016Message.Article article) {

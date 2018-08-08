@@ -106,7 +106,7 @@ spring:
       database: stage-es-0001
       authentication-database: admin
       collectionName: Product_v3_08
-      productDeletedCollectionName: ProductDeleted
+      productDeletedCollectionName: ProductDeleted_01
 security:
   azureConn: true
 
@@ -115,7 +115,7 @@ kafka:
   bootstrap-server: dev-eun-kafka-pip-0001.northeurope.cloudapp.azure.com:9092, dev-eun-kafka-pip-0002.northeurope.cloudapp.azure.com:9092, dev-eun-kafka-pip-0003.northeurope.cloudapp.azure.com:9092
   timeout: 10000
   topic: I0016
-  group: stage_productextractor_10
+  group: stage_productextractor_11
   concurrency: 2
   handler:
     baseProductUrl: product-service-stage.dev.platform.mnscorp.net
@@ -138,7 +138,7 @@ spring:
       database: dev-es-0001
       authentication-database: admin
       collectionName: Product_v3_03
-      productDeletedCollectionName: ProductDeleted
+      productDeletedCollectionName: ProductDeleted_01
 
 security:
   azureConn: true
@@ -171,7 +171,7 @@ spring:
       authentication-database: admin
       #collectionName to be removed from application.yml. It's passed as javaopts in helm vales and will override this. Please change in Helm.
       collectionName: Product_06
-      productDeletedCollectionName: ProductDeleted
+      productDeletedCollectionName: ProductDeleted_01
 
 security:
   azureConn: true

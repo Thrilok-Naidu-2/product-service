@@ -191,7 +191,7 @@ spring:
       database: stage-es-0001
       authentication-database: admin
       collectionName: Product_v3_07
-      productDeletedCollectionName: ProductDeleted
+      productDeletedCollectionName: ProductDeleted_01
 
 processing:
   fullExtract:
@@ -232,7 +232,7 @@ spring:
       database: dev-es-0001
       authentication-database: admin
       collectionName: Product_v3_03
-      productDeletedCollectionName: ProductDeleted
+      productDeletedCollectionName: ProductDeleted_01
 
 processing:
   fullExtract:
@@ -273,7 +273,7 @@ spring:
       database: prod-es-0001
       authentication-database: admin
       collectionName: Product_v3_03
-      productDeletedCollectionName: ProductDeleted
+      productDeletedCollectionName: ProductDeleted_01
 
 processing:
   fullExtract:
