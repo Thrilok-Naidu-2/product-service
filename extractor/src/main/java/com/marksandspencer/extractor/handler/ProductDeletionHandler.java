@@ -110,10 +110,10 @@ public class ProductDeletionHandler {
             /** Even there is no existing record we need to save the deleted product into Deleted Collection so that we can compare when valid or out of sequence article
              * comes later with status 05 and it should be handled in ProductUpdateHandler. Also we need to ensure to save first occurance of Deletion to retain the UPC info
              */
-           ProductDeleted productDeleted = getExistingDeletedProduct(product.getProductId());
-           if(productDeleted == null) {
-               processProductDeleted(product);
-           }
+            ProductDeleted productDeleted = getExistingDeletedProduct(product.getProductId());
+            if (productDeleted == null) {
+                processProductDeleted(product);
+            }
         } else {
             if (sendEvents) {
                 productDeleteEventHandler.process(product, existingProduct, EventEnums.PRODUCT_DELETE_EVENT);
