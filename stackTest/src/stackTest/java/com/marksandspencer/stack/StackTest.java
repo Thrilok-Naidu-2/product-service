@@ -46,7 +46,6 @@ public class StackTest {
 
     private static final String EXPECTED_RESULT_JSON_FILENAME = "expected_result.json";
 
-    private static final String EXPECTED_RESULT_PRODUCT_COLOR_JSON_FILENAME = "expected_result_product_color.json";
 
     private static final String EXPECTED_RESULT_MINIMAL_JSON_FILENAME = "expected_result_minimal.json";
 
@@ -54,9 +53,11 @@ public class StackTest {
 
     private static final String MESSAGE_XML_MINIMAL_FILENAME = "sample-product-minimal.xml";
 
+    private static final String MESSAGE_XML_PRODUCT_REFERENCE_DATA_FILENAME = "sample-product-reference-data.xml";
+
     private static final String MESSAGE_XML_I022_COLOR_FILENAME = "sample-I022-color.xml";
 
-    private static final String MESSAGE_XML_PRODUCT_COLOR_FILENAME = "sample-product-color.xml";
+    private static final String EXPECTED_RESULT_PRODUCT_COLOR_JSON_FILENAME = "expected_result_product_color.json";
 
     private static final String FIELD_ID = "productId";
 
@@ -156,7 +157,7 @@ public class StackTest {
     public void shouldUpdateProductColorWhenReferenceDataAdded() throws Exception {
 
         assertShouldUpdateProductWhenReferenceDataAdded(
-                MESSAGE_XML_PRODUCT_COLOR_FILENAME,
+                MESSAGE_XML_PRODUCT_REFERENCE_DATA_FILENAME,
                 MESSAGE_XML_I022_COLOR_FILENAME,
                 EXPECTED_RESULT_PRODUCT_COLOR_JSON_FILENAME,
                 COLOUR_COLLECTION
