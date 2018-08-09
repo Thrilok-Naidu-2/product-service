@@ -4,7 +4,6 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.marksandspencer.extractor.domain.enums.InterfaceType;
 import com.marksandspencer.utils.json.serializer.CustomInstantIsoDeserializer;
 import com.marksandspencer.utils.json.serializer.CustomInstantIsoSerializer;
 import com.marksandspencer.utils.json.serializer.CustomLocalDateIsoDeserializer;
@@ -37,10 +36,6 @@ public class DataIntegrityResult {
 
 	@JsonProperty
 	private String offset;
-
-	@JsonProperty
-	@Indexed(name = "interfaceType_1")
-	private InterfaceType interfaceType;
 
 	@JsonProperty
 	private long iDocCountInMongo;
@@ -113,14 +108,6 @@ public class DataIntegrityResult {
 
 	public void setEndTime(final Instant endTime) {
 		this.endTime = endTime;
-	}
-
-	public InterfaceType getInterfaceType() {
-		return interfaceType;
-	}
-
-	public void setInterfaceType(final InterfaceType interfaceType) {
-		this.interfaceType = interfaceType;
 	}
 
 	public List<String> getAdditionalIDocsInSap() {
@@ -250,7 +237,6 @@ public class DataIntegrityResult {
 				+ ", endTime=" + endTime
 				+ ", sourceTransactionId='" + sourceTransactionId + '\''
 				+ ", offset='" + offset + '\''
-				+ ", interfaceType=" + interfaceType
 				+ ", varArticleCountInMongo='" + varArticleCountInMongo + '\''
 				+ ", varArticleCountInSap='" + varArticleCountInSap + '\''
 				+ ", singleOrSSArticleCountInMongo='" + singleOrSSArticleCountInMongo + '\''

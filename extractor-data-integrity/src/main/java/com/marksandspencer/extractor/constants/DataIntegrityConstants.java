@@ -14,6 +14,8 @@ public final class DataIntegrityConstants {
 
 	public static final String MSG_AS_FRANCHISE_NAME_INVALID = "Ignoring message as Franchise Name is not ES";
 
+	public static final String INTERFACE_I0016 = "I0016";
+
 	private DataIntegrityConstants() {
 	}
 }

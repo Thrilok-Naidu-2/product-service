@@ -1,7 +1,6 @@
 package com.marksandspencer.extractor;
 
 import com.marksandspencer.extractor.domain.persistence.DataIntegrityResult;
-import com.marksandspencer.extractor.domain.enums.InterfaceType;
 import com.marksandspencer.extractor.kafka.Listener;
 import com.marksandspencer.extractor.parser.KafkaMessageParser;
 import com.marksandspencer.extractor.repository.DataIntegrityRepository;
@@ -147,7 +146,6 @@ public class MessageProcessingAcceptanceTest {
 
 	private void assertProductData() {
 		assertEquals(0L, dataIntegrityResults.get(0).getiDocCountInMongo());
-		assertEquals(InterfaceType.I0016, dataIntegrityResults.get(0).getInterfaceType());
 		assertEquals(9371L, dataIntegrityResults.get(0).getiDocCountInSap());
 	}
 

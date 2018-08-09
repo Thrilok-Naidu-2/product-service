@@ -10,9 +10,9 @@ import org.springframework.data.mongodb.repository.config.EnableMongoRepositorie
 @EnableConfigurationProperties
 @EnableMongoRepositories
 @EnableMongoAuditing
-public class ExtractorApplication {
+public class DataIntegrityExtractorApplication {
 
 	public static void main(final String[] args) {
-		SpringApplication.run(ExtractorApplication.class, args);
+		SpringApplication.run(DataIntegrityExtractorApplication.class, args);
 	}
 }

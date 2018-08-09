@@ -1,7 +1,6 @@
 package com.marksandspencer.extractor.parser;
 
 import com.marksandspencer.extractor.constants.DataIntegrityConstants;
-import com.marksandspencer.extractor.domain.enums.InterfaceType;
 import com.marksandspencer.extractor.domain.kafka.I0882Message;
 import com.marksandspencer.extractor.domain.persistence.DataIntegrityResult;
 import com.marksandspencer.extractor.processor.DataIntegrityProcessor;
@@ -92,14 +91,13 @@ public class I0882Parser {
 		DataIntegrityResult dataIntegrityResult = null;
 		String sourceTransactionId = getSourceTransactionId(message, mdInterface);
 		try {
-			if (InterfaceType.I0016.value().equals(mdInterface.getInterfaceName())) {
+			if (DataIntegrityConstants.INTERFACE_I0016.equals(mdInterface.getInterfaceName())) {
 				// below method will run db queries and compare mongo content and sap message content and share the differences
 				dataIntegrityResult = productDataIntegrityProcessor.getDataIntegrityResult(mdInterface, startTime, endTime);
 				MDC.put(LOGGING_FIELD_START_TIME, startTime.toString());
 				MDC.put(LOGGING_FIELD_END_TIME, endTime.toString());
 				MDC.put(INTERFACE_TYPE, mdInterface.getInterfaceName());
 				dataIntegrityResult.setSourceTransactionId(sourceTransactionId);
-				dataIntegrityResult.setInterfaceType(InterfaceType.fromValue(mdInterface.getInterfaceName()));
 				dataIntegrityResult.setStartTime(startTime);
 				dataIntegrityResult.setEndTime(endTime);
 				dataIntegrityResult.setLastUpdatedSource(getLastUpdatedSource(message));
