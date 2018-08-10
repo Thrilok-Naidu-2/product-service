@@ -28,7 +28,7 @@ public class DataIntegrityHandlerTest {
 
 	private final DataIntegrityHandler dataIntegrityHandler = new DataIntegrityHandler(dataIntegrityRepository, i0882Parser);
 
-	final List<DataIntegrityResult> defaultDataIntegrityResultsList = DataIntegrityResultFactory.createDataIntegrityResultsListForI0016();
+	final List<DataIntegrityResult> defaultDataIntegrityResultsList = DataIntegrityResultFactory.createDataIntegrityResultsList();
 
 	public static I0882Message message;
 

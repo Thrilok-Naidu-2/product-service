@@ -29,7 +29,7 @@ public class DataIntegrityHandler {
 	}
 
 	public List<DataIntegrityResult> getDataIntegrityResultsFromMessage(final I0882Message message) {
-		List<DataIntegrityResult> dataIntegrityResults = new ArrayList<DataIntegrityResult>();
+		List<DataIntegrityResult> dataIntegrityResults = new ArrayList<>();
 		try {
 			dataIntegrityResults = i0882Parser.parseMessageToDataIntegrityResult(message);
 			logger.info("Successfully parsed record for saving");

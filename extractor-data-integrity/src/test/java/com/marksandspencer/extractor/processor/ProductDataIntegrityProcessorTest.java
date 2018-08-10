@@ -25,7 +25,7 @@ public class ProductDataIntegrityProcessorTest {
 
 	DataIntegrityProcessor productDataIntegrityProcessor = new ProductDataIntegrityProcessor(productRepository);
 
-	final List<DataIntegrityResult> defaultDataIntegrityResultsList = DataIntegrityResultFactory.createDataIntegrityResultsListForI0016();
+	final List<DataIntegrityResult> defaultDataIntegrityResultsList = DataIntegrityResultFactory.createDataIntegrityResultsList();
 
 	final List<SourceTransactionIdCount> sourceTransactionIdCountList = DataIntegrityResultFactory.getSourceTransactionIdCounts();
 

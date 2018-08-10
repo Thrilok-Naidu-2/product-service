@@ -35,7 +35,7 @@ public class I0882ParserTest {
 	@Rule
 	public ExpectedException expectedEx = ExpectedException.none();
 
-	final List<DataIntegrityResult> defaultDataIntegrityResultsList = DataIntegrityResultFactory.createDataIntegrityResultsListForI0016();
+	final List<DataIntegrityResult> defaultDataIntegrityResultsList = DataIntegrityResultFactory.createDataIntegrityResultsList();
 
 	public static I0882Message message;
 

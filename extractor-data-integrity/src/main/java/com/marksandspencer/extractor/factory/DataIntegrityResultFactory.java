@@ -9,9 +9,9 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class DataIntegrityResultFactory {
-	public static List<DataIntegrityResult> createDataIntegrityResultsListForI0016() {
+	public static List<DataIntegrityResult> createDataIntegrityResultsList() {
 
-		List<DataIntegrityResult> dataIntegrityResults = new ArrayList<DataIntegrityResult>();
+		List<DataIntegrityResult> dataIntegrityResults = new ArrayList<>();
 		dataIntegrityResults.add(createDataIntegrityResult("ZMDB_ARTMAS05", "0000001261199301"));
 		dataIntegrityResults.add(createDataIntegrityResult("ZMDB_ARTMAS05", "0000001261199302"));
 		return dataIntegrityResults;

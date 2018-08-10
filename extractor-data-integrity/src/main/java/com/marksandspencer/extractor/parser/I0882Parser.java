@@ -105,7 +105,7 @@ public class I0882Parser {
 				logger.info("DataIntegrityResult Created");
 			}
 			//do not save if interfacetype is not I0016
-
+			logger.warn("Ignoring message as interface type is not valid for product {} ", mdInterface.getInterfaceName());
 		} catch (Exception e) {
 			logger.error("Exception occured while processing Idoc " + sourceTransactionId + e);
 			throw e;

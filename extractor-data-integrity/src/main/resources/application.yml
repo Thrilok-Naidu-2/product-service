@@ -33,7 +33,7 @@ kafka:
   group: local_dataintegrityextractor
   concurrency: 2
   handler:
-    baseProductUrl: dataintegrity-service-local.dev.platform.mnscorp.net
+    baseProductUrl: product-service-local.dev.platform.mnscorp.net
 
 server:
   port: 8080
@@ -73,7 +73,7 @@ kafka:
   group: stage_product_extractor_data_integrity
   concurrency: 2
   handler:
-    baseProductUrl: dataintegrity-service-stage.dev.platform.mnscorp.net
+    baseProductUrl: product-service-stage.dev.platform.mnscorp.net
 
 ---
 spring:
@@ -97,7 +97,7 @@ kafka:
   group: dev_product_extractor_data_integrity
   concurrency: 2
   handler:
-    baseProductUrl: dataintegrity-service.dev.platform.mnscorp.net
+     baseProductUrl: product-service.dev.platform.mnscorp.net
 
 ---
 spring:
@@ -121,6 +121,6 @@ kafka:
   group: prod_product_extractor_data_integrity
   concurrency: 2
   handler:
-    baseProductUrl: dataintegrity-service.prod.services.mnscorp.net
+    baseProductUrl: product-service.prod.services.mnscorp.net
 
 ---
