@@ -1,5 +1,6 @@
 // All gradle modules
 include 'extractor'
+include 'extractor-data-integrity'
 include 'webservice'
 include 'dataextract'
 include 'dataextract-supplychain'
