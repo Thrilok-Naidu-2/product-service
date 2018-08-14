@@ -168,7 +168,7 @@ public class StackTest {
     @Test
     public void shouldUpdateProductColorWhenReferenceDataModified() throws Exception {
 
-        assertShouldUpdateProductWhenReferenceDataAdded(
+        assertShouldUpdateProductWhenReferenceDataModified(
                 MESSAGE_XML_PRODUCT_COLOR_FILENAME,
                 MESSAGE_XML_I022_COLOR_FILENAME,
                 MESSAGE_XML_I022_COLOR_MODIFIED_FILENAME,
@@ -180,7 +180,7 @@ public class StackTest {
     @Test
     public void shouldUpdateProductPrimarySizeWhenReferenceDataModified() throws Exception {
 
-       assertShouldUpdateProductWhenReferenceDataAdded(
+       assertShouldUpdateProductWhenReferenceDataModified(
                 MESSAGE_XML_PRODUCT_PRIMARY_SIZE_FILENAME,
                 MESSAGE_XML_I022_PRIMARY_SIZE_FILENAME,
                 MESSAGE_XML_I022_PRIMARY_SIZE_MODIFIED_FILENAME,
@@ -189,7 +189,7 @@ public class StackTest {
         );
     }
 
-    private void assertShouldUpdateProductWhenReferenceDataAdded(String messageXmlProduct, String messageXmlReferenceDataFilename,String messageXmlReferenceDataModifiedFilename, String expectedResultProductJsonFilename, String collectionName) throws Exception {
+    private void assertShouldUpdateProductWhenReferenceDataModified(String messageXmlProduct, String messageXmlReferenceDataFilename,String messageXmlReferenceDataModifiedFilename, String expectedResultProductJsonFilename, String collectionName) throws Exception {
         useXmlFromFile(messageXmlProduct);
         expectFromFile(expectedResultProductJsonFilename);
         assertExpectedNotInDatabase();
