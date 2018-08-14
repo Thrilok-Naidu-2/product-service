@@ -28,18 +28,14 @@
   "consumerInformation": {
     "alcoholPercentage": 0
   },
-  "colours" : [
-    {
-      "chart" : "MANDS",
-      "code" : "YY0",
-      "descriptions" : [
-        {
-          "description" : "BLACK PATENT",
-          "language" : "EN"
-        }
-      ]
-    }
-  ],
+  "size": {
+    "primarySizeDesc": "1.27",
+    "primarySizePosition": 1022
+  },
+  "legacySize": {
+    "primarySizeRange": "ZPXX",
+    "primarySizeIndex": 2
+  },
   "demandPlanning": [
     {
       "country": "ND",

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <ns0:MnSDocument xmlns:ns0="marksspencer.com/is/2009/schemas/envelope/">
     <ns0:Header>
-        <MessageId>58C5FE66B1B62510E10080000A9020E8</MessageId>
+        <MessageId>58C5FE66B1B62510E10080000A9020F2</MessageId>
         <CorrelationId>0000000011600593</CorrelationId>
         <CreatedTimestamp>2017-03-14T13:23:03</CreatedTimestamp>
         <SourceApplicationName>SAP</SourceApplicationName>
@@ -55,9 +55,9 @@
                 <DeliveryMethodStartDate />
                 <SubDept />
                 <Stroke></Stroke>
-                <ColourCode>YY1</ColourCode>
-                <PrimSizeRange></PrimSizeRange>
-                <PrimSizeIndex></PrimSizeIndex>
+                <ColourCode></ColourCode>
+                <PrimSizeRange>ZPXX</PrimSizeRange>
+                <PrimSizeIndex>02</PrimSizeIndex>
                 <SecSizeRange />
                 <SecSizeIndex />
                 <TillCardInd>1</TillCardInd>

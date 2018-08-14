@@ -53,11 +53,25 @@ public class StackTest {
 
     private static final String MESSAGE_XML_MINIMAL_FILENAME = "sample-product-minimal.xml";
 
-    private static final String MESSAGE_XML_PRODUCT_REFERENCE_DATA_FILENAME = "sample-product-reference-data.xml";
+    private static final String MESSAGE_XML_PRODUCT_COLOR_FILENAME = "referencedata/input/sample-product-color.xml";
 
-    private static final String MESSAGE_XML_I022_COLOR_FILENAME = "sample-I022-color.xml";
+    private static final String MESSAGE_XML_I022_COLOR_FILENAME = "referencedata/input/sample-I022-color.xml";
 
-    private static final String EXPECTED_RESULT_PRODUCT_COLOR_JSON_FILENAME = "expected_result_product_color.json";
+    private static final String MESSAGE_XML_I022_COLOR_MODIFIED_FILENAME = "referencedata/input/sample-I022-color-modified.xml";
+
+    private static final String EXPECTED_RESULT_PRODUCT_COLOR_JSON_FILENAME = "referencedata/responses/expected_result_product_color.json";
+
+    private static final String COLOUR_COLLECTION = "ProductColour";
+
+    private static final String MESSAGE_XML_PRODUCT_PRIMARY_SIZE_FILENAME = "referencedata/input/sample-product-primarysize.xml";
+
+    private static final String MESSAGE_XML_I022_PRIMARY_SIZE_FILENAME = "referencedata/input/sample-I022-primarysize.xml";
+
+    private static final String MESSAGE_XML_I022_PRIMARY_SIZE_MODIFIED_FILENAME = "referencedata/input/sample-I022-primarysize-modified.xml";
+
+    private static final String EXPECTED_RESULT_PRODUCT_PRIMARY_SIZE_JSON_FILENAME = "referencedata/responses/expected_result_product_primarysize.json";
+
+    private static final String PRIMARY_SIZE_COLLECTION = "ProductPrimarySize";
 
     private static final String FIELD_ID = "productId";
 
@@ -66,8 +80,6 @@ public class StackTest {
     private static final String PATH_ID = "id/";
 
     private static final int POLLING_INTERVAL_MS = 1000;
-
-    private static final String COLOUR_COLLECTION = "ProductColour";
 
     @Value("${wait.time}")
     private int waitTime;
@@ -154,17 +166,30 @@ public class StackTest {
     }
 
     @Test
-    public void shouldUpdateProductColorWhenReferenceDataAdded() throws Exception {
+    public void shouldUpdateProductColorWhenReferenceDataModified() throws Exception {
 
         assertShouldUpdateProductWhenReferenceDataAdded(
-                MESSAGE_XML_PRODUCT_REFERENCE_DATA_FILENAME,
+                MESSAGE_XML_PRODUCT_COLOR_FILENAME,
                 MESSAGE_XML_I022_COLOR_FILENAME,
+                MESSAGE_XML_I022_COLOR_MODIFIED_FILENAME,
                 EXPECTED_RESULT_PRODUCT_COLOR_JSON_FILENAME,
                 COLOUR_COLLECTION
         );
     }
 
-    private void assertShouldUpdateProductWhenReferenceDataAdded(String messageXmlProduct, String messageXmlReferenceDataFilename, String expectedResultProductJsonFilename, String collectionName) throws Exception {
+    @Test
+    public void shouldUpdateProductPrimarySizeWhenReferenceDataModified() throws Exception {
+
+       assertShouldUpdateProductWhenReferenceDataAdded(
+                MESSAGE_XML_PRODUCT_PRIMARY_SIZE_FILENAME,
+                MESSAGE_XML_I022_PRIMARY_SIZE_FILENAME,
+                MESSAGE_XML_I022_PRIMARY_SIZE_MODIFIED_FILENAME,
+                EXPECTED_RESULT_PRODUCT_PRIMARY_SIZE_JSON_FILENAME,
+                PRIMARY_SIZE_COLLECTION
+        );
+    }
+
+    private void assertShouldUpdateProductWhenReferenceDataAdded(String messageXmlProduct, String messageXmlReferenceDataFilename,String messageXmlReferenceDataModifiedFilename, String expectedResultProductJsonFilename, String collectionName) throws Exception {
         useXmlFromFile(messageXmlProduct);
         expectFromFile(expectedResultProductJsonFilename);
         assertExpectedNotInDatabase();
@@ -176,16 +201,19 @@ public class StackTest {
             useXmlFromFile(messageXmlReferenceDataFilename);
             sendToI022MQ();
 
-            pollRequests(PATH_ID + expectedId);
-            assertResponseAsExpected();
+            useXmlFromFile(messageXmlReferenceDataModifiedFilename);
+            sendToI022MQ();
 
+            pollRequests(PATH_ID + expectedId);
         }catch (Throwable e){
             System.out.println("WARNING: " + e.getMessage());
-        }finally {
-            //clearing test data and restore backup
-            mongoTemplate.remove(new Query(), collectionName);
-            mongoTemplate.insert(backedData, collectionName);
         }
+
+        //clearing test data and restore backup
+        mongoTemplate.remove(new Query(), collectionName);
+        mongoTemplate.insert(backedData, collectionName);
+
+        assertResponseAsExpected();
     }
 
     private void sendToI022MQ() throws TransformerException {
