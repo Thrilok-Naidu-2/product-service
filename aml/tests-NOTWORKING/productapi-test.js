@@ -11,7 +11,7 @@ var chaiHttp = require('chai-http');
 var fs = require('fs');
 var async = require('async');
 var isProdEnv = false;
-var baseurl =  grunt.template.process("<%= 'https://api-' +   grunt.option('env') +  '.marksandspencer.com/v1/product/mock/listing' %>");
+var baseurl =  grunt.template.process("<%= 'https://api-' +   grunt.option('env') +  '.marksandspencer.com/api/products/v1/mock/listing' %>");
 
 chai.use(chaiHttp);
 if (grunt.option('env') == 'prod') {
@@ -21,7 +21,7 @@ if (grunt.option('env') == 'prod') {
 console.log('grunt option env is', grunt.option('env'));
 authentication = function(){
 	var env = grunt.option('env');
-	var apikey = 'MSAuth apikey=apikey, secretkey=apisecret';
+	var apikey = 'MSAuth apikey=apikey,secretkey=secret';
 	return apikey
 }
 
@@ -48,7 +48,7 @@ describe('Product API ',function() {
     }
 
         
-	describe('Product Test for Json Response : GET /product/listing', function() {
+	describe('Product Test for Json Response : GET listing api', function() {
 	    	
 		this.timeout(10000);
 	    	
@@ -69,13 +69,10 @@ describe('Product API ',function() {
                 request.get(options, function (error, response, body) {
                    console.log("response body is : \n", body);
                    var jsonResponseBody = JSON.parse(body);
-                   console.log(jsonResponseBody["product"]);
-                   console.log(jsonResponseBody.product.listing[1].name);
+                   console.log(jsonResponseBody["products"]);
+                   console.log(jsonResponseBody.products.listing.content[1].id);
                    assert.equal(getRequest.responseCode, response.statusCode );
                    assert.property(jsonResponseBody, 'product');
-                   assert.equal(jsonResponseBody.product.listing[0].name, 'test-service1');
-                   assert.equal(jsonResponseBody.product.listing[1].name, 'test-service2');
-                   assert.equal(jsonResponseBody.product.listing[2].name, 'test-service3');
                    done();
 	               console.log("\n************************** test 1 end **********************");
     	        })   	

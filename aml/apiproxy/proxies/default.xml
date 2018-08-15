@@ -80,7 +80,7 @@
         </Response>
     </PostFlow>
     <HTTPProxyConnection>
-        <BasePath>/esproducts</BasePath>
+        <BasePath>/api/products/v1</BasePath>
         <VirtualHost>secure</VirtualHost>
     </HTTPProxyConnection>
     <FaultRules>
