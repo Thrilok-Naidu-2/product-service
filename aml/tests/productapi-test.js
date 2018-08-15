@@ -21,7 +21,7 @@ if (grunt.option('env') == 'prod') {
 console.log('grunt option env is', grunt.option('env'));
 authentication = function(){
 	var env = grunt.option('env');
-	var apikey = 'MSAuth apikey=u2iBlfq1K87gOPdjoqFKASYcWegRIcym, secretkey=GMjDDOsBbc3FebSO';
+	var apikey = 'MSAuth apikey=apikey, secretkey=apisecret';
 	return apikey
 }
 
