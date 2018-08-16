@@ -1,11 +1,11 @@
 package com.marksandspencer.extractor.handler.event;
 
-import com.marksandspencer.common.service.ChangeTypeEnums;
-import com.marksandspencer.common.service.EventTrigger;
-import com.marksandspencer.common.service.EventMetaData;
+import com.marksandspencer.domain.ChangeTypeEnums;
+import com.marksandspencer.domain.EventMetaData;
+import com.marksandspencer.domain.EventTrigger;
+import com.marksandspencer.eventhub.service.EventHubService;
 import com.marksandspencer.extractor.domain.event.EventEnums;
 import com.marksandspencer.extractor.domain.persistence.Product;
-import com.marksandspencer.common.service.EventHubService;
 import com.marksandspencer.extractor.domain.persistence.ProductEnums;
 import org.javers.core.Javers;
 import org.javers.core.JaversBuilder;
@@ -96,7 +96,7 @@ public class ProductUpdateEventHandler {
         eventTrigger.setSourceTriggerID(product.getMessageId());
         eventTrigger.setTrigger(PRODUCT_UPDATE_TRIGGER);
         eventTrigger.setTriggerTimestamp(String.valueOf(product.getLastUpdatedSource()));
-
+        eventTrigger.setMessageOffset(Integer.parseInt(product.getOffset()));
 
         eventMetaData.setChangedAttributes(changedAttributes);
         eventMetaData.setId(product.getProductId());

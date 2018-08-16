@@ -1,16 +1,18 @@
 package com.marksandspencer.extractor.handler;
 
-import com.marksandspencer.common.service.ChangeTypeEnums;
+import com.marksandspencer.domain.ChangeTypeEnums;
+import com.marksandspencer.domain.EventMetaData;
+import com.marksandspencer.eventhub.service.EventHubService;
 import com.marksandspencer.extractor.domain.persistence.Product;
 import com.marksandspencer.extractor.domain.persistence.deletedupc.ProductDeleted;
 import com.marksandspencer.extractor.factory.ProductFactory;
 import com.marksandspencer.extractor.handler.event.ProductUpdateEventHandler;
 import com.marksandspencer.extractor.repository.ProductDeletedRepository;
 import com.marksandspencer.extractor.repository.ProductRepository;
-import com.marksandspencer.common.service.EventHubService;
 import org.junit.Before;
 import org.junit.Test;
 
+import static org.mockito.Matchers.any;
 import static org.mockito.Matchers.anyObject;
 import static org.mockito.Matchers.anyString;
 import static org.mockito.Matchers.eq;
@@ -71,7 +73,7 @@ public class ProductUpdateHandlerTest {
 		setField(productUpdateEventHandler, BASE_URL, URL);
 		productUpdateHandler.saveProduct(PRODUCT_UPDATED, PRODUCT);
 
-		verify(eventHubService, times(2)).sendEvent(anyObject(), eq(PRODUCT_CLOTHING_AND_HOME), eq(ChangeTypeEnums.UPDATE));
+		verify(eventHubService, times(2)).sendEvent(any(EventMetaData.class), eq(PRODUCT_CLOTHING_AND_HOME), eq(ChangeTypeEnums.UPDATE));
 		verify(productRepository, times(1)).save(PRODUCT_UPDATED);
 	}
 
@@ -80,7 +82,7 @@ public class ProductUpdateHandlerTest {
 		setField(productUpdateEventHandler, BASE_URL, URL);
 		productUpdateHandler.saveProduct(PRODUCT, PRODUCT);
 
-		verify(eventHubService, never()).sendEvent(anyObject(), anyString(), anyObject());
+		verify(eventHubService, never()).sendEvent(any(EventMetaData.class), anyString(), anyObject());
 		verify(productRepository, never()).save(PRODUCT_UPDATED);
 	}
 
@@ -89,7 +91,7 @@ public class ProductUpdateHandlerTest {
         setField(productUpdateEventHandler, BASE_URL, URL);
         productUpdateHandler.saveProduct(PRODUCT, null);
 
-        verify(eventHubService , never()).sendEvent(anyObject(), anyString(), anyObject());
+        verify(eventHubService , never()).sendEvent(any(EventMetaData.class), anyString(), anyObject());
         verify(productRepository , times(1)).save(PRODUCT);
     }
 

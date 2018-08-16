@@ -1,7 +1,8 @@
 package com.marksandspencer.extractor.handler;
 
-import com.marksandspencer.common.service.ChangeTypeEnums;
-import com.marksandspencer.common.service.EventHubService;
+import com.marksandspencer.domain.ChangeTypeEnums;
+import com.marksandspencer.domain.EventMetaData;
+import com.marksandspencer.eventhub.service.EventHubService;
 import com.marksandspencer.extractor.domain.event.EventEnums;
 import com.marksandspencer.extractor.domain.kafka.I0016Message;
 import com.marksandspencer.extractor.domain.persistence.Product;
@@ -18,7 +19,6 @@ import java.util.ArrayList;
 
 import static org.codehaus.groovy.runtime.InvokerHelper.asList;
 import static org.mockito.Matchers.any;
-import static org.mockito.Matchers.anyObject;
 import static org.mockito.Matchers.eq;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.never;
@@ -76,7 +76,7 @@ public class ProductDeleteHandlerTest {
 
 		productDeletionHandler.processMessage(new I0016Message());
 
-		verify(eventHubService, times(1)).sendEvent(anyObject(), eq(EventEnums.PRODUCT_DELETE_EVENT.value()), eq(ChangeTypeEnums.DELETE));
+		verify(eventHubService, times(1)).sendEvent(any(EventMetaData.class), eq(EventEnums.PRODUCT_DELETE_EVENT.value()), eq(ChangeTypeEnums.DELETE));
 		verify(productRepository, times(1)).findByProductId(PRODUCT.getProductId());
 		verify(productDeletedRepository, times(1)).save(any(ProductDeleted.class));
 		verify(productRepository, times(1)).delete(PRODUCT.getProductId());
@@ -91,7 +91,7 @@ public class ProductDeleteHandlerTest {
 
 		productDeletionHandler.processMessage(new I0016Message());
 
-		verify(eventHubService, never()).sendEvent(anyObject(), eq(EventEnums.PRODUCT_DELETE_EVENT.value()), eq(ChangeTypeEnums.DELETE));
+		verify(eventHubService, never()).sendEvent(any(EventMetaData.class), eq(EventEnums.PRODUCT_DELETE_EVENT.value()), eq(ChangeTypeEnums.DELETE));
 		verify(productRepository, times(1)).findByProductId(PRODUCT.getProductId());
 		verify(productDeletedRepository, times(1)).save(any(ProductDeleted.class));
 		verify(productRepository, never()).delete(PRODUCT.getProductId());
@@ -105,7 +105,7 @@ public class ProductDeleteHandlerTest {
 		when(i0016DeletionParser.parseMessageForUpcRemovedProducts(any())).thenReturn(asList(PRODUCT_UPC_REMOVED));
 
 		productDeletionHandler.processMessage(new I0016Message());
-		verify(eventHubService, times(1)).sendEvent(anyObject(), eq(EventEnums.PRODUCT_UPC_DELETE_EVENT.value()), eq(ChangeTypeEnums.DELETE));
+		verify(eventHubService, times(1)).sendEvent(any(EventMetaData.class), eq(EventEnums.PRODUCT_UPC_DELETE_EVENT.value()), eq(ChangeTypeEnums.DELETE));
 		verify(productRepository, times(1)).findByProductId(PRODUCT.getProductId());
 		verify(productDeletedRepository, never()).save(any(ProductDeleted.class));
 		verify(productRepository, never()).delete(PRODUCT.getProductId());
@@ -119,7 +119,7 @@ public class ProductDeleteHandlerTest {
 		when(i0016DeletionParser.parseMessageForUpcRemovedProducts(any())).thenReturn(asList(PRODUCT_UPC_REMOVED));
 
 		productDeletionHandler.processMessage(new I0016Message());
-		verify(eventHubService, never()).sendEvent(anyObject(), eq(EventEnums.PRODUCT_UPC_DELETE_EVENT.value()), eq(ChangeTypeEnums.DELETE));
+		verify(eventHubService, never()).sendEvent(any(EventMetaData.class), eq(EventEnums.PRODUCT_UPC_DELETE_EVENT.value()), eq(ChangeTypeEnums.DELETE));
 		verify(productRepository, times(1)).findByProductId(PRODUCT.getProductId());
 		verify(productDeletedRepository, never()).save(any(ProductDeleted.class));
 		verify(productRepository, never()).delete(PRODUCT.getProductId());

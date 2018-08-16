@@ -1,6 +1,6 @@
 package com.marksandspencer.extractor.handler.event;
 
-import com.marksandspencer.common.service.EventMetaData;
+import com.marksandspencer.domain.EventMetaData;
 import com.marksandspencer.extractor.domain.persistence.Product;
 import com.marksandspencer.extractor.factory.ProductFactory;
 import org.junit.Test;

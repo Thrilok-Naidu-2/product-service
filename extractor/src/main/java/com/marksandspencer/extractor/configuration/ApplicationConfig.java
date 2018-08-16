@@ -1,6 +1,6 @@
 package com.marksandspencer.extractor.configuration;
 
-import com.marksandspencer.common.service.EventHubService;
+import com.marksandspencer.eventhub.service.EventHubService;
 import com.marksandspencer.extractor.domain.kafka.I0016Message;
 import com.marksandspencer.extractor.domain.mq.I0022Message;
 import com.marksandspencer.utils.json.util.ValidationJsonUtils;

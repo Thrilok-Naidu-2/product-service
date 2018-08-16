@@ -1,7 +1,8 @@
 package com.marksandspencer.extractor;
 
-import com.marksandspencer.common.service.ChangeTypeEnums;
-import com.marksandspencer.common.service.EventHubService;
+import com.marksandspencer.domain.ChangeTypeEnums;
+import com.marksandspencer.domain.EventMetaData;
+import com.marksandspencer.eventhub.service.EventHubService;
 import com.marksandspencer.extractor.domain.event.EventEnums;
 import com.marksandspencer.extractor.domain.kafka.I0016Message;
 import com.marksandspencer.extractor.domain.persistence.Colour;
@@ -64,7 +65,7 @@ import static org.junit.Assert.fail;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNotNull;
-import static org.mockito.Matchers.anyObject;
+import static org.mockito.Matchers.any;
 import static org.mockito.Matchers.eq;
 import static org.mockito.Mockito.verify;
 import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
@@ -359,7 +360,7 @@ public class MessageProcessingAcceptanceTest {
         assertNumberOfRepositoryUpdates(1);
         //TODO - assert that the eventhub has been called
         try {
-            verify(eventHubService).sendEvent(anyObject(), eq(EventEnums.PRODUCT_C_AND_H.value()), eq(ChangeTypeEnums.UPDATE));
+            verify(eventHubService).sendEvent(any(EventMetaData.class), eq(EventEnums.PRODUCT_C_AND_H.value()), eq(ChangeTypeEnums.UPDATE));
         } catch (Exception e) {
             fail("Unexpected Exception thrown calling eventhub");
         }
@@ -373,7 +374,7 @@ public class MessageProcessingAcceptanceTest {
         processMessagesIntoProducts();
 
         try {
-            verify(eventHubService).sendEvent(anyObject(), eq(EventEnums.PRODUCT_UPC_DELETE_EVENT.value()), eq(ChangeTypeEnums.DELETE));
+            verify(eventHubService).sendEvent(any(EventMetaData.class), eq(EventEnums.PRODUCT_UPC_DELETE_EVENT.value()), eq(ChangeTypeEnums.DELETE));
         } catch (Exception e) {
             fail("Unexpected Exception thrown calling eventhub");
         }
@@ -387,7 +388,7 @@ public class MessageProcessingAcceptanceTest {
         processMessagesIntoProducts();
 
         try {
-            verify(eventHubService).sendEvent(anyObject(), eq(EventEnums.PRODUCT_DELETE_EVENT.value()), eq(ChangeTypeEnums.DELETE));
+            verify(eventHubService).sendEvent(any(EventMetaData.class), eq(EventEnums.PRODUCT_DELETE_EVENT.value()), eq(ChangeTypeEnums.DELETE));
         } catch (Exception e) {
             fail("Unexpected Exception thrown calling eventhub");
         }
