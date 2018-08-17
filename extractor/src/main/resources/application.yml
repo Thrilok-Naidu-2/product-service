@@ -14,6 +14,7 @@ spring:
       database: regDB
       collectionName: Product
       productDeletedCollectionName: ProductDeleted
+      eventHistoryCollectionName: EventHistory
       maxConnectionIdleTimeInMs: 1740000
   aop:
     # We want output names of classes rather than the name of the proxy class

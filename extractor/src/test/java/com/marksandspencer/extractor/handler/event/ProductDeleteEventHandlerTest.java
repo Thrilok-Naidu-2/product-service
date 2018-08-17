@@ -34,6 +34,8 @@ public class ProductDeleteEventHandlerTest {
 
     private static final String UPC_VALUE = "02325927";
 
+    private static final String OFFSET = "50";
+
     private final ProductDeleteEventHandler productDeleteEventHandler = new ProductDeleteEventHandler();
 
     @Test
@@ -67,6 +69,7 @@ public class ProductDeleteEventHandlerTest {
         product.setStatus(STATUS_08);
         product.setLastUpdatedSource(Instant.now());
         product.setMessageId(DUMMY_MESSAGE_ID);
+        product.setOffset(OFFSET);
         return product;
     }
 }

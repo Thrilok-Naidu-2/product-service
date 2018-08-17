@@ -109,6 +109,7 @@ public class ProductFactory {
         product.setStatus("07");
         product.setOutletProduct("Y");
         product.setAssortmentListType(ProductEnums.AssortmentListType.C_AND_H);
+        product.setOffset("51");
         final List<Product.Description> productDescriptions = new ArrayList<>();
         final Product.Description description = new Product.Description();
         description.setTextDesc("Very Chocolatey Cake");
@@ -131,6 +132,7 @@ public class ProductFactory {
         product.setStatus("08");
         product.setOutletProduct("Y");
         product.setAssortmentListType(ProductEnums.AssortmentListType.C_AND_H);
+        product.setOffset("51");
         final List<Product.Description> productDescriptions = new ArrayList<>();
         final Product.Description description = new Product.Description();
         description.setTextDesc("Very Chocolatey Cake");
