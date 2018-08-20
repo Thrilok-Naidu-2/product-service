@@ -223,6 +223,8 @@ public class StackTest {
             assertResponseAsExpected();
 
         } finally {
+            useXmlFromFile(messageXmlReferenceDataFilename);
+            sendToI022MQ();
             restoreReferenceData(collectionName);
         }
 
