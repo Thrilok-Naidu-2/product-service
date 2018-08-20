@@ -7,6 +7,7 @@ import com.marksandspencer.stack.configuration.SecurityConfig;
 import com.marksandspencer.stack.domain.ProductPlaceholder;
 import com.marksandspencer.stack.helper.HttpUtils;
 import com.marksandspencer.stack.repository.ProductRepository;
+import com.mongodb.BasicDBObject;
 import org.apache.http.HttpResponse;
 import org.apache.http.auth.AuthenticationException;
 import org.json.JSONException;
@@ -32,7 +33,7 @@ import javax.xml.transform.TransformerException;
 import java.io.IOException;
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
-import java.util.List;
+import java.util.Collections;
 
 import static com.marksandspencer.stack.helper.FileUtils.getDocumentFromFile;
 import static com.marksandspencer.stack.helper.FileUtils.getJsonFromFile;
@@ -61,6 +62,8 @@ public class StackTest {
 
     private static final String EXPECTED_RESULT_PRODUCT_COLOR_JSON_FILENAME = "referencedata/responses/expected_result_product_color.json";
 
+    private static final String EXPECTED_RESULT_PRODUCT_COLOR_MODIFIED_JSON_FILENAME = "referencedata/responses/expected_result_product_color_modified.json";
+
     private static final String COLOUR_COLLECTION = "ProductColour";
 
     private static final String MESSAGE_XML_PRODUCT_PRIMARY_SIZE_FILENAME = "referencedata/input/sample-product-primarysize.xml";
@@ -71,7 +74,11 @@ public class StackTest {
 
     private static final String EXPECTED_RESULT_PRODUCT_PRIMARY_SIZE_JSON_FILENAME = "referencedata/responses/expected_result_product_primarysize.json";
 
+    private static final String EXPECTED_RESULT_PRODUCT_PRIMARY_SIZE_MODIFIED_JSON_FILENAME = "referencedata/responses/expected_result_product_primarysize_modified.json";
+
     private static final String PRIMARY_SIZE_COLLECTION = "ProductPrimarySize";
+
+    private static final String BACKUP_COLLECTION_NAME_SUFFIX = "_Backup";
 
     private static final String FIELD_ID = "productId";
 
@@ -168,11 +175,12 @@ public class StackTest {
     @Test
     public void shouldUpdateProductColorWhenReferenceDataModified() throws Exception {
 
-        assertShouldUpdateProductWhenReferenceDataAdded(
+        updateAndAssertReferenceData(
                 MESSAGE_XML_PRODUCT_COLOR_FILENAME,
                 MESSAGE_XML_I022_COLOR_FILENAME,
                 MESSAGE_XML_I022_COLOR_MODIFIED_FILENAME,
                 EXPECTED_RESULT_PRODUCT_COLOR_JSON_FILENAME,
+                EXPECTED_RESULT_PRODUCT_COLOR_MODIFIED_JSON_FILENAME,
                 COLOUR_COLLECTION
         );
     }
@@ -180,40 +188,64 @@ public class StackTest {
     @Test
     public void shouldUpdateProductPrimarySizeWhenReferenceDataModified() throws Exception {
 
-       assertShouldUpdateProductWhenReferenceDataAdded(
+        updateAndAssertReferenceData(
                 MESSAGE_XML_PRODUCT_PRIMARY_SIZE_FILENAME,
                 MESSAGE_XML_I022_PRIMARY_SIZE_FILENAME,
                 MESSAGE_XML_I022_PRIMARY_SIZE_MODIFIED_FILENAME,
                 EXPECTED_RESULT_PRODUCT_PRIMARY_SIZE_JSON_FILENAME,
+                EXPECTED_RESULT_PRODUCT_PRIMARY_SIZE_MODIFIED_JSON_FILENAME,
                 PRIMARY_SIZE_COLLECTION
         );
     }
 
-    private void assertShouldUpdateProductWhenReferenceDataAdded(String messageXmlProduct, String messageXmlReferenceDataFilename,String messageXmlReferenceDataModifiedFilename, String expectedResultProductJsonFilename, String collectionName) throws Exception {
-        useXmlFromFile(messageXmlProduct);
-        expectFromFile(expectedResultProductJsonFilename);
-        assertExpectedNotInDatabase();
-        sendToMQ1();
-        //taking backup of reference data
-        List<org.bson.Document> backedData = mongoTemplate.findAll(org.bson.Document.class, collectionName);
-        mongoTemplate.remove(new Query(), collectionName);
-        try{
+    private void updateAndAssertReferenceData(String messageXmlProduct, String messageXmlReferenceDataFilename, String messageXmlReferenceDataModifiedFilename, String expectedResultProductJsonFilename, String expectedResultProductModifiedJsonFilename, String collectionName) throws Exception {
+
+        backupAndClearReferenceData(collectionName);
+
+        try {
+
             useXmlFromFile(messageXmlReferenceDataFilename);
             sendToI022MQ();
 
+            useXmlFromFile(messageXmlProduct);
+            expectFromFile(expectedResultProductJsonFilename);
+            assertExpectedNotInDatabase();
+            sendToMQ1();
+
+            pollRequests(PATH_ID + expectedId);
+            assertResponseAsExpected();
+
             useXmlFromFile(messageXmlReferenceDataModifiedFilename);
+            expectFromFile(expectedResultProductModifiedJsonFilename);
             sendToI022MQ();
 
             pollRequests(PATH_ID + expectedId);
-        }catch (Throwable e){
-            System.out.println("WARNING: " + e.getMessage());
+            assertResponseAsExpected();
+
+        } finally {
+            restoreReferenceData(collectionName);
         }
 
-        //clearing test data and restore backup
-        mongoTemplate.remove(new Query(), collectionName);
-        mongoTemplate.insert(backedData, collectionName);
+    }
 
-        assertResponseAsExpected();
+    private void restoreReferenceData(String collectionName) {
+
+        final String backupCollectionName = collectionName + BACKUP_COLLECTION_NAME_SUFFIX;
+
+        mongoTemplate.getCollection(backupCollectionName)
+                .aggregate(Collections.singletonList(new BasicDBObject("$out", collectionName)));
+
+        mongoTemplate.dropCollection(backupCollectionName);
+    }
+
+    private void backupAndClearReferenceData(String collectionName) {
+
+        final String backupCollectionName = collectionName + BACKUP_COLLECTION_NAME_SUFFIX;
+
+        mongoTemplate.getCollection(collectionName)
+                .aggregate(Collections.singletonList(new BasicDBObject("$out", backupCollectionName)));
+
+        mongoTemplate.remove(new Query(), collectionName);
     }
 
     private void sendToI022MQ() throws TransformerException {
@@ -243,7 +275,7 @@ public class StackTest {
     private void pollRequests(final String path) throws InterruptedException, AuthenticationException, IOException {
         Instant start = getCurrentTime();
         Instant expired = start.plus(waitTime, ChronoUnit.SECONDS);
-
+        response = null;
         System.out.println("Asleep");
         while (!isSuccessfulResponse() && expired.isAfter(getCurrentTime())) {
             sendRequest(path);
