@@ -1,0 +1,72 @@
+package com.marksandspencer.extractor.domain.persistence.referencedata;
+
+import org.apache.commons.lang3.builder.EqualsBuilder;
+import org.apache.commons.lang3.builder.HashCodeBuilder;
+import org.apache.commons.lang3.builder.ToStringBuilder;
+
+import java.util.List;
+
+public class Colour {
+
+	private String code;
+
+	private List<ColourDescription> descriptions;
+
+	public Colour() {
+	}
+
+	public Colour(final String code, final List<ColourDescription> descriptions) {
+		this.code = code;
+		this.descriptions = descriptions;
+	}
+
+	public String getCode() {
+		return code;
+	}
+
+	public void setCode(final String code) {
+		this.code = code;
+	}
+
+	public List<ColourDescription> getDescriptions() {
+		return descriptions;
+	}
+
+	public void setDescriptions(final List<ColourDescription> descriptions) {
+		this.descriptions = descriptions;
+	}
+
+	@Override
+	public boolean equals(final Object o) {
+		if (this == o) {
+			return true;
+		}
+
+		if (o == null || getClass() != o.getClass()) {
+			return false;
+		}
+
+		final Colour colour = (Colour) o;
+
+		return new EqualsBuilder()
+				.append(code, colour.code)
+				.append(descriptions, colour.descriptions)
+				.isEquals();
+	}
+
+	@Override
+	public int hashCode() {
+		return new HashCodeBuilder(17, 37)
+				.append(code)
+				.append(descriptions)
+				.toHashCode();
+	}
+
+	@Override
+	public String toString() {
+		return new ToStringBuilder(this)
+				.append("code", code)
+				.append("descriptions", descriptions)
+				.toString();
+	}
+}
