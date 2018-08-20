@@ -1,0 +1,194 @@
+product:
+  apiKey: DummyKey
+  endpoint: http://localhost
+security:
+  user.name: mfs
+  ignored: /metrics
+  azureConn: false
+spring.profiles.include: 'credentials'
+spring:
+  data:
+    mongodb:
+      host: localhost
+      port: 27017
+      database: regDB
+      collectionName: Product
+      productDeletedCollectionName: ProductDeleted
+      maxConnectionIdleTimeInMs: 1740000
+  aop:
+    # We want output names of classes rather than the name of the proxy class
+    proxy-target-class: true
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+logging:
+  level.root: ERROR
+logging.level.com.marksandspencer: debug
+kafka:
+  bootstrap-server: localhost:9092
+  timeout: 10000
+  topic: I0016
+  group: local_prodex_03
+  concurrency: 2
+  handler:
+    baseProductUrl: product-service-local.dev.platform.mnscorp.net
+
+eventhub:
+  sendEvents: true
+  statusChangeUpdateEvents: true
+  attributeChangeUpdateEvents: false
+  deleteEvents: true
+  sasKeyName: es
+  storageAccountName: es-dev-eventhub
+  nameSpaceName: es-eventhub
+  eventHubName: es-eventhub
+
+mq:
+  host1: dev-eun-mqqm-es-pip-0001.northeurope.cloudapp.azure.com
+  host2: dev-eun-mqqm-es-pip-0002.northeurope.cloudapp.azure.com
+  port: 9414
+  queue: MS_AZ.SAP_REF_DATA_I022.ERQ
+  queue-manager1: AZMQES01
+  queue-manager2: AZMQES02
+  channel: CONNECT.SVRCONN
+  username: admin
+  receive-timeout: 10000
+
+parser:
+  I0016:
+    itemIdHierarchyLevel: "08"
+server:
+  port: 8080
+
+---
+spring:
+  profiles: test
+  data:
+    mongodb:
+      port: 27077
+  artemis:
+    mode: embedded
+  mongodb:
+    embedded:
+      features: ONLY_WITH_SSL,sync_delay,no_http_interface_arg
+      version: 3.6.4
+
+---
+spring:
+  profiles: acceptanceTest
+  data:
+    mongodb:
+      port: 27017
+  artemis:
+    mode: embedded
+  mongodb:
+    embedded:
+      features: ONLY_WITH_SSL,sync_delay,no_http_interface_arg
+      version: 3.6.4
+
+mq:
+  host1: localhost
+  port: 1414
+  queue: LQ1
+  queue-manager1: QM1
+  channel: CONNECT.SVRCONN
+  username: admin
+  receive-timeout: 10000
+
+---
+spring:
+  profiles: stage
+  data:
+    mongodb:
+      host: dev-es-azure-eun-0002-shard-00-00-o2trl.azure.mongodb.net
+      port: 27017
+      username: botman
+      database: stage-es-0001
+      authentication-database: admin
+      collectionName: Product_v3_08
+      productDeletedCollectionName: ProductDeleted_02
+security:
+  azureConn: true
+
+
+kafka:
+  bootstrap-server: dev-eun-kafka-pip-0001.northeurope.cloudapp.azure.com:9092, dev-eun-kafka-pip-0002.northeurope.cloudapp.azure.com:9092, dev-eun-kafka-pip-0003.northeurope.cloudapp.azure.com:9092
+  timeout: 10000
+  topic: I0016
+  group: stage_productextractor_12
+  concurrency: 2
+  handler:
+    baseProductUrl: product-service-stage.dev.platform.mnscorp.net
+
+mq:
+  host1: dev-eun-mqqm-es-pip-0001.northeurope.cloudapp.azure.com
+  host2: dev-eun-mqqm-es-pip-0002.northeurope.cloudapp.azure.com
+  queue-manager1: AZMQES01
+  queue-manager2: AZMQES02
+  port: 9414
+  queue: MS_AZ.SAP_REF_DATA_I022.STAGE.ERQ
+---
+spring:
+  profiles: dev
+  data:
+    mongodb:
+      host: dev-es-azure-eun-0001-shard-00-00-o2trl.azure.mongodb.net
+      port: 27017
+      username: botman
+      database: dev-es-0001
+      authentication-database: admin
+      collectionName: Product_v3_03
+      productDeletedCollectionName: ProductDeleted_01
+
+security:
+  azureConn: true
+
+kafka:
+  bootstrap-server: dev-eun-kafka-pip-0001.northeurope.cloudapp.azure.com:9092, dev-eun-kafka-pip-0002.northeurope.cloudapp.azure.com:9092, dev-eun-kafka-pip-0003.northeurope.cloudapp.azure.com:9092
+  timeout: 10000
+  topic: I0016_dev
+  group: dev_productextractor_07
+  concurrency: 2
+  handler:
+    baseProductUrl: product-service.dev.platform.mnscorp.net
+
+mq:
+  host1: dev-eun-mqqm-es-pip-0001.northeurope.cloudapp.azure.com
+  host2: dev-eun-mqqm-es-pip-0002.northeurope.cloudapp.azure.com
+  queue-manager1: AZMQES01
+  queue-manager2: AZMQES02
+  port: 9414
+  queue: MS_AZ.SAP_REF_DATA_I022.ERQ
+---
+spring:
+  profiles: prod
+  data:
+    mongodb:
+      host: prod-es-azure-eun-0001-shard-00-00-ycaky.azure.mongodb.net
+      port: 27017
+      username: botman
+      database: prod-es-0001
+      authentication-database: admin
+      #collectionName to be removed from application.yml. It's passed as javaopts in helm vales and will override this. Please change in Helm.
+      collectionName: Product_06
+      productDeletedCollectionName: ProductDeleted_02
+
+security:
+  azureConn: true
+
+kafka:
+  bootstrap-server: prod-eun-kafka-cls-pip-0001.northeurope.cloudapp.azure.com:9092,prod-eun-kafka-cls-pip-0002.northeurope.cloudapp.azure.com:9092,prod-eun-kafka-cls-pip-0003.northeurope.cloudapp.azure.com:9092
+  timeout: 10000
+  #Topic & Group to be removed from application.yml. It's passed as javaopts in helm vales and will override this. Please change in Helm.
+  topic: I0016
+  group: prod_product_08
+  concurrency: 2
+  handler:
+    baseProductUrl: product-service.prod.services.mnscorp.net
+
+mq:
+  host1: prod-eun-mqqm-es-pip-0001.northeurope.cloudapp.azure.com
+  queue-manager1: AZMQES01
+  port: 9414
+  queue: MS_AZ.SAP_REF_DATA_I022.ERQ
+---

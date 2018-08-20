@@ -10,3 +10,5 @@ include 'webservice-meta'
 //include 'soapui'
 //include 'jmeter'
 rootProject.name = "product-service"
+include 'extractor-live-status'
+
