@@ -1,0 +1,177 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ns0:MnSDocument xmlns:ns0="marksspencer.com/is/2009/schemas/envelope/">
+    <ns0:Header>
+        <MessageId>55A1B3ACC8B913C0E10080000A9020E8</MessageId>
+        <CreatedTimestamp>2015-07-15T06:26:01</CreatedTimestamp>
+        <SourceApplicationName>SAP</SourceApplicationName>
+        <InterfaceId>I022</InterfaceId>
+        <InterfaceName>LookupData</InterfaceName>
+        <PayloadName>ZNCHRMAS01</PayloadName>
+        <BatchMessageCount>1</BatchMessageCount>
+        <BatchRecordCount>1</BatchRecordCount>
+    </ns0:Header>
+    <ns0:Payload>
+        <ns0:ZMDB_NCHRMAS01>
+            <IDOC BEGIN="1">
+                <EDI_DC40 SEGMENT="1">
+                    <TABNAM>EDI_DC40</TABNAM>
+                    <MANDT>400</MANDT>
+                    <DOCNUM>0000000010958428</DOCNUM>
+                    <DOCREL>731</DOCREL>
+                    <STATUS>30</STATUS>
+                    <DIRECT>1</DIRECT>
+                    <OUTMOD>4</OUTMOD>
+                    <IDOCTYP>ZMDB_NCHRMAS01</IDOCTYP>
+                    <CIMTYP>ZMDE_NCHRMAS01</CIMTYP>
+                    <MESTYP>ZMDB_NCHRMAS01</MESTYP>
+                    <MESCOD>Z00</MESCOD>
+                    <SNDPOR>SAPFCI</SNDPOR>
+                    <SNDPRT>LS</SNDPRT>
+                    <SNDPRN>FCICLNT400</SNDPRN>
+                    <RCVPOR>FXICLNT470</RCVPOR>
+                    <RCVPRT>LS</RCVPRT>
+                    <RCVPRN>FXICLNT470</RCVPRN>
+                    <RCVLAD>00000000000237;000001/000001</RCVLAD>
+                    <CREDAT>20150715</CREDAT>
+                    <CRETIM>061805</CRETIM>
+                    <SERIAL>20150715061804</SERIAL>
+                </EDI_DC40>
+                <Z1MD_CABNM SEGMENT="1">
+                    <ATNAM>ZCOLOUR</ATNAM>
+                    <CHARTYP>0</CHARTYP>
+                    <ATFOR>CHAR</ATFOR>
+                    <ANZST>18</ANZST>
+                    <ANZDZ>0</ANZDZ>
+                    <ATEIN>X</ATEIN>
+                    <ATDIM>0</ATDIM>
+                    <ATSON>X</ATSON>
+                    <ATDEX>0</ATDEX>
+                    <ANAME>B5029330</ANAME>
+                    <ADATU>20100116</ADATU>
+                    <VNAME>P9121160</VNAME>
+                    <VDATU>20150430</VDATU>
+                    <ATMST>1</ATMST>
+                    <DATUV>00000000</DATUV>
+                    <REF_TABLE>WRF_CHECK_CHAR_VAL</REF_TABLE>
+                    <Z1MD_W1RFNOD SEGMENT="1">
+                        <APP_ID>02</APP_ID>
+                        <HIER_ID>0T</HIER_ID>
+                        <NODE_ID>000031</NODE_ID>
+                        <NODE_LEVEL>02</NODE_LEVEL>
+                        <NODE_NAME>31</NODE_NAME>
+                        <PARENT_NODE_ID>000001</PARENT_NODE_ID>
+                        <CREATOR>P1204926</CREATOR>
+                        <CREATE_DATE>20100120</CREATE_DATE>
+                        <MODIFIER>P1204926</MODIFIER>
+                        <FLAG_END_NODE>X</FLAG_END_NODE>
+                        <TIMESTAMP>20100120174306</TIMESTAMP>
+                        <Z1MD_W1RFNODT SEGMENT="1">
+                            <APP_ID>02</APP_ID>
+                            <HIER_ID>0T</HIER_ID>
+                            <NODE_ID>000031</NODE_ID>
+                            <SPRAS>E</SPRAS>
+                            <NODE_DESC>LILAC DARK</NODE_DESC>
+                        </Z1MD_W1RFNODT>
+                        <Z1MD_W1RFOBJ SEGMENT="1">
+                            <OBJ_NAME>BU</OBJ_NAME>
+                            <Z1MD_W1RFOBJT SEGMENT="1">
+                                <APP_ID>02</APP_ID>
+                                <HIER_ID>0T</HIER_ID>
+                                <NODE_ID>000031</NODE_ID>
+                                <OBJ_ID>000583</OBJ_ID>
+                                <SPRAS>E</SPRAS>
+                                <OBJ_DESC>DARK LAVENDER</OBJ_DESC>
+                            </Z1MD_W1RFOBJT>
+                        </Z1MD_W1RFOBJ>
+                        <Z1MD_W1RFOBJ SEGMENT="1">
+                            <OBJ_NAME>G3</OBJ_NAME>
+                            <Z1MD_W1RFOBJT SEGMENT="1">
+                                <APP_ID>02</APP_ID>
+                                <HIER_ID>0T</HIER_ID>
+                                <NODE_ID>000031</NODE_ID>
+                                <OBJ_ID>000584</OBJ_ID>
+                                <SPRAS>E</SPRAS>
+                                <OBJ_DESC>DARK LILAC</OBJ_DESC>
+                            </Z1MD_W1RFOBJT>
+                        </Z1MD_W1RFOBJ>
+                    </Z1MD_W1RFNOD>
+                    <Z1MD_W1RFNOD SEGMENT="1">
+                        <APP_ID>02</APP_ID>
+                        <HIER_ID>0T</HIER_ID>
+                        <NODE_ID>000002</NODE_ID>
+                        <NODE_LEVEL>02</NODE_LEVEL>
+                        <NODE_NAME>01</NODE_NAME>
+                        <PARENT_NODE_ID>000001</PARENT_NODE_ID>
+                        <CREATOR>P1204926</CREATOR>
+                        <CREATE_DATE>20100120</CREATE_DATE>
+                        <MODIFIER>P1204926</MODIFIER>
+                        <FLAG_END_NODE>X</FLAG_END_NODE>
+                        <TIMESTAMP>20100120174306</TIMESTAMP>
+                        <Z1MD_W1RFNODT SEGMENT="1">
+                            <APP_ID>02</APP_ID>
+                            <HIER_ID>0T</HIER_ID>
+                            <NODE_ID>000002</NODE_ID>
+                            <SPRAS>E</SPRAS>
+                            <NODE_DESC>AQUA DARK</NODE_DESC>
+                        </Z1MD_W1RFNODT>
+                        <Z1MD_W1RFOBJ SEGMENT="1">
+                            <OBJ_NAME>H3</OBJ_NAME>
+                            <Z1MD_W1RFOBJT SEGMENT="1">
+                                <APP_ID>02</APP_ID>
+                                <HIER_ID>0T</HIER_ID>
+                                <NODE_ID>000002</NODE_ID>
+                                <OBJ_ID>000001</OBJ_ID>
+                                <SPRAS>E</SPRAS>
+                                <OBJ_DESC>DARK TURQUOISE</OBJ_DESC>
+                            </Z1MD_W1RFOBJT>
+                        </Z1MD_W1RFOBJ>
+                        <Z1MD_W1RFOBJ SEGMENT="1">
+                            <OBJ_NAME>JG</OBJ_NAME>
+                            <Z1MD_W1RFOBJT SEGMENT="1">
+                                <APP_ID>02</APP_ID>
+                                <HIER_ID>0T</HIER_ID>
+                                <NODE_ID>000002</NODE_ID>
+                                <OBJ_ID>000002</OBJ_ID>
+                                <SPRAS>E</SPRAS>
+                                <OBJ_DESC>DARK AQUA</OBJ_DESC>
+                            </Z1MD_W1RFOBJT>
+                        </Z1MD_W1RFOBJ>
+                        <Z1MD_W1RFOBJ SEGMENT="1">
+                            <OBJ_NAME>UP</OBJ_NAME>
+                            <Z1MD_W1RFOBJT SEGMENT="1">
+                                <APP_ID>02</APP_ID>
+                                <HIER_ID>0T</HIER_ID>
+                                <NODE_ID>000002</NODE_ID>
+                                <OBJ_ID>000003</OBJ_ID>
+                                <SPRAS>E</SPRAS>
+                                <OBJ_DESC>DARK KINGFISHER</OBJ_DESC>
+                            </Z1MD_W1RFOBJT>
+                        </Z1MD_W1RFOBJ>
+                    </Z1MD_W1RFNOD>
+                    <Z1MD_W1RFNOD SEGMENT="1">
+                        <APP_ID>02</APP_ID>
+                        <HIER_ID>0T</HIER_ID>
+                        <NODE_ID>000001</NODE_ID>
+                        <NODE_LEVEL>01</NODE_LEVEL>
+                        <NODE_NAME>ZCOLOUR</NODE_NAME>
+                        <PARENT_NODE_ID>000000</PARENT_NODE_ID>
+                        <CREATOR>P1241179</CREATOR>
+                        <CREATE_DATE>20100120</CREATE_DATE>
+                        <MODIFIER>P1204926</MODIFIER>
+                        <FLAG_CONT_USED>X</FLAG_CONT_USED>
+                        <TIMESTAMP>20100120174304</TIMESTAMP>
+                        <VALID_FROM>20100120</VALID_FROM>
+                        <VALID_TO>99991231</VALID_TO>
+                        <Z1MD_W1RFNODT SEGMENT="1">
+                            <APP_ID>02</APP_ID>
+                            <HIER_ID>0T</HIER_ID>
+                            <NODE_ID>000001</NODE_ID>
+                            <SPRAS>E</SPRAS>
+                            <NODE_DESC>Legacy Primary Colour Testing &quot;Cycle 2&quot;</NODE_DESC>
+                        </Z1MD_W1RFNODT>
+                    </Z1MD_W1RFNOD>
+                </Z1MD_CABNM>
+            </IDOC>
+        </ns0:ZMDB_NCHRMAS01>
+    </ns0:Payload>
+</ns0:MnSDocument>
