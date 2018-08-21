@@ -1,13 +1,22 @@
 package com.marksandspencer.extractor.referencedata.persistence;
 
 
+import com.marksandspencer.extractor.domain.persistence.referencedata.Colour;
+import com.marksandspencer.extractor.domain.persistence.referencedata.ColourDescription;
 import com.marksandspencer.extractor.domain.persistence.referencedata.ColourGroup;
+import com.marksandspencer.extractor.factory.ProductFactory;
 import com.marksandspencer.extractor.referencedata.AbstractReferenceDataAcceptanceTest;
 import com.marksandspencer.extractor.repository.referencedata.ColourRepository;
 import org.junit.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.autoconfigure.EnableAutoConfiguration;
 import org.springframework.data.mongodb.repository.MongoRepository;
+
+import java.util.Arrays;
+
+import static junit.framework.TestCase.assertNotNull;
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertTrue;
 
 @EnableAutoConfiguration
 public class ColoursPersistenceAcceptanceTest extends AbstractReferenceDataAcceptanceTest<ColourGroup> {
@@ -61,6 +70,13 @@ public class ColoursPersistenceAcceptanceTest extends AbstractReferenceDataAccep
 
     private static final String RESULT_COLOUR_DESCRIPTION_REMOVED = "referencedata/persistence/colour/results/result-colour-description-removed.json";
 
+    private final String PRODUCT_REFERENCEDATA_COLOUR = ProductFactory.getI022Message_colourCompleteMessage();
+
+    private  final String i0022Message_colourOutOfSequenceMessage = "referencedata/persistence/colour/messages/I0022_colourOutOfSequence.xml";
+    ;
+
+
+
     @Autowired
     private ColourRepository colourRepository;
 
@@ -97,6 +113,40 @@ public class ColoursPersistenceAcceptanceTest extends AbstractReferenceDataAccep
         assertNoReferenceDataSaved();
 
         stopResendingErroredMqMessages();
+    }
+
+    @Test
+    public void shouldNotProcessMessageThatIsOlderThanProductReferenceDataRecordInDb() throws Exception {
+        insertNewColourReferenceData();
+        sendOutOfSequenceMessageAndAssertNoUpdate();
+    }
+
+    public void insertNewColourReferenceData() throws Exception {
+        assertEquals(0, colourRepository.count());
+
+        jmsTemplate.convertAndSend(queue, PRODUCT_REFERENCEDATA_COLOUR);
+        waitForCompletion(5000);
+
+        System.out.println("colourRepository.count()------" + colourRepository.count());
+        assertEquals(2, colourRepository.count());
+
+        ColourGroup colourGroup = colourRepository.findOne("000031");
+        assertTrue(colourGroup.getColours().contains(new Colour("G3", Arrays.asList(new ColourDescription("EN", "DARK LILAC", "000584")))));
+    }
+
+    public void sendOutOfSequenceMessageAndAssertNoUpdate() throws Exception {
+        jmsTemplate.convertAndSend(queue, i0022Message_colourOutOfSequenceMessage);
+        waitForCompletion(5000);
+
+        assertEquals(2, colourRepository.count());
+
+        ColourGroup colourGroup1 = colourRepository.findOne("000031");
+        assertNotNull(colourGroup1);
+        ColourGroup colourGroup2 = colourRepository.findOne("000002");
+        assertNotNull(colourGroup1);
+        ColourGroup colourGroup3 = colourRepository.findOne("000001");
+        assertNotNull(colourGroup1);
+
     }
 
     @Test

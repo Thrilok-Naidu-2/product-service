@@ -2,12 +2,18 @@ package com.marksandspencer.extractor.referencedata.persistence;
 
 
 import com.marksandspencer.extractor.domain.persistence.referencedata.PrimarySizeCategory;
+import com.marksandspencer.extractor.domain.persistence.referencedata.SizeCategoryDescription;
+import com.marksandspencer.extractor.factory.ProductFactory;
 import com.marksandspencer.extractor.referencedata.AbstractReferenceDataAcceptanceTest;
 import com.marksandspencer.extractor.repository.referencedata.PrimarySizeRepository;
 import org.junit.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.autoconfigure.EnableAutoConfiguration;
 import org.springframework.data.mongodb.repository.MongoRepository;
+
+import static junit.framework.TestCase.assertNotNull;
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertTrue;
 
 @EnableAutoConfiguration
 public class PrimarySizesPersistenceAcceptanceTest extends AbstractReferenceDataAcceptanceTest<PrimarySizeCategory> {
@@ -60,6 +66,11 @@ public class PrimarySizesPersistenceAcceptanceTest extends AbstractReferenceData
     private static final String RESULT_PRIMARY_SIZE_DESCRIPTION_CHANGED = "referencedata/persistence/size/primary/results/result-primary-size-description-changed.json";
 
     private static final String RESULT_PRIMARY_SIZE_DESCRIPTION_ADDED = "referencedata/persistence/size/primary/results/result-primary-size-description-added.json";
+
+    private final String PRODUCT_REFERENCEDATA_PRIMARYSIZE = ProductFactory.getI022Message_primarySizeCompleteMessage();
+
+    private static final String i0022Message_primarySizeOutOfSequenceMessage = "referencedata/persistence/size/primary/messages/I0022_primarySizeOutOfSequence.xml";
+
 
     @Autowired
     private PrimarySizeRepository primarySizeRepository;
@@ -233,6 +244,40 @@ public class PrimarySizesPersistenceAcceptanceTest extends AbstractReferenceData
 
         sendAndAssertDefaultMessage();
 	}
+
+    @Test
+    public void shouldNotProcessMessageThatIsOlderThanProductReferenceDataRecordInDb() throws Exception {
+        insertNewPrimarySizeReferenceData();
+        sendOutOfSequenceMessageAndAssertNoUpdate();
+    }
+
+    public void insertNewPrimarySizeReferenceData() throws Exception {
+        assertEquals(0, primarySizeRepository.count());
+
+        jmsTemplate.convertAndSend(queue, PRODUCT_REFERENCEDATA_PRIMARYSIZE);
+        waitForCompletion(5000);
+
+        System.out.println("primarySizeRepository.count()-------" + primarySizeRepository.count());
+        assertEquals(2, primarySizeRepository.count());
+
+        PrimarySizeCategory primarySizeCategory = primarySizeRepository.findOne("PS0016");
+        assertTrue(primarySizeCategory.getCategoryDescriptions().contains(new SizeCategoryDescription("EN", "HW Beauty & Toiletries")));
+
+    }
+
+    public void sendOutOfSequenceMessageAndAssertNoUpdate() throws Exception {
+
+        jmsTemplate.convertAndSend(queue, i0022Message_primarySizeOutOfSequenceMessage);
+
+        waitForCompletion(5000);
+
+        assertEquals(2, primarySizeRepository.count());
+
+        PrimarySizeCategory primarySizeCategory1 = primarySizeRepository.findOne("PS0016");
+        assertNotNull(primarySizeCategory1);
+        PrimarySizeCategory primarySizeCategory2 = primarySizeRepository.findOne("PS0003");
+        assertNotNull(primarySizeCategory2);
+    }
 
 }
 
