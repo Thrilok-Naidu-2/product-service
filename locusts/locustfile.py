@@ -23,8 +23,7 @@ class WebTests(TaskSet):
     def on_start(self):
         self.product_listing()
 
-
-    @task(1)
+    @task(3)
     def product_listing(self):
         response = lib.get_http_request(self.client, url="/api/products/v1/listing")
         if productIds.__len__() is 0:
@@ -32,7 +31,10 @@ class WebTests(TaskSet):
             for i in range(parsed_response["products"]["listing"]["size"]):
                 productIds.append(parsed_response["products"]["listing"]["content"][i]["productId"])
                 productDescriptions.append(parsed_response["products"]["listing"]["content"][i]["productDescriptions"][0]["textDesc"])
-                barcodes.append(parsed_response["products"]["listing"]["content"][i]["barcodes"]["UPC"])
+                try:
+                    barcodes.append(parsed_response["products"]["listing"]["content"][i]["barcodes"]["UPC"])
+                except KeyError:
+                    pass
                 try:
                     strokeNumbers.append(parsed_response["products"]["listing"]["content"][i]["strokeNumber"])
                 except KeyError:
@@ -53,13 +55,13 @@ class WebTests(TaskSet):
 
     @task(2)
     def product_by_barcode(self):
-        lib.get_http_request(self.client, url="/api/products/v1/details", params={"barcode": random.choice(barcodes)}, name="/api/locations/v1/search?barcode=[barcode]")
+        lib.get_http_request(self.client, url="/api/products/v1/details", params={"barcode": random.choice(barcodes)}, name="/api/products/v1/search?barcode=[barcode]")
 
-    @task(2)
+    @task(7)
     def product_details_post_ids(self):
         lib.post_http_request(self.client, url="/api/products/v1/ids", data=json.dumps({"productId": productIds}))
 
-    @task(2)
+    @task(9)
     def product_details_post_barcodes(self):
         lib.post_http_request(self.client, url="/api/products/v1/details/barcodes", data=json.dumps({"barcodes": barcodes}))
 
@@ -71,9 +73,8 @@ class WebTests(TaskSet):
     def product_details_post_strokes(self):
         lib.post_http_request(self.client, url="/api/products/v1/listing/strokes", data=json.dumps({"strokeNumber": strokeNumbers}))
 
-    @task(2)
+    @task(12)
     def product_search_name(self):
-        print(productDescriptions)
         lib.get_http_request(self.client, url="/api/products/v1/search", params={"productId": random.choice(productIds)}, name="/api/products/v1/search?productId=[productId]")
 
 class WebsiteUser(HttpLocust):
