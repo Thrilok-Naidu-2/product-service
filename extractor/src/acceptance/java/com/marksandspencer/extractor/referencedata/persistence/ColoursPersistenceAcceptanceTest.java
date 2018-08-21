@@ -138,12 +138,9 @@ public class ColoursPersistenceAcceptanceTest extends AbstractReferenceDataAccep
         assertEquals(2, colourRepository.count());
 
         ColourGroup colourGroup1 = colourRepository.findOne("000031");
-        assertNotNull(colourGroup1);
+        assertTrue(colourGroup1.getGroupDescriptions().get(0).getDescription().equals("LILAC DARK"));
         ColourGroup colourGroup2 = colourRepository.findOne("000002");
-        assertNotNull(colourGroup1);
-        ColourGroup colourGroup3 = colourRepository.findOne("000001");
-        assertNotNull(colourGroup1);
-
+        assertNotNull(colourGroup2);
     }
 
     @Test

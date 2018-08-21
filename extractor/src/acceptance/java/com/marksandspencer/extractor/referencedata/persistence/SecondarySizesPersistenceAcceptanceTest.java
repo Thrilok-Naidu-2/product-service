@@ -273,8 +273,9 @@ public class SecondarySizesPersistenceAcceptanceTest extends AbstractReferenceDa
 
         assertEquals(2, secondarySizeRepository.count());
 
-        SecondarySizeCategory secondarySizeCategory1 = secondarySizeRepository.findOne("PS0003");
-        assertNotNull(secondarySizeCategory1);
+        SecondarySizeCategory secondarySizeCategory = secondarySizeRepository.findOne("PS0003");
+        assertTrue(secondarySizeCategory.getCategoryDescriptions().get(0).getDescription().equals("HW Bed Linen"));
+
         SecondarySizeCategory secondarySizeCategory2 = secondarySizeRepository.findOne("PS0016");
         assertNotNull(secondarySizeCategory2);
     }

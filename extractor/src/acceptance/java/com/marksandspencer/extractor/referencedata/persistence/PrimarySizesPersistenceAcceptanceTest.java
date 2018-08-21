@@ -272,10 +272,11 @@ public class PrimarySizesPersistenceAcceptanceTest extends AbstractReferenceData
 
         assertEquals(2, primarySizeRepository.count());
 
-        PrimarySizeCategory primarySizeCategory1 = primarySizeRepository.findOne("PS0016");
+        PrimarySizeCategory primarySizeCategory = primarySizeRepository.findOne("PS0016");
+        assertTrue(primarySizeCategory.getCategoryDescriptions().get(0).getDescription().equals("HW Beauty & Toiletries"));
+
+        PrimarySizeCategory primarySizeCategory1 = primarySizeRepository.findOne("PS0003");
         assertNotNull(primarySizeCategory1);
-        PrimarySizeCategory primarySizeCategory2 = primarySizeRepository.findOne("PS0003");
-        assertNotNull(primarySizeCategory2);
     }
 
 }
