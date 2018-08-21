@@ -232,7 +232,7 @@ public class StackTest {
 
     private void restoreReferenceData(String collectionName) {
 
-        final String backupCollectionName = collectionName + BACKUP_COLLECTION_NAME_SUFFIX;
+        final String backupCollectionName = getBackupCollectionName(collectionName);
 
         mongoTemplate.getCollection(backupCollectionName)
                 .aggregate(Collections.singletonList(new BasicDBObject("$out", collectionName)));
@@ -242,12 +242,16 @@ public class StackTest {
 
     private void backupAndClearReferenceData(String collectionName) {
 
-        final String backupCollectionName = collectionName + BACKUP_COLLECTION_NAME_SUFFIX;
+        final String backupCollectionName = getBackupCollectionName(collectionName);
 
         mongoTemplate.getCollection(collectionName)
                 .aggregate(Collections.singletonList(new BasicDBObject("$out", backupCollectionName)));
 
         mongoTemplate.remove(new Query(), collectionName);
+    }
+
+    private String getBackupCollectionName(String collectionName) {
+        return collectionName + BACKUP_COLLECTION_NAME_SUFFIX;
     }
 
     private void sendToI022MQ() throws TransformerException {
