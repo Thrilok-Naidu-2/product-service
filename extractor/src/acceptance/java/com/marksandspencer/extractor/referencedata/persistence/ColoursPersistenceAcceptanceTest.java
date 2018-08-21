@@ -5,6 +5,7 @@ import com.marksandspencer.extractor.domain.persistence.referencedata.Colour;
 import com.marksandspencer.extractor.domain.persistence.referencedata.ColourDescription;
 import com.marksandspencer.extractor.domain.persistence.referencedata.ColourGroup;
 import com.marksandspencer.extractor.factory.ProductFactory;
+import com.marksandspencer.extractor.factory.ProductReferenceDataFactory;
 import com.marksandspencer.extractor.referencedata.AbstractReferenceDataAcceptanceTest;
 import com.marksandspencer.extractor.repository.referencedata.ColourRepository;
 import org.junit.Test;
@@ -70,9 +71,9 @@ public class ColoursPersistenceAcceptanceTest extends AbstractReferenceDataAccep
 
     private static final String RESULT_COLOUR_DESCRIPTION_REMOVED = "referencedata/persistence/colour/results/result-colour-description-removed.json";
 
-    private final String colourReferenceData = ProductFactory.getI022Message_colourCompleteMessage();
+    private final String colourReferenceData = ProductReferenceDataFactory.getI022Message_colourCompleteMessage();
 
-    private  final String colourOutOfSequence = "referencedata/persistence/colour/messages/I0022_colourOutOfSequence.xml";
+    private final String colourOutOfSequence = "referencedata/persistence/colour/messages/I0022_colourOutOfSequence.xml";
 
 
     @Autowired

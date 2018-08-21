@@ -4,6 +4,7 @@ package com.marksandspencer.extractor.referencedata.persistence;
 import com.marksandspencer.extractor.domain.persistence.referencedata.PrimarySizeCategory;
 import com.marksandspencer.extractor.domain.persistence.referencedata.SizeCategoryDescription;
 import com.marksandspencer.extractor.factory.ProductFactory;
+import com.marksandspencer.extractor.factory.ProductReferenceDataFactory;
 import com.marksandspencer.extractor.referencedata.AbstractReferenceDataAcceptanceTest;
 import com.marksandspencer.extractor.repository.referencedata.PrimarySizeRepository;
 import org.junit.Test;
@@ -46,7 +47,6 @@ public class PrimarySizesPersistenceAcceptanceTest extends AbstractReferenceData
 
     private static final String I0022_PRIMARY_SIZE_DESCRIPTION_ADDED = "referencedata/persistence/size/primary/messages/I022-primary-size-description-added.xml";
 
-
     private static final String RESULT_PRIMARY_SIZE_DEFAULT = "referencedata/persistence/size/primary/results/result-primary-size-default.json";
 
     private static final String RESULT_PRIMARY_SIZE_CATEGORY_ADDED = "referencedata/persistence/size/primary/results/result-primary-size-category-added.json";
@@ -67,9 +67,12 @@ public class PrimarySizesPersistenceAcceptanceTest extends AbstractReferenceData
 
     private static final String RESULT_PRIMARY_SIZE_DESCRIPTION_ADDED = "referencedata/persistence/size/primary/results/result-primary-size-description-added.json";
 
-    private final String primarySizeReferenceData = ProductFactory.getI022Message_primarySizeCompleteMessage();
+    private final String primarySizeReferenceData = ProductReferenceDataFactory.getI022Message_primarySizeCompleteMessage();
 
     private static final String primarySizeOutOfSequence = "referencedata/persistence/size/primary/messages/I0022_primarySizeOutOfSequence.xml";
+
+    private static final String i0022Message_colour_insertMessage = "referencedata/persistence/colour/messages/I0022-colour-default.xml";
+
 
 
     @Autowired

@@ -16,13 +16,6 @@ public class ProductFactory {
 
     private static final String productFileName_changed = "sample-product-updated.xml";
 
-    private static final String i0022Message_colour_insertMessage = "referencedata/persistence/colour/messages/I0022-colour.xml";
-
-    private static final String i0022Message_primarySize_insertMessage = "referencedata/persistence/size/primary/messages/I022-primary-size.xml";
-
-    private static final String i0022Message_secondarySize_insertMessage = "referencedata/persistence/size/secondary/messages/I022-secondary-size.xml";
-
-
     public static String getI0016Message_SingleArticle_001() {
         return  FileUtils.readFile(productFileName);
 
@@ -75,18 +68,5 @@ public class ProductFactory {
         return product;
 
     }
-
-    public static String getI022Message_colourCompleteMessage() {
-        return  FileUtils.readFile(i0022Message_colour_insertMessage);
-    }
-
-    public static String getI022Message_primarySizeCompleteMessage() {
-        return  FileUtils.readFile(i0022Message_primarySize_insertMessage);
-    }
-
-    public static String getI022Message_secondarySizeCompleteMessage() {
-        return  FileUtils.readFile(i0022Message_secondarySize_insertMessage);
-    }
-
 
 }

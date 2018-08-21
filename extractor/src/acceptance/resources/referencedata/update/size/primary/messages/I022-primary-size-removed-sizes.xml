@@ -6,7 +6,7 @@
         <SourceApplicationName>SAP</SourceApplicationName>
         <InterfaceId>I022</InterfaceId>
         <InterfaceName>LookupData</InterfaceName>
-        <PayloadName>ZNCHRMAS01</PayloadName>s
+        <PayloadName>ZNCHRMAS01</PayloadName>
         <BatchMessageCount>1</BatchMessageCount>
         <BatchRecordCount>24</BatchRecordCount>
     </ns0:Header>
