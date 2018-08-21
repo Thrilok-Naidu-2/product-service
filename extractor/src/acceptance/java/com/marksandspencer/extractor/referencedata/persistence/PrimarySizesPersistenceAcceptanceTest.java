@@ -67,9 +67,9 @@ public class PrimarySizesPersistenceAcceptanceTest extends AbstractReferenceData
 
     private static final String RESULT_PRIMARY_SIZE_DESCRIPTION_ADDED = "referencedata/persistence/size/primary/results/result-primary-size-description-added.json";
 
-    private final String PRODUCT_REFERENCEDATA_PRIMARYSIZE = ProductFactory.getI022Message_primarySizeCompleteMessage();
+    private final String primarySizeReferenceData = ProductFactory.getI022Message_primarySizeCompleteMessage();
 
-    private static final String i0022Message_primarySizeOutOfSequenceMessage = "referencedata/persistence/size/primary/messages/I0022_primarySizeOutOfSequence.xml";
+    private static final String primarySizeOutOfSequence = "referencedata/persistence/size/primary/messages/I0022_primarySizeOutOfSequence.xml";
 
 
     @Autowired
@@ -254,10 +254,9 @@ public class PrimarySizesPersistenceAcceptanceTest extends AbstractReferenceData
     public void insertNewPrimarySizeReferenceData() throws Exception {
         assertEquals(0, primarySizeRepository.count());
 
-        jmsTemplate.convertAndSend(queue, PRODUCT_REFERENCEDATA_PRIMARYSIZE);
+        jmsTemplate.convertAndSend(queue, primarySizeReferenceData);
         waitForCompletion(5000);
 
-        System.out.println("primarySizeRepository.count()-------" + primarySizeRepository.count());
         assertEquals(2, primarySizeRepository.count());
 
         PrimarySizeCategory primarySizeCategory = primarySizeRepository.findOne("PS0016");
@@ -267,7 +266,7 @@ public class PrimarySizesPersistenceAcceptanceTest extends AbstractReferenceData
 
     public void sendOutOfSequenceMessageAndAssertNoUpdate() throws Exception {
 
-        jmsTemplate.convertAndSend(queue, i0022Message_primarySizeOutOfSequenceMessage);
+        jmsTemplate.convertAndSend(queue, primarySizeOutOfSequence);
 
         waitForCompletion(5000);
 

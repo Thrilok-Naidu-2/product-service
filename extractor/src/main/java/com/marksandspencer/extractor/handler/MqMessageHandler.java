@@ -46,11 +46,10 @@ public class MqMessageHandler {
 
     private boolean xmlMessageIsOlderOrSameAsInDatabase(final I0022Message i0022Message, final ProductReferenceData databaseRecord) {
 
-        // if xmlmessage is later than databaseRecord in database, result will be greater than 0
+        // if xmlmessage is later than or equal to databaseRecord in database, result will be greater than 0
         Instant instant = databaseRecord.getLastUpdatedSource();
 
         return  instant.isBefore(i0022MessageUtils.getMessageTimestamp(i0022Message)) || instant.equals(i0022MessageUtils.getMessageTimestamp(i0022Message));
-        //return ! instant.isAfter(i0022MessageUtils.getMessageTimestamp(i0022Message));
     }
 
     public ProductReferenceData getDatabaseRecord(I0022Message i0022Message) {

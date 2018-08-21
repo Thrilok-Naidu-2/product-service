@@ -43,7 +43,9 @@ public class I0022MessageProcessor {
 
 		if (mqMessageHandler.shouldProcess(i0022Message)) {
 			dataProcessor.processData(i0022Message);
-		}
+		} else {
+            logger.info("Message not most recent Ignoring");
+        }
 	}
 
 	private void setSapMessageMdc(I0022Message i0022Message) {

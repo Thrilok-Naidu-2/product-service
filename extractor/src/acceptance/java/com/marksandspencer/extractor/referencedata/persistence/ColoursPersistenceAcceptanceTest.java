@@ -70,11 +70,9 @@ public class ColoursPersistenceAcceptanceTest extends AbstractReferenceDataAccep
 
     private static final String RESULT_COLOUR_DESCRIPTION_REMOVED = "referencedata/persistence/colour/results/result-colour-description-removed.json";
 
-    private final String PRODUCT_REFERENCEDATA_COLOUR = ProductFactory.getI022Message_colourCompleteMessage();
+    private final String colourReferenceData = ProductFactory.getI022Message_colourCompleteMessage();
 
-    private  final String i0022Message_colourOutOfSequenceMessage = "referencedata/persistence/colour/messages/I0022_colourOutOfSequence.xml";
-    ;
-
+    private  final String colourOutOfSequence = "referencedata/persistence/colour/messages/I0022_colourOutOfSequence.xml";
 
 
     @Autowired
@@ -124,10 +122,9 @@ public class ColoursPersistenceAcceptanceTest extends AbstractReferenceDataAccep
     public void insertNewColourReferenceData() throws Exception {
         assertEquals(0, colourRepository.count());
 
-        jmsTemplate.convertAndSend(queue, PRODUCT_REFERENCEDATA_COLOUR);
+        jmsTemplate.convertAndSend(queue, colourReferenceData);
         waitForCompletion(5000);
 
-        System.out.println("colourRepository.count()------" + colourRepository.count());
         assertEquals(2, colourRepository.count());
 
         ColourGroup colourGroup = colourRepository.findOne("000031");
@@ -135,7 +132,7 @@ public class ColoursPersistenceAcceptanceTest extends AbstractReferenceDataAccep
     }
 
     public void sendOutOfSequenceMessageAndAssertNoUpdate() throws Exception {
-        jmsTemplate.convertAndSend(queue, i0022Message_colourOutOfSequenceMessage);
+        jmsTemplate.convertAndSend(queue, colourOutOfSequence);
         waitForCompletion(5000);
 
         assertEquals(2, colourRepository.count());

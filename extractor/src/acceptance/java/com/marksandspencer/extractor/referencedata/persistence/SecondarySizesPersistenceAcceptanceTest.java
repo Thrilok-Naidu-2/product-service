@@ -67,9 +67,9 @@ public class SecondarySizesPersistenceAcceptanceTest extends AbstractReferenceDa
 
     private static final String RESULT_SECONDARY_SIZE_DESCRIPTION_ADDED = "referencedata/persistence/size/secondary/results/result-secondary-size-description-added.json";
 
-    private final String PRODUCT_REFERENCEDATA_SECONDARYSIZE = ProductFactory.getI022Message_secondarySizeCompleteMessage();
+    private final String secondarySizeReferenceData = ProductFactory.getI022Message_secondarySizeCompleteMessage();
 
-    private static final String i0022Message_secondarySizeOutOfSequenceMessage = "referencedata/persistence/size/secondary/messages/I0022_secondarySizeOutOfSequence.xml";
+    private static final String secondarySizeOutOfSequence = "referencedata/persistence/size/secondary/messages/I0022_secondarySizeOutOfSequence.xml";
 
 
     @Autowired
@@ -254,12 +254,11 @@ public class SecondarySizesPersistenceAcceptanceTest extends AbstractReferenceDa
     public void insertNewSecondarySizeReferenceData() throws Exception {
         assertEquals(0, secondarySizeRepository.count());
 
-        jmsTemplate.convertAndSend(queue, PRODUCT_REFERENCEDATA_SECONDARYSIZE);
+        jmsTemplate.convertAndSend(queue, secondarySizeReferenceData);
         waitForCompletion(5000);
 
         assertEquals(2, secondarySizeRepository.count());
 
-        //check parent for product that will be updated in later test
         SecondarySizeCategory secondarySizeCategory = secondarySizeRepository.findOne("PS0003");
 
         assertTrue(secondarySizeCategory.getCategoryDescriptions().contains(new SizeCategoryDescription("EN", "HW Bed Linen")));
@@ -268,7 +267,7 @@ public class SecondarySizesPersistenceAcceptanceTest extends AbstractReferenceDa
 
     public void sendOutOfSequenceMessageAndAssertNoUpdate() throws Exception {
 
-        jmsTemplate.convertAndSend(queue, i0022Message_secondarySizeOutOfSequenceMessage);
+        jmsTemplate.convertAndSend(queue, secondarySizeOutOfSequence);
 
         waitForCompletion(5000);
 
