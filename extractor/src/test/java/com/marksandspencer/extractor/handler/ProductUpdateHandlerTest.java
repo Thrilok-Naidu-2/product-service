@@ -126,4 +126,11 @@ public class ProductUpdateHandlerTest {
 		verify(productRepository , never()).save(PRODUCT);
 	}
 
+	@Test
+	public void testHandlerIfProductIsMovedToStatus05AndKafkaEventIsEmitted() throws Exception {
+		setField(kafkaMessageSender, BASE_URL, URL);
+		productUpdateHandler.saveProduct(PRODUCT_UPDATED, PRODUCT);
+
+		verify(kafkaMessageSender, times(2)).sendMessage(anyObject());
+	}
 }

@@ -140,6 +140,8 @@ public class ProductLiveEvent implements Event {
 
 		private List<Version> version;
 
+		private Instant lastUpdatedSource;
+
 		public EventMessage() {
 		}
 
@@ -175,11 +177,20 @@ public class ProductLiveEvent implements Event {
 			this.version = version;
 		}
 
-		public EventMessage(final String productId, final String assortmentListType, final String status, final List<Version> version) {
+		public Instant getLastUpdatedSource() {
+			return lastUpdatedSource;
+		}
+
+		public void setLastUpdatedSource(final Instant lastUpdatedSource) {
+			this.lastUpdatedSource = lastUpdatedSource;
+		}
+
+		public EventMessage(final String productId, final String assortmentListType, final String status, final List<Version> version, final Instant lastUpdatedSource) {
 			this.productId = productId;
 			this.assortmentListType = assortmentListType;
 			this.status = status;
 			this.version = version;
+			this.lastUpdatedSource = lastUpdatedSource;
 		}
 
 		@Override
@@ -199,6 +210,7 @@ public class ProductLiveEvent implements Event {
 					.append(assortmentListType, that.assortmentListType)
 					.append(status, that.status)
 					.append(version, that.version)
+					.append(lastUpdatedSource, that.lastUpdatedSource)
 					.isEquals();
 		}
 
@@ -209,6 +221,7 @@ public class ProductLiveEvent implements Event {
 					.append(assortmentListType)
 					.append(status)
 					.append(version)
+					.append(lastUpdatedSource)
 					.toHashCode();
 		}
 
@@ -219,6 +232,7 @@ public class ProductLiveEvent implements Event {
 					.append("assortmentListType", assortmentListType)
 					.append("status", status)
 					.append("version", version)
+					.append("lastUpdatedSource", lastUpdatedSource)
 					.toString();
 		}
 	}

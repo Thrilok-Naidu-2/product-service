@@ -26,6 +26,9 @@ public class ProductLiveEventHandler {
 	@Value("${kafka.handler.baseProductUrl}")
 	private String baseUrl;
 
+	@Value("${kafka.productLiveEvent.enabled}")
+	private boolean sendProductLiveEvent;
+
 	private static final String EVENT_NAME = "ProductLive";
 
 	private final KafkaMessageSender kafkaMessageSender;
@@ -50,11 +53,11 @@ public class ProductLiveEventHandler {
 	}
 
 	private boolean shouldEmitProductliveEvent(final Product product, final Product existingProduct) {
-		return isProductLiveForFirstTime(product, existingProduct);
+		return sendProductLiveEvent && isProductLiveForFirstTime(product, existingProduct);
 	}
 
 	private boolean isProductLiveForFirstTime(final Product product, final Product existingProduct) {
-		return product.getStatus().equals("05") && !existingProduct.getStatus().equals("05");
+		return product.getStatus().equals("05") && (existingProduct == null || !existingProduct.getStatus().equals("05"));
 	}
 
 	public ProductLiveEvent buildEvent(Product product) {
@@ -69,6 +72,7 @@ public class ProductLiveEventHandler {
 		eventMessage.setProductId(product.getProductId());
 		eventMessage.setAssortmentListType(product.getAssortmentListType().value());
 		eventMessage.setStatus(product.getStatus());
+		eventMessage.setLastUpdatedSource(product.getLastUpdatedSource());
 		List<ProductLiveEvent.Version> versions = product.getVersion().stream().map(version -> createVersion(version)).collect(Collectors.toList());
 
 		eventMessage.setVersion(versions);
