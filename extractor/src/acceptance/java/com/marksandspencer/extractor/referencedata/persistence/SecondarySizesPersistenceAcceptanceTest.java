@@ -3,7 +3,6 @@ package com.marksandspencer.extractor.referencedata.persistence;
 
 import com.marksandspencer.extractor.domain.persistence.referencedata.SecondarySizeCategory;
 import com.marksandspencer.extractor.domain.persistence.referencedata.SizeCategoryDescription;
-import com.marksandspencer.extractor.factory.ProductFactory;
 import com.marksandspencer.extractor.factory.ProductReferenceDataFactory;
 import com.marksandspencer.extractor.referencedata.AbstractReferenceDataAcceptanceTest;
 import com.marksandspencer.extractor.repository.referencedata.SecondarySizeRepository;
@@ -47,7 +46,6 @@ public class SecondarySizesPersistenceAcceptanceTest extends AbstractReferenceDa
 
     private static final String I0022_SECONDARY_SIZE_DESCRIPTION_ADDED = "referencedata/persistence/size/secondary/messages/I022-secondary-size-description-added.xml";
 
-
     private static final String RESULT_SECONDARY_SIZE_DEFAULT = "referencedata/persistence/size/secondary/results/result-secondary-size-default.json";
 
     private static final String RESULT_SECONDARY_SIZE_CATEGORY_ADDED = "referencedata/persistence/size/secondary/results/result-secondary-size-category-added.json";
@@ -68,9 +66,8 @@ public class SecondarySizesPersistenceAcceptanceTest extends AbstractReferenceDa
 
     private static final String RESULT_SECONDARY_SIZE_DESCRIPTION_ADDED = "referencedata/persistence/size/secondary/results/result-secondary-size-description-added.json";
 
-    private final String secondarySizeReferenceData = ProductReferenceDataFactory.getI022Message_secondarySizeCompleteMessage();
+    private final String secondarySizeOutOfSequence = ProductReferenceDataFactory.getSecondarySizeOutOfSequenceMessage();
 
-    private static final String secondarySizeOutOfSequence = "referencedata/persistence/size/secondary/messages/I0022_secondarySizeOutOfSequence.xml";
 
 
     @Autowired
@@ -255,8 +252,7 @@ public class SecondarySizesPersistenceAcceptanceTest extends AbstractReferenceDa
     public void insertNewSecondarySizeReferenceData() throws Exception {
         assertEquals(0, secondarySizeRepository.count());
 
-        jmsTemplate.convertAndSend(queue, secondarySizeReferenceData);
-        waitForCompletion(5000);
+        sendAndProcessMqMessage(I0022_SECONDARY_SIZE_DEFAULT);
 
         assertEquals(2, secondarySizeRepository.count());
 

@@ -3,7 +3,6 @@ package com.marksandspencer.extractor.referencedata.persistence;
 
 import com.marksandspencer.extractor.domain.persistence.referencedata.PrimarySizeCategory;
 import com.marksandspencer.extractor.domain.persistence.referencedata.SizeCategoryDescription;
-import com.marksandspencer.extractor.factory.ProductFactory;
 import com.marksandspencer.extractor.factory.ProductReferenceDataFactory;
 import com.marksandspencer.extractor.referencedata.AbstractReferenceDataAcceptanceTest;
 import com.marksandspencer.extractor.repository.referencedata.PrimarySizeRepository;
@@ -67,11 +66,7 @@ public class PrimarySizesPersistenceAcceptanceTest extends AbstractReferenceData
 
     private static final String RESULT_PRIMARY_SIZE_DESCRIPTION_ADDED = "referencedata/persistence/size/primary/results/result-primary-size-description-added.json";
 
-    private final String primarySizeReferenceData = ProductReferenceDataFactory.getI022Message_primarySizeCompleteMessage();
-
-    private static final String primarySizeOutOfSequence = "referencedata/persistence/size/primary/messages/I0022_primarySizeOutOfSequence.xml";
-
-    private static final String i0022Message_colour_insertMessage = "referencedata/persistence/colour/messages/I0022-colour-default.xml";
+    private final String primarySizeOutOfSequence = ProductReferenceDataFactory.getPrimarySizeOutOfSequenceMessage();
 
 
 
@@ -256,9 +251,7 @@ public class PrimarySizesPersistenceAcceptanceTest extends AbstractReferenceData
 
     public void insertNewPrimarySizeReferenceData() throws Exception {
         assertEquals(0, primarySizeRepository.count());
-
-        jmsTemplate.convertAndSend(queue, primarySizeReferenceData);
-        waitForCompletion(5000);
+        sendAndProcessMqMessage(I0022_PRIMARY_SIZE_DEFAULT);
 
         assertEquals(2, primarySizeRepository.count());
 
