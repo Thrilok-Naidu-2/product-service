@@ -27,7 +27,6 @@ import java.util.List;
         "strokeNumber",
         "colourCode",
         "assortmentListType",
-        "status"
         })
 @JsonRootName(value = "listing")
 public class ProductListing {
@@ -60,6 +59,9 @@ public class ProductListing {
     @JsonProperty
     private String colourCode;
 
+    @JsonProperty
+    private ProductEnums.AssortmentListType assortmentListType;
+
     public ProductListing() {
 	}
 
@@ -71,6 +73,15 @@ public class ProductListing {
         this.barcodes = product.getBarcodes();
         this.strokeNumber = product.getStrokeNumber();
         this.colourCode = product.getColourCode();
+        this.assortmentListType = product.getAssortmentListType();
+    }
+
+    public ProductEnums.AssortmentListType getAssortmentListType() {
+        return assortmentListType;
+    }
+
+    public void setAssortmentListType(ProductEnums.AssortmentListType assortmentListType) {
+        this.assortmentListType = assortmentListType;
     }
 
     public String getProductId() {
@@ -149,6 +160,7 @@ public class ProductListing {
                 .append(barcodes, that.barcodes)
                 .append(strokeNumber, that.strokeNumber)
                 .append(colourCode, that.colourCode)
+                .append(assortmentListType, that.assortmentListType)
                 .isEquals();
     }
 
@@ -162,6 +174,7 @@ public class ProductListing {
                 .append(barcodes)
                 .append(strokeNumber)
                 .append(colourCode)
+                .append(assortmentListType)
                 .toHashCode();
     }
 
@@ -175,6 +188,7 @@ public class ProductListing {
                 + ", barcodes='" + barcodes + '\''
                 + ", strokeNumber='" + strokeNumber + '\''
                 + ", colourCode='" + colourCode + '\''
+                + ", assortmentListType='" + assortmentListType + '\''
                 + '}';
     }
 }

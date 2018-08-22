@@ -24,6 +24,9 @@
         },
         "colourCode": {
           "$ref": "../responses/product.schema.json#/definitions/product/definitions/colourCode"
+        },
+        "assortmentListType": {
+          "$ref": "../responses/product.schema.json#/definitions/product/definitions/assortmentListType"
         }
       },
       "required": [

@@ -116,11 +116,21 @@ traits: !include common/common-traits.yaml
     securedBy: basic
     is: [with-common-error-responses-json, with-paging]
     queryParameters:
-      sinceUpdated?:
-        displayName: since updated
-        description: since updated to filter by. Supported ISO DateTime versions are [yyyy-MM-dd, yyyy-MM-dd'T'HH:mm:ss.SSSZ]
+      updatedFromDate?:
+        displayName: updated from date
+        description: updated from date to filter by. Supported ISO DateTime versions are [yyyy-MM-dd, yyyy-MM-dd'T'HH:mm:ss.SSSZ]
         type: string
         example: "2018-05-07T14:42:38Z"
+      updatedToDate?:
+        displayName: updated to date
+        description: updated to date to filter by. Supported ISO DateTime versions are [yyyy-MM-dd, yyyy-MM-dd'T'HH:mm:ss.SSSZ]
+        type: string
+        example: "2018-05-07T14:42:38Z"
+      assortmentListType?:
+        displayName: assortment list type
+        description: assortment list type to filter by. Possible values are [ClothingAndHome, Foods, Outlet, NotDefined]
+        type: string
+        example: "ClothingAndHome"
     responses:
       200:
         body:

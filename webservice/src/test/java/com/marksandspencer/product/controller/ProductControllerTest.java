@@ -262,7 +262,7 @@ public class ProductControllerTest {
 
 	@Test
 	public void shouldGetProductListingForJson() throws Exception {
-		when(productService.getProductsListings(any(Pageable.class), any(String.class))).thenReturn(defaultProductList);
+		when(productService.getProductsListings(any(Pageable.class), any(String.class), any(String.class), any(String.class))).thenReturn(defaultProductList);
 
 		given()
 				.accept(APPLICATION_JSON_VALUE)
@@ -274,7 +274,7 @@ public class ProductControllerTest {
 				.statusCode(SC_OK)
 				.body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCTS_LISTING_PAGED_200_SCHEMA_JSON));
 
-		verify(productService, times(1)).getProductsListings(any(Pageable.class), any(String.class));
+		verify(productService, times(1)).getProductsListings(any(Pageable.class), any(String.class), any(String.class), any(String.class));
 	}
 
 	@Test

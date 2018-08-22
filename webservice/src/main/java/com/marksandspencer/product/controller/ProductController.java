@@ -21,6 +21,7 @@ import com.marksandspencer.utils.json.util.ValidationJsonUtils;
 import io.swagger.annotations.ApiImplicitParam;
 import io.swagger.annotations.ApiImplicitParams;
 import io.swagger.annotations.ApiOperation;
+import io.swagger.annotations.ApiParam;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.PageRequest;
@@ -76,9 +77,13 @@ public class ProductController {
                     value = "Sorting criteria in the format: property(,asc|desc). "
                             + "Default sort order is ascending. "
                             + "Multiple sort criteria are supported.")})
-
-    public ResponseEntity<ProductList> getAllProducts(final Pageable pageable, @RequestParam(value = "sinceUpdated", required = false) final String sinceUpdatedRegex) {
-        return new ResponseEntity(new ProductList((PageImpl<ProductListing>) productService.getProductsListings(pageable, sinceUpdatedRegex)), HttpStatus.OK);
+    public ResponseEntity<ProductList> getAllProducts(final Pageable pageable,
+													  @RequestParam(value = "updatedFromDate", required = false) final String updatedFromDate,
+													  @RequestParam(value = "updatedToDate", required = false) final String updatedToDate,
+													  @ApiParam(name = "assortmentListType", allowableValues = "ClothingAndHome, Foods, Outlet, NotDefined")
+														  @RequestParam(value = "assortmentListType", required = false) final String assortmentListType
+													  ) {
+        return new ResponseEntity(new ProductList((PageImpl<ProductListing>) productService.getProductsListings(pageable, updatedFromDate, updatedToDate, assortmentListType)), HttpStatus.OK);
     }
 
 	/**

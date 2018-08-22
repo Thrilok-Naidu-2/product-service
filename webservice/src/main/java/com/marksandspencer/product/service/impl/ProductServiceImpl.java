@@ -2,6 +2,7 @@ package com.marksandspencer.product.service.impl;
 
 import com.marksandspencer.product.domain.Group;
 import com.marksandspencer.product.domain.Product;
+import com.marksandspencer.product.domain.ProductEnums;
 import com.marksandspencer.product.domain.ProductEnums.Barcodes;
 import com.marksandspencer.product.domain.ProductListing;
 import com.marksandspencer.product.domain.projections.ProductWithBom;
@@ -21,6 +22,7 @@ import org.springframework.stereotype.Service;
 import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 import static org.apache.commons.lang3.StringUtils.isNotEmpty;
 
@@ -48,11 +50,16 @@ public class ProductServiceImpl implements ProductService {
 	}
 
 	@Override
-	 public Page<ProductListing> getProductsListings(final Pageable pageable, final String sinceUpdatedRegex) {
+	public Page<ProductListing> getProductsListings(final Pageable pageable, final String updatedFromDate, String updatedToDate, String assortmentListType) {
 		Page<Product> pageProduct = null;
-		if (isNotEmpty(sinceUpdatedRegex)) {
-			final Instant sinceUpdated = DateTimeExtractUtils.getInstantFromParsedDate(sinceUpdatedRegex);
-			pageProduct = productRepository.listProductsByLastUpdatedSource(sinceUpdated, pageable);
+		if (isNotEmpty(updatedFromDate) || isNotEmpty(updatedToDate) || isNotEmpty(assortmentListType)) {
+
+			final Optional<Instant> updatedFrom = Optional.ofNullable(DateTimeExtractUtils.getInstantFromParsedDate(updatedFromDate));
+			final Optional<Instant> updatedTo = Optional.ofNullable(DateTimeExtractUtils.getInstantFromParsedDate(updatedToDate));
+			final Optional<ProductEnums.AssortmentListType> type = isNotEmpty(assortmentListType)
+					? Optional.ofNullable(ProductEnums.AssortmentListType.fromValue(assortmentListType)) : Optional.empty();
+
+			pageProduct = productRepository.listProductsByLastUpdatedSourceAndAssortmentListType(updatedFrom, updatedTo, type, pageable);
 		} else {
 			pageProduct = productRepository.findAll(pageable);
 		}

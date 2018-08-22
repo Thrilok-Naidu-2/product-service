@@ -2,6 +2,7 @@ package com.marksandspencer.product.repository;
 
 import com.marksandspencer.product.domain.Group;
 import com.marksandspencer.product.domain.Product;
+import com.marksandspencer.product.domain.ProductEnums;
 import com.mongodb.BasicDBObject;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
@@ -19,6 +20,7 @@ import java.sql.Date;
 import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 import static org.apache.commons.lang3.StringUtils.isEmpty;
 import static org.apache.commons.lang3.StringUtils.isNotEmpty;
@@ -262,12 +264,20 @@ public class ProductRepositoryImpl implements ProductRepositoryGrouping, Product
     }
 
     @Override
-    public Page<Product> listProductsByLastUpdatedSource(final Instant lastUpdatedSource, final Pageable pageable) {
-        Criteria criteria = new Criteria();
-        if (null != lastUpdatedSource) {
-            criteria = criteria.where(PRODUCT_FIELD_LAST_UPDATE_SOURCE).gte(Date.from(lastUpdatedSource)).lte(Date.from(Instant.now()));
+    public Page<Product> listProductsByLastUpdatedSourceAndAssortmentListType(Optional<Instant> updatedFrom, final Optional<Instant> updatedTo, Optional<ProductEnums.AssortmentListType> assortmentListType, final Pageable pageable) {
+        Query query = new Query();
+        if (updatedFrom.isPresent() && updatedTo.isPresent()) {
+            query.addCriteria(Criteria.where(PRODUCT_FIELD_LAST_UPDATE_SOURCE).gte(Date.from(updatedFrom.get())).lte(Date.from(updatedTo.get())));
+        } else if (updatedFrom.isPresent()) {
+            query.addCriteria(Criteria.where(PRODUCT_FIELD_LAST_UPDATE_SOURCE).gte(Date.from(updatedFrom.get())));
+        } else if (updatedTo.isPresent()) {
+            query.addCriteria(Criteria.where(PRODUCT_FIELD_LAST_UPDATE_SOURCE).lte(Date.from(updatedTo.get())));
         }
-        Query query = new Query().addCriteria(criteria).with(pageable);
+        if (assortmentListType.isPresent()) {
+            query.addCriteria(Criteria.where(PRODUCT_FIELD_ASSORTMENT_LIST_TYPE).is(assortmentListType.get().name()));
+        }
+        query.with(pageable);
+
         long total = mongoTemplate.count(query, Product.class);
         List<Product> products = mongoTemplate.find(query, Product.class);
         return new PageImpl<Product>(products, pageable, total);
