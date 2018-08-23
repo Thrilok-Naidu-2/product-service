@@ -1,13 +1,12 @@
 package com.marksandspencer.extractor.parser;
 
-import com.marksandspencer.extractor.domain.kafka.I0016Message;
-import com.thoughtworks.xstream.XStream;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.marksandspencer.extractor.domain.kafka.ProductLiveEvent;
 import org.apache.kafka.clients.consumer.ConsumerRecord;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.slf4j.MDC;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.stereotype.Component;
 
 import java.util.Objects;
@@ -17,27 +16,34 @@ import java.util.UUID;
 public class KafkaMessageParser {
 
     @Autowired
-    @Qualifier("i0016XStream")
-    private XStream xStream;
+    private ObjectMapper jacksonObjectMapper;
 
     private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
-    public I0016Message unmarshal(final ConsumerRecord<?, ?> record) {
+    public ProductLiveEvent unmarshal(final ConsumerRecord<?, ?> record) {
         try {
             MDC.put("transactionId", UUID.randomUUID().toString());
             MDC.put("offset", Objects.toString(record.offset()));
-            //logger.info("Reading message from Kafka");
-            I0016Message i0016Message = unmarshal((String) record.value());
-            //logger.info("Message successfully read from Kafka");
-            return i0016Message;
+            logger.info("Reading message from Kafka");
+            ProductLiveEvent productLiveEvent = unmarshal((String) record.value());
+            logger.info("Message successfully read from Kafka : " + productLiveEvent);
+            return productLiveEvent;
         } catch (Exception e) {
-            logger.error("Message unsuccessfully read from Kafka due to invalid XML.", e);
+            logger.error("Message unsuccessfully read from Kafka due to invalid event.", e);
             throw e;
         }
     }
 
-    public I0016Message unmarshal(final String xml) {
-        return (I0016Message) xStream.fromXML(xml);
+    public ProductLiveEvent unmarshal(final String json) {
+        ProductLiveEvent  productLiveEvent = null;
+        try {
+            productLiveEvent = jacksonObjectMapper.readValue(json, ProductLiveEvent.class);
+
+        } catch (Exception e) {
+            logger.error("Message Parsing Failed ", e);
+        }
+        return productLiveEvent;
+
     }
 
 }
