@@ -57,6 +57,9 @@ public class ApplicationConfig {
 	@Value("${mq.queue}")
 	private String mqQueue;
 
+	@Value("${mq.queueI022}")
+	private String queueI022;
+
 	@Value("${mq.channel}")
 	private String mqChannel;
 
@@ -129,6 +132,14 @@ public class ApplicationConfig {
 		final JmsTemplate template = new JmsTemplate();
 		template.setConnectionFactory(connectionFactory2());
 		template.setDefaultDestinationName(mqQueue);
+		return template;
+	}
+
+	@Bean("jmsTemplateI022")
+	public JmsTemplate jmsTemplateI022() throws JMSException {
+		final JmsTemplate template = new JmsTemplate();
+		template.setConnectionFactory(connectionFactory2());
+		template.setDefaultDestinationName(queueI022);
 		return template;
 	}
 
