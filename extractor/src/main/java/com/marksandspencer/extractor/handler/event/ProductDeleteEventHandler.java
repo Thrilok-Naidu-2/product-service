@@ -4,6 +4,8 @@ import com.marksandspencer.domain.ChangeTypeEnums;
 import com.marksandspencer.domain.EventMetaData;
 import com.marksandspencer.domain.EventTrigger;
 import com.marksandspencer.eventhub.service.EventHubService;
+import com.marksandspencer.events.integrity.domain.EventHistory;
+import com.marksandspencer.events.integrity.service.EventIntegrityService;
 import com.marksandspencer.extractor.domain.event.EventEnums;
 import com.marksandspencer.extractor.domain.persistence.Product;
 import com.marksandspencer.extractor.domain.persistence.ProductEnums;
@@ -40,6 +42,9 @@ public class ProductDeleteEventHandler {
 	@Autowired
 	private EventHubService eventHubService;
 
+	@Autowired
+	private EventIntegrityService eventIntegrityService;
+
 	public void process(final Product product, final Product existingProduct, final EventEnums eventType) {
 
 		Map<String, String> changedAttributesMap = new HashMap<>();
@@ -70,9 +75,17 @@ public class ProductDeleteEventHandler {
 	protected void emitDeleteEvent(final EventMetaData eventMetaData, EventEnums eventType) {
 
 		try {
-			eventHubService.sendEvent(eventMetaData, eventType.value(), ChangeTypeEnums.DELETE);
+			emitEventIfMostRecent(eventMetaData, eventType.value(), ChangeTypeEnums.DELETE);
 		} catch (Exception e) {
 			logger.error("Error Thrown in Event Hub " + e.getMessage());
+		}
+	}
+
+	private void emitEventIfMostRecent(final EventMetaData eventMetaData, final String eventType, final ChangeTypeEnums changeType) throws Exception {
+		final EventHistory eventTypeHistory = eventIntegrityService.getEventHistory(eventType);
+		if (eventIntegrityService.isEventToSend(eventMetaData, changeType, eventTypeHistory)) {
+			eventHubService.sendEvent(eventMetaData, eventType, changeType);
+			eventIntegrityService.updateEventHistory(eventMetaData, eventType, eventTypeHistory, changeType);
 		}
 	}
 
@@ -83,5 +96,9 @@ public class ProductDeleteEventHandler {
 
 	public void setEventHubService(EventHubService eventHubService) {
 		this.eventHubService = eventHubService;
+	}
+
+	public void setEventIntegrityService(EventIntegrityService eventIntegrityService) {
+		this.eventIntegrityService = eventIntegrityService;
 	}
 }

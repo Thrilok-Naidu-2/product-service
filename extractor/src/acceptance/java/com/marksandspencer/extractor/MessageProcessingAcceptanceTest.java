@@ -3,6 +3,8 @@ package com.marksandspencer.extractor;
 import com.marksandspencer.domain.ChangeTypeEnums;
 import com.marksandspencer.domain.EventMetaData;
 import com.marksandspencer.eventhub.service.EventHubService;
+import com.marksandspencer.events.integrity.domain.EventHistory;
+import com.marksandspencer.events.integrity.service.EventIntegrityService;
 import com.marksandspencer.extractor.domain.event.EventEnums;
 import com.marksandspencer.extractor.domain.kafka.I0016Message;
 import com.marksandspencer.extractor.domain.persistence.Colour;
@@ -18,6 +20,7 @@ import com.marksandspencer.extractor.domain.persistence.referencedata.SecondaryS
 import com.marksandspencer.extractor.domain.persistence.referencedata.Size;
 import com.marksandspencer.extractor.domain.persistence.referencedata.SizeDescription;
 import com.marksandspencer.extractor.domain.persistence.referencedata.SizeRange;
+import com.marksandspencer.extractor.factory.events.EventHistoryFactory;
 import com.marksandspencer.extractor.kafka.Listener;
 import com.marksandspencer.extractor.parser.KafkaMessageParser;
 import com.marksandspencer.extractor.repository.ProductDeletedRepository;
@@ -67,7 +70,9 @@ import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNotNull;
 import static org.mockito.Matchers.any;
 import static org.mockito.Matchers.eq;
+import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.when;
 import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
 
 @RunWith(SpringRunner.class)
@@ -144,11 +149,13 @@ public class MessageProcessingAcceptanceTest {
 
     private static final String  DELETED_PRODUCT_STATUS_1 = "08";
 
-    private static final String  DELETED_PRODUCT_STATUS_2 = "05";
-
     private static final String DELETED_PRODUCT_ASSORTMENT_TYPE = "ClothingAndHome";
 
     private static final String DELETED_PRODUCT_BARCODE = "06478636";
+
+    private static final EventHistory EVENT_HISTORY = EventHistoryFactory.buildEventHistory();
+
+    private static final String EVENT_HUB_EXCEPTION_MESSAGE = "Unexpected Exception thrown calling eventhub";
 
     @Value("${kafka.topic}")
     private String topic;
@@ -179,6 +186,9 @@ public class MessageProcessingAcceptanceTest {
 
     @MockBean(name = "eventHubService")
     EventHubService eventHubService;
+
+    @MockBean(name = "eventIntegrityService")
+    EventIntegrityService eventIntegrityService;
 
     @ClassRule
     public static KafkaEmbedded embeddedKafka = new KafkaEmbedded(1, false);
@@ -352,6 +362,7 @@ public class MessageProcessingAcceptanceTest {
 
     @Test
     public void shouldSendUpdateEvent() throws InterruptedException {
+        givenEventsHaveBeenSentBefore(false);
         addMessageFromFile(FILE_NAME_STATUS_04);
         addMessageFromFile(FILE_NAME_STATUS_05);
 
@@ -362,12 +373,30 @@ public class MessageProcessingAcceptanceTest {
         try {
             verify(eventHubService).sendEvent(any(EventMetaData.class), eq(EventEnums.PRODUCT_C_AND_H.value()), eq(ChangeTypeEnums.UPDATE));
         } catch (Exception e) {
-            fail("Unexpected Exception thrown calling eventhub");
+            fail(EVENT_HUB_EXCEPTION_MESSAGE);
+        }
+    }
+
+    @Test
+    public void shouldNotSendDuplicateUpdateEvent() throws InterruptedException {
+        givenEventsHaveBeenSentBefore(true);
+        addMessageFromFile(FILE_NAME_STATUS_04);
+        addMessageFromFile(FILE_NAME_STATUS_05);
+
+        processMessagesIntoProducts();
+
+        try {
+            verify(eventHubService, never()).sendEvent(any(EventMetaData.class), any(), any());
+        } catch (Exception e) {
+            fail(EVENT_HUB_EXCEPTION_MESSAGE);
         }
     }
 
     @Test
     public void shouldSendUpcDeleteEvent() throws InterruptedException {
+        givenEventsHaveBeenSentBefore(false);
+
+
         addMessageFromFile(FILE_NAME_PRODUCT);
         addMessageFromFile(FILE_NAME_PRODUCT_NO_INTL_ARTICLE_NO);
 
@@ -376,12 +405,14 @@ public class MessageProcessingAcceptanceTest {
         try {
             verify(eventHubService).sendEvent(any(EventMetaData.class), eq(EventEnums.PRODUCT_UPC_DELETE_EVENT.value()), eq(ChangeTypeEnums.DELETE));
         } catch (Exception e) {
-            fail("Unexpected Exception thrown calling eventhub");
+            fail(EVENT_HUB_EXCEPTION_MESSAGE);
         }
     }
 
     @Test
     public void shouldSendDeleteEvent() throws InterruptedException {
+        givenEventsHaveBeenSentBefore(false);
+
         addMessageFromFile(FILE_NAME_PRODUCT);
         addMessageFromFile(FILE_NAME_PRODUCT_08_STATUS);
 
@@ -390,7 +421,23 @@ public class MessageProcessingAcceptanceTest {
         try {
             verify(eventHubService).sendEvent(any(EventMetaData.class), eq(EventEnums.PRODUCT_DELETE_EVENT.value()), eq(ChangeTypeEnums.DELETE));
         } catch (Exception e) {
-            fail("Unexpected Exception thrown calling eventhub");
+            fail(EVENT_HUB_EXCEPTION_MESSAGE);
+        }
+    }
+
+    @Test
+    public void shouldNotSendDuplicateDeleteEvent() throws InterruptedException {
+        givenEventsHaveBeenSentBefore(true);
+
+        addMessageFromFile(FILE_NAME_PRODUCT);
+        addMessageFromFile(FILE_NAME_PRODUCT_08_STATUS);
+
+        processMessagesIntoProducts();
+
+        try {
+            verify(eventHubService, never()).sendEvent(any(EventMetaData.class), any(), any());
+        } catch (Exception e) {
+            fail(EVENT_HUB_EXCEPTION_MESSAGE);
         }
     }
 
@@ -736,6 +783,11 @@ public class MessageProcessingAcceptanceTest {
         assertEquals(assortmentType, productDeleted.getAssortmentListType().value());
         assertEquals(barcode, productDeleted.getVersion().get(0).getBarcodes().getUpc().get(0));
 
+    }
+
+    private void givenEventsHaveBeenSentBefore(final boolean arePreviouslySentEvents) {
+        when(eventIntegrityService.getEventHistory(any())).thenReturn(EVENT_HISTORY);
+        when(eventIntegrityService.isEventToSend(any(), any(), any())).thenReturn(!arePreviouslySentEvents);
     }
 
 

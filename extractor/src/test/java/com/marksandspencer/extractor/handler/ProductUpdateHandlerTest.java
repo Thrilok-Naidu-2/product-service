@@ -87,6 +87,15 @@ public class ProductUpdateHandlerTest {
 	}
 
 	@Test
+	public void testHandlerIfEventIsInvalid() throws Exception {
+		setField(productUpdateEventHandler, BASE_URL, URL);
+		eventsAreValid(false);
+		productUpdateHandler.saveProduct(PRODUCT_UPDATED, PRODUCT);
+
+		verify(eventHubService, never()).sendEvent(any(EventMetaData.class), anyString(), anyObject());
+	}
+
+	@Test
 	public void testHandlerIfNoEventIsEmittedWhenValuesAreNotChanged() throws Exception {
 		setField(productUpdateEventHandler, BASE_URL, URL);
 		eventsAreValid(true);
