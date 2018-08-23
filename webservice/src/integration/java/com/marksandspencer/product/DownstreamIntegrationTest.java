@@ -57,7 +57,7 @@ public class DownstreamIntegrationTest {
 
 	private static final String DELIVERY_DATA_LIST_PATH = "context/supplychain/ids";
 
-	private static final String ITEM_PATH = DETAILS_PATH + "item/";
+	private static final String  HIERARCHY_LEVEL8_VALUES_PATH = DETAILS_PATH + "hierarchyLevel8Values/";
 
 	private static final String BARCODES_PATH = DETAILS_PATH + "barcodes/";
 
@@ -536,7 +536,7 @@ public class DownstreamIntegrationTest {
 				.body(POST_HIERARCHY_LEVEL_8_VALUES_JSON)
 				.queryParam(PARAMETER_STROKE, STROKE)
 				.when()
-				.post(path + V1 + ITEM_PATH)
+				.post(path + V1 + HIERARCHY_LEVEL8_VALUES_PATH)
 				.then()
 				.statusCode(SC_OK)
 				.assertThat().body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCTS_LISTINGS_200_SCHEMA_JSON))
@@ -551,7 +551,7 @@ public class DownstreamIntegrationTest {
 				.queryParam(PARAMETER_STROKE, STROKE)
 				.queryParam(PARAMETER_REPLENISHMENT_METHOD, REPLENISHMENT_METHOD)
 				.when()
-				.post(path + V1 + ITEM_PATH)
+				.post(path + V1 + HIERARCHY_LEVEL8_VALUES_PATH)
 				.then()
 				.statusCode(SC_OK)
 				.assertThat().body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCTS_LISTINGS_200_SCHEMA_JSON))
@@ -583,7 +583,7 @@ public class DownstreamIntegrationTest {
 				.queryParam(PARAMETER_STROKE, STROKE)
 				.queryParam(PARAMETER_REPLENISHMENT_METHOD, REPLENISHMENT_METHOD)
 				.when()
-				.post(path + V1 + ITEM_PATH)
+				.post(path + V1 + HIERARCHY_LEVEL8_VALUES_PATH)
 				.then()
 				.statusCode(SC_UNSUPPORTED_MEDIA_TYPE);
 	}
