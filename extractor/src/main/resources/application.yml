@@ -124,6 +124,9 @@ kafka:
   concurrency: 2
   handler:
     baseProductUrl: product-service-stage.dev.platform.mnscorp.net
+  productLiveEvent:
+    topic: ProductLiveEvent
+    enabled: true
 
 mq:
   host1: dev-eun-mqqm-es-pip-0001.northeurope.cloudapp.azure.com
@@ -156,6 +159,9 @@ kafka:
   concurrency: 2
   handler:
     baseProductUrl: product-service.dev.platform.mnscorp.net
+  productLiveEvent:
+    topic: ProductLiveEvent_dev
+    enabled: true
 
 mq:
   host1: dev-eun-mqqm-es-pip-0001.northeurope.cloudapp.azure.com
@@ -190,6 +196,9 @@ kafka:
   concurrency: 2
   handler:
     baseProductUrl: product-service.prod.services.mnscorp.net
+  productLiveEvent:
+    topic: ProductLiveEvent
+    enabled: true
 
 mq:
   host1: prod-eun-mqqm-es-pip-0001.northeurope.cloudapp.azure.com

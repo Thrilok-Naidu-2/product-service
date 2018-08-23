@@ -103,10 +103,12 @@ public class ProductUpdateHandler {
 		saveProduct(product);
 		if (existingProduct != null) {
 			logger.info("Existing Product is updated");
-			if (sendEvents) {
+		}
+		if (sendEvents) {
+			if (existingProduct != null) {
 				productUpdateEventHandler.process(product, existingProduct);
-				productLiveEventHandler.process(product, existingProduct);
 			}
+			productLiveEventHandler.process(product, existingProduct);
 		}
 	}
 

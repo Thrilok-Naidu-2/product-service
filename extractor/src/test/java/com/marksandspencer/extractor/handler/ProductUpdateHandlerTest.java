@@ -56,6 +56,8 @@ public class ProductUpdateHandlerTest {
 
 	private static final String SEND_EVENTS_FLAG = "sendEvents";
 
+	private static final String SEND_PRODUCT_LIVE_EVENTS_FLAG = "sendProductLiveEvent";
+
 	private static final String SEND_STATUS_CHANGE_EVENTS_FLAG = "sendStatusChangeEvents";
 
 	private static final String SEND_ATTRIBUTE_CHANGE_EVENTS = "sendAttributeChangeEvents";
@@ -128,9 +130,31 @@ public class ProductUpdateHandlerTest {
 
 	@Test
 	public void testHandlerIfProductIsMovedToStatus05AndKafkaEventIsEmitted() throws Exception {
-		setField(kafkaMessageSender, BASE_URL, URL);
+		setField(productUpdateHandler, SEND_EVENTS_FLAG, true);
+		setField(productLiveEventHandler, SEND_PRODUCT_LIVE_EVENTS_FLAG, true);
+
 		productUpdateHandler.saveProduct(PRODUCT_UPDATED, PRODUCT);
 
-		verify(kafkaMessageSender, times(2)).sendMessage(anyObject());
+		verify(kafkaMessageSender, times(1)).sendMessage(anyObject());
+	}
+
+	@Test
+	public void testHandlerIfProductIsInStatus04AndKafkaEventIsNotEmitted() throws Exception {
+		setField(productUpdateHandler, SEND_EVENTS_FLAG, true);
+		setField(productLiveEventHandler, SEND_PRODUCT_LIVE_EVENTS_FLAG, true);
+
+		productUpdateHandler.saveProduct(PRODUCT, null);
+
+		verify(kafkaMessageSender, times(0)).sendMessage(anyObject());
+	}
+
+	@Test
+	public void testHandlerIfProductInStatus05IsUpdatedAndKafkaEventIsNotEmitted() throws Exception {
+		setField(productUpdateHandler, SEND_EVENTS_FLAG, true);
+		setField(productLiveEventHandler, SEND_PRODUCT_LIVE_EVENTS_FLAG, true);
+
+		productUpdateHandler.saveProduct(PRODUCT_UPDATED, PRODUCT_UPDATED);
+
+		verify(kafkaMessageSender, times(0)).sendMessage(anyObject());
 	}
 }

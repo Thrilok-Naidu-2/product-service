@@ -1,5 +1,6 @@
 package com.marksandspencer.extractor.domain.event;
 
+import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
@@ -140,6 +141,8 @@ public class ProductLiveEvent implements Event {
 
 		private List<Version> version;
 
+		@JsonSerialize(using = CustomInstantIsoSerializer.class)
+		@JsonDeserialize(using = CustomInstantIsoDeserializer.class)
 		private Instant lastUpdatedSource;
 
 		public EventMessage() {
@@ -237,6 +240,7 @@ public class ProductLiveEvent implements Event {
 		}
 	}
 
+	@JsonInclude(JsonInclude.Include.NON_EMPTY)
 	public static class Version {
 
 		private Integer version;

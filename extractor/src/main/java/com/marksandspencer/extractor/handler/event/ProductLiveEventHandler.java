@@ -14,6 +14,7 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
 import java.time.Instant;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 import java.util.stream.Collectors;
@@ -77,6 +78,11 @@ public class ProductLiveEventHandler {
 
 		eventMessage.setVersion(versions);
 
+		List<ProductLiveEvent.EventMessage> eventMessages = new ArrayList<>();
+		eventMessages.add(eventMessage);
+
+		productLiveEvent.setEventMessages(eventMessages);
+
 		productLiveEvent.setEventUrl(generateUri());
 
 		return productLiveEvent;
@@ -91,6 +97,6 @@ public class ProductLiveEventHandler {
 		ProductLiveEvent.Version versionInfo = new ProductLiveEvent.Version();
 		versionInfo.setBarcodes(version.getBarcodes());
 		versionInfo.setVersion(version.getVersion());
-		return  versionInfo;
+		return versionInfo;
 	}
 }
