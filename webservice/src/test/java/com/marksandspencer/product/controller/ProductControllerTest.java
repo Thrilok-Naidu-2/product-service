@@ -489,7 +489,7 @@ public class ProductControllerTest {
 
 		given().accept(MediaType.APPLICATION_JSON_VALUE)
 				.contentType(ContentType.JSON).body(TWO_PRODUCT_IDS_LIST_JSON)
-				.when().post(DETAILS_PATH).then().statusCode(SC_OK)
+				.when().post(IDS_PATH).then().statusCode(SC_OK)
 				.assertThat().body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCTS_200_SCHEMA_JSON));
 	}
 
@@ -506,7 +506,7 @@ public class ProductControllerTest {
 				+ "\"1234\", \"5678\", \"1234\", \"5678\", \"1234\", \"5678\", \"5678\", \"1234\", \"5678\", \"1234\", \"5678\", \"1234\", \"5678\", \"1234\", \"5678\", \"1234\", \"5678\", "
 				+ "\"1234\", \"5678\", \"1234\", \"5678\", \"1234\", \"5678\", \"1234\", \"5678\", \"1234\", \"5678\", \"1234\", \"5678\", \"1234\", \"5678\", \"1234\", \"5678\", \"1234\", "
 				+ "\"5678\", \"1234\", \"5678\", \"1234\", \"5678\"]}")
-				.when().post(DETAILS_PATH).then().statusCode(SC_OK)
+				.when().post(IDS_PATH).then().statusCode(SC_OK)
 				.assertThat().body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCTS_200_SCHEMA_JSON));
 	}
 
@@ -516,7 +516,7 @@ public class ProductControllerTest {
 
 		given().accept(MediaType.APPLICATION_XML_VALUE)
 				.contentType(ContentType.XML).body(PRODUCT_IDS_INPUT_XML)
-				.when().post(DETAILS_PATH).then().statusCode(SC_UNSUPPORTED_MEDIA_TYPE);
+				.when().post(IDS_PATH).then().statusCode(SC_UNSUPPORTED_MEDIA_TYPE);
 	}
 
 	@Test
@@ -896,7 +896,7 @@ public class ProductControllerTest {
 				.queryParam(PARAMETER_STROKE, STROKE)
 				.body(TWO_PRODUCT_IDS_LIST_JSON)
 				.when()
-				.post(DETAILS_PATH)
+				.post(IDS_PATH)
 				.then()
 				.statusCode(SC_OK)
 				.body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCTS_200_SCHEMA_JSON));
@@ -909,7 +909,7 @@ public class ProductControllerTest {
 		given().accept(MediaType.APPLICATION_XML_VALUE)
 				.contentType(ContentType.XML).body(PRODUCT_IDS_INPUT_XML)
 				.queryParam(PARAMETER_STROKE, STROKE)
-				.when().post(DETAILS_PATH).then().statusCode(SC_UNSUPPORTED_MEDIA_TYPE);
+				.when().post(IDS_PATH).then().statusCode(SC_UNSUPPORTED_MEDIA_TYPE);
 	}
 
 	@Test
@@ -919,7 +919,7 @@ public class ProductControllerTest {
 		given().accept(MediaType.APPLICATION_JSON_VALUE)
 				.contentType(ContentType.JSON).body(TWO_PRODUCT_IDS_LIST_JSON)
 				.queryParam(PARAMETER_COLOUR_CODE, COLOUR_CODE)
-				.when().post(DETAILS_PATH).then().statusCode(SC_OK)
+				.when().post(IDS_PATH).then().statusCode(SC_OK)
 				.assertThat().body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCTS_200_SCHEMA_JSON));
 	}
 
@@ -930,7 +930,7 @@ public class ProductControllerTest {
 		given().accept(MediaType.APPLICATION_XML_VALUE)
 				.contentType(ContentType.XML).body(PRODUCT_IDS_INPUT_XML)
 				.queryParam(PARAMETER_COLOUR_CODE, COLOUR_CODE)
-				.when().post(DETAILS_PATH).then().statusCode(SC_UNSUPPORTED_MEDIA_TYPE);
+				.when().post(IDS_PATH).then().statusCode(SC_UNSUPPORTED_MEDIA_TYPE);
 	}
 
 	@Test
@@ -941,7 +941,7 @@ public class ProductControllerTest {
 				.contentType(ContentType.JSON).body(TWO_PRODUCT_IDS_LIST_JSON)
 				.queryParam(PARAMETER_STROKE, STROKE)
 				.queryParam(PARAMETER_COLOUR_CODE, COLOUR_CODE)
-				.when().post(DETAILS_PATH).then().statusCode(SC_OK)
+				.when().post(IDS_PATH).then().statusCode(SC_OK)
 				.assertThat().body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCTS_200_SCHEMA_JSON));
 	}
 
@@ -953,7 +953,7 @@ public class ProductControllerTest {
 				.contentType(ContentType.XML).body(PRODUCT_IDS_INPUT_XML)
 				.queryParam(PARAMETER_STROKE, STROKE)
 				.queryParam(PARAMETER_COLOUR_CODE, COLOUR_CODE)
-				.when().post(DETAILS_PATH).then().statusCode(SC_UNSUPPORTED_MEDIA_TYPE);
+				.when().post(IDS_PATH).then().statusCode(SC_UNSUPPORTED_MEDIA_TYPE);
 	}
 
 	@Test

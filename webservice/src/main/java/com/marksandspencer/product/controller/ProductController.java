@@ -190,7 +190,7 @@ public class ProductController {
 		return new ResponseEntity<>(productService.getProductByBarcodeAndStatusAndType(barcode, status, barCodeType), HttpStatus.OK);
 	}
 
-	@RequestMapping(value = {"/v1/details", "/v1/ids"}, method = RequestMethod.POST , consumes = {"application/json"}, produces = {"application/json"})
+	@RequestMapping(value = {"/v1/ids"}, method = RequestMethod.POST , consumes = {"application/json"}, produces = {"application/json"})
 	public ResponseEntity<ProductsList> getProductId(@Valid @RequestBody final ProductIds productIds, @RequestParam(required = false, value = "stroke", defaultValue = "") final String stroke,
 													 @RequestParam(required = false, value = "colourCode", defaultValue = "") final String colourCode, @RequestParam(required = false, value = "replenishmentMethod", defaultValue = "") final String replenishmentMethod) {
 		return getProductsListResponseEntity(productIds, stroke, colourCode, replenishmentMethod);
