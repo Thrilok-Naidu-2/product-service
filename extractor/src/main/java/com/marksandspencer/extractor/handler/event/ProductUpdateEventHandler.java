@@ -4,6 +4,8 @@ import com.marksandspencer.domain.ChangeTypeEnums;
 import com.marksandspencer.domain.EventMetaData;
 import com.marksandspencer.domain.EventTrigger;
 import com.marksandspencer.eventhub.service.EventHubService;
+import com.marksandspencer.events.integrity.domain.EventHistory;
+import com.marksandspencer.events.integrity.service.EventIntegrityService;
 import com.marksandspencer.extractor.domain.event.EventEnums;
 import com.marksandspencer.extractor.domain.persistence.Product;
 import com.marksandspencer.extractor.domain.persistence.ProductEnums;
@@ -55,6 +57,9 @@ public class ProductUpdateEventHandler {
 
     @Value("${kafka.handler.baseProductUrl}")
     private String baseUrl;
+
+    @Autowired
+    private EventIntegrityService eventIntegrityService;
 
     @Autowired
     private EventHubService eventHubService;
@@ -117,12 +122,20 @@ public class ProductUpdateEventHandler {
             } else if (product.getAssortmentListType().equals(ProductEnums.AssortmentListType.FOODS)) {
                 eventType = EventEnums.PRODUCT_FOODS.value();
             }
-            eventHubService.sendEvent(eventMetaData, eventType, ChangeTypeEnums.UPDATE);
+            emitEventIfMostRecent(eventMetaData, eventType, ChangeTypeEnums.UPDATE);
 
         } catch (Exception e) {
             logger.error("Error Thrown in Event Hub " + e.getMessage());
         }
 
+    }
+
+    private void emitEventIfMostRecent(final EventMetaData eventMetaData, final String eventType, final ChangeTypeEnums changeType) throws Exception {
+        final EventHistory eventTypeHistory = eventIntegrityService.getEventHistory(eventType);
+        if (eventIntegrityService.isEventToSend(eventMetaData, changeType, eventTypeHistory)) {
+            eventHubService.sendEvent(eventMetaData, eventType, changeType);
+            eventIntegrityService.updateEventHistory(eventMetaData, eventType, eventTypeHistory, changeType);
+        }
     }
 
     private Map<String, String> getChangedAttributes(Product product, Product existingProduct) {
@@ -150,5 +163,7 @@ public class ProductUpdateEventHandler {
         this.eventHubService = eventHubService;
     }
 
-
+    public void setEventIntegrityService(final EventIntegrityService eventIntegrityService) {
+        this.eventIntegrityService = eventIntegrityService;
+    }
 }

@@ -3,9 +3,12 @@ package com.marksandspencer.extractor.handler;
 import com.marksandspencer.domain.ChangeTypeEnums;
 import com.marksandspencer.domain.EventMetaData;
 import com.marksandspencer.eventhub.service.EventHubService;
+import com.marksandspencer.events.integrity.domain.EventHistory;
+import com.marksandspencer.events.integrity.service.EventIntegrityService;
 import com.marksandspencer.extractor.domain.persistence.Product;
 import com.marksandspencer.extractor.domain.persistence.deletedupc.ProductDeleted;
 import com.marksandspencer.extractor.factory.ProductFactory;
+import com.marksandspencer.extractor.factory.events.EventHistoryFactory;
 import com.marksandspencer.extractor.handler.event.ProductUpdateEventHandler;
 import com.marksandspencer.extractor.repository.ProductDeletedRepository;
 import com.marksandspencer.extractor.repository.ProductRepository;
@@ -46,6 +49,8 @@ public class ProductUpdateHandlerTest {
 
 	private final EventHubService eventHubService = mock(EventHubService.class);
 
+	private final EventIntegrityService eventIntegrityService = mock(EventIntegrityService.class);
+
 	private final ProductUpdateHandler productUpdateHandler = new ProductUpdateHandler();
 
 	private static final String PRODUCT_CLOTHING_AND_HOME = "ProductClothingAndHome";
@@ -56,12 +61,15 @@ public class ProductUpdateHandlerTest {
 
 	private static final String SEND_ATTRIBUTE_CHANGE_EVENTS = "sendAttributeChangeEvents";
 
+	private static final EventHistory EVENT_HISTORY = EventHistoryFactory.buildEventHistory();
+
 
 	@Before
 	public void before() {
 		productUpdateHandler.setProductRepository(productRepository);
 		productUpdateHandler.setProductDeletedRepository(productDeletedRepository);
 		productUpdateEventHandler.setEventHubService(eventHubService);
+		productUpdateEventHandler.setEventIntegrityService(eventIntegrityService);
 		productUpdateHandler.setProductUpdateEventHandler(productUpdateEventHandler);
 		setField(productUpdateHandler, SEND_EVENTS_FLAG, true);
 		setField(productUpdateEventHandler, SEND_STATUS_CHANGE_EVENTS_FLAG, true);
@@ -71,6 +79,7 @@ public class ProductUpdateHandlerTest {
 	@Test
 	public void testHandlerIfProductIsUpdatedInDbAndEventIsEmitted() throws Exception {
 		setField(productUpdateEventHandler, BASE_URL, URL);
+		eventsAreValid(true);
 		productUpdateHandler.saveProduct(PRODUCT_UPDATED, PRODUCT);
 
 		verify(eventHubService, times(2)).sendEvent(any(EventMetaData.class), eq(PRODUCT_CLOTHING_AND_HOME), eq(ChangeTypeEnums.UPDATE));
@@ -80,6 +89,7 @@ public class ProductUpdateHandlerTest {
 	@Test
 	public void testHandlerIfNoEventIsEmittedWhenValuesAreNotChanged() throws Exception {
 		setField(productUpdateEventHandler, BASE_URL, URL);
+		eventsAreValid(true);
 		productUpdateHandler.saveProduct(PRODUCT, PRODUCT);
 
 		verify(eventHubService, never()).sendEvent(any(EventMetaData.class), anyString(), anyObject());
@@ -89,6 +99,7 @@ public class ProductUpdateHandlerTest {
     @Test
     public void testHandlerIfNoEventIsEmittedWhenValuesAreInsertedInitially() throws Exception {
         setField(productUpdateEventHandler, BASE_URL, URL);
+        eventsAreValid(true);
         productUpdateHandler.saveProduct(PRODUCT, null);
 
         verify(eventHubService , never()).sendEvent(any(EventMetaData.class), anyString(), anyObject());
@@ -119,6 +130,11 @@ public class ProductUpdateHandlerTest {
 		productUpdateHandler.processProduct(PRODUCT_OUTDATED);
 
 		verify(productRepository , never()).save(PRODUCT);
+	}
+
+	private void eventsAreValid(final boolean areEventsValid) {
+		when(eventIntegrityService.getEventHistory(any())).thenReturn(EVENT_HISTORY);
+		when(eventIntegrityService.isEventToSend(any(), any(), any())).thenReturn(areEventsValid);
 	}
 
 }

@@ -9,8 +9,8 @@ import org.springframework.data.mongodb.repository.config.EnableMongoRepositorie
 
 @SpringBootApplication
 @EnableConfigurationProperties
-@ComponentScan(basePackages = {"com.marksandspencer.*"})
-@EnableMongoRepositories(basePackages = {"com.marksandspencer.*"})
+@ComponentScan(basePackages = {"com.marksandspencer.extractor.*", "com.marksandspencer.events.integrity.*"})
+@EnableMongoRepositories(basePackages = {"com.marksandspencer.extractor.*", "com.marksandspencer.events.integrity.*"})
 @EnableMongoAuditing
 public class ExtractorApplication {
 
