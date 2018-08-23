@@ -3,6 +3,7 @@ package com.marksandspencer.extractor.domain.persistence;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
+import org.apache.commons.lang3.builder.ToStringBuilder;
 import org.springframework.data.mongodb.core.index.Indexed;
 
 import java.util.List;
@@ -12,132 +13,22 @@ public class Version {
 
     private Integer version;
 
-    private String depth;
-
-    private String height;
-
-    private String width;
-
-    private String unitsOfDimension;
-
-    private String volume;
-
-    private String unitsOfVolume;
-
-    private String grossWeight;
-
-    private Double unitNetWeight;
-
-    private Double drainedWeight;
-
-    private String unitsOfWeight;
-
     private Barcodes barcodes;
-
-    private ComparativePricing comparativePricing;
 
     public Integer getVersion() {
         return version;
     }
 
-    public void setVersion(Integer version) {
+    public void setVersion(final Integer version) {
         this.version = version;
-    }
-
-    public String getDepth() {
-        return depth;
-    }
-
-    public void setDepth(String depth) {
-        this.depth = depth;
-    }
-
-    public String getHeight() {
-        return height;
-    }
-
-    public void setHeight(String height) {
-        this.height = height;
-    }
-
-    public String getWidth() {
-        return width;
-    }
-
-    public void setWidth(String width) {
-        this.width = width;
-    }
-
-    public String getUnitsOfDimension() {
-        return unitsOfDimension;
-    }
-
-    public void setUnitsOfDimension(String unitsOfDimension) {
-        this.unitsOfDimension = unitsOfDimension;
-    }
-
-    public String getVolume() {
-        return volume;
-    }
-
-    public void setVolume(String volume) {
-        this.volume = volume;
-    }
-
-    public String getUnitsOfVolume() {
-        return unitsOfVolume;
-    }
-
-    public void setUnitsOfVolume(String unitsOfVolume) {
-        this.unitsOfVolume = unitsOfVolume;
-    }
-
-    public String getGrossWeight() {
-        return grossWeight;
-    }
-
-    public void setGrossWeight(String grossWeight) {
-        this.grossWeight = grossWeight;
-    }
-
-    public Double getUnitNetWeight() {
-        return unitNetWeight;
-    }
-
-    public void setUnitNetWeight(Double unitNetWeight) {
-        this.unitNetWeight = unitNetWeight;
-    }
-
-    public Double getDrainedWeight() {
-        return drainedWeight;
-    }
-
-    public void setDrainedWeight(Double drainedWeight) {
-        this.drainedWeight = drainedWeight;
-    }
-
-    public String getUnitsOfWeight() {
-        return unitsOfWeight;
-    }
-
-    public void setUnitsOfWeight(String unitsOfWeight) {
-        this.unitsOfWeight = unitsOfWeight;
     }
 
     public Barcodes getBarcodes() {
         return barcodes;
     }
 
-    public void setBarcodes(Barcodes barcodes) {
+    public void setBarcodes(final Barcodes barcodes) {
         this.barcodes = barcodes;
-    }
-
-    public ComparativePricing getComparativePricing() {
-        return comparativePricing;
-    }
-
-    public void setComparativePricing(ComparativePricing comparativePricing) {
-        this.comparativePricing = comparativePricing;
     }
 
     @Override
@@ -150,18 +41,7 @@ public class Version {
 
         return new EqualsBuilder()
                 .append(version, version1.version)
-                .append(unitNetWeight, version1.unitNetWeight)
-                .append(drainedWeight, version1.drainedWeight)
-                .append(unitsOfWeight, version1.unitsOfWeight)
-                .append(depth, version1.depth)
-                .append(height, version1.height)
-                .append(width, version1.width)
-                .append(unitsOfDimension, version1.unitsOfDimension)
-                .append(volume, version1.volume)
-                .append(unitsOfVolume, version1.unitsOfVolume)
-                .append(grossWeight, version1.grossWeight)
                 .append(barcodes, version1.barcodes)
-                .append(comparativePricing, version1.comparativePricing)
                 .isEquals();
     }
 
@@ -169,38 +49,16 @@ public class Version {
     public int hashCode() {
         return new HashCodeBuilder(17, 37)
                 .append(version)
-                .append(depth)
-                .append(height)
-                .append(width)
-                .append(unitsOfDimension)
-                .append(volume)
-                .append(unitsOfVolume)
-                .append(grossWeight)
-                .append(unitNetWeight)
-                .append(drainedWeight)
-                .append(unitsOfWeight)
                 .append(barcodes)
-                .append(comparativePricing)
                 .toHashCode();
     }
 
     @Override
     public String toString() {
-        return "Version{"
-                + "version=" + version
-                + ", depth='" + depth + '\''
-                + ", height='" + height + '\''
-                + ", width='" + width + '\''
-                + ", unitsOfDimension='" + unitsOfDimension + '\''
-                + ", volume='" + volume + '\''
-                + ", unitsOfVolume='" + unitsOfVolume + '\''
-                + ", grossWeight='" + grossWeight + '\''
-                + ", unitNetWeight=" + unitNetWeight
-                + ", drainedWeight=" + drainedWeight
-                + ", unitsOfWeight=" + unitsOfWeight
-                + ", barcodes=" + barcodes
-                + ", comparativePricing=" + comparativePricing
-                + '}';
+        return new ToStringBuilder(this)
+                .append("version", version)
+                .append("barcodes", barcodes)
+                .toString();
     }
 
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
