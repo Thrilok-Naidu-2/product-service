@@ -1,12 +1,7 @@
 package com.marksandspencer.extractor.configuration;
 
-import com.marksandspencer.common.service.EventHubService;
-import com.marksandspencer.extractor.domain.kafka.I0016Message;
-import com.marksandspencer.extractor.domain.mq.I0022Message;
 import com.marksandspencer.utils.json.util.ValidationJsonUtils;
-import com.marksandspencer.utils.xstream.XStreamFactory;
 import com.mongodb.MongoClientOptions;
-import com.thoughtworks.xstream.XStream;
 import io.prometheus.client.exporter.MetricsServlet;
 import io.prometheus.client.hotspot.DefaultExports;
 import io.prometheus.client.spring.boot.SpringBootMetricsCollector;
@@ -37,20 +32,6 @@ public class ApplicationConfig extends WebMvcConfigurerAdapter {
 	@Value("${spring.data.mongodb.maxConnectionIdleTimeInMs}")
 	private int maxConnectionIdleTimeInMs;
 
-	/**
-	 * This is used in the ProductDeleted  persistence class when setting the name of the collection in the database.
-	 */
-	@Value("${spring.data.mongodb.productDeletedCollectionName}")
-	private String productDeletedCollectionName;
-
-	@Bean
-	public EventHubService eventHubService(@Value("${eventhub.sasKey}") final String sasKey,
-	                                       @Value("${eventhub.sasKeyName}") final String sasKeyName,
-	                                       @Value("${eventhub.nameSpaceName}") final String nameSpaceName,
-	                                       @Value("${eventhub.eventHubName}") final String eventHubName) {
-		return new EventHubService(sasKey, sasKeyName, nameSpaceName, eventHubName, null);
-	}
-
 	@Bean
 	public MongoClientOptions mongoClientOptions(final SecurityConfig securityConfig) {
 		if (securityConfig.getAzureConn()) {
@@ -66,24 +47,6 @@ public class ApplicationConfig extends WebMvcConfigurerAdapter {
 
 	public void setCollectionName(final String collectionName) {
 		this.collectionName = collectionName;
-	}
-
-	public String getProductDeletedCollectionName() {
-		return productDeletedCollectionName;
-	}
-
-	public void setProductDeletedCollectionName(String productDeletedCollectionName) {
-		this.productDeletedCollectionName = productDeletedCollectionName;
-	}
-
-	@Bean
-	public XStream i0016XStream() {
-		return XStreamFactory.buildXStream(I0016Message.class);
-	}
-
-	@Bean
-	public XStream i0022XStream() {
-		return XStreamFactory.buildXStream(I0022Message.class);
 	}
 
 	@Bean
