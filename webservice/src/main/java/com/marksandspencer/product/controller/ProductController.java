@@ -196,7 +196,7 @@ public class ProductController {
 		return getProductsListResponseEntity(productIds, stroke, colourCode, replenishmentMethod);
 	}
 
-	@RequestMapping(value = {"/v1/details/item", "/v1/details/hierarchyLevel8Values"}, method = RequestMethod.POST , consumes = {"application/json"}, produces = {"application/json"})
+	@RequestMapping(value = {"/v1/details/hierarchyLevel8Values"}, method = RequestMethod.POST , consumes = {"application/json"}, produces = {"application/json"})
 	@ApiImplicitParams({
 			@ApiImplicitParam(name = "sort", allowMultiple = true, dataType = "string", paramType = "query",
 					value = "Sorting criteria in the format: property(,asc|desc). "
