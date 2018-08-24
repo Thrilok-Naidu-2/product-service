@@ -53,6 +53,8 @@ public class DownstreamIntegrationTest {
 
 	private static final String DETAILS_PATH = "details/";
 
+	private static final String IDS_PATH = "ids/";
+
 	private static final String DELIVERY_PATH = "context/supplychain/id/";
 
 	private static final String DELIVERY_DATA_LIST_PATH = "context/supplychain/ids";
@@ -227,7 +229,7 @@ public class DownstreamIntegrationTest {
 				.contentType(ContentType.JSON)
 				.body(getInputAsProductId(PRODUCT_ID))
 		.when()
-				.post(path + V1 + DETAILS_PATH)
+				.post(path + V1 + IDS_PATH)
 		.then()
 				.statusCode(200)
 				.body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCTS_200_SCHEMA_JSON))
@@ -567,7 +569,7 @@ public class DownstreamIntegrationTest {
 				.queryParam(PARAMETER_STROKE, "100")
 				.queryParam(PARAMETER_COLOUR_CODE, COLOUR_CODE)
 		.when()
-				.post(path + V1 + DETAILS_PATH)
+				.post(path + V1 + IDS_PATH)
 		.then()
 				.statusCode(200)
 				.body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCTS_200_SCHEMA_JSON))
@@ -598,7 +600,7 @@ public class DownstreamIntegrationTest {
 				.queryParam(PARAMETER_COLOUR_CODE, COLOUR_CODE)
 				.queryParam(PARAMETER_REPLENISHMENT_METHOD, REPLENISHMENT_METHOD)
 		.when()
-				.post(path + V1 + DETAILS_PATH)
+				.post(path + V1 + IDS_PATH)
 		.then()
 				.statusCode(200)
 				.body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCTS_200_SCHEMA_JSON))
@@ -614,7 +616,7 @@ public class DownstreamIntegrationTest {
 				.body(getInputAsProductId(PRODUCT_ID))
 				.queryParam(PARAMETER_STROKE, "100")
 		.when()
-				.post(path + V1 + DETAILS_PATH)
+				.post(path + V1 + IDS_PATH)
 		.then()
 				.statusCode(200)
 				.body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCTS_200_SCHEMA_JSON))
@@ -630,7 +632,7 @@ public class DownstreamIntegrationTest {
 				.body(getInputAsProductId(PRODUCT_ID))
 				.queryParam(PARAMETER_COLOUR_CODE, COLOUR_CODE)
 		.when()
-				.post(path + V1 + DETAILS_PATH)
+				.post(path + V1 + IDS_PATH)
 		.then()
 				.statusCode(200)
 				.body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCTS_200_SCHEMA_JSON))

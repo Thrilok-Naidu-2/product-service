@@ -348,40 +348,6 @@ traits: !include common/common-traits.yaml
           application/json:
             type: !include responses/get-product-200.schema.json
             example: !include responses/get-product-200.example.json
-  post:
-    (deprecate): Move to /ids
-    displayName: POST_product_details_list
-    description: |
-      TO BE REMOVED PERMENANTLY - Should be /ids post, and no query parameters
-      Post a list of product Ids and get a list of products back with optional filters.
-    securedBy: basic
-    queryParameters:
-      stroke?:
-        displayName: stroke filter
-        description: stroke number to filter by
-        type: string
-        example: "12234"
-      replenishmentMethod?:
-        description: filter by replenishment method
-        type: string
-        enum: ["outlet", "mainchain"]
-        example: "outlet"
-      colourCode?:
-        displayName: Colour Code
-        description: Colour code of the product
-        type: string
-        example: "Y0"
-    body:
-      application/json:
-        type: !include requests/request-details-products-productIds.schema.json
-        example: !include requests/request-details-products-productIds.example.json
-    is: [with-common-error-responses-json]
-    responses:
-      200:
-        body:
-          application/json:
-            type: !include responses/get-products-200.schema.json
-            example: !include responses/get-products-200.example.json
   /barcodes:
     type: general-types
     post:
