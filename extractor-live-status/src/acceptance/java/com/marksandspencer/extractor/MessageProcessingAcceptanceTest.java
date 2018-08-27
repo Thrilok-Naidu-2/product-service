@@ -3,7 +3,7 @@ package com.marksandspencer.extractor;
 
 import com.marksandspencer.extractor.domain.persistence.LiveProduct;
 import com.marksandspencer.extractor.kafka.Listener;
-import com.marksandspencer.extractor.repository.ProductLiveRepository;
+import com.marksandspencer.extractor.repository.ProductLiveEventRepository;
 import com.marksandspencer.utils.files.FileUtils;
 import org.json.simple.JSONObject;
 import org.json.simple.parser.JSONParser;
@@ -53,7 +53,7 @@ public class MessageProcessingAcceptanceTest {
     private int kafkaTimeout;
 
     @Resource
-    private ProductLiveRepository productLiveRepository;
+    private ProductLiveEventRepository productLiveRepository;
 
     @Autowired
     private Listener productLiveExtractor;

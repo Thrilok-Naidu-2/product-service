@@ -20,11 +20,11 @@ import java.util.Collection;
 @EnableWebMvc
 @EnableCaching
 @Configuration
-@ComponentScan(value = {"com.marksandspencer.utils", "com.marksandspencer.extractor"})
+@ComponentScan(value = {"com.marksandspencer.extractor"})
 public class ApplicationConfig extends WebMvcConfigurerAdapter {
 
 	/**
-	 * This is used in the Product persistence class when setting the name of the collection in the database.
+	 * This is used in the Live Product persistence class when setting the name of the collection in the database.
 	 */
 	@Value("${spring.data.mongodb.collectionName}")
 	private String collectionName;
@@ -69,6 +69,6 @@ public class ApplicationConfig extends WebMvcConfigurerAdapter {
 
 	@Bean
 	ValidationJsonUtils validationJsonUtils() {
-		return new ValidationJsonUtils("resource:/contract/raml/responses/product.schema.json#/properties/product");
+		return new ValidationJsonUtils("resource:product-live-event.schema.json");
 	}
 }

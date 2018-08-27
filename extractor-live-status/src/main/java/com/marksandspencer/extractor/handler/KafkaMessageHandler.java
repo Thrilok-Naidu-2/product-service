@@ -32,12 +32,12 @@ public class KafkaMessageHandler {
     }
 
     private void process(final ProductLiveEvent event) {
-        logWithMessageId(event);
+        logWithEventId(event);
         logger.info("Processing Event.");
         productLiveEventHandler.processEvent(event);
     }
 
-    private void logWithMessageId(final ProductLiveEvent productLiveEvent) {
+    private void logWithEventId(final ProductLiveEvent productLiveEvent) {
         if (productLiveEvent != null && productLiveEvent.getEventId() != null) {
             String eventId = productLiveEvent.getEventId();
             MDC.put("eventId", eventId);

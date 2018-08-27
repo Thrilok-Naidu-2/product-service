@@ -12,9 +12,11 @@ spring:
       host: localhost
       port: 27017
       database: regDB
-      collectionName: Product
-      productDeletedCollectionName: ProductDeleted
+      collectionName: LiveProduct
       maxConnectionIdleTimeInMs: 1740000
+# Setting our own beans for what Error Controller to use so we don't want the autoconfig to run
+  autoconfigure:
+    exclude: com.marksandspencer.logging.LoggingAutoConfiguration
   aop:
     # We want output names of classes rather than the name of the proxy class
     proxy-target-class: true
@@ -23,46 +25,22 @@ spring:
       write-dates-as-timestamps: false
 logging:
   level.root: ERROR
-logging.level.com.marksandspencer: debug
+logging.level.com.marksandspencer: info
 kafka:
   bootstrap-server: localhost:9092
   timeout: 10000
-  topic: I0016
-  group: local_prodex_03
+  topic: ProductLiveEvent_local
+  group: local_product_extractor_live_event
   concurrency: 2
   handler:
     baseProductUrl: product-service-local.dev.platform.mnscorp.net
 
-eventhub:
-  sendEvents: true
-  statusChangeUpdateEvents: true
-  attributeChangeUpdateEvents: false
-  deleteEvents: true
-  sasKeyName: es
-  storageAccountName: es-dev-eventhub
-  nameSpaceName: es-eventhub
-  eventHubName: es-eventhub
-
-mq:
-  host1: dev-eun-mqqm-es-pip-0001.northeurope.cloudapp.azure.com
-  host2: dev-eun-mqqm-es-pip-0002.northeurope.cloudapp.azure.com
-  port: 9414
-  queue: MS_AZ.SAP_REF_DATA_I022.ERQ
-  queue-manager1: AZMQES01
-  queue-manager2: AZMQES02
-  channel: CONNECT.SVRCONN
-  username: admin
-  receive-timeout: 10000
-
-parser:
-  I0016:
-    itemIdHierarchyLevel: "08"
 server:
   port: 8080
 
 ---
 spring:
-  profiles: test
+  profiles: acceptanceTest
   data:
     mongodb:
       port: 27077
@@ -72,29 +50,6 @@ spring:
     embedded:
       features: ONLY_WITH_SSL,sync_delay,no_http_interface_arg
       version: 3.6.4
-
----
-spring:
-  profiles: acceptanceTest
-  data:
-    mongodb:
-      port: 27017
-  artemis:
-    mode: embedded
-  mongodb:
-    embedded:
-      features: ONLY_WITH_SSL,sync_delay,no_http_interface_arg
-      version: 3.6.4
-
-mq:
-  host1: localhost
-  port: 1414
-  queue: LQ1
-  queue-manager1: QM1
-  channel: CONNECT.SVRCONN
-  username: admin
-  receive-timeout: 10000
-
 ---
 spring:
   profiles: stage
@@ -105,8 +60,7 @@ spring:
       username: botman
       database: stage-es-0001
       authentication-database: admin
-      collectionName: Product_v3_08
-      productDeletedCollectionName: ProductDeleted_02
+      collectionName: LiveProduct_v1
 security:
   azureConn: true
 
@@ -114,19 +68,12 @@ security:
 kafka:
   bootstrap-server: dev-eun-kafka-pip-0001.northeurope.cloudapp.azure.com:9092, dev-eun-kafka-pip-0002.northeurope.cloudapp.azure.com:9092, dev-eun-kafka-pip-0003.northeurope.cloudapp.azure.com:9092
   timeout: 10000
-  topic: I0016
-  group: stage_productextractor_12
+  topic: ProductLiveEvent
+  group: stage_product_extractor_live_event
   concurrency: 2
   handler:
     baseProductUrl: product-service-stage.dev.platform.mnscorp.net
 
-mq:
-  host1: dev-eun-mqqm-es-pip-0001.northeurope.cloudapp.azure.com
-  host2: dev-eun-mqqm-es-pip-0002.northeurope.cloudapp.azure.com
-  queue-manager1: AZMQES01
-  queue-manager2: AZMQES02
-  port: 9414
-  queue: MS_AZ.SAP_REF_DATA_I022.STAGE.ERQ
 ---
 spring:
   profiles: dev
@@ -137,8 +84,7 @@ spring:
       username: botman
       database: dev-es-0001
       authentication-database: admin
-      collectionName: Product_v3_03
-      productDeletedCollectionName: ProductDeleted_01
+      collectionName: LiveProduct_v1
 
 security:
   azureConn: true
@@ -146,19 +92,12 @@ security:
 kafka:
   bootstrap-server: dev-eun-kafka-pip-0001.northeurope.cloudapp.azure.com:9092, dev-eun-kafka-pip-0002.northeurope.cloudapp.azure.com:9092, dev-eun-kafka-pip-0003.northeurope.cloudapp.azure.com:9092
   timeout: 10000
-  topic: I0016_dev
-  group: dev_productextractor_07
+  topic: ProductLiveEvent_dev
+  group: dev_product_extractor_live_event
   concurrency: 2
   handler:
-    baseProductUrl: product-service.dev.platform.mnscorp.net
+     baseProductUrl: product-service.dev.platform.mnscorp.net
 
-mq:
-  host1: dev-eun-mqqm-es-pip-0001.northeurope.cloudapp.azure.com
-  host2: dev-eun-mqqm-es-pip-0002.northeurope.cloudapp.azure.com
-  queue-manager1: AZMQES01
-  queue-manager2: AZMQES02
-  port: 9414
-  queue: MS_AZ.SAP_REF_DATA_I022.ERQ
 ---
 spring:
   profiles: prod
@@ -169,9 +108,7 @@ spring:
       username: botman
       database: prod-es-0001
       authentication-database: admin
-      #collectionName to be removed from application.yml. It's passed as javaopts in helm vales and will override this. Please change in Helm.
-      collectionName: Product_06
-      productDeletedCollectionName: ProductDeleted_02
+      collectionName: LiveProduct_v1
 
 security:
   azureConn: true
@@ -179,16 +116,10 @@ security:
 kafka:
   bootstrap-server: prod-eun-kafka-cls-pip-0001.northeurope.cloudapp.azure.com:9092,prod-eun-kafka-cls-pip-0002.northeurope.cloudapp.azure.com:9092,prod-eun-kafka-cls-pip-0003.northeurope.cloudapp.azure.com:9092
   timeout: 10000
-  #Topic & Group to be removed from application.yml. It's passed as javaopts in helm vales and will override this. Please change in Helm.
-  topic: I0016
-  group: prod_product_08
+  topic: ProductLiveEvent
+  group: prod_product_extractor_live_event
   concurrency: 2
   handler:
     baseProductUrl: product-service.prod.services.mnscorp.net
 
-mq:
-  host1: prod-eun-mqqm-es-pip-0001.northeurope.cloudapp.azure.com
-  queue-manager1: AZMQES01
-  port: 9414
-  queue: MS_AZ.SAP_REF_DATA_I022.ERQ
 ---

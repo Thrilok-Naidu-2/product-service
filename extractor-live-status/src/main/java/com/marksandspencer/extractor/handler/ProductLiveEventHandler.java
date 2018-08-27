@@ -3,7 +3,7 @@ package com.marksandspencer.extractor.handler;
 import com.marksandspencer.extractor.domain.kafka.ProductLiveEvent;
 import com.marksandspencer.extractor.domain.persistence.LiveProduct;
 import com.marksandspencer.extractor.parser.ProductLiveEventParser;
-import com.marksandspencer.extractor.repository.ProductLiveRepository;
+import com.marksandspencer.extractor.repository.ProductLiveEventRepository;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -15,7 +15,7 @@ public class ProductLiveEventHandler {
 	private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
 	@Autowired
-	private ProductLiveRepository productLiveRepository;
+	private ProductLiveEventRepository productLiveRepository;
 
 	@Autowired
 	private ProductLiveEventParser productLiveEventParser;
@@ -34,13 +34,8 @@ public class ProductLiveEventHandler {
 		}
 	}
 
-	public ProductLiveRepository getProductRepository() {
-		return productLiveRepository;
-	}
-
-	//TODO - do injection through constructor
-	public void setProductRepository(final ProductLiveRepository productRepository) {
+	public ProductLiveEventHandler(final ProductLiveEventRepository productLiveRepository, final ProductLiveEventParser productLiveEventParser) {
 		this.productLiveRepository = productLiveRepository;
+		this.productLiveEventParser = productLiveEventParser;
 	}
-
 }
