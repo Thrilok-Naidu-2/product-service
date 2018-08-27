@@ -83,6 +83,13 @@ public class ProductFactory {
         product.setAssortmentListType(ProductEnums.AssortmentListType.C_AND_H);
         Map<ProductEnums.BarcodeType, String> barcodes = new HashMap<ProductEnums.BarcodeType, String>();
         barcodes.put(ProductEnums.BarcodeType.UPC, "123");
+        List<Version> versions = new ArrayList<>(1);
+        Version version = new Version();
+        Version.Barcodes versionBarcodes = new Version.Barcodes();
+        versionBarcodes.setUpc(asList("123"));
+        version.setBarcodes(versionBarcodes);
+        versions.add(version);
+        product.setVersion(versions);
         product.setBarcodes(barcodes);
 
         final List<Product.Description> productDescriptions = new ArrayList<>();
