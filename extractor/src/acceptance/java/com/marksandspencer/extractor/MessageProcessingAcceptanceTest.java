@@ -789,7 +789,7 @@ public class MessageProcessingAcceptanceTest {
 
     private void pollKafkaTopicAndAssertEventData() throws InterruptedException, IOException {
 
-        ConsumerRecord<String, String> receivedProductLiveEvent = productLiveEventRecords.poll(10, TimeUnit.SECONDS);
+        ConsumerRecord<String, String> receivedProductLiveEvent = productLiveEventRecords.poll(1, TimeUnit.SECONDS);
 
         assertNotNull("Product Live Event not sent when Product moved to Status 05", receivedProductLiveEvent);
 
@@ -810,7 +810,7 @@ public class MessageProcessingAcceptanceTest {
 
     private void pollKafkaTopicAndAssertNoEvent() throws InterruptedException, IOException {
 
-        ConsumerRecord<String, String> receivedProductLiveEvent = productLiveEventRecords.poll(10, TimeUnit.SECONDS);
+        ConsumerRecord<String, String> receivedProductLiveEvent = productLiveEventRecords.poll(1, TimeUnit.SECONDS);
 
         assertNull("Product Live Event should not be sent when Product moved is not moved to Status 05", receivedProductLiveEvent);
     }
