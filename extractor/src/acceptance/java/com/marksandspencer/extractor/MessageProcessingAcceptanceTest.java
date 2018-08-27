@@ -591,7 +591,7 @@ public class MessageProcessingAcceptanceTest {
 
     @Test
     public void shouldSendProductLiveEventWhenProductMovesToStatus05() throws Exception {
-        createKafkaConsumer();
+        createKafkaConsumer("product_live_consumer_group_1");
 
         addMessageFromFile(FILE_NAME_STATUS_04);
         addMessageFromFile(FILE_NAME_STATUS_05);
@@ -603,7 +603,7 @@ public class MessageProcessingAcceptanceTest {
 
     @Test
     public void shouldNotSendProductLiveEventWhenProductNotInStatus05() throws Exception {
-        createKafkaConsumer();
+        createKafkaConsumer("product_live_consumer_group_2");
 
         addMessageFromFile(FILE_NAME_STATUS_04);
 
@@ -776,8 +776,8 @@ public class MessageProcessingAcceptanceTest {
 
     }
 
-    private void createKafkaConsumer() throws Exception {
-        final Map<String, Object> consumerProps = KafkaTestUtils.consumerProps("ProductLiveEventConsumerGroup", "false", embeddedKafka);
+    private void createKafkaConsumer(final String consumerGroup) throws Exception {
+        final Map<String, Object> consumerProps = KafkaTestUtils.consumerProps(consumerGroup, "false", embeddedKafka);
         final DefaultKafkaConsumerFactory<String, String> consumerFactory = new DefaultKafkaConsumerFactory<>(consumerProps);
         ContainerProperties containerProperties = new ContainerProperties(productLiveEventTopic);
         productLiveEventListenerContainer = new KafkaMessageListenerContainer<>(consumerFactory, containerProperties);
