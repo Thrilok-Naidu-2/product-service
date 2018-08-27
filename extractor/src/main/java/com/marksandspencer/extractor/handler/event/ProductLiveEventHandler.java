@@ -2,6 +2,7 @@ package com.marksandspencer.extractor.handler.event;
 
 import com.marksandspencer.common.service.ChangeTypeEnums;
 import com.marksandspencer.extractor.domain.event.Event;
+import com.marksandspencer.extractor.domain.event.EventEnums;
 import com.marksandspencer.extractor.domain.event.ProductLiveEvent;
 import com.marksandspencer.extractor.domain.persistence.Product;
 import com.marksandspencer.extractor.domain.persistence.Version;
@@ -34,8 +35,8 @@ public class ProductLiveEventHandler {
 
 	private final KafkaMessageSender kafkaMessageSender;
 
-	private static final String PATH_TO_RESOURCE = "/api/products/v1/details";
-
+	private static final String PATH_TO_RESOURCE = "/api/products/v1/details/id/";
+	
 	@Autowired
 	public ProductLiveEventHandler(final KafkaMessageSender kafkaMessageSender) {
 		this.kafkaMessageSender = kafkaMessageSender;
@@ -65,7 +66,7 @@ public class ProductLiveEventHandler {
 		ProductLiveEvent productLiveEvent = new ProductLiveEvent();
 		UUID eventId = UUID.randomUUID();
 		productLiveEvent.setEventId(eventId.toString());
-		productLiveEvent.setEventName(EVENT_NAME);
+		productLiveEvent.setEventName(EventEnums.PRODUCT_LIVE_EVENT.value());
 		productLiveEvent.setEventType(ChangeTypeEnums.UPDATE.value());
 		productLiveEvent.setEventTime(Instant.now());
 
@@ -83,15 +84,16 @@ public class ProductLiveEventHandler {
 
 		productLiveEvent.setEventMessages(eventMessages);
 
-		productLiveEvent.setEventUrl(generateUri());
+		productLiveEvent.setEventUrl(generateUri(product));
 
 		return productLiveEvent;
 	}
 
-	private String generateUri() {
-		final String url = baseUrl + PATH_TO_RESOURCE;
-		return url;
+	private String generateUri(final Product product) {
+		final String apiKey = baseUrl + PATH_TO_RESOURCE + product.getProductId();
+		return apiKey;
 	}
+
 
 	private ProductLiveEvent.Version createVersion(Version version) {
 		ProductLiveEvent.Version versionInfo = new ProductLiveEvent.Version();

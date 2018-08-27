@@ -188,14 +188,6 @@ public class ProductLiveEvent implements Event {
 			this.lastUpdatedSource = lastUpdatedSource;
 		}
 
-		public EventMessage(final String productId, final String assortmentListType, final String status, final List<Version> version, final Instant lastUpdatedSource) {
-			this.productId = productId;
-			this.assortmentListType = assortmentListType;
-			this.status = status;
-			this.version = version;
-			this.lastUpdatedSource = lastUpdatedSource;
-		}
-
 		@Override
 		public boolean equals(Object o) {
 			if (this == o) {

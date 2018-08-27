@@ -154,8 +154,6 @@ public class MessageProcessingAcceptanceTest {
 
     private static final String  DELETED_PRODUCT_STATUS_1 = "08";
 
-    private static final String  DELETED_PRODUCT_STATUS_2 = "05";
-
     private static final String DELETED_PRODUCT_ASSORTMENT_TYPE = "ClothingAndHome";
 
     private static final String DELETED_PRODUCT_BARCODE = "06478636";
@@ -204,8 +202,6 @@ public class MessageProcessingAcceptanceTest {
 
     private final List<ProductMessage> messages = new ArrayList<>();
 
-    private final List<ProductMessage> messagesPack = new ArrayList<>();
-
     private final List<Product> products = new ArrayList<>();
 
     private final List<ProductDeleted> deletedProducts = new ArrayList<>();
@@ -213,6 +209,8 @@ public class MessageProcessingAcceptanceTest {
     private static final String LANGUAGE_EN = "EN";
 
     private static final String LANGUAGE_FR = "FR";
+
+    private String pathToProduct = "product-service-local.dev.platform.mnscorp.net/api/products/v1/details/id/";
 
     @BeforeClass
     public static void setUpBeforeClass() throws Exception {
@@ -786,9 +784,16 @@ public class MessageProcessingAcceptanceTest {
 
         ProductLiveEvent productLiveEvent = new ObjectMapper().readValue(receivedProductLiveEvent.value(), ProductLiveEvent.class);
 
+        assertEquals(EventEnums.PRODUCT_LIVE_EVENT.value(), productLiveEvent.getEventName());
+        assertEquals(ChangeTypeEnums.UPDATE.value(), productLiveEvent.getEventType());
+        assertNotNull(productLiveEvent.getEventId());
+        assertNotNull(productLiveEvent.getEventTime());
+        assertEquals(pathToProduct + products.get(1).getProductId(), productLiveEvent.getEventUrl());
+
         assertEquals(products.get(1).getProductId(), productLiveEvent.getEventMessages().get(0).getProductId());
         assertEquals(products.get(1).getAssortmentListType().value(), productLiveEvent.getEventMessages().get(0).getAssortmentListType());
         assertEquals(products.get(1).getStatus(), productLiveEvent.getEventMessages().get(0).getStatus());
         assertEquals(products.get(1).getVersion().get(0).getBarcodes().getUpc(), productLiveEvent.getEventMessages().get(0).getVersion().get(0).getBarcodes().getUpc());
+        assertEquals(products.get(1).getLastUpdatedSource(), productLiveEvent.getEventMessages().get(0).getLastUpdatedSource());
     }
 }
