@@ -7,7 +7,6 @@ import com.marksandspencer.extractor.domain.persistence.deletedupc.ProductDelete
 import com.marksandspencer.extractor.factory.ProductFactory;
 import com.marksandspencer.extractor.handler.event.ProductLiveEventHandler;
 import com.marksandspencer.extractor.handler.event.ProductUpdateEventHandler;
-import com.marksandspencer.extractor.kafka.KafkaMessageSender;
 import com.marksandspencer.extractor.repository.ProductDeletedRepository;
 import com.marksandspencer.extractor.repository.ProductRepository;
 import org.junit.Before;
@@ -44,9 +43,7 @@ public class ProductUpdateHandlerTest {
 
 	private final ProductUpdateEventHandler productUpdateEventHandler = new ProductUpdateEventHandler();
 
-	private final KafkaMessageSender kafkaMessageSender = mock(KafkaMessageSender.class);
-
-	private final ProductLiveEventHandler productLiveEventHandler = new ProductLiveEventHandler(kafkaMessageSender);
+	private final ProductLiveEventHandler productLiveEventHandler = mock(ProductLiveEventHandler.class);
 
 	private final EventHubService eventHubService = mock(EventHubService.class);
 
@@ -55,8 +52,6 @@ public class ProductUpdateHandlerTest {
 	private static final String PRODUCT_CLOTHING_AND_HOME = "ProductClothingAndHome";
 
 	private static final String SEND_EVENTS_FLAG = "sendEvents";
-
-	private static final String SEND_PRODUCT_LIVE_EVENTS_FLAG = "sendProductLiveEvent";
 
 	private static final String SEND_STATUS_CHANGE_EVENTS_FLAG = "sendStatusChangeEvents";
 
@@ -129,32 +124,20 @@ public class ProductUpdateHandlerTest {
 	}
 
 	@Test
-	public void testHandlerIfProductIsMovedToStatus05AndKafkaEventIsEmitted() throws Exception {
+	public void testHandlerIfSendEventsFlagIsTrueAndProductLiveEventHandlerIsInvoked() throws Exception {
 		setField(productUpdateHandler, SEND_EVENTS_FLAG, true);
-		setField(productLiveEventHandler, SEND_PRODUCT_LIVE_EVENTS_FLAG, true);
 
 		productUpdateHandler.saveProduct(PRODUCT_UPDATED, PRODUCT);
 
-		verify(kafkaMessageSender, times(1)).sendMessage(anyObject());
+		verify(productLiveEventHandler, times(1)).process(anyObject(), anyObject());
 	}
 
 	@Test
-	public void testHandlerIfProductIsInStatus04AndKafkaEventIsNotEmitted() throws Exception {
-		setField(productUpdateHandler, SEND_EVENTS_FLAG, true);
-		setField(productLiveEventHandler, SEND_PRODUCT_LIVE_EVENTS_FLAG, true);
+	public void testHandlerIfSendEventsFlagIsFalseAndProductLiveEventHandlerIsNotInvoked() throws Exception {
+		setField(productUpdateHandler, SEND_EVENTS_FLAG, false);
 
-		productUpdateHandler.saveProduct(PRODUCT, null);
+		productUpdateHandler.saveProduct(PRODUCT_UPDATED, PRODUCT);
 
-		verify(kafkaMessageSender, times(0)).sendMessage(anyObject());
-	}
-
-	@Test
-	public void testHandlerIfProductInStatus05IsUpdatedAndKafkaEventIsNotEmitted() throws Exception {
-		setField(productUpdateHandler, SEND_EVENTS_FLAG, true);
-		setField(productLiveEventHandler, SEND_PRODUCT_LIVE_EVENTS_FLAG, true);
-
-		productUpdateHandler.saveProduct(PRODUCT_UPDATED, PRODUCT_UPDATED);
-
-		verify(kafkaMessageSender, times(0)).sendMessage(anyObject());
+		verify(productLiveEventHandler, times(0)).process(anyObject(), anyObject());
 	}
 }

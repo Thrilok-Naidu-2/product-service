@@ -601,6 +601,17 @@ public class MessageProcessingAcceptanceTest {
         pollKafkaTopicAndAssertEventData();
     }
 
+    @Test
+    public void shouldNotSendProductLiveEventWhenProductNotInStatus05() throws Exception {
+        createKafkaConsumer();
+
+        addMessageFromFile(FILE_NAME_STATUS_04);
+
+        processMessagesIntoProducts();
+
+        pollKafkaTopicAndAssertNoEvent();
+    }
+
     private void assertProductHierarchyValues(ProductHierarchy productHierarchy, String nodeId, String level, String nodeDescription) {
         assertEquals(productHierarchy.getNodeId(), nodeId);
         assertEquals(productHierarchy.getLevel(), level);
@@ -795,5 +806,12 @@ public class MessageProcessingAcceptanceTest {
         assertEquals(products.get(1).getStatus(), productLiveEvent.getEventMessages().get(0).getStatus());
         assertEquals(products.get(1).getVersion().get(0).getBarcodes().getUpc(), productLiveEvent.getEventMessages().get(0).getVersion().get(0).getBarcodes().getUpc());
         assertEquals(products.get(1).getLastUpdatedSource(), productLiveEvent.getEventMessages().get(0).getLastUpdatedSource());
+    }
+
+    private void pollKafkaTopicAndAssertNoEvent() throws InterruptedException, IOException {
+
+        ConsumerRecord<String, String> receivedProductLiveEvent = productLiveEventRecords.poll(10, TimeUnit.SECONDS);
+
+        assertNull("Product Live Event should not be sent when Product moved is not moved to Status 05", receivedProductLiveEvent);
     }
 }
