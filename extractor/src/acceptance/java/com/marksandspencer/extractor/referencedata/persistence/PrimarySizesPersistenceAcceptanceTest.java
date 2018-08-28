@@ -2,12 +2,18 @@ package com.marksandspencer.extractor.referencedata.persistence;
 
 
 import com.marksandspencer.extractor.domain.persistence.referencedata.PrimarySizeCategory;
+import com.marksandspencer.extractor.domain.persistence.referencedata.SizeCategoryDescription;
+import com.marksandspencer.extractor.factory.ProductReferenceDataFactory;
 import com.marksandspencer.extractor.referencedata.AbstractReferenceDataAcceptanceTest;
 import com.marksandspencer.extractor.repository.referencedata.PrimarySizeRepository;
 import org.junit.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.autoconfigure.EnableAutoConfiguration;
 import org.springframework.data.mongodb.repository.MongoRepository;
+
+import static junit.framework.TestCase.assertNotNull;
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertTrue;
 
 @EnableAutoConfiguration
 public class PrimarySizesPersistenceAcceptanceTest extends AbstractReferenceDataAcceptanceTest<PrimarySizeCategory> {
@@ -40,7 +46,6 @@ public class PrimarySizesPersistenceAcceptanceTest extends AbstractReferenceData
 
     private static final String I0022_PRIMARY_SIZE_DESCRIPTION_ADDED = "referencedata/persistence/size/primary/messages/I022-primary-size-description-added.xml";
 
-
     private static final String RESULT_PRIMARY_SIZE_DEFAULT = "referencedata/persistence/size/primary/results/result-primary-size-default.json";
 
     private static final String RESULT_PRIMARY_SIZE_CATEGORY_ADDED = "referencedata/persistence/size/primary/results/result-primary-size-category-added.json";
@@ -60,6 +65,10 @@ public class PrimarySizesPersistenceAcceptanceTest extends AbstractReferenceData
     private static final String RESULT_PRIMARY_SIZE_DESCRIPTION_CHANGED = "referencedata/persistence/size/primary/results/result-primary-size-description-changed.json";
 
     private static final String RESULT_PRIMARY_SIZE_DESCRIPTION_ADDED = "referencedata/persistence/size/primary/results/result-primary-size-description-added.json";
+
+    private final String primarySizeOutOfSequence = ProductReferenceDataFactory.getPrimarySizeOutOfSequenceMessage();
+
+
 
     @Autowired
     private PrimarySizeRepository primarySizeRepository;
@@ -233,6 +242,38 @@ public class PrimarySizesPersistenceAcceptanceTest extends AbstractReferenceData
 
         sendAndAssertDefaultMessage();
 	}
+
+    @Test
+    public void shouldNotProcessMessageThatIsOlderThanProductReferenceDataRecordInDb() throws Exception {
+        insertNewPrimarySizeReferenceData();
+        sendOutOfSequenceMessageAndAssertNoUpdate();
+    }
+
+    public void insertNewPrimarySizeReferenceData() throws Exception {
+        assertEquals(0, primarySizeRepository.count());
+        sendAndProcessMqMessage(I0022_PRIMARY_SIZE_DEFAULT);
+
+        assertEquals(2, primarySizeRepository.count());
+
+        PrimarySizeCategory primarySizeCategory = primarySizeRepository.findOne("PS0016");
+        assertTrue(primarySizeCategory.getCategoryDescriptions().contains(new SizeCategoryDescription("EN", "HW Beauty & Toiletries")));
+
+    }
+
+    public void sendOutOfSequenceMessageAndAssertNoUpdate() throws Exception {
+
+        jmsTemplate.convertAndSend(queue, primarySizeOutOfSequence);
+
+        waitForCompletion(5000);
+
+        assertEquals(2, primarySizeRepository.count());
+
+        PrimarySizeCategory primarySizeCategory = primarySizeRepository.findOne("PS0016");
+        assertTrue(primarySizeCategory.getCategoryDescriptions().get(0).getDescription().equals("HW Beauty & Toiletries"));
+
+        PrimarySizeCategory primarySizeCategory1 = primarySizeRepository.findOne("PS0003");
+        assertNotNull(primarySizeCategory1);
+    }
 
 }
 

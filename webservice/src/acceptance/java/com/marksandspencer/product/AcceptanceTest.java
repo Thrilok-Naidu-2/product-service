@@ -78,7 +78,7 @@ public class AcceptanceTest {
 
 	private final String getProductBomPath = "bom/";
 
-	private final String getProductByProductId = "details";
+	private final String getProductByProductId = "ids";
 
 	private final String message = "message";
 

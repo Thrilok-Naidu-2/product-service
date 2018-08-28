@@ -1,7 +1,7 @@
 {
-  "host": "api-template-dev.eu-gb.mybluemix.net",
+  "host": "product-service.dev.services.mnscorp.net",
   "isEnabled": true,
-  "name": "api-template",
+  "name": "product-service-dev",
   "port": 443,
   "sSLInfo": {
     "ciphers": [],
