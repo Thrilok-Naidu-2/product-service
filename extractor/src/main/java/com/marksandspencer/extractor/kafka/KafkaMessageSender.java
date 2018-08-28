@@ -17,7 +17,7 @@ public class KafkaMessageSender {
 
 	private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
-	@Value("${kafka.productLiveEvent.topic}")
+	@Value("${kafka.statusChangeEvent.topic}")
 	private String topic;
 
 	private final KafkaProducer kafkaProducer;

@@ -5,7 +5,7 @@ import com.marksandspencer.common.service.EventHubService;
 import com.marksandspencer.extractor.domain.persistence.Product;
 import com.marksandspencer.extractor.domain.persistence.deletedupc.ProductDeleted;
 import com.marksandspencer.extractor.factory.ProductFactory;
-import com.marksandspencer.extractor.handler.event.ProductLiveEventHandler;
+import com.marksandspencer.extractor.handler.event.ProductStatusChangeEventHandler;
 import com.marksandspencer.extractor.handler.event.ProductUpdateEventHandler;
 import com.marksandspencer.extractor.repository.ProductDeletedRepository;
 import com.marksandspencer.extractor.repository.ProductRepository;
@@ -43,7 +43,7 @@ public class ProductUpdateHandlerTest {
 
 	private final ProductUpdateEventHandler productUpdateEventHandler = new ProductUpdateEventHandler();
 
-	private final ProductLiveEventHandler productLiveEventHandler = mock(ProductLiveEventHandler.class);
+	private final ProductStatusChangeEventHandler productStatusChangeEventHandler = mock(ProductStatusChangeEventHandler.class);
 
 	private final EventHubService eventHubService = mock(EventHubService.class);
 
@@ -64,7 +64,7 @@ public class ProductUpdateHandlerTest {
 		productUpdateHandler.setProductDeletedRepository(productDeletedRepository);
 		productUpdateEventHandler.setEventHubService(eventHubService);
 		productUpdateHandler.setProductUpdateEventHandler(productUpdateEventHandler);
-		productUpdateHandler.setProductLiveEventHandler(productLiveEventHandler);
+		productUpdateHandler.setProductStatusChangeEventHandler(productStatusChangeEventHandler);
 		setField(productUpdateHandler, SEND_EVENTS_FLAG, true);
 		setField(productUpdateEventHandler, SEND_STATUS_CHANGE_EVENTS_FLAG, true);
 		setField(productUpdateEventHandler, SEND_ATTRIBUTE_CHANGE_EVENTS, true);
@@ -124,20 +124,20 @@ public class ProductUpdateHandlerTest {
 	}
 
 	@Test
-	public void testHandlerIfSendEventsFlagIsTrueAndProductLiveEventHandlerIsInvoked() throws Exception {
+	public void testHandlerIfSendEventsFlagIsTrueAndProductUpdateEventHandlerIsInvoked() throws Exception {
 		setField(productUpdateHandler, SEND_EVENTS_FLAG, true);
 
 		productUpdateHandler.saveProduct(PRODUCT_UPDATED, PRODUCT);
 
-		verify(productLiveEventHandler, times(1)).process(anyObject(), anyObject());
+		verify(productStatusChangeEventHandler, times(1)).process(anyObject(), anyObject());
 	}
 
 	@Test
-	public void testHandlerIfSendEventsFlagIsFalseAndProductLiveEventHandlerIsNotInvoked() throws Exception {
+	public void testHandlerIfSendEventsFlagIsFalseAndProductUpdateEventHandlerIsNotInvoked() throws Exception {
 		setField(productUpdateHandler, SEND_EVENTS_FLAG, false);
 
 		productUpdateHandler.saveProduct(PRODUCT_UPDATED, PRODUCT);
 
-		verify(productLiveEventHandler, times(0)).process(anyObject(), anyObject());
+		verify(productStatusChangeEventHandler, times(0)).process(anyObject(), anyObject());
 	}
 }
