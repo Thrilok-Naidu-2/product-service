@@ -3,6 +3,7 @@ package com.marksandspencer.extractor.handler;
 import com.marksandspencer.extractor.domain.kafka.I0016Message;
 import com.marksandspencer.extractor.domain.persistence.Product;
 import com.marksandspencer.extractor.domain.persistence.deletedupc.ProductDeleted;
+import com.marksandspencer.extractor.handler.event.ProductLiveEventHandler;
 import com.marksandspencer.extractor.handler.event.ProductUpdateEventHandler;
 import com.marksandspencer.extractor.logging.ProductLoggingConstants;
 import com.marksandspencer.extractor.parser.I0016UpdateParser;
@@ -32,6 +33,9 @@ public class ProductUpdateHandler {
 
 	@Autowired
     private ProductUpdateEventHandler productUpdateEventHandler;
+
+	@Autowired
+	private ProductLiveEventHandler productLiveEventHandler;
 
 	@Autowired
 	private I0016UpdateParser i0016UpdateParser;
@@ -99,9 +103,12 @@ public class ProductUpdateHandler {
 		saveProduct(product);
 		if (existingProduct != null) {
 			logger.info("Existing Product is updated");
-			if (sendEvents) {
+		}
+		if (sendEvents) {
+			if (existingProduct != null) {
 				productUpdateEventHandler.process(product, existingProduct);
 			}
+			productLiveEventHandler.process(product, existingProduct);
 		}
 	}
 
@@ -145,6 +152,12 @@ public class ProductUpdateHandler {
 		this.productDeletedRepository = productDeletedRepository;
 	}
 
+	public ProductLiveEventHandler getProductLiveEventHandler() {
+		return productLiveEventHandler;
+	}
 
+	public void setProductLiveEventHandler(final ProductLiveEventHandler productLiveEventHandler) {
+		this.productLiveEventHandler = productLiveEventHandler;
+	}
 }
 

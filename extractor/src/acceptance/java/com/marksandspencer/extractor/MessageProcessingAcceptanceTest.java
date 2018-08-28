@@ -1,8 +1,10 @@
 package com.marksandspencer.extractor;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.marksandspencer.common.service.ChangeTypeEnums;
 import com.marksandspencer.common.service.EventHubService;
 import com.marksandspencer.extractor.domain.event.EventEnums;
+import com.marksandspencer.extractor.domain.event.ProductLiveEvent;
 import com.marksandspencer.extractor.domain.kafka.I0016Message;
 import com.marksandspencer.extractor.domain.persistence.Colour;
 import com.marksandspencer.extractor.domain.persistence.LegacySize;
@@ -25,6 +27,7 @@ import com.marksandspencer.extractor.repository.referencedata.ColourRepository;
 import com.marksandspencer.extractor.repository.referencedata.PrimarySizeRepository;
 import com.marksandspencer.extractor.repository.referencedata.SecondarySizeRepository;
 import com.marksandspencer.utils.files.FileUtils;
+import org.apache.kafka.clients.consumer.ConsumerRecord;
 import org.junit.After;
 import org.junit.BeforeClass;
 import org.junit.ClassRule;
@@ -34,15 +37,21 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.mock.mockito.MockBean;
+import org.springframework.kafka.core.DefaultKafkaConsumerFactory;
 import org.springframework.kafka.core.DefaultKafkaProducerFactory;
 import org.springframework.kafka.core.KafkaTemplate;
+import org.springframework.kafka.listener.KafkaMessageListenerContainer;
+import org.springframework.kafka.listener.MessageListener;
+import org.springframework.kafka.listener.config.ContainerProperties;
 import org.springframework.kafka.test.rule.KafkaEmbedded;
+import org.springframework.kafka.test.utils.ContainerTestUtils;
 import org.springframework.kafka.test.utils.KafkaTestUtils;
 import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.junit4.SpringRunner;
 
 import javax.annotation.Resource;
+import java.io.IOException;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
@@ -51,6 +60,8 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.concurrent.BlockingQueue;
+import java.util.concurrent.LinkedBlockingQueue;
 import java.util.concurrent.TimeUnit;
 import java.util.stream.Collectors;
 
@@ -143,17 +154,22 @@ public class MessageProcessingAcceptanceTest {
 
     private static final String  DELETED_PRODUCT_STATUS_1 = "08";
 
-    private static final String  DELETED_PRODUCT_STATUS_2 = "05";
-
     private static final String DELETED_PRODUCT_ASSORTMENT_TYPE = "ClothingAndHome";
 
     private static final String DELETED_PRODUCT_BARCODE = "06478636";
+
+    private static KafkaMessageListenerContainer<String, String> productLiveEventListenerContainer;
+
+    private static BlockingQueue<ConsumerRecord<String, String>> productLiveEventRecords;
 
     @Value("${kafka.topic}")
     private String topic;
 
     @Value("${kafka.timeout}")
     private int kafkaTimeout;
+
+    @Value("${kafka.productLiveEvent.topic}")
+    private String productLiveEventTopic;
 
     @Resource
     private ProductRepository productRepository;
@@ -186,8 +202,6 @@ public class MessageProcessingAcceptanceTest {
 
     private final List<ProductMessage> messages = new ArrayList<>();
 
-    private final List<ProductMessage> messagesPack = new ArrayList<>();
-
     private final List<Product> products = new ArrayList<>();
 
     private final List<ProductDeleted> deletedProducts = new ArrayList<>();
@@ -195,6 +209,8 @@ public class MessageProcessingAcceptanceTest {
     private static final String LANGUAGE_EN = "EN";
 
     private static final String LANGUAGE_FR = "FR";
+
+    private String pathToProduct = "product-service-local.dev.platform.mnscorp.net/api/products/v1/details/id/";
 
     @BeforeClass
     public static void setUpBeforeClass() throws Exception {
@@ -573,6 +589,29 @@ public class MessageProcessingAcceptanceTest {
         assertProductHierarchyValues(productHierarchies.get(7), "MS", "01", "M&S Active Hierarchy");
     }
 
+    @Test
+    public void shouldSendProductLiveEventWhenProductMovesToStatus05() throws Exception {
+        createKafkaConsumer("product_live_consumer_group_1");
+
+        addMessageFromFile(FILE_NAME_STATUS_04);
+        addMessageFromFile(FILE_NAME_STATUS_05);
+
+        processMessagesIntoProducts();
+
+        pollKafkaTopicAndAssertEventData();
+    }
+
+    @Test
+    public void shouldNotSendProductLiveEventWhenProductNotInStatus05() throws Exception {
+        createKafkaConsumer("product_live_consumer_group_2");
+
+        addMessageFromFile(FILE_NAME_STATUS_04);
+
+        processMessagesIntoProducts();
+
+        pollKafkaTopicAndAssertNoEvent();
+    }
+
     private void assertProductHierarchyValues(ProductHierarchy productHierarchy, String nodeId, String level, String nodeDescription) {
         assertEquals(productHierarchy.getNodeId(), nodeId);
         assertEquals(productHierarchy.getLevel(), level);
@@ -737,5 +776,42 @@ public class MessageProcessingAcceptanceTest {
 
     }
 
+    private void createKafkaConsumer(final String consumerGroup) throws Exception {
+        final Map<String, Object> consumerProps = KafkaTestUtils.consumerProps(consumerGroup, "false", embeddedKafka);
+        final DefaultKafkaConsumerFactory<String, String> consumerFactory = new DefaultKafkaConsumerFactory<>(consumerProps);
+        ContainerProperties containerProperties = new ContainerProperties(productLiveEventTopic);
+        productLiveEventListenerContainer = new KafkaMessageListenerContainer<>(consumerFactory, containerProperties);
+        productLiveEventRecords = new LinkedBlockingQueue<>();
+        productLiveEventListenerContainer.setupMessageListener((MessageListener<String, String>) record -> productLiveEventRecords.add(record));
+        productLiveEventListenerContainer.start();
+        ContainerTestUtils.waitForAssignment(productLiveEventListenerContainer, 1);
+    }
 
+    private void pollKafkaTopicAndAssertEventData() throws InterruptedException, IOException {
+
+        ConsumerRecord<String, String> receivedProductLiveEvent = productLiveEventRecords.poll(1, TimeUnit.SECONDS);
+
+        assertNotNull("Product Live Event not sent when Product moved to Status 05", receivedProductLiveEvent);
+
+        ProductLiveEvent productLiveEvent = new ObjectMapper().readValue(receivedProductLiveEvent.value(), ProductLiveEvent.class);
+
+        assertEquals(EventEnums.PRODUCT_LIVE_EVENT.value(), productLiveEvent.getEventName());
+        assertEquals(ChangeTypeEnums.UPDATE.value(), productLiveEvent.getEventType());
+        assertNotNull(productLiveEvent.getEventId());
+        assertNotNull(productLiveEvent.getEventTime());
+        assertEquals(pathToProduct + products.get(1).getProductId(), productLiveEvent.getEventUrl());
+
+        assertEquals(products.get(1).getProductId(), productLiveEvent.getEventMessages().get(0).getProductId());
+        assertEquals(products.get(1).getAssortmentListType().value(), productLiveEvent.getEventMessages().get(0).getAssortmentListType());
+        assertEquals(products.get(1).getStatus(), productLiveEvent.getEventMessages().get(0).getStatus());
+        assertEquals(products.get(1).getVersion().get(0).getBarcodes().getUpc(), productLiveEvent.getEventMessages().get(0).getVersion().get(0).getBarcodes().getUpc());
+        assertEquals(products.get(1).getLastUpdatedSource(), productLiveEvent.getEventMessages().get(0).getLastUpdatedSource());
+    }
+
+    private void pollKafkaTopicAndAssertNoEvent() throws InterruptedException, IOException {
+
+        ConsumerRecord<String, String> receivedProductLiveEvent = productLiveEventRecords.poll(1, TimeUnit.SECONDS);
+
+        assertNull("Product Live Event should not be sent when Product moved is not moved to Status 05", receivedProductLiveEvent);
+    }
 }
