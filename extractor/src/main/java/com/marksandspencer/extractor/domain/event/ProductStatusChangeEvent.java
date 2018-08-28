@@ -21,7 +21,7 @@ import java.util.List;
 				"eventUrl",
 				"eventTime",
 				"eventMessages"})
-public class ProductLiveEvent implements Event {
+public class ProductStatusChangeEvent implements Event {
 
 	private String eventId;
 
@@ -95,7 +95,7 @@ public class ProductLiveEvent implements Event {
 			return false;
 		}
 
-		ProductLiveEvent that = (ProductLiveEvent) o;
+		ProductStatusChangeEvent that = (ProductStatusChangeEvent) o;
 
 		return new EqualsBuilder()
 				.append(eventId, that.eventId)
