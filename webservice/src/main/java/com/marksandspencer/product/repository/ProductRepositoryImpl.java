@@ -2,7 +2,6 @@ package com.marksandspencer.product.repository;
 
 import com.marksandspencer.product.domain.Group;
 import com.marksandspencer.product.domain.Product;
-import com.marksandspencer.product.domain.ProductEnums;
 import com.mongodb.BasicDBObject;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
@@ -97,7 +96,7 @@ public class ProductRepositoryImpl implements ProductRepositoryGrouping, Product
     }
 
     @Override
-    public Page<Product> findByParamsMatchRegex(String productId, String description, String barcode, String barcodeType, String strokeNumber, String colourCode, String assortmentListType, String status, Pageable pageable) {
+    public Page<Product> findByParamsMatchRegex(String productId, String description, String barcode, String barcodeType, String strokeNumber, String colourCode, String assortmentListType, String status, Instant updatedFrom, Instant updatedTo, Pageable pageable) {
         Criteria criteria = new Criteria();
         if (isNotEmpty(productId)) {
             criteria = criteria.and(PRODUCT_FIELD_ID).regex(productId);
@@ -135,6 +134,14 @@ public class ProductRepositoryImpl implements ProductRepositoryGrouping, Product
 
         if (isNotEmpty(status)) {
             criteria = criteria.and(PRODUCT_FIELD_STATUS).regex(status);
+        }
+
+        if (updatedFrom != null && updatedTo != null) {
+            criteria = criteria.and(PRODUCT_FIELD_LAST_UPDATE_SOURCE).gte(Date.from(updatedFrom)).lte(Date.from(updatedTo));
+        } else if (updatedFrom != null) {
+            criteria = criteria.and(PRODUCT_FIELD_LAST_UPDATE_SOURCE).gte(Date.from(updatedFrom));
+        } else if (updatedTo != null) {
+            criteria = criteria.and(PRODUCT_FIELD_LAST_UPDATE_SOURCE).lte(Date.from(updatedTo));
         }
 
         Query query = new Query().addCriteria(criteria).with(pageable);
@@ -264,19 +271,20 @@ public class ProductRepositoryImpl implements ProductRepositoryGrouping, Product
     }
 
     @Override
-    public Page<Product> listProductsByLastUpdatedSourceAndAssortmentListType(Optional<Instant> updatedFrom, final Optional<Instant> updatedTo, Optional<ProductEnums.AssortmentListType> assortmentListType, final Pageable pageable) {
-        Query query = new Query();
+    public Page<Product> listProductsByLastUpdatedSourceAndAssortmentListType(Optional<Instant> updatedFrom, final Optional<Instant> updatedTo, Optional<String> assortmentListType, final Pageable pageable) {
+        Criteria criteria = new Criteria();
         if (updatedFrom.isPresent() && updatedTo.isPresent()) {
-            query.addCriteria(Criteria.where(PRODUCT_FIELD_LAST_UPDATE_SOURCE).gte(Date.from(updatedFrom.get())).lte(Date.from(updatedTo.get())));
+            criteria = criteria.where(PRODUCT_FIELD_LAST_UPDATE_SOURCE).gte(Date.from(updatedFrom.get())).lte(Date.from(updatedTo.get()));
         } else if (updatedFrom.isPresent()) {
-            query.addCriteria(Criteria.where(PRODUCT_FIELD_LAST_UPDATE_SOURCE).gte(Date.from(updatedFrom.get())));
+            criteria = criteria.and(PRODUCT_FIELD_LAST_UPDATE_SOURCE).gte(Date.from(updatedFrom.get()));
         } else if (updatedTo.isPresent()) {
-            query.addCriteria(Criteria.where(PRODUCT_FIELD_LAST_UPDATE_SOURCE).lte(Date.from(updatedTo.get())));
+            criteria = criteria.and(PRODUCT_FIELD_LAST_UPDATE_SOURCE).lte(Date.from(updatedTo.get()));
         }
         if (assortmentListType.isPresent()) {
-            query.addCriteria(Criteria.where(PRODUCT_FIELD_ASSORTMENT_LIST_TYPE).is(assortmentListType.get().name()));
+            criteria = criteria.and(PRODUCT_FIELD_ASSORTMENT_LIST_TYPE).regex(assortmentListType.get());
         }
-        query.with(pageable);
+
+        Query query = new Query().addCriteria(criteria).with(pageable);
 
         long total = mongoTemplate.count(query, Product.class);
         List<Product> products = mongoTemplate.find(query, Product.class);

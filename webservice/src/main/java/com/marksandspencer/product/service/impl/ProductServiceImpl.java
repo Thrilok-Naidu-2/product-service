@@ -2,7 +2,6 @@ package com.marksandspencer.product.service.impl;
 
 import com.marksandspencer.product.domain.Group;
 import com.marksandspencer.product.domain.Product;
-import com.marksandspencer.product.domain.ProductEnums;
 import com.marksandspencer.product.domain.ProductEnums.Barcodes;
 import com.marksandspencer.product.domain.ProductListing;
 import com.marksandspencer.product.domain.projections.ProductWithBom;
@@ -56,10 +55,9 @@ public class ProductServiceImpl implements ProductService {
 
 			final Optional<Instant> updatedFrom = Optional.ofNullable(DateTimeExtractUtils.getInstantFromParsedDate(updatedFromDate));
 			final Optional<Instant> updatedTo = Optional.ofNullable(DateTimeExtractUtils.getInstantFromParsedDate(updatedToDate));
-			final Optional<ProductEnums.AssortmentListType> type = isNotEmpty(assortmentListType)
-					? Optional.ofNullable(ProductEnums.AssortmentListType.fromValue(assortmentListType)) : Optional.empty();
+			final Optional<String> assortmentListTypeOptional = isNotEmpty(assortmentListType) ? Optional.ofNullable(assortmentListType) : Optional.empty();
 
-			pageProduct = productRepository.listProductsByLastUpdatedSourceAndAssortmentListType(updatedFrom, updatedTo, type, pageable);
+			pageProduct = productRepository.listProductsByLastUpdatedSourceAndAssortmentListType(updatedFrom, updatedTo, assortmentListTypeOptional, pageable);
 		} else {
 			pageProduct = productRepository.findAll(pageable);
 		}
@@ -215,9 +213,12 @@ public class ProductServiceImpl implements ProductService {
 	}
 
 	@Override
-	public Page<ProductListing> searchProductsByParamValueRegex(final String productId, final String productDescription, final String barcode, final String barcodeType, final String stroke, final String colourCode, final String assortmentListType, final String status, final Pageable pageable) {
+	public Page<ProductListing> searchProductsByParamValueRegex(final String productId, final String productDescription, final String barcode, final String barcodeType, final String stroke, final String colourCode, final String assortmentListType, final String status,
+																final String updatedFromDate, final String updatedToDate, final Pageable pageable) {
+		final Instant updatedFrom = DateTimeExtractUtils.getInstantFromParsedDate(updatedFromDate);
+		final Instant updatedTo = DateTimeExtractUtils.getInstantFromParsedDate(updatedToDate);
 		final Page<Product> pageProduct = productRepository
-				.findByParamsMatchRegex(productId, productDescription, barcode, barcodeType, stroke, colourCode, assortmentListType, status, pageable);
+				.findByParamsMatchRegex(productId, productDescription, barcode, barcodeType, stroke, colourCode, assortmentListType, status, updatedFrom, updatedTo, pageable);
 
 		return pageProduct.map(ProductListing::new);
 	}

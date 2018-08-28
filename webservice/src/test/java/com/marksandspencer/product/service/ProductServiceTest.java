@@ -218,7 +218,7 @@ public class ProductServiceTest {
 		when(productRepository.listProductsByLastUpdatedSourceAndAssortmentListType(
 				Optional.empty(),
 				Optional.ofNullable(DateTimeExtractUtils.getInstantFromParsedDate(UPDATED_TO_ISO_DATE)),
-				Optional.ofNullable(ProductEnums.AssortmentListType.fromValue(ASSORTMENT_LIST_TYPE)),
+				Optional.ofNullable(ASSORTMENT_LIST_TYPE),
 				defaultPageRequest)).thenReturn(pageProduct);
 
 		final Page<ProductListing> listing = productService.getProductsListings(defaultPageRequest, null, UPDATED_TO_ISO_DATE, ASSORTMENT_LIST_TYPE);
@@ -227,7 +227,6 @@ public class ProductServiceTest {
 		assertThat(listing.getContent().get(0).getProductId(), is(PRODUCT_ID));
 		assertThat(listing.getContent().get(0).getProductType(), is(PRODUCT_TYPE));
 		assertThat(listing.getContent().get(0).getProductDescriptions().get(0).getTextDesc(), is(PRODUCT_DESCRIPTION));
-		assertThat(listing.getContent().get(0).getAssortmentListType(), is(ProductEnums.AssortmentListType.fromValue(ASSORTMENT_LIST_TYPE)));
 		assertThat(listing.getContent().get(0).getLastUpdatedSource(), lessThanOrEqualTo(DateTimeExtractUtils.getInstantFromParsedDate(UPDATED_TO_ISO_DATE)));
 	}
 
@@ -247,7 +246,7 @@ public class ProductServiceTest {
 		when(productRepository.listProductsByLastUpdatedSourceAndAssortmentListType(
 				Optional.ofNullable(DateTimeExtractUtils.getInstantFromParsedDate(UPDATED_FROM_ISO_DATE)),
 				Optional.empty(),
-				Optional.ofNullable(ProductEnums.AssortmentListType.fromValue(ASSORTMENT_LIST_TYPE)),
+				Optional.ofNullable(ASSORTMENT_LIST_TYPE),
 				defaultPageRequest)).thenReturn(pageProduct);
 
 		final Page<ProductListing> listing = productService.getProductsListings(defaultPageRequest, UPDATED_FROM_ISO_DATE, null, ASSORTMENT_LIST_TYPE);
@@ -256,7 +255,6 @@ public class ProductServiceTest {
 		assertThat(listing.getContent().get(0).getProductId(), is(PRODUCT_ID));
 		assertThat(listing.getContent().get(0).getProductType(), is(PRODUCT_TYPE));
 		assertThat(listing.getContent().get(0).getProductDescriptions().get(0).getTextDesc(), is(PRODUCT_DESCRIPTION));
-		assertThat(listing.getContent().get(0).getAssortmentListType(), is(ProductEnums.AssortmentListType.fromValue(ASSORTMENT_LIST_TYPE)));
 		assertThat(listing.getContent().get(0).getLastUpdatedSource(), greaterThanOrEqualTo(DateTimeExtractUtils.getInstantFromParsedDate(UPDATED_FROM_ISO_DATE)));
 	}
 
@@ -290,12 +288,6 @@ public class ProductServiceTest {
 	}
 
 	@Test
-	public void shouldThrowIllegalArgumentExceptionForGetProductListingInvalidAssortmentListType() {
-		thrown.expect(IllegalArgumentException.class);
-		productService.getProductsListings(defaultPageRequest, UPDATED_FROM_ISO_DATE, UPDATED_TO_ISO_DATE, ASSORTMENT_LIST_TYPE_INVALID);
-	}
-
-	@Test
 	public void shouldGetProductListingWhenAllOptionalParametersAreNull() {
 		final Page<Product> pageProduct = new PageImpl<>(Collections.singletonList(defaultProduct));
 		when(productRepository.findAll(defaultPageRequest)).thenReturn(pageProduct);
@@ -316,7 +308,7 @@ public class ProductServiceTest {
 		when(productRepository.listProductsByLastUpdatedSourceAndAssortmentListType(
 				Optional.ofNullable(DateTimeExtractUtils.getInstantFromParsedDate(UPDATED_FROM_ISO_DATE)),
 				Optional.ofNullable(DateTimeExtractUtils.getInstantFromParsedDate(UPDATED_TO_ISO_DATE)),
-				Optional.ofNullable(ProductEnums.AssortmentListType.fromValue(ASSORTMENT_LIST_TYPE)),
+				Optional.ofNullable(ASSORTMENT_LIST_TYPE),
 				defaultPageRequest)).thenReturn(pageProduct);
 
 		final Page<ProductListing> listing = productService.getProductsListings(defaultPageRequest, UPDATED_FROM_ISO_DATE, UPDATED_TO_ISO_DATE, ASSORTMENT_LIST_TYPE);
@@ -325,7 +317,6 @@ public class ProductServiceTest {
 		assertThat(listing.getContent().get(0).getProductId(), is(PRODUCT_ID));
 		assertThat(listing.getContent().get(0).getProductType(), is(PRODUCT_TYPE));
 		assertThat(listing.getContent().get(0).getProductDescriptions().get(0).getTextDesc(), is(PRODUCT_DESCRIPTION));
-		assertThat(listing.getContent().get(0).getAssortmentListType(), is(ProductEnums.AssortmentListType.fromValue(ASSORTMENT_LIST_TYPE)));
 		assertThat(listing.getContent().get(0).getLastUpdatedSource(), greaterThanOrEqualTo(DateTimeExtractUtils.getInstantFromParsedDate(UPDATED_FROM_ISO_DATE)));
 		assertThat(listing.getContent().get(0).getLastUpdatedSource(), lessThanOrEqualTo(DateTimeExtractUtils.getInstantFromParsedDate(UPDATED_TO_ISO_DATE)));
 	}
@@ -339,7 +330,7 @@ public class ProductServiceTest {
 		when(productRepository.listProductsByLastUpdatedSourceAndAssortmentListType(
 				Optional.ofNullable(DateTimeExtractUtils.getInstantFromParsedDate(LAST_UPDATED_SOURCE_ISO_DATE)),
 				Optional.ofNullable(DateTimeExtractUtils.getInstantFromParsedDate(UPDATED_TO_ISO_DATE)),
-				Optional.ofNullable(ProductEnums.AssortmentListType.fromValue(ASSORTMENT_LIST_TYPE)),
+				Optional.ofNullable(ASSORTMENT_LIST_TYPE),
 				defaultPageRequest))
 				.thenReturn(pageProduct);
 
@@ -349,7 +340,6 @@ public class ProductServiceTest {
 		assertThat(listing.getContent().get(0).getProductId(), is(PRODUCT_ID));
 		assertThat(listing.getContent().get(0).getProductType(), is(PRODUCT_TYPE));
 		assertThat(listing.getContent().get(0).getProductDescriptions().get(0).getTextDesc(), is(PRODUCT_DESCRIPTION));
-		assertThat(listing.getContent().get(0).getAssortmentListType(), is(ProductEnums.AssortmentListType.fromValue(ASSORTMENT_LIST_TYPE)));
 		assertThat(listing.getContent().get(0).getLastUpdatedSource(), greaterThanOrEqualTo(DateTimeExtractUtils.getInstantFromParsedDate(LAST_UPDATED_SOURCE_ISO_DATE)));
 		assertThat(listing.getContent().get(0).getLastUpdatedSource(), lessThanOrEqualTo(DateTimeExtractUtils.getInstantFromParsedDate(UPDATED_TO_ISO_DATE)));
 
@@ -439,9 +429,11 @@ public class ProductServiceTest {
 
 	@Test
 	public void shouldGetProductListingForParameterValuesRegex() {
-		when(productRepository.findByParamsMatchRegex(PRODUCT_ID_REGEX, PRODUCT_DESCRIPTION_REGEX, BARCODE_REGEX, BARCODETYPE_SHORTCODE, STROKE_REGEX, COLOUR_CODE_REGEX, ASSORTMENT_LIST_TYPE_REGEX, STATUS_REGEX, defaultPageRequest)).thenReturn(defaultPageProductsList);
+		when(productRepository.findByParamsMatchRegex(PRODUCT_ID_REGEX, PRODUCT_DESCRIPTION_REGEX, BARCODE_REGEX, BARCODETYPE_SHORTCODE, STROKE_REGEX, COLOUR_CODE_REGEX, ASSORTMENT_LIST_TYPE_REGEX, STATUS_REGEX,
+				DateTimeExtractUtils.getInstantFromParsedDate(UPDATED_FROM_ISO_DATE), DateTimeExtractUtils.getInstantFromParsedDate(UPDATED_TO_ISO_DATE), defaultPageRequest)).thenReturn(defaultPageProductsList);
 
-		final Page<ProductListing> listing = productService.searchProductsByParamValueRegex(PRODUCT_ID_REGEX, PRODUCT_DESCRIPTION_REGEX, BARCODE_REGEX, BARCODETYPE_SHORTCODE, STROKE_REGEX, COLOUR_CODE_REGEX, ASSORTMENT_LIST_TYPE_REGEX, STATUS_REGEX, defaultPageRequest);
+		final Page<ProductListing> listing = productService.searchProductsByParamValueRegex(PRODUCT_ID_REGEX, PRODUCT_DESCRIPTION_REGEX, BARCODE_REGEX, BARCODETYPE_SHORTCODE, STROKE_REGEX, COLOUR_CODE_REGEX, ASSORTMENT_LIST_TYPE_REGEX, STATUS_REGEX,
+				UPDATED_FROM_ISO_DATE, UPDATED_TO_ISO_DATE, defaultPageRequest);
 
 		assertPagedListingSimilarToPagedList(listing, defaultPageProductsList);
 	}

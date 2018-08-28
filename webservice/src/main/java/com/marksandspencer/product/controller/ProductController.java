@@ -21,7 +21,6 @@ import com.marksandspencer.utils.json.util.ValidationJsonUtils;
 import io.swagger.annotations.ApiImplicitParam;
 import io.swagger.annotations.ApiImplicitParams;
 import io.swagger.annotations.ApiOperation;
-import io.swagger.annotations.ApiParam;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.PageRequest;
@@ -80,8 +79,7 @@ public class ProductController {
     public ResponseEntity<ProductList> getAllProducts(final Pageable pageable,
 													  @RequestParam(value = "updatedFromDate", required = false) final String updatedFromDate,
 													  @RequestParam(value = "updatedToDate", required = false) final String updatedToDate,
-													  @ApiParam(name = "assortmentListType", allowableValues = "ClothingAndHome, Foods, Outlet, NotDefined")
-														  @RequestParam(value = "assortmentListType", required = false) final String assortmentListType
+													  @RequestParam(value = "assortmentListType", required = false) final String assortmentListType
 													  ) {
         return new ResponseEntity(new ProductList((PageImpl<ProductListing>) productService.getProductsListings(pageable, updatedFromDate, updatedToDate, assortmentListType)), HttpStatus.OK);
     }
@@ -124,10 +122,13 @@ public class ProductController {
 			@RequestParam(value = "strokeNumber", required = false) final String strokeRegex,
 			@RequestParam(value = "colourCode", required = false) final String colourCodeRegex,
 			@RequestParam(value = "assortmentListType", required = false) final String assortmentListTypeRegex,
-			@RequestParam(value = "status", required = false) final String statusRegex) {
+			@RequestParam(value = "status", required = false) final String statusRegex,
+			@RequestParam(value = "updatedFromDate", required = false) final String updatedFromDateRegex,
+			@RequestParam(value = "updatedToDate", required = false) final String updatedToDateRegex) {
 
 
-		final ProductList productList = new ProductList((PageImpl<ProductListing>) productService.searchProductsByParamValueRegex(idRegex, descriptionRegex, barcodeRegex, barcodeTypeRegex, strokeRegex, colourCodeRegex, assortmentListTypeRegex, statusRegex, pageable));
+		final ProductList productList = new ProductList((PageImpl<ProductListing>) productService.searchProductsByParamValueRegex(idRegex, descriptionRegex, barcodeRegex, barcodeTypeRegex, strokeRegex, colourCodeRegex, assortmentListTypeRegex, statusRegex,
+				updatedFromDateRegex, updatedToDateRegex, pageable));
 
 		return new ResponseEntity(productList, HttpStatus.OK);
 	}

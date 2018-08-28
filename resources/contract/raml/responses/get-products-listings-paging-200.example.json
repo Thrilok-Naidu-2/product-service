@@ -25,8 +25,7 @@
             "shortCode" : "1234512345123"
           },
           "strokeNumber": "1137",
-          "colourCode": "Y0",
-          "assortmentListType": "ClothingAndHome"
+          "colourCode": "Y0"
         },
         {
           "productId": "000000000010009125",
@@ -51,8 +50,7 @@
             "shortCode" : "1234512345123"
           },
           "strokeNumber": "1138",
-          "colourCode": "Y1",
-          "assortmentListType": "ClothingAndHome"
+          "colourCode": "Y1"
         }
       ],
       "totalElements": 2,
