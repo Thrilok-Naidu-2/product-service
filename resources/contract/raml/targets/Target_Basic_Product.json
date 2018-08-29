@@ -23,6 +23,10 @@
 			"type": "string",
 			"maxLength": 18
 		},
+		"legacyProductId": {
+			"description": "This is the legacy UPC id used as the unique key for the product in legacy application. Mapping I0016/Article/UOM/MainIntlArticleNo, where UOM.UoM = Article.BaseUoM",
+			"type": "string"
+		},
 		"productType": {
 			"description": "This defines whether the article is perishable etc. Mapping I0016/ArticleHeader/ArticleType and code to description mapping",
 			"type": "string",
