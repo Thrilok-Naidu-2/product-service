@@ -1,6 +1,7 @@
 package com.marksandspencer.extractor.handler.referencedata.message;
 
 import com.marksandspencer.extractor.domain.mq.I0022Message;
+import com.marksandspencer.extractor.handler.MqMessageHandler;
 import com.marksandspencer.extractor.handler.referencedata.dataprocessor.ReferenceDataProcessor;
 import com.marksandspencer.extractor.handler.referencedata.dataprocessor.ReferenceDataProcessorSelector;
 import com.marksandspencer.extractor.marshaller.I0022MessageUnmarshaller;
@@ -22,10 +23,14 @@ public class I0022MessageProcessor {
 
 	private final ReferenceDataProcessorSelector dataProcessorSelector;
 
+	private final MqMessageHandler mqMessageHandler;
+
+
 	@Autowired
-	public I0022MessageProcessor(final I0022MessageUnmarshaller unmarshaller, final ReferenceDataProcessorSelector dataProcessorSelector) {
+	public I0022MessageProcessor(final I0022MessageUnmarshaller unmarshaller, final ReferenceDataProcessorSelector dataProcessorSelector, MqMessageHandler mqMessageHandler) {
 		this.unmarshaller = unmarshaller;
 		this.dataProcessorSelector = dataProcessorSelector;
+		this.mqMessageHandler = mqMessageHandler;
 	}
 
 	public void processMessage(TextMessage message) throws JMSException {
@@ -36,7 +41,11 @@ public class I0022MessageProcessor {
 
 		ReferenceDataProcessor dataProcessor = dataProcessorSelector.selectDataProcessor(i0022Message);
 
-		dataProcessor.processData(i0022Message);
+		if (mqMessageHandler.shouldProcess(i0022Message)) {
+			dataProcessor.processData(i0022Message);
+		} else {
+            logger.info("Message not most recent Ignoring");
+        }
 	}
 
 	private void setSapMessageMdc(I0022Message i0022Message) {

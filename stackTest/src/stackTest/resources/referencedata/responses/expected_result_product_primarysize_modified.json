@@ -1,0 +1,108 @@
+{
+  "productId": "111111111100011111",
+  "productDescriptions": [
+    {
+      "textDescType": "LONG",
+      "textDesc": "1136 PANA PTX60 H/THEA Y0, 1SIZE",
+      "textLanguage": "EN"
+    },
+    {
+      "textDescType": "TILL",
+      "textDesc": "PANA PTX60 H/THEA",
+      "textLanguage": "EN"
+    }
+  ],
+  "baseTradeItemFormat": "EA",
+  "productCategory": "VariantArticle",
+  "parentProductId": "000000000021200085",
+  "merchandiseCat": "A51020102",
+  "barcodes": {
+    "UPC": "06478636"
+  },
+  "status": "05",
+  "assortmentListType": "ClothingAndHome",
+  "productType": "HardGoods",
+  "lastUpdatedSource": "2017-03-14T13:23:03Z",
+  "barcodeIndicator": false,
+  "hierarchyLevel8": "G8-T0441V",
+  "consumerInformation": {
+    "alcoholPercentage": 0
+  },
+  "size": {
+    "primarySizeDesc": "1.27",
+    "primarySizePosition": 1022
+  },
+  "legacySize": {
+    "primarySizeRange": "ZPXX",
+    "primarySizeIndex": 2
+  },
+  "demandPlanning": [
+    {
+      "country": "ND",
+      "status": "NotPlanned"
+    }
+  ],
+  "version": [
+    {
+      "version": 0,
+      "depth": "0.000",
+      "height": "0.000",
+      "width": "0.000",
+      "unitsOfDimension": "MMT",
+      "volume": "0.000",
+      "unitsOfVolume": "MMQ",
+      "grossWeight": "0.000",
+      "unitsOfWeight": "KGM",
+      "barcodes": {
+        "upc": [
+          "06478636"
+        ]
+      },
+      "comparativePricing": {
+        "value": -1
+      }
+    }
+  ],
+  "tax": [
+    {
+      "country": "CN",
+      "outputTax": [
+        {
+          "outputTaxType": 1,
+          "category": "MWST",
+          "classification": "1"
+        }
+      ]
+    },
+    {
+      "country": "GB",
+      "outputTax": [
+        {
+          "outputTaxType": 1,
+          "category": "MWST",
+          "classification": "1"
+        }
+      ],
+      "inputTaxIndicator": "1"
+    }
+  ],
+  "groups": {},
+  "strokeDesc": [
+    {
+      "language": "EN",
+      "description": "PANA PTX60 H/THEA"
+    }
+  ],
+  "storeDisplaySales": {},
+  "freshChilled": {
+    "tillcard": true,
+    "typeCode": true
+  },
+  "properties": {
+    "customMade": false
+  },
+  "hierarchies": {
+    "product": "G8-T0441V",
+    "merchandising": "A51020102"
+  }
+}

@@ -2,12 +2,18 @@ package com.marksandspencer.extractor.referencedata.persistence;
 
 
 import com.marksandspencer.extractor.domain.persistence.referencedata.SecondarySizeCategory;
+import com.marksandspencer.extractor.domain.persistence.referencedata.SizeCategoryDescription;
+import com.marksandspencer.extractor.factory.ProductReferenceDataFactory;
 import com.marksandspencer.extractor.referencedata.AbstractReferenceDataAcceptanceTest;
 import com.marksandspencer.extractor.repository.referencedata.SecondarySizeRepository;
 import org.junit.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.autoconfigure.EnableAutoConfiguration;
 import org.springframework.data.mongodb.repository.MongoRepository;
+
+import static junit.framework.TestCase.assertNotNull;
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertTrue;
 
 @EnableAutoConfiguration
 public class SecondarySizesPersistenceAcceptanceTest extends AbstractReferenceDataAcceptanceTest<SecondarySizeCategory> {
@@ -40,7 +46,6 @@ public class SecondarySizesPersistenceAcceptanceTest extends AbstractReferenceDa
 
     private static final String I0022_SECONDARY_SIZE_DESCRIPTION_ADDED = "referencedata/persistence/size/secondary/messages/I022-secondary-size-description-added.xml";
 
-
     private static final String RESULT_SECONDARY_SIZE_DEFAULT = "referencedata/persistence/size/secondary/results/result-secondary-size-default.json";
 
     private static final String RESULT_SECONDARY_SIZE_CATEGORY_ADDED = "referencedata/persistence/size/secondary/results/result-secondary-size-category-added.json";
@@ -60,6 +65,10 @@ public class SecondarySizesPersistenceAcceptanceTest extends AbstractReferenceDa
     private static final String RESULT_SECONDARY_SIZE_DESCRIPTION_CHANGED = "referencedata/persistence/size/secondary/results/result-secondary-size-description-changed.json";
 
     private static final String RESULT_SECONDARY_SIZE_DESCRIPTION_ADDED = "referencedata/persistence/size/secondary/results/result-secondary-size-description-added.json";
+
+    private final String secondarySizeOutOfSequence = ProductReferenceDataFactory.getSecondarySizeOutOfSequenceMessage();
+
+
 
     @Autowired
     private SecondarySizeRepository secondarySizeRepository;
@@ -232,6 +241,40 @@ public class SecondarySizesPersistenceAcceptanceTest extends AbstractReferenceDa
         prepareForNextMqMessage();
 
         sendAndAssertDefaultMessage();
+    }
+
+    @Test
+    public void shouldNotProcessMessageThatIsOlderThanProductReferenceDataRecordInDb() throws Exception {
+        insertNewSecondarySizeReferenceData();
+        sendOutOfSequenceMessageAndAssertNoUpdate();
+    }
+
+    public void insertNewSecondarySizeReferenceData() throws Exception {
+        assertEquals(0, secondarySizeRepository.count());
+
+        sendAndProcessMqMessage(I0022_SECONDARY_SIZE_DEFAULT);
+
+        assertEquals(2, secondarySizeRepository.count());
+
+        SecondarySizeCategory secondarySizeCategory = secondarySizeRepository.findOne("PS0003");
+
+        assertTrue(secondarySizeCategory.getCategoryDescriptions().contains(new SizeCategoryDescription("EN", "HW Bed Linen")));
+
+    }
+
+    public void sendOutOfSequenceMessageAndAssertNoUpdate() throws Exception {
+
+        jmsTemplate.convertAndSend(queue, secondarySizeOutOfSequence);
+
+        waitForCompletion(5000);
+
+        assertEquals(2, secondarySizeRepository.count());
+
+        SecondarySizeCategory secondarySizeCategory = secondarySizeRepository.findOne("PS0003");
+        assertTrue(secondarySizeCategory.getCategoryDescriptions().get(0).getDescription().equals("HW Bed Linen"));
+
+        SecondarySizeCategory secondarySizeCategory2 = secondarySizeRepository.findOne("PS0016");
+        assertNotNull(secondarySizeCategory2);
     }
 
 }
