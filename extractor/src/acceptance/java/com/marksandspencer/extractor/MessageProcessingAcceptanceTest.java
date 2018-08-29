@@ -1,8 +1,10 @@
 package com.marksandspencer.extractor;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.marksandspencer.common.service.ChangeTypeEnums;
 import com.marksandspencer.common.service.EventHubService;
 import com.marksandspencer.extractor.domain.event.EventEnums;
+import com.marksandspencer.extractor.domain.event.ProductStatusChangeEvent;
 import com.marksandspencer.extractor.domain.kafka.I0016Message;
 import com.marksandspencer.extractor.domain.persistence.Colour;
 import com.marksandspencer.extractor.domain.persistence.LegacySize;
@@ -25,6 +27,7 @@ import com.marksandspencer.extractor.repository.referencedata.ColourRepository;
 import com.marksandspencer.extractor.repository.referencedata.PrimarySizeRepository;
 import com.marksandspencer.extractor.repository.referencedata.SecondarySizeRepository;
 import com.marksandspencer.utils.files.FileUtils;
+import org.apache.kafka.clients.consumer.ConsumerRecord;
 import org.junit.After;
 import org.junit.BeforeClass;
 import org.junit.ClassRule;
@@ -34,15 +37,21 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.mock.mockito.MockBean;
+import org.springframework.kafka.core.DefaultKafkaConsumerFactory;
 import org.springframework.kafka.core.DefaultKafkaProducerFactory;
 import org.springframework.kafka.core.KafkaTemplate;
+import org.springframework.kafka.listener.KafkaMessageListenerContainer;
+import org.springframework.kafka.listener.MessageListener;
+import org.springframework.kafka.listener.config.ContainerProperties;
 import org.springframework.kafka.test.rule.KafkaEmbedded;
+import org.springframework.kafka.test.utils.ContainerTestUtils;
 import org.springframework.kafka.test.utils.KafkaTestUtils;
 import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.junit4.SpringRunner;
 
 import javax.annotation.Resource;
+import java.io.IOException;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
@@ -51,6 +60,8 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.concurrent.BlockingQueue;
+import java.util.concurrent.LinkedBlockingQueue;
 import java.util.concurrent.TimeUnit;
 import java.util.stream.Collectors;
 
@@ -90,6 +101,8 @@ public class MessageProcessingAcceptanceTest {
     private static final String FILE_NAME_STATUS_04 = "sample-product-status-04.xml";
 
     private static final String FILE_NAME_STATUS_05 = "sample-product-status-05.xml";
+
+    private static final String FILE_NAME_PRODUCT_STATUS_05_UPDATED = "sample-product-status-05-updated.xml";
 
     private static final String FILE_NAME_SUSPENDED_DATE = "sample-product-suspendedDate.xml";
 
@@ -143,17 +156,20 @@ public class MessageProcessingAcceptanceTest {
 
     private static final String  DELETED_PRODUCT_STATUS_1 = "08";
 
-    private static final String  DELETED_PRODUCT_STATUS_2 = "05";
-
     private static final String DELETED_PRODUCT_ASSORTMENT_TYPE = "ClothingAndHome";
 
     private static final String DELETED_PRODUCT_BARCODE = "06478636";
+
+    private static KafkaMessageListenerContainer<String, String> productStatusChangeEventListenerContainer;
 
     @Value("${kafka.topic}")
     private String topic;
 
     @Value("${kafka.timeout}")
     private int kafkaTimeout;
+
+    @Value("${kafka.statusChangeEvent.topic}")
+    private String productStatusChangeEventTopic;
 
     @Resource
     private ProductRepository productRepository;
@@ -186,8 +202,6 @@ public class MessageProcessingAcceptanceTest {
 
     private final List<ProductMessage> messages = new ArrayList<>();
 
-    private final List<ProductMessage> messagesPack = new ArrayList<>();
-
     private final List<Product> products = new ArrayList<>();
 
     private final List<ProductDeleted> deletedProducts = new ArrayList<>();
@@ -195,6 +209,8 @@ public class MessageProcessingAcceptanceTest {
     private static final String LANGUAGE_EN = "EN";
 
     private static final String LANGUAGE_FR = "FR";
+
+    private String pathToProduct = "product-service-local.dev.platform.mnscorp.net/api/products/v1/details/id/";
 
     @BeforeClass
     public static void setUpBeforeClass() throws Exception {
@@ -573,6 +589,36 @@ public class MessageProcessingAcceptanceTest {
         assertProductHierarchyValues(productHierarchies.get(7), "MS", "01", "M&S Active Hierarchy");
     }
 
+    @Test
+    public void shouldSendProductStatusUpdateEventWhenProductStatusIsUpdated() throws Exception {
+
+        final BlockingQueue<ConsumerRecord<String, String>> productStatusChangeEventRecords = new LinkedBlockingQueue<>();
+
+        createKafkaConsumer("product_status_update_consumer_group_1", productStatusChangeEventRecords);
+
+        addMessageFromFile(FILE_NAME_STATUS_04);
+        addMessageFromFile(FILE_NAME_STATUS_05);
+
+        processMessagesIntoProducts();
+
+        pollKafkaTopicAndAssertEventData(productStatusChangeEventRecords);
+    }
+
+    @Test
+    public void shouldNotSendProductStatusUpdateEventWhenProductStatusIsUnchaged() throws Exception {
+
+        final BlockingQueue<ConsumerRecord<String, String>> productStatusChangeEventRecords = new LinkedBlockingQueue<>();
+
+        createKafkaConsumer("product_status_update_consumer_group_2", productStatusChangeEventRecords);
+
+        addMessageFromFile(FILE_NAME_STATUS_05);
+        addMessageFromFile(FILE_NAME_PRODUCT_STATUS_05_UPDATED);
+
+        processMessagesIntoProducts();
+
+        pollKafkaTopicAndAssertNoEvent(productStatusChangeEventRecords);
+    }
+
     private void assertProductHierarchyValues(ProductHierarchy productHierarchy, String nodeId, String level, String nodeDescription) {
         assertEquals(productHierarchy.getNodeId(), nodeId);
         assertEquals(productHierarchy.getLevel(), level);
@@ -737,5 +783,53 @@ public class MessageProcessingAcceptanceTest {
 
     }
 
+    private void createKafkaConsumer(final String consumerGroup, final BlockingQueue<ConsumerRecord<String, String>> productStatusChangeEventRecords) throws Exception {
+        final Map<String, Object> consumerProps = KafkaTestUtils.consumerProps(consumerGroup, "false", embeddedKafka);
+        final DefaultKafkaConsumerFactory<String, String> consumerFactory = new DefaultKafkaConsumerFactory<>(consumerProps);
+        ContainerProperties containerProperties = new ContainerProperties(productStatusChangeEventTopic);
+        productStatusChangeEventListenerContainer = new KafkaMessageListenerContainer<>(consumerFactory, containerProperties);
+        productStatusChangeEventListenerContainer.setupMessageListener((MessageListener<String, String>) record -> productStatusChangeEventRecords.add(record));
+        productStatusChangeEventListenerContainer.start();
+        ContainerTestUtils.waitForAssignment(productStatusChangeEventListenerContainer, 1);
+    }
 
+    private void pollKafkaTopicAndAssertEventData(final BlockingQueue<ConsumerRecord<String, String>> productStatusChangeEventRecords) throws InterruptedException, IOException {
+
+        //Assert event is sent when the product is saved for the first time
+        ConsumerRecord<String, String> receivedProductStatusChangeEvent1 = productStatusChangeEventRecords.poll(1, TimeUnit.SECONDS);
+        assertNotNull("Product Status Change Event not sent when status is updated", receivedProductStatusChangeEvent1);
+        ProductStatusChangeEvent productStatusChangeEvent1 = new ObjectMapper().readValue(receivedProductStatusChangeEvent1.value(), ProductStatusChangeEvent.class);
+        assertStatusChangeEventData(products.get(0), productStatusChangeEvent1);
+
+        //Assert event is sent when the product is status is changed
+        ConsumerRecord<String, String> receivedProductStatusChangeEvent2 = productStatusChangeEventRecords.poll(1, TimeUnit.SECONDS);
+        assertNotNull("Product Status Change Event not sent when status is updated", receivedProductStatusChangeEvent2);
+        ProductStatusChangeEvent productStatusChangeEvent2 = new ObjectMapper().readValue(receivedProductStatusChangeEvent2.value(), ProductStatusChangeEvent.class);
+        assertStatusChangeEventData(products.get(1), productStatusChangeEvent2);
+    }
+
+    private void assertStatusChangeEventData(Product product, ProductStatusChangeEvent productStatusChangeEvent ) {
+        assertEquals(EventEnums.PRODUCT_STATUS_CHANGE_EVENT.value(), productStatusChangeEvent.getEventName());
+        assertEquals(ChangeTypeEnums.UPDATE.value(), productStatusChangeEvent.getEventType());
+        assertNotNull(productStatusChangeEvent.getEventId());
+        assertNotNull(productStatusChangeEvent.getEventTime());
+        assertEquals(pathToProduct + product.getProductId(), productStatusChangeEvent.getEventUrl());
+
+        assertEquals(product.getProductId(), productStatusChangeEvent.getEventMessages().get(0).getProductId());
+        assertEquals(product.getAssortmentListType().value(), productStatusChangeEvent.getEventMessages().get(0).getAssortmentListType());
+        assertEquals(product.getStatus(), productStatusChangeEvent.getEventMessages().get(0).getStatus());
+        assertEquals(product.getVersion().get(0).getBarcodes().getUpc(), productStatusChangeEvent.getEventMessages().get(0).getVersion().get(0).getBarcodes().getUpc());
+        assertEquals(product.getLastUpdatedSource(), productStatusChangeEvent.getEventMessages().get(0).getLastUpdatedSource());
+    }
+
+    private void pollKafkaTopicAndAssertNoEvent(final BlockingQueue<ConsumerRecord<String, String>> productStatusChangeEventRecords) throws InterruptedException, IOException {
+
+        //Assert one event is sent when the product is saved for the first time
+        ConsumerRecord<String, String> receivedProductStatusChangeEvent1 = productStatusChangeEventRecords.poll(1, TimeUnit.SECONDS);
+        assertNotNull("Product Status Change Event should be sent", receivedProductStatusChangeEvent1);
+
+        //Assert no more events are sent when the same product is updated with the same status
+        ConsumerRecord<String, String> receivedProductStatusChangeEvent2 = productStatusChangeEventRecords.poll(1, TimeUnit.SECONDS);
+        assertNull("Product Status Change Event should not be sent when status is unchanged", receivedProductStatusChangeEvent2);
+    }
 }

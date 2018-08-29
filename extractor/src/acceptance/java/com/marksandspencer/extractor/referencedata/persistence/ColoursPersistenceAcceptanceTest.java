@@ -1,13 +1,22 @@
 package com.marksandspencer.extractor.referencedata.persistence;
 
 
+import com.marksandspencer.extractor.domain.persistence.referencedata.Colour;
+import com.marksandspencer.extractor.domain.persistence.referencedata.ColourDescription;
 import com.marksandspencer.extractor.domain.persistence.referencedata.ColourGroup;
+import com.marksandspencer.extractor.factory.ProductReferenceDataFactory;
 import com.marksandspencer.extractor.referencedata.AbstractReferenceDataAcceptanceTest;
 import com.marksandspencer.extractor.repository.referencedata.ColourRepository;
 import org.junit.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.autoconfigure.EnableAutoConfiguration;
 import org.springframework.data.mongodb.repository.MongoRepository;
+
+import java.util.Arrays;
+
+import static junit.framework.TestCase.assertNotNull;
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertTrue;
 
 @EnableAutoConfiguration
 public class ColoursPersistenceAcceptanceTest extends AbstractReferenceDataAcceptanceTest<ColourGroup> {
@@ -40,7 +49,6 @@ public class ColoursPersistenceAcceptanceTest extends AbstractReferenceDataAccep
 
     private static final String I0022_COLOUR_DESCRIPTION_REMOVED = "referencedata/persistence/colour/messages/I0022-colour-description-removed.xml";
 
-
     private static final String RESULT_COLOUR_DEFAULT = "referencedata/persistence/colour/results/result-colour-default.json";
 
     private static final String RESULT_COLOUR_GROUP_ADDED = "referencedata/persistence/colour/results/result-colour-group-added.json";
@@ -61,6 +69,9 @@ public class ColoursPersistenceAcceptanceTest extends AbstractReferenceDataAccep
 
     private static final String RESULT_COLOUR_DESCRIPTION_REMOVED = "referencedata/persistence/colour/results/result-colour-description-removed.json";
 
+    private final String colourOutOfSequence = ProductReferenceDataFactory.getColourOutOfSequenceMessage();
+
+
     @Autowired
     private ColourRepository colourRepository;
 
@@ -73,6 +84,34 @@ public class ColoursPersistenceAcceptanceTest extends AbstractReferenceDataAccep
 	protected Class<ColourGroup[]> getReferenceDataArrayClass() {
 		return ColourGroup[].class;
 	}
+
+    @Test
+    public void shouldNotProcessMessageThatIsOlderThanProductReferenceDataRecordInDb() throws Exception {
+        insertNewColourReferenceData();
+        sendOutOfSequenceMessageAndAssertNoUpdate();
+    }
+
+    public void insertNewColourReferenceData() throws Exception {
+        assertEquals(0, colourRepository.count());
+        sendAndProcessMqMessage(I0022_COLOUR_DEFAULT);
+
+        assertEquals(2, colourRepository.count());
+
+        ColourGroup colourGroup = colourRepository.findOne("000031");
+        assertTrue(colourGroup.getColours().contains(new Colour("G3", Arrays.asList(new ColourDescription("EN", "DARK LILAC", "000584")))));
+    }
+
+    public void sendOutOfSequenceMessageAndAssertNoUpdate() throws Exception {
+        jmsTemplate.convertAndSend(queue, colourOutOfSequence);
+        waitForCompletion(5000);
+
+        assertEquals(2, colourRepository.count());
+
+        ColourGroup colourGroup1 = colourRepository.findOne("000031");
+        assertTrue(colourGroup1.getGroupDescriptions().get(0).getDescription().equals("LILAC DARK"));
+        ColourGroup colourGroup2 = colourRepository.findOne("000002");
+        assertNotNull(colourGroup2);
+    }
 
     @Test
     public void shouldNotProcessMessageWithOnlyUnknownDocType() throws Exception {

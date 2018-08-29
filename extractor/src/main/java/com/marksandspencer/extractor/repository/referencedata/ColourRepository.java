@@ -6,4 +6,5 @@ import org.springframework.stereotype.Repository;
 
 @Repository
 public interface ColourRepository extends MongoRepository<ColourGroup, String> {
+    ColourGroup findTopByOrderByLastUpdated();
 }

@@ -6,6 +6,7 @@ import com.marksandspencer.product.domain.Product;
 import com.marksandspencer.product.domain.ProductDescription;
 import com.marksandspencer.product.domain.ProductEnums;
 import com.marksandspencer.product.factory.ProductFactory;
+import com.marksandspencer.product.helper.DateTimeExtractUtils;
 import com.marksandspencer.product.repository.ProductRepository;
 import io.restassured.RestAssured;
 import io.restassured.config.RestAssuredConfig;
@@ -64,6 +65,8 @@ public class ProductSearchAcceptanceTest {
 
 	private static final String STATUS_1 = "05";
 
+	private static final String LAST_UPDATED_SOURCE_1 = "2018-05-02";
+
 	private static final String ID_2 = "000000021200085002";
 
 	private static final ProductEnums.ProductType TYPE_2 = ProductEnums.ProductType.FASHION;
@@ -80,6 +83,8 @@ public class ProductSearchAcceptanceTest {
 
 	private static final String STATUS_2 = "05";
 
+	private static final String LAST_UPDATED_SOURCE_2 = "2018-05-03";
+
 	private static final String ID_3 = "000000021200085003";
 
 	private static final ProductEnums.ProductType TYPE_3 = ProductEnums.ProductType.FASHION;
@@ -95,6 +100,8 @@ public class ProductSearchAcceptanceTest {
 	private static final ProductEnums.AssortmentListType ASSORTMENT_LIST_TYPE_3 = ProductEnums.AssortmentListType.C_AND_H;
 
 	private static final String STATUS_3 = "06";
+
+	private static final String LAST_UPDATED_SOURCE_3 = "2018-05-04";
 
 	private static final String ID_4 = "000000021200085004";
 
@@ -120,6 +127,10 @@ public class ProductSearchAcceptanceTest {
 
 	private static final String PARAMETER_STATUS = "status";
 
+	private static final String PARAMETER_UPDATED_FROM_DATE = "updatedFromDate";
+
+	private static final String PARAMETER_UPDATED_TO_DATE = "updatedToDate";
+
 	private static final String UNMATCHING_REGEX = "[x]{10000}";
 
 	private static final String REGEX_ID_3 = "^000000021200085003$";
@@ -137,6 +148,14 @@ public class ProductSearchAcceptanceTest {
 	private static final String REGEX_ASSORTMENT_LIST_TYPE_3 = "^C";
 
 	private static final String REGEX_STATUS_3 = "6";
+
+	private static final String UPDATED_FROM_DATE = "2018-05-02";
+
+	private static final String UPDATED_TO_DATE = "2018-05-03";
+
+	private static final String UNMATCHING_UPDATED_FROM_DATE = "2018-05-10";
+
+	private static final String UNMATCHING_UPDATED_TO_DATE = "2018-05-15";
 
 	private static final String SUCCESS_RESPONSE_JSON_SCHEMA = "contract/raml/responses/get-products-listings-paging-200.schema.json";
 
@@ -189,6 +208,8 @@ public class ProductSearchAcceptanceTest {
 		withParameter(PARAMETER_COLOUR_CODE, "");
 		withParameter(PARAMETER_ASSORTMENT_LIST_TYPE, "");
 		withParameter(PARAMETER_STATUS, "");
+		withParameter(PARAMETER_UPDATED_FROM_DATE, "");
+		withParameter(PARAMETER_UPDATED_TO_DATE, "");
 
 		searchAndAssertResponseHasAllProducts();
 	}
@@ -202,6 +223,8 @@ public class ProductSearchAcceptanceTest {
 		withParameter(PARAMETER_COLOUR_CODE, "Y"); //Matching for ID_1, ID_2 only
 		withParameter(PARAMETER_ASSORTMENT_LIST_TYPE, "FOODS"); //Matching for ID_1, ID_2 only
 		withParameter(PARAMETER_STATUS, "5"); //Matching for ID_1, ID_2 only
+		withParameter(PARAMETER_UPDATED_FROM_DATE, "2018-05-02"); //Matching for ID_1, ID_2 only
+		withParameter(PARAMETER_UPDATED_TO_DATE, "2018-05-03"); //Matching for ID_1, ID_2 only
 
 		expectProducts(ID_1, ID_2);
 
@@ -273,6 +296,34 @@ public class ProductSearchAcceptanceTest {
 	}
 
 	@Test
+	public void shouldReturnProductForExactUpdatedFromDate() {
+		withParameter(PARAMETER_UPDATED_FROM_DATE, UPDATED_FROM_DATE);
+
+		expectProducts(ID_1, ID_2, ID_3);
+
+		searchAndAssertResponseContainsOnlyExpectedProducts();
+	}
+
+	@Test
+	public void shouldReturnProductForExactUpdatedToDate() {
+		withParameter(PARAMETER_UPDATED_TO_DATE, UPDATED_TO_DATE);
+
+		expectProducts(ID_1, ID_2);
+
+		searchAndAssertResponseContainsOnlyExpectedProducts();
+	}
+
+	@Test
+	public void shouldReturnProductForExactUpdatedSourceRange() {
+		withParameter(PARAMETER_UPDATED_FROM_DATE, UPDATED_FROM_DATE);
+		withParameter(PARAMETER_UPDATED_TO_DATE, UPDATED_TO_DATE);
+
+		expectProducts(ID_1, ID_2);
+
+		searchAndAssertResponseContainsOnlyExpectedProducts();
+	}
+
+	@Test
 	public void shouldReturnProductForExactUniqueAllParameters() {
 		withParameter(PARAMETER_ID, ID_1);
 		withParameter(PARAMETER_DESCRIPTION, DESCRIPTION_1);
@@ -281,6 +332,8 @@ public class ProductSearchAcceptanceTest {
 		withParameter(PARAMETER_COLOUR_CODE, COLOUR_CODE_1);
 		withParameter(PARAMETER_ASSORTMENT_LIST_TYPE, ASSORTMENT_LIST_TYPE_1.name());
 		withParameter(PARAMETER_STATUS, STATUS_1);
+		withParameter(PARAMETER_UPDATED_FROM_DATE, LAST_UPDATED_SOURCE_1);
+		withParameter(PARAMETER_UPDATED_TO_DATE, LAST_UPDATED_SOURCE_1);
 
 		expectProducts(ID_1);
 
@@ -296,6 +349,8 @@ public class ProductSearchAcceptanceTest {
 		withParameter(PARAMETER_COLOUR_CODE, COLOUR_CODE_1);
 		withParameter(PARAMETER_ASSORTMENT_LIST_TYPE, ASSORTMENT_LIST_TYPE_1.name());
 		withParameter(PARAMETER_STATUS, STATUS_1);
+		withParameter(PARAMETER_UPDATED_FROM_DATE, LAST_UPDATED_SOURCE_1);
+		withParameter(PARAMETER_UPDATED_TO_DATE, LAST_UPDATED_SOURCE_1);
 
 		expectNoProduct();
 
@@ -312,6 +367,8 @@ public class ProductSearchAcceptanceTest {
 		withParameter(PARAMETER_COLOUR_CODE, COLOUR_CODE_1);
 		withParameter(PARAMETER_ASSORTMENT_LIST_TYPE, ASSORTMENT_LIST_TYPE_1.name());
 		withParameter(PARAMETER_STATUS, STATUS_1);
+		withParameter(PARAMETER_UPDATED_FROM_DATE, LAST_UPDATED_SOURCE_1);
+		withParameter(PARAMETER_UPDATED_TO_DATE, LAST_UPDATED_SOURCE_1);
 
 		expectNoProduct();
 
@@ -329,6 +386,8 @@ public class ProductSearchAcceptanceTest {
 		withParameter(PARAMETER_COLOUR_CODE, COLOUR_CODE_1);
 		withParameter(PARAMETER_ASSORTMENT_LIST_TYPE, ASSORTMENT_LIST_TYPE_1.name());
 		withParameter(PARAMETER_STATUS, STATUS_1);
+		withParameter(PARAMETER_UPDATED_FROM_DATE, LAST_UPDATED_SOURCE_1);
+		withParameter(PARAMETER_UPDATED_TO_DATE, LAST_UPDATED_SOURCE_1);
 
 		expectNoProduct();
 
@@ -345,6 +404,8 @@ public class ProductSearchAcceptanceTest {
 		withParameter(PARAMETER_COLOUR_CODE, COLOUR_CODE_1);
 		withParameter(PARAMETER_ASSORTMENT_LIST_TYPE, ASSORTMENT_LIST_TYPE_1.name());
 		withParameter(PARAMETER_STATUS, STATUS_1);
+		withParameter(PARAMETER_UPDATED_FROM_DATE, LAST_UPDATED_SOURCE_1);
+		withParameter(PARAMETER_UPDATED_TO_DATE, LAST_UPDATED_SOURCE_1);
 
 		expectNoProduct();
 
@@ -361,6 +422,8 @@ public class ProductSearchAcceptanceTest {
 		withParameter(PARAMETER_STROKE, STROKE_NUMBER_1);
 		withParameter(PARAMETER_ASSORTMENT_LIST_TYPE, ASSORTMENT_LIST_TYPE_1.name());
 		withParameter(PARAMETER_STATUS, STATUS_1);
+		withParameter(PARAMETER_UPDATED_FROM_DATE, LAST_UPDATED_SOURCE_1);
+		withParameter(PARAMETER_UPDATED_TO_DATE, LAST_UPDATED_SOURCE_1);
 
 		expectNoProduct();
 
@@ -377,6 +440,8 @@ public class ProductSearchAcceptanceTest {
 		withParameter(PARAMETER_STROKE, STROKE_NUMBER_1);
 		withParameter(PARAMETER_COLOUR_CODE, COLOUR_CODE_1);
 		withParameter(PARAMETER_STATUS, STATUS_1);
+		withParameter(PARAMETER_UPDATED_FROM_DATE, LAST_UPDATED_SOURCE_1);
+		withParameter(PARAMETER_UPDATED_TO_DATE, LAST_UPDATED_SOURCE_1);
 	}
 
 	@Test
@@ -389,6 +454,27 @@ public class ProductSearchAcceptanceTest {
 		withParameter(PARAMETER_STROKE, STROKE_NUMBER_1);
 		withParameter(PARAMETER_COLOUR_CODE, COLOUR_CODE_1);
 		withParameter(PARAMETER_ASSORTMENT_LIST_TYPE, ASSORTMENT_LIST_TYPE_1.name());
+		withParameter(PARAMETER_UPDATED_FROM_DATE, LAST_UPDATED_SOURCE_1);
+		withParameter(PARAMETER_UPDATED_TO_DATE, LAST_UPDATED_SOURCE_1);
+	}
+
+	@Test
+	public void shouldNotReturnAnyProductIfUpdatedSourceDoesNotMatch() {
+
+		withParameter(PARAMETER_ID, ID_1);
+		withParameter(PARAMETER_DESCRIPTION, DESCRIPTION_1);
+		withParameter(PARAMETER_BARCODE, BARCODE_1);
+		withParameter(PARAMETER_STROKE, STROKE_NUMBER_1);
+		withParameter(PARAMETER_COLOUR_CODE, COLOUR_CODE_1);
+		withParameter(PARAMETER_ASSORTMENT_LIST_TYPE, ASSORTMENT_LIST_TYPE_1.name());
+		withParameter(PARAMETER_STATUS, STATUS_1);
+
+		withParameter(PARAMETER_UPDATED_FROM_DATE, UNMATCHING_UPDATED_FROM_DATE);
+		withParameter(PARAMETER_UPDATED_TO_DATE, UNMATCHING_UPDATED_TO_DATE);
+
+		expectNoProduct();
+
+		searchAndAssertResponseContainsOnlyExpectedProducts();
 	}
 
 
@@ -457,8 +543,27 @@ public class ProductSearchAcceptanceTest {
 	}
 
 	@Test
+	public void shouldReturnProductForUpdatedSourceFromDate() {
+		withParameter(PARAMETER_UPDATED_FROM_DATE, UPDATED_FROM_DATE);
+
+		expectProducts(ID_1, ID_2, ID_3);
+
+		searchAndAssertResponseContainsOnlyExpectedProducts();
+	}
+
+	@Test
+	public void shouldReturnProductForUpdatedSourceToDate() {
+		withParameter(PARAMETER_UPDATED_TO_DATE, UPDATED_TO_DATE);
+
+		expectProducts(ID_1, ID_2);
+
+		searchAndAssertResponseContainsOnlyExpectedProducts();
+	}
+
+
+	@Test
 	public void shouldIncludeDocumentsWithNoDescriptionIfDescriptionIsNotQueried() {
-		createAndAddProduct(ID_4, TYPE_1, null, BARCODE_1, STROKE_NUMBER_1, COLOUR_CODE_1, ASSORTMENT_LIST_TYPE_1, STATUS_1);
+		createAndAddProduct(ID_4, TYPE_1, null, BARCODE_1, STROKE_NUMBER_1, COLOUR_CODE_1, ASSORTMENT_LIST_TYPE_1, STATUS_1, LAST_UPDATED_SOURCE_1);
 
 		withParameter(PARAMETER_BARCODE, BARCODE_1);
 		withParameter(PARAMETER_STROKE, STROKE_NUMBER_1);
@@ -473,7 +578,7 @@ public class ProductSearchAcceptanceTest {
 
 	@Test
 	public void shouldIncludeDocumentsWithNoStrokeNumberIfStrokeNumberIsNotQueried() {
-		createAndAddProduct(ID_4, TYPE_1, DESCRIPTION_1, BARCODE_1, null, COLOUR_CODE_1, ASSORTMENT_LIST_TYPE_1, STATUS_1);
+		createAndAddProduct(ID_4, TYPE_1, DESCRIPTION_1, BARCODE_1, null, COLOUR_CODE_1, ASSORTMENT_LIST_TYPE_1, STATUS_1, LAST_UPDATED_SOURCE_1);
 
 		withParameter(PARAMETER_DESCRIPTION, DESCRIPTION_1);
 		withParameter(PARAMETER_BARCODE, BARCODE_1);
@@ -488,7 +593,7 @@ public class ProductSearchAcceptanceTest {
 
 	@Test
 	public void shouldIncludeDocumentsWithNoColourCodeIfColourCodeIsNotQueried() {
-		createAndAddProduct(ID_4, TYPE_1, DESCRIPTION_1, BARCODE_1, STROKE_NUMBER_1, null, ASSORTMENT_LIST_TYPE_1, STATUS_1);
+		createAndAddProduct(ID_4, TYPE_1, DESCRIPTION_1, BARCODE_1, STROKE_NUMBER_1, null, ASSORTMENT_LIST_TYPE_1, STATUS_1, LAST_UPDATED_SOURCE_1);
 
 		withParameter(PARAMETER_DESCRIPTION, DESCRIPTION_1);
 		withParameter(PARAMETER_BARCODE, BARCODE_1);
@@ -532,25 +637,26 @@ public class ProductSearchAcceptanceTest {
 		final int initialData = (int) productRepository.count();
 		assertThat(initialData, is(0));
 
-		createAndAddProduct(ID_1, TYPE_1, DESCRIPTION_1, BARCODE_1, STROKE_NUMBER_1, COLOUR_CODE_1, ASSORTMENT_LIST_TYPE_1, STATUS_1);
-		createAndAddProduct(ID_2, TYPE_2, DESCRIPTION_2, BARCODE_2, STROKE_NUMBER_2, COLOUR_CODE_2, ASSORTMENT_LIST_TYPE_2, STATUS_2);
-		createAndAddProduct(ID_3, TYPE_3, DESCRIPTION_3, BARCODE_3, STROKE_NUMBER_3, COLOUR_CODE_3, ASSORTMENT_LIST_TYPE_3, STATUS_3);
+		createAndAddProduct(ID_1, TYPE_1, DESCRIPTION_1, BARCODE_1, STROKE_NUMBER_1, COLOUR_CODE_1, ASSORTMENT_LIST_TYPE_1, STATUS_1, LAST_UPDATED_SOURCE_1);
+		createAndAddProduct(ID_2, TYPE_2, DESCRIPTION_2, BARCODE_2, STROKE_NUMBER_2, COLOUR_CODE_2, ASSORTMENT_LIST_TYPE_2, STATUS_2, LAST_UPDATED_SOURCE_2);
+		createAndAddProduct(ID_3, TYPE_3, DESCRIPTION_3, BARCODE_3, STROKE_NUMBER_3, COLOUR_CODE_3, ASSORTMENT_LIST_TYPE_3, STATUS_3, LAST_UPDATED_SOURCE_3);
 
 		final int newCount = (int) productRepository.count();
 		assertThat(newCount, is(initialData + 3));
 	}
 
-	private void createAndAddProduct(final String productId, final ProductEnums.ProductType productType, final String productDescription, final String barcode, final String strokeNumber, final String colourCode, final ProductEnums.AssortmentListType assortmentListType, final String status) {
-		final Product product = createProduct(productId, productType, productDescription, barcode, strokeNumber, colourCode, assortmentListType, status);
+	private void createAndAddProduct(final String productId, final ProductEnums.ProductType productType, final String productDescription, final String barcode, final String strokeNumber, final String colourCode, final ProductEnums.AssortmentListType assortmentListType, String status, String lastUpdatedSource) {
+		final Product product = createProduct(productId, productType, productDescription, barcode, strokeNumber, colourCode, assortmentListType, status, lastUpdatedSource);
 		newlyCreatedProducts.put(productId, product);
 		productRepository.save(product);
 	}
 
-	private Product createProduct(final String productId, final ProductEnums.ProductType productType, final String productDescription, final String barcode, final String strokeNumber, final String colourCode, final ProductEnums.AssortmentListType assortmentListType, final String status) {
+	private Product createProduct(final String productId, final ProductEnums.ProductType productType, final String productDescription, final String barcode, final String strokeNumber, final String colourCode, final ProductEnums.AssortmentListType assortmentListType, final String status, String lastUpdatedSource) {
 		final Product product = ProductFactory.getProduct();
 
 		product.setProductId(productId);
 		product.setProductType(productType);
+		product.setLastUpdatedSource(DateTimeExtractUtils.getInstantFromParsedDate(lastUpdatedSource));
 		if (productDescription != null) {
 			final ProductDescription description = new ProductDescription();
 			description.setTextDescType(ProductEnums.TextDescType.LONG);

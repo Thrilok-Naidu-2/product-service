@@ -76,9 +76,12 @@ public class ProductController {
                     value = "Sorting criteria in the format: property(,asc|desc). "
                             + "Default sort order is ascending. "
                             + "Multiple sort criteria are supported.")})
-
-    public ResponseEntity<ProductList> getAllProducts(final Pageable pageable, @RequestParam(value = "sinceUpdated", required = false) final String sinceUpdatedRegex) {
-        return new ResponseEntity(new ProductList((PageImpl<ProductListing>) productService.getProductsListings(pageable, sinceUpdatedRegex)), HttpStatus.OK);
+    public ResponseEntity<ProductList> getAllProducts(final Pageable pageable,
+													  @RequestParam(value = "updatedFromDate", required = false) final String updatedFromDate,
+													  @RequestParam(value = "updatedToDate", required = false) final String updatedToDate,
+													  @RequestParam(value = "assortmentListType", required = false) final String assortmentListType
+													  ) {
+        return new ResponseEntity(new ProductList((PageImpl<ProductListing>) productService.getProductsListings(pageable, updatedFromDate, updatedToDate, assortmentListType)), HttpStatus.OK);
     }
 
 	/**
@@ -119,10 +122,13 @@ public class ProductController {
 			@RequestParam(value = "strokeNumber", required = false) final String strokeRegex,
 			@RequestParam(value = "colourCode", required = false) final String colourCodeRegex,
 			@RequestParam(value = "assortmentListType", required = false) final String assortmentListTypeRegex,
-			@RequestParam(value = "status", required = false) final String statusRegex) {
+			@RequestParam(value = "status", required = false) final String statusRegex,
+			@RequestParam(value = "updatedFromDate", required = false) final String updatedFromDateRegex,
+			@RequestParam(value = "updatedToDate", required = false) final String updatedToDateRegex) {
 
 
-		final ProductList productList = new ProductList((PageImpl<ProductListing>) productService.searchProductsByParamValueRegex(idRegex, descriptionRegex, barcodeRegex, barcodeTypeRegex, strokeRegex, colourCodeRegex, assortmentListTypeRegex, statusRegex, pageable));
+		final ProductList productList = new ProductList((PageImpl<ProductListing>) productService.searchProductsByParamValueRegex(idRegex, descriptionRegex, barcodeRegex, barcodeTypeRegex, strokeRegex, colourCodeRegex, assortmentListTypeRegex, statusRegex,
+				updatedFromDateRegex, updatedToDateRegex, pageable));
 
 		return new ResponseEntity(productList, HttpStatus.OK);
 	}
@@ -190,13 +196,13 @@ public class ProductController {
 		return new ResponseEntity<>(productService.getProductByBarcodeAndStatusAndType(barcode, status, barCodeType), HttpStatus.OK);
 	}
 
-	@RequestMapping(value = {"/v1/details", "/v1/ids"}, method = RequestMethod.POST , consumes = {"application/json"}, produces = {"application/json"})
+	@RequestMapping(value = {"/v1/ids"}, method = RequestMethod.POST , consumes = {"application/json"}, produces = {"application/json"})
 	public ResponseEntity<ProductsList> getProductId(@Valid @RequestBody final ProductIds productIds, @RequestParam(required = false, value = "stroke", defaultValue = "") final String stroke,
 													 @RequestParam(required = false, value = "colourCode", defaultValue = "") final String colourCode, @RequestParam(required = false, value = "replenishmentMethod", defaultValue = "") final String replenishmentMethod) {
 		return getProductsListResponseEntity(productIds, stroke, colourCode, replenishmentMethod);
 	}
 
-	@RequestMapping(value = {"/v1/details/item", "/v1/details/hierarchyLevel8Values"}, method = RequestMethod.POST , consumes = {"application/json"}, produces = {"application/json"})
+	@RequestMapping(value = {"/v1/details/hierarchyLevel8Values"}, method = RequestMethod.POST , consumes = {"application/json"}, produces = {"application/json"})
 	@ApiImplicitParams({
 			@ApiImplicitParam(name = "sort", allowMultiple = true, dataType = "string", paramType = "query",
 					value = "Sorting criteria in the format: property(,asc|desc). "

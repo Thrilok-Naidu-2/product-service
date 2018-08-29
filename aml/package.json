@@ -1,5 +1,5 @@
 {
-  "name": "api-template",
+  "name": "product-service",
   "version": "1.0.0",
   "description": "The Product API sitting in ApiGee",
   "readme": "README.md",
@@ -17,7 +17,6 @@
     "should": "latest",
     "swagger-testing": "git+ssh://git@github.com:DigitalInnovation/API-SwaggerTesting.git#expose-swagger-object",
     "apimocker": "^0.4.13"
-
   },
   "devDependencies": {
     "api-aml-base": "git+ssh://git@github.com:DigitalInnovation/API-AMLBase.git#v2",

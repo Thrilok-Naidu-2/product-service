@@ -20,6 +20,7 @@ mq:
   channel: CONNECT.SVRCONN
   port: 9414
   queue: MS_AZ.ARTICLE_DISTR_CDF_I0016.ERQ
+  queueI022: MS_AZ.SAP_REF_DATA_I022.ERQ
 wait:
   time: 30
 ---
@@ -37,6 +38,7 @@ product:
   endpoint: http://product-service.dev.platform.mnscorp.net
 mq:
   queue: MS_AZ.ARTICLE_DISTR_CDF_I0016.ERQ
+  queueI022: MS_AZ.SAP_REF_DATA_I022.ERQ
 ---
 spring:
   profiles: stage
@@ -52,3 +54,4 @@ product:
   endpoint: http://product-service-stage.dev.platform.mnscorp.net
 mq:
   queue: MS_AZ.ARTICLE_DISTR_CDF_I0016.STAGE.ERQ
+  queueI022: MS_AZ.SAP_REF_DATA_I022.ERQ
