@@ -116,11 +116,21 @@ traits: !include common/common-traits.yaml
     securedBy: basic
     is: [with-common-error-responses-json, with-paging]
     queryParameters:
-      sinceUpdated?:
-        displayName: since updated
-        description: since updated to filter by. Supported ISO DateTime versions are [yyyy-MM-dd, yyyy-MM-dd'T'HH:mm:ss.SSSZ]
+      updatedFromDate?:
+        displayName: updated from date
+        description: updated from date to filter by. Supported ISO DateTime versions are [yyyy-MM-dd, yyyy-MM-dd'T'HH:mm:ss.SSSZ]
         type: string
         example: "2018-05-07T14:42:38Z"
+      updatedToDate?:
+        displayName: updated to date
+        description: updated to date to filter by. Supported ISO DateTime versions are [yyyy-MM-dd, yyyy-MM-dd'T'HH:mm:ss.SSSZ]
+        type: string
+        example: "2018-05-07T14:42:38Z"
+      assortmentListType?:
+        displayName: assortment list type
+        description: assortment list type to filter by. Possible values are [C_AND_H, FOODS, OUTLET, NOT_DEFINED]
+        type: string
+        example: "C_AND_H"
     responses:
       200:
         body:
@@ -511,6 +521,16 @@ traits: !include common/common-traits.yaml
         example: "shortCode"
         default: "upc"
         enum: ["upc","shortCode","ean8","ean13"]
+      updatedFromDate?:
+        displayName: updated from date
+        description: updated from date to filter by. Supported ISO DateTime versions are [yyyy-MM-dd, yyyy-MM-dd'T'HH:mm:ss.SSSZ]
+        type: string
+        example: "2018-05-07T14:42:38Z"
+      updatedToDate?:
+        displayName: updated to date
+        description: updated to date to filter by. Supported ISO DateTime versions are [yyyy-MM-dd, yyyy-MM-dd'T'HH:mm:ss.SSSZ]
+        type: string
+        example: "2018-05-07T14:42:38Z"
     securedBy: basic
     is: [with-common-error-responses-json, with-paging]
     responses:
