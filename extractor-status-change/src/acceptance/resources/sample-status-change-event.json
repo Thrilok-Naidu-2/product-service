@@ -1,6 +1,6 @@
 {
   "eventId":"f23e5c6a-d1ad-499d-9485-671f6bbae88d",
-  "eventName":"ProductLive",
+  "eventName":"ProductStatusUpdated",
   "eventType":"UPDATE",
   "eventUrl":"product-service-local.dev.platform.mnscorp.net/api/products/v1/details",
   "eventTime":"2018-08-22T11:34:05.130Z",
