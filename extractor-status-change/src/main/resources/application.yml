@@ -84,7 +84,7 @@ spring:
       username: botman
       database: dev-es-0001
       authentication-database: admin
-      collectionName: StatusChangeEntity_v1_01
+      collectionName: StatusChangeEntity_v1_02
 
 security:
   azureConn: true
