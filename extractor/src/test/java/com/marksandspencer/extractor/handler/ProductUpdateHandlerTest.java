@@ -124,20 +124,11 @@ public class ProductUpdateHandlerTest {
 	}
 
 	@Test
-	public void testHandlerIfSendEventsFlagIsTrueAndProductUpdateEventHandlerIsInvoked() throws Exception {
+	public void testHandlerIfSendEventsFlagIsTrueAndProductStatusChangeEventHandlerIsInvoked() throws Exception {
 		setField(productUpdateHandler, SEND_EVENTS_FLAG, true);
 
-		productUpdateHandler.saveProduct(PRODUCT_UPDATED, PRODUCT);
+		productUpdateHandler.processProduct(PRODUCT);
 
-		verify(productStatusChangeEventHandler, times(1)).process(anyObject(), anyObject());
-	}
-
-	@Test
-	public void testHandlerIfSendEventsFlagIsFalseAndProductUpdateEventHandlerIsNotInvoked() throws Exception {
-		setField(productUpdateHandler, SEND_EVENTS_FLAG, false);
-
-		productUpdateHandler.saveProduct(PRODUCT_UPDATED, PRODUCT);
-
-		verify(productStatusChangeEventHandler, times(0)).process(anyObject(), anyObject());
+		verify(productStatusChangeEventHandler, times(1)).process(anyObject());
 	}
 }

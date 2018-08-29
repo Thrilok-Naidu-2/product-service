@@ -40,8 +40,8 @@ public class ProductStatusChangeEventHandler {
 		this.kafkaMessageSender = kafkaMessageSender;
 	}
 
-	public void process(final Product product, final Product existingProduct) {
-		if (shouldEmitProductStatusChangeEvent(product, existingProduct)) {
+	public void process(final Product product) {
+		if (sendStatusChangeEvent) {
 			final Event productStatusChangeEvent = buildEvent(product);
 			try {
 				logger.info("Sending Product Status Change Event to Kafka :" + productStatusChangeEvent.toString());
@@ -50,14 +50,6 @@ public class ProductStatusChangeEventHandler {
 				throw new EventMessageHandlerException("Error occurred while sending Product Status Change Event", e);
 			}
 		}
-	}
-
-	private boolean shouldEmitProductStatusChangeEvent(final Product product, final Product existingProduct) {
-		return sendStatusChangeEvent && isProductStatusChanged(product, existingProduct);
-	}
-
-	private boolean isProductStatusChanged(final Product product, final Product existingProduct) {
-		return existingProduct == null || !product.getStatus().equals(existingProduct.getStatus());
 	}
 
 	public ProductStatusChangeEvent buildEvent(Product product) {
@@ -91,7 +83,6 @@ public class ProductStatusChangeEventHandler {
 		final String apiKey = baseUrl + PATH_TO_RESOURCE + product.getProductId();
 		return apiKey;
 	}
-
 
 	private ProductStatusChangeEvent.Version createVersion(Version version) {
 		ProductStatusChangeEvent.Version versionInfo = new ProductStatusChangeEvent.Version();

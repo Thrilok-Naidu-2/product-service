@@ -102,8 +102,6 @@ public class MessageProcessingAcceptanceTest {
 
     private static final String FILE_NAME_STATUS_05 = "sample-product-status-05.xml";
 
-    private static final String FILE_NAME_PRODUCT_STATUS_05_UPDATED = "sample-product-status-05-updated.xml";
-
     private static final String FILE_NAME_SUSPENDED_DATE = "sample-product-suspendedDate.xml";
 
     private static final String FILE_NAME_MISSING_AUDIT_PARAMS = "sample-product-missing-audit-params.xml";
@@ -590,11 +588,11 @@ public class MessageProcessingAcceptanceTest {
     }
 
     @Test
-    public void shouldSendProductStatusUpdateEventWhenProductStatusIsUpdated() throws Exception {
+    public void shouldSendProductStatusUpdateEvent() throws Exception {
 
         final BlockingQueue<ConsumerRecord<String, String>> productStatusChangeEventRecords = new LinkedBlockingQueue<>();
 
-        createKafkaConsumer("product_status_update_consumer_group_1", productStatusChangeEventRecords);
+        createKafkaConsumer("product_status_update_consumer_group", productStatusChangeEventRecords);
 
         addMessageFromFile(FILE_NAME_STATUS_04);
         addMessageFromFile(FILE_NAME_STATUS_05);
@@ -602,21 +600,6 @@ public class MessageProcessingAcceptanceTest {
         processMessagesIntoProducts();
 
         pollKafkaTopicAndAssertEventData(productStatusChangeEventRecords);
-    }
-
-    @Test
-    public void shouldNotSendProductStatusUpdateEventWhenProductStatusIsUnchaged() throws Exception {
-
-        final BlockingQueue<ConsumerRecord<String, String>> productStatusChangeEventRecords = new LinkedBlockingQueue<>();
-
-        createKafkaConsumer("product_status_update_consumer_group_2", productStatusChangeEventRecords);
-
-        addMessageFromFile(FILE_NAME_STATUS_05);
-        addMessageFromFile(FILE_NAME_PRODUCT_STATUS_05_UPDATED);
-
-        processMessagesIntoProducts();
-
-        pollKafkaTopicAndAssertNoEvent(productStatusChangeEventRecords);
     }
 
     private void assertProductHierarchyValues(ProductHierarchy productHierarchy, String nodeId, String level, String nodeDescription) {
@@ -820,16 +803,5 @@ public class MessageProcessingAcceptanceTest {
         assertEquals(product.getStatus(), productStatusChangeEvent.getEventMessages().get(0).getStatus());
         assertEquals(product.getVersion().get(0).getBarcodes().getUpc(), productStatusChangeEvent.getEventMessages().get(0).getVersion().get(0).getBarcodes().getUpc());
         assertEquals(product.getLastUpdatedSource(), productStatusChangeEvent.getEventMessages().get(0).getLastUpdatedSource());
-    }
-
-    private void pollKafkaTopicAndAssertNoEvent(final BlockingQueue<ConsumerRecord<String, String>> productStatusChangeEventRecords) throws InterruptedException, IOException {
-
-        //Assert one event is sent when the product is saved for the first time
-        ConsumerRecord<String, String> receivedProductStatusChangeEvent1 = productStatusChangeEventRecords.poll(1, TimeUnit.SECONDS);
-        assertNotNull("Product Status Change Event should be sent", receivedProductStatusChangeEvent1);
-
-        //Assert no more events are sent when the same product is updated with the same status
-        ConsumerRecord<String, String> receivedProductStatusChangeEvent2 = productStatusChangeEventRecords.poll(1, TimeUnit.SECONDS);
-        assertNull("Product Status Change Event should not be sent when status is unchanged", receivedProductStatusChangeEvent2);
     }
 }

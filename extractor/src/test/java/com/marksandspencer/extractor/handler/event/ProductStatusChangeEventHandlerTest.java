@@ -30,26 +30,15 @@ public class ProductStatusChangeEventHandlerTest {
 
     private static final String SEND_PRODUCT_STATUS_CHANGE_EVENT_FLAG = "sendStatusChangeEvent";
 
-    private static final Product PRODUCT = ProductFactory.getProduct_001();
-
     private static final Product PRODUCT_UPDATED = ProductFactory.getProduct_001_Changed();
 
     @Test
-    public void testHandlerIfProductIsMovedToStatus05AndEventIsEmitted() throws Exception {
+    public void testHandlerIfProductStatusEventIsEmitted() throws Exception {
         setField(productStatusChangeEventHandler, SEND_PRODUCT_STATUS_CHANGE_EVENT_FLAG, true);
 
-        productStatusChangeEventHandler.process(PRODUCT_UPDATED, PRODUCT);
+        productStatusChangeEventHandler.process(PRODUCT_UPDATED);
 
         verify(kafkaMessageSender, times(1)).sendMessage(anyObject());
-    }
-
-    @Test
-    public void testHandlerIfProductInStatus05IsUpdatedAndEventIsNotEmitted() throws Exception {
-        setField(productStatusChangeEventHandler, SEND_PRODUCT_STATUS_CHANGE_EVENT_FLAG, true);
-
-        productStatusChangeEventHandler.process(PRODUCT_UPDATED, PRODUCT_UPDATED);
-
-        verify(kafkaMessageSender, times(0)).sendMessage(anyObject());
     }
 
     @Test

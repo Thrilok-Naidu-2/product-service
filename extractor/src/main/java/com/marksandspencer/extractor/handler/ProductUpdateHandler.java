@@ -64,6 +64,13 @@ public class ProductUpdateHandler {
 		MDC.put(ProductLoggingConstants.LOGGING_FIELD_PRODUCTID, product.getProductId());
 		try {
 
+			/**	Emitting status event irrespective of whether the status has changed in db to avoid the scenario of
+			 *  an out of sequence message coming in and that has the time when a product moved to status 05 for the first time
+			 * */
+			if (sendEvents) {
+				productStatusChangeEventHandler.process(product);
+			}
+
 			/** If  any product is moved to Deleted collection by Deletion Handler due to Status 08 or UPC removed and if we
 			 * receive the same article again we need to reject and track it later. This is not bound to happen since the same article either would have reached status 08
 			 * or UPC removed and processed by Deletion Handler but we still want to log it. Please refer Deletion handler logic for more details.
@@ -103,12 +110,9 @@ public class ProductUpdateHandler {
 		saveProduct(product);
 		if (existingProduct != null) {
 			logger.info("Existing Product is updated");
-		}
-		if (sendEvents) {
-			if (existingProduct != null) {
+			if (sendEvents) {
 				productUpdateEventHandler.process(product, existingProduct);
 			}
-			productStatusChangeEventHandler.process(product, existingProduct);
 		}
 	}
 
