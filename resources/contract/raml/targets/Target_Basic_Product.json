@@ -595,6 +595,17 @@
 									"minLength": 8,
 									"maxLength": 8
 								}
+							},
+							"upcA": {
+								"description": "Defines the type of barcode - EAN8, EAN13, UPC. Mapping  is from I0016/ArticleHeader/Article/UoM/EAN/IntlArticleNoCat where UoM is the baseUoM. ZD is UPC-A",
+								"type": "array",
+								"minItems": 1,
+								"items": {
+									"description": "The actual barcode. Mapping  is from I0016/ArticleHeader/Article/UoM/EAN/IntlArticleNo where UoM is the baseUoM IntlArticleNo the barcode value",
+									"type": "string",
+									"minLength": 8,
+									"maxLength": 8
+								}
 							}
 						}
 					},
