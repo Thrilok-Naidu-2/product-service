@@ -21,6 +21,7 @@ import org.springframework.stereotype.Service;
 import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 import static org.apache.commons.lang3.StringUtils.isNotEmpty;
 
@@ -48,11 +49,15 @@ public class ProductServiceImpl implements ProductService {
 	}
 
 	@Override
-	 public Page<ProductListing> getProductsListings(final Pageable pageable, final String sinceUpdatedRegex) {
+	public Page<ProductListing> getProductsListings(final Pageable pageable, final String updatedFromDate, String updatedToDate, String assortmentListType) {
 		Page<Product> pageProduct = null;
-		if (isNotEmpty(sinceUpdatedRegex)) {
-			final Instant sinceUpdated = DateTimeExtractUtils.getInstantFromParsedDate(sinceUpdatedRegex);
-			pageProduct = productRepository.listProductsByLastUpdatedSource(sinceUpdated, pageable);
+		if (isNotEmpty(updatedFromDate) || isNotEmpty(updatedToDate) || isNotEmpty(assortmentListType)) {
+
+			final Optional<Instant> updatedFrom = Optional.ofNullable(DateTimeExtractUtils.getInstantFromParsedDate(updatedFromDate));
+			final Optional<Instant> updatedTo = Optional.ofNullable(DateTimeExtractUtils.getInstantFromParsedDate(updatedToDate));
+			final Optional<String> assortmentListTypeOptional = isNotEmpty(assortmentListType) ? Optional.ofNullable(assortmentListType) : Optional.empty();
+
+			pageProduct = productRepository.listProductsByLastUpdatedSourceAndAssortmentListType(updatedFrom, updatedTo, assortmentListTypeOptional, pageable);
 		} else {
 			pageProduct = productRepository.findAll(pageable);
 		}
@@ -208,9 +213,12 @@ public class ProductServiceImpl implements ProductService {
 	}
 
 	@Override
-	public Page<ProductListing> searchProductsByParamValueRegex(final String productId, final String productDescription, final String barcode, final String barcodeType, final String stroke, final String colourCode, final String assortmentListType, final String status, final Pageable pageable) {
+	public Page<ProductListing> searchProductsByParamValueRegex(final String productId, final String productDescription, final String barcode, final String barcodeType, final String stroke, final String colourCode, final String assortmentListType, final String status,
+																final String updatedFromDate, final String updatedToDate, final Pageable pageable) {
+		final Instant updatedFrom = DateTimeExtractUtils.getInstantFromParsedDate(updatedFromDate);
+		final Instant updatedTo = DateTimeExtractUtils.getInstantFromParsedDate(updatedToDate);
 		final Page<Product> pageProduct = productRepository
-				.findByParamsMatchRegex(productId, productDescription, barcode, barcodeType, stroke, colourCode, assortmentListType, status, pageable);
+				.findByParamsMatchRegex(productId, productDescription, barcode, barcodeType, stroke, colourCode, assortmentListType, status, updatedFrom, updatedTo, pageable);
 
 		return pageProduct.map(ProductListing::new);
 	}

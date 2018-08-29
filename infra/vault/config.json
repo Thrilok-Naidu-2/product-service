@@ -5,6 +5,7 @@
     "dataextract/src/main/resources/application-credentials":"product-service-dataextract-credentials",
     "extractor/src/main/resources/application-credentials":"product-service-extractor-credentials",
     "extractor-data-integrity/src/main/resources/application-credentials":"product-service-extractor-data-integrity-credentials",
+    "extractor-status-change/src/main/resources/application-credentials":"product-service-extractor-status-change-credentials",
     "stackTest/src/stackTest/resources/application-credentials":"product-service-stackTest-credentials",
     "dataextract-supplychain/src/main/resources/application-credentials":"product-service-dataextract-supplychain-credentials"
   },

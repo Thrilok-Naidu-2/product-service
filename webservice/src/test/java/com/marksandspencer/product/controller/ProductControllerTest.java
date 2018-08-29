@@ -107,6 +107,10 @@ public class ProductControllerTest {
 
 	private static final String PARAMETER_STATUS = "status";
 
+	private static final String PARAMETER_UPDATED_FROM_DATE = "updatedFromDate";
+
+	private static final String PARAMETER_UPDATED_TO_DATE = "updatedToDate";
+
 	private static final String PARAMETER_GROUPING = "grouping";
 
 	private static final String ATTRIBUTE_HIERARCHY_LEVEL_8 = "hierarchyLevel8";
@@ -160,6 +164,10 @@ public class ProductControllerTest {
 	private static final String ASSORTMENT_LIST_TYPE_REGEX = "dummyRegex6";
 
 	private static final String STATUS_REGEX = "dummyRegex7";
+
+	private static final String UPDATED_FROM_DATE = "dummyRegex8";
+
+	private static final String UPDATED_TO_DATE = "dummyRegex9";
 
 	private static final String CONTRACT_RAML_PATH = "contract/raml";
 
@@ -262,7 +270,7 @@ public class ProductControllerTest {
 
 	@Test
 	public void shouldGetProductListingForJson() throws Exception {
-		when(productService.getProductsListings(any(Pageable.class), any(String.class))).thenReturn(defaultProductList);
+		when(productService.getProductsListings(any(Pageable.class), any(String.class), any(String.class), any(String.class))).thenReturn(defaultProductList);
 
 		given()
 				.accept(APPLICATION_JSON_VALUE)
@@ -274,7 +282,7 @@ public class ProductControllerTest {
 				.statusCode(SC_OK)
 				.body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCTS_LISTING_PAGED_200_SCHEMA_JSON));
 
-		verify(productService, times(1)).getProductsListings(any(Pageable.class), any(String.class));
+		verify(productService, times(1)).getProductsListings(any(Pageable.class), any(String.class), any(String.class), any(String.class));
 	}
 
 	@Test
@@ -330,7 +338,8 @@ public class ProductControllerTest {
 
 	@Test
 	public void shouldGetPaginatedProductListWhenSearchByParamValueRegex() {
-		when(productService.searchProductsByParamValueRegex(eq(PRODUCT_ID_REGEX), eq(DESCRIPTION_REGEX), eq(BARCODE_REGEX), eq(BARCODE_TYPE), eq(STROKE_REGEX), eq(COLOUR_CODE_REGEX), eq(ASSORTMENT_LIST_TYPE_REGEX), eq(STATUS_REGEX), eq(pageRequest))).thenReturn(pagedProductList);
+		when(productService.searchProductsByParamValueRegex(eq(PRODUCT_ID_REGEX), eq(DESCRIPTION_REGEX), eq(BARCODE_REGEX), eq(BARCODE_TYPE), eq(STROKE_REGEX), eq(COLOUR_CODE_REGEX), eq(ASSORTMENT_LIST_TYPE_REGEX), eq(STATUS_REGEX),
+				eq(UPDATED_FROM_DATE), eq(UPDATED_TO_DATE), eq(pageRequest))).thenReturn(pagedProductList);
 
 		given()
 				.accept(APPLICATION_JSON_VALUE)
@@ -343,6 +352,8 @@ public class ProductControllerTest {
 				.queryParam(PARAMETER_PAGE_NO, PAGE_NO)
 				.queryParam(PARAMETER_ASSORTMENT_LIST_TYPE, ASSORTMENT_LIST_TYPE_REGEX)
 				.queryParam(PARAMETER_STATUS, STATUS_REGEX)
+				.queryParam(PARAMETER_UPDATED_FROM_DATE, UPDATED_FROM_DATE)
+				.queryParam(PARAMETER_UPDATED_TO_DATE, UPDATED_TO_DATE)
 				.queryParam(PARAMETER_PAGE_SIZE, PAGE_SIZE)
 				.when()
 				.get(SEARCH_PATH)
@@ -358,7 +369,8 @@ public class ProductControllerTest {
 	@Test
 	public void shouldGetEmptyProductListWhenSearchFoundNoProduct() {
 		final Page<ProductListing> noProductResult = new PageImpl<>(Collections.emptyList());
-		when(productService.searchProductsByParamValueRegex(eq(PRODUCT_ID_REGEX), eq(DESCRIPTION_REGEX), eq(BARCODE_REGEX), eq(BARCODE_TYPE), eq(STROKE_REGEX), eq(COLOUR_CODE_REGEX), eq(ASSORTMENT_LIST_TYPE_REGEX), eq(STATUS_REGEX), any(Pageable.class))).thenReturn(noProductResult);
+		when(productService.searchProductsByParamValueRegex(eq(PRODUCT_ID_REGEX), eq(DESCRIPTION_REGEX), eq(BARCODE_REGEX), eq(BARCODE_TYPE), eq(STROKE_REGEX), eq(COLOUR_CODE_REGEX), eq(ASSORTMENT_LIST_TYPE_REGEX), eq(STATUS_REGEX),
+				eq(UPDATED_FROM_DATE), eq(UPDATED_TO_DATE), any(Pageable.class))).thenReturn(noProductResult);
 
 		given()
 				.accept(APPLICATION_JSON_VALUE)
@@ -370,6 +382,8 @@ public class ProductControllerTest {
 				.queryParam(PARAMETER_COLOUR_CODE, COLOUR_CODE_REGEX)
 				.queryParam(PARAMETER_ASSORTMENT_LIST_TYPE, ASSORTMENT_LIST_TYPE_REGEX)
 				.queryParam(PARAMETER_STATUS, STATUS_REGEX)
+				.queryParam(PARAMETER_UPDATED_FROM_DATE, UPDATED_FROM_DATE)
+				.queryParam(PARAMETER_UPDATED_TO_DATE, UPDATED_TO_DATE)
 				.when()
 				.get(SEARCH_PATH)
 				.then()
@@ -380,7 +394,8 @@ public class ProductControllerTest {
 
 	@Test
 	public void searchShouldHandleOptionalParamRegex() {
-		when(productService.searchProductsByParamValueRegex(isNull(String.class), isNull(String.class), isNull(String.class), isNull(String.class), isNull(String.class), isNull(String.class), isNull(String.class), isNull(String.class), any(Pageable.class))).thenReturn(defaultProductList);
+		when(productService.searchProductsByParamValueRegex(isNull(String.class), isNull(String.class), isNull(String.class), isNull(String.class), isNull(String.class), isNull(String.class), isNull(String.class), isNull(String.class),
+				 isNull(String.class), isNull(String.class), any(Pageable.class))).thenReturn(defaultProductList);
 
 		given()
 				.accept(APPLICATION_JSON_VALUE)
