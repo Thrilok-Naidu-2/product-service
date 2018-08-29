@@ -16,11 +16,11 @@ import static org.mockito.Mockito.times;
 
 public class StatusChangeEventHandlerTest {
 
-    private final StatusChangeRepository productLiveRepository = mock(StatusChangeRepository.class);
+    private final StatusChangeRepository statusChangeRepository = mock(StatusChangeRepository.class);
 
     private final StatusChangeParser statusChangeParser = mock(StatusChangeParser.class);
 
-    private final StatusChangeEventHandler statusChangeEventHandler = new StatusChangeEventHandler(productLiveRepository, statusChangeParser);
+    private final StatusChangeEventHandler statusChangeEventHandler = new StatusChangeEventHandler(statusChangeRepository, statusChangeParser);
 
     final StatusChangeEntity defaultStatusChange = StatusChangeResultFactory.createProductStatusChangeEntity("05", "ClothingAndHome", "000000021200085999");
 
@@ -34,9 +34,9 @@ public class StatusChangeEventHandlerTest {
 
     @Test
     public void testProcessEvent() throws Exception {
-        when(statusChangeParser.parseEventToLiveProductEntity(productStatusChangeEvent)).thenReturn(defaultStatusChange);
+        when(statusChangeParser.parseEventToStatusChangeEntity(productStatusChangeEvent)).thenReturn(defaultStatusChange);
         statusChangeEventHandler.processEvent(productStatusChangeEvent);
-        verify(productLiveRepository, times(1)).save(defaultStatusChange);
+        verify(statusChangeRepository, times(1)).save(defaultStatusChange);
     }
 
 }

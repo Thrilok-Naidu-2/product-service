@@ -33,7 +33,6 @@ public class KafkaMessageHandler {
 
     private void process(final ProductStatusChangeEvent event) {
         logWithEventId(event);
-        logger.info("Processing Event.");
         statusChangeEventHandler.processEvent(event);
     }
 

@@ -11,10 +11,10 @@ public class StatusChangeParser {
 
     private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
-    public StatusChangeEntity parseEventToLiveProductEntity(final ProductStatusChangeEvent productStatusChangeEvent) {
+    public StatusChangeEntity parseEventToStatusChangeEntity(final ProductStatusChangeEvent productStatusChangeEvent) {
         try {
             final ProductStatusChangeEvent.EventMessage eventMessage = productStatusChangeEvent.getEventMessages().get(0);
-            final StatusChangeEntity statusChangeEntity = new StatusChangeEntity();
+            StatusChangeEntity statusChangeEntity = new StatusChangeEntity();
             statusChangeEntity.setEventId(productStatusChangeEvent.getEventId());
             statusChangeEntity.setProductId(eventMessage.getProductId());
             statusChangeEntity.setAssortmentListType(eventMessage.getAssortmentListType());

@@ -96,7 +96,7 @@ public class MessageProcessingAcceptanceTest {
     public void shouldAddOneStatusChangeEntityFromKafkaMessage() throws InterruptedException, ParseException {
         addMessageFromFile(FILE_NAME_STATUS_CHANGE_EVENT);
 
-        getProductLiveResultsList();
+        getStatusChangeResultsList();
 
         assertNumberOfRepositoryEntries(1);
 
@@ -106,13 +106,13 @@ public class MessageProcessingAcceptanceTest {
     public void shouldSetAllMandatoryFieldsToEntityFromKafkaMessage() throws InterruptedException, ParseException {
         addMessageFromFile(FILE_NAME_STATUS_CHANGE_EVENT);
 
-        getProductLiveResultsList();
+        getStatusChangeResultsList();
 
-        assertLiveProductData();
+        assertStatusChangeData();
 
     }
 
-    private void getProductLiveResultsList() {
+    private void getStatusChangeResultsList() {
         productStatusChangeResult = statusChangeRepository.findAll();
     }
 
@@ -120,7 +120,7 @@ public class MessageProcessingAcceptanceTest {
         assertThat(productStatusChangeResult.size()).isEqualTo(expectedEntries);
     }
 
-    private void assertLiveProductData() {
+    private void assertStatusChangeData() {
         assertEquals("f23e5c6a-d1ad-499d-9485-671f6bbae88d", productStatusChangeResult.get(0).getEventId());
         assertEquals("000000021200085999", productStatusChangeResult.get(0).getProductId());
         assertEquals("05", productStatusChangeResult.get(0).getStatus());

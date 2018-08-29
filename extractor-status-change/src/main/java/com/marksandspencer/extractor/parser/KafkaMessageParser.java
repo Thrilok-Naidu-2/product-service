@@ -32,7 +32,7 @@ public class KafkaMessageParser {
         }
     }
 
-    public ProductStatusChangeEvent unmarshal(final String json) {
+    private ProductStatusChangeEvent unmarshal(final String json) {
         ProductStatusChangeEvent productStatusChangeEvent = null;
         try {
             productStatusChangeEvent = jacksonObjectMapper.readValue(json, ProductStatusChangeEvent.class);

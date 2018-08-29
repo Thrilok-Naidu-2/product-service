@@ -16,28 +16,27 @@ public class StatusChangeEventHandler {
 	private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
 	@Autowired
-	private StatusChangeRepository productLiveRepository;
+	private StatusChangeRepository statusChangeRepository;
 
 	@Autowired
 	private StatusChangeParser statusChangeParser;
 
 	public void processEvent(final ProductStatusChangeEvent productStatusChangeEvent) {
-		final StatusChangeEntity statusChangeEntity = statusChangeParser.parseEventToLiveProductEntity(productStatusChangeEvent);
+		final StatusChangeEntity statusChangeEntity = statusChangeParser.parseEventToStatusChangeEntity(productStatusChangeEvent);
 		MDC.put("productId", statusChangeEntity.getProductId());
 		saveProduct(statusChangeEntity);
 	}
 
 	private void saveProduct(final StatusChangeEntity statusChangeEntity) {
 		try {
-			productLiveRepository.save(statusChangeEntity);
-			logger.info("Live Product saved successfully");
+			statusChangeRepository.save(statusChangeEntity);
 		} catch (Exception e) {
-			logger.error("Live Product could not be saved", e);
+			logger.error("StatusChange entity could not be saved", e);
 		}
 	}
 
-	public StatusChangeEventHandler(final StatusChangeRepository productLiveRepository, final StatusChangeParser statusChangeParser) {
-		this.productLiveRepository = productLiveRepository;
+	public StatusChangeEventHandler(final StatusChangeRepository statusChangeRepository, final StatusChangeParser statusChangeParser) {
+		this.statusChangeRepository = statusChangeRepository;
 		this.statusChangeParser = statusChangeParser;
 	}
 }
