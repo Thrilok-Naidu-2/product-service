@@ -4,4 +4,4 @@
 # Previous tag:
 # 1.0.505
 # Deploy tag:
-1.0.506
+1.0.507
