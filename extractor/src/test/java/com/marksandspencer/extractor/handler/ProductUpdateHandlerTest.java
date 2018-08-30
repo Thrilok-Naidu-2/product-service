@@ -5,7 +5,7 @@ import com.marksandspencer.common.service.EventHubService;
 import com.marksandspencer.extractor.domain.persistence.Product;
 import com.marksandspencer.extractor.domain.persistence.deletedupc.ProductDeleted;
 import com.marksandspencer.extractor.factory.ProductFactory;
-import com.marksandspencer.extractor.handler.event.ProductStatusChangeEventHandler;
+import com.marksandspencer.extractor.handler.event.ProductStatusEventHandler;
 import com.marksandspencer.extractor.handler.event.ProductUpdateEventHandler;
 import com.marksandspencer.extractor.repository.ProductDeletedRepository;
 import com.marksandspencer.extractor.repository.ProductRepository;
@@ -43,7 +43,7 @@ public class ProductUpdateHandlerTest {
 
 	private final ProductUpdateEventHandler productUpdateEventHandler = new ProductUpdateEventHandler();
 
-	private final ProductStatusChangeEventHandler productStatusChangeEventHandler = mock(ProductStatusChangeEventHandler.class);
+	private final ProductStatusEventHandler productStatusEventHandler = mock(ProductStatusEventHandler.class);
 
 	private final EventHubService eventHubService = mock(EventHubService.class);
 
@@ -52,6 +52,8 @@ public class ProductUpdateHandlerTest {
 	private static final String PRODUCT_CLOTHING_AND_HOME = "ProductClothingAndHome";
 
 	private static final String SEND_EVENTS_FLAG = "sendEvents";
+
+	private static final String SEND_KAFKA_EVENTS_FLAG = "sendKafkaEvents";
 
 	private static final String SEND_STATUS_CHANGE_EVENTS_FLAG = "sendStatusChangeEvents";
 
@@ -64,7 +66,7 @@ public class ProductUpdateHandlerTest {
 		productUpdateHandler.setProductDeletedRepository(productDeletedRepository);
 		productUpdateEventHandler.setEventHubService(eventHubService);
 		productUpdateHandler.setProductUpdateEventHandler(productUpdateEventHandler);
-		productUpdateHandler.setProductStatusChangeEventHandler(productStatusChangeEventHandler);
+		productUpdateHandler.setProductStatusEventHandler(productStatusEventHandler);
 		setField(productUpdateHandler, SEND_EVENTS_FLAG, true);
 		setField(productUpdateEventHandler, SEND_STATUS_CHANGE_EVENTS_FLAG, true);
 		setField(productUpdateEventHandler, SEND_ATTRIBUTE_CHANGE_EVENTS, true);
@@ -124,20 +126,11 @@ public class ProductUpdateHandlerTest {
 	}
 
 	@Test
-	public void testHandlerIfSendEventsFlagIsTrueAndProductUpdateEventHandlerIsInvoked() throws Exception {
-		setField(productUpdateHandler, SEND_EVENTS_FLAG, true);
+	public void testHandlerIfSendEventsFlagIsTrueAndProductStatusEventHandlerIsInvoked() throws Exception {
+		setField(productUpdateHandler, SEND_KAFKA_EVENTS_FLAG, true);
 
-		productUpdateHandler.saveProduct(PRODUCT_UPDATED, PRODUCT);
+		productUpdateHandler.processProduct(PRODUCT);
 
-		verify(productStatusChangeEventHandler, times(1)).process(anyObject(), anyObject());
-	}
-
-	@Test
-	public void testHandlerIfSendEventsFlagIsFalseAndProductUpdateEventHandlerIsNotInvoked() throws Exception {
-		setField(productUpdateHandler, SEND_EVENTS_FLAG, false);
-
-		productUpdateHandler.saveProduct(PRODUCT_UPDATED, PRODUCT);
-
-		verify(productStatusChangeEventHandler, times(0)).process(anyObject(), anyObject());
+		verify(productStatusEventHandler, times(1)).process(anyObject());
 	}
 }
