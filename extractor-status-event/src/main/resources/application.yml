@@ -84,7 +84,7 @@ spring:
       username: botman
       database: dev-es-0001
       authentication-database: admin
-      collectionName: StatusEventEntity_v1
+      collectionName: StatusEventEntity_v2
 
 security:
   azureConn: true
@@ -93,7 +93,7 @@ kafka:
   bootstrap-server: dev-eun-kafka-pip-0001.northeurope.cloudapp.azure.com:9092, dev-eun-kafka-pip-0002.northeurope.cloudapp.azure.com:9092, dev-eun-kafka-pip-0003.northeurope.cloudapp.azure.com:9092
   timeout: 10000
   topic: ProductStatusEvent_dev
-  group: dev_product_extractor_status_event_1
+  group: dev_product_extractor_status_event_2
   concurrency: 2
   handler:
      baseProductUrl: product-service.dev.platform.mnscorp.net
