@@ -3,7 +3,7 @@ package com.marksandspencer.extractor.handler;
 import com.marksandspencer.extractor.domain.kafka.I0016Message;
 import com.marksandspencer.extractor.domain.persistence.Product;
 import com.marksandspencer.extractor.domain.persistence.deletedupc.ProductDeleted;
-import com.marksandspencer.extractor.handler.event.ProductStatusChangeEventHandler;
+import com.marksandspencer.extractor.handler.event.ProductStatusEventHandler;
 import com.marksandspencer.extractor.handler.event.ProductUpdateEventHandler;
 import com.marksandspencer.extractor.logging.ProductLoggingConstants;
 import com.marksandspencer.extractor.parser.I0016UpdateParser;
@@ -28,6 +28,9 @@ public class ProductUpdateHandler {
 	@Value("${eventhub.sendEvents}")
 	private boolean sendEvents;
 
+	@Value("${kafka.sendEvents}")
+	private boolean sendKafkaEvents;
+
 	@Autowired
 	private ProductRepository productRepository;
 
@@ -35,7 +38,7 @@ public class ProductUpdateHandler {
     private ProductUpdateEventHandler productUpdateEventHandler;
 
 	@Autowired
-	private ProductStatusChangeEventHandler productStatusChangeEventHandler;
+	private ProductStatusEventHandler productStatusEventHandler;
 
 	@Autowired
 	private I0016UpdateParser i0016UpdateParser;
@@ -67,8 +70,8 @@ public class ProductUpdateHandler {
 			/**	Emitting status event irrespective of whether the status has changed in db to avoid the scenario of
 			 *  an out of sequence message coming in and that has the time when a product moved to status 05 for the first time
 			 * */
-			if (sendEvents) {
-				productStatusChangeEventHandler.process(product);
+			if (sendKafkaEvents) {
+				productStatusEventHandler.process(product);
 			}
 
 			/** If  any product is moved to Deleted collection by Deletion Handler due to Status 08 or UPC removed and if we
@@ -156,12 +159,12 @@ public class ProductUpdateHandler {
 		this.productDeletedRepository = productDeletedRepository;
 	}
 
-	public ProductStatusChangeEventHandler getProductStatusChangeEventHandler() {
-		return productStatusChangeEventHandler;
+	public ProductStatusEventHandler getProductStatusEventHandler() {
+		return productStatusEventHandler;
 	}
 
-	public void setProductStatusChangeEventHandler(final ProductStatusChangeEventHandler productStatusChangeEventHandler) {
-		this.productStatusChangeEventHandler = productStatusChangeEventHandler;
+	public void setProductStatusEventHandler(final ProductStatusEventHandler productStatusEventHandler) {
+		this.productStatusEventHandler = productStatusEventHandler;
 	}
 }
 

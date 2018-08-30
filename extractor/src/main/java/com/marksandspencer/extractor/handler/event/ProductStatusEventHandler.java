@@ -3,7 +3,7 @@ package com.marksandspencer.extractor.handler.event;
 import com.marksandspencer.common.service.ChangeTypeEnums;
 import com.marksandspencer.extractor.domain.event.Event;
 import com.marksandspencer.extractor.domain.event.EventEnums;
-import com.marksandspencer.extractor.domain.event.ProductStatusChangeEvent;
+import com.marksandspencer.extractor.domain.event.ProductStatusEvent;
 import com.marksandspencer.extractor.domain.persistence.Product;
 import com.marksandspencer.extractor.domain.persistence.Version;
 import com.marksandspencer.extractor.exception.EventMessageHandlerException;
@@ -21,62 +21,62 @@ import java.util.UUID;
 import java.util.stream.Collectors;
 
 @Component
-public class ProductStatusChangeEventHandler {
+public class ProductStatusEventHandler {
 
 	private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
 	@Value("${kafka.handler.baseProductUrl}")
 	private String baseUrl;
 
-	@Value("${kafka.statusChangeEvent.enabled}")
-	private boolean sendStatusChangeEvent;
+	@Value("${kafka.statusEvent.enabled}")
+	private boolean sendStatusEvent;
 
 	private final KafkaMessageSender kafkaMessageSender;
 
 	private static final String PATH_TO_RESOURCE = "/api/products/v1/details/id/";
 	
 	@Autowired
-	public ProductStatusChangeEventHandler(final KafkaMessageSender kafkaMessageSender) {
+	public ProductStatusEventHandler(final KafkaMessageSender kafkaMessageSender) {
 		this.kafkaMessageSender = kafkaMessageSender;
 	}
 
 	public void process(final Product product) {
-		if (sendStatusChangeEvent) {
-			final Event productStatusChangeEvent = buildEvent(product);
+		if (sendStatusEvent) {
+			final Event productStatusEvent = buildEvent(product);
 			try {
-				logger.info("Sending Product Status Change Event to Kafka :" + productStatusChangeEvent.toString());
-				kafkaMessageSender.sendMessage(productStatusChangeEvent);
+				logger.info("Sending Product Status Event to Kafka :" + productStatusEvent.toString());
+				kafkaMessageSender.sendMessage(productStatusEvent);
 			} catch (Exception e) {
-				throw new EventMessageHandlerException("Error occurred while sending Product Status Change Event", e);
+				throw new EventMessageHandlerException("Error occurred while sending Product Status Event", e);
 			}
 		}
 	}
 
-	public ProductStatusChangeEvent buildEvent(Product product) {
-		ProductStatusChangeEvent productStatusChangeEvent = new ProductStatusChangeEvent();
+	public ProductStatusEvent buildEvent(Product product) {
+		ProductStatusEvent productStatusEvent = new ProductStatusEvent();
 		UUID eventId = UUID.randomUUID();
-		productStatusChangeEvent.setEventId(eventId.toString());
-		productStatusChangeEvent.setEventName(EventEnums.PRODUCT_STATUS_CHANGE_EVENT.value());
-		productStatusChangeEvent.setEventType(ChangeTypeEnums.UPDATE.value());
-		productStatusChangeEvent.setEventTime(Instant.now());
+		productStatusEvent.setEventId(eventId.toString());
+		productStatusEvent.setEventName(EventEnums.PRODUCT_STATUS_EVENT.value());
+		productStatusEvent.setEventType(ChangeTypeEnums.UPDATE.value());
+		productStatusEvent.setEventTime(Instant.now());
 
-		ProductStatusChangeEvent.EventMessage eventMessage = new ProductStatusChangeEvent.EventMessage();
+		ProductStatusEvent.EventMessage eventMessage = new ProductStatusEvent.EventMessage();
 		eventMessage.setProductId(product.getProductId());
 		eventMessage.setAssortmentListType(product.getAssortmentListType().value());
 		eventMessage.setStatus(product.getStatus());
 		eventMessage.setLastUpdatedSource(product.getLastUpdatedSource());
-		List<ProductStatusChangeEvent.Version> versions = product.getVersion().stream().map(version -> createVersion(version)).collect(Collectors.toList());
+		List<ProductStatusEvent.Version> versions = product.getVersion().stream().map(version -> createVersion(version)).collect(Collectors.toList());
 
 		eventMessage.setVersion(versions);
 
-		List<ProductStatusChangeEvent.EventMessage> eventMessages = new ArrayList<>();
+		List<ProductStatusEvent.EventMessage> eventMessages = new ArrayList<>();
 		eventMessages.add(eventMessage);
 
-		productStatusChangeEvent.setEventMessages(eventMessages);
+		productStatusEvent.setEventMessages(eventMessages);
 
-		productStatusChangeEvent.setEventUrl(generateUri(product));
+		productStatusEvent.setEventUrl(generateUri(product));
 
-		return productStatusChangeEvent;
+		return productStatusEvent;
 	}
 
 	private String generateUri(final Product product) {
@@ -84,8 +84,8 @@ public class ProductStatusChangeEventHandler {
 		return apiKey;
 	}
 
-	private ProductStatusChangeEvent.Version createVersion(Version version) {
-		ProductStatusChangeEvent.Version versionInfo = new ProductStatusChangeEvent.Version();
+	private ProductStatusEvent.Version createVersion(Version version) {
+		ProductStatusEvent.Version versionInfo = new ProductStatusEvent.Version();
 		versionInfo.setBarcodes(version.getBarcodes());
 		versionInfo.setVersion(version.getVersion());
 		return versionInfo;
