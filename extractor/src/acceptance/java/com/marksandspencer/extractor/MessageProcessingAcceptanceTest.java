@@ -778,15 +778,14 @@ public class MessageProcessingAcceptanceTest {
 
     private void pollKafkaTopicAndAssertEventData(final BlockingQueue<ConsumerRecord<String, String>> productStatusEventRecords) throws InterruptedException, IOException {
 
-        //Assert event is sent when the product is saved for the first time
+        //Assert event is sent when the new message is received
         ConsumerRecord<String, String> receivedProductStatusEvent1 = productStatusEventRecords.poll(1, TimeUnit.SECONDS);
         assertNotNull("Product Status Event not sent", receivedProductStatusEvent1);
         ProductStatusEvent productStatusEvent1 = new ObjectMapper().readValue(receivedProductStatusEvent1.value(), ProductStatusEvent.class);
         assertStatusEventData(products.get(0), productStatusEvent1);
 
-        //Assert event is sent when the product is status is changed
         ConsumerRecord<String, String> receivedProductStatusEvent2 = productStatusEventRecords.poll(1, TimeUnit.SECONDS);
-        assertNotNull("Product Status Event not", receivedProductStatusEvent2);
+        assertNotNull("Product Status Event not sent", receivedProductStatusEvent2);
         ProductStatusEvent productStatusEvent2 = new ObjectMapper().readValue(receivedProductStatusEvent2.value(), ProductStatusEvent.class);
         assertStatusEventData(products.get(1), productStatusEvent2);
     }
