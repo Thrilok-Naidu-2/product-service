@@ -10,6 +10,7 @@ import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 import org.apache.commons.lang3.builder.ToStringBuilder;
 import org.springframework.data.annotation.Id;
+import org.springframework.data.mongodb.core.index.Indexed;
 import org.springframework.data.mongodb.core.mapping.Document;
 
 import java.time.Instant;
@@ -24,12 +25,14 @@ public class StatusEventEntity {
     private String eventId;
 
     @JsonProperty
+    @Indexed(name = "productId_1")
     private String productId;
 
     @JsonProperty
     private String assortmentListType;
 
     @JsonProperty
+    @Indexed(name = "status_1")
     private String status;
 
     @JsonProperty
@@ -43,6 +46,7 @@ public class StatusEventEntity {
     @JsonProperty
     @JsonSerialize(using = CustomInstantIsoSerializer.class)
     @JsonDeserialize(using = CustomInstantIsoDeserializer.class)
+    @Indexed(name = "lastUpdatedSource_1")
     private Instant lastUpdatedSource;
 
     public String getEventId() {
