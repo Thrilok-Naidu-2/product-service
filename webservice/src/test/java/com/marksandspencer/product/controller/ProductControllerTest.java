@@ -73,6 +73,8 @@ public class ProductControllerTest {
 
 	private static final String DETAILS_PATH = PRODUCT_SERVICE_PATH + "details";
 
+    public static final String DETAILS_HIERARCHYLEVEL8_VALUES_PATH = DETAILS_PATH + "/hierarchyLevel8Values";
+
 	private static final String IDS_PATH = PRODUCT_SERVICE_PATH + "ids";
 
 	private static final String BARCODES_PATH = DETAILS_PATH + "/barcodes";
@@ -193,8 +195,6 @@ public class ProductControllerTest {
 	private static final int PAGE_SIZE = 2;
 
 	private static final int PAGE_TOTAL_ELEMENTS = 10;
-
-    public static final String DETAILS_HIERARCHYLEVEL8_VALUES_PATH = DETAILS_PATH + "/hierarchyLevel8Values?stroke=" + STROKE;
 
 	// request bodies should probably be extracted into their own files
 	// in the meantime, these are required to pass checkstyle

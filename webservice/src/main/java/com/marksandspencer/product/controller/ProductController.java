@@ -203,7 +203,7 @@ public class ProductController {
 							+ "Default sort order is ascending. "
 							+ "Multiple sort criteria are supported.")})
 	public ResponseEntity<ProductListingList> getProductsByHierarchyLevel8WithStrokeFilter(@Valid @RequestBody final HierarchyLevel8Values hierarchyLevel8Values,
-																						   @RequestParam(value = "stroke") final String strokeNumber,
+																						   @RequestParam(required = false, value = "stroke", defaultValue = "") final String strokeNumber,
 																						   @RequestParam(required = false, value = "replenishmentMethod", defaultValue = "") final String replenishmentMethod) {
 		return getProductListingListResponseEntity(hierarchyLevel8Values, strokeNumber, replenishmentMethod);
 	}
