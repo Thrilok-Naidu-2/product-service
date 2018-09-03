@@ -248,7 +248,7 @@ public class I0016UpdateParserTest {
 	}
 
 	@Test
-	public void checkOutletIsYFrom2String() {
+	public void checkOutletIsYlFrom2String() {
 		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
 		sapMessage.getPayload().getArticleHeader().getArticles().get(0).setaRMethodOutlets("02");
 		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
@@ -485,6 +485,19 @@ public class I0016UpdateParserTest {
 		assertTrue("This is Till Desc".equals(resultProductList.get(0).getProductDescriptions().get(1).getTextDesc()));
 		assertTrue("TILL".equals(resultProductList.get(0).getProductDescriptions().get(1).getTextDescType().toString()));
 		assertTrue(LANGUAGE_FR.equals(resultProductList.get(0).getProductDescriptions().get(1).getTextLanguage()));
+	}
+
+	@Test
+	public void shouldFetchLegacyProductId() {
+
+		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
+		final I0016Message.Article article = sapMessage.getPayload().getArticleHeader().getArticles().get(0);
+		article.setBaseUoM(EA);
+
+		final List<I0016Message.Uom> uomList = I0016MessageCreator.createUomListWithMainIntlArticleNo();
+		article.setUomList(uomList);
+		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
+		assertTrue("06478636".equals(resultProductList.get(0).getLegacyProductId()));
 	}
 
 	@Test

@@ -30,6 +30,7 @@ public class ProductFactory {
         final Product product = new Product();
         product.setProductId(DEFAULT_PRODUCT_ID);
         product.setParentProductId("000000000021200085");
+        product.setLegacyProductId("06478636");
         product.setProductType(ProductEnums.ProductType.FASHION);
         product.setMerchandiseCat("A51020102");
         product.setHierarchyLevel8("F8-1123");
@@ -76,6 +77,7 @@ public class ProductFactory {
         final Product product = new Product();
         product.setProductId(DEFAULT_PRODUCT_ID);
         product.setParentProductId("000000000021200085");
+        product.setLegacyProductId("06478636");
         product.setProductType(ProductEnums.ProductType.HARD_GOODS);
         product.setMerchandiseCat("A51020102");
         product.setProductCategory(ProductEnums.ProductCategory.VARIANT_ART);

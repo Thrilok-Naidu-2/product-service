@@ -22,6 +22,7 @@
   "status" : "05",
   "assortmentListType" : "Outlet",
   "parentProductId" : "12309",
+  "legacyProductId": "06478636",
   "productType" : "Fashion",
   "merchandiseCat" : "Pants",
   "productCategory" : "SingleArticle",

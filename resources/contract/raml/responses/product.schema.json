@@ -70,6 +70,10 @@
           "description": "ProductID of the generic. Expect to be the same as ProductID in the case of single and generic Articles. Mapping I0016/ArticleHeader/ParentArticle",
           "maxLength": 18
         },
+        "legacyProductId": {
+          "type": "string",
+          "description": "This is the legacy UPC id used as the unique key for the product in legacy application. Mapping I0016/Article/UOM/MainIntlArticleNo, where UOM.UoM = Article.BaseUoM"
+        },
         "merchandiseCat": {
           "type": "string",
           "description": "Defines the Merchandise category link. Mapping I0016/ArticleHeader/MerchandiseCat - just ue code for now",
@@ -1033,6 +1037,9 @@
         },
         "parentProductId": {
           "$ref": "#/definitions/product/definitions/parentProductId"
+        },
+        "legacyProductId": {
+          "$ref": "#/definitions/product/definitions/legacyProductId"
         },
         "merchandiseCat": {
           "$ref": "#/definitions/product/definitions/merchandiseCat"

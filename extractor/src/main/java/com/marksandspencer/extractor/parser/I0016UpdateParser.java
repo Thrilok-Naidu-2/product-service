@@ -353,6 +353,7 @@ public class I0016UpdateParser {
         product.setDemandPlanning(parseDemandPlanning(article.getSite()));
         product.setStrokeDesc(createStrokeDescriptions(article));
         product.setSuspendedDate(createSuspendedDate(article));
+        product.setLegacyProductId(fetchLegacyProductId(article));
 
         if (isNotBlank(article.getTotalShelfLife())) {
             product.setProductLife(createProductLife(article));
@@ -1292,6 +1293,22 @@ public class I0016UpdateParser {
 
         //The below check is to avoid empty arraylist is returned if no Hierarchy ID found with 'MS'
         return (!(productHierarchies == null || productHierarchies.isEmpty())) ? productHierarchies : null;
+    }
+
+    private String fetchLegacyProductId(final I0016Message.Article article) {
+        List<I0016Message.Uom> uomList = article.getUomList();
+        String legacyProductId = null;
+        if (!uomList.isEmpty()) {
+            for (I0016Message.Uom uom : uomList) {
+                String baseUom = article.getBaseUoM();
+                if (uom != null && uom.getUomName() != null && uom.getUomName().equals(baseUom)) {
+                    legacyProductId = uom.getMainIntlArticleNo();
+                }
+            }
+
+        }
+
+        return legacyProductId;
     }
 }
 
