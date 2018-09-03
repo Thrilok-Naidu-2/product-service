@@ -131,6 +131,7 @@ traits: !include common/common-traits.yaml
         description: assortment list type to filter by. Possible values are [C_AND_H, FOODS, OUTLET, NOT_DEFINED]
         type: string
         example: "C_AND_H"
+        enum: ["C_AND_H", "FOODS", "OUTLET", "NOT_DEFINED"]
     responses:
       200:
         body:
@@ -506,8 +507,8 @@ traits: !include common/common-traits.yaml
         displayName: Assortment List Type
         description: Defines whether the article is Foods, Outlet or Clothing and Home
         type: string
-        example: "Foods"
-        enum: ["Foods", "ClothingAndHome", "Outlet"]
+        example: "FOODS"
+        enum: ["C_AND_H", "FOODS", "OUTLET", "NOT_DEFINED"]
       status?:
         displayName: SAP product Status
         description: Defines the state in the lifecycle of a product
