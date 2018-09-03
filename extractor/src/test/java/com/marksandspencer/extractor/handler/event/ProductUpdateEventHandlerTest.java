@@ -1,6 +1,6 @@
 package com.marksandspencer.extractor.handler.event;
 
-import com.marksandspencer.common.service.EventMetaData;
+import com.marksandspencer.domain.EventMetaData;
 import com.marksandspencer.extractor.domain.persistence.Product;
 import com.marksandspencer.extractor.factory.ProductFactory;
 import org.junit.Test;
@@ -23,6 +23,8 @@ public class ProductUpdateEventHandlerTest {
     private static final String STATUS = "status";
 
     private static final String STATUS_05 = "05";
+
+    private static final String OFFSET = "50";
 
     private static final String DUMMY_PRODUCT_ID = "1234567";
 
@@ -65,6 +67,7 @@ public class ProductUpdateEventHandlerTest {
         product.setStatus(STATUS_05);
         product.setLastUpdatedSource(Instant.now());
         product.setMessageId(DUMMY_MESSAGE_ID);
+        product.setOffset(OFFSET);
         return product;
 
     }

@@ -645,13 +645,15 @@ public class ProductSearchAcceptanceTest {
 		assertThat(newCount, is(initialData + 3));
 	}
 
-	private void createAndAddProduct(final String productId, final ProductEnums.ProductType productType, final String productDescription, final String barcode, final String strokeNumber, final String colourCode, final ProductEnums.AssortmentListType assortmentListType, String status, String lastUpdatedSource) {
+	private void createAndAddProduct(final String productId, final ProductEnums.ProductType productType, final String productDescription, final String barcode, final String strokeNumber, final String colourCode,
+                                     final ProductEnums.AssortmentListType assortmentListType, String status, String lastUpdatedSource) {
 		final Product product = createProduct(productId, productType, productDescription, barcode, strokeNumber, colourCode, assortmentListType, status, lastUpdatedSource);
 		newlyCreatedProducts.put(productId, product);
 		productRepository.save(product);
 	}
 
-	private Product createProduct(final String productId, final ProductEnums.ProductType productType, final String productDescription, final String barcode, final String strokeNumber, final String colourCode, final ProductEnums.AssortmentListType assortmentListType, final String status, String lastUpdatedSource) {
+	private Product createProduct(final String productId, final ProductEnums.ProductType productType, final String productDescription, final String barcode, final String strokeNumber, final String colourCode,
+                                  final ProductEnums.AssortmentListType assortmentListType, final String status, String lastUpdatedSource) {
 		final Product product = ProductFactory.getProduct();
 
 		product.setProductId(productId);

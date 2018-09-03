@@ -1,11 +1,13 @@
 package com.marksandspencer.extractor.handler.event;
 
-import com.marksandspencer.common.service.ChangeTypeEnums;
-import com.marksandspencer.common.service.EventTrigger;
-import com.marksandspencer.common.service.EventMetaData;
+import com.marksandspencer.domain.ChangeTypeEnums;
+import com.marksandspencer.domain.EventMetaData;
+import com.marksandspencer.domain.EventTrigger;
+import com.marksandspencer.eventhub.service.EventHubService;
+import com.marksandspencer.events.integrity.domain.EventHistory;
+import com.marksandspencer.events.integrity.service.EventIntegrityService;
 import com.marksandspencer.extractor.domain.event.EventEnums;
 import com.marksandspencer.extractor.domain.persistence.Product;
-import com.marksandspencer.common.service.EventHubService;
 import com.marksandspencer.extractor.domain.persistence.ProductEnums;
 import org.javers.core.Javers;
 import org.javers.core.JaversBuilder;
@@ -57,6 +59,9 @@ public class ProductUpdateEventHandler {
     private String baseUrl;
 
     @Autowired
+    private EventIntegrityService eventIntegrityService;
+
+    @Autowired
     private EventHubService eventHubService;
 
     public void process(final Product product, final Product existingProduct) {
@@ -96,7 +101,7 @@ public class ProductUpdateEventHandler {
         eventTrigger.setSourceTriggerID(product.getMessageId());
         eventTrigger.setTrigger(PRODUCT_UPDATE_TRIGGER);
         eventTrigger.setTriggerTimestamp(String.valueOf(product.getLastUpdatedSource()));
-
+        eventTrigger.setMessageOffset(Integer.parseInt(product.getOffset()));
 
         eventMetaData.setChangedAttributes(changedAttributes);
         eventMetaData.setId(product.getProductId());
@@ -117,12 +122,20 @@ public class ProductUpdateEventHandler {
             } else if (product.getAssortmentListType().equals(ProductEnums.AssortmentListType.FOODS)) {
                 eventType = EventEnums.PRODUCT_FOODS.value();
             }
-            eventHubService.sendEvent(eventMetaData, eventType, ChangeTypeEnums.UPDATE);
+            emitEventIfMostRecent(eventMetaData, eventType, ChangeTypeEnums.UPDATE);
 
         } catch (Exception e) {
             logger.error("Error Thrown in Event Hub " + e.getMessage());
         }
 
+    }
+
+    private void emitEventIfMostRecent(final EventMetaData eventMetaData, final String eventType, final ChangeTypeEnums changeType) throws Exception {
+        final EventHistory eventTypeHistory = eventIntegrityService.getEventHistory(eventType);
+        if (eventIntegrityService.isEventToSend(eventMetaData, changeType, eventTypeHistory)) {
+            eventHubService.sendEvent(eventMetaData, eventType, changeType);
+            eventIntegrityService.updateEventHistory(eventMetaData, eventType, eventTypeHistory, changeType);
+        }
     }
 
     private Map<String, String> getChangedAttributes(Product product, Product existingProduct) {
@@ -150,5 +163,7 @@ public class ProductUpdateEventHandler {
         this.eventHubService = eventHubService;
     }
 
-
+    public void setEventIntegrityService(final EventIntegrityService eventIntegrityService) {
+        this.eventIntegrityService = eventIntegrityService;
+    }
 }

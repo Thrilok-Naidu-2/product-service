@@ -36,6 +36,7 @@ public class ProductFactory {
         product.setProductCategory(ProductEnums.ProductCategory.VARIANT_ART);
         product.setStatus("04");
         product.setOutletProduct("N");
+        product.setOffset("50");
         product.setAssortmentListType(ProductEnums.AssortmentListType.C_AND_H);
         Map<ProductEnums.BarcodeType, String> barcodes = new HashMap<ProductEnums.BarcodeType, String>();
         barcodes.put(ProductEnums.BarcodeType.UPC, "12345678");
@@ -80,6 +81,7 @@ public class ProductFactory {
         product.setProductCategory(ProductEnums.ProductCategory.VARIANT_ART);
         product.setStatus("05");
         product.setOutletProduct("Y");
+        product.setOffset("51");
         product.setAssortmentListType(ProductEnums.AssortmentListType.C_AND_H);
         Map<ProductEnums.BarcodeType, String> barcodes = new HashMap<ProductEnums.BarcodeType, String>();
         barcodes.put(ProductEnums.BarcodeType.UPC, "123");
@@ -114,6 +116,7 @@ public class ProductFactory {
         product.setStatus("07");
         product.setOutletProduct("Y");
         product.setAssortmentListType(ProductEnums.AssortmentListType.C_AND_H);
+        product.setOffset("51");
         final List<Product.Description> productDescriptions = new ArrayList<>();
         final Product.Description description = new Product.Description();
         description.setTextDesc("Very Chocolatey Cake");
@@ -136,6 +139,7 @@ public class ProductFactory {
         product.setStatus("08");
         product.setOutletProduct("Y");
         product.setAssortmentListType(ProductEnums.AssortmentListType.C_AND_H);
+        product.setOffset("51");
         final List<Product.Description> productDescriptions = new ArrayList<>();
         final Product.Description description = new Product.Description();
         description.setTextDesc("Very Chocolatey Cake");

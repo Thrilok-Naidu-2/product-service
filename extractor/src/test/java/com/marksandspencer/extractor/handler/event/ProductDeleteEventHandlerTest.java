@@ -1,6 +1,6 @@
 package com.marksandspencer.extractor.handler.event;
 
-import com.marksandspencer.common.service.EventMetaData;
+import com.marksandspencer.domain.EventMetaData;
 import com.marksandspencer.extractor.domain.persistence.Product;
 import com.marksandspencer.extractor.factory.ProductFactory;
 import org.junit.Test;
@@ -33,6 +33,8 @@ public class ProductDeleteEventHandlerTest {
     private static final String UPC = "UPC";
 
     private static final String UPC_VALUE = "02325927";
+
+    private static final String OFFSET = "50";
 
     private final ProductDeleteEventHandler productDeleteEventHandler = new ProductDeleteEventHandler();
 
@@ -67,6 +69,7 @@ public class ProductDeleteEventHandlerTest {
         product.setStatus(STATUS_08);
         product.setLastUpdatedSource(Instant.now());
         product.setMessageId(DUMMY_MESSAGE_ID);
+        product.setOffset(OFFSET);
         return product;
     }
 }
