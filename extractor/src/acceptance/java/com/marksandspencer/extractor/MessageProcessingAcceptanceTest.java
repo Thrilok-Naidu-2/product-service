@@ -5,7 +5,9 @@ import com.marksandspencer.domain.EventMetaData;
 import com.marksandspencer.eventhub.service.EventHubService;
 import com.marksandspencer.events.integrity.domain.EventHistory;
 import com.marksandspencer.events.integrity.service.EventIntegrityService;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.marksandspencer.extractor.domain.event.EventEnums;
+import com.marksandspencer.extractor.domain.event.ProductStatusEvent;
 import com.marksandspencer.extractor.domain.kafka.I0016Message;
 import com.marksandspencer.extractor.domain.persistence.Colour;
 import com.marksandspencer.extractor.domain.persistence.LegacySize;
@@ -29,6 +31,7 @@ import com.marksandspencer.extractor.repository.referencedata.ColourRepository;
 import com.marksandspencer.extractor.repository.referencedata.PrimarySizeRepository;
 import com.marksandspencer.extractor.repository.referencedata.SecondarySizeRepository;
 import com.marksandspencer.utils.files.FileUtils;
+import org.apache.kafka.clients.consumer.ConsumerRecord;
 import org.junit.After;
 import org.junit.BeforeClass;
 import org.junit.ClassRule;
@@ -38,15 +41,21 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.mock.mockito.MockBean;
+import org.springframework.kafka.core.DefaultKafkaConsumerFactory;
 import org.springframework.kafka.core.DefaultKafkaProducerFactory;
 import org.springframework.kafka.core.KafkaTemplate;
+import org.springframework.kafka.listener.KafkaMessageListenerContainer;
+import org.springframework.kafka.listener.MessageListener;
+import org.springframework.kafka.listener.config.ContainerProperties;
 import org.springframework.kafka.test.rule.KafkaEmbedded;
+import org.springframework.kafka.test.utils.ContainerTestUtils;
 import org.springframework.kafka.test.utils.KafkaTestUtils;
 import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.junit4.SpringRunner;
 
 import javax.annotation.Resource;
+import java.io.IOException;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
@@ -55,6 +64,8 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.concurrent.BlockingQueue;
+import java.util.concurrent.LinkedBlockingQueue;
 import java.util.concurrent.TimeUnit;
 import java.util.stream.Collectors;
 
@@ -157,11 +168,16 @@ public class MessageProcessingAcceptanceTest {
 
     private static final String EVENT_HUB_EXCEPTION_MESSAGE = "Unexpected Exception thrown calling eventhub";
 
+    private static KafkaMessageListenerContainer<String, String> productStatusEventListenerContainer;
+
     @Value("${kafka.topic}")
     private String topic;
 
     @Value("${kafka.timeout}")
     private int kafkaTimeout;
+
+    @Value("${kafka.statusEvent.topic}")
+    private String productStatusEventTopic;
 
     @Resource
     private ProductRepository productRepository;
@@ -197,8 +213,6 @@ public class MessageProcessingAcceptanceTest {
 
     private final List<ProductMessage> messages = new ArrayList<>();
 
-    private final List<ProductMessage> messagesPack = new ArrayList<>();
-
     private final List<Product> products = new ArrayList<>();
 
     private final List<ProductDeleted> deletedProducts = new ArrayList<>();
@@ -206,6 +220,8 @@ public class MessageProcessingAcceptanceTest {
     private static final String LANGUAGE_EN = "EN";
 
     private static final String LANGUAGE_FR = "FR";
+
+    private String pathToProduct = "product-service-local.dev.platform.mnscorp.net/api/products/v1/details/id/";
 
     @BeforeClass
     public static void setUpBeforeClass() throws Exception {
@@ -621,6 +637,21 @@ public class MessageProcessingAcceptanceTest {
         assertProductHierarchyValues(productHierarchies.get(7), "MS", "01", "M&S Active Hierarchy");
     }
 
+    @Test
+    public void shouldSendProductStatusEvent() throws Exception {
+
+        final BlockingQueue<ConsumerRecord<String, String>> productStatusEventRecords = new LinkedBlockingQueue<>();
+
+        createKafkaConsumer("product_status_consumer_group", productStatusEventRecords);
+
+        addMessageFromFile(FILE_NAME_STATUS_04);
+        addMessageFromFile(FILE_NAME_STATUS_05);
+
+        processMessagesIntoProducts();
+
+        pollKafkaTopicAndAssertEventData(productStatusEventRecords);
+    }
+
     private void assertProductHierarchyValues(ProductHierarchy productHierarchy, String nodeId, String level, String nodeDescription) {
         assertEquals(productHierarchy.getNodeId(), nodeId);
         assertEquals(productHierarchy.getLevel(), level);
@@ -790,5 +821,41 @@ public class MessageProcessingAcceptanceTest {
         when(eventIntegrityService.isEventToSend(any(), any(), any())).thenReturn(!arePreviouslySentEvents);
     }
 
+    private void createKafkaConsumer(final String consumerGroup, final BlockingQueue<ConsumerRecord<String, String>> productStatusEventRecords) throws Exception {
+        final Map<String, Object> consumerProps = KafkaTestUtils.consumerProps(consumerGroup, "false", embeddedKafka);
+        final DefaultKafkaConsumerFactory<String, String> consumerFactory = new DefaultKafkaConsumerFactory<>(consumerProps);
+        ContainerProperties containerProperties = new ContainerProperties(productStatusEventTopic);
+        productStatusEventListenerContainer = new KafkaMessageListenerContainer<>(consumerFactory, containerProperties);
+        productStatusEventListenerContainer.setupMessageListener((MessageListener<String, String>) record -> productStatusEventRecords.add(record));
+        productStatusEventListenerContainer.start();
+        ContainerTestUtils.waitForAssignment(productStatusEventListenerContainer, 1);
+    }
 
+    private void pollKafkaTopicAndAssertEventData(final BlockingQueue<ConsumerRecord<String, String>> productStatusEventRecords) throws InterruptedException, IOException {
+
+        //Assert event is sent when the new message is received
+        ConsumerRecord<String, String> receivedProductStatusEvent1 = productStatusEventRecords.poll(1, TimeUnit.SECONDS);
+        assertNotNull("Product Status Event not sent", receivedProductStatusEvent1);
+        ProductStatusEvent productStatusEvent1 = new ObjectMapper().readValue(receivedProductStatusEvent1.value(), ProductStatusEvent.class);
+        assertStatusEventData(products.get(0), productStatusEvent1);
+
+        ConsumerRecord<String, String> receivedProductStatusEvent2 = productStatusEventRecords.poll(1, TimeUnit.SECONDS);
+        assertNotNull("Product Status Event not sent", receivedProductStatusEvent2);
+        ProductStatusEvent productStatusEvent2 = new ObjectMapper().readValue(receivedProductStatusEvent2.value(), ProductStatusEvent.class);
+        assertStatusEventData(products.get(1), productStatusEvent2);
+    }
+
+    private void assertStatusEventData(Product product, ProductStatusEvent productStatusEvent) {
+        assertEquals(EventEnums.PRODUCT_STATUS_EVENT.value(), productStatusEvent.getEventName());
+        assertEquals(ChangeTypeEnums.UPDATE.value(), productStatusEvent.getEventType());
+        assertNotNull(productStatusEvent.getEventId());
+        assertNotNull(productStatusEvent.getEventTime());
+        assertEquals(pathToProduct + product.getProductId(), productStatusEvent.getEventUrl());
+
+        assertEquals(product.getProductId(), productStatusEvent.getEventMessages().get(0).getProductId());
+        assertEquals(product.getAssortmentListType().value(), productStatusEvent.getEventMessages().get(0).getAssortmentListType());
+        assertEquals(product.getStatus(), productStatusEvent.getEventMessages().get(0).getStatus());
+        assertEquals(product.getVersion().get(0).getBarcodes().getUpc(), productStatusEvent.getEventMessages().get(0).getVersion().get(0).getBarcodes().getUpc());
+        assertEquals(product.getLastUpdatedSource(), productStatusEvent.getEventMessages().get(0).getLastUpdatedSource());
+    }
 }

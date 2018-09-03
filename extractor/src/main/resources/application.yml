@@ -35,6 +35,12 @@ kafka:
   concurrency: 2
   handler:
     baseProductUrl: product-service-local.dev.platform.mnscorp.net
+  acks: all
+  maxrequest-size: "25000000"
+  sendEvents: true
+  statusEvent:
+    topic: ProductStatusEvent
+    enabled: true
 
 eventhub:
   sendEvents: true
@@ -118,10 +124,13 @@ kafka:
   bootstrap-server: dev-eun-kafka-pip-0001.northeurope.cloudapp.azure.com:9092, dev-eun-kafka-pip-0002.northeurope.cloudapp.azure.com:9092, dev-eun-kafka-pip-0003.northeurope.cloudapp.azure.com:9092
   timeout: 10000
   topic: I0016
-  group: stage_productextractor_12
+  group: stage_productextractor_15
   concurrency: 2
   handler:
     baseProductUrl: product-service-stage.dev.platform.mnscorp.net
+  statusEvent:
+    topic: ProductStatusEvent
+    enabled: true
 
 mq:
   host1: dev-eun-mqqm-es-pip-0001.northeurope.cloudapp.azure.com
@@ -149,11 +158,14 @@ security:
 kafka:
   bootstrap-server: prod-eun-kafka-cls-pip-0001.northeurope.cloudapp.azure.com:9092,prod-eun-kafka-cls-pip-0002.northeurope.cloudapp.azure.com:9092,prod-eun-kafka-cls-pip-0003.northeurope.cloudapp.azure.com:9092
   timeout: 10000
-  topic: I0016
-  group: dev_productextractor_07_events_test_4
+  topic: I0016_dev
+  group: dev_productextractor_10
   concurrency: 2
   handler:
     baseProductUrl: product-service.dev.platform.mnscorp.net
+  statusEvent:
+    topic: ProductStatusEvent_dev
+    enabled: true
 
 mq:
   host1: dev-eun-mqqm-es-pip-0001.northeurope.cloudapp.azure.com
@@ -188,6 +200,9 @@ kafka:
   concurrency: 2
   handler:
     baseProductUrl: product-service.prod.services.mnscorp.net
+  statusEvent:
+    topic: ProductStatusEvent
+    enabled: true
 
 mq:
   host1: prod-eun-mqqm-es-pip-0001.northeurope.cloudapp.azure.com
