@@ -7,6 +7,8 @@ security:
   azureConn: false
 spring.profiles.include: 'credentials'
 spring:
+  profiles:
+    active: dev
   data:
     mongodb:
       host: localhost
@@ -14,6 +16,7 @@ spring:
       database: regDB
       collectionName: Product
       productDeletedCollectionName: ProductDeleted
+      eventHistoryCollectionName: EventHistory_v2
       maxConnectionIdleTimeInMs: 1740000
   aop:
     # We want output names of classes rather than the name of the proxy class
@@ -64,7 +67,7 @@ parser:
   I0016:
     itemIdHierarchyLevel: "08"
 server:
-  port: 8080
+  port: 1993
 
 ---
 spring:
@@ -146,14 +149,14 @@ spring:
       username: botman
       database: dev-es-0001
       authentication-database: admin
-      collectionName: Product_v3_03
-      productDeletedCollectionName: ProductDeleted_01
+      collectionName: Product_v3_03_Events_Test_2
+      productDeletedCollectionName: ProductDeleted_01_Events_Test_2
 
 security:
   azureConn: true
 
 kafka:
-  bootstrap-server: dev-eun-kafka-pip-0001.northeurope.cloudapp.azure.com:9092, dev-eun-kafka-pip-0002.northeurope.cloudapp.azure.com:9092, dev-eun-kafka-pip-0003.northeurope.cloudapp.azure.com:9092
+  bootstrap-server: prod-eun-kafka-cls-pip-0001.northeurope.cloudapp.azure.com:9092,prod-eun-kafka-cls-pip-0002.northeurope.cloudapp.azure.com:9092,prod-eun-kafka-cls-pip-0003.northeurope.cloudapp.azure.com:9092
   timeout: 10000
   topic: I0016_dev
   group: dev_productextractor_10

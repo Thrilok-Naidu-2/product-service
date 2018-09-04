@@ -1,6 +1,6 @@
 package com.marksandspencer.extractor.handler.event;
 
-import com.marksandspencer.common.service.ChangeTypeEnums;
+import com.marksandspencer.domain.ChangeTypeEnums;
 import com.marksandspencer.extractor.domain.event.EventEnums;
 import com.marksandspencer.extractor.domain.event.ProductStatusEvent;
 import com.marksandspencer.extractor.domain.persistence.Product;
