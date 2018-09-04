@@ -1,35 +1,33 @@
 package com.marksandspencer.dataextract;
 
 import com.marksandspencer.dataextract.configuration.DataExtractBlobContext;
-import com.marksandspencer.dataextract.configuration.FoodsExtractConfig;
-import com.marksandspencer.dataextract.configuration.FoodsExtractProcessingConfig;
 import com.marksandspencer.dataextract.configuration.ProcessingConfig;
-import com.marksandspencer.dataextract.domain.Product;
+import com.marksandspencer.dataextract.configuration.StatusEventExtractProcessingConfig;
+import com.marksandspencer.dataextract.domain.ProductStatusEvent;
+import com.marksandspencer.dataextract.helper.Constant;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;
 
 import java.util.Collection;
 
-public class FoodsExtractAcceptanceTest extends AbstractProductExtractAcceptanceTest {
+public class StatusEventExtractAcceptanceTest extends AbstractStatusEventExtractAcceptanceTest {
 
-    private static final String EXTRACT_NAME = FoodsExtractConfig.EXTRACT_STATUS_RECORD_NAME;
-
-    private static final String DATA_EXTRACT_PATH = "/api/products/v1/dataextract/foods";
+    private static final String DATA_EXTRACT_PATH = "/api/products/v1/dataextract/status/05";
 
     @Autowired
-    @Qualifier("foodsExtractBlobContext")
+    @Qualifier("statusEventExtractBlobContext")
     private DataExtractBlobContext blobContext;
 
     @Autowired
-    @Qualifier("foodsExtractZippedBlobContext")
+    @Qualifier("statusEventExtractZippedBlobContext")
     private DataExtractBlobContext zippedBlobContext;
 
     @Autowired
-    private FoodsExtractProcessingConfig processingConfig;
+    private StatusEventExtractProcessingConfig processingConfig;
 
     @Override
     protected String getExtractName() {
-        return EXTRACT_NAME;
+        return Constant.EXTRACT_STATUS_RECORD_NAME;
     }
 
     @Override
@@ -53,7 +51,7 @@ public class FoodsExtractAcceptanceTest extends AbstractProductExtractAcceptance
     }
 
     @Override
-    protected Collection<Product> getExpectedProducts() {
-        return allElementsOf(foodProducts);
+    protected Collection<ProductStatusEvent> getExpectedProducts() {
+        return allElementsOf(productStatusEvents);
     }
 }

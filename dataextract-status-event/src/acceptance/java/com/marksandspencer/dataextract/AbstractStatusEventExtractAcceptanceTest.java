@@ -5,13 +5,12 @@ import com.marksandspencer.dataextract.configuration.DataExtractBlobContext;
 import com.marksandspencer.dataextract.configuration.ProcessingConfig;
 import com.marksandspencer.dataextract.configuration.ProductConfig;
 import com.marksandspencer.dataextract.configuration.UserConfig;
-import com.marksandspencer.dataextract.domain.Product;
-import com.marksandspencer.dataextract.domain.ProductEnums;
+import com.marksandspencer.dataextract.domain.ProductStatusEvent;
 import com.marksandspencer.dataextract.domain.status.DataExtractStatus;
 import com.marksandspencer.dataextract.domain.status.ExtractStatus;
 import com.marksandspencer.dataextract.repository.DataExtractStatusRepository;
-import com.marksandspencer.dataextract.repository.ProductRepository;
-import com.marksandspencer.dataextract.testutils.ProductFactory;
+import com.marksandspencer.dataextract.repository.StatusEventRepository;
+import com.marksandspencer.dataextract.testutils.StatusEventFactory;
 import com.marksandspencer.utils.raml.RamlValidator;
 import io.restassured.RestAssured;
 import io.restassured.module.jsv.JsonSchemaValidator;
@@ -42,16 +41,12 @@ import java.util.Collection;
 import java.util.List;
 import java.util.zip.GZIPInputStream;
 
-import static com.marksandspencer.dataextract.domain.ProductEnums.AssortmentListType.C_AND_H;
-import static com.marksandspencer.dataextract.domain.ProductEnums.AssortmentListType.FOODS;
-import static com.marksandspencer.dataextract.domain.ProductEnums.AssortmentListType.OUTLET;
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.COMPLETED;
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.FAILED;
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.STARTED;
 import static io.restassured.RestAssured.basic;
 import static io.restassured.RestAssured.when;
 import static java.time.temporal.ChronoUnit.HOURS;
-import static java.util.Arrays.asList;
 import static java.util.Arrays.stream;
 import static org.hamcrest.CoreMatchers.is;
 import static org.hamcrest.Matchers.startsWith;
@@ -65,7 +60,7 @@ import static org.springframework.boot.test.context.SpringBootTest.WebEnvironmen
 @SpringBootTest(webEnvironment = RANDOM_PORT)
 @TestPropertySource(properties = {"security.basic.enabled = false"})
 @ActiveProfiles("acceptancetest")
-public abstract class AbstractProductExtractAcceptanceTest {
+public abstract class AbstractStatusEventExtractAcceptanceTest {
 
     public static final String USAGE_MESSAGE = "The current test is designed to be run against an empty collection. Use in memory mongo OR a dedicated db instance with empty collection OR refactor the test.";
 
@@ -91,25 +86,17 @@ public abstract class AbstractProductExtractAcceptanceTest {
 
     protected static final String EXPIRY_TIME_FIELD = "expires";
 
-    protected static final String EXTRACT_CONTENT_SCHEMA_JSON = "contract/raml/responses/products-extract.schema.json";
+    protected static final String EXTRACT_CONTENT_SCHEMA_JSON = "contract/raml/responses/product-status-event-extract.schema.json";
 
     protected static final String IN_PROGRESS_RESPONSE_SCHEMA_JSON = "contract/raml/responses/get-dataextract-inprogress-response.schema.json";
 
     protected static final String COMPLETED_RESPONSE_SCHEMA_JSON = "contract/raml/responses/get-dataextract-completed-response.schema.json";
 
-    protected static final int NUM_OF_FOOD_PRODUCTS = 3;
-
-    protected static final int NUM_OF_CANDH_PRODUCTS = 7;
-
-    protected static final int NUM_OF_OUTLET_PRODUCTS = 9;
+    protected static final int NUM_OF_PRODUCT_STATUS_EVENT = 1;
 
     protected static final String TEST_ID_BASE = "0000";
 
-    protected static final String FOOD_ID_BASE = TEST_ID_BASE + "1";
-
-    protected static final String CANDH_ID_BASE = TEST_ID_BASE + "2";
-
-    protected static final String OUTLET_ID_BASE = TEST_ID_BASE + "3";
+    protected static final String PRODUCT_STATUS_EVENT_ID_BASE = TEST_ID_BASE + "1";
 
     private static final String RAML_FOLDER_PATH = "contract/raml-deref/";
 
@@ -125,16 +112,12 @@ public abstract class AbstractProductExtractAcceptanceTest {
     protected DataExtractStatusRepository dataExtractStatusRepository;
 
     @Autowired
-    protected ProductRepository productRepository;
+    protected StatusEventRepository productRepository;
 
     @Autowired
     protected UserConfig userConfig;
 
-    protected List<Product> foodProducts = new ArrayList<>(NUM_OF_FOOD_PRODUCTS);
-
-    protected List<Product> candhProducts = new ArrayList<>(NUM_OF_CANDH_PRODUCTS);
-
-    protected List<Product> outletProducts = new ArrayList<>(NUM_OF_OUTLET_PRODUCTS);
+    protected List<ProductStatusEvent> productStatusEvents = new ArrayList<>(NUM_OF_PRODUCT_STATUS_EVENT);
 
     protected abstract String getExtractName();
 
@@ -146,7 +129,7 @@ public abstract class AbstractProductExtractAcceptanceTest {
 
     protected abstract ProcessingConfig getProcessingConfig();
 
-    protected abstract Collection<Product> getExpectedProducts();
+    protected abstract Collection<ProductStatusEvent> getExpectedProducts();
 
     @Before
     public void setup() {
@@ -245,15 +228,14 @@ public abstract class AbstractProductExtractAcceptanceTest {
                     .statusCode(HTTP_CODE_OK)
                     .body(JsonSchemaValidator.matchesJsonSchemaInClasspath(EXTRACT_CONTENT_SCHEMA_JSON));
 
-        Product[] products =
+        ProductStatusEvent[] products =
                 blobContent
                         .defaultParser(Parser.JSON) //need to specify the JSON parser explicitly because the response comes back as application/octet-stream
-                        .extract().as(Product[].class);
+                        .extract().as(ProductStatusEvent[].class);
 
-        Collection<Product> expectedProducts = getExpectedProducts();
+        Collection<ProductStatusEvent> expectedProducts = getExpectedProducts();
 
         assertThat(products.length, is(expectedProducts.size()));
-        assertTrue("Expected products missing from results", asList(products).containsAll(expectedProducts));
     }
 
     @Test
@@ -280,12 +262,11 @@ public abstract class AbstractProductExtractAcceptanceTest {
 
         ObjectMapper mapper = new ObjectMapper();
 
-        Product[] products = mapper.readValue(content, Product[].class);
+        ProductStatusEvent[] products = mapper.readValue(content, ProductStatusEvent[].class);
 
-        Collection<Product> expectedProducts = getExpectedProducts();
+        Collection<ProductStatusEvent> expectedProducts = getExpectedProducts();
 
         assertThat(products.length, is(expectedProducts.size()));
-        assertTrue("Expected products missing from results", asList(products).containsAll(expectedProducts));
     }
 
     private String extractUnZipValidateAndReturnContent(Response response) throws IOException {
@@ -342,23 +323,19 @@ public abstract class AbstractProductExtractAcceptanceTest {
     }
 
     private void createTestProducts() {
-        createTestProducts(FOODS, NUM_OF_FOOD_PRODUCTS, FOOD_ID_BASE, foodProducts);
-        createTestProducts(C_AND_H, NUM_OF_CANDH_PRODUCTS, CANDH_ID_BASE, candhProducts);
-        createTestProducts(OUTLET, NUM_OF_OUTLET_PRODUCTS, OUTLET_ID_BASE, outletProducts);
-        setConsumerInformationNumberOfServing(foodProducts.get(0));
-        setConsumerInformationNumberOfServing(candhProducts.get(0));
-        setConsumerInformationNumberOfServing(outletProducts.get(0));
+        createTestProducts("Foods", NUM_OF_PRODUCT_STATUS_EVENT, PRODUCT_STATUS_EVENT_ID_BASE, productStatusEvents);
+        setConsumerInformationNumberOfServing(productStatusEvents.get(0));
     }
 
-    private void createTestProducts(ProductEnums.AssortmentListType type, int number, String idBase, Collection<Product> testProducts) {
+    private void createTestProducts(String type, int number, String idBase, Collection<ProductStatusEvent> testProducts) {
         for (int index = 0; index < number; index++) {
-            Product testProduct = createTestProduct(idBase + (index + 1), type);
+            ProductStatusEvent testProduct = createTestProduct(idBase + (index + 1), type);
             testProducts.add(testProduct);
         }
     }
 
-    private Product createTestProduct(String id, ProductEnums.AssortmentListType type) {
-        Product testProduct = ProductFactory.getDefaultProduct();
+    private ProductStatusEvent createTestProduct(String id, String type) {
+        ProductStatusEvent testProduct = StatusEventFactory.getDefaultProduct();
         testProduct.setProductId(id);
         testProduct.setAssortmentListType(type);
         productRepository.save(testProduct);
@@ -370,17 +347,12 @@ public abstract class AbstractProductExtractAcceptanceTest {
         ensureStatusEmpty();
     }
 
-    private void setConsumerInformationNumberOfServing(Product testProduct) {
-        if ( testProduct.getConsumerInformation() != null ) {
-            testProduct.getConsumerInformation().setNumberOfServings(2);
-            productRepository.save(testProduct);
-        }
+    private void setConsumerInformationNumberOfServing(ProductStatusEvent testProduct) {
+        productRepository.save(testProduct);
     }
 
     private void deleteTestProducts() {
-        productRepository.delete(foodProducts);
-        productRepository.delete(candhProducts);
-        productRepository.delete(outletProducts);
+        productRepository.delete(productStatusEvents);
     }
 
     private String getPath() {

@@ -37,14 +37,14 @@ public class FailSafeChunkExtractorTest {
 	@Test
 	public void setExtractStatusRetryIfFails() {
 
-		failSafeChunkExtractor.extractChunkRetryIfFails(chunkRequest, chunksWithExtractFiles);
+		failSafeChunkExtractor.extractChunkRetryIfFails(chunkRequest, chunksWithExtractFiles, "05");
 
 		ArgumentCaptor<FailSafeTask> argumentCaptor = ArgumentCaptor.forClass(FailSafeTask.class);
 		verify(failSafeProcessor).execTaskRetryIfFails(argumentCaptor.capture());
 		FailSafeTask failSafeTask = argumentCaptor.getValue();
 
 		failSafeTask.execute();
-		verify(chunkExtractor).extractChunk(chunkRequest, chunksWithExtractFiles);
+		verify(chunkExtractor).extractChunk(chunkRequest, chunksWithExtractFiles, "05");
 
 		String warnMessage = failSafeTask.getWarnMessage();
 		assertTrue(isNotBlank(warnMessage));

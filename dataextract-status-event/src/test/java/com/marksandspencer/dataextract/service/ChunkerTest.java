@@ -38,6 +38,8 @@ public class ChunkerTest {
 
 	private static final String CHUNK_FILE_3 = "chunkFile3";
 
+	private static final String STATUS = "05";
+
 	@Mock
 	private DataExtractQueries<?> dataExtractQueries;
 
@@ -65,9 +67,9 @@ public class ChunkerTest {
 
 	@Test
 	public void getChunkRequests_noChunkIfNoElement() {
-		when(dataExtractQueries.count()).thenReturn(0L);
+		when(dataExtractQueries.count(STATUS)).thenReturn(0L);
 
-		List<Pageable> chunkRequests = chunker.getChunkRequests();
+		List<Pageable> chunkRequests = chunker.getChunkRequests(STATUS);
 
 		assertThat(chunkRequests.size(), is(0));
 	}
@@ -76,9 +78,9 @@ public class ChunkerTest {
 	public void getChunkRequests_lessElementsThenChunkSize() {
 		int numberOfElements = 57;
 
-		when(dataExtractQueries.count()).thenReturn((long) numberOfElements);
+		when(dataExtractQueries.count(STATUS)).thenReturn((long) numberOfElements);
 
-		List<Pageable> chunkRequests = chunker.getChunkRequests();
+		List<Pageable> chunkRequests = chunker.getChunkRequests(STATUS);
 
 		assertThat(chunkRequests.size(), is(1));
 	}
@@ -87,9 +89,9 @@ public class ChunkerTest {
 	public void getChunkRequests_allElementsAreMultipleOfChunkSize() {
 		int multiple = 3;
 
-		when(dataExtractQueries.count()).thenReturn((long) multiple * CHUNK_SIZE);
+		when(dataExtractQueries.count(STATUS)).thenReturn((long) multiple * CHUNK_SIZE);
 
-		List<Pageable> chunkRequests = chunker.getChunkRequests();
+		List<Pageable> chunkRequests = chunker.getChunkRequests(STATUS);
 
 		assertThat(chunkRequests.size(), is(multiple));
 	}
@@ -99,9 +101,9 @@ public class ChunkerTest {
 		int multiple = 3;
 		int numberOfElements = (CHUNK_SIZE * multiple) + 2;
 
-		when(dataExtractQueries.count()).thenReturn((long) numberOfElements);
+		when(dataExtractQueries.count(STATUS)).thenReturn((long) numberOfElements);
 
-		List<Pageable> chunkRequests = chunker.getChunkRequests();
+		List<Pageable> chunkRequests = chunker.getChunkRequests(STATUS);
 
 		assertThat(chunkRequests.size(), is(multiple + 1));
 	}
@@ -111,9 +113,9 @@ public class ChunkerTest {
 		int multiple = 3;
 		int numberOfElements = (CHUNK_SIZE * multiple) + 2;
 
-		when(dataExtractQueries.count()).thenReturn((long) numberOfElements);
+		when(dataExtractQueries.count(STATUS)).thenReturn((long) numberOfElements);
 
-		List<Pageable> chunkRequests = chunker.getChunkRequests();
+		List<Pageable> chunkRequests = chunker.getChunkRequests(STATUS);
 
 		int numberOfChunkRequests = chunkRequests.size();
 
@@ -131,13 +133,13 @@ public class ChunkerTest {
 		int multiple = 3;
 		int numberOfElements = (CHUNK_SIZE * multiple);
 
-		when(dataExtractQueries.count()).thenReturn((long) numberOfElements);
+		when(dataExtractQueries.count(STATUS)).thenReturn((long) numberOfElements);
 
 		when(chunkedProcessingConfig.getTestMode().isEnabled()).thenReturn(true);
 		when(chunkedProcessingConfig.getTestMode().getFirstChunkNo()).thenReturn(1);
 		when(chunkedProcessingConfig.getTestMode().getMaxNumOfChunks()).thenReturn(Integer.MAX_VALUE);
 
-		List<Pageable> chunkRequests = chunker.getChunkRequests();
+		List<Pageable> chunkRequests = chunker.getChunkRequests(STATUS);
 
 		assertThat(chunkRequests.size(), is(2));
 		assertThat(chunkRequests.get(0).getPageNumber(), is(1));
@@ -148,13 +150,13 @@ public class ChunkerTest {
 		int multiple = 3;
 		int numberOfElements = (CHUNK_SIZE * multiple);
 
-		when(dataExtractQueries.count()).thenReturn((long) numberOfElements);
+		when(dataExtractQueries.count(STATUS)).thenReturn((long) numberOfElements);
 
 		when(chunkedProcessingConfig.getTestMode().isEnabled()).thenReturn(true);
 		when(chunkedProcessingConfig.getTestMode().getFirstChunkNo()).thenReturn(2);
 		when(chunkedProcessingConfig.getTestMode().getMaxNumOfChunks()).thenReturn(Integer.MAX_VALUE);
 
-		List<Pageable> chunkRequests = chunker.getChunkRequests();
+		List<Pageable> chunkRequests = chunker.getChunkRequests(STATUS);
 
 		assertThat(chunkRequests.size(), is(1));
 		assertThat(chunkRequests.get(0).getPageNumber(), is(2));
@@ -165,13 +167,13 @@ public class ChunkerTest {
 		int multiple = 3;
 		int numberOfElements = (CHUNK_SIZE * multiple);
 
-		when(dataExtractQueries.count()).thenReturn((long) numberOfElements);
+		when(dataExtractQueries.count(STATUS)).thenReturn((long) numberOfElements);
 
 		when(chunkedProcessingConfig.getTestMode().isEnabled()).thenReturn(true);
 		when(chunkedProcessingConfig.getTestMode().getFirstChunkNo()).thenReturn(3);
 		when(chunkedProcessingConfig.getTestMode().getMaxNumOfChunks()).thenReturn(Integer.MAX_VALUE);
 
-		List<Pageable> chunkRequests = chunker.getChunkRequests();
+		List<Pageable> chunkRequests = chunker.getChunkRequests(STATUS);
 
 		assertThat(chunkRequests.size(), is(0));
 	}
@@ -181,13 +183,13 @@ public class ChunkerTest {
 		int multiple = 3;
 		int numberOfElements = (CHUNK_SIZE * multiple);
 
-		when(dataExtractQueries.count()).thenReturn((long) numberOfElements);
+		when(dataExtractQueries.count(STATUS)).thenReturn((long) numberOfElements);
 
 		when(chunkedProcessingConfig.getTestMode().isEnabled()).thenReturn(true);
 		when(chunkedProcessingConfig.getTestMode().getFirstChunkNo()).thenReturn(0);
 		when(chunkedProcessingConfig.getTestMode().getMaxNumOfChunks()).thenReturn(2);
 
-		List<Pageable> chunkRequests = chunker.getChunkRequests();
+		List<Pageable> chunkRequests = chunker.getChunkRequests(STATUS);
 
 		assertThat(chunkRequests.size(), is(2));
 		assertThat(chunkRequests.get(0).getPageNumber(), is(0));
@@ -198,13 +200,13 @@ public class ChunkerTest {
 		int multiple = 3;
 		int numberOfElements = (CHUNK_SIZE * multiple);
 
-		when(dataExtractQueries.count()).thenReturn((long) numberOfElements);
+		when(dataExtractQueries.count(STATUS)).thenReturn((long) numberOfElements);
 
 		when(chunkedProcessingConfig.getTestMode().isEnabled()).thenReturn(true);
 		when(chunkedProcessingConfig.getTestMode().getFirstChunkNo()).thenReturn(0);
 		when(chunkedProcessingConfig.getTestMode().getMaxNumOfChunks()).thenReturn(3);
 
-		List<Pageable> chunkRequests = chunker.getChunkRequests();
+		List<Pageable> chunkRequests = chunker.getChunkRequests(STATUS);
 
 		assertThat(chunkRequests.size(), is(3));
 		assertThat(chunkRequests.get(0).getPageNumber(), is(0));
@@ -215,13 +217,13 @@ public class ChunkerTest {
 		int multiple = 3;
 		int numberOfElements = (CHUNK_SIZE * multiple);
 
-		when(dataExtractQueries.count()).thenReturn((long) numberOfElements);
+		when(dataExtractQueries.count(STATUS)).thenReturn((long) numberOfElements);
 
 		when(chunkedProcessingConfig.getTestMode().isEnabled()).thenReturn(true);
 		when(chunkedProcessingConfig.getTestMode().getFirstChunkNo()).thenReturn(0);
 		when(chunkedProcessingConfig.getTestMode().getMaxNumOfChunks()).thenReturn(4);
 
-		List<Pageable> chunkRequests = chunker.getChunkRequests();
+		List<Pageable> chunkRequests = chunker.getChunkRequests(STATUS);
 
 		assertThat(chunkRequests.size(), is(3));
 		assertThat(chunkRequests.get(0).getPageNumber(), is(0));

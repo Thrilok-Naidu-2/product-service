@@ -23,6 +23,8 @@ public class ChunkExtractorTest {
 
 	private static final String JSON_EXTRACT_FILE_PATH = "JSON_EXTRACT_FILE_PATH";
 
+	private static final String STATUS = "05";
+
 	@Mock
 	private DataExtractQueries<String> dataExtractQueries;
 
@@ -45,11 +47,11 @@ public class ChunkExtractorTest {
 
 	@Test
 	public void extractChunk_success() throws IOException {
-		when(dataExtractQueries.findAll(chunkRequest)).thenReturn(dataChunk);
+		when(dataExtractQueries.findAllByMatchSortGroup(chunkRequest, STATUS)).thenReturn(dataChunk);
 		when(dataChunk.getContent()).thenReturn(dataList);
 		when(dataExtractUtils.createJsonFile(dataList)).thenReturn(JSON_EXTRACT_FILE_PATH);
 
-		chunkExtractor.extractChunk(chunkRequest, chunksWithExtractFiles);
+		chunkExtractor.extractChunk(chunkRequest, chunksWithExtractFiles, STATUS);
 
 		assertEquals(1, chunksWithExtractFiles.size());
 		assertEquals(JSON_EXTRACT_FILE_PATH, chunksWithExtractFiles.get(chunkRequest));
@@ -57,11 +59,11 @@ public class ChunkExtractorTest {
 
 	@Test(expected = RuntimeExceptionWrapper.class)
 	public void extractChunk_throwsRuntimeExceptionForCheckedExceptions() throws IOException {
-		when(dataExtractQueries.findAll(chunkRequest)).thenReturn(dataChunk);
+		when(dataExtractQueries.findAllByMatchSortGroup(chunkRequest, STATUS)).thenReturn(dataChunk);
 		when(dataChunk.getContent()).thenReturn(dataList);
 		when(dataExtractUtils.createJsonFile(dataList)).thenThrow(new IOException("Test"));
 
-		chunkExtractor.extractChunk(chunkRequest, chunksWithExtractFiles);
+		chunkExtractor.extractChunk(chunkRequest, chunksWithExtractFiles, STATUS);
 	}
 
 }

@@ -24,6 +24,8 @@ import static org.mockito.Mockito.when;
 @RunWith(MockitoJUnitRunner.class)
 public class DataExtractServiceTest {
 
+    public static final String STATUS = "05";
+
     @Mock
     private DataExtractStatus dataExtractStatus;
 
@@ -45,11 +47,11 @@ public class DataExtractServiceTest {
         when(statusHelper.needNewExtract(dataExtractStatus)).thenReturn(true);
         when(statusHelper.setExtractionStatus(STARTED)).thenReturn(newDataExtractStatus);
 
-        final DataExtractStatus returnedStatus = dataExtractService.extractData();
+        final DataExtractStatus returnedStatus = dataExtractService.extractData(STATUS);
 
         final InOrder inOrder = inOrder(statusHelper, asyncExtractor);
         inOrder.verify(statusHelper).setExtractionStatus(STARTED);
-        inOrder.verify(asyncExtractor).startDataExtractAsync();
+        inOrder.verify(asyncExtractor).startDataExtractAsync(STATUS);
 
         assertEquals(newDataExtractStatus, returnedStatus);
     }
@@ -63,12 +65,12 @@ public class DataExtractServiceTest {
         when(statusHelper.needNewExtract(status)).thenReturn(false);
         when(statusHelper.isDataExtractionRunning(status)).thenReturn(false);
 
-        final DataExtractStatus returnedStatus = dataExtractService.extractData();
+        final DataExtractStatus returnedStatus = dataExtractService.extractData(STATUS);
 
         assertEquals(expectedStatus, returnedStatus);
 
         verify(statusHelper, never()).setExtractionStatus(STARTED);
-        verify(asyncExtractor, never()).startDataExtractAsync();
+        verify(asyncExtractor, never()).startDataExtractAsync(STATUS);
     }
 
     @Test
@@ -81,12 +83,12 @@ public class DataExtractServiceTest {
         when(statusHelper.needNewExtract(status)).thenReturn(false);
         when(statusHelper.isDataExtractionRunning(status)).thenReturn(true);
 
-        final DataExtractStatus returnedStatus = dataExtractService.extractData();
+        final DataExtractStatus returnedStatus = dataExtractService.extractData(STATUS);
 
         assertEquals(expectedStatus, returnedStatus);
 
         verify(statusHelper, never()).setExtractionStatus(STARTED);
-        verify(asyncExtractor, never()).startDataExtractAsync();
+        verify(asyncExtractor, never()).startDataExtractAsync(STATUS);
 
     }
 

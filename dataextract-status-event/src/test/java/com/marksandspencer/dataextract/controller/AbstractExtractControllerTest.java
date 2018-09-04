@@ -46,6 +46,8 @@ public abstract class AbstractExtractControllerTest {
 
 	protected static final String TEST_EXCEPTION_MESSAGE = "TestException";
 
+	protected static final String STATUS = "05";
+
 	protected static final OngoingResponse DUMMY_RESPONSE = new OngoingResponse(STARTED, SAS_TEST_URL, SAS_TEST_ZIP_URL, CURRENT_TIME, EXPECTED_AT);
 
 	protected static final ErrorResponse ERROR_RESPONSE = new ErrorResponse(TEST_EXCEPTION_MESSAGE);
@@ -72,7 +74,7 @@ public abstract class AbstractExtractControllerTest {
 
 	@Test
 	public void shouldReturnResponseBasedOnStatus() throws Exception {
-		when(dataExtractService.extractData()).thenReturn(dataExtractStatus);
+		when(dataExtractService.extractData(STATUS)).thenReturn(dataExtractStatus);
 		when(responseBuilder.createResponse(dataExtractStatus)).thenReturn(DUMMY_RESPONSE);
 		when(responseBuilder.selectStatusCode(dataExtractStatus)).thenReturn(ANY_STATUS_CODE);
 
@@ -85,7 +87,7 @@ public abstract class AbstractExtractControllerTest {
 	@Test
 	public void shouldReturnErrorMessageForException() throws Exception {
 		Throwable throwable = new NullPointerException(TEST_EXCEPTION_MESSAGE);
-		when(dataExtractService.extractData()).thenThrow(throwable);
+		when(dataExtractService.extractData(STATUS)).thenThrow(throwable);
 		when(responseBuilder.createErrorResponse(anyString())).thenReturn(ERROR_RESPONSE);
 
 		mockMvc
