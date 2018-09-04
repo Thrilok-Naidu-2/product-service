@@ -80,6 +80,8 @@
       "width": "0.000",
       "unitsOfDimension": "MMT",
       "volume": "0.000",
+      "unitNetWeight": 55,
+      "drainedWeight": 33,
       "unitsOfVolume": "MMQ",
       "grossWeight": "0.000",
       "unitsOfWeight": "KGM",

@@ -1363,15 +1363,6 @@
     </POS>
     <FoodsUnitWeight>
      <Function>005</Function>
-     <Site>Z102</Site>
-     <LockType>A</LockType>
-     <PackNetContent>00100</PackNetContent>
-     <UnitNetWeight>00100</UnitNetWeight>
-     <StartDate>20071128</StartDate>
-     <EndDate>99991231</EndDate>
-    </FoodsUnitWeight>
-    <FoodsUnitWeight>
-     <Function>005</Function>
      <Site>Z106</Site>
      <LockType>A</LockType>
      <PackNetContent>00100</PackNetContent>
