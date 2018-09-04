@@ -88,6 +88,8 @@ public class ProductColoursBulkUpdaterTest {
 
 	private static final String COLOUR_DESCRIPTION_7_1 = "colourDescription_7_1";
 
+	private static final String OFFSET = "50";
+
 	public static final String DUMMY_ID = "dummy_ID";
 
 	@Autowired
@@ -392,6 +394,7 @@ public class ProductColoursBulkUpdaterTest {
 		Product product = new Product();
 		product.setProductId(productId);
 		product.setColours(asList(colours));
+		product.setOffset(OFFSET);
 		return product;
 	}
 
