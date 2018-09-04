@@ -1,8 +1,6 @@
 package com.marksandspencer.dataextract.domain;
 
-import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
-import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.marksandspencer.utils.json.serializer.CustomInstantIsoDeserializer;
@@ -12,26 +10,15 @@ import org.apache.commons.lang3.builder.HashCodeBuilder;
 import org.apache.commons.lang3.builder.ToStringBuilder;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.mapping.Document;
-import org.springframework.data.mongodb.core.mapping.Field;
 
 import java.time.Instant;
 import java.util.List;
 
-@JsonInclude(JsonInclude.Include.NON_EMPTY)
-@JsonPropertyOrder({
-        "productId",
-        "lastUpdatedSource",
-        "status",
-        "assortmentListType",
-        "version",
-        "eventId"
-        })
 @Document(collection = "#{applicationConfig.getCollectionName()}")
 public class ProductStatusEvent {
 
     @JsonProperty
     @Id
-    @Field("_id")
     private String eventId;
 
     @JsonProperty
@@ -55,8 +42,6 @@ public class ProductStatusEvent {
 
     @JsonProperty
     private List<Version> version;
-
-    private Long count;
 
     public List<Version> getVersion() {
         return version;
@@ -114,14 +99,6 @@ public class ProductStatusEvent {
         this.eventTime = eventTime;
     }
 
-    public Long getCount() {
-        return count;
-    }
-
-    public void setCount(final Long count) {
-        this.count = count;
-    }
-
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;
@@ -158,7 +135,7 @@ public class ProductStatusEvent {
     public String toString() {
         return new ToStringBuilder(this)
                 .append("productId", productId)
-                .append("eventId", productId)
+                .append("eventId", eventId)
                 .append("lastUpdatedSource", lastUpdatedSource)
                 .append("eventTime", eventTime)
                 .append("status", status)

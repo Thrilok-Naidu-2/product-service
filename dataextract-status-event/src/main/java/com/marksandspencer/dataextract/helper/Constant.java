@@ -14,6 +14,10 @@ public class Constant {
 
     public static final String EVENT_TIME = "eventTime";
 
+    public static final String EVENT_ID = "eventId";
+
+    public static final String ID_TEXT = "_id";
+
     public static final String COUNT_TEXT = "count";
 
     public static final String TEMP_FILE_PREFIX = "product_status_event_";
