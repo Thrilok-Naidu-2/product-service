@@ -1,7 +1,9 @@
 package com.marksandspencer.dataextract.repository;
 
 import com.marksandspencer.dataextract.domain.mapper.ProductStatusEventMapper;
+import com.marksandspencer.dataextract.exception.NoExtractCreatedException;
 import com.marksandspencer.dataextract.helper.Constant;
+import org.apache.commons.collections.CollectionUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.data.domain.Page;
@@ -51,6 +53,9 @@ public class StatusEventExtractQueries implements DataExtractQueries<ProductStat
 
 		Aggregation extractCountAggregation = Aggregation.newAggregation(filterStatus, groupByProductId, groupCount);
 		AggregationResults<ProductStatusEventMapper> countResult = mongoTemplate.aggregate(extractCountAggregation, collectionName, ProductStatusEventMapper.class);
+		if (CollectionUtils.isEmpty(countResult.getMappedResults())) {
+			throw new NoExtractCreatedException("No product status events for " + status + ".");
+		}
 		return countResult.getMappedResults().get(0).getCount();
 	}
 
