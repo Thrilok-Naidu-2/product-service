@@ -12,6 +12,7 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.data.mongodb.core.MongoTemplate;
 import org.springframework.data.mongodb.core.aggregation.Aggregation;
+import org.springframework.data.mongodb.core.aggregation.AggregationOptions;
 import org.springframework.data.mongodb.core.aggregation.AggregationResults;
 import org.springframework.data.mongodb.core.aggregation.GroupOperation;
 import org.springframework.data.mongodb.core.aggregation.MatchOperation;
@@ -51,8 +52,9 @@ public class StatusEventExtractQueries implements DataExtractQueries<ProductStat
 		GroupOperation groupByProductId = Aggregation.group(Constant.PRODUCT_ID);
 		GroupOperation groupCount = Aggregation.group().count().as(Constant.COUNT_TEXT);
 
+		AggregationOptions allowDiskUseOption = Aggregation.newAggregationOptions().allowDiskUse(true).build();
 		Aggregation extractCountAggregation = Aggregation.newAggregation(filterStatus, groupByProductId, groupCount);
-		AggregationResults<ProductStatusEventMapper> countResult = mongoTemplate.aggregate(extractCountAggregation, collectionName, ProductStatusEventMapper.class);
+		AggregationResults<ProductStatusEventMapper> countResult = mongoTemplate.aggregate(extractCountAggregation.withOptions(allowDiskUseOption), collectionName, ProductStatusEventMapper.class);
 		if (CollectionUtils.isEmpty(countResult.getMappedResults())) {
 			throw new NoExtractCreatedException("No product status events for " + status + ".");
 		}
@@ -72,11 +74,12 @@ public class StatusEventExtractQueries implements DataExtractQueries<ProductStat
 				.first(Constant.ID_TEXT).as(Constant.EVENT_ID);
 		GroupOperation groupCount = Aggregation.group().count().as(Constant.COUNT_TEXT);
 
+		AggregationOptions allowDiskUseOption = Aggregation.newAggregationOptions().allowDiskUse(true).build();
 		Aggregation extractAggregation = Aggregation.newAggregation(filterStatus, sortByLastUpdatedSourceDesc, projectRest);
-		AggregationResults<ProductStatusEventMapper> result = mongoTemplate.aggregate(extractAggregation, collectionName, ProductStatusEventMapper.class);
+		AggregationResults<ProductStatusEventMapper> result = mongoTemplate.aggregate(extractAggregation.withOptions(allowDiskUseOption), collectionName, ProductStatusEventMapper.class);
 
 		Aggregation extractCountAggregation = Aggregation.newAggregation(filterStatus, groupByProductId, groupCount);
-		AggregationResults<ProductStatusEventMapper> countResult = mongoTemplate.aggregate(extractCountAggregation, collectionName, ProductStatusEventMapper.class);
+		AggregationResults<ProductStatusEventMapper> countResult = mongoTemplate.aggregate(extractCountAggregation.withOptions(allowDiskUseOption), collectionName, ProductStatusEventMapper.class);
 		long total = countResult.getMappedResults().get(0).getCount();
 		PageImpl<ProductStatusEventMapper> page = new PageImpl<>(result.getMappedResults(), pageable, total);
 		return page;
