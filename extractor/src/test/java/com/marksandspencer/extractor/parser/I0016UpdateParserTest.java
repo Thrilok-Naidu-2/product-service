@@ -1049,12 +1049,6 @@ public class I0016UpdateParserTest {
 		uom.setGrossWeight("grossWeight");
 		uom.setWeightUoMiso("weightUoMiso");
 
-
-		final I0016Message.FoodsUnitWeight foodsUnitWeight = new I0016Message.FoodsUnitWeight();
-		foodsUnitWeight.setPackNetContent("12");
-		foodsUnitWeight.setUnitNetWeight(TWO_AS_STRING);
-		uom.setFoodsUnitWeight(foodsUnitWeight);
-
 		I0016Message.Ean ean = new I0016Message.Ean();
 		ean.setIntlArticleNo("123456");
 		ean.setIntlArticleNoCat(Z1);
@@ -1069,6 +1063,11 @@ public class I0016UpdateParserTest {
 		articleDescriptions.add(articleDescription);
 		sapMessage.getPayload().getArticleHeader().getArticles().get(0).setArticleDescription(articleDescriptions);
 		sapMessage.getPayload().getArticleHeader().getArticles().get(0).setUomList(uomList);
+
+		final I0016Message.FoodsUnitWeight foodsUnitWeight = new I0016Message.FoodsUnitWeight();
+		foodsUnitWeight.setPackNetContent("12");
+		foodsUnitWeight.setUnitNetWeight(TWO_AS_STRING);
+		sapMessage.getPayload().getArticleHeader().getArticles().get(0).setFoodsUnitWeight(foodsUnitWeight);
 
 		sapMessage.getPayload().getArticleHeader().getArticles().get(0).setCompPriceUnit(ONE_AS_STRING);
 		sapMessage.getPayload().getArticleHeader().getArticles().get(0).setContentUnitISO("contentUnitISO");
