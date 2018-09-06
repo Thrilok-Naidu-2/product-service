@@ -18,8 +18,6 @@ dependencies {
     compile "org.javers:javers-core:3.1.0"
     compile "com.thoughtworks.xstream:xstream:1.4.9"
     compile "com.fasterxml.jackson.dataformat:jackson-dataformat-csv:2.8.6"
-    compile "net.logstash.logback:logstash-logback-encoder:4.8"
-    compile "ch.qos.logback:logback-access:1.2.1"
     compile "com.microsoft.azure:azure-storage:6.0.0"
     compile "commons-io:commons-io:2.5"
 
