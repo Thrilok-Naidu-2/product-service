@@ -34,10 +34,10 @@ public class KafkaMessageSender {
 			RecordMetadata messageMetaData = record.get();
 			logger.info("Recording partition:" + messageMetaData.partition() + ", offset: " + messageMetaData.offset() + " , topic:" + messageMetaData.topic());
 			kafkaProducer.flush();
-			return event;
 		} catch (Exception exception) {
 			logger.error("Kafka processing failed: " + exception.getMessage());
-			throw exception;
+			//throw exception;
 		}
+		return event;
 	}
 }
