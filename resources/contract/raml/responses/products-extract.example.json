@@ -10,6 +10,7 @@
     ],
     "productCategory": "SingleArticle",
     "parentProductId": "000000000010008563",
+    "legacyProductId": "06478636",
     "merchandiseCat": "A11020210",
     "baseTradeItemFormat": "EA",
     "barcodes": {
@@ -231,6 +232,7 @@
     ],
     "productCategory": "SingleArticle",
     "parentProductId": "000000000010009120",
+    "legacyProductId": "06478636",
     "merchandiseCat": "A22020910",
     "baseTradeItemFormat": "EA",
     "barcodes": {

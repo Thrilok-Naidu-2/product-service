@@ -52,6 +52,8 @@ public class ProductFactory {
 
 	private static final String PARENT_PRODUCT_ID = "1-2-1";
 
+	private static final String LEGACY_PRODUCT_ID = "06478636";
+
 	private static final String MERCHANDISE_CAT = "Womenswear";
 
 	private static final Product.Barcodes BARCODE = new Product.Barcodes();
@@ -99,6 +101,7 @@ public class ProductFactory {
 		product.setProductDescriptions(PRODUCT_DESCRIPTION_LIST);
 		product.setProductCategory(PRODUCT_CATEGORY);
 		product.setParentProductId(PARENT_PRODUCT_ID);
+		product.setLegacyProductId(LEGACY_PRODUCT_ID);
 		product.setMerchandiseCat(MERCHANDISE_CAT);
 		BARCODE.setEan13(ean13);
 		BARCODE.setUpc(upc);

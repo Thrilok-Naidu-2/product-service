@@ -248,6 +248,16 @@ public class I0016MessageCreator {
         return uomList;
     }
 
+    public static List<I0016Message.Uom> createUomListWithMainIntlArticleNo() {
+        final List<I0016Message.Uom> uomList = new ArrayList<>();
+        final I0016Message.Uom uom = new I0016Message.Uom();
+        uom.setUomName(EA);
+        uom.setMainIntlArticleNo("06478636");
+        uomList.add(uom);
+        return uomList;
+    }
+
+
     public static List<I0016Message.Uom> createUomListForPack(final String uomName) {
         final List<I0016Message.Uom> uomList = new ArrayList<>(1);
         final I0016Message.Uom uom = new I0016Message.Uom();
