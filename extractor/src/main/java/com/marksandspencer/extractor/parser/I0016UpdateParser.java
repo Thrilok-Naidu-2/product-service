@@ -1295,20 +1295,20 @@ public class I0016UpdateParser {
         return (!(productHierarchies == null || productHierarchies.isEmpty())) ? productHierarchies : null;
     }
 
+    private boolean isUomMatching(String baseUom, I0016Message.Uom uom) {
+        return uom != null && StringUtils.isNotBlank(uom.getUomName()) && baseUom.equalsIgnoreCase(uom.getUomName());
+    }
+
     private String fetchLegacyProductId(final I0016Message.Article article) {
         List<I0016Message.Uom> uomList = article.getUomList();
-        String legacyProductId = null;
-        if (!uomList.isEmpty()) {
-            for (I0016Message.Uom uom : uomList) {
-                String baseUom = article.getBaseUoM();
-                if (uom != null && uom.getUomName() != null && uom.getUomName().equals(baseUom)) {
-                    legacyProductId = uom.getMainIntlArticleNo();
-                }
-            }
-
-        }
-
+        String legacyProductId = uomList.stream()
+                .filter(uom -> isUomMatching(article.getBaseUoM(), uom))
+                .findFirst()
+                .map(I0016Message.Uom::getMainIntlArticleNo)
+                .orElse(null);
         return legacyProductId;
     }
+
+
 }
 
