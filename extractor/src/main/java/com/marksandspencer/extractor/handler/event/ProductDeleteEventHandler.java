@@ -86,6 +86,8 @@ public class ProductDeleteEventHandler {
 		if (eventIntegrityService.isEventToSend(eventMetaData, changeType, eventTypeHistory)) {
 			eventHubService.sendEvent(eventMetaData, eventType, changeType);
 			eventIntegrityService.updateEventHistory(eventMetaData, eventType, eventTypeHistory, changeType);
+		} else {
+			logger.info("Not sending event as it is a duplicate");
 		}
 	}
 
