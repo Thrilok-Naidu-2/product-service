@@ -16,7 +16,7 @@ spring:
       database: regDB
       collectionName: Product
       productDeletedCollectionName: ProductDeleted
-      eventHistoryCollectionName: EventHistory_v2
+      eventHistoryCollectionName: EventHistory
       maxConnectionIdleTimeInMs: 1740000
   aop:
     # We want output names of classes rather than the name of the proxy class
@@ -114,8 +114,8 @@ spring:
       username: botman
       database: stage-es-0001
       authentication-database: admin
-      collectionName: Product_v3_08
-      productDeletedCollectionName: ProductDeleted_02
+      collectionName: Product_v3_09
+      productDeletedCollectionName: ProductDeleted_03
 security:
   azureConn: true
 
