@@ -74,7 +74,7 @@ public class MessageProcessingAcceptanceTest {
 
     @After
     public void tearDown() {
-        final Set<String> ids = getUniqueProductIdsFromMessages();
+        final Set<String> ids = getUniqueEventIdsFromMessages();
         for (String id : ids) {
             statusEventRepository.delete(id);
         }
@@ -156,7 +156,7 @@ public class MessageProcessingAcceptanceTest {
         }
     }
 
-    private Set<String> getUniqueProductIdsFromMessages() {
+    private Set<String> getUniqueEventIdsFromMessages() {
         final List<StatusEventEntity> results = statusEventRepository.findAll();
         return results.stream().map(result -> result.getEventId()).collect(Collectors.toSet());
     }

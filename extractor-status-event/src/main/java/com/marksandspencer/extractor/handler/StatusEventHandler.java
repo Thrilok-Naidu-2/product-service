@@ -23,9 +23,9 @@ public class StatusEventHandler {
 
 	public void processEvent(final ProductStatusEvent productStatusEvent) {
 		final StatusEventEntity statusEventEntity = statusEventParser.parseEventToStatusEventEntity(productStatusEvent);
-		MDC.put("productId", statusEventEntity.getProductId());
+		MDC.put("eventId", statusEventEntity.getEventId());
 		updateFirstStatusEvent(statusEventEntity);
-		saveProduct(statusEventEntity);
+		saveProductStatusEvent(statusEventEntity);
 	}
 
 	private void updateFirstStatusEvent(StatusEventEntity statusEventEntity) {
@@ -34,14 +34,14 @@ public class StatusEventHandler {
 			if (firstStatusEventEntity.getLastUpdatedSource().isAfter(statusEventEntity.getLastUpdatedSource())) {
 				firstStatusEventEntity.setFirstStatusEvent(false);
 				statusEventEntity.setFirstStatusEvent(true);
-				saveProduct(firstStatusEventEntity);
+				saveProductStatusEvent(firstStatusEventEntity);
 			}
 		} else {
 			statusEventEntity.setFirstStatusEvent(true);
 		}
 	}
 
-	private void saveProduct(final StatusEventEntity statusEventEntity) {
+	private void saveProductStatusEvent(final StatusEventEntity statusEventEntity) {
 		try {
 			statusEventRepository.save(statusEventEntity);
 		} catch (Exception e) {

@@ -132,6 +132,7 @@ public class StatusEventEntity {
                 .append(version, that.version)
                 .append(eventTime, that.eventTime)
                 .append(lastUpdatedSource, that.lastUpdatedSource)
+                .append(firstStatusEvent, that.firstStatusEvent)
                 .isEquals();
     }
 
@@ -145,6 +146,7 @@ public class StatusEventEntity {
                 .append(version)
                 .append(eventTime)
                 .append(lastUpdatedSource)
+                .append(firstStatusEvent)
                 .toHashCode();
     }
 
