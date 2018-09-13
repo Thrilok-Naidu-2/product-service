@@ -9,9 +9,9 @@ import org.junit.BeforeClass;
 import org.junit.Test;
 
 import static org.mockito.Mockito.mock;
-import static org.mockito.Mockito.when;
-import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.times;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.when;
 
 
 public class StatusEventHandlerTest {
@@ -23,6 +23,8 @@ public class StatusEventHandlerTest {
     private final StatusEventHandler statusEventHandler = new StatusEventHandler(statusEventRepository, statusEventParser);
 
     final StatusEventEntity defaultStatusEvent = StatusEventResultFactory.createProductStatusEventEntity("05", "ClothingAndHome", "000000021200085999");
+
+    final StatusEventEntity existingStatusEvent = StatusEventResultFactory.createExistingProductStatusEventEntity("05", "ClothingAndHome", "000000021200085999");
 
     private static ProductStatusEvent productStatusEvent;
 
@@ -36,6 +38,25 @@ public class StatusEventHandlerTest {
     public void testProcessEvent() throws Exception {
         when(statusEventParser.parseEventToStatusEventEntity(productStatusEvent)).thenReturn(defaultStatusEvent);
         statusEventHandler.processEvent(productStatusEvent);
+        verify(statusEventRepository, times(1)).save(defaultStatusEvent);
+    }
+
+    @Test
+    public void testUpdateFirstStatusEventForNull() throws Exception {
+        when(statusEventParser.parseEventToStatusEventEntity(productStatusEvent)).thenReturn(defaultStatusEvent);
+        when(statusEventRepository.findByProductIdAndStatusAndFirstStatusEvent("000000021200085999", "05", true)).thenReturn(null);
+        statusEventHandler.processEvent(productStatusEvent);
+        verify(statusEventRepository, times(1)).save(defaultStatusEvent);
+
+    }
+
+    @Test
+    public void testUpdateFirstStatusEventForNotNull() throws Exception {
+        when(statusEventParser.parseEventToStatusEventEntity(productStatusEvent)).thenReturn(defaultStatusEvent);
+        when(statusEventRepository.findByProductIdAndStatusAndFirstStatusEvent("000000021200085999", "05", true)).thenReturn(existingStatusEvent);
+        statusEventHandler.processEvent(productStatusEvent);
+        existingStatusEvent.setFirstStatusEvent(false);
+        defaultStatusEvent.setFirstStatusEvent(true);
         verify(statusEventRepository, times(1)).save(defaultStatusEvent);
     }
 
