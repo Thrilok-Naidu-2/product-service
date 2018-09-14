@@ -114,7 +114,8 @@ public class ProductDeleteHandlerTest {
 
 		productDeletionHandler.processMessage(new I0016Message());
 
-		verify(eventHubService, never()).sendEvent(any(EventMetaData.class), eq(EventEnums.PRODUCT_DELETE_EVENT.value()), eq(ChangeTypeEnums.DELETE));
+		//verify(eventHubService, never()).sendEvent(any(EventMetaData.class), eq(EventEnums.PRODUCT_DELETE_EVENT.value()), eq(ChangeTypeEnums.DELETE));
+		verify(eventHubService, times(1)).sendEvent(any(EventMetaData.class), eq(EventEnums.PRODUCT_DELETE_EVENT.value()), eq(ChangeTypeEnums.DELETE));
 		verify(productRepository, times(1)).findByProductId(PRODUCT.getProductId());
 		verify(productDeletedRepository, times(1)).save(any(ProductDeleted.class));
 		verify(productRepository, never()).delete(PRODUCT.getProductId());

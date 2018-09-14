@@ -46,10 +46,24 @@ public class ProductDeleteEventHandler {
 	private EventIntegrityService eventIntegrityService;
 
 	public void process(final Product product, final Product existingProduct, final EventEnums eventType) {
+        System.out.println("Existing article/product to be processed");
 
 		Map<String, String> changedAttributesMap = new HashMap<>();
 		if (sendDeleteEvents && existingProduct.getBarcodes() != null && existingProduct.getBarcodes().containsKey(ProductEnums.BarcodeType.UPC) && (product.getBarcodes() == null || !product.getBarcodes().containsKey(ProductEnums.BarcodeType.UPC))) {
 			changedAttributesMap.put(UPC, existingProduct.getBarcodes().get(ProductEnums.BarcodeType.UPC));
+            System.out.println("changedAttributesMap size" + changedAttributesMap.size());
+
+            emitDeleteEvent(buildDeleteEvent(product, changedAttributesMap), eventType);
+		}
+	}
+
+	public void process(final Product product, final EventEnums eventType) {
+		System.out.println("Not existing article/product to be processed");
+
+		Map<String,String> changedAttributesMap = new HashMap<>();
+		if (sendDeleteEvents && (product.getBarcodes() == null || !product.getBarcodes().containsKey(ProductEnums.BarcodeType.UPC))) {
+			//changedAttributesMap.put(UPC, ProductEnums.BarcodeType.UPC.toString());
+            System.out.println("changedAttributesMap size" + changedAttributesMap.size());
 			emitDeleteEvent(buildDeleteEvent(product, changedAttributesMap), eventType);
 		}
 	}
@@ -68,7 +82,12 @@ public class ProductDeleteEventHandler {
 		eventMetaData.setChangedAttributes(changedAttributes);
 		eventMetaData.setUrl(generateUri(product));
 		eventMetaData.setEventTrigger(eventTrigger);
-
+		System.out.println("eventMetadata...." + eventMetaData.getUrl());
+        System.out.println("event trigger --getSourceTriggerID.." + eventMetaData.getEventTrigger().getSourceTriggerID());
+        System.out.println("event trigger --getTrigger" + eventMetaData.getEventTrigger().getTrigger());
+        System.out.println("event trigger --getTriggerTimestamp" + eventMetaData.getEventTrigger().getTriggerTimestamp());
+        System.out.println("event trigger --getMessageOffset" + eventMetaData.getEventTrigger().getMessageOffset());
+		System.out.println("eventMetaData.." + eventMetaData.getId() + "event details..." + eventMetaData.getChangedAttributes());
 		return eventMetaData;
 	}
 
