@@ -68,6 +68,10 @@ public class MqMessageHandler {
                 return secondarySizeRepository.findTopByOrderByLastUpdated();
             }
 
+            case FLEXIBLE_ATTRIBUTE: {
+                return null;
+            }
+
             default: {
                 throw new ReferenceDataProcessingException("Unexpected message type: " + messageType);
 
