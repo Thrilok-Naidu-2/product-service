@@ -1,5 +1,5 @@
 {
-  "eventId":"f23e5c6a-d1ad-499d-9485-671f6bbae88d",
+  "eventId":"f23e5c6a-d1ad-499d-9485-671f6bbae88e",
   "eventName":"ProductStatusUpdated",
   "eventType":"UPDATE",
   "eventUrl":"product-service-local.dev.platform.mnscorp.net/api/products/v1/details",

@@ -31,7 +31,6 @@ import java.util.Set;
 import java.util.concurrent.TimeUnit;
 import java.util.stream.Collectors;
 
-import static org.assertj.core.api.Assertions.assertThat;
 import static org.junit.Assert.assertEquals;
 import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
 
@@ -42,6 +41,8 @@ import static org.springframework.boot.test.context.SpringBootTest.WebEnvironmen
 public class MessageProcessingAcceptanceTest {
 
     private static final String FILE_NAME_STATUS_EVENT = "sample-status-event.json";
+
+    private static final String FILE_NAME_SECOND_STATUS_EVENT = "sample-status-event-2.json";
 
     private List<StatusEventEntity> productStatusEventResult =  new ArrayList<>();
 
@@ -73,8 +74,7 @@ public class MessageProcessingAcceptanceTest {
 
     @After
     public void tearDown() {
-        final Set<String> ids = getUniqueProductIdsFromMessages();
-
+        final Set<String> ids = getUniqueEventIdsFromMessages();
         for (String id : ids) {
             statusEventRepository.delete(id);
         }
@@ -93,22 +93,23 @@ public class MessageProcessingAcceptanceTest {
     }
 
     @Test
-    public void shouldAddOneStatusEventEntityFromKafkaMessage() throws InterruptedException, ParseException {
-        addMessageFromFile(FILE_NAME_STATUS_EVENT);
+    public void shouldSetAllMandatoryFieldsToEntityFromKafkaMessage() throws InterruptedException, ParseException {
+        addMessageFromFile(FILE_NAME_SECOND_STATUS_EVENT);
 
         getStatusEventResultsList();
-
-        assertNumberOfRepositoryEntries(1);
+        assertStatusEventData();
 
     }
 
     @Test
-    public void shouldSetAllMandatoryFieldsToEntityFromKafkaMessage() throws InterruptedException, ParseException {
+    public void shouldSetFirstStatusEntityFromKafkaMessage() throws InterruptedException, ParseException {
         addMessageFromFile(FILE_NAME_STATUS_EVENT);
-
         getStatusEventResultsList();
-
         assertStatusEventData();
+
+        addMessageFromFile(FILE_NAME_SECOND_STATUS_EVENT);
+        getStatusEventResultsList();
+        assertFirstStatusEventData();
 
     }
 
@@ -116,22 +117,47 @@ public class MessageProcessingAcceptanceTest {
         productStatusEventResult = statusEventRepository.findAll();
     }
 
-    private void assertNumberOfRepositoryEntries(final int expectedEntries) throws InterruptedException {
-        assertThat(productStatusEventResult.size()).isEqualTo(expectedEntries);
-    }
-
     private void assertStatusEventData() {
-        assertEquals("f23e5c6a-d1ad-499d-9485-671f6bbae88d", productStatusEventResult.get(0).getEventId());
-        assertEquals("000000021200085999", productStatusEventResult.get(0).getProductId());
-        assertEquals("05", productStatusEventResult.get(0).getStatus());
-        assertEquals("ClothingAndHome", productStatusEventResult.get(0).getAssortmentListType());
-        assertEquals(Instant.parse("2017-03-14T13:23:03Z"), productStatusEventResult.get(0).getLastUpdatedSource()) ;
-        assertEquals(Integer.valueOf(0), productStatusEventResult.get(0).getVersion().get(0).getVersion());
-        assertEquals("06478636", productStatusEventResult.get(0).getVersion().get(0).getBarcodes().getUpc().get(0));
+        for (StatusEventEntity productStatusEvent : productStatusEventResult) {
+            if (productStatusEvent.getEventId().equals("g23e5c6a-e1ad-599d-9485-671f6bbae99f")) {
+                assertEquals("g23e5c6a-e1ad-599d-9485-671f6bbae99f", productStatusEvent.getEventId());
+                assertEquals("000000021200085999", productStatusEvent.getProductId());
+                assertEquals("05", productStatusEvent.getStatus());
+                assertEquals("ClothingAndHome", productStatusEvent.getAssortmentListType());
+                assertEquals(Instant.parse("2017-03-13T13:23:03Z"), productStatusEvent.getLastUpdatedSource());
+                assertEquals(Integer.valueOf(0), productStatusEvent.getVersion().get(0).getVersion());
+                assertEquals("06478636", productStatusEvent.getVersion().get(0).getBarcodes().getUpc().get(0));
+                assertEquals(true, productStatusEvent.isFirstStatusEvent());
+            }
+        }
     }
 
-    private Set<String> getUniqueProductIdsFromMessages() {
+    private void assertFirstStatusEventData() {
+        for (StatusEventEntity productStatusEvent : productStatusEventResult) {
+            if (productStatusEvent.getEventId().equals("f23e5c6a-d1ad-499d-9485-671f6bbae88e")) {
+                assertEquals("f23e5c6a-d1ad-499d-9485-671f6bbae88e", productStatusEvent.getEventId());
+                assertEquals("000000021200085999", productStatusEvent.getProductId());
+                assertEquals("05", productStatusEvent.getStatus());
+                assertEquals("ClothingAndHome", productStatusEvent.getAssortmentListType());
+                assertEquals(Instant.parse("2017-03-14T13:23:03Z"), productStatusEvent.getLastUpdatedSource()) ;
+                assertEquals(Integer.valueOf(0), productStatusEvent.getVersion().get(0).getVersion());
+                assertEquals("06478636", productStatusEvent.getVersion().get(0).getBarcodes().getUpc().get(0));
+                assertEquals(false, productStatusEvent.isFirstStatusEvent());
+            } else {
+                assertEquals("g23e5c6a-e1ad-599d-9485-671f6bbae99f", productStatusEvent.getEventId());
+                assertEquals("000000021200085999", productStatusEvent.getProductId());
+                assertEquals("05", productStatusEvent.getStatus());
+                assertEquals("ClothingAndHome", productStatusEvent.getAssortmentListType());
+                assertEquals(Instant.parse("2017-03-13T13:23:03Z"), productStatusEvent.getLastUpdatedSource()) ;
+                assertEquals(Integer.valueOf(0), productStatusEvent.getVersion().get(0).getVersion());
+                assertEquals("06478636", productStatusEvent.getVersion().get(0).getBarcodes().getUpc().get(0));
+                assertEquals(true, productStatusEvent.isFirstStatusEvent());
+            }
+        }
+    }
+
+    private Set<String> getUniqueEventIdsFromMessages() {
         final List<StatusEventEntity> results = statusEventRepository.findAll();
-        return results.stream().map(result -> result.getProductId()).collect(Collectors.toSet());
+        return results.stream().map(result -> result.getEventId()).collect(Collectors.toSet());
     }
 }
