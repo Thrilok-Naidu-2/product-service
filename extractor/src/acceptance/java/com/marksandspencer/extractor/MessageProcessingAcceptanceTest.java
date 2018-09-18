@@ -102,7 +102,11 @@ public class MessageProcessingAcceptanceTest {
 
     private static final String FILE_NAME_PRODUCT_08_STATUS = "sample-product-08-status.xml";
 
+    private static final String FILE_NAME_PRODUCT_08_STATUS_FORNOT = "sample-product-08-status-fornot.xml";
+
     private static final String FILE_NAME_PRODUCT_NO_INTL_ARTICLE_NO = "sample-product-no-intl-article-no.xml";
+
+    private static final String FILE_NAME_PRODUCT_NO_INTL_ARTICLE_NO_STATUS8 = "sample-product-no-intl-article-no-status8.xml";
 
     private static final String FILE_NAME_STATUS_04 = "sample-product-status-04.xml";
 
@@ -324,6 +328,22 @@ public class MessageProcessingAcceptanceTest {
     }
 
     @Test
+    public void shouldDeleteNotAlreadyExistingProductWithStatus08() throws InterruptedException {
+        addMessageFromFile(FILE_NAME_PRODUCT_NO_INTL_ARTICLE_NO_STATUS8);
+        addMessageFromFile(FILE_NAME_PRODUCT);
+
+        processMessagesIntoProducts();
+
+        setDeletedProductsFromMessages();
+
+        assertNumberOfRepositoryDeletions(1);
+        assertNumberOfProductDeletedRepositoryAdditions(1);
+        ProductDeleted productDeleted = deletedProducts.get(0);
+        assertDeletedProductWithoutBarcode(productDeleted, "000000021200085111", DELETED_PRODUCT_MESSAGE_ID, DELETED_PRODUCT_LAST_UPDATE_SOURCE, DELETED_PRODUCT_SOURCE_TRANSACTION_ID, DELETED_PRODUCT_STATUS_1, DELETED_PRODUCT_ASSORTMENT_TYPE);
+    }
+
+
+    @Test
     public void shouldAddProductWithoutIntlArticleNo() throws InterruptedException {
         addMessageFromFile(FILE_NAME_PRODUCT_NO_INTL_ARTICLE_NO);
 
@@ -347,6 +367,7 @@ public class MessageProcessingAcceptanceTest {
 
     @Test
     public void shouldHandleExistingProductAndIncomingArticleMissingUPC() throws InterruptedException {
+
         addMessageFromFile(FILE_NAME_PRODUCT_NO_INTL_ARTICLE_NO);
         addMessageFromFile(FILE_NAME_PRODUCT_NO_INTL_ARTICLE_NO);
 
@@ -355,6 +376,20 @@ public class MessageProcessingAcceptanceTest {
 
         assertNumberOfRepositoryUpdates(1);
         assertNumberOfProductDeletedRepositoryAdditions(0);
+    }
+
+    @Test
+    public void shouldHandleNotExistingProductAndIncomingArticleMissingUPC() throws InterruptedException {
+
+        addMessageFromFile(FILE_NAME_PRODUCT_NO_INTL_ARTICLE_NO_STATUS8);
+        addMessageFromFile(FILE_NAME_PRODUCT);
+        System.out.println("messages from xml " + messages.toString());
+        System.out.println("messages size " + messages.size());
+        processMessagesIntoProducts();
+        setDeletedProductsFromMessages();
+
+        assertNumberOfRepositoryUpdates(1);
+        assertNumberOfProductDeletedRepositoryAdditions(1);
 
     }
 
@@ -815,6 +850,17 @@ public class MessageProcessingAcceptanceTest {
         assertEquals(barcode, productDeleted.getVersion().get(0).getBarcodes().getUpc().get(0));
 
     }
+
+    private void assertDeletedProductWithoutBarcode(ProductDeleted productDeleted, String productId, String messageId, Instant lastUpdateSource, String sourceTransactionId, String status, String assortmentType) {
+        assertEquals(productId, productDeleted.getProductId());
+        assertEquals(messageId, productDeleted.getMessageId());
+        assertEquals(lastUpdateSource, productDeleted.getLastUpdatedSource());
+        assertEquals(sourceTransactionId, productDeleted.getSourceTransactionId());
+        assertEquals(status, productDeleted.getStatus());
+        assertEquals(assortmentType, productDeleted.getAssortmentListType().value());
+
+    }
+
 
     private void givenEventsHaveBeenSentBefore(final boolean arePreviouslySentEvents) {
         when(eventIntegrityService.getEventHistory(any())).thenReturn(EVENT_HISTORY);

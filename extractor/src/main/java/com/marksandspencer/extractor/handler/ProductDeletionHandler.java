@@ -112,7 +112,7 @@ public class ProductDeletionHandler {
 
             logger.warn("Existing Product with ID: " + product.getProductId() + " is not found for deletion");
 
-            /**emit deleted events with no existing article and the article has status of 08 **/
+            /**emit deleted events for not existing article and the article has status of 08 **/
             if (sendEvents) {
                 productDeleteEventHandler.process(product, EventEnums.PRODUCT_DELETE_EVENT);
             }

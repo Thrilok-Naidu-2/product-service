@@ -10,6 +10,7 @@ import java.time.Instant;
 import java.util.HashMap;
 import java.util.Map;
 
+import static junit.framework.Assert.assertNull;
 import static junit.framework.TestCase.assertEquals;
 import static junit.framework.TestCase.assertNotNull;
 import static org.junit.Assert.assertTrue;
@@ -46,6 +47,17 @@ public class ProductDeleteEventHandlerTest {
         final EventMetaData eventMetaData = productDeleteEventHandler.buildDeleteEvent(buildProduct(), changedAttributes);
         assertNotNull(eventMetaData.getId());
         assertNotNull(eventMetaData.getChangedAttributes());
+        assertNotNull(eventMetaData.getUrl());
+        assertNotNull(eventMetaData.getEventTrigger());
+    }
+
+    @Test
+    public void testHandlerIfEventDoesNotHaveChangedAttributesWhenProductDoesNotHaveBarcodeAndExistingArticle() throws Exception {
+        Map<String, String> changedAttributes = new HashMap();
+        ReflectionTestUtils.setField(productDeleteEventHandler, BASE_URL, URL);
+        final EventMetaData eventMetaData = productDeleteEventHandler.buildDeleteEvent(buildProduct(), changedAttributes);
+        assertNotNull(eventMetaData.getId());
+        assertTrue(changedAttributes.isEmpty());
         assertNotNull(eventMetaData.getUrl());
         assertNotNull(eventMetaData.getEventTrigger());
     }
