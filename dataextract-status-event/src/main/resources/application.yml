@@ -91,7 +91,7 @@ spring:
       username: botman
       database: stage-es-0001
       authentication-database: admin
-      collectionName: StatusEventEntity_v1
+      collectionName: StatusEventEntity_v2
 
 processing:
   statusEventExtract:
@@ -139,7 +139,7 @@ spring:
       username: botman
       database: prod-es-0001
       authentication-database: admin
-      collectionName: StatusEventEntity_v1
+      collectionName: StatusEventEntity_v2
 
 processing:
   statusEventExtract:
