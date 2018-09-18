@@ -26,10 +26,14 @@ public class DataExtractStatusHelper {
         return dataExtractStatusRepository.findByExtractName(extractName);
     }
 
+    public DataExtractStatus getDataExtractStatusByRequestUrl(final String extractUrl) {
+        return dataExtractStatusRepository.findByExtractNameAndExtractUrl(extractName , extractUrl );
+    }
+
     public DataExtractStatus setExtractionStatus(ExtractStatus status) {
         DataExtractStatus dataExtractStatus = getDataExtractStatus();
         if (dataExtractStatus == null) {
-            dataExtractStatus = new DataExtractStatus(extractName, null, null);
+            dataExtractStatus = new DataExtractStatus(extractName, null, null, null);
         }
         dataExtractStatus.setExtractStatus(status);
         dataExtractStatus.setExtractTime(dataExtractTimeUtils.getCurrentTime());
@@ -73,5 +77,17 @@ public class DataExtractStatusHelper {
 
     public String getExtractName() {
         return extractName;
+    }
+
+    public DataExtractStatus setExtractionStatusByUrl(final ExtractStatus status, final String urlCheck) {
+        DataExtractStatus dataExtractStatus = getDataExtractStatusByRequestUrl(urlCheck);
+        if (dataExtractStatus == null) {
+            dataExtractStatus = new DataExtractStatus(extractName, null, null, urlCheck);
+        }
+        dataExtractStatus.setExtractStatus(status);
+        dataExtractStatus.setExtractTime(dataExtractTimeUtils.getCurrentTime());
+        dataExtractStatusRepository.save(dataExtractStatus);
+
+        return dataExtractStatus;
     }
 }

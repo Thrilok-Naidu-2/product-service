@@ -26,7 +26,7 @@ public class ChunkExtractor<T> {
 
 	public void extractChunk(Pageable chunkRequest, ConcurrentHashMap<Pageable, String> chunksWithExtractFiles, final String status) {
 		try {
-			Page<T> pagedChunk = dataExtractQueries.findAllByMatchSortGroup(chunkRequest, status);
+			Page<T> pagedChunk = dataExtractQueries.findAll(chunkRequest, status);
 
 			List<T> elements = pagedChunk.getContent();
 

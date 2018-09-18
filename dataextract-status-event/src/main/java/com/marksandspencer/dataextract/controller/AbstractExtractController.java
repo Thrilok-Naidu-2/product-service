@@ -1,5 +1,6 @@
 package com.marksandspencer.dataextract.controller;
 
+import com.marksandspencer.dataextract.domain.StatusEventRequest;
 import com.marksandspencer.dataextract.domain.response.DataExtractResponse;
 import com.marksandspencer.dataextract.domain.status.DataExtractStatus;
 import com.marksandspencer.dataextract.service.DataExtractService;
@@ -9,6 +10,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 
+import javax.servlet.http.HttpServletRequest;
 import java.util.UUID;
 
 public abstract class AbstractExtractController {
@@ -26,11 +28,11 @@ public abstract class AbstractExtractController {
         this.responseBuilder = responseBuilder;
     }
 
-    protected ResponseEntity<DataExtractResponse> getDataExtract(final String status)  {
-        DataExtractStatus dataExtractStatus = dataExtractService.extractData(status);
+    protected ResponseEntity<DataExtractResponse> getDataExtract(final String status, final HttpServletRequest request)  {
+        final StatusEventRequest statusEventRequest = new StatusEventRequest(status, getRequestUrl(request));
+        DataExtractStatus dataExtractStatus = dataExtractService.extractDataByStatus(statusEventRequest);
         DataExtractResponse response = responseBuilder.createResponse(dataExtractStatus);
         HttpStatus statusCode = responseBuilder.selectStatusCode(dataExtractStatus);
-
         return new ResponseEntity<>(response, statusCode);
     }
 
@@ -41,6 +43,10 @@ public abstract class AbstractExtractController {
         DataExtractResponse dataExtractResponse = responseBuilder.createErrorResponse(ERROR_MESSAGE_HEAD + uuid);
 
         return new ResponseEntity<>(dataExtractResponse, HttpStatus.INTERNAL_SERVER_ERROR);
+    }
+
+    private String getRequestUrl(final HttpServletRequest request) {
+        return request.getQueryString() != null ? request.getRequestURI() + "?" + request.getQueryString() : request.getRequestURI();
     }
 
 }

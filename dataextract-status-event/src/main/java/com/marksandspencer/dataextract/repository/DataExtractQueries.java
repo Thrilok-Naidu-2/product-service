@@ -7,5 +7,5 @@ public interface DataExtractQueries<T> {
 
 	long count(String status);
 
-	Page<T> findAllByMatchSortGroup(Pageable pageable, String status);
+	Page<T> findAll(Pageable pageable, String status);
 }

@@ -2,6 +2,7 @@ package com.marksandspencer.dataextract.controller;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.marksandspencer.dataextract.domain.StatusEventRequest;
 import com.marksandspencer.dataextract.domain.response.DataExtractResponse;
 import com.marksandspencer.dataextract.domain.response.ErrorResponse;
 import com.marksandspencer.dataextract.domain.response.OngoingResponse;
@@ -11,6 +12,7 @@ import org.junit.Before;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.mockito.ArgumentCaptor;
+import org.mockito.Matchers;
 import org.mockito.Mock;
 import org.mockito.runners.MockitoJUnitRunner;
 import org.springframework.http.HttpStatus;
@@ -48,6 +50,8 @@ public abstract class AbstractExtractControllerTest {
 
 	protected static final String STATUS = "05";
 
+	protected static final StatusEventRequest STATUS_EVENT_REQUEST = new StatusEventRequest(STATUS, "/api/products/v1/dataextract/status/05");
+
 	protected static final OngoingResponse DUMMY_RESPONSE = new OngoingResponse(STARTED, SAS_TEST_URL, SAS_TEST_ZIP_URL, CURRENT_TIME, EXPECTED_AT);
 
 	protected static final ErrorResponse ERROR_RESPONSE = new ErrorResponse(TEST_EXCEPTION_MESSAGE);
@@ -74,9 +78,9 @@ public abstract class AbstractExtractControllerTest {
 
 	@Test
 	public void shouldReturnResponseBasedOnStatus() throws Exception {
-		when(dataExtractService.extractData(STATUS)).thenReturn(dataExtractStatus);
-		when(responseBuilder.createResponse(dataExtractStatus)).thenReturn(DUMMY_RESPONSE);
-		when(responseBuilder.selectStatusCode(dataExtractStatus)).thenReturn(ANY_STATUS_CODE);
+		when(dataExtractService.extractDataByStatus(Matchers.any(StatusEventRequest.class))).thenReturn(dataExtractStatus);
+		when(responseBuilder.createResponse(Matchers.any(DataExtractStatus.class))).thenReturn(DUMMY_RESPONSE);
+		when(responseBuilder.selectStatusCode(Matchers.any(DataExtractStatus.class))).thenReturn(ANY_STATUS_CODE);
 
 		mockMvc
 				.perform(get(getPath()))
@@ -87,7 +91,7 @@ public abstract class AbstractExtractControllerTest {
 	@Test
 	public void shouldReturnErrorMessageForException() throws Exception {
 		Throwable throwable = new NullPointerException(TEST_EXCEPTION_MESSAGE);
-		when(dataExtractService.extractData(STATUS)).thenThrow(throwable);
+		when(dataExtractService.extractDataByStatus(STATUS_EVENT_REQUEST)).thenThrow(throwable);
 		when(responseBuilder.createErrorResponse(anyString())).thenReturn(ERROR_RESPONSE);
 
 		mockMvc
@@ -99,7 +103,6 @@ public abstract class AbstractExtractControllerTest {
 		verify(responseBuilder).createErrorResponse(argument.capture());
 		String message = argument.getValue();
 		assertThat(message, startsWith(AbstractExtractController.ERROR_MESSAGE_HEAD));
-		//TODO: validate UUID
 	}
 
 	protected String asJson(DataExtractResponse response) throws JsonProcessingException {
