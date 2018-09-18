@@ -1,0 +1,123 @@
+package com.marksandspencer.extractor.handler;
+
+import com.marksandspencer.extractor.domain.mq.I0022Message;
+import com.marksandspencer.extractor.domain.persistence.referencedata.ColourGroup;
+import com.marksandspencer.extractor.domain.persistence.referencedata.ReferenceDataType;
+import com.marksandspencer.extractor.parser.referencedata.I0022MessageUtils;
+import com.marksandspencer.extractor.repository.referencedata.ColourRepository;
+import com.marksandspencer.extractor.repository.referencedata.PrimarySizeRepository;
+import com.marksandspencer.extractor.repository.referencedata.SecondarySizeRepository;
+import org.junit.Before;
+import org.junit.Test;
+import org.junit.runner.RunWith;
+import org.mockito.Mock;
+import org.mockito.runners.MockitoJUnitRunner;
+
+import java.time.Instant;
+
+import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertTrue;
+import static org.junit.Assert.assertNull;
+import static org.mockito.Mockito.when;
+import static org.mockito.Mockito.times;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.mock;
+
+
+@RunWith(MockitoJUnitRunner.class)
+public class MqMessageHandlerTest {
+
+    @Mock
+    private I0022MessageUtils i0022MessageUtils;
+
+    @Mock
+    private ColourRepository colourRepository;
+
+    @Mock
+    private PrimarySizeRepository primarySizeRepository;
+
+    @Mock
+    private SecondarySizeRepository secondarySizeRepository;
+
+    @Mock
+    private I0022Message i0022Message;
+
+    private MqMessageHandler mqMessageHandler;
+
+    private static final Instant TIME_1 = Instant.parse("2018-09-01T10:00:00.00Z");
+
+    private static final Instant TIME_2 = Instant.parse("2018-09-01T09:00:00.00Z");
+
+    @Before
+    public void setup() {
+        mqMessageHandler = new MqMessageHandler(i0022MessageUtils, colourRepository, primarySizeRepository, secondarySizeRepository);
+    }
+
+    @Test
+    public void shouldReturnTrueForLatestMessage() {
+        when(i0022MessageUtils.getReferenceDataType(i0022Message)).thenReturn(ReferenceDataType.COLOUR);
+        when(i0022MessageUtils.getMessageTimestamp(i0022Message)).thenReturn(TIME_1);
+        final ColourGroup colourGroup = mock(ColourGroup.class);
+        when(colourGroup.getLastUpdatedSource()).thenReturn(TIME_2);
+        when(colourRepository.findTopByOrderByLastUpdated()).thenReturn(colourGroup);
+
+        assertTrue(mqMessageHandler.shouldProcess(i0022Message));
+    }
+
+    @Test
+    public void shouldNotReturnTrueForOldMessage() {
+        when(i0022MessageUtils.getReferenceDataType(i0022Message)).thenReturn(ReferenceDataType.COLOUR);
+        when(i0022MessageUtils.getMessageTimestamp(i0022Message)).thenReturn(TIME_2);
+        final ColourGroup colourGroup = mock(ColourGroup.class);
+        when(colourGroup.getLastUpdatedSource()).thenReturn(TIME_1);
+        when(colourRepository.findTopByOrderByLastUpdated()).thenReturn(colourGroup);
+
+        assertFalse(mqMessageHandler.shouldProcess(i0022Message));
+    }
+
+    @Test
+    public void shouldReturnTrueWhenDatabaseRecordIsNull() {
+        when(i0022MessageUtils.getReferenceDataType(i0022Message)).thenReturn(ReferenceDataType.COLOUR);
+        when(i0022MessageUtils.getMessageTimestamp(i0022Message)).thenReturn(TIME_1);
+        when(colourRepository.findTopByOrderByLastUpdated()).thenReturn(null);
+
+        assertTrue(mqMessageHandler.shouldProcess(i0022Message));
+    }
+
+    @Test
+    public void shouldChooseColourRepository() {
+        when(i0022MessageUtils.getReferenceDataType(i0022Message)).thenReturn(ReferenceDataType.COLOUR);
+        mqMessageHandler.getDatabaseRecord(i0022Message);
+
+        verify(colourRepository, times(1)).findTopByOrderByLastUpdated();
+    }
+
+    @Test
+    public void shouldChoosePrimarySizeRepository() {
+        when(i0022MessageUtils.getReferenceDataType(i0022Message)).thenReturn(ReferenceDataType.PRIMARY_SIZE);
+        mqMessageHandler.getDatabaseRecord(i0022Message);
+
+        verify(primarySizeRepository, times(1)).findTopByOrderByLastUpdated();
+    }
+
+    @Test
+    public void shouldChooseSecondarySizeRepository() {
+        when(i0022MessageUtils.getReferenceDataType(i0022Message)).thenReturn(ReferenceDataType.SECONDARY_SIZE);
+        mqMessageHandler.getDatabaseRecord(i0022Message);
+
+        verify(secondarySizeRepository, times(1)).findTopByOrderByLastUpdated();
+    }
+
+    @Test
+    public void shouldReturnNullForFlexibleAttribute() {
+        when(i0022MessageUtils.getReferenceDataType(i0022Message)).thenReturn(ReferenceDataType.FLEXIBLE_ATTRIBUTE);
+        assertNull(mqMessageHandler.getDatabaseRecord(i0022Message));
+    }
+
+    @Test(expected = Exception.class)
+    public void propagatesException() {
+        when(i0022MessageUtils.getReferenceDataType(i0022Message)).thenReturn(null);
+        mqMessageHandler.getDatabaseRecord(i0022Message);
+    }
+
+}

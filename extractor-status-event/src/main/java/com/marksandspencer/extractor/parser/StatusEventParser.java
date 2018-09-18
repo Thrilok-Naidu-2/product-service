@@ -22,6 +22,7 @@ public class StatusEventParser {
             statusEventEntity.setVersion(eventMessage.getVersion());
             statusEventEntity.setLastUpdatedSource(eventMessage.getLastUpdatedSource());
             statusEventEntity.setEventTime(productStatusEvent.getEventTime());
+            statusEventEntity.setFirstStatusEvent(false);
             return statusEventEntity;
         } catch (Exception e) {
             logger.error("Event could not be parsed to entity", e);

@@ -49,6 +49,10 @@ public class StatusEventEntity {
     @Indexed(name = "lastUpdatedSource_1")
     private Instant lastUpdatedSource;
 
+    @JsonProperty
+    @Indexed(name = "firstStatusEvent_1")
+    private Boolean firstStatusEvent;
+
     public String getEventId() {
         return eventId;
     }
@@ -105,6 +109,14 @@ public class StatusEventEntity {
         this.lastUpdatedSource = lastUpdatedSource;
     }
 
+    public Boolean isFirstStatusEvent() {
+        return firstStatusEvent;
+    }
+
+    public void setFirstStatusEvent(Boolean firstStatusEvent) {
+        this.firstStatusEvent = firstStatusEvent;
+    }
+
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;
@@ -121,6 +133,7 @@ public class StatusEventEntity {
                 .append(version, that.version)
                 .append(eventTime, that.eventTime)
                 .append(lastUpdatedSource, that.lastUpdatedSource)
+                .append(firstStatusEvent, that.firstStatusEvent)
                 .isEquals();
     }
 
@@ -134,6 +147,7 @@ public class StatusEventEntity {
                 .append(version)
                 .append(eventTime)
                 .append(lastUpdatedSource)
+                .append(firstStatusEvent)
                 .toHashCode();
     }
 
@@ -147,6 +161,7 @@ public class StatusEventEntity {
                 .append("version", version)
                 .append("eventTime", eventTime)
                 .append("lastUpdatedSource", lastUpdatedSource)
+                .append("firstStatusEvent", firstStatusEvent)
                 .toString();
     }
 }
