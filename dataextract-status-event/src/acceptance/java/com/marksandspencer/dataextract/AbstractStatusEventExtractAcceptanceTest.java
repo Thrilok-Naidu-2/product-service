@@ -340,6 +340,7 @@ public abstract class AbstractStatusEventExtractAcceptanceTest {
         ProductStatusEvent testProduct = StatusEventFactory.getDefaultProduct();
         testProduct.setProductId(id);
         testProduct.setAssortmentListType(type);
+        testProduct.setFirstStatusEvent(true);
         productRepository.save(testProduct);
         return testProduct;
     }
