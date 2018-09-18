@@ -50,6 +50,7 @@ public class StatusEventEntity {
     private Instant lastUpdatedSource;
 
     @JsonProperty
+    @Indexed(name = "firstStatusEvent_1")
     private Boolean firstStatusEvent;
 
     public String getEventId() {
