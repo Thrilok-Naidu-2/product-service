@@ -190,7 +190,7 @@ spring:
       username: botman
       database: stage-es-0001
       authentication-database: admin
-      collectionName: Product_v3_08
+      collectionName: Product_v3_09
       productDeletedCollectionName: ProductDeleted_02
 
 processing:
