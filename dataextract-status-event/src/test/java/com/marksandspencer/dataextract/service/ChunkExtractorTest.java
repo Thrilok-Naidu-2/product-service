@@ -47,7 +47,7 @@ public class ChunkExtractorTest {
 
 	@Test
 	public void extractChunk_success() throws IOException {
-		when(dataExtractQueries.findAllByMatchSortGroup(chunkRequest, STATUS)).thenReturn(dataChunk);
+		when(dataExtractQueries.findAll(chunkRequest, STATUS)).thenReturn(dataChunk);
 		when(dataChunk.getContent()).thenReturn(dataList);
 		when(dataExtractUtils.createJsonFile(dataList)).thenReturn(JSON_EXTRACT_FILE_PATH);
 
@@ -59,7 +59,7 @@ public class ChunkExtractorTest {
 
 	@Test(expected = RuntimeExceptionWrapper.class)
 	public void extractChunk_throwsRuntimeExceptionForCheckedExceptions() throws IOException {
-		when(dataExtractQueries.findAllByMatchSortGroup(chunkRequest, STATUS)).thenReturn(dataChunk);
+		when(dataExtractQueries.findAll(chunkRequest, STATUS)).thenReturn(dataChunk);
 		when(dataChunk.getContent()).thenReturn(dataList);
 		when(dataExtractUtils.createJsonFile(dataList)).thenThrow(new IOException("Test"));
 
