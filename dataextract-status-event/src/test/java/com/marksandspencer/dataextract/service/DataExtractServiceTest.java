@@ -56,7 +56,7 @@ public class DataExtractServiceTest {
 
         final InOrder inOrder = inOrder(statusHelper, asyncExtractor);
         inOrder.verify(statusHelper).setExtractionStatusByUrl(STARTED, DATAEXTRACT_STATUS_URL);
-        inOrder.verify(asyncExtractor).startDataExtractAsync(STATUS);
+        inOrder.verify(asyncExtractor).startDataExtractAsync(STATUS_EVENT_REQUEST);
 
         assertEquals(newDataExtractStatus, returnedStatus);
     }
@@ -75,7 +75,7 @@ public class DataExtractServiceTest {
         assertEquals(expectedStatus, returnedStatus);
 
         verify(statusHelper, never()).setExtractionStatus(STARTED);
-        verify(asyncExtractor, never()).startDataExtractAsync(STATUS);
+        verify(asyncExtractor, never()).startDataExtractAsync(STATUS_EVENT_REQUEST);
     }
 
     @Test
@@ -93,7 +93,7 @@ public class DataExtractServiceTest {
         assertEquals(expectedStatus, returnedStatus);
 
         verify(statusHelper, never()).setExtractionStatus(STARTED);
-        verify(asyncExtractor, never()).startDataExtractAsync(STATUS);
+        verify(asyncExtractor, never()).startDataExtractAsync(STATUS_EVENT_REQUEST);
 
     }
 

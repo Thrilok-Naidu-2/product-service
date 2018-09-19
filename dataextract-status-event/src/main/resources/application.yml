@@ -21,7 +21,7 @@ spring:
       write-dates-as-timestamps: false
 logging:
   level.root: ERROR
-logging.level.com.marksandspencer: INFO
+logging.level.com.marksandspencer: DEBUG
 
 processing:
   statusEventExtract:

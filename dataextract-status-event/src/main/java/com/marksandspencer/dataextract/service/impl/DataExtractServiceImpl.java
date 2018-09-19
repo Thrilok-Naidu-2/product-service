@@ -34,7 +34,7 @@ public class DataExtractServiceImpl implements DataExtractService {
 
     private DataExtractStatus startDataExtract(final StatusEventRequest statusEventRequest) {
         final DataExtractStatus dataExtractStatus = statusHelper.setExtractionStatusByUrl(STARTED, statusEventRequest.getUrl());
-        asyncExtractor.startDataExtractAsync(statusEventRequest.getStatus());
+        asyncExtractor.startDataExtractAsync(statusEventRequest);
 
         return dataExtractStatus;
     }
