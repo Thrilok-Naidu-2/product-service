@@ -91,7 +91,7 @@ processing:
     maxAttempts: 3
     waitBetweenAttemptsMs: 3000
     deleteTempFiles: true
-    queryTimeInMonths: 3
+    queryTimeInDays: 14
     testMode:
       enabled: false
       #The following parameters take effect only if testMode is enabled
