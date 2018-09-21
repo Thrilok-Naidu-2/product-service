@@ -102,11 +102,7 @@ public class MessageProcessingAcceptanceTest {
 
     private static final String FILE_NAME_PRODUCT_08_STATUS = "sample-product-08-status.xml";
 
-    private static final String FILE_NAME_PRODUCT_08_STATUS_FORNOT = "sample-product-08-status-fornot.xml";
-
     private static final String FILE_NAME_PRODUCT_NO_INTL_ARTICLE_NO = "sample-product-no-intl-article-no.xml";
-
-    private static final String FILE_NAME_PRODUCT_NO_INTL_ARTICLE_NO_STATUS8 = "sample-product-no-intl-article-no-status8.xml";
 
     private static final String FILE_NAME_STATUS_04 = "sample-product-status-04.xml";
 
@@ -329,8 +325,7 @@ public class MessageProcessingAcceptanceTest {
 
     @Test
     public void shouldDeleteNotAlreadyExistingProductWithStatus08() throws InterruptedException {
-        addMessageFromFile(FILE_NAME_PRODUCT_NO_INTL_ARTICLE_NO_STATUS8);
-        addMessageFromFile(FILE_NAME_PRODUCT);
+        addMessageFromFile(FILE_NAME_PRODUCT_08_STATUS);
 
         processMessagesIntoProducts();
 
@@ -339,7 +334,7 @@ public class MessageProcessingAcceptanceTest {
         assertNumberOfRepositoryDeletions(1);
         assertNumberOfProductDeletedRepositoryAdditions(1);
         ProductDeleted productDeleted = deletedProducts.get(0);
-        assertDeletedProductWithoutBarcode(productDeleted, "000000021200085111", DELETED_PRODUCT_MESSAGE_ID, DELETED_PRODUCT_LAST_UPDATE_SOURCE, DELETED_PRODUCT_SOURCE_TRANSACTION_ID, DELETED_PRODUCT_STATUS_1, DELETED_PRODUCT_ASSORTMENT_TYPE);
+        assertDeletedProductWithoutBarcode(productDeleted, DELETED_PRODUCT_ID, DELETED_PRODUCT_MESSAGE_ID, DELETED_PRODUCT_LAST_UPDATE_SOURCE, DELETED_PRODUCT_SOURCE_TRANSACTION_ID, DELETED_PRODUCT_STATUS_1, DELETED_PRODUCT_ASSORTMENT_TYPE);
     }
 
 
@@ -376,21 +371,6 @@ public class MessageProcessingAcceptanceTest {
 
         assertNumberOfRepositoryUpdates(1);
         assertNumberOfProductDeletedRepositoryAdditions(0);
-    }
-
-    @Test
-    public void shouldHandleNotExistingProductAndIncomingArticleMissingUPC() throws InterruptedException {
-
-        addMessageFromFile(FILE_NAME_PRODUCT_NO_INTL_ARTICLE_NO_STATUS8);
-        addMessageFromFile(FILE_NAME_PRODUCT);
-        System.out.println("messages from xml " + messages.toString());
-        System.out.println("messages size " + messages.size());
-        processMessagesIntoProducts();
-        setDeletedProductsFromMessages();
-
-        assertNumberOfRepositoryUpdates(1);
-        assertNumberOfProductDeletedRepositoryAdditions(1);
-
     }
 
     @Test
@@ -465,6 +445,21 @@ public class MessageProcessingAcceptanceTest {
         givenEventsHaveBeenSentBefore(false);
 
         addMessageFromFile(FILE_NAME_PRODUCT);
+        addMessageFromFile(FILE_NAME_PRODUCT_08_STATUS);
+
+        processMessagesIntoProducts();
+
+        try {
+            verify(eventHubService).sendEvent(any(EventMetaData.class), eq(EventEnums.PRODUCT_DELETE_EVENT.value()), eq(ChangeTypeEnums.DELETE));
+        } catch (Exception e) {
+            fail(EVENT_HUB_EXCEPTION_MESSAGE);
+        }
+    }
+
+    @Test
+    public void shouldSendDeleteEventForNotExistingArticleWithStatus8() throws InterruptedException {
+        givenEventsHaveBeenSentBefore(false);
+
         addMessageFromFile(FILE_NAME_PRODUCT_08_STATUS);
 
         processMessagesIntoProducts();

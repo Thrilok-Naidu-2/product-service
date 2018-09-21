@@ -94,6 +94,7 @@ public class ProductDeleteEventHandler {
 		final EventHistory eventTypeHistory = eventIntegrityService.getEventHistory(eventType);
 		if (eventIntegrityService.isEventToSend(eventMetaData, changeType, eventTypeHistory)) {
 			eventHubService.sendEvent(eventMetaData, eventType, changeType);
+			logger.info("ProductDeleted event has been emitted to event hub successfully");
 			eventIntegrityService.updateEventHistory(eventMetaData, eventType, eventTypeHistory, changeType);
 		} else {
 			logger.info("Not sending event as it is a duplicate");
