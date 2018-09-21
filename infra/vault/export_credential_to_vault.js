@@ -36,11 +36,16 @@ function performRequest(endpoint, method, data,head, success) {
     res.on('data', function(data) {
       responseString += data;
     });
+
     res.on('end', function() {
         if(responseString.length > 0){
             var responseObject = JSON.parse(responseString);
             success(responseObject);
       }
+    });
+
+    res.on('error', function(e) {
+         console.error(e);
     });
   });
   req.write(dataString);
@@ -58,6 +63,7 @@ function login() {
         return;
     }
     checkAndPushCredToVault();
+
   });
 }
 
@@ -73,17 +79,21 @@ function checkAndPushCredToVault(){
                     var input = d.toString().trim();
                     process.stdin.destroy();
                    if(input == "Y" || input == "y"){
-                        console.log(" Updating secret !");
+                        console.log("Updating secret !");
                         pushCredToVault()
                     }
                     else{
-                        console.log(" Aborting udpate !");
+                        console.log("Aborting udpate !");
                         return;
                     }
                   });
             }
+            else{
+                pushCredToVault();
+            }
         }
         catch(err){
+            pushCredToVault();
             return;
         }
       });
@@ -95,8 +105,9 @@ function pushCredToVault() {
      body = transformToValuesFileFormat(body);
      postBody = {"value":body};
      performRequest(baseURI + vaultSecret , 'POST', postBody , header, function(data) {
-            console.log("Exported "+ fileName +" to vault secret  "+vaultSecret);
-        });
+        console.log("Exported "+ fileName +" to vault secret "+vaultSecret);
+     });
+     console.log("Exported "+ fileName +" to vault secret "+vaultSecret);
 }
 
 function readFile(credentialFile){
