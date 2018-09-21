@@ -10,6 +10,9 @@ import com.marksandspencer.utils.json.serializer.CustomInstantIsoSerializer;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 import org.apache.commons.lang3.builder.ToStringBuilder;
+import org.springframework.data.annotation.Id;
+import org.springframework.data.mongodb.core.index.Indexed;
+import org.springframework.data.mongodb.core.mapping.Document;
 
 import java.time.Instant;
 import java.util.List;
@@ -21,8 +24,10 @@ import java.util.List;
 				"eventUrl",
 				"eventTime",
 				"eventMessages"})
+@Document(collection = "FailedProductStatusEvents")
 public class ProductStatusEvent implements Event {
 
+	@Id
 	private String eventId;
 
 	private String eventName;

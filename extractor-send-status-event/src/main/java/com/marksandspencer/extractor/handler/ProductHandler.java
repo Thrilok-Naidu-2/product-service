@@ -2,6 +2,7 @@ package com.marksandspencer.extractor.handler;
 
 import com.marksandspencer.extractor.domain.kafka.I0016Message;
 import com.marksandspencer.extractor.domain.persistence.Product;
+import com.marksandspencer.extractor.exception.EventMessageHandlerException;
 import com.marksandspencer.extractor.handler.event.ProductStatusEventHandler;
 import com.marksandspencer.extractor.logging.ProductLoggingConstants;
 import com.marksandspencer.extractor.parser.I0016Parser;
@@ -59,7 +60,6 @@ public class ProductHandler {
 			if (sendKafkaEvents) {
 				productStatusEventHandler.process(product);
 			}
-
 		} finally {
 			MDC.remove(ProductLoggingConstants.LOGGING_FIELD_PRODUCTID);
 		}
