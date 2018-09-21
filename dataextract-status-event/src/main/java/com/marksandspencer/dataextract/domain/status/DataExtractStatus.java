@@ -10,10 +10,11 @@ import java.time.Instant;
 @Document(collection = "DataExtractStatus")
 public class DataExtractStatus {
 
-    public DataExtractStatus(final String extractName, final Instant extractTime, final ExtractStatus extractStatus) {
+    public DataExtractStatus(final String extractName, final Instant extractTime, final ExtractStatus extractStatus, final String extractUrl) {
         this.extractName = extractName;
         this.extractTime = extractTime;
         this.extractStatus = extractStatus;
+        this.extractUrl = extractUrl;
     }
 
     @Id
@@ -24,6 +25,8 @@ public class DataExtractStatus {
     private Instant extractTime;
 
     private ExtractStatus extractStatus;
+
+    private String extractUrl;
 
     public String getId() {
         return id;
@@ -57,6 +60,14 @@ public class DataExtractStatus {
         this.extractStatus = extractStatus;
     }
 
+    public String getExtractUrl() {
+        return extractUrl;
+    }
+
+    public void setExtractUrl(String extractUrl) {
+        this.extractUrl = extractUrl;
+    }
+
     @Override
     public boolean equals(final Object o) {
         if (this == o) return true;
@@ -70,6 +81,7 @@ public class DataExtractStatus {
                 .append(extractName, that.extractName)
                 .append(extractTime, that.extractTime)
                 .append(extractStatus, that.extractStatus)
+                .append(extractUrl, that.extractUrl)
                 .isEquals();
     }
 
@@ -80,6 +92,7 @@ public class DataExtractStatus {
                 .append(extractName)
                 .append(extractTime)
                 .append(extractStatus)
+                .append(extractUrl)
                 .toHashCode();
     }
 
@@ -90,6 +103,7 @@ public class DataExtractStatus {
                 + ", extractName='" + extractName + '\''
                 + ", extractTime=" + extractTime
                 + ", extractStatus='" + extractStatus + '\''
+                + ", extractUrl='" + extractUrl + '\''
                 + '}';
     }
 }

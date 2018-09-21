@@ -91,7 +91,7 @@ processing:
     maxAttempts: 3
     waitBetweenAttemptsMs: 3000
     deleteTempFiles: true
-    queryTimeInMonths: 3
+    queryTimeInDays: 14
     testMode:
       enabled: false
       #The following parameters take effect only if testMode is enabled
@@ -190,7 +190,7 @@ spring:
       username: botman
       database: stage-es-0001
       authentication-database: admin
-      collectionName: Product_v3_08
+      collectionName: Product_v3_09
       productDeletedCollectionName: ProductDeleted_02
 
 processing:
