@@ -248,7 +248,7 @@ public class I0016UpdateParserTest {
 	}
 
 	@Test
-	public void checkOutletIsYFrom2String() {
+	public void checkOutletIsYlFrom2String() {
 		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
 		sapMessage.getPayload().getArticleHeader().getArticles().get(0).setaRMethodOutlets("02");
 		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
@@ -485,6 +485,19 @@ public class I0016UpdateParserTest {
 		assertTrue("This is Till Desc".equals(resultProductList.get(0).getProductDescriptions().get(1).getTextDesc()));
 		assertTrue("TILL".equals(resultProductList.get(0).getProductDescriptions().get(1).getTextDescType().toString()));
 		assertTrue(LANGUAGE_FR.equals(resultProductList.get(0).getProductDescriptions().get(1).getTextLanguage()));
+	}
+
+	@Test
+	public void shouldFetchLegacyProductId() {
+
+		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
+		final I0016Message.Article article = sapMessage.getPayload().getArticleHeader().getArticles().get(0);
+		article.setBaseUoM(EA);
+
+		final List<I0016Message.Uom> uomList = I0016MessageCreator.createUomListWithMainIntlArticleNo();
+		article.setUomList(uomList);
+		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
+		assertTrue("06478636".equals(resultProductList.get(0).getLegacyProductId()));
 	}
 
 	@Test
@@ -1049,12 +1062,6 @@ public class I0016UpdateParserTest {
 		uom.setGrossWeight("grossWeight");
 		uom.setWeightUoMiso("weightUoMiso");
 
-
-		final I0016Message.FoodsUnitWeight foodsUnitWeight = new I0016Message.FoodsUnitWeight();
-		foodsUnitWeight.setPackNetContent("12");
-		foodsUnitWeight.setUnitNetWeight(TWO_AS_STRING);
-		uom.setFoodsUnitWeight(foodsUnitWeight);
-
 		I0016Message.Ean ean = new I0016Message.Ean();
 		ean.setIntlArticleNo("123456");
 		ean.setIntlArticleNoCat(Z1);
@@ -1069,6 +1076,11 @@ public class I0016UpdateParserTest {
 		articleDescriptions.add(articleDescription);
 		sapMessage.getPayload().getArticleHeader().getArticles().get(0).setArticleDescription(articleDescriptions);
 		sapMessage.getPayload().getArticleHeader().getArticles().get(0).setUomList(uomList);
+
+		final I0016Message.FoodsUnitWeight foodsUnitWeight = new I0016Message.FoodsUnitWeight();
+		foodsUnitWeight.setPackNetContent("12");
+		foodsUnitWeight.setUnitNetWeight(TWO_AS_STRING);
+		sapMessage.getPayload().getArticleHeader().getArticles().get(0).setFoodsUnitWeight(foodsUnitWeight);
 
 		sapMessage.getPayload().getArticleHeader().getArticles().get(0).setCompPriceUnit(ONE_AS_STRING);
 		sapMessage.getPayload().getArticleHeader().getArticles().get(0).setContentUnitISO("contentUnitISO");

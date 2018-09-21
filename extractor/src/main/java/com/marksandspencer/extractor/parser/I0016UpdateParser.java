@@ -353,6 +353,7 @@ public class I0016UpdateParser {
         product.setDemandPlanning(parseDemandPlanning(article.getSite()));
         product.setStrokeDesc(createStrokeDescriptions(article));
         product.setSuspendedDate(createSuspendedDate(article));
+        product.setLegacyProductId(fetchLegacyProductId(article));
 
         if (isNotBlank(article.getTotalShelfLife())) {
             product.setProductLife(createProductLife(article));
@@ -665,10 +666,10 @@ public class I0016UpdateParser {
                         version.setUnitsOfVolume(uom.getVolumeUoMiso());
                         version.setGrossWeight(uom.getGrossWeight());
 
-                        if (uom.getFoodsUnitWeight() != null) {
-                            version.setUnitNetWeight(convertToDouble(trimField(uom.getFoodsUnitWeight().getUnitNetWeight())));
+                        if (article.getFoodsUnitWeight() != null) {
+                            version.setUnitNetWeight(convertToDouble(trimField(article.getFoodsUnitWeight().getUnitNetWeight())));
 
-                            version.setDrainedWeight(convertToDouble(trimField(uom.getFoodsUnitWeight().getPackNetContent())));
+                            version.setDrainedWeight(convertToDouble(trimField(article.getFoodsUnitWeight().getPackNetContent())));
                         }
 
                         version.setUnitsOfWeight(uom.getWeightUoMiso());
@@ -1293,5 +1294,21 @@ public class I0016UpdateParser {
         //The below check is to avoid empty arraylist is returned if no Hierarchy ID found with 'MS'
         return (!(productHierarchies == null || productHierarchies.isEmpty())) ? productHierarchies : null;
     }
+
+    private boolean isUomMatching(String baseUom, I0016Message.Uom uom) {
+        return uom != null && StringUtils.isNotBlank(uom.getUomName()) && baseUom.equalsIgnoreCase(uom.getUomName());
+    }
+
+    private String fetchLegacyProductId(final I0016Message.Article article) {
+        List<I0016Message.Uom> uomList = article.getUomList();
+        String legacyProductId = uomList.stream()
+                .filter(uom -> isUomMatching(article.getBaseUoM(), uom))
+                .findFirst()
+                .map(I0016Message.Uom::getMainIntlArticleNo)
+                .orElse(null);
+        return legacyProductId;
+    }
+
+
 }
 

@@ -1,8 +1,13 @@
 package com.marksandspencer.extractor;
 
-import com.marksandspencer.common.service.ChangeTypeEnums;
-import com.marksandspencer.common.service.EventHubService;
+import com.marksandspencer.domain.ChangeTypeEnums;
+import com.marksandspencer.domain.EventMetaData;
+import com.marksandspencer.eventhub.service.EventHubService;
+import com.marksandspencer.events.integrity.domain.EventHistory;
+import com.marksandspencer.events.integrity.service.EventIntegrityService;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.marksandspencer.extractor.domain.event.EventEnums;
+import com.marksandspencer.extractor.domain.event.ProductStatusEvent;
 import com.marksandspencer.extractor.domain.kafka.I0016Message;
 import com.marksandspencer.extractor.domain.persistence.Colour;
 import com.marksandspencer.extractor.domain.persistence.LegacySize;
@@ -17,6 +22,7 @@ import com.marksandspencer.extractor.domain.persistence.referencedata.SecondaryS
 import com.marksandspencer.extractor.domain.persistence.referencedata.Size;
 import com.marksandspencer.extractor.domain.persistence.referencedata.SizeDescription;
 import com.marksandspencer.extractor.domain.persistence.referencedata.SizeRange;
+import com.marksandspencer.extractor.factory.events.EventHistoryFactory;
 import com.marksandspencer.extractor.kafka.Listener;
 import com.marksandspencer.extractor.parser.KafkaMessageParser;
 import com.marksandspencer.extractor.repository.ProductDeletedRepository;
@@ -25,6 +31,7 @@ import com.marksandspencer.extractor.repository.referencedata.ColourRepository;
 import com.marksandspencer.extractor.repository.referencedata.PrimarySizeRepository;
 import com.marksandspencer.extractor.repository.referencedata.SecondarySizeRepository;
 import com.marksandspencer.utils.files.FileUtils;
+import org.apache.kafka.clients.consumer.ConsumerRecord;
 import org.junit.After;
 import org.junit.BeforeClass;
 import org.junit.ClassRule;
@@ -34,15 +41,21 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.mock.mockito.MockBean;
+import org.springframework.kafka.core.DefaultKafkaConsumerFactory;
 import org.springframework.kafka.core.DefaultKafkaProducerFactory;
 import org.springframework.kafka.core.KafkaTemplate;
+import org.springframework.kafka.listener.KafkaMessageListenerContainer;
+import org.springframework.kafka.listener.MessageListener;
+import org.springframework.kafka.listener.config.ContainerProperties;
 import org.springframework.kafka.test.rule.KafkaEmbedded;
+import org.springframework.kafka.test.utils.ContainerTestUtils;
 import org.springframework.kafka.test.utils.KafkaTestUtils;
 import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.junit4.SpringRunner;
 
 import javax.annotation.Resource;
+import java.io.IOException;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
@@ -51,6 +64,8 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.concurrent.BlockingQueue;
+import java.util.concurrent.LinkedBlockingQueue;
 import java.util.concurrent.TimeUnit;
 import java.util.stream.Collectors;
 
@@ -64,9 +79,11 @@ import static org.junit.Assert.fail;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNotNull;
-import static org.mockito.Matchers.anyObject;
+import static org.mockito.Matchers.any;
 import static org.mockito.Matchers.eq;
+import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.when;
 import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
 
 @RunWith(SpringRunner.class)
@@ -143,17 +160,24 @@ public class MessageProcessingAcceptanceTest {
 
     private static final String  DELETED_PRODUCT_STATUS_1 = "08";
 
-    private static final String  DELETED_PRODUCT_STATUS_2 = "05";
-
     private static final String DELETED_PRODUCT_ASSORTMENT_TYPE = "ClothingAndHome";
 
     private static final String DELETED_PRODUCT_BARCODE = "06478636";
+
+    private static final EventHistory EVENT_HISTORY = EventHistoryFactory.buildEventHistory();
+
+    private static final String EVENT_HUB_EXCEPTION_MESSAGE = "Unexpected Exception thrown calling eventhub";
+
+    private static KafkaMessageListenerContainer<String, String> productStatusEventListenerContainer;
 
     @Value("${kafka.topic}")
     private String topic;
 
     @Value("${kafka.timeout}")
     private int kafkaTimeout;
+
+    @Value("${kafka.statusEvent.topic}")
+    private String productStatusEventTopic;
 
     @Resource
     private ProductRepository productRepository;
@@ -179,14 +203,15 @@ public class MessageProcessingAcceptanceTest {
     @MockBean(name = "eventHubService")
     EventHubService eventHubService;
 
+    @MockBean(name = "eventIntegrityService")
+    EventIntegrityService eventIntegrityService;
+
     @ClassRule
     public static KafkaEmbedded embeddedKafka = new KafkaEmbedded(1, false);
 
     private static KafkaTemplate<Product, String> template;
 
     private final List<ProductMessage> messages = new ArrayList<>();
-
-    private final List<ProductMessage> messagesPack = new ArrayList<>();
 
     private final List<Product> products = new ArrayList<>();
 
@@ -195,6 +220,8 @@ public class MessageProcessingAcceptanceTest {
     private static final String LANGUAGE_EN = "EN";
 
     private static final String LANGUAGE_FR = "FR";
+
+    private String pathToProduct = "product-service-local.dev.platform.mnscorp.net/api/products/v1/details/id/";
 
     @BeforeClass
     public static void setUpBeforeClass() throws Exception {
@@ -297,6 +324,21 @@ public class MessageProcessingAcceptanceTest {
     }
 
     @Test
+    public void shouldDeleteNotAlreadyExistingProductWithStatus08() throws InterruptedException {
+        addMessageFromFile(FILE_NAME_PRODUCT_08_STATUS);
+
+        processMessagesIntoProducts();
+
+        setDeletedProductsFromMessages();
+
+        assertNumberOfRepositoryDeletions(1);
+        assertNumberOfProductDeletedRepositoryAdditions(1);
+        ProductDeleted productDeleted = deletedProducts.get(0);
+        assertDeletedProductWithoutBarcode(productDeleted, DELETED_PRODUCT_ID, DELETED_PRODUCT_MESSAGE_ID, DELETED_PRODUCT_LAST_UPDATE_SOURCE, DELETED_PRODUCT_SOURCE_TRANSACTION_ID, DELETED_PRODUCT_STATUS_1, DELETED_PRODUCT_ASSORTMENT_TYPE);
+    }
+
+
+    @Test
     public void shouldAddProductWithoutIntlArticleNo() throws InterruptedException {
         addMessageFromFile(FILE_NAME_PRODUCT_NO_INTL_ARTICLE_NO);
 
@@ -320,6 +362,7 @@ public class MessageProcessingAcceptanceTest {
 
     @Test
     public void shouldHandleExistingProductAndIncomingArticleMissingUPC() throws InterruptedException {
+
         addMessageFromFile(FILE_NAME_PRODUCT_NO_INTL_ARTICLE_NO);
         addMessageFromFile(FILE_NAME_PRODUCT_NO_INTL_ARTICLE_NO);
 
@@ -328,7 +371,6 @@ public class MessageProcessingAcceptanceTest {
 
         assertNumberOfRepositoryUpdates(1);
         assertNumberOfProductDeletedRepositoryAdditions(0);
-
     }
 
     @Test
@@ -351,6 +393,7 @@ public class MessageProcessingAcceptanceTest {
 
     @Test
     public void shouldSendUpdateEvent() throws InterruptedException {
+        givenEventsHaveBeenSentBefore(false);
         addMessageFromFile(FILE_NAME_STATUS_04);
         addMessageFromFile(FILE_NAME_STATUS_05);
 
@@ -359,37 +402,88 @@ public class MessageProcessingAcceptanceTest {
         assertNumberOfRepositoryUpdates(1);
         //TODO - assert that the eventhub has been called
         try {
-            verify(eventHubService).sendEvent(anyObject(), eq(EventEnums.PRODUCT_C_AND_H.value()), eq(ChangeTypeEnums.UPDATE));
+            verify(eventHubService).sendEvent(any(EventMetaData.class), eq(EventEnums.PRODUCT_C_AND_H.value()), eq(ChangeTypeEnums.UPDATE));
         } catch (Exception e) {
-            fail("Unexpected Exception thrown calling eventhub");
+            fail(EVENT_HUB_EXCEPTION_MESSAGE);
+        }
+    }
+
+    @Test
+    public void shouldNotSendDuplicateUpdateEvent() throws InterruptedException {
+        givenEventsHaveBeenSentBefore(true);
+        addMessageFromFile(FILE_NAME_STATUS_04);
+        addMessageFromFile(FILE_NAME_STATUS_05);
+
+        processMessagesIntoProducts();
+
+        try {
+            verify(eventHubService, never()).sendEvent(any(EventMetaData.class), any(), any());
+        } catch (Exception e) {
+            fail(EVENT_HUB_EXCEPTION_MESSAGE);
         }
     }
 
     @Test
     public void shouldSendUpcDeleteEvent() throws InterruptedException {
+        givenEventsHaveBeenSentBefore(false);
+
+
         addMessageFromFile(FILE_NAME_PRODUCT);
         addMessageFromFile(FILE_NAME_PRODUCT_NO_INTL_ARTICLE_NO);
 
         processMessagesIntoProducts();
 
         try {
-            verify(eventHubService).sendEvent(anyObject(), eq(EventEnums.PRODUCT_UPC_DELETE_EVENT.value()), eq(ChangeTypeEnums.DELETE));
+            verify(eventHubService).sendEvent(any(EventMetaData.class), eq(EventEnums.PRODUCT_UPC_DELETE_EVENT.value()), eq(ChangeTypeEnums.DELETE));
         } catch (Exception e) {
-            fail("Unexpected Exception thrown calling eventhub");
+            fail(EVENT_HUB_EXCEPTION_MESSAGE);
         }
     }
 
     @Test
     public void shouldSendDeleteEvent() throws InterruptedException {
+        givenEventsHaveBeenSentBefore(false);
+
         addMessageFromFile(FILE_NAME_PRODUCT);
         addMessageFromFile(FILE_NAME_PRODUCT_08_STATUS);
 
         processMessagesIntoProducts();
 
         try {
-            verify(eventHubService).sendEvent(anyObject(), eq(EventEnums.PRODUCT_DELETE_EVENT.value()), eq(ChangeTypeEnums.DELETE));
+            verify(eventHubService).sendEvent(any(EventMetaData.class), eq(EventEnums.PRODUCT_DELETE_EVENT.value()), eq(ChangeTypeEnums.DELETE));
         } catch (Exception e) {
-            fail("Unexpected Exception thrown calling eventhub");
+            fail(EVENT_HUB_EXCEPTION_MESSAGE);
+        }
+    }
+
+    @Test
+    public void shouldSendDeleteEventForNotExistingArticleWithStatus8() throws InterruptedException {
+        givenEventsHaveBeenSentBefore(false);
+
+        addMessageFromFile(FILE_NAME_PRODUCT_08_STATUS);
+
+        processMessagesIntoProducts();
+
+        try {
+            verify(eventHubService).sendEvent(any(EventMetaData.class), eq(EventEnums.PRODUCT_DELETE_EVENT.value()), eq(ChangeTypeEnums.DELETE));
+        } catch (Exception e) {
+            fail(EVENT_HUB_EXCEPTION_MESSAGE);
+        }
+    }
+
+    @Test
+    public void shouldNotSendDuplicateDeleteEvent() throws InterruptedException {
+        givenEventsHaveBeenSentBefore(true);
+
+        addMessageFromFile(FILE_NAME_PRODUCT);
+        addMessageFromFile(FILE_NAME_PRODUCT_08_STATUS);
+
+        processMessagesIntoProducts();
+
+        try {
+            verify(eventHubService, never()).sendEvent(any(EventMetaData.class), any(), any());
+        } catch (Exception e) {
+            fail(EVENT_HUB_EXCEPTION_MESSAGE);
         }
     }
 
@@ -573,6 +667,21 @@ public class MessageProcessingAcceptanceTest {
         assertProductHierarchyValues(productHierarchies.get(7), "MS", "01", "M&S Active Hierarchy");
     }
 
+    @Test
+    public void shouldSendProductStatusEvent() throws Exception {
+
+        final BlockingQueue<ConsumerRecord<String, String>> productStatusEventRecords = new LinkedBlockingQueue<>();
+
+        createKafkaConsumer("product_status_consumer_group", productStatusEventRecords);
+
+        addMessageFromFile(FILE_NAME_STATUS_04);
+        addMessageFromFile(FILE_NAME_STATUS_05);
+
+        processMessagesIntoProducts();
+
+        pollKafkaTopicAndAssertEventData(productStatusEventRecords);
+    }
+
     private void assertProductHierarchyValues(ProductHierarchy productHierarchy, String nodeId, String level, String nodeDescription) {
         assertEquals(productHierarchy.getNodeId(), nodeId);
         assertEquals(productHierarchy.getLevel(), level);
@@ -737,5 +846,57 @@ public class MessageProcessingAcceptanceTest {
 
     }
 
+    private void assertDeletedProductWithoutBarcode(ProductDeleted productDeleted, String productId, String messageId, Instant lastUpdateSource, String sourceTransactionId, String status, String assortmentType) {
+        assertEquals(productId, productDeleted.getProductId());
+        assertEquals(messageId, productDeleted.getMessageId());
+        assertEquals(lastUpdateSource, productDeleted.getLastUpdatedSource());
+        assertEquals(sourceTransactionId, productDeleted.getSourceTransactionId());
+        assertEquals(status, productDeleted.getStatus());
+        assertEquals(assortmentType, productDeleted.getAssortmentListType().value());
 
+    }
+
+
+    private void givenEventsHaveBeenSentBefore(final boolean arePreviouslySentEvents) {
+        when(eventIntegrityService.getEventHistory(any())).thenReturn(EVENT_HISTORY);
+        when(eventIntegrityService.isEventToSend(any(), any(), any())).thenReturn(!arePreviouslySentEvents);
+    }
+
+    private void createKafkaConsumer(final String consumerGroup, final BlockingQueue<ConsumerRecord<String, String>> productStatusEventRecords) throws Exception {
+        final Map<String, Object> consumerProps = KafkaTestUtils.consumerProps(consumerGroup, "false", embeddedKafka);
+        final DefaultKafkaConsumerFactory<String, String> consumerFactory = new DefaultKafkaConsumerFactory<>(consumerProps);
+        ContainerProperties containerProperties = new ContainerProperties(productStatusEventTopic);
+        productStatusEventListenerContainer = new KafkaMessageListenerContainer<>(consumerFactory, containerProperties);
+        productStatusEventListenerContainer.setupMessageListener((MessageListener<String, String>) record -> productStatusEventRecords.add(record));
+        productStatusEventListenerContainer.start();
+        ContainerTestUtils.waitForAssignment(productStatusEventListenerContainer, 1);
+    }
+
+    private void pollKafkaTopicAndAssertEventData(final BlockingQueue<ConsumerRecord<String, String>> productStatusEventRecords) throws InterruptedException, IOException {
+
+        //Assert event is sent when the new message is received
+        ConsumerRecord<String, String> receivedProductStatusEvent1 = productStatusEventRecords.poll(1, TimeUnit.SECONDS);
+        assertNotNull("Product Status Event not sent", receivedProductStatusEvent1);
+        ProductStatusEvent productStatusEvent1 = new ObjectMapper().readValue(receivedProductStatusEvent1.value(), ProductStatusEvent.class);
+        assertStatusEventData(products.get(0), productStatusEvent1);
+
+        ConsumerRecord<String, String> receivedProductStatusEvent2 = productStatusEventRecords.poll(1, TimeUnit.SECONDS);
+        assertNotNull("Product Status Event not sent", receivedProductStatusEvent2);
+        ProductStatusEvent productStatusEvent2 = new ObjectMapper().readValue(receivedProductStatusEvent2.value(), ProductStatusEvent.class);
+        assertStatusEventData(products.get(1), productStatusEvent2);
+    }
+
+    private void assertStatusEventData(Product product, ProductStatusEvent productStatusEvent) {
+        assertEquals(EventEnums.PRODUCT_STATUS_EVENT.value(), productStatusEvent.getEventName());
+        assertEquals(ChangeTypeEnums.UPDATE.value(), productStatusEvent.getEventType());
+        assertNotNull(productStatusEvent.getEventId());
+        assertNotNull(productStatusEvent.getEventTime());
+        assertEquals(pathToProduct + product.getProductId(), productStatusEvent.getEventUrl());
+
+        assertEquals(product.getProductId(), productStatusEvent.getEventMessages().get(0).getProductId());
+        assertEquals(product.getAssortmentListType().value(), productStatusEvent.getEventMessages().get(0).getAssortmentListType());
+        assertEquals(product.getStatus(), productStatusEvent.getEventMessages().get(0).getStatus());
+        assertEquals(product.getVersion().get(0).getBarcodes().getUpc(), productStatusEvent.getEventMessages().get(0).getVersion().get(0).getBarcodes().getUpc());
+        assertEquals(product.getLastUpdatedSource(), productStatusEvent.getEventMessages().get(0).getLastUpdatedSource());
+    }
 }

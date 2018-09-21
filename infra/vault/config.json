@@ -4,6 +4,8 @@
     "webservice-meta/src/main/resources/application-credentials":"product-service-webservice-meta-credentials",
     "dataextract/src/main/resources/application-credentials":"product-service-dataextract-credentials",
     "extractor/src/main/resources/application-credentials":"product-service-extractor-credentials",
+    "extractor-data-integrity/src/main/resources/application-credentials":"product-service-extractor-data-integrity-credentials",
+    "extractor-status-event/src/main/resources/application-credentials":"product-service-extractor-status-event-credentials",
     "stackTest/src/stackTest/resources/application-credentials":"product-service-stackTest-credentials",
     "dataextract-supplychain/src/main/resources/application-credentials":"product-service-dataextract-supplychain-credentials"
   },

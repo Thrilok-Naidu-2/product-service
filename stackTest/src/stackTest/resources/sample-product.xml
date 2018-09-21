@@ -435,6 +435,15 @@
                     <EatInInd />
                     <QtyRepeatLmt />
                 </POS>
+                <FoodsUnitWeight>
+                    <Function>005</Function>
+                    <Site>Z106</Site>
+                    <LockType>A</LockType>
+                    <PackNetContent>00100</PackNetContent>
+                    <UnitNetWeight>00100</UnitNetWeight>
+                    <StartDate>20071128</StartDate>
+                    <EndDate>99991231</EndDate>
+                </FoodsUnitWeight>
                 <Vendor>
                     <Function>005</Function>
                     <VendorNo>M09664</VendorNo>

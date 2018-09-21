@@ -1,0 +1,13 @@
+{
+  "host": "product-service.dev.services.mnscorp.net",
+  "isEnabled": true,
+  "name": "product-service-dev",
+  "port": 443,
+  "sSLInfo": {
+    "ciphers": [],
+    "clientAuthEnabled": false,
+    "enabled": true,
+    "ignoreValidationErrors": false,
+    "protocols": []
+  }
+}

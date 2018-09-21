@@ -4,7 +4,7 @@ module.exports = function (grunt) {
 
     amlGrunt.setupFromAPIConfig({
             // The common parts that will be included in each environment
-            apiproxy: 'product',
+            apiproxy: 'product-service',
             org: 'marksandspencer',
             url_mgmt: 'https://api.enterprise.apigee.com',
             username: grunt.option('username'),

@@ -38,6 +38,7 @@ import java.util.Map;
         "createdOn",
         "productCategory",
         "parentProductId",
+        "legacyProductId",
         "merchandiseCat",
         "barcodes",
         "status",
@@ -116,6 +117,9 @@ public class Product {
 
     @JsonProperty
     private String parentProductId;
+
+    @JsonProperty
+    private String legacyProductId;
 
     @JsonProperty
     private ProductEnums.ProductType productType;
@@ -339,6 +343,14 @@ public class Product {
 
     public void setParentProductId(final String parentProductId) {
         this.parentProductId = parentProductId;
+    }
+
+    public String getLegacyProductId() {
+        return legacyProductId;
+    }
+
+    public void setLegacyProductId(final String legacyProductId) {
+        this.legacyProductId = legacyProductId;
     }
 
     public ProductEnums.ProductType getProductType() {
@@ -647,6 +659,7 @@ public class Product {
                 .append(lastUpdatedSource, product.lastUpdatedSource)
                 .append(createdOn, product.createdOn)
                 .append(parentProductId, product.parentProductId)
+                .append(legacyProductId, product.legacyProductId)
                 .append(productType, product.productType)
                 .append(merchandiseCat, product.merchandiseCat)
                 .append(productCategory, product.productCategory)
@@ -696,6 +709,7 @@ public class Product {
                 .append(lastUpdatedSource)
                 .append(createdOn)
                 .append(parentProductId)
+                .append(legacyProductId)
                 .append(productType)
                 .append(merchandiseCat)
                 .append(productCategory)
@@ -748,6 +762,7 @@ public class Product {
                 .append("lastUpdatedSource", lastUpdatedSource)
                 .append("createdOn", createdOn)
                 .append("parentProductId", parentProductId)
+                .append("legacyProductId", legacyProductId)
                 .append("productType", productType)
                 .append("merchandiseCat", merchandiseCat)
                 .append("productCategory", productCategory)

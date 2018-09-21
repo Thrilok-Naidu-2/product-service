@@ -15,6 +15,7 @@
   "baseTradeItemFormat": "EA",
   "productCategory": "VariantArticle",
   "parentProductId": "000000000021200085",
+  "legacyProductId": "06478636",
   "merchandiseCat": "A51020102",
   "barcodes": {
     "UPC": "06478636"
@@ -80,6 +81,8 @@
       "width": "0.000",
       "unitsOfDimension": "MMT",
       "volume": "0.000",
+      "unitNetWeight": 55,
+      "drainedWeight": 33,
       "unitsOfVolume": "MMQ",
       "grossWeight": "0.000",
       "unitsOfWeight": "KGM",

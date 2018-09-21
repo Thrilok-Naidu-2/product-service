@@ -11,7 +11,7 @@ import java.util.List;
 
 public interface ProductService {
 
-	Page<ProductListing> getProductsListings(final Pageable pageable, final String sinceUpdatedRegex);
+	Page<ProductListing> getProductsListings(final Pageable pageable, final String updatedFromDate, String updatedToDate, String assortmentListType);
 
 	Product getProductByProductId(final String productId);
 
@@ -35,7 +35,8 @@ public interface ProductService {
 
 	Product getProductByBarcodeAndStatusAndType(final String barcode, final String status, final String barcodeType);
 
-	Page<ProductListing> searchProductsByParamValueRegex(final String productId, final String productDescription, final String barcode, final String barcodeType, final String stroke, final String colourCode, final String assortmentListType, final String status, final Pageable pageable);
+	Page<ProductListing> searchProductsByParamValueRegex(final String productId, final String productDescription, final String barcode, final String barcodeType, final String stroke, final String colourCode, final String assortmentListType, final String status, final String updatedFromDate,
+														 final String updatedToDate, final Pageable pageable);
 
 
 	/**

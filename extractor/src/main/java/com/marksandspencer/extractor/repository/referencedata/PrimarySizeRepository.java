@@ -6,4 +6,5 @@ import org.springframework.stereotype.Repository;
 
 @Repository
 public interface PrimarySizeRepository extends MongoRepository<PrimarySizeCategory, String> {
+    PrimarySizeCategory findTopByOrderByLastUpdated();
 }

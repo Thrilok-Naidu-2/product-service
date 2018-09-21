@@ -250,6 +250,7 @@ public class ProductFactory {
 		product.setBaseTradeItemFormat(ProductEnums.BaseTradeItemFormat.EA);
 		product.setProductCategory(ProductEnums.ProductCategory.SINGLE_ART);
 		product.setParentProductId("1-2-1");
+		product.setLegacyProductId("06478636");
 		product.setMerchandiseCat("Womenswear");
 		final Product.Barcodes barcodes_2 = new Product.Barcodes();
 		barcodes_2.setUpc("06478638");

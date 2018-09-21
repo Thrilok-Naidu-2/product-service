@@ -1,2 +1,4 @@
+aml/config/config.json
+aml/output/auth-header.txt
 gradle.properties
 stackTest/src/stackTest/resources/productservice_keystore.jks

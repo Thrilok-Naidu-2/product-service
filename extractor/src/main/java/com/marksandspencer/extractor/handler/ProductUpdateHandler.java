@@ -3,6 +3,7 @@ package com.marksandspencer.extractor.handler;
 import com.marksandspencer.extractor.domain.kafka.I0016Message;
 import com.marksandspencer.extractor.domain.persistence.Product;
 import com.marksandspencer.extractor.domain.persistence.deletedupc.ProductDeleted;
+import com.marksandspencer.extractor.handler.event.ProductStatusEventHandler;
 import com.marksandspencer.extractor.handler.event.ProductUpdateEventHandler;
 import com.marksandspencer.extractor.logging.ProductLoggingConstants;
 import com.marksandspencer.extractor.parser.I0016UpdateParser;
@@ -27,11 +28,17 @@ public class ProductUpdateHandler {
 	@Value("${eventhub.sendEvents}")
 	private boolean sendEvents;
 
+	@Value("${kafka.sendEvents}")
+	private boolean sendKafkaEvents;
+
 	@Autowired
 	private ProductRepository productRepository;
 
 	@Autowired
     private ProductUpdateEventHandler productUpdateEventHandler;
+
+	@Autowired
+	private ProductStatusEventHandler productStatusEventHandler;
 
 	@Autowired
 	private I0016UpdateParser i0016UpdateParser;
@@ -59,6 +66,13 @@ public class ProductUpdateHandler {
 	protected void processProduct(final Product product) {
 		MDC.put(ProductLoggingConstants.LOGGING_FIELD_PRODUCTID, product.getProductId());
 		try {
+
+			/**	Emitting status event irrespective of whether the status has changed in db to avoid the scenario of
+			 *  an out of sequence message coming in and that has the time when a product moved to status 05 for the first time
+			 * */
+			if (sendKafkaEvents) {
+				productStatusEventHandler.process(product);
+			}
 
 			/** If  any product is moved to Deleted collection by Deletion Handler due to Status 08 or UPC removed and if we
 			 * receive the same article again we need to reject and track it later. This is not bound to happen since the same article either would have reached status 08
@@ -145,6 +159,12 @@ public class ProductUpdateHandler {
 		this.productDeletedRepository = productDeletedRepository;
 	}
 
+	public ProductStatusEventHandler getProductStatusEventHandler() {
+		return productStatusEventHandler;
+	}
 
+	public void setProductStatusEventHandler(final ProductStatusEventHandler productStatusEventHandler) {
+		this.productStatusEventHandler = productStatusEventHandler;
+	}
 }
 

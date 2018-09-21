@@ -7,6 +7,8 @@ security:
   azureConn: false
 spring.profiles.include: 'credentials'
 spring:
+  profiles:
+    active: dev
   data:
     mongodb:
       host: localhost
@@ -14,6 +16,7 @@ spring:
       database: regDB
       collectionName: Product
       productDeletedCollectionName: ProductDeleted
+      eventHistoryCollectionName: EventHistory
       maxConnectionIdleTimeInMs: 1740000
   aop:
     # We want output names of classes rather than the name of the proxy class
@@ -32,6 +35,12 @@ kafka:
   concurrency: 2
   handler:
     baseProductUrl: product-service-local.dev.platform.mnscorp.net
+  acks: all
+  maxrequest-size: "25000000"
+  sendEvents: true
+  statusEvent:
+    topic: ProductStatusEvent
+    enabled: true
 
 eventhub:
   sendEvents: true
@@ -58,7 +67,7 @@ parser:
   I0016:
     itemIdHierarchyLevel: "08"
 server:
-  port: 8080
+  port: 1993
 
 ---
 spring:
@@ -105,8 +114,8 @@ spring:
       username: botman
       database: stage-es-0001
       authentication-database: admin
-      collectionName: Product_v3_08
-      productDeletedCollectionName: ProductDeleted_02
+      collectionName: Product_v3_09
+      productDeletedCollectionName: ProductDeleted_03
 security:
   azureConn: true
 
@@ -115,10 +124,13 @@ kafka:
   bootstrap-server: dev-eun-kafka-pip-0001.northeurope.cloudapp.azure.com:9092, dev-eun-kafka-pip-0002.northeurope.cloudapp.azure.com:9092, dev-eun-kafka-pip-0003.northeurope.cloudapp.azure.com:9092
   timeout: 10000
   topic: I0016
-  group: stage_productextractor_12
+  group: stage_productextractor_17
   concurrency: 2
   handler:
     baseProductUrl: product-service-stage.dev.platform.mnscorp.net
+  statusEvent:
+    topic: ProductStatusEvent
+    enabled: false
 
 mq:
   host1: dev-eun-mqqm-es-pip-0001.northeurope.cloudapp.azure.com
@@ -137,8 +149,8 @@ spring:
       username: botman
       database: dev-es-0001
       authentication-database: admin
-      collectionName: Product_v3_03
-      productDeletedCollectionName: ProductDeleted_01
+      collectionName: Product_v3_03_Events_Test_3_Rerun
+      productDeletedCollectionName: ProductDeleted_01_Events_Test_3_Rerun
 
 security:
   azureConn: true
@@ -146,11 +158,14 @@ security:
 kafka:
   bootstrap-server: dev-eun-kafka-pip-0001.northeurope.cloudapp.azure.com:9092, dev-eun-kafka-pip-0002.northeurope.cloudapp.azure.com:9092, dev-eun-kafka-pip-0003.northeurope.cloudapp.azure.com:9092
   timeout: 10000
-  topic: I0016_dev
-  group: dev_productextractor_07
+  topic: I0016
+  group: dev_productextractor_10_events_test_rerun_new_9
   concurrency: 2
   handler:
     baseProductUrl: product-service.dev.platform.mnscorp.net
+  statusEvent:
+    topic: ProductStatusEvent_dev
+    enabled: true
 
 mq:
   host1: dev-eun-mqqm-es-pip-0001.northeurope.cloudapp.azure.com
@@ -185,6 +200,9 @@ kafka:
   concurrency: 2
   handler:
     baseProductUrl: product-service.prod.services.mnscorp.net
+  statusEvent:
+    topic: ProductStatusEvent
+    enabled: true
 
 mq:
   host1: prod-eun-mqqm-es-pip-0001.northeurope.cloudapp.azure.com

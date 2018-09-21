@@ -24,6 +24,7 @@
       "status" : "05",
       "assortmentListType" : "Outlet",
       "parentProductId" : "12309",
+      "legacyProductId": "06478636",
       "productType" : "Fashion",
       "merchandiseCat" : "Pants",
       "productCategory" : "SingleArticle",
@@ -337,6 +338,7 @@
       ],
       "productCategory": "SingleArticle",
       "parentProductId": "000000000010009120",
+      "legacyProductId": "06478636",
       "merchandiseCat": "A22020910",
       "barcodes": {
         "upc" : "12351234",
