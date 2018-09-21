@@ -2,6 +2,7 @@ package com.marksandspencer.dataextract.service;
 
 import com.marksandspencer.blob.service.BlobManager;
 import com.marksandspencer.dataextract.configuration.ChunkedProcessingConfig;
+import com.marksandspencer.dataextract.domain.StatusEventRequest;
 import com.marksandspencer.dataextract.exception.NoExtractCreatedException;
 import com.marksandspencer.dataextract.helper.DataExtractUtils;
 import org.apache.commons.logging.Log;
@@ -42,9 +43,9 @@ public class ChunkedAsyncExtractor<T> implements AsyncExtractor {
 
 	private final ChunkedProcessingConfig chunkedProcessingConfig;
 
-	private static final int WAITING_TIME_MS = 300000; //5 MIN
+	private static final int WAITING_TIME_MS = 600000; //5 MIN
 
-	private static final int SLEEPING_TIME_MS = 5000; // 5 Seconds
+	private static final int SLEEPING_TIME_MS = 10000; // 5 Seconds
 
 	public ChunkedAsyncExtractor(
 			final BlobManager blobManager,
@@ -63,14 +64,15 @@ public class ChunkedAsyncExtractor<T> implements AsyncExtractor {
 		this.chunkedProcessingConfig = chunkedProcessingConfig;
 	}
 
+
 	@Async
 	@Override
-	public Future<String> startDataExtractAsync(final String status) {
+	public Future<String> startDataExtractAsync(final StatusEventRequest statusEventRequest) {
 		try {
-			final List<Pageable> chunkRequests = chunker.getChunkRequests(status);
+			final List<Pageable> chunkRequests = chunker.getChunkRequests(statusEventRequest.getStatus());
 			final ConcurrentHashMap<Pageable, String> chunksWithExtractFiles = new ConcurrentHashMap<>(chunkRequests.size());
 			final ExecutorService executor = newFixedThreadPool(chunkedProcessingConfig.getQueryThreadNo());
-			chunkRequests.forEach(chunkRequest -> executor.execute(() -> chunkExtractor.extractChunkRetryIfFails(chunkRequest, chunksWithExtractFiles, status)));
+			chunkRequests.forEach(chunkRequest -> executor.execute(() -> chunkExtractor.extractChunkRetryIfFails(chunkRequest, chunksWithExtractFiles, statusEventRequest.getStatus())));
 			executor.shutdown();
 			executor.awaitTermination(chunkedProcessingConfig.getEstimatedTimeToCreateInSec() * 2, SECONDS);
 			chunker.verifyAllChunksSucceeded(chunkRequests, chunksWithExtractFiles);
@@ -89,11 +91,11 @@ public class ChunkedAsyncExtractor<T> implements AsyncExtractor {
 			} catch (ExtractUploadConfirmationException exception) {
 				logger.error("Zipped extract upload confirmation timedout " + exception.getMessage() , exception);
 			}
-			statusHelper.setExtractStatusRetryIfFails(COMPLETED);
+			statusHelper.setExtractStatusRetryIfFails(COMPLETED, statusEventRequest.getUrl());
 			deleteTempFiles(chunkExtractFilesInOrder, mergedExtractFile, zippedExtractFile);
 		} catch (Throwable throwable) {
 			logger.error("Data extract failed", throwable);
-			statusHelper.setExtractionStatusIgnoreError(FAILED);
+			statusHelper.setExtractionStatusIgnoreError(FAILED, statusEventRequest.getUrl());
 			throw new NoExtractCreatedException(throwable.getMessage());
 		}
 		return new AsyncResult<>("");

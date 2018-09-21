@@ -24,19 +24,19 @@ public class FailSafeDataExtractStatusHelper {
      * Should be used only when trying to save the state for a previous error
      * and therefore enough to report the original error.
      */
-    public void setExtractionStatusIgnoreError(ExtractStatus status) {
+    public void setExtractionStatusIgnoreError(ExtractStatus status, final String url) {
         try {
-            statusHelper.setExtractionStatus(status);
+            statusHelper.setExtractionStatusByUrl(status, url);
         } catch (Throwable throwable) {
             logger.warn("Failed to set extract status to `" + status, throwable);
         }
     }
 
-    public void setExtractStatusRetryIfFails(final ExtractStatus status) {
+    public void setExtractStatusRetryIfFails(final ExtractStatus status, final String url) {
         failSafeProcessor.execTaskRetryIfFails(new FailSafeTask() {
             @Override
             public void execute() {
-                statusHelper.setExtractionStatus(status);
+                statusHelper.setExtractionStatusByUrl(status, url);
             }
 
             @Override

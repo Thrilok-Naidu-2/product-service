@@ -4,7 +4,7 @@ import com.marksandspencer.blob.model.BlobContext;
 import com.marksandspencer.blob.service.BlobManager;
 import com.marksandspencer.blob.service.CloudBlobService;
 import com.marksandspencer.dataextract.controller.ResponseBuilder;
-import com.marksandspencer.dataextract.domain.mapper.ProductStatusEventMapper;
+import com.marksandspencer.dataextract.domain.ProductStatusEvent;
 import com.marksandspencer.dataextract.helper.Constant;
 import com.marksandspencer.dataextract.helper.DataExtractTimeUtils;
 import com.marksandspencer.dataextract.helper.DataExtractUtils;
@@ -88,34 +88,34 @@ public class StatusEventExtractConfig {
 	}
 
 	@Bean
-	public Chunker<ProductStatusEventMapper> statusEventExtractChunker(StatusEventExtractQueries dataExtractQueries, StatusEventExtractProcessingConfig processingConfig) {
+	public Chunker<ProductStatusEvent> statusEventExtractChunker(StatusEventExtractQueries dataExtractQueries, StatusEventExtractProcessingConfig processingConfig) {
 		return new Chunker<>(dataExtractQueries, processingConfig);
 	}
 
 	@Bean
-	public ChunkExtractor<ProductStatusEventMapper> statusEventExtractChunkExtractor(StatusEventExtractQueries dataExtractQueries, DataExtractUtils statusEventExtractDataExtractUtils) {
+	public ChunkExtractor<ProductStatusEvent> statusEventExtractChunkExtractor(StatusEventExtractQueries dataExtractQueries, DataExtractUtils statusEventExtractDataExtractUtils) {
 		return new ChunkExtractor<>(dataExtractQueries, statusEventExtractDataExtractUtils);
 	}
 
 	@Bean
-	public FailSafeChunkExtractor<ProductStatusEventMapper> statusEventExtractFailSafeChunkExtractor(ChunkExtractor<ProductStatusEventMapper> statusEventExtractChunkExtractor, FailSafeProcessor statusEventExtractFailSafeProcessor) {
+	public FailSafeChunkExtractor<ProductStatusEvent> statusEventExtractFailSafeChunkExtractor(ChunkExtractor<ProductStatusEvent> statusEventExtractChunkExtractor, FailSafeProcessor statusEventExtractFailSafeProcessor) {
 		return new FailSafeChunkExtractor<>(statusEventExtractChunkExtractor, statusEventExtractFailSafeProcessor);
 	}
 
 	@Bean
-	public ChunkedAsyncExtractor<ProductStatusEventMapper> statusEventExtractChunkedAsyncExtractor(
+	public ChunkedAsyncExtractor<ProductStatusEvent> statusEventExtractChunkedAsyncExtractor(
 			@Qualifier("statusEventExtractBlobManager") BlobManager statusEventExtractBlobManager,
 			@Qualifier("statusEventExtractZippedBlobManager") BlobManager statusEventExtractZippedBlobManager,
 			FailSafeDataExtractStatusHelper statusEventExtractFailSafeDataExtractStatusHelper,
 			DataExtractUtils statusEventExtractDataExtractUtils,
-			Chunker<ProductStatusEventMapper> statusEventExtractChunker,
-			FailSafeChunkExtractor<ProductStatusEventMapper> statusEventExtractFailSafeChunkExtractor,
+			Chunker<ProductStatusEvent> statusEventExtractChunker,
+			FailSafeChunkExtractor<ProductStatusEvent> statusEventExtractFailSafeChunkExtractor,
 			StatusEventExtractProcessingConfig processingConfig) {
 		return new ChunkedAsyncExtractor<>(statusEventExtractBlobManager, statusEventExtractZippedBlobManager, statusEventExtractFailSafeDataExtractStatusHelper, statusEventExtractDataExtractUtils, statusEventExtractChunker, statusEventExtractFailSafeChunkExtractor, processingConfig);
 	}
 
 	@Bean
-	public DataExtractService statusEventExtractDataExtractService(DataExtractStatusHelper statusEventExtractDataExtractStatusHelper, ChunkedAsyncExtractor<ProductStatusEventMapper> statusEventExtractChunkedAsyncExtractor) {
+	public DataExtractService statusEventExtractDataExtractService(DataExtractStatusHelper statusEventExtractDataExtractStatusHelper, ChunkedAsyncExtractor<ProductStatusEvent> statusEventExtractChunkedAsyncExtractor) {
 		return new DataExtractServiceImpl(statusEventExtractDataExtractStatusHelper, statusEventExtractChunkedAsyncExtractor);
 	}
 

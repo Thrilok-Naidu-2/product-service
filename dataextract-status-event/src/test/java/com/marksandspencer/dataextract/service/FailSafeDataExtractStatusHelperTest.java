@@ -29,12 +29,14 @@ public class FailSafeDataExtractStatusHelperTest {
 
 	private ExtractStatus status = ExtractStatus.STARTED;
 
+	private String dataextractUrl = "/api/v1/products/dataextract/status/05";
+
 	@Test
 	public void setExtractionStatusIgnoreError() {
 
 		when(statusHelper.setExtractionStatus(status)).thenThrow(new IllegalArgumentException("Test"));
 
-		failSafeDataExtractStatusHelper.setExtractionStatusIgnoreError(status);
+		failSafeDataExtractStatusHelper.setExtractionStatusIgnoreError(status, dataextractUrl);
 
 		//Verify that the the exception is not propagated so the test does not fail withe exception
 	}
@@ -42,14 +44,14 @@ public class FailSafeDataExtractStatusHelperTest {
 	@Test
 	public void setExtractStatusRetryIfFails() {
 
-		failSafeDataExtractStatusHelper.setExtractStatusRetryIfFails(status);
+		failSafeDataExtractStatusHelper.setExtractStatusRetryIfFails(status, dataextractUrl);
 
 		ArgumentCaptor<FailSafeTask> argumentCaptor = ArgumentCaptor.forClass(FailSafeTask.class);
 		verify(failSafeProcessor).execTaskRetryIfFails(argumentCaptor.capture());
 		FailSafeTask failSafeTask = argumentCaptor.getValue();
 
 		failSafeTask.execute();
-		verify(statusHelper).setExtractionStatus(status);
+		verify(statusHelper).setExtractionStatusByUrl(status, dataextractUrl);
 
 		String warnMessage = failSafeTask.getWarnMessage();
 		assertTrue(isNotBlank(warnMessage));

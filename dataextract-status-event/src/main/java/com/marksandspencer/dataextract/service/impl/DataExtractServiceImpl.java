@@ -1,5 +1,6 @@
 package com.marksandspencer.dataextract.service.impl;
 
+import com.marksandspencer.dataextract.domain.StatusEventRequest;
 import com.marksandspencer.dataextract.domain.status.DataExtractStatus;
 import com.marksandspencer.dataextract.service.AsyncExtractor;
 import com.marksandspencer.dataextract.service.DataExtractService;
@@ -20,10 +21,10 @@ public class DataExtractServiceImpl implements DataExtractService {
     }
 
     @Override
-    public DataExtractStatus extractData(final String status) {
-        DataExtractStatus dataExtractStatus = statusHelper.getDataExtractStatus();
+    public DataExtractStatus extractDataByStatus(final StatusEventRequest statusEventRequest) {
+        DataExtractStatus dataExtractStatus = statusHelper.getDataExtractStatusByRequestUrl(statusEventRequest.getUrl());
         if (statusHelper.needNewExtract(dataExtractStatus)) {
-            dataExtractStatus = startDataExtract(status);
+            dataExtractStatus = startDataExtract(statusEventRequest);
         } else if (statusHelper.isDataExtractionRunning(dataExtractStatus)) {
             dataExtractStatus.setExtractStatus(IN_PROGRESS);
         }
@@ -31,9 +32,9 @@ public class DataExtractServiceImpl implements DataExtractService {
         return dataExtractStatus;
     }
 
-    private DataExtractStatus startDataExtract(final String status) {
-        final DataExtractStatus dataExtractStatus = statusHelper.setExtractionStatus(STARTED);
-        asyncExtractor.startDataExtractAsync(status);
+    private DataExtractStatus startDataExtract(final StatusEventRequest statusEventRequest) {
+        final DataExtractStatus dataExtractStatus = statusHelper.setExtractionStatusByUrl(STARTED, statusEventRequest.getUrl());
+        asyncExtractor.startDataExtractAsync(statusEventRequest);
 
         return dataExtractStatus;
     }

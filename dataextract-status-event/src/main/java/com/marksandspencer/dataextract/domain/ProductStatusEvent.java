@@ -41,6 +41,9 @@ public class ProductStatusEvent {
     private String assortmentListType;
 
     @JsonProperty
+    private boolean firstStatusEvent;
+
+    @JsonProperty
     private List<Version> version;
 
     public List<Version> getVersion() {
@@ -99,6 +102,14 @@ public class ProductStatusEvent {
         this.eventTime = eventTime;
     }
 
+    public boolean isFirstStatusEvent() {
+        return firstStatusEvent;
+    }
+
+    public void setFirstStatusEvent(boolean firstStatusEvent) {
+        this.firstStatusEvent = firstStatusEvent;
+    }
+
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;
@@ -115,6 +126,7 @@ public class ProductStatusEvent {
                 .append(status, product.status)
                 .append(assortmentListType, product.assortmentListType)
                 .append(version, product.version)
+                .append(firstStatusEvent, product.firstStatusEvent)
                 .isEquals();
     }
 
@@ -128,6 +140,7 @@ public class ProductStatusEvent {
                 .append(status)
                 .append(assortmentListType)
                 .append(version)
+                .append(firstStatusEvent)
                 .toHashCode();
     }
 
@@ -141,6 +154,7 @@ public class ProductStatusEvent {
                 .append("status", status)
                 .append("assortmentListType", assortmentListType)
                 .append("version", version)
+                .append("firstStatusEvent", firstStatusEvent)
                 .toString();
     }
 
