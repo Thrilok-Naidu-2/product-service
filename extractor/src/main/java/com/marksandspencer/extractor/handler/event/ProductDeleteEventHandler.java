@@ -50,6 +50,14 @@ public class ProductDeleteEventHandler {
 		Map<String, String> changedAttributesMap = new HashMap<>();
 		if (sendDeleteEvents && existingProduct.getBarcodes() != null && existingProduct.getBarcodes().containsKey(ProductEnums.BarcodeType.UPC) && (product.getBarcodes() == null || !product.getBarcodes().containsKey(ProductEnums.BarcodeType.UPC))) {
 			changedAttributesMap.put(UPC, existingProduct.getBarcodes().get(ProductEnums.BarcodeType.UPC));
+            emitDeleteEvent(buildDeleteEvent(product, changedAttributesMap), eventType);
+		}
+	}
+
+	public void process(final Product product, final EventEnums eventType) {
+
+		Map<String, String> changedAttributesMap = new HashMap<>();
+       	if (sendDeleteEvents) {
 			emitDeleteEvent(buildDeleteEvent(product, changedAttributesMap), eventType);
 		}
 	}
@@ -65,10 +73,11 @@ public class ProductDeleteEventHandler {
 		eventTrigger.setMessageOffset(Integer.parseInt(product.getOffset()));
 
 		eventMetaData.setId(product.getProductId());
-		eventMetaData.setChangedAttributes(changedAttributes);
+		if (!changedAttributes.isEmpty()) {
+			eventMetaData.setChangedAttributes(changedAttributes);
+		}
 		eventMetaData.setUrl(generateUri(product));
 		eventMetaData.setEventTrigger(eventTrigger);
-
 		return eventMetaData;
 	}
 
@@ -85,6 +94,7 @@ public class ProductDeleteEventHandler {
 		final EventHistory eventTypeHistory = eventIntegrityService.getEventHistory(eventType);
 		if (eventIntegrityService.isEventToSend(eventMetaData, changeType, eventTypeHistory)) {
 			eventHubService.sendEvent(eventMetaData, eventType, changeType);
+			logger.info("ProductDeleted event has been emitted to event hub successfully");
 			eventIntegrityService.updateEventHistory(eventMetaData, eventType, eventTypeHistory, changeType);
 		} else {
 			logger.info("Not sending event as it is a duplicate");

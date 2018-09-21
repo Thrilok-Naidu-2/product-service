@@ -16,8 +16,8 @@ public class ProductDeletedExtractQueries implements DataExtractQueries<ProductD
 
 	private final ProductDeletedRepository productDeletedRepository;
 
-	@Value("${processing.productDeletedExtract.queryTimeInMonths}")
-	private int monthsToMinus;
+	@Value("${processing.productDeletedExtract.queryTimeInDays}")
+	private int daysToMinus;
 
 	@Autowired
 	public ProductDeletedExtractQueries(final ProductDeletedRepository productDeletedRepository) {
@@ -26,13 +26,13 @@ public class ProductDeletedExtractQueries implements DataExtractQueries<ProductD
 
 	@Override
 	public long count() {
-		Instant queryTime = ZonedDateTime.now(ZoneOffset.UTC).minusMonths(monthsToMinus).toInstant();
+		Instant queryTime = ZonedDateTime.now(ZoneOffset.UTC).minusDays(daysToMinus).toInstant();
 		return productDeletedRepository.countByLastUpdatedSourceAfter(queryTime);
 	}
 
 	@Override
 	public Page<ProductDeleted> findAll(final Pageable pageable) {
-		Instant queryTime = ZonedDateTime.now(ZoneOffset.UTC).minusMonths(monthsToMinus).toInstant();
+		Instant queryTime = ZonedDateTime.now(ZoneOffset.UTC).minusDays(daysToMinus).toInstant();
 		return productDeletedRepository.findByLastUpdatedSourceAfter(queryTime, pageable);
 	}
 }
