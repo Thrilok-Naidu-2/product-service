@@ -50,7 +50,7 @@ public class ResponseBuilderTest {
 
     private static final String ERROR_MESSAGE = "error message";
 
-    private static final String DATAEXTRACT_STATUS = "/api/products/status/05";
+    private static final String DATAEXTRACT_STATUS = "/api/products/v1/dataextract/firstlive";
 
     @Mock
     DataExtractStatus dataExtractStatus;

@@ -31,7 +31,7 @@ public class DataExtractStatusHelperTest {
 
     private static final String EXTRACT_NAME = "extractName1";
 
-    private static final String DATAEXTRACT_STATUS = "/api/v1/products/dataextract/status/05";
+    private static final String DATAEXTRACT_STATUS = "/api/products/v1/dataextract/firstlive";
 
     @Mock
     private DataExtractStatusRepository dataExtractStatusRepository;

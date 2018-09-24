@@ -60,7 +60,7 @@ spring:
       username: botman
       database: stage-es-0001
       authentication-database: admin
-      collectionName: StatusEventEntity_v2
+      collectionName: StatusEventEntity_v3
 security:
   azureConn: true
 
@@ -69,7 +69,7 @@ kafka:
   bootstrap-server: dev-eun-kafka-pip-0001.northeurope.cloudapp.azure.com:9092, dev-eun-kafka-pip-0002.northeurope.cloudapp.azure.com:9092, dev-eun-kafka-pip-0003.northeurope.cloudapp.azure.com:9092
   timeout: 10000
   topic: ProductStatusEvent
-  group: stage_product_extractor_status_event_2
+  group: stage_product_extractor_status_event_3
   concurrency: 2
   handler:
     baseProductUrl: product-service-stage.dev.platform.mnscorp.net
@@ -84,7 +84,7 @@ spring:
       username: botman
       database: dev-es-0001
       authentication-database: admin
-      collectionName: StatusEventEntity_v3
+      collectionName: StatusEventEntity_v4
 
 security:
   azureConn: true
@@ -93,7 +93,7 @@ kafka:
   bootstrap-server: dev-eun-kafka-pip-0001.northeurope.cloudapp.azure.com:9092, dev-eun-kafka-pip-0002.northeurope.cloudapp.azure.com:9092, dev-eun-kafka-pip-0003.northeurope.cloudapp.azure.com:9092
   timeout: 10000
   topic: ProductStatusEvent_dev
-  group: dev_product_extractor_status_event_3
+  group: dev_product_extractor_status_event_4
   concurrency: 2
   handler:
      baseProductUrl: product-service.dev.platform.mnscorp.net
@@ -108,7 +108,7 @@ spring:
       username: botman
       database: prod-es-0001
       authentication-database: admin
-      collectionName: StatusEventEntity_v2
+      collectionName: StatusEventEntity_v3
 
 security:
   azureConn: true
@@ -117,7 +117,7 @@ kafka:
   bootstrap-server: prod-eun-kafka-cls-pip-0001.northeurope.cloudapp.azure.com:9092,prod-eun-kafka-cls-pip-0002.northeurope.cloudapp.azure.com:9092,prod-eun-kafka-cls-pip-0003.northeurope.cloudapp.azure.com:9092
   timeout: 10000
   topic: ProductStatusEvent
-  group: prod_product_extractor_status_event_2
+  group: prod_product_extractor_status_event_3
   concurrency: 2
   handler:
     baseProductUrl: product-service.prod.services.mnscorp.net

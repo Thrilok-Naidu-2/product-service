@@ -47,10 +47,6 @@ public class ChunkedAsyncExtractor<T> implements AsyncExtractor {
 
 	private static final int SLEEPING_TIME_MS = 10000; // 5 Seconds
 
-	private static final String BLOB_NAME_FILE_EXT = ".json"; // 5 Seconds
-
-	private static final String ZIPPED_BLOB_NAME_FILE_EXT = ".json.gz"; // 5 Seconds
-
 	public ChunkedAsyncExtractor(
 			final BlobManager blobManager,
 			final BlobManager zippedBlobManager,

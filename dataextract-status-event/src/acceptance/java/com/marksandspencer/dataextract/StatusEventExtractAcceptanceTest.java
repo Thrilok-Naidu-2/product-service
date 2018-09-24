@@ -12,7 +12,7 @@ import java.util.Collection;
 
 public class StatusEventExtractAcceptanceTest extends AbstractStatusEventExtractAcceptanceTest {
 
-    private static final String DATA_EXTRACT_PATH = "/api/products/v1/dataextract/status/05";
+    private static final String DATA_EXTRACT_PATH = "/api/products/v1/dataextract/firstlive";
 
     @Autowired
     @Qualifier("statusEventExtractBlobContext")

@@ -102,7 +102,7 @@ public abstract class AbstractStatusEventExtractAcceptanceTest {
 
     private static final String[] SCHEMA_EXTENSIONS = {"schema.json"};
 
-    protected static final String DATAEXTRACT_URL = "/api/products/v1/dataextract/status/05";
+    protected static final String DATAEXTRACT_URL = "/api/products/v1/dataextract/firstlive";
 
     @LocalServerPort
     protected int port;
@@ -325,7 +325,7 @@ public abstract class AbstractStatusEventExtractAcceptanceTest {
     }
 
     private void createTestProducts() {
-        createTestProducts("Foods", NUM_OF_PRODUCT_STATUS_EVENT, PRODUCT_STATUS_EVENT_ID_BASE, productStatusEvents);
+        createTestProducts("ClothingAndHome", NUM_OF_PRODUCT_STATUS_EVENT, PRODUCT_STATUS_EVENT_ID_BASE, productStatusEvents);
         setConsumerInformationNumberOfServing(productStatusEvents.get(0));
     }
 

@@ -6,4 +6,6 @@ public class Constant {
 
     public static final String EXTRACT_STATUS_RECORD_NAME = "productstatusevent";
 
+    public static final String PRODUCT_LIVE_STATUS = "05";
+
 }

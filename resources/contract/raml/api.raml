@@ -640,17 +640,12 @@ traits: !include common/common-traits.yaml
             application/json:
               type: !include responses/get-dataextract-inprogress-response.schema.json
               example: !include responses/get-dataextract-inprogress-response.example.json
-  /status/{status}:
-      description: Extracting products with it's earliest status
+  /firstlive:
+      description: Extracting products with it's earliest live status
       type: general-types
-      uriParameters:
-        status:
-          displayName: status
-          description: status of the product
-          example: "05"
       get:
         displayName: GET_Products_Status_Event_extract
-        description: Getting products with it's earliest status
+        description: Getting products with it's earliest live status
         securedBy: basic
         is: [with-common-error-responses-json]
         responses:
