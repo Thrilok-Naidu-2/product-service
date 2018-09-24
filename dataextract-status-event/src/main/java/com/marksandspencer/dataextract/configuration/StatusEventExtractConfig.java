@@ -1,7 +1,6 @@
 package com.marksandspencer.dataextract.configuration;
 
 import com.marksandspencer.blob.model.BlobContext;
-import com.marksandspencer.blob.service.BlobManager;
 import com.marksandspencer.blob.service.CloudBlobService;
 import com.marksandspencer.dataextract.controller.ResponseBuilder;
 import com.marksandspencer.dataextract.domain.ProductStatusEvent;
@@ -44,15 +43,15 @@ public class StatusEventExtractConfig {
 	}
 
 	@Bean("statusEventExtractBlobManager")
-	public BlobManager statusEventExtractBlobManager(CloudBlobService cloudBlobService,
+	public CustomBlobManager statusEventExtractBlobManager(CloudBlobService cloudBlobService,
 	                                           @Qualifier("statusEventExtractBlobContext") BlobContext statusEventExtractBlobContext) {
-		return new BlobManager(cloudBlobService, statusEventExtractBlobContext);
+		return new CustomBlobManager(cloudBlobService, statusEventExtractBlobContext);
 	}
 
 	@Bean("statusEventExtractZippedBlobManager")
-	public BlobManager statusEventExtractZippedBlobManager(CloudBlobService cloudBlobService,
+	public CustomBlobManager statusEventExtractZippedBlobManager(CloudBlobService cloudBlobService,
 	                                                 @Qualifier("statusEventExtractZippedBlobContext") BlobContext statusEventExtractZippedBlobContext) {
-		return new BlobManager(cloudBlobService, statusEventExtractZippedBlobContext);
+		return new CustomBlobManager(cloudBlobService, statusEventExtractZippedBlobContext);
 	}
 
 	@Bean
@@ -67,8 +66,8 @@ public class StatusEventExtractConfig {
 
 	@Bean
 	public ResponseBuilder statusEventExtractResponseBuilder(DataExtractTimeUtils statusEventExtractDataExtractTimeUtils,
-	                                                   @Qualifier("statusEventExtractBlobManager") BlobManager statusEventExtractBlobManager,
-	                                                   @Qualifier("statusEventExtractZippedBlobManager") BlobManager statusEventExtractZippedBlobManager) {
+	                                                   @Qualifier("statusEventExtractBlobManager") CustomBlobManager statusEventExtractBlobManager,
+	                                                   @Qualifier("statusEventExtractZippedBlobManager") CustomBlobManager statusEventExtractZippedBlobManager) {
 		return new ResponseBuilder(statusEventExtractDataExtractTimeUtils, statusEventExtractBlobManager, statusEventExtractZippedBlobManager);
 	}
 
@@ -104,8 +103,8 @@ public class StatusEventExtractConfig {
 
 	@Bean
 	public ChunkedAsyncExtractor<ProductStatusEvent> statusEventExtractChunkedAsyncExtractor(
-			@Qualifier("statusEventExtractBlobManager") BlobManager statusEventExtractBlobManager,
-			@Qualifier("statusEventExtractZippedBlobManager") BlobManager statusEventExtractZippedBlobManager,
+			@Qualifier("statusEventExtractBlobManager") CustomBlobManager statusEventExtractBlobManager,
+			@Qualifier("statusEventExtractZippedBlobManager") CustomBlobManager statusEventExtractZippedBlobManager,
 			FailSafeDataExtractStatusHelper statusEventExtractFailSafeDataExtractStatusHelper,
 			DataExtractUtils statusEventExtractDataExtractUtils,
 			Chunker<ProductStatusEvent> statusEventExtractChunker,

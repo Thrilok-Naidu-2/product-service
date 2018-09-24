@@ -49,8 +49,8 @@ storage:
       statusEventExtract:
         storageAccessPolicyName: productExtractSasPolicy
         containerName:  productextracts
-        blobName: productstatusevent.json
-        blobNameZipped: productstatusevent.json.gz
+        blobName: productstatusevent
+        blobNameZipped: productstatusevent
 
 ---
 spring:

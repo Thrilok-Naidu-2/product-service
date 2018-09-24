@@ -1,16 +1,18 @@
 package com.marksandspencer.dataextract.service;
 
-import com.marksandspencer.blob.service.BlobManager;
+import com.marksandspencer.blob.exception.ExtractUploadConfirmationException;
 import com.marksandspencer.dataextract.configuration.ChunkedProcessingConfig;
+import com.marksandspencer.dataextract.configuration.CustomBlobManager;
+import com.marksandspencer.dataextract.configuration.DataExtractBlobContext;
 import com.marksandspencer.dataextract.domain.StatusEventRequest;
 import com.marksandspencer.dataextract.exception.NoExtractCreatedException;
 import com.marksandspencer.dataextract.helper.DataExtractUtils;
 import org.apache.commons.logging.Log;
 import org.apache.commons.logging.LogFactory;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.data.domain.Pageable;
 import org.springframework.scheduling.annotation.Async;
 import org.springframework.scheduling.annotation.AsyncResult;
-import com.marksandspencer.blob.exception.ExtractUploadConfirmationException;
 
 import java.util.Collection;
 import java.util.HashSet;
@@ -29,9 +31,9 @@ public class ChunkedAsyncExtractor<T> implements AsyncExtractor {
 
 	private final Log logger = LogFactory.getLog(getClass());
 
-	private final BlobManager jsonBlobManager;
+	private final CustomBlobManager jsonBlobManager;
 
-	private final BlobManager zippedBlobManager;
+	private final CustomBlobManager zippedBlobManager;
 
 	private final FailSafeDataExtractStatusHelper statusHelper;
 
@@ -47,9 +49,29 @@ public class ChunkedAsyncExtractor<T> implements AsyncExtractor {
 
 	private static final int SLEEPING_TIME_MS = 10000; // 5 Seconds
 
+	private static final String BLOB_NAME_FILE_EXT = ".json"; // 5 Seconds
+
+	private static final String ZIPPED_BLOB_NAME_FILE_EXT = ".json.gz"; // 5 Seconds
+
+
+	@Value("${storage.blob.resourceContext.statusEventExtract.blobName}")
+	private String blobName;
+
+	@Value("${storage.blob.resourceContext.statusEventExtract.blobNameZipped}")
+	private String blobNameZipped;
+
+	@Value("${storage.blob.resourceContext.statusEventExtract.storageAccessPolicyName}")
+	private String storageAccessPolicyName;
+
+	@Value("${storage.blob.resourceContext.statusEventExtract.containerName}")
+	private String containerName;
+
+	@Value("${processing.statusEventExtract.extractInterval}")
+	private int extractInterval;
+
 	public ChunkedAsyncExtractor(
-			final BlobManager blobManager,
-			final BlobManager zippedBlobManager,
+			final CustomBlobManager blobManager,
+			final CustomBlobManager zippedBlobManager,
 			final FailSafeDataExtractStatusHelper statusHelper,
 			final DataExtractUtils dataExtractUtils,
 			final Chunker<T> chunker,
@@ -80,6 +102,7 @@ public class ChunkedAsyncExtractor<T> implements AsyncExtractor {
 			final String mergedExtractFile = dataExtractUtils.mergeJsonArrayChunkFiles(chunkExtractFilesInOrder);
 			try {
 				logger.debug("Uploading merged extract: " + mergedExtractFile);
+				jsonBlobManager.setCustomBlobContext(new DataExtractBlobContext(blobName.concat(statusEventRequest.getStatus().concat(BLOB_NAME_FILE_EXT)), storageAccessPolicyName, containerName, extractInterval));
 				jsonBlobManager.uploadFileAndWaitForCompletion(mergedExtractFile , WAITING_TIME_MS , SLEEPING_TIME_MS );
 			} catch (ExtractUploadConfirmationException exception) {
 				logger.error("Merged extract upload confirmation timedout " + exception.getMessage() , exception);
@@ -87,6 +110,7 @@ public class ChunkedAsyncExtractor<T> implements AsyncExtractor {
 			final String zippedExtractFile = dataExtractUtils.compress(mergedExtractFile);
 			try {
 				logger.debug("Uploading zipped extract: " + zippedExtractFile);
+				zippedBlobManager.setCustomBlobContext(new DataExtractBlobContext(blobName.concat(statusEventRequest.getStatus().concat(ZIPPED_BLOB_NAME_FILE_EXT)), storageAccessPolicyName, containerName, extractInterval));
 				zippedBlobManager.uploadFileAndWaitForCompletion(zippedExtractFile , WAITING_TIME_MS , SLEEPING_TIME_MS );
 			} catch (ExtractUploadConfirmationException exception) {
 				logger.error("Zipped extract upload confirmation timedout " + exception.getMessage() , exception);
