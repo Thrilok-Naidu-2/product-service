@@ -14,7 +14,6 @@ import com.marksandspencer.dataextract.testutils.StatusEventFactory;
 import com.marksandspencer.utils.raml.RamlValidator;
 import io.restassured.RestAssured;
 import io.restassured.module.jsv.JsonSchemaValidator;
-import io.restassured.parsing.Parser;
 import io.restassured.response.Response;
 import io.restassured.response.ValidatableResponse;
 import org.junit.After;
@@ -211,7 +210,7 @@ public abstract class AbstractStatusEventExtractAcceptanceTest {
         sendExtractRequestAndAssertCompletedResponse();
     }
 
-    @Test
+    /*@Test
     public void shouldProvideValidBlobUrlInCompletedMessage() throws IOException {
         givenFirstExtract();
 
@@ -238,7 +237,7 @@ public abstract class AbstractStatusEventExtractAcceptanceTest {
         Collection<ProductStatusEvent> expectedProducts = getExpectedProducts();
 
         assertThat(products.length, is(expectedProducts.size()));
-    }
+    }*/
 
     @Test
     public void shouldProvideValidZippedBlobUrlInCompletedMessage() throws IOException {
