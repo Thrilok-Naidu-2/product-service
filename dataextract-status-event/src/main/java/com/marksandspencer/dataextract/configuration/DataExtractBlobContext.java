@@ -12,7 +12,4 @@ public class DataExtractBlobContext extends BlobContext {
 		return extractInterval + 1;
 	}
 
-	public DataExtractBlobContext(String blobName, String storageAccessPolicyName, String containerName, int extractInterval) {
-		super(blobName, storageAccessPolicyName, containerName, extractInterval + 1);
-	}
 }
