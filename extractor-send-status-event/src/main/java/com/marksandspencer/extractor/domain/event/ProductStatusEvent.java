@@ -24,7 +24,7 @@ import java.util.List;
 				"eventUrl",
 				"eventTime",
 				"eventMessages"})
-@Document(collection = "FailedProductStatusEvents")
+@Document(collection = "FailedProductEvents")
 public class ProductStatusEvent implements Event {
 
 	@Id
