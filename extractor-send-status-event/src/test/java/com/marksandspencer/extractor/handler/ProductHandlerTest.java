@@ -3,7 +3,7 @@ package com.marksandspencer.extractor.handler;
 import com.marksandspencer.eventhub.service.EventHubService;
 import com.marksandspencer.events.integrity.domain.EventHistory;
 import com.marksandspencer.events.integrity.service.EventIntegrityService;
-import com.marksandspencer.extractor.domain.persistence.Product;
+import com.marksandspencer.extractor.domain.Product;
 import com.marksandspencer.extractor.factory.ProductFactory;
 import com.marksandspencer.extractor.factory.events.EventHistoryFactory;
 import com.marksandspencer.extractor.handler.event.ProductStatusEventHandler;

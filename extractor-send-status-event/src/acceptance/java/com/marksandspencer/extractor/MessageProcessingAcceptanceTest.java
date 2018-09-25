@@ -7,7 +7,7 @@ import com.marksandspencer.events.integrity.service.EventIntegrityService;
 import com.marksandspencer.extractor.domain.event.EventEnums;
 import com.marksandspencer.extractor.domain.event.ProductStatusEvent;
 import com.marksandspencer.extractor.domain.kafka.I0016Message;
-import com.marksandspencer.extractor.domain.persistence.Product;
+import com.marksandspencer.extractor.domain.Product;
 import com.marksandspencer.extractor.kafka.Listener;
 import com.marksandspencer.extractor.parser.I0016Parser;
 import com.marksandspencer.extractor.parser.KafkaMessageParser;

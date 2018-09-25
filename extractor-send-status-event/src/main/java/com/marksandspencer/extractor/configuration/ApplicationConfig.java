@@ -17,6 +17,7 @@ import org.springframework.cache.annotation.EnableCaching;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.ComponentScan;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.scheduling.annotation.EnableScheduling;
 import org.springframework.web.servlet.config.annotation.EnableWebMvc;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurerAdapter;
 
@@ -26,22 +27,11 @@ import java.util.Collection;
 @EnableCaching
 @Configuration
 @ComponentScan(value = {"com.marksandspencer.utils", "com.marksandspencer.extractor"})
+@EnableScheduling
 public class ApplicationConfig extends WebMvcConfigurerAdapter {
-
-	/**
-	 * This is used in the Product persistence class when setting the name of the collection in the database.
-	 */
-	@Value("${spring.data.mongodb.collectionName}")
-	private String collectionName;
 
 	@Value("${spring.data.mongodb.maxConnectionIdleTimeInMs}")
 	private int maxConnectionIdleTimeInMs;
-
-	/**
-	 * This is used in the ProductDeleted  persistence class when setting the name of the collection in the database.
-	 */
-	@Value("${spring.data.mongodb.productDeletedCollectionName}")
-	private String productDeletedCollectionName;
 
 	@Bean
 	public EventIntegrityService eventIntegrityService() {
@@ -63,22 +53,6 @@ public class ApplicationConfig extends WebMvcConfigurerAdapter {
 		} else {
 			return MongoClientOptions.builder().sslEnabled(false).maxConnectionIdleTime(maxConnectionIdleTimeInMs).build();
 		}
-	}
-
-	public String getCollectionName() {
-		return collectionName;
-	}
-
-	public void setCollectionName(final String collectionName) {
-		this.collectionName = collectionName;
-	}
-
-	public String getProductDeletedCollectionName() {
-		return productDeletedCollectionName;
-	}
-
-	public void setProductDeletedCollectionName(String productDeletedCollectionName) {
-		this.productDeletedCollectionName = productDeletedCollectionName;
 	}
 
 	@Bean

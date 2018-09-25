@@ -4,11 +4,11 @@ import com.marksandspencer.domain.ChangeTypeEnums;
 import com.marksandspencer.extractor.domain.event.Event;
 import com.marksandspencer.extractor.domain.event.EventEnums;
 import com.marksandspencer.extractor.domain.event.ProductStatusEvent;
-import com.marksandspencer.extractor.domain.persistence.Product;
-import com.marksandspencer.extractor.domain.persistence.Version;
+import com.marksandspencer.extractor.domain.Product;
+import com.marksandspencer.extractor.domain.Version;
 import com.marksandspencer.extractor.exception.EventMessageHandlerException;
 import com.marksandspencer.extractor.kafka.KafkaMessageSender;
-import com.marksandspencer.extractor.repository.FailedProductStatusEventsRepository;
+import com.marksandspencer.extractor.repository.FailedProductEventRepository;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -34,14 +34,14 @@ public class ProductStatusEventHandler {
 
 	private final KafkaMessageSender kafkaMessageSender;
 
-	private static final String PATH_TO_RESOURCE = "/api/products/v1/details/id/";
+	private final FailedProductEventRepository failedProductEventRepository;
 
-	@Autowired
-	private FailedProductStatusEventsRepository failedProductStatusEventsRepository;
+	private static final String PATH_TO_RESOURCE = "/api/products/v1/details/id/";
 	
 	@Autowired
-	public ProductStatusEventHandler(final KafkaMessageSender kafkaMessageSender) {
+	public ProductStatusEventHandler(final KafkaMessageSender kafkaMessageSender, FailedProductEventRepository failedProductEventRepository) {
 		this.kafkaMessageSender = kafkaMessageSender;
+		this.failedProductEventRepository = failedProductEventRepository;
 	}
 
 	public void process(final Product product) {
@@ -97,6 +97,6 @@ public class ProductStatusEventHandler {
 	}
 
 	private void pushEventToBackoutCollection(ProductStatusEvent productStatusEvent) {
-		failedProductStatusEventsRepository.save(productStatusEvent);
+		failedProductEventRepository.save(productStatusEvent);
 	}
 }

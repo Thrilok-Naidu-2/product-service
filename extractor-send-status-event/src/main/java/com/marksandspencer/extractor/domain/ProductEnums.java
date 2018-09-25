@@ -1,4 +1,4 @@
-package com.marksandspencer.extractor.domain.persistence;
+package com.marksandspencer.extractor.domain;
 
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonInclude;
@@ -11,7 +11,6 @@ import java.util.Map;
 public class ProductEnums {
 
 	public static final String NOT_DEFINED = "NotDefined";
-
 
 	public enum AssortmentListType {
 		C_AND_H("ClothingAndHome"),
@@ -60,54 +59,4 @@ public class ProductEnums {
 			return this.value;
 		}
 	}
-
-	public enum SeasonCode {
-		SP("Spring"),
-		SU("Summer"),
-		AU("Autumn"),
-		WI("Winter"),
-		NOT_DEFINED(ProductEnums.NOT_DEFINED);
-
-		private String value;
-
-		private static final Map<String, SeasonCode> CONSTANTS = new HashMap<String, SeasonCode>(5);
-
-		static {
-			for (SeasonCode c : values()) {
-				CONSTANTS.put(c.value, c);
-			}
-		}
-
-		SeasonCode(final String value) {
-			this.value = value;
-		}
-
-		/**
-		 * Map the string values of SeasonCode to the enum.
-		 *
-		 * @param value
-		 * 		string name of the SeasonCode
-		 * @return State enum matching the SeasonCode
-		 */
-		@JsonCreator
-		public static SeasonCode fromValue(final String value) {
-			final SeasonCode constant = CONSTANTS.get(value);
-			if (constant == null) {
-				throw new IllegalArgumentException(value);
-			} else {
-				return constant;
-			}
-		}
-
-		@Override
-		public String toString() {
-			return this.value;
-		}
-
-		@JsonValue
-		public String value() {
-			return this.value;
-		}
-	}
-
 }

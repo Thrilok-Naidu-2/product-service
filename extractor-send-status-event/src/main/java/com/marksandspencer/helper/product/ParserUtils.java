@@ -2,7 +2,7 @@ package com.marksandspencer.helper.product;
 
 import com.marksandspencer.extractor.domain.kafka.I0016Message;
 import com.marksandspencer.extractor.domain.kafka.ProductConstants;
-import com.marksandspencer.extractor.domain.persistence.ProductEnums;
+import com.marksandspencer.extractor.domain.ProductEnums;
 import com.marksandspencer.utils.logging.LoggingConstants;
 import org.apache.commons.lang3.StringUtils;
 

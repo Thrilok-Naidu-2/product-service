@@ -1,8 +1,8 @@
 package com.marksandspencer.extractor.parser;
 
+import com.marksandspencer.extractor.domain.Product;
+import com.marksandspencer.extractor.domain.Version;
 import com.marksandspencer.extractor.domain.kafka.I0016Message;
-import com.marksandspencer.extractor.domain.persistence.Product;
-import com.marksandspencer.extractor.domain.persistence.Version;
 import com.marksandspencer.extractor.logging.ProductLoggingConstants;
 import com.marksandspencer.helper.product.ParserUtils;
 import com.marksandspencer.utils.logging.LoggingConstants;
@@ -20,7 +20,6 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 import static com.marksandspencer.utils.xstream.CommonUtils.notEmptyCollection;
-import static com.marksandspencer.utils.xstream.CommonUtils.trimField;
 import static org.apache.commons.lang3.StringUtils.isNotBlank;
 
 @Component
@@ -29,7 +28,6 @@ public class I0016Parser {
     private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
     private final CommonUtils commonUtils;
-
 
     @Autowired
     public I0016Parser(CommonUtils commonUtils) {
@@ -46,8 +44,6 @@ public class I0016Parser {
             throw e;
         }
     }
-
-
 
     private Product parseArticle(final I0016Message message, final I0016Message.Article article) {
         try {
@@ -95,21 +91,6 @@ public class I0016Parser {
                     if (StringUtils.equals(article.getBaseUoM(), uom.getUomName())) {
                         final Version version = new Version();
                         version.setVersion(0); //default value whilst we wait for info about where to get data from
-                        version.setDepth(uom.getLength());
-                        version.setHeight(uom.getHeight());
-                        version.setWidth(uom.getWidth());
-                        version.setUnitsOfDimension(uom.getUoDiso());
-                        version.setVolume(uom.getVolume());
-                        version.setUnitsOfVolume(uom.getVolumeUoMiso());
-                        version.setGrossWeight(uom.getGrossWeight());
-
-                        if (article.getFoodsUnitWeight() != null) {
-                            version.setUnitNetWeight(convertToDouble(trimField(article.getFoodsUnitWeight().getUnitNetWeight())));
-
-                            version.setDrainedWeight(convertToDouble(trimField(article.getFoodsUnitWeight().getPackNetContent())));
-                        }
-
-                        version.setUnitsOfWeight(uom.getWeightUoMiso());
 
                         final Version.Barcodes barcodes = new Version.Barcodes();
                         final List<String> shortCode = new ArrayList<>();
@@ -124,13 +105,6 @@ public class I0016Parser {
                         barcodes.setEan8(ean8);
                         barcodes.setUpc(upc);
                         version.setBarcodes(barcodes);
-
-                        final Version.ComparativePricing comparativePricing = new Version.ComparativePricing();
-
-                        comparativePricing.setValue(convertToDouble(trimField(article.getCompPriceUnit())));
-
-                        comparativePricing.setUnitsOfComparison(article.getContentUnitISO());
-                        version.setComparativePricing(comparativePricing);
 
                         versions.add(version);
                     }
@@ -185,7 +159,5 @@ public class I0016Parser {
         }
         return LoggingConstants.DOUBLE_NOT_DEFINED;
     }
-
-
 }
 

@@ -9,7 +9,6 @@ import org.slf4j.MDC;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
-
 @Component
 public class KafkaMessageHandler {
 
@@ -56,5 +55,4 @@ public class KafkaMessageHandler {
             logger.warn("No IDocNum found for message");
         }
     }
-
 }

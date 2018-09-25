@@ -1,7 +1,7 @@
 package com.marksandspencer.extractor.factory;
 
-import com.marksandspencer.extractor.domain.persistence.Product;
-import com.marksandspencer.extractor.domain.persistence.ProductEnums;
+import com.marksandspencer.extractor.domain.Product;
+import com.marksandspencer.extractor.domain.ProductEnums;
 import com.marksandspencer.utils.files.FileUtils;
 import org.springframework.stereotype.Component;
 

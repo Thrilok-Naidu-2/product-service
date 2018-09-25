@@ -1,8 +1,8 @@
 package com.marksandspencer.extractor.factory;
 
-import com.marksandspencer.extractor.domain.persistence.Product;
-import com.marksandspencer.extractor.domain.persistence.ProductEnums;
-import com.marksandspencer.extractor.domain.persistence.Version;
+import com.marksandspencer.extractor.domain.Product;
+import com.marksandspencer.extractor.domain.ProductEnums;
+import com.marksandspencer.extractor.domain.Version;
 import org.springframework.stereotype.Component;
 
 import java.time.Instant;
@@ -10,7 +10,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 import static java.util.Arrays.asList;
-
 
 @Component
 public class ProductFactory {
@@ -52,35 +51,4 @@ public class ProductFactory {
         product.setLastUpdatedSource(instant);
         return product;
     }
-
-    public static Product getProduct_001_UPC_Removed() {
-        final Product product = new Product();
-        product.setProductId(DEFAULT_PRODUCT_ID);
-        product.setStatus("07");
-        product.setAssortmentListType(ProductEnums.AssortmentListType.C_AND_H);
-        final Instant instant = Instant.parse("2017-03-14T13:23:03Z");
-        product.setLastUpdatedSource(instant);
-        return product;
-    }
-
-    public static Product getProduct_001_Deleted() {
-        final Product product = new Product();
-        product.setProductId(DEFAULT_PRODUCT_ID);
-        product.setStatus("08");
-        product.setAssortmentListType(ProductEnums.AssortmentListType.C_AND_H);
-        final Instant instant = Instant.parse("2017-03-14T13:23:03Z");
-        product.setLastUpdatedSource(instant);
-        return product;
-    }
-
-    public static Product getDefaultProductOutDated() {
-        final Product product = new Product();
-        product.setProductId(DEFAULT_PRODUCT_ID);
-        product.setStatus("04");
-        product.setAssortmentListType(ProductEnums.AssortmentListType.C_AND_H);
-        product.setLastUpdatedSource(Instant.parse("2016-03-14T12:23:03Z"));
-        return product;
-    }
-
-
 }
