@@ -51,6 +51,17 @@ public class ProductDeleteEventHandlerTest {
     }
 
     @Test
+    public void testHandlerIfEventDoesNotHaveChangedAttributesWhenProductDoesNotHaveBarcodeAndExistingArticle() throws Exception {
+        Map<String, String> changedAttributes = new HashMap();
+        ReflectionTestUtils.setField(productDeleteEventHandler, BASE_URL, URL);
+        final EventMetaData eventMetaData = productDeleteEventHandler.buildDeleteEvent(buildProduct(), changedAttributes);
+        assertNotNull(eventMetaData.getId());
+        assertTrue(changedAttributes.isEmpty());
+        assertNotNull(eventMetaData.getUrl());
+        assertNotNull(eventMetaData.getEventTrigger());
+    }
+
+    @Test
     public void testHandlerIfEventAttributesAreValidWhenTheProductIsChanged() throws Exception {
         Map<String, String> changedAttributes = new HashMap();
         changedAttributes.put(UPC, UPC_VALUE);

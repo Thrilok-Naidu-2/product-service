@@ -53,12 +53,16 @@ public class ProductDeletionHandler {
     public void processMessage(final I0016Message message) {
 
         try {
+
+            // in deleted status 08
             List<Product> deletedProducts = i0016DeletionParser.parseMessageForDeletedProducts(message);
+
             List<Product> upcDeletedProducts = i0016DeletionParser.parseMessageForUpcRemovedProducts(message);
 
             List<String> deletionIds = deletedProducts.stream().map(product -> product.getProductId()).collect(Collectors.toList());
 
             if (deletionIds.size() > 0) {
+
                 MDC.put(LOGGING_FIELD_DELETIONIDS, Objects.toString(deletionIds));
                 logger.info("Successfully parsed records for deletion with Status 08, found {} to delete", deletionIds.size());
                 MDC.remove(LOGGING_FIELD_DELETIONIDS);
@@ -107,6 +111,11 @@ public class ProductDeletionHandler {
         if (existingProduct == null) {
 
             logger.warn("Existing Product with ID: " + product.getProductId() + " is not found for deletion");
+
+            /**emit deleted events for not existing article and the article has status of 08 **/
+            if (sendEvents) {
+                productDeleteEventHandler.process(product, EventEnums.PRODUCT_DELETE_EVENT);
+            }
             /** Even there is no existing record we need to save the deleted product into Deleted Collection so that we can compare when valid or out of sequence article
              * comes later with status 05 and it should be handled in ProductUpdateHandler. Also we need to ensure to save first occurance of Deletion to retain the UPC info
              */
