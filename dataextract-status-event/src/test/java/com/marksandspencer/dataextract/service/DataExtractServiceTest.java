@@ -27,7 +27,7 @@ public class DataExtractServiceTest {
 
     public static final String STATUS = "05";
 
-    private static final String DATAEXTRACT_STATUS_URL = "/api/products/v1/dataextract/firstlive";
+    private static final String DATAEXTRACT_STATUS_URL = "/api/products/v1/dataextract/status/05";
 
     @Mock
     private DataExtractStatus dataExtractStatus;

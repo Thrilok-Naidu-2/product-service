@@ -50,7 +50,7 @@ public abstract class AbstractExtractControllerTest {
 
 	protected static final String STATUS = "05";
 
-	protected static final StatusEventRequest STATUS_EVENT_REQUEST = new StatusEventRequest(STATUS, "/api/products/v1/dataextract/firstlive");
+	protected static final StatusEventRequest STATUS_EVENT_REQUEST = new StatusEventRequest(STATUS, "/api/products/v1/dataextract/status/05");
 
 	protected static final OngoingResponse DUMMY_RESPONSE = new OngoingResponse(STARTED, SAS_TEST_URL, SAS_TEST_ZIP_URL, CURRENT_TIME, EXPECTED_AT);
 

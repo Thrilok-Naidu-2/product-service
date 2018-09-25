@@ -23,7 +23,7 @@ public class StatusEventExtractController extends AbstractExtractController {
         super(dataExtractService, responseBuilder);
     }
 
-    @RequestMapping(value = "/dataextract/firstlive", method = RequestMethod.GET)
+    @RequestMapping(value = "/dataextract/status/05", method = RequestMethod.GET)
     public ResponseEntity<DataExtractResponse> getDataExtract(final HttpServletRequest request) {
         return super.getDataExtract(Constant.PRODUCT_LIVE_STATUS, request);
     }

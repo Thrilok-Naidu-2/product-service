@@ -102,7 +102,7 @@ public abstract class AbstractStatusEventExtractAcceptanceTest {
 
     private static final String[] SCHEMA_EXTENSIONS = {"schema.json"};
 
-    protected static final String DATAEXTRACT_URL = "/api/products/v1/dataextract/firstlive";
+    protected static final String DATAEXTRACT_URL = "/api/products/v1/dataextract/status/05";
 
     @LocalServerPort
     protected int port;
