@@ -6,6 +6,7 @@ import com.marksandspencer.extractor.domain.event.ProductStatusEvent;
 import com.marksandspencer.extractor.domain.Product;
 import com.marksandspencer.extractor.factory.ProductFactory;
 import com.marksandspencer.extractor.kafka.KafkaMessageSender;
+import com.marksandspencer.extractor.repository.FailedProductEventRepository;
 import org.junit.Test;
 
 import static org.junit.Assert.assertEquals;
@@ -20,7 +21,9 @@ public class ProductStatusEventHandlerTest {
 
     private final KafkaMessageSender kafkaMessageSender = mock(KafkaMessageSender.class);
 
-    private final ProductStatusEventHandler productStatusEventHandler = new ProductStatusEventHandler(kafkaMessageSender);
+    private final FailedProductEventRepository failedProductEventRepository = mock(FailedProductEventRepository.class);
+
+    private final ProductStatusEventHandler productStatusEventHandler = new ProductStatusEventHandler(kafkaMessageSender, failedProductEventRepository);
 
     private String pathToProduct = "product-service.dev.platform.mnscorp.net/api/products/v1/details/id/";
 

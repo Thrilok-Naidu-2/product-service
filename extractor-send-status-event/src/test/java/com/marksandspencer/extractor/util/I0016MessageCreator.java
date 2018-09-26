@@ -1,8 +1,6 @@
 package com.marksandspencer.extractor.util;
 
 import com.marksandspencer.extractor.domain.kafka.I0016Message;
-import com.marksandspencer.extractor.domain.kafka.ProductConstants;
-import com.marksandspencer.extractor.domain.ProductEnums;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -10,6 +8,7 @@ import java.util.Collections;
 import java.util.List;
 
 public class I0016MessageCreator {
+
     private static final String BARCODE_SHORT = "12345";
 
     private static final String BARCODE_MED = "12345678";
@@ -35,8 +34,6 @@ public class I0016MessageCreator {
     private static final String WEIGHT_UoM_ISO = "KGM";
 
     private static final String VOLUME_UoM_ISO = "CMQ";
-
-    private static final String DIS = "DIS";
 
     private static final String VENDOR_NO = "M00092";
 
@@ -118,7 +115,6 @@ public class I0016MessageCreator {
 
         List<I0016Message.HierarchyLevel> hierarchyLevels = createDefaultProductHierarchies();
         article.setHierarchyLevel(hierarchyLevels);
-        article.setSeason(createSeasons());
         article.setPeriodIndicator("M");
         article.setTotalShelfLife("10");
         article.setSite(createValidDemandPlanningList());
@@ -197,16 +193,6 @@ public class I0016MessageCreator {
         uom.setEan(Collections.singletonList(ean));
         uomList.add(uom);
         return uomList;
-    }
-
-    public static List<I0016Message.Season> createSeasons() {
-        List<I0016Message.Season> seasons = new ArrayList<>(5);
-        seasons.add(new I0016Message.Season(ProductEnums.SeasonCode.WI.name(), "2016"));
-        seasons.add(new I0016Message.Season(ProductEnums.SeasonCode.SP.name(), "2017"));
-        seasons.add(new I0016Message.Season(ProductEnums.SeasonCode.SU.name(), "2017"));
-        seasons.add(new I0016Message.Season(ProductEnums.SeasonCode.AU.name(), "2017"));
-        seasons.add(new I0016Message.Season(ProductEnums.SeasonCode.WI.name(), "2017"));
-        return seasons;
     }
 
     public static List<I0016Message.Site> createDemandPlanning() {
@@ -309,7 +295,6 @@ public class I0016MessageCreator {
 
         I0016Message.Uom uom = new I0016Message.Uom();
 
-        uom.setUomName(ProductConstants.UoM_POR);
         uom.setUomToBaseUoMNumerator(baseUoMNumerator);
         uom.setUoMToBaseUoMDenominator(baseUoMDenominator);
         uomList.add(uom);

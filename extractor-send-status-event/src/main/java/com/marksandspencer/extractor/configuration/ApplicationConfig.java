@@ -1,6 +1,5 @@
 package com.marksandspencer.extractor.configuration;
 
-import com.marksandspencer.eventhub.service.EventHubService;
 import com.marksandspencer.events.integrity.service.EventIntegrityService;
 import com.marksandspencer.extractor.domain.kafka.I0016Message;
 import com.marksandspencer.utils.json.util.ValidationJsonUtils;
@@ -36,14 +35,6 @@ public class ApplicationConfig extends WebMvcConfigurerAdapter {
 	@Bean
 	public EventIntegrityService eventIntegrityService() {
 		return new EventIntegrityService();
-	}
-
-	@Bean
-	public EventHubService eventHubService(@Value("${eventhub.sasKey}") final String sasKey,
-										   @Value("${eventhub.sasKeyName}") final String sasKeyName,
-										   @Value("${eventhub.nameSpaceName}") final String nameSpaceName,
-										   @Value("${eventhub.eventHubName}") final String eventHubName) {
-		return new EventHubService(sasKey, sasKeyName, nameSpaceName, eventHubName, null);
 	}
 
 	@Bean

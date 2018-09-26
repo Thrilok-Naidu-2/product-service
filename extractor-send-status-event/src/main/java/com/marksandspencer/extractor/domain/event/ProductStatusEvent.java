@@ -41,6 +41,18 @@ public class ProductStatusEvent implements Event {
 
 	private List<EventMessage> eventMessages;
 
+	public ProductStatusEvent() {
+	}
+
+	public ProductStatusEvent(final String eventId, final String eventName, final String eventType, final String eventUrl, final Instant eventTime, final List<EventMessage> eventMessages) {
+		this.eventId = eventId;
+		this.eventName = eventName;
+		this.eventType = eventType;
+		this.eventUrl = eventUrl;
+		this.eventTime = eventTime;
+		this.eventMessages = eventMessages;
+	}
+
 	public String getEventId() {
 		return eventId;
 	}
@@ -94,13 +106,10 @@ public class ProductStatusEvent implements Event {
 		if (this == o) {
 			return true;
 		}
-
 		if (o == null || getClass() != o.getClass()) {
 			return false;
 		}
-
 		ProductStatusEvent that = (ProductStatusEvent) o;
-
 		return new EqualsBuilder()
 				.append(eventId, that.eventId)
 				.append(eventName, that.eventName)
@@ -197,13 +206,10 @@ public class ProductStatusEvent implements Event {
 			if (this == o) {
 				return true;
 			}
-
 			if (o == null || getClass() != o.getClass()) {
 				return false;
 			}
-
 			EventMessage that = (EventMessage) o;
-
 			return new EqualsBuilder()
 					.append(productId, that.productId)
 					.append(assortmentListType, that.assortmentListType)
@@ -264,13 +270,10 @@ public class ProductStatusEvent implements Event {
 			if (this == o) {
 				return true;
 			}
-
 			if (o == null || getClass() != o.getClass()) {
 				return false;
 			}
-
 			Version that = (Version) o;
-
 			return new EqualsBuilder()
 					.append(version, that.version)
 					.append(barcodes, that.barcodes)

@@ -20,9 +20,6 @@ public class ProductHandler {
 
 	private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
-	@Value("${eventhub.sendEvents}")
-	private boolean sendEvents;
-
 	@Value("${kafka.sendEvents}")
 	private boolean sendKafkaEvents;
 
