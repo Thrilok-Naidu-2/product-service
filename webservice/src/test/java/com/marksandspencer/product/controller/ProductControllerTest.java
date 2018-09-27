@@ -24,6 +24,7 @@ import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvcBuilder;
 import org.springframework.test.web.servlet.setup.MockMvcBuilders;
 
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.HashMap;
@@ -720,6 +721,7 @@ public class ProductControllerTest {
 				.statusCode(SC_UNSUPPORTED_MEDIA_TYPE);
 	}
 
+
 	@Test
 	public void shouldGetProductsByPostHierarchyLevel8ValuesAndStrokeForJson() {
 		when(productService.getProductListingByAttributeWithOptionalFilter(pageRequest, ATTRIBUTE_HIERARCHY_LEVEL_8, Arrays.asList(HIERARCHY_LEVEL_8_1, HIERARCHY_LEVEL_8_2), ATTRIBUTE_STROKE_NUMBER, STROKE, ATTRIBUTE_REPLENISHMENT_METHOD, "")).thenReturn(pagedProductList);
@@ -777,7 +779,7 @@ public class ProductControllerTest {
 	public void shouldGetProductsGroupedByStrokeNumberForHierarchyLevel8() {
 		when(productService.getGroupsByGroupingWithAttributeWithOptionalFilter(ATTRIBUTE_STROKE_NUMBER, "", ATTRIBUTE_HIERARCHY_LEVEL_8, Arrays.asList(HIERARCHY_LEVEL_8_1, HIERARCHY_LEVEL_8_2), ATTRIBUTE_STROKE_NUMBER, "", ATTRIBUTE_REPLENISHMENT_METHOD, "")).thenReturn(groupList);
 
-		String[] stroke = new String[] {ATTRIBUTE_STROKE_NUMBER};
+		ArrayList<String> stroke = new ArrayList<>(Arrays.asList(ATTRIBUTE_STROKE_NUMBER));
 
 		given()
 				.accept(MediaType.APPLICATION_JSON_VALUE)
@@ -800,7 +802,7 @@ public class ProductControllerTest {
 	public void shouldGetProductsGroupedByStrokeNumberAndColourCodeForHierarchyLevel8() {
 		when(productService.getGroupsByGroupingWithAttributeWithOptionalFilter(ATTRIBUTE_STROKE_NUMBER, ATTRIBUTE_COLOUR_CODE, ATTRIBUTE_HIERARCHY_LEVEL_8, Arrays.asList(HIERARCHY_LEVEL_8_1, HIERARCHY_LEVEL_8_2),
 				ATTRIBUTE_STROKE_NUMBER, "", ATTRIBUTE_REPLENISHMENT_METHOD, "")).thenReturn(groupList);
-		String[] strokeColour = new String[] {ATTRIBUTE_STROKE_NUMBER, ATTRIBUTE_COLOUR_CODE};
+		ArrayList<String> strokeColour = new ArrayList<>(Arrays.asList(ATTRIBUTE_STROKE_NUMBER, ATTRIBUTE_COLOUR_CODE));
 
 		given()
 				.accept(MediaType.APPLICATION_JSON_VALUE)
@@ -821,7 +823,7 @@ public class ProductControllerTest {
 	public void shouldGetProductsGroupedByParentProductIdForHierarchyLevel8() {
 		when(productService.getGroupsByGroupingWithAttributeWithOptionalFilter(ATTRIBUTE_PARENT_PRODUCT_ID, "", ATTRIBUTE_HIERARCHY_LEVEL_8, Arrays.asList(HIERARCHY_LEVEL_8_1, HIERARCHY_LEVEL_8_2), ATTRIBUTE_STROKE_NUMBER, "", ATTRIBUTE_REPLENISHMENT_METHOD, "")).thenReturn(groupList);
 
-		String[] parentProduct = new String[] {ATTRIBUTE_PARENT_PRODUCT_ID};
+		ArrayList<String> parentProduct = new ArrayList<>(Arrays.asList(ATTRIBUTE_PARENT_PRODUCT_ID));
 
 		given()
 				.accept(MediaType.APPLICATION_JSON_VALUE)
@@ -842,7 +844,7 @@ public class ProductControllerTest {
 	public void shouldNotGetProductsGroupedByWrongGrouping() {
 		when(productService.getGroupsByGroupingWithAttributeWithOptionalFilter("colourDesc", "", ATTRIBUTE_HIERARCHY_LEVEL_8, Arrays.asList(HIERARCHY_LEVEL_8_1, HIERARCHY_LEVEL_8_2), ATTRIBUTE_STROKE_NUMBER, "", ATTRIBUTE_REPLENISHMENT_METHOD, "")).thenReturn(groupList);
 
-		String[] colour = new String[] {"colourDesc"};
+		ArrayList<String> colour = new ArrayList<>(Arrays.asList("colourDesc"));
 
 		given()
 				.accept(MediaType.APPLICATION_JSON_VALUE)

@@ -162,7 +162,7 @@ public class ProductGroupingTest {
 	}
 
 	@Test
-	public void shouldReturnGroupByStrokeNumberAndColourCode(){
+	public void shouldReturnGroupByStrokeNumberAndColourCode() {
 		withParameter(PARAMETER_GROUPING, ATTRIBUTE_STROKE_NUMBER);
 		withParameter(PARAMETER_GROUPING, ATTRIBUTE_COLOUR_CODE);
 		withHierarchyLevel8Body(Arrays.asList(HIERARCHY_LEVEL_8_1));
@@ -392,7 +392,7 @@ public class ProductGroupingTest {
 
 	private ValidatableResponse postAndAssertStatus(final Map<String, ?> parametersMap, final Object postBody, final int status, final String contentType) {
 		return
-				given()
+		given()
 						.contentType(ContentType.JSON)
 						.queryParams(parametersMap)
 						.body(postBody)
@@ -401,7 +401,7 @@ public class ProductGroupingTest {
 						.then()
 						.statusCode(status)
 						.body(matchesJsonSchemaInClasspath(SUCCESS_RESPONSE_JSON_SCHEMA))
-						.header("Content-Type",equalToIgnoringWhiteSpace("application"+contentType+"json"));
+						.header("Content-Type", equalToIgnoringWhiteSpace("application" + contentType + "json"));
 	}
 
 	private void assertResponseHasExpectedGroups(final ValidatableResponse response) {

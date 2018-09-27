@@ -40,6 +40,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import javax.validation.Valid;
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.List;
 
 @RestController
@@ -220,7 +221,7 @@ public class ProductController {
 							+ "Default sort order is ascending. "
 							+ "Multiple sort criteria are supported.")})
 	public ResponseEntity<GroupListing> getProductsByHierarchyLevel8WithStrokeFilter(@Valid @RequestBody final HierarchyLevel8Values hierarchyLevel8Values,
-																					 @RequestParam(required = false, value = "grouping") final String[] grouping,
+																					 @RequestParam(required = false, value = "grouping") final ArrayList<String> grouping,
 																					 @RequestParam(required = false, value = "stroke", defaultValue = "") final String strokeNumber,
 																					 @RequestParam(required = false, value = "replenishmentMethod", defaultValue = "") final String replenishmentMethod) {
 		if (grouping != null) {
@@ -231,17 +232,17 @@ public class ProductController {
 	}
 
 	private ResponseEntity<GroupListing> getProductGroupingListResponseEntity(final HierarchyLevel8Values hierarchyLevel8Values,
-																			  final String[] grouping,
+																			  final ArrayList<String> grouping,
 																			  final String strokeNumber,
 																			  final String replenishmentMethod) {
 		HttpHeaders headers = new HttpHeaders();
 		String topGrouping = "";
 		String nestedGrouping = "";
-		if (grouping.length == 2) {
-			topGrouping = grouping[0];
-			nestedGrouping = grouping[1];
-		} else if (grouping.length == 1) {
-			topGrouping = grouping[0];
+		if (grouping.size() == 2) {
+			topGrouping = grouping.get(0);
+			nestedGrouping = grouping.get(1);
+		} else if (grouping.size() == 1) {
+			topGrouping = grouping.get(0);
 		}
 		headers.setContentType(MediaType.valueOf(getGroupingContentType(topGrouping, nestedGrouping)));
 		final GroupList groups = productService.getGroupsByGroupingWithAttributeWithOptionalFilter(topGrouping, nestedGrouping, "hierarchyLevel8", hierarchyLevel8Values.getHierarchyLevel8(), STROKE_NUMBER, strokeNumber, REPLENISHMENT, convertReplenishmentMethod(replenishmentMethod));
