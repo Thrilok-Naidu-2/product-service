@@ -33,7 +33,6 @@ dependencies {
     compile "ch.qos.logback:logback-access:1.2.1"
     compile "com.thoughtworks.xstream:xstream:1.4.10"
     compile "com.marksandspencer:common-utils:1.0.6"
-    compile "com.marksandspencer:event-integrity-service:1.0"
 
     testCompile "de.flapdoodle.embed:de.flapdoodle.embed.mongo:2.0.3"
 

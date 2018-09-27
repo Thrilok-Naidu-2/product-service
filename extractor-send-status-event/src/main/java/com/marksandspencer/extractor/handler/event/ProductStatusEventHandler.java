@@ -1,11 +1,11 @@
 package com.marksandspencer.extractor.handler.event;
 
-import com.marksandspencer.domain.ChangeTypeEnums;
+import com.marksandspencer.extractor.domain.Product;
+import com.marksandspencer.extractor.domain.Version;
+import com.marksandspencer.extractor.domain.enums.ChangeTypeEnums;
 import com.marksandspencer.extractor.domain.event.Event;
 import com.marksandspencer.extractor.domain.event.EventEnums;
 import com.marksandspencer.extractor.domain.event.ProductStatusEvent;
-import com.marksandspencer.extractor.domain.Product;
-import com.marksandspencer.extractor.domain.Version;
 import com.marksandspencer.extractor.exception.EventMessageHandlerException;
 import com.marksandspencer.extractor.kafka.KafkaMessageSender;
 import com.marksandspencer.extractor.repository.FailedProductEventRepository;

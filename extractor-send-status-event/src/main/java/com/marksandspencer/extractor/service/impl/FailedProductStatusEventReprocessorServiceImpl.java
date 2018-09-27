@@ -32,6 +32,7 @@ public class FailedProductStatusEventReprocessorServiceImpl implements FailedEve
 
 	@Override
 	public void reprocessFailedEvents() {
+		logger.info("Start job - FailedProductStatusEventReprocessor");
 		Pageable pageable = new PageRequest(0, 10);
 		Page<ProductStatusEvent> failedProductStatusEvents;
 		do {
@@ -40,6 +41,7 @@ public class FailedProductStatusEventReprocessorServiceImpl implements FailedEve
 				failedProductStatusEvents.getContent().forEach(this::resendProductStatusEventToKafka);
 			}
 		} while (hasMoreEventsToBeReprocessed(failedProductStatusEvents));
+		logger.info("End job - FailedProductStatusEventReprocessor");
 	}
 
 	private void resendProductStatusEventToKafka(ProductStatusEvent failedProductStatusEvent) {

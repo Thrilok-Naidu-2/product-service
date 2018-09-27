@@ -5,7 +5,6 @@ import com.marksandspencer.extractor.domain.Version;
 import com.marksandspencer.extractor.domain.kafka.I0016Message;
 import com.marksandspencer.extractor.logging.ProductLoggingConstants;
 import com.marksandspencer.helper.product.ParserUtils;
-import com.marksandspencer.utils.logging.LoggingConstants;
 import com.marksandspencer.utils.xstream.CommonUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.slf4j.Logger;
@@ -62,17 +61,15 @@ public class I0016Parser {
         final I0016Message.ArticleHeader articleHeader = i0016Message.getPayload().getArticleHeader();
         Product product = new Product();
         product = createRequiredProductAttributes(i0016Message, article, product);
-
         product.setVersion(createVersions(article));
         return product;
     }
 
     private Product createRequiredProductAttributes(final I0016Message i0016Message, final I0016Message.Article article, final Product product) {
-        final I0016Message.ArticleHeader articleHeader = i0016Message.getPayload().getArticleHeader();
         product.setProductId((String) commonUtils.requiredFieldConversion(article.getArticleNo(), "ArticleNo"));
         product.setLastUpdatedSource(getLastUpdatedSource(i0016Message));
         product.setAssortmentListType(ParserUtils.parseAssortmentListType(article.getAssortmentListType()));
-        product.setStatus((String) commonUtils.requiredShortFieldConversion(article.getCreationStatus(), "CreationStatus"));
+        product.setStatus(commonUtils.requiredShortFieldConversion(article.getCreationStatus(), "CreationStatus"));
         return product;
     }
 
@@ -116,7 +113,6 @@ public class I0016Parser {
 
     private void extractBarcode(final I0016Message.Article article, final I0016Message.Uom uom, final List<String> shortCode,
                                 final List<String> ean13, final List<String> ean8, final List<String> upc) {
-
         if (uom.getEan() != null) {
             for (final I0016Message.Ean ean : uom.getEan()) {
                 switch (ean.getIntlArticleNoCat().toUpperCase()) {
@@ -147,17 +143,6 @@ public class I0016Parser {
                 }
             }
         }
-    }
-
-    public double convertToDouble(final String number) {
-        if (number != null) {
-            try {
-                return Double.parseDouble(number);
-            } catch (NumberFormatException e) {
-                return LoggingConstants.DOUBLE_NOT_DEFINED;
-            }
-        }
-        return LoggingConstants.DOUBLE_NOT_DEFINED;
     }
 }
 

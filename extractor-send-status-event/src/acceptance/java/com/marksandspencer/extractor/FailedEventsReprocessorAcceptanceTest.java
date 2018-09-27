@@ -36,8 +36,6 @@ import java.util.concurrent.TimeUnit;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNotNull;
-import static org.junit.Assert.assertNull;
-import static org.junit.Assert.assertThat;
 import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
 
 @RunWith(SpringRunner.class)
@@ -48,6 +46,9 @@ public class FailedEventsReprocessorAcceptanceTest {
 
 	@Value("${kafka.statusEvent.topic}")
 	private String productStatusEventTopic;
+
+	@Value("${scheduler.cron.failedStatusEventReprocessor}")
+	private String failedStatusEventReprocessorCron;
 
 	@Autowired
 	FailedEventReprocessor failedEventReprocessor;
@@ -95,8 +96,8 @@ public class FailedEventsReprocessorAcceptanceTest {
 	}
 
 	private void pollKafkaTopicAndAssertEventData(final BlockingQueue<ConsumerRecord<String, String>> productStatusEventRecords) throws InterruptedException, IOException {
-		ConsumerRecord<String, String> receivedProductStatusEvent = productStatusEventRecords.poll(3, TimeUnit.SECONDS);
+		ConsumerRecord<String, String> receivedProductStatusEvent = productStatusEventRecords.poll(1, TimeUnit.SECONDS);
 		assertNotNull("Product Status Event not sent", receivedProductStatusEvent);
-		assertEquals("Reprocessed event not deleted from repository", Collections.emptyList(), failedProductEventRepository.findAll());
+		assertEquals("Reprocessed event not deleted from db", Collections.emptyList(), failedProductEventRepository.findAll());
 	}
 }

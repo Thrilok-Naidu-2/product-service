@@ -12,7 +12,7 @@ public class FailedEventReprocessor {
 	FailedEventReprocessorService failedEventReprocessorService;
 
 	/* Runs every day */
-	@Scheduled(cron = "0 0 0 * * ?")
+	@Scheduled(cron = "#{applicationConfig.getFailedStatusEventReprocessorCron()}")
 	public void reprocessFailedProductStatusEvents() {
 		failedEventReprocessorService.reprocessFailedEvents();
 	}

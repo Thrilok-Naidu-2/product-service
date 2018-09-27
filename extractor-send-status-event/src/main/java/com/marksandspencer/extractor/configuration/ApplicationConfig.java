@@ -1,6 +1,5 @@
 package com.marksandspencer.extractor.configuration;
 
-import com.marksandspencer.events.integrity.service.EventIntegrityService;
 import com.marksandspencer.extractor.domain.kafka.I0016Message;
 import com.marksandspencer.utils.json.util.ValidationJsonUtils;
 import com.marksandspencer.utils.xstream.XStreamFactory;
@@ -32,10 +31,8 @@ public class ApplicationConfig extends WebMvcConfigurerAdapter {
 	@Value("${spring.data.mongodb.maxConnectionIdleTimeInMs}")
 	private int maxConnectionIdleTimeInMs;
 
-	@Bean
-	public EventIntegrityService eventIntegrityService() {
-		return new EventIntegrityService();
-	}
+	@Value("${scheduler.cron.failedStatusEventReprocessor}")
+	private String failedStatusEventReprocessorCron;
 
 	@Bean
 	public MongoClientOptions mongoClientOptions(final SecurityConfig securityConfig) {
@@ -56,6 +53,10 @@ public class ApplicationConfig extends WebMvcConfigurerAdapter {
 		final SpringBootMetricsCollector springBootMetricsCollector = new SpringBootMetricsCollector(publicMetrics);
 		springBootMetricsCollector.register();
 		return springBootMetricsCollector;
+	}
+
+	public String getFailedStatusEventReprocessorCron() {
+		return failedStatusEventReprocessorCron;
 	}
 
 	/**

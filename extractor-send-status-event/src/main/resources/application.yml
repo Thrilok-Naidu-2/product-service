@@ -38,6 +38,9 @@ kafka:
   statusEvent:
     topic: ProductStatusEvent
     enabled: true
+scheduler:
+  cron:
+    failedStatusEventReprocessor: "0 0 0 * * ?"
 
 server:
   port: 1993

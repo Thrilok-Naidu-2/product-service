@@ -1,8 +1,8 @@
 package com.marksandspencer.extractor;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.marksandspencer.domain.ChangeTypeEnums;
 import com.marksandspencer.extractor.domain.Product;
+import com.marksandspencer.extractor.domain.enums.ChangeTypeEnums;
 import com.marksandspencer.extractor.domain.event.EventEnums;
 import com.marksandspencer.extractor.domain.event.ProductStatusEvent;
 import com.marksandspencer.extractor.domain.kafka.I0016Message;
