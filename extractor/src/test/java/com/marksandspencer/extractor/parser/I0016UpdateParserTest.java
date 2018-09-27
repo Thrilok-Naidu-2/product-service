@@ -1080,7 +1080,7 @@ public class I0016UpdateParserTest {
 		final I0016Message.FoodsUnitWeight foodsUnitWeight = new I0016Message.FoodsUnitWeight();
 		foodsUnitWeight.setPackNetContent("12");
 		foodsUnitWeight.setUnitNetWeight(TWO_AS_STRING);
-		sapMessage.getPayload().getArticleHeader().getArticles().get(0).setFoodsUnitWeight(foodsUnitWeight);
+		sapMessage.getPayload().getArticleHeader().getArticles().get(0).setFoodsUnitWeight(Arrays.asList(foodsUnitWeight, foodsUnitWeight));
 
 		sapMessage.getPayload().getArticleHeader().getArticles().get(0).setCompPriceUnit(ONE_AS_STRING);
 		sapMessage.getPayload().getArticleHeader().getArticles().get(0).setContentUnitISO("contentUnitISO");
