@@ -324,6 +324,21 @@ public class MessageProcessingAcceptanceTest {
     }
 
     @Test
+    public void shouldDeleteNotAlreadyExistingProductWithStatus08() throws InterruptedException {
+        addMessageFromFile(FILE_NAME_PRODUCT_08_STATUS);
+
+        processMessagesIntoProducts();
+
+        setDeletedProductsFromMessages();
+
+        assertNumberOfRepositoryDeletions(1);
+        assertNumberOfProductDeletedRepositoryAdditions(1);
+        ProductDeleted productDeleted = deletedProducts.get(0);
+        assertDeletedProductWithoutBarcode(productDeleted, DELETED_PRODUCT_ID, DELETED_PRODUCT_MESSAGE_ID, DELETED_PRODUCT_LAST_UPDATE_SOURCE, DELETED_PRODUCT_SOURCE_TRANSACTION_ID, DELETED_PRODUCT_STATUS_1, DELETED_PRODUCT_ASSORTMENT_TYPE);
+    }
+
+
+    @Test
     public void shouldAddProductWithoutIntlArticleNo() throws InterruptedException {
         addMessageFromFile(FILE_NAME_PRODUCT_NO_INTL_ARTICLE_NO);
 
@@ -347,6 +362,7 @@ public class MessageProcessingAcceptanceTest {
 
     @Test
     public void shouldHandleExistingProductAndIncomingArticleMissingUPC() throws InterruptedException {
+
         addMessageFromFile(FILE_NAME_PRODUCT_NO_INTL_ARTICLE_NO);
         addMessageFromFile(FILE_NAME_PRODUCT_NO_INTL_ARTICLE_NO);
 
@@ -355,7 +371,6 @@ public class MessageProcessingAcceptanceTest {
 
         assertNumberOfRepositoryUpdates(1);
         assertNumberOfProductDeletedRepositoryAdditions(0);
-
     }
 
     @Test
@@ -430,6 +445,21 @@ public class MessageProcessingAcceptanceTest {
         givenEventsHaveBeenSentBefore(false);
 
         addMessageFromFile(FILE_NAME_PRODUCT);
+        addMessageFromFile(FILE_NAME_PRODUCT_08_STATUS);
+
+        processMessagesIntoProducts();
+
+        try {
+            verify(eventHubService).sendEvent(any(EventMetaData.class), eq(EventEnums.PRODUCT_DELETE_EVENT.value()), eq(ChangeTypeEnums.DELETE));
+        } catch (Exception e) {
+            fail(EVENT_HUB_EXCEPTION_MESSAGE);
+        }
+    }
+
+    @Test
+    public void shouldSendDeleteEventForNotExistingArticleWithStatus8() throws InterruptedException {
+        givenEventsHaveBeenSentBefore(false);
+
         addMessageFromFile(FILE_NAME_PRODUCT_08_STATUS);
 
         processMessagesIntoProducts();
@@ -815,6 +845,17 @@ public class MessageProcessingAcceptanceTest {
         assertEquals(barcode, productDeleted.getVersion().get(0).getBarcodes().getUpc().get(0));
 
     }
+
+    private void assertDeletedProductWithoutBarcode(ProductDeleted productDeleted, String productId, String messageId, Instant lastUpdateSource, String sourceTransactionId, String status, String assortmentType) {
+        assertEquals(productId, productDeleted.getProductId());
+        assertEquals(messageId, productDeleted.getMessageId());
+        assertEquals(lastUpdateSource, productDeleted.getLastUpdatedSource());
+        assertEquals(sourceTransactionId, productDeleted.getSourceTransactionId());
+        assertEquals(status, productDeleted.getStatus());
+        assertEquals(assortmentType, productDeleted.getAssortmentListType().value());
+
+    }
+
 
     private void givenEventsHaveBeenSentBefore(final boolean arePreviouslySentEvents) {
         when(eventIntegrityService.getEventHistory(any())).thenReturn(EVENT_HISTORY);

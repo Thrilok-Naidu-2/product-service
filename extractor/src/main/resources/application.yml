@@ -158,8 +158,8 @@ security:
 kafka:
   bootstrap-server: dev-eun-kafka-pip-0001.northeurope.cloudapp.azure.com:9092, dev-eun-kafka-pip-0002.northeurope.cloudapp.azure.com:9092, dev-eun-kafka-pip-0003.northeurope.cloudapp.azure.com:9092
   timeout: 10000
-  topic: I0016
-  group: dev_productextractor_10_events_test_rerun_new_8
+  topic: I0016_dev
+  group: dev_productextractor_10_events_test_rerun_new_10
   concurrency: 2
   handler:
     baseProductUrl: product-service.dev.platform.mnscorp.net

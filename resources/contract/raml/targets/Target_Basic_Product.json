@@ -535,13 +535,13 @@
 					},
 					"unitNetWeight": {
 						"description": "Used to identify the net weight of the trade item. Net weight excludes any packaging materials - This can be the weight of a product including the fluid use to preserve it - e.g. the vinegar and onions in pickled onions. 0016/Article/FoodsUnitWeight/UnitNetWeight with the date range covering the current date",
-						"type": "number",
+						"type": "integer",
 						"minimum": 0,
 						"maximum": 99999
 					},
 					"drainedWeight": {
 						"description": "The weight of the trade item when drained of its liquid. For example 225 grm, Jar of pickles in vinegar. Applies to defined bricks of GCI Global trade item Classification - Mainly food trade item. Has to be associated with a valid UoM. Mapped from I0016/Article/FoodsUnitWeight/PackNetContent with the date range covering the current date",
-						"type": "number",
+						"type": "integer",
 						"minimum": 0,
 						"maximum": 99999
 					},
