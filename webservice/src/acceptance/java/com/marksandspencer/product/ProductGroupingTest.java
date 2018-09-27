@@ -137,6 +137,12 @@ public class ProductGroupingTest {
 
 	private static String contentType = "";
 
+	private static final String GROUP_BY_STROKE_CONTENT_TYPE = "/x-group-stroke+";
+
+	private static final String GROUP_BY_STROKE_COLOUR_CONTENT_TYPE = "/x-group-stroke-colour+";
+
+	private static final String GROUP_BY_PARENT_PRODUCT_CONTENT_TYPE = "/x-group-parentProduct+";
+
 	@Before
 	public void setup() {
 		final UserConfig.User user = userConfig.getUser();
@@ -157,7 +163,7 @@ public class ProductGroupingTest {
 
 		expectGrouping(GROUPING_TOP_LEVEL, ATTRIBUTE_STROKE_NUMBER);
 		expectGroup(STROKE_NUMBER_1, Arrays.asList(ID_1));
-		contentType = "/x-group-stroke+";
+		contentType = GROUP_BY_STROKE_CONTENT_TYPE;
 		postAndAssertResponseContainsExpectedGroups(contentType);
 	}
 
@@ -171,7 +177,7 @@ public class ProductGroupingTest {
 		expectGrouping(GROUPING_NESTED_LEVEL, ATTRIBUTE_COLOUR_CODE);
 		expectGroup(STROKE_NUMBER_1, COLOUR_CODE_1, Arrays.asList(ID_1));
 
-		contentType = "/x-group-stroke-colour+";
+		contentType = GROUP_BY_STROKE_COLOUR_CONTENT_TYPE;
 
 		postAndAssertResponseContainsExpectedNestedGroups(contentType);
 
@@ -185,7 +191,7 @@ public class ProductGroupingTest {
 
 		expectGrouping(GROUPING_TOP_LEVEL, ATTRIBUTE_PARENT_PRODUCT_ID);
 		expectGroup(PARENT_PRODUCT_ID_1, Arrays.asList(ID_1));
-		contentType = "/x-group-parentProduct+";
+		contentType = GROUP_BY_PARENT_PRODUCT_CONTENT_TYPE;
 		postAndAssertResponseContainsExpectedGroups(contentType);
 	}
 
@@ -198,7 +204,7 @@ public class ProductGroupingTest {
 		expectGroup(PARENT_PRODUCT_ID_1, Arrays.asList(ID_1));
 		expectGroup(PARENT_PRODUCT_ID_2, Arrays.asList(ID_4));
 
-		contentType = "/x-group-parentProduct+";
+		contentType = GROUP_BY_PARENT_PRODUCT_CONTENT_TYPE;
 
 		postAndAssertResponseContainsExpectedGroups(contentType);
 	}
@@ -211,7 +217,7 @@ public class ProductGroupingTest {
 		expectGrouping(GROUPING_TOP_LEVEL, ATTRIBUTE_STROKE_NUMBER);
 		expectGroup(STROKE_NUMBER_1, Arrays.asList(ID_1, ID_3));
 		expectGroup(STROKE_NUMBER_2, Arrays.asList(ID_2));
-		contentType = "/x-group-stroke+";
+		contentType = GROUP_BY_STROKE_CONTENT_TYPE;
 		postAndAssertResponseContainsExpectedGroups(contentType);
 	}
 
@@ -223,7 +229,7 @@ public class ProductGroupingTest {
 		expectGrouping(GROUPING_TOP_LEVEL, ATTRIBUTE_STROKE_NUMBER);
 		expectGroup(STROKE_NUMBER_1, Arrays.asList(ID_1, ID_3));
 		expectGroup(STROKE_NUMBER_2, Arrays.asList(ID_2, ID_5));
-		contentType = "/x-group-stroke+";
+		contentType = GROUP_BY_STROKE_CONTENT_TYPE;
 		postAndAssertResponseContainsExpectedGroups(contentType);
 	}
 
@@ -235,7 +241,7 @@ public class ProductGroupingTest {
 
 		expectGrouping(GROUPING_TOP_LEVEL, ATTRIBUTE_PARENT_PRODUCT_ID);
 		expectGroup(PARENT_PRODUCT_ID_2, Arrays.asList(ID_5));
-		contentType = "/x-group-parentProduct+";
+		contentType = GROUP_BY_PARENT_PRODUCT_CONTENT_TYPE;
 		postAndAssertResponseContainsExpectedGroups(contentType);
 	}
 
@@ -247,7 +253,7 @@ public class ProductGroupingTest {
 		expectGrouping(GROUPING_TOP_LEVEL, ATTRIBUTE_STROKE_NUMBER);
 		expectGrouping(GROUPING_NESTED_LEVEL, ATTRIBUTE_COLOUR_CODE);
 		expectGroup(STROKE_NUMBER_1, COLOUR_CODE_1, Arrays.asList(ID_1));
-		contentType = "/x-group-stroke-colour+";
+		contentType = GROUP_BY_STROKE_COLOUR_CONTENT_TYPE;
 		postAndAssertResponseContainsExpectedNestedGroups(contentType);
 	}
 
@@ -261,7 +267,7 @@ public class ProductGroupingTest {
 
 		expectGroup(STROKE_NUMBER_1, COLOUR_CODE_1, Arrays.asList(ID_1));
 		expectGroup(STROKE_NUMBER_1, COLOUR_CODE_2, Arrays.asList(ID_6));
-		contentType = "/x-group-stroke-colour+";
+		contentType = GROUP_BY_STROKE_COLOUR_CONTENT_TYPE;
 		postAndAssertResponseContainsExpectedNestedGroups(contentType);
 	}
 
@@ -277,7 +283,7 @@ public class ProductGroupingTest {
 		expectGroup(STROKE_NUMBER_1, COLOUR_CODE_2, Arrays.asList(ID_3, ID_6));
 		expectGroup(STROKE_NUMBER_2, COLOUR_CODE_1, Arrays.asList(ID_2));
 		expectGroup(STROKE_NUMBER_2, COLOUR_CODE_2, Arrays.asList(ID_5));
-		contentType = "/x-group-stroke-colour+";
+		contentType = GROUP_BY_STROKE_COLOUR_CONTENT_TYPE;
 		postAndAssertResponseContainsExpectedNestedGroups(contentType);
 	}
 
