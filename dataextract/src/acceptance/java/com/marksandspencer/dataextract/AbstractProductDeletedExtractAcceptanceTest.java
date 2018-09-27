@@ -22,6 +22,7 @@ import org.junit.Before;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.context.embedded.LocalServerPort;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.ActiveProfiles;
@@ -114,6 +115,9 @@ public abstract class AbstractProductDeletedExtractAcceptanceTest {
     protected abstract DataExtractBlobContext getZippedBlobContext();
 
     protected abstract ProcessingConfig getProcessingConfig();
+
+    @Value("${processing.productDeletedExtract.queryTimeInDays}")
+    private int daysToMinus;
 
 
     @Before
@@ -309,7 +313,7 @@ public abstract class AbstractProductDeletedExtractAcceptanceTest {
 
 
     private List<ProductDeleted> createTestProduct() {
-        List<ProductDeleted> productDeleteds = ProductDeletedFactory.getProductsList();
+        List<ProductDeleted> productDeleteds = ProductDeletedFactory.getProductsList(daysToMinus);
         productDeleteds.forEach(deletedProd -> productDeletedRepository.save(deletedProd));
         return productDeleteds;
     }
@@ -428,7 +432,7 @@ public abstract class AbstractProductDeletedExtractAcceptanceTest {
     }
 
     private List<ProductDeleted> expectedDeletedProducts() {
-        List<ProductDeleted> expectedDeletedProducts = ProductDeletedFactory.getExpectedProductsList();
+        List<ProductDeleted> expectedDeletedProducts = ProductDeletedFactory.getExpectedProductsList(daysToMinus);
         return expectedDeletedProducts;
     }
 

@@ -1,14 +1,11 @@
 package com.marksandspencer.dataextract.controller;
 
 import com.marksandspencer.dataextract.domain.response.DataExtractResponse;
-import com.marksandspencer.dataextract.domain.response.MessageResponse;
-import com.marksandspencer.dataextract.helper.StatusEventRequestValidator;
+import com.marksandspencer.dataextract.helper.Constant;
 import com.marksandspencer.dataextract.service.DataExtractService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;
-import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RestController;
@@ -26,12 +23,9 @@ public class StatusEventExtractController extends AbstractExtractController {
         super(dataExtractService, responseBuilder);
     }
 
-    @RequestMapping(value = "/dataextract/status/{status}", method = RequestMethod.GET)
-    public ResponseEntity<DataExtractResponse> getDataExtract(@PathVariable final String status, final HttpServletRequest request) {
-        if (!StatusEventRequestValidator.isValidProductStatus(status)) {
-            return new ResponseEntity(new MessageResponse("Invalid Product Status provided."), HttpStatus.BAD_REQUEST);
-        }
-        return super.getDataExtract(status, request);
+    @RequestMapping(value = "/dataextract/status/05", method = RequestMethod.GET)
+    public ResponseEntity<DataExtractResponse> getDataExtract(final HttpServletRequest request) {
+        return super.getDataExtract(Constant.PRODUCT_LIVE_STATUS, request);
     }
 
 }

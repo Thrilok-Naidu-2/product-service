@@ -11,4 +11,5 @@ public class DataExtractBlobContext extends BlobContext {
 	private static int getAccessPolicyDuration(int extractInterval) {
 		return extractInterval + 1;
 	}
+
 }

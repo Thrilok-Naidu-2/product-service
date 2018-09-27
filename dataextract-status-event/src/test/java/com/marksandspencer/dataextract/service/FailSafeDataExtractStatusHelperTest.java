@@ -29,7 +29,7 @@ public class FailSafeDataExtractStatusHelperTest {
 
 	private ExtractStatus status = ExtractStatus.STARTED;
 
-	private String dataextractUrl = "/api/v1/products/dataextract/status/05";
+	private String dataextractUrl = "/api/products/v1/dataextract/status/05";
 
 	@Test
 	public void setExtractionStatusIgnoreError() {

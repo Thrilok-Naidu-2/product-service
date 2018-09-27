@@ -1,7 +1,7 @@
 package com.marksandspencer.dataextract.testutils;
 
-import com.marksandspencer.dataextract.domain.deletedupc.ProductDeleted;
 import com.marksandspencer.dataextract.domain.ProductEnums;
+import com.marksandspencer.dataextract.domain.deletedupc.ProductDeleted;
 import com.marksandspencer.dataextract.domain.deletedupc.ProductDeletedVersion;
 
 import java.time.Instant;
@@ -22,26 +22,26 @@ public class ProductDeletedFactory {
 
 	private static final String anInValidProductId = "000000022498216005";
 
-	/** This list of deleted products contains valid (lastUpdatedSource < 3 months) and not valid (lastUpdatedSource > 3 months) products. */
-	public static List<ProductDeleted> getProductsList() {
+	/** This list of deleted products contains valid (lastUpdatedSource < daysToMinus days) and not valid (lastUpdatedSource > daysToMinus days) products. */
+	public static List<ProductDeleted> getProductsList(final int daysToMinus) {
 		final List<ProductDeleted> list = new ArrayList<>();
 
-		List<ProductDeleted> expectedProductList = getExpectedProductsList();
+		List<ProductDeleted> expectedProductList = getExpectedProductsList(daysToMinus);
 		list.addAll(expectedProductList);
 
-		Instant threeMonthsBack = ZonedDateTime.now(ZoneOffset.UTC).minusMonths(3).toInstant();
+		Instant threeMonthsBack = ZonedDateTime.now(ZoneOffset.UTC).minusDays(daysToMinus).toInstant();
 		list.add(ProductDeletedFactory.getDeletedProduct(anInValidProductId, threeMonthsBack));
 
 		return list;
 	}
 
-	/** This list of product contains valid (lastUpdatedSource < 3 months) products only. */
+	/** This list of product contains valid (lastUpdatedSource < daysToMinus days) products only. */
 
-	public static List<ProductDeleted> getExpectedProductsList() {
+	public static List<ProductDeleted> getExpectedProductsList(final int daysToMinus) {
 		final List<ProductDeleted> list = new ArrayList<>();
 		list.add(ProductDeletedFactory.getDeletedProduct(aValidProductId, Instant.now()));
 
-		Instant twoMonthsBack = ZonedDateTime.now(ZoneOffset.UTC).minusMonths(2).toInstant();
+		Instant twoMonthsBack = ZonedDateTime.now(ZoneOffset.UTC).minusDays(daysToMinus - 1).toInstant();
 		list.add(ProductDeletedFactory.getDeletedProduct(anotherValidProductId, twoMonthsBack));
 
 		return list;
