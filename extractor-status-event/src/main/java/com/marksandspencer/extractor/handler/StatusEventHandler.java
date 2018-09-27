@@ -10,6 +10,8 @@ import org.slf4j.MDC;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
+import java.util.Arrays;
+
 @Component
 public class StatusEventHandler {
 
@@ -21,11 +23,18 @@ public class StatusEventHandler {
 	@Autowired
 	private StatusEventParser statusEventParser;
 
+	public static final String[] VALID_ASSORTMENTLISTTYPES = new String[] {"ClothingAndHome", "Outlet"};
+
 	public void processEvent(final ProductStatusEvent productStatusEvent) {
 		final StatusEventEntity statusEventEntity = statusEventParser.parseEventToStatusEventEntity(productStatusEvent);
-		MDC.put("eventId", statusEventEntity.getEventId());
-		updateFirstStatusEvent(statusEventEntity);
-		saveProductStatusEvent(statusEventEntity);
+		if (Arrays.asList(VALID_ASSORTMENTLISTTYPES).contains(statusEventEntity.getAssortmentListType())) {
+			MDC.put("eventId", statusEventEntity.getEventId());
+			updateFirstStatusEvent(statusEventEntity);
+			saveProductStatusEvent(statusEventEntity);
+		} else {
+			logger.warn("StatusEvent entity not be saved. Received AssortmentListType is " + statusEventEntity.getAssortmentListType());
+		}
+
 	}
 
 	private void updateFirstStatusEvent(StatusEventEntity statusEventEntity) {

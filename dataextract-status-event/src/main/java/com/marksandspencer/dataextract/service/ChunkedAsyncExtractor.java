@@ -1,5 +1,6 @@
 package com.marksandspencer.dataextract.service;
 
+import com.marksandspencer.blob.exception.ExtractUploadConfirmationException;
 import com.marksandspencer.blob.service.BlobManager;
 import com.marksandspencer.dataextract.configuration.ChunkedProcessingConfig;
 import com.marksandspencer.dataextract.domain.StatusEventRequest;
@@ -10,7 +11,6 @@ import org.apache.commons.logging.LogFactory;
 import org.springframework.data.domain.Pageable;
 import org.springframework.scheduling.annotation.Async;
 import org.springframework.scheduling.annotation.AsyncResult;
-import com.marksandspencer.blob.exception.ExtractUploadConfirmationException;
 
 import java.util.Collection;
 import java.util.HashSet;
