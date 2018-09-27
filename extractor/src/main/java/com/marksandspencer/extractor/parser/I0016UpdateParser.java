@@ -667,9 +667,12 @@ public class I0016UpdateParser {
                         version.setGrossWeight(uom.getGrossWeight());
 
                         if (article.getFoodsUnitWeight() != null) {
-                            version.setUnitNetWeight(convertToDouble(trimField(article.getFoodsUnitWeight().getUnitNetWeight())));
-
-                            version.setDrainedWeight(convertToDouble(trimField(article.getFoodsUnitWeight().getPackNetContent())));
+                            if (!article.getFoodsUnitWeight().getUnitNetWeight().isEmpty()) {
+                                version.setUnitNetWeight(convertToDouble(trimField(article.getFoodsUnitWeight().getUnitNetWeight().get(0))));
+                            }
+                            if (!article.getFoodsUnitWeight().getPackNetContent().isEmpty()) {
+                                version.setDrainedWeight(convertToDouble(trimField(article.getFoodsUnitWeight().getPackNetContent().get(0))));
+                            }
                         }
 
                         version.setUnitsOfWeight(uom.getWeightUoMiso());

@@ -1186,25 +1186,25 @@ public class I0016Message {
     }
 
     public static class FoodsUnitWeight {
-        @XStreamAlias("UnitNetWeight")
-        private String unitNetWeight;
+        @XStreamImplicit(itemFieldName = "UnitNetWeight")
+        private List<String> unitNetWeight;
 
-        @XStreamAlias("PackNetContent")
-        private String packNetContent;
+        @XStreamImplicit(itemFieldName = "PackNetContent")
+        private List<String> packNetContent;
 
-        public String getUnitNetWeight() {
+        public List<String> getUnitNetWeight() {
             return unitNetWeight;
         }
 
-        public void setUnitNetWeight(String unitNetWeight) {
+        public void setUnitNetWeight(List<String> unitNetWeight) {
             this.unitNetWeight = unitNetWeight;
         }
 
-        public String getPackNetContent() {
+        public List<String> getPackNetContent() {
             return packNetContent;
         }
 
-        public void setPackNetContent(String packNetContent) {
+        public void setPackNetContent(List<String> packNetContent) {
             this.packNetContent = packNetContent;
         }
     }
