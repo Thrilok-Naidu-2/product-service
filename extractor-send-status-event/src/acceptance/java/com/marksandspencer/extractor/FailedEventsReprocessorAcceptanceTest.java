@@ -28,12 +28,16 @@ import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.junit4.SpringRunner;
 
 import java.io.IOException;
+import java.util.Collections;
 import java.util.Map;
 import java.util.concurrent.BlockingQueue;
 import java.util.concurrent.LinkedBlockingQueue;
 import java.util.concurrent.TimeUnit;
 
+import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.assertNull;
+import static org.junit.Assert.assertThat;
 import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
 
 @RunWith(SpringRunner.class)
@@ -66,6 +70,7 @@ public class FailedEventsReprocessorAcceptanceTest {
 		template = new KafkaTemplate<>(pf);
 	}
 
+	@Before
 	public void buildTestFixure() {
 		ProductStatusEvent productStatusEvent = ProductStatueEventFactory.buildProductStatusEvent();
 		failedProductEventRepository.save(productStatusEvent);
@@ -73,11 +78,9 @@ public class FailedEventsReprocessorAcceptanceTest {
 
 	@Test
 	public void shouldReprocessFailedEvents() throws Exception {
-		buildTestFixure();
-		failedEventReprocessor.reprocessFailedProductStatusEvents();
-		Thread.sleep(6000);
 		final BlockingQueue<ConsumerRecord<String, String>> productStatusEventRecords = new LinkedBlockingQueue<>();
-		createKafkaConsumer("product_status_consumer_group4", productStatusEventRecords);
+		createKafkaConsumer("product_status_consumer_group", productStatusEventRecords);
+		failedEventReprocessor.reprocessFailedProductStatusEvents();
 		pollKafkaTopicAndAssertEventData(productStatusEventRecords);
 	}
 
@@ -92,7 +95,8 @@ public class FailedEventsReprocessorAcceptanceTest {
 	}
 
 	private void pollKafkaTopicAndAssertEventData(final BlockingQueue<ConsumerRecord<String, String>> productStatusEventRecords) throws InterruptedException, IOException {
-		ConsumerRecord<String, String> receivedProductStatusEvent1 = productStatusEventRecords.poll(3, TimeUnit.SECONDS);
-		assertNotNull("Product Status Event not sent", receivedProductStatusEvent1);
+		ConsumerRecord<String, String> receivedProductStatusEvent = productStatusEventRecords.poll(3, TimeUnit.SECONDS);
+		assertNotNull("Product Status Event not sent", receivedProductStatusEvent);
+		assertEquals("Reprocessed event not deleted from repository", Collections.emptyList(), failedProductEventRepository.findAll());
 	}
 }
