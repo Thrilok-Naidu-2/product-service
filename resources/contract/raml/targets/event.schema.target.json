@@ -1,56 +1,56 @@
 {
-	"$schema": "http://json-schema.org/draft-06/schema#",
+	"$schema": "http://json-schema.org/draft-04/schema#",
 	"type": "object",
 	"properties": {
 		"eventId": {
-			"type": "string",
-			"description": "universally unique id"
+			"description": "universally unique id",
+			"type": "string"
 		},
 		"eventType": {
-			"type": "string",
-			"description": "type to describe what triggered the event"
+			"description": "type to describe what triggered the event - e.g. product update so that consumers can filter based on type",
+			"type": "string"
 		},
 		"eventTime": {
-			"type": "string",
-			"description": "time of event in milliseconds"
+			"description": "time of event in milliseconds",
+			"type": "string"
 		},
 		"version": {
-			"type": "string",
-			"description": "event schema version"
+			"description": "event schema version",
+			"type": "string"
 		},
 		"senderId": {
-			"type": "string",
-			"description": "id to identify the event sender"
+			"description": "id to identify the event sender",
+			"type": "string"
 		},
 		"senderType": {
-			"type": "string",
-			"description": "id to identify the type of event sender"
+			"description": "id to identify the type of event sender",
+			"type": "string"
 		},
 		"transactionId": {
-			"type": "string",
-			"description": "transaction id related to the event"
+			"description": "transaction id related to the event from source",
+			"type": "string"
 		},
 		"url": {
-			"type": "string",
-			"description": "url relating to event, eg. for product update url is that of the updated product in product-service"
+			"description": "url relating to event, eg. for product update url is that of the updated product in product-service",
+			"type": "string"
 		},
 		"eventHash": {
-			"type": "string",
-			"description": "checksum for event"
+			"description": "checksum for event",
+			"type": "string"
 		},
 		"securityClassification": {
-			"type": "securityClassification",
-			"description": "security classification of the type of data in the event"
+			"description": "security classification of the type of data in the event",
+			"type": "string"
 		},
 		"eventMetaData": {
-			"type": "object",
-			"description": "event specific object, the format will contain different data for different events that it representsß"
+			"description": "event specific object (apyload), the format will contain different data for different events that it representsß",
+			"type": "object"
 		}
 	},
 	"required": [
 		"eventId",
-		"version",
 		"eventType",
-		"eventTime"
+		"eventTime",
+		"version"
 	]
 }
