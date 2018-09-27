@@ -33,11 +33,12 @@ import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInC
 import static io.restassured.module.mockmvc.RestAssuredMockMvc.given;
 import static org.apache.http.HttpStatus.SC_BAD_REQUEST;
 import static org.apache.http.HttpStatus.SC_INTERNAL_SERVER_ERROR;
+import static org.apache.http.HttpStatus.SC_NOT_ACCEPTABLE;
 import static org.apache.http.HttpStatus.SC_NOT_FOUND;
 import static org.apache.http.HttpStatus.SC_OK;
 import static org.apache.http.HttpStatus.SC_UNSUPPORTED_MEDIA_TYPE;
-import static org.apache.http.HttpStatus.SC_NOT_ACCEPTABLE;
 import static org.hamcrest.Matchers.equalTo;
+import static org.hamcrest.text.IsEqualIgnoringWhiteSpace.equalToIgnoringWhiteSpace;
 import static org.mockito.Matchers.any;
 import static org.mockito.Matchers.anyString;
 import static org.mockito.Matchers.eq;
@@ -773,6 +774,91 @@ public class ProductControllerTest {
 	}
 
 	@Test
+	public void shouldGetProductsGroupedByStrokeNumberForHierarchyLevel8() {
+		when(productService.getGroupsByGroupingWithAttributeWithOptionalFilter(ATTRIBUTE_STROKE_NUMBER, "", ATTRIBUTE_HIERARCHY_LEVEL_8, Arrays.asList(HIERARCHY_LEVEL_8_1, HIERARCHY_LEVEL_8_2), ATTRIBUTE_STROKE_NUMBER, "", ATTRIBUTE_REPLENISHMENT_METHOD, "")).thenReturn(groupList);
+
+		String[] stroke = new String[] {ATTRIBUTE_STROKE_NUMBER};
+
+		given()
+				.accept(MediaType.APPLICATION_JSON_VALUE)
+				.contentType(ContentType.JSON)
+				.queryParam(PARAMETER_GROUPING, stroke)
+				.queryParam(PARAMETER_PAGE_NO, PAGE_NO)
+				.queryParam(PARAMETER_PAGE_SIZE, PAGE_SIZE)
+				.body(JSON_HIERARCHY_LEVEL_8_LIST_START + HIERARCHY_LEVEL_8_1 + JSON_LIST_SEPARATOR + HIERARCHY_LEVEL_8_2 + JSON_LIST_OBJECT_END)
+				.when()
+				.post(DETAILS_HIERARCHYLEVEL8_VALUES_PATH)
+				.then()
+				.statusCode(SC_OK)
+				.body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_POST_ITEM_IDS_GROUP_200_SCHEMA_JSON))
+				.header("Content-Type", equalToIgnoringWhiteSpace("application/x-group-stroke+json"));
+	}
+
+
+
+	@Test
+	public void shouldGetProductsGroupedByStrokeNumberAndColourCodeForHierarchyLevel8() {
+		when(productService.getGroupsByGroupingWithAttributeWithOptionalFilter(ATTRIBUTE_STROKE_NUMBER, ATTRIBUTE_COLOUR_CODE, ATTRIBUTE_HIERARCHY_LEVEL_8, Arrays.asList(HIERARCHY_LEVEL_8_1, HIERARCHY_LEVEL_8_2),
+				ATTRIBUTE_STROKE_NUMBER, "", ATTRIBUTE_REPLENISHMENT_METHOD, "")).thenReturn(groupList);
+		String[] strokeColour = new String[] {ATTRIBUTE_STROKE_NUMBER, ATTRIBUTE_COLOUR_CODE};
+
+		given()
+				.accept(MediaType.APPLICATION_JSON_VALUE)
+				.contentType(ContentType.JSON)
+				.queryParam(PARAMETER_GROUPING, strokeColour)
+				.queryParam(PARAMETER_PAGE_NO, PAGE_NO)
+				.queryParam(PARAMETER_PAGE_SIZE, PAGE_SIZE)
+				.body(JSON_HIERARCHY_LEVEL_8_LIST_START + HIERARCHY_LEVEL_8_1 + JSON_LIST_SEPARATOR + HIERARCHY_LEVEL_8_2 + JSON_LIST_OBJECT_END)
+				.when()
+				.post(DETAILS_HIERARCHYLEVEL8_VALUES_PATH)
+				.then()
+				.statusCode(SC_OK)
+				.body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_POST_ITEM_IDS_GROUP_200_SCHEMA_JSON))
+				.header("Content-Type", equalToIgnoringWhiteSpace("application/x-group-stroke-colour+json"));
+	}
+
+	@Test
+	public void shouldGetProductsGroupedByParentProductIdForHierarchyLevel8() {
+		when(productService.getGroupsByGroupingWithAttributeWithOptionalFilter(ATTRIBUTE_PARENT_PRODUCT_ID, "", ATTRIBUTE_HIERARCHY_LEVEL_8, Arrays.asList(HIERARCHY_LEVEL_8_1, HIERARCHY_LEVEL_8_2), ATTRIBUTE_STROKE_NUMBER, "", ATTRIBUTE_REPLENISHMENT_METHOD, "")).thenReturn(groupList);
+
+		String[] parentProduct = new String[] {ATTRIBUTE_PARENT_PRODUCT_ID};
+
+		given()
+				.accept(MediaType.APPLICATION_JSON_VALUE)
+				.contentType(ContentType.JSON)
+				.queryParam(PARAMETER_GROUPING, parentProduct)
+				.queryParam(PARAMETER_PAGE_NO, PAGE_NO)
+				.queryParam(PARAMETER_PAGE_SIZE, PAGE_SIZE)
+				.body(JSON_HIERARCHY_LEVEL_8_LIST_START + HIERARCHY_LEVEL_8_1 + JSON_LIST_SEPARATOR + HIERARCHY_LEVEL_8_2 + JSON_LIST_OBJECT_END)
+				.when()
+				.post(DETAILS_HIERARCHYLEVEL8_VALUES_PATH)
+				.then()
+				.statusCode(SC_OK)
+				.body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_POST_ITEM_IDS_GROUP_200_SCHEMA_JSON))
+				.header("Content-Type", equalToIgnoringWhiteSpace("application/x-group-parentProduct+json"));
+	}
+
+	@Test
+	public void shouldNotGetProductsGroupedByWrongGrouping() {
+		when(productService.getGroupsByGroupingWithAttributeWithOptionalFilter("colourDesc", "", ATTRIBUTE_HIERARCHY_LEVEL_8, Arrays.asList(HIERARCHY_LEVEL_8_1, HIERARCHY_LEVEL_8_2), ATTRIBUTE_STROKE_NUMBER, "", ATTRIBUTE_REPLENISHMENT_METHOD, "")).thenReturn(groupList);
+
+		String[] colour = new String[] {"colourDesc"};
+
+		given()
+				.accept(MediaType.APPLICATION_JSON_VALUE)
+				.contentType(ContentType.JSON)
+				.queryParam(PARAMETER_GROUPING, colour)
+				.queryParam(PARAMETER_PAGE_NO, PAGE_NO)
+				.queryParam(PARAMETER_PAGE_SIZE, PAGE_SIZE)
+				.body(JSON_HIERARCHY_LEVEL_8_LIST_START + HIERARCHY_LEVEL_8_1 + JSON_LIST_SEPARATOR + HIERARCHY_LEVEL_8_2 + JSON_LIST_OBJECT_END)
+				.when()
+				.post(DETAILS_HIERARCHYLEVEL8_VALUES_PATH)
+				.then()
+				.statusCode(SC_BAD_REQUEST);
+	}
+
+
+	@Test
 	public void shouldGetListingsByPostStrokeNumbersAndColourCodesForJson() {
 		when(productService.getProductListingByAttributeWithOptionalFilter(pageRequest, ATTRIBUTE_STROKE_NUMBER, Arrays.asList(STROKE, STROKE_2), ATTRIBUTE_COLOUR_CODE, COLOUR_CODE, ATTRIBUTE_REPLENISHMENT_METHOD, "")).thenReturn(pagedProductList);
 
@@ -1076,8 +1162,7 @@ public class ProductControllerTest {
 	}
 
 	private void shouldGetProductIdsGroupedByGroupingByPostAttributeForJsonSuccess(final String grouping, final String filterValue, final GroupList groupList, final String... attributeValues) {
-		when(productService.getGroupsByGroupingWithAttributeWithOptionalFilter(grouping, request.get(REQUEST_ATTRIBUTE), Arrays.asList(attributeValues), request.get(REQUEST_FILTER), filterValue)).thenReturn(groupList);
-
+		when(productService.getGroupsByGroupingWithAttributeWithOptionalFilter(grouping, "", request.get(REQUEST_ATTRIBUTE), Arrays.asList(attributeValues), request.get(REQUEST_FILTER), filterValue, "", "")).thenReturn(groupList);
 		groupingForJson(grouping);
 
 		postAndExpectSuccessJson();
@@ -1085,7 +1170,7 @@ public class ProductControllerTest {
 
 
 	private void shouldGetProductIdsGroupedByGroupingByPostAttributeForJsonFailure(final String grouping, final String filterValue, final String... attributeValues) {
-		when(productService.getGroupsByGroupingWithAttributeWithOptionalFilter(grouping, request.get(REQUEST_ATTRIBUTE), Arrays.asList(attributeValues), request.get(REQUEST_FILTER), filterValue)).thenThrow(new ValidationException(ATTRIBUTE_WEIGHT + " is not supported."));
+		when(productService.getGroupsByGroupingWithAttributeWithOptionalFilter(grouping, "", request.get(REQUEST_ATTRIBUTE), Arrays.asList(attributeValues), request.get(REQUEST_FILTER), filterValue, "", "")).thenThrow(new ValidationException(ATTRIBUTE_WEIGHT + " is not supported."));
 		groupingForJson(grouping);
 
 		postAndExpectBadRequestJson();
