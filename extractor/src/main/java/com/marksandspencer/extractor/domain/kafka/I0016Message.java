@@ -273,8 +273,8 @@ public class I0016Message {
         @XStreamImplicit(itemFieldName = "FoodsTrayWeight")
         private List<FoodsTrayWeight> foodsTrayWeight;
 
-        @XStreamAlias("FoodsUnitWeight")
-        private FoodsUnitWeight foodsUnitWeight;
+        @XStreamImplicit(itemFieldName = "FoodsUnitWeight")
+        private List<FoodsUnitWeight> foodsUnitWeight;
 
         @XStreamAlias("TillCardInd")
         private String tillCardInd;
@@ -306,11 +306,11 @@ public class I0016Message {
             this.deliveryMethodStartDate = deliveryMethodStartDate;
         }
 
-        public FoodsUnitWeight getFoodsUnitWeight() {
+        public List<FoodsUnitWeight> getFoodsUnitWeight() {
             return foodsUnitWeight;
         }
 
-        public void setFoodsUnitWeight(FoodsUnitWeight foodsUnitWeight) {
+        public void setFoodsUnitWeight(List<FoodsUnitWeight> foodsUnitWeight) {
             this.foodsUnitWeight = foodsUnitWeight;
         }
 
@@ -1186,25 +1186,25 @@ public class I0016Message {
     }
 
     public static class FoodsUnitWeight {
-        @XStreamImplicit(itemFieldName = "UnitNetWeight")
-        private List<String> unitNetWeight;
+        @XStreamAlias("UnitNetWeight")
+        private String unitNetWeight;
 
-        @XStreamImplicit(itemFieldName = "PackNetContent")
-        private List<String> packNetContent;
+        @XStreamAlias("PackNetContent")
+        private String packNetContent;
 
-        public List<String> getUnitNetWeight() {
+        public String getUnitNetWeight() {
             return unitNetWeight;
         }
 
-        public void setUnitNetWeight(List<String> unitNetWeight) {
+        public void setUnitNetWeight(String unitNetWeight) {
             this.unitNetWeight = unitNetWeight;
         }
 
-        public List<String> getPackNetContent() {
+        public String getPackNetContent() {
             return packNetContent;
         }
 
-        public void setPackNetContent(List<String> packNetContent) {
+        public void setPackNetContent(String packNetContent) {
             this.packNetContent = packNetContent;
         }
     }
