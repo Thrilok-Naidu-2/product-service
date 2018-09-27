@@ -844,12 +844,12 @@ public class ProductServiceTest {
 		final String filterValue = (String) parameters.get(PARAMETER_FILTER_VALUE);
 
 		final List<Group> groups = ProductFactory.getGroups();
-		when(productRepository.findGroupsByGroupingWithAttributeWithOptionalFilterInDatabase(grouping, searchAttribute, searchValues, filterAttribute, filterValue))
+		when(productRepository.findGroupsByGroupingWithAttributeWithOptionalFilterInDatabase(grouping, searchAttribute, searchValues, filterAttribute, filterValue, "", ""))
 				.thenReturn(groups);
 
-		final GroupList groupList = productService.getGroupsByGroupingWithAttributeWithOptionalFilter(grouping, searchAttribute, searchValues, filterAttribute, filterValue);
+		final GroupList groupList = productService.getGroupsByGroupingWithAttributeWithOptionalFilter(grouping, "", searchAttribute, searchValues, filterAttribute, filterValue, "", "");
 
-		verify(productRepository, times(1)).findGroupsByGroupingWithAttributeWithOptionalFilterInDatabase(anyString(), anyString(), anyList(), anyString(), anyString());
+		verify(productRepository, times(1)).findGroupsByGroupingWithAttributeWithOptionalFilterInDatabase(anyString(), anyString(), anyList(), anyString(), anyString(), anyString(), anyString());
 		assertThat(groupList.getGroupName(), is(expected.get(PARAMETER_GROUPING)));
 		assertGroupsMatchesListOfGroups(groupList, groups);
 	}
@@ -863,12 +863,12 @@ public class ProductServiceTest {
 		final String filterValue = (String) parameters.get(PARAMETER_FILTER_VALUE);
 
 		final List<Group> nestedGroups = ProductFactory.getNestedGroups();
-		when(productRepository.findNestedGroupsByGroupingsWithAttributeWithOptionalFilterInDatabase(topGrouping, nestedGrouping, searchAttribute, searchValues, filterAttribute, filterValue))
+		when(productRepository.findNestedGroupsByGroupingsWithAttributeWithOptionalFilterInDatabase(topGrouping, nestedGrouping, searchAttribute, searchValues, filterAttribute, filterValue, "", ""))
 				.thenReturn(nestedGroups);
 
-		final GroupList groupList = productService.getGroupsByGroupingWithAttributeWithOptionalFilter(nestedGrouping, searchAttribute, searchValues, filterAttribute, filterValue);
+		final GroupList groupList = productService.getGroupsByGroupingWithAttributeWithOptionalFilter(nestedGrouping, "", searchAttribute, searchValues, filterAttribute, filterValue, "", "");
 
-		verify(productRepository, times(1)).findNestedGroupsByGroupingsWithAttributeWithOptionalFilterInDatabase(anyString(), anyString(), anyString(), anyList(), anyString(), anyString());
+		verify(productRepository, times(1)).findNestedGroupsByGroupingsWithAttributeWithOptionalFilterInDatabase(anyString(), anyString(), anyString(), anyList(), anyString(), anyString(), anyString(), anyString());
 		assertThat(groupList.getGroupName(), is(expected.get(PARAMETER_GROUPING_NESTED)));
 		assertGroupsMatchesListOfGroups(groupList, nestedGroups);
 	}
