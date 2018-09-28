@@ -377,8 +377,8 @@ public class ProductFactory {
 		version.setWidth("640.00");
 		version.setUnitsOfDimension("mm");
 		version.setGrossWeight("5.00");
-		version.setUnitNetWeight(Double.valueOf(55));
-		version.setDrainedWeight(Double.valueOf(33));
+		version.setUnitNetWeight(55);
+		version.setDrainedWeight(33);
 		version.setUnitsOfWeight("KGM");
 		version.setVolume("73728000.00");
 		version.setUnitsOfVolume("MMQ");

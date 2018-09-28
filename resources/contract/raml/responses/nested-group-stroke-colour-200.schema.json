@@ -1,0 +1,45 @@
+{
+  "$schema": "http://json-schema.org/draft-06/schema#",
+  "type": "object",
+  "properties": {
+    "colourCode": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "strokeNumber": {
+            "type": "string"
+          },
+          "colourCode": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "colourCode": {
+                  "type": "string"
+                },
+                "productIds": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              },
+              "required": [
+                "colourCode",
+                "productIds"
+              ]
+            }
+          }
+        },
+        "required": [
+          "strokeNumber",
+          "colourCode"
+        ]
+      }
+    }
+  },
+  "required": [
+    "strokeNumber"
+  ]
+}
