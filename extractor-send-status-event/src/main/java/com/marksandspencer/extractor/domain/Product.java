@@ -1,34 +1,11 @@
-package com.marksandspencer.extractor.domain.persistence;
+package com.marksandspencer.extractor.domain;
 
-import com.fasterxml.jackson.annotation.JsonInclude;
-import com.fasterxml.jackson.annotation.JsonProperty;
-import com.fasterxml.jackson.annotation.JsonPropertyOrder;
-import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
-import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.marksandspencer.utils.json.serializer.CustomInstantIsoDeserializer;
-import com.marksandspencer.utils.json.serializer.CustomInstantIsoSerializer;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 import org.apache.commons.lang3.builder.ToStringBuilder;
-import org.springframework.data.annotation.Id;
-import org.springframework.data.mongodb.core.index.Indexed;
-import org.springframework.data.mongodb.core.mapping.Document;
 
 import java.time.Instant;
 import java.util.List;
-
-// This annotation says to save these variables only if the are not empty
-// This means not empty string and not null
-@JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
-@JsonPropertyOrder( {
-        "productId",
-        "lastUpdatedSource",
-        "status",
-        "assortmentListType",
-        "version"
-        })
-// This is the annotation for MongoDB
-@Document(collection = "#{applicationConfig.getCollectionName()}")
 
 public class Product {
 
@@ -36,25 +13,14 @@ public class Product {
      * Please note the attributes below are currently not comprehensive of
      * the entire product object.
      */
-    @JsonProperty
-    @Id
     private String productId;
 
-    @JsonProperty
-    @JsonSerialize(using = CustomInstantIsoSerializer.class)
-    @JsonDeserialize(using = CustomInstantIsoDeserializer.class)
-    @Indexed(name = "lastUpdatedSource_1")
     private Instant lastUpdatedSource;
 
-    @JsonProperty
     private String status;
 
-    @JsonProperty
-    @Indexed(name = "assortmentListType_1")
     private ProductEnums.AssortmentListType assortmentListType;
 
-    @JsonProperty
-    @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
     private List<Version> version;
 
     public String getProductId() {
