@@ -24,3 +24,4 @@
 * triggering build to deploy to dev
 * triggering build to deploy to dev
 * Updating listing operation
+* Triggering build for barcode/upc mapping change
