@@ -6,9 +6,8 @@ import com.marksandspencer.extractor.domain.enums.ChangeTypeEnums;
 import com.marksandspencer.extractor.domain.event.Event;
 import com.marksandspencer.extractor.domain.event.EventEnums;
 import com.marksandspencer.extractor.domain.event.ProductStatusEvent;
-import com.marksandspencer.extractor.exception.EventMessageHandlerException;
 import com.marksandspencer.extractor.kafka.KafkaMessageSender;
-import com.marksandspencer.extractor.repository.FailedProductEventRepository;
+import com.marksandspencer.extractor.repository.FailedProductStatusEventRepository;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -34,14 +33,14 @@ public class ProductStatusEventHandler {
 
 	private final KafkaMessageSender kafkaMessageSender;
 
-	private final FailedProductEventRepository failedProductEventRepository;
+	private final FailedProductStatusEventRepository failedProductStatusEventRepository;
 
 	private static final String PATH_TO_RESOURCE = "/api/products/v1/details/id/";
 	
 	@Autowired
-	public ProductStatusEventHandler(final KafkaMessageSender kafkaMessageSender, FailedProductEventRepository failedProductEventRepository) {
+	public ProductStatusEventHandler(final KafkaMessageSender kafkaMessageSender, FailedProductStatusEventRepository failedProductStatusEventRepository) {
 		this.kafkaMessageSender = kafkaMessageSender;
-		this.failedProductEventRepository = failedProductEventRepository;
+		this.failedProductStatusEventRepository = failedProductStatusEventRepository;
 	}
 
 	public void process(final Product product) {
@@ -52,7 +51,7 @@ public class ProductStatusEventHandler {
 				kafkaMessageSender.sendMessage(productStatusEvent);
 			} catch (Exception e) {
 				pushEventToBackoutCollection((ProductStatusEvent) productStatusEvent);
-				throw new EventMessageHandlerException("Error occurred while sending Product Status Event", e);
+				logger.error("Error occurred while sending Product Status Event. Event pushed to backout collection.");
 			}
 		}
 	}
@@ -97,6 +96,6 @@ public class ProductStatusEventHandler {
 	}
 
 	private void pushEventToBackoutCollection(ProductStatusEvent productStatusEvent) {
-		failedProductEventRepository.save(productStatusEvent);
+		failedProductStatusEventRepository.save(productStatusEvent);
 	}
 }

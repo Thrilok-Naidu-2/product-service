@@ -4,7 +4,7 @@ import com.marksandspencer.extractor.domain.event.EventEnums;
 import com.marksandspencer.extractor.domain.event.ProductStatusEvent;
 import com.marksandspencer.extractor.kafka.KafkaMessageSender;
 import com.marksandspencer.extractor.logging.ProductLoggingConstants;
-import com.marksandspencer.extractor.repository.FailedProductEventRepository;
+import com.marksandspencer.extractor.repository.FailedProductStatusEventRepository;
 import com.marksandspencer.extractor.service.FailedEventReprocessorService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -20,23 +20,23 @@ public class FailedProductStatusEventReprocessorServiceImpl implements FailedEve
 
 	private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
-	private final FailedProductEventRepository failedProductEventRepository;
+	private final FailedProductStatusEventRepository failedProductStatusEventRepository;
 
 	private final KafkaMessageSender kafkaMessageSender;
 
 	@Autowired
-	public FailedProductStatusEventReprocessorServiceImpl(FailedProductEventRepository failedProductEventRepository, KafkaMessageSender kafkaMessageSender) {
-		this.failedProductEventRepository = failedProductEventRepository;
+	public FailedProductStatusEventReprocessorServiceImpl(FailedProductStatusEventRepository failedProductStatusEventRepository, KafkaMessageSender kafkaMessageSender) {
+		this.failedProductStatusEventRepository = failedProductStatusEventRepository;
 		this.kafkaMessageSender = kafkaMessageSender;
 	}
 
 	@Override
 	public void reprocessFailedEvents() {
 		logger.info("Start job - FailedProductStatusEventReprocessor");
-		Pageable pageable = new PageRequest(0, 10);
+		Pageable pageable = new PageRequest(0, 100);
 		Page<ProductStatusEvent> failedProductStatusEvents;
 		do {
-			failedProductStatusEvents = failedProductEventRepository.findByEventName(EventEnums.PRODUCT_STATUS_EVENT.value(), pageable);
+			failedProductStatusEvents = failedProductStatusEventRepository.findByEventName(EventEnums.PRODUCT_STATUS_EVENT.value(), pageable);
 			if (hasMoreEventsToBeReprocessed(failedProductStatusEvents)) {
 				failedProductStatusEvents.getContent().forEach(this::resendProductStatusEventToKafka);
 			}
@@ -48,7 +48,7 @@ public class FailedProductStatusEventReprocessorServiceImpl implements FailedEve
 		MDC.put(ProductLoggingConstants.LOGGING_FIELD_EVENTID, failedProductStatusEvent.getEventId());
 		try {
 			kafkaMessageSender.sendMessage(failedProductStatusEvent);
-			failedProductEventRepository.delete(failedProductStatusEvent);
+			failedProductStatusEventRepository.delete(failedProductStatusEvent);
 		} catch (Exception e) {
 			logger.error("Re-processing event failed.", e);
 		} finally {

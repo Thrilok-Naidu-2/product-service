@@ -3,7 +3,7 @@ package com.marksandspencer.extractor;
 import com.marksandspencer.extractor.domain.Product;
 import com.marksandspencer.extractor.domain.event.ProductStatusEvent;
 import com.marksandspencer.extractor.factory.events.ProductStatueEventFactory;
-import com.marksandspencer.extractor.repository.FailedProductEventRepository;
+import com.marksandspencer.extractor.repository.FailedProductStatusEventRepository;
 import com.marksandspencer.extractor.scheduler.FailedEventReprocessor;
 import org.apache.kafka.clients.consumer.ConsumerRecord;
 import org.junit.Before;
@@ -61,7 +61,7 @@ public class FailedEventsReprocessorAcceptanceTest {
 	private static KafkaMessageListenerContainer<String, String> productStatusEventListenerContainer;
 
 	@Autowired
-	private FailedProductEventRepository failedProductEventRepository;
+	private FailedProductStatusEventRepository failedProductStatusEventRepository;
 
 	@BeforeClass
 	public static void setUpBeforeClass() throws Exception {
@@ -74,7 +74,7 @@ public class FailedEventsReprocessorAcceptanceTest {
 	@Before
 	public void buildTestFixure() {
 		ProductStatusEvent productStatusEvent = ProductStatueEventFactory.buildProductStatusEvent();
-		failedProductEventRepository.save(productStatusEvent);
+		failedProductStatusEventRepository.save(productStatusEvent);
 	}
 
 	@Test
@@ -98,6 +98,6 @@ public class FailedEventsReprocessorAcceptanceTest {
 	private void pollKafkaTopicAndAssertEventData(final BlockingQueue<ConsumerRecord<String, String>> productStatusEventRecords) throws InterruptedException, IOException {
 		ConsumerRecord<String, String> receivedProductStatusEvent = productStatusEventRecords.poll(1, TimeUnit.SECONDS);
 		assertNotNull("Product Status Event not sent", receivedProductStatusEvent);
-		assertEquals("Reprocessed event not deleted from db", Collections.emptyList(), failedProductEventRepository.findAll());
+		assertEquals("Reprocessed event not deleted from db", Collections.emptyList(), failedProductStatusEventRepository.findAll());
 	}
 }

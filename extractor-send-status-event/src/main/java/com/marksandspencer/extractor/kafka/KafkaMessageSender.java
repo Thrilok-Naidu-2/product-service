@@ -36,7 +36,7 @@ public class KafkaMessageSender {
 			kafkaProducer.flush();
 		} catch (Exception exception) {
 			logger.error("Kafka processing failed: " + exception.getMessage());
-			//throw exception;
+			throw exception;
 		}
 		return event;
 	}
