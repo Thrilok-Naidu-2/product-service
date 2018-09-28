@@ -227,17 +227,21 @@ public class ProductServiceImpl implements ProductService {
 	public GroupList getGroupsByGroupingWithAttributeWithOptionalFilter(final String topGroup, final String nestedGroup, final String searchAttribute, final List<String> searchValues, final String filter, final String filterValue, final String filter2, final String filterValue2) {
 		checkValidEnum(Grouping.class, topGroup);
 		final List<Group> groups;
+		String groupType;
 		if (groupingIsNested(topGroup)) {
 			groups = getNestedGroupsByGroupingsWithAttributeWithOptionalFilter(STROKE_NUMBER, topGroup, searchAttribute, searchValues, filter, filterValue, filter2, filterValue2);
+			groupType = topGroup;
 		} else if (topGroup.equalsIgnoreCase(Grouping.strokeNumber.toString()) && nestedGroup.equalsIgnoreCase(Grouping.colourCode.toString())) {
 			groups = getNestedGroupsByGroupingsWithAttributeWithOptionalFilter(topGroup, nestedGroup, searchAttribute, searchValues, filter, filterValue, filter2, filterValue2);
+			groupType = nestedGroup;
 		} else {
 			groups = getSingleGroupsByGroupingWithAttributeWithOptionalFilter(topGroup, searchAttribute, searchValues, filter, filterValue, filter2, filterValue2);
+			groupType = topGroup;
 		}
 		if (groups.size() == 0) {
 			throw new NoProductFoundException("Unable to find products with provided attribute values");
 		}
-		return new GroupList(groups, topGroup);
+		return new GroupList(groups, groupType);
 	}
 
 	private boolean groupingIsNested(final String grouping) {
