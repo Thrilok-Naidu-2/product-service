@@ -89,6 +89,7 @@
           "description": "TO BE REMOVED. Please refer to version/barcodes. Mapping is from I0016/ArticleHeader/Article/UoM/EAN where UoM is the baseUoM. The barcode type (IntlArticleNoCat) defines the property, IntlArticleNo the barcode value",
           "properties": {
             "upc": {
+              "description": "mapped from I0016/ArticleHeader/Article/UoM/MainIntlArticleNo, where I0016/ArticleHeader/Article/UOM/UOM = baseUOM",
               "type": [
                 "string",
                 "null"

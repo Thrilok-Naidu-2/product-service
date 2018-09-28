@@ -824,6 +824,9 @@ public class I0016UpdateParser {
         if (notEmptyCollection(article.getUomList())) {
             for (final I0016Message.Uom uom : article.getUomList()) {
                 if (StringUtils.equals(article.getBaseUoM(), uom.getUomName())) {
+                    if (uom.getMainIntlArticleNo() != null) {
+                        barcodes.put(ProductEnums.BarcodeType.UPC, uom.getMainIntlArticleNo());
+                    }
                     if (notEmptyCollection(uom.getEan())) {
                         for (final I0016Message.Ean ean : uom.getEan()) {
                             if (ean.getIntlArticleNo() != null && ean.getIntlArticleNoCat() != null) {
@@ -833,7 +836,6 @@ public class I0016UpdateParser {
                                     case "Z2":
                                     case "Z9":
                                     case "ZA":
-                                        barcodes.put(ProductEnums.BarcodeType.UPC, ean.getIntlArticleNo());
                                         break;
                                     case "Z3":
                                         barcodes.put(ProductEnums.BarcodeType.SHORTCODE, ean.getIntlArticleNo());
