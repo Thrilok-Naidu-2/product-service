@@ -294,8 +294,8 @@
         "volume": "73728000.00",
         "unitsOfVolume": "MMQ",
         "grossWeight" : "0.000",
-        "unitNetWeight" : 11.0,
-        "drainedWeight" : 1.0,
+        "unitNetWeight" : 11,
+        "drainedWeight" : 1,
         "unitsOfWeight" : "KGM",
         "barcodes" : {
           "shortCode" : ["1234512345123"],
