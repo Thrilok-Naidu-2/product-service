@@ -26,7 +26,7 @@ public class ProductStatusEventHandler {
 
 	private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
-	@Value("${kafka.handler.baseProductUrl}")
+	@Value("${baseProductUrl}")
 	private String baseUrl;
 
 	@Value("${kafka.statusEvent.enabled}")
