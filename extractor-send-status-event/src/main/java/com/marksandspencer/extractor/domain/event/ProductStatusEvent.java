@@ -4,12 +4,14 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.marksandspencer.extractor.domain.persistence.Version.Barcodes;
+import com.marksandspencer.extractor.domain.Version.Barcodes;
 import com.marksandspencer.utils.json.serializer.CustomInstantIsoDeserializer;
 import com.marksandspencer.utils.json.serializer.CustomInstantIsoSerializer;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 import org.apache.commons.lang3.builder.ToStringBuilder;
+import org.springframework.data.annotation.Id;
+import org.springframework.data.mongodb.core.mapping.Document;
 
 import java.time.Instant;
 import java.util.List;
@@ -21,8 +23,10 @@ import java.util.List;
 				"eventUrl",
 				"eventTime",
 				"eventMessages"})
+@Document(collection = "FailedProductEvents")
 public class ProductStatusEvent implements Event {
 
+	@Id
 	private String eventId;
 
 	private String eventName;
@@ -36,6 +40,18 @@ public class ProductStatusEvent implements Event {
 	private Instant eventTime;
 
 	private List<EventMessage> eventMessages;
+
+	public ProductStatusEvent() {
+	}
+
+	public ProductStatusEvent(final String eventId, final String eventName, final String eventType, final String eventUrl, final Instant eventTime, final List<EventMessage> eventMessages) {
+		this.eventId = eventId;
+		this.eventName = eventName;
+		this.eventType = eventType;
+		this.eventUrl = eventUrl;
+		this.eventTime = eventTime;
+		this.eventMessages = eventMessages;
+	}
 
 	public String getEventId() {
 		return eventId;
@@ -90,13 +106,10 @@ public class ProductStatusEvent implements Event {
 		if (this == o) {
 			return true;
 		}
-
 		if (o == null || getClass() != o.getClass()) {
 			return false;
 		}
-
 		ProductStatusEvent that = (ProductStatusEvent) o;
-
 		return new EqualsBuilder()
 				.append(eventId, that.eventId)
 				.append(eventName, that.eventName)
@@ -193,13 +206,10 @@ public class ProductStatusEvent implements Event {
 			if (this == o) {
 				return true;
 			}
-
 			if (o == null || getClass() != o.getClass()) {
 				return false;
 			}
-
 			EventMessage that = (EventMessage) o;
-
 			return new EqualsBuilder()
 					.append(productId, that.productId)
 					.append(assortmentListType, that.assortmentListType)
@@ -260,13 +270,10 @@ public class ProductStatusEvent implements Event {
 			if (this == o) {
 				return true;
 			}
-
 			if (o == null || getClass() != o.getClass()) {
 				return false;
 			}
-
 			Version that = (Version) o;
-
 			return new EqualsBuilder()
 					.append(version, that.version)
 					.append(barcodes, that.barcodes)

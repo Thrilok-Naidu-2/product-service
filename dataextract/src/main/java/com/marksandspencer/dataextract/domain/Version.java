@@ -25,9 +25,9 @@ public class Version {
 
     private String grossWeight;
 
-    private Double unitNetWeight;
+    private Integer unitNetWeight;
 
-    private Double drainedWeight;
+    private Integer drainedWeight;
 
     private String unitsOfWeight;
 
@@ -99,19 +99,19 @@ public class Version {
         this.grossWeight = grossWeight;
     }
 
-    public Double getUnitNetWeight() {
+    public Integer getUnitNetWeight() {
         return unitNetWeight;
     }
 
-    public void setUnitNetWeight(Double unitNetWeight) {
+    public void setUnitNetWeight(Integer unitNetWeight) {
         this.unitNetWeight = unitNetWeight;
     }
 
-    public Double getDrainedWeight() {
+    public Integer getDrainedWeight() {
         return drainedWeight;
     }
 
-    public void setDrainedWeight(Double drainedWeight) {
+    public void setDrainedWeight(Integer drainedWeight) {
         this.drainedWeight = drainedWeight;
     }
 

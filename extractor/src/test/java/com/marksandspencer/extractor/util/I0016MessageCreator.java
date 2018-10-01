@@ -195,6 +195,7 @@ public class I0016MessageCreator {
         ean.setIntlArticleNo(BARCODE_MED);
         ean.setIntlArticleNoCat("Z1");
         uom.setEan(Collections.singletonList(ean));
+        uom.setMainIntlArticleNo(BARCODE_MED);
         uomList.add(uom);
         return uomList;
     }
@@ -244,6 +245,7 @@ public class I0016MessageCreator {
         ean4.setIntlArticleNo(BARCODE_SHORT);
         ean4.setIntlArticleNoCat("Z3");
         uom.setEan(Arrays.asList(ean, ean2, ean3, ean4));
+        uom.setMainIntlArticleNo(BARCODE_MED);
         uomList.add(uom);
         return uomList;
     }
