@@ -25,7 +25,7 @@ import java.util.List;
 @JsonTypeInfo(use = JsonTypeInfo.Id.NAME, include = JsonTypeInfo.As.WRAPPER_OBJECT)
 @JsonTypeName("products")
 @XmlRootElement(name = "products")
-public class ProductListingList {
+public class ProductListingList implements GroupListing {
 
     @JsonProperty("listing")
     private List<ProductListing> listing;

@@ -5,12 +5,14 @@ import com.github.fge.jsonschema.core.report.ProcessingReport;
 import com.marksandspencer.product.domain.Product;
 import com.marksandspencer.product.domain.ProductListing;
 import com.marksandspencer.product.domain.projections.ProductWithBom;
+import com.marksandspencer.product.domain.request.Grouping;
 import com.marksandspencer.product.domain.wrappers.request.BarcodesListWrapper;
 import com.marksandspencer.product.domain.wrappers.request.HierarchyLevel8Values;
 import com.marksandspencer.product.domain.wrappers.request.ProductIds;
 import com.marksandspencer.product.domain.wrappers.request.SearchableValues;
 import com.marksandspencer.product.domain.wrappers.request.StrokeNumbers;
 import com.marksandspencer.product.domain.wrappers.response.GroupList;
+import com.marksandspencer.product.domain.wrappers.response.GroupListing;
 import com.marksandspencer.product.domain.wrappers.response.ProductList;
 import com.marksandspencer.product.domain.wrappers.response.ProductListingList;
 import com.marksandspencer.product.domain.wrappers.response.ProductsList;
@@ -25,7 +27,9 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
+import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -36,6 +40,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import javax.validation.Valid;
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.List;
 
 @RestController
@@ -56,6 +61,10 @@ public class ProductController {
 	private final String schemaBarcodesRequestPath = ramlRequestPath + "/request-details-products-barcodes.schema.json";
 
 	private final String schemaStrokeNumbersRequestPath = ramlRequestPath + "/request-post-stroke-numbers.schema.json";
+
+	private static final String STROKE_NUMBER = "strokeNumber";
+
+	private static final String REPLENISHMENT = "outletProduct";
 
 	ProductController(final ProductService productService) {
 		this.productService = productService;
@@ -136,7 +145,7 @@ public class ProductController {
 	@RequestMapping(value = "/v1/grouping/items", params = "grouping", method = RequestMethod.POST, produces = "application/json")
 	public ResponseEntity<GroupList> getGroupsByGroupingWithHierarchyLevel8WithOptionalStrokeFilter(
 			@RequestParam(value = "grouping") final String grouping, @RequestParam(required = false, value = "stroke", defaultValue = "") final String strokeNumber, @Valid @RequestBody final HierarchyLevel8Values hierarchyLevel8Values) {
-		final GroupList groups = productService.getGroupsByGroupingWithAttributeWithOptionalFilter(grouping, "hierarchyLevel8", hierarchyLevel8Values.getHierarchyLevel8(), "strokeNumber", strokeNumber);
+		final GroupList groups = productService.getGroupsByGroupingWithAttributeWithOptionalFilter(grouping, "", "hierarchyLevel8", hierarchyLevel8Values.getHierarchyLevel8(), STROKE_NUMBER, strokeNumber, "", "");
 		return new ResponseEntity(groups, HttpStatus.OK);
 	}
 
@@ -154,14 +163,14 @@ public class ProductController {
 																					@RequestParam(required = false, value = "replenishmentMethod", defaultValue = "") final String replenishmentMethod) {
 		validateSearchRequest(schemaHierarchyLevel8ValuesRequestPath, hierarchyLevel8Values);
 		final Pageable limitedPageable = new PageRequest(pageable.getPageNumber(), Math.min(pageable.getPageSize(), maximumPageSizePostHierarchyLevel8Values), pageable.getSort());
-		return getProductListingByAttributeValuesWithOptionalFilter(limitedPageable, hierarchyLevel8Values, "strokeNumber", strokeNumber, "outletProduct", convertReplenishmentMethod(replenishmentMethod));
+		return getProductListingByAttributeValuesWithOptionalFilter(limitedPageable, hierarchyLevel8Values, STROKE_NUMBER, strokeNumber, REPLENISHMENT, convertReplenishmentMethod(replenishmentMethod));
 	}
 
 	@RequestMapping(value = "/v1/grouping/strokes", params = "grouping", method = RequestMethod.POST, produces = "application/json")
 	@ApiOperation(value = "/v1/grouping/strokes", nickname = "POST_strokes_grouping")
 	public ResponseEntity<GroupList> getGroupsByGroupingWithStrokeNumberWithOptionalColourCodeFilter(
 			@RequestParam(value = "grouping") final String grouping, @RequestParam(required = false, value = "colourCode", defaultValue = "") final String colourCode, @Valid @RequestBody final StrokeNumbers strokeNumbers) {
-		final GroupList groups = productService.getGroupsByGroupingWithAttributeWithOptionalFilter(grouping, "strokeNumber", strokeNumbers.getStrokeNumber(), "colourCode", colourCode);
+		final GroupList groups = productService.getGroupsByGroupingWithAttributeWithOptionalFilter(grouping, "", STROKE_NUMBER, strokeNumbers.getStrokeNumber(), "colourCode", colourCode, "", "");
 		return new ResponseEntity<>(groups, HttpStatus.OK);
 	}
 
@@ -180,7 +189,7 @@ public class ProductController {
 																					 @RequestParam(required = false, value = "replenishmentMethod", defaultValue = "") final String replenishmentMethod) {
 		validateSearchRequest(schemaStrokeNumbersRequestPath, strokeNumbers);
 		final Pageable limitedPageable = new PageRequest(pageable.getPageNumber(), Math.min(pageable.getPageSize(), maximumPageSizePostHierarchyLevel8Values), pageable.getSort());
-		return getProductListingByAttributeValuesWithOptionalFilter(limitedPageable, strokeNumbers, "colourCode", colourCode, "outletProduct", convertReplenishmentMethod(replenishmentMethod));
+		return getProductListingByAttributeValuesWithOptionalFilter(limitedPageable, strokeNumbers, "colourCode", colourCode, REPLENISHMENT, convertReplenishmentMethod(replenishmentMethod));
 	}
 
 	/**
@@ -202,23 +211,63 @@ public class ProductController {
 		return getProductsListResponseEntity(productIds, stroke, colourCode, replenishmentMethod);
 	}
 
-	@RequestMapping(value = {"/v1/details/hierarchyLevel8Values"}, method = RequestMethod.POST , consumes = {"application/json"}, produces = {"application/json"})
-	@ApiImplicitParams({
+	@RequestMapping(value = {"/v1/details/hierarchyLevel8Values"}, method = RequestMethod.POST, consumes = {"application/json"},
+			produces = {"application/json", " application/x-group-stroke+json", "application/x-group-stroke-colour+json", " application/x-group-colour+json", " application/x-group-parentProduct+json"})
+	@ApiImplicitParams( {
 			@ApiImplicitParam(name = "sort", allowMultiple = true, dataType = "string", paramType = "query",
 					value = "Sorting criteria in the format: property(,asc|desc). "
 							+ "Default sort order is ascending. "
 							+ "Multiple sort criteria are supported.")})
-	public ResponseEntity<ProductListingList> getProductsByHierarchyLevel8WithStrokeFilter(@Valid @RequestBody final HierarchyLevel8Values hierarchyLevel8Values,
-																						   @RequestParam(required = false, value = "stroke", defaultValue = "") final String strokeNumber,
-																						   @RequestParam(required = false, value = "replenishmentMethod", defaultValue = "") final String replenishmentMethod) {
-		return getProductListingListResponseEntity(hierarchyLevel8Values, strokeNumber, replenishmentMethod);
+	public ResponseEntity<GroupListing> getProductsByHierarchyLevel8WithStrokeFilter(@Valid @RequestBody final HierarchyLevel8Values hierarchyLevel8Values,
+																					 @RequestParam(required = false, value = "grouping") final ArrayList<String> grouping,
+																					 @RequestParam(required = false, value = "stroke", defaultValue = "") final String strokeNumber,
+																					 @RequestParam(required = false, value = "replenishmentMethod", defaultValue = "") final String replenishmentMethod) {
+		if (grouping != null) {
+			return getProductGroupingListResponseEntity(hierarchyLevel8Values, grouping, strokeNumber, replenishmentMethod);
+		} else {
+			return getProductListingListResponseEntity(hierarchyLevel8Values, strokeNumber, replenishmentMethod);
+		}
 	}
 
-	private ResponseEntity<ProductListingList> getProductListingListResponseEntity(final @Valid @RequestBody HierarchyLevel8Values hierarchyLevel8Values,
-																				   final @RequestParam(value = "stroke", defaultValue = "") String strokeNumber,
-																				   final @RequestParam(required = false, value = "replenishmentMethod", defaultValue = "") String replenishmentMethod) {
+	private ResponseEntity<GroupListing> getProductGroupingListResponseEntity(final HierarchyLevel8Values hierarchyLevel8Values,
+																			  final ArrayList<String> grouping,
+																			  final String strokeNumber,
+																			  final String replenishmentMethod) {
+		HttpHeaders headers = new HttpHeaders();
+		String topGrouping = "";
+		String nestedGrouping = "";
+		if (grouping.size() == 2) {
+			topGrouping = grouping.get(0);
+			nestedGrouping = grouping.get(1);
+		} else if (grouping.size() == 1) {
+			topGrouping = grouping.get(0);
+		}
+		headers.setContentType(MediaType.valueOf(getGroupingContentType(topGrouping, nestedGrouping)));
+		final GroupList groups = productService.getGroupsByGroupingWithAttributeWithOptionalFilter(topGrouping, nestedGrouping, "hierarchyLevel8", hierarchyLevel8Values.getHierarchyLevel8(), STROKE_NUMBER, strokeNumber, REPLENISHMENT, convertReplenishmentMethod(replenishmentMethod));
+		return new ResponseEntity(groups, headers, HttpStatus.OK);
+	}
+
+	private String getGroupingContentType(String topGrouping, String nestedGrouping) {
+		String contentType;
+		if (topGrouping.equalsIgnoreCase(Grouping.strokeNumber.toString()) && nestedGrouping.isEmpty()) {
+			contentType = "stroke";
+		} else if (topGrouping.equalsIgnoreCase(Grouping.colourCode.toString()) && nestedGrouping.isEmpty()) {
+			contentType = "stroke-colour";
+		} else if (topGrouping.equalsIgnoreCase(Grouping.parentProductId.toString()) && nestedGrouping.isEmpty()) {
+			contentType = "parentProduct";
+		} else if (topGrouping.equalsIgnoreCase(Grouping.strokeNumber.toString()) && nestedGrouping.equalsIgnoreCase(Grouping.colourCode.toString())) {
+			contentType = "stroke-colour";
+		} else {
+			throw new ValidationException(topGrouping + "-" + nestedGrouping + " is not supported.");
+		}
+		return "application/x-group-" + contentType + "+json";
+	}
+
+	private ResponseEntity<GroupListing> getProductListingListResponseEntity(final HierarchyLevel8Values hierarchyLevel8Values,
+																			 final String strokeNumber,
+																			 final String replenishmentMethod) {
 		validateSearchRequest(schemaHierarchyLevel8ValuesRequestPath, hierarchyLevel8Values);
-		return getProductListingByAttributeValuesWithOptionalFilter(hierarchyLevel8Values, "strokeNumber", strokeNumber, "outletProduct", convertReplenishmentMethod(replenishmentMethod));
+		return getProductListingByAttributeValuesWithOptionalFilter(hierarchyLevel8Values, STROKE_NUMBER, strokeNumber, REPLENISHMENT, convertReplenishmentMethod(replenishmentMethod));
 	}
 
 	@RequestMapping(value = "/v1/details/barcodes", method = RequestMethod.POST , consumes = {"application/json"})
@@ -234,7 +283,7 @@ public class ProductController {
 		return new ResponseEntity<>(new ProductList(productListings), HttpStatus.OK);
 	}
 
-	private ResponseEntity<ProductListingList> getProductListingByAttributeValuesWithOptionalFilter(final SearchableValues searchValues, final String filter, final String filterValue, final String filter2, final String filterValue2) {
+	private ResponseEntity<GroupListing> getProductListingByAttributeValuesWithOptionalFilter(final SearchableValues searchValues, final String filter, final String filterValue, final String filter2, final String filterValue2) {
 		final List<ProductListing> productListings = productService.getProductListingByAttributeWithOptionalFilter(searchValues.getSearchAttribute(), searchValues.getSearchValues(), filter, filterValue, filter2, filterValue2);
 		return new ResponseEntity<>(new ProductListingList(productListings), HttpStatus.OK);
 	}

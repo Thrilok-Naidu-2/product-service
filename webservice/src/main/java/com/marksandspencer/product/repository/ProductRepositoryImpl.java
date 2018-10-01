@@ -86,13 +86,14 @@ public class ProductRepositoryImpl implements ProductRepositoryGrouping, Product
     }
 
     @Override
-    public List<Group> findGroupsByGroupingWithAttributeWithOptionalFilterInDatabase(final String grouping, final String searchAttribute, final List<String> searchValues, final String filter, final String filterValue) {
-        return findGroupsByGroupingWithAttributeWithOptionalFilter(grouping, searchAttribute, searchValues, filter, filterValue);
+    public List<Group> findGroupsByGroupingWithAttributeWithOptionalFilterInDatabase(final String grouping, final String searchAttribute, final List<String> searchValues, final String filter, final String filterValue, final String filter2, final String filterValue2) {
+        return findGroupsByGroupingWithAttributeWithOptionalFilter(grouping, searchAttribute, searchValues, filter, filterValue, filter2, filterValue2);
     }
 
     @Override
-    public List<Group> findNestedGroupsByGroupingsWithAttributeWithOptionalFilterInDatabase(final String topGrouping, final String nestedGrouping, final String searchAttribute, final List<String> searchValues, final String filter, final String filterValue) {
-        return findNestedGroupsByGroupingsWithAttributeWithOptionalFilter(topGrouping, nestedGrouping, searchAttribute, searchValues, filter, filterValue);
+    public List<Group> findNestedGroupsByGroupingsWithAttributeWithOptionalFilterInDatabase(final String topGrouping, final String nestedGrouping, final String searchAttribute, final List<String> searchValues,
+                                                                                            final String filter, final String filterValue, final String filter2, final String filterValue2) {
+        return findNestedGroupsByGroupingsWithAttributeWithOptionalFilter(topGrouping, nestedGrouping, searchAttribute, searchValues, filter, filterValue, filter2, filterValue2);
     }
 
     @Override
@@ -162,8 +163,8 @@ public class ProductRepositoryImpl implements ProductRepositoryGrouping, Product
      * @param searchAttribute The attribute name to search values for.
      * @param searchValues The list of values to match a product with the given attribute against.
      */
-    public List<Group> findGroupsByGroupingWithAttributeWithOptionalFilter(final String grouping, final String searchAttribute, final List<String> searchValues, final String filter, final String filterValue) {
-        final List<AggregationOperation> aggregationOperations = getMatchOperations(searchAttribute, searchValues, filter, filterValue);
+    public List<Group> findGroupsByGroupingWithAttributeWithOptionalFilter(final String grouping, final String searchAttribute, final List<String> searchValues, final String filter, final String filterValue, final String filter2, final String filterValue2) {
+        final List<AggregationOperation> aggregationOperations = getMatchOperations(searchAttribute, searchValues, filter, filterValue, filter2, filterValue2);
         return findProductIdsInGroup(grouping, aggregationOperations);
     }
 
@@ -198,22 +199,28 @@ public class ProductRepositoryImpl implements ProductRepositoryGrouping, Product
      * @param searchAttribute The attribute name to search values for.
      * @param searchValues The list of values to match a product with the given attribute against.
      */
-    public List<Group> findNestedGroupsByGroupingsWithAttributeWithOptionalFilter(final String topGrouping, final String nestedGrouping, final String searchAttribute, final List<String> searchValues, final String filter, final String filterValue) {
-        final List<AggregationOperation> aggregationOperations = getMatchOperations(searchAttribute, searchValues, filter, filterValue);
+    public List<Group> findNestedGroupsByGroupingsWithAttributeWithOptionalFilter(final String topGrouping, final String nestedGrouping, final String searchAttribute, final List<String> searchValues, final String filter, final String filterValue, final String filter2, final String filterValue2) {
+        final List<AggregationOperation> aggregationOperations = getMatchOperations(searchAttribute, searchValues, filter, filterValue, filter2, filterValue2);
         return findProductIdsInNestedGroups(topGrouping, nestedGrouping, aggregationOperations);
     }
 
-    private List<AggregationOperation> getMatchOperations(final String searchAttribute, final List<String> searchValues, final String filterAttribute, final String filterValue) {
+    private List<AggregationOperation> getMatchOperations(final String searchAttribute, final List<String> searchValues, final String filterAttribute, final String filterValue, final String filterAttribute2, final String filterValue2) {
         final List<AggregationOperation> aggregationOperations = new ArrayList<>();
-        if (!filterValue.isEmpty()) {
-            aggregationOperations.add(getMatchAttributeValueOperation(filterAttribute, filterValue));
+        if (!filterValue.isEmpty() || !filterValue2.isEmpty()) {
+            aggregationOperations.add(getMatchAttributeValueOperation(filterAttribute, filterValue, filterAttribute2, filterValue2));
         }
         aggregationOperations.add(getMatchAttributeInListOperation(searchAttribute, searchValues));
         return aggregationOperations;
     }
 
-    private MatchOperation getMatchAttributeValueOperation(final String searchAttribute, final String searchValue) {
-        final Criteria criteria = where(searchAttribute).is(searchValue);
+    private MatchOperation getMatchAttributeValueOperation(final String searchAttribute, final String searchValue, final String searchAttribute2, final String searchValue2) {
+        Criteria criteria = new Criteria();
+        if (!searchValue.isEmpty() && searchValue2.isEmpty()) {
+            criteria = criteria.where(searchAttribute).is(searchValue);
+        }
+        if (!searchValue.isEmpty() && !searchValue2.isEmpty()) {
+            criteria = criteria.where(searchAttribute).is(searchValue).and(searchAttribute2).is(searchValue2);
+        }
         return match(criteria);
     }
 

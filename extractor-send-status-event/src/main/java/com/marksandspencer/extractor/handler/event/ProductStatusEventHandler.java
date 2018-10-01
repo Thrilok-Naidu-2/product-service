@@ -1,13 +1,13 @@
 package com.marksandspencer.extractor.handler.event;
 
-import com.marksandspencer.domain.ChangeTypeEnums;
+import com.marksandspencer.extractor.domain.Product;
+import com.marksandspencer.extractor.domain.Version;
+import com.marksandspencer.extractor.domain.enums.ChangeTypeEnums;
 import com.marksandspencer.extractor.domain.event.Event;
 import com.marksandspencer.extractor.domain.event.EventEnums;
 import com.marksandspencer.extractor.domain.event.ProductStatusEvent;
-import com.marksandspencer.extractor.domain.persistence.Product;
-import com.marksandspencer.extractor.domain.persistence.Version;
-import com.marksandspencer.extractor.exception.EventMessageHandlerException;
 import com.marksandspencer.extractor.kafka.KafkaMessageSender;
+import com.marksandspencer.extractor.repository.FailedProductStatusEventRepository;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -25,7 +25,7 @@ public class ProductStatusEventHandler {
 
 	private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
-	@Value("${kafka.handler.baseProductUrl}")
+	@Value("${baseProductUrl}")
 	private String baseUrl;
 
 	@Value("${kafka.statusEvent.enabled}")
@@ -33,11 +33,14 @@ public class ProductStatusEventHandler {
 
 	private final KafkaMessageSender kafkaMessageSender;
 
+	private final FailedProductStatusEventRepository failedProductStatusEventRepository;
+
 	private static final String PATH_TO_RESOURCE = "/api/products/v1/details/id/";
 	
 	@Autowired
-	public ProductStatusEventHandler(final KafkaMessageSender kafkaMessageSender) {
+	public ProductStatusEventHandler(final KafkaMessageSender kafkaMessageSender, FailedProductStatusEventRepository failedProductStatusEventRepository) {
 		this.kafkaMessageSender = kafkaMessageSender;
+		this.failedProductStatusEventRepository = failedProductStatusEventRepository;
 	}
 
 	public void process(final Product product) {
@@ -47,7 +50,8 @@ public class ProductStatusEventHandler {
 				logger.info("Sending Product Status Event to Kafka :" + productStatusEvent.toString());
 				kafkaMessageSender.sendMessage(productStatusEvent);
 			} catch (Exception e) {
-				throw new EventMessageHandlerException("Error occurred while sending Product Status Event", e);
+				pushEventToBackoutCollection((ProductStatusEvent) productStatusEvent);
+				logger.error("Error occurred while sending Product Status Event. Event pushed to backout collection.");
 			}
 		}
 	}
@@ -89,5 +93,9 @@ public class ProductStatusEventHandler {
 		versionInfo.setBarcodes(version.getBarcodes());
 		versionInfo.setVersion(version.getVersion());
 		return versionInfo;
+	}
+
+	private void pushEventToBackoutCollection(ProductStatusEvent productStatusEvent) {
+		failedProductStatusEventRepository.save(productStatusEvent);
 	}
 }
