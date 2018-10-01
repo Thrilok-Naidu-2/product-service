@@ -35,7 +35,7 @@ blob:
     blobName: productSupplyChain.json
     blobNameZipped: productSupplyChain.json.gz
   deliveryExtract:
-    storageAccessPolicyName: productSupplyChainExtractSasPolicy
+    storageAccessPolicyName: deliveryDataExtractSasPolicy
     containerName:  productsupplychainextracts
     blobName: deliveryDataSupplyChain.json
     blobNameZipped:  deliveryDataSupplyChain.json.gz
