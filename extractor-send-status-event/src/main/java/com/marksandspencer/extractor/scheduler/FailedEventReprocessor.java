@@ -11,8 +11,8 @@ public class FailedEventReprocessor {
 	@Autowired
 	FailedEventReprocessorService failedEventReprocessorService;
 
-	/* Runs every day */
-	@Scheduled(cron = "#{applicationConfig.getFailedStatusEventReprocessorCron()}")
+	/* Runs with a fixed delay of one hour */
+	@Scheduled(fixedDelayString = "#{applicationConfig.getFailedStatusEventReprocessorDelay()}")
 	public void reprocessFailedProductStatusEvents() {
 		failedEventReprocessorService.reprocessFailedEvents();
 	}
