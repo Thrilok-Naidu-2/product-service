@@ -13,7 +13,7 @@ spring:
       port: 27017
       database: regDB
       documentDb: false
-      collectionName: Product
+      collectionName: StatusEventEntity
       maxConnectionIdleTimeInMs: 1740000
   aop:
     # We want output names of classes rather than the name of the proxy class

@@ -5,16 +5,21 @@ import com.marksandspencer.product.domain.ProductStatusEvent;
 import com.marksandspencer.product.factory.ProductStatusEventFactory;
 import com.marksandspencer.product.service.ProductStatusEventService;
 import com.marksandspencer.product.service.impl.ProductStatusEventServiceImpl;
+import io.restassured.http.ContentType;
 import io.restassured.module.mockmvc.RestAssuredMockMvc;
 import org.junit.Before;
 import org.junit.Test;
 import org.springframework.data.web.PageableHandlerMethodArgumentResolver;
+import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvcBuilder;
 import org.springframework.test.web.servlet.setup.MockMvcBuilders;
+
+import java.util.Arrays;
 
 import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInClasspath;
 import static io.restassured.module.mockmvc.RestAssuredMockMvc.given;
 import static org.apache.http.HttpStatus.SC_OK;
+import static org.apache.http.HttpStatus.SC_UNSUPPORTED_MEDIA_TYPE;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 import static org.springframework.http.MediaType.APPLICATION_JSON_VALUE;
@@ -24,11 +29,19 @@ public class ProductStatusEventControllerTest {
 
 	private static final String BARCODE_1 = "1234";
 
-	private static final String PRODUCT_ID = BARCODE_1;
+	private static final String BARCODE_2 = "5123";
 
-	private static final String PRODUCT_SERVICE_PATH = "/api/products/v1/productstatus/";
+	private static final String STATUS = "05";
 
-	private static final String SINGLE_RESOURCE_PATH = PRODUCT_SERVICE_PATH + "id/" + PRODUCT_ID;
+	private static final String PRODUCT_STATUS_SERVICE_PATH = "/api/products/v1/productstatus/";
+
+	private static final String SINGLE_RESOURCE_PATH = PRODUCT_STATUS_SERVICE_PATH + "id/" + BARCODE_1;
+
+	private static final String IDS_PATH = PRODUCT_STATUS_SERVICE_PATH + "ids";
+
+	public static final String PRODUCT_ID1 = " \"productId\"";
+
+	public static final String TWO_PRODUCT_IDS_LIST_JSON = "{" + PRODUCT_ID1 + ": [\"1234\", \"5123\"]}";
 
 	private static final String CONTRACT_RAML_PATH = "contract/raml";
 
@@ -36,6 +49,12 @@ public class ProductStatusEventControllerTest {
 
 	private static final String CONTRACT_RAML_RESPONSES_GET_PRODUCT_200_SCHEMA_JSON = CONTRACT_RAML_RESPONSES_PATH + "/get-product-status-200.schema.json";
 
+	private static final String CONTRACT_RAML_RESPONSES_GET_PRODUCTS_200_SCHEMA_JSON = CONTRACT_RAML_RESPONSES_PATH + "/get-products-status-200.schema.json";
+
+	private static final String PRODUCT_IDS_INPUT_XML = "<products>\n"
+			+ "    <productId>1234</productId>\n"
+			+ "    <productId>5123</productId>\n"
+			+ "</products>";
 
 	private final ProductStatusEvent defaultProduct = ProductStatusEventFactory.getProductStatusEvent();
 
@@ -49,7 +68,7 @@ public class ProductStatusEventControllerTest {
 
 	@Test
 	public void shouldGetProductByProductIdForJson() {
-		when(productStatusEventService.getFirstProductStatusEventByProductIdAndStatus(PRODUCT_ID, "05")).thenReturn(defaultProduct);
+		when(productStatusEventService.getFirstProductStatusEventByProductIdAndStatus(BARCODE_1, STATUS)).thenReturn(defaultProduct);
 
 		given()
 				.accept(APPLICATION_JSON_VALUE)
@@ -58,6 +77,42 @@ public class ProductStatusEventControllerTest {
 				.then()
 				.statusCode(SC_OK)
 				.body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCT_200_SCHEMA_JSON));
+	}
+
+	@Test
+	public void shouldGetProductsByPostProductIdsForJson() {
+		when(productStatusEventService.getProductStatusEventsByProductIds(Arrays.asList(new String[] {BARCODE_1, BARCODE_2}), STATUS)).thenReturn(ProductStatusEventFactory.getProductStatusEventsList());
+
+		given().accept(MediaType.APPLICATION_JSON_VALUE)
+				.contentType(ContentType.JSON).body(TWO_PRODUCT_IDS_LIST_JSON)
+				.when().post(IDS_PATH).then().statusCode(SC_OK)
+				.assertThat().body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCTS_200_SCHEMA_JSON));
+	}
+
+	@Test
+	public void shouldGetProductsByMaxPostProductIdsForJson() {
+		when(productStatusEventService.getProductStatusEventsByProductIds(Arrays.asList(new String[] {BARCODE_1, BARCODE_2}), STATUS)).thenReturn(ProductStatusEventFactory.getProductStatusEventsList());
+
+		given().accept(MediaType.APPLICATION_JSON_VALUE)
+				.contentType(ContentType.JSON).body("{" + PRODUCT_ID1 + ": [\"1234\", \"5123\", \"1234\", \"5123\", \"1234\", \"5123\", "
+				+ "\"1234\", \"5123\", \"1234\", \"5123\", \"1234\",\"1234\", \"5123\", \"1234\", \"5123\", "
+				+ "\"1234\", \"5123\", \"1234\", \"5123\",\"1234\", \"5123\", \"1234\", \"5123\", \"1234\", \"5123\", \"1234\", \"5123\",\"1234\", \"5123\", "
+				+ "\"1234\", \"5123\", \"1234\", \"5123\", \"1234\", \"5123\",\"1234\", \"5123\", \"1234\", \"5123\", \"1234\", \"5123\", \"1234\", \"5123\",\"1234\", \"5123\", "
+				+ "\"1234\", \"5123\", \"1234\", \"5123\", \"1234\", \"5123\",\"1234\", \"5123\", \"1234\", \"5123\", \"1234\", \"5123\", \"1234\", \"5123\",\"1234\", \"5123\", "
+				+ "\"1234\", \"5123\", \"1234\", \"5123\", \"1234\", \"5123\", \"5123\", \"1234\", \"5123\", \"1234\", \"5123\", \"1234\", \"5123\", \"1234\", \"5123\", \"1234\", \"5123\", "
+				+ "\"1234\", \"5123\", \"1234\", \"5123\", \"1234\", \"5123\", \"1234\", \"5123\", \"1234\", \"5123\", \"1234\", \"5123\", \"1234\", \"5123\", \"1234\", \"5123\", \"1234\", "
+				+ "\"5123\", \"1234\", \"5123\", \"1234\", \"5123\"]}")
+				.when().post(IDS_PATH).then().statusCode(SC_OK)
+				.assertThat().body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCTS_200_SCHEMA_JSON));
+	}
+
+	@Test
+	public void shouldGetUnsupportedMediaTypeForGetProductsByPostProductIdsForXml() {
+		when(productStatusEventService.getProductStatusEventsByProductIds(Arrays.asList(BARCODE_1, BARCODE_2), "")).thenReturn(ProductStatusEventFactory.getProductStatusEventsList());
+
+		given().accept(MediaType.APPLICATION_XML_VALUE)
+				.contentType(ContentType.XML).body(PRODUCT_IDS_INPUT_XML)
+				.when().post(IDS_PATH).then().statusCode(SC_UNSUPPORTED_MEDIA_TYPE);
 	}
 
 }

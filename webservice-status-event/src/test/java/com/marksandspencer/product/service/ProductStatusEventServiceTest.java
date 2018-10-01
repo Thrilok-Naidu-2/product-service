@@ -10,10 +10,19 @@ import org.junit.Rule;
 import org.junit.Test;
 import org.junit.rules.ExpectedException;
 
+import java.util.Arrays;
+import java.util.List;
+
 import static org.hamcrest.CoreMatchers.is;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertThat;
+import static org.junit.Assert.assertTrue;
+import static org.mockito.Matchers.anyBoolean;
+import static org.mockito.Matchers.anyList;
+import static org.mockito.Matchers.anyString;
 import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.times;
+import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 public class ProductStatusEventServiceTest {
@@ -22,6 +31,10 @@ public class ProductStatusEventServiceTest {
 	public ExpectedException thrown = ExpectedException.none();
 
 	private static final String PRODUCT_ID = "1234";
+
+	private static final String PRODUCT_ID_2 = "5123";
+
+	private final List<String> productIds =  Arrays.asList(PRODUCT_ID, PRODUCT_ID_2);
 
 	private static final String STATUS = "05";
 
@@ -58,6 +71,15 @@ public class ProductStatusEventServiceTest {
 		thrown.expect(NoProductFoundException.class);
 		thrown.expectMessage("Product with id " + id + NOT_FOUND);
 		productStatusEventService.getFirstProductStatusEventByProductIdAndStatus(id, STATUS);
+	}
+
+	@Test
+	public void shouldGetProductsByProductIdList() {
+		when(productStatusEventRepository.findByProductIdInAndStatusAndFirstStatusEvent(productIds, STATUS, true)).thenReturn(ProductStatusEventFactory.getProductStatusEventsList());
+		final List<ProductStatusEvent> products = productStatusEventService.getProductStatusEventsByProductIds(productIds, STATUS);
+
+		verify(productStatusEventRepository, times(1)).findByProductIdInAndStatusAndFirstStatusEvent(anyList(), anyString(), anyBoolean());
+		assertTrue(products.size() == 2);
 	}
 
 }

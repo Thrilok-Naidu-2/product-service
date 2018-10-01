@@ -4,6 +4,8 @@ import com.marksandspencer.product.domain.ProductStatusEvent;
 import org.springframework.data.mongodb.repository.MongoRepository;
 import org.springframework.stereotype.Repository;
 
+import java.util.List;
+
 
 /**
  * This class is the list of mongo queries that return Product objects.
@@ -13,5 +15,7 @@ import org.springframework.stereotype.Repository;
 public interface ProductStatusEventRepository extends MongoRepository<ProductStatusEvent, String> {
 
 	ProductStatusEvent findByProductIdAndStatusAndFirstStatusEvent(final String productId, final String status, final boolean firstStatusEvent);
+
+	List<ProductStatusEvent> findByProductIdInAndStatusAndFirstStatusEvent(final List<String> productIds, final String status, final boolean firstStatusEvent);
 
 }

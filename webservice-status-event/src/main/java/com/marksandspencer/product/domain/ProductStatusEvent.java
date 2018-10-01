@@ -40,6 +40,7 @@ public class ProductStatusEvent {
     @JsonProperty
     private String assortmentListType;
 
+    @JsonProperty
     private boolean firstStatusEvent;
 
     @JsonProperty

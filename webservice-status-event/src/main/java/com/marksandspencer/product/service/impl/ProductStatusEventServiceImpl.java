@@ -6,6 +6,8 @@ import com.marksandspencer.product.repository.ProductStatusEventRepository;
 import com.marksandspencer.product.service.ProductStatusEventService;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
+
 @Service
 public class ProductStatusEventServiceImpl implements ProductStatusEventService {
 
@@ -22,6 +24,11 @@ public class ProductStatusEventServiceImpl implements ProductStatusEventService 
 			throw new NoProductFoundException("Product with id " + productId + " could not be found.");
 		}
 		return productStatusEvent;
+	}
+
+	@Override
+	public List<ProductStatusEvent> getProductStatusEventsByProductIds(final List<String> productIds, final String status) {
+		return productStatusEventRepository.findByProductIdInAndStatusAndFirstStatusEvent(productIds, status, true);
 	}
 
 }
