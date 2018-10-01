@@ -215,11 +215,11 @@ public class ProductRepositoryImpl implements ProductRepositoryGrouping, Product
 
     private MatchOperation getMatchAttributeValueOperation(final String searchAttribute, final String searchValue, final String searchAttribute2, final String searchValue2) {
         Criteria criteria = new Criteria();
-        if (!searchValue.isEmpty()) {
+        if (!searchValue.isEmpty() && searchValue2.isEmpty()) {
             criteria = criteria.where(searchAttribute).is(searchValue);
         }
-        if (!searchValue2.isEmpty()) {
-            criteria = criteria.where(searchAttribute2).is(searchValue2);
+        if (!searchValue.isEmpty() && !searchValue2.isEmpty()) {
+            criteria = criteria.where(searchAttribute).is(searchValue).and(searchAttribute2).is(searchValue2);
         }
         return match(criteria);
     }
