@@ -43,7 +43,7 @@ import static org.springframework.boot.test.context.SpringBootTest.WebEnvironmen
 @SpringBootTest(webEnvironment = RANDOM_PORT)
 @ActiveProfiles("test")
 @DirtiesContext
-public class ProductGroupingTest {
+public class ProductMultipleGroupingAcceptTest {
 
 	private static final String ID_1 = "000000021200085001";
 
