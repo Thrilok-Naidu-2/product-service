@@ -37,7 +37,7 @@ kafka:
     topic: ProductStatusEvent
     enabled: true
 scheduler:
-  cron:
+  delay:
     failedStatusEventReprocessor: 3600000
 
 server:
