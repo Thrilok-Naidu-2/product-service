@@ -1,13 +1,11 @@
 package com.marksandspencer.extractor;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.marksandspencer.domain.ChangeTypeEnums;
-import com.marksandspencer.eventhub.service.EventHubService;
-import com.marksandspencer.events.integrity.service.EventIntegrityService;
+import com.marksandspencer.extractor.domain.Product;
+import com.marksandspencer.extractor.domain.enums.ChangeTypeEnums;
 import com.marksandspencer.extractor.domain.event.EventEnums;
 import com.marksandspencer.extractor.domain.event.ProductStatusEvent;
 import com.marksandspencer.extractor.domain.kafka.I0016Message;
-import com.marksandspencer.extractor.domain.persistence.Product;
 import com.marksandspencer.extractor.kafka.Listener;
 import com.marksandspencer.extractor.parser.I0016Parser;
 import com.marksandspencer.extractor.parser.KafkaMessageParser;
@@ -20,7 +18,6 @@ import org.junit.runner.RunWith;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.boot.test.mock.mockito.MockBean;
 import org.springframework.kafka.core.DefaultKafkaConsumerFactory;
 import org.springframework.kafka.core.DefaultKafkaProducerFactory;
 import org.springframework.kafka.core.KafkaTemplate;
@@ -54,7 +51,6 @@ import static org.springframework.boot.test.context.SpringBootTest.WebEnvironmen
 @DirtiesContext
 public class MessageProcessingAcceptanceTest {
 
-
     private static final String FILE_NAME_STATUS_04 = "sample-product-status-04.xml";
 
     private static final String FILE_NAME_STATUS_05 = "sample-product-status-05.xml";
@@ -78,12 +74,6 @@ public class MessageProcessingAcceptanceTest {
 
     @Autowired
     private I0016Parser i0016Parser;
-
-    @MockBean(name = "eventHubService")
-    EventHubService eventHubService;
-
-    @MockBean(name = "eventIntegrityService")
-    EventIntegrityService eventIntegrityService;
 
     @ClassRule
     public static KafkaEmbedded embeddedKafka = new KafkaEmbedded(1, false);
@@ -142,7 +132,6 @@ public class MessageProcessingAcceptanceTest {
                 .map(article -> article.getArticleNo())
                 .collect(Collectors.toList());
     }
-
 
     private void processMessagesIntoProducts() throws InterruptedException {
         for (final ProductMessage message : messages) {

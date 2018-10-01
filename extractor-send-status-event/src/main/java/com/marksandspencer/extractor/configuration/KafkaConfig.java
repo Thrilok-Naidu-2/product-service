@@ -22,9 +22,6 @@ import org.springframework.kafka.support.serializer.JsonSerializer;
 import java.util.HashMap;
 import java.util.Map;
 
-/**
- * Created by b8966378 on 16/03/2017.
- */
 @Configuration
 @EnableKafka
 public class KafkaConfig {
