@@ -6,6 +6,9 @@ security:
   ignored: /metrics
   azureConn: false
 spring.profiles.include: 'credentials'
+spring:
+  profiles:
+    active: dev
   data:
     mongodb:
       host: localhost
@@ -22,10 +25,10 @@ logging:
   level.root: ERROR
 logging.level.com.marksandspencer: debug
 kafka:
-  bootstrap-server: dev-eun-kafka-pip-0001.northeurope.cloudapp.azure.com:9092, dev-eun-kafka-pip-0002.northeurope.cloudapp.azure.com:9092, dev-eun-kafka-pip-0003.northeurope.cloudapp.azure.com:9092
+  bootstrap-server: localhost:9092
   timeout: 10000
   topic: I0016
-  group: local_prodex_03_test_9898
+  group: local_prodex_03
   concurrency: 2
   acks: all
   maxrequest-size: "25000000"
@@ -34,7 +37,7 @@ kafka:
     topic: ProductStatusEvent
     enabled: true
 scheduler:
-  delay:
+  cron:
     failedStatusEventReprocessor: 3600000
 
 server:
