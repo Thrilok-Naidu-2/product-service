@@ -31,8 +31,8 @@ public class ApplicationConfig extends WebMvcConfigurerAdapter {
 	@Value("${spring.data.mongodb.maxConnectionIdleTimeInMs}")
 	private int maxConnectionIdleTimeInMs;
 
-	@Value("${scheduler.cron.failedStatusEventReprocessor}")
-	private String failedStatusEventReprocessorCron;
+	@Value("${scheduler.delay.failedStatusEventReprocessor}")
+	private String failedStatusEventReprocessorDelay;
 
 	@Bean
 	public MongoClientOptions mongoClientOptions(final SecurityConfig securityConfig) {
@@ -55,8 +55,8 @@ public class ApplicationConfig extends WebMvcConfigurerAdapter {
 		return springBootMetricsCollector;
 	}
 
-	public String getFailedStatusEventReprocessorCron() {
-		return failedStatusEventReprocessorCron;
+	public String getFailedStatusEventReprocessorDelay() {
+		return failedStatusEventReprocessorDelay;
 	}
 
 	/**
