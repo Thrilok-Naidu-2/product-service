@@ -101,7 +101,7 @@ public class ApplicationConfig extends WebMvcConfigurerAdapter {
 	}
 
 	@Bean
-	public ProductStatusEventService productService(final ProductStatusEventRepository repo) {
+	public ProductStatusEventService productStatusEventService(final ProductStatusEventRepository repo) {
 		return new ProductStatusEventServiceImpl(repo);
 	}
 

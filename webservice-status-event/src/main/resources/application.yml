@@ -24,15 +24,6 @@ spring:
 logging:
   level.ROOT: ERROR
 logging.level.com.marksandspencer: INFO
-eventhub:
-  sasKeyName: mfs
-  storageAccountName: centralservices
-  nameSpaceName: pot-eventhub
-  eventHubName: central-pot-eventhub
-paging:
-  postHierarchyLevel8Values:
-    size:
-      max: 100
 ---
 spring:
   profiles: test
@@ -54,7 +45,7 @@ spring:
       username: botman
       database: stage-es-0001
       authentication-database: admin
-      collectionName: Product_v3_09
+      collectionName: StatusEventEntity_v3
 
 security:
   azureConn: true
@@ -69,7 +60,7 @@ spring:
       username: botman
       database: dev-es-0001
       authentication-database: admin
-      collectionName: Product_v3_03_Events_Test_3_Rerun
+      collectionName: StatusEventEntity_v4
 
 security:
   azureConn: true
@@ -84,7 +75,7 @@ spring:
       username: botman
       database: prod-es-0001
       authentication-database: admin
-      collectionName: Product_06
+      collectionName: StatusEventEntity_v3
 
 security:
   azureConn: true

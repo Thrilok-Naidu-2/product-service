@@ -1,0 +1,38 @@
+{
+  "$schema": "http://json-schema.org/draft-06/schema#",
+  "properties": {
+    "product": {
+      "type": "object",
+      "properties": {
+        "productId": {
+          "$ref": "../responses/product-status.schema.json#/definitions/product/definitions/productId"
+        },
+        "lastUpdatedSource": {
+          "$ref": "../responses/product-status.schema.json#/definitions/product/definitions/lastUpdatedSource"
+        },
+        "eventId": {
+          "$ref": "../responses/product-status.schema.json#/definitions/product/definitions/eventId"
+        },
+        "eventTime": {
+          "$ref": "../responses/product-status.schema.json#/definitions/product/definitions/eventTime"
+        },
+        "status": {
+          "$ref": "../responses/product-status.schema.json#/definitions/product/definitions/status"
+        },
+        "assortmentListType": {
+          "$ref": "../responses/product-status.schema.json#/definitions/product/definitions/assortmentListType"
+        },
+        "version": {
+          "$ref": "../responses/product-status.schema.json#/definitions/product/definitions/version"
+        }
+      },
+      "required": [
+        "productId",
+        "eventId",
+        "status",
+        "assortmentListType",
+        "lastUpdatedSource"
+      ]
+    }
+  }
+}

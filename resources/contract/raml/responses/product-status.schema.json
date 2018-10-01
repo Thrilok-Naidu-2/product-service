@@ -1,0 +1,175 @@
+{
+  "$schema": "http://json-schema.org/draft-06/schema#",
+  "definitions": {
+    "product": {
+      "definitions": {
+        "productId": {
+          "type": "string",
+          "description": "Unique identifier of the physical product in the units that stock is accounted for and demand calculated. In MnS a product ID can only have have one TradeItemFormat (i.e. EA, KG) Mapping I0016/ArticleHeader/Article/ArticleNo",
+          "maxLength": 18
+        },
+        "eventId": {
+          "type": "string",
+          "description": "Unique identifier of the event ids",
+          "maxLength": 18
+        },
+        "eventTime": {
+          "type": "string",
+          "description": "Date & time of the event fired in UTC time zone and in ISO 8601 format. Example: 2017-08-31T10:11:12.345Z",
+          "format": "date-time"
+        },
+        "lastUpdatedSource": {
+          "type": "string",
+          "description": "Mapping I0016/Header/CreatedTimestamp. Date & time in UTC time zone and in ISO 8601 format. Example: 2017-08-31T10:11:12.345Z",
+          "format": "date-time"
+        },
+        "assortmentListType": {
+          "description": "Defines whether the article is foods, Clothing&Home or both. Used to filter. Mapping I0016/ArticleHeader/AssortmentListType. A = C&H, B=Food, C=Outlet",
+          "type": "string",
+          "enum": [
+            "ClothingAndHome",
+            "Foods",
+            "Outlet",
+            "NotDefined"
+          ]
+        },
+        "status": {
+          "type": "string",
+          "description": "Defines the state in the lifecycle of a product. This is also used to identify if the product can be bought and can be date driven. Mapping I0016/ArticleHeader/Article/CreationStatus",
+          "maxLength": 3,
+          "enum": [
+            "01",
+            "02",
+            "03",
+            "04",
+            "05",
+            "06",
+            "07",
+            "08",
+            "ND"
+          ]
+        },
+        "version": {
+          "description": "defines consumable product dimensions, barcode and packaging",
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/product/definitions/verObj"
+          }
+        },
+        "verObj": {
+          "type": "object",
+          "properties": {
+            "version": {
+              "$ref": "#/definitions/product/definitions/versionId"
+            },
+            "barcodes": {
+              "$ref": "#/definitions/product/definitions/barcodesList"
+            }
+          },
+          "required": [
+            "version"
+          ]
+        },
+        "versionId": {
+          "description": "Defines version of the consumable product incase multiple versions are available. ",
+          "type": "number",
+          "default": 0
+        },
+        "barcodesList": {
+          "description": "A product may have multiple barcodes. The length of the barcode is determined by the barcode category. Mapping  is from I0016/ArticleHeader/Article/UoM/EAN where UoM is the baseUoM.",
+          "type": "object",
+          "properties": {
+            "shortCode": {
+              "$ref": "#/definitions/product/definitions/shortCode"
+            },
+            "ean13": {
+              "$ref": "#/definitions/product/definitions/ean13"
+            },
+            "ean8": {
+              "$ref": "#/definitions/product/definitions/ean8"
+            },
+            "upc": {
+              "$ref": "#/definitions/product/definitions/upc"
+            }
+          }
+        },
+        "shortCode": {
+          "description": "Defines the type of barcode - EAN8, EAN13, UPC. Mapping  is from I0016/ArticleHeader/Article/UoM/EAN/IntlArticleNoCat where UoM is the baseUoM.",
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "description": "The actual barcode. Mapping  is from I0016/ArticleHeader/Article/UoM/EAN/IntlArticleNo where UoM is the baseUoM IntlArticleNo the barcode value",
+            "type": "string"
+          }
+        },
+        "ean13": {
+          "description": "Defines the type of barcode - EAN8, EAN13, UPC. Mapping  is from I0016/ArticleHeader/Article/UoM/EAN/IntlArticleNoCat where UoM is the baseUoM.",
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 13,
+            "maxLength": 13
+          }
+        },
+        "ean8": {
+          "description": "Defines the type of barcode - EAN8, EAN13, UPC. Mapping  is from I0016/ArticleHeader/Article/UoM/EAN/IntlArticleNoCat where UoM is the baseUoM.",
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 8,
+            "maxLength": 8
+          }
+        },
+        "upc": {
+          "description": "Defines the type of barcode - EAN8, EAN13, UPC. Mapping  is from I0016/ArticleHeader/Article/UoM/EAN/IntlArticleNoCat where UoM is the baseUoM.",
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 8,
+            "maxLength": 8
+          }
+        }
+      }
+    }
+  },
+  "properties": {
+    "product": {
+      "type": "object",
+      "properties": {
+        "productId": {
+          "$ref": "#/definitions/product/definitions/productId"
+        },
+        "eventId": {
+          "$ref": "#/definitions/product/definitions/eventId"
+        },
+        "lastUpdatedSource": {
+          "$ref": "#/definitions/product/definitions/lastUpdatedSource"
+        },
+        "eventTime": {
+          "$ref": "#/definitions/product/definitions/eventTime"
+        },
+        "assortmentListType": {
+          "$ref": "#/definitions/product/definitions/assortmentListType"
+        },
+        "status": {
+          "$ref": "#/definitions/product/definitions/status"
+        },
+        "version": {
+          "$ref": "#/definitions/product/definitions/version"
+        }
+      },
+      "required": [
+        "productId",
+        "lastUpdatedSource",
+        "eventId",
+        "eventTime",
+        "assortmentListType",
+        "status"
+      ]
+    }
+  },
+  "type": "object"
+}
