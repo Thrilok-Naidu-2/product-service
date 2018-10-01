@@ -9,7 +9,6 @@ import com.marksandspencer.extractor.domain.persistence.Product;
 import com.marksandspencer.extractor.domain.persistence.deletedupc.ProductDeleted;
 import com.marksandspencer.extractor.factory.ProductFactory;
 import com.marksandspencer.extractor.factory.events.EventHistoryFactory;
-import com.marksandspencer.extractor.handler.event.ProductStatusEventHandler;
 import com.marksandspencer.extractor.handler.event.ProductUpdateEventHandler;
 import com.marksandspencer.extractor.repository.ProductDeletedRepository;
 import com.marksandspencer.extractor.repository.ProductRepository;
@@ -48,8 +47,6 @@ public class ProductUpdateHandlerTest {
 
 	private final ProductUpdateEventHandler productUpdateEventHandler = new ProductUpdateEventHandler();
 
-	private final ProductStatusEventHandler productStatusEventHandler = mock(ProductStatusEventHandler.class);
-
 	private final EventHubService eventHubService = mock(EventHubService.class);
 
 	private final EventIntegrityService eventIntegrityService = mock(EventIntegrityService.class);
@@ -76,7 +73,6 @@ public class ProductUpdateHandlerTest {
 		productUpdateEventHandler.setEventHubService(eventHubService);
 		productUpdateEventHandler.setEventIntegrityService(eventIntegrityService);
 		productUpdateHandler.setProductUpdateEventHandler(productUpdateEventHandler);
-		productUpdateHandler.setProductStatusEventHandler(productStatusEventHandler);
 		setField(productUpdateHandler, SEND_EVENTS_FLAG, true);
 		setField(productUpdateEventHandler, SEND_STATUS_CHANGE_EVENTS_FLAG, true);
 		setField(productUpdateEventHandler, SEND_ATTRIBUTE_CHANGE_EVENTS, true);
@@ -145,15 +141,6 @@ public class ProductUpdateHandlerTest {
 		productUpdateHandler.processProduct(PRODUCT_OUTDATED);
 
 		verify(productRepository , never()).save(PRODUCT);
-	}
-
-	@Test
-	public void testHandlerIfSendEventsFlagIsTrueAndProductStatusEventHandlerIsInvoked() throws Exception {
-		setField(productUpdateHandler, SEND_KAFKA_EVENTS_FLAG, true);
-
-		productUpdateHandler.processProduct(PRODUCT);
-
-		verify(productStatusEventHandler, times(1)).process(anyObject());
 	}
 
 	private void eventsAreValid(final boolean areEventsValid) {

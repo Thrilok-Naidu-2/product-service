@@ -35,12 +35,6 @@ kafka:
   concurrency: 2
   handler:
     baseProductUrl: product-service-local.dev.platform.mnscorp.net
-  acks: all
-  maxrequest-size: "25000000"
-  sendEvents: true
-  statusEvent:
-    topic: ProductStatusEvent
-    enabled: true
 
 eventhub:
   sendEvents: true
@@ -128,9 +122,6 @@ kafka:
   concurrency: 2
   handler:
     baseProductUrl: product-service-stage.dev.platform.mnscorp.net
-  statusEvent:
-    topic: ProductStatusEvent
-    enabled: false
 
 mq:
   host1: dev-eun-mqqm-es-pip-0001.northeurope.cloudapp.azure.com
@@ -163,9 +154,6 @@ kafka:
   concurrency: 2
   handler:
     baseProductUrl: product-service.dev.platform.mnscorp.net
-  statusEvent:
-    topic: ProductStatusEvent_dev
-    enabled: true
 
 mq:
   host1: dev-eun-mqqm-es-pip-0001.northeurope.cloudapp.azure.com
@@ -200,9 +188,6 @@ kafka:
   concurrency: 2
   handler:
     baseProductUrl: product-service.prod.services.mnscorp.net
-  statusEvent:
-    topic: ProductStatusEvent
-    enabled: true
 
 mq:
   host1: prod-eun-mqqm-es-pip-0001.northeurope.cloudapp.azure.com

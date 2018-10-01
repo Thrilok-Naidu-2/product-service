@@ -11,7 +11,6 @@ public enum EventEnums {
 	PRODUCT_FOODS("ProductFoods"),
 	PRODUCT_UPC_DELETE_EVENT("ProductUpcDeleted"),
 	PRODUCT_DELETE_EVENT("ProductDeleted"),
-	PRODUCT_STATUS_EVENT("ProductStatus"),
 	NOT_DEFINED("NotDefined");
 
 	private String value;
