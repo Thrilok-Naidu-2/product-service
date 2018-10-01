@@ -55,7 +55,7 @@ import static org.mockito.Mockito.when;
 @RunWith(MockitoJUnitRunner.class)
 public class I0016UpdateParserTest {
 
-	private static final String Y_STRING = "Y";
+    private static final String Y_STRING = "Y";
 
 	private static final String N_STRING = "N";
 
@@ -67,7 +67,9 @@ public class I0016UpdateParserTest {
 
 	private static final String OUTLET_PRODUCT_SHOULD_BE_Y_INSTEAD_OF_N = "Outlet product should be Y instead of N.";
 
-	private final String barcodeShort = "12345";
+    public static final String ARTICLE_NO = "12345668";
+
+    private final String barcodeShort = "12345";
 
 	private final String barcodeMed = "12345678";
 
@@ -375,9 +377,10 @@ public class I0016UpdateParserTest {
 		final I0016Message.Ean ean = new I0016Message.Ean();
 		uom.setUomName(EA);
 		ean.setIntlArticleNoCat(Z1);
-		ean.setIntlArticleNo("12345668");
+		ean.setIntlArticleNo(ARTICLE_NO);
 		eanList.add(ean);
 		uom.setEan(eanList);
+		uom.setMainIntlArticleNo(ARTICLE_NO);
 		uomList.add(uom);
 		sapMessage.getPayload().getArticleHeader().getArticles().get(0).setUomList(uomList);
 		sapMessage.getPayload().getArticleHeader().getArticles().get(0).setBaseUoM(EA);
@@ -395,10 +398,11 @@ public class I0016UpdateParserTest {
 		final I0016Message.Ean ean = new I0016Message.Ean();
 		uom.setUomName(EA);
 		ean.setIntlArticleNoCat(Z1);
-		ean.setIntlArticleNo("12345668");
+		ean.setIntlArticleNo(ARTICLE_NO);
 		eanList.add(ean);
 		eanList.add(ean);
 		uom.setEan(eanList);
+		uom.setMainIntlArticleNo(ARTICLE_NO);
 		uomList.add(uom);
 		uomList.add(uom);
 		sapMessage.getPayload().getArticleHeader().getArticles().get(0).setUomList(uomList);
@@ -415,14 +419,15 @@ public class I0016UpdateParserTest {
 		final List<I0016Message.Ean> eanList = new ArrayList<>();
 		final I0016Message.Ean ean = new I0016Message.Ean();
 		ean.setIntlArticleNoCat(Z1);
-		ean.setIntlArticleNo("12345668");
+		ean.setIntlArticleNo(ARTICLE_NO);
 		// This ean should not parseMessage
 		final I0016Message.Ean wrong_ean = new I0016Message.Ean();
-		wrong_ean.setIntlArticleNo("1233");
-		wrong_ean.setIntlArticleNoCat("ZZ");
+/*		wrong_ean.setIntlArticleNo("1233");
+		wrong_ean.setIntlArticleNoCat("ZZ");*/
 		eanList.add(ean);
-		eanList.add(wrong_ean);
+		//eanList.add(wrong_ean);
 		uom.setEan(eanList);
+		uom.setMainIntlArticleNo(ARTICLE_NO);
 		uomList.add(uom);
 		// This Uom has no EAN so should not be stored
 		uomList.add(new I0016Message.Uom());
@@ -441,7 +446,7 @@ public class I0016UpdateParserTest {
 		final I0016Message.Ean ean = new I0016Message.Ean();
 		uom.setUomName("ZA");
 		ean.setIntlArticleNoCat(Z1);
-		ean.setIntlArticleNo("12345668");
+		ean.setIntlArticleNo(ARTICLE_NO);
 		eanList.add(ean);
 		uom.setEan(eanList);
 		uomList.add(uom);
@@ -1080,7 +1085,7 @@ public class I0016UpdateParserTest {
 		final I0016Message.FoodsUnitWeight foodsUnitWeight = new I0016Message.FoodsUnitWeight();
 		foodsUnitWeight.setPackNetContent("12");
 		foodsUnitWeight.setUnitNetWeight(TWO_AS_STRING);
-		sapMessage.getPayload().getArticleHeader().getArticles().get(0).setFoodsUnitWeight(foodsUnitWeight);
+		sapMessage.getPayload().getArticleHeader().getArticles().get(0).setFoodsUnitWeight(Arrays.asList(foodsUnitWeight, foodsUnitWeight));
 
 		sapMessage.getPayload().getArticleHeader().getArticles().get(0).setCompPriceUnit(ONE_AS_STRING);
 		sapMessage.getPayload().getArticleHeader().getArticles().get(0).setContentUnitISO("contentUnitISO");

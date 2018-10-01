@@ -57,6 +57,8 @@ plugins {
 
 
 def springBootVersion = '1.5.12.RELEASE'
+def nexusUsername = "enterprise-services-botman"
+def nexusUrl = "https://nexus-mainframeservices.platform.mnscorp.net"
 
 subprojects {
     // same for all subprojects

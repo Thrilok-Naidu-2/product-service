@@ -224,30 +224,36 @@ public class ProductServiceImpl implements ProductService {
 	}
 
 	@Override
-	public GroupList getGroupsByGroupingWithAttributeWithOptionalFilter(final String grouping, final String searchAttribute, final List<String> searchValues, final String filter, final String filterValue) {
-		checkValidEnum(Grouping.class, grouping);
+	public GroupList getGroupsByGroupingWithAttributeWithOptionalFilter(final String topGroup, final String nestedGroup, final String searchAttribute, final List<String> searchValues, final String filter, final String filterValue, final String filter2, final String filterValue2) {
+		checkValidEnum(Grouping.class, topGroup);
 		final List<Group> groups;
-		if (groupingIsNested(grouping)) {
-			groups = getNestedGroupsByGroupingsWithAttributeWithOptionalFilter(STROKE_NUMBER, grouping, searchAttribute, searchValues, filter, filterValue);
+		String groupType;
+		if (groupingIsNested(topGroup)) {
+			groups = getNestedGroupsByGroupingsWithAttributeWithOptionalFilter(STROKE_NUMBER, topGroup, searchAttribute, searchValues, filter, filterValue, filter2, filterValue2);
+			groupType = topGroup;
+		} else if (topGroup.equalsIgnoreCase(Grouping.strokeNumber.toString()) && nestedGroup.equalsIgnoreCase(Grouping.colourCode.toString())) {
+			groups = getNestedGroupsByGroupingsWithAttributeWithOptionalFilter(topGroup, nestedGroup, searchAttribute, searchValues, filter, filterValue, filter2, filterValue2);
+			groupType = nestedGroup;
 		} else {
-			groups = getSingleGroupsByGroupingWithAttributeWithOptionalFilter(grouping, searchAttribute, searchValues, filter, filterValue);
+			groups = getSingleGroupsByGroupingWithAttributeWithOptionalFilter(topGroup, searchAttribute, searchValues, filter, filterValue, filter2, filterValue2);
+			groupType = topGroup;
 		}
 		if (groups.size() == 0) {
 			throw new NoProductFoundException("Unable to find products with provided attribute values");
 		}
-		return new GroupList(groups, grouping);
+		return new GroupList(groups, groupType);
 	}
 
 	private boolean groupingIsNested(final String grouping) {
 		return Grouping.colourCode.name().equals(grouping);
 	}
 
-	private List<Group> getSingleGroupsByGroupingWithAttributeWithOptionalFilter(final String grouping, final String searchAttribute, final List<String> searchValues, final String filter, final String filterValue) {
-		return productRepository.findGroupsByGroupingWithAttributeWithOptionalFilterInDatabase(grouping, searchAttribute, searchValues, filter, filterValue);
+	private List<Group> getSingleGroupsByGroupingWithAttributeWithOptionalFilter(final String grouping, final String searchAttribute, final List<String> searchValues, final String filter, final String filterValue, final String filter2, final String filterValue2) {
+		return productRepository.findGroupsByGroupingWithAttributeWithOptionalFilterInDatabase(grouping, searchAttribute, searchValues, filter, filterValue, filter2, filterValue2);
 	}
 
-	private List<Group> getNestedGroupsByGroupingsWithAttributeWithOptionalFilter(final String topGrouping, final String nestedGrouping, final String searchAttribute, final List<String> searchValues, final String filter, final String filterValue) {
-		return productRepository.findNestedGroupsByGroupingsWithAttributeWithOptionalFilterInDatabase(topGrouping, nestedGrouping, searchAttribute, searchValues, filter, filterValue);
+	private List<Group> getNestedGroupsByGroupingsWithAttributeWithOptionalFilter(final String topGrouping, final String nestedGrouping, final String searchAttribute, final List<String> searchValues, final String filter, final String filterValue, final String filter2, final String filterValue2) {
+		return productRepository.findNestedGroupsByGroupingsWithAttributeWithOptionalFilterInDatabase(topGrouping, nestedGrouping, searchAttribute, searchValues, filter, filterValue, filter2, filterValue2);
 	}
 
 	@Override

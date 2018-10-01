@@ -13,7 +13,7 @@ import java.util.List;
  * Wrapper for grouped product IDs.
  */
 @JsonSerialize(using = GroupList.CustomSerializer.class)
-public class GroupList {
+public class GroupList implements GroupListing {
 
     /**
      * The grouped product IDs.
