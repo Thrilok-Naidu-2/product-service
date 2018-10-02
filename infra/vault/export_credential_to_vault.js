@@ -72,7 +72,14 @@ function checkAndPushCredToVault(){
     performRequest(baseURI + vaultSecret , 'GET', {}, header, function(data) {
         try{
             var cred = data.data.value;
-            if(cred.length > 1){
+         }
+        catch(err){
+        /* This means secret look up failed and there is no vault secret in the given name.
+        So a new secret can be created*/
+            pushCredToVault();
+            return;
+        }
+            if(cred.length > 0){
                 console.log("Secret " + vaultSecret + " already exist in vault. Do you want to update it ? Y/N")
                 var stdin = process.openStdin();
                 stdin.addListener("data", function(d) {
@@ -89,13 +96,9 @@ function checkAndPushCredToVault(){
                   });
             }
             else{
+                console.log("Updating an empty secret");
                 pushCredToVault();
             }
-        }
-        catch(err){
-            pushCredToVault();
-            return;
-        }
       });
 }
 
