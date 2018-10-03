@@ -1,31 +1,5 @@
 {
   "$schema": "http://json-schema.org/draft-06/schema#",
-  "properties": {
-    "product": {
-      "type": "object",
-      "properties": {
-        "productId": {
-          "$ref": "../responses/product-status.schema.json#/definitions/product/definitions/productId"
-        },
-        "statusActiveDate": {
-          "$ref": "../responses/product-status.schema.json#/definitions/product/definitions/statusActiveDate"
-        },
-        "status": {
-          "$ref": "../responses/product-status.schema.json#/definitions/product/definitions/status"
-        },
-        "assortmentListType": {
-          "$ref": "../responses/product-status.schema.json#/definitions/product/definitions/assortmentListType"
-        },
-        "version": {
-          "$ref": "../responses/product-status.schema.json#/definitions/product/definitions/version"
-        }
-      },
-      "required": [
-        "productId",
-        "status",
-        "assortmentListType",
-        "statusActiveDate"
-      ]
-    }
-  }
+  "type": "object",
+  "$ref": "../responses/product-status.schema.json#/properties/product"
 }

@@ -27,13 +27,10 @@ public class ProductStatusEvent {
     private String productId;
 
     @JsonProperty
-    @Field("lastUpdatedSource")
+    @Field("statusActiveDate")
     @JsonSerialize(using = CustomInstantIsoSerializer.class)
     @JsonDeserialize(using = CustomInstantIsoDeserializer.class)
     private Instant statusActiveDate;
-
-    @JsonIgnore
-    private Instant eventTime;
 
     @JsonProperty
     private String status;
@@ -95,14 +92,6 @@ public class ProductStatusEvent {
         this.assortmentListType = assortmentListType;
     }
 
-    public Instant getEventTime() {
-        return eventTime;
-    }
-
-    public void setEventTime(final Instant eventTime) {
-        this.eventTime = eventTime;
-    }
-
     public boolean isFirstStatusEvent() {
         return firstStatusEvent;
     }
@@ -123,7 +112,6 @@ public class ProductStatusEvent {
                 .append(productId, product.productId)
                 .append(eventId, product.eventId)
                 .append(statusActiveDate, product.statusActiveDate)
-                .append(eventTime, product.eventTime)
                 .append(status, product.status)
                 .append(assortmentListType, product.assortmentListType)
                 .append(version, product.version)
@@ -137,7 +125,6 @@ public class ProductStatusEvent {
                 .append(productId)
                 .append(eventId)
                 .append(statusActiveDate)
-                .append(eventTime)
                 .append(status)
                 .append(assortmentListType)
                 .append(version)
@@ -151,7 +138,6 @@ public class ProductStatusEvent {
                 .append("productId", productId)
                 .append("eventId", eventId)
                 .append("statusActiveDate", statusActiveDate)
-                .append("eventTime", eventTime)
                 .append("status", status)
                 .append("assortmentListType", assortmentListType)
                 .append("version", version)

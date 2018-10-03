@@ -30,7 +30,6 @@ public class ProductStatusEventFactory {
 		product.setFirstStatusEvent(true);
 		product.setVersion(getVersionList());
         product.setStatusActiveDate(getFormattedTimestamp());
-		product.setEventTime(getFormattedTimestamp());
 		return product;
 	}
 
