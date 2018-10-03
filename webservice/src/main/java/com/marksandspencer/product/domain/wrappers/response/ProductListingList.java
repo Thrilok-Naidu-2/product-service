@@ -7,10 +7,10 @@ import com.fasterxml.jackson.annotation.JsonRootName;
 import com.fasterxml.jackson.annotation.JsonTypeInfo;
 import com.fasterxml.jackson.annotation.JsonTypeName;
 import com.marksandspencer.product.domain.ProductListing;
+import org.springframework.data.domain.PageImpl;
 
 import javax.xml.bind.annotation.XmlRootElement;
 import javax.xml.bind.annotation.XmlType;
-import java.util.List;
 
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
@@ -28,22 +28,22 @@ import java.util.List;
 public class ProductListingList implements GroupListing {
 
     @JsonProperty("listing")
-    private List<ProductListing> listing;
+    private PageImpl<ProductListing> listing;
 
     public ProductListingList() {
     }
 
-    public ProductListingList(final List<ProductListing> listing) {
+    public ProductListingList(final PageImpl<ProductListing> listing) {
         this.listing = listing;
     }
 
-    public List<ProductListing> getListing() {
+    public PageImpl<ProductListing> getListing() {
         System.out.println("getListing :" + listing.toString());
         return this.listing;
     }
 
 
-    public void setListing(final List<ProductListing> listing) {
+    public void setListing(final PageImpl<ProductListing> listing) {
         this.listing = listing;
     }
 

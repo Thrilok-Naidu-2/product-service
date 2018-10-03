@@ -541,7 +541,7 @@ public class DownstreamIntegrationTest {
 				.post(path + V1 + HIERARCHY_LEVEL8_VALUES_PATH)
 				.then()
 				.statusCode(SC_OK)
-				.assertThat().body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCTS_LISTINGS_200_SCHEMA_JSON))
+				.assertThat().body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCTS_LISTINGS_PAGED_200_SCHEMA_JSON))
 				.body(MATCHER_COUNT_PRODUCTS_FROM_LIST_JSON, equalTo(1));
 	}
 
@@ -556,7 +556,7 @@ public class DownstreamIntegrationTest {
 				.post(path + V1 + HIERARCHY_LEVEL8_VALUES_PATH)
 				.then()
 				.statusCode(SC_OK)
-				.assertThat().body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCTS_LISTINGS_200_SCHEMA_JSON))
+				.assertThat().body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCTS_LISTINGS_PAGED_200_SCHEMA_JSON))
 				.body(MATCHER_COUNT_PRODUCTS_FROM_LIST_JSON, equalTo(1));
 	}
 
