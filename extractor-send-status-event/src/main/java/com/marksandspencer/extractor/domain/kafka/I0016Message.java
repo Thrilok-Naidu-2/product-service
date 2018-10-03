@@ -273,7 +273,7 @@ public class I0016Message {
         @XStreamImplicit(itemFieldName = "FoodsTrayWeight")
         private List<FoodsTrayWeight> foodsTrayWeight;
 
-        @XStreamAlias("FoodsUnitWeight")
+        @XStreamImplicit(itemFieldName = "FoodsUnitWeight")
         private List<FoodsUnitWeight> foodsUnitWeight;
 
         @XStreamAlias("TillCardInd")
