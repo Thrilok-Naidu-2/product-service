@@ -7,14 +7,8 @@
         "productId": {
           "$ref": "../responses/product-status.schema.json#/definitions/product/definitions/productId"
         },
-        "lastUpdatedSource": {
-          "$ref": "../responses/product-status.schema.json#/definitions/product/definitions/lastUpdatedSource"
-        },
-        "eventId": {
-          "$ref": "../responses/product-status.schema.json#/definitions/product/definitions/eventId"
-        },
-        "eventTime": {
-          "$ref": "../responses/product-status.schema.json#/definitions/product/definitions/eventTime"
+        "statusActiveDate": {
+          "$ref": "../responses/product-status.schema.json#/definitions/product/definitions/statusActiveDate"
         },
         "status": {
           "$ref": "../responses/product-status.schema.json#/definitions/product/definitions/status"
@@ -28,10 +22,9 @@
       },
       "required": [
         "productId",
-        "eventId",
         "status",
         "assortmentListType",
-        "lastUpdatedSource"
+        "statusActiveDate"
       ]
     }
   }

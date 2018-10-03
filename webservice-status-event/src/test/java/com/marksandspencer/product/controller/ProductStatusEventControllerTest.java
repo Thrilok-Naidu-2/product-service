@@ -27,15 +27,15 @@ import static org.springframework.http.MediaType.APPLICATION_JSON_VALUE;
 
 public class ProductStatusEventControllerTest {
 
-	private static final String BARCODE_1 = "1234";
+	private static final String PRODUCTID_1 = "1234";
 
-	private static final String BARCODE_2 = "5123";
+	private static final String PRODUCTID_2 = "5123";
 
 	private static final String STATUS = "05";
 
 	private static final String PRODUCT_STATUS_SERVICE_PATH = "/api/products/v1/productstatus/";
 
-	private static final String SINGLE_RESOURCE_PATH = PRODUCT_STATUS_SERVICE_PATH + "id/" + BARCODE_1;
+	private static final String SINGLE_RESOURCE_PATH = PRODUCT_STATUS_SERVICE_PATH + "id/" + PRODUCTID_1;
 
 	private static final String IDS_PATH = PRODUCT_STATUS_SERVICE_PATH + "ids";
 
@@ -68,7 +68,7 @@ public class ProductStatusEventControllerTest {
 
 	@Test
 	public void shouldGetProductByProductIdForJson() {
-		when(productStatusEventService.getFirstProductStatusEventByProductIdAndStatus(BARCODE_1, STATUS)).thenReturn(defaultProduct);
+		when(productStatusEventService.getFirstProductStatusEventByProductIdAndStatus(PRODUCTID_1, STATUS)).thenReturn(defaultProduct);
 
 		given()
 				.accept(APPLICATION_JSON_VALUE)
@@ -81,7 +81,7 @@ public class ProductStatusEventControllerTest {
 
 	@Test
 	public void shouldGetProductsByPostProductIdsForJson() {
-		when(productStatusEventService.getProductStatusEventsByProductIds(Arrays.asList(new String[] {BARCODE_1, BARCODE_2}), STATUS)).thenReturn(ProductStatusEventFactory.getProductStatusEventsList());
+		when(productStatusEventService.getProductStatusEventsByProductIds(Arrays.asList(new String[] {PRODUCTID_1, PRODUCTID_2}), STATUS)).thenReturn(ProductStatusEventFactory.getProductStatusEventsList());
 
 		given().accept(MediaType.APPLICATION_JSON_VALUE)
 				.contentType(ContentType.JSON).body(TWO_PRODUCT_IDS_LIST_JSON)
@@ -91,7 +91,7 @@ public class ProductStatusEventControllerTest {
 
 	@Test
 	public void shouldGetProductsByMaxPostProductIdsForJson() {
-		when(productStatusEventService.getProductStatusEventsByProductIds(Arrays.asList(new String[] {BARCODE_1, BARCODE_2}), STATUS)).thenReturn(ProductStatusEventFactory.getProductStatusEventsList());
+		when(productStatusEventService.getProductStatusEventsByProductIds(Arrays.asList(new String[] {PRODUCTID_1, PRODUCTID_2}), STATUS)).thenReturn(ProductStatusEventFactory.getProductStatusEventsList());
 
 		given().accept(MediaType.APPLICATION_JSON_VALUE)
 				.contentType(ContentType.JSON).body("{" + PRODUCT_ID1 + ": [\"1234\", \"5123\", \"1234\", \"5123\", \"1234\", \"5123\", "
@@ -108,7 +108,7 @@ public class ProductStatusEventControllerTest {
 
 	@Test
 	public void shouldGetUnsupportedMediaTypeForGetProductsByPostProductIdsForXml() {
-		when(productStatusEventService.getProductStatusEventsByProductIds(Arrays.asList(BARCODE_1, BARCODE_2), "")).thenReturn(ProductStatusEventFactory.getProductStatusEventsList());
+		when(productStatusEventService.getProductStatusEventsByProductIds(Arrays.asList(PRODUCTID_1, PRODUCTID_2), "")).thenReturn(ProductStatusEventFactory.getProductStatusEventsList());
 
 		given().accept(MediaType.APPLICATION_XML_VALUE)
 				.contentType(ContentType.XML).body(PRODUCT_IDS_INPUT_XML)

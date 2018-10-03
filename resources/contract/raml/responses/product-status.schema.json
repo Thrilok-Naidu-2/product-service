@@ -8,19 +8,9 @@
           "description": "Unique identifier of the physical product in the units that stock is accounted for and demand calculated. In MnS a product ID can only have have one TradeItemFormat (i.e. EA, KG) Mapping I0016/ArticleHeader/Article/ArticleNo",
           "maxLength": 18
         },
-        "eventId": {
+        "statusActiveDate": {
           "type": "string",
-          "description": "Unique identifier of the event ids",
-          "maxLength": 18
-        },
-        "eventTime": {
-          "type": "string",
-          "description": "Date & time of the event fired in UTC time zone and in ISO 8601 format. Example: 2017-08-31T10:11:12.345Z",
-          "format": "date-time"
-        },
-        "lastUpdatedSource": {
-          "type": "string",
-          "description": "Mapping I0016/Header/CreatedTimestamp. Date & time in UTC time zone and in ISO 8601 format. Example: 2017-08-31T10:11:12.345Z",
+          "description": "Date & time in UTC time zone and in ISO 8601 format. Example: 2017-08-31T10:11:12.345Z",
           "format": "date-time"
         },
         "assortmentListType": {
@@ -142,14 +132,8 @@
         "productId": {
           "$ref": "#/definitions/product/definitions/productId"
         },
-        "eventId": {
-          "$ref": "#/definitions/product/definitions/eventId"
-        },
-        "lastUpdatedSource": {
-          "$ref": "#/definitions/product/definitions/lastUpdatedSource"
-        },
-        "eventTime": {
-          "$ref": "#/definitions/product/definitions/eventTime"
+        "statusActiveDate": {
+          "$ref": "#/definitions/product/definitions/statusActiveDate"
         },
         "assortmentListType": {
           "$ref": "#/definitions/product/definitions/assortmentListType"
@@ -163,9 +147,7 @@
       },
       "required": [
         "productId",
-        "lastUpdatedSource",
-        "eventId",
-        "eventTime",
+        "statusActiveDate",
         "assortmentListType",
         "status"
       ]

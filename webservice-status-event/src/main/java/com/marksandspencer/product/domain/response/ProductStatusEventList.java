@@ -6,9 +6,6 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.fasterxml.jackson.annotation.JsonRootName;
 import com.marksandspencer.product.domain.ProductStatusEvent;
 
-import javax.xml.bind.annotation.XmlElement;
-import javax.xml.bind.annotation.XmlRootElement;
-import javax.xml.bind.annotation.XmlType;
 import java.util.List;
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
@@ -16,26 +13,21 @@ import java.util.List;
 		"products"
 		})
 @JsonRootName(value = "products")
-@XmlType(propOrder = {
-		"products"
-		})
 // the below two lines put a wrapper around the json
 //@JsonTypeInfo(use = JsonTypeInfo.Id.NAME, include = JsonTypeInfo.As.WRAPPER_OBJECT)
 //@JsonTypeName("products")
-@XmlRootElement(name = "products")
-public class ProductStatusEventsList {
+public class ProductStatusEventList {
 
 	@JsonProperty("products")
 	private List<ProductStatusEvent> products;
 
-	public ProductStatusEventsList() {
+	public ProductStatusEventList() {
 	}
 
-	public ProductStatusEventsList(final List<ProductStatusEvent> products) {
+	public ProductStatusEventList(final List<ProductStatusEvent> products) {
 		this.products = products;
 	}
 
-	@XmlElement(name = "product")
 	public List<ProductStatusEvent> getProducts() {
 		return products;
 	}

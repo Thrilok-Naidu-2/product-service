@@ -2,7 +2,7 @@ package com.marksandspencer.product.controller;
 
 import com.marksandspencer.product.domain.ProductStatusEvent;
 import com.marksandspencer.product.domain.request.ProductIds;
-import com.marksandspencer.product.domain.response.ProductStatusEventsList;
+import com.marksandspencer.product.domain.response.ProductStatusEventList;
 import com.marksandspencer.product.service.ProductStatusEventService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
@@ -33,8 +33,8 @@ public class ProductStatusEventController {
 	}
 
 	@RequestMapping(value = {"/v1/productstatus/ids"}, method = RequestMethod.POST , consumes = {MediaType.APPLICATION_JSON_VALUE}, produces = {MediaType.APPLICATION_JSON_VALUE})
-	public ResponseEntity<ProductStatusEventsList> getProductStatusEventByProductIds(@Valid @RequestBody final ProductIds productIds) {
-		return new ResponseEntity<>(new ProductStatusEventsList(productStatusEventService.getProductStatusEventsByProductIds(productIds.getProductId(), status)), HttpStatus.OK);
+	public ResponseEntity<ProductStatusEventList> getProductStatusEventByProductIds(@Valid @RequestBody final ProductIds productIds) {
+		return new ResponseEntity<>(new ProductStatusEventList(productStatusEventService.getProductStatusEventsByProductIds(productIds.getProductId(), status)), HttpStatus.OK);
 	}
 
 }

@@ -1,5 +1,6 @@
 package com.marksandspencer.product.domain;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
@@ -10,6 +11,7 @@ import org.apache.commons.lang3.builder.HashCodeBuilder;
 import org.apache.commons.lang3.builder.ToStringBuilder;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.mapping.Document;
+import org.springframework.data.mongodb.core.mapping.Field;
 
 import java.time.Instant;
 import java.util.List;
@@ -17,7 +19,7 @@ import java.util.List;
 @Document(collection = "#{applicationConfig.getCollectionName()}")
 public class ProductStatusEvent {
 
-    @JsonProperty
+    @JsonIgnore
     @Id
     private String eventId;
 
@@ -25,13 +27,12 @@ public class ProductStatusEvent {
     private String productId;
 
     @JsonProperty
+    @Field("lastUpdatedSource")
     @JsonSerialize(using = CustomInstantIsoSerializer.class)
     @JsonDeserialize(using = CustomInstantIsoDeserializer.class)
-    private Instant lastUpdatedSource;
+    private Instant statusActiveDate;
 
-    @JsonProperty
-    @JsonSerialize(using = CustomInstantIsoSerializer.class)
-    @JsonDeserialize(using = CustomInstantIsoDeserializer.class)
+    @JsonIgnore
     private Instant eventTime;
 
     @JsonProperty
@@ -40,7 +41,7 @@ public class ProductStatusEvent {
     @JsonProperty
     private String assortmentListType;
 
-    @JsonProperty
+    @JsonIgnore
     private boolean firstStatusEvent;
 
     @JsonProperty
@@ -70,12 +71,12 @@ public class ProductStatusEvent {
         this.productId = productId;
     }
 
-    public Instant getLastUpdatedSource() {
-        return lastUpdatedSource;
+    public Instant getStatusActiveDate() {
+        return statusActiveDate;
     }
 
-    public void setLastUpdatedSource(final Instant lastUpdatedSource) {
-        this.lastUpdatedSource = lastUpdatedSource;
+    public void setStatusActiveDate(final Instant statusActiveDate) {
+        this.statusActiveDate = statusActiveDate;
     }
 
     public String getStatus() {
@@ -121,7 +122,7 @@ public class ProductStatusEvent {
         return new EqualsBuilder()
                 .append(productId, product.productId)
                 .append(eventId, product.eventId)
-                .append(lastUpdatedSource, product.lastUpdatedSource)
+                .append(statusActiveDate, product.statusActiveDate)
                 .append(eventTime, product.eventTime)
                 .append(status, product.status)
                 .append(assortmentListType, product.assortmentListType)
@@ -135,7 +136,7 @@ public class ProductStatusEvent {
         return new HashCodeBuilder(17, 37)
                 .append(productId)
                 .append(eventId)
-                .append(lastUpdatedSource)
+                .append(statusActiveDate)
                 .append(eventTime)
                 .append(status)
                 .append(assortmentListType)
@@ -149,7 +150,7 @@ public class ProductStatusEvent {
         return new ToStringBuilder(this)
                 .append("productId", productId)
                 .append("eventId", eventId)
-                .append("lastUpdatedSource", lastUpdatedSource)
+                .append("statusActiveDate", statusActiveDate)
                 .append("eventTime", eventTime)
                 .append("status", status)
                 .append("assortmentListType", assortmentListType)

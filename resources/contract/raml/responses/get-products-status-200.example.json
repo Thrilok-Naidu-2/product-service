@@ -2,11 +2,9 @@
   "products": [
     {
       "productId": "1234",
-      "eventId": "9514",
       "status" : "05",
       "assortmentListType" : "Outlet",
-      "lastUpdatedSource" : "2011-02-17T00:00:00.000Z",
-      "eventTime" : "2011-01-15T00:00:00.000Z",
+      "statusActiveDate" : "2011-02-17T00:00:00.000Z",
       "version": [
         {
           "version": 1,
@@ -30,11 +28,9 @@
     },
     {
       "productId": "5123",
-      "eventId": "8736",
       "status" : "05",
       "assortmentListType" : "Outlet",
-      "lastUpdatedSource" : "2011-02-17T00:00:00.000Z",
-      "eventTime" : "2011-01-15T00:00:00.000Z",
+      "statusActiveDate" : "2011-02-17T00:00:00.000Z",
       "version": [
         {
           "version": 1,
