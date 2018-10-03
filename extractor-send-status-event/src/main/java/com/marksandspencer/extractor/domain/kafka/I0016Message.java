@@ -274,7 +274,7 @@ public class I0016Message {
         private List<FoodsTrayWeight> foodsTrayWeight;
 
         @XStreamAlias("FoodsUnitWeight")
-        private FoodsUnitWeight foodsUnitWeight;
+        private List<FoodsUnitWeight> foodsUnitWeight;
 
         @XStreamAlias("TillCardInd")
         private String tillCardInd;
@@ -297,7 +297,6 @@ public class I0016Message {
         @XStreamAlias("CompPriceUnit")
         private String compPriceUnit;
 
-
         public String getDeliveryMethodStartDate() {
             return deliveryMethodStartDate;
         }
@@ -306,11 +305,11 @@ public class I0016Message {
             this.deliveryMethodStartDate = deliveryMethodStartDate;
         }
 
-        public FoodsUnitWeight getFoodsUnitWeight() {
+        public List<FoodsUnitWeight> getFoodsUnitWeight() {
             return foodsUnitWeight;
         }
 
-        public void setFoodsUnitWeight(FoodsUnitWeight foodsUnitWeight) {
+        public void setFoodsUnitWeight(final List<FoodsUnitWeight> foodsUnitWeight) {
             this.foodsUnitWeight = foodsUnitWeight;
         }
 
