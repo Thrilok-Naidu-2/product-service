@@ -41,6 +41,7 @@ import org.springframework.web.bind.annotation.RestController;
 import javax.validation.Valid;
 import java.io.IOException;
 import java.util.ArrayList;
+import java.util.List;
 
 @RestController
 @RequestMapping(value = "/api/products", produces = {"application/json"})
@@ -213,23 +214,19 @@ public class ProductController {
 	@RequestMapping(value = {"/v1/details/hierarchyLevel8Values"}, method = RequestMethod.POST, consumes = {"application/json"},
 			produces = {"application/json", " application/x-group-stroke+json", "application/x-group-stroke-colour+json", " application/x-group-colour+json", " application/x-group-parentProduct+json"})
 	@ApiImplicitParams( {
-			@ApiImplicitParam(name = "page", dataType = "integer", paramType = "query",
-					value = "Results page you want to retrieve (0..N)"),
-			@ApiImplicitParam(name = "size", dataType = "integer", paramType = "query",
-					value = "Number of records per page."),
 			@ApiImplicitParam(name = "sort", allowMultiple = true, dataType = "string", paramType = "query",
 					value = "Sorting criteria in the format: property(,asc|desc). "
 							+ "Default sort order is ascending. "
 							+ "Multiple sort criteria are supported.")})
-	public ResponseEntity<GroupListing> getProductsByHierarchyLevel8WithStrokeFilter(final Pageable pageable, @Valid @RequestBody final HierarchyLevel8Values hierarchyLevel8Values,
+	public ResponseEntity<GroupListing> getProductsByHierarchyLevel8WithStrokeFilter(@Valid @RequestBody final HierarchyLevel8Values hierarchyLevel8Values,
 																					 @RequestParam(required = false, value = "grouping") final ArrayList<String> grouping,
 																					 @RequestParam(required = false, value = "stroke", defaultValue = "") final String strokeNumber,
 																					 @RequestParam(required = false, value = "replenishmentMethod", defaultValue = "") final String replenishmentMethod) {
-		final Pageable limitedPageable = new PageRequest(pageable.getPageNumber(), Math.min(pageable.getPageSize(), maximumPageSizePostHierarchyLevel8Values), pageable.getSort());
+
 		if (grouping != null) {
 			return getProductGroupingListResponseEntity(hierarchyLevel8Values, grouping, strokeNumber, replenishmentMethod);
 		} else {
-			return getProductListingListResponseEntity(limitedPageable, hierarchyLevel8Values, strokeNumber, replenishmentMethod);
+			return getProductListingListResponseEntity(hierarchyLevel8Values, strokeNumber, replenishmentMethod);
 		}
 	}
 
@@ -267,11 +264,11 @@ public class ProductController {
 		return "application/x-group-" + contentType + "+json";
 	}
 
-	private ResponseEntity<GroupListing> getProductListingListResponseEntity(final Pageable pageable, final HierarchyLevel8Values hierarchyLevel8Values,
+	private ResponseEntity<GroupListing> getProductListingListResponseEntity(final HierarchyLevel8Values hierarchyLevel8Values,
 																			 final String strokeNumber,
 																			 final String replenishmentMethod) {
 		validateSearchRequest(schemaHierarchyLevel8ValuesRequestPath, hierarchyLevel8Values);
-		return getProductListingByAttributeValuesWithOptionalFilterForHierarchy(pageable, hierarchyLevel8Values, STROKE_NUMBER, strokeNumber, REPLENISHMENT, convertReplenishmentMethod(replenishmentMethod));
+		return getProductListingByAttributeValuesWithOptionalFilterForHierarchy(hierarchyLevel8Values, STROKE_NUMBER, strokeNumber, REPLENISHMENT, convertReplenishmentMethod(replenishmentMethod));
 	}
 
 	@RequestMapping(value = "/v1/details/barcodes", method = RequestMethod.POST , consumes = {"application/json"})
@@ -287,8 +284,8 @@ public class ProductController {
 		return new ResponseEntity<>(new ProductList(productListings), HttpStatus.OK);
 	}
 
-	private ResponseEntity<GroupListing> getProductListingByAttributeValuesWithOptionalFilterForHierarchy(final Pageable pageable, final SearchableValues searchValues, final String filter, final String filterValue, final String filter2, final String filterValue2) {
-		final PageImpl<ProductListing> productListings = (PageImpl<ProductListing>) productService.getProductListingByAttributeWithOptionalFilter(pageable, searchValues.getSearchAttribute(), searchValues.getSearchValues(), filter, filterValue, filter2, filterValue2);
+	private ResponseEntity<GroupListing> getProductListingByAttributeValuesWithOptionalFilterForHierarchy(final SearchableValues searchValues, final String filter, final String filterValue, final String filter2, final String filterValue2) {
+		final List<ProductListing> productListings =  productService.getProductListingByAttributeWithOptionalFilter(searchValues.getSearchAttribute(), searchValues.getSearchValues(), filter, filterValue, filter2, filterValue2);
 		return new ResponseEntity<>(new ProductListingList(productListings), HttpStatus.OK);
 	}
 

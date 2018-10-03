@@ -1261,7 +1261,7 @@ public class ProductControllerTest {
 
 	@Test
 	public void shouldGetProductsByHierarchyLevel8WithoutOptionalFields() {
-		when(productService.getProductListingByAttributeWithOptionalFilter(pageRequest, ATTRIBUTE_HIERARCHY_LEVEL_8, Arrays.asList(HIERARCHY_LEVEL_8_1, HIERARCHY_LEVEL_8_2), ATTRIBUTE_STROKE_NUMBER, "", ATTRIBUTE_REPLENISHMENT_METHOD, "")).thenReturn(pagedProductList);
+		when(productService.getProductListingByAttributeWithOptionalFilter(ATTRIBUTE_HIERARCHY_LEVEL_8, Arrays.asList(HIERARCHY_LEVEL_8_1, HIERARCHY_LEVEL_8_2), ATTRIBUTE_STROKE_NUMBER, "", ATTRIBUTE_REPLENISHMENT_METHOD, "")).thenReturn(ProductFactory.getProductListNoPage());
 
 		given()
 				.accept(MediaType.APPLICATION_JSON_VALUE)
@@ -1273,7 +1273,7 @@ public class ProductControllerTest {
 				.post(DETAILS_HIERARCHYLEVEL8_VALUES_PATH)
 				.then()
 				.statusCode(SC_OK)
-				.body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCTS_LISTING_PAGED_200_SCHEMA_JSON));
+				.body(matchesJsonSchemaInClasspath(GET_PRODUCTS_LISTING_200_SCHEMA_JSON));
 	}
 
 	@Test
@@ -1294,7 +1294,7 @@ public class ProductControllerTest {
 
 	@Test
 	public void shouldGetProductsByHierarchyLevel8WithStroke() {
-		when(productService.getProductListingByAttributeWithOptionalFilter(pageRequest, ATTRIBUTE_HIERARCHY_LEVEL_8, Arrays.asList(HIERARCHY_LEVEL_8_1, HIERARCHY_LEVEL_8_2), ATTRIBUTE_STROKE_NUMBER, STROKE, ATTRIBUTE_REPLENISHMENT_METHOD, "")).thenReturn(pagedProductList);
+		when(productService.getProductListingByAttributeWithOptionalFilter(ATTRIBUTE_HIERARCHY_LEVEL_8, Arrays.asList(HIERARCHY_LEVEL_8_1, HIERARCHY_LEVEL_8_2), ATTRIBUTE_STROKE_NUMBER, STROKE, ATTRIBUTE_REPLENISHMENT_METHOD, "")).thenReturn(ProductFactory.getProductListNoPage());
 
 		given()
 				.accept(MediaType.APPLICATION_JSON_VALUE)
@@ -1308,7 +1308,7 @@ public class ProductControllerTest {
 				.post(DETAILS_HIERARCHYLEVEL8_VALUES_PATH)
 				.then()
 				.statusCode(SC_OK)
-				.body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCTS_LISTING_PAGED_200_SCHEMA_JSON));
+				.body(matchesJsonSchemaInClasspath(GET_PRODUCTS_LISTING_200_SCHEMA_JSON));
 	}
 
 
