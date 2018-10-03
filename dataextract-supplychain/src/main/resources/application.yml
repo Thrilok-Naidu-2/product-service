@@ -35,7 +35,7 @@ blob:
     blobName: productSupplyChain.json
     blobNameZipped: productSupplyChain.json.gz
   deliveryExtract:
-    storageAccessPolicyName: productSupplyChainExtractSasPolicy
+    storageAccessPolicyName: deliveryDataExtractSasPolicy
     containerName:  productsupplychainextracts
     blobName: deliveryDataSupplyChain.json
     blobNameZipped:  deliveryDataSupplyChain.json.gz
@@ -54,7 +54,10 @@ spring:
       collectionName: Product_v3_09
 
 blob:
-  containerName:  stage-productsupplychainextracts
+  productExtract:
+    containerName: stage-productsupplychainextracts
+  deliveryExtract:
+    containerName: stage-productsupplychainextracts
 
 product:
   estimatedTimeToCreateInSec: 600
@@ -89,7 +92,10 @@ spring:
       collectionName: Product_v3_03
 
 blob:
-  containerName:  dev-productsupplychainextracts
+  productExtract:
+    containerName: dev-productsupplychainextracts
+  deliveryExtract:
+    containerName: dev-productsupplychainextracts
 
 product:
   estimatedTimeToCreateInSec: 10
@@ -110,7 +116,10 @@ spring:
       collectionName: Product_v3_03
 
 blob:
-  containerName:  prod-productsupplychainextracts
+  productExtract:
+    containerName: prod-productsupplychainextracts
+  deliveryExtract:
+    containerName: prod-productsupplychainextracts
 
 product:
   estimatedTimeToCreateInSec: 180

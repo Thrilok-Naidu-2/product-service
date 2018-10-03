@@ -47,8 +47,8 @@ public class FailedEventsReprocessorAcceptanceTest {
 	@Value("${kafka.statusEvent.topic}")
 	private String productStatusEventTopic;
 
-	@Value("${scheduler.cron.failedStatusEventReprocessor}")
-	private String failedStatusEventReprocessorCron;
+	@Value("${scheduler.delay.failedStatusEventReprocessor}")
+	private String failedStatusEventReprocessorDelay;
 
 	@Autowired
 	FailedEventReprocessor failedEventReprocessor;
