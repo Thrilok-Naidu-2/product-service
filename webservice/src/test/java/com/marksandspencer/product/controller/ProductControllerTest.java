@@ -101,6 +101,8 @@ public class ProductControllerTest {
 
 	private static final String PARAMETER_STROKE = "stroke";
 
+	private static final String PARAMETER_REPLENISHMENT = "outletProduct";
+
 	private static final String PARAMETER_STROKENUMBER = "strokeNumber";
 
 	private static final String PARAMETER_COLOUR_CODE = "colourCode";
@@ -136,6 +138,8 @@ public class ProductControllerTest {
 	private static final String STATUS = "01";
 
 	private static final String STROKE = "1145";
+
+	private static final String REPLENISHMENT = "N";
 
 	private static final String STROKE_2 = "2245";
 
@@ -1257,7 +1261,7 @@ public class ProductControllerTest {
 
 	@Test
 	public void shouldGetProductsByHierarchyLevel8WithoutOptionalFields() {
-		when(productService.getProductListingByAttributeWithOptionalFilter(ATTRIBUTE_HIERARCHY_LEVEL_8, Arrays.asList(HIERARCHY_LEVEL_8_1, HIERARCHY_LEVEL_8_2), ATTRIBUTE_STROKE_NUMBER, "", ATTRIBUTE_REPLENISHMENT_METHOD, "")).thenReturn(ProductFactory.getProductListNoPage());
+		when(productService.getProductListingByAttributeWithOptionalFilter(pageRequest, ATTRIBUTE_HIERARCHY_LEVEL_8, Arrays.asList(HIERARCHY_LEVEL_8_1, HIERARCHY_LEVEL_8_2), ATTRIBUTE_STROKE_NUMBER, "", ATTRIBUTE_REPLENISHMENT_METHOD, "")).thenReturn(pagedProductList);
 
 		given()
 				.accept(MediaType.APPLICATION_JSON_VALUE)
@@ -1269,7 +1273,7 @@ public class ProductControllerTest {
 				.post(DETAILS_HIERARCHYLEVEL8_VALUES_PATH)
 				.then()
 				.statusCode(SC_OK)
-				.body(matchesJsonSchemaInClasspath(GET_PRODUCTS_LISTING_200_SCHEMA_JSON));
+				.body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCTS_LISTING_PAGED_200_SCHEMA_JSON));
 	}
 
 	@Test
@@ -1290,7 +1294,7 @@ public class ProductControllerTest {
 
 	@Test
 	public void shouldGetProductsByHierarchyLevel8WithStroke() {
-		when(productService.getProductListingByAttributeWithOptionalFilter(ATTRIBUTE_HIERARCHY_LEVEL_8, Arrays.asList(HIERARCHY_LEVEL_8_1, HIERARCHY_LEVEL_8_2), ATTRIBUTE_STROKE_NUMBER, STROKE, ATTRIBUTE_REPLENISHMENT_METHOD, "")).thenReturn(ProductFactory.getProductListNoPage());
+		when(productService.getProductListingByAttributeWithOptionalFilter(pageRequest, ATTRIBUTE_HIERARCHY_LEVEL_8, Arrays.asList(HIERARCHY_LEVEL_8_1, HIERARCHY_LEVEL_8_2), ATTRIBUTE_STROKE_NUMBER, STROKE, ATTRIBUTE_REPLENISHMENT_METHOD, "")).thenReturn(pagedProductList);
 
 		given()
 				.accept(MediaType.APPLICATION_JSON_VALUE)
@@ -1298,12 +1302,13 @@ public class ProductControllerTest {
 				.queryParam(PARAMETER_PAGE_NO, PAGE_NO)
 				.queryParam(PARAMETER_PAGE_SIZE, PAGE_SIZE)
 				.queryParam(PARAMETER_STROKE, STROKE)
+				.queryParam(PARAMETER_REPLENISHMENT, REPLENISHMENT)
 				.body(JSON_HIERARCHY_LEVEL_8_LIST_START + HIERARCHY_LEVEL_8_1 + JSON_LIST_SEPARATOR + HIERARCHY_LEVEL_8_2 + JSON_LIST_OBJECT_END)
 				.when()
 				.post(DETAILS_HIERARCHYLEVEL8_VALUES_PATH)
 				.then()
 				.statusCode(SC_OK)
-				.body(matchesJsonSchemaInClasspath(GET_PRODUCTS_LISTING_200_SCHEMA_JSON));
+				.body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCTS_LISTING_PAGED_200_SCHEMA_JSON));
 	}
 
 
