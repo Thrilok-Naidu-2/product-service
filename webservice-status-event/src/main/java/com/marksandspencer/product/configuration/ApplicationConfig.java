@@ -2,9 +2,6 @@ package com.marksandspencer.product.configuration;
 
 import ch.qos.logback.access.tomcat.LogbackValve;
 import com.marksandspencer.product.logging.LoggingFilter;
-import com.marksandspencer.product.repository.ProductStatusEventRepository;
-import com.marksandspencer.product.service.ProductStatusEventService;
-import com.marksandspencer.product.service.impl.ProductStatusEventServiceImpl;
 import com.mongodb.MongoClientOptions;
 import io.prometheus.client.exporter.MetricsServlet;
 import io.prometheus.client.hotspot.DefaultExports;
@@ -75,9 +72,9 @@ public class ApplicationConfig extends WebMvcConfigurerAdapter {
 	@Bean
 	public MongoClientOptions mongoClientOptions(final SecurityConfig securityConfig) {
 		if (securityConfig.getAzureConn()) {
-			return MongoClientOptions.builder().sslEnabled(true).maxConnectionIdleTime(Integer.parseInt(maxConnectionIdleTimeInMs)).build();
+			return MongoClientOptions.builder().sslEnabled(true).sslInvalidHostNameAllowed(true).maxConnectionIdleTime(Integer.parseInt(maxConnectionIdleTimeInMs)).build();
 		} else {
-			return MongoClientOptions.builder().sslEnabled(false).maxConnectionIdleTime(Integer.parseInt(maxConnectionIdleTimeInMs)).build();
+			return MongoClientOptions.builder().sslEnabled(false).sslInvalidHostNameAllowed(true).maxConnectionIdleTime(Integer.parseInt(maxConnectionIdleTimeInMs)).build();
 		}
 	}
 
@@ -98,11 +95,6 @@ public class ApplicationConfig extends WebMvcConfigurerAdapter {
 		logbackValve.setFilename("logback-access.xml");
 		tomcat.addContextValves(logbackValve);
 		return tomcat;
-	}
-
-	@Bean
-	public ProductStatusEventService productStatusEventService(final ProductStatusEventRepository repo) {
-		return new ProductStatusEventServiceImpl(repo);
 	}
 
 	@Bean

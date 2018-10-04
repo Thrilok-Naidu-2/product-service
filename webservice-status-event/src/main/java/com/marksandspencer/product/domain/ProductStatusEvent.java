@@ -27,7 +27,7 @@ public class ProductStatusEvent {
     private String productId;
 
     @JsonProperty
-    @Field("statusActiveDate")
+    @Field("lastUpdatedSource")
     @JsonSerialize(using = CustomInstantIsoSerializer.class)
     @JsonDeserialize(using = CustomInstantIsoDeserializer.class)
     private Instant statusActiveDate;
