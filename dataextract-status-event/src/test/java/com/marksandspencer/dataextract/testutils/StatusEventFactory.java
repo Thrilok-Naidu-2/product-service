@@ -34,9 +34,8 @@ public class StatusEventFactory {
 		product.setProductId(productId);
 		product.setStatus(STATUS);
 		product.setAssortmentListType("Outlet");
-		product.setLastUpdatedSource(Instant.now());
+		product.setStatusActiveDate(Instant.now());
 		product.setProductId(eventId);
-		product.setEventTime(Instant.now());
 
 		List<Version> versions = new ArrayList<>();
 		Version version = new Version();

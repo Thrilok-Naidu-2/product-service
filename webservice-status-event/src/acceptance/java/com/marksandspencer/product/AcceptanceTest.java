@@ -1,0 +1,157 @@
+package com.marksandspencer.product;
+
+import com.marksandspencer.product.configuration.UserConfig;
+import com.marksandspencer.product.factory.ProductStatusEventFactory;
+import com.marksandspencer.product.service.ProductStatusEventService;
+import com.marksandspencer.utils.raml.RamlValidator;
+import com.mongodb.MongoException;
+import io.restassured.RestAssured;
+import io.restassured.config.RestAssuredConfig;
+import io.restassured.config.SSLConfig;
+import io.restassured.http.ContentType;
+import org.apache.http.HttpStatus;
+import org.junit.Before;
+import org.junit.Test;
+import org.junit.runner.RunWith;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.context.embedded.LocalServerPort;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.boot.test.mock.mockito.MockBean;
+import org.springframework.test.annotation.DirtiesContext;
+import org.springframework.test.context.ActiveProfiles;
+import org.springframework.test.context.TestPropertySource;
+import org.springframework.test.context.junit4.SpringRunner;
+import org.springframework.web.context.request.async.AsyncRequestTimeoutException;
+
+import java.util.Arrays;
+import java.util.List;
+
+import static io.restassured.RestAssured.basic;
+import static io.restassured.RestAssured.given;
+import static org.hamcrest.CoreMatchers.containsString;
+import static org.hamcrest.CoreMatchers.not;
+import static org.hamcrest.core.IsEqual.equalTo;
+import static org.junit.Assert.assertTrue;
+import static org.mockito.Matchers.anyList;
+import static org.mockito.Matchers.anyString;
+import static org.mockito.Mockito.times;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.when;
+import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
+
+/**
+ * Acceptance test spins up an application server, with mocked out downstream calls, and tests via
+ * REST calls. This wil be for checking the data itself is as expected.
+ */
+@RunWith(SpringRunner.class)
+@SpringBootTest(webEnvironment = RANDOM_PORT)
+@TestPropertySource(properties = {"security.basic.enabled = false"})
+@ActiveProfiles("test")
+@DirtiesContext
+public class AcceptanceTest {
+
+	@LocalServerPort
+	private int port;
+
+	private String baseUrl = "http://localhost:";
+
+	private String productStatusServiceUri = "/api/products/v1/productstatus/";
+
+	@MockBean(name = "productStatusEventService")
+	private ProductStatusEventService mockProductStatusEventService;
+
+	private final String productId = "1234";
+
+	private final String productId2 = "5123";
+
+	private final List<String> productIds =  Arrays.asList(productId, productId2);
+
+	private final String status = "05";
+
+	private final String getProductPath = "id/";
+
+	private final String getProductByProductId = "ids";
+
+	private final String message = "message";
+
+	private final RestAssuredConfig relaxedValidationConfig = RestAssured.config().sslConfig(new SSLConfig().relaxedHTTPSValidation());
+
+	private static final String hiddenErrorMessage = "test error message that should not be output in response body";
+
+	private static final String RAML_FOLDER_PATH = "contract/raml-deref/";
+
+	private static final String[] SCHEMA_EXTENSIONS = {"schema.json"};
+
+	@Autowired
+	private UserConfig userConfig;
+
+	/**
+	 * Pre-test method to prepare the database for the tests.
+	 */
+	@Before
+	public void setup() {
+		final UserConfig.User user = userConfig.getUser();
+		RestAssured.authentication = basic(user.getName(), user.getPassword());
+	}
+
+	@Test
+	public void shouldGetProduct() {
+		final String path = baseUrl + port + productStatusServiceUri + getProductPath + productId;
+		when(mockProductStatusEventService.getFirstProductStatusEventByProductIdAndStatus(productId, status)).thenReturn(ProductStatusEventFactory.getProductStatusEvent());
+
+		given().config(relaxedValidationConfig).contentType(ContentType.JSON)
+				.get(path).then().statusCode(HttpStatus.SC_OK).body("productId", equalTo(productId));
+		verify(mockProductStatusEventService, times(1)).getFirstProductStatusEventByProductIdAndStatus(anyString(), anyString());
+	}
+
+	@Test
+	public void shouldThrowInternalServerErrorForDbDownException() {
+		final String path = baseUrl + port + productStatusServiceUri + getProductPath + productId;
+		when(mockProductStatusEventService.getFirstProductStatusEventByProductIdAndStatus(productId, status)).thenThrow(new MongoException(hiddenErrorMessage));
+
+		given().config(relaxedValidationConfig).contentType(ContentType.JSON)
+				.get(path).then().statusCode(org.apache.http.HttpStatus.SC_INTERNAL_SERVER_ERROR)
+				.body(message, not( containsString(hiddenErrorMessage)));
+		verify(mockProductStatusEventService, times(1)).getFirstProductStatusEventByProductIdAndStatus(anyString(), anyString());
+	}
+
+
+	@Test
+	public void shouldThrowInternalServerErrorForErrorHandledByResponseEntityExceptionHandler() {
+		final String path = baseUrl + port + productStatusServiceUri + getProductPath + productId;
+		when(mockProductStatusEventService.getFirstProductStatusEventByProductIdAndStatus(productId, status)).thenThrow(new AsyncRequestTimeoutException());
+
+		given().config(relaxedValidationConfig).contentType(ContentType.JSON)
+				.get(path).then().statusCode(HttpStatus.SC_SERVICE_UNAVAILABLE)
+				.body(message, not( containsString(hiddenErrorMessage)))
+				.and().body(message, containsString(org.springframework.http.HttpStatus.SERVICE_UNAVAILABLE.getReasonPhrase()));
+		verify(mockProductStatusEventService, times(1)).getFirstProductStatusEventByProductIdAndStatus(anyString(), anyString());
+	}
+
+	/**
+	 * If you have made a change and rerun from this method you won't see the changes reflected.
+	 * Instead, run the cleanDerefFiles task and the derefSchema task before rerunning this test.
+	 */
+	@Test
+	public void shouldValidateRamlForApiConsole() {
+		final List<String> validationResults = RamlValidator.validateRamlForApiConsole(RAML_FOLDER_PATH, "api.raml", SCHEMA_EXTENSIONS);
+		validationResults.forEach(validationResult -> System.out.println(validationResult));
+		assertTrue(validationResults.isEmpty());
+	}
+
+	@Test
+	public void shouldGetProducts() {
+		final String path = baseUrl + port + productStatusServiceUri + getProductByProductId;
+		when(mockProductStatusEventService.getProductStatusEventsByProductIds(productIds, status)).thenReturn(ProductStatusEventFactory.getProductStatusEventsList());
+
+		given().config(relaxedValidationConfig).contentType(ContentType.JSON).body("{\"productId\":[\""
+				+ productId
+				+ "\",\""
+				+ productId2
+				+ "\"]"
+				+ "\n}")
+				.post(path).then().statusCode(HttpStatus.SC_OK).body("products.productId", equalTo(Arrays.asList(productId, productId2)));
+		verify(mockProductStatusEventService, times(1)).getProductStatusEventsByProductIds(anyList(), anyString());
+	}
+
+}
