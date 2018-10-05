@@ -23,6 +23,7 @@ import org.springframework.data.web.config.EnableSpringDataWebSupport;
 import org.springframework.web.method.support.HandlerMethodArgumentResolver;
 import org.springframework.web.servlet.config.annotation.EnableWebMvc;
 import org.springframework.web.servlet.config.annotation.ResourceHandlerRegistry;
+import org.springframework.web.servlet.config.annotation.ViewControllerRegistry;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurerAdapter;
 
 import java.util.Collection;
@@ -55,11 +56,14 @@ public class ApplicationConfig extends WebMvcConfigurerAdapter {
 
     @Override
 	public void addResourceHandlers(final ResourceHandlerRegistry registry) {
-		registry.addResourceHandler("/static/**").addResourceLocations("/static/").setCachePeriod(3600);
+		registry.addResourceHandler("/static/**")
+				.addResourceLocations("/static/").setCachePeriod(3600);
 		registry.addResourceHandler("swagger-ui.html")
 				.addResourceLocations("classpath:/META-INF/resources/");
 		registry.addResourceHandler("/webjars/**")
 				.addResourceLocations("classpath:/META-INF/resources/webjars/");
+		registry.addResourceHandler("/firstlive/**")
+				.addResourceLocations("classpath:/META-INF/resources/");
 	}
 
 	@Override
@@ -67,6 +71,14 @@ public class ApplicationConfig extends WebMvcConfigurerAdapter {
 		final PageableHandlerMethodArgumentResolver resolver = new PageableHandlerMethodArgumentResolver();
 		resolver.setFallbackPageable(new PageRequest(0, 7));
 		argumentResolvers.add(resolver);
+	}
+
+	@Override
+	public void addViewControllers(ViewControllerRegistry registry) {
+		registry.addRedirectViewController("/firstlive/v2/api-docs", "/v2/api-docs").setKeepQueryParams(true);
+		registry.addRedirectViewController("/firstlive/swagger-resources/configuration/ui", "/swagger-resources/configuration/ui");
+		registry.addRedirectViewController("/firstlive/swagger-resources/configuration/security", "/swagger-resources/configuration/security");
+		registry.addRedirectViewController("/firstlive/swagger-resources", "/swagger-resources");
 	}
 
 	@Bean

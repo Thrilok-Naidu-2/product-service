@@ -79,7 +79,7 @@ subprojects {
 
 
 // These are all java code applications
-configure(subprojects.findAll {it.name in ["extractor","extractor-data-integrity","extractor-status-event","extractor-send-status-event","webservice","webservice-meta","dataextract","dataextract-supplychain","dataextract-status-event","webservice-status-event","stackTest"]}){
+configure(subprojects.findAll {it.name in ["extractor","extractor-data-integrity","extractor-status-event","extractor-send-status-event","webservice","webservice-meta","dataextract","dataextract-supplychain","dataextract-firstlive","webservice-firstlive","stackTest"]}){
     // all java
     apply plugin: "application"
     apply plugin: "java"
@@ -134,7 +134,7 @@ configure(subprojects.findAll {it.name in ["extractor","extractor-data-integrity
     // These are all exposed java modules now
     // we use allprojects because we are already in a loop, they are no longer subprojects but each actual project
     //configure(allprojects.findAll {it.name != "stackTest"}) {
-    configure(subprojects.findAll {it.name in ["extractor","extractor-data-integrity","extractor-status-event","extractor-send-status-event","webservice","webservice-meta","dataextract","dataextract-supplychain","dataextract-status-event","webservice-status-event"]}){
+    configure(subprojects.findAll {it.name in ["extractor","extractor-data-integrity","extractor-status-event","extractor-send-status-event","webservice","webservice-meta","dataextract","dataextract-supplychain","dataextract-firstlive","webservice-firstlive"]}){
         // not stack
         apply plugin: "com.bmuschko.docker-remote-api"
         apply plugin: "com.bmuschko.docker-java-application"
@@ -206,7 +206,7 @@ configure(subprojects.findAll {it.name in ["extractor","extractor-data-integrity
         }
 }
 
-configure(subprojects.findAll {it.name in ["webservice","dataextract","dataextract-supplychain","dataextract-status-event","webservice-status-event"]}) {
+configure(subprojects.findAll {it.name in ["webservice","dataextract","dataextract-supplychain","dataextract-firstlive","webservice-firstlive"]}) {
     apply plugin: "com.moowork.node"
 
     dependencies {
