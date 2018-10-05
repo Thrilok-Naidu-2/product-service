@@ -1,0 +1,158 @@
+product:
+  apiKey: DummyKey
+  endpoint: http://localhost
+security:
+  azureConn: false
+  ignored: /metrics
+spring.profiles.include: 'credentials'
+spring:
+  data:
+    mongodb:
+      host: localhost
+      port: 27017
+      database: regDB
+      collectionName: StatusEventEntity_v1
+      maxConnectionIdleTimeInMs: 1740000
+  aop:
+    # We want output names of classes rather than the name of the proxy class
+    proxy-target-class: true
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+logging:
+  level.root: ERROR
+logging.level.com.marksandspencer: INFO
+logging.level.dataextract-firstlive-service-aop: INFO
+
+processing:
+  statusEventExtract:
+    type: CHUNKED
+    extractInterval:  16
+    estimatedTimeToCreateInSec: 10
+    chunkSize: 10000
+    queryThreadNo: 2
+    maxAttempts: 3
+    waitBetweenAttemptsMs: 3000
+    deleteTempFiles: true
+    testMode:
+      enabled: false
+      #The following parameters take effect only if testMode is enabled
+      firstChunkNo: 0
+      maxNumOfChunks: 4
+
+storage:
+  blob:
+    account:
+      defaultEndPointProtocol: https
+      accountName: devdataextractblob
+      endPointSuffix: core.windows.net
+    resourceContext:
+      statusEventExtract:
+        storageAccessPolicyName: productExtractSasPolicy
+        containerName:  productextracts
+        blobName: productstatusevent.json
+        blobNameZipped: productstatusevent.json.gz
+
+---
+spring:
+  profiles: test
+  data:
+    mongodb:
+      port: 27027
+
+---
+spring:
+  profiles: acceptancetest
+  data:
+    mongodb:
+      port: 27027
+  mongodb:
+    embedded:
+      features: ONLY_WITH_SSL,sync_delay,no_http_interface_arg
+      version: 3.6.4
+
+processing:
+  statusEventExtract:
+    chunkSize: 1
+    estimatedTimeToCreateInSec: 5
+
+storage:
+  blob:
+    resourceContext:
+      statusEventExtract:
+        containerName: acceptancetest-productextracts
+
+---
+spring:
+  profiles: stage
+  data:
+    mongodb:
+      host: dev-es-azure-eun-0002-shard-00-00-o2trl.azure.mongodb.net
+      port: 27017
+      username: botman
+      database: stage-es-0001
+      authentication-database: admin
+      collectionName: StatusEventEntity_v3
+
+processing:
+  statusEventExtract:
+    estimatedTimeToCreateInSec: 7200
+
+storage:
+  blob:
+    resourceContext:
+      statusEventExtract:
+        containerName: stage-productextracts
+security:
+  azureConn: true
+
+---
+spring:
+  profiles: dev
+  data:
+    mongodb:
+      host: dev-es-azure-eun-0001-shard-00-00-o2trl.azure.mongodb.net
+      port: 27017
+      username: botman
+      database: dev-es-0001
+      authentication-database: admin
+      collectionName: StatusEventEntity_v4
+
+processing:
+  statusEventExtract:
+    estimatedTimeToCreateInSec: 7200
+
+storage:
+  blob:
+    resourceContext:
+      statusEventExtract:
+        containerName: dev-productextracts
+security:
+  azureConn: true
+
+---
+spring:
+  profiles: prod
+  data:
+    mongodb:
+      host: prod-es-azure-eun-0001-shard-00-00-ycaky.azure.mongodb.net
+      port: 27017
+      username: botman
+      database: prod-es-0001
+      authentication-database: admin
+      collectionName: StatusEventEntity_v3
+
+processing:
+  statusEventExtract:
+    estimatedTimeToCreateInSec: 1860
+
+storage:
+  blob:
+    resourceContext:
+      statusEventExtract:
+        containerName: prod-productextracts
+
+security:
+  azureConn: true
+
+---

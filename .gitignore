@@ -53,3 +53,16 @@ dataextract-supplychain/gradle.properties
 /resources/contract/raml-deref
 /webservice-meta/src/main/resources/application-credentials.yml
 /aml/config/config.json
+
+/webservice-firstlive/src/main/resources/application-credentials.yml
+/webservice-firstlive/node_modules
+/webservice-firstlive/deref.js
+/webservice-firstlive/package.json
+/webservice-firstlive/package-lock.json
+/webservice-firstlive/gradle.properties
+/dataextract-firstlive/src/main/resources/application-credentials.yml
+/dataextract-firstlive/node_modules
+/dataextract-firstlive/deref.js
+/dataextract-firstlive/package.json
+/dataextract-firstlive/package-lock.json
+/dataextract-firstlive/gradle.properties
