@@ -3,6 +3,7 @@ package com.marksandspencer.product.service;
 import com.marksandspencer.product.domain.ProductStatusEvent;
 import com.marksandspencer.product.exception.NoProductFoundException;
 import com.marksandspencer.product.factory.ProductStatusEventFactory;
+import com.marksandspencer.product.helper.Constant;
 import com.marksandspencer.product.repository.ProductStatusEventRepository;
 import com.marksandspencer.product.service.impl.ProductStatusEventServiceImpl;
 import org.junit.Before;
@@ -36,8 +37,6 @@ public class ProductStatusEventServiceTest {
 
 	private final List<String> productIds =  Arrays.asList(PRODUCT_ID, PRODUCT_ID_2);
 
-	private static final String STATUS = "05";
-
 	private static final String NOT_FOUND = " could not be found.";
 
 	private final ProductStatusEvent defaultProduct = ProductStatusEventFactory.getProductStatusEvent();
@@ -53,13 +52,13 @@ public class ProductStatusEventServiceTest {
 
 	@Test
 	public void shouldGetProductByProductId() {
-		when(productStatusEventRepository.findByProductIdAndStatusAndFirstStatusEvent(PRODUCT_ID, STATUS, true)).thenReturn(defaultProduct);
+		when(productStatusEventRepository.findByProductIdAndStatusAndFirstStatusEvent(PRODUCT_ID, Constant.PRODUCT_LIVE_STATUS, true)).thenReturn(defaultProduct);
 
-		final ProductStatusEvent product = productStatusEventService.getFirstProductStatusEventByProductIdAndStatus(PRODUCT_ID, STATUS);
+		final ProductStatusEvent product = productStatusEventService.getFirstProductStatusEventByProductIdAndStatus(PRODUCT_ID, Constant.PRODUCT_LIVE_STATUS);
 
 		assertNotNull(product);
 		assertThat(product.getProductId(), is(PRODUCT_ID));
-		assertThat(product.getStatus(), is(STATUS));
+		assertThat(product.getStatus(), is(Constant.PRODUCT_LIVE_STATUS));
 		assertThat(product.getAssortmentListType(), is("Outlet"));
 		assertThat(product.isFirstStatusEvent(), is(true));
 	}
@@ -67,16 +66,16 @@ public class ProductStatusEventServiceTest {
 	@Test
 	public void shouldThrowNoProductFoundException() {
 		final String id = ProductStatusEventFactory.getProductStatusEvent().getProductId();
-		when(productStatusEventRepository.findByProductIdAndStatusAndFirstStatusEvent(id, STATUS, true)).thenReturn(null);
+		when(productStatusEventRepository.findByProductIdAndStatusAndFirstStatusEvent(id, Constant.PRODUCT_LIVE_STATUS, true)).thenReturn(null);
 		thrown.expect(NoProductFoundException.class);
 		thrown.expectMessage("Product with id " + id + NOT_FOUND);
-		productStatusEventService.getFirstProductStatusEventByProductIdAndStatus(id, STATUS);
+		productStatusEventService.getFirstProductStatusEventByProductIdAndStatus(id, Constant.PRODUCT_LIVE_STATUS);
 	}
 
 	@Test
 	public void shouldGetProductsByProductIdList() {
-		when(productStatusEventRepository.findByProductIdInAndStatusAndFirstStatusEvent(productIds, STATUS, true)).thenReturn(ProductStatusEventFactory.getProductStatusEventsList());
-		final List<ProductStatusEvent> products = productStatusEventService.getProductStatusEventsByProductIds(productIds, STATUS);
+		when(productStatusEventRepository.findByProductIdInAndStatusAndFirstStatusEvent(productIds, Constant.PRODUCT_LIVE_STATUS, true)).thenReturn(ProductStatusEventFactory.getProductStatusEventsList());
+		final List<ProductStatusEvent> products = productStatusEventService.getProductStatusEventsByProductIds(productIds, Constant.PRODUCT_LIVE_STATUS);
 
 		verify(productStatusEventRepository, times(1)).findByProductIdInAndStatusAndFirstStatusEvent(anyList(), anyString(), anyBoolean());
 		assertTrue(products.size() == 2);

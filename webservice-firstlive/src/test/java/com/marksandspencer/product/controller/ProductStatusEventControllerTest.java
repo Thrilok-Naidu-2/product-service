@@ -3,6 +3,7 @@ package com.marksandspencer.product.controller;
 
 import com.marksandspencer.product.domain.ProductStatusEvent;
 import com.marksandspencer.product.factory.ProductStatusEventFactory;
+import com.marksandspencer.product.helper.Constant;
 import com.marksandspencer.product.service.ProductStatusEventService;
 import com.marksandspencer.product.service.impl.ProductStatusEventServiceImpl;
 import io.restassured.http.ContentType;
@@ -31,13 +32,11 @@ public class ProductStatusEventControllerTest {
 
 	private static final String PRODUCTID_2 = "5123";
 
-	private static final String STATUS = "05";
+	private static final String PRODUCT_FIRSTLIVE_SERVICE_PATH = "/api/products/v1/firstlive/";
 
-	private static final String PRODUCT_STATUS_SERVICE_PATH = "/api/products/v1/productstatus/";
+	private static final String SINGLE_RESOURCE_PATH = PRODUCT_FIRSTLIVE_SERVICE_PATH + "id/" + PRODUCTID_1;
 
-	private static final String SINGLE_RESOURCE_PATH = PRODUCT_STATUS_SERVICE_PATH + "id/" + PRODUCTID_1;
-
-	private static final String IDS_PATH = PRODUCT_STATUS_SERVICE_PATH + "ids";
+	private static final String IDS_PATH = PRODUCT_FIRSTLIVE_SERVICE_PATH + "ids";
 
 	public static final String PRODUCT_ID1 = " \"productId\"";
 
@@ -68,7 +67,7 @@ public class ProductStatusEventControllerTest {
 
 	@Test
 	public void shouldGetProductByProductIdForJson() {
-		when(productStatusEventService.getFirstProductStatusEventByProductIdAndStatus(PRODUCTID_1, STATUS)).thenReturn(defaultProduct);
+		when(productStatusEventService.getFirstProductStatusEventByProductIdAndStatus(PRODUCTID_1, Constant.PRODUCT_LIVE_STATUS)).thenReturn(defaultProduct);
 
 		given()
 				.accept(APPLICATION_JSON_VALUE)
@@ -81,7 +80,7 @@ public class ProductStatusEventControllerTest {
 
 	@Test
 	public void shouldGetProductsByPostProductIdsForJson() {
-		when(productStatusEventService.getProductStatusEventsByProductIds(Arrays.asList(new String[] {PRODUCTID_1, PRODUCTID_2}), STATUS)).thenReturn(ProductStatusEventFactory.getProductStatusEventsList());
+		when(productStatusEventService.getProductStatusEventsByProductIds(Arrays.asList(new String[] {PRODUCTID_1, PRODUCTID_2}), Constant.PRODUCT_LIVE_STATUS)).thenReturn(ProductStatusEventFactory.getProductStatusEventsList());
 
 		given().accept(MediaType.APPLICATION_JSON_VALUE)
 				.contentType(ContentType.JSON).body(TWO_PRODUCT_IDS_LIST_JSON)
@@ -91,7 +90,7 @@ public class ProductStatusEventControllerTest {
 
 	@Test
 	public void shouldGetProductsByMaxPostProductIdsForJson() {
-		when(productStatusEventService.getProductStatusEventsByProductIds(Arrays.asList(new String[] {PRODUCTID_1, PRODUCTID_2}), STATUS)).thenReturn(ProductStatusEventFactory.getProductStatusEventsList());
+		when(productStatusEventService.getProductStatusEventsByProductIds(Arrays.asList(new String[] {PRODUCTID_1, PRODUCTID_2}), Constant.PRODUCT_LIVE_STATUS)).thenReturn(ProductStatusEventFactory.getProductStatusEventsList());
 
 		given().accept(MediaType.APPLICATION_JSON_VALUE)
 				.contentType(ContentType.JSON).body("{" + PRODUCT_ID1 + ": [\"1234\", \"5123\", \"1234\", \"5123\", \"1234\", \"5123\", "

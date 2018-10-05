@@ -53,7 +53,7 @@ public class ExceptionControllerTest {
     @Test()
     public void throwsUnauthorisedJson() {
 		RestAssured.authentication = basic("wrong", "wrong");
-        given().config(relaxedValidationConfig).accept(MediaType.APPLICATION_JSON_VALUE).get(path + "/products/v1/productstatus/id/1234")
+        given().config(relaxedValidationConfig).accept(MediaType.APPLICATION_JSON_VALUE).get(path + "/products/v1/firstlive/id/1234")
                 .then()
                 .statusCode(HttpStatus.UNAUTHORIZED.value())
                 .body(matchesJsonSchemaInClasspath("contract/raml/common/common-error-response.schema.json"));

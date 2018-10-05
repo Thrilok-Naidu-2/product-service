@@ -2,6 +2,7 @@ package com.marksandspencer.product;
 
 import com.marksandspencer.product.configuration.UserConfig;
 import com.marksandspencer.product.factory.ProductStatusEventFactory;
+import com.marksandspencer.product.helper.Constant;
 import com.marksandspencer.product.service.ProductStatusEventService;
 import com.marksandspencer.utils.raml.RamlValidator;
 import com.mongodb.MongoException;
@@ -55,7 +56,7 @@ public class AcceptanceTest {
 
 	private String baseUrl = "http://localhost:";
 
-	private String productStatusServiceUri = "/api/products/v1/productstatus/";
+	private String productFirstLiveServiceUri = "/api/products/v1/firstlive/";
 
 	@MockBean(name = "productStatusEventService")
 	private ProductStatusEventService mockProductStatusEventService;
@@ -66,11 +67,9 @@ public class AcceptanceTest {
 
 	private final List<String> productIds =  Arrays.asList(productId, productId2);
 
-	private final String status = "05";
-
 	private final String getProductPath = "id/";
 
-	private final String getProductByProductId = "ids";
+	private final String getProductByProductIds = "ids";
 
 	private final String message = "message";
 
@@ -96,8 +95,8 @@ public class AcceptanceTest {
 
 	@Test
 	public void shouldGetProduct() {
-		final String path = baseUrl + port + productStatusServiceUri + getProductPath + productId;
-		when(mockProductStatusEventService.getFirstProductStatusEventByProductIdAndStatus(productId, status)).thenReturn(ProductStatusEventFactory.getProductStatusEvent());
+		final String path = baseUrl + port + productFirstLiveServiceUri + getProductPath + productId;
+		when(mockProductStatusEventService.getFirstProductStatusEventByProductIdAndStatus(productId, Constant.PRODUCT_LIVE_STATUS)).thenReturn(ProductStatusEventFactory.getProductStatusEvent());
 
 		given().config(relaxedValidationConfig).contentType(ContentType.JSON)
 				.get(path).then().statusCode(HttpStatus.SC_OK).body("productId", equalTo(productId));
@@ -106,8 +105,8 @@ public class AcceptanceTest {
 
 	@Test
 	public void shouldThrowInternalServerErrorForDbDownException() {
-		final String path = baseUrl + port + productStatusServiceUri + getProductPath + productId;
-		when(mockProductStatusEventService.getFirstProductStatusEventByProductIdAndStatus(productId, status)).thenThrow(new MongoException(hiddenErrorMessage));
+		final String path = baseUrl + port + productFirstLiveServiceUri + getProductPath + productId;
+		when(mockProductStatusEventService.getFirstProductStatusEventByProductIdAndStatus(productId, Constant.PRODUCT_LIVE_STATUS)).thenThrow(new MongoException(hiddenErrorMessage));
 
 		given().config(relaxedValidationConfig).contentType(ContentType.JSON)
 				.get(path).then().statusCode(org.apache.http.HttpStatus.SC_INTERNAL_SERVER_ERROR)
@@ -118,8 +117,8 @@ public class AcceptanceTest {
 
 	@Test
 	public void shouldThrowInternalServerErrorForErrorHandledByResponseEntityExceptionHandler() {
-		final String path = baseUrl + port + productStatusServiceUri + getProductPath + productId;
-		when(mockProductStatusEventService.getFirstProductStatusEventByProductIdAndStatus(productId, status)).thenThrow(new AsyncRequestTimeoutException());
+		final String path = baseUrl + port + productFirstLiveServiceUri + getProductPath + productId;
+		when(mockProductStatusEventService.getFirstProductStatusEventByProductIdAndStatus(productId, Constant.PRODUCT_LIVE_STATUS)).thenThrow(new AsyncRequestTimeoutException());
 
 		given().config(relaxedValidationConfig).contentType(ContentType.JSON)
 				.get(path).then().statusCode(HttpStatus.SC_SERVICE_UNAVAILABLE)
@@ -141,8 +140,8 @@ public class AcceptanceTest {
 
 	@Test
 	public void shouldGetProducts() {
-		final String path = baseUrl + port + productStatusServiceUri + getProductByProductId;
-		when(mockProductStatusEventService.getProductStatusEventsByProductIds(productIds, status)).thenReturn(ProductStatusEventFactory.getProductStatusEventsList());
+		final String path = baseUrl + port + productFirstLiveServiceUri + getProductByProductIds;
+		when(mockProductStatusEventService.getProductStatusEventsByProductIds(productIds, Constant.PRODUCT_LIVE_STATUS)).thenReturn(ProductStatusEventFactory.getProductStatusEventsList());
 
 		given().config(relaxedValidationConfig).contentType(ContentType.JSON).body("{\"productId\":[\""
 				+ productId

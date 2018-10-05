@@ -3,6 +3,7 @@ package com.marksandspencer.product.controller;
 import com.marksandspencer.product.domain.ProductStatusEvent;
 import com.marksandspencer.product.domain.request.ProductIds;
 import com.marksandspencer.product.domain.response.ProductStatusEventList;
+import com.marksandspencer.product.helper.Constant;
 import com.marksandspencer.product.service.ProductStatusEventService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
@@ -19,22 +20,20 @@ import javax.validation.Valid;
 @RequestMapping(value = "/api/products", produces = {"application/json"})
 public class ProductStatusEventController {
 
-	private final String status = "05";
-
 	private final ProductStatusEventService productStatusEventService;
 
 	ProductStatusEventController(final ProductStatusEventService productStatusEventService) {
 		this.productStatusEventService = productStatusEventService;
 	}
 
-	@RequestMapping(value = "/v1/productstatus/id/{productId}", method = RequestMethod.GET, produces = MediaType.APPLICATION_JSON_VALUE)
-	public ResponseEntity<ProductStatusEvent> getProductStatusEventByProductId(@PathVariable final String productId) {
-		return new ResponseEntity<>(productStatusEventService.getFirstProductStatusEventByProductIdAndStatus(productId, status), HttpStatus.OK);
+	@RequestMapping(value = "/v1/firstlive/id/{productId}", method = RequestMethod.GET, produces = MediaType.APPLICATION_JSON_VALUE)
+	public ResponseEntity<ProductStatusEvent> getFirstLiveProductByProductId(@PathVariable final String productId) {
+		return new ResponseEntity<>(productStatusEventService.getFirstProductStatusEventByProductIdAndStatus(productId, Constant.PRODUCT_LIVE_STATUS), HttpStatus.OK);
 	}
 
-	@RequestMapping(value = {"/v1/productstatus/ids"}, method = RequestMethod.POST , consumes = {MediaType.APPLICATION_JSON_VALUE}, produces = {MediaType.APPLICATION_JSON_VALUE})
-	public ResponseEntity<ProductStatusEventList> getProductStatusEventByProductIds(@Valid @RequestBody final ProductIds productIds) {
-		return new ResponseEntity<>(new ProductStatusEventList(productStatusEventService.getProductStatusEventsByProductIds(productIds.getProductId(), status)), HttpStatus.OK);
+	@RequestMapping(value = {"/v1/firstlive/ids"}, method = RequestMethod.POST , consumes = {MediaType.APPLICATION_JSON_VALUE}, produces = {MediaType.APPLICATION_JSON_VALUE})
+	public ResponseEntity<ProductStatusEventList> getFirstLiveProductsByProductIds(@Valid @RequestBody final ProductIds productIds) {
+		return new ResponseEntity<>(new ProductStatusEventList(productStatusEventService.getProductStatusEventsByProductIds(productIds.getProductId(), Constant.PRODUCT_LIVE_STATUS)), HttpStatus.OK);
 	}
 
 }

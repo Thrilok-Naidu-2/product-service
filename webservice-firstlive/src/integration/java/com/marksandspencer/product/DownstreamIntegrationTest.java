@@ -40,7 +40,7 @@ public class DownstreamIntegrationTest {
 
 	private static final String V1 = "v1/";
 
-	private static final String PRODUCT_STATUS_PATH = "productstatus/";
+	private static final String PRODUCT_FIRSTLIVE_PATH = "firstlive/";
 
 	private static final String GET_PRODUCT_ID_PATH = "id/";
 
@@ -113,7 +113,7 @@ public class DownstreamIntegrationTest {
 		given()
 				.config(relaxedValidationConfig)
 		.when()
-				.get(path + V1 + PRODUCT_STATUS_PATH + GET_PRODUCT_ID_PATH + testData.getProductId())
+				.get(path + V1 + PRODUCT_FIRSTLIVE_PATH + GET_PRODUCT_ID_PATH + testData.getProductId())
 		.then()
 				.statusCode(HttpStatus.SC_OK)
 				.body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCT_STATUS_200_SCHEMA_JSON));
@@ -126,7 +126,7 @@ public class DownstreamIntegrationTest {
 				.contentType(ContentType.JSON)
 				.body(getInputAsProductId(testData.getProductId()))
 		.when()
-				.post(path + V1 + PRODUCT_STATUS_PATH + POST_PRODUCT_IDS_PATH)
+				.post(path + V1 + PRODUCT_FIRSTLIVE_PATH + POST_PRODUCT_IDS_PATH)
 		.then()
 				.statusCode(HttpStatus.SC_OK)
 				.body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCTS_STATUS_200_SCHEMA_JSON))

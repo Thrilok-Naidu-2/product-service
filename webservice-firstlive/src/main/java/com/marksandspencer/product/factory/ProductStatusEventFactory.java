@@ -2,6 +2,7 @@ package com.marksandspencer.product.factory;
 
 import com.marksandspencer.product.domain.ProductStatusEvent;
 import com.marksandspencer.product.domain.Version;
+import com.marksandspencer.product.helper.Constant;
 
 import java.time.Instant;
 import java.util.ArrayList;
@@ -15,8 +16,6 @@ public class ProductStatusEventFactory {
 
 	private static final String DEFAULT_EVENT_ID = "5678";
 
-	private static final String STATUS = "05";
-
 	public static ProductStatusEvent getProductStatusEvent() {
 		return getProductStatusEvent(DEFAULT_EVENT_ID, DEFAULT_PRODUCT_ID);
 	}
@@ -26,7 +25,7 @@ public class ProductStatusEventFactory {
 		product.setEventId(eventId);
 		product.setProductId(productId);
 		product.setAssortmentListType("Outlet");
-		product.setStatus(STATUS);
+		product.setStatus(Constant.PRODUCT_LIVE_STATUS);
 		product.setFirstStatusEvent(true);
 		product.setVersion(getVersionList());
         product.setStatusActiveDate(getFormattedTimestamp());
