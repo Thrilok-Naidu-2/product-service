@@ -1,7 +1,6 @@
 package com.marksandspencer.dataextract.controller;
 
 import com.marksandspencer.dataextract.domain.response.DataExtractResponse;
-import com.marksandspencer.dataextract.helper.Constant;
 import com.marksandspencer.dataextract.service.DataExtractService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;
@@ -23,9 +22,9 @@ public class StatusEventExtractController extends AbstractExtractController {
         super(dataExtractService, responseBuilder);
     }
 
-    @RequestMapping(value = "/dataextract/status/05", method = RequestMethod.GET)
+    @RequestMapping(value = "/dataextract/firstlive", method = RequestMethod.GET)
     public ResponseEntity<DataExtractResponse> getDataExtract(final HttpServletRequest request) {
-        return super.getDataExtract(Constant.PRODUCT_LIVE_STATUS, request);
+        return super.getDataExtract(request);
     }
 
 }

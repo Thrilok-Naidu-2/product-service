@@ -3,6 +3,7 @@ package com.marksandspencer.dataextract.service;
 import com.marksandspencer.dataextract.domain.status.ExtractStatus;
 import com.marksandspencer.dataextract.helper.FailSafeProcessor;
 import com.marksandspencer.dataextract.helper.FailSafeTask;
+import com.marksandspencer.dataextract.testutils.TestConstant;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.mockito.ArgumentCaptor;
@@ -29,14 +30,12 @@ public class FailSafeDataExtractStatusHelperTest {
 
 	private ExtractStatus status = ExtractStatus.STARTED;
 
-	private String dataextractUrl = "/api/products/v1/dataextract/status/05";
-
 	@Test
 	public void setExtractionStatusIgnoreError() {
 
 		when(statusHelper.setExtractionStatus(status)).thenThrow(new IllegalArgumentException("Test"));
 
-		failSafeDataExtractStatusHelper.setExtractionStatusIgnoreError(status, dataextractUrl);
+		failSafeDataExtractStatusHelper.setExtractionStatusIgnoreError(status, TestConstant.DATAEXTRACT_FIRSTLIVE_URL);
 
 		//Verify that the the exception is not propagated so the test does not fail withe exception
 	}
@@ -44,14 +43,14 @@ public class FailSafeDataExtractStatusHelperTest {
 	@Test
 	public void setExtractStatusRetryIfFails() {
 
-		failSafeDataExtractStatusHelper.setExtractStatusRetryIfFails(status, dataextractUrl);
+		failSafeDataExtractStatusHelper.setExtractStatusRetryIfFails(status, TestConstant.DATAEXTRACT_FIRSTLIVE_URL);
 
 		ArgumentCaptor<FailSafeTask> argumentCaptor = ArgumentCaptor.forClass(FailSafeTask.class);
 		verify(failSafeProcessor).execTaskRetryIfFails(argumentCaptor.capture());
 		FailSafeTask failSafeTask = argumentCaptor.getValue();
 
 		failSafeTask.execute();
-		verify(statusHelper).setExtractionStatusByUrl(status, dataextractUrl);
+		verify(statusHelper).setExtractionStatusByUrl(status, TestConstant.DATAEXTRACT_FIRSTLIVE_URL);
 
 		String warnMessage = failSafeTask.getWarnMessage();
 		assertTrue(isNotBlank(warnMessage));

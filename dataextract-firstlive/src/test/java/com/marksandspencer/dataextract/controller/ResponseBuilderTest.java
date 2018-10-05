@@ -8,6 +8,7 @@ import com.marksandspencer.dataextract.domain.response.OngoingResponse;
 import com.marksandspencer.dataextract.domain.status.DataExtractStatus;
 import com.marksandspencer.dataextract.domain.status.ExtractStatus;
 import com.marksandspencer.dataextract.helper.DataExtractTimeUtils;
+import com.marksandspencer.dataextract.testutils.TestConstant;
 import org.apache.commons.lang3.NotImplementedException;
 import org.junit.Before;
 import org.junit.Test;
@@ -44,13 +45,7 @@ public class ResponseBuilderTest {
 
     private static final String TEST_EXCEPTION_MESSAGE = "TestException";
 
-    private static final int HTTP_CODE_CREATED = 201;
-
-    private static final int HTTP_CODE_ACCEPTED = 202;
-
     private static final String ERROR_MESSAGE = "error message";
-
-    private static final String DATAEXTRACT_STATUS = "/api/products/v1/dataextract/status/05";
 
     @Mock
     DataExtractStatus dataExtractStatus;
@@ -83,7 +78,7 @@ public class ResponseBuilderTest {
     }
 
     private void testOngoingResponseCreation(ExtractStatus extractStatus) {
-        DataExtractStatus dataExtractStatus = new DataExtractStatus(EXTRACT_NAME, CURRENT_TIME, extractStatus, DATAEXTRACT_STATUS);
+        DataExtractStatus dataExtractStatus = new DataExtractStatus(EXTRACT_NAME, CURRENT_TIME, extractStatus, TestConstant.DATAEXTRACT_FIRSTLIVE_URL);
 
         when(dataExtractTimeUtils.getExpectedTime(CURRENT_TIME)).thenReturn(EXPECTED_AT);
         when(jsonBlobManager.getSharedAccessSignatureUriWithPolicy()).thenReturn(SAS_TEST_URL);
@@ -97,7 +92,7 @@ public class ResponseBuilderTest {
 
     @Test
     public void createCompletedResponse() {
-        DataExtractStatus dataExtractStatus = new DataExtractStatus(EXTRACT_NAME, CREATED_AT, COMPLETED, DATAEXTRACT_STATUS);
+        DataExtractStatus dataExtractStatus = new DataExtractStatus(EXTRACT_NAME, CREATED_AT, COMPLETED, TestConstant.DATAEXTRACT_FIRSTLIVE_URL);
 
         when(dataExtractTimeUtils.getExpiryTime(CREATED_AT)).thenReturn(EXPIRES_AT);
         when(jsonBlobManager.getSharedAccessSignatureUriWithPolicy()).thenReturn(SAS_TEST_URL);
@@ -111,7 +106,7 @@ public class ResponseBuilderTest {
 
     @Test(expected = NotImplementedException.class)
     public void createResponseNotImplementedForFailedStatus() {
-        DataExtractStatus dataExtractStatus = new DataExtractStatus(EXTRACT_NAME, CURRENT_TIME, FAILED, DATAEXTRACT_STATUS);
+        DataExtractStatus dataExtractStatus = new DataExtractStatus(EXTRACT_NAME, CURRENT_TIME, FAILED, TestConstant.DATAEXTRACT_FIRSTLIVE_URL);
 
         DataExtractResponse result = responseBuilder.createResponse(dataExtractStatus);
     }
@@ -137,34 +132,24 @@ public class ResponseBuilderTest {
     @Test
     public void selectStatusCodeForStarted() {
         when(dataExtractStatus.getExtractStatus()).thenReturn(STARTED);
-
-        HttpStatus statusCode = responseBuilder.selectStatusCode(dataExtractStatus);
-
-        assertEquals(HTTP_CODE_ACCEPTED, statusCode.value());
+        assertEquals(HttpStatus.ACCEPTED, responseBuilder.selectStatusCode(dataExtractStatus));
     }
 
     @Test
     public void selectStatusCodeForInProgress() {
         when(dataExtractStatus.getExtractStatus()).thenReturn(IN_PROGRESS);
-
-        HttpStatus statusCode = responseBuilder.selectStatusCode(dataExtractStatus);
-
-        assertEquals(HTTP_CODE_ACCEPTED, statusCode.value());
+        assertEquals(HttpStatus.ACCEPTED, responseBuilder.selectStatusCode(dataExtractStatus));
     }
 
     @Test
     public void selectStatusCodeForCompleted() {
         when(dataExtractStatus.getExtractStatus()).thenReturn(COMPLETED);
-
-        HttpStatus statusCode = responseBuilder.selectStatusCode(dataExtractStatus);
-
-        assertEquals(HTTP_CODE_CREATED, statusCode.value());
+        assertEquals(HttpStatus.CREATED, responseBuilder.selectStatusCode(dataExtractStatus));
     }
 
     @Test(expected = NotImplementedException.class)
     public void selectStatusCodeNotImplementedForFailedStatus() {
         when(dataExtractStatus.getExtractStatus()).thenReturn(FAILED);
-
         responseBuilder.selectStatusCode(dataExtractStatus);
     }
 

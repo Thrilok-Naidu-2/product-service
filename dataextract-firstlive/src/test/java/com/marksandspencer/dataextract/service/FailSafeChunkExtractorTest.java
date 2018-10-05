@@ -1,5 +1,6 @@
 package com.marksandspencer.dataextract.service;
 
+import com.marksandspencer.dataextract.helper.Constant;
 import com.marksandspencer.dataextract.helper.FailSafeProcessor;
 import com.marksandspencer.dataextract.helper.FailSafeTask;
 import org.junit.Test;
@@ -37,14 +38,14 @@ public class FailSafeChunkExtractorTest {
 	@Test
 	public void setExtractStatusRetryIfFails() {
 
-		failSafeChunkExtractor.extractChunkRetryIfFails(chunkRequest, chunksWithExtractFiles, "05");
+		failSafeChunkExtractor.extractChunkRetryIfFails(chunkRequest, chunksWithExtractFiles, Constant.PRODUCT_LIVE_STATUS);
 
 		ArgumentCaptor<FailSafeTask> argumentCaptor = ArgumentCaptor.forClass(FailSafeTask.class);
 		verify(failSafeProcessor).execTaskRetryIfFails(argumentCaptor.capture());
 		FailSafeTask failSafeTask = argumentCaptor.getValue();
 
 		failSafeTask.execute();
-		verify(chunkExtractor).extractChunk(chunkRequest, chunksWithExtractFiles, "05");
+		verify(chunkExtractor).extractChunk(chunkRequest, chunksWithExtractFiles, Constant.PRODUCT_LIVE_STATUS);
 
 		String warnMessage = failSafeTask.getWarnMessage();
 		assertTrue(isNotBlank(warnMessage));

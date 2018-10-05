@@ -7,7 +7,9 @@ import com.marksandspencer.dataextract.domain.response.DataExtractResponse;
 import com.marksandspencer.dataextract.domain.response.ErrorResponse;
 import com.marksandspencer.dataextract.domain.response.OngoingResponse;
 import com.marksandspencer.dataextract.domain.status.DataExtractStatus;
+import com.marksandspencer.dataextract.helper.Constant;
 import com.marksandspencer.dataextract.service.DataExtractService;
+import com.marksandspencer.dataextract.testutils.TestConstant;
 import org.junit.Before;
 import org.junit.Test;
 import org.junit.runner.RunWith;
@@ -48,9 +50,7 @@ public abstract class AbstractExtractControllerTest {
 
 	protected static final String TEST_EXCEPTION_MESSAGE = "TestException";
 
-	protected static final String STATUS = "05";
-
-	protected static final StatusEventRequest STATUS_EVENT_REQUEST = new StatusEventRequest(STATUS, "/api/products/v1/dataextract/status/05");
+	protected static final StatusEventRequest STATUS_EVENT_REQUEST = new StatusEventRequest(Constant.PRODUCT_LIVE_STATUS, TestConstant.DATAEXTRACT_FIRSTLIVE_URL);
 
 	protected static final OngoingResponse DUMMY_RESPONSE = new OngoingResponse(STARTED, SAS_TEST_URL, SAS_TEST_ZIP_URL, CURRENT_TIME, EXPECTED_AT);
 

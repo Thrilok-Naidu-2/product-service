@@ -11,12 +11,14 @@ import com.marksandspencer.dataextract.domain.status.ExtractStatus;
 import com.marksandspencer.dataextract.repository.DataExtractStatusRepository;
 import com.marksandspencer.dataextract.repository.StatusEventRepository;
 import com.marksandspencer.dataextract.testutils.StatusEventFactory;
+import com.marksandspencer.dataextract.testutils.TestConstant;
 import com.marksandspencer.utils.raml.RamlValidator;
 import io.restassured.RestAssured;
 import io.restassured.module.jsv.JsonSchemaValidator;
 import io.restassured.parsing.Parser;
 import io.restassured.response.Response;
 import io.restassured.response.ValidatableResponse;
+import org.apache.http.HttpStatus;
 import org.junit.After;
 import org.junit.Before;
 import org.junit.Test;
@@ -64,12 +66,6 @@ public abstract class AbstractStatusEventExtractAcceptanceTest {
 
     public static final String USAGE_MESSAGE = "The current test is designed to be run against an empty collection. Use in memory mongo OR a dedicated db instance with empty collection OR refactor the test.";
 
-    private static final int HTTP_CODE_OK = 200;
-
-    private static final int HTTP_CODE_CREATED = 201;
-
-    protected static final int HTTP_CODE_ACCEPTED = 202;
-
     protected static final String RESOURCE_URL_HEAD = "https://devdataextractblob.blob.core.windows.net";
 
     protected static final String STATUS_FIELD = "status";
@@ -101,8 +97,6 @@ public abstract class AbstractStatusEventExtractAcceptanceTest {
     private static final String RAML_FOLDER_PATH = "contract/raml-deref/";
 
     private static final String[] SCHEMA_EXTENSIONS = {"schema.json"};
-
-    protected static final String DATAEXTRACT_URL = "/api/products/v1/dataextract/status/05";
 
     @LocalServerPort
     protected int port;
@@ -170,7 +164,7 @@ public abstract class AbstractStatusEventExtractAcceptanceTest {
                 when()
                         .get(getPath())
                 .then()
-                        .statusCode(HTTP_CODE_ACCEPTED)
+                        .statusCode(HttpStatus.SC_ACCEPTED)
                         .body(JsonSchemaValidator.matchesJsonSchemaInClasspath(IN_PROGRESS_RESPONSE_SCHEMA_JSON))
                         .body(STATUS_FIELD, is(STARTED.name()))
                         .body(RESOURCE_URL_FIELD, startsWith(getResourceUrlHead()))
@@ -191,7 +185,7 @@ public abstract class AbstractStatusEventExtractAcceptanceTest {
                 when()
                         .get(getPath())
                 .then()
-                        .statusCode(HTTP_CODE_ACCEPTED)
+                        .statusCode(HttpStatus.SC_ACCEPTED)
                         .body(JsonSchemaValidator.matchesJsonSchemaInClasspath(IN_PROGRESS_RESPONSE_SCHEMA_JSON))
                         .body(STATUS_FIELD, is(ExtractStatus.IN_PROGRESS.name()))
                         .body(RESOURCE_URL_FIELD, startsWith(getResourceUrlHead()))
@@ -227,7 +221,7 @@ public abstract class AbstractStatusEventExtractAcceptanceTest {
                 when()
                     .get(sasUri)
                 .then()
-                    .statusCode(HTTP_CODE_OK)
+                    .statusCode(HttpStatus.SC_OK)
                     .body(JsonSchemaValidator.matchesJsonSchemaInClasspath(EXTRACT_CONTENT_SCHEMA_JSON));
 
         ProductStatusEvent[] products =
@@ -256,7 +250,7 @@ public abstract class AbstractStatusEventExtractAcceptanceTest {
                 when()
                         .get(sasZippedUri)
                         .then()
-                        .statusCode(HTTP_CODE_OK)
+                        .statusCode(HttpStatus.SC_OK)
                         .extract()
                         .response();
 
@@ -298,7 +292,7 @@ public abstract class AbstractStatusEventExtractAcceptanceTest {
                 when()
                         .get(getPath())
                 .then()
-                        .statusCode(HTTP_CODE_CREATED)
+                        .statusCode(HttpStatus.SC_CREATED)
                         .body(JsonSchemaValidator.matchesJsonSchemaInClasspath(COMPLETED_RESPONSE_SCHEMA_JSON))
                         .body(STATUS_FIELD, is(COMPLETED.name()))
                         .body(RESOURCE_URL_FIELD, startsWith(getResourceUrlHead()))
@@ -381,19 +375,19 @@ public abstract class AbstractStatusEventExtractAcceptanceTest {
     private void givenExtractExpired() {
         ensureStatusEmpty();
 
-        DataExtractStatus dataExtractStatus  = new DataExtractStatus(getExtractName(), getTimeOutsideInterval(), COMPLETED, DATAEXTRACT_URL);
+        DataExtractStatus dataExtractStatus  = new DataExtractStatus(getExtractName(), getTimeOutsideInterval(), COMPLETED, TestConstant.DATAEXTRACT_FIRSTLIVE_URL);
         dataExtractStatusRepository.save(dataExtractStatus);
     }
 
     private void givenExtractStarted() {
         ensureStatusEmpty();
 
-        DataExtractStatus dataExtractStatus  = new DataExtractStatus(getExtractName(), getCurrentTime(), STARTED, DATAEXTRACT_URL);
+        DataExtractStatus dataExtractStatus  = new DataExtractStatus(getExtractName(), getCurrentTime(), STARTED, TestConstant.DATAEXTRACT_FIRSTLIVE_URL);
         dataExtractStatusRepository.save(dataExtractStatus);
     }
 
     private void ensureStatusEmpty() {
-        DataExtractStatus dataExtractStatus  = dataExtractStatusRepository.findByExtractNameAndExtractUrl(getExtractName(), DATAEXTRACT_URL);
+        DataExtractStatus dataExtractStatus  = dataExtractStatusRepository.findByExtractNameAndExtractUrl(getExtractName(), TestConstant.DATAEXTRACT_FIRSTLIVE_URL);
         if (dataExtractStatus != null) {
             dataExtractStatusRepository.delete(dataExtractStatus.getId());
         }

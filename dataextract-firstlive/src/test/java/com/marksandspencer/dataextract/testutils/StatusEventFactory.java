@@ -2,6 +2,7 @@ package com.marksandspencer.dataextract.testutils;
 
 import com.marksandspencer.dataextract.domain.ProductStatusEvent;
 import com.marksandspencer.dataextract.domain.Version;
+import com.marksandspencer.dataextract.helper.Constant;
 
 import java.time.Instant;
 import java.util.ArrayList;
@@ -15,8 +16,6 @@ public class StatusEventFactory {
 	private static final String DEFAULT_PRODUCT_ID = "1234";
 
 	private static final String DEFAULT_EVENT_ID = "6899b2ec-c436-4ab7-98fe-b26781c67306";
-
-	private static final String STATUS = "05";
 
 	public static List<ProductStatusEvent> getProductsList() {
 		final List<ProductStatusEvent> list = new ArrayList<>();
@@ -32,7 +31,7 @@ public class StatusEventFactory {
 	private static ProductStatusEvent getProduct(final String productId, final String eventId) {
 		final ProductStatusEvent product = new ProductStatusEvent();
 		product.setProductId(productId);
-		product.setStatus(STATUS);
+		product.setStatus(Constant.PRODUCT_LIVE_STATUS);
 		product.setAssortmentListType("Outlet");
 		product.setStatusActiveDate(Instant.now());
 		product.setProductId(eventId);

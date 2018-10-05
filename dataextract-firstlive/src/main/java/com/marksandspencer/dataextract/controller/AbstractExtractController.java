@@ -3,6 +3,7 @@ package com.marksandspencer.dataextract.controller;
 import com.marksandspencer.dataextract.domain.StatusEventRequest;
 import com.marksandspencer.dataextract.domain.response.DataExtractResponse;
 import com.marksandspencer.dataextract.domain.status.DataExtractStatus;
+import com.marksandspencer.dataextract.helper.Constant;
 import com.marksandspencer.dataextract.service.DataExtractService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -28,8 +29,8 @@ public abstract class AbstractExtractController {
         this.responseBuilder = responseBuilder;
     }
 
-    protected ResponseEntity<DataExtractResponse> getDataExtract(final String status, final HttpServletRequest request)  {
-        final StatusEventRequest statusEventRequest = new StatusEventRequest(status, getRequestUrl(request));
+    protected ResponseEntity<DataExtractResponse> getDataExtract(final HttpServletRequest request)  {
+        final StatusEventRequest statusEventRequest = new StatusEventRequest(Constant.PRODUCT_LIVE_STATUS, getRequestUrl(request));
         DataExtractStatus dataExtractStatus = dataExtractService.extractDataByStatus(statusEventRequest);
         DataExtractResponse response = responseBuilder.createResponse(dataExtractStatus);
         HttpStatus statusCode = responseBuilder.selectStatusCode(dataExtractStatus);

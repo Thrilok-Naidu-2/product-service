@@ -2,7 +2,9 @@ package com.marksandspencer.dataextract.service;
 
 import com.marksandspencer.dataextract.domain.StatusEventRequest;
 import com.marksandspencer.dataextract.domain.status.DataExtractStatus;
+import com.marksandspencer.dataextract.helper.Constant;
 import com.marksandspencer.dataextract.service.impl.DataExtractServiceImpl;
+import com.marksandspencer.dataextract.testutils.TestConstant;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.mockito.InOrder;
@@ -25,10 +27,6 @@ import static org.mockito.Mockito.when;
 @RunWith(MockitoJUnitRunner.class)
 public class DataExtractServiceTest {
 
-    public static final String STATUS = "05";
-
-    private static final String DATAEXTRACT_STATUS_URL = "/api/products/v1/dataextract/status/05";
-
     @Mock
     private DataExtractStatus dataExtractStatus;
 
@@ -44,18 +42,18 @@ public class DataExtractServiceTest {
     @InjectMocks
     private DataExtractServiceImpl dataExtractService;
 
-    protected static final StatusEventRequest STATUS_EVENT_REQUEST = new StatusEventRequest(STATUS, DATAEXTRACT_STATUS_URL);
+    protected static final StatusEventRequest STATUS_EVENT_REQUEST = new StatusEventRequest(Constant.PRODUCT_LIVE_STATUS, TestConstant.DATAEXTRACT_FIRSTLIVE_URL);
 
     @Test
     public void shouldStartNewExtractIfNeedNewExtract() throws IOException {
-        when(statusHelper.getDataExtractStatusByRequestUrl(DATAEXTRACT_STATUS_URL)).thenReturn(dataExtractStatus);
+        when(statusHelper.getDataExtractStatusByRequestUrl(TestConstant.DATAEXTRACT_FIRSTLIVE_URL)).thenReturn(dataExtractStatus);
         when(statusHelper.needNewExtract(dataExtractStatus)).thenReturn(true);
-        when(statusHelper.setExtractionStatusByUrl(STARTED, DATAEXTRACT_STATUS_URL)).thenReturn(newDataExtractStatus);
+        when(statusHelper.setExtractionStatusByUrl(STARTED, TestConstant.DATAEXTRACT_FIRSTLIVE_URL)).thenReturn(newDataExtractStatus);
 
         final DataExtractStatus returnedStatus = dataExtractService.extractDataByStatus(STATUS_EVENT_REQUEST);
 
         final InOrder inOrder = inOrder(statusHelper, asyncExtractor);
-        inOrder.verify(statusHelper).setExtractionStatusByUrl(STARTED, DATAEXTRACT_STATUS_URL);
+        inOrder.verify(statusHelper).setExtractionStatusByUrl(STARTED, TestConstant.DATAEXTRACT_FIRSTLIVE_URL);
         inOrder.verify(asyncExtractor).startDataExtractAsync(STATUS_EVENT_REQUEST);
 
         assertEquals(newDataExtractStatus, returnedStatus);
@@ -63,10 +61,10 @@ public class DataExtractServiceTest {
 
     @Test
     public void shouldNotStartNewExtractIfDoesNotNeedNewExtract() throws IOException {
-        final DataExtractStatus status = new DataExtractStatus("extractName", Instant.now(), COMPLETED, DATAEXTRACT_STATUS_URL);
+        final DataExtractStatus status = new DataExtractStatus("extractName", Instant.now(), COMPLETED, TestConstant.DATAEXTRACT_FIRSTLIVE_URL);
         final DataExtractStatus expectedStatus = cloneStatus(status);
 
-        when(statusHelper.getDataExtractStatusByRequestUrl(DATAEXTRACT_STATUS_URL)).thenReturn(status);
+        when(statusHelper.getDataExtractStatusByRequestUrl(TestConstant.DATAEXTRACT_FIRSTLIVE_URL)).thenReturn(status);
         when(statusHelper.needNewExtract(status)).thenReturn(false);
         when(statusHelper.isDataExtractionRunning(status)).thenReturn(false);
 
@@ -80,11 +78,11 @@ public class DataExtractServiceTest {
 
     @Test
     public void shouldSetStatusToInProgressIfExtractAlreadyRunning() throws IOException {
-        final DataExtractStatus status = new DataExtractStatus("extractName", Instant.now(), STARTED, DATAEXTRACT_STATUS_URL);
+        final DataExtractStatus status = new DataExtractStatus("extractName", Instant.now(), STARTED, TestConstant.DATAEXTRACT_FIRSTLIVE_URL);
         final DataExtractStatus expectedStatus = cloneStatus(status);
         expectedStatus.setExtractStatus(IN_PROGRESS);
 
-        when(statusHelper.getDataExtractStatusByRequestUrl(DATAEXTRACT_STATUS_URL)).thenReturn(status);
+        when(statusHelper.getDataExtractStatusByRequestUrl(TestConstant.DATAEXTRACT_FIRSTLIVE_URL)).thenReturn(status);
         when(statusHelper.needNewExtract(status)).thenReturn(false);
         when(statusHelper.isDataExtractionRunning(status)).thenReturn(true);
 

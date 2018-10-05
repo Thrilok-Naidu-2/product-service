@@ -1,6 +1,7 @@
 package com.marksandspencer.dataextract.service;
 
 import com.marksandspencer.dataextract.exception.RuntimeExceptionWrapper;
+import com.marksandspencer.dataextract.helper.Constant;
 import com.marksandspencer.dataextract.helper.DataExtractUtils;
 import com.marksandspencer.dataextract.repository.DataExtractQueries;
 import org.junit.Test;
@@ -22,8 +23,6 @@ import static org.mockito.Mockito.when;
 public class ChunkExtractorTest {
 
 	private static final String JSON_EXTRACT_FILE_PATH = "JSON_EXTRACT_FILE_PATH";
-
-	private static final String STATUS = "05";
 
 	@Mock
 	private DataExtractQueries<String> dataExtractQueries;
@@ -47,11 +46,11 @@ public class ChunkExtractorTest {
 
 	@Test
 	public void extractChunk_success() throws IOException {
-		when(dataExtractQueries.findAll(chunkRequest, STATUS)).thenReturn(dataChunk);
+		when(dataExtractQueries.findAll(chunkRequest, Constant.PRODUCT_LIVE_STATUS)).thenReturn(dataChunk);
 		when(dataChunk.getContent()).thenReturn(dataList);
 		when(dataExtractUtils.createJsonFile(dataList)).thenReturn(JSON_EXTRACT_FILE_PATH);
 
-		chunkExtractor.extractChunk(chunkRequest, chunksWithExtractFiles, STATUS);
+		chunkExtractor.extractChunk(chunkRequest, chunksWithExtractFiles, Constant.PRODUCT_LIVE_STATUS);
 
 		assertEquals(1, chunksWithExtractFiles.size());
 		assertEquals(JSON_EXTRACT_FILE_PATH, chunksWithExtractFiles.get(chunkRequest));
@@ -59,11 +58,11 @@ public class ChunkExtractorTest {
 
 	@Test(expected = RuntimeExceptionWrapper.class)
 	public void extractChunk_throwsRuntimeExceptionForCheckedExceptions() throws IOException {
-		when(dataExtractQueries.findAll(chunkRequest, STATUS)).thenReturn(dataChunk);
+		when(dataExtractQueries.findAll(chunkRequest, Constant.PRODUCT_LIVE_STATUS)).thenReturn(dataChunk);
 		when(dataChunk.getContent()).thenReturn(dataList);
 		when(dataExtractUtils.createJsonFile(dataList)).thenThrow(new IOException("Test"));
 
-		chunkExtractor.extractChunk(chunkRequest, chunksWithExtractFiles, STATUS);
+		chunkExtractor.extractChunk(chunkRequest, chunksWithExtractFiles, Constant.PRODUCT_LIVE_STATUS);
 	}
 
 }
