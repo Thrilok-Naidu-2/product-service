@@ -6,10 +6,10 @@ plugins {
 mainClassName = "com.marksandspencer.dataextract.Application"
 
 jar {
-    baseName = 'product-dataextract-status-event-service'
+    baseName = 'product-dataextract-firstlive-service'
     version = project.hasProperty("projVersion") ? project["projVersion"] : "1.0.0"
     manifest {
-        attributes 'Implementation-Title': 'Product-DataExtract-Status-Event-Service',
+        attributes 'Implementation-Title': 'Product-DataExtract-FirstLive',
                 'Implementation-Version': version
     }
 }
