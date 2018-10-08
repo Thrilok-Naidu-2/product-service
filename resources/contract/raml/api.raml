@@ -414,13 +414,18 @@ traits: !include common/common-traits.yaml
       post:
         displayName: POST_product_details_hierarchy_level_8_listings
         description: |
-          should return product according to the grouping specified
-          or should return basic product list
           Post a list of hierarchy level 8 values to get a list of product listings back.
+          If grouping parameter is given then we get a list of product grouped according to the given hierarchy level 8 values and the grouping given.
+          When grouping is specified the content-type in the response header changes based on the grouping and corresponding schema is returned.
+          If grouping is not specified listing schema is returned with default content-type
           With optional filters available.
         securedBy: basic
         is: [with-common-error-responses-json, with-paging]
         queryParameters:
+          hierarchyLevel8Values:
+            displayName: attribute to filter by
+            description: used to filter the products based on the value given.
+            example: F8-F321175
           grouping:
             displayName: attribute to group by
             description: grouping can be done as strokeNumber or colourCode or parentProductId and a combination of strokeNumber,colourCode only.(Grouping does not support paging)
