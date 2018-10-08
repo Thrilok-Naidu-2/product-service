@@ -262,4 +262,5 @@ configure(subprojects.findAll {it.name in ["webservice","webservice-meta","datae
     derefSchema.dependsOn npmInstall
     acceptanceTest.dependsOn derefSchema
     acceptanceTest.finalizedBy(cleanDerefFiles)
+    jar.dependsOn derefSchema
 }
