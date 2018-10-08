@@ -115,7 +115,7 @@
 			}
 		},
 		"strokeNumber": {
-			"description": "A stroke number is a group of productGroups that may change in restructures. This can be changed by the business and is only unique be dept. It is managed in SAP and therefore taken from I0016/ArticleHeader/Article/Stroke",
+			"description": "A stroke number is a group of productGroups that may change in restructures. This can be changed by the business and is only unique be dept. It is managed in SAP and therefore taken from I0016/ArticleHeader/Article/Stroke; except when the creationstatus is null, then taken from I0568/ArticleHeader/Article/Stroke",
 			"type": "string"
 		},
 		"parentId": {
@@ -196,9 +196,11 @@
 		},
 		"season": {
 			"description": "Indication of the season, in which the trade item is available  for productGroupId",
-			"type": "object",
-			"properties": {
-				"season": {
+			"type": "array",
+			"items": {
+				"type": "object",
+				"properties": {
+					"season": {
 					"description": "identifies the season in the C&H Merchandising Planning calendar. Mapping  for C&H is I0568 ArticleHeader/Article/Season/Season",
 					"type": "string",
 					"enum": [
@@ -382,6 +384,8 @@
 				"year",
 				"flowLineInd"
 			]
+				
+			}
 		},
 		"status": {
 			"description": "Defines the state in the lifecycle of a product. This is also used to identify if the product can be bought and can be date driven. Mapping I0016/ArticleHeader/Article/CreationStatus for productGroupId",
@@ -398,7 +402,22 @@
 				"NotDefined"
 			]
 		},
-		"customsDutyPrefInd\t": {
+		"plmStatus": {
+			"description": "Defines the state in the lifecycle of a product in development. Mapping I0568/ArticleHeader/Article/CreationStatus for productGroupId",
+			"type": "string",
+			"enum": [
+				"01",
+				"02",
+				"03",
+				"04",
+				"05",
+				"06",
+				"07",
+				"08",
+				"NotDefined"
+			]
+		},
+		"customsDutyPrefInd": {
 			"description": "Customs Duty Preferential Status from the combination of Finished Good Country of Origin & Fabric CoO. For C&H I0568 ArticleHeader/Article/CustomsDutyPrefInd for productGroupId. True is  set when value = Y (i.e. yes)",
 			"type": "boolean"
 		},
@@ -427,7 +446,7 @@
 					"type": "string"
 				},
 				"primarySizeDesc": {
-					"description": "This is the primary size description of the article.  Mapping IF productCategory = singleArticle AND Assortment Type = (A or C) then set to '1SIZE', ELSEIF I0022/Z1MD_W1RFNOD/Z1MD_W1RFOBJ/Z1MD_W1RFOBJT/OBJ_DESC, where language is english, Z1MD_CABNM/CHARTYP =1, Z1MD_W1RFNOD/NODE_NAME = I0016/article/PrimSizeRange and Z1MD_W1RFNOD/NODE_LEVEL = 02, I0022/Z1MD_W1RFNOD/Z1MD_W1RFOBJ/CSTFLD03 (last 2 chars due to I0016 CDF defn) = PrimSizeIndex",
+					"description": "This is the primary size description of the article.  Mapping IF productCategory = singleArticle AND Assortment Type = (A or C) then set to '1SIZE', ELSEIF I0022/Z1MD_W1RFNOD/Z1MD_W1RFOBJ/Z1MD_W1RFOBJT/OBJ_DESC, where language is english, Z1MD_CABNM/CHARTYP =1, Z1MD_W1RFNOD/NODE_NAME = I0568/article/PrimSizeRange and Z1MD_W1RFNOD/NODE_LEVEL = 02, I0022/Z1MD_W1RFNOD/Z1MD_W1RFOBJ/CSTFLD03 (last 2 chars due to I0016 CDF defn) = PrimSizeIndex",
 					"type": "string"
 				},
 				"primaryRangeCode": {
@@ -439,7 +458,7 @@
 					"type": "string"
 				},
 				"secondarySizeDesc": {
-					"description": "This is the secondary size description of the article. Tactical Mapping I0016/ArticleHeader/Article/SecSizeDesc. Strategic Mapping I0022/Z1MD_W1RFNOD/Z1MD_W1RFOBJ/Z1MD_W1RFOBJT/OBJ_DESC, where language is english, Z1MD_CABNM/CHARTYP =2, Z1MD_W1RFNOD/NODE_NAME  = I0016/article/SecSizeRange and Z1MD_W1RFNOD/NODE_LEVEL = 02, I0022/Z1MD_W1RFNOD/Z1MD_W1RFOBJ/CSTFLD03 (last 2 chars due to I0016 CDF defn) = SecSizeIndex",
+					"description": "This is the secondary size description of the article. Mapping I0022/Z1MD_W1RFNOD/Z1MD_W1RFOBJ/Z1MD_W1RFOBJT/OBJ_DESC, where language is english, Z1MD_CABNM/CHARTYP =2, Z1MD_W1RFNOD/NODE_NAME  = I0568/article/SecSizeRange and Z1MD_W1RFNOD/NODE_LEVEL = 02, I0022/Z1MD_W1RFNOD/Z1MD_W1RFOBJ/CSTFLD03 (last 2 chars due to I0016 CDF defn) = SecSizeIndex",
 					"type": "string"
 				},
 				"secondaryRangeCode": {
@@ -501,6 +520,7 @@
 		"type",
 		"hierarchies",
 		"descriptions",
+		"plmStatus",
 		"baseTradeItemFormat",
 		"assortmentListType"
 	]
