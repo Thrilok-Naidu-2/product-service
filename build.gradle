@@ -206,7 +206,7 @@ configure(subprojects.findAll {it.name in ["extractor","extractor-data-integrity
         }
 }
 
-configure(subprojects.findAll {it.name in ["webservice","dataextract","dataextract-supplychain","dataextract-firstlive","webservice-firstlive"]}) {
+configure(subprojects.findAll {it.name in ["webservice","webservice-meta","dataextract","dataextract-supplychain","dataextract-firstlive","webservice-firstlive"]}) {
     apply plugin: "com.moowork.node"
 
     dependencies {
