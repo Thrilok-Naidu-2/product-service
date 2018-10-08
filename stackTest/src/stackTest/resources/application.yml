@@ -49,7 +49,7 @@ spring:
       username: botman
       database: stage-es-0001
       authentication-database: admin
-      collectionName: Product_v3_07
+      collectionName: Product_v3_10
 product:
   endpoint: http://product-service-stage.dev.platform.mnscorp.net
 mq:
