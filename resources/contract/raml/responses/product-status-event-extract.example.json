@@ -3,7 +3,7 @@
     "productId": "000000000010008565",
     "status": "05",
     "assortmentListType" : "Outlet",
-    "lastUpdatedSource": "2001-05-03T18:24:22Z",
+    "statusActiveDate": "2001-05-03T18:24:22Z",
     "version": [
       {
         "version": 1,
@@ -23,15 +23,13 @@
           "upc" : ["12351234"]
         }
       }
-    ],
-    "eventDate": "2001-05-14T18:24:22Z",
-    "eventId": "b6c3cf48-9f6f-4563-8386-eb1a98b32ce3"
+    ]
   },
   {
     "productId": "000000000010009125",
     "status": "05",
-    "assortmentListType" : "Foods",
-    "lastUpdatedSource": "2001-05-14T18:24:22Z",
+    "assortmentListType" : "ClothingAndHome",
+    "statusActiveDate": "2001-05-14T18:24:22Z",
     "version" : [
       {
         "version" : 0,
@@ -42,9 +40,7 @@
           "upc" : ["12351234"]
         }
       }
-    ],
-    "eventDate": "2001-05-14T18:24:22Z",
-    "eventId": "6899b2ec-c436-4ab7-98fe-b26781c67306"
+    ]
   }
 
 ]

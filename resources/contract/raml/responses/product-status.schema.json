@@ -1,0 +1,59 @@
+{
+  "$schema": "http://json-schema.org/draft-06/schema#",
+  "definitions": {
+    "product": {
+      "definitions": {
+        "version": {
+          "description": "defines consumable product dimensions, barcode and packaging",
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/product/definitions/verObj"
+          }
+        },
+        "verObj": {
+          "type": "object",
+          "properties": {
+            "version": {
+              "$ref": "../responses/product.schema.json#/definitions/product/definitions/versionId"
+            },
+            "barcodes": {
+              "$ref": "../responses/product.schema.json#/definitions/product/definitions/barcodesList"
+            }
+          },
+          "required": [
+            "version"
+          ]
+        }
+      }
+    }
+  },
+  "properties": {
+    "product": {
+      "type": "object",
+      "properties": {
+        "productId": {
+          "$ref": "../responses/product.schema.json#/definitions/product/definitions/productId"
+        },
+        "statusActiveDate": {
+          "$ref": "../responses/product.schema.json#/definitions/product/definitions/lastUpdatedSource"
+        },
+        "assortmentListType": {
+          "$ref": "../responses/product.schema.json#/definitions/product/definitions/assortmentListType"
+        },
+        "status": {
+          "$ref": "../responses/product.schema.json#/definitions/product/definitions/status"
+        },
+        "version": {
+          "$ref": "#/definitions/product/definitions/version"
+        }
+      },
+      "required": [
+        "productId",
+        "statusActiveDate",
+        "assortmentListType",
+        "status"
+      ]
+    }
+  },
+  "type": "object"
+}

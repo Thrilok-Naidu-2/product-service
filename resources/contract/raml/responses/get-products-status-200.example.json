@@ -1,0 +1,56 @@
+{
+  "products": [
+    {
+      "productId": "1234",
+      "status" : "05",
+      "assortmentListType" : "Outlet",
+      "statusActiveDate" : "2011-02-17T00:00:00.000Z",
+      "version": [
+        {
+          "version": 1,
+          "barcodes": {
+            "shortCode" : ["12345"],
+            "ean13" : ["1234512345123"],
+            "ean8" : ["12345678"],
+            "upc" : ["12351234"]
+          }
+        },
+        {
+          "version": 2,
+          "barcodes": {
+            "shortCode" : ["12345"],
+            "ean13" : ["1234512345123"],
+            "ean8" : ["12345678"],
+            "upc" : ["12351234"]
+          }
+        }
+      ]
+    },
+    {
+      "productId": "5123",
+      "status" : "05",
+      "assortmentListType" : "Outlet",
+      "statusActiveDate" : "2011-02-17T00:00:00.000Z",
+      "version": [
+        {
+          "version": 1,
+          "barcodes": {
+            "shortCode" : ["12345"],
+            "ean13" : ["1234512345123"],
+            "ean8" : ["12345678"],
+            "upc" : ["07163975"]
+          }
+        },
+        {
+          "version": 2,
+          "barcodes": {
+            "shortCode" : ["12345"],
+            "ean13" : ["1234512345123"],
+            "ean8" : ["12345678"],
+            "upc" : ["07163976"]
+          }
+        }
+      ]
+    }
+  ]
+}

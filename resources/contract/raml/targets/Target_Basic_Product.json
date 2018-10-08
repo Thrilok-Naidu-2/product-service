@@ -396,7 +396,7 @@
 					"multipleOf": 0.1
 				},
 				"numberOfServings": {
-					"description": "This is the number of portions that this consumable product contains. Where I0016/ArticleHeader/Article/UoM/UoM equals POR, map the value of (UoMToBaseUoMNumerator divided by UoMToBaseUoMDenominator within the same segment)",
+					"description": "This is the number of portions that this consumable product contains. Where I0016/ArticleHeader/Article/UoM/UoM equals POR, map the value of (UoMToBaseUoMDenominator divided by UoMToBaseUoMNumerator  within the same segment)",
 					"type": "number"
 				}
 			}
@@ -488,15 +488,25 @@
 			}
 		},
 		"version": {
-			"description": "defines consumable product dimensions, barcode and packaging - where UOM.UoM = Article.BaseUoM",
+			"description": "defines consumable product dimensions, barcode and packaging - where UOM.UoM = Article.BaseUoM. Multiple versions are only used for food based on the element FoodsUnitWeight, where country is UK (site Z102). Only the drainedWeight and unitNetWeight differs bewteen versions",
 			"type": "array",
 			"items": {
 				"type": "object",
 				"properties": {
 					"version": {
-						"description": "Defines version of the consumable product incase multiple versions are available. default production version is 0",
+						"description": "Defines version of the consumable product incase multiple versions are available. default production version is 0. to get a unique number for food - convert repStartDate to an integer",
 						"type": "number",
 						"default": 0
+					},
+					"repStartDate": {
+						"description": "Start date from which this version is valid for ordering and replenishment, if there are more than a single version. Mapped from I0016/Article/FoodsUnitWeight/StartDate where site = Z102",
+						"type": "string",
+						"pattern": "^[0-9]{4}-[0-1][0-9]-[0-3][0-9]"
+					},
+					"repEndDate": {
+						"description": "End date until this version is valid for ordering and replenishment, if there are more than a single version. Mapped from I0016/Article/FoodsUnitWeight/EndDate with the date range where site = Z102",
+						"type": "string",
+						"pattern": "^[0-9]{4}-[0-1][0-9]-[0-3][0-9]"
 					},
 					"depth": {
 						"description": "The depth of a given product. This is used to determine how products are to be displayed. Mapped from I0016/ArticleHeader/Article/UoM/Length, where UOM.UoM = Article.BaseUoM",
@@ -534,13 +544,13 @@
 						"maxLength": 15
 					},
 					"unitNetWeight": {
-						"description": "Used to identify the net weight of the trade item. Net weight excludes any packaging materials - This can be the weight of a product including the fluid use to preserve it - e.g. the vinegar and onions in pickled onions. 0016/Article/FoodsUnitWeight/UnitNetWeight with the date range covering the current date",
+						"description": "Used to identify the net weight of the trade item. Net weight excludes any packaging materials - This can be the weight of a product including the fluid use to preserve it - e.g. the vinegar and onions in pickled onions. 0016/Article/FoodsUnitWeight/UnitNetWeight with the date range covering the date",
 						"type": "integer",
 						"minimum": 0,
 						"maximum": 99999
 					},
 					"drainedWeight": {
-						"description": "The weight of the trade item when drained of its liquid. For example 225 grm, Jar of pickles in vinegar. Applies to defined bricks of GCI Global trade item Classification - Mainly food trade item. Has to be associated with a valid UoM. Mapped from I0016/Article/FoodsUnitWeight/PackNetContent with the date range covering the current date",
+						"description": "The weight of the trade item when drained of its liquid. For example 225 grm, Jar of pickles in vinegar. Applies to defined bricks of GCI Global trade item Classification - Mainly food trade item. Has to be associated with a valid UoM. Mapped from I0016/Article/FoodsUnitWeight/PackNetContent with the date range covering the date",
 						"type": "integer",
 						"minimum": 0,
 						"maximum": 99999
