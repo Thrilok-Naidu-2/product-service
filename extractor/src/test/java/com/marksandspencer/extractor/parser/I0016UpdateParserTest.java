@@ -1396,6 +1396,11 @@ public class I0016UpdateParserTest {
 		resultProductList = i0016UpdateParser.parseMessage(i0016Message);
 		assertNull("Number of servings is not null", resultProductList.get(0).getConsumerInformation().getNumberOfServings());
 
+		i0016Message = I0016MessageCreator.createBareMinimumI0016MessageWithNumberOfServing(" num ", " den ");
+		i0016Message.getPayload().getArticleHeader().getArticles().get(0).setAlcoholPercentage(ONE_AS_STRING);
+		resultProductList = i0016UpdateParser.parseMessage(i0016Message);
+		assertNull("Number of servings is not null", resultProductList.get(0).getConsumerInformation().getNumberOfServings());
+
 		i0016Message = I0016MessageCreator.createBareMinimumI0016MessageWithNumberOfServing("  ", "  ");
 		i0016Message.getPayload().getArticleHeader().getArticles().get(0).setAlcoholPercentage(ONE_AS_STRING);
 

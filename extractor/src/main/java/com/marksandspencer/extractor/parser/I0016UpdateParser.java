@@ -468,7 +468,7 @@ public class I0016UpdateParser {
                         double baseUoMNumerator = convertToDouble(trimField(uom.getUomToBaseUoMNumerator()));
                         double baseUoMDenominator = convertToDouble(trimField(uom.getUoMToBaseUoMDenominator()));
 
-                        if (baseUoMNumerator != -1 && baseUoMDenominator != -1) {
+                        if (baseUoMNumerator != LoggingConstants.DOUBLE_NOT_DEFINED && baseUoMDenominator != LoggingConstants.DOUBLE_NOT_DEFINED) {
                             numberOfServings = roundToDecimalScale(baseUoMDenominator / baseUoMNumerator, 3);
                         }
 
