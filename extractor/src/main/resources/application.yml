@@ -140,8 +140,8 @@ spring:
       username: botman
       database: dev-es-0001
       authentication-database: admin
-      collectionName: Product_v3_03_Events_Test_3_Rerun
-      productDeletedCollectionName: ProductDeleted_01_Events_Test_3_Rerun
+      collectionName: Product_v4
+      productDeletedCollectionName: ProductDeleted_v4
 
 security:
   azureConn: true
@@ -150,7 +150,7 @@ kafka:
   bootstrap-server: dev-eun-kafka-pip-0001.northeurope.cloudapp.azure.com:9092, dev-eun-kafka-pip-0002.northeurope.cloudapp.azure.com:9092, dev-eun-kafka-pip-0003.northeurope.cloudapp.azure.com:9092
   timeout: 10000
   topic: I0016_dev
-  group: dev_productextractor_10_events_test_rerun_new_12
+  group: dev_productextractor_11
   concurrency: 2
   handler:
     baseProductUrl: product-service.dev.platform.mnscorp.net
