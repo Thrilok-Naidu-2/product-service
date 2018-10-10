@@ -58,6 +58,7 @@ public class ProductUpdateHandler {
 
 	protected void processProduct(final Product product) {
 		MDC.put(ProductLoggingConstants.LOGGING_FIELD_PRODUCTID, product.getProductId());
+		MDC.put(ProductLoggingConstants.LOGGING_FIELD_ASSORTMENTLISTTYPE, product.getAssortmentListType().toString());
 		try {
 
 			/** If  any product is moved to Deleted collection by Deletion Handler due to Status 08 or UPC removed and if we
@@ -78,6 +79,7 @@ public class ProductUpdateHandler {
 			}
 		} finally {
 			MDC.remove(ProductLoggingConstants.LOGGING_FIELD_PRODUCTID);
+			MDC.remove(ProductLoggingConstants.LOGGING_FIELD_ASSORTMENTLISTTYPE);
 		}
 	}
 

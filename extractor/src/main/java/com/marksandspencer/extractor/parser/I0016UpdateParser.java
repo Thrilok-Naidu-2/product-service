@@ -6,6 +6,8 @@ import com.marksandspencer.extractor.domain.persistence.BillOfMaterial;
 import com.marksandspencer.extractor.domain.persistence.Colour;
 import com.marksandspencer.extractor.domain.persistence.ColourDescription;
 import com.marksandspencer.extractor.domain.persistence.Customs;
+import com.marksandspencer.extractor.domain.persistence.DeliveryData;
+import com.marksandspencer.extractor.domain.persistence.DeliveryMethodEnums;
 import com.marksandspencer.extractor.domain.persistence.FreshChilled;
 import com.marksandspencer.extractor.domain.persistence.Hierarchies;
 import com.marksandspencer.extractor.domain.persistence.LegacySize;
@@ -23,9 +25,6 @@ import com.marksandspencer.extractor.domain.persistence.StrokeDescription;
 import com.marksandspencer.extractor.domain.persistence.Supplier;
 import com.marksandspencer.extractor.domain.persistence.Tax;
 import com.marksandspencer.extractor.domain.persistence.Version;
-import com.marksandspencer.extractor.domain.persistence.DeliveryData;
-import com.marksandspencer.extractor.domain.persistence.DeliveryMethodEnums;
-
 import com.marksandspencer.extractor.enums.BomUnitQuantityEnum;
 import com.marksandspencer.extractor.logging.ProductLoggingConstants;
 import com.marksandspencer.extractor.service.ReferenceDataService;
@@ -40,6 +39,8 @@ import org.slf4j.MDC;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
+import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.util.ArrayList;
@@ -135,6 +136,7 @@ public class I0016UpdateParser {
             throw e;
         } finally {
             MDC.remove(ProductLoggingConstants.LOGGING_FIELD_PRODUCTID);
+            MDC.remove(ProductLoggingConstants.LOGGING_FIELD_ASSORTMENTLISTTYPE);
         }
     }
 
@@ -374,6 +376,7 @@ public class I0016UpdateParser {
         product.setParentProductId((String) commonUtils.requiredFieldConversion(articleHeader.getParentArticleNo(), "ParentArticleNo"));
         product.setProductType(parseProductType(articleHeader.getArticleType()));
         product.setAssortmentListType(ParserUtils.parseAssortmentListType(article.getAssortmentListType()));
+        MDC.put(ProductLoggingConstants.LOGGING_FIELD_ASSORTMENTLISTTYPE, product.getAssortmentListType().toString());
         product.setProductDescriptions(createProductDescriptions(article));
         product.setMerchandiseCat((String) commonUtils.requiredFieldConversion(articleHeader.getMerchandiseCat(), "MerchandiseCat"));
         product.setHierarchyLevel8((String) commonUtils.requiredFieldConversion(getHierarchyLevel8(article), "HierarchyLevel-08"));
@@ -446,7 +449,7 @@ public class I0016UpdateParser {
     private Product.ConsumerInformation createConsumerInformation(final I0016Message.Article article) {
         Product.ConsumerInformation consumerInformation = null;
         Double alcoholPercentage = isNotBlank(article.getAlcoholPercentage()) ? convertToDouble(trimField(article.getAlcoholPercentage())) : null;
-        Integer numberOfServings = parseNumberOfServings(article.getUomList());
+        Double numberOfServings = parseNumberOfServings(article.getUomList());
         if (alcoholPercentage != null || numberOfServings != null) {
             consumerInformation = new Product.ConsumerInformation();
             consumerInformation.setAlcoholPercentage(alcoholPercentage);
@@ -456,17 +459,17 @@ public class I0016UpdateParser {
         return consumerInformation;
     }
 
-    private Integer parseNumberOfServings(List<I0016Message.Uom> uomList) {
-        Integer numberOfServings = null;
+    private Double parseNumberOfServings(List<I0016Message.Uom> uomList) {
+        Double numberOfServings = null;
         if (uomList != null) {
             for (I0016Message.Uom uom : uomList) {
                 if (uom.getUomName() != null && trimField(uom.getUomName()).equalsIgnoreCase(ProductConstants.UoM_POR)) {
                     try {
-                        int baseUoMNumerator = convertToInteger(trimField(uom.getUomToBaseUoMNumerator()));
-                        int baseUoMDenominator = convertToInteger(trimField(uom.getUoMToBaseUoMDenominator()));
+                        double baseUoMNumerator = convertToDouble(trimField(uom.getUomToBaseUoMNumerator()));
+                        double baseUoMDenominator = convertToDouble(trimField(uom.getUoMToBaseUoMDenominator()));
 
-                        if (baseUoMNumerator != -1 && baseUoMDenominator != -1) {
-                            numberOfServings = baseUoMNumerator / baseUoMDenominator;
+                        if (baseUoMNumerator != LoggingConstants.DOUBLE_NOT_DEFINED && baseUoMDenominator != LoggingConstants.DOUBLE_NOT_DEFINED) {
+                            numberOfServings = roundToDecimalScale(baseUoMDenominator / baseUoMNumerator, 3);
                         }
 
                     } catch (Exception e) {
@@ -1311,6 +1314,9 @@ public class I0016UpdateParser {
         return legacyProductId;
     }
 
+    public double roundToDecimalScale(double value, int places) {
+        return new BigDecimal(value).setScale(places, RoundingMode.HALF_UP).doubleValue();
+    }
 
 }
 
