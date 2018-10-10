@@ -1376,11 +1376,11 @@ public class I0016UpdateParserTest {
 	@Test
 	public void shouldParseNumberOfServings() {
 
-		List<Product> resultProductList = i0016UpdateParser.parseMessage(I0016MessageCreator.createBareMinimumI0016MessageWithNumberOfServing("8", "2"));
-		assertEquals("Number of servings is not matching", "4", resultProductList.get(0).getConsumerInformation().getNumberOfServings().toString());
+		List<Product> resultProductList = i0016UpdateParser.parseMessage(I0016MessageCreator.createBareMinimumI0016MessageWithNumberOfServing("2", "8"));
+		assertEquals("Number of servings is not matching", "4.0", resultProductList.get(0).getConsumerInformation().getNumberOfServings().toString());
 
 		resultProductList = i0016UpdateParser.parseMessage(I0016MessageCreator.createBareMinimumI0016MessageWithNumberOfServing(" 9 ", " 3 "));
-		assertEquals("Number of servings is not matching", "3", resultProductList.get(0).getConsumerInformation().getNumberOfServings().toString());
+		assertEquals("Number of servings is not matching", "0.333", resultProductList.get(0).getConsumerInformation().getNumberOfServings().toString());
 	}
 
 	@Test
@@ -1389,6 +1389,11 @@ public class I0016UpdateParserTest {
 		i0016Message.getPayload().getArticleHeader().getArticles().get(0).setAlcoholPercentage(ONE_AS_STRING);
 		List<Product> resultProductList = i0016UpdateParser.parseMessage(i0016Message);
 
+		assertEquals("Number of servings is not matching", "0.0", resultProductList.get(0).getConsumerInformation().getNumberOfServings().toString());
+
+		i0016Message = I0016MessageCreator.createBareMinimumI0016MessageWithNumberOfServing(" 0 ", " 9 ");
+		i0016Message.getPayload().getArticleHeader().getArticles().get(0).setAlcoholPercentage(ONE_AS_STRING);
+		resultProductList = i0016UpdateParser.parseMessage(i0016Message);
 		assertNull("Number of servings is not null", resultProductList.get(0).getConsumerInformation().getNumberOfServings());
 
 		i0016Message = I0016MessageCreator.createBareMinimumI0016MessageWithNumberOfServing("  ", "  ");
@@ -1422,7 +1427,7 @@ public class I0016UpdateParserTest {
 		sapMessage = I0016MessageCreator.createBareMinimumI0016MessageWithNumberOfServing("8", "2");
 		resultProductList = i0016UpdateParser.parseMessage(sapMessage);
 		assertNull(resultProductList.get(0).getConsumerInformation().getAlcoholPercentage());
-		assertEquals( "4", resultProductList.get(0).getConsumerInformation().getNumberOfServings().toString());
+		assertEquals( "0.25", resultProductList.get(0).getConsumerInformation().getNumberOfServings().toString());
 
 	}
 

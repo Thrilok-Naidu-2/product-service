@@ -8,5 +8,7 @@ public class ProductLoggingConstants {
 
 	public static final String LOGGING_FIELD_PRODUCTID = "productId";
 
+	public static final String LOGGING_FIELD_ASSORTMENTLISTTYPE = "assortmentListType";
+
 	public static final String LOGGING_FIELD_PACKID = "packId";
 }
