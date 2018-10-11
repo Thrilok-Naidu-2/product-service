@@ -108,8 +108,8 @@ spring:
       username: botman
       database: stage-es-0001
       authentication-database: admin
-      collectionName: Product_v3_10
-      productDeletedCollectionName: ProductDeleted_03
+      collectionName: Product_v4
+      productDeletedCollectionName: ProductDeleted_04
 security:
   azureConn: true
 
@@ -118,7 +118,7 @@ kafka:
   bootstrap-server: dev-eun-kafka-pip-0001.northeurope.cloudapp.azure.com:9092, dev-eun-kafka-pip-0002.northeurope.cloudapp.azure.com:9092, dev-eun-kafka-pip-0003.northeurope.cloudapp.azure.com:9092
   timeout: 10000
   topic: I0016
-  group: stage_productextractor_17
+  group: stage_productextractor_18
   concurrency: 2
   handler:
     baseProductUrl: product-service-stage.dev.platform.mnscorp.net
@@ -140,8 +140,8 @@ spring:
       username: botman
       database: dev-es-0001
       authentication-database: admin
-      collectionName: Product_v5
-      productDeletedCollectionName: ProductDeleted_v5
+      collectionName: Product_v6
+      productDeletedCollectionName: ProductDeleted_v6
 
 security:
   azureConn: true
@@ -150,7 +150,7 @@ kafka:
   bootstrap-server: dev-eun-kafka-pip-0001.northeurope.cloudapp.azure.com:9092, dev-eun-kafka-pip-0002.northeurope.cloudapp.azure.com:9092, dev-eun-kafka-pip-0003.northeurope.cloudapp.azure.com:9092
   timeout: 10000
   topic: I0016_dev
-  group: dev_productextractor_12
+  group: dev_productextractor_13
   concurrency: 2
   handler:
     baseProductUrl: product-service.dev.platform.mnscorp.net
