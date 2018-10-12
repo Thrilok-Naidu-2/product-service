@@ -29,6 +29,7 @@ import java.util.Arrays;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.regex.PatternSyntaxException;
 
 import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInClasspath;
 import static io.restassured.module.mockmvc.RestAssuredMockMvc.given;
@@ -244,7 +245,9 @@ public class ProductControllerTest {
 
 	public static final String PRODUCT_ID1 = " \"productId\"";
 
-	public static final String TWO_PRODUCT_IDS_LIST_JSON = "{" + PRODUCT_ID1 + ": [\"1234\", \"5678\"]}";
+    private static final String INCORRECT_REGEX = "dummyRegex10???";
+
+    public static final String TWO_PRODUCT_IDS_LIST_JSON = "{" + PRODUCT_ID1 + ": [\"1234\", \"5678\"]}";
 
 	private final Product defaultProduct = ProductFactory.getProduct();
 
@@ -411,6 +414,33 @@ public class ProductControllerTest {
 				.statusCode(SC_OK)
 				.body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCTS_LISTING_PAGED_200_SCHEMA_JSON))
 				.body("products.listing.content.size()", equalTo(defaultProductList.getContent().size()));
+	}
+
+	@Test
+	public void shouldGet400ForSearchByParamValueRegexWithIncorrectSyntax() {
+		when(productService.searchProductsByParamValueRegex(eq(INCORRECT_REGEX), eq(INCORRECT_REGEX), eq(INCORRECT_REGEX), eq(INCORRECT_REGEX), eq(INCORRECT_REGEX), eq(INCORRECT_REGEX), eq(INCORRECT_REGEX), eq(INCORRECT_REGEX),
+				eq(INCORRECT_REGEX), eq(INCORRECT_REGEX), eq(pageRequest))).thenThrow(new PatternSyntaxException("Invalid character",INCORRECT_REGEX, 14 ));
+
+		given()
+				.accept(APPLICATION_JSON_VALUE)
+				.queryParam(PARAMETER_PRODUCT_ID, INCORRECT_REGEX)
+				.queryParam(PARAMETER_PRODUCT_DESCRIPTION, INCORRECT_REGEX)
+				.queryParam(PARAMETER_BARCODE, INCORRECT_REGEX)
+				.queryParam(PARAMETER_BARCODE_TYPE, INCORRECT_REGEX)
+				.queryParam(PARAMETER_STROKENUMBER, INCORRECT_REGEX)
+				.queryParam(PARAMETER_COLOUR_CODE, INCORRECT_REGEX)
+				.queryParam(PARAMETER_PAGE_NO, PAGE_NO)
+				.queryParam(PARAMETER_ASSORTMENT_LIST_TYPE, INCORRECT_REGEX)
+				.queryParam(PARAMETER_STATUS, INCORRECT_REGEX)
+				.queryParam(PARAMETER_UPDATED_FROM_DATE, INCORRECT_REGEX)
+				.queryParam(PARAMETER_UPDATED_TO_DATE, INCORRECT_REGEX)
+				.queryParam(PARAMETER_PAGE_SIZE, PAGE_SIZE)
+				.when()
+				.get(SEARCH_PATH)
+				.then()
+				.statusCode(SC_BAD_REQUEST)
+				.body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_ERROR_SCHEMA_JSON));
+
 	}
 
 	@Test
