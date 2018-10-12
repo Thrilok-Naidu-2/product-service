@@ -372,7 +372,7 @@ public abstract class AbstractProductExtractAcceptanceTest {
 
     private void setConsumerInformationNumberOfServing(Product testProduct) {
         if ( testProduct.getConsumerInformation() != null ) {
-            testProduct.getConsumerInformation().setNumberOfServings(2);
+            testProduct.getConsumerInformation().setNumberOfServings(0.25);
             productRepository.save(testProduct);
         }
     }
