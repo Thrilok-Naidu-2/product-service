@@ -31,7 +31,7 @@
     "alcoholPercentage":0.0,
     "consumerInformation": {
       "alcoholPercentage": 0.0,
-      "numberOfServings": 2
+      "numberOfServings": 0.25
     },
     "size": {
       "primarySizeDesc" : "primary",
@@ -253,7 +253,7 @@
     "alcoholPercentage":0.0,
     "consumerInformation": {
       "alcoholPercentage": 0.0,
-      "numberOfServings": 2
+      "numberOfServings": 0.25
     },
     "size": {
       "primarySizeDesc" : "primary",

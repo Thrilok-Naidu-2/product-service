@@ -231,8 +231,8 @@ spring:
       username: botman
       database: dev-es-0001
       authentication-database: admin
-      collectionName: Product_v3_03_Events_Test_3_Rerun
-      productDeletedCollectionName: ProductDeleted_01
+      collectionName: Product_v6
+      productDeletedCollectionName: ProductDeleted_v6
 
 processing:
   fullExtract:
