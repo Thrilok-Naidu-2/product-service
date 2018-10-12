@@ -8,23 +8,23 @@ import javax.validation.constraints.NotNull;
 @Configuration("DatabaseConfig")
 @ConfigurationProperties(prefix = "spring.data.mongodb")
 public class DatabaseConfig {
-    @NotNull
-    private String protocol;
 
     @NotNull
-    private String host;
+    private String uri;
+  /*  @NotNull
+    private String host;*/
 
-    @NotNull
-    private int port;
+    /*@NotNull
+    private int port;*/
 
     @NotNull
     private String database;
 
-    private String username;
+   /* private String username;
 
-    private String password;
+    private String password;*/
 
-    public String getProtocol() {
+  /*  public String getProtocol() {
         return protocol;
     }
 
@@ -46,7 +46,7 @@ public class DatabaseConfig {
 
     public void setPort(final int port) {
         this.port = port;
-    }
+    }*/
 
     public String getDatabase() {
         return database;
@@ -56,7 +56,7 @@ public class DatabaseConfig {
         this.database = database;
     }
 
-    public String getUsername() {
+   /* public String getUsername() {
         return username;
     }
 
@@ -69,7 +69,14 @@ public class DatabaseConfig {
     }
 
     public void setPassword(final String password) {
-        this.password = password;
+        this.password = password;*/
+
+
+    public String getUri() {
+        return uri;
     }
 
+    public void setUri(final String uri) {
+        this.uri = uri;
+    }
 }

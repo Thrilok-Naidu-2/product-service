@@ -9,8 +9,9 @@ spring:
   data:
     mongodb:
       protocol: https
-      host: localhost
-      port: 27017
+      uri: mongodb://localhost
+#      host: localhost
+#      port: 27017
       database: regDB
       documentDb: false
       collectionName: Product
@@ -64,9 +65,10 @@ spring:
   profiles: dev
   data:
     mongodb:
-      host: dev-es-azure-eun-0001-shard-00-00-o2trl.azure.mongodb.net
-      port: 27017
-      username: botman
+      uri: mongodb://botman:oWuMP8ps6iY3tYPp@dev-es-azure-eun-0001-shard-00-00-o2trl.azure.mongodb.net:27017,dev-es-azure-eun-0001-shard-00-01-o2trl.azure.mongodb.net:27017,dev-es-azure-eun-0001-shard-00-02-o2trl.azure.mongodb.net:27017
+#      host: dev-es-azure-eun-0001-shard-00-00-o2trl.azure.mongodb.net
+#      port: 27017
+#      username: botman
       database: dev-es-0001
       authentication-database: admin
       collectionName: Product_v3_03_Events_Test_3_Rerun
