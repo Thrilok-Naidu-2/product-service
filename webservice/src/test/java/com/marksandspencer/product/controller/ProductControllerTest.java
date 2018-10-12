@@ -419,7 +419,7 @@ public class ProductControllerTest {
 	@Test
 	public void shouldGet400ForSearchByParamValueRegexWithIncorrectSyntax() {
 		when(productService.searchProductsByParamValueRegex(eq(INCORRECT_REGEX), eq(INCORRECT_REGEX), eq(INCORRECT_REGEX), eq(INCORRECT_REGEX), eq(INCORRECT_REGEX), eq(INCORRECT_REGEX), eq(INCORRECT_REGEX), eq(INCORRECT_REGEX),
-				eq(INCORRECT_REGEX), eq(INCORRECT_REGEX), eq(pageRequest))).thenThrow(new PatternSyntaxException("Invalid character",INCORRECT_REGEX , 14 ));
+				eq(INCORRECT_REGEX), eq(INCORRECT_REGEX), eq(pageRequest))).thenThrow(new PatternSyntaxException("Invalid character", INCORRECT_REGEX, 14 ));
 
 		given()
 				.accept(APPLICATION_JSON_VALUE)
