@@ -54,7 +54,7 @@ spring:
       username: botman
       database: stage-es-0001
       authentication-database: admin
-      collectionName: Product_v3_10
+      collectionName: Product_v4
 
 security:
   azureConn: true
