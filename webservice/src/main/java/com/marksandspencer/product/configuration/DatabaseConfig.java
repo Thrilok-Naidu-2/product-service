@@ -1,82 +1,94 @@
 package com.marksandspencer.product.configuration;
 
-import org.springframework.boot.context.properties.ConfigurationProperties;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.context.annotation.ComponentScan;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.data.web.config.EnableSpringDataWebSupport;
+import org.springframework.web.servlet.config.annotation.EnableWebMvc;
 
+import javax.annotation.PostConstruct;
 import javax.validation.constraints.NotNull;
 
+@EnableSpringDataWebSupport
+@EnableWebMvc
+@ComponentScan
 @Configuration("DatabaseConfig")
-@ConfigurationProperties(prefix = "spring.data.mongodb")
 public class DatabaseConfig {
 
-    @NotNull
-    private String uri;
-  /*  @NotNull
-    private String host;*/
+	@Value("${spring.data.mongodb.host}")
+	private String host;
 
-    /*@NotNull
-    private int port;*/
+	@NotNull
+	@Value("${spring.data.mongodb.database}")
+	private String database;
 
-    @NotNull
-    private String database;
+	@Value("${spring.data.mongodb.protocol}")
+	private String protocol;
 
-   /* private String username;
+	@Value("${spring.data.mongodb.username}")
+	private String username;
 
-    private String password;*/
+	@Value("${spring.data.mongodb.password}")
+	private String password;
 
-  /*  public String getProtocol() {
-        return protocol;
-    }
+	private String uri;
 
-    public void setProtocol(final String protocol) {
-        this.protocol = protocol;
-    }
+	@PostConstruct
+	public void setMongoUri() throws Exception {
+		if (host.startsWith("localhost")) {
+			this.uri = "mongodb://" + getHost();
+		} else {
+			this.uri = "mongodb://" + getUsername() + ":" + getPassword() + "@" + getHost();
+		}
+	}
 
-    public String getHost() {
-        return host;
-    }
+	public String getProtocol() {
+		return protocol;
+	}
 
-    public void setHost(final String host) {
-        this.host = host;
-    }
+	public void setProtocol(final String protocol) {
+		this.protocol = protocol;
+	}
 
-    public int getPort() {
-        return port;
-    }
+	public String getHost() {
+		return host;
+	}
 
-    public void setPort(final int port) {
-        this.port = port;
-    }*/
+	public void setHost(final String host) {
+		this.host = host;
+	}
 
-    public String getDatabase() {
-        return database;
-    }
+	public String getDatabase() {
+		return database;
+	}
 
-    public void setDatabase(final String database) {
-        this.database = database;
-    }
+	public void setDatabase(final String database) {
+		this.database = database;
+	}
 
-   /* public String getUsername() {
-        return username;
-    }
+	public String getUsername() {
+		return username;
+	}
 
-    public void setUsername(final String username) {
-        this.username = username;
-    }
+	public void setUsername(final String username) {
+		this.username = username;
+	}
 
-    public String getPassword() {
-        return password;
-    }
+	public String getPassword() {
+		return password;
+	}
 
-    public void setPassword(final String password) {
-        this.password = password;*/
+	public void setPassword(final String password) {
+		this.password = password;
+	}
 
 
-    public String getUri() {
-        return uri;
-    }
+	public String getUri() {
+		return this.uri;
+	}
 
-    public void setUri(final String uri) {
-        this.uri = uri;
-    }
+	public void setUri(final String uri) {
+		this.uri = uri;
+	}
 }
+

@@ -1,28 +1,46 @@
 package com.marksandspencer.product.configuration;
 
-import org.springframework.boot.context.properties.ConfigurationProperties;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.context.annotation.ComponentScan;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.data.web.config.EnableSpringDataWebSupport;
+import org.springframework.web.servlet.config.annotation.EnableWebMvc;
 
+import javax.annotation.PostConstruct;
 import javax.validation.constraints.NotNull;
 
+@EnableSpringDataWebSupport
+@EnableWebMvc
+@ComponentScan
 @Configuration("DatabaseConfig")
-@ConfigurationProperties(prefix = "spring.data.mongodb")
 public class DatabaseConfig {
-    @NotNull
-    private String protocol;
 
-    @NotNull
+    @Value("${spring.data.mongodb.host}")
     private String host;
 
     @NotNull
-    private int port;
-
-    @NotNull
+    @Value("${spring.data.mongodb.database}")
     private String database;
 
+    @Value("${spring.data.mongodb.protocol}")
+    private String protocol;
+
+    @Value("${spring.data.mongodb.username}")
     private String username;
 
+    @Value("${spring.data.mongodb.password}")
     private String password;
+
+    private String uri;
+
+    @PostConstruct
+    public void setMongoUri() throws Exception {
+        if (host.startsWith("localhost")) {
+            this.uri = "mongodb://" + getHost();
+        } else {
+            this.uri = "mongodb://" + getUsername() + ":" + getPassword() + "@" + getHost();
+        }
+    }
 
     public String getProtocol() {
         return protocol;
@@ -38,14 +56,6 @@ public class DatabaseConfig {
 
     public void setHost(final String host) {
         this.host = host;
-    }
-
-    public int getPort() {
-        return port;
-    }
-
-    public void setPort(final int port) {
-        this.port = port;
     }
 
     public String getDatabase() {
@@ -72,4 +82,13 @@ public class DatabaseConfig {
         this.password = password;
     }
 
+
+    public String getUri() {
+        return this.uri;
+    }
+
+    public void setUri(final String uri) {
+        this.uri = uri;
+    }
 }
+

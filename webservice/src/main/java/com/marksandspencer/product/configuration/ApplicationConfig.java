@@ -27,6 +27,8 @@ import org.springframework.web.method.support.HandlerMethodArgumentResolver;
 import org.springframework.web.servlet.config.annotation.EnableWebMvc;
 import org.springframework.web.servlet.config.annotation.ResourceHandlerRegistry;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurerAdapter;
+import com.mongodb.MongoClientURI;
+import com.mongodb.MongoClient;
 
 import java.util.Collection;
 import java.util.List;
@@ -73,13 +75,19 @@ public class ApplicationConfig extends WebMvcConfigurerAdapter {
 	}
 
 	@Bean
-	public MongoClientOptions mongoClientOptions(final SecurityConfig securityConfig) {
+	public MongoClientURI mongoClientURI(final DatabaseConfig databaseConfig, final SecurityConfig securityConfig) {
 		if (securityConfig.getAzureConn()) {
-			return MongoClientOptions.builder().requiredReplicaSetName("dev-es-azure-eun-0001-shard-0").sslEnabled(true).sslInvalidHostNameAllowed(true).maxConnectionIdleTime(Integer.parseInt(maxConnectionIdleTimeInMs)).build();
+			return new MongoClientURI(databaseConfig.getUri(), MongoClientOptions.builder().sslEnabled(true).maxConnectionIdleTime(Integer.parseInt(maxConnectionIdleTimeInMs)));
 		} else {
-			return MongoClientOptions.builder().requiredReplicaSetName("dev-es-azure-eun-0001-shard-0").sslEnabled(false).sslInvalidHostNameAllowed(true).maxConnectionIdleTime(Integer.parseInt(maxConnectionIdleTimeInMs)).build();
+			return new MongoClientURI(databaseConfig.getUri(), MongoClientOptions.builder().sslEnabled(false).maxConnectionIdleTime(Integer.parseInt(maxConnectionIdleTimeInMs)));
 		}
 	}
+
+	@Bean
+	public MongoClient mongoClient(final DatabaseConfig databaseConfig, final SecurityConfig securityConfig) {
+		return new MongoClient(mongoClientURI(databaseConfig, securityConfig));
+	}
+
 
 	@Bean
 	public FilterRegistrationBean filterBean() {
@@ -100,10 +108,10 @@ public class ApplicationConfig extends WebMvcConfigurerAdapter {
 		return tomcat;
 	}
 
-	@Bean
+	/*@Bean
 	public ProductService productService(final ProductRepository repo) {
 		return new ProductServiceImpl(repo);
-	}
+	}*/
 
 	@Bean
 	SpringBootMetricsCollector springBootMetricsCollector(final Collection<PublicMetrics> publicMetrics) {
