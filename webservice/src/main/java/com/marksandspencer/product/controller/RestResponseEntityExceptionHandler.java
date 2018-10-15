@@ -16,6 +16,7 @@ import org.springframework.web.servlet.mvc.method.annotation.ResponseEntityExcep
 import org.springframework.web.util.WebUtils;
 
 import java.util.UUID;
+import java.util.regex.PatternSyntaxException;
 
 
 @ControllerAdvice
@@ -58,6 +59,12 @@ public class RestResponseEntityExceptionHandler extends ResponseEntityExceptionH
 		}
 		String errorRef = logError(ex);
 		return new ResponseEntity<Object>(new MessageResponse(status.getReasonPhrase() + COLON + errorRef), headers, status);
+	}
+
+	@ExceptionHandler(PatternSyntaxException.class)
+	public ResponseEntity<MessageResponse> regexPatternSyntaxExceptionHandler(final PatternSyntaxException ex) {
+		String errorRef = logError(ex);
+		return new ResponseEntity<>(new MessageResponse(HttpStatus.BAD_REQUEST.getReasonPhrase() + COLON + errorRef), HttpStatus.BAD_REQUEST);
 	}
 
 	private String logError(Exception ex) {
