@@ -964,7 +964,7 @@ public class Product {
         private Double alcoholPercentage;
 
         @JsonProperty
-        private Integer numberOfServings;
+        private Double numberOfServings;
 
         public Double getAlcoholPercentage() {
             return alcoholPercentage;
@@ -974,11 +974,11 @@ public class Product {
             this.alcoholPercentage = alcoholPercentage;
         }
 
-        public Integer getNumberOfServings() {
+        public Double getNumberOfServings() {
             return numberOfServings;
         }
 
-        public void setNumberOfServings(Integer numberOfServings) {
+        public void setNumberOfServings(Double numberOfServings) {
             this.numberOfServings = numberOfServings;
         }
 

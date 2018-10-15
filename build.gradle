@@ -206,7 +206,7 @@ configure(subprojects.findAll {it.name in ["extractor","extractor-data-integrity
         }
 }
 
-configure(subprojects.findAll {it.name in ["webservice","dataextract","dataextract-supplychain","dataextract-firstlive","webservice-firstlive"]}) {
+configure(subprojects.findAll {it.name in ["webservice","webservice-meta","dataextract","dataextract-supplychain","dataextract-firstlive","webservice-firstlive"]}) {
     apply plugin: "com.moowork.node"
 
     dependencies {
@@ -262,4 +262,6 @@ configure(subprojects.findAll {it.name in ["webservice","dataextract","dataextra
     derefSchema.dependsOn npmInstall
     acceptanceTest.dependsOn derefSchema
     acceptanceTest.finalizedBy(cleanDerefFiles)
+    jar.dependsOn derefSchema
+    
 }
