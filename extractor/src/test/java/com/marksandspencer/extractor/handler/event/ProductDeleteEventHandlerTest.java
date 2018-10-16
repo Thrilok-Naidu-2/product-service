@@ -1,6 +1,6 @@
 package com.marksandspencer.extractor.handler.event;
 
-import com.marksandspencer.common.service.EventMetaData;
+import com.marksandspencer.domain.EventMetaData;
 import com.marksandspencer.extractor.domain.persistence.Product;
 import com.marksandspencer.extractor.factory.ProductFactory;
 import org.junit.Test;
@@ -34,6 +34,8 @@ public class ProductDeleteEventHandlerTest {
 
     private static final String UPC_VALUE = "02325927";
 
+    private static final String OFFSET = "50";
+
     private final ProductDeleteEventHandler productDeleteEventHandler = new ProductDeleteEventHandler();
 
     @Test
@@ -44,6 +46,17 @@ public class ProductDeleteEventHandlerTest {
         final EventMetaData eventMetaData = productDeleteEventHandler.buildDeleteEvent(buildProduct(), changedAttributes);
         assertNotNull(eventMetaData.getId());
         assertNotNull(eventMetaData.getChangedAttributes());
+        assertNotNull(eventMetaData.getUrl());
+        assertNotNull(eventMetaData.getEventTrigger());
+    }
+
+    @Test
+    public void testHandlerIfEventDoesNotHaveChangedAttributesWhenProductDoesNotHaveBarcodeAndExistingArticle() throws Exception {
+        Map<String, String> changedAttributes = new HashMap();
+        ReflectionTestUtils.setField(productDeleteEventHandler, BASE_URL, URL);
+        final EventMetaData eventMetaData = productDeleteEventHandler.buildDeleteEvent(buildProduct(), changedAttributes);
+        assertNotNull(eventMetaData.getId());
+        assertTrue(changedAttributes.isEmpty());
         assertNotNull(eventMetaData.getUrl());
         assertNotNull(eventMetaData.getEventTrigger());
     }
@@ -67,6 +80,7 @@ public class ProductDeleteEventHandlerTest {
         product.setStatus(STATUS_08);
         product.setLastUpdatedSource(Instant.now());
         product.setMessageId(DUMMY_MESSAGE_ID);
+        product.setOffset(OFFSET);
         return product;
     }
 }

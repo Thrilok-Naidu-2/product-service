@@ -27,6 +27,7 @@ import java.util.List;
         "productDescriptions",
         "productCategory",
         "parentProductId",
+        "legacyProductId",
         "merchandiseCat",
         "barcodes",
         "status",
@@ -71,6 +72,9 @@ public class Product {
 
     @JsonProperty
     private String parentProductId;
+
+    @JsonProperty
+    private String legacyProductId;
 
     @JsonProperty
     private ProductEnums.ProductType productType;
@@ -235,6 +239,14 @@ public class Product {
 
     public void setParentProductId(final String parentProductId) {
         this.parentProductId = parentProductId;
+    }
+
+    public String getLegacyProductId() {
+        return legacyProductId;
+    }
+
+    public void setLegacyProductId(final String legacyProductId) {
+        this.legacyProductId = legacyProductId;
     }
 
     public ProductEnums.ProductType getProductType() {
@@ -490,6 +502,7 @@ public class Product {
                 .append(ecomExclusive, product.ecomExclusive)
                 .append(productId, product.productId)
                 .append(parentProductId, product.parentProductId)
+                .append(legacyProductId, product.legacyProductId)
                 .append(productType, product.productType)
                 .append(merchandiseCat, product.merchandiseCat)
                 .append(productCategory, product.productCategory)
@@ -533,6 +546,7 @@ public class Product {
         return new HashCodeBuilder(17, 37)
                 .append(productId)
                 .append(parentProductId)
+                .append(legacyProductId)
                 .append(productType)
                 .append(merchandiseCat)
                 .append(productCategory)
@@ -578,6 +592,7 @@ public class Product {
         return new ToStringBuilder(this)
                 .append("productId", productId)
                 .append("parentProductId", parentProductId)
+                .append("legacyProductId", legacyProductId)
                 .append("productType", productType)
                 .append("merchandiseCat", merchandiseCat)
                 .append("productCategory", productCategory)
@@ -1050,7 +1065,7 @@ public class Product {
         private Double alcoholPercentage;
 
         @JsonProperty
-        private Integer numberOfServings;
+        private Double numberOfServings;
 
         public Double getAlcoholPercentage() {
             return alcoholPercentage;
@@ -1060,11 +1075,11 @@ public class Product {
             this.alcoholPercentage = alcoholPercentage;
         }
 
-        public Integer getNumberOfServings() {
+        public Double getNumberOfServings() {
             return numberOfServings;
         }
 
-        public void setNumberOfServings(Integer numberOfServings) {
+        public void setNumberOfServings(Double numberOfServings) {
             this.numberOfServings = numberOfServings;
         }
 

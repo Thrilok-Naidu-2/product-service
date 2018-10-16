@@ -24,20 +24,23 @@ import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvcBuilder;
 import org.springframework.test.web.servlet.setup.MockMvcBuilders;
 
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.regex.PatternSyntaxException;
 
 import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInClasspath;
 import static io.restassured.module.mockmvc.RestAssuredMockMvc.given;
 import static org.apache.http.HttpStatus.SC_BAD_REQUEST;
 import static org.apache.http.HttpStatus.SC_INTERNAL_SERVER_ERROR;
+import static org.apache.http.HttpStatus.SC_NOT_ACCEPTABLE;
 import static org.apache.http.HttpStatus.SC_NOT_FOUND;
 import static org.apache.http.HttpStatus.SC_OK;
 import static org.apache.http.HttpStatus.SC_UNSUPPORTED_MEDIA_TYPE;
-import static org.apache.http.HttpStatus.SC_NOT_ACCEPTABLE;
 import static org.hamcrest.Matchers.equalTo;
+import static org.hamcrest.text.IsEqualIgnoringWhiteSpace.equalToIgnoringWhiteSpace;
 import static org.mockito.Matchers.any;
 import static org.mockito.Matchers.anyString;
 import static org.mockito.Matchers.eq;
@@ -73,7 +76,7 @@ public class ProductControllerTest {
 
 	private static final String DETAILS_PATH = PRODUCT_SERVICE_PATH + "details";
 
-	public static final String DETAILS_HIERARCHYLEVEL8_VALUES_PATH = DETAILS_PATH + "/hierarchyLevel8Values";
+    public static final String DETAILS_HIERARCHYLEVEL8_VALUES_PATH = DETAILS_PATH + "/hierarchyLevel8Values";
 
 	private static final String IDS_PATH = PRODUCT_SERVICE_PATH + "ids";
 
@@ -99,6 +102,8 @@ public class ProductControllerTest {
 
 	private static final String PARAMETER_STROKE = "stroke";
 
+	private static final String PARAMETER_REPLENISHMENT = "outletProduct";
+
 	private static final String PARAMETER_STROKENUMBER = "strokeNumber";
 
 	private static final String PARAMETER_COLOUR_CODE = "colourCode";
@@ -106,6 +111,10 @@ public class ProductControllerTest {
 	private static final String PARAMETER_ASSORTMENT_LIST_TYPE = "assortmentListType";
 
 	private static final String PARAMETER_STATUS = "status";
+
+	private static final String PARAMETER_UPDATED_FROM_DATE = "updatedFromDate";
+
+	private static final String PARAMETER_UPDATED_TO_DATE = "updatedToDate";
 
 	private static final String PARAMETER_GROUPING = "grouping";
 
@@ -130,6 +139,8 @@ public class ProductControllerTest {
 	private static final String STATUS = "01";
 
 	private static final String STROKE = "1145";
+
+	private static final String REPLENISHMENT = "N";
 
 	private static final String STROKE_2 = "2245";
 
@@ -160,6 +171,10 @@ public class ProductControllerTest {
 	private static final String ASSORTMENT_LIST_TYPE_REGEX = "dummyRegex6";
 
 	private static final String STATUS_REGEX = "dummyRegex7";
+
+	private static final String UPDATED_FROM_DATE = "dummyRegex8";
+
+	private static final String UPDATED_TO_DATE = "dummyRegex9";
 
 	private static final String CONTRACT_RAML_PATH = "contract/raml";
 
@@ -230,7 +245,9 @@ public class ProductControllerTest {
 
 	public static final String PRODUCT_ID1 = " \"productId\"";
 
-	public static final String TWO_PRODUCT_IDS_LIST_JSON = "{" + PRODUCT_ID1 + ": [\"1234\", \"5678\"]}";
+    private static final String INCORRECT_REGEX = "dummyRegex10???";
+
+    public static final String TWO_PRODUCT_IDS_LIST_JSON = "{" + PRODUCT_ID1 + ": [\"1234\", \"5678\"]}";
 
 	private final Product defaultProduct = ProductFactory.getProduct();
 
@@ -262,7 +279,7 @@ public class ProductControllerTest {
 
 	@Test
 	public void shouldGetProductListingForJson() throws Exception {
-		when(productService.getProductsListings(any(Pageable.class))).thenReturn(defaultProductList);
+		when(productService.getProductsListings(any(Pageable.class), any(String.class), any(String.class), any(String.class))).thenReturn(defaultProductList);
 
 		given()
 				.accept(APPLICATION_JSON_VALUE)
@@ -274,7 +291,7 @@ public class ProductControllerTest {
 				.statusCode(SC_OK)
 				.body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCTS_LISTING_PAGED_200_SCHEMA_JSON));
 
-		verify(productService, times(1)).getProductsListings(any(Pageable.class));
+		verify(productService, times(1)).getProductsListings(any(Pageable.class), any(String.class), any(String.class), any(String.class));
 	}
 
 	@Test
@@ -330,7 +347,8 @@ public class ProductControllerTest {
 
 	@Test
 	public void shouldGetPaginatedProductListWhenSearchByParamValueRegex() {
-		when(productService.searchProductsByParamValueRegex(eq(PRODUCT_ID_REGEX), eq(DESCRIPTION_REGEX), eq(BARCODE_REGEX), eq(BARCODE_TYPE), eq(STROKE_REGEX), eq(COLOUR_CODE_REGEX), eq(ASSORTMENT_LIST_TYPE_REGEX), eq(STATUS_REGEX), eq(pageRequest))).thenReturn(pagedProductList);
+		when(productService.searchProductsByParamValueRegex(eq(PRODUCT_ID_REGEX), eq(DESCRIPTION_REGEX), eq(BARCODE_REGEX), eq(BARCODE_TYPE), eq(STROKE_REGEX), eq(COLOUR_CODE_REGEX), eq(ASSORTMENT_LIST_TYPE_REGEX), eq(STATUS_REGEX),
+				eq(UPDATED_FROM_DATE), eq(UPDATED_TO_DATE), eq(pageRequest))).thenReturn(pagedProductList);
 
 		given()
 				.accept(APPLICATION_JSON_VALUE)
@@ -343,6 +361,8 @@ public class ProductControllerTest {
 				.queryParam(PARAMETER_PAGE_NO, PAGE_NO)
 				.queryParam(PARAMETER_ASSORTMENT_LIST_TYPE, ASSORTMENT_LIST_TYPE_REGEX)
 				.queryParam(PARAMETER_STATUS, STATUS_REGEX)
+				.queryParam(PARAMETER_UPDATED_FROM_DATE, UPDATED_FROM_DATE)
+				.queryParam(PARAMETER_UPDATED_TO_DATE, UPDATED_TO_DATE)
 				.queryParam(PARAMETER_PAGE_SIZE, PAGE_SIZE)
 				.when()
 				.get(SEARCH_PATH)
@@ -358,7 +378,8 @@ public class ProductControllerTest {
 	@Test
 	public void shouldGetEmptyProductListWhenSearchFoundNoProduct() {
 		final Page<ProductListing> noProductResult = new PageImpl<>(Collections.emptyList());
-		when(productService.searchProductsByParamValueRegex(eq(PRODUCT_ID_REGEX), eq(DESCRIPTION_REGEX), eq(BARCODE_REGEX), eq(BARCODE_TYPE), eq(STROKE_REGEX), eq(COLOUR_CODE_REGEX), eq(ASSORTMENT_LIST_TYPE_REGEX), eq(STATUS_REGEX), any(Pageable.class))).thenReturn(noProductResult);
+		when(productService.searchProductsByParamValueRegex(eq(PRODUCT_ID_REGEX), eq(DESCRIPTION_REGEX), eq(BARCODE_REGEX), eq(BARCODE_TYPE), eq(STROKE_REGEX), eq(COLOUR_CODE_REGEX), eq(ASSORTMENT_LIST_TYPE_REGEX), eq(STATUS_REGEX),
+				eq(UPDATED_FROM_DATE), eq(UPDATED_TO_DATE), any(Pageable.class))).thenReturn(noProductResult);
 
 		given()
 				.accept(APPLICATION_JSON_VALUE)
@@ -370,6 +391,8 @@ public class ProductControllerTest {
 				.queryParam(PARAMETER_COLOUR_CODE, COLOUR_CODE_REGEX)
 				.queryParam(PARAMETER_ASSORTMENT_LIST_TYPE, ASSORTMENT_LIST_TYPE_REGEX)
 				.queryParam(PARAMETER_STATUS, STATUS_REGEX)
+				.queryParam(PARAMETER_UPDATED_FROM_DATE, UPDATED_FROM_DATE)
+				.queryParam(PARAMETER_UPDATED_TO_DATE, UPDATED_TO_DATE)
 				.when()
 				.get(SEARCH_PATH)
 				.then()
@@ -380,7 +403,8 @@ public class ProductControllerTest {
 
 	@Test
 	public void searchShouldHandleOptionalParamRegex() {
-		when(productService.searchProductsByParamValueRegex(isNull(String.class), isNull(String.class), isNull(String.class), isNull(String.class), isNull(String.class), isNull(String.class), isNull(String.class), isNull(String.class), any(Pageable.class))).thenReturn(defaultProductList);
+		when(productService.searchProductsByParamValueRegex(isNull(String.class), isNull(String.class), isNull(String.class), isNull(String.class), isNull(String.class), isNull(String.class), isNull(String.class), isNull(String.class),
+				 isNull(String.class), isNull(String.class), any(Pageable.class))).thenReturn(defaultProductList);
 
 		given()
 				.accept(APPLICATION_JSON_VALUE)
@@ -390,6 +414,33 @@ public class ProductControllerTest {
 				.statusCode(SC_OK)
 				.body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCTS_LISTING_PAGED_200_SCHEMA_JSON))
 				.body("products.listing.content.size()", equalTo(defaultProductList.getContent().size()));
+	}
+
+	@Test
+	public void shouldGet400ForSearchByParamValueRegexWithIncorrectSyntax() {
+		when(productService.searchProductsByParamValueRegex(eq(INCORRECT_REGEX), eq(INCORRECT_REGEX), eq(INCORRECT_REGEX), eq(INCORRECT_REGEX), eq(INCORRECT_REGEX), eq(INCORRECT_REGEX), eq(INCORRECT_REGEX), eq(INCORRECT_REGEX),
+				eq(INCORRECT_REGEX), eq(INCORRECT_REGEX), eq(pageRequest))).thenThrow(new PatternSyntaxException("Invalid character", INCORRECT_REGEX, 14 ));
+
+		given()
+				.accept(APPLICATION_JSON_VALUE)
+				.queryParam(PARAMETER_PRODUCT_ID, INCORRECT_REGEX)
+				.queryParam(PARAMETER_PRODUCT_DESCRIPTION, INCORRECT_REGEX)
+				.queryParam(PARAMETER_BARCODE, INCORRECT_REGEX)
+				.queryParam(PARAMETER_BARCODE_TYPE, INCORRECT_REGEX)
+				.queryParam(PARAMETER_STROKENUMBER, INCORRECT_REGEX)
+				.queryParam(PARAMETER_COLOUR_CODE, INCORRECT_REGEX)
+				.queryParam(PARAMETER_PAGE_NO, PAGE_NO)
+				.queryParam(PARAMETER_ASSORTMENT_LIST_TYPE, INCORRECT_REGEX)
+				.queryParam(PARAMETER_STATUS, INCORRECT_REGEX)
+				.queryParam(PARAMETER_UPDATED_FROM_DATE, INCORRECT_REGEX)
+				.queryParam(PARAMETER_UPDATED_TO_DATE, INCORRECT_REGEX)
+				.queryParam(PARAMETER_PAGE_SIZE, PAGE_SIZE)
+				.when()
+				.get(SEARCH_PATH)
+				.then()
+				.statusCode(SC_BAD_REQUEST)
+				.body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_ERROR_SCHEMA_JSON));
+
 	}
 
 	@Test
@@ -489,7 +540,7 @@ public class ProductControllerTest {
 
 		given().accept(MediaType.APPLICATION_JSON_VALUE)
 				.contentType(ContentType.JSON).body(TWO_PRODUCT_IDS_LIST_JSON)
-				.when().post(DETAILS_PATH).then().statusCode(SC_OK)
+				.when().post(IDS_PATH).then().statusCode(SC_OK)
 				.assertThat().body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCTS_200_SCHEMA_JSON));
 	}
 
@@ -506,7 +557,7 @@ public class ProductControllerTest {
 				+ "\"1234\", \"5678\", \"1234\", \"5678\", \"1234\", \"5678\", \"5678\", \"1234\", \"5678\", \"1234\", \"5678\", \"1234\", \"5678\", \"1234\", \"5678\", \"1234\", \"5678\", "
 				+ "\"1234\", \"5678\", \"1234\", \"5678\", \"1234\", \"5678\", \"1234\", \"5678\", \"1234\", \"5678\", \"1234\", \"5678\", \"1234\", \"5678\", \"1234\", \"5678\", \"1234\", "
 				+ "\"5678\", \"1234\", \"5678\", \"1234\", \"5678\"]}")
-				.when().post(DETAILS_PATH).then().statusCode(SC_OK)
+				.when().post(IDS_PATH).then().statusCode(SC_OK)
 				.assertThat().body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCTS_200_SCHEMA_JSON));
 	}
 
@@ -516,7 +567,7 @@ public class ProductControllerTest {
 
 		given().accept(MediaType.APPLICATION_XML_VALUE)
 				.contentType(ContentType.XML).body(PRODUCT_IDS_INPUT_XML)
-				.when().post(DETAILS_PATH).then().statusCode(SC_UNSUPPORTED_MEDIA_TYPE);
+				.when().post(IDS_PATH).then().statusCode(SC_UNSUPPORTED_MEDIA_TYPE);
 	}
 
 	@Test
@@ -704,6 +755,7 @@ public class ProductControllerTest {
 				.statusCode(SC_UNSUPPORTED_MEDIA_TYPE);
 	}
 
+
 	@Test
 	public void shouldGetProductsByPostHierarchyLevel8ValuesAndStrokeForJson() {
 		when(productService.getProductListingByAttributeWithOptionalFilter(pageRequest, ATTRIBUTE_HIERARCHY_LEVEL_8, Arrays.asList(HIERARCHY_LEVEL_8_1, HIERARCHY_LEVEL_8_2), ATTRIBUTE_STROKE_NUMBER, STROKE, ATTRIBUTE_REPLENISHMENT_METHOD, "")).thenReturn(pagedProductList);
@@ -756,6 +808,91 @@ public class ProductControllerTest {
 				.statusCode(SC_OK)
 				.body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCTS_LISTING_PAGED_200_SCHEMA_JSON));
 	}
+
+	@Test
+	public void shouldGetProductsGroupedByStrokeNumberForHierarchyLevel8() {
+		when(productService.getGroupsByGroupingWithAttributeWithOptionalFilter(ATTRIBUTE_STROKE_NUMBER, "", ATTRIBUTE_HIERARCHY_LEVEL_8, Arrays.asList(HIERARCHY_LEVEL_8_1, HIERARCHY_LEVEL_8_2), ATTRIBUTE_STROKE_NUMBER, "", ATTRIBUTE_REPLENISHMENT_METHOD, "")).thenReturn(groupList);
+
+		ArrayList<String> stroke = new ArrayList<>(Arrays.asList(ATTRIBUTE_STROKE_NUMBER));
+
+		given()
+				.accept(MediaType.APPLICATION_JSON_VALUE)
+				.contentType(ContentType.JSON)
+				.queryParam(PARAMETER_GROUPING, stroke)
+				.queryParam(PARAMETER_PAGE_NO, PAGE_NO)
+				.queryParam(PARAMETER_PAGE_SIZE, PAGE_SIZE)
+				.body(JSON_HIERARCHY_LEVEL_8_LIST_START + HIERARCHY_LEVEL_8_1 + JSON_LIST_SEPARATOR + HIERARCHY_LEVEL_8_2 + JSON_LIST_OBJECT_END)
+				.when()
+				.post(DETAILS_HIERARCHYLEVEL8_VALUES_PATH)
+				.then()
+				.statusCode(SC_OK)
+				.body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_POST_ITEM_IDS_GROUP_200_SCHEMA_JSON))
+				.header("Content-Type", equalToIgnoringWhiteSpace("application/x-group-stroke+json"));
+	}
+
+
+
+	@Test
+	public void shouldGetProductsGroupedByStrokeNumberAndColourCodeForHierarchyLevel8() {
+		when(productService.getGroupsByGroupingWithAttributeWithOptionalFilter(ATTRIBUTE_STROKE_NUMBER, ATTRIBUTE_COLOUR_CODE, ATTRIBUTE_HIERARCHY_LEVEL_8, Arrays.asList(HIERARCHY_LEVEL_8_1, HIERARCHY_LEVEL_8_2),
+				ATTRIBUTE_STROKE_NUMBER, "", ATTRIBUTE_REPLENISHMENT_METHOD, "")).thenReturn(groupList);
+		ArrayList<String> strokeColour = new ArrayList<>(Arrays.asList(ATTRIBUTE_STROKE_NUMBER, ATTRIBUTE_COLOUR_CODE));
+
+		given()
+				.accept(MediaType.APPLICATION_JSON_VALUE)
+				.contentType(ContentType.JSON)
+				.queryParam(PARAMETER_GROUPING, strokeColour)
+				.queryParam(PARAMETER_PAGE_NO, PAGE_NO)
+				.queryParam(PARAMETER_PAGE_SIZE, PAGE_SIZE)
+				.body(JSON_HIERARCHY_LEVEL_8_LIST_START + HIERARCHY_LEVEL_8_1 + JSON_LIST_SEPARATOR + HIERARCHY_LEVEL_8_2 + JSON_LIST_OBJECT_END)
+				.when()
+				.post(DETAILS_HIERARCHYLEVEL8_VALUES_PATH)
+				.then()
+				.statusCode(SC_OK)
+				.body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_POST_ITEM_IDS_GROUP_200_SCHEMA_JSON))
+				.header("Content-Type", equalToIgnoringWhiteSpace("application/x-group-stroke-colour+json"));
+	}
+
+	@Test
+	public void shouldGetProductsGroupedByParentProductIdForHierarchyLevel8() {
+		when(productService.getGroupsByGroupingWithAttributeWithOptionalFilter(ATTRIBUTE_PARENT_PRODUCT_ID, "", ATTRIBUTE_HIERARCHY_LEVEL_8, Arrays.asList(HIERARCHY_LEVEL_8_1, HIERARCHY_LEVEL_8_2), ATTRIBUTE_STROKE_NUMBER, "", ATTRIBUTE_REPLENISHMENT_METHOD, "")).thenReturn(groupList);
+
+		ArrayList<String> parentProduct = new ArrayList<>(Arrays.asList(ATTRIBUTE_PARENT_PRODUCT_ID));
+
+		given()
+				.accept(MediaType.APPLICATION_JSON_VALUE)
+				.contentType(ContentType.JSON)
+				.queryParam(PARAMETER_GROUPING, parentProduct)
+				.queryParam(PARAMETER_PAGE_NO, PAGE_NO)
+				.queryParam(PARAMETER_PAGE_SIZE, PAGE_SIZE)
+				.body(JSON_HIERARCHY_LEVEL_8_LIST_START + HIERARCHY_LEVEL_8_1 + JSON_LIST_SEPARATOR + HIERARCHY_LEVEL_8_2 + JSON_LIST_OBJECT_END)
+				.when()
+				.post(DETAILS_HIERARCHYLEVEL8_VALUES_PATH)
+				.then()
+				.statusCode(SC_OK)
+				.body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_POST_ITEM_IDS_GROUP_200_SCHEMA_JSON))
+				.header("Content-Type", equalToIgnoringWhiteSpace("application/x-group-parentProduct+json"));
+	}
+
+	@Test
+	public void shouldNotGetProductsGroupedByWrongGrouping() {
+		when(productService.getGroupsByGroupingWithAttributeWithOptionalFilter("colourDesc", "", ATTRIBUTE_HIERARCHY_LEVEL_8, Arrays.asList(HIERARCHY_LEVEL_8_1, HIERARCHY_LEVEL_8_2), ATTRIBUTE_STROKE_NUMBER, "", ATTRIBUTE_REPLENISHMENT_METHOD, "")).thenReturn(groupList);
+
+		ArrayList<String> colour = new ArrayList<>(Arrays.asList("colourDesc"));
+
+		given()
+				.accept(MediaType.APPLICATION_JSON_VALUE)
+				.contentType(ContentType.JSON)
+				.queryParam(PARAMETER_GROUPING, colour)
+				.queryParam(PARAMETER_PAGE_NO, PAGE_NO)
+				.queryParam(PARAMETER_PAGE_SIZE, PAGE_SIZE)
+				.body(JSON_HIERARCHY_LEVEL_8_LIST_START + HIERARCHY_LEVEL_8_1 + JSON_LIST_SEPARATOR + HIERARCHY_LEVEL_8_2 + JSON_LIST_OBJECT_END)
+				.when()
+				.post(DETAILS_HIERARCHYLEVEL8_VALUES_PATH)
+				.then()
+				.statusCode(SC_BAD_REQUEST);
+	}
+
 
 	@Test
 	public void shouldGetListingsByPostStrokeNumbersAndColourCodesForJson() {
@@ -896,7 +1033,7 @@ public class ProductControllerTest {
 				.queryParam(PARAMETER_STROKE, STROKE)
 				.body(TWO_PRODUCT_IDS_LIST_JSON)
 				.when()
-				.post(DETAILS_PATH)
+				.post(IDS_PATH)
 				.then()
 				.statusCode(SC_OK)
 				.body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCTS_200_SCHEMA_JSON));
@@ -909,7 +1046,7 @@ public class ProductControllerTest {
 		given().accept(MediaType.APPLICATION_XML_VALUE)
 				.contentType(ContentType.XML).body(PRODUCT_IDS_INPUT_XML)
 				.queryParam(PARAMETER_STROKE, STROKE)
-				.when().post(DETAILS_PATH).then().statusCode(SC_UNSUPPORTED_MEDIA_TYPE);
+				.when().post(IDS_PATH).then().statusCode(SC_UNSUPPORTED_MEDIA_TYPE);
 	}
 
 	@Test
@@ -919,7 +1056,7 @@ public class ProductControllerTest {
 		given().accept(MediaType.APPLICATION_JSON_VALUE)
 				.contentType(ContentType.JSON).body(TWO_PRODUCT_IDS_LIST_JSON)
 				.queryParam(PARAMETER_COLOUR_CODE, COLOUR_CODE)
-				.when().post(DETAILS_PATH).then().statusCode(SC_OK)
+				.when().post(IDS_PATH).then().statusCode(SC_OK)
 				.assertThat().body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCTS_200_SCHEMA_JSON));
 	}
 
@@ -930,7 +1067,7 @@ public class ProductControllerTest {
 		given().accept(MediaType.APPLICATION_XML_VALUE)
 				.contentType(ContentType.XML).body(PRODUCT_IDS_INPUT_XML)
 				.queryParam(PARAMETER_COLOUR_CODE, COLOUR_CODE)
-				.when().post(DETAILS_PATH).then().statusCode(SC_UNSUPPORTED_MEDIA_TYPE);
+				.when().post(IDS_PATH).then().statusCode(SC_UNSUPPORTED_MEDIA_TYPE);
 	}
 
 	@Test
@@ -941,7 +1078,7 @@ public class ProductControllerTest {
 				.contentType(ContentType.JSON).body(TWO_PRODUCT_IDS_LIST_JSON)
 				.queryParam(PARAMETER_STROKE, STROKE)
 				.queryParam(PARAMETER_COLOUR_CODE, COLOUR_CODE)
-				.when().post(DETAILS_PATH).then().statusCode(SC_OK)
+				.when().post(IDS_PATH).then().statusCode(SC_OK)
 				.assertThat().body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCTS_200_SCHEMA_JSON));
 	}
 
@@ -953,7 +1090,7 @@ public class ProductControllerTest {
 				.contentType(ContentType.XML).body(PRODUCT_IDS_INPUT_XML)
 				.queryParam(PARAMETER_STROKE, STROKE)
 				.queryParam(PARAMETER_COLOUR_CODE, COLOUR_CODE)
-				.when().post(DETAILS_PATH).then().statusCode(SC_UNSUPPORTED_MEDIA_TYPE);
+				.when().post(IDS_PATH).then().statusCode(SC_UNSUPPORTED_MEDIA_TYPE);
 	}
 
 	@Test
@@ -1061,8 +1198,7 @@ public class ProductControllerTest {
 	}
 
 	private void shouldGetProductIdsGroupedByGroupingByPostAttributeForJsonSuccess(final String grouping, final String filterValue, final GroupList groupList, final String... attributeValues) {
-		when(productService.getGroupsByGroupingWithAttributeWithOptionalFilter(grouping, request.get(REQUEST_ATTRIBUTE), Arrays.asList(attributeValues), request.get(REQUEST_FILTER), filterValue)).thenReturn(groupList);
-
+		when(productService.getGroupsByGroupingWithAttributeWithOptionalFilter(grouping, "", request.get(REQUEST_ATTRIBUTE), Arrays.asList(attributeValues), request.get(REQUEST_FILTER), filterValue, "", "")).thenReturn(groupList);
 		groupingForJson(grouping);
 
 		postAndExpectSuccessJson();
@@ -1070,7 +1206,7 @@ public class ProductControllerTest {
 
 
 	private void shouldGetProductIdsGroupedByGroupingByPostAttributeForJsonFailure(final String grouping, final String filterValue, final String... attributeValues) {
-		when(productService.getGroupsByGroupingWithAttributeWithOptionalFilter(grouping, request.get(REQUEST_ATTRIBUTE), Arrays.asList(attributeValues), request.get(REQUEST_FILTER), filterValue)).thenThrow(new ValidationException(ATTRIBUTE_WEIGHT + " is not supported."));
+		when(productService.getGroupsByGroupingWithAttributeWithOptionalFilter(grouping, "", request.get(REQUEST_ATTRIBUTE), Arrays.asList(attributeValues), request.get(REQUEST_FILTER), filterValue, "", "")).thenThrow(new ValidationException(ATTRIBUTE_WEIGHT + " is not supported."));
 		groupingForJson(grouping);
 
 		postAndExpectBadRequestJson();
@@ -1196,6 +1332,7 @@ public class ProductControllerTest {
 				.queryParam(PARAMETER_PAGE_NO, PAGE_NO)
 				.queryParam(PARAMETER_PAGE_SIZE, PAGE_SIZE)
 				.queryParam(PARAMETER_STROKE, STROKE)
+				.queryParam(PARAMETER_REPLENISHMENT, REPLENISHMENT)
 				.body(JSON_HIERARCHY_LEVEL_8_LIST_START + HIERARCHY_LEVEL_8_1 + JSON_LIST_SEPARATOR + HIERARCHY_LEVEL_8_2 + JSON_LIST_OBJECT_END)
 				.when()
 				.post(DETAILS_HIERARCHYLEVEL8_VALUES_PATH)

@@ -1,0 +1,19 @@
+{
+  "name" : "es-product-service",
+  "displayName": "es-product-service",
+  "approvalType": "auto",
+  "attributes": [
+    {
+      "name": "access",
+      "value": "public"
+    }
+  ],
+  "description": "enterprise services product service",
+  "apiResources": [ "/**"],
+  "environments": [ "dev", "test", "stage","perf","sit1"],
+  "proxies": ["product-service"],
+  "quota": "5000",
+  "quotaInterval": "1",
+  "quotaTimeUnit": "minute",
+  "scopes": []
+}

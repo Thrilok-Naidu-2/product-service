@@ -10,6 +10,7 @@
     ],
     "productCategory": "SingleArticle",
     "parentProductId": "000000000010008563",
+    "legacyProductId": "06478636",
     "merchandiseCat": "A11020210",
     "baseTradeItemFormat": "EA",
     "barcodes": {
@@ -30,7 +31,7 @@
     "alcoholPercentage":0.0,
     "consumerInformation": {
       "alcoholPercentage": 0.0,
-      "numberOfServings": 2
+      "numberOfServings": 0.25
     },
     "size": {
       "primarySizeDesc" : "primary",
@@ -231,6 +232,7 @@
     ],
     "productCategory": "SingleArticle",
     "parentProductId": "000000000010009120",
+    "legacyProductId": "06478636",
     "merchandiseCat": "A22020910",
     "baseTradeItemFormat": "EA",
     "barcodes": {
@@ -251,7 +253,7 @@
     "alcoholPercentage":0.0,
     "consumerInformation": {
       "alcoholPercentage": 0.0,
-      "numberOfServings": 2
+      "numberOfServings": 0.25
     },
     "size": {
       "primarySizeDesc" : "primary",
@@ -292,8 +294,8 @@
         "volume": "73728000.00",
         "unitsOfVolume": "MMQ",
         "grossWeight" : "0.000",
-        "unitNetWeight" : 11.0,
-        "drainedWeight" : 1.0,
+        "unitNetWeight" : 11,
+        "drainedWeight" : 1,
         "unitsOfWeight" : "KGM",
         "barcodes" : {
           "shortCode" : ["1234512345123"],

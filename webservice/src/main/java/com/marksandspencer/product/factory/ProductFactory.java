@@ -70,6 +70,7 @@ public class ProductFactory {
 		descriptionList_one.add(description_one);
 		list_one.setProductDescriptions(descriptionList_one);
 		list_one.setProductType(ProductEnums.ProductType.FASHION);
+		list_one.setLastUpdatedSource(Instant.now());
 		final Product.Barcodes barcodes_one = new Product.Barcodes();
 		barcodes_one.setUpc("06478637");
 		list_one.setBarcodes(barcodes_one);
@@ -86,6 +87,7 @@ public class ProductFactory {
 		descriptionList_two.add(description_two);
 		list_two.setProductDescriptions(descriptionList_two);
 		list_two.setProductType(ProductEnums.ProductType.FASHION);
+		list_two.setLastUpdatedSource(Instant.now());
 		final Product.Barcodes barcodes_two = new Product.Barcodes();
 		barcodes_two.setUpc("06478638");
 		list_two.setBarcodes(barcodes_two);
@@ -115,6 +117,7 @@ public class ProductFactory {
 		descriptionList_one.add(description_one);
 		list_one.setProductDescriptions(descriptionList_one);
 		list_one.setProductType(ProductEnums.ProductType.FASHION);
+		list_one.setLastUpdatedSource(Instant.now());
 		final Product.Barcodes barcodes_one = new Product.Barcodes();
 		barcodes_one.setUpc("06478637");
 		list_one.setBarcodes(barcodes_one);
@@ -131,6 +134,7 @@ public class ProductFactory {
 		descriptionList_two.add(description_two);
 		list_two.setProductDescriptions(descriptionList_two);
 		list_two.setProductType(ProductEnums.ProductType.FASHION);
+		list_two.setLastUpdatedSource(Instant.now());
 		final Product.Barcodes barcodes_two = new Product.Barcodes();
 		barcodes_two.setUpc("06478638");
 		list_two.setBarcodes(barcodes_two);
@@ -246,6 +250,7 @@ public class ProductFactory {
 		product.setBaseTradeItemFormat(ProductEnums.BaseTradeItemFormat.EA);
 		product.setProductCategory(ProductEnums.ProductCategory.SINGLE_ART);
 		product.setParentProductId("1-2-1");
+		product.setLegacyProductId("06478636");
 		product.setMerchandiseCat("Womenswear");
 		final Product.Barcodes barcodes_2 = new Product.Barcodes();
 		barcodes_2.setUpc("06478638");
@@ -284,7 +289,7 @@ public class ProductFactory {
 
 		deliveryData.setFutDelMethDate(LocalDate.of(2016, Month.SEPTEMBER, 27));
 
-		product.setDeliveryData(deliveryData);
+		//product.setDeliveryData(deliveryData);
 		final List<Product.DemandPlanning> demandPlanningList = new ArrayList<>(1);
 		Product.DemandPlanning demandPlanning = new Product.DemandPlanning();
 		demandPlanning.setCountry("IE");
@@ -372,8 +377,8 @@ public class ProductFactory {
 		version.setWidth("640.00");
 		version.setUnitsOfDimension("mm");
 		version.setGrossWeight("5.00");
-		version.setUnitNetWeight(Double.valueOf(55));
-		version.setDrainedWeight(Double.valueOf(33));
+		version.setUnitNetWeight(55);
+		version.setDrainedWeight(33);
 		version.setUnitsOfWeight("KGM");
 		version.setVolume("73728000.00");
 		version.setUnitsOfVolume("MMQ");

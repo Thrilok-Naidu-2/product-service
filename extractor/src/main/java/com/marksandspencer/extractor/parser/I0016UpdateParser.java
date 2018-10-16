@@ -6,6 +6,8 @@ import com.marksandspencer.extractor.domain.persistence.BillOfMaterial;
 import com.marksandspencer.extractor.domain.persistence.Colour;
 import com.marksandspencer.extractor.domain.persistence.ColourDescription;
 import com.marksandspencer.extractor.domain.persistence.Customs;
+import com.marksandspencer.extractor.domain.persistence.DeliveryData;
+import com.marksandspencer.extractor.domain.persistence.DeliveryMethodEnums;
 import com.marksandspencer.extractor.domain.persistence.FreshChilled;
 import com.marksandspencer.extractor.domain.persistence.Hierarchies;
 import com.marksandspencer.extractor.domain.persistence.LegacySize;
@@ -23,9 +25,6 @@ import com.marksandspencer.extractor.domain.persistence.StrokeDescription;
 import com.marksandspencer.extractor.domain.persistence.Supplier;
 import com.marksandspencer.extractor.domain.persistence.Tax;
 import com.marksandspencer.extractor.domain.persistence.Version;
-import com.marksandspencer.extractor.domain.persistence.DeliveryData;
-import com.marksandspencer.extractor.domain.persistence.DeliveryMethodEnums;
-
 import com.marksandspencer.extractor.enums.BomUnitQuantityEnum;
 import com.marksandspencer.extractor.logging.ProductLoggingConstants;
 import com.marksandspencer.extractor.service.ReferenceDataService;
@@ -40,6 +39,8 @@ import org.slf4j.MDC;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
+import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.util.ArrayList;
@@ -135,6 +136,7 @@ public class I0016UpdateParser {
             throw e;
         } finally {
             MDC.remove(ProductLoggingConstants.LOGGING_FIELD_PRODUCTID);
+            MDC.remove(ProductLoggingConstants.LOGGING_FIELD_ASSORTMENTLISTTYPE);
         }
     }
 
@@ -353,6 +355,7 @@ public class I0016UpdateParser {
         product.setDemandPlanning(parseDemandPlanning(article.getSite()));
         product.setStrokeDesc(createStrokeDescriptions(article));
         product.setSuspendedDate(createSuspendedDate(article));
+        product.setLegacyProductId(fetchLegacyProductId(article));
 
         if (isNotBlank(article.getTotalShelfLife())) {
             product.setProductLife(createProductLife(article));
@@ -372,7 +375,8 @@ public class I0016UpdateParser {
         product.setProductCategory(parseProductCategory(article.getArticleCategory()));
         product.setParentProductId((String) commonUtils.requiredFieldConversion(articleHeader.getParentArticleNo(), "ParentArticleNo"));
         product.setProductType(parseProductType(articleHeader.getArticleType()));
-        product.setAssortmentListType(parseAssortmentListType(article.getAssortmentListType()));
+        product.setAssortmentListType(ParserUtils.parseAssortmentListType(article.getAssortmentListType()));
+        MDC.put(ProductLoggingConstants.LOGGING_FIELD_ASSORTMENTLISTTYPE, product.getAssortmentListType().toString());
         product.setProductDescriptions(createProductDescriptions(article));
         product.setMerchandiseCat((String) commonUtils.requiredFieldConversion(articleHeader.getMerchandiseCat(), "MerchandiseCat"));
         product.setHierarchyLevel8((String) commonUtils.requiredFieldConversion(getHierarchyLevel8(article), "HierarchyLevel-08"));
@@ -397,22 +401,6 @@ public class I0016UpdateParser {
 		String messageId = i0016Message.getHeader() != null ? i0016Message.getHeader().getMessageId() : null;
 		return (String) commonUtils.requiredFieldConversion(messageId, "MessageId");
 	}
-
-	/**
-     * Assortment List Type is a required attribute so we want to set a default value and log if it is missing.
-     *
-     * @param assortmentListType
-     *         from the xml in a code form that we will map
-     * @return an enum value
-     */
-    private ProductEnums.AssortmentListType parseAssortmentListType(final String assortmentListType) {
-        if (StringUtils.isBlank(assortmentListType) || ProductConstants.assortmentListTypeMap.get(assortmentListType) == null) {
-            LoggingConstants.logRequiredAttributeMsg("AssortmentListType");
-            return ProductEnums.AssortmentListType.NOT_DEFINED;
-        }
-
-        return ProductConstants.assortmentListTypeMap.get(assortmentListType);
-    }
 
     /**
      * Product Category is a required attribute so we want to set a default value and log if it is missing.
@@ -461,7 +449,7 @@ public class I0016UpdateParser {
     private Product.ConsumerInformation createConsumerInformation(final I0016Message.Article article) {
         Product.ConsumerInformation consumerInformation = null;
         Double alcoholPercentage = isNotBlank(article.getAlcoholPercentage()) ? convertToDouble(trimField(article.getAlcoholPercentage())) : null;
-        Integer numberOfServings = parseNumberOfServings(article.getUomList());
+        Double numberOfServings = parseNumberOfServings(article.getUomList());
         if (alcoholPercentage != null || numberOfServings != null) {
             consumerInformation = new Product.ConsumerInformation();
             consumerInformation.setAlcoholPercentage(alcoholPercentage);
@@ -471,17 +459,17 @@ public class I0016UpdateParser {
         return consumerInformation;
     }
 
-    private Integer parseNumberOfServings(List<I0016Message.Uom> uomList) {
-        Integer numberOfServings = null;
+    private Double parseNumberOfServings(List<I0016Message.Uom> uomList) {
+        Double numberOfServings = null;
         if (uomList != null) {
             for (I0016Message.Uom uom : uomList) {
                 if (uom.getUomName() != null && trimField(uom.getUomName()).equalsIgnoreCase(ProductConstants.UoM_POR)) {
                     try {
-                        int baseUoMNumerator = convertToInteger(trimField(uom.getUomToBaseUoMNumerator()));
-                        int baseUoMDenominator = convertToInteger(trimField(uom.getUoMToBaseUoMDenominator()));
+                        double baseUoMNumerator = convertToDouble(trimField(uom.getUomToBaseUoMNumerator()));
+                        double baseUoMDenominator = convertToDouble(trimField(uom.getUoMToBaseUoMDenominator()));
 
-                        if (baseUoMNumerator != -1 && baseUoMDenominator != -1) {
-                            numberOfServings = baseUoMNumerator / baseUoMDenominator;
+                        if (baseUoMNumerator != LoggingConstants.DOUBLE_NOT_DEFINED && baseUoMDenominator != LoggingConstants.DOUBLE_NOT_DEFINED) {
+                            numberOfServings = roundToDecimalScale(baseUoMDenominator / baseUoMNumerator, 3);
                         }
 
                     } catch (Exception e) {
@@ -681,10 +669,10 @@ public class I0016UpdateParser {
                         version.setUnitsOfVolume(uom.getVolumeUoMiso());
                         version.setGrossWeight(uom.getGrossWeight());
 
-                        if (uom.getFoodsUnitWeight() != null) {
-                            version.setUnitNetWeight(convertToDouble(trimField(uom.getFoodsUnitWeight().getUnitNetWeight())));
+                        if (article.getFoodsUnitWeight() != null && !article.getFoodsUnitWeight().isEmpty()) {
+                            version.setUnitNetWeight(convertToInteger(article.getFoodsUnitWeight().get(0).getUnitNetWeight()));
 
-                            version.setDrainedWeight(convertToDouble(trimField(uom.getFoodsUnitWeight().getPackNetContent())));
+                            version.setDrainedWeight(convertToInteger(article.getFoodsUnitWeight().get(0).getPackNetContent()));
                         }
 
                         version.setUnitsOfWeight(uom.getWeightUoMiso());
@@ -838,37 +826,41 @@ public class I0016UpdateParser {
         final Map<ProductEnums.BarcodeType, String> barcodes = new HashMap<>();
         if (notEmptyCollection(article.getUomList())) {
             for (final I0016Message.Uom uom : article.getUomList()) {
-                if (notEmptyCollection(uom.getEan())) {
-                    for (final I0016Message.Ean ean : uom.getEan()) {
-                        if (ean.getIntlArticleNo() != null && ean.getIntlArticleNoCat() != null) {
-                            //Barcode info found in ProductConstants
-                            switch (ean.getIntlArticleNoCat().toUpperCase()) {
-                                case "Z1":
-                                case "Z2":
-                                case "Z9":
-                                case "ZA":
-                                    barcodes.put(ProductEnums.BarcodeType.UPC, ean.getIntlArticleNo());
-                                    break;
-                                case "Z3":
-                                    barcodes.put(ProductEnums.BarcodeType.SHORTCODE, ean.getIntlArticleNo());
-                                    break;
-                                case "Z4":
-                                case "Z5":
-                                case "Z6":
-                                case "Z7":
-                                case "Z8":
-                                case "ZE":
-                                    barcodes.put(ProductEnums.BarcodeType.EAN13, ean.getIntlArticleNo());
-                                    break;
-                                case "ZB":
-                                case "ZC":
-                                    barcodes.put(ProductEnums.BarcodeType.EAN8, ean.getIntlArticleNo());
-                                    break;
-                                default:
-                                    logger.warn("Unrecognised BarcodeType Ignoring: TypeCode:" + ean.getIntlArticleNoCat() + "product: " + article.getArticleNo());
+                if (StringUtils.equals(article.getBaseUoM(), uom.getUomName())) {
+                    if (uom.getMainIntlArticleNo() != null) {
+                        barcodes.put(ProductEnums.BarcodeType.UPC, uom.getMainIntlArticleNo());
+                    }
+                    if (notEmptyCollection(uom.getEan())) {
+                        for (final I0016Message.Ean ean : uom.getEan()) {
+                            if (ean.getIntlArticleNo() != null && ean.getIntlArticleNoCat() != null) {
+                                //Barcode info found in ProductConstants
+                                switch (ean.getIntlArticleNoCat().toUpperCase()) {
+                                    case "Z1":
+                                    case "Z2":
+                                    case "Z9":
+                                    case "ZA":
+                                        break;
+                                    case "Z3":
+                                        barcodes.put(ProductEnums.BarcodeType.SHORTCODE, ean.getIntlArticleNo());
+                                        break;
+                                    case "Z4":
+                                    case "Z5":
+                                    case "Z6":
+                                    case "Z7":
+                                    case "Z8":
+                                    case "ZE":
+                                        barcodes.put(ProductEnums.BarcodeType.EAN13, ean.getIntlArticleNo());
+                                        break;
+                                    case "ZB":
+                                    case "ZC":
+                                        barcodes.put(ProductEnums.BarcodeType.EAN8, ean.getIntlArticleNo());
+                                        break;
+                                    default:
+                                        logger.warn("Unrecognised BarcodeType Ignoring: TypeCode:" + ean.getIntlArticleNoCat() + "product: " + article.getArticleNo());
+                                }
+                            } else {
+                                logger.error("EAN Object missing parameters  CAT:" + ean.getIntlArticleNoCat() + "  NO: " + ean.getIntlArticleNo() + " product: " + article.getArticleNo());
                             }
-                        } else {
-                            logger.error("EAN Object missing parameters  CAT:" + ean.getIntlArticleNoCat() + "  NO: " + ean.getIntlArticleNo() + " product: " + article.getArticleNo());
                         }
                     }
                 }
@@ -883,7 +875,7 @@ public class I0016UpdateParser {
         final String secSizeRange = article.getSecSizeRange();
         final String secSizeIndex = article.getSecondarySizeIndex();
         final ProductEnums.ProductCategory productCategory = parseProductCategory(article.getArticleCategory());
-        final ProductEnums.AssortmentListType assortmentListType = parseAssortmentListType(article.getAssortmentListType());
+        final ProductEnums.AssortmentListType assortmentListType = ParserUtils.parseAssortmentListType(article.getAssortmentListType());
 
         if (isSizeNotAvailable(article)) {
             return null;
@@ -1307,5 +1299,24 @@ public class I0016UpdateParser {
         //The below check is to avoid empty arraylist is returned if no Hierarchy ID found with 'MS'
         return (!(productHierarchies == null || productHierarchies.isEmpty())) ? productHierarchies : null;
     }
+
+    private boolean isUomMatching(String baseUom, I0016Message.Uom uom) {
+        return uom != null && StringUtils.isNotBlank(uom.getUomName()) && baseUom.equalsIgnoreCase(uom.getUomName());
+    }
+
+    private String fetchLegacyProductId(final I0016Message.Article article) {
+        List<I0016Message.Uom> uomList = article.getUomList();
+        String legacyProductId = uomList.stream()
+                .filter(uom -> isUomMatching(article.getBaseUoM(), uom))
+                .findFirst()
+                .map(I0016Message.Uom::getMainIntlArticleNo)
+                .orElse(null);
+        return legacyProductId;
+    }
+
+    public double roundToDecimalScale(double value, int places) {
+        return new BigDecimal(value).setScale(places, RoundingMode.HALF_UP).doubleValue();
+    }
+
 }
 

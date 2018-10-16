@@ -1,0 +1,527 @@
+{
+	"$schema": "http://json-schema.org/draft-04/schema#",
+	"description": "This is the basic product. It contains only strategic attributes, however as service and domain definitions mature this may become an assembled contract of multiple smaller services",
+	"type": "object",
+	"properties": {
+		"productGroupId": {
+			"description": "A roll-up of products into a merchandising groups (e.g. all sizes of same colour, generic article). For C&H this is from I0568 ArticleHeader/Article/ArticleNo, where ArticleCategory == \"01\" (generic) OR \"00\" (single)",
+			"type": "string",
+			"maxLength": 15
+		},
+		"planProductId": {
+			"description": "id that is used by the planning app and links to plan product service (needs to be added to I0568 - the equivalent of the PLM object ID for a colourway)",
+			"type": "string",
+			"maxLength": 18
+		},
+		"category": {
+			"description": "More than likely only 01 and 00, but could be sales sets later. C&H Mapping I0568 ArticleHeader/Article/ArticleCategory and map code to enumerated list for productGroupId",
+			"type": "string",
+			"enum": [
+				"NotDefined",
+				"GenericArticle",
+				"SingleArticle"
+			]
+		},
+		"type": {
+			"description": "This defines whether the article is perishable etc. C&H Mapping I0568 ArticleHeader/ArticleType and map code to enumerated list for productGroupId",
+			"type": "string",
+			"enum": [
+				"Fashion",
+				"HardGoods",
+				"GiftCards",
+				"Perishables",
+				"FoodsNonPerishables",
+				"HouseholdGoods",
+				"PickAndMix",
+				"RawMaterials",
+				"MadeInStore",
+				"FoodCoupons",
+				"GMDeptBucketCodes",
+				"FoodNonStock",
+				"LaunchPack",
+				"GiftVouchers",
+				"TopupForMobile",
+				"iTunes",
+				"NationalLottery",
+				"GMCoupons",
+				"FoodBucketCodes",
+				"GMServiceArticles",
+				"HospitalityDummyCoupon",
+				"DummyProductForProductHierarchy",
+				"FurnitureSundryProducts",
+				"Service",
+				"NonMerchandiseStocked",
+				"Empties",
+				"CartonIdsPackaging",
+				"PackagingMatforEDC",
+				"Consumables",
+				"ReferenceProduct",
+				"Other",
+				"NotDefined"
+			]
+		},
+		"hierarchies": {
+			"description": " for productGroupId",
+			"type": "object",
+			"properties": {
+				"product": {
+					"description": "Defines link to product hierarchy node always level 8. Mapping C&H I0568 ArticleHeader/Article/HierarchyLevel/HierarchyNode",
+					"type": "string"
+				},
+				"merchandising": {
+					"description": "Defines link to merchandising hierarchy node.  C&H Mapping I0568 ArticleHeader/MerchandiseCat",
+					"type": "string"
+				}
+			},
+			"required": [
+				"product",
+				"merchandising"
+			]
+		},
+		"descriptions": {
+			"description": "defines the description interms of description types and language  for productGroupId",
+			"type": "array",
+			"items": {
+				"type": "object",
+				"properties": {
+					"type": {
+						"description": "Description of text type - definition based on field used",
+						"type": "string",
+						"enum": [
+							"Long",
+							"Short",
+							"NotDefined"
+						]
+					},
+					"description": {
+						"description": "For C&H mapping long desciption I0568 ArticleHeader/Article/AdditionalDescription/AdditionalArtDesc; short description ArticleHeader/Article/ArticleDescription/ArticleDesc",
+						"type": "string",
+						"maxLength": 500
+					},
+					"language": {
+						"description": "Language ISO used for Communication or Description. Mapping LangKeyISO",
+						"type": "string",
+						"minLength": 2,
+						"maxLength": 2,
+						"default": "EN"
+					}
+				},
+				"required": [
+					"type",
+					"description",
+					"language"
+				],
+				"additionalProperties": false
+			}
+		},
+		"strokeNumber": {
+			"description": "A stroke number is a group of productGroups that may change in restructures. This can be changed by the business and is only unique be dept. It is managed in SAP and therefore taken from I0016/ArticleHeader/Article/Stroke; except when the creationstatus is null, then taken from I0568/ArticleHeader/Article/Stroke",
+			"type": "string"
+		},
+		"parentId": {
+			"description": "This is the  parent group of productGroups that doesn't change once set (equivalent to style). Should be added to I0568 as the parent groups ID as defined in PLM",
+			"type": "string"
+		},
+		"dept": {
+			"description": "level 5 of the product hierarchy. derived from hierarchy and the level 8 node in the hierachy segment  for productGroupId",
+			"type": "string",
+			"maxLength": 5
+		},
+		"primarySizeRange": {
+			"description": "This is the primary size range group of the product group. Mapping for C&H I0568 ArticleHeader/Article/PrimSizeRange  for productGroupId",
+			"type": "string"
+		},
+		"secondarySizeRange": {
+			"description": "This is the secondary size range group of the product group. Mapping for C&H I0568 ArticleHeader/Article/SecSizeRange  for productGroupId",
+			"type": "string"
+		},
+		"madeForOutlet": {
+			"description": "Is the product made exclusively for outlets (true imples exclusive for outlets). Mapping for C&H I0568 ArticleHeader/Article/Outlet, 1 is true, else false  for productGroupId",
+			"type": "boolean"
+		},
+		"colours": {
+			"description": " for productGroupId",
+			"type": "array",
+			"items": {
+				"type": "object",
+				"properties": {
+					"chart": {
+						"description": "Defines which colour chart is used MandS, Pantone",
+						"type": "string",
+						"enum": [
+							"MandS",
+							"NotDefined"
+						],
+						"default": "MandS"
+					},
+					"code": {
+						"description": "Colour code Id. For C&H I0568 ArticleHeader/Article/ColourCode",
+						"type": "string",
+						"maxLength": 18
+					},
+					"descriptions": {
+						"description": "enables multi-lingual descriptions",
+						"type": "array",
+						"items": {
+							"type": "object",
+							"minProperties": 1,
+							"properties": {
+								"description": {
+									"description": "Colour Definition. For MandS  I0022 W1RFNOD/W1RFOBJ/Z1MD_W1RFOBJT/OBJ_DESC, where Z1MD_CABNM/CHARTYP = 0 and Z1MD_CABNM/W1RFNOD/NODE_LEVEL = 02 and Z1MD_W1RFNOD/Z1MD_W1RFOBJ/OBJ_NAME = colourCode and language (W1RFNOD/W1RFOBJ/Z1MD_W1RFOBJT/SPRAS = E) for EN (based of middleware table M030 table ). Else create extra description/lang combination",
+									"type": "string",
+									"maxLength": 40
+								},
+								"language": {
+									"description": "Language ISO used for Communication or Description. Mapping LangKeyISO. based of middleware table M030 table",
+									"type": "string",
+									"minLength": 2,
+									"maxLength": 2,
+									"default": "EN"
+								}
+							},
+							"required": [
+								"description",
+								"language"
+							],
+							"additionalProperties": false
+						}
+					}
+				},
+				"required": [
+					"chart",
+					"code",
+					"descriptions"
+				]
+			}
+		},
+		"season": {
+			"description": "Indication of the season, in which the trade item is available  for productGroupId",
+			"type": "array",
+			"items": {
+				"type": "object",
+				"properties": {
+					"season": {
+					"description": "identifies the season in the C&H Merchandising Planning calendar. Mapping  for C&H is I0568 ArticleHeader/Article/Season/Season",
+					"type": "string",
+					"enum": [
+						"Spring",
+						"Summer",
+						"Autumn",
+						"Winter",
+						"NotDefined"
+					]
+				},
+				"year": {
+					"description": "The planning year (or contract year). Also used for vintage year of product. For C&H mapping is I0568 ArticleHeader/Article/Season/SeasonYear",
+					"type": "integer",
+					"maxLength": 4
+				},
+				"reprocessingComplexity": {
+					"description": "does the product need extra processing in the DC - labelling, pricing etc For C&H mapping is I0568 ArticleHeader/Article/Season/SeasonalData/SeasonalDataFieldValue, where SeasonalDataFieldName == \"ReprocessingComplexity\". H = \tHANDLING\r\nL = LOW\r\nM = MEDIUM\r\nN = NO COMPLEXITY\r\n dropped if null.",
+					"type": "string",
+					"maxLength": 4,
+					"enum": [
+						"Handling",
+						"Low",
+						"Medium",
+						"NoComplexity",
+						"NotDefined"
+					]
+				},
+				"seasonStatus": {
+					"description": "Status of the product group for the season. For C&H mapping is I0568 ArticleHeader/Article/Season/SeasonalData/SeasonalDataFieldValue, where SeasonalDataFieldName == \"SeasonSKUStatus\". If field not present it is dropped.",
+					"type": "string",
+					"enum": [
+						"Approved",
+						"Adopted",
+						"NotDefined"
+					]
+				},
+				"buyerApprovalInd": {
+					"description": "Has the product group got buyer approval. For C&H mapping is I0568 ArticleHeader/Article/Season/SeasonalData/SeasonalDataFieldValue, where SeasonalDataFieldName == \"buyerApprovalInd\". True = 1, else false  or dropped if null.",
+					"type": "boolean"
+				},
+				"transitMode": {
+					"description": "Has the product group got buyer approval. For C&H mapping is I0568 ArticleHeader/Article/Season/SeasonalData/SeasonalDataFieldValue, where SeasonalDataFieldName == \"TransitMode\" . Z001 is Boxed, Z002 is Hanging, Z003 is Frgt Box-Strd Hanging, Z004 is Strd Box-Disp Hanging, Z005 is Foods\r\n. If field not present it is dropped.",
+					"type": "string",
+					"enum": [
+						"Boxed",
+						"Hanging",
+						"NotDefined",
+						"Frgt Box-Std Hanging",
+						"Strd Box-Disp Hanging",
+						"Foods"
+					]
+				},
+				"buyingRatio": {
+					"description": "code that links to the size ratios in which the buyer will order the sizes when buying the product. For C&H mapping is I0568 ArticleHeader/Article/Season/SeasonalData/SeasonalDataFieldValue, where SeasonalDataFieldName == \"BuyingRatio\" .  If field not present it is dropped.",
+					"type": "string"
+				},
+				"sellingPriceStructure": {
+					"description": "Price band category. For C&H mapping is I0568 ArticleHeader/Article/Season/SeasonalData/SeasonalDataFieldValue, where SeasonalDataFieldName == \"SellingPriceStructure\" .Z1 is Good, Z2 is\t Better, Z3 is Best. If field not present it is dropped.",
+					"type": "string",
+					"enum": [
+						"Good",
+						"Best",
+						"Better",
+						"NotDefined"
+					]
+				},
+				"coreNewness": {
+					"description": "Classification about type of product. For C&H mapping is I0568 ArticleHeader/Article/Season/SeasonalData/SeasonalDataFieldValue, where SeasonalDataFieldName == \"CoreNewness\" .  If field not present it is dropped. The value needs to be mapped to a list of enumerated values. 03\tCORE ESSENTIALS\r\n04\tOTB TRADE\r\n05\tSEASONAL CORE\r\n06\tNEWNESS",
+					"type": "string",
+					"enum": [
+						"Core Essentials",
+						"Seasonal Core",
+						"OTB Trade",
+						"NotDefined",
+						"Newness"
+					]
+				},
+				"suppliers": {
+					"description": "Suppliers of the Product. ",
+					"type": "array",
+					"items": {
+						"type": "object",
+						"properties": {
+							"supplierId": {
+								"description": "Supplier organisation of the Product. For C&H I0568 ArticleHeader/Article/Vendor/VendorNo",
+								"type": "string",
+								"maxLength": 10
+							},
+							"factoryId": {
+								"description": "Used in the supplier has multiple factories that could deliver the product. if there is no factory provided populate with the supplierId. For C&H I0568 ArticleHeader/Article/Vendor/Factory",
+								"type": "string",
+								"maxLength": 10
+							},
+							"countryOfOrigin": {
+								"description": "Country where the factory is, and hence the country of origin of the product. ISO2 code. For C&H I0568 ArticleHeader/Article/Vendor/CountryOfOrigin. If null populate with ND and log.",
+								"type": "string",
+								"maxLength": 2
+							},
+							"productComposition": {
+								"description": "Defines the materials / ingredients of the product. For C&H mapped from I0568 ArticleHeader/Article/Vendor/CompositionDesc",
+								"type": "string"
+							},
+							"activeIndicator": {
+								"description": "Whether factory is active or inactive for that season. For C&H mapped from I0568 Active indicator for the same factory and season/year ",
+								"type": "boolean"
+							}
+						},
+						"required": [
+							"supplierId",
+							"factoryId",
+							"countryOfOrigin",
+							"activeIndicator"
+						]
+					}
+				},
+				"phases": {
+					"description": "Indication of the phase of the systems, in which the trade item is availabler. Taken from I0599  for productGroupId",
+					"type": "array",
+					"items": {
+						"type": "object",
+						"properties": {
+							"Phase": {
+								"description": "phase definition. mapped from I0599 for the same season/year Article/Season/Phase/PhaseNumber. Only phases are present where it is mapped. Therefore need to deal with I0599 adding deleting phases",
+								"type": "number"
+							}
+						},
+						"required": [
+							"Phase"
+						]
+					}
+				},
+				"flowLineInd": {
+					"description": "is this a product used in a previous season. True is yes. For C&H I0568 ArticleHeader/Article/FlowLineInd  for productGroupId",
+					"type": "boolean"
+				},
+				"brandId": {
+					"description": "the brand of the product. For C&H this is a code that is then mapped to a set of values. The code is in I0568 ArticleHeader/Article/BrandId.  000 = M&S Brand\r\n001 = Limited Collection\r\n002 = Per Una\r\n003 = Autograph\r\n004 = Blue Harbour\r\n005 = Collezione\r\n006 = Portfolio\r\n007 = Classics\r\n008 = Big & Tall\r\n009 = Adored\r\n010 = Ceriso\r\n011 = FLORENTYA\r\n012 = Angel\r\n013 = North Coast\r\n014 = Indigo Collection\r\n015 = Non MNS Brand\r\n016 = FOOTGLOVE\r\n017 = M AND S COLLECTION\r\n018 = PETIT BEBE\r\n019 = SPEZIALE\r\n020 = TWIGGY\r\n021 = WALKMATES\r\n022 = SAVILE ROW INSPIRED\r\n023 = RAGDALE HALL\r\n024 = ROYAL JELLY\r\n025 = WHITE SCENTS\r\n026 = LA MAISON DE SENTEURS\r\n027 = NATURES EXTRACTS\r\n028 = FORMULA\r\n029 = CURVE\r\n030 = OXO\r\n031 = Joseph Joseph\r\n032 = Chefen\r\n033 = Tefal\r\n034 = MATERNITY\r\n035\tKEEPCUP",
+					"type": "string",
+					"enum": [
+						"M&S Brand",
+						"Limited Collection",
+						"Per Una",
+						"Autograph",
+						"Blue Harbour",
+						"Collezione",
+						"Portfolio",
+						"Classics",
+						"Big & Tall",
+						"Adored",
+						"Ceriso",
+						"Florentya",
+						"Angel",
+						"North Coast",
+						"Indigo Collection",
+						"Non MNS Brand",
+						"Footglove",
+						"M&S Collection",
+						"Petit Bebe",
+						"Speziale",
+						"Twiggy",
+						"Walkmates",
+						"Savile Row Inspired",
+						"Ragdale Hall",
+						"Royal Jelly",
+						"White Scents",
+						"La Maison de Senteurs",
+						"Natures Extracts",
+						"Formula",
+						"Curve",
+						"Oxo",
+						"Joseph Joseph",
+						"Chefen",
+						"Tefal",
+						"Maternity",
+						"Keepcup",
+						"NotDefined"
+					]
+				}
+			},
+			"required": [
+				"year",
+				"flowLineInd"
+			]
+				
+			}
+		},
+		"status": {
+			"description": "Defines the state in the lifecycle of a product. This is also used to identify if the product can be bought and can be date driven. Mapping I0016/ArticleHeader/Article/CreationStatus for productGroupId",
+			"type": "string",
+			"enum": [
+				"01",
+				"02",
+				"03",
+				"04",
+				"05",
+				"06",
+				"07",
+				"08",
+				"NotDefined"
+			]
+		},
+		"plmStatus": {
+			"description": "Defines the state in the lifecycle of a product in development. Mapping I0568/ArticleHeader/Article/CreationStatus for productGroupId",
+			"type": "string",
+			"enum": [
+				"01",
+				"02",
+				"03",
+				"04",
+				"05",
+				"06",
+				"07",
+				"08",
+				"NotDefined"
+			]
+		},
+		"customsDutyPrefInd": {
+			"description": "Customs Duty Preferential Status from the combination of Finished Good Country of Origin & Fabric CoO. For C&H I0568 ArticleHeader/Article/CustomsDutyPrefInd for productGroupId. True is  set when value = Y (i.e. yes)",
+			"type": "boolean"
+		},
+		"customsDutyGrp": {
+			"description": "the group used to identified a custom code. For C&H I0568 ArticleHeader/Article/customsDutyGrp for productGroupId",
+			"type": "string"
+		},
+		"licensedCharacterCode\t": {
+			"description": "the group used to identified a custom code. For C&H I0568 ArticleHeader/Article/LicensedCharacter  for productGroupId. ",
+			"type": "string"
+		},
+		"licensedCharacter": {
+			"description": "look up licensedCharacterCode against Middleware table M041",
+			"type": "string"
+		},
+		"variants": {
+			"description": "Size - used to define the variants",
+			"type": "object",
+			"properties": {
+				"productId": {
+					"description": "variantId, which is a product. In I0568 If (ns0:Payload/ns0:ArticleHeader/Article/ArticleCategory == \"02\")\r\n\r\nthen\r\n\r\nproductVariants/variantId= ns0:Payload/ns0:ArticleHeader/Article/ArticleNo",
+					"type": "string"
+				},
+				"primarySizeIndex": {
+					"description": "This is the index within the range.  Mapping for C&H from I0568 ArticleHeader/Article/PrimSizeIndex",
+					"type": "string"
+				},
+				"primarySizeDesc": {
+					"description": "This is the primary size description of the article.  Mapping IF productCategory = singleArticle AND Assortment Type = (A or C) then set to '1SIZE', ELSEIF I0022/Z1MD_W1RFNOD/Z1MD_W1RFOBJ/Z1MD_W1RFOBJT/OBJ_DESC, where language is english, Z1MD_CABNM/CHARTYP =1, Z1MD_W1RFNOD/NODE_NAME = I0568/article/PrimSizeRange and Z1MD_W1RFNOD/NODE_LEVEL = 02, I0022/Z1MD_W1RFNOD/Z1MD_W1RFOBJ/CSTFLD03 (last 2 chars due to I0016 CDF defn) = PrimSizeIndex",
+					"type": "string"
+				},
+				"primaryRangeCode": {
+					"description": "the code used to define which range group. Used for sizing - future proof ",
+					"type": "string"
+				},
+				"secondarySizeIndex": {
+					"description": "This is the index within the range.  Mapping for C&H from I0568 ArticleHeader/Article/SecSizeIndex",
+					"type": "string"
+				},
+				"secondarySizeDesc": {
+					"description": "This is the secondary size description of the article. Mapping I0022/Z1MD_W1RFNOD/Z1MD_W1RFOBJ/Z1MD_W1RFOBJT/OBJ_DESC, where language is english, Z1MD_CABNM/CHARTYP =2, Z1MD_W1RFNOD/NODE_NAME  = I0568/article/SecSizeRange and Z1MD_W1RFNOD/NODE_LEVEL = 02, I0022/Z1MD_W1RFNOD/Z1MD_W1RFOBJ/CSTFLD03 (last 2 chars due to I0016 CDF defn) = SecSizeIndex",
+					"type": "string"
+				},
+				"secondaryRangeCode": {
+					"description": "the code used to define which range group. Used for sizing - future proof",
+					"type": "string"
+				}
+			},
+			"required": [
+				"primarySizeIndex",
+				"primarySizeDesc",
+				"secondarySizeIndex"
+			]
+		},
+		"baseTradeItemFormat": {
+			"description": "Only EA or KGM allowed. Defines the base units of the product. If getting the productGrpId from I0568 set to EA",
+			"type": "string",
+			"enum": [
+				"EA",
+				"KGM",
+				"UNKNOWN",
+				"NotDefined"
+			]
+		},
+		"assortmentListType": {
+			"description": "Defines whether the article is foods, ClothingAndHome or out;et. If getting the productGrpId from I0568 and madeForOutlet not set then C&H, if Id from I0568 and madeForOutlet is set then Outlet, else food ",
+			"type": "string",
+			"enum": [
+				"ClothingAndHome",
+				"Foods",
+				"Outlet",
+				"NotDefined"
+			]
+		},
+		"flexibleAttributes": {
+			"description": "for C&H taken from I0568 for each ArticleHeader/Article/Characteristic segement. Only populated when ArticleHeader/Article/Characteristic/CharacteristicValue is not null - phase 2, as ideally removed from product and placed in reporting",
+			"type": "array",
+			"items": {
+				"type": "object",
+				"properties": {
+					"name": {
+						"description": "Only populated when ArticleHeader/Article/Characteristic/CharacteristicValue is not null. For C&H take the I0568 field value  ArticleHeader/Article/Characteristic/CharacteristicName and lookup against I0022 where CharacteristicValue = Z1MD_CABNM/Z1MD_W1RFNOD/NODE_NAME and Z1MD_CABNM/ATNAM, then set name to Z1MD_CABNM/Z1MD_W1RFNOD/Z1MD_W1RFNODT/NODE_DESC",
+						"type": "string"
+					},
+					"value": {
+						"description": "For C&H take the I0568 field value  ArticleHeader/Article/Characteristic/CharacteristicValue and lookup against I0022 where CharacteristicValue = Z1MD_CABNM/Z1MD_W1RFNOD/Z1MD_W1RFOBJ/OBJ_NAME where  CharacteristicValue = Z1MD_CABNM/ATNAM, then set name to Z1MD_W1RFOBJ/Z1MD_W1RFOBJT/OBJ_DESC",
+						"type": "string"
+					}
+				},
+				"required": [
+					"name",
+					"value"
+				]
+			}
+		}
+	},
+	"required": [
+		"productGroupId",
+		"category",
+		"type",
+		"hierarchies",
+		"descriptions",
+		"plmStatus",
+		"baseTradeItemFormat",
+		"assortmentListType"
+	]
+}

@@ -15,8 +15,11 @@ import org.springframework.data.mongodb.core.aggregation.MatchOperation;
 import org.springframework.data.mongodb.core.query.Criteria;
 import org.springframework.data.mongodb.core.query.Query;
 
+import java.sql.Date;
+import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 import static org.apache.commons.lang3.StringUtils.isEmpty;
 import static org.apache.commons.lang3.StringUtils.isNotEmpty;
@@ -53,6 +56,8 @@ public class ProductRepositoryImpl implements ProductRepositoryGrouping, Product
 
     private static final String PRODUCT_FIELD_STATUS = "status";
 
+    private static final String PRODUCT_FIELD_LAST_UPDATE_SOURCE = "lastUpdatedSource";
+
     private final MongoTemplate mongoTemplate;
 
     private static final String DOLLAR = "$";
@@ -81,17 +86,18 @@ public class ProductRepositoryImpl implements ProductRepositoryGrouping, Product
     }
 
     @Override
-    public List<Group> findGroupsByGroupingWithAttributeWithOptionalFilterInDatabase(final String grouping, final String searchAttribute, final List<String> searchValues, final String filter, final String filterValue) {
-        return findGroupsByGroupingWithAttributeWithOptionalFilter(grouping, searchAttribute, searchValues, filter, filterValue);
+    public List<Group> findGroupsByGroupingWithAttributeWithOptionalFilterInDatabase(final String grouping, final String searchAttribute, final List<String> searchValues, final String filter, final String filterValue, final String filter2, final String filterValue2) {
+        return findGroupsByGroupingWithAttributeWithOptionalFilter(grouping, searchAttribute, searchValues, filter, filterValue, filter2, filterValue2);
     }
 
     @Override
-    public List<Group> findNestedGroupsByGroupingsWithAttributeWithOptionalFilterInDatabase(final String topGrouping, final String nestedGrouping, final String searchAttribute, final List<String> searchValues, final String filter, final String filterValue) {
-        return findNestedGroupsByGroupingsWithAttributeWithOptionalFilter(topGrouping, nestedGrouping, searchAttribute, searchValues, filter, filterValue);
+    public List<Group> findNestedGroupsByGroupingsWithAttributeWithOptionalFilterInDatabase(final String topGrouping, final String nestedGrouping, final String searchAttribute, final List<String> searchValues,
+                                                                                            final String filter, final String filterValue, final String filter2, final String filterValue2) {
+        return findNestedGroupsByGroupingsWithAttributeWithOptionalFilter(topGrouping, nestedGrouping, searchAttribute, searchValues, filter, filterValue, filter2, filterValue2);
     }
 
     @Override
-    public Page<Product> findByParamsMatchRegex(String productId, String description, String barcode, String barcodeType, String strokeNumber, String colourCode, String assortmentListType, String status, Pageable pageable) {
+    public Page<Product> findByParamsMatchRegex(String productId, String description, String barcode, String barcodeType, String strokeNumber, String colourCode, String assortmentListType, String status, Instant updatedFrom, Instant updatedTo, Pageable pageable) {
         Criteria criteria = new Criteria();
         if (isNotEmpty(productId)) {
             criteria = criteria.and(PRODUCT_FIELD_ID).regex(productId);
@@ -131,6 +137,14 @@ public class ProductRepositoryImpl implements ProductRepositoryGrouping, Product
             criteria = criteria.and(PRODUCT_FIELD_STATUS).regex(status);
         }
 
+        if (updatedFrom != null && updatedTo != null) {
+            criteria = criteria.and(PRODUCT_FIELD_LAST_UPDATE_SOURCE).gte(Date.from(updatedFrom)).lte(Date.from(updatedTo));
+        } else if (updatedFrom != null) {
+            criteria = criteria.and(PRODUCT_FIELD_LAST_UPDATE_SOURCE).gte(Date.from(updatedFrom));
+        } else if (updatedTo != null) {
+            criteria = criteria.and(PRODUCT_FIELD_LAST_UPDATE_SOURCE).lte(Date.from(updatedTo));
+        }
+
         Query query = new Query().addCriteria(criteria).with(pageable);
 
         long total = mongoTemplate.count(query, Product.class);
@@ -149,8 +163,8 @@ public class ProductRepositoryImpl implements ProductRepositoryGrouping, Product
      * @param searchAttribute The attribute name to search values for.
      * @param searchValues The list of values to match a product with the given attribute against.
      */
-    public List<Group> findGroupsByGroupingWithAttributeWithOptionalFilter(final String grouping, final String searchAttribute, final List<String> searchValues, final String filter, final String filterValue) {
-        final List<AggregationOperation> aggregationOperations = getMatchOperations(searchAttribute, searchValues, filter, filterValue);
+    public List<Group> findGroupsByGroupingWithAttributeWithOptionalFilter(final String grouping, final String searchAttribute, final List<String> searchValues, final String filter, final String filterValue, final String filter2, final String filterValue2) {
+        final List<AggregationOperation> aggregationOperations = getMatchOperations(searchAttribute, searchValues, filter, filterValue, filter2, filterValue2);
         return findProductIdsInGroup(grouping, aggregationOperations);
     }
 
@@ -185,22 +199,28 @@ public class ProductRepositoryImpl implements ProductRepositoryGrouping, Product
      * @param searchAttribute The attribute name to search values for.
      * @param searchValues The list of values to match a product with the given attribute against.
      */
-    public List<Group> findNestedGroupsByGroupingsWithAttributeWithOptionalFilter(final String topGrouping, final String nestedGrouping, final String searchAttribute, final List<String> searchValues, final String filter, final String filterValue) {
-        final List<AggregationOperation> aggregationOperations = getMatchOperations(searchAttribute, searchValues, filter, filterValue);
+    public List<Group> findNestedGroupsByGroupingsWithAttributeWithOptionalFilter(final String topGrouping, final String nestedGrouping, final String searchAttribute, final List<String> searchValues, final String filter, final String filterValue, final String filter2, final String filterValue2) {
+        final List<AggregationOperation> aggregationOperations = getMatchOperations(searchAttribute, searchValues, filter, filterValue, filter2, filterValue2);
         return findProductIdsInNestedGroups(topGrouping, nestedGrouping, aggregationOperations);
     }
 
-    private List<AggregationOperation> getMatchOperations(final String searchAttribute, final List<String> searchValues, final String filterAttribute, final String filterValue) {
+    private List<AggregationOperation> getMatchOperations(final String searchAttribute, final List<String> searchValues, final String filterAttribute, final String filterValue, final String filterAttribute2, final String filterValue2) {
         final List<AggregationOperation> aggregationOperations = new ArrayList<>();
-        if (!filterValue.isEmpty()) {
-            aggregationOperations.add(getMatchAttributeValueOperation(filterAttribute, filterValue));
+        if (!filterValue.isEmpty() || !filterValue2.isEmpty()) {
+            aggregationOperations.add(getMatchAttributeValueOperation(filterAttribute, filterValue, filterAttribute2, filterValue2));
         }
         aggregationOperations.add(getMatchAttributeInListOperation(searchAttribute, searchValues));
         return aggregationOperations;
     }
 
-    private MatchOperation getMatchAttributeValueOperation(final String searchAttribute, final String searchValue) {
-        final Criteria criteria = where(searchAttribute).is(searchValue);
+    private MatchOperation getMatchAttributeValueOperation(final String searchAttribute, final String searchValue, final String searchAttribute2, final String searchValue2) {
+        Criteria criteria = new Criteria();
+        if (!searchValue.isEmpty() && searchValue2.isEmpty()) {
+            criteria = criteria.where(searchAttribute).is(searchValue);
+        }
+        if (!searchValue.isEmpty() && !searchValue2.isEmpty()) {
+            criteria = criteria.where(searchAttribute).is(searchValue).and(searchAttribute2).is(searchValue2);
+        }
         return match(criteria);
     }
 
@@ -255,5 +275,26 @@ public class ProductRepositoryImpl implements ProductRepositoryGrouping, Product
     private List<Group> getAggregationResults(final List<AggregationOperation> aggregationOperations) {
         return mongoTemplate.aggregate(Aggregation.newAggregation(aggregationOperations),
                 Product.class, Group.class).getMappedResults();
+    }
+
+    @Override
+    public Page<Product> listProductsByLastUpdatedSourceAndAssortmentListType(Optional<Instant> updatedFrom, final Optional<Instant> updatedTo, Optional<String> assortmentListType, final Pageable pageable) {
+        Criteria criteria = new Criteria();
+        if (updatedFrom.isPresent() && updatedTo.isPresent()) {
+            criteria = criteria.where(PRODUCT_FIELD_LAST_UPDATE_SOURCE).gte(Date.from(updatedFrom.get())).lte(Date.from(updatedTo.get()));
+        } else if (updatedFrom.isPresent()) {
+            criteria = criteria.and(PRODUCT_FIELD_LAST_UPDATE_SOURCE).gte(Date.from(updatedFrom.get()));
+        } else if (updatedTo.isPresent()) {
+            criteria = criteria.and(PRODUCT_FIELD_LAST_UPDATE_SOURCE).lte(Date.from(updatedTo.get()));
+        }
+        if (assortmentListType.isPresent()) {
+            criteria = criteria.and(PRODUCT_FIELD_ASSORTMENT_LIST_TYPE).regex(assortmentListType.get());
+        }
+
+        Query query = new Query().addCriteria(criteria).with(pageable);
+
+        long total = mongoTemplate.count(query, Product.class);
+        List<Product> products = mongoTemplate.find(query, Product.class);
+        return new PageImpl<Product>(products, pageable, total);
     }
 }

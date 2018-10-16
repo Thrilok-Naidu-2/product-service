@@ -1,6 +1,7 @@
 package com.marksandspencer.extractor.configuration;
 
-import com.marksandspencer.common.service.EventHubService;
+import com.marksandspencer.eventhub.service.EventHubService;
+import com.marksandspencer.events.integrity.service.EventIntegrityService;
 import com.marksandspencer.extractor.domain.kafka.I0016Message;
 import com.marksandspencer.extractor.domain.mq.I0022Message;
 import com.marksandspencer.utils.json.util.ValidationJsonUtils;
@@ -37,11 +38,22 @@ public class ApplicationConfig extends WebMvcConfigurerAdapter {
 	@Value("${spring.data.mongodb.maxConnectionIdleTimeInMs}")
 	private int maxConnectionIdleTimeInMs;
 
+	/**
+	 * This is used in the ProductDeleted  persistence class when setting the name of the collection in the database.
+	 */
+	@Value("${spring.data.mongodb.productDeletedCollectionName}")
+	private String productDeletedCollectionName;
+
+	@Bean
+	public EventIntegrityService eventIntegrityService() {
+		return new EventIntegrityService();
+	}
+
 	@Bean
 	public EventHubService eventHubService(@Value("${eventhub.sasKey}") final String sasKey,
-	                                       @Value("${eventhub.sasKeyName}") final String sasKeyName,
-	                                       @Value("${eventhub.nameSpaceName}") final String nameSpaceName,
-	                                       @Value("${eventhub.eventHubName}") final String eventHubName) {
+										   @Value("${eventhub.sasKeyName}") final String sasKeyName,
+										   @Value("${eventhub.nameSpaceName}") final String nameSpaceName,
+										   @Value("${eventhub.eventHubName}") final String eventHubName) {
 		return new EventHubService(sasKey, sasKeyName, nameSpaceName, eventHubName, null);
 	}
 
@@ -60,6 +72,14 @@ public class ApplicationConfig extends WebMvcConfigurerAdapter {
 
 	public void setCollectionName(final String collectionName) {
 		this.collectionName = collectionName;
+	}
+
+	public String getProductDeletedCollectionName() {
+		return productDeletedCollectionName;
+	}
+
+	public void setProductDeletedCollectionName(String productDeletedCollectionName) {
+		this.productDeletedCollectionName = productDeletedCollectionName;
 	}
 
 	@Bean

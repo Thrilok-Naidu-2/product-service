@@ -1,7 +1,7 @@
 #%RAML 1.0
 title: Product-Service
 version: v1
-baseUri: http://{host}/api/products/v{apiversion}
+baseUri: https://{host}/api/products/v{apiversion}
 description: This is the definition of the Product Service Domain.
 baseUriParameters:
   host:
@@ -22,37 +22,60 @@ securitySchemes:
       This API supports Basic Authentication (API Keys) using the [trusted sub-system pattern](https://confluence.platform.mnscorp.net/display/SER/Authorisation+and+Authentication+Patterns)
     type: Basic Authentication
 securedBy: [basic]
-protocols: [HTTP, HTTPS]
+protocols: [HTTPS]
 types:
   common-error-response-json: !include common/common-error-response.schema.json
   BasicProduct:
     type: !include responses/get-product-200.schema.json
     example: !include responses/get-product-200.example.json
+    description: This is the main product details resource.
   ProductListing:
     type: !include responses/get-products-listings-200.schema.json
     example: !include responses/get-products-listings-200.example.json
+    description: A product object with a subset of the product attributes.  This resource is mostly used for gettings lists of products.
+  ProductFirstLive:
+      type: !include responses/get-product-status-200.schema.json
+      example: !include responses/get-product-status-200.example.json
+      description: This object is the product id and few of its attributes for that product. This resource is mostly used for gettings product status events.
   ProductBom:
     type: !include responses/get-product-bom-200.schema.json
     example: !include responses/get-product-bom-200.example.json
+    description: This object is the product id and the bom details for that product.
   DeliveryData:
     type: !include responses/get-deliverydata-200.schema.json
     example: !include responses/get-deliverydata-200.example.json
+    description: The delivery data of the product is in this local context object for now until it moves into the Supply Chain Domain.
   DataExtract:
     type: !include responses/products-extract.schema.json
     example: !include responses/products-extract.example.json
+    description: This is the format of BasicProduct for a batch driven data extract.
   DataExtract-Bom:
     type: !include responses/products-extract-boms.schema.json
     example: !include responses/products-extract-boms.example.json
+    description: This is the format of product id and product bom details for a batch driven data extract.
   DataExtract-SupplyChain:
     type: !include responses/products-extract-supplychain.schema.json
     example: !include responses/products-extract-supplychain.example.json
+    description: This is the format of product id and replenishment method for a batch driven data extract.
   DataExtract-DeliveryData:
     type: !include responses/products-extract-deliverydata.schema.json
     example: !include responses/products-extract-deliverydata.example.json
+    description: This is the format of product id and delivery data for a batch driven data extract.
+  DataExtract-DeletedProducts:
+    type: !include responses/products-extract-deleted.schema.json
+    example: !include responses/products-extract-deleted.example.json
+    description: This is the format of deleted product id [status 8 or no UPC] and associated deleted product data for a batch driven data extract.
+  DataExtract-FirstLive:
+    type: !include responses/product-status-event-extract.schema.json
+    example: !include responses/product-status-event-extract.example.json
+    description: This is the format of product id with it's earliest status change and delivery data for a batch driven data extract.
+
 documentation:
   - title: Overview
     content: |
       The Product Service Domain contains the definition of all endpoints (operation and events) that are part of the Product Service Domain.
+      For product packs visit the productpack-service-console.
+      For product assembly visit product-assembly-console.
 
       Each Resource (Operation / Event) described here provides:
       - a list of the request URL,
@@ -65,9 +88,20 @@ documentation:
       - Article Number exists and is composed of digits only
       - Article has an EAN in its UoM (valid barcode)
 
-      Products are deleted from the database when they reach status 08.
+      DataExtract:
+        Provides a complete extract of the database view.
+        For more details about Product Service dataextract endpoints refer to documentation:
+        https://confluence.platform.mnscorp.net/display/EE/Data+Extract
+
+      Products are deleted from the database when they reach status 08 or have the barcode removed.
 
       The schema and examples for the request and response contracts are also defined. Further information about the data entities within a request can be found in the [Glossary] (https://mnscorp.sharepoint.com/sites/Glossary/Lists/Enterprise%20Data%20Glossary/Glossary.aspx)
+
+
+  - title: Contact Us
+    content: |
+      Enterprise Services team can be emailed at grp-mainframeservicesteam@mnscorp.net.
+      Visit us in Stockley Park - Floor 2, NW corner.
 resourceTypes:
   general-types: !include common/header-resourcetypes-trait.yaml
 traits: !include common/common-traits.yaml
@@ -76,9 +110,10 @@ traits: !include common/common-traits.yaml
     This returns a listing of all of the datasets available for the api.
     This is a reduced data set, and can be filtered using parameter. This is a GET only api, and no ID is passed.
     It is our basic search facility and does not return all attributes of the object just:
-    - ProductID,
+    - ProductID
     - Product description
     - Product Type
+    - Last Updated Source
     - Barcode values
     - Stroke Number
     - Colour Code
@@ -88,6 +123,23 @@ traits: !include common/common-traits.yaml
     description: This will return a list of all the products with some key attributes and the hypermedia for paging.
     securedBy: basic
     is: [with-common-error-responses-json, with-paging]
+    queryParameters:
+      updatedFromDate?:
+        displayName: updated from date
+        description: updated from date to filter by. Supported ISO DateTime versions are [yyyy-MM-dd, yyyy-MM-dd'T'HH:mm:ss.SSSZ]
+        type: string
+        example: "2018-05-07T14:42:38Z"
+      updatedToDate?:
+        displayName: updated to date
+        description: updated to date to filter by. Supported ISO DateTime versions are [yyyy-MM-dd, yyyy-MM-dd'T'HH:mm:ss.SSSZ]
+        type: string
+        example: "2018-05-07T14:42:38Z"
+      assortmentListType?:
+        displayName: assortment list type
+        description: assortment list type to filter by. Possible values are [C_AND_H, FOODS, OUTLET, NOT_DEFINED]
+        type: string
+        example: "C_AND_H"
+        enum: ["C_AND_H", "FOODS", "OUTLET", "NOT_DEFINED"]
     responses:
       200:
         body:
@@ -300,12 +352,13 @@ traits: !include common/common-traits.yaml
         description: Status of product set in SAP
         type: string
         example: "05"
-        enum: ["03","04","05","06","07","08"]
-      barcodeType:
+        enum: ["03","04","05","06","07"]
+      barcodeType?:
         displayName: barcodeType parameter
         description: used to filter out the barcodeType
         type: string
         example: "shortCode"
+        default: "upc"
         enum: ["upc","shortCode","ean8","ean13"]
     is: [with-common-error-responses-json]
     responses:
@@ -314,40 +367,6 @@ traits: !include common/common-traits.yaml
           application/json:
             type: !include responses/get-product-200.schema.json
             example: !include responses/get-product-200.example.json
-  post:
-    (deprecate): Move to /ids
-    displayName: POST_product_details_list
-    description: |
-      TO BE REMOVED PERMENANTLY - Should be /ids post, and no query parameters
-      Post a list of product Ids and get a list of products back with optional filters.
-    securedBy: basic
-    queryParameters:
-      stroke?:
-        displayName: stroke filter
-        description: stroke number to filter by
-        type: string
-        example: "12234"
-      replenishmentMethod?:
-        description: filter by replenishment method
-        type: string
-        enum: ["outlet", "mainchain"]
-        example: "outlet"
-      colourCode?:
-        displayName: Colour Code
-        description: Colour code of the product
-        type: string
-        example: "Y0"
-    body:
-      application/json:
-        type: !include requests/request-details-products-productIds.schema.json
-        example: !include requests/request-details-products-productIds.example.json
-    is: [with-common-error-responses-json]
-    responses:
-      200:
-        body:
-          application/json:
-            type: !include responses/get-products-200.schema.json
-            example: !include responses/get-products-200.example.json
   /barcodes:
     type: general-types
     post:
@@ -373,11 +392,12 @@ traits: !include common/common-traits.yaml
           description: Colour code of the product
           type: string
           example: "Y0"
-        barcodeType:
+        barcodeType?:
           displayName: barcodeType parameter
           description: used to filter out the barcodeType
           type: string
           example: "shortCode"
+          default: "upc"
           enum: ["upc","shortCode","ean8","ean13"]
       body:
         application/json:
@@ -389,49 +409,31 @@ traits: !include common/common-traits.yaml
             application/json:
               type: !include responses/get-products-200.schema.json
               example: !include responses/get-products-200.example.json
-  /item:
-    type: general-types
-    post:
-      (deprecate): Rename to /hierarchyLevel8Values
-      displayName: POST_product_details_hierarchy_level_8_listings
-      description: |
-        TO BE REMOVED PERMENANTLY - should return basic product.
-        Post a list of hierarchy level 8 values to get a list of product listings back.
-        With optional filters available.
-      securedBy: basic
-      is: [with-common-error-responses-json, with-paging]
-      queryParameters:
-        stroke?:
-          displayName: stroke filter
-          description: stroke number to filter by
-          type: string
-          example: "12234"
-        replenishmentMethod?:
-          description: filter by replenishment method
-          type: string
-          enum: ["outlet", "mainchain"]
-          example: "outlet"
-      body:
-        application/json:
-          type: !include requests/request-post-hierarchy-level-8-values.schema.json
-          example: !include requests/request-post-hierarchy-level-8-values.example.json
-      responses:
-        200:
-          body:
-            application/json:
-              type: !include responses/get-products-listings-paging-200.schema.json
-              example: !include responses/get-products-listings-paging-200.example.json
   /hierarchyLevel8Values:
       type: general-types
       post:
         displayName: POST_product_details_hierarchy_level_8_listings
         description: |
-          should return basic product.
           Post a list of hierarchy level 8 values to get a list of product listings back.
+          If grouping parameter is given then we get a list of product grouped according to the given hierarchy level 8 values and the grouping given.
+          When grouping is specified the content-type in the response header changes based on the grouping and corresponding schema is returned.
+          If grouping is not specified listing schema is returned with default content-type
           With optional filters available.
         securedBy: basic
         is: [with-common-error-responses-json, with-paging]
         queryParameters:
+          hierarchyLevel8Values:
+            displayName: attribute to filter by
+            description: used to filter the products based on the value given.
+            example: F8-F321175
+          grouping:
+            displayName: attribute to group by
+            description: grouping can be done as strokeNumber or colourCode or parentProductId and a combination of strokeNumber,colourCode only.(Grouping does not support paging)
+            example: strokeNumber
+            enum:
+             - strokeNumber
+             - parentProductId
+             - colourCode
           stroke?:
             displayName: stroke filter
             description: stroke number to filter by
@@ -450,8 +452,17 @@ traits: !include common/common-traits.yaml
           200:
             body:
               application/json:
-                type: !include responses/get-products-listings-paging-200.schema.json
-                example: !include responses/get-products-listings-paging-200.example.json
+                type: !include responses/get-products-listings-200.schema.json
+                example: !include responses/get-products-listings-200.example.json
+              application/x-group-stroke+json:
+                type: !include responses/group-200.schema.json
+                example: !include responses/group-200.example.json
+              application/x-group-stroke-colour+json:
+                type: !include responses/nested-group-stroke-colour-200.schema.json
+                example: !include responses/get-products-grouped-by-strokeNumber-colourCode-response.example.json
+              application/x-group-parentProduct+json:
+                type: !include responses/group-200.schema.json
+                example: !include responses/get-products-grouped-by-parentProductId-response.example.json
 /ids:
   description: |
     Returns the complete products definitions based on search attributes of productId, barcodes, or hierarchyLevel8.
@@ -510,7 +521,7 @@ traits: !include common/common-traits.yaml
         example: "cake"
       barcode?:
         displayName: Barcode
-        description: partial/full upc barcode
+        description: partial/full barcode
         type: string
         example: "06478636"
       strokeNumber?:
@@ -527,20 +538,31 @@ traits: !include common/common-traits.yaml
         displayName: Assortment List Type
         description: Defines whether the article is Foods, Outlet or Clothing and Home
         type: string
-        example: "Foods"
-        enum: ["Foods", "ClothingAndHome", "Outlet"]
+        example: "FOODS"
+        enum: ["C_AND_H", "FOODS", "OUTLET", "NOT_DEFINED"]
       status?:
         displayName: SAP product Status
         description: Defines the state in the lifecycle of a product
         type: string
         example: "05"
-        enum: ["03","04","05","06","07","08"]
-      barcodeType:
+        enum: ["03","04","05","06","07"]
+      barcodeType?:
         displayName: barcodeType parameter
         description: used to filter out the barcodeType
         type: string
         example: "shortCode"
+        default: "upc"
         enum: ["upc","shortCode","ean8","ean13"]
+      updatedFromDate?:
+        displayName: updated from date
+        description: updated from date to filter by. Supported ISO DateTime versions are [yyyy-MM-dd, yyyy-MM-dd'T'HH:mm:ss.SSSZ]
+        type: string
+        example: "2018-05-07T14:42:38Z"
+      updatedToDate?:
+        displayName: updated to date
+        description: updated to date to filter by. Supported ISO DateTime versions are [yyyy-MM-dd, yyyy-MM-dd'T'HH:mm:ss.SSSZ]
+        type: string
+        example: "2018-05-07T14:42:38Z"
     securedBy: basic
     is: [with-common-error-responses-json, with-paging]
     responses:
@@ -549,6 +571,45 @@ traits: !include common/common-traits.yaml
           application/json:
             type: !include responses/get-products-listings-paging-200.schema.json
             example: !include responses/get-products-listings-paging-200.example.json
+/firstlive/id/{productId}:
+  description: Returns the first active live date for the given product with status 05
+  type: general-types
+  uriParameters:
+    productId:
+      displayName: productId
+      description: unique ID of the product (SAP Article Number)
+      example: "63423223001"
+  get:
+    displayName: GET_product_firstlive_by_id
+    description: Returns the first active live date for the given product with status 05
+    securedBy: basic
+    is: [with-common-error-responses-json]
+    responses:
+      200:
+        body:
+          application/json:
+            type: !include responses/get-product-status-200.schema.json
+            example: !include responses/get-product-status-200.example.json
+/firstlive/ids:
+  description: |
+    Returns the first active live date for the given product ids with status 05
+  type: general-types
+  post:
+    displayName: POST_product_firstlive_list
+    description: |
+      Post a list of product Ids and get the the earliest product live dates with status 05 for the given product ids
+    securedBy: basic
+    body:
+      application/json:
+        type: !include requests/request-details-products-productIds.schema.json
+        example: !include requests/request-details-products-productIds.example.json
+    is: [with-common-error-responses-json]
+    responses:
+      200:
+        body:
+          application/json:
+            type: !include responses/get-products-status-200.schema.json
+            example: !include responses/get-products-status-200.example.json
 
 /dataextract:
   description: Extracting all products
@@ -626,6 +687,44 @@ traits: !include common/common-traits.yaml
             application/json:
               type: !include responses/get-dataextract-inprogress-response.schema.json
               example: !include responses/get-dataextract-inprogress-response.example.json
+  /deletedProducts:
+    description: Extracting deleted products for the past 14 days
+    type: general-types
+    get:
+      displayName: GET_Products_Deleted_extract
+      description: Getting deleted products from the past 14 days
+      securedBy: basic
+      is: [with-common-error-responses-json]
+      responses:
+        201:
+          body:
+            application/json:
+              type: !include responses/get-dataextract-completed-response.schema.json
+              example: !include responses/get-dataextract-completed-response.example.json
+        202:
+          body:
+            application/json:
+              type: !include responses/get-dataextract-inprogress-response.schema.json
+              example: !include responses/get-dataextract-inprogress-response.example.json
+  /firstlive:
+      description: Extracting first live details of products with status 05.
+      type: general-types
+      get:
+        displayName: GET_Products_Firstlive_extract
+        description: Getting first live details of products with status 05.
+        securedBy: basic
+        is: [with-common-error-responses-json]
+        responses:
+          201:
+            body:
+              application/json:
+                type: !include responses/get-dataextract-completed-response.schema.json
+                example: !include responses/get-dataextract-completed-response.example.json
+          202:
+            body:
+              application/json:
+                type: !include responses/get-dataextract-inprogress-response.schema.json
+                example: !include responses/get-dataextract-inprogress-response.example.json
 
 /context:
   description: |

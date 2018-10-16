@@ -195,6 +195,7 @@ public class I0016MessageCreator {
         ean.setIntlArticleNo(BARCODE_MED);
         ean.setIntlArticleNoCat("Z1");
         uom.setEan(Collections.singletonList(ean));
+        uom.setMainIntlArticleNo(BARCODE_MED);
         uomList.add(uom);
         return uomList;
     }
@@ -234,6 +235,7 @@ public class I0016MessageCreator {
         final I0016Message.Ean ean2 = new I0016Message.Ean();
         final I0016Message.Ean ean3 = new I0016Message.Ean();
         final I0016Message.Ean ean4 = new I0016Message.Ean();
+        uom.setUomName(EA);
         ean.setIntlArticleNo(BARCODE_MED);
         ean.setIntlArticleNoCat("Z1");
         ean2.setIntlArticleNo(BARCODE_LONG);
@@ -243,9 +245,20 @@ public class I0016MessageCreator {
         ean4.setIntlArticleNo(BARCODE_SHORT);
         ean4.setIntlArticleNoCat("Z3");
         uom.setEan(Arrays.asList(ean, ean2, ean3, ean4));
+        uom.setMainIntlArticleNo(BARCODE_MED);
         uomList.add(uom);
         return uomList;
     }
+
+    public static List<I0016Message.Uom> createUomListWithMainIntlArticleNo() {
+        final List<I0016Message.Uom> uomList = new ArrayList<>();
+        final I0016Message.Uom uom = new I0016Message.Uom();
+        uom.setUomName(EA);
+        uom.setMainIntlArticleNo("06478636");
+        uomList.add(uom);
+        return uomList;
+    }
+
 
     public static List<I0016Message.Uom> createUomListForPack(final String uomName) {
         final List<I0016Message.Uom> uomList = new ArrayList<>(1);

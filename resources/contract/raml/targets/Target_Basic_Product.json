@@ -23,6 +23,10 @@
 			"type": "string",
 			"maxLength": 18
 		},
+		"legacyProductId": {
+			"description": "This is the legacy UPC id used as the unique key for the product in legacy application. Mapping I0016/Article/UOM/MainIntlArticleNo, where UOM.UoM = Article.BaseUoM",
+			"type": "string"
+		},
 		"productType": {
 			"description": "This defines whether the article is perishable etc. Mapping I0016/ArticleHeader/ArticleType and code to description mapping",
 			"type": "string",
@@ -145,6 +149,29 @@
 		"barcodeIndicator": {
 			"description": "Indicates whether an article requires a barcode - loose oranges does not. Mapping I0016/ArticleHeader/Article/BarcodeReqInd. True is when x or X is present",
 			"type": "boolean"
+		},
+		"2DBarcode": {
+			"description": "Indicates whether an article has a 2D barcode and when. Only the dates for when the 2D barcode will be present are captured. C&H only ",
+			"type": "array",
+			"items": {
+				"type": "object",
+				"properties": {
+					"startDate": {
+						"description": "First date when the 2d barcode is present. Mapped from PLM I0849. The season is converted into dates",
+						"type": "string",
+						"pattern": "^[0-9]{4}-[0-1][0-9]-[0-3][0-9]"
+					},
+					"endDate": {
+						"description": "last day when the 2d barcode is present. Mapped from PLM I0849. The season is converted into dates",
+						"type": "string",
+						"pattern": "^[0-9]{4}-[0-1][0-9]-[0-3][0-9]"
+					}
+				},
+				"required": [
+					"startDate",
+					"endDate"
+				]
+			}
 		},
 		"ecomExclusive": {
 			"description": "Ecom exclusive product flag. Mapping I0016/ArticleHeader/Article/EcomExclDesc. True is YES (in any form of small and capital letters) everything else is false",
@@ -392,7 +419,7 @@
 					"multipleOf": 0.1
 				},
 				"numberOfServings": {
-					"description": "This is the number of portions that this consumable product contains. Where I0016/ArticleHeader/Article/UoM/UoM equals POR, map the value of (UoMToBaseUoMNumerator divided by UoMToBaseUoMDenominator within the same segment)",
+					"description": "This is the number of portions that this consumable product contains. Where I0016/ArticleHeader/Article/UoM/UoM equals POR, map the value of (UoMToBaseUoMDenominator divided by UoMToBaseUoMNumerator  within the same segment)",
 					"type": "number"
 				}
 			}
@@ -484,15 +511,25 @@
 			}
 		},
 		"version": {
-			"description": "defines consumable product dimensions, barcode and packaging - where UOM.UoM = Article.BaseUoM",
+			"description": "defines consumable product dimensions, barcode and packaging - where UOM.UoM = Article.BaseUoM. Multiple versions are only used for food based on the element FoodsUnitWeight, where country is UK (site Z102). Only the drainedWeight and unitNetWeight differs bewteen versions",
 			"type": "array",
 			"items": {
 				"type": "object",
 				"properties": {
 					"version": {
-						"description": "Defines version of the consumable product incase multiple versions are available. default production version is 0",
+						"description": "Defines version of the consumable product incase multiple versions are available. default production version is 0. to get a unique number for food - convert repStartDate to an integer",
 						"type": "number",
 						"default": 0
+					},
+					"repStartDate": {
+						"description": "Start date from which this version is valid for ordering and replenishment, if there are more than a single version. Mapped from I0016/Article/FoodsUnitWeight/StartDate where site = Z102",
+						"type": "string",
+						"pattern": "^[0-9]{4}-[0-1][0-9]-[0-3][0-9]"
+					},
+					"repEndDate": {
+						"description": "End date until this version is valid for ordering and replenishment, if there are more than a single version. Mapped from I0016/Article/FoodsUnitWeight/EndDate with the date range where site = Z102",
+						"type": "string",
+						"pattern": "^[0-9]{4}-[0-1][0-9]-[0-3][0-9]"
 					},
 					"depth": {
 						"description": "The depth of a given product. This is used to determine how products are to be displayed. Mapped from I0016/ArticleHeader/Article/UoM/Length, where UOM.UoM = Article.BaseUoM",
@@ -530,14 +567,14 @@
 						"maxLength": 15
 					},
 					"unitNetWeight": {
-						"description": "Used to identify the net weight of the trade item. Net weight excludes any packaging materials - This can be the weight of a product including the fluid use to preserve it - e.g. the vinegar and onions in pickled onions. 0016/Article/UoM/FoodsUnitWeight/UnitNetWeight with the date range covering the current date",
-						"type": "number",
+						"description": "Used to identify the net weight of the trade item. Net weight excludes any packaging materials - This can be the weight of a product including the fluid use to preserve it - e.g. the vinegar and onions in pickled onions. 0016/Article/FoodsUnitWeight/UnitNetWeight with the date range covering the date",
+						"type": "integer",
 						"minimum": 0,
 						"maximum": 99999
 					},
 					"drainedWeight": {
-						"description": "The weight of the trade item when drained of its liquid. For example 225 grm, Jar of pickles in vinegar. Applies to defined bricks of GCI Global trade item Classification - Mainly food trade item. Has to be associated with a valid UoM. Mapped from I0016/Article/UoM/FoodsUnitWeight/PackNetContent with the date range covering the current date",
-						"type": "number",
+						"description": "The weight of the trade item when drained of its liquid. For example 225 grm, Jar of pickles in vinegar. Applies to defined bricks of GCI Global trade item Classification - Mainly food trade item. Has to be associated with a valid UoM. Mapped from I0016/Article/FoodsUnitWeight/PackNetContent with the date range covering the date",
+						"type": "integer",
 						"minimum": 0,
 						"maximum": 99999
 					},
@@ -583,6 +620,17 @@
 							},
 							"upc": {
 								"description": "Defines the type of barcode - EAN8, EAN13, UPC. Mapping  is from I0016/ArticleHeader/Article/UoM/EAN/IntlArticleNoCat where UoM is the baseUoM. Z1, Z2, Z9, ZA are UPC",
+								"type": "array",
+								"minItems": 1,
+								"items": {
+									"description": "The actual barcode. Mapping  is from I0016/ArticleHeader/Article/UoM/EAN/IntlArticleNo where UoM is the baseUoM IntlArticleNo the barcode value",
+									"type": "string",
+									"minLength": 8,
+									"maxLength": 8
+								}
+							},
+							"upcA": {
+								"description": "Defines the type of barcode - EAN8, EAN13, UPC. Mapping  is from I0016/ArticleHeader/Article/UoM/EAN/IntlArticleNoCat where UoM is the baseUoM. ZD is UPC-A",
 								"type": "array",
 								"minItems": 1,
 								"items": {

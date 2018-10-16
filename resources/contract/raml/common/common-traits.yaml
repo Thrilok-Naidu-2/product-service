@@ -13,6 +13,11 @@ with-paging:
       example: 7
       maximum: 50
       minimum: 1
+    sort?:
+      displayName: Page sort
+      description: Sorting of records to be retrieved per page (not supported by grouping)
+      type: string
+      example: productId
 with-common-params:
     description: Adds query parameters for the entries in the fl3x common api wrapper.
     queryParameters:

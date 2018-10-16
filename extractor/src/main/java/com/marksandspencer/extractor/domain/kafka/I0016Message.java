@@ -273,6 +273,9 @@ public class I0016Message {
         @XStreamImplicit(itemFieldName = "FoodsTrayWeight")
         private List<FoodsTrayWeight> foodsTrayWeight;
 
+        @XStreamImplicit(itemFieldName = "FoodsUnitWeight")
+        private List<FoodsUnitWeight> foodsUnitWeight;
+
         @XStreamAlias("TillCardInd")
         private String tillCardInd;
 
@@ -301,6 +304,14 @@ public class I0016Message {
 
         public void setDeliveryMethodStartDate(String deliveryMethodStartDate) {
             this.deliveryMethodStartDate = deliveryMethodStartDate;
+        }
+
+        public List<FoodsUnitWeight> getFoodsUnitWeight() {
+            return foodsUnitWeight;
+        }
+
+        public void setFoodsUnitWeight(List<FoodsUnitWeight> foodsUnitWeight) {
+            this.foodsUnitWeight = foodsUnitWeight;
         }
 
         public String getStorageConditions() {
@@ -777,6 +788,9 @@ public class I0016Message {
         @XStreamAlias("UoMToBaseUoMDenominator")
         private String uoMToBaseUoMDenominator;
 
+        @XStreamAlias("MainIntlArticleNo")
+        private String mainIntlArticleNo;
+
         public List<Ean> getEan() {
             return ean;
         }
@@ -887,6 +901,14 @@ public class I0016Message {
 
         public void setUoMToBaseUoMDenominator(String uoMToBaseUoMDenominator) {
             this.uoMToBaseUoMDenominator = uoMToBaseUoMDenominator;
+        }
+
+        public String getMainIntlArticleNo() {
+            return mainIntlArticleNo;
+        }
+
+        public void setMainIntlArticleNo(final String mainIntlArticleNo) {
+            this.mainIntlArticleNo = mainIntlArticleNo;
         }
     }
 

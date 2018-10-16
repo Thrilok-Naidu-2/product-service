@@ -41,7 +41,7 @@
             <ArticleCategory>01</ArticleCategory>
             <Article>
                 <Function>005</Function>
-                <ArticleNo>222222222200022222</ArticleNo>
+                <ArticleNo>111111111100011111</ArticleNo>
                 <ArticleCategory>02</ArticleCategory>
                 <CreatedOn>20110217</CreatedOn>
                 <BaseUoM>EA</BaseUoM>
@@ -74,7 +74,7 @@
                     <Function>005</Function>
                     <LangKey>E</LangKey>
                     <LangKeyISO>EN</LangKeyISO>
-                    <ArticleDesc>1136  PANA PTX60 H/THEA  Y0, 1SIZE</ArticleDesc>
+                    <ArticleDesc>1136 PANA PTX60 H/THEA Y0, 1SIZE</ArticleDesc>
                 </ArticleDescription>
                 <UOM>
                     <Function>005</Function>

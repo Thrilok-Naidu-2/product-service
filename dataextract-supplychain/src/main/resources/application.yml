@@ -35,7 +35,7 @@ blob:
     blobName: productSupplyChain.json
     blobNameZipped: productSupplyChain.json.gz
   deliveryExtract:
-    storageAccessPolicyName: productSupplyChainExtractSasPolicy
+    storageAccessPolicyName: deliveryDataExtractSasPolicy
     containerName:  productsupplychainextracts
     blobName: deliveryDataSupplyChain.json
     blobNameZipped:  deliveryDataSupplyChain.json.gz
@@ -49,12 +49,15 @@ spring:
       host: dev-es-azure-eun-0002-shard-00-00-o2trl.azure.mongodb.net
       port: 27017
       username: botman
-      database: dev-es-0001
+      database: stage-es-0001
       authentication-database: admin
-      collectionName: Product_v3_07
+      collectionName: Product_v3_10
 
 blob:
-  containerName:  stage-productsupplychainextracts
+  productExtract:
+    containerName: stage-productsupplychainextracts
+  deliveryExtract:
+    containerName: stage-productsupplychainextracts
 
 product:
   estimatedTimeToCreateInSec: 600
@@ -86,10 +89,13 @@ spring:
       username: botman
       database: dev-es-0001
       authentication-database: admin
-      collectionName: Product_v3_03
+      collectionName: Product_v6
 
 blob:
-  containerName:  dev-productsupplychainextracts
+  productExtract:
+    containerName: dev-productsupplychainextracts
+  deliveryExtract:
+    containerName: dev-productsupplychainextracts
 
 product:
   estimatedTimeToCreateInSec: 10
@@ -110,7 +116,10 @@ spring:
       collectionName: Product_v3_03
 
 blob:
-  containerName:  prod-productsupplychainextracts
+  productExtract:
+    containerName: prod-productsupplychainextracts
+  deliveryExtract:
+    containerName: prod-productsupplychainextracts
 
 product:
   estimatedTimeToCreateInSec: 180

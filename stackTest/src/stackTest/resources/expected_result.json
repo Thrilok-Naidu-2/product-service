@@ -3,7 +3,7 @@
   "productDescriptions": [
     {
       "textDescType": "LONG",
-      "textDesc": "1136  PANA PTX60 H/THEA  Y0, 1SIZE",
+      "textDesc": "1136 PANA PTX60 H/THEA Y0, 1SIZE",
       "textLanguage": "EN"
     },
     {
@@ -15,12 +15,10 @@
   "baseTradeItemFormat": "EA",
   "productCategory": "VariantArticle",
   "parentProductId": "000000000021200085",
+  "legacyProductId": "06478636",
   "merchandiseCat": "A51020102",
   "barcodes": {
-    "UPC": "06478636",
-    "EAN13": null,
-    "EAN8": null,
-    "SHORTCODE": null
+    "UPC": "06478636"
   },
   "status": "05",
   "assortmentListType": "ClothingAndHome",
@@ -35,10 +33,8 @@
     "alcoholPercentage": 0
   },
   "size": {
-    "primarySizeDesc": "NotDefined",
-    "primarySizePosition": -1,
-    "secondarySizeDesc": null,
-    "secondarySizePosition": 0
+    "primarySizeDesc": "1SIZE",
+    "primarySizePosition": 1
   },
   "legacySize": {
     "primarySizeRange": "R2",
@@ -48,30 +44,25 @@
     {
       "chart": "MandS",
       "code": "Y0",
-      "descriptions" : [
-      {
-        "description" : "BLACK",
-        "language" : "EN"
-      }
-    ]
-
+      "descriptions": [
+        {
+          "description": "NotDefined",
+          "language": "EN"
+        }
+      ]
     }
   ],
-  "ecomExclusive": false,
   "season": {
     "season": "Spring",
     "year": "2014"
   },
   "productLife": {
-    "periodIndicator": "Day",
-    "totalShelfLife": "0"
+    "totalShelfLife": "0",
+    "periodIndicator": "Day"
   },
   "demandPlanning": [
     {
       "country": "ND",
-      "activationDate": null,
-      "salesProfile": null,
-      "salesProfileDesc": null,
       "status": "NotPlanned"
     },
     {
@@ -90,22 +81,18 @@
       "width": "0.000",
       "unitsOfDimension": "MMT",
       "volume": "0.000",
+      "unitNetWeight": 55,
+      "drainedWeight": 33,
       "unitsOfVolume": "MMQ",
       "grossWeight": "0.000",
-      "unitNetWeight": 0,
-      "drainedWeight": 0,
       "unitsOfWeight": "KGM",
       "barcodes": {
-        "shortCode": [],
-        "ean13": [],
-        "ean8": [],
         "upc": [
           "06478636"
         ]
       },
       "comparativePricing": {
-        "value": 0,
-        "unitsOfComparison": null
+        "value": 0
       }
     }
   ],
@@ -228,6 +215,9 @@
       ]
     }
   ],
+  "groups": {
+    "hospOrderingGrpID": "000000060105750003"
+  },
   "strokeDesc": [
     {
       "language": "EN",
@@ -271,9 +261,6 @@
   "properties": {
     "boxedHanging": "Boxed",
     "customMade": false
-  },
-  "groups": {
-    "hospOrderingGrpID" : "000000060105750003"
   },
   "hierarchies": {
     "product": "G8-T0441V",

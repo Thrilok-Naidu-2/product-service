@@ -24,6 +24,7 @@
       "status" : "05",
       "assortmentListType" : "Outlet",
       "parentProductId" : "12309",
+      "legacyProductId": "06478636",
       "productType" : "Fashion",
       "merchandiseCat" : "Pants",
       "productCategory" : "SingleArticle",
@@ -35,7 +36,7 @@
       "colourDesc": "Red",
       "consumerInformation": {
         "alcoholPercentage": 0.0,
-        "numberOfServings": 2
+        "numberOfServings": 0.25
       },
       "size": {
         "primarySizeDesc" : "primary",
@@ -337,6 +338,7 @@
       ],
       "productCategory": "SingleArticle",
       "parentProductId": "000000000010009120",
+      "legacyProductId": "06478636",
       "merchandiseCat": "A22020910",
       "barcodes": {
         "upc" : "12351234",
@@ -355,7 +357,7 @@
       "colourDesc": "Blue",
       "consumerInformation": {
         "alcoholPercentage": 0.0,
-        "numberOfServings": 2
+        "numberOfServings": 0.25
       },
       "size": {
         "primarySizeDesc" : "primary",

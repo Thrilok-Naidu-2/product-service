@@ -23,6 +23,7 @@ import java.util.Map;
 @Configuration
 @EnableKafka
 public class KafkaConfig {
+
     @Value("${kafka.bootstrap-server}")
     private String bootstrapServers;
 
@@ -32,6 +33,7 @@ public class KafkaConfig {
     @Value("${kafka.concurrency}")
     private int concurrency;
 
+    /* Consumer config */
     @Bean
     KafkaListenerContainerFactory<ConcurrentMessageListenerContainer<String, String>> kafkaListenerContainerFactory() {
         final ConcurrentKafkaListenerContainerFactory<String, String> factory = new ConcurrentKafkaListenerContainerFactory<>();
@@ -64,4 +66,5 @@ public class KafkaConfig {
     public Listener listener() {
         return new Listener();
     }
+
 }

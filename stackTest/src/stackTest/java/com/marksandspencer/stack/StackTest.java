@@ -7,6 +7,7 @@ import com.marksandspencer.stack.configuration.SecurityConfig;
 import com.marksandspencer.stack.domain.ProductPlaceholder;
 import com.marksandspencer.stack.helper.HttpUtils;
 import com.marksandspencer.stack.repository.ProductRepository;
+import com.mongodb.BasicDBObject;
 import org.apache.http.HttpResponse;
 import org.apache.http.auth.AuthenticationException;
 import org.json.JSONException;
@@ -19,6 +20,8 @@ import org.skyscreamer.jsonassert.JSONCompareMode;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.data.mongodb.core.MongoTemplate;
+import org.springframework.data.mongodb.core.query.Query;
 import org.springframework.http.HttpStatus;
 import org.springframework.jms.core.JmsTemplate;
 import org.springframework.test.context.junit4.SpringRunner;
@@ -30,6 +33,7 @@ import javax.xml.transform.TransformerException;
 import java.io.IOException;
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
+import java.util.Collections;
 
 import static com.marksandspencer.stack.helper.FileUtils.getDocumentFromFile;
 import static com.marksandspencer.stack.helper.FileUtils.getJsonFromFile;
@@ -43,11 +47,38 @@ public class StackTest {
 
     private static final String EXPECTED_RESULT_JSON_FILENAME = "expected_result.json";
 
+
     private static final String EXPECTED_RESULT_MINIMAL_JSON_FILENAME = "expected_result_minimal.json";
 
     private static final String MESSAGE_XML_FILENAME = "sample-product.xml";
 
     private static final String MESSAGE_XML_MINIMAL_FILENAME = "sample-product-minimal.xml";
+
+    private static final String MESSAGE_XML_PRODUCT_COLOR_FILENAME = "referencedata/input/sample-product-color.xml";
+
+    private static final String MESSAGE_XML_I022_COLOR_FILENAME = "referencedata/input/sample-I022-color.xml";
+
+    private static final String MESSAGE_XML_I022_COLOR_MODIFIED_FILENAME = "referencedata/input/sample-I022-color-modified.xml";
+
+    private static final String EXPECTED_RESULT_PRODUCT_COLOR_JSON_FILENAME = "referencedata/responses/expected_result_product_color.json";
+
+    private static final String EXPECTED_RESULT_PRODUCT_COLOR_MODIFIED_JSON_FILENAME = "referencedata/responses/expected_result_product_color_modified.json";
+
+    private static final String COLOUR_COLLECTION = "ProductColour";
+
+    private static final String MESSAGE_XML_PRODUCT_PRIMARY_SIZE_FILENAME = "referencedata/input/sample-product-primarysize.xml";
+
+    private static final String MESSAGE_XML_I022_PRIMARY_SIZE_FILENAME = "referencedata/input/sample-I022-primarysize.xml";
+
+    private static final String MESSAGE_XML_I022_PRIMARY_SIZE_MODIFIED_FILENAME = "referencedata/input/sample-I022-primarysize-modified.xml";
+
+    private static final String EXPECTED_RESULT_PRODUCT_PRIMARY_SIZE_JSON_FILENAME = "referencedata/responses/expected_result_product_primarysize.json";
+
+    private static final String EXPECTED_RESULT_PRODUCT_PRIMARY_SIZE_MODIFIED_JSON_FILENAME = "referencedata/responses/expected_result_product_primarysize_modified.json";
+
+    private static final String PRIMARY_SIZE_COLLECTION = "ProductPrimarySize";
+
+    private static final String BACKUP_COLLECTION_NAME_SUFFIX = "_Backup";
 
     private static final String FIELD_ID = "productId";
 
@@ -70,6 +101,9 @@ public class StackTest {
     private JmsTemplate jmsTemplate2;
 
     @Autowired
+    private JmsTemplate jmsTemplateI022;
+
+    @Autowired
     private ProductRepository productRepository;
 
     @Autowired
@@ -84,6 +118,10 @@ public class StackTest {
     private Document document;
 
     private HttpResponse response;
+
+    @Autowired
+    private MongoTemplate mongoTemplate;
+
 
     @Before
     public void setup() {
@@ -134,6 +172,93 @@ public class StackTest {
         assertResponseAsExpected();
     }
 
+    @Test
+    public void shouldUpdateProductColorWhenReferenceDataModified() throws Exception {
+
+        updateAndAssertReferenceData(
+                MESSAGE_XML_PRODUCT_COLOR_FILENAME,
+                MESSAGE_XML_I022_COLOR_FILENAME,
+                MESSAGE_XML_I022_COLOR_MODIFIED_FILENAME,
+                EXPECTED_RESULT_PRODUCT_COLOR_JSON_FILENAME,
+                EXPECTED_RESULT_PRODUCT_COLOR_MODIFIED_JSON_FILENAME,
+                COLOUR_COLLECTION
+        );
+    }
+
+    @Test
+    public void shouldUpdateProductPrimarySizeWhenReferenceDataModified() throws Exception {
+
+        updateAndAssertReferenceData(
+                MESSAGE_XML_PRODUCT_PRIMARY_SIZE_FILENAME,
+                MESSAGE_XML_I022_PRIMARY_SIZE_FILENAME,
+                MESSAGE_XML_I022_PRIMARY_SIZE_MODIFIED_FILENAME,
+                EXPECTED_RESULT_PRODUCT_PRIMARY_SIZE_JSON_FILENAME,
+                EXPECTED_RESULT_PRODUCT_PRIMARY_SIZE_MODIFIED_JSON_FILENAME,
+                PRIMARY_SIZE_COLLECTION
+        );
+    }
+
+    private void updateAndAssertReferenceData(String messageXmlProduct, String messageXmlReferenceDataFilename, String messageXmlReferenceDataModifiedFilename, String expectedResultProductJsonFilename, String expectedResultProductModifiedJsonFilename, String collectionName) throws Exception {
+
+        backupAndClearReferenceData(collectionName);
+
+        try {
+
+            useXmlFromFile(messageXmlReferenceDataFilename);
+            sendToI022MQ();
+
+            useXmlFromFile(messageXmlProduct);
+            expectFromFile(expectedResultProductJsonFilename);
+            assertExpectedNotInDatabase();
+            sendToMQ1();
+
+            pollRequests(PATH_ID + expectedId);
+            assertResponseAsExpected();
+
+            useXmlFromFile(messageXmlReferenceDataModifiedFilename);
+            expectFromFile(expectedResultProductModifiedJsonFilename);
+            sendToI022MQ();
+
+            pollRequests(PATH_ID + expectedId);
+            assertResponseAsExpected();
+
+        } finally {
+            useXmlFromFile(messageXmlReferenceDataFilename);
+            sendToI022MQ();
+            restoreReferenceData(collectionName);
+        }
+
+    }
+
+    private void restoreReferenceData(String collectionName) {
+
+        final String backupCollectionName = getBackupCollectionName(collectionName);
+
+        mongoTemplate.getCollection(backupCollectionName)
+                .aggregate(Collections.singletonList(new BasicDBObject("$out", collectionName)));
+
+        mongoTemplate.dropCollection(backupCollectionName);
+    }
+
+    private void backupAndClearReferenceData(String collectionName) {
+
+        final String backupCollectionName = getBackupCollectionName(collectionName);
+
+        mongoTemplate.getCollection(collectionName)
+                .aggregate(Collections.singletonList(new BasicDBObject("$out", backupCollectionName)));
+
+        mongoTemplate.remove(new Query(), collectionName);
+    }
+
+    private String getBackupCollectionName(String collectionName) {
+        return collectionName + BACKUP_COLLECTION_NAME_SUFFIX;
+    }
+
+    private void sendToI022MQ() throws TransformerException {
+        final String message = serialize(document);
+        jmsTemplateI022.send(session -> session.createTextMessage(message));
+    }
+
     private void expectFromFile(final String fileName) {
         expected = getJsonFromFile(fileName);
         expectedId = getProductId();
@@ -156,7 +281,7 @@ public class StackTest {
     private void pollRequests(final String path) throws InterruptedException, AuthenticationException, IOException {
         Instant start = getCurrentTime();
         Instant expired = start.plus(waitTime, ChronoUnit.SECONDS);
-
+        response = null;
         System.out.println("Asleep");
         while (!isSuccessfulResponse() && expired.isAfter(getCurrentTime())) {
             sendRequest(path);

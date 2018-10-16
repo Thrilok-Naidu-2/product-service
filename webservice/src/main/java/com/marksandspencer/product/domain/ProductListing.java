@@ -4,9 +4,14 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.fasterxml.jackson.annotation.JsonRootName;
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.marksandspencer.utils.json.serializer.CustomInstantIsoDeserializer;
+import com.marksandspencer.utils.json.serializer.CustomInstantIsoSerializer;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 
+import java.time.Instant;
 import java.util.List;
 
 /**
@@ -17,6 +22,7 @@ import java.util.List;
 		"productId",
 		"productDescriptions",
         "productType",
+        "lastUpdatedSource",
         "barcodes",
         "strokeNumber",
         "colourCode",
@@ -38,6 +44,12 @@ public class ProductListing {
     private ProductEnums.ProductType productType;
 
     @JsonProperty
+    @JsonDeserialize(using = CustomInstantIsoDeserializer.class)
+    @JsonSerialize(using = CustomInstantIsoSerializer.class)
+    @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
+    private Instant lastUpdatedSource;
+
+    @JsonProperty
     @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
     // TODO: change this to version/barcodes
     private Product.Barcodes barcodes;
@@ -55,6 +67,7 @@ public class ProductListing {
         this.productId = product.getProductId();
         this.productDescriptions = product.getProductDescriptions();
         this.productType = product.getProductType();
+        this.lastUpdatedSource = product.getLastUpdatedSource();
         this.barcodes = product.getBarcodes();
         this.strokeNumber = product.getStrokeNumber();
         this.colourCode = product.getColourCode();
@@ -82,6 +95,14 @@ public class ProductListing {
 
     public void setProductType(final ProductEnums.ProductType productType) {
         this.productType = productType;
+    }
+
+    public Instant getLastUpdatedSource() {
+        return lastUpdatedSource;
+    }
+
+    public void setLastUpdatedSource(Instant lastUpdatedSource) {
+        this.lastUpdatedSource = lastUpdatedSource;
     }
 
     public Product.Barcodes getBarcodes() {
@@ -124,6 +145,7 @@ public class ProductListing {
                 .append(productId, that.productId)
                 .append(productDescriptions, that.productDescriptions)
                 .append(productType, that.productType)
+                .append(lastUpdatedSource, that.lastUpdatedSource)
                 .append(barcodes, that.barcodes)
                 .append(strokeNumber, that.strokeNumber)
                 .append(colourCode, that.colourCode)
@@ -136,6 +158,7 @@ public class ProductListing {
                 .append(productId)
                 .append(productDescriptions)
                 .append(productType)
+                .append(lastUpdatedSource)
                 .append(barcodes)
                 .append(strokeNumber)
                 .append(colourCode)
@@ -148,6 +171,7 @@ public class ProductListing {
                 + "productId='" + productId + '\''
                 + ", productDescriptions='" + productDescriptions + '\''
                 + ", productType='" + productType + '\''
+                + ", lastUpdatedSource='" + lastUpdatedSource + '\''
                 + ", barcodes='" + barcodes + '\''
                 + ", strokeNumber='" + strokeNumber + '\''
                 + ", colourCode='" + colourCode + '\''

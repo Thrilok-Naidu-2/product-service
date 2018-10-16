@@ -70,6 +70,10 @@
           "description": "ProductID of the generic. Expect to be the same as ProductID in the case of single and generic Articles. Mapping I0016/ArticleHeader/ParentArticle",
           "maxLength": 18
         },
+        "legacyProductId": {
+          "type": "string",
+          "description": "This is the legacy UPC id used as the unique key for the product in legacy application. Mapping I0016/Article/UOM/MainIntlArticleNo, where UOM.UoM = Article.BaseUoM"
+        },
         "merchandiseCat": {
           "type": "string",
           "description": "Defines the Merchandise category link. Mapping I0016/ArticleHeader/MerchandiseCat - just ue code for now",
@@ -85,6 +89,7 @@
           "description": "TO BE REMOVED. Please refer to version/barcodes. Mapping is from I0016/ArticleHeader/Article/UoM/EAN where UoM is the baseUoM. The barcode type (IntlArticleNoCat) defines the property, IntlArticleNo the barcode value",
           "properties": {
             "upc": {
+              "description": "mapped from I0016/ArticleHeader/Article/UoM/MainIntlArticleNo, where I0016/ArticleHeader/Article/UOM/UOM = baseUOM",
               "type": [
                 "string",
                 "null"
@@ -220,7 +225,7 @@
           "multipleOf": 0.1
         },
         "numberOfServings": {
-          "description": "This is the number of portions that this consumable product contains. Where I0016/ArticleHeader/Article/UoM/UoM equals POR, map the value of (UoMToBaseUoMNumerator divided by UoMToBaseUoMDenominator within the same segment)",
+          "description": "This is the number of portions that this consumable product contains. Where I0016/ArticleHeader/Article/UoM/UoM equals POR, map the value of (UoMToBaseUoMDenominator divided by UoMToBaseUoMNumerator within the same segment)",
           "type": "number"
         },
         "size": {
@@ -517,14 +522,14 @@
           "maxLength": 15
         },
         "unitNetWeight": {
-          "description": "Used to identify the net weight of the trade item. Net weight excludes any packaging materials - This can be the weight of a product including the fluid use to preserve it - e.g. the vinegar and onions in pickled onions. 0016/Article/UoM/FoodsUnitWeight/UnitNetWeight with the date range covering the current date",
-          "type": "number",
+          "description": "Used to identify the net weight of the trade item. Net weight excludes any packaging materials - This can be the weight of a product including the fluid use to preserve it - e.g. the vinegar and onions in pickled onions. 0016/Article/FoodsUnitWeight/UnitNetWeight with the date range covering the current date",
+          "type": "integer",
           "minimum": 0,
           "maximum": 99999
         },
         "drainedWeight": {
-          "description": "The weight of the trade item when drained of its liquid. For example 225 grm, Jar of pickles in vinegar. Applies to defined bricks of GCI Global trade item Classification - Mainly food trade item. Has to be associated with a valid UoM. Mapped from I0016/Article/UoM/FoodsUnitWeight/PackNetContent with the date range covering the current date",
-          "type": "number",
+          "description": "The weight of the trade item when drained of its liquid. For example 225 grm, Jar of pickles in vinegar. Applies to defined bricks of GCI Global trade item Classification - Mainly food trade item. Has to be associated with a valid UoM. Mapped from I0016/Article/FoodsUnitWeight/PackNetContent with the date range covering the current date",
+          "type": "integer",
           "minimum": 0,
           "maximum": 99999
         },
@@ -1033,6 +1038,9 @@
         },
         "parentProductId": {
           "$ref": "#/definitions/product/definitions/parentProductId"
+        },
+        "legacyProductId": {
+          "$ref": "#/definitions/product/definitions/legacyProductId"
         },
         "merchandiseCat": {
           "$ref": "#/definitions/product/definitions/merchandiseCat"
