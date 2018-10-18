@@ -1,8 +1,6 @@
 package com.marksandspencer.extractor.configuration;
 
-/**
- * Created by 1348855 on 10/15/2018.
- */
+
 
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.ComponentScan;

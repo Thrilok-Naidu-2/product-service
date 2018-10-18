@@ -10,7 +10,6 @@ import javax.validation.constraints.NotNull;
 
 @EnableSpringDataWebSupport
 @EnableWebMvc
-//@ComponentScan
 @Configuration("DatabaseConfig")
 public class DatabaseConfig {
 
@@ -45,7 +44,6 @@ public class DatabaseConfig {
 		} else {
 			this.uri = "mongodb://" + getUsername() + ":" + getPassword() + "@" + getHost() + "/?replicaSet=" + getReplicaSet();
 
-			System.out.println(">>>>>>>>>>>uri<<<<<<<<" + this.uri);
 		}
 	}
 

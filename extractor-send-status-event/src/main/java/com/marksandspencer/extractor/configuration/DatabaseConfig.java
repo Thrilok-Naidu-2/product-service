@@ -9,9 +9,7 @@ import org.springframework.web.servlet.config.annotation.EnableWebMvc;
 import javax.annotation.PostConstruct;
 import javax.validation.constraints.NotNull;
 
-/**
- * Created by 1348855 on 10/15/2018.
- */
+
 @EnableSpringDataWebSupport
 @EnableWebMvc
 @ComponentScan
