@@ -4,8 +4,7 @@ spring:
     active: dev
   data:
     mongodb:
-      host: localhost
-      port: 27017
+      host: localhost:27017
       database: regDB
       collectionName: Product
       maxConnectionIdleTimeInMs: 1740000
@@ -28,14 +27,14 @@ spring:
   profiles: dev
   data:
     mongodb:
-      host: dev-es-azure-eun-0001-shard-00-00-o2trl.azure.mongodb.net
-      port: 27017
+      host: dev-es-azure-eun-0001-shard-00-00-o2trl.azure.mongodb.net:27017,dev-es-azure-eun-0001-shard-00-01-o2trl.azure.mongodb.net:27017,dev-es-azure-eun-0001-shard-00-02-o2trl.azure.mongodb.net:27017
       username: botman
       database: dev-es-0001
       authentication-database: admin
       collectionName: Product_v6
+      replicaset: dev-es-azure-eun-0001-shard-0
 product:
-  endpoint: http://product-service.dev.platform.mnscorp.net
+  endpoint: https://product-service.dev.platform.mnscorp.net
 mq:
   queue: MS_AZ.ARTICLE_DISTR_CDF_I0016.ERQ
   queueI022: MS_AZ.SAP_REF_DATA_I022.ERQ
@@ -44,12 +43,12 @@ spring:
   profiles: stage
   data:
     mongodb:
-      host: dev-es-azure-eun-0002-shard-00-00-o2trl.azure.mongodb.net
-      port: 27017
+      host: dev-es-azure-eun-0002-shard-00-00-o2trl.azure.mongodb.net:27017,dev-es-azure-eun-0002-shard-00-01-o2trl.azure.mongodb.net:27017,dev-es-azure-eun-0002-shard-00-02-o2trl.azure.mongodb.net:27017
       username: botman
       database: stage-es-0001
       authentication-database: admin
       collectionName: Product_v4
+      replicaset: dev-es-azure-eun-0002-shard-0
 product:
   endpoint: http://product-service-stage.dev.platform.mnscorp.net
 mq:

@@ -135,6 +135,7 @@ spring:
   profiles: test
   data:
     mongodb:
+      host: localhost
       port: 27027
 
 ---
@@ -142,6 +143,7 @@ spring:
   profiles: acceptancetest
   data:
     mongodb:
+      host: localhost
       port: 27027
   mongodb:
     embedded:
@@ -190,6 +192,7 @@ spring:
       authentication-database: admin
       collectionName: Product_v3_10
       productDeletedCollectionName: ProductDeleted_02
+      replicaset:  dev-es-azure-eun-0002-shard-0
 
 processing:
   fullExtract:
@@ -230,6 +233,7 @@ spring:
       authentication-database: admin
       collectionName: Product_v6
       productDeletedCollectionName: ProductDeleted_v6
+      replicaset: dev-es-azure-eun-0001-shard-0
 
 processing:
   fullExtract:
@@ -270,6 +274,7 @@ spring:
       authentication-database: admin
       collectionName: Product_v3_03
       productDeletedCollectionName: ProductDeleted_02
+      replicaset: prod-es-azure-eun-0001-shard-0
 
 processing:
   fullExtract:

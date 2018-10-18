@@ -48,6 +48,7 @@ spring:
   profiles: test
   data:
     mongodb:
+      host: localhost
       port: 27077
   mongodb:
     embedded:
@@ -59,6 +60,7 @@ spring:
   profiles: acceptanceTest
   data:
     mongodb:
+      host: localhost
       port: 27017
   mongodb:
     embedded:
@@ -74,6 +76,7 @@ spring:
       username: botman
       database: stage-es-0001
       authentication-database: admin
+      replicaset: dev-es-azure-eun-0002-shard-0
 security:
   azureConn: true
 
@@ -98,6 +101,7 @@ spring:
       username: botman
       database: dev-es-0001
       authentication-database: admin
+      replicaset: dev-es-azure-eun-0001-shard-0
 
 security:
   azureConn: true
@@ -123,6 +127,7 @@ spring:
       username: botman
       database: prod-es-0001
       authentication-database: admin
+      replicaset: prod-es-azure-eun-0001-shard-0
 
 security:
   azureConn: true

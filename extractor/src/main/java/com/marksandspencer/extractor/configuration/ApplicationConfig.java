@@ -9,10 +9,6 @@ import com.marksandspencer.utils.xstream.XStreamFactory;
 import com.mongodb.MongoClient;
 import com.mongodb.MongoClientOptions;
 import com.mongodb.MongoClientURI;
-import com.mongodb.event.ClusterClosedEvent;
-import com.mongodb.event.ClusterDescriptionChangedEvent;
-import com.mongodb.event.ClusterListener;
-import com.mongodb.event.ClusterOpeningEvent;
 import com.thoughtworks.xstream.XStream;
 import io.prometheus.client.exporter.MetricsServlet;
 import io.prometheus.client.hotspot.DefaultExports;
@@ -24,12 +20,15 @@ import org.springframework.cache.annotation.EnableCaching;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.ComponentScan;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.context.annotation.Profile;
+import org.springframework.data.web.config.EnableSpringDataWebSupport;
 import org.springframework.web.servlet.config.annotation.EnableWebMvc;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurerAdapter;
 
 import java.util.Collection;
 
 @EnableWebMvc
+@EnableSpringDataWebSupport
 @EnableCaching
 @Configuration
 @ComponentScan(value = {"com.marksandspencer.utils", "com.marksandspencer.extractor"})
@@ -65,6 +64,7 @@ public class ApplicationConfig extends WebMvcConfigurerAdapter {
 
 
 	@Bean
+	@Profile("!test")
 	public MongoClientURI mongoClientURI(final DatabaseConfig databaseConfig, final SecurityConfig securityConfig) {
 		if (securityConfig.getAzureConn()) {
 			return new MongoClientURI(databaseConfig.getUri(), MongoClientOptions.builder().sslEnabled(true).maxConnectionIdleTime(maxConnectionIdleTimeInMs));
@@ -74,11 +74,21 @@ public class ApplicationConfig extends WebMvcConfigurerAdapter {
 	}
 
 	@Bean
+	@Profile("!test")
 	public MongoClient mongoClient(final DatabaseConfig databaseConfig, final SecurityConfig securityConfig) {
 		return new MongoClient(mongoClientURI(databaseConfig, securityConfig));
 	}
 
+	@Bean
+	@Profile("test")
+	public MongoClientOptions mongoClientOptions(final SecurityConfig securityConfig) {
+		if (securityConfig.getAzureConn()) {
+			return MongoClientOptions.builder().sslEnabled(true).maxConnectionIdleTime(maxConnectionIdleTimeInMs).build();
+		} else {
+			return MongoClientOptions.builder().sslEnabled(false).maxConnectionIdleTime(maxConnectionIdleTimeInMs).build();
+		}
 
+	}
 
 	public String getCollectionName() {
 		return collectionName;

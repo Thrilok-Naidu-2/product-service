@@ -42,6 +42,7 @@ spring:
   profiles: acceptanceTest
   data:
     mongodb:
+      host: localhost
       port: 27077
   artemis:
     mode: embedded
@@ -60,6 +61,7 @@ spring:
       database: stage-es-0001
       authentication-database: admin
       productCollectionName: Product_v4
+      replicaset: dev-es-azure-eun-0002-shard-0
 security:
   azureConn: true
 
@@ -83,6 +85,7 @@ spring:
       database: dev-es-0001
       authentication-database: admin
       productCollectionName: Product_v6
+      replicaset: dev-es-azure-eun-0001-shard-0
 
 security:
   azureConn: true
@@ -106,6 +109,7 @@ spring:
       database: prod-es-0001
       authentication-database: admin
       productCollectionName: Product_06
+      replicaset: prod-es-azure-eun-0001-shard-0
 
 security:
   azureConn: true

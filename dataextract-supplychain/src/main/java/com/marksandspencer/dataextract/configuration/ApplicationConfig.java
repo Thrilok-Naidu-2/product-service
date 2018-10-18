@@ -12,6 +12,7 @@ import org.springframework.boot.actuate.endpoint.PublicMetrics;
 import org.springframework.boot.web.servlet.ServletRegistrationBean;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.context.annotation.Profile;
 
 import java.util.Collection;
 
@@ -36,19 +37,31 @@ public class ApplicationConfig {
     }
 
     @Bean
+    @Profile("!test")
     public MongoClientURI mongoClientURI(final DatabaseConfig databaseConfig, final SecurityConfig securityConfig) {
         if (securityConfig.getAzureConn()) {
-            return new MongoClientURI(databaseConfig.getUri(), MongoClientOptions.builder().sslEnabled(true).maxConnectionIdleTime(Integer.parseInt(maxConnectionIdleTimeInMs)));
+            return new MongoClientURI(databaseConfig.getUri(), MongoClientOptions.builder().sslEnabled(true).sslInvalidHostNameAllowed(true).maxConnectionIdleTime(Integer.parseInt(maxConnectionIdleTimeInMs)));
         } else {
-            return new MongoClientURI(databaseConfig.getUri(), MongoClientOptions.builder().sslEnabled(false).maxConnectionIdleTime(Integer.parseInt(maxConnectionIdleTimeInMs)));
+            return new MongoClientURI(databaseConfig.getUri(), MongoClientOptions.builder().sslEnabled(false).sslInvalidHostNameAllowed(true).maxConnectionIdleTime(Integer.parseInt(maxConnectionIdleTimeInMs)));
         }
     }
 
     @Bean
+    @Profile("!test")
     public MongoClient mongoClient(final DatabaseConfig databaseConfig, final SecurityConfig securityConfig) {
         return new MongoClient(mongoClientURI(databaseConfig, securityConfig));
     }
 
+    @Bean
+    @Profile("test")
+    public MongoClientOptions mongoClientOptions(final SecurityConfig securityConfig) {
+        if (securityConfig.getAzureConn()) {
+            return MongoClientOptions.builder().sslEnabled(true).maxConnectionIdleTime(Integer.parseInt(maxConnectionIdleTimeInMs)).build();
+        } else {
+            return MongoClientOptions.builder().sslEnabled(false).maxConnectionIdleTime(Integer.parseInt(maxConnectionIdleTimeInMs)).build();
+        }
+
+    }
 
     @Bean
     SpringBootMetricsCollector springBootMetricsCollector(final Collection<PublicMetrics> publicMetrics) {

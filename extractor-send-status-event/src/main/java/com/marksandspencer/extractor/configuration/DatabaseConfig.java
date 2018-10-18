@@ -25,11 +25,14 @@ public class DatabaseConfig {
 	@Value("${spring.data.mongodb.database}")
 	private String database;
 
-	@Value("${spring.data.mongodb.username}")
+	@Value("${spring.data.mongodb.username:}")
 	private String username;
 
-	@Value("${spring.data.mongodb.password}")
+	@Value("${spring.data.mongodb.password:}")
 	private String password;
+
+	@Value("${spring.data.mongodb.replicaset:}")
+	private String replicaSet;
 
 	private String uri;
 
@@ -38,7 +41,7 @@ public class DatabaseConfig {
 		if (host.startsWith("localhost")) {
 			this.uri = "mongodb://" + getHost();
 		} else {
-			this.uri = "mongodb://" + getUsername() + ":" + getPassword() + "@" + getHost();
+			this.uri = "mongodb://" + getUsername() + ":" + getPassword() + "@" + getHost() + "/?replicaSet=" + getReplicaSet();
 		}
 	}
 
@@ -74,13 +77,20 @@ public class DatabaseConfig {
 		this.password = password;
 	}
 
-
 	public String getUri() {
 		return this.uri;
 	}
 
 	public void setUri(final String uri) {
 		this.uri = uri;
+	}
+
+	public String getReplicaSet() {
+		return replicaSet;
+	}
+
+	public void setReplicaSet(final String replicaSet) {
+		this.replicaSet = replicaSet;
 	}
 }
 

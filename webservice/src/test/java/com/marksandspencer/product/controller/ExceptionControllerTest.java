@@ -35,6 +35,8 @@ public class ExceptionControllerTest {
     @LocalServerPort
     private int port;
 
+
+
     private String path;
 
     private final RestAssuredConfig relaxedValidationConfig = RestAssured.config().sslConfig(new SSLConfig().relaxedHTTPSValidation());

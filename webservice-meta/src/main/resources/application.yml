@@ -33,6 +33,7 @@ spring:
   profiles: test
   data:
     mongodb:
+      host: localhost
       port: 27027
   mongodb:
     embedded:
@@ -49,6 +50,7 @@ spring:
       database: prod-es-0001
       authentication-database: admin
       collectionName: Product_v3_06
+      replicaset: dev-es-azure-eun-0002-shard-0
 
 security:
   azureConn: true
@@ -63,6 +65,7 @@ spring:
       database: prod-es-0001
       authentication-database: admin
       collectionName: Product_v3_03
+      replicaset: dev-es-azure-eun-0001-shard-0
 
 security:
   azureConn: true
@@ -77,6 +80,7 @@ spring:
       database: prod-es-0001
       authentication-database: admin
       collectionName: Product_06
+      replicaset:  prod-es-azure-eun-0001-shard-0
 security:
   azureConn: true
 

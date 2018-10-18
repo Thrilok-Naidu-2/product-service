@@ -1,7 +1,6 @@
 package com.marksandspencer.product.configuration;
 
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.context.annotation.ComponentScan;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.data.web.config.EnableSpringDataWebSupport;
 import org.springframework.web.servlet.config.annotation.EnableWebMvc;
@@ -11,7 +10,7 @@ import javax.validation.constraints.NotNull;
 
 @EnableSpringDataWebSupport
 @EnableWebMvc
-@ComponentScan
+//@ComponentScan
 @Configuration("DatabaseConfig")
 public class DatabaseConfig {
 
@@ -31,6 +30,12 @@ public class DatabaseConfig {
 	@Value("${spring.data.mongodb.password}")
 	private String password;
 
+	@Value("${spring.data.mongodb.replicaset}")
+	private String replicaSet;
+
+	@Value("${spring.data.mongodb.authentication-database")
+	private String authentication;
+
 	private String uri;
 
 	@PostConstruct
@@ -38,7 +43,9 @@ public class DatabaseConfig {
 		if (host.startsWith("localhost")) {
 			this.uri = "mongodb://" + getHost();
 		} else {
-			this.uri = "mongodb://" + getUsername() + ":" + getPassword() + "@" + getHost();
+			this.uri = "mongodb://" + getUsername() + ":" + getPassword() + "@" + getHost() + "/?replicaSet=" + getReplicaSet();
+
+			System.out.println(">>>>>>>>>>>uri<<<<<<<<" + this.uri);
 		}
 	}
 
@@ -89,6 +96,22 @@ public class DatabaseConfig {
 
 	public void setUri(final String uri) {
 		this.uri = uri;
+	}
+
+	public String getReplicaSet() {
+		return replicaSet;
+	}
+
+	public void setReplicaSet(final String replicaSet) {
+		this.replicaSet = replicaSet;
+	}
+
+	public String getAuthentication() {
+		return authentication;
+	}
+
+	public void setAuthentication(final String authentication) {
+		this.authentication = authentication;
 	}
 }
 
