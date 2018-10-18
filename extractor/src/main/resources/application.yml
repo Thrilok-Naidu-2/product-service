@@ -24,10 +24,8 @@ spring:
     serialization:
       write-dates-as-timestamps: false
 logging:
-  level:
-    ROOT: ERROR
-    com.marksandspencer: INFO
-    com.mongodb: INFO
+    level.root: INFO
+logging.level.com.marksandspencer: DEBUG
 kafka:
   bootstrap-server: localhost:9092
   timeout: 10000
