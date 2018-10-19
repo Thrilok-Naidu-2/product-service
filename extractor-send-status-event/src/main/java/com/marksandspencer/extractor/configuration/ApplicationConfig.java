@@ -38,7 +38,7 @@ public class ApplicationConfig extends WebMvcConfigurerAdapter {
 	private String failedStatusEventReprocessorDelay;
 
 	@Bean
-	@Profile("!test")
+	@Profile(value = {"!test", "!acceptanceTest"})
 	public MongoClientURI mongoClientURI(final DatabaseConfig databaseConfig, final SecurityConfig securityConfig) {
 		if (securityConfig.getAzureConn()) {
 			return new MongoClientURI(databaseConfig.getUri(), MongoClientOptions.builder().sslEnabled(true).maxConnectionIdleTime(maxConnectionIdleTimeInMs));
@@ -48,13 +48,13 @@ public class ApplicationConfig extends WebMvcConfigurerAdapter {
 	}
 
 	@Bean
-	@Profile("!test")
+	@Profile(value = {"!test", "!acceptanceTest"})
 	public MongoClient mongoClient(final DatabaseConfig databaseConfig, final SecurityConfig securityConfig) {
 		return new MongoClient(mongoClientURI(databaseConfig, securityConfig));
 	}
 
 	@Bean
-	@Profile("test")
+	@Profile(value = {"test", "acceptanceTest"})
 	public MongoClientOptions mongoClientOptions(final SecurityConfig securityConfig) {
 		if (securityConfig.getAzureConn()) {
 			return MongoClientOptions.builder().sslEnabled(true).maxConnectionIdleTime(maxConnectionIdleTimeInMs).build();
