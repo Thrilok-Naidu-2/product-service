@@ -9,8 +9,7 @@ spring.profiles.include: 'credentials'
 spring:
   data:
     mongodb:
-      host: localhost
-      port: 27017
+      host: localhost:27017
       database: regDB
       collectionName: Product
       productDeletedCollectionName: ProductDeleted
@@ -136,6 +135,7 @@ spring:
   profiles: test
   data:
     mongodb:
+      host: localhost
       port: 27027
 
 ---
@@ -143,6 +143,7 @@ spring:
   profiles: acceptancetest
   data:
     mongodb:
+      host: localhost
       port: 27027
   mongodb:
     embedded:
@@ -185,13 +186,13 @@ spring:
   profiles: stage
   data:
     mongodb:
-      host: dev-es-azure-eun-0002-shard-00-00-o2trl.azure.mongodb.net
-      port: 27017
+      host: dev-es-azure-eun-0002-shard-00-00-o2trl.azure.mongodb.net:27017,dev-es-azure-eun-0002-shard-00-01-o2trl.azure.mongodb.net:27017,dev-es-azure-eun-0002-shard-00-02-o2trl.azure.mongodb.net:27017
       username: botman
       database: stage-es-0001
       authentication-database: admin
       collectionName: Product_v3_10
       productDeletedCollectionName: ProductDeleted_02
+      replicaset:  dev-es-azure-eun-0002-shard-0
 
 processing:
   fullExtract:
@@ -226,13 +227,13 @@ spring:
   profiles: dev
   data:
     mongodb:
-      host: dev-es-azure-eun-0001-shard-00-00-o2trl.azure.mongodb.net
-      port: 27017
+      host: dev-es-azure-eun-0001-shard-00-00-o2trl.azure.mongodb.net:27017,dev-es-azure-eun-0001-shard-00-01-o2trl.azure.mongodb.net:27017,dev-es-azure-eun-0001-shard-00-02-o2trl.azure.mongodb.net:27017
       username: botman
       database: dev-es-0001
       authentication-database: admin
       collectionName: Product_v6
       productDeletedCollectionName: ProductDeleted_v6
+      replicaset: dev-es-azure-eun-0001-shard-0
 
 processing:
   fullExtract:
@@ -267,13 +268,13 @@ spring:
   profiles: prod
   data:
     mongodb:
-      host: prod-es-azure-eun-0001-shard-00-00-ycaky.azure.mongodb.net
-      port: 27017
+      host: prod-es-azure-eun-0001-shard-00-00-ycaky.azure.mongodb.net:27017,prod-es-azure-eun-0001-shard-00-01-ycaky.azure.mongodb.net:27017,prod-es-azure-eun-0001-shard-00-02-ycaky.azure.mongodb.net:27017
       username: botman
       database: prod-es-0001
       authentication-database: admin
       collectionName: Product_v3_03
       productDeletedCollectionName: ProductDeleted_02
+      replicaset: prod-es-azure-eun-0001-shard-0
 
 processing:
   fullExtract:

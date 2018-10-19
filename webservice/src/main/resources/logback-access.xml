@@ -28,7 +28,7 @@
             <!-- in the absence of a class attribute the <evaluator> element
                  defaults to ch.qos.logback.access.boolex.JaninoEventEvaluator -->
             <evaluator>
-                <expression>event.getRequestURL().equals("GET /metrics HTTP/1.1")</expression>
+                <expression>return event.getRequestURL().equals("GET /metrics HTTP/1.1");</expression>
             </evaluator>
             <onMismatch>NEUTRAL</onMismatch>
             <onMatch>DENY</onMatch>

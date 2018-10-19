@@ -2,6 +2,7 @@ package com.marksandspencer.stack;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.marksandspencer.stack.configuration.ApplicationConfig;
+import com.marksandspencer.stack.configuration.DatabaseConfig;
 import com.marksandspencer.stack.configuration.MongoConfig;
 import com.marksandspencer.stack.configuration.SecurityConfig;
 import com.marksandspencer.stack.domain.ProductPlaceholder;
@@ -42,7 +43,7 @@ import static com.marksandspencer.stack.helper.JsonUtil.getJsonFromHttpResponse;
 import static org.junit.Assert.assertTrue;
 
 @RunWith(SpringRunner.class)
-@SpringBootTest(classes = {ApplicationConfig.class, SecurityConfig.class, MongoConfig.class})
+@SpringBootTest(classes = {ApplicationConfig.class, SecurityConfig.class, MongoConfig.class, DatabaseConfig.class})
 public class StackTest {
 
     private static final String EXPECTED_RESULT_JSON_FILENAME = "expected_result.json";
