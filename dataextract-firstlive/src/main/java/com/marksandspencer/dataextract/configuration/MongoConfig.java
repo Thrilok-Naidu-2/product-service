@@ -16,7 +16,7 @@ public class MongoConfig {
     private int maxConnectionIdleTimeInMs;
 
     @Bean
-    @Profile("!test")
+    @Profile("!acceptancetest")
     public MongoClientURI mongoClientURI(final DatabaseConfig databaseConfig, final SecurityConfig securityConfig) {
         if (securityConfig.getAzureConn()) {
             return new MongoClientURI(databaseConfig.getUri(), MongoClientOptions.builder().sslEnabled(true).maxConnectionIdleTime(maxConnectionIdleTimeInMs));
@@ -26,13 +26,13 @@ public class MongoConfig {
     }
 
     @Bean
-    @Profile("!test")
+    @Profile("!acceptancetest")
     public MongoClient mongoClient(final DatabaseConfig databaseConfig, final SecurityConfig securityConfig) {
         return new MongoClient(mongoClientURI(databaseConfig, securityConfig));
     }
 
     @Bean
-    @Profile("test")
+    @Profile("acceptancetest")
     public MongoClientOptions mongoClientOptions(final SecurityConfig securityConfig) {
         if (securityConfig.getAzureConn()) {
             return MongoClientOptions.builder().sslEnabled(true).maxConnectionIdleTime(maxConnectionIdleTimeInMs).build();
