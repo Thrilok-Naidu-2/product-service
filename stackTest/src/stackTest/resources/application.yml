@@ -34,7 +34,7 @@ spring:
       collectionName: Product_v6
       replicaset: dev-es-azure-eun-0001-shard-0
 product:
-  endpoint: https://product-service.dev.platform.mnscorp.net
+  endpoint: http://product-service.dev.platform.mnscorp.net
 mq:
   queue: MS_AZ.ARTICLE_DISTR_CDF_I0016.ERQ
   queueI022: MS_AZ.SAP_REF_DATA_I022.ERQ
