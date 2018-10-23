@@ -40,9 +40,9 @@ public class ApplicationConfig {
     @Profile("!test")
     public MongoClientURI mongoClientURI(final DatabaseConfig databaseConfig, final SecurityConfig securityConfig) {
         if (securityConfig.getAzureConn()) {
-            return new MongoClientURI(databaseConfig.getUri(), MongoClientOptions.builder().sslEnabled(true).sslInvalidHostNameAllowed(true).maxConnectionIdleTime(Integer.parseInt(maxConnectionIdleTimeInMs)));
+            return new MongoClientURI(databaseConfig.getUri(), MongoClientOptions.builder().sslEnabled(true).maxConnectionIdleTime(Integer.parseInt(maxConnectionIdleTimeInMs)));
         } else {
-            return new MongoClientURI(databaseConfig.getUri(), MongoClientOptions.builder().sslEnabled(false).sslInvalidHostNameAllowed(true).maxConnectionIdleTime(Integer.parseInt(maxConnectionIdleTimeInMs)));
+            return new MongoClientURI(databaseConfig.getUri(), MongoClientOptions.builder().sslEnabled(false).maxConnectionIdleTime(Integer.parseInt(maxConnectionIdleTimeInMs)));
         }
     }
 
