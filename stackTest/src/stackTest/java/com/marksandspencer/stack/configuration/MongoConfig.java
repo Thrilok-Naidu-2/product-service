@@ -23,13 +23,8 @@ public class MongoConfig {
         return new MongoClient(mongoClientURI(databaseConfig, securityConfig));
     }
 
-   /* @Bean
-    public MongoClientOptions mongoClientOptions() {
-
-            return MongoClientOptions.builder().sslEnabled(true).build();
-
-    }
-
-*/
 }
+
+
+
 
