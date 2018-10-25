@@ -194,6 +194,39 @@
 				]
 			}
 		},
+		"transitMode": {
+			"type": "array",
+			"items": {
+				"type": "object",
+				"properties": {
+					"startDate": {
+						"description": "For C&H mapping is I0568 ArticleHeader/Article/DateDrivenData/StartDate, where DateDrivenFieldName == \"TransitMode\"",
+						"type": "string"
+					},
+					"endDate": {
+						"description": "For C&H mapping is I0568 ArticleHeader/Article/DateDrivenData/EndDate, where DateDrivenFieldName == \"TransitMode\"",
+						"type": "string"
+					},
+					"value": {
+						"description": "Has the product group got buyer approval. For C&H mapping is I0568 ArticleHeader/Article/DateDrivenData/DateDrivenFieldValue, where DateDrivenFieldName == \"TransitMode\" . Z001 is Boxed, Z002 is Hanging, Z003 is Frgt Box-Strd Hanging, Z004 is Strd Box-Disp Hanging, Z005 is Foods\r\n. If field not present it is dropped.",
+						"type": "string",
+						"enum": [
+							"Boxed",
+							"Hanging",
+							"NotDefined",
+							"Frgt Box-Std Hanging",
+							"Strd Box-Disp Hanging",
+							"Foods"
+						]
+					}
+				},
+				"required": [
+					"startDate",
+					"endDate",
+					"value"
+				]
+			}
+		},
 		"season": {
 			"description": "Indication of the season, in which the trade item is available  for productGroupId",
 			"type": "array",
@@ -201,190 +234,177 @@
 				"type": "object",
 				"properties": {
 					"season": {
-					"description": "identifies the season in the C&H Merchandising Planning calendar. Mapping  for C&H is I0568 ArticleHeader/Article/Season/Season",
-					"type": "string",
-					"enum": [
-						"Spring",
-						"Summer",
-						"Autumn",
-						"Winter",
-						"NotDefined"
-					]
-				},
-				"year": {
-					"description": "The planning year (or contract year). Also used for vintage year of product. For C&H mapping is I0568 ArticleHeader/Article/Season/SeasonYear",
-					"type": "integer",
-					"maxLength": 4
-				},
-				"reprocessingComplexity": {
-					"description": "does the product need extra processing in the DC - labelling, pricing etc For C&H mapping is I0568 ArticleHeader/Article/Season/SeasonalData/SeasonalDataFieldValue, where SeasonalDataFieldName == \"ReprocessingComplexity\". H = \tHANDLING\r\nL = LOW\r\nM = MEDIUM\r\nN = NO COMPLEXITY\r\n dropped if null.",
-					"type": "string",
-					"maxLength": 4,
-					"enum": [
-						"Handling",
-						"Low",
-						"Medium",
-						"NoComplexity",
-						"NotDefined"
-					]
-				},
-				"seasonStatus": {
-					"description": "Status of the product group for the season. For C&H mapping is I0568 ArticleHeader/Article/Season/SeasonalData/SeasonalDataFieldValue, where SeasonalDataFieldName == \"SeasonSKUStatus\". If field not present it is dropped.",
-					"type": "string",
-					"enum": [
-						"Approved",
-						"Adopted",
-						"NotDefined"
-					]
-				},
-				"buyerApprovalInd": {
-					"description": "Has the product group got buyer approval. For C&H mapping is I0568 ArticleHeader/Article/Season/SeasonalData/SeasonalDataFieldValue, where SeasonalDataFieldName == \"buyerApprovalInd\". True = 1, else false  or dropped if null.",
-					"type": "boolean"
-				},
-				"transitMode": {
-					"description": "Has the product group got buyer approval. For C&H mapping is I0568 ArticleHeader/Article/Season/SeasonalData/SeasonalDataFieldValue, where SeasonalDataFieldName == \"TransitMode\" . Z001 is Boxed, Z002 is Hanging, Z003 is Frgt Box-Strd Hanging, Z004 is Strd Box-Disp Hanging, Z005 is Foods\r\n. If field not present it is dropped.",
-					"type": "string",
-					"enum": [
-						"Boxed",
-						"Hanging",
-						"NotDefined",
-						"Frgt Box-Std Hanging",
-						"Strd Box-Disp Hanging",
-						"Foods"
-					]
-				},
-				"buyingRatio": {
-					"description": "code that links to the size ratios in which the buyer will order the sizes when buying the product. For C&H mapping is I0568 ArticleHeader/Article/Season/SeasonalData/SeasonalDataFieldValue, where SeasonalDataFieldName == \"BuyingRatio\" .  If field not present it is dropped.",
-					"type": "string"
-				},
-				"sellingPriceStructure": {
-					"description": "Price band category. For C&H mapping is I0568 ArticleHeader/Article/Season/SeasonalData/SeasonalDataFieldValue, where SeasonalDataFieldName == \"SellingPriceStructure\" .Z1 is Good, Z2 is\t Better, Z3 is Best. If field not present it is dropped.",
-					"type": "string",
-					"enum": [
-						"Good",
-						"Best",
-						"Better",
-						"NotDefined"
-					]
-				},
-				"coreNewness": {
-					"description": "Classification about type of product. For C&H mapping is I0568 ArticleHeader/Article/Season/SeasonalData/SeasonalDataFieldValue, where SeasonalDataFieldName == \"CoreNewness\" .  If field not present it is dropped. The value needs to be mapped to a list of enumerated values. 03\tCORE ESSENTIALS\r\n04\tOTB TRADE\r\n05\tSEASONAL CORE\r\n06\tNEWNESS",
-					"type": "string",
-					"enum": [
-						"Core Essentials",
-						"Seasonal Core",
-						"OTB Trade",
-						"NotDefined",
-						"Newness"
-					]
-				},
-				"suppliers": {
-					"description": "Suppliers of the Product. ",
-					"type": "array",
-					"items": {
-						"type": "object",
-						"properties": {
-							"supplierId": {
-								"description": "Supplier organisation of the Product. For C&H I0568 ArticleHeader/Article/Vendor/VendorNo",
-								"type": "string",
-								"maxLength": 10
+						"description": "identifies the season in the C&H Merchandising Planning calendar. Mapping  for C&H is I0568 ArticleHeader/Article/Season/Season",
+						"type": "string",
+						"enum": [
+							"Spring",
+							"Summer",
+							"Autumn",
+							"Winter",
+							"NotDefined"
+						]
+					},
+					"year": {
+						"description": "The planning year (or contract year). Also used for vintage year of product. For C&H mapping is I0568 ArticleHeader/Article/Season/SeasonYear",
+						"type": "integer",
+						"maxLength": 4
+					},
+					"reprocessingComplexity": {
+						"description": "does the product need extra processing in the DC - labelling, pricing etc For C&H mapping is I0568 ArticleHeader/Article/Season/SeasonalData/SeasonalDataFieldValue, where SeasonalDataFieldName == \"ReprocessingComplexity\". H = \tHANDLING\r\nL = LOW\r\nM = MEDIUM\r\nN = NO COMPLEXITY\r\n dropped if null.",
+						"type": "string",
+						"maxLength": 4,
+						"enum": [
+							"Handling",
+							"Low",
+							"Medium",
+							"NoComplexity",
+							"NotDefined"
+						]
+					},
+					"seasonStatus": {
+						"description": "Status of the product group for the season. For C&H mapping is I0568 ArticleHeader/Article/Season/SeasonalData/SeasonalDataFieldValue, where SeasonalDataFieldName == \"SeasonSKUStatus\". If field not present it is dropped.",
+						"type": "string",
+						"enum": [
+							"Approved",
+							"Adopted",
+							"NotDefined"
+						]
+					},
+					"buyerApprovalInd": {
+						"description": "Has the product group got buyer approval. For C&H mapping is I0568 ArticleHeader/Article/Season/SeasonalData/SeasonalDataFieldValue, where SeasonalDataFieldName == \"buyerApprovalInd\". True = 1, else false  or dropped if null.",
+						"type": "boolean"
+					},
+					"buyingRatio": {
+						"description": "code that links to the size ratios in which the buyer will order the sizes when buying the product. For C&H mapping is I0568 ArticleHeader/Article/Season/SeasonalData/SeasonalDataFieldValue, where SeasonalDataFieldName == \"BuyingRatio\" .  If field not present it is dropped.",
+						"type": "string"
+					},
+					"sellingPriceStructure": {
+						"description": "Price band category. For C&H mapping is I0568 ArticleHeader/Article/Season/SeasonalData/SeasonalDataFieldValue, where SeasonalDataFieldName == \"SellingPriceStructure\" .Z1 is Good, Z2 is\t Better, Z3 is Best. If field not present it is dropped.",
+						"type": "string",
+						"enum": [
+							"Good",
+							"Best",
+							"Better",
+							"NotDefined"
+						]
+					},
+					"coreNewness": {
+						"description": "Classification about type of product. For C&H mapping is I0568 ArticleHeader/Article/Season/SeasonalData/SeasonalDataFieldValue, where SeasonalDataFieldName == \"CoreNewness\" .  If field not present it is dropped. The value needs to be mapped to a list of enumerated values. 03\tCORE ESSENTIALS\r\n04\tOTB TRADE\r\n05\tSEASONAL CORE\r\n06\tNEWNESS",
+						"type": "string",
+						"enum": [
+							"Core Essentials",
+							"Seasonal Core",
+							"OTB Trade",
+							"NotDefined",
+							"Newness"
+						]
+					},
+					"suppliers": {
+						"description": "Suppliers of the Product. ",
+						"type": "array",
+						"items": {
+							"type": "object",
+							"properties": {
+								"supplierId": {
+									"description": "Supplier organisation of the Product. For C&H I0568 ArticleHeader/Article/Vendor/VendorNo",
+									"type": "string",
+									"maxLength": 10
+								},
+								"factoryId": {
+									"description": "Used in the supplier has multiple factories that could deliver the product. if there is no factory provided populate with the supplierId. For C&H I0568 ArticleHeader/Article/Vendor/Factory",
+									"type": "string",
+									"maxLength": 10
+								},
+								"countryOfOrigin": {
+									"description": "Country where the factory is, and hence the country of origin of the product. ISO2 code. For C&H I0568 ArticleHeader/Article/Vendor/CountryOfOrigin. If null populate with ND and log.",
+									"type": "string",
+									"maxLength": 2
+								},
+								"productComposition": {
+									"description": "Defines the materials / ingredients of the product. For C&H mapped from I0568 ArticleHeader/Article/Vendor/CompositionDesc",
+									"type": "string"
+								},
+								"activeIndicator": {
+									"description": "Whether factory is active or inactive for that season. For C&H mapped from I0568 Active indicator for the same factory and season/year ",
+									"type": "boolean"
+								}
 							},
-							"factoryId": {
-								"description": "Used in the supplier has multiple factories that could deliver the product. if there is no factory provided populate with the supplierId. For C&H I0568 ArticleHeader/Article/Vendor/Factory",
-								"type": "string",
-								"maxLength": 10
+							"required": [
+								"supplierId",
+								"factoryId",
+								"countryOfOrigin",
+								"activeIndicator"
+							]
+						}
+					},
+					"phases": {
+						"description": "Indication of the phase of the systems, in which the trade item is availabler. Taken from I0599  for productGroupId",
+						"type": "array",
+						"items": {
+							"type": "object",
+							"properties": {
+								"Phase": {
+									"description": "phase definition. mapped from I0599 for the same season/year Article/Season/Phase/PhaseNumber. Only phases are present where it is mapped. Therefore need to deal with I0599 adding deleting phases",
+									"type": "number"
+								}
 							},
-							"countryOfOrigin": {
-								"description": "Country where the factory is, and hence the country of origin of the product. ISO2 code. For C&H I0568 ArticleHeader/Article/Vendor/CountryOfOrigin. If null populate with ND and log.",
-								"type": "string",
-								"maxLength": 2
-							},
-							"productComposition": {
-								"description": "Defines the materials / ingredients of the product. For C&H mapped from I0568 ArticleHeader/Article/Vendor/CompositionDesc",
-								"type": "string"
-							},
-							"activeIndicator": {
-								"description": "Whether factory is active or inactive for that season. For C&H mapped from I0568 Active indicator for the same factory and season/year ",
-								"type": "boolean"
-							}
-						},
-						"required": [
-							"supplierId",
-							"factoryId",
-							"countryOfOrigin",
-							"activeIndicator"
+							"required": [
+								"Phase"
+							]
+						}
+					},
+					"flowLineInd": {
+						"description": "is this a product used in a previous season. True is yes (1). For C&H I0568 ArticleHeader/Article/FlowLineInd  for productGroupId",
+						"type": "boolean"
+					},
+					"brandId": {
+						"description": "the brand of the product. For C&H this is a code that is then mapped to a set of values. The code is in I0568 ArticleHeader/Article/BrandId.  000 = M&S Brand\r\n001 = Limited Collection\r\n002 = Per Una\r\n003 = Autograph\r\n004 = Blue Harbour\r\n005 = Collezione\r\n006 = Portfolio\r\n007 = Classics\r\n008 = Big & Tall\r\n009 = Adored\r\n010 = Ceriso\r\n011 = FLORENTYA\r\n012 = Angel\r\n013 = North Coast\r\n014 = Indigo Collection\r\n015 = Non MNS Brand\r\n016 = FOOTGLOVE\r\n017 = M AND S COLLECTION\r\n018 = PETIT BEBE\r\n019 = SPEZIALE\r\n020 = TWIGGY\r\n021 = WALKMATES\r\n022 = SAVILE ROW INSPIRED\r\n023 = RAGDALE HALL\r\n024 = ROYAL JELLY\r\n025 = WHITE SCENTS\r\n026 = LA MAISON DE SENTEURS\r\n027 = NATURES EXTRACTS\r\n028 = FORMULA\r\n029 = CURVE\r\n030 = OXO\r\n031 = Joseph Joseph\r\n032 = Chefen\r\n033 = Tefal\r\n034 = MATERNITY\r\n035\tKEEPCUP",
+						"type": "string",
+						"enum": [
+							"M&S Brand",
+							"Limited Collection",
+							"Per Una",
+							"Autograph",
+							"Blue Harbour",
+							"Collezione",
+							"Portfolio",
+							"Classics",
+							"Big & Tall",
+							"Adored",
+							"Ceriso",
+							"Florentya",
+							"Angel",
+							"North Coast",
+							"Indigo Collection",
+							"Non MNS Brand",
+							"Footglove",
+							"M&S Collection",
+							"Petit Bebe",
+							"Speziale",
+							"Twiggy",
+							"Walkmates",
+							"Savile Row Inspired",
+							"Ragdale Hall",
+							"Royal Jelly",
+							"White Scents",
+							"La Maison de Senteurs",
+							"Natures Extracts",
+							"Formula",
+							"Curve",
+							"Oxo",
+							"Joseph Joseph",
+							"Chefen",
+							"Tefal",
+							"Maternity",
+							"Keepcup",
+							"NotDefined"
 						]
 					}
 				},
-				"phases": {
-					"description": "Indication of the phase of the systems, in which the trade item is availabler. Taken from I0599  for productGroupId",
-					"type": "array",
-					"items": {
-						"type": "object",
-						"properties": {
-							"Phase": {
-								"description": "phase definition. mapped from I0599 for the same season/year Article/Season/Phase/PhaseNumber. Only phases are present where it is mapped. Therefore need to deal with I0599 adding deleting phases",
-								"type": "number"
-							}
-						},
-						"required": [
-							"Phase"
-						]
-					}
-				},
-				"flowLineInd": {
-					"description": "is this a product used in a previous season. True is yes. For C&H I0568 ArticleHeader/Article/FlowLineInd  for productGroupId",
-					"type": "boolean"
-				},
-				"brandId": {
-					"description": "the brand of the product. For C&H this is a code that is then mapped to a set of values. The code is in I0568 ArticleHeader/Article/BrandId.  000 = M&S Brand\r\n001 = Limited Collection\r\n002 = Per Una\r\n003 = Autograph\r\n004 = Blue Harbour\r\n005 = Collezione\r\n006 = Portfolio\r\n007 = Classics\r\n008 = Big & Tall\r\n009 = Adored\r\n010 = Ceriso\r\n011 = FLORENTYA\r\n012 = Angel\r\n013 = North Coast\r\n014 = Indigo Collection\r\n015 = Non MNS Brand\r\n016 = FOOTGLOVE\r\n017 = M AND S COLLECTION\r\n018 = PETIT BEBE\r\n019 = SPEZIALE\r\n020 = TWIGGY\r\n021 = WALKMATES\r\n022 = SAVILE ROW INSPIRED\r\n023 = RAGDALE HALL\r\n024 = ROYAL JELLY\r\n025 = WHITE SCENTS\r\n026 = LA MAISON DE SENTEURS\r\n027 = NATURES EXTRACTS\r\n028 = FORMULA\r\n029 = CURVE\r\n030 = OXO\r\n031 = Joseph Joseph\r\n032 = Chefen\r\n033 = Tefal\r\n034 = MATERNITY\r\n035\tKEEPCUP",
-					"type": "string",
-					"enum": [
-						"M&S Brand",
-						"Limited Collection",
-						"Per Una",
-						"Autograph",
-						"Blue Harbour",
-						"Collezione",
-						"Portfolio",
-						"Classics",
-						"Big & Tall",
-						"Adored",
-						"Ceriso",
-						"Florentya",
-						"Angel",
-						"North Coast",
-						"Indigo Collection",
-						"Non MNS Brand",
-						"Footglove",
-						"M&S Collection",
-						"Petit Bebe",
-						"Speziale",
-						"Twiggy",
-						"Walkmates",
-						"Savile Row Inspired",
-						"Ragdale Hall",
-						"Royal Jelly",
-						"White Scents",
-						"La Maison de Senteurs",
-						"Natures Extracts",
-						"Formula",
-						"Curve",
-						"Oxo",
-						"Joseph Joseph",
-						"Chefen",
-						"Tefal",
-						"Maternity",
-						"Keepcup",
-						"NotDefined"
-					]
-				}
-			},
-			"required": [
-				"year",
-				"flowLineInd"
-			]
-				
+				"required": [
+					"year",
+					"flowLineInd"
+				]
 			}
 		},
 		"status": {
