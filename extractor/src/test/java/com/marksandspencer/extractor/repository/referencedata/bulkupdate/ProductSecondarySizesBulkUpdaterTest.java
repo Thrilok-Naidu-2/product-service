@@ -34,6 +34,7 @@ import static org.junit.Assert.assertEquals;
 @SpringBootTest
 @ActiveProfiles("test")
 @DirtiesContext
+
 public class ProductSecondarySizesBulkUpdaterTest {
 
 	private static final String LANG_EN = "EN";

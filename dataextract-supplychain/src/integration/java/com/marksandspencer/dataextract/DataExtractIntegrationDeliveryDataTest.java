@@ -18,7 +18,6 @@ import io.restassured.module.jsv.JsonSchemaValidator;
 import io.restassured.parsing.Parser;
 import io.restassured.response.Response;
 import io.restassured.response.ValidatableResponse;
-import org.junit.After;
 import org.junit.Before;
 import org.junit.Ignore;
 import org.junit.Test;
@@ -42,7 +41,9 @@ import java.util.Arrays;
 import java.util.zip.GZIPInputStream;
 
 import static com.marksandspencer.dataextract.configuration.Constant.EXTRACT_NAME_DELIVERY_DATA;
-import static com.marksandspencer.dataextract.domain.ExtractStatus.*;
+import static com.marksandspencer.dataextract.domain.ExtractStatus.COMPLETED;
+import static com.marksandspencer.dataextract.domain.ExtractStatus.FAILED;
+import static com.marksandspencer.dataextract.domain.ExtractStatus.STARTED;
 import static io.restassured.RestAssured.basic;
 import static io.restassured.RestAssured.when;
 import static java.time.temporal.ChronoUnit.HOURS;
