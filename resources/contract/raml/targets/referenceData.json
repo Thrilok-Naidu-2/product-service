@@ -345,34 +345,36 @@
 		},
 		"flexibleAttributes": {
 			"description": "Product Flexible attributes.Mapped from the Interface I0022 where Z1MD_CABNM/CHARTYP where 3 = Flexible Attributes",
-			"type": "object",
-			"additionalProperties": {
+			"type": "array",
+			"items": {
+				"type": "object",
 				"properties": {
-					"category": {
-						"description": "Mapped from I0022 Z1MD_CABNM/W1RFNOD where NODE_LEVEL = 01",
+					"attribute": {
+						"description": "Mapped from I0022 Z1MD_CABNM",
 						"type": "object",
 						"properties": {
-							"code": {
-								"description": "Used for reconciliation with SAP. Should NOT exposed.Mapped from I0022 Z1MD_W1RFNOD/Z1MD_W1RFNODT/NODE_ID where NODE_LEVEL = 01",
+							"id": {
+								"description": "Attribute Category ID- unique ID that refers to the flexible attribute category independent of language. Mapped from I0022 Z1MD_CABNM/Z1MD_W1RFNOD/NODE_NAME where NODE_LEVEL = 01",
 								"type": "string"
 							},
-							"id": {
-								"description": "Attribute Category Code - unique ID that refers to the flexible attribute category independent of language. Mapped from I0022 Z1MD_W1RFNOD/NODE_NAME where NODE_LEVEL = 01",
+							"code": {
+								"description": "Attribute Category Code - unique ID that refers to the node in I0022 independent of language. Mapped from I0022 Z1MD_CABNM/Z1MD_W1RFNOD/NODE_ID where NODE_LEVEL = 01",
 								"type": "string"
 							},
 							"descriptions": {
 								"type": "array",
 								"items": {
+									"type": "object",
 									"properties": {
 										"language": {
-											"description": "2 digit ISO language codes.Mapped from I0022 W1RFNOD/W1RFNODT/SPRAS, where E = EN and NODE_ID = same in parent branch",
+											"description": "2 digit ISO language codes.Mapped from I0022 Z1MD_CABNM/Z1MD_W1RFNOD/W1RFNODT/SPRAS, where E = EN and NODE_ID = same in parent branch",
 											"type": "string",
 											"enum": [
 												"EN"
 											]
 										},
 										"description": {
-											"description": "Mapped from I0022 W1RFNOD/W1RFNODT/NODE_DESC and NODE_ID = same in parent branch",
+											"description": "Mapped from I0022 Z1MD_CABNM/Z1MD_W1RFNOD/W1RFNODT/NODE_DESC and NODE_ID = same in parent branch",
 											"type": "string"
 										}
 									},
@@ -382,76 +384,30 @@
 									]
 								}
 							},
-							"attributeGroup": {
-								"description": "The size range within the category. Mapped from I0022 Z1MD_CABNM/W1RFNOD where NODE_LEVEL = 02, and PARENT_NODE_ID = category/code",
+							"values": {
+								"description": "Mapped from I0022 Z1MD_CABNM/W1RFNOD where  NODE_LEVEL = 02 and PARENT_NODE_ID = attribute/code for each Z1MD_W1RFNOD segment",
 								"type": "array",
 								"items": {
+									"type": "object",
 									"properties": {
-										"attribute": {
-											"description": "Mapped from I0022 Z1MD_CABNM/W1RFNOD where  NODE_LEVEL = 02 and PARENT_NODE_ID = category/code for each Z1MD_W1RFOBJ segment",
-											"type": "array",
-											"items": {
-												"properties": {
-													"id": {
-														"description": "Unique ID of the Attribute. Mapped from I0022 Z1MD_W1RFNOD/Z1MD_W1RFOBJ/OBJ_NAME",
-														"type": "string"
-													},
-													"descriptions": {
-														"type": "array",
-														"items": {
-															"properties": {
-																"language": {
-																	"description": "2 digit ISO language codes.Mapped from I0022 W1RFNOD/W1RFOBJ/Z1MD_W1RFOBJT/SPRAS, where E = EN",
-																	"type": "string",
-																	"enum": [
-																		"EN"
-																	]
-																},
-																"description": {
-																	"description": "Mapped from I0022 W1RFNOD/W1RFOBJ/Z1MD_W1RFOBJT/NODE_DESC",
-																	"type": "string"
-																},
-																"code": {
-																	"description": "Used for reconciliation with SAP. Should NOT exposed.Mapped from I0022 Z1MD_W1RFNOD/Z1MD_W1RFOBJ/Z1MD_W1RFOBJT/OBJ_ID",
-																	"type": "string"
-																}
-															},
-															"required": [
-																"language",
-																"description",
-																"code"
-															]
-														}
-													}
-												},
-												"required": [
-													"id",
-													"descriptions"
-												]
-											}
-										},
 										"id": {
-											"description": "Attribute Group Code - unique ID that refers to the flxible attribute groups independent of language. Mapped from I0022 Z1MD_W1RFNOD/Z1MD_W1RFNODT/NODE_NAME where NODE_LEVEL = 02 and PARENT_NODE_ID = category/code",
-											"type": "string"
-										},
-										"code": {
-											"description": "Used for reconciliation with SAP. Should NOT exposed.Mapped from I0022 Z1MD_W1RFNOD/Z1MD_W1RFNODT/NODE_ID where NODE_LEVEL = 02 and PARENT_NODE_ID = category/code",
+											"description": "Unique ID of the Attribute. Mapped from I0022 Z1MD_CABNM/Z1MD_W1RFNOD/Z1MD_W1RFOBJ/OBJ_NAME",
 											"type": "string"
 										},
 										"descriptions": {
-											"description": "Mapped from I0022 Z1MD_W1RFNOD/Z1MD_W1RFNODT-segment where NODE_LEVEL = 02 and PARENT_NODE_ID = category/code",
 											"type": "array",
 											"items": {
+												"type": "object",
 												"properties": {
 													"language": {
-														"description": "2 digit ISO language codes.Mapped from I0022 W1RFNOD/W1RFNODT/SPRAS, where E = EN",
+														"description": "2 digit ISO language codes.Mapped from I0022 W1RFNOD/W1RFOBJ/Z1MD_W1RFOBJT/SPRAS, where E = EN",
 														"type": "string",
 														"enum": [
 															"EN"
 														]
 													},
 													"description": {
-														"description": "Mapped from I0022 W1RFNOD/W1RFNODT/NODE_DESC",
+														"description": "Mapped from I0022 Z1MD_CABNM/Z1MD_W1RFNOD/Z1MD_W1RFOBJ/Z1MD_W1RFOBJT/OBJ_DESC",
 														"type": "string"
 													}
 												},
@@ -464,19 +420,25 @@
 									},
 									"required": [
 										"id",
-										"code",
 										"descriptions"
 									]
 								}
 							}
 						},
 						"required": [
-							"code",
 							"id",
+							"code",
 							"descriptions"
 						]
+					},
+					"FlexAttribute": {
+						"description": "Mapped from I0022 Z1MD_CABNM/ATNAM",
+						"type": "string"
 					}
-				}
+				},
+				"required": [
+					"FlexAttribute"
+				]
 			}
 		}
 	}

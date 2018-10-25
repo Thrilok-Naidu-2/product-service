@@ -519,11 +519,11 @@
 				"type": "object",
 				"properties": {
 					"name": {
-						"description": "Only populated when ArticleHeader/Article/Characteristic/CharacteristicValue is not null. For C&H take the I0568 field value  ArticleHeader/Article/Characteristic/CharacteristicName and lookup against I0022 where CharacteristicValue = Z1MD_CABNM/Z1MD_W1RFNOD/NODE_NAME and Z1MD_CABNM/ATNAM, then set name to Z1MD_CABNM/Z1MD_W1RFNOD/Z1MD_W1RFNODT/NODE_DESC",
+						"description": "Only populated when ArticleHeader/Article/Characteristic/CharacteristicValue is not null. For C&H take the I0568 field value  ArticleHeader/Article/Characteristic/CharacteristicName and lookup against I0022 where CharacteristicName = Z1MD_CABNM/Z1MD_W1RFNOD/NODE_NAME and Z1MD_CABNM/ATNAM, then set name to Z1MD_CABNM/Z1MD_W1RFNOD/Z1MD_W1RFNODT/NODE_DESC",
 						"type": "string"
 					},
 					"value": {
-						"description": "For C&H take the I0568 field value  ArticleHeader/Article/Characteristic/CharacteristicValue and lookup against I0022 where CharacteristicValue = Z1MD_CABNM/Z1MD_W1RFNOD/Z1MD_W1RFOBJ/OBJ_NAME where  CharacteristicValue = Z1MD_CABNM/ATNAM, then set name to Z1MD_W1RFOBJ/Z1MD_W1RFOBJT/OBJ_DESC",
+						"description": "For C&H take the I0568 field value  ArticleHeader/Article/Characteristic/CharacteristicValue and lookup against I0022 where CharacteristicValue = Z1MD_CABNM/Z1MD_W1RFNOD/Z1MD_W1RFOBJ/OBJ_NAME where  CharacteristicName = Z1MD_CABNM/ATNAM, then set name to Z1MD_CABNM/Z1MD_W1RFNOD/Z1MD_W1RFOBJ/Z1MD_W1RFOBJT/OBJ_DESC",
 						"type": "string"
 					}
 				},
