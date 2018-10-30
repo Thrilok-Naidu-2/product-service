@@ -195,37 +195,16 @@
 			}
 		},
 		"transitMode": {
-			"type": "array",
-			"items": {
-				"type": "object",
-				"properties": {
-					"startDate": {
-						"description": "For C&H mapping is I0568 ArticleHeader/Article/DateDrivenData/StartDate, where DateDrivenFieldName == \"TransitMode\"",
-						"type": "string"
-					},
-					"endDate": {
-						"description": "For C&H mapping is I0568 ArticleHeader/Article/DateDrivenData/EndDate, where DateDrivenFieldName == \"TransitMode\"",
-						"type": "string"
-					},
-					"value": {
-						"description": "Has the product group got buyer approval. For C&H mapping is I0568 ArticleHeader/Article/DateDrivenData/DateDrivenFieldValue, where DateDrivenFieldName == \"TransitMode\" . Z001 is Boxed, Z002 is Hanging, Z003 is Frgt Box-Strd Hanging, Z004 is Strd Box-Disp Hanging, Z005 is Foods\r\n. If field not present it is dropped.",
-						"type": "string",
-						"enum": [
-							"Boxed",
-							"Hanging",
-							"NotDefined",
-							"Frgt Box-Std Hanging",
-							"Strd Box-Disp Hanging",
-							"Foods"
-						]
-					}
-				},
-				"required": [
-					"startDate",
-					"endDate",
-					"value"
-				]
-			}
+			"description": "This is time dependant in the source application (PLM), and therefore only the latest view at the time I0568 is generated is kept - possible gap with PLM, but accepted by business - as only vital when PO is raised and expected to be stable. For C&H mapping is I0568 ArticleHeader/Article/DateDrivenData/DateDrivenFieldValue, where DateDrivenFieldName == \"TransitMode\" . Z001 is Boxed, Z002 is Hanging, Z003 is Frgt Box-Strd Hanging, Z004 is Strd Box-Disp Hanging, Z005 is Foods\r\n. If field not present it is dropped.",
+			"type": "string",
+			"enum": [
+				"Boxed",
+				"Hanging",
+				"NotDefined",
+				"Frgt Box-Std Hanging",
+				"Strd Box-Disp Hanging",
+				"Foods"
+			]
 		},
 		"season": {
 			"description": "Indication of the season, in which the trade item is available  for productGroupId",
