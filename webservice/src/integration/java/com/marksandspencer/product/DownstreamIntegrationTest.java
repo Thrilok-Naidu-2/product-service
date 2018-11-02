@@ -32,6 +32,7 @@ import static io.restassured.RestAssured.given;
 import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInClasspath;
 import static org.apache.http.HttpStatus.SC_OK;
 import static org.apache.http.HttpStatus.SC_UNSUPPORTED_MEDIA_TYPE;
+import static org.hamcrest.Matchers.greaterThan;
 import static org.hamcrest.Matchers.is;
 import static org.hamcrest.core.IsEqual.equalTo;
 import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
@@ -72,6 +73,8 @@ public class DownstreamIntegrationTest {
 	private static final String LISTING_HIERARCHY_LEVEL_8_PATH = LISTING_PATH + "items/";
 
 	private static final String LISTING_STROKE_NUMBER_PATH = LISTING_PATH + "strokes/";
+
+	private static final String BOM_ID = "000000000020001245";
 
 	private static final String PRODUCT_ID = "1234";
 
@@ -235,6 +238,19 @@ public class DownstreamIntegrationTest {
 				.body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCTS_200_SCHEMA_JSON))
 				.body(MATCHER_COUNT_PRODUCTS_FROM_LIST_JSON, equalTo(1))
 				.body(PRODUCT_ID_PATH, equalTo(PRODUCT_ID));
+	}
+
+	@Test
+	public void getsProductsByBomId() {
+		given()
+				.config(relaxedValidationConfig)
+				.when()
+				.get(path + V1 +  "bom/" + BOM_ID)
+				.then()
+				.statusCode(200)
+				.body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCTS_200_SCHEMA_JSON))
+				.body(MATCHER_COUNT_PRODUCTS_FROM_LIST_JSON, greaterThan(0))
+				.body("products[0].boms[0].bomProductId", equalTo(BOM_ID));
 	}
 
 	@Test
