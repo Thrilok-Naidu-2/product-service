@@ -17,6 +17,8 @@ public interface ProductService {
 
 	ProductWithBom getBomByProductId(final String productId);
 
+	List<Product> getProductsByBomId(final String bomId);
+
 	//List<Product> getProductByProductId(final List<String> productIds);
 
 	List<Product> getProductByAttribute(final String attribute, final List<String> values);
@@ -67,5 +69,7 @@ public interface ProductService {
 	 * @return list of products that match the requirements
 	 */
 	List<Product> getProductsByProductIdsFilterStrokeColourCodeAndReplenishmentMethod(final List<String> productIds, final String stroke, final String colourCode, final String replenishmentMethod);
+
+
 
 }
