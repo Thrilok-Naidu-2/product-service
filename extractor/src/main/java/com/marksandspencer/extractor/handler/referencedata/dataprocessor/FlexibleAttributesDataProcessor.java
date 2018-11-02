@@ -1,17 +1,19 @@
 package com.marksandspencer.extractor.handler.referencedata.dataprocessor;
 
-import com.marksandspencer.extractor.domain.mq.I0022Message;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import com.marksandspencer.extractor.cache.FlexibleAttributeCache;
+import com.marksandspencer.extractor.domain.persistence.referencedata.FlexibleAttribute;
+import com.marksandspencer.extractor.handler.referencedata.delta.FlexibleAttributesDeltaUpdater;
+import com.marksandspencer.extractor.handler.referencedata.update.FlexibleAttributesUpdater;
+import com.marksandspencer.extractor.parser.referencedata.FlexibleAttributeParser;
+import com.marksandspencer.extractor.repository.referencedata.FlexibleAttributeRepository;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
 @Component
-public class FlexibleAttributesDataProcessor implements ReferenceDataProcessor {
+public class FlexibleAttributesDataProcessor extends AbstractReferenceDataProcessor<FlexibleAttribute> {
 
-	private final Logger logger = LoggerFactory.getLogger(this.getClass());
-
-	@Override
-	public void processData(final I0022Message i0022Message) {
-		logger.info("NOP. Product flexible attributes are not supported yet.");
+	@Autowired
+	public FlexibleAttributesDataProcessor(final FlexibleAttributeRepository repository, final FlexibleAttributeParser parser, final FlexibleAttributesUpdater updater, final FlexibleAttributeCache cache, final FlexibleAttributesDeltaUpdater deltaUpdater) {
+		super(repository, parser, updater, cache, deltaUpdater);
 	}
 }
