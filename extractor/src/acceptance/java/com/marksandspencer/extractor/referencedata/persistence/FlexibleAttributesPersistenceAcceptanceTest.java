@@ -1,0 +1,140 @@
+package com.marksandspencer.extractor.referencedata.persistence;
+
+
+import com.marksandspencer.extractor.domain.persistence.referencedata.AttributeValue;
+import com.marksandspencer.extractor.domain.persistence.referencedata.AttributeValueDescription;
+import com.marksandspencer.extractor.domain.persistence.referencedata.FlexibleAttribute;
+import com.marksandspencer.extractor.factory.ProductReferenceDataFactory;
+import com.marksandspencer.extractor.referencedata.AbstractReferenceDataAcceptanceTest;
+import com.marksandspencer.extractor.repository.referencedata.FlexibleAttributeRepository;
+import org.junit.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.autoconfigure.EnableAutoConfiguration;
+import org.springframework.data.mongodb.repository.MongoRepository;
+
+import java.util.Arrays;
+
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertTrue;
+
+@EnableAutoConfiguration
+public class FlexibleAttributesPersistenceAcceptanceTest extends AbstractReferenceDataAcceptanceTest<FlexibleAttribute> {
+
+    private static final String I0022_FLEXIBLE_ATTRIBUTE_DEFAULT = "referencedata/persistence/flexibleattribute/messages/I0022-flexibleattribute-default.xml";
+
+    private static final String I0022_FLEXIBLE_ATTRIBUTE_UNKNOWN_TYPE = "referencedata/persistence/flexibleattribute/messages/I0022-unknown-type.xml";
+
+    private static final String I0022_FLEXIBLE_ATTRIBUTE_DEFAULT_WITH_UNKNOWN_TYPE = "referencedata/persistence/flexibleattribute/messages/I0022-flexibleattribute-default-with-unknown-type.xml";
+
+    private static final String I0022_FLEXIBLE_ATTRIBUTE_DEFAULT_WITH_MIXED_TYPE = "referencedata/persistence/flexibleattribute/messages/I0022-flexibleattribute-default-with-mixed-type.xml";
+
+    private static final String I0022_FLEXIBLE_ATTRIBUTE_DEFAULT_WITH_WHITESPACE = "referencedata/persistence/flexibleattribute/messages/I0022-flexibleattribute-default-with-whitespace.xml";
+
+    private static final String RESULT_FLEXIBLE_ATTRIBUTE_DEFAULT = "referencedata/persistence/flexibleattribute/results/result-flexibleattribute-default.json";
+
+    private static final String I0022_ATTRIBUTE_VALUES_ADDED = "referencedata/persistence/flexibleattribute/messages/I0022-attribute-values-added.xml";
+
+    private static final String RESULT_ATTRIBUTE_VALUES_ADDED = "referencedata/persistence/flexibleattribute/results/result-attribute-values-added.json";
+
+    private static final String I0022_ATTRIBUTE_VALUES_REMOVED = "referencedata/persistence/flexibleattribute/messages/I0022-attribute-values-removed.xml";
+
+    private static final String RESULT_ATTRIBUTE_VALUES_REMOVED = "referencedata/persistence/flexibleattribute/results/result-attribute-values-removed.json";
+
+    private final String flexibleAttributeOutOfSequence = ProductReferenceDataFactory.getFlexibleAttributeOutOfSequenceMessage();
+
+    @Autowired
+    private FlexibleAttributeRepository flexibleAttributeRepository;
+
+	@Override
+	protected MongoRepository<FlexibleAttribute, String> getReferenceDataRepository() {
+		return flexibleAttributeRepository;
+	}
+
+	@Override
+	protected Class<FlexibleAttribute[]> getReferenceDataArrayClass() {
+		return FlexibleAttribute[].class;
+	}
+
+    @Test
+    public void shouldProcessMessageToDb() throws Exception {
+        insertNewFlexibleAttributeReferenceData();
+    }
+
+    public void insertNewFlexibleAttributeReferenceData() throws Exception {
+        assertEquals(0, flexibleAttributeRepository.count());
+        sendAndProcessMqMessage(I0022_FLEXIBLE_ATTRIBUTE_DEFAULT);
+
+        assertEquals(2, flexibleAttributeRepository.count());
+
+        FlexibleAttribute flexibleAttribute = flexibleAttributeRepository.findOne("CAA11446");
+        assertTrue(flexibleAttribute.getAttribute().getValues().contains(new AttributeValue("24478", Arrays.asList(new AttributeValueDescription("EN", "WOMENSWEAR")))));
+    }
+
+    @Test
+    public void shouldNotProcessMessageWithOnlyUnknownDocType() throws Exception {
+        sendAndProcessMqMessage(I0022_FLEXIBLE_ATTRIBUTE_UNKNOWN_TYPE);
+        assertNoReferenceDataSaved();
+
+        stopResendingErroredMqMessages();
+    }
+
+    @Test
+    public void shouldNotProcessMessageWithAdditionalUnknownDocType() throws Exception {
+        sendAndProcessMqMessage(I0022_FLEXIBLE_ATTRIBUTE_DEFAULT_WITH_UNKNOWN_TYPE);
+        assertNoReferenceDataSaved();
+        stopResendingErroredMqMessages();
+    }
+
+    @Test
+    public void shouldNotProcessMessageWithMixedKnownDocType() throws Exception {
+        sendAndProcessMqMessage(I0022_FLEXIBLE_ATTRIBUTE_DEFAULT_WITH_MIXED_TYPE);
+        assertNoReferenceDataSaved();
+        stopResendingErroredMqMessages();
+    }
+
+    @Test
+    public void shouldIgnoreWhitespaces() throws Exception {
+        sendAndProcessMqMessage(I0022_FLEXIBLE_ATTRIBUTE_DEFAULT_WITH_WHITESPACE);
+        assertReferenceDataIsAs(RESULT_FLEXIBLE_ATTRIBUTE_DEFAULT);
+    }
+
+    @Test
+    public void shouldAddAttributeValues() throws Exception {
+        sendAndAssertDefaultMessage();
+        prepareForNextMqMessage();
+        sendAndProcessMqMessage(I0022_ATTRIBUTE_VALUES_ADDED);
+        assertReferenceDataIsAs(RESULT_ATTRIBUTE_VALUES_ADDED);
+    }
+
+    private void sendAndAssertDefaultMessage() throws Exception {
+        sendAndProcessMqMessage(I0022_FLEXIBLE_ATTRIBUTE_DEFAULT_WITH_WHITESPACE);
+        assertReferenceDataIsAs(RESULT_FLEXIBLE_ATTRIBUTE_DEFAULT);
+
+    }
+
+    @Test
+    public void shouldRemoveAttributeValues() throws Exception {
+        sendAndAssertDefaultMessage();
+        prepareForNextMqMessage();
+        sendAndProcessMqMessage(I0022_ATTRIBUTE_VALUES_REMOVED);
+        assertReferenceDataIsAs(RESULT_ATTRIBUTE_VALUES_REMOVED);
+    }
+
+    @Test
+    public void shouldNotProcessMessageThatIsOlderThanProductReferenceDataRecordInDb() throws Exception {
+        insertNewFlexibleAttributeReferenceData();
+        sendOutOfSequenceMessageAndAssertNoUpdate();
+    }
+
+    public void sendOutOfSequenceMessageAndAssertNoUpdate() throws Exception {
+        jmsTemplate.convertAndSend(queue, flexibleAttributeOutOfSequence);
+        waitForCompletion(5000);
+
+        assertEquals(2, flexibleAttributeRepository.count());
+
+        FlexibleAttribute flexibleAttribute = flexibleAttributeRepository.findOne("CAA11446");
+        assertTrue(flexibleAttribute.getAttribute().getDescriptions().get(0).getDescription().equals("WINDOW LINES"));
+    }
+
+}
+

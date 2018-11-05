@@ -5,6 +5,7 @@ import com.marksandspencer.extractor.domain.persistence.referencedata.ColourGrou
 import com.marksandspencer.extractor.domain.persistence.referencedata.ReferenceDataType;
 import com.marksandspencer.extractor.parser.referencedata.I0022MessageUtils;
 import com.marksandspencer.extractor.repository.referencedata.ColourRepository;
+import com.marksandspencer.extractor.repository.referencedata.FlexibleAttributeRepository;
 import com.marksandspencer.extractor.repository.referencedata.PrimarySizeRepository;
 import com.marksandspencer.extractor.repository.referencedata.SecondarySizeRepository;
 import org.junit.Before;
@@ -40,6 +41,9 @@ public class MqMessageHandlerTest {
     private SecondarySizeRepository secondarySizeRepository;
 
     @Mock
+    private FlexibleAttributeRepository flexibleAttributeRepository;
+
+    @Mock
     private I0022Message i0022Message;
 
     private MqMessageHandler mqMessageHandler;
@@ -50,7 +54,7 @@ public class MqMessageHandlerTest {
 
     @Before
     public void setup() {
-        mqMessageHandler = new MqMessageHandler(i0022MessageUtils, colourRepository, primarySizeRepository, secondarySizeRepository);
+        mqMessageHandler = new MqMessageHandler(i0022MessageUtils, colourRepository, primarySizeRepository, secondarySizeRepository, flexibleAttributeRepository);
     }
 
     @Test

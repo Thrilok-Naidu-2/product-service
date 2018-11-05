@@ -190,7 +190,7 @@ public class I0022Message {
         public CharacteristicsBasicData() {
         }
 
-        public CharacteristicsBasicData(final String charType, final List<CharacteristicsNode> nodes) {
+        public CharacteristicsBasicData(final String charType, final String attributeName, final List<CharacteristicsNode> nodes) {
             this.charType = charType;
             this.attributeName = attributeName;
             this.nodes = nodes;

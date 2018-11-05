@@ -6,6 +6,7 @@ import com.marksandspencer.extractor.domain.persistence.referencedata.ReferenceD
 import com.marksandspencer.extractor.exception.ReferenceDataProcessingException;
 import com.marksandspencer.extractor.parser.referencedata.I0022MessageUtils;
 import com.marksandspencer.extractor.repository.referencedata.ColourRepository;
+import com.marksandspencer.extractor.repository.referencedata.FlexibleAttributeRepository;
 import com.marksandspencer.extractor.repository.referencedata.PrimarySizeRepository;
 import com.marksandspencer.extractor.repository.referencedata.SecondarySizeRepository;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -24,17 +25,21 @@ public class MqMessageHandler {
 
     private final SecondarySizeRepository secondarySizeRepository;
 
+    private final FlexibleAttributeRepository flexibleAttributeRepository;
+
     @Autowired
     public MqMessageHandler(
             final I0022MessageUtils i0022MessageUtils,
             final ColourRepository colourRepository,
             final PrimarySizeRepository primarySizeRepository,
-            final SecondarySizeRepository secondarySizeRepository) {
+            final SecondarySizeRepository secondarySizeRepository,
+            final FlexibleAttributeRepository flexibleAttributeRepository) {
 
         this.i0022MessageUtils = i0022MessageUtils;
         this.colourRepository = colourRepository;
         this.primarySizeRepository = primarySizeRepository;
         this.secondarySizeRepository = secondarySizeRepository;
+        this.flexibleAttributeRepository = flexibleAttributeRepository;
     }
 
     public boolean shouldProcess(final I0022Message i0022Message) {
@@ -69,7 +74,7 @@ public class MqMessageHandler {
             }
 
             case FLEXIBLE_ATTRIBUTE: {
-                return null;
+                return flexibleAttributeRepository.findTopByOrderByLastUpdated();
             }
 
             default: {
