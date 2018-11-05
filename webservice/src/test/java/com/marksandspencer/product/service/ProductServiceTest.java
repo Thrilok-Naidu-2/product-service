@@ -29,6 +29,7 @@ import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Optional;
+import java.util.ArrayList;
 
 import static org.hamcrest.CoreMatchers.is;
 import static org.hamcrest.number.OrderingComparison.greaterThanOrEqualTo;
@@ -37,6 +38,7 @@ import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertThat;
 import static org.junit.Assert.assertTrue;
+import static org.junit.Assert.assertEquals;
 import static org.mockito.Matchers.anyList;
 import static org.mockito.Matchers.anyString;
 import static org.mockito.Mockito.atLeastOnce;
@@ -53,6 +55,8 @@ public class ProductServiceTest {
 	private static final String PRODUCT_ID = "1234";
 
 	private static final String PRODUCT_ID_2 = "5678";
+
+	private static final String BOM_ID = "000000000020001245";
 
 	private static final String HIERARCHY_LEVEL_8_1 = "G8-T0441V";
 
@@ -835,6 +839,25 @@ public class ProductServiceTest {
 
 	}
 
+	@Test
+	public void shouldGetProductsByBomId() {
+		when(productRepository.findByBomId(BOM_ID)).thenReturn(ProductFactory.getProductsList());
+		final List<Product>  productList = productService.getProductsByBomId(BOM_ID);
+
+		verify(productRepository, times(1)).findByBomId(anyString());
+		assertNotNull(productList);
+		assertTrue(productList.size() == 2);
+		assertEquals(productList.get(0).getBoms().get(0).getBomProductId(), BOM_ID);
+	}
+
+	@Test
+	public void shouldThrowNoProductFoundExceptionForInvalidBomId() {
+		final List<Product>  products = new ArrayList<>();
+		when(productRepository.findByBomId(BOM_ID)).thenReturn(products);
+		thrown.expect(NoProductFoundException.class);
+		thrown.expectMessage("No products with bomId " + BOM_ID + " found.");
+		final List<Product> productList = productService.getProductsByBomId(BOM_ID);
+	}
 
 	private void assertGroupsByGroupingWithOptionalFilterMatchGroups() {
 		final String grouping = (String) parameters.get(PARAMETER_GROUPING);

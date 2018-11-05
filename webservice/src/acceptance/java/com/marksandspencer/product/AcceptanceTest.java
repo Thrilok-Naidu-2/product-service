@@ -72,9 +72,13 @@ public class AcceptanceTest {
 
 	private final String productId2 = "5678";
 
+	private final String bomId = "000000000020001245";
+
 	private final List<String> productIds =  Arrays.asList(productId, productId2);
 
 	private final String getProductPath = "id/";
+
+	private final String getProductDetailsPath = "details/";
 
 	private final String getProductBomPath = "bom/";
 
@@ -148,6 +152,14 @@ public class AcceptanceTest {
 		verify(mockProductService, times(1)).getBomByProductId(anyString());
 	}
 
+	@Test
+	public void shouldGetProductsByBomId() {
+		final String path = baseUrl + port + productServiceUri + getProductDetailsPath + getProductBomPath + bomId;
+		when(mockProductService.getProductsByBomId(bomId)).thenReturn(ProductFactory.getProductsList());
+		given().config(relaxedValidationConfig).contentType(ContentType.JSON)
+				.get(path).then().statusCode(HttpStatus.SC_OK).body("products[0].boms[0].bomProductId", equalTo(bomId));
+		verify(mockProductService, times(1)).getProductsByBomId(anyString());
+	}
 
 	@Test
 	public void shouldGetProducts() {

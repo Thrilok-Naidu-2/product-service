@@ -463,6 +463,25 @@ traits: !include common/common-traits.yaml
               application/x-group-parentProduct+json:
                 type: !include responses/group-200.schema.json
                 example: !include responses/get-products-grouped-by-parentProductId-response.example.json
+  /bom/{bomId}:
+    description: Returns the list of products holding same Bom ID
+    type: general-types
+    uriParameters:
+      bomId:
+        displayName: bomId
+        description: unique ID for bill of materials (SAP Article Number)
+        example: "000000000020001245"
+    get:
+      displayName: GET_products_by_bill_of_materials_id
+      description: Returns the list of products holding same bill of materials.
+      securedBy: basic
+      is: [with-common-error-responses-json]
+      responses:
+        200:
+          body:
+            application/json:
+              type: !include responses/get-products-200.schema.json
+              example: !include responses/get-products-200.example.json
 /ids:
   description: |
     Returns the complete products definitions based on search attributes of productId, barcodes, or hierarchyLevel8.
