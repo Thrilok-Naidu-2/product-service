@@ -245,7 +245,7 @@ public class DownstreamIntegrationTest {
 		given()
 				.config(relaxedValidationConfig)
 				.when()
-				.get(path + V1 +  "bom/" + BOM_ID)
+				.get(path + V1 + DETAILS_PATH + "bom/" + BOM_ID)
 				.then()
 				.statusCode(200)
 				.body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCTS_200_SCHEMA_JSON))

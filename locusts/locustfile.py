@@ -85,7 +85,7 @@ class WebTests(TaskSet):
     @task(9)
     def products_by_bom_id(self):
         if bomIds:
-            lib.get_http_request(self.client, url="/api/products/v1/bom/"+ random.choice(bomIds), name="/api/products/v1/bom/[id]")
+            lib.get_http_request(self.client, url="/api/products/v1/details/bom/"+ random.choice(bomIds), name="/api/products/v1/details/bom/[id]")
 
 class WebsiteUser(HttpLocust):
     task_set = WebTests

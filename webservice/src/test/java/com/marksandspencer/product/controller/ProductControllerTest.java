@@ -74,11 +74,11 @@ public class ProductControllerTest {
 
 	private static final String SINGLE_RESOURCE_PATH_BOM = PRODUCT_SERVICE_PATH_BOM + "id/" + PRODUCT_ID;
 
-	private static final String PRODUCT_BY_BOM_ID_PATH = PRODUCT_SERVICE_PATH_BOM + BOM_ID;
-
 	private static final String SEARCH_PATH = PRODUCT_SERVICE_PATH + "search";
 
 	private static final String DETAILS_PATH = PRODUCT_SERVICE_PATH + "details";
+
+	private static final String PRODUCT_BY_BOM_ID_PATH = DETAILS_PATH + "/bom/" + BOM_ID;
 
     public static final String DETAILS_HIERARCHYLEVEL8_VALUES_PATH = DETAILS_PATH + "/hierarchyLevel8Values";
 
