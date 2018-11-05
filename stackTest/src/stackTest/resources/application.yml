@@ -10,7 +10,7 @@ spring:
       maxConnectionIdleTimeInMs: 1740000
 product:
   apiKey: DummyKey
-  endpoint: http://product-service.dev.platform.mnscorp.net
+  endpoint: https://product-service.dev.platform.mnscorp.net
 mq:
   broker1: dev-eun-mqqm-es-pip-0001.northeurope.cloudapp.azure.com
   broker2: dev-eun-mqqm-es-pip-0002.northeurope.cloudapp.azure.com
@@ -34,7 +34,7 @@ spring:
       collectionName: Product_v6
       replicaset: dev-es-azure-eun-0001-shard-0
 product:
-  endpoint: http://product-service.dev.platform.mnscorp.net
+  endpoint: https://product-service.dev.platform.mnscorp.net
 mq:
   queue: MS_AZ.ARTICLE_DISTR_CDF_I0016.ERQ
   queueI022: MS_AZ.SAP_REF_DATA_I022.ERQ
@@ -50,7 +50,7 @@ spring:
       collectionName: Product_v4
       replicaset: dev-es-azure-eun-0002-shard-0
 product:
-  endpoint: http://product-service-stage.dev.platform.mnscorp.net
+  endpoint: https://product-service-stage.dev.platform.mnscorp.net
 mq:
   queue: MS_AZ.ARTICLE_DISTR_CDF_I0016.STAGE.ERQ
   queueI022: MS_AZ.SAP_REF_DATA_I022.ERQ
