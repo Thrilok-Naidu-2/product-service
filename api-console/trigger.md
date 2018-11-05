@@ -26,3 +26,4 @@
 * Updating listing operation
 * Triggering build for barcode/upc mapping change
 * Triggering build for product status change
+* trigger for api-console version 1.0.7
