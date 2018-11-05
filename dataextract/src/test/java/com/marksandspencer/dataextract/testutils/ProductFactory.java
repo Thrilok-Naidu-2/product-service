@@ -84,6 +84,10 @@ public class ProductFactory {
 
 	private static final LocalDate ACTIVATION_DATE = LocalDate.of(2014, Month.SEPTEMBER, 27);
 
+	private static final LocalDate REPSTART_DATE = LocalDate.of(2033, Month.SEPTEMBER, 27);
+
+	private static final LocalDate REPEND_DATE = LocalDate.of(2099, Month.SEPTEMBER, 27);
+
 	public static List<Product> getProductsList() {
 		final List<Product> list = new ArrayList<>();
 		list.add(ProductFactory.getProduct(DEFAULT_PRODUCT_ID));
@@ -189,6 +193,10 @@ public class ProductFactory {
 		barcode.setShortCode(shortCodes);
 
 		version.setBarcodes(barcode);
+		version.setDrainedWeight(33);
+		version.setUnitNetWeight(55);
+		version.setRepStartDate(REPSTART_DATE);
+		version.setRepEndDate(REPEND_DATE);
 
 		versions.add(version);
 		product.setVersion(versions);

@@ -161,6 +161,16 @@ public class I0016UpdateParserTest {
 
 	private static final String EXPECTED_HIERARCHIES_PRODUCT = "G8-T0441V";
 
+	private static final String SITE = "Z102";
+
+	private static final String START_DATE = "20130927";
+
+	private static final String END_DATE = "20240927";
+
+	private static final LocalDate REPSTART_DATE = LocalDate.of(2013, Month.SEPTEMBER, 27);
+
+	private static final LocalDate REPEND_DATE = LocalDate.of(2024, Month.SEPTEMBER, 27);
+
 	@Mock
 	ReferenceDataService referenceDataService;
 
@@ -925,7 +935,7 @@ public class I0016UpdateParserTest {
 	public void shouldSaveSalesProfileNonDateNonStatus() {
 		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
 		final List<I0016Message.Site> demandPlanningList = new ArrayList<>();
-		final I0016Message.Site demandPlanning = new I0016Message.Site("Z102", null, "00000000", DEMAND_PLANNING_SALES_PROFILE, DEMAND_PLANNING_SALES_PROFILE_DESC);
+		final I0016Message.Site demandPlanning = new I0016Message.Site(SITE, null, "00000000", DEMAND_PLANNING_SALES_PROFILE, DEMAND_PLANNING_SALES_PROFILE_DESC);
 		demandPlanningList.add(demandPlanning);
 
 		sapMessage.getPayload().getArticleHeader().getArticles().get(0).setSite(demandPlanningList);
@@ -1057,6 +1067,7 @@ public class I0016UpdateParserTest {
 		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
 		final List<I0016Message.Uom> uomList = new ArrayList<>();
 		final I0016Message.Uom uom = new I0016Message.Uom();
+		Integer versionId = Integer.parseInt(START_DATE);
 		uom.setUomName(EA);
 		uom.setLength("12");
 		uom.setHeight(TWO_AS_STRING);
@@ -1085,6 +1096,9 @@ public class I0016UpdateParserTest {
 		final I0016Message.FoodsUnitWeight foodsUnitWeight = new I0016Message.FoodsUnitWeight();
 		foodsUnitWeight.setPackNetContent("12");
 		foodsUnitWeight.setUnitNetWeight(TWO_AS_STRING);
+		foodsUnitWeight.setSite(SITE);
+		foodsUnitWeight.setStartDate(START_DATE);
+		foodsUnitWeight.setEndDate(END_DATE);
 		sapMessage.getPayload().getArticleHeader().getArticles().get(0).setFoodsUnitWeight(Arrays.asList(foodsUnitWeight, foodsUnitWeight));
 
 		sapMessage.getPayload().getArticleHeader().getArticles().get(0).setCompPriceUnit(ONE_AS_STRING);
@@ -1106,6 +1120,9 @@ public class I0016UpdateParserTest {
 		assertTrue("contentUnitISO".equals(resultProductList.get(0).getVersion().get(0).getComparativePricing().getUnitsOfComparison()));
 
 		assertTrue("123456".equals(resultProductList.get(0).getVersion().get(0).getBarcodes().getUpc().get(0)));
+		assertTrue(versionId.equals(resultProductList.get(0).getVersion().get(0).getVersion()));
+		assertTrue(REPSTART_DATE.equals(resultProductList.get(0).getVersion().get(0).getRepStartDate()));
+		assertTrue(REPEND_DATE.equals(resultProductList.get(0).getVersion().get(0).getRepEndDate()));
 
 	}
 
@@ -1602,7 +1619,7 @@ public class I0016UpdateParserTest {
 		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
 		final List<I0016Message.Site> ageRestrictionList = new ArrayList<>(1);
 		final I0016Message.Site ageRestriction = new I0016Message.Site();
-		ageRestriction.setCountry("Z102");
+		ageRestriction.setCountry(SITE);
 		ageRestriction.setAgeRestrictionCode("");
 		ageRestrictionList.add(ageRestriction);
 
@@ -1631,7 +1648,7 @@ public class I0016UpdateParserTest {
 		final List<I0016Message.Site> ageRestrictionList = new ArrayList<>(2);
 
 		I0016Message.Site ageRestriction = new I0016Message.Site();
-		ageRestriction.setCountry("Z102");
+		ageRestriction.setCountry(SITE);
 		ageRestriction.setAgeRestrictionCode("18");
 		ageRestrictionList.add(ageRestriction);
 

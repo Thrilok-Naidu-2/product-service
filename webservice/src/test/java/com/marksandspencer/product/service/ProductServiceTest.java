@@ -209,6 +209,10 @@ public class ProductServiceTest {
 
 	private static final String ASSORTMENT_LIST_TYPE_INVALID = "INVALID";
 
+	private static final LocalDate REPSTART_DATE = LocalDate.of(2033, Month.SEPTEMBER, 27);
+
+	private static final LocalDate REPEND_DATE = LocalDate.of(2099, Month.SEPTEMBER, 27);
+
 	@Before
 	public void setup() {
 		productService = new ProductServiceImpl(productRepository);
@@ -392,6 +396,10 @@ public class ProductServiceTest {
 		assertThat(product.getColours().get(0).getCode(), is("Y0"));
 		assertThat(product.getColours().get(0).getDescriptions().get(0).getDescription(), is("BLACK"));
 		assertThat(product.getColours().get(0).getDescriptions().get(0).getLanguage(), is("EN"));
+		assertThat(product.getVersion().get(0).getUnitNetWeight(), is(55));
+		assertThat(product.getVersion().get(0).getDrainedWeight(), is(33));
+		assertThat(product.getVersion().get(0).getRepStartDate(), is(REPSTART_DATE));
+		assertThat(product.getVersion().get(0).getRepEndDate(), is(REPEND_DATE));
 	}
 
 	@Test

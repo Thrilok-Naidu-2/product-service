@@ -386,6 +386,8 @@ public class ProductFactory {
 		version.setGrossWeight("5.00");
 		version.setUnitNetWeight(55);
 		version.setDrainedWeight(33);
+		version.setRepStartDate(LocalDate.parse("2033-09-27"));
+		version.setRepEndDate(LocalDate.parse("2099-09-27"));
 		version.setUnitsOfWeight("KGM");
 		version.setVolume("73728000.00");
 		version.setUnitsOfVolume("MMQ");
