@@ -290,6 +290,13 @@ public class ProductFactory {
 		deliveryData.setFutDelMethDate(LocalDate.of(2016, Month.SEPTEMBER, 27));
 
 		//product.setDeliveryData(deliveryData);
+		final List<BillOfMaterial> boms = new ArrayList<>();
+		BillOfMaterial bom = new  BillOfMaterial();
+		bom.setBomProductId("000000000020001245");
+		bom.setQuantity(1.0);
+		bom.setUnitQuantity(BomUnitQuantityEnum.POR);
+		boms.add(bom);
+		product.setBoms(boms);
 		final List<Product.DemandPlanning> demandPlanningList = new ArrayList<>(1);
 		Product.DemandPlanning demandPlanning = new Product.DemandPlanning();
 		demandPlanning.setCountry("IE");

@@ -108,6 +108,11 @@ public class ProductController {
 		return new ResponseEntity<>(productService.getBomByProductId(productId), HttpStatus.OK);
 	}
 
+	@RequestMapping(value = "/v1/details/bom/{bomId}", method = RequestMethod.GET, produces = "application/json")
+	public ResponseEntity<ProductsList> getProductsByBomId(@PathVariable final String bomId) {
+		return new ResponseEntity(new ProductsList(productService.getProductsByBomId(bomId)), HttpStatus.OK);
+	}
+
 	/**
 	 * Search Product.
 	 * @return {@link ProductList}

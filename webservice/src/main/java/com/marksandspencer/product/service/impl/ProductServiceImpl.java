@@ -82,6 +82,15 @@ public class ProductServiceImpl implements ProductService {
 		return product;
 	}
 
+	@Override
+	public List<Product> getProductsByBomId(String bomId) {
+		List<Product> productList = productRepository.findByBomId(bomId);
+		if (productList.size() == 0) {
+			throw new NoProductFoundException("No products with bomId " + bomId + " found.");
+		}
+		return productList;
+	}
+
 	public List<Product> getProductByAttribute(final String attribute, final List<String> values) {
 		return productRepository.findByAttributeIn(attribute, values);
 	}
