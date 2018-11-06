@@ -662,7 +662,7 @@ public class MessageProcessingAcceptanceTest {
     }
 
     @Test
-    public void shouldCreateVersion() throws InterruptedException{
+    public void shouldCreateVersion() throws InterruptedException {
 
         addMessageFromFile(FILE_NAME_PRODUCT_VERSION);
 

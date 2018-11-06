@@ -120,6 +120,8 @@
           "grossWeight": "0.00",
           "unitNetWeight": 55,
           "drainedWeight": 33,
+          "repStartDate": "2012-03-20",
+          "repEndDate": "9999-12-03",
           "unitsOfWeight": "KGM",
           "barcodes": {
             "shortCode" : ["12345"],
@@ -143,6 +145,8 @@
           "grossWeight": "0.00",
           "unitNetWeight": 65,
           "drainedWeight": 43,
+          "repStartDate": "2011-03-20",
+          "repEndDate": "9999-12-03",
           "unitsOfWeight": "KGM",
           "barcodes": {
             "shortCode" : ["12345"],
@@ -406,7 +410,7 @@
           "unitNetWeight": 55,
           "drainedWeight": 33,
           "repStartDate": "2013-03-20",
-          "repEndDate": "1999-12-03",
+          "repEndDate": "9999-12-03",
           "unitsOfWeight": "KGM",
           "barcodes": {
             "shortCode" : ["1234512345123"],
@@ -431,7 +435,7 @@
           "unitNetWeight": 65,
           "drainedWeight": 43,
           "repStartDate": "2013-03-20",
-          "repEndDate": "1999-12-03",
+          "repEndDate": "9999-12-03",
           "unitsOfWeight": "KGM",
           "barcodes": {
             "shortCode" : ["1234512345123"],
