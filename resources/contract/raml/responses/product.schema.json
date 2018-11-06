@@ -438,191 +438,136 @@
           "type": "object",
           "properties": {
             "version": {
-              "$ref": "#/definitions/product/definitions/versionId"
-            },
+				"description": "Defines version of the consumable product incase multiple versions are available. ",
+				"type": "number",
+				"default": 0
+			},
             "depth": {
-              "$ref": "#/definitions/product/definitions/depth"
-            },
-            "height": {
-              "$ref": "#/definitions/product/definitions/height"
-            },
+				"description": "The depth of a given product. This is used to determine how products are to be displayed. Mapped from I0016/ArticleHeader/Article/UoM/Length, where UOM.UoM = Article.BaseUoM",
+				"type": "string",
+			"maxLength": 17
+			},
+			"height": {
+				"description": "The height of a given product. This is used to determine how products are to be displayed. Mapped from I0016/ArticleHeader/Article/UoM/Height, where UOM.UoM = Article.BaseUoM",
+				"type": "string",
+				"maxLength": 17
+			},
             "width": {
-              "$ref": "#/definitions/product/definitions/width"
-            },
+                "description": "The width of a given product. This is used to determine how products are to be displayed. Mapped from I0016/ArticleHeader/Article/UoM/Width, where UOM.UoM = Article.BaseUoM",
+                "type": "string",
+                "maxLength": 17
+             },
             "unitsOfDimension": {
-              "$ref": "#/definitions/product/definitions/unitsOfDimension"
+              "description": "ISO 3 digit dimension code for height, width, depth (ISO 20022 Unit Of Measure 2 Code ). Mapped from I0016/ArticleHeader/Article/UoM/UoDISO, where UOM.UoM = Article.BaseUoM",
+              "type": "string",
+              "maxLength": 3
             },
             "volume": {
-              "$ref": "#/definitions/product/definitions/volume"
+              "description": "The weight of a given product. This is used to determine how products are to be displayed. Mapped from I0016/ArticleHeader/Article/UoM/volume, where UOM.UoM = Article.BaseUoM",
+              "type": "string",
+              "maxLength": 15
             },
             "unitsOfVolume": {
-              "$ref": "#/definitions/product/definitions/unitsOfVolume"
+              "description": "ISO 3 digit dimension code for volume (ISO 20022 Unit Of Measure 2 Code ). Mapped from I0016/ArticleHeader/Article/UoM/VolumeUoMISO, where UOM.UoM = Article.BaseUoM",
+              "type": "string",
+              "maxLength": 3
             },
             "grossWeight": {
-              "$ref": "#/definitions/product/definitions/grossWeight"
+              "description": "Used to identify the gross weight of the trade item. The gross weight includes all packaging materials of the trade item. Mapped from I0016/ArticleHeader/Article/UoM/GrossWeight, where UOM.UoM = Article.BaseUoM",
+              "type": "string",
+              "maxLength": 15
             },
             "unitNetWeight": {
-              "$ref": "#/definitions/product/definitions/unitNetWeight"
+              "description": "Used to identify the net weight of the trade item. Net weight excludes any packaging materials - This can be the weight of a product including the fluid use to preserve it - e.g. the vinegar and onions in pickled onions. 0016/Article/FoodsUnitWeight/UnitNetWeight with the date range covering the current date",
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 99999
             },
             "drainedWeight": {
-              "$ref": "#/definitions/product/definitions/drainedWeight"
-            },
-            "repStartDate": {
-              "$ref": "#/definitions/product/definitions/repStartDate"
-            },
-            "repEndDate": {
-              "$ref": "#/definitions/product/definitions/repEndDate"
+              "description": "The weight of the trade item when drained of its liquid. For example 225 grm, Jar of pickles in vinegar. Applies to defined bricks of GCI Global trade item Classification - Mainly food trade item. Has to be associated with a valid UoM. Mapped from I0016/Article/FoodsUnitWeight/PackNetContent with the date range covering the current date",
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 99999
             },
             "unitsOfWeight": {
-              "$ref": "#/definitions/product/definitions/unitsOfWeight"
+              "description": "ISO 3 digit dimension code for weight (ISO 20022 Unit Of Measure 2 Code ). Mapped from I0016/ArticleHeader/Article/UoM/WeightUoMISO, where UOM.UoM = Article.BaseUoM",
+              "type": "string",
+              "maxLength": 3
+            },
+            "repStartDate": {
+              "description": "Start date from which this version is valid for ordering and replenishment, if there are more than a single version. Mapped from I0016/Article/FoodsUnitWeight/StartDate where site = Z102",
+              "type": "string",
+              "pattern": "^[0-9]{4}-[0-1][0-9]-[0-3][0-9]"
+            },
+            "repEndDate": {
+              "description": "End date until this version is valid for ordering and replenishment, if there are more than a single version. Mapped from I0016/Article/FoodsUnitWeight/EndDate with the date range where site = Z102",
+              "type": "string",
+              "pattern": "^[0-9]{4}-[0-1][0-9]-[0-3][0-9]"
             },
             "barcodes": {
-              "$ref": "#/definitions/product/definitions/barcodesList"
+              "description": "A product may have multiple barcodes. The length of the barcode is determined by the barcode category. Mapping  is from I0016/ArticleHeader/Article/UoM/EAN where UoM is the baseUoM.",
+              "type": "object",
+              "properties": {
+
+                "shortCode": {
+                  "description": "Defines the type of barcode - EAN8, EAN13, UPC. Mapping  is from I0016/ArticleHeader/Article/UoM/EAN/IntlArticleNoCat where UoM is the baseUoM.",
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                    "description": "The actual barcode. Mapping  is from I0016/ArticleHeader/Article/UoM/EAN/IntlArticleNo where UoM is the baseUoM IntlArticleNo the barcode value",
+                    "type": "string"
+                  }
+                },
+                "ean13": {
+                  "description": "Defines the type of barcode - EAN8, EAN13, UPC. Mapping  is from I0016/ArticleHeader/Article/UoM/EAN/IntlArticleNoCat where UoM is the baseUoM.",
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                    "type": "string",
+                    "minLength": 13,
+                    "maxLength": 13
+                  }
+                },
+                "ean8": {
+                  "description": "Defines the type of barcode - EAN8, EAN13, UPC. Mapping  is from I0016/ArticleHeader/Article/UoM/EAN/IntlArticleNoCat where UoM is the baseUoM.",
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                    "type": "string",
+                    "minLength": 8,
+                    "maxLength": 8
+                  }
+                },
+
+                "upc": {
+                  "description": "Defines the type of barcode - EAN8, EAN13, UPC. Mapping  is from I0016/ArticleHeader/Article/UoM/EAN/IntlArticleNoCat where UoM is the baseUoM.",
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                    "type": "string",
+                    "minLength": 8,
+                    "maxLength": 8
+                  }
+                }
+              }
             },
             "comparativePricing": {
-              "$ref": "#/definitions/product/definitions/comparativePricing"
+              "type": "object",
+              "properties": {
+                "value": {
+                  "description": "The amount of units used in comparative pricing of the comparative pricing of the product (e.g. 100ml). Mapped from I0016/ArticleHeader/Article/CompPriceUnit",
+                  "type": "number"
+                },
+                "unitsOfComparison": {
+                  "description": "3 digit ISO value to define the units of dimension for the comparative pricing (e.g. millilitres) (IO 20022 Unit Of Measure 2 Code ). Mapped from I0016/ArticleHeader/Article/ContentUnitISO",
+                  "type": "string"
+                }
+              }
             }
           },
           "required": [
             "version"
           ]
-        },
-        "versionId": {
-          "description": "Defines version of the consumable product incase multiple versions are available. ",
-          "type": "number",
-          "default": 0
-        },
-        "depth": {
-          "description": "The depth of a given product. This is used to determine how products are to be displayed. Mapped from I0016/ArticleHeader/Article/UoM/Length, where UOM.UoM = Article.BaseUoM",
-          "type": "string",
-          "maxLength": 17
-        },
-        "height": {
-          "description": "The height of a given product. This is used to determine how products are to be displayed. Mapped from I0016/ArticleHeader/Article/UoM/Height, where UOM.UoM = Article.BaseUoM",
-          "type": "string",
-          "maxLength": 17
-        },
-        "width": {
-          "description": "The width of a given product. This is used to determine how products are to be displayed. Mapped from I0016/ArticleHeader/Article/UoM/Width, where UOM.UoM = Article.BaseUoM",
-          "type": "string",
-          "maxLength": 17
-        },
-        "unitsOfDimension": {
-          "description": "ISO 3 digit dimension code for height, width, depth (ISO 20022 Unit Of Measure 2 Code ). Mapped from I0016/ArticleHeader/Article/UoM/UoDISO, where UOM.UoM = Article.BaseUoM",
-          "type": "string",
-          "maxLength": 3
-        },
-        "volume": {
-          "description": "The weight of a given product. This is used to determine how products are to be displayed. Mapped from I0016/ArticleHeader/Article/UoM/volume, where UOM.UoM = Article.BaseUoM",
-          "type": "string",
-          "maxLength": 15
-        },
-        "unitsOfVolume": {
-          "description": "ISO 3 digit dimension code for volume (ISO 20022 Unit Of Measure 2 Code ). Mapped from I0016/ArticleHeader/Article/UoM/VolumeUoMISO, where UOM.UoM = Article.BaseUoM",
-          "type": "string",
-          "maxLength": 3
-        },
-        "grossWeight": {
-          "description": "Used to identify the gross weight of the trade item. The gross weight includes all packaging materials of the trade item. Mapped from I0016/ArticleHeader/Article/UoM/GrossWeight, where UOM.UoM = Article.BaseUoM",
-          "type": "string",
-          "maxLength": 15
-        },
-        "unitNetWeight": {
-          "description": "Used to identify the net weight of the trade item. Net weight excludes any packaging materials - This can be the weight of a product including the fluid use to preserve it - e.g. the vinegar and onions in pickled onions. 0016/Article/FoodsUnitWeight/UnitNetWeight with the date range covering the current date",
-          "type": "integer",
-          "minimum": 0,
-          "maximum": 99999
-        },
-        "drainedWeight": {
-          "description": "The weight of the trade item when drained of its liquid. For example 225 grm, Jar of pickles in vinegar. Applies to defined bricks of GCI Global trade item Classification - Mainly food trade item. Has to be associated with a valid UoM. Mapped from I0016/Article/FoodsUnitWeight/PackNetContent with the date range covering the current date",
-          "type": "integer",
-          "minimum": 0,
-          "maximum": 99999
-        },
-        "unitsOfWeight": {
-          "description": "ISO 3 digit dimension code for weight (ISO 20022 Unit Of Measure 2 Code ). Mapped from I0016/ArticleHeader/Article/UoM/WeightUoMISO, where UOM.UoM = Article.BaseUoM",
-          "type": "string",
-          "maxLength": 3
-        },
-        "repStartDate": {
-          "description": "Start date from which this version is valid for ordering and replenishment, if there are more than a single version. Mapped from I0016/Article/FoodsUnitWeight/StartDate where site = Z102",
-          "type": "string",
-          "pattern": "^[0-9]{4}-[0-1][0-9]-[0-3][0-9]"
-        },
-        "repEndDate": {
-          "description": "End date until this version is valid for ordering and replenishment, if there are more than a single version. Mapped from I0016/Article/FoodsUnitWeight/EndDate with the date range where site = Z102",
-          "type": "string",
-          "pattern": "^[0-9]{4}-[0-1][0-9]-[0-3][0-9]"
-        },
-        "barcodesList": {
-          "description": "A product may have multiple barcodes. The length of the barcode is determined by the barcode category. Mapping  is from I0016/ArticleHeader/Article/UoM/EAN where UoM is the baseUoM.",
-          "type": "object",
-          "properties": {
-            "shortCode": {
-              "$ref": "#/definitions/product/definitions/shortCode"
-            },
-            "ean13": {
-              "$ref": "#/definitions/product/definitions/ean13"
-            },
-            "ean8": {
-              "$ref": "#/definitions/product/definitions/ean8"
-            },
-            "upc": {
-              "$ref": "#/definitions/product/definitions/upc"
-            }
-          }
-        },
-        "shortCode": {
-          "description": "Defines the type of barcode - EAN8, EAN13, UPC. Mapping  is from I0016/ArticleHeader/Article/UoM/EAN/IntlArticleNoCat where UoM is the baseUoM.",
-          "type": "array",
-          "minItems": 1,
-          "items": {
-            "description": "The actual barcode. Mapping  is from I0016/ArticleHeader/Article/UoM/EAN/IntlArticleNo where UoM is the baseUoM IntlArticleNo the barcode value",
-            "type": "string"
-          }
-        },
-        "ean13": {
-          "description": "Defines the type of barcode - EAN8, EAN13, UPC. Mapping  is from I0016/ArticleHeader/Article/UoM/EAN/IntlArticleNoCat where UoM is the baseUoM.",
-          "type": "array",
-          "minItems": 1,
-          "items": {
-            "type": "string",
-            "minLength": 13,
-            "maxLength": 13
-          }
-        },
-        "ean8": {
-          "description": "Defines the type of barcode - EAN8, EAN13, UPC. Mapping  is from I0016/ArticleHeader/Article/UoM/EAN/IntlArticleNoCat where UoM is the baseUoM.",
-          "type": "array",
-          "minItems": 1,
-          "items": {
-            "type": "string",
-            "minLength": 8,
-            "maxLength": 8
-          }
-        },
-        "upc": {
-          "description": "Defines the type of barcode - EAN8, EAN13, UPC. Mapping  is from I0016/ArticleHeader/Article/UoM/EAN/IntlArticleNoCat where UoM is the baseUoM.",
-          "type": "array",
-          "minItems": 1,
-          "items": {
-            "type": "string",
-            "minLength": 8,
-            "maxLength": 8
-          }
-        },
-        "comparativePricing": {
-          "type": "object",
-          "properties": {
-            "value": {
-              "description": "The amount of units used in comparative pricing of the comparative pricing of the product (e.g. 100ml). Mapped from I0016/ArticleHeader/Article/CompPriceUnit",
-              "type": "number"
-            },
-            "unitsOfComparison": {
-              "description": "3 digit ISO value to define the units of dimension for the comparative pricing (e.g. millilitres) (IO 20022 Unit Of Measure 2 Code ). Mapped from I0016/ArticleHeader/Article/ContentUnitISO",
-              "type": "string"
-            }
-          }
         },
         "productLife": {
           "type": "object",

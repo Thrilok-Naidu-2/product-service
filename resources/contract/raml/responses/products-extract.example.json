@@ -300,6 +300,8 @@
         "grossWeight" : "0.000",
         "unitNetWeight" : 11,
         "drainedWeight" : 1,
+        "repStartDate": "2016-03-20",
+        "repEndDate": "9999-12-03",
         "unitsOfWeight" : "KGM",
         "barcodes" : {
           "shortCode" : ["1234512345123"],
