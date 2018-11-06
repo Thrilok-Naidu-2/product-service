@@ -1080,15 +1080,7 @@ public class I0016UpdateParserTest {
 		final List<I0016Message.Uom> uomList = new ArrayList<>();
 		final I0016Message.Uom uom = new I0016Message.Uom();
 		Integer versionId = Integer.parseInt(START_DATE);
-		uom.setUomName(EA);
-		uom.setLength("19");
-		uom.setHeight(TWO_AS_STRING);
-		uom.setWidth("3");
-		uom.setUoDiso("uoDiso");
-		uom.setVolume("volume");
-		uom.setVolumeUoMiso("volumeUoMiso");
-		uom.setGrossWeight("grossWeight");
-		uom.setWeightUoMiso("weightUoMiso");
+		setUOMList(uom);
 
 		I0016Message.Ean ean = new I0016Message.Ean();
 		ean.setIntlArticleNo(ARTICLE_NUMBER);
@@ -1118,16 +1110,16 @@ public class I0016UpdateParserTest {
 
 
 		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
-		assertTrue("19".equals(resultProductList.get(0).getVersion().get(0).getDepth()));
+		assertTrue("20".equals(resultProductList.get(0).getVersion().get(0).getDepth()));
 		assertTrue(TWO_AS_STRING.equals(resultProductList.get(0).getVersion().get(0).getHeight()));
-		assertTrue("3".equals(resultProductList.get(0).getVersion().get(0).getWidth()));
+		assertTrue("5".equals(resultProductList.get(0).getVersion().get(0).getWidth()));
 		assertTrue("uoDiso".equals(resultProductList.get(0).getVersion().get(0).getUnitsOfDimension()));
-		assertTrue("volume".equals(resultProductList.get(0).getVersion().get(0).getVolume()));
-		assertTrue("volumeUoMiso".equals(resultProductList.get(0).getVersion().get(0).getUnitsOfVolume()));
-		assertTrue("grossWeight".equals(resultProductList.get(0).getVersion().get(0).getGrossWeight()));
+		assertTrue("0.001".equals(resultProductList.get(0).getVersion().get(0).getVolume()));
+		assertTrue("DMQ".equals(resultProductList.get(0).getVersion().get(0).getUnitsOfVolume()));
+		assertTrue("0.000".equals(resultProductList.get(0).getVersion().get(0).getGrossWeight()));
 		assertEquals(2.0, resultProductList.get(0).getVersion().get(0).getUnitNetWeight(), 0);
 		assertEquals(12.0, resultProductList.get(0).getVersion().get(0).getDrainedWeight(), 0);
-		assertTrue("weightUoMiso".equals(resultProductList.get(0).getVersion().get(0).getUnitsOfWeight()));
+		assertTrue("KGN".equals(resultProductList.get(0).getVersion().get(0).getUnitsOfWeight()));
 		assertEquals(1.0, resultProductList.get(0).getVersion().get(0).getComparativePricing().getValue(), 0);
 		assertTrue("contentUnitISO".equals(resultProductList.get(0).getVersion().get(0).getComparativePricing().getUnitsOfComparison()));
 
@@ -1145,15 +1137,7 @@ public class I0016UpdateParserTest {
 		final I0016Message.Uom uom = new I0016Message.Uom();
 		Integer versionId0 = Integer.parseInt(START_DATE);
 		Integer versionId1 = Integer.parseInt(START_DATE1);
-		uom.setUomName(EA);
-		uom.setLength("20");
-		uom.setHeight(TWO_AS_STRING);
-		uom.setWidth("5");
-		uom.setUoDiso("uoDiso");
-		uom.setVolume("0.001");
-		uom.setVolumeUoMiso("DMQ");
-		uom.setGrossWeight("0.000");
-		uom.setWeightUoMiso("KGN");
+		setUOMList(uom);
 
 		I0016Message.Ean ean = new I0016Message.Ean();
 		ean.setIntlArticleNo(ARTICLE_NUMBER);
@@ -1195,20 +1179,7 @@ public class I0016UpdateParserTest {
 
 
 		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
-		assertTrue("20".equals(resultProductList.get(0).getVersion().get(0).getDepth()));
-		assertTrue(TWO_AS_STRING.equals(resultProductList.get(0).getVersion().get(0).getHeight()));
-		assertTrue("5".equals(resultProductList.get(0).getVersion().get(0).getWidth()));
-		assertTrue("uoDiso".equals(resultProductList.get(0).getVersion().get(0).getUnitsOfDimension()));
-		assertTrue("0.001".equals(resultProductList.get(0).getVersion().get(0).getVolume()));
-		assertTrue("DMQ".equals(resultProductList.get(0).getVersion().get(0).getUnitsOfVolume()));
-		assertTrue("0.000".equals(resultProductList.get(0).getVersion().get(0).getGrossWeight()));
-		assertEquals(2.0, resultProductList.get(0).getVersion().get(0).getUnitNetWeight(), 0);
-		assertEquals(12.0, resultProductList.get(0).getVersion().get(0).getDrainedWeight(), 0);
-		assertTrue("KGN".equals(resultProductList.get(0).getVersion().get(0).getUnitsOfWeight()));
-		assertEquals(1.0, resultProductList.get(0).getVersion().get(0).getComparativePricing().getValue(), 0);
-		assertTrue("contentUnitISO".equals(resultProductList.get(0).getVersion().get(0).getComparativePricing().getUnitsOfComparison()));
 
-		assertTrue(ARTICLE_NUMBER.equals(resultProductList.get(0).getVersion().get(0).getBarcodes().getUpc().get(0)));
 		assertTrue(versionId0.equals(resultProductList.get(0).getVersion().get(0).getVersion()));
 		assertTrue(REPSTART_DATE.equals(resultProductList.get(0).getVersion().get(0).getRepStartDate()));
 		assertTrue(REPEND_DATE.equals(resultProductList.get(0).getVersion().get(0).getRepEndDate()));
@@ -1227,17 +1198,8 @@ public class I0016UpdateParserTest {
 		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
 		final List<I0016Message.Uom> uomList = new ArrayList<>();
 		final I0016Message.Uom uom = new I0016Message.Uom();
-		Integer versionId0 = Integer.parseInt(START_DATE);
 		Integer versionId1 = Integer.parseInt(START_DATE1);
-		uom.setUomName(EA);
-		uom.setLength("21");
-		uom.setHeight(TWO_AS_STRING);
-		uom.setWidth("7");
-		uom.setUoDiso("uoDisd");
-		uom.setVolume("0.001");
-		uom.setVolumeUoMiso("DMQ");
-		uom.setGrossWeight("0.000");
-		uom.setWeightUoMiso("KGM");
+		setUOMList(uom);
 
 		I0016Message.Ean ean = new I0016Message.Ean();
 		ean.setIntlArticleNo(ARTICLE_NUMBER);
@@ -1280,20 +1242,6 @@ public class I0016UpdateParserTest {
 
 
 		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
-		assertTrue("21".equals(resultProductList.get(0).getVersion().get(0).getDepth()));
-		assertTrue(TWO_AS_STRING.equals(resultProductList.get(0).getVersion().get(0).getHeight()));
-		assertTrue("7".equals(resultProductList.get(0).getVersion().get(0).getWidth()));
-		assertTrue("uoDisd".equals(resultProductList.get(0).getVersion().get(0).getUnitsOfDimension()));
-		assertTrue("0.001".equals(resultProductList.get(0).getVersion().get(0).getVolume()));
-		assertTrue("DMQ".equals(resultProductList.get(0).getVersion().get(0).getUnitsOfVolume()));
-		assertTrue("0.000".equals(resultProductList.get(0).getVersion().get(0).getGrossWeight()));
-		assertEquals(2.0, resultProductList.get(0).getVersion().get(0).getUnitNetWeight(), 0);
-		assertEquals(11.0, resultProductList.get(0).getVersion().get(0).getDrainedWeight(), 0);
-		assertTrue("KGM".equals(resultProductList.get(0).getVersion().get(0).getUnitsOfWeight()));
-		assertEquals(1.0, resultProductList.get(0).getVersion().get(0).getComparativePricing().getValue(), 0);
-		assertTrue("contentUnitISO".equals(resultProductList.get(0).getVersion().get(0).getComparativePricing().getUnitsOfComparison()));
-
-		assertTrue("123456".equals(resultProductList.get(0).getVersion().get(0).getBarcodes().getUpc().get(0)));
 		assertTrue(versionId1.equals(resultProductList.get(0).getVersion().get(0).getVersion()));
 		assertTrue(REPSTART_DATE1.equals(resultProductList.get(0).getVersion().get(0).getRepStartDate()));
 		assertTrue(REPEND_DATE.equals(resultProductList.get(0).getVersion().get(0).getRepEndDate()));
@@ -2510,5 +2458,19 @@ public class I0016UpdateParserTest {
 		sapMessage.getPayload().getArticleHeader().getArticles().get(0).setHierarchyLevel(asList(hierarchyLevel8));
 		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
 		assertNull(resultProductList.get(0).getProductHierarchies());
+	}
+
+	private void setUOMList(I0016Message.Uom uom) {
+
+		uom.setUomName(EA);
+		uom.setLength("20");
+		uom.setHeight(TWO_AS_STRING);
+		uom.setWidth("5");
+		uom.setUoDiso("uoDiso");
+		uom.setVolume("0.001");
+		uom.setVolumeUoMiso("DMQ");
+		uom.setGrossWeight("0.000");
+		uom.setWeightUoMiso("KGN");
+
 	}
 }

@@ -406,9 +406,10 @@ public class ProductServiceTest {
 
 	@Test
 	public void shouldGetProductByProductIdWithMultipleVersion() {
-		when(productRepository.findByProductId(PRODUCT_ID)).thenReturn(ProductFactory.getProductwithMultipleVersion("1234"));
+		when(productRepository.findByProductId(PRODUCT_ID)).thenReturn(defaultProduct);
 
 		final Product product = productService.getProductByProductId(PRODUCT_ID);
+		product.setVersion(ProductFactory.getMultipleVersion());
 
 		assertNotNull(product);
 		assertThat(product.getProductId(), is(PRODUCT_ID));
