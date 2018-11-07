@@ -109,8 +109,18 @@ public class ProductController {
 	}
 
 	@RequestMapping(value = "/v1/details/bom/{bomId}", method = RequestMethod.GET, produces = "application/json")
-	public ResponseEntity<ProductsList> getProductsByBomId(@PathVariable final String bomId) {
-		return new ResponseEntity(new ProductsList(productService.getProductsByBomId(bomId)), HttpStatus.OK);
+	@ApiImplicitParams({
+			@ApiImplicitParam(name = "page", dataType = "integer", paramType = "query",
+					value = "Results page you want to retrieve (0..N)"),
+			@ApiImplicitParam(name = "size", dataType = "integer", paramType = "query",
+					value = "Number of records per page."),
+			@ApiImplicitParam(name = "sort", allowMultiple = true, dataType = "string", paramType = "query",
+					value = "Sorting criteria in the format: property(,asc|desc). "
+							+ "Default sort order is ascending. "
+							+ "Multiple sort criteria are supported.")})
+	public ResponseEntity<ProductList> getProductsByBomId(final Pageable pageable, @PathVariable final String bomId) {
+		final ProductList productList = new ProductList((PageImpl<ProductListing>) productService.getProductsByBomId(pageable, bomId));
+		return new ResponseEntity(productList, HttpStatus.OK);
 	}
 
 	/**
