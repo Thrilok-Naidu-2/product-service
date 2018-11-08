@@ -522,7 +522,7 @@
 						"default": 0
 					},
 					"repStartDate": {
-						"description": "Start date from which this version is valid for ordering and replenishment, if there are more than a single version. Mapped from I0016/Article/FoodsUnitWeight/StartDate where site = Z102",
+						"description": "Start date from which this version is valid for ordering and replenishment, if there are more than a single version. Mapped from I0016/Article/FoodsUnitWeight/StartDate where site = Z102. As this is entered within SAP with no data entry validation, we can have data errors. Therefore following the approach of for now, we take the first record, and then the next record where the start date > end date of first record. All records that fail this are logged … and follow that process until all lines have been read.",
 						"type": "string",
 						"pattern": "^[0-9]{4}-[0-1][0-9]-[0-3][0-9]"
 					},
