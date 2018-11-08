@@ -18,11 +18,10 @@ import java.time.Instant;
 
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
-import static org.junit.Assert.assertNull;
-import static org.mockito.Mockito.when;
+import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
-import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.when;
 
 
 @RunWith(MockitoJUnitRunner.class)
@@ -113,9 +112,10 @@ public class MqMessageHandlerTest {
     }
 
     @Test
-    public void shouldReturnNullForFlexibleAttribute() {
+    public void shouldChooseFlexibleAttributeRepository() {
         when(i0022MessageUtils.getReferenceDataType(i0022Message)).thenReturn(ReferenceDataType.FLEXIBLE_ATTRIBUTE);
-        assertNull(mqMessageHandler.getDatabaseRecord(i0022Message));
+        mqMessageHandler.getDatabaseRecord(i0022Message);
+        verify(flexibleAttributeRepository, times(1)).findTopByOrderByLastUpdated();
     }
 
     @Test(expected = Exception.class)

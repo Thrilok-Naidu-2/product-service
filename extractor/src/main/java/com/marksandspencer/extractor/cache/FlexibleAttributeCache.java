@@ -8,7 +8,7 @@ import org.springframework.context.ApplicationListener;
 import org.springframework.stereotype.Component;
 
 @Component
-public class FlexibleAttributeCache  implements ApplicationListener<ApplicationReadyEvent>, ReferenceDataCache {
+public class FlexibleAttributeCache implements ApplicationListener<ApplicationReadyEvent>, ReferenceDataCache {
 
     private final Logger logger = LoggerFactory.getLogger(this.getClass());
 

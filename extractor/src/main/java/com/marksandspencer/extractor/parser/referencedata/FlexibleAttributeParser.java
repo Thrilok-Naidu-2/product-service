@@ -116,9 +116,9 @@ public class FlexibleAttributeParser implements ReferenceDataParser<FlexibleAttr
 		String messageId = i0022MessageUtils.getMessageId(i0022Message);
 		Instant messageTimestamp = i0022MessageUtils.getMessageTimestamp(i0022Message);
 
-		flexibleAttributes.parallelStream().forEach(cg -> {
-			cg.setMessageId(messageId);
-			cg.setLastUpdatedSource(messageTimestamp);
+		flexibleAttributes.parallelStream().forEach(flexibleAttribute -> {
+			flexibleAttribute.setMessageId(messageId);
+			flexibleAttribute.setLastUpdatedSource(messageTimestamp);
 		});
 	}
 

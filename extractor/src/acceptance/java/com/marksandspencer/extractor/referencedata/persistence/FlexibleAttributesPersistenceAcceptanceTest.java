@@ -64,7 +64,7 @@ public class FlexibleAttributesPersistenceAcceptanceTest extends AbstractReferen
         assertEquals(0, flexibleAttributeRepository.count());
         sendAndProcessMqMessage(I0022_FLEXIBLE_ATTRIBUTE_DEFAULT);
 
-        assertEquals(2, flexibleAttributeRepository.count());
+        assertEquals(1, flexibleAttributeRepository.count());
 
         FlexibleAttribute flexibleAttribute = flexibleAttributeRepository.findOne("CAA11446");
         assertTrue(flexibleAttribute.getAttribute().getValues().contains(new AttributeValue("24478", Arrays.asList(new AttributeValueDescription("EN", "WOMENSWEAR")))));
@@ -107,7 +107,7 @@ public class FlexibleAttributesPersistenceAcceptanceTest extends AbstractReferen
     }
 
     private void sendAndAssertDefaultMessage() throws Exception {
-        sendAndProcessMqMessage(I0022_FLEXIBLE_ATTRIBUTE_DEFAULT_WITH_WHITESPACE);
+        sendAndProcessMqMessage(I0022_FLEXIBLE_ATTRIBUTE_DEFAULT);
         assertReferenceDataIsAs(RESULT_FLEXIBLE_ATTRIBUTE_DEFAULT);
 
     }
@@ -130,7 +130,7 @@ public class FlexibleAttributesPersistenceAcceptanceTest extends AbstractReferen
         jmsTemplate.convertAndSend(queue, flexibleAttributeOutOfSequence);
         waitForCompletion(5000);
 
-        assertEquals(2, flexibleAttributeRepository.count());
+        assertEquals(1, flexibleAttributeRepository.count());
 
         FlexibleAttribute flexibleAttribute = flexibleAttributeRepository.findOne("CAA11446");
         assertTrue(flexibleAttribute.getAttribute().getDescriptions().get(0).getDescription().equals("WINDOW LINES"));
