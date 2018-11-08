@@ -304,7 +304,7 @@
 									"type": "string"
 								},
 								"activeIndicator": {
-									"description": "Whether factory is active or inactive for that season. For C&H mapped from I0568 Active indicator for the same factory and season/year ",
+									"description": "Whether factory is active or inactive for that season. For C&H mapped from I0849 Active indicator for the same factory and season/year, which has yet to be defined on I0849",
 									"type": "boolean"
 								}
 							},
