@@ -181,14 +181,18 @@ public class I0022Message {
         @XStreamAlias("CHARTYP")
         private String charType;
 
+        @XStreamAlias("ATNAM")
+        private String attributeName;
+
         @XStreamImplicit(itemFieldName = "Z1MD_W1RFNOD")
         private List<CharacteristicsNode> nodes;
 
         public CharacteristicsBasicData() {
         }
 
-        public CharacteristicsBasicData(final String charType, final List<CharacteristicsNode> nodes) {
+        public CharacteristicsBasicData(final String charType, final String attributeName, final List<CharacteristicsNode> nodes) {
             this.charType = charType;
+            this.attributeName = attributeName;
             this.nodes = nodes;
         }
 
@@ -198,6 +202,14 @@ public class I0022Message {
 
         public void setCharType(final String charType) {
             this.charType = charType;
+        }
+
+        public String getAttributeName() {
+            return attributeName;
+        }
+
+        public void setAttributeName(String attributeName) {
+            this.attributeName = attributeName;
         }
 
         public List<CharacteristicsNode> getNodes() {
@@ -211,6 +223,7 @@ public class I0022Message {
         public String info() {
             return new ToStringBuilder(this)
                     .append("charType", charType)
+                    .append("attributeName", attributeName)
                     .toString();
         }
 
@@ -218,6 +231,7 @@ public class I0022Message {
         public String toString() {
             return new ToStringBuilder(this)
                     .append("charType", charType)
+                    .append("attributeName", attributeName)
                     .append("nodes", nodes)
                     .toString();
         }

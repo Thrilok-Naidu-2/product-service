@@ -1,0 +1,236 @@
+[
+  {
+    "flexAttribute": "CAA11446",
+    "attribute": {
+      "id": "CAA11446",
+      "code": "000001",
+      "descriptions": [
+        {
+          "language": "EN",
+          "description": "WINDOW LINES"
+        }
+      ],
+      "values": [
+        {
+          "id": "24478",
+          "descriptions": [
+            {
+              "language": "EN",
+              "description": "WOMENSWEAR"
+            }
+          ]
+        },
+        {
+          "id": "30000135",
+          "descriptions": [
+            {
+              "language": "EN",
+              "description": "AUTUMN PHASE 2 13"
+            }
+          ]
+        },
+        {
+          "id": "54172",
+          "descriptions": [
+            {
+              "language": "EN",
+              "description": "SU09 LAUNCH WINDOW"
+            }
+          ]
+        },
+        {
+          "id": "93473",
+          "descriptions": [
+            {
+              "language": "EN",
+              "description": "SPRING"
+            }
+          ]
+        },
+        {
+          "id": "93474",
+          "descriptions": [
+            {
+              "language": "EN",
+              "description": "SUMMER"
+            }
+          ]
+        },
+        {
+          "id": "93475",
+          "descriptions": [
+            {
+              "language": "EN",
+              "description": "AUTUMN"
+            }
+          ]
+        },
+        {
+          "id": "93476",
+          "descriptions": [
+            {
+              "language": "EN",
+              "description": "WINTER"
+            }
+          ]
+        },
+        {
+          "id": "30000146",
+          "descriptions": [
+            {
+              "language": "EN",
+              "description": "SPRING 1"
+            }
+          ]
+        },
+        {
+          "id": "30000147",
+          "descriptions": [
+            {
+              "language": "EN",
+              "description": "SPRING 2"
+            }
+          ]
+        },
+        {
+          "id": "30000148",
+          "descriptions": [
+            {
+              "language": "EN",
+              "description": "SUMMER 1"
+            }
+          ]
+        },
+        {
+          "id": "30000149",
+          "descriptions": [
+            {
+              "language": "EN",
+              "description": "SUMMER 2"
+            }
+          ]
+        },
+        {
+          "id": "30000150",
+          "descriptions": [
+            {
+              "language": "EN",
+              "description": "SUMMER 3"
+            }
+          ]
+        },
+        {
+          "id": "30000151",
+          "descriptions": [
+            {
+              "language": "EN",
+              "description": "AUTUMN 1"
+            }
+          ]
+        },
+        {
+          "id": "30000152",
+          "descriptions": [
+            {
+              "language": "EN",
+              "description": "AUTUMN 2"
+            }
+          ]
+        },
+        {
+          "id": "30000153",
+          "descriptions": [
+            {
+              "language": "EN",
+              "description": "WINTER 1"
+            }
+          ]
+        },
+        {
+          "id": "30000154",
+          "descriptions": [
+            {
+              "language": "EN",
+              "description": "WINTER 2"
+            }
+          ]
+        },
+        {
+          "id": "30008726",
+          "descriptions": [
+            {
+              "language": "EN",
+              "description": "ACTIVEWEAR WINDOWS 2017"
+            }
+          ]
+        },
+        {
+          "id": "30008727",
+          "descriptions": [
+            {
+              "language": "EN",
+              "description": "HONEST WINDOWS 2017"
+            }
+          ]
+        },
+        {
+          "id": "30008728",
+          "descriptions": [
+            {
+              "language": "EN",
+              "description": "EARTH WINDOWS 2017"
+            }
+          ]
+        },
+        {
+          "id": "30008848",
+          "descriptions": [
+            {
+              "language": "EN",
+              "description": "MODERN ESSENTIALS"
+            }
+          ]
+        },
+        {
+          "id": "30008729",
+          "descriptions": [
+            {
+              "language": "EN",
+              "description": "ULTIMATE WINDOWS 2017"
+            }
+          ]
+        },
+        {
+          "id": "30008730",
+          "descriptions": [
+            {
+              "language": "EN",
+              "description": "OCCASIONWEAR WINDOWS 2017"
+            }
+          ]
+        },
+        {
+          "id": "30008892",
+          "descriptions": [
+            {
+              "language": "EN",
+              "description": "SUMMER 3 SWIM WINDOWS"
+            }
+          ]
+        },
+        {
+          "id": "30009613",
+          "descriptions": [
+            {
+              "language": "EN",
+              "description": "AU17 PH1 DENIM"
+            }
+          ]
+        }
+      ]
+    },
+    "lastUpdated": "2018-11-05T06:31:21.905Z",
+    "lastUpdatedSource": "2015-07-15T06:26:01Z",
+    "messageId": "55A1B3ACC8B913C0E10080000A9020E8"
+  }
+]

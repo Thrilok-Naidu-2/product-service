@@ -1,0 +1,1735 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ns0:MnSDocument xmlns:ns0="marksspencer.com/is/2009/schemas/envelope/">
+    <ns0:Header>
+        <MessageId>55A1B3ACC8B913C0E10080000A9020E8</MessageId>
+        <CreatedTimestamp>2015-07-15T06:26:01</CreatedTimestamp>
+        <SourceApplicationName>SAP</SourceApplicationName>
+        <InterfaceId>I022</InterfaceId>
+        <InterfaceName>LookupData</InterfaceName>
+        <PayloadName>ZNCHRMAS01</PayloadName>
+        <BatchMessageCount>1</BatchMessageCount>
+        <BatchRecordCount>1</BatchRecordCount>
+    </ns0:Header>
+    <ns0:Payload>
+        <ns0:ZMDB_NCHRMAS01>
+            <IDOC BEGIN="1">
+                <EDI_DC40 SEGMENT="1">
+                    <TABNAM>EDI_DC40</TABNAM>
+                    <MANDT>400</MANDT>
+                    <DOCNUM>0000000010958428</DOCNUM>
+                    <DOCREL>731</DOCREL>
+                    <STATUS>30</STATUS>
+                    <DIRECT>1</DIRECT>
+                    <OUTMOD>4</OUTMOD>
+                    <IDOCTYP>ZMDB_NCHRMAS01</IDOCTYP>
+                    <CIMTYP>ZMDE_NCHRMAS01</CIMTYP>
+                    <MESTYP>ZMDB_NCHRMAS01</MESTYP>
+                    <MESCOD>Z00</MESCOD>
+                    <SNDPOR>SAPFCI</SNDPOR>
+                    <SNDPRT>LS</SNDPRT>
+                    <SNDPRN>FCICLNT400</SNDPRN>
+                    <RCVPOR>FXICLNT470</RCVPOR>
+                    <RCVPRT>LS</RCVPRT>
+                    <RCVPRN>FXICLNT470</RCVPRN>
+                    <RCVLAD>00000000000237;000001/000001</RCVLAD>
+                    <CREDAT>20150715</CREDAT>
+                    <CRETIM>061805</CRETIM>
+                    <SERIAL>20150715061804</SERIAL>
+                </EDI_DC40>
+                <Z1MD_CABNM SEGMENT="1">
+                    <ATNAM>CAA11446</ATNAM>
+                    <CHARTYP>3</CHARTYP>
+                    <ATFOR>CHAR</ATFOR>
+                    <ANZST>10</ANZST>
+                    <ANZDZ>0</ANZDZ>
+                    <ATKLA>ZFLX_ATTR</ATKLA>
+                    <ATEIN>X</ATEIN>
+                    <ATDIM>0</ATDIM>
+                    <ATDEX>0</ATDEX>
+                    <ANAME>P1300014</ANAME>
+                    <ADATU>20120629</ADATU>
+                    <VNAME>P1300323</VNAME>
+                    <VDATU>20120705</VDATU>
+                    <ATMST>1</ATMST>
+                    <DATUV>00000000</DATUV>
+                    <REF_TABLE>WRF_CHECK_CHAR_VAL</REF_TABLE>
+                    <Z1MD_KSMLCLS SEGMENT="1">
+                        <ATNAM>CAA11446</ATNAM>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A56040101</MERCH_CAT>
+                            <MCAT_HIER>A5</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A57010201</MERCH_CAT>
+                            <MCAT_HIER>A5</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A57010401</MERCH_CAT>
+                            <MCAT_HIER>A5</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A57010202</MERCH_CAT>
+                            <MCAT_HIER>A5</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A57010301</MERCH_CAT>
+                            <MCAT_HIER>A5</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A57010302</MERCH_CAT>
+                            <MCAT_HIER>A5</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A57040203</MERCH_CAT>
+                            <MCAT_HIER>A5</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A57030103</MERCH_CAT>
+                            <MCAT_HIER>A5</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A57030102</MERCH_CAT>
+                            <MCAT_HIER>A5</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A57010407</MERCH_CAT>
+                            <MCAT_HIER>A5</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A57030104</MERCH_CAT>
+                            <MCAT_HIER>A5</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A57030105</MERCH_CAT>
+                            <MCAT_HIER>A5</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A57040202</MERCH_CAT>
+                            <MCAT_HIER>A5</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A57010408</MERCH_CAT>
+                            <MCAT_HIER>A5</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A57010406</MERCH_CAT>
+                            <MCAT_HIER>A5</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A57010404</MERCH_CAT>
+                            <MCAT_HIER>A5</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A57010405</MERCH_CAT>
+                            <MCAT_HIER>A5</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A57010403</MERCH_CAT>
+                            <MCAT_HIER>A5</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A57010402</MERCH_CAT>
+                            <MCAT_HIER>A5</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A57020101</MERCH_CAT>
+                            <MCAT_HIER>A5</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A57020102</MERCH_CAT>
+                            <MCAT_HIER>A5</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A57030101</MERCH_CAT>
+                            <MCAT_HIER>A5</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A57030201</MERCH_CAT>
+                            <MCAT_HIER>A5</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A57040101</MERCH_CAT>
+                            <MCAT_HIER>A5</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A57030106</MERCH_CAT>
+                            <MCAT_HIER>A5</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A57010409</MERCH_CAT>
+                            <MCAT_HIER>A5</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A57010411</MERCH_CAT>
+                            <MCAT_HIER>A5</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A57010412</MERCH_CAT>
+                            <MCAT_HIER>A5</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A57030202</MERCH_CAT>
+                            <MCAT_HIER>A5</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A57010410</MERCH_CAT>
+                            <MCAT_HIER>A5</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A55010102</MERCH_CAT>
+                            <MCAT_HIER>A5</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A56010101</MERCH_CAT>
+                            <MCAT_HIER>A5</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A55010103</MERCH_CAT>
+                            <MCAT_HIER>A5</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A56010102</MERCH_CAT>
+                            <MCAT_HIER>A5</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A53020304</MERCH_CAT>
+                            <MCAT_HIER>A5</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A53030104</MERCH_CAT>
+                            <MCAT_HIER>A5</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A53030103</MERCH_CAT>
+                            <MCAT_HIER>A5</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A53030101</MERCH_CAT>
+                            <MCAT_HIER>A5</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A53030102</MERCH_CAT>
+                            <MCAT_HIER>A5</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A53020302</MERCH_CAT>
+                            <MCAT_HIER>A5</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A53020303</MERCH_CAT>
+                            <MCAT_HIER>A5</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A53020301</MERCH_CAT>
+                            <MCAT_HIER>A5</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A56020102</MERCH_CAT>
+                            <MCAT_HIER>A5</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A56020101</MERCH_CAT>
+                            <MCAT_HIER>A5</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A56030101</MERCH_CAT>
+                            <MCAT_HIER>A5</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A56010103</MERCH_CAT>
+                            <MCAT_HIER>A5</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A55010101</MERCH_CAT>
+                            <MCAT_HIER>A5</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A54030101</MERCH_CAT>
+                            <MCAT_HIER>A5</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A54020108</MERCH_CAT>
+                            <MCAT_HIER>A5</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A54020106</MERCH_CAT>
+                            <MCAT_HIER>A5</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A53030105</MERCH_CAT>
+                            <MCAT_HIER>A5</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A57010102</MERCH_CAT>
+                            <MCAT_HIER>A5</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A57010101</MERCH_CAT>
+                            <MCAT_HIER>A5</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A58020102</MERCH_CAT>
+                            <MCAT_HIER>A5</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A58020103</MERCH_CAT>
+                            <MCAT_HIER>A5</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A58020101</MERCH_CAT>
+                            <MCAT_HIER>A5</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A58010102</MERCH_CAT>
+                            <MCAT_HIER>A5</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A58020104</MERCH_CAT>
+                            <MCAT_HIER>A5</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A58010101</MERCH_CAT>
+                            <MCAT_HIER>A5</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A57040201</MERCH_CAT>
+                            <MCAT_HIER>A5</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A53020205</MERCH_CAT>
+                            <MCAT_HIER>A5</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A53020204</MERCH_CAT>
+                            <MCAT_HIER>A5</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A53020203</MERCH_CAT>
+                            <MCAT_HIER>A5</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A53020202</MERCH_CAT>
+                            <MCAT_HIER>A5</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A53020201</MERCH_CAT>
+                            <MCAT_HIER>A5</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A54020107</MERCH_CAT>
+                            <MCAT_HIER>A5</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A54020105</MERCH_CAT>
+                            <MCAT_HIER>A5</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A54020104</MERCH_CAT>
+                            <MCAT_HIER>A5</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A53020102</MERCH_CAT>
+                            <MCAT_HIER>A5</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A51020102</MERCH_CAT>
+                            <MCAT_HIER>A5</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A51020103</MERCH_CAT>
+                            <MCAT_HIER>A5</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A51020101</MERCH_CAT>
+                            <MCAT_HIER>A5</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A51020104</MERCH_CAT>
+                            <MCAT_HIER>A5</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A52010101</MERCH_CAT>
+                            <MCAT_HIER>A5</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A52010102</MERCH_CAT>
+                            <MCAT_HIER>A5</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A53020101</MERCH_CAT>
+                            <MCAT_HIER>A5</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A51020301</MERCH_CAT>
+                            <MCAT_HIER>A5</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A51020202</MERCH_CAT>
+                            <MCAT_HIER>A5</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A51020302</MERCH_CAT>
+                            <MCAT_HIER>A5</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A51020201</MERCH_CAT>
+                            <MCAT_HIER>A5</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A58020204</MERCH_CAT>
+                            <MCAT_HIER>A5</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A58020203</MERCH_CAT>
+                            <MCAT_HIER>A5</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A58020202</MERCH_CAT>
+                            <MCAT_HIER>A5</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A58020201</MERCH_CAT>
+                            <MCAT_HIER>A5</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A54010101</MERCH_CAT>
+                            <MCAT_HIER>A5</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A54010102</MERCH_CAT>
+                            <MCAT_HIER>A5</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A54020101</MERCH_CAT>
+                            <MCAT_HIER>A5</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A54020102</MERCH_CAT>
+                            <MCAT_HIER>A5</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A54020103</MERCH_CAT>
+                            <MCAT_HIER>A5</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A51020105</MERCH_CAT>
+                            <MCAT_HIER>A5</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A51010101</MERCH_CAT>
+                            <MCAT_HIER>A5</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A51010205</MERCH_CAT>
+                            <MCAT_HIER>A5</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A51010202</MERCH_CAT>
+                            <MCAT_HIER>A5</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A52020101</MERCH_CAT>
+                            <MCAT_HIER>A5</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A52020201</MERCH_CAT>
+                            <MCAT_HIER>A5</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A52020301</MERCH_CAT>
+                            <MCAT_HIER>A5</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A52030101</MERCH_CAT>
+                            <MCAT_HIER>A5</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A53010102</MERCH_CAT>
+                            <MCAT_HIER>A5</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A53010302</MERCH_CAT>
+                            <MCAT_HIER>A5</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A53010303</MERCH_CAT>
+                            <MCAT_HIER>A5</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A53010301</MERCH_CAT>
+                            <MCAT_HIER>A5</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A53010204</MERCH_CAT>
+                            <MCAT_HIER>A5</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A53010202</MERCH_CAT>
+                            <MCAT_HIER>A5</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A53010203</MERCH_CAT>
+                            <MCAT_HIER>A5</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A53010201</MERCH_CAT>
+                            <MCAT_HIER>A5</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A53010104</MERCH_CAT>
+                            <MCAT_HIER>A5</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A53010103</MERCH_CAT>
+                            <MCAT_HIER>A5</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A53010101</MERCH_CAT>
+                            <MCAT_HIER>A5</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A51010104</MERCH_CAT>
+                            <MCAT_HIER>A5</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A51010102</MERCH_CAT>
+                            <MCAT_HIER>A5</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A51010103</MERCH_CAT>
+                            <MCAT_HIER>A5</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A51010106</MERCH_CAT>
+                            <MCAT_HIER>A5</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A51010105</MERCH_CAT>
+                            <MCAT_HIER>A5</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A51020501</MERCH_CAT>
+                            <MCAT_HIER>A5</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A51020401</MERCH_CAT>
+                            <MCAT_HIER>A5</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A51020502</MERCH_CAT>
+                            <MCAT_HIER>A5</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A51020503</MERCH_CAT>
+                            <MCAT_HIER>A5</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A51020504</MERCH_CAT>
+                            <MCAT_HIER>A5</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A51020505</MERCH_CAT>
+                            <MCAT_HIER>A5</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A52020302</MERCH_CAT>
+                            <MCAT_HIER>A5</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A51010204</MERCH_CAT>
+                            <MCAT_HIER>A5</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A51010203</MERCH_CAT>
+                            <MCAT_HIER>A5</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A51010201</MERCH_CAT>
+                            <MCAT_HIER>A5</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A51030101</MERCH_CAT>
+                            <MCAT_HIER>A5</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A51030102</MERCH_CAT>
+                            <MCAT_HIER>A5</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A51030201</MERCH_CAT>
+                            <MCAT_HIER>A5</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A51030103</MERCH_CAT>
+                            <MCAT_HIER>A5</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A51030202</MERCH_CAT>
+                            <MCAT_HIER>A5</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A56050101</MERCH_CAT>
+                            <MCAT_HIER>A5</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A59010101</MERCH_CAT>
+                            <MCAT_HIER>A5</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A57050101</MERCH_CAT>
+                            <MCAT_HIER>A5</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A31010101</MERCH_CAT>
+                            <MCAT_HIER>A3</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A31020101</MERCH_CAT>
+                            <MCAT_HIER>A3</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A31020202</MERCH_CAT>
+                            <MCAT_HIER>A3</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A31020102</MERCH_CAT>
+                            <MCAT_HIER>A3</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A31020201</MERCH_CAT>
+                            <MCAT_HIER>A3</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A31020301</MERCH_CAT>
+                            <MCAT_HIER>A3</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A31020402</MERCH_CAT>
+                            <MCAT_HIER>A3</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A31020403</MERCH_CAT>
+                            <MCAT_HIER>A3</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A31020401</MERCH_CAT>
+                            <MCAT_HIER>A3</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A31020405</MERCH_CAT>
+                            <MCAT_HIER>A3</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A31030102</MERCH_CAT>
+                            <MCAT_HIER>A3</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A31020404</MERCH_CAT>
+                            <MCAT_HIER>A3</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A31030101</MERCH_CAT>
+                            <MCAT_HIER>A3</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A32040105</MERCH_CAT>
+                            <MCAT_HIER>A3</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A32040104</MERCH_CAT>
+                            <MCAT_HIER>A3</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A31030104</MERCH_CAT>
+                            <MCAT_HIER>A3</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A31030202</MERCH_CAT>
+                            <MCAT_HIER>A3</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A31030201</MERCH_CAT>
+                            <MCAT_HIER>A3</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A31030103</MERCH_CAT>
+                            <MCAT_HIER>A3</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A32040103</MERCH_CAT>
+                            <MCAT_HIER>A3</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A32020102</MERCH_CAT>
+                            <MCAT_HIER>A3</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A32020101</MERCH_CAT>
+                            <MCAT_HIER>A3</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A32010102</MERCH_CAT>
+                            <MCAT_HIER>A3</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A32010101</MERCH_CAT>
+                            <MCAT_HIER>A3</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A32040101</MERCH_CAT>
+                            <MCAT_HIER>A3</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A32040102</MERCH_CAT>
+                            <MCAT_HIER>A3</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A32030102</MERCH_CAT>
+                            <MCAT_HIER>A3</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A32030101</MERCH_CAT>
+                            <MCAT_HIER>A3</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A32020103</MERCH_CAT>
+                            <MCAT_HIER>A3</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A31030105</MERCH_CAT>
+                            <MCAT_HIER>A3</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A31040101</MERCH_CAT>
+                            <MCAT_HIER>A3</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A31040103</MERCH_CAT>
+                            <MCAT_HIER>A3</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A31050101</MERCH_CAT>
+                            <MCAT_HIER>A3</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A31040102</MERCH_CAT>
+                            <MCAT_HIER>A3</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A31050103</MERCH_CAT>
+                            <MCAT_HIER>A3</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A31060101</MERCH_CAT>
+                            <MCAT_HIER>A3</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A31060102</MERCH_CAT>
+                            <MCAT_HIER>A3</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A31050102</MERCH_CAT>
+                            <MCAT_HIER>A3</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A31070101</MERCH_CAT>
+                            <MCAT_HIER>A3</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A42050101</MERCH_CAT>
+                            <MCAT_HIER>A4</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A42040101</MERCH_CAT>
+                            <MCAT_HIER>A4</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A41050103</MERCH_CAT>
+                            <MCAT_HIER>A4</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A41060101</MERCH_CAT>
+                            <MCAT_HIER>A4</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A41050102</MERCH_CAT>
+                            <MCAT_HIER>A4</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A41060102</MERCH_CAT>
+                            <MCAT_HIER>A4</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A41070101</MERCH_CAT>
+                            <MCAT_HIER>A4</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A41080101</MERCH_CAT>
+                            <MCAT_HIER>A4</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A41080102</MERCH_CAT>
+                            <MCAT_HIER>A4</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A41070102</MERCH_CAT>
+                            <MCAT_HIER>A4</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A42050102</MERCH_CAT>
+                            <MCAT_HIER>A4</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A42070101</MERCH_CAT>
+                            <MCAT_HIER>A4</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A42060101</MERCH_CAT>
+                            <MCAT_HIER>A4</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A42070102</MERCH_CAT>
+                            <MCAT_HIER>A4</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A42080101</MERCH_CAT>
+                            <MCAT_HIER>A4</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A42080102</MERCH_CAT>
+                            <MCAT_HIER>A4</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A41050101</MERCH_CAT>
+                            <MCAT_HIER>A4</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A41010101</MERCH_CAT>
+                            <MCAT_HIER>A4</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A41030301</MERCH_CAT>
+                            <MCAT_HIER>A4</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A41010202</MERCH_CAT>
+                            <MCAT_HIER>A4</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A41010201</MERCH_CAT>
+                            <MCAT_HIER>A4</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A41010103</MERCH_CAT>
+                            <MCAT_HIER>A4</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A41020102</MERCH_CAT>
+                            <MCAT_HIER>A4</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A41030101</MERCH_CAT>
+                            <MCAT_HIER>A4</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A41020101</MERCH_CAT>
+                            <MCAT_HIER>A4</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A41010102</MERCH_CAT>
+                            <MCAT_HIER>A4</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A41030401</MERCH_CAT>
+                            <MCAT_HIER>A4</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A41030201</MERCH_CAT>
+                            <MCAT_HIER>A4</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A41030402</MERCH_CAT>
+                            <MCAT_HIER>A4</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A41040101</MERCH_CAT>
+                            <MCAT_HIER>A4</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A43010101</MERCH_CAT>
+                            <MCAT_HIER>A4</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A44010101</MERCH_CAT>
+                            <MCAT_HIER>A4</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A44020101</MERCH_CAT>
+                            <MCAT_HIER>A4</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A44020104</MERCH_CAT>
+                            <MCAT_HIER>A4</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A44020105</MERCH_CAT>
+                            <MCAT_HIER>A4</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A44020102</MERCH_CAT>
+                            <MCAT_HIER>A4</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A44020103</MERCH_CAT>
+                            <MCAT_HIER>A4</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A42010101</MERCH_CAT>
+                            <MCAT_HIER>A4</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A42010102</MERCH_CAT>
+                            <MCAT_HIER>A4</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A42020201</MERCH_CAT>
+                            <MCAT_HIER>A4</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A42020101</MERCH_CAT>
+                            <MCAT_HIER>A4</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A42010103</MERCH_CAT>
+                            <MCAT_HIER>A4</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A42020301</MERCH_CAT>
+                            <MCAT_HIER>A4</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A42020401</MERCH_CAT>
+                            <MCAT_HIER>A4</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A42030101</MERCH_CAT>
+                            <MCAT_HIER>A4</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A42020402</MERCH_CAT>
+                            <MCAT_HIER>A4</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A42030102</MERCH_CAT>
+                            <MCAT_HIER>A4</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A44040101</MERCH_CAT>
+                            <MCAT_HIER>A4</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A44040103</MERCH_CAT>
+                            <MCAT_HIER>A4</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A44040102</MERCH_CAT>
+                            <MCAT_HIER>A4</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A44040104</MERCH_CAT>
+                            <MCAT_HIER>A4</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A44040105</MERCH_CAT>
+                            <MCAT_HIER>A4</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A44040106</MERCH_CAT>
+                            <MCAT_HIER>A4</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A44040107</MERCH_CAT>
+                            <MCAT_HIER>A4</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A43010107</MERCH_CAT>
+                            <MCAT_HIER>A4</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A43010106</MERCH_CAT>
+                            <MCAT_HIER>A4</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A43010105</MERCH_CAT>
+                            <MCAT_HIER>A4</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A43010104</MERCH_CAT>
+                            <MCAT_HIER>A4</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A43010102</MERCH_CAT>
+                            <MCAT_HIER>A4</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A43010103</MERCH_CAT>
+                            <MCAT_HIER>A4</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A44030103</MERCH_CAT>
+                            <MCAT_HIER>A4</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A44030106</MERCH_CAT>
+                            <MCAT_HIER>A4</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A44030101</MERCH_CAT>
+                            <MCAT_HIER>A4</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A44030102</MERCH_CAT>
+                            <MCAT_HIER>A4</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A44030104</MERCH_CAT>
+                            <MCAT_HIER>A4</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A44030105</MERCH_CAT>
+                            <MCAT_HIER>A4</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A44050101</MERCH_CAT>
+                            <MCAT_HIER>A4</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A44050102</MERCH_CAT>
+                            <MCAT_HIER>A4</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A44050103</MERCH_CAT>
+                            <MCAT_HIER>A4</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A44050104</MERCH_CAT>
+                            <MCAT_HIER>A4</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A22020102</MERCH_CAT>
+                            <MCAT_HIER>A2</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A22020103</MERCH_CAT>
+                            <MCAT_HIER>A2</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A22020104</MERCH_CAT>
+                            <MCAT_HIER>A2</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A22020105</MERCH_CAT>
+                            <MCAT_HIER>A2</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A21010101</MERCH_CAT>
+                            <MCAT_HIER>A2</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A21010203</MERCH_CAT>
+                            <MCAT_HIER>A2</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A21010202</MERCH_CAT>
+                            <MCAT_HIER>A2</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A21010201</MERCH_CAT>
+                            <MCAT_HIER>A2</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A22010103</MERCH_CAT>
+                            <MCAT_HIER>A2</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A22020101</MERCH_CAT>
+                            <MCAT_HIER>A2</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A22010101</MERCH_CAT>
+                            <MCAT_HIER>A2</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A22010102</MERCH_CAT>
+                            <MCAT_HIER>A2</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A21060103</MERCH_CAT>
+                            <MCAT_HIER>A2</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A21060101</MERCH_CAT>
+                            <MCAT_HIER>A2</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A21060102</MERCH_CAT>
+                            <MCAT_HIER>A2</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A21050102</MERCH_CAT>
+                            <MCAT_HIER>A2</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A21050101</MERCH_CAT>
+                            <MCAT_HIER>A2</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A23030301</MERCH_CAT>
+                            <MCAT_HIER>A2</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A22020106</MERCH_CAT>
+                            <MCAT_HIER>A2</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A22020107</MERCH_CAT>
+                            <MCAT_HIER>A2</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A22020108</MERCH_CAT>
+                            <MCAT_HIER>A2</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A23010103</MERCH_CAT>
+                            <MCAT_HIER>A2</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A23010102</MERCH_CAT>
+                            <MCAT_HIER>A2</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A23020201</MERCH_CAT>
+                            <MCAT_HIER>A2</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A23010101</MERCH_CAT>
+                            <MCAT_HIER>A2</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A23030303</MERCH_CAT>
+                            <MCAT_HIER>A2</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A23020205</MERCH_CAT>
+                            <MCAT_HIER>A2</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A23020204</MERCH_CAT>
+                            <MCAT_HIER>A2</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A23020203</MERCH_CAT>
+                            <MCAT_HIER>A2</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A23020202</MERCH_CAT>
+                            <MCAT_HIER>A2</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A21020201</MERCH_CAT>
+                            <MCAT_HIER>A2</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A21030101</MERCH_CAT>
+                            <MCAT_HIER>A2</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A21020202</MERCH_CAT>
+                            <MCAT_HIER>A2</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A21010301</MERCH_CAT>
+                            <MCAT_HIER>A2</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A21040101</MERCH_CAT>
+                            <MCAT_HIER>A2</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A21010401</MERCH_CAT>
+                            <MCAT_HIER>A2</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A21010402</MERCH_CAT>
+                            <MCAT_HIER>A2</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A21010403</MERCH_CAT>
+                            <MCAT_HIER>A2</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A21020102</MERCH_CAT>
+                            <MCAT_HIER>A2</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A21020101</MERCH_CAT>
+                            <MCAT_HIER>A2</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A21020103</MERCH_CAT>
+                            <MCAT_HIER>A2</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A21020104</MERCH_CAT>
+                            <MCAT_HIER>A2</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A21020203</MERCH_CAT>
+                            <MCAT_HIER>A2</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A21020204</MERCH_CAT>
+                            <MCAT_HIER>A2</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A21020205</MERCH_CAT>
+                            <MCAT_HIER>A2</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A21020206</MERCH_CAT>
+                            <MCAT_HIER>A2</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A21030102</MERCH_CAT>
+                            <MCAT_HIER>A2</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A21040102</MERCH_CAT>
+                            <MCAT_HIER>A2</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A23040405</MERCH_CAT>
+                            <MCAT_HIER>A2</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A23040403</MERCH_CAT>
+                            <MCAT_HIER>A2</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A23040404</MERCH_CAT>
+                            <MCAT_HIER>A2</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A23040402</MERCH_CAT>
+                            <MCAT_HIER>A2</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A23040401</MERCH_CAT>
+                            <MCAT_HIER>A2</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A23030304</MERCH_CAT>
+                            <MCAT_HIER>A2</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                        <Z1MD_KSSKMCT SEGMENT="1">
+                            <MERCH_CAT>A23030302</MERCH_CAT>
+                            <MCAT_HIER>A2</MCAT_HIER>
+                        </Z1MD_KSSKMCT>
+                    </Z1MD_KSMLCLS>
+                    <Z1MD_W1RFNOD SEGMENT="1">
+                        <APP_ID>02</APP_ID>
+                        <HIER_ID>0[</HIER_ID>
+                        <NODE_ID>000001</NODE_ID>
+                        <NODE_LEVEL>01</NODE_LEVEL>
+                        <NODE_NAME>CAA11446</NODE_NAME>
+                        <PARENT_NODE_ID>000000</PARENT_NODE_ID>
+                        <CREATOR>P1300014</CREATOR>
+                        <CREATE_DATE>20120629</CREATE_DATE>
+                        <MODIFIER>P1300014</MODIFIER>
+                        <LOGSYS>FCPCLNT400</LOGSYS>
+                        <TIMESTAMP>20120629153106</TIMESTAMP>
+                        <VALID_FROM>20120629</VALID_FROM>
+                        <VALID_TO>99991231</VALID_TO>
+                        <Z1MD_W1RFNODT SEGMENT="1">
+                            <APP_ID>02</APP_ID>
+                            <HIER_ID>0[</HIER_ID>
+                            <NODE_ID>000001</NODE_ID>
+                            <SPRAS>E</SPRAS>
+                            <NODE_DESC>WINDOW LINES</NODE_DESC>
+                        </Z1MD_W1RFNODT>
+                    </Z1MD_W1RFNOD>
+                    <Z1MD_W1RFNOD SEGMENT="1">
+                        <APP_ID>02</APP_ID>
+                        <HIER_ID>0[</HIER_ID>
+                        <NODE_ID>000002</NODE_ID>
+                        <NODE_LEVEL>02</NODE_LEVEL>
+                        <NODE_NAME>014260</NODE_NAME>
+                        <PARENT_NODE_ID>000001</PARENT_NODE_ID>
+                        <CREATOR>P1300014</CREATOR>
+                        <CREATE_DATE>20120629</CREATE_DATE>
+                        <MODIFIER>P1300014</MODIFIER>
+                        <LOGSYS>FCPCLNT400</LOGSYS>
+                        <FLAG_END_NODE>X</FLAG_END_NODE>
+                        <TIMESTAMP>20120629153106</TIMESTAMP>
+                        <VALID_FROM>20120629</VALID_FROM>
+                        <VALID_TO>99991231</VALID_TO>
+                        <Z1MD_W1RFNODT SEGMENT="1">
+                            <APP_ID>02</APP_ID>
+                            <HIER_ID>0[</HIER_ID>
+                            <NODE_ID>000002</NODE_ID>
+                            <SPRAS>E</SPRAS>
+                            <NODE_DESC>WOMENSWEAR</NODE_DESC>
+                        </Z1MD_W1RFNODT>
+                        <Z1MD_W1RFOBJ SEGMENT="1">
+                            <OBJ_NAME>24478</OBJ_NAME>
+                            <CSTFLD01>5000000000</CSTFLD01>
+                            <CSTFLD02>5000000000</CSTFLD02>
+                            <CSTFLD03>N</CSTFLD03>
+                            <Z1MD_W1RFOBJT SEGMENT="1">
+                                <APP_ID>02</APP_ID>
+                                <HIER_ID>0[</HIER_ID>
+                                <NODE_ID>000002</NODE_ID>
+                                <OBJ_ID>000001</OBJ_ID>
+                                <SPRAS>E</SPRAS>
+                                <OBJ_DESC>WOMENSWEAR</OBJ_DESC>
+                            </Z1MD_W1RFOBJT>
+                        </Z1MD_W1RFOBJ>
+                        <Z1MD_W1RFOBJ SEGMENT="1">
+                            <OBJ_NAME>30000135</OBJ_NAME>
+                            <CSTFLD01>3021000136</CSTFLD01>
+                            <CSTFLD02>5000000000</CSTFLD02>
+                            <CSTFLD03>N</CSTFLD03>
+                            <Z1MD_W1RFOBJT SEGMENT="1">
+                                <APP_ID>02</APP_ID>
+                                <HIER_ID>0[</HIER_ID>
+                                <NODE_ID>000002</NODE_ID>
+                                <OBJ_ID>000007</OBJ_ID>
+                                <SPRAS>E</SPRAS>
+                                <OBJ_DESC>AUTUMN PHASE 2 13</OBJ_DESC>
+                            </Z1MD_W1RFOBJT>
+                        </Z1MD_W1RFOBJ>
+                        <Z1MD_W1RFOBJ SEGMENT="1">
+                            <OBJ_NAME>54172</OBJ_NAME>
+                            <CSTFLD01>9921875000</CSTFLD01>
+                            <CSTFLD02>5000000000</CSTFLD02>
+                            <CSTFLD03>N</CSTFLD03>
+                            <Z1MD_W1RFOBJT SEGMENT="1">
+                                <APP_ID>02</APP_ID>
+                                <HIER_ID>0[</HIER_ID>
+                                <NODE_ID>000002</NODE_ID>
+                                <OBJ_ID>000002</OBJ_ID>
+                                <SPRAS>E</SPRAS>
+                                <OBJ_DESC>SU09 LAUNCH WINDOW</OBJ_DESC>
+                            </Z1MD_W1RFOBJT>
+                        </Z1MD_W1RFOBJ>
+                    </Z1MD_W1RFNOD>
+                    <Z1MD_W1RFNOD SEGMENT="1">
+                        <APP_ID>02</APP_ID>
+                        <HIER_ID>0[</HIER_ID>
+                        <NODE_ID>000003</NODE_ID>
+                        <NODE_LEVEL>02</NODE_LEVEL>
+                        <NODE_NAME>034739</NODE_NAME>
+                        <PARENT_NODE_ID>000001</PARENT_NODE_ID>
+                        <CREATOR>P1300323</CREATOR>
+                        <CREATE_DATE>20130125</CREATE_DATE>
+                        <MODIFIER>B8301221</MODIFIER>
+                        <LOGSYS>FCPCLNT400</LOGSYS>
+                        <FLAG_END_NODE>X</FLAG_END_NODE>
+                        <TIMESTAMP>20130423152634</TIMESTAMP>
+                        <VALID_FROM>20130125</VALID_FROM>
+                        <VALID_TO>99991231</VALID_TO>
+                        <Z1MD_W1RFNODT SEGMENT="1">
+                            <APP_ID>02</APP_ID>
+                            <HIER_ID>0[</HIER_ID>
+                            <NODE_ID>000003</NODE_ID>
+                            <SPRAS>E</SPRAS>
+                            <NODE_DESC>MENSWEAR</NODE_DESC>
+                        </Z1MD_W1RFNODT>
+                        <Z1MD_W1RFOBJ SEGMENT="1">
+                            <OBJ_NAME>93473</OBJ_NAME>
+                            <CSTFLD01>9960937500</CSTFLD01>
+                            <CSTFLD02>7500000000</CSTFLD02>
+                            <CSTFLD03>N</CSTFLD03>
+                            <Z1MD_W1RFOBJT SEGMENT="1">
+                                <APP_ID>02</APP_ID>
+                                <HIER_ID>0[</HIER_ID>
+                                <NODE_ID>000003</NODE_ID>
+                                <OBJ_ID>000003</OBJ_ID>
+                                <SPRAS>E</SPRAS>
+                                <OBJ_DESC>SPRING</OBJ_DESC>
+                            </Z1MD_W1RFOBJT>
+                        </Z1MD_W1RFOBJ>
+                        <Z1MD_W1RFOBJ SEGMENT="1">
+                            <OBJ_NAME>93474</OBJ_NAME>
+                            <CSTFLD01>9980468750</CSTFLD01>
+                            <CSTFLD02>7500000000</CSTFLD02>
+                            <CSTFLD03>N</CSTFLD03>
+                            <Z1MD_W1RFOBJT SEGMENT="1">
+                                <APP_ID>02</APP_ID>
+                                <HIER_ID>0[</HIER_ID>
+                                <NODE_ID>000003</NODE_ID>
+                                <OBJ_ID>000004</OBJ_ID>
+                                <SPRAS>E</SPRAS>
+                                <OBJ_DESC>SUMMER</OBJ_DESC>
+                            </Z1MD_W1RFOBJT>
+                        </Z1MD_W1RFOBJ>
+                        <Z1MD_W1RFOBJ SEGMENT="1">
+                            <OBJ_NAME>93475</OBJ_NAME>
+                            <CSTFLD01>9990234375</CSTFLD01>
+                            <CSTFLD02>7500000000</CSTFLD02>
+                            <CSTFLD03>N</CSTFLD03>
+                            <Z1MD_W1RFOBJT SEGMENT="1">
+                                <APP_ID>02</APP_ID>
+                                <HIER_ID>0[</HIER_ID>
+                                <NODE_ID>000003</NODE_ID>
+                                <OBJ_ID>000005</OBJ_ID>
+                                <SPRAS>E</SPRAS>
+                                <OBJ_DESC>AUTUMN</OBJ_DESC>
+                            </Z1MD_W1RFOBJT>
+                        </Z1MD_W1RFOBJ>
+                        <Z1MD_W1RFOBJ SEGMENT="1">
+                            <OBJ_NAME>93476</OBJ_NAME>
+                            <CSTFLD01>9995117187</CSTFLD01>
+                            <CSTFLD02>7500000000</CSTFLD02>
+                            <CSTFLD03>N</CSTFLD03>
+                            <Z1MD_W1RFOBJT SEGMENT="1">
+                                <APP_ID>02</APP_ID>
+                                <HIER_ID>0[</HIER_ID>
+                                <NODE_ID>000003</NODE_ID>
+                                <OBJ_ID>000006</OBJ_ID>
+                                <SPRAS>E</SPRAS>
+                                <OBJ_DESC>WINTER</OBJ_DESC>
+                            </Z1MD_W1RFOBJT>
+                        </Z1MD_W1RFOBJ>
+                    </Z1MD_W1RFNOD>
+                    <Z1MD_W1RFNOD SEGMENT="1">
+                        <APP_ID>02</APP_ID>
+                        <HIER_ID>0[</HIER_ID>
+                        <NODE_ID>000005</NODE_ID>
+                        <NODE_LEVEL>02</NODE_LEVEL>
+                        <NODE_NAME>302316</NODE_NAME>
+                        <PARENT_NODE_ID>000001</PARENT_NODE_ID>
+                        <CREATOR>B8301221</CREATOR>
+                        <CREATE_DATE>20130423</CREATE_DATE>
+                        <MODIFIER>B8301221</MODIFIER>
+                        <FLAG_END_NODE>X</FLAG_END_NODE>
+                        <TIMESTAMP>20130423152634</TIMESTAMP>
+                        <VALID_FROM>20130423</VALID_FROM>
+                        <VALID_TO>99991231</VALID_TO>
+                        <Z1MD_W1RFNODT SEGMENT="1">
+                            <APP_ID>02</APP_ID>
+                            <HIER_ID>0[</HIER_ID>
+                            <NODE_ID>000005</NODE_ID>
+                            <SPRAS>E</SPRAS>
+                            <NODE_DESC>UK WINDOWS</NODE_DESC>
+                        </Z1MD_W1RFNODT>
+                        <Z1MD_W1RFOBJ SEGMENT="1">
+                            <OBJ_NAME>30000146</OBJ_NAME>
+                            <CSTFLD01>3021000147</CSTFLD01>
+                            <CSTFLD02>3000010019</CSTFLD02>
+                            <CSTFLD03>N</CSTFLD03>
+                            <Z1MD_W1RFOBJT SEGMENT="1">
+                                <APP_ID>02</APP_ID>
+                                <HIER_ID>0[</HIER_ID>
+                                <NODE_ID>000005</NODE_ID>
+                                <OBJ_ID>000008</OBJ_ID>
+                                <SPRAS>E</SPRAS>
+                                <OBJ_DESC>SPRING 1</OBJ_DESC>
+                            </Z1MD_W1RFOBJT>
+                        </Z1MD_W1RFOBJ>
+                        <Z1MD_W1RFOBJ SEGMENT="1">
+                            <OBJ_NAME>30000147</OBJ_NAME>
+                            <CSTFLD01>3021000148</CSTFLD01>
+                            <CSTFLD02>3000010019</CSTFLD02>
+                            <CSTFLD03>N</CSTFLD03>
+                            <Z1MD_W1RFOBJT SEGMENT="1">
+                                <APP_ID>02</APP_ID>
+                                <HIER_ID>0[</HIER_ID>
+                                <NODE_ID>000005</NODE_ID>
+                                <OBJ_ID>000009</OBJ_ID>
+                                <SPRAS>E</SPRAS>
+                                <OBJ_DESC>SPRING 2</OBJ_DESC>
+                            </Z1MD_W1RFOBJT>
+                        </Z1MD_W1RFOBJ>
+                        <Z1MD_W1RFOBJ SEGMENT="1">
+                            <OBJ_NAME>30000148</OBJ_NAME>
+                            <CSTFLD01>3021000149</CSTFLD01>
+                            <CSTFLD02>3000010019</CSTFLD02>
+                            <CSTFLD03>N</CSTFLD03>
+                            <Z1MD_W1RFOBJT SEGMENT="1">
+                                <APP_ID>02</APP_ID>
+                                <HIER_ID>0[</HIER_ID>
+                                <NODE_ID>000005</NODE_ID>
+                                <OBJ_ID>000010</OBJ_ID>
+                                <SPRAS>E</SPRAS>
+                                <OBJ_DESC>SUMMER 1</OBJ_DESC>
+                            </Z1MD_W1RFOBJT>
+                        </Z1MD_W1RFOBJ>
+                        <Z1MD_W1RFOBJ SEGMENT="1">
+                            <OBJ_NAME>30000149</OBJ_NAME>
+                            <CSTFLD01>3021000150</CSTFLD01>
+                            <CSTFLD02>3000010019</CSTFLD02>
+                            <CSTFLD03>N</CSTFLD03>
+                            <Z1MD_W1RFOBJT SEGMENT="1">
+                                <APP_ID>02</APP_ID>
+                                <HIER_ID>0[</HIER_ID>
+                                <NODE_ID>000005</NODE_ID>
+                                <OBJ_ID>000011</OBJ_ID>
+                                <SPRAS>E</SPRAS>
+                                <OBJ_DESC>SUMMER 2</OBJ_DESC>
+                            </Z1MD_W1RFOBJT>
+                        </Z1MD_W1RFOBJ>
+                        <Z1MD_W1RFOBJ SEGMENT="1">
+                            <OBJ_NAME>30000150</OBJ_NAME>
+                            <CSTFLD01>3021000151</CSTFLD01>
+                            <CSTFLD02>3000010019</CSTFLD02>
+                            <CSTFLD03>N</CSTFLD03>
+                            <Z1MD_W1RFOBJT SEGMENT="1">
+                                <APP_ID>02</APP_ID>
+                                <HIER_ID>0[</HIER_ID>
+                                <NODE_ID>000005</NODE_ID>
+                                <OBJ_ID>000012</OBJ_ID>
+                                <SPRAS>E</SPRAS>
+                                <OBJ_DESC>SUMMER 3</OBJ_DESC>
+                            </Z1MD_W1RFOBJT>
+                        </Z1MD_W1RFOBJ>
+                        <Z1MD_W1RFOBJ SEGMENT="1">
+                            <OBJ_NAME>30000151</OBJ_NAME>
+                            <CSTFLD01>3021000152</CSTFLD01>
+                            <CSTFLD02>3000010019</CSTFLD02>
+                            <CSTFLD03>N</CSTFLD03>
+                            <Z1MD_W1RFOBJT SEGMENT="1">
+                                <APP_ID>02</APP_ID>
+                                <HIER_ID>0[</HIER_ID>
+                                <NODE_ID>000005</NODE_ID>
+                                <OBJ_ID>000013</OBJ_ID>
+                                <SPRAS>E</SPRAS>
+                                <OBJ_DESC>AUTUMN 1</OBJ_DESC>
+                            </Z1MD_W1RFOBJT>
+                        </Z1MD_W1RFOBJ>
+                        <Z1MD_W1RFOBJ SEGMENT="1">
+                            <OBJ_NAME>30000152</OBJ_NAME>
+                            <CSTFLD01>3021000153</CSTFLD01>
+                            <CSTFLD02>3000010019</CSTFLD02>
+                            <CSTFLD03>N</CSTFLD03>
+                            <Z1MD_W1RFOBJT SEGMENT="1">
+                                <APP_ID>02</APP_ID>
+                                <HIER_ID>0[</HIER_ID>
+                                <NODE_ID>000005</NODE_ID>
+                                <OBJ_ID>000014</OBJ_ID>
+                                <SPRAS>E</SPRAS>
+                                <OBJ_DESC>AUTUMN 2</OBJ_DESC>
+                            </Z1MD_W1RFOBJT>
+                        </Z1MD_W1RFOBJ>
+                        <Z1MD_W1RFOBJ SEGMENT="1">
+                            <OBJ_NAME>30000153</OBJ_NAME>
+                            <CSTFLD01>3021000154</CSTFLD01>
+                            <CSTFLD02>3000010019</CSTFLD02>
+                            <CSTFLD03>N</CSTFLD03>
+                            <Z1MD_W1RFOBJT SEGMENT="1">
+                                <APP_ID>02</APP_ID>
+                                <HIER_ID>0[</HIER_ID>
+                                <NODE_ID>000005</NODE_ID>
+                                <OBJ_ID>000015</OBJ_ID>
+                                <SPRAS>E</SPRAS>
+                                <OBJ_DESC>WINTER 1</OBJ_DESC>
+                            </Z1MD_W1RFOBJT>
+                        </Z1MD_W1RFOBJ>
+                        <Z1MD_W1RFOBJ SEGMENT="1">
+                            <OBJ_NAME>30000154</OBJ_NAME>
+                            <CSTFLD01>3021000155</CSTFLD01>
+                            <CSTFLD02>3000010019</CSTFLD02>
+                            <CSTFLD03>N</CSTFLD03>
+                            <Z1MD_W1RFOBJT SEGMENT="1">
+                                <APP_ID>02</APP_ID>
+                                <HIER_ID>0[</HIER_ID>
+                                <NODE_ID>000005</NODE_ID>
+                                <OBJ_ID>000016</OBJ_ID>
+                                <SPRAS>E</SPRAS>
+                                <OBJ_DESC>WINTER 2</OBJ_DESC>
+                            </Z1MD_W1RFOBJT>
+                        </Z1MD_W1RFOBJ>
+                    </Z1MD_W1RFNOD>
+                    <Z1MD_W1RFNOD SEGMENT="1">
+                        <APP_ID>02</APP_ID>
+                        <HIER_ID>0[</HIER_ID>
+                        <NODE_ID>000006</NODE_ID>
+                        <NODE_LEVEL>02</NODE_LEVEL>
+                        <NODE_NAME>302972</NODE_NAME>
+                        <PARENT_NODE_ID>000001</PARENT_NODE_ID>
+                        <CREATOR>B8301221</CREATOR>
+                        <CREATE_DATE>20161117</CREATE_DATE>
+                        <MODIFIER>B8301221</MODIFIER>
+                        <FLAG_END_NODE>X</FLAG_END_NODE>
+                        <TIMESTAMP>20161117173938</TIMESTAMP>
+                        <VALID_FROM>20161117</VALID_FROM>
+                        <VALID_TO>99991231</VALID_TO>
+                        <Z1MD_W1RFNODT SEGMENT="1">
+                            <APP_ID>02</APP_ID>
+                            <HIER_ID>0[</HIER_ID>
+                            <NODE_ID>000006</NODE_ID>
+                            <SPRAS>E</SPRAS>
+                            <NODE_DESC>SPRING 17</NODE_DESC>
+                        </Z1MD_W1RFNODT>
+                        <Z1MD_W1RFOBJ SEGMENT="1">
+                            <OBJ_NAME>30008726</OBJ_NAME>
+                            <CSTFLD01>3021008739</CSTFLD01>
+                            <CSTFLD02>3000104326</CSTFLD02>
+                            <CSTFLD03>N</CSTFLD03>
+                            <Z1MD_W1RFOBJT SEGMENT="1">
+                                <APP_ID>02</APP_ID>
+                                <HIER_ID>0[</HIER_ID>
+                                <NODE_ID>000006</NODE_ID>
+                                <OBJ_ID>000017</OBJ_ID>
+                                <SPRAS>E</SPRAS>
+                                <OBJ_DESC>ACTIVEWEAR WINDOWS 2017</OBJ_DESC>
+                            </Z1MD_W1RFOBJT>
+                        </Z1MD_W1RFOBJ>
+                        <Z1MD_W1RFOBJ SEGMENT="1">
+                            <OBJ_NAME>30008727</OBJ_NAME>
+                            <CSTFLD01>3021008740</CSTFLD01>
+                            <CSTFLD02>3000104326</CSTFLD02>
+                            <CSTFLD03>N</CSTFLD03>
+                            <Z1MD_W1RFOBJT SEGMENT="1">
+                                <APP_ID>02</APP_ID>
+                                <HIER_ID>0[</HIER_ID>
+                                <NODE_ID>000006</NODE_ID>
+                                <OBJ_ID>000018</OBJ_ID>
+                                <SPRAS>E</SPRAS>
+                                <OBJ_DESC>HONEST WINDOWS 2017</OBJ_DESC>
+                            </Z1MD_W1RFOBJT>
+                        </Z1MD_W1RFOBJ>
+                        <Z1MD_W1RFOBJ SEGMENT="1">
+                            <OBJ_NAME>30008728</OBJ_NAME>
+                            <CSTFLD01>3021008741</CSTFLD01>
+                            <CSTFLD02>3000104326</CSTFLD02>
+                            <CSTFLD03>N</CSTFLD03>
+                            <Z1MD_W1RFOBJT SEGMENT="1">
+                                <APP_ID>02</APP_ID>
+                                <HIER_ID>0[</HIER_ID>
+                                <NODE_ID>000006</NODE_ID>
+                                <OBJ_ID>000019</OBJ_ID>
+                                <SPRAS>E</SPRAS>
+                                <OBJ_DESC>EARTH WINDOWS 2017</OBJ_DESC>
+                            </Z1MD_W1RFOBJT>
+                        </Z1MD_W1RFOBJ>
+                        <Z1MD_W1RFOBJ SEGMENT="1">
+                            <OBJ_NAME>30008848</OBJ_NAME>
+                            <CSTFLD01>3021008861</CSTFLD01>
+                            <CSTFLD02>3000104326</CSTFLD02>
+                            <CSTFLD03>N</CSTFLD03>
+                            <Z1MD_W1RFOBJT SEGMENT="1">
+                                <APP_ID>02</APP_ID>
+                                <HIER_ID>0[</HIER_ID>
+                                <NODE_ID>000006</NODE_ID>
+                                <OBJ_ID>000022</OBJ_ID>
+                                <SPRAS>E</SPRAS>
+                                <OBJ_DESC>MODERN ESSENTIALS</OBJ_DESC>
+                            </Z1MD_W1RFOBJT>
+                        </Z1MD_W1RFOBJ>
+                    </Z1MD_W1RFNOD>
+                    <Z1MD_W1RFNOD SEGMENT="1">
+                        <APP_ID>02</APP_ID>
+                        <HIER_ID>0[</HIER_ID>
+                        <NODE_ID>000008</NODE_ID>
+                        <NODE_LEVEL>02</NODE_LEVEL>
+                        <NODE_NAME>302973</NODE_NAME>
+                        <PARENT_NODE_ID>000001</PARENT_NODE_ID>
+                        <CREATOR>B8301221</CREATOR>
+                        <CREATE_DATE>20161117</CREATE_DATE>
+                        <MODIFIER>B8301221</MODIFIER>
+                        <FLAG_END_NODE>X</FLAG_END_NODE>
+                        <TIMESTAMP>20161117174422</TIMESTAMP>
+                        <VALID_FROM>20161117</VALID_FROM>
+                        <VALID_TO>99991231</VALID_TO>
+                        <Z1MD_W1RFNODT SEGMENT="1">
+                            <APP_ID>02</APP_ID>
+                            <HIER_ID>0[</HIER_ID>
+                            <NODE_ID>000008</NODE_ID>
+                            <SPRAS>E</SPRAS>
+                            <NODE_DESC>SUMMER 17</NODE_DESC>
+                        </Z1MD_W1RFNODT>
+                        <Z1MD_W1RFOBJ SEGMENT="1">
+                            <OBJ_NAME>30008729</OBJ_NAME>
+                            <CSTFLD01>3021008742</CSTFLD01>
+                            <CSTFLD02>3000104327</CSTFLD02>
+                            <CSTFLD03>N</CSTFLD03>
+                            <Z1MD_W1RFOBJT SEGMENT="1">
+                                <APP_ID>02</APP_ID>
+                                <HIER_ID>0[</HIER_ID>
+                                <NODE_ID>000008</NODE_ID>
+                                <OBJ_ID>000020</OBJ_ID>
+                                <SPRAS>E</SPRAS>
+                                <OBJ_DESC>ULTIMATE WINDOWS 2017</OBJ_DESC>
+                            </Z1MD_W1RFOBJT>
+                        </Z1MD_W1RFOBJ>
+                        <Z1MD_W1RFOBJ SEGMENT="1">
+                            <OBJ_NAME>30008730</OBJ_NAME>
+                            <CSTFLD01>3021008743</CSTFLD01>
+                            <CSTFLD02>3000104327</CSTFLD02>
+                            <CSTFLD03>N</CSTFLD03>
+                            <Z1MD_W1RFOBJT SEGMENT="1">
+                                <APP_ID>02</APP_ID>
+                                <HIER_ID>0[</HIER_ID>
+                                <NODE_ID>000008</NODE_ID>
+                                <OBJ_ID>000021</OBJ_ID>
+                                <SPRAS>E</SPRAS>
+                                <OBJ_DESC>OCCASIONWEAR WINDOWS 2017</OBJ_DESC>
+                            </Z1MD_W1RFOBJT>
+                        </Z1MD_W1RFOBJ>
+                        <Z1MD_W1RFOBJ SEGMENT="1">
+                            <OBJ_NAME>30008892</OBJ_NAME>
+                            <CSTFLD01>3021008905</CSTFLD01>
+                            <CSTFLD02>3000104327</CSTFLD02>
+                            <CSTFLD03>N</CSTFLD03>
+                            <Z1MD_W1RFOBJT SEGMENT="1">
+                                <APP_ID>02</APP_ID>
+                                <HIER_ID>0[</HIER_ID>
+                                <NODE_ID>000008</NODE_ID>
+                                <OBJ_ID>000023</OBJ_ID>
+                                <SPRAS>E</SPRAS>
+                                <OBJ_DESC>SUMMER 3 SWIM WINDOWS</OBJ_DESC>
+                            </Z1MD_W1RFOBJT>
+                        </Z1MD_W1RFOBJ>
+                    </Z1MD_W1RFNOD>
+                    <Z1MD_W1RFNOD SEGMENT="1">
+                        <APP_ID>02</APP_ID>
+                        <HIER_ID>0[</HIER_ID>
+                        <NODE_ID>000009</NODE_ID>
+                        <NODE_LEVEL>02</NODE_LEVEL>
+                        <NODE_NAME>303052</NODE_NAME>
+                        <PARENT_NODE_ID>000001</PARENT_NODE_ID>
+                        <CREATOR>B8301221</CREATOR>
+                        <CREATE_DATE>20170717</CREATE_DATE>
+                        <MODIFIER>B8301221</MODIFIER>
+                        <FLAG_END_NODE>X</FLAG_END_NODE>
+                        <TIMESTAMP>20170717113947</TIMESTAMP>
+                        <VALID_FROM>20170717</VALID_FROM>
+                        <VALID_TO>99991231</VALID_TO>
+                        <Z1MD_W1RFNODT SEGMENT="1">
+                            <APP_ID>02</APP_ID>
+                            <HIER_ID>0[</HIER_ID>
+                            <NODE_ID>000009</NODE_ID>
+                            <SPRAS>E</SPRAS>
+                            <NODE_DESC>AUTUMN 17</NODE_DESC>
+                        </Z1MD_W1RFNODT>
+                        <Z1MD_W1RFOBJ SEGMENT="1">
+                            <OBJ_NAME>30009613</OBJ_NAME>
+                            <CSTFLD01>3021009626</CSTFLD01>
+                            <CSTFLD02>3000104406</CSTFLD02>
+                            <CSTFLD03>N</CSTFLD03>
+                            <Z1MD_W1RFOBJT SEGMENT="1">
+                                <APP_ID>02</APP_ID>
+                                <HIER_ID>0[</HIER_ID>
+                                <NODE_ID>000009</NODE_ID>
+                                <OBJ_ID>000024</OBJ_ID>
+                                <SPRAS>E</SPRAS>
+                                <OBJ_DESC>AU17 PH1 DENIM</OBJ_DESC>
+                            </Z1MD_W1RFOBJT>
+                        </Z1MD_W1RFOBJ>
+                    </Z1MD_W1RFNOD>
+                </Z1MD_CABNM>
+            </IDOC>
+            </ns0:ZMDB_NCHRMAS01>
+    </ns0:Payload>
+</ns0:MnSDocument>
