@@ -248,9 +248,8 @@ public class DownstreamIntegrationTest {
 				.get(path + V1 + DETAILS_PATH + "bom/" + BOM_ID)
 				.then()
 				.statusCode(200)
-				.body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCTS_200_SCHEMA_JSON))
-				.body(MATCHER_COUNT_PRODUCTS_FROM_LIST_JSON, greaterThan(0))
-				.body("products[0].boms[0].bomProductId", equalTo(BOM_ID));
+				.body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCTS_LISTINGS_PAGED_200_SCHEMA_JSON))
+				.body(MATCHER_COUNT_PRODUCTS_FROM_LIST_JSON, greaterThan(0));
 	}
 
 	@Test

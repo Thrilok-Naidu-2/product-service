@@ -17,7 +17,7 @@ public interface ProductService {
 
 	ProductWithBom getBomByProductId(final String productId);
 
-	List<Product> getProductsByBomId(final String bomId);
+	Page<ProductListing> getProductsByBomId(final Pageable pageable, final String bomId);
 
 	//List<Product> getProductByProductId(final List<String> productIds);
 

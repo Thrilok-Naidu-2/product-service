@@ -83,12 +83,10 @@ public class ProductServiceImpl implements ProductService {
 	}
 
 	@Override
-	public List<Product> getProductsByBomId(String bomId) {
-		List<Product> productList = productRepository.findByBomId(bomId);
-		if (productList.size() == 0) {
-			throw new NoProductFoundException("No products with bomId " + bomId + " found.");
-		}
-		return productList;
+	public Page<ProductListing> getProductsByBomId(final Pageable pageable, final String bomId) {
+		final Page<Product> productList = productRepository.findByBomId(pageable, bomId);
+		Page<ProductListing> productListing =  productList.map(ProductListing::new);
+		return productListing;
 	}
 
 	public List<Product> getProductByAttribute(final String attribute, final List<String> values) {

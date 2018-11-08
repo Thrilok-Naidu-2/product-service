@@ -326,7 +326,7 @@ public class ProductControllerTest {
 
 	@Test
 	public void shouldGetProductsByBomIdForJson() {
-		when(productService.getProductsByBomId(BOM_ID)).thenReturn(ProductFactory.getProductsList());
+		when(productService.getProductsByBomId(any(Pageable.class), any(String.class))).thenReturn(ProductFactory.getProductList());
 
 		given()
 				.accept(APPLICATION_JSON_VALUE)
@@ -334,7 +334,7 @@ public class ProductControllerTest {
 				.get(PRODUCT_BY_BOM_ID_PATH)
 				.then()
 				.statusCode(SC_OK)
-				.body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCTS_200_SCHEMA_JSON));
+				.body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCTS_LISTING_PAGED_200_SCHEMA_JSON));
 	}
 
 	@Test

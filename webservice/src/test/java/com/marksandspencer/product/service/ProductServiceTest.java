@@ -38,7 +38,6 @@ import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertThat;
 import static org.junit.Assert.assertTrue;
-import static org.junit.Assert.assertEquals;
 import static org.mockito.Matchers.anyList;
 import static org.mockito.Matchers.anyString;
 import static org.mockito.Mockito.atLeastOnce;
@@ -906,22 +905,25 @@ public class ProductServiceTest {
 
 	@Test
 	public void shouldGetProductsByBomId() {
-		when(productRepository.findByBomId(BOM_ID)).thenReturn(ProductFactory.getProductsList());
-		final List<Product>  productList = productService.getProductsByBomId(BOM_ID);
-
-		verify(productRepository, times(1)).findByBomId(anyString());
-		assertNotNull(productList);
-		assertTrue(productList.size() == 2);
-		assertEquals(productList.get(0).getBoms().get(0).getBomProductId(), BOM_ID);
+		final Page<Product> pageProduct = new PageImpl<>(Collections.singletonList(ProductFactory.getProduct()));
+		when(productRepository.findByBomId(defaultPageRequest, BOM_ID)).thenReturn(pageProduct);
+		final Page<ProductListing> productListing = productService.getProductsByBomId(defaultPageRequest, BOM_ID);
+		assertThat(productListing.getTotalElements(), is(1L));
+		assertThat(productListing.getTotalPages(), is(1));
+		assertThat(productListing.getNumberOfElements(), is(1));
+		assertThat(productListing.getContent().size(), is(1));
+		assertThat(productListing.getContent().get(0).getProductId(), is(PRODUCT_ID));
+		assertThat(productListing.getContent().get(0).getProductType(), is(PRODUCT_TYPE));
+		assertThat(productListing.getContent().get(0).getProductDescriptions().get(0).getTextDesc(), is(PRODUCT_DESCRIPTION));
 	}
 
 	@Test
-	public void shouldThrowNoProductFoundExceptionForInvalidBomId() {
-		final List<Product>  products = new ArrayList<>();
-		when(productRepository.findByBomId(BOM_ID)).thenReturn(products);
-		thrown.expect(NoProductFoundException.class);
-		thrown.expectMessage("No products with bomId " + BOM_ID + " found.");
-		final List<Product> productList = productService.getProductsByBomId(BOM_ID);
+	public void shouldGetEmptyContentForInvalidBomId() {
+		final Page<Product> pageProduct = new PageImpl<>(new ArrayList<>());
+		when(productRepository.findByBomId(defaultPageRequest, BOM_ID)).thenReturn(pageProduct);
+		final Page<ProductListing> pagedListing = productService.getProductsByBomId(defaultPageRequest, BOM_ID);
+		assertThat(pagedListing.getTotalElements(), is(0L));
+		assertThat(pagedListing.getContent().isEmpty(), is(true));
 	}
 
 	private void assertGroupsByGroupingWithOptionalFilterMatchGroups() {
