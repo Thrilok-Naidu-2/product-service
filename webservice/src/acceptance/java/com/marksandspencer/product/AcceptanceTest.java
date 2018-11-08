@@ -18,6 +18,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.context.embedded.LocalServerPort;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.mock.mockito.MockBean;
+import org.springframework.data.domain.Pageable;
 import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.TestPropertySource;
@@ -33,6 +34,7 @@ import static org.hamcrest.CoreMatchers.containsString;
 import static org.hamcrest.CoreMatchers.not;
 import static org.hamcrest.core.IsEqual.equalTo;
 import static org.junit.Assert.assertTrue;
+import static org.mockito.Matchers.any;
 import static org.mockito.Matchers.anyList;
 import static org.mockito.Matchers.anyString;
 import static org.mockito.Mockito.times;
@@ -72,9 +74,13 @@ public class AcceptanceTest {
 
 	private final String productId2 = "5678";
 
+	private final String bomId = "000000000020001245";
+
 	private final List<String> productIds =  Arrays.asList(productId, productId2);
 
 	private final String getProductPath = "id/";
+
+	private final String getProductDetailsPath = "details/";
 
 	private final String getProductBomPath = "bom/";
 
@@ -148,6 +154,15 @@ public class AcceptanceTest {
 		verify(mockProductService, times(1)).getBomByProductId(anyString());
 	}
 
+	@Test
+	public void shouldGetProductsByBomId() {
+		final String path = baseUrl + port + productServiceUri + getProductDetailsPath + getProductBomPath + bomId;
+		when(mockProductService.getProductsByBomId(any(Pageable.class), any(String.class))).thenReturn(ProductFactory.getProductList());
+		given().config(relaxedValidationConfig).contentType(ContentType.JSON)
+				.get(path).then().statusCode(HttpStatus.SC_OK)
+				.body("products.listing.content.size()", equalTo(2));
+		verify(mockProductService, times(1)).getProductsByBomId(any(Pageable.class), anyString());
+	}
 
 	@Test
 	public void shouldGetProducts() {

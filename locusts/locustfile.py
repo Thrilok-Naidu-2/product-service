@@ -4,6 +4,7 @@ import common_lib as lib
 
 productIds = []
 barcodes = []
+bomIds = []
 strokeNumbers = []
 productDescriptions = []
 hierarchyLevel8Values = set()
@@ -48,6 +49,10 @@ class WebTests(TaskSet):
             hierarchyLevel8Values.add(parsed_response["hierarchyLevel8"])
         except KeyError:
             pass
+        try:
+            bomIds.append(parsed_response["boms"][0]["bomProductId"])
+        except KeyError:
+            pass
 
     @task(2)
     def bom_by_product_id(self):
@@ -76,6 +81,11 @@ class WebTests(TaskSet):
     @task(12)
     def product_search_name(self):
         lib.get_http_request(self.client, url="/api/products/v1/search", params={"productId": random.choice(productIds)}, name="/api/products/v1/search?productId=[productId]")
+
+    @task(9)
+    def products_by_bom_id(self):
+        if bomIds:
+            lib.get_http_request(self.client, url="/api/products/v1/details/bom/"+ random.choice(bomIds), name="/api/products/v1/details/bom/[id]")
 
 class WebsiteUser(HttpLocust):
     task_set = WebTests

@@ -51,6 +51,12 @@ public class ProductFactory {
 
 	private static final String DEFAULT_LANGUAGE = "EN";
 
+	private static final String DEFAULT_LANGUAGE_FR = "FR";
+
+	private static final String DELIVERY_MODE = "A";
+
+	private static final String UNITS_OF_VOLUME = "MQ";
+
 	/**
 	 * Create a mock list of products.
 	 *
@@ -82,7 +88,7 @@ public class ProductFactory {
 		final ProductDescription description_two = new ProductDescription();
 		description_two.setTextDesc("Suave blue trousers");
 		description_two.setTextDescType(ProductEnums.TextDescType.LONG);
-		description_two.setTextLanguage("FR");
+		description_two.setTextLanguage(DEFAULT_LANGUAGE_FR);
 		final List<ProductDescription> descriptionList_two = new ArrayList<>();
 		descriptionList_two.add(description_two);
 		list_two.setProductDescriptions(descriptionList_two);
@@ -129,7 +135,7 @@ public class ProductFactory {
 		final ProductDescription description_two = new ProductDescription();
 		description_two.setTextDesc("Suave blue trousers");
 		description_two.setTextDescType(ProductEnums.TextDescType.LONG);
-		description_two.setTextLanguage("FR");
+		description_two.setTextLanguage(DEFAULT_LANGUAGE_FR);
 		final List<ProductDescription> descriptionList_two = new ArrayList<>();
 		descriptionList_two.add(description_two);
 		list_two.setProductDescriptions(descriptionList_two);
@@ -242,7 +248,7 @@ public class ProductFactory {
 		final ProductDescription description_2 = new ProductDescription();
 		description_2.setTextDescType(ProductEnums.TextDescType.TILL);
 		description_2.setTextDesc("Fashion");
-		description_2.setTextLanguage("FR");
+		description_2.setTextLanguage(DEFAULT_LANGUAGE_FR);
 		final List<ProductDescription> descriptionList_1 = new ArrayList<>();
 		descriptionList_1.add(description_1);
 		descriptionList_1.add(description_2);
@@ -281,7 +287,7 @@ public class ProductFactory {
 		productLife.setPeriodIndicator(ProductEnums.PeriodIndicatorEnum.M);
 		product.setProductLife(productLife);
 		final DeliveryData deliveryData = new DeliveryData();
-		deliveryData.setDeliveryMethod("A");
+		deliveryData.setDeliveryMethod(DELIVERY_MODE);
 
 		deliveryData.setDelMethDesc(DeliveryMethodEnums.DeliveryType.AMBIENT);
 		deliveryData.setFutureDeliveryMethod("A");
@@ -290,6 +296,13 @@ public class ProductFactory {
 		deliveryData.setFutDelMethDate(LocalDate.of(2016, Month.SEPTEMBER, 27));
 
 		//product.setDeliveryData(deliveryData);
+		final List<BillOfMaterial> boms = new ArrayList<>();
+		BillOfMaterial bom = new  BillOfMaterial();
+		bom.setBomProductId("000000000020001245");
+		bom.setQuantity(1.0);
+		bom.setUnitQuantity(BomUnitQuantityEnum.POR);
+		boms.add(bom);
+		product.setBoms(boms);
 		final List<Product.DemandPlanning> demandPlanningList = new ArrayList<>(1);
 		Product.DemandPlanning demandPlanning = new Product.DemandPlanning();
 		demandPlanning.setCountry("IE");
@@ -379,14 +392,69 @@ public class ProductFactory {
 		version.setGrossWeight("5.00");
 		version.setUnitNetWeight(55);
 		version.setDrainedWeight(33);
+		version.setRepStartDate(LocalDate.parse("2033-09-27"));
+		version.setRepEndDate(LocalDate.parse("2099-09-27"));
 		version.setUnitsOfWeight("KGM");
 		version.setVolume("73728000.00");
-		version.setUnitsOfVolume("MMQ");
+		version.setUnitsOfVolume(UNITS_OF_VOLUME);
 		Version.ComparativePricing comparativePricing = new Version.ComparativePricing();
 		comparativePricing.setUnitsOfComparison("MMQ");
 		comparativePricing.setValue(Double.valueOf(33));
 		version.setComparativePricing(comparativePricing);
 		return version;
+	}
+
+	public static List<Version> getMultipleVersion() {
+		final Version.Barcodes barcodes = new Version.Barcodes();
+		List<Version> versions = new ArrayList<Version>();
+		barcodes.setUpc(Arrays.asList("06478639"));
+		barcodes.setEan13(Arrays.asList("4445615533451"));
+		barcodes.setEan8(Arrays.asList("12345678"));
+		barcodes.setShortCode(Arrays.asList("123"));
+
+		Version version = new Version();
+		version.setBarcodes(barcodes);
+		version.setDepth("360.00");
+		version.setHeight("220.00");
+		version.setWidth("640.00");
+		version.setUnitsOfDimension("mm");
+		version.setGrossWeight("5.00");
+		version.setUnitNetWeight(55);
+		version.setDrainedWeight(33);
+		version.setRepStartDate(LocalDate.parse("2033-09-27"));
+		version.setRepEndDate(LocalDate.parse("2099-09-27"));
+		version.setVersion(Integer.parseInt("20330927"));
+		version.setUnitsOfWeight("KGM");
+		version.setVolume("73728000.00");
+		version.setUnitsOfVolume(UNITS_OF_VOLUME);
+		Version.ComparativePricing comparativePricing = new Version.ComparativePricing();
+		comparativePricing.setUnitsOfComparison("MMQ");
+		comparativePricing.setValue(Double.valueOf(33));
+		version.setComparativePricing(comparativePricing);
+
+		versions.add(version);
+
+		version = new Version();
+		version.setBarcodes(barcodes);
+		version.setVersion(1);
+		version.setDepth("360.00");
+		version.setHeight("220.00");
+		version.setWidth("640.00");
+		version.setUnitsOfDimension("mm");
+		version.setGrossWeight("5.00");
+		version.setUnitNetWeight(57);
+		version.setDrainedWeight(37);
+		version.setRepStartDate(LocalDate.parse("2034-09-27"));
+		version.setRepEndDate(LocalDate.parse("2099-09-27"));
+		version.setUnitsOfWeight("KGM");
+		version.setVolume("73728000.00");
+		version.setUnitsOfVolume(UNITS_OF_VOLUME);
+		comparativePricing = new Version.ComparativePricing();
+		comparativePricing.setUnitsOfComparison("MMQ");
+		comparativePricing.setValue(Double.valueOf(33));
+		version.setComparativePricing(comparativePricing);
+		versions.add(version);
+		return versions;
 	}
 
     private static void setProductTax(Product product) {
@@ -504,7 +572,7 @@ public class ProductFactory {
 
 	private static DeliveryData getDeliveryData() {
 		final DeliveryData deliveryData = new DeliveryData();
-		deliveryData.setDeliveryMethod("A");
+		deliveryData.setDeliveryMethod(DELIVERY_MODE);
 		deliveryData.setDelMethDesc(DeliveryMethodEnums.DeliveryType.AMBIENT);
 		deliveryData.setFutureDeliveryMethod("A");
 		deliveryData.setFutDelMethDesc(DeliveryMethodEnums.FutureDeliveryType.AMBIENT);

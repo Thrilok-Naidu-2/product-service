@@ -58,6 +58,8 @@ public class ProductControllerTest {
 
 	private static final String PRODUCT_ID = BARCODE_1;
 
+	private static final String BOM_ID = "000000000020001245";
+
 	private static final String PRODUCT_SERVICE_PATH = "/api/products/v1/";
 
 	private static final String PRODUCT_SERVICE_PATH_BOM = "/api/products/v1/bom/";
@@ -75,6 +77,8 @@ public class ProductControllerTest {
 	private static final String SEARCH_PATH = PRODUCT_SERVICE_PATH + "search";
 
 	private static final String DETAILS_PATH = PRODUCT_SERVICE_PATH + "details";
+
+	private static final String PRODUCT_BY_BOM_ID_PATH = DETAILS_PATH + "/bom/" + BOM_ID;
 
     public static final String DETAILS_HIERARCHYLEVEL8_VALUES_PATH = DETAILS_PATH + "/hierarchyLevel8Values";
 
@@ -318,6 +322,19 @@ public class ProductControllerTest {
 				.then()
 				.statusCode(SC_OK)
 				.body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCT_BOM_200_SCHEMA_JSON));
+	}
+
+	@Test
+	public void shouldGetProductsByBomIdForJson() {
+		when(productService.getProductsByBomId(any(Pageable.class), any(String.class))).thenReturn(ProductFactory.getProductList());
+
+		given()
+				.accept(APPLICATION_JSON_VALUE)
+				.when()
+				.get(PRODUCT_BY_BOM_ID_PATH)
+				.then()
+				.statusCode(SC_OK)
+				.body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCTS_LISTING_PAGED_200_SCHEMA_JSON));
 	}
 
 	@Test

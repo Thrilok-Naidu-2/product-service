@@ -82,6 +82,13 @@ public class ProductServiceImpl implements ProductService {
 		return product;
 	}
 
+	@Override
+	public Page<ProductListing> getProductsByBomId(final Pageable pageable, final String bomId) {
+		final Page<Product> productList = productRepository.findByBomId(pageable, bomId);
+		Page<ProductListing> productListing =  productList.map(ProductListing::new);
+		return productListing;
+	}
+
 	public List<Product> getProductByAttribute(final String attribute, final List<String> values) {
 		return productRepository.findByAttributeIn(attribute, values);
 	}

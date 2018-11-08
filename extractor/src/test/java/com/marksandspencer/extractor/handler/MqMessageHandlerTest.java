@@ -5,6 +5,7 @@ import com.marksandspencer.extractor.domain.persistence.referencedata.ColourGrou
 import com.marksandspencer.extractor.domain.persistence.referencedata.ReferenceDataType;
 import com.marksandspencer.extractor.parser.referencedata.I0022MessageUtils;
 import com.marksandspencer.extractor.repository.referencedata.ColourRepository;
+import com.marksandspencer.extractor.repository.referencedata.FlexibleAttributeRepository;
 import com.marksandspencer.extractor.repository.referencedata.PrimarySizeRepository;
 import com.marksandspencer.extractor.repository.referencedata.SecondarySizeRepository;
 import org.junit.Before;
@@ -17,11 +18,10 @@ import java.time.Instant;
 
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
-import static org.junit.Assert.assertNull;
-import static org.mockito.Mockito.when;
+import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
-import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.when;
 
 
 @RunWith(MockitoJUnitRunner.class)
@@ -40,6 +40,9 @@ public class MqMessageHandlerTest {
     private SecondarySizeRepository secondarySizeRepository;
 
     @Mock
+    private FlexibleAttributeRepository flexibleAttributeRepository;
+
+    @Mock
     private I0022Message i0022Message;
 
     private MqMessageHandler mqMessageHandler;
@@ -50,7 +53,7 @@ public class MqMessageHandlerTest {
 
     @Before
     public void setup() {
-        mqMessageHandler = new MqMessageHandler(i0022MessageUtils, colourRepository, primarySizeRepository, secondarySizeRepository);
+        mqMessageHandler = new MqMessageHandler(i0022MessageUtils, colourRepository, primarySizeRepository, secondarySizeRepository, flexibleAttributeRepository);
     }
 
     @Test
@@ -109,9 +112,10 @@ public class MqMessageHandlerTest {
     }
 
     @Test
-    public void shouldReturnNullForFlexibleAttribute() {
+    public void shouldChooseFlexibleAttributeRepository() {
         when(i0022MessageUtils.getReferenceDataType(i0022Message)).thenReturn(ReferenceDataType.FLEXIBLE_ATTRIBUTE);
-        assertNull(mqMessageHandler.getDatabaseRecord(i0022Message));
+        mqMessageHandler.getDatabaseRecord(i0022Message);
+        verify(flexibleAttributeRepository, times(1)).findTopByOrderByLastUpdated();
     }
 
     @Test(expected = Exception.class)

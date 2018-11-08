@@ -30,6 +30,9 @@ public interface ProductRepository extends MongoRepository<Product, String>, Pro
 
 	ProductWithBom findBomByProductId(String productId);
 
+	@Query(value = "{boms: {$ne : null}, boms.bomProductId : {$eq : ?0}}")
+	Page<Product> findByBomId(Pageable pageable, String bomId);
+
 	@Query("{?0:{$in:?1}}")
 	List<Product> findByAttributeIn(String attribute, List<String> values);
 

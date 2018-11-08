@@ -40,6 +40,6 @@
     }
   },
   "required": [
-    "strokeNumber"
+    "colourCode"
   ]
 }
