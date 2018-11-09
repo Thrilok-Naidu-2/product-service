@@ -706,8 +706,7 @@ public class I0016UpdateParser {
             final boolean isZ102Present = checkIsZ102Present(article);
             article.getFoodsUnitWeight().stream().forEach(foodsUnitWeight -> {
                 if (foodsUnitWeight.getSite().equals("Z102")) {
-                    final boolean isVersionPresent = checkVersionExist(versions, foodsUnitWeight.getStartDate());
-                    if (isVersionPresent) {
+                    if (!checkVersionExistForStartDate(versions, foodsUnitWeight.getStartDate())) {
                         Version versionCopy = new Version();
                         try {
                             versionCopy = (Version) version.clone();
@@ -720,6 +719,8 @@ public class I0016UpdateParser {
                         versionCopy.setRepStartDate(formatDate(foodsUnitWeight.getStartDate()));
                         versionCopy.setRepEndDate(formatDate(foodsUnitWeight.getEndDate()));
                         versions.add(versionCopy);
+                    } else {
+                        logger.warn("Product which has duplicate startdate for site Z102 is" + " " + article.getArticleNo());
                     }
 
 
@@ -745,14 +746,11 @@ public class I0016UpdateParser {
                .isPresent();
     }
 
-    private boolean checkVersionExist(List<Version> versions, String startDate) {
+    private boolean checkVersionExistForStartDate(List<Version> versions, String startDate) {
 
-        if (versions.size() == 0) {
-            return true;
-        }
-        return versions
+        return versions.size() > 0 && versions
                 .stream()
-                .filter(version -> !version.getVersion().equals(Integer.parseInt(startDate)))
+                .filter(version -> version.getVersion().equals(Integer.parseInt(startDate)))
                 .findFirst()
                 .isPresent();
 
