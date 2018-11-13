@@ -244,19 +244,19 @@ public class Version implements Cloneable {
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     public static class Barcodes {
 
-        @Indexed(name = "shortCode_1")
+        @Indexed(name = "shortCode_1", background = true)
         @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
         private List<String> shortCode;
 
-        @Indexed(name = "ean13_1")
+        @Indexed(name = "ean13_1", background = true)
         @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
         private List<String> ean13;
 
-        @Indexed(name = "ean8_1")
+        @Indexed(name = "ean8_1", background = true)
         @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
         private List<String> ean8;
 
-        @Indexed(name = "upc_1")
+        @Indexed(name = "upc_1", background = true)
         @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
         private List<String> upc;
 
