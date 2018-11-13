@@ -110,7 +110,7 @@
       ],
       "version": [
         {
-          "version": 1,
+          "version": 20120320,
           "depth": "360.00",
           "height": "220.00",
           "width": "640.00",
@@ -135,7 +135,7 @@
           }
         },
         {
-          "version": 2,
+          "version": 20110320,
           "depth": "460.00",
           "height": "320.00",
           "width": "740.00",
@@ -399,7 +399,7 @@
       },
       "version": [
         {
-          "version": 1,
+          "version": 20130320,
           "depth": "360.00",
           "height": "220.00",
           "width": "640.00",
@@ -424,7 +424,7 @@
           }
         },
         {
-          "version": 2,
+          "version": 20130321,
           "depth": "460.00",
           "height": "320.00",
           "width": "740.00",
@@ -434,7 +434,7 @@
           "grossWeight": "0.00",
           "unitNetWeight": 65,
           "drainedWeight": 43,
-          "repStartDate": "2013-03-20",
+          "repStartDate": "2013-03-21",
           "repEndDate": "9999-12-03",
           "unitsOfWeight": "KGM",
           "barcodes": {

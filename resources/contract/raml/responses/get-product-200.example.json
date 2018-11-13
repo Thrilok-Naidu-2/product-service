@@ -108,7 +108,7 @@
   ],
   "version": [
     {
-      "version": 1,
+      "version": 20150320,
       "depth": "360.00",
       "height": "220.00",
       "width": "640.00",
@@ -133,7 +133,7 @@
       }
     },
     {
-      "version": 2,
+      "version": 20100320,
       "depth": "460.00",
       "height": "320.00",
       "width": "740.00",
