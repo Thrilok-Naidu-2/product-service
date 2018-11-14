@@ -1,10 +1,10 @@
 {
 	"$schema": "http://json-schema.org/draft-04/schema#",
-	"description": "This is the basic product. It contains only strategic attributes, however as service and domain definitions mature this may become an assembled contract of multiple smaller services",
+	"description": "This is the rolled up products to a higher group level. In C&H eventually the products should come from PLM, with a few SAP additions. At this stage however products of status < 03 come from PLM, and the rest from SAP as I0568 stops sending update after status 2 (approved)",
 	"type": "object",
 	"properties": {
 		"productGroupId": {
-			"description": "A roll-up of products into a merchandising groups (e.g. all sizes of same colour, generic article). For C&H this is from I0568 ArticleHeader/Article/ArticleNo, where ArticleCategory == \"01\" (generic) OR \"00\" (single)",
+			"description": "A roll-up of products into a merchandising groups (e.g. all sizes of same colour, generic article). For C&H this is from Mapping I0016/ArticleHeader/Article/ArticleNo where exists, or where in PLM I0568 ArticleHeader/Article/ArticleNo, where ArticleCategory == \"01\" (generic) OR \"00\" (single)",
 			"type": "string",
 			"maxLength": 15
 		},
@@ -14,7 +14,7 @@
 			"maxLength": 18
 		},
 		"category": {
-			"description": "More than likely only 01 and 00, but could be sales sets later. C&H Mapping I0568 ArticleHeader/Article/ArticleCategory and map code to enumerated list for productGroupId",
+			"description": "More than likely only 01 and 00, but could be sales sets later. C&H I0016/ArticleHeader/Article/ArticleCategory, or where in PLM Mapping I0568 ArticleHeader/Article/ArticleCategory and map code to enumerated list for productGroupId",
 			"type": "string",
 			"enum": [
 				"NotDefined",
@@ -23,7 +23,7 @@
 			]
 		},
 		"type": {
-			"description": "This defines whether the article is perishable etc. C&H Mapping I0568 ArticleHeader/ArticleType and map code to enumerated list for productGroupId",
+			"description": "This defines whether the article is perishable etc. C&H Mapping Mapping I0016/ArticleHeader/ArticleType, or where in PLM I0568 ArticleHeader/ArticleType and map code to enumerated list for productGroupId",
 			"type": "string",
 			"enum": [
 				"Fashion",
@@ -65,11 +65,11 @@
 			"type": "object",
 			"properties": {
 				"product": {
-					"description": "Defines link to product hierarchy node always level 8. Mapping C&H I0568 ArticleHeader/Article/HierarchyLevel/HierarchyNode",
+					"description": "Defines link to product hierarchy node always level 8. Mapping C&H I0016/ArticleHeader/Article/HierarchyLevel/HierarchyNode where HierarchyID = MS and HierarchyLevel = 8, or where in PLM I0568 ArticleHeader/Article/HierarchyLevel/HierarchyNode",
 					"type": "string"
 				},
 				"merchandising": {
-					"description": "Defines link to merchandising hierarchy node.  C&H Mapping I0568 ArticleHeader/MerchandiseCat",
+					"description": "Defines link to merchandising hierarchy node.  C&H Mapping I0016/ArticleHeader/MerchandiseCat, or where in PLM I0568 ArticleHeader/MerchandiseCat",
 					"type": "string"
 				}
 			},
@@ -85,7 +85,7 @@
 				"type": "object",
 				"properties": {
 					"type": {
-						"description": "Description of text type - definition based on field used",
+						"description": "defines the description interms of description types and language. When using SAP data LONG description is from segment I0016/ArticleHeader/Article/ArticleDescription; TILL is from I0016/ArticleHeader/Article/UoM/UoMArtText where TextT ID = 02. When using PLM I0568 Description of text type - definition based on field used",
 						"type": "string",
 						"enum": [
 							"Long",
@@ -94,12 +94,12 @@
 						]
 					},
 					"description": {
-						"description": "For C&H mapping long desciption I0568 ArticleHeader/Article/AdditionalDescription/AdditionalArtDesc; short description ArticleHeader/Article/ArticleDescription/ArticleDesc",
+						"description": "For C&H mapping from SAP use above description mapping. For PLM, long desciption I0568 ArticleHeader/Article/AdditionalDescription/AdditionalArtDesc; short description ArticleHeader/Article/ArticleDescription/ArticleDesc",
 						"type": "string",
 						"maxLength": 500
 					},
 					"language": {
-						"description": "Language ISO used for Communication or Description. Mapping LangKeyISO",
+						"description": "Language ISO used for Communication or Description. Mapping LangKeyISO from segment defined in I0016",
 						"type": "string",
 						"minLength": 2,
 						"maxLength": 2,
@@ -128,11 +128,11 @@
 			"maxLength": 5
 		},
 		"primarySizeRange": {
-			"description": "This is the primary size range group of the product group. Mapping for C&H I0568 ArticleHeader/Article/PrimSizeRange  for productGroupId",
+			"description": "This is the primary size range group of the product group.  C&H I0016/ArticleHeader/Article/PrimSizeRange, or where in PLM Mapping  I0568 ArticleHeader/Article/PrimSizeRange  for productGroupId",
 			"type": "string"
 		},
 		"secondarySizeRange": {
-			"description": "This is the secondary size range group of the product group. Mapping for C&H I0568 ArticleHeader/Article/SecSizeRange  for productGroupId",
+			"description": "This is the secondary size range group of the product group. C&H I0016/ArticleHeader/Article/SecSizeRange, or where in PLM Mapping I0568 ArticleHeader/Article/SecSizeRange  for productGroupId",
 			"type": "string"
 		},
 		"madeForOutlet": {
@@ -155,7 +155,7 @@
 						"default": "MandS"
 					},
 					"code": {
-						"description": "Colour code Id. For C&H I0568 ArticleHeader/Article/ColourCode",
+						"description": "Colour code Id. For C&H C&H I0016/ArticleHeader/Article/ColourCode, or where in PLM Mapping I0568 ArticleHeader/Article/ColourCode",
 						"type": "string",
 						"maxLength": 18
 					},
@@ -195,7 +195,7 @@
 			}
 		},
 		"transitMode": {
-			"description": "This is time dependant in the source application (PLM), and therefore only the latest view at the time I0568 is generated is kept - possible gap with PLM, but accepted by business - as only vital when PO is raised and expected to be stable. For C&H mapping is I0568 ArticleHeader/Article/DateDrivenData/DateDrivenFieldValue, where DateDrivenFieldName == \"TransitMode\" . Z001 is Boxed, Z002 is Hanging, Z003 is Frgt Box-Strd Hanging, Z004 is Strd Box-Disp Hanging, Z005 is Foods\r\n. If field not present it is dropped.",
+			"description": "This is time dependant in the source application (PLM), and therefore only the latest view at the time I0568 is generated is kept - possible gap with PLM, but accepted by business - as only vital when PO is raised and expected to be stable. C&H I0016/ArticleHeader/Article/TransportationGroup, or where in PLM  mapping is I0568 ArticleHeader/Article/DateDrivenData/DateDrivenFieldValue, where DateDrivenFieldName == \"TransitMode\" . Z001 is Boxed, Z002 is Hanging, Z003 is Frgt Box-Strd Hanging, Z004 is Strd Box-Disp Hanging, Z005 is Foods\r\n. If field not present it is dropped.",
 			"type": "string",
 			"enum": [
 				"Boxed",
@@ -207,13 +207,13 @@
 			]
 		},
 		"season": {
-			"description": "Indication of the season, in which the trade item is available  for productGroupId",
+			"description": "Indication of the season, in which the trade item is available  for productGroupId. ",
 			"type": "array",
 			"items": {
 				"type": "object",
 				"properties": {
 					"season": {
-						"description": "identifies the season in the C&H Merchandising Planning calendar. Mapping  for C&H is I0568 ArticleHeader/Article/Season/Season",
+						"description": "identifies the season in the C&H Merchandising Planning calendar. C&H I0016/ArticleHeader/Article/Season use first 2 digits SP=Spring, AU=Autumn, or where in PLM  mapping  for C&H is I0568 ArticleHeader/Article/Season/Season",
 						"type": "string",
 						"enum": [
 							"Spring",
@@ -224,12 +224,12 @@
 						]
 					},
 					"year": {
-						"description": "The planning year (or contract year). Also used for vintage year of product. For C&H mapping is I0568 ArticleHeader/Article/Season/SeasonYear",
+						"description": "The planning year (or contract year). Also used for vintage year of product. C&H I0016/ArticleHeader/Article/SeasonYear, or where in PLM  mapping is I0568 ArticleHeader/Article/Season/SeasonYear",
 						"type": "integer",
 						"maxLength": 4
 					},
 					"reprocessingComplexity": {
-						"description": "does the product need extra processing in the DC - labelling, pricing etc For C&H mapping is I0568 ArticleHeader/Article/Season/SeasonalData/SeasonalDataFieldValue, where SeasonalDataFieldName == \"ReprocessingComplexity\". H = \tHANDLING\r\nL = LOW\r\nM = MEDIUM\r\nN = NO COMPLEXITY\r\n dropped if null.",
+						"description": "does the product need extra processing in the DC - labelling, pricing etc C&H I0016/ArticleHeader/Article/SeasonalData/SeasonalDataFieldValue - where SeasonalDataFieldName = 'ZZREPROCESS_IND', or where in PLM  mapping is I0568 ArticleHeader/Article/Season/SeasonalData/SeasonalDataFieldValue, where SeasonalDataFieldName == \"ReprocessingComplexity\". H = \tHANDLING\r\nL = LOW\r\nM = MEDIUM\r\nN = NO COMPLEXITY\r\n dropped if null.",
 						"type": "string",
 						"maxLength": 4,
 						"enum": [
@@ -254,11 +254,11 @@
 						"type": "boolean"
 					},
 					"buyingRatio": {
-						"description": "code that links to the size ratios in which the buyer will order the sizes when buying the product. For C&H mapping is I0568 ArticleHeader/Article/Season/SeasonalData/SeasonalDataFieldValue, where SeasonalDataFieldName == \"BuyingRatio\" .  If field not present it is dropped.",
+						"description": "code that links to the size ratios in which the buyer will order the sizes when buying the product. C&H I0016/ArticleHeader/Article/SeasonalData/SeasonalDataFieldValue - where SeasonalDataFieldName = 'ZZBUY_RATIO', or where in PLM mapping is I0568 ArticleHeader/Article/Season/SeasonalData/SeasonalDataFieldValue, where SeasonalDataFieldName == \"BuyingRatio\" .  If field not present it is dropped.",
 						"type": "string"
 					},
 					"sellingPriceStructure": {
-						"description": "Price band category. For C&H mapping is I0568 ArticleHeader/Article/Season/SeasonalData/SeasonalDataFieldValue, where SeasonalDataFieldName == \"SellingPriceStructure\" .Z1 is Good, Z2 is\t Better, Z3 is Best. If field not present it is dropped.",
+						"description": "Price band category. For C&H mapping I0016/ArticleHeader/Article/PriceBandCat for PLM is I0568 ArticleHeader/Article/Season/SeasonalData/SeasonalDataFieldValue, where SeasonalDataFieldName == \"SellingPriceStructure\" .Z1 is Good, Z2 is\t Better, Z3 is Best. If field not present it is dropped.",
 						"type": "string",
 						"enum": [
 							"Good",
@@ -268,7 +268,7 @@
 						]
 					},
 					"coreNewness": {
-						"description": "Classification about type of product. For C&H mapping is I0568 ArticleHeader/Article/Season/SeasonalData/SeasonalDataFieldValue, where SeasonalDataFieldName == \"CoreNewness\" .  If field not present it is dropped. The value needs to be mapped to a list of enumerated values. 03\tCORE ESSENTIALS\r\n04\tOTB TRADE\r\n05\tSEASONAL CORE\r\n06\tNEWNESS",
+						"description": "Classification about type of product. For C&H mapping I0016/ArticleHeader/Article/CoreNewness, for PLM is I0568 ArticleHeader/Article/Season/SeasonalData/SeasonalDataFieldValue, where SeasonalDataFieldName == \"CoreNewness\" .  If field not present it is dropped. The value needs to be mapped to a list of enumerated values. 03\tCORE ESSENTIALS\r\n04\tOTB TRADE\r\n05\tSEASONAL CORE\r\n06\tNEWNESS",
 						"type": "string",
 						"enum": [
 							"Core Essentials",
@@ -290,9 +290,30 @@
 									"maxLength": 10
 								},
 								"factoryId": {
-									"description": "Used in the supplier has multiple factories that could deliver the product. if there is no factory provided populate with the supplierId. For C&H I0568 ArticleHeader/Article/Vendor/Factory",
+									"description": "Used in the supplier has multiple factories that could deliver the product. if there is no factory provided populate with the supplierId.",
 									"type": "string",
 									"maxLength": 10
+								},
+								"factories": {
+									"type": "array",
+									"items": {
+										"type": "object",
+										"properties": {
+											"factoryID": {
+												"description": "Used in the supplier has multiple factories that could deliver the product. Mapping  I0016/ArticleHeader/Article/Vendor/Factory, if no factory field present under vendor segment use I0016/ArticleHeader/Article/Vendor/VendorNo, for PM mapping is ArticleHeader/Article/Vendor/Factory",
+												"type": "string",
+												"maxLength": 10
+											},
+											"primaryFactory": {
+												"description": "Defines the primary supplier and factory. Mapping  I0016/ArticleHeader/Article/Vendor/RegVendorFlag. True if value is 'X' or'x' else false",
+												"type": "boolean"
+											}
+										},
+										"required": [
+											"factoryID",
+											"primaryFactory"
+										]
+									}
 								},
 								"countryOfOrigin": {
 									"description": "Country where the factory is, and hence the country of origin of the product. ISO2 code. For C&H I0568 ArticleHeader/Article/Vendor/CountryOfOrigin. If null populate with ND and log.",
@@ -381,6 +402,7 @@
 					}
 				},
 				"required": [
+					"season",
 					"year",
 					"flowLineInd"
 				]
@@ -437,11 +459,11 @@
 			"type": "object",
 			"properties": {
 				"productId": {
-					"description": "variantId, which is a product. In I0568 If (ns0:Payload/ns0:ArticleHeader/Article/ArticleCategory == \"02\")\r\n\r\nthen\r\n\r\nproductVariants/variantId= ns0:Payload/ns0:ArticleHeader/Article/ArticleNo",
+					"description": "variantId, which is a product. In I0568 If (ns0:Payload/ns0:ArticleHeader/Article/ArticleCategory == \"02\")\r\n\r\nthen\r\n\r\nproductVariants/variantId= ns0:Payload/ns0:ArticleHeader/Article/ArticleNo. For I0016 it is the variant articles (products) listed under the same I0016/ArticleHeader with the ParentArticleNo = ProductGroupID",
 					"type": "string"
 				},
 				"primarySizeIndex": {
-					"description": "This is the index within the range.  Mapping for C&H from I0568 ArticleHeader/Article/PrimSizeIndex",
+					"description": "This is the index within the range.  C&H I0016/ArticleHeader/Article/PrimSizeIndex, or where in PLM I0568 ArticleHeader/Article/PrimSizeIndex",
 					"type": "string"
 				},
 				"primarySizeDesc": {
@@ -453,7 +475,7 @@
 					"type": "string"
 				},
 				"secondarySizeIndex": {
-					"description": "This is the index within the range.  Mapping for C&H from I0568 ArticleHeader/Article/SecSizeIndex",
+					"description": "This is the index within the range.  C&H I0016/ArticleHeader/Article/SecSizeIndex, or where in PLM I0568 ArticleHeader/Article/SecSizeIndex",
 					"type": "string"
 				},
 				"secondarySizeDesc": {
@@ -472,7 +494,7 @@
 			]
 		},
 		"baseTradeItemFormat": {
-			"description": "Only EA or KGM allowed. Defines the base units of the product. If getting the productGrpId from I0568 set to EA",
+			"description": "Only EA or KGM allowed. Defines the base units of the product. If getting the productGrpId from I0568 set to EA, for SAP Mapping I0016/ArticleHeader/Article/BaseUoM",
 			"type": "string",
 			"enum": [
 				"EA",
@@ -482,7 +504,7 @@
 			]
 		},
 		"assortmentListType": {
-			"description": "Defines whether the article is foods, ClothingAndHome or out;et. If getting the productGrpId from I0568 and madeForOutlet not set then C&H, if Id from I0568 and madeForOutlet is set then Outlet, else food ",
+			"description": "Defines whether the article is foods, ClothingAndHome or out;et. If getting the productGrpId from I0568 and madeForOutlet not set then C&H, if Id from I0568 and madeForOutlet is set then Outlet, else food. When using SAP - Mapping I0016/ArticleHeader/AssortmentListType. A = ClothingAndHome, B=Food, C=Outlet",
 			"type": "string",
 			"enum": [
 				"ClothingAndHome",
