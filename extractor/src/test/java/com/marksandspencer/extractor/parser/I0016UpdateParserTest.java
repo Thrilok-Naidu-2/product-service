@@ -1154,29 +1154,12 @@ public class I0016UpdateParserTest {
 		sapMessage.getPayload().getArticleHeader().getArticles().get(0).setArticleDescription(articleDescriptions);
 		sapMessage.getPayload().getArticleHeader().getArticles().get(0).setUomList(uomList);
 
-		final I0016Message.FoodsUnitWeight foodsUnitWeight = new I0016Message.FoodsUnitWeight();
-		foodsUnitWeight.setPackNetContent("12");
-		foodsUnitWeight.setUnitNetWeight(TWO_AS_STRING);
-		foodsUnitWeight.setSite(SITE);
-		foodsUnitWeight.setStartDate(START_DATE);
-		foodsUnitWeight.setEndDate(END_DATE);
-
-		final I0016Message.FoodsUnitWeight foodsUnitWeight1 = new I0016Message.FoodsUnitWeight();
-		foodsUnitWeight1.setPackNetContent("13");
-		foodsUnitWeight1.setUnitNetWeight(TWO_AS_STRING);
-		foodsUnitWeight1.setSite(SITE);
-		foodsUnitWeight1.setStartDate(START_DATE1);
-		foodsUnitWeight1.setEndDate(END_DATE);
-
 		List<I0016Message.FoodsUnitWeight> foodsUnitWeights = new ArrayList<I0016Message.FoodsUnitWeight>();
-		foodsUnitWeights.add(foodsUnitWeight);
-		foodsUnitWeights.add(foodsUnitWeight1);
-
+		setFoodUnitList(foodsUnitWeights);
 
 		sapMessage.getPayload().getArticleHeader().getArticles().get(0).setFoodsUnitWeight(foodsUnitWeights);
 		sapMessage.getPayload().getArticleHeader().getArticles().get(0).setCompPriceUnit(ONE_AS_STRING);
 		sapMessage.getPayload().getArticleHeader().getArticles().get(0).setContentUnitISO(CONTENT_UNIT);
-
 
 		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
 
@@ -1216,26 +1199,10 @@ public class I0016UpdateParserTest {
 		sapMessage.getPayload().getArticleHeader().getArticles().get(0).setArticleDescription(articleDescriptions);
 		sapMessage.getPayload().getArticleHeader().getArticles().get(0).setUomList(uomList);
 
-		final I0016Message.FoodsUnitWeight foodsUnitWeight = new I0016Message.FoodsUnitWeight();
-		foodsUnitWeight.setPackNetContent("12");
-		foodsUnitWeight.setUnitNetWeight(TWO_AS_STRING);
-		foodsUnitWeight.setSite("Z106");
-		foodsUnitWeight.setStartDate(START_DATE);
-		foodsUnitWeight.setEndDate(END_DATE);
-
-		final I0016Message.FoodsUnitWeight foodsUnitWeight1 = new I0016Message.FoodsUnitWeight();
-		foodsUnitWeight1.setPackNetContent("11");
-		foodsUnitWeight1.setUnitNetWeight(TWO_AS_STRING);
-		foodsUnitWeight1.setSite(SITE);
-		foodsUnitWeight1.setStartDate(START_DATE1);
-		foodsUnitWeight1.setEndDate(END_DATE);
-
 		List<I0016Message.FoodsUnitWeight> foodsUnitWeights = new ArrayList<I0016Message.FoodsUnitWeight>();
-		foodsUnitWeights.add(foodsUnitWeight);
-		foodsUnitWeights.add(foodsUnitWeight1);
+		setFoodUnitList(foodsUnitWeights);
+		foodsUnitWeights.get(0).setSite("Z106");
 
-
-		//sapMessage.getPayload().getArticleHeader().getArticles().get(0).setFoodsUnitWeight(Arrays.asList(foodsUnitWeight, foodsUnitWeight));
 		sapMessage.getPayload().getArticleHeader().getArticles().get(0).setFoodsUnitWeight(foodsUnitWeights);
 		sapMessage.getPayload().getArticleHeader().getArticles().get(0).setCompPriceUnit(ONE_AS_STRING);
 		sapMessage.getPayload().getArticleHeader().getArticles().get(0).setContentUnitISO(CONTENT_UNIT);
@@ -1245,6 +1212,41 @@ public class I0016UpdateParserTest {
 		assertTrue(versionId1.equals(resultProductList.get(0).getVersion().get(0).getVersion()));
 		assertTrue(REPSTART_DATE1.equals(resultProductList.get(0).getVersion().get(0).getRepStartDate()));
 		assertTrue(REPEND_DATE.equals(resultProductList.get(0).getVersion().get(0).getRepEndDate()));
+		assertEquals(1, resultProductList.get(0).getVersion().size());
+	}
+
+	@Test
+	public void shouldCreateOneVersionForSameStartDateZ102() {
+		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
+		final List<I0016Message.Uom> uomList = new ArrayList<>();
+		final I0016Message.Uom uom = new I0016Message.Uom();
+		setUOMList(uom);
+
+		I0016Message.Ean ean = new I0016Message.Ean();
+		ean.setIntlArticleNo(ARTICLE_NUMBER);
+		ean.setIntlArticleNoCat(Z1);
+		List<I0016Message.Ean> eanList = new ArrayList<>();
+		eanList.add(ean);
+		uom.setEan(eanList);
+
+		uomList.add(uom);
+		sapMessage.getPayload().getArticleHeader().getArticles().get(0).setBaseUoM(EA);
+		final I0016Message.ArticleDescription articleDescription = new I0016Message.ArticleDescription();
+		final List<I0016Message.ArticleDescription> articleDescriptions = new ArrayList<>();
+		articleDescriptions.add(articleDescription);
+		sapMessage.getPayload().getArticleHeader().getArticles().get(0).setArticleDescription(articleDescriptions);
+		sapMessage.getPayload().getArticleHeader().getArticles().get(0).setUomList(uomList);
+
+		List<I0016Message.FoodsUnitWeight> foodsUnitWeights = new ArrayList<I0016Message.FoodsUnitWeight>();
+		setFoodUnitList(foodsUnitWeights);
+		foodsUnitWeights.get(0).setStartDate(START_DATE1);
+
+		sapMessage.getPayload().getArticleHeader().getArticles().get(0).setFoodsUnitWeight(foodsUnitWeights);
+		sapMessage.getPayload().getArticleHeader().getArticles().get(0).setCompPriceUnit(ONE_AS_STRING);
+		sapMessage.getPayload().getArticleHeader().getArticles().get(0).setContentUnitISO(CONTENT_UNIT);
+
+
+		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
 		assertEquals(1, resultProductList.get(0).getVersion().size());
 	}
 
@@ -2472,5 +2474,24 @@ public class I0016UpdateParserTest {
 		uom.setGrossWeight("0.000");
 		uom.setWeightUoMiso("KGN");
 
+	}
+
+	private void setFoodUnitList(List<I0016Message.FoodsUnitWeight> foodsUnitWeights) {
+		final I0016Message.FoodsUnitWeight foodsUnitWeight = new I0016Message.FoodsUnitWeight();
+		foodsUnitWeight.setPackNetContent("12");
+		foodsUnitWeight.setUnitNetWeight(TWO_AS_STRING);
+		foodsUnitWeight.setSite(SITE);
+	    foodsUnitWeight.setStartDate(START_DATE);
+		foodsUnitWeight.setEndDate(END_DATE);
+
+		final I0016Message.FoodsUnitWeight foodsUnitWeight1 = new I0016Message.FoodsUnitWeight();
+		foodsUnitWeight1.setPackNetContent("13");
+		foodsUnitWeight1.setUnitNetWeight(TWO_AS_STRING);
+		foodsUnitWeight1.setSite(SITE);
+		foodsUnitWeight1.setStartDate(START_DATE1);
+		foodsUnitWeight1.setEndDate(END_DATE);
+
+		foodsUnitWeights.add(foodsUnitWeight);
+		foodsUnitWeights.add(foodsUnitWeight1);
 	}
 }

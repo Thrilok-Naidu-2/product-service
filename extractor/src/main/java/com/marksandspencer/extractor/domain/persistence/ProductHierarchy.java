@@ -10,7 +10,7 @@ import org.springframework.data.mongodb.core.index.Indexed;
 @JsonInclude(JsonInclude.Include.NON_EMPTY)
 public class ProductHierarchy {
 
-    @Indexed(name = "nodeId_1")
+    @Indexed(name = "nodeId_1", background = true)
     @JsonProperty
     private String nodeId;
 

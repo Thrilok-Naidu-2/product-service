@@ -107,7 +107,7 @@ public class Product {
     @JsonProperty
     @JsonSerialize(using = CustomInstantIsoSerializer.class)
     @JsonDeserialize(using = CustomInstantIsoDeserializer.class)
-    @Indexed(name = "lastUpdatedSource_1")
+    @Indexed(name = "lastUpdatedSource_1", background = true)
     private Instant lastUpdatedSource;
 
     @JsonProperty
@@ -131,21 +131,21 @@ public class Product {
     private ProductEnums.ProductCategory productCategory;
 
     @JsonProperty
-    @Indexed(name = "barcode_1")
+    @Indexed(name = "barcode_1", background = true)
     private Map<ProductEnums.BarcodeType, String> barcodes;
 
     @JsonProperty
     private String status;
 
     @JsonProperty
-    @Indexed(name = "assortmentListType_1")
+    @Indexed(name = "assortmentListType_1", background = true)
     private ProductEnums.AssortmentListType assortmentListType;
 
     @JsonProperty
     private Boolean barcodeIndicator;
 
     @JsonProperty
-    @Indexed(name = "strokeNumber_1")
+    @Indexed(name = "strokeNumber_1", background = true)
     private String strokeNumber;
 
     @JsonProperty
@@ -155,7 +155,7 @@ public class Product {
     private String colourDesc;
 
     @JsonProperty
-    @Indexed(name = "colourCode_1")
+    @Indexed(name = "colourCode_1", background = true)
     private String colourCode;
 
     @JsonProperty
@@ -174,7 +174,7 @@ public class Product {
     private Customs customs;
 
     @JsonProperty
-    @Indexed(name = "productDescription_1")
+    @Indexed(name = "productDescription_1", background = true)
     @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
     private List<Product.Description> productDescriptions;
 
@@ -255,7 +255,7 @@ public class Product {
 
     @JsonProperty
     @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
-    @Indexed(name = "boms_1")
+    @Indexed(name = "boms_1", background = true)
     private List<BillOfMaterial> boms;
 
     @JsonProperty

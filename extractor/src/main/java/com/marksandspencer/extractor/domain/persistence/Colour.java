@@ -18,7 +18,7 @@ public class Colour {
 
     private ProductEnums.ColourChart chart;
 
-    @Indexed(name = "code_1")
+    @Indexed(name = "code_1", background = true)
     private String code;
 
     @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)

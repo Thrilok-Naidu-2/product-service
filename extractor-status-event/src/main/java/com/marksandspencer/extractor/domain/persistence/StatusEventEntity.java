@@ -25,14 +25,14 @@ public class StatusEventEntity {
     private String eventId;
 
     @JsonProperty
-    @Indexed(name = "productId_1")
+    @Indexed(name = "productId_1", background = true)
     private String productId;
 
     @JsonProperty
     private String assortmentListType;
 
     @JsonProperty
-    @Indexed(name = "status_1")
+    @Indexed(name = "status_1", background = true)
     private String status;
 
     @JsonProperty
@@ -46,11 +46,11 @@ public class StatusEventEntity {
     @JsonProperty
     @JsonSerialize(using = CustomInstantIsoSerializer.class)
     @JsonDeserialize(using = CustomInstantIsoDeserializer.class)
-    @Indexed(name = "lastUpdatedSource_1")
+    @Indexed(name = "lastUpdatedSource_1", background = true)
     private Instant lastUpdatedSource;
 
     @JsonProperty
-    @Indexed(name = "firstStatusEvent_1")
+    @Indexed(name = "firstStatusEvent_1", background = true)
     private Boolean firstStatusEvent;
 
     public String getEventId() {
