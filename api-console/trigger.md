@@ -27,3 +27,4 @@
 * Triggering build for barcode/upc mapping change
 * Triggering build for product status change
 * trigger for api-console version 1.0.7
+* Triggering api-console to fix out of memory
