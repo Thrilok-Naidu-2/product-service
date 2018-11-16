@@ -9,7 +9,8 @@
     "stackTest/src/stackTest/resources/application-credentials.yml":"product-service-stackTest-credentials",
     "eventbridge/src/main/resources/application-credentials":"product-service-eventbridge-credentials",
     "dataextract-supplychain/src/main/resources/application-credentials.yml":"product-service-dataextract-supplychain-credentials",
-    "gradle.properties":"nexusProperties"
+    "aml/config/config.json":"product-service-aml-config-json",
+    "aml/output/auth-header.txt":"product-service-aml-auth-header-txt"
   },
   "keys" : {
 
