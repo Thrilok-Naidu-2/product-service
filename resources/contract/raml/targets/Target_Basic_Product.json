@@ -619,7 +619,7 @@
 								}
 							},
 							"upc": {
-								"description": "Defines the type of barcode - EAN8, EAN13, UPC. Mapping  is from I0016/ArticleHeader/Article/UoM/EAN/IntlArticleNoCat where UoM is the baseUoM. Z1, Z2, Z9, ZA are UPC",
+								"description": "Defines the type of barcode - EAN8, EAN13, UPC. Mapping  is from I0016/ArticleHeader/Article/UoM/EAN/IntlArticleNoCat where UoM is the baseUoM. Z1, Z2, Z9, ZA, ZF are UPC",
 								"type": "array",
 								"minItems": 1,
 								"items": {
