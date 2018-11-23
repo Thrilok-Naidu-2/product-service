@@ -21,7 +21,7 @@ spring:
 logging:
   level.root: ERROR
 logging.level.com.marksandspencer: INFO
-logging.level.dataextract-firstlive-service-aop: INFO
+logging.level.product-service-dataextract-firstlive-aop: off
 
 processing:
   statusEventExtract:

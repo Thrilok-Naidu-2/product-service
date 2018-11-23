@@ -23,6 +23,7 @@ spring:
 logging:
   level.root: ERROR
 logging.level.com.marksandspencer: INFO
+logging.level.product-service-dataextract-aop: off
 
 processing:
   fullExtract:

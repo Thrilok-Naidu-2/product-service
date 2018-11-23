@@ -26,6 +26,7 @@ spring:
 logging:
     level.root: INFO
 logging.level.com.marksandspencer: DEBUG
+logging.level.product-service-extractor-aop: off
 kafka:
   bootstrap-server: localhost:9092
   timeout: 10000
