@@ -503,6 +503,16 @@
 						"description": "Defines the sales profile description in english only.  Mapped from I0016/ArticleHeader/Article/Site/salesProfileDesc",
 						"type": "string",
 						"maxLength": 50
+					},
+					"activeForOrderingStart": {
+						"description": "Defines the first into store date, for the main store in the country, for which this product will be active for ordering or was last made active for ordering  Mapped from I0016/ArticleHeader/Article/Site/OrderStartDate when Article.Site.SiteSpecificArtStatus is Z7, else leave blank (SiteSpecificArtStatus Z7 implies that Foods product is active for ordering)",
+						"type": "string",
+						"pattern": "^[0-9]{4}-[0-1][0-9]-[0-3][0-9]"
+					},
+					"activeForOrderingEnd": {
+						"description": "Defines the last into store date, for the main store in the country, for which this product will be active for ordering or was last made active for ordering  Mapped from I0016/ArticleHeader/Article/Site/OrderEndDate when Article.Site.SiteSpecificArtStatus is Z7, else leave blank  (SiteSpecificArtStatus Z7 implies that Foods product is active for ordering)",
+						"type": "string",
+						"pattern": "^[0-9]{4}-[0-1][0-9]-[0-3][0-9]"
 					}
 				},
 				"required": [
