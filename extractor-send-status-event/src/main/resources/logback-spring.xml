@@ -14,7 +14,7 @@
         </encoder>
     </appender>
     <!-- This logger is set as TRACE so that the CustomizableTraceInterceptor is invoked. -->
-    <logger name="extractor-service-aop" additivity="false" level="trace">
+    <logger name="product-service-extractor-send-status-event-aop" additivity="false" level="trace">
         <appender-ref ref="logstashConsoleAppender"/>
     </logger>
     <root level="INFO">

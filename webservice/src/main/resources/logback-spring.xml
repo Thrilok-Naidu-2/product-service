@@ -14,7 +14,7 @@
         </encoder>
     </appender>
     <!-- This logger is set as TRACE so that the CustomizableTraceInterceptor is invoked. -->
-    <logger name="product-service-webservice-aop" additivity="false" level="debug">
+    <logger name="product-service-webservice-aop" additivity="false" level="trace">
         <appender-ref ref="logstashConsoleAppender"/>
     </logger>
     <root level="INFO">
