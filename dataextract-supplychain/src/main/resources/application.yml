@@ -22,6 +22,7 @@ spring:
 logging:
   level.root: INFO
 logging.level.com.marksandspencer: DEBUG
+logging.level.product-service-dataextract-supplyChain-aop: off
 blob:
   account:
     defaultEndPointProtocol: https
