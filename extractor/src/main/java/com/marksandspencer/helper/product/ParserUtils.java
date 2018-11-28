@@ -19,7 +19,7 @@ import static org.apache.commons.lang3.StringUtils.isNotBlank;
  */
 public class ParserUtils {
 
-    private static final List<String> UPC_BARCODE_INTL_ARTICLE_NOCAT_LIST = Arrays.asList("Z1", "Z2", "Z9", "ZA");
+    private static final List<String> UPC_BARCODE_INTL_ARTICLE_NOCAT_LIST = Arrays.asList("Z1", "Z2", "Z9", "ZA", "ZF");
 
     public static List<I0016Message.Article> getArticlesFromI0016Message(final I0016Message message) {
         List<I0016Message.Article> articles = Collections.emptyList();

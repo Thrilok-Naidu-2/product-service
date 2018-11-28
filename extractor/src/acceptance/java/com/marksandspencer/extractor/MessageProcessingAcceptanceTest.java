@@ -166,6 +166,8 @@ public class MessageProcessingAcceptanceTest {
 
     private static final LocalDate END_DATE = LocalDate.parse("99991231", DateTimeFormatter.BASIC_ISO_DATE);
 
+    private static final String FILE_NAME_PRODUCT_EAN_ZF = "sample-product_ean_ZF.xml";
+
 
     private static KafkaMessageListenerContainer<String, String> productStatusEventListenerContainer;
 
@@ -243,6 +245,15 @@ public class MessageProcessingAcceptanceTest {
     @Test
     public void shouldAddProductFromKafkaMessage() throws InterruptedException {
         addMessageFromFile(FILE_NAME_PRODUCT);
+
+        processMessagesIntoProducts();
+
+        assertNumberOfRepositoryUpdates(1);
+    }
+
+    @Test
+    public void shouldAddProductWithEANCategoryZFFromKafkaMessage() throws InterruptedException {
+        addMessageFromFile(FILE_NAME_PRODUCT_EAN_ZF);
 
         processMessagesIntoProducts();
 
