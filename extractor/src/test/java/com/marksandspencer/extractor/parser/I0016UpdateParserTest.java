@@ -1271,6 +1271,11 @@ public class I0016UpdateParserTest {
 		eanList.add(ean);
 
 		ean = new I0016Message.Ean();
+		ean.setIntlArticleNo("UPC-ZF");
+		ean.setIntlArticleNoCat("ZF");
+		eanList.add(ean);
+
+		ean = new I0016Message.Ean();
 		ean.setIntlArticleNo("UPC-Z9");
 		ean.setIntlArticleNoCat("Z9");
 		eanList.add(ean);
@@ -1337,6 +1342,7 @@ public class I0016UpdateParserTest {
 
 		assertTrue(resultProductList.get(0).getVersion().get(0).getBarcodes().getUpc().contains("UPC-Z1"));
 		assertTrue(resultProductList.get(0).getVersion().get(0).getBarcodes().getUpc().contains("UPC-Z2"));
+		assertTrue(resultProductList.get(0).getVersion().get(0).getBarcodes().getUpc().contains("UPC-ZF"));
 		assertTrue(resultProductList.get(0).getVersion().get(0).getBarcodes().getUpc().contains("UPC-Z9"));
 		assertTrue(resultProductList.get(0).getVersion().get(0).getBarcodes().getUpc().contains("UPC-ZA"));
 

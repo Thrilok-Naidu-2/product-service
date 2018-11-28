@@ -847,6 +847,7 @@ public class I0016UpdateParser {
                     case "Z2":
                     case "Z9":
                     case "ZA":
+                    case "ZF":
                         upc.add(ean.getIntlArticleNo());
                         break;
                     case "Z3":
@@ -889,6 +890,7 @@ public class I0016UpdateParser {
                                     case "Z2":
                                     case "Z9":
                                     case "ZA":
+                                    case "ZF":
                                         break;
                                     case "Z3":
                                         barcodes.put(ProductEnums.BarcodeType.SHORTCODE, ean.getIntlArticleNo());
