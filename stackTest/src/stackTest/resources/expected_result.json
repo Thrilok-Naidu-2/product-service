@@ -70,7 +70,9 @@
       "activationDate": "2016-11-14",
       "salesProfile": "2590",
       "salesProfileDesc": "MEALS",
-      "status": "Inactive"
+      "status": "Inactive",
+      "activeForOrderingStart": "2010-03-12",
+      "activeForOrderingEnd": "9999-12-30"
     }
   ],
   "version": [
