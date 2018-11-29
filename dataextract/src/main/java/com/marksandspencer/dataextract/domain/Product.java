@@ -666,6 +666,16 @@ public class Product {
 
         private String salesProfileDesc;
 
+        @JsonProperty
+        @JsonDeserialize(using = CustomLocalDateIsoDeserializer.class)
+        @JsonSerialize(using = CustomLocalDateIsoSerializer.class)
+        private LocalDate activeForOrderingStart;
+
+        @JsonProperty
+        @JsonDeserialize(using = CustomLocalDateIsoDeserializer.class)
+        @JsonSerialize(using = CustomLocalDateIsoSerializer.class)
+        private LocalDate activeForOrderingEnd;
+
         public String getCountry() {
             return country;
         }
@@ -704,6 +714,22 @@ public class Product {
 
         public void setSalesProfileDesc(String salesProfileDesc) {
             this.salesProfileDesc = salesProfileDesc;
+        }
+
+        public LocalDate getActiveForOrderingStart() {
+            return activeForOrderingStart;
+        }
+
+        public void setActiveForOrderingStart(final LocalDate activeForOrderingStart) {
+            this.activeForOrderingStart = activeForOrderingStart;
+        }
+
+        public LocalDate getActiveForOrderingEnd() {
+            return activeForOrderingEnd;
+        }
+
+        public void setActiveForOrderingEnd(final LocalDate activeForOrderingEnd) {
+            this.activeForOrderingEnd = activeForOrderingEnd;
         }
 
         @Override

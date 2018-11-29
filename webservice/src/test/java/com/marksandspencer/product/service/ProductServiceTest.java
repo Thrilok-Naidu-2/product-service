@@ -34,6 +34,7 @@ import java.util.ArrayList;
 import static org.hamcrest.CoreMatchers.is;
 import static org.hamcrest.number.OrderingComparison.greaterThanOrEqualTo;
 import static org.hamcrest.number.OrderingComparison.lessThanOrEqualTo;
+import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertThat;
@@ -401,6 +402,15 @@ public class ProductServiceTest {
 		assertThat(product.getVersion().get(0).getDrainedWeight(), is(33));
 		assertThat(product.getVersion().get(0).getRepStartDate(), is(REPSTART_DATE));
 		assertThat(product.getVersion().get(0).getRepEndDate(), is(REPEND_DATE));
+	}
+
+	@Test
+	public void shouldGetActiveForOrderingStartAndEndDate() {
+		when(productRepository.findByProductId(PRODUCT_ID)).thenReturn(defaultProduct);
+
+		final Product product = productService.getProductByProductId(PRODUCT_ID);
+		assertEquals(product.getDemandPlanning().get(0).getActiveForOrderingStart(), LocalDate.now());
+		assertEquals(product.getDemandPlanning().get(0).getActiveForOrderingEnd(), LocalDate.of(9999, Month.DECEMBER, 27));
 	}
 
 	@Test

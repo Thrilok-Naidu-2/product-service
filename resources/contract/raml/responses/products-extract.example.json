@@ -67,7 +67,9 @@
       "status":"Active",
       "activationDate":"2016-11-14",
       "salesProfile": "2590",
-      "salesProfileDesc": "MEALS"
+      "salesProfileDesc": "MEALS",
+      "activeForOrderingStart": "2015-11-14",
+      "activeForOrderingEnd": "9999-12-30"
     }
     ],
     "productLife": {
@@ -320,7 +322,9 @@
       "status":"NotPlanned",
       "activationDate":"00000000",
       "salesProfile": "",
-      "salesProfileDesc": ""}
+      "salesProfileDesc": "",
+      "activeForOrderingStart": "2014-11-14",
+      "activeForOrderingEnd": "9999-12-30"}
     ],
     "productLife": {
       "totalShelfLife" : "0",

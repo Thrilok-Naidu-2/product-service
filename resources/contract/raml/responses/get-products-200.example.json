@@ -77,35 +77,45 @@
           "status": "Active",
           "activationDate": "2016-11-14",
           "salesProfile": "2590",
-          "salesProfileDesc": "MEALS"
+          "salesProfileDesc": "MEALS",
+          "activeForOrderingStart": "2015-11-14",
+          "activeForOrderingEnd": "9999-12-30"
         },
         {
           "country": "IE",
           "status": "Active",
           "activationDate": "2016-11-14",
           "salesProfile": "2517",
-          "salesProfileDesc": "STANDARD TRADE"
+          "salesProfileDesc": "STANDARD TRADE",
+          "activeForOrderingStart": "2015-19-14",
+          "activeForOrderingEnd": "9999-12-30"
         },
         {
           "country": "FR",
           "status": "Active",
           "activationDate": "2016-11-14",
           "salesProfile": "239",
-          "salesProfileDesc": "HORTICULTURE"
+          "salesProfileDesc": "HORTICULTURE",
+          "activeForOrderingStart": "2011-11-14",
+          "activeForOrderingEnd": "9999-12-30"
         },
         {
           "country": "NL",
           "status": "Active",
           "activationDate": "2016-11-14",
           "salesProfile": "2520",
-          "salesProfileDesc": "TO GO"
+          "salesProfileDesc": "TO GO",
+          "activeForOrderingStart": "2017-11-14",
+          "activeForOrderingEnd": "9999-12-30"
         },
         {
           "country": "BE",
           "status": "Active",
           "activationDate": "2016-11-14",
           "salesProfile": "2519",
-          "salesProfileDesc": "WINES & DRINKS"
+          "salesProfileDesc": "WINES & DRINKS",
+          "activeForOrderingStart": "2015-12-14",
+          "activeForOrderingEnd": "9999-12-30"
         }
       ],
       "version": [
@@ -479,35 +489,45 @@
           "status": "Active",
           "activationDate": "2016-11-14",
           "salesProfile": "2590",
-          "salesProfileDesc": "MEALS"
+          "salesProfileDesc": "MEALS",
+          "activeForOrderingStart": "2009-11-14",
+          "activeForOrderingEnd": "9999-12-30"
         },
         {
           "country": "IE",
           "status": "Active",
           "activationDate": "2016-11-14",
           "salesProfile": "2517",
-          "salesProfileDesc": "STANDARD TRADE"
+          "salesProfileDesc": "STANDARD TRADE",
+          "activeForOrderingStart": "2012-10-14",
+          "activeForOrderingEnd": "9999-12-30"
         },
         {
           "country": "FR",
           "status": "Active",
           "activationDate": "2016-11-14",
           "salesProfile": "239",
-          "salesProfileDesc": "HORTICULTURE"
+          "salesProfileDesc": "HORTICULTURE",
+          "activeForOrderingStart": "2015-12-15",
+          "activeForOrderingEnd": "9999-12-30"
         },
         {
           "country": "NL",
           "status": "Active",
           "activationDate": "2016-11-14",
           "salesProfile": "2520",
-          "salesProfileDesc": "TO GO"
+          "salesProfileDesc": "TO GO",
+          "activeForOrderingStart": "2015-11-14",
+          "activeForOrderingEnd": "9999-12-30"
         },
         {
           "country": "BE",
           "status": "Active",
           "activationDate": "2016-11-14",
           "salesProfile": "2519",
-          "salesProfileDesc": "WINES & DRINKS"
+          "salesProfileDesc": "WINES & DRINKS",
+          "activeForOrderingStart": "2010-09-14",
+          "activeForOrderingEnd": "9999-12-30"
         }
       ],
       "tax" : [

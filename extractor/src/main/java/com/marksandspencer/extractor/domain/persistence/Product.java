@@ -818,10 +818,36 @@ public class Product {
         private LocalDate activationDate;
 
         @JsonProperty
+        @JsonSerialize(using = CustomLocalDateIsoSerializer.class)
+        @JsonDeserialize(using = CustomLocalDateIsoDeserializer.class)
+        private LocalDate activeForOrderingStart;
+
+        @JsonProperty
+        @JsonSerialize(using = CustomLocalDateIsoSerializer.class)
+        @JsonDeserialize(using = CustomLocalDateIsoDeserializer.class)
+        private LocalDate activeForOrderingEnd;
+
+        @JsonProperty
         private String salesProfile;
 
         @JsonProperty
         private String salesProfileDesc;
+
+        public LocalDate getActiveForOrderingStart() {
+            return activeForOrderingStart;
+        }
+
+        public void setActiveForOrderingStart(final LocalDate activeForOrderingStart) {
+            this.activeForOrderingStart = activeForOrderingStart;
+        }
+
+        public LocalDate getActiveForOrderingEnd() {
+            return activeForOrderingEnd;
+        }
+
+        public void setActiveForOrderingEnd(final LocalDate activeForOrderingEnd) {
+            this.activeForOrderingEnd = activeForOrderingEnd;
+        }
 
         public String getCountry() {
             return country;
@@ -867,6 +893,9 @@ public class Product {
             sb.append(", activationDate=").append(activationDate);
             sb.append(", salesProfile='").append(salesProfile).append('\'');
             sb.append(", salesProfileDesc='").append(salesProfileDesc).append('\'');
+            sb.append(", activeForOrderingStart='").append(activeForOrderingStart).append('\'');
+            sb.append(", activeForOrderingEnd='").append(activeForOrderingEnd).append('\'');
+
             sb.append('}');
             return sb.toString();
         }
