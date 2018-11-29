@@ -746,6 +746,8 @@ public class Product {
                     .append(activationDate, that.activationDate)
                     .append(salesProfile, that.salesProfile)
                     .append(salesProfileDesc, that.salesProfileDesc)
+                    .append(activeForOrderingStart, that.activeForOrderingStart)
+                    .append(activeForOrderingEnd, that.activeForOrderingEnd)
                     .isEquals();
         }
 
@@ -757,6 +759,8 @@ public class Product {
                     .append(activationDate)
                     .append(salesProfile)
                     .append(salesProfileDesc)
+                    .append(activeForOrderingStart)
+                    .append(activeForOrderingEnd)
                     .toHashCode();
         }
 
