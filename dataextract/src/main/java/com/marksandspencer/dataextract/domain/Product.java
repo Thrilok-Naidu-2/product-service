@@ -772,6 +772,8 @@ public class Product {
             sb.append(", activationDate=").append(activationDate);
             sb.append(", salesProfile='").append(salesProfile).append('\'');
             sb.append(", salesProfileDesc='").append(salesProfileDesc).append('\'');
+            sb.append(", activeForOrderingStart='").append(activeForOrderingStart).append('\'');
+            sb.append(", activeForOrderingEnd='").append(activeForOrderingEnd).append('\'');
             sb.append('}');
             return sb.toString();
         }
