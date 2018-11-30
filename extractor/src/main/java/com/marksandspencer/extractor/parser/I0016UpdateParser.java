@@ -525,6 +525,8 @@ public class I0016UpdateParser {
     private Product.DemandPlanning createProductDemandPlanning(final I0016Message.Site demandPlanning) {
     	Product.DemandPlanning productDemandPlanning = null;
         LocalDate activateDate = null;
+        LocalDate orderStartDate = null;
+        LocalDate orderEndDate = null;
 
     	// country is valid if begins with Z1
         if (demandPlanning.getCountry().startsWith(ProductConstants.VALID_SITE_PREFIX)) {
@@ -537,6 +539,13 @@ public class I0016UpdateParser {
 	        if (isNotBlank(demandPlanning.getActivationDate()) && !demandPlanning.getActivationDate().matches("^0*$")) {
                 activateDate = formatDate(demandPlanning.getActivationDate());
 	        }
+	        if (isNotBlank(demandPlanning.getOrderStartDate()) && !demandPlanning.getOrderStartDate().matches("^0*$")) {
+	            orderStartDate = formatDate(demandPlanning.getOrderStartDate());
+            }
+
+            if (isNotBlank(demandPlanning.getOrderEndDate()) && !demandPlanning.getOrderEndDate().matches("^0*$")) {
+                orderEndDate = formatDate(demandPlanning.getOrderEndDate());
+            }
 
 	        //If countryCode is ND along with all other invalid values then will not create demand planning object
             if (!(countryCode.equals(LoggingConstants.STRING_SHORT_NOT_DEFINED) && (demandPlanningStatus == null || demandPlanningStatus.equals(ProductEnums.DemandPlanningStatus.NOT_DEFINED)) && activateDate == null && salesProfile == null && salesProfileDesc == null)) {
@@ -546,6 +555,8 @@ public class I0016UpdateParser {
                 productDemandPlanning.setActivationDate(activateDate);
                 productDemandPlanning.setSalesProfile(salesProfile);
                 productDemandPlanning.setSalesProfileDesc(salesProfileDesc);
+                productDemandPlanning.setActiveForOrderingStart(orderStartDate);
+                productDemandPlanning.setActiveForOrderingEnd(orderEndDate);
             }
 
         }

@@ -705,6 +705,16 @@ public class Product {
         private LocalDate activationDate;
 
         @JsonProperty
+        @JsonDeserialize(using = CustomLocalDateIsoDeserializer.class)
+        @JsonSerialize(using = CustomLocalDateIsoSerializer.class)
+        private LocalDate activeForOrderingStart;
+
+        @JsonProperty
+        @JsonDeserialize(using = CustomLocalDateIsoDeserializer.class)
+        @JsonSerialize(using = CustomLocalDateIsoSerializer.class)
+        private LocalDate activeForOrderingEnd;
+
+        @JsonProperty
         private String salesProfile;
 
         @JsonProperty
@@ -750,6 +760,22 @@ public class Product {
             this.salesProfileDesc = salesProfileDesc;
         }
 
+        public LocalDate getActiveForOrderingStart() {
+            return activeForOrderingStart;
+        }
+
+        public void setActiveForOrderingStart(final LocalDate activeForOrderingStart) {
+            this.activeForOrderingStart = activeForOrderingStart;
+        }
+
+        public LocalDate getActiveForOrderingEnd() {
+            return activeForOrderingEnd;
+        }
+
+        public void setActiveForOrderingEnd(final LocalDate activeForOrderingEnd) {
+            this.activeForOrderingEnd = activeForOrderingEnd;
+        }
+
         @Override
         public String toString() {
             return "DemandPlanning{"
@@ -758,6 +784,8 @@ public class Product {
                     + ", activationDate=" + activationDate
                     + ", salesProfile='" + salesProfile + '\''
                     + ", salesProfileDesc='" + salesProfileDesc + '\''
+                    + ", activeForOrderingStart='" + activeForOrderingStart + '\''
+                    + ", activeForOrderingEnd=" + activeForOrderingEnd + '\''
                     + '}';
         }
     }

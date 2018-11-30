@@ -125,6 +125,9 @@ public class ProductFactory {
 		demandPlanning.setStatus(ProductEnums.Status.ACTIVE);
 		demandPlanning.setSalesProfile("2590");
 		demandPlanning.setSalesProfileDesc("MEALS");
+		demandPlanning.setActiveForOrderingStart(LocalDate.of(2017, 12, 22));
+		demandPlanning.setActiveForOrderingEnd(LocalDate.of(9999, 12, 23));
+
 		product.setDemandPlanning(Collections.singletonList(demandPlanning));
 
 		final Product.ConsumerInformation consumerInformation = new Product.ConsumerInformation();

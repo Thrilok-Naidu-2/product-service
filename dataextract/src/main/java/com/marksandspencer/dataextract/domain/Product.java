@@ -666,6 +666,16 @@ public class Product {
 
         private String salesProfileDesc;
 
+        @JsonProperty
+        @JsonDeserialize(using = CustomLocalDateIsoDeserializer.class)
+        @JsonSerialize(using = CustomLocalDateIsoSerializer.class)
+        private LocalDate activeForOrderingStart;
+
+        @JsonProperty
+        @JsonDeserialize(using = CustomLocalDateIsoDeserializer.class)
+        @JsonSerialize(using = CustomLocalDateIsoSerializer.class)
+        private LocalDate activeForOrderingEnd;
+
         public String getCountry() {
             return country;
         }
@@ -706,6 +716,22 @@ public class Product {
             this.salesProfileDesc = salesProfileDesc;
         }
 
+        public LocalDate getActiveForOrderingStart() {
+            return activeForOrderingStart;
+        }
+
+        public void setActiveForOrderingStart(final LocalDate activeForOrderingStart) {
+            this.activeForOrderingStart = activeForOrderingStart;
+        }
+
+        public LocalDate getActiveForOrderingEnd() {
+            return activeForOrderingEnd;
+        }
+
+        public void setActiveForOrderingEnd(final LocalDate activeForOrderingEnd) {
+            this.activeForOrderingEnd = activeForOrderingEnd;
+        }
+
         @Override
         public boolean equals(final Object o) {
             if (this == o) return true;
@@ -720,6 +746,8 @@ public class Product {
                     .append(activationDate, that.activationDate)
                     .append(salesProfile, that.salesProfile)
                     .append(salesProfileDesc, that.salesProfileDesc)
+                    .append(activeForOrderingStart, that.activeForOrderingStart)
+                    .append(activeForOrderingEnd, that.activeForOrderingEnd)
                     .isEquals();
         }
 
@@ -731,6 +759,8 @@ public class Product {
                     .append(activationDate)
                     .append(salesProfile)
                     .append(salesProfileDesc)
+                    .append(activeForOrderingStart)
+                    .append(activeForOrderingEnd)
                     .toHashCode();
         }
 
@@ -742,6 +772,8 @@ public class Product {
             sb.append(", activationDate=").append(activationDate);
             sb.append(", salesProfile='").append(salesProfile).append('\'');
             sb.append(", salesProfileDesc='").append(salesProfileDesc).append('\'');
+            sb.append(", activeForOrderingStart='").append(activeForOrderingStart).append('\'');
+            sb.append(", activeForOrderingEnd='").append(activeForOrderingEnd).append('\'');
             sb.append('}');
             return sb.toString();
         }

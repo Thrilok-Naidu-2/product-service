@@ -1384,12 +1384,20 @@ public class I0016Message {
         @XStreamAlias("SalesProfileDesc")
         private String salesProfileDesc;
 
-        public Site(final String country, final String status, final String activationDate, final String salesProfile, final String salesProfileDesc) {
+        @XStreamAlias("OrderStartDate")
+        private String orderStartDate;
+
+        @XStreamAlias("OrderEndDate")
+        private String orderEndDate;
+
+        public Site(final String country, final String status, final String activationDate, final String salesProfile, final String salesProfileDesc, final String orderStartDate, final String orderEndDate) {
             this.setCountry(country);
             this.setStatus(status);
             this.setActivationDate(activationDate);
             this.setSalesProfile(salesProfile);
             this.setSalesProfileDesc(salesProfileDesc);
+            this.setOrderStartDate(orderStartDate);
+            this.setOrderEndDate(orderEndDate);
         }
 
         public Site() {
@@ -1443,6 +1451,21 @@ public class I0016Message {
             this.salesProfileDesc = salesProfileDesc;
         }
 
+        public String getOrderStartDate() {
+            return orderStartDate;
+        }
+
+        public void setOrderStartDate(final String orderStartDate) {
+            this.orderStartDate = orderStartDate;
+        }
+
+        public String getOrderEndDate() {
+            return orderEndDate;
+        }
+
+        public void setOrderEndDate(final String orderEndDate) {
+            this.orderEndDate = orderEndDate;
+        }
     }
 
     public static class Pos {

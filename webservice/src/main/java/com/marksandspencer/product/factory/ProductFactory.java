@@ -310,6 +310,8 @@ public class ProductFactory {
 		demandPlanning.setActivationDate(getFormattedDate());
 		demandPlanning.setSalesProfile("2590");
 		demandPlanning.setSalesProfileDesc("MEALS");
+		demandPlanning.setActiveForOrderingStart(LocalDate.now());
+		demandPlanning.setActiveForOrderingEnd(LocalDate.of(9999, Month.DECEMBER, 27));
 		demandPlanningList.add(demandPlanning);
 		product.setDemandPlanning(demandPlanningList);
 		final Version.Barcodes barcodes = new Version.Barcodes();

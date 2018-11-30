@@ -695,6 +695,28 @@ public class MessageProcessingAcceptanceTest {
 
     }
 
+    @Test
+    public void shouldCreateOrderStartDateAndEndDate() throws InterruptedException {
+
+        addMessageFromFile(FILE_NAME_COLOUR);
+
+        processMessagesIntoProducts();
+        Product product = products.get(0);
+        assertThat(START_DATE.isEqual(product.getDemandPlanning().get(0).getActiveForOrderingStart()));
+        assertThat(END_DATE.isEqual(product.getDemandPlanning().get(0).getActiveForOrderingEnd()));
+    }
+
+    @Test
+    public void shouldCreateNullOrderStartDateAndEndDate() throws InterruptedException {
+
+        addMessageFromFile(FILE_NAME_COLOUR);
+
+        processMessagesIntoProducts();
+        Product product = products.get(0);
+        assertNull(product.getDemandPlanning().get(1).getActiveForOrderingStart());
+        assertNull(product.getDemandPlanning().get(1).getActiveForOrderingEnd());
+    }
+
     private void assertProductHierarchyValues(ProductHierarchy productHierarchy, String nodeId, String level, String nodeDescription) {
         assertEquals(productHierarchy.getNodeId(), nodeId);
         assertEquals(productHierarchy.getLevel(), level);

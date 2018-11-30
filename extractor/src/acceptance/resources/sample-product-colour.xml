@@ -567,8 +567,8 @@
                     <MinTargetRoC>000</MinTargetRoC>
                     <MaxTargetRoC>000</MaxTargetRoC>
                     <TargetStock>0.000</TargetStock>
-                    <OrderEndDate>00000000</OrderEndDate>
-                    <OrderStartDate>00000000</OrderStartDate>
+                    <OrderEndDate>99991230</OrderEndDate>
+                    <OrderStartDate>20110819</OrderStartDate>
                     <AgeRestrictionCode />
                     <CountLineInd />
                     <TradingPattern />
