@@ -29,3 +29,4 @@
 * trigger for api-console version 1.0.7
 * Triggering api-console to fix out of memory
 * Triggering api-console to fix node-js version issue
+* Triggering api-console to fix 'tag_name' of undefined
