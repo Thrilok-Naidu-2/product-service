@@ -30,6 +30,7 @@ import java.util.stream.Collectors;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertNotNull;
 import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
 
 @RunWith(SpringRunner.class)
@@ -147,6 +148,7 @@ public class MessageProcessingAcceptanceTest {
 	private void assertProductData() {
 		assertEquals(0L, dataIntegrityResults.get(0).getiDocCountInMongo());
 		assertEquals(9371L, dataIntegrityResults.get(0).getiDocCountInSap());
+		assertNotNull(dataIntegrityResults.get(0).getLastUpdated());
 	}
 
 	private void assertLocationData() {
