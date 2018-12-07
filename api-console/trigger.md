@@ -30,3 +30,4 @@
 * Triggering api-console to fix out of memory
 * Triggering api-console to fix node-js version issue
 * Triggering api-console to fix 'tag_name' of undefined
+* Triggerig build for api console internal url documentation
