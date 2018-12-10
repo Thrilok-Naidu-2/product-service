@@ -77,6 +77,8 @@ public class I0016UpdateParserTest {
 
 	private final String barcodeLong = "1231231231231";
 
+    private final String barcodeUpcA = "182289010021";
+
 	private I0016UpdateParser i0016UpdateParser;
 
 	private static final String A_R_METHOD_OUTLET = "1";
@@ -574,7 +576,17 @@ public class I0016UpdateParserTest {
 		assertEquals("Barcode type ShortCode is not matching the inputted barcode", barcodeShort, resultProductList.get(0).getBarcodes().get(ProductEnums.BarcodeType.SHORTCODE));
 	}
 
-	@Test
+    @Test
+    public void eanBarcodeShouldGiveUpcAType() {
+        final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
+        final List<I0016Message.Uom> list = I0016MessageCreator.createUomList();
+        sapMessage.getPayload().getArticleHeader().getArticles().get(0).setUomList(list);
+        sapMessage.getPayload().getArticleHeader().getArticles().get(0).setBaseUoM(EA);
+        final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
+        assertEquals("Barcode type upcA is not matching the inputted barcode", barcodeUpcA, resultProductList.get(0).getBarcodes().get(ProductEnums.BarcodeType.UPCA));
+    }
+
+    @Test
 	public void ealBarcodeShouldGiveMultipleTypes() {
 		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
 		final List<I0016Message.Uom> list = I0016MessageCreator.createUomList();
@@ -585,7 +597,9 @@ public class I0016UpdateParserTest {
 		assertEquals("Barcode type EAN8 is not matching the inputted barcode", barcodeMed, resultProductList.get(0).getBarcodes().get(ProductEnums.BarcodeType.EAN8));
 		assertEquals("Barcode type EAN13 is not matching the inputted barcode", barcodeLong, resultProductList.get(0).getBarcodes().get(ProductEnums.BarcodeType.EAN13));
 		assertEquals("Barcode type UPC is not matching the inputted barcode", barcodeMed, resultProductList.get(0).getBarcodes().get(ProductEnums.BarcodeType.UPC));
-	}
+        assertEquals("Barcode type UPCA is not matching the inputted barcode", barcodeUpcA, resultProductList.get(0).getBarcodes().get(ProductEnums.BarcodeType.UPCA));
+
+    }
 
 	@Test
 	public void shouldNotSetSizeIfAllAttributesNotAvailable() {
@@ -1330,6 +1344,11 @@ public class I0016UpdateParserTest {
 		ean.setIntlArticleNoCat("ZE");
 		eanList.add(ean);
 
+		ean = new I0016Message.Ean();
+		ean.setIntlArticleNo("UPC-ZD");
+		ean.setIntlArticleNoCat("ZD");
+		eanList.add(ean);
+
 		uomList.add(uom);
 		sapMessage.getPayload().getArticleHeader().getArticles().get(0).setBaseUoM(EA);
 		final I0016Message.ArticleDescription articleDescription = new I0016Message.ArticleDescription();
@@ -1359,7 +1378,10 @@ public class I0016UpdateParserTest {
 		assertTrue(resultProductList.get(0).getVersion().get(0).getBarcodes().getEan13().contains("UPC-Z7"));
 		assertTrue(resultProductList.get(0).getVersion().get(0).getBarcodes().getEan13().contains("UPC-Z8"));
 		assertTrue(resultProductList.get(0).getVersion().get(0).getBarcodes().getEan13().contains("UPC-ZE"));
-	}
+
+        assertTrue(resultProductList.get(0).getVersion().get(0).getBarcodes().getUpcA().contains("UPC-ZD"));
+
+    }
 
 	@Test
 	public void versionBarcodeExtractionDefaultValue() {
@@ -1390,7 +1412,9 @@ public class I0016UpdateParserTest {
 		assertTrue(resultProductList.get(0).getVersion().get(0).getBarcodes().getShortCode().size() == 0);
 		assertTrue(resultProductList.get(0).getVersion().get(0).getBarcodes().getEan13().size() == 0);
 		assertTrue(resultProductList.get(0).getVersion().get(0).getBarcodes().getEan8().size() == 0);
-	}
+        assertTrue(resultProductList.get(0).getVersion().get(0).getBarcodes().getUpcA().size() == 0);
+
+    }
 
 	@Test
 	public void shouldSetValidOrder() {

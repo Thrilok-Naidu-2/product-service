@@ -207,7 +207,8 @@ public class ProductEnums {
 		UPC("UPC"),
 		EAN13("EAN13"),
 		EAN8("EAN8"),
-		SHORTCODE("SHORTCODE");
+		SHORTCODE("SHORTCODE"),
+		UPCA("UPCA");
 
 		private String value;
 
