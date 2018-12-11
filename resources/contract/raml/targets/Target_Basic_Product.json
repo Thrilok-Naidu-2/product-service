@@ -646,8 +646,8 @@
 								"items": {
 									"description": "The actual barcode. Mapping  is from I0016/ArticleHeader/Article/UoM/EAN/IntlArticleNo where UoM is the baseUoM IntlArticleNo the barcode value",
 									"type": "string",
-									"minLength": 8,
-									"maxLength": 8
+									"minLength": 12,
+									"maxLength": 12
 								}
 							}
 						}
