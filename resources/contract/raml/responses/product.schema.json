@@ -569,8 +569,8 @@
                   "minItems": 1,
                   "items": {
                     "type": "string",
-                    "minLength": 8,
-                    "maxLength": 8
+                    "minLength": 12,
+                    "maxLength": 12
                   }
                 }
               }
