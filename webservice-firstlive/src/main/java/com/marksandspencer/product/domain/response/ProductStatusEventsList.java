@@ -16,15 +16,15 @@ import java.util.List;
 // the below two lines put a wrapper around the json
 //@JsonTypeInfo(use = JsonTypeInfo.Id.NAME, include = JsonTypeInfo.As.WRAPPER_OBJECT)
 //@JsonTypeName("products")
-public class ProductStatusEventList {
+public class ProductStatusEventsList {
 
 	@JsonProperty("products")
 	private List<ProductStatusEvent> products;
 
-	public ProductStatusEventList() {
+	public ProductStatusEventsList() {
 	}
 
-	public ProductStatusEventList(final List<ProductStatusEvent> products) {
+	public ProductStatusEventsList(final List<ProductStatusEvent> products) {
 		this.products = products;
 	}
 
