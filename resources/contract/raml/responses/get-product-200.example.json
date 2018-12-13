@@ -128,8 +128,6 @@
       "grossWeight": "0.00",
       "unitNetWeight": 55,
       "drainedWeight": 33,
-      "repStartDate": "2015-03-20",
-      "repEndDate": "9999-12-03",
       "unitsOfWeight": "KGM",
       "barcodes": {
         "shortCode" : ["12345"],
@@ -154,8 +152,6 @@
       "unitNetWeight": 65,
       "drainedWeight": 43,
       "unitsOfWeight": "KGM",
-      "repStartDate": "2010-03-20",
-      "repEndDate": "9999-12-03",
       "barcodes": {
         "shortCode" : ["12345"],
         "ean13" : ["1234512345123"],
