@@ -437,7 +437,7 @@
                 </POS>
                 <FoodsUnitWeight>
                     <Function>005</Function>
-                    <Site>Z102</Site>
+                    <Site> </Site>
                     <LockType> </LockType>
                     <PackNetContent>00100</PackNetContent>
                     <UnitNetWeight>00100</UnitNetWeight>

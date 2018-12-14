@@ -158,6 +158,8 @@ public class MessageProcessingAcceptanceTest {
 
     private static final String EVENT_HUB_EXCEPTION_MESSAGE = "Unexpected Exception thrown calling eventhub";
 
+    private static final String FILE_NAME_PRODUCT_EAN_ZF = "sample-product_ean_ZF.xml";
+
     private static final String FILE_NAME_PRODUCT_VERSION = "sample-product-version.xml";
 
     private static final LocalDate START_DATE = LocalDate.parse("20110819", DateTimeFormatter.BASIC_ISO_DATE);
@@ -165,8 +167,6 @@ public class MessageProcessingAcceptanceTest {
     private static final LocalDate START_DATE1 = LocalDate.parse("20120802", DateTimeFormatter.BASIC_ISO_DATE);
 
     private static final LocalDate END_DATE = LocalDate.parse("99991231", DateTimeFormatter.BASIC_ISO_DATE);
-
-    private static final String FILE_NAME_PRODUCT_EAN_ZF = "sample-product_ean_ZF.xml";
 
 
     private static KafkaMessageListenerContainer<String, String> productStatusEventListenerContainer;
@@ -670,29 +670,6 @@ public class MessageProcessingAcceptanceTest {
         assertProductHierarchyValues(productHierarchies.get(5), "G3-05", "03", "HOME FURNISHINGS");
         assertProductHierarchyValues(productHierarchies.get(6), "G2-GM", "02", "GM1");
         assertProductHierarchyValues(productHierarchies.get(7), "MS", "01", "M&S Active Hierarchy");
-    }
-
-    @Test
-    public void shouldCreateVersion() throws InterruptedException {
-
-        addMessageFromFile(FILE_NAME_PRODUCT_VERSION);
-
-        processMessagesIntoProducts();
-        Product product = products.get(0);
-
-        assertThat(270).isEqualTo(product.getVersion().get(0).getDrainedWeight());
-        assertThat(270).isEqualTo(product.getVersion().get(0).getUnitNetWeight());
-        assertThat(START_DATE1).isEqualTo(product.getVersion().get(0).getRepStartDate());
-        assertThat(END_DATE).isEqualTo(product.getVersion().get(0).getRepEndDate());
-        assertThat(Integer.parseInt("20120802")).isEqualTo(product.getVersion().get(0).getVersion());
-        assertThat(270).isEqualTo(product.getVersion().get(1).getDrainedWeight());
-        assertThat(270).isEqualTo(product.getVersion().get(1).getUnitNetWeight());
-        assertThat(START_DATE).isEqualTo(product.getVersion().get(1).getRepStartDate());
-        assertThat(END_DATE).isEqualTo(product.getVersion().get(1).getRepEndDate());
-        assertThat(product.getVersion().get(0).getVersion()).isNotEqualTo(product.getVersion().get(1).getVersion());
-        assertNotNull(product);
-
-
     }
 
     @Test
