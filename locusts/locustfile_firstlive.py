@@ -16,3 +16,19 @@ class WebTests(TaskSet):
             parsed_response = json.loads(response.content)
             for i in range(parsed_response["products"]["listing"]["size"]):
                 productIds.append(parsed_response["products"]["listing"]["content"][i]["productId"])
+
+    @task(12)
+    def product_details_id(self):
+        response = lib.get_http_request(self.client, url="/api/products/v1/firstlive/id/" + random.choice(productIds), name="/api/products/v1/firstlive/id/[id]")
+        parsed_response = json.loads(response.content)
+
+    @task(7)
+    def product_details_post_ids(self):
+        lib.post_http_request(self.client, url="/api/products/v1/firstlive/ids", data=json.dumps({"productId": productIds}))
+
+
+class WebsiteUser(HttpLocust):
+    task_set = WebTests
+    # simulated user will wait between executing each task (in ms)
+    min_wait = 3000
+    max_wait = 5000

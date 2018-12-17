@@ -1,0 +1,22 @@
+{
+  "products": {
+    "listing": {
+      "content": [
+        {
+          "productId": "000000000010008565",
+          "lastUpdatedSource": "2018-05-07T14:42:38Z",
+          "assortmentListType": "Outlet"
+        }
+
+      ],
+      "totalElements": 2,
+      "totalPages": 1,
+      "last": true,
+      "sort": null,
+      "first": true,
+      "numberOfElements": 2,
+      "size": 7,
+      "number": 0
+    }
+  }
+}

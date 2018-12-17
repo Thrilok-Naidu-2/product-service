@@ -10,6 +10,7 @@ import io.restassured.http.ContentType;
 import io.restassured.module.mockmvc.RestAssuredMockMvc;
 import org.junit.Before;
 import org.junit.Test;
+import org.springframework.data.domain.Pageable;
 import org.springframework.data.web.PageableHandlerMethodArgumentResolver;
 import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvcBuilder;
@@ -21,7 +22,10 @@ import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInC
 import static io.restassured.module.mockmvc.RestAssuredMockMvc.given;
 import static org.apache.http.HttpStatus.SC_OK;
 import static org.apache.http.HttpStatus.SC_UNSUPPORTED_MEDIA_TYPE;
+import static org.mockito.Matchers.any;
 import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.times;
+import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 import static org.springframework.http.MediaType.APPLICATION_JSON_VALUE;
 
@@ -44,11 +48,26 @@ public class ProductStatusEventControllerTest {
 
 	private static final String CONTRACT_RAML_PATH = "contract/raml";
 
+	private static final String PARAMETER_PAGE_NO = "page";
+
+	private static final String PARAMETER_PAGE_SIZE = "size";
+
+	private static final int PAGE_NO = 0;
+
+	private static final int PAGE_SIZE = 2;
+
+	private static final String PRODUCT_SERVICE_PATH = "/api/products/v1/";
+
+	private static final String LISTING_PATH = PRODUCT_SERVICE_PATH + "firstlive/listing";
+
 	private static final String CONTRACT_RAML_RESPONSES_PATH = CONTRACT_RAML_PATH + "/responses";
 
 	private static final String CONTRACT_RAML_RESPONSES_GET_PRODUCT_200_SCHEMA_JSON = CONTRACT_RAML_RESPONSES_PATH + "/get-product-status-200.schema.json";
 
 	private static final String CONTRACT_RAML_RESPONSES_GET_PRODUCTS_200_SCHEMA_JSON = CONTRACT_RAML_RESPONSES_PATH + "/get-products-status-200.schema.json";
+
+	private static final String CONTRACT_RAML_RESPONSES_GET_PRODUCTS_LISTING_PAGED_200_SCHEMA_JSON = CONTRACT_RAML_RESPONSES_PATH + "/get-products-status-event-listings-paging-200.example.json";
+
 
 	private static final String PRODUCT_IDS_INPUT_XML = "<products>\n"
 			+ "    <productId>1234</productId>\n"
@@ -63,6 +82,23 @@ public class ProductStatusEventControllerTest {
 	public void setup() {
 		final MockMvcBuilder mocMvcBuilder = MockMvcBuilders.standaloneSetup(new ProductStatusEventController(productStatusEventService)).setCustomArgumentResolvers(new PageableHandlerMethodArgumentResolver()).setControllerAdvice(new RestResponseEntityExceptionHandler());
 		RestAssuredMockMvc.standaloneSetup(mocMvcBuilder);
+	}
+
+	@Test
+	public void shouldGetProductListingForJson() throws Exception {
+		when(productStatusEventService.getProductStatusEventListing(any(Pageable.class))).thenReturn(ProductStatusEventFactory.getProductStatusEventsListing());
+
+		given()
+				.accept(APPLICATION_JSON_VALUE)
+				.queryParam(PARAMETER_PAGE_NO, PAGE_NO)
+				.queryParam(PARAMETER_PAGE_SIZE, PAGE_SIZE)
+				.when()
+				.get(LISTING_PATH)
+				.then()
+				.statusCode(SC_OK)
+				.body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCTS_LISTING_PAGED_200_SCHEMA_JSON));
+
+		verify(productStatusEventService, times(1)).getProductStatusEventListing(any(Pageable.class));
 	}
 
 	@Test

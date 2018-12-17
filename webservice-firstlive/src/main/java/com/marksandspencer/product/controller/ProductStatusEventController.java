@@ -33,7 +33,7 @@ public class ProductStatusEventController {
 		this.productStatusEventService = productStatusEventService;
 	}
 
-	@RequestMapping(value = "/v1/listing", method = RequestMethod.GET, produces = "application/json")
+	@RequestMapping(value = "/v1/firstlive/listing", method = RequestMethod.GET, produces = "application/json")
 	@ApiImplicitParams({
 			@ApiImplicitParam(name = "page", dataType = "integer", paramType = "query",
 					value = "Results page you want to retrieve (0..N)"),
@@ -48,7 +48,7 @@ public class ProductStatusEventController {
 																 @RequestParam(value = "updatedToDate", required = false) final String updatedToDate,
 																 @RequestParam(value = "assortmentListType", required = false) final String assortmentListType
 	) {
-		return new ResponseEntity(new ProductStatusEventList((PageImpl<ProductStatusEventListing>) productStatusEventService.getProductsListings(pageable)), HttpStatus.OK);
+		return new ResponseEntity(new ProductStatusEventList((PageImpl<ProductStatusEventListing>) productStatusEventService.getProductStatusEventListing(pageable)), HttpStatus.OK);
 	}
 
 	@RequestMapping(value = "/v1/firstlive/id/{productId}", method = RequestMethod.GET, produces = MediaType.APPLICATION_JSON_VALUE)

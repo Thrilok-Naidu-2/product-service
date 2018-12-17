@@ -2,7 +2,6 @@ package com.marksandspencer.product.service.impl;
 
 import com.marksandspencer.product.domain.ProductStatusEvent;
 import com.marksandspencer.product.domain.ProductStatusEventListing;
-import com.marksandspencer.product.domain.response.ProductStatusEventList;
 import com.marksandspencer.product.exception.NoProductFoundException;
 import com.marksandspencer.product.repository.ProductStatusEventRepository;
 import com.marksandspencer.product.service.ProductStatusEventService;
@@ -10,11 +9,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
-import java.time.Instant;
 import java.util.List;
-import java.util.Optional;
-
-import static org.apache.commons.lang3.StringUtils.isNotEmpty;
 
 @Service
 public class ProductStatusEventServiceImpl implements ProductStatusEventService {
@@ -26,7 +21,7 @@ public class ProductStatusEventServiceImpl implements ProductStatusEventService 
 	}
 
 	@Override
-	public Page<ProductStatusEventListing> getProductsListings(final Pageable pageable) {
+	public Page<ProductStatusEventListing> getProductStatusEventListing(final Pageable pageable) {
 		Page<ProductStatusEvent> pageProductStatusEvent = null;
 
 		pageProductStatusEvent = productStatusEventRepository.findAll(pageable);

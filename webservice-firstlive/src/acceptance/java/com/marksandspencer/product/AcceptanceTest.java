@@ -18,6 +18,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.context.embedded.LocalServerPort;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.mock.mockito.MockBean;
+import org.springframework.data.domain.Pageable;
 import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.TestPropertySource;
@@ -33,6 +34,7 @@ import static org.hamcrest.CoreMatchers.containsString;
 import static org.hamcrest.CoreMatchers.not;
 import static org.hamcrest.core.IsEqual.equalTo;
 import static org.junit.Assert.assertTrue;
+import static org.mockito.Matchers.any;
 import static org.mockito.Matchers.anyList;
 import static org.mockito.Matchers.anyString;
 import static org.mockito.Mockito.times;
@@ -81,6 +83,8 @@ public class AcceptanceTest {
 
 	private static final String[] SCHEMA_EXTENSIONS = {"schema.json"};
 
+	private final String getProductLising  = "listing";
+
 	@Autowired
 	private UserConfig userConfig;
 
@@ -91,6 +95,18 @@ public class AcceptanceTest {
 	public void setup() {
 		final UserConfig.User user = userConfig.getUser();
 		RestAssured.authentication = basic(user.getName(), user.getPassword());
+	}
+
+	@Test
+	public void shouldGetAllProducts() {
+		final String path = baseUrl + port + productFirstLiveServiceUri + getProductLising;
+
+		when(mockProductStatusEventService.getProductStatusEventListing(any(Pageable.class))).thenReturn(ProductStatusEventFactory.getProductStatusEventsListing());
+
+		given().config(relaxedValidationConfig).contentType(ContentType.JSON)
+				.get(path).then().statusCode(HttpStatus.SC_OK)
+				.body("products.listing.content.size()", equalTo(1));
+		verify(mockProductStatusEventService, times(1)).getProductStatusEventListing(any(Pageable.class));
 	}
 
 	@Test
