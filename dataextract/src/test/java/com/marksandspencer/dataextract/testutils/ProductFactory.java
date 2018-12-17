@@ -80,6 +80,8 @@ public class ProductFactory {
 
 	private static final String shortCode = "1234";
 
+    private static final String upcA = "182289010021";
+
 	private static final LocalDate SUSPENDED_DATE = LocalDate.of(2016, Month.SEPTEMBER, 27);
 
 	private static final LocalDate ACTIVATION_DATE = LocalDate.of(2014, Month.SEPTEMBER, 27);
@@ -111,6 +113,7 @@ public class ProductFactory {
 		BARCODE.setUpc(upc);
 		BARCODE.setEan8(ean8);
 		BARCODE.setShortCode(shortCode);
+		BARCODE.setUpcA(upcA);
 		product.setBarcodes(BARCODE);
 		product.setStatus(STATUS);
 		product.setProductType(PRODUCT_TYPE);

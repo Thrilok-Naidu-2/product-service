@@ -105,7 +105,7 @@ public class ProductDeletedVersion {
                     .append(ean13, barcodes.ean13)
                     .append(ean8, barcodes.ean8)
                     .append(upc, barcodes.upc)
-                    .append(upc, barcodes.upcA)
+                    .append(upcA, barcodes.upcA)
                     .isEquals();
         }
 
