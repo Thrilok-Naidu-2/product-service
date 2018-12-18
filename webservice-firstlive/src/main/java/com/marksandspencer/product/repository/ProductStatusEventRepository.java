@@ -1,6 +1,8 @@
 package com.marksandspencer.product.repository;
 
 import com.marksandspencer.product.domain.ProductStatusEvent;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.data.mongodb.repository.MongoRepository;
 import org.springframework.stereotype.Repository;
 
@@ -18,4 +20,5 @@ public interface ProductStatusEventRepository extends MongoRepository<ProductSta
 
 	List<ProductStatusEvent> findByProductIdInAndStatusAndFirstStatusEvent(final List<String> productIds, final String status, final boolean firstStatusEvent);
 
+	Page<ProductStatusEvent> findByStatusAndFirstStatusEvent(final Pageable pageable, final String status, final boolean firstStatusEvent);
 }

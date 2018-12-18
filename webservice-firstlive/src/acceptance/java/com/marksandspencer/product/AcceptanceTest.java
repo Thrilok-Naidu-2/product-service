@@ -83,7 +83,7 @@ public class AcceptanceTest {
 
 	private static final String[] SCHEMA_EXTENSIONS = {"schema.json"};
 
-	private final String getProductLising  = "listing";
+	private final String getProductListing  = "listing";
 
 	@Autowired
 	private UserConfig userConfig;
@@ -99,14 +99,14 @@ public class AcceptanceTest {
 
 	@Test
 	public void shouldGetAllProducts() {
-		final String path = baseUrl + port + productFirstLiveServiceUri + getProductLising;
+		final String path = baseUrl + port + productFirstLiveServiceUri + getProductListing;
 
-		when(mockProductStatusEventService.getProductStatusEventListing(any(Pageable.class))).thenReturn(ProductStatusEventFactory.getProductStatusEventsListing());
+		when(mockProductStatusEventService.getProductStatusEventListing(any(Pageable.class), anyString())).thenReturn(ProductStatusEventFactory.getProductStatusEventsListing());
 
 		given().config(relaxedValidationConfig).contentType(ContentType.JSON)
 				.get(path).then().statusCode(HttpStatus.SC_OK)
 				.body("products.listing.content.size()", equalTo(1));
-		verify(mockProductStatusEventService, times(1)).getProductStatusEventListing(any(Pageable.class));
+		verify(mockProductStatusEventService, times(1)).getProductStatusEventListing(any(Pageable.class), anyString());
 	}
 
 	@Test

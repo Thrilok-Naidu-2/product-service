@@ -21,10 +21,10 @@ public class ProductStatusEventServiceImpl implements ProductStatusEventService 
 	}
 
 	@Override
-	public Page<ProductStatusEventListing> getProductStatusEventListing(final Pageable pageable) {
+	public Page<ProductStatusEventListing> getProductStatusEventListing(final Pageable pageable, final String status) {
 		Page<ProductStatusEvent> pageProductStatusEvent = null;
 
-		pageProductStatusEvent = productStatusEventRepository.findAll(pageable);
+		pageProductStatusEvent = productStatusEventRepository.findByStatusAndFirstStatusEvent(pageable, status, true);
 
 		return pageProductStatusEvent.map(ProductStatusEventListing::new);
 	}

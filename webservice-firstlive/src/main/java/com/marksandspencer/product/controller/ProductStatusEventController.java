@@ -18,7 +18,6 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
-import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import javax.validation.Valid;
@@ -43,12 +42,8 @@ public class ProductStatusEventController {
 					value = "Sorting criteria in the format: property(,asc|desc). "
 							+ "Default sort order is ascending. "
 							+ "Multiple sort criteria are supported.")})
-	public ResponseEntity<ProductStatusEventList> getAllProducts(final Pageable pageable,
-																 @RequestParam(value = "updatedFromDate", required = false) final String updatedFromDate,
-																 @RequestParam(value = "updatedToDate", required = false) final String updatedToDate,
-																 @RequestParam(value = "assortmentListType", required = false) final String assortmentListType
-	) {
-		return new ResponseEntity(new ProductStatusEventList((PageImpl<ProductStatusEventListing>) productStatusEventService.getProductStatusEventListing(pageable)), HttpStatus.OK);
+	public ResponseEntity<ProductStatusEventList> getAllProducts(final Pageable pageable) {
+		return new ResponseEntity(new ProductStatusEventList((PageImpl<ProductStatusEventListing>) productStatusEventService.getProductStatusEventListing(pageable, Constant.PRODUCT_LIVE_STATUS)), HttpStatus.OK);
 	}
 
 	@RequestMapping(value = "/v1/firstlive/id/{productId}", method = RequestMethod.GET, produces = MediaType.APPLICATION_JSON_VALUE)

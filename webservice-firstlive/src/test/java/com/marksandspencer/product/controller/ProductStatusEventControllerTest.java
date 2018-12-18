@@ -23,6 +23,7 @@ import static io.restassured.module.mockmvc.RestAssuredMockMvc.given;
 import static org.apache.http.HttpStatus.SC_OK;
 import static org.apache.http.HttpStatus.SC_UNSUPPORTED_MEDIA_TYPE;
 import static org.mockito.Matchers.any;
+import static org.mockito.Matchers.anyString;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
@@ -86,7 +87,7 @@ public class ProductStatusEventControllerTest {
 
 	@Test
 	public void shouldGetProductListingForJson() throws Exception {
-		when(productStatusEventService.getProductStatusEventListing(any(Pageable.class))).thenReturn(ProductStatusEventFactory.getProductStatusEventsListing());
+		when(productStatusEventService.getProductStatusEventListing(any(Pageable.class), anyString())).thenReturn(ProductStatusEventFactory.getProductStatusEventsListing());
 
 		given()
 				.accept(APPLICATION_JSON_VALUE)
@@ -98,7 +99,7 @@ public class ProductStatusEventControllerTest {
 				.statusCode(SC_OK)
 				.body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCTS_LISTING_PAGED_200_SCHEMA_JSON));
 
-		verify(productStatusEventService, times(1)).getProductStatusEventListing(any(Pageable.class));
+		verify(productStatusEventService, times(1)).getProductStatusEventListing(any(Pageable.class), anyString());
 	}
 
 	@Test

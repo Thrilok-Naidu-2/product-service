@@ -9,7 +9,7 @@ import java.util.List;
 
 public interface ProductStatusEventService {
 
-	Page<ProductStatusEventListing> getProductStatusEventListing(final Pageable pageable);
+	Page<ProductStatusEventListing> getProductStatusEventListing(final Pageable pageable, final String status);
 
 	ProductStatusEvent getFirstProductStatusEventByProductIdAndStatus(final String productId, final String status);
 

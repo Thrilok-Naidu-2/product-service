@@ -112,7 +112,7 @@ public class DownstreamIntegrationTest {
 	}
 
 	@Test
-	public void getsProducts() {
+	public void getFirstLiveProducts() {
 		given()
 				.config(relaxedValidationConfig)
 				.when()
@@ -120,7 +120,6 @@ public class DownstreamIntegrationTest {
 				.then()
 				.statusCode(200)
 				.body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCTS_LISTING_PAGED_200_SCHEMA_JSON));
-				//.body("products.listing.totalElements", equalTo(initialData + newlyCreatedProducts.size()));
 	}
 
 	@Test
