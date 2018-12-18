@@ -4,6 +4,7 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
+import org.apache.commons.lang3.builder.ToStringBuilder;
 
 import java.util.List;
 
@@ -237,6 +238,10 @@ public class Version {
 		@JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
 		private List<String> upc;
 
+		@JsonProperty
+		@JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
+		private List<String> upcA;
+
 		public List<String> getShortCode() {
 			return shortCode;
 		}
@@ -269,6 +274,13 @@ public class Version {
 			this.upc = upc;
 		}
 
+		public List<String> getUpcA() {
+			return upcA;
+		}
+
+		public void setUpcA(List<String> upcA) {
+			this.upcA = upcA;
+		}
 
 		@Override
 		public boolean equals(Object o) {
@@ -283,6 +295,7 @@ public class Version {
 					.append(ean13, barcodes.ean13)
 					.append(ean8, barcodes.ean8)
 					.append(upc, barcodes.upc)
+					.append(upcA, barcodes.upcA)
 					.isEquals();
 		}
 
@@ -293,17 +306,19 @@ public class Version {
 					.append(ean13)
 					.append(ean8)
 					.append(upc)
+					.append(upcA)
 					.toHashCode();
 		}
 
 		@Override
 		public String toString() {
-			return "Barcodes{"
-					+ "shortCode=" + shortCode
-					+ ", ean13=" + ean13
-					+ ", ean8=" + ean8
-					+ ", upc=" + upc
-					+ '}';
+			return new ToStringBuilder(this)
+					.append("shortCode", shortCode)
+					.append("ean13", ean13)
+					.append("ean8", ean8)
+					.append("upc", upc)
+					.append("upcA", upcA)
+					.toString();
 		}
 	}
 

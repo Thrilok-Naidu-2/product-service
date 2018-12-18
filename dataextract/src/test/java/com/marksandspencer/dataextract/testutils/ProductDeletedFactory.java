@@ -67,11 +67,13 @@ public class ProductDeletedFactory {
 		List<String> ean8 = asList("12345678");
 		List<String> ean13 = asList("0123456701234");
 		List<String> upc = asList("01234567");
+		List<String> upcA = asList("182289010021");
 		ProductDeletedVersion.Barcodes barcode = new ProductDeletedVersion.Barcodes();
 		barcode.setEan8(ean8);
 		barcode.setUpc(upc);
 		barcode.setEan13(ean13);
 		barcode.setShortCode(shortCodes);
+		barcode.setUpcA(upcA);
 		return barcode;
 	}
 

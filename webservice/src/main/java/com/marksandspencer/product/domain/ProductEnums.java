@@ -535,6 +535,7 @@ public class ProductEnums {
 		shortCode("shortCode"),
 		ean13("ean13"),
 		ean8("ean8"),
+		upcA("upcA"),
         empty("");
         private String value;
 

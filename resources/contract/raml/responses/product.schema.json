@@ -115,6 +115,12 @@
                 "string",
                 "null"
               ]
+            },
+            "upcA": {
+              "type": [
+                "string",
+                "null"
+              ]
             }
           }
         },
@@ -545,6 +551,16 @@
                     "type": "string",
                     "minLength": 8,
                     "maxLength": 8
+                  }
+                },
+                "upcA": {
+                  "description": "Defines the type of barcode - EAN8, EAN13, UPC. Mapping  is from I0016/ArticleHeader/Article/UoM/EAN/IntlArticleNoCat where UoM is the baseUoM.",
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                    "type": "string",
+                    "minLength": 12,
+                    "maxLength": 12
                   }
                 }
               }

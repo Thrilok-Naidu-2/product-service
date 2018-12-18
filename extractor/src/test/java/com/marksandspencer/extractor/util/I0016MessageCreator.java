@@ -16,6 +16,8 @@ public class I0016MessageCreator {
 
     private static final String BARCODE_LONG = "1231231231231";
 
+    private static final String BARCODE_UPCA = "182289010021";
+
     private static final String CREATED_ON = "20110217";
 
     private static final String CREATED_AT = "2017-03-14T13:23:03";
@@ -235,6 +237,7 @@ public class I0016MessageCreator {
         final I0016Message.Ean ean2 = new I0016Message.Ean();
         final I0016Message.Ean ean3 = new I0016Message.Ean();
         final I0016Message.Ean ean4 = new I0016Message.Ean();
+        final I0016Message.Ean ean5 = new I0016Message.Ean();
         uom.setUomName(EA);
         ean.setIntlArticleNo(BARCODE_MED);
         ean.setIntlArticleNoCat("Z1");
@@ -244,7 +247,9 @@ public class I0016MessageCreator {
         ean3.setIntlArticleNoCat("ZB");
         ean4.setIntlArticleNo(BARCODE_SHORT);
         ean4.setIntlArticleNoCat("Z3");
-        uom.setEan(Arrays.asList(ean, ean2, ean3, ean4));
+        ean5.setIntlArticleNo(BARCODE_UPCA);
+        ean5.setIntlArticleNoCat("ZD");
+        uom.setEan(Arrays.asList(ean, ean2, ean3, ean4, ean5));
         uom.setMainIntlArticleNo(BARCODE_MED);
         uomList.add(uom);
         return uomList;

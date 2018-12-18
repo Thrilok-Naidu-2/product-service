@@ -820,6 +820,10 @@ public class Product {
         @Field(value = "SHORTCODE")
         private String shortCode;
 
+        @JsonProperty(value = "UPCA")
+        @Field(value = "UPCA")
+        private String upcA;
+
         public String getUpc() {
             return upc;
         }
@@ -852,13 +856,23 @@ public class Product {
             this.shortCode = shortCode;
         }
 
+        public String getUpcA() {
+            return upcA;
+        }
+
+        public void setUpcA(String upcA) {
+            this.upcA = upcA;
+        }
+
         @Override
         public String toString() {
-            return "{UPC='" + upc + '\''
-                    + ", EAN13='" + ean13 + '\''
-                    + ", EAN8='" + ean8 + '\''
-                    + ", SHORTCODE='" + shortCode + '\''
-                    + '}';
+            return new ToStringBuilder(this)
+                    .append("upc", upc)
+                    .append("ean13", ean13)
+                    .append("ean8", ean8)
+                    .append("shortCode", shortCode)
+                    .append("upcA", upcA)
+                    .toString();
         }
 
     }

@@ -745,6 +745,8 @@ public class ProductSearchAcceptanceTest {
 			contentRoot.body("[%d].barcodes.EAN13", withArgs(i), is(product.getBarcodes().getEan13()));
 			contentRoot.body("[%d].barcodes.EAN8", withArgs(i), is(product.getBarcodes().getEan8()));
 			contentRoot.body("[%d].barcodes.SHORTCODE", withArgs(i), is(product.getBarcodes().getShortCode()));
+			contentRoot.body("[%d].barcodes.UPCA", withArgs(i), is(product.getBarcodes().getUpcA()));
+
 			if (product.getStrokeNumber() != null) {
 				contentRoot.body("[%d].strokeNumber", withArgs(i), is(product.getStrokeNumber()));
 			}
