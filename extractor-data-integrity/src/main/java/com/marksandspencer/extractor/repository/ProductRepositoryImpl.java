@@ -35,11 +35,11 @@ public class ProductRepositoryImpl implements ProductRepositoryDistinct {
 	}
 
 	@Override
-	public List<SourceTransactionIdCount> findSourceTransactionIdsBetweenDates(final Instant dateFrom, final Instant dateTo) {
+	public List<SourceTransactionIdCount> findSourceTransactionIdsBetweenDates(final Instant dateFrom, final Instant dateTo, List<String> iDocsListFromSap) {
 
 		Aggregation agg = newAggregation(
-				match(Criteria.where("lastUpdatedSource").gte(dateFrom)
-						.lt(dateTo)),
+				match(Criteria.where("lastUpdatedSource").gte(dateFrom).lt(dateTo)),
+				match(Criteria.where("sourceTransactionId").in(iDocsListFromSap)),
 				group("sourceTransactionId").count().as("total"),
 				project("total").and("sourceTransactionId").previousOperation(),
 				sort(Sort.Direction.ASC, "sourceTransactionId")
