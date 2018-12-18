@@ -47,12 +47,17 @@ public class ProductDataIntegrityProcessor implements DataIntegrityProcessor {
 			dataIntegrityResult.setSingleOrSSArticleCountInSap(DataReconciliationHelper.getLongForString(mdInterface.getMdArticleStatus().getSingleOrSalesSetArticleCount()));
 		}
 
-		final List<ProductIdWithCategory> fullProductList = productRepository.findProductByLastUpdatedSourceBetween(startTime, endTime);
-		logger.info("Count of products updated for date range {}", fullProductList.size());
+		Instant startDate = DataReconciliationHelper.resetFromDateTimeToZero(startTime);
+		Instant endDate = DataReconciliationHelper.resetToDateTimeToMax(endTime);
+		final List<String> iDocsListFromSap = mdInterface.getMdInterfaceItems().stream().map(item -> item.getiDocNum()).distinct().collect(Collectors.toList());
+		logger.info("Count of IDocs from Sap {}", iDocsListFromSap.size());
 
-		reconcileIDocDetails(mdInterface, startTime, endTime, dataIntegrityResult);
-		reconcileSingleOrSalesSetArticles(mdInterface, fullProductList, startTime, endTime, dataIntegrityResult);
-		reconcileVariantArticles(mdInterface, fullProductList, startTime, endTime, dataIntegrityResult);
+		final List<ProductIdWithCategory> fullProductList = productRepository.findProductByLastUpdatedSourceBetweenAndSourceTransactionIdIn(startDate, endDate, iDocsListFromSap);
+		logger.info("Count of products updated for date range {} - {} : {}", startDate, endDate, fullProductList.size());
+
+		reconcileIDocDetails(mdInterface, startDate, endDate, iDocsListFromSap, dataIntegrityResult);
+		reconcileSingleOrSalesSetArticles(mdInterface, fullProductList, dataIntegrityResult);
+		reconcileVariantArticles(mdInterface, fullProductList, dataIntegrityResult);
 
 		return dataIntegrityResult;
 	}
@@ -60,7 +65,7 @@ public class ProductDataIntegrityProcessor implements DataIntegrityProcessor {
 	/**
 	 * Below method compare SingleOrSS Articles of SAP and DB and store the delta in Reconciliation DB.
 	 */
-	private void reconcileSingleOrSalesSetArticles(final I0882Message.MdInterface mdInterface, final List<ProductIdWithCategory> fullProductList, final Instant startTime, final Instant endTime, final DataIntegrityResult dataIntegrityResult) {
+	private void reconcileSingleOrSalesSetArticles(final I0882Message.MdInterface mdInterface, final List<ProductIdWithCategory> fullProductList, final DataIntegrityResult dataIntegrityResult) {
 
 		List<String> singleOrSalesSetArticleListFromMongo;
 		List<String> singleOrSalesSetArticlesPresentInSapNotInMongo = new ArrayList<>();
@@ -93,7 +98,7 @@ public class ProductDataIntegrityProcessor implements DataIntegrityProcessor {
 	/**
 	 * Below method compare Variant Articles of SAP and DB and store the delta in Reconciliation DB.
 	 */
-	private void reconcileVariantArticles(final I0882Message.MdInterface mdInterface, final List<ProductIdWithCategory> fullProductList, final Instant endTime, final Instant startTime, final DataIntegrityResult dataIntegrityResult) {
+	private void reconcileVariantArticles(final I0882Message.MdInterface mdInterface, final List<ProductIdWithCategory> fullProductList, final DataIntegrityResult dataIntegrityResult) {
 
 		List<String> varArticleListFromSap;
 		List<String> varArticleListFromMongo;
@@ -130,12 +135,12 @@ public class ProductDataIntegrityProcessor implements DataIntegrityProcessor {
 	/**
 	 * Below method compare Idoc numbers of SAP and DB and store the delta in Reconciliation DB.
 	 */
-	private void reconcileIDocDetails(final I0882Message.MdInterface mdInterface, final Instant startTime, final Instant endTime, final DataIntegrityResult dataIntegrityResult) {
+	private void reconcileIDocDetails(final I0882Message.MdInterface mdInterface, final Instant startDate, final Instant endDate, List<String> iDocsListFromSap, final DataIntegrityResult dataIntegrityResult) {
 
 		List<String> iDocsPresentInSapNotInMongo = new ArrayList<>();
 		List<String> iDocsPresentInMongoNotInSap = new ArrayList<>();
-		final List<String> iDocsListFromSap = mdInterface.getMdInterfaceItems().stream().map(item -> item.getiDocNum()).distinct().collect(Collectors.toList());
-		final List<SourceTransactionIdCount> sourceTransactionIds = productRepository.findSourceTransactionIdsBetweenDates(startTime, endTime);
+
+		final List<SourceTransactionIdCount> sourceTransactionIds = productRepository.findSourceTransactionIdsBetweenDates(startDate, endDate, iDocsListFromSap);
 		logger.info("Count of IDocs in Mongo {}", sourceTransactionIds.size());
 		final List<String> iDocsListFromMongo = sourceTransactionIds.stream().map(item -> item.getSourceTransactionId()).collect(Collectors.toList());
 

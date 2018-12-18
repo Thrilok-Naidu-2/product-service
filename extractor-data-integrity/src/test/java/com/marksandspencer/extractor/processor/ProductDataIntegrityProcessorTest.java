@@ -13,9 +13,11 @@ import org.junit.BeforeClass;
 import org.junit.Test;
 
 import java.time.Instant;
+import java.util.ArrayList;
 import java.util.List;
 
 import static org.junit.Assert.assertEquals;
+import static org.mockito.Matchers.any;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
@@ -42,6 +44,8 @@ public class ProductDataIntegrityProcessorTest {
 
 	public static final Instant endTime = DataReconciliationHelper.getInstantForDateTime("04.07.2018 01:00:00", "dd.MM.yyyy HH:mm:ss");
 
+	public static List<String> iDocsListFromSap = new ArrayList<>();
+
 	@BeforeClass
 	public static void getMessage() {
 
@@ -54,8 +58,8 @@ public class ProductDataIntegrityProcessorTest {
 	@Test
 	public void testGetDataIntegrityResult() throws Exception {
 
-		when(productRepository.findSourceTransactionIdsBetweenDates(startTime, endTime)).thenReturn(sourceTransactionIdCountList);
-		when(productRepository.findProductByLastUpdatedSourceBetween( startTime, endTime)).thenReturn(fullProductList);
+		when(productRepository.findSourceTransactionIdsBetweenDates(any(Instant.class), any(Instant.class), any(List.class))).thenReturn(sourceTransactionIdCountList);
+		when(productRepository.findProductByLastUpdatedSourceBetweenAndSourceTransactionIdIn(any(Instant.class), any(Instant.class), any(List.class))).thenReturn(fullProductList);
 
 		DataIntegrityResult dataIntegrityResult = productDataIntegrityProcessor.getDataIntegrityResult(mdInterface, startTime, endTime);
 
