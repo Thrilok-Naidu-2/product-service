@@ -56,6 +56,9 @@ public class DownstreamIntegrationTest {
 
 	private static final String PRODUCT_ID_PATH = "products[0].productId";
 
+	private static final String CONTRACT_RAML_RESPONSES_GET_PRODUCTS_LISTING_PAGED_200_SCHEMA_JSON = CONTRACT_RAML_RESPONSES_PATH + "/get-products-firstlive-listings-paging-200.example.json";
+
+
 	@Autowired
 	private ProductStatusEventRepository productStatusEventRepository;
 
@@ -106,6 +109,17 @@ public class DownstreamIntegrationTest {
 		if (newlyCreatedProducts != null && newlyCreatedProducts.size() > 0) {
 			productStatusEventRepository.delete(newlyCreatedProducts);
 		}
+	}
+
+	@Test
+	public void getFirstLiveProducts() {
+		given()
+				.config(relaxedValidationConfig)
+				.when()
+				.get(path + V1 + PRODUCT_FIRSTLIVE_PATH + "listing")
+				.then()
+				.statusCode(200)
+				.body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCTS_LISTING_PAGED_200_SCHEMA_JSON));
 	}
 
 	@Test
