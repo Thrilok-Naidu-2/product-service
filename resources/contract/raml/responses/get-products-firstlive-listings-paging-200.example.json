@@ -5,7 +5,8 @@
         {
           "productId": "000000000010008565",
           "lastUpdatedSource": "2018-05-07T14:42:38Z",
-          "assortmentListType": "Outlet"
+          "assortmentListType": "Outlet",
+          "status":"05"
         }
 
       ],

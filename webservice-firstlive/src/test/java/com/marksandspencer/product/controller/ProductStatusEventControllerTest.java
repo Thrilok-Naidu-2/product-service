@@ -67,7 +67,7 @@ public class ProductStatusEventControllerTest {
 
 	private static final String CONTRACT_RAML_RESPONSES_GET_PRODUCTS_200_SCHEMA_JSON = CONTRACT_RAML_RESPONSES_PATH + "/get-products-status-200.schema.json";
 
-	private static final String CONTRACT_RAML_RESPONSES_GET_PRODUCTS_LISTING_PAGED_200_SCHEMA_JSON = CONTRACT_RAML_RESPONSES_PATH + "/get-products-status-event-listings-paging-200.example.json";
+	private static final String CONTRACT_RAML_RESPONSES_GET_PRODUCTS_LISTING_PAGED_200_SCHEMA_JSON = CONTRACT_RAML_RESPONSES_PATH + "/get-products-firstlive-listings-paging-200.example.json";
 
 
 	private static final String PRODUCT_IDS_INPUT_XML = "<products>\n"

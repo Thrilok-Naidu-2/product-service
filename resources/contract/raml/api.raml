@@ -668,7 +668,21 @@ traits: !include common/common-traits.yaml
           application/json:
             type: !include responses/get-products-status-200.schema.json
             example: !include responses/get-products-status-200.example.json
-
+/firstlive/listing:
+  description: |
+       This returns a listing of all of the datasets available for the api with status 05.
+  type: general-types
+  post:
+    displayName: GET_product_firstlive_listing
+    description: |
+      get the list of products with status 05
+    securedBy: basic
+    responses:
+      200:
+        body:
+          application/json:
+            type: !include responses/get-products-firstlive-listings-paging-200.schema.json
+            example: !include responses/get-products-firstlive-listings-paging-200.example.json
 /dataextract:
   description: Extracting all products
   type: general-types
