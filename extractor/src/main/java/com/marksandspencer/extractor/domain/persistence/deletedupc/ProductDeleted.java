@@ -60,7 +60,6 @@ public class ProductDeleted {
     private String lastActiveOffset;
 
     @JsonProperty
-    @LastModifiedDate
     @JsonSerialize(using = CustomInstantIsoSerializer.class)
     @JsonDeserialize(using = CustomInstantIsoDeserializer.class)
     private Instant lastActiveDate;
