@@ -28,6 +28,7 @@ import java.util.List;
         "sourceTransactionId",
         "offset",
         "lastActiveOffset",
+        "lastActiveDate",
         "lastUpdated",
         "lastUpdatedSource",
         "status",
@@ -57,6 +58,12 @@ public class ProductDeleted {
 
     @JsonProperty
     private String lastActiveOffset;
+
+    @JsonProperty
+    @LastModifiedDate
+    @JsonSerialize(using = CustomInstantIsoSerializer.class)
+    @JsonDeserialize(using = CustomInstantIsoDeserializer.class)
+    private Instant lastActiveDate;
 
     @JsonProperty
     @LastModifiedDate
@@ -120,6 +127,14 @@ public class ProductDeleted {
         this.lastActiveOffset = lastActiveOffset;
     }
 
+    public Instant getLastActiveDate() {
+        return lastActiveDate;
+    }
+
+    public void setLastActiveDate(Instant lastActiveDate) {
+        this.lastActiveDate = lastActiveDate;
+    }
+
     public Instant getLastUpdated() {
         return lastUpdated;
     }
@@ -174,6 +189,7 @@ public class ProductDeleted {
                 .append(sourceTransactionId, product.sourceTransactionId)
                 .append(offset, product.offset)
                 .append(lastActiveOffset, product.lastActiveOffset)
+                .append(lastActiveDate, product.lastActiveDate)
                 .append(lastUpdatedSource, product.lastUpdatedSource)
                 .append(status, product.status)
                 .append(assortmentListType, product.assortmentListType)
@@ -189,6 +205,7 @@ public class ProductDeleted {
                 .append(sourceTransactionId)
                 .append(offset)
                 .append(lastActiveOffset)
+                .append(lastActiveDate)
                 .append(lastUpdatedSource)
                 .append(status)
                 .append(assortmentListType)
@@ -204,6 +221,7 @@ public class ProductDeleted {
                 .append("sourceTransactionId", sourceTransactionId)
                 .append("offset", offset)
                 .append("lastActiveOffset", lastActiveOffset)
+                .append("lastActiveDate", lastActiveDate)
                 .append("lastUpdated", lastUpdated)
                 .append("lastUpdatedSource", lastUpdatedSource)
                 .append("status", status)
