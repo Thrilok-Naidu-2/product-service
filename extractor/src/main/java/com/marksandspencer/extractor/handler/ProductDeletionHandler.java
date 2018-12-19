@@ -166,6 +166,7 @@ public class ProductDeletionHandler {
 
     private void getDetailsFromExistingProduct(Product existingProduct, ProductDeleted productDeleted) {
         productDeleted.setLastActiveOffset(existingProduct.getOffset());
+        productDeleted.setLastActiveDate(existingProduct.getLastUpdatedSource());
         List<Version> existingProductVersions = existingProduct.getVersion();
         if (notEmptyCollection(existingProductVersions)) {
             List<ProductDeletedVersion> versions = existingProductVersions.stream().map(this::copyExistingVersiontoDeletedVersion).collect(Collectors.toList());
