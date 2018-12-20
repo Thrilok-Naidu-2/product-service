@@ -208,6 +208,7 @@ public class ProductDeletionHandler {
             barcodes.setEan13(existingBarcodes.getEan13());
             barcodes.setEan8(existingBarcodes.getEan8());
             barcodes.setUpc(existingBarcodes.getUpc());
+            barcodes.setUpcA(existingBarcodes.getUpcA());
             productDeletedVersion.setBarcodes(barcodes);
         }
         return productDeletedVersion;
