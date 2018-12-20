@@ -151,29 +151,6 @@
 			"description": "Indicates whether an article requires a barcode - loose oranges does not. Mapping I0016/ArticleHeader/Article/BarcodeReqInd. True is when x or X is present",
 			"type": "boolean"
 		},
-		"2DBarcode": {
-			"description": "Indicates whether an article has a 2D barcode and when. Only the dates for when the 2D barcode will be present are captured. C&H only ",
-			"type": "array",
-			"items": {
-				"type": "object",
-				"properties": {
-					"startDate": {
-						"description": "First date when the 2d barcode is present. Mapped from PLM I0849. The season is converted into dates",
-						"type": "string",
-						"pattern": "^[0-9]{4}-[0-1][0-9]-[0-3][0-9]"
-					},
-					"endDate": {
-						"description": "last day when the 2d barcode is present. Mapped from PLM I0849. The season is converted into dates",
-						"type": "string",
-						"pattern": "^[0-9]{4}-[0-1][0-9]-[0-3][0-9]"
-					}
-				},
-				"required": [
-					"startDate",
-					"endDate"
-				]
-			}
-		},
 		"ecomExclusive": {
 			"description": "Ecom exclusive product flag. Mapping I0016/ArticleHeader/Article/EcomExclDesc. True is YES (in any form of small and capital letters) everything else is false",
 			"type": "boolean"
