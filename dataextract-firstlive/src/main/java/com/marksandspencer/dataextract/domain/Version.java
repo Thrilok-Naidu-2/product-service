@@ -3,6 +3,7 @@ package com.marksandspencer.dataextract.domain;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
+import org.apache.commons.lang3.builder.ToStringBuilder;
 
 import java.util.List;
 
@@ -102,7 +103,6 @@ public class Version {
             this.upc = upc;
         }
 
-
         @Override
         public boolean equals(Object o) {
             if (this == o) return true;
@@ -131,12 +131,12 @@ public class Version {
 
         @Override
         public String toString() {
-            return "Barcodes{"
-                    + "shortCode=" + shortCode
-                    + ", ean13=" + ean13
-                    + ", ean8=" + ean8
-                    + ", upc=" + upc
-                    + '}';
+            return new ToStringBuilder(this)
+                    .append("shortCode", shortCode)
+                    .append("ean13", ean13)
+                    .append("ean8", ean8)
+                    .append("upc", upc)
+                    .toString();
         }
     }
 

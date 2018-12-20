@@ -7,7 +7,7 @@ import java.time.Instant;
 import java.util.List;
 
 public interface ProductRepositoryDistinct {
-	List<SourceTransactionIdCount> findSourceTransactionIdsBetweenDates(Instant dateFrom, Instant dateTo);
+	List<SourceTransactionIdCount> findSourceTransactionIdsBetweenDates(Instant dateFrom, Instant dateTo, List<String> iDocsListFromSap);
 
 }
 
