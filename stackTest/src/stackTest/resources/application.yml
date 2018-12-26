@@ -31,7 +31,7 @@ spring:
       username: botman
       database: dev-es-0001
       authentication-database: admin
-      collectionName: Product_v6
+      collectionName: Product_09
       replicaset: dev-es-azure-eun-0001-shard-0
 product:
   endpoint: https://product-service.dev.platform.mnscorp.net
@@ -47,7 +47,7 @@ spring:
       username: botman
       database: stage-es-0001
       authentication-database: admin
-      collectionName: Product_v4
+      collectionName: Product_08
       replicaset: dev-es-azure-eun-0002-shard-0
 product:
   endpoint: https://product-service-stage.dev.platform.mnscorp.net
