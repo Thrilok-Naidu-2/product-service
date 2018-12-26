@@ -691,13 +691,15 @@ public class I0016UpdateParser {
                         final List<String> ean13 = new ArrayList<>();
                         final List<String> ean8 = new ArrayList<>();
                         final List<String> upc = new ArrayList<>();
+                        final List<String> upcA = new ArrayList<>();
 
-                        extractBarcode(article, uom, shortCode, ean13, ean8, upc);
+                        extractBarcode(article, uom, shortCode, ean13, ean8, upc, upcA);
 
                         barcodes.setShortCode(shortCode);
                         barcodes.setEan13(ean13);
                         barcodes.setEan8(ean8);
                         barcodes.setUpc(upc);
+                        barcodes.setUpcA(upcA);
                         version.setBarcodes(barcodes);
 
                         final Version.ComparativePricing comparativePricing = new Version.ComparativePricing();
@@ -798,7 +800,7 @@ public class I0016UpdateParser {
     }
 
     private void extractBarcode(final I0016Message.Article article, final I0016Message.Uom uom, final List<String> shortCode,
-                                final List<String> ean13, final List<String> ean8, final List<String> upc) {
+                                final List<String> ean13, final List<String> ean8, final List<String> upc, final List<String> upcA) {
 
         if (uom.getEan() != null) {
             for (final I0016Message.Ean ean : uom.getEan()) {
@@ -824,6 +826,9 @@ public class I0016UpdateParser {
                     case "ZB":
                     case "ZC":
                         ean8.add(ean.getIntlArticleNo());
+                        break;
+                    case "ZD":
+                        upcA.add(ean.getIntlArticleNo());
                         break;
                     default:
                         logger.warn("Unrecognised BarcodeType Ignoring: TypeCode:" + ean.getIntlArticleNoCat() + "product: " + article.getArticleNo());
@@ -866,6 +871,9 @@ public class I0016UpdateParser {
                                     case "ZB":
                                     case "ZC":
                                         barcodes.put(ProductEnums.BarcodeType.EAN8, ean.getIntlArticleNo());
+                                        break;
+                                    case "ZD":
+                                        barcodes.put(ProductEnums.BarcodeType.UPCA, ean.getIntlArticleNo());
                                         break;
                                     default:
                                         logger.warn("Unrecognised BarcodeType Ignoring: TypeCode:" + ean.getIntlArticleNoCat() + "product: " + article.getArticleNo());

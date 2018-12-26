@@ -43,6 +43,9 @@ public class ProductDeletedVersion {
         @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
         private List<String> upc;
 
+        @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
+        private List<String> upcA;
+
         public List<String> getShortCode() {
             return shortCode;
         }
@@ -73,6 +76,14 @@ public class ProductDeletedVersion {
 
         public void setUpc(List<String> upc) {
             this.upc = upc;
+        }
+
+        public List<String> getUpcA() {
+            return upcA;
+        }
+
+        public void setUpcA(List<String> upcA) {
+            this.upcA = upcA;
         }
     }
 }

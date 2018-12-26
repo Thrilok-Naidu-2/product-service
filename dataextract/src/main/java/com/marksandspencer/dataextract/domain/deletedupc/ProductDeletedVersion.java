@@ -45,6 +45,9 @@ public class ProductDeletedVersion {
         @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
         private List<String> upc;
 
+        @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
+        private List<String> upcA;
+
         public List<String> getShortCode() {
             return shortCode;
         }
@@ -77,6 +80,14 @@ public class ProductDeletedVersion {
             this.upc = upc;
         }
 
+        public List<String> getUpcA() {
+            return upcA;
+        }
+
+        public void setUpcA(List<String> upcA) {
+            this.upcA = upcA;
+        }
+
         @Override
         public boolean equals(final Object o) {
             if (this == o) {
@@ -94,6 +105,7 @@ public class ProductDeletedVersion {
                     .append(ean13, barcodes.ean13)
                     .append(ean8, barcodes.ean8)
                     .append(upc, barcodes.upc)
+                    .append(upcA, barcodes.upcA)
                     .isEquals();
         }
 
@@ -104,6 +116,7 @@ public class ProductDeletedVersion {
                     .append(ean13)
                     .append(ean8)
                     .append(upc)
+                    .append(upcA)
                     .toHashCode();
         }
 
@@ -114,6 +127,7 @@ public class ProductDeletedVersion {
                     .append("ean13", ean13)
                     .append("ean8", ean8)
                     .append("upc", upc)
+                    .append("upcA", upcA)
                     .toString();
         }
     }

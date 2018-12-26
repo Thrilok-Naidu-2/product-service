@@ -80,6 +80,8 @@ public class ProductFactory {
 
 	private static final String shortCode = "1234";
 
+    private static final String upcA = "182289010021";
+
 	private static final LocalDate SUSPENDED_DATE = LocalDate.of(2016, Month.SEPTEMBER, 27);
 
 	private static final LocalDate ACTIVATION_DATE = LocalDate.of(2014, Month.SEPTEMBER, 27);
@@ -107,6 +109,7 @@ public class ProductFactory {
 		BARCODE.setUpc(upc);
 		BARCODE.setEan8(ean8);
 		BARCODE.setShortCode(shortCode);
+		BARCODE.setUpcA(upcA);
 		product.setBarcodes(BARCODE);
 		product.setStatus(STATUS);
 		product.setProductType(PRODUCT_TYPE);
@@ -184,12 +187,15 @@ public class ProductFactory {
 		List<String> ean8 = asList("12345678");
 		List<String> ean13 = asList("0123456701234");
 		List<String> upc = asList("01234567");
+		List<String> upcA = asList("182289010021");
+
 
 		Version.Barcodes barcode = new Version.Barcodes();
 		barcode.setEan8(ean8);
 		barcode.setUpc(upc);
 		barcode.setEan13(ean13);
 		barcode.setShortCode(shortCodes);
+		barcode.setUpcA(upcA);
 
 		version.setBarcodes(barcode);
 		version.setDrainedWeight(33);

@@ -61,7 +61,7 @@ parser:
   I0016:
     itemIdHierarchyLevel: "08"
 server:
-  port: 1993
+  port: 8080
 
 ---
 spring:
