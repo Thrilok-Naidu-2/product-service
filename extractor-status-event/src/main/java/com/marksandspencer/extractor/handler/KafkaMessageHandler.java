@@ -8,6 +8,7 @@ import org.slf4j.LoggerFactory;
 import org.slf4j.MDC;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
+import org.springframework.util.CollectionUtils;
 
 @Component
 public class KafkaMessageHandler {
@@ -18,9 +19,15 @@ public class KafkaMessageHandler {
     @Autowired
     private StatusEventHandler statusEventHandler;
 
+    @Autowired
+    private StatusEventDeletedProductHandler deletedProductHandler;
+
     private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
+    private final String  STATUS_CODE_DELETE = "08";
+
     public void process(final ConsumerRecord<?, ?> record) {
+        MDC.put("offset", String.valueOf(record.offset()));
         try {
             ProductStatusEvent productStatusEvent = kafkaMessageParser.unmarshal(record);
             process(productStatusEvent);
@@ -33,7 +40,16 @@ public class KafkaMessageHandler {
 
     private void process(final ProductStatusEvent event) {
         logWithEventId(event);
-        statusEventHandler.processEvent(event);
+        if ( isDeletedProduct(event) ){
+            deletedProductHandler.processEvent(event);
+        } else {
+            statusEventHandler.processEvent(event);
+        }
+    }
+
+    private boolean isDeletedProduct(ProductStatusEvent event) {
+        return STATUS_CODE_DELETE.equals(event.getEventMessages().get(0).getStatus())
+                || deletedProductHandler.isDeletedProductExists(event.getEventMessages().get(0).getProductId());
     }
 
     private void logWithEventId(final ProductStatusEvent productStatusEvent) {

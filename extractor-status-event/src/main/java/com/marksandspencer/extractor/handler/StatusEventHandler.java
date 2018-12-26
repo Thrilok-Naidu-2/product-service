@@ -29,24 +29,24 @@ public class StatusEventHandler {
 		final StatusEventEntity statusEventEntity = statusEventParser.parseEventToStatusEventEntity(productStatusEvent);
 		if (Arrays.asList(VALID_ASSORTMENTLISTTYPES).contains(statusEventEntity.getAssortmentListType())) {
 			MDC.put("eventId", statusEventEntity.getEventId());
-			updateFirstStatusEvent(statusEventEntity);
-			saveProductStatusEvent(statusEventEntity);
+			saveOrRemoveProductStatusEvent(statusEventEntity);
 		} else {
 			logger.warn("StatusEvent entity not be saved. Received AssortmentListType is " + statusEventEntity.getAssortmentListType());
 		}
 
 	}
 
-	private void updateFirstStatusEvent(StatusEventEntity statusEventEntity) {
-		StatusEventEntity firstStatusEventEntity = statusEventRepository.findByProductIdAndStatusAndFirstStatusEvent(statusEventEntity.getProductId(), statusEventEntity.getStatus(), true);
-		if (null != firstStatusEventEntity) {
-			if (firstStatusEventEntity.getLastUpdatedSource().isAfter(statusEventEntity.getLastUpdatedSource())) {
-				firstStatusEventEntity.setFirstStatusEvent(false);
-				statusEventEntity.setFirstStatusEvent(true);
-				saveProductStatusEvent(firstStatusEventEntity);
+	private void saveOrRemoveProductStatusEvent(StatusEventEntity statusEventEntity) {
+		StatusEventEntity firstStatusEventEntity = statusEventRepository.findByProductIdAndStatusAndFirstStatusEvent(statusEventEntity.getProductId(), statusEventEntity.getStatus());
+
+		if( firstStatusEventEntity == null || firstStatusEventEntity.getLastUpdatedSource().isAfter(statusEventEntity.getLastUpdatedSource())) {
+			saveProductStatusEvent(statusEventEntity);
+			if(firstStatusEventEntity != null){
+				statusEventRepository.delete(firstStatusEventEntity);
+				logger.info("Older StatusEvent found, deleting event Id " + firstStatusEventEntity.getEventId());
 			}
 		} else {
-			statusEventEntity.setFirstStatusEvent(true);
+			logger.info("Older StatusEvent exists, skipping event Id " + statusEventEntity.getEventId());
 		}
 	}
 
