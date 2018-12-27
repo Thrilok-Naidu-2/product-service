@@ -7,7 +7,7 @@ import org.springframework.stereotype.Repository;
 @Repository
 public interface StatusEventRepository extends MongoRepository<StatusEventEntity, String> {
 
-    StatusEventEntity findByProductIdAndStatusAndFirstStatusEvent(String productId, String status);
+    StatusEventEntity findByProductIdAndStatus(String productId, String status);
 
     void deleteByProductId(String productId);
 }

@@ -25,9 +25,13 @@ public class StatusEventHandlerTest {
 
     private final StatusEventHandler statusEventHandler = new StatusEventHandler(statusEventRepository, statusEventParser);
 
-    final StatusEventEntity defaultStatusEvent = StatusEventResultFactory.createProductStatusEventEntity("05", "ClothingAndHome", "000000021200085999");
+    private final String productId = "000000021200085999";
 
-    final StatusEventEntity existingStatusEvent = StatusEventResultFactory.createProductStatusEventEntity("05", "ClothingAndHome", "000000021200085999");
+    private final String status = "05";
+
+    final StatusEventEntity defaultStatusEvent = StatusEventResultFactory.createProductStatusEventEntity(status, "ClothingAndHome", productId);
+
+    final StatusEventEntity existingStatusEvent = StatusEventResultFactory.createProductStatusEventEntity(status, "ClothingAndHome", productId);
 
     private static ProductStatusEvent productStatusEvent;
 
@@ -40,7 +44,7 @@ public class StatusEventHandlerTest {
     @Test
     public void testSaveOrRemoveProductStatusEventForNull() throws Exception {
         when(statusEventParser.parseEventToStatusEventEntity(productStatusEvent)).thenReturn(defaultStatusEvent);
-        when(statusEventRepository.findByProductIdAndStatusAndFirstStatusEvent("000000021200085999", "05")).thenReturn(null);
+        when(statusEventRepository.findByProductIdAndStatus(productId, status)).thenReturn(null);
         statusEventHandler.processEvent(productStatusEvent);
         verify(statusEventRepository, times(1)).save(defaultStatusEvent);
         verify(statusEventRepository, times(0)).delete(Mockito.isNull(StatusEventEntity.class));
@@ -52,7 +56,7 @@ public class StatusEventHandlerTest {
         when(statusEventParser.parseEventToStatusEventEntity(productStatusEvent)).thenReturn(defaultStatusEvent);
 
         existingStatusEvent.setLastUpdatedSource(Instant.parse("2017-03-16T13:23:03Z"));
-        when(statusEventRepository.findByProductIdAndStatusAndFirstStatusEvent("000000021200085999", "05")).thenReturn(existingStatusEvent);
+        when(statusEventRepository.findByProductIdAndStatus(productId, status)).thenReturn(existingStatusEvent);
 
         statusEventHandler.processEvent(productStatusEvent);
         verify(statusEventRepository, times(1)).save(defaultStatusEvent);
@@ -65,7 +69,7 @@ public class StatusEventHandlerTest {
         when(statusEventParser.parseEventToStatusEventEntity(productStatusEvent)).thenReturn(defaultStatusEvent);
 
         existingStatusEvent.setLastUpdatedSource(Instant.parse("2017-03-14T13:23:03Z"));
-        when(statusEventRepository.findByProductIdAndStatusAndFirstStatusEvent("000000021200085999", "05")).thenReturn(existingStatusEvent);
+        when(statusEventRepository.findByProductIdAndStatus(productId, status)).thenReturn(existingStatusEvent);
 
         statusEventHandler.processEvent(productStatusEvent);
         verify(statusEventRepository, times(0)).save(defaultStatusEvent);

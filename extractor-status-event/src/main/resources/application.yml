@@ -12,6 +12,7 @@ spring:
       host: localhost:27017
       database: regDB
       collectionName: StatusEventEntity
+      deletedProductCollectionName: StatusEventEntityDeletedProduct_v1
       maxConnectionIdleTimeInMs: 1740000
 # Setting our own beans for what Error Controller to use so we don't want the autoconfig to run
   autoconfigure:

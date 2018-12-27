@@ -13,69 +13,61 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
 import java.time.Instant;
-import java.util.Arrays;
-import java.util.Optional;
 
 @Component
 public class StatusEventDeletedProductHandler {
 
-	private final Logger logger = LoggerFactory.getLogger(this.getClass());
+    private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
-	@Autowired
-	private StatusEventDeletedProductRepository statusEventDeletedProductRepository;
+    @Autowired
+    private StatusEventDeletedProductRepository statusEventDeletedProductRepository;
 
-	@Autowired
-	private StatusEventRepository statusEventRepository;
+    @Autowired
+    private StatusEventRepository statusEventRepository;
 
-	@Autowired
-	private StatusEventParser statusEventParser;
+    @Autowired
+    private StatusEventParser statusEventParser;
 
-	public static final String[] VALID_ASSORTMENTLISTTYPES = new String[] {"ClothingAndHome", "Outlet"};
+    public StatusEventDeletedProductHandler(final StatusEventRepository statusEventRepository, final StatusEventDeletedProductRepository statusEventDeletedProductRepository, final StatusEventParser statusEventParser) {
+        this.statusEventRepository = statusEventRepository;
+        this.statusEventDeletedProductRepository = statusEventDeletedProductRepository;
+        this.statusEventParser = statusEventParser;
+    }
 
-	public StatusEventDeletedProductHandler(final StatusEventRepository statusEventRepository, final StatusEventDeletedProductRepository statusEventDeletedProductRepository, final StatusEventParser statusEventParser) {
-		this.statusEventRepository = statusEventRepository;
-		this.statusEventDeletedProductRepository = statusEventDeletedProductRepository;
-		this.statusEventParser = statusEventParser;
-	}
+    public void processEvent(final ProductStatusEvent productStatusEvent) {
+        final StatusEventEntity statusEventEntity = statusEventParser.parseEventToStatusEventEntity(productStatusEvent);
 
-	public void processEvent(final ProductStatusEvent productStatusEvent) {
-		final StatusEventEntity statusEventEntity = statusEventParser.parseEventToStatusEventEntity(productStatusEvent);
+        if (!isDeletedProductExists(statusEventEntity.getProductId())) {
+            saveStatusEventEntityDeletedProduct(statusEventEntity);
+            removeAllDeletedProductStatusEvents(statusEventEntity.getProductId());
+            logger.info("StatusEvent entity deleted, product Id " + statusEventEntity.getProductId());
+        } else {
+            logger.info("Product already deleted skip processing, product Id " + statusEventEntity.getProductId());
+        }
+    }
 
-		if (!Arrays.asList(VALID_ASSORTMENTLISTTYPES).contains(statusEventEntity.getAssortmentListType())) {
-			logger.warn("StatusEvent entity not be process. Received AssortmentListType is " + statusEventEntity.getAssortmentListType());
-			return;
-		}
-		if( !isDeletedProductExists(statusEventEntity.getProductId())) {
-			saveStatusEventEntityDeletedProduct(statusEventEntity);
-			removeAllDeletedProductStatusEvents(statusEventEntity.getProductId());
-			logger.info("StatusEvent entity deleted, product Id " + statusEventEntity.getProductId());
-		} else {
-			logger.info("Product already deleted skip processing, product Id " + statusEventEntity.getProductId());
-		}
-	}
+    private void removeAllDeletedProductStatusEvents(String productId) {
+        try {
+            statusEventRepository.deleteByProductId(productId);
+        } catch (Exception e) {
+            logger.error("StatusEvent entity could not be Deleted", e);
+        }
+    }
 
-	private void removeAllDeletedProductStatusEvents(String productId) {
-		try {
-			statusEventRepository.deleteByProductId(productId);
-		} catch (Exception e) {
-			logger.error("StatusEvent entity could not be Deleted", e);
-		}
-	}
+    private void saveStatusEventEntityDeletedProduct(StatusEventEntity statusEventEntity) {
 
-	private void saveStatusEventEntityDeletedProduct(StatusEventEntity statusEventEntity) {
+        final StatusEventEntityDeletedProduct deletedProduct = new StatusEventEntityDeletedProduct();
+        deletedProduct.setProductId(statusEventEntity.getProductId());
+        deletedProduct.setLastUpdated(Instant.now());
+        deletedProduct.setOffset(MDC.get("offset"));
+        try {
+            statusEventDeletedProductRepository.save(deletedProduct);
+        } catch (Exception e) {
+            logger.error("StatusEvent entity deleted product could not be saved", e);
+        }
+    }
 
-		final StatusEventEntityDeletedProduct deletedProduct = new StatusEventEntityDeletedProduct();
-		deletedProduct.setProductId(statusEventEntity.getProductId());
-		deletedProduct.setLastUpdated(Instant.now());
-		deletedProduct.setOffset(MDC.get("offset"));
-		try {
-			statusEventDeletedProductRepository.save(deletedProduct);;
-		} catch (Exception e) {
-			logger.error("StatusEvent entity deleted product could not be saved", e);
-		}
-	}
-
-	public boolean isDeletedProductExists(String productId) {
-		return statusEventDeletedProductRepository.exists(productId);
-	}
+    public boolean isDeletedProductExists(String productId) {
+        return statusEventDeletedProductRepository.exists(productId);
+    }
 }

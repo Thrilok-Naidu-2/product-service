@@ -19,7 +19,7 @@ import java.util.List;
 
 @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
 @Document(collection = "#{applicationConfig.getCollectionName()}")
-@CompoundIndex(def = "{'productId':1, 'status':1,'firstStatusEvent':1 }", name = "productId_1_status_1_firstStatusEvent_1", background = true)
+@CompoundIndex(def = "{'productId':1, 'status':1}", name = "productId_1_status_1", background = true)
 public class StatusEventEntity {
 
     @JsonProperty

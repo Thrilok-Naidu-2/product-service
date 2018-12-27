@@ -28,7 +28,6 @@ public class ProductStatusEventFactory {
 		product.setProductId(productId);
 		product.setAssortmentListType("Outlet");
 		product.setStatus(Constant.PRODUCT_LIVE_STATUS);
-		product.setFirstStatusEvent(true);
 		product.setVersion(getVersionList());
 		product.setStatusActiveDate(getFormattedTimestamp());
 		return product;

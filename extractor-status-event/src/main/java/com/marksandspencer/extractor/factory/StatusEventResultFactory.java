@@ -3,8 +3,6 @@ package com.marksandspencer.extractor.factory;
 import com.marksandspencer.extractor.domain.persistence.StatusEventEntity;
 
 import java.time.Instant;
-import java.time.LocalDate;
-import java.time.ZoneOffset;
 
 public class StatusEventResultFactory {
 

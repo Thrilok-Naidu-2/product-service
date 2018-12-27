@@ -11,8 +11,8 @@ import java.util.List;
 @Repository
 public interface StatusEventRepository extends MongoRepository<ProductStatusEvent, String> {
 
-    long countByStatusAndFirstStatusEventAndAssortmentListTypeIn(final String status, final Boolean firstStatusEvent, final List<String> assortmentListTypes);
+    long countByStatusAndAssortmentListTypeIn(final String status, final List<String> assortmentListTypes);
 
-    Page<ProductStatusEvent> findByStatusAndFirstStatusEventAndAssortmentListTypeIn(final String status, final Boolean firstStatusEvent, final List<String> assortmentListTypes, final Pageable pageable);
+    Page<ProductStatusEvent> findByStatusAndAssortmentListTypeIn(final String status, final List<String> assortmentListTypes, final Pageable pageable);
 
 }
