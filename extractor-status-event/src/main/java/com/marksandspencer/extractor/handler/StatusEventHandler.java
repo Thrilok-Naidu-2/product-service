@@ -40,7 +40,11 @@ public class StatusEventHandler {
                 logger.info("Older date StatusEvent saved, deleting event Id " + firstStatusEventEntity.getEventId());
             }
         } else {
-            logger.info("Older date StatusEvent exists, skipping event Id " + statusEventEntity.getEventId());
+            logger.info("Skipping StatusEvent, existing event date:{} and eventId:{}, current event date:{} and eventId:{}",
+                    firstStatusEventEntity.getLastUpdatedSource().toString(),
+                    firstStatusEventEntity.getEventId(),
+                    statusEventEntity.getLastUpdatedSource(),
+                    statusEventEntity.getEventId());
         }
     }
 

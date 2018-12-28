@@ -41,7 +41,6 @@ public class StatusEventEntityDeletedProduct {
 
         return new EqualsBuilder()
                 .append(productId, that.productId)
-                .append(lastUpdated, that.lastUpdated)
                 .append(offset, that.offset)
                 .isEquals();
     }
@@ -50,7 +49,6 @@ public class StatusEventEntityDeletedProduct {
     public int hashCode() {
         return new HashCodeBuilder(17, 37)
                 .append(productId)
-                .append(lastUpdated)
                 .append(offset)
                 .toHashCode();
     }
