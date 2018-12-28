@@ -12,6 +12,7 @@ spring:
       host: localhost:27017
       database: regDB
       collectionName: StatusEventEntity
+      deletedProductCollectionName: StatusEventEntityDeletedProduct_v1
       maxConnectionIdleTimeInMs: 1740000
 # Setting our own beans for what Error Controller to use so we don't want the autoconfig to run
   autoconfigure:
@@ -61,6 +62,7 @@ spring:
       database: stage-es-0001
       authentication-database: admin
       collectionName: StatusEventEntity_v4
+      deletedProductCollectionName: StatusEventEntityDeletedProduct_v1
       replicaset: dev-es-azure-eun-0002-shard-0
 security:
   azureConn: true
@@ -85,6 +87,7 @@ spring:
       database: dev-es-0001
       authentication-database: admin
       collectionName: StatusEventEntity_v5
+      deletedProductCollectionName: StatusEventEntityDeletedProduct_v1
       replicaset: dev-es-azure-eun-0001-shard-0
 
 security:
@@ -109,6 +112,7 @@ spring:
       database: prod-es-0001
       authentication-database: admin
       collectionName: StatusEventEntity_v4
+      deletedProductCollectionName: StatusEventEntityDeletedProduct_v1
       replicaset: prod-es-azure-eun-0001-shard-0
 
 security:

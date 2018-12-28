@@ -24,14 +24,14 @@ public class ProductStatusEventServiceImpl implements ProductStatusEventService 
 	public Page<ProductStatusEventListing> getProductStatusEventListing(final Pageable pageable, final String status) {
 		Page<ProductStatusEvent> pageProductStatusEvent = null;
 
-		pageProductStatusEvent = productStatusEventRepository.findByStatusAndFirstStatusEvent(pageable, status, true);
+		pageProductStatusEvent = productStatusEventRepository.findByStatus(pageable, status);
 
 		return pageProductStatusEvent.map(ProductStatusEventListing::new);
 	}
 
 	@Override
 	public ProductStatusEvent getFirstProductStatusEventByProductIdAndStatus(final String productId, final String status) {
-		final ProductStatusEvent productStatusEvent = productStatusEventRepository.findByProductIdAndStatusAndFirstStatusEvent(productId, status, true);
+		final ProductStatusEvent productStatusEvent = productStatusEventRepository.findByProductIdAndStatus(productId, status);
 		if (null == productStatusEvent) {
 			throw new NoProductFoundException("Product with id " + productId + " could not be found.");
 		}
@@ -40,7 +40,7 @@ public class ProductStatusEventServiceImpl implements ProductStatusEventService 
 
 	@Override
 	public List<ProductStatusEvent> getProductStatusEventsByProductIds(final List<String> productIds, final String status) {
-		return productStatusEventRepository.findByProductIdInAndStatusAndFirstStatusEvent(productIds, status, true);
+		return productStatusEventRepository.findByProductIdInAndStatus(productIds, status);
 	}
 
 }

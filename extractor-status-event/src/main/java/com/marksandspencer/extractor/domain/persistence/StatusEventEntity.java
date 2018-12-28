@@ -19,7 +19,7 @@ import java.util.List;
 
 @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
 @Document(collection = "#{applicationConfig.getCollectionName()}")
-@CompoundIndex(def = "{'productId':1, 'status':1,'firstStatusEvent':1 }", name = "productId_1_status_1_firstStatusEvent_1", background = true)
+@CompoundIndex(def = "{'productId':1, 'status':1}", name = "productId_1_status_1", background = true)
 public class StatusEventEntity {
 
     @JsonProperty
@@ -52,8 +52,7 @@ public class StatusEventEntity {
     private Instant lastUpdatedSource;
 
     @JsonProperty
-    @Indexed(name = "firstStatusEvent_1", background = true)
-    private Boolean firstStatusEvent;
+    private String offset;
 
     public String getEventId() {
         return eventId;
@@ -111,12 +110,12 @@ public class StatusEventEntity {
         this.lastUpdatedSource = lastUpdatedSource;
     }
 
-    public Boolean isFirstStatusEvent() {
-        return firstStatusEvent;
+    public String getOffset() {
+        return offset;
     }
 
-    public void setFirstStatusEvent(Boolean firstStatusEvent) {
-        this.firstStatusEvent = firstStatusEvent;
+    public void setOffset(String offset) {
+        this.offset = offset;
     }
 
     @Override
@@ -135,7 +134,7 @@ public class StatusEventEntity {
                 .append(version, that.version)
                 .append(eventTime, that.eventTime)
                 .append(lastUpdatedSource, that.lastUpdatedSource)
-                .append(firstStatusEvent, that.firstStatusEvent)
+                .append(offset, that.offset)
                 .isEquals();
     }
 
@@ -149,7 +148,7 @@ public class StatusEventEntity {
                 .append(version)
                 .append(eventTime)
                 .append(lastUpdatedSource)
-                .append(firstStatusEvent)
+                .append(offset)
                 .toHashCode();
     }
 
@@ -163,7 +162,7 @@ public class StatusEventEntity {
                 .append("version", version)
                 .append("eventTime", eventTime)
                 .append("lastUpdatedSource", lastUpdatedSource)
-                .append("firstStatusEvent", firstStatusEvent)
+                .append("offset", offset)
                 .toString();
     }
 }
