@@ -116,7 +116,7 @@ spring:
       username: botman
       database: dev-es-0001
       authentication-database: admin
-      collectionName: StatusEventEntity_v4
+      collectionName: StatusEventEntity_v5
       replicaset: dev-es-azure-eun-0001-shard-0
 
 processing:

@@ -18,7 +18,6 @@ import static org.hamcrest.CoreMatchers.is;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertThat;
 import static org.junit.Assert.assertTrue;
-import static org.mockito.Matchers.anyBoolean;
 import static org.mockito.Matchers.anyList;
 import static org.mockito.Matchers.anyString;
 import static org.mockito.Mockito.mock;
@@ -52,7 +51,7 @@ public class ProductStatusEventServiceTest {
 
 	@Test
 	public void shouldGetProductByProductId() {
-		when(productStatusEventRepository.findByProductIdAndStatusAndFirstStatusEvent(PRODUCT_ID, Constant.PRODUCT_LIVE_STATUS, true)).thenReturn(defaultProduct);
+		when(productStatusEventRepository.findByProductIdAndStatus(PRODUCT_ID, Constant.PRODUCT_LIVE_STATUS)).thenReturn(defaultProduct);
 
 		final ProductStatusEvent product = productStatusEventService.getFirstProductStatusEventByProductIdAndStatus(PRODUCT_ID, Constant.PRODUCT_LIVE_STATUS);
 
@@ -60,13 +59,12 @@ public class ProductStatusEventServiceTest {
 		assertThat(product.getProductId(), is(PRODUCT_ID));
 		assertThat(product.getStatus(), is(Constant.PRODUCT_LIVE_STATUS));
 		assertThat(product.getAssortmentListType(), is("Outlet"));
-		assertThat(product.isFirstStatusEvent(), is(true));
 	}
 
 	@Test
 	public void shouldThrowNoProductFoundException() {
 		final String id = ProductStatusEventFactory.getProductStatusEvent().getProductId();
-		when(productStatusEventRepository.findByProductIdAndStatusAndFirstStatusEvent(id, Constant.PRODUCT_LIVE_STATUS, true)).thenReturn(null);
+		when(productStatusEventRepository.findByProductIdAndStatus(id, Constant.PRODUCT_LIVE_STATUS)).thenReturn(null);
 		thrown.expect(NoProductFoundException.class);
 		thrown.expectMessage("Product with id " + id + NOT_FOUND);
 		productStatusEventService.getFirstProductStatusEventByProductIdAndStatus(id, Constant.PRODUCT_LIVE_STATUS);
@@ -74,10 +72,10 @@ public class ProductStatusEventServiceTest {
 
 	@Test
 	public void shouldGetProductsByProductIdList() {
-		when(productStatusEventRepository.findByProductIdInAndStatusAndFirstStatusEvent(productIds, Constant.PRODUCT_LIVE_STATUS, true)).thenReturn(ProductStatusEventFactory.getProductStatusEventsList());
+		when(productStatusEventRepository.findByProductIdInAndStatus(productIds, Constant.PRODUCT_LIVE_STATUS)).thenReturn(ProductStatusEventFactory.getProductStatusEventsList());
 		final List<ProductStatusEvent> products = productStatusEventService.getProductStatusEventsByProductIds(productIds, Constant.PRODUCT_LIVE_STATUS);
 
-		verify(productStatusEventRepository, times(1)).findByProductIdInAndStatusAndFirstStatusEvent(anyList(), anyString(), anyBoolean());
+		verify(productStatusEventRepository, times(1)).findByProductIdInAndStatus(anyList(), anyString());
 		assertTrue(products.size() == 2);
 	}
 

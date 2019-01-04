@@ -127,7 +127,6 @@ public class MessageProcessingAcceptanceTest {
                 assertEquals(Instant.parse("2017-03-13T13:23:03Z"), productStatusEvent.getLastUpdatedSource());
                 assertEquals(Integer.valueOf(0), productStatusEvent.getVersion().get(0).getVersion());
                 assertEquals("06478636", productStatusEvent.getVersion().get(0).getBarcodes().getUpc().get(0));
-                assertEquals(true, productStatusEvent.isFirstStatusEvent());
             }
         }
     }
@@ -142,7 +141,6 @@ public class MessageProcessingAcceptanceTest {
                 assertEquals(Instant.parse("2017-03-14T13:23:03Z"), productStatusEvent.getLastUpdatedSource()) ;
                 assertEquals(Integer.valueOf(0), productStatusEvent.getVersion().get(0).getVersion());
                 assertEquals("06478636", productStatusEvent.getVersion().get(0).getBarcodes().getUpc().get(0));
-                assertEquals(false, productStatusEvent.isFirstStatusEvent());
             } else {
                 assertEquals("g23e5c6a-e1ad-599d-9485-671f6bbae99f", productStatusEvent.getEventId());
                 assertEquals("000000021200085999", productStatusEvent.getProductId());
@@ -151,7 +149,6 @@ public class MessageProcessingAcceptanceTest {
                 assertEquals(Instant.parse("2017-03-13T13:23:03Z"), productStatusEvent.getLastUpdatedSource()) ;
                 assertEquals(Integer.valueOf(0), productStatusEvent.getVersion().get(0).getVersion());
                 assertEquals("06478636", productStatusEvent.getVersion().get(0).getBarcodes().getUpc().get(0));
-                assertEquals(true, productStatusEvent.isFirstStatusEvent());
             }
         }
     }
