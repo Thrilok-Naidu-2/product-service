@@ -2,8 +2,8 @@ package com.marksandspencer.extractor.handler.referencedata.dataprocessor;
 
 import com.marksandspencer.extractor.cache.ColourCache;
 import com.marksandspencer.extractor.domain.persistence.referencedata.ColourGroup;
-import com.marksandspencer.extractor.handler.referencedata.update.ColoursUpdater;
 import com.marksandspencer.extractor.handler.referencedata.delta.ColoursDeltaUpdater;
+import com.marksandspencer.extractor.handler.referencedata.update.ColoursUpdater;
 import com.marksandspencer.extractor.parser.referencedata.ColourParser;
 import com.marksandspencer.extractor.repository.referencedata.ColourRepository;
 import org.springframework.beans.factory.annotation.Autowired;
