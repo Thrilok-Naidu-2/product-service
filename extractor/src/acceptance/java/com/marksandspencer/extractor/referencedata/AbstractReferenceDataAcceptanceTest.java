@@ -1,6 +1,5 @@
 package com.marksandspencer.extractor.referencedata;
 
-
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.marksandspencer.extractor.domain.persistence.referencedata.ProductReferenceData;
@@ -11,6 +10,8 @@ import com.marksandspencer.utils.middleware.service.M030Service;
 import org.apache.activemq.artemis.core.server.embedded.EmbeddedActiveMQ;
 import org.junit.After;
 import org.junit.Before;
+import org.junit.BeforeClass;
+import org.junit.ClassRule;
 import org.junit.runner.RunWith;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
@@ -18,6 +19,7 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.data.mongodb.repository.MongoRepository;
 import org.springframework.jms.annotation.EnableJms;
 import org.springframework.jms.core.JmsTemplate;
+import org.springframework.kafka.test.rule.KafkaEmbedded;
 import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.junit4.SpringRunner;
@@ -64,6 +66,9 @@ public abstract class AbstractReferenceDataAcceptanceTest<T extends ProductRefer
 
     protected abstract Class<T[]> getReferenceDataArrayClass();
 
+    @ClassRule
+    public static KafkaEmbedded embeddedKafka = new KafkaEmbedded(1, false);
+
     @Value("${mq.queue}")
     protected String queue;
 
@@ -72,6 +77,11 @@ public abstract class AbstractReferenceDataAcceptanceTest<T extends ProductRefer
     protected Consumer<String> mqMessageFinishedCallback = this::mqMessageReceived;
 
     protected Class<T[]> referenceDataArrayClass;
+
+    @BeforeClass
+    public static void setupBeforeClass() {
+        System.setProperty("kafka.bootstrap-server", embeddedKafka.getBrokersAsString());
+    }
 
     @Before
     public void setup() {
@@ -82,7 +92,7 @@ public abstract class AbstractReferenceDataAcceptanceTest<T extends ProductRefer
     }
 
     @After
-    public void tearDown() {
+    public void tearDown() throws Exception {
         referenceDataRepository.deleteAll();
         mqListener.removeFinishedCallback(mqMessageFinishedCallback);
         resetMqMessages();
@@ -154,7 +164,6 @@ public abstract class AbstractReferenceDataAcceptanceTest<T extends ProductRefer
         assertTrue(referenceDataRepository.count() > 0);
     }
 
-
     //Left here because very useful when adding new testcases
     protected String getReferenceDataAsJson() throws JsonProcessingException {
         return asJson(getReferenceData());
@@ -174,6 +183,4 @@ public abstract class AbstractReferenceDataAcceptanceTest<T extends ProductRefer
         embeddedActiveMQ.stop();
         embeddedActiveMQ.start();
     }
-
 }
-

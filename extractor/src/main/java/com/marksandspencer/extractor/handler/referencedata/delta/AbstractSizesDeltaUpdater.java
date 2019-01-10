@@ -3,7 +3,9 @@ package com.marksandspencer.extractor.handler.referencedata.delta;
 import com.marksandspencer.extractor.domain.persistence.referencedata.SizeCategory;
 import com.marksandspencer.extractor.domain.referencedata.delta.SizesDelta;
 import com.marksandspencer.extractor.handler.referencedata.delta.extractor.SizesDeltaExtractor;
+import com.marksandspencer.extractor.handler.referencedata.event.ReferenceDataDeltasEventHandler;
 import com.marksandspencer.extractor.logging.Tracer;
+import org.apache.commons.collections.MapUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -20,9 +22,12 @@ public abstract class AbstractSizesDeltaUpdater<T extends SizeCategory> implemen
 
 	private final Consumer<SizesDelta> productSizesUpdate;
 
-	public AbstractSizesDeltaUpdater(final SizesDeltaExtractor deltaExtractor, final Consumer<SizesDelta> productSizesUpdate) {
+	private final ReferenceDataDeltasEventHandler productSizeDeltasEventHandler;
+
+	public AbstractSizesDeltaUpdater(final SizesDeltaExtractor deltaExtractor, final Consumer<SizesDelta> productSizesUpdate, final ReferenceDataDeltasEventHandler referenceDataDeltasEventHandler) {
 		this.deltaExtractor = deltaExtractor;
 		this.productSizesUpdate = productSizesUpdate;
+		this.productSizeDeltasEventHandler = referenceDataDeltasEventHandler;
 	}
 
 	@Override
@@ -36,11 +41,19 @@ public abstract class AbstractSizesDeltaUpdater<T extends SizeCategory> implemen
 
 			productSizesUpdate.accept(delta);
 
+			if (shouldSendDeltaEvents(delta)) {
+				productSizeDeltasEventHandler.process(delta);
+			}
+
 			tracer.end(traceMessage);
 
 		} catch (Exception exception) {
 			tracer.failed(traceMessage, exception);
 			throw exception;
 		}
+	}
+
+	private boolean shouldSendDeltaEvents(SizesDelta delta) {
+		return MapUtils.isNotEmpty(delta.getSizesAdded()) || MapUtils.isNotEmpty(delta.getSizesRemoved()) || MapUtils.isNotEmpty(delta.getSizesChanged());
 	}
 }

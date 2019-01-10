@@ -1,17 +1,26 @@
 package com.marksandspencer.extractor.domain.referencedata.delta;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import com.marksandspencer.extractor.domain.persistence.referencedata.Colour;
+import org.apache.commons.lang3.builder.EqualsBuilder;
+import org.apache.commons.lang3.builder.HashCodeBuilder;
 import org.apache.commons.lang3.builder.ToStringBuilder;
 
 import java.util.Map;
 
 public class ColoursDelta implements ReferenceDataDelta {
 
-	private final Map<String, Colour> coloursAdded;
+	@JsonProperty
+	private Map<String, Colour> coloursAdded;
 
-	private final Map<String, Colour> coloursRemoved;
+	@JsonProperty
+	private Map<String, Colour> coloursRemoved;
 
-	private final Map<String, Colour> coloursChanged;
+	@JsonProperty
+	private Map<String, Colour> coloursChanged;
+
+	public ColoursDelta() {
+	}
 
 	public ColoursDelta(final Map<String, Colour> coloursAdded, final Map<String, Colour> coloursRemoved, final Map<String, Colour> coloursChanged) {
 		this.coloursAdded = coloursAdded;
@@ -23,12 +32,24 @@ public class ColoursDelta implements ReferenceDataDelta {
 		return coloursAdded;
 	}
 
+	public void setColoursAdded(final Map<String, Colour> coloursAdded) {
+		this.coloursAdded = coloursAdded;
+	}
+
 	public Map<String, Colour> getColoursRemoved() {
 		return coloursRemoved;
 	}
 
+	public void setColoursRemoved(final Map<String, Colour> coloursRemoved) {
+		this.coloursRemoved = coloursRemoved;
+	}
+
 	public Map<String, Colour> getColoursChanged() {
 		return coloursChanged;
+	}
+
+	public void setColoursChanged(final Map<String, Colour> coloursChanged) {
+		this.coloursChanged = coloursChanged;
 	}
 
 	@Override
@@ -38,5 +59,33 @@ public class ColoursDelta implements ReferenceDataDelta {
 				.append("coloursRemoved", coloursRemoved)
 				.append("coloursChanged", coloursChanged)
 				.toString();
+	}
+
+	@Override
+	public boolean equals(final Object o) {
+		if (this == o) {
+			return true;
+		}
+
+		if (o == null || getClass() != o.getClass()) {
+			return false;
+		}
+
+		final ColoursDelta that = (ColoursDelta) o;
+
+		return new EqualsBuilder()
+				.append(coloursAdded, that.coloursAdded)
+				.append(coloursRemoved, that.coloursRemoved)
+				.append(coloursChanged, that.coloursChanged)
+				.isEquals();
+	}
+
+	@Override
+	public int hashCode() {
+		return new HashCodeBuilder(17, 37)
+				.append(coloursAdded)
+				.append(coloursRemoved)
+				.append(coloursChanged)
+				.toHashCode();
 	}
 }
