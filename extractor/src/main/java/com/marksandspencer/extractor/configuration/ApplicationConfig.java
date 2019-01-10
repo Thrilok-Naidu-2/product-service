@@ -4,6 +4,8 @@ import com.marksandspencer.eventhub.service.EventHubService;
 import com.marksandspencer.events.integrity.service.EventIntegrityService;
 import com.marksandspencer.extractor.domain.kafka.I0016Message;
 import com.marksandspencer.extractor.domain.mq.I0022Message;
+import com.marksandspencer.extractor.utils.SizeLookupKeyToStringConverter;
+import com.marksandspencer.extractor.utils.StringToSizeLookupKeyConverter;
 import com.marksandspencer.utils.json.util.ValidationJsonUtils;
 import com.marksandspencer.utils.xstream.XStreamFactory;
 import com.mongodb.MongoClient;
@@ -21,10 +23,17 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.ComponentScan;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Profile;
+import org.springframework.data.mongodb.MongoDbFactory;
+import org.springframework.data.mongodb.core.MongoTemplate;
+import org.springframework.data.mongodb.core.convert.CustomConversions;
+import org.springframework.data.mongodb.core.convert.DefaultDbRefResolver;
+import org.springframework.data.mongodb.core.convert.MappingMongoConverter;
+import org.springframework.data.mongodb.core.mapping.MongoMappingContext;
 import org.springframework.data.web.config.EnableSpringDataWebSupport;
 import org.springframework.web.servlet.config.annotation.EnableWebMvc;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurerAdapter;
 
+import java.util.Arrays;
 import java.util.Collection;
 
 @EnableWebMvc
@@ -137,5 +146,16 @@ public class ApplicationConfig extends WebMvcConfigurerAdapter {
 	@Bean
 	ValidationJsonUtils validationJsonUtils() {
 		return new ValidationJsonUtils("resource:/contract/raml/responses/product.schema.json#/properties/product");
+	}
+
+	@Bean
+	public MongoTemplate mongoTemplate(MongoDbFactory mongoDbFactory, MongoMappingContext context,
+									   StringToSizeLookupKeyConverter stringToSizeLookupKeyConverter,
+									   SizeLookupKeyToStringConverter sizeLookupKeyToStringConverter) {
+		MappingMongoConverter converter = new MappingMongoConverter(new DefaultDbRefResolver(mongoDbFactory), context);
+		converter.setCustomConversions(new CustomConversions(Arrays.asList(stringToSizeLookupKeyConverter, sizeLookupKeyToStringConverter)));
+		MongoTemplate mongoTemplate = new MongoTemplate(mongoDbFactory, converter);
+		converter.afterPropertiesSet();
+		return mongoTemplate;
 	}
 }

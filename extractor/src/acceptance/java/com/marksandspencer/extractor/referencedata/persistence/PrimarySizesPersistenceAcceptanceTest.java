@@ -68,8 +68,6 @@ public class PrimarySizesPersistenceAcceptanceTest extends AbstractReferenceData
 
     private final String primarySizeOutOfSequence = ProductReferenceDataFactory.getPrimarySizeOutOfSequenceMessage();
 
-
-
     @Autowired
     private PrimarySizeRepository primarySizeRepository;
 
