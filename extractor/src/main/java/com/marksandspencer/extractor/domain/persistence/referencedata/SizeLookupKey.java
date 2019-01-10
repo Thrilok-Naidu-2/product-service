@@ -1,14 +1,19 @@
 package com.marksandspencer.extractor.domain.persistence.referencedata;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
-import org.apache.commons.lang3.builder.ToStringBuilder;
 
 public final class SizeLookupKey {
 
-    private final String rangeCode;
+    @JsonProperty
+    private String rangeCode;
 
-    private final String sizeIndex;
+    @JsonProperty
+    private String sizeIndex;
+
+    public SizeLookupKey() {
+    }
 
     public SizeLookupKey(final String rangeCode, final String sizeIndex) {
         this.rangeCode = rangeCode;
@@ -19,8 +24,16 @@ public final class SizeLookupKey {
         return rangeCode;
     }
 
+    public void setRangeCode(final String rangeCode) {
+        this.rangeCode = rangeCode;
+    }
+
     public String getSizeIndex() {
         return sizeIndex;
+    }
+
+    public void setSizeIndex(final String sizeIndex) {
+        this.sizeIndex = sizeIndex;
     }
 
     @Override
@@ -45,11 +58,13 @@ public final class SizeLookupKey {
                 .toHashCode();
     }
 
+    /*Do not modify the toString() format for this class.
+    * This format is expected while deserializing*/
     @Override
     public String toString() {
-        return new ToStringBuilder(this)
-                .append("rangeCode", rangeCode)
-                .append("sizeIndex", sizeIndex)
-                .toString();
+        return "{"
+                + "\"rangeCode\":\"" + rangeCode + '\"'
+                + ", \"sizeIndex\":\"" + sizeIndex + '\"'
+                + '}';
     }
 }

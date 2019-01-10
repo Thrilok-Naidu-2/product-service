@@ -11,6 +11,9 @@ public enum EventEnums {
 	PRODUCT_FOODS("ProductFoods"),
 	PRODUCT_UPC_DELETE_EVENT("ProductUpcDeleted"),
 	PRODUCT_DELETE_EVENT("ProductDeleted"),
+	PRODUCT_COLOUR_DELTA("ProductColourDelta"),
+	PRODUCT_PRIMARY_SIZE_DELTA("ProductPrimarySizeDelta"),
+	PRODUCT_SECONDARY_SIZE_DELTA("ProductSecondarySizeDelta"),
 	NOT_DEFINED("NotDefined");
 
 	private String value;
