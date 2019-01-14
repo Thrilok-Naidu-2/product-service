@@ -1,6 +1,9 @@
 package com.marksandspencer.dataextract.configuration;
 
 
+import com.marksandspencer.dataextract.helper.BlobManagerHelper;
+import com.marksandspencer.dataextract.service.DataExtractHelper;
+import com.marksandspencer.dataextract.service.DataExtractStatusHelper;
 import io.prometheus.client.exporter.MetricsServlet;
 import io.prometheus.client.hotspot.DefaultExports;
 import io.prometheus.client.spring.boot.SpringBootMetricsCollector;
@@ -53,4 +56,17 @@ public class ApplicationConfig {
         DefaultExports.initialize();
         return new ServletRegistrationBean(new MetricsServlet(), "/metrics");
     }
+
+ /*   @Bean
+    public BlobManagerHelper blobManagerHelper(final CommonProcessingConfig processingConfig) {
+        return new BlobManagerHelper(processingConfig);
+    }*/
+
+/*    	@Bean
+	public DataExtractHelper dataExtractHelper(final DataExtractStatusHelper parallelExtractDataExtractStatusHelper,
+                                                   final BlobAccountConfig blobAccountConfig, final DatabaseConfig databaseConfig,
+                                                   final EventHubConfig eventHubConfig,
+                                                   final BlobManagerHelper blobManagerHelper) {
+		return new DataExtractHelper(parallelExtractDataExtractStatusHelper, blobAccountConfig, databaseConfig, eventHubConfig, blobManagerHelper);
+	}*/
 }

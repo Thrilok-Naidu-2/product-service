@@ -4,20 +4,18 @@ import com.marksandspencer.blob.model.BlobContext;
 import com.marksandspencer.blob.service.BlobManager;
 import com.marksandspencer.blob.service.CloudBlobService;
 import com.marksandspencer.dataextract.controller.ResponseBuilder;
-import com.marksandspencer.dataextract.domain.Product;
+import com.marksandspencer.dataextract.helper.BlobManagerHelper;
 import com.marksandspencer.dataextract.helper.DataExtractTimeUtils;
 import com.marksandspencer.dataextract.helper.DataExtractUtils;
-import com.marksandspencer.dataextract.helper.FailSafeProcessor;
+import com.marksandspencer.dataextract.helper.ProductRequestBuilder;
 import com.marksandspencer.dataextract.repository.DataExtractStatusRepository;
-import com.marksandspencer.dataextract.repository.FoodsExtractQueries;
-import com.marksandspencer.dataextract.service.ChunkExtractor;
-import com.marksandspencer.dataextract.service.ChunkedAsyncExtractor;
-import com.marksandspencer.dataextract.service.Chunker;
+import com.marksandspencer.dataextract.service.DataExtractHelper;
 import com.marksandspencer.dataextract.service.DataExtractService;
 import com.marksandspencer.dataextract.service.DataExtractStatusHelper;
-import com.marksandspencer.dataextract.service.FailSafeChunkExtractor;
-import com.marksandspencer.dataextract.service.FailSafeDataExtractStatusHelper;
+import com.marksandspencer.dataextract.service.ProductQueryHelper;
 import com.marksandspencer.dataextract.service.impl.DataExtractServiceImpl;
+import com.marksandspencer.utils.serverless.domain.KubernetesParameters;
+import com.marksandspencer.utils.serverless.service.KubernetesPodService;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
@@ -79,11 +77,12 @@ public class FoodsExtractConfig {
 	@Bean
 	public DataExtractStatusHelper foodsExtractDataExtractStatusHelper(
 			DataExtractStatusRepository dataExtractStatusRepository,
-			DataExtractTimeUtils foodsExtractDataExtractTimeUtils) {
+			DataExtractTimeUtils foodsExtractDataExtractTimeUtils,
+			final BomExtractProcessingConfig bomExtractProcessingConfig) {
 
-		return new DataExtractStatusHelper(dataExtractStatusRepository, foodsExtractDataExtractTimeUtils, EXTRACT_STATUS_RECORD_NAME);
+		return new DataExtractStatusHelper(dataExtractStatusRepository, foodsExtractDataExtractTimeUtils, EXTRACT_STATUS_RECORD_NAME, bomExtractProcessingConfig);
 	}
-
+/*
 	@Bean
 	public FailSafeProcessor foodsExtractFailSafeProcessor(FoodsExtractProcessingConfig processingConfig) {
 		return new FailSafeProcessor(processingConfig);
@@ -129,6 +128,43 @@ public class FoodsExtractConfig {
 			DataExtractStatusHelper foodsExtractDataExtractStatusHelper,
 			ChunkedAsyncExtractor<Product> foodsExtractChunkedAsyncExtractor) {
 		return new DataExtractServiceImpl(foodsExtractDataExtractStatusHelper, foodsExtractChunkedAsyncExtractor);
+	}*/
+	@Bean
+	public BlobManagerHelper foodBlobManagerHelper(final CommonProcessingConfig processingConfig) {
+
+		return new BlobManagerHelper(processingConfig);
 	}
+
+
+	@Bean
+	public DataExtractHelper foodDataExtractHelper(final DataExtractStatusHelper foodsExtractDataExtractStatusHelper,
+										   final BlobAccountConfig blobAccountConfig, final DatabaseConfig databaseConfig,
+										   final EventHubConfig eventHubConfig,
+										   final BlobManagerHelper foodBlobManagerHelper) {
+		return new DataExtractHelper(foodsExtractDataExtractStatusHelper, blobAccountConfig, databaseConfig, eventHubConfig, foodBlobManagerHelper);
+	}
+
+	@Bean
+	public ProductQueryHelper productQueryHelper() {
+		return new ProductQueryHelper();
+	}
+
+	@Bean
+	public ProductRequestBuilder productRequestBuilder(ProductQueryHelper productQueryHelper) {
+		return new ProductRequestBuilder(productQueryHelper);
+	}
+
+
+
+	@Bean
+	public DataExtractService foodsExtractDataExtractService(
+
+			@Qualifier("dataExtractStatusHelper") final DataExtractStatusHelper foodsExtractDataExtractStatusHelper,
+			final KubernetesPodService kubernetesPodService,
+			final DataExtractHelper foodBlobManagerHelper, final KubernetesParameters kubernetesParameters) {
+		return new DataExtractServiceImpl(foodsExtractDataExtractStatusHelper, kubernetesPodService, foodBlobManagerHelper,
+				kubernetesParameters);
+	}
+
 
 }

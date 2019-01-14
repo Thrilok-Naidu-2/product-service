@@ -1,23 +1,14 @@
 package com.marksandspencer.dataextract.service;
 
-import com.marksandspencer.dataextract.domain.status.ExtractStatus;
-import com.marksandspencer.dataextract.helper.FailSafeProcessor;
-import com.marksandspencer.dataextract.helper.FailSafeTask;
-import org.junit.Test;
-import org.junit.runner.RunWith;
-import org.mockito.ArgumentCaptor;
-import org.mockito.InjectMocks;
-import org.mockito.Mock;
-import org.mockito.runners.MockitoJUnitRunner;
 
-import static org.apache.commons.lang3.StringUtils.isNotBlank;
-import static org.junit.Assert.assertTrue;
-import static org.mockito.Mockito.verify;
-import static org.mockito.Mockito.when;
+import org.junit.runner.RunWith;
+
+import org.mockito.runners.MockitoJUnitRunner;
 
 @RunWith(MockitoJUnitRunner.class)
 public class FailSafeDataExtractStatusHelperTest {
 
+/*
 	@Mock
 	private DataExtractStatusHelper statusHelper;
 
@@ -58,6 +49,7 @@ public class FailSafeDataExtractStatusHelperTest {
 		assertTrue(isNotBlank(errMessage));
 	}
 
+*/
 
 
 

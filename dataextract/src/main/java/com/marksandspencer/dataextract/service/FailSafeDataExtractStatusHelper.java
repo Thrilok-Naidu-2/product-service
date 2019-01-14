@@ -2,7 +2,6 @@ package com.marksandspencer.dataextract.service;
 
 import com.marksandspencer.dataextract.domain.status.ExtractStatus;
 import com.marksandspencer.dataextract.helper.FailSafeProcessor;
-import com.marksandspencer.dataextract.helper.FailSafeTask;
 import org.apache.commons.logging.Log;
 import org.apache.commons.logging.LogFactory;
 
@@ -24,15 +23,15 @@ public class FailSafeDataExtractStatusHelper {
      * Should be used only when trying to save the state for a previous error
      * and therefore enough to report the original error.
      */
-    public void setExtractionStatusIgnoreError(ExtractStatus status) {
+  /*  public void setExtractionStatusIgnoreError(ExtractStatus status) {
         try {
             statusHelper.setExtractionStatus(status);
         } catch (Throwable throwable) {
             logger.warn("Failed to set extract status to `" + status, throwable);
         }
-    }
+    }*/
 
-    public void setExtractStatusRetryIfFails(final ExtractStatus status) {
+ /*   public void setExtractStatusRetryIfFails(final ExtractStatus status) {
         failSafeProcessor.execTaskRetryIfFails(new FailSafeTask() {
             @Override
             public void execute() {
@@ -49,7 +48,7 @@ public class FailSafeDataExtractStatusHelper {
                 return getFailureMessage(status);
             }
         });
-    }
+    }*/
 
     private String getFailureMessage(ExtractStatus status) {
         return "Failed to set extract status to '" + status + "'";

@@ -1,5 +1,6 @@
 package com.marksandspencer.dataextract.service;
 
+import com.marksandspencer.dataextract.domain.ProductRequest;
 import com.marksandspencer.dataextract.domain.status.DataExtractStatus;
 import com.marksandspencer.dataextract.service.impl.DataExtractServiceImpl;
 import org.junit.Test;
@@ -39,13 +40,16 @@ public class DataExtractServiceTest {
     @InjectMocks
     private DataExtractServiceImpl dataExtractService;
 
+    @Mock
+    private ProductRequest productRequest;
+
     @Test
     public void shouldStartNewExtractIfNeedNewExtract() throws IOException {
         when(statusHelper.getDataExtractStatus()).thenReturn(dataExtractStatus);
         when(statusHelper.needNewExtract(dataExtractStatus)).thenReturn(true);
         when(statusHelper.setExtractionStatus(STARTED)).thenReturn(newDataExtractStatus);
 
-        final DataExtractStatus returnedStatus = dataExtractService.extractData();
+        final DataExtractStatus returnedStatus = dataExtractService.extractData(productRequest);
 
         final InOrder inOrder = inOrder(statusHelper, asyncExtractor);
         inOrder.verify(statusHelper).setExtractionStatus(STARTED);
@@ -56,14 +60,14 @@ public class DataExtractServiceTest {
 
     @Test
     public void shouldNotStartNewExtractIfDoesNotNeedNewExtract() throws IOException {
-        final DataExtractStatus status = new DataExtractStatus("extractName", Instant.now(), COMPLETED);
+        final DataExtractStatus status = new DataExtractStatus("extractName", Instant.now(), COMPLETED, null, null);
         final DataExtractStatus expectedStatus = cloneStatus(status);
 
         when(statusHelper.getDataExtractStatus()).thenReturn(status);
         when(statusHelper.needNewExtract(status)).thenReturn(false);
         when(statusHelper.isDataExtractionRunning(status)).thenReturn(false);
 
-        final DataExtractStatus returnedStatus = dataExtractService.extractData();
+        final DataExtractStatus returnedStatus = dataExtractService.extractData(productRequest);
 
         assertEquals(expectedStatus, returnedStatus);
 
@@ -73,7 +77,7 @@ public class DataExtractServiceTest {
 
     @Test
     public void shouldSetStatusToInProgressIfExtractAlreadyRunning() throws IOException {
-        final DataExtractStatus status = new DataExtractStatus("extractName", Instant.now(), STARTED);
+        final DataExtractStatus status = new DataExtractStatus("extractName", Instant.now(), STARTED, null, null);
         final DataExtractStatus expectedStatus = cloneStatus(status);
         expectedStatus.setExtractStatus(IN_PROGRESS);
 
@@ -81,7 +85,7 @@ public class DataExtractServiceTest {
         when(statusHelper.needNewExtract(status)).thenReturn(false);
         when(statusHelper.isDataExtractionRunning(status)).thenReturn(true);
 
-        final DataExtractStatus returnedStatus = dataExtractService.extractData();
+        final DataExtractStatus returnedStatus = dataExtractService.extractData(productRequest);
 
         assertEquals(expectedStatus, returnedStatus);
 
@@ -91,7 +95,7 @@ public class DataExtractServiceTest {
     }
 
     private DataExtractStatus cloneStatus(final DataExtractStatus status) {
-        return new DataExtractStatus(status.getExtractName(), status.getExtractTime(), status.getExtractStatus());
+        return new DataExtractStatus(status.getExtractName(), status.getExtractTime(), status.getExtractStatus(), null,  null);
     }
 
 }

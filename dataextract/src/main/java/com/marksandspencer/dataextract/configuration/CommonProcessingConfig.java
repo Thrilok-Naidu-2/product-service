@@ -4,6 +4,8 @@ import javax.validation.constraints.NotNull;
 
 public abstract class CommonProcessingConfig implements ProcessingConfig {
 
+	private int maxHeartbeatAgeInSec;
+
 	@NotNull
 	private ProcessingType type;
 
@@ -50,4 +52,11 @@ public abstract class CommonProcessingConfig implements ProcessingConfig {
 		this.estimatedTimeToCreateInSec = estimatedTimeToCreateInSec;
 	}
 
+	public int getMaxHeartbeatAgeInSec() {
+		return maxHeartbeatAgeInSec;
+	}
+
+	public void setMaxHeartbeatAgeInSec(final int maxHeartbeatAgeInSec) {
+		this.maxHeartbeatAgeInSec = maxHeartbeatAgeInSec;
+	}
 }

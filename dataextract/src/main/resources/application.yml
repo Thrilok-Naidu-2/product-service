@@ -130,6 +130,23 @@ storage:
         blobName: productdeleted.json
         blobNameZipped: productdeleted.json.gz
 
+eventhub:
+  sasKeyName: es
+  storageAccountName: es-dev-eventhub
+  nameSpaceName: es-eventhub
+  eventHubName: es-eventhub
+  consumerGroup:
+    completion: es-dataextractcompletion-consumergroup
+
+dataextract:
+  kubernetes:
+    podName: product-full-dataextract
+    image:  registry-mainframeservices.platform.mnscorp.net/services/dataextractfunction-dataextractfunction:1.0.11
+    service:  product
+    namespace:  centralservices
+    configFileName: dev-kubeconfig.yaml
+    configFileLocation: /etc/kubeconfig/
+
 
 ---
 spring:
@@ -223,6 +240,11 @@ storage:
 security:
   azureConn: true
 
+dataextract:
+  kubernetes:
+    namespace:  centralservices-staging
+    configFileName: stage-kubeconfig.yaml
+
 ---
 spring:
   profiles: dev
@@ -263,6 +285,12 @@ storage:
         containerName: dev-productdeletedextracts
 security:
   azureConn: true
+
+dataextract:
+  kubernetes:
+    namespace:  centralservices
+    configFileName: dev-kubeconfig.yaml
+
 
 ---
 spring:
@@ -305,5 +333,10 @@ storage:
 
 security:
   azureConn: true
+
+dataextract:
+  kubernetes:
+    namespace:  centralservices
+    configFileName: prod-kubeconfig.yaml
 
 ---

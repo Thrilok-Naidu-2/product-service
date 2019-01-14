@@ -4,20 +4,23 @@ import com.marksandspencer.blob.model.BlobContext;
 import com.marksandspencer.blob.service.BlobManager;
 import com.marksandspencer.blob.service.CloudBlobService;
 import com.marksandspencer.dataextract.controller.ResponseBuilder;
-import com.marksandspencer.dataextract.domain.deletedupc.ProductDeleted;
+
+import com.marksandspencer.dataextract.helper.BlobManagerHelper;
 import com.marksandspencer.dataextract.helper.DataExtractTimeUtils;
 import com.marksandspencer.dataextract.helper.DataExtractUtils;
-import com.marksandspencer.dataextract.helper.FailSafeProcessor;
+
+import com.marksandspencer.dataextract.helper.ProductRequestBuilder;
 import com.marksandspencer.dataextract.repository.DataExtractStatusRepository;
-import com.marksandspencer.dataextract.repository.ProductDeletedExtractQueries;
-import com.marksandspencer.dataextract.service.ChunkExtractor;
-import com.marksandspencer.dataextract.service.ChunkedAsyncExtractor;
-import com.marksandspencer.dataextract.service.Chunker;
+
+import com.marksandspencer.dataextract.service.DataExtractHelper;
 import com.marksandspencer.dataextract.service.DataExtractService;
 import com.marksandspencer.dataextract.service.DataExtractStatusHelper;
-import com.marksandspencer.dataextract.service.FailSafeChunkExtractor;
-import com.marksandspencer.dataextract.service.FailSafeDataExtractStatusHelper;
+
+import com.marksandspencer.dataextract.service.ProductQueryHelper;
 import com.marksandspencer.dataextract.service.impl.DataExtractServiceImpl;
+import com.marksandspencer.utils.serverless.domain.KubernetesParameters;
+import com.marksandspencer.utils.serverless.helper.KubernetesHelper;
+import com.marksandspencer.utils.serverless.service.KubernetesPodService;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
@@ -77,57 +80,113 @@ public class ProductDeletedExtractConfig {
 	}
 
 	@Bean
+	public ProductQueryHelper productQueryHelper() {
+		return new ProductQueryHelper();
+	}
+
+	@Bean
+	public ProductRequestBuilder productRequestBuilder(ProductQueryHelper productQueryHelper) {
+		return new ProductRequestBuilder(productQueryHelper);
+	}
+
+	@Bean
 	public DataExtractStatusHelper deletedProductsExtractDataExtractStatusHelper(
 			DataExtractStatusRepository dataExtractStatusRepository,
-			DataExtractTimeUtils deletedProductsExtractDataExtractTimeUtils) {
+			DataExtractTimeUtils deletedProductsExtractDataExtractTimeUtils,
+			final BomExtractProcessingConfig bomExtractProcessingConfig
+	) {
 
-		return new DataExtractStatusHelper(dataExtractStatusRepository, deletedProductsExtractDataExtractTimeUtils, EXTRACT_STATUS_RECORD_NAME);
+		return new DataExtractStatusHelper(dataExtractStatusRepository, deletedProductsExtractDataExtractTimeUtils, EXTRACT_STATUS_RECORD_NAME, bomExtractProcessingConfig);
 	}
 
 	@Bean
-	public FailSafeProcessor deletedProductsExtractFailSafeProcessor(ProductDeletedExtractProcessingConfig processingConfig) {
-		return new FailSafeProcessor(processingConfig);
+	public DataExtractService deletedProductsDataExtractService(
+
+			@Qualifier("dataExtractStatusHelper") final DataExtractStatusHelper deletedProductsExtractDataExtractStatusHelper,
+			final KubernetesPodService kubernetesPodService,
+			final DataExtractHelper productDeletedExtractDataExtractHelper, final KubernetesParameters kubernetesParameters) {
+		return new DataExtractServiceImpl(deletedProductsExtractDataExtractStatusHelper, kubernetesPodService, productDeletedExtractDataExtractHelper,
+				kubernetesParameters);
 	}
 
 	@Bean
-	public FailSafeDataExtractStatusHelper deletedProductsExtractFailSafeDataExtractStatusHelper(
-			DataExtractStatusHelper deletedProductsExtractDataExtractStatusHelper,
-			FailSafeProcessor deletedProductsExtractFailSafeProcessor) {
+	public BlobManagerHelper productDeletedBlobManagerHelper(final CommonProcessingConfig processingConfig) {
+		return new BlobManagerHelper(processingConfig);
+	}
 
-		return new FailSafeDataExtractStatusHelper(deletedProductsExtractDataExtractStatusHelper, deletedProductsExtractFailSafeProcessor);
+//	@Bean
+//	public FailSafeProcessor deletedProductsExtractFailSafeProcessor(ProductDeletedExtractProcessingConfig processingConfig) {
+//		return new FailSafeProcessor(processingConfig);
+//	}
+//
+//	@Bean
+//	public FailSafeDataExtractStatusHelper deletedProductsExtractFailSafeDataExtractStatusHelper(
+//			DataExtractStatusHelper deletedProductsExtractDataExtractStatusHelper,
+//			FailSafeProcessor deletedProductsExtractFailSafeProcessor) {
+//
+//		return new FailSafeDataExtractStatusHelper(deletedProductsExtractDataExtractStatusHelper, deletedProductsExtractFailSafeProcessor);
+//	}
+//
+//	@Bean
+//	public Chunker<ProductDeleted> deletedProductsExtractChunker(ProductDeletedExtractQueries productDeletedExtractQueries, ProductDeletedExtractProcessingConfig processingConfig) {
+//		return new Chunker<>(productDeletedExtractQueries, processingConfig);
+//	}
+//
+//	@Bean
+//	public ChunkExtractor<ProductDeleted> deletedProductsExtractChunkExtractor(ProductDeletedExtractQueries dataExtractQueries, DataExtractUtils deletedProductsExtractDataExtractUtils) {
+//		return new ChunkExtractor<>(dataExtractQueries, deletedProductsExtractDataExtractUtils);
+//	}
+//
+//	@Bean
+//	public FailSafeChunkExtractor<ProductDeleted> deletedProductsExtractFailSafeChunkExtractor(ChunkExtractor<ProductDeleted> deletedProductsExtractChunkExtractor, FailSafeProcessor deletedProductsExtractFailSafeProcessor) {
+//		return new FailSafeChunkExtractor<>(deletedProductsExtractChunkExtractor, deletedProductsExtractFailSafeProcessor);
+//	}
+//
+//	@Bean
+//	public ChunkedAsyncExtractor<ProductDeleted> deletedProductsExtractChunkedAsyncExtractor(
+//			@Qualifier("deletedProductsExtractBlobManager") BlobManager deletedProductsExtractBlobManager,
+//			@Qualifier("deletedProductsExtractZippedBlobManager") BlobManager deletedProductsExtractZippedBlobManager,
+//			@Qualifier("deletedProductsExtractFailSafeDataExtractStatusHelper") FailSafeDataExtractStatusHelper failSafeDataExtractStatusHelper,
+//			DataExtractUtils deletedProductsExtractDataExtractUtils,
+//			Chunker<ProductDeleted> deletedProductsExtractChunker,
+//			FailSafeChunkExtractor<ProductDeleted> deletedProductsExtractFailSafeChunkExtractor,
+//			ProductDeletedExtractProcessingConfig processingConfig) {
+//		return new ChunkedAsyncExtractor<>(deletedProductsExtractBlobManager, deletedProductsExtractZippedBlobManager, failSafeDataExtractStatusHelper, deletedProductsExtractDataExtractUtils, deletedProductsExtractChunker, deletedProductsExtractFailSafeChunkExtractor, processingConfig);
+//	}
+
+
+	@Bean
+	public KubernetesParameters kubernetesParameters(@Value("${dataextract.kubernetes.configFileName}") final String configFileName, @Value("${dataextract.kubernetes.podName}") final String podName,
+													 @Value("${dataextract.kubernetes.namespace}") final String namespace, @Value("${dataextract.kubernetes.service}") final String service,
+													 @Value("${dataextract.kubernetes.image}") final String image, @Value("${dataextract.kubernetes.configFileLocation}") final String configFileLocation) {
+		return new KubernetesParameters(configFileName, podName, namespace, service, image, configFileLocation);
 	}
 
 	@Bean
-	public Chunker<ProductDeleted> deletedProductsExtractChunker(ProductDeletedExtractQueries productDeletedExtractQueries, ProductDeletedExtractProcessingConfig processingConfig) {
-		return new Chunker<>(productDeletedExtractQueries, processingConfig);
+	public KubernetesPodService kubernetesPodService(final KubernetesHelper kubernetesHelper) {
+		return new KubernetesPodService(kubernetesHelper);
 	}
 
 	@Bean
-	public ChunkExtractor<ProductDeleted> deletedProductsExtractChunkExtractor(ProductDeletedExtractQueries dataExtractQueries, DataExtractUtils deletedProductsExtractDataExtractUtils) {
-		return new ChunkExtractor<>(dataExtractQueries, deletedProductsExtractDataExtractUtils);
+	public KubernetesHelper kubernetesHelper() {
+		return new KubernetesHelper();
 	}
 
-	@Bean
-	public FailSafeChunkExtractor<ProductDeleted> deletedProductsExtractFailSafeChunkExtractor(ChunkExtractor<ProductDeleted> deletedProductsExtractChunkExtractor, FailSafeProcessor deletedProductsExtractFailSafeProcessor) {
-		return new FailSafeChunkExtractor<>(deletedProductsExtractChunkExtractor, deletedProductsExtractFailSafeProcessor);
-	}
-
-	@Bean
-	public ChunkedAsyncExtractor<ProductDeleted> deletedProductsExtractChunkedAsyncExtractor(
-			@Qualifier("deletedProductsExtractBlobManager") BlobManager deletedProductsExtractBlobManager,
-			@Qualifier("deletedProductsExtractZippedBlobManager") BlobManager deletedProductsExtractZippedBlobManager,
-			@Qualifier("deletedProductsExtractFailSafeDataExtractStatusHelper") FailSafeDataExtractStatusHelper failSafeDataExtractStatusHelper,
-			DataExtractUtils deletedProductsExtractDataExtractUtils,
-			Chunker<ProductDeleted> deletedProductsExtractChunker,
-			FailSafeChunkExtractor<ProductDeleted> deletedProductsExtractFailSafeChunkExtractor,
-			ProductDeletedExtractProcessingConfig processingConfig) {
-		return new ChunkedAsyncExtractor<>(deletedProductsExtractBlobManager, deletedProductsExtractZippedBlobManager, failSafeDataExtractStatusHelper, deletedProductsExtractDataExtractUtils, deletedProductsExtractChunker, deletedProductsExtractFailSafeChunkExtractor, processingConfig);
-	}
-
-	@Bean("deletedProductsDataExtractService")
+/*	@Bean("deletedProductsDataExtractService")
 	public DataExtractService deletedProductsDataExtractService(
 			DataExtractStatusHelper deletedProductsExtractDataExtractStatusHelper,
 			ChunkedAsyncExtractor<ProductDeleted> deletedProductsExtractChunkedAsyncExtractor) {
 		return new DataExtractServiceImpl(deletedProductsExtractDataExtractStatusHelper, deletedProductsExtractChunkedAsyncExtractor);
+	}*/
+
+
+	@Bean
+	public DataExtractHelper productDeletedExtractDataExtractHelper(final DataExtractStatusHelper deletedProductsExtractDataExtractStatusHelper,
+											   final BlobAccountConfig blobAccountConfig, final DatabaseConfig databaseConfig,
+											   final EventHubConfig eventHubConfig,
+											   final BlobManagerHelper blobManagerHelper) {
+		return new DataExtractHelper(deletedProductsExtractDataExtractStatusHelper, blobAccountConfig, databaseConfig, eventHubConfig, blobManagerHelper);
 	}
+
+
 }

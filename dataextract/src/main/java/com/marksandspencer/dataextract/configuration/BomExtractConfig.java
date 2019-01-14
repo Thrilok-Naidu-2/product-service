@@ -4,20 +4,25 @@ import com.marksandspencer.blob.model.BlobContext;
 import com.marksandspencer.blob.service.BlobManager;
 import com.marksandspencer.blob.service.CloudBlobService;
 import com.marksandspencer.dataextract.controller.ResponseBuilder;
-import com.marksandspencer.dataextract.domain.projections.ProductWithBom;
+
+import com.marksandspencer.dataextract.helper.BlobManagerHelper;
 import com.marksandspencer.dataextract.helper.DataExtractTimeUtils;
 import com.marksandspencer.dataextract.helper.DataExtractUtils;
 import com.marksandspencer.dataextract.helper.FailSafeProcessor;
-import com.marksandspencer.dataextract.repository.BomExtractQueries;
+import com.marksandspencer.dataextract.helper.ProductRequestBuilder;
+
 import com.marksandspencer.dataextract.repository.DataExtractStatusRepository;
-import com.marksandspencer.dataextract.service.ChunkExtractor;
-import com.marksandspencer.dataextract.service.ChunkedAsyncExtractor;
-import com.marksandspencer.dataextract.service.Chunker;
+
+import com.marksandspencer.dataextract.service.DataExtractHelper;
 import com.marksandspencer.dataextract.service.DataExtractService;
 import com.marksandspencer.dataextract.service.DataExtractStatusHelper;
-import com.marksandspencer.dataextract.service.FailSafeChunkExtractor;
+
 import com.marksandspencer.dataextract.service.FailSafeDataExtractStatusHelper;
+import com.marksandspencer.dataextract.service.ProductQueryHelper;
 import com.marksandspencer.dataextract.service.impl.DataExtractServiceImpl;
+import com.marksandspencer.utils.serverless.domain.KubernetesParameters;
+import com.marksandspencer.utils.serverless.helper.KubernetesHelper;
+import com.marksandspencer.utils.serverless.service.KubernetesPodService;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
@@ -77,9 +82,10 @@ public class BomExtractConfig {
 	@Bean
 	public DataExtractStatusHelper bomExtractDataExtractStatusHelper(
 			DataExtractStatusRepository dataExtractStatusRepository,
-			DataExtractTimeUtils bomExtractDataExtractTimeUtils) {
+			DataExtractTimeUtils bomExtractDataExtractTimeUtils,
+			final BomExtractProcessingConfig bomExtractProcessingConfig) {
 
-		return new DataExtractStatusHelper(dataExtractStatusRepository, bomExtractDataExtractTimeUtils, EXTRACT_STATUS_RECORD_NAME);
+		return new DataExtractStatusHelper(dataExtractStatusRepository, bomExtractDataExtractTimeUtils, EXTRACT_STATUS_RECORD_NAME, bomExtractProcessingConfig);
 	}
 
 	@Bean
@@ -96,6 +102,16 @@ public class BomExtractConfig {
 	}
 
 	@Bean
+	public ProductQueryHelper productQueryHelper() {
+		return new ProductQueryHelper();
+	}
+
+	@Bean
+	public ProductRequestBuilder productRequestBuilder(ProductQueryHelper productQueryHelper) {
+		return new ProductRequestBuilder(productQueryHelper);
+	}
+
+	/*@Bean
 	public Chunker<ProductWithBom> bomExtractChunker(BomExtractQueries dataExtractQueries, BomExtractProcessingConfig processingConfig) {
 		return new Chunker<>(dataExtractQueries, processingConfig);
 	}
@@ -123,12 +139,56 @@ public class BomExtractConfig {
 			BomExtractProcessingConfig processingConfig) {
 		return new ChunkedAsyncExtractor<>(bomExtractBlobManager, bomExtractZippedBlobManager, bomExtractFailSafeDataExtractStatusHelper, bomExtractDataExtractUtils, bomExtractChunker, bomExtractFailSafeChunkExtractor, processingConfig);
 	}
+*/
 
 	@Bean
+	public KubernetesParameters kubernetesParameters(@Value("${dataextract.kubernetes.configFileName}") final String configFileName, @Value("${dataextract.kubernetes.podName}") final String podName,
+													 @Value("${dataextract.kubernetes.namespace}") final String namespace, @Value("${dataextract.kubernetes.service}") final String service,
+													 @Value("${dataextract.kubernetes.image}") final String image, @Value("${dataextract.kubernetes.configFileLocation}") final String configFileLocation) {
+		return new KubernetesParameters(configFileName, podName, namespace, service, image, configFileLocation);
+	}
+
+	@Bean
+	public KubernetesPodService kubernetesPodService(final KubernetesHelper kubernetesHelper) {
+		return new KubernetesPodService(kubernetesHelper);
+	}
+
+	@Bean
+	public KubernetesHelper kubernetesHelper() {
+		return new KubernetesHelper();
+	}
+
+/*	@Bean
 	public DataExtractService bomExtractDataExtractService(
 			DataExtractStatusHelper bomExtractDataExtractStatusHelper,
 			ChunkedAsyncExtractor<ProductWithBom> bomExtractChunkedAsyncExtractor) {
 		return new DataExtractServiceImpl(bomExtractDataExtractStatusHelper, bomExtractChunkedAsyncExtractor);
+	}*/
+
+	@Bean
+	public DataExtractService bomExtractDataExtractService(
+
+			@Qualifier("bomExtractDataExtractStatusHelper") final DataExtractStatusHelper bomExtractDataExtractStatusHelper,
+			final KubernetesPodService kubernetesPodService,
+			final DataExtractHelper bomdataExtractHelper, final KubernetesParameters kubernetesParameters) {
+		return new DataExtractServiceImpl(bomExtractDataExtractStatusHelper, kubernetesPodService, bomdataExtractHelper,
+				kubernetesParameters);
 	}
+
+	@Bean
+	public BlobManagerHelper bomBlobManagerHelper(final CommonProcessingConfig processingConfig) {
+		return new BlobManagerHelper(processingConfig);
+	}
+
+	@Bean
+	public DataExtractHelper bomdataExtractHelper(final DataExtractStatusHelper bomExtractDataExtractStatusHelper,
+											   final BlobAccountConfig blobAccountConfig, final DatabaseConfig databaseConfig,
+											   final EventHubConfig eventHubConfig,
+											   final BlobManagerHelper bomBlobManagerHelper) {
+		return new DataExtractHelper(bomExtractDataExtractStatusHelper, blobAccountConfig, databaseConfig, eventHubConfig, bomBlobManagerHelper);
+	}
+
+
+
 
 }

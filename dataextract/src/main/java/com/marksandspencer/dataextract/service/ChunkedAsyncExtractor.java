@@ -19,8 +19,6 @@ import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Future;
 
-import static com.marksandspencer.dataextract.domain.status.ExtractStatus.COMPLETED;
-import static com.marksandspencer.dataextract.domain.status.ExtractStatus.FAILED;
 import static java.util.concurrent.Executors.newFixedThreadPool;
 import static java.util.concurrent.TimeUnit.SECONDS;
 
@@ -105,14 +103,14 @@ public class ChunkedAsyncExtractor<T> implements AsyncExtractor {
 				logger.error("Zipped extract upload confirmation timedout " + exception.getMessage() , exception);
 			}
 
-			statusHelper.setExtractStatusRetryIfFails(COMPLETED);
+			//statusHelper.setExtractStatusRetryIfFails(COMPLETED);
 
 			deleteTempFiles(chunkExtractFilesInOrder, mergedExtractFile, zippedExtractFile);
 
 		} catch (Throwable throwable) {
 			logger.error("Data extract failed", throwable);
 
-			statusHelper.setExtractionStatusIgnoreError(FAILED);
+			//statusHelper.setExtractionStatusIgnoreError(FAILED);
 			throw new NoExtractCreatedException(throwable.getMessage());
 		}
 		return new AsyncResult<>("");

@@ -2,6 +2,7 @@ package com.marksandspencer.dataextract.controller;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.marksandspencer.dataextract.domain.ProductRequest;
 import com.marksandspencer.dataextract.domain.response.DataExtractResponse;
 import com.marksandspencer.dataextract.domain.response.ErrorResponse;
 import com.marksandspencer.dataextract.domain.response.OngoingResponse;
@@ -61,6 +62,9 @@ public abstract class AbstractExtractControllerTest {
 	@Mock
 	protected DataExtractStatus dataExtractStatus;
 
+	@Mock
+	private ProductRequest productRequest;
+
 	protected abstract AbstractExtractController getController();
 
 	protected abstract String getPath();
@@ -72,7 +76,7 @@ public abstract class AbstractExtractControllerTest {
 
 	@Test
 	public void shouldReturnResponseBasedOnStatus() throws Exception {
-		when(dataExtractService.extractData()).thenReturn(dataExtractStatus);
+		when(dataExtractService.extractData(productRequest)).thenReturn(dataExtractStatus);
 		when(responseBuilder.createResponse(dataExtractStatus)).thenReturn(DUMMY_RESPONSE);
 		when(responseBuilder.selectStatusCode(dataExtractStatus)).thenReturn(ANY_STATUS_CODE);
 
@@ -85,7 +89,7 @@ public abstract class AbstractExtractControllerTest {
 	@Test
 	public void shouldReturnErrorMessageForException() throws Exception {
 		Throwable throwable = new NullPointerException(TEST_EXCEPTION_MESSAGE);
-		when(dataExtractService.extractData()).thenThrow(throwable);
+		when(dataExtractService.extractData(productRequest)).thenThrow(throwable);
 		when(responseBuilder.createErrorResponse(anyString())).thenReturn(ERROR_RESPONSE);
 
 		mockMvc
