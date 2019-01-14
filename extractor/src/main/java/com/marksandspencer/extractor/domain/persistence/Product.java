@@ -77,7 +77,8 @@ import java.util.Map;
         @CompoundIndex(def = "{'colourCode':1, 'outletProduct':1, 'strokeNumber':1}", name = "colourCode_1_outletProduct_1_strokeNumber_1"),
         @CompoundIndex(def = "{'hierarchyLevel8':1, 'outletProduct':1, 'strokeNumber':1}", name = "hierarchyLevel8_1_outletProduct_1_strokeNumber_1"),
         @CompoundIndex(def = "{'legacySize.primarySizeRange':1, 'legacySize.primarySizeIndex':1}", name = "legacySize.primarySizeRange_1_legacySize.primarySizeIndex_1"),
-        @CompoundIndex(def = "{'legacySize.secondarySizeRange':1, 'legacySize.secondarySizeIndex':1}", name = "legacySize.secondarySizeRange_1_legacySize.secondarySizeIndex_1")
+        @CompoundIndex(def = "{'legacySize.secondarySizeRange':1, 'legacySize.secondarySizeIndex':1}", name = "legacySize.secondarySizeRange_1_legacySize.secondarySizeIndex_1"),
+        @CompoundIndex(def = "{'barcodes.UPC':1}", name = "barcodes.UPC_1", background = true)
         })
 public class Product {
 
@@ -131,7 +132,6 @@ public class Product {
     private ProductEnums.ProductCategory productCategory;
 
     @JsonProperty
-    @Indexed(name = "barcode_1", background = true)
     private Map<ProductEnums.BarcodeType, String> barcodes;
 
     @JsonProperty

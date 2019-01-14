@@ -1,17 +1,27 @@
 package com.marksandspencer.extractor.referencedata.update;
 
-
 import com.marksandspencer.extractor.cache.ReferenceDataCache;
 import com.marksandspencer.extractor.cache.SecondarySizeCache;
+import com.marksandspencer.extractor.domain.event.ReferenceDataDeltaEvent;
 import com.marksandspencer.extractor.domain.persistence.Product;
 import com.marksandspencer.extractor.domain.persistence.referencedata.SecondarySizeCategory;
+import com.marksandspencer.extractor.domain.referencedata.delta.SizesDelta;
 import com.marksandspencer.extractor.repository.referencedata.SecondarySizeRepository;
+import org.apache.commons.lang3.RandomStringUtils;
+import org.apache.kafka.clients.consumer.ConsumerRecord;
 import org.junit.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.autoconfigure.EnableAutoConfiguration;
 import org.springframework.data.mongodb.repository.MongoRepository;
 
+import java.util.concurrent.BlockingQueue;
+import java.util.concurrent.LinkedBlockingQueue;
+
+import static com.marksandspencer.extractor.factory.SecondarySizeReferenceDataEventFactory.getAddedSecondarySizeReferenceDataEvent;
+import static com.marksandspencer.extractor.factory.SecondarySizeReferenceDataEventFactory.getChangedSecondarySizeReferenceDataEvent;
+import static com.marksandspencer.extractor.factory.SecondarySizeReferenceDataEventFactory.getRemovedSecondarySizeReferenceDataEvent;
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertNotNull;
 
 @EnableAutoConfiguration
 public class SecondarySizeUpdateAcceptanceTest extends AbstractReferenceDataUpdateAcceptanceTest<SecondarySizeCategory> {
@@ -75,6 +85,8 @@ public class SecondarySizeUpdateAcceptanceTest extends AbstractReferenceDataUpda
 	private static final int CHANGED_SIZE_2_POSITION = 1011;
 
 	private static final int CHANGED_SIZE_4_POSITION = 1032;
+
+	private static final  String SECONDARY_SIZE_REFERENCE_DATA_DELTA_CONSUMER_GROUP = "secondary_size_reference_data_delta_consumer_group_";
 
 	@Autowired
 	private SecondarySizeRepository secondarySizeRepository;
@@ -220,6 +232,56 @@ public class SecondarySizeUpdateAcceptanceTest extends AbstractReferenceDataUpda
 		assertSecondarySizeValuesForProduct(PRODUCT_5_ID, CHANGED_SIZE_4_POSITION, CHANGED_SIZE_4_DESCRIPTION);
 	}
 
+	@Test
+	public void shouldSendProductSecondarySizesDeltaEventsForAddedReferenceData() throws Exception {
+
+		final BlockingQueue<ConsumerRecord<String, String>> referenceDataDeltaEventRecords = new LinkedBlockingQueue<>();
+		createKafkaConsumer(getConsumerGroupName(), referenceDataDeltaEventRecords);
+
+		sendAndAssertReferenceDataMessage(I0022_SECONDARY_SIZE_REMOVED_SIZES, RESULT_SECONDARY_SIZE_REMOVED_SIZES);
+		sendAndAssertReferenceDataMessage(I0022_SECONDARY_SIZE_DEFAULT, RESULT_SECONDARY_SIZE_DEFAULT);
+
+		ReferenceDataDeltaEvent referenceDataDeltaEvent = pollKafkaTopicAndGetEventData(referenceDataDeltaEventRecords);
+		assertSecondarySizesReferenceDataDeltaEvent(getAddedSecondarySizeReferenceDataEvent(), referenceDataDeltaEvent);
+	}
+
+	@Test
+	public void shouldSendProductSecondarySizesDeltaEventsForRemovedReferenceData() throws Exception {
+
+		final BlockingQueue<ConsumerRecord<String, String>> referenceDataDeltaEventRecords = new LinkedBlockingQueue<>();
+		createKafkaConsumer(getConsumerGroupName(), referenceDataDeltaEventRecords);
+
+		sendAndAssertReferenceDataMessage(I0022_SECONDARY_SIZE_DEFAULT, RESULT_SECONDARY_SIZE_DEFAULT);
+		sendAndAssertReferenceDataMessage(I0022_SECONDARY_SIZE_REMOVED_SIZES, RESULT_SECONDARY_SIZE_REMOVED_SIZES);
+
+		ReferenceDataDeltaEvent referenceDataDeltaEvent = pollKafkaTopicAndGetEventData(referenceDataDeltaEventRecords);
+		assertSecondarySizesReferenceDataDeltaEvent(getRemovedSecondarySizeReferenceDataEvent(), referenceDataDeltaEvent);
+	}
+
+	@Test
+	public void shouldSendProductSecondarySizesDeltaEventsForChangedReferenceData() throws Exception {
+
+		final BlockingQueue<ConsumerRecord<String, String>> referenceDataDeltaEventRecords = new LinkedBlockingQueue<>();
+		createKafkaConsumer(getConsumerGroupName(), referenceDataDeltaEventRecords);
+
+		sendAndAssertReferenceDataMessage(I0022_SECONDARY_SIZE_DEFAULT, RESULT_SECONDARY_SIZE_DEFAULT);
+		sendAndAssertReferenceDataMessage(I0022_SECONDARY_SIZE_CHANGED_SIZES, RESULT_SECONDARY_SIZE_CHANGED_SIZES);
+
+		ReferenceDataDeltaEvent referenceDataDeltaEvent = pollKafkaTopicAndGetEventData(referenceDataDeltaEventRecords);
+		assertSecondarySizesReferenceDataDeltaEvent(getChangedSecondarySizeReferenceDataEvent(), referenceDataDeltaEvent);
+	}
+
+	@Test
+	public void shouldNotSendProductSecondarySizesDeltaEventForFirstReferenceDataMessage() throws Exception {
+
+		final BlockingQueue<ConsumerRecord<String, String>> referenceDataDeltaEventRecords = new LinkedBlockingQueue<>();
+		createKafkaConsumer(getConsumerGroupName(), referenceDataDeltaEventRecords);
+
+		sendAndAssertReferenceDataMessage(I0022_SECONDARY_SIZE_DEFAULT, RESULT_SECONDARY_SIZE_DEFAULT);
+
+		pollKafkaTopicAndAssertNoEventSent(referenceDataDeltaEventRecords);
+	}
+
 	private void assertSecondarySizeValuesForProduct(String productId, Integer position, String descriptionText) {
 		Product defaultProduct = productRepository.findOne(productId);
 
@@ -234,5 +296,22 @@ public class SecondarySizeUpdateAcceptanceTest extends AbstractReferenceDataUpda
 		assertEquals(descriptionText, secondarySizeDesc);
 	}
 
+	private void assertSecondarySizesReferenceDataDeltaEvent(ReferenceDataDeltaEvent expectedReferenceDataDeltaEvent, ReferenceDataDeltaEvent referenceDataDeltaEvent) {
+		assertNotNull(referenceDataDeltaEvent.getEventId());
+		assertEquals(expectedReferenceDataDeltaEvent.getEventName(), referenceDataDeltaEvent.getEventName());
+		assertEquals(expectedReferenceDataDeltaEvent.getEventType(), referenceDataDeltaEvent.getEventType());
+		assertNotNull(referenceDataDeltaEvent.getEventTime());
+		assertReferenceDataDeltaValues((SizesDelta) expectedReferenceDataDeltaEvent.getEventMessages().get(0).getReferenceDataDelta(), (SizesDelta) referenceDataDeltaEvent.getEventMessages().get(0).getReferenceDataDelta());
+	}
+
+	private void assertReferenceDataDeltaValues(SizesDelta expectedSizesDelta, SizesDelta actualSizesDelta) {
+		assertEquals(expectedSizesDelta.getSizesAdded(), actualSizesDelta.getSizesAdded());
+		assertEquals(expectedSizesDelta.getSizesRemoved(), actualSizesDelta.getSizesRemoved());
+		assertEquals(expectedSizesDelta.getSizesChanged(), actualSizesDelta.getSizesChanged());
+	}
+
+	private String getConsumerGroupName() {
+		return SECONDARY_SIZE_REFERENCE_DATA_DELTA_CONSUMER_GROUP + RandomStringUtils.randomAlphanumeric(2).toLowerCase();
+	}
 }
 

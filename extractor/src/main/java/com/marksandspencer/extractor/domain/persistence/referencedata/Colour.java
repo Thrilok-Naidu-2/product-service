@@ -1,5 +1,6 @@
 package com.marksandspencer.extractor.domain.persistence.referencedata;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 import org.apache.commons.lang3.builder.ToStringBuilder;
@@ -8,8 +9,10 @@ import java.util.List;
 
 public class Colour {
 
+	@JsonProperty
 	private String code;
 
+	@JsonProperty
 	private List<ColourDescription> descriptions;
 
 	public Colour() {

@@ -2,8 +2,8 @@ package com.marksandspencer.extractor.handler.referencedata.dataprocessor;
 
 import com.marksandspencer.extractor.cache.SecondarySizeCache;
 import com.marksandspencer.extractor.domain.persistence.referencedata.SecondarySizeCategory;
-import com.marksandspencer.extractor.handler.referencedata.update.SecondarySizesUpdater;
 import com.marksandspencer.extractor.handler.referencedata.delta.SecondarySizesDeltaUpdater;
+import com.marksandspencer.extractor.handler.referencedata.update.SecondarySizesUpdater;
 import com.marksandspencer.extractor.parser.referencedata.SecondarySizeParser;
 import com.marksandspencer.extractor.repository.referencedata.SecondarySizeRepository;
 import org.springframework.beans.factory.annotation.Autowired;
