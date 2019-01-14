@@ -439,16 +439,13 @@ public class I0016UpdateParser {
         if (StringUtils.isBlank(baseUoM)) {
             return ProductEnums.BaseTradeItemFormat.NOT_DEFINED;
         }
-        try {
-            if (Stream.of("EA", "KG", "L").anyMatch(baseUoM::equalsIgnoreCase)) {
-                return ProductConstants.baseTradeItemFormatMap.get(baseUoM);
-            }
-            return ProductEnums.BaseTradeItemFormat.UNKNOWN;
+        if (Stream.of("EA", "KG", "L").anyMatch(baseUoM::equalsIgnoreCase)) {
 
-        } catch (final ClassCastException ex) {
-            logger.trace("Invalid baseTradeItemFormat " + baseUoM);
-            return ProductEnums.BaseTradeItemFormat.UNKNOWN;
+            return ProductConstants.baseTradeItemFormatMap.get(baseUoM);
+
         }
+
+        return ProductEnums.BaseTradeItemFormat.UNKNOWN;
     }
 
     private Product.ConsumerInformation createConsumerInformation(final I0016Message.Article article) {
