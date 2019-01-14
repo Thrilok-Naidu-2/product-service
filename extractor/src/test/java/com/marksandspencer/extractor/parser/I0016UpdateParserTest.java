@@ -173,7 +173,7 @@ public class I0016UpdateParserTest {
 
 	private static final String CONTENT_UNIT = "contentUnitISO";
 
-	private static final String BASE_UOM = "KGM";
+	private static final String BASE_UOM = "KG";
 
     private static final String LITRE = "L";
 
