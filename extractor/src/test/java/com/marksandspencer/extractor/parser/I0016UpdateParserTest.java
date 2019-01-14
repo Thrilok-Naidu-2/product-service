@@ -175,6 +175,8 @@ public class I0016UpdateParserTest {
 
 	private static final String BASE_UOM = "KGM";
 
+    private static final String LITRE = "L";
+
 	private static final String SITE = "Z102";
 
 	@Mock
@@ -1044,6 +1046,12 @@ public class I0016UpdateParserTest {
 
 		assertEquals(ProductEnums.BaseTradeItemFormat.KGM, resultProductListKgm.get(0).getBaseTradeItemFormat());
 
+        final I0016Message sapMessageWithLitre = I0016MessageCreator.createBareMinimumI0016Message();
+
+        sapMessageWithLitre.getPayload().getArticleHeader().getArticles().get(0).setBaseUoM(LITRE);
+        final List<Product> resultProductListLitre = i0016UpdateParser.parseMessage(sapMessageWithLitre);
+
+        assertEquals(ProductEnums.BaseTradeItemFormat.LITRE, resultProductListLitre.get(0).getBaseTradeItemFormat());
 	}
 
 	@Test

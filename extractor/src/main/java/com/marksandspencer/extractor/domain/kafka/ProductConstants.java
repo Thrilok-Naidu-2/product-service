@@ -49,7 +49,9 @@ public class ProductConstants {
 
     public static final Map<String, DeliveryMethodEnums.FutureDeliveryType> futureDeliveryMethodDescMap;
 
-	static {
+    public static final Map<String, ProductEnums.BaseTradeItemFormat> baseTradeItemFormatMap;
+
+    static {
         final Map<String, DeliveryMethodEnums.FutureDeliveryType> futureDeliveryMethodDesc = new HashMap<>();
         futureDeliveryMethodDesc.put("A", DeliveryMethodEnums.FutureDeliveryType.AMBIENT);
         futureDeliveryMethodDesc.put("B", DeliveryMethodEnums.FutureDeliveryType.REPLENISHMENT2);
@@ -192,6 +194,12 @@ public class ProductConstants {
         bomUnitQuantity.put("POR", BomUnitQuantityEnum.POR);
         bomUnitQuantity.put("ND", BomUnitQuantityEnum.ND);
         bomUnitQuantityMap = Collections.unmodifiableMap(bomUnitQuantity);
+
+        final Map<String, ProductEnums.BaseTradeItemFormat> baseTradeItemFormat = new HashMap<>();
+        baseTradeItemFormat.put("EA", ProductEnums.BaseTradeItemFormat.EA);
+        baseTradeItemFormat.put("KGM", ProductEnums.BaseTradeItemFormat.KGM);
+        baseTradeItemFormat.put("L", ProductEnums.BaseTradeItemFormat.LITRE);
+        baseTradeItemFormatMap = Collections.unmodifiableMap(baseTradeItemFormat);
 
     }
 
