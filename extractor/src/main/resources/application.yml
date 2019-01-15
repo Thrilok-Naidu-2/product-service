@@ -33,8 +33,16 @@ kafka:
   topic: I0016
   group: local_prodex_03
   concurrency: 2
+  acks: all
+  maxrequest-size: "25000000"
   handler:
     baseProductUrl: product-service-local.dev.platform.mnscorp.net
+  referenceDataDeltaEvent:
+    topic: ProductRefDataDeltaEvent
+    enabled: true
+scheduler:
+  delay:
+    failedReferenceDataDeltaEventReprocessor: 3600000
 
 eventhub:
   sendEvents: true
@@ -76,6 +84,10 @@ spring:
     embedded:
       features: ONLY_WITH_SSL,sync_delay,no_http_interface_arg
       version: 3.6.4
+kafka:
+  referenceDataDeltaEvent:
+    topic: ProductRefDataDeltaEvent
+    enabled: false
 
 ---
 spring:
@@ -90,6 +102,10 @@ spring:
     embedded:
       features: ONLY_WITH_SSL,sync_delay,no_http_interface_arg
       version: 3.6.4
+kafka:
+  referenceDataDeltaEvent:
+    topic: ProductRefDataDeltaEvent
+    enabled: false
 
 mq:
   host1: localhost
@@ -124,6 +140,9 @@ kafka:
   concurrency: 2
   handler:
     baseProductUrl: product-service-stage.dev.platform.mnscorp.net
+  referenceDataDeltaEvent:
+      topic: ProductRefDataDeltaEvent
+      enabled: true
 
 mq:
   host1: dev-eun-mqqm-es-pip-0001.northeurope.cloudapp.azure.com
@@ -156,6 +175,9 @@ kafka:
   concurrency: 2
   handler:
     baseProductUrl: product-service.dev.platform.mnscorp.net
+  referenceDataDeltaEvent:
+      topic: ProductRefDataDeltaEvent_dev
+      enabled: true
 
 mq:
   host1: dev-eun-mqqm-es-pip-0001.northeurope.cloudapp.azure.com
@@ -190,6 +212,9 @@ kafka:
   concurrency: 2
   handler:
     baseProductUrl: product-service.prod.services.mnscorp.net
+  referenceDataDeltaEvent:
+      topic: ProductRefDataDeltaEvent
+      enabled: true
 
 mq:
   host1: prod-eun-mqqm-es-pip-0001.northeurope.cloudapp.azure.com

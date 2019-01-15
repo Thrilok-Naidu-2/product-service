@@ -40,7 +40,6 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.mock.mockito.MockBean;
 import org.springframework.kafka.core.DefaultKafkaProducerFactory;
 import org.springframework.kafka.core.KafkaTemplate;
-import org.springframework.kafka.listener.KafkaMessageListenerContainer;
 import org.springframework.kafka.test.rule.KafkaEmbedded;
 import org.springframework.kafka.test.utils.KafkaTestUtils;
 import org.springframework.test.annotation.DirtiesContext;
@@ -64,11 +63,11 @@ import static com.marksandspencer.utils.logging.LoggingConstants.INSTANT_NOT_DEF
 import static com.marksandspencer.utils.logging.LoggingConstants.STRING_NOT_DEFINED;
 import static java.util.Arrays.asList;
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.junit.Assert.assertNull;
-import static org.junit.Assert.fail;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.assertNull;
+import static org.junit.Assert.fail;
 import static org.mockito.Matchers.any;
 import static org.mockito.Matchers.eq;
 import static org.mockito.Mockito.never;
@@ -168,9 +167,6 @@ public class MessageProcessingAcceptanceTest {
 
     private static final LocalDate END_DATE = LocalDate.parse("99991231", DateTimeFormatter.BASIC_ISO_DATE);
 
-
-    private static KafkaMessageListenerContainer<String, String> productStatusEventListenerContainer;
-
     @Value("${kafka.topic}")
     private String topic;
 
@@ -222,6 +218,7 @@ public class MessageProcessingAcceptanceTest {
     @BeforeClass
     public static void setUpBeforeClass() throws Exception {
         System.setProperty("kafka.bootstrap-server", embeddedKafka.getBrokersAsString());
+        System.setProperty("kafka.referenceDataDeltaEvent.enabled", "false");
         final Map<String, Object> senderProps = KafkaTestUtils.senderProps(embeddedKafka.getBrokersAsString());
         final DefaultKafkaProducerFactory<Product, String> pf = new DefaultKafkaProducerFactory<>(senderProps);
         template = new KafkaTemplate<>(pf);
@@ -239,7 +236,6 @@ public class MessageProcessingAcceptanceTest {
         colourRepository.delete(colourRepository.findAll());
         primarySizeRepository.delete(primarySizeRepository.findAll());
         secondarySizeRepository.delete(secondarySizeRepository.findAll());
-
     }
 
     @Test
@@ -867,7 +863,6 @@ public class MessageProcessingAcceptanceTest {
         assertEquals(assortmentType, productDeleted.getAssortmentListType().value());
 
     }
-
 
     private void givenEventsHaveBeenSentBefore(final boolean arePreviouslySentEvents) {
         when(eventIntegrityService.getEventHistory(any())).thenReturn(EVENT_HISTORY);

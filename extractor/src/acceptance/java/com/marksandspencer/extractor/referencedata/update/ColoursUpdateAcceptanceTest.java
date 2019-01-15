@@ -3,21 +3,31 @@ package com.marksandspencer.extractor.referencedata.update;
 
 import com.marksandspencer.extractor.cache.ColourCache;
 import com.marksandspencer.extractor.cache.ReferenceDataCache;
+import com.marksandspencer.extractor.domain.event.ReferenceDataDeltaEvent;
 import com.marksandspencer.extractor.domain.persistence.Colour;
 import com.marksandspencer.extractor.domain.persistence.ColourDescription;
 import com.marksandspencer.extractor.domain.persistence.Product;
 import com.marksandspencer.extractor.domain.persistence.ProductEnums;
 import com.marksandspencer.extractor.domain.persistence.referencedata.ColourGroup;
+import com.marksandspencer.extractor.domain.referencedata.delta.ColoursDelta;
 import com.marksandspencer.extractor.repository.referencedata.ColourRepository;
+import org.apache.commons.lang3.RandomStringUtils;
+import org.apache.kafka.clients.consumer.ConsumerRecord;
 import org.junit.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.autoconfigure.EnableAutoConfiguration;
 import org.springframework.data.mongodb.repository.MongoRepository;
 
 import java.util.List;
+import java.util.concurrent.BlockingQueue;
+import java.util.concurrent.LinkedBlockingQueue;
 
+import static com.marksandspencer.extractor.factory.ColourReferenceDataEventFactory.getAddedColourReferenceDataEvent;
+import static com.marksandspencer.extractor.factory.ColourReferenceDataEventFactory.getChangedColourReferenceDataEvent;
+import static com.marksandspencer.extractor.factory.ColourReferenceDataEventFactory.getRemovedColourReferenceDataEvent;
 import static com.marksandspencer.utils.logging.LoggingConstants.STRING_NOT_DEFINED;
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertNotNull;
 
 @EnableAutoConfiguration
 public class ColoursUpdateAcceptanceTest extends AbstractReferenceDataUpdateAcceptanceTest<ColourGroup> {
@@ -65,6 +75,8 @@ public class ColoursUpdateAcceptanceTest extends AbstractReferenceDataUpdateAcce
 	private static final String CHANGED_COLOUR_1_DESCRIPTION = "DARK LILAC 2";
 
 	private static final String CHANGED_COLOUR_2_DESCRIPTION = "DARK AQUA 2";
+
+	private static final  String COLOUR_REFERENCE_DATA_DELTA_CONSUMER_GROUP = "colour_reference_data_delta_consumer_group_";
 
 	@Autowired
 	private ColourRepository colourRepository;
@@ -197,6 +209,56 @@ public class ColoursUpdateAcceptanceTest extends AbstractReferenceDataUpdateAcce
 		assertColourDescriptionForProduct(PRODUCT_4_ID, COLOUR_3_CODE, DEFAULT_COLOUR_3_DESCRIPTION);
 	}
 
+	@Test
+	public void shouldSendColoursDeltaEventForAddedReferenceData() throws Exception {
+
+		final BlockingQueue<ConsumerRecord<String, String>> referenceDataDeltaEventRecords = new LinkedBlockingQueue<>();
+		createKafkaConsumer(getConsumerGroupName(), referenceDataDeltaEventRecords);
+
+		sendAndAssertColourMessage(I0022_COLOUR_REMOVED_COLOURS, RESULT_COLOUR_REMOVED_COLOURS);
+		sendAndAssertColourMessage(I0022_COLOUR_DEFAULT, RESULT_COLOUR_DEFAULT);
+
+		ReferenceDataDeltaEvent referenceDataDeltaEvent = pollKafkaTopicAndGetEventData(referenceDataDeltaEventRecords);
+		assertColoursReferenceDataDeltaEvent(getAddedColourReferenceDataEvent(), referenceDataDeltaEvent);
+	}
+
+	@Test
+	public void shouldSendColoursDeltaEventForRemovedReferenceData() throws Exception {
+
+		final BlockingQueue<ConsumerRecord<String, String>> referenceDataDeltaEventRecords = new LinkedBlockingQueue<>();
+		createKafkaConsumer(getConsumerGroupName(), referenceDataDeltaEventRecords);
+
+		sendAndAssertColourMessage(I0022_COLOUR_DEFAULT, RESULT_COLOUR_DEFAULT);
+		sendAndAssertColourMessage(I0022_COLOUR_REMOVED_COLOURS, RESULT_COLOUR_REMOVED_COLOURS);
+
+		ReferenceDataDeltaEvent referenceDataDeltaEvent = pollKafkaTopicAndGetEventData(referenceDataDeltaEventRecords);
+		assertColoursReferenceDataDeltaEvent(getRemovedColourReferenceDataEvent(), referenceDataDeltaEvent);
+	}
+
+	@Test
+	public void shouldSendColoursDeltaEventForChangedReferenceData()throws Exception {
+
+		final BlockingQueue<ConsumerRecord<String, String>> referenceDataDeltaEventRecords = new LinkedBlockingQueue<>();
+		createKafkaConsumer(getConsumerGroupName(), referenceDataDeltaEventRecords);
+
+		sendAndAssertColourMessage(I0022_COLOUR_DEFAULT, RESULT_COLOUR_DEFAULT);
+		sendAndAssertColourMessage(I0022_COLOUR_CHANGED_DESCRIPTION, RESULT_COLOUR_CHANGED_DESCRIPTION);
+
+		ReferenceDataDeltaEvent referenceDataDeltaEvent = pollKafkaTopicAndGetEventData(referenceDataDeltaEventRecords);
+		assertColoursReferenceDataDeltaEvent(getChangedColourReferenceDataEvent(), referenceDataDeltaEvent);
+	}
+
+	@Test
+	public void shouldNotSendColoursDeltaEventForFirstReferenceDataMessage() throws Exception {
+
+		final BlockingQueue<ConsumerRecord<String, String>> referenceDataDeltaEventRecords = new LinkedBlockingQueue<>();
+		createKafkaConsumer(getConsumerGroupName(), referenceDataDeltaEventRecords);
+
+		sendAndAssertColourMessage(I0022_COLOUR_DEFAULT, RESULT_COLOUR_DEFAULT);
+
+		pollKafkaTopicAndAssertNoEventSent(referenceDataDeltaEventRecords);
+	}
+
 	private void assertColourDescriptionForProduct(String productId, String colourCode, String descriptionText) {
 		Product defaultProduct = productRepository.findOne(productId);
 
@@ -221,6 +283,24 @@ public class ColoursUpdateAcceptanceTest extends AbstractReferenceDataUpdateAcce
 
 	private void sendAndAssertColourMessage(String colourMessageFile, String expectedColoursFile) throws Exception {
 		sendAndAssertReferenceDataMessage(colourMessageFile, expectedColoursFile);
+	}
+
+	private void assertColoursReferenceDataDeltaEvent(ReferenceDataDeltaEvent expectedReferenceDataDeltaEvent, ReferenceDataDeltaEvent referenceDataDeltaEvent) {
+		assertNotNull(referenceDataDeltaEvent.getEventId());
+		assertEquals(expectedReferenceDataDeltaEvent.getEventName(), referenceDataDeltaEvent.getEventName());
+		assertEquals(expectedReferenceDataDeltaEvent.getEventType(), referenceDataDeltaEvent.getEventType());
+		assertNotNull(referenceDataDeltaEvent.getEventTime());
+		assertReferenceDataDeltaValues((ColoursDelta) expectedReferenceDataDeltaEvent.getEventMessages().get(0).getReferenceDataDelta(), (ColoursDelta) referenceDataDeltaEvent.getEventMessages().get(0).getReferenceDataDelta());
+	}
+
+	private void assertReferenceDataDeltaValues(ColoursDelta expectedColoursDelta, ColoursDelta actualColoursDelta) {
+		assertEquals(expectedColoursDelta.getColoursAdded(), actualColoursDelta.getColoursAdded());
+		assertEquals(expectedColoursDelta.getColoursRemoved(), actualColoursDelta.getColoursRemoved());
+		assertEquals(expectedColoursDelta.getColoursChanged(), actualColoursDelta.getColoursChanged());
+	}
+
+	private String getConsumerGroupName() {
+		return COLOUR_REFERENCE_DATA_DELTA_CONSUMER_GROUP + RandomStringUtils.randomAlphanumeric(2).toLowerCase();
 	}
 }
 
