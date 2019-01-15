@@ -62,7 +62,7 @@ public class ProductEnums {
 
 	@JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
 	public enum BaseTradeItemFormat {
-	    EA("EA"), KGM("KGM"), UNKNOWN(""), NOT_DEFINED(ProductEnums.NOT_DEFINED), LITRE("LITRE");
+	    EA("EA"), KGM("KGM"), UNKNOWN(""), NOT_DEFINED(ProductEnums.NOT_DEFINED), LTR("LTR");
 
 	    private String value;
 

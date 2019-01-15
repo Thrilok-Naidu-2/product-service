@@ -198,7 +198,7 @@ public class ProductConstants {
         final Map<String, ProductEnums.BaseTradeItemFormat> baseTradeItemFormat = new HashMap<>();
         baseTradeItemFormat.put("EA", ProductEnums.BaseTradeItemFormat.EA);
         baseTradeItemFormat.put("KG", ProductEnums.BaseTradeItemFormat.KGM);
-        baseTradeItemFormat.put("L", ProductEnums.BaseTradeItemFormat.LITRE);
+        baseTradeItemFormat.put("L", ProductEnums.BaseTradeItemFormat.LTR);
         baseTradeItemFormatMap = Collections.unmodifiableMap(baseTradeItemFormat);
 
     }

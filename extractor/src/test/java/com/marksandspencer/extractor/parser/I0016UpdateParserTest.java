@@ -1051,7 +1051,7 @@ public class I0016UpdateParserTest {
         sapMessageWithLitre.getPayload().getArticleHeader().getArticles().get(0).setBaseUoM(LITRE);
         final List<Product> resultProductListLitre = i0016UpdateParser.parseMessage(sapMessageWithLitre);
 
-        assertEquals(ProductEnums.BaseTradeItemFormat.LITRE, resultProductListLitre.get(0).getBaseTradeItemFormat());
+        assertEquals(ProductEnums.BaseTradeItemFormat.LTR, resultProductListLitre.get(0).getBaseTradeItemFormat());
 	}
 
 	@Test
