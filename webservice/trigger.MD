@@ -6,7 +6,7 @@
 * Service is down, triggering redeploy
 * added property values
 * cpu/mem values
-* retrigger to redeploy from master
+* retrigger to redeploy from master 
 * changed kubeconfig for the new cluster
 * dev cluster 
 * changed memory units
