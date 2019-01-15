@@ -670,8 +670,8 @@ public class I0016UpdateParser {
             if (notEmptyCollection(article.getUomList())) {
                 for (final I0016Message.Uom uom : article.getUomList()) {
                     if (StringUtils.equals(article.getBaseUoM(), uom.getUomName())) {
+
                         final Version version = new Version();
-                        version.setVersion(0); //default value whilst we wait for info about where to get data from
                         version.setDepth(uom.getLength());
                         version.setHeight(uom.getHeight());
                         version.setWidth(uom.getWidth());
@@ -679,11 +679,6 @@ public class I0016UpdateParser {
                         version.setVolume(uom.getVolume());
                         version.setUnitsOfVolume(uom.getVolumeUoMiso());
                         version.setGrossWeight(uom.getGrossWeight());
-                        if (article.getFoodsUnitWeight() != null && !article.getFoodsUnitWeight().isEmpty()) {
-                            version.setUnitNetWeight(convertToInteger(article.getFoodsUnitWeight().get(0).getUnitNetWeight()));
-
-                            version.setDrainedWeight(convertToInteger(article.getFoodsUnitWeight().get(0).getPackNetContent()));
-                        }
                         version.setUnitsOfWeight(uom.getWeightUoMiso());
 
                         final Version.Barcodes barcodes = new Version.Barcodes();
@@ -708,7 +703,7 @@ public class I0016UpdateParser {
 
                         comparativePricing.setUnitsOfComparison(article.getContentUnitISO());
                         version.setComparativePricing(comparativePricing);
-                        versions.add(version);
+                        setFoodsUnitWeight(article, version, versions);
 
                     }
                 }
@@ -717,6 +712,63 @@ public class I0016UpdateParser {
         return versions;
     }
 
+
+    private void setFoodsUnitWeight(final I0016Message.Article article, Version version, List<Version> versions) {
+        int versionId = 0;
+
+        if (article.getFoodsUnitWeight() != null && !article.getFoodsUnitWeight().isEmpty()) {
+            final boolean isZ102Present = checkIsZ102Present(article);
+            article.getFoodsUnitWeight().stream().forEach(foodsUnitWeight -> {
+                if (foodsUnitWeight.getSite().equals("Z102")) {
+                    if (!checkVersionExistForStartDate(versions, foodsUnitWeight.getStartDate())) {
+                        Version versionCopy = new Version();
+                        try {
+                            versionCopy = (Version) version.clone();
+                        } catch (CloneNotSupportedException e) {
+                            logger.warn("Article could not be parsed", e);
+                        }
+                        versionCopy.setVersion(convertToInteger(foodsUnitWeight.getStartDate()));
+                        versionCopy.setUnitNetWeight(convertToInteger(foodsUnitWeight.getUnitNetWeight()));
+                        versionCopy.setDrainedWeight(convertToInteger(foodsUnitWeight.getPackNetContent()));
+                        versionCopy.setRepStartDate(formatDate(foodsUnitWeight.getStartDate()));
+                        versionCopy.setRepEndDate(formatDate(foodsUnitWeight.getEndDate()));
+                        versions.add(versionCopy);
+                    } else {
+                        logger.warn("Product which has duplicate startdate for site Z102 is" + " " + article.getArticleNo());
+                    }
+
+
+                } else if (versions.size() == 0 && !isZ102Present) {
+                    version.setVersion(versionId);
+                    versions.add(version);
+                }
+            });
+
+        } else {
+            version.setVersion(versionId);
+            versions.add(version);
+        }
+    }
+
+    private boolean checkIsZ102Present(final I0016Message.Article article) {
+
+        return article
+                .getFoodsUnitWeight()
+                .stream()
+                .filter(foodsUnitWeight -> foodsUnitWeight.getSite().equals("Z102"))
+                .findFirst()
+                .isPresent();
+    }
+
+    private boolean checkVersionExistForStartDate(List<Version> versions, String startDate) {
+
+        return versions.size() > 0 && versions
+                .stream()
+                .filter(version -> version.getVersion().equals(Integer.parseInt(startDate)))
+                .findFirst()
+                .isPresent();
+
+    }
 
     private List<Tax.SplitTaxRate> extractSplitRateTax(final List<I0016Message.SplitRateTax> i0016SplitRateTaxList) {
         List<Tax.SplitTaxRate> splitTaxRateList = null;

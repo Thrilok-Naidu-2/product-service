@@ -40,6 +40,7 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.mock.mockito.MockBean;
 import org.springframework.kafka.core.DefaultKafkaProducerFactory;
 import org.springframework.kafka.core.KafkaTemplate;
+import org.springframework.kafka.listener.KafkaMessageListenerContainer;
 import org.springframework.kafka.test.rule.KafkaEmbedded;
 import org.springframework.kafka.test.utils.KafkaTestUtils;
 import org.springframework.test.annotation.DirtiesContext;
@@ -63,11 +64,11 @@ import static com.marksandspencer.utils.logging.LoggingConstants.INSTANT_NOT_DEF
 import static com.marksandspencer.utils.logging.LoggingConstants.STRING_NOT_DEFINED;
 import static java.util.Arrays.asList;
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.junit.Assert.assertNull;
+import static org.junit.Assert.fail;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNotNull;
-import static org.junit.Assert.assertNull;
-import static org.junit.Assert.fail;
 import static org.mockito.Matchers.any;
 import static org.mockito.Matchers.eq;
 import static org.mockito.Mockito.never;
@@ -166,6 +167,8 @@ public class MessageProcessingAcceptanceTest {
     private static final LocalDate START_DATE1 = LocalDate.parse("20120802", DateTimeFormatter.BASIC_ISO_DATE);
 
     private static final LocalDate END_DATE = LocalDate.parse("99991231", DateTimeFormatter.BASIC_ISO_DATE);
+
+    private static KafkaMessageListenerContainer<String, String> productStatusEventListenerContainer;
 
     @Value("${kafka.topic}")
     private String topic;
@@ -666,6 +669,29 @@ public class MessageProcessingAcceptanceTest {
         assertProductHierarchyValues(productHierarchies.get(5), "G3-05", "03", "HOME FURNISHINGS");
         assertProductHierarchyValues(productHierarchies.get(6), "G2-GM", "02", "GM1");
         assertProductHierarchyValues(productHierarchies.get(7), "MS", "01", "M&S Active Hierarchy");
+    }
+
+    @Test
+    public void shouldCreateVersion() throws InterruptedException {
+
+        addMessageFromFile(FILE_NAME_PRODUCT_VERSION);
+
+        processMessagesIntoProducts();
+        Product product = products.get(0);
+
+        assertThat(270).isEqualTo(product.getVersion().get(0).getDrainedWeight());
+        assertThat(270).isEqualTo(product.getVersion().get(0).getUnitNetWeight());
+        assertThat(START_DATE1).isEqualTo(product.getVersion().get(0).getRepStartDate());
+        assertThat(END_DATE).isEqualTo(product.getVersion().get(0).getRepEndDate());
+        assertThat(Integer.parseInt("20120802")).isEqualTo(product.getVersion().get(0).getVersion());
+        assertThat(270).isEqualTo(product.getVersion().get(1).getDrainedWeight());
+        assertThat(270).isEqualTo(product.getVersion().get(1).getUnitNetWeight());
+        assertThat(START_DATE).isEqualTo(product.getVersion().get(1).getRepStartDate());
+        assertThat(END_DATE).isEqualTo(product.getVersion().get(1).getRepEndDate());
+        assertThat(product.getVersion().get(0).getVersion()).isNotEqualTo(product.getVersion().get(1).getVersion());
+        assertNotNull(product);
+
+
     }
 
     @Test
