@@ -183,7 +183,9 @@ public class I0016UpdateParserTest {
 
 	private static final String CONTENT_UNIT = "contentUnitISO";
 
-	private static final String BASE_UOM = "KGM";
+	private static final String BASE_UOM = "KG";
+
+    private static final String LITRE = "L";
 
 	@Mock
 	ReferenceDataService referenceDataService;
@@ -1052,6 +1054,12 @@ public class I0016UpdateParserTest {
 
 		assertEquals(ProductEnums.BaseTradeItemFormat.KGM, resultProductListKgm.get(0).getBaseTradeItemFormat());
 
+        final I0016Message sapMessageWithLitre = I0016MessageCreator.createBareMinimumI0016Message();
+
+        sapMessageWithLitre.getPayload().getArticleHeader().getArticles().get(0).setBaseUoM(LITRE);
+        final List<Product> resultProductListLitre = i0016UpdateParser.parseMessage(sapMessageWithLitre);
+
+        assertEquals(ProductEnums.BaseTradeItemFormat.LTR, resultProductListLitre.get(0).getBaseTradeItemFormat());
 	}
 
 	@Test
