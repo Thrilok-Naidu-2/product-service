@@ -18,4 +18,13 @@ public class ProductDataExtractConstants {
 
     public static final String OUTLET = "OUTLET";
 
+    public static final String EXTRACT_STATUS_BOM_RECORD_NAME = "bomproduct";
+
+    public static final String EXTRACT_STATUS_CANDH_RECORD_NAME = "candhproduct";
+
+    public static final String EXTRACT_STATUS_FOOD_RECORD_NAME = "foodproduct";
+
+    public static final String EXTRACT_STATUS_FULL_RECORD_NAME = "product";
+
+    public static final String EXTRACT_STATUS_DELETED_RECORD_NAME = "deletedproducts";
 }

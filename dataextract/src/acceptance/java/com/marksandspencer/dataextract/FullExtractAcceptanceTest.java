@@ -1,8 +1,9 @@
 package com.marksandspencer.dataextract;
 
+import com.marksandspencer.dataextract.configuration.BomExtractConfig;
+import com.marksandspencer.dataextract.configuration.CommonProcessingConfig;
 import com.marksandspencer.dataextract.configuration.DataExtractBlobContext;
-import com.marksandspencer.dataextract.configuration.FullExtractConfig;
-import com.marksandspencer.dataextract.configuration.FullExtractProcessingConfig;
+
 import com.marksandspencer.dataextract.configuration.ProcessingConfig;
 import com.marksandspencer.dataextract.domain.Product;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -12,7 +13,7 @@ import java.util.Collection;
 
 public class FullExtractAcceptanceTest extends AbstractProductExtractAcceptanceTest {
 
-    private static final String EXTRACT_NAME = FullExtractConfig.EXTRACT_STATUS_RECORD_NAME;
+    private static final String EXTRACT_NAME = BomExtractConfig.EXTRACT_STATUS_RECORD_NAME;
 
     private static final String DATA_EXTRACT_PATH = "/api/products/v1/dataextract";
 
@@ -25,7 +26,7 @@ public class FullExtractAcceptanceTest extends AbstractProductExtractAcceptanceT
     private DataExtractBlobContext zippedBlobContext;
 
     @Autowired
-    private FullExtractProcessingConfig processingConfig;
+    private CommonProcessingConfig processingConfig;
 
     @Override
     protected String getExtractName() {
@@ -49,7 +50,7 @@ public class FullExtractAcceptanceTest extends AbstractProductExtractAcceptanceT
 
     @Override
     protected ProcessingConfig getProcessingConfig() {
-        return processingConfig;
+        return null;
     }
 
     @Override

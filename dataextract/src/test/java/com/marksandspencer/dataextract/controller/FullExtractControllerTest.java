@@ -10,7 +10,7 @@ public class FullExtractControllerTest extends AbstractExtractControllerTest {
     private static final String ALL_PRODUCTS_DATAEXTRACT_PATH = "/api/products/v1/dataextract";
 
     @InjectMocks
-    private FullExtractController fullExtractController;
+    private ProductExtractController fullExtractController;
 
     @Override
     protected AbstractExtractController getController() {

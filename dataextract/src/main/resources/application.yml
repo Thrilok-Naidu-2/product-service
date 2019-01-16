@@ -25,78 +25,19 @@ logging:
 logging.level.com.marksandspencer: INFO
 logging.level.product-service-dataextract-aop: off
 
+profiles:
+  active: 'dev'
+
 processing:
-  fullExtract:
-    type: CHUNKED
+  fullProductExtract:
     extractInterval:  16
     estimatedTimeToCreateInSec: 10
-    chunkSize: 10000
-    queryThreadNo: 2
-    maxAttempts: 3
-    waitBetweenAttemptsMs: 3000
-    deleteTempFiles: true
-    testMode:
-      enabled: false
-      #The following parameters take effect only if testMode is enabled
-      firstChunkNo: 0
-      maxNumOfChunks: 4
-  foodsExtract:
-    type: CHUNKED
-    extractInterval:  1
-    estimatedTimeToCreateInSec: 10
-    chunkSize: 10000
-    queryThreadNo: 2
-    maxAttempts: 3
-    waitBetweenAttemptsMs: 3000
-    deleteTempFiles: true
-    testMode:
-      enabled: false
-      #The following parameters take effect only if testMode is enabled
-      firstChunkNo: 0
-      maxNumOfChunks: 4
-  candhExtract:
-    type: CHUNKED
-    extractInterval:  4
-    estimatedTimeToCreateInSec: 10
-    chunkSize: 10000
-    queryThreadNo: 2
-    maxAttempts: 3
-    waitBetweenAttemptsMs: 3000
-    deleteTempFiles: true
-    testMode:
-      enabled: false
-      #The following parameters take effect only if testMode is enabled
-      firstChunkNo: 0
-      maxNumOfChunks: 4
-  bomExtract:
-    type: CHUNKED
-    extractInterval:  16
-    estimatedTimeToCreateInSec: 10
-    chunkSize: 10000
-    queryThreadNo: 2
-    maxAttempts: 3
-    waitBetweenAttemptsMs: 3000
-    deleteTempFiles: true
-    testMode:
-      enabled: false
-      #The following parameters take effect only if testMode is enabled
-      firstChunkNo: 0
-      maxNumOfChunks: 4
-  productDeletedExtract:
-    type: CHUNKED
-    extractInterval:  16
-    estimatedTimeToCreateInSec: 10
-    chunkSize: 10000
-    queryThreadNo: 2
-    maxAttempts: 3
-    waitBetweenAttemptsMs: 3000
-    deleteTempFiles: true
+    maxHeartbeatAgeInSec: 120
     queryTimeInDays: 14
-    testMode:
-      enabled: false
-      #The following parameters take effect only if testMode is enabled
-      firstChunkNo: 0
-      maxNumOfChunks: 4
+    priceListByStartDateExtractInterval: 1
+    maximumDays: 14
+    extractIntervalMap:
+      PriceListByStartDate: 1
 storage:
   blob:
     account:
@@ -104,31 +45,11 @@ storage:
       accountName: devdataextractblob
       endPointSuffix: core.windows.net
     resourceContext:
-      fullExtract:
+      fullProductExtract:
         storageAccessPolicyName: productExtractSasPolicy
         containerName:  productextracts
         blobName: product.json
         blobNameZipped: product.json.gz
-      foodsExtract:
-        storageAccessPolicyName: foodProductExtractSasPolicy
-        containerName:  productextracts
-        blobName: foodproduct.json
-        blobNameZipped: foodproduct.json.gz
-      candhExtract:
-        storageAccessPolicyName: candhProductExtractSasPolicy
-        containerName:  productextracts
-        blobName: candhproduct.json
-        blobNameZipped: candhproduct.json.gz
-      bomExtract:
-        storageAccessPolicyName: productBomExtractSasPolicy
-        containerName:  productbomextracts
-        blobName: bomproduct.json
-        blobNameZipped: bomproduct.json.gz
-      productDeletedExtract:
-        storageAccessPolicyName: productDeletedExtractSasPolicy
-        containerName:  productdeletedextracts
-        blobName: productdeleted.json
-        blobNameZipped: productdeleted.json.gz
 
 eventhub:
   sasKeyName: es
@@ -145,7 +66,7 @@ dataextract:
     service:  product
     namespace:  centralservices
     configFileName: dev-kubeconfig.yaml
-    configFileLocation: /etc/kubeconfig/
+    configFileLocation: D:/MS/product-service/dataextract/src/main/resources/
 
 
 ---

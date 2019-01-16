@@ -18,13 +18,13 @@ public class BlobAccountConfig {
     @Value("${storage.blob.account.endPointSuffix}")
     private String endPointSuffix;
 
-    @Value("${storage.blob.resourceContext.fullExtract.containerName}")
+    @Value("${storage.blob.resourceContext.fullProductExtract.containerName}")
     private String containerName;
 
-    @Value("${storage.blob.resourceContext.fullExtract.storageAccessPolicyName}")
+    @Value("${storage.blob.resourceContext.fullProductExtract.storageAccessPolicyName}")
     private String storageAccessPolicyName;
 
-    @Value("${processing.fullExtract.extractInterval}")
+    @Value("${processing.fullProductExtract.extractInterval}")
     private String accessExpiryInHours;
 
     public String getDefaultEndPoint() {

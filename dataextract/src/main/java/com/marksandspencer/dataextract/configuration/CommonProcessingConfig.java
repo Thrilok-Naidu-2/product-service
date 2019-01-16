@@ -1,13 +1,18 @@
 package com.marksandspencer.dataextract.configuration;
 
+import org.springframework.boot.context.properties.ConfigurationProperties;
+import org.springframework.context.annotation.Configuration;
+
 import javax.validation.constraints.NotNull;
 
-public abstract class CommonProcessingConfig implements ProcessingConfig {
+@ConfigurationProperties(prefix = "processing.fullProductExtract")
+@Configuration
+public class CommonProcessingConfig /*implements ProcessingConfig */ {
 
 	private int maxHeartbeatAgeInSec;
 
-	@NotNull
-	private ProcessingType type;
+	/*@NotNull
+	private ProcessingType type;*/
 
 	/**
 	 * The extract interval in hours. Before the expiry of this period an existing extract is retuned to the used while after that a new extract is initiated.
@@ -21,20 +26,22 @@ public abstract class CommonProcessingConfig implements ProcessingConfig {
 	@NotNull
 	private int estimatedTimeToCreateInSec;
 
+/*
 	public CommonProcessingConfig(ProcessingType type) {
 		this.type = type;
 	}
+*/
 
-	@Override
-	public ProcessingType getType() {
+	//@Override
+/*	public ProcessingType getType() {
 		return type;
 	}
 
 	public void setType(final ProcessingType type) {
 		this.type = type;
-	}
+	}*/
 
-	@Override
+	//@Override
 	public int getExtractInterval() {
 		return extractInterval;
 	}
@@ -43,7 +50,7 @@ public abstract class CommonProcessingConfig implements ProcessingConfig {
 		this.extractInterval = extractInterval;
 	}
 
-	@Override
+	//@Override
 	public int getEstimatedTimeToCreateInSec() {
 		return estimatedTimeToCreateInSec;
 	}

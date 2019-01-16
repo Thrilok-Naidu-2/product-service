@@ -8,6 +8,8 @@ public class ProductRequest {
 
     private String allowDiskUse;
 
+    private String extractName = "";
+
     public String getUrl() {
         return url;
     }
@@ -30,5 +32,13 @@ public class ProductRequest {
 
     public void setAllowDiskUse(final String allowDiskUse) {
         this.allowDiskUse = allowDiskUse;
+    }
+
+    public String getExtractName() {
+        return extractName;
+    }
+
+    public void setExtractName(final String extractName) {
+        this.extractName = extractName;
     }
 }

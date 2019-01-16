@@ -1,6 +1,6 @@
 package com.marksandspencer.dataextract.service;
 
-import com.marksandspencer.dataextract.configuration.BomExtractProcessingConfig;
+import com.marksandspencer.dataextract.configuration.CommonProcessingConfig;
 import com.marksandspencer.dataextract.domain.status.DataExtractStatus;
 import com.marksandspencer.dataextract.domain.status.ExtractStatus;
 import com.marksandspencer.dataextract.helper.DataExtractTimeUtils;
@@ -22,7 +22,7 @@ public class DataExtractStatusHelper {
 
 	private final String extractName;
 
-	private final BomExtractProcessingConfig bomExtractProcessingConfig;
+	private final CommonProcessingConfig processingConfig;
 
 	private final String dataextractExtension = ".json";
 
@@ -30,11 +30,11 @@ public class DataExtractStatusHelper {
 
 	private final String parallelExtractName = "extract";
 
-	public DataExtractStatusHelper(DataExtractStatusRepository dataExtractStatusRepository, DataExtractTimeUtils dataExtractTimeUtils, String extractName, BomExtractProcessingConfig bomExtractProcessingConfig) {
+	public DataExtractStatusHelper(DataExtractStatusRepository dataExtractStatusRepository, DataExtractTimeUtils dataExtractTimeUtils, String extractName, CommonProcessingConfig processingConfig) {
 		this.dataExtractStatusRepository = dataExtractStatusRepository;
 		this.dataExtractTimeUtils = dataExtractTimeUtils;
 		this.extractName = extractName;
-		this.bomExtractProcessingConfig = bomExtractProcessingConfig;
+		this.processingConfig = processingConfig;
 	}
 
 	public DataExtractStatus getDataExtractStatus() {
@@ -82,7 +82,7 @@ public class DataExtractStatusHelper {
 		}
 	}
 
-	public DataExtractStatus getDataExtractStatusByRequestUrl(final String extractUrl) {
+	public DataExtractStatus getDataExtractStatusByRequestUrl(final String extractName, final String extractUrl) {
 		return dataExtractStatusRepository.findByExtractNameAndExtractUrl(extractName, extractUrl);
 	}
 
@@ -94,19 +94,19 @@ public class DataExtractStatusHelper {
 		return extractName;
 	}
 
-	public DataExtractStatus setExtractionStatusByUrl(final ExtractStatus status, final String urlCheck, final DataExtractStatus previousDataExtractStatus) {
+	public DataExtractStatus setExtractionStatusByUrl(final ExtractStatus status, final String urlCheck, final DataExtractStatus previousDataExtractStatus, final String extractName) {
 
-		return setExtractionStatusByUrl(status, urlCheck, previousDataExtractStatus.getBlobName(), previousDataExtractStatus.getZippedBlobName());
+		return setExtractionStatusByUrl(status, urlCheck, previousDataExtractStatus.getBlobName(), previousDataExtractStatus.getZippedBlobName(), extractName);
 	}
 
-	public DataExtractStatus setExtractionStatusByUrl(final ExtractStatus status, final String urlCheck) {
+	public DataExtractStatus setExtractionStatusByUrl(final ExtractStatus status, final String urlCheck, final String extractName) {
 		final String blobName = getBlobName(getCurrentTimestampAsString(), dataextractExtension);
 		final String zippedBlobName = getBlobName(getCurrentTimestampAsString(), zippedDataextractExtension);
-		return setExtractionStatusByUrl(status, urlCheck, blobName, zippedBlobName);
+		return setExtractionStatusByUrl(status, urlCheck, blobName, zippedBlobName, extractName);
 	}
 
-	public DataExtractStatus setExtractionStatusByUrl(final ExtractStatus status, final String urlCheck, final String blobName, final String zippedBlobName) {
-		DataExtractStatus dataExtractStatus = getDataExtractStatusByRequestUrl(urlCheck);
+	public DataExtractStatus setExtractionStatusByUrl(final ExtractStatus status, final String urlCheck, final String blobName, final String zippedBlobName, final String extractName) {
+		DataExtractStatus dataExtractStatus = getDataExtractStatusByRequestUrl(extractName, urlCheck);
 		if (dataExtractStatus == null) {
 			dataExtractStatus = new DataExtractStatus(extractName, null, null, urlCheck, null);
 		}
@@ -149,7 +149,7 @@ public class DataExtractStatusHelper {
 	private boolean isOldTime(final Instant time) {
 		final Instant currentTime = dataExtractTimeUtils.getCurrentTime();
 		final long ageInSeconds = Duration.between(time, currentTime).getSeconds();
-		return ageInSeconds > bomExtractProcessingConfig.getMaxHeartbeatAgeInSec();
+		return ageInSeconds > processingConfig.getMaxHeartbeatAgeInSec();
 	}
 
 	public boolean isDataExtractFailed(final DataExtractStatus dataExtractStatus) {

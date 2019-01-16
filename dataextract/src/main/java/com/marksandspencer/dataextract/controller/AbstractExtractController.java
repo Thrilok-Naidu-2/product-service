@@ -28,9 +28,11 @@ public abstract class AbstractExtractController {
 
     protected AbstractExtractController(
             DataExtractService dataExtractService,
-            ResponseBuilder responseBuilder) {
+            ResponseBuilder responseBuilder,
+            ProductRequestBuilder productRequestBuilder ) {
         this.dataExtractService = dataExtractService;
         this.responseBuilder = responseBuilder;
+        this.productRequestBuilder = productRequestBuilder;
     }
 
     protected ResponseEntity<DataExtractResponse> getDataExtract(String queryType, HttpServletRequest request)  {

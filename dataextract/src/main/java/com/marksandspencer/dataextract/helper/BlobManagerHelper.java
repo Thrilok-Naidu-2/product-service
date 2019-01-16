@@ -13,10 +13,10 @@ public class BlobManagerHelper {
     @Autowired
     public CloudBlobService cloudBlobService;
 
-    @Value("${storage.blob.resourceContext.parallelProductAssemblyExtract.storageAccessPolicyName}")
+    @Value("${storage.blob.resourceContext.fullProductExtract.storageAccessPolicyName}")
     public String storageAccessPolicyName;
 
-    @Value("${storage.blob.resourceContext.parallelProductAssemblyExtract.containerName}")
+    @Value("${storage.blob.resourceContext.fullProductExtract.containerName}")
     public  String containerName;
 
     private final CommonProcessingConfig processingConfig;

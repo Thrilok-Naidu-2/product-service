@@ -35,17 +35,17 @@ public abstract class ChunkedProcessingConfig extends CommonProcessingConfig imp
 	 */
 	private boolean deleteTempFiles = true;
 
-
+/*
 	public ChunkedProcessingConfig() {
 		super(ProcessingType.CHUNKED);
-	}
-
+	}*/
+/*
 	@Override
 	public void setType(final ProcessingType type) {
 		if (ProcessingType.CHUNKED != type) {
 			throw new IllegalArgumentException("Invalid type for ChunkedProcessingConfig: " + type);
 		}
-	}
+	}*/
 
 	private TestMode testMode = new TestMode();
 

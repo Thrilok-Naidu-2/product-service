@@ -1,6 +1,6 @@
 package com.marksandspencer.dataextract.configuration;
 
-import com.marksandspencer.blob.model.BlobContext;
+/*import com.marksandspencer.blob.model.BlobContext;
 import com.marksandspencer.blob.service.BlobManager;
 import com.marksandspencer.blob.service.CloudBlobService;
 import com.marksandspencer.dataextract.controller.ResponseBuilder;
@@ -23,30 +23,30 @@ import com.marksandspencer.utils.serverless.helper.KubernetesHelper;
 import com.marksandspencer.utils.serverless.service.KubernetesPodService;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Bean;*/
 import org.springframework.context.annotation.Configuration;
 
 @Configuration
 public class ProductDeletedExtractConfig {
 
-	private static final String TEMP_FILE_PREFIX = "deleted_products_";
+	/*private static final String TEMP_FILE_PREFIX = "deleted_products_";
 
 	//This is a global name that needs to be unique across all services.
 	public static final String EXTRACT_STATUS_RECORD_NAME = "deletedproducts";
 
 	@Bean("deletedProductsExtractBlobContext")
-	public DataExtractBlobContext deletedProductsExtractBlobContext(@Value("${storage.blob.resourceContext.productDeletedExtract.blobName}") String blobName,
-														  @Value("${storage.blob.resourceContext.productDeletedExtract.storageAccessPolicyName}") String storageAccessPolicyName,
-														  @Value("${storage.blob.resourceContext.productDeletedExtract.containerName}") String containerName,
-														  ProductDeletedExtractProcessingConfig processingConfig) {
+	public DataExtractBlobContext deletedProductsExtractBlobContext(@Value("${storage.blob.resourceContext.fullProductExtract.blobName}") String blobName,
+														  @Value("${storage.blob.resourceContext.fullProductExtract.storageAccessPolicyName}") String storageAccessPolicyName,
+														  @Value("${storage.blob.resourceContext.fullProductExtract.containerName}") String containerName,
+														  CommonProcessingConfig processingConfig) {
 		return new DataExtractBlobContext(blobName, storageAccessPolicyName, containerName, processingConfig);
 	}
 
 	@Bean("deletedProductsExtractZippedBlobContext")
-	public DataExtractBlobContext deletedProductsExtractZippedBlobContext(@Value("${storage.blob.resourceContext.productDeletedExtract.blobNameZipped}") String blobName,
-																@Value("${storage.blob.resourceContext.productDeletedExtract.storageAccessPolicyName}") String storageAccessPolicyName,
-																@Value("${storage.blob.resourceContext.productDeletedExtract.containerName}") String containerName,
-																ProductDeletedExtractProcessingConfig processingConfig) {
+	public DataExtractBlobContext deletedProductsExtractZippedBlobContext(@Value("${storage.blob.resourceContext.fullProductExtract.blobNameZipped}") String blobName,
+																@Value("${storage.blob.resourceContext.fullProductExtract.storageAccessPolicyName}") String storageAccessPolicyName,
+																@Value("${storage.blob.resourceContext.fullProductExtract.containerName}") String containerName,
+																		  CommonProcessingConfig processingConfig) {
 		return new DataExtractBlobContext(blobName, storageAccessPolicyName, containerName, processingConfig);
 	}
 
@@ -63,7 +63,7 @@ public class ProductDeletedExtractConfig {
 	}
 
 	@Bean
-	public DataExtractTimeUtils deletedProductsExtractDataExtractTimeUtils(ProductDeletedExtractProcessingConfig processingConfig) {
+	public DataExtractTimeUtils deletedProductsExtractDataExtractTimeUtils(CommonProcessingConfig processingConfig) {
 		return new DataExtractTimeUtils(processingConfig);
 	}
 
@@ -93,10 +93,10 @@ public class ProductDeletedExtractConfig {
 	public DataExtractStatusHelper deletedProductsExtractDataExtractStatusHelper(
 			DataExtractStatusRepository dataExtractStatusRepository,
 			DataExtractTimeUtils deletedProductsExtractDataExtractTimeUtils,
-			final BomExtractProcessingConfig bomExtractProcessingConfig
+			final CommonProcessingConfig processingConfig
 	) {
 
-		return new DataExtractStatusHelper(dataExtractStatusRepository, deletedProductsExtractDataExtractTimeUtils, EXTRACT_STATUS_RECORD_NAME, bomExtractProcessingConfig);
+		return new DataExtractStatusHelper(dataExtractStatusRepository, deletedProductsExtractDataExtractTimeUtils, EXTRACT_STATUS_RECORD_NAME, processingConfig);
 	}
 
 	@Bean
@@ -109,10 +109,10 @@ public class ProductDeletedExtractConfig {
 				kubernetesParameters);
 	}
 
-	@Bean
+	*//*@Bean
 	public BlobManagerHelper productDeletedBlobManagerHelper(final CommonProcessingConfig processingConfig) {
 		return new BlobManagerHelper(processingConfig);
-	}
+	}*//*
 
 //	@Bean
 //	public FailSafeProcessor deletedProductsExtractFailSafeProcessor(ProductDeletedExtractProcessingConfig processingConfig) {
@@ -172,12 +172,12 @@ public class ProductDeletedExtractConfig {
 		return new KubernetesHelper();
 	}
 
-/*	@Bean("deletedProductsDataExtractService")
+*//*	@Bean("deletedProductsDataExtractService")
 	public DataExtractService deletedProductsDataExtractService(
 			DataExtractStatusHelper deletedProductsExtractDataExtractStatusHelper,
 			ChunkedAsyncExtractor<ProductDeleted> deletedProductsExtractChunkedAsyncExtractor) {
 		return new DataExtractServiceImpl(deletedProductsExtractDataExtractStatusHelper, deletedProductsExtractChunkedAsyncExtractor);
-	}*/
+	}*//*
 
 
 	@Bean
@@ -187,6 +187,6 @@ public class ProductDeletedExtractConfig {
 											   final BlobManagerHelper blobManagerHelper) {
 		return new DataExtractHelper(deletedProductsExtractDataExtractStatusHelper, blobAccountConfig, databaseConfig, eventHubConfig, blobManagerHelper);
 	}
-
+*/
 
 }

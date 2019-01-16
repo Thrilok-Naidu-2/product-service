@@ -1,7 +1,9 @@
 package com.marksandspencer.dataextract.helper;
 
-import com.marksandspencer.dataextract.configuration.ProcessingConfig;
+import com.marksandspencer.dataextract.configuration.CommonProcessingConfig;
+import org.springframework.beans.factory.annotation.Value;
 
+import javax.annotation.PostConstruct;
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
 
@@ -9,9 +11,19 @@ import static org.springframework.util.Assert.notNull;
 
 public class DataExtractTimeUtils {
 
-    private final ProcessingConfig processingConfig;
+    @Value("${processing.fullProductExtract.maximumDays}")
+    private long maximumDays;
 
-    public DataExtractTimeUtils(final ProcessingConfig processingConfig) {
+    private static long maximumDaysForEffectiveFrom;
+
+    @PostConstruct
+    public void init() {
+        maximumDaysForEffectiveFrom = maximumDays;
+    }
+
+    private final CommonProcessingConfig processingConfig;
+
+    public DataExtractTimeUtils(final CommonProcessingConfig processingConfig) {
         this.processingConfig = processingConfig;
     }
 

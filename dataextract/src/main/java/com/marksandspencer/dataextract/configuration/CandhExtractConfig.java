@@ -1,6 +1,6 @@
 package com.marksandspencer.dataextract.configuration;
 
-import com.marksandspencer.blob.model.BlobContext;
+/*import com.marksandspencer.blob.model.BlobContext;
 import com.marksandspencer.blob.service.BlobManager;
 import com.marksandspencer.blob.service.CloudBlobService;
 import com.marksandspencer.dataextract.controller.ResponseBuilder;
@@ -23,30 +23,30 @@ import com.marksandspencer.utils.serverless.helper.KubernetesHelper;
 import com.marksandspencer.utils.serverless.service.KubernetesPodService;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Bean;*/
 import org.springframework.context.annotation.Configuration;
 
 @Configuration
 public class CandhExtractConfig {
 
-	private static final String TEMP_FILE_PREFIX = "candh_products_";
+	/*private static final String TEMP_FILE_PREFIX = "candh_products_";
 
 	//This is a global name that needs to be unique across all services.
 	public static final String EXTRACT_STATUS_RECORD_NAME = "candhproduct";
 
 	@Bean("candhExtractBlobContext")
-	public DataExtractBlobContext candhExtractBlobContext(@Value("${storage.blob.resourceContext.candhExtract.blobName}") String blobName,
-											  			@Value("${storage.blob.resourceContext.candhExtract.storageAccessPolicyName}") String storageAccessPolicyName,
-											  			@Value("${storage.blob.resourceContext.candhExtract.containerName}") String containerName,
-											  			CandhExtractProcessingConfig processingConfig) {
+	public DataExtractBlobContext candhExtractBlobContext(@Value("${storage.blob.resourceContext.fullProductExtract.blobName}") String blobName,
+											  			@Value("${storage.blob.resourceContext.fullProductExtract.storageAccessPolicyName}") String storageAccessPolicyName,
+											  			@Value("${storage.blob.resourceContext.fullProductExtract.containerName}") String containerName,
+											  			CommonProcessingConfig processingConfig) {
 		return new DataExtractBlobContext(blobName, storageAccessPolicyName, containerName, processingConfig);
 	}
 
 	@Bean("candhExtractZippedBlobContext")
-	public DataExtractBlobContext candhExtractZippedBlobContext(@Value("${storage.blob.resourceContext.candhExtract.blobNameZipped}") String blobName,
-	                                                      @Value("${storage.blob.resourceContext.candhExtract.storageAccessPolicyName}") String storageAccessPolicyName,
-	                                                      @Value("${storage.blob.resourceContext.candhExtract.containerName}") String containerName,
-	                                                      CandhExtractProcessingConfig processingConfig) {
+	public DataExtractBlobContext candhExtractZippedBlobContext(@Value("${storage.blob.resourceContext.fullProductExtract.blobNameZipped}") String blobName,
+	                                                      @Value("${storage.blob.resourceContext.fullProductExtract.storageAccessPolicyName}") String storageAccessPolicyName,
+	                                                      @Value("${storage.blob.resourceContext.fullProductExtract.containerName}") String containerName,
+																CommonProcessingConfig processingConfig) {
 		return new DataExtractBlobContext(blobName, storageAccessPolicyName, containerName, processingConfig);
 	}
 
@@ -61,7 +61,7 @@ public class CandhExtractConfig {
 	}
 
 	@Bean
-	public DataExtractTimeUtils candhExtractDataExtractTimeUtils(CandhExtractProcessingConfig processingConfig) {
+	public DataExtractTimeUtils candhExtractDataExtractTimeUtils(CommonProcessingConfig processingConfig) {
 		return new DataExtractTimeUtils(processingConfig);
 	}
 
@@ -91,18 +91,18 @@ public class CandhExtractConfig {
 	public DataExtractStatusHelper candhExtractDataExtractStatusHelper(
 			DataExtractStatusRepository dataExtractStatusRepository,
 			DataExtractTimeUtils candhExtractDataExtractTimeUtils,
-			final BomExtractProcessingConfig bomExtractProcessingConfig) {
+			final CommonProcessingConfig processingConfig) {
 
-		return new DataExtractStatusHelper(dataExtractStatusRepository, candhExtractDataExtractTimeUtils, EXTRACT_STATUS_RECORD_NAME, bomExtractProcessingConfig);
+		return new DataExtractStatusHelper(dataExtractStatusRepository, candhExtractDataExtractTimeUtils, EXTRACT_STATUS_RECORD_NAME, processingConfig);
 	}
 
 	@Bean
 	public DataExtractService candhExtractDataExtractService(
 
-			@Qualifier("candhDataExtractStatusHelper") final DataExtractStatusHelper candhDataExtractStatusHelper,
+			@Qualifier("candhExtractDataExtractStatusHelper") final DataExtractStatusHelper candhExtractDataExtractStatusHelper,
 			final KubernetesPodService kubernetesPodService,
 			final DataExtractHelper candhExtractDataExtractHelper, final KubernetesParameters kubernetesParameters) {
-		return new DataExtractServiceImpl(candhDataExtractStatusHelper, kubernetesPodService, candhExtractDataExtractHelper,
+		return new DataExtractServiceImpl(candhExtractDataExtractStatusHelper, kubernetesPodService, candhExtractDataExtractHelper,
 				kubernetesParameters);
 	}
 
@@ -124,11 +124,11 @@ public class CandhExtractConfig {
 		return new KubernetesHelper();
 	}
 
-	@Bean
+	*//*@Bean
 	public BlobManagerHelper candhBlobManagerHelper(final CommonProcessingConfig processingConfig) {
 		return new BlobManagerHelper(processingConfig);
 	}
-
+*//*
 
 	@Bean
 	public DataExtractHelper candhExtractDataExtractHelper(final DataExtractStatusHelper candhExtractDataExtractStatusHelper,
@@ -136,6 +136,6 @@ public class CandhExtractConfig {
 										   final EventHubConfig eventHubConfig,
 											   final BlobManagerHelper candhBlobManagerHelper) {
 		return new DataExtractHelper(candhExtractDataExtractStatusHelper, blobAccountConfig, databaseConfig, eventHubConfig, candhBlobManagerHelper);
-	}
+	}*/
 
 }

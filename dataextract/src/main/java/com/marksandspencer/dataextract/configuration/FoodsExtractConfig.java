@@ -1,6 +1,6 @@
 package com.marksandspencer.dataextract.configuration;
 
-import com.marksandspencer.blob.model.BlobContext;
+/*import com.marksandspencer.blob.model.BlobContext;
 import com.marksandspencer.blob.service.BlobManager;
 import com.marksandspencer.blob.service.CloudBlobService;
 import com.marksandspencer.dataextract.controller.ResponseBuilder;
@@ -18,30 +18,30 @@ import com.marksandspencer.utils.serverless.domain.KubernetesParameters;
 import com.marksandspencer.utils.serverless.service.KubernetesPodService;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Bean;*/
 import org.springframework.context.annotation.Configuration;
 
 @Configuration
 public class FoodsExtractConfig {
 
-	private static final String TEMP_FILE_PREFIX = "food_products_";
+	/*private static final String TEMP_FILE_PREFIX = "food_products_";
 
 	//This is a global name that needs to be unique across all services.
 	public static final String EXTRACT_STATUS_RECORD_NAME = "foodproduct";
 
 	@Bean("foodsExtractBlobContext")
-	public DataExtractBlobContext foodsExtractBlobContext(@Value("${storage.blob.resourceContext.foodsExtract.blobName}") String blobName,
-											  			@Value("${storage.blob.resourceContext.foodsExtract.storageAccessPolicyName}") String storageAccessPolicyName,
-											  			@Value("${storage.blob.resourceContext.foodsExtract.containerName}") String containerName,
-											  			FoodsExtractProcessingConfig processingConfig) {
+	public DataExtractBlobContext foodsExtractBlobContext(@Value("${storage.blob.resourceContext.fullProductExtract.blobName}") String blobName,
+											  			@Value("${storage.blob.resourceContext.fullProductExtract.storageAccessPolicyName}") String storageAccessPolicyName,
+											  			@Value("${storage.blob.resourceContext.fullProductExtract.containerName}") String containerName,
+											  			CommonProcessingConfig processingConfig) {
 		return new DataExtractBlobContext(blobName, storageAccessPolicyName, containerName, processingConfig);
 	}
 
 	@Bean("foodsExtractZippedBlobContext")
-	public DataExtractBlobContext foodsExtractZippedBlobContext(@Value("${storage.blob.resourceContext.foodsExtract.blobNameZipped}") String blobName,
-											  			@Value("${storage.blob.resourceContext.foodsExtract.storageAccessPolicyName}") String storageAccessPolicyName,
-											  			@Value("${storage.blob.resourceContext.foodsExtract.containerName}") String containerName,
-											  			FoodsExtractProcessingConfig processingConfig) {
+	public DataExtractBlobContext foodsExtractZippedBlobContext(@Value("${storage.blob.resourceContext.fullProductExtract.blobNameZipped}") String blobName,
+											  			@Value("${storage.blob.resourceContext.fullProductExtract.storageAccessPolicyName}") String storageAccessPolicyName,
+											  			@Value("${storage.blob.resourceContext.fullProductExtract.containerName}") String containerName,
+																CommonProcessingConfig processingConfig) {
 		return new DataExtractBlobContext(blobName, storageAccessPolicyName, containerName, processingConfig);
 	}
 
@@ -58,7 +58,7 @@ public class FoodsExtractConfig {
 	}
 
 	@Bean
-	public DataExtractTimeUtils foodsExtractDataExtractTimeUtils(FoodsExtractProcessingConfig processingConfig) {
+	public DataExtractTimeUtils foodsExtractDataExtractTimeUtils(CommonProcessingConfig processingConfig) {
 		return new DataExtractTimeUtils(processingConfig);
 	}
 
@@ -78,11 +78,11 @@ public class FoodsExtractConfig {
 	public DataExtractStatusHelper foodsExtractDataExtractStatusHelper(
 			DataExtractStatusRepository dataExtractStatusRepository,
 			DataExtractTimeUtils foodsExtractDataExtractTimeUtils,
-			final BomExtractProcessingConfig bomExtractProcessingConfig) {
+			final CommonProcessingConfig bomExtractProcessingConfig) {
 
 		return new DataExtractStatusHelper(dataExtractStatusRepository, foodsExtractDataExtractTimeUtils, EXTRACT_STATUS_RECORD_NAME, bomExtractProcessingConfig);
 	}
-/*
+*//*
 	@Bean
 	public FailSafeProcessor foodsExtractFailSafeProcessor(FoodsExtractProcessingConfig processingConfig) {
 		return new FailSafeProcessor(processingConfig);
@@ -128,13 +128,13 @@ public class FoodsExtractConfig {
 			DataExtractStatusHelper foodsExtractDataExtractStatusHelper,
 			ChunkedAsyncExtractor<Product> foodsExtractChunkedAsyncExtractor) {
 		return new DataExtractServiceImpl(foodsExtractDataExtractStatusHelper, foodsExtractChunkedAsyncExtractor);
-	}*/
-	@Bean
+	}*//*
+	*//*@Bean
 	public BlobManagerHelper foodBlobManagerHelper(final CommonProcessingConfig processingConfig) {
 
 		return new BlobManagerHelper(processingConfig);
 	}
-
+*//*
 
 	@Bean
 	public DataExtractHelper foodDataExtractHelper(final DataExtractStatusHelper foodsExtractDataExtractStatusHelper,
@@ -159,12 +159,12 @@ public class FoodsExtractConfig {
 	@Bean
 	public DataExtractService foodsExtractDataExtractService(
 
-			@Qualifier("dataExtractStatusHelper") final DataExtractStatusHelper foodsExtractDataExtractStatusHelper,
+			@Qualifier("foodsExtractDataExtractStatusHelper") final DataExtractStatusHelper foodsExtractDataExtractStatusHelper,
 			final KubernetesPodService kubernetesPodService,
 			final DataExtractHelper foodBlobManagerHelper, final KubernetesParameters kubernetesParameters) {
 		return new DataExtractServiceImpl(foodsExtractDataExtractStatusHelper, kubernetesPodService, foodBlobManagerHelper,
 				kubernetesParameters);
-	}
+	}*/
 
 
 }

@@ -8,7 +8,7 @@ import com.marksandspencer.dataextract.controller.ResponseBuilder;
 import com.marksandspencer.dataextract.helper.BlobManagerHelper;
 import com.marksandspencer.dataextract.helper.DataExtractTimeUtils;
 import com.marksandspencer.dataextract.helper.DataExtractUtils;
-import com.marksandspencer.dataextract.helper.FailSafeProcessor;
+
 import com.marksandspencer.dataextract.helper.ProductRequestBuilder;
 
 import com.marksandspencer.dataextract.repository.DataExtractStatusRepository;
@@ -17,7 +17,7 @@ import com.marksandspencer.dataextract.service.DataExtractHelper;
 import com.marksandspencer.dataextract.service.DataExtractService;
 import com.marksandspencer.dataextract.service.DataExtractStatusHelper;
 
-import com.marksandspencer.dataextract.service.FailSafeDataExtractStatusHelper;
+
 import com.marksandspencer.dataextract.service.ProductQueryHelper;
 import com.marksandspencer.dataextract.service.impl.DataExtractServiceImpl;
 import com.marksandspencer.utils.serverless.domain.KubernetesParameters;
@@ -37,18 +37,18 @@ public class BomExtractConfig {
 	public static final String EXTRACT_STATUS_RECORD_NAME = "bomproduct";
 
 	@Bean("bomExtractBlobContext")
-	public DataExtractBlobContext bomExtractBlobContext(@Value("${storage.blob.resourceContext.bomExtract.blobName}") String blobName,
-														  @Value("${storage.blob.resourceContext.bomExtract.storageAccessPolicyName}") String storageAccessPolicyName,
-														  @Value("${storage.blob.resourceContext.bomExtract.containerName}") String containerName,
-														  BomExtractProcessingConfig processingConfig) {
+	public DataExtractBlobContext bomExtractBlobContext(@Value("${storage.blob.resourceContext.fullProductExtract.blobName}") String blobName,
+														  @Value("${storage.blob.resourceContext.fullProductExtract.storageAccessPolicyName}") String storageAccessPolicyName,
+														  @Value("${storage.blob.resourceContext.fullProductExtract.containerName}") String containerName,
+														  CommonProcessingConfig processingConfig) {
 		return new DataExtractBlobContext(blobName, storageAccessPolicyName, containerName, processingConfig);
 	}
 
 	@Bean("bomExtractZippedBlobContext")
-	public DataExtractBlobContext bomExtractZippedBlobContext(@Value("${storage.blob.resourceContext.bomExtract.blobNameZipped}") String blobName,
-																@Value("${storage.blob.resourceContext.bomExtract.storageAccessPolicyName}") String storageAccessPolicyName,
-																@Value("${storage.blob.resourceContext.bomExtract.containerName}") String containerName,
-																BomExtractProcessingConfig processingConfig) {
+	public DataExtractBlobContext bomExtractZippedBlobContext(@Value("${storage.blob.resourceContext.fullProductExtract.blobNameZipped}") String blobName,
+																@Value("${storage.blob.resourceContext.fullProductExtract.storageAccessPolicyName}") String storageAccessPolicyName,
+																@Value("${storage.blob.resourceContext.fullProductExtract.containerName}") String containerName,
+																CommonProcessingConfig processingConfig) {
 		return new DataExtractBlobContext(blobName, storageAccessPolicyName, containerName, processingConfig);
 	}
 
@@ -63,7 +63,7 @@ public class BomExtractConfig {
 	}
 
 	@Bean
-	public DataExtractTimeUtils bomExtractDataExtractTimeUtils(BomExtractProcessingConfig processingConfig) {
+	public DataExtractTimeUtils bomExtractDataExtractTimeUtils(CommonProcessingConfig processingConfig) {
 		return new DataExtractTimeUtils(processingConfig);
 	}
 
@@ -73,7 +73,7 @@ public class BomExtractConfig {
 	}
 
 	@Bean
-	public ResponseBuilder bomExtractResponseBuilder(DataExtractTimeUtils bomExtractDataExtractTimeUtils,
+	public ResponseBuilder fullExtractResponseBuilder(DataExtractTimeUtils bomExtractDataExtractTimeUtils,
 													   @Qualifier("bomExtractBlobManager") BlobManager bomExtractBlobManager,
 													   @Qualifier("bomExtractZippedBlobManager") BlobManager bomExtractZippedBlobManager) {
 		return new ResponseBuilder(bomExtractDataExtractTimeUtils, bomExtractBlobManager, bomExtractZippedBlobManager);
@@ -83,22 +83,9 @@ public class BomExtractConfig {
 	public DataExtractStatusHelper bomExtractDataExtractStatusHelper(
 			DataExtractStatusRepository dataExtractStatusRepository,
 			DataExtractTimeUtils bomExtractDataExtractTimeUtils,
-			final BomExtractProcessingConfig bomExtractProcessingConfig) {
+			final CommonProcessingConfig bomExtractProcessingConfig) {
 
 		return new DataExtractStatusHelper(dataExtractStatusRepository, bomExtractDataExtractTimeUtils, EXTRACT_STATUS_RECORD_NAME, bomExtractProcessingConfig);
-	}
-
-	@Bean
-	public FailSafeProcessor bomExtractFailSafeProcessor(BomExtractProcessingConfig processingConfig) {
-		return new FailSafeProcessor(processingConfig);
-	}
-
-	@Bean
-	public FailSafeDataExtractStatusHelper bomExtractFailSafeDataExtractStatusHelper(
-			DataExtractStatusHelper bomExtractDataExtractStatusHelper,
-			FailSafeProcessor bomExtractFailSafeProcessor) {
-
-		return new FailSafeDataExtractStatusHelper(bomExtractDataExtractStatusHelper, bomExtractFailSafeProcessor);
 	}
 
 	@Bean
@@ -110,36 +97,6 @@ public class BomExtractConfig {
 	public ProductRequestBuilder productRequestBuilder(ProductQueryHelper productQueryHelper) {
 		return new ProductRequestBuilder(productQueryHelper);
 	}
-
-	/*@Bean
-	public Chunker<ProductWithBom> bomExtractChunker(BomExtractQueries dataExtractQueries, BomExtractProcessingConfig processingConfig) {
-		return new Chunker<>(dataExtractQueries, processingConfig);
-	}
-
-	@Bean
-	public ChunkExtractor<ProductWithBom> bomExtractChunkExtractor(BomExtractQueries dataExtractQueries, DataExtractUtils bomExtractDataExtractUtils) {
-		return new ChunkExtractor<>(dataExtractQueries, bomExtractDataExtractUtils);
-	}
-
-	@Bean
-	public FailSafeChunkExtractor<ProductWithBom> bomExtractFailSafeChunkExtractor(ChunkExtractor<ProductWithBom> bomExtractChunkExtractor, FailSafeProcessor bomExtractFailSafeProcessor) {
-		return new FailSafeChunkExtractor<>(bomExtractChunkExtractor, bomExtractFailSafeProcessor);
-	}
-
-	@Bean
-	public ChunkedAsyncExtractor<ProductWithBom> bomExtractChunkedAsyncExtractor(
-			@Qualifier("bomExtractBlobManager")
-					BlobManager bomExtractBlobManager,
-			@Qualifier("bomExtractZippedBlobManager")
-					BlobManager bomExtractZippedBlobManager,
-			FailSafeDataExtractStatusHelper bomExtractFailSafeDataExtractStatusHelper,
-			DataExtractUtils bomExtractDataExtractUtils,
-			Chunker<ProductWithBom> bomExtractChunker,
-			FailSafeChunkExtractor<ProductWithBom> bomExtractFailSafeChunkExtractor,
-			BomExtractProcessingConfig processingConfig) {
-		return new ChunkedAsyncExtractor<>(bomExtractBlobManager, bomExtractZippedBlobManager, bomExtractFailSafeDataExtractStatusHelper, bomExtractDataExtractUtils, bomExtractChunker, bomExtractFailSafeChunkExtractor, processingConfig);
-	}
-*/
 
 	@Bean
 	public KubernetesParameters kubernetesParameters(@Value("${dataextract.kubernetes.configFileName}") final String configFileName, @Value("${dataextract.kubernetes.podName}") final String podName,
@@ -158,15 +115,8 @@ public class BomExtractConfig {
 		return new KubernetesHelper();
 	}
 
-/*	@Bean
-	public DataExtractService bomExtractDataExtractService(
-			DataExtractStatusHelper bomExtractDataExtractStatusHelper,
-			ChunkedAsyncExtractor<ProductWithBom> bomExtractChunkedAsyncExtractor) {
-		return new DataExtractServiceImpl(bomExtractDataExtractStatusHelper, bomExtractChunkedAsyncExtractor);
-	}*/
-
 	@Bean
-	public DataExtractService bomExtractDataExtractService(
+	public DataExtractService fullDataExtractService(
 
 			@Qualifier("bomExtractDataExtractStatusHelper") final DataExtractStatusHelper bomExtractDataExtractStatusHelper,
 			final KubernetesPodService kubernetesPodService,
@@ -175,11 +125,11 @@ public class BomExtractConfig {
 				kubernetesParameters);
 	}
 
-	@Bean
+	/*@Bean
 	public BlobManagerHelper bomBlobManagerHelper(final CommonProcessingConfig processingConfig) {
 		return new BlobManagerHelper(processingConfig);
 	}
-
+*/
 	@Bean
 	public DataExtractHelper bomdataExtractHelper(final DataExtractStatusHelper bomExtractDataExtractStatusHelper,
 											   final BlobAccountConfig blobAccountConfig, final DatabaseConfig databaseConfig,

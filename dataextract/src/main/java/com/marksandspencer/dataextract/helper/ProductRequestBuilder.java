@@ -5,6 +5,10 @@ import com.marksandspencer.dataextract.domain.ProductRequest;
 import com.marksandspencer.dataextract.service.ProductQueryHelper;
 import org.apache.commons.lang3.StringUtils;
 
+import static com.marksandspencer.dataextract.domain.ProductDataExtractConstants.EXTRACT_STATUS_BOM_RECORD_NAME;
+import static com.marksandspencer.dataextract.domain.ProductDataExtractConstants.EXTRACT_STATUS_CANDH_RECORD_NAME;
+import static com.marksandspencer.dataextract.domain.ProductDataExtractConstants.EXTRACT_STATUS_FOOD_RECORD_NAME;
+import static com.marksandspencer.dataextract.domain.ProductDataExtractConstants.EXTRACT_STATUS_FULL_RECORD_NAME;
 import static com.marksandspencer.dataextract.domain.ProductDataExtractConstants.GET_PRODUCTS_CANDH;
 import static com.marksandspencer.dataextract.domain.ProductDataExtractConstants.GET_PRODUCT_BOM;
 import static com.marksandspencer.dataextract.domain.ProductDataExtractConstants.GET_PRODUCT_FOOD;
@@ -55,19 +59,20 @@ public class ProductRequestBuilder {
         productRequest.setDbQuery(query);
         productRequest.setUrl(url);
         productRequest.setAllowDiskUse("true");
+        productRequest.setExtractName(extractQueryName);
 
         return  productRequest;
     }
 
     private String buildQuery(final String extractQueryName) {
         String dbQuery = null;
-        if (StringUtils.equalsIgnoreCase(extractQueryName, GET_PRODUCT_BOM)) {
+        if (StringUtils.equalsIgnoreCase(extractQueryName, EXTRACT_STATUS_BOM_RECORD_NAME)) {
             dbQuery =  productQueryHelper.getQueryForBomExtract();
-        } else if (StringUtils.equalsIgnoreCase(extractQueryName, GET_PRODUCT_FOOD)) {
+        } else if (StringUtils.equalsIgnoreCase(extractQueryName, EXTRACT_STATUS_FOOD_RECORD_NAME)) {
             dbQuery = productQueryHelper.getQueryForFoodExtract();
-        } else if (StringUtils.equalsIgnoreCase(extractQueryName, GET_PRODUCTS_CANDH)) {
+        } else if (StringUtils.equalsIgnoreCase(extractQueryName, EXTRACT_STATUS_CANDH_RECORD_NAME)) {
             dbQuery = productQueryHelper.getQueryForCandhExtract();
-        } else if (StringUtils.equalsIgnoreCase(extractQueryName, GET_PRODUCT_FULL)) {
+        } else if (StringUtils.equalsIgnoreCase(extractQueryName, EXTRACT_STATUS_FULL_RECORD_NAME)) {
             dbQuery = productQueryHelper.getQueryForFullExtract();
         }
         return dbQuery;

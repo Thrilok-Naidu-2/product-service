@@ -47,7 +47,7 @@ public class DataExtractServiceImpl implements DataExtractService {
 
     @Override
     public DataExtractStatus extractData(ProductRequest productRequest) {
-        DataExtractStatus dataExtractStatus = statusHelper.getDataExtractStatusByRequestUrl(productRequest.getUrl());
+        DataExtractStatus dataExtractStatus = statusHelper.getDataExtractStatusByRequestUrl(productRequest.getExtractName(), productRequest.getUrl());
         logger.debug("Extract status at the current data extract request: " + dataExtractStatus);
 
         if (statusHelper.needNewExtract(dataExtractStatus)) {
@@ -80,7 +80,7 @@ public class DataExtractServiceImpl implements DataExtractService {
         //return the right status on time dues to the async nature.
         logger.debug("Setting extract status to " + STARTED);
        // final DataExtractStatus dataExtractStatus = statusHelper.setExtractionStatus(productRequest, STARTED);
-        final DataExtractStatus dataExtractStatus = statusHelper.setExtractionStatusByUrl(STARTED, productRequest.getUrl());
+        final DataExtractStatus dataExtractStatus = statusHelper.setExtractionStatusByUrl(STARTED, productRequest.getUrl(), productRequest.getExtractName());
         triggerDataExtract(productRequest, dataExtractStatus);
 
        // asyncExtractor.startDataExtractAsync();
@@ -94,7 +94,7 @@ public class DataExtractServiceImpl implements DataExtractService {
     }
 
     private DataExtractStatus restartDataExtract(final ProductRequest productRequest, final DataExtractStatus previousDataExtractStatus) {
-        final DataExtractStatus dataExtractStatus = statusHelper.setExtractionStatusByUrl(STARTED, productRequest.getUrl(), previousDataExtractStatus);
+        final DataExtractStatus dataExtractStatus = statusHelper.setExtractionStatusByUrl(STARTED, productRequest.getUrl(), previousDataExtractStatus, productRequest.getExtractName());
         triggerDataExtract(productRequest, dataExtractStatus);
         return dataExtractStatus;
     }

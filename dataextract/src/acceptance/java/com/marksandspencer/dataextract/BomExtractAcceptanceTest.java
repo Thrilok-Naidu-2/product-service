@@ -1,11 +1,13 @@
 package com.marksandspencer.dataextract;
 
 import com.marksandspencer.dataextract.configuration.BomExtractConfig;
-import com.marksandspencer.dataextract.configuration.BomExtractProcessingConfig;
+import com.marksandspencer.dataextract.configuration.CommonProcessingConfig;
 import com.marksandspencer.dataextract.configuration.DataExtractBlobContext;
 import com.marksandspencer.dataextract.configuration.ProcessingConfig;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;
+
+
 
 public class BomExtractAcceptanceTest extends AbstractProductBomExtractAcceptanceTest {
 
@@ -22,7 +24,7 @@ public class BomExtractAcceptanceTest extends AbstractProductBomExtractAcceptanc
     private DataExtractBlobContext zippedBlobContext;
 
     @Autowired
-    private BomExtractProcessingConfig processingConfig;
+    private CommonProcessingConfig processingConfig;
 
     @Override
     protected String getExtractName() {
@@ -46,7 +48,7 @@ public class BomExtractAcceptanceTest extends AbstractProductBomExtractAcceptanc
 
     @Override
     protected ProcessingConfig getProcessingConfig() {
-        return processingConfig;
+        return null;
     }
 
 }

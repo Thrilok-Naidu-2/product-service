@@ -1,6 +1,6 @@
 package com.marksandspencer.dataextract.configuration;
 
-import com.marksandspencer.blob.model.BlobContext;
+/*import com.marksandspencer.blob.model.BlobContext;
 import com.marksandspencer.blob.service.BlobManager;
 import com.marksandspencer.blob.service.CloudBlobService;
 import com.marksandspencer.dataextract.controller.ResponseBuilder;
@@ -22,30 +22,30 @@ import com.marksandspencer.utils.serverless.domain.KubernetesParameters;
 import com.marksandspencer.utils.serverless.service.KubernetesPodService;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Bean;*/
 import org.springframework.context.annotation.Configuration;
 
 @Configuration
 public class FullExtractConfig {
 
-	private static final String TEMP_FILE_PREFIX = "products_";
+	/*private static final String TEMP_FILE_PREFIX = "products_";
 
 	//This is a global name that needs to be unique across all services.
 	public static final String EXTRACT_STATUS_RECORD_NAME = "product";
 
 	@Bean("fullExtractBlobContext")
-	public DataExtractBlobContext fullExtractBlobContext(@Value("${storage.blob.resourceContext.fullExtract.blobName}") String blobName,
-											  			@Value("${storage.blob.resourceContext.fullExtract.storageAccessPolicyName}") String storageAccessPolicyName,
-											  			@Value("${storage.blob.resourceContext.fullExtract.containerName}") String containerName,
-											  			FullExtractProcessingConfig processingConfig) {
+	public DataExtractBlobContext fullExtractBlobContext(@Value("${storage.blob.resourceContext.fullProductExtract.blobName}") String blobName,
+											  			@Value("${storage.blob.resourceContext.fullProductExtract.storageAccessPolicyName}") String storageAccessPolicyName,
+											  			@Value("${storage.blob.resourceContext.fullProductExtract.containerName}") String containerName,
+											  			CommonProcessingConfig processingConfig) {
 		return new DataExtractBlobContext(blobName, storageAccessPolicyName, containerName, processingConfig);
 	}
 
 	@Bean("fullExtractZippedBlobContext")
-	public DataExtractBlobContext fullExtractZippedBlobContext(@Value("${storage.blob.resourceContext.fullExtract.blobNameZipped}") String blobName,
-	                                                     @Value("${storage.blob.resourceContext.fullExtract.storageAccessPolicyName}") String storageAccessPolicyName,
-	                                                     @Value("${storage.blob.resourceContext.fullExtract.containerName}") String containerName,
-	                                                     FullExtractProcessingConfig processingConfig) {
+	public DataExtractBlobContext fullExtractZippedBlobContext(@Value("${storage.blob.resourceContext.fullProductExtract.blobNameZipped}") String blobName,
+	                                                     @Value("${storage.blob.resourceContext.fullProductExtract.storageAccessPolicyName}") String storageAccessPolicyName,
+	                                                     @Value("${storage.blob.resourceContext.fullProductExtract.containerName}") String containerName,
+															   CommonProcessingConfig processingConfig) {
 		return new DataExtractBlobContext(blobName, storageAccessPolicyName, containerName, processingConfig);
 	}
 
@@ -62,7 +62,7 @@ public class FullExtractConfig {
 	}
 
 	@Bean
-	public DataExtractTimeUtils fullExtractDataExtractTimeUtils(FullExtractProcessingConfig processingConfig) {
+	public DataExtractTimeUtils fullExtractDataExtractTimeUtils(CommonProcessingConfig processingConfig) {
 		return new DataExtractTimeUtils(processingConfig);
 	}
 
@@ -82,13 +82,13 @@ public class FullExtractConfig {
 	public DataExtractStatusHelper fullExtractDataExtractStatusHelper(
 			DataExtractStatusRepository dataExtractStatusRepository,
 			DataExtractTimeUtils fullExtractDataExtractTimeUtils,
-			final BomExtractProcessingConfig bomExtractProcessingConfig
+			final CommonProcessingConfig processingConfig
 	) {
 
-		return new DataExtractStatusHelper(dataExtractStatusRepository, fullExtractDataExtractTimeUtils, EXTRACT_STATUS_RECORD_NAME, bomExtractProcessingConfig);
+		return new DataExtractStatusHelper(dataExtractStatusRepository, fullExtractDataExtractTimeUtils, EXTRACT_STATUS_RECORD_NAME, processingConfig);
 	}
 
-/*
+*//*
 	@Bean
 	public FailSafeProcessor fullExtractFailSafeProcessor(FullExtractProcessingConfig processingConfig) {
 		return new FailSafeProcessor(processingConfig);
@@ -128,7 +128,7 @@ public class FullExtractConfig {
 			FullExtractProcessingConfig processingConfig) {
 		return new ChunkedAsyncExtractor<>(fullExtractBlobManager, fullExtractZippedBlobManager, fullExtractFailSafeDataExtractStatusHelper, fullExtractDataExtractUtils, fullExtractChunker, fullExtractFailSafeChunkExtractor, processingConfig);
 	}
-*/
+*//*
 
 	@Bean
 	public DataExtractService fullExtractDataExtractService(
@@ -150,11 +150,11 @@ public class FullExtractConfig {
 		return new ProductRequestBuilder(productQueryHelper);
 	}
 
-	@Bean
+	*//*@Bean
 	public BlobManagerHelper fullBlobManagerHelper(final CommonProcessingConfig processingConfig) {
 		return new BlobManagerHelper(processingConfig);
 	}
-
+*//*
 	@Bean
 	public DataExtractHelper fullExtractDataExtractHelper(final DataExtractStatusHelper fullExtractDataExtractStatusHelper,
 												   final BlobAccountConfig blobAccountConfig, final DatabaseConfig databaseConfig,
@@ -163,6 +163,6 @@ public class FullExtractConfig {
 		return new DataExtractHelper(fullExtractDataExtractStatusHelper, blobAccountConfig, databaseConfig, eventHubConfig, blobManagerHelper);
 	}
 
-
+*/
 
 }

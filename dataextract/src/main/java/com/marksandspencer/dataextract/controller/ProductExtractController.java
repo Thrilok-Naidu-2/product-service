@@ -1,0 +1,56 @@
+package com.marksandspencer.dataextract.controller;
+
+import com.marksandspencer.dataextract.domain.ProductDataExtractConstants;
+import com.marksandspencer.dataextract.domain.response.DataExtractResponse;
+import com.marksandspencer.dataextract.helper.ProductRequestBuilder;
+import com.marksandspencer.dataextract.service.DataExtractService;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Qualifier;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestMethod;
+import org.springframework.web.bind.annotation.RestController;
+
+import javax.servlet.http.HttpServletRequest;
+
+@RestController
+@RequestMapping(value = "/api/products/v1")
+public class ProductExtractController extends AbstractExtractController {
+
+    @Autowired
+    public ProductExtractController(
+            @Qualifier("fullDataExtractService") DataExtractService dataExtractService,
+            @Qualifier("fullExtractResponseBuilder") ResponseBuilder responseBuilder,
+            @Qualifier("productRequestBuilder") final ProductRequestBuilder productRequestBuilder) {
+        super(dataExtractService, responseBuilder, productRequestBuilder);
+    }
+
+    @RequestMapping(value = "/dataextract/bom", method = RequestMethod.GET)
+    public ResponseEntity<DataExtractResponse> getBomDataExtract(final HttpServletRequest request) {
+        return super.getDataExtract(ProductDataExtractConstants.EXTRACT_STATUS_BOM_RECORD_NAME, request);
+    }
+
+    @RequestMapping(value = "/dataextract/candh", method = RequestMethod.GET)
+    public ResponseEntity<DataExtractResponse> getCandhDataExtract(final HttpServletRequest request) {
+
+        return super.getDataExtract(ProductDataExtractConstants.EXTRACT_STATUS_CANDH_RECORD_NAME, request);
+    }
+
+    @RequestMapping(value = "/dataextract/foods", method = RequestMethod.GET)
+    public ResponseEntity<DataExtractResponse> getFoodDataExtract(final HttpServletRequest request) {
+        return super.getDataExtract(ProductDataExtractConstants.EXTRACT_STATUS_FOOD_RECORD_NAME, request);
+    }
+
+    @RequestMapping(value = "/dataextract", method = RequestMethod.GET)
+    public ResponseEntity<DataExtractResponse> getFullDataExtract(final HttpServletRequest request) {
+
+        return super.getDataExtract(ProductDataExtractConstants.EXTRACT_STATUS_FULL_RECORD_NAME, request);
+    }
+
+    @RequestMapping(value = "/dataextract/deletedProducts", method = RequestMethod.GET)
+    public ResponseEntity<DataExtractResponse> getDeletedProductsDataExtract(HttpServletRequest request) {
+        return super.getDataExtract(ProductDataExtractConstants.EXTRACT_STATUS_DELETED_RECORD_NAME, request);
+    }
+
+
+}
