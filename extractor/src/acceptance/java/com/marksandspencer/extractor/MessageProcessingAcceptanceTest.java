@@ -168,7 +168,6 @@ public class MessageProcessingAcceptanceTest {
 
     private static final LocalDate END_DATE = LocalDate.parse("99991231", DateTimeFormatter.BASIC_ISO_DATE);
 
-    private static KafkaMessageListenerContainer<String, String> productStatusEventListenerContainer;
 
     @Value("${kafka.topic}")
     private String topic;
