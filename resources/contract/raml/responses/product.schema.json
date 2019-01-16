@@ -442,7 +442,7 @@
           ]
         },
         "version": {
-          "description": "defines consumable product dimensions, barcode and packaging",
+          "description": "defines consumable product dimensions, barcode and packaging - where UOM.UoM = Article.BaseUoM. Multiple versions are only used for food based on the element FoodsUnitWeight, where country is UK (site Z102). Only the drainedWeight and unitNetWeight differs bewteen versions",
           "type": "array",
           "items": {
             "$ref": "#/definitions/product/definitions/verObj"
@@ -452,7 +452,7 @@
           "type": "object",
           "properties": {
             "version": {
-              "description": "Defines version of the consumable product incase multiple versions are available. ",
+              "description": "Defines version of the consumable product incase multiple versions are available. default production version is 0. to get a unique number for food - convert repStartDate to an integer",
               "type": "number",
               "default": 0
             },
@@ -507,6 +507,16 @@
               "description": "ISO 3 digit dimension code for weight (ISO 20022 Unit Of Measure 2 Code ). Mapped from I0016/ArticleHeader/Article/UoM/WeightUoMISO, where UOM.UoM = Article.BaseUoM",
               "type": "string",
               "maxLength": 3
+            },
+            "repStartDate": {
+              "description": "Start date from which this version is valid for ordering and replenishment, if there are more than a single version. Mapped from I0016/Article/FoodsUnitWeight/StartDate where site = Z102",
+              "type": "string",
+              "pattern": "^[0-9]{4}-[0-1][0-9]-[0-3][0-9]"
+            },
+            "repEndDate": {
+              "description": "End date until this version is valid for ordering and replenishment, if there are more than a single version. Mapped from I0016/Article/FoodsUnitWeight/EndDate with the date range where site = Z102",
+              "type": "string",
+              "pattern": "^[0-9]{4}-[0-1][0-9]-[0-3][0-9]"
             },
             "barcodes": {
               "description": "A product may have multiple barcodes. The length of the barcode is determined by the barcode category. Mapping  is from I0016/ArticleHeader/Article/UoM/EAN where UoM is the baseUoM.",
