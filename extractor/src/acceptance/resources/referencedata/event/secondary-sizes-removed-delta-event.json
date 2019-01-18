@@ -1,0 +1,50 @@
+{
+  "eventId": "c78e51e1-8cbe-405f-b649-78c7ac41c2bf",
+  "eventName": "ProductSecondarySizeDelta",
+  "eventType": "UPDATE",
+  "eventTime": "2018-12-28T09:33:27.520Z",
+  "eventMessages": [
+    {
+      "referenceDataDelta": {
+        "@type": "SizesDelta",
+        "sizesAdded": {},
+        "sizesRemoved": {
+          "{\"rangeCode\":\"ZC\", \"sizeIndex\":\"03\"}": {
+            "index": "03",
+            "position": "103",
+            "descriptions": [
+              {
+                "language": "EN",
+                "description": "5FT",
+                "id": "001003"
+              }
+            ]
+          },
+          "{\"rangeCode\":\"ZP\", \"sizeIndex\":\"02\"}": {
+            "index": "02",
+            "position": "102",
+            "descriptions": [
+              {
+                "language": "EN",
+                "description": "1.25",
+                "id": "001002"
+              }
+            ]
+          },
+          "{\"rangeCode\":\"ZP\", \"sizeIndex\":\"01\"}": {
+            "index": "01",
+            "position": "101",
+            "descriptions": [
+              {
+                "language": "EN",
+                "description": "1",
+                "id": "001001"
+              }
+            ]
+          }
+        },
+        "sizesChanged": {}
+      }
+    }
+  ]
+}

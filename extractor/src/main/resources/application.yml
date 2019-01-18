@@ -30,8 +30,9 @@ logging.level.product-service-extractor-aop: off
 kafka:
   bootstrap-server: localhost:9092
   timeout: 10000
-  topic: I0016
-  group: local_prodex_03
+  i0016:
+    topic: I0016
+    group: local_prodex_03
   concurrency: 2
   acks: all
   maxrequest-size: "25000000"
@@ -40,9 +41,12 @@ kafka:
   referenceDataDeltaEvent:
     topic: ProductRefDataDeltaEvent
     enabled: true
+    group: local_refdata_delta_event_product_group_1
 scheduler:
   delay:
     failedReferenceDataDeltaEventReprocessor: 3600000
+
+spring.autoconfigure.exclude: org.springframework.boot.autoconfigure.kafka.KafkaAutoConfiguration
 
 eventhub:
   sendEvents: true
@@ -135,14 +139,16 @@ security:
 kafka:
   bootstrap-server: dev-eun-kafka-pip-0001.northeurope.cloudapp.azure.com:9092, dev-eun-kafka-pip-0002.northeurope.cloudapp.azure.com:9092, dev-eun-kafka-pip-0003.northeurope.cloudapp.azure.com:9092
   timeout: 10000
-  topic: I0016
-  group: stage_productextractor_18
+  i0016:
+    topic: I0016
+    group: stage_productextractor_18
   concurrency: 2
   handler:
     baseProductUrl: product-service-stage.dev.platform.mnscorp.net
   referenceDataDeltaEvent:
-      topic: ProductRefDataDeltaEvent
-      enabled: true
+    topic: ProductRefDataDeltaEvent
+    enabled: true
+    group: stage_refdata_delta_event_product_group_1
 
 mq:
   host1: dev-eun-mqqm-es-pip-0001.northeurope.cloudapp.azure.com
@@ -170,14 +176,16 @@ security:
 kafka:
   bootstrap-server: dev-eun-kafka-pip-0001.northeurope.cloudapp.azure.com:9092, dev-eun-kafka-pip-0002.northeurope.cloudapp.azure.com:9092, dev-eun-kafka-pip-0003.northeurope.cloudapp.azure.com:9092
   timeout: 10000
-  topic: I0016_dev
-  group: dev_productextractor_13
+  i0016:
+    topic: I0016_dev
+    group: dev_productextractor_13
   concurrency: 2
   handler:
     baseProductUrl: product-service.dev.platform.mnscorp.net
   referenceDataDeltaEvent:
-      topic: ProductRefDataDeltaEvent_dev
-      enabled: true
+    topic: ProductRefDataDeltaEvent_dev
+    enabled: true
+    group: dev_refdata_delta_event_product_group_1
 
 mq:
   host1: dev-eun-mqqm-es-pip-0001.northeurope.cloudapp.azure.com
@@ -207,14 +215,16 @@ kafka:
   bootstrap-server: prod-eun-kafka-cls-pip-0001.northeurope.cloudapp.azure.com:9092,prod-eun-kafka-cls-pip-0002.northeurope.cloudapp.azure.com:9092,prod-eun-kafka-cls-pip-0003.northeurope.cloudapp.azure.com:9092
   timeout: 10000
   #Topic & Group to be removed from application.yml. It's passed as javaopts in helm vales and will override this. Please change in Helm.
-  topic: I0016
-  group: prod_product_08
+  i0016:
+    topic: I0016
+    group: prod_product_08
   concurrency: 2
   handler:
     baseProductUrl: product-service.prod.services.mnscorp.net
   referenceDataDeltaEvent:
-      topic: ProductRefDataDeltaEvent
-      enabled: true
+    topic: ProductRefDataDeltaEvent
+    enabled: true
+    group: prod_refdata_delta_event_product_group_1
 
 mq:
   host1: prod-eun-mqqm-es-pip-0001.northeurope.cloudapp.azure.com

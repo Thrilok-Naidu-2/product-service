@@ -17,7 +17,7 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 @Component
-public class KafkaMessageHandler {
+public class I0016MessageHandler {
 
     @Autowired
     private KafkaMessageParser kafkaMessageParser;
@@ -35,7 +35,7 @@ public class KafkaMessageHandler {
 
     public void process(final ConsumerRecord<?, ?> record) {
         try {
-            I0016Message i0016Message = kafkaMessageParser.unmarshal(record);
+            I0016Message i0016Message = kafkaMessageParser.unmarshalI0016Message(record);
             process(i0016Message);
         } catch (Exception e) {
             logger.error("Processing message failed.", e);
@@ -103,6 +103,4 @@ public class KafkaMessageHandler {
         // if message later than product, result will be greater than 0
         return ! product.getLastUpdatedSource().isAfter(InstantUtils.fromIsoDateTime(message.getHeader().getCreatedAt()));
     }
-
-
 }
