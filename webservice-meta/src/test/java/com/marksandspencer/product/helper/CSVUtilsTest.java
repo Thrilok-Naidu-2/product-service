@@ -1,7 +1,7 @@
 package com.marksandspencer.product.helper;
 
 import org.hamcrest.core.IsNull;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
 import java.util.List;
 

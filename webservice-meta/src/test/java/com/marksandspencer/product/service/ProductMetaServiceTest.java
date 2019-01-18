@@ -7,11 +7,9 @@ import com.marksandspencer.product.factory.ProductFactory;
 import com.marksandspencer.product.repository.ProductIntegrityDataRepository;
 import com.marksandspencer.product.repository.ProductRepository;
 import com.marksandspencer.product.service.impl.ProductMetaServiceImpl;
-import org.junit.Before;
-import org.junit.Ignore;
-import org.junit.Rule;
-import org.junit.Test;
-import org.junit.rules.ExpectedException;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.Test;
 import org.springframework.mock.web.MockMultipartFile;
 import org.springframework.scheduling.annotation.AsyncResult;
 
@@ -26,10 +24,10 @@ import java.util.concurrent.ExecutorService;
 
 import static java.util.concurrent.Executors.newFixedThreadPool;
 import static org.hamcrest.CoreMatchers.is;
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertNull;
-import static org.junit.Assert.assertThat;
-import static org.junit.Assert.assertTrue;
+import static org.hamcrest.MatcherAssert.assertThat;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
@@ -47,8 +45,6 @@ public class ProductMetaServiceTest {
 
 	public static final String STARTED = "Started";
 
-	@Rule
-	public ExpectedException thrown = ExpectedException.none();
 
 	private final List<SourceTransactionIds> defaultSourceTransactionIDs = ProductFactory.getSourceTransactionIds();
 
@@ -70,7 +66,7 @@ public class ProductMetaServiceTest {
 
 	private final ProductIntegrityData defaultProductIntegrityData = ProductFactory.getProductIntegrityData();
 
-	@Before
+	@BeforeEach
 	public void setup() {
 		productMetaService = new ProductMetaServiceImpl(productRepository, productIntegrityDataRepository);
 	}
@@ -123,7 +119,7 @@ public class ProductMetaServiceTest {
 
 
 	@Test
-	@Ignore
+	@Disabled
 	public void shouldReturnAdditionalRecordsDataFromCSV() throws IOException, ParseException, ExecutionException, InterruptedException {
 		when(productIntegrityDataRepository.findByFromDateAndToDate(dateFrom, dateTo)).thenReturn(null);
 		when(productRepository.findSourceTransactionIdsBetweenDates(dateFrom, dateTo)).thenReturn(defaultSourceTransactionIDs);
@@ -146,7 +142,7 @@ public class ProductMetaServiceTest {
 	}
 
 	@Test
-	@Ignore
+	@Disabled
 	public void shouldReturnAdditionalRecordsDataFromDBAndCSV() throws IOException, ParseException, ExecutionException, InterruptedException {
 		when(productIntegrityDataRepository.findByFromDateAndToDate(dateFrom, dateTo)).thenReturn(null);
 		when(productRepository.findSourceTransactionIdsBetweenDates(dateFrom, dateTo)).thenReturn(defaultSourceTransactionIDs);
@@ -168,7 +164,7 @@ public class ProductMetaServiceTest {
 	}
 
 	@Test
-	@Ignore
+	@Disabled
 	public void shouldReturnNoAdditionalRecordsData() throws IOException, ParseException, ExecutionException, InterruptedException {
 		when(productIntegrityDataRepository.findByFromDateAndToDate(dateFrom, dateTo)).thenReturn(null);
 		when(productRepository.findSourceTransactionIdsBetweenDates(dateFrom, dateTo)).thenReturn(defaultSourceTransactionIDs);

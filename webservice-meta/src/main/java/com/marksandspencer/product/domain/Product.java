@@ -24,7 +24,7 @@ import java.time.LocalDate;
  The @Field annotations are the field names in the Mongo database we want to interact with.
  */
 // This is the annotation for MongoDB
-@Document(collection = "#{applicationConfig.getCollectionName()}")
+@Document(collection = "#{@applicationConfig.getCollectionName()}")
 public class Product {
 
 	/**
