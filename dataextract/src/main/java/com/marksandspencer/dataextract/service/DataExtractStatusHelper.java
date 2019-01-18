@@ -20,7 +20,6 @@ public class DataExtractStatusHelper {
 
 	private final DataExtractTimeUtils dataExtractTimeUtils;
 
-	private final String extractName;
 
 	private final CommonProcessingConfig processingConfig;
 
@@ -30,21 +29,20 @@ public class DataExtractStatusHelper {
 
 	private final String parallelExtractName = "extract";
 
-	public DataExtractStatusHelper(DataExtractStatusRepository dataExtractStatusRepository, DataExtractTimeUtils dataExtractTimeUtils, String extractName, CommonProcessingConfig processingConfig) {
+	public DataExtractStatusHelper(DataExtractStatusRepository dataExtractStatusRepository, DataExtractTimeUtils dataExtractTimeUtils, CommonProcessingConfig processingConfig) {
 		this.dataExtractStatusRepository = dataExtractStatusRepository;
 		this.dataExtractTimeUtils = dataExtractTimeUtils;
-		this.extractName = extractName;
 		this.processingConfig = processingConfig;
 	}
 
-	public DataExtractStatus getDataExtractStatus() {
+	/*public DataExtractStatus getDataExtractStatus() {
 		return dataExtractStatusRepository.findByExtractName(extractName);
-	}
+	}*/
 
-	public DataExtractStatus setExtractionStatus(ExtractStatus status) {
+/*	public DataExtractStatus setExtractionStatus(ExtractStatus status, final String transactionId) {
 		DataExtractStatus dataExtractStatus = getDataExtractStatus();
 		if (dataExtractStatus == null) {
-			dataExtractStatus = new DataExtractStatus(extractName, null, null, null, null);
+			dataExtractStatus = new DataExtractStatus(dataExtractStatus.getExtractName(), null, null, null, null, transactionId );
 		}
 		dataExtractStatus.setExtractStatus(status);
 		dataExtractStatus.setExtractTime(dataExtractTimeUtils.getCurrentTime());
@@ -52,7 +50,7 @@ public class DataExtractStatusHelper {
 		dataExtractStatusRepository.save(dataExtractStatus);
 
 		return dataExtractStatus;
-	}
+	}*/
 
 	public boolean isDataExtractionRunning(DataExtractStatus dataExtractStatus) {
 		return dataExtractStatus != null && (STARTED == dataExtractStatus.getExtractStatus() || IN_PROGRESS == dataExtractStatus.getExtractStatus());
@@ -90,25 +88,25 @@ public class DataExtractStatusHelper {
 		return dataExtractTimeUtils.hasExpired(dataExtractStatus.getExtractTime());
 	}
 
-	public String getExtractName() {
-		return extractName;
+//	public String getExtractName() {
+//		return extractName;
+//	}
+
+	public DataExtractStatus setExtractionStatusByUrl(final ExtractStatus status, final String urlCheck, final DataExtractStatus previousDataExtractStatus, final String extractName, final String transactionId) {
+
+		return setExtractionStatusByUrl(status, urlCheck, previousDataExtractStatus.getBlobName(), previousDataExtractStatus.getZippedBlobName(), extractName, transactionId);
 	}
 
-	public DataExtractStatus setExtractionStatusByUrl(final ExtractStatus status, final String urlCheck, final DataExtractStatus previousDataExtractStatus, final String extractName) {
-
-		return setExtractionStatusByUrl(status, urlCheck, previousDataExtractStatus.getBlobName(), previousDataExtractStatus.getZippedBlobName(), extractName);
-	}
-
-	public DataExtractStatus setExtractionStatusByUrl(final ExtractStatus status, final String urlCheck, final String extractName) {
+	public DataExtractStatus setExtractionStatusByUrl(final ExtractStatus status, final String urlCheck, final String extractName, final String transactionId) {
 		final String blobName = getBlobName(getCurrentTimestampAsString(), dataextractExtension);
 		final String zippedBlobName = getBlobName(getCurrentTimestampAsString(), zippedDataextractExtension);
-		return setExtractionStatusByUrl(status, urlCheck, blobName, zippedBlobName, extractName);
+		return setExtractionStatusByUrl(status, urlCheck, blobName, zippedBlobName, extractName, transactionId);
 	}
 
-	public DataExtractStatus setExtractionStatusByUrl(final ExtractStatus status, final String urlCheck, final String blobName, final String zippedBlobName, final String extractName) {
+	public DataExtractStatus setExtractionStatusByUrl(final ExtractStatus status, final String urlCheck, final String blobName, final String zippedBlobName, final String extractName, final String transactionId) {
 		DataExtractStatus dataExtractStatus = getDataExtractStatusByRequestUrl(extractName, urlCheck);
 		if (dataExtractStatus == null) {
-			dataExtractStatus = new DataExtractStatus(extractName, null, null, urlCheck, null);
+			dataExtractStatus = new DataExtractStatus(extractName, null, null, urlCheck, null, transactionId);
 		}
 		dataExtractStatus.setExtractStatus(status);
 		dataExtractStatus.setExtractTime(dataExtractTimeUtils.getCurrentTime());

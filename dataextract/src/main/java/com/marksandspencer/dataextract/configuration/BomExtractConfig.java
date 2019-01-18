@@ -34,7 +34,7 @@ public class BomExtractConfig {
 	private static final String TEMP_FILE_PREFIX = "bom_products_";
 
 	//This is a global name that needs to be unique across all services.
-	public static final String EXTRACT_STATUS_RECORD_NAME = "bomproduct";
+	//public static final String EXTRACT_STATUS_RECORD_NAME = "bomproduct";
 
 	@Bean("bomExtractBlobContext")
 	public DataExtractBlobContext bomExtractBlobContext(@Value("${storage.blob.resourceContext.fullProductExtract.blobName}") String blobName,
@@ -75,8 +75,9 @@ public class BomExtractConfig {
 	@Bean
 	public ResponseBuilder fullExtractResponseBuilder(DataExtractTimeUtils bomExtractDataExtractTimeUtils,
 													   @Qualifier("bomExtractBlobManager") BlobManager bomExtractBlobManager,
-													   @Qualifier("bomExtractZippedBlobManager") BlobManager bomExtractZippedBlobManager) {
-		return new ResponseBuilder(bomExtractDataExtractTimeUtils, bomExtractBlobManager, bomExtractZippedBlobManager);
+													   @Qualifier("bomExtractZippedBlobManager") BlobManager bomExtractZippedBlobManager,
+													  BlobManagerHelper blobManagerHelper) {
+		return new ResponseBuilder(bomExtractDataExtractTimeUtils, bomExtractBlobManager, bomExtractZippedBlobManager, blobManagerHelper);
 	}
 
 	@Bean
@@ -85,7 +86,7 @@ public class BomExtractConfig {
 			DataExtractTimeUtils bomExtractDataExtractTimeUtils,
 			final CommonProcessingConfig bomExtractProcessingConfig) {
 
-		return new DataExtractStatusHelper(dataExtractStatusRepository, bomExtractDataExtractTimeUtils, EXTRACT_STATUS_RECORD_NAME, bomExtractProcessingConfig);
+		return new DataExtractStatusHelper(dataExtractStatusRepository, bomExtractDataExtractTimeUtils, bomExtractProcessingConfig);
 	}
 
 	@Bean

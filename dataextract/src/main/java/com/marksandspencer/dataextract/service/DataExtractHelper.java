@@ -51,7 +51,7 @@ public class DataExtractHelper {
 	 */
 	public Map<String, String> populateDataExtractEnvironmentVariables(final ProductRequest assemblyRequest , final String statusId) {
 		final Map<String, String> aciEnvironmentVariable = new HashMap<>();
-		final DataExtractStatus dataExtractStatus = statusHelper.getDataExtractStatusByRequestUrl(assemblyRequest.getUrl());
+		final DataExtractStatus dataExtractStatus = statusHelper.getDataExtractStatusByRequestUrl(assemblyRequest.getExtractName(), assemblyRequest.getUrl());
 		aciEnvironmentVariable.put("username", databaseConfig.getUsername());
 		aciEnvironmentVariable.put("password", databaseConfig.getPassword());
 		aciEnvironmentVariable.put("database", databaseConfig.getDatabase());

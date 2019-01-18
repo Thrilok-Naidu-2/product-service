@@ -10,12 +10,13 @@ import java.time.Instant;
 @Document(collection = "DataExtractStatus")
 public class DataExtractStatus {
 
-    public DataExtractStatus(final String extractName, final Instant extractTime, final ExtractStatus extractStatus, String extractUrl, Instant heartbeat) {
+    public DataExtractStatus(final String extractName, final Instant extractTime, final ExtractStatus extractStatus, String extractUrl, Instant heartbeat, String transactionId) {
         this.extractName = extractName;
         this.extractTime = extractTime;
         this.extractStatus = extractStatus;
         this.extractUrl = extractUrl;
         this.heartbeat = heartbeat;
+        this.transactionId = transactionId;
     }
 
     @Id
@@ -34,6 +35,8 @@ public class DataExtractStatus {
     private String blobName;
 
     private String zippedBlobName;
+
+    private String transactionId;
 
     public String getId() {
         return id;
@@ -99,6 +102,14 @@ public class DataExtractStatus {
         this.heartbeat = heartbeat;
     }
 
+    public String getTransactionId() {
+        return transactionId;
+    }
+
+    public void setTransactionId(final String transactionId) {
+        this.transactionId = transactionId;
+    }
+
     @Override
     public boolean equals(final Object o) {
         if (this == o) return true;
@@ -114,6 +125,7 @@ public class DataExtractStatus {
                 .append(extractStatus, that.extractStatus)
                 .append(heartbeat, that.heartbeat)
                 .append(extractUrl, that.extractUrl)
+                .append(transactionId, transactionId)
                 .isEquals();
     }
 
@@ -126,6 +138,7 @@ public class DataExtractStatus {
                 .append(extractStatus)
                 .append(extractUrl)
                 .append(heartbeat)
+                .append(transactionId)
                 .toHashCode();
     }
 
@@ -138,6 +151,7 @@ public class DataExtractStatus {
                 + ", extractStatus='" + extractStatus + '\''
                 + ", extractUrl='" + extractUrl + '\''
                 + ", heartbeat='" + heartbeat + '\''
+                + ", transactionId='" + transactionId + '\''
                 + '}';
     }
 }

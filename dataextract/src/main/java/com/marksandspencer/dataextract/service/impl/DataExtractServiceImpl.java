@@ -11,6 +11,8 @@ import com.marksandspencer.utils.serverless.service.KubernetesPodService;
 import org.apache.commons.logging.Log;
 import org.apache.commons.logging.LogFactory;
 
+import java.util.UUID;
+
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.IN_PROGRESS;
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.RESTARTED;
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.STARTED;
@@ -79,8 +81,9 @@ public class DataExtractServiceImpl implements DataExtractService {
         //While encapsulating it in the async method would be a primary choice it would not make possible (easily) to
         //return the right status on time dues to the async nature.
         logger.debug("Setting extract status to " + STARTED);
+		final String transactionId = generateTransactionId();
        // final DataExtractStatus dataExtractStatus = statusHelper.setExtractionStatus(productRequest, STARTED);
-        final DataExtractStatus dataExtractStatus = statusHelper.setExtractionStatusByUrl(STARTED, productRequest.getUrl(), productRequest.getExtractName());
+        final DataExtractStatus dataExtractStatus = statusHelper.setExtractionStatusByUrl(STARTED, productRequest.getUrl(), productRequest.getExtractName(), transactionId);
         triggerDataExtract(productRequest, dataExtractStatus);
 
        // asyncExtractor.startDataExtractAsync();
@@ -94,9 +97,14 @@ public class DataExtractServiceImpl implements DataExtractService {
     }
 
     private DataExtractStatus restartDataExtract(final ProductRequest productRequest, final DataExtractStatus previousDataExtractStatus) {
-        final DataExtractStatus dataExtractStatus = statusHelper.setExtractionStatusByUrl(STARTED, productRequest.getUrl(), previousDataExtractStatus, productRequest.getExtractName());
+		final String transactionId = generateTransactionId();
+        final DataExtractStatus dataExtractStatus = statusHelper.setExtractionStatusByUrl(STARTED, productRequest.getUrl(), previousDataExtractStatus, productRequest.getExtractName(), transactionId);
         triggerDataExtract(productRequest, dataExtractStatus);
         return dataExtractStatus;
     }
+
+	private String generateTransactionId() {
+		return UUID.randomUUID().toString();
+	}
 
 }

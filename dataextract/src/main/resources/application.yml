@@ -14,6 +14,9 @@ spring:
       collectionName: Product
       productDeletedCollectionName: ProductDeleted
       maxConnectionIdleTimeInMs: 1740000
+
+  profiles:
+    active: 'dev'
   aop:
     # We want output names of classes rather than the name of the proxy class
     proxy-target-class: true
@@ -25,9 +28,6 @@ logging:
 logging.level.com.marksandspencer: INFO
 logging.level.product-service-dataextract-aop: off
 
-profiles:
-  active: 'dev'
-
 processing:
   fullProductExtract:
     extractInterval:  16
@@ -38,6 +38,7 @@ processing:
     maximumDays: 14
     extractIntervalMap:
       PriceListByStartDate: 1
+
 storage:
   blob:
     account:
@@ -63,7 +64,7 @@ dataextract:
   kubernetes:
     podName: product-full-dataextract
     image:  registry-mainframeservices.platform.mnscorp.net/services/dataextractfunction-dataextractfunction:1.0.11
-    service:  product
+    service:  product-service
     namespace:  centralservices
     configFileName: dev-kubeconfig.yaml
     configFileLocation: D:/MS/product-service/dataextract/src/main/resources/
@@ -88,23 +89,6 @@ spring:
     embedded:
       features: ONLY_WITH_SSL,sync_delay,no_http_interface_arg
       version: 3.6.4
-
-processing:
-  fullExtract:
-    chunkSize: 4
-    estimatedTimeToCreateInSec: 5
-  foodsExtract:
-    chunkSize: 1
-    estimatedTimeToCreateInSec: 5
-  candhExtract:
-    chunkSize: 3
-    estimatedTimeToCreateInSec: 5
-  bomExtract:
-    chunkSize: 3
-    estimatedTimeToCreateInSec: 5
-  productDeletedExtract:
-    chunkSize: 1
-    estimatedTimeToCreateInSec: 5
 
 storage:
   blob:
@@ -133,17 +117,6 @@ spring:
       productDeletedCollectionName: ProductDeleted_04
       replicaset:  dev-es-azure-eun-0002-shard-0
 
-processing:
-  fullExtract:
-    estimatedTimeToCreateInSec: 7200
-  foodsExtract:
-    estimatedTimeToCreateInSec: 1200
-  candhExtract:
-    estimatedTimeToCreateInSec: 7200
-  bomExtract:
-    estimatedTimeToCreateInSec: 7200
-  productDeletedExtract:
-    estimatedTimeToCreateInSec: 1200
 
 storage:
   blob:
@@ -175,21 +148,10 @@ spring:
       username: botman
       database: dev-es-0001
       authentication-database: admin
-      collectionName: Product_v6
+      collectionName: Product_09
       productDeletedCollectionName: ProductDeleted_v6
       replicaset: dev-es-azure-eun-0001-shard-0
-
-processing:
-  fullExtract:
-    estimatedTimeToCreateInSec: 7200
-  foodsExtract:
-    estimatedTimeToCreateInSec: 1200
-  candhExtract:
-    estimatedTimeToCreateInSec: 7200
-  bomExtract:
-    estimatedTimeToCreateInSec: 7200
-  productDeletedExtract:
-    estimatedTimeToCreateInSec: 1200
+      customClusterUrl: dev-es-azure-eun-0001-o2trl.azure.mongodb.net
 
 storage:
   blob:
@@ -226,17 +188,6 @@ spring:
       productDeletedCollectionName: ProductDeleted_02
       replicaset: prod-es-azure-eun-0001-shard-0
 
-processing:
-  fullExtract:
-    estimatedTimeToCreateInSec: 1860
-  foodsExtract:
-    estimatedTimeToCreateInSec: 180
-  candhExtract:
-    estimatedTimeToCreateInSec: 1800
-  bomExtract:
-    estimatedTimeToCreateInSec: 1800
-  productDeletedExtract:
-    estimatedTimeToCreateInSec: 180
 
 storage:
   blob:
