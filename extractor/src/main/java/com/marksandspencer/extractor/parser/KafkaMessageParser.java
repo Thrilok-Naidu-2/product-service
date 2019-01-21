@@ -1,5 +1,7 @@
 package com.marksandspencer.extractor.parser;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.marksandspencer.extractor.domain.event.ReferenceDataDeltaEvent;
 import com.marksandspencer.extractor.domain.kafka.I0016Message;
 import com.thoughtworks.xstream.XStream;
 import org.apache.kafka.clients.consumer.ConsumerRecord;
@@ -22,12 +24,12 @@ public class KafkaMessageParser {
 
     private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
-    public I0016Message unmarshal(final ConsumerRecord<?, ?> record) {
+    public I0016Message unmarshalI0016Message(final ConsumerRecord<?, ?> record) {
         try {
             MDC.put("transactionId", UUID.randomUUID().toString());
             MDC.put("offset", Objects.toString(record.offset()));
             //logger.info("Reading message from Kafka");
-            I0016Message i0016Message = unmarshal((String) record.value());
+            I0016Message i0016Message = unmarshalI0016Message((String) record.value());
             //logger.info("Message successfully read from Kafka");
             return i0016Message;
         } catch (Exception e) {
@@ -36,8 +38,12 @@ public class KafkaMessageParser {
         }
     }
 
-    public I0016Message unmarshal(final String xml) {
+    public I0016Message unmarshalI0016Message(final String xml) {
         return (I0016Message) xStream.fromXML(xml);
     }
 
+    public ReferenceDataDeltaEvent parseReferenceDataDeltaEvent(final ConsumerRecord<?, ?> record) throws Exception {
+        ObjectMapper objectMapper = new ObjectMapper();
+        return objectMapper.readValue((String) record.value(), ReferenceDataDeltaEvent.class);
+    }
 }

@@ -48,6 +48,12 @@ public class SecondarySizeUpdateAcceptanceTest extends AbstractReferenceDataUpda
 
 	private static final String I0016_PRODUCT_5_SIZE_4 = "referencedata/update/size/common/messages/I0016-product-5-size-4.xml";
 
+	private static final String SECONDARY_SIZES_ADDED_DELTA_EVENT = "referencedata/event/secondary-sizes-added-delta-event.json";
+
+	private static final String SECONDARY_SIZES_CHANGED_DELTA_EVENT = "referencedata/event/secondary-sizes-changed-delta-event.json";
+
+	private static final String SECONDARY_SIZES_REMOVED_DELTA_EVENT = "referencedata/event/secondary-sizes-removed-delta-event.json";
+
 	private static final String PRODUCT_1_ID = "000000021200086001";
 
 	private static final String PRODUCT_2_ID = "000000021200086002";
@@ -280,6 +286,83 @@ public class SecondarySizeUpdateAcceptanceTest extends AbstractReferenceDataUpda
 		sendAndAssertReferenceDataMessage(I0022_SECONDARY_SIZE_DEFAULT, RESULT_SECONDARY_SIZE_DEFAULT);
 
 		pollKafkaTopicAndAssertNoEventSent(referenceDataDeltaEventRecords);
+	}
+
+	@Test
+	public void shouldUpdateProductSecondarySizesForAddedReferenceDataFromEvent() throws Exception {
+
+		sendAndAssertReferenceDataMessage(I0022_SECONDARY_SIZE_REMOVED_SIZES, RESULT_SECONDARY_SIZE_REMOVED_SIZES);
+
+		sendProductMessage(I0016_PRODUCT_1_SIZE_1);
+		sendProductMessage(I0016_PRODUCT_2_SIZE_1);
+		sendProductMessage(I0016_PRODUCT_3_SIZE_2);
+		sendProductMessage(I0016_PRODUCT_4_SIZE_3);
+		sendProductMessage(I0016_PRODUCT_5_SIZE_4);
+
+		assertSecondarySizeValuesForProduct(PRODUCT_1_ID, null, null);
+		assertSecondarySizeValuesForProduct(PRODUCT_2_ID, null, null);
+		assertSecondarySizeValuesForProduct(PRODUCT_3_ID, null, null);
+		assertSecondarySizeValuesForProduct(PRODUCT_4_ID, DEFAULT_SIZE_3_POSITION, DEFAULT_SIZE_3_DESCRIPTION);
+		assertSecondarySizeValuesForProduct(PRODUCT_5_ID, null, null);
+
+		sendRefDataDeltaEventMessage(SECONDARY_SIZES_ADDED_DELTA_EVENT);
+
+		assertSecondarySizeValuesForProduct(PRODUCT_1_ID, DEFAULT_SIZE_1_POSITION, DEFAULT_SIZE_1_DESCRIPTION);
+		assertSecondarySizeValuesForProduct(PRODUCT_2_ID, DEFAULT_SIZE_1_POSITION, DEFAULT_SIZE_1_DESCRIPTION);
+		assertSecondarySizeValuesForProduct(PRODUCT_3_ID, DEFAULT_SIZE_2_POSITION, DEFAULT_SIZE_2_DESCRIPTION);
+		assertSecondarySizeValuesForProduct(PRODUCT_4_ID, DEFAULT_SIZE_3_POSITION, DEFAULT_SIZE_3_DESCRIPTION);
+		assertSecondarySizeValuesForProduct(PRODUCT_5_ID, DEFAULT_SIZE_4_POSITION, DEFAULT_SIZE_4_DESCRIPTION);
+	}
+
+	@Test
+	public void shouldUpdateProductSecondarySizesForRemovedReferenceDataFromEvent() throws Exception {
+
+		sendAndAssertReferenceDataMessage(I0022_SECONDARY_SIZE_DEFAULT, RESULT_SECONDARY_SIZE_DEFAULT);
+
+		sendProductMessage(I0016_PRODUCT_1_SIZE_1);
+		sendProductMessage(I0016_PRODUCT_2_SIZE_1);
+		sendProductMessage(I0016_PRODUCT_3_SIZE_2);
+		sendProductMessage(I0016_PRODUCT_4_SIZE_3);
+		sendProductMessage(I0016_PRODUCT_5_SIZE_4);
+
+		assertSecondarySizeValuesForProduct(PRODUCT_1_ID, DEFAULT_SIZE_1_POSITION, DEFAULT_SIZE_1_DESCRIPTION);
+		assertSecondarySizeValuesForProduct(PRODUCT_2_ID, DEFAULT_SIZE_1_POSITION, DEFAULT_SIZE_1_DESCRIPTION);
+		assertSecondarySizeValuesForProduct(PRODUCT_3_ID, DEFAULT_SIZE_2_POSITION, DEFAULT_SIZE_2_DESCRIPTION);
+		assertSecondarySizeValuesForProduct(PRODUCT_4_ID, DEFAULT_SIZE_3_POSITION, DEFAULT_SIZE_3_DESCRIPTION);
+		assertSecondarySizeValuesForProduct(PRODUCT_5_ID, DEFAULT_SIZE_4_POSITION, DEFAULT_SIZE_4_DESCRIPTION);
+
+		sendRefDataDeltaEventMessage(SECONDARY_SIZES_REMOVED_DELTA_EVENT);
+
+		assertSecondarySizeValuesForProduct(PRODUCT_1_ID, null, null);
+		assertSecondarySizeValuesForProduct(PRODUCT_2_ID, null, null);
+		assertSecondarySizeValuesForProduct(PRODUCT_3_ID, null, null);
+		assertSecondarySizeValuesForProduct(PRODUCT_4_ID, DEFAULT_SIZE_3_POSITION, DEFAULT_SIZE_3_DESCRIPTION);
+		assertSecondarySizeValuesForProduct(PRODUCT_5_ID, null, null);
+	}
+
+	@Test
+	public void shouldUpdateProductSecondarySizesForChangedReferenceDataFromEvent() throws Exception {
+		sendAndAssertReferenceDataMessage(I0022_SECONDARY_SIZE_DEFAULT, RESULT_SECONDARY_SIZE_DEFAULT);
+
+		sendProductMessage(I0016_PRODUCT_1_SIZE_1);
+		sendProductMessage(I0016_PRODUCT_2_SIZE_1);
+		sendProductMessage(I0016_PRODUCT_3_SIZE_2);
+		sendProductMessage(I0016_PRODUCT_4_SIZE_3);
+		sendProductMessage(I0016_PRODUCT_5_SIZE_4);
+
+		assertSecondarySizeValuesForProduct(PRODUCT_1_ID, DEFAULT_SIZE_1_POSITION, DEFAULT_SIZE_1_DESCRIPTION);
+		assertSecondarySizeValuesForProduct(PRODUCT_2_ID, DEFAULT_SIZE_1_POSITION, DEFAULT_SIZE_1_DESCRIPTION);
+		assertSecondarySizeValuesForProduct(PRODUCT_3_ID, DEFAULT_SIZE_2_POSITION, DEFAULT_SIZE_2_DESCRIPTION);
+		assertSecondarySizeValuesForProduct(PRODUCT_4_ID, DEFAULT_SIZE_3_POSITION, DEFAULT_SIZE_3_DESCRIPTION);
+		assertSecondarySizeValuesForProduct(PRODUCT_5_ID, DEFAULT_SIZE_4_POSITION, DEFAULT_SIZE_4_DESCRIPTION);
+
+		sendRefDataDeltaEventMessage(SECONDARY_SIZES_CHANGED_DELTA_EVENT);
+
+		assertSecondarySizeValuesForProduct(PRODUCT_1_ID, CHANGED_SIZE_1_POSITION, CHANGED_SIZE_1_DESCRIPTION);
+		assertSecondarySizeValuesForProduct(PRODUCT_2_ID, CHANGED_SIZE_1_POSITION, CHANGED_SIZE_1_DESCRIPTION);
+		assertSecondarySizeValuesForProduct(PRODUCT_3_ID, CHANGED_SIZE_2_POSITION, CHANGED_SIZE_2_DESCRIPTION);
+		assertSecondarySizeValuesForProduct(PRODUCT_4_ID, DEFAULT_SIZE_3_POSITION, DEFAULT_SIZE_3_DESCRIPTION);
+		assertSecondarySizeValuesForProduct(PRODUCT_5_ID, CHANGED_SIZE_4_POSITION, CHANGED_SIZE_4_DESCRIPTION);
 	}
 
 	private void assertSecondarySizeValuesForProduct(String productId, Integer position, String descriptionText) {

@@ -1,0 +1,50 @@
+{
+  "eventId": "c78e51e1-8cbe-405f-b649-78c7ac41c2bf",
+  "eventName": "ProductPrimarySizeDelta",
+  "eventType": "UPDATE",
+  "eventTime": "2018-12-28T09:33:27.520Z",
+  "eventMessages": [
+    {
+      "referenceDataDelta": {
+        "@type": "SizesDelta",
+        "sizesAdded": {},
+        "sizesRemoved": {},
+        "sizesChanged": {
+          "{\"rangeCode\":\"ZC\", \"sizeIndex\":\"14\"}": {
+            "index": "14",
+            "position": "1142",
+            "descriptions": [
+              {
+                "language": "EN",
+                "description": "6-12-2",
+                "id": "0010142"
+              }
+            ]
+          },
+          "{\"rangeCode\":\"ZC\", \"sizeIndex\":\"03\"}": {
+            "index": "03",
+            "position": "1032",
+            "descriptions": [
+              {
+                "language": "EN",
+                "description": "5FT2",
+                "id": "0010032"
+              }
+            ]
+          },
+          "{\"rangeCode\":\"ZP\", \"sizeIndex\":\"02\"}": {
+            "index": "02",
+            "position": "1022",
+            "descriptions": [
+              {
+                "language": "EN",
+                "description": "1.27",
+                "id": "0010022"
+              }
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

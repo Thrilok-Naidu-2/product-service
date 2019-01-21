@@ -3,8 +3,8 @@ package com.marksandspencer.extractor.handler.referencedata.dataprocessor;
 import com.marksandspencer.extractor.cache.FlexibleAttributeCache;
 import com.marksandspencer.extractor.cache.ReferenceDataCache;
 import com.marksandspencer.extractor.domain.persistence.referencedata.FlexibleAttribute;
-import com.marksandspencer.extractor.handler.referencedata.delta.FlexibleAttributesDeltaUpdater;
-import com.marksandspencer.extractor.handler.referencedata.delta.ReferenceDataDeltaUpdater;
+import com.marksandspencer.extractor.handler.referencedata.delta.processor.FlexibleAttributesDeltaProcessor;
+import com.marksandspencer.extractor.handler.referencedata.delta.processor.ReferenceDataDeltaProcessor;
 import com.marksandspencer.extractor.handler.referencedata.update.FlexibleAttributesUpdater;
 import com.marksandspencer.extractor.handler.referencedata.update.ReferenceDataUpdater;
 import com.marksandspencer.extractor.parser.referencedata.FlexibleAttributeParser;
@@ -29,7 +29,7 @@ public class FlexibleAttributesDataProcessorTest extends AbstractReferenceDataPr
 	private FlexibleAttributeCache cache;
 
 	@Mock
-	private FlexibleAttributesDeltaUpdater deltaUpdater;
+	private FlexibleAttributesDeltaProcessor deltaProcessor;
 
 	@InjectMocks
 	private FlexibleAttributesDataProcessor processor;
@@ -61,7 +61,7 @@ public class FlexibleAttributesDataProcessorTest extends AbstractReferenceDataPr
 	}
 
 	@Override
-	protected ReferenceDataDeltaUpdater<FlexibleAttribute> deltaUpdater() {
-		return deltaUpdater;
+	protected ReferenceDataDeltaProcessor<FlexibleAttribute> deltaProcessor() {
+		return deltaProcessor;
 	}
 }

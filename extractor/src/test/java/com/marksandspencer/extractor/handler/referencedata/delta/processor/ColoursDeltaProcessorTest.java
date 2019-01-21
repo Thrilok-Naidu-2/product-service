@@ -1,10 +1,9 @@
-package com.marksandspencer.extractor.handler.referencedata.delta;
+package com.marksandspencer.extractor.handler.referencedata.delta.processor;
 
 import com.marksandspencer.extractor.domain.persistence.referencedata.ColourGroup;
 import com.marksandspencer.extractor.domain.referencedata.delta.ColoursDelta;
 import com.marksandspencer.extractor.handler.referencedata.delta.extractor.ColoursDeltaExtractor;
 import com.marksandspencer.extractor.handler.referencedata.event.ColourDeltasEventHandler;
-import com.marksandspencer.extractor.repository.ProductRepository;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.mockito.InjectMocks;
@@ -20,7 +19,7 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 @RunWith(MockitoJUnitRunner.class)
-public class ColoursDeltaUpdaterTest {
+public class ColoursDeltaProcessorTest {
 
 	@Mock
 	private List<ColourGroup> currentReferenceData;
@@ -32,47 +31,41 @@ public class ColoursDeltaUpdaterTest {
 	private ColoursDeltaExtractor deltaExtractor;
 
 	@Mock
-	private ProductRepository productRepository;
-
-	@Mock
 	private ColourDeltasEventHandler colourDeltasEventHandler;
 
 	@InjectMocks
-	private ColoursDeltaUpdater coloursDeltaUpdater;
+	private ColoursDeltaProcessor coloursDeltaProcessor;
 
 	@Test
-	public void shouldUpdateProductColourDeltaAndProcessReferenceDataDeltaEventForAddedColourDelta() {
+	public void shouldProcessReferenceDataDeltaEventForAddedColourDelta() {
 
 		ColoursDelta addedColourDelta = new ColoursDelta(getDefaultColours(), emptyMap(), emptyMap());
 
 		when(deltaExtractor.getDelta(currentReferenceData, newReferenceData)).thenReturn(addedColourDelta);
-		coloursDeltaUpdater.updateDelta(currentReferenceData, newReferenceData);
+		coloursDeltaProcessor.processDelta(currentReferenceData, newReferenceData);
 
-		verify(productRepository, times(1)).updateProductColours(addedColourDelta);
 		verify(colourDeltasEventHandler, times(1)).process(addedColourDelta);
 	}
 
 	@Test
-	public void shouldUpdateProductColourDeltaAndProcessReferenceDataDeltaEventForRemovedColourDelta() {
+	public void shouldProcessReferenceDataDeltaEventForRemovedColourDelta() {
 
 		ColoursDelta removedColourDelta = new ColoursDelta(emptyMap(), getDefaultColours(), emptyMap());
 
 		when(deltaExtractor.getDelta(currentReferenceData, newReferenceData)).thenReturn(removedColourDelta);
-		coloursDeltaUpdater.updateDelta(currentReferenceData, newReferenceData);
+		coloursDeltaProcessor.processDelta(currentReferenceData, newReferenceData);
 
-		verify(productRepository, times(1)).updateProductColours(removedColourDelta);
 		verify(colourDeltasEventHandler, times(1)).process(removedColourDelta);
 	}
 
 	@Test
-	public void shouldInvokeProductColourDeltaAndProcessReferenceDataDeltaEventForChangedColourDelta() {
+	public void shouldProcessReferenceDataDeltaEventForChangedColourDelta() {
 
 		ColoursDelta changedColourDelta = new ColoursDelta(emptyMap(), emptyMap(), getDefaultColours());
 
 		when(deltaExtractor.getDelta(currentReferenceData, newReferenceData)).thenReturn(changedColourDelta);
-		coloursDeltaUpdater.updateDelta(currentReferenceData, newReferenceData);
+		coloursDeltaProcessor.processDelta(currentReferenceData, newReferenceData);
 
-		verify(productRepository, times(1)).updateProductColours(changedColourDelta);
 		verify(colourDeltasEventHandler, times(1)).process(changedColourDelta);
 	}
 
@@ -82,7 +75,7 @@ public class ColoursDeltaUpdaterTest {
 		ColoursDelta changedColourDelta = new ColoursDelta(emptyMap(), emptyMap(), emptyMap());
 
 		when(deltaExtractor.getDelta(currentReferenceData, newReferenceData)).thenReturn(changedColourDelta);
-		coloursDeltaUpdater.updateDelta(currentReferenceData, newReferenceData);
+		coloursDeltaProcessor.processDelta(currentReferenceData, newReferenceData);
 
 		verify(colourDeltasEventHandler, times(0)).process(changedColourDelta);
 	}
