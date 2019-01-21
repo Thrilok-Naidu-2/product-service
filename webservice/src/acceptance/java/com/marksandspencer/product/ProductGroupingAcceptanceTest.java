@@ -9,7 +9,6 @@ import com.marksandspencer.product.repository.ProductRepository;
 import io.restassured.RestAssured;
 import io.restassured.http.ContentType;
 import io.restassured.response.ValidatableResponse;
-import org.junit.Assert;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -33,6 +32,7 @@ import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInC
 import static io.restassured.path.json.JsonPath.from;
 import static org.apache.http.HttpStatus.SC_NOT_FOUND;
 import static org.apache.http.HttpStatus.SC_OK;
+import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.containsInAnyOrder;
 import static org.hamcrest.Matchers.greaterThan;
 import static org.hamcrest.Matchers.is;
@@ -296,7 +296,7 @@ public class ProductGroupingAcceptanceTest {
         createAndAddProduct(ID_6, STROKE_NUMBER_1, COLOUR_CODE_2, PARENT_PRODUCT_ID_1, HIERARCHY_LEVEL_8_5);
 
         final int newCount = (int) productRepository.count();
-        Assert.assertThat(newCount, is(initialData + 6));
+        assertThat(newCount, is(initialData + 6));
     }
 
     private void createAndAddProduct(final String productId, final String strokeNumber, final String colourCode, final String parentProductId, final String hierarchyLevel8) {
@@ -416,7 +416,7 @@ public class ProductGroupingAcceptanceTest {
         final HashMap<String, List<String>> expectedNestedGroupsForGrouping = expectedNestedGroups.get(grouping);
         final List<HashMap<String, Object>> actualNestedGroupsForGrouping = (List<HashMap<String, Object>>) group.get(nestedGroupingAttribute);
         // check we have the same number of nested groups
-        Assert.assertThat(actualNestedGroupsForGrouping.size(), is(expectedNestedGroupsForGrouping.size()));
+        assertThat(actualNestedGroupsForGrouping.size(), is(expectedNestedGroupsForGrouping.size()));
 
         // check that each nested group matches
         actualNestedGroupsForGrouping.forEach(actualNestedGroup -> assertNestedGroupIsExpected(nestedGroupingAttribute, actualNestedGroup, expectedNestedGroupsForGrouping));
@@ -426,7 +426,7 @@ public class ProductGroupingAcceptanceTest {
         final String groupValue = (String) group.get(grouping);
         final List<String> expectedProductIds = expectedGroups.get(groupValue);
         final List<String> actualProductIds = (List<String>) group.get(LABEL_IDS);
-        Assert.assertThat(actualProductIds, containsInAnyOrder(expectedProductIds.toArray(new String[expectedProductIds.size()])));
+        assertThat(actualProductIds, containsInAnyOrder(expectedProductIds.toArray(new String[expectedProductIds.size()])));
     }
 
 }
