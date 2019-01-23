@@ -163,7 +163,7 @@ public class ProductServiceImpl implements ProductService {
 
 	@Override
 	public void deleteByProductId(final String productId) {
-		productRepository.delete(productRepository.findByProductId(productId).getProductId());
+		productRepository.deleteById(productRepository.findByProductId(productId).getProductId());
 	}
 
 	@Override

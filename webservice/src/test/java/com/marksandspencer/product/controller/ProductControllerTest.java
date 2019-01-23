@@ -9,12 +9,17 @@ import com.marksandspencer.product.exception.NoProductFoundException;
 import com.marksandspencer.product.exception.ValidationException;
 import com.marksandspencer.product.factory.ProductFactory;
 import com.marksandspencer.product.service.ProductService;
-import com.marksandspencer.product.service.impl.ProductServiceImpl;
 import com.mongodb.MongoException;
 import io.restassured.http.ContentType;
 import io.restassured.module.mockmvc.RestAssuredMockMvc;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.TestInstance;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.Mock;
+import org.mockito.junit.jupiter.MockitoExtension;
+import org.mockito.junit.jupiter.MockitoSettings;
+import org.mockito.quality.Strictness;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.PageRequest;
@@ -41,17 +46,17 @@ import static org.apache.http.HttpStatus.SC_OK;
 import static org.apache.http.HttpStatus.SC_UNSUPPORTED_MEDIA_TYPE;
 import static org.hamcrest.Matchers.equalTo;
 import static org.hamcrest.text.IsEqualIgnoringWhiteSpace.equalToIgnoringWhiteSpace;
-import static org.mockito.Matchers.any;
-import static org.mockito.Matchers.anyString;
-import static org.mockito.Matchers.eq;
-import static org.mockito.Matchers.isNull;
-import static org.mockito.Mockito.mock;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.anyString;
+import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 import static org.springframework.http.MediaType.APPLICATION_JSON_VALUE;
 
-
+@ExtendWith(MockitoExtension.class)
+@TestInstance(TestInstance.Lifecycle.PER_CLASS)
+@MockitoSettings(strictness = Strictness.LENIENT)
 public class ProductControllerTest {
 
 	private static final String BARCODE_1 = "1234";
@@ -174,6 +179,8 @@ public class ProductControllerTest {
 
 	private static final String ASSORTMENT_LIST_TYPE_REGEX = "dummyRegex6";
 
+	private static final String ASSORTMENT_LIST_TYPE = "dummyAssortmentType";
+
 	private static final String STATUS_REGEX = "dummyRegex7";
 
 	private static final String UPDATED_FROM_DATE = "dummyRegex8";
@@ -259,7 +266,7 @@ public class ProductControllerTest {
 
 	private final PageImpl<ProductListing> defaultProductList = ProductFactory.getProductList();
 
-	private final PageRequest pageRequest = new PageRequest(PAGE_NO, PAGE_SIZE);
+	private final PageRequest pageRequest = PageRequest.of(PAGE_NO, PAGE_SIZE);
 
 	final PageImpl<ProductListing> pagedProductList = new PageImpl<>(defaultProductList.getContent(), pageRequest, PAGE_TOTAL_ELEMENTS);
 
@@ -267,7 +274,8 @@ public class ProductControllerTest {
 
 	final GroupList nestedGroupList = ProductFactory.getNestedGroupList();
 
-	private final ProductService productService = mock(ProductServiceImpl.class);
+	@Mock
+	ProductService productService;
 
 	private final Map<String, String> request = new HashMap<>();
 
@@ -275,7 +283,7 @@ public class ProductControllerTest {
 
 	private final Map<String, String> expected = new HashMap<>();
 
-	@Before
+	@BeforeEach
 	public void setup() {
 		final MockMvcBuilder mocMvcBuilder = MockMvcBuilders.standaloneSetup(new ProductController(productService)).setCustomArgumentResolvers(new PageableHandlerMethodArgumentResolver()).setControllerAdvice(new RestResponseEntityExceptionHandler());
 		RestAssuredMockMvc.standaloneSetup(mocMvcBuilder);
@@ -283,19 +291,22 @@ public class ProductControllerTest {
 
 	@Test
 	public void shouldGetProductListingForJson() throws Exception {
-		when(productService.getProductsListings(any(Pageable.class), any(String.class), any(String.class), any(String.class))).thenReturn(defaultProductList);
+		when(productService.getProductsListings(any(Pageable.class), anyString(), anyString(), anyString())).thenReturn(defaultProductList);
 
 		given()
 				.accept(APPLICATION_JSON_VALUE)
 				.queryParam(PARAMETER_PAGE_NO, PAGE_NO)
 				.queryParam(PARAMETER_PAGE_SIZE, PAGE_SIZE)
+				.queryParam(PARAMETER_UPDATED_FROM_DATE, UPDATED_FROM_DATE)
+				.queryParam(PARAMETER_UPDATED_TO_DATE, UPDATED_TO_DATE)
+				.queryParam(PARAMETER_ASSORTMENT_LIST_TYPE, ASSORTMENT_LIST_TYPE)
 				.when()
 				.get(LISTING_PATH)
 				.then()
 				.statusCode(SC_OK)
 				.body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCTS_LISTING_PAGED_200_SCHEMA_JSON));
 
-		verify(productService, times(1)).getProductsListings(any(Pageable.class), any(String.class), any(String.class), any(String.class));
+		verify(productService, times(1)).getProductsListings(any(Pageable.class), anyString(), anyString(), anyString());
 	}
 
 	@Test
@@ -326,7 +337,7 @@ public class ProductControllerTest {
 
 	@Test
 	public void shouldGetProductsByBomIdForJson() {
-		when(productService.getProductsByBomId(any(Pageable.class), any(String.class))).thenReturn(ProductFactory.getProductList());
+		when(productService.getProductsByBomId(any(Pageable.class), anyString())).thenReturn(ProductFactory.getProductList());
 
 		given()
 				.accept(APPLICATION_JSON_VALUE)
@@ -420,11 +431,24 @@ public class ProductControllerTest {
 
 	@Test
 	public void searchShouldHandleOptionalParamRegex() {
-		when(productService.searchProductsByParamValueRegex(isNull(String.class), isNull(String.class), isNull(String.class), isNull(String.class), isNull(String.class), isNull(String.class), isNull(String.class), isNull(String.class),
-				 isNull(String.class), isNull(String.class), any(Pageable.class))).thenReturn(defaultProductList);
+		when(productService.searchProductsByParamValueRegex(anyString(), anyString(), anyString(), anyString(), anyString(), anyString(), anyString(), anyString(),
+				anyString(), anyString(), any(Pageable.class))).thenReturn(defaultProductList);
+
 
 		given()
 				.accept(APPLICATION_JSON_VALUE)
+				.queryParam(PARAMETER_PRODUCT_ID, PRODUCT_ID_REGEX)
+				.queryParam(PARAMETER_PRODUCT_DESCRIPTION, DESCRIPTION_REGEX)
+				.queryParam(PARAMETER_BARCODE, BARCODE_REGEX)
+				.queryParam(PARAMETER_BARCODE_TYPE, BARCODE_TYPE)
+				.queryParam(PARAMETER_STROKENUMBER, STROKE_REGEX)
+				.queryParam(PARAMETER_COLOUR_CODE, COLOUR_CODE_REGEX)
+				.queryParam(PARAMETER_PAGE_NO, PAGE_NO)
+				.queryParam(PARAMETER_ASSORTMENT_LIST_TYPE, ASSORTMENT_LIST_TYPE_REGEX)
+				.queryParam(PARAMETER_STATUS, STATUS_REGEX)
+				.queryParam(PARAMETER_UPDATED_FROM_DATE, UPDATED_FROM_DATE)
+				.queryParam(PARAMETER_UPDATED_TO_DATE, UPDATED_TO_DATE)
+				.queryParam(PARAMETER_PAGE_SIZE, PAGE_SIZE)
 				.when()
 				.get(SEARCH_PATH)
 				.then()
