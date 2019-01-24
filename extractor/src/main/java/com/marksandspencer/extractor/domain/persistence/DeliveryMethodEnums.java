@@ -3,16 +3,16 @@ package com.marksandspencer.extractor.domain.persistence;
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonValue;
+import com.marksandspencer.extractor.utils.EnumCustomConvertable;
+import com.marksandspencer.extractor.utils.EnumMapping;
 
-import java.util.HashMap;
-import java.util.Map;
 
 @JsonInclude(JsonInclude.Include.NON_EMPTY)
 public class DeliveryMethodEnums {
 
 	public static final String NOT_DEFINED = "NotDefined";
 
-	public enum DeliveryType {
+	public enum DeliveryType implements EnumCustomConvertable {
 		AMBIENT("Ambient"),
 		REPLENISHMENT2("Replenishment2"),
 		COLDCHAIN("ColdChain"),
@@ -31,14 +31,6 @@ public class DeliveryMethodEnums {
 
 		private String value;
 
-		private static final Map<String, DeliveryType> CONSTANTS = new HashMap<String, DeliveryType>(3);
-
-		static {
-			for (DeliveryType c : values()) {
-				CONSTANTS.put(c.value, c);
-			}
-		}
-
 		DeliveryType(final String value) {
 			this.value = value;
 		}
@@ -52,12 +44,7 @@ public class DeliveryMethodEnums {
 		 */
 		@JsonCreator
 		public static DeliveryType fromValue(final String value) {
-			final DeliveryType constant = CONSTANTS.get(value);
-			if (constant == null) {
-				throw new IllegalArgumentException(value);
-			} else {
-				return constant;
-			}
+			return EnumMapping.getEnum(DeliveryType.class, value);
 		}
 
 		@JsonValue
@@ -73,7 +60,7 @@ public class DeliveryMethodEnums {
 
 
 
-	public enum FutureDeliveryType {
+	public enum FutureDeliveryType implements EnumCustomConvertable {
 		AMBIENT("Ambient"),
 		REPLENISHMENT2("Replenishment2"),
 		COLDCHAIN("ColdChain"),
@@ -92,14 +79,6 @@ public class DeliveryMethodEnums {
 
 		private String value;
 
-		private static final Map<String, FutureDeliveryType> CONSTANTS = new HashMap<String, FutureDeliveryType>(3);
-
-		static {
-			for (FutureDeliveryType c : values()) {
-				CONSTANTS.put(c.value, c);
-			}
-		}
-
 		FutureDeliveryType(final String value) {
 			this.value = value;
 		}
@@ -113,12 +92,7 @@ public class DeliveryMethodEnums {
 		 */
 		@JsonCreator
 		public static FutureDeliveryType fromValue(final String value) {
-			final FutureDeliveryType constant = CONSTANTS.get(value);
-			if (constant == null) {
-				throw new IllegalArgumentException(value);
-			} else {
-				return constant;
-			}
+			return EnumMapping.getEnum(FutureDeliveryType.class, value);
 		}
 
 		@JsonValue

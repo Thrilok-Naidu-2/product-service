@@ -3,29 +3,21 @@ package com.marksandspencer.extractor.domain.persistence;
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonValue;
+import com.marksandspencer.extractor.utils.EnumCustomConvertable;
+import com.marksandspencer.extractor.utils.EnumMapping;
 
-import java.util.HashMap;
-import java.util.Map;
 
 @JsonInclude(JsonInclude.Include.NON_EMPTY)
 public class ProductEnums {
 
 	public static final String NOT_DEFINED = "NotDefined";
 
-	public enum TextDescType {
+	public enum TextDescType implements EnumCustomConvertable {
 		TILL("TILL"),
 		LONG("LONG"),
 		NOT_DEFINED(ProductEnums.NOT_DEFINED);
 
 		private String value;
-
-		private static final Map<String, TextDescType> CONSTANTS = new HashMap<String, TextDescType>(3);
-
-		static {
-			for (TextDescType c : values()) {
-				CONSTANTS.put(c.value, c);
-			}
-		}
 
 		TextDescType(final String value) {
 			this.value = value;
@@ -40,12 +32,7 @@ public class ProductEnums {
 		 */
 		@JsonCreator
 		public static TextDescType fromValue(final String value) {
-			final TextDescType constant = CONSTANTS.get(value);
-			if (constant == null) {
-				throw new IllegalArgumentException(value);
-			} else {
-				return constant;
-			}
+			return EnumMapping.getEnum(TextDescType.class, value);
 		}
 
 		@JsonValue
@@ -59,18 +46,10 @@ public class ProductEnums {
 		}
 	}
 
-	public enum BaseTradeItemFormat {
+	public enum BaseTradeItemFormat implements EnumCustomConvertable {
 		EA("EA"), KGM("KGM"), UNKNOWN(""), NOT_DEFINED(ProductEnums.NOT_DEFINED), LTR("LTR");
 
 		private String value;
-
-		private static final Map<String, BaseTradeItemFormat> CONSTANTS = new HashMap<String, BaseTradeItemFormat>(4);
-
-		static {
-			for (BaseTradeItemFormat c : values()) {
-				CONSTANTS.put(c.value, c);
-			}
-		}
 
 		BaseTradeItemFormat(final String value) {
 			this.value = value;
@@ -85,12 +64,7 @@ public class ProductEnums {
 		 */
 		@JsonCreator
 		public static BaseTradeItemFormat fromValue(final String value) {
-			final BaseTradeItemFormat constant = CONSTANTS.get(value);
-			if (constant == null) {
-				throw new IllegalArgumentException(value);
-			} else {
-				return constant;
-			}
+			return EnumMapping.getEnum(BaseTradeItemFormat.class, value);
 		}
 
 		@JsonValue
@@ -104,7 +78,7 @@ public class ProductEnums {
 		}
 	}
 
-	public enum ProductCategory {
+	public enum ProductCategory implements EnumCustomConvertable {
 		SINGLE_ART("SingleArticle"),
 		SALES_SET("SalesSet"),
 		VARIANT_ART("VariantArticle"),
@@ -112,14 +86,6 @@ public class ProductEnums {
 		NOT_DEFINED(ProductEnums.NOT_DEFINED);
 
 		private String value;
-
-		private static final Map<String, ProductCategory> CONSTANTS = new HashMap<String, ProductCategory>(4);
-
-		static {
-			for (ProductCategory c : values()) {
-				CONSTANTS.put(c.value, c);
-			}
-		}
 
 		ProductCategory(final String value) {
 			this.value = value;
@@ -134,12 +100,7 @@ public class ProductEnums {
 		 */
 		@JsonCreator
 		public static ProductCategory fromValue(final String value) {
-			final ProductCategory constant = CONSTANTS.get(value);
-			if (constant == null) {
-				throw new IllegalArgumentException(value);
-			} else {
-				return constant;
-			}
+			return EnumMapping.getEnum(ProductCategory.class, value);
 		}
 
 		@JsonValue
@@ -153,7 +114,7 @@ public class ProductEnums {
 		}
 	}
 
-	public enum PeriodIndicatorEnum {
+	public enum PeriodIndicatorEnum implements EnumCustomConvertable {
 		H("Hour"),
 		D("Day"),
 		W("Week"),
@@ -162,14 +123,6 @@ public class ProductEnums {
 		NOT_DEFINED(ProductEnums.NOT_DEFINED);
 
 		private String value;
-
-		private static final Map<String, PeriodIndicatorEnum> CONSTANTS = new HashMap<String, PeriodIndicatorEnum>(4);
-
-		static {
-			for (PeriodIndicatorEnum c : values()) {
-				CONSTANTS.put(c.value, c);
-			}
-		}
 
 		PeriodIndicatorEnum(final String value) {
 			this.value = value;
@@ -184,12 +137,7 @@ public class ProductEnums {
 		 */
 		@JsonCreator
 		public static PeriodIndicatorEnum fromValue(final String value) {
-			final PeriodIndicatorEnum constant = CONSTANTS.get(value);
-			if (constant == null) {
-				throw new IllegalArgumentException(value);
-			} else {
-				return constant;
-			}
+			return EnumMapping.getEnum(PeriodIndicatorEnum.class, value);
 		}
 
 		@JsonValue
@@ -203,7 +151,7 @@ public class ProductEnums {
 		}
 	}
 
-	public enum BarcodeType {
+	public enum BarcodeType implements EnumCustomConvertable {
 		UPC("UPC"),
 		EAN13("EAN13"),
 		EAN8("EAN8"),
@@ -211,14 +159,6 @@ public class ProductEnums {
 		UPCA("UPCA");
 
 		private String value;
-
-		private static final Map<String, BarcodeType> CONSTANTS = new HashMap<String, BarcodeType>(5);
-
-		static {
-			for (BarcodeType c : values()) {
-				CONSTANTS.put(c.value, c);
-			}
-		}
 
 		BarcodeType(final String value) {
 			this.value = value;
@@ -233,12 +173,7 @@ public class ProductEnums {
 		 */
 		@JsonCreator
 		public static BarcodeType fromValue(final String value) {
-			final BarcodeType constant = CONSTANTS.get(value);
-			if (constant == null) {
-				throw new IllegalArgumentException(value);
-			} else {
-				return constant;
-			}
+			return EnumMapping.getEnum(BarcodeType.class, value);
 		}
 
 		@Override
@@ -252,7 +187,7 @@ public class ProductEnums {
 		}
 	}
 
-	public enum SeasonCode {
+	public enum SeasonCode implements EnumCustomConvertable {
 		SP("Spring"),
 		SU("Summer"),
 		AU("Autumn"),
@@ -260,14 +195,6 @@ public class ProductEnums {
 		NOT_DEFINED(ProductEnums.NOT_DEFINED);
 
 		private String value;
-
-		private static final Map<String, SeasonCode> CONSTANTS = new HashMap<String, SeasonCode>(5);
-
-		static {
-			for (SeasonCode c : values()) {
-				CONSTANTS.put(c.value, c);
-			}
-		}
 
 		SeasonCode(final String value) {
 			this.value = value;
@@ -282,12 +209,7 @@ public class ProductEnums {
 		 */
 		@JsonCreator
 		public static SeasonCode fromValue(final String value) {
-			final SeasonCode constant = CONSTANTS.get(value);
-			if (constant == null) {
-				throw new IllegalArgumentException(value);
-			} else {
-				return constant;
-			}
+			return EnumMapping.getEnum(SeasonCode.class, value);
 		}
 
 		@Override
@@ -301,7 +223,7 @@ public class ProductEnums {
 		}
 	}
 
-	public enum ProductType {
+	public enum ProductType implements EnumCustomConvertable {
 		FASHION("Fashion"),
 		HARD_GOODS("HardGoods"),
 		GIFT_CARDS("GiftCards"),
@@ -337,14 +259,6 @@ public class ProductEnums {
 
 		private String value;
 
-		private static final Map<String, ProductType> CONSTANTS = new HashMap<String, ProductType>();
-
-		static {
-			for (ProductType c : values()) {
-				CONSTANTS.put(c.value, c);
-			}
-		}
-
 		ProductType(final String value) {
 			this.value = value;
 		}
@@ -358,12 +272,7 @@ public class ProductEnums {
 		 */
 		@JsonCreator
 		public static ProductType fromValue(final String value) {
-			final ProductType constant = CONSTANTS.get(value);
-			if (constant == null) {
-				throw new IllegalArgumentException(value);
-			} else {
-				return constant;
-			}
+			return EnumMapping.getEnum(ProductType.class, value);
 		}
 
 		@Override
@@ -377,21 +286,13 @@ public class ProductEnums {
 		}
 	}
 
-	public enum AssortmentListType {
+	public enum AssortmentListType implements EnumCustomConvertable {
 		C_AND_H("ClothingAndHome"),
 		FOODS("Foods"),
 		OUTLET("Outlet"),
 		NOT_DEFINED(ProductEnums.NOT_DEFINED);
 
 		private String value;
-
-		private static final Map<String, AssortmentListType> CONSTANTS = new HashMap<String, AssortmentListType>(4);
-
-		static {
-			for (AssortmentListType c : values()) {
-				CONSTANTS.put(c.value, c);
-			}
-		}
 
 		AssortmentListType(final String value) {
 			this.value = value;
@@ -406,12 +307,7 @@ public class ProductEnums {
 		 */
 		@JsonCreator
 		public static AssortmentListType fromValue(final String value) {
-			final AssortmentListType constant = CONSTANTS.get(value);
-			if (constant == null) {
-				throw new IllegalArgumentException(value);
-			} else {
-				return constant;
-			}
+			return EnumMapping.getEnum(AssortmentListType.class, value);
 		}
 
 		@Override
@@ -425,21 +321,13 @@ public class ProductEnums {
 		}
 	}
 
-	public enum DemandPlanningStatus {
+	public enum DemandPlanningStatus implements EnumCustomConvertable {
 		ACTIVE("Active"),
 		INACTIVE("Inactive"),
 		NOT_PLANNED("NotPlanned"),
 		NOT_DEFINED(ProductEnums.NOT_DEFINED);
 
 		private String value;
-
-		private static final Map<String, DemandPlanningStatus> CONSTANTS = new HashMap<String, DemandPlanningStatus>(4);
-
-		static {
-			for (DemandPlanningStatus c : values()) {
-				CONSTANTS.put(c.value, c);
-			}
-		}
 
 		DemandPlanningStatus(final String value) {
 			this.value = value;
@@ -454,12 +342,7 @@ public class ProductEnums {
 		 */
 		@JsonCreator
 		public static DemandPlanningStatus fromValue(final String value) {
-			final DemandPlanningStatus constant = CONSTANTS.get(value);
-			if (constant == null) {
-				throw new IllegalArgumentException(value);
-			} else {
-				return constant;
-			}
+			return EnumMapping.getEnum(DemandPlanningStatus.class, value);
 		}
 
 		@Override
@@ -473,7 +356,7 @@ public class ProductEnums {
 		}
 	}
 
-	public enum CatchweightType {
+	public enum CatchweightType implements EnumCustomConvertable {
 		CATCHWEIGHT("Catchweight"),
 		LOOSE_ITEM("LooseItem"),
 		LOOSE_WEIGHED("LooseWeighed"),
@@ -481,14 +364,6 @@ public class ProductEnums {
 		NOT_DEFINED("NotDefined");
 
 		private String value;
-
-		private static final Map<String, CatchweightType> CONSTANTS = new HashMap<String, CatchweightType>();
-
-		static {
-			for (CatchweightType c : values()) {
-				CONSTANTS.put(c.value, c);
-			}
-		}
 
 		CatchweightType(final String value) {
 			this.value = value;
@@ -503,12 +378,7 @@ public class ProductEnums {
 		 */
 		@JsonCreator
 		public static CatchweightType fromValue(final String value) {
-			final CatchweightType constant = CONSTANTS.get(value);
-			if (constant == null) {
-				throw new IllegalArgumentException(value);
-			} else {
-				return constant;
-			}
+			return EnumMapping.getEnum(CatchweightType.class, value);
 		}
 
 		@Override
@@ -522,19 +392,11 @@ public class ProductEnums {
 		}
 	}
 
-	public enum ColourChart {
+	public enum ColourChart implements EnumCustomConvertable {
 		MANDS("MandS"),
 		NOT_DEFINED(ProductEnums.NOT_DEFINED);
 
 		private String value;
-
-		private static final Map<String, ColourChart> CONSTANTS = new HashMap<String, ColourChart>(2);
-
-		static {
-			for (ColourChart c : values()) {
-				CONSTANTS.put(c.value, c);
-			}
-		}
 
 		ColourChart(final String value) {
 			this.value = value;
@@ -549,12 +411,7 @@ public class ProductEnums {
 		 */
 		@JsonCreator
 		public static ColourChart fromValue(final String value) {
-			final ColourChart constant = CONSTANTS.get(value);
-			if (constant == null) {
-				throw new IllegalArgumentException(value);
-			} else {
-				return constant;
-			}
+			return EnumMapping.getEnum(ColourChart.class, value);
 		}
 
 		@JsonValue
@@ -568,7 +425,7 @@ public class ProductEnums {
 		}
 	}
 
-	public enum BoxedHanging {
+	public enum BoxedHanging implements EnumCustomConvertable {
 		BOXED("Boxed"),
 		HANGING("Hanging"),
 		FREIGHT_BOX_STANDARD_HANGING("FreightBoxStandardHanging"),
@@ -577,14 +434,6 @@ public class ProductEnums {
 		NOT_DEFINED(ProductEnums.NOT_DEFINED);
 
 		private String value;
-
-		private static final Map<String, BoxedHanging> CONSTANTS = new HashMap<String, BoxedHanging>();
-
-		static {
-			for (BoxedHanging c : values()) {
-				CONSTANTS.put(c.value, c);
-			}
-		}
 
 		BoxedHanging(final String value) {
 			this.value = value;
@@ -599,12 +448,7 @@ public class ProductEnums {
 		 */
 		@JsonCreator
 		public static BoxedHanging fromValue(final String value) {
-			final BoxedHanging constant = CONSTANTS.get(value);
-			if (constant == null) {
-				throw new IllegalArgumentException(value);
-			} else {
-				return constant;
-			}
+			return EnumMapping.getEnum(BoxedHanging.class, value);
 		}
 
 		@JsonValue

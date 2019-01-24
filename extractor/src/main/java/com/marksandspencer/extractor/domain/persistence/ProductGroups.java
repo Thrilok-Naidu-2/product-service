@@ -4,12 +4,13 @@ import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonValue;
+import com.marksandspencer.extractor.utils.EnumCustomConvertable;
+import com.marksandspencer.extractor.utils.EnumMapping;
 import com.marksandspencer.utils.logging.LoggingConstants;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 
-import java.util.HashMap;
-import java.util.Map;
+
 
 /**
  * Class for the ProductGroups object which is a new view that holds attributes for groups.
@@ -79,7 +80,7 @@ public class ProductGroups {
     }
 
     @JsonInclude(content = JsonInclude.Include.NON_DEFAULT, value = JsonInclude.Include.NON_DEFAULT)
-    public enum OrderType {
+    public enum OrderType implements EnumCustomConvertable {
         NORMAL("Normal"),
         DEPOSIT_PAID("DepositPaid"),
         PERSONALISED_CAKE("PersonalizedCake"),
@@ -92,14 +93,6 @@ public class ProductGroups {
         NOT_DEFINED(LoggingConstants.STRING_NOT_DEFINED);
 
         private String value;
-
-        private static final Map<String, OrderType> CONSTANTS = new HashMap<String, OrderType>();
-
-        static {
-            for (OrderType c : values()) {
-                CONSTANTS.put(c.value, c);
-            }
-        }
 
         OrderType(final String value) {
             this.value = value;
@@ -114,12 +107,7 @@ public class ProductGroups {
          */
         @JsonCreator
         public static OrderType fromValue(final String value) {
-            final OrderType constant = CONSTANTS.get(value);
-            if (constant == null) {
-                throw new IllegalArgumentException(value);
-            } else {
-                return constant;
-            }
+            return EnumMapping.getEnum(OrderType.class, value);
         }
 
         @Override

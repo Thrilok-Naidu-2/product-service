@@ -3,13 +3,14 @@ package com.marksandspencer.extractor.enums;
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonValue;
+import com.marksandspencer.extractor.utils.EnumCustomConvertable;
 import com.marksandspencer.utils.logging.LoggingConstants;
 
 import java.util.HashMap;
 import java.util.Map;
 
 @JsonInclude(JsonInclude.Include.NON_EMPTY)
-public enum BomUnitQuantityEnum {
+public enum BomUnitQuantityEnum implements EnumCustomConvertable {
 
 	P1("P1"),
 	EA("EA"),
