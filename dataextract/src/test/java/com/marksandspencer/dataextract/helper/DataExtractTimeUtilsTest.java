@@ -1,6 +1,6 @@
 package com.marksandspencer.dataextract.helper;
 
-import com.marksandspencer.dataextract.configuration.ProcessingConfig;
+import com.marksandspencer.dataextract.configuration.CommonProcessingConfig;
 import org.junit.Before;
 import org.junit.Test;
 import org.junit.runner.RunWith;
@@ -24,7 +24,7 @@ public class DataExtractTimeUtilsTest {
     public static final int TIME_TO_CREATE_SEC = 75;
 
     @Mock
-    ProcessingConfig processingConfig;
+    CommonProcessingConfig processingConfig;
 
     @InjectMocks
     private DataExtractTimeUtils dataExtractTimeUtils;

@@ -11,6 +11,7 @@ import java.time.Instant;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 
+
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.IN_PROGRESS;
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.STARTED;
 
@@ -35,22 +36,22 @@ public class DataExtractStatusHelper {
 		this.processingConfig = processingConfig;
 	}
 
-	/*public DataExtractStatus getDataExtractStatus() {
-		return dataExtractStatusRepository.findByExtractName(extractName);
-	}*/
-
-/*	public DataExtractStatus setExtractionStatus(ExtractStatus status, final String transactionId) {
-		DataExtractStatus dataExtractStatus = getDataExtractStatus();
-		if (dataExtractStatus == null) {
-			dataExtractStatus = new DataExtractStatus(dataExtractStatus.getExtractName(), null, null, null, null, transactionId );
-		}
-		dataExtractStatus.setExtractStatus(status);
-		dataExtractStatus.setExtractTime(dataExtractTimeUtils.getCurrentTime());
-
-		dataExtractStatusRepository.save(dataExtractStatus);
-
-		return dataExtractStatus;
-	}*/
+//	public DataExtractStatus getDataExtractStatus() {
+//		return dataExtractStatusRepository.findByExtractName(extractName);
+//	}
+//
+//	public DataExtractStatus setExtractionStatus(ExtractStatus status, final String transactionId) {
+//		DataExtractStatus dataExtractStatus = getDataExtractStatus();
+//		if (dataExtractStatus == null) {
+//			dataExtractStatus = new DataExtractStatus(dataExtractStatus.getExtractName(), null, null, null, null, transactionId );
+//		}
+//		dataExtractStatus.setExtractStatus(status);
+//		dataExtractStatus.setExtractTime(dataExtractTimeUtils.getCurrentTime());
+//
+//		dataExtractStatusRepository.save(dataExtractStatus);
+//
+//		return dataExtractStatus;
+//	}
 
 	public boolean isDataExtractionRunning(DataExtractStatus dataExtractStatus) {
 		return dataExtractStatus != null && (STARTED == dataExtractStatus.getExtractStatus() || IN_PROGRESS == dataExtractStatus.getExtractStatus());

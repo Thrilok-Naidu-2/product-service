@@ -1,29 +1,20 @@
 package com.marksandspencer.dataextract;
 
-import com.marksandspencer.dataextract.configuration.BomExtractConfig;
+
 
 import com.marksandspencer.dataextract.configuration.CommonProcessingConfig;
-import com.marksandspencer.dataextract.configuration.DataExtractBlobContext;
 import com.marksandspencer.dataextract.configuration.ProcessingConfig;
 import com.marksandspencer.dataextract.domain.Product;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.beans.factory.annotation.Qualifier;
+
 
 import java.util.Collection;
 
 public class CandhExtractAcceptanceTest extends AbstractProductExtractAcceptanceTest {
 
-    private static final String EXTRACT_NAME = BomExtractConfig.EXTRACT_STATUS_RECORD_NAME;
+    private static final String EXTRACT_NAME = "candhproduct";
 
     private static final String DATA_EXTRACT_PATH = "/api/products/v1/dataextract/candh";
-
-    @Autowired
-    @Qualifier("candhExtractBlobContext")
-    private DataExtractBlobContext blobContext;
-
-    @Autowired
-    @Qualifier("candhExtractZippedBlobContext")
-    private DataExtractBlobContext zippedBlobContext;
 
     @Autowired
     private CommonProcessingConfig processingConfig;
@@ -36,21 +27,6 @@ public class CandhExtractAcceptanceTest extends AbstractProductExtractAcceptance
     @Override
     protected String getRequestPath() {
         return DATA_EXTRACT_PATH;
-    }
-
-    @Override
-    protected DataExtractBlobContext getBlobContext() {
-        return blobContext;
-    }
-
-    @Override
-    protected DataExtractBlobContext getZippedBlobContext() {
-        return zippedBlobContext;
-    }
-
-    @Override
-    protected ProcessingConfig getProcessingConfig() {
-        return null;
     }
 
     @Override

@@ -1,8 +1,8 @@
 package com.marksandspencer.dataextract;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.marksandspencer.dataextract.configuration.DataExtractBlobContext;
-import com.marksandspencer.dataextract.configuration.ProcessingConfig;
+import com.marksandspencer.dataextract.configuration.CommonProcessingConfig;
+import com.marksandspencer.dataextract.configuration.DatabaseConfig;
 import com.marksandspencer.dataextract.configuration.ProductConfig;
 import com.marksandspencer.dataextract.configuration.UserConfig;
 import com.marksandspencer.dataextract.domain.Product;
@@ -17,11 +17,11 @@ import io.restassured.module.jsv.JsonSchemaValidator;
 import io.restassured.parsing.Parser;
 import io.restassured.response.Response;
 import io.restassured.response.ValidatableResponse;
-import org.junit.After;
 import org.junit.Before;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.context.embedded.LocalServerPort;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.ActiveProfiles;
@@ -48,7 +48,6 @@ import static io.restassured.RestAssured.when;
 import static java.time.temporal.ChronoUnit.HOURS;
 import static java.util.Arrays.asList;
 import static org.hamcrest.CoreMatchers.is;
-import static org.hamcrest.Matchers.startsWith;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertThat;
 import static org.junit.Assert.assertTrue;
@@ -58,10 +57,13 @@ import static org.springframework.boot.test.context.SpringBootTest.WebEnvironmen
 @RunWith(SpringRunner.class)
 @SpringBootTest(webEnvironment = RANDOM_PORT)
 @TestPropertySource(properties = {"security.basic.enabled = false"})
-@ActiveProfiles("acceptancetest")
+@ActiveProfiles("integrationtest")
 public abstract class AbstractProductBomExtractAcceptanceTest {
 
     public static final String USAGE_MESSAGE = "The current test is designed to be run against an empty collection. Use in memory mongo OR a dedicated db instance with empty collection OR refactor the test.";
+
+    @Value("${spring.profiles.active}")
+    private String profile;
 
     private static final int HTTP_CODE_OK = 200;
 
@@ -87,11 +89,19 @@ public abstract class AbstractProductBomExtractAcceptanceTest {
 
     protected static final String EXPIRY_TIME_FIELD = "expires";
 
+    private static final String blobName = "bomproduct.json";
+
+    private static final String zippedBlobName = "bomproduct.json.gz";
+
     protected static final String EXTRACT_PRODUCT_BOM_CONTENT_SCHEMA_JSON = "contract/raml/responses/products-extract-boms.schema.json";
 
     protected static final String IN_PROGRESS_RESPONSE_SCHEMA_JSON = "contract/raml/responses/get-dataextract-inprogress-response.schema.json";
 
     protected static final String COMPLETED_RESPONSE_SCHEMA_JSON = "contract/raml/responses/get-dataextract-completed-response.schema.json";
+
+    private String baseUrl = "http://localhost:";
+
+    protected abstract String getDataExtractPath();
 
     @LocalServerPort
     protected int port;
@@ -112,11 +122,11 @@ public abstract class AbstractProductBomExtractAcceptanceTest {
 
     protected abstract String getRequestPath();
 
-    protected abstract DataExtractBlobContext getBlobContext();
+    @Autowired
+    DatabaseConfig databaseConfig;
 
-    protected abstract DataExtractBlobContext getZippedBlobContext();
-
-    protected abstract ProcessingConfig getProcessingConfig();
+    @Autowired
+    protected CommonProcessingConfig processingConfig;
 
 
     @Before
@@ -126,19 +136,22 @@ public abstract class AbstractProductBomExtractAcceptanceTest {
         buildTestFixture();
     }
 
-    @After
+/*    @After
     public void teardown() {
         clearUpTestFixure();
-    }
+    }*/
 
     @Test
     public void shouldStartExtractionWhenFirstExtract() {
+        System.out.println("profile: " + profile);
+        System.out.println(databaseConfig.getCollectionName());
         givenFirstExtract();
 
         sendExtractRequestAndAssertStartedResponse();
 
         //Not to affect the subsequent tests
         waitForCompletion();
+
     }
 
     @Test
@@ -158,11 +171,8 @@ public abstract class AbstractProductBomExtractAcceptanceTest {
                 .then()
                         .statusCode(HTTP_CODE_ACCEPTED)
                         .body(JsonSchemaValidator.matchesJsonSchemaInClasspath(IN_PROGRESS_RESPONSE_SCHEMA_JSON))
-                        .body(STATUS_FIELD, is(STARTED.name()))
-                        .body(RESOURCE_URL_FIELD, startsWith(getResourceUrlHead()))
-                        .body(ZIPPED_RESOURCE_URL_FIELD, startsWith(getZippedResourceUrlHead()));
+                        .body(STATUS_FIELD, is(STARTED.name()));
 
-        assertStartAndExpectedTime(body);
     }
 
     @Test
@@ -179,9 +189,7 @@ public abstract class AbstractProductBomExtractAcceptanceTest {
                 .then()
                         .statusCode(HTTP_CODE_ACCEPTED)
                         .body(JsonSchemaValidator.matchesJsonSchemaInClasspath(IN_PROGRESS_RESPONSE_SCHEMA_JSON))
-                        .body(STATUS_FIELD, is(ExtractStatus.IN_PROGRESS.name()))
-                        .body(RESOURCE_URL_FIELD, startsWith(getResourceUrlHead()))
-                        .body(ZIPPED_RESOURCE_URL_FIELD, startsWith(getZippedResourceUrlHead()));
+                        .body(STATUS_FIELD, is(ExtractStatus.STARTED.name()));
 
         assertStartAndExpectedTime(body);
     }
@@ -284,9 +292,7 @@ public abstract class AbstractProductBomExtractAcceptanceTest {
                 .then()
                         .statusCode(HTTP_CODE_CREATED)
                         .body(JsonSchemaValidator.matchesJsonSchemaInClasspath(COMPLETED_RESPONSE_SCHEMA_JSON))
-                        .body(STATUS_FIELD, is(COMPLETED.name()))
-                        .body(RESOURCE_URL_FIELD, startsWith(getResourceUrlHead()))
-                        .body(ZIPPED_RESOURCE_URL_FIELD, startsWith(getZippedResourceUrlHead()));
+                        .body(STATUS_FIELD, is(COMPLETED.name()));
 
         assertCreatedAndExpiryTime(completedMessage);
 
@@ -299,6 +305,7 @@ public abstract class AbstractProductBomExtractAcceptanceTest {
     }
 
     private void assertEmptyCollection() {
+        System.out.println(databaseConfig.getCollectionName());
         long numOfProductsBeforeTest = productRepository.count();
         assertThat(USAGE_MESSAGE, numOfProductsBeforeTest, is(0L));
     }
@@ -328,7 +335,7 @@ public abstract class AbstractProductBomExtractAcceptanceTest {
     }
 
     private String getPath() {
-        return productConfig.getEndpoint() + ":" + port + getRequestPath();
+        return baseUrl + port + getDataExtractPath();
     }
 
     private String getSasUri(ValidatableResponse body) throws UnsupportedEncodingException {
@@ -350,14 +357,17 @@ public abstract class AbstractProductBomExtractAcceptanceTest {
     private void givenExtractExpired() {
         ensureStatusEmpty();
 
-        DataExtractStatus dataExtractStatus  = new DataExtractStatus(getExtractName(), getTimeOutsideInterval(), COMPLETED,  null , null);
+        DataExtractStatus dataExtractStatus  = new DataExtractStatus(getExtractName(), getTimeOutsideInterval(), COMPLETED,  null , null, null);
         dataExtractStatusRepository.save(dataExtractStatus);
     }
 
     private void givenExtractStarted() {
         ensureStatusEmpty();
 
-        DataExtractStatus dataExtractStatus  = new DataExtractStatus(getExtractName(), getCurrentTime(), STARTED, null, null);
+        DataExtractStatus dataExtractStatus  = new DataExtractStatus(getExtractName(), getCurrentTime(), STARTED, null, null, null);
+        dataExtractStatus.setBlobName(blobName);
+        dataExtractStatus.setZippedBlobName(zippedBlobName);
+        dataExtractStatusRepository.save(dataExtractStatus);
         dataExtractStatusRepository.save(dataExtractStatus);
     }
 
@@ -369,7 +379,7 @@ public abstract class AbstractProductBomExtractAcceptanceTest {
     }
 
     private Instant getTimeOutsideInterval() {
-        return Instant.now().minus(getProcessingConfig().getExtractInterval() + 3, HOURS);
+        return Instant.now().minus(processingConfig.getExtractInterval() + 3, HOURS);
     }
 
     private Instant getCurrentTime() {
@@ -380,7 +390,7 @@ public abstract class AbstractProductBomExtractAcceptanceTest {
 
     private void waitForCompletion() {
         Instant start = getCurrentTime();
-        int waitingTimeInsSec =  getProcessingConfig().getEstimatedTimeToCreateInSec() * 3;
+        int waitingTimeInsSec = processingConfig.getEstimatedTimeToCreateInSec() * 1;
         Instant expired = start.plus(waitingTimeInsSec, ChronoUnit.SECONDS);
 
         while (expired.isAfter(getCurrentTime())) {
@@ -409,7 +419,7 @@ public abstract class AbstractProductBomExtractAcceptanceTest {
         Instant startedAt = Instant.parse(started);
         Instant expectedAt = Instant.parse(expected);
 
-        assertEquals(getProcessingConfig().getEstimatedTimeToCreateInSec(), ChronoUnit.SECONDS.between(startedAt, expectedAt));
+        assertEquals(processingConfig.getEstimatedTimeToCreateInSec(), ChronoUnit.SECONDS.between(startedAt, expectedAt));
     }
 
     private void assertCreatedAndExpiryTime(ValidatableResponse body) {
@@ -419,15 +429,7 @@ public abstract class AbstractProductBomExtractAcceptanceTest {
         Instant createdAt = Instant.parse(created);
         Instant expiresAt = Instant.parse(expires);
 
-        assertEquals(getProcessingConfig().getExtractInterval(), ChronoUnit.HOURS.between(createdAt, expiresAt));
-    }
-
-    private String getResourceUrlHead() {
-        return RESOURCE_URL_HEAD + "/" + getBlobContext().getContainerName() + "/" + getBlobContext().getBlobName();
-    }
-
-    private String getZippedResourceUrlHead() {
-        return RESOURCE_URL_HEAD + "/" + getZippedBlobContext().getContainerName() + "/" + getZippedBlobContext().getBlobName();
+        assertEquals(processingConfig.getExtractInterval(), ChronoUnit.HOURS.between(createdAt, expiresAt));
     }
 
     private List<ProductWithBom> expectedProductsBom() {

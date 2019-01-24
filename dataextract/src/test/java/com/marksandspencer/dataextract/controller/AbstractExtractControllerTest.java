@@ -7,6 +7,7 @@ import com.marksandspencer.dataextract.domain.response.DataExtractResponse;
 import com.marksandspencer.dataextract.domain.response.ErrorResponse;
 import com.marksandspencer.dataextract.domain.response.OngoingResponse;
 import com.marksandspencer.dataextract.domain.status.DataExtractStatus;
+import com.marksandspencer.dataextract.helper.ProductRequestBuilder;
 import com.marksandspencer.dataextract.service.DataExtractService;
 import org.junit.Before;
 import org.junit.Test;
@@ -47,7 +48,7 @@ public abstract class AbstractExtractControllerTest {
 
 	protected static final String TEST_EXCEPTION_MESSAGE = "TestException";
 
-	protected static final OngoingResponse DUMMY_RESPONSE = new OngoingResponse(STARTED, SAS_TEST_URL, SAS_TEST_ZIP_URL, CURRENT_TIME, EXPECTED_AT);
+	protected static final OngoingResponse DUMMY_RESPONSE = new OngoingResponse(STARTED, SAS_TEST_URL, SAS_TEST_ZIP_URL, CURRENT_TIME, EXPECTED_AT, null);
 
 	protected static final ErrorResponse ERROR_RESPONSE = new ErrorResponse(TEST_EXCEPTION_MESSAGE);
 
@@ -65,6 +66,9 @@ public abstract class AbstractExtractControllerTest {
 	@Mock
 	private ProductRequest productRequest;
 
+	@Mock
+	private ProductRequestBuilder productRequestBuilder;
+
 	protected abstract AbstractExtractController getController();
 
 	protected abstract String getPath();
@@ -72,10 +76,15 @@ public abstract class AbstractExtractControllerTest {
 	@Before
 	public void setup() {
 		mockMvc = MockMvcBuilders.standaloneSetup(getController()).build();
+
+		dataExtractStatus = new DataExtractStatus( null , null , null , null, null, null);
+		productRequest = new ProductRequest();
 	}
 
 	@Test
 	public void shouldReturnResponseBasedOnStatus() throws Exception {
+
+		buildPriceRequest();
 		when(dataExtractService.extractData(productRequest)).thenReturn(dataExtractStatus);
 		when(responseBuilder.createResponse(dataExtractStatus)).thenReturn(DUMMY_RESPONSE);
 		when(responseBuilder.selectStatusCode(dataExtractStatus)).thenReturn(ANY_STATUS_CODE);
@@ -108,4 +117,11 @@ public abstract class AbstractExtractControllerTest {
 		return new ObjectMapper().writeValueAsString(response);
 	}
 
+	private void buildPriceRequest() {
+
+		when(productRequestBuilder.extractQueryName(anyString())).thenReturn(productRequestBuilder);
+
+		when(productRequestBuilder.url(anyString())).thenReturn(productRequestBuilder);
+		when(productRequestBuilder.build()).thenReturn(productRequest);
+	}
 }

@@ -7,12 +7,9 @@ import org.apache.commons.lang3.StringUtils;
 
 import static com.marksandspencer.dataextract.domain.ProductDataExtractConstants.EXTRACT_STATUS_BOM_RECORD_NAME;
 import static com.marksandspencer.dataextract.domain.ProductDataExtractConstants.EXTRACT_STATUS_CANDH_RECORD_NAME;
+import static com.marksandspencer.dataextract.domain.ProductDataExtractConstants.EXTRACT_STATUS_DELETED_RECORD_NAME;
 import static com.marksandspencer.dataextract.domain.ProductDataExtractConstants.EXTRACT_STATUS_FOOD_RECORD_NAME;
 import static com.marksandspencer.dataextract.domain.ProductDataExtractConstants.EXTRACT_STATUS_FULL_RECORD_NAME;
-import static com.marksandspencer.dataextract.domain.ProductDataExtractConstants.GET_PRODUCTS_CANDH;
-import static com.marksandspencer.dataextract.domain.ProductDataExtractConstants.GET_PRODUCT_BOM;
-import static com.marksandspencer.dataextract.domain.ProductDataExtractConstants.GET_PRODUCT_FOOD;
-import static com.marksandspencer.dataextract.domain.ProductDataExtractConstants.GET_PRODUCT_FULL;
 
 public class ProductRequestBuilder {
 
@@ -74,6 +71,8 @@ public class ProductRequestBuilder {
             dbQuery = productQueryHelper.getQueryForCandhExtract();
         } else if (StringUtils.equalsIgnoreCase(extractQueryName, EXTRACT_STATUS_FULL_RECORD_NAME)) {
             dbQuery = productQueryHelper.getQueryForFullExtract();
+        } else  if (StringUtils.equalsIgnoreCase(extractQueryName, EXTRACT_STATUS_DELETED_RECORD_NAME)) {
+            dbQuery = productQueryHelper.getQueryForProductDeleteExtract();
         }
         return dbQuery;
     }

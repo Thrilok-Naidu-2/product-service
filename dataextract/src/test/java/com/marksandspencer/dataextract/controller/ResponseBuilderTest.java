@@ -7,6 +7,7 @@ import com.marksandspencer.dataextract.domain.response.ErrorResponse;
 import com.marksandspencer.dataextract.domain.response.OngoingResponse;
 import com.marksandspencer.dataextract.domain.status.DataExtractStatus;
 import com.marksandspencer.dataextract.domain.status.ExtractStatus;
+import com.marksandspencer.dataextract.helper.BlobManagerHelper;
 import com.marksandspencer.dataextract.helper.DataExtractTimeUtils;
 import org.apache.commons.lang3.NotImplementedException;
 import org.junit.Before;
@@ -50,6 +51,10 @@ public class ResponseBuilderTest {
 
     private static final String ERROR_MESSAGE = "error message";
 
+    private static final String BLOB_URL = "https://blobtesturl";
+
+    private static final String ZIPPED_BLOB_URL = "https://zippedtestzippedurl";
+
     @Mock
     DataExtractStatus dataExtractStatus;
 
@@ -64,10 +69,14 @@ public class ResponseBuilderTest {
 
     private ResponseBuilder responseBuilder;
 
+    @Mock
+    private BlobManagerHelper blobManagerHelper;
+
+
     // Had to set constructor here so the correct blobmanagers are initialised
     @Before
     public void setup() {
-        responseBuilder = new ResponseBuilder(dataExtractTimeUtils, jsonBlobManager, zipBlobManager);
+        responseBuilder = new ResponseBuilder(dataExtractTimeUtils, jsonBlobManager, zipBlobManager, blobManagerHelper);
     }
 
     @Test
@@ -81,35 +90,36 @@ public class ResponseBuilderTest {
     }
 
     private void testOngoingResponseCreation(ExtractStatus extractStatus) {
-        DataExtractStatus dataExtractStatus = new DataExtractStatus(EXTRACT_NAME, CURRENT_TIME, extractStatus, null, null);
+        DataExtractStatus dataExtractStatus = new DataExtractStatus(EXTRACT_NAME, CURRENT_TIME, extractStatus, null, null, null);
 
         when(dataExtractTimeUtils.getExpectedTime(CURRENT_TIME)).thenReturn(EXPECTED_AT);
-        when(jsonBlobManager.getSharedAccessSignatureUriWithPolicy()).thenReturn(SAS_TEST_URL);
-        when(zipBlobManager.getSharedAccessSignatureUriWithPolicy()).thenReturn(SAS_TEST_ZIP_URL);
+        when(blobManagerHelper.getSharedAccessBlobUrl(dataExtractStatus)).thenReturn(BLOB_URL);
+        when(blobManagerHelper.getZippedSharedAccessBlobUrl(dataExtractStatus)).thenReturn(ZIPPED_BLOB_URL);
 
         DataExtractResponse result = responseBuilder.createResponse(dataExtractStatus);
 
-        OngoingResponse expectedResponse = new OngoingResponse(extractStatus, SAS_TEST_URL, SAS_TEST_ZIP_URL, CURRENT_TIME, EXPECTED_AT);
+        OngoingResponse expectedResponse = new OngoingResponse(extractStatus, BLOB_URL, ZIPPED_BLOB_URL, CURRENT_TIME, EXPECTED_AT, null);
         assertEquals(expectedResponse, result);
     }
 
     @Test
     public void createCompletedResponse() {
-        DataExtractStatus dataExtractStatus = new DataExtractStatus(EXTRACT_NAME, CREATED_AT, COMPLETED, null, null);
+        DataExtractStatus dataExtractStatus = new DataExtractStatus(EXTRACT_NAME, CREATED_AT, COMPLETED, null, null, null);
 
         when(dataExtractTimeUtils.getExpiryTime(CREATED_AT)).thenReturn(EXPIRES_AT);
-        when(jsonBlobManager.getSharedAccessSignatureUriWithPolicy()).thenReturn(SAS_TEST_URL);
-        when(zipBlobManager.getSharedAccessSignatureUriWithPolicy()).thenReturn(SAS_TEST_ZIP_URL);
+        when(blobManagerHelper.getSharedAccessBlobUrl(dataExtractStatus)).thenReturn(BLOB_URL);
+        when(blobManagerHelper.getZippedSharedAccessBlobUrl(dataExtractStatus)).thenReturn(ZIPPED_BLOB_URL);
+
 
         DataExtractResponse result = responseBuilder.createResponse(dataExtractStatus);
 
-        CompletedResponse expectedResponse = new CompletedResponse(COMPLETED, SAS_TEST_URL, SAS_TEST_ZIP_URL, CREATED_AT, EXPIRES_AT);
+        CompletedResponse expectedResponse = new CompletedResponse(COMPLETED, BLOB_URL, ZIPPED_BLOB_URL, CREATED_AT, EXPIRES_AT, null);
         assertEquals(expectedResponse, result);
     }
 
     @Test(expected = NotImplementedException.class)
     public void createResponseNotImplementedForFailedStatus() {
-        DataExtractStatus dataExtractStatus = new DataExtractStatus(EXTRACT_NAME, CURRENT_TIME, FAILED, null,  null);
+        DataExtractStatus dataExtractStatus = new DataExtractStatus(EXTRACT_NAME, CURRENT_TIME, FAILED, null,  null, null);
 
         DataExtractResponse result = responseBuilder.createResponse(dataExtractStatus);
     }

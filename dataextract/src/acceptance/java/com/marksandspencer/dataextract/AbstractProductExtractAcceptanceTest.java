@@ -1,7 +1,7 @@
 package com.marksandspencer.dataextract;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.marksandspencer.dataextract.configuration.DataExtractBlobContext;
+import com.marksandspencer.dataextract.configuration.CommonProcessingConfig;
 import com.marksandspencer.dataextract.configuration.ProcessingConfig;
 import com.marksandspencer.dataextract.configuration.ProductConfig;
 import com.marksandspencer.dataextract.configuration.UserConfig;
@@ -11,6 +11,7 @@ import com.marksandspencer.dataextract.domain.status.DataExtractStatus;
 import com.marksandspencer.dataextract.domain.status.ExtractStatus;
 import com.marksandspencer.dataextract.repository.DataExtractStatusRepository;
 import com.marksandspencer.dataextract.repository.ProductRepository;
+
 import com.marksandspencer.dataextract.testutils.ProductFactory;
 import com.marksandspencer.utils.raml.RamlValidator;
 import io.restassured.RestAssured;
@@ -54,7 +55,6 @@ import static java.time.temporal.ChronoUnit.HOURS;
 import static java.util.Arrays.asList;
 import static java.util.Arrays.stream;
 import static org.hamcrest.CoreMatchers.is;
-import static org.hamcrest.Matchers.startsWith;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertThat;
 import static org.junit.Assert.assertTrue;
@@ -64,7 +64,7 @@ import static org.springframework.boot.test.context.SpringBootTest.WebEnvironmen
 @RunWith(SpringRunner.class)
 @SpringBootTest(webEnvironment = RANDOM_PORT)
 @TestPropertySource(properties = {"security.basic.enabled = false"})
-@ActiveProfiles("acceptancetest")
+@ActiveProfiles("integrationtest")
 public abstract class AbstractProductExtractAcceptanceTest {
 
     public static final String USAGE_MESSAGE = "The current test is designed to be run against an empty collection. Use in memory mongo OR a dedicated db instance with empty collection OR refactor the test.";
@@ -140,11 +140,8 @@ public abstract class AbstractProductExtractAcceptanceTest {
 
     protected abstract String getRequestPath();
 
-    protected abstract DataExtractBlobContext getBlobContext();
-
-    protected abstract DataExtractBlobContext getZippedBlobContext();
-
-    protected abstract ProcessingConfig getProcessingConfig();
+    @Autowired
+    protected  CommonProcessingConfig processingConfig;
 
     protected abstract Collection<Product> getExpectedProducts();
 
@@ -187,9 +184,8 @@ public abstract class AbstractProductExtractAcceptanceTest {
                 .then()
                         .statusCode(HTTP_CODE_ACCEPTED)
                         .body(JsonSchemaValidator.matchesJsonSchemaInClasspath(IN_PROGRESS_RESPONSE_SCHEMA_JSON))
-                        .body(STATUS_FIELD, is(STARTED.name()))
-                        .body(RESOURCE_URL_FIELD, startsWith(getResourceUrlHead()))
-                        .body(ZIPPED_RESOURCE_URL_FIELD, startsWith(getZippedResourceUrlHead()));
+                        .body(STATUS_FIELD, is(STARTED.name()));
+
 
         assertStartAndExpectedTime(body);
     }
@@ -208,9 +204,7 @@ public abstract class AbstractProductExtractAcceptanceTest {
                 .then()
                         .statusCode(HTTP_CODE_ACCEPTED)
                         .body(JsonSchemaValidator.matchesJsonSchemaInClasspath(IN_PROGRESS_RESPONSE_SCHEMA_JSON))
-                        .body(STATUS_FIELD, is(ExtractStatus.IN_PROGRESS.name()))
-                        .body(RESOURCE_URL_FIELD, startsWith(getResourceUrlHead()))
-                        .body(ZIPPED_RESOURCE_URL_FIELD, startsWith(getZippedResourceUrlHead()));
+                        .body(STATUS_FIELD, is(ExtractStatus.IN_PROGRESS.name()));
 
         assertStartAndExpectedTime(body);
     }
@@ -226,7 +220,7 @@ public abstract class AbstractProductExtractAcceptanceTest {
         sendExtractRequestAndAssertCompletedResponse();
     }
 
-    @Test
+   @Test
     public void shouldProvideValidBlobUrlInCompletedMessage() throws IOException {
         givenFirstExtract();
 
@@ -317,9 +311,7 @@ public abstract class AbstractProductExtractAcceptanceTest {
                 .then()
                         .statusCode(HTTP_CODE_CREATED)
                         .body(JsonSchemaValidator.matchesJsonSchemaInClasspath(COMPLETED_RESPONSE_SCHEMA_JSON))
-                        .body(STATUS_FIELD, is(COMPLETED.name()))
-                        .body(RESOURCE_URL_FIELD, startsWith(getResourceUrlHead()))
-                        .body(ZIPPED_RESOURCE_URL_FIELD, startsWith(getZippedResourceUrlHead()));
+                        .body(STATUS_FIELD, is(COMPLETED.name()));
 
         assertCreatedAndExpiryTime(completedMessage);
 
@@ -406,14 +398,14 @@ public abstract class AbstractProductExtractAcceptanceTest {
     private void givenExtractExpired() {
         ensureStatusEmpty();
 
-        DataExtractStatus dataExtractStatus  = new DataExtractStatus(getExtractName(), getTimeOutsideInterval(), COMPLETED, null, null);
+        DataExtractStatus dataExtractStatus  = new DataExtractStatus(getExtractName(), getTimeOutsideInterval(), COMPLETED, null, null, null);
         dataExtractStatusRepository.save(dataExtractStatus);
     }
 
     private void givenExtractStarted() {
         ensureStatusEmpty();
 
-        DataExtractStatus dataExtractStatus  = new DataExtractStatus(getExtractName(), getCurrentTime(), STARTED, null, null);
+        DataExtractStatus dataExtractStatus  = new DataExtractStatus(getExtractName(), getCurrentTime(), STARTED, null, null, null);
         dataExtractStatusRepository.save(dataExtractStatus);
     }
 
@@ -425,7 +417,7 @@ public abstract class AbstractProductExtractAcceptanceTest {
     }
 
     private Instant getTimeOutsideInterval() {
-        return Instant.now().minus(getProcessingConfig().getExtractInterval() + 3, HOURS);
+        return Instant.now().minus(processingConfig.getExtractInterval() + 3, HOURS);
     }
 
     private Instant getCurrentTime() {
@@ -438,7 +430,7 @@ public abstract class AbstractProductExtractAcceptanceTest {
 
     private void waitForCompletion() {
         Instant start = getCurrentTime();
-        int waitingTimeInsSec =  getProcessingConfig().getEstimatedTimeToCreateInSec() * 3;
+        int waitingTimeInsSec =  processingConfig.getEstimatedTimeToCreateInSec() * 1;
         Instant expired = start.plus(waitingTimeInsSec, ChronoUnit.SECONDS);
 
         while (expired.isAfter(getCurrentTime())) {
@@ -467,7 +459,7 @@ public abstract class AbstractProductExtractAcceptanceTest {
         Instant startedAt = Instant.parse(started);
         Instant expectedAt = Instant.parse(expected);
 
-        assertEquals(getProcessingConfig().getEstimatedTimeToCreateInSec(), ChronoUnit.SECONDS.between(startedAt, expectedAt));
+        assertEquals(processingConfig.getEstimatedTimeToCreateInSec(), ChronoUnit.SECONDS.between(startedAt, expectedAt));
     }
 
     private void assertCreatedAndExpiryTime(ValidatableResponse body) {
@@ -477,16 +469,9 @@ public abstract class AbstractProductExtractAcceptanceTest {
         Instant createdAt = Instant.parse(created);
         Instant expiresAt = Instant.parse(expires);
 
-        assertEquals(getProcessingConfig().getExtractInterval(), ChronoUnit.HOURS.between(createdAt, expiresAt));
+        assertEquals(processingConfig.getExtractInterval(), ChronoUnit.HOURS.between(createdAt, expiresAt));
     }
 
-    private String getResourceUrlHead() {
-        return RESOURCE_URL_HEAD + "/" + getBlobContext().getContainerName() + "/" + getBlobContext().getBlobName();
-    }
-
-    private String getZippedResourceUrlHead() {
-        return RESOURCE_URL_HEAD + "/" + getZippedBlobContext().getContainerName() + "/" + getZippedBlobContext().getBlobName();
-    }
 
     protected <T> Collection<T> allElementsOf(Collection<T>... collections) {
         List<T> mergedCollection = new ArrayList<>();

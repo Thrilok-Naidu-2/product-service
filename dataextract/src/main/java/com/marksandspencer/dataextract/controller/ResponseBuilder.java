@@ -125,12 +125,7 @@ public class ResponseBuilder {
         final CompletedResponse response;
 
 
-            response = (CompletedResponse) getProductResponse( dataExtractStatus , null , COMPLETED_STATUS , createdAt , heartbeat , null, expiresAt);
-
-           //response = new CompletedResponse(ExtractStatus.COMPLETED, getSasUrl(), getZippedSasUrl(), createdAt, expiresAt, transactionId);
-
-
-        //final CompletedResponse response = new CompletedResponse(ExtractStatus.COMPLETED, getSasUrl(), getZippedSasUrl(), createdAt, expiresAt);
+        response = (CompletedResponse) getProductResponse( dataExtractStatus , null , COMPLETED_STATUS , createdAt , heartbeat , null, expiresAt);
 
         return response;
     }
