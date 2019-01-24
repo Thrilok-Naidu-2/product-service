@@ -1,20 +1,17 @@
 package com.marksandspencer.dataextract.service;
 
-import com.marksandspencer.dataextract.configuration.Constant;
+import com.marksandspencer.dataextract.configuration.ParallelExtractProcessingConfig;
 import com.marksandspencer.dataextract.domain.DataExtractStatus;
-import com.marksandspencer.dataextract.helper.ExtractTimeUtils;
 import com.marksandspencer.dataextract.repository.DataExtractStatusRepository;
 import org.junit.Before;
 import org.junit.Test;
 import org.junit.runner.RunWith;
-import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.runners.MockitoJUnitRunner;
 
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
 
-import static com.marksandspencer.dataextract.configuration.Constant.EXTRACT_NAME;
 import static com.marksandspencer.dataextract.domain.ExtractStatus.COMPLETED;
 import static com.marksandspencer.dataextract.domain.ExtractStatus.FAILED;
 import static com.marksandspencer.dataextract.domain.ExtractStatus.IN_PROGRESS;
@@ -24,42 +21,43 @@ import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
 import static org.mockito.Matchers.any;
 import static org.mockito.Matchers.anyString;
-import static org.mockito.Matchers.eq;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
-import static org.springframework.test.util.ReflectionTestUtils.setField;
 
 @RunWith(MockitoJUnitRunner.class)
 public class DataExtractStatusHelperTest {
 
-    private static final int  EXTRACT_INTERVAL = 8;
+    private static final Instant EXTRACT_TIME = Instant.now();
+
+    private static final String EXTRACT_NAME = "extractName1";
+
+    private static final String EXTRACT_URL = "/api/supplier/v1/dataextract";
 
     @Mock
     private DataExtractStatusRepository dataExtractStatusRepository;
 
     @Mock
-    private ExtractTimeUtils extractTimeUtils;
-
-    @Mock
     private DataExtractStatus dataExtractStatus;
 
-    @InjectMocks
+    @Mock
+    private ParallelExtractProcessingConfig parallelExtractProcessingConfig;
+
+
     private DataExtractStatusHelper dataExtractStatusHelper;
 
     @Before
     public void setup() {
-        setField(dataExtractStatusHelper, "extractInterval", EXTRACT_INTERVAL);
+        dataExtractStatusHelper = new DataExtractStatusHelper(dataExtractStatusRepository, EXTRACT_NAME, parallelExtractProcessingConfig);
     }
 
     @Test
     public void shouldSetStatusAndTimeForExistingStatusWhenSettingStatus() {
-        when(dataExtractStatusRepository.findByExtractName(Constant.EXTRACT_NAME)).thenReturn(dataExtractStatus);
-
-        dataExtractStatusHelper.setExtractionStatus(COMPLETED, Constant.EXTRACT_NAME);
+        when(dataExtractStatusRepository.findByExtractName(EXTRACT_NAME)).thenReturn(dataExtractStatus);
+        dataExtractStatusHelper.setExtractionStatus(COMPLETED);
 
         verify(dataExtractStatus).setExtractStatus(COMPLETED);
-        verify(dataExtractStatus).setExtractTime(any(Instant.class));
+        verify(dataExtractStatus).setExtractTime(any());
         verify(dataExtractStatus, never()).setId(anyString());
         verify(dataExtractStatus, never()).setExtractName(anyString());
         verify(dataExtractStatusRepository).save(dataExtractStatus);
@@ -67,21 +65,41 @@ public class DataExtractStatusHelperTest {
 
     @Test
     public void shouldCreateNewStatusIfDoesNotExistWhenSettingStatus() throws InterruptedException {
-        final Instant currentTime = Instant.now();
-        when(dataExtractStatusRepository.findByExtractName(Constant.EXTRACT_NAME)).thenReturn(null);
-        when(extractTimeUtils.getCurrentTime()).thenReturn(currentTime);
+        when(dataExtractStatusRepository.findByExtractName(EXTRACT_NAME)).thenReturn(null);
 
-        final DataExtractStatus dataExtractStatus = dataExtractStatusHelper.setExtractionStatus(IN_PROGRESS, Constant.EXTRACT_NAME);
+        DataExtractStatus dataExtractStatus = dataExtractStatusHelper.setExtractionStatus(IN_PROGRESS);
 
         assertEquals(IN_PROGRESS, dataExtractStatus.getExtractStatus());
-        assertEquals(Constant.EXTRACT_NAME, dataExtractStatus.getExtractName());
-        assertEquals(currentTime, dataExtractStatus.getExtractTime());
-        verify(dataExtractStatusRepository).save(eq(new DataExtractStatus(Constant.EXTRACT_NAME, currentTime, IN_PROGRESS)));
+        assertEquals(EXTRACT_NAME, dataExtractStatus.getExtractName());
+        verify(dataExtractStatusRepository).save(dataExtractStatus);
+    }
+
+    @Test
+    public void shouldCreateNewStatusIfDoesNotExistWhenSettingStatusByUrl() throws InterruptedException {
+        when(dataExtractStatusRepository.findByExtractNameAndExtractUrl(EXTRACT_NAME, EXTRACT_URL)).thenReturn(null);
+
+        DataExtractStatus dataExtractStatus = dataExtractStatusHelper.setExtractionStatusByUrl(IN_PROGRESS, EXTRACT_URL);
+
+        assertEquals(IN_PROGRESS, dataExtractStatus.getExtractStatus());
+        assertEquals(EXTRACT_NAME, dataExtractStatus.getExtractName());
+        verify(dataExtractStatusRepository).save(dataExtractStatus);
+    }
+
+    @Test
+    public void shouldSetStatusAndTimeForExistingStatusWhenSettingStatusByUrl() {
+        when(dataExtractStatusRepository.findByExtractNameAndExtractUrl(EXTRACT_NAME, EXTRACT_URL)).thenReturn(dataExtractStatus);
+
+        dataExtractStatusHelper.setExtractionStatusByUrl(COMPLETED, EXTRACT_URL);
+
+        verify(dataExtractStatus).setExtractStatus(COMPLETED);
+        verify(dataExtractStatus, never()).setId(anyString());
+        verify(dataExtractStatus, never()).setExtractName(anyString());
+        verify(dataExtractStatusRepository).save(dataExtractStatus);
     }
 
     @Test
     public void shouldFlagAsRunningWhenExtractStarted() {
-        final DataExtractStatus dataExtractStatus = new DataExtractStatus(EXTRACT_NAME, getExpiredTime(), STARTED);
+        final DataExtractStatus dataExtractStatus = new DataExtractStatus(EXTRACT_NAME, EXTRACT_TIME, STARTED, EXTRACT_URL, EXTRACT_TIME);
 
         final boolean isRunning = dataExtractStatusHelper.isDataExtractionRunning(dataExtractStatus);
 
@@ -90,7 +108,7 @@ public class DataExtractStatusHelperTest {
 
     @Test
     public void shouldFlagAsRunningWhenExtractInProgress() {
-        final DataExtractStatus dataExtractStatus = new DataExtractStatus(EXTRACT_NAME, getExpiredTime(), IN_PROGRESS);
+        final DataExtractStatus dataExtractStatus = new DataExtractStatus(EXTRACT_NAME, EXTRACT_TIME, IN_PROGRESS, EXTRACT_URL, EXTRACT_TIME);
 
         final boolean isRunning = dataExtractStatusHelper.isDataExtractionRunning(dataExtractStatus);
 
@@ -99,7 +117,7 @@ public class DataExtractStatusHelperTest {
 
     @Test
     public void shouldNotFlagAsRunningWhenExtractCompleted() {
-        final DataExtractStatus dataExtractStatus = new DataExtractStatus(EXTRACT_NAME, getExpiredTime(), COMPLETED);
+        final DataExtractStatus dataExtractStatus = new DataExtractStatus(EXTRACT_NAME, EXTRACT_TIME, COMPLETED, EXTRACT_URL, EXTRACT_TIME);
 
         final boolean isRunning = dataExtractStatusHelper.isDataExtractionRunning(dataExtractStatus);
 
@@ -108,7 +126,7 @@ public class DataExtractStatusHelperTest {
 
     @Test
     public void shouldNotFlagAsRunningWhenExtractFailed() {
-        final DataExtractStatus dataExtractStatus = new DataExtractStatus(EXTRACT_NAME, getExpiredTime(), FAILED);
+        final DataExtractStatus dataExtractStatus = new DataExtractStatus(EXTRACT_NAME, EXTRACT_TIME, FAILED, EXTRACT_URL, EXTRACT_TIME);
 
         final boolean isRunning = dataExtractStatusHelper.isDataExtractionRunning(dataExtractStatus);
 
@@ -133,7 +151,7 @@ public class DataExtractStatusHelperTest {
 
     @Test
     public void shouldNeedNewExtractWhenLastGeneratedExtractFailed() {
-        final DataExtractStatus dataExtractStatus = new DataExtractStatus(EXTRACT_NAME, getNotExpiredTime(), FAILED);
+        final DataExtractStatus dataExtractStatus = new DataExtractStatus(EXTRACT_NAME, EXTRACT_TIME, FAILED, EXTRACT_URL, EXTRACT_TIME);
 
         final boolean needNewExtract = dataExtractStatusHelper.needNewExtract(dataExtractStatus);
 
@@ -142,8 +160,8 @@ public class DataExtractStatusHelperTest {
 
     @Test
     public void shouldNeedNewExtractWhenLastGeneratedExtractHasExpired() {
-        when(extractTimeUtils.getCurrentTime()).thenReturn(Instant.now());
-        final DataExtractStatus dataExtractStatus = new DataExtractStatus(EXTRACT_NAME, getExpiredTime(), COMPLETED);
+        final DataExtractStatus dataExtractStatus = new DataExtractStatus(EXTRACT_NAME, EXTRACT_TIME, COMPLETED, EXTRACT_URL, EXTRACT_TIME);
+        when(parallelExtractProcessingConfig.getExtractInterval()).thenReturn(-1);
 
         final boolean needNewExtract = dataExtractStatusHelper.needNewExtract(dataExtractStatus);
 
@@ -152,8 +170,8 @@ public class DataExtractStatusHelperTest {
 
     @Test
     public void shouldNotNeedNewExtractWhenLastGeneratedExtractHasNotExpired() {
-        when(extractTimeUtils.getCurrentTime()).thenReturn(Instant.now());
-        final DataExtractStatus dataExtractStatus = new DataExtractStatus(EXTRACT_NAME, getNotExpiredTime(), COMPLETED);
+        final DataExtractStatus dataExtractStatus = new DataExtractStatus(EXTRACT_NAME, EXTRACT_TIME, COMPLETED, EXTRACT_URL, EXTRACT_TIME);
+        when(parallelExtractProcessingConfig.getExtractInterval()).thenReturn(300);
 
         final boolean needNewExtract = dataExtractStatusHelper.needNewExtract(dataExtractStatus);
 
@@ -162,7 +180,7 @@ public class DataExtractStatusHelperTest {
 
     @Test
     public void shouldNotNeedNewExtractIfJustStarted() {
-        final DataExtractStatus dataExtractStatus = new DataExtractStatus(EXTRACT_NAME, getNotExpiredTime(), STARTED);
+        final DataExtractStatus dataExtractStatus = new DataExtractStatus(EXTRACT_NAME, EXTRACT_TIME, STARTED, EXTRACT_URL, EXTRACT_TIME);
 
         final boolean needNewExtract = dataExtractStatusHelper.needNewExtract(dataExtractStatus);
 
@@ -171,20 +189,50 @@ public class DataExtractStatusHelperTest {
 
     @Test
     public void shouldNotNeedNewExtractIfInProgress() {
-        final DataExtractStatus dataExtractStatus = new DataExtractStatus(EXTRACT_NAME, getNotExpiredTime(), IN_PROGRESS);
+        final DataExtractStatus dataExtractStatus = new DataExtractStatus(EXTRACT_NAME, EXTRACT_TIME, IN_PROGRESS, EXTRACT_URL, EXTRACT_TIME);
 
         final boolean needNewExtract = dataExtractStatusHelper.needNewExtract(dataExtractStatus);
 
         assertFalse(needNewExtract);
     }
 
-    private Instant getExpiredTime() {
-        return Instant.now().minus(EXTRACT_INTERVAL + 1, ChronoUnit.HOURS);
+    @Test
+    public void shouldFailExtractWithOldHeartbeat() {
+        final DataExtractStatus dataExtractStatus = new DataExtractStatus(EXTRACT_NAME, EXTRACT_TIME, IN_PROGRESS, EXTRACT_URL, EXTRACT_TIME);
+        when(parallelExtractProcessingConfig.getMaxHeartbeatAgeInSec()).thenReturn(-1);
+
+        final boolean hasFailed = dataExtractStatusHelper.isDataExtractFailed(dataExtractStatus);
+
+        assertTrue(hasFailed);
     }
 
-    private Instant getNotExpiredTime() {
-        return Instant.now().minus(EXTRACT_INTERVAL - 1, ChronoUnit.HOURS);
+    @Test
+    public void shouldNotFailExtractWithRecentHeartbeat() {
+        final DataExtractStatus dataExtractStatus = new DataExtractStatus(EXTRACT_NAME, EXTRACT_TIME, IN_PROGRESS, EXTRACT_URL, EXTRACT_TIME);
+        final Instant futureTime = EXTRACT_TIME.plus(parallelExtractProcessingConfig.getMaxHeartbeatAgeInSec() - 1, ChronoUnit.SECONDS);
+
+        final boolean hasFailed = dataExtractStatusHelper.isDataExtractFailed(dataExtractStatus);
+
+        assertFalse(hasFailed);
     }
 
+    @Test
+    public void shouldFailExtractWithoutHeartbeatAfterInterval() {
+        final DataExtractStatus dataExtractStatus = new DataExtractStatus(EXTRACT_NAME, EXTRACT_TIME, IN_PROGRESS, EXTRACT_URL, null);
+        when(parallelExtractProcessingConfig.getMaxHeartbeatAgeInSec()).thenReturn(-1);
+        final boolean hasFailed = dataExtractStatusHelper.isDataExtractFailed(dataExtractStatus);
+
+        assertTrue(hasFailed);
+    }
+
+    @Test
+    public void shouldNotFailExtractImmediatelyAfterStarting() {
+        final DataExtractStatus dataExtractStatus = new DataExtractStatus(EXTRACT_NAME, EXTRACT_TIME, IN_PROGRESS, EXTRACT_URL, null);
+        when(parallelExtractProcessingConfig.getMaxHeartbeatAgeInSec()).thenReturn(100);
+
+        final boolean hasFailed = dataExtractStatusHelper.isDataExtractFailed(dataExtractStatus);
+
+        assertFalse(hasFailed);
+    }
 
 }

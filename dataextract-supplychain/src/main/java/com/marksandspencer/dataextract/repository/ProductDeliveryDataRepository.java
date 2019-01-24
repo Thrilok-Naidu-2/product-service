@@ -7,7 +7,7 @@ import org.springframework.stereotype.Repository;
 import java.util.List;
 
 @Repository
-public interface SupplyChainRepository extends MongoRepository<ProductWithDeliveryData, String> {
+public interface ProductDeliveryDataRepository extends MongoRepository<ProductWithDeliveryData, String> {
 
 	List<ProductWithDeliveryData> findByDeliveryDataNotNull();
 

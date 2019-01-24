@@ -17,7 +17,6 @@ jar {
 // overrides root with extra property
 integrationTest {
     systemProperties = System.properties
-    systemProperty 'spring.profiles.active', 'test'
     runWithMongoDb = true
 }
 
@@ -31,9 +30,9 @@ dependencies {
     compile "com.microsoft.azure:azure-storage:6.0.0"
 
     compile "com.marksandspencer:blob-framework:0.6"
-    compile "com.marksandspencer:common-utils:1.0.9"
+    compile "com.marksandspencer:common-utils:1.0.57"
 
-    testCompile "de.flapdoodle.embed:de.flapdoodle.embed.mongo:2.0.3"
+    //testCompile "de.flapdoodle.embed:de.flapdoodle.embed.mongo:2.0.3"
 
 }
 

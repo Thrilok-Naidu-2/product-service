@@ -1,44 +1,70 @@
 package com.marksandspencer.dataextract.controller;
 
 import com.marksandspencer.blob.service.BlobManager;
+import com.marksandspencer.blob.service.CloudBlobService;
+import com.marksandspencer.dataextract.configuration.ParallelExtractProcessingConfig;
 import com.marksandspencer.dataextract.domain.DataExtractStatus;
 import com.marksandspencer.dataextract.domain.ExtractStatus;
 import com.marksandspencer.dataextract.domain.response.CompletedResponse;
 import com.marksandspencer.dataextract.domain.response.DataExtractResponse;
 import com.marksandspencer.dataextract.domain.response.ErrorResponse;
 import com.marksandspencer.dataextract.domain.response.OngoingResponse;
-import com.marksandspencer.dataextract.helper.ExtractTimeUtils;
+import com.marksandspencer.dataextract.helper.ParallelDataExtractUtils;
+import com.marksandspencer.utils.serverless.helper.DataExtractTimeUtils;
+import org.apache.commons.lang.StringUtils;
 import org.apache.commons.lang3.NotImplementedException;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;
-import org.springframework.stereotype.Component;
 
 import java.time.Instant;
 
-@Component
 public class ResponseBuilder {
 
-    private final ExtractTimeUtils extractTimeUtils;
+    @Value("${storage.blob.resourceContext.parallelExtract.storageAccessPolicyName}")
+    public String storageAccessPolicyName;
+
+    @Value("${storage.blob.resourceContext.parallelExtract.containerName}")
+    public String containerName;
+
+    @Autowired
+    public ParallelExtractProcessingConfig processingConfig;
+
+    @Autowired
+    public CloudBlobService cloudBlobService;
+
+    @Autowired
+    public ParallelDataExtractUtils parallelDataExtractUtils;
 
     private final BlobManager blobManagerJson;
 
     private final BlobManager blobManagerZipped;
 
+    private static final String ONGOING_STATUS = "ONGOING";
+
+    private static final String COMPLETED_STATUS = "COMPLETED";
+
+    //TODO check
+    private static final String FAILED_STATUS = "FAILED";
+
+    public static final String PARALLEL_PRODUCT_SUPPLY_CHAIN_LIST = "parallelProductSupplyChainList";
+
+
     @Autowired
-    public ResponseBuilder(final ExtractTimeUtils extractTimeUtils,
-                           final BlobManager blobManagerJson,
-                           final BlobManager blobManagerZipped) {
-        this.extractTimeUtils = extractTimeUtils;
+    public ResponseBuilder(final ParallelExtractProcessingConfig parallelExtractProcessingConfig, final ParallelDataExtractUtils parallelDataExtractUtils,
+                           final BlobManager blobManagerJson, final BlobManager blobManagerZipped) {
+        this.processingConfig = parallelExtractProcessingConfig;
+        this.parallelDataExtractUtils = parallelDataExtractUtils;
         this.blobManagerJson = blobManagerJson;
         this.blobManagerZipped = blobManagerZipped;
     }
 
     public DataExtractResponse createResponse(final DataExtractStatus dataExtractStatus) {
-
         final ExtractStatus extractStatus = dataExtractStatus.getExtractStatus();
 
         switch (extractStatus) {
-            case STARTED: {
+            case STARTED:
+            case RESTARTED: {
                 return createStartedResponse(dataExtractStatus);
             }
 
@@ -66,7 +92,8 @@ public class ResponseBuilder {
         final ExtractStatus extractStatus = dataExtractStatus.getExtractStatus();
 
         switch (extractStatus) {
-            case STARTED: {
+            case STARTED:
+            case RESTARTED: {
                 return HttpStatus.ACCEPTED;
             }
 
@@ -90,38 +117,62 @@ public class ResponseBuilder {
     }
 
     private OngoingResponse createStartedResponse(final DataExtractStatus dataExtractStatus) {
-
         return createOngoingResponse(dataExtractStatus, ExtractStatus.STARTED);
     }
 
     private OngoingResponse createInProgressResponse(final DataExtractStatus dataExtractStatus) {
-
         return createOngoingResponse(dataExtractStatus, ExtractStatus.IN_PROGRESS);
     }
 
     private OngoingResponse createOngoingResponse(final DataExtractStatus dataExtractStatus, final ExtractStatus extractStatus) {
+        OngoingResponse response = null;
         final Instant startedAt = dataExtractStatus.getExtractTime();
+        final Instant expectedAt = DataExtractTimeUtils.getExpectedTime(startedAt, processingConfig.getEstimatedTimeToCreateInSec());
+        final Instant heartbeat = dataExtractStatus.getHeartbeat();
 
-        final Instant expectedAt = extractTimeUtils.getExpectedTime(startedAt);
-
-        final OngoingResponse response = new OngoingResponse(extractStatus, getSasUrl(), getZippedSasUrl(), startedAt, expectedAt);
+        if (StringUtils.equals(dataExtractStatus.getExtractName(), PARALLEL_PRODUCT_SUPPLY_CHAIN_LIST)) {
+            response = (OngoingResponse) getParallelProductSupplyChainListDataResponse(dataExtractStatus, extractStatus, ONGOING_STATUS, startedAt, heartbeat, expectedAt, null);
+        } else {
+            response = new OngoingResponse(extractStatus, getSasUrl(), getZippedSasUrl(), startedAt, expectedAt);
+        }
 
         return response;
     }
 
     private CompletedResponse createCompletedResponse(final DataExtractStatus dataExtractStatus) {
-
+        CompletedResponse response = null;
         final Instant createdAt = dataExtractStatus.getExtractTime();
+        final Instant expiresAt = DataExtractTimeUtils.getExpiryTime(dataExtractStatus.getExtractTime(), processingConfig.getExtractInterval());
+        final Instant heartbeat = dataExtractStatus.getHeartbeat();
 
-        final Instant expiresAt = extractTimeUtils.getExpiryTime(createdAt);
+        if (StringUtils.equals(dataExtractStatus.getExtractName(), PARALLEL_PRODUCT_SUPPLY_CHAIN_LIST)) {
+            response = (CompletedResponse) getParallelProductSupplyChainListDataResponse(dataExtractStatus, null, COMPLETED_STATUS, createdAt, heartbeat, null, expiresAt);
+        } else {
+            response = new CompletedResponse(ExtractStatus.COMPLETED, getSasUrl(), getZippedSasUrl(), createdAt, expiresAt);
+        }
 
-        final CompletedResponse response = new CompletedResponse(ExtractStatus.COMPLETED, getSasUrl(), getZippedSasUrl(), createdAt, expiresAt);
+        return response;
+    }
 
+    private DataExtractResponse getParallelProductSupplyChainListDataResponse(final DataExtractStatus dataExtractStatus, final ExtractStatus extractStatus, final String responseType, final Instant startedAt, final Instant heartbeat, final Instant expectedAt, final Instant expiresAt) {
+        final String uncompressedSharedAccessUrl = parallelDataExtractUtils.getSharedAccessUrl(dataExtractStatus.getBlobName());
+        final String zippedSharedAccessUrl = parallelDataExtractUtils.getSharedAccessUrl(dataExtractStatus.getZippedBlobName());
+        DataExtractResponse response = null;
+        if (StringUtils.equals(responseType, ONGOING_STATUS)) {
+            response = new OngoingResponse(extractStatus, uncompressedSharedAccessUrl, zippedSharedAccessUrl, startedAt, expectedAt);
+        } else if (StringUtils.equals(responseType, COMPLETED_STATUS)) {
+            response = new CompletedResponse(ExtractStatus.COMPLETED, uncompressedSharedAccessUrl, zippedSharedAccessUrl, startedAt, expiresAt);
+        }
         return response;
     }
 
     public ErrorResponse createErrorResponse(final Throwable throwable) {
         return new ErrorResponse(throwable.getMessage());
+    }
+
+    //TODO check weather required
+    public ErrorResponse createErrorResponse(String message) {
+        return new ErrorResponse(message);
     }
 
     private String getSasUrl() {

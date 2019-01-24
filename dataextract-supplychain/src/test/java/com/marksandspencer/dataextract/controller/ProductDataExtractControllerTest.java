@@ -3,10 +3,12 @@ package com.marksandspencer.dataextract.controller;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.marksandspencer.dataextract.domain.DataExtractStatus;
+import com.marksandspencer.dataextract.domain.ProductRequest;
 import com.marksandspencer.dataextract.domain.response.DataExtractResponse;
 import com.marksandspencer.dataextract.domain.response.ErrorResponse;
 import com.marksandspencer.dataextract.domain.response.OngoingResponse;
-import com.marksandspencer.dataextract.service.DataExtractService;
+import com.marksandspencer.dataextract.helper.ProductRequestBuilder;
+import com.marksandspencer.dataextract.service.ParallelDataExtractService;
 import org.junit.Before;
 import org.junit.Test;
 import org.junit.runner.RunWith;
@@ -20,6 +22,7 @@ import org.springframework.test.web.servlet.setup.MockMvcBuilders;
 import java.time.Instant;
 
 import static com.marksandspencer.dataextract.domain.ExtractStatus.STARTED;
+import static org.mockito.Matchers.anyString;
 import static org.mockito.Mockito.when;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
@@ -51,10 +54,16 @@ public class ProductDataExtractControllerTest {
     private MockMvc mockMvc;
 
     @Mock
-    private DataExtractService dataExtractService;
+    private ParallelDataExtractService parallelDataExtractService;
 
     @Mock
     private ResponseBuilder responseBuilder;
+
+    @Mock
+    ProductRequest productRequest;
+
+    @Mock
+    ProductRequestBuilder productRequestBuilder;
 
     @Mock
     private DataExtractStatus dataExtractStatus;
@@ -69,7 +78,8 @@ public class ProductDataExtractControllerTest {
 
     @Test
     public void shouldReturnResponseBasedOnStatus() throws Exception {
-        when(dataExtractService.extractData()).thenReturn(dataExtractStatus);
+        buildProductRequest();
+        when(parallelDataExtractService.extractData(productRequest)).thenReturn(dataExtractStatus);
         when(responseBuilder.createResponse(dataExtractStatus)).thenReturn(DUMMY_RESPONSE);
         when(responseBuilder.selectStatusCode(dataExtractStatus)).thenReturn(ANY_STATUS_CODE);
 
@@ -82,13 +92,20 @@ public class ProductDataExtractControllerTest {
     @Test
     public void shouldReturnErrorMessageForException() throws Exception {
         final Throwable throwable = new NullPointerException(TEST_EXCEPTION_MESSAGE);
-        when(dataExtractService.extractData()).thenThrow(throwable);
+        buildProductRequest();
+        when(parallelDataExtractService.extractData(productRequest)).thenThrow(throwable);
         when(responseBuilder.createErrorResponse(throwable)).thenReturn(ERROR_RESPONSE);
 
         mockMvc
                 .perform(get(PRODUCTS_DATAEXTRACT_PATH))
                 .andExpect(status().is(HTTP_CODE_INTERNAL_SERVER_ERROR))
                 .andExpect(content().json(asJson(ERROR_RESPONSE)));
+    }
+
+    private void buildProductRequest() {
+        when(productRequestBuilder.url(anyString())).thenReturn(productRequestBuilder);
+        when(productRequestBuilder.queryType(anyString())).thenReturn(productRequestBuilder);
+        when(productRequestBuilder.build()).thenReturn(productRequest);
     }
 
     private String asJson(final DataExtractResponse response) throws JsonProcessingException {

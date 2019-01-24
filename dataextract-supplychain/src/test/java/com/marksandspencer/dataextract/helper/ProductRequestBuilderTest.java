@@ -1,0 +1,63 @@
+package com.marksandspencer.dataextract.helper;
+
+import com.marksandspencer.dataextract.domain.ProductRequest;
+import com.marksandspencer.dataextract.service.ParallelProductQueryHelper;
+import org.junit.Before;
+import org.junit.Test;
+import org.junit.runner.RunWith;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.runners.MockitoJUnitRunner;
+
+import static org.junit.Assert.assertEquals;
+import static org.mockito.Mockito.when;
+
+
+@RunWith(MockitoJUnitRunner.class)
+public class ProductRequestBuilderTest {
+
+	@Mock
+	private ParallelProductQueryHelper parallelProductQueryHelper;
+
+	@InjectMocks
+	private ProductRequestBuilder productRequestBuilder;
+
+	private ProductRequest productRequest;
+
+	private String url = "/api/supplier/v1/dataextract";
+
+	private String queryType = "deliveryDataSupplyChain";
+
+	@Before
+	public void setup() {
+		productRequest = new ProductRequest();
+	}
+
+	@Test
+	public void testProductRequest() {
+		when(parallelProductQueryHelper.getQueryForDeliveryData()).thenReturn("test");
+		ProductRequest actualProductRequest = productRequestBuilder.url(url).queryType(queryType).build();
+		ProductRequest expectedProductRequest = buildProductRequest("true", url, queryType);
+		assertProductRequestIsAsExpected(expectedProductRequest, actualProductRequest);
+	}
+
+
+	private void assertProductRequestIsAsExpected(final ProductRequest expectedProductRequest, final ProductRequest actualProductRequest) {
+		assertEquals(expectedProductRequest.getUrl(), actualProductRequest.getUrl());
+		assertEquals(expectedProductRequest.getAllowDiskUse(), actualProductRequest.getAllowDiskUse());
+		assertEquals(expectedProductRequest.getDbQuery(), actualProductRequest.getDbQuery());
+		assertEquals(expectedProductRequest.getQueryType(), actualProductRequest.getQueryType());
+	}
+
+	private ProductRequest buildProductRequest(String allowDiskUse, String url, String queryType) {
+		ProductRequest productRequest = new ProductRequest();
+		productRequest.setAllowDiskUse(allowDiskUse);
+		productRequest.setDbQuery("test");
+		productRequest.setQueryType(queryType);
+		productRequest.setUrl(url);
+		return productRequest;
+
+	}
+
+
+}
