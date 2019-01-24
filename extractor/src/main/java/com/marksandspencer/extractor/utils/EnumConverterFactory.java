@@ -16,8 +16,8 @@ public class EnumConverterFactory implements ConverterFactory<String, EnumCustom
 		}
 
 		public T convert(String source) {
-			if(source == null){
-				return  null;
+			if (source == null) {
+				return null;
 			}
 			return EnumMapping.getEnum(this.enumType, source.trim());
 		}
