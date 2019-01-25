@@ -1,6 +1,6 @@
 {
-  "name" : "es-product-service",
-  "displayName": "es-product-service",
+  "name" : "product-service",
+  "displayName": "product-service",
   "approvalType": "auto",
   "attributes": [
     {
@@ -10,7 +10,7 @@
   ],
   "description": "enterprise services product service",
   "apiResources": [ "/**"],
-  "environments": [ "dev", "test", "stage","perf","sit1"],
+  "environments": [ "dev", "test", "stage","perf"],
   "proxies": ["product-service"],
   "quota": "5000",
   "quotaInterval": "1",
