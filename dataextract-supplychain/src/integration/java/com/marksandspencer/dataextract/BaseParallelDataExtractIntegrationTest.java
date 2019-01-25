@@ -91,7 +91,7 @@ public abstract class BaseParallelDataExtractIntegrationTest {
 
     private static final String ZIPPED_RESOURCE_URL_FIELD = "zippedResourceUrl";
 
-    protected static final String IN_PROGRESS_RESPONSE_SCHEMA_JSON = "contract/raml/responses/get-dataextract-ongoing-response.schema.json";
+    protected static final String IN_PROGRESS_RESPONSE_SCHEMA_JSON = "contract/raml/responses/get-dataextract-inprogress-response.schema.json";
 
     protected static final String COMPLETED_RESPONSE_SCHEMA_JSON = "contract/raml/responses/get-dataextract-completed-response.schema.json";
 

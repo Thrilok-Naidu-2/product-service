@@ -17,7 +17,7 @@ public class ProductDeliveryDataIntegrationTest extends BaseParallelDataExtractI
 
     private static final  String EXTRACT_NAME = "parallelProductSupplyChainList";
 
-    private static final String DATA_EXTRACT_PATH = "/api/products/v1/context/dataextract/deliverData";
+    private static final String DATA_EXTRACT_PATH = "/api/products/v1/context/dataextract/deliveryData";
 
     private static final String EXTRACT_CONTENT_SCHEMA_JSON = "contract/raml/responses/products-extract-deliverydata.schema.json";
 
