@@ -13,20 +13,20 @@ public class DeliveryMethodEnums {
 	public static final String NOT_DEFINED = "NotDefined";
 
 	public enum DeliveryType {
-		AMBIENT("Ambient"),
-		REPLENISHMENT2("Replenishment2"),
-		COLDCHAIN("ColdChain"),
-		DIRECTVIADEPOT2("DirectViaDepot2"),
-		FROZEN("Frozen"),
-		HORTAMBIENT("HortAmbient"),
-		DIRECTVIADEPOT("DirectViaDepot"),
-		LONGLIFEAMBIENT("LongLifeAmbient"),
-		REPLENISHMENT("Replenishment"),
-		PICKANDPACK("PickAndPack"),
-		ENGLISHMILK("EnglishMilk"),
-		LONGLIFEAMBIENT2("LongLifeAmbient2"),
-		AMBIENTORDERING("AmbientOrdering"),
-		COLDCHAINORDERING("ColdChainOrdering"),
+		Ambient("Ambient"),
+		Replenishment2("Replenishment2"),
+		ColdChain("ColdChain"),
+		DirectViaDepot2("DirectViaDepot2"),
+		Frozen("Frozen"),
+		HortAmbient("HortAmbient"),
+		DirectViaDepot("DirectViaDepot"),
+		LongLifeAmbient("LongLifeAmbient"),
+		Replenishment("Replenishment"),
+		PickAndPack("PickAndPack"),
+		EnglishMilk("EnglishMilk"),
+		LongLifeAmbient2("LongLifeAmbient2"),
+		AmbientOrdering("AmbientOrdering"),
+		ColdChainOrdering("ColdChainOrdering"),
 		NOT_DEFINED(DeliveryMethodEnums.NOT_DEFINED);
 
 		private String value;
@@ -74,20 +74,20 @@ public class DeliveryMethodEnums {
 
 
 	public enum FutureDeliveryType {
-		AMBIENT("Ambient"),
-		REPLENISHMENT2("Replenishment2"),
-		COLDCHAIN("ColdChain"),
-		DIRECTVIADEPOT2("DirectViaDepot2"),
-		FROZEN("Frozen"),
-		HORTAMBIENT("HortAmbient"),
-		DIRECTVIADEPOT("DirectViaDepot"),
-		LONGLIFEAMBIENT("LongLifeAmbient"),
-		REPLENISHMENT("Replenishment"),
-		PICKANDPACK("PickAndPack"),
-		ENGLISHMILK("EnglishMilk"),
-		LONGLIFEAMBIENT2("LongLifeAmbient2"),
-		AMBIENTORDERING("AmbientOrdering"),
-		COLDCHAINORDERING("ColdChainOrdering"),
+		Ambient("Ambient"),
+		Replenishment2("Replenishment2"),
+		ColdChain("ColdChain"),
+		DirectViaDepot2("DirectViaDepot2"),
+		Frozen("Frozen"),
+		HortAmbient("HortAmbient"),
+		DirectViaDepot("DirectViaDepot"),
+		LongLifeAmbient("LongLifeAmbient"),
+		Replenishment("Replenishment"),
+		PickAndPack("PickAndPack"),
+		EnglishMilk("EnglishMilk"),
+		LongLifeAmbient2("LongLifeAmbient2"),
+		AmbientOrdering("AmbientOrdering"),
+		ColdChainOrdering("ColdChainOrdering"),
 		NOT_DEFINED(DeliveryMethodEnums.NOT_DEFINED);
 
 		private String value;

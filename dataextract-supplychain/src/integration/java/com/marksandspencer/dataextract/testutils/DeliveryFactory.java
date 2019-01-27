@@ -1,4 +1,4 @@
-package com.marksandspencer.testutils;
+package com.marksandspencer.dataextract.testutils;
 
 import com.marksandspencer.dataextract.domain.DeliveryData;
 import com.marksandspencer.dataextract.domain.DeliveryMethodEnums;
@@ -17,8 +17,8 @@ public class DeliveryFactory {
 		final DeliveryData deliveryData = new DeliveryData();
 		product.setProductId(DEFAULT_PRODUCT_ID);
 		deliveryData.setDeliveryMethod("A");
-		deliveryData.setDelMethDesc(DeliveryMethodEnums.DeliveryType.AMBIENT);
-		deliveryData.setFutDelMethDesc(DeliveryMethodEnums.FutureDeliveryType.AMBIENT);
+		deliveryData.setDelMethDesc(DeliveryMethodEnums.DeliveryType.Ambient);
+		deliveryData.setFutDelMethDesc(DeliveryMethodEnums.FutureDeliveryType.Ambient);
 		deliveryData.setFutureDeliveryMethod("A");
 		product.setDeliveryData(deliveryData);
 		return product;

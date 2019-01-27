@@ -1,4 +1,4 @@
-package com.marksandspencer.testutils;
+package com.marksandspencer.dataextract.testutils;
 
 import com.marksandspencer.dataextract.domain.Product;
 

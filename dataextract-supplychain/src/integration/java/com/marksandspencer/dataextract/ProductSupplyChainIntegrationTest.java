@@ -2,7 +2,7 @@ package com.marksandspencer.dataextract;
 
 import com.marksandspencer.dataextract.domain.Product;
 import com.marksandspencer.dataextract.repository.ProductSupplyChainRepository;
-import com.marksandspencer.testutils.ProductFactory;
+import com.marksandspencer.dataextract.testutils.ProductFactory;
 import io.restassured.parsing.Parser;
 import io.restassured.response.ValidatableResponse;
 import org.springframework.beans.factory.annotation.Autowired;
