@@ -29,7 +29,6 @@ processing:
     estimatedTimeToCreateInSec: 300
     extractInterval:  16
     maxHeartbeatAgeInSec: 120
-    priceListByStartDateExtractInterval: 1
     maximumDays: 14
 
 
@@ -43,8 +42,6 @@ storage:
       parallelExtract:
         storageAccessPolicyName: parallelProductSupplyChainExtractSasPolicy
         containerName:  productsupplychainextracts
-        blobName: productSupplyChain.json
-        blobNameZipped: productSupplyChain.json.gz
 
 eventhub:
   sasKeyName: es
