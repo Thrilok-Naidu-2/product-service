@@ -98,7 +98,7 @@ dataextract:
   kubernetes:
     namespace:  centralservices
     configFileName: dev-kubeconfig.yaml
-    configFileLocation: D:\Project\product-service\dataextract-supplychain\src\main\resources\
+    configFileLocation: /etc/kubeconfig/
 
 ---
 spring:
