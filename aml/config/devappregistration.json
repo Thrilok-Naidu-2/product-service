@@ -1,0 +1,5 @@
+{
+  "apiProducts": [ "product-service"],
+  "callbackUrl" : "product-service.dev.platform.mnscorp.net",
+  "keyExpiresIn" : "-1",
+  "name" : "enterpriseservices-productService-app"}
