@@ -79,6 +79,10 @@ public abstract class BaseParallelDataExtractIntegrationTest {
 
     private String baseUrl = "http://localhost:";
 
+    private static final String BLOB_NAME = "productSupplyChain.json";
+
+    private static final String ZIPPED_BLOB_NAME = "productSupplyChain.json.gz";
+
     protected static final int HTTP_CODE_OK = 200;
 
     protected static final int HTTP_CODE_CREATED = 201;
@@ -260,7 +264,6 @@ public abstract class BaseParallelDataExtractIntegrationTest {
     protected void waitForCompletion() {
         int estimatedTimeToCreateInSec = getEstimatedTimeToCreateInSec();
         Instant start = getCurrentTime();
-        //TODO check on zero vaue
         int waitingTimeInsSec = 1800 * 3;
         Instant expired = start.plus(waitingTimeInsSec, ChronoUnit.SECONDS);
 
@@ -314,6 +317,8 @@ public abstract class BaseParallelDataExtractIntegrationTest {
     protected void givenExtractStarted() {
         ensureStatusEmpty();
         final DataExtractStatus dataExtractStatus  = new DataExtractStatus(getExtractName(), getCurrentTime(), STARTED, getExtractPath(), Instant.now());
+        dataExtractStatus.setBlobName(BLOB_NAME);
+        dataExtractStatus.setZippedBlobName(ZIPPED_BLOB_NAME);
         dataExtractStatusRepository.save(dataExtractStatus);
     }
 
