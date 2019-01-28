@@ -11,8 +11,6 @@ import com.marksandspencer.utils.serverless.service.KubernetesPodService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import java.util.UUID;
-
 import static com.marksandspencer.dataextract.domain.ExtractStatus.IN_PROGRESS;
 import static com.marksandspencer.dataextract.domain.ExtractStatus.RESTARTED;
 import static com.marksandspencer.dataextract.domain.ExtractStatus.STARTED;
@@ -73,12 +71,7 @@ public class ParallelDataExtractServiceImpl implements ParallelDataExtractServic
     private void triggerDataExtract(final ProductRequest productRequest, final DataExtractStatus dataExtractStatus) {
         logger.info("Starting Kubernetes client");
         DataExtractVariables dataExtractVariables = dataExtractHelper.populateDataExtractVariables(productRequest, dataExtractStatus.getId());
-        //logger.info("Query :" + productRequest.getDbQuery());
-        //logger.info("dataExtractVariables :" + dataExtractVariables.getEnvironmentVariables());
         kubernetesPodService.createKubernetesPod(dataExtractVariables, kubernetesParameters);
     }
 
-    private String generateTransactionId() {
-        return UUID.randomUUID().toString();
-    }
 }

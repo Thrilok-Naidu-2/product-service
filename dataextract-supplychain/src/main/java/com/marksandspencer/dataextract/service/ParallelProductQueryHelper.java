@@ -3,9 +3,9 @@ package com.marksandspencer.dataextract.service;
 public class ParallelProductQueryHelper {
 
     public String getQueryForDeliveryData() {
-        String dbQuery = "{ $match : {'deliveryData' : { $ne : null }}}# {'$project': { '_id' : 0, productId : '$_id', deliveryMethod : '$deliveryData.deliveryMethod',"
-                + " delMethDesc : '$deliveryData.delMethDesc', futureDeliveryMethod : '$deliveryData.futureDeliveryMethod', futDelMethDesc : '$deliveryData.futDelMethDesc', "
-                + "futDelMethDate : { $dateToString: { format: '%Y-%m-%dT%H:%M:%SZ', date: '$deliveryData.futDelMethDate' }} }}";
+        String dbQuery = "{ $match : {'deliveryData' : { $ne : null }}}#{'$project': {'_id' : 0, productId : '$_id', deliveryMethod : '$deliveryData.deliveryMethod',"
+                + " delMethDesc : '$deliveryData.delMethDesc', futureDeliveryMethod : '$deliveryData.futureDeliveryMethod', futDelMethDesc : '$deliveryData.futDelMethDesc',"
+                + " futDelMethDate : { $ifNull: [ { $dateToString: { format: '%Y-%m-%dT%H:%M:%SZ', date: '$deliveryData.futDelMethDate'}}, '$$REMOVE' ]} }}";
         return dbQuery;
     }
 

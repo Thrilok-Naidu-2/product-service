@@ -36,7 +36,6 @@ public class DataExtractStatusHelper {
         this.extractName = extractName;
     }
 
-    //TODO commented to fix issues. dont delete , uncomment later
     public DataExtractStatus getDataExtractStatus() {
         return dataExtractStatusRepository.findByExtractName(extractName);
     }
@@ -45,7 +44,6 @@ public class DataExtractStatusHelper {
         return dataExtractStatusRepository.findByExtractNameAndExtractUrl(extractName , extractUrl);
     }
 
-    //TODO commented to fix issues. dont delete , uncomment later
     public DataExtractStatus setExtractionStatus(final ExtractStatus status) {
         DataExtractStatus dataExtractStatus = getDataExtractStatus();
         if (dataExtractStatus == null) {

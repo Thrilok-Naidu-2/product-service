@@ -17,8 +17,6 @@ jar {
 // overrides root with extra property
 integrationTest {
     systemProperties = System.properties
-    systemProperty 'spring.profiles.active', 'integration'
-    runWithMongoDb = true
 }
 
 dependencies {
