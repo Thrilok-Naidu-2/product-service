@@ -61,8 +61,6 @@ public class ParallelDataExtractServiceImpl implements ParallelDataExtractServic
     }
 
     private DataExtractStatus restartDataExtract(final ProductRequest productRequest, final DataExtractStatus previousDataExtractStatus) {
-        //TODO check usage
-        //final String transactionId = generateTransactionId();
         final DataExtractStatus dataExtractStatus = statusHelper.setExtractionStatusByUrl(STARTED, productRequest.getUrl(), previousDataExtractStatus);
         triggerDataExtract(productRequest, dataExtractStatus);
         return dataExtractStatus;

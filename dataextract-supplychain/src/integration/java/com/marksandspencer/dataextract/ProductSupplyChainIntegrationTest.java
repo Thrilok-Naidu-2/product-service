@@ -3,14 +3,7 @@ package com.marksandspencer.dataextract;
 import com.marksandspencer.dataextract.domain.Product;
 import com.marksandspencer.dataextract.repository.ProductSupplyChainRepository;
 import com.marksandspencer.dataextract.testutils.ProductFactory;
-import io.restassured.parsing.Parser;
-import io.restassured.response.ValidatableResponse;
 import org.springframework.beans.factory.annotation.Autowired;
-
-import static java.util.Arrays.asList;
-import static org.hamcrest.MatcherAssert.assertThat;
-import static org.hamcrest.Matchers.greaterThanOrEqualTo;
-import static org.junit.Assert.assertTrue;
 
 public class ProductSupplyChainIntegrationTest extends BaseParallelDataExtractIntegrationTest {
 
@@ -59,13 +52,4 @@ public class ProductSupplyChainIntegrationTest extends BaseParallelDataExtractIn
         supplyChainRepository.delete(testProduct.getProductId());
     }
 
-    @Override
-    protected void assertContentValues(ValidatableResponse blobContent) {
-        Product[] products =
-                blobContent
-                        .defaultParser(Parser.JSON) //need to specify the parser explicitly because the response comes back as application/octet-stream
-                        .extract().as(Product[].class);
-        assertThat(products.length, greaterThanOrEqualTo(1));
-        assertTrue((asList(products).contains(testProduct)));
-    }
 }

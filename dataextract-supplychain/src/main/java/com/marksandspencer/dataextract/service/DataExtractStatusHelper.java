@@ -118,11 +118,6 @@ public class DataExtractStatusHelper {
         return DataExtractTimeUtils.hasExpired(dataExtractStatus.getExtractTime(), parallelExtractProcessingConfig.getExtractInterval());
     }
 
-    //TODO commented to identify usage. dont delete , check weather needed
-    /*public String getExtractName() {
-        return extractName;
-    }*/
-
     private String getCurrentTimestampAsString() {
         final LocalDateTime localDateTime =  LocalDateTime.now();
         return localDateTime.format(DateTimeFormatter.ofPattern("yyyyMMdd-HHmmss"));

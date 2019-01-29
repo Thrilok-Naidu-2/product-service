@@ -12,7 +12,7 @@ import static java.util.stream.Collectors.toMap;
 /**
  * Created by 1262655 on 1/29/2019.
  */
-public class DeliveryDataEnumMapping implements EnumMapping{
+public class DeliveryDataEnumMapping implements EnumMapping {
 
     static {
         CONSTANTS.put(DeliveryType.class,

@@ -71,8 +71,6 @@ public abstract class BaseParallelDataExtractIntegrationTest {
 
     protected abstract String getExtractContentSchemaJson();
 
-    protected abstract void assertContentValues(ValidatableResponse blobContent);
-
     protected abstract void createTestEntities();
 
     protected abstract void deleteTestEntities();
@@ -153,7 +151,6 @@ public abstract class BaseParallelDataExtractIntegrationTest {
                         .then()
                         .statusCode(HTTP_CODE_OK)
                         .body(JsonSchemaValidator.matchesJsonSchemaInClasspath(getExtractContentSchemaJson()));
-        assertContentValues(blobContent);
     }
 
     @Test
