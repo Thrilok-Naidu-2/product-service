@@ -77,9 +77,10 @@ public class ApplicationConfig {
     }
 
     @Bean
-    public MongoTemplate mongoTemplate(MongoDbFactory mongoDbFactory, MongoMappingContext context, EnumToStringConverter enumToStringConverter) {
+    public MongoTemplate mongoTemplate(MongoDbFactory mongoDbFactory, MongoMappingContext context,
+                                       EnumToStringConverter enumToStringConverter , EnumConverterFactory enumConverterFactory) {
         MappingMongoConverter mappingMongoConverter = new MappingMongoConverter(new DefaultDbRefResolver(mongoDbFactory), context);
-        mappingMongoConverter.setCustomConversions(new CustomConversions(Arrays.asList(enumToStringConverter, new EnumConverterFactory())));
+        mappingMongoConverter.setCustomConversions(new CustomConversions(Arrays.asList(enumToStringConverter, enumConverterFactory)));
         MongoTemplate mongoTemplate = new MongoTemplate(mongoDbFactory, mappingMongoConverter);
         mappingMongoConverter.afterPropertiesSet();
         return mongoTemplate;
