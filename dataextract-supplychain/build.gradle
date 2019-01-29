@@ -27,7 +27,7 @@ dependencies {
     compile "ch.qos.logback:logback-access:1.2.1"
     compile "com.microsoft.azure:azure-storage:6.0.0"
     compile "com.marksandspencer:blob-framework:0.6"
-    compile "com.marksandspencer:common-utils:1.0.57"
+    compile "com.marksandspencer:common-utils:1.0.61"
 }
 
 mongo {

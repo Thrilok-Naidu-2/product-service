@@ -17,8 +17,8 @@ public class DeliveryFactory {
 		final DeliveryData deliveryData = new DeliveryData();
 		product.setProductId(DEFAULT_PRODUCT_ID);
 		deliveryData.setDeliveryMethod("A");
-		deliveryData.setDelMethDesc(DeliveryMethodEnums.DeliveryType.Ambient);
-		deliveryData.setFutDelMethDesc(DeliveryMethodEnums.FutureDeliveryType.Ambient);
+		deliveryData.setDelMethDesc(DeliveryMethodEnums.DeliveryType.AMBIENT);
+		deliveryData.setFutDelMethDesc(DeliveryMethodEnums.FutureDeliveryType.AMBIENT);
 		deliveryData.setFutureDeliveryMethod("A");
 		product.setDeliveryData(deliveryData);
 		return product;
