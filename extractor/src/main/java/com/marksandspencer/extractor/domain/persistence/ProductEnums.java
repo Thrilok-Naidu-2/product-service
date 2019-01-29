@@ -3,8 +3,8 @@ package com.marksandspencer.extractor.domain.persistence;
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonValue;
-import com.marksandspencer.extractor.utils.EnumCustomConvertable;
-import com.marksandspencer.extractor.utils.EnumMapping;
+import com.marksandspencer.utils.enumconverters.EnumCustomConvertable;
+import com.marksandspencer.utils.enumconverters.EnumMapping;
 
 
 @JsonInclude(JsonInclude.Include.NON_EMPTY)

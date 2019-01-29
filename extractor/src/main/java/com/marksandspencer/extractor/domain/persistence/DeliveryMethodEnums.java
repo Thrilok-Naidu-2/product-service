@@ -3,8 +3,9 @@ package com.marksandspencer.extractor.domain.persistence;
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonValue;
-import com.marksandspencer.extractor.utils.EnumCustomConvertable;
-import com.marksandspencer.extractor.utils.EnumMapping;
+import com.marksandspencer.utils.enumconverters.EnumCustomConvertable;
+import com.marksandspencer.utils.enumconverters.EnumMapping;
+
 
 
 @JsonInclude(JsonInclude.Include.NON_EMPTY)
@@ -12,7 +13,7 @@ public class DeliveryMethodEnums {
 
 	public static final String NOT_DEFINED = "NotDefined";
 
-	public enum DeliveryType implements EnumCustomConvertable {
+	public enum DeliveryType implements EnumCustomConvertable  {
 		AMBIENT("Ambient"),
 		REPLENISHMENT2("Replenishment2"),
 		COLDCHAIN("ColdChain"),

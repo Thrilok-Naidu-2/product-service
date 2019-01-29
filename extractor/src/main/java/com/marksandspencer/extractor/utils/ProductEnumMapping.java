@@ -1,40 +1,36 @@
 package com.marksandspencer.extractor.utils;
 
-import com.marksandspencer.extractor.domain.persistence.DeliveryMethodEnums.FutureDeliveryType;
 import com.marksandspencer.extractor.domain.persistence.DeliveryMethodEnums.DeliveryType;
-
-import com.marksandspencer.extractor.domain.persistence.ProductEnums.ProductCategory;
-import com.marksandspencer.extractor.domain.persistence.ProductEnums.PeriodIndicatorEnum;
-import com.marksandspencer.extractor.domain.persistence.ProductEnums.DemandPlanningStatus;
-import com.marksandspencer.extractor.domain.persistence.ProductEnums.ColourChart;
-import com.marksandspencer.extractor.domain.persistence.ProductEnums.CatchweightType;
-import com.marksandspencer.extractor.domain.persistence.ProductEnums.BoxedHanging;
+import com.marksandspencer.extractor.domain.persistence.DeliveryMethodEnums.FutureDeliveryType;
 import com.marksandspencer.extractor.domain.persistence.ProductEnums.AssortmentListType;
 import com.marksandspencer.extractor.domain.persistence.ProductEnums.BarcodeType;
 import com.marksandspencer.extractor.domain.persistence.ProductEnums.BaseTradeItemFormat;
-import com.marksandspencer.extractor.domain.persistence.ProductEnums.SeasonCode;
+import com.marksandspencer.extractor.domain.persistence.ProductEnums.BoxedHanging;
+import com.marksandspencer.extractor.domain.persistence.ProductEnums.CatchweightType;
+import com.marksandspencer.extractor.domain.persistence.ProductEnums.ColourChart;
+import com.marksandspencer.extractor.domain.persistence.ProductEnums.DemandPlanningStatus;
+import com.marksandspencer.extractor.domain.persistence.ProductEnums.PeriodIndicatorEnum;
+import com.marksandspencer.extractor.domain.persistence.ProductEnums.ProductCategory;
 import com.marksandspencer.extractor.domain.persistence.ProductEnums.ProductType;
+import com.marksandspencer.extractor.domain.persistence.ProductEnums.SeasonCode;
 import com.marksandspencer.extractor.domain.persistence.ProductEnums.TextDescType;
-
-
 import com.marksandspencer.extractor.domain.persistence.ProductGroups.OrderType;
-import com.marksandspencer.extractor.domain.persistence.StoreDisplaySales.HospStkMoveType;
 import com.marksandspencer.extractor.domain.persistence.StoreDisplaySales.DisplayMethod;
-
+import com.marksandspencer.extractor.domain.persistence.StoreDisplaySales.HospStkMoveType;
 import com.marksandspencer.extractor.enums.BomUnitQuantityEnum;
+import org.springframework.stereotype.Component;
+import com.marksandspencer.utils.enumconverters.EnumMapping;
 
-
-import java.util.HashMap;
-import java.util.Map;
 import java.util.function.Function;
 
 import static java.util.Arrays.stream;
 import static java.util.stream.Collectors.toMap;
 
-public class EnumMapping {
-	private static final Map<Class, Map<String, ? extends EnumCustomConvertable>> CONSTANTS = new HashMap<>();
+@Component
+public class ProductEnumMapping implements EnumMapping {
 
 	static {
+
 		CONSTANTS.put(ProductCategory.class,
 				stream(ProductCategory.values()).collect(toMap(ProductCategory::value, Function.identity())));
 
@@ -91,15 +87,4 @@ public class EnumMapping {
 
 	}
 
-	public static <T> T getEnum(Class<T> enumType, String value) {
-		if (value == null) {
-			return null;
-		}
-		final T enumObject = (T) CONSTANTS.get(enumType).get(value);
-		if (enumObject == null) {
-			throw new IllegalArgumentException(value);
-		} else {
-			return enumObject;
-		}
-	}
 }

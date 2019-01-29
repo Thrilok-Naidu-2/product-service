@@ -4,10 +4,11 @@ import com.marksandspencer.eventhub.service.EventHubService;
 import com.marksandspencer.events.integrity.service.EventIntegrityService;
 import com.marksandspencer.extractor.domain.kafka.I0016Message;
 import com.marksandspencer.extractor.domain.mq.I0022Message;
-import com.marksandspencer.extractor.utils.EnumConverterFactory;
-import com.marksandspencer.extractor.utils.EnumToStringConverter;
+
 import com.marksandspencer.extractor.utils.SizeLookupKeyToStringConverter;
 import com.marksandspencer.extractor.utils.StringToSizeLookupKeyConverter;
+import com.marksandspencer.utils.enumconverters.EnumConverterFactory;
+import com.marksandspencer.utils.enumconverters.EnumToStringConverter;
 import com.marksandspencer.utils.json.util.ValidationJsonUtils;
 import com.marksandspencer.utils.xstream.XStreamFactory;
 import com.mongodb.MongoClient;
@@ -24,6 +25,7 @@ import org.springframework.cache.annotation.EnableCaching;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.ComponentScan;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.context.annotation.FilterType;
 import org.springframework.context.annotation.Profile;
 import org.springframework.data.mongodb.MongoDbFactory;
 import org.springframework.data.mongodb.core.MongoTemplate;
@@ -42,7 +44,7 @@ import java.util.Collection;
 @EnableSpringDataWebSupport
 @EnableCaching
 @Configuration
-@ComponentScan(value = {"com.marksandspencer.utils", "com.marksandspencer.extractor"})
+@ComponentScan(value = {"com.marksandspencer.utils", "com.marksandspencer.extractor" }, excludeFilters = @ComponentScan.Filter(type = FilterType.REGEX, pattern = "com.marksandspencer.utils.serverless.*"))
 public class ApplicationConfig extends WebMvcConfigurerAdapter {
 
 	/**
@@ -78,9 +80,9 @@ public class ApplicationConfig extends WebMvcConfigurerAdapter {
 	@Profile("!test")
 	public MongoClientURI mongoClientURI(final DatabaseConfig databaseConfig, final SecurityConfig securityConfig) {
 		if (securityConfig.getAzureConn()) {
-			return new MongoClientURI(databaseConfig.getUri(), MongoClientOptions.builder().sslEnabled(true).maxConnectionIdleTime(maxConnectionIdleTimeInMs));
+			return new MongoClientURI(databaseConfig.getUri(), MongoClientOptions.builder().sslInvalidHostNameAllowed(true).sslEnabled(true).maxConnectionIdleTime(maxConnectionIdleTimeInMs));
 		} else {
-			return new MongoClientURI(databaseConfig.getUri(), MongoClientOptions.builder().sslEnabled(false).maxConnectionIdleTime(maxConnectionIdleTimeInMs));
+			return new MongoClientURI(databaseConfig.getUri(), MongoClientOptions.builder().sslInvalidHostNameAllowed(true).sslEnabled(false).maxConnectionIdleTime(maxConnectionIdleTimeInMs));
 		}
 	}
 
@@ -155,11 +157,12 @@ public class ApplicationConfig extends WebMvcConfigurerAdapter {
 	public MongoTemplate mongoTemplate(MongoDbFactory mongoDbFactory, MongoMappingContext context,
 									   EnumToStringConverter enumToStringConverter,
 									   StringToSizeLookupKeyConverter stringToSizeLookupKeyConverter,
-									   SizeLookupKeyToStringConverter sizeLookupKeyToStringConverter ) {
+									   SizeLookupKeyToStringConverter sizeLookupKeyToStringConverter,
+									   EnumConverterFactory converterFactory) {
 
 		MappingMongoConverter mappingMongoConverter = new MappingMongoConverter(new DefaultDbRefResolver(mongoDbFactory), context);
-		mappingMongoConverter.setCustomConversions(new CustomConversions(Arrays.asList(enumToStringConverter, new EnumConverterFactory(),
-				stringToSizeLookupKeyConverter, sizeLookupKeyToStringConverter)));
+
+		mappingMongoConverter.setCustomConversions(new CustomConversions(Arrays.asList(stringToSizeLookupKeyConverter, sizeLookupKeyToStringConverter, enumToStringConverter, converterFactory)));
 
 		MongoTemplate mongoTemplate = new MongoTemplate(mongoDbFactory, mappingMongoConverter);
 		mappingMongoConverter.afterPropertiesSet();
