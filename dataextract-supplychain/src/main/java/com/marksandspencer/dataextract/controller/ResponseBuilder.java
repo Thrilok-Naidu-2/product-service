@@ -44,7 +44,6 @@ public class ResponseBuilder {
 
     private static final String COMPLETED_STATUS = "COMPLETED";
 
-    //TODO check
     private static final String FAILED_STATUS = "FAILED";
 
     public static final String PARALLEL_PRODUCT_SUPPLY_CHAIN_LIST = "parallelProductSupplyChainList";
@@ -169,8 +168,7 @@ public class ResponseBuilder {
     public ErrorResponse createErrorResponse(final Throwable throwable) {
         return new ErrorResponse(throwable.getMessage());
     }
-
-    //TODO check weather required
+    
     public ErrorResponse createErrorResponse(String message) {
         return new ErrorResponse(message);
     }
