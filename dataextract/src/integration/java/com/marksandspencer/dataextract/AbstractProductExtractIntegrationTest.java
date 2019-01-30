@@ -25,6 +25,7 @@ import org.junit.runner.RunWith;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.context.embedded.LocalServerPort;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.context.annotation.ComponentScan;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.context.junit4.SpringRunner;
@@ -41,6 +42,7 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
 import java.util.zip.GZIPInputStream;
+
 
 import static com.marksandspencer.dataextract.domain.ProductEnums.AssortmentListType.C_AND_H;
 import static com.marksandspencer.dataextract.domain.ProductEnums.AssortmentListType.FOODS;
@@ -64,6 +66,7 @@ import static org.springframework.boot.test.context.SpringBootTest.WebEnvironmen
 @SpringBootTest(webEnvironment = RANDOM_PORT)
 @TestPropertySource(properties = {"security.basic.enabled = false"})
 @ActiveProfiles("integrationtest")
+
 public abstract class AbstractProductExtractIntegrationTest {
 
     public static final String USAGE_MESSAGE = "The current test is designed to be run against an empty collection. Use in memory mongo OR a dedicated db instance with empty collection OR refactor the test.";
@@ -151,11 +154,11 @@ public abstract class AbstractProductExtractIntegrationTest {
     @Before
     public void setup() {
         setAuthentication();
-        assertEmptyCollection();
-        buildTestFixture();
+       // assertEmptyCollection();
+        //buildTestFixture();
     }
 
-    @After
+    //@After
     public void teardown() {
         clearUpTestFixure();
     }
@@ -228,7 +231,6 @@ public abstract class AbstractProductExtractIntegrationTest {
     }
 
    @Test
-   @Ignore
     public void shouldProvideValidBlobUrlInCompletedMessage() throws IOException {
         givenFirstExtract();
 
@@ -259,7 +261,6 @@ public abstract class AbstractProductExtractIntegrationTest {
     }
 
     @Test
-    @Ignore
     public void shouldProvideValidZippedBlobUrlInCompletedMessage() throws IOException {
         givenFirstExtract();
 

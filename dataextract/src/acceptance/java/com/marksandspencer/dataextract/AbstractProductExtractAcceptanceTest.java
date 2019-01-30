@@ -43,7 +43,8 @@ import java.util.Collection;
 import java.util.List;
 import java.util.zip.GZIPInputStream;
 
-import static com.marksandspencer.dataextract.domain.ProductEnums.AssortmentListType.C_AND_H;
+
+import static com.marksandspencer.dataextract.domain.ProductEnums.AssortmentListType.ClothingAndHome;
 import static com.marksandspencer.dataextract.domain.ProductEnums.AssortmentListType.FOODS;
 import static com.marksandspencer.dataextract.domain.ProductEnums.AssortmentListType.OUTLET;
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.COMPLETED;
@@ -335,7 +336,7 @@ public abstract class AbstractProductExtractAcceptanceTest {
 
     private void createTestProducts() {
         createTestProducts(FOODS, NUM_OF_FOOD_PRODUCTS, FOOD_ID_BASE, foodProducts);
-        createTestProducts(C_AND_H, NUM_OF_CANDH_PRODUCTS, CANDH_ID_BASE, candhProducts);
+        createTestProducts(ClothingAndHome, NUM_OF_CANDH_PRODUCTS, CANDH_ID_BASE, candhProducts);
         createTestProducts(OUTLET, NUM_OF_OUTLET_PRODUCTS, OUTLET_ID_BASE, outletProducts);
         setConsumerInformationNumberOfServing(foodProducts.get(0));
         setConsumerInformationNumberOfServing(candhProducts.get(0));
