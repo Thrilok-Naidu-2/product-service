@@ -1192,15 +1192,6 @@ public class I0016Message {
         @XStreamAlias("PackNetContent")
         private String packNetContent;
 
-        @XStreamAlias("StartDate")
-        private String startDate;
-
-        @XStreamAlias("EndDate")
-        private String endDate;
-
-        @XStreamAlias("Site")
-        private String site;
-
         public String getUnitNetWeight() {
             return unitNetWeight;
         }
@@ -1217,29 +1208,6 @@ public class I0016Message {
             this.packNetContent = packNetContent;
         }
 
-        public String getStartDate() {
-            return startDate;
-        }
-
-        public void setStartDate(String startDate) {
-            this.startDate = startDate;
-        }
-
-        public String getEndDate() {
-            return endDate;
-        }
-
-        public void setEndDate(String endDate) {
-            this.endDate = endDate;
-        }
-
-        public String getSite() {
-            return site;
-        }
-
-        public void setSite(String site) {
-            this.site = site;
-        }
     }
 
     public static class HierarchyLevel {
