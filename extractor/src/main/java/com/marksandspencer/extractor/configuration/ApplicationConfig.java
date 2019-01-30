@@ -80,9 +80,9 @@ public class ApplicationConfig extends WebMvcConfigurerAdapter {
 	@Profile("!test")
 	public MongoClientURI mongoClientURI(final DatabaseConfig databaseConfig, final SecurityConfig securityConfig) {
 		if (securityConfig.getAzureConn()) {
-			return new MongoClientURI(databaseConfig.getUri(), MongoClientOptions.builder().sslInvalidHostNameAllowed(true).sslEnabled(true).maxConnectionIdleTime(maxConnectionIdleTimeInMs));
+			return new MongoClientURI(databaseConfig.getUri(), MongoClientOptions.builder().sslEnabled(true).maxConnectionIdleTime(maxConnectionIdleTimeInMs));
 		} else {
-			return new MongoClientURI(databaseConfig.getUri(), MongoClientOptions.builder().sslInvalidHostNameAllowed(true).sslEnabled(false).maxConnectionIdleTime(maxConnectionIdleTimeInMs));
+			return new MongoClientURI(databaseConfig.getUri(), MongoClientOptions.builder().sslEnabled(false).maxConnectionIdleTime(maxConnectionIdleTimeInMs));
 		}
 	}
 
