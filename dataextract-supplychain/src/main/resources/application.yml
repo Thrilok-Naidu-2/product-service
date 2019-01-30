@@ -98,7 +98,6 @@ dataextract:
   kubernetes:
     namespace:  centralservices
     configFileName: dev-kubeconfig.yaml
-    configFileLocation: /etc/kubeconfig/
 
 ---
 spring:
@@ -161,7 +160,6 @@ dataextract:
   kubernetes:
     namespace:  centralservices
     configFileName: dev-kubeconfig.yaml
-    configFileLocation: /etc/kubeconfig/
 
 ---
 spring:
