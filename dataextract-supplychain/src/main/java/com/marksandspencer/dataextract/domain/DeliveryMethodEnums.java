@@ -6,8 +6,10 @@ import com.fasterxml.jackson.annotation.JsonValue;
 import com.marksandspencer.utils.enumconverters.EnumCustomConvertable;
 import com.marksandspencer.utils.enumconverters.EnumMapping;
 
-import java.util.HashMap;
-import java.util.Map;
+import java.util.function.Function;
+
+import static java.util.Arrays.stream;
+import static java.util.stream.Collectors.toMap;
 
 @JsonInclude(JsonInclude.Include.NON_EMPTY)
 public class DeliveryMethodEnums {
@@ -33,12 +35,9 @@ public class DeliveryMethodEnums {
 
 		private String value;
 
-		private static final Map<String, DeliveryType> CONSTANTS = new HashMap<String, DeliveryType>(3);
-
 		static {
-			for (DeliveryType c : values()) {
-				CONSTANTS.put(c.value, c);
-			}
+			EnumMapping.CONSTANTS.put(DeliveryType.class,
+					stream(values()).collect(toMap(DeliveryType::value, Function.identity())));
 		}
 
 		DeliveryType(final String value) {
@@ -89,12 +88,9 @@ public class DeliveryMethodEnums {
 
 		private String value;
 
-		private static final Map<String, FutureDeliveryType> CONSTANTS = new HashMap<String, FutureDeliveryType>(3);
-
 		static {
-			for (FutureDeliveryType c : values()) {
-				CONSTANTS.put(c.value, c);
-			}
+			EnumMapping.CONSTANTS.put(FutureDeliveryType.class,
+					stream(values()).collect(toMap(FutureDeliveryType::value, Function.identity())));
 		}
 
 		FutureDeliveryType(final String value) {
