@@ -11,6 +11,10 @@ import com.marksandspencer.utils.logging.LoggingConstants;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 
+import java.util.function.Function;
+
+import static java.util.Arrays.stream;
+import static java.util.stream.Collectors.toMap;
 
 
 /**
@@ -97,6 +101,11 @@ public class ProductGroups {
 
         OrderType(final String value) {
             this.value = value;
+        }
+
+        static {
+            EnumMapping.CONSTANTS.put(OrderType.class,
+                    stream(OrderType.values()).collect(toMap(OrderType::value, Function.identity())));
         }
 
         /**

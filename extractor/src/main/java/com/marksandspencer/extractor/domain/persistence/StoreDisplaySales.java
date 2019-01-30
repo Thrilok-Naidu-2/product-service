@@ -11,6 +11,11 @@ import com.marksandspencer.utils.logging.LoggingConstants;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 
+import java.util.function.Function;
+
+import static java.util.Arrays.stream;
+import static java.util.stream.Collectors.toMap;
+
 
 /**
  * Class for the StoreDisplaySales object which is a new view that holds attributes for store display or means of sale.
@@ -114,6 +119,11 @@ public class StoreDisplaySales {
             this.value = value;
         }
 
+        static {
+            EnumMapping.CONSTANTS.put(DisplayMethod.class,
+                    stream(DisplayMethod.values()).collect(toMap(DisplayMethod::value, Function.identity())));
+        }
+
         /**
          * Map the string values of DisplayMethod types to the enum.
          *
@@ -147,6 +157,13 @@ public class StoreDisplaySales {
         HospStkMoveType(final String value) {
             this.value = value;
         }
+
+        static {
+            EnumMapping.CONSTANTS.put(HospStkMoveType.class,
+                    stream(HospStkMoveType.values()).collect(toMap(HospStkMoveType::value, Function.identity())));
+        }
+
+
 
         /**
          * Map the string values of DisplayMethod types to the enum.

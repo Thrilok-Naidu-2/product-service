@@ -6,6 +6,11 @@ import com.fasterxml.jackson.annotation.JsonValue;
 import com.marksandspencer.utils.enumconverters.EnumCustomConvertable;
 import com.marksandspencer.utils.enumconverters.EnumMapping;
 
+import java.util.function.Function;
+
+import static java.util.Arrays.stream;
+import static java.util.stream.Collectors.toMap;
+
 
 @JsonInclude(JsonInclude.Include.NON_EMPTY)
 public class ProductEnums {
@@ -21,6 +26,11 @@ public class ProductEnums {
 
 		TextDescType(final String value) {
 			this.value = value;
+		}
+
+		static {
+			EnumMapping.CONSTANTS.put(TextDescType.class,
+					stream(TextDescType.values()).collect(toMap(TextDescType::value, Function.identity())));
 		}
 
 		/**
@@ -53,6 +63,11 @@ public class ProductEnums {
 
 		BaseTradeItemFormat(final String value) {
 			this.value = value;
+		}
+
+		static {
+			EnumMapping.CONSTANTS.put(BaseTradeItemFormat.class,
+					stream(BaseTradeItemFormat.values()).collect(toMap(BaseTradeItemFormat::value, Function.identity())));
 		}
 
 		/**
@@ -89,6 +104,11 @@ public class ProductEnums {
 
 		ProductCategory(final String value) {
 			this.value = value;
+		}
+
+		static {
+			EnumMapping.CONSTANTS.put(ProductCategory.class,
+					stream(ProductCategory.values()).collect(toMap(ProductCategory::value, Function.identity())));
 		}
 
 		/**
@@ -128,6 +148,11 @@ public class ProductEnums {
 			this.value = value;
 		}
 
+		static {
+			EnumMapping.CONSTANTS.put(PeriodIndicatorEnum.class,
+					stream(PeriodIndicatorEnum.values()).collect(toMap(PeriodIndicatorEnum::value, Function.identity())));
+		}
+
 		/**
 		 * Map the string values of PeriodIndicatorEnum types to the enum.
 		 *
@@ -164,6 +189,11 @@ public class ProductEnums {
 			this.value = value;
 		}
 
+		static {
+			EnumMapping.CONSTANTS.put(BarcodeType.class,
+					stream(BarcodeType.values()).collect(toMap(BarcodeType::value, Function.identity())));
+		}
+
 		/**
 		 * Map the string values of Barcode type to the enum.
 		 *
@@ -198,6 +228,11 @@ public class ProductEnums {
 
 		SeasonCode(final String value) {
 			this.value = value;
+		}
+
+		static {
+			EnumMapping.CONSTANTS.put(SeasonCode.class,
+					stream(SeasonCode.values()).collect(toMap(SeasonCode::value, Function.identity())));
 		}
 
 		/**
@@ -263,6 +298,11 @@ public class ProductEnums {
 			this.value = value;
 		}
 
+		static {
+			EnumMapping.CONSTANTS.put(ProductType.class,
+					stream(ProductType.values()).collect(toMap(ProductType::value, Function.identity())));
+		}
+
 		/**
 		 * Map the string values of ProductType types to the enum.
 		 *
@@ -298,6 +338,11 @@ public class ProductEnums {
 			this.value = value;
 		}
 
+		static {
+			EnumMapping.CONSTANTS.put(AssortmentListType.class,
+					stream(AssortmentListType.values()).collect(toMap(AssortmentListType::value, Function.identity())));
+		}
+
 		/**
 		 * Map the string values of ProductType types to the enum.
 		 *
@@ -331,6 +376,11 @@ public class ProductEnums {
 
 		DemandPlanningStatus(final String value) {
 			this.value = value;
+		}
+
+		static {
+			EnumMapping.CONSTANTS.put(DemandPlanningStatus.class,
+					stream(DemandPlanningStatus.values()).collect(toMap(DemandPlanningStatus::value, Function.identity())));
 		}
 
 		/**
@@ -369,6 +419,11 @@ public class ProductEnums {
 			this.value = value;
 		}
 
+		static {
+			EnumMapping.CONSTANTS.put(CatchweightType.class,
+					stream(CatchweightType.values()).collect(toMap(CatchweightType::value, Function.identity())));
+		}
+
 		/**
 		 * Map the string values of CatchweightType types to the enum.
 		 *
@@ -400,6 +455,11 @@ public class ProductEnums {
 
 		ColourChart(final String value) {
 			this.value = value;
+		}
+
+		static {
+			EnumMapping.CONSTANTS.put(ColourChart.class,
+					stream(ColourChart.values()).collect(toMap(ColourChart::value, Function.identity())));
 		}
 
 		/**
@@ -438,6 +498,12 @@ public class ProductEnums {
 		BoxedHanging(final String value) {
 			this.value = value;
 		}
+
+		static {
+			EnumMapping.CONSTANTS.put(BoxedHanging.class,
+					stream(BoxedHanging.values()).collect(toMap(BoxedHanging::value, Function.identity())));
+		}
+
 
 		/**
 		 * Map the string values of BoxedHanging types to the enum.

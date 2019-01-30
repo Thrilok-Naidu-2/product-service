@@ -7,6 +7,11 @@ import com.marksandspencer.utils.enumconverters.EnumCustomConvertable;
 import com.marksandspencer.utils.enumconverters.EnumMapping;
 import com.marksandspencer.utils.logging.LoggingConstants;
 
+import java.util.function.Function;
+
+import static java.util.Arrays.stream;
+import static java.util.stream.Collectors.toMap;
+
 @JsonInclude(JsonInclude.Include.NON_EMPTY)
 public enum BomUnitQuantityEnum implements EnumCustomConvertable {
 
@@ -22,6 +27,11 @@ public enum BomUnitQuantityEnum implements EnumCustomConvertable {
 
 	BomUnitQuantityEnum(final String value) {
 		this.value = value;
+	}
+
+	static {
+		EnumMapping.CONSTANTS.put(BomUnitQuantityEnum.class,
+				stream(BomUnitQuantityEnum.values()).collect(toMap(BomUnitQuantityEnum::value, Function.identity())));
 	}
 
 	/**
