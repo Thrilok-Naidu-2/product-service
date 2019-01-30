@@ -669,29 +669,6 @@ public class MessageProcessingAcceptanceTest {
     }
 
     @Test
-    public void shouldCreateVersion() throws InterruptedException {
-
-        addMessageFromFile(FILE_NAME_PRODUCT_VERSION);
-
-        processMessagesIntoProducts();
-        Product product = products.get(0);
-
-        assertThat(270).isEqualTo(product.getVersion().get(0).getDrainedWeight());
-        assertThat(270).isEqualTo(product.getVersion().get(0).getUnitNetWeight());
-        assertThat(START_DATE1).isEqualTo(product.getVersion().get(0).getRepStartDate());
-        assertThat(END_DATE).isEqualTo(product.getVersion().get(0).getRepEndDate());
-        assertThat(Integer.parseInt("20120802")).isEqualTo(product.getVersion().get(0).getVersion());
-        assertThat(270).isEqualTo(product.getVersion().get(1).getDrainedWeight());
-        assertThat(270).isEqualTo(product.getVersion().get(1).getUnitNetWeight());
-        assertThat(START_DATE).isEqualTo(product.getVersion().get(1).getRepStartDate());
-        assertThat(END_DATE).isEqualTo(product.getVersion().get(1).getRepEndDate());
-        assertThat(product.getVersion().get(0).getVersion()).isNotEqualTo(product.getVersion().get(1).getVersion());
-        assertNotNull(product);
-
-
-    }
-
-    @Test
     public void shouldCreateOrderStartDateAndEndDate() throws InterruptedException {
 
         addMessageFromFile(FILE_NAME_COLOUR);

@@ -175,12 +175,6 @@ public class I0016UpdateParserTest {
 
 	private static final String ARTICLE_NUMBER = "123456";
 
-	private static final LocalDate REPSTART_DATE = LocalDate.of(2013, Month.SEPTEMBER, 27);
-
-	private static final LocalDate REPSTART_DATE1 = LocalDate.of(2012, Month.SEPTEMBER, 27);
-
-	private static final LocalDate REPEND_DATE = LocalDate.of(2024, Month.SEPTEMBER, 27);
-
 	private static final String CONTENT_UNIT = "contentUnitISO";
 
 	private static final String BASE_UOM = "KG";
@@ -1101,7 +1095,6 @@ public class I0016UpdateParserTest {
 		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
 		final List<I0016Message.Uom> uomList = new ArrayList<>();
 		final I0016Message.Uom uom = new I0016Message.Uom();
-		Integer versionId = Integer.parseInt(START_DATE);
 		setUOMList(uom);
 
 		I0016Message.Ean ean = new I0016Message.Ean();
@@ -1122,9 +1115,6 @@ public class I0016UpdateParserTest {
 		final I0016Message.FoodsUnitWeight foodsUnitWeight = new I0016Message.FoodsUnitWeight();
 		foodsUnitWeight.setPackNetContent("12");
 		foodsUnitWeight.setUnitNetWeight(TWO_AS_STRING);
-		foodsUnitWeight.setSite(SITE);
-		foodsUnitWeight.setStartDate(START_DATE);
-		foodsUnitWeight.setEndDate(END_DATE);
 		sapMessage.getPayload().getArticleHeader().getArticles().get(0).setFoodsUnitWeight(Arrays.asList(foodsUnitWeight, foodsUnitWeight));
 
 		sapMessage.getPayload().getArticleHeader().getArticles().get(0).setCompPriceUnit(ONE_AS_STRING);
@@ -1146,130 +1136,6 @@ public class I0016UpdateParserTest {
 		assertTrue("contentUnitISO".equals(resultProductList.get(0).getVersion().get(0).getComparativePricing().getUnitsOfComparison()));
 
 		assertTrue(ARTICLE_NUMBER.equals(resultProductList.get(0).getVersion().get(0).getBarcodes().getUpc().get(0)));
-		assertTrue(versionId.equals(resultProductList.get(0).getVersion().get(0).getVersion()));
-		assertTrue(REPSTART_DATE.equals(resultProductList.get(0).getVersion().get(0).getRepStartDate()));
-		assertTrue(REPEND_DATE.equals(resultProductList.get(0).getVersion().get(0).getRepEndDate()));
-
-	}
-
-	@Test
-	public void shouldCreateMultipleVersionForZ102() {
-		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
-		final List<I0016Message.Uom> uomList = new ArrayList<>();
-		final I0016Message.Uom uom = new I0016Message.Uom();
-		Integer versionId0 = Integer.parseInt(START_DATE);
-		Integer versionId1 = Integer.parseInt(START_DATE1);
-		setUOMList(uom);
-
-		I0016Message.Ean ean = new I0016Message.Ean();
-		ean.setIntlArticleNo(ARTICLE_NUMBER);
-		ean.setIntlArticleNoCat(Z1);
-		List<I0016Message.Ean> eanList = new ArrayList<>();
-		eanList.add(ean);
-		uom.setEan(eanList);
-
-		uomList.add(uom);
-		sapMessage.getPayload().getArticleHeader().getArticles().get(0).setBaseUoM(EA);
-		final I0016Message.ArticleDescription articleDescription = new I0016Message.ArticleDescription();
-		final List<I0016Message.ArticleDescription> articleDescriptions = new ArrayList<>();
-		articleDescriptions.add(articleDescription);
-		sapMessage.getPayload().getArticleHeader().getArticles().get(0).setArticleDescription(articleDescriptions);
-		sapMessage.getPayload().getArticleHeader().getArticles().get(0).setUomList(uomList);
-
-		List<I0016Message.FoodsUnitWeight> foodsUnitWeights = new ArrayList<I0016Message.FoodsUnitWeight>();
-		setFoodUnitList(foodsUnitWeights);
-
-		sapMessage.getPayload().getArticleHeader().getArticles().get(0).setFoodsUnitWeight(foodsUnitWeights);
-		sapMessage.getPayload().getArticleHeader().getArticles().get(0).setCompPriceUnit(ONE_AS_STRING);
-		sapMessage.getPayload().getArticleHeader().getArticles().get(0).setContentUnitISO(CONTENT_UNIT);
-
-		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
-
-		assertTrue(versionId0.equals(resultProductList.get(0).getVersion().get(0).getVersion()));
-		assertTrue(REPSTART_DATE.equals(resultProductList.get(0).getVersion().get(0).getRepStartDate()));
-		assertTrue(REPEND_DATE.equals(resultProductList.get(0).getVersion().get(0).getRepEndDate()));
-		assertTrue(versionId1.equals(resultProductList.get(0).getVersion().get(1).getVersion()));
-		assertTrue(REPSTART_DATE1.equals(resultProductList.get(0).getVersion().get(1).getRepStartDate()));
-		assertTrue(REPEND_DATE.equals(resultProductList.get(0).getVersion().get(1).getRepEndDate()));
-		assertEquals(2.0, resultProductList.get(0).getVersion().get(1).getUnitNetWeight(), 0);
-		assertEquals(13.0, resultProductList.get(0).getVersion().get(1).getDrainedWeight(), 0);
-		assertEquals(resultProductList.get(0).getVersion().get(0).getDepth(), resultProductList.get(0).getVersion().get(1).getDepth());
-		assertEquals(resultProductList.get(0).getVersion().get(0).getGrossWeight(), resultProductList.get(0).getVersion().get(1).getGrossWeight());
-		assertEquals(resultProductList.get(0).getVersion().get(0).getVolume(), resultProductList.get(0).getVersion().get(1).getVolume());
-	}
-
-	@Test
-	public void shouldCreateMultipleVersionForZ106() {
-		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
-		final List<I0016Message.Uom> uomList = new ArrayList<>();
-		final I0016Message.Uom uom = new I0016Message.Uom();
-		Integer versionId1 = Integer.parseInt(START_DATE1);
-		setUOMList(uom);
-
-		I0016Message.Ean ean = new I0016Message.Ean();
-		ean.setIntlArticleNo(ARTICLE_NUMBER);
-		ean.setIntlArticleNoCat(Z1);
-		List<I0016Message.Ean> eanList = new ArrayList<>();
-		eanList.add(ean);
-		uom.setEan(eanList);
-
-		uomList.add(uom);
-		sapMessage.getPayload().getArticleHeader().getArticles().get(0).setBaseUoM(EA);
-		final I0016Message.ArticleDescription articleDescription = new I0016Message.ArticleDescription();
-		final List<I0016Message.ArticleDescription> articleDescriptions = new ArrayList<>();
-		articleDescriptions.add(articleDescription);
-		sapMessage.getPayload().getArticleHeader().getArticles().get(0).setArticleDescription(articleDescriptions);
-		sapMessage.getPayload().getArticleHeader().getArticles().get(0).setUomList(uomList);
-
-		List<I0016Message.FoodsUnitWeight> foodsUnitWeights = new ArrayList<I0016Message.FoodsUnitWeight>();
-		setFoodUnitList(foodsUnitWeights);
-		foodsUnitWeights.get(0).setSite("Z106");
-
-		sapMessage.getPayload().getArticleHeader().getArticles().get(0).setFoodsUnitWeight(foodsUnitWeights);
-		sapMessage.getPayload().getArticleHeader().getArticles().get(0).setCompPriceUnit(ONE_AS_STRING);
-		sapMessage.getPayload().getArticleHeader().getArticles().get(0).setContentUnitISO(CONTENT_UNIT);
-
-
-		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
-		assertTrue(versionId1.equals(resultProductList.get(0).getVersion().get(0).getVersion()));
-		assertTrue(REPSTART_DATE1.equals(resultProductList.get(0).getVersion().get(0).getRepStartDate()));
-		assertTrue(REPEND_DATE.equals(resultProductList.get(0).getVersion().get(0).getRepEndDate()));
-		assertEquals(1, resultProductList.get(0).getVersion().size());
-	}
-
-	@Test
-	public void shouldCreateOneVersionForSameStartDateZ102() {
-		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
-		final List<I0016Message.Uom> uomList = new ArrayList<>();
-		final I0016Message.Uom uom = new I0016Message.Uom();
-		setUOMList(uom);
-
-		I0016Message.Ean ean = new I0016Message.Ean();
-		ean.setIntlArticleNo(ARTICLE_NUMBER);
-		ean.setIntlArticleNoCat(Z1);
-		List<I0016Message.Ean> eanList = new ArrayList<>();
-		eanList.add(ean);
-		uom.setEan(eanList);
-
-		uomList.add(uom);
-		sapMessage.getPayload().getArticleHeader().getArticles().get(0).setBaseUoM(EA);
-		final I0016Message.ArticleDescription articleDescription = new I0016Message.ArticleDescription();
-		final List<I0016Message.ArticleDescription> articleDescriptions = new ArrayList<>();
-		articleDescriptions.add(articleDescription);
-		sapMessage.getPayload().getArticleHeader().getArticles().get(0).setArticleDescription(articleDescriptions);
-		sapMessage.getPayload().getArticleHeader().getArticles().get(0).setUomList(uomList);
-
-		List<I0016Message.FoodsUnitWeight> foodsUnitWeights = new ArrayList<I0016Message.FoodsUnitWeight>();
-		setFoodUnitList(foodsUnitWeights);
-		foodsUnitWeights.get(0).setStartDate(START_DATE1);
-
-		sapMessage.getPayload().getArticleHeader().getArticles().get(0).setFoodsUnitWeight(foodsUnitWeights);
-		sapMessage.getPayload().getArticleHeader().getArticles().get(0).setCompPriceUnit(ONE_AS_STRING);
-		sapMessage.getPayload().getArticleHeader().getArticles().get(0).setContentUnitISO(CONTENT_UNIT);
-
-
-		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
-		assertEquals(1, resultProductList.get(0).getVersion().size());
 	}
 
 	@Test
@@ -2518,17 +2384,10 @@ public class I0016UpdateParserTest {
 		final I0016Message.FoodsUnitWeight foodsUnitWeight = new I0016Message.FoodsUnitWeight();
 		foodsUnitWeight.setPackNetContent("12");
 		foodsUnitWeight.setUnitNetWeight(TWO_AS_STRING);
-		foodsUnitWeight.setSite(SITE);
-		foodsUnitWeight.setStartDate(START_DATE);
-		foodsUnitWeight.setEndDate(END_DATE);
 
 		final I0016Message.FoodsUnitWeight foodsUnitWeight1 = new I0016Message.FoodsUnitWeight();
 		foodsUnitWeight1.setPackNetContent("13");
 		foodsUnitWeight1.setUnitNetWeight(TWO_AS_STRING);
-		foodsUnitWeight1.setSite(SITE);
-		foodsUnitWeight1.setStartDate(START_DATE1);
-		foodsUnitWeight1.setEndDate(END_DATE);
-
 		foodsUnitWeights.add(foodsUnitWeight);
 		foodsUnitWeights.add(foodsUnitWeight1);
 	}
