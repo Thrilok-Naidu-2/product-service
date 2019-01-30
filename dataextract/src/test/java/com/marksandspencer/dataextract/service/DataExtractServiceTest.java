@@ -14,7 +14,6 @@ import org.mockito.runners.MockitoJUnitRunner;
 
 import java.io.IOException;
 import java.time.Instant;
-import java.time.temporal.ChronoUnit;
 
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.COMPLETED;
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.IN_PROGRESS;
@@ -38,9 +37,6 @@ public class DataExtractServiceTest {
     @Mock
     private DataExtractStatusHelper statusHelper;
 
-    @Mock
-    private AsyncExtractor asyncExtractor;
-
     @InjectMocks
     private DataExtractServiceImpl dataExtractService;
 
@@ -57,7 +53,7 @@ public class DataExtractServiceTest {
 
     private static final String statusId = "1000";
 
-    private static final Instant START_TIMESTAMP = Instant.now().minus(1, ChronoUnit.DAYS);
+    private static final Instant START_TIMESTAMP = Instant.now();
 
     private String transactionId = "aee92398485323e43o";
 

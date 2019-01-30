@@ -19,13 +19,11 @@ import io.restassured.response.Response;
 import io.restassured.response.ValidatableResponse;
 import org.junit.After;
 import org.junit.Before;
-import org.junit.Ignore;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.context.embedded.LocalServerPort;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.context.annotation.ComponentScan;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.context.junit4.SpringRunner;
@@ -155,16 +153,15 @@ public abstract class AbstractProductExtractIntegrationTest {
     public void setup() {
         setAuthentication();
        // assertEmptyCollection();
-        //buildTestFixture();
+        buildTestFixture();
     }
 
-    //@After
+    @After
     public void teardown() {
         clearUpTestFixure();
     }
 
     @Test
-    @Ignore
     public void shouldStartExtractionWhenFirstExtract() {
         givenFirstExtract();
 
@@ -175,7 +172,6 @@ public abstract class AbstractProductExtractIntegrationTest {
     }
 
     @Test
-    @Ignore
     public void shouldStartExtractionWhenExtractExpired() {
         givenExtractExpired();
 
@@ -199,7 +195,6 @@ public abstract class AbstractProductExtractIntegrationTest {
     }
 
     @Test
-    @Ignore
     public void shouldNotifyAboutOngoingExtractionWhenExtractStarted() {
         givenExtractStarted();
 
@@ -219,7 +214,6 @@ public abstract class AbstractProductExtractIntegrationTest {
     }
 
     @Test
-    @Ignore
     public void shouldProvideCompletedMessageWhenExtractionCompletedAndNotExpired() {
         givenFirstExtract();
 
@@ -494,7 +488,6 @@ public abstract class AbstractProductExtractIntegrationTest {
     }
 
     @Test
-    @Ignore
     public void shouldValidateRamlForApiConsole() {
         final List<String> validationResults = RamlValidator.validateRamlForApiConsole(RAML_FOLDER_PATH, "api.raml", SCHEMA_EXTENSIONS);
         assertTrue(validationResults.isEmpty());

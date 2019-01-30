@@ -60,12 +60,4 @@ public class ApplicationConfig {
     public BlobManagerHelper blobManagerHelper(final CommonProcessingConfig processingConfig) {
         return new BlobManagerHelper(processingConfig);
     }
-
-/*    	@Bean
-	public DataExtractHelper dataExtractHelper(final DataExtractStatusHelper parallelExtractDataExtractStatusHelper,
-                                                   final BlobAccountConfig blobAccountConfig, final DatabaseConfig databaseConfig,
-                                                   final EventHubConfig eventHubConfig,
-                                                   final BlobManagerHelper blobManagerHelper) {
-		return new DataExtractHelper(parallelExtractDataExtractStatusHelper, blobAccountConfig, databaseConfig, eventHubConfig, blobManagerHelper);
-	}*/
 }

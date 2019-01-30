@@ -12,13 +12,13 @@ import com.marksandspencer.dataextract.repository.ProductDeletedRepository;
 import com.marksandspencer.dataextract.testutils.ProductDeletedFactory;
 import io.restassured.RestAssured;
 import io.restassured.module.jsv.JsonSchemaValidator;
-import io.restassured.parsing.Parser;
+
 import io.restassured.response.Response;
 import io.restassured.response.ValidatableResponse;
-import org.apache.commons.collections.CollectionUtils;
+
 import org.junit.After;
 import org.junit.Before;
-import org.junit.Ignore;
+
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -37,7 +37,6 @@ import java.io.UnsupportedEncodingException;
 import java.net.URLDecoder;
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
-import java.util.Arrays;
 import java.util.List;
 import java.util.zip.GZIPInputStream;
 
@@ -128,13 +127,12 @@ public abstract class AbstractProductDeletedExtractIntegrationTest {
         buildTestFixture();
     }
 
-//    @After
-//    public void teardown() {
-//        clearUpTestFixure();
-//    }
+    @After
+    public void teardown() {
+        clearUpTestFixure();
+    }
 
     @Test
-    @Ignore
     public void shouldStartExtractionWhenFirstExtract() {
         givenFirstExtract();
 
@@ -145,7 +143,6 @@ public abstract class AbstractProductDeletedExtractIntegrationTest {
     }
 
     @Test
-    @Ignore
     public void shouldStartExtractionWhenExtractExpired() {
         givenExtractExpired();
 
@@ -157,7 +154,6 @@ public abstract class AbstractProductDeletedExtractIntegrationTest {
 
 
     @Test
-    @Ignore
     public void shouldNotifyAboutOngoingExtractionWhenExtractStarted() {
         givenExtractStarted();
 
@@ -165,7 +161,6 @@ public abstract class AbstractProductDeletedExtractIntegrationTest {
     }
 
     @Test
-    @Ignore
     public void shouldProvideCompletedMessageWhenExtractionCompletedAndNotExpired() {
         givenFirstExtract();
 

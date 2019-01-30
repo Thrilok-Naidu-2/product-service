@@ -137,7 +137,7 @@ public class ProductEnums  {
 		}
 	}
 
-	public enum PeriodIndicatorEnum implements EnumCustomConvertable{
+	public enum PeriodIndicatorEnum implements EnumCustomConvertable {
 	    H("Hour"),
 	    D("Day"),
 	    W("Week"),
@@ -340,7 +340,7 @@ public class ProductEnums  {
 	    }
 	}
 
-	public enum Status  implements EnumCustomConvertable{
+	public enum Status  implements EnumCustomConvertable {
 		ACTIVE("Active"),
 		INACTIVE("Inactive"),
 		NOT_PLANNED("NotPlanned"),
@@ -468,7 +468,7 @@ public class ProductEnums  {
 		}
 	}
 
-	public enum BoxedHanging implements EnumCustomConvertable{
+	public enum BoxedHanging implements EnumCustomConvertable {
 		BOXED("Boxed"),
 		HANGING("Hanging"),
 		FREIGHT_BOX_STANDARD_HANGING("FreightBoxStandardHanging"),

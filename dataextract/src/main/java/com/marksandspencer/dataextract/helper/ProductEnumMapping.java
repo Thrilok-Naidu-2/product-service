@@ -6,7 +6,9 @@ import com.marksandspencer.utils.enumconverters.EnumCustomConvertable;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.function.Function;
+
 import static java.util.Arrays.stream;
+
 import static java.util.stream.Collectors.toMap;
 
 public class ProductEnumMapping {

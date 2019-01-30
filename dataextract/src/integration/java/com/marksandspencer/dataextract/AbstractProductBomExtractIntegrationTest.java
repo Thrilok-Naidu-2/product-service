@@ -19,7 +19,6 @@ import io.restassured.response.Response;
 import io.restassured.response.ValidatableResponse;
 import org.junit.After;
 import org.junit.Before;
-import org.junit.Ignore;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -144,7 +143,6 @@ public abstract class AbstractProductBomExtractIntegrationTest {
     }
 
     @Test
-    @Ignore
     public void shouldStartExtractionWhenFirstExtract() {
         givenFirstExtract();
 
@@ -156,7 +154,6 @@ public abstract class AbstractProductBomExtractIntegrationTest {
     }
 
     @Test
-    @Ignore
     public void shouldStartExtractionWhenExtractExpired() {
         givenExtractExpired();
 
@@ -178,7 +175,6 @@ public abstract class AbstractProductBomExtractIntegrationTest {
     }
 
     @Test
-    @Ignore
     public void shouldNotifyAboutOngoingExtractionWhenExtractStarted() {
         givenExtractStarted();
 
@@ -198,7 +194,6 @@ public abstract class AbstractProductBomExtractIntegrationTest {
     }
 
     @Test
-    @Ignore
     public void shouldProvideCompletedMessageWhenExtractionCompletedAndNotExpired() {
         givenFirstExtract();
 
@@ -210,7 +205,6 @@ public abstract class AbstractProductBomExtractIntegrationTest {
     }
 
     @Test
-    @Ignore
     public void shouldProvideValidBlobUrlInCompletedMessage() throws IOException {
         givenFirstExtract();
 
@@ -239,7 +233,6 @@ public abstract class AbstractProductBomExtractIntegrationTest {
     }
 
     @Test
-    @Ignore
     public void shouldProvideValidZippedBlobUrlInCompletedMessage() throws IOException {
         givenFirstExtract();
 
