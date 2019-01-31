@@ -3,13 +3,17 @@ package com.marksandspencer.extractor.enums;
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonValue;
+import com.marksandspencer.utils.enumconverters.EnumCustomConvertable;
+import com.marksandspencer.utils.enumconverters.EnumMapping;
 import com.marksandspencer.utils.logging.LoggingConstants;
 
-import java.util.HashMap;
-import java.util.Map;
+import java.util.function.Function;
+
+import static java.util.Arrays.stream;
+import static java.util.stream.Collectors.toMap;
 
 @JsonInclude(JsonInclude.Include.NON_EMPTY)
-public enum BomUnitQuantityEnum {
+public enum BomUnitQuantityEnum implements EnumCustomConvertable {
 
 	P1("P1"),
 	EA("EA"),
@@ -20,16 +24,14 @@ public enum BomUnitQuantityEnum {
 
 	private String value;
 
-	private static final Map<String, BomUnitQuantityEnum> CONSTANTS = new HashMap<>();
-
-	static {
-		for (BomUnitQuantityEnum c : values()) {
-			CONSTANTS.put(c.value, c);
-		}
-	}
 
 	BomUnitQuantityEnum(final String value) {
 		this.value = value;
+	}
+
+	static {
+		EnumMapping.CONSTANTS.put(BomUnitQuantityEnum.class,
+				stream(BomUnitQuantityEnum.values()).collect(toMap(BomUnitQuantityEnum::value, Function.identity())));
 	}
 
 	/**
@@ -41,13 +43,9 @@ public enum BomUnitQuantityEnum {
 	 */
 	@JsonCreator
 	public static BomUnitQuantityEnum fromValue(final String value) {
-		final BomUnitQuantityEnum constant = CONSTANTS.get(value);
-		if (constant == null) {
-			throw new IllegalArgumentException(value);
-		} else {
-			return constant;
-		}
+		return EnumMapping.getEnum(BomUnitQuantityEnum.class, value);
 	}
+
 
 	@JsonValue
 	public String value() {

@@ -92,7 +92,7 @@ public class ProductColoursBulkUpdater extends AbstractProductAttributeBulkUpdat
 	}
 
 	private Query getQueryToFindColour(String colourCode) {
-		Criteria criteria = new Criteria(COLOURS_FIELD).elemMatch(new Criteria(COLOUR_CODE_FIELD).is(colourCode).and(COLOUR_CHART_FIELD).is(MANDS.name()));
+		Criteria criteria = new Criteria(COLOURS_FIELD).elemMatch(new Criteria(COLOUR_CODE_FIELD).is(colourCode).and(COLOUR_CHART_FIELD).is(MANDS.value()));
 		return new Query().addCriteria(criteria);
 	}
 
