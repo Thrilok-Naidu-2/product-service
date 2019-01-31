@@ -40,8 +40,8 @@ public class DataExtractHelper {
     /**
      * Creates AciVariables and populates environment variable to be passed to aci.
      *
-     * @param productRequest Input supplierRequest.
-     * @param statusId  MongoId of parallel supplier dataextractstatus.
+     * @param productRequest Input productRequest.
+     * @param statusId  MongoId of parallel product-supplychain dataextractstatus.
      * @return AciVariables
      */
     public DataExtractVariables populateDataExtractVariables(final ProductRequest productRequest, final String statusId) {
@@ -53,8 +53,8 @@ public class DataExtractHelper {
     /**
      * Populates a map of Azure Container Instance environment variable.
      *
-     * @param productRequest Input pricerequest.
-     * @param statusId MongoId of parallel price dataextractstatus.
+     * @param productRequest Input productRequest.
+     * @param statusId MongoId of parallel product-supplychain dataextractstatus.
      * @return Map of Aci Enviroment variable.
      */
     public Map<String, String> populateDataExtractEnvironmentVariables(final ProductRequest productRequest, final String statusId) {

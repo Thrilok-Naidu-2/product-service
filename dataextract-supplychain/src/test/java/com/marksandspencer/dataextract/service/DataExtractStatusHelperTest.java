@@ -32,7 +32,7 @@ public class DataExtractStatusHelperTest {
 
     private static final String EXTRACT_NAME = "extractName1";
 
-    private static final String EXTRACT_URL = "/api/supplier/v1/dataextract";
+    private static final String EXTRACT_URL = "api/products/v1/context/dataextract/supplyChainMethod";
 
     @Mock
     private DataExtractStatusRepository dataExtractStatusRepository;

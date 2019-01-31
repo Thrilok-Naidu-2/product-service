@@ -24,7 +24,7 @@ public class ProductRequestBuilderTest {
 
 	private ProductRequest productRequest;
 
-	private String url = "/api/supplier/v1/dataextract";
+	private String url = "api/products/v1/context/dataextract/deliveryData";
 
 	private String queryType = "deliverydata";
 

@@ -43,7 +43,7 @@ public class ParallelDataExtractServiceTest {
 	@InjectMocks
 	private ParallelDataExtractServiceImpl parallelDataExtractService;
 
-	private static final String URL = "api/supplier/v1/dataextract";
+	private static final String URL = "api/products/v1/context/dataextract/supplyChainMethod";
 
 	private static final String EXTRACT_NAME = "parallelProductSupplyChainList";
 
@@ -65,7 +65,7 @@ public class ParallelDataExtractServiceTest {
 	@Test
 	public void shouldStartNewExtractIfNeedNewExtract() {
 
-		givenSupplierRequest();
+		givenProductRequest();
 
 		mockCommonBehaviour();
 
@@ -80,7 +80,7 @@ public class ParallelDataExtractServiceTest {
 	@Test
 	public void shouldNotStartNewExtractIfDoesNotNeedNewExtract() {
 
-		givenSupplierRequest();
+		givenProductRequest();
 
 		mockCommonBehaviour();
 
@@ -97,7 +97,7 @@ public class ParallelDataExtractServiceTest {
 	@Test
 	public void shouldSetStatusAsInProgressIfExtractIsRunning() {
 
-		givenSupplierRequest();
+		givenProductRequest();
 
 		mockCommonBehaviour();
 
@@ -113,7 +113,7 @@ public class ParallelDataExtractServiceTest {
 	@Test
 	public void shouldSetStatusAsRestartedIfExtractHasFailed() {
 
-		givenSupplierRequest();
+		givenProductRequest();
 
 		mockCommonBehaviour();
 
@@ -126,7 +126,7 @@ public class ParallelDataExtractServiceTest {
 		thenAssertExtractIsRestarted();
 	}
 
-	private void givenSupplierRequest() {
+	private void givenProductRequest() {
 		productRequest.setUrl(URL);
 	}
 
