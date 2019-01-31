@@ -26,7 +26,7 @@ logging.level.com.marksandspencer: INFO
 logging.level.product-service-dataextract-aop: off
 
 processing:
-  fullProductExtract:
+  productExtract:
     extractInterval:  16
     estimatedTimeToCreateInSec: 300
     maxHeartbeatAgeInSec: 120
@@ -43,11 +43,16 @@ storage:
       accountName: devdataextractblob
       endPointSuffix: core.windows.net
     resourceContext:
-      fullProductExtract:
+      productExtract:
         storageAccessPolicyName: productExtractSasPolicy
         containerName:  productextracts
         blobName: product.json
         blobNameZipped: product.json.gz
+      productDeletedExtract:
+        storageAccessPolicyName: productDeletedExtractSasPolicy
+        containerName:  productdeletedextracts
+        blobName: productdeleted.json
+        blobNameZipped: productdeleted.json.gz
 
 eventhub:
   sasKeyName: es
@@ -65,32 +70,6 @@ dataextract:
     namespace:  centralservices
     configFileName: dev-kubeconfig.yaml
     configFileLocation: D:/MS/product-service/dataextract/src/main/resources/
-
----
-spring:
-  profiles: acceptancetest
-  data:
-    mongodb:
-      host: localhost
-      port: 27027
-  mongodb:
-    embedded:
-      features: ONLY_WITH_SSL,sync_delay,no_http_interface_arg
-      version: 3.6.4
-
-storage:
-  blob:
-    resourceContext:
-      fullExtract:
-        containerName: acceptancetest-productextracts
-      foodsExtract:
-        containerName: acceptancetest-productextracts
-      candhExtract:
-        containerName: acceptancetest-productextracts
-      bomExtract:
-        containerName: acceptancetest-productextracts
-      productDeletedExtract:
-        containerName:  acceptancetest-productdeletedextracts
 
 ---
 spring:
@@ -135,14 +114,8 @@ spring:
 storage:
   blob:
     resourceContext:
-      fullExtract:
+      productExtract:
         containerName: stage-productextracts
-      foodsExtract:
-        containerName: stage-productextracts
-      candhExtract:
-        containerName: stage-productextracts
-      bomExtract:
-        containerName: stage-productbomextracts
       productDeletedExtract:
         containerName: stage-productdeletedextracts
 security:
@@ -154,7 +127,7 @@ dataextract:
     configFileName: stage-kubeconfig.yaml
 
 processing:
-  fullProductExtract:
+  productExtract:
     estimatedTimeToCreateInSec: 3600
 
 ---
@@ -174,14 +147,8 @@ spring:
 storage:
   blob:
     resourceContext:
-      fullExtract:
+      productExtract:
         containerName: dev-productextracts
-      foodsExtract:
-        containerName: dev-productextracts
-      candhExtract:
-        containerName: dev-productextracts
-      bomExtract:
-        containerName: dev-productbomextracts
       productDeletedExtract:
         containerName: dev-productdeletedextracts
 security:
@@ -193,7 +160,7 @@ dataextract:
     configFileName: dev-kubeconfig.yaml
 
 processing:
-  fullProductExtract:
+  productExtract:
     estimatedTimeToCreateInSec: 3600
 
 ---
@@ -213,14 +180,8 @@ spring:
 storage:
   blob:
     resourceContext:
-      fullExtract:
+      productExtract:
         containerName: prod-productextracts
-      foodsExtract:
-        containerName: prod-productextracts
-      candhExtract:
-        containerName: prod-productextracts
-      bomExtract:
-        containerName: prod-productbomextracts
       productDeletedExtract:
         containerName: prod-productdeletedextracts
 
@@ -233,7 +194,7 @@ dataextract:
     configFileName: prod-kubeconfig.yaml
 
 processing:
-  fullProductExtract:
+  productExtract:
     estimatedTimeToCreateInSec: 3600
 
 ---

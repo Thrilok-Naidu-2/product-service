@@ -37,17 +37,17 @@ public class BomExtractConfig {
 	//public static final String EXTRACT_STATUS_RECORD_NAME = "bomproduct";
 
 	@Bean("bomExtractBlobContext")
-	public DataExtractBlobContext bomExtractBlobContext(@Value("${storage.blob.resourceContext.fullProductExtract.blobName}") String blobName,
-														  @Value("${storage.blob.resourceContext.fullProductExtract.storageAccessPolicyName}") String storageAccessPolicyName,
-														  @Value("${storage.blob.resourceContext.fullProductExtract.containerName}") String containerName,
+	public DataExtractBlobContext bomExtractBlobContext(@Value("${storage.blob.resourceContext.productExtract.blobName}") String blobName,
+														  @Value("${storage.blob.resourceContext.productExtract.storageAccessPolicyName}") String storageAccessPolicyName,
+														  @Value("${storage.blob.resourceContext.productExtract.containerName}") String containerName,
 														  CommonProcessingConfig processingConfig) {
 		return new DataExtractBlobContext(blobName, storageAccessPolicyName, containerName, processingConfig);
 	}
 
 	@Bean("bomExtractZippedBlobContext")
-	public DataExtractBlobContext bomExtractZippedBlobContext(@Value("${storage.blob.resourceContext.fullProductExtract.blobNameZipped}") String blobName,
-																@Value("${storage.blob.resourceContext.fullProductExtract.storageAccessPolicyName}") String storageAccessPolicyName,
-																@Value("${storage.blob.resourceContext.fullProductExtract.containerName}") String containerName,
+	public DataExtractBlobContext bomExtractZippedBlobContext(@Value("${storage.blob.resourceContext.productExtract.blobNameZipped}") String blobName,
+																@Value("${storage.blob.resourceContext.productExtract.storageAccessPolicyName}") String storageAccessPolicyName,
+																@Value("${storage.blob.resourceContext.productExtract.containerName}") String containerName,
 																CommonProcessingConfig processingConfig) {
 		return new DataExtractBlobContext(blobName, storageAccessPolicyName, containerName, processingConfig);
 	}
@@ -126,11 +126,6 @@ public class BomExtractConfig {
 				kubernetesParameters);
 	}
 
-	/*@Bean
-	public BlobManagerHelper bomBlobManagerHelper(final CommonProcessingConfig processingConfig) {
-		return new BlobManagerHelper(processingConfig);
-	}
-*/
 	@Bean
 	public DataExtractHelper bomdataExtractHelper(final DataExtractStatusHelper bomExtractDataExtractStatusHelper,
 											   final BlobAccountConfig blobAccountConfig, final DatabaseConfig databaseConfig,

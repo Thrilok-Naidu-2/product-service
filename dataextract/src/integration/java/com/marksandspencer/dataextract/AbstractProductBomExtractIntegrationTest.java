@@ -137,7 +137,7 @@ public abstract class AbstractProductBomExtractIntegrationTest {
         buildTestFixture();
     }
 
-   @After
+    @After
     public void teardown() {
         clearUpTestFixure();
     }

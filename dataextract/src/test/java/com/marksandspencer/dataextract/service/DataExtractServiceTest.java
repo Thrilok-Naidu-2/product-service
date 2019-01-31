@@ -14,6 +14,7 @@ import org.mockito.runners.MockitoJUnitRunner;
 
 import java.io.IOException;
 import java.time.Instant;
+import java.time.temporal.ChronoUnit;
 
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.COMPLETED;
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.IN_PROGRESS;
@@ -30,6 +31,9 @@ public class DataExtractServiceTest {
 
     @Mock
     private DataExtractStatus dataExtractStatus;
+
+    @Mock
+    private DataExtractStatus dataExtractStatus1;
 
     @Mock
     private DataExtractStatus newDataExtractStatus;
@@ -53,21 +57,22 @@ public class DataExtractServiceTest {
 
     private static final String statusId = "1000";
 
-    private static final Instant START_TIMESTAMP = Instant.now();
+    private static  Instant START_TIMESTAMP = null;
 
     private String transactionId = "aee92398485323e43o";
 
     @Before
     public void setUp() {
+        START_TIMESTAMP = Instant.now().minus(1, ChronoUnit.DAYS);
         productRequest = new ProductRequest();
         dataExtractStatus = new DataExtractStatus(EXTRACT_NAME , START_TIMESTAMP, null , null, START_TIMESTAMP, transactionId);
     }
 
     @Test
     public void shouldStartNewExtractIfNeedNewExtract() throws IOException {
+        when(statusHelper.getDataExtractStatusByRequestUrl(anyString(), anyString())).thenReturn(dataExtractStatus);
         final DataExtractStatus status = new DataExtractStatus("extractName", Instant.now(), COMPLETED, null, null, null);
         when(statusHelper.needNewExtract(dataExtractStatus)).thenReturn(true);
-        when(statusHelper.getDataExtractStatusByRequestUrl(anyString(), anyString())).thenReturn(dataExtractStatus);
         when(dataExtractHelper.populateDataExtractVariables(productRequest , dataExtractStatus.getId())).thenReturn(new DataExtractVariables());
         dataExtractStatus.setId(statusId);
         when(dataExtractHelper.populateDataExtractVariables(productRequest , dataExtractStatus.getId())).thenReturn(new DataExtractVariables());
@@ -99,7 +104,7 @@ public class DataExtractServiceTest {
 
     @Test
     public void shouldSetStatusToInProgressIfExtractAlreadyRunning() throws IOException {
-        final DataExtractStatus status = new DataExtractStatus("extractName", Instant.now(), STARTED, null, null, null);
+        final DataExtractStatus status = new DataExtractStatus("extractName", START_TIMESTAMP, STARTED, null, null, null);
         final DataExtractStatus expectedStatus = cloneStatus(status);
         expectedStatus.setExtractStatus(IN_PROGRESS);
         when(statusHelper.isDataExtractFailed(dataExtractStatus)).thenReturn(false);
@@ -119,7 +124,7 @@ public class DataExtractServiceTest {
     }
 
     private void mockCommonBehaviour() {
-        final DataExtractStatus status = new DataExtractStatus("extractName", Instant.now(), IN_PROGRESS, null, null, null);
+        final DataExtractStatus status = new DataExtractStatus("extractName", START_TIMESTAMP, IN_PROGRESS, null, null, null);
         when(statusHelper.getDataExtractStatusByRequestUrl(anyString(), anyString())).thenReturn(cloneStatus(status));
         when(statusHelper.setExtractionStatusByUrl(any(), any(), any(), any())).thenReturn(cloneStatus(status));
         when(statusHelper.setExtractionStatusByUrl(any() , any(), any(), any(), any())).thenReturn(cloneStatus(status));

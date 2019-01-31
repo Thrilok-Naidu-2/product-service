@@ -47,10 +47,4 @@ public class ProductExtractController extends AbstractExtractController {
         return super.getDataExtract(ProductDataExtractConstants.EXTRACT_STATUS_FULL_RECORD_NAME, request);
     }
 
-    @RequestMapping(value = "/dataextract/deletedProducts", method = RequestMethod.GET)
-    public ResponseEntity<DataExtractResponse> getDeletedProductsDataExtract(HttpServletRequest request) {
-        return super.getDataExtract(ProductDataExtractConstants.EXTRACT_STATUS_DELETED_RECORD_NAME, request);
-    }
-
-
 }

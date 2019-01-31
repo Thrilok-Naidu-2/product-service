@@ -116,7 +116,7 @@ public abstract class AbstractProductDeletedExtractIntegrationTest {
     @Autowired
     protected  CommonProcessingConfig processingConfig;
 
-    @Value("${processing.fullProductExtract.queryTimeInDays}")
+    @Value("${processing.productExtract.queryTimeInDays}")
     private int daysToMinus;
 
 

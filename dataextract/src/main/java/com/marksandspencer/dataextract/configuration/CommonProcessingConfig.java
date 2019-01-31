@@ -5,7 +5,7 @@ import org.springframework.context.annotation.Configuration;
 
 import javax.validation.constraints.NotNull;
 
-@ConfigurationProperties(prefix = "processing.fullProductExtract")
+@ConfigurationProperties(prefix = "processing.productExtract")
 @Configuration
 public class CommonProcessingConfig /*implements ProcessingConfig */ {
 

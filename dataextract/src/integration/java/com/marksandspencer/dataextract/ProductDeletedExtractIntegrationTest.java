@@ -1,7 +1,6 @@
 package com.marksandspencer.dataextract;
 
 import com.marksandspencer.dataextract.configuration.CommonProcessingConfig;
-import com.marksandspencer.dataextract.configuration.ProcessingConfig;
 import org.springframework.beans.factory.annotation.Autowired;
 
 
