@@ -29,64 +29,61 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
 @Configuration
-public class BomExtractConfig {
+public class ProductExtractConfig {
 
 	private static final String TEMP_FILE_PREFIX = "bom_products_";
 
-	//This is a global name that needs to be unique across all services.
-	//public static final String EXTRACT_STATUS_RECORD_NAME = "bomproduct";
-
-	@Bean("bomExtractBlobContext")
-	public DataExtractBlobContext bomExtractBlobContext(@Value("${storage.blob.resourceContext.productExtract.blobName}") String blobName,
+	@Bean("productExtractBlobContext")
+	public DataExtractBlobContext productExtractBlobContext(@Value("${storage.blob.resourceContext.productExtract.blobName}") String blobName,
 														  @Value("${storage.blob.resourceContext.productExtract.storageAccessPolicyName}") String storageAccessPolicyName,
 														  @Value("${storage.blob.resourceContext.productExtract.containerName}") String containerName,
 														  CommonProcessingConfig processingConfig) {
 		return new DataExtractBlobContext(blobName, storageAccessPolicyName, containerName, processingConfig);
 	}
 
-	@Bean("bomExtractZippedBlobContext")
-	public DataExtractBlobContext bomExtractZippedBlobContext(@Value("${storage.blob.resourceContext.productExtract.blobNameZipped}") String blobName,
+	@Bean("productExtractZippedBlobContext")
+	public DataExtractBlobContext productExtractZippedBlobContext(@Value("${storage.blob.resourceContext.productExtract.blobNameZipped}") String blobName,
 																@Value("${storage.blob.resourceContext.productExtract.storageAccessPolicyName}") String storageAccessPolicyName,
 																@Value("${storage.blob.resourceContext.productExtract.containerName}") String containerName,
 																CommonProcessingConfig processingConfig) {
 		return new DataExtractBlobContext(blobName, storageAccessPolicyName, containerName, processingConfig);
 	}
 
-	@Bean("bomExtractBlobManager")
-	public BlobManager bomExtractBlobManager(CloudBlobService cloudBlobService, @Qualifier("bomExtractBlobContext") BlobContext bomExtractBlobContext) {
-		return new BlobManager(cloudBlobService, bomExtractBlobContext);
+	@Bean("productExtractBlobManager")
+	public BlobManager productExtractBlobManager(CloudBlobService cloudBlobService, @Qualifier("productExtractBlobContext") BlobContext productExtractBlobContext) {
+		return new BlobManager(cloudBlobService, productExtractBlobContext);
 	}
 
-	@Bean("bomExtractZippedBlobManager")
-	public BlobManager bomExtractZippedBlobManager(CloudBlobService cloudBlobService, @Qualifier("bomExtractZippedBlobContext") BlobContext bomExtractZippedBlobContext) {
-		return new BlobManager(cloudBlobService, bomExtractZippedBlobContext);
+	@Bean("productExtractZippedBlobManager")
+	public BlobManager productExtractZippedBlobManager(CloudBlobService cloudBlobService, @Qualifier("productExtractZippedBlobContext") BlobContext productExtractZippedBlobContext) {
+		return new BlobManager(cloudBlobService, productExtractZippedBlobContext);
 	}
 
 	@Bean
-	public DataExtractTimeUtils bomExtractDataExtractTimeUtils(CommonProcessingConfig processingConfig) {
+	public DataExtractTimeUtils productExtractDataExtractTimeUtils(CommonProcessingConfig processingConfig) {
 		return new DataExtractTimeUtils(processingConfig);
 	}
 
 	@Bean
-	public DataExtractUtils bomExtractDataExtractUtils() {
+	public DataExtractUtils productExtractDataExtractUtils() {
 		return new DataExtractUtils(TEMP_FILE_PREFIX);
 	}
 
 	@Bean
-	public ResponseBuilder fullExtractResponseBuilder(DataExtractTimeUtils bomExtractDataExtractTimeUtils,
-													   @Qualifier("bomExtractBlobManager") BlobManager bomExtractBlobManager,
-													   @Qualifier("bomExtractZippedBlobManager") BlobManager bomExtractZippedBlobManager,
+	public ResponseBuilder productExtractResponseBuilder(DataExtractTimeUtils productExtractDataExtractTimeUtils,
+													   @Qualifier("productExtractBlobManager") BlobManager productExtractBlobManager,
+													   @Qualifier("productExtractZippedBlobManager") BlobManager productExtractZippedBlobManager,
 													  BlobManagerHelper blobManagerHelper) {
-		return new ResponseBuilder(bomExtractDataExtractTimeUtils, bomExtractBlobManager, bomExtractZippedBlobManager, blobManagerHelper);
+		return new ResponseBuilder(productExtractDataExtractTimeUtils, productExtractBlobManager, productExtractZippedBlobManager, blobManagerHelper);
 	}
 
 	@Bean
-	public DataExtractStatusHelper bomExtractDataExtractStatusHelper(
+	public DataExtractStatusHelper productExtractDataExtractStatusHelper(
 			DataExtractStatusRepository dataExtractStatusRepository,
-			DataExtractTimeUtils bomExtractDataExtractTimeUtils,
-			final CommonProcessingConfig bomExtractProcessingConfig) {
+			DataExtractTimeUtils productExtractDataExtractTimeUtils,
+			final CommonProcessingConfig processingConfig) {
 
-		return new DataExtractStatusHelper(dataExtractStatusRepository, bomExtractDataExtractTimeUtils, bomExtractProcessingConfig);
+		return new DataExtractStatusHelper(dataExtractStatusRepository, productExtractDataExtractTimeUtils, processingConfig);
 	}
 
 	@Bean
@@ -117,21 +114,21 @@ public class BomExtractConfig {
 	}
 
 	@Bean
-	public DataExtractService fullDataExtractService(
+	public DataExtractService productDataExtractService(
 
-			@Qualifier("bomExtractDataExtractStatusHelper") final DataExtractStatusHelper bomExtractDataExtractStatusHelper,
+			@Qualifier("productExtractDataExtractStatusHelper") final DataExtractStatusHelper productExtractDataExtractStatusHelper,
 			final KubernetesPodService kubernetesPodService,
-			final DataExtractHelper bomdataExtractHelper, final KubernetesParameters kubernetesParameters) {
-		return new DataExtractServiceImpl(bomExtractDataExtractStatusHelper, kubernetesPodService, bomdataExtractHelper,
+			final DataExtractHelper productdataExtractHelper, final KubernetesParameters kubernetesParameters) {
+		return new DataExtractServiceImpl(productExtractDataExtractStatusHelper, kubernetesPodService, productdataExtractHelper,
 				kubernetesParameters);
 	}
 
 	@Bean
-	public DataExtractHelper bomdataExtractHelper(final DataExtractStatusHelper bomExtractDataExtractStatusHelper,
+	public DataExtractHelper productdataExtractHelper(final DataExtractStatusHelper productExtractDataExtractStatusHelper,
 											   final BlobAccountConfig blobAccountConfig, final DatabaseConfig databaseConfig,
 											   final EventHubConfig eventHubConfig,
-											   final BlobManagerHelper bomBlobManagerHelper) {
-		return new DataExtractHelper(bomExtractDataExtractStatusHelper, blobAccountConfig, databaseConfig, eventHubConfig, bomBlobManagerHelper);
+											   final BlobManagerHelper productBlobManagerHelper) {
+		return new DataExtractHelper(productExtractDataExtractStatusHelper, blobAccountConfig, databaseConfig, eventHubConfig, productBlobManagerHelper);
 	}
 
 

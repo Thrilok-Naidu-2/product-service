@@ -19,8 +19,8 @@ public class ProductExtractController extends AbstractExtractController {
 
     @Autowired
     public ProductExtractController(
-            @Qualifier("fullDataExtractService") DataExtractService dataExtractService,
-            @Qualifier("fullExtractResponseBuilder") ResponseBuilder responseBuilder,
+            @Qualifier("productDataExtractService") DataExtractService dataExtractService,
+            @Qualifier("productExtractResponseBuilder") ResponseBuilder responseBuilder,
             @Qualifier("productRequestBuilder") final ProductRequestBuilder productRequestBuilder) {
         super(dataExtractService, responseBuilder, productRequestBuilder);
     }
