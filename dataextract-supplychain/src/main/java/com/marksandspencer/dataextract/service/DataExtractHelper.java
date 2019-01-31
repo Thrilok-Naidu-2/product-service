@@ -40,9 +40,9 @@ public class DataExtractHelper {
     /**
      * Creates DataExtractVariables.
      *
-     * @param productRequest Input productRequest.
-     * @param statusId  MongoId of parallel product-supplychain dataextractstatus.
-     * @return AciVariables
+     * @param productRequest
+     * @param statusId
+     * @return
      */
     public DataExtractVariables populateDataExtractVariables(final ProductRequest productRequest, final String statusId) {
         final DataExtractVariables dxVariables = new DataExtractVariables();
@@ -53,9 +53,9 @@ public class DataExtractHelper {
     /**
      * Populates a map of kubernetes environment variable.
      *
-     * @param productRequest Input productRequest.
-     * @param statusId MongoId of parallel product-supplychain dataextractstatus.
-     * @return Map of Aci Enviroment variable.
+     * @param productRequest
+     * @param statusId
+     * @return
      */
     public Map<String, String> populateDataExtractEnvironmentVariables(final ProductRequest productRequest, final String statusId) {
         final Map<String, String> kubeEnvironmentVariable = new HashMap<>();
