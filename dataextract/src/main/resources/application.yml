@@ -69,7 +69,7 @@ dataextract:
     service:  product-service
     namespace:  centralservices
     configFileName: dev-kubeconfig.yaml
-    configFileLocation: D:/MS/product-service/dataextract/src/main/resources/
+    configFileLocation: /etc/kubeconfig/
 
 ---
 spring:
