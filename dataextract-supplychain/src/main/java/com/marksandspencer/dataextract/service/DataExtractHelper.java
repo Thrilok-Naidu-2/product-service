@@ -38,7 +38,7 @@ public class DataExtractHelper {
     }
 
     /**
-     * Creates AciVariables and populates environment variable to be passed to aci.
+     * Creates DataExtractVariables.
      *
      * @param productRequest Input productRequest.
      * @param statusId  MongoId of parallel product-supplychain dataextractstatus.
@@ -51,7 +51,7 @@ public class DataExtractHelper {
     }
 
     /**
-     * Populates a map of Azure Container Instance environment variable.
+     * Populates a map of kubernetes environment variable.
      *
      * @param productRequest Input productRequest.
      * @param statusId MongoId of parallel product-supplychain dataextractstatus.

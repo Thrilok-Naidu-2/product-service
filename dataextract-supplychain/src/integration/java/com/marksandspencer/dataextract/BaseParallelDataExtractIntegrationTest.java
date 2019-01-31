@@ -4,6 +4,7 @@ import com.marksandspencer.dataextract.configuration.ParallelExtractProcessingCo
 import com.marksandspencer.dataextract.configuration.UserConfig;
 import com.marksandspencer.dataextract.domain.DataExtractStatus;
 import com.marksandspencer.dataextract.repository.DataExtractStatusRepository;
+import com.marksandspencer.utils.raml.RamlValidator;
 import io.restassured.RestAssured;
 import io.restassured.module.jsv.JsonSchemaValidator;
 import io.restassured.response.Response;
@@ -30,6 +31,7 @@ import java.io.IOException;
 import java.net.URLDecoder;
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
+import java.util.List;
 import java.util.zip.GZIPInputStream;
 
 import static com.marksandspencer.dataextract.domain.ExtractStatus.FAILED;
@@ -92,6 +94,10 @@ public abstract class BaseParallelDataExtractIntegrationTest {
     private static final String RESOURCE_URL_FIELD = "resourceUrl";
 
     private static final String ZIPPED_RESOURCE_URL_FIELD = "zippedResourceUrl";
+
+    private static final String RAML_FOLDER_PATH = "contract/raml-deref/";
+
+    private static final String[] SCHEMA_EXTENSIONS = {"schema.json"};
 
     protected static final String IN_PROGRESS_RESPONSE_SCHEMA_JSON = "contract/raml/responses/get-dataextract-inprogress-response.schema.json";
 
@@ -168,6 +174,12 @@ public abstract class BaseParallelDataExtractIntegrationTest {
                         .extract()
                         .response();
         extractUnZipValidateAndAssertContentWithSchema(response);
+    }
+
+    @Test
+    public void shouldValidateRamlForApiConsole() {
+        final List<String> validationResults = RamlValidator.validateRamlForApiConsole(RAML_FOLDER_PATH, "api.raml", SCHEMA_EXTENSIONS);
+        assertTrue(validationResults.isEmpty());
     }
 
     protected void setAuthentication() {
