@@ -39,8 +39,11 @@ storage:
       accountName: devdataextractblob
       endPointSuffix: core.windows.net
     resourceContext:
-      parallelExtract:
-        storageAccessPolicyName: parallelProductSupplyChainExtractSasPolicy
+      parallelSupplyChainExtract:
+        storageAccessPolicyName: supplyChainExtractSasPolicy
+        containerName:  productsupplychainextracts
+      parallelDeliveryDataExtract:
+        storageAccessPolicyName: deliveryDataExtractSasPolicy
         containerName:  productsupplychainextracts
 
 eventhub:
@@ -84,8 +87,11 @@ spring:
 storage:
   blob:
     resourceContext:
-      parallelExtract:
+      parallelDeliveryDataExtract:
         containerName: integration-productsupplychainextracts
+      parallelSupplyChainExtract:
+        containerName: integration-productsupplychainextracts
+
 
 processing:
   parallelproductsupplychainextract:
@@ -115,8 +121,11 @@ spring:
 storage:
   blob:
     resourceContext:
-      parallelExtract:
+      parallelSupplyChainExtract:
         containerName: stage-productsupplychainextracts
+      parallelDeliveryDataExtract:
+        containerName: stage-productsupplychainextracts
+
 
 processing:
   parallelproductsupplychainextract:
@@ -146,7 +155,9 @@ spring:
 storage:
   blob:
     resourceContext:
-      parallelExtract:
+      parallelSupplyChainExtract:
+        containerName: dev-productsupplychainextracts
+      parallelDeliveryDataExtract:
         containerName: dev-productsupplychainextracts
 
 processing:
@@ -177,7 +188,9 @@ spring:
 storage:
   blob:
     resourceContext:
-      parallelExtract:
+      parallelSupplyChainExtract:
+        containerName: prod-productsupplychainextracts
+      parallelDeliveryDataExtract:
         containerName: prod-productsupplychainextracts
 
 processing:

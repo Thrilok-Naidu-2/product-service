@@ -14,18 +14,11 @@ import com.marksandspencer.utils.serverless.helper.DataExtractTimeUtils;
 import org.apache.commons.lang.StringUtils;
 import org.apache.commons.lang3.NotImplementedException;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;
 
 import java.time.Instant;
 
 public class ResponseBuilder {
-
-    @Value("${storage.blob.resourceContext.parallelExtract.storageAccessPolicyName}")
-    public String storageAccessPolicyName;
-
-    @Value("${storage.blob.resourceContext.parallelExtract.containerName}")
-    public String containerName;
 
     @Autowired
     public ParallelExtractProcessingConfig processingConfig;
@@ -58,21 +51,21 @@ public class ResponseBuilder {
         this.blobManagerZipped = blobManagerZipped;
     }
 
-    public DataExtractResponse createResponse(final DataExtractStatus dataExtractStatus) {
+    public DataExtractResponse createResponse(final DataExtractStatus dataExtractStatus, final String extractType) {
         final ExtractStatus extractStatus = dataExtractStatus.getExtractStatus();
 
         switch (extractStatus) {
             case STARTED:
             case RESTARTED: {
-                return createStartedResponse(dataExtractStatus);
+                return createStartedResponse(dataExtractStatus, extractType);
             }
 
             case IN_PROGRESS: {
-                return createInProgressResponse(dataExtractStatus);
+                return createInProgressResponse(dataExtractStatus, extractType);
             }
 
             case COMPLETED: {
-                return createCompletedResponse(dataExtractStatus);
+                return createCompletedResponse(dataExtractStatus, extractType);
             }
 
             case FAILED: {
@@ -115,22 +108,22 @@ public class ResponseBuilder {
 
     }
 
-    private OngoingResponse createStartedResponse(final DataExtractStatus dataExtractStatus) {
-        return createOngoingResponse(dataExtractStatus, ExtractStatus.STARTED);
+    private OngoingResponse createStartedResponse(final DataExtractStatus dataExtractStatus, final String extractType) {
+        return createOngoingResponse(dataExtractStatus, ExtractStatus.STARTED, extractType);
     }
 
-    private OngoingResponse createInProgressResponse(final DataExtractStatus dataExtractStatus) {
-        return createOngoingResponse(dataExtractStatus, ExtractStatus.IN_PROGRESS);
+    private OngoingResponse createInProgressResponse(final DataExtractStatus dataExtractStatus, final String extractType) {
+        return createOngoingResponse(dataExtractStatus, ExtractStatus.IN_PROGRESS, extractType);
     }
 
-    private OngoingResponse createOngoingResponse(final DataExtractStatus dataExtractStatus, final ExtractStatus extractStatus) {
+    private OngoingResponse createOngoingResponse(final DataExtractStatus dataExtractStatus, final ExtractStatus extractStatus, final String extractType) {
         OngoingResponse response = null;
         final Instant startedAt = dataExtractStatus.getExtractTime();
         final Instant expectedAt = DataExtractTimeUtils.getExpectedTime(startedAt, processingConfig.getEstimatedTimeToCreateInSec());
         final Instant heartbeat = dataExtractStatus.getHeartbeat();
 
         if (StringUtils.equals(dataExtractStatus.getExtractName(), PARALLEL_PRODUCT_SUPPLY_CHAIN_LIST)) {
-            response = (OngoingResponse) getParallelProductSupplyChainListDataResponse(dataExtractStatus, extractStatus, ONGOING_STATUS, startedAt, heartbeat, expectedAt, null);
+            response = (OngoingResponse) getParallelProductSupplyChainListDataResponse(dataExtractStatus, extractStatus, ONGOING_STATUS, startedAt, heartbeat, expectedAt, null, extractType);
         } else {
             response = new OngoingResponse(extractStatus, getSasUrl(), getZippedSasUrl(), startedAt, expectedAt);
         }
@@ -138,14 +131,14 @@ public class ResponseBuilder {
         return response;
     }
 
-    private CompletedResponse createCompletedResponse(final DataExtractStatus dataExtractStatus) {
+    private CompletedResponse createCompletedResponse(final DataExtractStatus dataExtractStatus, final String extractType) {
         CompletedResponse response = null;
         final Instant createdAt = dataExtractStatus.getExtractTime();
         final Instant expiresAt = DataExtractTimeUtils.getExpiryTime(dataExtractStatus.getExtractTime(), processingConfig.getExtractInterval());
         final Instant heartbeat = dataExtractStatus.getHeartbeat();
 
         if (StringUtils.equals(dataExtractStatus.getExtractName(), PARALLEL_PRODUCT_SUPPLY_CHAIN_LIST)) {
-            response = (CompletedResponse) getParallelProductSupplyChainListDataResponse(dataExtractStatus, null, COMPLETED_STATUS, createdAt, heartbeat, null, expiresAt);
+            response = (CompletedResponse) getParallelProductSupplyChainListDataResponse(dataExtractStatus, null, COMPLETED_STATUS, createdAt, heartbeat, null, expiresAt, extractType);
         } else {
             response = new CompletedResponse(ExtractStatus.COMPLETED, getSasUrl(), getZippedSasUrl(), createdAt, expiresAt);
         }
@@ -153,9 +146,11 @@ public class ResponseBuilder {
         return response;
     }
 
-    private DataExtractResponse getParallelProductSupplyChainListDataResponse(final DataExtractStatus dataExtractStatus, final ExtractStatus extractStatus, final String responseType, final Instant startedAt, final Instant heartbeat, final Instant expectedAt, final Instant expiresAt) {
-        final String uncompressedSharedAccessUrl = parallelDataExtractUtils.getSharedAccessUrl(dataExtractStatus.getBlobName());
-        final String zippedSharedAccessUrl = parallelDataExtractUtils.getSharedAccessUrl(dataExtractStatus.getZippedBlobName());
+    private DataExtractResponse getParallelProductSupplyChainListDataResponse(final DataExtractStatus dataExtractStatus, final ExtractStatus extractStatus, final String responseType,
+                                                                              final Instant startedAt, final Instant heartbeat, final Instant expectedAt,
+                                                                              final Instant expiresAt, final String extractType) {
+        final String uncompressedSharedAccessUrl = parallelDataExtractUtils.getSharedAccessUrl(dataExtractStatus.getBlobName(), extractType);
+        final String zippedSharedAccessUrl = parallelDataExtractUtils.getSharedAccessUrl(dataExtractStatus.getZippedBlobName(), extractType);
         DataExtractResponse response = null;
         if (StringUtils.equals(responseType, ONGOING_STATUS)) {
             response = new OngoingResponse(extractStatus, uncompressedSharedAccessUrl, zippedSharedAccessUrl, startedAt, expectedAt);

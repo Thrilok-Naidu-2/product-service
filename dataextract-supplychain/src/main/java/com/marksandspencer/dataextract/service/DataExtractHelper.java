@@ -40,9 +40,9 @@ public class DataExtractHelper {
     /**
      * Creates DataExtractVariables.
      *
-     * @param productRequest
-     * @param statusId
-     * @return
+     * @param productRequest productRequest
+     * @param statusId statusId
+     * @return dxVariables
      */
     public DataExtractVariables populateDataExtractVariables(final ProductRequest productRequest, final String statusId) {
         final DataExtractVariables dxVariables = new DataExtractVariables();
@@ -53,9 +53,9 @@ public class DataExtractHelper {
     /**
      * Populates a map of kubernetes environment variable.
      *
-     * @param productRequest
-     * @param statusId
-     * @return
+     * @param productRequest productRequest
+     * @param statusId statusId
+     * @return kubeEnvironmentVariable
      */
     public Map<String, String> populateDataExtractEnvironmentVariables(final ProductRequest productRequest, final String statusId) {
         final Map<String, String> kubeEnvironmentVariable = new HashMap<>();
@@ -69,16 +69,15 @@ public class DataExtractHelper {
         kubeEnvironmentVariable.put("accountName", blobAccountConfig.getAccountName());
         kubeEnvironmentVariable.put("accountKey", blobAccountConfig.getAccountKey());
         kubeEnvironmentVariable.put("blobName", dataExtractStatus.getBlobName());
-        kubeEnvironmentVariable.put("containerName", blobAccountConfig.getContainerName());
-        kubeEnvironmentVariable.put("storageAccessPolicyName", blobAccountConfig.getStorageAccessPolicyName());
+        kubeEnvironmentVariable.put("containerName", parallelDataExtractUtils.getContainerName(productRequest.getQueryType()));
+        kubeEnvironmentVariable.put("storageAccessPolicyName", parallelDataExtractUtils.getStorageAccessPolicyName(productRequest.getQueryType()));
         kubeEnvironmentVariable.put("accessExpiryInHours", blobAccountConfig.getAccessExpiryInHours());
         kubeEnvironmentVariable.put("zipBlobName", dataExtractStatus.getZippedBlobName());
         kubeEnvironmentVariable.put("defaultEndPoint", blobAccountConfig.getDefaultEndPoint());
         kubeEnvironmentVariable.put("endPointSuffix", blobAccountConfig.getEndPointSuffix());
         kubeEnvironmentVariable.put("extractUrl", dataExtractStatus.getExtractUrl());
-        kubeEnvironmentVariable.put("blobUrl", parallelDataExtractUtils.getSharedAccessUrl(dataExtractStatus.getBlobName()));
-        kubeEnvironmentVariable.put("zippedBlobUrl", parallelDataExtractUtils.getSharedAccessUrl(dataExtractStatus.getZippedBlobName()));
-
+        kubeEnvironmentVariable.put("blobUrl", parallelDataExtractUtils.getSharedAccessUrl(dataExtractStatus.getBlobName(), productRequest.getQueryType()));
+        kubeEnvironmentVariable.put("zippedBlobUrl", parallelDataExtractUtils.getSharedAccessUrl(dataExtractStatus.getZippedBlobName(), productRequest.getQueryType()));
 
         kubeEnvironmentVariable.put("eventHubSasKeyName", eventHubConfig.getSasKeyName());
         kubeEnvironmentVariable.put("eventHubSasKey", eventHubConfig.getSasKey());
