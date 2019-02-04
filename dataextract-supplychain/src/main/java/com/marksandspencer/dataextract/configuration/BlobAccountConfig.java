@@ -4,7 +4,11 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.context.annotation.Configuration;
 
-@ConfigurationProperties(prefix = "processing.parallelproductsupplychainextract")
+import javax.validation.constraints.NotNull;
+import java.util.HashMap;
+import java.util.Map;
+
+@ConfigurationProperties(prefix = "storage.blob")
 @Configuration
 public class BlobAccountConfig {
 
@@ -20,14 +24,11 @@ public class BlobAccountConfig {
     @Value("${storage.blob.account.endPointSuffix}")
     private String endPointSuffix;
 
-    @Value("${storage.blob.resourceContext.parallelExtract.containerName}")
-    private String containerName;
-
-    @Value("${storage.blob.resourceContext.parallelExtract.storageAccessPolicyName}")
-    private String storageAccessPolicyName;
-
     @Value("${processing.parallelproductsupplychainextract.extractInterval}")
     private String accessExpiryInHours;
+
+    @NotNull
+    private HashMap<String, Map<String, String>> resourceContext;
 
     public String getDefaultEndPoint() {
         return defaultEndPoint;
@@ -45,15 +46,15 @@ public class BlobAccountConfig {
         return endPointSuffix;
     }
 
-    public String getContainerName() {
-        return containerName;
-    }
-
-    public String getStorageAccessPolicyName() {
-        return storageAccessPolicyName;
-    }
-
     public String getAccessExpiryInHours() {
         return accessExpiryInHours;
+    }
+
+    public HashMap<String, Map<String, String>> getResourceContext() {
+        return resourceContext;
+    }
+
+    public void setResourceContext(HashMap<String, Map<String, String>> resourceContext) {
+        this.resourceContext = resourceContext;
     }
 }

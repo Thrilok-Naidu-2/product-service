@@ -41,7 +41,7 @@ public class DeliveryDataExtractController {
         final ProductRequest productRequest =  productRequestBuilder.url(getRequestUrl(request))
                 .queryType(ProductConstant.DELIVERY_DATA).build();
         final DataExtractStatus dataExtractStatus = parallelDataExtractService.extractData(productRequest);
-        final DataExtractResponse response = responseBuilder.createResponse(dataExtractStatus);
+        final DataExtractResponse response = responseBuilder.createResponse(dataExtractStatus, ProductConstant.DELIVERY_DATA);
         final HttpStatus statusCode = responseBuilder.selectStatusCode(dataExtractStatus);
         return new ResponseEntity<DataExtractResponse>(response, statusCode);
     }
