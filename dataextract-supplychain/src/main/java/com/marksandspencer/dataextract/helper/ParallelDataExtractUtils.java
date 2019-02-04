@@ -63,13 +63,13 @@ public class ParallelDataExtractUtils {
         switch (extractType) {
             case SUPPLY_CHAIN: {
                 String contextName = "parallel" + SUPPLY_CHAIN + "Extract";
-                containerName = blobAccountConfig.getResourceContext().get(contextName).get("storageAccessPolicyName");
+                containerName = blobAccountConfig.getResourceContext().get(contextName).get("containerName");
                 return  containerName;
             }
 
             case DELIVERY_DATA: {
-                String contextName = "parallel" + SUPPLY_CHAIN + "Extract";
-                containerName = blobAccountConfig.getResourceContext().get(contextName).get("storageAccessPolicyName");
+                String contextName = "parallel" + DELIVERY_DATA + "Extract";
+                containerName = blobAccountConfig.getResourceContext().get(contextName).get("containerName");
                 return  containerName;
             }
 
