@@ -48,6 +48,16 @@ public class ProductDeliveryDataIntegrationTest extends BaseParallelDataExtractI
         deleteTestProducts();
     }
 
+    @Override
+    protected int getEstimatedTimeToCreateInSec() {
+        return parallelDataExtractUtils.getEstimatedTimeToCreateInSec("DeliveryData");
+    }
+
+    @Override
+    protected int getExtractInterval() {
+        return parallelDataExtractUtils.getExtractInterval("DeliveryData");
+    }
+
     private void deleteTestProducts() {
         deliveryDataRepository.deleteAll();
     }

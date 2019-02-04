@@ -24,9 +24,6 @@ public class BlobAccountConfig {
     @Value("${storage.blob.account.endPointSuffix}")
     private String endPointSuffix;
 
-    @Value("${processing.parallelproductsupplychainextract.extractInterval}")
-    private String accessExpiryInHours;
-
     @NotNull
     private HashMap<String, Map<String, String>> resourceContext;
 
@@ -44,10 +41,6 @@ public class BlobAccountConfig {
 
     public String getEndPointSuffix() {
         return endPointSuffix;
-    }
-
-    public String getAccessExpiryInHours() {
-        return accessExpiryInHours;
     }
 
     public HashMap<String, Map<String, String>> getResourceContext() {

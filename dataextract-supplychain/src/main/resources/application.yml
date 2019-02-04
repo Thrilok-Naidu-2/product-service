@@ -25,11 +25,17 @@ logging.level.com.marksandspencer: DEBUG
 logging.level.product-service-dataextract-supplyChain-aop: off
 
 processing:
-  parallelproductsupplychainextract:
-    estimatedTimeToCreateInSec: 300
-    extractInterval:  16
-    maxHeartbeatAgeInSec: 120
-    maximumDays: 14
+  parallelExtract:
+    parallelSupplyChainExtract:
+      estimatedTimeToCreateInSec: 180
+      extractInterval:  16
+      maxHeartbeatAgeInSec: 120
+      maximumDays: 14
+    parallelDeliveryDataExtract:
+      estimatedTimeToCreateInSec: 180
+      extractInterval:  16
+      maxHeartbeatAgeInSec: 120
+      maximumDays: 14
 
 
 storage:
@@ -92,11 +98,6 @@ storage:
       parallelSupplyChainExtract:
         containerName: integration-productsupplychainextracts
 
-
-processing:
-  parallelproductsupplychainextract:
-    estimatedTimeToCreateInSec: 300
-
 security:
   azureConn: true
 
@@ -125,11 +126,6 @@ storage:
         containerName: stage-productsupplychainextracts
       parallelDeliveryDataExtract:
         containerName: stage-productsupplychainextracts
-
-
-processing:
-  parallelproductsupplychainextract:
-    estimatedTimeToCreateInSec: 600
 
 security:
   azureConn: true
@@ -160,10 +156,6 @@ storage:
       parallelDeliveryDataExtract:
         containerName: dev-productsupplychainextracts
 
-processing:
-  parallelproductsupplychainextract:
-    estimatedTimeToCreateInSec: 300
-
 security:
   azureConn: true
 
@@ -192,10 +184,6 @@ storage:
         containerName: prod-productsupplychainextracts
       parallelDeliveryDataExtract:
         containerName: prod-productsupplychainextracts
-
-processing:
-  parallelproductsupplychainextract:
-    estimatedTimeToCreateInSec: 600
 
 security:
   azureConn: true

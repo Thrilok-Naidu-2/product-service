@@ -71,7 +71,7 @@ public class DataExtractHelper {
         kubeEnvironmentVariable.put("blobName", dataExtractStatus.getBlobName());
         kubeEnvironmentVariable.put("containerName", parallelDataExtractUtils.getContainerName(productRequest.getQueryType()));
         kubeEnvironmentVariable.put("storageAccessPolicyName", parallelDataExtractUtils.getStorageAccessPolicyName(productRequest.getQueryType()));
-        kubeEnvironmentVariable.put("accessExpiryInHours", blobAccountConfig.getAccessExpiryInHours());
+        kubeEnvironmentVariable.put("accessExpiryInHours", Integer.toString(parallelDataExtractUtils.getExtractInterval(productRequest.getQueryType())));
         kubeEnvironmentVariable.put("zipBlobName", dataExtractStatus.getZippedBlobName());
         kubeEnvironmentVariable.put("defaultEndPoint", blobAccountConfig.getDefaultEndPoint());
         kubeEnvironmentVariable.put("endPointSuffix", blobAccountConfig.getEndPointSuffix());

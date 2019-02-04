@@ -1,8 +1,6 @@
 package com.marksandspencer.dataextract.controller;
 
 import com.marksandspencer.blob.service.BlobManager;
-import com.marksandspencer.blob.service.CloudBlobService;
-import com.marksandspencer.dataextract.configuration.ParallelExtractProcessingConfig;
 import com.marksandspencer.dataextract.domain.DataExtractStatus;
 import com.marksandspencer.dataextract.domain.ExtractStatus;
 import com.marksandspencer.dataextract.domain.response.CompletedResponse;
@@ -21,12 +19,6 @@ import java.time.Instant;
 public class ResponseBuilder {
 
     @Autowired
-    public ParallelExtractProcessingConfig processingConfig;
-
-    @Autowired
-    public CloudBlobService cloudBlobService;
-
-    @Autowired
     public ParallelDataExtractUtils parallelDataExtractUtils;
 
     private final BlobManager blobManagerJson;
@@ -43,9 +35,8 @@ public class ResponseBuilder {
 
 
     @Autowired
-    public ResponseBuilder(final ParallelExtractProcessingConfig parallelExtractProcessingConfig, final ParallelDataExtractUtils parallelDataExtractUtils,
+    public ResponseBuilder(final ParallelDataExtractUtils parallelDataExtractUtils,
                            final BlobManager blobManagerJson, final BlobManager blobManagerZipped) {
-        this.processingConfig = parallelExtractProcessingConfig;
         this.parallelDataExtractUtils = parallelDataExtractUtils;
         this.blobManagerJson = blobManagerJson;
         this.blobManagerZipped = blobManagerZipped;
@@ -119,7 +110,7 @@ public class ResponseBuilder {
     private OngoingResponse createOngoingResponse(final DataExtractStatus dataExtractStatus, final ExtractStatus extractStatus, final String extractType) {
         OngoingResponse response = null;
         final Instant startedAt = dataExtractStatus.getExtractTime();
-        final Instant expectedAt = DataExtractTimeUtils.getExpectedTime(startedAt, processingConfig.getEstimatedTimeToCreateInSec());
+        final Instant expectedAt = DataExtractTimeUtils.getExpectedTime(startedAt, parallelDataExtractUtils.getEstimatedTimeToCreateInSec(extractType));
         final Instant heartbeat = dataExtractStatus.getHeartbeat();
 
         if (StringUtils.equals(dataExtractStatus.getExtractName(), PARALLEL_PRODUCT_SUPPLY_CHAIN_LIST)) {
@@ -134,7 +125,7 @@ public class ResponseBuilder {
     private CompletedResponse createCompletedResponse(final DataExtractStatus dataExtractStatus, final String extractType) {
         CompletedResponse response = null;
         final Instant createdAt = dataExtractStatus.getExtractTime();
-        final Instant expiresAt = DataExtractTimeUtils.getExpiryTime(dataExtractStatus.getExtractTime(), processingConfig.getExtractInterval());
+        final Instant expiresAt = DataExtractTimeUtils.getExpiryTime(dataExtractStatus.getExtractTime(), parallelDataExtractUtils.getExtractInterval(extractType));
         final Instant heartbeat = dataExtractStatus.getHeartbeat();
 
         if (StringUtils.equals(dataExtractStatus.getExtractName(), PARALLEL_PRODUCT_SUPPLY_CHAIN_LIST)) {

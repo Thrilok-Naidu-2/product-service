@@ -1,7 +1,6 @@
 package com.marksandspencer.dataextract.controller;
 
 import com.marksandspencer.blob.service.BlobManager;
-import com.marksandspencer.dataextract.configuration.ParallelExtractProcessingConfig;
 import com.marksandspencer.dataextract.domain.DataExtractStatus;
 import com.marksandspencer.dataextract.domain.ExtractStatus;
 import com.marksandspencer.dataextract.domain.response.CompletedResponse;
@@ -60,18 +59,16 @@ public class ResponseBuilderTest {
     @Mock(name = "blobManagerZipped")
     private BlobManager blobManagerZipped;
 
-    @Mock(name = "parallelExtractProcessingConfig")
-    private ParallelExtractProcessingConfig parallelExtractProcessingConfig;
-
     @Mock(name = "parallelDataExtractUtils")
     private ParallelDataExtractUtils parallelDataExtractUtils;
 
+    private static final String EXTRACT_TYPE = "SupplyChain";
 
     private ResponseBuilder responseBuilder;
 
     @Before
     public void setup() {
-        responseBuilder = new ResponseBuilder(parallelExtractProcessingConfig, parallelDataExtractUtils, blobManagerJson, blobManagerZipped);
+        responseBuilder = new ResponseBuilder(parallelDataExtractUtils, blobManagerJson, blobManagerZipped);
     }
 
     @Test
@@ -87,11 +84,11 @@ public class ResponseBuilderTest {
     private void testOngoingResponseCreation(final ExtractStatus extractStatus) {
         final DataExtractStatus dataExtractStatus = new DataExtractStatus(EXTRACT_NAME, CURRENT_TIME, extractStatus, EXTRACT_URL, CURRENT_TIME);
 
-        when(parallelExtractProcessingConfig.getEstimatedTimeToCreateInSec()).thenReturn(3600);
+        when(parallelDataExtractUtils.getEstimatedTimeToCreateInSec(EXTRACT_TYPE)).thenReturn(3600);
         when(blobManagerJson.getSharedAccessSignatureUriWithPolicy()).thenReturn(SAS_TEST_URL);
         when(blobManagerZipped.getSharedAccessSignatureUriWithPolicy()).thenReturn(SAS_ZIPPED_TEST_URL);
 
-        final DataExtractResponse result = responseBuilder.createResponse(dataExtractStatus);
+        final DataExtractResponse result = responseBuilder.createResponse(dataExtractStatus, EXTRACT_TYPE);
 
         final OngoingResponse expectedResponse = new OngoingResponse(extractStatus, SAS_TEST_URL, SAS_ZIPPED_TEST_URL, CURRENT_TIME, EXPECTED_AT);
         assertEquals(expectedResponse, result);
@@ -101,11 +98,11 @@ public class ResponseBuilderTest {
     public void createCompletedResponse() {
         final DataExtractStatus dataExtractStatus = new DataExtractStatus(EXTRACT_NAME, CREATED_AT, COMPLETED, EXTRACT_URL, CURRENT_TIME);
 
-        when(parallelExtractProcessingConfig.getExtractInterval()).thenReturn(16);
+        when(parallelDataExtractUtils.getExtractInterval(EXTRACT_TYPE)).thenReturn(16);
         when(blobManagerJson.getSharedAccessSignatureUriWithPolicy()).thenReturn(SAS_TEST_URL);
         when(blobManagerZipped.getSharedAccessSignatureUriWithPolicy()).thenReturn(SAS_ZIPPED_TEST_URL);
 
-        final DataExtractResponse result = responseBuilder.createResponse(dataExtractStatus);
+        final DataExtractResponse result = responseBuilder.createResponse(dataExtractStatus, EXTRACT_TYPE);
 
         final CompletedResponse expectedResponse = new CompletedResponse(COMPLETED, SAS_TEST_URL, SAS_ZIPPED_TEST_URL, CREATED_AT, EXPIRES_AT);
         assertEquals(expectedResponse, result);
@@ -115,7 +112,7 @@ public class ResponseBuilderTest {
     public void createResponseNotImplementedForFailedStatus() {
         final DataExtractStatus dataExtractStatus = new DataExtractStatus(EXTRACT_NAME, CURRENT_TIME, FAILED, EXTRACT_URL, CURRENT_TIME);
 
-        responseBuilder.createResponse(dataExtractStatus);
+        responseBuilder.createResponse(dataExtractStatus, EXTRACT_TYPE);
     }
 
     @Test

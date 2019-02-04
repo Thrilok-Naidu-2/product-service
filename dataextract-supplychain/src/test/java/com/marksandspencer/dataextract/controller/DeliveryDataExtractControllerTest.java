@@ -47,6 +47,8 @@ public class DeliveryDataExtractControllerTest {
 
     private static final String TEST_EXCEPTION_MESSAGE = "TestException";
 
+    private static final String EXTRACT_TYPE = "DeliveryData";
+
     private static final OngoingResponse DUMMY_RESPONSE = new OngoingResponse(STARTED, SAS_TEST_URL, SAS_ZIPPED_TEST_URL, CURRENT_TIME, EXPECTED_AT);
 
     private static final ErrorResponse ERROR_RESPONSE = new ErrorResponse(TEST_EXCEPTION_MESSAGE);
@@ -80,7 +82,7 @@ public class DeliveryDataExtractControllerTest {
     public void shouldReturnResponseBasedOnStatus() throws Exception {
         buildProductRequest();
         when(parallelDataExtractService.extractData(productRequest)).thenReturn(dataExtractStatus);
-        when(responseBuilder.createResponse(dataExtractStatus)).thenReturn(DUMMY_RESPONSE);
+        when(responseBuilder.createResponse(dataExtractStatus, EXTRACT_TYPE)).thenReturn(DUMMY_RESPONSE);
         when(responseBuilder.selectStatusCode(dataExtractStatus)).thenReturn(ANY_STATUS_CODE);
 
         mockMvc

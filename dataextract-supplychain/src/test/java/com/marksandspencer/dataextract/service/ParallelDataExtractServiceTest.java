@@ -45,6 +45,8 @@ public class ParallelDataExtractServiceTest {
 
 	private static final String URL = "api/products/v1/context/dataextract/supplyChainMethod";
 
+	private static final String EXTRACT_TYPE = "SupplyChain";
+
 	private static final String EXTRACT_NAME = "parallelProductSupplyChainList";
 
 	private static final String statusId = "1000";
@@ -139,16 +141,16 @@ public class ParallelDataExtractServiceTest {
 	}
 
 	private void mockNeedNewExtractTrue() {
-		when(statusHelper.needNewExtract(dataExtractStatus)).thenReturn(true);
+		when(statusHelper.needNewExtract(any(), any())).thenReturn(true);
 	}
 
 	private void mockNeedNewExtractFalse() {
-		when(statusHelper.needNewExtract(dataExtractStatus)).thenReturn(false);
+		when(statusHelper.needNewExtract(any(), any())).thenReturn(false);
 		when(statusHelper.isDataExtractionRunning(dataExtractStatus)).thenReturn(true);
 	}
 
 	private void mockFailedExtract(final boolean hasFailed) {
-		when(statusHelper.isDataExtractFailed(dataExtractStatus)).thenReturn(hasFailed);
+		when(statusHelper.isDataExtractFailed(any(), any())).thenReturn(hasFailed);
 
 	}
 

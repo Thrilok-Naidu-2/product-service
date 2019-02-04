@@ -39,6 +39,8 @@ public class ProductDataExtractControllerTest {
 
     private static final String SAS_ZIPPED_TEST_URL = "https://sastesturlzipped";
 
+    private static final String EXTRACT_TYPE = "SupplyChain";
+
     private static final HttpStatus ANY_STATUS_CODE = HttpStatus.ACCEPTED;
 
     private static final int HTTP_CODE_INTERNAL_SERVER_ERROR = 500;
@@ -80,7 +82,7 @@ public class ProductDataExtractControllerTest {
     public void shouldReturnResponseBasedOnStatus() throws Exception {
         buildProductRequest();
         when(parallelDataExtractService.extractData(productRequest)).thenReturn(dataExtractStatus);
-        when(responseBuilder.createResponse(dataExtractStatus)).thenReturn(DUMMY_RESPONSE);
+        when(responseBuilder.createResponse(dataExtractStatus, EXTRACT_TYPE)).thenReturn(DUMMY_RESPONSE);
         when(responseBuilder.selectStatusCode(dataExtractStatus)).thenReturn(ANY_STATUS_CODE);
 
         mockMvc

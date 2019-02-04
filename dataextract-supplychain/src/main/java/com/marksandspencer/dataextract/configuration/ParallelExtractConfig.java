@@ -29,13 +29,13 @@ public class ParallelExtractConfig {
     @Bean
     public ResponseBuilder parallelExtractResponseBuilder(
             ParallelDataExtractUtils parallelDataExtractUtils) {
-        return new ResponseBuilder(parallelExtractProcessingConfig, parallelDataExtractUtils, null, null);
+        return new ResponseBuilder(parallelDataExtractUtils, null, null);
     }
 
     @Bean
     public DataExtractStatusHelper parallelExtractDataExtractStatusHelper(
-            final DataExtractStatusRepository dataExtractStatusRepository, final ParallelExtractProcessingConfig parallelExtractProcessingConfig) {
-        return new DataExtractStatusHelper(dataExtractStatusRepository, EXTRACT_STATUS_RECORD_NAME, parallelExtractProcessingConfig);
+            final DataExtractStatusRepository dataExtractStatusRepository, final ParallelDataExtractUtils parallelDataExtractUtils) {
+        return new DataExtractStatusHelper(dataExtractStatusRepository, EXTRACT_STATUS_RECORD_NAME, parallelDataExtractUtils);
     }
 
     @Bean
