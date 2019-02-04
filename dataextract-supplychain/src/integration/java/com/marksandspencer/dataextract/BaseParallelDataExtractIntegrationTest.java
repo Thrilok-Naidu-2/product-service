@@ -1,8 +1,8 @@
 package com.marksandspencer.dataextract;
 
-import com.marksandspencer.dataextract.configuration.ParallelExtractProcessingConfig;
 import com.marksandspencer.dataextract.configuration.UserConfig;
 import com.marksandspencer.dataextract.domain.DataExtractStatus;
+import com.marksandspencer.dataextract.helper.ParallelDataExtractUtils;
 import com.marksandspencer.dataextract.repository.DataExtractStatusRepository;
 import com.marksandspencer.utils.raml.RamlValidator;
 import io.restassured.RestAssured;
@@ -62,7 +62,7 @@ public abstract class BaseParallelDataExtractIntegrationTest {
     private UserConfig userConfig;
 
     @Autowired
-    ParallelExtractProcessingConfig processingConfig;
+    protected ParallelDataExtractUtils parallelDataExtractUtils;
 
     @Autowired
     protected DataExtractStatusRepository dataExtractStatusRepository;
@@ -76,6 +76,10 @@ public abstract class BaseParallelDataExtractIntegrationTest {
     protected abstract void createTestEntities();
 
     protected abstract void deleteTestEntities();
+
+    protected abstract int getEstimatedTimeToCreateInSec();
+
+    protected abstract int getExtractInterval();
 
     private String baseUrl = "http://localhost:";
 
@@ -215,19 +219,11 @@ public abstract class BaseParallelDataExtractIntegrationTest {
         sendExtractRequestAndAssertStartedResponse();
     }
 
-    protected int getEstimatedTimeToCreateInSec() {
-        return processingConfig.getEstimatedTimeToCreateInSec();
-    }
-
     protected void ensureStatusEmpty() {
         final DataExtractStatus dataExtractStatus  = dataExtractStatusRepository.findByExtractName(getExtractName());
         if (dataExtractStatus != null) {
             dataExtractStatusRepository.delete(dataExtractStatus.getId());
         }
-    }
-
-    protected int getExtractInterval() {
-        return processingConfig.getExtractInterval();
     }
 
     protected String getBaseUrl() {

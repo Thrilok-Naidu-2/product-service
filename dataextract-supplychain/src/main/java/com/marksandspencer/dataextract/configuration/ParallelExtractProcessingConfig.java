@@ -4,47 +4,21 @@ import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.context.annotation.Configuration;
 
 import javax.validation.constraints.NotNull;
+import java.util.HashMap;
+import java.util.Map;
 
-@ConfigurationProperties(prefix = "processing.parallelproductsupplychainextract")
+@ConfigurationProperties(prefix = "processing")
 @Configuration
 public class ParallelExtractProcessingConfig  {
 
-    private int maxHeartbeatAgeInSec;
-
-    /**
-     * The extract interval in hours. Before the expiry of this period an existing extract is retuned to the used while after that a new extract is initiated.
-     */
     @NotNull
-    private int extractInterval;
+    private HashMap<String, Map<String, Integer>> parallelExtract;
 
-    /**
-     * The estimated time of creation of a new extract. Not an exact value just a best guess. It is set based on previous runs per environment. Depends on the used dataset and the machine/environment specification.
-     */
-    @NotNull
-    private int estimatedTimeToCreateInSec;
-
-    public int getMaxHeartbeatAgeInSec() {
-        return maxHeartbeatAgeInSec;
+    public HashMap<String, Map<String, Integer>> getParallelExtract() {
+        return parallelExtract;
     }
 
-    public void setMaxHeartbeatAgeInSec(final int maxHeartbeatAgeInSec) {
-        this.maxHeartbeatAgeInSec = maxHeartbeatAgeInSec;
+    public void setParallelExtract(HashMap<String, Map<String, Integer>> parallelExtract) {
+        this.parallelExtract = parallelExtract;
     }
-
-    public int getExtractInterval() {
-        return extractInterval;
-    }
-
-    public void setExtractInterval(final int extractInterval) {
-        this.extractInterval = extractInterval;
-    }
-
-    public int getEstimatedTimeToCreateInSec() {
-        return estimatedTimeToCreateInSec;
-    }
-
-    public void setEstimatedTimeToCreateInSec(final int estimatedTimeToCreateInSec) {
-        this.estimatedTimeToCreateInSec = estimatedTimeToCreateInSec;
-    }
-
 }

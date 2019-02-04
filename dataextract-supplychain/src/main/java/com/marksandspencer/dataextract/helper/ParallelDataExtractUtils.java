@@ -23,6 +23,12 @@ public class ParallelDataExtractUtils {
     @Autowired
     public BlobAccountConfig blobAccountConfig;
 
+    private static final String PARALLEL = "parallel";
+
+    private static final String EXTRACT = "Extract";
+
+    private static final String EXCEPTION_MESSAGE = "Unexpected extractType: ";
+
     public String getSharedAccessUrl(final String name, final String extractType) {
         final DataExtractBlobContext blobContext = getDataextractBlobContext(name, extractType);
         final BlobManager blobManager = getBlobManager(blobContext);
@@ -30,30 +36,72 @@ public class ParallelDataExtractUtils {
     }
 
     private DataExtractBlobContext getDataextractBlobContext(final String name, final String extractType) {
-        return new DataExtractBlobContext(name, getStorageAccessPolicyName(extractType), getContainerName(extractType), processingConfig);
+        return new DataExtractBlobContext(name, getStorageAccessPolicyName(extractType), getContainerName(extractType), getExtractInterval(extractType));
     }
 
     private BlobManager getBlobManager(final DataExtractBlobContext blobContext) {
         return new BlobManager(cloudBlobService, blobContext);
     }
 
-    public String getStorageAccessPolicyName(final String extractType) {
-        String storageAccessPolicyName = null;
+    public int getEstimatedTimeToCreateInSec(final String extractType) {
+        int estimatedTimeToCreateInSec;
         switch (extractType) {
             case SUPPLY_CHAIN: {
-                String contextName = "parallel" + SUPPLY_CHAIN + "Extract";
-                storageAccessPolicyName = blobAccountConfig.getResourceContext().get(contextName).get("storageAccessPolicyName");
-                return  storageAccessPolicyName;
+                String processingContextName = PARALLEL + SUPPLY_CHAIN + EXTRACT;
+                estimatedTimeToCreateInSec = processingConfig.getParallelExtract().get(processingContextName).get("estimatedTimeToCreateInSec");
+                return  estimatedTimeToCreateInSec;
             }
 
             case DELIVERY_DATA: {
-                String contextName = "parallel" + DELIVERY_DATA + "Extract";
-                storageAccessPolicyName = blobAccountConfig.getResourceContext().get("parallelDeliveryDataExtract").get("storageAccessPolicyName");
-                return  storageAccessPolicyName;
+                String processingContextName = PARALLEL + DELIVERY_DATA + EXTRACT;
+                estimatedTimeToCreateInSec = processingConfig.getParallelExtract().get(processingContextName).get("estimatedTimeToCreateInSec");
+                return  estimatedTimeToCreateInSec;
             }
 
             default: {
-                throw new IllegalArgumentException("Unexpected extractType: " + extractType);
+                throw new IllegalArgumentException(EXCEPTION_MESSAGE + extractType);
+            }
+        }
+    }
+
+    public int getExtractInterval(final String extractType) {
+        int extractInterval;
+        switch (extractType) {
+            case SUPPLY_CHAIN: {
+                String processingContextName = PARALLEL + SUPPLY_CHAIN + EXTRACT;
+                extractInterval = processingConfig.getParallelExtract().get(processingContextName).get("extractInterval");
+                return  extractInterval;
+            }
+
+            case DELIVERY_DATA: {
+                String processingContextName = PARALLEL + DELIVERY_DATA + EXTRACT;
+                extractInterval = processingConfig.getParallelExtract().get(processingContextName).get("extractInterval");
+                return  extractInterval;
+            }
+
+            default: {
+                throw new IllegalArgumentException(EXCEPTION_MESSAGE + extractType);
+            }
+        }
+    }
+
+    public int getMaxHeartbeatAgeInSec(final String extractType) {
+        int maxHeartbeatAgeInSec;
+        switch (extractType) {
+            case SUPPLY_CHAIN: {
+                String processingContextName = PARALLEL + SUPPLY_CHAIN + EXTRACT;
+                maxHeartbeatAgeInSec = processingConfig.getParallelExtract().get(processingContextName).get("maxHeartbeatAgeInSec");
+                return  maxHeartbeatAgeInSec;
+            }
+
+            case DELIVERY_DATA: {
+                String processingContextName = PARALLEL + DELIVERY_DATA + EXTRACT;
+                maxHeartbeatAgeInSec = processingConfig.getParallelExtract().get(processingContextName).get("maxHeartbeatAgeInSec");
+                return  maxHeartbeatAgeInSec;
+            }
+
+            default: {
+                throw new IllegalArgumentException(EXCEPTION_MESSAGE + extractType);
             }
         }
     }
@@ -62,21 +110,42 @@ public class ParallelDataExtractUtils {
         String containerName = null;
         switch (extractType) {
             case SUPPLY_CHAIN: {
-                String contextName = "parallel" + SUPPLY_CHAIN + "Extract";
+                String contextName = PARALLEL + SUPPLY_CHAIN + EXTRACT;
                 containerName = blobAccountConfig.getResourceContext().get(contextName).get("containerName");
                 return  containerName;
             }
 
             case DELIVERY_DATA: {
-                String contextName = "parallel" + DELIVERY_DATA + "Extract";
+                String contextName = PARALLEL + DELIVERY_DATA + EXTRACT;
                 containerName = blobAccountConfig.getResourceContext().get(contextName).get("containerName");
                 return  containerName;
             }
 
             default: {
-                throw new IllegalArgumentException("Unexpected extractType: " + extractType);
+                throw new IllegalArgumentException(EXCEPTION_MESSAGE + extractType);
             }
         }
 
+    }
+
+    public String getStorageAccessPolicyName(final String extractType) {
+        String storageAccessPolicyName = null;
+        switch (extractType) {
+            case SUPPLY_CHAIN: {
+                String contextName = PARALLEL + SUPPLY_CHAIN + EXTRACT;
+                storageAccessPolicyName = blobAccountConfig.getResourceContext().get(contextName).get("storageAccessPolicyName");
+                return  storageAccessPolicyName;
+            }
+
+            case DELIVERY_DATA: {
+                String contextName = PARALLEL + DELIVERY_DATA + EXTRACT;
+                storageAccessPolicyName = blobAccountConfig.getResourceContext().get(contextName).get("storageAccessPolicyName");
+                return  storageAccessPolicyName;
+            }
+
+            default: {
+                throw new IllegalArgumentException(EXCEPTION_MESSAGE + extractType);
+            }
+        }
     }
 }

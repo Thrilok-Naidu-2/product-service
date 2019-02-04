@@ -48,6 +48,16 @@ public class ProductSupplyChainIntegrationTest extends BaseParallelDataExtractIn
         deleteTestProduct();
     }
 
+    @Override
+    protected int getEstimatedTimeToCreateInSec() {
+        return parallelDataExtractUtils.getEstimatedTimeToCreateInSec("SupplyChain");
+    }
+
+    @Override
+    protected int getExtractInterval() {
+        return parallelDataExtractUtils.getExtractInterval("SupplyChain");
+    }
+
     private void deleteTestProduct() {
         supplyChainRepository.delete(testProduct.getProductId());
     }
