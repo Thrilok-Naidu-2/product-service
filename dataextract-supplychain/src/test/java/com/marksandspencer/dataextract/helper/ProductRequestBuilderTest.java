@@ -36,7 +36,7 @@ public class ProductRequestBuilderTest {
 	@Test
 	public void testProductRequest() {
 		when(parallelProductQueryHelper.getQueryForDeliveryData()).thenReturn("test");
-		ProductRequest actualProductRequest = productRequestBuilder.url(url).queryType(queryType).build();
+		ProductRequest actualProductRequest = productRequestBuilder.url(url).extractType(queryType).build();
 		ProductRequest expectedProductRequest = buildProductRequest("true", url, queryType);
 		assertProductRequestIsAsExpected(expectedProductRequest, actualProductRequest);
 	}
@@ -46,14 +46,14 @@ public class ProductRequestBuilderTest {
 		assertEquals(expectedProductRequest.getUrl(), actualProductRequest.getUrl());
 		assertEquals(expectedProductRequest.getAllowDiskUse(), actualProductRequest.getAllowDiskUse());
 		assertEquals(expectedProductRequest.getDbQuery(), actualProductRequest.getDbQuery());
-		assertEquals(expectedProductRequest.getQueryType(), actualProductRequest.getQueryType());
+		assertEquals(expectedProductRequest.getExtractType(), actualProductRequest.getExtractType());
 	}
 
 	private ProductRequest buildProductRequest(String allowDiskUse, String url, String queryType) {
 		ProductRequest productRequest = new ProductRequest();
 		productRequest.setAllowDiskUse(allowDiskUse);
 		productRequest.setDbQuery("test");
-		productRequest.setQueryType(queryType);
+		productRequest.setExtractType(queryType);
 		productRequest.setUrl(url);
 		return productRequest;
 

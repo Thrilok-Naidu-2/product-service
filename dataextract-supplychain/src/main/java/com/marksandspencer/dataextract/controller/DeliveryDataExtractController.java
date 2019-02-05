@@ -39,7 +39,7 @@ public class DeliveryDataExtractController {
     @RequestMapping(value = "/context/dataextract/deliveryData", method = RequestMethod.GET)
     public ResponseEntity<DataExtractResponse> getDataExtractDeliveryData(final HttpServletRequest request)  {
         final ProductRequest productRequest =  productRequestBuilder.url(getRequestUrl(request))
-                .queryType(ProductConstant.DELIVERY_DATA).build();
+                .extractType(ProductConstant.DELIVERY_DATA).build();
         final DataExtractStatus dataExtractStatus = parallelDataExtractService.extractData(productRequest);
         final DataExtractResponse response = responseBuilder.createResponse(dataExtractStatus, ProductConstant.DELIVERY_DATA);
         final HttpStatus statusCode = responseBuilder.selectStatusCode(dataExtractStatus);

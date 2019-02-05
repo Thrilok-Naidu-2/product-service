@@ -6,7 +6,7 @@ public class ProductRequest {
 
     private String dbQuery;
 
-    private String queryType;
+    private String extractType;
 
     private String allowDiskUse;
 
@@ -26,12 +26,12 @@ public class ProductRequest {
         this.dbQuery = dbQuery;
     }
 
-    public String getQueryType() {
-        return queryType;
+    public String getExtractType() {
+        return extractType;
     }
 
-    public void setQueryType(String queryType) {
-        this.queryType = queryType;
+    public void setExtractType(String extractType) {
+        this.extractType = extractType;
     }
 
     public String getAllowDiskUse() {

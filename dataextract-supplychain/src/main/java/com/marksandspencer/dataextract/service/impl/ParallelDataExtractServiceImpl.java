@@ -38,11 +38,11 @@ public class ParallelDataExtractServiceImpl implements ParallelDataExtractServic
     public DataExtractStatus extractData(final ProductRequest productRequest) {
 
         DataExtractStatus dataExtractStatus = statusHelper.getDataExtractStatusByRequestUrl(productRequest.getUrl());
-        if (statusHelper.needNewExtract(dataExtractStatus, productRequest.getQueryType())) {
+        if (statusHelper.needNewExtract(dataExtractStatus, productRequest.getExtractType())) {
             dataExtractStatus = startDataExtract(productRequest);
         } else {
             if (statusHelper.isDataExtractionRunning(dataExtractStatus)) {
-                if (statusHelper.isDataExtractFailed(dataExtractStatus, productRequest.getQueryType())) {
+                if (statusHelper.isDataExtractFailed(dataExtractStatus, productRequest.getExtractType())) {
                     logger.error("Data extract has failed for " + productRequest + "; restarting.");
                     dataExtractStatus = restartDataExtract(productRequest, dataExtractStatus);
                     dataExtractStatus.setExtractStatus(RESTARTED);

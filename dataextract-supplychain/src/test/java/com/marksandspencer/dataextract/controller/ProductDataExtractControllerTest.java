@@ -106,7 +106,7 @@ public class ProductDataExtractControllerTest {
 
     private void buildProductRequest() {
         when(productRequestBuilder.url(anyString())).thenReturn(productRequestBuilder);
-        when(productRequestBuilder.queryType(anyString())).thenReturn(productRequestBuilder);
+        when(productRequestBuilder.extractType(anyString())).thenReturn(productRequestBuilder);
         when(productRequestBuilder.build()).thenReturn(productRequest);
     }
 

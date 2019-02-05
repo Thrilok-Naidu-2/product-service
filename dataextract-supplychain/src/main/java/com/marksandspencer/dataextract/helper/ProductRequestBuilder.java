@@ -9,7 +9,7 @@ public class ProductRequestBuilder {
 
     private String url;
 
-    private String queryType;
+    private String extractType;
 
     private ParallelProductQueryHelper parallelProductQueryHelper;
 
@@ -22,8 +22,8 @@ public class ProductRequestBuilder {
         return this;
     }
 
-    public ProductRequestBuilder queryType(final String queryType) {
-        this.queryType = queryType;
+    public ProductRequestBuilder extractType(final String extractType) {
+        this.extractType = extractType;
         return this;
     }
 
@@ -35,9 +35,9 @@ public class ProductRequestBuilder {
 
     private String buildQuery(String url) {
         String dbQuery = null;
-        if (StringUtils.equalsIgnoreCase(queryType, ProductConstant.DELIVERY_DATA)) {
+        if (StringUtils.equalsIgnoreCase(extractType, ProductConstant.DELIVERY_DATA)) {
             dbQuery = parallelProductQueryHelper.getQueryForDeliveryData();
-        } else if (StringUtils.equalsIgnoreCase(queryType, ProductConstant.SUPPLY_CHAIN)) {
+        } else if (StringUtils.equalsIgnoreCase(extractType, ProductConstant.SUPPLY_CHAIN)) {
             dbQuery = parallelProductQueryHelper.getQueryForSupplyChainMethod();
         }
         return dbQuery;
@@ -47,7 +47,7 @@ public class ProductRequestBuilder {
         ProductRequest productRequest = new ProductRequest();
         productRequest.setUrl(url);
         productRequest.setDbQuery(query);
-        productRequest.setQueryType(queryType);
+        productRequest.setExtractType(extractType);
         productRequest.setAllowDiskUse(allowDiskUse);
         return  productRequest;
     }
