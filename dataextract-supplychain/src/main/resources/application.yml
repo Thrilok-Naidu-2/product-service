@@ -23,23 +23,88 @@ logging:
   level.root: INFO
 logging.level.com.marksandspencer: DEBUG
 logging.level.product-service-dataextract-supplyChain-aop: off
-blob:
-  account:
-    defaultEndPointProtocol: https
-    accountName: devdataextractblob
-    endPointSuffix: core.windows.net
-    extractInterval:  16
-  productExtract:
-    storageAccessPolicyName: productSupplyChainExtractSasPolicy
-    containerName:  productsupplychainextracts
-    blobName: productSupplyChain.json
-    blobNameZipped: productSupplyChain.json.gz
-  deliveryExtract:
-    storageAccessPolicyName: deliveryDataExtractSasPolicy
-    containerName:  productsupplychainextracts
-    blobName: deliveryDataSupplyChain.json
-    blobNameZipped:  deliveryDataSupplyChain.json.gz
 
+processing:
+  parallelExtract:
+    parallelSupplyChainExtract:
+      estimatedTimeToCreateInSec: 180
+      extractInterval:  16
+      maxHeartbeatAgeInSec: 120
+      maximumDays: 14
+    parallelDeliveryDataExtract:
+      estimatedTimeToCreateInSec: 180
+      extractInterval:  16
+      maxHeartbeatAgeInSec: 120
+      maximumDays: 14
+
+
+storage:
+  blob:
+    account:
+      defaultEndPointProtocol: https
+      accountName: devdataextractblob
+      endPointSuffix: core.windows.net
+    resourceContext:
+      parallelSupplyChainExtract:
+        storageAccessPolicyName: supplyChainExtractSasPolicy
+        containerName:  productsupplychainextracts
+      parallelDeliveryDataExtract:
+        storageAccessPolicyName: deliveryDataExtractSasPolicy
+        containerName:  productsupplychainextracts
+
+eventhub:
+  sasKeyName: es
+  storageAccountName: es-dev-eventhub
+  nameSpaceName: es-eventhub
+  eventHubName: es-eventhub
+  consumerGroup:
+    completion: es-dataextractcompletion-consumergroup
+
+dataextract:
+  kubernetes:
+    podName: product-service-parallel-dataextract-supplychain
+    image:  registry-mainframeservices.platform.mnscorp.net/services/dataextractfunction-dataextractfunction:1.0.13
+    service:  product-service
+    namespace:  centralservices
+    configFileName: dev-kubeconfig.yaml
+    configFileLocation: /etc/kubeconfig/
+
+---
+spring:
+  profiles: test
+  data:
+    mongodb:
+      host: localhost
+      port: 27027
+
+---
+spring:
+  profiles: integration
+  data:
+    mongodb:
+      host: dev-es-azure-eun-0001-shard-00-00-o2trl.azure.mongodb.net:27017,dev-es-azure-eun-0001-shard-00-01-o2trl.azure.mongodb.net:27017,dev-es-azure-eun-0001-shard-00-02-o2trl.azure.mongodb.net:27017
+      replicaset: dev-es-azure-eun-0001-shard-0
+      username: botman
+      database: dev-es-0001-mock
+      collectionName: Product
+      authentication-database: admin
+      customClusterUrl: dev-es-azure-eun-0001-o2trl.azure.mongodb.net
+
+storage:
+  blob:
+    resourceContext:
+      parallelDeliveryDataExtract:
+        containerName: integration-productsupplychainextracts
+      parallelSupplyChainExtract:
+        containerName: integration-productsupplychainextracts
+
+security:
+  azureConn: true
+
+dataextract:
+  kubernetes:
+    namespace:  centralservices
+    configFileName: dev-kubeconfig.yaml
 
 ---
 spring:
@@ -52,33 +117,23 @@ spring:
       authentication-database: admin
       collectionName: Product_v4
       replicaset: dev-es-azure-eun-0002-shard-0
+      customClusterUrl: dev-es-azure-eun-0002-o2trl.azure.mongodb.net
 
-blob:
-  productExtract:
-    containerName: stage-productsupplychainextracts
-  deliveryExtract:
-    containerName: stage-productsupplychainextracts
-
-product:
-  estimatedTimeToCreateInSec: 600
+storage:
+  blob:
+    resourceContext:
+      parallelSupplyChainExtract:
+        containerName: stage-productsupplychainextracts
+      parallelDeliveryDataExtract:
+        containerName: stage-productsupplychainextracts
 
 security:
   azureConn: true
 
----
-spring:
-  profiles: test
-  data:
-    mongodb:
-      host: localhost
-      port: 27027
-  mongodb:
-    embedded:
-      features: ONLY_WITH_SSL,sync_delay,no_http_interface_arg
-      version: 3.6.4
-
-product:
-   estimatedTimeToCreateInSec: 10
+dataextract:
+  kubernetes:
+    namespace:  centralservices-staging
+    configFileName: stage-kubeconfig.yaml
 
 ---
 spring:
@@ -89,20 +144,25 @@ spring:
       username: botman
       database: dev-es-0001
       authentication-database: admin
-      collectionName: Product_v6
+      collectionName: Product_09
       replicaset: dev-es-azure-eun-0001-shard-0
+      customClusterUrl: dev-es-azure-eun-0001-o2trl.azure.mongodb.net
 
-blob:
-  productExtract:
-    containerName: dev-productsupplychainextracts
-  deliveryExtract:
-    containerName: dev-productsupplychainextracts
-
-product:
-  estimatedTimeToCreateInSec: 10
+storage:
+  blob:
+    resourceContext:
+      parallelSupplyChainExtract:
+        containerName: dev-productsupplychainextracts
+      parallelDeliveryDataExtract:
+        containerName: dev-productsupplychainextracts
 
 security:
   azureConn: true
+
+dataextract:
+  kubernetes:
+    namespace:  centralservices
+    configFileName: dev-kubeconfig.yaml
 
 ---
 spring:
@@ -115,17 +175,22 @@ spring:
       authentication-database: admin
       collectionName: Product_v3_03
       replicaset: prod-es-azure-eun-0001-shard-0
+      customClusterUrl: prod-es-azure-eun-0001-ycaky.azure.mongodb.net
 
-blob:
-  productExtract:
-    containerName: prod-productsupplychainextracts
-  deliveryExtract:
-    containerName: prod-productsupplychainextracts
-
-product:
-  estimatedTimeToCreateInSec: 180
+storage:
+  blob:
+    resourceContext:
+      parallelSupplyChainExtract:
+        containerName: prod-productsupplychainextracts
+      parallelDeliveryDataExtract:
+        containerName: prod-productsupplychainextracts
 
 security:
   azureConn: true
+
+dataextract:
+  kubernetes:
+    namespace:  centralservices
+    configFileName: prod-kubeconfig.yaml
 
 ---
