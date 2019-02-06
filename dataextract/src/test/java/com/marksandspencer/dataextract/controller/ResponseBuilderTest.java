@@ -76,7 +76,7 @@ public class ResponseBuilderTest {
     // Had to set constructor here so the correct blobmanagers are initialised
     @Before
     public void setup() {
-        responseBuilder = new ResponseBuilder(dataExtractTimeUtils, jsonBlobManager, zipBlobManager, blobManagerHelper);
+        responseBuilder = new ResponseBuilder(dataExtractTimeUtils, blobManagerHelper);
     }
 
     @Test
@@ -106,7 +106,7 @@ public class ResponseBuilderTest {
     public void createCompletedResponse() {
         DataExtractStatus dataExtractStatus = new DataExtractStatus(EXTRACT_NAME, CREATED_AT, COMPLETED, null, null, null);
 
-        when(dataExtractTimeUtils.getExpiryTime(CREATED_AT)).thenReturn(EXPIRES_AT);
+        when(dataExtractTimeUtils.getExpiryTime(CREATED_AT, EXTRACT_NAME)).thenReturn(EXPIRES_AT);
         when(blobManagerHelper.getSharedAccessBlobUrl(dataExtractStatus)).thenReturn(BLOB_URL);
         when(blobManagerHelper.getZippedSharedAccessBlobUrl(dataExtractStatus)).thenReturn(ZIPPED_BLOB_URL);
 

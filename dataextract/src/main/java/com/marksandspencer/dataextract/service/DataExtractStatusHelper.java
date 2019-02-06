@@ -86,12 +86,9 @@ public class DataExtractStatusHelper {
 	}
 
 	private boolean hasExpired(DataExtractStatus dataExtractStatus) {
-		return dataExtractTimeUtils.hasExpired(dataExtractStatus.getExtractTime());
+		return dataExtractTimeUtils.hasExpired(dataExtractStatus.getExtractTime(), dataExtractStatus.getExtractName());
 	}
 
-//	public String getExtractName() {
-//		return extractName;
-//	}
 
 	public DataExtractStatus setExtractionStatusByUrl(final ExtractStatus status, final String urlCheck, final DataExtractStatus previousDataExtractStatus, final String extractName, final String transactionId) {
 

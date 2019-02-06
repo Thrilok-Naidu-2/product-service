@@ -14,6 +14,8 @@ spring:
       collectionName: Product
       productDeletedCollectionName: ProductDeleted
       maxConnectionIdleTimeInMs: 1740000
+  profiles:
+    active: dev
   aop:
     # We want output names of classes rather than the name of the proxy class
     proxy-target-class: true
@@ -33,8 +35,6 @@ processing:
     queryTimeInDays: 14
     priceListByStartDateExtractInterval: 1
     maximumDays: 14
-    extractIntervalMap:
-      PriceListByStartDate: 1
 
 storage:
   blob:
@@ -43,16 +43,39 @@ storage:
       accountName: devdataextractblob
       endPointSuffix: core.windows.net
     resourceContext:
-      productExtract:
-        storageAccessPolicyName: productExtractSasPolicy
-        containerName:  productextracts
-        blobName: product.json
-        blobNameZipped: product.json.gz
-      productDeletedExtract:
-        storageAccessPolicyName: productDeletedExtractSasPolicy
-        containerName:  productdeletedextracts
-        blobName: productdeleted.json
-        blobNameZipped: productdeleted.json.gz
+      blobAccountConfigMap:
+        candhproduct:
+          storageAccessPolicyName: candhProductExtractSasPolicy
+          containerName:  productextracts
+          blobName: candhproduct.json
+          blobNameZipped: candhproduct.json.gz
+          extractInterval: 4
+        product:
+          storageAccessPolicyName: productExtractSasPolicy
+          containerName:  productextracts
+          blobName: product.json
+          blobNameZipped: product.json.gz
+          extractInterval: 16
+        foodproduct:
+          storageAccessPolicyName: foodProductExtractSasPolicy
+          containerName:  productextracts
+          blobName: foodproduct.json
+          blobNameZipped: foodproduct.json.gz
+          extractInterval: 1
+        bomproduct:
+          storageAccessPolicyName: productBomExtractSasPolicy
+          containerName:  productbomextracts
+          blobName: bomproduct.json
+          blobNameZipped: bomproduct.json.gz
+          extractInterval: 16
+        deletedproducts:
+          storageAccessPolicyName: productDeletedExtractSasPolicy
+          containerName:  productdeletedextracts
+          blobName: productdeleted.json
+          blobNameZipped: productdeleted.json.gz
+          extractInterval: 16
+
+
 
 eventhub:
   sasKeyName: es
@@ -69,7 +92,7 @@ dataextract:
     service:  product-service
     namespace:  centralservices
     configFileName: dev-kubeconfig.yaml
-    configFileLocation: /etc/kubeconfig/
+    configFileLocation: D:/MS/product-service/dataextract/src/main/resources/
 
 ---
 spring:
@@ -139,7 +162,7 @@ spring:
       username: botman
       database: dev-es-0001
       authentication-database: admin
-      collectionName: Product_09
+      collectionName: Product_EnumConversion
       productDeletedCollectionName: ProductDeleted_v11
       replicaset: dev-es-azure-eun-0001-shard-0
       customClusterUrl: dev-es-azure-eun-0001-o2trl.azure.mongodb.net

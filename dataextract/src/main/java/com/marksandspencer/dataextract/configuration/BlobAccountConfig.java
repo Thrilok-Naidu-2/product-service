@@ -1,8 +1,14 @@
 package com.marksandspencer.dataextract.configuration;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.context.annotation.Configuration;
 
+import java.util.Map;
+
+
+@ConfigurationProperties(prefix = "storage.blob.resourceContext")
 @Configuration
 public class BlobAccountConfig {
 
@@ -18,14 +24,10 @@ public class BlobAccountConfig {
     @Value("${storage.blob.account.endPointSuffix}")
     private String endPointSuffix;
 
-    @Value("${storage.blob.resourceContext.productExtract.containerName}")
-    private String containerName;
+    private Map<String, BlobConfig> blobAccountConfigMap;
 
-    @Value("${storage.blob.resourceContext.productExtract.storageAccessPolicyName}")
-    private String storageAccessPolicyName;
-
-    @Value("${processing.productExtract.extractInterval}")
-    private String accessExpiryInHours;
+    @Autowired
+    private CommonProcessingConfig commonProcessingConfig;
 
     public String getDefaultEndPoint() {
         return defaultEndPoint;
@@ -43,15 +45,29 @@ public class BlobAccountConfig {
         return endPointSuffix;
     }
 
-    public String getContainerName() {
-        return containerName;
+    public String getContainerName(String extractName) {
+        return blobAccountConfigMap.get(extractName).getContainerName();
     }
 
-    public String getStorageAccessPolicyName() {
-        return storageAccessPolicyName;
+    public String getStorageAccessPolicyName(String extractName) {
+
+        return blobAccountConfigMap.get(extractName).getStorageAccessPolicyName();
     }
 
-    public String getAccessExpiryInHours() {
-        return accessExpiryInHours;
+    public int getAccessExpiryInHours(String extractName) {
+        return blobAccountConfigMap.get(extractName).getExtractInterval();
+    }
+
+
+    public Map<String, BlobConfig> getBlobAccountConfigMap() {
+        return blobAccountConfigMap;
+    }
+
+    public BlobConfig getBlobConfig( String extractName ) {
+        return blobAccountConfigMap.get(extractName);
+    }
+
+    public void setBlobAccountConfigMap(final Map<String, BlobConfig> blobAccountConfigMap) {
+        this.blobAccountConfigMap = blobAccountConfigMap;
     }
 }

@@ -4,8 +4,8 @@ import com.marksandspencer.blob.model.BlobContext;
 
 public class DataExtractBlobContext extends BlobContext {
 
-	public DataExtractBlobContext(String blobName, String storageAccessPolicyName, String containerName, CommonProcessingConfig processingConfig) {
-		super(blobName, storageAccessPolicyName, containerName, getAccessPolicyDuration(processingConfig.getExtractInterval()));
+	public DataExtractBlobContext(String blobName, String storageAccessPolicyName, String containerName, BlobAccountConfig blobAccountConfig, String extractName) {
+		super(blobName, storageAccessPolicyName, containerName, getAccessPolicyDuration(blobAccountConfig.getAccessExpiryInHours(extractName)));
 	}
 
 	private static int getAccessPolicyDuration(int extractInterval) {

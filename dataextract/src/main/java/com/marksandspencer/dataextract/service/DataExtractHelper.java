@@ -12,6 +12,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
 
+
 public class DataExtractHelper {
 
 	private  DataExtractStatusHelper statusHelper;
@@ -61,9 +62,9 @@ public class DataExtractHelper {
 		aciEnvironmentVariable.put("accountName", blobAccountConfig.getAccountName());
 		aciEnvironmentVariable.put("accountKey", blobAccountConfig.getAccountKey());
 		aciEnvironmentVariable.put("blobName", dataExtractStatus.getBlobName() );
-		aciEnvironmentVariable.put("containerName", blobAccountConfig.getContainerName());
-		aciEnvironmentVariable.put("storageAccessPolicyName", blobAccountConfig.getStorageAccessPolicyName());
-		aciEnvironmentVariable.put("accessExpiryInHours", blobAccountConfig.getAccessExpiryInHours());
+		aciEnvironmentVariable.put("containerName", blobAccountConfig.getContainerName(assemblyRequest.getExtractName()));
+		aciEnvironmentVariable.put("storageAccessPolicyName", blobAccountConfig.getStorageAccessPolicyName(assemblyRequest.getExtractName()));
+		aciEnvironmentVariable.put("accessExpiryInHours", String.valueOf(blobAccountConfig.getAccessExpiryInHours(assemblyRequest.getExtractName())));
 		aciEnvironmentVariable.put("zipBlobName", dataExtractStatus.getZippedBlobName() );
 		aciEnvironmentVariable.put("defaultEndPoint", blobAccountConfig.getDefaultEndPoint());
 		aciEnvironmentVariable.put("endPointSuffix", blobAccountConfig.getEndPointSuffix());

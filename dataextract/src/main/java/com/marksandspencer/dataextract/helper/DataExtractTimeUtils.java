@@ -1,8 +1,10 @@
 package com.marksandspencer.dataextract.helper;
 
+import com.marksandspencer.dataextract.configuration.BlobAccountConfig;
+import com.marksandspencer.dataextract.configuration.BlobConfig;
 import com.marksandspencer.dataextract.configuration.CommonProcessingConfig;
-import org.springframework.beans.factory.annotation.Value;
 
+import org.springframework.beans.factory.annotation.Value;
 import javax.annotation.PostConstruct;
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
@@ -23,8 +25,13 @@ public class DataExtractTimeUtils {
 
     private final CommonProcessingConfig processingConfig;
 
-    public DataExtractTimeUtils(final CommonProcessingConfig processingConfig) {
+    private BlobConfig blobConfig;
+
+    private BlobAccountConfig blobAccountConfig;
+
+    public DataExtractTimeUtils(final CommonProcessingConfig processingConfig, final BlobAccountConfig blobAccountConfig) {
         this.processingConfig = processingConfig;
+        this.blobAccountConfig = blobAccountConfig;
     }
 
     public Instant getCurrentTime() {
@@ -39,19 +46,18 @@ public class DataExtractTimeUtils {
         return startedAt.plus(processingConfig.getEstimatedTimeToCreateInSec(), ChronoUnit.SECONDS);
     }
 
-    public Instant getExpiryTime(Instant createdAt) {
+    public Instant getExpiryTime(Instant createdAt, String extractName) {
         if (createdAt == null) {
             return null;
         }
-
-        return createdAt.plus(processingConfig.getExtractInterval(), ChronoUnit.HOURS);
+        return createdAt.plus(blobAccountConfig.getAccessExpiryInHours(extractName), ChronoUnit.HOURS);
     }
 
-    public boolean hasExpired(Instant extractTime) {
+    public boolean hasExpired(Instant extractTime, String extractName) {
         notNull(extractTime);
 
         Instant currentTime = getCurrentTime();
 
-        return ChronoUnit.HOURS.between(extractTime, currentTime) >= processingConfig.getExtractInterval();
+        return ChronoUnit.HOURS.between(extractTime, currentTime) >= blobAccountConfig.getAccessExpiryInHours(extractName);
     }
 }

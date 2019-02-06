@@ -7,7 +7,7 @@ import javax.validation.constraints.NotNull;
 
 @ConfigurationProperties(prefix = "processing.productExtract")
 @Configuration
-public class CommonProcessingConfig /*implements ProcessingConfig */ {
+public class CommonProcessingConfig  {
 
 	private int maxHeartbeatAgeInSec;
 
@@ -26,22 +26,6 @@ public class CommonProcessingConfig /*implements ProcessingConfig */ {
 	@NotNull
 	private int estimatedTimeToCreateInSec;
 
-/*
-	public CommonProcessingConfig(ProcessingType type) {
-		this.type = type;
-	}
-*/
-
-	//@Override
-/*	public ProcessingType getType() {
-		return type;
-	}
-
-	public void setType(final ProcessingType type) {
-		this.type = type;
-	}*/
-
-	//@Override
 	public int getExtractInterval() {
 		return extractInterval;
 	}
@@ -50,7 +34,6 @@ public class CommonProcessingConfig /*implements ProcessingConfig */ {
 		this.extractInterval = extractInterval;
 	}
 
-	//@Override
 	public int getEstimatedTimeToCreateInSec() {
 		return estimatedTimeToCreateInSec;
 	}
@@ -66,4 +49,5 @@ public class CommonProcessingConfig /*implements ProcessingConfig */ {
 	public void setMaxHeartbeatAgeInSec(final int maxHeartbeatAgeInSec) {
 		this.maxHeartbeatAgeInSec = maxHeartbeatAgeInSec;
 	}
+
 }

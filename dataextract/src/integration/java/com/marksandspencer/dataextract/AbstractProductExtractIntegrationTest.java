@@ -1,6 +1,6 @@
 package com.marksandspencer.dataextract;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
+import com.marksandspencer.dataextract.configuration.BlobAccountConfig;
 import com.marksandspencer.dataextract.configuration.CommonProcessingConfig;
 import com.marksandspencer.dataextract.configuration.ProductConfig;
 import com.marksandspencer.dataextract.configuration.UserConfig;
@@ -132,6 +132,9 @@ public abstract class AbstractProductExtractIntegrationTest {
     @Autowired
     protected UserConfig userConfig;
 
+    @Autowired
+    private BlobAccountConfig blobAccountConfig;
+
     protected List<Product> foodProducts = new ArrayList<>(NUM_OF_FOOD_PRODUCTS);
 
     protected List<Product> candhProducts = new ArrayList<>(NUM_OF_CANDH_PRODUCTS);
@@ -240,16 +243,6 @@ public abstract class AbstractProductExtractIntegrationTest {
                 .then()
                     .statusCode(HTTP_CODE_OK)
                     .body(JsonSchemaValidator.matchesJsonSchemaInClasspath(EXTRACT_CONTENT_SCHEMA_JSON));
-
-        /*Product[] products =
-                blobContent
-                        .defaultParser(Parser.JSON) //need to specify the JSON parser explicitly because the response comes back as application/octet-stream
-                        .extract().as(Product[].class);
-
-        Collection<Product> expectedProducts = getExpectedProducts();
-
-        assertThat(products.length, is(expectedProducts.size()));
-        assertTrue("Expected products missing from results", asList(products).containsAll(expectedProducts));*/
     }
 
     @Test
@@ -271,17 +264,6 @@ public abstract class AbstractProductExtractIntegrationTest {
                         .statusCode(HTTP_CODE_OK)
                         .extract()
                         .response();
-
-        String content = extractUnZipValidateAndReturnContent(response);
-
-        ObjectMapper mapper = new ObjectMapper();
-
-  /*      Product[] products = mapper.readValue(content, Product[].class);
-
-        Collection<Product> expectedProducts = getExpectedProducts();
-
-        assertThat(products.length, is(expectedProducts.size()));
-        assertTrue("Expected products missing from results", asList(products).containsAll(expectedProducts));*/
     }
 
     private String extractUnZipValidateAndReturnContent(Response response) throws IOException {
@@ -473,7 +455,7 @@ public abstract class AbstractProductExtractIntegrationTest {
         Instant createdAt = Instant.parse(created);
         Instant expiresAt = Instant.parse(expires);
 
-        assertEquals(processingConfig.getExtractInterval(), ChronoUnit.HOURS.between(createdAt, expiresAt));
+        assertEquals(blobAccountConfig.getBlobAccountConfigMap().get(getExtractName()).getExtractInterval(), ChronoUnit.HOURS.between(createdAt, expiresAt));
     }
 
 

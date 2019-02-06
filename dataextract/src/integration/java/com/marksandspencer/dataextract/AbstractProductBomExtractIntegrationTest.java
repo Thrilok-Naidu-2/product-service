@@ -245,12 +245,7 @@ public abstract class AbstractProductBomExtractIntegrationTest {
         String sasZippedUri = getSasZippedUri(completedMessage);
 
         Response response =
-                when()
-                        .get(sasZippedUri)
-                        .then()
-                        .statusCode(HTTP_CODE_OK)
-                        .extract()
-                        .response();
+                when().get(sasZippedUri).then().statusCode(HTTP_CODE_OK).extract().response();
 
         String content = extractUnZipValidateAndReturnContent(response);
 

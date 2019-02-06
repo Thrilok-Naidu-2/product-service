@@ -190,13 +190,6 @@ public abstract class AbstractProductDeletedExtractIntegrationTest {
                     .statusCode(HTTP_CODE_OK)
                     .body(JsonSchemaValidator.matchesJsonSchemaInClasspath(EXTRACT_PRODUCT_DELETED_CONTENT_SCHEMA_JSON));
 
-      /*  ProductDeleted[] productDeleted =
-                blobContent
-                        .defaultParser(Parser.JSON) //need to specify the JSON parser explicitly because the response comes back as application/octet-stream
-                        .extract().as(ProductDeleted[].class);
-
-   		assertThat(productDeleted.length, is(expectedDeletedProducts().size()));
-        assertTrue("Expected products missing from results", CollectionUtils.isEqualCollection(Arrays.asList(productDeleted), expectedDeletedProducts()));*/
     }
 
     @Test

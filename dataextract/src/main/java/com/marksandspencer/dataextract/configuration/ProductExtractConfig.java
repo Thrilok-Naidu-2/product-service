@@ -1,8 +1,5 @@
 package com.marksandspencer.dataextract.configuration;
 
-import com.marksandspencer.blob.model.BlobContext;
-import com.marksandspencer.blob.service.BlobManager;
-import com.marksandspencer.blob.service.CloudBlobService;
 import com.marksandspencer.dataextract.controller.ResponseBuilder;
 
 import com.marksandspencer.dataextract.helper.BlobManagerHelper;
@@ -33,35 +30,9 @@ public class ProductExtractConfig {
 
 	private static final String TEMP_FILE_PREFIX = "bom_products_";
 
-	@Bean("productExtractBlobContext")
-	public DataExtractBlobContext productExtractBlobContext(@Value("${storage.blob.resourceContext.productExtract.blobName}") String blobName,
-														  @Value("${storage.blob.resourceContext.productExtract.storageAccessPolicyName}") String storageAccessPolicyName,
-														  @Value("${storage.blob.resourceContext.productExtract.containerName}") String containerName,
-														  CommonProcessingConfig processingConfig) {
-		return new DataExtractBlobContext(blobName, storageAccessPolicyName, containerName, processingConfig);
-	}
-
-	@Bean("productExtractZippedBlobContext")
-	public DataExtractBlobContext productExtractZippedBlobContext(@Value("${storage.blob.resourceContext.productExtract.blobNameZipped}") String blobName,
-																@Value("${storage.blob.resourceContext.productExtract.storageAccessPolicyName}") String storageAccessPolicyName,
-																@Value("${storage.blob.resourceContext.productExtract.containerName}") String containerName,
-																CommonProcessingConfig processingConfig) {
-		return new DataExtractBlobContext(blobName, storageAccessPolicyName, containerName, processingConfig);
-	}
-
-	@Bean("productExtractBlobManager")
-	public BlobManager productExtractBlobManager(CloudBlobService cloudBlobService, @Qualifier("productExtractBlobContext") BlobContext productExtractBlobContext) {
-		return new BlobManager(cloudBlobService, productExtractBlobContext);
-	}
-
-	@Bean("productExtractZippedBlobManager")
-	public BlobManager productExtractZippedBlobManager(CloudBlobService cloudBlobService, @Qualifier("productExtractZippedBlobContext") BlobContext productExtractZippedBlobContext) {
-		return new BlobManager(cloudBlobService, productExtractZippedBlobContext);
-	}
-
 	@Bean
-	public DataExtractTimeUtils productExtractDataExtractTimeUtils(CommonProcessingConfig processingConfig) {
-		return new DataExtractTimeUtils(processingConfig);
+	public DataExtractTimeUtils productExtractDataExtractTimeUtils(CommonProcessingConfig processingConfig, BlobAccountConfig blobAccountConfig) {
+		return new DataExtractTimeUtils(processingConfig, blobAccountConfig);
 	}
 
 	@Bean
@@ -71,10 +42,8 @@ public class ProductExtractConfig {
 
 	@Bean
 	public ResponseBuilder productExtractResponseBuilder(DataExtractTimeUtils productExtractDataExtractTimeUtils,
-													   @Qualifier("productExtractBlobManager") BlobManager productExtractBlobManager,
-													   @Qualifier("productExtractZippedBlobManager") BlobManager productExtractZippedBlobManager,
 													  BlobManagerHelper blobManagerHelper) {
-		return new ResponseBuilder(productExtractDataExtractTimeUtils, productExtractBlobManager, productExtractZippedBlobManager, blobManagerHelper);
+		return new ResponseBuilder(productExtractDataExtractTimeUtils, blobManagerHelper);
 	}
 
 	@Bean

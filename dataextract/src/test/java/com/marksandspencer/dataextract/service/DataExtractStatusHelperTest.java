@@ -144,7 +144,7 @@ public class DataExtractStatusHelperTest {
     public void shouldNeedNewExtractWhenLastGeneratedExtractHasExpired() {
         when(dataExtractTimeUtils.getCurrentTime()).thenReturn(Instant.now());
         final DataExtractStatus dataExtractStatus = new DataExtractStatus(EXTRACT_NAME, EXTRACT_TIME, COMPLETED, null, null, null);
-        when(dataExtractTimeUtils.hasExpired(EXTRACT_TIME)).thenReturn(true);
+        when(dataExtractTimeUtils.hasExpired(EXTRACT_TIME, EXTRACT_NAME)).thenReturn(true);
 
         final boolean needNewExtract = dataExtractStatusHelper.needNewExtract(dataExtractStatus);
 
@@ -155,7 +155,7 @@ public class DataExtractStatusHelperTest {
     public void shouldNotNeedNewExtractWhenLastGeneratedExtractHasNotExpired() {
         when(dataExtractTimeUtils.getCurrentTime()).thenReturn(Instant.now());
         final DataExtractStatus dataExtractStatus = new DataExtractStatus(EXTRACT_NAME, EXTRACT_TIME, COMPLETED, null, null, null);
-        when(dataExtractTimeUtils.hasExpired(EXTRACT_TIME)).thenReturn(false);
+        when(dataExtractTimeUtils.hasExpired(EXTRACT_TIME, EXTRACT_NAME)).thenReturn(false);
 
         final boolean needNewExtract = dataExtractStatusHelper.needNewExtract(dataExtractStatus);
 

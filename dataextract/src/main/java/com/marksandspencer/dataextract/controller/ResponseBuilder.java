@@ -1,6 +1,5 @@
 package com.marksandspencer.dataextract.controller;
 
-import com.marksandspencer.blob.service.BlobManager;
 import com.marksandspencer.dataextract.domain.response.CompletedResponse;
 import com.marksandspencer.dataextract.domain.response.DataExtractResponse;
 import com.marksandspencer.dataextract.domain.response.ErrorResponse;
@@ -19,10 +18,6 @@ public class ResponseBuilder {
 
     private final DataExtractTimeUtils dataExtractTimeUtils;
 
-    private final BlobManager jsonBlobManager;
-
-    private final BlobManager zippedBlobManager;
-
     private final BlobManagerHelper blobManagerHelper;
 
     private static final String ONGOING_STATUS = "ONGOING";
@@ -30,10 +25,8 @@ public class ResponseBuilder {
     private static final String COMPLETED_STATUS = "COMPLETED";
 
 
-    public ResponseBuilder(final DataExtractTimeUtils dataExtractTimeUtils, final BlobManager blobManager, final BlobManager zippedBlobManager, final BlobManagerHelper blobManagerHelper) {
+    public ResponseBuilder(final DataExtractTimeUtils dataExtractTimeUtils, final BlobManagerHelper blobManagerHelper) {
         this.dataExtractTimeUtils = dataExtractTimeUtils;
-        this.jsonBlobManager = blobManager;
-        this.zippedBlobManager = zippedBlobManager;
         this.blobManagerHelper = blobManagerHelper;
     }
 
@@ -117,7 +110,7 @@ public class ResponseBuilder {
 
         final Instant createdAt = dataExtractStatus.getExtractTime();
 
-        final Instant expiresAt = dataExtractTimeUtils.getExpiryTime(createdAt);
+        final Instant expiresAt = dataExtractTimeUtils.getExpiryTime(createdAt, dataExtractStatus.getExtractName());
 
         final Instant heartbeat = dataExtractStatus.getHeartbeat();
         final String transactionId = dataExtractStatus.getTransactionId();
@@ -152,11 +145,4 @@ public class ResponseBuilder {
         return new ErrorResponse(message);
     }
 
-    private String getSasUrl() {
-        return jsonBlobManager.getSharedAccessSignatureUriWithPolicy();
-    }
-
-    private String getZippedSasUrl() {
-        return zippedBlobManager.getSharedAccessSignatureUriWithPolicy();
-    }
 }

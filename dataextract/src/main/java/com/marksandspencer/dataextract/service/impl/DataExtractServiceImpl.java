@@ -82,11 +82,8 @@ public class DataExtractServiceImpl implements DataExtractService {
         //return the right status on time dues to the async nature.
         logger.debug("Setting extract status to " + STARTED);
 		final String transactionId = generateTransactionId();
-       // final DataExtractStatus dataExtractStatus = statusHelper.setExtractionStatus(productRequest, STARTED);
         final DataExtractStatus dataExtractStatus = statusHelper.setExtractionStatusByUrl(STARTED, productRequest.getUrl(), productRequest.getExtractName(), transactionId);
         triggerDataExtract(productRequest, dataExtractStatus);
-
-       // asyncExtractor.startDataExtractAsync();
 
         return dataExtractStatus;
     }
