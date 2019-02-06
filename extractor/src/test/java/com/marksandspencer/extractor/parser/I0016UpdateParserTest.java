@@ -165,17 +165,21 @@ public class I0016UpdateParserTest {
 
 	private static final String EXPECTED_HIERARCHIES_PRODUCT = "G8-T0441V";
 
+	private static final String SITE = "Z102";
+
+	private static final String START_DATE = "20130927";
+
 	private static final String START_DATE1 = "20120927";
+
+	private static final String END_DATE = "20240927";
 
 	private static final String ARTICLE_NUMBER = "123456";
 
-	private static final LocalDate REPEND_DATE = LocalDate.of(2024, Month.SEPTEMBER, 27);
-
 	private static final String CONTENT_UNIT = "contentUnitISO";
 
-	private static final String BASE_UOM = "KGM";
+	private static final String BASE_UOM = "KG";
 
-	private static final String SITE = "Z102";
+    private static final String LITRE = "L";
 
 	@Mock
 	ReferenceDataService referenceDataService;
@@ -1044,6 +1048,12 @@ public class I0016UpdateParserTest {
 
 		assertEquals(ProductEnums.BaseTradeItemFormat.KGM, resultProductListKgm.get(0).getBaseTradeItemFormat());
 
+        final I0016Message sapMessageWithLitre = I0016MessageCreator.createBareMinimumI0016Message();
+
+        sapMessageWithLitre.getPayload().getArticleHeader().getArticles().get(0).setBaseUoM(LITRE);
+        final List<Product> resultProductListLitre = i0016UpdateParser.parseMessage(sapMessageWithLitre);
+
+        assertEquals(ProductEnums.BaseTradeItemFormat.LTR, resultProductListLitre.get(0).getBaseTradeItemFormat());
 	}
 
 	@Test
@@ -1126,7 +1136,6 @@ public class I0016UpdateParserTest {
 		assertTrue("contentUnitISO".equals(resultProductList.get(0).getVersion().get(0).getComparativePricing().getUnitsOfComparison()));
 
 		assertTrue(ARTICLE_NUMBER.equals(resultProductList.get(0).getVersion().get(0).getBarcodes().getUpc().get(0)));
-
 	}
 
 	@Test
@@ -2375,7 +2384,6 @@ public class I0016UpdateParserTest {
 		final I0016Message.FoodsUnitWeight foodsUnitWeight = new I0016Message.FoodsUnitWeight();
 		foodsUnitWeight.setPackNetContent("12");
 		foodsUnitWeight.setUnitNetWeight(TWO_AS_STRING);
-
 
 		final I0016Message.FoodsUnitWeight foodsUnitWeight1 = new I0016Message.FoodsUnitWeight();
 		foodsUnitWeight1.setPackNetContent("13");

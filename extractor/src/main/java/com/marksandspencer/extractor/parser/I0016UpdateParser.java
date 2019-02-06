@@ -439,11 +439,13 @@ public class I0016UpdateParser {
         if (StringUtils.isBlank(baseUoM)) {
             return ProductEnums.BaseTradeItemFormat.NOT_DEFINED;
         }
-        try {
-            return ProductEnums.BaseTradeItemFormat.fromValue(baseUoM);
-        } catch (final IllegalArgumentException ex) {
-            return ProductEnums.BaseTradeItemFormat.UNKNOWN;
+        if (Stream.of("EA", "KG", "L").anyMatch(baseUoM::equalsIgnoreCase)) {
+
+            return ProductConstants.baseTradeItemFormatMap.get(baseUoM);
+
         }
+
+        return ProductEnums.BaseTradeItemFormat.UNKNOWN;
     }
 
     private Product.ConsumerInformation createConsumerInformation(final I0016Message.Article article) {
@@ -670,6 +672,7 @@ public class I0016UpdateParser {
             if (notEmptyCollection(article.getUomList())) {
                 for (final I0016Message.Uom uom : article.getUomList()) {
                     if (StringUtils.equals(article.getBaseUoM(), uom.getUomName())) {
+
                         final Version version = new Version();
                         version.setVersion(0); //default value whilst we wait for info about where to get data from
                         version.setDepth(uom.getLength());
@@ -716,7 +719,6 @@ public class I0016UpdateParser {
         }
         return versions;
     }
-
 
     private List<Tax.SplitTaxRate> extractSplitRateTax(final List<I0016Message.SplitRateTax> i0016SplitRateTaxList) {
         List<Tax.SplitTaxRate> splitTaxRateList = null;

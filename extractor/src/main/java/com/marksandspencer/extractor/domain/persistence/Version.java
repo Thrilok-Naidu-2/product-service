@@ -37,7 +37,6 @@ public class Version {
 
     private ComparativePricing comparativePricing;
 
-
     public Integer getVersion() {
         return version;
     }
@@ -361,5 +360,4 @@ public class Version {
                     + '}';
         }
     }
-
 }

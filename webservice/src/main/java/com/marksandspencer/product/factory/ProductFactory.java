@@ -45,9 +45,9 @@ public class ProductFactory {
 
 	private static final String COLOUR_CODE = "Y0";
 
-    private static final String TIMESTAMP_FORMAT = "yyyy-mm-dd hh:mm:ss";
+	private static final String TIMESTAMP_FORMAT = "yyyy-mm-dd hh:mm:ss";
 
-    private static final String DATE_FORMAT = "yyyy-mm-dd";
+	private static final String DATE_FORMAT = "yyyy-mm-dd";
 
 	private static final String DEFAULT_LANGUAGE = "EN";
 
@@ -404,17 +404,17 @@ public class ProductFactory {
 		return version;
 	}
 
-    private static void setProductTax(Product product) {
-        final List<Tax> taxList = new ArrayList<>(1);
-        Tax tax = new Tax();
-        final String countryGB = "GB";
-        final String code = "Code";
-        final String one = "1";
-        final String categoryMwst = "MWST";
-        final String categoryJTX1 = "JTX1";
-        tax.setCountry(countryGB);
-        tax.setAgencyCode(code);
-        tax.setInputTaxIndicator(one);
+	private static void setProductTax(Product product) {
+		final List<Tax> taxList = new ArrayList<>(1);
+		Tax tax = new Tax();
+		final String countryGB = "GB";
+		final String code = "Code";
+		final String one = "1";
+		final String categoryMwst = "MWST";
+		final String categoryJTX1 = "JTX1";
+		tax.setCountry(countryGB);
+		tax.setAgencyCode(code);
+		tax.setInputTaxIndicator(one);
 
         Tax.OutputTax outputTaxOne = new Tax.OutputTax();
         outputTaxOne.setOutputTaxType(1);

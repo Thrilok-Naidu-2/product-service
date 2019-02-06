@@ -140,6 +140,8 @@ public class Version {
         this.comparativePricing = comparativePricing;
 
 
+
+
     }
 
     @Override

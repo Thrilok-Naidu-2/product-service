@@ -46,13 +46,14 @@
           ]
         },
         "baseTradeItemFormat": {
-          "description": "Only EA or KGM allowed. Defines the base units of the product. Mapping I0016/ArticleHeader/Article/BaseUoM",
+          "description": "Only L or EA or KGM allowed. Defines the base units of the product. Mapping I0016/ArticleHeader/Article/BaseUoM",
           "type": "string",
           "enum": [
             "EA",
             "KGM",
             "UNKNOWN",
-            "NotDefined"
+            "NotDefined",
+            "LTR"
           ]
         },
         "productCategory": {
@@ -452,7 +453,7 @@
           "type": "object",
           "properties": {
             "version": {
-              "description": "Defines version of the consumable product incase multiple versions are available. ",
+              "description": "Defines version of the consumable product incase multiple versions are available.",
               "type": "number",
               "default": 0
             },

@@ -1,8 +1,11 @@
 package com.marksandspencer.dataextract.controller;
 
 import com.marksandspencer.dataextract.domain.DataExtractStatus;
+import com.marksandspencer.dataextract.domain.ProductConstant;
+import com.marksandspencer.dataextract.domain.ProductRequest;
 import com.marksandspencer.dataextract.domain.response.DataExtractResponse;
-import com.marksandspencer.dataextract.service.DataExtractService;
+import com.marksandspencer.dataextract.helper.ProductRequestBuilder;
+import com.marksandspencer.dataextract.service.ParallelDataExtractService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.http.HttpStatus;
@@ -12,29 +15,39 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RestController;
 
+import javax.servlet.http.HttpServletRequest;
+
 @RestController
 @RequestMapping(value = "/api/products/v1")
 public class ProductDataExtractController {
 
-    private final DataExtractService dataExtractService;
+    private final ParallelDataExtractService parallelDataExtractService;
+
+    private final ProductRequestBuilder productRequestBuilder;
 
     private final ResponseBuilder responseBuilder;
 
     @Autowired
-    public ProductDataExtractController( final DataExtractService dataExtractService, @Qualifier("productExtractResponseBuilder") final ResponseBuilder responseBuilder) {
-        this.dataExtractService = dataExtractService;
+    public ProductDataExtractController(@Qualifier("parallelDataExtractService") final ParallelDataExtractService parallelDataExtractService,
+                                        @Qualifier("productRequestBuilder") final ProductRequestBuilder productRequestBuilder,
+                                        @Qualifier("parallelExtractResponseBuilder") final ResponseBuilder responseBuilder) {
+        this.parallelDataExtractService = parallelDataExtractService;
+        this.productRequestBuilder = productRequestBuilder;
         this.responseBuilder = responseBuilder;
     }
 
     @RequestMapping(value = "/context/dataextract/supplyChainMethod", method = RequestMethod.GET)
-    public ResponseEntity<DataExtractResponse> getDataExtract()  {
-
-        final DataExtractStatus dataExtractStatus = dataExtractService.extractData();
-
-        final DataExtractResponse response = responseBuilder.createResponse(dataExtractStatus);
+    public ResponseEntity<DataExtractResponse> getDataExtract(final HttpServletRequest request)  {
+        final ProductRequest productRequest =  productRequestBuilder.url(getRequestUrl(request))
+                .extractType(ProductConstant.SUPPLY_CHAIN).build();
+        final DataExtractStatus dataExtractStatus = parallelDataExtractService.extractData(productRequest);
+        final DataExtractResponse response = responseBuilder.createResponse(dataExtractStatus, ProductConstant.SUPPLY_CHAIN);
         final HttpStatus statusCode = responseBuilder.selectStatusCode(dataExtractStatus);
-
         return new ResponseEntity<>(response, statusCode);
+    }
+
+    private String getRequestUrl(final HttpServletRequest request) {
+        return request.getQueryString() != null ? request.getRequestURI() + "?" + request.getQueryString() : request.getRequestURI();
     }
 
     @ExceptionHandler(Throwable.class)

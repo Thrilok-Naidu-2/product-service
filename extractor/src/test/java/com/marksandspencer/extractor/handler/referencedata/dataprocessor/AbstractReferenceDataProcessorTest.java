@@ -4,7 +4,7 @@ import com.marksandspencer.extractor.cache.ReferenceDataCache;
 import com.marksandspencer.extractor.domain.mq.I0022Message;
 import com.marksandspencer.extractor.exception.ReferenceDataParseException;
 import com.marksandspencer.extractor.exception.ReferenceDataProcessingException;
-import com.marksandspencer.extractor.handler.referencedata.delta.ReferenceDataDeltaUpdater;
+import com.marksandspencer.extractor.handler.referencedata.delta.processor.ReferenceDataDeltaProcessor;
 import com.marksandspencer.extractor.handler.referencedata.update.ReferenceDataUpdater;
 import com.marksandspencer.extractor.parser.referencedata.ReferenceDataParser;
 import org.junit.Test;
@@ -47,7 +47,7 @@ public abstract class AbstractReferenceDataProcessorTest<T> {
 
 	protected abstract ReferenceDataProcessor processor();
 
-	protected abstract ReferenceDataDeltaUpdater<T> deltaUpdater();
+	protected abstract ReferenceDataDeltaProcessor<T> deltaProcessor();
 
 	@Test
 	public void shouldProcessInRightOrder() {
@@ -58,7 +58,7 @@ public abstract class AbstractReferenceDataProcessorTest<T> {
 
 		processor().processData(i0022Message);
 
-		InOrder inOrder = inOrder(repository(), updater(), cache(), deltaUpdater());
+		InOrder inOrder = inOrder(repository(), updater(), cache(), deltaProcessor());
 
 		inOrder.verify(repository()).findAll();
 
@@ -66,7 +66,7 @@ public abstract class AbstractReferenceDataProcessorTest<T> {
 
 		inOrder.verify(cache()).refresh();
 
-		inOrder.verify(deltaUpdater()).updateDelta(currentReferenceData, newReferenceData);
+		inOrder.verify(deltaProcessor()).processDelta(currentReferenceData, newReferenceData);
 	}
 
 	@Test
@@ -80,7 +80,7 @@ public abstract class AbstractReferenceDataProcessorTest<T> {
 		} catch (Exception exception) {
 			verify(updater(), never()).update(newReferenceData);
 			verify(cache(), never()).refresh();
-			verify(deltaUpdater(), never()).updateDelta(any(), any());
+			verify(deltaProcessor(), never()).processDelta(any(), any());
 		}
 	}
 
@@ -97,7 +97,7 @@ public abstract class AbstractReferenceDataProcessorTest<T> {
 		} catch (Exception exception) {
 			verify(updater(), times(1)).update(newReferenceData);
 			verify(cache(), never()).refresh();
-			verify(deltaUpdater(), never()).updateDelta(any(), any());
+			verify(deltaProcessor(), never()).processDelta(any(), any());
 		}
 	}
 
@@ -125,7 +125,7 @@ public abstract class AbstractReferenceDataProcessorTest<T> {
 
 		processor().processData(i0022Message);
 
-		InOrder inOrder = inOrder(repository(), updater(), cache(), deltaUpdater());
+		InOrder inOrder = inOrder(repository(), updater(), cache(), deltaProcessor());
 
 		inOrder.verify(repository()).findAll();
 
@@ -133,7 +133,7 @@ public abstract class AbstractReferenceDataProcessorTest<T> {
 
 		inOrder.verify(cache()).refresh();
 
-		verify(deltaUpdater(), never()).updateDelta(any(), any());
+		verify(deltaProcessor(), never()).processDelta(any(), any());
 	}
 
 }

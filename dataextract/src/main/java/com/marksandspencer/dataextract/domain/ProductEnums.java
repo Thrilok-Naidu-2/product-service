@@ -57,7 +57,7 @@ public class ProductEnums {
 	}
 
 	public enum BaseTradeItemFormat {
-	    EA("EA"), KGM("KGM"), UNKNOWN(""), NOT_DEFINED(LoggingConstants.STRING_NOT_DEFINED);
+	    EA("EA"), KGM("KGM"), UNKNOWN(""), NOT_DEFINED(LoggingConstants.STRING_NOT_DEFINED), LTR("LTR");
 
 	    private String value;
 

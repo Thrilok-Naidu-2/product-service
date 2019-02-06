@@ -167,7 +167,7 @@ public class MessageProcessingAcceptanceTest {
 
     private static final LocalDate END_DATE = LocalDate.parse("99991231", DateTimeFormatter.BASIC_ISO_DATE);
 
-    @Value("${kafka.topic}")
+    @Value("${kafka.i0016.topic}")
     private String topic;
 
     @Value("${kafka.timeout}")
@@ -724,7 +724,7 @@ public class MessageProcessingAcceptanceTest {
     }
 
     private I0016Message getI0016FromMessage(final String message) {
-        return (I0016Message) kafkaMessageParser.unmarshal(message);
+        return (I0016Message) kafkaMessageParser.unmarshalI0016Message(message);
     }
 
     private List<String> getProductIdsFromArticles(final List<I0016Message.Article> articles) {
@@ -757,8 +757,8 @@ public class MessageProcessingAcceptanceTest {
 
     private void putMessageOnKafka(final String message) throws InterruptedException {
         template.send(topic, message);
-        productExtractor.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
-        productExtractor.resetLatch();
+        productExtractor.getI0016Latch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
+        productExtractor.resetI0016Latch();
     }
 
     private Product findByProductId(final String productId) {
