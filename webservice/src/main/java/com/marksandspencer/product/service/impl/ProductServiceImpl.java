@@ -24,6 +24,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
+import static org.apache.commons.lang3.StringUtils.isEmpty;
 import static org.apache.commons.lang3.StringUtils.isNotEmpty;
 
 @Service
@@ -228,10 +229,9 @@ public class ProductServiceImpl implements ProductService {
 																final String updatedFromDate, final String updatedToDate, final Pageable pageable) {
 		final Instant updatedFrom = DateTimeExtractUtils.getInstantFromParsedDate(updatedFromDate);
 		final Instant updatedTo = DateTimeExtractUtils.getInstantFromParsedDate(updatedToDate);
-		String assortmentListTypeValue = null;
-		if (assortmentListType != null) {
-			assortmentListTypeValue = getAssortmentListTypeValue(assortmentListType);
-		}
+
+		String assortmentListTypeValue = getAssortmentListTypeValue(assortmentListType);
+
 		final Page<Product> pageProduct = productRepository
 				.findByParamsMatchRegex(productId, productDescription, barcode, barcodeType, stroke, colourCode, assortmentListTypeValue, status, updatedFrom, updatedTo, pageable);
 
@@ -239,7 +239,7 @@ public class ProductServiceImpl implements ProductService {
 	}
 
 	public String getAssortmentListTypeValue(String assortmentType) {
-		if (assortmentType == null) {
+		if (isEmpty(assortmentType)) {
 			return null;
 		} else if (ProductEnums.AssortmentListType.C_AND_H.name().matches(PUNCTUATIONS + assortmentType.toUpperCase() + PUNCTUATIONS)) {
 			return ProductEnums.AssortmentListType.C_AND_H.value();
