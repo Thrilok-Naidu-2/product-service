@@ -640,11 +640,16 @@
 							"unitsOfComparison": {
 								"description": "3 digit ISO value to define the units of dimension for the comaparative pricing (e.g. millilitres) (IO 20022 Unit Of Measure 2 Code ). Mapped from I0016/ArticleHeader/Article/ContentUnitISO",
 								"type": "string"
+							},
+							"netContents": {
+								"description": "specifies the net contents of the base trae item for the product. The net contents multiplied by the comparitive price, is the price of the product. Mapped from I0016/ArticleHeader/Article/NetContents",
+								"type": "number"
 							}
 						},
 						"required": [
 							"value",
-							"unitsOfComparison"
+							"unitsOfComparison",
+							"netContents"
 						]
 					}
 				},
