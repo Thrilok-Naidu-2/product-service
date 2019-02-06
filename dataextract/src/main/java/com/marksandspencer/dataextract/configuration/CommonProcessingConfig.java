@@ -11,9 +11,6 @@ public class CommonProcessingConfig  {
 
 	private int maxHeartbeatAgeInSec;
 
-	/*@NotNull
-	private ProcessingType type;*/
-
 	/**
 	 * The extract interval in hours. Before the expiry of this period an existing extract is retuned to the used while after that a new extract is initiated.
 	 */

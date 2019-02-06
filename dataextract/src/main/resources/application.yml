@@ -14,8 +14,7 @@ spring:
       collectionName: Product
       productDeletedCollectionName: ProductDeleted
       maxConnectionIdleTimeInMs: 1740000
-  profiles:
-    active: dev
+
   aop:
     # We want output names of classes rather than the name of the proxy class
     proxy-target-class: true
@@ -33,7 +32,6 @@ processing:
     estimatedTimeToCreateInSec: 300
     maxHeartbeatAgeInSec: 120
     queryTimeInDays: 14
-    priceListByStartDateExtractInterval: 1
     maximumDays: 14
 
 storage:

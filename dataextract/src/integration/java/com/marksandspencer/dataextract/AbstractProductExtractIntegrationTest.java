@@ -403,7 +403,7 @@ public abstract class AbstractProductExtractIntegrationTest {
     }
 
     private Instant getTimeOutsideInterval() {
-        return Instant.now().minus(processingConfig.getExtractInterval() + 3, HOURS);
+        return Instant.now().minus(blobAccountConfig.getAccessExpiryInHours(getExtractName()) + 3, HOURS);
     }
 
     private Instant getCurrentTime() {
