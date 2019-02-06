@@ -153,7 +153,7 @@ public abstract class AbstractProductExtractIntegrationTest {
     @Before
     public void setup() {
         setAuthentication();
-       // assertEmptyCollection();
+        assertEmptyCollection();
         buildTestFixture();
     }
 
