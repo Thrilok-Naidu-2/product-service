@@ -505,17 +505,17 @@
 				"type": "object",
 				"properties": {
 					"version": {
-						"description": "Defines version of the consumable product incase multiple versions are available. default production version is 0. to get a unique number for food - convert repStartDate to an integer",
+						"description": "Defines version of the consumable product incase multiple versions are available. default production version is 0 for C&H. To get a unique number for food - convert repStartDate to an integer. Plus MTP needs a Version 0, so if no date present set to Version 0, if multiple dates present then set Version 0 record the sames as the date for the record where repStartDate =< current date < repEndDate",
 						"type": "number",
 						"default": 0
 					},
 					"repStartDate": {
-						"description": "Start date from which this version is valid for ordering and replenishment, if there are more than a single version. Mapped from I0016/Article/FoodsUnitWeight/StartDate where site = Z102. As this is entered within SAP with no data entry validation, we can have data errors. Therefore following the approach of for now, we take the first record, and then the next record where the start date > end date of first record. All records that fail this are logged … and follow that process until all lines have been read.",
+						"description": "Start date from which this version is valid for ordering and replenishment, if there are more than a single version. Mapped from I0016/Article/FoodsUnitWeight/StartDate where site is blank. As this is entered within SAP with no data entry validation, we can have data errors. Therefore following the approach of for now, we take the first record, and then the next record where the start date > end date of first record. All records that fail this are logged … and follow that process until all lines have been read.",
 						"type": "string",
 						"pattern": "^[0-9]{4}-[0-1][0-9]-[0-3][0-9]"
 					},
 					"repEndDate": {
-						"description": "End date until this version is valid for ordering and replenishment, if there are more than a single version. Mapped from I0016/Article/FoodsUnitWeight/EndDate with the date range where site = Z102",
+						"description": "End date until this version is valid for ordering and replenishment, if there are more than a single version. Mapped from I0016/Article/FoodsUnitWeight/EndDate with the date range where site is blank",
 						"type": "string",
 						"pattern": "^[0-9]{4}-[0-1][0-9]-[0-3][0-9]"
 					},
@@ -555,13 +555,13 @@
 						"maxLength": 15
 					},
 					"unitNetWeight": {
-						"description": "Used to identify the net weight of the trade item. Net weight excludes any packaging materials - This can be the weight of a product including the fluid use to preserve it - e.g. the vinegar and onions in pickled onions. 0016/Article/FoodsUnitWeight/UnitNetWeight with the date range covering the date",
+						"description": "Used to identify the net weight of the trade item. Net weight excludes any packaging materials - This can be the weight of a product including the fluid use to preserve it - e.g. the vinegar and onions in pickled onions.This is used as the GrossContents for comaprative pricing 0016/Article/FoodsUnitWeight/UnitNetWeight with the date range covering the date",
 						"type": "integer",
 						"minimum": 0,
 						"maximum": 99999
 					},
 					"drainedWeight": {
-						"description": "The weight of the trade item when drained of its liquid. For example 225 grm, Jar of pickles in vinegar. Applies to defined bricks of GCI Global trade item Classification - Mainly food trade item. Has to be associated with a valid UoM. Mapped from I0016/Article/FoodsUnitWeight/PackNetContent with the date range covering the date",
+						"description": "The weight of the trade item when drained of its liquid. For example 225 grm, Jar of pickles in vinegar it would be the 180gm of pickles. This is used as the NetContents for comaprative pricing. Has to be associated with a valid UoM. Mapped from I0016/Article/FoodsUnitWeight/PackNetContent with the date range covering the date",
 						"type": "integer",
 						"minimum": 0,
 						"maximum": 99999
@@ -640,16 +640,11 @@
 							"unitsOfComparison": {
 								"description": "3 digit ISO value to define the units of dimension for the comaparative pricing (e.g. millilitres) (IO 20022 Unit Of Measure 2 Code ). Mapped from I0016/ArticleHeader/Article/ContentUnitISO",
 								"type": "string"
-							},
-							"netContents": {
-								"description": "specifies the net contents of the base trae item for the product. The net contents multiplied by the comparitive price, is the price of the product. Mapped from I0016/ArticleHeader/Article/NetContents",
-								"type": "number"
 							}
 						},
 						"required": [
 							"value",
-							"unitsOfComparison",
-							"netContents"
+							"unitsOfComparison"
 						]
 					}
 				},
