@@ -51,39 +51,39 @@ public class DataExtractHelper {
 	 * @return Map of Aci Enviroment variable.
 	 */
 	public Map<String, String> populateDataExtractEnvironmentVariables(final ProductRequest assemblyRequest , final String statusId) {
-		final Map<String, String> aciEnvironmentVariable = new HashMap<>();
+		final Map<String, String> environmentVariable = new HashMap<>();
 		final DataExtractStatus dataExtractStatus = statusHelper.getDataExtractStatusByRequestUrl(assemblyRequest.getExtractName(), assemblyRequest.getUrl());
-		aciEnvironmentVariable.put("username", databaseConfig.getUsername());
-		aciEnvironmentVariable.put("password", databaseConfig.getPassword());
-		aciEnvironmentVariable.put("database", databaseConfig.getDatabase());
-		aciEnvironmentVariable.put("host", databaseConfig.getClusterUrl());
-		aciEnvironmentVariable.put("collection", databaseConfig.getCollectionName());
+		environmentVariable.put("username", databaseConfig.getUsername());
+		environmentVariable.put("password", databaseConfig.getPassword());
+		environmentVariable.put("database", databaseConfig.getDatabase());
+		environmentVariable.put("host", databaseConfig.getClusterUrl());
+		environmentVariable.put("collection", databaseConfig.getCollectionName());
 
-		aciEnvironmentVariable.put("accountName", blobAccountConfig.getAccountName());
-		aciEnvironmentVariable.put("accountKey", blobAccountConfig.getAccountKey());
-		aciEnvironmentVariable.put("blobName", dataExtractStatus.getBlobName() );
-		aciEnvironmentVariable.put("containerName", blobAccountConfig.getContainerName(assemblyRequest.getExtractName()));
-		aciEnvironmentVariable.put("storageAccessPolicyName", blobAccountConfig.getStorageAccessPolicyName(assemblyRequest.getExtractName()));
-		aciEnvironmentVariable.put("accessExpiryInHours", String.valueOf(blobAccountConfig.getAccessExpiryInHours(assemblyRequest.getExtractName())));
-		aciEnvironmentVariable.put("zipBlobName", dataExtractStatus.getZippedBlobName() );
-		aciEnvironmentVariable.put("defaultEndPoint", blobAccountConfig.getDefaultEndPoint());
-		aciEnvironmentVariable.put("endPointSuffix", blobAccountConfig.getEndPointSuffix());
-		aciEnvironmentVariable.put("extractUrl", dataExtractStatus.getExtractUrl());
+		environmentVariable.put("accountName", blobAccountConfig.getAccountName());
+		environmentVariable.put("accountKey", blobAccountConfig.getAccountKey());
+		environmentVariable.put("blobName", dataExtractStatus.getBlobName() );
+		environmentVariable.put("containerName", blobAccountConfig.getContainerName(assemblyRequest.getExtractName()));
+		environmentVariable.put("storageAccessPolicyName", blobAccountConfig.getStorageAccessPolicyName(assemblyRequest.getExtractName()));
+		environmentVariable.put("accessExpiryInHours", String.valueOf(blobAccountConfig.getAccessExpiryInHours(assemblyRequest.getExtractName())));
+		environmentVariable.put("zipBlobName", dataExtractStatus.getZippedBlobName() );
+		environmentVariable.put("defaultEndPoint", blobAccountConfig.getDefaultEndPoint());
+		environmentVariable.put("endPointSuffix", blobAccountConfig.getEndPointSuffix());
+		environmentVariable.put("extractUrl", dataExtractStatus.getExtractUrl());
 
-        aciEnvironmentVariable.put("blobUrl", blobManagerHelper.getSharedAccessBlobUrl(dataExtractStatus));
-        aciEnvironmentVariable.put("zippedBlobUrl", blobManagerHelper.getZippedSharedAccessBlobUrl(dataExtractStatus));
-        aciEnvironmentVariable.put("eventHubSasKeyName", eventHubConfig.getSasKeyName());
-        aciEnvironmentVariable.put("eventHubSasKey", eventHubConfig.getSasKey());
-        aciEnvironmentVariable.put("eventHubName", eventHubConfig.getEventHubName());
-        aciEnvironmentVariable.put("eventHubNameSpaceName", eventHubConfig.getNameSpaceName());
-        aciEnvironmentVariable.put("eventHubCompletionConsumerGroup", eventHubConfig.getCompletionEventConsumerGroup());
+        environmentVariable.put("blobUrl", blobManagerHelper.getSharedAccessBlobUrl(dataExtractStatus));
+        environmentVariable.put("zippedBlobUrl", blobManagerHelper.getZippedSharedAccessBlobUrl(dataExtractStatus));
+        environmentVariable.put("eventHubSasKeyName", eventHubConfig.getSasKeyName());
+        environmentVariable.put("eventHubSasKey", eventHubConfig.getSasKey());
+        environmentVariable.put("eventHubName", eventHubConfig.getEventHubName());
+        environmentVariable.put("eventHubNameSpaceName", eventHubConfig.getNameSpaceName());
+        environmentVariable.put("eventHubCompletionConsumerGroup", eventHubConfig.getCompletionEventConsumerGroup());
 
-		aciEnvironmentVariable.put("statusId", statusId);
-		aciEnvironmentVariable.put("transactionId", UUID.randomUUID().toString());
-		aciEnvironmentVariable.put("query", assemblyRequest.getDbQuery());
-		aciEnvironmentVariable.put("allowDiskUse", assemblyRequest.getAllowDiskUse());
+		environmentVariable.put("statusId", statusId);
+		environmentVariable.put("transactionId", UUID.randomUUID().toString());
+		environmentVariable.put("query", assemblyRequest.getDbQuery());
+		environmentVariable.put("allowDiskUse", assemblyRequest.getAllowDiskUse());
 
-		return aciEnvironmentVariable;
+		return environmentVariable;
 	}
 
 }
