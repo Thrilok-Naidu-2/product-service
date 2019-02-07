@@ -720,6 +720,46 @@ public class DownstreamIntegrationTest {
 				.body(nestedGroupCountMatcher, equalTo(1));
 	}
 
+	@Test
+	public void searchProductsBasedOnAssortmentListType() {
+		final int pageNo = 0;
+		final int pageSize = 2;
+
+		given()
+				.config(relaxedValidationConfig)
+				.queryParam(PARAMETER_ID, PRODUCT_ID_REGEX)
+				.queryParam(PARAMETER_PAGE_NO, pageNo)
+				.queryParam(PARAMETER_PAGE_SIZE, pageSize)
+				.queryParam("assortmentListType", "OUTLET")
+				.when()
+				.get(path + V1 + "search")
+				.then()
+				.statusCode(200)
+				.body(matchesJsonSchemaInClasspath("contract/raml/responses/get-products-listings-paging-200.schema.json"))
+				.root("products.listing")
+				.body("content.size()", equalTo(1))
+				.body("content[0].productId", is(PRODUCT_ID))
+				.body("totalElements", is(1))
+				.body("number", is(pageNo))
+				.body("size", is(pageSize))
+				.body("totalPages", is(1))
+				.body("numberOfElements", is(1))
+				.body("first", is(true))
+				.body("last", is(true));
+	}
+
+	@Test
+	public void getsProductsFilteredByAssortmentListType() {
+		given()
+				.config(relaxedValidationConfig)
+				.queryParam("assortmentListType", "OUTLET")
+				.when()
+				.get(path + V1 + "listing")
+				.then()
+				.statusCode(200)
+				.body("products.listing.totalElements", equalTo(initialData + newlyCreatedProducts.size()));
+	}
+
 
 	private String getGroupCountMatcher(final String grouping) {
 		return grouping + MATCHER_COUNT_GROUPS_JSON;

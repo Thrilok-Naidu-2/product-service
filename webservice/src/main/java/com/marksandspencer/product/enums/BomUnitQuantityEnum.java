@@ -19,7 +19,7 @@ public enum BomUnitQuantityEnum implements EnumCustomConvertable {
 	EA("EA"),
 	GR("GR"),
 	ML("ML"),
-	POR("PR"),
+	POR("POR"),
 	ND(LoggingConstants.STRING_SHORT_NOT_DEFINED);
 
 	private String value;

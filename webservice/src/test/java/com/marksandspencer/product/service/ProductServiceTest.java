@@ -350,6 +350,24 @@ public class ProductServiceTest {
 	}
 
 	@Test
+	public void shouldReturnEnumValueOutlet() {
+		final String value = productService.getAssortmentListTypeValue("OU");
+		assertEquals("Outlet", value);
+	}
+
+	@Test
+	public void shouldReturnEnumValueClothingAndHome() {
+		final String value = productService.getAssortmentListTypeValue("C_AND");
+		assertEquals("ClothingAndHome", value);
+	}
+
+	@Test
+	public void shouldReturnEnumValueFoods() {
+		final String value = productService.getAssortmentListTypeValue("FOODS");
+		assertEquals("Foods", value);
+	}
+
+	@Test
 	public void shouldGetProductByProductId() {
 		when(productRepository.findByProductId(PRODUCT_ID)).thenReturn(defaultProduct);
 
