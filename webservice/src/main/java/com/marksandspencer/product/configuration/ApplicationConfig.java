@@ -2,37 +2,53 @@ package com.marksandspencer.product.configuration;
 
 import ch.qos.logback.access.tomcat.LogbackValve;
 import com.marksandspencer.product.logging.LoggingFilter;
+import com.marksandspencer.utils.enumconverters.EnumConverterFactory;
+import com.marksandspencer.utils.enumconverters.EnumToStringConverter;
 import com.mongodb.MongoClientOptions;
 import io.prometheus.client.exporter.MetricsServlet;
 import io.prometheus.client.hotspot.DefaultExports;
+import io.prometheus.client.spring.boot.SpringBootMetricsCollector;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.boot.web.embedded.tomcat.TomcatServletWebServerFactory;
-import org.springframework.boot.web.server.WebServerFactory;
+import org.springframework.boot.actuate.endpoint.PublicMetrics;
+import org.springframework.boot.context.embedded.EmbeddedServletContainerFactory;
+import org.springframework.boot.context.embedded.tomcat.TomcatEmbeddedServletContainerFactory;
 import org.springframework.boot.web.servlet.FilterRegistrationBean;
 import org.springframework.boot.web.servlet.ServletRegistrationBean;
 import org.springframework.cache.annotation.EnableCaching;
 import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.ComponentScan;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Profile;
+import org.springframework.context.annotation.PropertySource;
 import org.springframework.core.annotation.Order;
 import org.springframework.data.domain.PageRequest;
+import org.springframework.data.mongodb.MongoDbFactory;
+import org.springframework.data.mongodb.core.MongoTemplate;
+import org.springframework.data.mongodb.core.convert.CustomConversions;
+import org.springframework.data.mongodb.core.convert.DefaultDbRefResolver;
+import org.springframework.data.mongodb.core.convert.MappingMongoConverter;
+import org.springframework.data.mongodb.core.mapping.MongoMappingContext;
 import org.springframework.data.web.PageableHandlerMethodArgumentResolver;
 import org.springframework.data.web.config.EnableSpringDataWebSupport;
 import org.springframework.web.method.support.HandlerMethodArgumentResolver;
 import org.springframework.web.servlet.config.annotation.EnableWebMvc;
 import org.springframework.web.servlet.config.annotation.ResourceHandlerRegistry;
-import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
+import org.springframework.web.servlet.config.annotation.WebMvcConfigurerAdapter;
 import com.mongodb.MongoClientURI;
 import com.mongodb.MongoClient;
 
+import java.util.Arrays;
+import java.util.Collection;
 import java.util.List;
 
 @Configuration
 @EnableWebMvc
 @EnableCaching
 @EnableSpringDataWebSupport
+@PropertySource(value = "classpath:/product.properties", ignoreResourceNotFound = true)
 @Order(0)
-public class ApplicationConfig implements WebMvcConfigurer {
+@ComponentScan(value = {"com.marksandspencer.utils.enumconverters"})
+public class ApplicationConfig extends WebMvcConfigurerAdapter {
 
 	/**
 	 * This is used in the Product persistence class when setting the name of the collection in the database.
@@ -42,10 +58,6 @@ public class ApplicationConfig implements WebMvcConfigurer {
 
 	@Value("${spring.data.mongodb.maxConnectionIdleTimeInMs}")
 	private String maxConnectionIdleTimeInMs;
-
-	public static final String APPLICATION_NAME = "product-service-webservice";
-
-	public static final String TEST_APPLICATION_NAME = "product-service-webservice-test";
 
 	public String getCollectionName() {
 		return collectionName;
@@ -67,7 +79,7 @@ public class ApplicationConfig implements WebMvcConfigurer {
 	@Override
 	public void addArgumentResolvers(final List<HandlerMethodArgumentResolver> argumentResolvers) {
 		final PageableHandlerMethodArgumentResolver resolver = new PageableHandlerMethodArgumentResolver();
-		resolver.setFallbackPageable( PageRequest.of(0, 7));
+		resolver.setFallbackPageable(new PageRequest(0, 7));
 		argumentResolvers.add(resolver);
 	}
 
@@ -75,9 +87,9 @@ public class ApplicationConfig implements WebMvcConfigurer {
 	@Profile("!test")
 	public MongoClientURI mongoClientURI(final DatabaseConfig databaseConfig, final SecurityConfig securityConfig) {
 		if (securityConfig.getAzureConn()) {
-			return new MongoClientURI(databaseConfig.getUri(), MongoClientOptions.builder().applicationName(APPLICATION_NAME).sslEnabled(true).maxConnectionIdleTime(Integer.parseInt(maxConnectionIdleTimeInMs)));
+			return new MongoClientURI(databaseConfig.getUri(), MongoClientOptions.builder().sslEnabled(true).maxConnectionIdleTime(Integer.parseInt(maxConnectionIdleTimeInMs)));
 		} else {
-			return new MongoClientURI(databaseConfig.getUri(), MongoClientOptions.builder().applicationName(APPLICATION_NAME).sslEnabled(false).maxConnectionIdleTime(Integer.parseInt(maxConnectionIdleTimeInMs)));
+			return new MongoClientURI(databaseConfig.getUri(), MongoClientOptions.builder().sslEnabled(false).maxConnectionIdleTime(Integer.parseInt(maxConnectionIdleTimeInMs)));
 		}
 	}
 
@@ -91,9 +103,9 @@ public class ApplicationConfig implements WebMvcConfigurer {
 	@Profile("test")
 	public MongoClientOptions mongoClientOptions(final SecurityConfig securityConfig) {
 		if (securityConfig.getAzureConn()) {
-			return MongoClientOptions.builder().applicationName(TEST_APPLICATION_NAME).sslEnabled(true).maxConnectionIdleTime(Integer.parseInt(maxConnectionIdleTimeInMs)).build();
+			return MongoClientOptions.builder().sslEnabled(true).maxConnectionIdleTime(Integer.parseInt(maxConnectionIdleTimeInMs)).build();
 		} else {
-			return MongoClientOptions.builder().applicationName(TEST_APPLICATION_NAME).sslEnabled(false).maxConnectionIdleTime(Integer.parseInt(maxConnectionIdleTimeInMs)).build();
+			return MongoClientOptions.builder().sslEnabled(false).maxConnectionIdleTime(Integer.parseInt(maxConnectionIdleTimeInMs)).build();
 		}
 
 	}
@@ -110,12 +122,24 @@ public class ApplicationConfig implements WebMvcConfigurer {
 	}
 
 	@Bean
-	public WebServerFactory servletContainer() {
-		final TomcatServletWebServerFactory tomcat = new TomcatServletWebServerFactory();
+	public EmbeddedServletContainerFactory servletContainer() {
+		final TomcatEmbeddedServletContainerFactory tomcat = new TomcatEmbeddedServletContainerFactory();
 		final LogbackValve logbackValve = new LogbackValve();
 		logbackValve.setFilename("logback-access.xml");
 		tomcat.addContextValves(logbackValve);
 		return tomcat;
+	}
+
+	/*@Bean
+	public ProductService productService(final ProductRepository repo) {
+		return new ProductServiceImpl(repo);
+	}*/
+
+	@Bean
+	SpringBootMetricsCollector springBootMetricsCollector(final Collection<PublicMetrics> publicMetrics) {
+		final SpringBootMetricsCollector springBootMetricsCollector = new SpringBootMetricsCollector(publicMetrics);
+		springBootMetricsCollector.register();
+		return springBootMetricsCollector;
 	}
 
 	/**
@@ -127,5 +151,20 @@ public class ApplicationConfig implements WebMvcConfigurer {
 	ServletRegistrationBean servletRegistrationBean() {
 		DefaultExports.initialize();
 		return new ServletRegistrationBean(new MetricsServlet(), "/metrics");
+	}
+
+	@Bean
+	public MongoTemplate mongoTemplate(MongoDbFactory mongoDbFactory, MongoMappingContext context,
+									   EnumToStringConverter enumToStringConverter,
+									   EnumConverterFactory converterFactory) {
+
+		MappingMongoConverter mappingMongoConverter = new MappingMongoConverter(new DefaultDbRefResolver(mongoDbFactory), context);
+
+		mappingMongoConverter.setCustomConversions(new CustomConversions(Arrays.asList(enumToStringConverter, converterFactory)));
+
+		MongoTemplate mongoTemplate = new MongoTemplate(mongoDbFactory, mappingMongoConverter);
+		mappingMongoConverter.afterPropertiesSet();
+
+		return mongoTemplate;
 	}
 }

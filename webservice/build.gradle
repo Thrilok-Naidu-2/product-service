@@ -6,7 +6,6 @@ plugins {
 mainClassName = "com.marksandspencer.product.Application"
 
 jar {
-    enabled = true
     baseName = 'product-service-webservice'
     version = project.hasProperty("projVersion") ? project["projVersion"] : "1.0.0"
     manifest {
@@ -24,36 +23,11 @@ dependencies {
     compile "com.thoughtworks.xstream:xstream:1.4.9"
     compile "org.javers:javers-core:3.1.0"
     compile "org.apache.httpcomponents:httpclient:4.5.2"
-    compile "com.marksandspencer:common-utils:1.0.13"
+    compile "com.marksandspencer:common-utils:1.0.61"
     compile "org.codehaus.janino:janino:3.0.7"
-
-    testCompile "de.flapdoodle.embed:de.flapdoodle.embed.mongo:2.1.1"
-    acceptanceTestCompile "io.rest-assured:rest-assured:3.1.1"
+    
+    testCompile "de.flapdoodle.embed:de.flapdoodle.embed.mongo:2.0.3"
+    acceptanceTestCompile "io.rest-assured:rest-assured:3.0.2"
     integrationTestCompile "com.github.tomakehurst:wiremock:2.3.1"
-}
-
-bootRun {
-    // This line loads all command line arguments into gradle
-    systemProperties = System.properties
-}
-
-springBoot {
-    mainClassName = 'com.marksandspencer.product.Application'
-}
-
-bootJar {
-    enabled = false
-}
-
-test {
-    useJUnitPlatform()
-}
-
-acceptanceTest {
-    useJUnitPlatform()
-}
-
-integrationTest {
-    useJUnitPlatform()
 }
 

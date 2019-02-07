@@ -52,6 +52,12 @@ public class ColoursUpdateAcceptanceTest extends AbstractReferenceDataUpdateAcce
 
 	private static final String I0016_PRODUCT_4_COLOUR_3 = "referencedata/update/colour/messages/I0016-product-4-colour-3.xml";
 
+	private static final String COLOURS_ADDED_DELTA_EVENT = "referencedata/event/colours-added-delta-event.json";
+
+	private static final String COLOURS_CHANGED_DELTA_EVENT = "referencedata/event/colours-changed-delta-event.json";
+
+	private static final String COLOURS_REMOVED_DELTA_EVENT = "referencedata/event/colours-removed-delta-event.json";
+
 	private static final String PRODUCT_1_ID = "000000021200086001";
 
 	private static final String PRODUCT_2_ID = "000000021200086002";
@@ -257,6 +263,75 @@ public class ColoursUpdateAcceptanceTest extends AbstractReferenceDataUpdateAcce
 		sendAndAssertColourMessage(I0022_COLOUR_DEFAULT, RESULT_COLOUR_DEFAULT);
 
 		pollKafkaTopicAndAssertNoEventSent(referenceDataDeltaEventRecords);
+	}
+
+	@Test
+	public void shouldUpdateProductColoursForAddedColourReferenceDataDeltaFromEvent() throws Exception {
+
+		sendAndAssertColourMessage(I0022_COLOUR_REMOVED_COLOURS, RESULT_COLOUR_REMOVED_COLOURS);
+
+		sendProductMessage(I0016_PRODUCT_1_COLOUR_1);
+		sendProductMessage(I0016_PRODUCT_2_COLOUR_1);
+		sendProductMessage(I0016_PRODUCT_3_COLOUR_2);
+		sendProductMessage(I0016_PRODUCT_4_COLOUR_3);
+
+		assertColourDescriptionForProduct(PRODUCT_1_ID, COLOUR_1_CODE, STRING_NOT_DEFINED);
+		assertColourDescriptionForProduct(PRODUCT_2_ID, COLOUR_1_CODE, STRING_NOT_DEFINED);
+		assertColourDescriptionForProduct(PRODUCT_3_ID, COLOUR_2_CODE, STRING_NOT_DEFINED);
+		assertColourDescriptionForProduct(PRODUCT_4_ID, COLOUR_3_CODE, DEFAULT_COLOUR_3_DESCRIPTION);
+
+		sendRefDataDeltaEventMessage(COLOURS_ADDED_DELTA_EVENT);
+
+		assertColourDescriptionForProduct(PRODUCT_1_ID, COLOUR_1_CODE, DEFAULT_COLOUR_1_DESCRIPTION);
+		assertColourDescriptionForProduct(PRODUCT_2_ID, COLOUR_1_CODE, DEFAULT_COLOUR_1_DESCRIPTION);
+		assertColourDescriptionForProduct(PRODUCT_3_ID, COLOUR_2_CODE, DEFAULT_COLOUR_2_DESCRIPTION);
+		assertColourDescriptionForProduct(PRODUCT_4_ID, COLOUR_3_CODE, DEFAULT_COLOUR_3_DESCRIPTION);
+	}
+
+	@Test
+	public void shouldUpdateProductColoursForChangedColourReferenceDataDeltaFromEvent() throws Exception {
+
+		sendAndAssertColourMessage(I0022_COLOUR_DEFAULT, RESULT_COLOUR_DEFAULT);
+
+		sendProductMessage(I0016_PRODUCT_1_COLOUR_1);
+		sendProductMessage(I0016_PRODUCT_2_COLOUR_1);
+		sendProductMessage(I0016_PRODUCT_3_COLOUR_2);
+		sendProductMessage(I0016_PRODUCT_4_COLOUR_3);
+
+		assertColourDescriptionForProduct(PRODUCT_1_ID, COLOUR_1_CODE, DEFAULT_COLOUR_1_DESCRIPTION);
+		assertColourDescriptionForProduct(PRODUCT_2_ID, COLOUR_1_CODE, DEFAULT_COLOUR_1_DESCRIPTION);
+		assertColourDescriptionForProduct(PRODUCT_3_ID, COLOUR_2_CODE, DEFAULT_COLOUR_2_DESCRIPTION);
+		assertColourDescriptionForProduct(PRODUCT_4_ID, COLOUR_3_CODE, DEFAULT_COLOUR_3_DESCRIPTION);
+
+		sendRefDataDeltaEventMessage(COLOURS_CHANGED_DELTA_EVENT);
+
+		assertColourDescriptionForProduct(PRODUCT_1_ID, COLOUR_1_CODE, CHANGED_COLOUR_1_DESCRIPTION);
+		assertColourDescriptionForProduct(PRODUCT_2_ID, COLOUR_1_CODE, CHANGED_COLOUR_1_DESCRIPTION);
+		assertColourDescriptionForProduct(PRODUCT_3_ID, COLOUR_2_CODE, CHANGED_COLOUR_2_DESCRIPTION);
+		assertColourDescriptionForProduct(PRODUCT_4_ID, COLOUR_3_CODE, DEFAULT_COLOUR_3_DESCRIPTION);
+	}
+
+	@Test
+	public void shouldUpdateProductColoursForRemovedColourReferenceDataDeltaFromEvent() throws Exception {
+
+		sendAndAssertColourMessage(I0022_COLOUR_DEFAULT, RESULT_COLOUR_DEFAULT);
+
+		sendProductMessage(I0016_PRODUCT_1_COLOUR_1);
+		sendProductMessage(I0016_PRODUCT_2_COLOUR_1);
+		sendProductMessage(I0016_PRODUCT_3_COLOUR_2);
+		sendProductMessage(I0016_PRODUCT_4_COLOUR_3);
+
+		assertColourDescriptionForProduct(PRODUCT_1_ID, COLOUR_1_CODE, DEFAULT_COLOUR_1_DESCRIPTION);
+		assertColourDescriptionForProduct(PRODUCT_2_ID, COLOUR_1_CODE, DEFAULT_COLOUR_1_DESCRIPTION);
+		assertColourDescriptionForProduct(PRODUCT_3_ID, COLOUR_2_CODE, DEFAULT_COLOUR_2_DESCRIPTION);
+		assertColourDescriptionForProduct(PRODUCT_4_ID, COLOUR_3_CODE, DEFAULT_COLOUR_3_DESCRIPTION);
+
+		sendRefDataDeltaEventMessage(COLOURS_REMOVED_DELTA_EVENT);
+
+		assertColourDescriptionForProduct(PRODUCT_1_ID, COLOUR_1_CODE, STRING_NOT_DEFINED);
+		assertColourDescriptionForProduct(PRODUCT_2_ID, COLOUR_1_CODE, STRING_NOT_DEFINED);
+		assertColourDescriptionForProduct(PRODUCT_3_ID, COLOUR_2_CODE, STRING_NOT_DEFINED);
+		assertColourDescriptionForProduct(PRODUCT_4_ID, COLOUR_3_CODE, DEFAULT_COLOUR_3_DESCRIPTION);
 	}
 
 	private void assertColourDescriptionForProduct(String productId, String colourCode, String descriptionText) {

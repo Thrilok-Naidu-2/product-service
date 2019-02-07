@@ -4,12 +4,16 @@ import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonValue;
+import com.marksandspencer.utils.enumconverters.EnumCustomConvertable;
+import com.marksandspencer.utils.enumconverters.EnumMapping;
 import com.marksandspencer.utils.logging.LoggingConstants;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 
-import java.util.HashMap;
-import java.util.Map;
+import java.util.function.Function;
+
+import static java.util.Arrays.stream;
+import static java.util.stream.Collectors.toMap;
 
 /**
  * Class for the StoreDisplaySales object which is a new view that holds attributes for store display or means of sale.
@@ -104,7 +108,7 @@ public class StoreDisplaySales {
     }
 
     @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
-    public enum DisplayMethod {
+    public enum DisplayMethod implements EnumCustomConvertable {
 
         UNIT("Unit"),
         DISPLAY_PACK("DisplayPack"),
@@ -112,16 +116,13 @@ public class StoreDisplaySales {
 
         private String value;
 
-        private static final Map<String, DisplayMethod> CONSTANTS = new HashMap<String, DisplayMethod>();
-
-        static {
-            for (DisplayMethod c : values()) {
-                CONSTANTS.put(c.value, c);
-            }
-        }
-
         DisplayMethod(final String value) {
             this.value = value;
+        }
+
+        static {
+            EnumMapping.CONSTANTS.put(DisplayMethod.class,
+                    stream(DisplayMethod.values()).collect(toMap(DisplayMethod::value, Function.identity())));
         }
 
         /**
@@ -133,12 +134,7 @@ public class StoreDisplaySales {
          */
         @JsonCreator
         public static DisplayMethod fromValue(final String value) {
-            final DisplayMethod constant = CONSTANTS.get(value);
-            if (constant == null) {
-                throw new IllegalArgumentException(value);
-            } else {
-                return constant;
-            }
+            return EnumMapping.getEnum(DisplayMethod.class, value);
         }
 
         @Override
@@ -153,7 +149,7 @@ public class StoreDisplaySales {
     }
 
     @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
-    public enum HospStkMoveType {
+    public enum HospStkMoveType implements EnumCustomConvertable {
 
         AUTOMATIC("Automatic"),
         MANUAL("Manual"),
@@ -161,17 +157,16 @@ public class StoreDisplaySales {
 
         private String value;
 
-        private static final Map<String, HospStkMoveType> CONSTANTS = new HashMap<String, HospStkMoveType>();
-
-        static {
-            for (HospStkMoveType c : values()) {
-                CONSTANTS.put(c.value, c);
-            }
-        }
 
         HospStkMoveType(final String value) {
             this.value = value;
         }
+
+        static {
+            EnumMapping.CONSTANTS.put(HospStkMoveType.class,
+                    stream(HospStkMoveType.values()).collect(toMap(HospStkMoveType::value, Function.identity())));
+        }
+
 
         /**
          * Map the string values of DisplayMethod types to the enum.
@@ -182,12 +177,7 @@ public class StoreDisplaySales {
          */
         @JsonCreator
         public static HospStkMoveType fromValue(final String value) {
-            final HospStkMoveType constant = CONSTANTS.get(value);
-            if (constant == null) {
-                throw new IllegalArgumentException(value);
-            } else {
-                return constant;
-            }
+            return EnumMapping.getEnum(HospStkMoveType.class, value);
         }
 
         @Override

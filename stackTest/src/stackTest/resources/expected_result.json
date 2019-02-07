@@ -77,7 +77,7 @@
   ],
   "version": [
     {
-      "version": 20120802,
+      "version": 0,
       "depth": "0.000",
       "height": "0.000",
       "width": "0.000",
@@ -85,31 +85,6 @@
       "volume": "0.000",
       "unitNetWeight": 100,
       "drainedWeight": 100,
-      "repStartDate":"2012-08-02",
-      "repEndDate":"9999-12-31",
-      "unitsOfVolume": "MMQ",
-      "grossWeight": "0.000",
-      "unitsOfWeight": "KGM",
-      "barcodes": {
-        "upc": [
-          "06478636"
-        ]
-      },
-      "comparativePricing": {
-        "value": 0
-      }
-    },
-    {
-      "version": 20110819,
-      "depth": "0.000",
-      "height": "0.000",
-      "width": "0.000",
-      "unitsOfDimension": "MMT",
-      "volume": "0.000",
-      "unitNetWeight": 100,
-      "drainedWeight": 100,
-      "repStartDate":"2011-08-19",
-      "repEndDate":"9999-12-31",
       "unitsOfVolume": "MMQ",
       "grossWeight": "0.000",
       "unitsOfWeight": "KGM",
