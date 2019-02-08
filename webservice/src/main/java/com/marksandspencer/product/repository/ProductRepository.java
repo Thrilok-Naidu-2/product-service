@@ -30,7 +30,7 @@ public interface ProductRepository extends MongoRepository<Product, String>, Pro
 
 	ProductWithBom findBomByProductId(String productId);
 
-	@Query(value = "{boms: {$ne : null}, boms.bomProductId : {$eq : ?0}}")
+	@Query(value = "{'boms': {$ne : null}, 'boms.bomProductId' : {$eq : ?0}}")
 	Page<Product> findByBomId(Pageable pageable, String bomId);
 
 	@Query("{?0:{$in:?1}}")
@@ -54,7 +54,7 @@ public interface ProductRepository extends MongoRepository<Product, String>, Pro
 	@Query(value = "{?0 : {$in : ?1}, ?2: {$eq : ?3}}")
 	List<Product> findByFilteredAttributeIn(String attribute, List<String> values, String filterAttribute, String filterValue);
 
-	@Query(value = "{?0:{ $elemMatch: { barcodes.upc: {$in : ?1} } }, ?2: {$eq : ?3}, ?4: {$eq : ?5}, ?6: {$eq : ?7}}")
+	@Query(value = "{?0:{ $elemMatch: { 'barcodes.upc': {$in : ?1} } }, ?2: {$eq : ?3}, ?4: {$eq : ?5}, ?6: {$eq : ?7}}")
 	List<Product> findByBarcodeStrokeColourCodeAndRM(String version, List<String> values, String filterAttribute, String filterValue, String filterAttribute2, String filterValue2, String filterAttribute3, String filterValue3);
 
 	@Query(value = "{?0:{ $elemMatch: { ?1: {$in : ?2} } }, ?3: {$eq : ?4}, ?5: {$eq : ?6}, ?7: {$eq : ?8}}")
@@ -76,10 +76,10 @@ public interface ProductRepository extends MongoRepository<Product, String>, Pro
 	@Query(value = "{?0:{ $elemMatch: { ?1: {$in : ?2} } }}")
 	List<Product> findByBarcodeIn(String version, String barcodeType, List<String> barcodes);
 
-	@Query(value = "{ version.barcodes.upc: ?0 }")
+	@Query(value = "{ 'version.barcodes.upc': ?0 }")
 	Product findProductByBarcode(String barcode);
 
-	@Query(value = "{ ?0:{ $elemMatch: { barcodes.upc: ?1 } }, status:  {$regex: ?2, $options: 'i'}}")
+	@Query(value = "{ ?0:{ $elemMatch: { 'barcodes.upc': ?1 } }, status:  {$regex: ?2, $options: 'i'}}")
 	Product findProductByBarcodeAndStatus(String version, String barcode, String status);
 
 	@Query(value = "{ ?0:{ $elemMatch: {?1: ?2 } } }")
@@ -88,7 +88,7 @@ public interface ProductRepository extends MongoRepository<Product, String>, Pro
 	@Query(value = "{ ?0:{ $elemMatch: {?1: ?2 } } , status:{$regex: ?3, $options: 'i'} }")
 	Product findProductByBarcodeAndStatusAndType(String version, String barCodeType, String barcode, String status);
 
-	@Query(value = "{?0:{ $elemMatch: { barcodes.upc: {$in : ?1} } }, ?2: { $eq: ?3 }, ?4: { $eq: ?5} }")
+	@Query(value = "{?0:{ $elemMatch: { 'barcodes.upc': {$in : ?1} } }, ?2: { $eq: ?3 }, ?4: { $eq: ?5} }")
 	List<Product> findByBarcodeInAndTwoFilters(String version, List<String> values, String filterAttribute, String filterValue, String filterAttribute2, String filterValue2);
 
 	@Query(value = "{ ?0:{ $elemMatch: { ?1: {$in : ?2} } }, strokeNumber: { $eq: ?3 } }")
@@ -106,7 +106,7 @@ public interface ProductRepository extends MongoRepository<Product, String>, Pro
 
 	List<Product> findByProductIdInAndColourCode(List<String> productIds, String colourCode);
 
-	@Query(value = "{?0:{ $elemMatch: { barcodes.upc: {$in : ?1} } }, ?2: {$eq : ?3}}")
+	@Query(value = "{?0:{ $elemMatch: { 'barcodes.upc': {$in : ?1} } }, ?2: {$eq : ?3}}")
 	List<Product> findByBarcodeInAndOneFilter(String version, List<String> values, String filterAttribute, String filterValue);
 
 }

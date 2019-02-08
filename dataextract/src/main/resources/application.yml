@@ -42,7 +42,7 @@ processing:
       maxNumOfChunks: 4
   foodsExtract:
     type: CHUNKED
-    extractInterval:  16
+    extractInterval:  1
     estimatedTimeToCreateInSec: 10
     chunkSize: 10000
     queryThreadNo: 2
@@ -56,7 +56,7 @@ processing:
       maxNumOfChunks: 4
   candhExtract:
     type: CHUNKED
-    extractInterval:  16
+    extractInterval:  4
     estimatedTimeToCreateInSec: 10
     chunkSize: 10000
     queryThreadNo: 2

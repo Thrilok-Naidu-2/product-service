@@ -1,6 +1,8 @@
 package com.marksandspencer.extractor.configuration;
 
 import com.marksandspencer.extractor.domain.kafka.I0882Message;
+import com.marksandspencer.utils.enumconverters.EnumConverterFactory;
+import com.marksandspencer.utils.enumconverters.EnumToStringConverter;
 import com.marksandspencer.utils.json.util.ValidationJsonUtils;
 import com.marksandspencer.utils.xstream.XStreamFactory;
 import com.mongodb.MongoClient;
@@ -17,16 +19,24 @@ import org.springframework.cache.annotation.EnableCaching;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.ComponentScan;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.context.annotation.FilterType;
 import org.springframework.context.annotation.Profile;
+import org.springframework.data.mongodb.MongoDbFactory;
+import org.springframework.data.mongodb.core.MongoTemplate;
+import org.springframework.data.mongodb.core.convert.CustomConversions;
+import org.springframework.data.mongodb.core.convert.DefaultDbRefResolver;
+import org.springframework.data.mongodb.core.convert.MappingMongoConverter;
+import org.springframework.data.mongodb.core.mapping.MongoMappingContext;
 import org.springframework.web.servlet.config.annotation.EnableWebMvc;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurerAdapter;
 
+import java.util.Arrays;
 import java.util.Collection;
 
 @EnableWebMvc
 @EnableCaching
 @Configuration
-@ComponentScan(value = {"com.marksandspencer.utils", "com.marksandspencer.extractor"})
+@ComponentScan(value = {"com.marksandspencer.utils", "com.marksandspencer.extractor"}, excludeFilters = @ComponentScan.Filter(type = FilterType.REGEX, pattern = "com.marksandspencer.utils.serverless.*"))
 public class ApplicationConfig extends WebMvcConfigurerAdapter {
 
 	/**
@@ -102,4 +112,21 @@ public class ApplicationConfig extends WebMvcConfigurerAdapter {
 	ValidationJsonUtils validationJsonUtils() {
 		return new ValidationJsonUtils("resource:data-integrity.schema.json");
 	}
+
+	@Bean
+	public MongoTemplate mongoTemplate(MongoDbFactory mongoDbFactory, MongoMappingContext context,
+									   EnumToStringConverter enumToStringConverter,
+									   EnumConverterFactory converterFactory) {
+
+		MappingMongoConverter mappingMongoConverter = new MappingMongoConverter(new DefaultDbRefResolver(mongoDbFactory), context);
+
+		mappingMongoConverter.setCustomConversions(new CustomConversions(Arrays.asList(enumToStringConverter, converterFactory)));
+
+		MongoTemplate mongoTemplate = new MongoTemplate(mongoDbFactory, mappingMongoConverter);
+		mappingMongoConverter.afterPropertiesSet();
+
+		return mongoTemplate;
+	}
+
+
 }

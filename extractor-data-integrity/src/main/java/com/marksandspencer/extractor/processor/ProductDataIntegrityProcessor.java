@@ -42,11 +42,6 @@ public class ProductDataIntegrityProcessor implements DataIntegrityProcessor {
 
 		final I0882Message.MdArticleStats articleStatus = mdInterface.getMdArticleStatus();
 
-		if (null != articleStatus) {
-			dataIntegrityResult.setVarArticleCountInSap(DataReconciliationHelper.getLongForString(mdInterface.getMdArticleStatus().getVariantArticleCount()));
-			dataIntegrityResult.setSingleOrSSArticleCountInSap(DataReconciliationHelper.getLongForString(mdInterface.getMdArticleStatus().getSingleOrSalesSetArticleCount()));
-		}
-
 		Instant startDate = DataReconciliationHelper.resetFromDateTimeToZero(startTime);
 		Instant endDate = DataReconciliationHelper.resetToDateTimeToMax(endTime);
 		final List<String> iDocsListFromSap = mdInterface.getMdInterfaceItems().stream().map(item -> item.getiDocNum()).distinct().collect(Collectors.toList());
@@ -74,8 +69,8 @@ public class ProductDataIntegrityProcessor implements DataIntegrityProcessor {
 		final List<String> singleOrSalesSetArticleListFromSap = mdInterface.getMdInterfaceItems()
 				.stream()
 				.filter(ParserUtils.isItemSingleOrSSArticle())
-				.distinct()
 				.map(item -> item.getArticleNumber())
+				.distinct()
 				.collect(Collectors.toList());
 
 		singleOrSalesSetArticleListFromMongo =
@@ -89,6 +84,7 @@ public class ProductDataIntegrityProcessor implements DataIntegrityProcessor {
 		singleOrSalesSetArticleListFromMongo.sort(null);
 		DataReconciliationHelper.compareSortedLists(singleOrSalesSetArticleListFromSap, singleOrSalesSetArticleListFromMongo, singleOrSalesSetArticlesPresentInSapNotInMongo, singleOrSalesSetArticlesPresentInMongoNotInSap);
 
+		dataIntegrityResult.setSingleOrSSArticleCountInSap(singleOrSalesSetArticleListFromSap.size());
 		dataIntegrityResult.setSingleOrSSArticleCountInMongo(singleOrSalesSetArticleListFromMongo.size());
 		dataIntegrityResult.setAdditionalSingleOrSSArticlesInMongo(singleOrSalesSetArticlesPresentInMongoNotInSap);
 		dataIntegrityResult.setAdditionalSingleOrSSArticlesInSap(singleOrSalesSetArticlesPresentInSapNotInMongo);
@@ -126,6 +122,7 @@ public class ProductDataIntegrityProcessor implements DataIntegrityProcessor {
 		varArticleListFromMongo.sort(null);
 		DataReconciliationHelper.compareSortedLists(varArticleListFromSap, varArticleListFromMongo, varArticlesPresentInSapNotInMongo, varArticlesPresentInMongoNotInSap);
 
+		dataIntegrityResult.setVarArticleCountInSap(varArticleListFromSap.size());
 		dataIntegrityResult.setVarArticleCountInMongo(varArticleListFromMongo.size());
 		dataIntegrityResult.setAdditionalVarArticlesInMongo(varArticlesPresentInMongoNotInSap);
 		dataIntegrityResult.setAdditionalVarArticlesInSap(varArticlesPresentInSapNotInMongo);
