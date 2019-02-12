@@ -1,8 +1,6 @@
 package com.marksandspencer.dataextract;
 
-import com.marksandspencer.dataextract.configuration.CommonProcessingConfig;
 import com.marksandspencer.dataextract.domain.Product;
-import org.springframework.beans.factory.annotation.Autowired;
 
 import java.util.Collection;
 
@@ -11,10 +9,6 @@ public class FullExtractIntegrationTest extends AbstractProductExtractIntegratio
     private static final String EXTRACT_NAME = "product";
 
     private static final String DATA_EXTRACT_PATH = "/api/products/v1/dataextract";
-
-
-    @Autowired
-    private CommonProcessingConfig processingConfig;
 
     @Override
     protected String getExtractName() {

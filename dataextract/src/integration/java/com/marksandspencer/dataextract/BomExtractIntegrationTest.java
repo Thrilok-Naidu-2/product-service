@@ -1,18 +1,12 @@
 package com.marksandspencer.dataextract;
 
 
-import com.marksandspencer.dataextract.configuration.CommonProcessingConfig;
-import org.springframework.beans.factory.annotation.Autowired;
-
 
 public class BomExtractIntegrationTest extends AbstractProductBomExtractIntegrationTest {
 
     private static final String EXTRACT_NAME = "bomproduct";
 
     private static final String DATA_EXTRACT_PATH = "/api/products/v1/dataextract/bom";
-
-    @Autowired
-    private CommonProcessingConfig processingConfig;
 
     @Override
     protected String getDataExtractPath() {
