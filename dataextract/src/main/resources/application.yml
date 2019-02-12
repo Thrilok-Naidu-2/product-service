@@ -14,8 +14,6 @@ spring:
       collectionName: Product
       productDeletedCollectionName: ProductDeleted
       maxConnectionIdleTimeInMs: 1740000
-  profiles:
-    active: stage
 
   aop:
     # We want output names of classes rather than the name of the proxy class
