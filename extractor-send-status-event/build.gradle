@@ -13,6 +13,7 @@ repositories {
 mainClassName = "com.marksandspencer.extractor.ExtractorApplication"
 
 jar {
+    enabled = true
     baseName = 'product-service-extractor-send-status-event'
     version = project.hasProperty("projVersion") ? project["projVersion"] : "1.0.0"
     manifest {
@@ -26,15 +27,33 @@ dependencies {
     compile "commons-io:commons-io:2.6"
     compile "com.github.fge:json-schema-validator:2.2.6"
     compile "org.apache.tomcat.embed:tomcat-embed-core"
-    compile "org.springframework:spring-oxm:4.3.6.RELEASE"
-    compile "org.springframework.kafka:spring-kafka:1.3.2.RELEASE"
-    compile "org.springframework.kafka:spring-kafka-test:1.3.2.RELEASE"
+    compile "org.springframework:spring-oxm:5.1.3.RELEASE"
+    compile group: 'org.springframework.kafka', name: 'spring-kafka', version: '2.2.0.RELEASE'
+    testCompile group: 'org.springframework.kafka', name: 'spring-kafka-test', version: '2.2.0.RELEASE'
     compile "net.logstash.logback:logstash-logback-encoder:4.8"
     compile "ch.qos.logback:logback-access:1.2.1"
-    compile "com.thoughtworks.xstream:xstream:1.4.10"
+    compile "com.thoughtworks.xstream:xstream:1.4.11.1"
     compile "com.marksandspencer:common-utils:1.0.6"
 
-    testCompile "de.flapdoodle.embed:de.flapdoodle.embed.mongo:2.0.3"
+    testCompile "de.flapdoodle.embed:de.flapdoodle.embed.mongo:2.1.1"
 
-    acceptanceTestCompile "org.awaitility:awaitility:2.0.0"
+    acceptanceTestCompile "org.awaitility:awaitility:3.1.2"
+}
+
+
+bootRun {
+// This line loads all command line arguments into gradle
+    systemProperties = System.properties
+}
+bootJar {
+    enabled = false
+}
+test {
+    useJUnitPlatform()
+}
+acceptanceTest {
+    useJUnitPlatform()
+}
+integrationTest {
+    useJUnitPlatform()
 }

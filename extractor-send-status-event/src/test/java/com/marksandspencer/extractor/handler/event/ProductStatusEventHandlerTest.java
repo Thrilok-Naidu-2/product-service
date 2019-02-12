@@ -7,11 +7,12 @@ import com.marksandspencer.extractor.domain.event.ProductStatusEvent;
 import com.marksandspencer.extractor.factory.ProductFactory;
 import com.marksandspencer.extractor.kafka.KafkaMessageSender;
 import com.marksandspencer.extractor.repository.FailedProductStatusEventRepository;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertNotNull;
-import static org.mockito.Matchers.anyObject;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
@@ -41,7 +42,7 @@ public class ProductStatusEventHandlerTest {
 
         productStatusEventHandler.process(PRODUCT_UPDATED);
 
-        verify(kafkaMessageSender, times(1)).sendMessage(anyObject());
+        verify(kafkaMessageSender, times(1)).sendMessage(any());
     }
 
     @Test
