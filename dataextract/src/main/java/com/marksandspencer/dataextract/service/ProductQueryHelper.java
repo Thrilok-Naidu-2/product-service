@@ -63,8 +63,8 @@ public class ProductQueryHelper  {
 				+	"'strokeNumber':1,'hierarchyLevel8':1,'barcodeIndicator':1,'colourDesc':1,'colourCode':1,'customs':1,'consumerInformation':1,"
 				+	"'size':1,'legacySize':1,'colours':1,'season':1,'baseTradeItemFormat':1,"
 				+	"'version':1,'groups':1,'tax':1,'strokeDesc':1,'storeDisplaySales':1,'freshChilled':1,'suppliers':1,'pack':1,"
-				+	"'properties':1,'hierarchies':1,'pack':1,'productHierarchies':1,'ecomExclusive':'$isEcomExclusive'"
 				+ 	commonQueryValues()
+				+	"'properties':1,'hierarchies':1,'pack':1,'productHierarchies':1,'ecomExclusive':'$isEcomExclusive'"
 				+  	"}}";
         return dbQuery;
     }
@@ -114,7 +114,7 @@ public class ProductQueryHelper  {
 	private String commonQueryValues() {
 
     	return 	"'lastUpdatedSource' : " + getDateToStringQuery( "$lastUpdatedSource" ) + ","
-				+   "'demandPlanning': {"
+				+ 	"'demandPlanning':{ '$cond': { if:  { '$not':['demandPlanning']} , then: '$$REMOVE', else: { "
 				+ 	" $map: { "
 				+ 	" input: "
 				+	"'$demandPlanning',"
@@ -126,7 +126,7 @@ public class ProductQueryHelper  {
 				+ 	"'activationDate' :" + getDateToStringQuery("$$$demand.activationDate") + ","
 				+ 	"'activeForOrderingStart' :" + getDateToStringQuery("$$$demand.activeForOrderingStart") + ","
 				+	"'activeForOrderingEnd' :" + getDateToStringQuery("$$$demand.activeForOrderingEnd") + ""
-				+  	"}}}," ;
+				+  	"}}}}}}," ;
 	}
 
 }
