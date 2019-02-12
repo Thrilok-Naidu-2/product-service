@@ -3,7 +3,6 @@ package com.marksandspencer.dataextract;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.marksandspencer.dataextract.configuration.BlobAccountConfig;
 import com.marksandspencer.dataextract.configuration.CommonProcessingConfig;
-import com.marksandspencer.dataextract.configuration.DatabaseConfig;
 import com.marksandspencer.dataextract.configuration.ProductConfig;
 import com.marksandspencer.dataextract.configuration.UserConfig;
 import com.marksandspencer.dataextract.domain.Product;
@@ -131,9 +130,6 @@ public abstract class AbstractProductBomExtractIntegrationTest {
     protected abstract String getExtractName();
 
     protected abstract String getRequestPath();
-
-    @Autowired
-    DatabaseConfig databaseConfig;
 
     @Autowired
     protected CommonProcessingConfig processingConfig;

@@ -1,7 +1,6 @@
 package com.marksandspencer.dataextract.helper;
 
 import com.marksandspencer.dataextract.configuration.BlobAccountConfig;
-import com.marksandspencer.dataextract.configuration.BlobConfig;
 import com.marksandspencer.dataextract.configuration.CommonProcessingConfig;
 
 import org.springframework.beans.factory.annotation.Value;
@@ -24,8 +23,6 @@ public class DataExtractTimeUtils {
     }
 
     private final CommonProcessingConfig processingConfig;
-
-    private BlobConfig blobConfig;
 
     private BlobAccountConfig blobAccountConfig;
 
