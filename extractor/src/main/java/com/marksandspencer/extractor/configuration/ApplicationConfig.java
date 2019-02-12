@@ -157,12 +157,11 @@ public class ApplicationConfig extends WebMvcConfigurerAdapter {
 	public MongoTemplate mongoTemplate(MongoDbFactory mongoDbFactory, MongoMappingContext context,
 									   EnumToStringConverter enumToStringConverter,
 									   StringToSizeLookupKeyConverter stringToSizeLookupKeyConverter,
-									   SizeLookupKeyToStringConverter sizeLookupKeyToStringConverter,
-									   EnumConverterFactory converterFactory) {
+									   SizeLookupKeyToStringConverter sizeLookupKeyToStringConverter) {
 
 		MappingMongoConverter mappingMongoConverter = new MappingMongoConverter(new DefaultDbRefResolver(mongoDbFactory), context);
 
-		mappingMongoConverter.setCustomConversions(new CustomConversions(Arrays.asList(stringToSizeLookupKeyConverter, sizeLookupKeyToStringConverter, enumToStringConverter, converterFactory)));
+		mappingMongoConverter.setCustomConversions(new CustomConversions(Arrays.asList(stringToSizeLookupKeyConverter, sizeLookupKeyToStringConverter, enumToStringConverter, new EnumConverterFactory())));
 
 		MongoTemplate mongoTemplate = new MongoTemplate(mongoDbFactory, mappingMongoConverter);
 		mappingMongoConverter.afterPropertiesSet();
