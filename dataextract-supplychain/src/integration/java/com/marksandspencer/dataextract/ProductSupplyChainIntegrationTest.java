@@ -59,7 +59,7 @@ public class ProductSupplyChainIntegrationTest extends BaseParallelDataExtractIn
     }
 
     private void deleteTestProduct() {
-        supplyChainRepository.delete(testProduct.getProductId());
+        supplyChainRepository.deleteById(testProduct.getProductId());
     }
 
 }

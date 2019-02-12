@@ -6,26 +6,28 @@ import com.marksandspencer.dataextract.domain.ProductRequest;
 import com.marksandspencer.dataextract.service.impl.ParallelDataExtractServiceImpl;
 import com.marksandspencer.utils.serverless.domain.KubernetesParameters;
 import com.marksandspencer.utils.serverless.service.KubernetesPodService;
-import org.junit.Before;
-import org.junit.Test;
-import org.junit.runner.RunWith;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.TestInstance;
+import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
-import org.mockito.runners.MockitoJUnitRunner;
+import org.mockito.junit.jupiter.MockitoExtension;
 
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
 
 import static com.marksandspencer.dataextract.domain.ExtractStatus.IN_PROGRESS;
 import static com.marksandspencer.dataextract.domain.ExtractStatus.RESTARTED;
-import static org.junit.Assert.assertEquals;
-import static org.mockito.Matchers.any;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
-@RunWith(MockitoJUnitRunner.class)
+@ExtendWith(MockitoExtension.class)
+@TestInstance(TestInstance.Lifecycle.PER_CLASS)
 public class ParallelDataExtractServiceTest {
 
 	@Mock
@@ -57,7 +59,7 @@ public class ParallelDataExtractServiceTest {
 
 	DataExtractStatus dataExtractStatus;
 
-	@Before
+	@BeforeEach
 	public void setUp() {
 		productRequest = new ProductRequest();
 		//productRequest.setExtractName(EXTRACT_NAME);

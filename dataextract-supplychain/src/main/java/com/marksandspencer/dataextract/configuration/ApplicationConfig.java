@@ -5,9 +5,7 @@ import com.mongodb.MongoClientOptions;
 import com.mongodb.MongoClientURI;
 import io.prometheus.client.exporter.MetricsServlet;
 import io.prometheus.client.hotspot.DefaultExports;
-import io.prometheus.client.spring.boot.SpringBootMetricsCollector;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.boot.actuate.endpoint.PublicMetrics;
 import org.springframework.boot.web.servlet.ServletRegistrationBean;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.ComponentScan;
@@ -24,7 +22,6 @@ import com.marksandspencer.utils.enumconverters.EnumConverterFactory;
 import com.marksandspencer.utils.enumconverters.EnumToStringConverter;
 
 import java.util.Arrays;
-import java.util.Collection;
 
 @ComponentScan(value = {"com.marksandspencer.utils.enumconverters"})
 @Configuration
@@ -85,15 +82,6 @@ public class ApplicationConfig {
         mappingMongoConverter.afterPropertiesSet();
         return mongoTemplate;
     }
-
-
-    @Bean
-    SpringBootMetricsCollector springBootMetricsCollector(final Collection<PublicMetrics> publicMetrics) {
-        final SpringBootMetricsCollector springBootMetricsCollector = new SpringBootMetricsCollector(publicMetrics);
-        springBootMetricsCollector.register();
-        return springBootMetricsCollector;
-    }
-
 
     /**
      * Servlet registration bean.

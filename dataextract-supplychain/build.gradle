@@ -14,11 +14,6 @@ jar {
     }
 }
 
-// overrides root with extra property
-integrationTest {
-    systemProperties = System.properties
-}
-
 dependencies {
     compile "org.javers:javers-core:3.1.0"
     compile "com.thoughtworks.xstream:xstream:1.4.9"
@@ -32,4 +27,29 @@ dependencies {
 
 mongo {
     logging 'console'
+}
+
+bootRun {
+    // This line loads all command line arguments into gradle
+    systemProperties = System.properties
+}
+
+springBoot {
+    mainClassName = 'com.marksandspencer.dataextract.Application'
+}
+
+bootJar {
+    enabled = false
+}
+
+test {
+    useJUnitPlatform()
+}
+
+acceptanceTest {
+    useJUnitPlatform()
+}
+
+integrationTest {
+    useJUnitPlatform()
 }
