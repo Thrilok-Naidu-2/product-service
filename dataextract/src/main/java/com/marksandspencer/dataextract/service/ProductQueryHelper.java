@@ -1,0 +1,132 @@
+package com.marksandspencer.dataextract.service;
+
+import com.marksandspencer.dataextract.domain.ProductDataExtractConstants;
+import org.springframework.beans.factory.annotation.Value;
+import java.time.Instant;
+import java.time.ZoneId;
+import java.time.ZoneOffset;
+import java.time.ZonedDateTime;
+import java.time.format.DateTimeFormatter;
+
+import java.util.Locale;
+
+
+public class ProductQueryHelper  {
+
+	@Value("${processing.productExtract.queryTimeInDays}")
+	private int daysToMinus;
+
+	private final String dateToStringQuery = 	"{ '$cond': { if:  { '$not':['%s']} , then: '$$REMOVE', else: { $dateToString: { format: '%%Y-%%m-%%dT%%H:%%M:%%SZ', date: '%s' } } }}";
+
+
+
+    public String getQueryForBomExtract() {
+        String dbQuery = matchForBoms()
+				+ project();
+        return dbQuery;
+    }
+
+    private String getDateToStringQuery(String field) {
+
+    	return String.format(dateToStringQuery, field, field);
+    }
+
+    public String getQueryForFoodExtract() {
+
+        String dbQuery = matchForAssortmentListType(ProductDataExtractConstants.FOODS)
+                    + 	"{'$project':{'_id':0,'productId':'$_id','productDescriptions' :1,'parentProductId':1,"
+				    + 	"'legacyProductId':1,'productType':1,'merchandiseCat':1,'productCategory':1,'barcodes':1,'status':1,'assortmentListType':1,"
+				    + 	"'strokeNumber':1,'hierarchyLevel8':1,'barcodeIndicator':1,'colourDesc':1,'colourCode':1,'customs':1,'consumerInformation':1,"
+					+ 	"'size':1,'legacySize':1,'colours':1,'season':1,'baseTradeItemFormat':1,"
+					+ 	"'version':1,'groups':1,'tax':1,'strokeDesc':1,'storeDisplaySales':1,'freshChilled':1,'suppliers':1,'pack':1,'ecomExclusive':'$isEcomExclusive'"
+					+ 	commonQueryValues()
+					+ 	"'properties':1,'hierarchies':1,'pack':1,'productHierarchies':1}}";
+        return dbQuery;
+    }
+
+    public String getQueryForCandhExtract() {
+        String dbQuery = matchForCandh(ProductDataExtractConstants.C_AND_H, ProductDataExtractConstants.OUTLET)
+				+ 	"{'$project':{'_id':0,'productId':'$_id','productDescriptions' :1,'parentProductId':1,"
+				+ 	"'legacyProductId':1,'productType':1,'merchandiseCat':1,'productCategory':1,'barcodes':1,'status':1,'assortmentListType':1,"
+				+ 	"'strokeNumber':1,'hierarchyLevel8':1,'barcodeIndicator':1,'colourDesc':1,'colourCode':1,'customs':1,"
+				+ 	"'size':1,'legacySize':1,'colours':1,'season':1,'baseTradeItemFormat':1,"
+				+   "'consumerInformation':1, 'productLife':1, 'productRestrictions':1,'ecomExclusive':'$isEcomExclusive'"
+				+ 	commonQueryValues()
+				+ 	"'version':1,'groups':1,'tax':1,'strokeDesc':1,'storeDisplaySales':1,'freshChilled':1,'suppliers':1,'pack':1,"
+				+ 	"'properties':1,'hierarchies':1,'pack':1,'productHierarchies':1}}";
+        return dbQuery;
+    }
+
+    public String getQueryForFullExtract() {
+        String dbQuery =  "{'$project':{'_id':0,'productId':'$_id','productDescriptions' :1,'parentProductId':1,"
+				+	"'legacyProductId':1,'productType':1,'merchandiseCat':1,'productCategory':1,'barcodes':1,'status':1,'assortmentListType':1,"
+				+	"'strokeNumber':1,'hierarchyLevel8':1,'barcodeIndicator':1,'colourDesc':1,'colourCode':1,'customs':1,'consumerInformation':1,"
+				+	"'size':1,'legacySize':1,'colours':1,'season':1,'baseTradeItemFormat':1,"
+				+	"'version':1,'groups':1,'tax':1,'strokeDesc':1,'storeDisplaySales':1,'freshChilled':1,'suppliers':1,'pack':1,"
+				+	"'properties':1,'hierarchies':1,'pack':1,'productHierarchies':1,'ecomExclusive':'$isEcomExclusive'"
+				+ 	commonQueryValues()
+				+  	"}}";
+        return dbQuery;
+    }
+
+	public String getQueryForProductDeleteExtract() {
+		Instant queryTime = ZonedDateTime.now(ZoneOffset.UTC).minusDays(daysToMinus).toInstant();
+
+		DateTimeFormatter formatter =
+				DateTimeFormatter.ISO_INSTANT
+						.withLocale( Locale.UK )
+						.withZone( ZoneId.systemDefault() );
+
+		String date = formatter.format( queryTime );
+		String dbQuery = matchForProductDeletion(date)
+				+ 	"{'$project':{'_id':0,'productId':'$_id',"
+				+   "'lastUpdatedSource' : " + getDateToStringQuery( "$lastUpdatedSource" ) + ","
+				+ 	"'status':1,'assortmentListType':1,"
+				+ 	"'version':1"
+				+ 	"}}";
+		return dbQuery;
+	}
+
+    private String matchForAssortmentListType(String assortmentListType) {
+        return "{'$match':{'assortmentListType':'" +  assortmentListType + "'}}#";
+    }
+
+    private String matchForBoms() {
+		return "{'$match':{'boms': { '$ne':null }}}#";
+	}
+
+	private String matchForCandh(String candh, String outlet) {
+
+
+		return "{'$match':{'assortmentListType':{'$in':['" + candh + "', '"  + outlet + "']}}}#";
+
+	}
+
+	private String matchForProductDeletion(String queryTime) {
+		return "{'$match':{'lastUpdatedSource':{'$gt': new ISODate('" + queryTime + "')}}}#";
+	}
+
+	private String project() {
+
+    	return  "{'$project':{'_id':0,'productId':'$_id','boms': 1}}" ;
+	}
+
+	private String commonQueryValues() {
+
+    	return 	"'lastUpdatedSource' : " + getDateToStringQuery( "$lastUpdatedSource" ) + ","
+				+   "'demandPlanning': {"
+				+ 	" $map: { "
+				+ 	" input: "
+				+	"'$demandPlanning',"
+				+ 	"as: 'demand',"
+				+ 	"in: {"
+				+  	"'country':'$$$demand.country',"
+				+  	"'salesProfile':'$$$demand.salesProfile','salesProfilesDesc':'$$$demand.salesProfileDesc',	"
+				+	"'demandPlanningStatus':'$$$demand.demandPlanningStatus',"
+				+ 	"'activationDate' :" + getDateToStringQuery("$$$demand.activationDate") + ","
+				+ 	"'activeForOrderingStart' :" + getDateToStringQuery("$$$demand.activeForOrderingStart") + ","
+				+	"'activeForOrderingEnd' :" + getDateToStringQuery("$$$demand.activeForOrderingEnd") + ""
+				+  	"}}}," ;
+	}
+
+}
