@@ -6,10 +6,6 @@ public class BlobConfig {
 
 	private String containerName;
 
-	private String blobName;
-
-	private String blobNameZipped;
-
 	private int  extractInterval;
 
 	public String getStorageAccessPolicyName() {
@@ -26,22 +22,6 @@ public class BlobConfig {
 
 	public void setContainerName(final String containerName) {
 		this.containerName = containerName;
-	}
-
-	public String getBlobName() {
-		return blobName;
-	}
-
-	public void setBlobName(final String blobName) {
-		this.blobName = blobName;
-	}
-
-	public String getBlobNameZipped() {
-		return blobNameZipped;
-	}
-
-	public void setBlobNameZipped(final String blobNameZipped) {
-		this.blobNameZipped = blobNameZipped;
 	}
 
 	public int getExtractInterval() {

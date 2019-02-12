@@ -1,6 +1,7 @@
 package com.marksandspencer.dataextract;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.marksandspencer.dataextract.configuration.BlobAccountConfig;
 import com.marksandspencer.dataextract.configuration.CommonProcessingConfig;
 import com.marksandspencer.dataextract.configuration.DatabaseConfig;
 import com.marksandspencer.dataextract.configuration.ProductConfig;
@@ -12,6 +13,7 @@ import com.marksandspencer.dataextract.domain.status.ExtractStatus;
 import com.marksandspencer.dataextract.repository.DataExtractStatusRepository;
 import com.marksandspencer.dataextract.repository.ProductRepository;
 import com.marksandspencer.dataextract.testutils.ProductFactory;
+import com.marksandspencer.utils.raml.RamlValidator;
 import io.restassured.RestAssured;
 import io.restassured.module.jsv.JsonSchemaValidator;
 import io.restassured.parsing.Parser;
@@ -100,7 +102,11 @@ public abstract class AbstractProductBomExtractIntegrationTest {
 
     protected static final String COMPLETED_RESPONSE_SCHEMA_JSON = "contract/raml/responses/get-dataextract-completed-response.schema.json";
 
+    private static final String RAML_FOLDER_PATH = "contract/raml-deref/";
+
     private String baseUrl = "http://localhost:";
+
+    private static final String[] SCHEMA_EXTENSIONS = {"schema.json"};
 
     protected abstract String getDataExtractPath();
 
@@ -118,6 +124,9 @@ public abstract class AbstractProductBomExtractIntegrationTest {
 
     @Autowired
     protected UserConfig userConfig;
+
+    @Autowired
+    BlobAccountConfig blobAccountConfig;
 
     protected abstract String getExtractName();
 
@@ -257,6 +266,12 @@ public abstract class AbstractProductBomExtractIntegrationTest {
         assertTrue("Expected products missing from results", asList(productWithBom).containsAll(expectedProductsBom()));
     }
 
+    @Test
+    public void shouldValidateRamlForApiConsole() {
+        final List<String> validationResults = RamlValidator.validateRamlForApiConsole(RAML_FOLDER_PATH, "api.raml", SCHEMA_EXTENSIONS);
+        assertTrue(validationResults.isEmpty());
+    }
+
     private String extractUnZipValidateAndReturnContent(Response response) throws IOException {
         byte[] contentAsByte = response.asByteArray();
 
@@ -372,7 +387,7 @@ public abstract class AbstractProductBomExtractIntegrationTest {
     }
 
     private Instant getTimeOutsideInterval() {
-        return Instant.now().minus(processingConfig.getExtractInterval() + 3, HOURS);
+        return Instant.now().minus(blobAccountConfig.getAccessExpiryInHours(getExtractName()) + 3, HOURS);
     }
 
     private Instant getCurrentTime() {
@@ -383,7 +398,7 @@ public abstract class AbstractProductBomExtractIntegrationTest {
 
     private void waitForCompletion() {
         Instant start = getCurrentTime();
-        int waitingTimeInsSec = processingConfig.getEstimatedTimeToCreateInSec() * 1;
+        int waitingTimeInsSec = Integer.parseInt(processingConfig.getEstimatedTimeToCreateInSec(getExtractName())) * 1;
         Instant expired = start.plus(waitingTimeInsSec, ChronoUnit.SECONDS);
 
         while (expired.isAfter(getCurrentTime())) {
@@ -412,7 +427,7 @@ public abstract class AbstractProductBomExtractIntegrationTest {
         Instant startedAt = Instant.parse(started);
         Instant expectedAt = Instant.parse(expected);
 
-        assertEquals(processingConfig.getEstimatedTimeToCreateInSec(), ChronoUnit.SECONDS.between(startedAt, expectedAt));
+        assertEquals(Integer.parseInt(processingConfig.getEstimatedTimeToCreateInSec(getExtractName())), ChronoUnit.SECONDS.between(startedAt, expectedAt));
     }
 
     private void assertCreatedAndExpiryTime(ValidatableResponse body) {
@@ -422,7 +437,7 @@ public abstract class AbstractProductBomExtractIntegrationTest {
         Instant createdAt = Instant.parse(created);
         Instant expiresAt = Instant.parse(expires);
 
-        assertEquals(processingConfig.getExtractInterval(), ChronoUnit.HOURS.between(createdAt, expiresAt));
+        assertEquals(blobAccountConfig.getAccessExpiryInHours(getExtractName()), ChronoUnit.HOURS.between(createdAt, expiresAt));
     }
 
     private List<ProductWithBom> expectedProductsBom() {

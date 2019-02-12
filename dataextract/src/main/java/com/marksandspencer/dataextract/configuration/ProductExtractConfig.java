@@ -4,7 +4,6 @@ import com.marksandspencer.dataextract.controller.ResponseBuilder;
 
 import com.marksandspencer.dataextract.helper.BlobManagerHelper;
 import com.marksandspencer.dataextract.helper.DataExtractTimeUtils;
-import com.marksandspencer.dataextract.helper.DataExtractUtils;
 
 import com.marksandspencer.dataextract.helper.ProductRequestBuilder;
 
@@ -33,11 +32,6 @@ public class ProductExtractConfig {
 	@Bean
 	public DataExtractTimeUtils productExtractDataExtractTimeUtils(CommonProcessingConfig processingConfig, BlobAccountConfig blobAccountConfig) {
 		return new DataExtractTimeUtils(processingConfig, blobAccountConfig);
-	}
-
-	@Bean
-	public DataExtractUtils productExtractDataExtractUtils() {
-		return new DataExtractUtils(TEMP_FILE_PREFIX);
 	}
 
 	@Bean

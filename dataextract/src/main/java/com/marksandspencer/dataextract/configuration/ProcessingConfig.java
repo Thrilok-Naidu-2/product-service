@@ -1,11 +1,14 @@
 package com.marksandspencer.dataextract.configuration;
 
-public interface ProcessingConfig {
+public class ProcessingConfig {
 
-	ProcessingType getType();
+	private String estimatedTimeToCreateInSec;
 
-	int getEstimatedTimeToCreateInSec();
+	public String getEstimatedTimeToCreateInSec() {
+		return estimatedTimeToCreateInSec;
+	}
 
-	int getExtractInterval();
-
+	public void setEstimatedTimeToCreateInSec(final String estimatedTimeToCreateInSec) {
+		this.estimatedTimeToCreateInSec = estimatedTimeToCreateInSec;
+	}
 }

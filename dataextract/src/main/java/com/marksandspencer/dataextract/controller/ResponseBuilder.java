@@ -97,7 +97,7 @@ public class ResponseBuilder {
     private OngoingResponse createOngoingResponse(final DataExtractStatus dataExtractStatus, final ExtractStatus extractStatus) {
         final Instant startedAt = dataExtractStatus.getExtractTime();
 
-        final Instant expectedAt = dataExtractTimeUtils.getExpectedTime(startedAt);
+        final Instant expectedAt = dataExtractTimeUtils.getExpectedTime(startedAt, dataExtractStatus.getExtractName());
         final Instant heartbeat = dataExtractStatus.getHeartbeat();
         final String transactionId = dataExtractStatus.getTransactionId();
 

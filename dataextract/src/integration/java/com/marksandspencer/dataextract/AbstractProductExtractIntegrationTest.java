@@ -416,7 +416,7 @@ public abstract class AbstractProductExtractIntegrationTest {
 
     private void waitForCompletion() {
         Instant start = getCurrentTime();
-        int waitingTimeInsSec =  processingConfig.getEstimatedTimeToCreateInSec() * 1;
+        int waitingTimeInsSec =  Integer.parseInt(processingConfig.getEstimatedTimeToCreateInSec(getExtractName())) * 1;
         Instant expired = start.plus(waitingTimeInsSec, ChronoUnit.SECONDS);
 
         while (expired.isAfter(getCurrentTime())) {
@@ -445,7 +445,7 @@ public abstract class AbstractProductExtractIntegrationTest {
         Instant startedAt = Instant.parse(started);
         Instant expectedAt = Instant.parse(expected);
 
-        assertEquals(processingConfig.getEstimatedTimeToCreateInSec(), ChronoUnit.SECONDS.between(startedAt, expectedAt));
+        assertEquals(Long.parseLong(processingConfig.getEstimatedTimeToCreateInSec(getExtractName())), ChronoUnit.SECONDS.between(startedAt, expectedAt));
     }
 
     private void assertCreatedAndExpiryTime(ValidatableResponse body) {

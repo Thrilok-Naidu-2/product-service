@@ -7,15 +7,11 @@ import com.marksandspencer.dataextract.configuration.CommonProcessingConfig;
 import com.marksandspencer.dataextract.configuration.DataExtractBlobContext;
 import com.marksandspencer.dataextract.domain.status.DataExtractStatus;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.beans.factory.annotation.Value;
 
 public class BlobManagerHelper {
 
     @Autowired
     public CloudBlobService cloudBlobService;
-
-    @Value("${storage.blob.resourceContext.productExtract.containerName}")
-    public  String containerName;
 
     private final CommonProcessingConfig processingConfig;
 

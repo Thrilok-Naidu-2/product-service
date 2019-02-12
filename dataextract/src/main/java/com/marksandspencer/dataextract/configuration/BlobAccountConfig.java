@@ -1,6 +1,5 @@
 package com.marksandspencer.dataextract.configuration;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.context.annotation.Configuration;
@@ -24,10 +23,8 @@ public class BlobAccountConfig {
     @Value("${storage.blob.account.endPointSuffix}")
     private String endPointSuffix;
 
-    private Map<String, BlobConfig> blobAccountConfigMap;
 
-    @Autowired
-    private CommonProcessingConfig commonProcessingConfig;
+    private Map<String, BlobConfig> blobAccountConfigMap;
 
     public String getDefaultEndPoint() {
         return defaultEndPoint;
@@ -69,5 +66,9 @@ public class BlobAccountConfig {
 
     public void setBlobAccountConfigMap(final Map<String, BlobConfig> blobAccountConfigMap) {
         this.blobAccountConfigMap = blobAccountConfigMap;
+    }
+
+    public void setDefaultEndPoint(final String defaultEndPoint) {
+        this.defaultEndPoint = defaultEndPoint;
     }
 }

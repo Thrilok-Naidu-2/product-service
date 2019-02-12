@@ -26,7 +26,7 @@ public class DataExtractTimeUtilsTest {
 
     private static final int EXTRACT_INTERVAL = 5;
 
-    public static final int TIME_TO_CREATE_SEC = 75;
+    public static final String TIME_TO_CREATE_SEC = "75";
 
     private static final String EXTRACT_NAME = "anyExtractName";
 
@@ -46,17 +46,17 @@ public class DataExtractTimeUtilsTest {
 
     @Before
     public void setup() {
-        when(processingConfig.getExtractInterval()).thenReturn(EXTRACT_INTERVAL);
-        when(processingConfig.getEstimatedTimeToCreateInSec()).thenReturn(TIME_TO_CREATE_SEC);
+
+        when(processingConfig.getEstimatedTimeToCreateInSec(EXTRACT_NAME)).thenReturn(TIME_TO_CREATE_SEC);
         when(blobAccountConfig.getAccessExpiryInHours(anyString())).thenReturn(EXTRACT_INTERVAL);
     }
 
     @Test
     public void getExpectedTime() {
         Instant startedAt = Instant.now();
-        Instant expectedTime = dataExtractTimeUtils.getExpectedTime(startedAt);
+        Instant expectedTime = dataExtractTimeUtils.getExpectedTime(startedAt, EXTRACT_NAME);
 
-        assertEquals(TIME_TO_CREATE_SEC, ChronoUnit.SECONDS.between(startedAt, expectedTime));
+        assertEquals(Integer.parseInt(TIME_TO_CREATE_SEC), ChronoUnit.SECONDS.between(startedAt, expectedTime));
     }
 
     @Test

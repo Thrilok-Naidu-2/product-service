@@ -29,15 +29,6 @@ public class DataExtractServiceImpl implements DataExtractService {
 
     private final KubernetesParameters kubernetesParameters;
 
-   // private final AsyncExtractor asyncExtractor;
-
-/*    public DataExtractServiceImpl(
-            final DataExtractStatusHelper statusHelper,
-            final AsyncExtractor asyncExtractor) {
-        this.statusHelper = statusHelper;
-        this.asyncExtractor = asyncExtractor;
-    }*/
-
     public DataExtractServiceImpl(final DataExtractStatusHelper statusHelper, final KubernetesPodService kubernetesPodService,
                                           final DataExtractHelper dataExtractHelper, final KubernetesParameters kubernetesParameters) {
         this.statusHelper = statusHelper;

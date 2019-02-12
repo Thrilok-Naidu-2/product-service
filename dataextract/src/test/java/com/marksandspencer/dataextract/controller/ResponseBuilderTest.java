@@ -92,7 +92,7 @@ public class ResponseBuilderTest {
     private void testOngoingResponseCreation(ExtractStatus extractStatus) {
         DataExtractStatus dataExtractStatus = new DataExtractStatus(EXTRACT_NAME, CURRENT_TIME, extractStatus, null, null, null);
 
-        when(dataExtractTimeUtils.getExpectedTime(CURRENT_TIME)).thenReturn(EXPECTED_AT);
+        when(dataExtractTimeUtils.getExpectedTime(CURRENT_TIME, EXTRACT_NAME)).thenReturn(EXPECTED_AT);
         when(blobManagerHelper.getSharedAccessBlobUrl(dataExtractStatus)).thenReturn(BLOB_URL);
         when(blobManagerHelper.getZippedSharedAccessBlobUrl(dataExtractStatus)).thenReturn(ZIPPED_BLOB_URL);
 

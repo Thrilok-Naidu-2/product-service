@@ -1,6 +1,7 @@
 package com.marksandspencer.dataextract;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
+
+import com.marksandspencer.dataextract.configuration.BlobAccountConfig;
 import com.marksandspencer.dataextract.configuration.CommonProcessingConfig;
 import com.marksandspencer.dataextract.configuration.ProductConfig;
 import com.marksandspencer.dataextract.configuration.UserConfig;
@@ -10,6 +11,7 @@ import com.marksandspencer.dataextract.domain.status.ExtractStatus;
 import com.marksandspencer.dataextract.repository.DataExtractStatusRepository;
 import com.marksandspencer.dataextract.repository.ProductDeletedRepository;
 import com.marksandspencer.dataextract.testutils.ProductDeletedFactory;
+import com.marksandspencer.utils.raml.RamlValidator;
 import io.restassured.RestAssured;
 import io.restassured.module.jsv.JsonSchemaValidator;
 
@@ -94,6 +96,10 @@ public abstract class AbstractProductDeletedExtractIntegrationTest {
 
     protected static final String COMPLETED_RESPONSE_SCHEMA_JSON = "contract/raml/responses/get-dataextract-completed-response.schema.json";
 
+    private static final String RAML_FOLDER_PATH = "contract/raml-deref/";
+
+    private static final String[] SCHEMA_EXTENSIONS = {"schema.json"};
+
     @LocalServerPort
     protected int port;
 
@@ -109,6 +115,9 @@ public abstract class AbstractProductDeletedExtractIntegrationTest {
     @Autowired
     protected UserConfig userConfig;
 
+    @Autowired
+    private BlobAccountConfig blobAccountConfig;
+
     protected abstract String getExtractName();
 
     protected abstract String getRequestPath();
@@ -123,7 +132,7 @@ public abstract class AbstractProductDeletedExtractIntegrationTest {
     @Before
     public void setup() {
         setAuthentication();
-       // assertEmptyCollection();
+        assertEmptyCollection();
         buildTestFixture();
     }
 
@@ -193,6 +202,12 @@ public abstract class AbstractProductDeletedExtractIntegrationTest {
     }
 
     @Test
+    public void shouldValidateRamlForApiConsole() {
+        final List<String> validationResults = RamlValidator.validateRamlForApiConsole(RAML_FOLDER_PATH, "api.raml", SCHEMA_EXTENSIONS);
+        assertTrue(validationResults.isEmpty());
+    }
+
+    @Test
     public void shouldProvideValidZippedBlobUrlInCompletedMessage() throws IOException {
         givenFirstExtract();
 
@@ -212,14 +227,6 @@ public abstract class AbstractProductDeletedExtractIntegrationTest {
                         .extract()
                         .response();
 
-        String content = extractUnZipValidateAndReturnContent(response);
-
-        ObjectMapper mapper = new ObjectMapper();
-
-       /* ProductDeleted [] productDeleted = mapper.readValue(content, ProductDeleted [].class);
-
-        assertThat( productDeleted.length, is(expectedDeletedProducts().size()));
-        assertTrue("Expected products missing from results", CollectionUtils.isEqualCollection(Arrays.asList(productDeleted), expectedDeletedProducts()));*/
     }
 
 	private void sendExtractRequestAndAssertStartedResponse() {
@@ -362,7 +369,7 @@ public abstract class AbstractProductDeletedExtractIntegrationTest {
     }
 
     private Instant getTimeOutsideInterval() {
-        return Instant.now().minus(processingConfig.getExtractInterval() + 3, HOURS);
+        return Instant.now().minus(blobAccountConfig.getAccessExpiryInHours(getExtractName()) + 3, HOURS);
     }
 
     private Instant getCurrentTime() {
@@ -373,7 +380,7 @@ public abstract class AbstractProductDeletedExtractIntegrationTest {
 
     private void waitForCompletion() {
         Instant start = getCurrentTime();
-        int waitingTimeInsSec =  processingConfig.getEstimatedTimeToCreateInSec() * 3;
+        int waitingTimeInsSec =  Integer.parseInt(processingConfig.getEstimatedTimeToCreateInSec(getExtractName())) * 3;
         Instant expired = start.plus(waitingTimeInsSec, ChronoUnit.SECONDS);
 
         while (expired.isAfter(getCurrentTime())) {
@@ -402,7 +409,7 @@ public abstract class AbstractProductDeletedExtractIntegrationTest {
         Instant startedAt = Instant.parse(started);
         Instant expectedAt = Instant.parse(expected);
 
-        assertEquals(processingConfig.getEstimatedTimeToCreateInSec(), ChronoUnit.SECONDS.between(startedAt, expectedAt));
+        assertEquals(Integer.parseInt(processingConfig.getEstimatedTimeToCreateInSec(getExtractName())), ChronoUnit.SECONDS.between(startedAt, expectedAt));
     }
 
     private void assertCreatedAndExpiryTime(ValidatableResponse body) {
@@ -412,7 +419,7 @@ public abstract class AbstractProductDeletedExtractIntegrationTest {
         Instant createdAt = Instant.parse(created);
         Instant expiresAt = Instant.parse(expires);
 
-        assertEquals(processingConfig.getExtractInterval(), ChronoUnit.HOURS.between(createdAt, expiresAt));
+        assertEquals(blobAccountConfig.getAccessExpiryInHours(getExtractName()), ChronoUnit.HOURS.between(createdAt, expiresAt));
     }
 
     private List<ProductDeleted> expectedDeletedProducts() {

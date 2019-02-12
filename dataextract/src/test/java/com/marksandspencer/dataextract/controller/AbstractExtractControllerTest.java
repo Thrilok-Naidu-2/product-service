@@ -84,7 +84,7 @@ public abstract class AbstractExtractControllerTest {
 	@Test
 	public void shouldReturnResponseBasedOnStatus() throws Exception {
 
-		buildPriceRequest();
+		buildProductRequest();
 		when(dataExtractService.extractData(productRequest)).thenReturn(dataExtractStatus);
 		when(responseBuilder.createResponse(dataExtractStatus)).thenReturn(DUMMY_RESPONSE);
 		when(responseBuilder.selectStatusCode(dataExtractStatus)).thenReturn(ANY_STATUS_CODE);
@@ -117,7 +117,7 @@ public abstract class AbstractExtractControllerTest {
 		return new ObjectMapper().writeValueAsString(response);
 	}
 
-	private void buildPriceRequest() {
+	private void buildProductRequest() {
 
 		when(productRequestBuilder.extractQueryName(anyString())).thenReturn(productRequestBuilder);
 

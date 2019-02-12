@@ -38,12 +38,13 @@ public class DataExtractTimeUtils {
         return Instant.now();
     }
 
-    public Instant getExpectedTime(Instant startedAt) {
+    public Instant getExpectedTime(Instant startedAt, String extractName) {
         if (startedAt == null) {
             return null;
         }
 
-        return startedAt.plus(processingConfig.getEstimatedTimeToCreateInSec(), ChronoUnit.SECONDS);
+        return startedAt.plus(Integer.parseInt(processingConfig.getEstimatedTimeToCreateInSec(extractName)), ChronoUnit.SECONDS);
+
     }
 
     public Instant getExpiryTime(Instant createdAt, String extractName) {
