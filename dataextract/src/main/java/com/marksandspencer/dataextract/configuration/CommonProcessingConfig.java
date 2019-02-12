@@ -15,19 +15,12 @@ public class CommonProcessingConfig  {
 	/**
 	 * The estimated time of creation of a new extract. Not an exact value just a best guess. It is set based on previous runs per environment. Depends on the used dataset and the machine/environment specification.
 	 */
-/*	@NotNull
-	private int estimatedTimeToCreateInSec;*/
-
 	@NotNull
 	private HashMap<String, ProcessingConfig> processingConfigMap;
 
 	public String getEstimatedTimeToCreateInSec(String extarctName) {
 		return processingConfigMap.get(extarctName).getEstimatedTimeToCreateInSec();
 	}
-
-/*	public void setEstimatedTimeToCreateInSec(final int estimatedTimeToCreateInSec) {
-		this.estimatedTimeToCreateInSec = estimatedTimeToCreateInSec;
-	}*/
 
 	public int getMaxHeartbeatAgeInSec() {
 		return maxHeartbeatAgeInSec;
