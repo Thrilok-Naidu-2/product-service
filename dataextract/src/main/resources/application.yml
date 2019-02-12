@@ -305,14 +305,14 @@ processing:
   productExtract:
     processingConfigMap:
       candhproduct:
-        estimatedTimeToCreateInSec: 7200
+        estimatedTimeToCreateInSec: 1800
       product:
-        estimatedTimeToCreateInSec: 7200
+        estimatedTimeToCreateInSec: 1860
       foodproduct:
-        estimatedTimeToCreateInSec: 1200
+        estimatedTimeToCreateInSec: 180
       bomproduct:
-        estimatedTimeToCreateInSec: 7200
+        estimatedTimeToCreateInSec: 1800
       deletedproducts:
-        estimatedTimeToCreateInSec: 1200
+        estimatedTimeToCreateInSec: 180
 
 ---
