@@ -98,7 +98,7 @@ spring:
       host: dev-es-azure-eun-0001-shard-00-00-o2trl.azure.mongodb.net:27017,dev-es-azure-eun-0001-shard-00-01-o2trl.azure.mongodb.net:27017,dev-es-azure-eun-0001-shard-00-02-o2trl.azure.mongodb.net:27017
       replicaset: dev-es-azure-eun-0001-shard-0
       username: botman
-      database: dev-es-0001
+      database: dev-es-0001-mock
       collectionName: Product_Test
       productDeletedCollectionName: Product_Deleted_Test
       authentication-database: admin
