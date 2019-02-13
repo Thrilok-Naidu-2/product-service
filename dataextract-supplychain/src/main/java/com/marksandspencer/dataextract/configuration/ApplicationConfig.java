@@ -11,9 +11,9 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.ComponentScan;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Profile;
+import org.springframework.data.convert.CustomConversions;
 import org.springframework.data.mongodb.MongoDbFactory;
 import org.springframework.data.mongodb.core.MongoTemplate;
-import org.springframework.data.mongodb.core.convert.CustomConversions;
 import org.springframework.data.mongodb.core.convert.DefaultDbRefResolver;
 import org.springframework.data.mongodb.core.convert.MappingMongoConverter;
 import org.springframework.data.mongodb.core.mapping.MongoMappingContext;
@@ -79,7 +79,7 @@ public class ApplicationConfig {
     public MongoTemplate mongoTemplate(MongoDbFactory mongoDbFactory, MongoMappingContext context,
                                        EnumToStringConverter enumToStringConverter , EnumConverterFactory enumConverterFactory) {
         MappingMongoConverter mappingMongoConverter = new MappingMongoConverter(new DefaultDbRefResolver(mongoDbFactory), context);
-        mappingMongoConverter.setCustomConversions(new CustomConversions(Arrays.asList(enumToStringConverter, enumConverterFactory)));
+        mappingMongoConverter.setCustomConversions(new CustomConversions(CustomConversions.StoreConversions.NONE, Arrays.asList(enumToStringConverter, enumConverterFactory)));
         MongoTemplate mongoTemplate = new MongoTemplate(mongoDbFactory, mappingMongoConverter);
         mappingMongoConverter.afterPropertiesSet();
         return mongoTemplate;
