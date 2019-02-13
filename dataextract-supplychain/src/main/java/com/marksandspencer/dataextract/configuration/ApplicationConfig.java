@@ -54,6 +54,7 @@ public class ApplicationConfig {
                 MongoClientOptions
                         .builder()
                         .sslEnabled(azureConn)
+                        .applicationName("product-service-dataextract-supplychain")
                         .maxConnectionIdleTime(Integer.parseInt(maxConnectionIdleTimeInMs)));
     }
 
@@ -69,6 +70,7 @@ public class ApplicationConfig {
         return MongoClientOptions
                 .builder()
                 .sslEnabled(azureConn)
+                .applicationName("product-service-dataextract-supplychain-test")
                 .maxConnectionIdleTime(Integer.parseInt(maxConnectionIdleTimeInMs))
                 .build();
     }
