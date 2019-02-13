@@ -114,7 +114,7 @@ public class ProductQueryHelper  {
 	private String commonQueryValues() {
 
     	return 	"'lastUpdatedSource' : " + getDateToStringQuery( "$lastUpdatedSource" ) + ","
-				+ 	"'demandPlanning':{ '$cond': { if:  { '$not':['demandPlanning']} , then: '$$REMOVE', else: { "
+				+ 	"'demandPlanning':{ '$cond': { if:  { '$not':['$demandPlanning']} , then: '$$REMOVE', else: { "
 				+ 	" $map: { "
 				+ 	" input: "
 				+	"'$demandPlanning',"
