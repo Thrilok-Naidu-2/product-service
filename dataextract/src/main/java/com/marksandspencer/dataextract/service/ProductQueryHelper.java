@@ -126,7 +126,7 @@ public class ProductQueryHelper  {
 				+ 	"'activationDate' :" + getDateToStringQuery("$$$demand.activationDate") + ","
 				+ 	"'activeForOrderingStart' :" + getDateToStringQuery("$$$demand.activeForOrderingStart") + ","
 				+	"'activeForOrderingEnd' :" + getDateToStringQuery("$$$demand.activeForOrderingEnd") + ""
-				+  	"}}}}}}," ;
+				+  	"}}}}}," ;
 	}
 
 }
