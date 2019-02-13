@@ -12,8 +12,8 @@ product:
   apiKey: DummyKey
   endpoint: https://product-service.dev.platform.mnscorp.net
 mq:
-  broker1: dev-eun-mqqm-es-pip-0001.northeurope.cloudapp.azure.com
-  broker2: dev-eun-mqqm-es-pip-0002.northeurope.cloudapp.azure.com
+  broker1: 10.105.116.25
+  broker2: 10.105.116.26
   queueManager1: AZMQES01
   queueManager2: AZMQES02
   channel: CONNECT.SVRCONN
