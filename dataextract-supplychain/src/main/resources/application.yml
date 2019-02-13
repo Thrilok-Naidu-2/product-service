@@ -86,7 +86,7 @@ spring:
       replicaset: dev-es-azure-eun-0001-shard-0
       username: botman
       database: dev-es-0001-mock
-      collectionName: Product
+      collectionName: Product_Test
       authentication-database: admin
       customClusterUrl: dev-es-azure-eun-0001-o2trl.azure.mongodb.net
       port: 27017
@@ -112,7 +112,7 @@ spring:
   profiles: stage
   data:
     mongodb:
-      host: host: dev-es-azure-eun-0002-o2trl.azure.mongodb.net
+      host: dev-es-azure-eun-0002-o2trl.azure.mongodb.net
       username: botman
       database: stage-es-0001
       authentication-database: admin
