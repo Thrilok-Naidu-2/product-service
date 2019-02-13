@@ -11,11 +11,6 @@ import com.marksandspencer.utils.logging.LoggingConstants;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 
-import java.util.function.Function;
-
-import static java.util.Arrays.stream;
-import static java.util.stream.Collectors.toMap;
-
 
 /**
  * Class for the StoreDisplaySales object which is a new view that holds attributes for store display or means of sale.
