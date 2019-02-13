@@ -28,12 +28,6 @@ public enum BomUnitQuantityEnum implements EnumCustomConvertable {
 	BomUnitQuantityEnum(final String value) {
 		this.value = value;
 	}
-
-	static {
-		EnumMapping.CONSTANTS.put(BomUnitQuantityEnum.class,
-				stream(BomUnitQuantityEnum.values()).collect(toMap(BomUnitQuantityEnum::value, Function.identity())));
-	}
-
 	/**
 	 * Map the string values of BomUnitQuantity types to the enum.
 	 *

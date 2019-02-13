@@ -39,12 +39,6 @@ public class DeliveryMethodEnums {
 		DeliveryType(final String value) {
 			this.value = value;
 		}
-
-		static {
-			EnumMapping.CONSTANTS.put(DeliveryType.class,
-					stream(DeliveryType.values()).collect(toMap(DeliveryType::value, Function.identity())));
-		}
-
 		/**
 		 * Map the string values of TextDescType types to the enum.
 		 *
@@ -91,11 +85,6 @@ public class DeliveryMethodEnums {
 
 		FutureDeliveryType(final String value) {
 			this.value = value;
-		}
-
-		static {
-			EnumMapping.CONSTANTS.put(FutureDeliveryType.class,
-					stream(FutureDeliveryType.values()).collect(toMap(FutureDeliveryType::value, Function.identity())));
 		}
 
 		/**

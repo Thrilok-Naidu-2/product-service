@@ -103,11 +103,7 @@ public class ProductGroups {
             this.value = value;
         }
 
-        static {
-            EnumMapping.CONSTANTS.put(OrderType.class,
-                    stream(OrderType.values()).collect(toMap(OrderType::value, Function.identity())));
-        }
-
+        
         /**
          * Map the string values of OrderType types to the enum.
          *
