@@ -9,11 +9,12 @@ import com.marksandspencer.dataextract.domain.response.ErrorResponse;
 import com.marksandspencer.dataextract.domain.response.OngoingResponse;
 import com.marksandspencer.dataextract.helper.ParallelDataExtractUtils;
 import org.apache.commons.lang3.NotImplementedException;
-import org.junit.Before;
-import org.junit.Test;
-import org.junit.runner.RunWith;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;
-import org.mockito.runners.MockitoJUnitRunner;
+import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.http.HttpStatus;
 
 import java.time.Instant;
@@ -22,10 +23,10 @@ import static com.marksandspencer.dataextract.domain.ExtractStatus.COMPLETED;
 import static com.marksandspencer.dataextract.domain.ExtractStatus.FAILED;
 import static com.marksandspencer.dataextract.domain.ExtractStatus.IN_PROGRESS;
 import static com.marksandspencer.dataextract.domain.ExtractStatus.STARTED;
-import static org.junit.Assert.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.mockito.Mockito.when;
 
-@RunWith(MockitoJUnitRunner.class)
+@ExtendWith(MockitoExtension.class)
 public class ResponseBuilderTest {
 
     private static final Instant CURRENT_TIME = Instant.parse("2017-06-19T10:20:30.456Z");
@@ -66,7 +67,7 @@ public class ResponseBuilderTest {
 
     private ResponseBuilder responseBuilder;
 
-    @Before
+    @BeforeEach
     public void setup() {
         responseBuilder = new ResponseBuilder(parallelDataExtractUtils, blobManagerJson, blobManagerZipped);
     }
@@ -108,11 +109,14 @@ public class ResponseBuilderTest {
         assertEquals(expectedResponse, result);
     }
 
-    @Test(expected = NotImplementedException.class)
+    @Test
     public void createResponseNotImplementedForFailedStatus() {
         final DataExtractStatus dataExtractStatus = new DataExtractStatus(EXTRACT_NAME, CURRENT_TIME, FAILED, EXTRACT_URL, CURRENT_TIME);
+        Throwable exception = Assertions.assertThrows(NotImplementedException.class, () -> {
+            responseBuilder.createResponse(dataExtractStatus, EXTRACT_TYPE);
+        } );
+        Assertions.assertEquals("There is no use case where we return response with FAILED status.", exception.getMessage());
 
-        responseBuilder.createResponse(dataExtractStatus, EXTRACT_TYPE);
     }
 
     @Test
@@ -152,11 +156,13 @@ public class ResponseBuilderTest {
         assertEquals(HTTP_CODE_CREATED, statusCode.value());
     }
 
-    @Test(expected = NotImplementedException.class)
+    @Test
     public void selectStatusCodeNotImplementedForFailedStatus() {
         when(dataExtractStatus.getExtractStatus()).thenReturn(FAILED);
-
-        responseBuilder.selectStatusCode(dataExtractStatus);
+        Throwable exception = Assertions.assertThrows(NotImplementedException.class, () -> {
+            responseBuilder.selectStatusCode(dataExtractStatus);
+        } );
+        Assertions.assertEquals("There is no use case where we return response with FAILED status.", exception.getMessage());
     }
 
 }
