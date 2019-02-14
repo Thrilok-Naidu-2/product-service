@@ -1,12 +1,8 @@
 package com.marksandspencer.extractor.repository;
 
-
-
-
 import com.marksandspencer.extractor.domain.persistence.DataIntegrityResult;
 import org.springframework.data.mongodb.repository.MongoRepository;
 import org.springframework.stereotype.Repository;
-
 
 /**
  * This class is the list of mongo queries that return DataIntegrityResult objects.
