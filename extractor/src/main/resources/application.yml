@@ -59,8 +59,8 @@ eventhub:
   eventHubName: es-eventhub
 
 mq:
-  host1: dev-eun-mqqm-es-pip-0001.northeurope.cloudapp.azure.com
-  host2: dev-eun-mqqm-es-pip-0002.northeurope.cloudapp.azure.com
+  host1: 10.105.116.25
+  host2: 10.105.116.26
   port: 9414
   queue: MS_AZ.SAP_REF_DATA_I022.ERQ
   queue-manager1: AZMQES01
@@ -151,8 +151,8 @@ kafka:
     group: stage_refdata_delta_event_product_group_1
 
 mq:
-  host1: dev-eun-mqqm-es-pip-0001.northeurope.cloudapp.azure.com
-  host2: dev-eun-mqqm-es-pip-0002.northeurope.cloudapp.azure.com
+  host1: 10.105.116.25
+  host2: 10.105.116.26
   queue-manager1: AZMQES01
   queue-manager2: AZMQES02
   port: 9414
@@ -188,8 +188,8 @@ kafka:
     group: dev_refdata_delta_event_product_group_1
 
 mq:
-  host1: dev-eun-mqqm-es-pip-0001.northeurope.cloudapp.azure.com
-  host2: dev-eun-mqqm-es-pip-0002.northeurope.cloudapp.azure.com
+  host1: 10.105.116.25
+  host2: 10.105.116.26
   queue-manager1: AZMQES01
   queue-manager2: AZMQES02
   port: 9414

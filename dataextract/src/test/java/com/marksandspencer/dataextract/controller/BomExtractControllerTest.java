@@ -10,7 +10,7 @@ public class BomExtractControllerTest extends AbstractExtractControllerTest {
     private static final String BOM_PRODUCTS_DATAEXTRACT_PATH = "/api/products/v1/dataextract/bom";
 
     @InjectMocks
-    private BomExtractController bomExtractController;
+    private ProductExtractController bomExtractController;
 
     @Override
     protected AbstractExtractController getController() {

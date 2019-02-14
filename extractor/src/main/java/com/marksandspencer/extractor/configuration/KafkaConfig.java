@@ -80,7 +80,6 @@ public class KafkaConfig {
         return new DefaultKafkaConsumerFactory(consumerConfigs(referenceDataDeltaEventGroupId, "latest"));
     }
 
-    @Bean
     public Map<String, Object> consumerConfigs(String groupId, String autoOffsetReset) {
         final Map<String, Object> propsMap = new HashMap<>();
         propsMap.put(ConsumerConfig.BOOTSTRAP_SERVERS_CONFIG, bootstrapServers);
@@ -114,5 +113,4 @@ public class KafkaConfig {
     public KafkaMessageSender kafkaMessageSender() {
         return new KafkaMessageSender(new KafkaProducer<>(producerConfigs()));
     }
-
 }
