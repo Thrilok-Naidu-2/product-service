@@ -23,6 +23,7 @@ public enum BomUnitQuantityEnum implements EnumCustomConvertable {
 	BomUnitQuantityEnum(final String value) {
 		this.value = value;
 	}
+
 	/**
 	 * Map the string values of BomUnitQuantity types to the enum.
 	 *

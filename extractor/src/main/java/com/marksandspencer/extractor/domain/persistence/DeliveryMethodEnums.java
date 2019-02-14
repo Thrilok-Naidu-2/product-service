@@ -12,7 +12,7 @@ public class DeliveryMethodEnums {
 
 	public static final String NOT_DEFINED = "NotDefined";
 
-	public enum DeliveryType implements EnumCustomConvertable  {
+	public enum DeliveryType implements EnumCustomConvertable {
 		AMBIENT("Ambient"),
 		REPLENISHMENT2("Replenishment2"),
 		COLDCHAIN("ColdChain"),
@@ -34,6 +34,7 @@ public class DeliveryMethodEnums {
 		DeliveryType(final String value) {
 			this.value = value;
 		}
+
 		/**
 		 * Map the string values of TextDescType types to the enum.
 		 *
@@ -56,7 +57,6 @@ public class DeliveryMethodEnums {
 			return value;
 		}
 	}
-
 
 
 	public enum FutureDeliveryType implements EnumCustomConvertable {

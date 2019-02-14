@@ -14,7 +14,7 @@ import static com.marksandspencer.utils.enumconverters.EnumMapping.putEnumValues
 public class ProductEnumMapping implements EnumMapping {
 
 
-	public void initializeEnumValues(){
+	public void initializeEnumValues() {
 
 		putEnumValues(ProductEnums.TextDescType.values());
 
