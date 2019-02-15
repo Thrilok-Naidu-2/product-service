@@ -40,7 +40,7 @@ public class StatusEventDeletedProductHandlerTest {
     @Test
     public void shouldNotSaveDeletedProduct() throws Exception {
         when(statusEventParser.parseEventToStatusEventEntity(productStatusEvent)).thenReturn(defaultStatusEvent);
-        when(statusEventDeletedProductRepository.exists(any(String.class))).thenReturn(true);
+        when(statusEventDeletedProductRepository.existsById(any(String.class))).thenReturn(true);
         deletedProductHandler.processEvent(productStatusEvent);
         verify(statusEventDeletedProductRepository, times(0)).save(any(StatusEventEntityDeletedProduct.class));
     }
@@ -48,7 +48,7 @@ public class StatusEventDeletedProductHandlerTest {
     @Test
     public void shouldSaveDeletedProductAndDeleteFromStatusEventEntity() throws Exception {
         when(statusEventParser.parseEventToStatusEventEntity(productStatusEvent)).thenReturn(defaultStatusEvent);
-        when(statusEventDeletedProductRepository.exists(any(String.class))).thenReturn(false);
+        when(statusEventDeletedProductRepository.existsById(any(String.class))).thenReturn(false);
         deletedProductHandler.processEvent(productStatusEvent);
         verify(statusEventDeletedProductRepository, times(1)).save(any(StatusEventEntityDeletedProduct.class));
         verify(statusEventRepository, times(1)).deleteByProductId(defaultStatusEvent.getProductId());

@@ -1,12 +1,15 @@
 product:
   apiKey: DummyKey
   endpoint: http://localhost
-security:
-  user.name: mfs
-  ignored: /metrics
-  azureConn: false
-spring.profiles.include: 'credentials'
 spring:
+  main:
+    allow-bean-definition-overriding: true
+  security:
+    user:
+      name: mfs
+      roles: USER
+  profiles:
+    include: credentials
   data:
     mongodb:
       host: localhost:27017
@@ -14,7 +17,7 @@ spring:
       collectionName: StatusEventEntity
       deletedProductCollectionName: StatusEventEntityDeletedProduct_v1
       maxConnectionIdleTimeInMs: 1740000
-# Setting our own beans for what Error Controller to use so we don't want the autoconfig to run
+  # Setting our own beans for what Error Controller to use so we don't want the autoconfig to run
   autoconfigure:
     exclude: com.marksandspencer.logging.LoggingAutoConfiguration
   aop:
@@ -36,6 +39,29 @@ kafka:
   handler:
     baseProductUrl: product-service-local.dev.platform.mnscorp.net
 
+management:
+  endpoint:
+    prometheus:
+      enabled: true
+  endpoints:
+    enabled-by-default: true
+    #Don’t need to explicitly exclude exposure for JMX here as ‘enabled-by-default‘ is set to false. It disables all endpoints entirely from the application context,
+    #we have enabled only prometheus which is not applicable for JMX. But kept the configuration to show possible config options.
+    #For more info ref: https://docs.spring.io/spring-boot/docs/current/reference/htmlsingle/#production-ready-endpoints-enabling-endpoints
+    jmx:
+      exposure:
+        exclude: '*'
+    web:
+      base-path: /
+      path-mapping:
+        prometheus: metrics
+      #prometheus exposure need to be set explicitly as its not exposed over the web by default even though the endpoint is enabled. Ref link above for more more info.
+      exposure:
+        include: prometheus
+
+security:
+  azureConn: false
+
 server:
   port: 8080
 
@@ -44,20 +70,24 @@ spring:
   profiles: acceptanceTest
   data:
     mongodb:
-      host: localhost
-      port: 27077
-  artemis:
-    mode: embedded
-  mongodb:
-    embedded:
-      features: ONLY_WITH_SSL,sync_delay,no_http_interface_arg
-      version: 3.6.4
+      host: dev-es-azure-eun-0002-o2trl.azure.mongodb.net
+      port: 27017
+      username: botman
+      database: stage-es-0001
+      authentication-database: admin
+      collectionName: StatusEventEntity_v4
+      deletedProductCollectionName: StatusEventEntityDeletedProduct_v1
+      replicaset: dev-es-azure-eun-0002-shard-0
+
+security:
+  azureConn: true
 ---
 spring:
   profiles: stage
   data:
     mongodb:
-      host: dev-es-azure-eun-0002-shard-00-00-o2trl.azure.mongodb.net:27017,dev-es-azure-eun-0002-shard-00-01-o2trl.azure.mongodb.net:27017,dev-es-azure-eun-0002-shard-00-02-o2trl.azure.mongodb.net:27017
+      host: dev-es-azure-eun-0002-o2trl.azure.mongodb.net
+      port: 27017
       username: botman
       database: stage-es-0001
       authentication-database: admin
@@ -72,7 +102,7 @@ kafka:
   bootstrap-server: dev-eun-kafka-pip-0001.northeurope.cloudapp.azure.com:9092, dev-eun-kafka-pip-0002.northeurope.cloudapp.azure.com:9092, dev-eun-kafka-pip-0003.northeurope.cloudapp.azure.com:9092
   timeout: 10000
   topic: ProductStatusEvent_1
-  group: stage_product_extractor_status_event_4
+  group: stage_product_extractor_status_event_Test_Boot
   concurrency: 2
   handler:
     baseProductUrl: product-service-stage.dev.platform.mnscorp.net
@@ -100,7 +130,7 @@ kafka:
   group: dev_product_extractor_status_event_5
   concurrency: 2
   handler:
-     baseProductUrl: product-service.dev.platform.mnscorp.net
+    baseProductUrl: product-service.dev.platform.mnscorp.net
 
 ---
 spring:
