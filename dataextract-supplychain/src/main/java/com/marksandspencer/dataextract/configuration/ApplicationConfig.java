@@ -1,6 +1,5 @@
 package com.marksandspencer.dataextract.configuration;
 
-
 import com.mongodb.MongoClient;
 import com.mongodb.MongoClientOptions;
 import com.mongodb.MongoClientURI;
@@ -11,11 +10,23 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.actuate.endpoint.PublicMetrics;
 import org.springframework.boot.web.servlet.ServletRegistrationBean;
 import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.ComponentScan;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Profile;
+import org.springframework.data.mongodb.MongoDbFactory;
+import org.springframework.data.mongodb.core.MongoTemplate;
+import org.springframework.data.mongodb.core.convert.CustomConversions;
+import org.springframework.data.mongodb.core.convert.DefaultDbRefResolver;
+import org.springframework.data.mongodb.core.convert.MappingMongoConverter;
+import org.springframework.data.mongodb.core.mapping.MongoMappingContext;
 
+import com.marksandspencer.utils.enumconverters.EnumConverterFactory;
+import com.marksandspencer.utils.enumconverters.EnumToStringConverter;
+
+import java.util.Arrays;
 import java.util.Collection;
 
+@ComponentScan(value = {"com.marksandspencer.utils.enumconverters"})
 @Configuration
 public class ApplicationConfig {
 
@@ -28,6 +39,9 @@ public class ApplicationConfig {
     @Value("${spring.data.mongodb.maxConnectionIdleTimeInMs}")
     private String maxConnectionIdleTimeInMs;
 
+    @Value("${security.azureConn:false}")
+    private boolean azureConn;
+
     public String getCollectionName() {
         return collectionName;
     }
@@ -38,30 +52,40 @@ public class ApplicationConfig {
 
     @Bean
     @Profile("!test")
-    public MongoClientURI mongoClientURI(final DatabaseConfig databaseConfig, final SecurityConfig securityConfig) {
-        if (securityConfig.getAzureConn()) {
-            return new MongoClientURI(databaseConfig.getUri(), MongoClientOptions.builder().sslEnabled(true).maxConnectionIdleTime(Integer.parseInt(maxConnectionIdleTimeInMs)));
-        } else {
-            return new MongoClientURI(databaseConfig.getUri(), MongoClientOptions.builder().sslEnabled(false).maxConnectionIdleTime(Integer.parseInt(maxConnectionIdleTimeInMs)));
-        }
+    public MongoClientURI mongoClientUri(final DatabaseConfig databaseConfig) {
+        return new MongoClientURI(databaseConfig.getUri(),
+                MongoClientOptions
+                        .builder()
+                        .sslEnabled(azureConn)
+                        .maxConnectionIdleTime(Integer.parseInt(maxConnectionIdleTimeInMs)));
     }
 
     @Bean
     @Profile("!test")
-    public MongoClient mongoClient(final DatabaseConfig databaseConfig, final SecurityConfig securityConfig) {
-        return new MongoClient(mongoClientURI(databaseConfig, securityConfig));
+    public MongoClient mongoClient(final DatabaseConfig databaseConfig) {
+        return new MongoClient(mongoClientUri(databaseConfig));
     }
 
     @Bean
     @Profile("test")
-    public MongoClientOptions mongoClientOptions(final SecurityConfig securityConfig) {
-        if (securityConfig.getAzureConn()) {
-            return MongoClientOptions.builder().sslEnabled(true).maxConnectionIdleTime(Integer.parseInt(maxConnectionIdleTimeInMs)).build();
-        } else {
-            return MongoClientOptions.builder().sslEnabled(false).maxConnectionIdleTime(Integer.parseInt(maxConnectionIdleTimeInMs)).build();
-        }
-
+    public MongoClientOptions mongoClientOptions() {
+        return MongoClientOptions
+                .builder()
+                .sslEnabled(azureConn)
+                .maxConnectionIdleTime(Integer.parseInt(maxConnectionIdleTimeInMs))
+                .build();
     }
+
+    @Bean
+    public MongoTemplate mongoTemplate(MongoDbFactory mongoDbFactory, MongoMappingContext context,
+                                       EnumToStringConverter enumToStringConverter , EnumConverterFactory enumConverterFactory) {
+        MappingMongoConverter mappingMongoConverter = new MappingMongoConverter(new DefaultDbRefResolver(mongoDbFactory), context);
+        mappingMongoConverter.setCustomConversions(new CustomConversions(Arrays.asList(enumToStringConverter, enumConverterFactory)));
+        MongoTemplate mongoTemplate = new MongoTemplate(mongoDbFactory, mappingMongoConverter);
+        mappingMongoConverter.afterPropertiesSet();
+        return mongoTemplate;
+    }
+
 
     @Bean
     SpringBootMetricsCollector springBootMetricsCollector(final Collection<PublicMetrics> publicMetrics) {

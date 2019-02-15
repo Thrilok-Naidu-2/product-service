@@ -4,13 +4,17 @@ package com.marksandspencer.extractor.domain.enums;
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonValue;
+import com.marksandspencer.utils.enumconverters.EnumCustomConvertable;
+import com.marksandspencer.utils.enumconverters.EnumMapping;
 import com.marksandspencer.utils.logging.LoggingConstants;
 
-import java.util.HashMap;
-import java.util.Map;
+import java.util.function.Function;
+
+import static java.util.Arrays.stream;
+import static java.util.stream.Collectors.toMap;
 
 @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
-public enum ProductCategory {
+public enum ProductCategory implements EnumCustomConvertable {
 	SINGLE_ART("SingleArticle"),
 	SALES_SET("SalesSet"),
 	VARIANT_ART("VariantArticle"),
@@ -18,16 +22,14 @@ public enum ProductCategory {
 
 	private String value;
 
-	private static final Map<String, ProductCategory> CONSTANTS = new HashMap<String, ProductCategory>(4);
-
-	static {
-		for (ProductCategory c : values()) {
-			CONSTANTS.put(c.value, c);
-		}
-	}
 
 	ProductCategory(final String value) {
 		this.value = value;
+	}
+
+	static {
+		EnumMapping.CONSTANTS.put(ProductCategory.class,
+				stream(ProductCategory.values()).collect(toMap(ProductCategory::value, Function.identity())));
 	}
 
 	/**
@@ -39,13 +41,9 @@ public enum ProductCategory {
 	 */
 	@JsonCreator
 	public static ProductCategory fromValue(final String value) {
-		final ProductCategory constant = CONSTANTS.get(value);
-		if (constant == null) {
-			throw new IllegalArgumentException(value);
-		} else {
-			return constant;
-		}
+		return EnumMapping.getEnum(ProductCategory.class, value);
 	}
+
 
 	@JsonValue
 	public String value() {

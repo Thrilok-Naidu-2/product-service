@@ -32,6 +32,9 @@ public class DatabaseConfig {
 	@Value("${spring.data.mongodb.replicaset:}")
 	private String replicaSet;
 
+	@Value("${spring.data.mongodb.customClusterUrl:#{null}}")
+	private String clusterUrl;
+
 	private String uri;
 
 	@PostConstruct
@@ -89,6 +92,14 @@ public class DatabaseConfig {
 
 	public void setReplicaSet(final String replicaSet) {
 		this.replicaSet = replicaSet;
+	}
+
+	public String getClusterUrl() {
+		return clusterUrl;
+	}
+
+	public void setClusterUrl(String clusterUrl) {
+		this.clusterUrl = clusterUrl;
 	}
 }
 

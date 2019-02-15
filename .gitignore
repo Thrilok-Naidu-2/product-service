@@ -35,6 +35,8 @@ npm-debug.log
 dataextract-supplychain/gradle.properties
 /dataextract-supplychain/src/main/resources/application-credentials.yml
 
+/gradle.properties
+/aml/output/auth-header.txt
 
 /webservice/node_modules
 /webservice/deref.js
