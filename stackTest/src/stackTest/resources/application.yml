@@ -31,7 +31,7 @@ spring:
       username: botman
       database: dev-es-0001
       authentication-database: admin
-      collectionName: Product_09
+      collectionName: Product_EnumConversion
       replicaset: dev-es-azure-eun-0001-shard-0
       port: 27017
 product:
@@ -48,7 +48,7 @@ spring:
       username: botman
       database: stage-es-0001
       authentication-database: admin
-      collectionName: Product_08
+      collectionName: Product_11
       replicaset: dev-es-azure-eun-0002-shard-0
       port: 27017
 product:
