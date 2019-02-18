@@ -34,7 +34,7 @@ configurations {
 
 dependencies {
 
-    stackTestCompile "org.apache.httpcomponents:httpclient:4.3.6"
+    stackTestCompile "org.apache.httpcomponents:httpclient:4.5.2"
     stackTestCompile "org.junit.jupiter:junit-jupiter-engine:5.2.0"
     stackTestCompile "org.junit.platform:junit-platform-launcher:1.2.0"
     stackTestCompile "org.junit.vintage:junit-vintage-engine:5.2.0"
@@ -45,19 +45,11 @@ dependencies {
     stackTestCompile "io.rest-assured:json-schema-validator:${restAssuredVersion}"
     stackTestCompile "org.springframework:spring-jms:4.3.8.RELEASE"
     stackTestCompile "javax.jms:jms-api:1.1-rev-1"
-   
     stackTestCompile "com.ibm:com.ibm.mq"
     stackTestCompile "com.ibm:com.ibm.mqjms"
     stackTestCompile "com.ibm:com.ibm.mq.jmqi"
     stackTestCompile "com.ibm:com.ibm.mq.headers"
 
-    stackTestPacksCompile "org.springframework.boot:spring-boot-starter-data-mongodb:${springBootVersion}"
-    stackTestPacksCompile "org.springframework:spring-jms:4.3.8.RELEASE"
-    stackTestPacksCompile "javax.jms:jms-api:1.1-rev-1"
-    stackTestPacksCompile "com.ibm:com.ibm.mqjms"
-    stackTestPacksCompile "com.ibm:com.ibm.mq"
-    stackTestPacksCompile "com.ibm:com.ibm.mq.jmqi"
-    stackTestPacksCompile "com.ibm:com.ibm.mq.headers"
 
 }
 

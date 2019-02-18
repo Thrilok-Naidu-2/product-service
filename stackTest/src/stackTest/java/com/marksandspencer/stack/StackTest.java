@@ -12,7 +12,7 @@ import com.mongodb.BasicDBObject;
 import org.apache.http.HttpResponse;
 import org.apache.http.auth.AuthenticationException;
 import org.json.JSONException;
-import org.junit.jupiter.api.AfterAll;
+import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.TestInstance;
@@ -132,7 +132,7 @@ public class StackTest {
         baseApiPath = applicationConfig.getEndpoint() + PATH_BASE;
     }
 
-    @AfterAll
+    @AfterEach
     public void tearDown() {
         productRepository.deleteById(expectedId);
     }
