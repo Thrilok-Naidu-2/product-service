@@ -40,4 +40,4 @@
 * trigger build pipeline
 * trigger test pipeline
 * Trigger new build for stacktest
-* Trigger new build for stacktest
+

@@ -45,6 +45,21 @@ bootJar {
     enabled = false
 }
 
+test {
+    useJUnitPlatform()
+}
+
+acceptanceTest {
+    useJUnitPlatform()
+}
+
+integrationTest {
+    useJUnitPlatform()
+}
+
+
+
+
 
 
 
