@@ -394,8 +394,6 @@ public class ProductFactory {
 		version.setGrossWeight("5.00");
 		version.setUnitNetWeight(55);
 		version.setDrainedWeight(33);
-		version.setRepStartDate(LocalDate.parse("2033-09-27"));
-		version.setRepEndDate(LocalDate.parse("2099-09-27"));
 		version.setUnitsOfWeight("KGM");
 		version.setVolume("73728000.00");
 		version.setUnitsOfVolume(UNITS_OF_VOLUME);
@@ -404,59 +402,6 @@ public class ProductFactory {
 		comparativePricing.setValue(Double.valueOf(33));
 		version.setComparativePricing(comparativePricing);
 		return version;
-	}
-
-	public static List<Version> getMultipleVersion() {
-		final Version.Barcodes barcodes = new Version.Barcodes();
-		List<Version> versions = new ArrayList<Version>();
-		barcodes.setUpc(Arrays.asList("06478639"));
-		barcodes.setEan13(Arrays.asList("4445615533451"));
-		barcodes.setEan8(Arrays.asList("12345678"));
-		barcodes.setShortCode(Arrays.asList("123"));
-
-		Version version = new Version();
-		version.setBarcodes(barcodes);
-		version.setDepth("360.00");
-		version.setHeight("220.00");
-		version.setWidth("640.00");
-		version.setUnitsOfDimension("mm");
-		version.setGrossWeight("5.00");
-		version.setUnitNetWeight(55);
-		version.setDrainedWeight(33);
-		version.setRepStartDate(LocalDate.parse("2033-09-27"));
-		version.setRepEndDate(LocalDate.parse("2099-09-27"));
-		version.setVersion(Integer.parseInt("20330927"));
-		version.setUnitsOfWeight("KGM");
-		version.setVolume("73728000.00");
-		version.setUnitsOfVolume(UNITS_OF_VOLUME);
-		Version.ComparativePricing comparativePricing = new Version.ComparativePricing();
-		comparativePricing.setUnitsOfComparison("MMQ");
-		comparativePricing.setValue(Double.valueOf(33));
-		version.setComparativePricing(comparativePricing);
-
-		versions.add(version);
-
-		version = new Version();
-		version.setBarcodes(barcodes);
-		version.setVersion(1);
-		version.setDepth("360.00");
-		version.setHeight("220.00");
-		version.setWidth("640.00");
-		version.setUnitsOfDimension("mm");
-		version.setGrossWeight("5.00");
-		version.setUnitNetWeight(57);
-		version.setDrainedWeight(37);
-		version.setRepStartDate(LocalDate.parse("2034-09-27"));
-		version.setRepEndDate(LocalDate.parse("2099-09-27"));
-		version.setUnitsOfWeight("KGM");
-		version.setVolume("73728000.00");
-		version.setUnitsOfVolume(UNITS_OF_VOLUME);
-		comparativePricing = new Version.ComparativePricing();
-		comparativePricing.setUnitsOfComparison("MMQ");
-		comparativePricing.setValue(Double.valueOf(33));
-		version.setComparativePricing(comparativePricing);
-		versions.add(version);
-		return versions;
 	}
 
 	private static void setProductTax(Product product) {

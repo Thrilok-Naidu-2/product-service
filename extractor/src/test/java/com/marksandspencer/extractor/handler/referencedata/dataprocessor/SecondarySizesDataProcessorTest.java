@@ -3,8 +3,8 @@ package com.marksandspencer.extractor.handler.referencedata.dataprocessor;
 import com.marksandspencer.extractor.cache.ReferenceDataCache;
 import com.marksandspencer.extractor.cache.SecondarySizeCache;
 import com.marksandspencer.extractor.domain.persistence.referencedata.SecondarySizeCategory;
-import com.marksandspencer.extractor.handler.referencedata.delta.ReferenceDataDeltaUpdater;
-import com.marksandspencer.extractor.handler.referencedata.delta.SecondarySizesDeltaUpdater;
+import com.marksandspencer.extractor.handler.referencedata.delta.processor.ReferenceDataDeltaProcessor;
+import com.marksandspencer.extractor.handler.referencedata.delta.processor.SecondarySizesDeltaProcessor;
 import com.marksandspencer.extractor.handler.referencedata.update.ReferenceDataUpdater;
 import com.marksandspencer.extractor.handler.referencedata.update.SecondarySizesUpdater;
 import com.marksandspencer.extractor.parser.referencedata.ReferenceDataParser;
@@ -29,7 +29,7 @@ public class SecondarySizesDataProcessorTest extends AbstractReferenceDataProces
 	private SecondarySizeCache cache;
 
 	@Mock
-	private SecondarySizesDeltaUpdater deltaUpdater;
+	private SecondarySizesDeltaProcessor deltaProcessor;
 
 	@InjectMocks
 	private SecondarySizesDataProcessor processor;
@@ -60,8 +60,8 @@ public class SecondarySizesDataProcessorTest extends AbstractReferenceDataProces
 	}
 
 	@Override
-	protected ReferenceDataDeltaUpdater<SecondarySizeCategory> deltaUpdater() {
-		return deltaUpdater;
+	protected ReferenceDataDeltaProcessor<SecondarySizeCategory> deltaProcessor() {
+		return deltaProcessor;
 	}
 
 }

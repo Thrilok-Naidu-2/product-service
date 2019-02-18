@@ -1,7 +1,6 @@
 package com.marksandspencer.extractor.configuration;
 
 import com.marksandspencer.extractor.kafka.KafkaMessageSender;
-import com.marksandspencer.extractor.kafka.Listener;
 import org.apache.kafka.clients.consumer.ConsumerConfig;
 import org.apache.kafka.clients.producer.KafkaProducer;
 import org.apache.kafka.clients.producer.ProducerConfig;
@@ -15,12 +14,14 @@ import org.springframework.kafka.config.ConcurrentKafkaListenerContainerFactory;
 import org.springframework.kafka.config.KafkaListenerContainerFactory;
 import org.springframework.kafka.core.ConsumerFactory;
 import org.springframework.kafka.core.DefaultKafkaConsumerFactory;
-import org.springframework.kafka.listener.AbstractMessageListenerContainer;
 import org.springframework.kafka.listener.ConcurrentMessageListenerContainer;
 import org.springframework.kafka.support.serializer.JsonSerializer;
 
 import java.util.HashMap;
 import java.util.Map;
+
+import static org.springframework.kafka.listener.ContainerProperties.AckMode.MANUAL_IMMEDIATE;
+
 
 @Configuration
 @EnableKafka
@@ -48,7 +49,7 @@ public class KafkaConfig {
         factory.setConsumerFactory(consumerFactory());
         factory.setConcurrency(concurrency);
         factory.getContainerProperties().setPollTimeout(10000);
-        factory.getContainerProperties().setAckMode(AbstractMessageListenerContainer.AckMode.MANUAL_IMMEDIATE);
+        factory.getContainerProperties().setAckMode(MANUAL_IMMEDIATE);
         factory.getContainerProperties().setSyncCommits(true);
         return factory;
     }
@@ -67,13 +68,12 @@ public class KafkaConfig {
         propsMap.put(ConsumerConfig.GROUP_ID_CONFIG, groupId);
         propsMap.put(ConsumerConfig.AUTO_OFFSET_RESET_CONFIG, "earliest");
         propsMap.put(ConsumerConfig.ENABLE_AUTO_COMMIT_CONFIG, false);
+        propsMap.put(ConsumerConfig.HEARTBEAT_INTERVAL_MS_CONFIG, 10000);
+        propsMap.put(ConsumerConfig.MAX_POLL_RECORDS_CONFIG, 10);
+        propsMap.put(ConsumerConfig.SESSION_TIMEOUT_MS_CONFIG, 30000);
         return propsMap;
     }
 
-    @Bean
-    public Listener listener() {
-        return new Listener();
-    }
 
     /* Producer Config */
     @Bean

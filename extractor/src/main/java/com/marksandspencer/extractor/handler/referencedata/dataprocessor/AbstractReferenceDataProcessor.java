@@ -2,7 +2,7 @@ package com.marksandspencer.extractor.handler.referencedata.dataprocessor;
 
 import com.marksandspencer.extractor.cache.ReferenceDataCache;
 import com.marksandspencer.extractor.domain.mq.I0022Message;
-import com.marksandspencer.extractor.handler.referencedata.delta.ReferenceDataDeltaUpdater;
+import com.marksandspencer.extractor.handler.referencedata.delta.processor.ReferenceDataDeltaProcessor;
 import com.marksandspencer.extractor.handler.referencedata.update.ReferenceDataUpdater;
 import com.marksandspencer.extractor.parser.referencedata.ReferenceDataParser;
 import org.slf4j.Logger;
@@ -25,14 +25,14 @@ public abstract class AbstractReferenceDataProcessor<T> implements ReferenceData
 
 	private final ReferenceDataCache cache;
 
-	private final ReferenceDataDeltaUpdater<T> deltaUpdater;
+	private final ReferenceDataDeltaProcessor<T> deltaProcessor;
 
-	public AbstractReferenceDataProcessor(final MongoRepository<T, String> repository, final ReferenceDataParser<T> parser, final ReferenceDataUpdater updater, final ReferenceDataCache cache, final ReferenceDataDeltaUpdater<T> deltaUpdater) {
+	public AbstractReferenceDataProcessor(final MongoRepository<T, String> repository, final ReferenceDataParser<T> parser, final ReferenceDataUpdater updater, final ReferenceDataCache cache, final ReferenceDataDeltaProcessor<T> deltaProcessor) {
 		this.repository = repository;
 		this.parser = parser;
 		this.updater = updater;
 		this.cache = cache;
-		this.deltaUpdater = deltaUpdater;
+		this.deltaProcessor = deltaProcessor;
 	}
 
 	@Override
@@ -49,11 +49,10 @@ public abstract class AbstractReferenceDataProcessor<T> implements ReferenceData
 		//The cache should be refresh after the new reference data is saved.
 		cache.refresh();
 
-		//Bulk update should be started after cache refresh finished to avoid data inconsistency due to race conditions.
-		updateDelta(currentReferenceData, newReferenceData);
+		processDelta(currentReferenceData, newReferenceData);
 	}
 
-	private void updateDelta(final List<T> currentReferenceData, List<T> newReferenceData) {
+	private void processDelta(final List<T> currentReferenceData, List<T> newReferenceData) {
 		if (isEmpty(currentReferenceData)) {
 			// We do not calculate and update delta for initial loads.
 			// This is to avoid the situation of bulk update of all products at initial load, because it would be very expensive.
@@ -68,7 +67,7 @@ public abstract class AbstractReferenceDataProcessor<T> implements ReferenceData
 			return;
 		}
 
-		deltaUpdater.updateDelta(currentReferenceData, newReferenceData);
+		deltaProcessor.processDelta(currentReferenceData, newReferenceData);
 	}
 
 }

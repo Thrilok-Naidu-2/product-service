@@ -7,26 +7,26 @@ import com.marksandspencer.dataextract.domain.response.CompletedResponse;
 import com.marksandspencer.dataextract.domain.response.DataExtractResponse;
 import com.marksandspencer.dataextract.domain.response.ErrorResponse;
 import com.marksandspencer.dataextract.domain.response.OngoingResponse;
-import com.marksandspencer.dataextract.helper.ExtractTimeUtils;
+import com.marksandspencer.dataextract.helper.ParallelDataExtractUtils;
 import org.apache.commons.lang3.NotImplementedException;
-import org.junit.Before;
-import org.junit.Test;
-import org.junit.runner.RunWith;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;
-import org.mockito.runners.MockitoJUnitRunner;
+import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.http.HttpStatus;
 
 import java.time.Instant;
 
-import static com.marksandspencer.dataextract.configuration.Constant.EXTRACT_NAME;
 import static com.marksandspencer.dataextract.domain.ExtractStatus.COMPLETED;
 import static com.marksandspencer.dataextract.domain.ExtractStatus.FAILED;
 import static com.marksandspencer.dataextract.domain.ExtractStatus.IN_PROGRESS;
 import static com.marksandspencer.dataextract.domain.ExtractStatus.STARTED;
-import static org.junit.Assert.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.mockito.Mockito.when;
 
-@RunWith(MockitoJUnitRunner.class)
+@ExtendWith(MockitoExtension.class)
 public class ResponseBuilderTest {
 
     private static final Instant CURRENT_TIME = Instant.parse("2017-06-19T10:20:30.456Z");
@@ -35,7 +35,11 @@ public class ResponseBuilderTest {
 
     private static final Instant CREATED_AT = Instant.parse("2017-06-19T12:20:30.456Z");
 
-    private static final Instant EXPIRES_AT = Instant.parse("2017-06-19T13:20:30.456Z");
+    private static final Instant EXPIRES_AT = Instant.parse("2017-06-20T04:20:30.456Z");
+
+    private static final String EXTRACT_NAME = "anyExtractName";
+
+    private static final String EXTRACT_URL = "/api/product/v1/dataextract";
 
     private static final String SAS_TEST_URL = "https://sastesturl";
 
@@ -50,20 +54,22 @@ public class ResponseBuilderTest {
     @Mock
 	DataExtractStatus dataExtractStatus;
 
-    @Mock
-    private ExtractTimeUtils extractTimeUtils;
-
     @Mock(name = "blobManagerJson")
     private BlobManager blobManagerJson;
 
     @Mock(name = "blobManagerZipped")
     private BlobManager blobManagerZipped;
 
+    @Mock(name = "parallelDataExtractUtils")
+    private ParallelDataExtractUtils parallelDataExtractUtils;
+
+    private static final String EXTRACT_TYPE = "SupplyChain";
+
     private ResponseBuilder responseBuilder;
 
-    @Before
+    @BeforeEach
     public void setup() {
-        responseBuilder = new ResponseBuilder(extractTimeUtils, blobManagerJson, blobManagerZipped);
+        responseBuilder = new ResponseBuilder(parallelDataExtractUtils, blobManagerJson, blobManagerZipped);
     }
 
     @Test
@@ -77,13 +83,13 @@ public class ResponseBuilderTest {
     }
 
     private void testOngoingResponseCreation(final ExtractStatus extractStatus) {
-        final DataExtractStatus dataExtractStatus = new DataExtractStatus(EXTRACT_NAME, CURRENT_TIME, extractStatus);
+        final DataExtractStatus dataExtractStatus = new DataExtractStatus(EXTRACT_NAME, CURRENT_TIME, extractStatus, EXTRACT_URL, CURRENT_TIME);
 
-        when(extractTimeUtils.getExpectedTime(CURRENT_TIME)).thenReturn(EXPECTED_AT);
+        when(parallelDataExtractUtils.getEstimatedTimeToCreateInSec(EXTRACT_TYPE)).thenReturn(3600);
         when(blobManagerJson.getSharedAccessSignatureUriWithPolicy()).thenReturn(SAS_TEST_URL);
         when(blobManagerZipped.getSharedAccessSignatureUriWithPolicy()).thenReturn(SAS_ZIPPED_TEST_URL);
 
-        final DataExtractResponse result = responseBuilder.createResponse(dataExtractStatus);
+        final DataExtractResponse result = responseBuilder.createResponse(dataExtractStatus, EXTRACT_TYPE);
 
         final OngoingResponse expectedResponse = new OngoingResponse(extractStatus, SAS_TEST_URL, SAS_ZIPPED_TEST_URL, CURRENT_TIME, EXPECTED_AT);
         assertEquals(expectedResponse, result);
@@ -91,23 +97,26 @@ public class ResponseBuilderTest {
 
     @Test
     public void createCompletedResponse() {
-        final DataExtractStatus dataExtractStatus = new DataExtractStatus(EXTRACT_NAME, CREATED_AT, COMPLETED);
+        final DataExtractStatus dataExtractStatus = new DataExtractStatus(EXTRACT_NAME, CREATED_AT, COMPLETED, EXTRACT_URL, CURRENT_TIME);
 
-        when(extractTimeUtils.getExpiryTime(CREATED_AT)).thenReturn(EXPIRES_AT);
+        when(parallelDataExtractUtils.getExtractInterval(EXTRACT_TYPE)).thenReturn(16);
         when(blobManagerJson.getSharedAccessSignatureUriWithPolicy()).thenReturn(SAS_TEST_URL);
         when(blobManagerZipped.getSharedAccessSignatureUriWithPolicy()).thenReturn(SAS_ZIPPED_TEST_URL);
 
-        final DataExtractResponse result = responseBuilder.createResponse(dataExtractStatus);
+        final DataExtractResponse result = responseBuilder.createResponse(dataExtractStatus, EXTRACT_TYPE);
 
         final CompletedResponse expectedResponse = new CompletedResponse(COMPLETED, SAS_TEST_URL, SAS_ZIPPED_TEST_URL, CREATED_AT, EXPIRES_AT);
         assertEquals(expectedResponse, result);
     }
 
-    @Test(expected = NotImplementedException.class)
+    @Test
     public void createResponseNotImplementedForFailedStatus() {
-        final DataExtractStatus dataExtractStatus = new DataExtractStatus(EXTRACT_NAME, CURRENT_TIME, FAILED);
+        final DataExtractStatus dataExtractStatus = new DataExtractStatus(EXTRACT_NAME, CURRENT_TIME, FAILED, EXTRACT_URL, CURRENT_TIME);
+        Throwable exception = Assertions.assertThrows(NotImplementedException.class, () -> {
+            responseBuilder.createResponse(dataExtractStatus, EXTRACT_TYPE);
+        } );
+        Assertions.assertEquals("There is no use case where we return response with FAILED status.", exception.getMessage());
 
-        responseBuilder.createResponse(dataExtractStatus);
     }
 
     @Test
@@ -147,11 +156,13 @@ public class ResponseBuilderTest {
         assertEquals(HTTP_CODE_CREATED, statusCode.value());
     }
 
-    @Test(expected = NotImplementedException.class)
+    @Test
     public void selectStatusCodeNotImplementedForFailedStatus() {
         when(dataExtractStatus.getExtractStatus()).thenReturn(FAILED);
-
-        responseBuilder.selectStatusCode(dataExtractStatus);
+        Throwable exception = Assertions.assertThrows(NotImplementedException.class, () -> {
+            responseBuilder.selectStatusCode(dataExtractStatus);
+        } );
+        Assertions.assertEquals("There is no use case where we return response with FAILED status.", exception.getMessage());
     }
 
 }

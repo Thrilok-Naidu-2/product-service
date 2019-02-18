@@ -4,6 +4,7 @@
     "webservice-meta/src/main/resources/application-credentials.yml":"product-service-webservice-meta-credentials",
     "webservice-firstlive/src/main/resources/application-credentials.yml":"product-service-webservice-firstlive-credentials",
     "dataextract/src/main/resources/application-credentials.yml":"product-service-dataextract-credentials",
+	"dataextract-firstlive/src/main/resources/application-credentials.yml":"product-service-dataextract-firstlive-credentials",
     "extractor/src/main/resources/application-credentials.yml":"product-service-extractor-credentials",
     "extractor-data-integrity/src/main/resources/application-credentials.yml":"product-service-extractor-data-integrity-credentials",
     "extractor-status-event/src/main/resources/application-credentials.yml":"product-service-extractor-status-event-credentials",

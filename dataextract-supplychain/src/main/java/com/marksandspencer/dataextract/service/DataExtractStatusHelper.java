@@ -2,56 +2,95 @@ package com.marksandspencer.dataextract.service;
 
 import com.marksandspencer.dataextract.domain.DataExtractStatus;
 import com.marksandspencer.dataextract.domain.ExtractStatus;
-import com.marksandspencer.dataextract.helper.ExtractTimeUtils;
+import com.marksandspencer.dataextract.helper.ParallelDataExtractUtils;
 import com.marksandspencer.dataextract.repository.DataExtractStatusRepository;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.beans.factory.annotation.Value;
-import org.springframework.stereotype.Component;
+import com.marksandspencer.utils.serverless.helper.DataExtractTimeUtils;
 
+import java.time.Duration;
 import java.time.Instant;
-import java.time.temporal.ChronoUnit;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 
 import static com.marksandspencer.dataextract.domain.ExtractStatus.IN_PROGRESS;
 import static com.marksandspencer.dataextract.domain.ExtractStatus.STARTED;
 
-@Component
 public class DataExtractStatusHelper {
-
-    @Value("${blob.account.extractInterval}")
-    private int extractInterval;
 
     private final DataExtractStatusRepository dataExtractStatusRepository;
 
-    private final ExtractTimeUtils extractTimeUtils;
+    private final ParallelDataExtractUtils parallelDataExtractUtils;
 
-    @Autowired
-    public DataExtractStatusHelper(final DataExtractStatusRepository dataExtractStatusRepository, final ExtractTimeUtils extractTimeUtils) {
+    private final String zippedDataextractExtension = ".json.gz";
+
+    private final String dataextractExtension = ".json";
+
+    private final String parallelExtractName = "extract";
+
+    private final String extractName;
+
+    public DataExtractStatusHelper(final DataExtractStatusRepository dataExtractStatusRepository,
+                                   final String extractName,
+                                   final ParallelDataExtractUtils parallelDataExtractUtils) {
+        this.parallelDataExtractUtils = parallelDataExtractUtils;
         this.dataExtractStatusRepository = dataExtractStatusRepository;
-        this.extractTimeUtils = extractTimeUtils;
+        this.extractName = extractName;
     }
 
-    public DataExtractStatus getDataExtractStatus(String extractorName) {
-        return dataExtractStatusRepository.findByExtractName(extractorName);
+    public DataExtractStatus getDataExtractStatus() {
+        return dataExtractStatusRepository.findByExtractName(extractName);
     }
 
-    public DataExtractStatus setExtractionStatus(final ExtractStatus status, String extractorName ) {
-        DataExtractStatus dataExtractStatus = getDataExtractStatus(extractorName);
+    public DataExtractStatus getDataExtractStatusByRequestUrl(final String extractUrl) {
+        return dataExtractStatusRepository.findByExtractNameAndExtractUrl(extractName , extractUrl);
+    }
+
+    public DataExtractStatus setExtractionStatus(final ExtractStatus status) {
+        DataExtractStatus dataExtractStatus = getDataExtractStatus();
         if (dataExtractStatus == null) {
-            dataExtractStatus = new DataExtractStatus(extractorName, null, null);
+            dataExtractStatus = new DataExtractStatus(extractName, null, null, null, null);
         }
         dataExtractStatus.setExtractStatus(status);
-        dataExtractStatus.setExtractTime(extractTimeUtils.getCurrentTime());
-
+        dataExtractStatus.setExtractTime(DataExtractTimeUtils.getCurrentTime());
         dataExtractStatusRepository.save(dataExtractStatus);
-
         return dataExtractStatus;
+    }
+
+    public DataExtractStatus setExtractionStatusByUrl(final ExtractStatus status, final String urlCheck) {
+        final String blobName = getBlobName(getCurrentTimestampAsString(), dataextractExtension);
+        final String zippedBlobName = getBlobName(getCurrentTimestampAsString(), zippedDataextractExtension);
+        return setExtractionStatusByUrl(status, urlCheck, blobName, zippedBlobName);
+    }
+
+    public DataExtractStatus setExtractionStatusByUrl(final ExtractStatus status, final String urlCheck, final DataExtractStatus previousDataExtractStatus) {
+        return setExtractionStatusByUrl(status, urlCheck, previousDataExtractStatus.getBlobName(), previousDataExtractStatus.getZippedBlobName());
+    }
+
+    public DataExtractStatus setExtractionStatusByUrl(final ExtractStatus status, final String urlCheck, final String blobName, final String zippedBlobName) {
+        DataExtractStatus dataExtractStatus = getDataExtractStatusByRequestUrl(urlCheck);
+        if (dataExtractStatus == null) {
+            dataExtractStatus = new DataExtractStatus(extractName, null, null, urlCheck, null);
+        }
+        dataExtractStatus.setExtractStatus(status);
+        dataExtractStatus.setExtractTime(DataExtractTimeUtils.getCurrentTime());
+        dataExtractStatus.setBlobName(blobName);
+        dataExtractStatus.setZippedBlobName(zippedBlobName);
+        dataExtractStatusRepository.save(dataExtractStatus);
+        return dataExtractStatus;
+    }
+
+    private String getBlobName(final String timestamp, final String extension) {
+        return parallelExtractName + timestamp + extension;
     }
 
     public boolean isDataExtractionRunning(final DataExtractStatus dataExtractStatus) {
         return dataExtractStatus != null && (STARTED == dataExtractStatus.getExtractStatus() || IN_PROGRESS == dataExtractStatus.getExtractStatus());
     }
 
-    public boolean needNewExtract(final DataExtractStatus dataExtractStatus) {
+    public boolean isDataExtractFailed(final DataExtractStatus dataExtractStatus, final String extractType) {
+        return isOldDataExtractHeartbeat(dataExtractStatus, extractType) && isOldDataExtractTime(dataExtractStatus, extractType);
+    }
+
+    public boolean needNewExtract(final DataExtractStatus dataExtractStatus, final String extractType) {
         if (dataExtractStatus == null) {
             return true;
         }
@@ -64,7 +103,7 @@ public class DataExtractStatusHelper {
                 return false;
             }
             case COMPLETED: {
-                return hasExpired(dataExtractStatus);
+                return hasExpired(dataExtractStatus, extractType);
             }
             case FAILED: {
                 return true;
@@ -75,11 +114,35 @@ public class DataExtractStatusHelper {
         }
     }
 
-    private boolean hasExpired(final DataExtractStatus dataExtractStatus) {
-        final Instant lastExtractDateTime = dataExtractStatus.getExtractTime();
-        final Instant currentDate = extractTimeUtils.getCurrentTime();
+    private boolean hasExpired(final DataExtractStatus dataExtractStatus, final String extractType) {
+        return DataExtractTimeUtils.hasExpired(dataExtractStatus.getExtractTime(), parallelDataExtractUtils.getExtractInterval(extractType));
+    }
 
-        return ChronoUnit.HOURS.between(lastExtractDateTime, currentDate) >= extractInterval;
+    private String getCurrentTimestampAsString() {
+        final LocalDateTime localDateTime =  LocalDateTime.now();
+        return localDateTime.format(DateTimeFormatter.ofPattern("yyyyMMdd-HHmmss"));
+    }
+
+    private boolean isOldDataExtractTime(final DataExtractStatus dataExtractStatus, final String extractType) {
+        return !isDataExtractWithExtractTime(dataExtractStatus) || isOldTime(dataExtractStatus.getExtractTime(), extractType);
+    }
+
+    private boolean isOldDataExtractHeartbeat(final DataExtractStatus dataExtractStatus, final String extractType) {
+        return !isDataExtractWithHeartbeat(dataExtractStatus) || isOldTime(dataExtractStatus.getHeartbeat(), extractType);
+    }
+
+    private boolean isDataExtractWithHeartbeat(final DataExtractStatus dataExtractStatus) {
+        return dataExtractStatus.getHeartbeat() != null;
+    }
+
+    private boolean isDataExtractWithExtractTime(final DataExtractStatus dataExtractStatus) {
+        return dataExtractStatus.getExtractTime() != null;
+    }
+
+    private boolean isOldTime(final Instant time, final String extractType) {
+        final Instant currentTime = DataExtractTimeUtils.getCurrentTime();
+        final long ageInSeconds = Duration.between(time, currentTime).getSeconds();
+        return ageInSeconds > parallelDataExtractUtils.getMaxHeartbeatAgeInSec(extractType);
     }
 
 }

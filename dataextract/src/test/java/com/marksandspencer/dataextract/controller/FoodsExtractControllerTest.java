@@ -10,7 +10,7 @@ public class FoodsExtractControllerTest extends AbstractExtractControllerTest {
     private static final String FOOD_PRODUCTS_DATAEXTRACT_PATH = "/api/products/v1/dataextract/foods";
 
     @InjectMocks
-    private FoodsExtractController foodsExtractController;
+    private ProductExtractController foodsExtractController;
 
     @Override
     protected AbstractExtractController getController() {

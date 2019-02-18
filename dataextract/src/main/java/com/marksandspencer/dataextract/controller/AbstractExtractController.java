@@ -1,7 +1,9 @@
 package com.marksandspencer.dataextract.controller;
 
+import com.marksandspencer.dataextract.domain.ProductRequest;
 import com.marksandspencer.dataextract.domain.response.DataExtractResponse;
 import com.marksandspencer.dataextract.domain.status.DataExtractStatus;
+import com.marksandspencer.dataextract.helper.ProductRequestBuilder;
 import com.marksandspencer.dataextract.service.DataExtractService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -9,6 +11,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 
+import javax.servlet.http.HttpServletRequest;
 import java.util.UUID;
 
 public abstract class AbstractExtractController {
@@ -21,16 +24,23 @@ public abstract class AbstractExtractController {
 
     protected final ResponseBuilder responseBuilder;
 
+    private ProductRequestBuilder productRequestBuilder;
+
     protected AbstractExtractController(
             DataExtractService dataExtractService,
-            ResponseBuilder responseBuilder) {
+            ResponseBuilder responseBuilder,
+            ProductRequestBuilder productRequestBuilder ) {
         this.dataExtractService = dataExtractService;
         this.responseBuilder = responseBuilder;
+        this.productRequestBuilder = productRequestBuilder;
     }
 
-    protected ResponseEntity<DataExtractResponse> getDataExtract()  {
+    protected ResponseEntity<DataExtractResponse> getDataExtract(String queryType, HttpServletRequest request)  {
 
-        DataExtractStatus dataExtractStatus = dataExtractService.extractData();
+        ProductRequest productRequest = productRequestBuilder.extractQueryName(queryType)
+                .url(getRequestUrl(request))
+                .build();
+        DataExtractStatus dataExtractStatus = dataExtractService.extractData(productRequest);
 
         DataExtractResponse response = responseBuilder.createResponse(dataExtractStatus);
         HttpStatus statusCode = responseBuilder.selectStatusCode(dataExtractStatus);
@@ -49,4 +59,7 @@ public abstract class AbstractExtractController {
         return new ResponseEntity<>(dataExtractResponse, HttpStatus.INTERNAL_SERVER_ERROR);
     }
 
+    private String getRequestUrl(final HttpServletRequest request) {
+        return request.getQueryString() != null ? request.getRequestURI() + "?" + request.getQueryString() : request.getRequestURI();
+    }
 }

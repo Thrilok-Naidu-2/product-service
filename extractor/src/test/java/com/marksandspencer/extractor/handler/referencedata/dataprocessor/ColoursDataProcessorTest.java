@@ -3,8 +3,8 @@ package com.marksandspencer.extractor.handler.referencedata.dataprocessor;
 import com.marksandspencer.extractor.cache.ColourCache;
 import com.marksandspencer.extractor.cache.ReferenceDataCache;
 import com.marksandspencer.extractor.domain.persistence.referencedata.ColourGroup;
-import com.marksandspencer.extractor.handler.referencedata.delta.ColoursDeltaUpdater;
-import com.marksandspencer.extractor.handler.referencedata.delta.ReferenceDataDeltaUpdater;
+import com.marksandspencer.extractor.handler.referencedata.delta.processor.ColoursDeltaProcessor;
+import com.marksandspencer.extractor.handler.referencedata.delta.processor.ReferenceDataDeltaProcessor;
 import com.marksandspencer.extractor.handler.referencedata.update.ColoursUpdater;
 import com.marksandspencer.extractor.handler.referencedata.update.ReferenceDataUpdater;
 import com.marksandspencer.extractor.parser.referencedata.ColourParser;
@@ -29,7 +29,7 @@ public class ColoursDataProcessorTest extends AbstractReferenceDataProcessorTest
 	private ColourCache cache;
 
 	@Mock
-	private ColoursDeltaUpdater deltaUpdater;
+	private ColoursDeltaProcessor deltaProcessor;
 
 	@InjectMocks
 	private ColoursDataProcessor processor;
@@ -61,7 +61,7 @@ public class ColoursDataProcessorTest extends AbstractReferenceDataProcessorTest
 	}
 
 	@Override
-	protected ReferenceDataDeltaUpdater<ColourGroup> deltaUpdater() {
-		return deltaUpdater;
+	protected ReferenceDataDeltaProcessor<ColourGroup> deltaProcessor() {
+		return deltaProcessor;
 	}
 }

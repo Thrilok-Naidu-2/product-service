@@ -1,6 +1,6 @@
 package com.marksandspencer.helper.product;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
 import java.io.IOException;
 import java.text.ParseException;
@@ -11,7 +11,8 @@ import java.util.List;
 
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.core.Is.is;
-import static org.junit.Assert.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 public class DataReconciliationHelperTest {
 
@@ -24,7 +25,6 @@ public class DataReconciliationHelperTest {
 	public static final String IDOC_NUMBER5 = "0000001643171531";
 
 	public static final String IDOC_NUMBER6 = "0000001643171631";
-
 
 	public static final String DATE_TIME_STRING_1 = "11.11.2011 00:00:00";
 
@@ -39,7 +39,6 @@ public class DataReconciliationHelperTest {
 	public static final Instant EXPECTED_START_TIME = DataReconciliationHelper.getInstantForDateTime("16.12.2018 00:00:00", DATETIME_PATTERN);
 
 	public static final Instant EXPECTED_END_TIME = DataReconciliationHelper.getInstantForDateTime("17.12.2018 23:59:59", DATETIME_PATTERN);
-
 
 	@Test
 	public void shouldReturnAdditionalRecordsFromLists() throws IOException, ParseException {
@@ -66,7 +65,6 @@ public class DataReconciliationHelperTest {
 
 		assertThat(onlyInList2.size(), is(1));
 		assertThat(onlyInList2.get(0), is(IDOC_NUMBER6));
-
 	}
 
 	@Test
@@ -98,9 +96,10 @@ public class DataReconciliationHelperTest {
 		assertEquals(DataReconciliationHelper.getInstantForDateTime(DATE_TIME_STRING_1, DATETIME_PATTERN).toString(), TIMESTAMP);
 	}
 
-	@Test(expected = DateTimeParseException.class)
+	@Test
 	public void testGetInstantForDateTimeIThrowExceptionForWrongDate() {
-		assertEquals(DataReconciliationHelper.getInstantForDateTime("11.11.2011 11.11:11", DATETIME_PATTERN).toString(), TIMESTAMP);
+		Throwable exception = assertThrows(DateTimeParseException.class, () -> DataReconciliationHelper.getInstantForDateTime("11.11.2011 11.11:11", DATETIME_PATTERN).toString());
+		assertEquals("Text '11.11.2011 11.11:11' could not be parsed at index 13", exception.getMessage());
 	}
 
 	@Test

@@ -33,6 +33,8 @@ public interface ProductService {
 
 	boolean existsByProductId(final String productId);
 
+	String getAssortmentListTypeValue(String assortmentType);
+
 	void deleteByProductId(final String productId);
 
 	Product getProductByBarcodeAndStatusAndType(final String barcode, final String status, final String barcodeType);

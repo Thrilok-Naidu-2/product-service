@@ -32,8 +32,11 @@ public class KafkaConfig {
     @Value("${kafka.bootstrap-server}")
     private String bootstrapServers;
 
-    @Value("${kafka.group}")
-    private String groupId;
+    @Value("${kafka.i0016.group}")
+    private String i0016GroupId;
+
+    @Value("${kafka.referenceDataDeltaEvent.group}")
+    private String referenceDataDeltaEventGroupId;
 
     @Value("${kafka.concurrency}")
     private int concurrency;
@@ -46,9 +49,9 @@ public class KafkaConfig {
 
     /* Consumer config */
     @Bean
-    KafkaListenerContainerFactory<ConcurrentMessageListenerContainer<String, String>> kafkaListenerContainerFactory() {
+    KafkaListenerContainerFactory<ConcurrentMessageListenerContainer<String, String>> i0016KafkaListenerContainerFactory() {
         final ConcurrentKafkaListenerContainerFactory<String, String> factory = new ConcurrentKafkaListenerContainerFactory<>();
-        factory.setConsumerFactory(consumerFactory());
+        factory.setConsumerFactory(i0016ConsumerFactory());
         factory.setConcurrency(concurrency);
         factory.getContainerProperties().setPollTimeout(10000);
         factory.getContainerProperties().setAckMode(AbstractMessageListenerContainer.AckMode.MANUAL_IMMEDIATE);
@@ -57,18 +60,33 @@ public class KafkaConfig {
     }
 
     @Bean
-    public ConsumerFactory<String, String> consumerFactory() {
-        return new DefaultKafkaConsumerFactory(consumerConfigs());
+    KafkaListenerContainerFactory<ConcurrentMessageListenerContainer<String, String>> referenceDataDeltaEventKafkaListenerContainerFactory() {
+        final ConcurrentKafkaListenerContainerFactory<String, String> factory = new ConcurrentKafkaListenerContainerFactory<>();
+        factory.setConsumerFactory(referenceDataDeltasEventConsumerFactory());
+        factory.setConcurrency(concurrency);
+        factory.getContainerProperties().setPollTimeout(10000);
+        factory.getContainerProperties().setAckMode(AbstractMessageListenerContainer.AckMode.MANUAL_IMMEDIATE);
+        factory.getContainerProperties().setSyncCommits(true);
+        return factory;
     }
 
     @Bean
-    public Map<String, Object> consumerConfigs() {
+    public ConsumerFactory<String, String> i0016ConsumerFactory() {
+        return new DefaultKafkaConsumerFactory(consumerConfigs(i0016GroupId, "earliest"));
+    }
+
+    @Bean
+    public ConsumerFactory<String, String> referenceDataDeltasEventConsumerFactory() {
+        return new DefaultKafkaConsumerFactory(consumerConfigs(referenceDataDeltaEventGroupId, "latest"));
+    }
+
+    public Map<String, Object> consumerConfigs(String groupId, String autoOffsetReset) {
         final Map<String, Object> propsMap = new HashMap<>();
         propsMap.put(ConsumerConfig.BOOTSTRAP_SERVERS_CONFIG, bootstrapServers);
         propsMap.put(ConsumerConfig.KEY_DESERIALIZER_CLASS_CONFIG, StringDeserializer.class);
         propsMap.put(ConsumerConfig.VALUE_DESERIALIZER_CLASS_CONFIG, StringDeserializer.class);
         propsMap.put(ConsumerConfig.GROUP_ID_CONFIG, groupId);
-        propsMap.put(ConsumerConfig.AUTO_OFFSET_RESET_CONFIG, "earliest");
+        propsMap.put(ConsumerConfig.AUTO_OFFSET_RESET_CONFIG, autoOffsetReset);
         propsMap.put(ConsumerConfig.ENABLE_AUTO_COMMIT_CONFIG, false);
         return propsMap;
     }
@@ -95,5 +113,4 @@ public class KafkaConfig {
     public KafkaMessageSender kafkaMessageSender() {
         return new KafkaMessageSender(new KafkaProducer<>(producerConfigs()));
     }
-
 }

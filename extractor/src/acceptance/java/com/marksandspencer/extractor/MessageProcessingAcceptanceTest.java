@@ -40,7 +40,6 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.mock.mockito.MockBean;
 import org.springframework.kafka.core.DefaultKafkaProducerFactory;
 import org.springframework.kafka.core.KafkaTemplate;
-import org.springframework.kafka.listener.KafkaMessageListenerContainer;
 import org.springframework.kafka.test.rule.KafkaEmbedded;
 import org.springframework.kafka.test.utils.KafkaTestUtils;
 import org.springframework.test.annotation.DirtiesContext;
@@ -64,11 +63,11 @@ import static com.marksandspencer.utils.logging.LoggingConstants.INSTANT_NOT_DEF
 import static com.marksandspencer.utils.logging.LoggingConstants.STRING_NOT_DEFINED;
 import static java.util.Arrays.asList;
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.junit.Assert.assertNull;
-import static org.junit.Assert.fail;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.assertNull;
+import static org.junit.Assert.fail;
 import static org.mockito.Matchers.any;
 import static org.mockito.Matchers.eq;
 import static org.mockito.Mockito.never;
@@ -168,8 +167,7 @@ public class MessageProcessingAcceptanceTest {
 
     private static final LocalDate END_DATE = LocalDate.parse("99991231", DateTimeFormatter.BASIC_ISO_DATE);
 
-
-    @Value("${kafka.topic}")
+    @Value("${kafka.i0016.topic}")
     private String topic;
 
     @Value("${kafka.timeout}")
@@ -671,29 +669,6 @@ public class MessageProcessingAcceptanceTest {
     }
 
     @Test
-    public void shouldCreateVersion() throws InterruptedException {
-
-        addMessageFromFile(FILE_NAME_PRODUCT_VERSION);
-
-        processMessagesIntoProducts();
-        Product product = products.get(0);
-
-        assertThat(270).isEqualTo(product.getVersion().get(0).getDrainedWeight());
-        assertThat(270).isEqualTo(product.getVersion().get(0).getUnitNetWeight());
-        assertThat(START_DATE1).isEqualTo(product.getVersion().get(0).getRepStartDate());
-        assertThat(END_DATE).isEqualTo(product.getVersion().get(0).getRepEndDate());
-        assertThat(Integer.parseInt("20120802")).isEqualTo(product.getVersion().get(0).getVersion());
-        assertThat(270).isEqualTo(product.getVersion().get(1).getDrainedWeight());
-        assertThat(270).isEqualTo(product.getVersion().get(1).getUnitNetWeight());
-        assertThat(START_DATE).isEqualTo(product.getVersion().get(1).getRepStartDate());
-        assertThat(END_DATE).isEqualTo(product.getVersion().get(1).getRepEndDate());
-        assertThat(product.getVersion().get(0).getVersion()).isNotEqualTo(product.getVersion().get(1).getVersion());
-        assertNotNull(product);
-
-
-    }
-
-    @Test
     public void shouldCreateOrderStartDateAndEndDate() throws InterruptedException {
 
         addMessageFromFile(FILE_NAME_COLOUR);
@@ -749,7 +724,7 @@ public class MessageProcessingAcceptanceTest {
     }
 
     private I0016Message getI0016FromMessage(final String message) {
-        return (I0016Message) kafkaMessageParser.unmarshal(message);
+        return (I0016Message) kafkaMessageParser.unmarshalI0016Message(message);
     }
 
     private List<String> getProductIdsFromArticles(final List<I0016Message.Article> articles) {
@@ -782,8 +757,8 @@ public class MessageProcessingAcceptanceTest {
 
     private void putMessageOnKafka(final String message) throws InterruptedException {
         template.send(topic, message);
-        productExtractor.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
-        productExtractor.resetLatch();
+        productExtractor.getI0016Latch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
+        productExtractor.resetI0016Latch();
     }
 
     private Product findByProductId(final String productId) {

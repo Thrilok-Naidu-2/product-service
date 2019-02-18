@@ -421,7 +421,7 @@
                 </POS>
                 <FoodsUnitWeight>
                     <Function>005</Function>
-                    <Site>Z102 </Site>
+                    <Site> </Site>
                     <LockType> </LockType>
                     <PackNetContent>00270</PackNetContent>
                     <UnitNetWeight>00270</UnitNetWeight>
@@ -430,7 +430,7 @@
                 </FoodsUnitWeight>
                 <FoodsUnitWeight>
                     <Function>005</Function>
-                    <Site>Z106</Site>
+                    <Site>Z102</Site>
                     <LockType>A</LockType>
                     <PackNetContent>00270</PackNetContent>
                     <UnitNetWeight>00270</UnitNetWeight>
@@ -439,11 +439,11 @@
                 </FoodsUnitWeight>
                 <FoodsUnitWeight>
                     <Function>005</Function>
-                    <Site>Z106</Site>
+                    <Site>Z102</Site>
                     <LockType>A</LockType>
                     <PackNetContent>00270</PackNetContent>
                     <UnitNetWeight>00270</UnitNetWeight>
-                    <StartDate>20071128</StartDate>
+                    <StartDate>20120517</StartDate>
                     <EndDate>99991231</EndDate>
                 </FoodsUnitWeight>
                 <Vendor>

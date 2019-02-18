@@ -1,6 +1,8 @@
 package com.marksandspencer.dataextract.configuration;
 
 
+import com.marksandspencer.dataextract.helper.BlobManagerHelper;
+
 import io.prometheus.client.exporter.MetricsServlet;
 import io.prometheus.client.hotspot.DefaultExports;
 import io.prometheus.client.spring.boot.SpringBootMetricsCollector;
@@ -52,5 +54,10 @@ public class ApplicationConfig {
     ServletRegistrationBean servletRegistrationBean() {
         DefaultExports.initialize();
         return new ServletRegistrationBean(new MetricsServlet(), "/metrics");
+    }
+
+    @Bean
+    public BlobManagerHelper blobManagerHelper(final CommonProcessingConfig processingConfig) {
+        return new BlobManagerHelper(processingConfig);
     }
 }

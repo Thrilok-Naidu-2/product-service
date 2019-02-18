@@ -14,7 +14,7 @@ import org.springframework.data.mongodb.core.mapping.Field;
         "productId",
         "supplyChainmethod"
 		})
-@Document(collection = "#{applicationConfig.getCollectionName()}")
+@Document(collection = "#{@applicationConfig.getCollectionName()}")
 public class Product {
 
 	@JsonProperty

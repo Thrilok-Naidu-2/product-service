@@ -34,8 +34,8 @@ import static org.junit.Assert.assertNull;
 
 public abstract class AbstractReferenceDataUpdateAcceptanceTest<T extends ProductReferenceData> extends AbstractReferenceDataAcceptanceTest<T> {
 
-	@Value("${kafka.topic}")
-	protected String topic;
+	@Value("${kafka.i0016.topic}")
+	protected String i0016Topic;
 
 	@Value("${kafka.timeout}")
 	protected int kafkaTimeout;
@@ -43,10 +43,12 @@ public abstract class AbstractReferenceDataUpdateAcceptanceTest<T extends Produc
 	@Value("${kafka.referenceDataDeltaEvent.topic}")
 	protected String referenceDataDeltaEventTopic;
 
-	private static KafkaTemplate<Product, String> template;
+	private static KafkaTemplate<Product, String> i0016KafkaTemplate;
+
+	private static KafkaTemplate<ReferenceDataDeltaEvent, String> refDataDeltaEventKafkaTemplate;
 
 	@Autowired
-	protected Listener productExtractor;
+	protected Listener kafkaListner;
 
 	@Autowired
 	protected ProductRepository productRepository;
@@ -60,8 +62,8 @@ public abstract class AbstractReferenceDataUpdateAcceptanceTest<T extends Produc
 		final Map<String, Object> senderProps = KafkaTestUtils.senderProps(embeddedKafka.getBrokersAsString());
 		System.setProperty("kafka.bootstrap-server", embeddedKafka.getBrokersAsString());
 		System.setProperty("kafka.referenceDataDeltaEvent.enabled", "true");
-		final DefaultKafkaProducerFactory<Product, String> pf = new DefaultKafkaProducerFactory<>(senderProps);
-		template = new KafkaTemplate<>(pf);
+		i0016KafkaTemplate = new KafkaTemplate<>(new DefaultKafkaProducerFactory<>(senderProps));
+		refDataDeltaEventKafkaTemplate = new KafkaTemplate<>(new DefaultKafkaProducerFactory<>(senderProps));
 	}
 
 	@Before
@@ -86,13 +88,27 @@ public abstract class AbstractReferenceDataUpdateAcceptanceTest<T extends Produc
 
 	protected void sendProductMessage(String fileName) throws Exception {
 		final String fileContents = FileUtils.readFile(fileName);
-		putMessageOnKafka(fileContents);
+		putProductMessageOnKafka(fileContents);
 	}
 
-	protected void putMessageOnKafka(final String message) throws InterruptedException {
-		template.send(topic, message);
-		productExtractor.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
-		productExtractor.resetLatch();
+	protected void putProductMessageOnKafka(final String message) throws InterruptedException {
+		i0016KafkaTemplate.send(i0016Topic, message);
+		i0016KafkaTemplate.flush();
+		kafkaListner.getI0016Latch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
+		kafkaListner.resetI0016Latch();
+	}
+
+	protected void sendRefDataDeltaEventMessage(final String fileName) throws InterruptedException {
+		final String fileContents = FileUtils.readFile(fileName);
+		putMessageOnRefDataDeltaEventKafkaTopic(fileContents);
+	}
+
+	private void putMessageOnRefDataDeltaEventKafkaTopic(final String message) throws InterruptedException {
+		refDataDeltaEventKafkaTemplate.send(referenceDataDeltaEventTopic, message);
+		refDataDeltaEventKafkaTemplate.flush();
+		kafkaListner.getRefDataLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
+		kafkaListner.resetRefDataLatch();
+		Thread.sleep(500);
 	}
 
 	protected void sendAndAssertReferenceDataMessage(String refDataMessageFile, String expectedRefDataFile) throws Exception {
@@ -126,4 +142,3 @@ public abstract class AbstractReferenceDataUpdateAcceptanceTest<T extends Produc
 		return referenceDataDeltaEventRecords.poll(1, TimeUnit.SECONDS);
 	}
 }
-
