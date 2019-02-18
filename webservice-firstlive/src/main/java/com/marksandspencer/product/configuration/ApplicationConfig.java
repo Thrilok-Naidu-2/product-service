@@ -82,9 +82,9 @@ public class ApplicationConfig implements WebMvcConfigurer {
 	@Profile("!test")
 	public MongoClientURI mongoClientURI(final DatabaseConfig databaseConfig, final SecurityConfig securityConfig) {
 		if (securityConfig.getAzureConn()) {
-			return new MongoClientURI(databaseConfig.getUri(), MongoClientOptions.builder().applicationName("product-service-webservice-firstlive").sslEnabled(true).sslInvalidHostNameAllowed(true).maxConnectionIdleTime(Integer.parseInt(maxConnectionIdleTimeInMs)));
+			return new MongoClientURI(databaseConfig.getUri(), MongoClientOptions.builder().applicationName("product-service-webservice-firstlive").sslEnabled(true).maxConnectionIdleTime(Integer.parseInt(maxConnectionIdleTimeInMs)));
 		} else {
-			return new MongoClientURI(databaseConfig.getUri(), MongoClientOptions.builder().applicationName("product-service-webservice-firstlive").sslEnabled(false).sslInvalidHostNameAllowed(true).maxConnectionIdleTime(Integer.parseInt(maxConnectionIdleTimeInMs)));
+			return new MongoClientURI(databaseConfig.getUri(), MongoClientOptions.builder().applicationName("product-service-webservice-firstlive").sslEnabled(false).maxConnectionIdleTime(Integer.parseInt(maxConnectionIdleTimeInMs)));
 		}
 	}
 
