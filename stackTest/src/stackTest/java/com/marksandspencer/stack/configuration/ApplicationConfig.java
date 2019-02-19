@@ -31,7 +31,7 @@ import java.security.KeyStore;
 @ConfigurationProperties(prefix = "product")
 public class ApplicationConfig {
 
-	private static final String FILENAME_KEYSTORE = "productservice_keystore.jks";
+	private static final String FILENAME_KEYSTORE = "keystore.jks";
 
 	@Value("${keystore.password}")
 	private String keystorePasswd;
