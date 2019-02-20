@@ -1,20 +1,20 @@
 {
   "credentials" : {
-    "webservice/src/main/resources/application-credentials.yml":"product-service-webservice-credentials",
-    "webservice-meta/src/main/resources/application-credentials.yml":"product-service-webservice-meta-credentials",
-    "webservice-firstlive/src/main/resources/application-credentials.yml":"product-service-webservice-firstlive-credentials",
-    "dataextract/src/main/resources/application-credentials.yml":"product-service-dataextract-credentials",
-	"dataextract-firstlive/src/main/resources/application-credentials.yml":"product-service-dataextract-firstlive-credentials",
-    "extractor/src/main/resources/application-credentials.yml":"product-service-extractor-credentials",
-    "extractor-data-integrity/src/main/resources/application-credentials.yml":"product-service-extractor-data-integrity-credentials",
-    "extractor-status-event/src/main/resources/application-credentials.yml":"product-service-extractor-status-event-credentials",
-    "stackTest/src/stackTest/resources/application-credentials.yml":"product-service-stackTest-credentials",
-    "eventbridge/src/main/resources/application-credentials":"product-service-eventbridge-credentials",
-    "dataextract-supplychain/src/main/resources/application-credentials.yml":"product-service-dataextract-supplychain-credentials",
-    "aml/config/config.json":"product-service-aml-config-json",
-    "aml/output/auth-header.txt":"product-service-aml-auth-header-txt"
+    "webservice/src/main/resources/application-credentials.yml":"projects/mainframeservices/product-service-webservice-credentials",
+    "webservice-meta/src/main/resources/application-credentials.yml":"projects/mainframeservices/product-service-webservice-meta-credentials",
+    "dataextract/src/main/resources/application-credentials.yml":"projects/mainframeservices/product-service-dataextract-credentials",
+    "extractor/src/main/resources/application-credentials.yml":"projects/mainframeservices/product-service-extractor-credentials",
+    "extractor-data-integrity/src/main/resources/application-credentials.yml":"projects/mainframeservices/product-service-extractor-data-integrity-credentials",
+    "extractor-status-event/src/main/resources/application-credentials.yml":"projects/mainframeservices/product-service-extractor-status-event-credentials",
+    "stackTest/src/stackTest/resources/application-credentials.yml":"projects/mainframeservices/product-service-stackTest-credentials",
+    "eventbridge/src/main/resources/application-credentials":"projects/mainframeservices/product-service-eventbridge-credentials",
+    "dataextract-supplychain/src/main/resources/application-credentials.yml":"projects/mainframeservices/product-service-dataextract-supplychain-credentials",
+    "dataextract-firstlive/src/main/resources/application-credentials.yml":"projects/mainframeservices/product-service-dataextract-firstlive-credentials",
+    "webservice-firstlive/src/main/resources/application-credentials.yml":"projects/mainframeservices/product-service-webservice-firstlive-credentials",
+    "aml/config/config.json":"projects/mainframeservices/product-service-aml-config-json",
+    "aml/output/auth-header.txt":"projects/mainframeservices/product-service-aml-auth-header-txt"
   },
   "keys" : {
-
+    "stackTest/src/stackTest/resources/keystore.jks":"projects/mainframeservices/keystore"
   }
 }

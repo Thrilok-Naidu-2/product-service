@@ -38,7 +38,7 @@ processing:
       foodproduct:
         estimatedTimeToCreateInSec: 1200
       bomproduct:
-        estimatedTimeToCreateInSec: 7200
+        estimatedTimeToCreateInSec: 1200
       deletedproducts:
         estimatedTimeToCreateInSec: 1200
 
@@ -65,7 +65,7 @@ storage:
         bomproduct:
           storageAccessPolicyName: productBomExtractSasPolicy
           containerName:  productbomextracts
-          extractInterval: 16
+          extractInterval: 1
         deletedproducts:
           storageAccessPolicyName: productDeletedExtractSasPolicy
           containerName:  productdeletedextracts
@@ -161,7 +161,7 @@ storage:
         bomproduct:
           storageAccessPolicyName: productBomExtractSasPolicy
           containerName:  stage-productbomextracts
-          extractInterval: 16
+          extractInterval: 1
         deletedproducts:
           storageAccessPolicyName: productDeletedExtractSasPolicy
           containerName:  stage-productdeletedextracts
@@ -185,7 +185,7 @@ processing:
       foodproduct:
         estimatedTimeToCreateInSec: 1200
       bomproduct:
-        estimatedTimeToCreateInSec: 7200
+        estimatedTimeToCreateInSec: 1200
       deletedproducts:
         estimatedTimeToCreateInSec: 1200
 
@@ -222,7 +222,7 @@ storage:
         bomproduct:
           storageAccessPolicyName: productBomExtractSasPolicy
           containerName:  dev-productbomextracts
-          extractInterval: 16
+          extractInterval: 1
         deletedproducts:
           storageAccessPolicyName: productDeletedExtractSasPolicy
           containerName:  dev-productdeletedextracts
@@ -246,7 +246,7 @@ processing:
       foodproduct:
         estimatedTimeToCreateInSec: 1200
       bomproduct:
-        estimatedTimeToCreateInSec: 7200
+        estimatedTimeToCreateInSec: 1200
       deletedproducts:
         estimatedTimeToCreateInSec: 1200
 
@@ -284,7 +284,7 @@ storage:
         bomproduct:
           storageAccessPolicyName: productBomExtractSasPolicy
           containerName:  prod-productbomextracts
-          extractInterval: 16
+          extractInterval: 1
         deletedproducts:
           storageAccessPolicyName: productDeletedExtractSasPolicy
           containerName:  prod-productdeletedextracts
@@ -308,7 +308,7 @@ processing:
       foodproduct:
         estimatedTimeToCreateInSec: 180
       bomproduct:
-        estimatedTimeToCreateInSec: 1800
+        estimatedTimeToCreateInSec: 600
       deletedproducts:
         estimatedTimeToCreateInSec: 180
 

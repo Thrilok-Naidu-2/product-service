@@ -5,6 +5,7 @@ import com.marksandspencer.events.integrity.service.EventIntegrityService;
 import com.marksandspencer.extractor.domain.kafka.I0016Message;
 import com.marksandspencer.extractor.domain.mq.I0022Message;
 
+import com.marksandspencer.extractor.utils.ProductEnumMapping;
 import com.marksandspencer.extractor.utils.SizeLookupKeyToStringConverter;
 import com.marksandspencer.extractor.utils.StringToSizeLookupKeyConverter;
 import com.marksandspencer.utils.enumconverters.EnumConverterFactory;
@@ -156,12 +157,14 @@ public class ApplicationConfig extends WebMvcConfigurerAdapter {
 	@Bean
 	public MongoTemplate mongoTemplate(MongoDbFactory mongoDbFactory, MongoMappingContext context,
 									   EnumToStringConverter enumToStringConverter,
+									   EnumConverterFactory converterFactory,
 									   StringToSizeLookupKeyConverter stringToSizeLookupKeyConverter,
-									   SizeLookupKeyToStringConverter sizeLookupKeyToStringConverter) {
-
+									   SizeLookupKeyToStringConverter sizeLookupKeyToStringConverter,
+									   ProductEnumMapping enumMap) {
+		enumMap.initializeEnumValues();
 		MappingMongoConverter mappingMongoConverter = new MappingMongoConverter(new DefaultDbRefResolver(mongoDbFactory), context);
 
-		mappingMongoConverter.setCustomConversions(new CustomConversions(Arrays.asList(stringToSizeLookupKeyConverter, sizeLookupKeyToStringConverter, enumToStringConverter, new EnumConverterFactory())));
+		mappingMongoConverter.setCustomConversions(new CustomConversions(Arrays.asList(stringToSizeLookupKeyConverter, sizeLookupKeyToStringConverter, enumToStringConverter, converterFactory)));
 
 		MongoTemplate mongoTemplate = new MongoTemplate(mongoDbFactory, mappingMongoConverter);
 		mappingMongoConverter.afterPropertiesSet();

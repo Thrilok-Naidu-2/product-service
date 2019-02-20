@@ -11,11 +11,6 @@ import com.marksandspencer.utils.logging.LoggingConstants;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 
-import java.util.function.Function;
-
-import static java.util.Arrays.stream;
-import static java.util.stream.Collectors.toMap;
-
 
 /**
  * Class for the StoreDisplaySales object which is a new view that holds attributes for store display or means of sale.
@@ -105,87 +100,75 @@ public class StoreDisplaySales {
                 + "couponAccepted='" + couponAccepted + '\''
                 + "serviceWarranty='" + serviceWarranty + '\''
                 + "hospStkMovementType='" + hospStkMovementType + '\''
-                + '}';
-    }
+				+ '}';
+	}
 
-    public enum DisplayMethod implements EnumCustomConvertable {
-        UNIT("Unit"),
-        DISPLAY_PACK("DisplayPack"),
-        NOT_DEFINED(LoggingConstants.STRING_NOT_DEFINED);
+	public enum DisplayMethod implements EnumCustomConvertable {
+		UNIT("Unit"),
+		DISPLAY_PACK("DisplayPack"),
+		NOT_DEFINED(LoggingConstants.STRING_NOT_DEFINED);
 
-        private String value;
+		private String value;
 
-        DisplayMethod(final String value) {
-            this.value = value;
-        }
+		DisplayMethod(final String value) {
+			this.value = value;
+		}
 
-        static {
-            EnumMapping.CONSTANTS.put(DisplayMethod.class,
-                    stream(DisplayMethod.values()).collect(toMap(DisplayMethod::value, Function.identity())));
-        }
+		/**
+		 * Map the string values of DisplayMethod types to the enum.
+		 *
+		 * @param value
+		 * 		string name of the displayMethod
+		 * @return enum matching the DisplayMethod displayMethod
+		 */
+		@JsonCreator
+		public static DisplayMethod fromValue(final String value) {
+			return EnumMapping.getEnum(DisplayMethod.class, value);
+		}
 
-        /**
-         * Map the string values of DisplayMethod types to the enum.
-         *
-         * @param value
-         * 		string name of the displayMethod
-         * @return enum matching the DisplayMethod displayMethod
-         */
-        @JsonCreator
-        public static DisplayMethod fromValue(final String value) {
-            return EnumMapping.getEnum(DisplayMethod.class, value);
-        }
+		@Override
+		public String toString() {
+			return this.value;
+		}
 
-        @Override
-        public String toString() {
-            return this.value;
-        }
+		@JsonValue
+		public String value() {
+			return this.value;
+		}
+	}
 
-        @JsonValue
-        public String value() {
-            return this.value;
-        }
-    }
+	@JsonInclude(JsonInclude.Include.NON_DEFAULT)
+	public enum HospStkMoveType implements EnumCustomConvertable {
+		AUTOMATIC("Automatic"),
+		MANUAL("Manual");
 
-    @JsonInclude(JsonInclude.Include.NON_DEFAULT)
-    public enum HospStkMoveType implements EnumCustomConvertable {
-        AUTOMATIC("Automatic"),
-        MANUAL("Manual");
+		private String value;
 
-        private String value;
+		HospStkMoveType(final String value) {
+			this.value = value;
+		}
 
-        HospStkMoveType(final String value) {
-            this.value = value;
-        }
+		/**
+		 * Map the string values of DisplayMethod types to the enum.
+		 *
+		 * @param value
+		 * 		string name of the displayMethod
+		 * @return enum matching the DisplayMethod displayMethod
+		 */
+		@JsonCreator
+		public static HospStkMoveType fromValue(final String value) {
+			return EnumMapping.getEnum(HospStkMoveType.class, value);
+		}
 
-        static {
-            EnumMapping.CONSTANTS.put(HospStkMoveType.class,
-                    stream(HospStkMoveType.values()).collect(toMap(HospStkMoveType::value, Function.identity())));
-        }
+		@Override
+		public String toString() {
+			return this.value;
+		}
 
-
-
-        /**
-         * Map the string values of DisplayMethod types to the enum.
-         *
-         * @param value
-         * 		string name of the displayMethod
-         * @return enum matching the DisplayMethod displayMethod
-         */
-        @JsonCreator
-        public static HospStkMoveType fromValue(final String value) {
-            return EnumMapping.getEnum(HospStkMoveType.class, value);
-        }
-
-        @Override
-        public String toString() {
-            return this.value;
-        }
-
-        @JsonValue
-        public String value() {
-            return this.value;
-        }
-    }
+		@JsonValue
+		public String value() {
+			return this.value;
+		}
+	}
 
 }

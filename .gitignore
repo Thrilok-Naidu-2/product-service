@@ -68,3 +68,4 @@ dataextract-supplychain/gradle.properties
 /webservice-meta/package.json
 /dataextract-firstlive/package-lock.json
 /dataextract-firstlive/gradle.properties
+/stackTest/src/stackTest/resources/keystore.jks
