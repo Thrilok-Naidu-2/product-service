@@ -57,7 +57,7 @@ public class DataExtractHelper {
 		environmentVariable.put("password", databaseConfig.getPassword());
 		environmentVariable.put("database", databaseConfig.getDatabase());
 		environmentVariable.put("host", databaseConfig.getClusterUrl());
-		if(dataExtractStatus.getExtractName().equals("deletedproducts")) {
+		if (dataExtractStatus.getExtractName().equals("deletedproducts")) {
 			environmentVariable.put("collection", databaseConfig.getProductDeletedCollectionName());
 		} else {
 			environmentVariable.put("collection", databaseConfig.getCollectionName());
