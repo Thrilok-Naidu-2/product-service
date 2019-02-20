@@ -2,6 +2,7 @@
   "credentials" : {
     "webservice/src/main/resources/application-credentials.yml":"product-service-webservice-credentials",
     "webservice-meta/src/main/resources/application-credentials.yml":"product-service-webservice-meta-credentials",
+    "webservice-firstlive/src/main/resources/application-credentials.yml":"product-service-webservice-firstlive-credentials",
     "dataextract/src/main/resources/application-credentials.yml":"product-service-dataextract-credentials",
 	"dataextract-firstlive/src/main/resources/application-credentials.yml":"product-service-dataextract-firstlive-credentials",
     "extractor/src/main/resources/application-credentials.yml":"product-service-extractor-credentials",
