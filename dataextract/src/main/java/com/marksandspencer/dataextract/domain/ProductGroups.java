@@ -3,11 +3,15 @@ package com.marksandspencer.dataextract.domain;
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonValue;
+import com.marksandspencer.utils.enumconverters.EnumCustomConvertable;
+import com.marksandspencer.utils.enumconverters.EnumMapping;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 
-import java.util.HashMap;
-import java.util.Map;
+import java.util.function.Function;
+
+import static java.util.Arrays.stream;
+import static java.util.stream.Collectors.toMap;
 
 /**
  * Class for the ProductGroups object which is a new view that holds attributes for groups.
@@ -69,7 +73,7 @@ public class ProductGroups {
                 + '}';
     }
 
-    public enum OrderType {
+    public enum OrderType implements EnumCustomConvertable {
         NORMAL("Normal"),
         DEPOSIT_PAID("DepositPaid"),
         PERSONALISED_CAKE("PersonalizedCake"),
@@ -83,12 +87,10 @@ public class ProductGroups {
 
         private String value;
 
-        private static final Map<String, OrderType> CONSTANTS = new HashMap<String, OrderType>();
 
         static {
-            for (OrderType c : values()) {
-                CONSTANTS.put(c.value, c);
-            }
+            EnumMapping. CONSTANTS.put(ProductGroups.OrderType.class,
+                    stream(ProductGroups.OrderType.values()).collect(toMap(ProductGroups.OrderType::value, Function.identity())));
         }
 
         OrderType(final String value) {
@@ -104,12 +106,7 @@ public class ProductGroups {
          */
         @JsonCreator
         public static OrderType fromValue(final String value) {
-            final OrderType constant = CONSTANTS.get(value);
-            if (constant == null) {
-                throw new IllegalArgumentException(value);
-            } else {
-                return constant;
-            }
+            return EnumMapping.getEnum(ProductGroups.OrderType.class, value);
         }
 
         @Override
