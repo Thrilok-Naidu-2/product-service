@@ -25,13 +25,13 @@ dependencies {
     compile "com.marksandspencer:common-utils:1.0.6"
     compile 'com.googlecode.json-simple:json-simple:1.1.1'
 
-//    testCompile "de.flapdoodle.embed:de.flapdoodle.embed.mongo:2.0.3"
+    testCompile "de.flapdoodle.embed:de.flapdoodle.embed.mongo:2.1.1"
 
     acceptanceTestCompile "org.springframework.kafka:spring-kafka-test:2.2.0.RELEASE"
     acceptanceTestCompile "org.springframework.boot:spring-boot-starter-artemis:2.1.1.RELEASE"
     acceptanceTestCompile "org.apache.activemq:artemis-jms-server:2.6.4"
     acceptanceTestCompile "io.rest-assured:rest-assured:3.0.2"
-    acceptanceTestCompile "org.awaitility:awaitility:2.0.0"
+    acceptanceTestCompile "org.awaitility:awaitility:3.1.2"
 
     bootRun {
         // This line loads all command line arguments into gradle

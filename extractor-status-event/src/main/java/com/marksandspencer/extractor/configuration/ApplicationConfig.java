@@ -43,16 +43,16 @@ public class ApplicationConfig implements WebMvcConfigurer {
 	public MongoClientURI mongoClientURI(final DatabaseConfig databaseConfig, final SecurityConfig securityConfig) {
 		if (securityConfig.getAzureConn()) {
 			return new MongoClientURI(databaseConfig.getUri(), MongoClientOptions
-					.builder()
-					.sslEnabled(true)
-					.applicationName("product-service-extractor-status-event")
-					.maxConnectionIdleTime(maxConnectionIdleTimeInMs));
+                    .builder()
+                    .sslEnabled(true)
+                    .applicationName("product-service-extractor-status-event")
+                    .maxConnectionIdleTime(maxConnectionIdleTimeInMs));
 		} else {
 			return new MongoClientURI(databaseConfig.getUri(), MongoClientOptions
-					.builder()
-					.sslEnabled(false)
-					.applicationName("product-service-extractor-status-event")
-					.maxConnectionIdleTime(maxConnectionIdleTimeInMs));
+                    .builder()
+                    .sslEnabled(false)
+                    .applicationName("product-service-extractor-status-event")
+                    .maxConnectionIdleTime(maxConnectionIdleTimeInMs));
 		}
 	}
 
@@ -68,18 +68,16 @@ public class ApplicationConfig implements WebMvcConfigurer {
 	public MongoClientOptions mongoClientOptions(final SecurityConfig securityConfig) {
 		if (securityConfig.getAzureConn()) {
 			return MongoClientOptions
-					.builder()
-					.sslEnabled(true)
-					.applicationName("product-service-extractor-status-event-test")
-					.sslInvalidHostNameAllowed(true)
-					.maxConnectionIdleTime(maxConnectionIdleTimeInMs).build();
+                    .builder()
+                    .sslEnabled(true)
+                    .applicationName("product-service-extractor-status-event-test")
+                    .maxConnectionIdleTime(maxConnectionIdleTimeInMs).build();
 		} else {
 			return MongoClientOptions
-					.builder()
-					.sslEnabled(true)
-					.applicationName("product-service-extractor-status-event-test")
-					.sslInvalidHostNameAllowed(true)
-					.maxConnectionIdleTime(maxConnectionIdleTimeInMs).build();
+                    .builder()
+                    .sslEnabled(false)
+                    .applicationName("product-service-extractor-status-event-test")
+                    .maxConnectionIdleTime(maxConnectionIdleTimeInMs).build();
 		}
 
 	}
