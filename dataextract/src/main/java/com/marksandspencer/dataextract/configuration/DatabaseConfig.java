@@ -37,6 +37,13 @@ public class DatabaseConfig {
 	@Value("${spring.data.mongodb.collectionName}")
 	private String collectionName;
 
+	@Value("${spring.data.mongodb.productDeletedCollectionName}")
+	private String productDeletedCollectionName;
+
+	public String getProductDeletedCollectionName() {
+		return productDeletedCollectionName;
+	}
+
 	private String uri;
 
 	@PostConstruct
