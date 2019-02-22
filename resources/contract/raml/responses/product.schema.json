@@ -510,12 +510,12 @@
               "maxLength": 3
             },
             "repStartDate": {
-              "description": "Start date from which this version is valid for ordering and replenishment, if there are more than a single version. Mapped from I0016/Article/FoodsUnitWeight/StartDate where site = Z102",
+              "description": "Start date from which this version is valid for ordering and replenishment, if there are more than a single version. Mapped from I0016/Article/FoodsUnitWeight/StartDate where site is blank.",
               "type": "string",
               "pattern": "^[0-9]{4}-[0-1][0-9]-[0-3][0-9]"
             },
             "repEndDate": {
-              "description": "End date until this version is valid for ordering and replenishment, if there are more than a single version. Mapped from I0016/Article/FoodsUnitWeight/EndDate with the date range where site = Z102",
+              "description": "End date until this version is valid for ordering and replenishment, if there are more than a single version. Mapped from I0016/Article/FoodsUnitWeight/EndDate with the date range where site is blank",
               "type": "string",
               "pattern": "^[0-9]{4}-[0-1][0-9]-[0-3][0-9]"
             },
