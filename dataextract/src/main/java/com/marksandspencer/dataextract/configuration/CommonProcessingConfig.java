@@ -6,7 +6,7 @@ import org.springframework.context.annotation.Configuration;
 import javax.validation.constraints.NotNull;
 import java.util.HashMap;
 
-@ConfigurationProperties(prefix = "processing.productExtract")
+@ConfigurationProperties(prefix = "processing.productextract")
 @Configuration
 public class CommonProcessingConfig  {
 

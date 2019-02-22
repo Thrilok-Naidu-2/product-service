@@ -21,8 +21,8 @@ import org.junit.Before;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.context.embedded.LocalServerPort;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.boot.web.server.LocalServerPort;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.context.junit4.SpringRunner;
@@ -354,9 +354,9 @@ public abstract class AbstractProductExtractIntegrationTest {
     }
 
     private void deleteTestProducts() {
-        productRepository.delete(foodProducts);
-        productRepository.delete(candhProducts);
-        productRepository.delete(outletProducts);
+        productRepository.deleteAll(foodProducts);
+        productRepository.deleteAll(candhProducts);
+        productRepository.deleteAll(outletProducts);
     }
 
     private String getPath() {
@@ -398,7 +398,7 @@ public abstract class AbstractProductExtractIntegrationTest {
     private void ensureStatusEmpty() {
         DataExtractStatus dataExtractStatus  = dataExtractStatusRepository.findByExtractName(getExtractName());
         if (dataExtractStatus != null) {
-            dataExtractStatusRepository.delete(dataExtractStatus.getId());
+            dataExtractStatusRepository.deleteById(dataExtractStatus.getId());
         }
     }
 

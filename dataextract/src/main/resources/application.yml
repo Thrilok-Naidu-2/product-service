@@ -4,7 +4,7 @@ product:
   endpoint: http://localhost
 security:
   azureConn: false
-  ignored: /metrics
+
 spring.profiles.include: 'credentials'
 spring:
   data:
@@ -26,7 +26,7 @@ logging.level.com.marksandspencer: INFO
 logging.level.product-service-dataextract-aop: off
 
 processing:
-  productExtract:
+  productextract:
     maxHeartbeatAgeInSec: 120
     queryTimeInDays: 14
     maximumDays: 14
@@ -48,7 +48,7 @@ storage:
       defaultEndPointProtocol: https
       accountName: devdataextractblob
       endPointSuffix: core.windows.net
-    resourceContext:
+    resourcecontext:
       blobAccountConfigMap:
         candhproduct:
           storageAccessPolicyName: candhProductExtractSasPolicy
@@ -87,6 +87,27 @@ dataextract:
     namespace:  centralservices
     configFileName: dev-kubeconfig.yaml
     configFileLocation: /etc/kubeconfig/
+
+management:
+  endpoint:
+    prometheus:
+      enabled: true
+  endpoints:
+    enabled-by-default: true
+    #Don’t need to explicitly exclude exposure for JMX here as ‘enabled-by-default‘ is set to false. It disables all endpoints entirely from the application context,
+    #we have enabled only prometheus which is not applicable for JMX. But kept the configuration to show possible config options.
+    #For more info ref: https://docs.spring.io/spring-boot/docs/current/reference/htmlsingle/#production-ready-endpoints-enabling-endpoints
+    jmx:
+      exposure:
+        exclude: '*'
+    web:
+      base-path: /
+      path-mapping:
+        prometheus: metrics
+      #prometheus exposure need to be set explicitly as its not exposed over the web by default even though the endpoint is enabled. Ref link above for more more info.
+      exposure:
+        include: prometheus
+
 ---
 spring:
   profiles: integrationtest
@@ -96,9 +117,9 @@ spring:
       replicaset: dev-es-azure-eun-0001-shard-0
       username: botman
       database: dev-es-0001-mock
+      authentication-database: admin
       collectionName: Product_Test
       productDeletedCollectionName: Product_Deleted_Test
-      authentication-database: admin
       customClusterUrl: dev-es-azure-eun-0001-o2trl.azure.mongodb.net
 
 security:
@@ -110,7 +131,7 @@ storage:
       defaultEndPointProtocol: https
       accountName: devdataextractblob
       endPointSuffix: core.windows.net
-    resourceContext:
+    resourcecontext:
       blobAccountConfigMap:
         candhproduct:
           storageAccessPolicyName: candhProductExtractSasPolicy
@@ -144,7 +165,7 @@ spring:
 
 storage:
   blob:
-    resourceContext:
+    resourcecontext:
       blobAccountConfigMap:
         candhproduct:
           storageAccessPolicyName: candhProductExtractSasPolicy
@@ -176,7 +197,7 @@ dataextract:
     configFileName: stage-kubeconfig.yaml
 
 processing:
-  productExtract:
+  productextract:
     processingConfigMap:
       candhproduct:
         estimatedTimeToCreateInSec: 7200
@@ -205,7 +226,7 @@ spring:
 
 storage:
   blob:
-    resourceContext:
+    resourcecontext:
       blobAccountConfigMap:
         candhproduct:
           storageAccessPolicyName: candhProductExtractSasPolicy
@@ -237,7 +258,7 @@ dataextract:
     configFileName: dev-kubeconfig.yaml
 
 processing:
-  productExtract:
+  productextract:
     processingConfigMap:
       candhproduct:
         estimatedTimeToCreateInSec: 7200
@@ -267,7 +288,7 @@ spring:
 
 storage:
   blob:
-    resourceContext:
+    resourcecontext:
       blobAccountConfigMap:
         candhproduct:
           storageAccessPolicyName: candhProductExtractSasPolicy
@@ -299,7 +320,7 @@ dataextract:
     configFileName: prod-kubeconfig.yaml
 
 processing:
-  productExtract:
+  productextract:
     processingConfigMap:
       candhproduct:
         estimatedTimeToCreateInSec: 1800
