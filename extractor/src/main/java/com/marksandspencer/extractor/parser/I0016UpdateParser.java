@@ -753,7 +753,6 @@ public class I0016UpdateParser {
 					versionCopy.setDrainedWeight(convertToInteger(foodsUnitWeight.getPackNetContent()));
 					versionCopy.setRepStartDate(formatDate(foodsUnitWeight.getStartDate()));
 					versionCopy.setRepEndDate(formatDate(foodsUnitWeight.getEndDate()));
-					logger.info("StartDate" + versionCopy.getRepStartDate());
 					versions.add(versionCopy);
 				} catch (CloneNotSupportedException e) {
 					logger.warn("Article could not be parsed", e);
