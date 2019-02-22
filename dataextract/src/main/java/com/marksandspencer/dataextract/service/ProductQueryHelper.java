@@ -18,7 +18,7 @@ public class ProductQueryHelper  {
 
 	private final String dateToStringQuery = 	"{ '$cond': { if:  { '$not':['%s']} , then: '$$REMOVE', else: { $dateToString: { format: '%%Y-%%m-%%dT%%H:%%M:%%SZ', date: '%s' } } }}";
 
-	private final String COMMA_STRING = ",";
+	private static final String COMMA_STRING = ",";
 
 
     public String getQueryForBomExtract() {
