@@ -718,8 +718,9 @@ public class I0016UpdateParser {
 	private void setFoodsUnitWeight(final I0016Message.Article article, Version version, List<Version> versions) {
 		int versionId = 0;
 		List<I0016Message.FoodsUnitWeight> foodsUnitWeights = new ArrayList<>();
-		if (article.getFoodsUnitWeight() != null && !article.getFoodsUnitWeight().isEmpty()) {
-			article.getFoodsUnitWeight().stream().forEach(foodsUnitWeight -> {
+
+		if (article.getFoodsUnitWeight() != null && !article.getFoodsUnitWeight().isEmpty() && checkIsSiteBlankPresent(article)) {
+            article.getFoodsUnitWeight().stream().forEach(foodsUnitWeight -> {
 				if (((foodsUnitWeight.getSite().isEmpty()) || (isBlank(foodsUnitWeight.getSite()))) && ((LocalDate.now().isAfter(formatDate(foodsUnitWeight.getStartDate()))))) {
 					if (!checkFoodUnitWeightExistForStartDate(foodsUnitWeights, foodsUnitWeight.getStartDate())) {
 						foodsUnitWeights.add(foodsUnitWeight);
@@ -767,6 +768,16 @@ public class I0016UpdateParser {
 		}
 
 	}
+
+    private boolean checkIsSiteBlankPresent(final I0016Message.Article article) {
+
+        return article
+                .getFoodsUnitWeight()
+                .stream()
+                .filter(foodsUnitWeight -> foodsUnitWeight.getSite().isEmpty())
+                .findFirst()
+                .isPresent();
+    }
 
 	private boolean checkFoodUnitWeightExistForStartDate(List<I0016Message.FoodsUnitWeight> foodsUnitWeights, String startDate) {
 
