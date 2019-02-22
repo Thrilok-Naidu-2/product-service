@@ -453,7 +453,7 @@
           "type": "object",
           "properties": {
             "version": {
-              "description": "Defines version of the consumable product in case multiple versions are available. If a is record present without dates (foodsUnitWeight segment is not present) set this to Version 0, else  convert repStartDate to an integer and use this as the Version number. Foods also requires a Version 0 even when there isn’t a non-date record, therefore if a non-dated record is not present then copy the record where repStartDate =< current date, and repStartDate is the nearest to currentDate to be a Version 0 record.",
+              "description": "Defines version of the consumable product in case multiple versions are available. If a is record present without dates (foodsUnitWeight segment is not present) set this to Version 0, else  convert repStartDate to an integer and use this as the Version number.",
               "type": "number",
               "default": 0
             },
