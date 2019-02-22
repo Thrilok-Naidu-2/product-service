@@ -102,7 +102,7 @@
           "unitsOfComparison": "ml"
         }
       }
-   ],
+    ],
     "groups": {
       "order": "DepositPaid",
       "hospOrderingGrpID" : "000000060105750003"
@@ -278,6 +278,34 @@
         "grossWeight" : "0.000",
         "unitNetWeight" : 11,
         "drainedWeight" : 1,
+        "repStartDate": "2016-03-20",
+        "repEndDate": "9999-12-03",
+        "unitsOfWeight" : "KGM",
+        "barcodes" : {
+          "shortCode" : ["1234512345123"],
+          "ean13" : ["1234512345123"],
+          "ean8" : ["12345678"],
+          "upc" : ["12351234"],
+          "upcA" : ["182289010021"]
+        },
+        "comparativePricing" : {
+          "value" : 0.0,
+          "unitsOfComparison": "ml"
+        }
+      },
+      {
+        "version" : 20160320,
+        "depth" : "0.000",
+        "height" : "0.000",
+        "width" : "0.000",
+        "unitsOfDimension" : "MMT",
+        "volume": "73728000.00",
+        "unitsOfVolume": "MMQ",
+        "grossWeight" : "0.000",
+        "unitNetWeight" : 11,
+        "drainedWeight" : 1,
+        "repStartDate": "2016-03-20",
+        "repEndDate": "9999-12-03",
         "unitsOfWeight" : "KGM",
         "barcodes" : {
           "shortCode" : ["1234512345123"],

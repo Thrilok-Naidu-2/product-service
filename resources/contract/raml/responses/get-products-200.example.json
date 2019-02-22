@@ -386,7 +386,7 @@
       },
       "version": [
         {
-          "version": 0,
+          "version": 20130320,
           "depth": "360.00",
           "height": "220.00",
           "width": "640.00",
@@ -396,6 +396,8 @@
           "grossWeight": "0.00",
           "unitNetWeight": 55,
           "drainedWeight": 33,
+          "repStartDate": "2013-03-20",
+          "repEndDate": "9999-12-03",
           "unitsOfWeight": "KGM",
           "barcodes": {
             "shortCode" : ["1234512345123"],
