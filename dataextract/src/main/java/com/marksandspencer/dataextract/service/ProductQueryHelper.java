@@ -18,6 +18,7 @@ public class ProductQueryHelper  {
 
 	private final String dateToStringQuery = 	"{ '$cond': { if:  { '$not':['%s']} , then: '$$REMOVE', else: { $dateToString: { format: '%%Y-%%m-%%dT%%H:%%M:%%SZ', date: '%s' } } }}";
 
+	private final String COMMA_STRING = ",";
 
 
     public String getQueryForBomExtract() {
@@ -123,8 +124,8 @@ public class ProductQueryHelper  {
 				+  	"'country':'$$$demand.country',"
 				+  	"'salesProfile':'$$$demand.salesProfile','salesProfilesDesc':'$$$demand.salesProfileDesc',	"
 				+	"'demandPlanningStatus':'$$$demand.demandPlanningStatus',"
-				+ 	"'activationDate' :" + getDateToStringQuery("$$$demand.activationDate") + ","
-				+ 	"'activeForOrderingStart' :" + getDateToStringQuery("$$$demand.activeForOrderingStart") + ","
+				+ 	"'activationDate' :" + getDateToStringQuery("$$$demand.activationDate") + COMMA_STRING
+				+ 	"'activeForOrderingStart' :" + getDateToStringQuery("$$$demand.activeForOrderingStart") + COMMA_STRING
 				+	"'activeForOrderingEnd' :" + getDateToStringQuery("$$$demand.activeForOrderingEnd") + ""
 				+  	"}}}}},"
 				+ 	"'version':{ '$cond': { if:  { '$not':['$version']} , then: '$$REMOVE', else: { "
@@ -144,7 +145,7 @@ public class ProductQueryHelper  {
 				+ 	"'comparativePricing':'$$$ver.comparativePricing',"
 				+ 	"'unitNetWeight':'$$$ver.unitNetWeight',"
 				+ 	"'drainedWeight':'$$$ver.drainedWeight',"
-				+ 	"'repStartDate' :" + getDateToStringQuery("$$$ver.repStartDate") + ","
+				+ 	"'repStartDate' :" + getDateToStringQuery("$$$ver.repStartDate") + COMMA_STRING
 				+	"'repEndDate' :" + getDateToStringQuery("$$$ver.repEndDate") + ""
 				+  	"}}}}}," ;
 	}
