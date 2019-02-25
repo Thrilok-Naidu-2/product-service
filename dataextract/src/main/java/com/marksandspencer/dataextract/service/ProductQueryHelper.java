@@ -18,6 +18,7 @@ public class ProductQueryHelper  {
 
 	private final String dateToStringQuery = 	"{ '$cond': { if:  { '$not':['%s']} , then: '$$REMOVE', else: { $dateToString: { format: '%%Y-%%m-%%dT%%H:%%M:%%SZ', date: '%s' } } }}";
 
+	private static final String COMMA_STRING = ",";
 
 
     public String getQueryForBomExtract() {
@@ -38,7 +39,7 @@ public class ProductQueryHelper  {
 				    + 	"'legacyProductId':1,'productType':1,'merchandiseCat':1,'productCategory':1,'barcodes':1,'status':1,'assortmentListType':1,"
 				    + 	"'strokeNumber':1,'hierarchyLevel8':1,'barcodeIndicator':1,'colourDesc':1,'colourCode':1,'customs':1,'consumerInformation':1,"
 					+ 	"'size':1,'legacySize':1,'colours':1,'season':1,'baseTradeItemFormat':1,'productLife':1,"
-					+ 	"'version':1,'groups':1,'tax':1,'strokeDesc':1,'storeDisplaySales':1,'freshChilled':1,'suppliers':1,'ecomExclusive':'$isEcomExclusive'"
+					+ 	"'groups':1,'tax':1,'strokeDesc':1,'storeDisplaySales':1,'freshChilled':1,'suppliers':1,'ecomExclusive':'$isEcomExclusive'"
 					+ 	commonQueryValues()
 					+ 	"'properties':1,'hierarchies':1,'pack':1,'productHierarchies':1}}";
         return dbQuery;
@@ -52,7 +53,7 @@ public class ProductQueryHelper  {
 				+ 	"'size':1,'legacySize':1,'colours':1,'season':1,'baseTradeItemFormat':1,"
 				+   "'consumerInformation':1, 'productLife':1, 'productRestrictions':1,'ecomExclusive':'$isEcomExclusive'"
 				+ 	commonQueryValues()
-				+ 	"'version':1,'groups':1,'tax':1,'strokeDesc':1,'storeDisplaySales':1,'freshChilled':1,'suppliers':1,"
+				+ 	"'groups':1,'tax':1,'strokeDesc':1,'storeDisplaySales':1,'freshChilled':1,'suppliers':1,"
 				+ 	"'properties':1,'hierarchies':1,'pack':1,'productHierarchies':1}}";
         return dbQuery;
     }
@@ -62,7 +63,7 @@ public class ProductQueryHelper  {
 				+	"'legacyProductId':1,'productType':1,'merchandiseCat':1,'productCategory':1,'barcodes':1,'status':1,'assortmentListType':1,"
 				+	"'strokeNumber':1,'hierarchyLevel8':1,'barcodeIndicator':1,'colourDesc':1,'colourCode':1,'customs':1,'consumerInformation':1,"
 				+	"'size':1,'legacySize':1,'colours':1,'season':1,'baseTradeItemFormat':1,'productLife':1,"
-				+	"'version':1,'groups':1,'tax':1,'strokeDesc':1,'storeDisplaySales':1,'freshChilled':1,'suppliers':1,"
+				+	"'groups':1,'tax':1,'strokeDesc':1,'storeDisplaySales':1,'freshChilled':1,'suppliers':1,"
 				+ 	commonQueryValues()
 				+	"'properties':1,'hierarchies':1,'pack':1,'productHierarchies':1,'ecomExclusive':'$isEcomExclusive'"
 				+  	"}}";
@@ -123,9 +124,29 @@ public class ProductQueryHelper  {
 				+  	"'country':'$$$demand.country',"
 				+  	"'salesProfile':'$$$demand.salesProfile','salesProfilesDesc':'$$$demand.salesProfileDesc',	"
 				+	"'demandPlanningStatus':'$$$demand.demandPlanningStatus',"
-				+ 	"'activationDate' :" + getDateToStringQuery("$$$demand.activationDate") + ","
-				+ 	"'activeForOrderingStart' :" + getDateToStringQuery("$$$demand.activeForOrderingStart") + ","
+				+ 	"'activationDate' :" + getDateToStringQuery("$$$demand.activationDate") + COMMA_STRING
+				+ 	"'activeForOrderingStart' :" + getDateToStringQuery("$$$demand.activeForOrderingStart") + COMMA_STRING
 				+	"'activeForOrderingEnd' :" + getDateToStringQuery("$$$demand.activeForOrderingEnd") + ""
+				+  	"}}}}},"
+				+ 	"'version':{ '$cond': { if:  { '$not':['$version']} , then: '$$REMOVE', else: { "
+				+ 	" $map: { "
+				+ 	" input: "
+				+	"'$version',"
+				+ 	"as: 'ver',"
+				+ 	"in: {"
+				+  	"'version':'$$$ver.version',"
+				+  	"'depth':'$$$ver.depth','height':'$$$ver.height',"
+				+	"'width':'$$$ver.width',"
+				+ 	"'unitsOfDimension':'$$$ver.unitsOfDimension',"
+				+ 	"'volume':'$$$ver.volume',"
+				+ 	"'grossWeight':'$$$ver.grossWeight',"
+				+ 	"'unitsOfWeight':'$$$ver.unitsOfWeight',"
+				+ 	"'barcodes':'$$$ver.barcodes',"
+				+ 	"'comparativePricing':'$$$ver.comparativePricing',"
+				+ 	"'unitNetWeight':'$$$ver.unitNetWeight',"
+				+ 	"'drainedWeight':'$$$ver.drainedWeight',"
+				+ 	"'repStartDate' :" + getDateToStringQuery("$$$ver.repStartDate") + COMMA_STRING
+				+	"'repEndDate' :" + getDateToStringQuery("$$$ver.repEndDate") + ""
 				+  	"}}}}}," ;
 	}
 
