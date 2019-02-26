@@ -143,10 +143,8 @@ public class ProductQueryHelper  {
 				+ 	"'unitsOfWeight':'$$$ver.unitsOfWeight',"
 				+ 	"'barcodes':'$$$ver.barcodes',"
 				+ 	"'comparativePricing':'$$$ver.comparativePricing',"
-				+ 	"'unitNetWeight':'$$$ver.unitNetWeight',"
-				+ 	"'drainedWeight':'$$$ver.drainedWeight',"
-				+ 	"'repStartDate' :" + getDateToStringQuery("$$$ver.repStartDate") + COMMA_STRING
-				+	"'repEndDate' :" + getDateToStringQuery("$$$ver.repEndDate") + ""
+				+	"'unitNetWeight':{ '$cond': { if:  { '$not':['$$$ver.unitNetWeight']} , then: '$$REMOVE', else: '$$$ver.unitNetWeight'}}, "
+				+	"'drainedWeight':{ '$cond': { if:  { '$not':['$$$ver.drainedWeight']} , then: '$$REMOVE', else: '$$$ver.drainedWeight'}}, "
 				+  	"}}}}}," ;
 	}
 
