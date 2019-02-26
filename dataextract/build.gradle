@@ -25,8 +25,7 @@ dependencies {
 
     compile "com.marksandspencer:blob-framework:0.9"
     compile "com.marksandspencer:common-utils:1.0.61"
-
-    //acceptanceTestCompile "de.flapdoodle.embed:de.flapdoodle.embed.mongo:2.1.1"
+    
 
 }
 
