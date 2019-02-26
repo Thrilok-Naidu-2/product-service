@@ -128,26 +128,8 @@ public class ProductQueryHelper  {
 				+ 	"'activeForOrderingStart' :" + getDateToStringQuery("$$$demand.activeForOrderingStart") + COMMA_STRING
 				+	"'activeForOrderingEnd' :" + getDateToStringQuery("$$$demand.activeForOrderingEnd") + ""
 				+  	"}}}}},"
-				+ 	"'version':{ '$cond': { if:  { '$not':['$version']} , then: '$$REMOVE', else: { "
-				+ 	" $map: { "
-				+ 	" input: "
-				+	"'$version',"
-				+ 	"as: 'ver',"
-				+ 	"in: {"
-				+  	"'version':'$$$ver.version',"
-				+  	"'depth':'$$$ver.depth','height':'$$$ver.height',"
-				+	"'width':'$$$ver.width',"
-				+ 	"'unitsOfDimension':'$$$ver.unitsOfDimension',"
-				+ 	"'volume':'$$$ver.volume',"
-				+ 	"'grossWeight':'$$$ver.grossWeight',"
-				+ 	"'unitsOfWeight':'$$$ver.unitsOfWeight',"
-				+ 	"'barcodes':'$$$ver.barcodes',"
-				+ 	"'comparativePricing':'$$$ver.comparativePricing',"
-				+ 	"'unitNetWeight':'$$$ver.unitNetWeight',"
-				+ 	"'drainedWeight':'$$$ver.drainedWeight',"
-				+ 	"'repStartDate' :" + getDateToStringQuery("$$$ver.repStartDate") + COMMA_STRING
-				+	"'repEndDate' :" + getDateToStringQuery("$$$ver.repEndDate") + ""
-				+  	"}}}}}," ;
+				+	"'version':1 ," ;
+
 	}
 
 }
