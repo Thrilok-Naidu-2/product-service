@@ -11,7 +11,6 @@ plugins {
 
 
 def springBootVersion = '2.1.1.RELEASE'
-def prometheusVersion = '0.5.0'
 def restAssuredVersion = '3.1.1'
 
 apply from: 'gradleHelper/utils.gradle'
@@ -102,11 +101,10 @@ configure(subprojects.findAll {it.name in ["extractor","extractor-data-integrity
     // not stack
     dependencies {
 
-        compile "io.prometheus:simpleclient:$prometheusVersion"
-        compile "io.prometheus:simpleclient_hotspot:$prometheusVersion"
-        compile "io.prometheus:simpleclient_servlet:$prometheusVersion"
-        compile "io.prometheus:simpleclient_pushgateway:$prometheusVersion"
-        compile "io.prometheus:simpleclient_spring_boot:$prometheusVersion"
+        compile "org.springframework.boot:spring-boot-starter-actuator:${springBootVersion}"
+        compile "io.micrometer:micrometer-registry-prometheus:1.0.6"
+        compile "org.aspectj:aspectjweaver:1.9.2"
+        
         compile "org.codehaus.janino:janino:3.0.8"
         compile "org.springframework.boot:spring-boot-autoconfigure:${springBootVersion}"
         compile "org.springframework.boot:spring-boot-starter-data-mongodb:${springBootVersion}"
