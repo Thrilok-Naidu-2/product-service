@@ -101,16 +101,17 @@ configure(subprojects.findAll {it.name in ["extractor","extractor-data-integrity
     // not stack
     dependencies {
 
-        compile group: 'io.micrometer', name: 'micrometer-core', version: '1.0.6'
-        compile group: 'io.micrometer', name: 'micrometer-registry-prometheus', version: '1.0.6'
+        compile "org.springframework.boot:spring-boot-starter-actuator:${springBootVersion}"
+        compile "io.micrometer:micrometer-registry-prometheus:1.0.6"
+        compile "org.aspectj:aspectjweaver:1.9.2"
+
+        compile "org.codehaus.janino:janino:3.0.8"
         compile "org.springframework.boot:spring-boot-autoconfigure:${springBootVersion}"
         compile "org.springframework.boot:spring-boot-starter-data-mongodb:${springBootVersion}"
-        compile group: 'org.springframework.boot', name: 'spring-boot-starter-actuator', version: "${springBootVersion}"
         compile "commons-lang:commons-lang:2.6"
         compile "commons-collections:commons-collections:3.2"
         compile "org.apache.commons:commons-lang3:3.5"
 
-        compile group: 'org.aspectj', name: 'aspectjweaver', version: '1.9.2'
         compile "ch.qos.logback:logback-core:1.1.11"
         compile "ch.qos.logback:logback-access:1.2.3"
         compile "net.logstash.logback:logstash-logback-encoder:4.8"
