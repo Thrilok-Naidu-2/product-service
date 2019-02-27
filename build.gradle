@@ -104,7 +104,7 @@ configure(subprojects.findAll {it.name in ["extractor","extractor-data-integrity
         compile "org.springframework.boot:spring-boot-starter-actuator:${springBootVersion}"
         compile "io.micrometer:micrometer-registry-prometheus:1.0.6"
         compile "org.aspectj:aspectjweaver:1.9.2"
-
+        
         compile "org.codehaus.janino:janino:3.0.8"
         compile "org.springframework.boot:spring-boot-autoconfigure:${springBootVersion}"
         compile "org.springframework.boot:spring-boot-starter-data-mongodb:${springBootVersion}"

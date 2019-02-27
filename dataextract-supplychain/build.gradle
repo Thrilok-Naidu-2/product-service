@@ -6,17 +6,13 @@ plugins {
 mainClassName = "com.marksandspencer.dataextract.Application"
 
 jar {
+    enabled = true
     baseName = 'product-dataextract-supplychain-service'
     version = project.hasProperty("projVersion") ? project["projVersion"] : "1.0.0"
     manifest {
         attributes 'Implementation-Title': 'Product-DataExtract-Supplychain-Service',
                 'Implementation-Version': version
     }
-}
-
-// overrides root with extra property
-integrationTest {
-    systemProperties = System.properties
 }
 
 dependencies {
@@ -32,4 +28,29 @@ dependencies {
 
 mongo {
     logging 'console'
+}
+
+bootRun {
+    // This line loads all command line arguments into gradle
+    systemProperties = System.properties
+}
+
+springBoot {
+    mainClassName = 'com.marksandspencer.dataextract.Application'
+}
+
+bootJar {
+    enabled = false
+}
+
+test {
+    useJUnitPlatform()
+}
+
+acceptanceTest {
+    useJUnitPlatform()
+}
+
+integrationTest {
+    useJUnitPlatform()
 }

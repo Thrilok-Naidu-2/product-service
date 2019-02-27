@@ -2,10 +2,12 @@ product:
   apiKey: DummyKey
   endpoint: http://localhost
   estimatedTimeToCreateInSec: 10
+
 security:
   azureConn: false
-  ignored: /metrics
+
 spring.profiles.include: 'credentials'
+
 spring:
   data:
     mongodb:
@@ -69,6 +71,27 @@ dataextract:
     configFileName: dev-kubeconfig.yaml
     configFileLocation: /etc/kubeconfig/
 
+management:
+  endpoint:
+    prometheus:
+      enabled: true
+  endpoints:
+    enabled-by-default: true
+    #Don’t need to explicitly exclude exposure for JMX here as ‘enabled-by-default‘ is set to false. It disables all endpoints entirely from the application context,
+    #we have enabled only prometheus which is not applicable for JMX. But kept the configuration to show possible config options.
+    #For more info ref: https://docs.spring.io/spring-boot/docs/current/reference/htmlsingle/#production-ready-endpoints-enabling-endpoints
+    jmx:
+      exposure:
+        exclude: '*'
+    web:
+      base-path: /
+      path-mapping:
+        prometheus: metrics
+      #prometheus exposure need to be set explicitly as its not exposed over the web by default even though the endpoint is enabled. Ref link above for more more info.
+      exposure:
+        include: prometheus
+
+
 ---
 spring:
   profiles: test
@@ -82,13 +105,14 @@ spring:
   profiles: integration
   data:
     mongodb:
-      host: dev-es-azure-eun-0001-shard-00-00-o2trl.azure.mongodb.net:27017,dev-es-azure-eun-0001-shard-00-01-o2trl.azure.mongodb.net:27017,dev-es-azure-eun-0001-shard-00-02-o2trl.azure.mongodb.net:27017
+      host: dev-es-azure-eun-0001-o2trl.azure.mongodb.net
       replicaset: dev-es-azure-eun-0001-shard-0
       username: botman
       database: dev-es-0001-mock
-      collectionName: Product
+      collectionName: Product_Test
       authentication-database: admin
       customClusterUrl: dev-es-azure-eun-0001-o2trl.azure.mongodb.net
+      port: 27017
 
 storage:
   blob:
@@ -111,13 +135,14 @@ spring:
   profiles: stage
   data:
     mongodb:
-      host: dev-es-azure-eun-0002-shard-00-00-o2trl.azure.mongodb.net:27017,dev-es-azure-eun-0002-shard-00-01-o2trl.azure.mongodb.net:27017,dev-es-azure-eun-0002-shard-00-02-o2trl.azure.mongodb.net:27017
+      host: dev-es-azure-eun-0002-o2trl.azure.mongodb.net
       username: botman
       database: stage-es-0001
       authentication-database: admin
       collectionName: Product_v4
       replicaset: dev-es-azure-eun-0002-shard-0
       customClusterUrl: dev-es-azure-eun-0002-o2trl.azure.mongodb.net
+      port: 27017
 
 storage:
   blob:
@@ -140,13 +165,14 @@ spring:
   profiles: dev
   data:
     mongodb:
-      host: dev-es-azure-eun-0001-shard-00-00-o2trl.azure.mongodb.net:27017,dev-es-azure-eun-0001-shard-00-01-o2trl.azure.mongodb.net:27017,dev-es-azure-eun-0001-shard-00-02-o2trl.azure.mongodb.net:27017
+      host: dev-es-azure-eun-0001-o2trl.azure.mongodb.net
       username: botman
       database: dev-es-0001
       authentication-database: admin
       collectionName: Product_09
       replicaset: dev-es-azure-eun-0001-shard-0
       customClusterUrl: dev-es-azure-eun-0001-o2trl.azure.mongodb.net
+      port: 27017
 
 storage:
   blob:
@@ -169,13 +195,14 @@ spring:
   profiles: prod
   data:
     mongodb:
-      host: prod-es-azure-eun-0001-shard-00-00-ycaky.azure.mongodb.net:27017,prod-es-azure-eun-0001-shard-00-01-ycaky.azure.mongodb.net:27017,prod-es-azure-eun-0001-shard-00-02-ycaky.azure.mongodb.net:27017
+      host: prod-es-azure-eun-0001-ycaky.azure.mongodb.net
       username: botman
       database: prod-es-0001
       authentication-database: admin
       collectionName: Product_v3_03
       replicaset: prod-es-azure-eun-0001-shard-0
       customClusterUrl: prod-es-azure-eun-0001-ycaky.azure.mongodb.net
+      port: 27017
 
 storage:
   blob:

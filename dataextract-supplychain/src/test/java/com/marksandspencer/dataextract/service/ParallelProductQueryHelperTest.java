@@ -2,17 +2,16 @@ package com.marksandspencer.dataextract.service;
 
 import com.marksandspencer.dataextract.domain.ProductRequest;
 import com.marksandspencer.dataextract.testutils.QueryFactory;
-import org.junit.Before;
-import org.junit.Test;
-import org.junit.runner.RunWith;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
-import org.mockito.runners.MockitoJUnitRunner;
+import org.mockito.junit.jupiter.MockitoExtension;
 
 import static org.hamcrest.CoreMatchers.is;
 import static org.hamcrest.MatcherAssert.assertThat;
 
-
-@RunWith(MockitoJUnitRunner.class)
+@ExtendWith(MockitoExtension.class)
 public class ParallelProductQueryHelperTest {
 
 	@InjectMocks
@@ -20,7 +19,7 @@ public class ParallelProductQueryHelperTest {
 
 	private ProductRequest productRequest;
 
-	@Before
+	@BeforeEach
 	public void setUp() {
 		productRequest = new ProductRequest();
 	}
