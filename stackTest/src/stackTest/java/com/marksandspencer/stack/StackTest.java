@@ -12,10 +12,11 @@ import com.mongodb.BasicDBObject;
 import org.apache.http.HttpResponse;
 import org.apache.http.auth.AuthenticationException;
 import org.json.JSONException;
-import org.junit.After;
-import org.junit.Before;
-import org.junit.Test;
-import org.junit.runner.RunWith;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.TestInstance;
+import org.junit.jupiter.api.extension.ExtendWith;
 import org.skyscreamer.jsonassert.JSONAssert;
 import org.skyscreamer.jsonassert.JSONCompareMode;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -25,7 +26,7 @@ import org.springframework.data.mongodb.core.MongoTemplate;
 import org.springframework.data.mongodb.core.query.Query;
 import org.springframework.http.HttpStatus;
 import org.springframework.jms.core.JmsTemplate;
-import org.springframework.test.context.junit4.SpringRunner;
+import org.springframework.test.context.junit.jupiter.SpringExtension;
 import org.w3c.dom.Document;
 import org.xml.sax.SAXException;
 
@@ -35,15 +36,17 @@ import java.io.IOException;
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
 import java.util.Collections;
+import java.util.Optional;
 
 import static com.marksandspencer.stack.helper.FileUtils.getDocumentFromFile;
 import static com.marksandspencer.stack.helper.FileUtils.getJsonFromFile;
 import static com.marksandspencer.stack.helper.FileUtils.serialize;
 import static com.marksandspencer.stack.helper.JsonUtil.getJsonFromHttpResponse;
-import static org.junit.Assert.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
-@RunWith(SpringRunner.class)
+@ExtendWith(SpringExtension.class)
 @SpringBootTest(classes = {ApplicationConfig.class, SecurityConfig.class, MongoConfig.class, DatabaseConfig.class})
+@TestInstance(TestInstance.Lifecycle.PER_CLASS)
 public class StackTest {
 
     private static final String EXPECTED_RESULT_JSON_FILENAME = "expected_result.json";
@@ -124,14 +127,14 @@ public class StackTest {
     private MongoTemplate mongoTemplate;
 
 
-    @Before
+    @BeforeEach
     public void setup() {
         baseApiPath = applicationConfig.getEndpoint() + PATH_BASE;
     }
 
-    @After
+    @AfterEach
     public void tearDown() {
-        productRepository.delete(expectedId);
+        productRepository.deleteById(expectedId);
     }
 
     @Test
@@ -308,10 +311,10 @@ public class StackTest {
     }
 
     private void assertExpectedNotInDatabase() {
-        final ProductPlaceholder product = productRepository.findOne(expectedId);
-        if (product != null) {
-            System.out.println("WARNING: Product '" + product.getProductId() + "' left in db, probably from previous failed test. This should not have happened, please investigate the reason... Deleting now ...");
-            productRepository.delete(expectedId);
+        final Optional<ProductPlaceholder> product = productRepository.findById(expectedId);
+        if (product.isPresent()) {
+            System.out.println("WARNING: Product '" + product.get().getProductId() + "' left in db, probably from previous failed test. This should not have happened, please investigate the reason... Deleting now ...");
+            productRepository.deleteById(expectedId);
         }
     }
 

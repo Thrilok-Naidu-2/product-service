@@ -10,16 +10,17 @@ import io.restassured.config.RestAssuredConfig;
 import io.restassured.config.SSLConfig;
 import io.restassured.http.ContentType;
 import org.apache.http.HttpStatus;
-import org.junit.After;
-import org.junit.Before;
-import org.junit.Test;
-import org.junit.runner.RunWith;
+
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.context.embedded.LocalServerPort;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.boot.web.server.LocalServerPort;
 import org.springframework.data.mongodb.core.MongoTemplate;
 import org.springframework.test.context.ActiveProfiles;
-import org.springframework.test.context.junit4.SpringRunner;
+import org.springframework.test.context.junit.jupiter.SpringExtension;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -33,7 +34,7 @@ import static org.springframework.boot.test.context.SpringBootTest.WebEnvironmen
 /**
  * These tests are to check the whole pipeline, from populating the database to what the API returns.
  */
-@RunWith(SpringRunner.class)
+@ExtendWith(SpringExtension.class)
 @SpringBootTest(webEnvironment = RANDOM_PORT)
 @ActiveProfiles("test")
 public class DownstreamIntegrationTest {
@@ -91,7 +92,7 @@ public class DownstreamIntegrationTest {
 	/**
 	 * Pre-test method to prepare the database for the tests.
 	 */
-	@Before
+	@BeforeEach
 	public void setup() {
 		path = productConfig.getEndpoint() + ":" + port + "/api/products/";
 		final UserConfig.User user = userConfig.getUser();
@@ -104,10 +105,10 @@ public class DownstreamIntegrationTest {
 
 	}
 
-	@After
+	@AfterEach
 	public void tearDown() {
 		if (newlyCreatedProducts != null && newlyCreatedProducts.size() > 0) {
-			productStatusEventRepository.delete(newlyCreatedProducts);
+			productStatusEventRepository.deleteAll(newlyCreatedProducts);
 		}
 	}
 

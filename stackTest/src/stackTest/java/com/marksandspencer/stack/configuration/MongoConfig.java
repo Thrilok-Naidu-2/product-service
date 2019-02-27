@@ -14,7 +14,7 @@ public class MongoConfig {
     @Bean
     public MongoClientURI mongoClientURI(final DatabaseConfig databaseConfig, final SecurityConfig securityConfig) {
 
-        return new MongoClientURI(databaseConfig.getUri(), MongoClientOptions.builder().sslEnabled(true));
+        return new MongoClientURI(databaseConfig.getUri(), MongoClientOptions.builder().sslEnabled(true).applicationName("product-service-stackTest"));
 
     }
 

@@ -11,11 +11,6 @@ import com.marksandspencer.utils.logging.LoggingConstants;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 
-import java.util.function.Function;
-
-import static java.util.Arrays.stream;
-import static java.util.stream.Collectors.toMap;
-
 
 /**
  * Class for the ProductGroups object which is a new view that holds attributes for groups.
@@ -103,10 +98,6 @@ public class ProductGroups {
             this.value = value;
         }
 
-        static {
-            EnumMapping.CONSTANTS.put(OrderType.class,
-                    stream(OrderType.values()).collect(toMap(OrderType::value, Function.identity())));
-        }
 
         /**
          * Map the string values of OrderType types to the enum.

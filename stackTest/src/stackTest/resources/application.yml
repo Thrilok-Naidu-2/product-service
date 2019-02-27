@@ -12,8 +12,8 @@ product:
   apiKey: DummyKey
   endpoint: https://product-service.dev.platform.mnscorp.net
 mq:
-  broker1: dev-eun-mqqm-es-pip-0001.northeurope.cloudapp.azure.com
-  broker2: dev-eun-mqqm-es-pip-0002.northeurope.cloudapp.azure.com
+  broker1: 10.105.116.25
+  broker2: 10.105.116.26
   queueManager1: AZMQES01
   queueManager2: AZMQES02
   channel: CONNECT.SVRCONN
@@ -27,12 +27,13 @@ spring:
   profiles: dev
   data:
     mongodb:
-      host: dev-es-azure-eun-0001-shard-00-00-o2trl.azure.mongodb.net:27017,dev-es-azure-eun-0001-shard-00-01-o2trl.azure.mongodb.net:27017,dev-es-azure-eun-0001-shard-00-02-o2trl.azure.mongodb.net:27017
+      host: dev-es-azure-eun-0001-o2trl.azure.mongodb.net
       username: botman
       database: dev-es-0001
       authentication-database: admin
-      collectionName: Product_09
+      collectionName: Product_EnumConversion
       replicaset: dev-es-azure-eun-0001-shard-0
+      port: 27017
 product:
   endpoint: https://product-service.dev.platform.mnscorp.net
 mq:
@@ -43,12 +44,13 @@ spring:
   profiles: stage
   data:
     mongodb:
-      host: dev-es-azure-eun-0002-shard-00-00-o2trl.azure.mongodb.net:27017,dev-es-azure-eun-0002-shard-00-01-o2trl.azure.mongodb.net:27017,dev-es-azure-eun-0002-shard-00-02-o2trl.azure.mongodb.net:27017
+      host: dev-es-azure-eun-0002-o2trl.azure.mongodb.net
       username: botman
       database: stage-es-0001
       authentication-database: admin
-      collectionName: Product_08
+      collectionName: Product_11
       replicaset: dev-es-azure-eun-0002-shard-0
+      port: 27017
 product:
   endpoint: https://product-service-stage.dev.platform.mnscorp.net
 mq:
