@@ -8,8 +8,8 @@ import com.marksandspencer.utils.files.FileUtils;
 import org.json.simple.parser.ParseException;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.extension.ExtendWith;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -33,7 +33,7 @@ import java.util.Set;
 import java.util.concurrent.TimeUnit;
 import java.util.stream.Collectors;
 
-import static org.junit.Assert.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
 
 @ExtendWith(SpringExtension.class)
@@ -75,7 +75,6 @@ public class MessageProcessingAcceptanceTest {
 
     @BeforeEach
     public void setUp() {
-//        System.setProperty("kafka.bootstrap-server", embeddedKafka.getBrokersAsString());
         this.template =  buildKafkaTemplate();
         this.template.setDefaultTopic(topic);
     }
