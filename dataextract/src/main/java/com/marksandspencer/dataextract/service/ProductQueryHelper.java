@@ -145,6 +145,8 @@ public class ProductQueryHelper  {
 				+ 	"'comparativePricing':'$$$ver.comparativePricing',"
 				+	"'unitNetWeight':{ '$cond': { if:  { '$not':['$$$ver.unitNetWeight']} , then: '$$REMOVE', else: '$$$ver.unitNetWeight'}}, "
 				+	"'drainedWeight':{ '$cond': { if:  { '$not':['$$$ver.drainedWeight']} , then: '$$REMOVE', else: '$$$ver.drainedWeight'}}, "
+				+  	"'repStartDate' :" + getDateToStringQuery("$$$ver.repStartDate") + COMMA_STRING
+				+  	"'repEndDate' :" + getDateToStringQuery("$$$ver.repEndDate") + ""
 				+  	"}}}}}," ;
 	}
 
