@@ -2,12 +2,12 @@ product:
   apiKey: DummyKey
   endpoint: http://localhost
 spring:
+  security:
+    user:
+      name: mfs
+      roles: USER
   main:
     allow-bean-definition-overriding: true
-    security:
-      user:
-        name: mfs
-        roles: USER
   profiles:
     active: dev
     include: 'credentials'
