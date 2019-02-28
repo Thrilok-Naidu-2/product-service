@@ -59,7 +59,7 @@ import java.util.List;
         "properties",
         "productHierarchies"
         })
-@Document(collection = "#{applicationConfig.getCollectionName()}")
+@Document(collection = "#{@applicationConfig.getCollectionName()}")
 public class Product {
 
     /**

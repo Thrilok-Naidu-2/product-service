@@ -16,7 +16,7 @@ public class ProductDeletedExtractQueries implements DataExtractQueries<ProductD
 
 	private final ProductDeletedRepository productDeletedRepository;
 
-	@Value("${processing.productExtract.queryTimeInDays}")
+	@Value("${processing.productextract.queryTimeInDays}")
 	private int daysToMinus;
 
 	@Autowired
