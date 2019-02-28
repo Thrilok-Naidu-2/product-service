@@ -7,10 +7,10 @@ import com.marksandspencer.extractor.factory.StatusEventResultFactory;
 import com.marksandspencer.extractor.parser.StatusEventParser;
 import com.marksandspencer.extractor.repository.StatusEventDeletedProductRepository;
 import com.marksandspencer.extractor.repository.StatusEventRepository;
-import org.junit.BeforeClass;
-import org.junit.Test;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Test;
 
-import static org.mockito.Matchers.any;
+import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
@@ -32,7 +32,7 @@ public class StatusEventDeletedProductHandlerTest {
     private static ProductStatusEvent productStatusEvent;
 
 
-    @BeforeClass
+    @BeforeAll
     public static void getMessage() {
         productStatusEvent = new ProductStatusEvent();
     }
@@ -40,7 +40,7 @@ public class StatusEventDeletedProductHandlerTest {
     @Test
     public void shouldNotSaveDeletedProduct() throws Exception {
         when(statusEventParser.parseEventToStatusEventEntity(productStatusEvent)).thenReturn(defaultStatusEvent);
-        when(statusEventDeletedProductRepository.exists(any(String.class))).thenReturn(true);
+        when(statusEventDeletedProductRepository.existsById(any(String.class))).thenReturn(true);
         deletedProductHandler.processEvent(productStatusEvent);
         verify(statusEventDeletedProductRepository, times(0)).save(any(StatusEventEntityDeletedProduct.class));
     }
@@ -48,7 +48,7 @@ public class StatusEventDeletedProductHandlerTest {
     @Test
     public void shouldSaveDeletedProductAndDeleteFromStatusEventEntity() throws Exception {
         when(statusEventParser.parseEventToStatusEventEntity(productStatusEvent)).thenReturn(defaultStatusEvent);
-        when(statusEventDeletedProductRepository.exists(any(String.class))).thenReturn(false);
+        when(statusEventDeletedProductRepository.existsById(any(String.class))).thenReturn(false);
         deletedProductHandler.processEvent(productStatusEvent);
         verify(statusEventDeletedProductRepository, times(1)).save(any(StatusEventEntityDeletedProduct.class));
         verify(statusEventRepository, times(1)).deleteByProductId(defaultStatusEvent.getProductId());

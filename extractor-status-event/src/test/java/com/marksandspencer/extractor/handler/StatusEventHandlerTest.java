@@ -5,12 +5,12 @@ import com.marksandspencer.extractor.domain.persistence.StatusEventEntity;
 import com.marksandspencer.extractor.factory.StatusEventResultFactory;
 import com.marksandspencer.extractor.parser.StatusEventParser;
 import com.marksandspencer.extractor.repository.StatusEventRepository;
-import org.junit.BeforeClass;
-import org.junit.Test;
-import org.mockito.Mockito;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Test;
 
 import java.time.Instant;
 
+import static org.mockito.ArgumentMatchers.isNull;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
@@ -36,7 +36,7 @@ public class StatusEventHandlerTest {
     private static ProductStatusEvent productStatusEvent;
 
 
-    @BeforeClass
+    @BeforeAll
     public static void getMessage() {
         productStatusEvent = new ProductStatusEvent();
     }
@@ -47,7 +47,7 @@ public class StatusEventHandlerTest {
         when(statusEventRepository.findByProductIdAndStatus(productId, status)).thenReturn(null);
         statusEventHandler.processEvent(productStatusEvent);
         verify(statusEventRepository, times(1)).save(defaultStatusEvent);
-        verify(statusEventRepository, times(0)).delete(Mockito.isNull(StatusEventEntity.class));
+        verify(statusEventRepository, times(0)).delete(isNull(StatusEventEntity.class));
     }
 
     @Test

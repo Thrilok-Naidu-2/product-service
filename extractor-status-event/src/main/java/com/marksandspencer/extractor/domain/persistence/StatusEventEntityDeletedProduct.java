@@ -15,7 +15,7 @@ import org.springframework.data.mongodb.core.mapping.Document;
 import java.time.Instant;
 
 @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
-@Document(collection = "#{applicationConfig.getDeletedProductCollectionName()}")
+@Document(collection = "#{@applicationConfig.getDeletedProductCollectionName()}")
 public class StatusEventEntityDeletedProduct {
 
     @JsonProperty
