@@ -138,6 +138,7 @@ public class Product {
     private Season season;
 
     @JsonProperty
+    @Field("isEcomExclusive")
     private Boolean ecomExclusive;
 
     @JsonProperty

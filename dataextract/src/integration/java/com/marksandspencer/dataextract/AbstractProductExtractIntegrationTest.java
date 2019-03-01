@@ -1,5 +1,6 @@
 package com.marksandspencer.dataextract;
 
+import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.marksandspencer.dataextract.configuration.BlobAccountConfig;
 import com.marksandspencer.dataextract.configuration.CommonProcessingConfig;
@@ -15,13 +16,15 @@ import com.marksandspencer.dataextract.testutils.ProductFactory;
 import com.marksandspencer.utils.raml.RamlValidator;
 import io.restassured.RestAssured;
 import io.restassured.module.jsv.JsonSchemaValidator;
-import io.restassured.parsing.Parser;
 import io.restassured.response.Response;
 import io.restassured.response.ValidatableResponse;
+import org.json.JSONException;
 import org.junit.After;
 import org.junit.Before;
 import org.junit.Test;
 import org.junit.runner.RunWith;
+import org.skyscreamer.jsonassert.JSONAssert;
+import org.skyscreamer.jsonassert.JSONCompareMode;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.context.embedded.LocalServerPort;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -48,6 +51,7 @@ import static com.marksandspencer.dataextract.domain.ProductEnums.AssortmentList
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.COMPLETED;
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.FAILED;
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.STARTED;
+import static com.marksandspencer.utils.json.util.JsonUtil.getJsonNodeFromString;
 import static io.restassured.RestAssured.basic;
 import static io.restassured.RestAssured.when;
 import static java.time.temporal.ChronoUnit.HOURS;
@@ -145,6 +149,8 @@ public abstract class AbstractProductExtractIntegrationTest {
     protected abstract String getExtractName();
 
     protected abstract String getRequestPath();
+
+    protected abstract JsonNode getExpectedExtractContent();
 
     @Autowired
     protected  CommonProcessingConfig processingConfig;
@@ -244,13 +250,6 @@ public abstract class AbstractProductExtractIntegrationTest {
                 .then()
                     .statusCode(HTTP_CODE_OK)
                     .body(JsonSchemaValidator.matchesJsonSchemaInClasspath(EXTRACT_CONTENT_SCHEMA_JSON));
-        Product[] products =
-                blobContent
-                        .defaultParser(Parser.JSON) //need to specify the JSON parser explicitly because the response comes back as application/octet-stream
-                        .extract().as(Product[].class);
-        Collection<Product> expectedProducts = getExpectedProducts();
-        assertThat(products.length, is(expectedProducts.size()));
-       // assertTrue("Expected products missing from results", asList(products).containsAll(expectedProducts));
     }
 
     @Test
@@ -283,6 +282,32 @@ public abstract class AbstractProductExtractIntegrationTest {
 
         assertThat(products.length, is(expectedProducts.size()));
        // assertTrue("Expected products missing from results", asList(products).containsAll(expectedProducts));
+    }
+
+    @Test
+    public void shouldProvideValidBlobFileInCompletedMessage() throws IOException {
+        givenFirstExtract();
+
+        startExtraction();
+
+        waitForCompletion();
+
+        ValidatableResponse completedMessage = sendExtractRequestAndAssertCompletedResponse();
+
+        String sasUri = getSasUri(completedMessage);
+
+        Response response = when().get(sasUri).then().statusCode(HTTP_CODE_OK).extract().response();
+
+        assertResponseFileIsAsExpected(response);
+    }
+
+    private void assertResponseFileIsAsExpected(Response response) throws JSONException {
+        final JsonNode json = getJsonNodeFromString(response.body().prettyPrint());
+        final JsonNode expectedJson = getExpectedExtractContent();
+		System.out.println("JSON" + json.toString());
+		System.out.println("EXP JSON" + expectedJson.toString());
+        //  No extra attributes, and non-strict array ordering
+        JSONAssert.assertEquals(expectedJson.toString(), json.toString(), JSONCompareMode.NON_EXTENSIBLE);
     }
 
     private String extractUnZipValidateAndReturnContent(Response response) throws IOException {

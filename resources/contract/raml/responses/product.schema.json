@@ -43,8 +43,7 @@
             "textDescType",
             "textDesc",
             "textLanguage"
-          ],
-          "additionalProperties": false
+          ]
         },
         "baseTradeItemFormat": {
           "description": "Only L or EA or KGM allowed. Defines the base units of the product. Mapping I0016/ArticleHeader/Article/BaseUoM",
@@ -124,8 +123,7 @@
                 "null"
               ]
             }
-          },
-          "additionalProperties": false
+          }
         },
         "assortmentListType": {
           "description": "Defines whether the article is foods, Clothing&Home or both. Used to filter. Mapping I0016/ArticleHeader/AssortmentListType. A = C&H, B=Food, C=Outlet",
@@ -224,8 +222,7 @@
             "numberOfServings": {
               "$ref": "#/definitions/product/definitions/numberOfServings"
             }
-          },
-          "additionalProperties": false
+          }
         },
         "alcoholPercentage": {
           "description": "Percentage of alcohol contained in the base unit trade item. Includes decimal point e.g. 12.5. Mapping I0016/ArticleHeader/Article/AlcoholPercentage",
@@ -254,8 +251,7 @@
             "secondarySizeDesc": {
               "$ref": "#/definitions/product/definitions/secondarySizeDesc"
             }
-          },
-          "additionalProperties": false
+          }
         },
         "primarySizeDesc": {
           "description": "This is the primary size description of the article.  Mapping IF productCategory = singleArticle AND Assortment Type = (A or C) then set to '1SIZE', ELSEIF I0022/Z1MD_W1RFNOD/Z1MD_W1RFOBJ/Z1MD_W1RFOBJT/OBJ_DESC, where language is english, Z1MD_CABNM/CHARTYP =1, Z1MD_W1RFNOD/NODE_NAME = I0016/article/PrimSizeRange and Z1MD_W1RFNOD/NODE_LEVEL = 02, I0022/Z1MD_W1RFNOD/Z1MD_W1RFOBJ/CSTFLD03 (last 2 chars due to I0016 CDF defn) = PrimSizeIndex",
@@ -297,8 +293,7 @@
           "required": [
             "primarySizeRange",
             "primarySizeIndex"
-          ],
-          "additionalProperties": false
+          ]
         },
         "colours": {
           "type": "array",
@@ -351,8 +346,7 @@
               "chart",
               "code",
               "descriptions"
-            ],
-            "additionalProperties": false
+            ]
           }
         },
         "ecomExclusive": {
@@ -369,8 +363,7 @@
             "year": {
               "$ref": "#/definitions/product/definitions/year"
             }
-          },
-          "additionalProperties": false
+          }
         },
         "seasonId": {
           "description": "identifies the season in the GM Merchandising Planning calendar. Mapping I0016/ArticleHeader/Article/Season - first two chars and mapping to enum values i.e. SP = Spring",
@@ -599,8 +592,7 @@
           },
           "required": [
             "version"
-          ],
-          "additionalProperties": false
+          ]
         },
         "productLife": {
           "type": "object",
@@ -616,8 +608,7 @@
           "required": [
             "totalShelfLife",
             "periodIndicator"
-          ],
-          "additionalProperties": false
+          ]
         },
         "totalShelfLife": {
           "description": "Period for which the material will keep in total, that is, from the date of production to the shelf life expiration date. Mapping I0016/ArticleHeader/Article/TotalShelfLife",
@@ -660,8 +651,7 @@
               "type": "string",
               "maxLength": 18
             }
-          },
-          "additionalProperties": false
+          }
         },
         "tax": {
           "description": "tax classification and category of the product",
@@ -750,8 +740,7 @@
             },
             "required": [
               "country"
-            ],
-            "additionalProperties": false
+            ]
           }
         },
         "productRestrictions": {
@@ -778,12 +767,10 @@
                 },
                 "required": [
                   "country"
-                ],
-                "additionalProperties": false
+                ]
               }
             }
-          },
-          "additionalProperties": false
+          }
         },
         "strokeDesc": {
           "description": "Tactical - as we should have a style and colour grouping. This is the description of the parent stroke.",
@@ -806,8 +793,7 @@
             "required": [
               "language",
               "description"
-            ],
-            "additionalProperties": false
+            ]
           }
         },
         "suspendedDate": {
@@ -843,8 +829,7 @@
                 "Automatic"
               ]
             }
-          },
-          "additionalProperties": false
+          }
         },
         "freshChilled": {
           "type": "object",
@@ -868,8 +853,7 @@
                 "NotDefined"
               ]
             }
-          },
-          "additionalProperties": false
+          }
         },
         "customs": {
           "description": "mports and exports of trade items typically require classification codes to determine appropriate duties and tariffs e.g. CommodityCode (CCN)",
@@ -882,8 +866,7 @@
           },
           "required": [
             "commodityCode"
-          ],
-          "additionalProperties": false
+          ]
         },
         "suppliers": {
           "description": "Suppliers of the Product.",
@@ -914,16 +897,14 @@
                   "required": [
                     "factoryID",
                     "primaryFactory"
-                  ],
-                  "additionalProperties": false
+                  ]
                 }
               }
             },
             "required": [
               "supplierID",
               "factories"
-            ],
-            "additionalProperties": false
+            ]
           }
         },
         "pack": {
@@ -938,8 +919,7 @@
                 "minLength": 18,
                 "maxLength": 128
               }
-            },
-            "additionalProperties": false
+            }
           }
         },
         "hierarchies": {
@@ -957,8 +937,7 @@
           "required": [
             "product",
             "merchandising"
-          ],
-          "additionalProperties": false
+          ]
         },
         "properties": {
           "description": "additional properties of a product",
@@ -980,8 +959,7 @@
               "description": "Defines whether the product has been custom made for customer. True implies it is custom made. mapped from I0016/Article/CustomMadeInd",
               "type": "boolean"
             }
-          },
-          "additionalProperties": false
+          }
         },
         "bom": {
           "type": "object",
@@ -1000,8 +978,7 @@
             "bomProductId",
             "quantity",
             "unitQuantity"
-          ],
-          "additionalProperties": false
+          ]
         },
         "bomProductId": {
           "description": "Unique identifier of the BOM product. Mapping I0016/ArticleHeader/Article/BOM/BOMComponentArtNo ",
@@ -1161,8 +1138,7 @@
         "status",
         "tax",
         "hierarchies"
-      ],
-      "additionalProperties": false
+      ]
     },
     "bomView": {
       "type": "object",
@@ -1181,8 +1157,7 @@
       "required": [
         "productId",
         "boms"
-      ],
-      "additionalProperties": false
+      ]
     }
   },
   "type": "object"

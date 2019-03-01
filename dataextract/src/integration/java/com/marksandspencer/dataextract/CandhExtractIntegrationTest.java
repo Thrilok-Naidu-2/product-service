@@ -1,10 +1,13 @@
 package com.marksandspencer.dataextract;
 
 
+import com.fasterxml.jackson.databind.JsonNode;
 import com.marksandspencer.dataextract.domain.Product;
 
 
 import java.util.Collection;
+
+import static com.marksandspencer.utils.files.FileUtils.getJsonFromFile;
 
 public class CandhExtractIntegrationTest extends AbstractProductExtractIntegrationTest {
 
@@ -20,6 +23,11 @@ public class CandhExtractIntegrationTest extends AbstractProductExtractIntegrati
     @Override
     protected String getRequestPath() {
         return DATA_EXTRACT_PATH;
+    }
+
+    @Override
+    protected JsonNode getExpectedExtractContent() {
+        return getJsonFromFile("candhproduct_extract.json");
     }
 
     @Override
