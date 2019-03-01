@@ -12,6 +12,7 @@ import com.marksandspencer.dataextract.domain.status.ExtractStatus;
 import com.marksandspencer.dataextract.repository.DataExtractStatusRepository;
 import com.marksandspencer.dataextract.repository.ProductRepository;
 import com.marksandspencer.dataextract.testutils.ProductFactory;
+import com.marksandspencer.utils.files.FileUtils;
 import com.marksandspencer.utils.raml.RamlValidator;
 import io.restassured.RestAssured;
 import io.restassured.module.jsv.JsonSchemaValidator;
@@ -22,6 +23,7 @@ import org.junit.After;
 import org.junit.Before;
 import org.junit.Test;
 import org.junit.runner.RunWith;
+import org.skyscreamer.jsonassert.JSONAssert;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.context.embedded.LocalServerPort;
@@ -108,6 +110,8 @@ public abstract class AbstractProductBomExtractIntegrationTest {
     private static final String[] SCHEMA_EXTENSIONS = {"schema.json"};
 
     protected abstract String getDataExtractPath();
+
+    protected abstract String getExpectedJsonPath();
 
     @LocalServerPort
     protected int port;
@@ -239,6 +243,7 @@ public abstract class AbstractProductBomExtractIntegrationTest {
 
     @Test
     public void shouldProvideValidZippedBlobUrlInCompletedMessage() throws IOException {
+
         givenFirstExtract();
 
         sendExtractRequestAndAssertStartedResponse();
@@ -260,6 +265,10 @@ public abstract class AbstractProductBomExtractIntegrationTest {
 
         assertThat(productWithBom.length, is(expectedProductsBom().size()));
         assertTrue("Expected products missing from results", asList(productWithBom).containsAll(expectedProductsBom()));
+
+        String expected = FileUtils.getJsonFromFile(getExpectedJsonPath()).toString();
+        JSONAssert.assertEquals(expected, content, false);
+
     }
 
     @Test
@@ -442,5 +451,6 @@ public abstract class AbstractProductBomExtractIntegrationTest {
         productWithBomList.add(new ProductWithBom(PRODUCT_ID, testProduct.getBoms()));
         return productWithBomList;
     }
+
 
 }
