@@ -1,0 +1,60 @@
+[
+  {
+    "productId": "000000022498216004",
+    "lastUpdatedSource": "2019-02-16T07:13:35.110Z",
+    "status": "05",
+    "assortmentListType": "ClothingAndHome",
+    "version": [
+      {
+        "version": 0,
+        "barcodes": {
+          "shortCode": [
+            "12345",
+            "67890"
+          ],
+          "ean13": [
+            "0123456701234"
+          ],
+          "ean8": [
+            "12345678"
+          ],
+          "upc": [
+            "01234567"
+          ],
+          "upcA": [
+            "182289010021"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "productId": "111111111100011113",
+    "lastUpdatedSource": "2019-03-01T07:13:35.110Z",
+    "status": "05",
+    "assortmentListType": "ClothingAndHome",
+    "version": [
+      {
+        "version": 0,
+        "barcodes": {
+          "shortCode": [
+            "12345",
+            "67890"
+          ],
+          "ean13": [
+            "0123456701234"
+          ],
+          "ean8": [
+            "12345678"
+          ],
+          "upc": [
+            "01234567"
+          ],
+          "upcA": [
+            "182289010021"
+          ]
+        }
+      }
+    ]
+  }
+]
