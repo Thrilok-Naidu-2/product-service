@@ -453,7 +453,7 @@
 						]
 					},
 					"status": {
-						"description": "Defines the planned status in the country.  Mapped from I0016/ArticleHeader/Article/Site/RPType. ND is Not Planned, Z1 is active, Z2 is inactive",
+						"description": "Defines the planned status in the country.  Expected to be mandatory for foods form status 5, else issues in test system - so needs a separate test case. Mapped from I0016/ArticleHeader/Article/Site/RPType. ND is Not Planned, Z1 is active, Z2 is inactive",
 						"type": "string",
 						"enum": [
 							"Active",
