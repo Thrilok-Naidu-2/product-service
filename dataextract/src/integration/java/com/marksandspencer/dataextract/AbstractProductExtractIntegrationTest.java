@@ -1,5 +1,6 @@
 package com.marksandspencer.dataextract;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.marksandspencer.dataextract.configuration.BlobAccountConfig;
 import com.marksandspencer.dataextract.configuration.CommonProcessingConfig;
 import com.marksandspencer.dataextract.configuration.ProductConfig;
@@ -14,6 +15,7 @@ import com.marksandspencer.dataextract.testutils.ProductFactory;
 import com.marksandspencer.utils.raml.RamlValidator;
 import io.restassured.RestAssured;
 import io.restassured.module.jsv.JsonSchemaValidator;
+import io.restassured.parsing.Parser;
 import io.restassured.response.Response;
 import io.restassured.response.ValidatableResponse;
 import org.junit.After;
@@ -39,7 +41,6 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
 import java.util.zip.GZIPInputStream;
-
 
 import static com.marksandspencer.dataextract.domain.ProductEnums.AssortmentListType.C_AND_H;
 import static com.marksandspencer.dataextract.domain.ProductEnums.AssortmentListType.FOODS;
@@ -243,6 +244,13 @@ public abstract class AbstractProductExtractIntegrationTest {
                 .then()
                     .statusCode(HTTP_CODE_OK)
                     .body(JsonSchemaValidator.matchesJsonSchemaInClasspath(EXTRACT_CONTENT_SCHEMA_JSON));
+        Product[] products =
+                blobContent
+                        .defaultParser(Parser.JSON) //need to specify the JSON parser explicitly because the response comes back as application/octet-stream
+                        .extract().as(Product[].class);
+        Collection<Product> expectedProducts = getExpectedProducts();
+        assertThat(products.length, is(expectedProducts.size()));
+       // assertTrue("Expected products missing from results", asList(products).containsAll(expectedProducts));
     }
 
     @Test
@@ -264,6 +272,17 @@ public abstract class AbstractProductExtractIntegrationTest {
                         .statusCode(HTTP_CODE_OK)
                         .extract()
                         .response();
+
+        String content = extractUnZipValidateAndReturnContent(response);
+
+        ObjectMapper mapper = new ObjectMapper();
+
+        Product[] products = mapper.readValue(content, Product[].class);
+
+        Collection<Product> expectedProducts = getExpectedProducts();
+
+        assertThat(products.length, is(expectedProducts.size()));
+       // assertTrue("Expected products missing from results", asList(products).containsAll(expectedProducts));
     }
 
     private String extractUnZipValidateAndReturnContent(Response response) throws IOException {

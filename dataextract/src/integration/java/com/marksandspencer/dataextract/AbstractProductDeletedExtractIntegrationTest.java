@@ -1,6 +1,7 @@
 package com.marksandspencer.dataextract;
 
 
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.marksandspencer.dataextract.configuration.BlobAccountConfig;
 import com.marksandspencer.dataextract.configuration.CommonProcessingConfig;
 import com.marksandspencer.dataextract.configuration.ProductConfig;
@@ -15,9 +16,11 @@ import com.marksandspencer.utils.raml.RamlValidator;
 import io.restassured.RestAssured;
 import io.restassured.module.jsv.JsonSchemaValidator;
 
+import io.restassured.parsing.Parser;
 import io.restassured.response.Response;
 import io.restassured.response.ValidatableResponse;
 
+import org.apache.commons.collections.CollectionUtils;
 import org.junit.After;
 import org.junit.Before;
 
@@ -39,6 +42,7 @@ import java.io.UnsupportedEncodingException;
 import java.net.URLDecoder;
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
+import java.util.Arrays;
 import java.util.List;
 import java.util.zip.GZIPInputStream;
 
@@ -199,6 +203,13 @@ public abstract class AbstractProductDeletedExtractIntegrationTest {
                     .statusCode(HTTP_CODE_OK)
                     .body(JsonSchemaValidator.matchesJsonSchemaInClasspath(EXTRACT_PRODUCT_DELETED_CONTENT_SCHEMA_JSON));
 
+        ProductDeleted[] productDeleted =
+                blobContent
+                        .defaultParser(Parser.JSON) //need to specify the JSON parser explicitly because the response comes back as application/octet-stream
+                        .extract().as(ProductDeleted[].class);
+        assertThat(productDeleted.length, is(expectedDeletedProducts().size()));
+        assertTrue("Expected products missing from results", CollectionUtils.isEqualCollection(Arrays.asList(productDeleted), expectedDeletedProducts()));
+
     }
 
     @Test
@@ -226,6 +237,14 @@ public abstract class AbstractProductDeletedExtractIntegrationTest {
                         .statusCode(HTTP_CODE_OK)
                         .extract()
                         .response();
+        String content = extractUnZipValidateAndReturnContent(response);
+
+        ObjectMapper mapper = new ObjectMapper();
+
+        ProductDeleted [] productDeleted = mapper.readValue(content, ProductDeleted [].class);
+
+        assertThat( productDeleted.length, is(expectedDeletedProducts().size()));
+        assertTrue("Expected products missing from results", CollectionUtils.isEqualCollection(Arrays.asList(productDeleted), expectedDeletedProducts()));
 
     }
 
