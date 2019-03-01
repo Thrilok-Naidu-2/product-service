@@ -41,7 +41,6 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
 import java.util.zip.GZIPInputStream;
-import static java.util.Arrays.asList;
 
 import static com.marksandspencer.dataextract.domain.ProductEnums.AssortmentListType.C_AND_H;
 import static com.marksandspencer.dataextract.domain.ProductEnums.AssortmentListType.FOODS;
