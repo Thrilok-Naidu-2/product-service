@@ -56,7 +56,6 @@ import static com.marksandspencer.utils.json.util.JsonUtil.getJsonNodeFromString
 import static io.restassured.RestAssured.basic;
 import static io.restassured.RestAssured.when;
 import static java.time.temporal.ChronoUnit.HOURS;
-import static java.util.Arrays.asList;
 import static java.util.Arrays.stream;
 import static org.hamcrest.CoreMatchers.is;
 import static org.junit.Assert.assertEquals;

@@ -226,19 +226,6 @@ public abstract class AbstractProductDeletedExtractIntegrationTest {
 
     }
 
-    private void assertResponseFileIsAsExpected(Response response) {
-        final JsonNode content = getJsonNodeFromString(response.body().prettyPrint());
-        JsonNode expected = FileUtils.getJsonFromFile(getExpectedJsonPath());
-        if (expected.isArray()) {
-            for (final JsonNode objNode : expected) {
-                String productId = objNode.findValue("productId").asText();
-                /** Overwriting lastUpdatedSource as dataextract dex only pick records updated in last 14 days*/
-                ((ObjectNode)objNode).put("lastUpdatedSource", productDeletedMap.get(productId).toString());
-            }
-        }
-        JSONAssert.assertEquals(expected.toString(), content.toString(), JSONCompareMode.NON_EXTENSIBLE);
-    }
-
     @Test
     public void shouldValidateRamlForApiConsole() {
         final List<String> validationResults = RamlValidator.validateRamlForApiConsole(RAML_FOLDER_PATH, "api.raml", SCHEMA_EXTENSIONS);
@@ -276,13 +263,26 @@ public abstract class AbstractProductDeletedExtractIntegrationTest {
         assertResponseFileIsAsExpected(content);
     }
 
+    private void assertResponseFileIsAsExpected(Response response) {
+        final JsonNode content = getJsonNodeFromString(response.body().prettyPrint());
+        JsonNode expected = FileUtils.getJsonFromFile(getExpectedJsonPath());
+        if (expected.isArray()) {
+            for (final JsonNode objNode : expected) {
+                String productId = objNode.findValue("productId").asText();
+                /** Overwriting lastUpdatedSource as dataextract dex only pick records updated in last 14 days*/
+                ((ObjectNode) objNode).put("lastUpdatedSource", productDeletedMap.get(productId).toString());
+            }
+        }
+        JSONAssert.assertEquals(expected.toString(), content.toString(), JSONCompareMode.NON_EXTENSIBLE);
+    }
+
     private void assertResponseFileIsAsExpected(String content) {
         JsonNode expected = FileUtils.getJsonFromFile(getExpectedJsonPath());
         if (expected.isArray()) {
             for (final JsonNode objNode : expected) {
                 String productId = objNode.findValue("productId").asText();
                 /** Overwriting lastUpdatedSource as dataextract dex only pick records updated in last 14 days*/
-               ((ObjectNode)objNode).put("lastUpdatedSource", productDeletedMap.get(productId).toString());
+                ((ObjectNode) objNode).put("lastUpdatedSource", productDeletedMap.get(productId).toString());
             }
         }
         JSONAssert.assertEquals(expected.toString(), content, JSONCompareMode.NON_EXTENSIBLE);
