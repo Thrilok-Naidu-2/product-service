@@ -1,7 +1,8 @@
 package com.marksandspencer.dataextract;
 
-
+import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.node.ObjectNode;
 import com.marksandspencer.dataextract.configuration.BlobAccountConfig;
 import com.marksandspencer.dataextract.configuration.CommonProcessingConfig;
 import com.marksandspencer.dataextract.configuration.ProductConfig;
@@ -12,6 +13,7 @@ import com.marksandspencer.dataextract.domain.status.ExtractStatus;
 import com.marksandspencer.dataextract.repository.DataExtractStatusRepository;
 import com.marksandspencer.dataextract.repository.ProductDeletedRepository;
 import com.marksandspencer.dataextract.testutils.ProductDeletedFactory;
+import com.marksandspencer.utils.files.FileUtils;
 import com.marksandspencer.utils.raml.RamlValidator;
 import io.restassured.RestAssured;
 import io.restassured.module.jsv.JsonSchemaValidator;
@@ -26,6 +28,9 @@ import org.junit.Before;
 
 import org.junit.Test;
 import org.junit.runner.RunWith;
+
+import org.skyscreamer.jsonassert.JSONAssert;
+import org.skyscreamer.jsonassert.JSONCompareMode;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.context.embedded.LocalServerPort;
@@ -43,7 +48,9 @@ import java.net.URLDecoder;
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
 import java.util.Arrays;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.zip.GZIPInputStream;
 
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.COMPLETED;
@@ -126,12 +133,15 @@ public abstract class AbstractProductDeletedExtractIntegrationTest {
 
     protected abstract String getRequestPath();
 
+    protected abstract String getExpectedJsonPath();
+
     @Autowired
     protected  CommonProcessingConfig processingConfig;
 
     @Value("${processing.productExtract.queryTimeInDays}")
     private int daysToMinus;
 
+    private Map<String, Instant> productDeletedMap;
 
     @Before
     public void setup() {
@@ -246,6 +256,15 @@ public abstract class AbstractProductDeletedExtractIntegrationTest {
         assertThat( productDeleted.length, is(expectedDeletedProducts().size()));
         assertTrue("Expected products missing from results", CollectionUtils.isEqualCollection(Arrays.asList(productDeleted), expectedDeletedProducts()));
 
+        JsonNode expected = FileUtils.getJsonFromFile(getExpectedJsonPath());
+        if (expected.isArray()) {
+            for (final JsonNode objNode : expected) {
+                String productId = objNode.findValue("productId").asText();
+                /** Overwriting lastUpdatedSource as dataextract dex only pick records updated in last 14 days*/
+               ((ObjectNode)objNode).put("lastUpdatedSource", productDeletedMap.get(productId).toString());
+            }
+        }
+        JSONAssert.assertEquals(expected.toString(), content, JSONCompareMode.NON_EXTENSIBLE);
     }
 
 	private void sendExtractRequestAndAssertStartedResponse() {
@@ -330,7 +349,10 @@ public abstract class AbstractProductDeletedExtractIntegrationTest {
 
     private List<ProductDeleted> createTestProduct() {
         List<ProductDeleted> productDeleteds = ProductDeletedFactory.getProductsList(daysToMinus);
-        productDeleteds.forEach(deletedProd -> productDeletedRepository.save(deletedProd));
+        productDeletedMap = new HashMap<>();
+        productDeleteds.forEach(deletedProd -> {
+            productDeletedMap.put(deletedProd.getProductId(), deletedProd.getLastUpdatedSource());
+            productDeletedRepository.save(deletedProd); });
         return productDeleteds;
     }
 
