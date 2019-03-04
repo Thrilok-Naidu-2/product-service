@@ -54,6 +54,18 @@
         "status": "Active"
       }
     ],
+    "properties": {
+      "boxedHanging": "Hanging",
+      "customMade": false
+    },
+
+    "strokeDesc":[
+
+      {
+        "language": "EN",
+        "description": "PANA PTX60 H/THEA"
+      }
+    ],
     "ecomExclusive": false,
     "freshChilled": {
       "catchweightType": "Catchweight",
@@ -188,6 +200,7 @@
     "tax": [
       {
         "country": "GB",
+        "inputTaxIndicator": "1",
         "outputTax": [
           {
             "category": "ABCD",
@@ -288,6 +301,18 @@
         "salesProfile": "2590",
         "salesProfileDesc": "MEALS",
         "status": "Active"
+      }
+    ],
+    "properties": {
+      "boxedHanging": "Hanging",
+      "customMade": false
+    },
+
+    "strokeDesc":[
+
+      {
+        "language": "EN",
+        "description": "PANA PTX60 H/THEA"
       }
     ],
     "ecomExclusive": false,
@@ -424,6 +449,7 @@
     "tax": [
       {
         "country": "GB",
+        "inputTaxIndicator": "1",
         "outputTax": [
           {
             "category": "ABCD",
@@ -524,6 +550,18 @@
         "salesProfile": "2590",
         "salesProfileDesc": "MEALS",
         "status": "Active"
+      }
+    ],
+    "properties": {
+      "boxedHanging": "Hanging",
+      "customMade": false
+    },
+
+    "strokeDesc":[
+
+      {
+        "language": "EN",
+        "description": "PANA PTX60 H/THEA"
       }
     ],
     "ecomExclusive": false,
@@ -660,6 +698,7 @@
     "tax": [
       {
         "country": "GB",
+        "inputTaxIndicator": "1",
         "outputTax": [
           {
             "category": "ABCD",

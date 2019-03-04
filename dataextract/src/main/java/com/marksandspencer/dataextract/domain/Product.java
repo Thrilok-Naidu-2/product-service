@@ -490,6 +490,14 @@ public class Product {
         this.productHierarchies = productHierarchies;
     }
 
+    public List<StrokeDescription> getStrokeDesc() {
+        return strokeDesc;
+    }
+
+    public void setStrokeDesc(final List<StrokeDescription> strokeDesc) {
+        this.strokeDesc = strokeDesc;
+    }
+
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;

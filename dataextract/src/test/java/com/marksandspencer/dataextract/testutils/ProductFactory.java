@@ -4,6 +4,7 @@ import com.marksandspencer.dataextract.domain.BillOfMaterial;
 import com.marksandspencer.dataextract.domain.Product;
 import com.marksandspencer.dataextract.domain.ProductEnums;
 import com.marksandspencer.dataextract.domain.ProductHierarchy;
+import com.marksandspencer.dataextract.domain.ProductProperties;
 import com.marksandspencer.dataextract.domain.Season;
 import com.marksandspencer.dataextract.domain.Version;
 import com.marksandspencer.dataextract.domain.StrokeDescription;
@@ -208,6 +209,7 @@ public class ProductFactory {
 		Tax tax = new Tax();
 
 		tax.setCountry("GB");
+		tax.setInputTaxIndicator("1");
 
 		List<Tax.OutputTax> outputTaxList = new ArrayList<>();
 		Tax.OutputTax outputTax = new Tax.OutputTax();
@@ -230,6 +232,12 @@ public class ProductFactory {
 
 		taxes.add(tax);
 		product.setTax(taxes);
+
+		ProductProperties productProperties = new ProductProperties();
+		productProperties.setBoxedHanging(ProductEnums.BoxedHanging.HANGING);
+		productProperties.setCustomMade(false);
+		product.setProperties(productProperties);
+
 		final ProductGroups groups = new ProductGroups();
 		groups.setOrder(ProductGroups.OrderType.DEPOSIT_PAID);
 		groups.setHospOrderingGrpID("testId");
@@ -239,6 +247,7 @@ public class ProductFactory {
 		strokeDescription.setDescription("PANA PTX60 H/THEA");
 		strokeDescription.setLanguage("EN");
 		strokeDescriptions.add(strokeDescription);
+		product.setStrokeDesc(strokeDescriptions);
 		final StoreDisplaySales storeDisplaySales = new StoreDisplaySales();
 		storeDisplaySales.setDisplayMethod(StoreDisplaySales.DisplayMethod.UNIT);
 		storeDisplaySales.setCouponAccepted(true);
