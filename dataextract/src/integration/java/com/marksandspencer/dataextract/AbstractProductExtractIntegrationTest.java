@@ -58,6 +58,7 @@ import static io.restassured.RestAssured.when;
 import static java.time.temporal.ChronoUnit.HOURS;
 import static java.util.Arrays.stream;
 import static org.hamcrest.CoreMatchers.is;
+import static org.javers.common.collections.Arrays.asList;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertThat;
 import static org.junit.Assert.assertTrue;
@@ -257,7 +258,7 @@ public abstract class AbstractProductExtractIntegrationTest {
                         .extract().as(Product[].class);
         Collection<Product> expectedProducts = getExpectedProducts();
         assertThat(products.length, is(expectedProducts.size()));
-       // assertTrue("Expected products missing from results", asList(products).containsAll(expectedProducts));
+        assertTrue("Expected products missing from results", asList(products).containsAll(expectedProducts));
     }
 
     @Test
@@ -289,7 +290,7 @@ public abstract class AbstractProductExtractIntegrationTest {
         Collection<Product> expectedProducts = getExpectedProducts();
 
         assertThat(products.length, is(expectedProducts.size()));
-       // assertTrue("Expected products missing from results", asList(products).containsAll(expectedProducts));
+        assertTrue("Expected products missing from results", asList(products).containsAll(expectedProducts));
     }
 
     @Test
