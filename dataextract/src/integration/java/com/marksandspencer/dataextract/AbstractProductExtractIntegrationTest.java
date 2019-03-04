@@ -16,6 +16,7 @@ import com.marksandspencer.dataextract.testutils.ProductFactory;
 import com.marksandspencer.utils.raml.RamlValidator;
 import io.restassured.RestAssured;
 import io.restassured.module.jsv.JsonSchemaValidator;
+import io.restassured.parsing.Parser;
 import io.restassured.response.Response;
 import io.restassured.response.ValidatableResponse;
 import org.json.JSONException;
@@ -55,6 +56,7 @@ import static com.marksandspencer.utils.json.util.JsonUtil.getJsonNodeFromString
 import static io.restassured.RestAssured.basic;
 import static io.restassured.RestAssured.when;
 import static java.time.temporal.ChronoUnit.HOURS;
+import static java.util.Arrays.asList;
 import static java.util.Arrays.stream;
 import static org.hamcrest.CoreMatchers.is;
 import static org.junit.Assert.assertEquals;
@@ -250,6 +252,13 @@ public abstract class AbstractProductExtractIntegrationTest {
                 .then()
                     .statusCode(HTTP_CODE_OK)
                     .body(JsonSchemaValidator.matchesJsonSchemaInClasspath(EXTRACT_CONTENT_SCHEMA_JSON));
+        Product[] products =
+                blobContent
+                        .defaultParser(Parser.JSON) //need to specify the JSON parser explicitly because the response comes back as application/octet-stream
+                        .extract().as(Product[].class);
+        Collection<Product> expectedProducts = getExpectedProducts();
+        assertThat(products.length, is(expectedProducts.size()));
+       // assertTrue("Expected products missing from results", asList(products).containsAll(expectedProducts));
     }
 
     @Test
