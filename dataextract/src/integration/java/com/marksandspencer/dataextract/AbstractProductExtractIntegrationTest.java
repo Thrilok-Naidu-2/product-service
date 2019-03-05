@@ -261,7 +261,7 @@ public abstract class AbstractProductExtractIntegrationTest {
 
         Collection<Product> expectedProducts = getExpectedProducts();
         assertThat(products.length, is(expectedProducts.size()));
-        //assertTrue("Expected products missing from results", asList(products).containsAll(expectedProducts));
+        assertTrue("Expected products missing from results", asList(products).containsAll(expectedProducts));
 
         assertResponseFileIsAsExpected((Response) blobContent.extract());
     }
