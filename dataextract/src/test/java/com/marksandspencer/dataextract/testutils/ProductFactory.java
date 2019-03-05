@@ -173,6 +173,11 @@ public class ProductFactory {
 		product.setSize(SIZE);
 		product.setColourDesc("RED");
 		product.setBaseTradeItemFormat(ProductEnums.BaseTradeItemFormat.EA);
+		final List<Product.Pack> pack = new ArrayList<>();
+		Product.Pack productPack = new Product.Pack();
+		productPack.setPackID("000000000060084998DIS");
+		pack.add(productPack);
+		product.setPack(pack);
 
 		List<Version> versions = new ArrayList<>();
 		Version version = new Version();
