@@ -118,7 +118,7 @@ public class ProductFactory {
 		product.setHierarchyLevel8(HIERARCHY_LEVEL_8);
 		product.setColourCode(COLOUR_CODE);
 		product.setAssortmentListType(ProductEnums.AssortmentListType.OUTLET);
-		product.setLastUpdatedSource(Instant.parse("2019-03-01T07:18:04.333Z"));
+		product.setLastUpdatedSource(Instant.parse("2019-03-01T07:18:04Z"));
 		final Product.DemandPlanning demandPlanning = new Product.DemandPlanning();
 		demandPlanning.setActivationDate(ACTIVATION_DATE);
 		demandPlanning.setCountry("GB");
