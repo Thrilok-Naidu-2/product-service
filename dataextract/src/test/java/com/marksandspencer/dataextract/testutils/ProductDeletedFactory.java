@@ -41,8 +41,8 @@ public class ProductDeletedFactory {
 		final List<ProductDeleted> list = new ArrayList<>();
 		list.add(ProductDeletedFactory.getDeletedProduct(aValidProductId, Instant.now()));
 
-		Instant oneDayBack = ZonedDateTime.now(ZoneOffset.UTC).minusDays(daysToMinus - 1).toInstant();
-		list.add(ProductDeletedFactory.getDeletedProduct(anotherValidProductId, oneDayBack));
+		Instant thirteenDaysBack = ZonedDateTime.now(ZoneOffset.UTC).minusDays(daysToMinus - 1).toInstant();
+		list.add(ProductDeletedFactory.getDeletedProduct(anotherValidProductId, thirteenDaysBack));
 
 		return list;
 	}
