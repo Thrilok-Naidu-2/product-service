@@ -26,7 +26,7 @@ public class FoodsExtractIntegrationTest extends AbstractProductExtractIntegrati
 
     @Override
     protected JsonNode getExpectedExtractContent() {
-        return getJsonFromFile("foodproduct_extract.json");
+        return getJsonFromFile("food_product_extract.json");
     }
 
     @Override

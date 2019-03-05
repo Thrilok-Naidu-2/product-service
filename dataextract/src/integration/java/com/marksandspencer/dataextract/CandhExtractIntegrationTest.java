@@ -27,7 +27,7 @@ public class CandhExtractIntegrationTest extends AbstractProductExtractIntegrati
 
     @Override
     protected JsonNode getExpectedExtractContent() {
-        return getJsonFromFile("candhproduct_extract.json");
+        return getJsonFromFile("candh_product_extract.json");
     }
 
     @Override

@@ -17,18 +17,14 @@ import com.marksandspencer.utils.files.FileUtils;
 import com.marksandspencer.utils.raml.RamlValidator;
 import io.restassured.RestAssured;
 import io.restassured.module.jsv.JsonSchemaValidator;
-
 import io.restassured.parsing.Parser;
 import io.restassured.response.Response;
 import io.restassured.response.ValidatableResponse;
-
 import org.apache.commons.collections.CollectionUtils;
 import org.junit.After;
 import org.junit.Before;
-
 import org.junit.Test;
 import org.junit.runner.RunWith;
-
 import org.skyscreamer.jsonassert.JSONAssert;
 import org.skyscreamer.jsonassert.JSONCompareMode;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -195,6 +191,7 @@ public abstract class AbstractProductDeletedExtractIntegrationTest {
         sendExtractRequestAndAssertCompletedResponse();
     }
 
+    //This test requires the system time to be in UTC timezone
     @Test
     public void shouldProvideValidBlobUrlInCompletedMessage() throws IOException {
         givenFirstExtract();
@@ -232,6 +229,7 @@ public abstract class AbstractProductDeletedExtractIntegrationTest {
         assertTrue(validationResults.isEmpty());
     }
 
+    //This test requires the system time to be in UTC timezone
     @Test
     public void shouldProvideValidZippedBlobUrlInCompletedMessage() throws IOException {
         givenFirstExtract();
@@ -366,13 +364,11 @@ public abstract class AbstractProductDeletedExtractIntegrationTest {
         ensureStatusEmpty();
     }
 
-
-
     private List<ProductDeleted> createTestProduct() {
         List<ProductDeleted> productDeleteds = ProductDeletedFactory.getProductsList(daysToMinus);
         productDeletedMap = new HashMap<>();
         productDeleteds.forEach(deletedProd -> {
-            productDeletedMap.put(deletedProd.getProductId(), deletedProd.getLastUpdatedSource());
+            productDeletedMap.put(deletedProd.getProductId(), deletedProd.getLastUpdatedSource().truncatedTo(ChronoUnit.SECONDS));
             productDeletedRepository.save(deletedProd); });
         return productDeleteds;
     }

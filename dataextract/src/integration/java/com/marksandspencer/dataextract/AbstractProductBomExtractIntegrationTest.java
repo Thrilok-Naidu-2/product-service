@@ -216,6 +216,7 @@ public abstract class AbstractProductBomExtractIntegrationTest {
         sendExtractRequestAndAssertCompletedResponse();
     }
 
+    //This test requires the system time to be in UTC timezone
     @Test
     public void shouldProvideValidBlobUrlInCompletedMessage() throws IOException {
         givenFirstExtract();
@@ -249,6 +250,7 @@ public abstract class AbstractProductBomExtractIntegrationTest {
         JSONAssert.assertEquals(expectedJson.toString(), actualJson.toString(), JSONCompareMode.NON_EXTENSIBLE);
     }
 
+    //This test requires the system time to be in UTC timezone
     @Test
     public void shouldProvideValidZippedBlobUrlInCompletedMessage() throws IOException {
 

@@ -7,7 +7,7 @@ public class ProductDeletedExtractIntegrationTest extends AbstractProductDeleted
 
     private static final String DATA_EXTRACT_PATH = "/api/products/v1/dataextract/deletedProducts";
 
-    protected static final String EXPECTED_JSON = "productdeleted_extract.json";
+    protected static final String EXPECTED_JSON = "product_deleted_extract.json";
 
     @Override
     protected String getExtractName() {
