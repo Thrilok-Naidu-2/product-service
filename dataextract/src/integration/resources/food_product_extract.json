@@ -1,0 +1,744 @@
+[
+  {
+    "parentProductId": "1-2-1",
+    "legacyProductId": "06478636",
+    "productType": "Fashion",
+    "merchandiseCat": "Womenswear",
+    "productCategory": "SingleArticle",
+    "barcodes": {
+      "UPC": "01234567",
+      "EAN13": "0123456701234",
+      "EAN8": "12345678",
+      "SHORTCODE": "1234",
+      "UPCA": "182289010021"
+    },
+    "status": "05",
+    "assortmentListType": "Foods",
+    "strokeNumber": "1050",
+    "hierarchyLevel8": "G10-1000T",
+    "colourCode": "Y0",
+    "barcodeIndicator": true,
+    "colourDesc": "RED",
+    "customs": {
+      "commodityCode": "1904101000"
+    },
+    "productDescriptions": [
+      {
+        "textDescType": "LONG",
+        "textDesc": "1136 PANA PTX60 H/THEA Y0, 1SIZE",
+        "textLanguage": "FR"
+      }
+    ],
+    "consumerInformation": {
+      "alcoholPercentage": 0.0,
+      "numberOfServings": 0.25
+    },
+    "productRestrictions": {
+      "ageRestriction": [
+        {
+          "country": "BE",
+          "value": 1
+        },
+        {
+          "country": "GB",
+          "value": 2
+        },
+        {
+          "country": "IE",
+          "value": 0
+        },
+        {
+          "country": "FR",
+          "value": 0
+        }
+      ]
+    },
+    "size": {
+      "primarySizeDesc": "primary",
+      "primarySizePosition": 0,
+      "secondarySizeDesc": "secondary",
+      "secondarySizePosition": 1
+    },
+    "legacySize": {
+      "primarySizeRange": "P2",
+      "primarySizeIndex": 3,
+      "secondarySizeRange": "S2",
+      "secondarySizeIndex": 4
+    },
+    "colours": [
+      {
+        "chart": "MandS",
+        "code": "Y0",
+        "descriptions": [
+          {
+            "description": "BLACK",
+            "language": "EN"
+          }
+        ]
+      }
+    ],
+    "season": {
+      "season": "Spring",
+      "year": "2017"
+    },
+    "productLife": {
+      "periodIndicator": "Month",
+      "totalShelfLife": "0"
+    },
+    "baseTradeItemFormat": "EA",
+    "groups": {
+      "order": "DepositPaid",
+      "hospOrderingGrpID": "testId"
+    },
+    "tax": [
+      {
+        "country": "GB",
+        "outputTax": [
+          {
+            "outputTaxType": 1,
+            "category": "ABCD",
+            "classification": "A"
+          }
+        ],
+        "splitTaxRate": [
+          {
+            "categoryValue": "ABCD",
+            "classificationValue": "B",
+            "percentage": 2.0
+          }
+        ],
+        "inputTaxIndicator": "1"
+      }
+    ],
+    "strokeDesc": [
+      {
+        "language": "EN",
+        "description": "PANA PTX60 H/THEA"
+      }
+    ],
+    "storeDisplaySales": {
+      "displayMethod": "Unit",
+      "couponAccepted": true,
+      "serviceWarranty": true,
+      "hospStkMovementType": "Automatic"
+    },
+    "freshChilled": {
+      "tillcard": true,
+      "typeCode": false,
+      "catchweightType": "Catchweight"
+    },
+    "suppliers": [
+      {
+        "supplierID": "M02391",
+        "factories": [
+          {
+            "factoryID": "1000009386",
+            "primaryFactory": false
+          }
+        ]
+      }
+    ],
+    "properties": {
+      "boxedHanging": "Hanging",
+      "customMade": false
+    },
+    "hierarchies": {
+      "product": "G10-1000T",
+      "merchandising": "Womenswear"
+    },
+    "boms": [
+      {
+        "bomProductId": "000000000060120486",
+        "quantity": 2.0,
+        "unitQuantity": "P1"
+      },
+      {
+        "bomProductId": "000000000060120487",
+        "quantity": 3.0,
+        "unitQuantity": "EA"
+      }
+    ],
+    "productHierarchies": [
+      {
+        "nodeId": "G8-T0441V",
+        "nodeDescription": "PANASONIC",
+        "level": "08"
+      },
+      {
+        "nodeId": "G7-T0456",
+        "nodeDescription": "HOME THEATRE",
+        "level": "07"
+      },
+      {
+        "nodeId": "G6-T048",
+        "nodeDescription": "HOME VIDEO",
+        "level": "06"
+      },
+      {
+        "nodeId": "G5-T04",
+        "nodeDescription": "TECHNOLOGY",
+        "level": "05"
+      },
+      {
+        "nodeId": "G4-30",
+        "nodeDescription": "Gifting",
+        "level": "04"
+      },
+      {
+        "nodeId": "G3-05",
+        "nodeDescription": "HOME FURNISHINGS",
+        "level": "03"
+      },
+      {
+        "nodeId": "G2-GM",
+        "nodeDescription": "GM1",
+        "level": "02"
+      },
+      {
+        "nodeId": "MS",
+        "nodeDescription": "M&S Active Hierarchy",
+        "level": "01"
+      }
+    ],
+    "productId": "000011",
+    "lastUpdatedSource": "2019-03-01T07:18:04Z",
+    "suspendedDate": "2016-09-26",
+    "ecomExclusive": false,
+    "demandPlanning": [
+      {
+        "country": "GB",
+        "salesProfile": "2590",
+        "salesProfileDesc": "MEALS",
+        "status": "Active",
+        "activationDate": "2014-09-26",
+        "activeForOrderingStart": "2017-12-22",
+        "activeForOrderingEnd": "9999-12-23"
+      }
+    ],
+    "version": [
+      {
+        "version": 0,
+        "depth": "Depth",
+        "height": "Height",
+        "unitsOfDimension": "cm",
+        "volume": "Volume",
+        "grossWeight": "GrossWeight",
+        "unitsOfVolume": "ml",
+        "barcodes": {
+          "shortCode": [
+            "12345",
+            "67890"
+          ],
+          "ean13": [
+            "0123456701234"
+          ],
+          "ean8": [
+            "12345678"
+          ],
+          "upc": [
+            "01234567"
+          ],
+          "upcA": [
+            "182289010021"
+          ]
+        },
+        "unitNetWeight": 55,
+        "drainedWeight": 33
+      }
+    ]
+  },
+  {
+    "parentProductId": "1-2-1",
+    "legacyProductId": "06478636",
+    "productType": "Fashion",
+    "merchandiseCat": "Womenswear",
+    "productCategory": "SingleArticle",
+    "barcodes": {
+      "UPC": "01234567",
+      "EAN13": "0123456701234",
+      "EAN8": "12345678",
+      "SHORTCODE": "1234",
+      "UPCA": "182289010021"
+    },
+    "status": "05",
+    "assortmentListType": "Foods",
+    "strokeNumber": "1050",
+    "hierarchyLevel8": "G10-1000T",
+    "colourCode": "Y0",
+    "barcodeIndicator": true,
+    "colourDesc": "RED",
+    "customs": {
+      "commodityCode": "1904101000"
+    },
+    "productDescriptions": [
+      {
+        "textDescType": "LONG",
+        "textDesc": "1136 PANA PTX60 H/THEA Y0, 1SIZE",
+        "textLanguage": "FR"
+      }
+    ],
+    "consumerInformation": {
+      "alcoholPercentage": 0.0
+    },
+    "productRestrictions": {
+      "ageRestriction": [
+        {
+          "country": "BE",
+          "value": 1
+        },
+        {
+          "country": "GB",
+          "value": 2
+        },
+        {
+          "country": "IE",
+          "value": 0
+        },
+        {
+          "country": "FR",
+          "value": 0
+        }
+      ]
+    },
+    "size": {
+      "primarySizeDesc": "primary",
+      "primarySizePosition": 0,
+      "secondarySizeDesc": "secondary",
+      "secondarySizePosition": 1
+    },
+    "legacySize": {
+      "primarySizeRange": "P2",
+      "primarySizeIndex": 3,
+      "secondarySizeRange": "S2",
+      "secondarySizeIndex": 4
+    },
+    "colours": [
+      {
+        "chart": "MandS",
+        "code": "Y0",
+        "descriptions": [
+          {
+            "description": "BLACK",
+            "language": "EN"
+          }
+        ]
+      }
+    ],
+    "season": {
+      "season": "Spring",
+      "year": "2017"
+    },
+    "productLife": {
+      "periodIndicator": "Month",
+      "totalShelfLife": "0"
+    },
+    "baseTradeItemFormat": "EA",
+    "groups": {
+      "order": "DepositPaid",
+      "hospOrderingGrpID": "testId"
+    },
+    "tax": [
+      {
+        "country": "GB",
+        "outputTax": [
+          {
+            "outputTaxType": 1,
+            "category": "ABCD",
+            "classification": "A"
+          }
+        ],
+        "splitTaxRate": [
+          {
+            "categoryValue": "ABCD",
+            "classificationValue": "B",
+            "percentage": 2.0
+          }
+        ],
+        "inputTaxIndicator": "1"
+      }
+    ],
+    "strokeDesc": [
+      {
+        "language": "EN",
+        "description": "PANA PTX60 H/THEA"
+      }
+    ],
+    "storeDisplaySales": {
+      "displayMethod": "Unit",
+      "couponAccepted": true,
+      "serviceWarranty": true,
+      "hospStkMovementType": "Automatic"
+    },
+    "freshChilled": {
+      "tillcard": true,
+      "typeCode": false,
+      "catchweightType": "Catchweight"
+    },
+    "suppliers": [
+      {
+        "supplierID": "M02391",
+        "factories": [
+          {
+            "factoryID": "1000009386",
+            "primaryFactory": false
+          }
+        ]
+      }
+    ],
+    "properties": {
+      "boxedHanging": "Hanging",
+      "customMade": false
+    },
+    "hierarchies": {
+      "product": "G10-1000T",
+      "merchandising": "Womenswear"
+    },
+    "boms": [
+      {
+        "bomProductId": "000000000060120486",
+        "quantity": 2.0,
+        "unitQuantity": "P1"
+      },
+      {
+        "bomProductId": "000000000060120487",
+        "quantity": 3.0,
+        "unitQuantity": "EA"
+      }
+    ],
+    "productHierarchies": [
+      {
+        "nodeId": "G8-T0441V",
+        "nodeDescription": "PANASONIC",
+        "level": "08"
+      },
+      {
+        "nodeId": "G7-T0456",
+        "nodeDescription": "HOME THEATRE",
+        "level": "07"
+      },
+      {
+        "nodeId": "G6-T048",
+        "nodeDescription": "HOME VIDEO",
+        "level": "06"
+      },
+      {
+        "nodeId": "G5-T04",
+        "nodeDescription": "TECHNOLOGY",
+        "level": "05"
+      },
+      {
+        "nodeId": "G4-30",
+        "nodeDescription": "Gifting",
+        "level": "04"
+      },
+      {
+        "nodeId": "G3-05",
+        "nodeDescription": "HOME FURNISHINGS",
+        "level": "03"
+      },
+      {
+        "nodeId": "G2-GM",
+        "nodeDescription": "GM1",
+        "level": "02"
+      },
+      {
+        "nodeId": "MS",
+        "nodeDescription": "M&S Active Hierarchy",
+        "level": "01"
+      }
+    ],
+    "productId": "000012",
+    "lastUpdatedSource": "2019-03-01T07:18:04Z",
+    "suspendedDate": "2016-09-26",
+    "ecomExclusive": false,
+    "demandPlanning": [
+      {
+        "country": "GB",
+        "salesProfile": "2590",
+        "salesProfileDesc": "MEALS",
+        "status": "Active",
+        "activationDate": "2014-09-26",
+        "activeForOrderingStart": "2017-12-22",
+        "activeForOrderingEnd": "9999-12-23"
+      }
+    ],
+    "version": [
+      {
+        "version": 0,
+        "depth": "Depth",
+        "height": "Height",
+        "unitsOfDimension": "cm",
+        "volume": "Volume",
+        "grossWeight": "GrossWeight",
+        "unitsOfVolume": "ml",
+        "barcodes": {
+          "shortCode": [
+            "12345",
+            "67890"
+          ],
+          "ean13": [
+            "0123456701234"
+          ],
+          "ean8": [
+            "12345678"
+          ],
+          "upc": [
+            "01234567"
+          ],
+          "upcA": [
+            "182289010021"
+          ]
+        },
+        "unitNetWeight": 55,
+        "drainedWeight": 33
+      }
+    ]
+  },
+  {
+    "parentProductId": "1-2-1",
+    "legacyProductId": "06478636",
+    "productType": "Fashion",
+    "merchandiseCat": "Womenswear",
+    "productCategory": "SingleArticle",
+    "barcodes": {
+      "UPC": "01234567",
+      "EAN13": "0123456701234",
+      "EAN8": "12345678",
+      "SHORTCODE": "1234",
+      "UPCA": "182289010021"
+    },
+    "status": "05",
+    "assortmentListType": "Foods",
+    "strokeNumber": "1050",
+    "hierarchyLevel8": "G10-1000T",
+    "colourCode": "Y0",
+    "barcodeIndicator": true,
+    "colourDesc": "RED",
+    "customs": {
+      "commodityCode": "1904101000"
+    },
+    "productDescriptions": [
+      {
+        "textDescType": "LONG",
+        "textDesc": "1136 PANA PTX60 H/THEA Y0, 1SIZE",
+        "textLanguage": "FR"
+      }
+    ],
+    "consumerInformation": {
+      "alcoholPercentage": 0.0
+    },
+    "productRestrictions": {
+      "ageRestriction": [
+        {
+          "country": "BE",
+          "value": 1
+        },
+        {
+          "country": "GB",
+          "value": 2
+        },
+        {
+          "country": "IE",
+          "value": 0
+        },
+        {
+          "country": "FR",
+          "value": 0
+        }
+      ]
+    },
+    "size": {
+      "primarySizeDesc": "primary",
+      "primarySizePosition": 0,
+      "secondarySizeDesc": "secondary",
+      "secondarySizePosition": 1
+    },
+    "legacySize": {
+      "primarySizeRange": "P2",
+      "primarySizeIndex": 3,
+      "secondarySizeRange": "S2",
+      "secondarySizeIndex": 4
+    },
+    "colours": [
+      {
+        "chart": "MandS",
+        "code": "Y0",
+        "descriptions": [
+          {
+            "description": "BLACK",
+            "language": "EN"
+          }
+        ]
+      }
+    ],
+    "season": {
+      "season": "Spring",
+      "year": "2017"
+    },
+    "productLife": {
+      "periodIndicator": "Month",
+      "totalShelfLife": "0"
+    },
+    "baseTradeItemFormat": "EA",
+    "groups": {
+      "order": "DepositPaid",
+      "hospOrderingGrpID": "testId"
+    },
+    "tax": [
+      {
+        "country": "GB",
+        "outputTax": [
+          {
+            "outputTaxType": 1,
+            "category": "ABCD",
+            "classification": "A"
+          }
+        ],
+        "splitTaxRate": [
+          {
+            "categoryValue": "ABCD",
+            "classificationValue": "B",
+            "percentage": 2.0
+          }
+        ],
+        "inputTaxIndicator": "1"
+      }
+    ],
+    "strokeDesc": [
+      {
+        "language": "EN",
+        "description": "PANA PTX60 H/THEA"
+      }
+    ],
+    "storeDisplaySales": {
+      "displayMethod": "Unit",
+      "couponAccepted": true,
+      "serviceWarranty": true,
+      "hospStkMovementType": "Automatic"
+    },
+    "freshChilled": {
+      "tillcard": true,
+      "typeCode": false,
+      "catchweightType": "Catchweight"
+    },
+    "suppliers": [
+      {
+        "supplierID": "M02391",
+        "factories": [
+          {
+            "factoryID": "1000009386",
+            "primaryFactory": false
+          }
+        ]
+      }
+    ],
+    "properties": {
+      "boxedHanging": "Hanging",
+      "customMade": false
+    },
+    "hierarchies": {
+      "product": "G10-1000T",
+      "merchandising": "Womenswear"
+    },
+    "boms": [
+      {
+        "bomProductId": "000000000060120486",
+        "quantity": 2.0,
+        "unitQuantity": "P1"
+      },
+      {
+        "bomProductId": "000000000060120487",
+        "quantity": 3.0,
+        "unitQuantity": "EA"
+      }
+    ],
+    "productHierarchies": [
+      {
+        "nodeId": "G8-T0441V",
+        "nodeDescription": "PANASONIC",
+        "level": "08"
+      },
+      {
+        "nodeId": "G7-T0456",
+        "nodeDescription": "HOME THEATRE",
+        "level": "07"
+      },
+      {
+        "nodeId": "G6-T048",
+        "nodeDescription": "HOME VIDEO",
+        "level": "06"
+      },
+      {
+        "nodeId": "G5-T04",
+        "nodeDescription": "TECHNOLOGY",
+        "level": "05"
+      },
+      {
+        "nodeId": "G4-30",
+        "nodeDescription": "Gifting",
+        "level": "04"
+      },
+      {
+        "nodeId": "G3-05",
+        "nodeDescription": "HOME FURNISHINGS",
+        "level": "03"
+      },
+      {
+        "nodeId": "G2-GM",
+        "nodeDescription": "GM1",
+        "level": "02"
+      },
+      {
+        "nodeId": "MS",
+        "nodeDescription": "M&S Active Hierarchy",
+        "level": "01"
+      }
+    ],
+    "productId": "000013",
+    "lastUpdatedSource": "2019-03-01T07:18:04Z",
+    "suspendedDate": "2016-09-26",
+    "ecomExclusive": false,
+    "demandPlanning": [
+      {
+        "country": "GB",
+        "salesProfile": "2590",
+        "salesProfileDesc": "MEALS",
+        "status": "Active",
+        "activationDate": "2014-09-26",
+        "activeForOrderingStart": "2017-12-22",
+        "activeForOrderingEnd": "9999-12-23"
+      }
+    ],
+    "version": [
+      {
+        "version": 0,
+        "depth": "Depth",
+        "height": "Height",
+        "unitsOfDimension": "cm",
+        "volume": "Volume",
+        "grossWeight": "GrossWeight",
+        "unitsOfVolume": "ml",
+        "barcodes": {
+          "shortCode": [
+            "12345",
+            "67890"
+          ],
+          "ean13": [
+            "0123456701234"
+          ],
+          "ean8": [
+            "12345678"
+          ],
+          "upc": [
+            "01234567"
+          ],
+          "upcA": [
+            "182289010021"
+          ]
+        },
+        "unitNetWeight": 55,
+        "drainedWeight": 33
+      }
+    ]
+  }
+]

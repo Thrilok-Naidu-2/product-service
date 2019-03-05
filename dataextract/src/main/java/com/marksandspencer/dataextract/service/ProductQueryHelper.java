@@ -36,7 +36,7 @@ public class ProductQueryHelper  {
 
         String dbQuery = matchForAssortmentListType(ProductDataExtractConstants.FOODS)
                     + 	"{'$project':{'_id':0,'productId':'$_id','productDescriptions' :1,'parentProductId':1,"
-					+	" 'lastUpdatedSource' :{ '$cond': { if:  { '$not':['$lastUpdatedSource']} , then: '$$REMOVE', else: { $dateToString: { format: '%Y-%m-%dT%H:%M:%S.%LZ', date: '$lastUpdatedSource' } } }},"
+					+	" 'lastUpdatedSource' :{ '$cond': { if:  { '$not':['$lastUpdatedSource']} , then: '$$REMOVE', else: { $dateToString: { format: '%Y-%m-%dT%H:%M:%SZ', date: '$lastUpdatedSource' } } }},"
         			+ 	"'legacyProductId':1,'productType':1,'merchandiseCat':1,'productCategory':1,'barcodes':1,'status':1,'assortmentListType':1,"
 				    + 	"'strokeNumber':1,'hierarchyLevel8':1,'barcodeIndicator':1,'colourDesc':1,'colourCode':1,'customs':1,'consumerInformation':1,"
 					+ 	"'size':1,'legacySize':1,'colours':1,'season':1,'baseTradeItemFormat':1,'productLife':1,'productRestrictions':1,"
@@ -50,7 +50,7 @@ public class ProductQueryHelper  {
     public String getQueryForCandhExtract() {
         String dbQuery = matchForCandh(ProductDataExtractConstants.C_AND_H, ProductDataExtractConstants.OUTLET)
 				+ 	"{'$project':{'_id':0,'productId':'$_id','productDescriptions' :1,'parentProductId':1,"
-				+	" 'lastUpdatedSource' :{ '$cond': { if:  { '$not':['$lastUpdatedSource']} , then: '$$REMOVE', else: { $dateToString: { format: '%Y-%m-%dT%H:%M:%S.%LZ', date: '$lastUpdatedSource' } } }},"
+				+	" 'lastUpdatedSource' :{ '$cond': { if:  { '$not':['$lastUpdatedSource']} , then: '$$REMOVE', else: { $dateToString: { format: '%Y-%m-%dT%H:%M:%SZ', date: '$lastUpdatedSource' } } }},"
 				+ 	"'legacyProductId':1,'productType':1,'merchandiseCat':1,'productCategory':1,'barcodes':1,'status':1,'assortmentListType':1,"
 				+ 	"'strokeNumber':1,'hierarchyLevel8':1,'barcodeIndicator':1,'colourDesc':1,'colourCode':1,'customs':1,"
 				+ 	"'size':1,'legacySize':1,'colours':1,'season':1,'baseTradeItemFormat':1,"
@@ -66,7 +66,7 @@ public class ProductQueryHelper  {
         String dbQuery =  "{'$project':{'_id':0,'productId':'$_id','productDescriptions' :1,'parentProductId':1,"
 				+	"'legacyProductId':1,'productType':1,'merchandiseCat':1,'productCategory':1,'barcodes':1,'status':1,'assortmentListType':1,"
 				+	"'strokeNumber':1,'hierarchyLevel8':1,'barcodeIndicator':1,'colourDesc':1,'colourCode':1,'customs':1,'consumerInformation':1,"
-				+	" 'lastUpdatedSource' :{ '$cond': { if:  { '$not':['$lastUpdatedSource']} , then: '$$REMOVE', else: { $dateToString: { format: '%Y-%m-%dT%H:%M:%S.%LZ', date: '$lastUpdatedSource' } } }},"
+				+	" 'lastUpdatedSource' :{ '$cond': { if:  { '$not':['$lastUpdatedSource']} , then: '$$REMOVE', else: { $dateToString: { format: '%Y-%m-%dT%H:%M:%SZ', date: '$lastUpdatedSource' } } }},"
 				+	"'size':1,'legacySize':1,'colours':1,'season':1,'baseTradeItemFormat':1,'productLife':1,'productRestrictions':1,"
 				+	"'groups':1,'tax':1,'strokeDesc':1,'storeDisplaySales':1,'freshChilled':1,'suppliers':1,"
 				+ 	"'suspendedDate' :" + getDateToStringQuery("$suspendedDate") + COMMA_STRING
@@ -87,7 +87,7 @@ public class ProductQueryHelper  {
 		String date = formatter.format( queryTime );
 		String dbQuery = matchForProductDeletion(date)
 				+ 	"{'$project':{'_id':0,'productId':'$_id',"
-				+	" 'lastUpdatedSource' :{ '$cond': { if:  { '$not':['$lastUpdatedSource']} , then: '$$REMOVE', else: { $dateToString: { format: '%Y-%m-%dT%H:%M:%S.%LZ', date: '$lastUpdatedSource' } } }},"
+				+	" 'lastUpdatedSource' :{ '$cond': { if:  { '$not':['$lastUpdatedSource']} , then: '$$REMOVE', else: { $dateToString: { format: '%Y-%m-%dT%H:%M:%SZ', date: '$lastUpdatedSource' } } }},"
 				+ 	"'status':1,'assortmentListType':1,"
 				+ 	"'version':1"
 				+ 	"}}";

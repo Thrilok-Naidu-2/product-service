@@ -22,6 +22,7 @@ import io.restassured.response.ValidatableResponse;
 import org.json.JSONException;
 import org.junit.After;
 import org.junit.Before;
+import org.junit.Ignore;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.skyscreamer.jsonassert.JSONAssert;
@@ -234,6 +235,7 @@ public abstract class AbstractProductExtractIntegrationTest {
         sendExtractRequestAndAssertCompletedResponse();
     }
 
+    //This test requires the system time to be in UTC timezone
     @Test
     public void shouldProvideValidBlobUrlInCompletedMessage() throws IOException {
         givenFirstExtract();
@@ -252,15 +254,20 @@ public abstract class AbstractProductExtractIntegrationTest {
                 .then()
                     .statusCode(HTTP_CODE_OK)
                     .body(JsonSchemaValidator.matchesJsonSchemaInClasspath(EXTRACT_CONTENT_SCHEMA_JSON));
+
         Product[] products =
                 blobContent
                         .defaultParser(Parser.JSON) //need to specify the JSON parser explicitly because the response comes back as application/octet-stream
                         .extract().as(Product[].class);
+
         Collection<Product> expectedProducts = getExpectedProducts();
         assertThat(products.length, is(expectedProducts.size()));
         assertTrue("Expected products missing from results", asList(products).containsAll(expectedProducts));
+
+        assertResponseFileIsAsExpected((Response) blobContent.extract());
     }
 
+    //This test requires the system time to be in UTC timezone
     @Test
     public void shouldProvideValidZippedBlobUrlInCompletedMessage() throws IOException {
         givenFirstExtract();
@@ -291,21 +298,6 @@ public abstract class AbstractProductExtractIntegrationTest {
 
         assertThat(products.length, is(expectedProducts.size()));
         assertTrue("Expected products missing from results", asList(products).containsAll(expectedProducts));
-    }
-
-    @Test
-    public void shouldProvideValidBlobFileInCompletedMessage() throws IOException {
-        givenFirstExtract();
-
-        startExtraction();
-
-        waitForCompletion();
-
-        ValidatableResponse completedMessage = sendExtractRequestAndAssertCompletedResponse();
-
-        String sasUri = getSasUri(completedMessage);
-
-        Response response = when().get(sasUri).then().statusCode(HTTP_CODE_OK).extract().response();
 
         assertResponseFileIsAsExpected(response);
     }

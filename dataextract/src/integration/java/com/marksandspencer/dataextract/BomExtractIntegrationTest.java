@@ -8,7 +8,7 @@ public class BomExtractIntegrationTest extends AbstractProductBomExtractIntegrat
 
     private static final String DATA_EXTRACT_PATH = "/api/products/v1/dataextract/bom";
 
-    protected static final String EXPECTED_JSON = "bomproduct_extract.json";
+    protected static final String EXPECTED_JSON = "bom_product_extract.json";
 
     @Override
     protected String getDataExtractPath() {
