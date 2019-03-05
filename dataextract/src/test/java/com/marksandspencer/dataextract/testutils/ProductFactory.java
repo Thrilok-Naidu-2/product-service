@@ -83,9 +83,9 @@ public class ProductFactory {
 
     private static final String upcA = "182289010021";
 
-	private static final LocalDate SUSPENDED_DATE = LocalDate.of(2016, Month.SEPTEMBER, 27);
+	private static final LocalDate SUSPENDED_DATE = LocalDate.of(2016, Month.SEPTEMBER, 26);
 
-	private static final LocalDate ACTIVATION_DATE = LocalDate.of(2014, Month.SEPTEMBER, 27);
+	private static final LocalDate ACTIVATION_DATE = LocalDate.of(2014, Month.SEPTEMBER, 26);
 
 	public static List<Product> getProductsList() {
 		final List<Product> list = new ArrayList<>();

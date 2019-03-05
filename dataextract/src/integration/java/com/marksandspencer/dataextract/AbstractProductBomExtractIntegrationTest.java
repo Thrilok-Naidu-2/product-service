@@ -1,5 +1,6 @@
 package com.marksandspencer.dataextract;
 
+import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.marksandspencer.dataextract.configuration.BlobAccountConfig;
 import com.marksandspencer.dataextract.configuration.CommonProcessingConfig;
@@ -24,6 +25,7 @@ import org.junit.Before;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.skyscreamer.jsonassert.JSONAssert;
+import org.skyscreamer.jsonassert.JSONCompareMode;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.context.embedded.LocalServerPort;
@@ -47,6 +49,7 @@ import java.util.zip.GZIPInputStream;
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.COMPLETED;
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.FAILED;
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.STARTED;
+import static com.marksandspencer.utils.json.util.JsonUtil.getJsonNodeFromString;
 import static io.restassured.RestAssured.basic;
 import static io.restassured.RestAssured.when;
 import static java.time.temporal.ChronoUnit.HOURS;
@@ -239,6 +242,11 @@ public abstract class AbstractProductBomExtractIntegrationTest {
 
         assertThat(productsWithBom.length, is(expectedProductsBom().size()));
         assertTrue("Expected products missing from results", asList(productsWithBom).containsAll(expectedProductsBom()));
+
+        Response response = when().get(sasUri).then().statusCode(HTTP_CODE_OK).extract().response();
+        final JsonNode actualJson = getJsonNodeFromString(response.body().prettyPrint());
+        String expectedJson = FileUtils.getJsonFromFile(getExpectedJsonPath()).toString();
+        JSONAssert.assertEquals(expectedJson.toString(), actualJson.toString(), JSONCompareMode.NON_EXTENSIBLE);
     }
 
     @Test
@@ -267,7 +275,7 @@ public abstract class AbstractProductBomExtractIntegrationTest {
         assertTrue("Expected products missing from results", asList(productWithBom).containsAll(expectedProductsBom()));
 
         String expected = FileUtils.getJsonFromFile(getExpectedJsonPath()).toString();
-        JSONAssert.assertEquals(expected, content, false);
+        JSONAssert.assertEquals(expected, content, JSONCompareMode.NON_EXTENSIBLE);
 
     }
 
