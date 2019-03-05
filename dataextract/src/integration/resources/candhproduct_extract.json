@@ -201,6 +201,7 @@
       {
         "country": "GB",
         "inputTaxIndicator": "1",
+        "agencyCode": "code",
         "outputTax": [
           {
             "category": "ABCD",
@@ -245,7 +246,14 @@
         "unitsOfDimension": "cm",
         "unitsOfVolume": "ml",
         "version": 0,
-        "volume": "Volume"
+        "volume": "Volume",
+        "unitsOfWeight": "GRM",
+        "width": "125.000",
+        "comparativePricing": {
+          "unitsOfComparison": "MMQ",
+          "value": 33
+        }
+
       }
     ],
     "pack":[
@@ -292,7 +300,8 @@
       }
     ],
     "consumerInformation": {
-      "alcoholPercentage": 0
+      "alcoholPercentage": 0,
+      "numberOfServings": 0.25
     },
     "customs": {
       "commodityCode": "1904101000"
@@ -455,6 +464,7 @@
       {
         "country": "GB",
         "inputTaxIndicator": "1",
+        "agencyCode": "code",
         "outputTax": [
           {
             "category": "ABCD",
@@ -499,7 +509,13 @@
         "unitsOfDimension": "cm",
         "unitsOfVolume": "ml",
         "version": 0,
-        "volume": "Volume"
+        "volume": "Volume",
+        "unitsOfWeight": "GRM",
+        "width": "125.000",
+        "comparativePricing": {
+          "unitsOfComparison": "MMQ",
+          "value": 33
+        }
       }
     ],
     "pack":[
@@ -546,7 +562,8 @@
       }
     ],
     "consumerInformation": {
-      "alcoholPercentage": 0
+      "alcoholPercentage": 0,
+      "numberOfServings": 0.25
     },
     "customs": {
       "commodityCode": "1904101000"
@@ -709,6 +726,7 @@
       {
         "country": "GB",
         "inputTaxIndicator": "1",
+        "agencyCode": "code",
         "outputTax": [
           {
             "category": "ABCD",
@@ -753,7 +771,13 @@
         "unitsOfDimension": "cm",
         "unitsOfVolume": "ml",
         "version": 0,
-        "volume": "Volume"
+        "volume": "Volume",
+        "unitsOfWeight": "GRM",
+        "width": "125.000",
+        "comparativePricing": {
+          "unitsOfComparison": "MMQ",
+          "value": 33
+        }
       }
     ],
     "pack":[
@@ -800,7 +824,8 @@
       }
     ],
     "consumerInformation": {
-      "alcoholPercentage": 0
+      "alcoholPercentage": 0,
+      "numberOfServings": 0.25
     },
     "customs": {
       "commodityCode": "1904101000"
@@ -963,6 +988,7 @@
       {
         "country": "GB",
         "inputTaxIndicator": "1",
+        "agencyCode": "code",
         "outputTax": [
           {
             "category": "ABCD",
@@ -1007,7 +1033,13 @@
         "unitsOfDimension": "cm",
         "unitsOfVolume": "ml",
         "version": 0,
-        "volume": "Volume"
+        "volume": "Volume",
+        "unitsOfWeight": "GRM",
+        "width": "125.000",
+        "comparativePricing": {
+          "unitsOfComparison": "MMQ",
+          "value": 33
+        }
       }
     ],
     "pack":[
@@ -1054,7 +1086,8 @@
       }
     ],
     "consumerInformation": {
-      "alcoholPercentage": 0
+      "alcoholPercentage": 0,
+      "numberOfServings": 0.25
     },
     "customs": {
       "commodityCode": "1904101000"
@@ -1217,6 +1250,7 @@
       {
         "country": "GB",
         "inputTaxIndicator": "1",
+        "agencyCode": "code",
         "outputTax": [
           {
             "category": "ABCD",
@@ -1261,7 +1295,13 @@
         "unitsOfDimension": "cm",
         "unitsOfVolume": "ml",
         "version": 0,
-        "volume": "Volume"
+        "volume": "Volume",
+        "unitsOfWeight": "GRM",
+        "width": "125.000",
+        "comparativePricing": {
+          "unitsOfComparison": "MMQ",
+          "value": 33
+        }
       }
     ],
     "pack":[
@@ -1308,7 +1348,8 @@
       }
     ],
     "consumerInformation": {
-      "alcoholPercentage": 0
+      "alcoholPercentage": 0,
+      "numberOfServings": 0.25
     },
     "customs": {
       "commodityCode": "1904101000"
@@ -1471,6 +1512,7 @@
       {
         "country": "GB",
         "inputTaxIndicator": "1",
+        "agencyCode": "code",
         "outputTax": [
           {
             "category": "ABCD",
@@ -1515,7 +1557,13 @@
         "unitsOfDimension": "cm",
         "unitsOfVolume": "ml",
         "version": 0,
-        "volume": "Volume"
+        "volume": "Volume",
+        "unitsOfWeight": "GRM",
+        "width": "125.000",
+        "comparativePricing": {
+          "unitsOfComparison": "MMQ",
+          "value": 33
+        }
       }
     ],
     "pack":[
@@ -1562,7 +1610,8 @@
       }
     ],
     "consumerInformation": {
-      "alcoholPercentage": 0
+      "alcoholPercentage": 0,
+      "numberOfServings": 0.25
     },
     "customs": {
       "commodityCode": "1904101000"
@@ -1725,6 +1774,7 @@
       {
         "country": "GB",
         "inputTaxIndicator": "1",
+        "agencyCode": "code",
         "outputTax": [
           {
             "category": "ABCD",
@@ -1769,7 +1819,13 @@
         "unitsOfDimension": "cm",
         "unitsOfVolume": "ml",
         "version": 0,
-        "volume": "Volume"
+        "volume": "Volume",
+        "unitsOfWeight": "GRM",
+        "width": "125.000",
+        "comparativePricing": {
+          "unitsOfComparison": "MMQ",
+          "value": 33
+        }
       }
     ],
     "pack":[
@@ -1980,6 +2036,7 @@
       {
         "country": "GB",
         "inputTaxIndicator": "1",
+        "agencyCode": "code",
         "outputTax": [
           {
             "category": "ABCD",
@@ -2024,7 +2081,13 @@
         "unitsOfDimension": "cm",
         "unitsOfVolume": "ml",
         "version": 0,
-        "volume": "Volume"
+        "volume": "Volume",
+        "unitsOfWeight": "GRM",
+        "width": "125.000",
+        "comparativePricing": {
+          "unitsOfComparison": "MMQ",
+          "value": 33
+        }
       }
     ],
     "pack":[
@@ -2071,7 +2134,8 @@
       }
     ],
     "consumerInformation": {
-      "alcoholPercentage": 0
+      "alcoholPercentage": 0,
+      "numberOfServings": 0.25
     },
     "customs": {
       "commodityCode": "1904101000"
@@ -2233,6 +2297,7 @@
       {
         "country": "GB",
         "inputTaxIndicator": "1",
+        "agencyCode": "code",
         "outputTax": [
           {
             "category": "ABCD",
@@ -2277,7 +2342,13 @@
         "unitsOfDimension": "cm",
         "unitsOfVolume": "ml",
         "version": 0,
-        "volume": "Volume"
+        "volume": "Volume",
+        "unitsOfWeight": "GRM",
+        "width": "125.000",
+        "comparativePricing": {
+          "unitsOfComparison": "MMQ",
+          "value": 33
+        }
       }
     ],
     "pack":[
@@ -2324,7 +2395,8 @@
       }
     ],
     "consumerInformation": {
-      "alcoholPercentage": 0
+      "alcoholPercentage": 0,
+      "numberOfServings": 0.25
     },
     "customs": {
       "commodityCode": "1904101000"
@@ -2487,6 +2559,7 @@
       {
         "country": "GB",
         "inputTaxIndicator": "1",
+        "agencyCode": "code",
         "outputTax": [
           {
             "category": "ABCD",
@@ -2531,7 +2604,13 @@
         "unitsOfDimension": "cm",
         "unitsOfVolume": "ml",
         "version": 0,
-        "volume": "Volume"
+        "volume": "Volume",
+        "unitsOfWeight": "GRM",
+        "width": "125.000",
+        "comparativePricing": {
+          "unitsOfComparison": "MMQ",
+          "value": 33
+        }
       }
     ],
     "pack":[
@@ -2578,7 +2657,8 @@
       }
     ],
     "consumerInformation": {
-      "alcoholPercentage": 0
+      "alcoholPercentage": 0,
+      "numberOfServings": 0.25
     },
     "customs": {
       "commodityCode": "1904101000"
@@ -2741,6 +2821,7 @@
       {
         "country": "GB",
         "inputTaxIndicator": "1",
+        "agencyCode": "code",
         "outputTax": [
           {
             "category": "ABCD",
@@ -2785,7 +2866,13 @@
         "unitsOfDimension": "cm",
         "unitsOfVolume": "ml",
         "version": 0,
-        "volume": "Volume"
+        "volume": "Volume",
+        "unitsOfWeight": "GRM",
+        "width": "125.000",
+        "comparativePricing": {
+          "unitsOfComparison": "MMQ",
+          "value": 33
+        }
       }
     ],
     "pack":[
@@ -2832,7 +2919,8 @@
       }
     ],
     "consumerInformation": {
-      "alcoholPercentage": 0
+      "alcoholPercentage": 0,
+      "numberOfServings": 0.25
     },
     "customs": {
       "commodityCode": "1904101000"
@@ -2995,6 +3083,7 @@
       {
         "country": "GB",
         "inputTaxIndicator": "1",
+        "agencyCode": "code",
         "outputTax": [
           {
             "category": "ABCD",
@@ -3039,7 +3128,13 @@
         "unitsOfDimension": "cm",
         "unitsOfVolume": "ml",
         "version": 0,
-        "volume": "Volume"
+        "volume": "Volume",
+        "unitsOfWeight": "GRM",
+        "width": "125.000",
+        "comparativePricing": {
+          "unitsOfComparison": "MMQ",
+          "value": 33
+        }
       }
     ],
     "pack":[
@@ -3086,7 +3181,8 @@
       }
     ],
     "consumerInformation": {
-      "alcoholPercentage": 0
+      "alcoholPercentage": 0,
+      "numberOfServings": 0.25
     },
     "customs": {
       "commodityCode": "1904101000"
@@ -3249,6 +3345,7 @@
       {
         "country": "GB",
         "inputTaxIndicator": "1",
+        "agencyCode": "code",
         "outputTax": [
           {
             "category": "ABCD",
@@ -3293,7 +3390,13 @@
         "unitsOfDimension": "cm",
         "unitsOfVolume": "ml",
         "version": 0,
-        "volume": "Volume"
+        "volume": "Volume",
+        "unitsOfWeight": "GRM",
+        "width": "125.000",
+        "comparativePricing": {
+          "unitsOfComparison": "MMQ",
+          "value": 33
+        }
       }
     ],
     "pack":[
@@ -3340,7 +3443,8 @@
       }
     ],
     "consumerInformation": {
-      "alcoholPercentage": 0
+      "alcoholPercentage": 0,
+      "numberOfServings": 0.25
     },
     "customs": {
       "commodityCode": "1904101000"
@@ -3503,6 +3607,7 @@
       {
         "country": "GB",
         "inputTaxIndicator": "1",
+        "agencyCode": "code",
         "outputTax": [
           {
             "category": "ABCD",
@@ -3547,7 +3652,13 @@
         "unitsOfDimension": "cm",
         "unitsOfVolume": "ml",
         "version": 0,
-        "volume": "Volume"
+        "volume": "Volume",
+        "unitsOfWeight": "GRM",
+        "width": "125.000",
+        "comparativePricing": {
+          "unitsOfComparison": "MMQ",
+          "value": 33
+        }
       }
     ],
     "pack":[
@@ -3594,7 +3705,8 @@
       }
     ],
     "consumerInformation": {
-      "alcoholPercentage": 0
+      "alcoholPercentage": 0,
+      "numberOfServings": 0.25
     },
     "customs": {
       "commodityCode": "1904101000"
@@ -3757,6 +3869,7 @@
       {
         "country": "GB",
         "inputTaxIndicator": "1",
+        "agencyCode": "code",
         "outputTax": [
           {
             "category": "ABCD",
@@ -3801,7 +3914,13 @@
         "unitsOfDimension": "cm",
         "unitsOfVolume": "ml",
         "version": 0,
-        "volume": "Volume"
+        "volume": "Volume",
+        "unitsOfWeight": "GRM",
+        "width": "125.000",
+        "comparativePricing": {
+          "unitsOfComparison": "MMQ",
+          "value": 33
+        }
       }
     ],
     "pack":[
@@ -3848,7 +3967,8 @@
       }
     ],
     "consumerInformation": {
-      "alcoholPercentage": 0
+      "alcoholPercentage": 0,
+      "numberOfServings": 0.25
     },
     "customs": {
       "commodityCode": "1904101000"
@@ -4011,6 +4131,7 @@
       {
         "country": "GB",
         "inputTaxIndicator": "1",
+        "agencyCode": "code",
         "outputTax": [
           {
             "category": "ABCD",
@@ -4055,7 +4176,13 @@
         "unitsOfDimension": "cm",
         "unitsOfVolume": "ml",
         "version": 0,
-        "volume": "Volume"
+        "volume": "Volume",
+        "unitsOfWeight": "GRM",
+        "width": "125.000",
+        "comparativePricing": {
+          "unitsOfComparison": "MMQ",
+          "value": 33
+        }
       }
     ],
     "pack":[

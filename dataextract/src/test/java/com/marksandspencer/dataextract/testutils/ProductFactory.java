@@ -132,6 +132,7 @@ public class ProductFactory {
 
 		final Product.ConsumerInformation consumerInformation = new Product.ConsumerInformation();
 		consumerInformation.setAlcoholPercentage(ALCOHOL_PERCENTAGE);
+		consumerInformation.setNumberOfServings(0.25);
 		product.setConsumerInformation(consumerInformation);
 		product.setCustoms(CUSTOMS);
 		final ProductRestrictions productRestrictions = new ProductRestrictions();
@@ -188,6 +189,12 @@ public class ProductFactory {
 		version.setVolume("Volume");
 		version.setUnitsOfVolume("ml");
 		version.setGrossWeight("GrossWeight");
+		version.setWidth("125.000");
+		version.setUnitsOfWeight("GRM");
+		Version.ComparativePricing comparativePricing = new Version.ComparativePricing();
+		comparativePricing.setUnitsOfComparison("MMQ");
+		comparativePricing.setValue(Double.valueOf(33));
+		version.setComparativePricing(comparativePricing);
 
 		List<String> shortCodes = asList("12345", "67890");
 		List<String> ean8 = asList("12345678");
@@ -215,6 +222,7 @@ public class ProductFactory {
 
 		tax.setCountry("GB");
 		tax.setInputTaxIndicator("1");
+		tax.setAgencyCode("code");
 
 		List<Tax.OutputTax> outputTaxList = new ArrayList<>();
 		Tax.OutputTax outputTax = new Tax.OutputTax();
