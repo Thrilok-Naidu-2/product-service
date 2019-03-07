@@ -1,17 +1,10 @@
 package com.marksandspencer.dataextract.domain;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
-import com.fasterxml.jackson.annotation.JsonProperty;
-import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.marksandspencer.utils.json.serializer.CustomLocalDateIsoSerializer;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 import org.apache.commons.lang3.builder.ToStringBuilder;
-import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
-import com.marksandspencer.utils.json.serializer.CustomLocalDateIsoDeserializer;
 
-
-import java.time.LocalDate;
 import java.util.List;
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
@@ -42,17 +35,6 @@ public class Version {
     private Barcodes barcodes;
 
     private ComparativePricing comparativePricing;
-
-
-    @JsonProperty
-    @JsonSerialize(using = CustomLocalDateIsoSerializer.class)
-    @JsonDeserialize(using = CustomLocalDateIsoDeserializer.class)
-    private LocalDate repStartDate;
-
-    @JsonProperty
-    @JsonSerialize(using = CustomLocalDateIsoSerializer.class)
-    @JsonDeserialize(using = CustomLocalDateIsoDeserializer.class)
-    private LocalDate repEndDate;
 
     public Integer getVersion() {
         return version;
@@ -154,22 +136,6 @@ public class Version {
         return comparativePricing;
     }
 
-    public LocalDate getRepStartDate() {
-        return repStartDate;
-    }
-
-    public void setRepStartDate(final LocalDate repStartDate) {
-        this.repStartDate = repStartDate;
-    }
-
-    public LocalDate getRepEndDate() {
-        return repEndDate;
-    }
-
-    public void setRepEndDate(final LocalDate repEndDate) {
-        this.repEndDate = repEndDate;
-    }
-
     public void setComparativePricing(ComparativePricing comparativePricing) {
         this.comparativePricing = comparativePricing;
     }
@@ -196,8 +162,6 @@ public class Version {
                 .append(grossWeight, version1.grossWeight)
                 .append(barcodes, version1.barcodes)
                 .append(comparativePricing, version1.comparativePricing)
-                .append(repStartDate, version1.repStartDate)
-                .append(repEndDate, version1.repEndDate)
                 .isEquals();
     }
 
@@ -217,8 +181,6 @@ public class Version {
                 .append(unitsOfWeight)
                 .append(barcodes)
                 .append(comparativePricing)
-                .append(repStartDate)
-                .append(repEndDate)
                 .toHashCode();
     }
 
@@ -238,8 +200,6 @@ public class Version {
                 + ", unitsOfWeight=" + unitsOfWeight
                 + ", barcodes=" + barcodes
                 + ", comparativePricing=" + comparativePricing
-                + ", repStartDate=" + repStartDate
-                + ", repEndDate=" + repEndDate
                 + '}';
     }
 

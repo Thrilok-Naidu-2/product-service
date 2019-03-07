@@ -1,5 +1,6 @@
 package com.marksandspencer.dataextract;
 
+import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.marksandspencer.dataextract.configuration.BlobAccountConfig;
 import com.marksandspencer.dataextract.configuration.CommonProcessingConfig;
@@ -12,6 +13,7 @@ import com.marksandspencer.dataextract.domain.status.ExtractStatus;
 import com.marksandspencer.dataextract.repository.DataExtractStatusRepository;
 import com.marksandspencer.dataextract.repository.ProductRepository;
 import com.marksandspencer.dataextract.testutils.ProductFactory;
+import com.marksandspencer.utils.files.FileUtils;
 import com.marksandspencer.utils.raml.RamlValidator;
 import io.restassured.RestAssured;
 import io.restassured.module.jsv.JsonSchemaValidator;
@@ -22,6 +24,8 @@ import org.junit.After;
 import org.junit.Before;
 import org.junit.Test;
 import org.junit.runner.RunWith;
+import org.skyscreamer.jsonassert.JSONAssert;
+import org.skyscreamer.jsonassert.JSONCompareMode;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.context.embedded.LocalServerPort;
@@ -45,6 +49,7 @@ import java.util.zip.GZIPInputStream;
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.COMPLETED;
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.FAILED;
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.STARTED;
+import static com.marksandspencer.utils.json.util.JsonUtil.getJsonNodeFromString;
 import static io.restassured.RestAssured.basic;
 import static io.restassured.RestAssured.when;
 import static java.time.temporal.ChronoUnit.HOURS;
@@ -108,6 +113,8 @@ public abstract class AbstractProductBomExtractIntegrationTest {
     private static final String[] SCHEMA_EXTENSIONS = {"schema.json"};
 
     protected abstract String getDataExtractPath();
+
+    protected abstract String getExpectedJsonPath();
 
     @LocalServerPort
     protected int port;
@@ -209,6 +216,7 @@ public abstract class AbstractProductBomExtractIntegrationTest {
         sendExtractRequestAndAssertCompletedResponse();
     }
 
+    //This test requires the system time to be in UTC timezone
     @Test
     public void shouldProvideValidBlobUrlInCompletedMessage() throws IOException {
         givenFirstExtract();
@@ -235,10 +243,17 @@ public abstract class AbstractProductBomExtractIntegrationTest {
 
         assertThat(productsWithBom.length, is(expectedProductsBom().size()));
         assertTrue("Expected products missing from results", asList(productsWithBom).containsAll(expectedProductsBom()));
+
+        Response response = when().get(sasUri).then().statusCode(HTTP_CODE_OK).extract().response();
+        final JsonNode actualJson = getJsonNodeFromString(response.body().prettyPrint());
+        String expectedJson = FileUtils.getJsonFromFile(getExpectedJsonPath()).toString();
+        JSONAssert.assertEquals(expectedJson.toString(), actualJson.toString(), JSONCompareMode.NON_EXTENSIBLE);
     }
 
+    //This test requires the system time to be in UTC timezone
     @Test
     public void shouldProvideValidZippedBlobUrlInCompletedMessage() throws IOException {
+
         givenFirstExtract();
 
         sendExtractRequestAndAssertStartedResponse();
@@ -260,6 +275,10 @@ public abstract class AbstractProductBomExtractIntegrationTest {
 
         assertThat(productWithBom.length, is(expectedProductsBom().size()));
         assertTrue("Expected products missing from results", asList(productWithBom).containsAll(expectedProductsBom()));
+
+        String expected = FileUtils.getJsonFromFile(getExpectedJsonPath()).toString();
+        JSONAssert.assertEquals(expected, content, JSONCompareMode.NON_EXTENSIBLE);
+
     }
 
     @Test
@@ -442,5 +461,6 @@ public abstract class AbstractProductBomExtractIntegrationTest {
         productWithBomList.add(new ProductWithBom(PRODUCT_ID, testProduct.getBoms()));
         return productWithBomList;
     }
+
 
 }
