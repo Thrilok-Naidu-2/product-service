@@ -63,6 +63,8 @@ public class FailedReferenceDataDeltaEventsProcessorAcceptanceTest {
 	@BeforeClass
 	public static void setUpBeforeClass() {
 		System.setProperty("kafka.bootstrap-server", embeddedKafka.getBrokersAsString());
+		System.setProperty("appender", "logstashConsoleAppender");
+		System.setProperty("elasticSearchUrl", "");
 	}
 
 	@Before
