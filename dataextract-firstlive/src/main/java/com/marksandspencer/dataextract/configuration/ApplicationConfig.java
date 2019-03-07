@@ -21,10 +21,4 @@ public class ApplicationConfig {
     }
 
 
-    /**
-     * Servlet registration bean.
-     *
-     * @return the servlet registration bean
-     */
-
 }
