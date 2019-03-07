@@ -1,5 +1,6 @@
 package com.marksandspencer.dataextract;
 
+import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.marksandspencer.dataextract.configuration.BlobAccountConfig;
 import com.marksandspencer.dataextract.configuration.CommonProcessingConfig;
@@ -12,25 +13,26 @@ import com.marksandspencer.dataextract.domain.status.ExtractStatus;
 import com.marksandspencer.dataextract.repository.DataExtractStatusRepository;
 import com.marksandspencer.dataextract.repository.ProductRepository;
 import com.marksandspencer.dataextract.testutils.ProductFactory;
+import com.marksandspencer.utils.files.FileUtils;
 import com.marksandspencer.utils.raml.RamlValidator;
 import io.restassured.RestAssured;
 import io.restassured.module.jsv.JsonSchemaValidator;
 import io.restassured.parsing.Parser;
 import io.restassured.response.Response;
 import io.restassured.response.ValidatableResponse;
-import org.junit.jupiter.api.AfterEach;
-import org.junit.jupiter.api.Assertions;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.TestInstance;
-import org.junit.jupiter.api.extension.ExtendWith;
+import org.junit.After;
+import org.junit.Before;
+import org.junit.Test;
+import org.junit.runner.RunWith;
+import org.skyscreamer.jsonassert.JSONAssert;
+import org.skyscreamer.jsonassert.JSONCompareMode;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.boot.context.embedded.LocalServerPort;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.boot.web.server.LocalServerPort;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.TestPropertySource;
-import org.springframework.test.context.junit.jupiter.SpringExtension;
+import org.springframework.test.context.junit4.SpringRunner;
 
 import java.io.BufferedReader;
 import java.io.ByteArrayInputStream;
@@ -47,22 +49,22 @@ import java.util.zip.GZIPInputStream;
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.COMPLETED;
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.FAILED;
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.STARTED;
+import static com.marksandspencer.utils.json.util.JsonUtil.getJsonNodeFromString;
 import static io.restassured.RestAssured.basic;
 import static io.restassured.RestAssured.when;
 import static java.time.temporal.ChronoUnit.HOURS;
 import static java.util.Arrays.asList;
 import static org.hamcrest.CoreMatchers.is;
-import static org.hamcrest.MatcherAssert.assertThat;
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.fail;
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertThat;
+import static org.junit.Assert.assertTrue;
+import static org.junit.Assert.fail;
 import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
-import static org.springframework.test.util.AssertionErrors.assertTrue;
 
-@ExtendWith(SpringExtension.class)
+@RunWith(SpringRunner.class)
 @SpringBootTest(webEnvironment = RANDOM_PORT)
 @TestPropertySource(properties = {"security.basic.enabled = false"})
 @ActiveProfiles("integrationtest")
-@TestInstance(TestInstance.Lifecycle.PER_CLASS)
 public abstract class AbstractProductBomExtractIntegrationTest {
 
     public static final String USAGE_MESSAGE = "The current test is designed to be run against an empty collection. Use in memory mongo OR a dedicated db instance with empty collection OR refactor the test.";
@@ -112,6 +114,8 @@ public abstract class AbstractProductBomExtractIntegrationTest {
 
     protected abstract String getDataExtractPath();
 
+    protected abstract String getExpectedJsonPath();
+
     @LocalServerPort
     protected int port;
 
@@ -138,14 +142,14 @@ public abstract class AbstractProductBomExtractIntegrationTest {
     protected CommonProcessingConfig processingConfig;
 
 
-    @BeforeEach
+    @Before
     public void setup() {
         setAuthentication();
         assertEmptyCollection();
         buildTestFixture();
     }
 
-    @AfterEach
+    @After
     public void teardown() {
         clearUpTestFixure();
     }
@@ -212,6 +216,7 @@ public abstract class AbstractProductBomExtractIntegrationTest {
         sendExtractRequestAndAssertCompletedResponse();
     }
 
+    //This test requires the system time to be in UTC timezone
     @Test
     public void shouldProvideValidBlobUrlInCompletedMessage() throws IOException {
         givenFirstExtract();
@@ -238,10 +243,17 @@ public abstract class AbstractProductBomExtractIntegrationTest {
 
         assertThat(productsWithBom.length, is(expectedProductsBom().size()));
         assertTrue("Expected products missing from results", asList(productsWithBom).containsAll(expectedProductsBom()));
+
+        Response response = when().get(sasUri).then().statusCode(HTTP_CODE_OK).extract().response();
+        final JsonNode actualJson = getJsonNodeFromString(response.body().prettyPrint());
+        String expectedJson = FileUtils.getJsonFromFile(getExpectedJsonPath()).toString();
+        JSONAssert.assertEquals(expectedJson.toString(), actualJson.toString(), JSONCompareMode.NON_EXTENSIBLE);
     }
 
+    //This test requires the system time to be in UTC timezone
     @Test
     public void shouldProvideValidZippedBlobUrlInCompletedMessage() throws IOException {
+
         givenFirstExtract();
 
         sendExtractRequestAndAssertStartedResponse();
@@ -263,12 +275,16 @@ public abstract class AbstractProductBomExtractIntegrationTest {
 
         assertThat(productWithBom.length, is(expectedProductsBom().size()));
         assertTrue("Expected products missing from results", asList(productWithBom).containsAll(expectedProductsBom()));
+
+        String expected = FileUtils.getJsonFromFile(getExpectedJsonPath()).toString();
+        JSONAssert.assertEquals(expected, content, JSONCompareMode.NON_EXTENSIBLE);
+
     }
 
     @Test
     public void shouldValidateRamlForApiConsole() {
         final List<String> validationResults = RamlValidator.validateRamlForApiConsole(RAML_FOLDER_PATH, "api.raml", SCHEMA_EXTENSIONS);
-        Assertions.assertTrue(validationResults.isEmpty());
+        assertTrue(validationResults.isEmpty());
     }
 
     private String extractUnZipValidateAndReturnContent(Response response) throws IOException {
@@ -381,7 +397,7 @@ public abstract class AbstractProductBomExtractIntegrationTest {
     private void ensureStatusEmpty() {
         DataExtractStatus dataExtractStatus  = dataExtractStatusRepository.findByExtractName(getExtractName());
         if (dataExtractStatus != null) {
-            dataExtractStatusRepository.deleteById(dataExtractStatus.getId());
+            dataExtractStatusRepository.delete(dataExtractStatus.getId());
         }
     }
 
@@ -445,5 +461,6 @@ public abstract class AbstractProductBomExtractIntegrationTest {
         productWithBomList.add(new ProductWithBom(PRODUCT_ID, testProduct.getBoms()));
         return productWithBomList;
     }
+
 
 }

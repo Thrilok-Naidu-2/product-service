@@ -499,13 +499,13 @@
 			}
 		},
 		"version": {
-			"description": "defines consumable product dimensions, barcode and packaging - where UOM.UoM = Article.BaseUoM. Multiple versions are only used for food based on the element FoodsUnitWeight, where country is UK (site Z102). Only the drainedWeight and unitNetWeight differs bewteen versions",
+			"description": "defines consumable product dimensions, barcode and packaging - where UOM.UoM = Article.BaseUoM. Multiple versions are only used for food based on the element FoodsUnitWeight, where country is blank. Only the drainedWeight and unitNetWeight differs bewteen versions",
 			"type": "array",
 			"items": {
 				"type": "object",
 				"properties": {
 					"version": {
-						"description": "Defines version of the consumable product incase multiple versions are available. default production version is 0 for C&H. To get a unique number for food - convert repStartDate to an integer. Plus MTP needs a Version 0, so if no date present set to Version 0, if multiple dates present then set Version 0 record the sames as the date for the record where repStartDate =< current date < repEndDate",
+						"description": "Defines version of the consumable product in case multiple versions are available. If a is record present without dates (foodsUnitWeight segment is not present) set this to Version 0, else  convert repStartDate to an integer and use this as the Version number. Foods also requires a Version 0 even when there isn’t a non-date record, therefore if a non-dated record is not present then copy the record where repStartDate =< current date, and repStartDate is the nearest to currentDate to be a Version 0 record.",
 						"type": "number",
 						"default": 0
 					},
@@ -585,7 +585,7 @@
 								}
 							},
 							"ean13": {
-								"description": "Defines the type of barcode - EAN8, EAN13, UPC. Mapping  is from I0016/ArticleHeader/Article/UoM/EAN/IntlArticleNoCat where UoM is the baseUoM. Z4, Z5, Z6, Z7, Z8, ZE are EAN 13",
+								"description": "Defines the type of barcode - EAN8, EAN13, UPC. Mapping  is from I0016/ArticleHeader/Article/UoM/EAN/IntlArticleNoCat where UoM is the baseUoM. Z4, Z5, Z6, Z7, Z8, ZE, ZI are EAN 13",
 								"type": "array",
 								"minItems": 1,
 								"items": {

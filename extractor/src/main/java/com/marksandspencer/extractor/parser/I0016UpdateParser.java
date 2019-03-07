@@ -45,6 +45,7 @@ import java.time.Instant;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.Comparator;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -673,21 +674,15 @@ public class I0016UpdateParser {
                 for (final I0016Message.Uom uom : article.getUomList()) {
                     if (StringUtils.equals(article.getBaseUoM(), uom.getUomName())) {
 
-                        final Version version = new Version();
-                        version.setVersion(0); //default value whilst we wait for info about where to get data from
-                        version.setDepth(uom.getLength());
-                        version.setHeight(uom.getHeight());
-                        version.setWidth(uom.getWidth());
-                        version.setUnitsOfDimension(uom.getUoDiso());
-                        version.setVolume(uom.getVolume());
-                        version.setUnitsOfVolume(uom.getVolumeUoMiso());
-                        version.setGrossWeight(uom.getGrossWeight());
-                        if (article.getFoodsUnitWeight() != null && !article.getFoodsUnitWeight().isEmpty()) {
-                            version.setUnitNetWeight(convertToInteger(article.getFoodsUnitWeight().get(0).getUnitNetWeight()));
-
-                            version.setDrainedWeight(convertToInteger(article.getFoodsUnitWeight().get(0).getPackNetContent()));
-                        }
-                        version.setUnitsOfWeight(uom.getWeightUoMiso());
+						final Version version = new Version();
+						version.setDepth(uom.getLength());
+						version.setHeight(uom.getHeight());
+						version.setWidth(uom.getWidth());
+						version.setUnitsOfDimension(uom.getUoDiso());
+						version.setVolume(uom.getVolume());
+						version.setUnitsOfVolume(uom.getVolumeUoMiso());
+						version.setGrossWeight(uom.getGrossWeight());
+						version.setUnitsOfWeight(uom.getWeightUoMiso());
 
                         final Version.Barcodes barcodes = new Version.Barcodes();
                         final List<String> shortCode = new ArrayList<>();
@@ -709,16 +704,89 @@ public class I0016UpdateParser {
 
                         comparativePricing.setValue(convertToDouble(trimField(article.getCompPriceUnit())));
 
-                        comparativePricing.setUnitsOfComparison(article.getContentUnitISO());
-                        version.setComparativePricing(comparativePricing);
-                        versions.add(version);
+						comparativePricing.setUnitsOfComparison(article.getContentUnitISO());
+						version.setComparativePricing(comparativePricing);
+						setFoodsUnitWeight(article, version, versions);
 
-                    }
-                }
-            }
-        }
-        return versions;
+					}
+				}
+			}
+		}
+		return versions;
+	}
+
+	private void setFoodsUnitWeight(final I0016Message.Article article, Version version, List<Version> versions) {
+		int versionId = 0;
+		List<I0016Message.FoodsUnitWeight> foodsUnitWeights = new ArrayList<>();
+
+		if (article.getFoodsUnitWeight() != null && !article.getFoodsUnitWeight().isEmpty() && checkIsSiteBlankPresent(article)) {
+            article.getFoodsUnitWeight().stream().forEach(foodsUnitWeight -> {
+				if (((foodsUnitWeight.getSite().isEmpty()) || (isBlank(foodsUnitWeight.getSite()))) && ((LocalDate.now().isAfter(formatDate(foodsUnitWeight.getStartDate()))))) {
+					if (!checkFoodUnitWeightExistForStartDate(foodsUnitWeights, foodsUnitWeight.getStartDate())) {
+						foodsUnitWeights.add(foodsUnitWeight);
+					} else {
+						logger.warn("Product which has duplicate startdate for the site blank" + " " + article.getArticleNo());
+					}
+				}
+			});
+
+			Collections.sort(foodsUnitWeights, new Comparator<I0016Message.FoodsUnitWeight>() {
+				public int compare(I0016Message.FoodsUnitWeight p1, I0016Message.FoodsUnitWeight p2) {
+					return formatDate(p1.getStartDate()).compareTo(formatDate(p2.getStartDate()));
+				}
+			});
+
+			int lastIndex = foodsUnitWeights.size() - 1;
+			version.setVersion(versionId);
+			version.setRepStartDate(formatDate(foodsUnitWeights.get(lastIndex).getStartDate()));
+			version.setRepEndDate(formatDate(foodsUnitWeights.get(lastIndex).getEndDate()));
+			version.setUnitNetWeight(convertToInteger(foodsUnitWeights.get(lastIndex).getUnitNetWeight()));
+			version.setDrainedWeight(convertToInteger(foodsUnitWeights.get(lastIndex).getPackNetContent()));
+			versions.add(version);
+
+			foodsUnitWeights.stream().forEach(foodsUnitWeight -> {
+				Version versionCopy = new Version();
+				try {
+					versionCopy = (Version) version.clone();
+					versionCopy.setVersion(convertToInteger(foodsUnitWeight.getStartDate()));
+					versionCopy.setUnitNetWeight(convertToInteger(foodsUnitWeight.getUnitNetWeight()));
+					versionCopy.setDrainedWeight(convertToInteger(foodsUnitWeight.getPackNetContent()));
+					versionCopy.setRepStartDate(formatDate(foodsUnitWeight.getStartDate()));
+					versionCopy.setRepEndDate(formatDate(foodsUnitWeight.getEndDate()));
+					versions.add(versionCopy);
+				} catch (CloneNotSupportedException e) {
+					logger.warn("Article could not be parsed", e);
+				}
+
+			});
+
+
+		} else {
+			version.setVersion(versionId);
+			versions.add(version);
+		}
+
+	}
+
+    private boolean checkIsSiteBlankPresent(final I0016Message.Article article) {
+
+        return article
+                .getFoodsUnitWeight()
+                .stream()
+                .filter(foodsUnitWeight -> foodsUnitWeight.getSite().isEmpty())
+                .findFirst()
+                .isPresent();
     }
+
+	private boolean checkFoodUnitWeightExistForStartDate(List<I0016Message.FoodsUnitWeight> foodsUnitWeights, String startDate) {
+
+		return foodsUnitWeights.size() > 0 && foodsUnitWeights
+				.stream()
+				.filter(foodsUnitWeight -> foodsUnitWeight.getStartDate().equals(startDate))
+				.findFirst()
+				.isPresent();
+
+	}
 
     private List<Tax.SplitTaxRate> extractSplitRateTax(final List<I0016Message.SplitRateTax> i0016SplitRateTaxList) {
         List<Tax.SplitTaxRate> splitTaxRateList = null;

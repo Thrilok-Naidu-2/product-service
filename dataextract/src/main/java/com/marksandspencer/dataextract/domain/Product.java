@@ -138,6 +138,7 @@ public class Product {
     private Season season;
 
     @JsonProperty
+    @Field("isEcomExclusive")
     private Boolean ecomExclusive;
 
     @JsonProperty
@@ -487,6 +488,14 @@ public class Product {
 
     public void setProductHierarchies(List<ProductHierarchy> productHierarchies) {
         this.productHierarchies = productHierarchies;
+    }
+
+    public List<StrokeDescription> getStrokeDesc() {
+        return strokeDesc;
+    }
+
+    public void setStrokeDesc(final List<StrokeDescription> strokeDesc) {
+        this.strokeDesc = strokeDesc;
     }
 
     @Override
