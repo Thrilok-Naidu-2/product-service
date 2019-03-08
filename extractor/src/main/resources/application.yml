@@ -24,8 +24,8 @@ spring:
     serialization:
       write-dates-as-timestamps: false
 logging:
-    level.root: INFO
-logging.level.com.marksandspencer: DEBUG
+    level.root: WARN
+logging.level.com.marksandspencer: INFO
 logging.level.product-service-extractor-aop: off
 kafka:
   bootstrap-server: localhost:9092
