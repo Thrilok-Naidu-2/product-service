@@ -1,5 +1,3 @@
-# This dockerfile is to render the RAML contract as an interactive api-console
-
 FROM alpine
 MAINTAINER Steven Gonsalvez "steven.gonsalvez@mnscorp.net"
 
@@ -11,7 +9,7 @@ RUN apk add --update nodejs npm git --repository http://dl-3.alpinelinux.org/alp
         && rm -rf /var/cache/apk/*
 
 # Install
-RUN npm install -g api-console-cli@1.0.8
+RUN npm install -g api-console-cli@1.0.13
 
 # Define working directory.
 WORKDIR /data
@@ -20,7 +18,7 @@ COPY /resources/contract/raml/ /data/raml
 
 # increase node heap memory and run api-console build
 RUN export NODE_OPTIONS=--max_old_space_size=8192 \
-        && api-console build -a /data/raml/api.raml -t "RAML 1.0"  -n "5.0.0-preview-1"
+        && api-console build -a /data/raml/api.raml -t "RAML 1.0" --no-ga
 
 EXPOSE 8000
 
