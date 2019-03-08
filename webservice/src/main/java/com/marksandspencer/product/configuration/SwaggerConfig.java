@@ -23,13 +23,14 @@ import java.util.List;
 @EnableSwagger2
 public class SwaggerConfig {
 
-	/**
+    @Value("${product.uuid.key:x-transaction-id}")
+    private String appUuidKey;
+
+    /**
 	 * Build an api to use for Swagger documentation.
 	 *
 	 * @return api path built for swagger.
 	 */
-	@Value("${product.uuid.key:x-transaction-id}")
-	private String appUuidKey;
 
 	@Bean
 	public Docket api() {
