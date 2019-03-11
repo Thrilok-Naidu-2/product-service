@@ -1,5 +1,6 @@
 package com.marksandspencer.dataextract;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.marksandspencer.dataextract.configuration.UserConfig;
 import com.marksandspencer.dataextract.domain.DataExtractStatus;
 import com.marksandspencer.dataextract.helper.ParallelDataExtractUtils;
@@ -83,6 +84,10 @@ public abstract class BaseParallelDataExtractIntegrationTest {
 
     protected abstract int getExtractInterval();
 
+    protected abstract void assertJsonContentValues(ValidatableResponse blobContent);
+
+    protected abstract void assertZippedJsonContentValues(String content) throws IOException;
+
     private String baseUrl = "http://localhost:";
 
     private static final String BLOB_NAME = "productSupplyChain.json";
@@ -163,6 +168,7 @@ public abstract class BaseParallelDataExtractIntegrationTest {
                         .then()
                         .statusCode(HTTP_CODE_OK)
                         .body(JsonSchemaValidator.matchesJsonSchemaInClasspath(getExtractContentSchemaJson()));
+        assertJsonContentValues(blobContent);
     }
 
     @Test
@@ -179,7 +185,8 @@ public abstract class BaseParallelDataExtractIntegrationTest {
                         .statusCode(HTTP_CODE_OK)
                         .extract()
                         .response();
-        extractUnZipValidateAndAssertContentWithSchema(response);
+        final String content = extractUnZipValidateAndAssertContentWithSchema(response);
+        assertZippedJsonContentValues(content);
     }
 
     @Test
