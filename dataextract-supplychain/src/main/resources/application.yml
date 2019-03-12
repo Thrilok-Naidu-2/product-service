@@ -65,7 +65,7 @@ eventhub:
 dataextract:
   kubernetes:
     podName: product-service-parallel-dataextract-supplychain
-    image:  registry-mainframeservices.platform.mnscorp.net/services/dataextractfunction-dataextractfunction:1.0.13
+    image:  registry-mainframeservices.platform.mnscorp.net/services/dataextractfunction-dataextractfunction:1.0.41
     service:  product-service
     namespace:  centralservices
     configFileName: dev-kubeconfig.yaml

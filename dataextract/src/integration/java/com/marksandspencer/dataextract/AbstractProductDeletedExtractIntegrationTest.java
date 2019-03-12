@@ -1,6 +1,8 @@
 package com.marksandspencer.dataextract;
 
-
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.node.ObjectNode;
 import com.marksandspencer.dataextract.configuration.BlobAccountConfig;
 import com.marksandspencer.dataextract.configuration.CommonProcessingConfig;
 import com.marksandspencer.dataextract.configuration.ProductConfig;
@@ -11,20 +13,22 @@ import com.marksandspencer.dataextract.domain.status.ExtractStatus;
 import com.marksandspencer.dataextract.repository.DataExtractStatusRepository;
 import com.marksandspencer.dataextract.repository.ProductDeletedRepository;
 import com.marksandspencer.dataextract.testutils.ProductDeletedFactory;
+import com.marksandspencer.utils.files.FileUtils;
 import com.marksandspencer.utils.raml.RamlValidator;
 import io.restassured.RestAssured;
 import io.restassured.module.jsv.JsonSchemaValidator;
-
+import io.restassured.parsing.Parser;
 import io.restassured.response.Response;
 import io.restassured.response.ValidatableResponse;
-
+import org.apache.commons.collections.CollectionUtils;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.TestInstance;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.junit.jupiter.api.Assertions;
-
+import org.skyscreamer.jsonassert.JSONAssert;
+import org.skyscreamer.jsonassert.JSONCompareMode;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -41,12 +45,16 @@ import java.io.UnsupportedEncodingException;
 import java.net.URLDecoder;
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
+import java.util.Arrays;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.zip.GZIPInputStream;
 
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.COMPLETED;
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.FAILED;
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.STARTED;
+import static com.marksandspencer.utils.json.util.JsonUtil.getJsonNodeFromString;
 import static io.restassured.RestAssured.basic;
 import static io.restassured.RestAssured.when;
 import static java.time.temporal.ChronoUnit.HOURS;
@@ -57,13 +65,11 @@ import static org.springframework.boot.test.context.SpringBootTest.WebEnvironmen
 import static org.springframework.test.util.AssertionErrors.assertTrue;
 import static org.springframework.test.util.AssertionErrors.fail;
 
-
 @ExtendWith(SpringExtension.class)
 @SpringBootTest(webEnvironment = RANDOM_PORT)
 @TestPropertySource(properties = {"security.basic.enabled = false"})
 @ActiveProfiles("integrationtest")
-@TestInstance(TestInstance.Lifecycle.PER_CLASS)
-public abstract class AbstractProductDeletedExtractIntegrationTest {
+@TestInstance(TestInstance.Lifecycle.PER_CLASS)public abstract class AbstractProductDeletedExtractIntegrationTest {
 
     public static final String USAGE_MESSAGE = "The current test is designed to be run against an empty collection. Use in memory mongo OR a dedicated db instance with empty collection OR refactor the test.";
 
@@ -125,12 +131,15 @@ public abstract class AbstractProductDeletedExtractIntegrationTest {
 
     protected abstract String getRequestPath();
 
+    protected abstract String getExpectedJsonPath();
+
     @Autowired
     protected  CommonProcessingConfig processingConfig;
 
     @Value("${processing.productextract.queryTimeInDays}")
     private int daysToMinus;
 
+    private Map<String, Instant> productDeletedMap;
 
     @BeforeEach
     public void setup() {
@@ -183,6 +192,7 @@ public abstract class AbstractProductDeletedExtractIntegrationTest {
         sendExtractRequestAndAssertCompletedResponse();
     }
 
+    //This test requires the system time to be in UTC timezone
     @Test
     public void shouldProvideValidBlobUrlInCompletedMessage() throws IOException {
         givenFirstExtract();
@@ -202,6 +212,16 @@ public abstract class AbstractProductDeletedExtractIntegrationTest {
                     .statusCode(HTTP_CODE_OK)
                     .body(JsonSchemaValidator.matchesJsonSchemaInClasspath(EXTRACT_PRODUCT_DELETED_CONTENT_SCHEMA_JSON));
 
+        ProductDeleted[] productDeleted =
+                blobContent
+                        .defaultParser(Parser.JSON) //need to specify the JSON parser explicitly because the response comes back as application/octet-stream
+                        .extract().as(ProductDeleted[].class);
+        assertThat(productDeleted.length, is(expectedDeletedProducts().size()));
+        assertTrue("Expected products missing from results", CollectionUtils.isEqualCollection(Arrays.asList(productDeleted), expectedDeletedProducts()));
+
+        Response response = when().get(sasUri).then().statusCode(HTTP_CODE_OK).extract().response();
+        assertResponseFileIsAsExpected(response);
+
     }
 
     @Test
@@ -210,6 +230,7 @@ public abstract class AbstractProductDeletedExtractIntegrationTest {
         Assertions.assertTrue(validationResults.isEmpty());
     }
 
+    //This test requires the system time to be in UTC timezone
     @Test
     public void shouldProvideValidZippedBlobUrlInCompletedMessage() throws IOException {
         givenFirstExtract();
@@ -229,10 +250,44 @@ public abstract class AbstractProductDeletedExtractIntegrationTest {
                         .statusCode(HTTP_CODE_OK)
                         .extract()
                         .response();
+        String content = extractUnZipValidateAndReturnContent(response);
 
+        ObjectMapper mapper = new ObjectMapper();
+
+        ProductDeleted [] productDeleted = mapper.readValue(content, ProductDeleted [].class);
+
+        assertThat( productDeleted.length, is(expectedDeletedProducts().size()));
+        assertTrue("Expected products missing from results", CollectionUtils.isEqualCollection(Arrays.asList(productDeleted), expectedDeletedProducts()));
+
+        assertResponseFileIsAsExpected(content);
     }
 
-	private void sendExtractRequestAndAssertStartedResponse() {
+    private void assertResponseFileIsAsExpected(Response response) {
+        final JsonNode content = getJsonNodeFromString(response.body().prettyPrint());
+        JsonNode expected = FileUtils.getJsonFromFile(getExpectedJsonPath());
+        if (expected.isArray()) {
+            for (final JsonNode objNode : expected) {
+                String productId = objNode.findValue("productId").asText();
+                /** Overwriting lastUpdatedSource as dataextract dex only pick records updated in last 14 days*/
+                ((ObjectNode) objNode).put("lastUpdatedSource", productDeletedMap.get(productId).toString());
+            }
+        }
+        JSONAssert.assertEquals(expected.toString(), content.toString(), JSONCompareMode.NON_EXTENSIBLE);
+    }
+
+    private void assertResponseFileIsAsExpected(String content) {
+        JsonNode expected = FileUtils.getJsonFromFile(getExpectedJsonPath());
+        if (expected.isArray()) {
+            for (final JsonNode objNode : expected) {
+                String productId = objNode.findValue("productId").asText();
+                /** Overwriting lastUpdatedSource as dataextract dex only pick records updated in last 14 days*/
+                ((ObjectNode) objNode).put("lastUpdatedSource", productDeletedMap.get(productId).toString());
+            }
+        }
+        JSONAssert.assertEquals(expected.toString(), content, JSONCompareMode.NON_EXTENSIBLE);
+    }
+
+    private void sendExtractRequestAndAssertStartedResponse() {
 		ValidatableResponse body =
 				when()
 						.get(getPath())
@@ -310,11 +365,12 @@ public abstract class AbstractProductDeletedExtractIntegrationTest {
         ensureStatusEmpty();
     }
 
-
-
     private List<ProductDeleted> createTestProduct() {
         List<ProductDeleted> productDeleteds = ProductDeletedFactory.getProductsList(daysToMinus);
-        productDeleteds.forEach(deletedProd -> productDeletedRepository.save(deletedProd));
+        productDeletedMap = new HashMap<>();
+        productDeleteds.forEach(deletedProd -> {
+            productDeletedMap.put(deletedProd.getProductId(), deletedProd.getLastUpdatedSource().truncatedTo(ChronoUnit.SECONDS));
+            productDeletedRepository.save(deletedProd); });
         return productDeleteds;
     }
 

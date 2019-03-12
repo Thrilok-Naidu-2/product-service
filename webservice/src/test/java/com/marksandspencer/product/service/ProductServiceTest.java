@@ -219,6 +219,12 @@ public class ProductServiceTest {
 
 	private static final String ASSORTMENT_LIST_TYPE_INVALID = "INVALID";
 
+	private static final LocalDate REPSTART_DATE = LocalDate.of(2014, Month.SEPTEMBER, 27);
+
+	private static final LocalDate REPEND_DATE = LocalDate.of(2099, Month.SEPTEMBER, 27);
+
+	private static final LocalDate REPSTART_DATE1 = LocalDate.of(2013, Month.SEPTEMBER, 27);
+
 	@BeforeEach
 	public void setup() {
 		productService = new ProductServiceImpl(productRepository);
@@ -422,6 +428,8 @@ public class ProductServiceTest {
 		assertThat(product.getColours().get(0).getDescriptions().get(0).getLanguage(), is("EN"));
 		assertThat(product.getVersion().get(0).getUnitNetWeight(), is(55));
 		assertThat(product.getVersion().get(0).getDrainedWeight(), is(33));
+		assertThat(product.getVersion().get(0).getRepStartDate(), is(REPSTART_DATE));
+		assertThat(product.getVersion().get(0).getRepEndDate(), is(REPEND_DATE));
 	}
 
 	@Test
@@ -431,6 +439,63 @@ public class ProductServiceTest {
 		final Product product = productService.getProductByProductId(PRODUCT_ID);
 		assertEquals(product.getDemandPlanning().get(0).getActiveForOrderingStart(), LocalDate.now());
 		assertEquals(product.getDemandPlanning().get(0).getActiveForOrderingEnd(), LocalDate.of(9999, Month.DECEMBER, 27));
+	}
+
+	@Test
+	public void shouldGetProductByProductIdWithMultipleVersion() {
+		when(productRepository.findByProductId(PRODUCT_ID)).thenReturn(defaultProduct);
+
+		final Product product = productService.getProductByProductId(PRODUCT_ID);
+		product.setVersion(ProductFactory.getMultipleVersion());
+
+		assertNotNull(product);
+		assertThat(product.getProductId(), is(PRODUCT_ID));
+		assertThat(product.getProductType(), is(PRODUCT_TYPE));
+		assertThat(product.getProductDescriptions().get(0).getTextDesc(), is(PRODUCT_DESCRIPTION));
+		assertThat(product.getProductCategory(), is(PRODUCT_CATEGORY));
+		assertThat(product.getSeason().getSeason(), is(SUMMER));
+		assertThat(product.getSeason().getYear(), is("2017"));
+		assertThat(product.isBarcodeIndicator(), is(true));
+		assertThat(product.getProductLife().getPeriodIndicator(), is(PERIOD_IND));
+		assertThat(product.getProductLife().getTotalShelfLife(), is(SHELF_LIFE));
+		assertNull(product.isEcomExclusive());
+		assertThat(product.getBaseTradeItemFormat(), is(ProductEnums.BaseTradeItemFormat.EA));
+		assertThat(product.getGroups().getOrder(), is(ProductGroups.OrderType.NORMAL));
+		assertThat(product.getTax().get(0).getCountry(), is(COUNTRY_GB));
+		assertThat(product.getTax().get(0).getOutputTax().get(0).getCategory(), is(CATEGORY_MWST));
+		assertThat(product.getTax().get(0).getOutputTax().get(2).getCategory(), is(CATEGORY_JTX1));
+		assertThat(product.getTax().get(0).getOutputTax().get(0).getClassification(), is(ONE));
+		assertThat(product.getStrokeDesc().get(0).getLanguage(), is("EN"));
+		assertThat(product.getStrokeDesc().get(0).getDescription(), is("PANA PTX60 H/THEA"));
+		assertThat(product.getStoreDisplaySales().getDisplayMethod(), is(StoreDisplaySales.DisplayMethod.UNIT));
+		assertThat(product.getProductRestrictions().getAgeRestriction().get(0).getCountry(), is(COUNTRY_BE));
+		assertThat(product.getProductRestrictions().getAgeRestriction().get(1).getCountry(), is(COUNTRY_GB));
+		assertThat(product.getProductRestrictions().getAgeRestriction().get(2).getCountry(), is(COUNTRY_IE));
+		assertThat(product.getProductRestrictions().getAgeRestriction().get(3).getCountry(), is(COUNTRY_FR));
+		assertThat(product.getFreshChilled().getCatchweightType(), is(ProductEnums.CatchweightType.CATCHWEIGHT));
+		assertThat(product.getFreshChilled().isTillcard(), is(true));
+		assertThat(product.getFreshChilled().isTypeCode(), is(false));
+		assertThat(product.getSuspendedDate(), is(SUSPENDED_DATE));
+		assertThat(product.getCustoms().getCommodityCode(), is("1904101000"));
+		assertThat(product.getLegacySize().getPrimarySizeRange(), is("P2"));
+		assertThat(String.valueOf(product.getLegacySize().getPrimarySizeIndex()), is("3"));
+		assertThat(product.getLegacySize().getSecondarySizeRange(), is("S2"));
+		assertThat(String.valueOf(product.getLegacySize().getSecondarySizeIndex()), is("4"));
+		assertThat(product.getColours().get(0).getChart(), is(ProductEnums.ColourChart.MANDS));
+		assertThat(product.getColours().get(0).getCode(), is("Y0"));
+		assertThat(product.getColours().get(0).getDescriptions().get(0).getDescription(), is("BLACK"));
+		assertThat(product.getColours().get(0).getDescriptions().get(0).getLanguage(), is("EN"));
+		assertThat(product.getVersion().get(0).getVersion(), is(0));
+		assertThat(product.getVersion().get(0).getUnitNetWeight(), is(55));
+		assertThat(product.getVersion().get(0).getDrainedWeight(), is(33));
+		assertThat(product.getVersion().get(0).getRepStartDate(), is(REPSTART_DATE));
+		assertThat(product.getVersion().get(0).getRepEndDate(), is(REPEND_DATE));
+		assertThat(product.getVersion().get(1).getVersion(), is(20130927));
+		assertThat(product.getVersion().get(1).getUnitNetWeight(), is(57));
+		assertThat(product.getVersion().get(1).getDrainedWeight(), is(37));
+		assertThat(product.getVersion().get(1).getRepStartDate(), is(REPSTART_DATE1));
+		assertThat(product.getVersion().get(1).getRepEndDate(), is(REPEND_DATE));
+
 	}
 
 	@Test
@@ -576,7 +641,6 @@ public class ProductServiceTest {
 		});
 		assertEquals("Product with barcode " + barcode + " and status " + status + NOT_FOUND, exception.getMessage());
 
-
 	}
 
 	@Test
@@ -585,7 +649,6 @@ public class ProductServiceTest {
 		final String barcode = product.getBarcodes().getShortCode();
 
 		when(productRepository.findProductByBarcodeAndType(VERSION , BARCODES + INVALIDBARCODETYPE, BARCODE )).thenReturn(defaultProduct);
-
 		Throwable exception = assertThrows(NoProductFoundException.class, () -> {
 			productService.getProductByBarcodeAndStatusAndType(barcode, null, INVALIDBARCODETYPE);
 		});

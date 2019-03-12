@@ -1,5 +1,7 @@
 package com.marksandspencer.dataextract;
 
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.marksandspencer.dataextract.configuration.BlobAccountConfig;
 import com.marksandspencer.dataextract.configuration.CommonProcessingConfig;
 import com.marksandspencer.dataextract.configuration.ProductConfig;
@@ -14,14 +16,18 @@ import com.marksandspencer.dataextract.testutils.ProductFactory;
 import com.marksandspencer.utils.raml.RamlValidator;
 import io.restassured.RestAssured;
 import io.restassured.module.jsv.JsonSchemaValidator;
+import io.restassured.parsing.Parser;
 import io.restassured.response.Response;
 import io.restassured.response.ValidatableResponse;
+import org.json.JSONException;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.TestInstance;
 import org.junit.jupiter.api.extension.ExtendWith;
+import org.skyscreamer.jsonassert.JSONAssert;
+import org.skyscreamer.jsonassert.JSONCompareMode;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.web.server.LocalServerPort;
@@ -48,9 +54,11 @@ import static com.marksandspencer.dataextract.domain.ProductEnums.AssortmentList
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.COMPLETED;
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.FAILED;
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.STARTED;
+import static com.marksandspencer.utils.json.util.JsonUtil.getJsonNodeFromString;
 import static io.restassured.RestAssured.basic;
 import static io.restassured.RestAssured.when;
 import static java.time.temporal.ChronoUnit.HOURS;
+import static java.util.Arrays.asList;
 import static java.util.Arrays.stream;
 import static org.hamcrest.CoreMatchers.is;
 import static org.hamcrest.MatcherAssert.assertThat;
@@ -136,15 +144,17 @@ public abstract class AbstractProductExtractIntegrationTest {
     @Autowired
     private BlobAccountConfig blobAccountConfig;
 
-    protected List<Product> foodProducts = new ArrayList<>(NUM_OF_FOOD_PRODUCTS);
+    protected List<Product> foodProducts;
 
-    protected List<Product> candhProducts = new ArrayList<>(NUM_OF_CANDH_PRODUCTS);
+    protected List<Product> candhProducts;
 
-    protected List<Product> outletProducts = new ArrayList<>(NUM_OF_OUTLET_PRODUCTS);
+    protected List<Product> outletProducts;
 
     protected abstract String getExtractName();
 
     protected abstract String getRequestPath();
+
+    protected abstract JsonNode getExpectedExtractContent();
 
     @Autowired
     protected  CommonProcessingConfig processingConfig;
@@ -226,6 +236,7 @@ public abstract class AbstractProductExtractIntegrationTest {
         sendExtractRequestAndAssertCompletedResponse();
     }
 
+    //This test requires the system time to be in UTC timezone
     @Test
     public void shouldProvideValidBlobUrlInCompletedMessage() throws IOException {
         givenFirstExtract();
@@ -244,8 +255,20 @@ public abstract class AbstractProductExtractIntegrationTest {
                 .then()
                     .statusCode(HTTP_CODE_OK)
                     .body(JsonSchemaValidator.matchesJsonSchemaInClasspath(EXTRACT_CONTENT_SCHEMA_JSON));
+
+        Product[] products =
+                blobContent
+                        .defaultParser(Parser.JSON) //need to specify the JSON parser explicitly because the response comes back as application/octet-stream
+                        .extract().as(Product[].class);
+
+        Collection<Product> expectedProducts = getExpectedProducts();
+        assertThat(products.length, is(expectedProducts.size()));
+        assertTrue("Expected products missing from results", asList(products).containsAll(expectedProducts));
+
+        assertResponseFileIsAsExpected((Response) blobContent.extract());
     }
 
+    //This test requires the system time to be in UTC timezone
     @Test
     public void shouldProvideValidZippedBlobUrlInCompletedMessage() throws IOException {
         givenFirstExtract();
@@ -265,6 +288,25 @@ public abstract class AbstractProductExtractIntegrationTest {
                         .statusCode(HTTP_CODE_OK)
                         .extract()
                         .response();
+
+        String content = extractUnZipValidateAndReturnContent(response);
+
+        ObjectMapper mapper = new ObjectMapper();
+
+        Product[] products = mapper.readValue(content, Product[].class);
+
+        Collection<Product> expectedProducts = getExpectedProducts();
+
+        assertThat(products.length, is(expectedProducts.size()));
+        assertTrue("Expected products missing from results", asList(products).containsAll(expectedProducts));
+    }
+
+    private void assertResponseFileIsAsExpected(Response response) throws JSONException {
+        final JsonNode json = getJsonNodeFromString(response.body().prettyPrint());
+        final JsonNode expectedJson = getExpectedExtractContent();
+
+        //  No extra attributes, and non-strict array ordering
+        JSONAssert.assertEquals(expectedJson.toString(), json.toString(), JSONCompareMode.NON_EXTENSIBLE);
     }
 
     private String extractUnZipValidateAndReturnContent(Response response) throws IOException {
@@ -285,6 +327,10 @@ public abstract class AbstractProductExtractIntegrationTest {
         JsonSchemaValidator jsonSchemaValidator = JsonSchemaValidator.matchesJsonSchemaInClasspath(EXTRACT_CONTENT_SCHEMA_JSON);
 
         assertTrue("Expected schema to validate json", jsonSchemaValidator.matches(content));
+
+        final JsonNode expectedJson = getExpectedExtractContent();
+
+        JSONAssert.assertEquals(expectedJson.toString(), content, JSONCompareMode.NON_EXTENSIBLE);
 
         return content;
     }
@@ -319,9 +365,14 @@ public abstract class AbstractProductExtractIntegrationTest {
     }
 
     private void createTestProducts() {
+        foodProducts = new ArrayList<>(NUM_OF_FOOD_PRODUCTS);
+        candhProducts = new ArrayList<>(NUM_OF_CANDH_PRODUCTS);
+        outletProducts = new ArrayList<>(NUM_OF_OUTLET_PRODUCTS);
+
         createTestProducts(FOODS, NUM_OF_FOOD_PRODUCTS, FOOD_ID_BASE, foodProducts);
         createTestProducts(C_AND_H, NUM_OF_CANDH_PRODUCTS, CANDH_ID_BASE, candhProducts);
         createTestProducts(OUTLET, NUM_OF_OUTLET_PRODUCTS, OUTLET_ID_BASE, outletProducts);
+
         setConsumerInformationNumberOfServing(foodProducts.get(0));
         setConsumerInformationNumberOfServing(candhProducts.get(0));
         setConsumerInformationNumberOfServing(outletProducts.get(0));

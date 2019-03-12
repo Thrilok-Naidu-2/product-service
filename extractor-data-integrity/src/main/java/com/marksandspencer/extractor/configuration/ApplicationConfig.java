@@ -9,11 +9,7 @@ import com.mongodb.MongoClient;
 import com.mongodb.MongoClientOptions;
 import com.mongodb.MongoClientURI;
 import com.thoughtworks.xstream.XStream;
-import io.prometheus.client.CollectorRegistry;
-import io.prometheus.client.exporter.MetricsServlet;
-import io.prometheus.client.hotspot.DefaultExports;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.boot.web.servlet.ServletRegistrationBean;
 import org.springframework.cache.annotation.EnableCaching;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.ComponentScan;
@@ -85,23 +81,12 @@ public class ApplicationConfig implements WebMvcConfigurer {
 		return XStreamFactory.buildXStream(I0882Message.class);
 	}
 
-	@Bean
-	public CollectorRegistry collectorRegistry() {
-		return CollectorRegistry.defaultRegistry;
-	}
-
 	@Override
 	public void addCorsMappings(CorsRegistry registry) {
 		registry
 				.addMapping("/**")
 				.allowedOrigins("*")
 				.allowedMethods("GET", "POST");
-	}
-
-	@Bean
-	ServletRegistrationBean servletRegistrationBean() {
-		DefaultExports.initialize();
-		return new ServletRegistrationBean(new MetricsServlet(), "/metrics");
 	}
 
 	@Bean

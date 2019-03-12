@@ -132,6 +132,34 @@
           "grossWeight": "0.00",
           "unitNetWeight": 55,
           "drainedWeight": 33,
+          "repStartDate": "2013-03-20",
+          "repEndDate": "9999-12-03",
+          "unitsOfWeight": "KGM",
+          "barcodes": {
+            "shortCode" : ["12345"],
+            "ean13" : ["1234512345123"],
+            "ean8" : ["12345678"],
+            "upc" : ["12351234"],
+            "upcA" : ["182289010021"]
+          },
+          "comparativePricing": {
+            "value": 0.00,
+            "unitsOfComparison": "ml"
+          }
+        },
+        {
+          "version": 20130320,
+          "depth": "360.00",
+          "height": "220.00",
+          "width": "640.00",
+          "unitsOfDimension": "mm",
+          "volume": "73728000.00",
+          "unitsOfVolume": "MMQ",
+          "grossWeight": "0.00",
+          "unitNetWeight": 55,
+          "drainedWeight": 33,
+          "repStartDate": "2013-03-20",
+          "repEndDate": "9999-12-03",
           "unitsOfWeight": "KGM",
           "barcodes": {
             "shortCode" : ["12345"],
@@ -386,7 +414,7 @@
       },
       "version": [
         {
-          "version": 0,
+          "version": 20130320,
           "depth": "360.00",
           "height": "220.00",
           "width": "640.00",
@@ -396,6 +424,8 @@
           "grossWeight": "0.00",
           "unitNetWeight": 55,
           "drainedWeight": 33,
+          "repStartDate": "2013-03-20",
+          "repEndDate": "9999-12-03",
           "unitsOfWeight": "KGM",
           "barcodes": {
             "shortCode" : ["1234512345123"],

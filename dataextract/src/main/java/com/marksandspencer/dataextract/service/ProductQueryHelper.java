@@ -16,8 +16,9 @@ public class ProductQueryHelper  {
 	@Value("${processing.productextract.queryTimeInDays}")
 	private int daysToMinus;
 
-	private final String dateToStringQuery = 	"{ '$cond': { if:  { '$not':['%s']} , then: '$$REMOVE', else: { $dateToString: { format: '%%Y-%%m-%%dT%%H:%%M:%%SZ', date: '%s' } } }}";
+	private final String dateToStringQuery = 	"{ '$cond': { if:  { '$not':['%s']} , then: '$$REMOVE', else: { $dateToString: { format: '%%Y-%%m-%%d', date: '%s' } } }}";
 
+	private static final String COMMA_STRING = ",";
 
 
     public String getQueryForBomExtract() {
@@ -35,25 +36,29 @@ public class ProductQueryHelper  {
 
         String dbQuery = matchForAssortmentListType(ProductDataExtractConstants.FOODS)
                     + 	"{'$project':{'_id':0,'productId':'$_id','productDescriptions' :1,'parentProductId':1,"
-				    + 	"'legacyProductId':1,'productType':1,'merchandiseCat':1,'productCategory':1,'barcodes':1,'status':1,'assortmentListType':1,"
+					+	" 'lastUpdatedSource' :{ '$cond': { if:  { '$not':['$lastUpdatedSource']} , then: '$$REMOVE', else: { $dateToString: { format: '%Y-%m-%dT%H:%M:%SZ', date: '$lastUpdatedSource' } } }},"
+        			+ 	"'legacyProductId':1,'productType':1,'merchandiseCat':1,'productCategory':1,'barcodes':1,'status':1,'assortmentListType':1,"
 				    + 	"'strokeNumber':1,'hierarchyLevel8':1,'barcodeIndicator':1,'colourDesc':1,'colourCode':1,'customs':1,'consumerInformation':1,"
-					+ 	"'size':1,'legacySize':1,'colours':1,'season':1,'baseTradeItemFormat':1,'productLife':1,"
-					+ 	"'version':1,'groups':1,'tax':1,'strokeDesc':1,'storeDisplaySales':1,'freshChilled':1,'suppliers':1,'ecomExclusive':'$isEcomExclusive'"
+					+ 	"'size':1,'legacySize':1,'colours':1,'season':1,'baseTradeItemFormat':1,'productLife':1,'productRestrictions':1,"
+					+ 	"'suspendedDate' :" + getDateToStringQuery("$suspendedDate") + COMMA_STRING
+					+ 	"'groups':1,'tax':1,'strokeDesc':1,'storeDisplaySales':1,'freshChilled':1,'suppliers':1,'ecomExclusive':'$isEcomExclusive'"
 					+ 	commonQueryValues()
-					+ 	"'properties':1,'hierarchies':1,'pack':1,'productHierarchies':1}}";
+					+ 	"'properties':1,'hierarchies':1,'pack':1,'boms':1,'productHierarchies':1}}";
         return dbQuery;
     }
 
     public String getQueryForCandhExtract() {
         String dbQuery = matchForCandh(ProductDataExtractConstants.C_AND_H, ProductDataExtractConstants.OUTLET)
 				+ 	"{'$project':{'_id':0,'productId':'$_id','productDescriptions' :1,'parentProductId':1,"
+				+	" 'lastUpdatedSource' :{ '$cond': { if:  { '$not':['$lastUpdatedSource']} , then: '$$REMOVE', else: { $dateToString: { format: '%Y-%m-%dT%H:%M:%SZ', date: '$lastUpdatedSource' } } }},"
 				+ 	"'legacyProductId':1,'productType':1,'merchandiseCat':1,'productCategory':1,'barcodes':1,'status':1,'assortmentListType':1,"
 				+ 	"'strokeNumber':1,'hierarchyLevel8':1,'barcodeIndicator':1,'colourDesc':1,'colourCode':1,'customs':1,"
 				+ 	"'size':1,'legacySize':1,'colours':1,'season':1,'baseTradeItemFormat':1,"
-				+   "'consumerInformation':1, 'productLife':1, 'productRestrictions':1,'ecomExclusive':'$isEcomExclusive'"
+				+   "'consumerInformation':1, 'productLife':1, 'productRestrictions':1,'ecomExclusive':'$isEcomExclusive',"
 				+ 	commonQueryValues()
-				+ 	"'version':1,'groups':1,'tax':1,'strokeDesc':1,'storeDisplaySales':1,'freshChilled':1,'suppliers':1,"
-				+ 	"'properties':1,'hierarchies':1,'pack':1,'productHierarchies':1}}";
+				+ 	"'groups':1,'tax':1,'strokeDesc':1,'storeDisplaySales':1,'freshChilled':1,'suppliers':1,"
+				+ 	"'suspendedDate' :" + getDateToStringQuery("$suspendedDate") + COMMA_STRING
+				+ 	"'properties':1,'hierarchies':1,'pack':1,'boms':1,'productHierarchies':1}}";
         return dbQuery;
     }
 
@@ -61,10 +66,12 @@ public class ProductQueryHelper  {
         String dbQuery =  "{'$project':{'_id':0,'productId':'$_id','productDescriptions' :1,'parentProductId':1,"
 				+	"'legacyProductId':1,'productType':1,'merchandiseCat':1,'productCategory':1,'barcodes':1,'status':1,'assortmentListType':1,"
 				+	"'strokeNumber':1,'hierarchyLevel8':1,'barcodeIndicator':1,'colourDesc':1,'colourCode':1,'customs':1,'consumerInformation':1,"
-				+	"'size':1,'legacySize':1,'colours':1,'season':1,'baseTradeItemFormat':1,'productLife':1,"
-				+	"'version':1,'groups':1,'tax':1,'strokeDesc':1,'storeDisplaySales':1,'freshChilled':1,'suppliers':1,"
+				+	" 'lastUpdatedSource' :{ '$cond': { if:  { '$not':['$lastUpdatedSource']} , then: '$$REMOVE', else: { $dateToString: { format: '%Y-%m-%dT%H:%M:%SZ', date: '$lastUpdatedSource' } } }},"
+				+	"'size':1,'legacySize':1,'colours':1,'season':1,'baseTradeItemFormat':1,'productLife':1,'productRestrictions':1,"
+				+	"'groups':1,'tax':1,'strokeDesc':1,'storeDisplaySales':1,'freshChilled':1,'suppliers':1,"
+				+ 	"'suspendedDate' :" + getDateToStringQuery("$suspendedDate") + COMMA_STRING
 				+ 	commonQueryValues()
-				+	"'properties':1,'hierarchies':1,'pack':1,'productHierarchies':1,'ecomExclusive':'$isEcomExclusive'"
+				+	"'properties':1,'hierarchies':1,'pack':1,'productHierarchies':1,'boms':1,'ecomExclusive':'$isEcomExclusive'"
 				+  	"}}";
         return dbQuery;
     }
@@ -80,7 +87,7 @@ public class ProductQueryHelper  {
 		String date = formatter.format( queryTime );
 		String dbQuery = matchForProductDeletion(date)
 				+ 	"{'$project':{'_id':0,'productId':'$_id',"
-				+   "'lastUpdatedSource' : " + getDateToStringQuery( "$lastUpdatedSource" ) + ","
+				+	" 'lastUpdatedSource' :{ '$cond': { if:  { '$not':['$lastUpdatedSource']} , then: '$$REMOVE', else: { $dateToString: { format: '%Y-%m-%dT%H:%M:%SZ', date: '$lastUpdatedSource' } } }},"
 				+ 	"'status':1,'assortmentListType':1,"
 				+ 	"'version':1"
 				+ 	"}}";
@@ -113,19 +120,37 @@ public class ProductQueryHelper  {
 
 	private String commonQueryValues() {
 
-    	return 	"'lastUpdatedSource' : " + getDateToStringQuery( "$lastUpdatedSource" ) + ","
-				+ 	"'demandPlanning':{ '$cond': { if:  { '$not':['$demandPlanning']} , then: '$$REMOVE', else: { "
+    	return 	"'demandPlanning':{ '$cond': { if:  { '$not':['$demandPlanning']} , then: '$$REMOVE', else: { "
 				+ 	" $map: { "
 				+ 	" input: "
 				+	"'$demandPlanning',"
 				+ 	"as: 'demand',"
 				+ 	"in: {"
 				+  	"'country':'$$$demand.country',"
-				+  	"'salesProfile':'$$$demand.salesProfile','salesProfilesDesc':'$$$demand.salesProfileDesc',	"
-				+	"'demandPlanningStatus':'$$$demand.demandPlanningStatus',"
-				+ 	"'activationDate' :" + getDateToStringQuery("$$$demand.activationDate") + ","
-				+ 	"'activeForOrderingStart' :" + getDateToStringQuery("$$$demand.activeForOrderingStart") + ","
+				+  	"'salesProfile':'$$$demand.salesProfile','salesProfileDesc':'$$$demand.salesProfileDesc',	"
+				+	"'status':'$$$demand.demandPlanningStatus',"
+				+ 	"'activationDate' :" + getDateToStringQuery("$$$demand.activationDate") + COMMA_STRING
+				+ 	"'activeForOrderingStart' :" + getDateToStringQuery("$$$demand.activeForOrderingStart") + COMMA_STRING
 				+	"'activeForOrderingEnd' :" + getDateToStringQuery("$$$demand.activeForOrderingEnd") + ""
+				+  	"}}}}},"
+				+ 	"'version':{ '$cond': { if:  { '$not':['$version']} , then: '$$REMOVE', else: { "
+				+ 	" $map: { "
+				+ 	" input: "
+				+	"'$version',"
+				+ 	"as: 'ver',"
+				+ 	"in: {"
+				+  	"'version':'$$$ver.version',"
+				+  	"'depth':'$$$ver.depth','height':'$$$ver.height',"
+				+	"'width':'$$$ver.width',"
+				+ 	"'unitsOfDimension':'$$$ver.unitsOfDimension',"
+				+ 	"'volume':'$$$ver.volume',"
+				+ 	"'grossWeight':'$$$ver.grossWeight',"
+				+ 	"'unitsOfWeight':'$$$ver.unitsOfWeight',"
+				+ 	"'unitsOfVolume':'$$$ver.unitsOfVolume',"
+				+ 	"'barcodes':'$$$ver.barcodes',"
+				+ 	"'comparativePricing':'$$$ver.comparativePricing',"
+				+	"'unitNetWeight':{ '$cond': { if:  { '$not':['$$$ver.unitNetWeight']} , then: '$$REMOVE', else: '$$$ver.unitNetWeight'}}, "
+				+	"'drainedWeight':{ '$cond': { if:  { '$not':['$$$ver.drainedWeight']} , then: '$$REMOVE', else: '$$$ver.drainedWeight'}}, "
 				+  	"}}}}}," ;
 	}
 

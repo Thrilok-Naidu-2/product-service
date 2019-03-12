@@ -138,10 +138,6 @@ public class Version {
 
     public void setComparativePricing(ComparativePricing comparativePricing) {
         this.comparativePricing = comparativePricing;
-
-
-
-
     }
 
     @Override
