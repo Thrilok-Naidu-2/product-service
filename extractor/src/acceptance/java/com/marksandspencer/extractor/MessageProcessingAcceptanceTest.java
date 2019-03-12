@@ -29,22 +29,23 @@ import com.marksandspencer.extractor.repository.referencedata.ColourRepository;
 import com.marksandspencer.extractor.repository.referencedata.PrimarySizeRepository;
 import com.marksandspencer.extractor.repository.referencedata.SecondarySizeRepository;
 import com.marksandspencer.utils.files.FileUtils;
-import org.junit.After;
-import org.junit.BeforeClass;
-import org.junit.ClassRule;
-import org.junit.Test;
-import org.junit.runner.RunWith;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.mock.mockito.MockBean;
 import org.springframework.kafka.core.DefaultKafkaProducerFactory;
 import org.springframework.kafka.core.KafkaTemplate;
-import org.springframework.kafka.test.rule.KafkaEmbedded;
+import org.springframework.kafka.test.EmbeddedKafkaBroker;
+import org.springframework.kafka.test.context.EmbeddedKafka;
 import org.springframework.kafka.test.utils.KafkaTestUtils;
 import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.context.ActiveProfiles;
-import org.springframework.test.context.junit4.SpringRunner;
+import org.springframework.test.context.TestPropertySource;
+import org.springframework.test.context.junit.jupiter.SpringExtension;
 
 import javax.annotation.Resource;
 import java.time.Instant;
@@ -63,22 +64,24 @@ import static com.marksandspencer.utils.logging.LoggingConstants.INSTANT_NOT_DEF
 import static com.marksandspencer.utils.logging.LoggingConstants.STRING_NOT_DEFINED;
 import static java.util.Arrays.asList;
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertFalse;
-import static org.junit.Assert.assertNotNull;
-import static org.junit.Assert.assertNull;
-import static org.junit.Assert.fail;
-import static org.mockito.Matchers.any;
-import static org.mockito.Matchers.eq;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.fail;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
 
-@RunWith(SpringRunner.class)
-@SpringBootTest(webEnvironment = RANDOM_PORT)
+@ExtendWith(SpringExtension.class)
+@SpringBootTest (webEnvironment = RANDOM_PORT )
 @ActiveProfiles("acceptanceTest")
 @DirtiesContext
+@EmbeddedKafka(topics = {"sample-topic"})
+@TestPropertySource(properties = {"kafka.bootstrap-server=${spring.embedded.kafka.brokers}", "kafka.referenceDataDeltaEvent.enabled=false"})
 public class MessageProcessingAcceptanceTest {
 
     private static final String FILE_NAME_PRODUCT = "sample-product.xml";
@@ -200,8 +203,8 @@ public class MessageProcessingAcceptanceTest {
     @MockBean(name = "eventIntegrityService")
     EventIntegrityService eventIntegrityService;
 
-    @ClassRule
-    public static KafkaEmbedded embeddedKafka = new KafkaEmbedded(1, false);
+    @Autowired
+    public EmbeddedKafkaBroker embeddedKafka;
 
     private static KafkaTemplate<Product, String> template;
 
@@ -215,27 +218,26 @@ public class MessageProcessingAcceptanceTest {
 
     private static final String LANGUAGE_FR = "FR";
 
-    @BeforeClass
-    public static void setUpBeforeClass() throws Exception {
-        System.setProperty("kafka.bootstrap-server", embeddedKafka.getBrokersAsString());
-        System.setProperty("kafka.referenceDataDeltaEvent.enabled", "false");
-        final Map<String, Object> senderProps = KafkaTestUtils.senderProps(embeddedKafka.getBrokersAsString());
+
+    @BeforeEach
+    public void setUpKafka() throws Exception {
+        final Map<String, Object> senderProps = KafkaTestUtils.producerProps(embeddedKafka);
         final DefaultKafkaProducerFactory<Product, String> pf = new DefaultKafkaProducerFactory<>(senderProps);
         template = new KafkaTemplate<>(pf);
     }
 
-    @After
+    @AfterEach
     public void tearDown() {
         final Set<String> ids = getUniqueProductIdsFromMessages();
 
         for (String id : ids) {
-            productRepository.delete(id);
-            productDeletedRepository.delete(id);
+            productRepository.deleteById(id);
+            productDeletedRepository.deleteById(id);
         }
 
-        colourRepository.delete(colourRepository.findAll());
-        primarySizeRepository.delete(primarySizeRepository.findAll());
-        secondarySizeRepository.delete(secondarySizeRepository.findAll());
+        colourRepository.deleteAll(colourRepository.findAll());
+        primarySizeRepository.deleteAll(primarySizeRepository.findAll());
+        secondarySizeRepository.deleteAll(secondarySizeRepository.findAll());
     }
 
     @Test
@@ -756,6 +758,7 @@ public class MessageProcessingAcceptanceTest {
     }
 
     private void putMessageOnKafka(final String message) throws InterruptedException {
+
         template.send(topic, message);
         productExtractor.getI0016Latch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
         productExtractor.resetI0016Latch();

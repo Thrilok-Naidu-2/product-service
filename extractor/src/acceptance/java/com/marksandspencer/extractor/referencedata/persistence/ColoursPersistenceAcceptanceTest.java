@@ -7,16 +7,16 @@ import com.marksandspencer.extractor.domain.persistence.referencedata.ColourGrou
 import com.marksandspencer.extractor.factory.ProductReferenceDataFactory;
 import com.marksandspencer.extractor.referencedata.AbstractReferenceDataAcceptanceTest;
 import com.marksandspencer.extractor.repository.referencedata.ColourRepository;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.autoconfigure.EnableAutoConfiguration;
 import org.springframework.data.mongodb.repository.MongoRepository;
 
 import java.util.Arrays;
 
-import static junit.framework.TestCase.assertNotNull;
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 @EnableAutoConfiguration
 public class ColoursPersistenceAcceptanceTest extends AbstractReferenceDataAcceptanceTest<ColourGroup> {
@@ -96,8 +96,7 @@ public class ColoursPersistenceAcceptanceTest extends AbstractReferenceDataAccep
         sendAndProcessMqMessage(I0022_COLOUR_DEFAULT);
 
         assertEquals(2, colourRepository.count());
-
-        ColourGroup colourGroup = colourRepository.findOne("000031");
+        ColourGroup colourGroup = colourRepository.findById("000031").get();
         assertTrue(colourGroup.getColours().contains(new Colour("G3", Arrays.asList(new ColourDescription("EN", "DARK LILAC", "000584")))));
     }
 
@@ -107,9 +106,9 @@ public class ColoursPersistenceAcceptanceTest extends AbstractReferenceDataAccep
 
         assertEquals(2, colourRepository.count());
 
-        ColourGroup colourGroup1 = colourRepository.findOne("000031");
+        ColourGroup colourGroup1 = colourRepository.findById("000031").get();
         assertTrue(colourGroup1.getGroupDescriptions().get(0).getDescription().equals("LILAC DARK"));
-        ColourGroup colourGroup2 = colourRepository.findOne("000002");
+        ColourGroup colourGroup2 = colourRepository.findById("000002").get();
         assertNotNull(colourGroup2);
     }
 

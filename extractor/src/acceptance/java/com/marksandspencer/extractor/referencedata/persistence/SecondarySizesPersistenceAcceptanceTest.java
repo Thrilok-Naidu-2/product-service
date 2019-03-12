@@ -6,14 +6,14 @@ import com.marksandspencer.extractor.domain.persistence.referencedata.SizeCatego
 import com.marksandspencer.extractor.factory.ProductReferenceDataFactory;
 import com.marksandspencer.extractor.referencedata.AbstractReferenceDataAcceptanceTest;
 import com.marksandspencer.extractor.repository.referencedata.SecondarySizeRepository;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.autoconfigure.EnableAutoConfiguration;
 import org.springframework.data.mongodb.repository.MongoRepository;
 
-import static junit.framework.TestCase.assertNotNull;
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 @EnableAutoConfiguration
 public class SecondarySizesPersistenceAcceptanceTest extends AbstractReferenceDataAcceptanceTest<SecondarySizeCategory> {
@@ -256,7 +256,7 @@ public class SecondarySizesPersistenceAcceptanceTest extends AbstractReferenceDa
 
         assertEquals(2, secondarySizeRepository.count());
 
-        SecondarySizeCategory secondarySizeCategory = secondarySizeRepository.findOne("PS0003");
+        SecondarySizeCategory secondarySizeCategory = secondarySizeRepository.findById("PS0003").get();
 
         assertTrue(secondarySizeCategory.getCategoryDescriptions().contains(new SizeCategoryDescription("EN", "HW Bed Linen")));
 
@@ -270,10 +270,10 @@ public class SecondarySizesPersistenceAcceptanceTest extends AbstractReferenceDa
 
         assertEquals(2, secondarySizeRepository.count());
 
-        SecondarySizeCategory secondarySizeCategory = secondarySizeRepository.findOne("PS0003");
+        SecondarySizeCategory secondarySizeCategory = secondarySizeRepository.findById("PS0003").get();
         assertTrue(secondarySizeCategory.getCategoryDescriptions().get(0).getDescription().equals("HW Bed Linen"));
 
-        SecondarySizeCategory secondarySizeCategory2 = secondarySizeRepository.findOne("PS0016");
+        SecondarySizeCategory secondarySizeCategory2 = secondarySizeRepository.findById("PS0016").get();
         assertNotNull(secondarySizeCategory2);
     }
 
