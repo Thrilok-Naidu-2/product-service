@@ -1,10 +1,10 @@
 package com.marksandspencer.product.configuration;
 
 import ch.qos.logback.access.tomcat.LogbackValve;
-import com.marksandspencer.product.logging.LoggingFilter;
 import com.marksandspencer.product.utils.ProductEnumMapping;
 import com.marksandspencer.utils.enumconverters.EnumConverterFactory;
 import com.marksandspencer.utils.enumconverters.EnumToStringConverter;
+import com.marksandspencer.utils.logging.LoggingFilter;
 import com.mongodb.MongoClientOptions;
 import io.prometheus.client.exporter.MetricsServlet;
 import io.prometheus.client.hotspot.DefaultExports;
@@ -59,6 +59,9 @@ public class ApplicationConfig extends WebMvcConfigurerAdapter {
 
 	@Value("${spring.data.mongodb.maxConnectionIdleTimeInMs}")
 	private String maxConnectionIdleTimeInMs;
+
+	@Value("${product.uuid.key:x-transaction-id}")
+	private String appUuidKey;
 
 	public String getCollectionName() {
 		return collectionName;
@@ -115,7 +118,7 @@ public class ApplicationConfig extends WebMvcConfigurerAdapter {
 	@Bean
 	public FilterRegistrationBean filterBean() {
 		final FilterRegistrationBean filterRegBean = new FilterRegistrationBean();
-		filterRegBean.setFilter(new LoggingFilter());
+		filterRegBean.setFilter(new LoggingFilter(appUuidKey));
 		filterRegBean.addUrlPatterns("/api/products/v1/*");
 		filterRegBean.setEnabled(Boolean.TRUE);
 		filterRegBean.setName("Requestloggingfilter");

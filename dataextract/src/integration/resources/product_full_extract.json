@@ -247,7 +247,83 @@
         "unitsOfVolume": "ml",
         "version": 0,
         "volume": "Volume",
-        "unitsOfWeight": "GRM",
+        "repStartDate": "2014-09-27",
+        "repEndDate": "9999-12-31",
+        "unitsOfWeight": "GRM" ,
+        "width": "125.000",
+        "comparativePricing": {
+          "unitsOfComparison": "MMQ",
+          "value": 33
+        }
+      },
+      {
+        "barcodes": {
+          "ean13": [
+            "0123456701234"
+          ],
+          "ean8": [
+            "12345678"
+          ],
+          "shortCode": [
+            "12345",
+            "67890"
+          ],
+          "upc": [
+            "01234567"
+          ],
+          "upcA": [
+            "182289010021"
+          ]
+        },
+        "depth": "Depth",
+        "drainedWeight": 33,
+        "grossWeight": "GrossWeight",
+        "height": "Height",
+        "unitNetWeight": 55,
+        "unitsOfDimension": "cm",
+        "unitsOfVolume": "ml",
+        "version": 20140927,
+        "volume": "Volume",
+        "repStartDate": "2014-09-27",
+        "repEndDate": "9999-12-31",
+        "unitsOfWeight": "GRM" ,
+        "width": "125.000",
+        "comparativePricing": {
+          "unitsOfComparison": "MMQ",
+          "value": 33
+        }
+      },
+      {
+        "barcodes": {
+          "ean13": [
+            "0123456701234"
+          ],
+          "ean8": [
+            "12345678"
+          ],
+          "shortCode": [
+            "12345",
+            "67890"
+          ],
+          "upc": [
+            "01234567"
+          ],
+          "upcA": [
+            "182289010021"
+          ]
+        },
+        "depth": "Depth",
+        "drainedWeight": 33,
+        "grossWeight": "GrossWeight",
+        "height": "Height",
+        "unitNetWeight": 55,
+        "unitsOfDimension": "cm",
+        "unitsOfVolume": "ml",
+        "version": 20130927,
+        "volume": "Volume",
+        "repStartDate": "2013-09-27",
+        "repEndDate": "9999-12-31",
+        "unitsOfWeight": "GRM" ,
         "width": "125.000",
         "comparativePricing": {
           "unitsOfComparison": "MMQ",
