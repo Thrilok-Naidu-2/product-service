@@ -7,15 +7,15 @@ import com.marksandspencer.extractor.domain.persistence.referencedata.FlexibleAt
 import com.marksandspencer.extractor.factory.ProductReferenceDataFactory;
 import com.marksandspencer.extractor.referencedata.AbstractReferenceDataAcceptanceTest;
 import com.marksandspencer.extractor.repository.referencedata.FlexibleAttributeRepository;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.autoconfigure.EnableAutoConfiguration;
 import org.springframework.data.mongodb.repository.MongoRepository;
 
 import java.util.Arrays;
 
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 @EnableAutoConfiguration
 public class FlexibleAttributesPersistenceAcceptanceTest extends AbstractReferenceDataAcceptanceTest<FlexibleAttribute> {
@@ -66,7 +66,7 @@ public class FlexibleAttributesPersistenceAcceptanceTest extends AbstractReferen
 
         assertEquals(1, flexibleAttributeRepository.count());
 
-        FlexibleAttribute flexibleAttribute = flexibleAttributeRepository.findOne("CAA11446");
+        FlexibleAttribute flexibleAttribute = flexibleAttributeRepository.findById("CAA11446").get();
         assertTrue(flexibleAttribute.getAttribute().getValues().contains(new AttributeValue("24478", Arrays.asList(new AttributeValueDescription("EN", "WOMENSWEAR")))));
     }
 
@@ -132,7 +132,7 @@ public class FlexibleAttributesPersistenceAcceptanceTest extends AbstractReferen
 
         assertEquals(1, flexibleAttributeRepository.count());
 
-        FlexibleAttribute flexibleAttribute = flexibleAttributeRepository.findOne("CAA11446");
+        FlexibleAttribute flexibleAttribute = flexibleAttributeRepository.findById("CAA11446").get();
         assertTrue(flexibleAttribute.getAttribute().getDescriptions().get(0).getDescription().equals("WINDOW LINES"));
     }
 

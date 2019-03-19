@@ -9,7 +9,7 @@ import com.marksandspencer.extractor.domain.referencedata.delta.SizesDelta;
 import com.marksandspencer.extractor.repository.referencedata.PrimarySizeRepository;
 import org.apache.commons.lang3.RandomStringUtils;
 import org.apache.kafka.clients.consumer.ConsumerRecord;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.autoconfigure.EnableAutoConfiguration;
 import org.springframework.data.mongodb.repository.MongoRepository;
@@ -22,8 +22,8 @@ import static com.marksandspencer.extractor.factory.PrimarySizeReferenceDataEven
 import static com.marksandspencer.extractor.factory.PrimarySizeReferenceDataEventFactory.getRemovedPrimarySizeReferenceDataEvent;
 import static com.marksandspencer.utils.logging.LoggingConstants.INT_NOT_DEFINED;
 import static com.marksandspencer.utils.logging.LoggingConstants.STRING_NOT_DEFINED;
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 
 @EnableAutoConfiguration
 public class PrimarySizeUpdateAcceptanceTest extends AbstractReferenceDataUpdateAcceptanceTest<PrimarySizeCategory> {
@@ -368,7 +368,7 @@ public class PrimarySizeUpdateAcceptanceTest extends AbstractReferenceDataUpdate
 	}
 
 	private void assertPrimarySizeValuesForProduct(String productId, int position, String descriptionText) {
-		Product defaultProduct = productRepository.findOne(productId);
+		Product defaultProduct = productRepository.findById(productId).get();
 
 		Product.Size size = defaultProduct.getSize();
 

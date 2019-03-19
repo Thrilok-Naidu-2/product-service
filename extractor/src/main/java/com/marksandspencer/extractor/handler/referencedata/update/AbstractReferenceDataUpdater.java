@@ -31,7 +31,7 @@ public abstract class AbstractReferenceDataUpdater<T> implements ReferenceDataUp
 
 			repository.deleteAll();
 
-			repository.save(referenceData);
+			repository.saveAll(referenceData);
 
 			tracer.end(traceMessage);
 		} catch (Exception exception) {

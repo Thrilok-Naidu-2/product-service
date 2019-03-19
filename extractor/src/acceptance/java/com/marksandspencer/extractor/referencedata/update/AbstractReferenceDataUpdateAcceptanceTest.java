@@ -10,20 +10,19 @@ import com.marksandspencer.extractor.referencedata.AbstractReferenceDataAcceptan
 import com.marksandspencer.extractor.repository.ProductRepository;
 import com.marksandspencer.utils.files.FileUtils;
 import org.apache.kafka.clients.consumer.ConsumerRecord;
-import org.junit.After;
-import org.junit.AfterClass;
-import org.junit.Before;
-import org.junit.BeforeClass;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.kafka.core.DefaultKafkaConsumerFactory;
 import org.springframework.kafka.core.DefaultKafkaProducerFactory;
 import org.springframework.kafka.core.KafkaTemplate;
+import org.springframework.kafka.listener.ContainerProperties;
 import org.springframework.kafka.listener.KafkaMessageListenerContainer;
 import org.springframework.kafka.listener.MessageListener;
-import org.springframework.kafka.listener.config.ContainerProperties;
 import org.springframework.kafka.test.utils.ContainerTestUtils;
 import org.springframework.kafka.test.utils.KafkaTestUtils;
+import org.springframework.test.context.TestPropertySource;
 
 import java.util.Map;
 import java.util.concurrent.BlockingQueue;
@@ -31,7 +30,7 @@ import java.util.concurrent.TimeUnit;
 
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertNull;
-
+@TestPropertySource(properties = {"kafka.referenceDataDeltaEvent.enabled=true"})
 public abstract class AbstractReferenceDataUpdateAcceptanceTest<T extends ProductReferenceData> extends AbstractReferenceDataAcceptanceTest<T> {
 
 	@Value("${kafka.i0016.topic}")
@@ -43,9 +42,9 @@ public abstract class AbstractReferenceDataUpdateAcceptanceTest<T extends Produc
 	@Value("${kafka.referenceDataDeltaEvent.topic}")
 	protected String referenceDataDeltaEventTopic;
 
-	private static KafkaTemplate<Product, String> i0016KafkaTemplate;
+	private KafkaTemplate<Product, String> i0016KafkaTemplate;
 
-	private static KafkaTemplate<ReferenceDataDeltaEvent, String> refDataDeltaEventKafkaTemplate;
+	private KafkaTemplate<ReferenceDataDeltaEvent, String> refDataDeltaEventKafkaTemplate;
 
 	@Autowired
 	protected Listener kafkaListner;
@@ -57,33 +56,31 @@ public abstract class AbstractReferenceDataUpdateAcceptanceTest<T extends Produc
 
 	protected abstract ReferenceDataCache getCache();
 
-	@BeforeClass
-	public static void setupBeforeClass() {
-		final Map<String, Object> senderProps = KafkaTestUtils.senderProps(embeddedKafka.getBrokersAsString());
-		System.setProperty("kafka.bootstrap-server", embeddedKafka.getBrokersAsString());
-		System.setProperty("kafka.referenceDataDeltaEvent.enabled", "true");
+	public void setupkafka() {
+		Map<String, Object> senderProps = KafkaTestUtils.producerProps(embeddedKafka);
 		i0016KafkaTemplate = new KafkaTemplate<>(new DefaultKafkaProducerFactory<>(senderProps));
 		refDataDeltaEventKafkaTemplate = new KafkaTemplate<>(new DefaultKafkaProducerFactory<>(senderProps));
 	}
 
-	@Before
+	@BeforeEach
 	@Override
 	public void setup() {
 		super.setup();
 		cache = getCache();
+		setupkafka();
 	}
 
-	@AfterClass
-	public static void tearDownAfterClass() throws Exception {
+	public void tearDownKafka() throws Exception {
 		System.setProperty("kafka.referenceDataDeltaEvent.enabled", "false");
 	}
 
-	@After
+	@AfterEach
 	@Override
 	public void tearDown() throws Exception {
 		super.tearDown();
 		productRepository.deleteAll();
 		cache.clear();
+		tearDownKafka();
 	}
 
 	protected void sendProductMessage(String fileName) throws Exception {

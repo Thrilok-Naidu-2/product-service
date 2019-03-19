@@ -8,21 +8,21 @@ import com.marksandspencer.utils.files.FileUtils;
 import com.marksandspencer.utils.middleware.domain.M030;
 import com.marksandspencer.utils.middleware.service.M030Service;
 import org.apache.activemq.artemis.core.server.embedded.EmbeddedActiveMQ;
-import org.junit.After;
-import org.junit.Before;
-import org.junit.BeforeClass;
-import org.junit.ClassRule;
-import org.junit.runner.RunWith;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.extension.ExtendWith;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.data.mongodb.repository.MongoRepository;
 import org.springframework.jms.annotation.EnableJms;
 import org.springframework.jms.core.JmsTemplate;
-import org.springframework.kafka.test.rule.KafkaEmbedded;
+import org.springframework.kafka.test.EmbeddedKafkaBroker;
+import org.springframework.kafka.test.context.EmbeddedKafka;
 import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.context.ActiveProfiles;
-import org.springframework.test.context.junit4.SpringRunner;
+import org.springframework.test.context.TestPropertySource;
+import org.springframework.test.context.junit.jupiter.SpringExtension;
 
 import java.io.File;
 import java.io.IOException;
@@ -35,15 +35,17 @@ import java.util.function.Consumer;
 import static java.util.Arrays.asList;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.awaitility.Awaitility.await;
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
 
-@RunWith(SpringRunner.class)
+@ExtendWith(SpringExtension.class)
 @SpringBootTest (webEnvironment = RANDOM_PORT, properties = {"spring.artemis.mode=embedded"} )
 @ActiveProfiles("acceptanceTest")
 @EnableJms
 @DirtiesContext
+@EmbeddedKafka
+@TestPropertySource(properties = {"kafka.bootstrap-server=${spring.embedded.kafka.brokers}"})
 public abstract class AbstractReferenceDataAcceptanceTest<T extends ProductReferenceData> {
 
     protected static final int MAX_WAIT_FOR_MQ_MESSAGE_PROCESSING = 30000;
@@ -66,8 +68,8 @@ public abstract class AbstractReferenceDataAcceptanceTest<T extends ProductRefer
 
     protected abstract Class<T[]> getReferenceDataArrayClass();
 
-    @ClassRule
-    public static KafkaEmbedded embeddedKafka = new KafkaEmbedded(1, false);
+    @Autowired
+    public EmbeddedKafkaBroker embeddedKafka;
 
     @Value("${mq.queue}")
     protected String queue;
@@ -78,12 +80,8 @@ public abstract class AbstractReferenceDataAcceptanceTest<T extends ProductRefer
 
     protected Class<T[]> referenceDataArrayClass;
 
-    @BeforeClass
-    public static void setupBeforeClass() {
-        System.setProperty("kafka.bootstrap-server", embeddedKafka.getBrokersAsString());
-    }
 
-    @Before
+    @BeforeEach
     public void setup() {
         setUpM30Records();
         mqListener.addFinishedCallback(mqMessageFinishedCallback);
@@ -91,7 +89,7 @@ public abstract class AbstractReferenceDataAcceptanceTest<T extends ProductRefer
         referenceDataArrayClass = getReferenceDataArrayClass();
     }
 
-    @After
+    @AfterEach
     public void tearDown() throws Exception {
         referenceDataRepository.deleteAll();
         mqListener.removeFinishedCallback(mqMessageFinishedCallback);
