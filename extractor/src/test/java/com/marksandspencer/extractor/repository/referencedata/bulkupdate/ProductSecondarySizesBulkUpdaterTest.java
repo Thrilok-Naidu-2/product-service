@@ -9,7 +9,7 @@ import com.marksandspencer.extractor.domain.referencedata.delta.SizesDelta;
 import com.marksandspencer.extractor.factory.ProductFactory;
 import com.marksandspencer.extractor.repository.ProductRepository;
 import org.junit.After;
-import org.junit.Before;
+import org.junit.BeforeClass;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -34,7 +34,6 @@ import static org.junit.Assert.assertEquals;
 @SpringBootTest
 @ActiveProfiles("test")
 @DirtiesContext
-
 public class ProductSecondarySizesBulkUpdaterTest {
 
 	private static final String LANG_EN = "EN";
@@ -114,8 +113,10 @@ public class ProductSecondarySizesBulkUpdaterTest {
 	@Autowired
 	private ProductRepository productRepository;
 
-	@Before
-	public void setUp() {
+	@BeforeClass
+	public static void setUpBeforeClass() {
+		System.setProperty("appender", "logstashConsoleAppender");
+		System.setProperty("elasticSearchUrl", "");
 	}
 
 	@After

@@ -219,6 +219,8 @@ public class MessageProcessingAcceptanceTest {
     public static void setUpBeforeClass() throws Exception {
         System.setProperty("kafka.bootstrap-server", embeddedKafka.getBrokersAsString());
         System.setProperty("kafka.referenceDataDeltaEvent.enabled", "false");
+        System.setProperty("appender", "logstashConsoleAppender");
+        System.setProperty("elasticSearchUrl", "");
         final Map<String, Object> senderProps = KafkaTestUtils.senderProps(embeddedKafka.getBrokersAsString());
         final DefaultKafkaProducerFactory<Product, String> pf = new DefaultKafkaProducerFactory<>(senderProps);
         template = new KafkaTemplate<>(pf);
