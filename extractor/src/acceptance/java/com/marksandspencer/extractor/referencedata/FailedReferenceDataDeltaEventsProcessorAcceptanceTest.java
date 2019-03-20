@@ -42,7 +42,7 @@ import static org.springframework.boot.test.context.SpringBootTest.WebEnvironmen
 @ActiveProfiles("acceptanceTest")
 @DirtiesContext
 @EmbeddedKafka(topics = {"sample-topic"})
-@TestPropertySource(properties = {"kafka.bootstrap-server=${spring.embedded.kafka.brokers}"})
+@TestPropertySource(properties = {"kafka.bootstrap-server=${spring.embedded.kafka.brokers}", "appender=logstashConsoleAppender", "elasticSearchUrl="})
 public class FailedReferenceDataDeltaEventsProcessorAcceptanceTest {
 
     private static KafkaMessageListenerContainer<String, String> referenceDataDeltaEventListenerContainer;

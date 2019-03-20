@@ -45,7 +45,7 @@ import java.util.concurrent.TimeUnit;
 @DirtiesContext
 @EmbeddedKafka(topics = {"sample-topic"})
 @ActiveProfiles("acceptanceTest")
-@TestPropertySource(properties = {"kafka.bootstrap-server=${spring.embedded.kafka.brokers}"})
+@TestPropertySource(properties = {"kafka.bootstrap-server=${spring.embedded.kafka.brokers}", "appender=logstashConsoleAppender", "elasticSearchUrl="})
 public class FailedEventsReprocessorAcceptanceTest {
 
 	@Value("${kafka.statusEvent.topic}")

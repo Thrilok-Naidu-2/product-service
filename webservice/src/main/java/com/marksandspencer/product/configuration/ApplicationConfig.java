@@ -1,9 +1,10 @@
 package com.marksandspencer.product.configuration;
 
 import ch.qos.logback.access.tomcat.LogbackValve;
-import com.marksandspencer.product.logging.LoggingFilter;
+import com.marksandspencer.product.utils.ProductEnumMapping;
 import com.marksandspencer.utils.enumconverters.EnumConverterFactory;
 import com.marksandspencer.utils.enumconverters.EnumToStringConverter;
+import com.marksandspencer.utils.logging.LoggingFilter;
 import com.mongodb.MongoClientOptions;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.web.embedded.tomcat.TomcatServletWebServerFactory;
@@ -54,6 +55,9 @@ public class ApplicationConfig implements WebMvcConfigurer {
 	public static final String APPLICATION_NAME = "product-service-webservice";
 
 	public static final String TEST_APPLICATION_NAME = "product-service-webservice-test";
+
+	@Value("${product.uuid.key:x-transaction-id}")
+	private String appUuidKey;
 
 	public String getCollectionName() {
 		return collectionName;
@@ -110,7 +114,7 @@ public class ApplicationConfig implements WebMvcConfigurer {
 	@Bean
 	public FilterRegistrationBean filterBean() {
 		final FilterRegistrationBean filterRegBean = new FilterRegistrationBean();
-		filterRegBean.setFilter(new LoggingFilter());
+		filterRegBean.setFilter(new LoggingFilter(appUuidKey));
 		filterRegBean.addUrlPatterns("/api/products/v1/*");
 		filterRegBean.setEnabled(Boolean.TRUE);
 		filterRegBean.setName("Requestloggingfilter");
@@ -130,8 +134,9 @@ public class ApplicationConfig implements WebMvcConfigurer {
 	@Bean
 	public MongoTemplate mongoTemplate(MongoDbFactory mongoDbFactory, MongoMappingContext context,
 									   EnumToStringConverter enumToStringConverter,
-									   EnumConverterFactory converterFactory) {
+									   EnumConverterFactory converterFactory, ProductEnumMapping enumMap) {
 
+		enumMap.initializeEnumValues();
 		MappingMongoConverter mappingMongoConverter = new MappingMongoConverter(new DefaultDbRefResolver(mongoDbFactory), context);
 
 		mappingMongoConverter.setCustomConversions(new CustomConversions(Arrays.asList(enumToStringConverter, converterFactory)));

@@ -38,7 +38,7 @@ import static org.junit.Assert.assertEquals;
 @ActiveProfiles("test")
 @DirtiesContext
 @EmbeddedKafka
-@TestPropertySource(properties = {"kafka.bootstrap-server=${spring.embedded.kafka.brokers}"})
+@TestPropertySource(properties = {"kafka.bootstrap-server=${spring.embedded.kafka.brokers}", "appender=logstashConsoleAppender", "elasticSearchUrl="})
 public class ProductPrimarySizesBulkUpdaterTest {
 
 	private static final String LANG_EN = "EN";

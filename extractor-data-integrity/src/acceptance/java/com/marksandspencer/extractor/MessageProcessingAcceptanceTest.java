@@ -39,7 +39,7 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 @ActiveProfiles("acceptanceTest")
 @DirtiesContext
 @EmbeddedKafka(topics = {"I0882"})
-@TestPropertySource(properties = {"kafka.bootstrap-server=${spring.embedded.kafka.brokers}"})
+@TestPropertySource(properties = {"kafka.bootstrap-server=${spring.embedded.kafka.brokers}", "appender=logstashConsoleAppender", "elasticSearchUrl="})
 public class MessageProcessingAcceptanceTest {
 
 	private static final String FILE_NAME_PRODUCT = "sample-I0016.xml";
@@ -106,6 +106,7 @@ public class MessageProcessingAcceptanceTest {
 		assertProductData();
 	}
 
+
 	@Test
 	public void shouldNotAddDataIntegrityResultsForLocationFromKafkaMessage() throws InterruptedException {
 		addMessageToKafkaFromFile(FILE_NAME_LOCATION);
@@ -117,6 +118,7 @@ public class MessageProcessingAcceptanceTest {
 		assertLocationData();
 	}
 
+
 	@Test
 	public void shouldNotAddDataIntegrityResultsForMessageWithoutMdInterfaceFromKafkaMessage() throws InterruptedException {
 		addMessageToKafkaFromFile(FILE_NAME_PRODUCT_MD_INTERFACE_MISSING);
@@ -125,6 +127,7 @@ public class MessageProcessingAcceptanceTest {
 
 		assertNumberOfRepositoryEntries(0);
 	}
+
 
 	@Test
 	public void shouldNotAddDataIntegrityResultsForMessageWithDateRangeExceedsMaximumFromKafkaMessage() throws InterruptedException {
@@ -158,6 +161,7 @@ public class MessageProcessingAcceptanceTest {
 		assertEquals(0, dataIntegrityResults.size());
 	}
 
+
 	private void assertNumberOfRepositoryEntries(final int expectedEntries) throws InterruptedException {
 		assertThat(dataIntegrityResults.size()).isEqualTo(expectedEntries);
 	}
@@ -167,14 +171,17 @@ public class MessageProcessingAcceptanceTest {
 		putMessageOnKafka(fileContents);
 	}
 
+
 	private void putMessageOnKafka(final String message) throws InterruptedException {
 		template.send(topic, message);
 		productExtractor.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
 		productExtractor.resetLatch();
 	}
 
+
 	private Set<String> getUniqueSourceTransactionIdsFromMessages() {
 		final List<DataIntegrityResult> results = dataIntegrityRepository.findAll();
 		return results.stream().map(result -> result.getSourceTransactionId()).collect(Collectors.toSet());
 	}
+
 }

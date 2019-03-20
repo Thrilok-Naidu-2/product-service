@@ -25,11 +25,10 @@ spring:
   jackson:
     serialization:
       write-dates-as-timestamps: false
-
 logging:
     level:
-      root: INFO
-      com.marksandspencer: DEBUG
+      root: WARN
+      com.marksandspencer: INFO
       product-service-extractor-aop: off
 kafka:
   bootstrap-server: localhost:9092
