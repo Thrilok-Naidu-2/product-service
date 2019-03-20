@@ -15,7 +15,7 @@ spring:
       database: regDB
       collectionName: Product
       productDeletedCollectionName: ProductDeleted
-      eventHistoryCollectionName: EventHistory
+      kafkaEventHistoryCollectionName: KafkaEventHistory
       maxConnectionIdleTimeInMs: 1740000
   aop:
     # We want output names of classes rather than the name of the proxy class
@@ -48,15 +48,15 @@ scheduler:
 
 spring.autoconfigure.exclude: org.springframework.boot.autoconfigure.kafka.KafkaAutoConfiguration
 
-eventhub:
+kafkaeventhub:
+  kafka:
+    topic: eventhub
+  scheduler:
+    delay: 60000
   sendEvents: true
   statusChangeUpdateEvents: true
   attributeChangeUpdateEvents: false
   deleteEvents: true
-  sasKeyName: es
-  storageAccountName: es-dev-eventhub
-  nameSpaceName: es-eventhub
-  eventHubName: es-eventhub
 
 mq:
   host1: 10.105.116.25
@@ -157,6 +157,12 @@ mq:
   queue-manager2: AZMQES02
   port: 9414
   queue: MS_AZ.SAP_REF_DATA_I022.STAGE.ERQ
+
+kafkaeventhub:
+  kafka:
+    topic: eventhub
+  scheduler:
+    delay: 3600000
 ---
 spring:
   profiles: dev
@@ -194,6 +200,12 @@ mq:
   queue-manager2: AZMQES02
   port: 9414
   queue: MS_AZ.SAP_REF_DATA_I022.ERQ
+
+kafkaeventhub:
+  kafka:
+    topic: eventhub_dev
+  scheduler:
+    delay: 3600000
 ---
 spring:
   profiles: prod
@@ -231,4 +243,10 @@ mq:
   queue-manager1: AZMQES01
   port: 9414
   queue: MS_AZ.SAP_REF_DATA_I022.ERQ
+
+kafkaeventhub:
+  kafka:
+    topic: eventhub
+  scheduler:
+    delay: 3600000
 ---

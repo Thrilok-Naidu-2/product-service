@@ -10,7 +10,7 @@ import org.springframework.data.mongodb.repository.config.EnableMongoRepositorie
 
 @SpringBootApplication
 @EnableConfigurationProperties
-@EnableMongoRepositories(basePackages = {"com.marksandspencer.extractor.*", "com.marksandspencer.events.integrity.*"})
+@EnableMongoRepositories(basePackages = {"com.marksandspencer.extractor.*", "com.marksandspencer.kafkaeventhub.*"})
 @EnableMongoAuditing
 @EnableAutoConfiguration(exclude = KafkaAutoConfiguration.class)
 public class ExtractorApplication {

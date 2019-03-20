@@ -32,7 +32,7 @@ public class ProductDeletionHandler {
 
     public static final String LOGGING_FIELD_DELETIONIDS = "deletionIds";
 
-    @Value("${eventhub.sendEvents}")
+    @Value("${kafkaeventhub.sendEvents}")
     private boolean sendEvents;
 
     @Autowired
