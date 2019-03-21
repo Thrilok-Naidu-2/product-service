@@ -6,6 +6,7 @@ import com.marksandspencer.extractor.parser.KafkaMessageParser;
 import com.marksandspencer.extractor.repository.DataIntegrityRepository;
 import com.marksandspencer.utils.files.FileUtils;
 import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -39,7 +40,7 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 @ActiveProfiles("acceptanceTest")
 @DirtiesContext
 @EmbeddedKafka(topics = {"I0882"})
-@TestPropertySource(properties = {"kafka.bootstrap-server=${spring.embedded.kafka.brokers}", "appender=logstashConsoleAppender", "elasticSearchUrl="})
+@TestPropertySource(properties = {"kafka.bootstrap-server=${spring.embedded.kafka.brokers}"})
 public class MessageProcessingAcceptanceTest {
 
 	private static final String FILE_NAME_PRODUCT = "sample-I0016.xml";
@@ -78,6 +79,12 @@ public class MessageProcessingAcceptanceTest {
 		Map<String, Object> senderProps = KafkaTestUtils.producerProps(embeddedKafka);
 		ProducerFactory<DataIntegrityResult, String> pf = new DefaultKafkaProducerFactory<>(senderProps);
 		return new KafkaTemplate<>(pf);
+	}
+
+	@BeforeAll
+	public static void setUpBeforeClass() {
+		System.setProperty("appender", "logstashConsoleAppender");
+		System.setProperty("elasticSearchUrl", "");
 	}
 
 	@BeforeEach
