@@ -4,6 +4,7 @@ import com.marksandspencer.extractor.domain.event.ReferenceDataDeltaEvent;
 import com.marksandspencer.extractor.repository.referencedata.event.FailedReferenceDataDeltaEventRepository;
 import com.marksandspencer.extractor.scheduler.FailedEventReprocessor;
 import org.apache.kafka.clients.consumer.ConsumerRecord;
+import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -42,7 +43,7 @@ import static org.springframework.boot.test.context.SpringBootTest.WebEnvironmen
 @ActiveProfiles("acceptanceTest")
 @DirtiesContext
 @EmbeddedKafka(topics = {"sample-topic"})
-@TestPropertySource(properties = {"kafka.bootstrap-server=${spring.embedded.kafka.brokers}", "appender=logstashConsoleAppender", "elasticSearchUrl="})
+@TestPropertySource(properties = {"kafka.bootstrap-server=${spring.embedded.kafka.brokers}"})
 public class FailedReferenceDataDeltaEventsProcessorAcceptanceTest {
 
     private static KafkaMessageListenerContainer<String, String> referenceDataDeltaEventListenerContainer;
@@ -62,6 +63,11 @@ public class FailedReferenceDataDeltaEventsProcessorAcceptanceTest {
     @Autowired
     private FailedReferenceDataDeltaEventRepository failedReferenceDataDeltaEventRepository;
 
+    @BeforeAll
+    public static void setUpBeforeClass() {
+        System.setProperty("appender", "logstashConsoleAppender");
+        System.setProperty("elasticSearchUrl", "");
+    }
 
     @BeforeEach
     public void buildTestFixure() {

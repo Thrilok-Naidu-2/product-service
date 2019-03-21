@@ -11,6 +11,7 @@ import com.marksandspencer.extractor.repository.ProductRepository;
 import com.marksandspencer.utils.files.FileUtils;
 import org.apache.kafka.clients.consumer.ConsumerRecord;
 import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
@@ -20,7 +21,6 @@ import org.springframework.kafka.core.KafkaTemplate;
 import org.springframework.kafka.listener.ContainerProperties;
 import org.springframework.kafka.listener.KafkaMessageListenerContainer;
 import org.springframework.kafka.listener.MessageListener;
-import org.springframework.kafka.listener.config.ContainerProperties;
 import org.springframework.kafka.test.utils.ContainerTestUtils;
 import org.springframework.kafka.test.utils.KafkaTestUtils;
 import org.springframework.test.context.TestPropertySource;
@@ -31,7 +31,7 @@ import java.util.concurrent.TimeUnit;
 
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertNull;
-@TestPropertySource(properties = {"kafka.referenceDataDeltaEvent.enabled=true", "appender=logstashConsoleAppender", "elasticSearchUrl="})
+@TestPropertySource(properties = {"kafka.referenceDataDeltaEvent.enabled=true"})
 public abstract class AbstractReferenceDataUpdateAcceptanceTest<T extends ProductReferenceData> extends AbstractReferenceDataAcceptanceTest<T> {
 
 	@Value("${kafka.i0016.topic}")
@@ -61,6 +61,12 @@ public abstract class AbstractReferenceDataUpdateAcceptanceTest<T extends Produc
 		Map<String, Object> senderProps = KafkaTestUtils.producerProps(embeddedKafka);
 		i0016KafkaTemplate = new KafkaTemplate<>(new DefaultKafkaProducerFactory<>(senderProps));
 		refDataDeltaEventKafkaTemplate = new KafkaTemplate<>(new DefaultKafkaProducerFactory<>(senderProps));
+	}
+
+	@BeforeAll
+	public static void setUpBeforeClass() {
+		System.setProperty("appender", "logstashConsoleAppender");
+		System.setProperty("elasticSearchUrl", "");
 	}
 
 	@BeforeEach

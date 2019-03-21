@@ -9,6 +9,7 @@ import com.marksandspencer.utils.middleware.domain.M030;
 import com.marksandspencer.utils.middleware.service.M030Service;
 import org.apache.activemq.artemis.core.server.embedded.EmbeddedActiveMQ;
 import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -45,7 +46,7 @@ import static org.springframework.boot.test.context.SpringBootTest.WebEnvironmen
 @EnableJms
 @DirtiesContext
 @EmbeddedKafka
-@TestPropertySource(properties = {"kafka.bootstrap-server=${spring.embedded.kafka.brokers}", "appender=logstashConsoleAppender", "elasticSearchUrl="})
+@TestPropertySource(properties = {"kafka.bootstrap-server=${spring.embedded.kafka.brokers}"})
 public abstract class AbstractReferenceDataAcceptanceTest<T extends ProductReferenceData> {
 
     protected static final int MAX_WAIT_FOR_MQ_MESSAGE_PROCESSING = 30000;
@@ -80,6 +81,11 @@ public abstract class AbstractReferenceDataAcceptanceTest<T extends ProductRefer
 
     protected Class<T[]> referenceDataArrayClass;
 
+    @BeforeAll
+    public static void setUpBeforeClass() {
+        System.setProperty("appender", "logstashConsoleAppender");
+        System.setProperty("elasticSearchUrl", "");
+    }
 
     @BeforeEach
     public void setup() {
