@@ -6,6 +6,7 @@ import com.marksandspencer.extractor.kafka.Listener;
 import com.marksandspencer.extractor.repository.StatusEventRepository;
 import com.marksandspencer.utils.files.FileUtils;
 import org.json.simple.parser.ParseException;
+import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -41,7 +42,7 @@ import static org.springframework.boot.test.context.SpringBootTest.WebEnvironmen
 @DirtiesContext
 @EmbeddedKafka(topics = {"sample-topic"})
 @ActiveProfiles("acceptanceTest")
-@TestPropertySource(properties = {"kafka.bootstrap-server=${spring.embedded.kafka.brokers}", "appender=logstashConsoleAppender", "elasticSearchUrl="})
+@TestPropertySource(properties = {"kafka.bootstrap-server=${spring.embedded.kafka.brokers}"})
 public class MessageProcessingAcceptanceTest {
 
     private static final String FILE_NAME_STATUS_EVENT = "sample-status-event.json";
@@ -77,6 +78,12 @@ public class MessageProcessingAcceptanceTest {
     public void setUp() {
         this.template =  buildKafkaTemplate();
         this.template.setDefaultTopic(topic);
+    }
+
+    @BeforeAll
+    public static void doFirst() {
+        System.setProperty("appender", "logstashConsoleAppender");
+        System.setProperty("elasticSearchUrl", "");
     }
 
     @AfterEach
