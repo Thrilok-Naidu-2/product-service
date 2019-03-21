@@ -730,35 +730,41 @@ public class I0016UpdateParser {
 				}
 			});
 
-			Collections.sort(foodsUnitWeights, new Comparator<I0016Message.FoodsUnitWeight>() {
-				public int compare(I0016Message.FoodsUnitWeight p1, I0016Message.FoodsUnitWeight p2) {
-					return formatDate(p1.getStartDate()).compareTo(formatDate(p2.getStartDate()));
-				}
-			});
+            if (!(foodsUnitWeights.isEmpty())) {
 
-			int lastIndex = foodsUnitWeights.size() - 1;
-			version.setVersion(versionId);
-			version.setRepStartDate(formatDate(foodsUnitWeights.get(lastIndex).getStartDate()));
-			version.setRepEndDate(formatDate(foodsUnitWeights.get(lastIndex).getEndDate()));
-			version.setUnitNetWeight(convertToInteger(foodsUnitWeights.get(lastIndex).getUnitNetWeight()));
-			version.setDrainedWeight(convertToInteger(foodsUnitWeights.get(lastIndex).getPackNetContent()));
-			versions.add(version);
+                Collections.sort(foodsUnitWeights, new Comparator<I0016Message.FoodsUnitWeight>() {
+                    public int compare(I0016Message.FoodsUnitWeight p1, I0016Message.FoodsUnitWeight p2) {
+                        return formatDate(p1.getStartDate()).compareTo(formatDate(p2.getStartDate()));
+                    }
+                });
 
-			foodsUnitWeights.stream().forEach(foodsUnitWeight -> {
-				Version versionCopy = new Version();
-				try {
-					versionCopy = (Version) version.clone();
-					versionCopy.setVersion(convertToInteger(foodsUnitWeight.getStartDate()));
-					versionCopy.setUnitNetWeight(convertToInteger(foodsUnitWeight.getUnitNetWeight()));
-					versionCopy.setDrainedWeight(convertToInteger(foodsUnitWeight.getPackNetContent()));
-					versionCopy.setRepStartDate(formatDate(foodsUnitWeight.getStartDate()));
-					versionCopy.setRepEndDate(formatDate(foodsUnitWeight.getEndDate()));
-					versions.add(versionCopy);
-				} catch (CloneNotSupportedException e) {
-					logger.warn("Article could not be parsed", e);
-				}
+                int lastIndex = foodsUnitWeights.size() - 1;
+                version.setVersion(versionId);
+                version.setRepStartDate(formatDate(foodsUnitWeights.get(lastIndex).getStartDate()));
+                version.setRepEndDate(formatDate(foodsUnitWeights.get(lastIndex).getEndDate()));
+                version.setUnitNetWeight(convertToInteger(foodsUnitWeights.get(lastIndex).getUnitNetWeight()));
+                version.setDrainedWeight(convertToInteger(foodsUnitWeights.get(lastIndex).getPackNetContent()));
+                versions.add(version);
 
-			});
+                foodsUnitWeights.stream().forEach(foodsUnitWeight -> {
+                    Version versionCopy = new Version();
+                    try {
+                        versionCopy = (Version) version.clone();
+                        versionCopy.setVersion(convertToInteger(foodsUnitWeight.getStartDate()));
+                        versionCopy.setUnitNetWeight(convertToInteger(foodsUnitWeight.getUnitNetWeight()));
+                        versionCopy.setDrainedWeight(convertToInteger(foodsUnitWeight.getPackNetContent()));
+                        versionCopy.setRepStartDate(formatDate(foodsUnitWeight.getStartDate()));
+                        versionCopy.setRepEndDate(formatDate(foodsUnitWeight.getEndDate()));
+                        versions.add(versionCopy);
+                    } catch (CloneNotSupportedException e) {
+                        logger.warn("Article could not be parsed", e);
+                    }
+
+                });
+            } else {
+                version.setVersion(versionId);
+                versions.add(version);
+            }
 
 
 		} else {
