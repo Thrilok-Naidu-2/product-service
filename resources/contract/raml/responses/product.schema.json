@@ -453,7 +453,7 @@
           "type": "object",
           "properties": {
             "version": {
-              "description": "Defines version of the consumable product in case multiple versions are available. If a is record present without dates (foodsUnitWeight segment is not present) set this to Version 0, else  convert repStartDate to an integer and use this as the Version number. Foods also requires a Version 0 even when there isn’t a non-date record, therefore if a non-dated record is not present then copy the record where repStartDate =< current date, and repStartDate is the nearest to currentDate to be a Version 0 record.",
+              "description": "Defines version of the consumable product in case multiple versions are available. If a is record present without dates (foodsUnitWeight segment is not present) set this to Version 0, else  convert repStartDate to an integer and use this as the Version number. Foods also requires a Version 0 even when there is no non-date record, therefore if a non-dated record is not present then copy the record where repStartDate is less than or equal to current date, and repStartDate is the nearest to currentDate to be a Version 0 record.",
               "type": "number",
               "default": 0
             },
@@ -510,7 +510,7 @@
               "maxLength": 3
             },
             "repStartDate": {
-              "description": "Start date from which this version is valid for ordering and replenishment, if there are more than a single version. Mapped from I0016/Article/FoodsUnitWeight/StartDate where site is blank. As this is entered within SAP with no data entry validation, we can have data errors. Therefore following the approach of for now, we take the first record, and then the next record where the start date > end date of first record. All records that fail this are logged … and follow that process until all lines have been read.",
+              "description": "Start date from which this version is valid for ordering and replenishment, if there are more than a single version. Mapped from I0016/Article/FoodsUnitWeight/StartDate where site is blank. As this is entered within SAP with no data entry validation, we can have data errors. Therefore following the approach of for now, we take the first record, and then the next record where the start date is greater than end date of first record. All records that fail this are logged and follow that process until all lines have been read.",
               "type": "string",
               "pattern": "^[0-9]{4}-[0-1][0-9]-[0-3][0-9]"
             },
