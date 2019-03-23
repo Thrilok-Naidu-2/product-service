@@ -23,6 +23,7 @@ import io.restassured.response.ValidatableResponse;
 import org.json.JSONException;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.TestInstance;
@@ -49,6 +50,8 @@ import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
+import java.util.SimpleTimeZone;
+import java.util.TimeZone;
 import java.util.zip.GZIPInputStream;
 
 import static com.marksandspencer.dataextract.domain.ProductEnums.AssortmentListType.C_AND_H;
@@ -170,6 +173,11 @@ public abstract class AbstractProductExtractIntegrationTest {
     protected  CommonProcessingConfig processingConfig;
 
     protected abstract Collection<Product> getExpectedProducts();
+
+    @BeforeAll
+    public void testSetup() {
+        TimeZone.setDefault(SimpleTimeZone.getTimeZone("UTC"));
+    }
 
     @BeforeEach
     public void setup() {
