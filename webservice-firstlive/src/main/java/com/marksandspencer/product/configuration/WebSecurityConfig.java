@@ -47,21 +47,14 @@ public class WebSecurityConfig extends WebSecurityConfigurerAdapter {
                 .csrf().disable();
     }
 
-    @Bean
-    CorsConfigurationSource corsConfigurationSource() {
-        final CorsConfiguration configuration = new CorsConfiguration();
-        configuration.setAllowedOrigins(Arrays.asList("*"));
-        configuration.setAllowedMethods(Arrays.asList("GET", "POST"));
-        final UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
-        source.registerCorsConfiguration("/**", configuration);
-        return source;
-    }
-
     @Autowired
     public void configureGlobal(AuthenticationManagerBuilder auth) throws Exception {
-        for ( String credential:user.getCredentials() ) {
-            auth.inMemoryAuthentication()
-                    .withUser(credential.split(":")[0]).password(credential.split(":")[1]).roles("USER");
+        for ( String credential : user.getCredentials() ) {
+            auth
+                    .inMemoryAuthentication()
+                    .withUser(credential.split(":")[0])
+                    .password(credential.split(":")[1])
+                    .roles("USER");
         }
     }
 
