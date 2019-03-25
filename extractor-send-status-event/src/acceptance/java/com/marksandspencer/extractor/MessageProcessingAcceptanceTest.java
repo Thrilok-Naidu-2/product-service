@@ -12,6 +12,7 @@ import com.marksandspencer.extractor.parser.KafkaMessageParser;
 import com.marksandspencer.utils.files.FileUtils;
 import org.apache.kafka.clients.consumer.ConsumerRecord;
 
+import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -99,6 +100,12 @@ public class MessageProcessingAcceptanceTest  {
         Map<String, Object> senderProps = KafkaTestUtils.producerProps(embeddedKafka);
         ProducerFactory<Product, String> pf = new DefaultKafkaProducerFactory<>(senderProps);
         return new KafkaTemplate<>(pf);
+    }
+
+    @BeforeAll
+    public static void doFirst() {
+        System.setProperty("appender", "logstashConsoleAppender");
+        System.setProperty("elasticSearchUrl", "");
     }
 
     @BeforeEach
