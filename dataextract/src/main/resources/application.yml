@@ -82,11 +82,11 @@ eventhub:
 dataextract:
   kubernetes:
     podName: product-dataextract
-    image:  registry-mainframeservices.platform.mnscorp.net/services/dataextractfunction-dataextractfunction:1.0.41
+    image:  registry-mainframeservices.platform.mnscorp.net/services/dataextractfunction-dataextractfunction:1.0.46
     service:  product-service
     namespace:  centralservices
     configFileName: dev-kubeconfig.yaml
-    configFileLocation: /etc/kubeconfig/
+    configFileLocation: V:\Workspaces\MnSWorkspace\product-service\dataextract\src\main\resources\
 ---
 spring:
   profiles: integrationtest
