@@ -51,6 +51,7 @@ public abstract class AbstractExtractController {
 
         MDC.put("statusCode", statusCode.toString());
         logger.info("Response: " + response);
+        MDC.clear();
 
         return new ResponseEntity<>(response, statusCode);
     }
