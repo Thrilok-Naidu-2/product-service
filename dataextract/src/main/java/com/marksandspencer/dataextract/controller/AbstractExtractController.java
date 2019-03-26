@@ -7,6 +7,7 @@ import com.marksandspencer.dataextract.helper.ProductRequestBuilder;
 import com.marksandspencer.dataextract.service.DataExtractService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.slf4j.MDC;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.ExceptionHandler;
@@ -37,6 +38,9 @@ public abstract class AbstractExtractController {
 
     protected ResponseEntity<DataExtractResponse> getDataExtract(String queryType, HttpServletRequest request)  {
 
+        MDC.put("transactionId", UUID.randomUUID().toString());
+        logger.info("Extract URL: " + getRequestUrl(request));
+
         ProductRequest productRequest = productRequestBuilder.extractQueryName(queryType)
                 .url(getRequestUrl(request))
                 .build();
@@ -44,6 +48,9 @@ public abstract class AbstractExtractController {
 
         DataExtractResponse response = responseBuilder.createResponse(dataExtractStatus);
         HttpStatus statusCode = responseBuilder.selectStatusCode(dataExtractStatus);
+
+        MDC.put("statusCode", statusCode.toString());
+        logger.info("Response: " + response);
 
         return new ResponseEntity<>(response, statusCode);
     }
