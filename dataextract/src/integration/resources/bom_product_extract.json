@@ -1,0 +1,17 @@
+[
+  {
+    "productId": "1234",
+    "boms": [
+      {
+        "bomProductId": "000000000060120486",
+        "quantity": 2.0,
+        "unitQuantity": "P1"
+      },
+      {
+        "bomProductId": "000000000060120487",
+        "quantity": 3.0,
+        "unitQuantity": "EA"
+      }
+    ]
+  }
+]

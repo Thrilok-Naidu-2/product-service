@@ -81,6 +81,8 @@ public abstract class AbstractReferenceDataAcceptanceTest<T extends ProductRefer
     @BeforeClass
     public static void setupBeforeClass() {
         System.setProperty("kafka.bootstrap-server", embeddedKafka.getBrokersAsString());
+        System.setProperty("appender", "logstashConsoleAppender");
+        System.setProperty("elasticSearchUrl", "");
     }
 
     @Before

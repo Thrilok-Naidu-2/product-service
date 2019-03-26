@@ -9,10 +9,6 @@ import com.marksandspencer.utils.logging.LoggingConstants;
 
 import java.util.HashMap;
 import java.util.Map;
-import java.util.function.Function;
-
-import static java.util.Arrays.stream;
-import static java.util.stream.Collectors.toMap;
 
 public class ProductEnums {
 
@@ -26,15 +22,8 @@ public class ProductEnums {
 
 		private String value;
 
-		private static final Map<String, TextDescType> CONSTANTS = new HashMap<String, TextDescType>(3);
-
 		TextDescType(final String value) {
 			this.value = value;
-		}
-
-		static {
-			EnumMapping.CONSTANTS.put(TextDescType.class,
-					stream(TextDescType.values()).collect(toMap(TextDescType::value, Function.identity())));
 		}
 
 		/**
@@ -71,11 +60,6 @@ public class ProductEnums {
 			this.value = value;
 		}
 
-		static {
-			EnumMapping.CONSTANTS.put(BaseTradeItemFormat.class,
-					stream(BaseTradeItemFormat.values()).collect(toMap(BaseTradeItemFormat::value, Function.identity())));
-		}
-
 		/**
 		 * Map the string values of BaseTradeItemFormat types to the enum.
 		 *
@@ -109,11 +93,6 @@ public class ProductEnums {
 	    private String value;
 		ProductCategory(final String value) {
 			this.value = value;
-		}
-
-		static {
-			EnumMapping.CONSTANTS.put(ProductCategory.class,
-					stream(ProductCategory.values()).collect(toMap(ProductCategory::value, Function.identity())));
 		}
 
 		/**
@@ -153,11 +132,6 @@ public class ProductEnums {
 
 		PeriodIndicatorEnum(final String value) {
 			this.value = value;
-		}
-
-		static {
-			EnumMapping.CONSTANTS.put(PeriodIndicatorEnum.class,
-					stream(PeriodIndicatorEnum.values()).collect(toMap(PeriodIndicatorEnum::value, Function.identity())));
 		}
 
 		/**
@@ -224,11 +198,6 @@ public class ProductEnums {
 			this.value = value;
 		}
 
-		static {
-			EnumMapping.CONSTANTS.put(ProductType.class,
-					stream(ProductType.values()).collect(toMap(ProductType::value, Function.identity())));
-		}
-
 		/**
 		 * Map the string values of ProductType types to the enum.
 		 *
@@ -265,11 +234,6 @@ public class ProductEnums {
 			this.value = value;
 		}
 
-		static {
-			EnumMapping.CONSTANTS.put(AssortmentListType.class,
-					stream(AssortmentListType.values()).collect(toMap(AssortmentListType::value, Function.identity())));
-		}
-
 		/**
 		 * Map the string values of ProductType types to the enum.
 		 *
@@ -304,11 +268,6 @@ public class ProductEnums {
 
 		Status(final String value) {
 			this.value = value;
-		}
-
-		static {
-			EnumMapping.CONSTANTS.put(Status.class,
-					stream(Status.values()).collect(toMap(Status::value, Function.identity())));
 		}
 
 		/**
@@ -349,11 +308,6 @@ public class ProductEnums {
 			this.value = value;
 		}
 
-		static {
-			EnumMapping.CONSTANTS.put(CatchweightType.class,
-					stream(CatchweightType.values()).collect(toMap(CatchweightType::value, Function.identity())));
-		}
-
 		/**
 		 * Map the string values of CatchweightType types to the enum.
 		 *
@@ -386,11 +340,6 @@ public class ProductEnums {
 
 		ColourChart(final String value) {
 			this.value = value;
-		}
-
-		static {
-			EnumMapping.CONSTANTS.put(ColourChart.class,
-					stream(ColourChart.values()).collect(toMap(ColourChart::value, Function.identity())));
 		}
 
 		/**
@@ -432,11 +381,6 @@ public class ProductEnums {
 			this.value = value;
 		}
 
-		static {
-			EnumMapping.CONSTANTS.put(BoxedHanging.class,
-					stream(BoxedHanging.values()).collect(toMap(BoxedHanging::value, Function.identity())));
-		}
-
 
 		/**
 		 * Map the string values of BoxedHanging types to the enum.
@@ -463,34 +407,44 @@ public class ProductEnums {
 	}
 
 	@JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
-	public enum Barcodes implements EnumCustomConvertable {
+	public enum Barcodes {
 		upc("upc"),
 		shortCode("shortCode"),
 		ean13("ean13"),
 		ean8("ean8"),
 		upcA("upcA"),
         empty("");
-        private String value;
+		private String value;
+
+		private static final Map<String, Barcodes> BARCODES_MAP = new HashMap<String, Barcodes>();
+
+		static {
+			for (Barcodes c : values()) {
+				BARCODES_MAP.put(c.value, c);
+			}
+		}
 
 		Barcodes(final String value) {
 			this.value = value;
 		}
 
-		static {
-			EnumMapping.CONSTANTS.put(Barcodes.class,
-					stream(Barcodes.values()).collect(toMap(Barcodes::value, Function.identity())));
-		}
-
 		/**
-		 * Map the string values of Barcode type to the enum.
+		 * Map the string values of Barcodes types to the enum.
 		 *
 		 * @param value
-		 * 		string name of the barcode type
-		 * @return State enum matching the barcode type
+		 * 		string name of the state
+		 * @return State enum matching the Barcodes type
 		 */
+
 		@JsonCreator
 		public static Barcodes fromValue(final String value) {
-			return EnumMapping.getEnum(Barcodes.class, value);
+			final Barcodes constant = BARCODES_MAP.get(value);
+			System.out.println("constant......" + constant);
+			if (constant == null) {
+				throw new IllegalArgumentException(value);
+			} else {
+				return constant;
+			}
 		}
 
 		@JsonValue

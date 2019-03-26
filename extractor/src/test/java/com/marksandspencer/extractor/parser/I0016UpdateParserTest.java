@@ -29,12 +29,15 @@ import org.junit.runner.RunWith;
 import org.mockito.Mock;
 import org.mockito.runners.MockitoJUnitRunner;
 
+import java.text.SimpleDateFormat;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.time.Month;
+import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
+import java.util.Date;
 import java.util.List;
 
 
@@ -180,6 +183,8 @@ public class I0016UpdateParserTest {
 	private static final LocalDate REPSTART_DATE = LocalDate.of(2013, Month.SEPTEMBER, 27);
 
 	private static final LocalDate REPSTART_DATE1 = LocalDate.of(2012, Month.SEPTEMBER, 27);
+
+	private static final Date REPSTART_FUTURE_DATE = Date.from(Instant.now().plus(1, ChronoUnit.DAYS));
 
 	private static final LocalDate REPEND_DATE = LocalDate.of(2024, Month.SEPTEMBER, 27);
 
@@ -1199,6 +1204,55 @@ public class I0016UpdateParserTest {
 		assertEquals(resultProductList.get(0).getVersion().get(0).getVolume(), resultProductList.get(0).getVersion().get(1).getVolume());
 		assertEquals(resultProductList.get(0).getVersion().size(), 2 );
 	}
+
+	@Test
+	public void shouldCreateDefaultVersionForFutureDate() {
+		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
+		final List<I0016Message.Uom> uomList = new ArrayList<>();
+		final I0016Message.Uom uom = new I0016Message.Uom();
+		Integer versionId0 = 0;
+		setUOMList(uom);
+
+		I0016Message.Ean ean = new I0016Message.Ean();
+		ean.setIntlArticleNo(ARTICLE_NUMBER);
+		ean.setIntlArticleNoCat(Z1);
+		List<I0016Message.Ean> eanList = new ArrayList<>();
+		eanList.add(ean);
+		uom.setEan(eanList);
+
+		uomList.add(uom);
+		sapMessage.getPayload().getArticleHeader().getArticles().get(0).setBaseUoM(EA);
+		final I0016Message.ArticleDescription articleDescription = new I0016Message.ArticleDescription();
+		final List<I0016Message.ArticleDescription> articleDescriptions = new ArrayList<>();
+		articleDescriptions.add(articleDescription);
+		sapMessage.getPayload().getArticleHeader().getArticles().get(0).setArticleDescription(articleDescriptions);
+		sapMessage.getPayload().getArticleHeader().getArticles().get(0).setUomList(uomList);
+
+		List<I0016Message.FoodsUnitWeight> foodsUnitWeights = new ArrayList<I0016Message.FoodsUnitWeight>();
+		final I0016Message.FoodsUnitWeight foodsUnitWeight = new I0016Message.FoodsUnitWeight();
+		SimpleDateFormat formatter = new SimpleDateFormat("yyyyMMdd");
+		String formattedString = formatter.format(REPSTART_FUTURE_DATE);
+		foodsUnitWeight.setPackNetContent("12");
+		foodsUnitWeight.setUnitNetWeight(TWO_AS_STRING);
+		foodsUnitWeight.setSite(SITE);
+		foodsUnitWeight.setStartDate(formattedString);
+		foodsUnitWeight.setEndDate(END_DATE);
+
+
+		sapMessage.getPayload().getArticleHeader().getArticles().get(0).setFoodsUnitWeight(foodsUnitWeights);
+		sapMessage.getPayload().getArticleHeader().getArticles().get(0).setCompPriceUnit(ONE_AS_STRING);
+		sapMessage.getPayload().getArticleHeader().getArticles().get(0).setContentUnitISO(CONTENT_UNIT);
+
+		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
+
+
+		assertTrue(versionId0.equals(resultProductList.get(0).getVersion().get(0).getVersion()));
+		assertNull((resultProductList.get(0).getVersion().get(0).getRepStartDate()));
+		assertNull((resultProductList.get(0).getVersion().get(0).getRepEndDate()));
+		assertNull( resultProductList.get(0).getVersion().get(0).getUnitNetWeight());
+
+	}
+
 
 	@Test
 	public void versionBarcodeExtraction() {

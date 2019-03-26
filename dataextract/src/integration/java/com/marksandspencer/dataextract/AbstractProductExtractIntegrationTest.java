@@ -1,11 +1,14 @@
 package com.marksandspencer.dataextract;
 
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.marksandspencer.dataextract.configuration.BlobAccountConfig;
 import com.marksandspencer.dataextract.configuration.CommonProcessingConfig;
 import com.marksandspencer.dataextract.configuration.ProductConfig;
 import com.marksandspencer.dataextract.configuration.UserConfig;
 import com.marksandspencer.dataextract.domain.Product;
 import com.marksandspencer.dataextract.domain.ProductEnums;
+import com.marksandspencer.dataextract.domain.Version;
 import com.marksandspencer.dataextract.domain.status.DataExtractStatus;
 import com.marksandspencer.dataextract.domain.status.ExtractStatus;
 import com.marksandspencer.dataextract.repository.DataExtractStatusRepository;
@@ -14,12 +17,16 @@ import com.marksandspencer.dataextract.testutils.ProductFactory;
 import com.marksandspencer.utils.raml.RamlValidator;
 import io.restassured.RestAssured;
 import io.restassured.module.jsv.JsonSchemaValidator;
+import io.restassured.parsing.Parser;
 import io.restassured.response.Response;
 import io.restassured.response.ValidatableResponse;
+import org.json.JSONException;
 import org.junit.After;
 import org.junit.Before;
 import org.junit.Test;
 import org.junit.runner.RunWith;
+import org.skyscreamer.jsonassert.JSONAssert;
+import org.skyscreamer.jsonassert.JSONCompareMode;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.context.embedded.LocalServerPort;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -34,12 +41,13 @@ import java.io.InputStreamReader;
 import java.io.UnsupportedEncodingException;
 import java.net.URLDecoder;
 import java.time.Instant;
+import java.time.LocalDate;
+import java.time.Month;
 import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
 import java.util.zip.GZIPInputStream;
-
 
 import static com.marksandspencer.dataextract.domain.ProductEnums.AssortmentListType.C_AND_H;
 import static com.marksandspencer.dataextract.domain.ProductEnums.AssortmentListType.FOODS;
@@ -47,9 +55,11 @@ import static com.marksandspencer.dataextract.domain.ProductEnums.AssortmentList
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.COMPLETED;
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.FAILED;
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.STARTED;
+import static com.marksandspencer.utils.json.util.JsonUtil.getJsonNodeFromString;
 import static io.restassured.RestAssured.basic;
 import static io.restassured.RestAssured.when;
 import static java.time.temporal.ChronoUnit.HOURS;
+import static java.util.Arrays.asList;
 import static java.util.Arrays.stream;
 import static org.hamcrest.CoreMatchers.is;
 import static org.junit.Assert.assertEquals;
@@ -117,6 +127,13 @@ public abstract class AbstractProductExtractIntegrationTest {
 
     private static final String zippedBlobName = "product.json.gz";
 
+    private static final LocalDate REPSTART_DATE = LocalDate.of(2014, Month.SEPTEMBER, 27);
+
+    private static final LocalDate REPSTART_DATE1 = LocalDate.of(2013, Month.SEPTEMBER, 27);
+
+
+    private static final LocalDate REPEND_DATE = LocalDate.of(9999, Month.DECEMBER, 31);
+
     @LocalServerPort
     protected int port;
 
@@ -144,6 +161,8 @@ public abstract class AbstractProductExtractIntegrationTest {
     protected abstract String getExtractName();
 
     protected abstract String getRequestPath();
+
+    protected abstract JsonNode getExpectedExtractContent();
 
     @Autowired
     protected  CommonProcessingConfig processingConfig;
@@ -225,6 +244,7 @@ public abstract class AbstractProductExtractIntegrationTest {
         sendExtractRequestAndAssertCompletedResponse();
     }
 
+    //This test requires the system time to be in UTC timezone
     @Test
     public void shouldProvideValidBlobUrlInCompletedMessage() throws IOException {
         givenFirstExtract();
@@ -243,8 +263,20 @@ public abstract class AbstractProductExtractIntegrationTest {
                 .then()
                     .statusCode(HTTP_CODE_OK)
                     .body(JsonSchemaValidator.matchesJsonSchemaInClasspath(EXTRACT_CONTENT_SCHEMA_JSON));
+
+        Product[] products =
+                blobContent
+                        .defaultParser(Parser.JSON) //need to specify the JSON parser explicitly because the response comes back as application/octet-stream
+                        .extract().as(Product[].class);
+
+        Collection<Product> expectedProducts = getExpectedProducts();
+        assertThat(products.length, is(expectedProducts.size()));
+        assertTrue("Expected products missing from results", asList(products).containsAll(expectedProducts));
+
+        assertResponseFileIsAsExpected((Response) blobContent.extract());
     }
 
+    //This test requires the system time to be in UTC timezone
     @Test
     public void shouldProvideValidZippedBlobUrlInCompletedMessage() throws IOException {
         givenFirstExtract();
@@ -264,6 +296,25 @@ public abstract class AbstractProductExtractIntegrationTest {
                         .statusCode(HTTP_CODE_OK)
                         .extract()
                         .response();
+
+        String content = extractUnZipValidateAndReturnContent(response);
+
+        ObjectMapper mapper = new ObjectMapper();
+
+        Product[] products = mapper.readValue(content, Product[].class);
+
+        Collection<Product> expectedProducts = getExpectedProducts();
+
+        assertThat(products.length, is(expectedProducts.size()));
+        assertTrue("Expected products missing from results", asList(products).containsAll(expectedProducts));
+    }
+
+    private void assertResponseFileIsAsExpected(Response response) throws JSONException {
+        final JsonNode json = getJsonNodeFromString(response.body().prettyPrint());
+        final JsonNode expectedJson = getExpectedExtractContent();
+
+        //  No extra attributes, and non-strict array ordering
+        JSONAssert.assertEquals(expectedJson.toString(), json.toString(), JSONCompareMode.NON_EXTENSIBLE);
     }
 
     private String extractUnZipValidateAndReturnContent(Response response) throws IOException {
@@ -284,6 +335,10 @@ public abstract class AbstractProductExtractIntegrationTest {
         JsonSchemaValidator jsonSchemaValidator = JsonSchemaValidator.matchesJsonSchemaInClasspath(EXTRACT_CONTENT_SCHEMA_JSON);
 
         assertTrue("Expected schema to validate json", jsonSchemaValidator.matches(content));
+
+        final JsonNode expectedJson = getExpectedExtractContent();
+
+        JSONAssert.assertEquals(expectedJson.toString(), content, JSONCompareMode.NON_EXTENSIBLE);
 
         return content;
     }
@@ -324,6 +379,7 @@ public abstract class AbstractProductExtractIntegrationTest {
         setConsumerInformationNumberOfServing(foodProducts.get(0));
         setConsumerInformationNumberOfServing(candhProducts.get(0));
         setConsumerInformationNumberOfServing(outletProducts.get(0));
+        setVersion(foodProducts.get(0));
     }
 
     private void createTestProducts(ProductEnums.AssortmentListType type, int number, String idBase, Collection<Product> testProducts) {
@@ -352,6 +408,129 @@ public abstract class AbstractProductExtractIntegrationTest {
             productRepository.save(testProduct);
         }
     }
+
+    private void setVersion(Product testProduct) {
+        if ( testProduct.getVersion() != null ) {
+
+            List<Version> versions = new ArrayList<>();
+
+            Version version1 = new Version();
+            version1.setVersion(0);
+            version1.setDepth("Depth");
+            version1.setHeight("Height");
+            version1.setUnitsOfDimension("cm");
+            version1.setVolume("Volume");
+            version1.setUnitsOfVolume("ml");
+            version1.setGrossWeight("GrossWeight");
+            version1.setWidth("125.000");
+            version1.setUnitsOfWeight("GRM");
+            Version.ComparativePricing comparativePricing1 = new Version.ComparativePricing();
+            comparativePricing1.setUnitsOfComparison("MMQ");
+            comparativePricing1.setValue(Double.valueOf(33));
+            version1.setComparativePricing(comparativePricing1);
+
+            List<String> shortCodes1 = asList("12345", "67890");
+            List<String> ean81 = asList("12345678");
+            List<String> ean131 = asList("0123456701234");
+            List<String> upc1 = asList("01234567");
+            List<String> upcA1 = asList("182289010021");
+
+
+            Version.Barcodes barcode1 = new Version.Barcodes();
+            barcode1.setEan8(ean81);
+            barcode1.setUpc(upc1);
+            barcode1.setEan13(ean131);
+            barcode1.setShortCode(shortCodes1);
+            barcode1.setUpcA(upcA1);
+
+            version1.setBarcodes(barcode1);
+            version1.setDrainedWeight(33);
+            version1.setUnitNetWeight(55);
+
+            Version version2 = new Version();
+            version2.setVersion(0);
+            version2.setDepth("Depth");
+            version2.setHeight("Height");
+            version2.setUnitsOfDimension("cm");
+            version2.setVolume("Volume");
+            version2.setUnitsOfVolume("ml");
+            version2.setGrossWeight("GrossWeight");
+            version2.setWidth("125.000");
+            version2.setUnitsOfWeight("GRM");
+            Version.ComparativePricing comparativePricing2 = new Version.ComparativePricing();
+            comparativePricing2.setUnitsOfComparison("MMQ");
+            comparativePricing2.setValue(Double.valueOf(33));
+            version2.setComparativePricing(comparativePricing2);
+
+            List<String> shortCodes2 = asList("12345", "67890");
+            List<String> ean82 = asList("12345678");
+            List<String> ean132 = asList("0123456701234");
+            List<String> upc2 = asList("01234567");
+            List<String> upcA2 = asList("182289010021");
+
+
+            Version.Barcodes barcode2 = new Version.Barcodes();
+            barcode2.setEan8(ean82);
+            barcode2.setUpc(upc2);
+            barcode2.setEan13(ean132);
+            barcode2.setShortCode(shortCodes2);
+            barcode2.setUpcA(upcA2);
+
+            version2.setBarcodes(barcode2);
+            version2.setDrainedWeight(33);
+            version2.setUnitNetWeight(55);
+
+            Version version3 = new Version();
+            version3.setVersion(0);
+            version3.setDepth("Depth");
+            version3.setHeight("Height");
+            version3.setUnitsOfDimension("cm");
+            version3.setVolume("Volume");
+            version3.setUnitsOfVolume("ml");
+            version3.setGrossWeight("GrossWeight");
+            version3.setWidth("125.000");
+            version3.setUnitsOfWeight("GRM");
+            Version.ComparativePricing comparativePricing3 = new Version.ComparativePricing();
+            comparativePricing3.setUnitsOfComparison("MMQ");
+            comparativePricing3.setValue(Double.valueOf(33));
+            version3.setComparativePricing(comparativePricing2);
+
+            List<String> shortCodes3 = asList("12345", "67890");
+            List<String> ean823 = asList("12345678");
+            List<String> ean133 = asList("0123456701234");
+            List<String> upc3 = asList("01234567");
+            List<String> upcA3 = asList("182289010021");
+
+
+            Version.Barcodes barcode3 = new Version.Barcodes();
+            barcode3.setEan8(ean823);
+            barcode3.setUpc(upc3);
+            barcode3.setEan13(ean133);
+            barcode3.setShortCode(shortCodes3);
+            barcode3.setUpcA(upcA3);
+
+            version3.setBarcodes(barcode3);
+            version3.setDrainedWeight(33);
+            version3.setUnitNetWeight(55);
+
+            versions.add(version1);
+            versions.add(version2);
+            versions.add(version3);
+            testProduct.setVersion(versions);
+            testProduct.getVersion().get(0).setVersion(0);
+            testProduct.getVersion().get(0).setRepEndDate(REPEND_DATE);
+            testProduct.getVersion().get(0).setRepStartDate(REPSTART_DATE);
+            testProduct.getVersion().get(1).setVersion(20140927);
+            testProduct.getVersion().get(1).setRepEndDate(REPEND_DATE);
+            testProduct.getVersion().get(1).setRepStartDate(REPSTART_DATE);
+            testProduct.getVersion().get(2).setVersion(20130927);
+            testProduct.getVersion().get(2).setRepEndDate(REPEND_DATE);
+            testProduct.getVersion().get(2).setRepStartDate(REPSTART_DATE1);
+
+            productRepository.save(testProduct);
+        }
+    }
+
 
     private void deleteTestProducts() {
         productRepository.delete(foodProducts);
