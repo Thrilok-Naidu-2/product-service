@@ -11,17 +11,18 @@ import io.restassured.RestAssured;
 import io.restassured.config.RestAssuredConfig;
 import io.restassured.config.SSLConfig;
 import io.restassured.http.ContentType;
-import org.junit.After;
-import org.junit.Before;
-import org.junit.Test;
-import org.junit.runner.RunWith;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.TestInstance;
+import org.junit.jupiter.api.extension.ExtendWith;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.context.embedded.LocalServerPort;
+import org.springframework.boot.web.server.LocalServerPort;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.data.mongodb.core.MongoTemplate;
 import org.springframework.http.MediaType;
 import org.springframework.test.context.ActiveProfiles;
-import org.springframework.test.context.junit4.SpringRunner;
+import org.springframework.test.context.junit.jupiter.SpringExtension;
 
 import java.io.IOException;
 import java.util.ArrayList;
@@ -30,6 +31,7 @@ import java.util.List;
 import static io.restassured.RestAssured.basic;
 import static io.restassured.RestAssured.given;
 import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInClasspath;
+import static org.apache.http.HttpStatus.SC_NOT_ACCEPTABLE;
 import static org.apache.http.HttpStatus.SC_OK;
 import static org.apache.http.HttpStatus.SC_UNSUPPORTED_MEDIA_TYPE;
 import static org.hamcrest.Matchers.greaterThan;
@@ -43,9 +45,10 @@ import static org.springframework.data.mongodb.core.query.Update.update;
 /**
  * These tests are to check the whole pipeline, from populating the database to what the API returns.
  */
-@RunWith(SpringRunner.class)
+@ExtendWith(SpringExtension.class)
 @SpringBootTest(webEnvironment = RANDOM_PORT)
 @ActiveProfiles("test")
+@TestInstance(TestInstance.Lifecycle.PER_CLASS)
 public class DownstreamIntegrationTest {
 
 	private static final String V1 = "v1/";
@@ -182,7 +185,7 @@ public class DownstreamIntegrationTest {
 	/**
 	 * Pre-test method to prepare the database for the tests.
 	 */
-	@Before
+	@BeforeEach
 	public void setup() {
 		path = productConfig.getEndpoint() + ":" + port + "/api/products/";
 		final UserConfig.User user = userConfig.getUser();
@@ -195,10 +198,10 @@ public class DownstreamIntegrationTest {
 		mongoTemplate.updateMulti(query(where("_id").is("1234")), update("outletProduct", "N"), Product.class);
 	}
 
-	@After
+	@AfterEach
 	public void tearDown() {
 		if (newlyCreatedProducts != null && newlyCreatedProducts.size() > 0) {
-			productRepository.delete(newlyCreatedProducts);
+			productRepository.deleteAll(newlyCreatedProducts);
 		}
 	}
 
@@ -401,7 +404,7 @@ public class DownstreamIntegrationTest {
 		.when()
 				.post(path + V1 + BARCODES_PATH)
 		.then()
-				.statusCode(SC_UNSUPPORTED_MEDIA_TYPE);
+				.statusCode(SC_NOT_ACCEPTABLE);
 	}
 
 	@Test
@@ -426,7 +429,7 @@ public class DownstreamIntegrationTest {
 		.when()
 				.post(path + V1 + BARCODES_PATH)
 		.then()
-				.statusCode(SC_UNSUPPORTED_MEDIA_TYPE);
+				.statusCode(SC_NOT_ACCEPTABLE);
 	}
 
 	@Test
@@ -455,7 +458,7 @@ public class DownstreamIntegrationTest {
 		.when()
 				.post(path + V1 + BARCODES_PATH)
 		.then()
-				.statusCode(SC_UNSUPPORTED_MEDIA_TYPE);
+				.statusCode(SC_NOT_ACCEPTABLE);
 	}
 
 	@Test
@@ -482,7 +485,7 @@ public class DownstreamIntegrationTest {
 		.when()
 				.post(path + V1 + BARCODES_PATH)
 		.then()
-				.statusCode(SC_UNSUPPORTED_MEDIA_TYPE);
+				.statusCode(SC_NOT_ACCEPTABLE);
 	}
 
 	@Test
@@ -511,7 +514,7 @@ public class DownstreamIntegrationTest {
 		.when()
 				.post(path + V1 + BARCODES_PATH)
 		.then()
-				.statusCode(SC_UNSUPPORTED_MEDIA_TYPE);
+				.statusCode(SC_NOT_ACCEPTABLE);
 	}
 
 	@Test
@@ -542,7 +545,7 @@ public class DownstreamIntegrationTest {
 		.when()
 				.post(path + V1 + BARCODES_PATH)
 		.then()
-				.statusCode(SC_UNSUPPORTED_MEDIA_TYPE);
+				.statusCode(SC_NOT_ACCEPTABLE);
 	}
 
 

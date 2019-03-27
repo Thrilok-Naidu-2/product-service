@@ -3,10 +3,11 @@ package com.marksandspencer.extractor.handler;
 import com.marksandspencer.extractor.domain.Product;
 import com.marksandspencer.extractor.factory.ProductFactory;
 import com.marksandspencer.extractor.handler.event.ProductStatusEventHandler;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
-import static org.mockito.Matchers.anyObject;
+
+import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
@@ -22,7 +23,7 @@ public class ProductHandlerTest {
 
 	private static final String SEND_KAFKA_EVENTS_FLAG = "sendKafkaEvents";
 
-	@Before
+	@BeforeEach
 	public void before() {
 		productUpdateHandler.setProductStatusEventHandler(productStatusEventHandler);
 	}
@@ -33,7 +34,7 @@ public class ProductHandlerTest {
 
 		productUpdateHandler.processProduct(PRODUCT);
 
-		verify(productStatusEventHandler, times(1)).process(anyObject());
+		verify(productStatusEventHandler, times(1)).process(any());
 	}
 
 }

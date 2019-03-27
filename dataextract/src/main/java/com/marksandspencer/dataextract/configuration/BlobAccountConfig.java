@@ -7,7 +7,7 @@ import org.springframework.context.annotation.Configuration;
 import java.util.Map;
 
 
-@ConfigurationProperties(prefix = "storage.blob.resourceContext")
+@ConfigurationProperties(prefix = "storage.blob.resourcecontext")
 @Configuration
 public class BlobAccountConfig {
 

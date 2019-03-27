@@ -3,7 +3,7 @@ package com.marksandspencer.extractor.repository.referencedata.bulkupdate;
 import com.marksandspencer.extractor.domain.persistence.Product;
 import com.marksandspencer.extractor.domain.referencedata.delta.ReferenceDataDelta;
 import com.marksandspencer.extractor.logging.Tracer;
-import com.mongodb.BulkWriteResult;
+import com.mongodb.bulk.BulkWriteResult;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.data.mongodb.core.BulkOperations;
@@ -56,7 +56,7 @@ public abstract class AbstractProductAttributeBulkUpdater {
 
 		BulkWriteResult bulkUpdateResult = bulkUpdate.execute();
 
-		if (!bulkUpdateResult.isAcknowledged()) {
+		if (!bulkUpdateResult.wasAcknowledged()) {
 			logger.error("Bulk updates were not acknowledged.");
 		}
 

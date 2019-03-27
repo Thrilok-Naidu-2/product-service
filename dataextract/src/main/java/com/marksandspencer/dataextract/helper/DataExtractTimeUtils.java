@@ -12,7 +12,7 @@ import static org.springframework.util.Assert.notNull;
 
 public class DataExtractTimeUtils {
 
-    @Value("${processing.productExtract.maximumDays}")
+    @Value("${processing.productextract.maximumDays}")
     private long maximumDays;
 
     private static long maximumDaysForEffectiveFrom;

@@ -11,8 +11,11 @@ import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.kafka.test.EmbeddedKafkaBroker;
+import org.springframework.kafka.test.context.EmbeddedKafka;
 import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.context.ActiveProfiles;
+import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.context.junit4.SpringRunner;
 
 import java.util.Collection;
@@ -30,6 +33,8 @@ import static org.junit.Assert.assertEquals;
 @SpringBootTest
 @ActiveProfiles("test")
 @DirtiesContext
+@EmbeddedKafka
+@TestPropertySource(properties = {"kafka.bootstrap-server=${spring.embedded.kafka.brokers}"})
 public class ProductColoursBulkUpdaterTest {
 
 	private static final String LANG_EN = "EN";
@@ -94,6 +99,9 @@ public class ProductColoursBulkUpdaterTest {
 
 	@Autowired
 	private ProductRepository productRepository;
+
+	@Autowired
+	public EmbeddedKafkaBroker embeddedKafka;
 
 	@BeforeClass
 	public static void setUpBeforeClass() {
@@ -383,7 +391,7 @@ public class ProductColoursBulkUpdaterTest {
 
 	private Collection<Product> givenDefaultProducts() {
 		Collection<Product> testProducts = getDefaultProducts();
-		productRepository.save(testProducts);
+		productRepository.saveAll(testProducts);
 		assertEquals(testProducts.size(), productRepository.count());
 		return testProducts;
 	}

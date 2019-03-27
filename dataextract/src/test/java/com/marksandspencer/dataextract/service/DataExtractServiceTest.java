@@ -5,12 +5,14 @@ import com.marksandspencer.dataextract.domain.status.DataExtractStatus;
 import com.marksandspencer.dataextract.service.impl.DataExtractServiceImpl;
 import com.marksandspencer.utils.serverless.domain.DataExtractVariables;
 import com.marksandspencer.utils.serverless.service.KubernetesPodService;
-import org.junit.Before;
-import org.junit.Test;
-import org.junit.runner.RunWith;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
-import org.mockito.runners.MockitoJUnitRunner;
+import org.mockito.junit.jupiter.MockitoExtension;
+import org.mockito.junit.jupiter.MockitoSettings;
+import org.mockito.quality.Strictness;
 
 import java.io.IOException;
 import java.time.Instant;
@@ -19,14 +21,14 @@ import java.time.temporal.ChronoUnit;
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.COMPLETED;
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.IN_PROGRESS;
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.STARTED;
-import static org.junit.Assert.assertEquals;
-import static org.mockito.Matchers.anyString;
-import static org.mockito.Matchers.any;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
-@RunWith(MockitoJUnitRunner.class)
+@ExtendWith(MockitoExtension.class)
+@MockitoSettings(strictness = Strictness.LENIENT)
 public class DataExtractServiceTest {
 
     @Mock
@@ -61,7 +63,7 @@ public class DataExtractServiceTest {
 
     private String transactionId = "aee92398485323e43o";
 
-    @Before
+    @BeforeEach
     public void setUp() {
         START_TIMESTAMP = Instant.now().minus(1, ChronoUnit.DAYS);
         productRequest = new ProductRequest();
@@ -70,15 +72,13 @@ public class DataExtractServiceTest {
 
     @Test
     public void shouldStartNewExtractIfNeedNewExtract() throws IOException {
-        when(statusHelper.getDataExtractStatusByRequestUrl(anyString(), anyString())).thenReturn(dataExtractStatus);
+        when(statusHelper.getDataExtractStatusByRequestUrl(any(), any())).thenReturn(dataExtractStatus);
         final DataExtractStatus status = new DataExtractStatus("extractName", Instant.now(), COMPLETED, null, null, null);
         when(statusHelper.needNewExtract(dataExtractStatus)).thenReturn(true);
         when(dataExtractHelper.populateDataExtractVariables(productRequest , dataExtractStatus.getId())).thenReturn(new DataExtractVariables());
         dataExtractStatus.setId(statusId);
-        when(dataExtractHelper.populateDataExtractVariables(productRequest , dataExtractStatus.getId())).thenReturn(new DataExtractVariables());
         when(statusHelper.setExtractionStatusByUrl(any() , any(), any(), any())).thenReturn(status);
-        when(statusHelper.setExtractionStatusByUrl(any() , any(), any(), any(), any())).thenReturn(status);
-        when(statusHelper.needNewExtract(dataExtractStatus)).thenReturn(true);
+
         final DataExtractStatus returnedStatus = dataExtractService.extractData(productRequest);
 
         verify(statusHelper , times(1) ).setExtractionStatusByUrl(any() , any(), any(), any());
@@ -89,15 +89,11 @@ public class DataExtractServiceTest {
     public void shouldNotStartNewExtractIfDoesNotNeedNewExtract() throws IOException {
         final DataExtractStatus status = new DataExtractStatus("extractName", Instant.now(), COMPLETED, null, null, null);
         final DataExtractStatus expectedStatus = cloneStatus(status);
-        when(statusHelper.needNewExtract(status)).thenReturn(false);
-        when(statusHelper.isDataExtractionRunning(status)).thenReturn(false);
-        when(dataExtractHelper.populateDataExtractVariables(productRequest , dataExtractStatus.getId())).thenReturn(new DataExtractVariables());
-        dataExtractStatus.setId(statusId);
-        when(statusHelper.isDataExtractFailed(dataExtractStatus)).thenReturn(false);
-        when(statusHelper.getDataExtractStatusByRequestUrl(anyString(), anyString())).thenReturn(expectedStatus);
+        when(statusHelper.needNewExtract(any())).thenReturn(false);
+        when(statusHelper.isDataExtractionRunning(any())).thenReturn(false);
+        when(statusHelper.getDataExtractStatusByRequestUrl(any(), any())).thenReturn(expectedStatus);
 
         final DataExtractStatus returnedStatus = dataExtractService.extractData(productRequest);
-
         assertEquals(expectedStatus, returnedStatus);
 
     }
@@ -105,31 +101,20 @@ public class DataExtractServiceTest {
     @Test
     public void shouldSetStatusToInProgressIfExtractAlreadyRunning() throws IOException {
         final DataExtractStatus status = new DataExtractStatus("extractName", START_TIMESTAMP, STARTED, null, null, null);
-        final DataExtractStatus expectedStatus = cloneStatus(status);
-        expectedStatus.setExtractStatus(IN_PROGRESS);
-        when(statusHelper.isDataExtractFailed(dataExtractStatus)).thenReturn(false);
+        final DataExtractStatus expectedStatus = new DataExtractStatus("extractName", START_TIMESTAMP, IN_PROGRESS, null, null, null);
 
-        when(statusHelper.needNewExtract(status)).thenReturn(false);
-        when(statusHelper.isDataExtractionRunning(status)).thenReturn(true);
-        mockCommonBehaviour();
+        when(statusHelper.needNewExtract(any())).thenReturn(false);
+        when(statusHelper.isDataExtractionRunning(any())).thenReturn(true);
+        when(statusHelper.isDataExtractFailed(any())).thenReturn(false);
+        when(statusHelper.getDataExtractStatusByRequestUrl(any(), any())).thenReturn(status);
+
         final DataExtractStatus returnedStatus = dataExtractService.extractData(productRequest);
-
         assertEquals(expectedStatus, returnedStatus);
-
 
     }
 
     private DataExtractStatus cloneStatus(final DataExtractStatus status) {
         return new DataExtractStatus(status.getExtractName(), status.getExtractTime(), status.getExtractStatus(), null,  null, null);
-    }
-
-    private void mockCommonBehaviour() {
-        final DataExtractStatus status = new DataExtractStatus("extractName", START_TIMESTAMP, IN_PROGRESS, null, null, null);
-        when(statusHelper.getDataExtractStatusByRequestUrl(anyString(), anyString())).thenReturn(cloneStatus(status));
-        when(statusHelper.setExtractionStatusByUrl(any(), any(), any(), any())).thenReturn(cloneStatus(status));
-        when(statusHelper.setExtractionStatusByUrl(any() , any(), any(), any(), any())).thenReturn(cloneStatus(status));
-        dataExtractStatus.setId(statusId);
-        when(dataExtractHelper.populateDataExtractVariables(productRequest , dataExtractStatus.getId())).thenReturn(new DataExtractVariables());
     }
 
 }

@@ -1,18 +1,14 @@
 package com.marksandspencer.extractor.configuration;
 
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.context.annotation.ComponentScan;
 import org.springframework.context.annotation.Configuration;
-import org.springframework.data.web.config.EnableSpringDataWebSupport;
-import org.springframework.web.servlet.config.annotation.EnableWebMvc;
+
 
 import javax.annotation.PostConstruct;
 import javax.validation.constraints.NotNull;
 
 
-@EnableSpringDataWebSupport
-@EnableWebMvc
-@ComponentScan
+
 @Configuration("DatabaseConfig")
 public class DatabaseConfig {
 
@@ -35,11 +31,11 @@ public class DatabaseConfig {
 	private String uri;
 
 	@PostConstruct
-	public void setMongoUri() throws Exception {
+	public void setMongoUri() {
 		if (host.startsWith("localhost")) {
 			this.uri = "mongodb://" + getHost();
 		} else {
-			this.uri = "mongodb://" + getUsername() + ":" + getPassword() + "@" + getHost() + "/?replicaSet=" + getReplicaSet();
+			this.uri = "mongodb+srv://" + getUsername() + ":" + getPassword() + "@" + getHost() + "/?replicaSet=" + getReplicaSet();
 		}
 	}
 

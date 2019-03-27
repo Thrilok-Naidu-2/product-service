@@ -88,7 +88,7 @@ public class ProductDeletionHandler {
 
     private void deleteExistingProduct(final String id) {
         try {
-            productRepository.delete(id);
+            productRepository.deleteById(id);
             logger.info("Product with ID: " + id + " deleted successfully");
         } catch (Exception e) {
             logger.error("Product with ID: " + id + " was not deleted successfully", e);

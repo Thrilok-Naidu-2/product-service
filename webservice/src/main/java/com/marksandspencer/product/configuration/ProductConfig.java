@@ -1,9 +1,9 @@
 package com.marksandspencer.product.configuration;
 
-import org.hibernate.validator.constraints.NotBlank;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.context.annotation.Configuration;
 
+import javax.validation.constraints.NotEmpty;
 import javax.validation.constraints.NotNull;
 import java.net.URI;
 
@@ -13,7 +13,7 @@ public class ProductConfig {
     @NotNull
     private String endpoint;
 
-    @NotBlank
+    @NotEmpty
     private String apiKey;
 
     public void setEndpoint(final String endpoint) {

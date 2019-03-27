@@ -31,7 +31,7 @@ public class FailedReferenceDataDeltaEventReprocessorServiceImpl implements Fail
 	@Override
 	public void reprocessFailedEvents() {
 		logger.info("Start job - FailedReferenceDataDeltaEventReprocessor");
-		Pageable pageable = new PageRequest(0, 100);
+		Pageable pageable = PageRequest.of(0, 100);
 		Page<ReferenceDataDeltaEvent> failedReferenceDataDeltaEvents;
 		do {
 			failedReferenceDataDeltaEvents = failedReferenceDataDeltaEventRepository.findAll(pageable);

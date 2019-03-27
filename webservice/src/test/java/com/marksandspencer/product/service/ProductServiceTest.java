@@ -14,10 +14,16 @@ import com.marksandspencer.product.factory.ProductFactory;
 import com.marksandspencer.product.helper.DateTimeExtractUtils;
 import com.marksandspencer.product.repository.ProductRepository;
 import com.marksandspencer.product.service.impl.ProductServiceImpl;
-import org.junit.Before;
 import org.junit.Rule;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.TestInstance;
+import org.junit.jupiter.api.extension.ExtendWith;
 import org.junit.rules.ExpectedException;
+import org.mockito.Mock;
+import org.mockito.junit.jupiter.MockitoExtension;
+import org.mockito.junit.jupiter.MockitoSettings;
+import org.mockito.quality.Strictness;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.PageRequest;
@@ -32,21 +38,24 @@ import java.util.Optional;
 import java.util.ArrayList;
 
 import static org.hamcrest.CoreMatchers.is;
+import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.number.OrderingComparison.greaterThanOrEqualTo;
 import static org.hamcrest.number.OrderingComparison.lessThanOrEqualTo;
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertNotNull;
-import static org.junit.Assert.assertNull;
-import static org.junit.Assert.assertThat;
-import static org.junit.Assert.assertTrue;
-import static org.mockito.Matchers.anyList;
-import static org.mockito.Matchers.anyString;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.mockito.ArgumentMatchers.anyList;
+import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.Mockito.atLeastOnce;
-import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
+@ExtendWith(MockitoExtension.class)
+@TestInstance(TestInstance.Lifecycle.PER_CLASS)
+@MockitoSettings(strictness = Strictness.LENIENT)
 public class ProductServiceTest {
 
 	@Rule
@@ -170,7 +179,8 @@ public class ProductServiceTest {
 
 	private final ProductWithBom defaultProductBom = ProductFactory.getProductBom();
 
-	private final ProductRepository productRepository = mock(ProductRepository.class);
+	@Mock
+	private ProductRepository productRepository;
 
 	private final HashMap<String, Object> parameters = new HashMap<>();
 
@@ -215,7 +225,7 @@ public class ProductServiceTest {
 
 	private static final LocalDate REPSTART_DATE1 = LocalDate.of(2013, Month.SEPTEMBER, 27);
 
-	@Before
+	@BeforeEach
 	public void setup() {
 		productService = new ProductServiceImpl(productRepository);
 	}
@@ -242,10 +252,10 @@ public class ProductServiceTest {
 
 	@Test
 	public void shouldThrowValidationExceptionForGetProductListingInvalidUpdatedFromDate() {
-		thrown.expect(ValidationException.class);
-		thrown.expectMessage(UPDATED_FROM_ISO_DATE_INVALID + " is an unsupported Date/DateTime Format. Only following ISO Formats are supported [yyyy-MM-dd, yyyy-MM-dd'T'HH:mm:ss.SSSZ].");
-
-		productService.getProductsListings(defaultPageRequest, UPDATED_FROM_ISO_DATE_INVALID, UPDATED_TO_ISO_DATE, ASSORTMENT_LIST_TYPE);
+		Throwable exception = assertThrows(ValidationException.class, () -> {
+			productService.getProductsListings(defaultPageRequest, UPDATED_FROM_ISO_DATE_INVALID, UPDATED_TO_ISO_DATE, ASSORTMENT_LIST_TYPE);
+		});
+		assertEquals(UPDATED_FROM_ISO_DATE_INVALID + " is an unsupported Date/DateTime Format. Only following ISO Formats are supported [yyyy-MM-dd, yyyy-MM-dd'T'HH:mm:ss.SSSZ].", exception.getMessage());
 	}
 
 	@Test
@@ -270,10 +280,10 @@ public class ProductServiceTest {
 
 	@Test
 	public void shouldThrowValidationExceptionForGetProductListingInvalidUpdatedToDate() {
-		thrown.expect(ValidationException.class);
-		thrown.expectMessage(UPDATED_TO_ISO_DATE_INVALID + " is an unsupported Date/DateTime Format. Only following ISO Formats are supported [yyyy-MM-dd, yyyy-MM-dd'T'HH:mm:ss.SSSZ].");
-
-		productService.getProductsListings(defaultPageRequest, UPDATED_FROM_ISO_DATE, UPDATED_TO_ISO_DATE_INVALID, ASSORTMENT_LIST_TYPE);
+		Throwable exception = assertThrows(ValidationException.class, () -> {
+			productService.getProductsListings(defaultPageRequest, UPDATED_FROM_ISO_DATE, UPDATED_TO_ISO_DATE_INVALID, ASSORTMENT_LIST_TYPE);
+		});
+		assertEquals(UPDATED_TO_ISO_DATE_INVALID + " is an unsupported Date/DateTime Format. Only following ISO Formats are supported [yyyy-MM-dd, yyyy-MM-dd'T'HH:mm:ss.SSSZ].", exception.getMessage());
 	}
 
 
@@ -492,9 +502,10 @@ public class ProductServiceTest {
 	public void shouldThrowNoProductFoundException() {
 		final String id = ProductFactory.getProduct().getProductId();
 		when(productRepository.findByProductId(id)).thenReturn(null);
-		thrown.expect(NoProductFoundException.class);
-		thrown.expectMessage("Product with id " + id + NOT_FOUND);
-		productService.getProductByProductId(id);
+		Throwable exception = assertThrows(NoProductFoundException.class, () -> {
+			productService.getProductByProductId(id);
+		});
+		assertEquals("Product with id " + id + NOT_FOUND, exception.getMessage());
 	}
 
 
@@ -504,7 +515,7 @@ public class ProductServiceTest {
 
 		productService.deleteByProductId(PRODUCT_ID);
 
-		verify(productRepository, atLeastOnce()).delete(PRODUCT_ID);
+		verify(productRepository, atLeastOnce()).deleteById(PRODUCT_ID);
 	}
 
 	@Test
@@ -611,9 +622,10 @@ public class ProductServiceTest {
 		final String status = product.getStatus();
 
 		when(productRepository.findProductByBarcodeAndStatus(VERSION, BARCODE, ACTIVE)).thenReturn(null);
-		thrown.expect(NoProductFoundException.class);
-		thrown.expectMessage("Product with barcode " + barcode + " and status " + status + NOT_FOUND);
-		productService.getProductByBarcodeAndStatusAndType(barcode, status, null);
+		Throwable exception = assertThrows(NoProductFoundException.class, () -> {
+			productService.getProductByBarcodeAndStatusAndType(barcode, status, null);
+		});
+		assertEquals("Product with barcode " + barcode + " and status " + status + NOT_FOUND, exception.getMessage());
 
 	}
 
@@ -624,9 +636,10 @@ public class ProductServiceTest {
 		final String status = product.getStatus();
 
 		when(productRepository.findProductByBarcodeAndStatusAndType(VERSION, BARCODES + BARCODETYPE_SHORTCODE, BARCODE, ACTIVE)).thenReturn(null);
-		thrown.expect(NoProductFoundException.class);
-		thrown.expectMessage("Product with barcode " + barcode + " and status " + status + NOT_FOUND);
-		productService.getProductByBarcodeAndStatusAndType(barcode, status, BARCODETYPE1);
+		Throwable exception = assertThrows(NoProductFoundException.class, () -> {
+			productService.getProductByBarcodeAndStatusAndType(barcode, status, BARCODETYPE1);
+		});
+		assertEquals("Product with barcode " + barcode + " and status " + status + NOT_FOUND, exception.getMessage());
 
 	}
 
@@ -636,10 +649,10 @@ public class ProductServiceTest {
 		final String barcode = product.getBarcodes().getShortCode();
 
 		when(productRepository.findProductByBarcodeAndType(VERSION , BARCODES + INVALIDBARCODETYPE, BARCODE )).thenReturn(defaultProduct);
-		thrown.expect(NoProductFoundException.class);
-		thrown.expectMessage("Invalid barcodeType. No Product found with the entered barcodeType " + INVALIDBARCODETYPE);
-
-		productService.getProductByBarcodeAndStatusAndType(barcode, null, INVALIDBARCODETYPE);
+		Throwable exception = assertThrows(NoProductFoundException.class, () -> {
+			productService.getProductByBarcodeAndStatusAndType(barcode, null, INVALIDBARCODETYPE);
+		});
+		assertEquals("Invalid barcodeType. No Product found with the entered barcodeType " + INVALIDBARCODETYPE, exception.getMessage());
 	}
 
 	@Test
@@ -649,8 +662,9 @@ public class ProductServiceTest {
 		final String barcode = product.getBarcodes().getShortCode();
 
 		when(productRepository.findProductByBarcodeAndType(VERSION , BARCODES + BARCODETYPE_SHORTCODE, BARCODE )).thenReturn(null);
-		thrown.expect(NoProductFoundException.class);
-		productService.getProductByBarcodeAndStatusAndType(barcode, "", BARCODETYPE_SHORTCODE);
+		Throwable exception = assertThrows(NoProductFoundException.class , () -> {
+			productService.getProductByBarcodeAndStatusAndType(barcode, "", BARCODETYPE_SHORTCODE);
+		});
 	}
 
 	@Test
@@ -810,9 +824,10 @@ public class ProductServiceTest {
 		final List<Product> products = ProductFactory.getProductsList();
 		when(productRepository.findByBarcodeInAndStrokeNumberAndBarcodeType(VERSION, BARCODES + INVALIDBARCODETYPE, barcodes, STROKE)).thenReturn(products);
 
-		thrown.expect(NoProductFoundException.class);
-		thrown.expectMessage("Invalid barcodeType. No Product found with the entered barcodeType " + INVALIDBARCODETYPE);
-		productService.getProductsByBarcodesFilterStrokeColourCodeAndReplenishmentMethod(barcodes, STROKE, "", "",  INVALIDBARCODETYPE);
+		Throwable exception = assertThrows(NoProductFoundException.class, () -> {
+			productService.getProductsByBarcodesFilterStrokeColourCodeAndReplenishmentMethod(barcodes, STROKE, "", "",  INVALIDBARCODETYPE);
+		});
+		assertEquals("Invalid barcodeType. No Product found with the entered barcodeType " + INVALIDBARCODETYPE, exception.getMessage());
 	}
 
 	@Test

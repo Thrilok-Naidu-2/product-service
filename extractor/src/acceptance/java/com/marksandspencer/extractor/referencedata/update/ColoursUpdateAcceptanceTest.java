@@ -13,7 +13,7 @@ import com.marksandspencer.extractor.domain.referencedata.delta.ColoursDelta;
 import com.marksandspencer.extractor.repository.referencedata.ColourRepository;
 import org.apache.commons.lang3.RandomStringUtils;
 import org.apache.kafka.clients.consumer.ConsumerRecord;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.autoconfigure.EnableAutoConfiguration;
 import org.springframework.data.mongodb.repository.MongoRepository;
@@ -26,8 +26,8 @@ import static com.marksandspencer.extractor.factory.ColourReferenceDataEventFact
 import static com.marksandspencer.extractor.factory.ColourReferenceDataEventFactory.getChangedColourReferenceDataEvent;
 import static com.marksandspencer.extractor.factory.ColourReferenceDataEventFactory.getRemovedColourReferenceDataEvent;
 import static com.marksandspencer.utils.logging.LoggingConstants.STRING_NOT_DEFINED;
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 
 @EnableAutoConfiguration
 public class ColoursUpdateAcceptanceTest extends AbstractReferenceDataUpdateAcceptanceTest<ColourGroup> {
@@ -335,7 +335,7 @@ public class ColoursUpdateAcceptanceTest extends AbstractReferenceDataUpdateAcce
 	}
 
 	private void assertColourDescriptionForProduct(String productId, String colourCode, String descriptionText) {
-		Product defaultProduct = productRepository.findOne(productId);
+		Product defaultProduct = productRepository.findById(productId).get();
 
 		List<Colour> colours = defaultProduct.getColours();
 		assertEquals(1, colours.size());

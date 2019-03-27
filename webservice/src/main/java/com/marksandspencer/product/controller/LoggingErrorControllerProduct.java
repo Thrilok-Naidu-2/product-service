@@ -3,16 +3,16 @@ package com.marksandspencer.product.controller;
 import com.marksandspencer.product.domain.response.MessageResponse;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.boot.autoconfigure.web.ErrorAttributes;
-import org.springframework.boot.autoconfigure.web.ErrorController;
+import org.springframework.boot.web.servlet.error.ErrorAttributes;
+import org.springframework.boot.web.servlet.error.ErrorController;
 import org.springframework.boot.autoconfigure.web.ServerProperties;
 import org.springframework.http.MediaType;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseBody;
-import org.springframework.web.context.request.RequestAttributes;
-import org.springframework.web.context.request.ServletRequestAttributes;
+import org.springframework.web.context.request.ServletWebRequest;
+import org.springframework.web.context.request.WebRequest;
 
 import javax.servlet.http.HttpServletRequest;
 import java.util.Map;
@@ -41,10 +41,10 @@ public class LoggingErrorControllerProduct implements ErrorController {
 		return serverProperties.getError().getPath();
 	}
 
-	@RequestMapping(produces = {MediaType.APPLICATION_JSON_VALUE, MediaType.APPLICATION_XML_VALUE})
+	@RequestMapping(produces = {MediaType.APPLICATION_JSON_VALUE})
 	public @ResponseBody MessageResponse handleException(final HttpServletRequest request) {
-		final RequestAttributes requestAttributes = new ServletRequestAttributes(request);
-		final Map<String, Object> props = this.errorAttributes.getErrorAttributes(requestAttributes, false);
+		WebRequest webRequest = new ServletWebRequest(request);
+		final Map<String, Object> props = this.errorAttributes.getErrorAttributes(webRequest, false);
 		props.forEach((k, v) -> {
 			logger.info("key->" + k + ";value->" + v.toString());
 		});
