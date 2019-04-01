@@ -5,12 +5,17 @@ import com.marksandspencer.dataextract.configuration.ChunkedProcessingConfig;
 import com.marksandspencer.dataextract.exception.ChunkExtractException;
 import com.marksandspencer.dataextract.helper.Constant;
 import com.marksandspencer.dataextract.repository.DataExtractQueries;
-import org.junit.Before;
-import org.junit.Test;
-import org.junit.runner.RunWith;
+
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
-import org.mockito.runners.MockitoJUnitRunner;
+import org.mockito.junit.jupiter.MockitoExtension;
+
+import org.mockito.junit.jupiter.MockitoSettings;
+import org.mockito.quality.Strictness;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 
@@ -28,7 +33,8 @@ import static org.junit.Assert.assertThat;
 import static org.junit.Assert.fail;
 import static org.mockito.Mockito.when;
 
-@RunWith(MockitoJUnitRunner.class)
+@ExtendWith(MockitoExtension.class)
+@MockitoSettings(strictness = Strictness.LENIENT)
 public class ChunkerTest {
 
 	private static final int CHUNK_SIZE = 100;
@@ -57,7 +63,7 @@ public class ChunkerTest {
 
 	private Pageable chunkRequest3 = new PageRequest(2, CHUNK_SIZE);
 
-	@Before
+	@BeforeEach
 	public void setup() {
 		when(chunkedProcessingConfig.getChunkSize()).thenReturn(CHUNK_SIZE);
 		when(chunkedProcessingConfig.getTestMode()).thenReturn(testMode);

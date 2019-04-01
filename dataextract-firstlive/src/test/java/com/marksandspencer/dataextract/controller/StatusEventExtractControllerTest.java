@@ -1,11 +1,11 @@
 package com.marksandspencer.dataextract.controller;
 
 import com.marksandspencer.dataextract.testutils.TestConstant;
-import org.junit.runner.RunWith;
+import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
-import org.mockito.runners.MockitoJUnitRunner;
+import org.mockito.junit.jupiter.MockitoExtension;
 
-@RunWith(MockitoJUnitRunner.class)
+@ExtendWith(MockitoExtension.class)
 public class StatusEventExtractControllerTest extends AbstractExtractControllerTest {
 
     @InjectMocks

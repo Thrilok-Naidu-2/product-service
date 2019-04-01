@@ -9,7 +9,7 @@ import com.marksandspencer.extractor.domain.referencedata.delta.SizesDelta;
 import com.marksandspencer.extractor.repository.referencedata.SecondarySizeRepository;
 import org.apache.commons.lang3.RandomStringUtils;
 import org.apache.kafka.clients.consumer.ConsumerRecord;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.autoconfigure.EnableAutoConfiguration;
 import org.springframework.data.mongodb.repository.MongoRepository;
@@ -20,8 +20,8 @@ import java.util.concurrent.LinkedBlockingQueue;
 import static com.marksandspencer.extractor.factory.SecondarySizeReferenceDataEventFactory.getAddedSecondarySizeReferenceDataEvent;
 import static com.marksandspencer.extractor.factory.SecondarySizeReferenceDataEventFactory.getChangedSecondarySizeReferenceDataEvent;
 import static com.marksandspencer.extractor.factory.SecondarySizeReferenceDataEventFactory.getRemovedSecondarySizeReferenceDataEvent;
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 
 @EnableAutoConfiguration
 public class SecondarySizeUpdateAcceptanceTest extends AbstractReferenceDataUpdateAcceptanceTest<SecondarySizeCategory> {
@@ -366,7 +366,7 @@ public class SecondarySizeUpdateAcceptanceTest extends AbstractReferenceDataUpda
 	}
 
 	private void assertSecondarySizeValuesForProduct(String productId, Integer position, String descriptionText) {
-		Product defaultProduct = productRepository.findOne(productId);
+		Product defaultProduct = productRepository.findById(productId).get();
 
 		Product.Size size = defaultProduct.getSize();
 

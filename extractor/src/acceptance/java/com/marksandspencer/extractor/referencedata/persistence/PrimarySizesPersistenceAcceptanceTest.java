@@ -6,14 +6,14 @@ import com.marksandspencer.extractor.domain.persistence.referencedata.SizeCatego
 import com.marksandspencer.extractor.factory.ProductReferenceDataFactory;
 import com.marksandspencer.extractor.referencedata.AbstractReferenceDataAcceptanceTest;
 import com.marksandspencer.extractor.repository.referencedata.PrimarySizeRepository;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.autoconfigure.EnableAutoConfiguration;
 import org.springframework.data.mongodb.repository.MongoRepository;
 
-import static junit.framework.TestCase.assertNotNull;
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 @EnableAutoConfiguration
 public class PrimarySizesPersistenceAcceptanceTest extends AbstractReferenceDataAcceptanceTest<PrimarySizeCategory> {
@@ -253,7 +253,7 @@ public class PrimarySizesPersistenceAcceptanceTest extends AbstractReferenceData
 
         assertEquals(2, primarySizeRepository.count());
 
-        PrimarySizeCategory primarySizeCategory = primarySizeRepository.findOne("PS0016");
+        PrimarySizeCategory primarySizeCategory = primarySizeRepository.findById("PS0016").get();
         assertTrue(primarySizeCategory.getCategoryDescriptions().contains(new SizeCategoryDescription("EN", "HW Beauty & Toiletries")));
 
     }
@@ -266,10 +266,10 @@ public class PrimarySizesPersistenceAcceptanceTest extends AbstractReferenceData
 
         assertEquals(2, primarySizeRepository.count());
 
-        PrimarySizeCategory primarySizeCategory = primarySizeRepository.findOne("PS0016");
+        PrimarySizeCategory primarySizeCategory = primarySizeRepository.findById("PS0016").get();
         assertTrue(primarySizeCategory.getCategoryDescriptions().get(0).getDescription().equals("HW Beauty & Toiletries"));
 
-        PrimarySizeCategory primarySizeCategory1 = primarySizeRepository.findOne("PS0003");
+        PrimarySizeCategory primarySizeCategory1 = primarySizeRepository.findById("PS0003").get();
         assertNotNull(primarySizeCategory1);
     }
 

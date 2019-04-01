@@ -88,7 +88,7 @@ public class ProductDeleteHandlerTest {
 		verify(kafkaEventHubService, times(1)).sendEvent(any(EventMetaData.class), eq(EventEnums.PRODUCT_DELETE_EVENT.value()), eq(ChangeTypeEnums.DELETE));
 		verify(productRepository, times(1)).findByProductId(PRODUCT.getProductId());
 		verify(productDeletedRepository, times(1)).save(any(ProductDeleted.class));
-		verify(productRepository, times(1)).delete(PRODUCT.getProductId());
+		verify(productRepository, times(1)).deleteById(PRODUCT.getProductId());
 	}
 
 	@Test
@@ -117,7 +117,7 @@ public class ProductDeleteHandlerTest {
 		verify(kafkaEventHubService, times(1)).sendEvent(any(EventMetaData.class), eq(EventEnums.PRODUCT_DELETE_EVENT.value()), eq(ChangeTypeEnums.DELETE));
 		verify(productRepository, times(1)).findByProductId(PRODUCT.getProductId());
 		verify(productDeletedRepository, times(1)).save(any(ProductDeleted.class));
-		verify(productRepository, never()).delete(PRODUCT.getProductId());
+		verify(productRepository, never()).deleteById(PRODUCT.getProductId());
 	}
 
 	@Test
@@ -132,7 +132,7 @@ public class ProductDeleteHandlerTest {
 		verify(kafkaEventHubService, times(1)).sendEvent(any(EventMetaData.class), eq(EventEnums.PRODUCT_UPC_DELETE_EVENT.value()), eq(ChangeTypeEnums.DELETE));
 		verify(productRepository, times(1)).findByProductId(PRODUCT.getProductId());
 		verify(productDeletedRepository, never()).save(any(ProductDeleted.class));
-		verify(productRepository, never()).delete(PRODUCT.getProductId());
+		verify(productRepository, never()).deleteById(PRODUCT.getProductId());
 	}
 
 	@Test
@@ -147,7 +147,7 @@ public class ProductDeleteHandlerTest {
 		verify(kafkaEventHubService, never()).sendEvent(any(EventMetaData.class), eq(EventEnums.PRODUCT_UPC_DELETE_EVENT.value()), eq(ChangeTypeEnums.DELETE));
 		verify(productRepository, times(1)).findByProductId(PRODUCT.getProductId());
 		verify(productDeletedRepository, never()).save(any(ProductDeleted.class));
-		verify(productRepository, never()).delete(PRODUCT.getProductId());
+		verify(productRepository, never()).deleteById(PRODUCT.getProductId());
 	}
 
 	private void setBaseUrl() throws Exception {
