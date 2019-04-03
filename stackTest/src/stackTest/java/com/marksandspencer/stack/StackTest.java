@@ -132,10 +132,10 @@ public class StackTest {
         baseApiPath = applicationConfig.getEndpoint() + PATH_BASE;
     }
 
-    //@AfterEach
-    //public void tearDown() {
-        //productRepository.deleteById(expectedId);
-    //}
+    @AfterEach
+    public void tearDown() {
+        productRepository.deleteById(expectedId);
+    }
 
     @Test
     public void shouldGetProductWhenMessageIsPushedToMQ1() throws Exception {
