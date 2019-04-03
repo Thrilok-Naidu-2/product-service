@@ -12,8 +12,8 @@ product:
   apiKey: DummyKey
   endpoint: https://product-service.dev.platform.mnscorp.net
 mq:
-  broker1: 10.105.116.25
-  broker2: 10.105.116.26
+  broker1: 10.105.61.41
+  broker2: 10.105.61.42
   queueManager1: AZMQES01
   queueManager2: AZMQES02
   channel: CONNECT.SVRCONN
