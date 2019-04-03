@@ -334,6 +334,7 @@ public class StackTest {
     }
 
     private boolean isResponseStatusSuccess() {
+        System.out.println("the response is:"+response.getStatusLine().getStatusCode());
         return response.getStatusLine().getStatusCode() == HttpStatus.OK.value();
     }
 
