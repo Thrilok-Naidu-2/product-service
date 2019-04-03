@@ -1,585 +1,304 @@
 {
-  "_id" : "000000022488071001",
-  "_class" : "com.marksandspencer.extractor.domain.persistence.Product",
-  "messageId" : "4f38a4127d1f11e8b86f00001a7619bb",
-  "sourceTransactionId" : "0000001989693487",
-  "offset" : "1849259",
-  "lastUpdated" : "2019-03-10T07:04:30.059Z",
-  "lastUpdatedSource" : "2019-03-12T12:07:06.000Z",
-  "createdOn" : "2016-05-31T00:00:00.000Z",
-  "parentProductId" : "000000000022488071",
-  "legacyProductId" : "03131749",
-  "productType" : "Fashion",
-  "merchandiseCat" : "A21010201",
-  "productCategory" : "VariantArticle",
-  "barcodes" : {
-    "UPC" : "03131749"
-  },
-  "status" : "07",
-  "assortmentListType" : "ClothingAndHome",
-  "barcodeIndicator" : false,
-  "strokeNumber" : "6650",
-  "hierarchyLevel8" : "G8-T3833C",
-  "colourDesc" : "MULTI",
-  "colourCode" : "ZZ",
-  "suspendedDate" : "2017-06-25T00:00:00.000Z",
-  "outletProduct" : "N",
-  "productDescriptions" : [
+  "productId": "111111111100011111",
+  "productDescriptions": [
     {
-      "textDescType" : "LONG",
-      "textDesc" : "6650 JAZZY STRIPE ZZ, 8",
-      "textLanguage" : "EN"
+      "textDescType": "LONG",
+      "textDesc": "1136 PANA PTX60 H/THEA Y0, 1SIZE",
+      "textLanguage": "EN"
     },
     {
-      "textDescType" : "TILL",
-      "textDesc" : "JAZZY STRIPE",
-      "textLanguage" : "EN"
+      "textDescType": "TILL",
+      "textDesc": "PANA PTX60 H/THEA",
+      "textLanguage": "EN"
     }
   ],
-  "consumerInformation" : {
-    "alcoholPercentage" : 0.0
+  "baseTradeItemFormat": "EA",
+  "productCategory": "VariantArticle",
+  "parentProductId": "000000000021200085",
+  "legacyProductId": "06478636",
+  "merchandiseCat": "A51020102",
+  "barcodes": {
+    "UPC": "06478636"
   },
-  "size" : {
-    "primarySizeDesc" : "8",
-    "primarySizePosition" : 8
+  "status": "05",
+  "assortmentListType": "ClothingAndHome",
+  "productType": "HardGoods",
+  "lastUpdatedSource": "2017-03-14T13:23:03Z",
+  "strokeNumber": "1136",
+  "barcodeIndicator": false,
+  "hierarchyLevel8": "G8-T0441V",
+  "colourCode": "Y0",
+  "colourDesc": "BLACK",
+  "consumerInformation": {
+    "alcoholPercentage": 0
   },
-  "legacySize" : {
-    "primarySizeRange" : "ZH",
-    "primarySizeIndex" : 3
+  "size": {
+    "primarySizeDesc": "NotDefined",
+    "primarySizePosition": -1
   },
-  "colours" : [
+  "legacySize": {
+    "primarySizeRange": "R2",
+    "primarySizeIndex": 1
+  },
+  "colours": [
     {
-      "chart" : "MandS",
-      "code" : "ZZ",
-      "descriptions" : [
+      "chart": "MandS",
+      "code": "Y0",
+      "descriptions": [
         {
-          "description" : "MULTI",
-          "language" : "EN"
+          "description": "NotDefined",
+          "language": "EN"
         }
       ]
     }
   ],
-  "isEcomExclusive" : false,
-  "season" : {
-    "season" : "Autumn",
-    "year" : "2016"
+  "season": {
+    "season": "Spring",
+    "year": "2014"
   },
-  "baseTradeItemFormat" : "EA",
-  "version" : [
+  "productLife": {
+    "totalShelfLife": "0",
+    "periodIndicator": "Day"
+  },
+  "demandPlanning": [
     {
-      "version" : 0,
-      "depth" : "0.000",
-      "height" : "0.000",
-      "width" : "0.000",
-      "volume" : "0.000",
-      "grossWeight" : "0.000",
-      "unitsOfWeight" : "KGM",
-      "barcodes" : {
-        "shortCode" : [],
-        "ean13" : [],
-        "ean8" : [],
-        "upc" : [
-          "03131749"
-        ],
-        "upcA" : []
+      "country": "ND",
+      "status": "NotPlanned"
+    },
+    {
+      "country": "GB",
+      "activationDate": "2016-11-14",
+      "salesProfile": "2590",
+      "salesProfileDesc": "MEALS",
+      "status": "Inactive",
+      "activeForOrderingStart": "2010-03-12",
+      "activeForOrderingEnd": "9999-12-30"
+    }
+  ],
+  "version": [
+    {
+      "version": 0,
+      "depth": "0.000",
+      "height": "0.000",
+      "width": "0.000",
+      "unitsOfDimension": "MMT",
+      "volume": "0.000",
+      "unitNetWeight": 100,
+      "drainedWeight": 100,
+      "repStartDate":"2012-08-02",
+      "repEndDate":"9999-12-31",
+      "unitsOfVolume": "MMQ",
+      "grossWeight": "0.000",
+      "unitsOfWeight": "KGM",
+      "barcodes": {
+        "upc": [
+          "06478636"
+        ]
       },
-      "comparativePricing" : {
-        "value" : 0.0
+      "comparativePricing": {
+        "value": 0
+      }
+    },
+    {
+      "version": 20120802,
+      "depth": "0.000",
+      "height": "0.000",
+      "width": "0.000",
+      "unitsOfDimension": "MMT",
+      "volume": "0.000",
+      "unitNetWeight": 100,
+      "drainedWeight": 100,
+      "repStartDate":"2012-08-02",
+      "repEndDate":"9999-12-31",
+      "unitsOfVolume": "MMQ",
+      "grossWeight": "0.000",
+      "unitsOfWeight": "KGM",
+      "barcodes": {
+        "upc": [
+          "06478636"
+        ]
+      },
+      "comparativePricing": {
+        "value": 0
       }
     }
   ],
-  "demandPlanning" : [
+  "tax": [
     {
-      "country" : "ND",
-      "demandPlanningStatus" : "NotPlanned"
-    },
-    {
-      "country" : "GB",
-      "demandPlanningStatus" : "NotPlanned"
-    }
-  ],
-  "productLife" : {
-    "periodIndicator" : "Day",
-    "totalShelfLife" : "0"
-  },
-  "groups" : {
-    "hospOrderingGrpID" : ""
-  },
-  "tax" : [
-    {
-      "country" : "AE",
-      "outputTax" : [
+      "country": "CN",
+      "outputTax": [
         {
-          "outputTaxType" : 1,
-          "category" : "MWST",
-          "classification" : "1"
+          "outputTaxType": 1,
+          "category": "MWST",
+          "classification": "1"
         }
       ]
     },
     {
-      "country" : "AT",
-      "outputTax" : [
+      "country": "GB",
+      "outputTax": [
         {
-          "outputTaxType" : 1,
-          "category" : "MWST",
-          "classification" : "1"
-        }
-      ]
-    },
-    {
-      "country" : "BE",
-      "outputTax" : [
-        {
-          "outputTaxType" : 1,
-          "category" : "MWST",
-          "classification" : "1"
+          "outputTaxType": 1,
+          "category": "MWST",
+          "classification": "1"
         }
       ],
-      "inputTaxIndicator" : "1"
+      "inputTaxIndicator": "1"
     },
     {
-      "country" : "BG",
-      "outputTax" : [
+      "country": "GG",
+      "outputTax": [
         {
-          "outputTaxType" : 1,
-          "category" : "MWST",
-          "classification" : "1"
+          "outputTaxType": 1,
+          "category": "MWST",
+          "classification": "1"
         }
       ]
     },
     {
-      "country" : "CN",
-      "outputTax" : [
+      "country": "HK",
+      "outputTax": [
         {
-          "outputTaxType" : 1,
-          "category" : "MWST",
-          "classification" : "1"
+          "outputTaxType": 1,
+          "category": "MWST",
+          "classification": "0"
+        }
+      ]
+    },
+    {
+      "country": "IE",
+      "outputTax": [
+        {
+          "outputTaxType": 1,
+          "category": "MWST",
+          "classification": "1"
         }
       ],
-      "inputTaxIndicator" : "0"
+      "inputTaxIndicator": "1"
     },
     {
-      "country" : "CS",
-      "outputTax" : [
+      "country": "IN",
+      "outputTax": [
         {
-          "outputTaxType" : 1,
-          "category" : "MWST",
-          "classification" : "1"
-        }
-      ]
-    },
-    {
-      "country" : "CZ",
-      "outputTax" : [
-        {
-          "outputTaxType" : 1,
-          "category" : "MWST",
-          "classification" : "1"
-        }
-      ]
-    },
-    {
-      "country" : "DE",
-      "outputTax" : [
-        {
-          "outputTaxType" : 1,
-          "category" : "MWST",
-          "classification" : "1"
-        }
-      ]
-    },
-    {
-      "country" : "ES",
-      "outputTax" : [
-        {
-          "outputTaxType" : 1,
-          "category" : "MWST",
-          "classification" : "1"
-        }
-      ]
-    },
-    {
-      "country" : "FI",
-      "outputTax" : [
-        {
-          "outputTaxType" : 1,
-          "category" : "MWST",
-          "classification" : "1"
-        }
-      ]
-    },
-    {
-      "country" : "FR",
-      "outputTax" : [
-        {
-          "outputTaxType" : 1,
-          "category" : "MWST",
-          "classification" : "1"
-        }
-      ],
-      "inputTaxIndicator" : "1"
-    },
-    {
-      "country" : "GB",
-      "outputTax" : [
-        {
-          "outputTaxType" : 1,
-          "category" : "MWST",
-          "classification" : "1"
-        }
-      ],
-      "inputTaxIndicator" : "1"
-    },
-    {
-      "country" : "GG",
-      "outputTax" : [
-        {
-          "outputTaxType" : 1,
-          "category" : "MWST",
-          "classification" : "1"
-        }
-      ]
-    },
-    {
-      "country" : "GI",
-      "outputTax" : [
-        {
-          "outputTaxType" : 1,
-          "category" : "MWST",
-          "classification" : "1"
-        }
-      ]
-    },
-    {
-      "country" : "GR",
-      "outputTax" : [
-        {
-          "outputTaxType" : 1,
-          "category" : "MWST",
-          "classification" : "1"
-        }
-      ]
-    },
-    {
-      "country" : "HK",
-      "outputTax" : [
-        {
-          "outputTaxType" : 1,
-          "category" : "MWST",
-          "classification" : "1"
-        }
-      ],
-      "inputTaxIndicator" : "0"
-    },
-    {
-      "country" : "HR",
-      "outputTax" : [
-        {
-          "outputTaxType" : 1,
-          "category" : "MWST",
-          "classification" : "1"
-        }
-      ]
-    },
-    {
-      "country" : "HU",
-      "outputTax" : [
-        {
-          "outputTaxType" : 1,
-          "category" : "MWST",
-          "classification" : "1"
-        }
-      ]
-    },
-    {
-      "country" : "IE",
-      "outputTax" : [
-        {
-          "outputTaxType" : 1,
-          "category" : "MWST",
-          "classification" : "1"
-        }
-      ],
-      "inputTaxIndicator" : "1"
-    },
-    {
-      "country" : "IN",
-      "outputTax" : [
-        {
-          "outputTaxType" : 1,
-          "category" : "JTX1",
-          "classification" : "1"
+          "outputTaxType": 1,
+          "category": "JTX1",
+          "classification": "1"
         },
         {
-          "outputTaxType" : 2,
-          "category" : "JTX2",
-          "classification" : "1"
+          "outputTaxType": 2,
+          "category": "JTX2",
+          "classification": "1"
         },
         {
-          "outputTaxType" : 3,
-          "category" : "JTX3",
-          "classification" : "1"
+          "outputTaxType": 3,
+          "category": "JTX3",
+          "classification": "1"
         },
         {
-          "outputTaxType" : 4,
-          "category" : "JTX4",
-          "classification" : "1"
+          "outputTaxType": 4,
+          "category": "JTX4",
+          "classification": "1"
         }
       ]
     },
     {
-      "country" : "JE",
-      "outputTax" : [
+      "country": "JE",
+      "outputTax": [
         {
-          "outputTaxType" : 1,
-          "category" : "MWST",
-          "classification" : "1"
+          "outputTaxType": 1,
+          "category": "MWST",
+          "classification": "1"
         }
       ]
     },
     {
-      "country" : "LK",
-      "outputTax" : [
+      "country": "LK",
+      "outputTax": [
         {
-          "outputTaxType" : 1,
-          "category" : "MWST",
-          "classification" : "1"
-        }
-      ],
-      "inputTaxIndicator" : "0"
-    },
-    {
-      "country" : "LT",
-      "outputTax" : [
-        {
-          "outputTaxType" : 1,
-          "category" : "MWST",
-          "classification" : "1"
+          "outputTaxType": 1,
+          "category": "MWST",
+          "classification": "0"
         }
       ]
     },
     {
-      "country" : "LU",
-      "outputTax" : [
+      "country": "SG",
+      "outputTax": [
         {
-          "outputTaxType" : 1,
-          "category" : "MWST",
-          "classification" : "1"
+          "outputTaxType": 1,
+          "category": "MWST",
+          "classification": "0"
         }
       ]
     },
     {
-      "country" : "LV",
-      "outputTax" : [
+      "country": "TR",
+      "outputTax": [
         {
-          "outputTaxType" : 1,
-          "category" : "MWST",
-          "classification" : "1"
-        }
-      ]
-    },
-    {
-      "country" : "MY",
-      "outputTax" : [
-        {
-          "outputTaxType" : 1,
-          "category" : "MWST",
-          "classification" : "1"
-        }
-      ],
-      "inputTaxIndicator" : "0"
-    },
-    {
-      "country" : "NL",
-      "outputTax" : [
-        {
-          "outputTaxType" : 1,
-          "category" : "MWST",
-          "classification" : "1"
-        }
-      ],
-      "inputTaxIndicator" : "1"
-    },
-    {
-      "country" : "NO",
-      "outputTax" : [
-        {
-          "outputTaxType" : 1,
-          "category" : "MWST",
-          "classification" : "1"
-        }
-      ]
-    },
-    {
-      "country" : "PL",
-      "outputTax" : [
-        {
-          "outputTaxType" : 1,
-          "category" : "MWST",
-          "classification" : "1"
-        }
-      ]
-    },
-    {
-      "country" : "RO",
-      "outputTax" : [
-        {
-          "outputTaxType" : 1,
-          "category" : "MWST",
-          "classification" : "1"
-        }
-      ]
-    },
-    {
-      "country" : "SG",
-      "outputTax" : [
-        {
-          "outputTaxType" : 1,
-          "category" : "MWST",
-          "classification" : "1"
-        }
-      ],
-      "inputTaxIndicator" : "0"
-    },
-    {
-      "country" : "SI",
-      "outputTax" : [
-        {
-          "outputTaxType" : 1,
-          "category" : "MWST",
-          "classification" : "1"
-        }
-      ]
-    },
-    {
-      "country" : "SK",
-      "outputTax" : [
-        {
-          "outputTaxType" : 1,
-          "category" : "MWST",
-          "classification" : "1"
-        }
-      ]
-    },
-    {
-      "country" : "TR",
-      "outputTax" : [
-        {
-          "outputTaxType" : 1,
-          "category" : "MWST",
-          "classification" : "1"
-        }
-      ],
-      "inputTaxIndicator" : "0"
-    },
-    {
-      "country" : "VN",
-      "outputTax" : [
-        {
-          "outputTaxType" : 1,
-          "category" : "MWST",
-          "classification" : "1"
-        }
-      ]
-    },
-    {
-      "country" : "ZA",
-      "outputTax" : [
-        {
-          "outputTaxType" : 1,
-          "category" : "MWST",
-          "classification" : "1"
+          "outputTaxType": 1,
+          "category": "MWST",
+          "classification": "0"
         }
       ]
     }
   ],
-  "strokeDesc" : [
-    {
-      "language" : "EN",
-      "description" : "JAZZY STRIPE"
-    }
-  ],
-  "storeDisplaySales" : {},
-  "freshChilled" : {
-    "tillcard" : false,
-    "typeCode" : false
+  "groups": {
+    "hospOrderingGrpID": "000000060105750003"
   },
-  "suppliers" : [
+  "strokeDesc": [
     {
-      "supplierID" : "M02420",
-      "factories" : [
+      "language": "EN",
+      "description": "PANA PTX60 H/THEA"
+    }
+  ],
+  "storeDisplaySales": {
+    "displayMethod": "Unit",
+    "couponAccepted": true,
+    "serviceWarranty": true,
+    "hospStkMovementType": "Automatic"
+  },
+  "freshChilled": {
+    "tillcard": true,
+    "typeCode": true
+  },
+  "suspendedDate": "2016-09-27",
+  "customs": {
+    "commodityCode": "1904101000"
+  },
+  "suppliers": [
+    {
+      "supplierID": "M00188",
+      "factories": [
         {
-          "factoryID" : "1000009569",
-          "primaryFactory" : false
+          "factoryID": "M00188",
+          "primaryFactory": true
+        }
+      ]
+    },
+    {
+      "supplierID": "M09664",
+      "factories": [
+        {
+          "factoryID": "1000003478",
+          "primaryFactory": false
         }
       ]
     }
   ],
-  "pack" : [
-    {
-      "packID" : "000000022488071001DIS"
-    },
-    {
-      "packID" : "000000022488071001E01"
-    },
-    {
-      "packID" : "000000022488071001I01"
-    },
-    {
-      "packID" : "000000022488071001O01"
-    },
-    {
-      "packID" : "000000022488071001WEA"
-    }
-  ],
-  "properties" : {
-    "boxedHanging" : "Boxed",
-    "customMade" : false
+  "properties": {
+    "boxedHanging": "Boxed",
+    "customMade": false
   },
-  "hierarchies" : {
-    "product" : "G8-T3833C",
-    "merchandising" : "A21010201"
+  "hierarchies": {
+    "product": "G8-T0441V",
+    "merchandising": "A51020102"
   },
-  "productHierarchies" : [
+  "pack": [
     {
-      "nodeId" : "G8-T3833C",
-      "nodeDescription" : "JUMPER PER UNA",
-      "level" : "08"
+      "packID": "111111111100011111DIS"
     },
     {
-      "nodeId" : "G7-T38313",
-      "nodeDescription" : "PER UNA KNITWEAR",
-      "level" : "07"
-    },
-    {
-      "nodeId" : "G6-T3830",
-      "nodeDescription" : "BRANDED KNITWEAR",
-      "level" : "06"
-    },
-    {
-      "nodeId" : "G5-T38",
-      "nodeDescription" : "KNITWEAR",
-      "level" : "05"
-    },
-    {
-      "nodeId" : "G4-11",
-      "nodeDescription" : "Women#s Clothing",
-      "level" : "04"
-    },
-    {
-      "nodeId" : "G3-01",
-      "nodeDescription" : "WOMENSWEAR",
-      "level" : "03"
-    },
-    {
-      "nodeId" : "G2-GM",
-      "nodeDescription" : "GM",
-      "level" : "02"
-    },
-    {
-      "nodeId" : "MS",
-      "nodeDescription" : "Marks and Spencer",
-      "level" : "01"
+      "packID": "111111111100011111I01"
     }
   ]
 }
