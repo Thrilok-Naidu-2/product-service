@@ -27,11 +27,6 @@ public enum ProductCategory implements EnumCustomConvertable {
 		this.value = value;
 	}
 
-	static {
-		EnumMapping.CONSTANTS.put(ProductCategory.class,
-				stream(ProductCategory.values()).collect(toMap(ProductCategory::value, Function.identity())));
-	}
-
 	/**
 	 * Map the string values of ProductType types to the enum.
 	 *
