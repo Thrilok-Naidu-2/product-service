@@ -1,10 +1,5 @@
 package com.marksandspencer.extractor;
 
-import com.marksandspencer.domain.ChangeTypeEnums;
-import com.marksandspencer.domain.EventMetaData;
-import com.marksandspencer.eventhub.service.EventHubService;
-import com.marksandspencer.events.integrity.domain.EventHistory;
-import com.marksandspencer.events.integrity.service.EventIntegrityService;
 import com.marksandspencer.extractor.domain.event.EventEnums;
 import com.marksandspencer.extractor.domain.kafka.I0016Message;
 import com.marksandspencer.extractor.domain.persistence.Colour;
@@ -28,6 +23,11 @@ import com.marksandspencer.extractor.repository.ProductRepository;
 import com.marksandspencer.extractor.repository.referencedata.ColourRepository;
 import com.marksandspencer.extractor.repository.referencedata.PrimarySizeRepository;
 import com.marksandspencer.extractor.repository.referencedata.SecondarySizeRepository;
+import com.marksandspencer.kafkaeventhub.domain.enums.ChangeTypeEnums;
+import com.marksandspencer.kafkaeventhub.domain.event.EventMetaData;
+import com.marksandspencer.kafkaeventhub.domain.eventintegrity.EventHistory;
+import com.marksandspencer.kafkaeventhub.handler.KafkaEventHubService;
+import com.marksandspencer.kafkaeventhub.service.KafkaEventIntegrityService;
 import com.marksandspencer.utils.files.FileUtils;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeAll;
@@ -159,7 +159,7 @@ public class MessageProcessingAcceptanceTest {
 
     private static final EventHistory EVENT_HISTORY = EventHistoryFactory.buildEventHistory();
 
-    private static final String EVENT_HUB_EXCEPTION_MESSAGE = "Unexpected Exception thrown calling eventhub";
+    private static final String KAFKA_EVENT_HUB_EXCEPTION_MESSAGE = "Unexpected Exception thrown calling kafka eventhub";
 
     private static final String FILE_NAME_PRODUCT_EAN_ZF = "sample-product_ean_ZF.xml";
 
@@ -198,11 +198,11 @@ public class MessageProcessingAcceptanceTest {
     @Autowired
     SecondarySizeRepository secondarySizeRepository;
 
-    @MockBean(name = "eventHubService")
-    EventHubService eventHubService;
+    @MockBean(name = "kafkaEventHubService")
+    KafkaEventHubService kafkaEventHubService;
 
     @MockBean(name = "eventIntegrityService")
-    EventIntegrityService eventIntegrityService;
+    KafkaEventIntegrityService eventIntegrityService;
 
     @Autowired
     public EmbeddedKafkaBroker embeddedKafka;
@@ -411,9 +411,9 @@ public class MessageProcessingAcceptanceTest {
         assertNumberOfRepositoryUpdates(1);
         //TODO - assert that the eventhub has been called
         try {
-            verify(eventHubService).sendEvent(any(EventMetaData.class), eq(EventEnums.PRODUCT_C_AND_H.value()), eq(ChangeTypeEnums.UPDATE));
+            verify(kafkaEventHubService).sendEvent(any(EventMetaData.class), eq(EventEnums.PRODUCT_C_AND_H.value()), eq(ChangeTypeEnums.UPDATE));
         } catch (Exception e) {
-            fail(EVENT_HUB_EXCEPTION_MESSAGE);
+            fail(KAFKA_EVENT_HUB_EXCEPTION_MESSAGE);
         }
     }
 
@@ -426,9 +426,9 @@ public class MessageProcessingAcceptanceTest {
         processMessagesIntoProducts();
 
         try {
-            verify(eventHubService, never()).sendEvent(any(EventMetaData.class), any(), any());
+            verify(kafkaEventHubService, never()).sendEvent(any(EventMetaData.class), any(), any());
         } catch (Exception e) {
-            fail(EVENT_HUB_EXCEPTION_MESSAGE);
+            fail(KAFKA_EVENT_HUB_EXCEPTION_MESSAGE);
         }
     }
 
@@ -443,9 +443,9 @@ public class MessageProcessingAcceptanceTest {
         processMessagesIntoProducts();
 
         try {
-            verify(eventHubService).sendEvent(any(EventMetaData.class), eq(EventEnums.PRODUCT_UPC_DELETE_EVENT.value()), eq(ChangeTypeEnums.DELETE));
+            verify(kafkaEventHubService).sendEvent(any(EventMetaData.class), eq(EventEnums.PRODUCT_UPC_DELETE_EVENT.value()), eq(ChangeTypeEnums.DELETE));
         } catch (Exception e) {
-            fail(EVENT_HUB_EXCEPTION_MESSAGE);
+            fail(KAFKA_EVENT_HUB_EXCEPTION_MESSAGE);
         }
     }
 
@@ -459,9 +459,9 @@ public class MessageProcessingAcceptanceTest {
         processMessagesIntoProducts();
 
         try {
-            verify(eventHubService).sendEvent(any(EventMetaData.class), eq(EventEnums.PRODUCT_DELETE_EVENT.value()), eq(ChangeTypeEnums.DELETE));
+            verify(kafkaEventHubService).sendEvent(any(EventMetaData.class), eq(EventEnums.PRODUCT_DELETE_EVENT.value()), eq(ChangeTypeEnums.DELETE));
         } catch (Exception e) {
-            fail(EVENT_HUB_EXCEPTION_MESSAGE);
+            fail(KAFKA_EVENT_HUB_EXCEPTION_MESSAGE);
         }
     }
 
@@ -474,9 +474,9 @@ public class MessageProcessingAcceptanceTest {
         processMessagesIntoProducts();
 
         try {
-            verify(eventHubService).sendEvent(any(EventMetaData.class), eq(EventEnums.PRODUCT_DELETE_EVENT.value()), eq(ChangeTypeEnums.DELETE));
+            verify(kafkaEventHubService).sendEvent(any(EventMetaData.class), eq(EventEnums.PRODUCT_DELETE_EVENT.value()), eq(ChangeTypeEnums.DELETE));
         } catch (Exception e) {
-            fail(EVENT_HUB_EXCEPTION_MESSAGE);
+            fail(KAFKA_EVENT_HUB_EXCEPTION_MESSAGE);
         }
     }
 
@@ -490,9 +490,9 @@ public class MessageProcessingAcceptanceTest {
         processMessagesIntoProducts();
 
         try {
-            verify(eventHubService, never()).sendEvent(any(EventMetaData.class), any(), any());
+            verify(kafkaEventHubService, never()).sendEvent(any(EventMetaData.class), any(), any());
         } catch (Exception e) {
-            fail(EVENT_HUB_EXCEPTION_MESSAGE);
+            fail(KAFKA_EVENT_HUB_EXCEPTION_MESSAGE);
         }
     }
 

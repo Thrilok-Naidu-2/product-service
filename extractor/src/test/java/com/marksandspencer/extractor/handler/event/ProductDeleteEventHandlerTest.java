@@ -1,8 +1,8 @@
 package com.marksandspencer.extractor.handler.event;
 
-import com.marksandspencer.domain.EventMetaData;
 import com.marksandspencer.extractor.domain.persistence.Product;
 import com.marksandspencer.extractor.factory.ProductFactory;
+import com.marksandspencer.kafkaeventhub.domain.event.EventMetaData;
 import org.junit.Test;
 import org.springframework.test.util.ReflectionTestUtils;
 
@@ -70,7 +70,7 @@ public class ProductDeleteEventHandlerTest {
 
         assertTrue("Changed Attributes map should have one entry", eventMetaData.getChangedAttributes().size() == 1);
         assertTrue("Changed Attributes map should have UPC", eventMetaData.getChangedAttributes().get(UPC).equals(UPC_VALUE));
-        assertEquals(eventMetaData.getEventTrigger().getSourceTriggerID(), PRODUCT_UPDATED.getMessageId());
+        assertEquals(eventMetaData.getEventTrigger().getSourceTriggerId(), PRODUCT_UPDATED.getMessageId());
         assertEquals(eventMetaData.getEventTrigger().getTriggerTimestamp().toString(), PRODUCT_UPDATED.getLastUpdatedSource().toString());
     }
 

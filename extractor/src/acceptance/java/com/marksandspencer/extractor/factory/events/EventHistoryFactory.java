@@ -1,8 +1,8 @@
 package com.marksandspencer.extractor.factory.events;
 
-import com.marksandspencer.domain.ChangeTypeEnums;
-import com.marksandspencer.events.integrity.domain.ChangeEventSummary;
-import com.marksandspencer.events.integrity.domain.EventHistory;
+import com.marksandspencer.kafkaeventhub.domain.enums.ChangeTypeEnums;
+import com.marksandspencer.kafkaeventhub.domain.eventintegrity.ChangeEventSummary;
+import com.marksandspencer.kafkaeventhub.domain.eventintegrity.EventHistory;
 
 public class EventHistoryFactory {
 

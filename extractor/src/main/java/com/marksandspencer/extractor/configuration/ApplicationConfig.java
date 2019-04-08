@@ -1,12 +1,11 @@
 package com.marksandspencer.extractor.configuration;
 
-import com.marksandspencer.eventhub.service.EventHubService;
-import com.marksandspencer.events.integrity.service.EventIntegrityService;
 import com.marksandspencer.extractor.domain.kafka.I0016Message;
 import com.marksandspencer.extractor.domain.mq.I0022Message;
 import com.marksandspencer.extractor.utils.ProductEnumMapping;
 import com.marksandspencer.extractor.utils.SizeLookupKeyToStringConverter;
 import com.marksandspencer.extractor.utils.StringToSizeLookupKeyConverter;
+import com.marksandspencer.kafkaeventhub.service.KafkaEventIntegrityService;
 import com.marksandspencer.utils.enumconverters.EnumConverterFactory;
 import com.marksandspencer.utils.enumconverters.EnumToStringConverter;
 import com.marksandspencer.utils.json.util.ValidationJsonUtils;
@@ -41,7 +40,7 @@ import java.util.Arrays;
 @EnableCaching
 @Configuration
 @EnableMongoAuditing
-@ComponentScan(value = {"com.marksandspencer.utils", "com.marksandspencer.extractor" }, excludeFilters = @ComponentScan.Filter(type = FilterType.REGEX, pattern = "com.marksandspencer.utils.serverless.*"))
+@ComponentScan(value = {"com.marksandspencer.utils", "com.marksandspencer.extractor", "com.marksandspencer.kafkaeventhub" }, excludeFilters = @ComponentScan.Filter(type = FilterType.REGEX, pattern = "com.marksandspencer.utils.serverless.*"))
 public class ApplicationConfig implements WebMvcConfigurer {
 
 	private static final String APPLICATION_NAME = "product-service-extractor";
@@ -63,22 +62,16 @@ public class ApplicationConfig implements WebMvcConfigurer {
 	@Value("${spring.data.mongodb.productDeletedCollectionName}")
 	private String productDeletedCollectionName;
 
+	@Value("${spring.data.mongodb.kafkaEventHistoryCollectionName}")
+	private String kafkaEventHistoryCollectionName;
+
 	@Value("${security.azureConn:false}")
 	private boolean azureConn;
 
 	@Bean
-	public EventIntegrityService eventIntegrityService() {
-		return new EventIntegrityService();
+	public KafkaEventIntegrityService eventIntegrityService() {
+		return new KafkaEventIntegrityService();
 	}
-
-	@Bean
-	public EventHubService eventHubService(@Value("${eventhub.sasKey}") final String sasKey,
-										   @Value("${eventhub.sasKeyName}") final String sasKeyName,
-										   @Value("${eventhub.nameSpaceName}") final String nameSpaceName,
-										   @Value("${eventhub.eventHubName}") final String eventHubName) {
-		return new EventHubService(sasKey, sasKeyName, nameSpaceName, eventHubName, null);
-	}
-
 
 	@Bean
 	@Profile("!test")
@@ -105,22 +98,6 @@ public class ApplicationConfig implements WebMvcConfigurer {
 				.sslEnabled(azureConn)
 				.applicationName(APPLICATION_NAME_TEST)
 				.maxConnectionIdleTime(maxConnectionIdleTimeInMs).build();
-	}
-
-	public String getCollectionName() {
-		return collectionName;
-	}
-
-	public void setCollectionName(final String collectionName) {
-		this.collectionName = collectionName;
-	}
-
-	public String getProductDeletedCollectionName() {
-		return productDeletedCollectionName;
-	}
-
-	public void setProductDeletedCollectionName(String productDeletedCollectionName) {
-		this.productDeletedCollectionName = productDeletedCollectionName;
 	}
 
 	@Bean
@@ -164,5 +141,27 @@ public class ApplicationConfig implements WebMvcConfigurer {
 		return mongoTemplate;
 	}
 
+	public String getCollectionName() {
+		return collectionName;
+	}
 
+	public void setCollectionName(final String collectionName) {
+		this.collectionName = collectionName;
+	}
+
+	public String getProductDeletedCollectionName() {
+		return productDeletedCollectionName;
+	}
+
+	public void setProductDeletedCollectionName(String productDeletedCollectionName) {
+		this.productDeletedCollectionName = productDeletedCollectionName;
+	}
+
+	public String getKafkaEventHistoryCollectionName() {
+		return kafkaEventHistoryCollectionName;
+	}
+
+	public void setKafkaEventHistoryCollectionName(String kafkaEventHistoryCollectionName) {
+		this.kafkaEventHistoryCollectionName = kafkaEventHistoryCollectionName;
+	}
 }
