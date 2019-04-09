@@ -10,6 +10,7 @@ import com.marksandspencer.extractor.factory.ProductFactory;
 import com.marksandspencer.extractor.repository.ProductRepository;
 import org.junit.After;
 import org.junit.Before;
+import org.junit.BeforeClass;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -120,6 +121,12 @@ public class ProductPrimarySizesBulkUpdaterTest {
 
 	@Autowired
 	public EmbeddedKafkaBroker embeddedKafka;
+
+	@BeforeClass
+	public static void setUpBeforeClass() {
+		System.setProperty("appender", "logstashConsoleAppender");
+		System.setProperty("elasticSearchUrl", "");
+	}
 
 	@Before
 	public void setUp() {

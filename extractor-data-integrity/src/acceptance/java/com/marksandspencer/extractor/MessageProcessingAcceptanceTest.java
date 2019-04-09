@@ -6,6 +6,7 @@ import com.marksandspencer.extractor.parser.KafkaMessageParser;
 import com.marksandspencer.extractor.repository.DataIntegrityRepository;
 import com.marksandspencer.utils.files.FileUtils;
 import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -80,6 +81,12 @@ public class MessageProcessingAcceptanceTest {
 		return new KafkaTemplate<>(pf);
 	}
 
+	@BeforeAll
+	public static void setUpBeforeClass() {
+		System.setProperty("appender", "logstashConsoleAppender");
+		System.setProperty("elasticSearchUrl", "");
+	}
+
 	@BeforeEach
 	public void setUp() {
 		this.template = buildKafkaTemplate();
@@ -106,6 +113,7 @@ public class MessageProcessingAcceptanceTest {
 		assertProductData();
 	}
 
+
 	@Test
 	public void shouldNotAddDataIntegrityResultsForLocationFromKafkaMessage() throws InterruptedException {
 		addMessageToKafkaFromFile(FILE_NAME_LOCATION);
@@ -117,6 +125,7 @@ public class MessageProcessingAcceptanceTest {
 		assertLocationData();
 	}
 
+
 	@Test
 	public void shouldNotAddDataIntegrityResultsForMessageWithoutMdInterfaceFromKafkaMessage() throws InterruptedException {
 		addMessageToKafkaFromFile(FILE_NAME_PRODUCT_MD_INTERFACE_MISSING);
@@ -125,6 +134,7 @@ public class MessageProcessingAcceptanceTest {
 
 		assertNumberOfRepositoryEntries(0);
 	}
+
 
 	@Test
 	public void shouldNotAddDataIntegrityResultsForMessageWithDateRangeExceedsMaximumFromKafkaMessage() throws InterruptedException {
@@ -158,6 +168,7 @@ public class MessageProcessingAcceptanceTest {
 		assertEquals(0, dataIntegrityResults.size());
 	}
 
+
 	private void assertNumberOfRepositoryEntries(final int expectedEntries) throws InterruptedException {
 		assertThat(dataIntegrityResults.size()).isEqualTo(expectedEntries);
 	}
@@ -167,14 +178,17 @@ public class MessageProcessingAcceptanceTest {
 		putMessageOnKafka(fileContents);
 	}
 
+
 	private void putMessageOnKafka(final String message) throws InterruptedException {
 		template.send(topic, message);
 		productExtractor.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
 		productExtractor.resetLatch();
 	}
 
+
 	private Set<String> getUniqueSourceTransactionIdsFromMessages() {
 		final List<DataIntegrityResult> results = dataIntegrityRepository.findAll();
 		return results.stream().map(result -> result.getSourceTransactionId()).collect(Collectors.toSet());
 	}
+
 }

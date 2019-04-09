@@ -1,14 +1,14 @@
 package com.marksandspencer.extractor.handler.event;
 
-import com.marksandspencer.domain.ChangeTypeEnums;
-import com.marksandspencer.domain.EventMetaData;
-import com.marksandspencer.domain.EventTrigger;
-import com.marksandspencer.eventhub.service.EventHubService;
-import com.marksandspencer.events.integrity.domain.EventHistory;
-import com.marksandspencer.events.integrity.service.EventIntegrityService;
 import com.marksandspencer.extractor.domain.event.EventEnums;
 import com.marksandspencer.extractor.domain.persistence.Product;
 import com.marksandspencer.extractor.domain.persistence.ProductEnums;
+import com.marksandspencer.kafkaeventhub.domain.enums.ChangeTypeEnums;
+import com.marksandspencer.kafkaeventhub.domain.event.EventMetaData;
+import com.marksandspencer.kafkaeventhub.domain.event.EventTrigger;
+import com.marksandspencer.kafkaeventhub.domain.eventintegrity.EventHistory;
+import com.marksandspencer.kafkaeventhub.handler.KafkaEventHubService;
+import com.marksandspencer.kafkaeventhub.service.KafkaEventIntegrityService;
 import org.javers.core.Javers;
 import org.javers.core.JaversBuilder;
 import org.javers.core.diff.Change;
@@ -46,23 +46,23 @@ public class ProductUpdateEventHandler {
     private static final List<String> EVENT_CHANGE_ATTRIBUTES = Arrays.asList(STATUS, PRODUCT_CATEGORY);   //TODO move to feature Toggle
 
 
-    @Value("${eventhub.sendEvents}")
+    @Value("${kafkaeventhub.sendEvents}")
     private boolean sendEvents;
 
-    @Value("${eventhub.statusChangeUpdateEvents}")
+    @Value("${kafkaeventhub.statusChangeUpdateEvents}")
     private boolean sendStatusChangeEvents;
 
-    @Value("${eventhub.attributeChangeUpdateEvents}")
+    @Value("${kafkaeventhub.attributeChangeUpdateEvents}")
     private boolean sendAttributeChangeEvents;
 
     @Value("${kafka.handler.baseProductUrl}")
     private String baseUrl;
 
     @Autowired
-    private EventIntegrityService eventIntegrityService;
+    private KafkaEventIntegrityService eventIntegrityService;
 
     @Autowired
-    private EventHubService eventHubService;
+    private KafkaEventHubService kafkaEventHubService;
 
     public void process(final Product product, final Product existingProduct) {
         if (sendStatusChangeEvents || sendAttributeChangeEvents) {
@@ -93,12 +93,12 @@ public class ProductUpdateEventHandler {
     public EventMetaData buildUpdateEvent(Product product, Map changedAttributes) {
 
 
-        //TODO - if changed attributes then create the ProductUpdateEvent - which now must become a more generic EventMetaData object from eventhub-framework
+        //TODO - if changed attributes then create the ProductUpdateEvent - which now must become a more generic EventMetaData object from kafka-eventhub-framework
 
         EventMetaData eventMetaData = new EventMetaData();
 
         EventTrigger eventTrigger = new EventTrigger();
-        eventTrigger.setSourceTriggerID(product.getMessageId());
+        eventTrigger.setSourceTriggerId(product.getMessageId());
         eventTrigger.setTrigger(PRODUCT_UPDATE_TRIGGER);
         eventTrigger.setTriggerTimestamp(String.valueOf(product.getLastUpdatedSource()));
         eventTrigger.setMessageOffset(Integer.parseInt(product.getOffset()));
@@ -133,7 +133,7 @@ public class ProductUpdateEventHandler {
     private void emitEventIfMostRecent(final EventMetaData eventMetaData, final String eventType, final ChangeTypeEnums changeType) throws Exception {
         final EventHistory eventTypeHistory = eventIntegrityService.getEventHistory(eventType);
         if (eventIntegrityService.isEventToSend(eventMetaData, changeType, eventTypeHistory)) {
-            eventHubService.sendEvent(eventMetaData, eventType, changeType);
+            kafkaEventHubService.sendEvent(eventMetaData, eventType, changeType);
             eventIntegrityService.updateEventHistory(eventMetaData, eventType, eventTypeHistory, changeType);
         } else {
             logger.info("Not sending event as it is a duplicate");
@@ -161,11 +161,11 @@ public class ProductUpdateEventHandler {
     }
 
 
-    public void setEventHubService(EventHubService eventHubService) {
-        this.eventHubService = eventHubService;
+    public void setKafkaEventHubService(KafkaEventHubService kafkaEventHubService) {
+        this.kafkaEventHubService = kafkaEventHubService;
     }
 
-    public void setEventIntegrityService(final EventIntegrityService eventIntegrityService) {
+    public void setEventIntegrityService(KafkaEventIntegrityService eventIntegrityService) {
         this.eventIntegrityService = eventIntegrityService;
     }
 }

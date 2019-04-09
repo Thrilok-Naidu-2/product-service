@@ -25,6 +25,7 @@ dependencies {
     compile "org.springframework.kafka:spring-kafka:2.2.0.RELEASE"
     compile "com.marksandspencer:common-utils:1.0.61"
     compile 'com.googlecode.json-simple:json-simple:1.1.1'
+    compile group: 'com.internetitem', name: 'logback-elasticsearch-appender', version: '1.6'
 
     testCompile "de.flapdoodle.embed:de.flapdoodle.embed.mongo:2.1.1"
 

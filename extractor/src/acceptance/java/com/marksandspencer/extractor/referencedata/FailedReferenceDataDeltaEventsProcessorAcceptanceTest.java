@@ -4,6 +4,7 @@ import com.marksandspencer.extractor.domain.event.ReferenceDataDeltaEvent;
 import com.marksandspencer.extractor.repository.referencedata.event.FailedReferenceDataDeltaEventRepository;
 import com.marksandspencer.extractor.scheduler.FailedEventReprocessor;
 import org.apache.kafka.clients.consumer.ConsumerRecord;
+import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -62,6 +63,11 @@ public class FailedReferenceDataDeltaEventsProcessorAcceptanceTest {
     @Autowired
     private FailedReferenceDataDeltaEventRepository failedReferenceDataDeltaEventRepository;
 
+    @BeforeAll
+    public static void setUpBeforeClass() {
+        System.setProperty("appender", "logstashConsoleAppender");
+        System.setProperty("elasticSearchUrl", "");
+    }
 
     @BeforeEach
     public void buildTestFixure() {

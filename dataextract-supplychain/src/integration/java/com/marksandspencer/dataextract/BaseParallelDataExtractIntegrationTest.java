@@ -1,6 +1,5 @@
 package com.marksandspencer.dataextract;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
 import com.marksandspencer.dataextract.configuration.UserConfig;
 import com.marksandspencer.dataextract.domain.DataExtractStatus;
 import com.marksandspencer.dataextract.helper.ParallelDataExtractUtils;

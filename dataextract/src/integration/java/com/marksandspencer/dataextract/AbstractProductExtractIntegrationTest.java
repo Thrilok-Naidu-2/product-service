@@ -8,6 +8,7 @@ import com.marksandspencer.dataextract.configuration.ProductConfig;
 import com.marksandspencer.dataextract.configuration.UserConfig;
 import com.marksandspencer.dataextract.domain.Product;
 import com.marksandspencer.dataextract.domain.ProductEnums;
+import com.marksandspencer.dataextract.domain.Version;
 import com.marksandspencer.dataextract.domain.status.DataExtractStatus;
 import com.marksandspencer.dataextract.domain.status.ExtractStatus;
 import com.marksandspencer.dataextract.repository.DataExtractStatusRepository;
@@ -22,6 +23,7 @@ import io.restassured.response.ValidatableResponse;
 import org.json.JSONException;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.TestInstance;
@@ -42,10 +44,14 @@ import java.io.InputStreamReader;
 import java.io.UnsupportedEncodingException;
 import java.net.URLDecoder;
 import java.time.Instant;
+import java.time.LocalDate;
+import java.time.Month;
 import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
+import java.util.SimpleTimeZone;
+import java.util.TimeZone;
 import java.util.zip.GZIPInputStream;
 
 import static com.marksandspencer.dataextract.domain.ProductEnums.AssortmentListType.C_AND_H;
@@ -126,6 +132,13 @@ public abstract class AbstractProductExtractIntegrationTest {
 
     private static final String zippedBlobName = "product.json.gz";
 
+    private static final LocalDate REPSTART_DATE = LocalDate.of(2014, Month.SEPTEMBER, 27);
+
+    private static final LocalDate REPSTART_DATE1 = LocalDate.of(2013, Month.SEPTEMBER, 27);
+
+
+    private static final LocalDate REPEND_DATE = LocalDate.of(9999, Month.DECEMBER, 31);
+
     @LocalServerPort
     protected int port;
 
@@ -160,6 +173,11 @@ public abstract class AbstractProductExtractIntegrationTest {
     protected  CommonProcessingConfig processingConfig;
 
     protected abstract Collection<Product> getExpectedProducts();
+
+    @BeforeAll
+    public void testSetup() {
+        TimeZone.setDefault(SimpleTimeZone.getTimeZone("UTC"));
+    }
 
     @BeforeEach
     public void setup() {
@@ -376,6 +394,7 @@ public abstract class AbstractProductExtractIntegrationTest {
         setConsumerInformationNumberOfServing(foodProducts.get(0));
         setConsumerInformationNumberOfServing(candhProducts.get(0));
         setConsumerInformationNumberOfServing(outletProducts.get(0));
+        setVersion(foodProducts.get(0));
     }
 
     private void createTestProducts(ProductEnums.AssortmentListType type, int number, String idBase, Collection<Product> testProducts) {
@@ -404,6 +423,129 @@ public abstract class AbstractProductExtractIntegrationTest {
             productRepository.save(testProduct);
         }
     }
+
+    private void setVersion(Product testProduct) {
+        if ( testProduct.getVersion() != null ) {
+
+            List<Version> versions = new ArrayList<>();
+
+            Version version1 = new Version();
+            version1.setVersion(0);
+            version1.setDepth("Depth");
+            version1.setHeight("Height");
+            version1.setUnitsOfDimension("cm");
+            version1.setVolume("Volume");
+            version1.setUnitsOfVolume("ml");
+            version1.setGrossWeight("GrossWeight");
+            version1.setWidth("125.000");
+            version1.setUnitsOfWeight("GRM");
+            Version.ComparativePricing comparativePricing1 = new Version.ComparativePricing();
+            comparativePricing1.setUnitsOfComparison("MMQ");
+            comparativePricing1.setValue(Double.valueOf(33));
+            version1.setComparativePricing(comparativePricing1);
+
+            List<String> shortCodes1 = asList("12345", "67890");
+            List<String> ean81 = asList("12345678");
+            List<String> ean131 = asList("0123456701234");
+            List<String> upc1 = asList("01234567");
+            List<String> upcA1 = asList("182289010021");
+
+
+            Version.Barcodes barcode1 = new Version.Barcodes();
+            barcode1.setEan8(ean81);
+            barcode1.setUpc(upc1);
+            barcode1.setEan13(ean131);
+            barcode1.setShortCode(shortCodes1);
+            barcode1.setUpcA(upcA1);
+
+            version1.setBarcodes(barcode1);
+            version1.setDrainedWeight(33);
+            version1.setUnitNetWeight(55);
+
+            Version version2 = new Version();
+            version2.setVersion(0);
+            version2.setDepth("Depth");
+            version2.setHeight("Height");
+            version2.setUnitsOfDimension("cm");
+            version2.setVolume("Volume");
+            version2.setUnitsOfVolume("ml");
+            version2.setGrossWeight("GrossWeight");
+            version2.setWidth("125.000");
+            version2.setUnitsOfWeight("GRM");
+            Version.ComparativePricing comparativePricing2 = new Version.ComparativePricing();
+            comparativePricing2.setUnitsOfComparison("MMQ");
+            comparativePricing2.setValue(Double.valueOf(33));
+            version2.setComparativePricing(comparativePricing2);
+
+            List<String> shortCodes2 = asList("12345", "67890");
+            List<String> ean82 = asList("12345678");
+            List<String> ean132 = asList("0123456701234");
+            List<String> upc2 = asList("01234567");
+            List<String> upcA2 = asList("182289010021");
+
+
+            Version.Barcodes barcode2 = new Version.Barcodes();
+            barcode2.setEan8(ean82);
+            barcode2.setUpc(upc2);
+            barcode2.setEan13(ean132);
+            barcode2.setShortCode(shortCodes2);
+            barcode2.setUpcA(upcA2);
+
+            version2.setBarcodes(barcode2);
+            version2.setDrainedWeight(33);
+            version2.setUnitNetWeight(55);
+
+            Version version3 = new Version();
+            version3.setVersion(0);
+            version3.setDepth("Depth");
+            version3.setHeight("Height");
+            version3.setUnitsOfDimension("cm");
+            version3.setVolume("Volume");
+            version3.setUnitsOfVolume("ml");
+            version3.setGrossWeight("GrossWeight");
+            version3.setWidth("125.000");
+            version3.setUnitsOfWeight("GRM");
+            Version.ComparativePricing comparativePricing3 = new Version.ComparativePricing();
+            comparativePricing3.setUnitsOfComparison("MMQ");
+            comparativePricing3.setValue(Double.valueOf(33));
+            version3.setComparativePricing(comparativePricing2);
+
+            List<String> shortCodes3 = asList("12345", "67890");
+            List<String> ean823 = asList("12345678");
+            List<String> ean133 = asList("0123456701234");
+            List<String> upc3 = asList("01234567");
+            List<String> upcA3 = asList("182289010021");
+
+
+            Version.Barcodes barcode3 = new Version.Barcodes();
+            barcode3.setEan8(ean823);
+            barcode3.setUpc(upc3);
+            barcode3.setEan13(ean133);
+            barcode3.setShortCode(shortCodes3);
+            barcode3.setUpcA(upcA3);
+
+            version3.setBarcodes(barcode3);
+            version3.setDrainedWeight(33);
+            version3.setUnitNetWeight(55);
+
+            versions.add(version1);
+            versions.add(version2);
+            versions.add(version3);
+            testProduct.setVersion(versions);
+            testProduct.getVersion().get(0).setVersion(0);
+            testProduct.getVersion().get(0).setRepEndDate(REPEND_DATE);
+            testProduct.getVersion().get(0).setRepStartDate(REPSTART_DATE);
+            testProduct.getVersion().get(1).setVersion(20140927);
+            testProduct.getVersion().get(1).setRepEndDate(REPEND_DATE);
+            testProduct.getVersion().get(1).setRepStartDate(REPSTART_DATE);
+            testProduct.getVersion().get(2).setVersion(20130927);
+            testProduct.getVersion().get(2).setRepEndDate(REPEND_DATE);
+            testProduct.getVersion().get(2).setRepStartDate(REPSTART_DATE1);
+
+            productRepository.save(testProduct);
+        }
+    }
+
 
     private void deleteTestProducts() {
         productRepository.deleteAll(foodProducts);

@@ -1,5 +1,6 @@
 package com.marksandspencer.product;
 
+import com.marksandspencer.product.configuration.ProductConfig;
 import com.marksandspencer.product.configuration.UserConfig;
 import com.marksandspencer.product.factory.ProductFactory;
 import com.marksandspencer.product.service.ProductService;
@@ -10,13 +11,16 @@ import io.restassured.RestAssured;
 import io.restassured.config.RestAssuredConfig;
 import io.restassured.config.SSLConfig;
 import io.restassured.http.ContentType;
+import io.restassured.response.Response;
 import org.apache.http.HttpStatus;
+import org.json.JSONException;
+import org.junit.Assert;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.TestInstance;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.web.server.LocalServerPort;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.mock.mockito.MockBean;
 import org.springframework.data.domain.Pageable;
@@ -24,9 +28,11 @@ import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
 import org.springframework.web.context.request.async.AsyncRequestTimeoutException;
+import org.apache.commons.lang3.StringUtils;
 
 import java.util.Arrays;
 import java.util.List;
+import java.util.UUID;
 
 import static io.restassured.RestAssured.basic;
 import static io.restassured.RestAssured.given;
@@ -49,12 +55,14 @@ import static org.springframework.boot.test.context.SpringBootTest.WebEnvironmen
 @ExtendWith(SpringExtension.class)
 @SpringBootTest(webEnvironment = RANDOM_PORT)
 @ActiveProfiles("test")
-@TestInstance(TestInstance.Lifecycle.PER_CLASS)
 @DirtiesContext
 public class AcceptanceTest {
 
 	@LocalServerPort
 	private int port;
+
+	@Autowired
+	private ProductConfig productConfig;
 
 	private String baseUrl = "http://localhost:";
 
@@ -98,8 +106,15 @@ public class AcceptanceTest {
 
 	private static final String[] SCHEMA_EXTENSIONS = {"schema.json"};
 
+	private static final String PATH = "/api/products/";
+
+	private static final String PRODUCTS_LISTING_PATH = "v1/listing";
+
 	@Autowired
 	private UserConfig userConfig;
+
+	@Value("${product.uuid.key:x-transaction-id}")
+	private String appUuidKey;
 
 	/**
 	 * Pre-test method to prepare the database for the tests.
@@ -213,5 +228,40 @@ public class AcceptanceTest {
 		validationResults.forEach(validationResult -> System.out.println(validationResult));
 		assertTrue(validationResults.isEmpty());
 	}
+
+	@Test
+	public void shouldReturnTransactionIdAddedToHeaderInResponseHeader() throws JSONException {
+
+		String uuid = getRandomUuid();
+		Response actualListingResponse = given()
+				.header(appUuidKey, uuid)
+				.contentType(ContentType.JSON)
+				.when()
+				.get(getProductListingPath())
+				.then().extract().response();
+
+		Assert.assertTrue(StringUtils.equals(actualListingResponse.getHeader(appUuidKey), uuid));
+	}
+
+	@Test
+	public void shouldReturnTransactionIdInResponseHeader() throws JSONException {
+
+		Response listingResponse = given()
+				.contentType(ContentType.JSON)
+				.when()
+				.get(getProductListingPath())
+				.then().extract().response();
+
+		Assert.assertTrue(StringUtils.isNotBlank(listingResponse.getHeader(appUuidKey)));
+	}
+
+	private static String getRandomUuid() {
+		return UUID.randomUUID().toString().toUpperCase().replace("-", "");
+	}
+
+	private String getProductListingPath() {
+		return productConfig.getEndpoint() + ":" + port + PATH + PRODUCTS_LISTING_PATH;
+	}
+
 
 }

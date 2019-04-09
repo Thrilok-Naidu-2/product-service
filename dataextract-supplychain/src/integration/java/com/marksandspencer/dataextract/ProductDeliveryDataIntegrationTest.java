@@ -1,7 +1,6 @@
 package com.marksandspencer.dataextract;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.marksandspencer.dataextract.domain.Product;
 import com.marksandspencer.dataextract.domain.ProductWithDeliveryData;
 import com.marksandspencer.dataextract.repository.ProductDeliveryDataRepository;
 import com.marksandspencer.dataextract.testutils.DeliveryFactory;
@@ -18,7 +17,6 @@ import java.util.List;
 
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.greaterThanOrEqualTo;
-import static org.junit.jupiter.api.Assertions.assertTrue;
 
 public class ProductDeliveryDataIntegrationTest extends BaseParallelDataExtractIntegrationTest {
 

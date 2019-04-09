@@ -22,6 +22,7 @@ import io.restassured.response.Response;
 import io.restassured.response.ValidatableResponse;
 import org.apache.commons.collections.CollectionUtils;
 import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.TestInstance;
@@ -49,6 +50,8 @@ import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.SimpleTimeZone;
+import java.util.TimeZone;
 import java.util.zip.GZIPInputStream;
 
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.COMPLETED;
@@ -140,6 +143,11 @@ import static org.springframework.test.util.AssertionErrors.fail;
     private int daysToMinus;
 
     private Map<String, Instant> productDeletedMap;
+
+    @BeforeAll
+    public void testSetup() {
+        TimeZone.setDefault(SimpleTimeZone.getTimeZone("UTC"));
+    }
 
     @BeforeEach
     public void setup() {

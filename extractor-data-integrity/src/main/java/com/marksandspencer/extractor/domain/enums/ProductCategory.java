@@ -8,11 +8,6 @@ import com.marksandspencer.utils.enumconverters.EnumCustomConvertable;
 import com.marksandspencer.utils.enumconverters.EnumMapping;
 import com.marksandspencer.utils.logging.LoggingConstants;
 
-import java.util.function.Function;
-
-import static java.util.Arrays.stream;
-import static java.util.stream.Collectors.toMap;
-
 @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
 public enum ProductCategory implements EnumCustomConvertable {
 	SINGLE_ART("SingleArticle"),
@@ -25,11 +20,6 @@ public enum ProductCategory implements EnumCustomConvertable {
 
 	ProductCategory(final String value) {
 		this.value = value;
-	}
-
-	static {
-		EnumMapping.CONSTANTS.put(ProductCategory.class,
-				stream(ProductCategory.values()).collect(toMap(ProductCategory::value, Function.identity())));
 	}
 
 	/**

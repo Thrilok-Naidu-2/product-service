@@ -32,13 +32,14 @@ dependencies {
     compile "org.javers:javers-core:5.0.0-RC1"
     compile "net.logstash.logback:logstash-logback-encoder:4.8"
     compile "ch.qos.logback:logback-access:1.2.1"
-    compile "com.marksandspencer:eventhub-framework:1.0"
-    compile "com.marksandspencer:event-integrity-service:1.1"
+    compile "com.marksandspencer:kafka-eventhub-framework:1.0.5"
+    compile "org.javers:javers-core:3.1.0"
     compile "com.thoughtworks.xstream:xstream:1.4.11.1"
     compile "org.springframework.kafka:spring-kafka:2.2.0.RELEASE"
     compile "org.springframework.kafka:spring-kafka-test:2.2.0.RELEASE"
     compile group: 'com.marksandspencer', name: 'common-utils', version: '1.0.63'
-    
+    compile group: 'com.internetitem', name: 'logback-elasticsearch-appender', version: '1.6'
+
     compile "javax.jms:javax.jms-api:2.0.1"
     compile "javax.jms:jms-api:1.1-rev-1"
     compile "com.ibm:com.ibm.mqjms"

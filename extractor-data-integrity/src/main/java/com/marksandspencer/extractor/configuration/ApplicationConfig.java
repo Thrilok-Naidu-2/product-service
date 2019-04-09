@@ -1,6 +1,7 @@
 package com.marksandspencer.extractor.configuration;
 
 import com.marksandspencer.extractor.domain.kafka.I0882Message;
+import com.marksandspencer.extractor.utils.ProductEnumMapping;
 import com.marksandspencer.utils.enumconverters.EnumConverterFactory;
 import com.marksandspencer.utils.enumconverters.EnumToStringConverter;
 import com.marksandspencer.utils.json.util.ValidationJsonUtils;
@@ -97,7 +98,10 @@ public class ApplicationConfig implements WebMvcConfigurer {
 	@Bean
 	public MongoTemplate mongoTemplate(MongoDbFactory mongoDbFactory, MongoMappingContext context,
 									   EnumToStringConverter enumToStringConverter,
-									   EnumConverterFactory converterFactory) {
+									   EnumConverterFactory converterFactory,
+									   ProductEnumMapping enumMap) {
+
+		enumMap.initializeEnumValues();
 
 		MappingMongoConverter mappingMongoConverter = new MappingMongoConverter(new DefaultDbRefResolver(mongoDbFactory), context);
 
