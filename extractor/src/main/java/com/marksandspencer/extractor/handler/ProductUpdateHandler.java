@@ -24,7 +24,7 @@ public class ProductUpdateHandler {
 
 	private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
-	@Value("${eventhub.sendEvents}")
+	@Value("${kafkaeventhub.sendEvents}")
 	private boolean sendEvents;
 
 	@Autowired

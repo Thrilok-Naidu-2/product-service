@@ -1,10 +1,5 @@
 package com.marksandspencer.extractor.handler;
 
-import com.marksandspencer.domain.ChangeTypeEnums;
-import com.marksandspencer.domain.EventMetaData;
-import com.marksandspencer.eventhub.service.EventHubService;
-import com.marksandspencer.events.integrity.domain.EventHistory;
-import com.marksandspencer.events.integrity.service.EventIntegrityService;
 import com.marksandspencer.extractor.domain.event.EventEnums;
 import com.marksandspencer.extractor.domain.kafka.I0016Message;
 import com.marksandspencer.extractor.domain.persistence.Product;
@@ -15,6 +10,11 @@ import com.marksandspencer.extractor.handler.event.ProductDeleteEventHandler;
 import com.marksandspencer.extractor.parser.I0016DeletionParser;
 import com.marksandspencer.extractor.repository.ProductDeletedRepository;
 import com.marksandspencer.extractor.repository.ProductRepository;
+import com.marksandspencer.kafkaeventhub.domain.enums.ChangeTypeEnums;
+import com.marksandspencer.kafkaeventhub.domain.event.EventMetaData;
+import com.marksandspencer.kafkaeventhub.domain.eventintegrity.EventHistory;
+import com.marksandspencer.kafkaeventhub.handler.KafkaEventHubService;
+import com.marksandspencer.kafkaeventhub.service.KafkaEventIntegrityService;
 import org.junit.Before;
 import org.junit.Test;
 
@@ -48,9 +48,9 @@ public class ProductDeleteHandlerTest {
 
 	private final I0016DeletionParser i0016DeletionParser = mock(I0016DeletionParser.class);
 
-	private final EventHubService eventHubService = mock(EventHubService.class);
+	private final KafkaEventHubService kafkaEventHubService = mock(KafkaEventHubService.class);
 
-	private final EventIntegrityService eventIntegrityService = mock(EventIntegrityService.class);
+	private final KafkaEventIntegrityService eventIntegrityService = mock(KafkaEventIntegrityService.class);
 
 	private final ProductDeletionHandler productDeletionHandler = new ProductDeletionHandler();
 
@@ -68,7 +68,7 @@ public class ProductDeleteHandlerTest {
 		productDeletionHandler.setProductDeletedRepository(productDeletedRepository);
 		productDeletionHandler.setProductDeleteEventHandler(productDeleteEventHandler);
 		productDeletionHandler.setI0016DeletionParser(i0016DeletionParser);
-		productDeleteEventHandler.setEventHubService(eventHubService);
+		productDeleteEventHandler.setKafkaEventHubService(kafkaEventHubService);
 		productDeleteEventHandler.setEventIntegrityService(eventIntegrityService);
 		setField(productDeletionHandler, SEND_EVENTS_FLAG, true);
 		setField(productDeleteEventHandler, SEND_DELETE_EVENTS, true);
@@ -85,10 +85,10 @@ public class ProductDeleteHandlerTest {
 
 		productDeletionHandler.processMessage(new I0016Message());
 
-		verify(eventHubService, times(1)).sendEvent(any(EventMetaData.class), eq(EventEnums.PRODUCT_DELETE_EVENT.value()), eq(ChangeTypeEnums.DELETE));
+		verify(kafkaEventHubService, times(1)).sendEvent(any(EventMetaData.class), eq(EventEnums.PRODUCT_DELETE_EVENT.value()), eq(ChangeTypeEnums.DELETE));
 		verify(productRepository, times(1)).findByProductId(PRODUCT.getProductId());
 		verify(productDeletedRepository, times(1)).save(any(ProductDeleted.class));
-		verify(productRepository, times(1)).delete(PRODUCT.getProductId());
+		verify(productRepository, times(1)).deleteById(PRODUCT.getProductId());
 	}
 
 	@Test
@@ -101,7 +101,7 @@ public class ProductDeleteHandlerTest {
 
 		productDeletionHandler.processMessage(new I0016Message());
 
-		verify(eventHubService, never()).sendEvent(any(EventMetaData.class), eq(EventEnums.PRODUCT_DELETE_EVENT.value()), eq(ChangeTypeEnums.DELETE));
+		verify(kafkaEventHubService, never()).sendEvent(any(EventMetaData.class), eq(EventEnums.PRODUCT_DELETE_EVENT.value()), eq(ChangeTypeEnums.DELETE));
 	}
 
 	@Test
@@ -114,10 +114,10 @@ public class ProductDeleteHandlerTest {
 
 		productDeletionHandler.processMessage(new I0016Message());
 
-		verify(eventHubService, times(1)).sendEvent(any(EventMetaData.class), eq(EventEnums.PRODUCT_DELETE_EVENT.value()), eq(ChangeTypeEnums.DELETE));
+		verify(kafkaEventHubService, times(1)).sendEvent(any(EventMetaData.class), eq(EventEnums.PRODUCT_DELETE_EVENT.value()), eq(ChangeTypeEnums.DELETE));
 		verify(productRepository, times(1)).findByProductId(PRODUCT.getProductId());
 		verify(productDeletedRepository, times(1)).save(any(ProductDeleted.class));
-		verify(productRepository, never()).delete(PRODUCT.getProductId());
+		verify(productRepository, never()).deleteById(PRODUCT.getProductId());
 	}
 
 	@Test
@@ -129,10 +129,10 @@ public class ProductDeleteHandlerTest {
 		eventsAreValid(true);
 
 		productDeletionHandler.processMessage(new I0016Message());
-		verify(eventHubService, times(1)).sendEvent(any(EventMetaData.class), eq(EventEnums.PRODUCT_UPC_DELETE_EVENT.value()), eq(ChangeTypeEnums.DELETE));
+		verify(kafkaEventHubService, times(1)).sendEvent(any(EventMetaData.class), eq(EventEnums.PRODUCT_UPC_DELETE_EVENT.value()), eq(ChangeTypeEnums.DELETE));
 		verify(productRepository, times(1)).findByProductId(PRODUCT.getProductId());
 		verify(productDeletedRepository, never()).save(any(ProductDeleted.class));
-		verify(productRepository, never()).delete(PRODUCT.getProductId());
+		verify(productRepository, never()).deleteById(PRODUCT.getProductId());
 	}
 
 	@Test
@@ -144,10 +144,10 @@ public class ProductDeleteHandlerTest {
 		eventsAreValid(true);
 
 		productDeletionHandler.processMessage(new I0016Message());
-		verify(eventHubService, never()).sendEvent(any(EventMetaData.class), eq(EventEnums.PRODUCT_UPC_DELETE_EVENT.value()), eq(ChangeTypeEnums.DELETE));
+		verify(kafkaEventHubService, never()).sendEvent(any(EventMetaData.class), eq(EventEnums.PRODUCT_UPC_DELETE_EVENT.value()), eq(ChangeTypeEnums.DELETE));
 		verify(productRepository, times(1)).findByProductId(PRODUCT.getProductId());
 		verify(productDeletedRepository, never()).save(any(ProductDeleted.class));
-		verify(productRepository, never()).delete(PRODUCT.getProductId());
+		verify(productRepository, never()).deleteById(PRODUCT.getProductId());
 	}
 
 	private void setBaseUrl() throws Exception {

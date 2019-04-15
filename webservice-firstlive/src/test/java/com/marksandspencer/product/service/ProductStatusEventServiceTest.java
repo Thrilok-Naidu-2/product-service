@@ -6,29 +6,29 @@ import com.marksandspencer.product.factory.ProductStatusEventFactory;
 import com.marksandspencer.product.helper.Constant;
 import com.marksandspencer.product.repository.ProductStatusEventRepository;
 import com.marksandspencer.product.service.impl.ProductStatusEventServiceImpl;
-import org.junit.Before;
-import org.junit.Rule;
-import org.junit.Test;
-import org.junit.rules.ExpectedException;
+
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
 import java.util.Arrays;
 import java.util.List;
 
 import static org.hamcrest.CoreMatchers.is;
-import static org.junit.Assert.assertNotNull;
-import static org.junit.Assert.assertThat;
-import static org.junit.Assert.assertTrue;
-import static org.mockito.Matchers.anyList;
-import static org.mockito.Matchers.anyString;
+
+import static org.hamcrest.MatcherAssert.assertThat;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.mockito.ArgumentMatchers.anyList;
+import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 public class ProductStatusEventServiceTest {
-
-	@Rule
-	public ExpectedException thrown = ExpectedException.none();
 
 	private static final String PRODUCT_ID = "1234";
 
@@ -44,7 +44,7 @@ public class ProductStatusEventServiceTest {
 
 	private ProductStatusEventService productStatusEventService;
 
-	@Before
+	@BeforeEach
 	public void setup() {
 		productStatusEventService = new ProductStatusEventServiceImpl(productStatusEventRepository);
 	}
@@ -65,9 +65,10 @@ public class ProductStatusEventServiceTest {
 	public void shouldThrowNoProductFoundException() {
 		final String id = ProductStatusEventFactory.getProductStatusEvent().getProductId();
 		when(productStatusEventRepository.findByProductIdAndStatus(id, Constant.PRODUCT_LIVE_STATUS)).thenReturn(null);
-		thrown.expect(NoProductFoundException.class);
-		thrown.expectMessage("Product with id " + id + NOT_FOUND);
-		productStatusEventService.getFirstProductStatusEventByProductIdAndStatus(id, Constant.PRODUCT_LIVE_STATUS);
+		Throwable thrown = assertThrows(NoProductFoundException.class, () -> {
+			productStatusEventService.getFirstProductStatusEventByProductIdAndStatus(id, Constant.PRODUCT_LIVE_STATUS);
+		});
+		assertEquals("Product with id " + id + NOT_FOUND, thrown.getMessage());
 	}
 
 	@Test

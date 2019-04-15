@@ -13,7 +13,7 @@ import java.util.Locale;
 
 public class ProductQueryHelper  {
 
-	@Value("${processing.productExtract.queryTimeInDays}")
+	@Value("${processing.productextract.queryTimeInDays}")
 	private int daysToMinus;
 
 	private final String dateToStringQuery = 	"{ '$cond': { if:  { '$not':['%s']} , then: '$$REMOVE', else: { $dateToString: { format: '%%Y-%%m-%%d', date: '%s' } } }}";

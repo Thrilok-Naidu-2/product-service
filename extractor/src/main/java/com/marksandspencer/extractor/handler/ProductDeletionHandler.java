@@ -32,7 +32,7 @@ public class ProductDeletionHandler {
 
     public static final String LOGGING_FIELD_DELETIONIDS = "deletionIds";
 
-    @Value("${eventhub.sendEvents}")
+    @Value("${kafkaeventhub.sendEvents}")
     private boolean sendEvents;
 
     @Autowired
@@ -88,7 +88,7 @@ public class ProductDeletionHandler {
 
     private void deleteExistingProduct(final String id) {
         try {
-            productRepository.delete(id);
+            productRepository.deleteById(id);
             logger.info("Product with ID: " + id + " deleted successfully");
         } catch (Exception e) {
             logger.error("Product with ID: " + id + " was not deleted successfully", e);

@@ -68,6 +68,6 @@ public class StatusEventDeletedProductHandler {
     }
 
     public boolean isDeletedProductExists(String productId) {
-        return statusEventDeletedProductRepository.exists(productId);
+        return statusEventDeletedProductRepository.existsById(productId);
     }
 }

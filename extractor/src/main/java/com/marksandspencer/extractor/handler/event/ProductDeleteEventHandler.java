@@ -1,14 +1,14 @@
 package com.marksandspencer.extractor.handler.event;
 
-import com.marksandspencer.domain.ChangeTypeEnums;
-import com.marksandspencer.domain.EventMetaData;
-import com.marksandspencer.domain.EventTrigger;
-import com.marksandspencer.eventhub.service.EventHubService;
-import com.marksandspencer.events.integrity.domain.EventHistory;
-import com.marksandspencer.events.integrity.service.EventIntegrityService;
 import com.marksandspencer.extractor.domain.event.EventEnums;
 import com.marksandspencer.extractor.domain.persistence.Product;
 import com.marksandspencer.extractor.domain.persistence.ProductEnums;
+import com.marksandspencer.kafkaeventhub.domain.enums.ChangeTypeEnums;
+import com.marksandspencer.kafkaeventhub.domain.event.EventMetaData;
+import com.marksandspencer.kafkaeventhub.domain.event.EventTrigger;
+import com.marksandspencer.kafkaeventhub.domain.eventintegrity.EventHistory;
+import com.marksandspencer.kafkaeventhub.handler.KafkaEventHubService;
+import com.marksandspencer.kafkaeventhub.service.KafkaEventIntegrityService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -33,24 +33,24 @@ public class ProductDeleteEventHandler {
 
 	private static final String version = "v1/";
 
-	@Value("${eventhub.deleteEvents}")
+	@Value("${kafkaeventhub.deleteEvents}")
 	private boolean sendDeleteEvents;
 
 	@Value("${kafka.handler.baseProductUrl}")
 	private String baseUrl;
 
 	@Autowired
-	private EventHubService eventHubService;
+	private KafkaEventHubService kafkaEventHubService;
 
 	@Autowired
-	private EventIntegrityService eventIntegrityService;
+	private KafkaEventIntegrityService eventIntegrityService;
 
 	public void process(final Product product, final Product existingProduct, final EventEnums eventType) {
 
 		Map<String, String> changedAttributesMap = new HashMap<>();
 		if (sendDeleteEvents && existingProduct.getBarcodes() != null && existingProduct.getBarcodes().containsKey(ProductEnums.BarcodeType.UPC) && (product.getBarcodes() == null || !product.getBarcodes().containsKey(ProductEnums.BarcodeType.UPC))) {
 			changedAttributesMap.put(UPC, existingProduct.getBarcodes().get(ProductEnums.BarcodeType.UPC));
-            emitDeleteEvent(buildDeleteEvent(product, changedAttributesMap), eventType);
+			emitDeleteEvent(buildDeleteEvent(product, changedAttributesMap), eventType);
 		}
 	}
 
@@ -67,7 +67,7 @@ public class ProductDeleteEventHandler {
 		EventMetaData eventMetaData = new EventMetaData();
 
 		EventTrigger eventTrigger = new EventTrigger();
-		eventTrigger.setSourceTriggerID(product.getMessageId());
+		eventTrigger.setSourceTriggerId(product.getMessageId());
 		eventTrigger.setTrigger(PRODUCT_DELETE_TRIGGER);
 		eventTrigger.setTriggerTimestamp(String.valueOf(product.getLastUpdatedSource()));
 		eventTrigger.setMessageOffset(Integer.parseInt(product.getOffset()));
@@ -93,7 +93,7 @@ public class ProductDeleteEventHandler {
 	private void emitEventIfMostRecent(final EventMetaData eventMetaData, final String eventType, final ChangeTypeEnums changeType) throws Exception {
 		final EventHistory eventTypeHistory = eventIntegrityService.getEventHistory(eventType);
 		if (eventIntegrityService.isEventToSend(eventMetaData, changeType, eventTypeHistory)) {
-			eventHubService.sendEvent(eventMetaData, eventType, changeType);
+			kafkaEventHubService.sendEvent(eventMetaData, eventType, changeType);
 			logger.info("ProductDeleted event has been emitted to event hub successfully");
 			eventIntegrityService.updateEventHistory(eventMetaData, eventType, eventTypeHistory, changeType);
 		} else {
@@ -106,11 +106,19 @@ public class ProductDeleteEventHandler {
 		return apiKey;
 	}
 
-	public void setEventHubService(EventHubService eventHubService) {
-		this.eventHubService = eventHubService;
+	public KafkaEventHubService getKafkaEventHubService() {
+		return kafkaEventHubService;
 	}
 
-	public void setEventIntegrityService(EventIntegrityService eventIntegrityService) {
+	public void setKafkaEventHubService(KafkaEventHubService kafkaEventHubService) {
+		this.kafkaEventHubService = kafkaEventHubService;
+	}
+
+	public KafkaEventIntegrityService getEventIntegrityService() {
+		return eventIntegrityService;
+	}
+
+	public void setEventIntegrityService(KafkaEventIntegrityService eventIntegrityService) {
 		this.eventIntegrityService = eventIntegrityService;
 	}
 }

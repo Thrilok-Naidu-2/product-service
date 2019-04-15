@@ -36,7 +36,7 @@ import java.util.List;
         "version"
         })
 // This is the annotation for MongoDB
-@Document(collection = "#{applicationConfig.getProductDeletedCollectionName()}")
+@Document(collection = "#{@applicationConfig.getProductDeletedCollectionName()}")
 public class ProductDeleted {
 
     /**

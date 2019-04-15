@@ -1,10 +1,5 @@
 package com.marksandspencer.extractor;
 
-import com.marksandspencer.domain.ChangeTypeEnums;
-import com.marksandspencer.domain.EventMetaData;
-import com.marksandspencer.eventhub.service.EventHubService;
-import com.marksandspencer.events.integrity.domain.EventHistory;
-import com.marksandspencer.events.integrity.service.EventIntegrityService;
 import com.marksandspencer.extractor.domain.event.EventEnums;
 import com.marksandspencer.extractor.domain.kafka.I0016Message;
 import com.marksandspencer.extractor.domain.persistence.Colour;
@@ -28,23 +23,30 @@ import com.marksandspencer.extractor.repository.ProductRepository;
 import com.marksandspencer.extractor.repository.referencedata.ColourRepository;
 import com.marksandspencer.extractor.repository.referencedata.PrimarySizeRepository;
 import com.marksandspencer.extractor.repository.referencedata.SecondarySizeRepository;
+import com.marksandspencer.kafkaeventhub.domain.enums.ChangeTypeEnums;
+import com.marksandspencer.kafkaeventhub.domain.event.EventMetaData;
+import com.marksandspencer.kafkaeventhub.domain.eventintegrity.EventHistory;
+import com.marksandspencer.kafkaeventhub.handler.KafkaEventHubService;
+import com.marksandspencer.kafkaeventhub.service.KafkaEventIntegrityService;
 import com.marksandspencer.utils.files.FileUtils;
-import org.junit.After;
-import org.junit.BeforeClass;
-import org.junit.ClassRule;
-import org.junit.Test;
-import org.junit.runner.RunWith;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.mock.mockito.MockBean;
 import org.springframework.kafka.core.DefaultKafkaProducerFactory;
 import org.springframework.kafka.core.KafkaTemplate;
-import org.springframework.kafka.test.rule.KafkaEmbedded;
+import org.springframework.kafka.test.EmbeddedKafkaBroker;
+import org.springframework.kafka.test.context.EmbeddedKafka;
 import org.springframework.kafka.test.utils.KafkaTestUtils;
 import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.context.ActiveProfiles;
-import org.springframework.test.context.junit4.SpringRunner;
+import org.springframework.test.context.TestPropertySource;
+import org.springframework.test.context.junit.jupiter.SpringExtension;
 
 import javax.annotation.Resource;
 import java.time.Instant;
@@ -63,22 +65,24 @@ import static com.marksandspencer.utils.logging.LoggingConstants.INSTANT_NOT_DEF
 import static com.marksandspencer.utils.logging.LoggingConstants.STRING_NOT_DEFINED;
 import static java.util.Arrays.asList;
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertFalse;
-import static org.junit.Assert.assertNotNull;
-import static org.junit.Assert.assertNull;
-import static org.junit.Assert.fail;
-import static org.mockito.Matchers.any;
-import static org.mockito.Matchers.eq;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.fail;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
 
-@RunWith(SpringRunner.class)
-@SpringBootTest(webEnvironment = RANDOM_PORT)
+@ExtendWith(SpringExtension.class)
+@SpringBootTest (webEnvironment = RANDOM_PORT )
 @ActiveProfiles("acceptanceTest")
 @DirtiesContext
+@EmbeddedKafka(topics = {"sample-topic"})
+@TestPropertySource(properties = {"kafka.bootstrap-server=${spring.embedded.kafka.brokers}", "kafka.referenceDataDeltaEvent.enabled=false"})
 public class MessageProcessingAcceptanceTest {
 
     private static final String FILE_NAME_PRODUCT = "sample-product.xml";
@@ -155,7 +159,7 @@ public class MessageProcessingAcceptanceTest {
 
     private static final EventHistory EVENT_HISTORY = EventHistoryFactory.buildEventHistory();
 
-    private static final String EVENT_HUB_EXCEPTION_MESSAGE = "Unexpected Exception thrown calling eventhub";
+    private static final String KAFKA_EVENT_HUB_EXCEPTION_MESSAGE = "Unexpected Exception thrown calling kafka eventhub";
 
     private static final String FILE_NAME_PRODUCT_EAN_ZF = "sample-product_ean_ZF.xml";
 
@@ -194,14 +198,14 @@ public class MessageProcessingAcceptanceTest {
     @Autowired
     SecondarySizeRepository secondarySizeRepository;
 
-    @MockBean(name = "eventHubService")
-    EventHubService eventHubService;
+    @MockBean(name = "kafkaEventHubService")
+    KafkaEventHubService kafkaEventHubService;
 
     @MockBean(name = "eventIntegrityService")
-    EventIntegrityService eventIntegrityService;
+    KafkaEventIntegrityService eventIntegrityService;
 
-    @ClassRule
-    public static KafkaEmbedded embeddedKafka = new KafkaEmbedded(1, false);
+    @Autowired
+    public EmbeddedKafkaBroker embeddedKafka;
 
     private static KafkaTemplate<Product, String> template;
 
@@ -215,29 +219,31 @@ public class MessageProcessingAcceptanceTest {
 
     private static final String LANGUAGE_FR = "FR";
 
-    @BeforeClass
-    public static void setUpBeforeClass() throws Exception {
-        System.setProperty("kafka.bootstrap-server", embeddedKafka.getBrokersAsString());
-        System.setProperty("kafka.referenceDataDeltaEvent.enabled", "false");
+    @BeforeAll
+    public static void setUpBeforeClass() {
         System.setProperty("appender", "logstashConsoleAppender");
         System.setProperty("elasticSearchUrl", "");
-        final Map<String, Object> senderProps = KafkaTestUtils.senderProps(embeddedKafka.getBrokersAsString());
+    }
+
+    @BeforeEach
+    public void setUpKafka() throws Exception {
+        final Map<String, Object> senderProps = KafkaTestUtils.producerProps(embeddedKafka);
         final DefaultKafkaProducerFactory<Product, String> pf = new DefaultKafkaProducerFactory<>(senderProps);
         template = new KafkaTemplate<>(pf);
     }
 
-    @After
+    @AfterEach
     public void tearDown() {
         final Set<String> ids = getUniqueProductIdsFromMessages();
 
         for (String id : ids) {
-            productRepository.delete(id);
-            productDeletedRepository.delete(id);
+            productRepository.deleteById(id);
+            productDeletedRepository.deleteById(id);
         }
 
-        colourRepository.delete(colourRepository.findAll());
-        primarySizeRepository.delete(primarySizeRepository.findAll());
-        secondarySizeRepository.delete(secondarySizeRepository.findAll());
+        colourRepository.deleteAll(colourRepository.findAll());
+        primarySizeRepository.deleteAll(primarySizeRepository.findAll());
+        secondarySizeRepository.deleteAll(secondarySizeRepository.findAll());
     }
 
     @Test
@@ -405,9 +411,9 @@ public class MessageProcessingAcceptanceTest {
         assertNumberOfRepositoryUpdates(1);
         //TODO - assert that the eventhub has been called
         try {
-            verify(eventHubService).sendEvent(any(EventMetaData.class), eq(EventEnums.PRODUCT_C_AND_H.value()), eq(ChangeTypeEnums.UPDATE));
+            verify(kafkaEventHubService).sendEvent(any(EventMetaData.class), eq(EventEnums.PRODUCT_C_AND_H.value()), eq(ChangeTypeEnums.UPDATE));
         } catch (Exception e) {
-            fail(EVENT_HUB_EXCEPTION_MESSAGE);
+            fail(KAFKA_EVENT_HUB_EXCEPTION_MESSAGE);
         }
     }
 
@@ -420,9 +426,9 @@ public class MessageProcessingAcceptanceTest {
         processMessagesIntoProducts();
 
         try {
-            verify(eventHubService, never()).sendEvent(any(EventMetaData.class), any(), any());
+            verify(kafkaEventHubService, never()).sendEvent(any(EventMetaData.class), any(), any());
         } catch (Exception e) {
-            fail(EVENT_HUB_EXCEPTION_MESSAGE);
+            fail(KAFKA_EVENT_HUB_EXCEPTION_MESSAGE);
         }
     }
 
@@ -437,9 +443,9 @@ public class MessageProcessingAcceptanceTest {
         processMessagesIntoProducts();
 
         try {
-            verify(eventHubService).sendEvent(any(EventMetaData.class), eq(EventEnums.PRODUCT_UPC_DELETE_EVENT.value()), eq(ChangeTypeEnums.DELETE));
+            verify(kafkaEventHubService).sendEvent(any(EventMetaData.class), eq(EventEnums.PRODUCT_UPC_DELETE_EVENT.value()), eq(ChangeTypeEnums.DELETE));
         } catch (Exception e) {
-            fail(EVENT_HUB_EXCEPTION_MESSAGE);
+            fail(KAFKA_EVENT_HUB_EXCEPTION_MESSAGE);
         }
     }
 
@@ -453,9 +459,9 @@ public class MessageProcessingAcceptanceTest {
         processMessagesIntoProducts();
 
         try {
-            verify(eventHubService).sendEvent(any(EventMetaData.class), eq(EventEnums.PRODUCT_DELETE_EVENT.value()), eq(ChangeTypeEnums.DELETE));
+            verify(kafkaEventHubService).sendEvent(any(EventMetaData.class), eq(EventEnums.PRODUCT_DELETE_EVENT.value()), eq(ChangeTypeEnums.DELETE));
         } catch (Exception e) {
-            fail(EVENT_HUB_EXCEPTION_MESSAGE);
+            fail(KAFKA_EVENT_HUB_EXCEPTION_MESSAGE);
         }
     }
 
@@ -468,9 +474,9 @@ public class MessageProcessingAcceptanceTest {
         processMessagesIntoProducts();
 
         try {
-            verify(eventHubService).sendEvent(any(EventMetaData.class), eq(EventEnums.PRODUCT_DELETE_EVENT.value()), eq(ChangeTypeEnums.DELETE));
+            verify(kafkaEventHubService).sendEvent(any(EventMetaData.class), eq(EventEnums.PRODUCT_DELETE_EVENT.value()), eq(ChangeTypeEnums.DELETE));
         } catch (Exception e) {
-            fail(EVENT_HUB_EXCEPTION_MESSAGE);
+            fail(KAFKA_EVENT_HUB_EXCEPTION_MESSAGE);
         }
     }
 
@@ -484,9 +490,9 @@ public class MessageProcessingAcceptanceTest {
         processMessagesIntoProducts();
 
         try {
-            verify(eventHubService, never()).sendEvent(any(EventMetaData.class), any(), any());
+            verify(kafkaEventHubService, never()).sendEvent(any(EventMetaData.class), any(), any());
         } catch (Exception e) {
-            fail(EVENT_HUB_EXCEPTION_MESSAGE);
+            fail(KAFKA_EVENT_HUB_EXCEPTION_MESSAGE);
         }
     }
 

@@ -9,6 +9,8 @@
     "stackTest/src/stackTest/resources/application-credentials.yml":"projects/mainframeservices/product-service-stackTest-credentials",
     "eventbridge/src/main/resources/application-credentials":"projects/mainframeservices/product-service-eventbridge-credentials",
     "dataextract-supplychain/src/main/resources/application-credentials.yml":"projects/mainframeservices/product-service-dataextract-supplychain-credentials",
+    "dataextract-firstlive/src/main/resources/application-credentials.yml":"projects/mainframeservices/product-service-dataextract-firstlive-credentials",
+    "webservice-firstlive/src/main/resources/application-credentials.yml":"projects/mainframeservices/product-service-webservice-firstlive-credentials",
     "aml/config/config.json":"projects/mainframeservices/product-service-aml-config-json",
     "aml/output/auth-header.txt":"projects/mainframeservices/product-service-aml-auth-header-txt"
   },
