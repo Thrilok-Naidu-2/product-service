@@ -1,0 +1,56 @@
+{
+	"$schema": "http://json-schema.org/draft-04/schema#",
+	"description": "This is the initial version V0.1 of the foods product schema. This is a tactical API and schema and is expected to be replaced by the Foods PLM application, where it is also hoped the strateguc Product ID will be defined and be differnet from the barcode. However for this tactical version just the egacy UPC is used to avoid any extra lookups",
+	"type": "object",
+	"properties": {
+		"legacyProductId": {
+			"description": "This is the legacy UPC id used as the unique key for the product in legacy application. Mapped from UPC. As this is a string we need to consider how to handle padded zeros - i.e. 00897876 is the same as 897876 (upc is 8 digits).",
+			"type": "string"
+		},
+		"productDescriptions": {
+			"description": "defines the description interms of description types and language. LONG description and anguage  = EN is only used here, but copied arry from basic product for consistency. Based on the spreadsheet LONG description is ProductName ",
+			"type": "array",
+			"items": {
+				"type": "object",
+				"properties": {
+					"type": {
+						"description": "Description of text type - i.e. package label, till receipt, ecom description. Mapping - based on segment used",
+						"type": "string",
+						"enum": [
+							"LONG",
+							"TILL",
+							"NotDefined"
+						]
+					},
+					"description": {
+						"description": "Mapping Desc in appropriate segment",
+						"type": "string",
+						"maxLength": 500
+					},
+					"language": {
+						"description": "Language ISO used for Communication or Description. Mapping LangKeyISO",
+						"type": "string",
+						"minLength": 2,
+						"maxLength": 2,
+						"default": "EN"
+					}
+				},
+				"required": [
+					"type",
+					"description",
+					"language"
+				],
+				"additionalProperties": false
+			}
+		},
+		"suitableForFreezing": {
+			"description": "derived from the spreadsheet - Storage Instruction. if not set to 'Suitable for freezing.' then assume falses i.e. unsuitable for freezing (need to validate possible string combinations - e.g. use of full stop)",
+			"type": "boolean",
+			"default": false
+		}
+	},
+	"required": [
+		"legacyProductId",
+		"suitableForFreezing"
+	]
+}
