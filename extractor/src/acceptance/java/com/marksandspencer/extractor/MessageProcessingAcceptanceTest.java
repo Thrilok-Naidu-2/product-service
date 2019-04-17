@@ -169,7 +169,11 @@ public class MessageProcessingAcceptanceTest {
 
     private static final LocalDate START_DATE1 = LocalDate.parse("20130820", DateTimeFormatter.BASIC_ISO_DATE);
 
+    private static final LocalDate START_DATE2 = LocalDate.parse("20200101", DateTimeFormatter.BASIC_ISO_DATE);
+
     private static final LocalDate END_DATE = LocalDate.parse("99991231", DateTimeFormatter.BASIC_ISO_DATE);
+
+    private static final LocalDate END_DATE1 = LocalDate.parse("20191231", DateTimeFormatter.BASIC_ISO_DATE);
 
     @Value("${kafka.i0016.topic}")
     private String topic;
@@ -686,15 +690,15 @@ public class MessageProcessingAcceptanceTest {
 
         assertThat(300).isEqualTo(product.getVersion().get(0).getDrainedWeight());
         assertThat(300).isEqualTo(product.getVersion().get(0).getUnitNetWeight());
-        assertThat(270).isEqualTo(product.getVersion().get(1).getDrainedWeight());
-        assertThat(270).isEqualTo(product.getVersion().get(1).getUnitNetWeight());
+        assertThat(300).isEqualTo(product.getVersion().get(1).getDrainedWeight());
+        assertThat(300).isEqualTo(product.getVersion().get(1).getUnitNetWeight());
         assertThat(START_DATE1).isEqualTo(product.getVersion().get(0).getRepStartDate());
-        assertThat(END_DATE).isEqualTo(product.getVersion().get(0).getRepEndDate());
+        assertThat(END_DATE1).isEqualTo(product.getVersion().get(0).getRepEndDate());
         assertThat(0).isEqualTo(product.getVersion().get(0).getVersion());
-        assertThat(300).isEqualTo(product.getVersion().get(2).getDrainedWeight());
-        assertThat(300).isEqualTo(product.getVersion().get(2).getUnitNetWeight());
-        assertThat(START_DATE).isEqualTo(product.getVersion().get(1).getRepStartDate());
-        assertThat(END_DATE).isEqualTo(product.getVersion().get(1).getRepEndDate());
+        assertThat(270).isEqualTo(product.getVersion().get(2).getDrainedWeight());
+        assertThat(270).isEqualTo(product.getVersion().get(2).getUnitNetWeight());
+        assertThat(START_DATE2).isEqualTo(product.getVersion().get(2).getRepStartDate());
+        assertThat(END_DATE).isEqualTo(product.getVersion().get(2).getRepEndDate());
         assertThat(product.getVersion().get(1).getVersion()).isNotEqualTo(product.getVersion().get(2).getVersion());
         assertNotNull(product);
 
