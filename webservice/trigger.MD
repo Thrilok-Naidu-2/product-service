@@ -32,3 +32,4 @@
 * Trigger new build for stacktest
 * Trigger new build for stacktest
 * Trigger new build for stacktest
+* Trigger new build for test blue green
